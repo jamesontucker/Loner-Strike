@@ -11,6 +11,7 @@ import { queryClient } from "../queries";
 import { BusyButton, Info, OptionsInfo, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
 import { DocsLink } from "./DocsLink";
+import { OrderFiles } from "./OrderFiles";
 
 export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean };
 export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[]; choose?: string[] } | null;
@@ -330,6 +331,7 @@ export function SmarterChat() {
             <details className="advanced">
               <summary>{tr("bots:smartChat.modelAndDownload")}</summary>
               <LocalModel d={d} choice={<ModelChoice choice={d.choice} target="play" download={d.download} busy={busy("smartchat:pick")} onPick={pick} />} />
+              <OrderFiles at="ai" />
             </details>
             <p className="muted small-note">{tr("bots:smartChat.playNote")}</p>
           </>

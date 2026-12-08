@@ -103,7 +103,7 @@ For a server on this computer or on a Linux machine, the app installs Valve's [S
 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Speech to text in ls-voice, by Georgi Gerganov and contributors (MIT), built in through [whisper-rs](https://github.com/tazz4843/whisper-rs) (Unlicense). The model is OpenAI's Whisper base.en (MIT), whisper.cpp's own copy, downloaded when the add-on is installed |
 | [Opus](https://opus-codec.org) | Decoding players' voice in ls-voice: libopus (BSD-3-Clause) through the [opus](https://github.com/SpaceManiac/opus-rs) crate (MIT/Apache-2.0) |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Runs the order model in ls-intent (MIT), through [llama-cpp-2](https://github.com/utilityai/llama-cpp-rs) (MIT/Apache-2.0) |
-| [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B) | The order model is Loner-Strike's fine-tune of Qwen3 0.6B by Alibaba Cloud (Apache 2.0), an optional download |
+| [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B) | The order model is Loner-Strike's fine-tune of Qwen3 0.6B by Alibaba Cloud (Apache 2.0), downloaded with bot voice commands or AI Conversation |
 
 ## Website
 | Image | Author | License |

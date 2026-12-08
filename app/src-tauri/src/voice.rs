@@ -208,7 +208,7 @@ pub(crate) fn model() -> PathBuf {
 
 /// What a Linux server's voice is set up with now: the language, the model, the order model.
 fn applied_key() -> String {
-    format!("{}{}", prefs().key(), if crate::orders::on() { "+orders" } else { "" })
+    format!("{}{}", prefs().key(), if crate::orders::offered() { "+orders" } else { "" })
 }
 
 /// What the current choice needs that isn't here yet: (url, sha256, what it is, where, bytes).
@@ -231,7 +231,7 @@ pub fn model_bytes() -> u64 {
     let p = prefs();
     let left: u64 = missing(&p).iter().map(|m| m.4).sum();
     if left > 0 {
-        left
+        left + crate::orders::extra_bytes()
     } else {
         p.speech().bytes
     }
@@ -567,7 +567,7 @@ fn overall_percent(step: &str, pct: u64, p: &Prefs, orders: bool) -> u8 {
 /// Voice on or off for a server on a Linux machine.
 fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String> {
     let p = prefs();
-    let orders = crate::orders::on();
+    let orders = crate::orders::offered();
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let id = e.id.clone();
     if on {
@@ -888,7 +888,7 @@ fn status(e: &Entry) -> Value {
         "remote": e.remote.is_some(),
         "installing": INSTALLING.lock().unwrap().is_some(),
         "progress": *PROGRESS.lock().unwrap(),
-        "model_bytes": model_bytes(),
+        "model_bytes": if e.remote.is_some() { prefs().speech().bytes + if crate::orders::offered() { crate::orders::BYTES } else { 0 } } else { model_bytes() },
         "enabled": e.voice.enabled,
         // (a Linux server set up with another language or model than the one picked now)
         "outdated": e.remote.is_some() && e.voice.enabled && e.voice.applied != applied_key(),
@@ -986,7 +986,8 @@ fn install() -> Result<(), String> {
     let result = (|| {
         std::fs::create_dir_all(dir()).map_err(|err| crate::i18n::Msg::new("voice.couldntMakeFolderModels", "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.").arg("reason", &err).en())?;
         let need = missing(&prefs());
-        let whole = need.iter().map(|m| m.4).sum::<u64>().max(1) as f64;
+        let along = crate::orders::extra_bytes() as f64;
+        let whole = need.iter().map(|m| m.4).sum::<u64>().max(1) as f64 + along;
         let mut from = 0.0;
         for (url, sha, what, to, bytes) in need {
             let share = bytes as f64 / whole;
@@ -999,6 +1000,8 @@ fn install() -> Result<(), String> {
             }
             let _ = std::fs::remove_file(&got);
         }
+        // (the order model comes along: voice works without it)
+        crate::orders::fetch_along(&|n| *PROGRESS.lock().unwrap() = from + n as f64 / whole);
         Ok(())
     })();
     result
@@ -1022,7 +1025,9 @@ fn uninstall() -> Result<(), String> {
             x.voice.enabled = false;
         }
     })?;
-    match std::fs::remove_dir_all(dir()) {
+    let gone = std::fs::remove_dir_all(dir());
+    crate::orders::drop_if_unused();
+    match gone {
         Ok(()) => Ok(()),
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
         Err(err) => Err(crate::i18n::Msg::new("voice.couldntDeleteTheModelsStop", "Couldn't delete the models ({{reason}}). Stop any server using voice and try again.").arg("reason", &err).en()),

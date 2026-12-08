@@ -12,6 +12,7 @@ import { queryClient } from "../queries";
 import { usePlayVoice, VOICE_KEY } from "./BotTalk";
 import { size, type Line } from "./SmarterChat";
 import { DocsLink } from "./DocsLink";
+import { OrderFiles } from "./OrderFiles";
 import { VoiceChoice, type VoiceChoiceInfo } from "./VoiceChoice";
 import { keyFromCode, keyLabel, MOUSE } from "./tools/playercfg/catalog";
 import "./PlayVoice.css";
@@ -284,6 +285,7 @@ function Controls({ st }: { st: Status }) {
         <summary>{tx("languageAndModel")}</summary>
         <VoiceChoice choice={st.choice} onChange={load} disabled={saving} />
         <p className="muted small-note">{tr("misc:voice.sharedNote")}</p>
+        <OrderFiles at="voice" />
         {on && st.log.length > 0 && (
           <details className="advanced">
             <summary>{tr("misc:voice.heard")}</summary>

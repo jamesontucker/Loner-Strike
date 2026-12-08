@@ -1,10 +1,12 @@
 //! The order model: a small model on this computer that reads what people say or type to the bots
-//! when the game's own phrase matching doesn't (gm_botchat asks it; "however you word it"). It
-//! doesn't need AI Conversation or voice commands; it's an optional download (the Bots page).
+//! when the game's own phrase matching doesn't (gm_botchat asks it). Nothing to set up and no
+//! switch of its own: it comes with bot voice commands or AI Conversation (whichever is downloaded
+//! first brings it, in its size), and runs for the games that have either on. Missing or broken,
+//! nothing is said: orders just go to the phrase matching.
 //!
-//! ls-intent (app/intent-agent, shipped with the app) runs it, only while a game on this computer
-//! is hosting a map; gm_orders_model tells the game where ("127.0.0.1:<port>"). A server on a Linux
-//! machine gets its own with its voice commands (voice.rs).
+//! ls-intent (app/intent-agent, shipped with the app) runs it, only while such a game is hosting a
+//! map; gm_orders_model tells the game where ("127.0.0.1:<port>"). A server on a Linux machine gets
+//! its own with its voice commands (voice.rs).
 //!
 //! Testing: LONER_STRIKE_ORDERS_MODEL names a local .gguf, so one can be tried before it's uploaded.
 
@@ -42,13 +44,12 @@ struct Running {
 #[derive(Default)]
 struct Runner {
     run: Option<Running>,
-    /// it didn't work: why (tried again with the next game, or when it's switched)
-    failed: Option<String>,
+    /// it didn't work (tried again with the next game)
+    failed: bool,
     /// games told where it is, and when that was last checked
     told: HashMap<String, (String, Instant)>,
-    /// a download going (bytes so far), or why the last one failed
+    /// a download of its own going (bytes so far)
     download: Option<u64>,
-    download_error: Option<String>,
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -58,7 +59,7 @@ fn with_run<T>(f: impl FnOnce(&mut Runner) -> T) -> T {
 }
 
 fn download_path() -> PathBuf {
-    crate::localdata::dir("voice").join(FILE)
+    crate::localdata::dir("order-model").join(FILE)
 }
 
 fn local_file() -> Option<PathBuf> {
@@ -69,42 +70,90 @@ fn model() -> Option<PathBuf> {
     local_file().or_else(|| Some(download_path()).filter(|p| std::fs::metadata(p).is_ok_and(|m| m.len() == BYTES)))
 }
 
-/// Switched on, for this computer's games (and for Linux servers' voice setups).
-pub fn on() -> bool {
-    load_settings().orders_model
+/// It's on the mirror (its checksum is known).
+pub fn offered() -> bool {
+    !SHA.starts_with("00000000")
 }
 
-fn start(model: &std::path::Path) -> Result<Running, String> {
-    let gone = || crate::i18n::Msg::new("orders.programMissing", "A part of Loner-Strike is missing. Reinstalling the app should fix it.").en();
-    let exe = crate::voice::program("ls-intent", "intent-agent").ok_or_else(gone)?;
-    let port = std::net::TcpListener::bind(("127.0.0.1", 0)).and_then(|l| l.local_addr()).map_err(|e| e.to_string())?.port();
+pub fn here() -> bool {
+    model().is_some()
+}
+
+/// What it adds to a download of voice commands or AI Conversation: its size, nothing once it's here.
+pub fn extra_bytes() -> u64 {
+    if offered() && !here() { BYTES } else { 0 }
+}
+
+/// Downloads it with voice commands or AI Conversation. Those work without it: a failure is only logged.
+pub fn fetch_along(progress: &dyn Fn(u64)) {
+    if extra_bytes() == 0 {
+        return;
+    }
+    if let Err(e) = crate::smartchat::runtime::download(URL, SHA, &download_path(), "the order model", progress) {
+        eprintln!("order model: {e}");
+    }
+}
+
+/// Neither voice commands nor AI Conversation is downloaded any more: it goes too.
+pub fn drop_if_unused() {
+    if !crate::voice::installed() && !crate::smartchat::any_model() {
+        remove();
+    }
+}
+
+fn remove() {
+    // (stopped first: Windows can't delete a file in use)
+    if let Some(x) = with_run(|r| r.run.take()) {
+        crate::sys::stop_child(x.child, Duration::from_secs(2));
+    }
+    let _ = std::fs::remove_file(download_path());
+}
+
+/// Games hosting here that have voice commands or AI Conversation on.
+fn games(st: &Shared) -> Vec<(String, std::sync::Arc<crate::game::Game>)> {
+    let servers = crate::servers::load();
+    let play = load_settings().smart_chat || crate::playvoice::is_on();
+    crate::smartchat::hosted(st)
+        .into_iter()
+        .filter(|(id, _)| if id == "local" { play } else { servers.iter().any(|e| e.id == *id && (e.chatty.enabled || e.voice.enabled)) })
+        .collect()
+}
+
+/// Something on this computer has voice commands or AI Conversation on.
+fn wanted() -> bool {
+    load_settings().smart_chat || crate::playvoice::is_on() || crate::servers::load().iter().any(|e| e.remote.is_none() && (e.chatty.enabled || e.voice.enabled))
+}
+
+fn start(model: &std::path::Path) -> Option<Running> {
+    let exe = crate::voice::program("ls-intent", "intent-agent")?;
+    let port = std::net::TcpListener::bind(("127.0.0.1", 0)).ok()?.local_addr().ok()?.port();
     let mut cmd = crate::sys::command(&exe);
     cmd.arg("--model").arg(model).args(["--port", &port.to_string(), "--threads", "2", "--gate", GATE]);
     cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
-    let child = cmd.spawn().map_err(|_| gone())?;
+    let child = cmd.spawn().ok()?;
     crate::sys::tie_to_app(&child);
-    Ok(Running { child, port, ready: false, started: Instant::now() })
+    Some(Running { child, port, ready: false, started: Instant::now() })
 }
 
 /// Starts, checks or stops it to match what's wanted now, and tells the games.
 fn tick(st: &Shared) {
-    let on = on();
-    let games = if on || with_run(|r| r.run.is_some() || !r.told.is_empty()) { crate::smartchat::hosted(st) } else { Vec::new() };
-    let file = model().filter(|_| on && !games.is_empty());
+    let hosted = crate::smartchat::hosted(st);
+    let games = games(st);
+    let file = model().filter(|_| !games.is_empty());
     let addr = with_run(|r| {
         let Some(file) = file else {
             if let Some(x) = r.run.take() {
                 crate::sys::stop_child(x.child, Duration::from_secs(1));
             }
             if games.is_empty() {
-                r.failed = None;
+                r.failed = false;
             }
             return String::new();
         };
         if let Some(x) = r.run.as_mut() {
             if !matches!(x.child.try_wait(), Ok(None)) {
                 r.run = None;
-                r.failed = Some(crate::i18n::Msg::new("orders.stopped", "It stopped unexpectedly.").en());
+                r.failed = true;
             } else if !x.ready {
                 // (it listens once the model's loaded)
                 x.ready = std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], x.port).into(), Duration::from_millis(200)).is_ok();
@@ -112,21 +161,21 @@ fn tick(st: &Shared) {
                     if let Some(x) = r.run.take() {
                         crate::sys::stop_child(x.child, Duration::from_secs(1));
                     }
-                    r.failed = Some(crate::i18n::Msg::new("orders.slow", "It took too long to load.").en());
+                    r.failed = true;
                 }
             }
         }
-        if r.run.is_none() && r.failed.is_none() {
-            match start(&file) {
-                Ok(x) => r.run = Some(x),
-                Err(e) => r.failed = Some(e),
-            }
+        if r.run.is_none() && !r.failed {
+            r.run = start(&file);
+            r.failed = r.run.is_none();
         }
         r.run.as_ref().filter(|x| x.ready).map(|x| format!("127.0.0.1:{}", x.port)).unwrap_or_default()
     });
     // the games: asked every 10 s (a map change may reset it), told when it differs
-    with_run(|r| r.told.retain(|k, _| games.iter().any(|(id, _)| id == k)));
-    for (id, g) in &games {
+    with_run(|r| r.told.retain(|k, _| hosted.iter().any(|(id, _)| id == k)));
+    for (id, g) in &hosted {
+        // (one with both switched off is told there's nothing to ask)
+        let addr = if games.iter().any(|(x, _)| x == id) { addr.clone() } else { String::new() };
         let known = with_run(|r| r.told.get(id).cloned());
         match &known {
             None if addr.is_empty() => continue,
@@ -147,13 +196,13 @@ fn tick(st: &Shared) {
     }
 }
 
-/// Every 2 seconds, from app start; nothing to do while it's off.
+/// Every 2 seconds, from app start; nothing to do while it isn't here or nothing wants it.
 pub fn watch(st: Shared) {
     std::thread::spawn(move || {
         let _ = std::fs::remove_file(crate::localdata::dir("voice").join(OLD_FILE));
         loop {
             std::thread::sleep(Duration::from_secs(2));
-            if on() || with_run(|r| r.run.is_some() || !r.told.is_empty()) {
+            if (here() && wanted()) || with_run(|r| r.run.is_some() || !r.told.is_empty()) {
                 tick(&st);
             }
         }
@@ -173,51 +222,48 @@ pub fn shutdown(st: &Shared) {
     }
 }
 
-// ---- the Bots page -----------------------------------------------------------------------
+// ---- the AI & voice tab -------------------------------------------------------------------
 
+/// One line in the folded model section, and the one question for someone who had voice commands
+/// or AI Conversation before it came with them.
 fn status() -> Value {
-    let on = on();
-    with_run(|r| {
-        json!({
-            "enabled": on,
-            "downloaded": model().is_some(),
-            "local": local_file().is_some(),
-            "size": BYTES,
-            "percent": r.download.map(|n| (n * 100 / BYTES).min(100)),
-            "download_error": r.download_error,
-            "state": if !on { "off" } else if let Some(x) = &r.run { if x.ready { "ready" } else { "starting" } } else if r.failed.is_some() { "failed" } else { "waiting" },
-            "reason": r.failed,
-        })
+    let (offered, here) = (offered(), here());
+    let percent = with_run(|r| r.download).map(|n| (n * 100 / BYTES).min(100));
+    json!({
+        "shown": here || (offered && wanted()),
+        "downloaded": here,
+        "local": local_file().is_some(),
+        "size": BYTES,
+        "percent": percent,
+        // (in the voice section when that's installed, else AI Conversation's)
+        "place": if crate::voice::installed() { "voice" } else { "ai" },
+        "ask": offered && !here && percent.is_none() && wanted() && (crate::voice::installed() || crate::smartchat::any_model()) && !load_settings().orders_asked,
     })
 }
 
-/// Downloads it in the background, and switches it on when it's done.
+/// Downloads it on its own, in the background.
 fn download() {
     let going = with_run(|r| {
         let going = r.download.is_some();
         r.download.get_or_insert(0);
-        r.download_error = None;
         going
     });
     if going {
         return;
     }
     std::thread::spawn(|| {
-        let res = crate::smartchat::runtime::download(URL, SHA, &download_path(), "the order model", &|n| with_run(|r| r.download = Some(n)));
-        if res.is_ok() {
-            edit_settings(|s| s.orders_model = true);
-        }
+        fetch_along(&|n| with_run(|r| r.download = Some(n)));
         with_run(|r| {
             r.download = None;
-            r.download_error = res.err();
-            r.failed = None;
+            r.failed = false;
         });
     });
 }
 
 #[derive(Deserialize)]
-struct SetReq {
-    enabled: bool,
+struct GetReq {
+    /// yes: download it; no: not asked again
+    yes: bool,
 }
 
 type Answer = (StatusCode, Json<Value>);
@@ -232,16 +278,13 @@ async fn api_status() -> Json<Value> {
     Json(status())
 }
 
-/// On (downloading it first when it isn't here) or off.
-async fn api_set(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json<SetReq>) -> Answer {
+async fn api_get(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json<GetReq>) -> Answer {
     if let Some(no) = refused(&headers, &on, &phone) {
         return no;
     }
-    if req.enabled && model().is_none() {
+    edit_settings(|s| s.orders_asked = true);
+    if req.yes && extra_bytes() > 0 {
         download();
-    } else {
-        edit_settings(|s| s.orders_model = req.enabled);
-        with_run(|r| r.failed = None);
     }
     (StatusCode::OK, Json(status()))
 }
@@ -250,18 +293,11 @@ async fn api_remove(headers: HeaderMap, on: Computer, phone: Phone) -> Answer {
     if let Some(no) = refused(&headers, &on, &phone) {
         return no;
     }
-    edit_settings(|s| s.orders_model = false);
-    let _ = tokio::task::spawn_blocking(|| {
-        // (stopped first: Windows can't delete a file in use)
-        if let Some(x) = with_run(|r| r.run.take()) {
-            crate::sys::stop_child(x.child, Duration::from_secs(2));
-        }
-        let _ = std::fs::remove_file(download_path());
-    })
-    .await;
+    edit_settings(|s| s.orders_asked = true);
+    let _ = tokio::task::spawn_blocking(remove).await;
     (StatusCode::OK, Json(status()))
 }
 
 pub fn routes() -> Router<Shared> {
-    Router::new().route("/api/orders", get(api_status)).route("/api/orders/set", post(api_set)).route("/api/orders/remove", post(api_remove))
+    Router::new().route("/api/orders", get(api_status)).route("/api/orders/get", post(api_get)).route("/api/orders/remove", post(api_remove))
 }

@@ -8,7 +8,7 @@ const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", 
 import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from "../ui";
 import { BotCommands } from "./BotCommands";
 import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
-import { OrderModel } from "./OrderModel";
+import { OrderAsk } from "./OrderFiles";
 import { PlayVoice } from "./PlayVoice";
 import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
@@ -67,7 +67,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
       {tab === "ai" ? (
         <div>
           <PlayVoice />
-          <OrderModel />
+          <OrderAsk />
           <SmarterChat />
           {data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}
           <BotCommands folded />

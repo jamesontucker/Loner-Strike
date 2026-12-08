@@ -36,7 +36,7 @@ mod mcp;
 mod mapcopy;
 mod modevote;
 mod notify;
-mod orders; // the order model: what people say to the bots, however they word it
+mod orders; // the order model: comes with voice commands and AI Conversation
 mod panel_api;
 mod playvoice; // voice commands to bots from the host's microphone in Play
 mod pluginpack;

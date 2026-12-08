@@ -58,9 +58,9 @@ pub struct Settings {
     /// the AI Conversation model to use (catalog id)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smart_chat_model: Option<String>,
-    /// the order model (orders.rs): what's said to the bots, however it's worded
+    /// asked once about downloading the order model (orders.rs)
     #[serde(default)]
-    pub orders_model: bool,
+    pub orders_asked: bool,
     /// AI agents (MCP, mcp/): coding agents may use Tools over 127.0.0.1 with this run's token
     #[serde(default)]
     pub mcp: bool,

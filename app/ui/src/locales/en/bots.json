@@ -131,20 +131,10 @@
     "localFile": "Local test file",
     "modelAndDownload": "Model and download"
   },
-  "orders": {
-    "title": "Order understanding",
-    "note": "Bots follow what you ask however you word it, typed or spoken.",
-    "info": "The bots already know hundreds of ways to say each order. When they don't understand a line, or only part of it, a small model on this computer reads it and picks from the orders they know. If it isn't sure, nothing changes. It works with AI Conversation and voice commands on or off. Nothing leaves your computer.",
-    "use": "Use order understanding",
-    "ready": "Ready",
-    "notWorking": "Not working. {{reason}} Bots still follow the orders they know.",
-    "turningOn": "Turning on order understanding…",
-    "turningOff": "Turning off order understanding…",
-    "askDownload": "Order understanding needs its model first ({{size}}). It's downloaded once for this computer, and turns on when it's done.",
-    "removeAsk": "Remove the order model from this computer? It frees {{size}}. Bots still follow the orders they know.",
-    "model": "Order model",
-    "needs": "Needs about 600 MB of free memory while you play.",
-    "linuxNote": "This server gets its own copy the next time its voice commands are set up, so turn those on too. The switch is for all your servers and your own game."
+  "orderFiles": {
+    "line": "Understanding what you ask: {{size}}.",
+    "removeAsk": "Remove it from this computer? It frees {{size}}. Bots still follow the orders they know.",
+    "ask": "Bots can now understand what you ask however you word it. That needs a download of {{size}}, once for this computer. Get it now?"
   },
   "learningStep": "Bots are learning {{map}}: {{step}}, {{pct}}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.",
   "working": "working",

@@ -12,7 +12,7 @@ politeness and articles, then by verb and object; wording, plurals and word orde
 - **Again**: "come on", "again" within 20 seconds repeats the last order.
 - Not orders: "ill go b", "i got flashed", "nice flash", "who threw that", "dont ...".
 
-**The order model** (optional: Bots, AI & voice, Order understanding): a line the matcher reads nothing in, or only
+**The order model** (`orders.rs`; comes with voice commands or AI Conversation, no switch of its own): a line the matcher reads nothing in, or only
 part of, is asked of `ls-intent` (`app/intent-agent`; the cvar `gm_orders_model` says where, `gm_orders_wait` how long).
 It answers in the matcher's own words, or nothing; below its gate (`orders.rs` GATE), or when its answer leaves out an
 order the matcher did read, the line goes on as said. "kys" and Jailbreak's "X is a rebel" / "kill the rebel" are never
