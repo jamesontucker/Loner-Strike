@@ -315,6 +315,7 @@ new g_Face[33]						// bots: where to face (an A_), 0 its own way
 new Float:g_PoseUntil[33], g_Pose[33], Float:g_PoseYaw[33]
 new Float:g_HopUntil[33]
 new Float:g_StuckAt[33][3]			// bots: where it was at the last look
+new Float:g_StuckSince[33], bool:g_Resend[33]	// bots: not getting anywhere since; sent again next
 new g_GameWho						// who plays this game (bits by player index; 0 everyone)
 new bool:g_SimonMan					// Simon Says called by the warden in person
 new bool:g_GFirst				// the first one wins
@@ -3949,6 +3950,9 @@ check_orders(Float:now)
 				}
 			}
 		}
+		// (shut in: they can't)
+		if (!g_CellsOpen && (ord == O_FOLLOW || ord == O_GOTO || ord == O_LINEUP))
+			out = false
 		if (!out)
 		{
 			g_OutSince[id] = 0.0
@@ -4952,7 +4956,8 @@ prisoner_bot(id, Float:now)
 		return
 	if (g_Sent[id] != ser && g_Sent[id] && now - (g_Own[id] >= 0 ? g_OwnAt[id] : g_OrderAt) < g_React[id])
 		return
-	new bool:fresh = g_Sent[id] != ser
+	new bool:fresh = g_Sent[id] != ser || g_Resend[id]
+	g_Resend[id] = false
 	// (on its way and not moving: sent again)
 	new Float:me[3], bool:stuck
 	pev(id, pev_origin, me)
@@ -4960,6 +4965,17 @@ prisoner_bot(id, Float:now)
 	g_StuckAt[id] = me
 	g_Sent[id] = ser
 	g_SentAt[id] = now
+	// (wedged: a step somewhere near and a hop, then at it again)
+	if (!stuck || !far_off(id, ord, me, opos))
+		g_StuckSince[id] = 0.0
+	else if (g_StuckSince[id] == 0.0)
+		g_StuckSince[id] = now
+	else if (now - g_StuckSince[id] > 2.5 && step_aside(id, me))
+	{
+		g_StuckSince[id] = 0.0
+		g_Resend[id] = true
+		return
+	}
 	switch (ord)
 	{
 		case O_CELLS:
@@ -4982,6 +4998,13 @@ prisoner_bot(id, Float:now)
 				pev(id, pev_origin, g_StayAt[id])
 				if (g_SpotN)
 					lsbot_go_to(id, g_Spot[random(g_SpotN)], 95, 4.0, 150.0)
+				return
+			}
+			// (on a ladder: off it first - frozen there it's in everyone's way, and can't find its own)
+			if (fresh && pev(id, pev_movetype) == MOVETYPE_FLY)
+			{
+				g_Sent[id] = 0
+				pev(id, pev_origin, g_StayAt[id])
 				return
 			}
 			if (fresh)
@@ -5039,7 +5062,7 @@ prisoner_bot(id, Float:now)
 			else if (!g_LineIn[id] && (fresh || stuck))
 				lsbot_go_to(id, opos, 98, LSB_FOREVER, 20.0)
 			// (near it, and someone's in the way: near's good)
-			if (!g_LineIn[id] && stuck && off < 110.0)
+			if (!g_LineIn[id] && stuck && off < 150.0)
 			{
 				g_LineIn[id] = true
 				lsbot_freeze(id, LSB_FOREVER)
@@ -6329,6 +6352,56 @@ public task_obey(task)
 		prisoner_bot(id, get_gametime())
 }
 
+// Told to be somewhere, and it isn't
+bool:far_off(id, ord, const Float:me[3], const Float:to[3])
+{
+	switch (ord)
+	{
+		case O_GOTO, O_RACE: return get_distance_f(me, g_ToCells && ord == O_GOTO && g_SpawnAt[id][0] != 0.0 ? g_SpawnAt[id] : to) > 260.0
+		case O_LINEUP: return !g_LineIn[id] && get_distance_f(me, to) > 150.0
+		case O_FOLLOW:
+		{
+			new Float:w[3]
+			if (g_OrderByBot)
+				return get_distance_f(me, to) > 400.0
+			if (!g_Warden || !is_user_alive(g_Warden))
+				return false
+			pev(g_Warden, pev_origin, w)
+			return get_distance_f(me, w) > 300.0
+		}
+	}
+	return false
+}
+
+bool:step_aside(id, const Float:me[3])
+{
+	if (!g_Mesh)
+		return false
+	new n = botnav_area_count(), Float:c[3], Float:at[3], Float:bd = 9999.0
+	for (new i = 0; i < n; i++)
+	{
+		botnav_area(i, c)
+		if (floatabs(c[2] + 20.0 - me[2]) > 90.0)
+			continue
+		new Float:d = get_distance_f(c, me)
+		if (d < 70.0 || d > 420.0)
+			continue
+		d += random_float(0.0, 250.0)
+		if (d < bd)
+		{
+			bd = d
+			at = c
+		}
+	}
+	if (bd > 9998.0)
+		return false
+	at[2] += 20.0
+	lsbot_freeze(id, 0.0)
+	lsbot_go_to(id, at, 99, 1.8, 30.0)
+	g_HopUntil[id] = get_gametime() + 0.8
+	return true
+}
+
 // One of them says so, now and then, to a person's order
 say_obey(by)
 {
@@ -6407,7 +6480,7 @@ public task_pose(task)
 	{
 		new Float:o[3]
 		pev(id, pev_origin, o)
-		g_PoseYaw[id] += g_Pose[id] == A_SPIN ? 80.0 : random_float(60.0, 140.0)
+		g_PoseYaw[id] += g_Pose[id] == A_SPIN ? 55.0 : random_float(60.0, 140.0)
 		o[0] += floatcos(g_PoseYaw[id], degrees) * 200.0
 		o[1] += floatsin(g_PoseYaw[id], degrees) * 200.0
 		o[2] += 17.0
@@ -6637,33 +6710,51 @@ line_spots(id, place, who)
 		if (obeying(p) && (!who || (who & (1 << (p & 31)))))
 			list[n++] = p
 	new Float:slot[32][3], sn
-	for (new row = 0; row < 4 && sn < n; row++)
-		for (new i = 0; i < 24 && sn < n; i++)
+	// (in front of him; no room there, to a side or behind)
+	for (new turn = 0; turn < 4 && sn < n; turn++)
+	{
+		if (turn)
 		{
-			new Float:side = float((i + 1) / 2) * (i % 2 ? 52.0 : -52.0)
-			if (floatabs(side) > 420.0)
-				break
-			new Float:p[3], Float:dn[3]
+			new Float:d[3]
+			d = ang
+			d[1] = ang[1] + (turn == 1 ? 90.0 : (turn == 2 ? -90.0 : 180.0))
+			angle_vector(d, ANGLEVECTOR_FORWARD, fwd)
+			angle_vector(d, ANGLEVECTOR_RIGHT, right)
 			for (new k = 0; k < 3; k++)
-				p[k] = mid[k] + right[k] * side + back[k] * 56.0 * float(row)
-			p[2] += 10.0
-			// (nothing between, floor under it)
-			engfunc(EngFunc_TraceLine, eye, p, IGNORE_MONSTERS, id, tr)
-			get_tr2(tr, TR_flFraction, frac)
-			if (frac < 1.0)
-				continue
-			dn = p
-			dn[2] -= 140.0
-			engfunc(EngFunc_TraceLine, p, dn, IGNORE_MONSTERS, id, tr)
-			get_tr2(tr, TR_flFraction, frac)
-			get_tr2(tr, TR_vecEndPos, dn)
-			if (frac >= 1.0)
-				continue
-			dn[2] += 20.0
-			if (g_Mesh && botnav_area_at(dn) < 0)
-				continue
-			slot[sn++] = dn
+			{
+				mid[k] = o[k] + fwd[k] * 110.0
+				back[k] = fwd[k]
+			}
 		}
+		for (new row = 0; row < 4 && sn < n; row++)
+			for (new i = 0; i < 18 && sn < n; i++)
+			{
+				new Float:side = float((i + 1) / 2) * (i % 2 ? 52.0 : -52.0), Float:p[3], Float:dn[3]
+				for (new k = 0; k < 3; k++)
+					p[k] = mid[k] + right[k] * side + back[k] * 56.0 * float(row)
+				p[2] += 10.0
+				// (nothing between, floor under it, not on another's)
+				engfunc(EngFunc_TraceLine, eye, p, IGNORE_MONSTERS, id, tr)
+				get_tr2(tr, TR_flFraction, frac)
+				if (frac < 1.0)
+					continue
+				dn = p
+				dn[2] -= 140.0
+				engfunc(EngFunc_TraceLine, p, dn, IGNORE_MONSTERS, id, tr)
+				get_tr2(tr, TR_flFraction, frac)
+				get_tr2(tr, TR_vecEndPos, dn)
+				if (frac >= 1.0)
+					continue
+				dn[2] += 20.0
+				if (g_Mesh && botnav_area_at(dn) < 0)
+					continue
+				new bool:near
+				for (new k = 0; k < sn && !near; k++)
+					near = get_distance_f(slot[k], dn) < 44.0
+				if (!near)
+					slot[sn++] = dn
+			}
+	}
 	free_tr2(tr)
 	// each to the nearest one still free
 	new bool:taken[32]
@@ -6688,7 +6779,7 @@ line_spots(id, place, who)
 			g_LinePos[list[i]] = slot[best]
 		}
 		else
-			g_LinePos[list[i]] = mid
+			g_LinePos[list[i]] = o
 		g_LineIn[list[i]] = false
 	}
 	g_LineLook = mid
@@ -6950,6 +7041,7 @@ spoken_do(id, kind, place, flags, who, not)
 	if (!who)
 	{
 		set_order(order, id, at, 0, not)
+		jlog("spoken_at %.0f %.0f %.0f", at[0], at[1], at[2])
 		if (kind == JO_CELLS)
 			g_ToCells = true
 		return 1

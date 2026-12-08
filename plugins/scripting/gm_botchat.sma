@@ -21910,7 +21910,10 @@ jail_parse(id, const said[], bool:warden, bool:typed)
 			continue
 		}
 		jail_cut(clause)
-		new ch = jail_chatter(clause)
+		// ("Bob is a rebel", "mark Bob")
+		new bool:kos = warden && bits && jail_side(bits) == 1 && contain(clause, "?") < 0 && (js(clause, "is a rebel") || js(clause, "is rebel") || js(clause, "is kos") || js(clause, "kos")
+			|| js(clause, "is rebelling") || js(clause, "mark") || js(clause, "rebel")) && count_words(clause) <= 4
+		new ch = kos ? 0 : jail_chatter(clause)
 		if (skip || ch)
 		{
 			skip = ch == 2
@@ -21933,7 +21936,7 @@ jail_parse(id, const said[], bool:warden, bool:typed)
 				get_user_team(i) == 2 ? (mates |= 1 << (i & 31)) : (others |= 1 << (i & 31))
 		new bool:whole = !nc
 		new bool:toguards = guards || (mates && !others)
-		if (warden && others && (jw(plain, ",kos,rebel,") && jl_first(plain, ",is,kos,mark,rebel,hes,")))
+		if (kos)
 			kind = JO_KOS
 		if (!kind && (toguards || !warden))
 			kind = others && !jw(plain, ",kill,shoot,hunt,chase,get,") && !toguards ? JO_NONE : jail_guard(plain, clause, crowd, whole, false, others != 0, place, flags)
@@ -21974,11 +21977,18 @@ jail_parse(id, const said[], bool:warden, bool:typed)
 	return n
 }
 
-bool:jl_first(const c[], const list[])
+// The side all of these are on (bits), 0 both
+jail_side(bits)
 {
-	new w[24]
-	copyc(w, charsmax(w), c, ' ')
-	return jl(w, list)
+	new t
+	for (new i = 1; i <= MaxClients; i++)
+		if (bits & (1 << (i & 31)))
+		{
+			if (t && get_user_team(i) != t)
+				return 0
+			t = get_user_team(i)
+		}
+	return t
 }
 
 // What someone asks the warden (JW_), and which game
