@@ -19,12 +19,14 @@
 /* the head: one line, the name giving way first */
 .sk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 30px; min-width: 0; }
 .sk-head h3 { flex: 1 1 120px; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.sk-state { cursor: pointer; }
 .sk-state { display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--bone-dim); white-space: nowrap; }
 button.sk-state:hover { color: var(--bone); text-decoration: underline; }
 .sk-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--bone-faint); }
 .sk-state.on .sk-dot { background: var(--ok); box-shadow: none; }
 .sk-how { margin: 0; font-size: 14px; color: var(--bone); }
-.sk-act { flex: none; margin-inline-start: auto; }
+.sk-how.off { color: var(--warn); font-weight: 600; }
+.sk-act { display: flex; flex-wrap: wrap; gap: 6px; flex: none; margin-inline-start: auto; }
 .sk-act .btn { min-height: 28px; padding-inline: 12px; white-space: nowrap; }
 .sk-wait { position: relative; display: inline-block; }
 .sk-wait > [aria-disabled] { opacity: 0.8; cursor: default; color: var(--bone-dim); }

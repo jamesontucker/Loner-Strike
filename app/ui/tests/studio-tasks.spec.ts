@@ -25,8 +25,8 @@ test("a first class from an empty studio: name it, put it in a mode of your own,
   let saved: { graph: Record<string, unknown> } | null = null;
   await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [{ id: "mymode", name: "My mode", modified: 0, installed: true }] } }));
   await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((saved = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph } })));
-  await tab(page, "Where");
-  await page.getByRole("button", { name: "Add to a mode…" }).click();
+  await tab(page, "Who");
+  await page.getByRole("button", { name: "Add to modes…" }).first().click();
   await page.getByRole("dialog").getByRole("checkbox", { name: "My mode" }).check();
   await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
   await expect(page.getByText(/Everyone can pick it in My mode\. \(once you save\)/)).toBeVisible();
@@ -82,7 +82,7 @@ test("a class is for any mode: zombie and Jailbreak settings are folded away", a
     await tab(page, t);
     await expect(page.getByRole("tabpanel")).not.toContainText(/Zombie|Jailbreak/i);
   }
-  await tab(page, "Where");
+  await tab(page, "Who");
   await expect(page.getByRole("group", { name: "In Jailbreak" })).toHaveCount(0);
   const guard = page.getByRole("option", { name: /Guard/ });
   if (!(await guard.isVisible())) await page.locator(".cl-switch").click();
@@ -94,7 +94,7 @@ test("a tank for CTs with a double jump: one click each", async ({ page }) => {
   const sent = await open(page, "classes", { classes: classStatus({ classes: [cls("plain", { display: "Plain" })] }) });
   await tab(page, "Stats");
   await page.getByRole("button", { name: "Tough" }).click();
-  await tab(page, "Where");
+  await tab(page, "Who");
   await page.getByRole("group", { name: "Who can pick it" }).getByRole("button", { name: "CTs" }).click();
   await tab(page, "Abilities");
   for (const [n, p] of [[1, "double_jump"], [2, "dash"]]) {
@@ -110,12 +110,12 @@ test("a tank for CTs with a double jump: one click each", async ({ page }) => {
 
 test("someone can't pick it: the reasons, in a line and one by one", async ({ page }) => {
   await open(page, "classes", { classes: classStatus({ classes: [cls("tank", { display: "Tank", team: "ct", limit: 2 })] }), live: { running: true, plugin: true, classes: [] } });
-  await tab(page, "Where");
+  await tab(page, "Who");
   await expect(page.getByText("CTs can pick it in Deathmatch.")).toBeVisible();
   await page.getByText("Someone can't pick it?").click();
   const list = page.locator(".cl-checks");
   for (const t of ["It's on in Deathmatch.", "It's saved.", "Only CTs can pick it.", "Only 2 players on each team can have it.", "Your running game gets it with the next map."]) await expect(list).toContainText(t);
-  await expect(page.locator(".cl-note").filter({ hasText: "/class" }).first()).toBeVisible();
+  await expect(page.locator(".sk-how").filter({ hasText: "/class" })).toBeVisible();
 });
 
 test("a first gun from one of the game's", async ({ page }) => {
@@ -159,10 +159,10 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((graph = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph: { schema: "loner-strike/graph", version: 4, mode: { id: "mymode", name: "My mode", description: "" }, variables: [], comments: [], nodes: [], edges: [] } } })));
   await page.locator("button.cs-item").nth(1).click();
   const head = page.locator(".sk-head");
-  await expect(head).toContainText("Not in any mode yet");
+  await expect(page.locator(".sk-how")).toContainText("Not in any mode yet");
   // nowhere yet: no way into a game to look for it
   await expect(head.getByRole("button", { name: "Start a game" })).toHaveCount(0);
-  await head.getByRole("button", { name: "Add to a mode…" }).click();
+  await head.getByRole("button", { name: "Add to modes…" }).first().click();
   const sheet = page.getByRole("dialog");
   await expect(sheet.getByRole("checkbox").first()).not.toBeChecked();
   await expect(sheet.locator(".ps-row").first()).toContainText("My mode");

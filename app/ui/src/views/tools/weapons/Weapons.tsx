@@ -11,7 +11,7 @@ import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterGroup } from "../common/StudioKit";
+import { ModesLine, NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterGroup } from "../common/StudioKit";
 import { modeName } from "../../../gameText";
 import { STOCK } from "./stock";
 import { pickBase } from "./pickBase";
@@ -121,6 +121,7 @@ export default function Weapons() {
       return false;
     }
     let said = "";
+    const before = (saved ?? []).map((x) => x.name);
     if (JSON.stringify(l) !== JSON.stringify(saved)) {
       const r = await saveWeapons(l);
       if (r.error) {
@@ -150,7 +151,13 @@ export default function Weapons() {
     setEdits({});
     // (one that just went into a mode: how players get it there)
     const names = [...new Set(came.map((o) => o.weapon))].map((n) => [...l, ...(status.data?.installed ?? [])].find((x) => x.name === n)?.display || n);
-    if (!quiet) toast(names.length ? tx(came.every((o) => o.give === "spawn") ? "where.savedSpawn" : names.length > 1 ? "where.savedMany" : "where.saved", { name: names.join(", "), count: names.length }) : said || tx("saved"));
+    // (a new one that's in no mode: the way there)
+    const offer = (m: { id: string; offers: Offer[] }) => edits[m.id] ?? m.offers;
+    const fresh = l.filter((x) => !before.includes(x.name) && x.more?.part !== "1" && modes.data?.modes && !modes.data.modes.some((m) => offer(m).some((o) => o.weapon === x.name && o.give !== "off")));
+    const one = fresh.find((x) => x.name === w?.name) ?? fresh[0];
+    if (!quiet && one && !names.length)
+      toast(tr("toolsCommon:kit.savedOff", { name: one.display || one.name }), false, { label: tr("toolsCommon:kit.turnOn"), run: () => (setTab("weapons"), setInst(null), setSel(l.indexOf(one)), setChoosing(true)) }, 10_000);
+    else if (!quiet) toast(names.length ? tx(came.every((o) => o.give === "spawn") ? "where.savedSpawn" : names.length > 1 ? "where.savedMany" : "where.saved", { name: names.join(", "), count: names.length }) : said || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "weapons", "modes"] });
     return true;
   };
@@ -261,13 +268,15 @@ export default function Weapons() {
     });
   const tryIt = () =>
     run(tx("busy.giving"), async () => {
-      if (!w) return;
-      const r = await giveInGame(w.name);
+      const it = installed ?? w;
+      if (!it) return;
+      const r = await giveInGame(it.name);
       if (r.error) toast(serverText(r), true);
       else toast(r.message ? serverText(r, "message") : tx("given"));
     });
 
-  const loaded = !!w && !!live.data?.weapons?.includes(w.name);
+  const shown = installed ?? w;
+  const loaded = !!shown && !!live.data?.weapons?.includes(shown.name);
 
   const listKeys = (e: KeyboardEvent<HTMLUListElement>) => {
     const at = filtered.findIndex(({ i }) => i === sel);
@@ -281,7 +290,6 @@ export default function Weapons() {
     requestAnimationFrame(() => ul.querySelector<HTMLButtonElement>(`[data-i="${next}"]`)?.focus());
   };
 
-  const shown = installed ?? w;
   // (the preview gets numbers it can draw, whatever is being typed)
   const drawn = shown && safeWeapon(shown, st.limits);
   const drawnAll = (installed ? st.installed : list).map((x) => (x === shown ? drawn! : safeWeapon(x, st.limits)));
@@ -310,13 +318,15 @@ export default function Weapons() {
   // the modes it's on in, once it's saved: those whose list has it, and no others
   const modeList = (modes.data?.modes ?? []).map((m) => ({ ...m, offers: edits[m.id] ?? m.offers, name: modeName({ id: m.id, name: m.name }) }));
   const editMode = (id: string, offers: Offer[]) => setEdits((e) => ({ ...e, [id]: offers }));
-  const part = w?.more?.part === "1";
-  const inMode = (m: (typeof modeList)[number]) => !!w && m.offers.some((o) => o.weapon === w.name && o.give !== "off");
+  // (one from Community goes in modes like your own)
+  const it = shown;
+  const part = it?.more?.part === "1";
+  const inMode = (m: (typeof modeList)[number]) => !!it && m.offers.some((o) => o.weapon === it.name && o.give !== "off");
   const onIn = modeList.filter(inMode);
-  const offerFor = (list: Offer[]) => JSON.stringify(list.find((o) => o.weapon === w?.name));
+  const offerFor = (list: Offer[]) => JSON.stringify(list.find((o) => o.weapon === it?.name));
   /** its modes aren't what's saved */
-  const pending = !!w && ((onIn.length > 0 && !savedNames.includes(w.name)) || (modes.data?.modes ?? []).some((m) => changed.includes(m.id) && offerFor(m.offers) !== offerFor(edits[m.id])));
-  const isSaved = !!w && savedNames.includes(w.name) && !dirty;
+  const pending = !!it && ((onIn.length > 0 && !installed && !savedNames.includes(it.name)) || (modes.data?.modes ?? []).some((m) => changed.includes(m.id) && offerFor(m.offers) !== offerFor(edits[m.id])));
+  const isSaved = !!it && (!!installed || savedNames.includes(it.name)) && !dirty;
   const head = useHead({
     modes: modes.data?.modes ? modeList : null,
     onIn,
@@ -396,7 +406,7 @@ export default function Weapons() {
               {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
             </ul>
             {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
-            {choosing && w && <WeaponModes w={w} modes={modeList} onChange={editMode} onClose={() => setChoosing(false)} />}
+            {choosing && it && <WeaponModes w={it} modes={modeList} onChange={editMode} onClose={() => setChoosing(false)} />}
             {list.length + st.installed.length > st.limits.maxWeapons * 0.75 && (
               <p className="cs-note">
                 {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
@@ -427,8 +437,8 @@ export default function Weapons() {
           {shown ? (
             <>
               <section className="panel ws-show" aria-label={tx("preview")}>
-                <StudioHead name={shown.display || shown.name} state={installed ? null : head.state} action={installed ? null : head.action} />
-                {!installed && !part && onIn.length > 0 && <p className="sk-how">{tx(onIn.some((m) => m.offers.some((o) => o.weapon === w!.name && o.give === "buy")) ? "howBuy" : "howSpawn")}</p>}
+                <StudioHead name={shown.display || shown.name} state={head.state} action={head.action} />
+                {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.offers.some((o) => o.weapon === shown.name && o.give === "buy")) ? "howBuy" : "howSpawn")} />}
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                   <PreviewBoundary reset={JSON.stringify(shown)}>
                     <WeaponPreview w={drawn!} baseName={shownPicked?.base ?? "ak47"} all={drawnAll} />

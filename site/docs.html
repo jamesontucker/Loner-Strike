@@ -1702,7 +1702,7 @@ public on_spawn(id)
     <li><b>Make it.</b> Open <b>Tools › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Type a name and press <b>Make</b>.</li>
     <li><b>Change one thing.</b> On the right, open <b>Damage</b> and move the <b>Damage</b> slider up.</li>
     <li><b>Try it on the range.</b> In the middle, press <b>Fire</b>. The numbers are the damage it did. Nothing here touches your game.</li>
-    <li><b>Add it to a mode.</b> Press <b>Add to a mode…</b>, check <b>Classic</b>, then <b>Done</b>. A weapon is <b>off everywhere until you do this</b>.</li>
+    <li><b>Add it to a mode.</b> Press <b>Add to modes…</b> beside its name, check <b>Classic</b>, then <b>Done</b>. A weapon is <b>off everywhere until you do this</b>.</li>
     <li><b>Save</b>, at the bottom right.</li>
     <li><b>Play.</b> Press <b>Start a game</b>, pick Classic and any map. Already playing? Change the map: new weapons load with a map.</li>
     <li><b>Buy it.</b> In a buy zone, say <code>/weapons</code> in chat and pick it from the menu. It isn't in the game's own buy menu.</li>
@@ -1712,7 +1712,7 @@ public on_spawn(id)
   <div class="table"><table>
     <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
     <tbody>
-      <tr><td>"No custom weapons in this mode."</td><td><b>Add to a mode…</b>, the mode you're playing, then <b>Save</b> and change the map</td></tr>
+      <tr><td>"No custom weapons in this mode."</td><td><b>Add to modes…</b>, the mode you're playing, then <b>Save</b> and change the map</td></tr>
       <tr><td>The menu opens without it</td><td>Change the map. Still missing? Check <b>Who can buy it</b> isn't the other team</td></tr>
       <tr><td>"You're not in a buy zone."</td><td>Buy at your spawn, during the buy time, as with any gun</td></tr>
       <tr><td>It replaced my other gun</td><td>You carry <a href="#weapon-slots">one primary and one pistol</a></td></tr>
@@ -1808,7 +1808,7 @@ public on_spawn(id)
     <li><b>Look.</b> Type a name, and pick who they look like.</li>
     <li><b>Stats.</b> Move <b>Speed</b>, then press <b>Race a normal player</b> to see the difference.</li>
     <li><b>Abilities.</b> Press <b>+ Add an ability</b> and pick one, like <b>Freeze</b>. The ▶ beside it shows it in 3D.</li>
-    <li><b>Where it's used.</b> Press <b>Add to a mode…</b> and check a mode. A class is <b>off everywhere until you do this</b>.</li>
+    <li><b>Add it to a mode.</b> Press <b>Add to modes…</b> beside its name, check <b>Classic</b>, then <b>Done</b>. A class is <b>off everywhere until you do this</b>.</li>
     <li><b>Play it</b>, at the top right, saves the class and starts the game.</li>
     <li><b>Pick it.</b> In the game, choose it from the menu. <code>/class</code> in chat opens the menu again.</li>
   </ol>
@@ -1838,7 +1838,7 @@ public on_spawn(id)
       <tr><td><b>Stats</b></td><td>Health, armor, speed and jump. <b>Quick pick</b> sets them for you</td></tr>
       <tr><td><b>Weapons</b></td><td>What they start with, <a href="#weapon-studio">your own weapons</a> included. <b>Only these</b> takes the mode's weapons away. <b>More</b>: what they can't use</td></tr>
       <tr><td><b>Abilities</b></td><td><a href="#class-abilities">Powers on keys</a></td></tr>
-      <tr><td><b>Where it's used</b></td><td>Its modes. <b>More</b>: how many players at once, which bots pick it, zombies or humans, guards or prisoners</td></tr>
+      <tr><td><b>Who can pick it</b></td><td>Its team. <b>More</b>: how many players at once, which bots pick it, zombies or humans, guards or prisoners</td></tr>
     </tbody>
   </table></div>
   <h2 id="class-modes" data-short="Modes and sharing">Modes, bots and sharing</h2>
@@ -1848,7 +1848,7 @@ public on_spawn(id)
     <li>The <b>…</b> menu has <b>Send to servers…</b> (with the models, sounds and custom weapons they use) and <b>Share…</b> for <a href="#community">Community</a>.</li>
   </ul>
   <h2 id="class-not-there" data-short="Can't pick it?" data-keywords="missing not showing can't pick no classes in this mode">Someone can't pick it?</h2>
-  <p>On <b>Where it's used</b>, open <b>Someone can't pick it?</b> It checks everything in the way, with a button for most fixes. Usually it's not in that mode, isn't saved, or the map hasn't changed since. On a server, the class has to be sent there too.</p>
+  <p>On <b>Who can pick it</b>, open <b>Someone can't pick it?</b> It checks everything in the way, with a button for most fixes. Usually it's not in that mode, isn't saved, or the map hasn't changed since. On a server, the class has to be sent there too.</p>
   <h2 id="classes-how" data-short="Good to know">How classes work</h2>
   <ul>
     <li><b>The server does it all.</b> Online, a dash or double jump shows a moment late.</li>

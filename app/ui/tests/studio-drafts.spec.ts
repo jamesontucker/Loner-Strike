@@ -118,8 +118,8 @@ test("classes: what's changed in the modes waits for Save, comes back after a cr
   const { sent, kept } = await open(page, "classes");
   const sheet = page.getByRole("dialog");
   const look = async () => {
-    await page.getByRole("tab", { name: "Where" }).click();
-    await page.getByRole("button", { name: "Add to a mode…" }).click();
+    await page.getByRole("tab", { name: "Who" }).click();
+    await page.getByRole("button", { name: "Add to modes…" }).first().click();
   };
   await look();
   await sheet.getByRole("checkbox", { name: "Classic" }).check();
@@ -128,7 +128,7 @@ test("classes: what's changed in the modes waits for Save, comes back after a cr
   expect(sent.classModes).toEqual([]);
   // closed without saving
   await start(page, "classes");
-  await page.getByRole("tab", { name: "Where" }).click();
+  await page.getByRole("tab", { name: "Who" }).click();
   await expect(page.getByText("Nobody can pick it yet")).toBeVisible();
   await recover(page).click();
   await expect(page.getByText(/Everyone can pick it in Classic/)).toBeVisible();

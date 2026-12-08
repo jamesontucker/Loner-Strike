@@ -369,7 +369,7 @@
     "stats": "Stats",
     "weapons": "Weapons",
     "abilities": "Abilities",
-    "where": "Where it's used"
+    "where": "Who can pick it"
   },
   "stageAlone": "{{name}} in 3D. Drag to turn it.",
   "stageBeside": "{{name}} in 3D beside a normal player. Drag to turn the view.",
@@ -625,5 +625,17 @@
   "deletedNote": "{{name}} is deleted once you save.",
   "fileFor": "classes.ini for {{game}}",
   "sendNote": "Put your classes on your servers, with their models and sounds.",
-  "makeOneFirst": "Make a class first."
+  "makeOneFirst": "Make a class first.",
+  "modesIntro": "It's only in the modes you check. Players say /class to pick it.",
+  "pickIn": "How players get a class in {{mode}}",
+  "teamIn": "Who can have it in {{mode}}",
+  "pickAll": "For every class in this mode.",
+  "howPick": "In the game, say /class to pick it.",
+  "howGiven": "In the game, players are given it.",
+  "in": {
+    "pick_one": "{{name}} is in. It loads with the next map: players say /class to pick it.",
+    "pick_other": "{{name}} are in. They load with the next map: players say /class to pick them.",
+    "given_one": "{{name}} is in. It loads with the next map, and players are given it.",
+    "given_other": "{{name}} are in. They load with the next map, and players are given them."
+  }
 }

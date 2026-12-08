@@ -29,7 +29,7 @@ on screen; and it folds well (three columns, two with the cards behind a button,
 
 ## How it works now
 
-- **One class at a time, one step at a time**: Look, Stats, Weapons, Abilities, Where it's used (`tabs.ts`
+- **One class at a time, one step at a time**: Look, Stats, Weapons, Abilities, Who can pick it (`tabs.ts`
   says which field is where). Each holds its few settings; the rest is under More in the same tab, which
   says what's inside and opens by itself on something to fix.
 - **The picture never leaves** (`ClassStage`) and shows what the tab is about: the look by itself, speed and
@@ -47,7 +47,7 @@ on screen; and it folds well (three columns, two with the cards behind a button,
   game itself draws: the glow on someone frozen (blue), burning (orange), poisoned (green), marked or slowed (pale blue), going
   see-through, a grapple's rope, a blast, a scream's shaking screen (its victims'), and an ability's own
   effects. Nothing for speed, heal, aura, shield, power, armor, ammo or gravity.
-- **Where it's used** replaces the Modes page for one class. A mode's whole list and how it hands
+- **Add to modes…** (beside the name, as in Weapon Studio: common/ModesSheet) puts a class in modes. A mode's whole list and how it hands
   classes out is the studio's Modes tab (`ModesTab`), also opened from the mode's Change or More.
 - **A new class needs no dialog**: it's there at once with its name selected. Until it's first saved, its
   name in files follows the one typed.

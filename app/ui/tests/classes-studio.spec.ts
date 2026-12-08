@@ -188,7 +188,7 @@ test("make a class with a custom weapon and an ability, and save it", async ({ p
   await page.screenshot({ path: info.outputPath("classes-ability.png") });
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".tl-actionbar").getByRole("button", { name: /Saving…/ })).toBeVisible();
-  await expect(page.getByText("Saved 3 classes.")).toBeVisible();
+  await expect(page.locator(".toast", { hasText: "not in any mode yet" })).toBeVisible();
   const body = seen.save[0] as { classes: ReturnType<typeof cls>[] };
   const mine = body.classes.find((c) => c.name === "my_class")!;
   expect(mine.weapons).toBe("lsw:plasma");
@@ -245,15 +245,16 @@ test("a mode's class list: which classes, who may pick each, how players get one
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
   await ready(page);
-  await tab(page, "Where");
-  await page.getByRole("button", { name: "Add to a mode…" }).click();
+  await tab(page, "Who");
+  await page.getByRole("button", { name: "Add to modes…" }).first().click();
   await page.getByRole("dialog").getByRole("checkbox", { name: "Classic" }).check();
   await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
   // like everything else, kept by Save: said, and nothing sent till then
   const line = page.getByRole("tabpanel").getByText(/Everyone can pick it in Classic\./);
   await expect(line).toContainText("(once you save)");
   await expect(page.locator(".tl-actionbar")).toContainText("Unsaved changes");
-  await page.getByRole("button", { name: "Change how Classic gives out classes" }).click();
+  await page.locator(".tl-head").getByRole("button", { name: "Modes", exact: true }).click();
+  await page.getByTestId("studio-modes").getByRole("option", { name: /Classic/ }).click();
   // its whole list, on the Modes tab
   const sheet = page.getByTestId("studio-modes");
   await sheet.getByRole("button", { name: "Add classes…" }).click();
@@ -264,7 +265,7 @@ test("a mode's class list: which classes, who may pick each, how players get one
   await sheet.getByRole("button", { name: "Each round" }).click();
   await page.screenshot({ path: info.outputPath("classes-modes.png") });
   await page.locator(".tools-crumbs").getByRole("button", { name: "Back" }).click();
-  await expect(page.locator(".cl-on li")).toContainText("Only Terrorists in this mode.");
+  await expect(page.locator(".cl-line")).toContainText("Terrorists are given it in Classic.");
   expect(seen.modes).toEqual([]);
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => seen.modes.length).toBe(1);
@@ -274,10 +275,12 @@ test("a mode's class list: which classes, who may pick each, how players get one
   await expect(page.locator(".tl-actionbar")).not.toContainText("Unsaved changes");
   // who can pick it is for every mode it's in: Terrorists only goes, with the save
   await page.getByRole("group", { name: "Who can pick it" }).getByRole("button", { name: "CTs" }).click();
-  await expect(page.locator(".cl-on li")).not.toContainText("Only Terrorists");
+  await expect(page.locator(".cl-line")).toContainText("CTs are given it in Classic.");
   await page.getByRole("button", { name: "Undo changes" }).click();
-  await expect(page.locator(".cl-on li")).toContainText("Only Terrorists");
-  await page.getByRole("button", { name: "Take it out of Classic" }).click();
+  await expect(page.locator(".cl-line")).toContainText("Terrorists are given it in Classic.");
+  await page.getByRole("button", { name: "On in Classic" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "Classic" }).uncheck();
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
   await expect(page.getByText("Nobody can pick it yet")).toBeVisible();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => seen.modes.length).toBe(2);
@@ -395,7 +398,7 @@ test("the picture: abilities play, run and jump against a normal player, what it
   await expect(range.getByRole("status")).toContainText(/a stock player 45/);
   await tab(page, "Weapons");
   await expect(range.getByRole("status")).toHaveText("Spawns with Knife, USP");
-  await tab(page, "Where");
+  await tab(page, "Who");
   await expect(page.getByRole("img", { name: /The menu players pick a class from: Scout/ })).toBeVisible();
   expect(errors).toEqual([]);
 });

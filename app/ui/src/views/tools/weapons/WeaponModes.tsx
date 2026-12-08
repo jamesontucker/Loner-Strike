@@ -1,10 +1,8 @@
 // The modes a custom weapon is on in: all of the game's, yours first, several at once. In each it's bought
 // at its own price by either side (its own "who can buy it"), unless changed here. Like everything in the studio, it waits for Save.
 
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { PickSheet } from "../common/PickSheet";
-import { listGraphs } from "../studio/studioApi";
+import { ModesSheet } from "../common/ModesSheet";
 import type { ModeOffers, Offer, Weapon } from "./weaponsApi";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
@@ -29,8 +27,6 @@ export function Tune({ o, cost, name, onChange }: { o: Offer; cost: number; name
 }
 
 export function WeaponModes({ w, modes, onChange, onClose }: { w: Weapon; /** as they'll be once it's saved, with the names people see */ modes: ModeOffers[]; onChange: (mode: string, offers: Offer[]) => void; onClose: () => void }) {
-  const graphs = useQuery({ queryKey: ["tools", "studio", "graphs"], queryFn: () => listGraphs(), staleTime: 30_000, retry: false });
-  const mine = new Set((Array.isArray(graphs.data?.graphs) ? graphs.data.graphs : []).map((g) => g.id));
   const on = modes.filter((m) => m.offers.some((o) => o.weapon === w.name && o.give !== "off")).map((m) => m.id);
   // (one that's nowhere yet starts with the modes it says it's made for)
   const made = w.modes.split(/[\s,]+/).filter((id) => modes.some((m) => m.id === id));
@@ -40,24 +36,20 @@ export function WeaponModes({ w, modes, onChange, onClose }: { w: Weapon; /** as
     return o && o.give !== "off" ? o : { weapon: w.name, price: o?.price ?? null, team: o?.team ?? null, give: "buy" };
   };
   const name = (id: string) => modes.find((m) => m.id === id)?.name ?? id;
-  const done = async (picked: string[]) => {
+  const done = (picked: string[]) => {
     for (const m of modes) {
       const was = m.offers.find((o) => o.weapon === w.name), want = picked.includes(m.id) ? offerIn(m.id) : undefined;
       if (JSON.stringify(want) === JSON.stringify(was && was.give !== "off" ? was : undefined)) continue;
       // (in its place in the list, or at the end)
       onChange(m.id, want ? (was ? m.offers.map((o) => (o.weapon === w.name ? want : o)) : [...m.offers, want]) : m.offers.filter((o) => o.weapon !== w.name));
     }
-    return true;
   };
   return (
-    <PickSheet
-      title={tx("where.title", { name: w.display || w.name })}
-      intro={`${tx("where.intro")} ${tr("classes:keptOnSave")}`}
-      items={[...modes].sort((a, b) => Number(mine.has(b.id)) - Number(mine.has(a.id))).map((m) => ({ id: m.id, name: name(m.id), group: tr(`toolsCommon:kit.${mine.has(m.id) ? "yourModes" : "gameModes"}`) }))}
+    <ModesSheet
+      name={w.display || w.name}
+      intro={tx("where.intro")}
+      modes={modes}
       start={on.length ? on : made}
-      empty={tx("modes.none")}
-      busyLabel={tx("busy.saving")}
-      saveLabel={tr("classes:done")}
       row={(id) => <Tune o={offerIn(id)} cost={w.cost} name={name(id)} onChange={(o) => setTuned({ ...tuned, [id]: o })} />}
       onSave={done}
       onClose={onClose}

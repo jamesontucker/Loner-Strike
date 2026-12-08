@@ -15,14 +15,14 @@ import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { errorText, post, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
-import { PickSheet } from "../common/PickSheet";
-import { listGraphs } from "../studio/studioApi";
+import { AddToModes, ModesChip, ModesLine } from "../common/StudioKit";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, listsOf, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeLists, type Problem, type Status } from "./classesApi";
 import { ClassList, Face } from "./ClassList";
 import { ClassStage, type MenuRow, type StageHandle } from "./ClassStage";
 import { Editor } from "./Editor";
+import { ClassModes, type Tuned } from "./ClassModes";
 import { ModesTab } from "./ModesTab";
 import { Gallery } from "./parts";
 import { PlaySheet } from "./PlaySheet";
@@ -96,9 +96,6 @@ export default function Classes() {
   const live = useQuery({ queryKey: ["tools", "classes", "live"], queryFn: ({ signal }) => liveStatus(signal), refetchOnWindowFocus: true, staleTime: 5_000, retry: false });
   // which modes have it: without one, players never see it
   const modes = useQuery({ queryKey: ["tools", "classes", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
-  // (your own modes come first)
-  const graphs = useQuery({ queryKey: ["tools", "studio", "graphs"], queryFn: () => listGraphs(), staleTime: 30_000, retry: false });
-  const mine = new Set((Array.isArray(graphs.data?.graphs) ? graphs.data.graphs : []).map((g) => g.id));
   const [tab, setTab] = useState<TabId>("look");
   // (the Modes tab is a step of its own, so Back and the crumbs go between the two; the edits stay)
   const [part, setPart] = useState<"classes" | "modes">(useToolArg() === MODES ? "modes" : "classes");
@@ -172,6 +169,7 @@ export default function Classes() {
       return false;
     }
     let said = "";
+    const before = (saved ?? []).map((x) => x.name);
     if (JSON.stringify(l) !== JSON.stringify(saved)) {
       const r = await saveClasses(l);
       if (r.error) {
@@ -186,7 +184,14 @@ export default function Classes() {
       } else reset(await qc.fetchQuery({ queryKey: ["tools", "classes"], queryFn: ({ signal }) => classStatus(signal) }));
     }
     const have = new Set([...l, ...(status.data?.installed ?? [])].map((x) => x.name));
+    const came = new Set<string>();
+    let picked = false;
     for (const m of changedModes(e)) {
+      for (const x of e[m.id].classes)
+        if (!m.classes.some((y) => y.class === x.class)) {
+          came.add(x.class);
+          picked ||= e[m.id].pick === "menu";
+        }
       // (a class that's gone can't be in a list)
       const lists = { ...e[m.id], classes: e[m.id].classes.filter((x) => have.has(x.class)) };
       const r = await saveModeClasses({ mode: m.id, ...lists });
@@ -201,7 +206,12 @@ export default function Classes() {
       if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
     }
     setEdits({});
-    if (!quiet) toast(said || tx("saved"));
+    // (a new one that's in no mode: the way there)
+    const fresh = l.filter((x) => !before.includes(x.name) && modes.data?.modes && !modes.data.modes.some((m) => (e[m.id] ?? m).classes.some((y) => y.class === x.name)));
+    const one = fresh.find((x) => x.name === c?.name) ?? fresh[0];
+    if (!quiet && one) toast(kit("savedOff", { name: one.display || one.name }), false, { label: kit("turnOn"), run: () => (setPart("classes"), setInst(null), setSel(l.indexOf(one)), setSheet("modes")) }, 10_000);
+    // (one that just went into a mode: how players get it there)
+    else if (!quiet) toast(came.size ? tx(picked ? "in.pick" : "in.given", { count: came.size, name: [...came].map((n) => [...l, ...(status.data?.installed ?? [])].find((x) => x.name === n)?.display || n).join(", ") }) : said || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
     return true;
   };
@@ -246,10 +256,11 @@ export default function Classes() {
   const inIds = (modeList ?? []).filter((m) => shown && m.classes.some((x) => x.class === shown.name)).map((m) => m.id);
   const onIn = (modeList ?? []).filter((m) => inIds.includes(m.id) && (!only.length || only.includes(m.id)));
   /** The modes this class is in: exactly these. */
-  const setModes = (ids: string[]) => {
+  const setModes = (to: Record<string, Tuned>) => {
     if (!shown) return;
+    const ids = Object.keys(to);
     const came = ids.filter((id) => !inIds.includes(id));
-    for (const id of came) editMode(id, (l) => ({ ...l, classes: [...l.classes, { class: shown.name, team: "any" }] }));
+    for (const id of ids) editMode(id, (l) => ({ ...l, pick: to[id].pick, classes: came.includes(id) ? [...l.classes, { class: shown.name, team: to[id].team }] : l.classes.map((x) => (x.class === shown.name ? { ...x, team: to[id].team } : x)) }));
     for (const id of inIds) if (!ids.includes(id)) editMode(id, (l) => ({ ...l, classes: l.classes.filter((x) => x.class !== shown.name) }));
     // (its own "only in these modes" mustn't keep it out)
     const more = only.length ? came.filter((id) => !only.includes(id)) : [];
@@ -480,16 +491,12 @@ export default function Classes() {
                     {tx("newShort")}
                   </button>
                   <h3 title={nameOf(shown)}>{nameOf(shown)}</h3>
-                  {modeList && (
-                    <button type="button" className={`sk-state cl-state${onIn.length ? " on" : ""}`} title={tx("tab.where")} onClick={() => setTab("where")}>
-                      <i className="sk-dot" aria-hidden="true" />
-                      {onIn.length === 0 ? tx("state.off") :  onIn.length === modeList.length ? kit("onAll") : onIn.length === 1 ? kit("onOne", { mode: onIn[0].name }) : kit("onSome", { count: onIn.length })}
-                      {onIn.length > 0 && pending && ` ${tx("state.soon")}`}
-                    </button>
-                  )}
+                  {modeList && <ModesChip className="cl-state" modes={modeList} onIn={onIn} pending={onIn.length > 0 && pending} onClick={() => setSheet("modes")} />}
                   <div className="cl-acts">
-                    <BusyButton className={`btn cl-playit${dirty ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx(dirty ? "play.saveButton" : "play.button")}</>} busyLabel={working ?? ""} onClick={play} />
+                    {modeList && <AddToModes className="btn cl-addto" on={onIn.length > 0} busy={!!working} onClick={() => setSheet("modes")} />}
+                    <BusyButton className={`btn cl-playit${dirty || !onIn.length ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx(dirty ? "play.saveButton" : "play.button")}</>} busyLabel={working ?? ""} onClick={play} />
                   </div>
+                  {modeList && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.pick === "menu") ? "howPick" : "howGiven")} />}
                 </header>
                 <ClassStage ref={stage} c={shown} tab={tab} caption={spawnsWith} menu={menuOf(onIn.find((m) => m.id === menuMode) ?? onIn[0])} onFlat={() => setFlat(true)} />
                 <Editor
@@ -514,7 +521,6 @@ export default function Classes() {
                       pending={pending}
                       onEveryone={everyone}
                       onSave={save}
-                      onRemove={(id) => setModes(inIds.filter((x) => x !== id))}
                       onMode={(id) => (id && setMenuMode(id), setPart("modes"))}
                       onServers={c && !st.server ? () => onceSaved(() => setSheet("send")) : undefined}
                     />
@@ -546,19 +552,7 @@ export default function Classes() {
       )}
       {sheet === "send" && <SendClasses own={savedNames} start={c?.name} onClose={() => setSheet("")} />}
       {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
-      {sheet === "modes" && shown && modeList && (
-        <PickSheet
-          title={tx("modesFor", { name: nameOf(shown) })}
-          items={[...modeList].sort((x, y) => Number(mine.has(y.id)) - Number(mine.has(x.id))).map((m) => ({ id: m.id, name: m.name, group: kit(mine.has(m.id) ? "yourModes" : "gameModes") }))}
-          start={inIds}
-          empty={tx("modes.none")}
-          busyLabel={tx("busy.saving")}
-          saveLabel={tx("done")}
-          intro={tx("keptOnSave")}
-          onSave={async (ids) => (setModes(ids), true)}
-          onClose={() => setSheet("")}
-        />
-      )}
+      {sheet === "modes" && shown && modeList && modes.data && <ClassModes c={shown} own={!installed} modes={modeList} picks={modes.data.picks} start={inIds} onSave={setModes} onClose={() => setSheet("")} />}
 
       <ActionBar
         dirty={dirty}
