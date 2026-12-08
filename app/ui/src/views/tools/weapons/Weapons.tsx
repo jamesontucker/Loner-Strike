@@ -8,7 +8,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEven
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { DOCS_URL } from "../../DocsLink";
-import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
+import { BusyButton, Info, LoadError, Segmented, Sheet, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { AddToModes, ItemRow, ModesChip, ModesLine, NewSheet, PlayIt, PreviewBoundary, Starters, StudioHead, type StarterGroup } from "../common/StudioKit";
@@ -76,6 +76,8 @@ export default function Weapons() {
   const [sending, setSending] = useState(false);
   const [making, setMaking] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  /** the weapons in a sheet (a narrow window) */
+  const [listing, setListing] = useState(false);
   /** one just made here (its name): the name is ready to be typed */
   const [fresh, setFresh] = useState("");
   /** made here with a logic graph, which goes by their names */
@@ -382,6 +384,60 @@ export default function Weapons() {
   const byNow = !onIn.length || onIn.some((m) => m.offers.some((o) => o.weapon === it?.name && o.give === "buy")) ? "howBuy" : "howSpawn";
   const shownPicked = installed ? installed.picked : w ? (pickBase(safeWeapon(w, st.limits), st.bases) ?? pickedOf(w.name)) : undefined;
 
+  const weaponList = (
+    <>
+            <button type="button" className="btn cs-new" onClick={() => (setListing(false), setMaking(true))}>
+              {tx("newWeapon")}
+            </button>
+            {(list.length > 8 || q) && <input className="search" type="search" placeholder={tx("search")} aria-label={tx("searchWeapons")} value={q} onChange={(e) => setQ(e.target.value)} />}
+            <ul role="listbox" aria-label={tx("weapons")} onKeyDown={listKeys}>
+              {filtered.map(({ x, i }) => {
+                const err = problems.some((p) => p.error && p.at === x.name);
+                return (
+                  <li key={x.name + i}>
+                    <button type="button" role="option" data-i={i} title={x.name} tabIndex={i === sel ? 0 : -1} aria-selected={!inst && i === sel} className={`cs-item${!inst && i === sel ? " on" : ""}`} onClick={() => (setInst(null), setSel(i), setListing(false))}>
+                      <span className="cs-item-name">
+                        <strong>{x.display || x.name}</strong>
+                        <span className="muted">
+                          {x.more?.kind === "item" ? tx("layer.word.item") : x.more?.part === "1" ? tx("partTag") : tx(`class.${x.class}`)}
+                        </span>
+                      </span>
+                      {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : !savedNames.includes(x.name) ? <span className="cs-tag own">{tx("tagNew")}</span> : null}
+                    </button>
+                  </li>
+                );
+              })}
+              {list.length === 0 && <li className="muted cs-none">{tx("noneYet")}</li>}
+              {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
+            </ul>
+            {list.length + st.installed.length > st.limits.maxWeapons * 0.75 && (
+              <p className="cs-note">
+                {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
+              </p>
+            )}
+            {st.installed.length > 0 && (
+              <div className="cs-placed cs-installed" role="group" aria-label={tx("community")}>
+                <h4>
+                  {tx("community")} <Info text={tx("communityInfo")} />
+                </h4>
+                <ul role="listbox" aria-label={tx("community")}>
+                  {st.installed.map((x) => (
+                    <li key={x.name}>
+                      <button type="button" role="option" aria-selected={inst === x.name} className={`cs-item${inst === x.name ? " on" : ""}`} onClick={() => (setInst(x.name), setListing(false))}>
+                        <span className="cs-item-name">
+                          <strong>{x.display}</strong>
+                          <span className="muted">{x.name}</span>
+                        </span>
+                        <span className="cs-tag">{tx("tagCommunity")}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+    </>
+  );
+
   return (
     <div className="cs ws tl-page">
       <DraftBanner<{ game?: string; list?: Weapon[]; modes?: Record<string, Offer[]> }>
@@ -419,63 +475,25 @@ export default function Weapons() {
       {tab === "weapons" && (
         <div className="ws-grid">
           <aside className="panel cs-list" aria-label={tx("weapons")}>
-            <button type="button" className="btn cs-new" onClick={() => setMaking(true)}>
-              {tx("newWeapon")}
-            </button>
-            {(list.length > 8 || q) && <input className="search" type="search" placeholder={tx("search")} aria-label={tx("searchWeapons")} value={q} onChange={(e) => setQ(e.target.value)} />}
-            <ul role="listbox" aria-label={tx("weapons")} onKeyDown={listKeys}>
-              {filtered.map(({ x, i }) => {
-                const err = problems.some((p) => p.error && p.at === x.name);
-                return (
-                  <li key={x.name + i}>
-                    <button type="button" role="option" data-i={i} title={x.name} tabIndex={i === sel ? 0 : -1} aria-selected={!inst && i === sel} className={`cs-item${!inst && i === sel ? " on" : ""}`} onClick={() => (setInst(null), setSel(i))}>
-                      <span className="cs-item-name">
-                        <strong>{x.display || x.name}</strong>
-                        <span className="muted">
-                          {x.more?.kind === "item" ? tx("layer.word.item") : x.more?.part === "1" ? tx("partTag") : tx(`class.${x.class}`)}
-                        </span>
-                      </span>
-                      {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : !savedNames.includes(x.name) ? <span className="cs-tag own">{tx("tagNew")}</span> : null}
-                    </button>
-                  </li>
-                );
-              })}
-              {list.length === 0 && <li className="muted cs-none">{tx("noneYet")}</li>}
-              {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
-            </ul>
-            {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
-            {choosing && it && <WeaponModes w={it} modes={modeList} onChange={editMode} onClose={() => setChoosing(false)} />}
-            {list.length + st.installed.length > st.limits.maxWeapons * 0.75 && (
-              <p className="cs-note">
-                {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
-              </p>
-            )}
-            {st.installed.length > 0 && (
-              <div className="cs-placed cs-installed" role="group" aria-label={tx("community")}>
-                <h4>
-                  {tx("community")} <Info text={tx("communityInfo")} />
-                </h4>
-                <ul role="listbox" aria-label={tx("community")}>
-                  {st.installed.map((x) => (
-                    <li key={x.name}>
-                      <button type="button" role="option" aria-selected={inst === x.name} className={`cs-item${inst === x.name ? " on" : ""}`} onClick={() => setInst(x.name)}>
-                        <span className="cs-item-name">
-                          <strong>{x.display}</strong>
-                          <span className="muted">{x.name}</span>
-                        </span>
-                        <span className="cs-tag">{tx("tagCommunity")}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {weaponList}
           </aside>
 
           {shown ? (
             <>
-              <section className="panel ws-show" aria-label={tx("preview")}>
+              <div className="ws-head">
                 <StudioHead
+                  before={
+                    <>
+                      <button type="button" className="btn ws-switch" aria-haspopup="dialog" onClick={() => setListing(true)}>
+                        <strong>{shown.display || shown.name}</strong>
+                        <span aria-hidden="true">▾</span>
+                        <span className="sr-only">{tx("otherWeapons")}</span>
+                      </button>
+                      <button type="button" className="btn ws-switch" onClick={() => setMaking(true)}>
+                        {tr("classes:newShort")}
+                      </button>
+                    </>
+                  }
                   name={shown.display || shown.name}
                   state={
                     part ? (
@@ -497,6 +515,8 @@ export default function Weapons() {
                 <ItemRow name={shown.display || shown.name} busy={!!working} onDuplicate={installed ? undefined : () => w && void addFrom(w, true)} onRemove={installed ? undefined : () => void remove()}>
                   {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(byNow)} />}
                 </ItemRow>
+              </div>
+              <section className="panel ws-show" aria-label={tx("preview")}>
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                   <PreviewBoundary reset={JSON.stringify(shown)}>
                     <WeaponPreview w={drawn!} baseName={shownPicked?.base ?? "ak47"} all={drawnAll} />
@@ -551,6 +571,21 @@ export default function Weapons() {
       )}
 
       {playing && it && <PlaySheet name={it.display || it.name} how={tx(byNow)} switchLabel={tx("giveNow")} modes={modeList} on={(part ? modeList : onIn).map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={() => void run(tx("busy.giving"), give)} onClose={() => setPlaying(false)} />}
+      {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
+      {choosing && it && <WeaponModes w={it} modes={modeList} onChange={editMode} onClose={() => setChoosing(false)} />}
+      {listing && (
+        <Sheet label={tx("weapons")} onClose={() => setListing(false)}>
+          <div className="sheet-body cs-list ws-listing">
+            <h2>{tx("weapons")}</h2>
+            {weaponList}
+            <div className="row">
+              <button type="button" className="btn" onClick={() => setListing(false)}>
+                {tr("classes:close")}
+              </button>
+            </div>
+          </div>
+        </Sheet>
+      )}
       {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
       <ActionBar
         dirty={dirty}

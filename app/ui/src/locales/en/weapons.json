@@ -828,5 +828,6 @@
   "giveNow": "Get it without restarting",
   "blank": "A blank gun",
   "blankNote": "A plain rifle. Change what you want.",
-  "blankName": "My weapon"
+  "blankName": "My weapon",
+  "otherWeapons": "Pick another weapon"
 }

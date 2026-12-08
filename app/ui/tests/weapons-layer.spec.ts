@@ -22,6 +22,8 @@ export const WEAPONS = [
 ];
 
 test.beforeEach(async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   await openSections(page);
   await page.route("**/api/**", (r) => json(r, {}));
   await page.route("**/api/tools/weapons", (r) =>

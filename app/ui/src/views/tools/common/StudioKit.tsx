@@ -113,9 +113,10 @@ export function ItemRow({ name, full, busy, onDuplicate, onRemove, children }: {
 }
 
 /** The name of what's on show, where it's on, and the one thing to do next. */
-export function StudioHead({ name, state, action }: { name: string; state?: ReactNode; action?: ReactNode }) {
+export function StudioHead({ name, before, state, action }: { name: string; /** the others, where there's no room for a list (instead of the name) */ before?: ReactNode; state?: ReactNode; action?: ReactNode }) {
   return (
     <header className="sk-head">
+      {before}
       <h3 title={name}>{name}</h3>
       {state}
       {action && <div className="sk-act">{action}</div>}

@@ -5,6 +5,11 @@ import { fakeModels } from "./range-models";
 import { expect, test, type Page } from "@playwright/test";
 import { classStatus, fakeStudios, weaponStatus } from "./studio-fakes";
 
+test.beforeEach(async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
+});
+
 type Kept = { name: string; data: { game?: string; mode?: string; list?: unknown } };
 async function open(page: Page, studio: string) {
   const sent = await fakeStudios(page, { weapons: weaponStatus(), classes: classStatus() });

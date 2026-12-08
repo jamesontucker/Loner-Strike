@@ -9,7 +9,7 @@ async function open(page: Page, studio: string, o: Parameters<typeof fakeStudios
   const sent = await fakeStudios(page, o);
   await fakeModels(page);
   await page.goto(`/tools-dev.html?open=${studio}`);
-  await expect(page.locator(studio === "classes" ? ".cl-first, .cl-tabs" : ".cs-new").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(studio === "classes" ? ".cl-first, .cl-tabs" : ".ws-grid").first()).toBeVisible({ timeout: 30_000 });
   return sent;
 }
 const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
@@ -119,6 +119,8 @@ test("someone can't pick it: the reasons, in a line and one by one", async ({ pa
 });
 
 test("a first gun from one of the game's", async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [], installed: [] }) });
   await expect(page.getByText("Make your first weapon")).toBeVisible();
   await page.getByRole("combobox", { name: /Copy one of the game's guns/ }).selectOption("awp");
@@ -151,6 +153,8 @@ test("chain lightning: every link's beam is drawn, whatever the hit effects", as
 });
 
 test("a weapon is off until it's added to a mode: several at once, fine-tuned, and the Modes tab shows what's on", async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { live: { running: false } });
   // a mode of your own comes first
   await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [{ id: "mymode", name: "My mode", modified: 0, installed: true }] } }));
@@ -199,6 +203,8 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
 });
 
 test("a weapon's Play it is the class's: saves, turns it on in the mode picked and starts the game", async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { weapons: weaponStatus({ installed: [] }), live: { running: false } });
   await page.locator("button.cs-item").nth(1).click();
   await page.locator('[data-section="look"]').getByRole("textbox").fill("Boom");

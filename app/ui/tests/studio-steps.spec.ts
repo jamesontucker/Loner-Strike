@@ -96,6 +96,8 @@ test("Creature Studio and a Game Mode Studio mode: the breadcrumb goes back too"
 });
 
 test("a new weapon from a template that names its gun keeps it, till its kind changes", async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [], templates: [weapon("translocator", { display: "Translocator", base: "deagle", class: "pistol", fire_mode: "semi", rate: 0.6, more: { on_secondary: "teleport telefrag=1" } })] }) });
   await page.getByRole("button", { name: /New weapon/ }).first().click();
   await page.locator(".sheet").last().locator('[data-starter="translocator"]').click();
@@ -109,6 +111,8 @@ test("a new weapon from a template that names its gun keeps it, till its kind ch
 });
 
 test("a new weapon: only its name and kind are open, and Works like is Automatic", async ({ page }, info) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [weapon("old", { display: "Old one", base: "deagle", class: "pistol" })], templates: [weapon("hook", { display: "Hook", base: "deagle", class: "pistol", projectile: "bolt", more: { on_stick: "grapple speed=900 time=4", fx_fire: "smoke count=2" } })] }) });
   const opened = () => page.locator(".ws-traits details[open]").evaluateAll((d) => d.map((x) => x.getAttribute("data-section")));
   const like = page.getByRole("combobox", { name: "Works like" });
@@ -259,6 +263,8 @@ test("Game Mode Studio keeps weapons' logic apart from the modes", async ({ page
 });
 
 test("both studios have the same save bar, and Duplicate and Remove beside the name: Remove asks, and waits for Save", async ({ page }, info) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons");
   for (const [tool, key, name] of [["weapons", "weapons", "Field rifle"], ["classes", "classes", "Scout"]] as const) {
     if (tool === "classes") await page.goto("/tools-dev.html?open=classes");
@@ -372,6 +378,8 @@ test("adding to a mode is the same in both studios: four clicks, or from the toa
 });
 
 test("a new weapon is made at once, like a class: a card or a blank one, named in the form", async ({ page }, info) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons");
   await page.getByRole("button", { name: /New weapon/ }).click();
   const sheet = page.getByRole("dialog");
@@ -397,4 +405,24 @@ test("a new weapon is made at once, like a class: a card or a blank one, named i
   await page.locator('[data-section="look"]').getByRole("textbox").fill("Other");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => (sent.weapons[1]?.weapons as { name: string }[] | undefined)?.at(-1)?.name).toBe("little_boomer");
+});
+
+test("a narrow window keeps the range beside the form, with the weapons behind a button", async ({ page }, info) => {
+  await open(page, "weapons");
+  for (const [w, h] of [[1440, 900], [1180, 760], [1024, 680], [900, 640], [800, 600], [390, 800]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await expect(page.locator(".rg-view")).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: info.outputPath(`narrow-${w}.png`) });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    const show = (await page.locator(".ws-show").boundingBox())!, form = (await page.locator(".ws-traits").boundingBox())!;
+    if (w > 820) expect(form.x).toBeGreaterThanOrEqual(show.x + show.width);
+    const out = await page.locator(".ws-show, .ws-traits, .ws-head").evaluateAll((l) => l.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.className));
+    expect(out, String(w)).toEqual([]);
+  }
+  await page.setViewportSize({ width: 1024, height: 680 });
+  await page.locator(".ws-switch").first().click();
+  await page.getByRole("dialog").getByRole("option", { name: /Pump shotgun/ }).click();
+  await expect(page.locator(".ws-switch strong")).toHaveText("Pump shotgun");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });

@@ -5,6 +5,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { fakeModels } from "./range-models";
 import { classStatus, fakeStudios, weapon, weaponStatus } from "./studio-fakes";
 
+test.beforeEach(async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
+});
+
 type Copy = { id: string; tool: string; name: string; time: number; data: unknown };
 
 /** The app's recovery copies (tools/drafts.rs): one for each page that keeps them. */
