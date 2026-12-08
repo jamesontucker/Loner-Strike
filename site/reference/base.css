@@ -155,6 +155,8 @@ details.prov p { margin: 0; padding: 0 14px 12px; }
   .table td:first-child { margin-bottom: 2px; }
   .table thead { display: none; }
 }
+/* a screenshot still to be taken (see the SCREENSHOT comment over it) */
+.shot-todo { margin: 16px 0 20px; padding: 44px 20px; text-align: center; color: var(--faint); border: 2px dashed var(--panel-2); border-radius: 3px; }
 figure.shot { margin: 16px 0 20px; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 3px; background: #23271c; box-shadow: var(--raised), 0 14px 40px rgba(0,0,0,.3); }
 figure.shot figcaption { margin-top: 8px; color: var(--faint); font-size: 15px; }

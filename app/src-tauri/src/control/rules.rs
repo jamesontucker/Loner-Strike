@@ -97,6 +97,7 @@ pub fn check(a: &Ask, known_setting: &dyn Fn(&str, &str) -> bool) -> Verdict {
             ["api", "extras"]
             | ["api", "welcome"]
             | ["api", "modevote"]
+            | ["api", "chatwords"]
             | ["api", "scrim"]
             | ["api", "servercontent"]
             | ["api", "gb", "browse"]
@@ -155,7 +156,7 @@ pub fn check(a: &Ask, known_setting: &dyn Fn(&str, &str) -> bool) -> Verdict {
 
         // ---- the server's setup ----------------------------------------------------
         ("POST", ["api", "extras", "rotation"] | ["api", "extras", "schedule"] | ["api", "extras", "settings"]) => admins(),
-        ("POST", ["api", "welcome"] | ["api", "modevote"] | ["api", "scrim", "settings"] | ["api", "scrim", "action"]) => admins(),
+        ("POST", ["api", "welcome"] | ["api", "modevote"] | ["api", "chatwords"] | ["api", "scrim", "settings"] | ["api", "scrim", "action"]) => admins(),
         // maps only: other downloads (skins, sounds...) go into the owner's own game
         ("POST", ["api", "gb", "install"] | ["api", "gb", "uninstall"]) => {
             // (no section is maps; anything else, null included, isn't)

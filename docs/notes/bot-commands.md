@@ -60,6 +60,48 @@ To see how a line is read: `gm_botchat_parse "<line>"` in the server console.
 | kys | answered as banter | kys / go die / kill yourself |
 | money, gun, hp, armor, kills | about itself | money? / what gun do you have / how much hp |
 | left, seen, whereyou, bomb, whohas, theirs, sure | about the game | how many left / where are they / who has an awp |
+
+# Jailbreak
+
+In Jailbreak the warden's own lines (`jail_parse` in `gm_botchat`, done by `jb_spoken` in `gm_jail`) are read
+first: typed in either chat or said out loud, both sides hear them. `gm_botchat_jail "<line>"` shows how one is
+read. Not orders: questions, "i'll ...", "if / when ...", "he said ...", "don't ..." (but "don't move"), and
+anything a prisoner says. `gm_botchat_selftest` has the wordings and the ones that mustn't count.
+
+- **Who**: everyone; a name; "you two", "you three", "hey you" (who he's looking at); "everybody except X".
+- **When**: "on three", "when i say go" (then "go" or "three"), "in five seconds".
+- **Two in a line**: "go to the yard and line up": the second once they've done the first.
+
+| The warden says | What happens | Examples |
+|---|---|---|
+| open | opens the cells | open the cells / let them out |
+| out | opens them, and they come out | everyone out / get out of your cells |
+| cells | back in their cells | go back to your cells |
+| follow, come | after him; to him | follow me / come here / gather around me |
+| stay | they freeze | freeze / don't move / stop right there |
+| go to | where he's looking; the pool, the yard by name | go over there / everyone go to the pool |
+| line up | in a row before him, or along the wall he's looking at | line up / get up against that wall |
+| crouch, stand, jump | where they stand | get down / on your knees / stand up / jump up and down |
+| face away, look | away from him, at him, up, down | face the wall / turn around / look at me / hands up |
+| drop | knife out, eyes down | drop your weapons / knives away |
+| spin, dance | for a few seconds | spin around / everybody dance |
+| freeday | a freeday (for the ones named) | it's a freeday / do whatever you want |
+| games | race, boxing, Simon Says, red light green light, hide and seek, last to react | let's play Simon says / race to the pool / you two box |
+| last one, first one | a race, or last to react; the first one wins | last one there dies / first one to jump wins |
+| Simon says | a call (starts the game); without it, a trick | Simon says crouch / jump |
+| red light, green light | calls it himself, in the game | green light! |
+| stop, cancel | ends the game; no orders | stop / game over / cancel / never mind |
+| X is a rebel | kill on sight | Bob is a rebel |
+
+Any person who's a guard, to the guard bots ("guards, ...", a guard's name; just said, when he isn't the warden):
+cover the cells, watch that door, follow me, come here, hold your position, hold your fire (30 s: not at armed
+rebels), kill the rebel (X), as you were.
+
+A bot is the warden: "warden" (boss, chief; by voice "warren", "Gordon" too) at the start or end of a line is said
+to it, from either side: what do we do, repeat, how many rebels / left, can we have a freeday, last request, open
+the cells, let's play ..., stop. It decides by who it is (a guard's word counts more); other talk it answers as
+itself. No warden: one line says so.
+
 | play: pace | walks silently / runs again | be quiet / no running / hurry up |
 | play: place | moves aside, spreads out, stays behind, leads | get out of my way / spread out / you go first |
 | play: watch | holds, aiming where the person aims | watch that door / hold that angle / watch left |

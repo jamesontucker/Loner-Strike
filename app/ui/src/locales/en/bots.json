@@ -47,6 +47,22 @@
       "exaggerated": "{{value}} percent, exaggerated"
     }
   },
+  "respond": {
+    "title": "How bots respond"
+  },
+  "talkStatus": {
+    "voiceOff": "Voice: off",
+    "voiceOn": "Voice: on",
+    "voiceKey": "Voice: on, hold {{key}}",
+    "voiceDownloading": "Voice: downloading, {{pct}}%",
+    "voiceNoSound": "Voice: no sound",
+    "voiceProblem": "Voice: not working",
+    "aiOff": "AI Conversation: off",
+    "aiOn": "AI Conversation: on",
+    "aiModel": "AI Conversation: {{model}}",
+    "aiDownloading": "AI Conversation: downloading, {{pct}}%",
+    "aiProblem": "AI Conversation: not working"
+  },
   "smartChat": {
     "notWorking": "Not working. {{reason}} Bots use their written lines.",
     "readyTrial": "Ready for trying it out.",
@@ -112,7 +128,8 @@
     "fullSlow": "Replies may be slow on this PC.",
     "fullSlowServer": "Replies may be slow on this server.",
     "needsFull": "Needs about 3 GB of free memory and several CPU cores while bots reply.",
-    "localFile": "Local test file"
+    "localFile": "Local test file",
+    "modelAndDownload": "Model and download"
   },
   "learningStep": "Bots are learning {{map}}: {{step}}, {{pct}}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.",
   "working": "working",

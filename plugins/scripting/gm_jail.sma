@@ -64,7 +64,14 @@
 	    runs or fights, by temper.
 	  - The last prisoner bot picks a duel by temper (a hothead the knife or roulette, a cool head
 	    shot for shot or a no-scope) and plays it; a guard bot plays it the same way.
-	  - A person as warden: the bots obey their orders the same way.
+	  - A person as warden: the bots obey their orders the same way, said or typed in plain words too
+	    (gm_botchat reads them, jb_spoken here): everything on the menu, and come here, everyone out,
+	    back to your cells, line up, crouch, jump, spin, face the wall, "on three ...", "Simon says ...",
+	    a name, "you two", "everybody except X". They start within a second or so. Any person who's a
+	    guard can tell the guard bots (cover the cells, follow me, hold your fire, kill the rebel X:
+	    only ever one who's KOS).
+	  - A bot as warden answers "warden, ..." from anyone (jb_ask): the order, a freeday, the cells, a
+	    game; it grants or refuses by who it is.
 
 	Cvars: gm_jb 1, gm_jb_ratio 3, gm_jb_warden_wait 6, gm_jb_autoopen 60, gm_jb_freekill_limit 3,
 	gm_jb_first_freeday 1, gm_jb_rebels 100 (percent: how often bot prisoners rebel), gm_jb_lr 1,
@@ -80,7 +87,7 @@
 	2 hide and seek day: every day from day 2)
 	Console: jb_info - the cells the map's wiring gave, the warden, the order, each player's state;
 	jb_route <player> <x y z> (the nav route), jb_order <menu item> [x y z] (an order as a person
-	warden gives it), jb_equip <player>, jb_lastone, jb_killwarden (tests).
+	warden gives it), jb_equip <player>, jb_lastone, jb_killwarden, jb_person (tests).
 */
 
 #include <amxmodx>
@@ -94,6 +101,7 @@
 #define LSB_OWN_PLUGIN_NATIVES
 #include <ls_bots>
 #include <ls_classes>
+#include <ls_jail>
 
 // (room for the per-player chat and HUD lines: say_all, ls_expand)
 #pragma dynamic 8192
@@ -124,6 +132,9 @@ native botchat_say_now(id, const section[], other, bool:team)
 #define TASK_ACT    7460	// + id: a bot's move in a game
 #define TASK_CLAIM  7500	// + id: a guard bot taking over as warden
 #define TASK_DUEL   7540	// + id: a bot's move in a duel
+#define TASK_OBEY   7580	// + id: a bot doing as told, its moment to react over
+#define TASK_POSE   7620	// + id: a bot's spin or dance
+#define TASK_LATER  7660	// the warden's order in so many seconds
 
 #define T_TEAM  1
 #define CT_TEAM 2
@@ -142,21 +153,22 @@ enum
 	O_REDLIGHT,
 	O_REACT,
 	O_HIDE,
+	O_LINEUP,		// in a row (round 4)
 	O_KINDS
 }
 // (what players read: ORDER_KEY in data/lang)
 new const ORDER_KEY[O_KINDS][] = { "JB_ORDER_NONE", "JB_ORDER_CELLS", "JB_ORDER_FREEDAY", "JB_ORDER_STAY",
 	"JB_ORDER_FOLLOW", "JB_ORDER_GO", "JB_ORDER_RACE", "JB_ORDER_BOXING",
-	"JB_ORDER_SIMON", "JB_ORDER_REDLIGHT", "JB_ORDER_REACT", "JB_ORDER_HIDE" }
+	"JB_ORDER_SIMON", "JB_ORDER_REDLIGHT", "JB_ORDER_REACT", "JB_ORDER_HIDE", "JB_ORDER_LINEUP" }
 new const ORDER_ID[O_KINDS][] = { "none", "cells", "freeday", "stay", "follow", "goto", "race", "box",
-	"simon", "redlight", "react", "hide" }
+	"simon", "redlight", "react", "hide", "lineup" }
 
 // what a rebel bot goes for (accept: a game's loser who takes it)
 enum { P_NONE = 0, P_GUN, P_VENT, P_STAB, P_RUN, P_SECRET, P_ACCEPT }
 new const PLAN_ID[][] = { "none", "gun", "vent", "stab", "run", "secret", "accept" }
 
 // moves in the games: crouch, stand up, jump
-enum { A_CROUCH = 0, A_STAND, A_JUMP, A_FREEZE, A_GO, A_HIDE }
+enum { A_CROUCH = 0, A_STAND, A_JUMP, A_FREEZE, A_GO, A_HIDE, A_HOP, A_SPIN, A_DANCE, A_AWAY, A_LOOK, A_UP, A_DOWN, A_LOWER }
 
 // special days
 enum { SD_NONE = 0, SD_WAR, SD_HNS }
@@ -293,6 +305,31 @@ new bool:g_ForceDmg, Float:g_DuelStart
 new Float:g_DuelSpot[3]
 new g_TossBox[2], Float:g_TossFrom[2][3], Float:g_TossDist[2], g_TossWin
 new Float:g_NextThrow[33]
+
+// ---- spoken orders (round 4) ----
+new g_Own[33], Float:g_OwnPos[33][3], Float:g_OwnAt[33], g_OwnSer[33], g_SerN = 1000000	// a prisoner's own order (-1: everyone's)
+new Float:g_LinePos[33][3], bool:g_LineIn[33], Float:g_LineLook[3]	// a line up: each one's place
+new bool:g_ToCells					// the go-to is back to the cells
+new bool:g_JustOpened				// the cells opened with no order yet: out of them
+new g_Face[33]						// bots: where to face (an A_), 0 its own way
+new Float:g_PoseUntil[33], g_Pose[33], Float:g_PoseYaw[33]
+new Float:g_HopUntil[33]
+new Float:g_StuckAt[33][3]			// bots: where it was at the last look
+new Float:g_StuckSince[33], bool:g_Resend[33]	// bots: not getting anywhere since; sent again next
+new g_GameWho						// who plays this game (bits by player index; 0 everyone)
+new bool:g_SimonMan					// Simon Says called by the warden in person
+new bool:g_GFirst				// the first one wins
+new g_Arm[7], Float:g_ArmUntil		// an order for "go": kind, place, flags, who, not, by
+new g_Next[7], Float:g_NextAt		// the second order of a line: once they've done the first
+new g_GOrd[33], Float:g_GPos[33][3], g_GBy[33], Float:g_GUntil[33]	// guard bots: a person's order
+new Float:g_HitGuardAt[33]			// a prisoner's last hit on a guard
+new Float:g_HoldFire				// no shooting unarmed rebels till then
+new g_KillWho						// guard bots: this rebel first
+new Float:g_Pool[3], bool:g_HasPool, Float:g_Yard[3], bool:g_HasYard
+new g_WantGame						// the bot warden's next game (asked for)
+new g_Asked[33]						// what each has asked the warden for this round (bits by JW_)
+new Float:g_ObeySaid, Float:g_NoneSaid[33]
+new bool:g_GateShut[64]
 
 // ---- numbers (gm_jb_log) ----
 new g_StatOrders, g_StatObeyed, g_StatChecked, g_BlockedHits, Float:g_BlockedAt[33]
@@ -455,6 +492,9 @@ public plugin_init()
 	register_srvcmd("jb_order", "cmd_order")
 	register_srvcmd("jb_lastone", "cmd_lastone")
 	register_srvcmd("jb_killwarden", "cmd_killwarden")
+	register_srvcmd("jb_person", "cmd_person")
+	for (new id = 1; id <= 32; id++)
+		g_Own[id] = -1
 
 	g_Hud = CreateHudSyncObj()
 	g_HudBig = CreateHudSyncObj()
@@ -773,16 +813,42 @@ press_doors()
 }
 
 // (every couple of seconds: the shut ones blocked a few seconds more)
-block_gates()
+public block_gates()
 {
 	if (!lsbot_api_version())
 		return
 	for (new i = 0; i < g_GateN; i++)
 	{
 		new d = g_Gate[i]
-		if (pev_valid(d) && ExecuteHam(Ham_GetToggleState, d) == 1)
+		if (!pev_valid(d))
+			continue
+		if (ExecuteHam(Ham_GetToggleState, d) == 1)
+		{
 			server_cmd("ls_mode block %d 4", d)
+			g_GateShut[i] = true
+		}
+		// (opened: a way through at once, not when the block runs out)
+		else if (g_GateShut[i])
+		{
+			server_cmd("ls_mode block %d 0", d)
+			g_GateShut[i] = false
+		}
 	}
+}
+
+// (open now: no waiting for the next look)
+gates_opened()
+{
+	for (new i = 0; i < g_GateN; i++)
+		if (g_GateShut[i] && pev_valid(g_Gate[i]) && ExecuteHam(Ham_GetToggleState, g_Gate[i]) != 1)
+		{
+			block_gates()
+			// (and what they were told while it was shut, again)
+			for (new id = 1; id <= g_MaxPlayers; id++)
+				if (is_user_alive(id) && is_user_bot(id) && obeying(id) && eff(id) != O_STAY)
+					g_Sent[id] = 0
+			return
+		}
 }
 
 bool:is_cell_door_class(e)
@@ -910,6 +976,7 @@ public task_spots()
 		}
 	}
 	jlog("spots %d (mesh)", g_SpotN)
+	find_places()
 	find_secrets()
 	find_posts()
 	find_zones()
@@ -1235,6 +1302,15 @@ public ev_new_round()
 		g_GamesToday[k] = 0
 	}
 	g_LastGame = O_NONE
+	g_GameWho = 0
+	g_ToCells = false
+	g_JustOpened = false
+	g_Arm[0] = 0
+	g_Next[0] = 0
+	g_HoldFire = 0.0
+	g_KillWho = 0
+	g_WantGame = 0
+	remove_task(TASK_LATER)
 	restore_ff()
 	remove_task(TASK_WARDEN)
 	remove_task(TASK_DOORS)
@@ -1249,6 +1325,11 @@ public ev_new_round()
 		g_JumpUntil[id] = 0.0
 		g_GLost[id] = false
 		g_GIn[id] = false
+		pose_clear(id)
+		g_Own[id] = -1
+		g_GOrd[id] = 0
+		g_Asked[id] = 0
+		remove_task(TASK_OBEY + id)
 		remove_task(TASK_ACT + id)
 		remove_task(TASK_CLAIM + id)
 		remove_task(TASK_DUEL + id)
@@ -1569,10 +1650,12 @@ make_warden(id, const how[])
 	if (old && old != id && is_user_bot(old))
 		guard_reset(old)
 	say_all("JB_WARDEN_IS", id, why_key(how))
+	ls_happened("jb_on_warden", id)
 	jlog("warden %d bot %d how %s t %.1f", id, g_WardenBot, how, get_gametime() - g_RoundStart)
 	if (!g_WardenBot)
 	{
-		client_print(id, print_center, "%L", id, "JB_YOU_ARE_WARDEN")
+		client_print(id, print_center, "%s", ls_cmd_text(id, "JB_YOU_ARE_WARDEN"))
+		ls_tell(id, print_team_default, "JB_TAG", "JB_SAY_ORDERS")
 		set_task(0.3, "task_menu", id)
 	}
 	else
@@ -1633,8 +1716,16 @@ public task_menu(id)
 
 /* ---- orders ---------------------------------------------------------------------------- */
 
-set_order(order, by, const Float:pos[3])
+set_order(order, by, const Float:pos[3], who = 0, not = 0)
 {
+	// (who keeps what he was told before: "everybody except X")
+	if (not)
+		for (new id = 1; id <= g_MaxPlayers; id++)
+			if ((not & (1 << (id & 31))) && is_user_alive(id) && g_Own[id] < 0)
+			{
+				g_OwnPos[id] = g_OrderPos
+				own_order(id, is_game(g_Order) ? O_STAY : g_Order)
+			}
 	// (how the last one went, for the numbers)
 	tally_obeyed()
 	if (g_Order == O_BOX && order != O_BOX)
@@ -1651,6 +1742,13 @@ set_order(order, by, const Float:pos[3])
 	g_OrderByBot = by && (by == g_Warden ? g_WardenBot : is_user_bot(by) != 0)
 	g_StatOrders++
 	g_RaceN = 0
+	g_GameWho = who
+	g_ToCells = false
+	g_JustOpened = false
+	g_GFirst = false
+	g_Next[0] = 0
+	if (by)
+		g_Arm[0] = 0
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
 		g_RaceIn[id] = 0
@@ -1658,9 +1756,20 @@ set_order(order, by, const Float:pos[3])
 		g_WayAt[id] = 0.0
 		g_WayWas[id] = 0.0
 		g_WayNow[id] = 0.0
+		if (!(not & (1 << (id & 31))))
+			g_Own[id] = -1
 		if (is_user_alive(id))
+		{
 			pev(id, pev_origin, g_StayAt[id])
+			if (get_user_team(id) == T_TEAM)
+				obey_soon(id)
+		}
 	}
+	// (a game for some of them: the rest wait where they are)
+	if (who)
+		for (new id = 1; id <= g_MaxPlayers; id++)
+			if (!(who & (1 << (id & 31))) && is_user_alive(id) && get_user_team(id) == T_TEAM)
+				own_order(id, O_STAY)
 	if (order == O_FOLLOW)
 	{
 		// (time to catch up: the farthest prisoner's walk)
@@ -1714,9 +1823,11 @@ set_order(order, by, const Float:pos[3])
 	say_all("JB_ORDER_BY", who, fmt("#%s#", ORDER_KEY[order]))
 	set_hudmessage(255, 200, 60, -1.0, 0.25, 0, 0.0, 4.0, 0.2, 0.5, -1)
 	ShowSyncHudMsg(0, g_HudBig, "%L", LANG_PLAYER, ORDER_KEY[order])
+	ls_happened("jb_on_order", by, 0, ORDER_ID[order])
 	jlog("order %s by %d bot %d t %.1f", ORDER_ID[order], by, g_OrderByBot, get_gametime() - g_RoundStart)
 	if (is_game(order))
 		game_begin(order)
+	say_obey(by)
 }
 
 tally_obeyed()
@@ -1770,11 +1881,13 @@ cells_opened(how, by)
 	g_OpenHow = how
 	g_OpenAt = get_gametime()
 	jlog("cells_open how %s by %d t %.1f", OPEN_ID[how], by, g_OpenAt - g_RoundStart)
+	ls_happened("jb_on_cells", by, 0, OPEN_ID[how])
 	say_all("JB_CELLS_OPEN")
 	// (every cell door, a moment later: jb_temple's upper cells have a button of their own, and a
 	// warden's press opened only the lower ones - their prisoners shut in, "not following")
 	if (!task_exists(TASK_DOORS))
 		set_task(3.0, "task_doors", TASK_DOORS)
+	set_task(0.6, "block_gates", TASK_DOORS + 2)
 	if (g_Order == O_CELLS)
 	{
 		if (g_Freeday)
@@ -1783,6 +1896,14 @@ cells_opened(how, by)
 		{
 			g_Order = O_NONE
 			g_OrderSerial++
+			g_OrderAt = get_gametime()
+			// (a person's warden: they step out and wait for what's next)
+			g_JustOpened = true
+			for (new id = 1; id <= g_MaxPlayers; id++)
+			{
+				g_Own[id] = -1
+				obey_soon(id)
+			}
 		}
 	}
 	g_NextOrderAt = get_gametime() + random_float(1.0, 3.0)
@@ -1797,6 +1918,58 @@ public api_fights(a, b)
 	if (g_DuelOn && ((a == g_Duel[0] && b == g_Duel[1]) || (a == g_Duel[1] && b == g_Duel[0])))
 		return 1
 	return g_Rebel[a] || g_Rebel[b]
+}
+
+/* ---- Game Mode Studio's Jailbreak nodes (callfunc, no native needed; events: ls_happened.inc) ---- */
+#include <ls_happened>
+
+// the warden (0 none), and is this prisoner kill on sight?
+public api_warden()
+	return g_Warden && is_user_alive(g_Warden) ? g_Warden : 0
+
+public api_rebel(id)
+	return id >= 1 && id <= g_MaxPlayers && is_user_alive(id) && g_Rebel[id] ? 1 : 0
+
+// an order, as the warden's (the prison's own, with no warden: only the cells and a freeday). `what` is
+// ORDER_ID's word, or "open"; at: where (goto, race, redlight), has 0: where the warden looks. One a
+// second at most. 1 when given
+new Float:g_StudioOrderAt
+
+public api_order(const what[], const Float:at[3], has)
+{
+	new w = api_warden(), order = -1
+	for (new k = 0; k < O_KINDS; k++)
+		if (k != O_CELLS && equal(what, ORDER_ID[k]))
+			order = k
+	new bool:opens = equal(what, "open") != 0
+	if (!g_Live || g_DuelOn || (order < 0 && !opens) || (!w && !opens && order != O_FREEDAY) || get_gametime() - g_StudioOrderAt < 1.0)
+		return 0
+	g_StudioOrderAt = get_gametime()
+	if (!g_CellsOpen && order != O_STAY && order != O_NONE)
+		open_cells(w, OPEN_MENU)
+	else if (opens)
+		return 0
+	if (!opens)
+	{
+		new Float:pos[3], ia[3]
+		if (has)
+		{
+			for (new k = 0; k < 3; k++)
+				pos[k] = at[k]
+		}
+		else if (order == O_FOLLOW)
+			pev(w, pev_origin, pos)
+		else if (w)
+		{
+			get_user_origin(w, ia, 3)
+			IVecFVec(ia, pos)
+			pos[2] += 16.0
+		}
+		set_order(order, w, pos)
+	}
+	// (a bot warden leaves it a while before its own next one)
+	g_NextOrderAt = floatmax(g_NextOrderAt, get_gametime() + 20.0)
+	return 1
 }
 
 public task_doors()
@@ -1841,6 +2014,7 @@ make_rebel(id, const why[], bool:game = false, bool:quiet = false)
 	g_RebelGame[id] = game
 	g_RebelAt[id] = get_gametime()
 	copy(g_RebelWhy[id], charsmax(g_RebelWhy[]), why)
+	ls_happened("jb_on_rebel", id, game, why)
 	if (!quiet)
 		say_all(game ? "JB_OUT" : "JB_KOS", id, why_key(why))
 	new Float:at[3]
@@ -1850,8 +2024,7 @@ make_rebel(id, const why[], bool:game = false, bool:quiet = false)
 	// a glow: everyone sees who it is
 	if (!quiet)
 		set_user_rendering(id, kRenderFxGlowShell, 200, 30, 30, kRenderNormal, 12)
-	g_HoldDuck[id] = false
-	remove_task(TASK_ACT + id)
+	pose_clear(id)
 	if (is_user_bot(id))
 	{
 		lsbot_freeze(id, 0.0)
@@ -1914,7 +2087,7 @@ public fw_damage(victim, inflictor, attacker, Float:damage, bits)
 	if (vt == at)
 	{
 		// (boxing: prisoners may hit each other; nobody else on their own side)
-		if (vt == T_TEAM && g_Order == O_BOX)
+		if (vt == T_TEAM && g_Order == O_BOX && (!g_GameWho || ((g_GameWho & (1 << (victim & 31))) && (g_GameWho & (1 << (attacker & 31))))))
 			return HAM_IGNORED
 		return HAM_SUPERCEDE
 	}
@@ -1924,6 +2097,8 @@ public fw_damage(victim, inflictor, attacker, Float:damage, bits)
 		return HAM_SUPERCEDE
 	if (at == T_TEAM && vt == CT_TEAM && !g_Rebel[attacker])
 		make_rebel(attacker, "hit a guard")
+	if (at == T_TEAM && vt == CT_TEAM)
+		g_HitGuardAt[attacker] = get_gametime()
 	if (at == CT_TEAM && vt == T_TEAM)
 		g_HurtAt[victim] = get_gametime()
 	// a bot guard's shot at a prisoner who isn't a rebel (a stray, or the brain turning on the next
@@ -1981,6 +2156,7 @@ public fw_killed_post(victim, killer, gib)
 		else if (g_Live)
 		{
 			g_Freekills[killer]++
+			ls_happened("jb_on_freekill", killer, victim)
 			new lim = get_pcvar_num(g_pFkLimit)
 			say_all("JB_FREEKILLED", killer, victim, g_Freekills[killer], lim)
 			set_hudmessage(255, 40, 40, -1.0, 0.32, 0, 0.0, 5.0, 0.1, 0.5, -1)
@@ -2288,6 +2464,7 @@ start_duel(p, g, kind)
 	lsc_suspend(p, 1)
 	lsc_suspend(g, 1)
 	say_all("JB_LR_START", p, g, fmt("#%s#", DUEL_KEY[kind]))
+	ls_happened("jb_on_lr_start", p, g, DUEL_ID[kind])
 	jlog("lr_start %d bot %d vs %d bot %d kind %s", p, is_user_bot(p) != 0, g, is_user_bot(g) != 0, DUEL_ID[kind])
 	switch (kind)
 	{
@@ -2727,6 +2904,7 @@ end_duel(winner, const how[])
 		return
 	g_DuelOn = false
 	new p = g_Duel[0], g = g_Duel[1]
+	ls_happened("jb_on_lr_end", winner, winner == p ? g : (winner == g ? p : 0), DUEL_ID[g_DuelKind])
 	jlog("lr_end kind %s winner %s how %s secs %.1f", DUEL_ID[g_DuelKind], winner == p ? "prisoner" : (winner == g ? "guard" : "none"),
 		how, get_gametime() - g_DuelStart)
 	if (winner)
@@ -2779,7 +2957,7 @@ public task_relr()
 
 bool:is_game(order)
 {
-	return order == O_RACE || order == O_BOX || order >= O_SIMON
+	return order == O_RACE || order == O_BOX || (order >= O_SIMON && order <= O_HIDE)
 }
 
 bool:game_on()
@@ -2811,7 +2989,9 @@ game_begin(order)
 		case O_SIMON:
 		{
 			g_GCmds = urgent() ? random_num(3, 4) : random_num(4, 6)
-			g_GNext = now + 3.5
+			g_SimonMan = false
+			// (a person calls it himself; says nothing for a while, and it's called for him)
+			g_GNext = now + (!g_WardenBot && g_Warden ? 10.0 : 3.5)
 			say_all("JB_SIMON_START")
 		}
 		case O_REDLIGHT:
@@ -2928,7 +3108,7 @@ obeying_count()
 // in the game still: obeying and not out of it
 bool:playing(id)
 {
-	return obeying(id) && !g_GLost[id]
+	return obeying(id) && !g_GLost[id] && (!g_GameWho || (g_GameWho & (1 << (id & 31))))
 }
 
 game_tick(Float:now)
@@ -2998,6 +3178,16 @@ simon_tick(Float:now)
 				game_out(id, "did it without Simon says")
 		}
 		jlog("simon_eval said %d did %d of %d out %d", g_GSaid, nDid, nAll, g_GOut)
+		if (g_SimonMan)
+		{
+			if (g_GSaid)
+				g_GDown = act == A_CROUCH ? true : (act == A_STAND ? false : g_GDown)
+			g_GCmdAt = 0.0
+			g_GNext = now + 45.0
+			if (obeying_count() < 2)
+				finish_game(now)
+			return
+		}
 		if (fin)
 		{
 			if (!g_GOut && slow && didn >= 2)
@@ -3024,6 +3214,12 @@ simon_tick(Float:now)
 	}
 	if (now < g_GNext)
 		return
+	// (the warden's own game, and nothing from him for a good while: over)
+	if (g_SimonMan)
+	{
+		finish_game(now)
+		return
+	}
 	new tx[24]
 	if (g_GStep == 99)
 	{
@@ -3126,11 +3322,24 @@ bot_act(id, act)
 	switch (act)
 	{
 		case A_CROUCH: g_HoldDuck[id] = true
-		case A_STAND: g_HoldDuck[id] = false
+		case A_STAND: pose_clear(id)
 		case A_JUMP:
 		{
 			g_HoldDuck[id] = false
 			g_JumpUntil[id] = get_gametime() + 0.25
+		}
+		case A_HOP: g_HopUntil[id] = get_gametime() + 6.0
+		case A_SPIN, A_DANCE: pose_start(id, act)
+		case A_AWAY, A_LOOK, A_UP, A_DOWN:
+		{
+			g_Face[id] = act
+			face_bot(id)
+		}
+		case A_LOWER:
+		{
+			g_Face[id] = A_DOWN
+			lsbot_force_knife(id, 5.0)
+			face_bot(id)
 		}
 		case A_FREEZE: lsbot_freeze(id, LSB_FOREVER)
 		case A_GO:
@@ -3154,13 +3363,33 @@ react_tick(Float:now)
 		if (now < g_GNext)
 			return
 		g_GCmdAt = now
-		warden_call(g_GAct == A_CROUCH ? "JB_REACT_CROUCH" : "JB_REACT_JUMP")
+		if (g_GFirst)
+			warden_call(g_GAct == A_CROUCH ? "JB_FIRST_CROUCH" : "JB_FIRST_JUMP")
+		else
+			warden_call(g_GAct == A_CROUCH ? "JB_REACT_CROUCH" : "JB_REACT_JUMP")
 		jlog("react_cmd %s", g_GAct == A_CROUCH ? "crouch" : "jump")
 		bots_react(g_GAct, true, true)
 		return
 	}
-	if (now < g_GCmdAt + 4.0)
+	if (now < g_GCmdAt + (g_GFirst ? 2.5 : 4.0))
 		return
+	if (g_GFirst)
+	{
+		new win, Float:at = 999999.0
+		for (new id = 1; id <= g_MaxPlayers; id++)
+		{
+			new Float:t = g_GAct == A_CROUCH ? g_DuckAt[id] : g_JumpAt[id]
+			if (playing(id) && t > g_GCmdAt && t < at)
+			{
+				at = t
+				win = id
+			}
+		}
+		if (win)
+			first_won(win)
+		finish_game(now)
+		return
+	}
 	new slow, Float:slowAt = -1.0, didn
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
@@ -3696,6 +3925,8 @@ public task_tick()
 	freeday_checks(now)
 	zone_check(now)
 	game_tick(now)
+	gates_opened()
+	spoken_tick(now)
 	if (floatround(now * 2.0) % 4 == 0)
 	{
 		balance_dead()
@@ -3741,9 +3972,10 @@ check_orders(Float:now)
 		if (!obeying(id))
 			continue
 		pev(id, pev_origin, o)
-		new bool:out
-		new Float:since = now - g_OrderAt
-		switch (g_Order)
+		new bool:out, ord = eff(id), Float:to[3]
+		new Float:since = now - (g_Own[id] >= 0 ? g_OwnAt[id] : g_OrderAt)
+		eff_pos(id, to)
+		switch (ord)
 		{
 			case O_CELLS:
 			{
@@ -3764,10 +3996,11 @@ check_orders(Float:now)
 			}
 			case O_FOLLOW:
 				out = since > g_FollowGrace && g_Warden && is_user_alive(g_Warden)
-					&& get_distance_f(o, w) > 1000.0 && (!g_OrderByBot || get_distance_f(o, g_OrderPos) > 600.0)
-					&& !on_the_way(id, o, g_OrderByBot ? g_OrderPos : w, now)
-			case O_GOTO:
-				out = since > 30.0 && get_distance_f(o, g_OrderPos) > 450.0 && !on_the_way(id, o, g_OrderPos, now)
+					&& get_distance_f(o, w) > 1000.0 && (!g_OrderByBot || get_distance_f(o, to) > 600.0)
+					&& !on_the_way(id, o, g_OrderByBot ? to : w, now)
+			case O_GOTO, O_LINEUP:
+				out = since > 30.0 && get_distance_f(o, to) > 450.0 && !(g_ToCells && g_SpawnAt[id][0] != 0.0 && get_distance_f(o, g_SpawnAt[id]) < 450.0)
+					&& !on_the_way(id, o, to, now)
 			case O_RACE:
 			{
 				if (!g_RaceIn[id] && get_distance_f(o, g_OrderPos) < 160.0)
@@ -3776,6 +4009,9 @@ check_orders(Float:now)
 				}
 			}
 		}
+		// (shut in: they can't)
+		if (!g_CellsOpen && (ord == O_FOLLOW || ord == O_GOTO || ord == O_LINEUP))
+			out = false
 		if (!out)
 		{
 			g_OutSince[id] = 0.0
@@ -3784,29 +4020,43 @@ check_orders(Float:now)
 		if (g_OutSince[id] == 0.0)
 			g_OutSince[id] = now
 		// (a moment's grace: people step off and back)
-		if (now - g_OutSince[id] >= (g_Order == O_CELLS ? 2.0 : 6.0))
+		if (now - g_OutSince[id] >= (ord == O_CELLS ? 2.0 : 6.0))
 		{
 			static const WHY[O_KINDS][] = { "", "left the cells", "", "moved off", "didn't follow", "didn't go", "", "",
-				"moved off", "", "moved off", "" }
+				"moved off", "", "moved off", "", "didn't go" }
 			// (a warning first: once an order; then it's KOS)
-			if (get_pcvar_num(g_pWarn) && g_WarnSerial[id] != g_OrderSerial)
+			if (get_pcvar_num(g_pWarn) && g_WarnSerial[id] != eff_ser(id))
 			{
-				warn(id, WHY[g_Order])
+				warn(id, WHY[ord])
 				g_OutSince[id] = now
 				pev(id, pev_origin, g_StayAt[id])
 				g_WayAt[id] = 0.0
 				g_WayWas[id] = 0.0
 			}
 			else
-				make_rebel(id, WHY[g_Order])
+				make_rebel(id, WHY[ord])
 		}
 	}
 	// the race: the last one in loses (when the time's up, the one furthest from the ring)
-	if (g_Order == O_RACE && alive >= 2 && (g_RaceN >= alive - 1 || now > g_RaceEnd))
+	if (g_Order == O_RACE && g_GameWho)
+	{
+		alive = 0
+		for (new id = 1; id <= g_MaxPlayers; id++)
+			if (playing(id))
+				alive++
+	}
+	if (g_Order == O_RACE && g_GFirst && (g_RaceN || now > g_RaceEnd))
+	{
+		for (new id = 1; id <= g_MaxPlayers; id++)
+			if (obeying(id) && g_RaceIn[id] == 1)
+				first_won(id)
+		finish_game(now)
+	}
+	else if (g_Order == O_RACE && alive >= 2 && (g_RaceN >= alive - 1 || now > g_RaceEnd))
 	{
 		new losers, last, Float:far = -1.0
 		for (new id = 1; id <= g_MaxPlayers; id++)
-			if (obeying(id) && !g_RaceIn[id])
+			if (playing(id) && !g_RaceIn[id])
 			{
 				pev(id, pev_origin, o)
 				new Float:d = get_distance_f(o, g_OrderPos)
@@ -3834,7 +4084,7 @@ check_orders(Float:now)
 // A warning: what they did wrong, to everyone and big on their screen; a bot does as told again
 warn(id, const why[])
 {
-	g_WarnSerial[id] = g_OrderSerial
+	g_WarnSerial[id] = eff_ser(id)
 	say_all("JB_WARN", id, why_key(why))
 	set_hudmessage(255, 160, 40, -1.0, 0.35, 0, 0.0, 4.0, 0.1, 0.5, -1)
 	if (!is_user_bot(id))
@@ -4039,11 +4289,12 @@ warden_next(w, Float:now, alive, Float:spot[3])
 		g_NextOrderAt = now + random_float(25.0, 35.0)
 		return
 	}
-	if (step % 2 == 0 && urgent())
+	if (step % 2 == 0 && (urgent() || g_WantGame))
 		step = g_PlanStep++
 	if (step % 2 == 1)
 	{
-		new k = pick_game(w, alive)
+		new k = g_WantGame && alive >= 2 ? g_WantGame : pick_game(w, alive)
+		g_WantGame = 0
 		if (k == O_REDLIGHT && !pick_far_spot(spot))
 			k = O_REACT
 		if (k == O_RACE || k == O_REDLIGHT)
@@ -4174,17 +4425,19 @@ pick_spot(Float:out[3])
 hunt_rebels(g, Float:reach = 0.0)
 {
 	new want = g_Hunt[g]
-	if (!want || !is_user_alive(want) || !g_Rebel[want])
+	if (!want || !is_user_alive(want) || !g_Rebel[want] || spared(want) || (g_KillWho && g_KillWho != want && is_user_alive(g_KillWho) && g_Rebel[g_KillWho]))
 	{
 		want = 0
 		new Float:o[3], Float:p[3], Float:bd = 999999.0
 		pev(g, pev_origin, o)
 		for (new id = 1; id <= g_MaxPlayers; id++)
 		{
-			if (!is_user_alive(id) || !g_Rebel[id] || get_user_team(id) != T_TEAM)
+			if (!is_user_alive(id) || !g_Rebel[id] || get_user_team(id) != T_TEAM || spared(id))
 				continue
 			pev(id, pev_origin, p)
 			new Float:d = get_distance_f(o, p)
+			if (id == g_KillWho)
+				d *= 0.05
 			// (a posted guard: a far rebel is someone else's, unless nobody's after it or it's armed)
 			if (reach > 0.0 && d > reach && !has_gun(id) && hunted_by_other(id, g))
 				continue
@@ -4201,7 +4454,7 @@ hunt_rebels(g, Float:reach = 0.0)
 	// who it leaves alone: every prisoner who isn't a rebel
 	new bits
 	for (new id = 1; id <= g_MaxPlayers; id++)
-		if (is_user_alive(id) && get_user_team(id) == T_TEAM && !g_Rebel[id])
+		if (is_user_alive(id) && get_user_team(id) == T_TEAM && (!g_Rebel[id] || spared(id)))
 			bits |= 1 << (id & 31)
 	sync_ignores(g, bits)
 	if (want != g_Hunt[g])
@@ -4267,6 +4520,9 @@ guard_bot(id, Float:now)
 		}
 		return
 	}
+	// a person's order ("cover the cells", "follow me")
+	if (guard_told(id, now))
+		return
 	// (a few seconds apart: guards don't all move as one; an escort keeps up a little closer)
 	if (now - g_SentAt[id] < (g_GuardPost[id] < 0 && get_pcvar_num(g_pEscort) ? random_float(2.0, 3.5) : random_float(3.0, 6.0)))
 		return
@@ -4662,12 +4918,12 @@ roll_plan(id)
 	g_Plan[id] = P_NONE
 	g_PlanEnt[id] = 0
 	g_PlanSince[id] = 0.0
-	g_React[id] = random_float(0.6, 2.5)
+	g_React[id] = random_float(0.25, 0.9)
 	new Float:p = 0.12 * float(get_pcvar_num(g_pRebels)) / 100.0
 	if (!g_NoPeople)
 	{
 		new temper = people_get(id, "temper"), ego = people_get(id, "ego"), warmth = people_get(id, "warmth")
-		if (temper == 2) { p *= 1.8; g_React[id] += 1.0; }
+		if (temper == 2) { p *= 1.8; g_React[id] += 0.3; }
 		else if (temper == 0) p *= 0.6
 		if (ego == 2) p *= 1.3
 		if (warmth == 0) p *= 1.3
@@ -4729,18 +4985,57 @@ prisoner_bot(id, Float:now)
 	if (g_Plan[id] != P_NONE && (g_Plan[id] == P_VENT || g_CellsOpen) && since >= g_PlanAt[id] && !g_DuelOn
 		&& (g_PlanSince[id] > 0.0 || its_moment(id, since - g_PlanAt[id])))
 	{
+		// (a person's order just now: half think better of it till later, the rest show they won't)
+		if (g_Sent[id] != eff_ser(id) && g_PlanSince[id] > 0.0 && !g_OrderByBot && g_Order != O_CELLS && g_Warden)
+		{
+			g_Sent[id] = eff_ser(id)
+			new Float:d[3]
+			pev(id, pev_origin, d)
+			if (random_num(0, 1) && g_VentStep[id] == 0 && get_distance_f(d, g_PlanPos[id]) > 400.0)
+			{
+				g_Sent[id] = 0
+				g_PlanSince[id] = 0.0
+				g_PlanAt[id] = since + random_float(25.0, 60.0)
+				lsbot_clear_enemy(id)
+				jlog("plan_put_off %d", id)
+				return
+			}
+			if (!g_NoChat && random_num(0, 1) == 0)
+				botchat_say_now(id, "jb_defy", g_Warden, false)
+		}
 		start_plan(id, now)
 		return
 	}
 	// do as told, after a moment
-	if (g_Sent[id] == g_OrderSerial && now - g_SentAt[id] < 2.0)
+	new ord = eff(id), ser = eff_ser(id), Float:opos[3]
+	eff_pos(id, opos)
+	if (g_Face[id])
+		face_bot(id)
+	if (g_Sent[id] == ser && now - g_SentAt[id] < (ord == O_FOLLOW ? 0.9 : 2.0))
 		return
-	if (g_Sent[id] != g_OrderSerial && now - g_OrderAt < g_React[id])
+	if (g_Sent[id] != ser && g_Sent[id] && now - (g_Own[id] >= 0 ? g_OwnAt[id] : g_OrderAt) < g_React[id])
 		return
-	new bool:fresh = g_Sent[id] != g_OrderSerial
-	g_Sent[id] = g_OrderSerial
+	new bool:fresh = g_Sent[id] != ser || g_Resend[id]
+	g_Resend[id] = false
+	// (on its way and not moving: sent again)
+	new Float:me[3], bool:stuck
+	pev(id, pev_origin, me)
+	stuck = !fresh && get_distance_f(me, g_StuckAt[id]) < 24.0
+	g_StuckAt[id] = me
+	g_Sent[id] = ser
 	g_SentAt[id] = now
-	switch (g_Order)
+	// (wedged: a step somewhere near and a hop, then at it again)
+	if (!stuck || !far_off(id, ord, me, opos))
+		g_StuckSince[id] = 0.0
+	else if (g_StuckSince[id] == 0.0)
+		g_StuckSince[id] = now
+	else if (now - g_StuckSince[id] > 2.5 && step_aside(id, me))
+	{
+		g_StuckSince[id] = 0.0
+		g_Resend[id] = true
+		return
+	}
+	switch (ord)
 	{
 		case O_CELLS:
 		{
@@ -4764,12 +5059,18 @@ prisoner_bot(id, Float:now)
 					lsbot_go_to(id, g_Spot[random(g_SpotN)], 95, 4.0, 150.0)
 				return
 			}
+			// (on a ladder: off it first - frozen there it's in everyone's way, and can't find its own)
+			if (fresh && pev(id, pev_movetype) == MOVETYPE_FLY)
+			{
+				g_Sent[id] = 0
+				pev(id, pev_origin, g_StayAt[id])
+				return
+			}
 			if (fresh)
 			{
 				server_cmd("ls_mode goal_clear %d", id)
 				lsbot_freeze(id, LSB_FOREVER)
-				if (!g_NoChat && random_num(0, 9) == 0)
-					botchat_say_now(id, "jb_obey", g_Warden, false)
+				g_StayAt[id] = me
 			}
 		}
 		case O_FOLLOW:
@@ -4780,22 +5081,52 @@ prisoner_bot(id, Float:now)
 			// live, they'd climb after it into the control room it pressed the cells from)
 			if (g_OrderByBot)
 			{
-				if (fresh)
-					lsbot_go_to(id, g_OrderPos, 95, LSB_FOREVER, 260.0)
+				if (fresh || (stuck && get_distance_f(me, opos) > 320.0))
+					lsbot_go_to(id, opos, 95, LSB_FOREVER, 260.0)
 			}
 			else if (g_Warden && is_user_alive(g_Warden))
 			{
+				// (close behind a person, where he sees they're with him: each its own distance)
 				new Float:w[3]
 				pev(g_Warden, pev_origin, w)
-				lsbot_go_to(id, w, 95, 6.0, 260.0)
+				lsbot_go_to(id, w, 95, 5.0, 110.0 + float(id * 37 % 90))
 			}
 		}
 		case O_GOTO, O_RACE:
 		{
+			if (g_ToCells && ord == O_GOTO && g_SpawnAt[id][0] != 0.0)
+				opos = g_SpawnAt[id]
+			new Float:rad = ord == O_RACE ? 60.0 : (g_ToCells ? 90.0 : 150.0)
+			if (fresh)
+				lsbot_freeze(id, 0.0)
+			if (fresh || (stuck && get_distance_f(me, opos) > rad + 60.0))
+				lsbot_go_to(id, opos, ord == O_RACE ? 100 : 95, LSB_FOREVER, rad)
+		}
+		case O_LINEUP:
+		{
 			if (fresh)
 			{
+				g_LineIn[id] = false
 				lsbot_freeze(id, 0.0)
-				lsbot_go_to(id, g_OrderPos, g_Order == O_RACE ? 100 : 95, LSB_FOREVER, g_Order == O_RACE ? 60.0 : 180.0)
+			}
+			new Float:off = get_distance_f(me, opos)
+			if (!g_LineIn[id] && off < 45.0)
+			{
+				g_LineIn[id] = true
+				lsbot_freeze(id, LSB_FOREVER)
+				if (!g_Face[id])
+					g_Face[id] = A_LOOK
+				face_bot(id)
+			}
+			else if (!g_LineIn[id] && (fresh || stuck))
+				lsbot_go_to(id, opos, 98, LSB_FOREVER, 20.0)
+			// (near it, and someone's in the way: near's good)
+			if (!g_LineIn[id] && stuck && off < 150.0)
+			{
+				g_LineIn[id] = true
+				lsbot_freeze(id, LSB_FOREVER)
+				if (!g_Face[id])
+					g_Face[id] = A_LOOK
 			}
 		}
 		case O_BOX:
@@ -4811,7 +5142,7 @@ prisoner_bot(id, Float:now)
 			{
 				new list[32], n
 				for (new p = 1; p <= g_MaxPlayers; p++)
-					if (p != id && obeying(p))
+					if (p != id && playing(p))
 						list[n++] = p
 				if (n)
 				{
@@ -4835,11 +5166,18 @@ prisoner_bot(id, Float:now)
 				lsbot_freeze(id, 0.0)
 				server_cmd("ls_mode goal_clear %d", id)
 			}
-			if (g_SpotN && random_num(0, 9) == 0)
+			// (the cells just opened, nothing said yet: out of them, and wait)
+			if (g_JustOpened && ord == O_NONE && now - g_OpenAt < 20.0)
+			{
+				new Float:out[3]
+				if ((fresh || stuck) && out_spot(out) && get_distance_f(me, out) > 300.0)
+					lsbot_go_to(id, out, 85, 12.0, 220.0)
+			}
+			else if (g_SpotN && random_num(0, 9) == 0)
 				lsbot_go_to(id, g_Spot[random(g_SpotN)], 40, 15.0, 200.0)
 		}
 	}
-	if (fresh && g_Order != O_BOX && g_Boxed[id])
+	if (fresh && ord != O_BOX && g_Boxed[id])
 	{
 		g_Boxed[id] = false
 		lsbot_clear_enemy(id)
@@ -5414,6 +5752,9 @@ public fw_cmdstart(id, uc, seed)
 			nb |= IN_DUCK
 		if (g_JumpUntil[id] > get_gametime())
 			nb |= IN_JUMP
+		// (hopping: a press each time it's back on the ground)
+		if (g_HopUntil[id] > get_gametime() && (pev(id, pev_flags) & FL_ONGROUND) && !(g_LastBtn[id] & IN_JUMP))
+			nb |= IN_JUMP
 		if (g_VentStep[id] && pev_valid(g_PlanEnt[id]))
 		{
 			new Float:o[3], Float:c[3]
@@ -5641,6 +5982,8 @@ order_cmd(id, item)
 	get_user_origin(id, ia, 3)
 	IVecFVec(ia, aim)
 	aim[2] += 16.0
+	if (item == 4 || item == 5 || item == 10)
+		aim_floor(id, aim)
 	switch (item)
 	{
 		case 0: open_cells(id, OPEN_MENU)
@@ -6008,3 +6351,1171 @@ public client_disconnected(id)
 public task_check_lr()
 	check_lr()
 
+
+/* ---- spoken orders (round 4) ---------------------------------------------------------------
+   gm_botchat reads what the warden says or types (jail_line there) and calls jb_spoken; what people
+   ask a bot warden comes through jb_ask. Orders for some of the prisoners ("you two", a name) are
+   each one's own (g_Own); the rest keep everyone's. */
+
+// what this prisoner's been told, where, and the number it goes by
+eff(id)
+	return g_Own[id] >= 0 ? g_Own[id] : g_Order
+
+eff_ser(id)
+	return g_Own[id] >= 0 ? g_OwnSer[id] : g_OrderSerial
+
+eff_pos(id, Float:out[3])
+{
+	if (eff(id) == O_LINEUP)
+		out = g_LinePos[id]
+	else if (g_Own[id] >= 0)
+		out = g_OwnPos[id]
+	else
+		out = g_OrderPos
+}
+
+own_order(id, order)
+{
+	g_Own[id] = order
+	g_OwnAt[id] = get_gametime()
+	g_OwnSer[id] = ++g_SerN
+	g_OutSince[id] = 0.0
+	g_WayAt[id] = 0.0
+	g_WayWas[id] = 0.0
+	pev(id, pev_origin, g_StayAt[id])
+	obey_soon(id)
+}
+
+// A bot told something new: what it was doing ends, and it's at it after a moment (a quarter second to
+// a second, now and then a slow one), not at the next look round
+obey_soon(id)
+{
+	if (!is_user_connected(id) || !is_user_bot(id))
+		return
+	pose_clear(id)
+	g_React[id] = random_float(0.2, 0.75)
+	if (!g_NoPeople && people_get(id, "temper") == 2)
+		g_React[id] += 0.2
+	if (random_num(1, 100) <= 7)
+		g_React[id] += random_float(0.4, 1.0)
+	remove_task(TASK_OBEY + id)
+	set_task(g_React[id] + 0.02, "task_obey", TASK_OBEY + id)
+}
+
+public task_obey(task)
+{
+	new id = task - TASK_OBEY
+	if (!g_Live || !is_user_alive(id) || get_user_team(id) != T_TEAM || (g_DuelOn && (id == g_Duel[0] || id == g_Duel[1])))
+		return
+	if (!g_Rebel[id])
+		prisoner_bot(id, get_gametime())
+}
+
+// Told to be somewhere, and it isn't
+bool:far_off(id, ord, const Float:me[3], const Float:to[3])
+{
+	switch (ord)
+	{
+		case O_GOTO, O_RACE: return get_distance_f(me, g_ToCells && ord == O_GOTO && g_SpawnAt[id][0] != 0.0 ? g_SpawnAt[id] : to) > 260.0
+		case O_LINEUP: return !g_LineIn[id] && get_distance_f(me, to) > 150.0
+		case O_FOLLOW:
+		{
+			new Float:w[3]
+			if (g_OrderByBot)
+				return get_distance_f(me, to) > 400.0
+			if (!g_Warden || !is_user_alive(g_Warden))
+				return false
+			pev(g_Warden, pev_origin, w)
+			return get_distance_f(me, w) > 300.0
+		}
+	}
+	return false
+}
+
+bool:step_aside(id, const Float:me[3])
+{
+	if (!g_Mesh)
+		return false
+	new n = botnav_area_count(), Float:c[3], Float:at[3], Float:bd = 9999.0
+	for (new i = 0; i < n; i++)
+	{
+		botnav_area(i, c)
+		if (floatabs(c[2] + 20.0 - me[2]) > 90.0)
+			continue
+		new Float:d = get_distance_f(c, me)
+		if (d < 70.0 || d > 420.0)
+			continue
+		d += random_float(0.0, 250.0)
+		if (d < bd)
+		{
+			bd = d
+			at = c
+		}
+	}
+	if (bd > 9998.0)
+		return false
+	at[2] += 20.0
+	lsbot_freeze(id, 0.0)
+	lsbot_go_to(id, at, 99, 1.8, 30.0)
+	g_HopUntil[id] = get_gametime() + 0.8
+	return true
+}
+
+// One of them says so, now and then, to a person's order
+say_obey(by)
+{
+	new Float:now = get_gametime()
+	if (!by || g_OrderByBot || g_NoChat || now < g_ObeySaid || random_num(0, 3) == 0)
+		return
+	new list[32], n
+	for (new id = 1; id <= g_MaxPlayers; id++)
+		if (is_user_bot(id) && obeying(id) && g_PlanSince[id] == 0.0)
+			list[n++] = id
+	if (!n)
+		return
+	g_ObeySaid = now + random_float(5.0, 9.0)
+	botchat_say_now(list[random(n)], "jb_obey", by, false)
+}
+
+pose_clear(id)
+{
+	if (g_Face[id] && is_user_alive(id) && is_user_bot(id))
+		server_cmd("ls_bot %d lookat 0 0 0 0.01", id)
+	g_Face[id] = 0
+	g_HoldDuck[id] = false
+	g_JumpUntil[id] = 0.0
+	g_HopUntil[id] = 0.0
+	g_Pose[id] = 0
+	remove_task(TASK_POSE + id)
+	remove_task(TASK_ACT + id)
+}
+
+// Where it faces: away from the warden, at him, up, down
+face_bot(id)
+{
+	new Float:o[3], Float:w[3], Float:dx, Float:dy
+	pev(id, pev_origin, o)
+	if (g_Warden && is_user_alive(g_Warden))
+	{
+		pev(g_Warden, pev_origin, w)
+		dx = w[0] - o[0]
+		dy = w[1] - o[1]
+	}
+	new Float:len = floatsqroot(dx * dx + dy * dy)
+	if (len < 1.0)
+	{
+		dx = 1.0
+		len = 1.0
+	}
+	new Float:s = 100.0 / len * (g_Face[id] == A_AWAY ? -1.0 : 1.0)
+	o[0] += dx * s
+	o[1] += dy * s
+	o[2] += g_Face[id] == A_UP ? 250.0 : (g_Face[id] == A_DOWN ? -120.0 : 17.0)
+	lsbot_look_at(id, o, 1.4)
+}
+
+pose_start(id, act)
+{
+	g_Pose[id] = act
+	g_PoseUntil[id] = get_gametime() + (act == A_SPIN ? 5.0 : 7.0)
+	new Float:a[3]
+	pev(id, pev_v_angle, a)
+	g_PoseYaw[id] = a[1]
+	remove_task(TASK_POSE + id)
+	set_task(0.2, "task_pose", TASK_POSE + id, _, _, "b")
+}
+
+public task_pose(task)
+{
+	new id = task - TASK_POSE
+	if (!is_user_alive(id) || !obeying(id) || get_gametime() > g_PoseUntil[id])
+	{
+		remove_task(task)
+		g_Pose[id] = 0
+		g_HoldDuck[id] = false
+		return
+	}
+	if (g_Pose[id] == A_SPIN || random_num(0, 2) == 0)
+	{
+		new Float:o[3]
+		pev(id, pev_origin, o)
+		g_PoseYaw[id] += g_Pose[id] == A_SPIN ? 95.0 : random_float(60.0, 140.0)
+		o[0] += floatcos(g_PoseYaw[id], degrees) * 200.0
+		o[1] += floatsin(g_PoseYaw[id], degrees) * 200.0
+		o[2] += 17.0
+		lsbot_look_at(id, o, 0.4)
+	}
+	if (g_Pose[id] == A_DANCE)
+	{
+		switch (random_num(0, 4))
+		{
+			case 0, 1: g_HoldDuck[id] = !g_HoldDuck[id]
+			case 2: g_HopUntil[id] = get_gametime() + 0.4
+		}
+	}
+}
+
+// Just outside the cells, or by a person's warden who's waiting there
+new Float:g_OutAt[3], Float:g_OutWhen, bool:g_OutOk
+bool:out_spot(Float:out[3])
+{
+	new Float:now = get_gametime()
+	if (now - g_OutWhen > 5.0 || now < g_OutWhen)
+	{
+		g_OutWhen = now
+		g_OutOk = false
+		if (g_Warden && is_user_alive(g_Warden) && !g_WardenBot)
+		{
+			pev(g_Warden, pev_origin, g_OutAt)
+			new Float:d = get_distance_f(g_OutAt, g_DoorAt)
+			if (d < 900.0 && floatabs(g_OutAt[2] - g_DoorAt[2]) < 100.0)
+				g_OutOk = true
+		}
+		if (!g_OutOk && g_Mesh)
+			g_OutOk = nearest_area_out(g_DoorAt, g_OutAt)
+	}
+	out = g_OutAt
+	return g_OutOk
+}
+
+// The pool and the yard, for a warden who names them: the floor by the water, the biggest floor
+// under the sky
+find_places()
+{
+	new n = botnav_area_count(), Float:c[3], Float:lo[3], Float:hi[3], Float:up[3], Float:best, Float:wet[3], Float:wd = 99999.0
+	g_HasPool = g_HasYard = false
+	for (new i = 0; i < n; i++)
+	{
+		new Float:d = botnav_flood_dist(0, i)
+		if (d < 0.0 || d > 5000.0)
+			continue
+		botnav_area(i, c)
+		botnav_area_box(i, lo, hi)
+		c[2] += 20.0
+		if (engfunc(EngFunc_PointContents, c) == CONTENTS_WATER)
+		{
+			if (d < wd && hi[0] - lo[0] >= 48.0 && hi[1] - lo[1] >= 48.0)
+			{
+				wd = d
+				wet = c
+			}
+			continue
+		}
+		new Float:size = (hi[0] - lo[0]) * (hi[1] - lo[1])
+		if (size <= best || d < 300.0)
+			continue
+		up = c
+		up[2] += 4000.0
+		new tr = create_tr2()
+		engfunc(EngFunc_TraceLine, c, up, IGNORE_MONSTERS, 0, tr)
+		get_tr2(tr, TR_vecEndPos, up)
+		free_tr2(tr)
+		if (engfunc(EngFunc_PointContents, up) != CONTENTS_SKY)
+			continue
+		best = size
+		g_Yard = c
+		g_HasYard = true
+	}
+	if (wd > 99998.0)
+		return
+	new Float:bd = 700.0
+	for (new i = 0; i < n; i++)
+	{
+		if (botnav_flood_dist(0, i) < 0.0)
+			continue
+		botnav_area(i, c)
+		c[2] += 20.0
+		new Float:d = get_distance_f(c, wet)
+		if (d < bd && engfunc(EngFunc_PointContents, c) != CONTENTS_WATER)
+		{
+			bd = d
+			g_Pool = c
+			g_HasPool = true
+		}
+	}
+}
+
+// Where a place is: what it's called on this map, else where the warden's looking - the floor there
+// the bots can stand on
+where_is(id, place, Float:out[3])
+{
+	switch (place)
+	{
+		case JP_ME:
+		{
+			pev(id, pev_origin, out)
+			return
+		}
+		case JP_CELLS:
+		{
+			out = g_CellAt
+			return
+		}
+		case JP_POOL:
+			if (g_HasPool)
+			{
+				out = g_Pool
+				return
+			}
+		case JP_YARD:
+			if (g_HasYard)
+			{
+				out = g_Yard
+				return
+			}
+		case JP_ARMORY:
+			for (new z = 0; z < g_ZoneN; z++)
+				if (g_ZoneKind[z] == Z_ARMORY)
+				{
+					out = g_Zone[z]
+					return
+				}
+	}
+	aim_floor(id, out)
+}
+
+aim_floor(id, Float:out[3])
+{
+	new Float:eye[3], Float:at[3], ia[3], Float:p[3]
+	pev(id, pev_origin, eye)
+	get_user_origin(id, ia, 3)
+	IVecFVec(ia, at)
+	if (!g_Mesh)
+	{
+		out = at
+		out[2] += 16.0
+		return
+	}
+	// (back from a wall or a ceiling towards him till there's floor)
+	for (new k = 0; k <= 8; k++)
+	{
+		new Float:f = float(k) * 0.06 + (k ? 0.02 : 0.0)
+		for (new c = 0; c < 3; c++)
+			p[c] = at[c] + (eye[c] - at[c]) * f
+		p[2] += 10.0
+		new Float:dn[3]
+		dn = p
+		dn[2] -= 400.0
+		new tr = create_tr2()
+		engfunc(EngFunc_TraceLine, p, dn, IGNORE_MONSTERS, id, tr)
+		get_tr2(tr, TR_vecEndPos, dn)
+		free_tr2(tr)
+		dn[2] += 18.0
+		if (botnav_area_at(dn) >= 0)
+		{
+			out = dn
+			return
+		}
+	}
+	new n = botnav_area_count(), Float:c[3], Float:bd = 700.0
+	out = at
+	for (new i = 0; i < n; i++)
+	{
+		if (botnav_flood_dist(0, i) < 0.0)
+			continue
+		botnav_area(i, c)
+		new Float:d = get_distance_f(c, at)
+		if (d < bd)
+		{
+			bd = d
+			out = c
+			out[2] += 20.0
+		}
+	}
+}
+
+// A row in front of the warden, or along the wall he's looking at: a place for each of them
+line_spots(id, place, who)
+{
+	new Float:o[3], Float:ang[3], Float:fwd[3], Float:right[3], Float:mid[3], Float:back[3], Float:at[3], Float:nrm[3], Float:eye[3]
+	pev(id, pev_origin, o)
+	pev(id, pev_v_angle, ang)
+	ang[0] = 0.0
+	angle_vector(ang, ANGLEVECTOR_FORWARD, fwd)
+	angle_vector(ang, ANGLEVECTOR_RIGHT, right)
+	new tr = create_tr2()
+	eye = o
+	eye[2] += 17.0
+	for (new k = 0; k < 3; k++)
+		at[k] = eye[k] + fwd[k] * 900.0
+	engfunc(EngFunc_TraceLine, eye, at, IGNORE_MONSTERS, id, tr)
+	new Float:frac
+	get_tr2(tr, TR_flFraction, frac)
+	get_tr2(tr, TR_vecEndPos, at)
+	get_tr2(tr, TR_vecPlaneNormal, nrm)
+	new Float:dist = frac * 900.0
+	if (place == JP_WALL && frac < 1.0 && floatabs(nrm[2]) < 0.3)
+	{
+		// along the wall, a step off it
+		for (new k = 0; k < 2; k++)
+			mid[k] = at[k] + nrm[k] * 36.0
+		mid[2] = o[2]
+		right[0] = -nrm[1]
+		right[1] = nrm[0]
+		back = nrm
+	}
+	else
+	{
+		new Float:d = floatclamp(dist - 60.0, 90.0, 220.0)
+		for (new k = 0; k < 3; k++)
+		{
+			mid[k] = o[k] + fwd[k] * d
+			back[k] = fwd[k]
+		}
+	}
+	right[2] = 0.0
+	new list[32], n
+	for (new p = 1; p <= g_MaxPlayers; p++)
+		if (obeying(p) && (!who || (who & (1 << (p & 31)))))
+			list[n++] = p
+	new Float:slot[32][3], sn
+	// (in front of him; no room there, to a side or behind)
+	for (new turn = 0; turn < 4 && sn < n; turn++)
+	{
+		if (turn)
+		{
+			new Float:d[3]
+			d = ang
+			d[1] = ang[1] + (turn == 1 ? 90.0 : (turn == 2 ? -90.0 : 180.0))
+			angle_vector(d, ANGLEVECTOR_FORWARD, fwd)
+			angle_vector(d, ANGLEVECTOR_RIGHT, right)
+			for (new k = 0; k < 3; k++)
+			{
+				mid[k] = o[k] + fwd[k] * 110.0
+				back[k] = fwd[k]
+			}
+		}
+		for (new row = 0; row < 4 && sn < n; row++)
+			for (new i = 0; i < 18 && sn < n; i++)
+			{
+				new Float:side = float((i + 1) / 2) * (i % 2 ? 52.0 : -52.0), Float:p[3], Float:dn[3]
+				for (new k = 0; k < 3; k++)
+					p[k] = mid[k] + right[k] * side + back[k] * 56.0 * float(row)
+				p[2] += 10.0
+				// (nothing between, floor under it, not on another's)
+				engfunc(EngFunc_TraceLine, eye, p, IGNORE_MONSTERS, id, tr)
+				get_tr2(tr, TR_flFraction, frac)
+				if (frac < 1.0)
+					continue
+				dn = p
+				dn[2] -= 140.0
+				engfunc(EngFunc_TraceLine, p, dn, IGNORE_MONSTERS, id, tr)
+				get_tr2(tr, TR_flFraction, frac)
+				get_tr2(tr, TR_vecEndPos, dn)
+				if (frac >= 1.0)
+					continue
+				dn[2] += 20.0
+				if (g_Mesh && botnav_area_at(dn) < 0)
+					continue
+				new bool:near
+				for (new k = 0; k < sn && !near; k++)
+					near = get_distance_f(slot[k], dn) < 44.0
+				if (!near)
+					slot[sn++] = dn
+			}
+	}
+	free_tr2(tr)
+	// each to the nearest one still free
+	new bool:taken[32]
+	for (new i = 0; i < n; i++)
+	{
+		new Float:po[3], best = -1, Float:bd = 99999.0
+		pev(list[i], pev_origin, po)
+		for (new k = 0; k < sn; k++)
+		{
+			if (taken[k])
+				continue
+			new Float:d = get_distance_f(po, slot[k])
+			if (d < bd)
+			{
+				bd = d
+				best = k
+			}
+		}
+		if (best >= 0)
+		{
+			taken[best] = true
+			g_LinePos[list[i]] = slot[best]
+		}
+		else
+			g_LinePos[list[i]] = o
+		g_LineIn[list[i]] = false
+	}
+	g_LineLook = mid
+}
+
+// The n prisoners nearest where he's looking, else nearest him (bits)
+aimed_at(id, n)
+{
+	new Float:eye[3], Float:ang[3], Float:fwd[3], Float:p[3], bits
+	pev(id, pev_origin, eye)
+	eye[2] += 17.0
+	pev(id, pev_v_angle, ang)
+	angle_vector(ang, ANGLEVECTOR_FORWARD, fwd)
+	for (new k = 0; k < n; k++)
+	{
+		new best, Float:bd = 0.75
+		for (new t = 1; t <= g_MaxPlayers; t++)
+		{
+			if (!is_user_alive(t) || get_user_team(t) != T_TEAM || (bits & (1 << (t & 31))))
+				continue
+			pev(t, pev_origin, p)
+			new Float:d[3]
+			for (new c = 0; c < 3; c++)
+				d[c] = p[c] - eye[c]
+			new Float:len = vector_length(d)
+			if (len > 1500.0 || len < 1.0)
+				continue
+			new Float:dot = (d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2]) / len
+			if (dot > bd)
+			{
+				bd = dot
+				best = t
+			}
+		}
+		if (!best)
+		{
+			new Float:nd = 1000.0
+			for (new t = 1; t <= g_MaxPlayers; t++)
+			{
+				if (!obeying(t) || (bits & (1 << (t & 31))))
+					continue
+				pev(t, pev_origin, p)
+				if (get_distance_f(p, eye) < nd)
+				{
+					nd = get_distance_f(p, eye)
+					best = t
+				}
+			}
+		}
+		if (best)
+			bits |= 1 << (best & 31)
+	}
+	return bits
+}
+
+// jb_spoken (gm_botchat): someone's order in words. 1: taken
+public jb_spoken(id, kind, place, flags, who, not, secs)
+{
+	if (!get_pcvar_num(g_pOn) || !g_Live || !is_user_alive(id) || get_user_team(id) != CT_TEAM)
+		return 0
+	if (kind >= JG_COVER)
+		return guards_told(id, kind, place, flags, who)
+	if (id != g_Warden || g_DuelOn || g_Special == SD_WAR)
+		return 0
+	new Float:now = get_gametime()
+	if (kind == JO_GO)
+	{
+		if (!g_Arm[0] || now > g_ArmUntil)
+			return 0
+		kind = g_Arm[0]
+		place = g_Arm[1]
+		flags = g_Arm[2]
+		who = g_Arm[3]
+		not = g_Arm[4]
+		g_Arm[0] = 0
+		remove_task(TASK_LATER)
+		return spoken_do(id, kind, place, flags, who, not)
+	}
+	if (flags & (JF_ONE | JF_TWO | JF_THREE))
+	{
+		new n = flags & JF_ONE ? 1 : (flags & JF_TWO ? 2 : 3)
+		new bits = aimed_at(id, n)
+		if (!bits)
+			return 0
+		who |= bits
+	}
+	if ((flags & JF_ARM) || secs > 0)
+	{
+		g_Arm[0] = kind
+		g_Arm[1] = place
+		g_Arm[2] = flags & ~(JF_ARM | JF_ONE | JF_TWO | JF_THREE)
+		g_Arm[3] = who
+		g_Arm[4] = not
+		g_Arm[5] = id
+		g_ArmUntil = now + 60.0
+		remove_task(TASK_LATER)
+		if (secs > 0)
+			set_task(float(secs), "task_later", TASK_LATER)
+		else
+			say_all("JB_READY", id)
+		g_LastOrderAt = now
+		jlog("spoken_arm kind %d secs %d", kind, secs)
+		return 1
+	}
+	return spoken_do(id, kind, place, flags, who, not)
+}
+
+public task_later()
+{
+	if (g_Arm[0] && g_Arm[5] == g_Warden && is_user_alive(g_Warden))
+		jb_spoken(g_Warden, JO_GO, 0, 0, 0, 0, 0)
+}
+
+bool:moves_them(kind)
+	return kind == JO_COME || kind == JO_GOTO || kind == JO_OUT || kind == JO_CELLS || kind == JO_LINEUP || kind == JO_FOLLOW || kind == JO_STAY || kind == JO_RACE || kind == JO_REACT
+
+spoken_do(id, kind, place, flags, who, not)
+{
+	new Float:now = get_gametime(), Float:at[3]
+	// (the line's second order: once they've done the first)
+	if ((flags & JF_WITH) && moves_them(kind) && (g_Order == O_GOTO || g_Order == O_LINEUP) && now - g_OrderAt < 1.0)
+	{
+		g_Next[0] = kind
+		g_Next[1] = place
+		g_Next[2] = flags & ~JF_WITH
+		g_Next[3] = who
+		g_Next[4] = not
+		g_Next[5] = id
+		g_NextAt = now
+		return 1
+	}
+	g_LastOrderAt = now
+	g_OrderByBot = false
+	jlog("spoken kind %d place %d flags %d who %d not %d t %.1f", kind, place, flags, who, not, now - g_RoundStart)
+	if (kind >= JO_CROUCH && kind <= JO_DROP)
+		return pose_told(id, kind, flags, who, not)
+	switch (kind)
+	{
+		case JO_OPEN:
+		{
+			if (!g_CellsOpen)
+				open_cells(id, OPEN_MENU)
+			return 1
+		}
+		case JO_WARDAY, JO_HNSDAY:
+		{
+			order_cmd(id, kind == JO_WARDAY ? 13 : 14)
+			return 1
+		}
+		case JO_STOP:
+		{
+			if (game_on())
+				end_game(true)
+			return spoken_do(id, JO_STAY, 0, 0, who, not)
+		}
+		case JO_CANCEL:
+		{
+			if (game_on())
+				end_game(true)
+			set_order(O_NONE, id, Float:{0.0, 0.0, 0.0})
+			return 1
+		}
+		case JO_RED, JO_GREEN:
+		{
+			if (g_GameOn != O_REDLIGHT)
+				return 0
+			if (g_GGreen != (kind == JO_GREEN))
+			{
+				g_GNext = now
+				redlight_tick(now)
+			}
+			// (he's calling it himself: no switch on its own for a while)
+			if (g_GameOn == O_REDLIGHT)
+				g_GNext = now + 15.0
+			return 1
+		}
+		case JO_KOS:
+		{
+			new n
+			for (new t = 1; t <= g_MaxPlayers; t++)
+				if ((who & (1 << (t & 31))) && is_user_alive(t) && get_user_team(t) == T_TEAM)
+				{
+					make_rebel(t, "the warden says so")
+					n++
+				}
+			return n ? 1 : 0
+		}
+		case JO_SIMON:
+		{
+			set_order(O_SIMON, id, Float:{0.0, 0.0, 0.0})
+			return 1
+		}
+		case JO_HIDE:
+		{
+			if (!g_CellsOpen)
+				open_cells(id, OPEN_MENU)
+			set_order(O_HIDE, id, Float:{0.0, 0.0, 0.0})
+			return 1
+		}
+		case JO_BOX:
+		{
+			set_order(O_BOX, id, Float:{0.0, 0.0, 0.0}, two_or_more(who))
+			return 1
+		}
+		case JO_REDLIGHT, JO_RACE:
+		{
+			where_is(id, place, at)
+			set_order(kind == JO_RACE ? O_RACE : O_REDLIGHT, id, at, kind == JO_RACE ? two_or_more(who) : 0)
+			if (kind == JO_RACE && (flags & JF_FIRST))
+				g_GFirst = true
+			return 1
+		}
+		case JO_REACT:
+		{
+			set_order(O_REACT, id, Float:{0.0, 0.0, 0.0}, two_or_more(who))
+			// (the move was named: that's the call)
+			if (place)
+			{
+				g_GAct = flags & JF_CROUCH ? A_CROUCH : A_JUMP
+				g_GNext = now + 0.1
+			}
+			g_GFirst = (flags & JF_FIRST) != 0
+			return 1
+		}
+	}
+	// the rest: everyone, or the ones named
+	new order = O_NONE
+	switch (kind)
+	{
+		case JO_FREEDAY:
+		{
+			order = O_FREEDAY
+			if (!who && !g_CellsOpen)
+				open_cells(id, OPEN_MENU)
+		}
+		case JO_STAY: order = O_STAY
+		case JO_FOLLOW:
+		{
+			order = O_FOLLOW
+			pev(id, pev_origin, at)
+		}
+		case JO_COME:
+		{
+			order = O_GOTO
+			pev(id, pev_origin, at)
+		}
+		case JO_GOTO:
+		{
+			order = O_GOTO
+			where_is(id, place, at)
+		}
+		case JO_OUT:
+		{
+			order = O_GOTO
+			if (!g_CellsOpen)
+				open_cells(id, OPEN_MENU)
+			g_OutWhen = 0.0
+			if (!out_spot(at))
+				pev(id, pev_origin, at)
+		}
+		case JO_CELLS:
+		{
+			order = g_CellsOpen ? O_GOTO : O_CELLS
+			at = g_CellAt
+		}
+		case JO_LINEUP:
+		{
+			order = O_LINEUP
+			line_spots(id, place, who)
+			at = g_LineLook
+		}
+		default: return 0
+	}
+	if (!who)
+	{
+		set_order(order, id, at, 0, not)
+		jlog("spoken_at %.0f %.0f %.0f", at[0], at[1], at[2])
+		if (kind == JO_CELLS)
+			g_ToCells = true
+		return 1
+	}
+	new n, names[64]
+	for (new t = 1; t <= g_MaxPlayers; t++)
+	{
+		if (!(who & (1 << (t & 31))) || !obeying(t))
+			continue
+		g_OwnPos[t] = kind == JO_CELLS && g_SpawnAt[t][0] != 0.0 ? g_SpawnAt[t] : at
+		own_order(t, order)
+		if (n < 3)
+		{
+			new name[32]
+			get_user_name(t, name, charsmax(name))
+			format(names, charsmax(names), "%s%s%s", names, n ? ", " : "", name)
+		}
+		if (!is_user_bot(t))
+			client_print(t, print_center, "%L", t, ORDER_KEY[order])
+		n++
+	}
+	if (!n)
+		return 0
+	new by[32]
+	get_user_name(id, by, charsmax(by))
+	say_all("JB_ORDER_FOR", by, names, fmt("#%s#", ORDER_KEY[order]))
+	say_obey(id)
+	return 1
+}
+
+// (a game's who: two at least, else everyone)
+two_or_more(who)
+{
+	new n
+	for (new t = 1; t <= g_MaxPlayers; t++)
+		if ((who & (1 << (t & 31))) && obeying(t))
+			n++
+	return n >= 2 ? who : 0
+}
+
+first_won(id)
+{
+	jlog("first_won %d", id)
+	say_all("JB_FIRST_WON", id)
+}
+
+// "Crouch", "jump", "face the wall": what they do where they are. In Simon Says it's a call
+pose_told(id, kind, flags, who, not)
+{
+	static const ACTS[] = { A_CROUCH, A_STAND, A_JUMP, A_SPIN, A_DANCE, A_AWAY, A_LOOK, A_UP, A_DOWN, A_LOWER }
+	static const KEYS[][] = { "JB_PLAIN_CROUCH", "JB_PLAIN_STAND", "JB_PLAIN_JUMP", "JB_ACT_SPIN", "JB_ACT_DANCE", "JB_ACT_AWAY", "JB_ACT_LOOK",
+		"JB_ACT_UP", "JB_ACT_DOWN", "JB_ACT_DROP" }
+	new act = ACTS[kind - JO_CROUCH], Float:now = get_gametime(), bool:said = (flags & JF_SIMON) != 0
+	if (said && g_GameOn != O_SIMON)
+		set_order(O_SIMON, id, Float:{0.0, 0.0, 0.0})
+	if (g_GameOn == O_SIMON)
+	{
+		g_SimonMan = true
+		g_GNext = now + 45.0
+		if (act <= A_JUMP)
+		{
+			static const SAID[][] = { "JB_SIMON_CROUCH", "JB_SIMON_STAND", "JB_SIMON_JUMP" }
+			g_GSaid = said
+			g_GAct = act
+			g_GStep = 1
+			g_GCmdAt = now
+			warden_call(said ? SAID[act] : KEYS[act])
+			jlog("simon_cmd man act %d said %d", act, said)
+			bots_react(act, said, false)
+			return 1
+		}
+		if (!said)
+			return 1
+	}
+	else if (!(flags & JF_WITH) && !game_on())
+	{
+		// (they stop for it, unless they're standing as told)
+		if (who)
+		{
+			for (new t = 1; t <= g_MaxPlayers; t++)
+				if ((who & (1 << (t & 31))) && obeying(t) && eff(t) != O_STAY && eff(t) != O_LINEUP && eff(t) != O_CELLS)
+					own_order(t, O_STAY)
+		}
+		else if (g_Order != O_STAY && g_Order != O_LINEUP && g_Order != O_CELLS)
+			set_order(O_STAY, id, Float:{0.0, 0.0, 0.0}, 0, not)
+	}
+	new bool:any
+	for (new t = 1; t <= g_MaxPlayers; t++)
+	{
+		if (!obeying(t) || (who && !(who & (1 << (t & 31)))) || (not & (1 << (t & 31))))
+			continue
+		any = true
+		if (!is_user_bot(t) || g_PlanSince[t] > 0.0)
+			continue
+		new a = act == A_JUMP && (flags & JF_LONG) ? A_HOP : act
+		// (a moment; after the stop it was just told to make)
+		bot_act_in(t, a, bot_reaction(t) * 0.8 + (g_Sent[t] != eff_ser(t) ? g_React[t] * 0.6 : 0.0))
+	}
+	if (!any)
+		return 0
+	warden_call(KEYS[kind - JO_CROUCH])
+	say_obey(id)
+	return 1
+}
+
+// (each half second) the line's second order
+spoken_tick(Float:now)
+{
+	if (!g_Next[0])
+		return
+	new id = g_Next[5]
+	if (id != g_Warden || !is_user_alive(id) || (g_Order != O_GOTO && g_Order != O_LINEUP))
+	{
+		g_Next[0] = 0
+		return
+	}
+	new n, there, Float:o[3], Float:to[3]
+	for (new t = 1; t <= g_MaxPlayers; t++)
+		if (obeying(t))
+		{
+			n++
+			pev(t, pev_origin, o)
+			eff_pos(t, to)
+			if (get_distance_f(o, to) < 260.0)
+				there++
+		}
+	if (n && there * 10 < n * 7 && now - g_NextAt < 20.0)
+		return
+	new kind = g_Next[0], place = g_Next[1], flags = g_Next[2], who = g_Next[3], not = g_Next[4]
+	g_Next[0] = 0
+	spoken_do(id, kind, place, flags, who, not)
+}
+
+/* ---- a person's orders to the guard bots ---- */
+
+// No shooting him now: "hold your fire", and he has no gun and hasn't hit a guard just now
+bool:spared(id)
+	return g_HoldFire > get_gametime() && !has_gun(id) && get_gametime() - g_HitGuardAt[id] > 10.0
+
+guards_told(id, kind, place, flags, who)
+{
+	new list[32], n, Float:at[3], Float:now = get_gametime(), named
+	for (new g = 1; g <= g_MaxPlayers; g++)
+		if ((who & (1 << (g & 31))) && is_user_alive(g) && get_user_team(g) == CT_TEAM)
+			named |= 1 << (g & 31)
+	// (the warden bot runs its own show: it isn't told where to stand)
+	for (new g = 1; g <= g_MaxPlayers; g++)
+		if (g != id && is_user_alive(g) && is_user_bot(g) && get_user_team(g) == CT_TEAM && g != g_Warden && (!named || (named & (1 << (g & 31)))))
+			list[n++] = g
+	if (!n)
+		return 0
+	jlog("guards_told kind %d place %d by %d n %d", kind, place, id, n)
+	new talker = list[random(n)]
+	switch (kind)
+	{
+		case JG_HOLDFIRE:
+		{
+			g_HoldFire = now + 30.0
+			g_KillWho = 0
+		}
+		case JG_KILL:
+		{
+			// (only ever one who's kill on sight: a person who isn't stays off limits)
+			new want, Float:o[3], Float:p[3], Float:bd = 99999.0, bool:wrong
+			new pick = who & ~named
+			if (!pick && (flags & JF_ONE))
+				pick = aimed_at(id, 1)
+			pev(id, pev_origin, o)
+			for (new t = 1; t <= g_MaxPlayers; t++)
+			{
+				if (!is_user_alive(t) || get_user_team(t) != T_TEAM || (pick && !(pick & (1 << (t & 31)))))
+					continue
+				if (!g_Rebel[t])
+				{
+					wrong = true
+					continue
+				}
+				pev(t, pev_origin, p)
+				new Float:d = get_distance_f(o, p)
+				if (d < bd)
+				{
+					bd = d
+					want = t
+				}
+			}
+			if (!want)
+			{
+				if (!g_NoChat)
+					botchat_say_now(talker, pick && wrong ? "jb_notkos" : "jb_norebel", id, true)
+				return 1
+			}
+			g_HoldFire = 0.0
+			g_KillWho = want
+		}
+		default:
+		{
+			if (kind == JG_COVER)
+			{
+				if (place == JP_CELLS)
+					at = g_PostN && g_PostKind[0] == POST_DOORS ? g_Post[0] : g_DoorAt
+				else
+					where_is(id, place, at)
+			}
+			else
+				pev(id, pev_origin, at)
+			for (new i = 0; i < n; i++)
+			{
+				new g = list[i]
+				g_GOrd[g] = kind == JG_FREE ? 0 : kind
+				g_GBy[g] = id
+				g_GUntil[g] = now + 120.0
+				g_SentAt[g] = 0.0
+				g_GPos[g] = at
+				if (kind == JG_STAY)
+					pev(g, pev_origin, g_GPos[g])
+				else if (i)
+				{
+					// (side by side, not on top of each other)
+					new Float:p[3]
+					p = at
+					p[0] += random_float(-110.0, 110.0)
+					p[1] += random_float(-110.0, 110.0)
+					if (g_Mesh && botnav_area_at(p) >= 0)
+						g_GPos[g] = p
+				}
+			}
+		}
+	}
+	if (!g_NoChat)
+		botchat_say_now(talker, "jb_guard_ok", id, true)
+	return 1
+}
+
+// A guard bot at what a person told it; false: nothing, its own watch
+bool:guard_told(id, Float:now)
+{
+	if (!g_GOrd[id])
+		return false
+	new by = g_GBy[id]
+	if (now > g_GUntil[id] || !is_user_alive(by) || get_user_team(by) != CT_TEAM)
+	{
+		g_GOrd[id] = 0
+		return false
+	}
+	if (now - g_SentAt[id] < (g_GOrd[id] == JG_FOLLOW ? 0.9 : 2.5))
+		return true
+	g_SentAt[id] = now
+	new Float:o[3], Float:p[3], Float:sp
+	pev(id, pev_origin, o)
+	if (g_GOrd[id] == JG_FOLLOW)
+	{
+		pev(by, pev_origin, p)
+		lsbot_go_to(id, p, 93, 5.0, 130.0 + float(id * 29 % 60))
+		return true
+	}
+	lsbot_go_to(id, g_GPos[id], 93, 8.0, 50.0)
+	if (get_distance_f(o, g_GPos[id]) < 150.0 && obeying_middle(p, sp))
+		lsbot_look_at(id, p, 2.6)
+	return true
+}
+
+/* ---- a bot warden, asked ---- */
+
+// jb_state (gm_botchat): how things stand
+public jb_state(what)
+{
+	switch (what)
+	{
+		case JS_WARDEN: return g_Live && g_Warden && is_user_alive(g_Warden) ? g_Warden : 0
+		case JS_ORDER: return g_Order
+		case JS_OPEN: return g_CellsOpen
+		case JS_DUEL: return g_DuelOn
+		case JS_LIVE: return g_Live && get_pcvar_num(g_pOn)
+		case JS_WARDENBOT: return g_WardenBot
+		case JS_REBELS, JS_LEFT:
+		{
+			new n
+			for (new id = 1; id <= g_MaxPlayers; id++)
+				if (is_user_alive(id) && get_user_team(id) == T_TEAM && (what == JS_LEFT || g_Rebel[id]))
+					n++
+			return n
+		}
+	}
+	return 0
+}
+
+// jb_none (gm_botchat): someone's talking to a warden there isn't
+public jb_none(id)
+{
+	new Float:now = get_gametime()
+	if (now < g_NoneSaid[id])
+		return
+	g_NoneSaid[id] = now + 20.0
+	ls_tell(id, print_team_default, "JB_TAG", "JB_NO_WARDEN")
+}
+
+// jb_ask (gm_botchat): someone asks the bot warden for something. It decides by who it is and what the
+// rules let it: a prisoner may ask, not command; a fellow guard's word counts for more. JR_
+public jb_ask(id, what, arg)
+{
+	new w = g_Warden
+	if (!g_Live || !w || !g_WardenBot || !is_user_alive(w))
+		return JR_NO
+	new bool:guard = get_user_team(id) == CT_TEAM, bool:again = (g_Asked[id] & (1 << what)) != 0
+	new warmth = g_NoPeople ? 1 : people_get(w, "warmth"), temper = g_NoPeople ? 1 : people_get(w, "temper")
+	new lean = (warmth == 2 ? 20 : (warmth == 0 ? -15 : 0)) + (temper == 0 ? 10 : (temper == 2 ? -15 : 0)) + (guard ? 35 : 0)
+	if (again)
+		lean -= 40
+	if (g_Rebel[id] && !guard)
+		lean -= 100
+	new bool:busy = g_DuelOn || g_Special != SD_NONE
+	new got = JR_NO
+	switch (what)
+	{
+		case JW_REPEAT, JW_ORDER:
+		{
+			if (what == JW_REPEAT)
+			{
+				new who[32]
+				get_user_name(w, who, charsmax(who))
+				say_all("JB_ORDER_BY", who, fmt("#%s#", ORDER_KEY[g_Order]))
+			}
+			return JR_YES
+		}
+		case JW_LR:
+		{
+			if (g_LrOffered == id && obeying(id) && !g_DuelOn)
+			{
+				if (!is_user_bot(id))
+					lr_menu(id)
+				got = JR_YES
+			}
+			return got
+		}
+		case JW_FREEDAY:
+		{
+			if (g_Freeday || g_Order == O_FREEDAY)
+				return JR_IS
+			if (!busy && !game_on() && random_num(1, 100) <= 12 + lean / 2)
+			{
+				if (!g_CellsOpen)
+					open_cells(w, OPEN_MENU)
+				set_order(O_FREEDAY, w, Float:{0.0, 0.0, 0.0})
+				got = JR_YES
+			}
+		}
+		case JW_OPEN:
+		{
+			if (g_CellsOpen)
+				return JR_IS
+			if (random_num(1, 100) <= 50 + lean)
+			{
+				set_task(random_float(1.0, 2.5), "task_grant_open", TASK_LATER + 1)
+				got = JR_YES
+			}
+		}
+		case JW_GAME:
+		{
+			if (game_on() && g_GameOn == arg)
+				return JR_IS
+			if (busy || obeying_count() < 2 || !get_pcvar_num(g_pGames))
+				return JR_NO
+			if (random_num(1, 100) <= 60 + lean)
+			{
+				g_WantGame = arg
+				got = game_on() || !g_CellsOpen ? JR_LATER : JR_YES
+				if (got == JR_YES)
+				{
+					g_NextOrderAt = get_gametime() + random_float(2.5, 4.5)
+					// (out of the cells with them first)
+					if (g_PlanStep == 0)
+						g_PlanStep = 1
+					g_Freeday = false
+				}
+			}
+		}
+		case JW_STOP:
+		{
+			if (game_on() && guard)
+			{
+				end_game(true)
+				set_order(O_STAY, w, Float:{0.0, 0.0, 0.0})
+				got = JR_YES
+			}
+		}
+	}
+	g_Asked[id] |= 1 << what
+	jlog("asked %d what %d arg %d guard %d got %d", id, what, arg, guard, got)
+	return got
+}
+
+public task_grant_open()
+{
+	if (g_Live && !g_CellsOpen && g_Warden && is_user_alive(g_Warden))
+		open_cells(g_Warden, OPEN_MENU)
+}
+
+// jb_person: the bot warden stands in for a person (tests: no orders of its own)
+public cmd_person()
+{
+	g_WardenBot = false
+	return PLUGIN_HANDLED
+}

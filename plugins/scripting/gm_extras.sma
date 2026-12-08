@@ -35,6 +35,11 @@
 	  gm_vote_bots 1 (and the bot count goes down by one).
 	Empty server: gm_empty minutes after the last real player leaves, go back to
 	  gm_empty_map (and Game Mode Menu mode gm_empty_mode, through its gm_mode command).
+	The host's own words for chat commands (data/gamemodes/chatwords.ini, written by the app:
+	  "weapons = guns, buy"): "/guns" or "!guns", in chat or team chat, becomes "/weapons" before
+	  any plugin sees it, what follows the word included, so every plugin's commands can have
+	  one. The command's own word keeps working. A word a loaded plugin answers itself is that
+	  plugin's (cw_load). Read again when the file changes. gm_chatwords lists the ones in use.
 	gm_extraswarn <minutes>: the app's daily restart warning (0: restarting now).
 
 	Never acts on bots, HLTV or the listen-server host; flag a (immunity) is never
@@ -172,6 +177,8 @@ public plugin_init()
 
 	register_srvcmd("gm_extrasreload", "srv_reload")
 	register_srvcmd("gm_extraswarn", "srv_warn")
+	register_srvcmd("gm_chatwords", "srv_chatwords")
+	register_srvcmd("gm_chatwords_selftest", "srv_chatwords_selftest")
 	register_srvcmd("ls_link_show", "srv_link_show")
 	register_srvcmd("ls_link_fail", "srv_link_fail")
 	// community roles: who's here and "reload admins", through files (no RCON echoed into the console log)
@@ -1790,5 +1797,309 @@ public srv_warn()
 		show_hudmessage(p, "%L", p, key, minutes)
 		client_print_color(p, print_team_red, "^4[%L]^1 ^3%L", p, "EX_TAG", p, key, minutes)
 	}
+	return PLUGIN_HANDLED
+}
+
+// ---------------------------------------------------------------------------
+// The host's own words for chat commands
+// ---------------------------------------------------------------------------
+
+#define CW_WORD 32               // bytes of a word, with the end
+#define CW_SAY  1
+#define CW_TEAM 2
+
+new Trie:g_CwTo                  // word -> command ("guns" -> "weapons")
+new Trie:g_CwFirst               // command -> its first word in use
+new Trie:g_CwTaken               // words loaded plugins answer themselves
+new Trie:g_CwSay                 // "say /x" registrations: CW_SAY and CW_TEAM
+new g_CwTime = -1, g_CwSize = -1, Float:g_CwNext
+new bool:g_CwBusy
+
+// Every plugin's "client_command" comes before every registered command, so this one place
+// sees a line first. amxclient_cmd then runs the same player's line again with the real
+// command in it, through all plugins and on to the game, as if they'd typed that: on the
+// server, so nothing is sent to the player. The first line stops here (nothing hears both).
+public client_command(id)
+{
+	if (g_CwBusy)
+		return PLUGIN_CONTINUE
+	new cmd[12]
+	read_argv(0, cmd, charsmax(cmd))
+	new bool:team = bool:equali(cmd, "say_team")
+	if (!team && !equali(cmd, "say"))
+		return PLUGIN_CONTINUE
+	new text[192]
+	read_args(text, charsmax(text))
+	remove_quotes(text)
+	trim(text)
+	if ((text[0] != '/' && text[0] != '!') || !is_user_connected(id) || !cw_load())
+		return PLUGIN_CONTINUE
+	new word[CW_WORD + 8], to[CW_WORD], len = 0
+	while (text[len + 1] && text[len + 1] != ' ' && len < charsmax(word))
+	{
+		word[len] = text[len + 1]
+		len++
+	}
+	if (!cw_clean(word) || !TrieGetString(g_CwTo, word, to, charsmax(to)))
+		return PLUGIN_CONTINUE
+	new line[128], bits
+	formatex(line, charsmax(line), "/%s%s", to, text[len + 1])
+	ls_utf8_trim(line)
+	// a command a plugin only has in all chat works in team chat too
+	TrieGetCell(g_CwSay, to, bits)
+	g_CwBusy = true
+	amxclient_cmd(id, (team && bits == CW_SAY) ? "say" : cmd, line)
+	g_CwBusy = false
+	return PLUGIN_HANDLED
+}
+
+// A word as it's kept: lowercase, no / or ! before it; letters (any alphabet, UTF-8), digits
+// and _ only. False: not a word.
+bool:cw_clean(word[])
+{
+	trim(word)
+	if (word[0] == '/' || word[0] == '!')
+		copy(word, strlen(word), word[1])
+	mb_strtolower(word)
+	new i
+	for (i = 0; word[i]; i++)
+	{
+		new c = word[i] & 0xFF
+		if (i >= CW_WORD - 1 || !(c >= 0x80 || c == '_' || ('0' <= c <= '9') || ('a' <= c <= 'z')))
+			return false
+	}
+	return i > 0
+}
+
+// The words, read again when the file changed (looked at every 2 seconds at most). True when
+// there are any. Not in a map's first seconds, while plugins are still registering theirs.
+bool:cw_load()
+{
+	new Float:now = get_gametime()
+	if (now >= 3.0 && now >= g_CwNext)
+	{
+		g_CwNext = now + 2.0
+		new path[160]
+		formatex(path, charsmax(path), "%s/chatwords.ini", g_DataDir)
+		new t = file_exists(path) ? GetFileTime(path, FileTime_LastChange) : -1
+		new size = t == -1 ? -1 : filesize(path)
+		if (t != g_CwTime || size != g_CwSize)
+		{
+			g_CwTime = t
+			g_CwSize = size
+			cw_read(path)
+		}
+	}
+	return g_CwTo && TrieGetSize(g_CwTo) > 0
+}
+
+cw_empty()
+{
+	if (!g_CwTo)
+	{
+		g_CwTo = TrieCreate()
+		g_CwFirst = TrieCreate()
+	}
+	TrieClear(g_CwTo)
+	TrieClear(g_CwFirst)
+	if (!g_CwTaken)
+		cw_find_taken()
+}
+
+cw_read(const path[])
+{
+	cw_empty()
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new line[256]
+	while (fgets(f, line, charsmax(line)))
+		cw_line(line)
+	fclose(f)
+}
+
+// "weapons = guns, buy"
+cw_line(line[])
+{
+	if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB)
+		copy(line, strlen(line), line[3])
+	trim(line)
+	if (line[0] == ';' || line[0] == '#')
+		return
+	new cmd[64], rest[256], word[64]
+	if (strtok2(line, cmd, charsmax(cmd), rest, charsmax(rest), '=', TRIM_FULL) == -1 || !cw_clean(cmd))
+		return
+	while (rest[0])
+	{
+		strtok2(rest, word, charsmax(word), rest, charsmax(rest), ',', TRIM_FULL)
+		if (!cw_clean(word) || equal(word, cmd) || TrieKeyExists(g_CwTaken, word) || TrieKeyExists(g_CwTo, word))
+			continue
+		TrieSetString(g_CwTo, word, cmd)
+		TrieSetString(g_CwFirst, cmd, word, false)
+	}
+}
+
+// Which words loaded plugins answer themselves: configs/gamemodes/chatcmds.ini (the plugins
+// that read all chat), and every registered "say /word". A Game Mode Studio mode reads all
+// chat too, so it registers "ls_chatword /word" for each of its Chat Command nodes.
+cw_find_taken()
+{
+	g_CwTaken = TrieCreate()
+	g_CwSay = TrieCreate()
+	new line[256], word[64], rest[256]
+	get_configsdir(line, charsmax(line))
+	add(line, charsmax(line), "/gamemodes/chatcmds.ini")
+	new f = fopen(line, "rt")
+	if (f)
+	{
+		new bool:on = false
+		while (fgets(f, line, charsmax(line)))
+		{
+			trim(line)
+			if (line[0] == ';')
+				continue
+			if (line[0] == '[')
+			{
+				copyc(word, charsmax(word), line[1], line[1] == '*' ? ']' : ' ')
+				on = word[0] == '*' || is_plugin_loaded(word, true) != -1
+				continue
+			}
+			copy(rest, charsmax(rest), line)
+			while (on && rest[0])
+			{
+				strtok2(rest, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
+				if (word[0])
+					TrieSetCell(g_CwTaken, word, 1)
+			}
+		}
+		fclose(f)
+	}
+	// command ids go down from -1, hidden commands included: ours, the newest, is the last
+	new last = register_clcmd("ls_chatwords", "cmd_chatwords_none"), flags, bits
+	for (new i = -1; i >= last; i--)
+	{
+		if (!get_clcmd(i, line, charsmax(line), flags, rest, charsmax(rest), -1))
+			continue
+		strtok2(line, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
+		new bit = equali(word, "say") ? CW_SAY : equali(word, "say_team") ? CW_TEAM : 0
+		if ((!bit && !equali(word, "ls_chatword")) || (rest[0] != '/' && rest[0] != '!'))
+			continue
+		copy(word, charsmax(word), rest[1])
+		if (!cw_clean(word))
+			continue
+		TrieSetCell(g_CwTaken, word, 1)
+		bits = 0
+		TrieGetCell(g_CwSay, word, bits)
+		TrieSetCell(g_CwSay, word, bits | bit)
+	}
+}
+
+public cmd_chatwords_none(id)
+{
+	return PLUGIN_HANDLED
+}
+
+// Called by the other plugins (ls_lang.inc's ls_chat_words): "/weapons" in a text becomes the
+// host's first word for it.
+public chatwords_fill(text[], size)
+{
+	if (cw_load())
+		cw_fill(text, size)
+}
+
+bool:cw_ascii(c)
+{
+	return c == '_' || ('0' <= c <= '9') || ('a' <= c <= 'z') || ('A' <= c <= 'Z')
+}
+
+cw_fill(text[], size)
+{
+	static out[1600]
+	new key[CW_WORD], word[CW_WORD], o = 0, i = 0
+	while (text[i] && o < charsmax(out))
+	{
+		// (not inside a word, an address, "</td>" or "and/or")
+		if (text[i] == '/' && (!i || (!cw_ascii(text[i - 1]) && text[i - 1] != '<' && text[i - 1] != '/' && text[i - 1] != ':')))
+		{
+			new j = i + 1, k = 0
+			while (k < charsmax(key) && cw_ascii(text[j]))
+				key[k++] = tolower(text[j++])
+			key[k] = 0
+			if (k && !cw_ascii(text[j]) && TrieGetString(g_CwFirst, key, word, charsmax(word)))
+			{
+				out[o++] = '/'
+				o += copy(out[o], charsmax(out) - o, word)
+				i = j
+				continue
+			}
+		}
+		out[o++] = text[i++]
+	}
+	out[o] = 0
+	copy(text, size - 1, out)
+	ls_utf8_trim(text)
+}
+
+public srv_chatwords()
+{
+	g_CwNext = 0.0
+	if (!cw_load())
+	{
+		server_print("[chatwords] none")
+		return PLUGIN_HANDLED
+	}
+	new word[CW_WORD], to[CW_WORD], TrieIter:it = TrieIterCreate(g_CwTo)
+	for (; !TrieIterEnded(it); TrieIterNext(it))
+	{
+		TrieIterGetKey(it, word, charsmax(word))
+		TrieIterGetString(it, to, charsmax(to))
+		server_print("[chatwords] /%s runs /%s", word, to)
+	}
+	TrieIterDestroy(it)
+	return PLUGIN_HANDLED
+}
+
+public srv_chatwords_selftest()
+{
+	static const LINES[][] = { "; a comment", "  Weapons = Guns , /arms,rtv, bad word, guns", "class=arms,!pick", "no equals", "=x", "shop = ^"a;quit^", оружие" }
+	// {word, the command it runs ("" none)}
+	static const WANT[][] = { "guns", "weapons", "arms", "weapons", "rtv", "", "bad", "", "bad word", "", "pick", "class", "x", "", "a;quit", "", "оружие", "shop" }
+	static const TEXT[][] = {
+		"Say /weapons to buy.", "Say /guns to buy.",
+		"(/CLASS)", "(/pick)",
+		"and/weapons </class> http://weapons /weapons2", "and/weapons </class> http://weapons /weapons2"
+	}
+	new fails, line[256], to[CW_WORD]
+	cw_empty()
+	for (new i = 0; i < sizeof LINES; i++)
+	{
+		copy(line, charsmax(line), LINES[i])
+		cw_line(line)
+	}
+	for (new i = 0; i < sizeof WANT; i += 2)
+	{
+		to[0] = 0
+		TrieGetString(g_CwTo, WANT[i], to, charsmax(to))
+		if (!equal(to, WANT[i + 1]))
+		{
+			fails++
+			server_print("[chatwords] FAIL /%s runs '%s', not '%s'", WANT[i], to, WANT[i + 1])
+		}
+	}
+	for (new i = 0; i < sizeof TEXT; i += 2)
+	{
+		copy(line, charsmax(line), TEXT[i])
+		cw_fill(line, sizeof line)
+		if (!equal(line, TEXT[i + 1]))
+		{
+			fails++
+			server_print("[chatwords] FAIL '%s' reads '%s'", TEXT[i], line)
+		}
+	}
+	server_print("[chatwords] selftest: %d failed", fails)
+	// back to the host's own
+	g_CwTime = g_CwSize = -2
+	g_CwNext = 0.0
+	cw_load()
 	return PLUGIN_HANDLED
 }

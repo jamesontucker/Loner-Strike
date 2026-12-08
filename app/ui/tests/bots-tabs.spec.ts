@@ -1,0 +1,113 @@
+// The Bots page's tabs, Bots and AI & voice, with every request faked (bots.config.ts).
+// LS_SHOTS=<folder>: also takes a picture of each state.
+import { expect, test, type Page } from "@playwright/test";
+import { ai, AI_ON, ON, open, PLAYING, shot as picture, voice, type Fake } from "./app-fakes";
+
+const tab = (page: Page, name: string) => page.locator(".bots-tabs").getByRole("tab", { name });
+const block = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
+const shot = (page: Page, name: string) => picture(page, `bots-${name}`);
+/** Where each section and its rows start, to see that nothing moves. */
+const places = (page: Page) => page.locator(".bots-tabs, .talk-block, .talk-block .setting-line, .ai-conv > details, .settings-group, .talk-fold").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+
+const STATES: [string, Fake, string, string][] = [
+  ["not-set-up", {}, "Off", "Off"],
+  ["off", { voice: voice(true), ai: ai(true) }, "Off", "Off"],
+  ["ready", { voice: voice(true, ON), ai: ai(true, AI_ON("waiting")) }, "On. It listens when you host a game from Play.", "On. It starts when you play."],
+  ["in-game", { live: true, voice: voice(true, { ...PLAYING, level: 0.4, heard: ["rush b", "flash for me"] }), ai: ai(true, AI_ON("ready")) }, "Ready: hold C to talk", "Ready. Bots write their own replies."],
+];
+for (const [name, fake, voiceSays, aiSays] of STATES) {
+  test(`AI & voice: ${name}`, async ({ page }) => {
+    const { errors } = await open(page, fake);
+    await shot(page, `tab-bots-${name}`);
+    await tab(page, "AI & voice").click();
+    await expect(block(page, "Talk to the bots").locator(".sc-status").first()).toHaveText(voiceSays);
+    await expect(block(page, "AI Conversation").locator(".sc-status").first()).toHaveText(aiSays);
+    // in this order
+    expect(await page.locator(".talk-block h3, .settings-group h3, .talk-fold > summary").allInnerTexts()).toEqual([expect.stringContaining("Talk to the bots"), expect.stringContaining("AI Conversation"), "How bots respond", "What you can tell the bots"]);
+    const rows = block(page, "How bots respond").locator(".setting .name");
+    for (const [i, t] of ["Bots follow orders", "Typed chat", "Bots answer your chat", "Show what voice heard"].entries()) await expect(rows.nth(i)).toContainText(t);
+    // the language and speech model are folded once set up, and say nothing about 1 GB
+    const speech = page.locator(".play-voice details.advanced").first();
+    expect(await speech.evaluate((d: HTMLDetailsElement) => d.open)).toBe(name === "not-set-up");
+    await expect(page.locator(".play-voice")).not.toContainText("1 GB");
+    await expect(page.locator(".talk-fold dl")).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await shot(page, name);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("the Bots tab points to AI & voice, with how it's set", async ({ page }) => {
+  await open(page, { voice: voice(true, ON), ai: ai(true, AI_ON("waiting")) });
+  const talking = block(page, "Talking");
+  await expect(talking.locator(".bot-talk button")).toHaveText(["AI & voice", "Voice: on, hold C", "AI Conversation: Full"]);
+  await expect(talking).not.toContainText("Typed chat");
+  await expect(page.getByText("What you can tell the bots")).toHaveCount(0);
+  await talking.getByRole("button", { name: "Voice: on, hold C" }).click();
+  await expect(tab(page, "AI & voice")).toHaveAttribute("aria-selected", "true");
+  // remembered, and the heading and tabs stay where they were
+  const at = await tab(page, "Bots").boundingBox();
+  const side = page.locator("aside");
+  await side.getByRole("button", { name: "Play", exact: true }).click();
+  await side.getByRole("button", { name: "Bots", exact: true }).click();
+  await expect(tab(page, "AI & voice")).toHaveAttribute("aria-selected", "true");
+  await tab(page, "Bots").click();
+  expect(await tab(page, "Bots").boundingBox()).toEqual(at);
+});
+
+test("the Bots tab's filter finds what's on AI & voice", async ({ page }) => {
+  await open(page);
+  const find = page.locator(".content input[type=search]");
+  await find.fill("voice heard");
+  await expect(block(page, "AI & voice").getByText("Show what voice heard")).toBeVisible();
+  await find.fill("microphone");
+  await page.locator(".bot-talk").getByRole("button", { name: "AI & voice" }).click();
+  await expect(block(page, "Talk to the bots")).toBeVisible();
+});
+
+test("nothing moves when a status changes", async ({ page }) => {
+  const { fake } = await open(page, { live: true, voice: voice(true, ON), ai: ai(true, AI_ON("waiting")) });
+  await tab(page, "AI & voice").click();
+  const says = block(page, "Talk to the bots").locator(".sc-status").first();
+  await expect(says).toContainText("On. It listens");
+  await expect(block(page, "How bots respond")).toBeVisible();
+  const was = await places(page);
+  for (const [v, a, text] of [
+    [{ ...PLAYING, ready: false }, "starting", "Starting to listen"],
+    [PLAYING, "ready", "Ready: hold C to talk"],
+    [{ ...PLAYING, talking: true, heard: ["rush b", "everyone come with me to long and flash for me please", "somebody drop me an AWP"], log: ["x"] }, "ready", "Hearing you"],
+    [{ ...PLAYING, silent: true }, "ready", "No sound from the microphone"],
+    [{ ...ON, installing: true, progress: 0.43 }, "waiting", "43%"],
+    [{ mode: "off" }, "off", "Off"],
+  ] as [object, string, string][]) {
+    fake.voice = voice(true, v);
+    fake.ai = ai(true, { ...AI_ON(a), enabled: a !== "off" });
+    await expect(says).toContainText(text, { timeout: 8000 });
+    expect(await places(page), text).toEqual(was);
+  }
+});
+
+test("a game not set up, and Linux, still make sense", async ({ page }) => {
+  await open(page, { noCore: true, voice: voice(false, { supported: false }) });
+  await expect(page.locator(".bot-talk")).toHaveCount(0);
+  await tab(page, "AI & voice").click();
+  await expect(page.getByText("Voice commands from your microphone work in the Windows and Mac apps.")).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Use AI Conversation" })).toBeVisible();
+  await expect(page.getByText("How bots respond")).toHaveCount(0);
+  await shot(page, "linux-no-game");
+});
+
+test("a phone says voice is at the computer", async ({ page, baseURL }) => {
+  // (any name but this computer's is a phone to the page)
+  await page.route("http://phone.test/**", async (r) => {
+    const u = new URL(r.request().url());
+    await r.fulfill({ response: await r.fetch({ url: `${baseURL}${u.pathname}${u.search}` }) });
+  });
+  const go = page.goto.bind(page);
+  page.goto = (() => go("http://phone.test/")) as typeof page.goto;
+  await open(page, { voice: voice(true, ON), ai: ai(true) });
+  await expect(page.locator(".bot-talk button")).toHaveText(["AI & voice", "AI Conversation: off"]);
+  await tab(page, "AI & voice").click();
+  await expect(block(page, "Talk to the bots")).toContainText("Do that on the computer running");
+  await expect(block(page, "How bots respond")).toBeVisible();
+});

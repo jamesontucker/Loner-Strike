@@ -293,12 +293,12 @@ export function useSaved() {
 }
 
 /** A page for the next game: loads what it starts with, then shows the page with it. */
-export function WithSaved({ title, children }: { title: string; children: (data: Online, saved: Saved) => ReactNode }) {
+export function WithSaved({ title, children }: { /** left out: the page has its heading already */ title?: string; children: (data: Online, saved: Saved) => ReactNode }) {
   const { q, error, data, saved } = useSaved();
   if (data) return <>{children(data, saved)}</>;
   return (
     <div className="stack">
-      <SectionHead title={title} note={SAVED_NOTE} />
+      {title && <SectionHead title={title} note={SAVED_NOTE} />}
       {error ? <p className="muted">{error}</p> : q.isError ? <LoadError text={tr("rules:loadSavedFailed")} onRetry={() => q.refetch()} /> : <Skeleton rows={4} />}
     </div>
   );
@@ -307,8 +307,10 @@ export function WithSaved({ title, children }: { title: string; children: (data:
 /** Settings shown together under their own heading, in the order `cvars` lists them (the Bots
  *  page's sections: Talking with AI Conversation as `extra`, Weapons, ...). `rest` takes the
  *  settings no section names: "mode" the ones saved per mode, "other" the rest. A section
- *  without a `title` is headed by the mode's name. */
-export type SettingsGroup = { id: string; cvars: string[]; title?: string; note?: string; extra?: ReactNode; rest?: "mode" | "other" };
+ *  without a `title` is headed by the mode's name. `searchOnly`: settings that live elsewhere (the
+ *  Bots page's AI & voice tab), still found by the filter. `words`: what else the filter finds the
+ *  section's `extra` by. */
+export type SettingsGroup = { id: string; cvars: string[]; title?: string; note?: string; extra?: ReactNode; rest?: "mode" | "other"; searchOnly?: boolean; words?: string };
 
 export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, groups }: { data: Online; cat: number; refresh: () => void; q?: string; tab?: string; editing?: Editing; saved?: Saved; groups?: SettingsGroup[] }) {
   const run = useCommand(refresh);
@@ -338,7 +340,8 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
   if (!all.length) return <p className="muted">{tr("rules:nothingHere")}</p>;
   // a tab whose only content is below the list (Voting's mode list)
   if (tab && !words.length && !list.length) return null;
-  if (!list.length) return <p className="muted">{tr("rules:noMatch", { q: q.trim() })}</p>;
+  const found = (g: SettingsGroup) => words.length > 0 && !!g.words && words.every((w) => g.words!.toLowerCase().includes(w));
+  if (!list.length && !groups?.some(found)) return <p className="muted">{tr("rules:noMatch", { q: q.trim() })}</p>;
   const row = (s: Setting) => {
         const value = pending.value(s.cvar, editing && s.scope === SCOPE_MODE ? (editing.values[s.cvar] ?? "") : s.value);
         const style = s.cvar === "gm_botstyle";
@@ -392,7 +395,8 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
       {groups.map((g) => {
         const rows = list.filter((s) => groupOf(s) === g).sort((a, b) => at(g, a) - at(g, b));
         // (a search that finds none of a section leaves its heading out)
-        if (!rows.length && (words.length > 0 || !g.extra)) return null;
+        if (g.searchOnly && !words.length) return null;
+        if (!rows.length && !found(g) && (words.length > 0 || !g.extra)) return null;
         const title = g.title ?? (editing ? modeName(editing.mode) : mode);
         return (
           <section className="settings-group" aria-label={title} key={g.id}>
@@ -419,6 +423,7 @@ export function SettingsPage({
   saved,
   docs,
   groups,
+  headed = false,
 }: {
   title: string;
   note: string;
@@ -434,6 +439,8 @@ export function SettingsPage({
   docs?: string;
   /** settings shown in sections, each under its heading (SettingsList) */
   groups?: SettingsGroup[];
+  /** the page has its heading already (Bots, over its tabs): only the note here */
+  headed?: boolean;
 }) {
   const [q, setQ] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
@@ -476,10 +483,11 @@ export function SettingsPage({
       : [];
   const tab = tabs.length ? (tabs.find(([id]) => id === picked) ?? tabs[0])[0] : undefined;
   const searching = q.trim().length > 0;
+  const headNote = editing ? tr("rules:editingNote", { mode: modeName(editing.mode) }) : saved ? `${SAVED_NOTE} ${note}`.trim() : note;
   return (
     <div className="stack">
       <div>
-        <SectionHead docs={docs} title={title} note={editing ? tr("rules:editingNote", { mode: modeName(editing.mode) }) : saved ? `${SAVED_NOTE} ${note}`.trim() : note} />
+        {headed ? <p className="muted page-note">{headNote}</p> : <SectionHead docs={docs} title={title} note={headNote} />}
         {children}
       </div>
       <div className="stack-tight">

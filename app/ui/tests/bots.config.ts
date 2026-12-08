@@ -1,0 +1,21 @@
+// The Bots and Play pages' tests (bots-tabs.spec.ts, play-page.spec.ts): the app's own page with every request faked, so it
+// needs only Vite, not the Rust side:
+//   npx playwright test -c tests/bots.config.ts
+import { defineConfig } from "@playwright/test";
+
+const port = Number(process.env.LS_VITE_PORT) || 5247;
+
+export default defineConfig({
+  testDir: ".",
+  testMatch: ["bots-tabs.spec.ts", "play-page.spec.ts"],
+  timeout: 15_000,
+  workers: 1,
+  reporter: [["list"]],
+  outputDir: process.env.LS_OUT || "../test-results",
+  use: { baseURL: `http://localhost:${port}`, headless: true },
+  projects: [
+    { name: "large", use: { viewport: { width: 1440, height: 900 } } },
+    { name: "small", use: { viewport: { width: 1024, height: 680 } } },
+  ],
+  webServer: { command: `npx vite --port ${port} --strictPort`, cwd: "..", url: `http://localhost:${port}/`, reuseExistingServer: true },
+});

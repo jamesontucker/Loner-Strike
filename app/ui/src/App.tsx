@@ -13,7 +13,6 @@ import { FilesUpdate } from "./views/FilesUpdate";
 import { Addons } from "./views/Addons";
 import { AppSettings, noteUpdateChecked } from "./views/AppSettings";
 import { Bots } from "./views/Bots";
-import { SmarterChat } from "./views/SmarterChat";
 import { useVoiceAppLang } from "./views/VoiceChoice";
 import { Radio, RadioButton } from "./views/Radio";
 import { Friends } from "./views/Friends";
@@ -503,13 +502,11 @@ function Shell() {
           {state === null ? (
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
-            <>
-              <Waiting label={t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
-              {/* set up and try AI Conversation before a game is running */}
-              {section === "bots" && !openServer && (
-                <SmarterChat />
-              )}
-            </>
+            (() => {
+              const waiting = <Waiting label={section === "bots" ? undefined : t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />;
+              // (voice and AI Conversation can be set up before a game is)
+              return section === "bots" ? <Bots data={null} refresh={refresh} waiting={waiting} /> : waiting;
+            })()
           ) : (
             <PageBoundary key={`${section}:${openServer ?? localApp?.game?.id ?? ""}`}>
             <Suspense fallback={<Skeleton rows={4} />}>
@@ -1070,11 +1067,11 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
   );
 }
 
-function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { label: string; game: string; gameOpen: boolean; reason: string; onPlay: () => void; setUp: boolean; openSetup: () => void }) {
+function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { /** left out: the page has its heading already */ label?: string; game: string; gameOpen: boolean; reason: string; onPlay: () => void; setUp: boolean; openSetup: () => void }) {
   const { t } = useT("nav");
   return (
     <div className="waiting">
-      <h2>{label}</h2>
+      {label && <h2>{label}</h2>}
       {setUp ? (
         <>
           <p className="muted">

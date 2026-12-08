@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Accepted an invite",
     "madeAnInviteForA": "Made an invite for a Moderator",
     "typedInTheConsole": "Typed in the console: {{command}}",
+    "changedTheChatCommands": "Changed the chat commands",
     "changedTheModesInThe": "Changed the modes in the mode vote",
     "changedA5v5Match": "Changed a 5v5 match",
     "sent": "Sent {{cmd}}",
