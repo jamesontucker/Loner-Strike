@@ -2345,15 +2345,6 @@ bool:sb_shown(k)
 	return false
 }
 
-// Every base this round has one
-bool:sb_hard()
-{
-	for (new s = 0; s < g_ActN; s++)
-		if (!sb_shown(g_Act[s]))
-			return false
-	return g_ActN > 0
-}
-
 sb_start_spot(i, Float:out[3])
 {
 	vec_copy(g_SbP[i][0], out)
@@ -3012,7 +3003,7 @@ bool:hd_choose(s, t)
 	new al = g_OpAxis[k][o] == 0 ? 0 : 1, ac = 1 - al, Float:best = 99999.0
 	for (new b = 0; b < g_BN; b++)
 	{
-		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 240.0 || g_BSize[b][ac] > 72.0
+		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
 			|| (t == 0 && g_BSize[b][2] < 40.0))
 			continue
 		new Float:c[3]
@@ -3041,6 +3032,29 @@ bool:hd_choose(s, t)
 	g_SbS[i][t] = sb_shape(g_BEnt[use])
 	g_SbB[s][t] = use
 	return true
+}
+
+// The build starts: the hard doors' blocks kept back, or they're all in the walls by the time it's
+// their turn
+hd_reserve()
+{
+	if (!get_pcvar_num(g_pHard))
+		return
+	new was = g_S
+	blocks_off()
+	for (g_S = 0; g_S < g_ActN; g_S++)
+	{
+		if (sb_is(g_Act[g_S]) || g_Plot[g_Act[g_S]] || g_DoorOp[g_S] < 0)
+			continue
+		hd_plan(g_S)
+		for (new t = 0; t < g_SbBN[SB_MAX + g_S]; t++)
+		{
+			g_BState[g_SbB[g_S][t]] = B_TAKEN
+			g_BBy[g_SbB[g_S][t]] = 0
+		}
+	}
+	blocks_on()
+	g_S = was
 }
 
 // Whether it's time for slot g_S's hard door, with something left of it to do
@@ -3073,6 +3087,8 @@ bool:hd_pick(id, Float:now)
 	{
 		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 4)
 			continue
+		if (g_SbB[s][t] >= 0 && g_BState[g_SbB[s][t]] == B_TAKEN && !g_BBy[g_SbB[s][t]])
+			g_BState[g_SbB[s][t]] = B_FREE
 		// (somebody's, or out of reach: another. The lid's place goes by the sill's)
 		if (!sb_free(g_SbB[s][t], id) && !hd_choose(s, t))
 		{

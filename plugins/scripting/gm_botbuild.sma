@@ -189,7 +189,7 @@ native botnav_wall(area, on)
 #define BN_ARRIVED 3
 #define BN_FAILED  4
 
-new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl
+new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt
 new bool:g_Brain, bool:g_Walls, bool:g_Shop
 
 // ---- the mesh, as this plugin uses it --------------------------------------------------------
@@ -324,6 +324,8 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pOn = register_cvar("gm_botbuild", "1")
 	g_pDebug = register_cvar("gm_botbuild_debug", "0")
+	// (1: the bots' fight evens itself out over a map's rounds, with bb_bot_damage)
+	g_pAdapt = register_cvar("gm_botbuild_adapt", "1")
 	// (this many human bots or more build two bases)
 	g_pSplit = register_cvar("gm_botbuild_split", "6")
 	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
@@ -1137,6 +1139,21 @@ bool:pocket_openings()
 	}
 	if (!side_openings())
 		return false
+	// (stretches of one side that meet by now are one)
+	for (new o = 0; o < g_ON; o++)
+		for (new q = o + 1; q < g_ON; q++)
+		{
+			if (g_OAxis[o] != g_OAxis[q] || g_OIn[o] != g_OIn[q] || !g_OWall[o] || !g_OWall[q] || floatabs(g_OLine[o] - g_OLine[q]) > 4.0
+				|| g_OA0[q] > g_OA1[o] + 20.0 || g_OA1[q] < g_OA0[o] - 20.0)
+				continue
+			g_OA0[o] = floatmin(g_OA0[o], g_OA0[q])
+			g_OA1[o] = floatmax(g_OA1[o], g_OA1[q])
+			g_OOut[o] = floatmin(g_OOut[o], g_OOut[q])
+			g_ON--
+			g_OAxis[q] = g_OAxis[g_ON]; g_OIn[q] = g_OIn[g_ON]; g_OLine[q] = g_OLine[g_ON]; g_OA0[q] = g_OA0[g_ON]; g_OA1[q] = g_OA1[g_ON]
+			g_OZ[q] = g_OZ[g_ON]; g_OWall[q] = g_OWall[g_ON]; g_OOut[q] = g_OOut[g_ON]
+			q = o
+		}
 	for (new o = 0; o < g_ON; o++)
 		if (g_OA1[o] - g_OA0[o] > 512.0)
 			g_OWall[o] = false
@@ -1178,7 +1195,7 @@ bool:side_openings()
 					known = q[0] > g_X0[g_Tmp[o]] && q[0] < g_X1[g_Tmp[o]] && q[1] > g_Y0[g_Tmp[o]] && q[1] < g_Y1[g_Tmp[o]]
 				new axis = ac == 0 ? 1 : 0, inw = (d & 1) ? -1 : 1
 				for (new o = 0; o < n0 && !known; o++)
-					known = g_OAxis[o] == axis && floatabs(g_OLine[o] - edge) <= 26.0 && t > g_OA0[o] - 14.0 && t < g_OA1[o] + 14.0
+					known = g_OAxis[o] == axis && floatabs(g_OLine[o] - edge) <= 4.0 && t > g_OA0[o] && t < g_OA1[o]
 				if (known)
 					continue
 				p[ac] = edge - out * floatmin(18.0, deep * 0.5)
@@ -1199,8 +1216,8 @@ bool:side_openings()
 					continue
 				// one more stretch of an opening, or a new one
 				new at = -1
-				for (new o = n0; o < g_ON; o++)
-					if (g_OAxis[o] == axis && g_OIn[o] == inw && floatabs(g_OLine[o] - edge) <= 4.0 && t > g_OA0[o] - 26.0 && t < g_OA1[o] + 26.0)
+				for (new o = 0; o < g_ON; o++)
+					if (g_OAxis[o] == axis && g_OIn[o] == inw && g_OWall[o] && floatabs(g_OLine[o] - edge) <= 4.0 && t > g_OA0[o] - 26.0 && t < g_OA1[o] + 26.0)
 						at = o
 				if (at >= 0)
 				{
@@ -1972,6 +1989,7 @@ start_build()
 		return
 	collect_blocks()
 	sb_blocks()
+	hd_reserve()
 	// (a marked base can be anywhere, upstairs from the blocks too: how far they really are)
 	if (g_Marked)
 		for (new sl = 0; sl < g_ActN; sl++)
@@ -2314,12 +2332,36 @@ public bb_spawned(id, first)
 
 // How the round went, in the server log (who was left as last counted: Base Builder has swapped the
 // teams by the time it says the round's over)
+// An even fight between the bots, whatever the map's like: how hard the bot builders hit the bot
+// zombies goes by how the round went (from the mode's own setting each map; nobody else's damage)
+adapt(Float:held, bool:won)
+{
+	static pDmg
+	if (!pDmg)
+		pDmg = get_cvar_pointer("bb_bot_damage")
+	if (!pDmg || !get_pcvar_num(g_pAdapt) || !g_ActN)
+		return
+	new Float:d = get_pcvar_float(pDmg), Float:to = d
+	if (won)
+		to = d * (g_Left >= 5 ? 0.65 : g_Left >= 3 ? 0.8 : 1.0)
+	else
+		to = d * (held < 90.0 ? 1.4 : held < 180.0 ? 1.15 : 1.0)
+	to = floatclamp(to, 1.0, 4.0)
+	if (to == d)
+		return
+	set_pcvar_float(pDmg, to)
+	log_amx("[botbuild] bot builders hit bot zombies %.2f times as hard from now on", to)
+}
+
 public bb_end_round()
 {
 	sb_tries()
 	if (g_LeftAt <= 0.0)
 		return
-	log_amx("[botbuild] round over %.0f s after the release: %d builders left", g_LeftAt - g_ReleaseAt, g_Left)
+	new Float:held = g_LeftAt - g_ReleaseAt, pTime = get_cvar_pointer("bb_game_time")
+	new bool:won = held > (pTime ? get_pcvar_float(pTime) : 230.0) - 6.0
+	log_amx("[botbuild] round over %.0f s after the release: %d builders left, the %s won", held, g_Left, won ? "builders" : "zombies")
+	adapt(held, won)
 	g_LeftAt = 0.0
 }
 
@@ -4954,9 +4996,7 @@ keep_crossing(Float:gap, const Float:a[3], const Float:b[3])
 // A zombie on its own side, cut off from the builders': to the nearest place across, and over
 bool:cross_over(id, Float:me[3], Float:now)
 {
-	// (not let out straight at a base with a plain gap for a door: they're there three times as fast
-	// and it never holds)
-	if (g_XState != 2 || !g_XN || (!any_prey() && !sb_hard()) || !cut_off(botnav_area_at(me)))
+	if (g_XState != 2 || !g_XN || !cut_off(botnav_area_at(me)))
 	{
 		if (g_XWalk[id] >= 0)
 		{
