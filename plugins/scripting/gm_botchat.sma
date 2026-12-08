@@ -12632,7 +12632,7 @@ bool:req_ready(bot, it)
 		return false
 	if (pev(bot, pev_movetype) == MOVETYPE_FLY)
 		return false
-	if ((it == I_JUMP || it == I_CROUCH || it == I_CIRCLE || it == I_DANCE || it == I_LOOK || it == I_SAYHI)
+	if (((it == I_JUMP && !obey_always()) || it == I_CROUCH || it == I_CIRCLE || it == I_DANCE || it == I_LOOK || it == I_SAYHI)
 		&& (bot_danger(bot) || get_gametime() - g_BotSawAt[bot] < 4.0))
 		return false
 	return true
@@ -12824,7 +12824,7 @@ req_do(bot, human, it, arg)
 			g_ReqPush[bot] == 2 ? 1 : 0); else server_cmd("ls_bot %d goto %.0f %.0f %.0f %d %d bc%s%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2],
 			g_ReqWalk[bot] ? 1 : 0, g_ReqArg[bot] == SPOT_BOMB ? 0 : g_ReqUntil[bot] > 0.0 ? 30 : match_like() ? random_num(20, 30) : random_num(8, 15), force_arg(bot), long_arg(bot))
 		case I_COME: server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 %d bc%s%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2], obey_always() ? 20 : 0, force_arg(bot), long_arg(bot))
-		case I_JUMP: if (obey_always() && (g_BombPlanted || user_has_weapon(bot, CSW_C4))) hops(bot, max(3, arg)); else server_cmd("ls_bot %d jump %d %.2f", bot, max(1, floatround(float(arg) * fun_effort(bot))), random_float(0.65, 0.95))
+		case I_JUMP: if (obey_always()) hops(bot, max(3, arg)); else server_cmd("ls_bot %d jump %d %.2f", bot, max(1, floatround(float(arg) * fun_effort(bot))), random_float(0.65, 0.95))
 		case I_CROUCH:
 		{
 			if (arg)

@@ -1141,7 +1141,8 @@ strat_text(out[], len)
 
 Float:strat_heard(id, Float:extra)
 {
-	new pick, last = g_Strat
+	static last = -1
+	new pick
 	for (new tries = 0; tries < 20; tries++)
 	{
 		pick = random(sizeof STRATS)
@@ -1154,7 +1155,7 @@ Float:strat_heard(id, Float:extra)
 			continue
 		break
 	}
-	g_Strat = pick
+	g_Strat = last = pick
 	g_StratBy = id
 	g_StratTeam = get_user_team(id)
 	// (well into a round: the next one)
