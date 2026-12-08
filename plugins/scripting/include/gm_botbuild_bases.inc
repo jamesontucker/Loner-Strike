@@ -103,7 +103,7 @@ new g_SbOrd[MAX_ACT][SB_BLK], g_SbState[MAX_ACT][SB_BLK], g_SbTries[MAX_ACT][SB_
 new bool:g_SbCopy[MAX_ACT][SB_BLK]
 new g_SbItem[33]
 new Float:g_SbDoneAt[MAX_ACT], g_SbDone[MAX_ACT], g_SbTrap[MAX_ACT], g_SbWaits[MAX_ACT]
-new bool:g_SbChecked[MAX_ACT], bool:g_SbFinal[MAX_ACT], g_SbLooks[MAX_ACT]
+new bool:g_SbChecked[MAX_ACT], bool:g_SbFinal[MAX_ACT], g_SbLooks[MAX_ACT], bool:g_PersonSeen[MAX_ACT]
 
 // ---- feeling out a base (one at a time)
 #define SF_MAX   3000
@@ -111,7 +111,7 @@ new bool:g_SbChecked[MAX_ACT], bool:g_SbFinal[MAX_ACT], g_SbLooks[MAX_ACT]
 #define SF_STEP  16.0
 #define SF_TICK  80
 #define SF_PATH  512
-enum { SF_IDLE, SF_SAVE, SF_CHECK, SF_FINAL }
+enum { SF_IDLE, SF_SAVE, SF_CHECK, SF_FINAL, SF_HELP }
 new g_SfKind, g_SfSlot, g_SfWho, g_SfPass
 new g_SfN, g_SfAt, Float:g_SfP[SF_MAX][3], g_SfPar[SF_MAX], g_SfIx[SF_MAX], g_SfIy[SF_MAX], g_SfNx[SF_MAX], g_SfHash[SF_HASH]
 new g_SfEnd, g_SfPathN, g_SfPath[SF_PATH]
@@ -141,6 +141,7 @@ sb_init()
 	g_pZTry = register_cvar("gm_botbuild_zombie_try", "5")
 	register_clcmd("ls_bases", "cmd_bases")
 	register_clcmd("ls_basename", "cmd_basename")
+	register_clcmd("ls_helpbase", "cmd_helpbase")
 	register_srvcmd("gm_bases", "cmd_bases_info")
 	register_srvcmd("gm_bases_test", "cmd_bases_test")
 	register_forward(FM_CmdStart, "sb_cmdstart")
@@ -217,7 +218,7 @@ sb_shape(ent)
 
 bool:sb_is(k)
 {
-	return k >= SBK
+	return k >= SBK && k < SBK + MAX_ACT
 }
 
 // The saved base in candidate slot k (-1 none)
@@ -1383,6 +1384,10 @@ sf_result(bool:shut)
 			// (standing in it)
 			if (g_SfKind == SF_SAVE && o == 0)
 				g_SfOpN = 1
+			if (g_SfKind == SF_HELP && g_SfWho && is_user_connected(g_SfWho))
+				sb_say(g_SfWho, "BBS_INSIDE")
+			if (g_SfKind == SF_HELP)
+				g_SfKind = SF_IDLE
 			sf_done(false)
 			return
 		}
@@ -1404,6 +1409,7 @@ sf_done(bool:closed)
 	switch (kind)
 	{
 		case SF_SAVE: sb_saved(closed)
+		case SF_HELP: help_found(closed)
 		case SF_CHECK: dbg("saved base, slot %d: felt out, %d opening(s) more, %s", s, g_SfOpN - g_SfOp0, closed ? "shut" : "still open")
 		case SF_FINAL:
 		{
@@ -3010,6 +3016,236 @@ clear_landing(id)
 	g_Aside[id] = get_gametime() + 2.5
 }
 
+// ---- a person building alongside ---------------------------------------------------------------
+// Bots never move a person's blocks (Base Builder's own rule, and pick_job's), never put one where a
+// person's block is (person_block_in), move their base away when a person builds on it (person_watch),
+// and help a person close theirs when asked: say /helpbase from inside it. The base is felt out from
+// there; its first way out stays the door, the rest are walled up by the bots of the nearest camp
+
+// A person's block in that box
+bool:person_block_in(const Float:lo[3], const Float:hi[3])
+{
+	new ent = -1, Float:a[3], Float:b[3]
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_wall")) > 0)
+	{
+		new p = pev(ent, pev_iuser1)
+		if (p < 1 || p > MaxClients || !is_user_connected(p) || is_user_bot(p) || !is_block(ent))
+			continue
+		pev(ent, pev_absmin, a)
+		pev(ent, pev_absmax, b)
+		if (a[0] < hi[0] - 2.0 && b[0] > lo[0] + 2.0 && a[1] < hi[1] - 2.0 && b[1] > lo[1] + 2.0 && a[2] < hi[2] - 2.0 && b[2] > lo[2] + 2.0)
+			return true
+	}
+	return false
+}
+
+// How many of people's blocks are put in by candidate base k (its floor, or round its middle)
+person_blocks_at(k)
+{
+	new ent = -1, n, Float:c[3], Float:lo[3], Float:hi[3]
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_wall")) > 0)
+	{
+		new p = pev(ent, pev_iuser1)
+		if (p < 1 || p > MaxClients || !is_user_connected(p) || is_user_bot(p) || !is_block(ent) || pev(ent, pev_iuser3))
+			continue
+		pev(ent, pev_absmin, lo)
+		pev(ent, pev_absmax, hi)
+		for (new j = 0; j < 3; j++)
+			c[j] = (lo[j] + hi[j]) * 0.5
+		if (floatabs(c[2] - g_Center[k][2]) < 150.0 && (dist2d(c, g_Center[k]) < 200.0 || on_floor(k, c, 64.0)))
+			n++
+	}
+	return n
+}
+
+// A person building where a camp of bots is: that camp goes to another place while there's time
+person_watch()
+{
+	new Float:now = get_gametime()
+	if (!g_Building || g_BuildEnd - now < 35.0)
+		return
+	for (new s = 0; s < g_ActN; s++)
+	{
+		new k = g_Act[s]
+		if (sb_is(k) || k == HELPK || g_PersonSeen[s] || person_blocks_at(k) < 2)
+			continue
+		g_PersonSeen[s] = true
+		new best = -1
+		for (new j = 0; j < g_CandN; j++)
+		{
+			if (j == g_Act[0] || j == g_Act[1] || g_CandBad[j] || person_blocks_at(j))
+				continue
+			if (g_ActN > 1 && get_distance_f(g_Center[j], g_Center[g_Act[1 - s]]) < 350.0)
+				continue
+			if (best < 0 || g_CandScore[j] < g_CandScore[best])
+				best = j
+		}
+		log_amx("[botbuild] a person is building at base %d: %s", k, best < 0 ? "nowhere else to go, the bots keep off their blocks" : fmt("its bots go to base %d", best))
+		if (best < 0)
+			continue
+		move_camp(s, best)
+	}
+}
+
+// Camp s's bots off to base k, whatever they were doing
+move_camp(s, k)
+{
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!human_bot(id) || g_BotBase[id] != s)
+			continue
+		g_S = s
+		drop_stray(id)
+		if (g_TBlk[id] >= 0 || g_TOp[id] >= 0)
+			give_up(id, false)
+		g_Task[id] = T_NONE
+		g_NextJob[id] = get_gametime() + random_float(0.3, 1.5)
+	}
+	g_Act[s] = k
+	g_S = s
+	start_slot()
+	g_Reached[s] = false
+}
+
+// (Base Builder's chat: /helpbase)
+public sb_help_cf(id)
+{
+	sb_help(id)
+	return 1
+}
+
+public cmd_helpbase(id)
+{
+	sb_help(id)
+	return PLUGIN_HANDLED
+}
+
+sb_help(id)
+{
+	if (!is_user_alive(id) || is_user_bot(id) || get_user_team(id) != USER_HUMAN || !g_Building || g_BuildEnd - get_gametime() < 25.0)
+	{
+		sb_say(id, "BBS_HELP_LATE")
+		return
+	}
+	if (!g_ActN)
+	{
+		sb_say(id, "BBS_HELP_NONE")
+		return
+	}
+	if (g_SfKind != SF_IDLE)
+	{
+		sb_say(id, "BBS_LATER")
+		return
+	}
+	new Float:at[3]
+	pev(id, pev_origin, at)
+	at[2] = feet_of(id)
+	if (help_at(id, at))
+		sb_say(id, "BBS_HELP_LOOK")
+	else
+		sb_say(id, "BBS_INSIDE")
+}
+
+// Feeling out the base round that spot, for help with it (false: not from there)
+bool:help_at(id, const Float:at[3])
+{
+	// what it's made of: their blocks, and anyone's near
+	new Float:c[3]
+	g_SfBoxN = 0
+	new ent = -1
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_wall")) > 0 && g_SfBoxN < SB_BLK)
+	{
+		if (!is_block(ent) || !pev(ent, pev_iuser1) || pev(ent, pev_iuser3))
+			continue
+		pev(ent, pev_absmin, g_SfBLo[g_SfBoxN])
+		pev(ent, pev_absmax, g_SfBHi[g_SfBoxN])
+		for (new j = 0; j < 3; j++)
+			c[j] = (g_SfBLo[g_SfBoxN][j] + g_SfBHi[g_SfBoxN][j]) * 0.5
+		if (dist2d(c, at) < 400.0 && floatabs(c[2] - at[2]) < 200.0)
+			g_SfBoxN++
+	}
+	g_SfOpN = g_SfOp0 = 0
+	g_SfWho = id
+	g_SfMark = false
+	g_SfKind = SF_HELP
+	if (!sf_start(at))
+	{
+		g_SfKind = SF_IDLE
+		return false
+	}
+	return true
+}
+
+// Their base felt out: its ways out (the first stays their door) are the bots' to wall up
+help_found(bool:closed)
+{
+	new id = g_SfWho
+	if ((id && !is_user_alive(id)) || !g_Building)
+		return
+	if (g_SfOpN <= 1)
+	{
+		if (id)
+			sb_say(id, closed ? "BBS_HELP_SHUT" : "BBS_INSIDE")
+		log_amx("[botbuild] help with a base: %s", closed ? "it's closed already" : "no way out found but the door")
+		return
+	}
+	// the camp nearest them
+	new s = 0, Float:near = 99999.0
+	for (new q = 0; q < g_ActN; q++)
+	{
+		new Float:d = get_distance_f(g_Center[g_Act[q]], g_SfFrom)
+		if (d < near)
+		{
+			near = d
+			s = q
+		}
+	}
+	new k = HELPK
+	// (its floor: as far as it was felt out)
+	g_PlotLo[k][0] = g_PlotLo[k][1] = 99999.0
+	g_PlotHi[k][0] = g_PlotHi[k][1] = -99999.0
+	for (new p = 0; p < g_SfN; p++)
+		for (new j = 0; j < 2; j++)
+		{
+			g_PlotLo[k][j] = floatmin(g_PlotLo[k][j], g_SfP[p][j] - 16.0)
+			g_PlotHi[k][j] = floatmax(g_PlotHi[k][j], g_SfP[p][j] + 16.0)
+		}
+	vec_copy(g_SfFrom, g_Center[k])
+	g_Plot[k] = true
+	g_RegN[k] = 0
+	g_CandSpot[k] = 0
+	g_OpN[k] = g_OpN0[k] = 0
+	for (new id2 = 1; id2 <= MaxClients; id2++)
+	{
+		if (!human_bot(id2) || g_BotBase[id2] != s)
+			continue
+		g_S = s
+		drop_stray(id2)
+		if (g_TBlk[id2] >= 0 || g_TOp[id2] >= 0)
+			give_up(id2, false)
+		g_Task[id2] = T_NONE
+	}
+	g_Act[s] = k
+	g_S = s
+	for (new o = 0; o < min(g_SfOpN, MAX_OPEN); o++)
+	{
+		new n = sb_opening(k, g_SfOp[o], g_SfAx[o], g_SfDir[o], floatmax(g_SfHalf[o], 24.0), true)
+		g_OpOutD[k][n] = o == 0 ? 0.0 : 1000.0
+		if (o == 0)
+			for (new c = 0; c < g_Cells[s][n]; c++)
+				g_H[s][n][c] = -1.0
+	}
+	g_OpN0[k] = g_OpN[k]
+	g_DoorOp[s] = 0
+	g_DoorBots[s] = 0
+	g_BreachUntil[s] = 0.0
+	arrayset(g_InnerOf[s], -1, MAX_OPEN)
+	hd_reset(s)
+	log_amx("[botbuild] a person asked for help: camp %d walls up %d way(s) out of their base, their door kept", s, g_SfOpN - 1)
+	if (id)
+		sb_say(id, "BBS_HELP_COMING", g_SfOpN - 1)
+}
+
 // ---- the bots' own bases: a hard door --------------------------------------------------------------
 // As people build: not a gap to walk through but a sill too high to just jump (56: a player jumps 45,
 // crouching in the air 63) with a block over it, a little further out, that leaves a crouching
@@ -3026,6 +3262,7 @@ hd_reset(s)
 	g_SbPN[i] = g_SbBN[i] = g_SbWayN[i] = 0
 	g_HdTried[s] = false
 	g_SbLooks[s] = 0
+	g_PersonSeen[s] = false
 	for (new t = 0; t < 2; t++)
 	{
 		g_SbState[s][t] = I_TODO
@@ -3141,7 +3378,7 @@ hd_reserve()
 	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
-		if (sb_is(g_Act[g_S]) || g_DoorOp[g_S] < 0)
+		if (sb_is(g_Act[g_S]) || g_Act[g_S] == HELPK || g_DoorOp[g_S] < 0)
 			continue
 		hd_plan(g_S)
 		for (new t = 0; t < g_SbBN[SB_MAX + g_S]; t++)
@@ -3158,7 +3395,7 @@ hd_reserve()
 bool:hd_due(Float:now)
 {
 	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
-	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0)
+	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || k == HELPK || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0)
 		return false
 	if (!g_HdTried[s])
 		return true
@@ -3523,6 +3760,16 @@ public cmd_bases_test()
 {
 	new what[8]
 	read_argv(1, what, charsmax(what))
+	// (help: as if a person asked from the middle of the last camp's base)
+	if (equal(what, "help"))
+	{
+		new Float:at[3]
+		if (!g_ActN || g_SfKind != SF_IDLE)
+			return PLUGIN_HANDLED
+		vec_copy(g_Center[g_Act[g_ActN - 1]], at)
+		server_print("[botbuild] gm_bases_test help: %d", help_at(0, at))
+		return PLUGIN_HANDLED
+	}
 	if (equal(what, "show"))
 	{
 		new i = g_SbN - 1, n

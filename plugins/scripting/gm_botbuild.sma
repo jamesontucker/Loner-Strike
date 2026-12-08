@@ -123,7 +123,8 @@
 #define MAX_AREAS  6144
 #define MAX_ADJ    65536
 #define MAX_BLK    400
-#define MAX_CAND   10                                  // (Base spots: up to SBK, 8; the last two: saved bases)
+#define MAX_CAND   11                                  // (Base spots: up to SBK, 8; then two saved bases; the last, a person's base the bots help with)
+#define HELPK      10
 #define MAX_AUTO   5                                   // (the bots' own picks)
 #define MAX_SPOT   16
 #define SPOT_TRIES 4
@@ -1360,8 +1361,9 @@ bool:edge_plot(a, const Float:lo[2], const Float:hi[2], mask)
 		g_OAxis[o] = ax == 0 ? 1 : 0
 		g_OLine[o] = (d & 1) ? hi[ax] : lo[ax]
 		g_OIn[o] = (d & 1) ? -1 : 1
-		g_OA0[o] = lo[al]
-		g_OA1[o] = hi[al]
+		// (into the map's wall at a side's end that meets it: the map's wall isn't quite where the box ends)
+		g_OA0[o] = lo[al] - ((mask & (1 << (al * 2))) ? 40.0 : 0.0)
+		g_OA1[o] = hi[al] + ((mask & (1 << (al * 2 + 1))) ? 40.0 : 0.0)
 		g_OZ[o] = g_Z[a]
 		g_OWall[o] = true
 		p[ax] = g_OLine[o]
@@ -4200,6 +4202,22 @@ place_tick(id, Float:now)
 		lo[i] = g_PTo[id][i] - g_BSize[b][i] * 0.5 - 2.0
 		hi[i] = g_PTo[id][i] + g_BSize[b][i] * 0.5 + 2.0
 	}
+	// (a person's block there: their wall, not the bots' - that stretch is up)
+	if (person_block_in(lo, hi))
+	{
+		if (g_TOp[id] >= 0)
+			for (new c = 0; c < g_Cells[g_S][g_TOp[id]]; c++)
+			{
+				new Float:c0 = g_OpA0[g_Act[g_S]][g_TOp[id]] + c * CELL
+				new Float:along = g_OpAxis[g_Act[g_S]][g_TOp[id]] == 0 ? g_PTo[id][0] : g_PTo[id][1]
+				if (c0 + CELL > along - g_PlanA[id] * 0.5 && c0 < along + g_PlanA[id] * 0.5 && g_H[g_S][g_TOp[id]][c] >= 0.0)
+					g_H[g_S][g_TOp[id]][c] = g_OpTop[g_Act[g_S]][g_TOp[id]]
+			}
+		g_Stat[ST_BLOCKED]++
+		drop_stray(id)
+		give_up(id, false)
+		return
+	}
 	if (box_taken(lo, hi) || sb_traps(id))
 	{
 		// (someone in the way: wait for them to move, then let go of it where it is. Bots get out of it)
@@ -4502,6 +4520,7 @@ public task_check()
 		return
 	new Float:left = g_BuildEnd - get_gametime()
 	sb_check()
+	person_watch()
 	// (every few seconds early on, every two at the end)
 	static n
 	if (left > 45.0 && (++n % 3))

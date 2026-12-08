@@ -2386,6 +2386,7 @@ public cmdSay(id){
 			return PLUGIN_HANDLED;
 		} else {
 			if((equal(szMessage, "/bases") || equal(szMessage, "/savebase")) && lsBases(id, "sb_menu_cf")) return PLUGIN_HANDLED;
+			if(equal(szMessage, "/helpbase") && lsBases(id, "sb_help_cf")) return PLUGIN_HANDLED;
 			if(isAdmin(id)){
 				if( adminCommands(id, szMessage) == PLUGIN_HANDLED )
 					return PLUGIN_HANDLED;
