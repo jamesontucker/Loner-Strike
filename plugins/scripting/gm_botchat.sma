@@ -7223,7 +7223,7 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (fmt 9: a bot joining in, a heckle or a bot-to-bot line keeps to the written lines while two asks
 	// are already out: on 2 CPU threads every extra ask slows the answer the person is waiting for)
 	new bool:extra_ok = !g_SecondModel || !model_on() || model_fmt() < 9 || model_busy() < 2
-	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !equal(section, "r_distress") && ai_ask(bot, human, text, section, team, extra, thread))
+	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !equal(section, "r_distress") && !equal(section, "r_irl_sad") && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
