@@ -444,6 +444,7 @@ new g_WarmedFor[33][400], g_WarmNext
 #define MODEL_SLOTS clamp(get_pcvar_num(g_pAiSlots), 1, 32)
 #define TASK_WARM 2100000
 new g_HumanMsg[128]                 // what the person typed, as they typed it
+new g_LineLang                      // the language the line was said in (understand): 0 English
 new g_HeardMsg[192]                 // the same as the rest reads it: lowercase, in English (understand, normalize)
 // (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
 #define TASK_DEFER 8830
@@ -1728,6 +1729,12 @@ detect_lang(id, const low[], const folded[])
 // What someone wrote, as the rest of this plugin reads it: lowercase, and put in English when it's
 // in another language; the language it was in
 understand(id, msg[], len)
+{
+	g_LineLang = understand_read(id, msg, len)
+	return g_LineLang
+}
+
+understand_read(id, msg[], len)
 {
 	utf8_lower(msg, len)
 	new folded[192]
@@ -8237,6 +8244,9 @@ bool:info_said(id, const c[], &arg, place[], plen)
 	// (hurt: about them, "one b he is low"; not "im low at b", about themself)
 	static const HURT[][] = { "low", "lit", "tagged", "hurt", "one shot" }
 	new bool:self = word_in(c, "im") || word_in(c, "i am")
+	// ("im at bomb site b": where they are)
+	if (self && !any_in(c, NUM, sizeof NUM) && !word_in(c, "they"))
+		return false
 	new bool:themw = any_in(c, THEM, sizeof THEM) || (!self && any_in(c, HURT, sizeof HURT))
 	// how many: the first number said, and whether a place or an enemy word comes right after
 	// it ("two long", "one b", "2 awpers")
@@ -8280,7 +8290,7 @@ bool:info_said(id, const c[], &arg, place[], plen)
 	if (!them && g_BombPlanted && (word_in(c, "bomb") || word_in(c, "planted") || word_in(c, "its") || word_in(c, "c4")))
 		them = true
 	// (a CT's "rush b": the Ts are rushing it; not "lets rush", "we rush")
-	if (!them && get_user_team(id) == 2 && word_in(c, "rush") && !word_in(c, "lets") && !word_in(c, "we") && !word_in(c, "go"))
+	if (!them && get_user_team(id) == 2 && word_in(c, "rush") && !word_in(c, "lets") && !word_in(c, "we") && !word_in(c, "go") && !crowd_words(c) && !word_in(c, "you"))
 		them = true
 	if (!them)
 		return false
@@ -9867,11 +9877,11 @@ nade_word(const c[])
 // spray made me...", "what a hero", "rushing b worked so well"), something that isn't so ("they are not all b")
 bool:only_talk(const c[])
 {
-	static const MINE[][] = { "im heading", "im going", "im rotating", "im gonna", "im coming", "im pushing", "im a", "im an", "im the", "im just", "im not", "id rather", "i would rather", "id love", "ill go", "i almost",
+	static const MINE[][] = { "im heading", "im going", "im rotating", "im gonna", "im coming", "im pushing", "im a", "im an", "im the", "im just", "im not", "ill plant", "ill take that", "ill do", "ill be", "ill hold", "ill go", "id rather", "i would rather", "id love", "i almost",
 		"i just", "i was", "i used", "i had", "i once", "i think i", "i might", "i love", "i hate", "i like", "i guess", "i always", "i never", "i dont", "ive been", "i saw", "my spray", "my flash was", "my smoke was", "made me" }
 	if (any_in(c, MINE, sizeof MINE) && !word_in(c, "i dont care") && !word_in(c, "go alone") && !word_in(c, "with me") && !word_in(c, "i just need") && !word_in(c, "i just want"))
 		return true
-	static const STORY[][] = { "because", "worked", "been", "hilarious", "dirty", "was clean", "without me", "irl", "in real life", "what a", "used to", "would have", "should have been", "could have", "last time", "reminds me", "so funny", "conclusions",
+	static const STORY[][] = { "there we go", "here we go", "doesnt help", "want to talk", "no hit", "because", "worked", "been", "hilarious", "dirty", "was clean", "without me", "irl", "in real life", "what a", "used to", "would have", "should have been", "could have", "last time", "reminds me", "so funny", "conclusions",
 		"on the call", "illegal", "lmao remember", "back in", "champion", "guy irl", "rather not", "not all", "are not", "is not", "your spray on", "the spray on", "this spray", "that spray", "nice one", "that plant", "nice plant", "nice spray" }
 	if (any_in(c, STORY, sizeof STORY))
 		return true
@@ -10056,8 +10066,158 @@ loose_intent(const plain[], &arg, bool:early)
 	return I_NONE
 }
 
-// A clause as an order or a question
+// ---- how much of a line an order explains ------------------------------------------------------
+// The words orders are made of, and the ones that say nothing either way. A clause read as an order when
+// most of what it says isn't in the order ("hold the remote", "nobody's gonna believe i hit that") isn't one
+
+new const LEX_ORDER[][] = {
+	"1 2 3 4 5 after again ahead aim air ak alive all alone along anchor angle armor around attack attention awp awps b back backup backwards bail bait barrel before behind bhop blind",
+	"blocking bodyguard bodyguards bomb bombsite boogie boost bot bots bow box bring broke buy buying by c4 call camp camping carry carrying cash cat catwalk celebrate chat check chill",
+	"chuck circle circles clear climb close clutch come coming conga contact control cool copy corner count cover covering craziness crazy crossfire crouch crouching dance dancing",
+	"deagle default defuse defusing die dies disco do dont door doors down draw drop duck duel dumb eco enemies enemy enough entertain equip escort everybody everyone execute exit extra",
+	"eye eyes face fake fall far fast faster fight file fire first five flank flanks flash flashbang flashes flashlight flashlights flip floor follow following force forget fork four",
+	"frag frags free freeze front full funny gather get gimme give go goes going grab green grenade grenades ground group guard gun guns guys half hand hang head health hello helmet",
+	"help here hi hide him hit hold holding hook hop hostage hostages hp hurry hurt imitate insane join jump jumping keep kevlar kill kills kit knife knives ladies last lead leader",
+	"leave left lend let lift light lights line listen lit lob lock logo long look looking loud low lower lurk m4 many march mark meet mid middle mimic mind mine minute minutes mirror",
+	"money moonwalk move moves moving mp5 mvp nade nades near need never next nobody noise now nuts nvm once one other out over pace paint park party pass past peek pick picks pile",
+	"pistol pistols pit plan plant planted planting plants play playing point pop position post president protect pull push pushing put pyramid quick quickly quiet quietly race rally",
+	"ramp rate ready red refrag regroup relax reload rest retake retreat rich rifle right ring roast room rotate roulette round row run running rush rushing safe salute save saving say",
+	"scout seconds see seek seen shoot shooting short shot shotgun shut side signal silencer silent silly simon single sit site sites six sky slow slowly smg smoke smokes sneak solo",
+	"something space spare spawn spin split spot spotted spray spread sprint squat stack stairs stand statue statues stay stick stop storm strat stunt stupid support surprise survive",
+	"swap swarm swing switch tag take talk talking tbag teabag teach that them then there this three through throw throwing till time together toss tower trade trick try tunnel tunnels",
+	"turn twerk two until up upper use vest vip wait waiting walk walking wall walls want watch watching wave way weapon weird what when where while wild window with word yet" }
+new const LEX_FILL[][] = {
+	"a about already alright alrighty also am an and any anybody anyone are as at be better bit boss both boys bro can cmon common could does dude even for from gonna got had haha has",
+	"have he her hey his how i if ill im in into is it its just kinda lads lets like little lol made make makes man mate maybe me more much my needs of off oh ok okay on only onto our",
+	"people please probably real really sec second she should sir so some somebody someone soon sort still team than thank thanks the their these they think those to today too u uh um",
+	"us very wanna wants was we well which who why will would yeah yes yo you your yours" }
+
+new Trie:g_Lex
+new g_ExplUsed, g_ExplAll                 // the last line read: meaningful words its orders explain, and all of them
+
+lex_load()
+{
+	if (g_Lex)
+		return
+	g_Lex = TrieCreate()
+	new word[24], rest[200]
+	for (new i = 0; i < sizeof LEX_FILL; i++)
+	{
+		copy(rest, charsmax(rest), LEX_FILL[i])
+		while (rest[0])
+		{
+			strtok2(rest, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
+			TrieSetCell(g_Lex, word, 2)
+		}
+	}
+	for (new i = 0; i < sizeof LEX_ORDER; i++)
+	{
+		copy(rest, charsmax(rest), LEX_ORDER[i])
+		while (rest[0])
+		{
+			strtok2(rest, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
+			TrieSetCell(g_Lex, word, 1)
+		}
+	}
+}
+
+// The meaningful words in a clause, and how many are an order's: its verbs and things, places, names
+words_explained(const c[], &used, &total)
+{
+	lex_load()
+	used = total = 0
+	new word[24], kind, parts[4][24], full[4]
+	for (new i = 0; c[i]; )
+	{
+		while (c[i] && !isalnum(c[i]) && (c[i] & 0xFF) < 0x80)
+			i++
+		new k
+		while (c[i] && (isalnum(c[i]) || c[i] == 39 || (c[i] & 0xFF) >= 0x80))
+		{
+			if (k < 23 && c[i] != 39)
+				word[k++] = c[i]
+			i++
+		}
+		word[k] = 0
+		if (!k)
+			break
+		if (!TrieGetCell(g_Lex, word, kind))
+			kind = 0
+		// (shoots, jumped)
+		if (!kind && k > 4 && word[k - 1] == 's')
+		{
+			word[k - 1] = 0
+			if (!TrieGetCell(g_Lex, word, kind))
+				kind = 0
+			word[k - 1] = 's'
+		}
+		if (kind == 2)
+			continue
+		total++
+		if (kind == 1 || isdigit(word[0]) || TrieKeyExists(g_PlaceAt, word) || TrieGetString(g_PlaceWord, word, full, charsmax(full)))
+		{
+			used++
+			continue
+		}
+		for (new b = 1; b <= MaxClients; b++)
+		{
+			if (!is_user_connected(b))
+				continue
+			new n = name_parts(b, parts, 4), p
+			for (p = 0; p < n; p++)
+				if (strlen(parts[p]) >= 3 && (equal(parts[p], word) || (k >= 4 && one_off(word, parts[p]))))
+					break
+			if (p < n)
+			{
+				used++
+				break
+			}
+		}
+	}
+}
+
+// Enough of it: two thirds (half of a very short one)
+bool:mostly_order(const c[])
+{
+	new used, total
+	words_explained(c, used, total)
+	return total < 2 || (total == 2 ? used >= 1 : used * 3 >= total * 2)
+}
+
+// For the order model (and anyone else): of the last line read, how many meaningful words its orders
+// explain, of how many. All of them: nothing left to ask about
+public api_explained(&used, &total)
+{
+	used = g_ExplUsed
+	total = g_ExplAll
+}
+
+// A clause as an order or a question, when it's mostly that. What's said in another language is put in
+// English only where it's known, so it isn't measured
 clause_intent(id, const c[], &arg, place[], plen)
+{
+	new it = clause_read(id, c, arg, place, plen)
+	if (!it && !g_LineLang)
+	{
+		// a place, and nothing else that isn't an order's: there ("somebody needs to be mid")
+		new probe[160], used, total
+		formatex(probe, charsmax(probe), "go %s", c)
+		words_explained(c, used, total)
+		if (total && used == total && count_words(c) >= 3 && contain(c, "?") == -1 && !only_talk(c) && !word_in(c, "they") && !word_in(c, "he") && !word_in(c, "dont") && !word_in(c, "not") && !word_in(c, "im")
+			&& !word_in(c, "i") && !word_in(c, "me") && !word_in(c, "enemy") && !has_digit(c) && goto_target(probe, arg, place, plen) && arg != SPOT_THERE && (arg != SPOT_A || word_in(c, "site")))
+			return I_GOTO
+		arg = 0
+		place[0] = 0
+		return I_NONE
+	}
+	if (!it || g_LineLang || it == I_ROAST || it == I_PRAISE || it == I_KYS || (it == I_PLAY && arg == PL_SAY) || mostly_order(c))
+		return it
+	arg = 0
+	place[0] = 0
+	return I_NONE
+}
+
+clause_read(id, const c[], &arg, place[], plen)
 {
 	new plain[128], it, q = contain(c, "?") != -1
 	arg = 0
@@ -10182,7 +10342,7 @@ bool:indirect(const c[], const plain[], out[], len)
 				ok = bool:equal(word, ONLY[i])
 			more = !ok
 		}
-		if (!more && (w >= 2 || contain(g_ParseMsg, ",") != -1))
+		if (!more && w <= 5 && !any_in(c, NEED, sizeof NEED) && (spot != SPOT_A || word_in(c, "site") || word_in(c, "it is") || word_in(c, "plans") || word_in(c, "lets") || (contain(g_ParseMsg, ",") != -1 && w <= 2)) && (w >= 2 || contain(g_ParseMsg, ",") != -1))
 		{
 			formatex(out, len, "go %s", plain)
 			return true
@@ -10522,7 +10682,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	if (any_in(c, LEADS, sizeof LEADS) && (contain(g_ParseMsg, "conga") != -1 || conga_on(id)))
 		return I_CONGA
 	static const SHOOTS[][] = { "shoot that", "shoot the", "shoot this", "shoot there", "shoot it", "shoot at that", "shoot at the",
-		"shoot here", "shoot where", "blow up the", "blow up that", "break the", "break that", "shoot up that", "light up that", "hit that" }
+		"shoot here", "shoot where", "blow up the", "blow up that", "break the", "break that", "shoot up that", "light up that" }
 	// (languages that put the verb last: "lamb'i vur" reads "lambi shoot")
 	new cl = strlen(c)
 	if (any_in(c, SHOOTS, sizeof SHOOTS) || phrase_is(c, "shoot") || (cl > 6 && equal(c[cl - 6], " shoot")))
@@ -10772,11 +10932,58 @@ bool:name_word(const word[], const bots[], nb)
 
 // The things one line asks for, in order, three at most ("money? and cover me"), and who each
 // is for: the bots named in that part, or named just before it ("mike and dave follow me")
+// Where a second order starts in a clause (0: it's one)
+run_on(id, const c[])
+{
+	if (count_words(c) < 4 || g_LineLang)
+		return 0
+	static const VERB[][] = { "follow", "come", "go", "rush", "flash", "smoke", "buy", "drop", "throw", "jump", "hold", "wait", "plant", "cover", "watch", "get", "stay", "push", "look", "shoot", "give", "grab", "run", "kill", "defuse" }
+	new arg, place[32], left[128], a, b, probe[128]
+	copy(probe, charsmax(probe), c)
+	for (new i = 4; c[i]; i++)
+	{
+		if (c[i - 1] != ' ')
+			continue
+		for (new v = 0; v < sizeof VERB; v++)
+		{
+			new l = strlen(VERB[v])
+			if (!equal(c[i], VERB[v], l) || isalnum(c[i + l]))
+				continue
+			copy(left, min(i - 1, charsmax(left)), c)
+			// (not "you go", "and go", "to get": the same order going on)
+			static const ON[][] = { "you", "to", "can", "please", "guys", "everyone", "someone", "lets", "we", "should", "dont", "i", "will", "just", "go", "come", "then", "and", "the", "a", "them", "somebody", "all", "now" }
+			new w[24], e = strlen(left), s = e
+			while (s > 0 && left[s - 1] != ' ')
+				s--
+			copy(w, charsmax(w), left[s])
+			new bool:same
+			for (new k = 0; k < sizeof ON; k++)
+				if (equal(w, ON[k]))
+					same = true
+			if (same)
+				break
+			a = clause_intent(id, left, arg, place, charsmax(place))
+			if (a < I_DROP)
+				break
+			b = clause_intent(id, c[i], arg, place, charsmax(place))
+			if (b >= I_DROP && b != a)
+				return i
+			break
+		}
+	}
+	return 0
+}
+
 parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], ntargets[3])
 {
 	new rest[160], clause[128], n, pending[4], npending, bool:crowd[3], words[3], clauses, first_at = -1, bool:inter
 	copy(rest, charsmax(rest), msg)
 	copy(g_ParseMsg, charsmax(g_ParseMsg), msg)
+	{
+		new u
+		words_explained(msg, u, g_ExplAll)
+		g_ExplUsed = 0
+	}
 	g_LineThrow = false
 	g_ParseLeft = 0
 	g_LineTogether[0] = 0
@@ -10800,6 +11007,11 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	replace_string(rest, charsmax(rest), "something, ", "something ")
 	replace_string(rest, charsmax(rest), " and ", ",")
 	replace_string(rest, charsmax(rest), " then ", ",")
+	replace_string(rest, charsmax(rest), " but ", ",")
+	replace_string(rest, charsmax(rest), " so ", ",")
+	replace_string(rest, charsmax(rest), " also ", ",")
+	replace_string(rest, charsmax(rest), " plus ", ",")
+	replace_string(rest, charsmax(rest), " after that ", ",")
 	replace_string(rest, charsmax(rest), "&", ",")
 	replace_string(rest, charsmax(rest), "+", ",")
 	replace_string(rest, charsmax(rest), ". ", ",")
@@ -10815,6 +11027,16 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		strtok2(rest, clause, charsmax(clause), rest, charsmax(rest), ',', TRIM_FULL)
 		if (!clause[0])
 			continue
+		// (two orders run together: cut where the second one's verb is, when both sides are one)
+		{
+			new cut = run_on(id, clause)
+			if (cut > 0)
+			{
+				format(rest, charsmax(rest), "%s%s%s", clause[cut], rest[0] ? "," : "", rest)
+				clause[cut] = 0
+				trim(clause)
+			}
+		}
 		clauses++
 		new names[4], nn = named_bots(clause, names, 4, id)
 		new arg, place[32], body[128]
@@ -10826,6 +11048,11 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		new it = clause_intent(id, body, arg, place, charsmax(place))
 		if (it == I_NONE)
 		{
+			// (a part that's only names or fillers leaves nothing unexplained)
+			new u0, t0
+			words_explained(clause, u0, t0)
+			if (nn && u0 == t0)
+				g_ExplUsed += u0
 			// just names: they're who the next part is for
 			for (new k = 0; k < nn && npending < 4; k++)
 				pending[npending++] = names[k]
@@ -10848,6 +11075,11 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		if (dup)
 			continue
 		static const OTHERS[][] = { "rest", "else", "others", "someone", "somebody", "anyone", "anybody" }
+		{
+			new u1, t1
+			words_explained(clause, u1, t1)
+			g_ExplUsed += u1
+		}
 		words[n] = count_words(body)
 		if (!n)
 		{
@@ -16115,7 +16347,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	// there in the game DLL (roles, gathering or not), not five lone runs; a headcount ("two go
 	// a") is a few breaking off: plain orders, the push stays the main body's
 	new push = 0
-	if (it == I_GOTO && !to && !count && !fakeTo && !walk && g_Fork && g_SiteCount > 0 && !g_BombPlanted && !teams_off()
+	if (it == I_GOTO && !to && !count && !fakeTo && !walk && !word_in(g_HeardMsg, "rotate") && !word_in(g_HeardMsg, "other site") && g_Fork && g_SiteCount > 0 && !g_BombPlanted && !teams_off()
 		&& t == 1 && (arg == SPOT_A || arg == SPOT_B))
 		push = rush ? 2 : 1
 	new bool:fun = fun_request(it)

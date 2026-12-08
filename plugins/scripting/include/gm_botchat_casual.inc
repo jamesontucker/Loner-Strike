@@ -71,12 +71,13 @@ new const CASUAL[][] =
 	"human wall,make a wall,form a wall,build a wall,wall of bots,block that door,block the door,block that,block it off,block the way",
 	"freeze when i look,statues game,play statues,weeping angel,weeping angels,dont move when i look,stop when i look",
 	"=copy,=mimic,=imitate",
+	"save your nades,save your grenades,keep your nades,keep your grenades,save your flashes,save your smokes,dont throw your,dont waste your nades,hold your nades,hold onto your nades,dont use your nades",
 	"rate my shot,rate that,rate my aim,how was that shot,rate that shot,rate my play"
 }
 new const CASUAL_PL[] = { PL_WALK, PL_RUN, PL_SPACE, PL_HOLDFIRE, PL_FREEFIRE, PL_SAVE, PL_KILL, PL_LEAVEHIM, PL_CLUTCH, PL_KNIFEHIM, PL_PROTECT, PL_SIL_ON, PL_SIL_OFF,
 	PL_ARMOR, PL_KIT, PL_NOAWP, PL_PISTOL, PL_RIFLE, PL_SNIPER, PL_SHOTGUN, PL_SMG, PL_PRIMARY, PL_WAITFLASH, PL_BEHIND, PL_LEAVEBOMB, PL_NOPLANT, PL_MOVE, PL_POINT, PL_WATCH,
 	PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB, PL_COPY, PL_STATUE, PL_VIP, PL_SURROUND, PL_CHASE, PL_RUNAWAY, PL_MARCH, PL_MOONWALK, PL_TOWER, PL_LIGHT_ON, PL_LIGHT_OFF,
-	PL_DISCO, PL_TBAG, PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_WAITGO, PL_HURT, PL_STOPDEF, PL_TURN, PL_ATTEND, PL_STRAT, PL_WALL, PL_STATUES, PL_COPYBOT, PL_RATE }
+	PL_DISCO, PL_TBAG, PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_WAITGO, PL_HURT, PL_STOPDEF, PL_TURN, PL_ATTEND, PL_STRAT, PL_WALL, PL_STATUES, PL_COPYBOT, PL_KEEPNADES, PL_RATE }
 
 // Team talk and what it comes to: "phrases>order", "=" for the whole clause
 new const SYNONYM[][] =
@@ -512,7 +513,7 @@ bool:play_unfit(b, id, what)
 		case PL_TURN: return entity_dist(b, id) > 1200.0
 		case PL_GETBOMB: return get_user_team(b) != 1
 		case PL_SPACE: return entity_dist(b, id) > 600.0
-		case PL_NADEPARTY: return false
+		case PL_KEEPNADES: return get_cvar_num("ls_api_ver") < 2
 	}
 	return false
 }
@@ -528,7 +529,8 @@ play_section(what, sec[], len)
 		case PL_POINT, PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB, PL_KILL, PL_KNIFEHIM: copy(sec, len, "r_play_go")
 		case PL_MOVE, PL_SPACE: copy(sec, len, "r_play_move")
 		case PL_SAVE: copy(sec, len, "r_play_save")
-		case PL_COPY, PL_COPYBOT, PL_WALL, PL_TOWER, PL_DISCO, PL_MOONWALK, PL_NADEPARTY, PL_SURROUND, PL_RUNAWAY: copy(sec, len, "r_play_fun")
+		case PL_TOWER: copy(sec, len, word_in(g_HeardMsg, "my head") ? "r_play_crouch" : "r_play_fun")
+		case PL_COPY, PL_COPYBOT, PL_WALL, PL_DISCO, PL_MOONWALK, PL_NADEPARTY, PL_SURROUND, PL_RUNAWAY: copy(sec, len, "r_play_fun")
 		case PL_ARMOR, PL_KIT, PL_NOAWP: copy(sec, len, "r_nade_buy")
 		default: copy(sec, len, what >= PL_BUYGUN ? "r_nade_buy" : "r_req_ok")
 	}
@@ -589,6 +591,8 @@ play_do(b, id, what, who, nth)
 			server_cmd("ls_bot %d ignore all %.0f", b, g_PlCease[b] - now)
 		}
 		case PL_FREEFIRE: cease_end(b)
+		// (the brain's: ls_bot nonades)
+		case PL_KEEPNADES: server_cmd("ls_bot %d nonades %.0f", b, play_until(60.0) - now)
 		case PL_SAVE:
 		{
 			req_set(b, id, I_PLAY, what, "", true, false, false, 1)
@@ -750,9 +754,16 @@ play_do(b, id, what, who, nth)
 		// side by side across where they're looking
 		case PL_WALL:
 		{
-			new Float:at[3], Float:n[3], label[16]
-			if (!req_target(id, SPOT_THERE, "", at, label, charsmax(label)) && !aim_point(id, at, n))
-				return
+			new Float:at[3], Float:ahead_[3], Float:fr, tr = create_tr2()
+			for (new s = 0; s < 3; s++)
+				ahead_[s] = h[s] + fwd[s] * 260.0
+			engfunc(EngFunc_TraceLine, h, ahead_, IGNORE_MONSTERS, id, tr)
+			get_tr2(tr, TR_flFraction, fr)
+			free_tr2(tr)
+			for (new s = 0; s < 3; s++)
+				ahead_[s] = h[s] + fwd[s] * floatmax(260.0 * fr - 40.0, 70.0)
+			if (!walkable_near(ahead_, h, at))
+				at = h
 			new Float:k = float((nth / 2) * ((nth & 1) ? 1 : -1)) * 46.0
 			p[0] = at[0] - fwd[1] * k
 			p[1] = at[1] + fwd[0] * k
@@ -788,11 +799,25 @@ play_do(b, id, what, who, nth)
 		}
 		case PL_TOWER:
 		{
-			// the first on their head, the next on the first's
+			// the first crouches by them, the next gets on its head (two's as high as it goes); "on my
+			// head": they crouch for it
 			static under[33]
-			new on = nth == 1 ? id : under[id]
-			under[id] = b
-			server_cmd("ls_bot %d headstand %d 25", b, on)
+			new bool:mine = word_in(g_HeardMsg, "my head")
+			if (mine)
+			{
+				if (nth == 1)
+					server_cmd("ls_bot %d headstand %d 25", b, id)
+			}
+			else if (nth & 1)
+			{
+				copy_hook()
+				under[id] = b
+				g_DuckUntil[b] = now + 25.0
+				req_set(b, id, I_PLAY, what, "", true, false, false, 1)
+				server_cmd("ls_bot %d freeze 25", b)
+			}
+			else if (under[id])
+				server_cmd("ls_bot %d headstand %d 24", b, under[id])
 		}
 		case PL_LIGHT_ON: set_pev(b, pev_effects, pev(b, pev_effects) | EF_DIMLIGHT)
 		case PL_LIGHT_OFF: set_pev(b, pev_effects, pev(b, pev_effects) & ~EF_DIMLIGHT)
@@ -1095,7 +1120,16 @@ public task_flash_go(tid)
 	if (!is_user_alive(id))
 		return
 	new Float:at[3], label[16]
-	new bool:there = req_target(id, SPOT_THERE, "", at, label, charsmax(label))
+	new bool:there = req_target(id, SPOT_THERE, "", at, label, charsmax(label)), Float:h[3]
+	pev(id, pev_origin, h)
+	// (a wall in front of them: the site, else in with them)
+	if (!there || get_distance_f(at, h) < 450.0)
+	{
+		new k = near_site(id)
+		there = k >= 0 && get_distance_f(g_Sites[k], h) > 450.0
+		if (there)
+			at = g_Sites[k]
+	}
 	for (new b = 1; b <= MaxClients; b++)
 	{
 		if ((!g_PlFlash[b] && !(g_PlGo[b] && tid > TASK_FLASHGO + 100)) || !is_user_alive(b) || g_ReqFor[b] != id)
@@ -1103,8 +1137,8 @@ public task_flash_go(tid)
 		g_PlFlash[b] = g_PlGo[b] = false
 		if (!there)
 		{
-			server_cmd("ls_bot %d release bc", b)
-			req_clear(b)
+			req_set(b, id, I_FOLLOW, 0, "", true, false, false, 1)
+			req_attempt(b)
 			continue
 		}
 		spread_spot(at, g_ReqTo[b])
@@ -1295,7 +1329,7 @@ casual_hurt(b)
 
 #define COPY_N 64
 new g_CopyBtn[33][COPY_N], Float:g_CopyFwd[33][COPY_N], Float:g_CopySide[33][COPY_N], Float:g_CopyAng[33][COPY_N][3], Float:g_CopyAt[33][COPY_N], g_CopyPos[33], Float:g_CopyDelay[33]
-new g_CopyHook, g_CopyGun[33], g_DuckLeft[33], Float:g_DuckNext[33]
+new g_CopySlot[33], Float:g_CopyCome[33], g_CopyHook, g_CopyGun[33], g_DuckLeft[33], Float:g_DuckNext[33]
 
 copy_hook()
 {
@@ -1310,6 +1344,32 @@ copy_start(b, id)
 	g_CopyUntil[b] = play_until(40.0)
 	g_CopyDelay[b] = trait(b, "skill", "pro") ? random_float(0.12, 0.2) : trait(b, "skill", "newbie") ? random_float(0.4, 0.6) : random_float(0.18, 0.4)
 	g_CopyGun[b] = 0
+	new n
+	for (new k = 1; k <= MaxClients; k++)
+		if (k != b && g_CopyOf[k] == id)
+			n++
+	g_CopySlot[b] = n
+	g_CopyCome[b] = get_gametime() + 6.0
+	copy_gather(b)
+}
+
+// Over to its place: rows of three behind whoever it copies, so there's room to do as they do
+copy_gather(b)
+{
+	new of = g_CopyOf[b], Float:h[3], Float:ang[3], Float:f[3], Float:p[3], Float:at[3]
+	if (!of || !is_user_alive(of))
+		return
+	pev(of, pev_origin, h)
+	pev(of, pev_v_angle, ang)
+	ang[0] = 0.0
+	angle_vector(ang, ANGLEVECTOR_FORWARD, f)
+	new Float:back = 110.0 + float(g_CopySlot[b] / 3) * 80.0, Float:side = float(g_CopySlot[b] % 3 - 1) * 90.0
+	p[0] = h[0] - f[0] * back - f[1] * side
+	p[1] = h[1] - f[1] * back + f[0] * side
+	p[2] = h[2] + 8.0
+	if (!walkable_near(p, h, at))
+		at = h
+	server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", b, at[0], at[1], at[2])
 }
 
 copy_end(b)
@@ -1379,6 +1439,20 @@ public fw_copy_cmd(id, uc, seed)
 	}
 	if (bot_target(id) || now - g_FightAt[id] < 1.5 || g_Freeze || g_BombPlanted)
 		return FMRES_IGNORED
+	// (still getting to its place)
+	if (g_CopyCome[id] > now)
+	{
+		if (entity_dist(id, of) > 260.0)
+			return FMRES_IGNORED
+		g_CopyCome[id] = 0.0
+		server_cmd("ls_bot %d release bc", id)
+	}
+	else if (entity_dist(id, of) > 600.0)
+	{
+		g_CopyCome[id] = now + 5.0
+		copy_gather(id)
+		return FMRES_IGNORED
+	}
 	// the newest of theirs that's old enough
 	new k = g_CopyPos[of], Float:when = now - g_CopyDelay[id]
 	for (new s = 0; s < COPY_N - 1 && g_CopyAt[of][k] > when; s++)
@@ -1918,7 +1992,7 @@ bool:talk_orders(id, const msg[], to, bool:team)
 	// quiet for a couple of minutes: the one named, or all of theirs (only at the bots, not "shut up noob")
 	static const SHUT[] = "stop talking,=shut up,shut up guys,shut up everyone,everyone shut up,guys shut up,bots shut up,=shush,stop chatting,stop typing,no talking,=quiet please,=silence,be silent"
 	static const TALK[] = "you can talk,you can talk again,start talking,speak up,you may speak,unmute"
-	if (casual_in(body, SHUT))
+	if (casual_in(body, SHUT) || (word_in(body, "shut up") && crowd_words(body) && w <= 5))
 	{
 		new first
 		for (new b = 1; b <= MaxClients; b++)
@@ -2019,9 +2093,23 @@ bool:simon_heard(id, const msg[], bool:team)
 				answer_soon(b, "r_play_fun", id, true, 0.0)
 			return true
 		}
+		// each of them still in it; what's more than one bot's own thing (a conga, the copying) as said
+		new li[3], ar[3], pl[3][32], ta[3][4], na[3]
+		if (!parse_intents(id, rest, li, ar, pl, ta, na))
+			return true
 		formatex(text, charsmax(text), "everyone %s", rest)
 		copy(g_HeardMsg, charsmax(g_HeardMsg), text)
-		heard_intents(id, text, 0, team, false)
+		if (li[0] == I_PLAY || li[0] < I_FOLLOW || li[0] == I_CONGA || li[0] == I_GOTO || li[0] == I_UTIL)
+		{
+			heard_intents(id, text, 0, team, false)
+			return true
+		}
+		for (new b = 1; b <= MaxClients; b++)
+			if (play_ok(b, id) && !g_SimonOut[b])
+			{
+				req_set(b, id, li[0], ar[0], pl[0], team, false, false, 1)
+				req_attempt(b)
+			}
 		return true
 	}
 	if (g_SimonBy != id)
