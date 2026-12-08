@@ -129,8 +129,8 @@
 #define SPOT_TRIES 4
 #define POCKET_GOOD 12.0
 #define PLOT_SIZE  192.0                               // a plot's sides when the spot doesn't say
-#define PLOT_TOP   76.0                                // (its walls: higher than anyone jumps)
-#define WALL_TOP   76.0                                // (a wall: higher than anyone gets over, a crouched jump is 63; more is
+#define PLOT_TOP   112.0                               // (its walls: higher than anyone jumps)
+#define WALL_TOP   112.0                               // (a wall: higher than anyone gets over, a crouched jump is 63; more is
                                                        // blocks that a small-block map doesn't have time for)
 #define MAX_REG    28
 #define MAX_OPEN   10                                  // a pocket's openings (6 at most) and inner layers
@@ -200,6 +200,7 @@ new Float:g_X0[MAX_AREAS], Float:g_Y0[MAX_AREAS], Float:g_X1[MAX_AREAS], Float:g
 new g_AdjFirst[MAX_AREAS + 1], g_Adj[MAX_ADJ], g_Deg[MAX_AREAS]
 new Float:g_DH[MAX_AREAS], Float:g_DZ[MAX_AREAS]     // walking distance from the builders' / zombies' spawn
 new bool:g_ZSide[MAX_AREAS]
+new g_CornerWhy[5]                                     // (the debug log: room corners looked at, and why not)
 new bool:g_Trig[MAX_AREAS], bool:g_Lift[MAX_AREAS]                            // in a teleport or a push (a lift, a minigame's way in): no place for a base
 new g_Mark[MAX_AREAS], g_Stamp
 new g_InBase[MAX_AREAS]                                // bit k: in candidate base k
@@ -792,12 +793,20 @@ plan_tick()
 		set_task(0.05, "task_plan", TASK_PLAN)
 		return
 	}
+	// (a big open room's corners: two walls of the map's own, two to build - what people do on open maps)
+	arrayset(g_CornerWhy, 0, sizeof g_CornerWhy)
+	for (new a = 0; a < g_AN; a++)
+		corner_plots(a)
+	dbg("room corners: %d areas big enough, %d corners with no wall, %d not level, %d at the spawn, %d kept", g_CornerWhy[0], g_CornerWhy[1], g_CornerWhy[2], g_CornerWhy[3], g_CornerWhy[4])
 	g_Plan = g_CandN > 0 ? 2 : -1
 	for (new k = 0; k < g_CandN; k++)
 	{
 		for (new r = 0; r < g_RegN[k]; r++)
 			g_InBase[g_Reg[k][r]] |= 1 << k
-		if (g_Plot[k])
+		if (g_Plot[k] && !g_CandSpot[k])
+			log_amx("[botbuild] base %d at %.0f %.0f %.0f: a room's corner, %.0f by %.0f, score %.1f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
+				g_PlotHi[k][0] - g_PlotLo[k][0], g_PlotHi[k][1] - g_PlotLo[k][1], g_CandScore[k])
+		else if (g_Plot[k])
 			log_amx("[botbuild] base %d at %.0f %.0f %.0f, Base spot %d: a plot, %.0f by %.0f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
 				g_CandSpot[k], g_PlotHi[k][0] - g_PlotLo[k][0], g_PlotHi[k][1] - g_PlotLo[k][1])
 		else if (g_Marked)
@@ -1182,6 +1191,146 @@ bool:pocket_openings()
 	return g_ON > 0 && g_ON <= POCKET_OPEN
 }
 
+// Whether the map's own wall stands right beyond a spot (the way out, d: 0 -x, 1 +x, 2 -y, 3 +y)
+bool:map_wall(const Float:at[3], d, Float:far)
+{
+	new Float:q[3], Float:f
+	vec_copy(at, q)
+	q[d >> 1] += (d & 1) ? far : -far
+	engfunc(EngFunc_TraceLine, at, q, IGNORE_MONSTERS, 0, 0)
+	get_tr2(0, TR_flFraction, f)
+	return f < 1.0 && !block_hit(0)
+}
+
+// Area a's corners that are a room's corners (the map's walls on both sides): plots in them, two walls
+// to build
+corner_plots(a)
+{
+	new Float:side = floatclamp(floatsqroot(room_needed()), 112.0, 176.0)
+	if (!seed_ok(a) || g_DH[a] > 3500.0 || g_X1[a] - g_X0[a] < 24.0 || g_Y1[a] - g_Y0[a] < 24.0)
+		return
+	g_CornerWhy[0]++
+	for (new cn = 0; cn < 4; cn++)
+	{
+		new sx = (cn & 1) ? 1 : -1, sy = (cn & 2) ? 1 : -1
+		new Float:cx = sx > 0 ? g_X1[a] : g_X0[a], Float:cy = sy > 0 ? g_Y1[a] : g_Y0[a]
+		new Float:p[3], bool:ok = true
+		// (the map's wall all along both sides, a step beyond the mesh's edge)
+		for (new t = 0; t < 3 && ok; t++)
+		{
+			new Float:along = 24.0 + t * (side - 48.0) * 0.5
+			p[0] = cx - sx * 16.0
+			p[1] = cy - sy * along
+			p[2] = g_Z[a] + 40.0
+			ok = map_wall(p, sx > 0 ? 1 : 0, 56.0)
+			p[0] = cx - sx * along
+			p[1] = cy - sy * 16.0
+			ok = ok && map_wall(p, sy > 0 ? 3 : 2, 56.0)
+		}
+		if (!ok)
+		{
+			g_CornerWhy[1]++
+			continue
+		}
+		new Float:lo[2], Float:hi[2]
+		lo[0] = sx > 0 ? cx - side : cx
+		hi[0] = sx > 0 ? cx : cx + side
+		lo[1] = sy > 0 ? cy - side : cy
+		hi[1] = sy > 0 ? cy : cy + side
+		// (level, and nothing of the map's in it)
+		new Float:q[3], Float:f
+		for (new t = 0; t < 9 && ok; t++)
+		{
+			p[0] = lo[0] + (hi[0] - lo[0]) * (0.2 + 0.3 * (t % 3))
+			p[1] = lo[1] + (hi[1] - lo[1]) * (0.2 + 0.3 * (t / 3))
+			p[2] = g_Z[a] + 37.0
+			vec_copy(p, q)
+			q[2] -= 80.0
+			engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			if (get_tr2(0, TR_StartSolid) || floatabs(p[2] - 80.0 * f - g_Z[a] - 36.0) > 20.0)
+				ok = false
+			// (the builders' own ground, all of it)
+			q[2] = g_Z[a] + 8.0
+			new b = spot_area(q)
+			if (b < 0 || !seed_ok(b) || floatabs(g_Z[b] - g_Z[a]) > 20.0)
+				ok = false
+		}
+		if (!ok)
+		{
+			g_CornerWhy[2]++
+			continue
+		}
+		new Float:c[3]
+		c[0] = (lo[0] + hi[0]) * 0.5
+		c[1] = (lo[1] + hi[1]) * 0.5
+		c[2] = g_Z[a]
+		// (the spawn's no place for one, nor the barrier: the zombies come out there)
+		new bar = engfunc(EngFunc_FindEntityByString, -1, "targetname", "barrier"), Float:bl[3], Float:bh[3], Float:bc[3]
+		if (bar > 0)
+		{
+			pev(bar, pev_absmin, bl)
+			pev(bar, pev_absmax, bh)
+			for (new j = 0; j < 3; j++)
+				bc[j] = (bl[j] + bh[j]) * 0.5
+		}
+		new sp = -1, bool:atSpawn
+		while ((sp = engfunc(EngFunc_FindEntityByString, sp, "classname", "info_player_start")) > 0 && !atSpawn)
+		{
+			pev(sp, pev_origin, q)
+			atSpawn = dist2d(c, q) < side * 0.7 + 96.0 && floatabs(c[2] - q[2] + 36.0) < 120.0
+		}
+		if (atSpawn || (bar > 0 && sb_box_dist(c, bl, bh) < 450.0))
+		{
+			g_CornerWhy[3]++
+			continue
+		}
+		// the two walls: across x at the box's inner x side, across y at its inner y side
+		g_ON = 2
+		g_OAxis[0] = 1
+		g_OLine[0] = sx > 0 ? lo[0] : hi[0]
+		g_OIn[0] = sx > 0 ? 1 : -1
+		g_OA0[0] = lo[1]
+		g_OA1[0] = hi[1]
+		g_OAxis[1] = 0
+		g_OLine[1] = sy > 0 ? lo[1] : hi[1]
+		g_OIn[1] = sy > 0 ? 1 : -1
+		g_OA0[1] = lo[0]
+		g_OA1[1] = hi[0]
+		for (new o = 0; o < 2; o++)
+		{
+			g_OZ[o] = g_Z[a]
+			g_OWall[o] = true
+			p[0] = o == 0 ? g_OLine[0] : c[0]
+			p[1] = o == 1 ? g_OLine[1] : c[1]
+			p[2] = g_Z[a]
+			g_OOut[o] = dist2d(p, g_HSpawn)
+		}
+		new Float:score = 2.0 + floatmax(0.0, side * 2.0 * WALL_TOP / block_face() - 12.0) / 1.5 + g_DH[a] / 1000.0 + floatmax(0.0, g_DH[a] - 1200.0) / 120.0
+		if (g_DZ[a] >= 0.0)
+			score += floatmax(0.0, 1500.0 - g_DZ[a]) / 500.0
+		new slot = cand_slot(c, score)
+		if (slot < 0)
+			continue
+		g_CornerWhy[4]++
+		g_TmpN = 1
+		g_Tmp[0] = a
+		keep_pocket(slot, score)
+		g_RegN[slot] = 0
+		g_Plot[slot] = true
+		vec_copy(c, g_Center[slot])
+		for (new j = 0; j < 2; j++)
+		{
+			g_PlotLo[slot][j] = lo[j]
+			g_PlotHi[slot][j] = hi[j]
+		}
+		for (new o = 0; o < 2; o++)
+			g_OpTop[slot][o] = PLOT_TOP
+		g_CandSpot[slot] = 0
+		dbg("a corner of the room at %.0f %.0f: a plot, %.0f across, score %.1f", c[0], c[1], side, score)
+	}
+}
+
 // The pocket in g_Tmp has somewhere to stand together: an area 64 units both ways
 bool:pocket_wide()
 {
@@ -1286,7 +1435,16 @@ score_pocket(s, Float:size, Float:need)
 			}
 	new Float:c[3]
 	pocket_center(c)
-	// the three best, each its own place
+	new slot = cand_slot(c, score)
+	if (slot < 0)
+		return
+	g_Plot[slot] = false
+	keep_pocket(slot, score)
+}
+
+// The candidate slot for a base at c this good (-1: not good enough): the best few, each its own place
+cand_slot(const Float:c[3], Float:score)
+{
 	new slot = -1
 	for (new k = 0; k < g_CandN; k++)
 	{
@@ -1295,7 +1453,7 @@ score_pocket(s, Float:size, Float:need)
 			if (score < g_CandScore[k])
 				slot = k
 			else
-				return
+				return -1
 			break
 		}
 	}
@@ -1310,11 +1468,11 @@ score_pocket(s, Float:size, Float:need)
 				if (g_CandScore[k] > g_CandScore[worst])
 					worst = k
 			if (score >= g_CandScore[worst])
-				return
+				return -1
 			slot = worst
 		}
 	}
-	keep_pocket(slot, score)
+	return slot
 }
 
 // How good the pocket in g_Tmp is to wall up (less is better): its openings, how much wall
@@ -1338,7 +1496,7 @@ Float:block_face()
 	}
 	if (!n)
 		return face = 4000.0
-	// (the middling one: half the blocks are bigger)
+	// (one of the smaller: two thirds of the blocks are bigger - bots don't always get the best)
 	for (new i = 1; i < n; i++)
 		for (new j = i; j > 0 && f[j] < f[j - 1]; j--)
 		{
@@ -1346,7 +1504,7 @@ Float:block_face()
 			f[j] = f[j - 1]
 			f[j - 1] = t
 		}
-	face = f[n / 2]
+	face = f[n / 3]
 	log_amx("[botbuild] the map's middling block closes %.0f square units of wall", face)
 	return face
 }
@@ -1370,8 +1528,8 @@ Float:pocket_score(Float:size, Float:need)
 	}
 	// (more blocks than the builders put in in a build time, from what this map's blocks are like)
 	new Float:blocks = wall * WALL_TOP / block_face()
-	if (blocks > 18.0)
-		score += (blocks - 18.0) / 3.0
+	if (blocks > 12.0)
+		score += (blocks - 12.0) / 1.5
 	// (more wall than a box of about a dozen blocks closes: the walls come out thin or short)
 	if (wall > 400.0)
 		score += (wall - 400.0) / 40.0
@@ -1967,10 +2125,11 @@ start_build()
 			{
 				new t = order[i]; order[i] = order[j]; order[j] = t
 			}
+	// (now and then another, if it's nearly as good)
 	new r = random_num(1, 100), first = 0
-	if (g_CandN > 1 && r > 60)
+	if (g_CandN > 1 && r > 60 && g_CandScore[order[1]] < g_CandScore[order[0]] + 8.0)
 		first = 1
-	if (g_CandN > 2 && r > 85)
+	if (g_CandN > 2 && r > 85 && g_CandScore[order[2]] < g_CandScore[order[0]] + 8.0)
 		first = 2
 	// (Base spots: any of them, not the last round's again)
 	new usable = g_CandN
@@ -2010,8 +2169,15 @@ start_build()
 		for (new i = 0; i < usable && g_ActN < 2; i++)
 		{
 			new k = order[i]
-			if (k != g_Act[0] && (g_Marked || (get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 350.0 && gets_past(g_Act[0], k) && gets_past(k, g_Act[0]))))
+			if (k == g_Act[0])
+				continue
+			// (a much worse place than the first: all of them build the one, as people crowd into the good base)
+			if (!g_Marked && g_CandScore[k] > floatmax(20.0, g_CandScore[g_Act[0]] + 6.0))
+				continue
+			if (g_Marked || (get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 350.0 && gets_past(g_Act[0], k) && gets_past(k, g_Act[0])))
 				g_Act[g_ActN++] = k
+			else
+				dbg("second base: not %d (%.0f away, gets past %d %d)", k, get_distance_f(g_Center[k], g_Center[g_Act[0]]), gets_past(g_Act[0], k), gets_past(k, g_Act[0]))
 		}
 	}
 	// (a saved base for this map comes before the Base spots and the bots' own places)
@@ -2136,7 +2302,10 @@ bool:gets_past(w, k)
 		c[0] = (g_X0[a] + g_X1[a]) * 0.5
 		c[1] = (g_Y0[a] + g_Y1[a]) * 0.5
 		c[2] = g_Z[a] + 36.0
-		if ((g_InBase[a] & (1 << w)) || on_floor(w, c, 48.0) || (g_Trig[a] && !g_Lift[a]))
+		// (a plot's walls: the areas wholly in it)
+		new bool:walled = g_Plot[w] ? (g_X0[a] > g_PlotLo[w][0] - 48.0 && g_X1[a] < g_PlotHi[w][0] + 48.0 && g_Y0[a] > g_PlotLo[w][1] - 48.0
+			&& g_Y1[a] < g_PlotHi[w][1] + 48.0 && floatabs(g_Z[a] - g_Center[w][2]) < 100.0) : ((g_InBase[a] & (1 << w)) != 0 || on_floor(w, c, 48.0))
+		if (walled || (g_Trig[a] && !g_Lift[a]))
 			g_Mark[a] = g_Stamp
 	}
 	g_Mark[start] = g_Stamp
@@ -2144,7 +2313,11 @@ bool:gets_past(w, k)
 	while (head < tail)
 	{
 		new a = queue[head++]
-		if (g_InBase[a] & (1 << k))
+		c[0] = (g_X0[a] + g_X1[a]) * 0.5
+		c[1] = (g_Y0[a] + g_Y1[a]) * 0.5
+		c[2] = g_Z[a] + 36.0
+		if ((g_InBase[a] & (1 << k)) || (g_Plot[k] && g_X0[a] < g_PlotHi[k][0] && g_X1[a] > g_PlotLo[k][0] && g_Y0[a] < g_PlotHi[k][1]
+			&& g_Y1[a] > g_PlotLo[k][1] && floatabs(g_Z[a] - g_Center[k][2]) < 100.0))
 			return true
 		for (new i = g_AdjFirst[a]; i < g_AdjFirst[a + 1]; i++)
 		{
@@ -4026,7 +4199,7 @@ check_opening(o)
 		return 0
 	new bool:inner = g_OpInner[k][o]
 	new tr = create_tr2()
-	new Float:p[3], Float:q[3], gaps
+	new gaps
 	// (every 8 units up: a zombie stands on a small block and goes through the gap above it)
 	static const Float:LEVELS[] = { 0.0, 8.0, 16.0, 24.0, 32.0, 40.0, 48.0, 56.0, 64.0, 72.0 }
 	// (centers and the lines between cells: a box 32 wide, two cells)
@@ -4047,13 +4220,7 @@ check_opening(o)
 		{
 			if (LEVELS[l] + 36.0 > g_OpTop[k][o] + 8.0)
 				break
-			op_point(o, along, inner ? 4.0 : -48.0, p)
-			op_point(o, along, inner ? 72.0 : 40.0, q)
-			p[2] = q[2] = g_OpZ[k][o] + LEVELS[l] + 19.0
-			engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HEAD, 0, tr)
-			new Float:f
-			get_tr2(tr, TR_flFraction, f)
-			if (get_tr2(tr, TR_StartSolid) || get_tr2(tr, TR_AllSolid) || f < 1.0)
+			if (!through(o, along, LEVELS[l], inner, tr))
 				continue
 			// (through: the wall there is no higher than this)
 			for (new c = c0; c <= c1; c++)
@@ -4072,6 +4239,38 @@ check_opening(o)
 	free_tr2(tr)
 	g_Sealed[g_S][o] = gaps == 0
 	return gaps
+}
+
+// Whether a crouching player gets through opening o's wall there, that high: for an outer wall, from
+// clear of whatever stands out in front of it to past its line (the inner layer behind it is checked
+// as its own - a probe that ended in it called the gap in front of it shut, and the zombies walked in
+// there and along between the two)
+bool:through(o, Float:along, Float:level, bool:inner, tr)
+{
+	new k = g_Act[g_S], Float:p[3], Float:q[3], Float:f, Float:e[3]
+	if (inner)
+	{
+		op_point(o, along, 4.0, p)
+		op_point(o, along, 72.0, q)
+		p[2] = q[2] = g_OpZ[k][o] + level + 19.0
+		engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HEAD, 0, tr)
+		get_tr2(tr, TR_flFraction, f)
+		return !get_tr2(tr, TR_StartSolid) && !get_tr2(tr, TR_AllSolid) && f >= 1.0
+	}
+	new ac = g_OpAxis[k][o] == 0 ? 1 : 0
+	static const Float:FROM[] = { 40.0, 72.0, 110.0 }
+	for (new t = 0; t < sizeof FROM; t++)
+	{
+		op_point(o, along, -(g_OutD[g_S][o] + FROM[t]), p)
+		op_point(o, along, 20.0, q)
+		p[2] = q[2] = g_OpZ[k][o] + level + 19.0
+		engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HEAD, 0, tr)
+		if (get_tr2(tr, TR_StartSolid) || get_tr2(tr, TR_AllSolid))
+			continue
+		get_tr2(tr, TR_vecEndPos, e)
+		return (e[ac] - g_OpLine[k][o]) * g_OpIn[k][o] >= -1.0
+	}
+	return false
 }
 
 // Whether a player still gets in by the door (a block knocked into it shuts the builders out):
