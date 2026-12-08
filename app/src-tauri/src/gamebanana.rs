@@ -1407,9 +1407,10 @@ impl AppFiles {
     }
 }
 
-/// A map's hints for the bots (tools/hints.rs).
+/// A map's hints or tactics for the bots (tools/hints.rs, tools/tactics.rs).
 fn hints_file(rel: &str) -> bool {
-    rel.to_ascii_lowercase().ends_with(".lsh")
+    let low = rel.to_ascii_lowercase();
+    low.ends_with(".lsh") || low.ends_with(".lsp")
 }
 
 /// base/rel, only if rel stays inside base (no .., no absolute paths).

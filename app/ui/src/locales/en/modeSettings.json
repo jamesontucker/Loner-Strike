@@ -399,6 +399,14 @@
       "3": "Always"
     }
   },
+  "bot_ls_plans": {
+    "name": "Bots use tactics",
+    "options": {
+      "0": "Never",
+      "1": "Sometimes",
+      "2": "Always"
+    }
+  },
   "gm_botlang": {
     "name": "Bots' language",
     "options": {

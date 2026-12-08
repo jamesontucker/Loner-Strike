@@ -1,0 +1,409 @@
+{
+  "pickMap": "Pick a map to make plans for",
+  "pickMapNote": "Maps the bots know their way around.",
+  "makePlans": "Make plans",
+  "noNavMaps": "Bots don't know their way around any of your maps yet. The map doctor can teach them one.",
+  "otherMap": "Other map",
+  "couldntOpen": "Couldn't open {{map}}",
+  "couldntLoad": "Couldn't load the map's plans.",
+  "reading": "Reading {{map}}…",
+  "noNav": "Bots don't know this map yet",
+  "somewhere": "Unnamed place",
+  "groupN": "Group {{n}}",
+  "unnamed": "Unnamed plan",
+  "newPlan": "New plan",
+  "newPlanButton": "New plan…",
+  "everyone": "Everyone",
+  "parts": "Part",
+  "tabs": {
+    "plans": "Plans",
+    "book": "Playbook",
+    "throws": "Saved throws"
+  },
+  "team": "Team",
+  "undo": "Undo",
+  "redo": "Redo",
+  "skipped_one": "{{count}} line of this map's plans couldn't be read. Saving leaves it out.",
+  "skipped_other": "{{count}} lines of this map's plans couldn't be read. Saving leaves them out.",
+  "bots_one": "{{count}} bot",
+  "bots_other": "{{count}} bots",
+  "whenShort": {
+    "any": "Any round",
+    "pistol": "Pistol",
+    "broke": "When broke"
+  },
+  "start": {
+    "t": "No T plans yet",
+    "ct": "No CT plans yet",
+    "text": "Start from a ready-made one, like a split or a rush, then drag its stops where you want them."
+  },
+  "newTitle": {
+    "t": "New T plan",
+    "ct": "New CT plan"
+  },
+  "whichSite": "Which site?",
+  "placing": "Click where {{group}} goes next. Esc cancels.",
+  "mapHint": "Drag a stop to move it. Drag the map to look around, scroll to zoom.",
+  "madeToo": "Also made: {{plans}}. It ends with one of them.",
+  "removeAsk": "Remove \"{{plan}}\"?",
+  "saving": "Saving…",
+  "saved": "Saved. Bots use it from the next round.",
+  "couldntSave": "Couldn't save the plans.",
+  "savedWhere": "Saved with the map",
+  "saveInfo": "Plans are kept with the map, so they're in backups and go along when you copy the map to a server.",
+  "test": "Test…",
+  "testNote": "Bots play your plans in the Map simulator, and you see how often they win",
+  "testSaves": "Saves, then bots play your plans in the Map simulator",
+  "setting": "How often bots use plans…",
+  "settingNote": "\"Bots use tactics\" on the Bots page",
+  "toServers": "Copy to your servers…",
+  "toServersNote": "On the Maps page: pick the map, then Copy to servers",
+  "record_one": "Won {{won}} of {{count}} round so far.",
+  "record_other": "Won {{won}} of {{count}} rounds so far.",
+  "shared": {
+    "found_one": "This map came with {{count}} plan: {{names}}. Bots use it only if you add it.",
+    "found_other": "This map came with {{count}} plans: {{names}}. Bots use them only if you add them.",
+    "add": "Add to my plans",
+    "addMenu_one": "Add the plan that came with the map",
+    "addMenu_other": "Add the {{count}} plans that came with the map",
+    "adding": "Adding…",
+    "added_one": "Added. Bots use it from the next round.",
+    "added_other": "Added. Bots use them from the next round."
+  },
+  "planSettings": "Plan settings",
+  "planName": "Plan name",
+  "sayIt": "Say the name in a game and your team runs it.",
+  "useIt": "Use it",
+  "when": {
+    "any": "Any round",
+    "pistol": "Pistol rounds",
+    "broke": "When broke"
+  },
+  "howOften": "How often",
+  "often": {
+    "rarely": "Rarely",
+    "normal": "Normal",
+    "often": "Often",
+    "never": "Only when asked"
+  },
+  "more": "More",
+  "moreSet": "Something's set here",
+  "duplicate": "Duplicate",
+  "removePlan": "Remove plan",
+  "remove": "Remove",
+  "buy": "Buying",
+  "buys": {
+    "any": "As usual",
+    "save": "Save",
+    "force": "Buy anyway"
+  },
+  "extras": "Extra bots",
+  "extrasInfo": "Where bots go when the team is bigger than the plan.",
+  "extrasBy": {
+    "auto": "Their choice",
+    "big": "To the biggest group",
+    "even": "Spread out",
+    "free": "Play on their own"
+  },
+  "min": "Smallest team",
+  "minInfo": "The plan isn't used with fewer players than this on the team.",
+  "limit": "Times a half",
+  "limitInfo": "The most times it's used before the sides switch.",
+  "noLimit": "No limit",
+  "deadline": "Give up after",
+  "deadlineInfo": "If the team isn't on its way in by this time, it plays the next plan, or on its own.",
+  "none": "Never",
+  "secs": "s",
+  "otherwise": "Then play",
+  "otherwiseNone": "On their own",
+  "finish": "Ends with",
+  "finishInfo": "The plan is only the start of the round. At the end of it, the bots pick one of these by what they've seen.",
+  "modes": "Game modes",
+  "modesInfo": "None picked: any normal mode.",
+  "addGroup": "Add a group",
+  "groupName": "Group name",
+  "howMany": "How many in {{group}}",
+  "fewer": "Fewer in {{group}}",
+  "moreIn": "More in {{group}}",
+  "removeGroup": "Remove group",
+  "addStop": "Add a stop",
+  "clickMap": "Click the map…",
+  "removeStop": "Remove stop {{n}}",
+  "doAt": "At {{place}}",
+  "throwAt": "Throw at {{place}}",
+  "acts": {
+    "go": "Keep going",
+    "wait": "Wait for all",
+    "hold": "Hold here",
+    "end": "Go in"
+  },
+  "noThrow": "No throw",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE grenade"
+  },
+  "goneThrow": "A removed throw",
+  "savedThrows": "Saved throws",
+  "who": "Best for",
+  "whoInfo": "The bot that's best at it gets the job.",
+  "kinds": {
+    "any": "Anyone",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bomb carrier",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Job",
+  "jobs": {
+    "any": "None",
+    "entry": "Go in first",
+    "trade": "Trade kills",
+    "flank": "Flank",
+    "bait": "Draw attention",
+    "alive": "Stay alive"
+  },
+  "gun": "Gun",
+  "gunInfo": "What they try to buy, if they can afford it.",
+  "guns": {
+    "any": "Their choice",
+    "awp": "AWP",
+    "rifle": "Rifle",
+    "smg": "SMG",
+    "cheap": "Cheap gun",
+    "save": "Save money"
+  },
+  "bot": "Bot's name",
+  "botInfo": "A bot by name gets this job when it's on the team.",
+  "anyone": "Anyone",
+  "pri": "When short",
+  "priInfo": "Which groups fill first when the team is smaller than the plan.",
+  "pris": {
+    "1": "Fill first",
+    "5": "Normal",
+    "9": "Fill last"
+  },
+  "need": "Never left empty",
+  "needInfo": "If its bot dies, another one takes over",
+  "quiet": "Walk quietly",
+  "knife": "Run with the knife out",
+  "knifeInfo": "Until they meet someone",
+  "stay": "Never rotate",
+  "stayInfo": "They stay when the bomb goes down somewhere else",
+  "post": "After the plant",
+  "postInfoT": "Spots they hold once the bomb is down.",
+  "postInfoCt": "Where they meet once the bomb is down, before they go in together.",
+  "addSpot": "Add a spot",
+  "removeSpot": "Remove spot {{n}}",
+  "postSpotOf": "After the plant, spot {{n}} of {{group}}",
+  "stopOf": "Stop {{n}} of {{group}}",
+  "startOf": "Where {{group}} starts",
+  "onContact": "Throw when enemies show up",
+  "waitFor": "Wait",
+  "waits": {
+    "all": "For everyone",
+    "group": "For one group",
+    "for": "For some time",
+    "until": "Until a time"
+  },
+  "theGroup": "Group",
+  "howLong": "How long",
+  "intoRound": "Time in the round",
+  "goEarly": "Go early on",
+  "ends": {
+    "contact": "Seeing an enemy",
+    "kill": "A kill",
+    "smoke": "A smoke landing"
+  },
+  "facing": "Look",
+  "faces": {
+    "auto": "Where enemies come from",
+    "0": "Right (east)",
+    "45": "Up and right",
+    "90": "Up (north)",
+    "135": "Up and left",
+    "180": "Left (west)",
+    "225": "Down and left",
+    "270": "Down (south)",
+    "315": "Down and right"
+  },
+  "floor": "Floor",
+  "floors": {
+    "low": "Bottom",
+    "mid": "Middle",
+    "top": "Top"
+  },
+  "problem": {
+    "noName": "The plan needs a name with letters or numbers.",
+    "sameName": "Another plan for this team has that name.",
+    "noWay": "Bots can't get here from the stop before."
+  },
+  "playPlan": "Play plan",
+  "playAgain": "Play again",
+  "keepPlaying": "Keep playing",
+  "pause": "Pause",
+  "timeline": "Time in the round",
+  "log": {
+    "running": "Running {{plan}}.",
+    "ready": "Everyone's ready. Going in.",
+    "flash": "{{group}}: flash out",
+    "smoke": "{{group}}: smoke out",
+    "he": "{{group}}: nade out",
+    "hold": "{{group}}: holding here"
+  },
+  "templates": {
+    "blank": {
+      "name": "Blank plan",
+      "text": "One group and one stop"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Everyone in at once, behind a flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, then in with a trade behind"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Two groups hit the site from two ways"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Spread out, then pick a way to finish"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Noise at one site, the hit at the other"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Creep up quietly, go when seen"
+    },
+    "pick": {
+      "name": "Pick, then go",
+      "text": "The AWP gets a kill, then all go"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "A cheap rush for when you're broke"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Pairs that trade, against a broke team"
+    },
+    "postplant": {
+      "name": "Plant and hold",
+      "text": "Take the site, then hold it from afar"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Two on each site, one in mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Three on one site, two on the other"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Nearly everyone on one site"
+    },
+    "push": {
+      "name": "Push, then fall back",
+      "text": "Meet them early, then hold the site"
+    },
+    "retake": {
+      "name": "Hold and retake",
+      "text": "Hold, then meet up and retake together"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "All on one site when you're broke"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T playbook",
+      "ct": "CT playbook"
+    },
+    "intro": "Which plan to run in which round. Leave a part empty and the bots choose.",
+    "none": "Make some plans first, then say here which rounds they're for.",
+    "slot": {
+      "pistol": "Pistol round",
+      "won": "After winning the pistol",
+      "lost": "After losing the pistol",
+      "gun": "Gun rounds",
+      "slump": "After a few losses",
+      "last": "Last round of the half"
+    },
+    "info": {
+      "pistol": "The first round of each half.",
+      "won": "The round after a pistol round you won.",
+      "lost": "The round after a pistol round you lost.",
+      "gun": "Every other round with money to buy.",
+      "slump": "When the team keeps losing.",
+      "last": "The last round before the sides switch."
+    },
+    "auto": "The bots choose.",
+    "normal": "A normal round, no plan",
+    "gone": "{{plan}} (removed)",
+    "add": "Choose a plan",
+    "another": "Add another",
+    "how": "How gun rounds go",
+    "order": "In order",
+    "mix": "Mixed",
+    "planN": "Plan {{n}}",
+    "up": "Move plan {{n}} up",
+    "down": "Move plan {{n}} down",
+    "remove": "Take out plan {{n}}"
+  },
+  "throws": {
+    "none": "No saved throws on this map yet.",
+    "fromTo": "{{from}} to {{to}}",
+    "how": {
+      "duck": "crouching",
+      "jump": "jumping",
+      "run": "running"
+    },
+    "used_one": "in {{count}} plan",
+    "used_other": "in {{count}} plans",
+    "removeOne": "Remove {{name}}",
+    "rename": "Rename",
+    "renameOne": "Rename {{name}}",
+    "newName": "New name",
+    "badName": "Give it a name with letters or numbers.",
+    "sameName": "Another saved throw has that name.",
+    "removeAsk_one": "{{count}} plan uses \"{{name}}\". Remove it from there too?",
+    "removeAsk_other": "{{count}} plans use \"{{name}}\". Remove it from them too?",
+    "howTo": "How to save a throw",
+    "step1": "Play {{map}} and throw a grenade where you want it.",
+    "step2": "Right after, say /savethrow and a name, like /savethrow mid smoke.",
+    "step3": "It shows up here and in every plan's throw list."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomb",
+    "First way": "First way",
+    "Second way": "Second way",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Hit",
+    "Everyone": "Everyone",
+    "AWP": "AWP",
+    "Others": "Others",
+    "First": "First",
+    "Behind": "Behind",
+    "First site": "First site",
+    "Other site": "Other site",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}
