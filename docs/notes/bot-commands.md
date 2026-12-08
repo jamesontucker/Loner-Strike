@@ -7,12 +7,14 @@ politeness and articles, then by verb and object; wording, plurals and word orde
 - **Who**: a name ("Nap, ..."), "guys" / "everyone" (the team), "someone" (one), or nobody named (the
   nearest; on Always everyone near for a follow or a come). Names carry over: "Ethan, follow me. Get a flash."
 - **Where**: a, b, mid, "the bomb site" (the nearest), any place on the radar, "there" (where they aim), "here".
-- **Several**: up to three parts, split at commas, stops, "and", "then".
+- **Several**: up to three parts, split at commas, stops, "and", "then", "but", "so", or where a second order's verb starts ("follow me get a flash").
 - **When**: "when we get to <place>", "when i say" (then "now" / "go"), "next round", "for 2 minutes", "till the plant".
 - **Several people**: a named bot does as whoever asked last says, "everyone" is the newest order, and otherwise bots are shared out evenly; "stop" ends only your own.
 - **Fixing it**: "i meant b", "the other site", "not you, ethan" within 20 seconds. A bot that asks "where?" or "who?" takes the answer for 10.
 - **The radio menu** is read as the same orders (cover me, hold this position, wait for my go, go go go...).
 - **Again**: "come on", "again" within 20 seconds repeats the last order.
+- **Split**: "split up", "split up, 2 a 2 b" sends some to each site ("2 a 2 b" alone is a callout).
+- **Mostly an order**: a clause counts only if two thirds of its meaningful words are an order's, a place or a name. `api_explained(&used, &total)` says how much of the last line its orders explained: ask the model about the rest when used < total.
 - Not orders: "ill go b", "i got flashed", "nice flash", "who threw that", "dont ...".
 
 To see how a line is read: `gm_botchat_parse "<line>"` in the server console.
@@ -108,6 +110,8 @@ itself. No warden: one line says so.
 | play: guns | switches gun, silencer, picks one up, buys one | switch to your pistol / silencer on / buy an awp |
 | play: fire | holds fire / fires again | hold your fire / dont shoot / weapons free |
 | play: round | hides and lives, holds off planting, guards or fetches the bomb | save your gun / dont plant yet / guard the bomb |
+| play: fakes | starts planting or defusing, lets go for a moment, then for real | fake plant / fake the defuse / pretend to defuse |
+| play: keep nades | throws none for a minute (needs a brain with `ls_api_ver` 2; says it can't before) | save your nades / dont throw your flashes / hold your nades |
 | play: who | goes for, leaves or knifes an enemy; protects a teammate | kill him / he's mine / protect nap |
 | play: callouts | acts on it | he's low / he's defusing / behind you |
 | play: attend | stops and looks at the person | leek stop, look at me / listen up / eyes on me |
