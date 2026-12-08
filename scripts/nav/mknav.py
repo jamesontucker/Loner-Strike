@@ -1,6 +1,10 @@
 """mknav.py flood.json map.bsp out.nav : a nav made of where a body gets (flood.py)"""
 import sys,json,struct,os
 F=json.load(open(sys.argv[1])); C=F['cells']; M=F['moves']; G=25
+# NODROP="x0,y0,x1,y1,zfrom,zto;..." : no drop from zfrom or higher to zto or lower in that box (off a bridge's open side)
+for b in filter(None,os.environ.get('NODROP','').split(';')):
+    x0,y0,x1,y1,zf,zt=map(float,b.split(','))
+    M=[m for m in M if not (x0<=C[m[1]][0]<=x1 and y0<=C[m[1]][1]<=y1 and C[m[0]][2]>=zf and C[m[1]][2]<=zt)]
 # DROP="x0,y0,z0,x1,y1,z1;..." : spots left out (a dead-end corner bots walk into)
 for b in filter(None,os.environ.get('DROP','').split(';')):
     x0,y0,z0,x1,y1,z1=map(float,b.split(','))
