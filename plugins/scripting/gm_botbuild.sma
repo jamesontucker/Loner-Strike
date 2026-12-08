@@ -2587,6 +2587,10 @@ start_build()
 		new id = bots[i]
 		g_BotBase[id] = g_ActN > 1 ? (i + deal) % 2 : 0
 		set_builder(id)
+		// (a base that takes about all the blocks the camp can put in: nobody slacks this round)
+		new k = g_Act[g_BotBase[id]], mates = g_ActN > 1 ? (nb + 1) / 2 : nb
+		if (k >= 0 && g_CandBlocks[k] > 5.0 * mates)
+			g_Quota[id] = max(g_Quota[id], 9)
 	}
 	// each base's sealer: its best builder (not a lazy one) stays at the walls - takes what the
 	// others fetch and puts it in, fills the gaps and checks the walls at the end; the others fetch
