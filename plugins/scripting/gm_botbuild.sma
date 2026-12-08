@@ -2409,6 +2409,18 @@ adapt(Float:held, bool:won)
 		to = d * (g_Left >= 5 ? 0.65 : g_Left >= 3 ? 0.8 : 1.0)
 	else
 		to = d * (held < 90.0 ? 1.4 : held < 180.0 ? 1.15 : 1.0)
+	// (the damage as low as it goes and they still hold easily: the zombies get over the hard doors
+	// more often; back down when the zombies win fast)
+	new tries = get_pcvar_num(g_pZTry), was = tries
+	if (won && g_Left >= 3 && to < 1.0)
+		tries = min(tries + (g_Left >= 5 ? 8 : 4), 45)
+	else if (!won && held < 120.0 && d <= 1.5)
+		tries = max(tries - 4, 4)
+	if (tries != was)
+	{
+		set_pcvar_num(g_pZTry, tries)
+		log_amx("[botbuild] zombie bots get over a hard door %d times in 100 from now on (the least skilled)", tries)
+	}
 	to = floatclamp(to, 1.0, 6.0)
 	if (to == d)
 		return
