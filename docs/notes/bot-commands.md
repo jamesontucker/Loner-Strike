@@ -15,6 +15,8 @@ politeness and articles, then by verb and object; wording, plurals and word orde
 - **Again**: "come on", "again" within 20 seconds repeats the last order.
 - **Split**: "split up", "split up, 2 a 2 b" sends some to each site ("2 a 2 b" alone is a callout).
 - **Mostly an order**: a clause counts only if two thirds of its meaningful words are an order's, a place or a name. `api_explained(&used, &total)` says how much of the last line its orders explained: ask the model about the rest when used < total.
+- **Two grenades**: "someone flash and someone smoke mid" is two bots.
+- **Told, not asked**: no order is taken from a clause about somebody else, the past, the speaker's own plans, a question ("should we go b?") or sarcasm. A lone "wait", "hold", "come", "flash" or "hold on" counts only with a name or within 8 seconds of another order.
 - Not orders: "ill go b", "i got flashed", "nice flash", "who threw that", "dont ...".
 
 **The order model** (`orders.rs`; comes with voice commands or AI Conversation, no switch of its own): a line the matcher reads nothing in, or only
