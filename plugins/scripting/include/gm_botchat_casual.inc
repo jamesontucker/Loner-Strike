@@ -442,7 +442,7 @@ Float:play_heard(id, to, what, bool:team, Float:extra)
 		if (what == PL_COPY || what == PL_COPYBOT || what == PL_VIP || what == PL_CHASE || what == PL_RUNAWAY || what == PL_STATUE || what == PL_DISCO)
 			most = 31
 		else if (what > PL_FUN && what < PL_BUYGUN && !team_asked(g_HeardMsg))
-			most = what == PL_TOWER ? 3 : what == PL_WALL ? 5 : what == PL_MOONWALK || what == PL_TBAG ? 1 : 31
+			most = what == PL_TOWER ? 2 : what == PL_WALL ? 5 : what == PL_MOONWALK || what == PL_TBAG ? 1 : 31
 		if (order_count(low))
 			most = order_count(low)
 		else if (two_said(low))
