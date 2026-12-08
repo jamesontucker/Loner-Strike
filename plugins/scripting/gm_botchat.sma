@@ -17725,6 +17725,26 @@ orders_add(id, const what[])
 	g_OrdReq[id][n] = 0
 }
 
+// The map's places, or the words for them, up to `most` of them
+orders_places(id, Trie:from, k, most)
+{
+	new TrieIter:it = TrieIterCreate(from), place[32], full[32], size
+	for (; k < most && !TrieIterEnded(it); TrieIterNext(it))
+	{
+		TrieIterGetKey(it, place, charsmax(place))
+		if (strlen(place) < 3 || equal(place, "mid") || equal(place, "middle"))
+			continue
+		// (a word two places share is neither)
+		if (from == g_PlaceWord && (!TrieIterGetString(it, full, charsmax(full), size) || !full[0]))
+			continue
+		if (k++)
+			orders_add(id, "|")
+		orders_add(id, place)
+	}
+	TrieIterDestroy(it)
+	return k
+}
+
 // True when the line waits for the model
 bool:orders_ask(id, const msg[], bool:team, bool:typed)
 {
@@ -17764,17 +17784,12 @@ bool:orders_ask(id, const msg[], bool:team, bool:typed)
 	if (!k)
 		return false
 	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^t")
-	new TrieIter:it = TrieIterCreate(g_PlaceAt), place[32]
-	for (k = 0; k < 14 && side[0] != 'j' && !TrieIterEnded(it); TrieIterNext(it))
+	// (as people say them too: "long" for "long a", "short" for "cat")
+	if (side[0] != 'j')
 	{
-		TrieIterGetKey(it, place, charsmax(place))
-		if (strlen(place) < 3 || equal(place, "mid"))
-			continue
-		if (k++)
-			orders_add(id, "|")
-		orders_add(id, place)
+		k = orders_places(id, g_PlaceWord, 0, 16)
+		orders_places(id, g_PlaceAt, k, 24)
 	}
-	TrieIterDestroy(it)
 	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^t")
 	orders_add(id, g_HumanMsg)
 	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^n")

@@ -122,7 +122,7 @@ impl Asker<'_> {
             return "\t0\t".into();
         }
         let names = orders::short_names(bots);
-        let places: Vec<String> = places.split('|').map(|s| s.trim().to_lowercase()).filter(|s| !s.is_empty()).take(16).collect();
+        let places: Vec<String> = places.split('|').map(|s| s.trim().to_lowercase()).filter(|s| !s.is_empty()).take(24).collect();
         let Some((a, sure)) = self.ask(&orders::prompt(&names, &places, side, &said)) else {
             // (a failed read leaves the context unsure: start the next one clean)
             self.held.clear();
