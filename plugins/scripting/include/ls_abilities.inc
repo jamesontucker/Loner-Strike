@@ -546,7 +546,7 @@ stock bool:lsab_room(id, const Float:p[3], hull, monsters, &hit)
 stock bool:lsab_safe_spot(id, const Float:to[3], Float:out[3], &blocker, &bool:duck, bool:telefrag)
 {
 	static const Float:R[] = { 0.0, 17.0, 24.0, 34.0, 48.0 };
-	static const Float:H[] = { 0.0, 18.0, 37.0, -18.0, -37.0, 54.0 };
+	static const Float:H[] = { 0.0, 18.0, 37.0, -18.0, -37.0, 54.0, -54.0, -72.0 };
 	static const Float:D[][2] = { {1.0, 0.0}, {-1.0, 0.0}, {0.0, 1.0}, {0.0, -1.0}, {1.0, 1.0}, {-1.0, -1.0}, {1.0, -1.0}, {-1.0, 1.0} };
 	static const Float:OFF[][3] = { {0.0, 0.0, 0.0}, {0.0, 0.0, 2.0}, {0.0, 0.0, -2.0}, {2.0, 0.0, 0.0}, {-2.0, 0.0, 0.0}, {0.0, 2.0, 0.0}, {0.0, -2.0, 0.0} };
 	blocker = 0;
