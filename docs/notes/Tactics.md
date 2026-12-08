@@ -63,7 +63,8 @@ fights, revives and errands come first.
 |---|---|---|---|
 | `laststand` | `defenders` | go, wait, hold | works: posts reached, as many waves held as without (two runs) |
 | `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | guards reach their posts, a minute or two in; whether it hurts the mode isn't known yet |
-| others | | | no plans: ZE, Zombie Plague, Hide and Seek (its bots play with the fight brain off), Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
+| `hns` | `seekers`, `hiders` | seekers: `go` sweeps the hiding spots within 700 of the stop, `hold` blocks there (`for`, or `until` = seconds after the seekers are let out), `wait` waits for its group (pairs). Hiders: hide round their part's last stop, and run along their part's stops when found | works (a plan layer: the brain picks and assigns, ls_plan route; hidenseek.sma moves the bots) |
+| others | | | no plans: ZE, Zombie Plague, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
 
 Throws, finishes, ifs and deadlines are for normal rounds.
 
@@ -113,6 +114,7 @@ shows it again for 15 s.
   is told changes.
 
 ## For the app
+- `ls_plan route <player>` (for a mode's own plugin): ls_plan_route "<serial> <group> <in it> <slot> x y z do secs ..." (do g/w/h; secs: for=, or -until=), or "<serial> none".
 - Ifs: in a plan's `lines` as whole lines (`if died=2 at=1110,2540,96 name=Tunnel rush`); the brain reads up to 8 a plan.
 - A plan's record: `addons/amxmodx/data/gamemodes/plans/<map>.txt`, a line a plan, `<t|ct> <runs> <won> <name>`, the latest first.
 - GET `/api/tools/tactics/<map>`: `{file, exists, version, plans, books, throws, skipped, limits, templates}`.
