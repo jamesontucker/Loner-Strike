@@ -49,8 +49,7 @@ test("sending classes says which modes change, and taking one off asks", async (
     return r.fulfill({ json: { ok: true, message: "Sent to 1 server.", results: [{ id: "a", name: "Home", ok: true, sent: ["scout"], modes: ["Classic"], modesOff: [] }] } });
   });
   await page.goto("/tools-dev.html?open=classes");
-  await page.getByRole("button", { name: "Options" }).click();
-  await page.getByRole("menuitem", { name: "Send to servers…" }).click();
+  await page.getByRole("button", { name: "Send to servers…" }).click();
   const sheet = page.getByRole("dialog", { name: "Send my classes to…" });
   await sheet.getByLabel("Home").first().check();
   await sheet.getByRole("checkbox", { name: "scout" }).check();

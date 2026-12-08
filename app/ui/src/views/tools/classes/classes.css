@@ -223,7 +223,6 @@
   .cl-side, .cl-stage { position: static; max-height: none; }
   .cl-head { flex-wrap: wrap; }
   .cl-switch { flex: 1 1 90px; }
-  .cl-more-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cl-new-too { order: 4; margin-inline-start: auto; }
 
   .cl-switch > span[aria-hidden]:not(.cl-face) { margin-inline-start: auto; }

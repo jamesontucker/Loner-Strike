@@ -617,5 +617,13 @@
     "classes": "Classes",
     "modes": "Modes"
   },
-  "whatIsIt": "A class is off until you add it to a mode, yours or the game's."
+  "whatIsIt": "A class is off until you add it to a mode, yours or the game's.",
+  "delete": "Delete",
+  "deleteOne": "Delete {{name}}",
+  "deleteAsk": "Delete {{name}}? It's gone, from every mode too, once you press Save. Until then, Undo changes brings it back.",
+  "deleteNewAsk": "Delete {{name}}? It was never saved, so it can't be brought back.",
+  "deletedNote": "{{name}} is deleted once you save.",
+  "fileFor": "classes.ini for {{game}}",
+  "sendNote": "Put your classes on your servers, with their models and sounds.",
+  "makeOneFirst": "Make a class first."
 }

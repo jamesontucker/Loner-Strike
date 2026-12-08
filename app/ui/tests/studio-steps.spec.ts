@@ -259,3 +259,68 @@ test("Game Mode Studio keeps weapons' logic apart from the modes", async ({ page
   await expect(page.locator(".tl-map", { hasText: "Arena" })).toBeVisible();
   await expect(page.getByText("Field rifle logic")).toHaveCount(0);
 });
+
+test("both studios have the same save bar, with Delete in it: it asks, and waits for Save", async ({ page }, info) => {
+  const sent = await open(page, "weapons");
+  for (const [tool, key, name] of [["weapons", "weapons", "Field rifle"], ["classes", "classes", "Scout"]] as const) {
+    if (tool === "classes") await page.goto("/tools-dev.html?open=classes");
+    const button = (n: string) => bar(page).getByRole("button", { name: n, exact: true });
+    const here = crumbs(page).locator(".here");
+    await expect(here).toHaveText(name, { timeout: 20_000 });
+    await expect(bar(page).getByRole("button")).toHaveText(["Delete", "Send to servers…", /More/, "Save"]);
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: info.outputPath(`same-${tool}.png`) });
+    await bar(page).getByRole("button", { name: "More" }).click();
+    await expect(page.getByRole("menuitem").nth(0)).toHaveText("Duplicate");
+    await expect(page.getByRole("menuitem").nth(1)).toContainText("Share");
+    await page.screenshot({ path: info.outputPath(`same-${tool}-more.png`) });
+    await page.keyboard.press("Escape");
+    // asked first, and Undo changes brings it back
+    const ask = page.locator(".sheet");
+    await button("Delete").click();
+    await expect(ask).toContainText(`Delete ${name}?`);
+    await expect(ask).toContainText("once you press Save");
+    await page.screenshot({ path: info.outputPath(`same-${tool}-ask.png`) });
+    await ask.getByRole("button", { name: "Cancel" }).click();
+    await expect(here).toHaveText(name);
+    const del = async () => {
+      await button("Delete").click();
+      await ask.getByRole("button", { name: "Delete" }).click();
+      await expect(here).not.toHaveText(name);
+    };
+    await del();
+    await page.screenshot({ path: info.outputPath(`same-${tool}-unsaved.png`) });
+    expect(sent[key]).toEqual([]);
+    await button("Undo changes").click();
+    await expect(here).toHaveText(name);
+    await expect(bar(page)).toContainText("No unsaved changes");
+    // a copy that was never saved can't come back: it says so
+    await bar(page).getByRole("button", { name: "More" }).click();
+    await page.getByRole("menuitem", { name: "Duplicate" }).click();
+    if (tool === "weapons") await ask.getByRole("button", { name: "Make" }).click();
+    await button("Delete").click();
+    await expect(ask).toContainText("never saved");
+    await ask.getByRole("button", { name: "Delete" }).click();
+    await expect(bar(page)).toContainText("No unsaved changes");
+    // the Modes tab: the bar, with nothing to delete
+    await part(page, "Modes").click();
+    await expect(button("Save")).toBeVisible();
+    await expect(button("Delete")).toHaveCount(0);
+    await part(page, tool === "weapons" ? "Weapons & items" : "Classes").click();
+    if (tool === "weapons") await page.getByRole("option", { name }).click();
+    else {
+      const card = page.getByRole("option", { name }).first();
+      if (!(await card.isVisible())) await page.locator(".cl-switch").click();
+      await card.click();
+    }
+    await del();
+    await button("Save").click();
+    await expect.poll(() => (sent[key][0]?.[key] as { display: string }[] | undefined)?.some((x) => x.display === name)).toBe(false);
+  }
+});
+
+test("Class Studio has its save bar before there's a class too", async ({ page }) => {
+  await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
+  await expect(bar(page).getByRole("button", { name: "Save", exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(bar(page).getByRole("button", { name: "Delete" })).toHaveCount(0);
+});

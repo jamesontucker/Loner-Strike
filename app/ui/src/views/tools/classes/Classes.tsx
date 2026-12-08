@@ -11,14 +11,12 @@ import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, LoadError, Segmented, Sheet, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { MenuButton, type MenuItem } from "../common/Menu";
 import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { errorText, post, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { PickSheet } from "../common/PickSheet";
 import { listGraphs } from "../studio/studioApi";
-import { useResetDefaults } from "../common/resetDefaults";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, listsOf, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeLists, type Problem, type Status } from "./classesApi";
@@ -207,7 +205,6 @@ export default function Classes() {
     await qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
     return true;
   };
-  const resetter = useResetDefaults("classes", { match: ["addons/amxmodx/configs/gamemodes/classes.ini"], dirty, label: tx("resetAll") });
   const box = useRoom();
   useSaveOnQuit("classes", async () => !list || put(list, true), () => void discardDraft("classes"));
   useDraft("classes", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourClasses"), data: { game: draftGame, list, modes: edits } } : null));
@@ -295,11 +292,14 @@ export default function Classes() {
     setFresh(true);
   };
   const remove = async () => {
-    if (!c || !(await ask(tx("removeAsk", { name: nameOf(c) }), { ok: tx("remove"), danger: true }))) return;
+    if (!c) return;
+    // (like every change it waits for Save: Undo changes brings back what was saved, and only that)
+    const kept = savedNames.includes(c.name);
+    if (!(await ask(tx(kept ? "deleteAsk" : "deleteNewAsk", { name: nameOf(c) }), { ok: tx("delete"), danger: true }))) return;
     setList(list.filter((x) => x.name !== c.name));
     for (const m of modeList ?? []) if (m.classes.some((x) => x.class === c.name)) editMode(m.id, (l) => ({ ...l, classes: l.classes.filter((x) => x.class !== c.name) }));
     setSel(Math.max(0, sel - 1));
-    toast(tx("removedNote", { name: nameOf(c) }));
+    if (kept) toast(tx("deletedNote", { name: nameOf(c) }));
   };
   const edit = (n: Class) => {
     if (!c) return;
@@ -383,19 +383,6 @@ export default function Classes() {
   /** the modes it's in, or who can pick it, aren't what's saved */
   const pending = !!shown && (JSON.stringify(was) !== JSON.stringify(inIds) || (!!c && (!savedNames.includes(c.name) || saved?.find((x) => x.name === c.name)?.team !== c.team)) || changedModes(edits).some((m) => inIds.includes(m.id)));
   const isNew = !!c && !savedNames.includes(c.name);
-  const menuItems: MenuItem[] = c
-    ? [
-        { label: tx("duplicate"), onClick: () => add(c), disabled: list.length + st.installed.length >= st.limits.maxClasses },
-        ...(st.server
-          ? []
-          : [
-              { label: tx(dirty ? "saveShare" : "share"), onClick: () => onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
-              { label: tx(dirty ? "saveSend" : "sendServers"), onClick: () => onceSaved(() => setSheet("send")) },
-            ]),
-        { label: tx("remove"), danger: true, separator: true, onClick: remove },
-      ]
-    : [];
-  if (resetter.available) menuItems.push({ label: resetter.label, danger: true, separator: true, onClick: () => void resetter.open() });
   const all: Class[] = [...list, ...st.installed];
   const gameLine = (x: Class) => [tx("menuStats", { hp: x.health, speed: (x.speed || 0).toFixed(2), jump: (x.jump || 0).toFixed(1) }), x.abilities.filter((a) => a.behaviors.trim()).map((a) => `${a.name || a.behaviors.split(" ")[0]} (${tx(`abKeyShort.${a.key}`)})`).join(", ")].filter(Boolean).join(" | ");
   const menuOf = (m?: ModeRow) => {
@@ -501,7 +488,6 @@ export default function Classes() {
                     </button>
                   )}
                   <div className="cl-acts">
-                    {menuItems.length > 0 && <MenuButton label={<span className="cl-more-word">{tx("options")}</span>} title={tx("moreActions")} items={menuItems} />}
                     <BusyButton className={`btn cl-playit${dirty ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx(dirty ? "play.saveButton" : "play.button")}</>} busyLabel={working ?? ""} onClick={play} />
                   </div>
                 </header>
@@ -540,7 +526,6 @@ export default function Classes() {
         )}
       </div>}
 
-      {resetter.sheet}
       {sheet === "new" && (
         <Gallery title={tx("newFrom")} onClose={() => setSheet("")}>
           <StartCards templates={st.templates} onPick={add} />
@@ -575,22 +560,31 @@ export default function Classes() {
         />
       )}
 
-      {(list.length > 0 || dirty || st.installed.length > 0) && (
-        <ActionBar
-          dirty={dirty}
-          errors={errors.length}
-          working={working || resetter.working}
-          where={
-            errors.length > 0 && (
-              <button type="button" className="link inline" onClick={showError}>
-                {errors[0].text}
-              </button>
-            )
-          }
-          save={{ onClick: save, busyLabel: tx("busy.saving") }}
-          undo={() => (reset(st), setEdits({}))}
-        />
-      )}
+      <ActionBar
+        dirty={dirty}
+        errors={errors.length}
+        working={working}
+        where={
+          errors.length > 0 ? (
+            <button type="button" className="link inline" onClick={showError}>
+              {errors[0].text}
+            </button>
+          ) : (
+            tx("fileFor", { game: st.game })
+          )
+        }
+        save={{ onClick: save, busyLabel: tx("busy.saving") }}
+        undo={() => (reset(st), setEdits({}))}
+        actions={[
+          { label: tx("delete"), hidden: !c || part === "modes", danger: true, title: c ? tx("deleteOne", { name: nameOf(c) }) : undefined, onClick: remove },
+          { label: tx(dirty ? "saveSend" : "sendServers"), hidden: st.server, disabled: !list.length, title: list.length ? tx("sendNote") : tx("makeOneFirst"), onClick: () => onceSaved(() => setSheet("send")) },
+        ]}
+        more={[
+          { label: tx("duplicate"), hidden: !c || part === "modes", disabled: all.length >= st.limits.maxClasses, onClick: () => c && add(c) },
+          { label: dirty ? tx("saveShare") : tr("weapons:share"), hidden: !c || st.server || part === "modes", note: tr("weapons:shareNote"), onClick: () => c && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
+        ]}
+        reset={{ tool: "classes", match: ["addons/amxmodx/configs/gamemodes/classes.ini"] }}
+      />
     </div>
   );
 }

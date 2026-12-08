@@ -144,7 +144,9 @@ async function fake(page: Page) {
 
 const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
 const menu = async (page: Page, item: string) => {
-  await page.getByRole("button", { name: "Options" }).click();
+  // (Send to servers has a button of its own in the bar)
+  if (/send/i.test(item)) return page.locator(".tl-actionbar").getByRole("button", { name: item }).click();
+  await page.locator(".tl-actionbar").getByRole("button", { name: "More" }).click();
   await page.getByRole("menuitem", { name: item }).click();
 };
 const pick = async (page: Page, name: RegExp) => {
@@ -319,7 +321,7 @@ test("Share opens the publish page; an installed class is read only with Remix",
   await expect(page.getByRole("textbox", { name: "Name", exact: true })).toBeEnabled();
   // Share: the class's publish page
   await pick(page, /Scout/);
-  await menu(page, "Share…");
+  await menu(page, "Share");
   const pub = page.getByTestId("cm-pub-class");
   await expect(pub).toContainText("models/player/broken/broken.mdl", { timeout: 30_000 });
   await expect(pub).toContainText("plasma");

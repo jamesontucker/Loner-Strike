@@ -232,10 +232,13 @@ export default function Weapons() {
   };
   const remove = async () => {
     if (!w) return;
-    if (!(await ask(tr("classes:removeAsk", { name: w.display || w.name }), { ok: tx("remove"), danger: true }))) return;
+    // (like every change it waits for Save: Undo changes brings back what was saved, and only that)
+    const kept = savedNames.includes(w.name), name = w.display || w.name;
+    if (!(await ask(tr(kept ? "classes:deleteAsk" : "classes:deleteNewAsk", { name }), { ok: tr("classes:delete"), danger: true }))) return;
     setList(list.filter((x) => x.name !== w.name));
     for (const m of modeList) if (m.offers.some((o) => o.weapon === w.name)) editMode(m.id, m.offers.filter((o) => o.weapon !== w.name));
     setSel(Math.max(0, sel - 1));
+    if (kept) toast(tr("classes:deletedNote", { name }));
   };
   const save = () => run(tx("busy.saving"), () => put(list).catch((e) => toast(errorText(e), true)));
   /** Saved first if need be, then on. */
@@ -486,11 +489,13 @@ export default function Weapons() {
         where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
-        actions={st.server ? [] : [{ label: dirty ? tr("classes:saveSend") : tx("sendServers"), onClick: () => onceSaved(() => setSending(true)), disabled: !list.length, title: !list.length ? tx("makeOneFirst") : tx("sendNote") }]}
+        actions={[
+          { label: tr("classes:delete"), hidden: !w || tab === "modes", danger: true, title: w ? tr("classes:deleteOne", { name: w.display || w.name }) : undefined, onClick: remove },
+          { label: dirty ? tr("classes:saveSend") : tx("sendServers"), hidden: st.server, onClick: () => onceSaved(() => setSending(true)), disabled: !list.length, title: !list.length ? tx("makeOneFirst") : tx("sendNote") },
+        ]}
         more={[
           { label: tx("duplicate"), hidden: !w || tab === "modes", onClick: () => w && void addFrom(w, true) },
           { label: dirty ? tr("classes:saveShare") : tx("share"), hidden: !w || st.server || tab === "modes", note: tx("shareNote"), onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))) },
-          { label: tx("remove"), hidden: !w || tab === "modes", danger: true, onClick: remove },
         ]}
         reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}
       />
