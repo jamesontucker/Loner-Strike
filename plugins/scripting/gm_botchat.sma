@@ -826,7 +826,7 @@ public plugin_init()
 	// long a line waits for it
 	g_pOrders = register_cvar("gm_orders_model", "")
 	g_pOrdersWait = register_cvar("gm_orders_wait", "1.0")
-	g_pOrdersVeto = register_cvar("gm_orders_veto", "0.98")
+	g_pOrdersVeto = register_cvar("gm_orders_veto", "0.95")
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")

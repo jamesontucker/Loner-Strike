@@ -51,7 +51,7 @@ pub const SMALL: Size = Size {
     sha: "0000000000000000000000000000000000000000000000000000000000000000",
     bytes: 396_704_608,
     gate: "0.8",
-    veto: "0.98",
+    veto: "0.95",
     wait: "1.0",
 };
 /// Qwen3 1.7B: understands more, about three times slower.
@@ -62,7 +62,7 @@ pub const BIG: Size = Size {
     sha: "0000000000000000000000000000000000000000000000000000000000000000",
     bytes: 1_282_439_104,
     gate: "0.8",
-    veto: "0.98",
+    veto: "0.95",
     wait: "1.5",
 };
 static SIZES: [&Size; 2] = [&SMALL, &BIG];
