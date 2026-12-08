@@ -1165,9 +1165,13 @@ stock lsab_think()
 					if (lsfx_room("Beam", 1, id))
 #endif
 					{
+						new gun = id;
+#if defined _ls_fx_included
+						gun = max(lsfx_gun(id), id);
+#endif
 						message_begin(MSG_BROADCAST, SVC_TEMPENTITY);
 						write_byte(TE_BEAMENTPOINT);
-						write_short(id);
+						write_short(gun);
 						engfunc(EngFunc_WriteCoord, g_lsabHookAt[id][0]);
 						engfunc(EngFunc_WriteCoord, g_lsabHookAt[id][1]);
 						engfunc(EngFunc_WriteCoord, g_lsabHookAt[id][2]);

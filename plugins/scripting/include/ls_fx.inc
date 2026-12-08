@@ -239,6 +239,85 @@ stock lsfx_play_line(const list[][LsFx], n, const Float:at[3], const Float:to[3]
 	return drawn;
 }
 
+/* ---- a shot's line starts at the gun it's seen to come from (what it hits is worked out from the eye) ---- */
+
+/* the line being drawn starts at this: player | attachment << 12, 0 for where it's told to */
+stock g_lsfxGun, Trie:g_lsfxAtt;
+
+/* has a model an attachment (a view model's muzzle, a player's hand)? Without one the client would draw
+   from anywhere. Each file's read once a map */
+stock bool:lsfx_has_att(const path[])
+{
+	if (!path[0])
+		return false;
+	if (g_lsfxAtt == Invalid_Trie)
+		g_lsfxAtt = TrieCreate();
+	new n = 0;
+	if (TrieGetCell(g_lsfxAtt, path, n))
+		return n > 0;
+	new f = fopen(path, "rb", true), id = 0;
+	if (f)
+	{
+		/* (studiohdr_t: numattachments) */
+		fread(f, id, BLOCK_INT);
+		if (id == 0x54534449 && !fseek(f, 212, SEEK_SET))
+			fread(f, n, BLOCK_INT);
+		fclose(f);
+	}
+	TrieSetCell(g_lsfxAtt, path, n);
+	return n > 0;
+}
+
+/* a player's gun for TE_BEAMENTPOINT: the muzzle of their own view model, the hand for everyone else;
+   0 when their models have none, or they look through a scope (no gun in view) */
+stock lsfx_gun(id)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id))
+		return 0;
+	new path[128], name[48];
+	if (!is_user_bot(id))
+	{
+		new Float:fov;
+		pev(id, pev_fov, fov);
+		if (0.0 < fov < 89.0)
+			return 0;
+		pev(id, pev_viewmodel2, path, charsmax(path));
+		if (!lsfx_has_att(path))
+			return 0;
+	}
+	get_user_info(id, "model", name, charsmax(name));
+	formatex(path, charsmax(path), "models/player/%s/%s.mdl", name, name);
+	return lsfx_has_att(path) ? id | 0x1000 : 0;
+}
+
+/* where a shot from the eye is seen to start: in front, to the right and below (less so when what it
+   hits is close, and never past a wall). Returns the gun to start at instead, 0 for none */
+stock lsfx_gun_at(id, const Float:eye[3], const Float:to[3], Float:at[3])
+{
+	new Float:ang[3], Float:f[3], Float:r[3], Float:u[3], Float:l = get_distance_f(eye, to);
+	pev(id, pev_v_angle, ang);
+	engfunc(EngFunc_AngleVectors, ang, f, r, u);
+	new Float:k = floatmin(l / 60.0, 1.0);
+	for (new i = 0; i < 3; i++)
+		at[i] = eye[i] + (f[i] * 24.0 + r[i] * 6.5 - u[i] * 5.0) * k;
+	engfunc(EngFunc_TraceLine, eye, at, IGNORE_MONSTERS, id, 0);
+	new Float:part;
+	get_tr2(0, TR_flFraction, part);
+	if (part < 1.0)
+		get_tr2(0, TR_vecEndPos, at);
+	return part < 1.0 || l < 64.0 ? 0 : lsfx_gun(id);
+}
+
+/* lsfx_play_line for a shot's first stretch, from the shooter's eye */
+stock lsfx_play_shot(const list[][LsFx], n, const Float:eye[3], const Float:to[3], owner, const Float:normal[3])
+{
+	new Float:at[3];
+	g_lsfxGun = lsfx_gun_at(owner, eye, to, at);
+	new drawn = lsfx_play_line(list, n, at, to, 0, owner, normal);
+	g_lsfxGun = 0;
+	return drawn;
+}
+
 stock lsfx_said(const what[], const why[])
 {
 	g_lsfxSkipped++;
@@ -689,9 +768,14 @@ stock lsfx_play(const fx[LsFx], const Float:at[3], const Float:to[3], ent, owner
 			}
 			else
 			{
+				/* (a short one goes along with the gun; one that stays a while stays where it was) */
+				new bool:gun = g_lsfxGun > 0 && fx[LSFX_LIFE] <= 2;
 				lsfx_begin(at);
-				write_byte(TE_BEAMPOINTS);
-				lsfx_coord(at);
+				write_byte(gun ? TE_BEAMENTPOINT : TE_BEAMPOINTS);
+				if (gun)
+					write_short(g_lsfxGun);
+				else
+					lsfx_coord(at);
 				lsfx_coord(to);
 				write_short(spr ? spr : g_lsfxBeam);
 				write_byte(0);
