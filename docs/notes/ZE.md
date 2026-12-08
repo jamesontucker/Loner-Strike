@@ -1047,3 +1047,14 @@ top up their clip whenever no zombie is close, spread out at a ladder's top and 
 switch that shuts the way behind is waited at for close stragglers (25 s), train doors (the barracks) count. 6 escapes
 in 7 untouched rounds, as the build before them. A crash on a map load (freed nav areas read by the ride index before
 its re-read, ze_jurassicpark4 on Windows) fixed: rides, map I/O and deathrun answer only for the nav they read.
+
+## 2026-12-08: holes in the shipped zombie maps' navs (a 1.1 player hid where zombie bots never got)
+
+`scripts/nav/flood.py` (SOLIDALL=1: doors a trigger opens, breakables, movers solid - what's reachable from the start)
+then `cov.py` (spots a body stands on that no nav area covers, clustered) and `navmerge.py` (areas added over the holes,
+linked to the old areas, the rest of the file kept byte for byte; NOWATER=1 leaves out water surfaces for a brain that
+doesn't swim). 16 maps checked; 13 had holes. The sets, hashes and per-map lists:
+~/loner-strike-sim/navpack/holefix-20261208/ (live-merged for the live pack, set-200 on the held raw navs, install-jurassic).
+Brain: zombie bots let a human they can't get to be for 25 s (another, or a wait off to the side of its way out); bots
+swim up in deep water; climbs out of water kept only where a face under the surface allows; ZE humans don't step off into
+deep water.

@@ -5,7 +5,16 @@ b=B(sys.argv[2]); G=25
 OX=0
 import os; OX=int(os.environ.get('OX','0'))   # the grid's own x offset (a hole only so wide)
 EXTRA=set(os.environ.get('SOLID','').split())   # brush entities that are floors (a bridge): SOLID='*6 *53'
-sol=[(k['_lo'],k['_hi'],b.models[int(k['model'][1:])]) for k in b.ents if k.get('classname') in('func_wall',) or k.get('model') in EXTRA]
+# SOLIDALL=1: every brush entity a body can't walk through now counts (doors a trigger opens, breakables, walls that
+# toggle, movers) - only a door that opens to a touch is walked through: what's reachable in play from the start
+ALL=os.environ.get('SOLIDALL')=='1'
+def blocks(k):
+    c=k.get('classname','')
+    if c=='func_wall' or k.get('model') in EXTRA: return True
+    if not ALL or not k.get('model','').startswith('*'): return False
+    if c.startswith('func_door'): return bool(k.get('targetname'))
+    return c in('func_breakable','func_wall_toggle','func_train','func_tracktrain','func_plat','func_platrot','func_pushable','func_vehicle','func_button','func_rot_button','func_rotating','func_pendulum','func_guntarget','func_mortar_field','func_conveyor')
+sol=[(k['_lo'],k['_hi'],b.models[int(k['model'][1:])]) for k in b.ents if blocks(k)]
 from functools import lru_cache
 @lru_cache(None)
 def solid(x,y,z,h):
@@ -71,7 +80,7 @@ def snap(p):
         if fits(x,y,z-36+dz,1): 
             d=down(x,y,z-36+dz,1)
             if d is not None: return (x,y,d,1)
-seeds=[] if os.environ.get('NOSPAWN') else [snap(tuple(map(float,k['origin'].split()))) for k in b.ents if k.get('classname')=='info_player_start'][:8]
+seeds=[] if os.environ.get('NOSPAWN') else [snap(tuple(map(float,k['origin'].split()))) for k in b.ents if k.get('classname') in ('info_player_start','info_player_deathmatch')][:int(os.environ.get('NSEED','8'))]
 a=list(map(float,sys.argv[3:])); seeds+= [snap(a[i:i+3]) for i in range(0,len(a),3)]
 idx={};cells=[];mv=[]
 def add(c):
@@ -80,7 +89,7 @@ def add(c):
         if (c[0],c[1],key[2]+d) in idx: return idx[(c[0],c[1],key[2]+d)]
     idx[key]=len(cells); cells.append(c); return idx[key]
 q0=q=[add(s) for s in seeds if s]; i=0
-while i<len(cells) and len(cells)<60000:
+while i<len(cells) and len(cells)<int(os.environ.get('MAXC','60000')):
     x,y,f,h=cells[i]
     hit=[t for t in tele if t[0][0]-16<=x<=t[1][0]+16 and t[0][1]-16<=y<=t[1][1]+16 and f<=t[1][2] and f+72>=t[0][2]]
     if hit:
