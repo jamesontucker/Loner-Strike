@@ -9,6 +9,9 @@ politeness and articles, then by verb and object; wording, plurals and word orde
 - **Where**: a, b, mid, "the bomb site" (the nearest), any place on the radar, "there" (where they aim), "here".
 - **Several**: up to three parts, split at commas, stops, "and", "then".
 - **When**: "when we get to <place>", "when i say" (then "now" / "go"), "next round", "for 2 minutes", "till the plant".
+- **Several people**: a named bot does as whoever asked last says, "everyone" is the newest order, and otherwise bots are shared out evenly; "stop" ends only your own.
+- **Fixing it**: "i meant b", "the other site", "not you, ethan" within 20 seconds. A bot that asks "where?" or "who?" takes the answer for 10.
+- **The radio menu** is read as the same orders (cover me, hold this position, wait for my go, go go go...).
 - **Again**: "come on", "again" within 20 seconds repeats the last order.
 - Not orders: "ill go b", "i got flashed", "nice flash", "who threw that", "dont ...".
 
@@ -96,3 +99,23 @@ A bot is the warden: "warden" (boss, chief; by voice "warren", "Gordon" too) at 
 to it, from either side: what do we do, repeat, how many rebels / left, can we have a freeday, last request, open
 the cells, let's play ..., stop. It decides by who it is (a guard's word counts more); other talk it answers as
 itself. No warden: one line says so.
+
+| play: pace | walks silently / runs again | be quiet / no running / hurry up |
+| play: place | moves aside, spreads out, stays behind, leads | get out of my way / spread out / you go first |
+| play: watch | holds, aiming where the person aims | watch that door / hold that angle / watch left |
+| play: wait for | holds, then goes where the person aims | wait for my go / wait for my flash / get in position |
+| play: guns | switches gun, silencer, picks one up, buys one | switch to your pistol / silencer on / buy an awp |
+| play: fire | holds fire / fires again | hold your fire / dont shoot / weapons free |
+| play: round | hides and lives, holds off planting, guards or fetches the bomb | save your gun / dont plant yet / guard the bomb |
+| play: who | goes for, leaves or knifes an enemy; protects a teammate | kill him / he's mine / protect nap |
+| play: callouts | acts on it | he's low / he's defusing / behind you |
+| play: attend | stops and looks at the person | leek stop, look at me / listen up / eyes on me |
+| play: copy | does what the person (or a bot) does | copy me / do what i do / everyone copy leek |
+| play: games | red light green light, statues, chase, simon says | lets play red light green light / simon says jump / chase me |
+| play: strat | a silly plan for the round, really played | strat roulette / give us a dumb strat / whats the strat |
+| play: silly | bodyguards, tower, wall, disco, flashlights, moonwalk, nade party, statue | be my bodyguards / make a tower / disco |
+| play: say | types it in chat | say gl hf in all chat / say hi to them / say gg to everyone |
+| talk | about orders | who's following me / what are you doing / say that again / shut up / you can talk |
+
+Team talk is read as the nearest order: anchor (hold), lurk (flank), execute (rush the site), retake, default and contact (walk),
+push up (follow), bait (lead), exit frags (save), play for time (guard the bomb).
