@@ -262,7 +262,7 @@ bool:banter_gamey(const said[])
 	if (!made)
 	{
 		made = true
-		g_RxStat = regex_compile("\b\d{1,2} ?(-|/|and|to|:) ?\d{1,2}\b(?!/)(?! ?(am|pm))|\b(\d+|no|zero) (kills?|deaths?|frags?|hp)\b|\b\d+hp\b|\$\d|\bround \d|\b(we|we'?re|were|im|i'?m) (up|down|ahead|behind|winning|losing)( (by )?\d|$)|\b(we'?re|we are) (winning|losing)\b|\bdied to\b|\bwe lead\b|\b(go|rush|went) [ab]\b|\b[ab] site\b|\b(win|play) (the |this )?round\b", ret, err, charsmax(err), "i")
+		g_RxStat = regex_compile("\b\d{1,2} ?(-|/|and) ?\d{1,2}\b(?!/)(?! ?(am|pm))|\b(\d+|no|zero) (kills?|deaths?|frags?|hp)\b|\b\d+hp\b|\$\d|\bround \d|\b(we|we'?re|were|im|i'?m) (up|down|ahead|behind|winning|losing)( (by )?\d|$)|\b(we'?re|we are) (winning|losing)\b|\bdied to\b|\bwe lead\b|\b(go|rush|went) [ab]\b|\b[ab] site\b|\b(win|play) (the |this )?round\b", ret, err, charsmax(err), "i")
 		g_RxGameWord = regex_compile("\b(armou?r|glock|usp|deagle|ak|ak47|m4|m4a1|awp|bomb|site|cts?|ts|t side|ct side|freeze( time)?|this round|next round|round|eco|flank|rush|plant|defuse|long a|mid|tunnels|spawn|dust2?|enem(y|ies)|kills?|alive|dead|died)\b", ret, err, charsmax(err), "i")
 		if (g_RxStat < REGEX_OK || g_RxGameWord < REGEX_OK)
 			log_amx("gm_botchat: the small talk check doesn't compile (%s)", err)
