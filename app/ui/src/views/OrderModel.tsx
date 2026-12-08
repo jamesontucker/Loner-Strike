@@ -79,7 +79,7 @@ export function OrderModel({ linux = false }: { linux?: boolean }) {
         percent={d.percent ?? undefined}
         model={
           <ModelLine name={tr("bots:orders.model")} bytes={d.size} needs={tr("bots:orders.needs")} side={side}>
-            {!going && d.download_error && <p className="sc-status err">{tr("bots:smartChat.downloadFailed", { reason: d.download_error })}</p>}
+            {!going && d.download_error && <p className="sc-status err">{d.download_error}</p>}
           </ModelLine>
         }
         footer={<p className="muted small-note">{linux ? tr("bots:orders.linuxNote") : tr("bots:smartChat.sharedNote")}</p>}
