@@ -17420,11 +17420,12 @@ voice_name(id, msg[])
 }
 
 // ---- the order model (ls-intent, gm_orders_model) ------------------------------------------
-// A line the phrase matching reads nothing in, or only part of ("flash the site when we get there
-// and bring a friend"), is asked of a small model next to the game: it answers with the same
-// orders in words the matching reads, or nothing. Only then does the line go on: as those orders,
-// or as it was said. What the matching did read is never lost to it: an answer that leaves one of
-// those out isn't used. No answer in gm_orders_wait: as it was said.
+// A line the phrase matching reads nothing in, or that says more than its orders explain ("flash the
+// site when we get there and bring a friend"), is asked of a small model next to the game: it answers
+// with the orders in words the matching reads, or nothing. Only then does the line go on: as those
+// orders, or as it was said. A plain order (every word of it explained) is done at once. The bots and
+// the places the matching was sure of are never lost to the model: an answer without one of them, or
+// with fewer orders, isn't used. No answer in gm_orders_wait: as it was said.
 
 #define TASK_ORDERS 9710                    // a line's wait (+ person)
 #define ORDERS_REQ 900
@@ -17454,7 +17455,8 @@ orders_add(id, const what[])
 // True when the line waits for the model
 bool:orders_ask(id, const msg[], bool:team, bool:typed)
 {
-	if (g_OrdDone || !g_Sockets || g_OrdSock[id] > 0 || count_words(msg) < 2)
+	// (English only: the model isn't good enough in the others yet)
+	if (g_OrdDone || !g_Sockets || g_OrdSock[id] > 0 || g_SaidLang[id] || count_words(msg) < 2)
 		return false
 	new addr[48], list[3], args[3], places[3][32], targets[3][4], nt[3]
 	get_pcvar_string(g_pOrders, addr, charsmax(addr))
@@ -17462,7 +17464,7 @@ bool:orders_ask(id, const msg[], bool:team, bool:typed)
 	if (colon <= 0)
 		return false
 	new n = parse_intents(id, msg, list, args, places, targets, nt)
-	if (n && !g_ParseLeft)
+	if (n && !g_ParseLeft && g_ExplUsed >= g_ExplAll)
 		return false
 	// its side, the bots it could be about, the places known, the line
 	new t = get_user_team(id), k
@@ -17594,6 +17596,13 @@ orders_heard(id, const line[])
 	g_TestAsker = 0
 }
 
+// The place an order names: a site, mid, one on the radar (0: none)
+order_spot(it, arg)
+{
+	new spot = it == I_GOTO ? (arg & 0xFF) : it == I_UTIL ? (arg & 15) : (it == I_PLANT || it == I_FAKE || it == I_RACE) ? arg : 0
+	return (spot >= SPOT_A && spot <= SPOT_MID) || spot == SPOT_PLACE ? spot : 0
+}
+
 bool:orders_take(id, const line[])
 {
 	new bool:team = g_OrdTeam[id]
@@ -17609,23 +17618,37 @@ bool:orders_take(id, const line[])
 	if (g_JailMode && jail_line(id, line, team, g_OrdTyped[id]))
 		return true
 #endif
-	new msg[192], was[3], list[3], args[3], places[3][32], targets[3][4], nt[3], had
+	g_LineLang = 0
+	new msg[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
+	new wlist[3], wargs[3], wplaces[3][32], wtargets[3][4], wnt[3], had
 	copy(msg, charsmax(msg), line)
 	normalize(msg)
 	if (g_OrdPart[id])
-		had = parse_intents(id, g_OrdMsg[id], was, args, places, targets, nt)
+		had = parse_intents(id, g_OrdMsg[id], wlist, wargs, wplaces, wtargets, wnt)
 	new n = parse_intents(id, msg, list, args, places, targets, nt)
+	// "who's following me", "stop talking"
+	if (!n)
+		return !had && talk_orders(id, msg, addressed(msg), team)
+	if (n < had)
+		return false
 	for (new i = 0; i < had; i++)
 	{
-		new bool:kept
-		for (new j = 0; j < n; j++)
-			if (list[j] == was[i])
-				kept = true
-		if (!kept)
+		for (new t = 0; t < wnt[i]; t++)
+		{
+			new bool:kept
+			for (new j = 0; j < n; j++)
+				for (new k = 0; k < nt[j]; k++)
+					if (targets[j][k] == wtargets[i][t])
+						kept = true
+			if (!kept)
+				return false
+		}
+		new spot = order_spot(wlist[i], wargs[i]), bool:same = !spot
+		for (new j = 0; j < n && !same; j++)
+			same = order_spot(list[j], args[j]) == spot && equal(places[j], wplaces[i])
+		if (!same)
 			return false
 	}
-	if (!n)
-		return false
 	copy(g_HumanMsg, charsmax(g_HumanMsg), g_OrdSaid[id])
 	g_LineTeam = team
 	g_LineTyped = g_OrdTyped[id]

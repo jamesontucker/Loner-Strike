@@ -54,7 +54,7 @@ const PLAIN: &[(&str, &str)] = &[
     ("p_lights", "flashlights on"), ("p_nolights", "flashlights off"), ("p_disco", "disco"), ("p_tbag", "teabag him"), ("p_nadeparty", "nade party"),
     ("p_redgame", "lets play red light green light"), ("p_statues", "play statues"), ("p_strat", "give us a dumb strat"), ("p_wall", "make a wall"),
     ("p_waitgo", "wait for my go"), ("p_hurt", "he is low"), ("p_stopdef", "he is defusing"), ("p_turn", "behind you"), ("p_attend", "listen up"),
-    ("p_rate", "rate my shot"), ("p_hostages", "get the hostages"), ("p_rotate", "rotate"), ("p_whofollows", "whos following me"),
+    ("p_rate", "rate my shot"), ("p_keepnades", "save your nades"), ("p_hostages", "get the hostages"), ("p_rotate", "rotate"), ("p_whofollows", "whos following me"),
     ("p_shut", "stop talking"), ("p_talk", "you can talk again"),
 ];
 
@@ -155,7 +155,8 @@ fn words(c: &Cmd, names: &[String], places: &[String], side: &str) -> Option<Str
             ("in", _) => "rush".into(),
             ("bomb", _) => "go defuse".into(),
             (_, "goto") => format!("go {place}"),
-            (_, "rush") => format!("rush {place}"),
+            // ("rush b" alone, from a CT, is the Ts rushing it)
+            (_, "rush") => format!("go rush {place}"),
             _ => format!("go {place} slow"),
         },
         "flash" | "smoke" | "nade" if arg.is_empty() || is_place(arg) => {
