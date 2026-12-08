@@ -104,7 +104,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
-new Float:g_fHsLost[33][3], Float:g_fHsLostAt[33];
+new Float:g_fHsLost[33][3], Float:g_fHsLostAt[33], Float:g_fHsScanAt[33];
 new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
 /* save memory */
@@ -2174,6 +2174,21 @@ public logeventRoundEnd()
 	if( !g_bHnsOn )
 	{
 		return PLUGIN_CONTINUE;
+	}
+
+	// (for tests: how much of the map the bot seekers looked through)
+	if( g_bHbBotNav && botnav_has_mesh() )
+	{
+		new bool:bSpots, looked;
+		new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+		for( new i = 0; i < count; i++ )
+		{
+			if( g_bHsChecked[i] )
+			{
+				looked++;
+			}
+		}
+		log_message("HNS_SEEK looked at %d of %d hiding spots", looked, count);
 	}
 	
 	remove_task(TASK_ID_HIDETIMER, 0);
@@ -4587,6 +4602,49 @@ hnsseek_calls(Float:fNow)
 	}
 }
 
+// The spots round it it has as good as looked at; a glance at the nearest unlooked-at one in sight
+hnsseek_scan(plr)
+{
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	new Float:fMe[3], Float:fPos[3], area, glance = -1, Float:fGlance = 600.0, Float:fGlancePos[3];
+	pev(plr, pev_origin, fMe);
+	for( new i = 0; i < count; i++ )
+	{
+		if( g_bHsChecked[i] )
+		{
+			continue;
+		}
+		hnsbot_candidate(i, bSpots, fPos, area);
+		new Float:fDist = get_distance_f(fMe, fPos);
+		if( fDist > 600.0 )
+		{
+			continue;
+		}
+		if( hnsseek_seen_spot(plr, fPos, fDist) )
+		{
+			g_bHsChecked[i] = true;
+			continue;
+		}
+		if( fDist < fGlance && fDist > 120.0 )
+		{
+			new Float:fTo[3];
+			fTo = fPos;
+			fTo[2] += 30.0;
+			if( hnsbot_seeker_sees(plr, fTo) )
+			{
+				fGlance = fDist;
+				glance = i;
+				fGlancePos = fTo;
+			}
+		}
+	}
+	if( glance >= 0 )
+	{
+		botnav_look(plr, fGlancePos, 0.6);
+	}
+}
+
 // A hiding spot it has as good as looked at: right by it, or close, in view and in front of it (not one
 // behind it or round a corner it passed)
 bool:hnsseek_seen_spot(plr, const Float:fPos[3], Float:fDist)
@@ -4718,6 +4776,14 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		return true;
 	}
 
+	// (what it sees as it goes: the hiding spots in front of it and in sight are looked at; the nearest
+	// one not yet looked at that it could see from here gets a glance)
+	if( fNow >= g_fHsScanAt[plr] )
+	{
+		g_fHsScanAt[plr] = fNow + 0.4;
+		hnsseek_scan(plr);
+	}
+
 	// (the last few steps to a hiding spot it's checking: a walk, so nobody there hears it coming)
 	if( g_HsTarget[plr] >= 0 )
 	{
@@ -4725,7 +4791,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		hnsbot_candidate_count(bSpots);
 		pev(plr, pev_origin, fMe);
 		hnsbot_candidate(g_HsTarget[plr], bSpots, fSpot, area);
-		botnav_set_speed(plr, get_distance_f(fMe, fSpot) < 400.0 ? HB_WALK : 0.0);
+		botnav_set_speed(plr, get_distance_f(fMe, fSpot) < 250.0 ? HB_WALK : 0.0);
 		// (and eyes on it: anyone crouched there is seen, not walked past)
 		if( get_distance_f(fMe, fSpot) < 500.0 )
 		{
