@@ -17915,25 +17915,29 @@ bool:orders_there(id)
 	return contain(addr, ":") > 0
 }
 
-// Chat to the bots with nothing in it an order's: a greeting, "how r u", "where u from", "nice shot",
-// "lol". It isn't asked about: answered at once
+// Chat to the bots with no word in it that orders are made of: a greeting, "how r u", "where u from",
+// "nice shot". It isn't asked about: answered at once
 bool:small_talk(id, const msg[], const social[])
 {
+	new used, total
+	words_explained(msg, used, total)
+	if (used)
+		return false
 	new list[3], args[3], places[3][32], targets[3][4], nt[3]
 	g_OrdersStrict = false
 	new n = parse_intents(id, msg, list, args, places, targets, nt)
 	g_OrdersStrict = orders_there(id)
-	if (n || g_ExplUsed)
+	if (n)
 		return false
 	if (equal(social, "r_howru") || equal(social, "r_here"))
 		return true
 	static const ABOUT[][] = { "from around here", "where u from", "where you from", "how old are you", "how old r u", "what do you do", "you a bot", "are you a bot", "are u a bot" }
 	if (any_in(msg, ABOUT, sizeof ABOUT))
 		return true
-	// (what the chat itself makes of it: talk, not a plan or a wait, which may be orders)
+	// (what the chat makes of it: a hello, praise, sorry, lag; not a story or a "lol", where orders hide too)
 	new sec[24]
 	classify(msg, sec, charsmax(sec))
-	if (!sec[0] || equal(sec, "r_plan") || equal(sec, "r_wait") || equal(sec, "r_named") || equal(sec, "r_ack") || equal(sec, "r_question") || equal(sec, "r_fun"))
+	if (!equal(sec, "r_hi") && !equal(sec, "r_nice_from_human") && !equal(sec, "r_sorry") && !equal(sec, "r_lag"))
 		return false
 	if (get_pcvar_num(g_pAskTest) >= 2)
 		server_print("[bc] small talk %s", sec)
