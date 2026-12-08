@@ -52,7 +52,8 @@ fn answer(p: &std::path::Path, t: &Tactics, skipped: Vec<String>, exists: bool) 
     })
 }
 
-/// What the page sends: the plans and playbooks as they should be, and saved throws to delete.
+/// What the page sends: the plans and playbooks as they should be, and saved throws to delete or
+/// rename (by id).
 #[derive(Deserialize)]
 pub struct SaveBody {
     plans: Vec<Plan>,
@@ -60,6 +61,8 @@ pub struct SaveBody {
     books: Vec<Book>,
     #[serde(default)]
     delete_throws: Vec<String>,
+    #[serde(default)]
+    rename_throws: std::collections::BTreeMap<String, String>,
 }
 
 /// Saves the page's plans over the file's, keeping the throws the game saved meanwhile.
@@ -68,7 +71,7 @@ pub fn save_to(read: &std::path::Path, to: &std::path::Path, b: SaveBody) -> Res
     let (mut t, _, _) = read_file(read).map_err(|f| format!("The map's tactics file couldn't be read, so nothing was saved over it ({}).", f.msg))?;
     t.plans = b.plans;
     t.books = b.books;
-    t.throws.retain(|x| !x.opts.get("id").is_some_and(|id| b.delete_throws.contains(id)));
+    format::edit_throws(&mut t, &b.delete_throws, &b.rename_throws)?;
     if let Some(why) = format::problem(&t) {
         return Err(why);
     }
