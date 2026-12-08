@@ -6458,7 +6458,7 @@ face_bot(id)
 pose_start(id, act)
 {
 	g_Pose[id] = act
-	g_PoseUntil[id] = get_gametime() + (act == A_SPIN ? 3.5 : 7.0)
+	g_PoseUntil[id] = get_gametime() + (act == A_SPIN ? 5.0 : 7.0)
 	new Float:a[3]
 	pev(id, pev_v_angle, a)
 	g_PoseYaw[id] = a[1]
@@ -6480,7 +6480,7 @@ public task_pose(task)
 	{
 		new Float:o[3]
 		pev(id, pev_origin, o)
-		g_PoseYaw[id] += g_Pose[id] == A_SPIN ? 55.0 : random_float(60.0, 140.0)
+		g_PoseYaw[id] += g_Pose[id] == A_SPIN ? 95.0 : random_float(60.0, 140.0)
 		o[0] += floatcos(g_PoseYaw[id], degrees) * 200.0
 		o[1] += floatsin(g_PoseYaw[id], degrees) * 200.0
 		o[2] += 17.0
