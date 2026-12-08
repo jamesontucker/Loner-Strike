@@ -66,7 +66,7 @@ stock const LS_MODE_EN_NAME[][] = {
 	"Base Builder",
 	"SoccerJam",
 	"Zombie Plague Advanced",
-	"Zombie Escape",
+	"Zombie Escape (beta)",
 	"Racing",
 	"SuperHero",
 	"Last Stand",

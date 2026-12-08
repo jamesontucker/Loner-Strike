@@ -127,8 +127,9 @@
 #define PLOT_SIZE  192.0                               // a plot's sides when the spot doesn't say
 #define PLOT_TOP   112.0                               // (its walls: higher than anyone jumps)
 #define MAX_REG    28
-#define MAX_OPEN   7                                   // a pocket's openings (6 at most) and an inner layer
+#define MAX_OPEN   10                                  // a pocket's openings (6 at most) and inner layers
 #define POCKET_OPEN 6
+#define MAX_LAYERS 4                                   // a base's inner layers (second walls behind the first)
 #define CELLS      40
 #define CELL       16.0
 #define DOOR_W     52.0
@@ -142,6 +143,7 @@
 #define TASK_SHOP  48800
 #define TASK_CHECK 48722
 #define TASK_WATCH 48723
+#define TASK_BUILD 48726
 
 // what became of the blocks fetched this round (gm_botbuild_info, the log at prep)
 enum { ST_TRIP, ST_TAKEN, ST_PLACED, ST_HANDED, ST_REACH, ST_WAY, ST_FULL, ST_BLOCKED, ST_STOLEN, ST_LATE, ST_COUNT }
@@ -239,10 +241,14 @@ new g_DoorOp[MAX_ACT] = { -1, -1 }
 new g_Workers[MAX_ACT][MAX_OPEN]
 new g_DoorBots[MAX_ACT]                                // builders told to hold the door this round
 new g_Sealer[MAX_ACT]                                  // the builder who stays at the walls and places (the others fetch)
-new g_Inner[MAX_ACT] = { -1, -1 }                      // the opening the inner layer thickens (-1 none)
+new g_InnerOf[MAX_ACT][MAX_OPEN]                       // an opening's inner layer (-1 none)
 new bool:g_Sealed[MAX_ACT][MAX_OPEN]                   // the last check found no way through (the door aside)
 new Float:g_BreachAt[MAX_ACT][3], Float:g_BreachUntil[MAX_ACT], Float:g_FrostAt[MAX_ACT]
-new Float:g_BuildEnd
+new Float:g_BuildEnd, Float:g_BuildAt
+new g_Left, Float:g_LeftAt                             // (the log) builders alive, last counted
+new g_NearN, g_NearOf, Float:g_NearAt                  // (the log) build and prep: looks at a human bot, how many by the barrier
+new Float:g_BarLo[3], Float:g_BarHi[3], bool:g_Bar
+new Float:g_Wait[33][3], bool:g_Waiting[33]           // no base to build: where it waits instead
 new bool:g_Building
 
 new g_BN
@@ -292,6 +298,7 @@ new Float:g_TWork[33][3], Float:g_TDoor[33][3]
 new Float:g_PFrom[33][3], Float:g_PTo[33][3]
 new Float:g_PlanS[33], Float:g_PlanA[33]               // where along its opening the block it's bringing goes, and how long it is
 new g_Bought[33]                                       // shop items bought this round (bits)
+new Float:g_PlanTop[33], bool:g_Here                  // how high the wall will be there; find_slot for a block that's there
 new bool:g_SlotFront                                   // find_slot's last place is in front of the wall (a gap shorter than the block)
 new Float:g_GapAt
 new g_ZTarget[33], Float:g_ZUntil[33], bool:g_ZBash[33], Float:g_ZAt[33][3]
@@ -383,6 +390,7 @@ reset_bot(id)
 	g_Told[id] = false
 	g_DoorHold[id] = false
 	g_WalkIn[id] = false
+	g_Waiting[id] = false
 	g_ZPlot[id] = false
 	crawl_off(id)
 	g_COff[id] = 0.0
@@ -1572,11 +1580,12 @@ human_bots(list[32])
 
 public bb_start_build()
 {
-	// (picking places anew, a second's work)
-	if (get_pcvar_num(g_pOn) && g_Plan == 1 && bb_build() && g_CandSpot[0])
-		set_task(1.0, "bb_start_build")
-	if (!get_pcvar_num(g_pOn) || g_Plan != 2)
+	g_BuildAt = get_gametime()
+	g_NearN = g_NearOf = 0
+	if (!get_pcvar_num(g_pOn))
 		return
+	// (the peace whatever comes of the plan: without it the builders go for the zombies and crowd at
+	// the barrier)
 	if (g_Brain)
 	{
 		server_cmd("ls_mode nobuy 1")
@@ -1584,6 +1593,24 @@ public bb_start_build()
 		if (g_Walls)
 			server_cmd("ls_mode wall_clear")
 	}
+	start_build()
+}
+
+public task_build()
+{
+	if (bb_build() && !g_ActN && get_pcvar_num(g_pOn))
+		start_build()
+}
+
+start_build()
+{
+	// (the places still being picked, a second or two's work - the map's first round can start before
+	// that's done, and bots didn't build that round at all: bb_castle_final)
+	remove_task(TASK_BUILD)
+	if (g_Plan == 0 || g_Plan == 1)
+		set_task(0.3, "task_build", TASK_BUILD)
+	if (g_Plan != 2)
+		return
 	// the base: the best one most rounds, now and then one of the others
 	new order[MAX_CAND]
 	for (new k = 0; k < g_CandN; k++)
@@ -1653,7 +1680,7 @@ public bb_start_build()
 				g_BFar[sl][b] = botnav_flood_dist(sl, botnav_area_at(g_BFetch[b]))
 		}
 	new Float:secs = g_pBuildTime ? get_pcvar_float(g_pBuildTime) : 90.0
-	g_BuildEnd = get_gametime() + secs
+	g_BuildEnd = g_BuildAt + secs
 	g_Building = true
 	// (the bots dealt out to the bases in turn, from a random start: about half each)
 	new deal = random(2)
@@ -1664,22 +1691,16 @@ public bb_start_build()
 		bots[j] = t
 	}
 	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (g_Waiting[id] && g_Brain)
+			server_cmd("ls_mode goal_clear %d", id)
 		reset_bot(id)
+	}
 	for (new i = 0; i < nb; i++)
 	{
 		new id = bots[i]
 		g_BotBase[id] = g_ActN > 1 ? (i + deal) % 2 : 0
-		if (g_Style[id] < 0)
-		{
-			new s = random_num(1, 100)
-			g_Style[id] = s <= 50 ? S_WORKER : s <= 80 ? S_HELPER : S_LAZY
-		}
-		// (what it means to put in: the lazy stop there, the others keep on while their base has
-		// a gap - pick_job)
-		g_Quota[id] = g_Style[id] == S_WORKER ? random_num(5, 8) : g_Style[id] == S_HELPER ? random_num(3, 5) : random_num(0, 2)
-		g_Jit[id] = g_Style[id] == S_WORKER ? 3.0 : g_Style[id] == S_HELPER ? 6.0 : 12.0
-		// (a moment to look around first, as people do)
-		g_NextJob[id] = get_gametime() + random_float(1.0, 5.0)
+		set_builder(id)
 	}
 	// each base's sealer: its best builder (not a lazy one) stays at the walls - takes what the
 	// others fetch and puts it in, fills the gaps and checks the walls at the end; the others fetch
@@ -1709,13 +1730,28 @@ public bb_start_build()
 		if (g_Sealer[sl])
 		{
 			g_Quota[g_Sealer[sl]] = 99
-			g_Jit[g_Sealer[sl]] = 2.0
+			g_Jit[g_Sealer[sl]] = 0.5
 		}
 	}
 	arrayset(g_Stat, 0, ST_COUNT)
 	remove_task(TASK_CHECK)
 	set_task(2.0, "task_check", TASK_CHECK, _, _, "b")
 	dbg("build: %d base(s) (%d, %d), %d builders, %d blocks, sealers %d %d", g_ActN, g_Act[0], g_Act[1], nb, g_BN, g_Sealer[0], g_Sealer[1])
+}
+
+// What kind of builder a bot is this round: what it means to put in (the lazy stop there, the others
+// keep on while their base has a gap - pick_job) and how neatly
+set_builder(id)
+{
+	if (g_Style[id] < 0)
+	{
+		new s = random_num(1, 100)
+		g_Style[id] = s <= 50 ? S_WORKER : s <= 80 ? S_HELPER : S_LAZY
+	}
+	g_Quota[id] = g_Style[id] == S_WORKER ? random_num(8, 12) : g_Style[id] == S_HELPER ? random_num(5, 8) : random_num(1, 3)
+	g_Jit[id] = g_Style[id] == S_WORKER ? 0.5 : g_Style[id] == S_HELPER ? 1.5 : 4.0
+	// (a moment to look around first, as people do)
+	g_NextJob[id] = get_gametime() + random_float(0.5, 3.0)
 }
 
 // How good a player the bot is (gm_people: 0 newbie - 3 pro; 1 without it), and who it is
@@ -1783,26 +1819,31 @@ start_slot()
 				g_H[g_S][o][c] = -1.0
 		}
 	}
-	// the inner layer: blocks left once every wall is up thicken the one the zombies reach first
-	// (not the door's), right behind it
-	g_Inner[g_S] = -1
-	new Float:nearest = 999999.0, src = -1
-	for (new o = 0; o < g_OpN[k]; o++)
+	// the inner layers: once every wall is up, second walls right behind them - the door's first (with
+	// its gap: the way in twice as long, one zombie wide), then the ones the zombies reach first
+	new n0 = g_OpN[k]
+	arrayset(g_InnerOf[g_S], -1, MAX_OPEN)
+	if (g_Plot[k])
+		return
+	for (new l = 0; l < MAX_LAYERS && g_OpN[k] < MAX_OPEN; l++)
 	{
-		if (!g_OpWall[k][o] || o == g_DoorOp[g_S] || g_Plot[k])
-			continue
-		new Float:p[3]
-		op_point(o, op_mid(o), -64.0, p)
-		new a = botnav_area_at(p)
-		new Float:dz = (a >= 0 && a < g_AN && g_DZ[a] >= 0.0) ? g_DZ[a] : 99999.0
-		if (dz < nearest)
+		new src = -1, Float:nearest = 9999999.0
+		for (new o = 0; o < n0; o++)
 		{
-			nearest = dz
-			src = o
+			if (!g_OpWall[k][o] || g_InnerOf[g_S][o] >= 0)
+				continue
+			new Float:p[3]
+			op_point(o, op_mid(o), -64.0, p)
+			new a = botnav_area_at(p)
+			new Float:dz = o == g_DoorOp[g_S] ? -2.0 : (a >= 0 && a < g_AN && g_DZ[a] >= 0.0) ? g_DZ[a] : 99999.0
+			if (dz < nearest)
+			{
+				nearest = dz
+				src = o
+			}
 		}
-	}
-	if (src >= 0 && g_OpN[k] < MAX_OPEN)
-	{
+		if (src < 0)
+			break
 		new n = g_OpN[k]++
 		g_OpAxis[k][n] = g_OpAxis[k][src]; g_OpIn[k][n] = g_OpIn[k][src]; g_OpLine[k][n] = g_OpLine[k][src]
 		g_OpA0[k][n] = g_OpA0[k][src]; g_OpA1[k][n] = g_OpA1[k][src]; g_OpZ[k][n] = g_OpZ[k][src]
@@ -1810,10 +1851,10 @@ start_slot()
 		g_OpInner[k][n] = true
 		g_Cells[g_S][n] = g_Cells[g_S][src]
 		for (new c = 0; c < g_Cells[g_S][n]; c++)
-			g_H[g_S][n][c] = 0.0
+			g_H[g_S][n][c] = g_H[g_S][src][c]
 		g_Workers[g_S][n] = 0
 		g_Sealed[g_S][n] = false
-		g_Inner[g_S] = n
+		g_InnerOf[g_S][src] = n
 	}
 }
 
@@ -1871,6 +1912,8 @@ public bb_start_release()
 	if (g_Brain)
 		server_cmd("ls_mode phase fight")
 	g_ReleaseAt = get_gametime()
+	new bots[32]
+	log_amx("[botbuild] release: %d human bots, %d of %d looks by the barrier in build and prep, %d base(s)", human_bots(bots), g_NearN, g_NearOf, g_ActN)
 	if (g_XState == 0 && g_AN > 0)
 	{
 		g_XState = 1
@@ -1932,6 +1975,16 @@ public bb_spawned(id, first)
 		if (g_ActN && (bb_prep() || bb_game()))
 			set_task(random_float(0.3, 1.2), "task_defend", id)
 	}
+}
+
+// How the round went, in the server log (who was left as last counted: Base Builder has swapped the
+// teams by the time it says the round's over)
+public bb_end_round()
+{
+	if (g_LeftAt <= 0.0)
+		return
+	log_amx("[botbuild] round over %.0f s after the release: %d builders left", g_LeftAt - g_ReleaseAt, g_Left)
+	g_LeftAt = 0.0
 }
 
 // Where the door's holders are, in the server log (for sims: how well they hold)
@@ -2036,13 +2089,37 @@ public task_tick()
 		end_build()
 	if (g_ActN && g_Brain && bb_game())
 		breach_tick(now)
+	if (bb_game())
+	{
+		g_Left = 0
+		g_LeftAt = now
+		for (new id = 1; id <= MaxClients; id++)
+			if (is_user_alive(id) && get_user_team(id) == USER_HUMAN)
+				g_Left++
+	}
+	if ((bb_build() || bb_prep()) && now >= g_NearAt)
+	{
+		g_NearAt = now + 1.0
+		barrier_look()
+		if (!g_ActN && now - g_BuildAt > 1.0)
+			wait_back()
+	}
 	for (new id = 1; id <= MaxClients; id++)
 	{
 		if (!is_user_alive(id) || !is_user_bot(id))
 			continue
 		if (g_Building && get_user_team(id) == USER_HUMAN)
 		{
-			// (one that came in after the build started builds at the first base)
+			// (one that came in after the build started: at the base with the fewest builders)
+			if (g_Style[id] < 0)
+			{
+				new at[MAX_ACT]
+				for (new p = 1; p <= MaxClients; p++)
+					if (p != id && human_bot(p) && g_BotBase[p] < g_ActN)
+						at[g_BotBase[p]]++
+				g_BotBase[id] = g_ActN > 1 && at[1] < at[0] ? 1 : 0
+				set_builder(id)
+			}
 			if (g_BotBase[id] >= g_ActN)
 				g_BotBase[id] = 0
 			g_S = g_BotBase[id]
@@ -2065,6 +2142,74 @@ public task_tick()
 					task_defend(id)
 			}
 		}
+	}
+}
+
+// How many of the human bots are by the barrier (the log's count)
+barrier_look()
+{
+	if (!g_Bar)
+	{
+		new e = engfunc(EngFunc_FindEntityByString, -1, "targetname", "barrier")
+		if (e <= 0)
+			return
+		pev(e, pev_absmin, g_BarLo)
+		pev(e, pev_absmax, g_BarHi)
+		g_Bar = true
+	}
+	new Float:p[3]
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!human_bot(id))
+			continue
+		g_NearOf++
+		pev(id, pev_origin, p)
+		new bool:near = true
+		for (new i = 0; i < 3; i++)
+			if (p[i] < g_BarLo[i] - 200.0 || p[i] > g_BarHi[i] + 200.0)
+				near = false
+		if (near)
+			g_NearN++
+	}
+}
+
+// A map (or a moment) with no base to build: the builders get ready somewhere on their own side, well
+// back from the zombies', instead of walking up to the barrier
+wait_back()
+{
+	if (!g_Brain || g_AN <= 0)
+		return
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!human_bot(id) || g_Waiting[id])
+			continue
+		new best = -1, Float:bestV = -1.0
+		for (new t = 0; t < 40; t++)
+		{
+			new a = random(g_AN)
+			if (g_DH[a] < 0.0 || g_DH[a] > 1500.0 || g_ZSide[a])
+				continue
+			// (a mesh that stops at the barrier has no walk from the zombies: as far from it as it looks)
+			new Float:c[3], Float:bar[3], Float:v = g_DZ[a]
+			c[0] = (g_X0[a] + g_X1[a]) * 0.5; c[1] = (g_Y0[a] + g_Y1[a]) * 0.5; c[2] = g_Z[a]
+			if (v < 0.0 && g_Bar)
+			{
+				for (new i = 0; i < 3; i++)
+					bar[i] = (g_BarLo[i] + g_BarHi[i]) * 0.5
+				v = get_distance_f(c, bar)
+			}
+			v -= g_DH[a] * 0.3
+			if (best < 0 || v > bestV)
+			{
+				best = a
+				bestV = v
+				vec_copy(c, g_Wait[id])
+			}
+		}
+		if (best < 0)
+			continue
+		g_Waiting[id] = true
+		server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 70 0 120", id, g_Wait[id][0], g_Wait[id][1], g_Wait[id][2])
 	}
 }
 
@@ -2164,11 +2309,19 @@ pick_job(id, Float:now)
 	{
 		val[o] = -1.0
 		new need = op_need(o)
-		if (!need || (outer && g_OpInner[k][o]))
+		if (!need)
 			continue
+		// (a second wall only once the first are up - or with no block that fits what's left of those)
+		if (outer && g_OpInner[k][o])
+		{
+			val[o] = 0.01 * float(need)
+			continue
+		}
 		val[o] = float(need) / float(1 + g_Workers[g_S][o]) + random_float(0.0, 2.0)
 		if (late && op_gap(o, 0) >= 0)
 			val[o] += 6.0
+		if (g_DoorOp[g_S] >= 0 && o == g_InnerOf[g_S][g_DoorOp[g_S]])
+			val[o] += 4.0
 	}
 	if (best < 0)
 	{
@@ -2203,7 +2356,7 @@ pick_job(id, Float:now)
 		// (only blocks with a place along it - a short one for a short gap: worked out once per
 		// length, the blocks come in a few sizes)
 		new pick[6] = { -1, -1, -1, -1, -1, -1 }, Float:cost[6] = { 999999.0, 999999.0, 999999.0, 999999.0, 999999.0, 999999.0 }
-		new Float:lens[8], bool:lensOk[8], nl
+		new Float:lens[8], bool:lensOk[8], nl, Float:trip, Float:trips[6]
 		new Float:far = g_Marked ? botnav_flood_dist(g_S, botnav_area_at(me)) : 0.0
 		new Float:c[3]
 		for (new bb = 0; bb < g_BN; bb++)
@@ -2234,6 +2387,10 @@ pick_job(id, Float:now)
 					continue
 				v = floatmax(dist2d(me, g_BFetch[bb]), far >= 0.0 ? floatabs(far - g_BFar[g_S][bb]) : 0.0) + g_BFar[g_S][bb] * (sealer ? 2.0 : 1.2)
 			}
+			trip = v
+			// (the right block, not just the nearest: a panel that closes the wall in one or two
+			// beats a heap of little ones, one much longer than the wall or very thick looks it)
+			v *= 1.0 + 1.6 * (1.0 - wall_cover(bb, best, late)) + block_waste(bb, best)
 			for (new i = 0; i < 6; i++)
 			{
 				if (v < cost[i])
@@ -2242,9 +2399,11 @@ pick_job(id, Float:now)
 					{
 						cost[j] = cost[j - 1]
 						pick[j] = pick[j - 1]
+						trips[j] = trips[j - 1]
 					}
 					cost[i] = v
 					pick[i] = bb
+					trips[i] = trip
 					break
 				}
 			}
@@ -2256,7 +2415,7 @@ pick_job(id, Float:now)
 			new i = (late || sealer) ? 0 : random(nok)
 			find_slot(id, pick[i], best, slotS, slotBase)
 			b = pick[i]
-			bcost = cost[i]
+			bcost = trips[i]
 			break
 		}
 		dbg("%d: no block with a place at opening %d (%d needing)", id, best, op_need(best))
@@ -2284,6 +2443,7 @@ pick_job(id, Float:now)
 	}
 	g_PlanS[id] = slotS
 	g_PlanA[id] = turn_along(b, best)
+	g_PlanTop[id] = slotBase + turn_tall(b, best)
 	g_BState[b] = B_TAKEN
 	g_BBy[b] = id
 	g_TBlk[id] = b
@@ -2296,6 +2456,30 @@ pick_job(id, Float:now)
 	g_Stat[ST_TRIP]++
 	go_to(id, g_BFetch[b])
 	dbg("%d: fetch block %d for opening %d", id, g_BEnt[b], best)
+}
+
+// How much of an opening's wall a block fills, turned the way it'd go in (0.0 - 1.0; near the end
+// a little one that stops a gap is as good)
+Float:wall_cover(b, o, bool:late)
+{
+	new k = g_Act[g_S], r = best_turn(b, o)
+	if (late || r < 0)
+		return 1.0
+	new Float:width = floatmax(32.0, g_OpA1[k][o] - g_OpA0[k][o] - (o == g_DoorOp[g_S] ? DOOR_W : 0.0))
+	new Float:top = floatmax(32.0, g_OpTop[k][o])
+	new Float:along = floatmin(g_BTurn[b][r][g_OpAxis[k][o] == 0 ? 0 : 1], width), Float:tall = floatmin(g_BTurn[b][r][2], top)
+	return floatmin(1.0, along * tall / (floatmin(width, 208.0) * top))
+}
+
+// How badly a block would stick out of an opening's wall (0.0 not at all)
+Float:block_waste(b, o)
+{
+	new k = g_Act[g_S], r = best_turn(b, o), axis = g_OpAxis[k][o]
+	if (r < 0)
+		return 0.0
+	new Float:over = floatmax(0.0, g_BTurn[b][r][axis == 0 ? 0 : 1] - (g_OpA1[k][o] - g_OpA0[k][o]) - 64.0)
+	new Float:thick = floatmax(0.0, g_BTurn[b][r][axis == 0 ? 1 : 0] - 64.0)
+	return over / 200.0 + thick / 100.0
 }
 
 // How many blocks Base Builder lets this player move in a build (bb_move_max_block, more for
@@ -2313,7 +2497,7 @@ max_blocks(id)
 bool:block_coming(id)
 {
 	for (new p = 1; p <= MaxClients; p++)
-		if (p != id && human_bot(p) && g_BotBase[p] == g_BotBase[id] && (g_Task[p] == T_CARRY || (g_Task[p] == T_FETCH && get_gametime() - g_TAt[p] > 3.0)))
+		if (p != id && human_bot(p) && g_BotBase[p] == g_BotBase[id] && g_Task[p] == T_CARRY)
 			return true
 	return false
 }
@@ -2348,7 +2532,8 @@ best_turn(b, o)
 	for (new r = 0; r < g_BTurns[b]; r++)
 	{
 		new Float:along = g_BTurn[b][r][axis == 0 ? 0 : 1], Float:depth = g_BTurn[b][r][axis == 0 ? 1 : 0]
-		if (along < 24.0 || depth > 128.0 || g_BTurn[b][r][2] < 16.0)
+		// (an inner layer: no thicker than leaves room in the base)
+		if (along < 24.0 || depth > (g_OpInner[g_Act[g_S]][o] ? 66.0 : 128.0) || g_BTurn[b][r][2] < 16.0)
 			continue
 		// (a turn only when it's clearly better: people don't fiddle for a few units)
 		if (best < 0 || along > bestAlong + 16.0)
@@ -2440,7 +2625,7 @@ fetch_tick(id, Float:now)
 	new st = go_status(id)
 	// (taken from where it's seen, as a player aims at any face of it: its middle, its top, the
 	// side facing it; or right by it)
-	if ((d < 320.0 && sees_block(id, b, c)) || (st == BN_ARRIVED && (d < 240.0 || dist2d(me, c) < 160.0)))
+	if ((d < 450.0 && sees_block(id, b, c)) || (st == BN_ARRIVED && (d < 240.0 || dist2d(me, c) < 160.0)))
 	{
 		grab(id, b)
 		return
@@ -2537,6 +2722,12 @@ carry_tick(id, Float:now)
 	new Float:me[3]
 	pev(id, pev_origin, me)
 	new st = go_status(id)
+	// (put in from where it sees its place, as a player holds a block out at arm's length and more)
+	if (now - g_TAt[id] > 1.2 && sees_place(id, me))
+	{
+		start_place(id, true)
+		return
+	}
 	new Float:leg[3]
 	if (g_TLeg[id] == 1)
 		vec_copy(g_TDoor[id], leg)
@@ -2595,19 +2786,20 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 	new Float:along = g_BTurn[b][r][axis == 0 ? 0 : 1]
 	new Float:width = g_OpA1[k][o] - g_OpA0[k][o]
 	new cells = g_Cells[g_S][o]
-	// (the wall as it'll be: the cells a teammate's block is on its way to count as full)
+	// (the wall as it'll be, with the blocks teammates are bringing in it: the next one goes on top. One
+	// that's there with its block takes the lowest place, whoever else is still on the way)
 	new Float:h[CELLS]
 	for (new c = 0; c < cells; c++)
 		h[c] = g_H[g_S][o][c]
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))
+		if (g_Here || p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))
 			continue
 		for (new c = 0; c < cells; c++)
 		{
 			new Float:c0 = c * CELL
 			if (h[c] >= 0.0 && c0 + CELL > g_PlanS[p] + 2.0 && c0 < g_PlanS[p] + g_PlanA[p] - 2.0)
-				h[c] = g_OpTop[k][o]
+				h[c] = floatmax(h[c], g_PlanTop[p])
 		}
 	}
 	// the door, as a stretch along the opening
@@ -2619,10 +2811,15 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 			d1 = floatmax(d1, (c + 1) * CELL)
 		}
 	new Float:bestScore = 999999.0
-	for (new i = 0; i <= cells; i++)
+	for (new i = 0; i <= cells + 3; i++)
 	{
-		// (each cell's start, and the block put flush with the far end)
-		new Float:st = i < cells ? i * CELL : width - along
+		// (each cell's start, the block put flush with the far end, up against either side of the door,
+		// in the middle - a long one pushed into the map's own wall, as people do)
+		new Float:st = i < cells ? i * CELL : i == cells ? width - along : i == cells + 1 ? d0 - along : i == cells + 2 ? d1 : (width - along) * 0.5
+		if (i > cells && i < cells + 3 && d1 <= d0)
+			continue
+		if (st < -160.0 || st + along > width + 224.0)
+			continue
 		if (st + along > d0 && st < d1)
 			continue
 		new Float:base = 0.0, covered, needing
@@ -2698,6 +2895,12 @@ Float:turn_along(b, o)
 	return r < 0 ? 0.0 : g_BTurn[b][r][g_OpAxis[g_Act[g_S]][o] == 0 ? 0 : 1]
 }
 
+Float:turn_tall(b, o)
+{
+	new r = best_turn(b, o)
+	return r < 0 ? 0.0 : g_BTurn[b][r][2]
+}
+
 // A block lying in or right by the door's gap (dropped there, it shuts the builders out)
 bool:blocks_door(b)
 {
@@ -2718,14 +2921,33 @@ bool:blocks_door(b)
 		&& across + hd > -120.0 && across - hd < 140.0
 }
 
-start_place(id)
+// The place its block goes, in sight and near enough to put it in from here
+bool:sees_place(id, const Float:me[3])
+{
+	new b = g_TBlk[id], o = g_TOp[id], k = g_Act[g_S]
+	new Float:p[3], Float:d
+	op_point(o, g_OpA0[k][o] + g_PlanS[id] + g_PlanA[id] * 0.5, 0.0, p)
+	p[2] = g_OpZ[k][o] + 40.0
+	d = get_distance_f(me, p)
+	if (d > 400.0)
+		return false
+	// (not while it stands in the way itself)
+	if (d < 72.0 + g_PlanA[id] * 0.5)
+		return in_base(id) && d > 72.0 && sees(id, p, g_BEnt[b])
+	return sees(id, p, g_BEnt[b])
+}
+
+start_place(id, bool:afar = false)
 {
 	new b = g_TBlk[id], o = g_TOp[id], k = g_Act[g_S]
 	botnav_stop(id)
-	if (hand_over(id))
+	if (!afar && hand_over(id))
 		return
 	new Float:bestS, Float:bestBase
-	if (!op_need(o) || !find_slot(id, b, o, bestS, bestBase))
+	g_Here = true
+	new bool:fits = op_need(o) > 0 && find_slot(id, b, o, bestS, bestBase)
+	g_Here = false
+	if (!fits)
 	{
 		// (filled up meanwhile: another opening with a place for it - the nearest - or the inner
 		// layer once the walls are up; else it goes back where it came from)
@@ -2757,6 +2979,7 @@ start_place(id)
 		g_TOp[id] = other
 		g_PlanS[id] = otherS
 		g_PlanA[id] = turn_along(b, other)
+		g_PlanTop[id] = g_OpTop[k][other]
 		plan_carry(id, b)
 		return
 	}
@@ -2848,6 +3071,7 @@ bool:hand_over(id)
 	// (the place it was bringing it to is the sealer's now)
 	g_PlanS[sl] = o == g_TOp[id] ? g_PlanS[id] : 0.0
 	g_PlanA[sl] = o == g_TOp[id] ? g_PlanA[id] : 0.0
+	g_PlanTop[sl] = g_PlanTop[id]
 	g_Task[sl] = T_CARRY
 	g_TAt[sl] = now
 	g_TUntil[sl] = now + 10.0
@@ -2897,7 +3121,7 @@ place_tick(id, Float:now)
 	g_TBlk[id] = -1
 	g_TOp[id] = -1
 	g_Task[id] = T_NONE
-	g_NextJob[id] = now + random_float(0.5, 2.5)
+	g_NextJob[id] = now + random_float(0.3, 1.2)
 	dbg("%d: placed block %d", id, g_BEnt[b])
 }
 
@@ -3260,11 +3484,19 @@ report_build(const when[])
 		g_Stat[ST_BLOCKED], g_Stat[ST_STOLEN], g_Stat[ST_LATE])
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
-		new k = g_Act[g_S], walls, shut, held, gaps
+		new k = g_Act[g_S], walls, shut, held, gaps, layers, up, builders
+		for (new id = 1; id <= MaxClients; id++)
+			if (human_bot(id) && g_BotBase[id] == g_S)
+				builders++
 		for (new o = 0; o < g_OpN[k]; o++)
 		{
 			if (g_OpInner[k][o])
+			{
+				layers++
+				if (!check_opening(o))
+					up++
 				continue
+			}
 			if (!g_OpWall[k][o])
 			{
 				held++
@@ -3273,23 +3505,17 @@ report_build(const when[])
 			walls++
 			new gp = check_opening(o)
 			// (the inner layer behind it counts: a way through both is a way in)
-			if (gp && g_Inner[g_S] >= 0 && g_OpInner[k][g_Inner[g_S]] && same_line(o, g_Inner[g_S]) && !check_opening(g_Inner[g_S]))
+			if (gp && g_InnerOf[g_S][o] >= 0 && !check_opening(g_InnerOf[g_S][o]))
 				gp = 0
 			if (gp)
 				gaps += gp
 			else
 				shut++
 		}
-		log_amx("[botbuild] %s: base %d: %d of %d walled openings shut (%d cells open besides the door), %d held openings, door %s, inner layer %s",
+		log_amx("[botbuild] %s: base %d: %d of %d walled openings shut (%d cells open besides the door), %d held openings, door %s, inner layers up %d of %d, %d builders%s",
 			when, k, shut, walls, gaps, held, g_DoorOp[g_S] < 0 ? "none" : door_open() ? "open" : "SHUT",
-			g_Inner[g_S] < 0 ? "none" : g_Sealed[g_S][g_Inner[g_S]] ? "up" : "partly")
+			up, layers, builders, shut == walls && !held ? ", enclosed" : "")
 	}
-}
-
-bool:same_line(a, b)
-{
-	new k = g_Act[g_S]
-	return g_OpAxis[k][a] == g_OpAxis[k][b] && floatabs(g_OpLine[k][a] - g_OpLine[k][b]) < 2.0
 }
 
 // ===========================================================================
@@ -3361,7 +3587,9 @@ public task_defend(id)
 		o = g_DoorOp[g_S]
 		// (just inside the gap, a step either side of its middle: where a zombie coming through
 		// has to go past)
-		op_point(o, door_mid() + random_float(-14.0, 14.0), random_float(48.0, 84.0), spot)
+		// (behind the door's second wall when that's up)
+		new bool:deep = g_InnerOf[g_S][o] >= 0 && g_Sealed[g_S][g_InnerOf[g_S][o]]
+		op_point(o, door_mid() + random_float(-14.0, 14.0), deep ? random_float(90.0, 120.0) : random_float(48.0, 84.0), spot)
 		prio = 95
 		radius = 40.0
 		// (how exactly it holds: the better and the regulars stand their ground, a newbie or
@@ -3401,11 +3629,17 @@ public task_defend(id)
 			if (!g_OpWall[k][q] || !g_Sealed[g_S][q])
 				open[n++] = q
 		}
+		// (walls all up, or someone at the gaps already: a firing spot with the doorway in its sights)
+		if (g_DoorOp[g_S] >= 0 && (!n || random_num(1, 100) <= 50) && firing_spot(id, spot))
+			na = -1
 		// (no other opening worth it: a second line behind the door)
+		if (na >= 0)
+		{
 		o = n ? open[random(n)] : na && random_num(1, 100) <= 50 ? any[random(na)] : g_DoorOp[g_S] >= 0 ? g_DoorOp[g_S] : random(g_OpN0[k])
 		new Float:along = o == g_DoorOp[g_S] ? door_mid() : op_mid(o)
 		along += random_float(-0.25, 0.25) * (g_OpA1[k][o] - g_OpA0[k][o])
 		op_point(o, along, random_float(130.0, 230.0), spot)
+		}
 	}
 	if (!base_has(k, spot))
 	{
@@ -3428,6 +3662,51 @@ public task_defend(id)
 	else
 		server_cmd("ls_mode goal %d defend %.0f %.0f %.0f 0 %d 0 %.0f", id, spot[0], spot[1], spot[2], prio, radius)
 	g_Told[id] = true
+}
+
+// A spot in its base to shoot from: the doorway's inside in clear sight, not right at it, away from
+// where the others stand
+bool:firing_spot(id, Float:spot[3])
+{
+	new k = g_Act[g_S]
+	if (g_Plot[k] || g_RegN[k] <= 0)
+		return false
+	new Float:mouth[3], Float:p[3], Float:eye[3], Float:best = -1.0, Float:f
+	op_point(g_DoorOp[g_S], door_mid(), 4.0, mouth)
+	mouth[2] += 36.0
+	new tr = create_tr2()
+	for (new t = 0; t < 24; t++)
+	{
+		new a = g_Reg[k][random(g_RegN[k])]
+		for (new i = 0; i < 2; i++)
+		{
+			new Float:lo = (i ? g_Y0[a] : g_X0[a]), Float:hi = (i ? g_Y1[a] : g_X1[a])
+			p[i] = hi - lo > 48.0 ? random_float(lo + 20.0, hi - 20.0) : (lo + hi) * 0.5
+		}
+		p[2] = g_Z[a] + 8.0
+		new Float:d = dist2d(p, mouth)
+		if (d < 110.0)
+			continue
+		eye = p
+		eye[2] += 48.0
+		engfunc(EngFunc_TraceLine, eye, mouth, IGNORE_MONSTERS, 0, tr)
+		get_tr2(tr, TR_flFraction, f)
+		if (get_tr2(tr, TR_StartSolid) || f < 0.97)
+			continue
+		// (room from the others' spots; not too far back)
+		new Float:room = 200.0
+		for (new o = 1; o <= MaxClients; o++)
+			if (o != id && human_bot(o) && g_Told[o] && g_BotBase[o] == g_BotBase[id])
+				room = floatmin(room, dist2d(p, g_Post[o]))
+		new Float:v = room - floatabs(d - 220.0) * 0.4 + 200.0
+		if (v > best)
+		{
+			best = v
+			vec_copy(p, spot)
+		}
+	}
+	free_tr2(tr)
+	return best >= 0.0
 }
 
 // A class for the job, as players pick them: a gun class or a pusher at the door, one medic
