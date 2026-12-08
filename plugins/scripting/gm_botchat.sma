@@ -7736,7 +7736,7 @@ bool:factual(const section[])
 	// model only guessed from the kill feed or took it for bait ("not telling", real-app test)
 	if (equal(section, "r_where"))
 		return true
-	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_mate_", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
+	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
 		// (what came of an order: the bot's doing it, so the model mustn't say it isn't - "no crazy. just play")
 		"r_crazy_", "r_fake_go", "r_util_", "r_buy", "r_info_", "r_trade_go", "r_teach_", "r_pile_", "r_race_", "r_seek_", "r_duel_", "r_favor_", "r_play_", "r_doing_", "r_fol_", "r_rate", "r_nade_",
 		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none", "jbw_", "jb_" }
@@ -18288,9 +18288,6 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (to && ((team && get_user_team(to) != get_user_team(id)) || to == id))
 		to = 0
 	glance(id, to, crowd_words(msg))
-	// "what is pickle doing", "wheres pickle": a teammate says what that one's up to
-	if (mate_heard(id, msg, team))
-		return
 	// questions with real answers and things to do ("money?", "cover me", "go b"); not small talk
 	// that only sounds like one ("where are you guys from" isn't "where are you", "where
 	// everyone at" isn't "where are they")
@@ -21959,21 +21956,6 @@ public cmd_selftest()
 		new bool:ok = bool:equal(sec, CE[i])
 		ok ? pass++ : fail++
 		server_print("[selftest] %s classify ^"%s^" -> %s (want %s)", ok ? "PASS" : "FAIL", C[i], sec[0] ? sec : "-", CE[i])
-	}
-	// asked about a teammate (the name in the line is that teammate's, not the one asked)
-	{
-		static const MQ[][] = { "lol what is pickle doing", "wtf is pickle doing", "wheres pickle", "is pickle alive?", "pickle alive?", "what is pickle even doing",
-			"pickle what are you doing", "hows your night pickle", "pickle go b", "i love pickles", "pickle ok go b" }
-		static const MQE[] = { 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 }
-		for (new i = 0; i < sizeof MQ; i++)
-		{
-			new m[128]
-			copy(m, charsmax(m), MQ[i])
-			normalize(m)
-			new bool:got = mate_phrase(m, "pickle"), bool:ok = got == (MQE[i] != 0)
-			ok ? pass++ : fail++
-			server_print("[selftest] %s mate ^"%s^" -> %s", ok ? "PASS" : "FAIL", MQ[i], got ? "about pickle" : "not")
-		}
 	}
 	// orders typed in other languages (configs/gamemodes/orders/*.ini): what the rest reads
 	static const O[][] = { "Folg mir", "alle mid", "GEH B", "deck mich bitte", "Cúbreme", "vamos b", "síganme", "NĀC LĪDZI", "rašs a",
