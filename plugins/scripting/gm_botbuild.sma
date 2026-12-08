@@ -130,8 +130,8 @@
 #define SPOT_TRIES 4
 #define POCKET_GOOD 12.0
 #define PLOT_SIZE  192.0                               // a plot's sides when the spot doesn't say
-#define PLOT_TOP   112.0                               // (its walls: higher than anyone jumps)
-#define WALL_TOP   112.0                               // (a wall: higher than anyone gets over, a crouched jump is 63; more is
+#define PLOT_TOP   g_WallTop                           // (its walls: higher than anyone jumps)
+#define WALL_TOP   g_WallTop                           // (a wall: higher than anyone gets over, a crouched jump is 63; more is
                                                        // blocks that a small-block map doesn't have time for)
 #define MAX_REG    28
 #define MAX_OPEN   10                                  // a pocket's openings (6 at most) and inner layers
@@ -158,6 +158,8 @@ new g_Stat[ST_COUNT]
 
 // what a builder bot is doing (T_WAIT: the base's sealer at the wall, a teammate's block on its way)
 enum { T_NONE, T_FETCH, T_CARRY, T_PLACE, T_LOITER, T_WAIT }
+enum { L_ENOUGH, L_END, L_MAX, L_NOWALL, L_NOPLACE, L_FAR, L_OTHER, L_COUNT }
+new g_Loiter[L_COUNT]
 // what kind of builder (per bot, for the map)
 enum { S_WORKER, S_HELPER, S_LAZY }
 // a block
@@ -212,6 +214,9 @@ new g_InBase[MAX_AREAS]                                // bit k: in candidate ba
 // ---- the base candidates (once a map) --------------------------------------------------------
 new g_Plan                                             // 0 not yet, 1 working, 2 done, -1 no mesh / nothing found
 new g_SeedAt, g_SeedStep
+new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
+new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
+new Float:g_TripP[512][3], g_TripN, bool:g_TripOk       // (the blocks' middles, read once a search)
 new g_CandN
 new Float:g_CandScore[MAX_CAND]
 new g_RegN[MAX_CAND], g_Reg[MAX_CAND][MAX_REG]
@@ -311,6 +316,7 @@ new g_Style[33], g_Quota[33], g_Task[33], g_TBlk[33], g_TOp[33], g_TLeg[33]
 new Float:g_TUntil[33], Float:g_TAt[33], Float:g_NextJob[33], Float:g_Jit[33]
 new Float:g_TWork[33][3], Float:g_TDoor[33][3]
 new Float:g_PFrom[33][3], Float:g_PTo[33][3]
+new Float:g_PBase[33], bool:g_PFront[33]               // (the wall's height it was put on, for the debug log)
 new Float:g_PlanS[33], Float:g_PlanA[33]               // where along its opening the block it's bringing goes, and how long it is
 new g_Bought[33]                                       // shop items bought this round (bits)
 new Float:g_PlanTop[33], bool:g_Here                  // how high the wall will be there; find_slot for a block that's there
@@ -339,6 +345,8 @@ public plugin_init()
 	g_pCorners = register_cvar("gm_botbuild_corners", "0")
 	// (1: bases with their back to one of the map's walls too)
 	g_pWalls = register_cvar("gm_botbuild_walls", "1")
+	g_pTop = register_cvar("gm_botbuild_wall_top", "112")
+	g_pInstant = register_cvar("gm_botbuild_test_instant", "0")
 	// (this many human bots or more build two bases)
 	g_pSplit = register_cvar("gm_botbuild_split", "6")
 	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
@@ -379,6 +387,7 @@ public plugin_cfg()
 		server_cmd("ls_mode set basebuilder")
 	sb_cfg()
 	// (gm_botnav reads the mesh in its plugin_cfg: work the base out a moment later)
+	g_WallTop = floatclamp(get_pcvar_float(g_pTop), 48.0, 200.0)
 	set_task(1.5, "task_plan", TASK_PLAN)
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 	set_task(CRAWL_TICK, "task_crawl", TASK_CRAWL, _, _, "b")
@@ -753,42 +762,106 @@ blocks_on()
 	}
 }
 
+// Milliseconds of the server's CPU since t0 (a tickcount()): AMXX's tickcount is clock() through a 32-bit
+// sum that wraps every 4295 ms of CPU, so a span across the wrap comes out negative
+ms_since(t0)
+{
+	new ms = tickcount() - t0
+	return ms < 0 ? ms + 4295 : ms
+}
+
+// (how long the base search takes a tick, in the log: no one tick may hitch the server)
+new g_PlanMs, g_PlanN, g_PlanWorst[5], Float:g_PlanWall, Float:g_PlanWallSum, g_PlanOver2, g_PlanOver4
+new g_PfSeedWorst, g_PfSeedAt, g_PfSeedReg, g_Pf[6], g_PfW[4], g_PfWall, g_PfWallA, g_PfWallG
+
 public task_plan()
 {
+	new st = g_Plan != 1 ? 0 : (g_SpotAt < g_SpotN ? 1 : (g_SeedAt < g_AN ? 2 : (g_WallAt < g_AN ? 3 : 4)))
+	new Float:w0 = Float:engfunc(EngFunc_Time)
+	new t0 = tickcount()
 	blocks_off()
 	plan_tick()
 	blocks_on()
+	new ms = ms_since(t0)
+	// (and by the clock on the wall: the engine's, to a few hundredths of a ms early in a map)
+	new Float:wms = (Float:engfunc(EngFunc_Time) - w0) * 1000.0
+	g_PlanWall = floatmax(g_PlanWall, wms)
+	g_PlanWallSum += wms
+	if (wms > 2.0)
+		g_PlanOver2++
+	if (wms > 4.0)
+		g_PlanOver4++
+	g_PlanMs += ms
+	g_PlanN++
+	g_PlanWorst[st] = max(g_PlanWorst[st], ms)
+	if (g_Plan != 1 && g_Plan != 0)
+	{
+		log_amx("[botbuild] base search: %d ms of the server's in %d ticks, the worst tick %d ms (mesh %d, Base spots %d, pockets %d, map walls %d, end %d); by the clock %.0f ms, the worst %.1f, %d ticks over 2 ms, %d over 4",
+			g_PlanMs, g_PlanN, max(max(g_PlanWorst[0], g_PlanWorst[1]), max(max(g_PlanWorst[2], g_PlanWorst[3]), g_PlanWorst[4])),
+			g_PlanWorst[0], g_PlanWorst[1], g_PlanWorst[2], g_PlanWorst[3], g_PlanWorst[4], g_PlanWallSum, g_PlanWall, g_PlanOver2, g_PlanOver4)
+		dbg("base search: the worst pocket %d ms (area %d, %d areas: grow %d, openings %d, sides %d, score %d); all: grow %d, openings %d, sides %d, score %d ms; the worst map-wall point %d ms (area %d point %d)",
+			g_PfSeedWorst, g_PfSeedAt, g_PfSeedReg, g_PfW[0], g_PfW[1], g_PfW[2], g_PfW[3], g_Pf[0], g_Pf[1], g_Pf[2], g_Pf[3], g_PfWall, g_PfWallA, g_PfWallG)
+		g_PlanWall = g_PlanWallSum = 0.0
+		g_PlanOver2 = g_PlanOver4 = 0
+		g_PfWall = 0
+		g_PfSeedWorst = 0
+		arrayset(g_Pf, 0, sizeof g_Pf)
+		g_PlanMs = g_PlanN = 0
+		arrayset(g_PlanWorst, 0, sizeof g_PlanWorst)
+	}
 }
+
+// (a new search: nothing of the last one's carried over)
+plan_fresh()
+{
+	g_WallOn = false
+	g_WallG = 0
+}
+
+// (no tick of the base search takes much more than this, in ms of the server's time: it runs while people play)
+#define PLAN_MS 2
+
 
 plan_tick()
 {
+	new t0 = tickcount()
 	if (g_Plan == 0)
 	{
-		if (!botnav_has_mesh() || !load_mesh())
+		// the mesh read in steps, one a tick
+		new r = (g_MeshStep == 0 && g_MeshAt == 0 && !botnav_has_mesh()) ? 0 : load_mesh(g_MeshStep, t0)
+		if (r == 0)
 		{
 			g_Plan = -1
+			g_MeshStep = g_MeshAt = 0
+			g_MeshPre = false
 			log_amx("[botbuild] no bot navigation for this map: bots play Base Builder without building")
 			return
 		}
+		if (r == 1)
+		{
+			set_task(0.05, "task_plan", TASK_PLAN)
+			return
+		}
+		g_MeshStep = g_MeshAt = 0
 		g_Plan = 1
+		g_WallTop = floatclamp(get_pcvar_float(g_pTop), 48.0, 200.0)
 		g_WallAt = 0
 		g_SeedAt = 0
 		g_SeedStep = max(1, g_AN / SEED_MAX)
 		g_CandN = 0
 		g_SpotAt = 0
+		plan_fresh()
 		read_spots()
-		if (g_SpotN)
-		{
-			set_task(0.05, "task_plan", TASK_PLAN)
-			return
-		}
+		set_task(0.05, "task_plan", TASK_PLAN)
+		return
 	}
 	if (g_Plan != 1)
 		return
-	// the Base spots first (one a tick); the bots' own picks only when there are none to use
+	// the Base spots first; the bots' own picks only when there are none to use
 	if (g_SpotAt < g_SpotN)
 	{
-		try_spot(g_SpotAt++)
+		while (g_SpotAt < g_SpotN && ms_since(t0) < PLAN_MS)
+			try_spot(g_SpotAt++)
 		if (g_SpotAt >= g_SpotN)
 		{
 			g_Marked = g_CandN > 0
@@ -800,12 +873,22 @@ plan_tick()
 		set_task(0.05, "task_plan", TASK_PLAN)
 		return
 	}
-	new done
-	while (g_SeedAt < g_AN && done < SEEDS_PER_TICK)
+	while (g_SeedAt < g_AN && ms_since(t0) < PLAN_MS)
 	{
+		new t1 = tickcount(), pf[4]
+		for (new j = 0; j < 4; j++)
+			pf[j] = g_Pf[j]
 		try_seed(g_SeedAt)
+		new m1 = ms_since(t1)
+		if (m1 > g_PfSeedWorst)
+		{
+			for (new j = 0; j < 4; j++)
+				g_PfW[j] = g_Pf[j] - pf[j]
+			g_PfSeedWorst = m1
+			g_PfSeedAt = g_SeedAt
+			g_PfSeedReg = g_TmpN
+		}
 		g_SeedAt += g_SeedStep
-		done++
 	}
 	if (g_SeedAt < g_AN)
 	{
@@ -813,9 +896,11 @@ plan_tick()
 		return
 	}
 	// on a map with no good pockets (an open one: the only walls are the map's own), plots with their
-	// back to those, a few areas a tick
-	if (g_WallAt == 0)
+	// back to those, a point of an area at a time
+	if (!g_WallOn)
 	{
+		g_WallOn = true
+		g_WallG = 0
 		arrayset(g_CornerWhy, 0, sizeof g_CornerWhy)
 		arrayset(g_WallWhy, 0, sizeof g_WallWhy)
 		g_CsN = 0
@@ -827,21 +912,35 @@ plan_tick()
 		else
 			dbg("no good pocket (the best %.1f): looking along the map's walls", best)
 	}
+	while (g_WallAt < g_AN && ms_since(t0) < PLAN_MS)
+	{
+		if (g_WallG == 0 && get_pcvar_num(g_pCorners))
+			corner_plots(g_WallAt)
+		new t2 = tickcount(), bool:more = get_pcvar_num(g_pWalls) && wall_plots(g_WallAt, g_WallG)
+		new m2 = ms_since(t2)
+		if (m2 > g_PfWall)
+		{
+			g_PfWall = m2
+			g_PfWallA = g_WallAt
+			g_PfWallG = g_WallG
+		}
+		if (more)
+			g_WallG++
+		else
+		{
+			g_WallAt++
+			g_WallG = 0
+		}
+	}
 	if (g_WallAt < g_AN)
 	{
-		for (new n = 0; n < 4 && g_WallAt < g_AN; n++, g_WallAt++)
-		{
-			if (get_pcvar_num(g_pCorners))
-				corner_plots(g_WallAt)
-			if (get_pcvar_num(g_pWalls))
-				wall_plots(g_WallAt)
-		}
 		set_task(0.05, "task_plan", TASK_PLAN)
 		return
 	}
 	dbg("map walls not there: %d low, %d high, %d something else, %d walkable beyond", g_WallWhy[0], g_WallWhy[1], g_WallWhy[2], g_WallWhy[3])
 	dbg("room corners: %d areas big enough, %d corners with no wall, %d not level, %d at the spawn, %d kept", g_CornerWhy[0], g_CornerWhy[1], g_CornerWhy[2], g_CornerWhy[3], g_CornerWhy[4])
 	g_Plan = g_CandN > 0 ? 2 : -1
+	g_WallOn = false
 	for (new k = 0; k < g_CandN; k++)
 	{
 		for (new r = 0; r < g_RegN[k]; r++)
@@ -872,88 +971,141 @@ plan_tick()
 		log_amx("[botbuild] no place to build a base found on this map")
 }
 
-bool:load_mesh()
+// The mesh read in for the search, a few hundred areas a tick (0: no mesh to use, 1: more to do,
+// 2: done). Steps: 0 the areas and their links counted, 1 the links laid out, 2 what's on blocks and
+// in teleports, 3 the walking distances; g_MeshAt the area each is up to
+load_mesh(step, t0)
 {
-	g_AN = min(botnav_area_count(), MAX_AREAS)
-	if (g_AN <= 0)
-		return false
 	new Float:lo[3], Float:hi[3], Float:c[3]
-	// both ways of every link (a drop into the base is a way in too)
-	new n = 0
-	for (new a = 0; a < g_AN; a++)
+	switch (step)
 	{
-		botnav_area_box(a, lo, hi)
-		g_X0[a] = lo[0]; g_Y0[a] = lo[1]; g_X1[a] = hi[0]; g_Y1[a] = hi[1]
-		botnav_area(a, c)
-		g_Z[a] = c[2]
-		g_Mark[a] = 0
-		g_InBase[a] = 0
-	}
-	// (counting first: links out plus links in)
-	arrayset(g_Deg, 0, MAX_AREAS)
-	for (new a = 0; a < g_AN; a++)
-	{
-		new exits = botnav_area(a, c) >> 8
-		for (new i = 0; i < exits; i++)
+		case 0:
 		{
-			new b = botnav_area_link(a, i)
-			if (b < 0 || b >= g_AN || b == a)
-				continue
-			g_Deg[a]++
-			g_Deg[b]++
+			if (g_MeshAt == 0)
+			{
+				g_AN = min(botnav_area_count(), MAX_AREAS)
+				if (g_AN <= 0)
+					return 0
+				// (counting first: links out plus links in - both ways of every link: a drop into
+				// the base is a way in too)
+				arrayset(g_Deg, 0, MAX_AREAS)
+			}
+			for (; g_MeshAt < g_AN && ms_since(t0) < PLAN_MS; g_MeshAt++)
+			{
+				new a = g_MeshAt
+				botnav_area_box(a, lo, hi)
+				g_X0[a] = lo[0]; g_Y0[a] = lo[1]; g_X1[a] = hi[0]; g_Y1[a] = hi[1]
+				new exits = botnav_area(a, c) >> 8
+				g_Z[a] = c[2]
+				g_Mark[a] = 0
+				g_InBase[a] = 0
+				for (new i = 0; i < exits; i++)
+				{
+					new b = botnav_area_link(a, i)
+					if (b < 0 || b >= g_AN || b == a)
+						continue
+					g_Deg[a]++
+					g_Deg[b]++
+				}
+			}
 		}
-	}
-	for (new a = 0; a < g_AN; a++)
-	{
-		g_AdjFirst[a] = n
-		n += g_Deg[a]
-		if (n > MAX_ADJ)
-			return false
-		g_Deg[a] = g_AdjFirst[a]
-	}
-	g_AdjFirst[g_AN] = n
-	for (new a = 0; a < g_AN; a++)
-	{
-		new exits = botnav_area(a, c) >> 8
-		for (new i = 0; i < exits; i++)
+		case 1:
 		{
-			new b = botnav_area_link(a, i)
-			if (b < 0 || b >= g_AN || b == a)
-				continue
-			g_Adj[g_Deg[a]++] = b
-			g_Adj[g_Deg[b]++] = a
+			if (g_MeshAt == 0)
+			{
+				new n
+				for (new a = 0; a < g_AN; a++)
+				{
+					g_AdjFirst[a] = n
+					n += g_Deg[a]
+					if (n > MAX_ADJ)
+						return 0
+					g_Deg[a] = g_AdjFirst[a]
+				}
+				g_AdjFirst[g_AN] = n
+			}
+			for (; g_MeshAt < g_AN && ms_since(t0) < PLAN_MS; g_MeshAt++)
+			{
+				new a = g_MeshAt
+				new exits = botnav_area(a, c) >> 8
+				for (new i = 0; i < exits; i++)
+				{
+					new b = botnav_area_link(a, i)
+					if (b < 0 || b >= g_AN || b == a)
+						continue
+					g_Adj[g_Deg[a]++] = b
+					g_Adj[g_Deg[b]++] = a
+				}
+			}
 		}
+		case 2:
+		{
+			if (!g_MeshPre)
+			{
+				// (a tick of its own: the triggers, the map's middling block, the blocks' middles for trip_cost)
+				g_MeshPre = true
+				g_MeshOn = 0
+				arrayset(g_Trig, false, MAX_AREAS)
+				arrayset(g_Lift, false, MAX_AREAS)
+				mark_triggers("trigger_push")
+				mark_triggers("trigger_teleport")
+				block_face()
+				wall_blocks(0.0)
+				g_TripOk = false
+				new Float:c0[3]
+				trip_cost(c0, 4.0)
+				return 1
+			}
+			// (nor on top of the blocks: that ground's carried off)
+			blocks_on()
+			new Float:up[3], Float:down[3], tr = create_tr2()
+			for (; g_MeshAt < g_AN && ms_since(t0) < PLAN_MS; g_MeshAt++)
+			{
+				new a = g_MeshAt
+				up[0] = down[0] = (g_X0[a] + g_X1[a]) * 0.5
+				up[1] = down[1] = (g_Y0[a] + g_Y1[a]) * 0.5
+				up[2] = g_Z[a] + 24.0
+				down[2] = g_Z[a] - 40.0
+				engfunc(EngFunc_TraceLine, up, down, IGNORE_MONSTERS, 0, tr)
+				if (block_hit(tr) && !g_Trig[a])
+				{
+					g_Trig[a] = true
+					g_MeshOn++
+				}
+			}
+			free_tr2(tr)
+			blocks_off()
+			if (g_MeshAt >= g_AN)
+			{
+				g_MeshPre = false
+				log_amx("[botbuild] %d of %d areas are on top of blocks", g_MeshOn, g_AN)
+			}
+		}
+		default:
+			return mesh_floods()
 	}
+	if (g_MeshAt < g_AN)
+		return 1
+	g_MeshAt = 0
+	g_MeshStep++
+	return 1
+}
 
-	arrayset(g_Trig, false, MAX_AREAS)
-	arrayset(g_Lift, false, MAX_AREAS)
-	mark_triggers("trigger_push")
-	mark_triggers("trigger_teleport")
-	// (nor on top of the blocks: that ground's carried off)
-	blocks_on()
-	new Float:up[3], Float:down[3], tr = create_tr2(), on
-	for (new a = 0; a < g_AN; a++)
-	{
-		up[0] = down[0] = (g_X0[a] + g_X1[a]) * 0.5
-		up[1] = down[1] = (g_Y0[a] + g_Y1[a]) * 0.5
-		up[2] = g_Z[a] + 24.0
-		down[2] = g_Z[a] - 40.0
-		engfunc(EngFunc_TraceLine, up, down, IGNORE_MONSTERS, 0, tr)
-		if (block_hit(tr) && !g_Trig[a])
-		{
-			g_Trig[a] = true
-			on++
-		}
-	}
-	free_tr2(tr)
-	blocks_off()
-	log_amx("[botbuild] %d of %d areas are on top of blocks", on, g_AN)
-	// walking distances from the builders' spawn and from the zombies'
+// (the walking distances from the builders' spawn and from the zombies', and the zombies' side)
+mesh_floods()
+{
 	new Float:hs[3], Float:zs[3]
 	if (!spawn_spot("info_player_start", hs) || !spawn_spot("info_player_deathmatch", zs))
-		return false
+		return 0
 	vec_copy(hs, g_HSpawn)
-	botnav_flood(0, hs)
+	// (one a tick)
+	if (g_MeshAt == 0)
+	{
+		botnav_flood(0, hs)
+		g_MeshAt = 1
+		return 1
+	}
+	g_MeshAt = 0
 	botnav_flood(1, zs)
 	for (new a = 0; a < g_AN; a++)
 	{
@@ -983,7 +1135,7 @@ bool:load_mesh()
 		else
 			g_ZSide[a] = g_DH[a] < 0.0 || g_DZ[a] < g_DH[a]
 	}
-	return true
+	return 2
 }
 
 // The areas in a map's teleports and pushes
@@ -1085,6 +1237,7 @@ try_seed(s)
 	g_Tmp[0] = s
 	g_Mark[s] = g_Stamp
 	new Float:size = area_size(s)
+	new tg = tickcount()
 	while (g_TmpN < MAX_REG && size < need)
 	{
 		new best = -1, bestVal = 99999, Float:bestSize = 0.0
@@ -1119,6 +1272,7 @@ try_seed(s)
 		g_Tmp[g_TmpN++] = best
 		size += area_size(best)
 	}
+	g_Pf[0] += ms_since(tg)
 	score_pocket(s, size, need)
 }
 
@@ -1194,7 +1348,10 @@ bool:pocket_openings()
 			g_ON++
 		}
 	}
-	if (!side_openings())
+	new ts = tickcount()
+	new bool:sides = side_openings()
+	g_Pf[2] += ms_since(ts)
+	if (!sides)
 		return false
 	// (stretches of one side that meet by now are one)
 	for (new o = 0; o < g_ON; o++)
@@ -1297,10 +1454,12 @@ bool:edge_plot(a, const Float:lo[2], const Float:hi[2], mask)
 		if (!(mask & (1 << d)))
 			continue
 		new ax = d >> 1, al = 1 - ax
-		for (new t = 0; t < 5; t++)
+		// (every 16 units: a doorway in the map's wall between points further apart was a way in)
+		new pts = max(5, floatround((hi[al] - lo[al] - 32.0) / 16.0, floatround_ceil) + 1)
+		for (new t = 0; t < pts; t++)
 		{
 			p[ax] = (d & 1) ? hi[ax] - 16.0 : lo[ax] + 16.0
-			p[al] = lo[al] + 16.0 + t * (hi[al] - lo[al] - 32.0) * 0.25
+			p[al] = lo[al] + 16.0 + t * (hi[al] - lo[al] - 32.0) / float(pts - 1)
 			p[2] = g_Z[a] + 40.0
 			if (!map_wall(p, d, 56.0))
 			{
@@ -1373,7 +1532,7 @@ bool:edge_plot(a, const Float:lo[2], const Float:hi[2], mask)
 		g_OOut[o] = dist2d(p, g_HSpawn)
 		wall += hi[al] - lo[al]
 	}
-	new Float:blocks = wall * WALL_TOP / block_face()
+	new Float:blocks = wall_blocks(wall)
 	new Float:score = float(g_ON) + floatmax(0.0, blocks - 12.0) / 1.5 + trip_cost(c, blocks) + g_DH[a] / 1000.0 + floatmax(0.0, g_DH[a] - 1200.0) / 120.0
 	if (g_DZ[a] >= 0.0)
 		score += floatmax(0.0, 1500.0 - g_DZ[a]) / 500.0
@@ -1400,39 +1559,67 @@ bool:edge_plot(a, const Float:lo[2], const Float:hi[2], mask)
 	return true
 }
 
-// Plots against one of the map's walls, seen from points across area a: a box with that wall for its back
-wall_plots(a)
+// Plots against one of the map's walls, seen from point gi of a 96-unit grid across area a: a box with
+// that wall for its back (false: no such point, the area's done)
+bool:wall_plots(a, gi)
 {
-	new Float:side = floatclamp(floatsqroot(room_needed()), 112.0, 176.0)
 	if (!seed_ok(a) || g_DH[a] > 3500.0)
-		return
-	new Float:g[3], Float:gq[3], Float:f, Float:lo[2], Float:hi[2]
+		return false
+	new nx, ny
 	for (new Float:gx = g_X0[a] + 24.0; gx < g_X1[a]; gx += 96.0)
-		for (new Float:gy = g_Y0[a] + 24.0; gy < g_Y1[a]; gy += 96.0)
+		nx++
+	for (new Float:gy = g_Y0[a] + 24.0; gy < g_Y1[a]; gy += 96.0)
+		ny++
+	if (gi >= nx * ny)
+		return false
+	new Float:side = floatclamp(floatsqroot(room_needed()), 112.0, 176.0)
+	new Float:g[3], Float:gq[3], Float:f, Float:lo[2], Float:hi[2]
+	g[0] = g_X0[a] + 24.0 + 96.0 * float(gi % nx)
+	g[1] = g_Y0[a] + 24.0 + 96.0 * float(gi / nx)
+	g[2] = g_Z[a] + 40.0
+	for (new d = 0; d < 4; d++)
+	{
+		vec_copy(g, gq)
+		gq[d >> 1] += (d & 1) ? 120.0 : -120.0
+		engfunc(EngFunc_TraceLine, g, gq, IGNORE_MONSTERS, 0, 0)
+		get_tr2(0, TR_flFraction, f)
+		if (get_tr2(0, TR_StartSolid) || f >= 1.0)
+			continue
+		// (the box's back against the wall, its middle across from here)
+		new ax = d >> 1, al = 1 - ax, Float:w = g[ax] + ((d & 1) ? 120.0 : -120.0) * f
+		new Float:back = (d & 1) ? w - 16.0 : w + 16.0
+		lo[ax] = (d & 1) ? back - side : back
+		hi[ax] = (d & 1) ? back : back + side
+		lo[al] = g[al] - side * 0.5
+		hi[al] = g[al] + side * 0.5
+		if (!corner_seen((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, g_Z[a] + 100.0))
+			edge_plot(a, lo, hi, 1 << d)
+		// and in a corner of the map's walls: that wall and one across it, either way along - two sides
+		// to build, not three
+		for (new e = 0; e < 2; e++)
 		{
-			g[0] = gx
-			g[1] = gy
-			g[2] = g_Z[a] + 40.0
-			for (new d = 0; d < 4; d++)
-			{
-				vec_copy(g, gq)
-				gq[d >> 1] += (d & 1) ? 120.0 : -120.0
-				engfunc(EngFunc_TraceLine, g, gq, IGNORE_MONSTERS, 0, 0)
-				get_tr2(0, TR_flFraction, f)
-				if (get_tr2(0, TR_StartSolid) || f >= 1.0)
-					continue
-				// (the box's back against the wall, its middle across from here)
-				new ax = d >> 1, al = 1 - ax, Float:w = g[ax] + ((d & 1) ? 120.0 : -120.0) * f
-				new Float:back = (d & 1) ? w - 16.0 : w + 16.0
-				lo[ax] = (d & 1) ? back - side : back
-				hi[ax] = (d & 1) ? back : back + side
-				lo[al] = g[al] - side * 0.5
-				hi[al] = g[al] + side * 0.5
-				if (corner_seen((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, g_Z[a] + 100.0))
-					continue
-				edge_plot(a, lo, hi, 1 << d)
-			}
+			new d2 = al * 2 + e, Float:c2[3], Float:cq[3], Float:f2
+			// (from a player's width off the first wall)
+			vec_copy(g, c2)
+			c2[ax] = (d & 1) ? back - 24.0 : back + 24.0
+			vec_copy(c2, cq)
+			cq[al] += e ? side : -side
+			engfunc(EngFunc_TraceLine, c2, cq, IGNORE_MONSTERS, 0, 0)
+			get_tr2(0, TR_flFraction, f2)
+			if (get_tr2(0, TR_StartSolid) || f2 >= 1.0)
+				continue
+			new Float:w2 = c2[al] + (e ? side : -side) * f2, Float:back2 = e ? w2 - 16.0 : w2 + 16.0
+			new Float:clo[2], Float:chi[2]
+			clo[ax] = lo[ax]
+			chi[ax] = hi[ax]
+			clo[al] = e ? back2 - side : back2
+			chi[al] = e ? back2 : back2 + side
+			if (corner_seen((clo[0] + chi[0]) * 0.5, (clo[1] + chi[1]) * 0.5, g_Z[a] + 100.0))
+				continue
+			edge_plot(a, clo, chi, (1 << d) | (1 << d2))
 		}
+	}
+	return true
 }
 
 // Whether a corner's been tried already this plan (each tried once)
@@ -1600,7 +1787,7 @@ corner_plots(a)
 			p[2] = g_Z[a]
 			g_OOut[o] = dist2d(p, g_HSpawn)
 		}
-		new Float:score = 2.0 + floatmax(0.0, side * 2.0 * WALL_TOP / block_face() - 12.0) / 1.5 + trip_cost(c, side * 2.0 * WALL_TOP / block_face()) + g_DH[a] / 1000.0 + floatmax(0.0, g_DH[a] - 1200.0) / 120.0
+		new Float:score = 2.0 + floatmax(0.0, wall_blocks(side * 2.0) - 12.0) / 1.5 + trip_cost(c, wall_blocks(side * 2.0)) + g_DH[a] / 1000.0 + floatmax(0.0, g_DH[a] - 1200.0) / 120.0
 		if (g_DZ[a] >= 0.0)
 			score += floatmax(0.0, 1500.0 - g_DZ[a]) / 500.0
 		new slot = cand_slot(c, score)
@@ -1610,7 +1797,7 @@ corner_plots(a)
 		g_TmpN = 1
 		g_Tmp[0] = a
 		keep_pocket(slot, score)
-		g_CandBlocks[slot] = side * 2.0 * WALL_TOP / block_face()
+		g_CandBlocks[slot] = wall_blocks(side * 2.0)
 		g_RegN[slot] = 0
 		g_Plot[slot] = true
 		vec_copy(c, g_Center[slot])
@@ -1711,8 +1898,14 @@ bool:side_openings()
 score_pocket(s, Float:size, Float:need)
 {
 	// (a strip along a ramp isn't a room)
+	new tp = tickcount()
 	if (size < 6000.0 || !pocket_wide() || !pocket_openings())
+	{
+		g_Pf[1] += ms_since(tp)
 		return
+	}
+	g_Pf[1] += ms_since(tp)
+	tp = tickcount()
 	new Float:score = pocket_score(size, need)
 	// (further than they run back to in the prep, with the door still to get through, isn't much use)
 	score += g_DH[s] / 1000.0 + floatmax(0.0, g_DH[s] - 1200.0) / 120.0
@@ -1731,6 +1924,7 @@ score_pocket(s, Float:size, Float:need)
 	new Float:c[3]
 	pocket_center(c)
 	score += trip_cost(c, g_LastBlocks)
+	g_Pf[3] += ms_since(tp)
 	new slot = cand_slot(c, score)
 	if (slot < 0)
 		return
@@ -1774,40 +1968,74 @@ cand_slot(const Float:c[3], Float:score)
 
 // How good the pocket in g_Tmp is to wall up (less is better): its openings, how much wall
 // How far the builders go for the blocks a base at c needs (as many of the nearest as it takes): a
-// long way for each, few get put in (a point a 300-unit trip, as long as that is the round trip)
+// long way for each, few get put in (a point a 300-unit trip, as long as that is the round trip).
+// The blocks' middles are read once a search (g_TripOk): reading them for every place tried was most of
+// the search's time
+
 Float:trip_cost(const Float:c[3], Float:need)
 {
 	static Float:d[512]
-	new n, Float:o[3], Float:lo[3], Float:hi[3]
 	if (!g_BlkN)
 		return 0.0
-	for (new i = 0; i < g_BlkN; i++)
+	if (!g_TripOk)
 	{
-		new e = g_Blk[i]
-		if (!pev_valid(e))
-			continue
-		pev(e, pev_origin, o)
-		pev(e, pev_mins, lo)
-		pev(e, pev_maxs, hi)
-		for (new j = 0; j < 3; j++)
-			o[j] += (lo[j] + hi[j]) * 0.5
-		if (floatabs(o[2] - c[2]) > 300.0)
-			continue
-		d[n++] = dist2d(o, c)
+		g_TripOk = true
+		g_TripN = 0
+		new Float:o[3], Float:lo[3], Float:hi[3]
+		for (new i = 0; i < g_BlkN; i++)
+		{
+			new e = g_Blk[i]
+			if (!pev_valid(e))
+				continue
+			pev(e, pev_origin, o)
+			pev(e, pev_mins, lo)
+			pev(e, pev_maxs, hi)
+			for (new j = 0; j < 3; j++)
+				g_TripP[g_TripN][j] = o[j] + (lo[j] + hi[j]) * 0.5
+			g_TripN++
+		}
 	}
-	new want = clamp(floatround(need), 4, n)
+	new n
+	for (new i = 0; i < g_TripN; i++)
+		if (floatabs(g_TripP[i][2] - c[2]) <= 300.0)
+			d[n++] = dist2d(g_TripP[i], c)
 	if (n < 4)
 		return 10.0
+	new want = clamp(floatround(need), 4, n)
 	// (the want-th nearest)
-	for (new i = 0; i < want; i++)
-		for (new j = i + 1; j < n; j++)
-			if (d[j] < d[i])
+	return kth_smallest(d, n, want - 1) / 300.0
+}
+
+// The k-th smallest of d[0..n-1] (from 0; d is shuffled): a quickselect, the search asks often
+Float:kth_smallest(Float:d[], n, k)
+{
+	new l = 0, r = n - 1
+	while (l < r)
+	{
+		new Float:piv = d[(l + r) / 2], i = l, j = r
+		while (i <= j)
+		{
+			while (d[i] < piv)
+				i++
+			while (d[j] > piv)
+				j--
+			if (i <= j)
 			{
 				new Float:t = d[i]
 				d[i] = d[j]
 				d[j] = t
+				i++
+				j--
 			}
-	return d[want - 1] / 300.0
+		}
+		if (k <= j)
+			r = j
+		else if (k >= i)
+			l = i
+		else
+			break
+	}
+	return d[k]
 }
 
 // How much wall the map's middling block makes (its longest side across, by its height)
@@ -1831,16 +2059,37 @@ Float:block_face()
 	if (!n)
 		return face = 4000.0
 	// (one of the smaller: two thirds of the blocks are bigger - bots don't always get the best)
-	for (new i = 1; i < n; i++)
-		for (new j = i; j > 0 && f[j] < f[j - 1]; j--)
-		{
-			new Float:t = f[j]
-			f[j] = f[j - 1]
-			f[j - 1] = t
-		}
-	face = f[n / 3]
+	face = kth_smallest(f, n, n / 3)
 	log_amx("[botbuild] the map's middling block closes %.0f square units of wall", face)
 	return face
+}
+
+// How many blocks a wall this long takes, up to the walls' height: rows of the map's blocks (on a
+// map of 33-unit cubes a wall to 112 is four rows - 132 - not 112/33 of one)
+Float:wall_blocks(Float:wall)
+{
+	static Float:along, Float:tall
+	if (tall <= 0.0)
+	{
+		new Float:a[512], Float:t[512], n, e = -1, Float:lo[3], Float:hi[3]
+		while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "func_wall")) > 0 && n < sizeof a)
+		{
+			if (!is_block(e))
+				continue
+			pev(e, pev_mins, lo)
+			pev(e, pev_maxs, hi)
+			a[n] = floatmin(floatmax(hi[0] - lo[0], hi[1] - lo[1]), 200.0)
+			t[n] = hi[2] - lo[2]
+			if (a[n] < 8.0 || t[n] < 8.0)
+				continue
+			n++
+		}
+		// (the smaller third, as block_face: bots don't always get the best)
+		along = n ? kth_smallest(a, n, n / 3) : 64.0
+		tall = n ? kth_smallest(t, n, n / 3) : 64.0
+	}
+	new Float:rows = float(floatround(WALL_TOP / tall, floatround_ceil))
+	return wall / along * rows
 }
 
 Float:pocket_score(Float:size, Float:need)
@@ -1861,7 +2110,7 @@ Float:pocket_score(Float:size, Float:need)
 		}
 	}
 	// (more blocks than the builders put in in a build time, from what this map's blocks are like)
-	new Float:blocks = wall * WALL_TOP / block_face()
+	new Float:blocks = wall_blocks(wall)
 	g_LastBlocks = blocks
 	if (blocks > 12.0)
 		score += (blocks - 12.0) / 1.5
@@ -2379,6 +2628,7 @@ fit_opening(o)
 
 public ev_newround()
 {
+	g_WallTop = floatclamp(get_pcvar_float(g_pTop), 48.0, 200.0)
 	end_build()
 	crawl_reset()
 	remove_task(TASK_WATCH)
@@ -2391,6 +2641,8 @@ public ev_newround()
 	{
 		g_Replan = g_Marked = false
 		g_CandN = g_SpotN = g_SpotAt = g_SeedAt = g_WallAt = 0
+		plan_fresh()
+		g_TripOk = false
 		arrayset(g_Plot, false, MAX_CAND)
 		arrayset(g_InBase, 0, MAX_AREAS)
 		g_Plan = 1
@@ -2624,9 +2876,26 @@ start_build()
 		}
 	}
 	arrayset(g_Stat, 0, ST_COUNT)
+	arrayset(g_Loiter, 0, L_COUNT)
 	remove_task(TASK_CHECK)
 	set_task(2.0, "task_check", TASK_CHECK, _, _, "b")
 	dbg("build: %d base(s) (%d, %d), %d builders, %d blocks, sealers %d %d", g_ActN, g_Act[0], g_Act[1], nb, g_BN, g_Sealer[0], g_Sealer[1])
+	if (get_pcvar_num(g_pDebug))
+		for (new sl = 0; sl < g_ActN; sl++)
+		{
+			// (the blocks within a walk of the base, and what it needs)
+			new n[5], Float:from[3]
+			vec_copy(g_Center[g_Act[sl]], from)
+			from[2] += 8.0
+			botnav_flood(sl, from)
+			for (new b = 0; b < g_BN; b++)
+			{
+				new Float:d = botnav_flood_dist(sl, botnav_area_at(g_BFetch[b]))
+				n[d < 0.0 ? 4 : d < 400.0 ? 0 : d < 800.0 ? 1 : d < 1200.0 ? 2 : 3]++
+			}
+			dbg("build: base %d needs about %.0f blocks; blocks a walk of under 400: %d, 800: %d, 1200: %d, further %d, no way %d",
+				g_Act[sl], g_CandBlocks[g_Act[sl]], n[0], n[1], n[2], n[3], n[4])
+		}
 }
 
 // Whether the builders get to base k with base w walled up (a base that fills a passage cuts off all
@@ -3313,7 +3582,7 @@ pick_job(id, Float:now)
 	new bool:enough = g_Quota[id] <= 0 && (g_Style[id] == S_LAZY || outer_done() || (g_Style[id] == S_HELPER && random_num(1, 100) <= 35))
 	if (enough || g_Placed[id] >= max_blocks(id) || now > g_BuildEnd - 8.0)
 	{
-		loiter(id)
+		loiter(id, enough ? L_ENOUGH : now > g_BuildEnd - 8.0 ? L_END : L_MAX)
 		return
 	}
 	// the opening: a worker the one needing most (for the workers on it already), a helper
@@ -3388,7 +3657,7 @@ pick_job(id, Float:now)
 	}
 	if (best < 0)
 	{
-		loiter(id)
+		loiter(id, L_NOWALL)
 		return
 	}
 	// the sealer stays at the walls while a block's on its way to it (taken off the one carrying
@@ -3473,6 +3742,8 @@ pick_job(id, Float:now)
 			break
 		}
 		dbg("%d: no block with a place at opening %d (%d needing)", id, best, op_need(best))
+		if (get_pcvar_num(g_pDebug))
+			slot_dump(id, best, lens, nl)
 		// (none: the next opening by worth)
 		val[best] = -1.0
 		best = -1
@@ -3486,13 +3757,13 @@ pick_job(id, Float:now)
 	}
 	if (b < 0)
 	{
-		loiter(id)
+		loiter(id, L_NOPLACE)
 		return
 	}
 	// (too far to get there and back in time: not worth it)
 	if (bcost / 230.0 + 6.0 > g_BuildEnd - now)
 	{
-		loiter(id)
+		loiter(id, L_FAR)
 		return
 	}
 	g_PlanS[id] = slotS
@@ -3510,6 +3781,12 @@ pick_job(id, Float:now)
 	g_Stat[ST_TRIP]++
 	go_to(id, g_BFetch[b])
 	dbg("%d: fetch block %d for opening %d", id, g_BEnt[b], best)
+	// (bench only: the block straight into its place, for walls finished in no time - what zombies get over)
+	if (get_pcvar_num(g_pInstant))
+	{
+		grab(id, b)
+		start_place(id, true)
+	}
 }
 
 // How much of an opening's wall a block fills, turned the way it'd go in (0.0 - 1.0; near the end
@@ -3625,8 +3902,11 @@ turn_block(b)
 	set_block_center(b, c)
 }
 
-loiter(id)
+loiter(id, why = L_OTHER)
 {
+	// (how often and why, for the debug log's build line)
+	if (g_Building && why >= 0 && why < L_COUNT)
+		g_Loiter[why]++
 	g_Task[id] = T_LOITER
 	g_NextJob[id] = get_gametime() + random_float(8.0, 14.0)
 	botnav_stop(id)
@@ -3846,13 +4126,15 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 	new Float:width = g_OpA1[k][o] - g_OpA0[k][o]
 	new cells = g_Cells[g_S][o]
 	// (the wall as it'll be, with the blocks teammates are bringing in it: the next one goes on top. One
-	// that's there with its block takes the lowest place, whoever else is still on the way)
+	// that's there with its block takes the lowest place, whoever else is still on the way - but not one
+	// another's putting in that moment)
 	new Float:h[CELLS]
 	for (new c = 0; c < cells; c++)
 		h[c] = g_H[g_S][o][c]
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (g_Here || p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))
+		// (one putting its block in right now counts all the same: it's as good as there)
+		if (p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_PLACE && (g_Here || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))))
 			continue
 		for (new c = 0; c < cells; c++)
 		{
@@ -3935,8 +4217,13 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 			new Float:st = floatclamp((g0 + g1) * 0.5 - along * 0.5, 0.0, floatmax(0.0, width - along))
 			if (!(st + along > d0 && st < d1) && st <= g0 + 2.0 && st + along >= g1 - 2.0)
 			{
+				// (on top of what's in front of it already: a second one put on the floor went into the
+				// first - twelve of them in one spot, the gap over them open)
+				new Float:on
+				for (new q = c; q <= e; q++)
+					on = floatmax(on, h[q])
 				bestS = st
-				bestBase = 0.0
+				bestBase = on
 				found = true
 				break
 			}
@@ -4025,7 +4312,7 @@ bool:sees_place(id, const Float:me[3])
 	return sees(id, p, g_BEnt[b])
 }
 
-start_place(id, bool:afar = false)
+start_place(id, bool:afar = false, bool:again = false)
 {
 	if (sb_start_place(id))
 		return
@@ -4059,6 +4346,12 @@ start_place(id, bool:afar = false)
 		}
 		if (other < 0)
 		{
+			if (get_pcvar_num(g_pDebug))
+			{
+				new h[48]
+				cells_str(o, h, charsmax(h))
+				dbg("%d: nowhere left for block %d at opening %d (%s, %d needing) nor any other", id, g_BEnt[b], o, h, op_need(o))
+			}
 			g_Stat[ST_FULL]++
 			drop_stray(id)
 			give_up(id, false)
@@ -4137,6 +4430,59 @@ start_place(id, bool:afar = false)
 	new Float:to[3]
 	op_point(o, g_OpA0[k][o] + s + along * 0.5, across, to)
 	to[2] = z
+	// (set down on what's really there, as a player lowers a block onto the wall: the plan's heights are
+	// what it expects - the mesh's floor can be a few units off the ground, a block it counted on may not
+	// be there - and a block hung over air is a gap under it)
+	new Float:rest, inside
+	new bool:under = support_under(id, b, to, rest, inside)
+	// (something low in its place - a curb, a block the plan didn't know of: on top of that, that stretch
+	// is that much higher than the plan had it)
+	if (inside >= 5)
+	{
+		new Float:up[3], Float:rest2, in2
+		vec_copy(to, up)
+		up[2] += 56.0
+		if (support_under(id, b, up, rest2, in2) && in2 < 5 && rest2 > to[2] - tall * 0.5)
+		{
+			for (new c = 0; c < cells; c++)
+			{
+				new Float:c0 = c * CELL
+				if (c0 + CELL * 0.5 >= s && c0 + CELL * 0.5 <= s + along && g_H[g_S][o][c] >= 0.0)
+					g_H[g_S][o][c] = floatmax(g_H[g_S][o][c], rest2 - g_OpZ[k][o])
+			}
+			dbg("%d: something %.0f high in the place for block %d at opening %d: on top of it", id, rest2 - (to[2] - tall * 0.5), g_BEnt[b], o)
+			inside = 0
+			under = true
+			rest = rest2
+		}
+	}
+	// (its place has something tall in it already - a block the plan didn't know of: that stretch is
+	// higher than the plan has it - the wall check lowers it again if it's not. Another place, once; else
+	// let go of it)
+	if (inside >= 5)
+	{
+		for (new c = 0; c < cells; c++)
+		{
+			new Float:c0 = c * CELL
+			if (c0 + CELL * 0.5 >= s && c0 + CELL * 0.5 <= s + along && g_H[g_S][o][c] >= 0.0)
+				g_H[g_S][o][c] = floatmax(g_H[g_S][o][c], z + tall * 0.5 - g_OpZ[k][o])
+		}
+		dbg("%d: the place for block %d at opening %d is taken (%d of 9 points in something): %s", id, g_BEnt[b], o, inside, again ? "let go" : "another")
+		if (!again)
+		{
+			start_place(id, afar, true)
+			return
+		}
+		g_Stat[ST_FULL]++
+		drop_stray(id)
+		give_up(id, false)
+		return
+	}
+	if (under)
+	{
+		z = rest + tall * 0.5 + random_float(0.0, 1.0)
+		to[2] = z
+	}
 	// (across the door's way in, as one for the wall round the corner comes out: that stretch is left)
 	if (o != g_DoorOp[g_S] && in_lane(b, to))
 	{
@@ -4148,17 +4494,15 @@ start_place(id, bool:afar = false)
 		give_up(id, false)
 		return
 	}
-	// the wall as it'll be: the cells it covers rise to its top (if it sits on what's there)
-	for (new c = 0; c < cells; c++)
-	{
-		new Float:c0 = c * CELL
-		if (c0 + CELL * 0.5 < s || c0 + CELL * 0.5 > s + along || g_H[g_S][o][c] < 0.0)
-			continue
-		if (front || z - tall * 0.5 - g_OpZ[k][o] <= g_H[g_S][o][c] + 4.0)
-			g_H[g_S][o][c] = floatmax(g_H[g_S][o][c], z + tall * 0.5 - g_OpZ[k][o])
-	}
+	// (where it's going, for the teammates' plans: the wall's cells rise once it's in - raised now, a block
+	// that never got there left them standing high over nothing, and the next went on top of air)
+	g_PlanS[id] = s
+	g_PlanA[id] = along
+	g_PlanTop[id] = z + tall * 0.5 - g_OpZ[k][o]
 	block_center(b, g_PFrom[id])
 	vec_copy(to, g_PTo[id])
+	g_PBase[id] = bestBase
+	g_PFront[id] = front
 	g_Task[id] = T_PLACE
 	g_TAt[id] = get_gametime()
 }
@@ -4246,13 +4590,14 @@ place_tick(id, Float:now)
 		if (now - g_TAt[id] < 6.0)
 			return
 		g_Stat[ST_BLOCKED]++
-		undo_cells(id)
 		drop_stray(id)
 		give_up(id, false)
 		return
 	}
 	set_block_center(b, g_PTo[id])
 	settle(b, id)
+	place_audit(id, b)
+	raise_cells(id, b)
 	g_BState[b] = B_PLACED
 	g_Quota[id]--
 	g_Placed[id]++
@@ -4302,30 +4647,78 @@ bool:finish_place(id)
 		return false
 	set_block_center(b, g_PTo[id])
 	settle(b, id)
+	place_audit(id, b)
+	raise_cells(id, b)
 	g_BState[b] = B_PLACED
 	g_Placed[id]++
 	g_Stat[ST_PLACED]++
 	return true
 }
 
-// A place it didn't get to put the block: the wall there as it was (the next check sees it
-// anyway - task_check - this only keeps the plan honest meanwhile)
-undo_cells(id)
+// The wall as it is now a block's in: the cells it covers rise to its top (if it sits on what's there,
+// or stands in front of a gap)
+raise_cells(id, b)
 {
-	new o = g_TOp[id], k = g_Act[g_S], b = g_TBlk[id]
-	if (o < 0 || b < 0)
+	new o = g_TOp[id], k = g_Act[g_S]
+	if (o < 0 || k < 0)
 		return
-	new axis = g_OpAxis[k][o]
-	new Float:along = g_BSize[b][axis == 0 ? 0 : 1]
-	new Float:mid = (g_OpAxis[k][o] == 0 ? g_PTo[id][0] : g_PTo[id][1]) - g_OpA0[k][o]
-	new Float:bottom = g_PTo[id][2] - g_BSize[b][2] * 0.5 - g_OpZ[k][o]
+	new Float:bottom = g_PTo[id][2] - g_BSize[b][2] * 0.5 - g_OpZ[k][o], Float:top = g_PTo[id][2] + g_BSize[b][2] * 0.5 - g_OpZ[k][o]
+	new Float:s = g_PlanS[id], Float:along = g_PlanA[id]
 	for (new c = 0; c < g_Cells[g_S][o]; c++)
 	{
 		new Float:c0 = c * CELL
-		if (c0 + CELL * 0.5 < mid - along * 0.5 || c0 + CELL * 0.5 > mid + along * 0.5 || g_H[g_S][o][c] < 0.0)
+		if (c0 + CELL * 0.5 < s || c0 + CELL * 0.5 > s + along || g_H[g_S][o][c] < 0.0)
 			continue
-		g_H[g_S][o][c] = floatmin(g_H[g_S][o][c], floatmax(0.0, bottom))
+		if (g_PFront[id] || bottom <= g_H[g_S][o][c] + 4.0)
+			g_H[g_S][o][c] = floatmax(g_H[g_S][o][c], top)
 	}
+}
+
+// What a block put at "at" comes to rest on: the highest thing under its footprint, a few points across
+// it, from a little over its bottom down (no higher: a ledge of the map's over its middle isn't what it
+// stands on), itself out of the way; a block a teammate is setting in place this moment counts as there
+// (false: nothing within reach under it). "rest" is that height
+bool:support_under(id, b, const Float:at[3], &Float:rest, &inside = 0)
+{
+	new ent = g_BEnt[b], was = pev(ent, pev_solid), Float:p[3], Float:q[3], Float:f, bool:any
+	inside = 0
+	set_pev(ent, pev_solid, SOLID_NOT)
+	rest = -99999.0
+	new Float:from = at[2] - g_BSize[b][2] * 0.5 + 8.0
+	for (new i = 0; i < 9; i++)
+	{
+		p[0] = at[0] + ((i % 3) - 1) * (g_BSize[b][0] * 0.5 - 3.0)
+		p[1] = at[1] + ((i / 3) - 1) * (g_BSize[b][1] * 0.5 - 3.0)
+		p[2] = from
+		vec_copy(p, q)
+		q[2] = from - 168.0
+		engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, ent, 0)
+		get_tr2(0, TR_flFraction, f)
+		if (get_tr2(0, TR_StartSolid))
+		{
+			inside++
+			continue
+		}
+		if (f < 1.0)
+		{
+			any = true
+			rest = floatmax(rest, p[2] - 168.0 * f)
+		}
+		// (a teammate's block on its way into its place right there)
+		for (new m = 1; m <= MaxClients; m++)
+		{
+			new mb = g_TBlk[m]
+			if (m == id || g_Task[m] != T_PLACE || mb < 0 || mb == b)
+				continue
+			new Float:top = g_PTo[m][2] + g_BSize[mb][2] * 0.5
+			if (top > from + 1.0 || top < from - 168.0 || floatabs(p[0] - g_PTo[m][0]) > g_BSize[mb][0] * 0.5 - 1.0 || floatabs(p[1] - g_PTo[m][1]) > g_BSize[mb][1] * 0.5 - 1.0)
+				continue
+			any = true
+			rest = floatmax(rest, top)
+		}
+	}
+	set_pev(ent, pev_solid, was)
+	return any
 }
 
 // Let go: solid again where it is, as Base Builder leaves a block someone dropped
@@ -4754,6 +5147,9 @@ report_build(const when[])
 	log_amx("[botbuild] %s: %d trips, %d blocks taken, %d put in (%d handed to a sealer); lost: %d out of reach, %d no way there, %d nowhere to go, %d someone in the way, %d taken by others, %d time up",
 		when, g_Stat[ST_TRIP], g_Stat[ST_TAKEN], g_Stat[ST_PLACED], g_Stat[ST_HANDED], g_Stat[ST_REACH], g_Stat[ST_WAY], g_Stat[ST_FULL],
 		g_Stat[ST_BLOCKED], g_Stat[ST_STOLEN], g_Stat[ST_LATE])
+	dbg("%s: idle %d times: %d had done their part, %d near the end, %d at Base Builder's limit, %d no wall needing, %d no block with a place, %d too far for the time left, %d other",
+		when, g_Loiter[L_ENOUGH] + g_Loiter[L_END] + g_Loiter[L_MAX] + g_Loiter[L_NOWALL] + g_Loiter[L_NOPLACE] + g_Loiter[L_FAR] + g_Loiter[L_OTHER],
+		g_Loiter[L_ENOUGH], g_Loiter[L_END], g_Loiter[L_MAX], g_Loiter[L_NOWALL], g_Loiter[L_NOPLACE], g_Loiter[L_FAR], g_Loiter[L_OTHER])
 	sb_report(when)
 	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
@@ -5981,7 +6377,7 @@ public task_crawl()
 {
 	new t0 = tickcount()
 	crawl_think()
-	new ms = tickcount() - t0
+	new ms = ms_since(t0)
 	g_CrawlMs += ms
 	g_CrawlMax = max(g_CrawlMax, ms)
 	if (++g_CrawlN >= 400)
@@ -6650,4 +7046,83 @@ public cmd_info()
 people_get_safe(id, const key[])
 {
 	return LibraryExists("gm_people", LibType_Library) ? people_get(id, key) : -1
+}
+
+
+// (debug log) an opening's cells as the plan has them - D the door, # up, a digit its height / 16 - and
+// what teammates are bringing to it
+cells_str(o, out[], len)
+{
+	new k = g_Act[g_S], n
+	for (new c = 0; c < g_Cells[g_S][o] && n < len; c++)
+		out[n++] = g_H[g_S][o][c] < 0.0 ? 'D' : g_H[g_S][o][c] >= g_OpTop[k][o] ? '#' : '0' + clamp(floatround(g_H[g_S][o][c] / 16.0, floatround_floor), 0, 9)
+	out[n] = 0
+}
+
+slot_dump(id, o, const Float:lens[], nl)
+{
+	new h[48], t[256], m
+	cells_str(o, h, charsmax(h))
+	for (new q = 0; q < nl; q++)
+		m += formatex(t[m], charsmax(t) - m, " %.0f", lens[q])
+	m += formatex(t[m], charsmax(t) - m, "; bringing:")
+	for (new p = 1; p <= MaxClients; p++)
+		if (p != id && g_TOp[p] == o && g_BotBase[p] == g_S && (g_Task[p] == T_FETCH || g_Task[p] == T_CARRY || g_Task[p] == T_PLACE))
+			m += formatex(t[m], charsmax(t) - m, " %d(%s %.0f+%.0f to %.0f, %.0f s)", p, g_Task[p] == T_FETCH ? "fetch" : g_Task[p] == T_CARRY ? "carry" : "place",
+				g_PlanS[p], g_PlanA[p], g_PlanTop[p], get_gametime() - g_TAt[p])
+	dbg("  %s top %.0f, block lengths%s", h, g_OpTop[g_Act[g_S]][o], t)
+}
+
+// (debug log) a block just put in: how far over what's under it it stands, or down in it
+place_audit(id, b)
+{
+	if (!get_pcvar_num(g_pDebug))
+		return
+	new o = g_TOp[id], k = g_Act[g_S]
+	if (o < 0 || k < 0)
+		return
+	new Float:c[3], Float:rest, Float:lo[3], Float:hi[3]
+	block_center(b, c)
+	pev(g_BEnt[b], pev_absmin, lo)
+	pev(g_BEnt[b], pev_absmax, hi)
+	new Float:bottom = c[2] - g_BSize[b][2] * 0.5
+	// (where it went along the opening and across it, as planned and as the engine has it)
+	new al = g_OpAxis[k][o] == 0 ? 0 : 1, Float:a0 = g_OpA0[k][o]
+	dbg("%d: puts block %d at opening %d: along %.0f to %.0f (planned %.0f to %.0f), across %.0f, %.0f to %.0f high; the engine's box along %.0f to %.0f, across %.0f to %.0f",
+		id, g_BEnt[b], o, c[al] - g_BSize[b][al] * 0.5 - a0, c[al] + g_BSize[b][al] * 0.5 - a0, g_PlanS[id], g_PlanS[id] + g_PlanA[id],
+		(c[1 - al] - g_OpLine[k][o]) * g_OpIn[k][o], bottom - g_OpZ[k][o], bottom + g_BSize[b][2] - g_OpZ[k][o], lo[al] - a0, hi[al] - a0,
+		(lo[1 - al] - g_OpLine[k][o]) * g_OpIn[k][o], (hi[1 - al] - g_OpLine[k][o]) * g_OpIn[k][o])
+	new bool:any = support_under(id, b, c, rest)
+	if (!any || bottom - rest > 6.0 || rest - bottom > 6.0 || floatabs(lo[2] - bottom) > 2.0)
+	{
+		new h[48]
+		cells_str(o, h, charsmax(h))
+		// (in something: what)
+		new what[96]
+		if (!any)
+		{
+			new Float:p[3], Float:q[3], ent = g_BEnt[b]
+			vec_copy(c, p)
+			p[2] = bottom + 8.0
+			vec_copy(p, q)
+			q[2] -= 1.0
+			set_pev(ent, pev_solid, SOLID_NOT)
+			engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, ent, 0)
+			set_pev(ent, pev_solid, SOLID_BSP)
+			new hit = get_tr2(0, TR_pHit), Float:hl[3], Float:hh[3], cls[24]
+			if (hit > 0)
+			{
+				pev(hit, pev_classname, cls, charsmax(cls))
+				pev(hit, pev_absmin, hl)
+				pev(hit, pev_absmax, hh)
+				formatex(what, charsmax(what), " - in %s %d (%s, owner %d, its box %.0f %.0f %.0f to %.0f %.0f %.0f)", cls, hit, is_block(hit) ? "a block" : "the map's",
+					pev(hit, pev_iuser1), hl[0], hl[1], hl[2] - g_OpZ[k][o], hh[0], hh[1], hh[2] - g_OpZ[k][o])
+			}
+			else
+				formatex(what, charsmax(what), " - in the world (startsolid %d)", get_tr2(0, TR_StartSolid))
+		}
+		dbg("%d: block %d at opening %d %s: bottom %.0f over the opening's floor, what's under it %.0f; put on %.0f%s; size %.0f %.0f %.0f at %.0f %.0f, the engine's box from %.0f; cells %s%s",
+			id, g_BEnt[b], o, !any ? "OVER NOTHING" : bottom - rest > 6.0 ? "FLOATS" : rest - bottom > 6.0 ? "SUNK" : "BOX OFF", bottom - g_OpZ[k][o],
+			any ? rest - g_OpZ[k][o] : -999.0, g_PBase[id], g_PFront[id] ? " (in front)" : "", g_BSize[b][0], g_BSize[b][1], g_BSize[b][2], c[0], c[1], lo[2] - g_OpZ[k][o], h, what)
+	}
 }

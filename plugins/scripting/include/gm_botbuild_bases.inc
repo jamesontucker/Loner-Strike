@@ -117,7 +117,10 @@ new g_SfN, g_SfAt, Float:g_SfP[SF_MAX][3], g_SfPar[SF_MAX], g_SfIx[SF_MAX], g_Sf
 new g_SfEnd, g_SfPathN, g_SfPath[SF_PATH]
 new Float:g_SfFrom[3]
 new g_SfBoxN, Float:g_SfBLo[SB_BLK][3], Float:g_SfBHi[SB_BLK][3]
+new g_TestPerson                                         // (gm_bases_test person: a bot taken for a person)
 new g_SfOpN, g_SfOp0, Float:g_SfOp[SB_OPEN + 4][3], g_SfAx[SB_OPEN + 4], g_SfDir[SB_OPEN + 4], Float:g_SfHalf[SB_OPEN + 4], Float:g_SfSeal[SB_OPEN + 4]
+// (how far each way along its wall an opening's seal runs from its middle: a wide gap found at two places is one)
+new Float:g_SfLen[SB_OPEN + 4]
 new bool:g_SfMark, Float:g_SfMarkAt[3]
 // the base being saved
 new g_SvBN, g_SvM[SB_BLK], g_SvS[SB_BLK], Float:g_SvAt[SB_BLK][3], Float:g_SvSz[SB_BLK][3], bool:g_SvMore, g_SvName[SB_NAME]
@@ -659,9 +662,15 @@ stock sb_say(id, const key[], any:...)
 	// (the key's text in the player's language, what follows put in it)
 	new text[160]
 	if (!ls_lookup(text, charsmax(text), key, id))
+	{
+		if (id && id == g_TestPerson)
+			log_amx("[botbuild] (to %n) %s: no text for it", id, key)
 		return
+	}
 	vformat(msg, charsmax(msg), text, 3)
 	client_print_color(id, print_team_default, "^4[BaseBuilder]^1 %s", msg)
+	if (id && id == g_TestPerson)
+		log_amx("[botbuild] (to %n) %s", id, msg)
 }
 
 public cmd_bases(id)
@@ -1244,7 +1253,7 @@ feel_tick()
 			for (new o = 0; o < g_SfOpN && !shut; o++)
 			{
 				vec_copy(g_SfOp[o], d)
-				shut = dist2d(q, d) < g_SfSeal[o] && floatabs(q[2] - d[2] - 18.0) < 72.0
+				shut = sf_seal_dist(o, q) < g_SfSeal[o] && floatabs(q[2] - d[2] - 18.0) < 72.0
 			}
 			if (shut || !sf_step(g_SfP[n], q) || sf_had(ix, iy, q[2]))
 				continue
@@ -1332,12 +1341,21 @@ sf_tightest(o)
 			g_SfDir[o] = g_SfP[s][go] >= g_SfP[e][go] ? 1 : -1
 			g_SfHalf[o] = floatclamp((w[0] + w[1]) * 0.5, 16.0, 96.0)
 			g_SfSeal[o] = g_SfHalf[o] + 20.0
+			g_SfLen[o] = 0.0
 			vec_copy(p, g_SfOp[o])
 			g_SfOp[o][side] += (w[1] - w[0]) * 0.5
 			g_SfOp[o][2] -= 18.0
 		}
 	}
 	return best
+}
+
+// How far a point is from opening o's seal: from its middle, or the stretch along its wall either side
+Float:sf_seal_dist(o, const Float:q[3])
+{
+	new al = g_SfAx[o] ? 1 : 0
+	new Float:da = floatmax(0.0, floatabs(q[al] - g_SfOp[o][al]) - g_SfLen[o]), Float:dl = q[1 - al] - g_SfOp[o][1 - al]
+	return floatsqroot(da * da + dl * dl)
 }
 
 sf_result(bool:shut)
@@ -1355,15 +1373,37 @@ sf_result(bool:shut)
 		sf_done(false)
 		return
 	}
-	// (right by one that's shut already: that one was wider than it looked)
+	// (right by one that's shut already: that one was wider than it looked. Or, helping, further along the
+	// same wall's line with no more than a little between them: one wide gap found at both its ends - it
+	// was listed twice)
 	new bool:same
 	for (new i = 0; i < o && !same; i++)
 	{
-		if (get_distance_f(g_SfOp[i], g_SfOp[o]) >= 100.0)
+		if (get_distance_f(g_SfOp[i], g_SfOp[o]) < 100.0)
+		{
+			same = true
+			g_SfSeal[i] += 24.0
+			if (g_SfSeal[i] > 180.0 || g_SfSeal[i] > dist2d(g_SfFrom, g_SfOp[i]) + 16.0)
+			{
+				sf_done(false)
+				return
+			}
+			continue
+		}
+		// (only for help: a saved base keeps its openings as they're written down, no wider than 96 each way)
+		new al = g_SfAx[i] ? 1 : 0
+		if (g_SfKind != SF_HELP || g_SfAx[i] != g_SfAx[o] || floatabs(g_SfOp[i][1 - al] - g_SfOp[o][1 - al]) > 40.0 || floatabs(g_SfOp[i][2] - g_SfOp[o][2]) > 60.0
+			|| floatabs(g_SfOp[i][al] - g_SfOp[o][al]) > g_SfHalf[i] + g_SfLen[i] + g_SfHalf[o] + 40.0)
 			continue
 		same = true
-		g_SfSeal[i] += 24.0
-		if (g_SfSeal[i] > 180.0 || g_SfSeal[i] > dist2d(g_SfFrom, g_SfOp[i]) + 16.0)
+		new Float:lo = floatmin(g_SfOp[i][al] - g_SfLen[i] - g_SfHalf[i], g_SfOp[o][al] - g_SfHalf[o])
+		new Float:hi = floatmax(g_SfOp[i][al] + g_SfLen[i] + g_SfHalf[i], g_SfOp[o][al] + g_SfHalf[o])
+		new Float:half = (hi - lo) * 0.5
+		g_SfOp[i][al] = (lo + hi) * 0.5
+		g_SfLen[i] = floatmax(0.0, half + 20.0 - g_SfSeal[i])
+		g_SfHalf[i] = half
+		// (the seal over where it started: it's all one open place, not a base)
+		if (sf_seal_dist(i, g_SfFrom) < g_SfSeal[i] - 8.0)
 		{
 			sf_done(false)
 			return
@@ -1385,7 +1425,7 @@ sf_result(bool:shut)
 			if (g_SfKind == SF_SAVE && o == 0)
 				g_SfOpN = 1
 			if (g_SfKind == SF_HELP && g_SfWho && is_user_connected(g_SfWho))
-				sb_say(g_SfWho, "BBS_INSIDE")
+				sb_say(g_SfWho, "BBS_HELP_INSIDE")
 			if (g_SfKind == SF_HELP)
 				g_SfKind = SF_IDLE
 			sf_done(false)
@@ -3122,7 +3162,9 @@ public cmd_helpbase(id)
 
 sb_help(id)
 {
-	if (!is_user_alive(id) || is_user_bot(id) || get_user_team(id) != USER_HUMAN || !g_Building || g_BuildEnd - get_gametime() < 25.0)
+	if (id == g_TestPerson)
+		log_amx("[botbuild] %n asks for help with their base", id)
+	if (!is_user_alive(id) || (is_user_bot(id) && id != g_TestPerson) || get_user_team(id) != USER_HUMAN || !g_Building || g_BuildEnd - get_gametime() < 25.0)
 	{
 		sb_say(id, "BBS_HELP_LATE")
 		return
@@ -3143,7 +3185,7 @@ sb_help(id)
 	if (help_at(id, at))
 		sb_say(id, "BBS_HELP_LOOK")
 	else
-		sb_say(id, "BBS_INSIDE")
+		sb_say(id, "BBS_HELP_INSIDE")
 }
 
 // Feeling out the base round that spot, for help with it (false: not from there)
@@ -3185,7 +3227,7 @@ help_found(bool:closed)
 	if (g_SfOpN <= 1)
 	{
 		if (id)
-			sb_say(id, closed ? "BBS_HELP_SHUT" : "BBS_INSIDE")
+			sb_say(id, closed ? "BBS_HELP_SHUT" : "BBS_HELP_INSIDE")
 		log_amx("[botbuild] help with a base: %s", closed ? "it's closed already" : "no way out found but the door")
 		return
 	}
@@ -3639,6 +3681,7 @@ bool:own_feel(s, kind)
 		g_SfAx[g_SfOpN] = g_OpAxis[k][o]
 		g_SfDir[g_SfOpN] = g_OpIn[k][o]
 		g_SfHalf[g_SfOpN] = half
+		g_SfLen[g_SfOpN] = 0.0
 		g_SfSeal[g_SfOpN++] = half + 14.0
 	}
 	g_S = was
@@ -3672,6 +3715,7 @@ bool:sb_feel(s, kind)
 		g_SfDir[o] = g_SbDir[i][o]
 		g_SfHalf[o] = g_SbHalf[i][o]
 		g_SfSeal[o] = g_SbSeal[i][o]
+		g_SfLen[o] = 0.0
 	}
 	g_SfSlot = s
 	g_SfWho = 0
@@ -3760,8 +3804,10 @@ public cmd_bases_test()
 {
 	new what[8]
 	read_argv(1, what, charsmax(what))
-	// (help: as if a person asked from the middle of the last camp's base)
-	if (equal(what, "help"))
+	// (help: as if a person asked from the middle of the last camp's base; person: one of that camp's
+	// bots stands there as a person would and says /helpbase in chat, through Base Builder's chat)
+	new bool:person = equal(what, "person") != 0
+	if (equal(what, "help") || person)
 	{
 		new Float:at[3]
 		if (!g_ActN || g_SfKind != SF_IDLE)
@@ -3790,6 +3836,30 @@ public cmd_bases_test()
 		if (!ok)
 		{
 			server_print("[botbuild] gm_bases_test help: no room to stand in that base")
+			return PLUGIN_HANDLED
+		}
+		if (person)
+		{
+			new who, s = g_ActN - 1
+			for (new id = 1; id <= MaxClients && !who; id++)
+				if (human_bot(id) && g_BotBase[id] == s && g_Sealer[s] != id)
+					who = id
+			if (!who)
+			{
+				log_amx("[botbuild] gm_bases_test person: no bot in that camp")
+				return PLUGIN_HANDLED
+			}
+			// (what it was carrying let go of, as a person standing in their base asking holds nothing)
+			g_S = s
+			drop_stray(who)
+			if (g_TBlk[who] >= 0 || g_TOp[who] >= 0)
+				give_up(who, false)
+			g_TestPerson = who
+			at[2] += 37.0
+			set_pev(who, pev_origin, at)
+			set_pev(who, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
+			log_amx("[botbuild] gm_bases_test person: %n says /helpbase from %.0f %.0f %.0f", who, at[0], at[1], at[2] - 37.0)
+			engclient_cmd(who, "say", "/helpbase")
 			return PLUGIN_HANDLED
 		}
 		server_print("[botbuild] gm_bases_test help: %d", help_at(0, at))

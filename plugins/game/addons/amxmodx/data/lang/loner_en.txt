@@ -1692,6 +1692,7 @@ BBS_HELP_COMING = Bots are coming to close %d gap(s) in your base. Your way in s
 BBS_HELP_SHUT = Your base looks closed already, apart from your way in.
 BBS_HELP_LATE = Bots can help while you're building, until half a minute before the end.
 BBS_HELP_NONE = There are no bots building this round.
+BBS_HELP_INSIDE = Stand inside your base, away from its door, and say /helpbase again.
 BBS_NONE = No saved bases on this map yet.
 BBS_NEXT_SET = Bots will build %s next round.
 BBS_TYPE_NAME = Type the base's new name.
