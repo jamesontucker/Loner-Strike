@@ -6,16 +6,15 @@
 //! bots as if typed in team chat, through the server's console (gm_botchat_ask).
 //!
 //!   ls-voice --feed <port> --rcon-port <port> --rcon-password-file <file> --model <ggml model>
-//!            [--threads <n>] [--language <code>] [--intent <ls-intent program> --intent-model <gguf>]
+//!            [--threads <n>] [--language <code>]
 //!
 //! --language: what people talk in (en, de, es, lv, pl, pt, ru, tr, uk, zh; the app's codes like
 //! pt-BR work too), English when left out. Whisper is told it rather than guessing it each line
 //! (a guess on a two-word line is often wrong). A language other than English needs a
 //! multilingual model (ggml-base.bin or the like, not base.en).
 //!
-//! With --intent, each English line is also given to ls-intent (the small model that turns
-//! loosely worded lines into the commands the bots know); its answer is used when it's one of
-//! those. Other languages go to the bots as heard (lang.rs).
+//! What was heard goes to the bots as said: the bot chat does the understanding (gm_botchat, and
+//! the order model next to it: app/intent-agent).
 //!
 //! `ls-voice --mic ...` is Play voice instead: the host's own microphone, for a game hosted from
 //! the game itself (mic.rs). `ls-voice --files ...` hears recordings and prints what each one
@@ -49,13 +48,11 @@ struct Args {
     rcon_password_file: String,
     model: String,
     threads: i32,
-    intent: String,
-    intent_model: String,
     language: String,
 }
 
 fn args() -> Args {
-    let mut a = Args { feed: 0, rcon_port: 27015, rcon_password_file: String::new(), model: String::new(), threads: 2, intent: String::new(), intent_model: String::new(), language: String::new() };
+    let mut a = Args { feed: 0, rcon_port: 27015, rcon_password_file: String::new(), model: String::new(), threads: 2, language: String::new() };
     let v: Vec<String> = std::env::args().collect();
     let mut i = 1;
     while i + 1 < v.len() {
@@ -66,8 +63,8 @@ fn args() -> Args {
             "--rcon-password-file" => a.rcon_password_file = val,
             "--model" => a.model = val,
             "--threads" => a.threads = val.parse().unwrap_or(2),
-            "--intent" => a.intent = val,
-            "--intent-model" => a.intent_model = val,
+            // (a 1.1 server's service may still say these: not used any more)
+            "--intent" | "--intent-model" => {}
             "--language" => a.language = val,
             _ => {
                 eprintln!("ls-voice: unknown option {}", v[i]);
@@ -135,7 +132,7 @@ fn main() {
     // the hearing: one thread, one line at a time, so voice keeps coming in while it works
     let (tx, rx) = mpsc::channel::<Clip>();
     let data = a.rcon_password_file.clone();
-    let how = Hearing::new(&a.model, a.threads, &a.language, &a.intent, &a.intent_model);
+    let how = Hearing::new(&a.model, a.threads, &a.language);
     game::Game::beside(std::path::Path::new(&data)).send("state starting");
     let worker = thread::spawn(move || hear(rx, how, game::Game::beside(std::path::Path::new(&data)), false));
 
@@ -211,77 +208,17 @@ fn audio_ctx(samples: usize) -> i32 {
     ((samples / 320) as i32 + 128).clamp(384, 1500)
 }
 
-/// ls-intent, running: a line in, its answer out.
-struct Intent {
-    child: std::process::Child,
-    to: std::process::ChildStdin,
-    from: std::io::BufReader<std::process::ChildStdout>,
-}
-
-impl Intent {
-    fn start(program: &str, model: &str, threads: i32) -> Option<Intent> {
-        use std::process::{Command, Stdio};
-        let mut cmd = Command::new(program);
-        // (no console window of its own on Windows)
-        #[cfg(windows)]
-        {
-            use std::os::windows::process::CommandExt;
-            cmd.creation_flags(0x0800_0000);
-        }
-        let mut child = cmd
-            .args(["--model", model, "--threads", &threads.to_string()])
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .map_err(|e| eprintln!("ls-voice: ls-intent didn't start ({e}); lines go to the bots as heard"))
-            .ok()?;
-        let to = child.stdin.take()?;
-        let from = std::io::BufReader::new(child.stdout.take()?);
-        Some(Intent { child, to, from })
-    }
-
-    fn ask(&mut self, bots: &str, places: &str, heard: &str) -> Option<String> {
-        use std::io::{BufRead, Write};
-        let clean = |s: &str| s.replace(['\t', '\n', '\r'], " ");
-        writeln!(self.to, "{}\t{}\t{}", clean(bots), clean(places), clean(heard)).ok()?;
-        self.to.flush().ok()?;
-        let mut line = String::new();
-        self.from.read_line(&mut line).ok()?;
-        let line = line.trim().to_string();
-        (!line.is_empty()).then_some(line)
-    }
-}
-
-impl Drop for Intent {
-    fn drop(&mut self) {
-        let _ = self.child.kill();
-    }
-}
-
-/// How lines are heard: the model, its threads, the language, the understanding model.
+/// How lines are heard: the model, its threads, the language.
 pub(crate) struct Hearing {
     pub model: String,
     pub threads: i32,
     /// Whisper's code (lang.rs)
     pub lang: &'static str,
-    /// ls-intent and its model (English only)
-    pub intent: Option<(String, String)>,
 }
 
 impl Hearing {
-    pub fn new(model: &str, threads: i32, language: &str, intent: &str, intent_model: &str) -> Hearing {
-        let lang = lang::whisper(language);
-        Hearing {
-            model: model.to_string(),
-            threads,
-            lang,
-            // (off: the bot chat reads loosely worded lines itself now, and knows many more orders than the
-            // small model, which changed what was said - dropped the second order, guessed a place or a gun.
-            // LS_VOICE_INTENT set: on, to measure one)
-            intent: (lang == "en" && std::env::var_os("LS_VOICE_INTENT").is_some() && !intent.is_empty() && !intent_model.is_empty())
-                .then(|| (intent.to_string(), intent_model.to_string())),
-        }
+    pub fn new(model: &str, threads: i32, language: &str) -> Hearing {
+        Hearing { model: model.to_string(), threads, lang: lang::whisper(language) }
     }
 }
 
@@ -338,33 +275,16 @@ impl Ear {
     }
 }
 
-/// What a line Whisper heard becomes: None for silence and made-up lines; otherwise the
-/// cleaned words, and what goes to the bots (the understanding model's command, in English,
-/// when the words back it up). Also the model's own answer, for the log.
-fn understand(heard: &str, names: &[String], map: &str, lang: &'static str, understanding: &mut Option<Intent>) -> Option<(String, String, Option<String>)> {
+/// What a line Whisper heard becomes: the cleaned words; None for silence and made-up lines.
+fn understand(heard: &str, names: &[String], lang: &'static str) -> Option<String> {
     if clean::junk(heard, lang) {
         return None;
     }
-    let line = clean::clean(heard, names, lang);
-    if line.is_empty() {
-        return None;
-    }
-    // (the understanding model, when it's there: a loosely worded line as the command it is)
-    let answer = understanding.as_mut().and_then(|u| {
-        let bots = names.iter().map(|n| n.to_lowercase()).collect::<Vec<_>>().join(", ");
-        u.ask(&bots, clean::places(map), &line)
-    });
-    if understanding.is_some() && answer.is_none() {
-        eprintln!("ls-voice: ls-intent stopped answering; lines go to the bots as heard");
-        *understanding = None;
-    }
-    let out = clean::with_intent(&line, answer.as_deref(), names, lang);
-    Some((line, out, answer))
+    Some(clean::clean(heard, names, lang).replace('"', "'").replace(';', ",")).filter(|l| !l.is_empty())
 }
 
 /// Lines in, text out to the bots. `app`: Play voice, telling the app what's going on (mic.rs).
 pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, app: bool) {
-    let mut understanding = how.intent.as_ref().and_then(|(p, m)| Intent::start(p, m, how.threads));
     let mut ear = match Ear::load(&how) {
         Ok(e) => e,
         Err(e) => {
@@ -377,9 +297,8 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
     }
     console.send("state ready");
     println!("ls-voice: hearing {}", how.lang);
-    // who's on the server (bot names, the map), looked up now and then
+    // who's on the server (bot names), looked up now and then
     let mut names: Vec<String> = Vec::new();
-    let mut map = String::new();
     let mut looked = Instant::now() - Duration::from_secs(3600);
     let mut undecoded = 0;
     for clip in rx {
@@ -407,9 +326,8 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
             }
         };
         if looked.elapsed() > Duration::from_secs(10) {
-            let (bots, m) = console.status().unwrap_or_default();
+            let (bots, _) = console.status().unwrap_or_default();
             names = clean::name_parts(&bots);
-            map = m;
             looked = Instant::now();
         }
         let heard = match ear.hear(&audio, &names) {
@@ -419,7 +337,7 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
                 continue;
             }
         };
-        let Some((raw, line, answer)) = understand(&heard, &names, &map, how.lang, &mut understanding) else {
+        let Some(line) = understand(&heard, &names, how.lang) else {
             // (a tap of the key isn't worth a "didn't catch that")
             if clip.key && audio.len() >= MISS_SAMPLES {
                 console.send(&format!("miss {}", clip.who));
@@ -427,15 +345,12 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
             continue;
         };
         println!("ls-voice: #{} ({:.1}s of talk, heard in {} ms): {}", clip.who, audio.len() as f32 / 16000.0, t0.elapsed().as_millis(), line);
-        // (LS_VOICE_DUMP set: Whisper's own words too, and where the sound went, when the
-        // understanding model changed them)
+        // (LS_VOICE_DUMP set: Whisper's own words too, and where the sound went)
         if let Some(d) = &dumped {
-            println!("ls-voice:   whisper heard: {:?} (before cleanup: {:?}) intent: {:?} sound: {}", raw, heard.trim(), answer, d);
-        } else if raw != line {
-            println!("ls-voice:   whisper heard: {:?}", raw);
+            println!("ls-voice:   whisper heard: {:?} sound: {}", heard.trim(), d);
         }
-        // (what was heard, shown to whoever said it alone; then to the bots, as the command it is)
-        console.send(&format!("heard {} {}", clip.who, raw));
+        // (what was heard, shown to whoever said it alone; then to the bots)
+        console.send(&format!("heard {} {}", clip.who, line));
         console.send(&format!("ask {} {}", clip.who, line));
         if app {
             println!("@heard {line}");
@@ -444,33 +359,21 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
 }
 
 /// `ls-voice --files --model <ggml> [--language <code>] [--threads <n>] [--names "Derek S.,Gill"]
-/// [--map de_dust2] [--hint full|terms|none] [--intent <ls-intent> --intent-model <gguf> [--intent-any]] <wav>...`: each
-/// recording heard as a line from the game would be, one tab-separated line each: the file, how
-/// long hearing it took (ms, Whisper then the understanding model), Whisper's words, the cleaned
-/// line, what would go to the bots ("-" for a line dropped as junk) and the understanding model's
-/// own answer. --intent-any asks the model in any language (to measure it; it's never used there).
+/// [--hint full|terms|none] <wav>...`: each recording heard as a line from the game would be, one
+/// tab-separated line each: the file, how long hearing it took (ms), Whisper's words, and what would
+/// go to the bots ("-" for a line dropped as junk).
 fn files(v: &[String]) {
-    let (mut model, mut language, mut threads, mut intent, mut intent_model, mut bots, mut map) =
-        (String::new(), String::new(), 4, String::new(), String::new(), String::new(), String::new());
+    let (mut model, mut language, mut threads, mut bots) = (String::new(), String::new(), 4, String::new());
     let mut wavs = Vec::new();
-    let mut any = false;
     let mut hint = "full".to_string();
     let mut i = 0;
     while i < v.len() {
         let val = v.get(i + 1).cloned().unwrap_or_default();
         match v[i].as_str() {
-            "--intent-any" => {
-                any = true;
-                i += 1;
-                continue;
-            }
             "--model" => model = val,
             "--language" => language = val,
             "--threads" => threads = val.parse().unwrap_or(4),
-            "--intent" => intent = val,
-            "--intent-model" => intent_model = val,
             "--names" => bots = val,
-            "--map" => map = val,
             "--hint" => hint = val,
             f => {
                 wavs.push(f.to_string());
@@ -480,16 +383,12 @@ fn files(v: &[String]) {
         }
         i += 2;
     }
-    let mut how = Hearing::new(&model, threads, &language, &intent, &intent_model);
+    let mut how = Hearing::new(&model, threads, &language);
     // (any language Whisper knows, for measuring ones the app doesn't ship: "kk", "mn")
     let raw = language.trim().to_ascii_lowercase();
     if how.lang == "en" && raw.len() == 2 && raw != "en" && raw.chars().all(|c| c.is_ascii_lowercase()) {
         how.lang = Box::leak(raw.into_boxed_str());
     }
-    if any && !intent.is_empty() {
-        how.intent = Some((intent.clone(), intent_model.clone()));
-    }
-    let mut understanding = how.intent.as_ref().and_then(|(p, m)| Intent::start(p, m, how.threads));
     let mut ear = Ear::load(&how).unwrap_or_else(|e| {
         eprintln!("ls-voice: {e}");
         std::process::exit(1);
@@ -498,7 +397,7 @@ fn files(v: &[String]) {
     let names = clean::name_parts(&bots.split(',').map(|b| b.trim().to_string()).filter(|b| !b.is_empty()).collect::<Vec<_>>());
     for w in wavs {
         let Some((pcm, rate)) = std::fs::read(&w).ok().and_then(|b| segment::read_wav(&b)) else {
-            println!("{w}\t0\t0\t(not a wav it can read)\t\t-");
+            println!("{w}\t0\t(not a wav it can read)\t-");
             continue;
         };
         let audio = if rate == 16000 {
@@ -511,14 +410,9 @@ fn files(v: &[String]) {
         let t0 = Instant::now();
         let heard = ear.hear(&audio, &names).unwrap_or_default();
         let whisper_ms = t0.elapsed().as_millis();
-        let t1 = Instant::now();
-        let got = understand(&heard, &names, &map, how.lang, &mut understanding);
-        let intent_ms = t1.elapsed().as_millis();
         let flat = |s: &str| s.replace(['\t', '\n', '\r'], " ").trim().to_string();
-        match got {
-            Some((line, out, answer)) => println!("{w}\t{whisper_ms}\t{intent_ms}\t{}\t{}\t{}\t{}", flat(&heard), flat(&line), flat(&out), flat(answer.as_deref().unwrap_or(""))),
-            None => println!("{w}\t{whisper_ms}\t{intent_ms}\t{}\t\t-\t", flat(&heard)),
-        }
+        let line = understand(&heard, &names, how.lang).map(|l| flat(&l)).unwrap_or("-".into());
+        println!("{w}\t{whisper_ms}\t{}\t{line}", flat(&heard));
     }
 }
 

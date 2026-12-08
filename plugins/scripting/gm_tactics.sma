@@ -1,0 +1,373 @@
+/*
+	gm_tactics - Tactics: a person's plans for a map, by chat and voice
+
+	The plans are the bot brain's (ls_plan, maps/<map>.lsp: the app's Tactics page). This is what
+	people say about them:
+	  "let's do long split"     the team runs that plan (how many go along: gm_botchat_obey)
+	  "go"                      a plan's wait is over
+	  "forget the plan"         the team plays normally
+	  /savethrow [name]         the grenade they just threw, kept for the map's plans
+	  /throws, /delthrow <name> the saved ones
+	Saving and deleting: the host of the game and the server's admins (cfg access). A bot on a
+	person's team says the plan's name in team chat as they start it.
+
+	How each plan does is kept for the app: data/gamemodes/plans/<map>.txt, a line a plan,
+	"<t|ct> <runs> <won> <name>" (the plan a side began the round with; not in a simulation).
+
+	gm_botchat passes on what people type and say by voice (tactics_said); without it, what they type.
+*/
+
+#include <amxmodx>
+#include <amxmisc>
+#include <ls_lang>
+
+#define PLUGIN  "GM Tactics"
+#define VERSION "1.0"
+#define AUTHOR  "Loner-Strike"
+
+#define MAX_RECORDS 128
+
+new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
+new g_Done[3]                // the last result of each side's it has written down
+new g_Last[3][48]
+
+public plugin_init()
+{
+	register_plugin(PLUGIN, VERSION, AUTHOR)
+	ls_register_dictionaries()
+	register_clcmd("say", "cmd_say")
+	register_clcmd("say_team", "cmd_say")
+	set_task(1.0, "task_now", 0, _, _, "b")
+}
+
+public plugin_cfg()
+{
+	g_pEv = get_cvar_pointer("ls_plan_ev")
+	g_pNowT = get_cvar_pointer("ls_plan_t")
+	g_pNowCT = get_cvar_pointer("ls_plan_ct")
+	g_pPlans = get_cvar_pointer("bot_ls_plans")
+	g_pDone[1] = get_cvar_pointer("ls_plan_done_t")
+	g_pDone[2] = get_cvar_pointer("ls_plan_done_ct")
+	// (what's there from before this map has been written down already)
+	for (new t = 1; t <= 2; t++)
+	{
+		new v[96]
+		if (g_pDone[t])
+			get_pcvar_string(g_pDone[t], v, charsmax(v))
+		g_Done[t] = str_to_num(v)
+	}
+	// (the mode's id: a plan can be for some modes only)
+	new p = get_cvar_pointer("ls_plan_mode")
+	if (!p)
+		return
+	new path[128], id[32]
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/current.txt")
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		fgets(f, id, charsmax(id))
+		fclose(f)
+		trim(id)
+	}
+	set_pcvar_string(p, id)
+}
+
+bool:trusted(id)
+{
+	return (id == 1 && !is_dedicated_server()) || (get_user_flags(id) & ADMIN_CFG)
+}
+
+// The brain's answer to a command: "<serial> <what> <result> <text>"
+bool:ask(const cmd[], result[], rlen, text[], tlen)
+{
+	result[0] = text[0] = 0
+	if (!g_pEv)
+		return false
+	server_cmd("%s", cmd)
+	server_exec()
+	new ev[192], part[48]
+	get_pcvar_string(g_pEv, ev, charsmax(ev))
+	new at = argparse(ev, 0, part, charsmax(part))
+	at = at >= 0 ? argparse(ev, at, part, charsmax(part)) : -1
+	at = at >= 0 ? argparse(ev, at, result, rlen) : -1
+	if (at >= 0)
+	{
+		copy(text, tlen, ev[at])
+		trim(text)
+	}
+	return result[0] != 0
+}
+
+// nothing a console line minds
+clean(s[], len, const from[])
+{
+	new n
+	for (new i = 0; from[i] && n < len; i++)
+	{
+		new c = from[i]
+		if ((c >= 0 && c < 32) || c == '"' || c == ';' || c == '\' || c == '%' || c == '$')
+			continue
+		s[n++] = c
+	}
+	s[n] = 0
+	trim(s)
+}
+
+public cmd_say(id)
+{
+	new msg[128]
+	read_args(msg, charsmax(msg))
+	remove_quotes(msg)
+	trim(msg)
+	if (equali(msg, "/savethrow", 10) && (!msg[10] || msg[10] == ' '))
+	{
+		save_throw(id, msg[10])
+		return PLUGIN_HANDLED
+	}
+	if (equali(msg, "/throws"))
+	{
+		list_throws(id)
+		return PLUGIN_HANDLED
+	}
+	if (equali(msg, "/delthrow ", 10))
+	{
+		del_throw(id, msg[10])
+		return PLUGIN_HANDLED
+	}
+	if (msg[0] != '/' && !is_user_bot(id) && find_plugin_byfile("gm_botchat.amxx") == INVALID_PLUGIN_ID)
+		tactics_said(id, msg)
+	return PLUGIN_CONTINUE
+}
+
+save_throw(id, const rest[])
+{
+	if (!trusted(id))
+	{
+		client_print(id, print_chat, "%L", id, "TAC_ADMINS")
+		return
+	}
+	new name[48], cmd[96], res[24], text[64]
+	clean(name, charsmax(name), rest)
+	formatex(cmd, charsmax(cmd), "ls_plan savethrow %d ^"%s^"", id, name)
+	if (!ask(cmd, res, charsmax(res), text, charsmax(text)))
+		return
+	if (equal(res, "ok"))
+		client_print(id, print_chat, "%L", id, "TAC_SAVED", text)
+	else if (equal(res, "none"))
+		client_print(id, print_chat, "%L", id, "TAC_NO_THROW")
+	else if (equal(res, "flying"))
+		client_print(id, print_chat, "%L", id, "TAC_FLYING")
+	else if (equal(res, "nonav"))
+		client_print(id, print_chat, "%L", id, "TAC_NO_NAV")
+	else if (equal(res, "taken"))
+		client_print(id, print_chat, "%L", id, "TAC_TAKEN", text)
+	else if (equal(res, "full"))
+		client_print(id, print_chat, "%L", id, "TAC_FULL")
+	else
+		client_print(id, print_chat, "%L", id, "TAC_WRITE")
+}
+
+list_throws(id)
+{
+	new res[24], text[128]
+	if (!ask("ls_plan throws", res, charsmax(res), text, charsmax(text)))
+		return
+	if (str_to_num(res) > 0)
+		client_print(id, print_chat, "%L", id, "TAC_THROWS", text)
+	else
+		client_print(id, print_chat, "%L", id, "TAC_NO_THROWS")
+}
+
+del_throw(id, const rest[])
+{
+	if (!trusted(id))
+	{
+		client_print(id, print_chat, "%L", id, "TAC_ADMINS")
+		return
+	}
+	new name[48], cmd[96], res[24], text[64]
+	clean(name, charsmax(name), rest)
+	formatex(cmd, charsmax(cmd), "ls_plan delthrow ^"%s^"", name)
+	if (!ask(cmd, res, charsmax(res), text, charsmax(text)))
+		return
+	if (equal(res, "ok"))
+		client_print(id, print_chat, "%L", id, "TAC_DELETED", text)
+	else if (equal(res, "none"))
+		client_print(id, print_chat, "%L", id, "TAC_NO_SUCH", name)
+	else
+		client_print(id, print_chat, "%L", id, "TAC_WRITE")
+}
+
+// What a person typed or said by voice (gm_botchat): 1 when it was about a plan
+public tactics_said(id, const said[])
+{
+	new team = is_user_connected(id) ? get_user_team(id) : 0
+	if (!g_pEv || (team != 1 && team != 2))
+		return 0
+	// lowercase letters, digits and single spaces
+	new msg[128], n
+	for (new i = 0; said[i] && n < charsmax(msg); i++)
+	{
+		new c = said[i]
+		if (c == 39)
+			continue
+		if (c >= 'A' && c <= 'Z')
+			c += 32
+		if (!(c >= 'a' && c <= 'z') && !(c >= '0' && c <= '9') && !(c < 0 || c > 127))
+		{
+			if (!n || msg[n - 1] == ' ')
+				continue
+			c = ' '
+		}
+		msg[n++] = c
+	}
+	msg[n] = 0
+	trim(msg)
+	if (!msg[0])
+		return 0
+	new const side[][] = { "", "t", "ct" }
+	new cmd[160], res[24], text[64]
+
+	static const FORGET[][] = { "forget the plan", "forget plan", "forget that plan", "cancel the plan", "drop the plan", "no plan", "screw the plan", "never mind the plan", "nevermind the plan", "stop the plan" }
+	for (new i = 0; i < sizeof FORGET; i++)
+	{
+		if (!equal(msg, FORGET[i]))
+			continue
+		formatex(cmd, charsmax(cmd), "ls_plan forget %s", side[team])
+		ask(cmd, res, charsmax(res), text, charsmax(text))
+		return equal(res, "ok") ? 1 : 0
+	}
+	// ("go": also everything else it ever meant, so gm_botchat still hears it)
+	if (equal(msg, "go") || equal(msg, "go go") || equal(msg, "go go go") || equal(msg, "go now"))
+	{
+		formatex(cmd, charsmax(cmd), "ls_plan go %s", side[team])
+		ask(cmd, res, charsmax(res), text, charsmax(text))
+		return 0
+	}
+	static const DO[][] = { "lets do ", "lets run ", "lets play ", "lets go with ", "lets try ", "let us do ", "can we do ", "we do ", "ok do ", "do ", "run ", "play ", "go with ", "plan " }
+	for (new i = 0; i < sizeof DO; i++)
+	{
+		new len = strlen(DO[i])
+		if (!equal(msg, DO[i], len) || !msg[len])
+			continue
+		static const ODDS[] = { 35, 65, 92, 100 }
+		new p = get_cvar_pointer("gm_botchat_obey")
+		formatex(cmd, charsmax(cmd), "ls_plan call %s %d %s", side[team], ODDS[p ? clamp(get_pcvar_num(p), 0, 3) : 2], msg[len])
+		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
+			return 0
+		client_print(id, print_chat, "%L", id, equal(res, "next") ? "TAC_NEXT" : "TAC_RUNNING", text)
+		return 1
+	}
+	return 0
+}
+
+// A team starting a plan: one of its bots says its name, if there's a person to read it
+public task_now()
+{
+	if (!g_pNowT || !g_pNowCT || !g_pPlans)
+		return
+	for (new t = 1; t <= 2; t++)
+	{
+		new v[96]
+		if (g_pDone[t])
+			get_pcvar_string(g_pDone[t], v, charsmax(v))
+		// "<serial> <won> <name>"
+		new at = contain(v, " ")
+		if (at > 0 && str_to_num(v) != g_Done[t])
+		{
+			g_Done[t] = str_to_num(v)
+			new bool:won = v[at + 1] == '1'
+			if (v[at + 2] == ' ')
+				record(t, won, v[at + 3])
+		}
+		new now[48]
+		get_pcvar_string(t == 1 ? g_pNowT : g_pNowCT, now, charsmax(now))
+		if (equal(now, g_Last[t]))
+			continue
+		copy(g_Last[t], charsmax(g_Last[]), now)
+		// (one a person called needs no telling: it starts with a "!")
+		if (!now[0] || now[0] == '!')
+			continue
+		new bots[32], nb, people
+		for (new i = 1; i <= MaxClients; i++)
+		{
+			if (!is_user_connected(i) || get_user_team(i) != t)
+				continue
+			if (!is_user_bot(i))
+				people++
+			else if (is_user_alive(i))
+				bots[nb++] = i
+		}
+		if (!people || !nb)
+			continue
+		new line[48]
+		copy(line, charsmax(line), now)
+		strtolower(line)
+		engclient_cmd(bots[random(nb)], "say_team", line)
+	}
+}
+
+// One more round of a plan, in the map's file (a new file put in its place, so it's never half written)
+record(team, bool:won, const plan[])
+{
+	new map[64], name[48], path[160], tmp[168]
+	get_mapname(map, charsmax(map))
+	for (new i = 0; map[i]; i++)
+		if (!isalnum(map[i]) && map[i] != '_' && map[i] != '-' && map[i] != '.')
+			map[i] = '_'
+	clean(name, charsmax(name), plan)
+	if (!name[0] || map[0] == '.')
+		return
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/plans")
+	if (!dir_exists(path))
+		mkdir(path)
+	format(path, charsmax(path), "%s/%s.txt", path, map)
+	formatex(tmp, charsmax(tmp), "%s.part", path)
+
+	new const SIDE[][] = { "", "t", "ct" }
+	new Array:lines = ArrayCreate(96)
+	new runs, wins, line[96]
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		while (ArraySize(lines) < MAX_RECORDS && fgets(f, line, charsmax(line)))
+		{
+			trim(line)
+			new side[4], a[12], b[12]
+			new at = argparse(line, 0, side, charsmax(side))
+			at = at >= 0 ? argparse(line, at, a, charsmax(a)) : -1
+			at = at >= 0 ? argparse(line, at, b, charsmax(b)) : -1
+			if (at < 0 || !line[at])
+				continue
+			while (line[at] == ' ')
+				at++
+			if (equal(side, SIDE[team]) && equal(line[at], name))
+			{
+				runs = max(0, str_to_num(a))
+				wins = clamp(str_to_num(b), 0, runs)
+				continue
+			}
+			if (line[at] && (equal(side, "t") || equal(side, "ct")))
+				ArrayPushString(lines, line)
+		}
+		fclose(f)
+	}
+	// (the latest first: with too many, the one not used for longest goes)
+	f = fopen(tmp, "wt")
+	if (f)
+	{
+		fprintf(f, "%s %d %d %s^n", SIDE[team], runs + 1, wins + (won ? 1 : 0), name)
+		for (new i = 0; i < min(ArraySize(lines), MAX_RECORDS - 1); i++)
+		{
+			ArrayGetString(lines, i, line, charsmax(line))
+			fprintf(f, "%s^n", line)
+		}
+		fclose(f)
+		if (file_exists(path))
+			delete_file(path)
+		rename_file(tmp, path, 1)
+	}
+	ArrayDestroy(lines)
+}

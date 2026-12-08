@@ -2,9 +2,8 @@
 //! that language, so it writes the words, script and gamer terms people use), the lines Whisper
 //! makes up on silence in each language, and the fillers the cleanup takes out.
 //!
-//! English goes through the full cleanup and the understanding model (ls-intent, trained on
-//! English); every other language goes to the bots as heard, after a light cleanup, and the bot
-//! chat (gm_botchat) understands it in that language.
+//! English goes through the full cleanup, every other language a light one; the bot chat
+//! (gm_botchat) understands it in that language.
 
 /// The languages the app ships, by the app's code ("pt-BR", "zh-CN") or Whisper's ("pt", "zh").
 pub const ALL: &[&str] = &["en", "de", "es", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];

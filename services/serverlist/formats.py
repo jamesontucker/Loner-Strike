@@ -769,7 +769,18 @@ def check_creatures(r):
     return "creatures"
 
 
-CHECKS = {".bsp": check_bsp, ".wad": check_wad, ".mdl": check_mdl, ".spr": check_spr, ".wav": check_wav,
+def check_bot_text(r, word, limit):
+    """The bots' map hints (.lsh) and plans (.lsp): plain text whose first line says which."""
+    check_text(r, limit=limit)
+    for line in r.at(0, r.size).decode("utf-8", "replace").splitlines():
+        line = line.strip()
+        if line and not line.startswith("//"):
+            _need(line.split()[0] == word, "it isn't what its name says")
+            return "text"
+    raise FormatError("it's empty")
+
+
+CHECKS = {".lsh": lambda r: check_bot_text(r, "lsh", 1 << 20), ".lsp": lambda r: check_bot_text(r, "lsp", 256 << 10), ".bsp": check_bsp, ".wad": check_wad, ".mdl": check_mdl, ".spr": check_spr, ".wav": check_wav,
           ".mp3": check_mp3, ".bmp": check_bmp, ".tga": check_tga, ".png": check_png, ".jpg": check_jpg,
           ".jpeg": check_jpg, ".nav": check_nav, ".lsv": check_lsv, ".res": check_text, ".txt": check_text,
           ".ini": check_text, ".map": lambda r: check_text(r, limit=64 << 20), ".json": lambda r: check_text(r, as_json=True),

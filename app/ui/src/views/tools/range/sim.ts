@@ -92,8 +92,8 @@ export type Proj = {
 };
 
 export type Event =
-  | { t: "fx"; fx: Fx; at: V3; to: V3; normal: V3; proj?: number; target: number }
-  | { t: "tracer"; at: V3; to: V3 }
+  | { t: "fx"; fx: Fx; at: V3; to: V3; normal: V3; proj?: number; target: number; gun?: boolean }
+  | { t: "tracer"; at: V3; to: V3; gun?: boolean }
   | { t: "decal"; at: V3; normal: V3; scorch?: boolean }
   | { t: "boom"; at: V3 }
   | { t: "blast"; at: V3; r: number }
@@ -792,7 +792,7 @@ export class RangeSim {
   }
   /** `line`: the effects show where a shot went; the first beam, trail or tracer has room of its own
    *  (lsfx_play_line: 9 a shot), and a chain weapon keeps half its second for them */
-  private playFx(list: Fx[], at: V3, to: V3, normal: V3, o: { proj?: number; target?: number; line?: boolean } = {}) {
+  private playFx(list: Fx[], at: V3, to: V3, normal: V3, o: { proj?: number; target?: number; line?: boolean; gun?: boolean } = {}) {
     let first = !!o.line;
     const keep = this.w && num(this.w, "chain", 0) > 0 ? 30 : 0;
     for (const fx of list) {
@@ -808,7 +808,7 @@ export class RangeSim {
       if (line) this.lines += c;
       else this.shotFx += c;
       this.secFx[1] += c;
-      this.out.push({ t: "fx", fx, at, to, normal, proj: o.proj, target: o.target ?? 0 });
+      this.out.push({ t: "fx", fx, at, to, normal, proj: o.proj, target: o.target ?? 0, gun: o.gun });
     }
   }
 
@@ -827,7 +827,7 @@ export class RangeSim {
     const cone = num(w, "cone_area", 0);
     if (cone > 0) {
       const reach = num(w, "cone_range", 300);
-      this.playFx(this.fxFor(w, "trail"), src, add(src, aim, reach), aim, { line: true });
+      this.playFx(this.fxFor(w, "trail"), src, add(src, aim, reach), aim, { line: true, gun: true });
       const c = Math.cos((cone * Math.PI) / 180);
       for (const a of this.actors) {
         if (a === me || a.hp <= 0) continue;
@@ -902,8 +902,8 @@ export class RangeSim {
       left -= l;
       const dmg = damageAt(w, gone) * mul;
       const trail = this.fxFor(w, "trail");
-      if (trail.length) this.playFx(trail, from, at, d, { line: true });
-      else if (w.effect === "tracer" || (w.effect === "none" && w.pellets === 1 && this.rnd() < 1 / 3)) this.out.push({ t: "tracer", at: from, to: at });
+      if (trail.length) this.playFx(trail, from, at, d, { line: true, gun: leg === 0 });
+      else if (w.effect === "tracer" || (w.effect === "none" && w.pellets === 1 && this.rnd() < 1 / 3)) this.out.push({ t: "tracer", at: from, to: at, gun: leg === 0 });
       if (!tr) return;
       if (tr.actor) {
         const a = tr.actor;

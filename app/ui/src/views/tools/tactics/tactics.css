@@ -1,0 +1,125 @@
+/* Tactics (views/tools/tactics): plans | the map | the open plan. The map is callouts' (co-*). */
+.content:has(> .tc-page) { min-height: 0; }
+.tc-page { min-height: 0; }
+.tc-grid { flex: 1 1 auto; min-height: 420px; display: grid; grid-template-columns: 176px minmax(0, 1fr) 310px; gap: 10px; }
+.tc-page .tools-stage { position: relative; }
+.tc-page .co-brush { z-index: 1; }
+.tc-placing canvas { cursor: crosshair !important; }
+.tc-placing .tc-stop { pointer-events: none; }
+.tc-start { position: absolute; inset: 0; display: grid; place-content: center; pointer-events: none; }
+.tc-start > * { pointer-events: auto; max-width: 380px; }
+
+/* the plans */
+.tc-plans { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.tc-plan { flex: none; display: grid; gap: 3px; padding: 8px 10px; border: 0; border-radius: 2px; background: var(--panel); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
+.tc-plan:hover { background: var(--panel-2); }
+.tc-plan[aria-pressed="true"] { background: var(--panel-2); box-shadow: var(--sunken); }
+.tc-plan[aria-pressed="true"] strong { color: var(--signal); }
+.tc-plan strong { overflow-wrap: anywhere; line-height: 1.2; }
+.tc-plan > span { font-size: 13px; color: var(--bone-dim); }
+.tc-plan.bad strong { color: var(--weak); }
+.tc-plan-groups { display: flex; gap: 2px; }
+.tc-plan-groups i { height: 4px; border-radius: 1px; }
+
+/* over the map */
+.tc-over { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tc-over text { text-anchor: middle; font: 700 14px var(--text); }
+.tc-line { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+.tc-line.other { stroke-dasharray: 9 7; }
+.tc-line.broken { stroke: #ff7a5c; stroke-width: 2.5; stroke-dasharray: 3 6; }
+.tc-stop { pointer-events: auto; cursor: grab; touch-action: none; outline: none; }
+.tc-stop:active { cursor: grabbing; }
+.tc-stop .tc-dot { fill: #2b3126; stroke: currentColor; stroke-width: 2.5; }
+.tc-stop text { fill: currentColor; pointer-events: none; }
+.tc-stop .tc-wait { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 4 3; }
+.tc-stop .tc-hold { fill: rgba(43, 49, 38, .55); stroke: currentColor; stroke-width: 1.5; }
+.tc-stop:hover .tc-dot { fill: #444d3a; }
+.tc-stop[aria-pressed="true"] .tc-dot { fill: currentColor; }
+.tc-stop[aria-pressed="true"] text { fill: #23271e; }
+.tc-stop:focus-visible .tc-dot { stroke: #fff; stroke-width: 3.5; }
+.tc-nade { stroke: #23271e; stroke-width: 1.5; pointer-events: none; }
+.tc-nade.flash { fill: #fff; }
+.tc-nade.smoke { fill: #a9b1b8; }
+.tc-nade.he { fill: #f0a24e; }
+.tc-site rect { fill: rgba(194, 72, 52, .85); }
+.tc-site text { fill: #fff; font-size: 16px; }
+.tc-bots circle { stroke: #1e2219; stroke-width: 2; }
+.tc-thrown { pointer-events: auto; cursor: pointer; }
+.tc-thrown text { fill: #fff; paint-order: stroke; stroke: #23271e; stroke-width: 3.5px; }
+
+/* playing it */
+.tc-play { flex: none; display: grid; grid-template-columns: auto minmax(80px, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 10px; background: var(--side); border-top: 1px solid var(--bevel-lo); }
+.tc-play .btn { min-width: 112px; }
+.tc-play .tools-scrub input { display: block; }
+.tc-tick { background: var(--bone-faint); }
+.tc-tick.ready { background: var(--signal); height: 10px !important; }
+.tc-tick.flash { background: #fff; }
+.tc-tick.smoke { background: #a9b1b8; }
+.tc-tick.he { background: #f0a24e; }
+.tc-clock { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4ch; }
+.tc-say { grid-column: 1 / -1; min-height: 1.4em; font-size: 14px; color: var(--bone-dim); }
+
+/* the open plan */
+.tc-form { padding-bottom: 4px; }
+.tc-field { display: grid; gap: 3px; align-content: end; font-size: 13px; font-weight: 600; min-width: 0; }
+.tc-field > span:first-child { display: flex; align-items: center; gap: 4px; }
+.tc-form select, .tc-form input:not([type="checkbox"]) { width: 100%; min-width: 0; max-width: none; }
+.tc-num { display: flex; align-items: center; gap: 5px; }
+.tc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tc-bad { margin: 0; color: var(--weak); }
+.tc-group { border-left: 4px solid; padding-left: 10px; }
+.tc-group header { display: flex; gap: 8px; align-items: center; }
+.tc-group header .search { flex: 1; font-weight: 700; }
+.tc-count { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.tc-count b { min-width: 1.2ch; text-align: center; }
+.tc-group .push { margin-inline-start: auto; }
+.tc-stops, .tc-book-list, .tc-throws { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tc-stops li { display: grid; gap: 4px; padding: 6px 8px 4px; background: var(--panel-2); border-radius: 2px; }
+.tc-stops li.on { box-shadow: inset 0 0 0 1px var(--signal); }
+.tc-stop-head { display: flex; align-items: center; gap: 6px; }
+.tc-link { border: 0; padding: 0; background: none; color: var(--bone); font: inherit; font-weight: 600; text-align: start; cursor: pointer; }
+.tc-link:hover { color: var(--signal); }
+.tc-stop-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-x { flex: none; width: 24px; height: 24px; border: 0; border-radius: 2px; background: none; color: var(--bone-dim); font-size: 18px; line-height: 1; cursor: pointer; }
+.tc-x:hover { background: var(--side); color: var(--bone); }
+.tc-more summary { width: max-content; cursor: pointer; font-size: 13px; color: var(--bone-dim); }
+.tc-more-in { display: grid; gap: 8px; padding: 8px 0 4px; }
+.tc-changed { display: inline-block; width: 7px; height: 7px; margin-inline-start: 6px; border-radius: 50%; background: var(--signal); vertical-align: 1px; }
+.tc-set { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 4px; justify-items: start; }
+.tc-set legend { padding: 0 0 3px; font-size: 13px; font-weight: 600; }
+.tc-modes { display: grid; gap: 2px; max-height: 150px; width: 100%; overflow-y: auto; }
+.tc-post { display: flex; align-items: center; gap: 4px; }
+.tc-post.on .tc-link { color: var(--signal); }
+.tc-site-pick { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-weight: 600; }
+
+/* the playbook */
+.tc-book { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; align-content: start; }
+.tc-book-head { grid-column: 1 / -1; }
+.tc-book .tools-panel > .btn { justify-self: start; }
+.tc-book h3 { display: flex; align-items: center; gap: 6px; }
+.tc-book-list li { display: flex; align-items: center; gap: 6px; }
+.tc-book-list select { flex: 1; min-width: 0; }
+.tc-book-n { min-width: 2ch; text-align: end; font-weight: 700; color: var(--bone-dim); }
+
+/* saved throws */
+.tc-throws li { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.tc-throw { flex: 1 1 100%; min-width: 0; display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
+.tc-throw > span { display: grid; min-width: 0; }
+.tc-throw .muted { font-size: 13px; }
+.tc-throw[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--signal); }
+.tc-nade-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.tc-how { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+
+/* (by the page's own width: the sidebar takes its part of the window) */
+@media (max-width: 1240px) {
+  .tc-grid { grid-template-columns: minmax(0, 1fr) 290px; grid-template-rows: auto minmax(0, 1fr); }
+  .tc-plans { grid-column: 1 / -1; flex-direction: row; overflow-x: auto; padding-bottom: 2px; }
+  .tc-plans > .btn { flex: none; }
+  .tc-plan > span:not(.tc-plan-groups) { display: none; }
+  .tc-plan { max-width: 190px; }
+  .tc-plan strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 820px) {
+  .tc-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 460px auto; }
+  .tc-form { overflow: visible; }
+}

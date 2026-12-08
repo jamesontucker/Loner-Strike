@@ -58,6 +58,15 @@ pub struct Settings {
     /// the AI Conversation model to use (catalog id)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smart_chat_model: Option<String>,
+    /// asked once about downloading the order model (orders.rs)
+    #[serde(default)]
+    pub orders_asked: bool,
+    /// the order model's size, when it was picked ("small", "big"), and how long a line waits for
+    /// the small one on this computer, as measured (ms)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub orders_size: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub orders_ms: Option<u32>,
     /// AI agents (MCP, mcp/): coding agents may use Tools over 127.0.0.1 with this run's token
     #[serde(default)]
     pub mcp: bool,
@@ -1028,6 +1037,7 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
     let r = tokio::task::spawn_blocking(move || {
         let mut failed = Vec::new();
         crate::smartchat::shutdown(&st);
+        crate::orders::shutdown(&st);
         if let Some(g) = st.game() {
             g.sharing.stop();
         }

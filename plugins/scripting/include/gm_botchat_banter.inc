@@ -90,7 +90,7 @@ bool:banter_section(const msg[], section[], len, bool:early)
 		: any_in(c, TIRED, sizeof TIRED) ? "r_irl_tired" : any_in(c, BORED, sizeof BORED) ? "r_irl_bored" : any_in(c, KIND, sizeof KIND) ? "r_irl_kind"
 		: any_in(c, UPTO, sizeof UPTO) ? "r_irl_upto" : any_in(c, TV, sizeof TV) ? "r_irl_tv" : any_in(c, MUSIC, sizeof MUSIC) ? "r_irl_music"
 		: any_in(c, PET, sizeof PET) ? "r_irl_pet" : any_in(c, DRINK, sizeof DRINK) ? "r_irl_drink" : any_in(c, FOOD, sizeof FOOD) ? "r_irl_food"
-		: any_in(c, GAMES, sizeof GAMES) ? "r_irl_games" : any_in(c, FAV, sizeof FAV) ? "r_irl_fav" : any_in(c, TALK, sizeof TALK) ? "r_irl_talk" : "")
+		: any_in(c, GAMES, sizeof GAMES) ? "r_irl_games" : any_in(c, FAV, sizeof FAV) ? "r_irl_fav" : any_in(c, TALK, sizeof TALK) && !word_in(c, "something nice about") ? "r_irl_talk" : "")
 	static const AWAKE[][] = { "whos awake", "who is awake", "whos up", "who is up", "whos there", "anyone up" }
 	if (!section[0] && any_in(c, AWAKE, sizeof AWAKE))
 		copy(section, len, "r_group_here")

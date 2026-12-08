@@ -1700,7 +1700,7 @@ stock cone_attack(id, w, const Float:src[3], const Float:aim[3])
 	new Float:end[3];
 	for (new i = 0; i < 3; i++)
 		end[i] = src[i] + aim[i] * g_coneRange[w];
-	play_line(w, src, end, 0, id, aim);
+	play_shot(w, src, end, id, aim);
 	new Float:c = floatcos(g_coneArea[w], degrees);
 	new e = -1;
 	while ((e = engfunc(EngFunc_FindEntityInSphere, e, src, g_coneRange[w])) > 0)
@@ -1768,9 +1768,20 @@ stock bullet(id, ent, w, Float:src[3], Float:dir[3], Float:yaw, Float:pitch)
 
 		/* the trail: the weapon's own, else the old tracer */
 		if (g_fxn[FXI(w, FXE_TRAIL)])
-			play_line(w, leg == 0 ? src : from, hit, 0, id, d);
+		{
+			if (leg == 0)
+				play_shot(w, src, hit, id, d);
+			else
+				play_line(w, from, hit, 0, id, d);
+		}
 		else if (g_fx[w] == FX_TRACER || (g_fx[w] == FX_NONE && g_pellets[w] == 1 && random(3) == 0))
-			tracer(from, hit);
+		{
+			new Float:at[3];
+			at = from;
+			if (leg == 0)
+				lsfx_gun_at(id, src, hit, at);
+			tracer(at, hit);
+		}
 
 		if (frac >= 1.0)
 		{
@@ -2024,6 +2035,13 @@ stock play_fx(w, e, const Float:at[3], const Float:to[3], ent, owner, target, co
 		return 0;
 	new i = FXI(w, e);
 	return g_fxn[i] ? lsfx_play_all(g_fxl[i], g_fxn[i], at, to, ent, owner, target, normal) : 0;
+}
+
+/* fx_trail for a shot's first stretch: seen from the gun (lsfx_play_shot) */
+stock play_shot(w, const Float:eye[3], const Float:to[3], owner, const Float:normal[3])
+{
+	new i = FXI(w, FXE_TRAIL);
+	return g_fxn[i] ? lsfx_play_shot(g_fxl[i], g_fxn[i], eye, to, owner, normal) : 0;
 }
 
 /* fx_trail where a shot went (its first beam, trail or tracer doesn't wait for room: lsfx_play_line) */

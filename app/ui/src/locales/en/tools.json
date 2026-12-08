@@ -23,7 +23,7 @@
     },
     "mapExtras": {
       "label": "Map extras",
-      "blurb": "Name a map's places, make its radar, look around it, and browse textures and models."
+      "blurb": "Name a map's places, make plans for its bots, make its radar, look around it, and browse textures and models."
     },
     "watching": {
       "label": "Watch",
@@ -106,6 +106,10 @@
     "callouts": {
       "label": "Callouts",
       "blurb": "Name places on a map, so bots say where they are and understand where you mean."
+    },
+    "tactics": {
+      "label": "Tactics",
+      "blurb": "Make plans for a map: who goes where, when they wait, what they throw. Bots carry them out."
     },
     "radar": {
       "label": "Radar maker",

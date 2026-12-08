@@ -54,8 +54,12 @@
 	                   fight ends it and the gun comes back
 	gm_hb_reaction   1 human reaction times
 	gm_hb_aim        1 flicks, wobble and bursts
+	gm_hb_scope      1 looking down a scope, the wobble is smaller (as much as the zoom makes
+	                   it on Hard and Expert, half that on Normal, none on Easy); 0 no help on any
 	gm_hb_mistakes   1 occasional mistakes
-	gm_hb_bhop       1 Locked In and Hackers bunnyhop between fights
+	gm_hb_bhop       1 Locked In, Gods and Hackers bunnyhop between fights (hackers by cheating)
+	gm_hb_bhop_real  0 1: Locked In and Gods hop for real, with the keys and view (the bot brain's ls_air hop),
+	                  instead of by velocity
 	gm_hack_wall gm_hack_aim gm_hack_trigger gm_hack_spin gm_hack_recoil gm_hack_noflash
 	gm_hack_wallbang gm_hack_bhop gm_hack_spread gm_hack_backtrack  1  the cheats a hacker may
 	                   use (each bot's kit is some of them, from who it is): wallhack and ESP,
@@ -160,7 +164,8 @@ new g_Kit[33][12], g_KitLevel[33], g_KitSent[33][16]
 new bool:g_Occ[33]                              // the occasional hacker in another style's lobby
 new bool:g_OccRolled, g_OccWant                 // this map's roll, and how many it wants
 new g_pRoundInf                                 // mp_round_infinite (ReGameDLL; 0 when it isn't there)
-new g_pStyle, g_pReaction, g_pAim, g_pMistakes, g_pBhop, g_pFreeForAll, g_pTilt, g_pShowoff
+new g_pScope, g_pDifficulty
+new g_pStyle, g_pReaction, g_pAim, g_pMistakes, g_pBhop, g_pBhopReal, g_pFreeForAll, g_pTilt, g_pShowoff
 new g_Mix[33]                                   // Mixed lobby: this bot's own style
 new Float:g_TiltDecayAt[33]                     // deathmatch: tilt last eased then
 new Float:g_DmSprayAt[33]                       // deathmatch: last respawn spray (one a minute at most)
@@ -222,6 +227,7 @@ new Float:g_LostAt[33], Float:g_TargetAngVel[33], Float:g_TargetDist[33]
 new Float:g_Unlock[33]
 new Float:g_FlickStart[33], Float:g_FlickDur[33], Float:g_OverYaw[33], Float:g_OverPitch[33]
 new Float:g_WobbleYaw[33], Float:g_WobblePitch[33]
+new Float:g_Scope[33] = { 1.0, ... }            // looking down a scope: how much of the hand's error is left
 new g_Burst[33], g_BurstLen[33]
 new Float:g_LastFire[33], Float:g_PauseUntil[33], Float:g_SprayDrift[33], Float:g_PanicUntil[33]
 new bool:g_Fired[33]
@@ -249,8 +255,11 @@ public plugin_init()
 	g_pReaction  = register_cvar("gm_hb_reaction", "1")
 	g_pAttention = register_cvar("gm_hb_attention", "0")
 	g_pAim       = register_cvar("gm_hb_aim", "1")
+	g_pScope = register_cvar("gm_hb_scope", "1")
+	g_pDifficulty = get_cvar_pointer("bot_difficulty")
 	g_pMistakes  = register_cvar("gm_hb_mistakes", "1")
 	g_pBhop      = register_cvar("gm_hb_bhop", "1")
+	g_pBhopReal  = register_cvar("gm_hb_bhop_real", "0")
 	g_pTilt      = register_cvar("gm_hb_tilt", "1")
 	g_pShowoff   = register_cvar("gm_hb_showoff", "1")
 	g_pHabits    = register_cvar("gm_hb_habits", "1")
@@ -2045,9 +2054,10 @@ update_wobble(id, s, Float:dt, Float:now)
 }
 
 // ---------------------------------------------------------------------------
-// Bunnyhopping (Locked In, Hackers): when running in a straight line with no
-// fight going on, chain a few hops, each one carrying a bit more speed.
-// Same trick as gamemodes' Auto bunnyhop: jump by setting the velocity.
+// Bunnyhopping: when running in a straight line with no fight going on, chain a few hops.
+// With gm_hb_bhop_real, Locked In and Gods hop for real: the bot brain does it with the keys
+// and the view (ls_air hop), and runs where a hop would be slower. Otherwise, and hackers always: jumps set by velocity, as
+// gamemodes' Auto bunnyhop does.
 // ---------------------------------------------------------------------------
 
 public fw_prethink(id)
@@ -2102,6 +2112,8 @@ public fw_prethink(id)
 		g_HopsLeft[id] = 0
 		return
 	}
+	if (g_HopsLeft[id] && !g_FailHops[id] && s != STYLE_HACKER && get_pcvar_num(g_pBhopReal))
+		g_HopsLeft[id] = 0
 	if (g_HopsLeft[id] && !g_FailHops[id])
 		set_pev(id, pev_fuser2, 0.0)     // no slowdown after landing (a failed hop keeps it)
 	if (!(pev(id, pev_flags) & FL_ONGROUND))
@@ -2115,6 +2127,16 @@ public fw_prethink(id)
 		g_NextHopTry[id] = now + 0.5
 		if (random_float(0.0, 1.0) >= chance || !hop_clear(id) || (fail && danger(id)))
 			return
+		if (s != STYLE_HACKER && !fail && get_pcvar_num(g_pBhopReal))
+		{
+			if (g_Brain && cvar_exists("bot_ls_airmove"))
+			{
+				server_cmd("ls_air hop %d %d", id, random_num(hopsLo, hopsHi))
+				say_line(id, "bunnyhop", 0, 0.04)
+				g_NextHopTry[id] = now + 4.0
+			}
+			return
+		}
 		g_HopsLeft[id] = random_num(hopsLo, hopsHi)
 		g_FailHops[id] = fail
 		if (!fail)
@@ -2200,6 +2222,20 @@ public fw_postthink(id)
 	{
 		g_InThink = id
 		g_Fired[id] = false
+		// (read before the shot: the AWP and the scout drop out of the scope as they fire)
+		static Float:fov
+		pev(id, pev_fov, fov)
+		g_Scope[id] = 1.0
+		if (fov > 5.0 && fov <= 40.0)
+		{
+			// (not on Easy, and less on Normal and in a newbie lobby: nobody new to
+			// the game should be picked off from across the map)
+			static const Float:HELP[] = { 0.0, 0.5, 1.0, 1.0 }
+			new Float:help = HELP[clamp(g_pDifficulty ? get_pcvar_num(g_pDifficulty) : 2, 0, 3)] * floatclamp(get_pcvar_float(g_pScope), 0.0, 1.0)
+			if (bot_style(id) == STYLE_NEWBIE)
+				help = floatmin(help, 0.25)
+			g_Scope[id] = 1.0 - help * (1.0 - floatmax(0.25, 0.75 * fov / 90.0))
+		}
 	}
 }
 
@@ -2254,8 +2290,12 @@ public fw_traceline(const Float:start[3], const Float:end[3], cond, skip, tr)
 			pitch += g_OverPitch[id] * left
 		}
 	}
+	// down a scope the same hand moves the view that much less: 1.6 degrees of wobble is two
+	// people's width across an awp map, and a pub player's steady scoped shot hit 1 time in 30
+	yaw *= g_Scope[id]
+	pitch *= g_Scope[id]
 	new s = bot_style(id)
-	new n = STYLES[s][ST_HeadPct] ? 0 : g_Burst[id] - 2
+	new n = (STYLES[s][ST_HeadPct] || g_Scope[id] < 1.0) ? 0 : g_Burst[id] - 2
 	if (n > 0)
 	{
 		yaw += g_SprayDrift[id] * float(n)

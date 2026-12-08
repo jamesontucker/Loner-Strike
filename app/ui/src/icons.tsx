@@ -70,6 +70,7 @@ const P: Record<string, string> = {
   "tool-doctor": '<rect x="3.5" y="7.5" width="17" height="12.5" rx="1.5"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.8v6M9 13.8h6"/>',
   "tool-navfix": '<path d="M8.5 3.5h7v6h-7zM3 14.5h7v6H3zM14 14.5h7v6h-7z"/><path d="M7 14.5l3-5M17 14.5l-3-5"/><path d="M10.5 17.5h3" stroke-dasharray="1 2"/>',
   "tool-callouts": '<path d="M4 4.5h16v11h-8.5l-4.5 4v-4H4z"/><path d="M9.6 13l2.4-5.5 2.4 5.5M10.4 11.2h3.2"/>',
+  "tool-tactics": '<path d="M6 17c4-1 2-5 6-5.5s3-4 6-5.5"/><path d="M14.5 5l4 .7-1.3 3.8"/><circle cx="4.5" cy="18.5" r="2"/><path d="M14.5 15.5l5 5M19.5 15.5l-5 5"/>',
   "tool-assets": '<path d="M3.5 3.5h10v10h-10z"/><path d="M3.5 8.5h10M8.5 3.5v10"/><path d="M3.5 3.5h5v5h-5zM8.5 8.5h5v5h-5z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M17 11.5l4 2.2v4.6L17 20.5l-4-2.2v-1"/><path d="M13 13.7l4 2.3 4-2.3M17 16v4.5"/>',
   "tool-editor": '<path d="M3.5 13l8.5-3.5 8.5 3.5-8.5 3.5z"/><path d="M3.5 13v4.5L12 21l8.5-3.5V13M12 16.5V21"/><path d="M12 7.5V2.5M9.8 4.5L12 2.5l2.2 2"/>',
   "tool-studio": '<rect x="2.5" y="4" width="8" height="6" rx="1.2"/><rect x="13.5" y="14" width="8" height="6" rx="1.2"/><path d="M10.5 7c5 0 0 10 3 10"/><circle cx="10.5" cy="7" r=".9" fill="currentColor"/><circle cx="13.5" cy="17" r=".9" fill="currentColor"/>',

@@ -135,7 +135,7 @@ fn start_download(m: &'static Model, turn_on: Option<String>, choose: Option<Str
             return Ok(());
         }
         let rt = if runtime::server_exe().is_some() { 0 } else { catalog::runtime().map(|r| r.size).unwrap_or(0) };
-        *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt, done: false, error: None, turn_on: turn_on.into_iter().collect(), choose: choose.into_iter().collect() });
+        *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt + crate::orders::extra_bytes(), done: false, error: None, turn_on: turn_on.into_iter().collect(), choose: choose.into_iter().collect() });
     }
     std::thread::spawn(move || {
         let set = |f: &dyn Fn(&mut Download)| {
@@ -145,10 +145,12 @@ fn start_download(m: &'static Model, turn_on: Option<String>, choose: Option<Str
         };
         let result = (|| {
             runtime::ensure_server(&|n| set(&|d| d.got = n))?;
-            let base = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| d.total - m.size).unwrap_or(0);
+            let base = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| d.got).unwrap_or(0);
             if !runtime::has_model(m) {
                 runtime::download(m.url, m.sha256, &runtime::download_path(m), m.name, &|n| set(&|d| d.got = base + n))?;
             }
+            // (the order model comes along)
+            crate::orders::fetch_along(&|n| set(&|d| d.got = base + m.size + n));
             Ok::<(), String>(())
         })();
         set(&|d| {
@@ -225,7 +227,7 @@ pub(crate) fn tiers_json(current: &'static Model, m: catalog::Machine, uploaded:
     let list: Vec<Value> = catalog::tiers(uploaded)
         .into_iter()
         .filter_map(|t| catalog::for_tier(t, uploaded).map(|x| (t, x)))
-        .map(|(t, x)| json!({"tier": t.key(), "model": x.id, "name": x.name, "size": x.size, "downloaded": runtime::has_model(x),
+        .map(|(t, x)| json!({"tier": t.key(), "model": x.id, "name": x.name, "size": if uploaded { x.size } else { shown_size(x) }, "downloaded": runtime::has_model(x),
                              "recommended": t == rec, "slow": m.slow_for(t)}))
         .collect();
     json!({"current": current.tier.key(), "tiers": list, "cores": m.cores, "ram": m.ram})
@@ -259,6 +261,21 @@ fn hosting(st: &Shared, s: &crate::app_api::Settings) -> Vec<(String, std::sync:
         }
     }
     out
+}
+
+/// A model is downloaded here.
+pub(crate) fn any_model() -> bool {
+    MODELS.iter().any(runtime::has_model)
+}
+
+/// What getting this model downloads (the order model comes along), or its own size once it's here.
+fn shown_size(m: &Model) -> u64 {
+    m.size + if runtime::has_model(m) { 0 } else { crate::orders::extra_bytes() }
+}
+
+/// Every game on this computer hosting a map (the order model's: orders.rs).
+pub(crate) fn hosted(st: &Shared) -> Vec<(String, std::sync::Arc<crate::game::Game>)> {
+    hosting(st, &load_settings()).into_iter().map(|(id, g, _, _)| (id, g)).collect()
 }
 
 /// "127.0.0.1:<port>": where the plugin reaches this app.
@@ -392,7 +409,7 @@ fn wanted_cvars(st: &Shared, m: Option<&'static Model>) -> (String, ModelCvars) 
 }
 
 /// A cvar's value from rcon ("name" is "value"), None when the plugin doesn't have it.
-fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
+pub(crate) fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
     let reply = g.rcon.send(name).ok()?;
     reply.split_once(&format!("\"{name}\" is \"")).and_then(|(_, r)| r.split('"').next()).map(String::from)
 }
@@ -655,7 +672,7 @@ pub(crate) fn models_json() -> Vec<Value> {
         .iter()
         .filter(|m| m.offered())
         .map(|m| {
-            json!({"id": m.id, "name": m.name, "size": m.size, "speed": m.speed, "good_at": m.good_at, "tier": m.tier.key(),
+            json!({"id": m.id, "name": m.name, "size": shown_size(m), "speed": m.speed, "good_at": m.good_at, "tier": m.tier.key(),
                    "credit": m.credit, "page": m.page, "mode": m.mode.key(), "downloaded": runtime::has_model(m), "local": m.local_file().is_some()})
         })
         .collect()
@@ -810,6 +827,7 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         if MODELS.iter().all(|x| !runtime::has_model(x)) {
             let _ = std::fs::remove_dir_all(runtime::dir());
         }
+        crate::orders::drop_if_unused();
         // your game's pick goes to a model that's still here, if there is one
         edit_settings(|s| {
             if play_model_in(s).id == m.id {

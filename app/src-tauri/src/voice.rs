@@ -182,12 +182,6 @@ fn whole(path: &std::path::Path, bytes: u64) -> bool {
     std::fs::metadata(path).map(|m| m.len() == bytes).unwrap_or(false)
 }
 
-/// The understanding model (ls-intent): Loner-Strike's fine-tune of Gemma 3 270M, on its mirror
-/// (models/GEMMA-NOTICE.txt beside it: Gemma's terms)
-const INTENT_URL: &str = "https://dl.lonerstrike.com/models/gemma3-270m-ls-intent-1-Q4_K_M.gguf";
-const INTENT_SHA: &str = "e550a1cbe3d84a3448194c4080a54c58c84d25fce0bfad4b4ca38d4f13b0fa50";
-const INTENT_FILE: &str = "gemma3-270m-ls-intent-1-Q4_K_M.gguf";
-pub const INTENT_BYTES: u64 = 368_458_496;
 const OUT_LOG: &str = "loner-strike-voice.log";
 /// ls-voice listens this far above its server's port, on 127.0.0.1 (27016 -> 27616)
 const FEED_OFFSET: u16 = 600;
@@ -212,20 +206,17 @@ pub(crate) fn model() -> PathBuf {
     dir().join(prefs().speech().file)
 }
 
-pub(crate) fn intent_model() -> PathBuf {
-    dir().join(INTENT_FILE)
+/// What a Linux server's voice is set up with now: the language, the model, the order model.
+fn applied_key() -> String {
+    format!("{}{}", prefs().key(), if crate::orders::offered() { "+orders" } else { "" })
 }
 
 /// What the current choice needs that isn't here yet: (url, sha256, what it is, where, bytes).
-/// The understanding model is for English only.
 fn missing(p: &Prefs) -> Vec<(&'static str, &'static str, &'static str, PathBuf, u64)> {
     let m = p.speech();
     let mut v = Vec::new();
     if !whole(&dir().join(m.file), m.bytes) {
         v.push((m.url, m.sha, "the speech model", dir().join(m.file), m.bytes));
-    }
-    if p.lang() == "en" && !whole(&intent_model(), INTENT_BYTES) {
-        v.push((INTENT_URL, INTENT_SHA, "the understanding model", intent_model(), INTENT_BYTES));
     }
     v
 }
@@ -240,9 +231,9 @@ pub fn model_bytes() -> u64 {
     let p = prefs();
     let left: u64 = missing(&p).iter().map(|m| m.4).sum();
     if left > 0 {
-        left
+        left + crate::orders::extra_bytes()
     } else {
-        p.speech().bytes + if p.lang() == "en" { INTENT_BYTES } else { 0 }
+        p.speech().bytes
     }
 }
 
@@ -288,18 +279,6 @@ fn args(e: &Entry) -> Vec<String> {
         "--language".into(),
         prefs().lang().to_string(),
     ]
-    .into_iter()
-    // (the understanding model, when both it and its program are here: English only)
-    .chain(match program("ls-intent", "intent-agent") {
-        Some(p) if intent_model().is_file() && prefs().lang() == "en" => vec![
-            "--intent".to_string(),
-            p.to_string_lossy().into_owned(),
-            "--intent-model".to_string(),
-            intent_model().to_string_lossy().into_owned(),
-        ],
-        _ => vec![],
-    })
-    .collect()
 }
 
 // ---- on a Linux server ---------------------------------------------------------------------
@@ -309,14 +288,99 @@ const RES: &str = "linux/ls-voice/ls-voice";
 const BIN: &str = "loner-strike/bin/ls-voice";
 const INTENT_RES: &str = "linux/ls-intent/ls-intent";
 const INTENT_BIN: &str = "loner-strike/bin/ls-intent";
-const REMOTE_INTENT: &str = "loner-strike/voice/gemma3-270m-ls-intent-1-Q4_K_M.gguf";
 /// The models on the machine, shared by its servers
 const REMOTE_DIR: &str = "loner-strike/voice";
 /// Raised whenever the unit's text changes: a unit without it is written again
-const UNIT_REV: &str = "loner-strike voice unit 4";
+const UNIT_REV: &str = "loner-strike voice unit 5";
 
 pub fn unit(id: &str) -> String {
     format!("lonerstrike-{id}-voice")
+}
+
+/// The order model's service there (orders.rs), set up with voice when it's switched on
+fn orders_unit(id: &str) -> String {
+    format!("lonerstrike-{id}-orders")
+}
+
+/// The order model listens this far above its server's port, on 127.0.0.1 (27016 -> 27816)
+const ORDERS_OFFSET: u16 = 800;
+
+fn orders_cfg(e: &Entry) -> String {
+    format!("{}/{}/addons/amxmodx/data/gamemodes/orders-model.cfg", remote::server_dir(&e.id), e.game)
+}
+
+/// The order model on (its file, its service, and where it is for the game) or off. Voice works
+/// without it: what goes wrong here is said, and the rest goes on.
+fn orders_sh(e: &Entry, on: bool) -> String {
+    let (u, cfg, server) = (orders_unit(&e.id), orders_cfg(e), remote::unit(&e.id));
+    let off = format!("sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service; [ -f \"$HOME/{cfg}\" ] && echo 'gm_orders_model \"\"' > \"$HOME/{cfg}\" || true\n");
+    if !on {
+        return off;
+    }
+    format!(
+        r#"I="$HOME/{dir}/{file}"
+if [ "$(sha256sum "$I" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
+  echo "@@STEP intent"
+  rm -f "$I.part"; curl -fsSL --retry 3 -o "$I.part" "{url}" & CP=$!
+  while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$I.part" 2>/dev/null || echo 0) * 100 / {bytes} ))"; sleep 1; done
+  wait "$CP" || true
+  if [ "$(sha256sum "$I.part" 2>/dev/null | cut -c1-64)" = "{sha}" ]; then mv -f "$I.part" "$I"; else rm -f "$I.part"; fi
+fi
+if [ -f "$I" ]; then
+sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+[Unit]
+Description=Loner-Strike order model {id}
+After={server}.service
+PartOf={server}.service
+
+[Service]
+User=$(whoami)
+ExecStart=$HOME/{bin} --model $I --port {port} --threads 2 --gate {gate}
+Restart=always
+RestartSec=5
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=077
+TasksMax=64
+MemoryMax=1200M
+
+[Install]
+WantedBy={server}.service
+EOF
+sudo systemctl daemon-reload
+sudo systemctl enable {u} >/dev/null 2>&1
+echo 'gm_orders_model "127.0.0.1:{port}"' > "$HOME/{cfg}"
+if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
+else
+{off}fi
+"#,
+        dir = REMOTE_DIR,
+        file = crate::orders::SMALL.file,
+        sha = crate::orders::SMALL.sha,
+        url = crate::orders::SMALL.url,
+        bytes = crate::orders::SMALL.bytes,
+        gate = crate::orders::SMALL.gate,
+        id = e.id,
+        bin = INTENT_BIN,
+        port = e.port.saturating_add(ORDERS_OFFSET),
+    )
 }
 
 /// A Linux program as the app ships it, checked against its sha256 (sha256, bytes).
@@ -356,7 +420,7 @@ fn send_program(r: &RemoteInfo, bin: &str, sha: &str, bytes: &[u8]) -> Result<()
 
 /// The models (downloaded there, checked), and the service: on with the server, or off. `p`:
 /// the language and model it hears with.
-fn remote_sh(e: &Entry, on: bool, p: &Prefs) -> String {
+fn remote_sh(e: &Entry, on: bool, p: &Prefs, orders: bool) -> String {
     let u = unit(&e.id);
     if !on {
         return format!(
@@ -365,35 +429,13 @@ fn remote_sh(e: &Entry, on: bool, p: &Prefs) -> String {
              sudo -n systemctl disable --now {u} >/dev/null 2>&1; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload\n\
              [ -e /etc/systemd/system/{u}.service ] && fail \"Its service couldn't be removed.\"\n\
              # (the models go when no server on the machine uses them)\n\
-             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_INTENT}\"\necho \"@@STEP off\"\n"
+             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_DIR}/\"*.gguf\n{orders_off}echo \"@@STEP off\"\n",
+            orders_off = orders_sh(e, false),
         );
     }
     let server = remote::unit(&e.id);
     let pw = format!("{}/{}/addons/amxmodx/data/gamemodes/{}", remote::server_dir(&e.id), e.game, crate::gamesecrets::PANEL_RCON);
     let m = p.speech();
-    // (the understanding model: English only)
-    let english = p.lang() == "en";
-    let intent_sh = if english {
-        format!(
-            r#"I="$HOME/{intent}"
-if [ "$(sha256sum "$I" 2>/dev/null | cut -c1-64)" != "{isha}" ]; then
-  echo "@@STEP intent"
-  rm -f "$I.part"; curl -fsSL --retry 3 -o "$I.part" "{iurl}" & CP=$!
-  while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$I.part" 2>/dev/null || echo 0) * 100 / {ibytes} ))"; sleep 1; done
-  wait "$CP" || fail "Couldn't download the understanding model."
-  [ "$(sha256sum "$I.part" | cut -c1-64)" = "{isha}" ] || {{ rm -f "$I.part"; fail "The understanding model didn't download whole."; }}
-  mv -f "$I.part" "$I"
-fi
-"#,
-            intent = REMOTE_INTENT,
-            isha = INTENT_SHA,
-            iurl = INTENT_URL,
-            ibytes = INTENT_BYTES,
-        )
-    } else {
-        String::new()
-    };
-    let intent_args = if english { format!(" --intent $HOME/{INTENT_BIN} --intent-model $I") } else { String::new() };
     format!(
         r#"set -eu
 fail() {{ echo "@@FAIL $*"; exit 3; }}
@@ -411,7 +453,7 @@ if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The speech model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
-{intent_sh}install -d -m 755 "$HOME/{vdir}"
+install -d -m 755 "$HOME/{vdir}"
 sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
@@ -421,7 +463,7 @@ PartOf={server}.service
 
 [Service]
 User=$(whoami)
-ExecStart=$HOME/{bin} --feed {feed} --rcon-port {port} --rcon-password-file $HOME/{pw} --model $M --threads 2 --language {lang}{intent_args}
+ExecStart=$HOME/{bin} --feed {feed} --rcon-port {port} --rcon-password-file $HOME/{pw} --model $M --threads 2 --language {lang}
 Restart=always
 RestartSec=5
 Nice=10
@@ -459,7 +501,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable {u} >/dev/null 2>&1
 # (with the server running, now; otherwise it starts with it)
 if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
-echo "@@STEP ready"
+{orders_sh}echo "@@STEP ready"
 "#,
         model = format!("{REMOTE_DIR}/{}", m.file),
         sha = m.sha,
@@ -473,16 +515,15 @@ echo "@@STEP ready"
         pw = pw,
         vdir = format!("{}/{}/addons/amxmodx/data/gamemodes/lsvoice", remote::server_dir(&e.id), e.game),
         mbytes = m.bytes,
-        intent_sh = intent_sh,
-        intent_args = intent_args,
+        orders_sh = orders_sh(e, orders),
     )
 }
 
 /// What takes its service off the machine when the server is removed or rebuilt (in
 /// remote::remove's command; the shared model stays while another server uses it).
 pub fn remove_sh(id: &str) -> String {
-    let u = unit(id);
-    format!("sudo systemctl disable --now {u} >/dev/null 2>&1; sudo rm -f /etc/systemd/system/{u}.service; ")
+    let (u, o) = (unit(id), orders_unit(id));
+    format!("sudo systemctl disable --now {u} {o} >/dev/null 2>&1; sudo rm -f /etc/systemd/system/{u}.service /etc/systemd/system/{o}.service; ")
 }
 
 /// A Linux server's voice setup while it runs, for its AI & voice tab: the step ("connect",
@@ -514,10 +555,10 @@ fn set_step(id: &str, step: &str) {
     });
 }
 
-/// One file's percent as the percent of both downloads (the speech model comes first; no
-/// understanding model outside English).
-fn overall_percent(step: &str, pct: u64, p: &Prefs) -> u8 {
-    let (m, i) = (p.speech().bytes as f64, if p.lang() == "en" { INTENT_BYTES as f64 } else { 0.0 });
+/// One file's percent as the percent of both downloads (the speech model comes first, then the
+/// order model when it's switched on).
+fn overall_percent(step: &str, pct: u64, p: &Prefs, orders: bool) -> u8 {
+    let (m, i) = (p.speech().bytes as f64, if orders { crate::orders::SMALL.bytes as f64 } else { 0.0 });
     let f = pct.min(100) as f64 / 100.0;
     let v = if step == "intent" { (m + f * i) / (m + i) } else { f * m / (m + i) };
     (v * 100.0).round().min(100.0) as u8
@@ -526,19 +567,20 @@ fn overall_percent(step: &str, pct: u64, p: &Prefs) -> u8 {
 /// Voice on or off for a server on a Linux machine.
 fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String> {
     let p = prefs();
+    let orders = crate::orders::offered();
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let id = e.id.clone();
     if on {
         set_step(&id, "program");
         let (sha, bytes) = shipped(res, RES)?;
         send_program(r, BIN, &sha, &bytes)?;
-        if p.lang() == "en" {
+        if orders {
             let (sha, bytes) = shipped(res, INTENT_RES)?;
             send_program(r, INTENT_BIN, &sha, &bytes)?;
         }
     }
     let mut last = String::new();
-    let code = remote::exec_stream(r, "bash -s", remote_sh(e, on, &p).as_bytes(), |l| {
+    let code = remote::exec_stream(r, "bash -s", remote_sh(e, on, &p, orders).as_bytes(), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {
@@ -546,7 +588,7 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         } else if let Some(pct) = l.strip_prefix("@@PCT ").and_then(|v| v.trim().parse::<u64>().ok()) {
             with_setup(|m| {
                 if let Some(s) = m.get_mut(&id) {
-                    s.percent = Some(overall_percent(&s.step, pct, &p));
+                    s.percent = Some(overall_percent(&s.step, pct, &p, orders));
                 }
             });
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
@@ -846,10 +888,10 @@ fn status(e: &Entry) -> Value {
         "remote": e.remote.is_some(),
         "installing": INSTALLING.lock().unwrap().is_some(),
         "progress": *PROGRESS.lock().unwrap(),
-        "model_bytes": model_bytes(),
+        "model_bytes": if e.remote.is_some() { prefs().speech().bytes + if crate::orders::offered() { crate::orders::SMALL.bytes } else { 0 } } else { model_bytes() },
         "enabled": e.voice.enabled,
         // (a Linux server set up with another language or model than the one picked now)
-        "outdated": e.remote.is_some() && e.voice.enabled && e.voice.applied != prefs().key(),
+        "outdated": e.remote.is_some() && e.voice.enabled && e.voice.applied != applied_key(),
         "choice": choice_json(),
         "supported": true,
         "running": running,
@@ -944,7 +986,8 @@ fn install() -> Result<(), String> {
     let result = (|| {
         std::fs::create_dir_all(dir()).map_err(|err| crate::i18n::Msg::new("voice.couldntMakeFolderModels", "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.").arg("reason", &err).en())?;
         let need = missing(&prefs());
-        let whole = need.iter().map(|m| m.4).sum::<u64>().max(1) as f64;
+        let along = crate::orders::extra_bytes() as f64;
+        let whole = need.iter().map(|m| m.4).sum::<u64>().max(1) as f64 + along;
         let mut from = 0.0;
         for (url, sha, what, to, bytes) in need {
             let share = bytes as f64 / whole;
@@ -957,6 +1000,8 @@ fn install() -> Result<(), String> {
             }
             let _ = std::fs::remove_file(&got);
         }
+        // (the order model comes along: voice works without it)
+        crate::orders::fetch_along(&|n| *PROGRESS.lock().unwrap() = from + n as f64 / whole);
         Ok(())
     })();
     result
@@ -980,7 +1025,9 @@ fn uninstall() -> Result<(), String> {
             x.voice.enabled = false;
         }
     })?;
-    match std::fs::remove_dir_all(dir()) {
+    let gone = std::fs::remove_dir_all(dir());
+    crate::orders::drop_if_unused();
+    match gone {
         Ok(()) => Ok(()),
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
         Err(err) => Err(crate::i18n::Msg::new("voice.couldntDeleteTheModelsStop", "Couldn't delete the models ({{reason}}). Stop any server using voice and try again.").arg("reason", &err).en()),
@@ -1127,7 +1174,7 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             servers::edit(|l| {
                 if let Some(x) = l.iter_mut().find(|x| x.id == id) {
                     x.voice.enabled = req.enabled;
-                    x.voice.applied = if req.enabled { prefs().key() } else { String::new() };
+                    x.voice.applied = if req.enabled { applied_key() } else { String::new() };
                 }
             })?;
             return Ok(status(&entry(&id)?));
@@ -1219,28 +1266,29 @@ mod tests {
         e.remote = serde_json::from_value(json!({"host": "203.0.113.5", "key": "/k"})).unwrap();
         let en = Prefs::default();
         let base_en = speech_for("en", "base");
-        let on = remote_sh(&e, true, &en);
+        let on = remote_sh(&e, true, &en, true);
         assert!(on.contains("lonerstrike-a-voice.service") && on.contains("PartOf=lonerstrike-a.service"));
         assert!(on.contains("--feed 27617 --rcon-port 27017") && on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any"));
-        assert!(on.contains(base_en.sha) && on.contains(INTENT_SHA) && on.contains("# loner-strike voice unit 4") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
-        assert!(on.contains("--language en --intent $HOME/loner-strike/bin/ls-intent --intent-model $I"));
+        assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 5") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
+        assert!(on.contains("--language en\n") && on.contains("lonerstrike-a-orders.service") && on.contains("/ls-intent --model $I --port 27817 "), "{on}");
+        assert!(on.contains("gm_orders_model \"127.0.0.1:27817\"") && on.contains("data/gamemodes/orders-model.cfg"));
         assert!(on.contains("loner-strike/voice/ggml-base.en.bin"));
         // both downloads say how far they got, for the AI & voice tab
-        assert!(on.contains(&format!("* 100 / {} ))", base_en.bytes)) && on.contains(&format!("* 100 / {INTENT_BYTES} ))")), "{on}");
-        assert_eq!(overall_percent("model", 0, &en), 0);
-        assert_eq!(overall_percent("intent", 100, &en), 100);
-        assert!(overall_percent("intent", 0, &en) > 20 && overall_percent("intent", 0, &en) < 35);
-        let off = remote_sh(&e, false, &en);
+        assert!(on.contains(&format!("* 100 / {} ))", base_en.bytes)) && on.contains(&format!("* 100 / {} ))", crate::orders::SMALL.bytes)), "{on}");
+        assert_eq!(overall_percent("model", 0, &en, true), 0);
+        assert_eq!(overall_percent("intent", 100, &en, true), 100);
+        assert!(overall_percent("intent", 0, &en, true) > 20 && overall_percent("intent", 0, &en, true) < 35);
+        let off = remote_sh(&e, false, &en, true);
         assert!(off.contains("disable --now lonerstrike-a-voice") && off.contains("rm -f /etc/systemd/system/lonerstrike-a-voice.service"));
         assert!(off.contains("loner-strike/voice/\"ggml-*.bin"));
         // another language: the multilingual model, told the language, no understanding model
         let de = Prefs { lang: "de".into(), ..Default::default() };
-        let on = remote_sh(&e, true, &de);
+        let on = remote_sh(&e, true, &de, false);
         assert!(on.contains("loner-strike/voice/ggml-base.bin") && on.contains(speech_for("de", "base").sha));
-        assert!(on.contains("--threads 2 --language de\n") && !on.contains(INTENT_SHA) && !on.contains("--intent"), "{on}");
-        assert_eq!(overall_percent("model", 100, &de), 100);
+        assert!(on.contains("--threads 2 --language de\n") && !on.contains(crate::orders::SMALL.sha) && !on.contains("ls-intent"), "{on}");
+        assert_eq!(overall_percent("model", 100, &de, false), 100);
         let small = Prefs { lang: "pt-BR".into(), size: "small".into(), ..Default::default() };
-        assert!(remote_sh(&e, true, &small).contains("ggml-small-q5_1.bin") && remote_sh(&e, true, &small).contains("--language pt"));
+        assert!(remote_sh(&e, true, &small, false).contains("ggml-small-q5_1.bin") && remote_sh(&e, true, &small, false).contains("--language pt"));
     }
 
     #[test]
