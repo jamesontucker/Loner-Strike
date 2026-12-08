@@ -314,7 +314,7 @@ new g_Class[33] = { -1, ... }, bool:g_ClassDoor[33]    // the class it picked, a
 new g_Retry[33], g_Placed[33]                          // ways tried with the block it carries; blocks it put in this round
 new bool:g_FellBack[33]
 new Float:g_Post[33][3]                                // where it holds (prep and the fight)
-new Float:g_NextPower[33], Float:g_ReleaseAt, Float:g_PrepAt, g_LastResort
+new Float:g_NextPower[33], Float:g_ReleaseAt, Float:g_PrepAt, g_LastResort, bool:g_PutIn[33]
 
 #include <gm_botbuild_bases>
 
@@ -583,7 +583,7 @@ way_step(const Float:from[3], const Float:to[3], Float:out[3])
 			return
 		if (sb_shown(k))
 		{
-			sb_start_spot(SB_MAX + g_S, out)
+			sb_way_spot(g_S, out)
 			return
 		}
 		new Float:mid = door_mid()
@@ -633,6 +633,7 @@ go_to(id, Float:to[3])
 	{
 		new Float:me[3]
 		pev(id, pev_origin, me)
+		g_WayId = id
 		way_step(me, to, g_Step[id])
 	}
 	botnav_path_to(id, g_Step[id])
@@ -646,6 +647,7 @@ go_status(id)
 		return st
 	new Float:me[3], Float:step[3]
 	pev(id, pev_origin, me)
+	g_WayId = id
 	way_step(me, g_Goal[id], step)
 	new bool:last = dist2d(step, g_Goal[id]) < 1.0
 	if (dist2d(step, g_Step[id]) > 12.0 || (!last && st == BN_ARRIVED))
@@ -2063,6 +2065,9 @@ public bb_start_prep()
 	end_build()
 	if (!g_ActN)
 		return
+	arrayset(g_RpWho, 0, MAX_ACT)
+	arrayset(g_RpFails, 0, 33)
+	arrayset(g_PutIn, false, 33)
 	g_PrepAt = get_gametime()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
@@ -2136,7 +2141,7 @@ public bb_start_release()
 			continue
 		if (get_user_team(id) == USER_ZOMBIE)
 			zombie_spawned(id)
-		else if (!g_Told[id])
+		else
 			task_defend(id)
 		// (the shop opens with the fight: what each would get, a moment apart)
 		remove_task(id + TASK_SHOP)
@@ -2349,6 +2354,10 @@ public task_tick()
 			{
 				if (!sb_enter(id) && go_status(id) == BN_FAILED)
 					go_to(id, g_Goal[id])
+			}
+			else if (g_ActN && human_bot(id) && in_base(id) && now < g_Aside[id] && botnav_status(id) != BN_FAILED && botnav_status(id) != BN_ARRIVED)
+			{
+				// (in, and on its way out of the next one's)
 			}
 			else
 			{
@@ -3987,6 +3996,13 @@ public task_defend(id)
 			for (new i = 0; i < 2; i++)
 				spot[i] += random_float(-0.5, 0.5) * (g_PlotHi[k][i] - g_PlotLo[k][i] - 96.0)
 	}
+	// (till the fight starts, where the rest can get in past it)
+	if (bb_prep() && in_base(id) && !g_Plot[k] && room_spot(id, k, spot))
+	{
+		prio = 95
+		radius = 24.0
+		infl = 0
+	}
 	vec_copy(spot, g_Post[id])
 	// (into a plot by its door: walked there first, the brain takes over inside)
 	if (walk_in_time(id) && !in_base(id))
@@ -4024,6 +4040,13 @@ last_resort(id)
 	if (!bb_prep() || get_gametime() - g_PrepAt < (pPrep ? get_pcvar_float(pPrep) : 20.0) - 3.0)
 		return
 	new k = g_Act[g_S], Float:p[3], Float:lo[3], Float:hi[3], Float:f
+	if (!g_PutIn[id])
+	{
+		pev(id, pev_origin, p)
+		if (get_gametime() >= g_Aside[id])
+			dbg("%d: still out of base %d at %.0f %.0f %.0f: walked in %d, nav %d, step %.0f %.0f %.0f, turn %d", id, k, p[0], p[1], p[2], g_WalkIn[id], botnav_status(id), g_Step[id][0], g_Step[id][1], g_Step[id][2], g_RpWho[g_S] == id)
+		g_Aside[id] = get_gametime() + 5.0
+	}
 	for (new t = 0; t < 40; t++)
 	{
 		if (sb_is(k))
@@ -4055,7 +4078,9 @@ last_resort(id)
 		sb_replay_off(id)
 		engfunc(EngFunc_SetOrigin, id, p)
 		set_pev(id, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
-		g_LastResort++
+		if (!g_PutIn[id])
+			g_LastResort++
+		g_PutIn[id] = true
 		dbg("%d: put in base %d at %.0f %.0f %.0f", id, k, p[0], p[1], p[2])
 		return
 	}
@@ -4264,8 +4289,41 @@ class_level(id, cls)
 // (not the door's) fall back away from them, and the nearest with a frost grenade freezes the
 // hole. When it's been clear a while, back to their spots. Zombies piling into the door are
 // frozen there by a holder who has one
+new Float:g_Trail[33][10][3], g_TrailAt[33]
+
+breach_trail(k)
+{
+	new Float:p[3]
+	for (new z = 1; z <= MaxClients; z++)
+	{
+		if (!is_user_alive(z) || get_user_team(z) != USER_ZOMBIE)
+			continue
+		pev(z, pev_origin, p)
+		if (!base_has(k, p))
+			continue
+		new t[200], n
+		for (new i = 0; i < 10; i++)
+		{
+			new w = (g_TrailAt[z] + i) % 10
+			n += formatex(t[n], charsmax(t) - n, " %.0f,%.0f,%.0f", g_Trail[z][w][0], g_Trail[z][w][1], g_Trail[z][w][2])
+		}
+		log_amx("[botbuild] zombie %d into base %d:%s", z, k, t)
+	}
+}
+
 breach_tick(Float:now)
 {
+	static Float:trail
+	if (now >= trail && get_pcvar_num(g_pDebug))
+	{
+		trail = now + 0.4
+		for (new z = 1; z <= MaxClients; z++)
+			if (is_user_alive(z))
+			{
+				pev(z, pev_origin, g_Trail[z][g_TrailAt[z]])
+				g_TrailAt[z] = (g_TrailAt[z] + 1) % 10
+			}
+	}
 	static Float:next
 	if (now < next)
 		return
@@ -4291,6 +4349,8 @@ breach_tick(Float:now)
 				atDoor++
 		}
 		new bool:was = now < g_BreachUntil[g_S]
+		if (inside && now >= g_BreachUntil[g_S] && get_pcvar_num(g_pDebug))
+			breach_trail(k)
 		if (inside)
 		{
 			vec_copy(hole, g_BreachAt[g_S])

@@ -88,6 +88,8 @@ new g_SbPN[SB_ALL], Float:g_SbP[SB_ALL][SB_PATH][3], g_SbPF[SB_ALL][SB_PATH]
 new g_RecWho, g_RecName[SB_NAME], g_RecN, Float:g_RecNext, Float:g_RecIn, bool:g_RecOut, Float:g_RecP[SB_REC][3], g_RecF[SB_REC]
 // bots doing it
 new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Float:g_RpNext[33], Float:g_RpGrav[33]
+new Float:g_RpLag[33], Float:g_RpTick[33]
+new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
 new g_RpDone[MAX_ACT][2], g_RpTries[MAX_ACT][2]        // (the log) tries and successes: zombies, builders
 new g_SbBad, bool:g_SbFull                             // lines left out of the player's own file; it had more than fit
@@ -120,6 +122,7 @@ new bool:g_SfMark, Float:g_SfMarkAt[3]
 // the base being saved
 new g_SvBN, g_SvM[SB_BLK], g_SvS[SB_BLK], Float:g_SvAt[SB_BLK][3], Float:g_SvSz[SB_BLK][3], bool:g_SvMore, g_SvName[SB_NAME]
 new g_SvWayN, Float:g_SvWay[SB_WAY][3], bool:g_SvDuck[SB_WAY]
+new Float:g_Aside[33]                                 // (getting out of the next one's way until then)
 new bool:g_Kept[33]                                  // (a builder bot that's in its base)
 new bool:g_DoorMark[33], Float:g_DoorAt[33][3]
 new g_MenuBase[33], g_MenuName[33][SB_NAME]
@@ -2148,7 +2151,7 @@ sb_way_step(k, const Float:from[3], const Float:to[3], Float:out[3])
 	if (g_SbPN[i])
 	{
 		if (!sb_inside(k, from))
-			sb_start_spot(i, out)
+			sb_way_spot(k - SBK, out)
 		return
 	}
 	vec_copy(to, there)
@@ -2502,8 +2505,9 @@ sb_replay(id, s, chance)
 	botnav_stop(id)
 	g_RpBase[id] = i
 	g_RpSlot[id] = s
-	g_RpAt[id] = get_gametime() + 0.4
+	g_RpAt[id] = get_gametime() + 0.25
 	g_RpMiss[id] = -1
+	g_RpLag[id] = g_RpTick[id] = 0.0
 	if (random_num(1, 100) > chance)
 	{
 		// (a miss: early in the jump - one that falls off the top falls in as often as out)
@@ -2525,7 +2529,7 @@ sb_replay_off(id)
 	g_RpTurn[g_RpSlot[id]] = get_gametime() + random_float(1.0, 3.0)
 	if (is_user_connected(id))
 		set_pev(id, pev_gravity, g_RpGrav[id] > 0.1 ? g_RpGrav[id] : 1.0)
-	g_RpNext[id] = get_gametime() + (get_user_team(id) == USER_ZOMBIE ? random_float(2.0, 5.0) : 0.8)
+	g_RpNext[id] = get_gametime() + (get_user_team(id) == USER_ZOMBIE ? random_float(2.0, 5.0) : 0.3)
 }
 
 // Somebody's on the way in already
@@ -2546,12 +2550,80 @@ bool:sb_try(id, s, chance)
 		return true
 	new i = sb_idx(s), Float:me[3], Float:now = get_gametime()
 	pev(id, pev_origin, me)
-	if (dist2d(me, g_SbP[i][0]) > 72.0 || floatabs(me[2] - g_SbP[i][0][2]) > 48.0 || !(pev(id, pev_flags) & FL_ONGROUND))
+	if (!(pev(id, pev_flags) & FL_ONGROUND))
 		return false
+	if (dist2d(me, g_SbP[i][0]) > 72.0 || floatabs(me[2] - g_SbP[i][0][2]) > 48.0)
+	{
+		// (a builder stopped half way over it: on from there)
+		if (get_user_team(id) != USER_HUMAN || now < g_RpNext[id] || sb_taken(s))
+			return false
+		for (new w = g_SbPN[i] - 2; w > 4; w--)
+			if (dist2d(me, g_SbP[i][w]) < 24.0 && floatabs(me[2] - g_SbP[i][w][2]) < 28.0)
+			{
+				sb_replay(id, s, 100)
+				g_RpAt[id] = now - w * SB_STEP
+				return true
+			}
+		return false
+	}
 	if (now < g_RpNext[id] || sb_taken(s))
 		return true
 	sb_replay(id, s, chance)
 	return true
+}
+
+// Whether it's this builder's turn at the way in: one at a time, the rest wait out of its way
+bool:sb_turn(id, s)
+{
+	new w = g_RpWho[s]
+	if (w != id && w && human_bot(w) && g_BotBase[w] == s && g_WalkIn[w] && g_RpFails[w] < 2)
+		return false
+	if (w == id && g_RpFails[id] < 2)
+		return true
+	// the nearest of those still out (not one who's just missed it twice, if there's another)
+	new Float:p[3], Float:best = 99999.0, i = sb_idx(s)
+	w = 0
+	for (new o = 1; o <= MaxClients; o++)
+	{
+		if (!human_bot(o) || g_BotBase[o] != s || !g_WalkIn[o])
+			continue
+		pev(o, pev_origin, p)
+		new Float:d = dist2d(p, g_SbP[i][0]) + g_RpFails[o] * 300.0
+		if (d < best)
+		{
+			best = d
+			w = o
+		}
+	}
+	if (w)
+		g_RpFails[w] = 0
+	g_RpWho[s] = w
+	return w == id
+}
+
+// Where to go for it: its start, or near it to wait
+sb_way_spot(s, Float:out[3])
+{
+	new i = sb_idx(s), id = g_WayId
+	sb_start_spot(i, out)
+	if (!id || !human_bot(id) || sb_turn(id, s))
+		return
+	new Float:dx = g_SbP[i][0][0] - g_SbP[i][min(8, g_SbPN[i] - 1)][0], Float:dy = g_SbP[i][0][1] - g_SbP[i][min(8, g_SbPN[i] - 1)][1]
+	new Float:l = floatmax(1.0, floatsqroot(dx * dx + dy * dy)), Float:p[3]
+	// (further out, to one side or the other; somewhere there's floor)
+	for (new t = 0; t < 4; t++)
+	{
+		new Float:side = (((id + t) & 1) ? 1.0 : -1.0) * (56.0 + 30.0 * ((id >> 1) & 1)), Float:back = 40.0 + 30.0 * ((id >> 2) & 1) - t * 10.0
+		p[0] = out[0] + (dx * back - dy * side) / l
+		p[1] = out[1] + (dy * back + dx * side) / l
+		p[2] = out[2]
+		new a = spot_area(p)
+		if (a >= 0 && g_DH[a] >= 0.0 && floatabs(g_Z[a] - out[2]) < 40.0)
+		{
+			vec_copy(p, out)
+			return
+		}
+	}
 }
 
 // A builder walked in at the prep (true: this does it now)
@@ -2560,7 +2632,11 @@ bool:sb_enter(id)
 	new k = g_Act[g_S]
 	if (!sb_shown(k))
 		return false
-	return sb_try(id, g_S, 70 + bot_skill(id) * 8)
+	if (g_RpBase[id] >= 0)
+		return true
+	if (sb_turn(id, g_S))
+		return sb_try(id, g_S, 92 + bot_skill(id) * 2)
+	return false
 }
 
 // A zombie whose target is a base with a way in someone showed: there, and its turn (false: another kind)
@@ -2699,6 +2775,13 @@ sb_replay_frame(id)
 	if (g_SbPN[i] < 2 || (g_RpMiss[id] >= 0 && t >= g_RpMiss[id]) || t >= g_SbPN[i] - 1)
 	{
 		new bool:in = t >= g_SbPN[i] - 1 && sb_in(i, me)
+		if (get_user_team(id) == USER_HUMAN)
+		{
+			dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2])
+			g_RpFails[id]++
+		}
+		if (in && get_user_team(id) == USER_HUMAN)
+			clear_landing(id)
 		if (in)
 			g_RpDone[g_RpSlot[id]][get_user_team(id) == USER_ZOMBIE ? 0 : 1]++
 		else
@@ -2718,9 +2801,31 @@ sb_replay_frame(id)
 	for (new j = 0; j < 3; j++)
 		to[j] = g_SbP[i][w][j] + (g_SbP[i][w + 1][j] - g_SbP[i][w][j]) * fr
 	new bool:same = ((g_SbPF[i][w] & 1) != 0) == ((pev(id, pev_flags) & FL_DUCKING) != 0)
+	// (held up, by somebody in the way mostly: it waits for them a moment, the ones who are over
+	// the worst of it have made it)
+	new Float:late = get_gametime() - g_RpTick[id]
+	g_RpTick[id] = get_gametime()
+	new bool:behind = dist2d(me, to) > 26.0 || (same && floatabs(me[2] - to[2]) > 26.0)
+	if (t > 4.0 && behind && late > 0.0 && late < 0.2 && g_RpLag[id] < 1.5)
+	{
+		g_RpLag[id] += late
+		g_RpAt[id] += late
+	}
+	else if (t > 4.0 && get_user_team(id) == USER_HUMAN && behind && w > g_SbPN[i] * 2 / 3 && sb_in(i, me))
+	{
+		g_RpDone[g_RpSlot[id]][1]++
+		clear_landing(id)
+		sb_replay_off(id)
+		return
+	}
 	// (stopped by somebody, or something that isn't as it was)
 	if (t > 4.0 && (dist2d(me, to) > 48.0 || (same && floatabs(me[2] - to[2]) > 40.0)))
 	{
+		if (get_user_team(id) == USER_HUMAN)
+		{
+			dbg("%d: way in, slot %d: stopped at step %.0f of %d, at %.0f %.0f %.0f, not %.0f %.0f %.0f, %s", id, g_RpSlot[id], t, g_SbPN[i], me[0], me[1], me[2], to[0], to[1], to[2], (pev(id, pev_flags) & FL_DUCKING) ? "ducked" : "up")
+			g_RpFails[id]++
+		}
 		sb_replay_off(id)
 		return
 	}
@@ -2748,6 +2853,60 @@ sb_replay_frame(id)
 	// (off the ground when they were, or the floor holds it)
 	if (t > 0.0 && !(g_SbPF[i][w] & 2))
 		set_pev(id, pev_flags, pev(id, pev_flags) & ~FL_ONGROUND)
+}
+
+// Where in base k to stand so the others get in: on its floor, clear of where the way in comes down
+// and of the rest (false: nowhere better than here)
+bool:room_spot(id, k, Float:spot[3])
+{
+	new s = g_BotBase[id], Float:land[3], Float:p[3], Float:q[3], Float:best = -1.0, Float:f
+	if (sb_shown(k))
+		vec_copy(g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] - 1], land)
+	else
+		op_point(g_DoorOp[s], door_mid(), 56.0, land)
+	for (new t = 0; t < 40; t++)
+	{
+		if (sb_is(k))
+			sb_spot(k, p)
+		else
+		{
+			if (g_RegN[k] <= 0)
+				return false
+			new a = g_Reg[k][random(g_RegN[k])]
+			if (g_X1[a] - g_X0[a] < 34.0 || g_Y1[a] - g_Y0[a] < 34.0)
+				continue
+			p[0] = random_float(g_X0[a] + 16.0, g_X1[a] - 16.0)
+			p[1] = random_float(g_Y0[a] + 16.0, g_Y1[a] - 16.0)
+			p[2] = g_Z[a] + 8.0
+		}
+		vec_copy(p, q)
+		q[2] += 34.0
+		if (!sf_hull(q, q, f, HULL_HUMAN))
+			continue
+		new Float:v = floatmin(140.0, dist2d(p, land))
+		for (new o = 1; o <= MaxClients; o++)
+			if (o != id && human_bot(o) && g_BotBase[o] == s && g_Kept[o])
+				v = floatmin(v, dist2d(p, g_Post[o]) * 2.0)
+		if (v > best)
+		{
+			best = v
+			vec_copy(p, spot)
+		}
+	}
+	return best > 0.0
+}
+
+// In: off the landing at once
+clear_landing(id)
+{
+	new Float:spot[3]
+	g_S = g_BotBase[id]
+	g_Kept[id] = true
+	if (!room_spot(id, g_Act[g_S], spot))
+		return
+	vec_copy(spot, g_Post[id])
+	botnav_path_to(id, spot)
+	g_Aside[id] = get_gametime() + 2.5
 }
 
 // ---- the bots' own bases: a hard door --------------------------------------------------------------
