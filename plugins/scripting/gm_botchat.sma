@@ -1730,7 +1730,8 @@ understand_read(id, msg[], len)
 	new folded[192]
 	copy(folded, charsmax(folded), msg)
 	utf8_fold(folded, charsmax(folded))
-	new l = detect_lang(id, msg, folded)
+	// ("simon" is Spanish for yes)
+	new l = contain(folded, "simon say") != -1 ? 0 : detect_lang(id, msg, folded)
 	if (lang_latin(l))
 		copy(msg, len, folded)
 	// (Greek asks with ";" - and the Greek question mark, U+037E)
@@ -10078,7 +10079,8 @@ new const LEX_FILL[][] = {
 	"a about already alright alrighty also am an and any anybody anyone are as at be better bit boss both boys bro can cmon common could does dude even for from gonna got had haha has",
 	"have he her hey his how i if ill im in into is it its just kinda lads lets like little lol made make makes man mate maybe me more much my needs of off oh ok okay on only onto our",
 	"people please probably real really sec second she should sir so some somebody someone soon sort still team than thank thanks the their these they think those to today too u uh um",
-	"us very wanna wants was we well which who why will would yeah yes yo you your yours" }
+	"us very wanna wants was we well which who why will would yeah yes yo you your yours",
+	"or else might skin skins gift die dies gonna youre yourself were theres dammit damn fuck fucking shit" }
 
 new Trie:g_Lex
 new g_ExplUsed, g_ExplAll                 // the last line read: meaningful words its orders explain, and all of them
@@ -10164,6 +10166,14 @@ words_explained(const c[], &used, &total)
 	}
 }
 
+// Every word of it
+bool:all_order(const c[])
+{
+	new used, total
+	words_explained(c, used, total)
+	return used == total
+}
+
 // Enough of it: two thirds (half of a very short one)
 bool:mostly_order(const c[])
 {
@@ -10198,7 +10208,7 @@ clause_intent(id, const c[], &arg, place[], plen)
 		place[0] = 0
 		return I_NONE
 	}
-	if (!it || g_LineLang || it == I_ROAST || it == I_PRAISE || it == I_KYS || (it == I_PLAY && arg == PL_SAY) || mostly_order(c))
+	if (!it || g_LineLang || it == I_ROAST || it == I_PRAISE || it == I_KYS || (it == I_PLAY && arg == PL_SAY) || (it == I_HOLD && word_in(c, "hold the") ? all_order(c) : mostly_order(c)))
 		return it
 	arg = 0
 	place[0] = 0
@@ -10974,6 +10984,21 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	}
 	g_LineThrow = false
 	g_LineTogether[0] = 0
+	// "split up, 2 a 2 b", "split up": some here, the rest there
+	if (word_in(rest, "split") && !g_LineLang && !word_in(rest, "dont") && !word_in(rest, "they") && !only_talk(rest) && g_SiteCount > 1)
+	{
+		new n2
+		for (new i = 0; rest[i]; i++)
+			if ('1' <= rest[i] <= '4' && equal(rest[i + 1], " a", 2) && !isalnum(rest[i + 3]))
+			{
+				n2 = rest[i] - '0'
+				break
+			}
+		if (n2)
+			formatex(rest, charsmax(rest), "%d of you go a, rest go b", n2)
+		else if (phrase_is(rest, "split up") || phrase_is(rest, "split") || phrase_is(rest, "lets split") || phrase_is(rest, "lets split up") || phrase_is(rest, "everyone split up") || phrase_is(rest, "guys split up"))
+			copy(rest, charsmax(rest), "half go a, rest go b")
+	}
 	strip_duration(rest, charsmax(rest))
 	replace_string(rest, charsmax(rest), " up and down", " updown")
 	replace_string(rest, charsmax(rest), "hide and seek", "hideandseek")

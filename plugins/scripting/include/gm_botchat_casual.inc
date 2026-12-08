@@ -9,6 +9,8 @@
  * (casual_release), the time asked, the round or the bot's death.
  */
 
+new Float:g_WallAt[33][3], Float:g_WallYaw[33], Float:g_WallIn[33]
+
 // Phrases and what they mean: anywhere in a clause ("give me some space guys"), or with a "=" in front
 // the whole of it ("=move"). On what's said and on what order_plain leaves of it
 new const CASUAL[][] =
@@ -72,12 +74,14 @@ new const CASUAL[][] =
 	"freeze when i look,statues game,play statues,weeping angel,weeping angels,dont move when i look,stop when i look",
 	"=copy,=mimic,=imitate",
 	"save your nades,save your grenades,keep your nades,keep your grenades,save your flashes,save your smokes,dont throw your,dont waste your nades,hold your nades,hold onto your nades,dont use your nades",
+	"fake plant,fake the plant,fake a plant,pretend to plant,act like youre planting,tap the bomb plant",
+	"fake defuse,fake the defuse,fake a defuse,pretend to defuse,tap the bomb,tap the defuse",
 	"rate my shot,rate that,rate my aim,how was that shot,rate that shot,rate my play"
 }
 new const CASUAL_PL[] = { PL_WALK, PL_RUN, PL_SPACE, PL_HOLDFIRE, PL_FREEFIRE, PL_SAVE, PL_KILL, PL_LEAVEHIM, PL_CLUTCH, PL_KNIFEHIM, PL_PROTECT, PL_SIL_ON, PL_SIL_OFF,
 	PL_ARMOR, PL_KIT, PL_NOAWP, PL_PISTOL, PL_RIFLE, PL_SNIPER, PL_SHOTGUN, PL_SMG, PL_PRIMARY, PL_WAITFLASH, PL_BEHIND, PL_LEAVEBOMB, PL_NOPLANT, PL_MOVE, PL_POINT, PL_WATCH,
 	PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB, PL_COPY, PL_STATUE, PL_VIP, PL_SURROUND, PL_CHASE, PL_RUNAWAY, PL_MARCH, PL_MOONWALK, PL_TOWER, PL_LIGHT_ON, PL_LIGHT_OFF,
-	PL_DISCO, PL_TBAG, PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_WAITGO, PL_HURT, PL_STOPDEF, PL_TURN, PL_ATTEND, PL_STRAT, PL_WALL, PL_STATUES, PL_COPYBOT, PL_KEEPNADES, PL_RATE }
+	PL_DISCO, PL_TBAG, PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_WAITGO, PL_HURT, PL_STOPDEF, PL_TURN, PL_ATTEND, PL_STRAT, PL_WALL, PL_STATUES, PL_COPYBOT, PL_KEEPNADES, PL_FAKEPLANT, PL_FAKEDEF, PL_RATE }
 
 // Team talk and what it comes to: "phrases>order", "=" for the whole clause
 new const SYNONYM[][] =
@@ -509,7 +513,8 @@ bool:play_unfit(b, id, what)
 		case PL_SHOTGUN: return !user_has_weapon(b, CSW_M3) && !user_has_weapon(b, CSW_XM1014)
 		case PL_SMG: return !user_has_weapon(b, CSW_MP5NAVY) && !user_has_weapon(b, CSW_P90) && !user_has_weapon(b, CSW_UMP45) && !user_has_weapon(b, CSW_MAC10) && !user_has_weapon(b, CSW_TMP)
 		case PL_SIL_ON, PL_SIL_OFF: return !user_has_weapon(b, CSW_M4A1) && !user_has_weapon(b, CSW_USP)
-		case PL_NOPLANT: return !user_has_weapon(b, CSW_C4)
+		case PL_NOPLANT, PL_FAKEPLANT: return !user_has_weapon(b, CSW_C4)
+		case PL_FAKEDEF: return get_user_team(b) != 2 || !g_BombPlanted
 		case PL_TURN: return entity_dist(b, id) > 1200.0
 		case PL_GETBOMB: return get_user_team(b) != 1
 		case PL_SPACE: return entity_dist(b, id) > 600.0
@@ -713,6 +718,20 @@ play_do(b, id, what, who, nth)
 			server_cmd("ls_bot %d release bc", b)
 		}
 		case PL_NOPLANT: g_PlNoPlant[b] = now + 40.0
+		case PL_FAKEPLANT, PL_FAKEDEF:
+		{
+			if (play_unfit(b, id, what))
+				return
+			copy_hook()
+			g_FakeUse[b] = what == PL_FAKEPLANT ? 1 : 2
+			g_FakeFrom[b] = g_FakeOff[b] = 0.0
+			g_PlNoPlant[b] = 0.0
+			if (what == PL_FAKEPLANT)
+				req_set(b, id, I_PLANT, 0, "", true, false, false, 1)
+			else
+				req_set(b, id, I_GOTO, SPOT_BOMB, "", true, false, false, 1)
+			req_attempt(b)
+		}
 		case PL_POINT:
 		{
 			req_set(b, id, I_PLAY, what, "", true, false, false, 1)
@@ -768,11 +787,12 @@ play_do(b, id, what, who, nth)
 			p[0] = at[0] - fwd[1] * k
 			p[1] = at[1] + fwd[0] * k
 			p[2] = at[2] + 8.0
-			if (!walkable_near(p, at, g_ReqTo[b]))
-				g_ReqTo[b] = at
-			req_set(b, id, I_GOTO, SPOT_PLACE, "", true, false, false, 1)
-			req_do(b, id, I_GOTO, SPOT_PLACE)
-			watch_start(b)
+			if (!walkable_near(p, at, g_WallAt[b]))
+				g_WallAt[b] = at
+			req_set(b, id, I_PLAY, what, "", true, false, false, 1)
+			g_PlVipUntil[b] = play_until(45.0)
+			g_WallYaw[b] = ang[1]
+			wall_step(b)
 		}
 		case PL_STATUE:
 		{
@@ -933,6 +953,26 @@ vip_step(b)
 	}
 }
 
+// Its place in the wall: there, then still, looking the way the person was
+wall_step(b)
+{
+	new Float:o[3]
+	pev(b, pev_origin, o)
+	o[2] = g_WallAt[b][2]
+	// (the last steps are fw_copy_cmd's: going somewhere ends a few steps short of it)
+	if (get_distance_f(o, g_WallAt[b]) < 200.0)
+	{
+		copy_hook()
+		g_WallIn[b] = get_gametime() + 1.6
+	}
+	else
+	{
+		server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", b, g_WallAt[b][0], g_WallAt[b][1], g_WallAt[b][2])
+		return
+	}
+	server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1.6", b, o[0] + floatcos(g_WallYaw[b], degrees) * 500.0, o[1] + floatsin(g_WallYaw[b], degrees) * 500.0, o[2] + 17.0)
+}
+
 // Once a second, every slot
 casual_tick(b, Float:now)
 {
@@ -998,6 +1038,11 @@ casual_tick(b, Float:now)
 		new bool:there = id >= 1 && id <= MaxClients && is_user_alive(id)
 		switch (g_ReqArg[b])
 		{
+			case PL_WALL:
+				if (now > g_PlVipUntil[b])
+					casual_end(b)
+				else
+					wall_step(b)
 			case PL_VIP, PL_PROTECT, PL_SURROUND:
 				if (now > g_PlVipUntil[b] || g_PlVip[b] < 1 || !is_user_alive(g_PlVip[b]))
 					casual_end(b)
@@ -1329,7 +1374,7 @@ casual_hurt(b)
 
 #define COPY_N 64
 new g_CopyBtn[33][COPY_N], Float:g_CopyFwd[33][COPY_N], Float:g_CopySide[33][COPY_N], Float:g_CopyAng[33][COPY_N][3], Float:g_CopyAt[33][COPY_N], g_CopyPos[33], Float:g_CopyDelay[33]
-new g_CopySlot[33], Float:g_CopyCome[33], g_CopyHook, g_CopyGun[33], g_DuckLeft[33], Float:g_DuckNext[33]
+new g_CopySlot[33], Float:g_CopyOff[33][2], Float:g_CopyHop[33], Float:g_CopyCome[33], g_CopyHook, g_CopyGun[33], g_DuckLeft[33], Float:g_DuckNext[33]
 
 copy_hook()
 {
@@ -1351,6 +1396,23 @@ copy_start(b, id)
 	g_CopySlot[b] = n
 	g_CopyCome[b] = get_gametime() + 6.0
 	copy_gather(b)
+}
+
+// Near enough to be copying them: in sight, or right by them
+bool:copy_near(id, of, Float:far)
+{
+	new Float:d = entity_dist(id, of)
+	return d < 160.0 || (d < far && ExecuteHam(Ham_FVisible, id, of))
+}
+
+// Where it stands beside them, from here on
+copy_place(id, of)
+{
+	new Float:me[3], Float:h[3]
+	pev(id, pev_origin, me)
+	pev(of, pev_origin, h)
+	for (new k = 0; k < 2; k++)
+		g_CopyOff[id][k] = floatclamp(me[k] - h[k], -170.0, 170.0)
 }
 
 // Over to its place: rows of three behind whoever it copies, so there's room to do as they do
@@ -1385,6 +1447,46 @@ copy_duck(b, n)
 	copy_hook()
 	g_DuckLeft[b] = n
 	g_DuckNext[b] = get_gametime() + 0.25
+}
+
+// A fake plant or defuse: begun (the beeps give it away), let go of for a moment to catch whoever
+// comes, then for real
+fake_use(id, uc, Float:now)
+{
+	new key = g_FakeUse[id] == 1 ? IN_ATTACK : IN_USE, btn = get_uc(uc, UC_Buttons)
+	if (g_FakeOff[id] > 0.0)
+	{
+		if (now > g_FakeOff[id])
+		{
+			g_FakeUse[id] = 0
+			return FMRES_IGNORED
+		}
+		// (a fight in the meantime: its gun's its own)
+		if (bot_target(id) && get_user_weapon(id) != CSW_C4)
+			return FMRES_IGNORED
+		set_uc(uc, UC_Buttons, btn & ~key)
+		return FMRES_HANDLED
+	}
+	new bool:at = (btn & key) && (g_FakeUse[id] == 1 ? get_user_weapon(id) == CSW_C4 : g_BombPlanted)
+	if (at && g_FakeUse[id] == 2)
+	{
+		new Float:b[3], Float:me[3]
+		pev(id, pev_origin, me)
+		at = bomb_spot(b) && get_distance_f(b, me) < 120.0
+	}
+	if (!at)
+		g_FakeFrom[id] = 0.0
+	else if (g_FakeFrom[id] <= 0.0)
+		g_FakeFrom[id] = now
+	else if (now - g_FakeFrom[id] > 1.0)
+	{
+		g_FakeOff[id] = now + 2.5
+		set_uc(uc, UC_Buttons, btn & ~key)
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] fake %d bot=%d let go", g_FakeUse[id], id)
+		return FMRES_HANDLED
+	}
+	return FMRES_IGNORED
 }
 
 public fw_copy_cmd(id, uc, seed)
@@ -1429,6 +1531,31 @@ public fw_copy_cmd(id, uc, seed)
 		set_uc(uc, UC_Buttons, (g_DuckLeft[id] & 1) ? btn | IN_DUCK : btn & ~IN_DUCK)
 		return FMRES_HANDLED
 	}
+	if (g_FakeUse[id] && is_user_alive(id))
+		return fake_use(id, uc, now)
+	if (g_WallIn[id] > now && is_user_alive(id) && !bot_target(id))
+	{
+		new Float:me[3], Float:y = g_WallYaw[id], Float:cy = floatcos(y, degrees), Float:sy = floatsin(y, degrees), Float:ang[3]
+		pev(id, pev_origin, me)
+		new Float:dx = g_WallAt[id][0] - me[0], Float:dy = g_WallAt[id][1] - me[1], Float:out = floatsqroot(dx * dx + dy * dy)
+		new Float:sp = out < 8.0 ? 0.0 : floatmin(250.0, 40.0 + out * 4.0)
+		if (out > 0.0)
+		{
+			dx = dx / out * sp
+			dy = dy / out * sp
+		}
+		ang[1] = y
+		new Float:f = dx * cy + dy * sy, Float:sd = dx * sy - dy * cy
+		if (sp > 0.0 && copy_drop(id, y, f, sd))
+			f = sd = 0.0
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK))
+		set_uc(uc, UC_ForwardMove, f)
+		set_uc(uc, UC_SideMove, sd)
+		set_uc(uc, UC_ViewAngles, ang)
+		set_pev(id, pev_v_angle, ang)
+		set_pev(id, pev_angles, ang)
+		return FMRES_HANDLED
+	}
 	new of = g_CopyOf[id]
 	if (!of)
 		return FMRES_IGNORED
@@ -1440,14 +1567,22 @@ public fw_copy_cmd(id, uc, seed)
 	if (bot_target(id) || now - g_FightAt[id] < 1.5 || g_Freeze || g_BombPlanted)
 		return FMRES_IGNORED
 	// (still getting to its place)
-	if (g_CopyCome[id] > now)
+	if (g_CopyCome[id] > 0.0)
 	{
-		if (entity_dist(id, of) > 260.0)
+		if (!copy_near(id, of, 420.0))
+		{
+			if (now > g_CopyCome[id])
+			{
+				g_CopyCome[id] = now + 2.0
+				copy_gather(id)
+			}
 			return FMRES_IGNORED
+		}
 		g_CopyCome[id] = 0.0
+		copy_place(id, of)
 		server_cmd("ls_bot %d release bc", id)
 	}
-	else if (entity_dist(id, of) > 600.0)
+	else if (!copy_near(id, of, 800.0))
 	{
 		g_CopyCome[id] = now + 5.0
 		copy_gather(id)
@@ -1473,8 +1608,36 @@ public fw_copy_cmd(id, uc, seed)
 			|| (t >= 1 && t <= MaxClients && get_user_team(t) == get_user_team(id) && get_cvar_num("mp_friendlyfire")))
 			btn &= ~(IN_ATTACK | IN_ATTACK2)
 	}
-	if ((f != 0.0 || sd != 0.0) && copy_drop(id, ang[1], f, sd))
+	// its place (where it stood beside them when it started) kept as they go: the same way they look,
+	// walking over to it when a wall or a late start has put it out
+	new Float:me[3], Float:h[3], Float:dx, Float:dy
+	pev(id, pev_origin, me)
+	pev(of, pev_origin, h)
+	dx = h[0] + g_CopyOff[id][0] - me[0]
+	dy = h[1] + g_CopyOff[id][1] - me[1]
+	new Float:out = floatsqroot(dx * dx + dy * dy)
+	if (out > 40.0)
+	{
+		new Float:sp = floatmin(250.0, 60.0 + out * 4.0), Float:cy = floatcos(ang[1], degrees), Float:sy = floatsin(ang[1], degrees)
+		dx = dx / out * sp
+		dy = dy / out * sp
+		f = dx * cy + dy * sy
+		sd = dx * sy - dy * cy
+	}
+	// (off a ledge only after them)
+	if ((f != 0.0 || sd != 0.0) && me[2] - h[2] < 50.0 && copy_drop(id, ang[1], f, sd))
 		f = sd = 0.0
+	// (up a ledge on the way: the hop they did there, or its own)
+	else if (out > 60.0 && (pev(id, pev_flags) & FL_ONGROUND) && now - g_CopyHop[id] > 0.7)
+	{
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		if (v[0] * v[0] + v[1] * v[1] < 400.0)
+		{
+			g_CopyHop[id] = now
+			btn |= IN_JUMP
+		}
+	}
 	set_uc(uc, UC_Buttons, btn)
 	set_uc(uc, UC_ForwardMove, f)
 	set_uc(uc, UC_SideMove, sd)
@@ -2081,7 +2244,7 @@ bool:simon_heard(id, const msg[], bool:team)
 		if (g_SimonBy != id)
 			arrayset(g_SimonOut, false, sizeof g_SimonOut)
 		g_SimonBy = id
-		g_SimonUntil = now + 60.0
+		g_SimonUntil = now + 25.0
 		new rest[128], text[160]
 		copy(rest, charsmax(rest), msg[at + 10])
 		trim(rest)
@@ -2123,7 +2286,7 @@ bool:simon_heard(id, const msg[], bool:team)
 	new list[3], args[3], places[3][32], targets[3][4], nt[3]
 	if (!parse_intents(id, msg, list, args, places, targets, nt) || !(fun_request(list[0]) || list[0] == I_PLAY || list[0] == I_COME || list[0] == I_HOLD))
 		return false
-	g_SimonUntil = now + 60.0
+	g_SimonUntil = now + 25.0
 	new out
 	for (new b = 1; b <= MaxClients; b++)
 	{
