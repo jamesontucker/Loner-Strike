@@ -10,6 +10,12 @@
  *
  * Human seekers are unaffected: this only changes what bots notice.
  *
+ * hns_stealth_look (native): the same rule for a hiding spot, so hidenseek.sma's seekers count a dark spot
+ * looked at only once they'd have made out someone crouched there.
+ *
+ * A bot's light level comes from the bot brain (the engine gives a bot 0: every bot hider was "in the dark"
+ * in the brightest yard); a spot's too (ls_light).
+ *
  * Cvars:
  *   hns_bot_stealth        1     on/off
  *   hns_bot_stealth_dark   40    how dark (the engine's light level, 0-255) a spot must be
@@ -25,7 +31,13 @@
 #include <amxmodx>
 #include <fakemeta>
 native people_get(id, const key[]);
-public plugin_natives() { set_native_filter("NativeFilter"); }
+public plugin_natives() {
+	set_native_filter("NativeFilter");
+	// hidenseek.sma's seekers: whether a spot they look at is really looked at (a crouched hider in the
+	// dark there would have been made out), by the same rule as here
+	register_library("hns_bot_stealth");
+	register_native("hns_stealth_look", "NativeLook");
+}
 public NativeFilter(const name[], index, trap) { return trap ? PLUGIN_CONTINUE : PLUGIN_HANDLED; }
 
 #define TICK          0.1
@@ -37,6 +49,7 @@ new g_pOn, g_pDark, g_pNear, g_pLook;
 new bool:g_bSet[ 33 ];            // we set FL_NOTARGET on this player (never touch it otherwise)
 new Float:g_fShownUntil[ 33 ];
 new g_iMaxPlayers;
+new Trie:g_tLight;                // each spot's light level (the bot brain's ls_light: the map's lightmap there)
 
 public plugin_init( ) {
 	register_plugin( "HNS Bot Stealth", "1.0", "Loner-Strike" );
@@ -51,6 +64,31 @@ public plugin_init( ) {
 	register_event( "HLTV", "EventNewRound", "a", "1=0", "2=0" );
 	register_event( "DeathMsg", "EventDeath", "a" );
 	set_task( TICK, "TaskThink", _, _, _, "b" );
+}
+
+public plugin_cfg( ) {
+	g_tLight = TrieCreate( );
+}
+
+// How lit a hiding spot is (0-255), asked of the bot brain once a spot (ls_light reads the map's lightmap;
+// the engine has nothing for a spot, and gives a bot 0 for itself). No brain that knows: 255, as lit
+SpotLight( const Float:fSpot[ 3 ] ) {
+	new sKey[ 40 ], iLight;
+	formatex( sKey, charsmax( sKey ), "%d %d %d", floatround( fSpot[ 0 ] ), floatround( fSpot[ 1 ] ), floatround( fSpot[ 2 ] ) );
+	if( TrieGetCell( g_tLight, sKey, iLight ) )
+		return iLight;
+	iLight = 255;
+	new pLight = get_cvar_pointer( "ls_light" );
+	if( pLight ) {
+		set_pcvar_num( pLight, -1 );
+		server_cmd( "ls_light %.0f %.0f %.0f", fSpot[ 0 ], fSpot[ 1 ], fSpot[ 2 ] + 8.0 );
+		server_exec( );
+		iLight = get_pcvar_num( pLight );
+		if( iLight < 0 )
+			iLight = 255;
+	}
+	TrieSetCell( g_tLight, sKey, iLight );
+	return iLight;
 }
 
 public plugin_end( ) {
@@ -163,14 +201,44 @@ public TaskThink( ) {
 // A seeker looking this way makes out the shape: per tenth of a second, likelier the nearer (fFar: 0 right
 // there, 1 at the limit), the straighter it looks and the better it is
 bool:Notices( seeker, const Float:fAt[ 3 ], bool:bCrouched, Float:fFar ) {
+	return random_float( 0.0, 1.0 ) < TickChance( seeker, fAt, bCrouched, fFar );
+}
+
+Float:TickChance( seeker, const Float:fAt[ 3 ], bool:bCrouched, Float:fFar ) {
 	new Float:fOff = LookOff( seeker, fAt, bCrouched );
-	if( fOff > 35.0 )
-		return false;
+	if( fOff > 35.0 || fFar >= 1.0 )
+		return 0.0;
 	new skill = LibraryExists( "gm_people", LibType_Library ) ? people_get( seeker, "skill" ) : -1;
 	new Float:fSkill = skill < 0 ? 0.5 : float( clamp( skill, 0, 3 ) ) / 3.0;
 	new Float:fNear = 1.0 - fFar;
-	new Float:fChance = fNear * fNear * ( 1.0 - fOff / 35.0 ) * ( 0.08 + 0.17 * fSkill );
-	return random_float( 0.0, 1.0 ) < fChance;
+	return fNear * fNear * ( 1.0 - fOff / 35.0 ) * ( 0.08 + 0.17 * fSkill );
+}
+
+// hns_stealth_look(seeker, const Float:spot[3], Float:secs): the chance this seeker, looking the way it
+// does now for that long, makes out someone crouched still at a hiding spot (its floor): 1 when the spot
+// is lit (nothing hides him there), stealth is off or the seeker's right by it; 0 out of its view
+public Float:NativeLook( plugin, params ) {
+	new seeker = get_param( 1 );
+	new Float:fSpot[ 3 ];
+	get_array_f( 2, fSpot, 3 );
+	new Float:fSecs = get_param_f( 3 );
+	if( !get_pcvar_num( g_pOn ) || seeker < 1 || seeker > g_iMaxPlayers || !is_user_alive( seeker ) )
+		return 1.0;
+	// (where a crouched hider's origin would be)
+	new Float:fAt[ 3 ];
+	fAt[ 0 ] = fSpot[ 0 ]; fAt[ 1 ] = fSpot[ 1 ]; fAt[ 2 ] = fSpot[ 2 ] + 18.0;
+	new Float:fMe[ 3 ];
+	pev( seeker, pev_origin, fMe );
+	new Float:fDist = get_distance_f( fMe, fAt );
+	if( fDist < get_pcvar_float( g_pNear ) )
+		return 1.0;
+	if( SpotLight( fSpot ) >= get_pcvar_num( g_pDark ) + CROUCH_BONUS )
+		return 1.0;
+	new Float:fLimit = get_pcvar_float( g_pLook ) * 0.75;
+	new Float:p = TickChance( seeker, fAt, true, fDist / fLimit );
+	if( p <= 0.0 )
+		return 0.0;
+	return 1.0 - floatpower( 1.0 - p, fSecs / TICK );
 }
 
 // How far off where the seeker looks this spot is (degrees; 999 when something's in the way)
