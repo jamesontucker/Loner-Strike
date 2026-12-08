@@ -1,7 +1,6 @@
 //! The map simulator with a map's plans (docs/notes/Tactics.md): bots play a plan (or the playbook, or
 //! none) on each side for so many rounds. The bot brain runs it (`ls_plan sim`) and prints a line a
-//! round (`LS_PLANSIM {...}`), read here for the report. Outside a simulation the same line is
-//! `LS_PLANROUND`, in a server's logs: a plan's record.
+//! round (`LS_PLANSIM {...}`), read here for the report. (A plan's record in games is tacticsmap.rs's.)
 
 use crate::goldsrc::nav::Nav;
 use crate::tools::tactics::format::{bad_name, plain, Tactics};
@@ -86,16 +85,16 @@ pub fn seen(text: &str) -> Seen {
     let (mut at, mut done) = (None, false);
     let mut pos = 0;
     for l in text.split_inclusive('\n') {
-        if said(l, "LS_PLANSIM_START", false).is_some() {
+        if said(l, "LS_PLANSIM_START").is_some() {
             (at, done) = (Some(pos), false);
         }
-        done |= said(l, "LS_PLANSIM_END", false).is_some();
+        done |= said(l, "LS_PLANSIM_END").is_some();
         pos += l.len();
     }
     match at {
         None => Seen::No,
         Some(_) if done => Seen::Done,
-        Some(at) => Seen::Going(rounds(&text[at..], "LS_PLANSIM", false).len() as u32),
+        Some(at) => Seen::Going(rounds(&text[at..], "LS_PLANSIM").len() as u32),
     }
 }
 
@@ -151,33 +150,31 @@ pub struct PlanReport {
 }
 
 /// The rounds in a log's text, each once (the console is written to more than one file).
-fn rounds(text: &str, word: &str, stamped: bool) -> BTreeMap<u32, RoundLine> {
-    lines(text, word, stamped).map(|r| (r.round, r)).collect()
+fn rounds(text: &str, word: &str) -> BTreeMap<u32, RoundLine> {
+    lines(text, word).map(|r| (r.round, r)).collect()
 }
 
 /// The JSON after a marker the brain itself printed: the line starts with it, or with the engine's
-/// own "L 12/07/2026 - 10:00:00: " and then it (`stamped`: only so). Anywhere else in a line it's
-/// what someone said, or a name.
-fn said<'a>(line: &'a str, word: &str, stamped: bool) -> Option<&'a str> {
+/// own "L 12/07/2026 - 10:00:00: " and then it. Anywhere else in a line it's what someone said, or a name.
+fn said<'a>(line: &'a str, word: &str) -> Option<&'a str> {
     let is_stamp = |b: &[u8]| b.iter().zip(b"L 00/00/0000 - 00:00:00: ").all(|(c, w)| if *w == b'0' { c.is_ascii_digit() } else { c == w });
     let line = match line.as_bytes().get(..25) {
         Some(b) if is_stamp(b) => line.get(25..)?,
-        _ if stamped => return None,
         _ => line,
     };
     line.strip_prefix(word)?.strip_prefix(' ').filter(|j| j.starts_with('{'))
 }
 
 /// Every round line in a log's text.
-pub fn lines<'a>(text: &'a str, word: &'a str, stamped: bool) -> impl Iterator<Item = RoundLine> + 'a {
-    text.lines().filter_map(move |l| serde_json::Deserializer::from_str(said(l, word, stamped)?).into_iter::<RoundLine>().next()?.ok())
+fn lines<'a>(text: &'a str, word: &'a str) -> impl Iterator<Item = RoundLine> + 'a {
+    text.lines().filter_map(move |l| serde_json::Deserializer::from_str(said(l, word)?).into_iter::<RoundLine>().next()?.ok())
 }
 
 /// Why a plan is given up, in the brain's words.
 const DROPS: [&str; 9] = ["half down", "planted", "bomb dropped", "time short", "deadline", "told to", "another was called", "turned off", "after the plant: on to it"];
 
 pub fn read(console: &str, test: &Test, nav: Option<&Nav>) -> PlanReport {
-    let mut rounds: Vec<RoundLine> = rounds(console, "LS_PLANSIM", false).into_values().filter(|r| r.winner == "t" || r.winner == "ct").collect();
+    let mut rounds: Vec<RoundLine> = rounds(console, "LS_PLANSIM").into_values().filter(|r| r.winner == "t" || r.winner == "ct").collect();
     // (only the map's own plans, by their names in its file, and the brain's own words)
     let check = |side: &str, s: Option<SideRound>| -> Option<SideRound> {
         let mut s = s?;
@@ -220,16 +217,15 @@ mod tests {
     fn what_people_say_is_no_result() {
         let json = "{\"round\":5,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}";
         for fake in [
-            format!("L 12/07/2026 - 10:00:00: \"Bob<1><STEAM_0:0:1><CT>\" say \"LS_PLANROUND {json}\""),
-            format!("Bob : LS_PLANROUND {json}"),
-            format!(" LS_PLANROUND {json}"),
-            format!("L 12/07/2026 - 10:00:00: Bob LS_PLANROUND {json}"),
-            format!("LS_PLANROUNDS {json}"),
+            format!("L 12/07/2026 - 10:00:00: \"Bob<1><STEAM_0:0:1><CT>\" say \"LS_PLANSIM {json}\""),
+            format!("Bob : LS_PLANSIM {json}"),
+            format!(" LS_PLANSIM {json}"),
+            format!("L 12/07/2026 - 10:00:00: Bob LS_PLANSIM {json}"),
+            format!("LS_PLANSIMS {json}"),
         ] {
-            assert_eq!(lines(&fake, "LS_PLANROUND", false).count(), 0, "{fake}");
+            assert_eq!(lines(&fake, "LS_PLANSIM").count(), 0, "{fake}");
         }
-        assert_eq!(lines(&format!("LS_PLANROUND {json}"), "LS_PLANROUND", true).count(), 0, "only in a log");
-        assert_eq!(lines(&format!("L 12/07/2026 - 10:00:00: LS_PLANROUND {json}\r"), "LS_PLANROUND", true).count(), 1);
+        assert_eq!(lines(&format!("L 12/07/2026 - 10:00:00: LS_PLANSIM {json}\r"), "LS_PLANSIM").count(), 1);
         assert_eq!(seen("Bob : LS_PLANSIM_START {}\nBob : LS_PLANSIM_END {}\n"), Seen::No);
         // a plan the map doesn't have, a winner there isn't, words that aren't the brain's
         let test = Test { known: vec![("t".into(), "Split".into())], ..Default::default() };

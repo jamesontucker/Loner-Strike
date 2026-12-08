@@ -922,8 +922,8 @@ def _ext(p):
 
 
 # where content goes and what it may be: the app's installer's own allow-list (archive.rs
-# content_exts), plus .lsv map knowledge
-CONTENT = {"maps": (".bsp", ".nav", ".txt", ".res", ".lsv"), "gfx": (".tga", ".bmp"), "models": (".mdl",),
+# content_exts), plus .lsv map knowledge (.lsh: the bots' map hints; .lsp: plans for them)
+CONTENT = {"maps": (".bsp", ".nav", ".txt", ".res", ".lsv", ".lsh", ".lsp"), "gfx": (".tga", ".bmp"), "models": (".mdl",),
            "sound": (".wav", ".mp3"), "sprites": (".spr",), "overviews": (".txt", ".bmp", ".tga")}
 
 

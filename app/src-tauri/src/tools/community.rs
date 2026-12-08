@@ -2123,6 +2123,8 @@ pub struct Readiness {
     pub weapons: Vec<String>,
     /// shared custom weapons it uses (from Community: the installing app fetches them)
     pub needs_weapons: Vec<String>,
+    /// how many plans you made for its bots (Tactics)
+    pub tactics: usize,
     /// the publisher's GameBanana member id as this computer knows it (0: ask for the profile link)
     pub member: i64,
 }
@@ -2233,6 +2235,7 @@ pub(crate) fn missing_files_warning(missing: &[String]) -> String {
 
 pub fn readiness(m: &MapFile, reports: &Path) -> Readiness {
     let mut r = Readiness { game: m.game.clone(), ..Default::default() };
+    r.tactics = super::tacticsmap::for_package(m).map_or(0, |x| x.1);
     let doc = super::doctor::diagnose(m);
     r.title = doc["title"].as_str().filter(|t| !t.is_empty()).unwrap_or(&m.name).to_string();
     if super::doctor::stock_map(&m.name, &m.game) {
@@ -2353,6 +2356,8 @@ pub struct PublishReq {
     pub project: String,
     /// P5: a map: ship the editable source (source/: the project, a .map, its own textures)
     pub source: bool,
+    /// a map: ship your plans for its bots (Tactics); whoever gets the map chooses to add them
+    pub tactics: bool,
     /// the publisher's GameBanana member id (their profile link's number): their shared creatures
     /// are named `gb<id>.<type>`; 0 = the one an earlier registration of theirs found
     pub member: i64,
@@ -2591,6 +2596,10 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
         // hand-placed map hints go with the nav they were placed on
         if let Some(p) = m.sibling("lsh") {
             files.push((format!("maps/{}.lsh", m.name), p));
+        }
+        // and the plans for its bots, when asked: by a name the bots don't read until they're added
+        if let Some((text, _)) = super::tacticsmap::for_package(m).filter(|_| req.tactics) {
+            extra.push((format!("maps/{}.shared.lsp", m.name), text));
         }
     }
     for rel in &r.files {
@@ -4717,7 +4726,15 @@ mod tests {
         assert!(!files.iter().any(|f| f.starts_with("gfx/env/desert")), "Half-Life's desert sky is on Valve's list: every player has it");
 
         put(m.bsp.with_extension("lsh"), b"lsh 1\ncamp 1 2 3\n");
+        put(m.bsp.with_extension("lsp"), b"lsp 1\nplan t name=Rush\ngroup 1\nstop 1 2 3\n");
+        assert_eq!((r.tactics, readiness(&m, &reports).tactics), (0, 1));
         let out = root.join("packages");
+        // plans go only when asked
+        for tactics in [true, false] {
+            let pkg = build_package(&m, &r, &PublishReq { title: "De Lonely".into(), author: "jam".into(), tactics, ..Default::default() }, &out).unwrap();
+            assert_eq!(pkg.contents.iter().any(|n| n == "maps/de_lonely.shared.lsp"), tactics, "{:?}", pkg.contents);
+            assert!(!pkg.contents.iter().any(|n| n == "maps/de_lonely.lsp"));
+        }
         let req = PublishReq { title: "De Lonely".into(), summary: "Quiet".into(), author: "jam".into(), modes: vec!["Classic".into(), "bad mode!".into()], screenshots: vec![Shot { name: "a".into(), data: png() }], ..Default::default() };
         let pkg = build_package(&m, &r, &req, &out).unwrap();
         assert_eq!(pkg.file, "de_lonely-loner-strike.zip");

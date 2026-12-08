@@ -1736,7 +1736,7 @@ class Hardening(unittest.TestCase):
                     "/maps/x.bsp", "maps/de_\u0430.bsp", "maps//x.bsp"):
             self.assertIsNone(cm.norm_path(bad), bad)
         self.assertEqual(cm.norm_path("Maps/De_Dust.BSP"), "maps/de_dust.bsp")
-        allowed = {"map": ["maps/a.bsp", "maps/a.lsv", "sound/x/y.wav", "gfx/env/skyup.tga", "overviews/a.bmp", "mytex.wad", "README.txt"],
+        allowed = {"map": ["maps/a.bsp", "maps/a.lsv", "maps/a.lsh", "maps/a.shared.lsp", "sound/x/y.wav", "gfx/env/skyup.tga", "overviews/a.bmp", "mytex.wad", "README.txt"],
                    "prefab": ["prefabs/can.map", "prefabs/can.json", "prefabs/can.png", "props.wad"],
                    "spray": ["tempdecal.wad", "logos/x.bmp", "preview.png"],
                    "texture": ["mytex.wad"],
@@ -1754,6 +1754,13 @@ class Hardening(unittest.TestCase):
                 with self.subTest(kind=kind, name=n):
                     with self.assertRaises(cm.Reject):
                         cm.check_package(["README.txt", n], kind)
+        import formats
+        import io
+        for name, good in (("maps/a.lsh", b"lsh 1\ncamp 1 2 3\n"), ("maps/a.shared.lsp", b"// x\nlsp 1\nplan t name=A\n")):
+            self.assertEqual(formats.check(name, io.BytesIO(good), len(good)), "text")
+            for bad in (b"", b"MZ\x90\0\0", b"cfg 1\n", b"lsh 1\n" if name.endswith("p") else b"lsp 1\n"):
+                with self.assertRaises(formats.FormatError):
+                    formats.check(name, io.BytesIO(bad), len(bad))
         with self.assertRaises(cm.Reject) as e:
             cm.check_package(["maps/A.bsp", "maps/a.bsp"], "map")
         self.assertIn("twice", e.exception.message)

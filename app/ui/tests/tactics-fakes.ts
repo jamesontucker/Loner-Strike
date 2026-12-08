@@ -98,12 +98,15 @@ function report() {
   };
 }
 
-export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[] } = {}) {
+export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[]; shared?: unknown[] } = {}) {
   const file = { file: `/game/cstrike/maps/${MAP}.lsp`, exists: true, version: 1, plans: sample as unknown[], books: [] as unknown[], throws: throws as unknown[], skipped: [], limits: { plans: 64, groups: 4, stops: 12, finish: 6, name: 40 }, templates, ...more };
   const sent: Saved[] = [];
   const drafts: Record<string, unknown> = {};
   const other: string[] = [];
   const started: unknown[] = [];
+  const published: unknown[] = [];
+  let shared = (more.shared ?? []) as unknown[];
+  delete more.shared;
   let run: unknown = { run: null, active: false };
   await page.route(/\/api\//, (r) => {
     const { pathname } = new URL(r.request().url());
@@ -120,6 +123,16 @@ export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?:
     if (pathname === "/api/tools/maps") return r.fulfill({ json: { maps: [{ name: MAP, nav: { version: 5, places: 12 }, source: "stock", cat: "defuse" }] } });
     if (pathname === "/api/tools/health/options") return r.fulfill({ json: { map: MAP, mode: "classic", modes: [{ id: "classic", name: "Classic" }, { id: "comp", name: "Competitive" }], servers: [{ id: "game", name: "your game" }], server: "game" } });
     if (pathname === `/api/tools/tactics/${MAP}/results`) return r.fulfill({ json: { results: [{ side: "t", plan: (sample[0] as { name: string }).name, runs: 9, won: 6 }] } });
+    if (pathname === `/api/tools/tactics/${MAP}/shared`) return r.fulfill({ json: { plans: shared, throws: 0 } });
+    if (pathname === `/api/tools/tactics/${MAP}/shared/add`) {
+      file.plans = [...file.plans, sample[1]];
+      shared = [];
+      return r.fulfill({ json: { ok: true } });
+    }
+    if (pathname === `/api/tools/community/publish/${MAP}`) {
+      if (post) published.push(r.request().postDataJSON());
+      return r.fulfill({ json: post ? { error: "stop here" } : { ready: { blockers: [], warnings: [], tips: [], map: { name: MAP, nav: true, modes: [] }, health: null, files: [], title: MAP, game: "cstrike", assets: [], credits: [], tactics: 3 }, suggestedModes: [], tag: "", projects: [] } });
+    }
     if (pathname === "/api/tools/health/progress") return r.fulfill({ json: run });
     if (pathname === "/api/tools/health/reports") return r.fulfill({ json: { reports: [] } });
     if (pathname === "/api/tools/health/report/7") return r.fulfill({ json: { report: report() } });
@@ -138,5 +151,5 @@ export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?:
     other.push(pathname);
     return r.fulfill({ json: {} });
   });
-  return { file, sent, drafts, started, other };
+  return { file, sent, drafts, started, published, other };
 }
