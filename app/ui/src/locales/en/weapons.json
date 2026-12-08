@@ -829,5 +829,12 @@
   "blank": "A blank gun",
   "blankNote": "A plain rifle. Change what you want.",
   "blankName": "My weapon",
-  "otherWeapons": "Pick another weapon"
+  "otherWeapons": "Pick another weapon",
+  "detail": {
+    "label": "Settings shown",
+    "basics": "Basics",
+    "advanced": "Advanced",
+    "also": "Also set, in Advanced",
+    "changed": "set"
+  }
 }

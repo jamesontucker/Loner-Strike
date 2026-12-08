@@ -26,11 +26,13 @@ import { matches, searchWords } from "../common/search";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveModeOffers, saveWeapons, weaponStatus, type Checked, type Offer, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
-import { forgetOpen, WeaponForm } from "./WeaponForm";
+import { forgetOpen, openNext, WeaponForm } from "./WeaponForm";
+import { inBasics, setInAdvanced, ShowSection, type Detail } from "./detail";
+import { useKept } from "../range/kept";
 import { LayerForm } from "./LayerForm";
 import { findLogic, LogicGraph, logicId } from "./LogicGraph";
 import { newUid, type Graph } from "../studio/schema";
-import { saveGraph } from "../studio/studioApi";
+import { listGraphs, saveGraph } from "../studio/studioApi";
 import { remixWeapon } from "../community/communityApi";
 import { ModesTab } from "./ModesTab";
 import { WeaponModes } from "./WeaponModes";
@@ -82,6 +84,13 @@ export default function Weapons() {
   const [fresh, setFresh] = useState("");
   /** made here with a logic graph, which goes by their names */
   const hasLogic = useRef(new Set<string>());
+  const [detail, setDetail] = useKept<Detail>("weaponDetail", "basics", (v) => v === "basics" || v === "advanced");
+  /** a section gone to from its line in Basics (drawn afresh, open) */
+  const [gone, setGone] = useState({ id: "", n: 0 });
+  useEffect(() => {
+    if (gone.id) document.querySelector(`[data-section="${gone.id}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [gone]);
+  const graphs = useQuery({ queryKey: ["tools", "studio", "graphs"], queryFn: () => listGraphs(), staleTime: 30_000, retry: false });
   const [playing, setPlaying] = useState(false);
   /** saved since the running game read its weapons: it has them as they were */
   const stale = useRef(false);
@@ -220,6 +229,7 @@ export default function Weapons() {
     if (!copy && pickBase({ ...nw, base: "auto" }, st.bases)?.base === nw.base) nw.base = "auto";
     // a new one starts simple: only its name and kind open
     forgetOpen();
+    setDetail("basics");
     // an example's split child comes along (a cluster grenade's bomblet), under a free name
     const added: Weapon[] = [nw];
     const child = nw.more?.proj_split;
@@ -298,7 +308,7 @@ export default function Weapons() {
   const loaded = !!shown && !!live.data?.weapons?.includes(shown.name);
 
   // (a form of its own for each; one that isn't saved is the same one while its name changes)
-  const formKey = installed ? `i:${installed.name}` : `w:${sel}:${w && savedNames.includes(w.name) ? w.name : "new"}`;
+  const formKey = installed ? `i:${installed.name}:${gone.n}` : `w:${sel}:${w && savedNames.includes(w.name) ? w.name : "new"}:${gone.n}`;
 
   const listKeys = (e: KeyboardEvent<HTMLUListElement>) => {
     const at = filtered.findIndex(({ i }) => i === sel);
@@ -384,6 +394,8 @@ export default function Weapons() {
   const byNow = !onIn.length || onIn.some((m) => m.offers.some((o) => o.weapon === it?.name && o.give === "buy")) ? "howBuy" : "howSpawn";
   const shownPicked = installed ? installed.picked : w ? (pickBase(safeWeapon(w, st.limits), st.bases) ?? pickedOf(w.name)) : undefined;
 
+  // (the Advanced sections something is set in)
+  const alsoSet = shown ? setInAdvanced(shown, st.limits.layer, problems.filter((p) => p.at === shown.name), !installed && (Array.isArray(graphs.data?.graphs) ? graphs.data.graphs : []).some((g) => g.weapon === shown.name)) : [];
   const weaponList = (
     <>
             <button type="button" className="btn cs-new" onClick={() => (setListing(false), setMaking(true))}>
@@ -532,6 +544,8 @@ export default function Weapons() {
                     <BusyButton className="btn small" busy={working === tx("busy.remixing")} disabled={!!working || dirty} title={dirty ? tx("saveFirst") : undefined} label={tx("remix")} busyLabel={tx("busy.remixing")} onClick={() => remixIt(installed.name)} />
                   </div>
                 )}
+                <Segmented label={tx("detail.label")} values="basics advanced" labels={[tx("detail.basics"), tx("detail.advanced")].join("|")} current={detail} onPick={(v) => setDetail(v as Detail)} />
+                <ShowSection.Provider value={(id) => inBasics(id, shown) === (detail === "basics")}>
                 <WeaponForm
                   key={formKey}
                   fresh={!!w && fresh === w.name && !savedNames.includes(w.name)}
@@ -555,6 +569,19 @@ export default function Weapons() {
                   />
                 )}
                 {!installed && <LogicGraph key={"g:" + formKey} name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
+                </ShowSection.Provider>
+                {detail === "basics" && alsoSet.length > 0 && (
+                  <ul className="ws-also" aria-label={tx("detail.also")}>
+                    {alsoSet.map((x) => (
+                      <li key={x.id}>
+                        <button type="button" onClick={() => (openNext(x.id), setDetail("advanced"), setGone((g) => ({ id: x.id, n: g.n + 1 })))}>
+                          <span>{x.id === "logic" ? tx("logic.title") : tx(`section.${x.id}`)}</span>
+                          {x.error ? <span className="cs-dot err" title={tx("somethingToFix")} /> : <span className="muted">{x.id === "logic" || x.id === "spread" ? tx("detail.changed") : tx("setCount", { count: x.count })}</span>}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </section>
             </>
           ) : (

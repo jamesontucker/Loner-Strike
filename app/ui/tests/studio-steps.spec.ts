@@ -106,6 +106,7 @@ test("a new weapon from a template that names its gun keeps it, till its kind ch
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => (sent.weapons[0]?.weapons as { name: string; base: string }[] | undefined)?.map((w) => w.base)).toEqual(["deagle"]);
   await page.getByRole("group", { name: "Kind" }).getByRole("button", { name: /Shotgun/ }).click();
+  await page.getByRole("button", { name: "Advanced", exact: true }).click();
   await page.locator('[data-section="files"] summary').click();
   await expect(page.getByRole("combobox", { name: "Works like" })).toHaveValue("auto");
 });
@@ -126,9 +127,10 @@ test("a new weapon: only its name and kind are open, and Works like is Automatic
   await page.waitForTimeout(500);
   expect(await opened()).toEqual(["look"]);
   await page.screenshot({ path: info.outputPath("new-weapon.png") });
-  await expect(page.locator('[data-section="files"] .cs-section-hint')).toHaveText(/USP|Deagle|Desert/);
+  await expect(page.locator('[data-section="look"]')).toContainText(/Looks like the (USP|Deagle|Desert)/);
   await page.getByRole("group", { name: "Kind" }).getByRole("button", { name: /Shotgun/ }).click();
-  await expect(page.locator('[data-section="files"] .cs-section-hint')).toContainText("M3");
+  await expect(page.locator('[data-section="look"]')).toContainText("Looks like the M3");
+  await page.getByRole("button", { name: "Advanced", exact: true }).click();
   await page.locator('[data-section="files"] summary').click();
   await expect(like).toHaveValue("auto");
   // your saved ones are as they were
@@ -425,4 +427,25 @@ test("a narrow window keeps the range beside the form, with the weapons behind a
   await page.getByRole("dialog").getByRole("option", { name: /Pump shotgun/ }).click();
   await expect(page.locator(".ws-switch strong")).toHaveText("Pump shotgun");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("Basics and Advanced: remembered, and what's set in Advanced is a line in Basics", async ({ page }, info) => {
+  await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [] } }));
+  await open(page, "weapons", { weapons: weaponStatus({ weapons: [weapon("plain", { display: "Plain" }), weapon("odd", { display: "Odd", model_v: "models/v_x.mdl", more: { on_hit: "slow time=2 factor=0.5", fx_hit: "sparks" } })], installed: [] }) });
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
+  const sections = () => page.locator(".ws-traits details").evaluateAll((d) => d.map((x) => x.getAttribute("data-section")));
+  await expect(page.locator(".ws-traits")).toBeVisible({ timeout: 20_000 });
+  expect(await sections()).toEqual(["look", "projectile", "damage", "ammo", "firing", "buying"]);
+  await expect(page.locator(".ws-also")).toHaveCount(0);
+  await page.getByRole("option", { name: /Odd/ }).click();
+  await expect(page.locator(".ws-also button")).toHaveText([/Models, sounds, icon.*1 set/, /Lights, sparks and smoke.*1 set/, /Special powers.*1 set/]);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: info.outputPath("basics.png") });
+  await page.locator(".ws-also button", { hasText: "Special powers" }).click();
+  await expect(page.locator('[data-section="behaviors"]')).toHaveAttribute("open", "");
+  expect(await sections()).toEqual(["spread", "files", "kind", "effects", "hitscan", "behaviors", "logic"]);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: info.outputPath("advanced.png") });
+  await page.reload();
+  await expect(page.locator('[data-section="spread"]')).toBeVisible({ timeout: 20_000 });
 });
