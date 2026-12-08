@@ -4,20 +4,21 @@
 // "Try in game" puts the weapon in the player's hands on their running map.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { ItemRow, ModesLine, NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterGroup } from "../common/StudioKit";
+import { AddToModes, ItemRow, ModesChip, ModesLine, NewSheet, PlayIt, PreviewBoundary, Starters, StudioHead, type StarterGroup } from "../common/StudioKit";
 import { modeName } from "../../../gameText";
 import { STOCK } from "./stock";
 import { pickBase } from "./pickBase";
 import { safeWeapon } from "./safeWeapon";
 import { fromStock } from "./fromStock";
-import { errorText, useBusy } from "../common/api";
+import { errorText, post, useBusy } from "../common/api";
+import { PlaySheet } from "../common/PlaySheet";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { keepInGraph } from "../common/modeGraph";
 import { matches, searchWords } from "../common/search";
@@ -35,7 +36,7 @@ import { WeaponModes } from "./WeaponModes";
 import { SendWeapons } from "./SendWeapons";
 import "../creatures/creatures.css";
 import "./weapons.css";
-import { hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { gameLanguage, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 const WeaponPreview = lazy(() => import("./WeaponPreview"));
@@ -75,6 +76,9 @@ export default function Weapons() {
   const [sending, setSending] = useState(false);
   const [making, setMaking] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  /** saved since the running game read its weapons: it has them as they were */
+  const stale = useRef(false);
   /** the modes' weapon lists changed here, by mode: like the weapons, they wait for Save (as in Class Studio) */
   const [edits, setEdits] = useState<Record<string, Offer[]>>({});
   const modes = useQuery({ queryKey: ["tools", "weapons", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
@@ -115,7 +119,7 @@ export default function Weapons() {
   const draftGame = status.data?.game ?? "";
   /** Saves everything: the weapons, then the modes' lists. Says what went wrong; what wasn't saved is still
    *  here, unsaved. */
-  const put = async (l: Weapon[], quiet = false): Promise<boolean> => {
+  const put = async (l: Weapon[], quiet = false, e = edits): Promise<boolean> => {
     if (numberProblems(l).length) {
       toast(tx("typeNumber"), true);
       return false;
@@ -128,6 +132,7 @@ export default function Weapons() {
         toast(serverText(r), true);
         return false;
       }
+      if (live.data?.running) stale.current = true;
       if (r.message) said = serverText(r, "message");
       if (r.status) {
         qc.setQueryData(["tools", "weapons"], r.status);
@@ -135,10 +140,10 @@ export default function Weapons() {
       } else setSaved(clone(l));
     }
     const came: Offer[] = [];
-    for (const m of changedModes(edits)) {
-      const offers = edits[m.id];
+    for (const m of changedModes(e)) {
+      const offers = e[m.id];
       came.push(...offers.filter((o) => o.give !== "off" && !m.offers.some((x) => x.weapon === o.weapon && x.give !== "off")));
-      const r = await saveModeOffers(m.id, offers, !offers.length).catch((e) => ({ error: errorText(e) }) as Awaited<ReturnType<typeof saveModeOffers>>);
+      const r = await saveModeOffers(m.id, offers, !offers.length).catch((x) => ({ error: errorText(x) }) as Awaited<ReturnType<typeof saveModeOffers>>);
       if (r.error) {
         toast(tx("where.failed", { mode: modeName({ id: m.id, name: m.name }), why: serverText(r) }), true);
         return false;
@@ -152,7 +157,7 @@ export default function Weapons() {
     // (one that just went into a mode: how players get it there)
     const names = [...new Set(came.map((o) => o.weapon))].map((n) => [...l, ...(status.data?.installed ?? [])].find((x) => x.name === n)?.display || n);
     // (a new one that's in no mode: the way there)
-    const offer = (m: { id: string; offers: Offer[] }) => edits[m.id] ?? m.offers;
+    const offer = (m: { id: string; offers: Offer[] }) => e[m.id] ?? m.offers;
     const fresh = l.filter((x) => !before.includes(x.name) && x.more?.part !== "1" && modes.data?.modes && !modes.data.modes.some((m) => offer(m).some((o) => o.weapon === x.name && o.give !== "off")));
     const one = fresh.find((x) => x.name === w?.name) ?? fresh[0];
     if (!quiet && one && !names.length)
@@ -266,14 +271,13 @@ export default function Weapons() {
       const i = fresh.weapons.findIndex((x) => x.name === r.name);
       if (i >= 0) setSel(i);
     });
-  const tryIt = () =>
-    run(tx("busy.giving"), async () => {
-      const it = installed ?? w;
-      if (!it) return;
-      const r = await giveInGame(it.name);
-      if (r.error) toast(serverText(r), true);
-      else toast(r.message ? serverText(r, "message") : tx("given"));
-    });
+  const give = async () => {
+    const it = installed ?? w;
+    if (!it) return;
+    const r = await giveInGame(it.name).catch((e) => ({ error: errorText(e) }) as Awaited<ReturnType<typeof giveInGame>>);
+    toast(r.error ? serverText(r) : r.message ? serverText(r, "message") : tx("given"), !!r.error);
+    if (!r.error) setPlaying(false);
+  };
 
   const shown = installed ?? w;
   const loaded = !!shown && !!live.data?.weapons?.includes(shown.name);
@@ -326,22 +330,39 @@ export default function Weapons() {
   const offerFor = (list: Offer[]) => JSON.stringify(list.find((o) => o.weapon === it?.name));
   /** its modes aren't what's saved */
   const pending = !!it && ((onIn.length > 0 && !installed && !savedNames.includes(it.name)) || (modes.data?.modes ?? []).some((m) => changed.includes(m.id) && offerFor(m.offers) !== offerFor(edits[m.id])));
-  const isSaved = !!it && (!!installed || savedNames.includes(it.name)) && !dirty;
-  const head = useHead({
-    modes: modes.data?.modes ? modeList : null,
-    onIn,
-    part,
-    pending,
-    saved: isSaved,
-    live: live.isError ? { running: false } : live.data,
-    loaded,
-    busy: !!working,
-    trying: working === tx("busy.giving"),
-    server: st.server,
-    texts: { saveFirst: tx("saveFirst"), changeMap: tx("changeMapFirst"), noPlugin: tx("gameNoPlugin"), notRunning: tx("gameNotRunning"), trying: tx("busy.giving") },
-    onModes: () => setChoosing(true),
-    onTry: () => void tryIt(),
-  });
+  const play = () =>
+    run(tx("busy.saving"), async () => {
+      if (!it) return;
+      if (errors.length) return toast(errors[0].text, true);
+      if (dirty && !(await put(list, true).catch((e) => (toast(errorText(e), true), false)))) return;
+      const now = (await live.refetch()).data;
+      if (!now?.running) stale.current = false;
+      if (now?.plugin && now.weapons?.includes(it.name) && !stale.current) return give();
+      // (a server's started and its map changed on its own page)
+      if (st.server) return toast(!now?.running ? tx("gameNotRunning") : !now.plugin ? tx("gameNoPlugin") : tx("changeMapFirst"), true);
+      setPlaying(true);
+    });
+  const start = (mode: string, restart: boolean) =>
+    run(tr("classes:busy.starting"), async () => {
+      const m = modes.data?.modes.find((x) => x.id === mode);
+      try {
+        if (it && !part && m && !onIn.some((x) => x.id === mode)) {
+          // (turned on there, and saved: the game's about to read it)
+          const next = { ...edits, [mode]: [...(edits[mode] ?? m.offers).filter((o) => o.weapon !== it.name), { weapon: it.name, price: null, team: null, give: "buy" }] };
+          setEdits(next);
+          if (!(await put(list, true, next))) return;
+        }
+        const res = await post<{ ok?: boolean; error?: string }>("/api/app/launch", { mode, lang: gameLanguage(), ...(restart ? { restart: true } : {}) });
+        if (res.error) return toast(serverText(res), true);
+      } catch (e) {
+        return toast(errorText(e), true);
+      }
+      stale.current = false;
+      toast(tx(byNow === "howSpawn" ? "startingSpawn" : "starting"));
+      setPlaying(false);
+    });
+  /** how players get it in the game */
+  const byNow = !onIn.length || onIn.some((m) => m.offers.some((o) => o.weapon === it?.name && o.give === "buy")) ? "howBuy" : "howSpawn";
   const shownPicked = installed ? installed.picked : w ? (pickBase(safeWeapon(w, st.limits), st.bases) ?? pickedOf(w.name)) : undefined;
 
   return (
@@ -437,9 +458,27 @@ export default function Weapons() {
           {shown ? (
             <>
               <section className="panel ws-show" aria-label={tx("preview")}>
-                <StudioHead name={shown.display || shown.name} state={head.state} action={head.action} />
+                <StudioHead
+                  name={shown.display || shown.name}
+                  state={
+                    part ? (
+                      <span className="sk-state on">
+                        <i className="sk-dot" aria-hidden="true" />
+                        {tr("toolsCommon:kit.partOnly")}
+                      </span>
+                    ) : (
+                      modes.data?.modes && <ModesChip modes={modeList} onIn={onIn} pending={pending} onClick={() => setChoosing(true)} />
+                    )
+                  }
+                  action={
+                    <>
+                      {!part && modes.data?.modes && <AddToModes on={onIn.length > 0} busy={!!working} onClick={() => setChoosing(true)} />}
+                      <PlayIt dirty={dirty} quiet={dirty || (!part && !onIn.length)} busy={!!working && !playing && working !== tx("busy.remixing")} working={working} onClick={() => void play()} />
+                    </>
+                  }
+                />
                 <ItemRow name={shown.display || shown.name} busy={!!working} onDuplicate={installed ? undefined : () => w && void addFrom(w, true)} onRemove={installed ? undefined : () => void remove()}>
-                  {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.offers.some((o) => o.weapon === shown.name && o.give === "buy")) ? "howBuy" : "howSpawn")} />}
+                  {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(byNow)} />}
                 </ItemRow>
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                   <PreviewBoundary reset={JSON.stringify(shown)}>
@@ -493,6 +532,7 @@ export default function Weapons() {
         </div>
       )}
 
+      {playing && it && <PlaySheet name={it.display || it.name} how={tx(byNow)} switchLabel={tx("giveNow")} modes={modeList} on={(part ? modeList : onIn).map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={() => void run(tx("busy.giving"), give)} onClose={() => setPlaying(false)} />}
       {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
       <ActionBar
         dirty={dirty}

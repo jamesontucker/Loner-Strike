@@ -647,7 +647,8 @@
     "gameModes": "Modes in the game",
     "off": "Off",
     "offLine": "Not in any mode yet. Players can't use it until you add it.",
-    "savedOff": "{{name}} is saved, but it's not in any mode yet."
+    "savedOff": "{{name}} is saved, but it's not in any mode yet.",
+    "playHint": "Play with it in the game"
   },
   "drafts": {
     "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",

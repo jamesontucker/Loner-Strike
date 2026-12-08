@@ -544,7 +544,7 @@
     "onIn": "It's on in",
     "others": "Turn it on in",
     "turnsOn": "This also turns it on in {{mode}}, and saves.",
-    "restartNote": "Your game is open: it restarts to load the class.",
+    "restartNote": "Your game is open: it restarts to load it.",
     "how": "In the game, pick it from the menu (or say /class).",
     "start": "Start the game",
     "restart": "Restart the game",

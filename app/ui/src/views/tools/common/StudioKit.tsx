@@ -1,8 +1,7 @@
 // What the studios share for someone new: "New…" as cards to start from (also the empty page), and
 // the head over the preview (the name, the modes it's on in, what to do next).
 
-import { Component, useId, type ReactNode } from "react";
-import { useNav } from "../../../store";
+import { Component, type ReactNode } from "react";
 import { BusyButton, Sheet } from "../../../ui";
 import "./studiokit.css";
 import { tr, type Vars } from "../../../i18n";
@@ -75,21 +74,6 @@ export function NewSheet({ title, groups, extra, onPick, onClose }: { title: str
   );
 }
 
-/** A button that can't be pressed yet still takes the focus, and says why (hovered or focused). */
-export function WaitButton({ label, why, className = "btn" }: { label: string; why: string; className?: string }) {
-  const id = useId();
-  return (
-    <span className="sk-wait">
-      <button type="button" className={className} aria-disabled="true" aria-describedby={id}>
-        {label}
-      </button>
-      <span role="tooltip" id={id} className="sk-tip">
-        {why}
-      </span>
-    </span>
-  );
-}
-
 /** The modes something is on in, as a chip that opens them (both studios). */
 export function ModesChip({ modes, onIn, pending, className = "", onClick }: { modes: { id: string }[]; onIn: { name: string }[]; /** not saved yet */ pending?: boolean; className?: string; onClick: () => void }) {
   return (
@@ -139,56 +123,17 @@ export function StudioHead({ name, state, action }: { name: string; state?: Reac
   );
 }
 
-/** What Weapon Studio's head says and offers: the modes it's on in, Add to modes…, then Try it or Start a
- *  game, whichever comes next. */
-export function useHead({ modes, onIn, part, pending, saved, live, loaded, busy, trying, server, texts, onModes, onTry }: {
-  /** this game's modes (none yet: not read) */
-  modes: { id: string; name: string }[] | null;
-  onIn: { id: string; name: string }[];
-  /** only another weapon's: no mode needed */
-  part?: boolean;
-  /** its modes aren't saved yet */
-  pending?: boolean;
-  saved: boolean;
-  live?: { running: boolean; plugin?: boolean };
-  /** the running map has it */
-  loaded: boolean;
-  busy: boolean;
-  trying: boolean;
-  server?: boolean;
-  texts: { saveFirst: string; changeMap: string; noPlugin: string; notRunning: string; trying: string };
-  /** opens the modes to choose from */
-  onModes: () => void;
-  onTry: () => void;
-}) {
-  const state = part ? (
-    <span className="sk-state on">
-      <i className="sk-dot" aria-hidden="true" />
-      {tx("kit.partOnly")}
-    </span>
-  ) : (
-    modes && <ModesChip modes={modes} onIn={onIn} pending={pending} onClick={onModes} />
-  );
-  const small = "btn small";
-  const next =
-    live?.running && live.plugin && loaded && saved ? (
-      <BusyButton className={small} busy={trying} disabled={busy} label={tx("kit.try")} busyLabel={texts.trying} onClick={onTry} />
-    ) : modes && !part && !onIn.length ? null : !saved ? (
-      <WaitButton className={small} label={tx("kit.try")} why={texts.saveFirst} />
-    ) : live && !live.running && !server ? (
-      <button type="button" className={small} title={texts.notRunning} onClick={() => useNav.getState().go("play")}>
-        {tx("kit.play")}
-      </button>
-    ) : (
-      <WaitButton className={small} label={tx("kit.try")} why={!live ? "…" : !live.running ? texts.notRunning : !live.plugin ? texts.noPlugin : texts.changeMap} />
-    );
-  const action = (
+/** "Play it": whatever is left to do, done (saved, turned on in a mode, the game started). */
+export function PlayIt({ dirty, quiet, busy, working, className = "btn", onClick }: { dirty: boolean; /** something else comes first */ quiet: boolean; /** it's the one at work */ busy: boolean; working: string | null; className?: string; onClick: () => void }) {
+  const label = (
     <>
-      {modes && !part && <AddToModes className={small} on={onIn.length > 0} busy={busy} onClick={onModes} />}
-      {next}
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M5 3v18l16-9z" />
+      </svg>{" "}
+      {tr(dirty ? "classes:play.saveButton" : "classes:play.button")}
     </>
   );
-  return { state, action };
+  return <BusyButton className={`${className} sk-play${quiet ? "" : " primary"}`} busy={busy} disabled={!!working} title={tr(dirty ? "classes:play.savesFirst" : "toolsCommon:kit.playHint")} label={label} busyLabel={working ?? ""} onClick={onClick} />;
 }
 
 /** Mode ids picked from the game's modes, as chips (a "modes" field: empty is every mode). */
