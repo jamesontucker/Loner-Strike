@@ -6785,7 +6785,7 @@ line_spots(id, place, who)
 	g_LineLook = mid
 }
 
-// The n prisoners nearest where he's looking (bits)
+// The n prisoners nearest where he's looking, else nearest him (bits)
 aimed_at(id, n)
 {
 	new Float:eye[3], Float:ang[3], Float:fwd[3], Float:p[3], bits
@@ -6812,6 +6812,21 @@ aimed_at(id, n)
 			{
 				bd = dot
 				best = t
+			}
+		}
+		if (!best)
+		{
+			new Float:nd = 1000.0
+			for (new t = 1; t <= g_MaxPlayers; t++)
+			{
+				if (!obeying(t) || (bits & (1 << (t & 31))))
+					continue
+				pev(t, pev_origin, p)
+				if (get_distance_f(p, eye) < nd)
+				{
+					nd = get_distance_f(p, eye)
+					best = t
+				}
 			}
 		}
 		if (best)
