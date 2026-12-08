@@ -387,6 +387,32 @@ pub fn parse(text: &str) -> Result<(Tactics, Vec<String>), String> {
     Ok((t, skipped))
 }
 
+/// Saved throws deleted and renamed, by id. Plans name a throw by its id, so they keep using a renamed
+/// one. An id that isn't there any more (deleted in the game meanwhile) is passed over.
+pub fn edit_throws(t: &mut Tactics, delete: &[String], rename: &BTreeMap<String, String>) -> Result<(), String> {
+    let id = |x: &Throw| x.opts.get("id").cloned().unwrap_or_default();
+    t.throws.retain(|x| !delete.contains(&id(x)));
+    for x in &mut t.throws {
+        if let Some(name) = rename.get(&id(x)) {
+            let name = name.trim();
+            if plain(name).is_empty() {
+                return Err("Every saved throw needs a name.".into());
+            }
+            if bad_name(name) {
+                return Err(format!("\"{name}\" is too long for a throw's name, or has a character it can't use."));
+            }
+            x.name = name.to_string();
+        }
+    }
+    // (only one that was just renamed can be in the way)
+    for (i, x) in t.throws.iter().enumerate().filter(|(_, x)| rename.contains_key(&id(x))) {
+        if t.throws.iter().enumerate().any(|(j, y)| j != i && plain(&y.name) == plain(&x.name)) {
+            return Err(format!("There's already a throw called \"{}\".", x.name));
+        }
+    }
+    Ok(())
+}
+
 /// A tactics file's bytes (one that came in a download or a backup).
 pub fn is_tactics(bytes: &[u8]) -> bool {
     bytes.len() <= MAX_FILE && std::str::from_utf8(bytes).is_ok_and(|s| !s.contains('\0') && parse(s).is_ok_and(|(t, _)| !t.plans.is_empty() || !t.throws.is_empty()))
@@ -427,6 +453,28 @@ mod tests {
         assert!(parse("lsh 1\n").is_err());
         assert!(!is_tactics(b"lsp 1\n"));
         assert!(is_tactics(b"lsp 1\nplan t name=A\ngroup 1\nstop 1 2 3\n"));
+    }
+
+    #[test]
+    fn tactics_throws_renamed() {
+        let text = "lsp 1\nthrow id=1 kind=smoke name=Mid doors\nthrow id=2 kind=flash name=Long\nplan t name=A\ngroup 1\nstop 1 2 3 throw=#1\n";
+        let (good, _) = parse(text).unwrap();
+        let map = |l: &[(&str, &str)]| l.iter().map(|(a, b)| (a.to_string(), b.to_string())).collect::<BTreeMap<_, _>>();
+        let mut t = good.clone();
+        edit_throws(&mut t, &[], &map(&[("1", " Xbox "), ("9", "Gone")])).unwrap();
+        assert_eq!((t.throws[0].name.as_str(), &t.throws[0].opts["id"][..]), ("Xbox", "1"));
+        assert_eq!(t.plans, good.plans);
+        assert!(problem(&t).is_none());
+        // two names swapped is fine; the same one twice, an empty one or a bad one isn't
+        let mut t = good.clone();
+        edit_throws(&mut t, &[], &map(&[("1", "Long"), ("2", "Mid doors")])).unwrap();
+        for bad in ["long!", "", "  ", "a\"b", "a\nplan t name=x"] {
+            assert!(edit_throws(&mut good.clone(), &[], &map(&[("1", bad)])).is_err(), "{bad}");
+        }
+        // a name freed by a delete in the same save
+        let mut t = good;
+        edit_throws(&mut t, &["2".into()], &map(&[("1", "Long")])).unwrap();
+        assert_eq!(t.throws.len(), 1);
     }
 
     #[test]

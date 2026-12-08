@@ -83,7 +83,8 @@ Answers in the cvar `ls_plan_ev`; log lines start `LS_PLAN`. gm_tactics is chat 
   plan `{name, side, opts{}, groups[], finish[], otherwise, lines[]}`, group `{name, count, opts{}, who, stops[], post[], lines[]}`,
   stop `{at:[x,y,z], opts{}}`, book `{side, order, lines:[{slot, plan}]}`, throw `{name, opts{id,kind,...}}`. `opts` holds the
   settings above as text; send back ones you don't know, and `lines`, as they came.
-- POST `.../save` `{plans, books, delete_throws:["3"]}`: the throws on disk are kept but those.
+- POST `.../save` `{plans, books, delete_throws:["3"], rename_throws:{"1":"New name"}}`: the throws on disk are kept but for those
+  (plans use a throw by its id, so a renamed one stays in them; an id that's gone is passed over).
 - templates (tactics/templates.json): stops name a place for the editor to fill in: `spawn`, `site`, `othersite`, `near` (a way
   into the site), `near2` (another), `othernear`, `mid`. A finish names another template's id.
 - The simulator: `ls_plan sim <rounds> "<T plan|none|book>" "<CT ...>"` on the hidden server restarts the round and runs them.
