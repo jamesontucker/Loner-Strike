@@ -578,6 +578,10 @@ pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("GET", "/api/tools/drafts/:tool", "the person's unsaved work, kept for recovery by the tool's own page"),
     ("POST", "/api/tools/drafts/:tool", "would overwrite the person's unsaved work kept for recovery"),
     ("POST", "/api/tools/drafts/:tool/discard", "would throw away the person's unsaved work kept for recovery"),
+    ("GET", "/api/orders", "the order model's line in the AI & voice tab: the app's own, it needs no one"),
+    ("POST", "/api/orders/get", "the person's own answer to whether to download the order model"),
+    ("POST", "/api/orders/size", "which order model the person has, a download of up to 1.3 GB"),
+    ("POST", "/api/orders/remove", "deletes the order model the person downloaded"),
 ];
 
 /// The parts of a path, matched against a pattern's (":x" matches any one part, but never an
