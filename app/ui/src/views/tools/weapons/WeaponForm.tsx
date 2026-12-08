@@ -3,12 +3,13 @@
 // Sections fold (remembered), every row is the same grid as Creature Studio's.
 
 import { useQuery } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Info, Segmented } from "../../../ui";
 import { FilePick } from "../common/FilePick";
 import { WeaponIcon } from "./WeaponIcon";
 import { ModelPicker, playSound } from "../creatures/Pickers";
 import { checkAsset, patternPoints, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
+import { ShowSection } from "./detail";
 import { pairNote } from "./pairs";
 import { safeWeapon } from "./safeWeapon";
 import { STOCK } from "./stock";
@@ -92,6 +93,14 @@ export const forgetOpen = () => {
     /* not kept */
   }
 };
+/** One to be open next time it's drawn. */
+export const openNext = (id: string) => {
+  try {
+    localStorage.setItem(OPEN_KEY, JSON.stringify({ ...readOpen(), [id]: true }));
+  } catch {
+    /* it stays as it was */
+  }
+};
 /** Which sections are open: as they were left, else as they start (both studios'). */
 export function useOpen() {
   const [left, setLeft] = useState(readOpen);
@@ -108,6 +117,7 @@ export function useOpen() {
 }
 
 export function Section({ id, title, hint, open, onToggle, problems, children }: { id: string; title: string; /** beside the title: what's inside */ hint?: string; open: boolean; onToggle: (o: boolean) => void; problems: number; children: ReactNode }) {
+  if (!useContext(ShowSection)(id)) return null;
   return (
     <details
       className="cs-section"
@@ -163,8 +173,15 @@ export function SoundField({ value, max, onChange, label }: { value: string; max
   );
 }
 
-export function WeaponForm({ w, limits, bases, picked, problems, onChange, readOnly }: { w: Weapon; limits: Limits; bases: Base[]; picked?: Picked; problems: Problem[]; onChange: (w: Weapon) => void; readOnly?: boolean }) {
+export function WeaponForm({ w, limits, bases, picked, problems, onChange, readOnly, fresh }: { /** just made: its name is ready to be typed */ fresh?: boolean; w: Weapon; limits: Limits; bases: Base[]; picked?: Picked; problems: Problem[]; onChange: (w: Weapon) => void; readOnly?: boolean }) {
   const { isOpen, toggle } = useOpen();
+  const nameBox = useRef<HTMLInputElement>(null);
+  const start = useRef(fresh);
+  useEffect(() => {
+    if (!start.current) return;
+    nameBox.current?.focus({ preventScroll: true });
+    nameBox.current?.select();
+  }, []);
   const set = <K extends keyof Weapon>(k: K, v: Weapon[K]) => onChange({ ...w, [k]: v });
   const r = (k: string) => limits.ranges.find((x) => x.key === k) ?? { min: 0, max: 100, whole: false };
   const p = (k: string) => problems.filter((x) => x.field === k);
@@ -192,7 +209,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
       {item && (
         <Section {...fold("itemname", ["display"])} title={tx("section.look")}>
           <Field name={tx("key.display")} note={tx("note.display")} problems={p("display")}>
-            <input className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
+            <input ref={nameBox} className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
           </Field>
         </Section>
       )}
@@ -200,9 +217,9 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
       <>
       <Section {...fold("look", ["display", "class"])} title={tx("section.look")}>
         <Field name={tx("key.display")} note={tx("note.display")} problems={p("display")}>
-          <input className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
+          <input ref={nameBox} className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
         </Field>
-        <Field name={tx("key.class")} note={tx("note.class")} problems={p("class")}>
+        <Field name={tx("key.class")} note={`${tx("note.class")} ${tx("section.filesHint", { base: baseLabel })}.`} problems={p("class")}>
           <Segmented label={tx("key.class")} values={limits.classes.join(" ")} labels={words("class", limits.classes)} current={w.class} onPick={(v) => onChange({ ...w, class: v, base: base && base.class !== v ? "auto" : w.base })} />
         </Field>
       </Section>
