@@ -13,7 +13,7 @@ def grow(q):
             if m[1] not in seen: seen.add(m[1]); q.append(m[1])
 M=[tuple(m) for m in M]; hard={a:[tuple(m) for m in v] for a,v in hard.items()}; easy={a:[tuple(m) for m in v] for a,v in easy.items()}
 kept=set(); seen|={i for i,c in enumerate(C) if i<8}
-E=[i for i,c in enumerate(C) if (c[0],c[1]) in ((700,1850),(2700,1900))]; seen|=set(E)
+E=[] if 'dw' not in sys.argv[2] else [i for i,c in enumerate(C) if (c[0],c[1]) in ((700,1850),(2700,1900))]; seen|=set(E)
 grow(list(seen))
 while True:
     new=[m for a in list(seen) for m in hard.get(a,()) if m[1] not in seen]
@@ -50,7 +50,7 @@ for i in order:
 # ramps: 1-cell-wide strips keep their own height (a link of 18 or less is walked)
 for a,b,k in M:
     p,q=area[a],area[b]
-    if p==q: continue
+    if p==q or k=='l': continue   # (ladders: the game links them itself)
     dx,dy=C[b][0]-C[a][0],C[b][1]-C[a][1]
     d=0 if dy<0 else 2 if dy>0 else 1 if dx>0 else 3
     A[p]['dirs'][d].add(q)

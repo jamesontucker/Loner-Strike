@@ -2,7 +2,10 @@
 Writes flood.json: cells [x,y,z,crouch], moves [[a,b,kind]]"""
 import sys,json; sys.path.insert(0,sys.argv[1]); from bsp import B
 b=B(sys.argv[2]); G=25
-sol=[(k['_lo'],k['_hi'],b.models[int(k['model'][1:])]) for k in b.ents if k.get('classname') in('func_wall',)]
+OX=0
+import os; OX=int(os.environ.get('OX','0'))   # the grid's own x offset (a hole only so wide)
+EXTRA=set(os.environ.get('SOLID','').split())   # brush entities that are floors (a bridge): SOLID='*6 *53'
+sol=[(k['_lo'],k['_hi'],b.models[int(k['model'][1:])]) for k in b.ents if k.get('classname') in('func_wall',) or k.get('model') in EXTRA]
 from functools import lru_cache
 @lru_cache(None)
 def solid(x,y,z,h):
@@ -15,10 +18,13 @@ def fits(x,y,f,h): return not solid(x,y,f+H[h]+1,h)
 def down(x,y,f,h,lim=700):
     # floor under feet height f (a multiple of 2)
     z=f
+    sw=[hi[2]//2*2-44 for lo,hi in water if lo[0]<=x<=hi[0] and lo[1]<=y<=hi[1] and f>=lo[2]]
     while f-z<lim:
+        if sw and z in sw and fits(x,y,z,h): return z   # (swum: near the top of the water)
         if solid(x,y,z+H[h]-1,h): return z
         z-=2
     return None
+water=[(k['_lo'],k['_hi']) for k in b.ents if k.get('classname')=='func_water' and k['_hi'][2]-k['_lo'][2]>100]
 def moves(x,y,f):
     for dx,dy in((G,0),(-G,0),(0,G),(0,-G)):
         nx,ny=x+dx,y+dy; mx,my=x+dx//2,y+dy//2
@@ -39,14 +45,33 @@ for k in b.ents:
     if k.get('classname')=='trigger_teleport':
         t=[e for e in b.ents if e.get('targetname')==k.get('target') and 'origin' in e]
         if t: tele.append((k['_lo'],k['_hi'],tuple(map(float,t[0]['origin'].split()))))
+lad=[(k['_lo'],k['_hi']) for k in b.ents if k.get('classname')=='func_ladder']
+def clear(x,y,f,nx,ny,z):
+    # up (or down) beside the ladder, then across
+    a,c=sorted((f,z))
+    if not all(fits(x,y,u,3) for u in range(a+(a%2),c+1,8)): return False
+    n=max(1,int(max(abs(nx-x),abs(ny-y))/6))
+    return all(fits(x+(nx-x)*i/n,y+(ny-y)*i/n,z,3) for i in range(n+1))
+def climbs(x,y,f):
+    for lo,hi in lad:
+        if not(lo[0]-44<=x<=hi[0]+44 and lo[1]-44<=y<=hi[1]+44 and lo[2]-60<=f<=hi[2]+20): continue
+        x0,x1,y0,y1=[round(v/G)*G for v in(lo[0]-50-OX,hi[0]+50-OX,lo[1]-50,hi[1]+50)]; x0+=OX; x1+=OX
+        for nx in range(x0,x1+1,G):
+            for ny in range(y0,y1+1,G):
+                for z in range(int(lo[2])//2*2,int(hi[2])//2*2+22,8):
+                    for h in(1,3):
+                        if fits(nx,ny,z,h):
+                            d=down(nx,ny,z,h,40)
+                            if d is not None and abs(d-f)>18 and clear(x,y,f,nx,ny,z): yield (nx,ny,d,h)
+                            break
 def snap(p):
-    x,y=round(p[0]/G)*G,round(p[1]/G)*G
+    x,y=round((p[0]-OX)/G)*G+OX,round(p[1]/G)*G
     z=int(p[2])//2*2
     for dz in range(0,60,2):
         if fits(x,y,z-36+dz,1): 
             d=down(x,y,z-36+dz,1)
             if d is not None: return (x,y,d,1)
-seeds=[snap(tuple(map(float,k['origin'].split()))) for k in b.ents if k.get('classname')=='info_player_start'][:8]
+seeds=[] if os.environ.get('NOSPAWN') else [snap(tuple(map(float,k['origin'].split()))) for k in b.ents if k.get('classname')=='info_player_start'][:8]
 a=list(map(float,sys.argv[3:])); seeds+= [snap(a[i:i+3]) for i in range(0,len(a),3)]
 idx={};cells=[];mv=[]
 def add(c):
@@ -54,7 +79,7 @@ def add(c):
     for d in(0,-1,1):
         if (c[0],c[1],key[2]+d) in idx: return idx[(c[0],c[1],key[2]+d)]
     idx[key]=len(cells); cells.append(c); return idx[key]
-q=[add(s) for s in seeds if s]; i=0
+q0=q=[add(s) for s in seeds if s]; i=0
 while i<len(cells) and len(cells)<60000:
     x,y,f,h=cells[i]
     hit=[t for t in tele if t[0][0]-16<=x<=t[1][0]+16 and t[0][1]-16<=y<=t[1][1]+16 and f<=t[1][2] and f+72>=t[0][2]]
@@ -63,7 +88,8 @@ while i<len(cells) and len(cells)<60000:
         if s: mv.append((i,add(s),'t'))
     else:
         for c,k in moves(x,y,f): mv.append((i,add(c),k))
+        for c in climbs(x,y,f): mv.append((i,add(c),'l'))
     i+=1
-json.dump(dict(cells=cells,moves=mv),open('flood.json','w'))
+json.dump(dict(cells=cells,moves=mv,seeds=sorted({c for c in q0})),open('flood.json','w'))
 xs=[c[0] for c in cells];ys=[c[1] for c in cells];zs=[c[2] for c in cells]
 print(len(cells),'spots',min(xs),max(xs),min(ys),max(ys),min(zs),max(zs),'teleports used',len({m[1] for m in mv if m[2]=='t'}))
