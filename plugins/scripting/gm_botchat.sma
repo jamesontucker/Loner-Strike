@@ -17585,7 +17585,13 @@ orders_heard(id, const line[])
 	g_TestAsker = g_OrdTest[id] ? id : 0
 	if (get_pcvar_num(g_pAskTest) >= 2)
 		server_print("[bc] order model %d ms ^"%s^" -> ^"%s^"", floatround((get_gametime() - g_OrdAt[id]) * 1000.0), g_OrdSaid[id], line)
-	if (!line[0] || !orders_take(id, line))
+	g_Tracing = get_pcvar_num(g_pAskTest) >= 2
+	g_TrIntents[0] = 0
+	new bool:took = line[0] && orders_take(id, line)
+	if (g_Tracing && took)
+		server_print("[bc] orders took %s", g_TrIntents[0] ? g_TrIntents : "later")
+	g_Tracing = false
+	if (!took)
 	{
 		g_Replaying = true
 		g_OrdDone = true
