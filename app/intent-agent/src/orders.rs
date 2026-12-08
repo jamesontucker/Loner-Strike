@@ -260,7 +260,22 @@ fn words(c: &Cmd, names: &[String], places: &[String], side: &str) -> Option<Str
 /// The whole answer as one line for gm_botchat: "" for none or anything that isn't right, "?" for
 /// an order bots can't do.
 pub fn line(answer: &str, names: &[String], places: &[String], side: &str) -> String {
-    let Some(cmds) = parse(answer) else { return String::new() };
+    let Some(mut cmds) = parse(answer) else { return String::new() };
+    // ("the tunnel" where the map says "tunnels")
+    let near = |p: &str| {
+        let other = p.strip_suffix('s').map(String::from).unwrap_or_else(|| format!("{p}s"));
+        if !places.iter().any(|x| x == p) && places.contains(&other) { other } else { p.to_string() }
+    };
+    for c in &mut cmds {
+        if matches!(c.act.as_str(), "goto" | "rush" | "walk" | "flash" | "smoke" | "nade" | "race") {
+            c.arg = near(&c.arg);
+        } else if let Some((n, w)) = c.arg.clone().split_once(' ').filter(|_| c.act == "info") {
+            c.arg = format!("{n} {}", near(w));
+        }
+        if let Some(p) = c.when.clone().strip_prefix("arrive ") {
+            c.when = format!("arrive {}", near(p));
+        }
+    }
     let mut out = Vec::new();
     for c in &cmds {
         match words(c, names, places, side) {
@@ -291,6 +306,7 @@ mod tests {
         assert_eq!(l("none"), "");
         assert_eq!(l("leek: jump"), "leek, jump");
         assert_eq!(l("you: follow ; any: flash site @arrive tunnels"), "follow me. someone flash the bomb site when we get to tunnels");
+        assert_eq!(l("you: flash tunnel @arrive tunnel"), "flash tunnels when we get to tunnels");
         assert_eq!(l("tank+wei: goto b @30s"), "tank, wei, go b for 30 seconds");
         assert_eq!(l("all: conga leek"), "leek, conga line");
         assert_eq!(l("you: unknown"), "?");
