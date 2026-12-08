@@ -803,7 +803,7 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/assets/import", &["data"], "the file's bytes"),
     ("/api/tools/hints/:name/import", &["data"], "the file's bytes"),
     ("/api/tools/hints/:name/save", &["hints"], "the hints themselves (the path says the map)"),
-    ("/api/tools/tactics/:name/save", &["plans", "books"], "the plans themselves (the path says the map)"),
+    ("/api/tools/tactics/:name/save", &["plans", "books", "rename_throws"], "the plans themselves (the path says the map)"),
     ("/api/tools/callouts/:name", &["stamp"], "which version of the nav was open"),
     ("/api/tools/community/publish/:map", &["screenshots"], "pictures"),
     ("/api/tools/community/publish-class/:name", &["screenshots", "preview"], "pictures"),

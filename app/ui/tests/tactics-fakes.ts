@@ -83,14 +83,28 @@ const throws = REAL
   ? [thrown("1", "smoke", "Mid doors", "-300,500,0", "-402,1640,-100", "jump"), thrown("2", "flash", "Long corner", "700,500,0", "1450,950,0")]
   : [thrown("1", "smoke", "Middle smoke", "0,-600,0", "-200,-100,0", "jump"), thrown("2", "flash", "A flash", "1300,300,0", "1100,1200,0")];
 
-export type Saved = { plans: ReturnType<typeof plan>[]; books: { side: string; order: boolean; lines: { slot: string; plan: string }[] }[]; delete_throws: string[] };
+export type Saved = { plans: ReturnType<typeof plan>[]; books: { side: string; order: boolean; lines: { slot: string; plan: string }[] }[]; delete_throws: string[]; rename_throws: Record<string, string> };
 export const MAP = "de_dust2";
+
+/** A simulation's report with a T plan tested: six rounds, four won, two given up. */
+function report() {
+  const name = (sample[0] as { name: string }).name;
+  const side = (more: object) => ({ plan: name, sync: [17.5], throws: 2, missed: 0, deaths: 1, place: "", ...more });
+  const down = { sync: [], drop: "half down", drop_at: 30, drop_spot: REAL ? [1400, 900, 0] : [1300, -100, 0], place: "Middle" };
+  return {
+    id: "7", map: MAP, mode: "classic", modeName: "Classic", game: "cstrike", server: "", when: 1_796_000_000, minutes: 16, botsWanted: 10, seconds: 600, botsSeen: 10, botMinutes: 90, kills: 50, killsPerBotMin: 0.5, stuckPct: 0, stillPct: 0, coveragePct: 50, navAreas: 100, spawnSitters: 0, botRounds: 60,
+    deaths: 50, worldDeaths: 0, falls: 0, fallSpots: [], hurtSpots: [], stuckSpots: [], knowledge: "loaded", fatal: [], pluginErrors: 0, pluginErrorList: [], endedEarly: null, compared: [], findings: [], verdict: "good", recording: null,
+    plans: { t: name, ct: "none", asked: 6, rounds: ["t", "t", "ct", "t", "ct", "t"].map((winner, i) => ({ round: i + 1, map: MAP, winner, secs: 60, t: side(winner === "ct" ? { ...down, drop_spot: [down.drop_spot[0], down.drop_spot[1] + i * 60, 0] } : { drop: "planted" }), ct: null })) },
+  };
+}
 
 export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[] } = {}) {
   const file = { file: `/game/cstrike/maps/${MAP}.lsp`, exists: true, version: 1, plans: sample as unknown[], books: [] as unknown[], throws: throws as unknown[], skipped: [], limits: { plans: 64, groups: 4, stops: 12, finish: 6, name: 40 }, templates, ...more };
   const sent: Saved[] = [];
   const drafts: Record<string, unknown> = {};
   const other: string[] = [];
+  const started: unknown[] = [];
+  let run: unknown = { run: null, active: false };
   await page.route(/\/api\//, (r) => {
     const { pathname } = new URL(r.request().url());
     const post = r.request().method() === "POST";
@@ -99,12 +113,21 @@ export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?:
     if (pathname === `/api/tools/tactics/${MAP}/save`) {
       const body = r.request().postDataJSON() as Saved;
       sent.push(body);
-      Object.assign(file, { plans: body.plans, books: body.books, throws: (file.throws as { opts: { id: string } }[]).filter((t) => !body.delete_throws.includes(t.opts.id)) });
+      Object.assign(file, { plans: body.plans, books: body.books, throws: (file.throws as { name: string; opts: { id: string } }[]).filter((t) => !body.delete_throws.includes(t.opts.id)).map((t) => ({ ...t, name: body.rename_throws[t.opts.id] ?? t.name })) });
       return r.fulfill({ json: { ...file, saved: true } });
     }
     if (pathname === `/api/tools/map/${MAP}/nav`) return r.fulfill({ json: { version: 5, matchesMap: true, ladders: [], oneWay: [], danglingLinks: [], attrBits: { crouch: 1, jump: 2, precise: 4, noJump: 8 }, spotFlags: {}, ...(REAL ? readNav(REAL) : made()) } });
     if (pathname === "/api/tools/maps") return r.fulfill({ json: { maps: [{ name: MAP, nav: { version: 5, places: 12 }, source: "stock", cat: "defuse" }] } });
     if (pathname === "/api/tools/health/options") return r.fulfill({ json: { map: MAP, mode: "classic", modes: [{ id: "classic", name: "Classic" }, { id: "comp", name: "Competitive" }], servers: [{ id: "game", name: "your game" }], server: "game" } });
+    if (pathname === `/api/tools/tactics/${MAP}/results`) return r.fulfill({ json: { results: [{ side: "t", plan: (sample[0] as { name: string }).name, runs: 9, won: 6 }] } });
+    if (pathname === "/api/tools/health/progress") return r.fulfill({ json: run });
+    if (pathname === "/api/tools/health/reports") return r.fulfill({ json: { reports: [] } });
+    if (pathname === "/api/tools/health/report/7") return r.fulfill({ json: { report: report() } });
+    if (pathname === "/api/tools/health/start") {
+      started.push(r.request().postDataJSON());
+      run = { run: { id: "7", kind: "sim", map: MAP, mode: "classic", modeName: "Classic", minutes: 16, bots: 10, server: "your game", phase: "done", detail: "", report: "7" }, active: false };
+      return r.fulfill({ json: { ok: true, id: "7" } });
+    }
     const d = /\/api\/tools\/drafts\/([a-z-]+)(\/discard)?$/.exec(pathname);
     if (d) {
       if (d[2]) delete drafts[d[1]];
@@ -115,5 +138,5 @@ export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?:
     other.push(pathname);
     return r.fulfill({ json: {} });
   });
-  return { file, sent, drafts, other };
+  return { file, sent, drafts, started, other };
 }

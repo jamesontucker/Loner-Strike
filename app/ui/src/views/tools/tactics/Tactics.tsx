@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { confirmLeave, useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
-import { Banner, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
+import { Banner, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
@@ -19,15 +19,17 @@ import type { ToolProps } from "../registry";
 import { useNavData } from "../toolsApi";
 import type { Shown } from "../callouts/TopDown";
 import type { Vec3 } from "../viewer/coords";
+import { planTest } from "../health/planTest";
 import { useMakeClock } from "./clock";
 import { PlanForm, type Arm } from "./PlanForm";
-import { COLORS, Floor, placeWords, PlanOverlay, PlayBar, type Pick } from "./PlanMap";
+import { COLORS, Floor, PlanOverlay, PlayBar, type Pick } from "./PlanMap";
+import { placeWords } from "./places";
 import { Playbook } from "./Playbook";
 import { blankPlan, freeName, fromTemplate, placesOf, problemsOf, stop } from "./plans";
 import { preview } from "./preview";
 import { NavGraph } from "./route";
 import { Throws } from "./Throws";
-import { clone, headCount, loadMarks, loadTactics, plainName, saveTactics, throwsOf, withOpt, type Book, type Doc, type Group, type Mark, type Plan, type Side, type TacticsFile, type Template, type Throw } from "./tacticsApi";
+import { cleanName, clone, headCount, loadMarks, loadResults, loadTactics, plainName, saveTactics, throwsOf, withOpt, type Book, type Doc, type Group, type Mark, type Plan, type Result, type Side, type TacticsFile, type Template, type Throw } from "./tacticsApi";
 import "../callouts/callouts.css";
 import "./tactics.css";
 import { hasText, serverText, tr, type Vars } from "../../../i18n";
@@ -53,6 +55,7 @@ export default function Tactics({ maps }: ToolProps) {
 function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }) {
   const file = useQuery({ queryKey: ["tools", "tactics", map], queryFn: () => loadTactics(map), retry: false, refetchOnWindowFocus: true });
   const nav = useNavData(map, true);
+  const results = useQuery({ queryKey: ["tools", "tactics", map, "results"], queryFn: () => loadResults(map), retry: false, staleTime: 30_000 });
   const marks = useQuery({ queryKey: ["tools", "tactics", map, "marks"], queryFn: () => loadMarks(map), retry: false, staleTime: Infinity });
   const bad = file.isError ? file : nav.isError ? nav : null;
   if (bad)
@@ -64,10 +67,10 @@ function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }
     );
   if (!file.data || !nav.data || !marks.data) return <div className="tools-page"><div className="tools-stage co-empty"><Loading text={tx("reading", { map })} /></div></div>;
   if (!nav.data.areas.length) return <div className="tools-page"><Empty title={tx("noNav")} text={tx("noNavMaps")} /></div>;
-  return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} onMap={onMap} />;
+  return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} results={results.data ?? []} onMap={onMap} />;
 }
 
-const docOf = (f: TacticsFile): Doc => clone({ plans: f.plans, books: f.books, gone: [] });
+const docOf = (f: TacticsFile): Doc => clone({ plans: f.plans, books: f.books, gone: [], names: {} });
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const isSide = (s: string): s is Side => s === "t" || s === "ct";
 
@@ -99,9 +102,10 @@ function useDoc(start: Doc) {
   return { doc: h.now, canUndo: h.past.length > 0, canRedo: h.next.length > 0, edit, undo, redo, reset };
 }
 
-function Editor({ map, file, nav, marks, onMap }: { map: string; file: TacticsFile; nav: Nav; marks: Mark[]; onMap: (m: string | null) => void }) {
+function Editor({ map, file, nav, marks, results, onMap }: { map: string; file: TacticsFile; nav: Nav; marks: Mark[]; results: Result[]; onMap: (m: string | null) => void }) {
   const toast = useToast();
   const ask = useConfirm();
+  const askText = useAskText();
   const qc = useQueryClient();
   const { working, run } = useBusy();
   const clock = useMakeClock();
@@ -162,7 +166,7 @@ function Editor({ map, file, nav, marks, onMap }: { map: string; file: TacticsFi
   const ok = (p: Pick | null, at: Plan | null) => (p && at?.groups[p.group]?.[p.kind][p.i] ? p : null);
   const pick = ok(picked, plan);
   const armed = arm && plan?.groups[arm.group] ? arm : null;
-  const throws = useMemo(() => file.throws.filter((t) => !doc.gone.includes(t.opts.id)), [file.throws, doc.gone]);
+  const throws = useMemo(() => file.throws.filter((t) => !doc.gone.includes(t.opts.id)).map((t) => ({ ...t, name: doc.names[t.opts.id] ?? t.name })), [file.throws, doc.gone, doc.names]);
   const pv = useMemo(() => (plan && plan.groups.length && plan.groups.every((g) => g.stops.length) ? preview(plan, graph, throws) : null), [plan, graph, throws]);
   const problems = useMemo(() => problemsOf(doc.plans, graph), [doc.plans, graph]);
   const errors = problems.filter((p) => p.kind !== "noWay");
@@ -272,6 +276,14 @@ function Editor({ map, file, nav, marks, onMap }: { map: string; file: TacticsFi
     const without = (l: Group["stops"]) => l.map((s) => (s.opts.throw ? { ...s, opts: withOpt(s.opts, "throw", throwsOf(s).filter(drop).join(",")) } : s));
     edit((d) => ({ ...d, gone: [...d.gone, t.opts.id], plans: used ? d.plans.map((p) => ({ ...p, groups: p.groups.map((g) => ({ ...g, stops: without(g.stops), post: without(g.post) })) })) : d.plans }));
   };
+  const renameThrow = async (t: Throw) => {
+    const typed = await askText(tx("throws.renameOne", { name: t.name }), { label: tx("throws.newName"), placeholder: t.name, max: file.limits.name }, { ok: tx("throws.rename") });
+    const name = cleanName(typed ?? "", file.limits.name).trim();
+    if (typed === null || name === t.name) return;
+    if (!plainName(name)) return toast(tx("throws.badName"), true);
+    if (throws.some((x) => x.opts.id !== t.opts.id && plainName(x.name) === plainName(name))) return toast(tx("throws.sameName"), true);
+    edit((d) => ({ ...d, names: { ...d.names, [t.opts.id]: name } }));
+  };
   const editBook = (b: Book, key?: string) => edit((d) => ({ ...d, books: [...d.books.filter((x) => x.side !== b.side), ...(b.lines.length ? [b] : [])] }), key);
 
   // ---- saving
@@ -359,7 +371,7 @@ function Editor({ map, file, nav, marks, onMap }: { map: string; file: TacticsFi
             return false;
           }
           const back = d.doc;
-          edit(() => ({ plans: back.plans, books: back.books ?? [], gone: back.gone ?? [] }));
+          edit(() => ({ plans: back.plans, books: back.books ?? [], gone: back.gone ?? [], names: back.names ?? {} }));
         }}
       />
       <div className="tools-bar">
@@ -374,7 +386,7 @@ function Editor({ map, file, nav, marks, onMap }: { map: string; file: TacticsFi
       {file.skipped.length > 0 && <Banner>{tx("skipped", { count: file.skipped.length })}</Banner>}
 
       {tab === "throws" ? (
-        <Throws map={map} nav={nav} throws={throws} plans={doc.plans} placeOf={placeOf} onRemove={(t, used) => void removeThrow(t, used)} />
+        <Throws map={map} nav={nav} throws={throws} plans={doc.plans} placeOf={placeOf} onRemove={(t, used) => void removeThrow(t, used)} onRename={(t) => void renameThrow(t)} />
       ) : tab === "book" ? (
         <Playbook side={side} plans={sides.map((x) => x.p)} book={doc.books.find((b) => b.side === side)} onChange={editBook} />
       ) : (
@@ -402,7 +414,7 @@ function Editor({ map, file, nav, marks, onMap }: { map: string; file: TacticsFi
           {plan && (
             <PlanForm
               key={`${side}${index}`} map={map} plan={plan} others={sides.filter((x) => x.i !== index).map((x) => x.p)} limits={file.limits} saved={throws} nav={graph} placeOf={placeOf}
-              problems={problems.filter((x) => x.plan === index)} picked={pick} arm={armed}
+              problems={problems.filter((x) => x.plan === index)} picked={pick} arm={armed} result={results.find((r) => r.side === plan.side && plainName(r.plan) === plainName(plan.name))}
               onEdit={(n, key) => (clock.pause(), editPlan(n, key))} onName={rename} onNameDone={nameDone} onPick={setPicked} onArm={setArm}
               onDuplicate={full ? undefined : duplicate} onRemove={() => void remove()}
             />
@@ -428,7 +440,7 @@ function Editor({ map, file, nav, marks, onMap }: { map: string; file: TacticsFi
         info={tx("saveInfo")}
         save={{ onClick: save, busyLabel: tx("saving"), title: shortcut("Mod+S") }}
         undo={() => reset(saved)}
-        actions={[{ label: tx("test"), title: tx(dirty ? "testSaves" : "testNote"), disabled: !doc.plans.some((p) => isSide(p.side)), onClick: () => run(tx("saving"), async () => (!dirty || (await put())) && setTimeout(() => useNav.getState().go("tools", `health:${map}`))) }]}
+        actions={[{ label: tx("test"), title: tx(dirty ? "testSaves" : "testNote"), disabled: !doc.plans.some((p) => isSide(p.side)), onClick: () => run(tx("saving"), async () => (!dirty || (await put())) && (planTest.ask = { map, t: plan?.side === "t" ? plan.name : "none", ct: plan?.side === "ct" ? plan.name : "none" }, setTimeout(() => useNav.getState().go("tools", `health:${map}`)))) }]}
         more={[
           { label: tx("setting"), note: tx("settingNote"), onClick: () => go("bots") },
           { label: tx("toServers"), note: tx("toServersNote"), onClick: () => go("maps") },

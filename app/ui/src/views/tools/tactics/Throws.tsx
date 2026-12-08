@@ -16,7 +16,7 @@ const point = (s: string | undefined): Vec3 | null => {
   return n.length === 3 && n.every(Number.isFinite) ? [n[0], n[1], n[2]] : null;
 };
 
-export function Throws({ map, nav, throws, plans, placeOf, onRemove }: { map: string; nav: Nav; throws: Throw[]; plans: Plan[]; placeOf: (at: Vec3) => string; onRemove: (t: Throw, used: number) => void }) {
+export function Throws({ map, nav, throws, plans, placeOf, onRemove, onRename }: { map: string; nav: Nav; throws: Throw[]; plans: Plan[]; placeOf: (at: Vec3) => string; onRemove: (t: Throw, used: number) => void; onRename: (t: Throw) => void }) {
   const [sel, setSel] = useState<string | null>(null);
   const uses = (id: string) => plans.filter((p) => p.groups.some((g) => [...g.stops, ...g.post].some((s) => throwsOf(s).includes(`#${id}`)))).length;
   const overlay = (v: Shown) => {
@@ -68,6 +68,7 @@ export function Throws({ map, nav, throws, plans, placeOf, onRemove }: { map: st
                       <span className="muted">{[tx(`nades.${t.opts.kind}`), a && b ? tx("throws.fromTo", { from: placeOf(a), to: placeOf(b) }) : "", how, used ? tx("throws.used", { count: used }) : ""].filter(Boolean).join(" · ")}</span>
                     </span>
                   </button>
+                  <button type="button" className="btn small" aria-label={tx("throws.renameOne", { name: t.name })} onClick={() => onRename(t)}>{tx("throws.rename")}</button>
                   <button type="button" className="btn small" aria-label={tx("throws.removeOne", { name: t.name })} onClick={() => onRemove(t, used)}>{tx("remove")}</button>
                 </li>
               );

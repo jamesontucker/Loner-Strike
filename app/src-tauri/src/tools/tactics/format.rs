@@ -128,7 +128,8 @@ pub fn plain(s: &str) -> String {
     out.trim_end().to_string()
 }
 
-fn bad_name(n: &str) -> bool {
+/// A name that can't be one: too long, or with what a file's line or a console command minds.
+pub(crate) fn bad_name(n: &str) -> bool {
     n.trim() != n || n.len() > MAX_NAME || n.chars().any(|c| c.is_control() || "\"\\;%".contains(c))
 }
 
@@ -299,7 +300,8 @@ pub fn parse(text: &str) -> Result<(Tactics, Vec<String>), String> {
         let ok = match kind {
             "plan" => {
                 in_group = false;
-                in_plan = !arg.is_empty() && !name.is_empty();
+                // (a name with a quote or the like never gets as far as a console)
+                in_plan = !arg.is_empty() && !name.is_empty() && !bad_name(&name);
                 if in_plan {
                     t.plans.push(Plan { name, side: arg.to_string(), opts, ..Default::default() });
                 }
@@ -451,6 +453,8 @@ mod tests {
         assert_eq!(t.plans[0].groups[0].stops.len(), 1);
         assert_eq!(skipped.len(), 6, "{skipped:?}");
         assert!(parse("lsh 1\n").is_err());
+        let (t, skipped) = parse("lsp 1\nplan t name=x\"; quit; \"\ngroup 1\nstop 1 2 3\nplan t name=Fine\ngroup 1\nstop 1 2 3\n").unwrap();
+        assert_eq!((t.plans.len(), t.plans[0].name.as_str(), skipped.len()), (1, "Fine", 3));
         assert!(!is_tactics(b"lsp 1\n"));
         assert!(is_tactics(b"lsp 1\nplan t name=A\ngroup 1\nstop 1 2 3\n"));
     }

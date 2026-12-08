@@ -5,6 +5,7 @@
 //! GET /api/tools/tactics/<map>/results `{results: [{side, plan, runs, won}]}`: how its plans did, from
 //!                                      the logs of the game and the servers on this computer
 
+use super::health::plans;
 use super::{blocking, find_map, json_answer, locate};
 use crate::goldsrc::{bsp::Bsp, entities};
 use crate::server::Shared;
@@ -49,11 +50,12 @@ fn newest_logs(dir: &std::path::Path) -> Vec<PathBuf> {
 }
 
 /// Rounds each plan of a map was played, and won, by a log's lines: (side, plan) -> (runs, won).
-fn count(text: &str, map: &str, into: &mut BTreeMap<(&'static str, String), (u32, u32)>) {
-    for r in super::health::plans::lines(text, "LS_PLANROUND").filter(|r| r.map.eq_ignore_ascii_case(map)) {
+fn count(text: &str, map: &str, known: &[(String, String)], into: &mut BTreeMap<(&'static str, String), (u32, u32)>) {
+    for r in plans::lines(text, "LS_PLANROUND", true).filter(|r| r.map.eq_ignore_ascii_case(map)) {
         for (side, s) in [("t", &r.t), ("ct", &r.ct)] {
-            if let Some(s) = s {
-                let n = into.entry((side, s.plan.clone())).or_default();
+            // (only plans the map has, by its file's names)
+            if let Some(name) = s.as_ref().and_then(|s| plans::name_of(known, side, &s.plan)) {
+                let n = into.entry((side, name.to_string())).or_default();
                 n.0 += 1;
                 n.1 += u32::from(r.winner == side);
             }
@@ -66,9 +68,11 @@ fn results(game: &crate::game::Game, map: &str) -> Value {
     let mut dirs: Vec<PathBuf> = std::iter::once(game.dir.clone()).chain(servers).map(|d| d.join("logs")).collect();
     dirs.sort();
     dirs.dedup();
+    let text = std::fs::read(super::tactics::read_path(game, map)).unwrap_or_default();
+    let known = plans::known(&super::tactics::format::parse(&String::from_utf8_lossy(&text)).map(|x| x.0).unwrap_or_default());
     let mut all = BTreeMap::new();
     for f in dirs.iter().flat_map(|d| newest_logs(d)) {
-        count(&super::health::tail(&f, LOG_BYTES), map, &mut all);
+        count(&super::health::tail(&f, LOG_BYTES), map, &known, &mut all);
     }
     json!({"results": all.into_iter().map(|((side, plan), (runs, won))| json!({"side": side, "plan": plan, "runs": runs, "won": won})).collect::<Vec<_>>()})
 }
@@ -92,8 +96,9 @@ mod tests {
     #[test]
     fn a_plans_record_is_counted() {
         let mut all = BTreeMap::new();
-        let log = "L 1: LS_PLANROUND {\"round\":1,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}\nL 2: LS_PLANROUND {\"round\":2,\"map\":\"de_x\",\"winner\":\"ct\",\"t\":{\"plan\":\"Split\"},\"ct\":{\"plan\":\"Stack\"}}\nL 3: LS_PLANROUND {\"round\":3,\"map\":\"de_y\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}\nL 4: LS_PLANSIM {\"round\":4,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}\n";
-        count(log, "de_x", &mut all);
+        let log = "L 12/07/2026 - 10:00:01: LS_PLANROUND {\"round\":1,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}\nL 12/07/2026 - 10:00:02: LS_PLANROUND {\"round\":2,\"map\":\"de_x\",\"winner\":\"ct\",\"t\":{\"plan\":\"Split\"},\"ct\":{\"plan\":\"Stack\"}}\nL 12/07/2026 - 10:00:03: LS_PLANROUND {\"round\":3,\"map\":\"de_y\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}\nL 12/07/2026 - 10:00:04: LS_PLANSIM {\"round\":4,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}\nL 12/07/2026 - 10:00:05: \"Bob<1><><CT>\" say \"LS_PLANROUND {\"round\":5,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}\nL 12/07/2026 - 10:00:06: LS_PLANROUND {\"round\":6,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Not ours\"},\"ct\":null}\n";
+        let known = [("t".to_string(), "Split".to_string()), ("ct".to_string(), "Stack".to_string())];
+        count(log, "de_x", &known, &mut all);
         assert_eq!(all.into_iter().collect::<Vec<_>>(), [(("ct", "Stack".to_string()), (1, 1)), (("t", "Split".to_string()), (2, 1))]);
     }
 }

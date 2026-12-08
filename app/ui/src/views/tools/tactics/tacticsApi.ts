@@ -37,11 +37,14 @@ export type TacticsFile = {
 export type Mark = { kind: string; lo: Vec3; hi: Vec3; label: string | null };
 
 /** What the page edits; nothing is kept until Save. */
-export type Doc = { plans: Plan[]; books: Book[]; /** ids of saved throws to remove */ gone: string[] };
+export type Doc = { plans: Plan[]; books: Book[]; /** ids of saved throws to remove */ gone: string[]; /** their new names, by id */ names: Record<string, string> };
+export type Result = { side: Side; plan: string; runs: number; won: number };
 
 const base = (map: string) => `/api/tools/tactics/${encodeURIComponent(map)}`;
 export const loadTactics = (map: string) => get<TacticsFile>(base(map));
-export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?: boolean }>(`${base(map)}/save`, { plans: d.plans, books: d.books, delete_throws: d.gone });
+export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?: boolean }>(`${base(map)}/save`, { plans: d.plans, books: d.books, delete_throws: d.gone, rename_throws: d.names });
+/** How the map's plans did in games (from the logs; [] when there are none). */
+export const loadResults = (map: string) => get<{ results: Result[] }>(`${base(map)}/results`).then((r) => r.results ?? []).catch(() => [] as Result[]);
 /** The map's bomb sites and spawns ([] when they can't be read: the page works without). */
 export const loadMarks = (map: string) => get<{ marks: Mark[] }>(`${base(map)}/marks`).then((r) => r.marks ?? []).catch(() => [] as Mark[]);
 

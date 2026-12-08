@@ -1452,7 +1452,7 @@ async fn tools_new_in_1_2_0() {
     let kinds: std::collections::HashMap<&str, catalog::Kind> = catalog::specs().iter().map(|s| (s.name, s.kind)).collect();
     use catalog::Kind::*;
     for (n, k) in [
-        ("hints_read", Read), ("hints_save", Risky), ("hints_import", Risky), ("balance_start", Risky), ("balance_reports", Read),
+        ("hints_read", Read), ("hints_save", Risky), ("hints_import", Risky), ("tactics_read", Read), ("tactics_save", Risky), ("balance_start", Risky), ("balance_reports", Read),
         ("demo_clip", Risky), ("demo_clip_status", Read), ("settings_list", Read), ("settings_set", Change),
     ] {
         assert_eq!(kinds.get(n), Some(&k), "{n}");
@@ -1476,6 +1476,8 @@ async fn tools_new_in_1_2_0() {
     assert!(asked[0].contains("1 bot hint") && asked[2].contains("4 time(s)") && asked[2].contains("24 minutes"), "{asked:?}");
     // with a yes they go
     let yes = t(true, true, false, 0);
+    let r = call_tool(&no, "tactics_save", json!({"map": "de_box", "plans": [], "books": []})).await;
+    assert!(text(&r).contains("didn't allow") && !no.calls.lock().unwrap().iter().any(|c| c.contains("/api/tools/tactics/de_box/save")));
     let _ = call_tool(&yes, "hints_save", json!({"map": "de_box", "hints": []})).await;
     assert!(yes.asked.lock().unwrap()[0].contains("remove all bot hints"));
     assert!(yes.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/tools/hints/de_box/save") && c.contains(r#"{"hints":[]}"#)));

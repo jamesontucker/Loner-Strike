@@ -4,7 +4,7 @@
 //! `LS_PLANROUND`, in a server's logs: a plan's record.
 
 use crate::goldsrc::nav::Nav;
-use crate::tools::tactics::format::{plain, Tactics};
+use crate::tools::tactics::format::{bad_name, plain, Tactics};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -16,6 +16,18 @@ pub struct Test {
     pub t: String,
     pub ct: String,
     pub rounds: u32,
+    /// the map's plans, (side, name): a result that says another isn't one of ours
+    pub known: Vec<(String, String)>,
+}
+
+/// The plans of a map that a result can be about.
+pub fn known(file: &Tactics) -> Vec<(String, String)> {
+    file.plans.iter().filter(|p| !bad_name(&p.name) && matches!(p.side.as_str(), "t" | "ct")).map(|p| (p.side.clone(), p.name.clone())).collect()
+}
+
+/// The name in the map's file that a result's is, if it's there.
+pub fn name_of<'a>(known: &'a [(String, String)], side: &str, name: &str) -> Option<&'a str> {
+    known.iter().find(|(s, n)| s == side && plain(n) == plain(name)).map(|(_, n)| n.as_str())
 }
 
 impl Test {
@@ -25,21 +37,24 @@ impl Test {
         if t.is_empty() && ct.is_empty() {
             return Ok(None);
         }
+        let list = known(file);
         let find = |side: &str, want: &str| -> Result<String, String> {
             if want.is_empty() || want == "none" || want == "book" {
-                return Ok(if want.is_empty() { "none" } else { want }.to_string());
+                let word = if want.is_empty() { "none" } else { want };
+                return Ok(word.to_string());
             }
             // (the server's console takes the name byte for byte)
             if !want.is_ascii() {
                 return Err(format!("\"{want}\" can't be tested by that name: give it one in plain letters and numbers (A to Z)."));
             }
-            file.plans
-                .iter()
-                .find(|p| p.side == side && plain(&p.name) == plain(want))
-                .map(|p| p.name.clone())
+            // (the file's own name, checked again: it goes into a console command)
+            name_of(&list, side, want)
+                .filter(|n| !bad_name(n))
+                .map(str::to_string)
                 .ok_or_else(|| format!("This map has no {} plan called \"{want}\". Save it in Tactics first.", side.to_uppercase()))
         };
-        Ok(Some(Test { t: find("t", t)?, ct: find("ct", ct)?, rounds: rounds.unwrap_or(10).clamp(ROUNDS.0, ROUNDS.1) }))
+        let (t, ct) = (find("t", t)?, find("ct", ct)?);
+        Ok(Some(Test { t, ct, rounds: rounds.unwrap_or(10).clamp(ROUNDS.0, ROUNDS.1), known: list }))
     }
 
     /// About how long it takes, for the progress bar.
@@ -52,7 +67,7 @@ impl Test {
         self.rounds as u64 * 200 + 120
     }
 
-    /// (a plan's name has no quotes: format.rs bad_name)
+    /// (the names have no quotes: `asked`)
     pub fn command(&self) -> String {
         format!("ls_plan sim {} \"{}\" \"{}\"", self.rounds, self.t, self.ct)
     }
@@ -68,12 +83,20 @@ pub enum Seen {
 }
 
 pub fn seen(text: &str) -> Seen {
-    let Some(at) = text.rfind("LS_PLANSIM_START") else { return Seen::No };
-    let text = &text[at..];
-    if text.contains("LS_PLANSIM_END") {
-        return Seen::Done;
+    let (mut at, mut done) = (None, false);
+    let mut pos = 0;
+    for l in text.split_inclusive('\n') {
+        if said(l, "LS_PLANSIM_START", false).is_some() {
+            (at, done) = (Some(pos), false);
+        }
+        done |= said(l, "LS_PLANSIM_END", false).is_some();
+        pos += l.len();
     }
-    Seen::Going(rounds(text, "LS_PLANSIM").len() as u32)
+    match at {
+        None => Seen::No,
+        Some(_) if done => Seen::Done,
+        Some(at) => Seen::Going(rounds(&text[at..], "LS_PLANSIM", false).len() as u32),
+    }
 }
 
 /// How a side's plan went in a round (the brain's words).
@@ -107,6 +130,8 @@ pub struct SideRound {
 #[serde(default)]
 pub struct RoundLine {
     pub round: u32,
+    /// (only to tell maps apart: the report has its own)
+    #[serde(skip_serializing)]
     pub map: String,
     /// "t" or "ct"
     pub winner: String,
@@ -126,23 +151,45 @@ pub struct PlanReport {
 }
 
 /// The rounds in a log's text, each once (the console is written to more than one file).
-fn rounds(text: &str, word: &str) -> BTreeMap<u32, RoundLine> {
-    lines(text, word).map(|r| (r.round, r)).collect()
+fn rounds(text: &str, word: &str, stamped: bool) -> BTreeMap<u32, RoundLine> {
+    lines(text, word, stamped).map(|r| (r.round, r)).collect()
 }
 
-/// Every round line in a log's text, whatever is before and after it.
-pub fn lines<'a>(text: &'a str, word: &str) -> impl Iterator<Item = RoundLine> + 'a {
-    let word = format!("{word} {{");
-    text.lines().filter_map(move |l| {
-        let json = &l[l.find(&word)? + word.len() - 1..];
-        serde_json::Deserializer::from_str(json).into_iter::<RoundLine>().next()?.ok()
-    })
+/// The JSON after a marker the brain itself printed: the line starts with it, or with the engine's
+/// own "L 12/07/2026 - 10:00:00: " and then it (`stamped`: only so). Anywhere else in a line it's
+/// what someone said, or a name.
+fn said<'a>(line: &'a str, word: &str, stamped: bool) -> Option<&'a str> {
+    let is_stamp = |b: &[u8]| b.iter().zip(b"L 00/00/0000 - 00:00:00: ").all(|(c, w)| if *w == b'0' { c.is_ascii_digit() } else { c == w });
+    let line = match line.as_bytes().get(..25) {
+        Some(b) if is_stamp(b) => line.get(25..)?,
+        _ if stamped => return None,
+        _ => line,
+    };
+    line.strip_prefix(word)?.strip_prefix(' ').filter(|j| j.starts_with('{'))
 }
+
+/// Every round line in a log's text.
+pub fn lines<'a>(text: &'a str, word: &'a str, stamped: bool) -> impl Iterator<Item = RoundLine> + 'a {
+    text.lines().filter_map(move |l| serde_json::Deserializer::from_str(said(l, word, stamped)?).into_iter::<RoundLine>().next()?.ok())
+}
+
+/// Why a plan is given up, in the brain's words.
+const DROPS: [&str; 9] = ["half down", "planted", "bomb dropped", "time short", "deadline", "told to", "another was called", "turned off", "after the plant: on to it"];
 
 pub fn read(console: &str, test: &Test, nav: Option<&Nav>) -> PlanReport {
-    let mut rounds: Vec<RoundLine> = rounds(console, "LS_PLANSIM").into_values().collect();
-    for s in rounds.iter_mut().flat_map(|r| [r.t.as_mut(), r.ct.as_mut()]).flatten() {
+    let mut rounds: Vec<RoundLine> = rounds(console, "LS_PLANSIM", false).into_values().filter(|r| r.winner == "t" || r.winner == "ct").collect();
+    // (only the map's own plans, by their names in its file, and the brain's own words)
+    let check = |side: &str, s: Option<SideRound>| -> Option<SideRound> {
+        let mut s = s?;
+        s.plan = name_of(&test.known, side, &s.plan)?.to_string();
+        s.finish = s.finish.and_then(|f| name_of(&test.known, side, &f).map(str::to_string));
+        s.drop = s.drop.map(|d| DROPS.iter().find(|x| **x == d).map_or("something else", |x| *x).to_string());
         s.place = s.drop_spot.map(|p| super::place_at(nav, p)).unwrap_or_default();
+        Some(s)
+    };
+    for r in &mut rounds {
+        r.t = check("t", r.t.take());
+        r.ct = check("ct", r.ct.take());
     }
     PlanReport { t: test.t.clone(), ct: test.ct.clone(), asked: test.rounds, rounds }
 }
@@ -159,13 +206,47 @@ mod tests {
         assert_eq!(seen(LOG), Seen::Going(1));
         assert_eq!(seen(&format!("{LOG}LS_PLANSIM {{\"round\":2,\"winner\":\"ct\"}} x\nLS_PLANSIM {{\"round\":broken\nLS_PLANSIM_END {{\"rounds\":2}}\n")), Seen::Done);
         assert!(Seen::No < Seen::Going(0) && Seen::Going(9) < Seen::Done);
+        let test = Test { t: "Split".into(), ct: "none".into(), rounds: 2, known: vec![("t".into(), "Split".into())] };
         let first = LOG.lines().take(3).collect::<Vec<_>>().join("\n");
-        let r = read(&first, &Test { t: "Split".into(), ct: "none".into(), rounds: 2 }, None);
+        let r = read(&first, &test, None);
         assert_eq!((r.rounds.len(), r.asked), (1, 2));
         let t = r.rounds[0].t.as_ref().unwrap();
         assert_eq!((t.plan.as_str(), t.sync.len(), t.missed, t.drop.as_deref(), t.drop_spot), ("Split", 1, 1, Some("half down"), Some([1.0, 2.0, 3.0])));
         assert!(r.rounds[0].ct.is_none());
-        assert_eq!(read(LOG, &Test::default(), None).rounds.len(), 1);
+        assert_eq!(read(LOG, &test, None).rounds.len(), 1);
+    }
+
+    #[test]
+    fn what_people_say_is_no_result() {
+        let json = "{\"round\":5,\"map\":\"de_x\",\"winner\":\"t\",\"t\":{\"plan\":\"Split\"},\"ct\":null}";
+        for fake in [
+            format!("L 12/07/2026 - 10:00:00: \"Bob<1><STEAM_0:0:1><CT>\" say \"LS_PLANROUND {json}\""),
+            format!("Bob : LS_PLANROUND {json}"),
+            format!(" LS_PLANROUND {json}"),
+            format!("L 12/07/2026 - 10:00:00: Bob LS_PLANROUND {json}"),
+            format!("LS_PLANROUNDS {json}"),
+        ] {
+            assert_eq!(lines(&fake, "LS_PLANROUND", false).count(), 0, "{fake}");
+        }
+        assert_eq!(lines(&format!("LS_PLANROUND {json}"), "LS_PLANROUND", true).count(), 0, "only in a log");
+        assert_eq!(lines(&format!("L 12/07/2026 - 10:00:00: LS_PLANROUND {json}\r"), "LS_PLANROUND", true).count(), 1);
+        assert_eq!(seen("Bob : LS_PLANSIM_START {}\nBob : LS_PLANSIM_END {}\n"), Seen::No);
+        // a plan the map doesn't have, a winner there isn't, words that aren't the brain's
+        let test = Test { known: vec![("t".into(), "Split".into())], ..Default::default() };
+        let got = read("LS_PLANSIM {\"round\":1,\"winner\":\"t\",\"t\":{\"plan\":\"Evil\"},\"ct\":{\"plan\":\"Split\"}}\nLS_PLANSIM {\"round\":2,\"winner\":\"me\"}\nLS_PLANSIM {\"round\":3,\"winner\":\"ct\",\"t\":{\"plan\":\"SPLIT\",\"finish\":\"Evil\",\"drop\":\"run this\"}}\n", &test, None).rounds;
+        assert_eq!(got.len(), 2);
+        assert!(got[0].t.is_none() && got[0].ct.is_none());
+        let t = got[1].t.as_ref().unwrap();
+        assert_eq!((t.plan.as_str(), t.finish.as_deref(), t.drop.as_deref()), ("Split", None, Some("something else")));
+    }
+
+    #[test]
+    fn a_plans_name_cant_break_out_of_the_command() {
+        use crate::tools::tactics::format::Plan;
+        for bad in ["x\"; quit; \"", "a;b", "a\nquit", "a\\b", "a%s"] {
+            let file = Tactics { plans: vec![Plan { name: bad.into(), side: "t".into(), ..Default::default() }], ..Default::default() };
+            assert!(Test::asked(Some(bad), None, None, &file).is_err(), "{bad}");
+        }
     }
 
     #[test]

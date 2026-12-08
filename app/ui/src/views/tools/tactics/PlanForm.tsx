@@ -12,7 +12,7 @@ import type { Vec3 } from "../viewer/coords";
 import { COLORS, type Pick } from "./PlanMap";
 import type { NavGraph } from "./route";
 import { group as newGroup, stop as newStop, withoutGroup, type Problem } from "./plans";
-import { cleanName, plainName, throwsOf, withOpt, type Group, type Opts, type Plan, type Stop, type TacticsFile, type Throw } from "./tacticsApi";
+import { cleanName, plainName, throwsOf, withOpt, type Group, type Opts, type Plan, type Result, type Stop, type TacticsFile, type Throw } from "./tacticsApi";
 const tx = (k: string, v?: Vars) => tr(k, v, "tactics");
 
 /** What the next click on the map puts down. */
@@ -71,7 +71,7 @@ function More({ children, label, changed }: { children: () => ReactNode; label: 
 const has = (o: Opts, ...keys: string[]) => keys.some((k) => o[k]);
 const opts = (prefix: string, values: string) => values.split(" ").map((v) => [v, tx(`${prefix}.${v}`)] as const);
 
-export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, problems, picked, arm, results, onEdit, onName, onNameDone, onPick, onArm, onDuplicate, onRemove }: {
+export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, problems, picked, arm, result, onEdit, onName, onNameDone, onPick, onArm, onDuplicate, onRemove }: {
   map: string;
   plan: Plan;
   /** the side's other plans */
@@ -83,7 +83,8 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
   problems: Problem[];
   picked: Pick | null;
   arm: Arm | null;
-  results?: ReactNode;
+  /** how it did in games */
+  result?: Result;
   onEdit: Edit;
   onName: (name: string) => void;
   onNameDone: () => void;
@@ -126,11 +127,11 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
                 <Choice label={tx("otherwise")} value={plan.otherwise} options={[["", tx("otherwiseNone")], ...others.map((p) => [p.name, p.name] as const)]} onPick={(v) => onEdit({ ...plan, otherwise: v })} />
               </div>
               <Finish plan={plan} others={others} max={limits.finish} onEdit={onEdit} />
+              {result && <p className="small-note">{tx("record", { count: result.runs, won: result.won })}</p>}
               <Modes map={map} value={o.modes ?? ""} onChange={(v) => set("modes", v)} />
             </>
           )}
         </More>
-        {results}
         <div className="row">
           <button type="button" className="btn small" disabled={!onDuplicate} onClick={onDuplicate}>{tx("duplicate")}</button>
           <button type="button" className="btn small danger" onClick={onRemove}>{tx("removePlan")}</button>

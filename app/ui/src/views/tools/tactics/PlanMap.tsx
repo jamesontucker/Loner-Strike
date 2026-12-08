@@ -8,6 +8,7 @@ import type { Nav } from "../overlays";
 import type { Vec3 } from "../viewer/coords";
 import { tr, type Vars } from "../../../i18n";
 import { usePlaying, useTime, type Clock } from "./clock";
+import { placeWords } from "./places";
 import { botAt, throwKind, type Preview } from "./preview";
 import type { NavGraph, P2 } from "./route";
 import type { Site } from "./plans";
@@ -18,8 +19,6 @@ export const COLORS = ["#e9c98e", "#a9d3f0", "#c3e08f", "#f2b5a0"];
 /** A stop of the plan, or a spot for after the plant. */
 export type Pick = { group: number; kind: "stops" | "post"; i: number };
 
-/** "UpperTunnel" -> "Upper Tunnel", "CTSpawn" -> "CT Spawn" */
-export const placeWords = (n: string) => n.replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2");
 const PLAIN = { placeName: placeWords };
 const NONE = new Set<number>();
 const NO_COLOURS = new Map<string, string>();

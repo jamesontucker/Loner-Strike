@@ -109,7 +109,11 @@ export type Report = {
   recording: string | null;
   /** frame times and the brain's costliest parts (1.1.1; null with a brain without ls_perf) */
   perf?: Perf | null;
+  /** the map's plans tested (Tactics), round by round */
+  plans?: PlanReport | null;
 };
+export type PlanSide = { plan: string; finish?: string; sync: number[]; throws: number; missed: number; deaths: number; first_death?: [number, number, number]; first_death_at?: number; drop?: string; drop_at?: number; drop_spot?: [number, number, number]; place: string };
+export type PlanReport = { t: string; ct: string; asked: number; rounds: { round: number; winner: string; secs: number; t: PlanSide | null; ct: PlanSide | null }[] };
 export type PerfWindow = { fps: number; p50: number; p99: number; max: number; frames: number; over16: number; over33: number; bots: number };
 export type PerfSection = { name: string; ms: number; calls: number; max: number; spikes: number };
 export type Perf = { windows: PerfWindow[]; frames: number; fps: number; p99: number; p99Typical: number; max: number; over16: number; over33: number; botsMs: number; botsMax: number; sections: PerfSection[]; spikes: number };
@@ -120,7 +124,7 @@ export const healthOptions = (map: string) => getJson<Options>(`/api/tools/healt
 export const healthProgress = () => getJson<Progress>("/api/tools/health/progress");
 export const healthReports = () => getJson<Err & { reports?: ReportSummary[] }>("/api/tools/health/reports");
 export const healthReport = (id: string) => getJson<Err & { report?: Report }>(`/api/tools/health/report/${encodeURIComponent(id)}`);
-export const startHealth = (req: { map: string; mode: string; minutes: number; bots: number; server: string | null }) => post<{ ok?: boolean; id?: string }>("/api/tools/health/start", req);
+export const startHealth = (req: { map: string; mode: string; minutes: number; bots: number; server: string | null; plan_t?: string; plan_ct?: string; rounds?: number }) => post<{ ok?: boolean; id?: string }>("/api/tools/health/start", req);
 export const stopHealth = () => post<{ ok?: boolean }>("/api/tools/health/cancel");
 
 /** The Replay tool's id for a recording file (from agent C's list), or null. */

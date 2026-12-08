@@ -197,3 +197,33 @@ test("the first plan on a map, and nothing wider than the window", async ({ page
   }
   expect((await save(page, sent)).plans).toHaveLength(1);
 });
+
+test("a saved throw is renamed, and only with the Save", async ({ page }) => {
+  const { sent } = await open(page);
+  await page.getByRole("button", { name: "Saved throws" }).click();
+  await page.locator(".tc-throws li").first().getByRole("button", { name: /^Rename/ }).click();
+  await page.getByRole("alertdialog").getByRole("textbox").fill("Xbox smoke");
+  await page.getByRole("alertdialog").getByRole("button", { name: "Rename" }).click();
+  await expect(page.locator(".tc-throw").first()).toContainText("Xbox smoke");
+  expect((await save(page, sent)).rename_throws).toEqual({ "1": "Xbox smoke" });
+  await expect(page.locator(".tc-throw").first()).toContainText("Xbox smoke");
+  await expect(page.locator(".tl-actionbar")).not.toContainText("Unsaved changes");
+});
+
+test("Test: the open plan goes to the simulator, and its report says how it did and where it broke", async ({ page }) => {
+  const { file, started } = await open(page);
+  const name = (file.plans[0] as { name: string }).name;
+  await page.locator(".tl-actionbar").getByRole("button", { name: "Test…" }).click();
+  await expect(page.getByLabel("T plan", { exact: true })).toHaveValue(name);
+  await page.getByRole("group", { name: "Rounds" }).getByRole("button", { name: "20" }).click();
+  await shot(page, "sim");
+  await page.getByRole("button", { name: "Run the simulation" }).click();
+  await expect.poll(() => started[0]).toMatchObject({ map: MAP, plan_t: name, plan_ct: "none", rounds: 20 });
+  await page.goto("/tools-dev.html?open=health:report:7");
+  const box = page.locator(".plan-result");
+  await expect(box.locator('[data-side="t"]')).toContainText("Won 4 of 6 rounds (67%)");
+  await expect(box.locator('[data-side="t"]')).toContainText("Given up in 2 of 6 rounds (half the team died: 2)");
+  await expect(box.locator(".plan-spot")).toHaveCount(2);
+  await box.scrollIntoViewIfNeeded();
+  await shot(page, "sim-report");
+});

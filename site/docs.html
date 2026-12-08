@@ -1136,7 +1136,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <tbody>
       <tr><td><b>Studios</b></td><td><a href="#map-editor">Map editor</a>, <a href="#game-mode-studio">Game Mode Studio</a>, <a href="#weapon-studio">Weapon Studio</a>, <a href="#class-studio">Class Studio</a>, <a href="#creature-studio">Creature Studio</a>, <a href="#plugin-studio">Plugin Studio</a></td></tr>
       <tr><td><b>Test &amp; fix</b></td><td><a href="#map-simulator">Map simulator</a>, <a href="#mode-balance">Mode balance</a>, <a href="#map-doctor">Map doctor</a>, <a href="#nav-fixer">Nav fixer</a></td></tr>
-      <tr><td><b>Map extras</b></td><td><a href="#callouts">Callouts</a>, <a href="#radar-maker">Radar maker</a>, <a href="#map-viewer">Map viewer</a>, <a href="#textures-models">Textures &amp; models</a></td></tr>
+      <tr><td><b>Map extras</b></td><td><a href="#callouts">Callouts</a>, <a href="#tactics">Tactics</a>, <a href="#radar-maker">Radar maker</a>, <a href="#map-viewer">Map viewer</a>, <a href="#textures-models">Textures &amp; models</a></td></tr>
       <tr><td><b>Watch</b></td><td><a href="#replay">Replay</a>, <a href="#demos">Demos</a></td></tr>
       <tr><td><b>Customize</b></td><td><a href="#crosshair-config">Crosshair &amp; config</a>, <a href="#bot-people">Bot people</a>, <a href="#spray-maker">Spray maker</a></td></tr>
       <tr><td><b>Share</b></td><td><a href="#community">Community</a></td></tr>
@@ -1970,6 +1970,25 @@ public on_spawn(id)
     <li><b>Save names</b>. The bots' map knowledge stays as it is.</li>
   </ol>
   <p>New names go into the game's place list (<code>BotChatter.db</code>, backed up first), so they work in chat and orders like "go catwalk", and on servers you send the nav to. Only names with a voice line (🔊 in <b>Names bots know</b>) are said on the radio.</p>
+</section>
+
+<section class="topic" id="tactics" data-group="Map extras">
+  <p class="crumb">Map extras</p>
+  <h1>Tactics</h1>
+  <p class="lead">Make plans for a map: who goes where, when they wait, what they throw. Bots carry them out, as well as their skill allows.</p>
+  <ol>
+    <li>Pick a map, then <b>T</b> or <b>CT</b>, then <b>New plan</b>. Start from a ready-made one, like a split or a rush.</li>
+    <li>Drag the stops where you want them. At each one, the group keeps going, waits for everyone, or holds, and can throw a grenade.</li>
+    <li><b>Play plan</b> shows how it goes. <b>Save</b>, and bots use it from the next round.</li>
+  </ol>
+  <p>In a game, say a plan's name ("let's do long split") and your team runs it. Anything else you ask a bot to do comes first. <b>Bots use tactics</b> on the Bots page sets how often they pick plans themselves.</p>
+  <ul>
+    <li><b>Playbook</b>: which plan to run on pistol rounds, gun rounds, after losses and so on. Parts you leave empty are the bots' choice.</li>
+    <li><b>Saved throws</b>: throw a grenade in a game, then say <code>/savethrow mid smoke</code>. Every plan on that map can use it.</li>
+    <li><b>Test</b>: the <a href="#map-simulator">Map simulator</a> plays a plan for 10 to 40 rounds and shows how often it wins and where it falls apart.</li>
+  </ul>
+  <p>Plans are kept with the map, so they're in backups and go along when you copy the map to a server.</p>
+  <p>Tactics is in <b>beta</b>: tell us on <a href="/discord">Discord</a> when something's off.</p>
 </section>
 
 <section class="topic" id="radar-maker" data-group="Map extras">
