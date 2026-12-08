@@ -10969,7 +10969,7 @@ run_on(id, const c[])
 				continue
 			copy(left, min(i - 1, charsmax(left)), c)
 			// (not "you go", "and go", "to get": the same order going on)
-			static const ON[][] = { "you", "to", "can", "please", "guys", "everyone", "someone", "lets", "we", "should", "dont", "i", "will", "just", "go", "come", "then", "and", "the", "a", "them", "somebody", "all", "now" }
+			static const ON[][] = { "you", "to", "can", "please", "guys", "everyone", "someone", "lets", "we", "should", "dont", "i", "will", "just", "go", "come", "then", "and", "the", "a", "them", "somebody", "all", "now", "my", "your", "our", "his", "for", "that", "this", "of", "until", "till", "before", "after", "when", "while", "one", "not", "never" }
 			new w[24], e = strlen(left), s = e
 			while (s > 0 && left[s - 1] != ' ')
 				s--
