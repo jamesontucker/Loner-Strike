@@ -42,7 +42,7 @@ The full list:
 - Classes work in Zombie Plague and Jailbreak, and creatures can go after one class or leave it alone.
 
 ### New modes
-- Jailbreak (jail_ and jb_ maps): the warden gives orders and runs games, prisoners rebel, and the last one gets a last request. Bots play every role.
+- Jailbreak (jail_ and jb_ maps): the warden gives orders and runs games, prisoners rebel, and the last one gets a last request. Bots play every role. The warden's orders work in plain words, by voice or chat, and "warden, ..." gets you the warden's answer.
 - Racing (kart and race maps): to the finish or laps. Bots drive.
 - Zombie Escape (ze_ maps, with Zombie Plague Advanced): run for the escape. Bots can't finish most maps yet.
 - Fun (fun_ maps): the map as it's built, with its own buttons, teleports and guns.

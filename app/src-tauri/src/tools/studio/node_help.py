@@ -350,6 +350,24 @@ NOTES.update({
     "bot.say": {"more": "The line goes out with the bot's other chat, so it's said a moment later, and a dead bot talks as the dead do. Up to 120 characters; chat commands and color codes never get through. The host's bot chat setting counts: with it off, bots say nothing.", "pins": {"text": "The line to say. Leave it empty to use the setting.", "said": "Yes when the line is on its way."}, "cost": "A bot says a line at most every 1.5 seconds, and all bots together 5 at once and then one a second. More than that isn't said. After Player Said, check that the player isn't a bot, or bots answer each other.", "related": ["msg.chat", "text.format", "player.is_bot"]},
 })
 
+# powers, map hints, Jailbreak, Racing, Zombie Escape (make_nodes.py fills RULES_HELP: by node prefix)
+RULES_HELP = {}
+NOTES.update({
+    "power.apply": {"more": "What Strength means: Slow, Speed and Gravity are times the normal (0.5 is half); Burn, Poison and Heal are health a second; Shield is the part of a hit from the front it stops (0 to 1); Damage boost is times the damage; Invisible is 1 (unseen) to 255 (seen); Double jump is extra jumps; Knockback, Wall climb and Jetpack are how hard. Knockback happens at once, whatever Seconds says. In a mode with classes a player's class comes 0.2 seconds after they spawn and clears powers: start from On Class Chosen there, not Player Spawned.", "related": ["power.clear", "power.has", "cls.use_ability"]},
+    "hint.nearest": {"more": "A spot is at floor height: add 36 to Z to put a player there. A hint for one team only counts for that team; one with no team counts for both.", "pins": {"yaw": "The way it faces, in degrees (0 when the hint doesn't say)."}, "related": ["hint.random", "hint.all", "marker.find"]},
+    "hint.random": {"more": "Keep the spot in a variable when you need the same one twice. A spot is at floor height: add 36 to Z to put a player there.", "related": ["hint.nearest", "hint.all"]},
+    "jail.on_order": {"pins": {"order": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide or none."}},
+    "jail.on_cells": {"pins": {"how": "bot_press, human_press, menu, auto or freeday."}},
+    "jail.on_lr_start": {"pins": {"kind": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette or race."}},
+    "jail.order": {"cost": "One order a second at most."},
+})
+# a chat word of the mode's own for a menu
+for _t, _w, _what in [("wpn.menu", "guns", "custom weapons menu"), ("cls.menu", "hero", "class menu")]:
+    NOTES[_t]["caption"] = f"Saying /{_w} or !{_w} opens the {_what}: your mode's own word for it, in Chat Command's setting."
+    NOTES[_t]["example"] = {"nodes": [{"id": "ev", "type": "event.chat_command", "pos": {"x": 0, "y": 0}, "params": {"command": _w}}, {"id": "it", "type": _t, "pos": {"x": 340, "y": 0}, "params": {}}],
+        "edges": [{"id": "w1", "from": {"node": "ev", "pin": "then"}, "to": {"node": "it", "pin": "exec"}}, {"id": "w2", "from": {"node": "ev", "pin": "player"}, "to": {"node": "it", "pin": "player"}}]}
+    NOTES[_t]["related"] = ["event.chat_command"] + NOTES[_t]["related"]
+
 # flow outputs whose label alone says little (by pin id; numbered ones by node below)
 EXEC_OUT_NAMED = {"spawned": "Runs once it exists (with Retry, maybe later).", "failed": "Runs once it gives up.", "arrived": "Runs when it gets there.",
     "finished": "Runs when it reaches the end.", "timeout": "Runs when no reply was picked in time.", "away": "Runs when they walked away.",
@@ -429,6 +447,8 @@ def build(registry):
             h["more"] = notes["more"]
         if d.get("needs") == "components":
             h["needs"] = "Needs Loner-Strike's components plugin, which comes with the app."
+        elif t[:t.index(".") + 1] in RULES_HELP:
+            h["needs"] = RULES_HELP[t[:t.index(".") + 1]]
         elif d.get("needs") == "creatures":
             h["needs"] = "Needs the Loner-Strike bot brain with creatures."
         r = list(dict.fromkeys(notes.get("related", []) + rel.get(t, [])))
@@ -444,7 +464,7 @@ def build(registry):
                 h[k] = notes[k]
         if d.get("advanced") and "risk" not in h:
             h["risk"] = "A power tool: a community mode that uses it is flagged for players to see."
-        ex = make_example(d, defs)
+        ex = notes.get("example") or make_example(d, defs)
         if ex:
             h["example"] = {"caption": notes.get("caption") or caption(d, ex), **ex}
         out[t] = h

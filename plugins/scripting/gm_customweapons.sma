@@ -3613,7 +3613,7 @@ public task_hint(id)
 		if (g_offer[w] && g_give[w] == GIVE_BUY && (!g_offerTeam[w] || g_offerTeam[w] == team))
 		{
 			g_hinted[id] = true;
-			client_print(id, print_chat, "%L", id, "LSW_HINT");
+			client_print(id, print_chat, "%s", ls_cmd_text(id, "LSW_HINT"));
 			return;
 		}
 }
@@ -3653,7 +3653,7 @@ stock give_item_w(id, w)
 		g_carry[id][w]++;
 		emit_sound(id, CHAN_ITEM, "items/gunpickup2.wav", VOL_NORM, ATTN_NORM, 0, PITCH_NORM);
 		if (!is_user_bot(id))
-			client_print(id, print_center, "%L", id, "LSW_ITEM_GOT", g_disp[w]);
+			client_print(id, print_center, "%s", ls_cmd_text(id, "LSW_ITEM_GOT", g_disp[w]));
 		g_hudNext[id] = 0.0;
 		return 1;
 	}
@@ -4896,3 +4896,10 @@ public ham_creature_killed(victim, killer, gib)
 	return HAM_IGNORED;
 }
 
+
+/* Game Mode Studio's Clear Powers and Has Power (kind "": all of them): the effects this plugin runs */
+public api_power_end(id, const kind[])
+	return kind[0] && lsab_kind(kind) == LSAB_NONE ? 0 : lsab_end(id, lsab_kind(kind));
+
+public api_power_has(id, const kind[])
+	return kind[0] && lsab_on(id, lsab_kind(kind)) ? 1 : 0;

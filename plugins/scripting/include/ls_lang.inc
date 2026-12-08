@@ -150,13 +150,41 @@ stock ls_lang(out[], len, id, const key[], any:...)
 	return vformat(out, len, tmpl, 5)
 }
 
+/* Puts the host's own words for chat commands (the app's Rotation & extras > Chat commands)
+ * into a text that names one: "say /weapons" reads "say /guns" once the host chose that. The
+ * command as it is keeps working, so a text this isn't used on is still right. gm_extras has
+ * the words; without it nothing changes. size: the whole array (sizeof). */
+stock ls_chat_words(text[], size)
+{
+	if (contain(text, "/") == -1 || callfunc_begin("chatwords_fill", "gm_extras.amxx") != 1)
+		return
+	callfunc_push_array(text, size)
+	callfunc_push_int(size)
+	callfunc_end()
+}
+
+/* %L with ls_chat_words, for text that names a chat command. */
+stock ls_cmd_text(id, const key[], any:...)
+{
+	static tmpl[384]
+	new out[384]
+	if (!ls_lookup(tmpl, charsmax(tmpl), key, id))
+		copy(tmpl, charsmax(tmpl), key)
+	vformat(out, charsmax(out), tmpl, 3)
+	ls_chat_words(out, sizeof out)
+	return out
+}
+
 /* Chat with a green [prefix], split over more lines when it's too long for one. The game
  * cuts a chat message at about 190 bytes, and a letter is 2 bytes in Cyrillic, Greek or
  * Latvian's ā č ē, 3 in Chinese, Japanese or Korean: a line that fits in English can be cut
  * short in those. This splits at a space (or between letters, never inside one), at most
  * 180 bytes with the prefix. Use a text buffer big enough for the whole line (384+). */
-stock ls_chat_split(id, const prefix[], const text[], color = print_team_default)
+stock ls_chat_split(id, const prefix[], const said[], color = print_team_default)
 {
+	static text[512]
+	copy(text, charsmax(text), said)
+	ls_chat_words(text, sizeof text)
 	new n = strlen(text), start = 0
 	new room = 180 - strlen(prefix) - 8
 	if (room < 40)

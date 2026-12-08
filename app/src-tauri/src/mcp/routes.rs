@@ -153,6 +153,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/mcp/log/clear"),
     ("POST", "/api/mcp/token"),
     ("GET", "/api/modes/:id/maps"),
+    ("GET", "/api/chatwords"),
+    ("POST", "/api/chatwords"),
     ("GET", "/api/modevote"),
     ("POST", "/api/modevote"),
     ("GET", "/api/mods/plugins"),
@@ -930,7 +932,7 @@ pub fn servers_in(path: &str) -> &'static [&'static str] {
 
 /// Routes about the game being played, or the server a request is aimed at.
 pub fn about_the_game(path: &str) -> bool {
-    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/scrim", "/api/servercontent", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
 }
 
 /// One question that names everything a request would do (None: nothing to ask about).
@@ -1449,6 +1451,7 @@ pub const CHANGES: &[&str] = &[
     "/api/backup/estimate",
     "/api/backup/export",
     "/api/botchat/reply",
+    "/api/chatwords",
     "/api/community/gag",
     "/api/community/reports",
     "/api/community/settings",
@@ -1648,6 +1651,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/crashes", "crash counts of the player's servers (for badges)"),
     ("/api/extras", "server extras: map rotation, daily restart schedule, settings"),
     ("/api/modevote", "the mode vote"),
+    ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),

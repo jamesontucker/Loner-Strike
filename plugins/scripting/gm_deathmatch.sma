@@ -647,7 +647,7 @@ show_primary_menu(id)
 	if (g_Primary[id] >= 0 && g_Secondary[id] >= 0 && primary_allowed(g_Primary[id]))
 	{
 		menu_additem(menu, fmt("%L", id, "DM_SAME_AS_LAST", PRIMARY[g_Primary[id]][1], SECONDARY[g_Secondary[id]][1]), "L")
-		menu_additem(menu, fmt("%L", id, "DM_SAME_EVERY_TIME"), "A")
+		menu_additem(menu, ls_cmd_text(id, "DM_SAME_EVERY_TIME"), "A")
 	}
 	for (new i = 0; i < sizeof PRIMARY; i++)
 	{

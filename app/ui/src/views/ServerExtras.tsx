@@ -7,6 +7,7 @@ import { BusyButton, Info, LoadError, OptionsInfo, SectionHead, Skeleton, Switch
 import { NeedsSetup, setupPlace } from "./MatchMode";
 import { ShareList } from "./ShareList";
 import { FastdlMirror } from "./FastdlMirror";
+import { ChatWords } from "./ChatWords";
 import { openTab, takeSub, TabLink } from "./goto";
 import { tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName as shownMode } from "../gameText";
@@ -90,10 +91,11 @@ const DOWN = () => ("M6 9l6 6 6-6");
 const CROSS = () => ("M6 6l12 12M18 6L6 18");
 
 /** Map rotation, chat messages, away and ping kicks, and fast downloads for the game or server being managed. */
-type ExtrasTab = "rotation" | "chat" | "kickers" | "people" | "schedule" | "downloads";
+type ExtrasTab = "rotation" | "chat" | "commands" | "kickers" | "people" | "schedule" | "downloads";
 const EXTRAS_TABS = (): [ExtrasTab, string][] => ([
   ["rotation", tr("serverExtras:extrasTabs.mapRotation")],
   ["chat", tr("serverExtras:extrasTabs.chatMessages")],
+  ["commands", tr("serverExtras:chatWords.title")],
   ["kickers", tr("serverExtras:kickers.awayPing")],
   ["people", tr("serverExtras:extrasTabs.joinsVotes")],
   ["schedule", tr("serverExtras:extrasTabs.whenItEmpties")],
@@ -197,6 +199,7 @@ export function ServerExtras({ target }: { target: string }) {
       </div>
       {tab === "rotation" && <Rotation key={`rot-${target}`} d={d} maps={maps} send={send} saveSettings={saveSettings} onDirty={markDirty} />}
       {tab === "chat" && <Messages key={`ads-${target}-${version}`} d={d} saveSettings={saveSettings} onShared={() => setVersion((v) => v + 1)} onDirty={markDirty} />}
+      {tab === "commands" && <ChatWords key={`cw-${target}`} onDirty={markDirty} />}
       {tab === "kickers" && <Kickers d={d} saveSettings={saveSettings} />}
       {tab === "people" && <JoinsVotes d={d} saveSettings={saveSettings} />}
       {tab === "schedule" && <Schedule key={`sched-${target}`} d={d} maps={maps} send={send} saveSettings={saveSettings} />}
