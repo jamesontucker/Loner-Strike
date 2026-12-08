@@ -1,0 +1,5 @@
+.play-sheet .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.play-sheet :is(h2, p) { margin: 0; }
+.play-field { display: grid; gap: 4px; font-size: 14px; }
+.play-field > span { font-weight: 600; }
+.play-field select { width: 100%; max-width: none; box-sizing: border-box; min-width: 0; }

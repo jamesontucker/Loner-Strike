@@ -3,7 +3,7 @@
 // server's schema (tests/weapons-layer.schema.json mirrors weaponlayer.rs `schema`), so it runs
 // with Vite alone. Screenshots in test-results/ at both window sizes.
 import { expect, test, type Page, type Route } from "@playwright/test";
-import { openSections } from "./studio-fakes";
+import { advanced, openSections } from "./studio-fakes";
 import { fakeModels } from "./range-models";
 import schema from "./weapons-layer.schema.json" with { type: "json" };
 
@@ -22,7 +22,10 @@ export const WEAPONS = [
 ];
 
 test.beforeEach(async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   await openSections(page);
+  await advanced(page);
   await page.route("**/api/**", (r) => json(r, {}));
   await page.route("**/api/tools/weapons", (r) =>
     json(r, {
@@ -78,6 +81,7 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   await page.screenshot({ path: info.outputPath("weapons-effects.png"), fullPage: false });
   // an item: its own section and Use / Pickup triggers only
   await page.getByText("medkit", { exact: true }).first().click();
+  await page.getByRole("button", { name: "Basics", exact: true }).click();
   await expect(page.locator('[data-section="item"]')).toBeVisible();
   await expect(page.locator('[data-section="behaviors"]').getByRole("tab", { name: /Use/ })).toBeVisible();
   await expect(page.locator('[data-section="behaviors"]').getByRole("tab", { name: /^Fire/ })).toHaveCount(0);
@@ -87,6 +91,7 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   let made: Record<string, unknown> | null = null;
   await page.route("**/api/tools/studio/graph/lsw_chain", (r) => (r.request().method() === "POST" ? ((made = r.request().postDataJSON()), json(r, { ok: true })) : r.fulfill({ status: 404, body: "{}" })));
   await page.getByText("chain", { exact: true }).first().click();
+  await page.getByRole("button", { name: "Advanced", exact: true }).click();
   await page.locator('[data-section="logic"] summary').click();
   await page.getByRole("button", { name: "Edit in Game Mode Studio" }).click();
   await expect.poll(() => made).not.toBeNull();
@@ -106,12 +111,10 @@ test("examples: a cluster grenade brings its bomblet, the shock rifle its logic 
   await page.goto("/tools-dev.html?open=weapons");
   await page.getByRole("button", { name: "New weapon…" }).click();
   await page.locator('[data-starter="cluster_grenade"]').click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect(page.getByRole("option", { name: /My Cluster grenade launcher/ })).toBeVisible();
   await expect(page.getByRole("option", { name: /Cluster bomblet.*Part/ })).toBeVisible();
   await page.getByRole("button", { name: "New weapon…" }).click();
   await page.locator('[data-starter="shock_rifle"]').click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect.poll(() => saved.length).toBe(1);
   const g = (saved[0] as { graph: { mode: { id: string; weapon: string }; nodes: { params: { name: string } }[] } }).graph;
   expect(g.mode).toMatchObject({ id: "lsw_my_shock_rifle", weapon: "my_shock_rifle" });

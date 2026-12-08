@@ -4,7 +4,7 @@ import { clock, getJsonAt, isSignedOut, ON_THIS_COMPUTER, postJson, postJsonAt, 
 import { gameShort, gameTitle } from "./games";
 import { Icon } from "./icons";
 import { forgetLive, queryClient, reloadAppInfo, useOpenReports, reloadMaps, reloadScan, reloadServers, useAppInfo, useGameState, useMaps, useScan, useServers } from "./queries";
-import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, useNav, type Section } from "./store";
+import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, leaveOpts, useNav, type Section } from "./store";
 import { usePlayDrafts } from "./stores/playDraft";
 import { useToolPage } from "./stores/toolPage";
 import { waitsForRestart, type AppInfo, type GameState, type Online, type ServerInfo } from "./types";
@@ -255,7 +255,7 @@ function Shell() {
       if (to.section === now.section && to.server === now.server) return;
       if (hasUnsavedEdits()) {
         asking = true;
-        const leave = await ask(tr("nav:leave.unsaved"), { ok: tr("nav:leave.ok"), danger: true });
+        const leave = await ask(tr("nav:leave.unsaved"), leaveOpts(tr("nav:leave.ok")));
         // let the question's sheet finish taking its entry off before deciding
         await new Promise((r) => setTimeout(r, 50));
         asking = false;

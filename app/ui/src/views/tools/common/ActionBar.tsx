@@ -51,6 +51,8 @@ export type ActionBarProps = {
   /** replaces the status words */
   status?: ReactNode;
   save?: { label?: ReactNode; busyLabel?: string; onClick: () => unknown; disabled?: boolean; title?: string } | null;
+  /** Cmd/Ctrl+S saves */
+  saveKey?: boolean;
   /** "Undo changes", shown while dirty */
   undo?: (() => unknown) | null;
   /** buttons before Save (keep it to one or two) */
@@ -64,7 +66,7 @@ export type ActionBarProps = {
   className?: string;
 };
 
-export function ActionBar({ dirty, errors = 0, working, where, info, status, save, undo, actions = [], more = [], reset, children, className = "" }: ActionBarProps) {
+export function ActionBar({ dirty, errors = 0, working, where, info, status, save, saveKey, undo, actions = [], more = [], reset, children, className = "" }: ActionBarProps) {
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (dirty) setSaved(false);
@@ -118,6 +120,26 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
       root.style.removeProperty("--tl-ab-h");
     };
   }, []);
+  const saveNow = async () => {
+    if (!save) return;
+    await save.onClick();
+    setSaved(true);
+  };
+  const saveOff = !save || busy || (save.disabled ?? (!dirty || errors > 0));
+  const key = useRef({ saveNow, saveOff });
+  key.current = { saveNow, saveOff };
+  useEffect(() => {
+    if (!saveKey) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "s") return;
+      e.preventDefault();
+      // (a dialog open over the page is answered first)
+      if (e.repeat || key.current.saveOff || document.querySelector(".sheet-backdrop")) return;
+      void key.current.saveNow();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [saveKey]);
   const saving = save?.busyLabel ?? tx("saving");
 
   const words = status ?? (
@@ -177,10 +199,7 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
                 busyLabel: saving,
                 title: save.title,
                 disabled: save.disabled ?? (!dirty || errors > 0),
-                onClick: async () => {
-                  await save.onClick();
-                  setSaved(true);
-                },
+                onClick: saveNow,
               }}
               working={working}
               busy={busy}
