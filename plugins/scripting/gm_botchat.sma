@@ -299,6 +299,7 @@ new Float:g_ReqHoldEnd[33]           // when a person's "wait" it took runs out
 new g_CrazyKind[33], g_CrazyStep[33], g_CrazyEnt[33]
 new g_CongaLead, g_CongaBy, g_CongaRound, Float:g_CongaUntil, g_CongaGoal, Float:g_CongaGoalAt, Float:g_CongaTo[3], Float:g_CongaWas[3], Float:g_CongaMoved, Float:g_CongaWait
 new g_CongaPos[33], Float:g_CongaNudge[33], g_CongaAhead[33]
+#include <gm_botchat_casual_defs>
 enum { CR_NONE, CR_COMING, CR_STARTED, CR_SEEN }
 new g_CrazyState[33], Float:g_CrazyAt[33], g_CrazyTry[33], g_CrazyArg[33], bool:g_CrazyTurned[33], Float:g_CrazyYaw[33], g_CrazyNades[33], Float:g_CrazyFrom[33][3]
 new g_CrazyFor[33], Float:g_CrazyUntil[33]   // who a stunt is for, and how long it can go on
@@ -310,6 +311,9 @@ new bool:g_ReqShort[33]                  // a few seconds' order, not one to kee
 new bool:g_FtThere[33], Float:g_FtNudge[33]
 new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33], Float:g_FtPos[33][3], Float:g_FtMovedAt[33], Float:g_FtSaid
 new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], g_ReqPlace[33][32], bool:g_ReqTeam[33]
+#define TASK_FLASHGO 9760                  // after their flash (+ person)
+#define TASK_DISCO 9800
+#define TASK_RED 9801
 #define TASK_GUNOUT 9720                   // its gun kept in its hands (+ bot)
 #define TASK_GIFT 9680                     // the bomb on its way to someone (+ bot)
 #define TASK_CONGA 9670                    // the conga line (one)
@@ -872,6 +876,7 @@ public plugin_init()
 	register_event("TeamScore", "ev_teamscore", "a")
 	register_event("Damage", "ev_damage", "b", "2!0")
 	register_clcmd("say", "cmd_say")
+	register_message(get_user_msgid("TextMsg"), "msg_radio")
 	register_clcmd("say_team", "cmd_say_team")
 
 	register_logevent("ev_round_live", 2, "1=Round_Start")
@@ -4500,6 +4505,9 @@ public task_say(task)
 	}
 	if (!text[0])
 		return
+	// (told to shut up: only what it says to an order)
+	if (g_ShutUntil[id] > get_gametime() && !equal(g_PendSec[slot], "r_req_", 6) && !equal(g_PendSec[slot], "r_play_", 7) && chain < MAX_CHAIN)
+		return
 	new gate = chat_gate(g_PendSec[slot], text, g_PendRaw[slot], team)
 	if (get_pcvar_num(g_pAskTest) >= 2 && gate != (team ? GATE_TEAM : GATE_ALL))
 		server_print("[bc] gate bot=%d %s ^"%s^"", id, gate == GATE_DROP ? "dropped" : "team", text)
@@ -5346,6 +5354,7 @@ public ev_damage(victim)
 	if (victim >= 1 && victim <= MaxClients)
 	{
 		g_FightAt[victim] = now
+		casual_hurt(victim)
 		new attacker = get_user_attacker(victim)
 		if (attacker >= 1 && attacker <= MaxClients)
 		{
@@ -6584,7 +6593,9 @@ bool:common_word(const w[])
 		"lag", "ping", "hits", "shot", "spot", "stay", "hold", "wait", "move", "back", "next", "even", "only", "real",
 		"also", "into", "from", "your", "yours", "both", "each", "away", "down", "mode", "maps", "nice", "cool", "true",
 		"player", "mile", "date", "mild", "male", "mall", "mail", "tile", "pile", "mice", "rice", "dice", "nick", "rock",
-		"lane", "jade", "bill", "mark", "pat", "rob", "sue", "will" }
+		"lane", "jade", "bill", "mark", "pat", "rob", "sue", "will",
+		// (orders: "dont peek" isn't for Leek, "you can talk" for Tank)
+		"peek", "seek", "week", "talk", "walk", "thank", "guard", "leave", "light", "point", "space", "march", "chase", "watch", "clear", "check" }
 	for (new i = 0; i < sizeof WORDS; i++)
 		if (equal(w, WORDS[i]))
 			return true
@@ -7368,7 +7379,9 @@ enum
 	I_TRADE, I_BOOST, I_GUARD, I_DUEL, I_RULE, I_HIDESEEK, I_BOW, I_GUNPILE, I_TEACH, I_RACE, I_ROAST, I_PRAISE,
 	// "buy flashes", "get a grenade" (arg: NADE_ bits); "do you have any grenades"; the small ones done
 	// on the spot (arg: DO_...): "shoot at the sky", "look up", "throw your gun", "spin", "knife out"
-	I_BUYNADE, I_NADES, I_DOIT
+	I_BUYNADE, I_NADES, I_DOIT,
+	// the everyday ones and the rest of the fun (arg: PL_..., gm_botchat_casual.inc)
+	I_PLAY
 }
 #define DO_SKY 1
 #define DO_UP 2
@@ -7665,7 +7678,7 @@ bool:factual(const section[])
 		return true
 	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
 		// (what came of an order: the bot's doing it, so the model mustn't say it isn't - "no crazy. just play")
-		"r_crazy_", "r_fake_go", "r_util_", "r_buy", "r_info_", "r_trade_go", "r_teach_", "r_pile_", "r_race_", "r_seek_", "r_duel_", "r_favor_",
+		"r_crazy_", "r_fake_go", "r_util_", "r_buy", "r_info_", "r_trade_go", "r_teach_", "r_pile_", "r_race_", "r_seek_", "r_duel_", "r_favor_", "r_play_", "r_doing_", "r_fol_", "r_rate", "r_nade_",
 		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none" }
 	for (new i = 0; i < sizeof FACTS; i++)
 		if (equal(section, FACTS[i], strlen(FACTS[i])))
@@ -7965,6 +7978,7 @@ public fw_setmodel(ent, const model[])
 	{
 		g_FlashBy[t] = owner
 		g_FlashAt[t] = get_gametime()
+		casual_flash(owner)
 	}
 	return FMRES_IGNORED
 }
@@ -8120,7 +8134,7 @@ bool:goto_target(const c[], &arg, place[], plen)
 		"everybody", "to", "cover", "check", "lets", "stack", "retake", "defend", "split", "execute", "exec", "walk", "sneak", "rest", "others" }
 	// ("b b b", "bbb" said alone is a call too)
 	new bool:alone = phrase_is(c, "b b") || phrase_is(c, "b b b") || phrase_is(c, "a a a")
-	if (!alone && !any_in(c, VERBS, sizeof VERBS))
+	if (!alone && !any_in(c, VERBS, sizeof VERBS) && !(g_Freeze && order_count(c) && count_words(c) <= 3))
 		return false
 	if (site_named(c, "b"))
 		arg = SPOT_B
@@ -8189,7 +8203,8 @@ new Float:g_InfoAt[3], Float:g_InfoPos[3][3], g_InfoPlace[3][32], g_InfoN[3]   /
 // spot, and how many were named times 16 (0: not said; 9: "all", "stacked")
 bool:info_said(id, const c[], &arg, place[], plen)
 {
-	if (contain(c, "?") != -1)
+	// (in freeze time nobody's seen anyone: "two a, three b" is who goes where)
+	if (contain(c, "?") != -1 || g_Freeze)
 		return false
 	static const ASKS[][] = { "where", "wheres", "how", "who", "whos", "what", "whats", "is it", "are they", "did" }
 	if (any_in(c, ASKS, sizeof ASKS))
@@ -8265,6 +8280,14 @@ bool:info_said(id, const c[], &arg, place[], plen)
 order_count(const c[])
 {
 	static const NUM[][] = { "one", "two", "three", "four", "1", "2", "3", "4" }
+	if (word_in(c, "half of you") || word_in(c, "half of us") || word_in(c, "half the team") || lead_word(c, "half"))
+	{
+		new mates
+		for (new i = 1; i <= MaxClients; i++)
+			if (is_user_alive(i) && is_user_bot(i) && !teams_off())
+				mates++
+		return clamp((mates + 2) / 4, 1, 7)
+	}
 	static const ONE[][] = { "someone", "somebody", "anyone", "one guy", "1 guy", "one person" }
 	if (any_in(c, ONE, sizeof ONE))
 		return 1
@@ -8433,7 +8456,7 @@ Float:talk_rate(bot)
 // the awp" is keeping a gun, not a save round)
 buy_call(const c[])
 {
-	if (count_words(c) > 6 || word_in(c, "awp") || word_in(c, "gun") || word_in(c, "weapon") || word_in(c, "your"))
+	if (count_words(c) > 6 || word_in(c, "nice") || nade_word(c) || word_in(c, "awp") || word_in(c, "gun") || word_in(c, "weapon") || word_in(c, "your"))
 		return -1
 	// ("save me", "save him": a player asking for help, not a save round)
 	if (word_in(c, "me") || word_in(c, "us") || word_in(c, "him") || word_in(c, "her") || word_in(c, "them"))
@@ -9193,7 +9216,7 @@ util_thrower(id, kind, const Float:from[3], not = 0)
 			continue
 		new Float:o[3]
 		pev(b, pev_origin, o)
-		new Float:d = get_distance_f(o, from) + (fighting(b) ? 2000.0 : 0.0)
+		new Float:d = get_distance_f(o, from) + (fighting(b) ? 2000.0 : 0.0) + (order_owner(b, id) ? 4000.0 : 0.0)
 		if (d < bd)
 		{
 			bd = d
@@ -9282,6 +9305,7 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 	if (!found)
 	{
 		answer(bot, "r_req_where", id, true, extra)
+		ask_wait(id, ASK_WHERE)
 		return 1.5
 	}
 	new sec[24]
@@ -9972,6 +9996,27 @@ clause_intent(id, const c[], &arg, place[], plen)
 	place[0] = 0
 	order_plain(c, plain, charsmax(plain))
 	new bool:no = word_in(c, "dont") || word_in(c, "never")
+	it = casual_intent(id, c, plain, arg)
+	if (it)
+		return it
+	arg = 0
+	// team talk, in the words the rest knows ("anchor": hold here)
+	new said[96]
+	if (casual_synonym(c, plain, said, charsmax(said)))
+	{
+		new p2[96]
+		copy(p2, charsmax(p2), said)
+		it = casual_intent(id, said, p2, arg)
+		if (!it)
+		{
+			arg = 0
+			it = phrase_intent(id, said, arg, place, plen)
+		}
+		if (it)
+			return it
+		arg = 0
+		place[0] = 0
+	}
 	if (!no)
 	{
 		it = nade_intent(c, arg, place, plen)
@@ -10546,7 +10591,7 @@ bool:name_word(const word[], const bots[], nb)
 // is for: the bots named in that part, or named just before it ("mike and dave follow me")
 parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], ntargets[3])
 {
-	new rest[160], clause[128], n, pending[4], npending, bool:crowd[3]
+	new rest[160], clause[128], n, pending[4], npending, bool:crowd[3], words[3]
 	copy(rest, charsmax(rest), msg)
 	copy(g_ParseMsg, charsmax(g_ParseMsg), msg)
 	g_LineThrow = false
@@ -10615,6 +10660,7 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		if (dup)
 			continue
 		static const OTHERS[][] = { "rest", "else", "others", "someone", "somebody", "anyone", "anybody" }
+		words[n] = count_words(body)
 		crowd[n] = crowd_words(clause) || any_in(clause, OTHERS, sizeof OTHERS)
 		list[n] = it
 		args[n] = arg
@@ -10644,6 +10690,33 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 			for (new j = 0; j < ntargets[k - 1]; j++)
 				targets[k][ntargets[k]++] = targets[k - 1][j]
 	// what goes together is one order
+	// ("leek stop, look at me", "hold up, go b": the stop is only what comes first; stopping to look at
+	// someone is standing there till the next thing)
+	for (new k = 0; k + 1 < n; k++)
+	{
+		if ((list[k] != I_HOLD && list[k] != I_RELEASE) || words[k] > 2 || list[k + 1] < I_FOLLOW || list[k + 1] == I_UTIL || list[k + 1] == I_BUYNADE || list[k + 1] == I_BUYCALL)
+			continue
+		if (list[k + 1] == I_LOOK)
+		{
+			list[k + 1] = I_PLAY
+			args[k + 1] = PL_ATTEND
+		}
+		if (!ntargets[k + 1])
+			for (new j = 0; j < ntargets[k]; j++)
+				targets[k + 1][ntargets[k + 1]++] = targets[k][j]
+		for (new m = k; m + 1 < n; m++)
+		{
+			list[m] = list[m + 1]
+			args[m] = args[m + 1]
+			words[m] = words[m + 1]
+			copy(places[m], 31, places[m + 1])
+			ntargets[m] = ntargets[m + 1]
+			for (new j = 0; j < 4; j++)
+				targets[m][j] = targets[m + 1][j]
+		}
+		n--
+		k--
+	}
 	new conga = -1, follow = -1, util = -1, buy = -1, who = -1, go = -1
 	for (new k = 0; k < n; k++)
 		switch (list[k])
@@ -10772,7 +10845,7 @@ later_split(msg[], len, piece[], plen, where[], wlen)
 {
 	static const PL[][] = { "when we get to", "when we reach", "when we are at", "when were at", "when we arrive at", "when i get to", "when you get to", "once we get to",
 		"once we are at", "once were at", "as soon as we get to", "when we hit", "when im at", "when i am at", "when i reach", "when you reach", "when we get in", "when were in" }
-	static const WO[][] = { "when i say so", "when i say go", "when i say now", "when i say", "when i tell you", "on my mark", "on my go", "on my signal", "on my word", "on my call" }
+	static const WO[][] = { "when i say so", "when i say go", "when i say now", "when i say", "when i tell you", "on my mark", "on my go", "on my signal", "on my word", "on my call", "on three", "on 3", "on the count of three" }
 	piece[0] = where[0] = 0
 	new at = -1, l, kind
 	for (new i = 0; i < sizeof PL && at < 0; i++)
@@ -10976,7 +11049,7 @@ bool:again_said(id, const msg[], bool:team)
 	new l = strlen(plain)
 	while (l > 0 && !isalnum(plain[l - 1]))
 		plain[--l] = 0
-	static const NOW[][] = { "now", "go", "go now", "ok now", "ok go", "do it", "do it now", "now now", "go go", "go go go", "throw it", "flash now" }
+	static const NOW[][] = { "now", "go", "go now", "ok now", "ok go", "do it", "three", "3", "one two three", "1 2 3", "three go", "do it now", "now now", "go go", "go go go", "throw it", "flash now" }
 	if (g_Later[id] == LATER_WORD)
 		for (new i = 0; i < sizeof NOW; i++)
 			if (equal(plain, NOW[i]))
@@ -11030,7 +11103,7 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 	static const INAME[][] = { "none", "money", "gun", "whohas", "hp", "left", "seen", "whereyou", "bomb", "sure", "kills", "armor", "theirs", "info",
 		"drop", "release", "follow", "hold", "goto", "come", "spray", "jump", "crouch", "kys", "plant", "givebomb",
 		"buycall", "util", "fake", "defuse", "buyfor", "circle", "dance", "look", "lineup", "sayhi", "shooteach", "crazy", "conga", "shoot", "pair",
-		"trade", "boost", "guard", "duel", "rule", "hideseek", "bow", "gunpile", "teach", "race", "roast", "praise", "buynade", "nades", "doit" }
+		"trade", "boost", "guard", "duel", "rule", "hideseek", "bow", "gunpile", "teach", "race", "roast", "praise", "buynade", "nades", "doit", "play" }
 	new Float:extra = 0.0, handled
 	for (new k = 0; k < n; k++)
 	{
@@ -11052,6 +11125,17 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 				extra += most
 			}
 			continue
+		}
+		// ("kill napoleon", "protect nap": who it's about, not who's told)
+		if (it == I_PLAY && (args[k] == PL_KILL || args[k] == PL_KNIFEHIM || args[k] == PL_LEAVEHIM || args[k] == PL_SURROUND || args[k] == PL_PROTECT))
+		{
+			new mate = args[k] == PL_PROTECT ? casual_friend(id) : 0, keep
+			for (new t = 0; t < ntargets[k]; t++)
+				if (get_user_team(targets[k][t]) == get_user_team(id) && targets[k][t] != mate)
+					targets[k][keep++] = targets[k][t]
+			ntargets[k] = keep
+			if (def == mate)
+				def = 0
 		}
 		// (by voice a name on the other side is mostly one heard wrong, and nobody there hears it: the team's)
 		if (!typed && team && it >= I_DROP)
@@ -11319,6 +11403,40 @@ bool:puppets_ok()
 
 // The nearest living teammate bot to someone (any one if they're dead), not one of `skip`;
 // one that can see what they typed
+// Whose order this bot is on, when it's another person's on the team (0: free, or `human`'s own)
+order_owner(bot, human)
+{
+	new o = g_ReqFor[bot]
+	if (!o || o == human || o > MaxClients || !is_user_connected(o) || (is_user_bot(o) && !get_pcvar_num(g_pAskTest)) || get_user_team(o) != get_user_team(bot)
+		|| get_user_userid(o) != g_ReqForUser[bot] || !req_live(bot))
+		return 0
+	return o
+}
+
+// How many bots are on someone's order
+order_mine(human)
+{
+	new n
+	for (new b = 1; b <= MaxClients; b++)
+		if (is_user_alive(b) && is_user_bot(b) && g_ReqFor[b] == human && req_live(b))
+			n++
+	return n
+}
+
+// Several people, one rule: a bot named does as whoever asked last says; "everyone" is the newest; with
+// nobody named, the free ones go first, and bots are shared out evenly. May `human` have this one?
+// 2 it's free (or theirs), 1 it's someone's who has more, 0 no
+order_may(bot, human)
+{
+	new o = order_owner(bot, human)
+	if (!o)
+		return 2
+	// (said to everyone: all of them, but one that's only just heard someone else out)
+	if (team_asked(g_HeardMsg))
+		return get_gametime() - g_ReqSetAt[bot] < 5.0 ? 0 : 2
+	return order_mine(o) - order_mine(human) >= 2 ? 1 : 0
+}
+
 nearest_mate(human, const skip[], nskip)
 {
 	new t = get_user_team(human), best, Float:bestd = 999999.0
@@ -11339,7 +11457,10 @@ nearest_mate(human, const skip[], nskip)
 		if (skipped)
 			continue
 		pev(i, pev_origin, o)
-		new Float:d = halive ? get_distance_f(ho, o) : random_float(0.0, 1000.0)
+		new may = order_may(i, human)
+		if (!may)
+			continue
+		new Float:d = (halive ? get_distance_f(ho, o) : random_float(0.0, 1000.0)) + (may == 1 ? 50000.0 : 0.0)
 		if (d < bestd)
 		{
 			bestd = d
@@ -12241,7 +12362,7 @@ req_decide(bot, human, it, bool:named, section[], len)
 	}
 	// someone else's order taken a moment ago (go, follow, wait): most stick with the first
 	// call for a bit, as people do, and say so - not flip to whoever spoke last
-	if (!obey_always() && it != I_SPRAY && !fun && g_ReqFor[bot] && g_ReqFor[bot] != human && get_gametime() - g_ReqSetAt[bot] < 10.0 && req_live(bot)
+	if (!obey_always() && !named && it != I_SPRAY && !fun && g_ReqFor[bot] && g_ReqFor[bot] != human && get_gametime() - g_ReqSetAt[bot] < 10.0 && req_live(bot)
 		&& (g_ReqAct[bot] == I_GOTO || g_ReqAct[bot] == I_FOLLOW || g_ReqAct[bot] == I_COME || g_ReqAct[bot] == I_HOLD)
 		&& random_float(0.0, 1.0) < 0.7)
 	{
@@ -13017,7 +13138,7 @@ Float:conga_heard(id, to, bool:team, Float:extra)
 	{
 		new acks
 		for (new b = 1; b <= MaxClients && n < 31; b++)
-			if (b != id && b != leader && is_user_alive(b) && is_user_bot(b) && get_user_team(b) == t && (!user_has_weapon(b, CSW_C4) || brain_cvar("bot_ls_carrier_follow")))
+			if (b != id && b != leader && is_user_alive(b) && is_user_bot(b) && get_user_team(b) == t && (!user_has_weapon(b, CSW_C4) || brain_cvar("bot_ls_carrier_follow")) && order_may(b, id))
 			{
 				list[n++] = b
 				trace_bot(b)
@@ -15369,6 +15490,7 @@ public task_order_watch()
 	new Float:now = get_gametime()
 	for (new b = 1; b <= MaxClients; b++)
 	{
+		casual_tick(b, now)
 		if (g_NadeWant[b] || g_NadeFor[b])
 		{
 			if (is_user_connected(b) && is_user_bot(b))
@@ -15732,6 +15854,8 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		return buynade_heard(id, to, arg, extra)
 	if (it == I_NADES)
 		return nades_heard(id, to, extra)
+	if (it == I_PLAY)
+		return play_heard(id, to, arg, team, extra)
 	if (it == I_CONGA)
 		return conga_heard(id, to, team, extra)
 	if (it == I_SHOOTEACH)
@@ -15801,7 +15925,22 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	if (!bot && !teams_off() && (t == 1 || t == 2))
 		bot = nearest_mate(id, done, nd)
 	if (!bot)
+	{
+		// they're all with someone else: one says who
+		if (!to && !rest)
+			for (new b = 1; b <= MaxClients; b++)
+			{
+				new o = is_user_alive(b) && is_user_bot(b) && get_user_team(b) == t ? order_owner(b, id) : 0
+				if (!o)
+					continue
+				short_name(o, g_CtxCarrier, charsmax(g_CtxCarrier))
+				answer_soon(b, "r_req_with", id, true, extra)
+				g_CtxCarrier[0] = 0
+				trace_add(g_TrDecision, charsmax(g_TrDecision), "all taken")
+				return 1.5
+			}
 		return 0.0
+	}
 	if (!teams_off() && get_user_team(bot) != t)
 	{
 		// someone on the other side: a joke, mostly
@@ -15827,6 +15966,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	{
 		g_CtxSite[0] = 0
 		answer(bot, "r_req_where", id, !teams_off(), extra)
+		ask_wait(id, ASK_WHERE)
 		return 1.5
 	}
 	// "shoot that": where they aim (or someone named); a teammate with friendly fire on: asked first
@@ -16151,7 +16291,10 @@ Float:release_for(id, to, Float:extra)
 			continue
 		// (a stunt of theirs still going on)
 		new bool:crazy = g_CrazyFor[b] == id && is_user_alive(b) && get_gametime() < g_CrazyUntil[b]
-		if (!crazy && (g_ReqFor[b] != id || !req_live(b)))
+		// (their own things only; by name, whoever's)
+		if ((to || g_PlFor[b] == id) && get_user_team(b) == get_user_team(id) && casual_release(b))
+			crazy = true
+		if (!crazy && ((g_ReqFor[b] != id && !to) || !req_live(b)))
 			continue
 		if (crazy)
 			order_end_fun(b)
@@ -16637,6 +16780,45 @@ heard_text(id, const said[], bool:team, bool:typed)
 	g_Tracing = false
 }
 
+// A person on the server is named in it, and no bot
+bool:said_to_person(id, const msg[])
+{
+	new parts[4][24]
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (i == id || !is_user_connected(i) || is_user_bot(i))
+			continue
+		new n = name_parts(i, parts, 4)
+		for (new p = 0; p < n; p++)
+			if (strlen(parts[p]) >= 3 && !common_word(parts[p]) && word_in(msg, parts[p]))
+				return true
+	}
+	return false
+}
+
+// Other people on their team
+other_people(id)
+{
+	new n
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != id && is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i) && get_user_team(i) == get_user_team(id))
+			n++
+	return n
+}
+
+// A line that's plainly for the bots: one named, "guys", or - with no other person on the team - said by
+// voice or shaped like an order. It's always answered
+bool:for_bots(id, const msg[], to, bool:typed, bool:team)
+{
+	if (to)
+		return true
+	if (crowd_words(msg))
+		return true
+	if (other_people(id))
+		return false
+	return (!typed && count_words(msg) >= 2) || (team && order_said(msg))
+}
+
 // What a speech model writes for what players say: put right in one place, for voice only
 voice_words(msg[])
 {
@@ -16699,6 +16881,38 @@ bool:name_near(const heard[], const name[])
 	return edit_distance(heard, name) <= (l <= 5 ? 2 : 3)
 }
 
+// Said the same: the first letter, then the same consonants (c, k and q one letter, s and z, doubles once)
+bool:name_sounds(const a[], const b[])
+{
+	if (strlen(b) < 3 || abs(strlen(a) - strlen(b)) > 2)
+		return false
+	new ka[24], kb[24]
+	sound_key(a, ka, charsmax(ka))
+	sound_key(b, kb, charsmax(kb))
+	return bool:equal(ka, kb)
+}
+
+sound_key(const w[], out[], len)
+{
+	new k, last
+	for (new i = 0; w[i] && k < len; i++)
+	{
+		new c = tolower(w[i])
+		if (c == 'c' || c == 'q')
+			c = 'k'
+		else if (c == 'z')
+			c = 's'
+		else if (c == 'y')
+			c = 'i'
+		if (i && (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' || c == 'h'))
+			continue
+		if (c != last)
+			out[k++] = c
+		last = c
+	}
+	out[k] = 0
+}
+
 // A name heard a little wrong, when the line is otherwise something to say to a bot and only one
 // teammate's is near it
 voice_name(id, msg[])
@@ -16725,8 +16939,13 @@ voice_name(id, msg[])
 		at += k
 	}
 	while (msg[at] && ++guard < 4)
-	if (k < 3 || msg[at + k] != ',' || common_word(word) || addressed(word))
+	// (a comma after it, or it sounds just like a teammate's name: "leak stop" - Leek)
+	new bool:comma = msg[at + k] == ','
+	if (k < 3 || (!comma && msg[at + k] != ' ') || common_word(word))
 		return
+	for (new b = 1; b <= MaxClients; b++)
+		if (is_user_connected(b) && is_user_bot(b) && name_score(word, b) >= 3)
+			return
 	new list[3], args[3], places[3][32], targets[3][4], nt[3]
 	if (parse_intents(id, word, list, args, places, targets, nt) || !parse_intents(id, msg[at + k + 1], list, args, places, targets, nt))
 		return
@@ -16737,7 +16956,7 @@ voice_name(id, msg[])
 			continue
 		new n = name_parts(b, parts, 4)
 		for (new p = 0; p < n; p++)
-			if (name_near(word, parts[p]) && !common_word(parts[p]))
+			if ((comma ? name_near(word, parts[p]) : name_sounds(word, parts[p])) && !common_word(parts[p]))
 			{
 				if (hit && hit != b)
 					return
@@ -16805,6 +17024,12 @@ heard_line(id, const said[], bool:team, bool:typed)
 		return
 	}
 	new to = addressed(msg)
+	// said to another person ("bob follow me"): theirs, not the bots'
+	if (!to && said_to_person(id, msg))
+	{
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "to a person")
+		return
+	}
 	// a bot on the other side doesn't see team chat (and the stand-in isn't talking to itself)
 	if (to && ((team && get_user_team(to) != get_user_team(id)) || to == id))
 		to = 0
@@ -16817,7 +17042,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 		social_section(msg, social, charsmax(social))
 	// ("do a dance", "circle around me", "say hi": a fun ask that is also an order is done; r_fun
 	// only answers the ones that aren't)
-	if (again_said(id, msg, team))
+	if (asked_back(id, msg, team) || again_said(id, msg, team) || talk_orders(id, msg, to, team))
 		return
 	// ("single file, everybody" isn't about anyone being single)
 	if (social[0] && contain(msg, "?") == -1 && (equal(social, "r_irl", 5) || equal(social, "r_vibe") || equal(social, "r_weather") || equal(social, "r_job")))
@@ -16898,7 +17123,8 @@ heard_line(id, const said[], bool:team, bool:typed)
 	}
 	new lv = get_pcvar_num(g_pLevel)
 	// (gm_botchat 3: the bots' own chat doesn't crowd out answers to people; spamming() still holds)
-	if ((lv < 3 && rate_capped(now)) || (!to && now < g_NextHeard))
+	new bool:must = for_bots(id, msg, to, typed, team)
+	if (!must && ((lv < 3 && rate_capped(now)) || (!to && now < g_NextHeard)))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "rate")
 		return
@@ -16977,7 +17203,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if ((to || group) && lv >= 3)
 		chance = floatmax(chance, 0.97)
 	trace_add(g_TrSection, charsmax(g_TrSection), section)
-	if (random_float(0.0, 1.0) > floatmin(chance, lv >= 3 ? 0.97 : 0.95))
+	if (!must && random_float(0.0, 1.0) > floatmin(chance, lv >= 3 ? 0.97 : 0.95))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "chance")
 		return
@@ -16987,7 +17213,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	g_RespSkip = 0
 	new bot = responder(id, prefer, who, team)
 	trace_bot(bot)
-	if (!answer(bot, section, id, team, 0.0))
+	if (!answer(bot, section, id, team, 0.0) && !(must && answer_soon(bot ? bot : talker_mate(id), to ? "r_named" : "r_ack", id, team, 0.0)))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "no line")
 		return
@@ -20293,6 +20519,8 @@ public cmd_filter()
 //  - the filter: trash talk ("kys", "ill end you") only with harsh (rude on), the hard limits always
 //  - distress: "i want to die" is someone down, "kys noob" isn't; nothing unkind at them
 //  - how lines to the lobby, bait and personal questions are read
+#include <gm_botchat_casual>
+
 // gm_botchat_parse "<line>": how a line said by voice is read (the orders' numbers, what and who for)
 public cmd_parse()
 {
