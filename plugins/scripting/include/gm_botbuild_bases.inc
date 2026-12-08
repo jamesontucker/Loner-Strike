@@ -1637,7 +1637,7 @@ sb_opening(k, const Float:at[3], axis, dir, Float:half, bool:wall)
 	g_OpA0[k][o] = at[al] - half
 	g_OpA1[k][o] = at[al] + half
 	g_OpZ[k][o] = at[2]
-	g_OpTop[k][o] = 112.0
+	g_OpTop[k][o] = WALL_TOP
 	g_OpWall[k][o] = wall
 	g_OpInner[k][o] = false
 	g_OpOutD[k][o] = 0.0

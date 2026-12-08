@@ -129,7 +129,9 @@
 #define SPOT_TRIES 4
 #define POCKET_GOOD 12.0
 #define PLOT_SIZE  192.0                               // a plot's sides when the spot doesn't say
-#define PLOT_TOP   112.0                               // (its walls: higher than anyone jumps)
+#define PLOT_TOP   76.0                                // (its walls: higher than anyone jumps)
+#define WALL_TOP   76.0                                // (a wall: higher than anyone gets over, a crouched jump is 63; more is
+                                                       // blocks that a small-block map doesn't have time for)
 #define MAX_REG    28
 #define MAX_OPEN   10                                  // a pocket's openings (6 at most) and inner layers
 #define POCKET_OPEN 8
@@ -1316,6 +1318,39 @@ score_pocket(s, Float:size, Float:need)
 }
 
 // How good the pocket in g_Tmp is to wall up (less is better): its openings, how much wall
+// How much wall the map's middling block makes (its longest side across, by its height)
+Float:block_face()
+{
+	static Float:face
+	if (face > 0.0)
+		return face
+	new Float:f[512], n, e = -1, Float:lo[3], Float:hi[3]
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "func_wall")) > 0 && n < sizeof f)
+	{
+		if (!is_block(e))
+			continue
+		pev(e, pev_mins, lo)
+		pev(e, pev_maxs, hi)
+		new Float:along = floatmin(floatmax(hi[0] - lo[0], hi[1] - lo[1]), 200.0), Float:tall = floatmin(hi[2] - lo[2], WALL_TOP)
+		if (along < 8.0 || tall < 8.0)
+			continue
+		f[n++] = along * tall
+	}
+	if (!n)
+		return face = 4000.0
+	// (the middling one: half the blocks are bigger)
+	for (new i = 1; i < n; i++)
+		for (new j = i; j > 0 && f[j] < f[j - 1]; j--)
+		{
+			new Float:t = f[j]
+			f[j] = f[j - 1]
+			f[j - 1] = t
+		}
+	face = f[n / 2]
+	log_amx("[botbuild] the map's middling block closes %.0f square units of wall", face)
+	return face
+}
+
 Float:pocket_score(Float:size, Float:need)
 {
 	new Float:score = float(g_ON)
@@ -1333,6 +1368,10 @@ Float:pocket_score(Float:size, Float:need)
 			held++
 		}
 	}
+	// (more blocks than the builders put in in a build time, from what this map's blocks are like)
+	new Float:blocks = wall * WALL_TOP / block_face()
+	if (blocks > 18.0)
+		score += (blocks - 18.0) / 3.0
 	// (more wall than a box of about a dozen blocks closes: the walls come out thin or short)
 	if (wall > 400.0)
 		score += (wall - 400.0) / 40.0
@@ -1814,7 +1853,7 @@ fit_opening(o)
 	q[2] += 200.0
 	engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, tr)
 	get_tr2(tr, TR_flFraction, f)
-	g_OpTop[k][o] = floatmin(8.0 + 200.0 * f - 4.0, 112.0)
+	g_OpTop[k][o] = floatmin(8.0 + 200.0 * f - 4.0, WALL_TOP)
 	// sides: along the line at waist height, from the middle out
 	if (g_OpWall[k][o])
 	{
@@ -3988,7 +4027,8 @@ check_opening(o)
 	new bool:inner = g_OpInner[k][o]
 	new tr = create_tr2()
 	new Float:p[3], Float:q[3], gaps
-	static const Float:LEVELS[] = { 0.0, 16.0, 32.0, 48.0 }
+	// (every 8 units up: a zombie stands on a small block and goes through the gap above it)
+	static const Float:LEVELS[] = { 0.0, 8.0, 16.0, 24.0, 32.0, 40.0, 48.0, 56.0, 64.0, 72.0 }
 	// (centers and the lines between cells: a box 32 wide, two cells)
 	for (new i = 1; i < cells * 2; i++)
 	{
@@ -4659,12 +4699,12 @@ class_level(id, cls)
 // frozen there by a holder who has one
 new Float:g_Trail[33][10][3], g_TrailAt[33]
 
-breach_trail(k)
+breach_trail(k, only)
 {
 	new Float:p[3]
 	for (new z = 1; z <= MaxClients; z++)
 	{
-		if (!is_user_alive(z) || get_user_team(z) != USER_ZOMBIE)
+		if (z != only || !is_user_alive(z) || get_user_team(z) != USER_ZOMBIE)
 			continue
 		pev(z, pev_origin, p)
 		if (!base_has(k, p))
@@ -4677,14 +4717,31 @@ breach_trail(k)
 		}
 		log_amx("[botbuild] zombie %d into base %d:%s", z, k, t)
 		// (where it crossed: the last point outside, and the door, and the blocks about it)
-		new Float:o[3], Float:d[3], Float:c[3], n2
+		new Float:o[3], Float:d[3], Float:c[3], n2, Float:inn[3], Float:top = -9999.0
+		vec_copy(p, inn)
 		for (new i = 9; i >= 0; i--)
 		{
 			new w = (g_TrailAt[z] + i) % 10
 			vec_copy(g_Trail[z][w], o)
+			top = floatmax(top, o[2])
 			if (!base_has(k, o))
 				break
+			vec_copy(o, inn)
 		}
+		// (could a crouching player have walked it, at the height it went)
+		new Float:f, hit
+		engfunc(EngFunc_TraceHull, o, inn, IGNORE_MONSTERS, HULL_HEAD, z, 0)
+		get_tr2(0, TR_flFraction, f)
+		hit = get_tr2(0, TR_pHit)
+		new Float:a0[3], Float:b0[3]
+		vec_copy(o, a0)
+		vec_copy(inn, b0)
+		a0[2] = b0[2] = floatmin(o[2], inn[2]) - ((pev(z, pev_flags) & FL_DUCKING) ? 0.0 : 18.0)
+		new Float:f2
+		engfunc(EngFunc_TraceHull, a0, b0, IGNORE_MONSTERS, HULL_HEAD, z, 0)
+		get_tr2(0, TR_flFraction, f2)
+		log_amx("[botbuild]   way: %.0f %.0f %.0f to %.0f %.0f %.0f, highest %.0f; as it went %.2f (hit %d), along the ground %.2f%s", o[0], o[1], o[2], inn[0], inn[1], inn[2], top,
+			f, hit, f2, pev(z, pev_groundentity) > MaxClients ? " (on a block)" : (pev(z, pev_groundentity) >= 1 ? " (on a player)" : ""))
 		new sl
 		for (new q = 0; q < g_ActN; q++)
 			if (g_Act[q] == k)
@@ -4724,7 +4781,7 @@ breach_quick()
 			if (in && !was[z])
 				for (new s = 0; s < g_ActN; s++)
 					if (base_has(g_Act[s], p))
-						breach_trail(g_Act[s])
+						breach_trail(g_Act[s], z)
 		}
 		was[z] = in
 	}
