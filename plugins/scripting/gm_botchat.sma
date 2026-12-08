@@ -300,6 +300,10 @@ new g_CrazyKind[33], g_CrazyStep[33], g_CrazyEnt[33]
 new g_CongaLead, g_CongaBy, g_CongaRound, Float:g_CongaUntil, g_CongaGoal, Float:g_CongaGoalAt, Float:g_CongaTo[3], Float:g_CongaWas[3], Float:g_CongaMoved, Float:g_CongaWait
 new g_CongaPos[33], Float:g_CongaNudge[33], g_CongaAhead[33]
 #include <gm_botchat_casual_defs>
+// (small talk with the model, gm_botchat_banter.inc)
+#define BANTER_TALK 1           // small talk: the short prompt, and the check
+#define BANTER_CHECK 2          // talk that may be about the game: the usual prompt, and the check
+new g_AiBanter[33]              // what the bot's ask out now is (BANTER_*, 0 the game)
 enum { CR_NONE, CR_COMING, CR_STARTED, CR_SEEN }
 new g_CrazyState[33], Float:g_CrazyAt[33], g_CrazyTry[33], g_CrazyArg[33], bool:g_CrazyTurned[33], Float:g_CrazyYaw[33], g_CrazyNades[33], Float:g_CrazyFrom[33][3]
 new g_CrazyFor[33], Float:g_CrazyUntil[33]   // who a stunt is for, and how long it can go on
@@ -5828,6 +5832,8 @@ social_section(const msg[], section[], len)
 	static const HERE[][] = { "you guys awake", "you awake", "anyone awake", "are you awake", "you guys there", "hear me", "anyone alive",
 		"where everyone", "where is everyone", "wheres everyone", "where did everyone go",
 		"so quiet", "server dead", "server is dead", "is this server dead", "dead in here", "anyone talking", "nobody talks", "talk to me" }
+	if (banter_section(msg, section, len, true))
+		return
 	if (any_in(msg, CRUDE, sizeof CRUDE))
 		copy(section, len, "r_crude")
 	else if (contain(msg, "gay") != -1 || word_in(msg, "lesbian") || (word_in(msg, "straight") && (word_in(msg, "you") || word_in(msg, "are")))
@@ -5866,6 +5872,8 @@ social_section(const msg[], section[], len)
 			: any_in(msg, FOODW, sizeof FOODW) ? "r_irl_food" : any_in(msg, DRINKW, sizeof DRINKW) ? "r_irl_drink"
 			: any_in(msg, PETW, sizeof PETW) ? "r_irl_pet" : any_in(msg, GAMEW, sizeof GAMEW) ? "r_irl_games" : "r_irl")
 	}
+	if (!section[0])
+		banter_section(msg, section, len, false)
 }
 
 // Sections a whole lobby answers (several bots, at gm_botchat 3)
@@ -7305,11 +7313,11 @@ bool:continue_thread(id, const msg[], const said[], to, bool:team)
 	if (!bot)
 		return false
 	new Float:now = get_gametime()
-	if (!is_user_connected(bot) || !is_user_bot(bot) || g_ThreadTurns[id] >= thread_cap(bot) || in_combat(bot) || !can_answer(bot, id)
+	if (!is_user_connected(bot) || !is_user_bot(bot) || g_ThreadTurns[id] >= thread_cap(bot) + banter_lines(id, bot) || in_combat(bot) || !can_answer(bot, id)
 		|| (to && to != bot) || (team && get_user_team(bot) != get_user_team(id))
 		// said to everyone ("are you guys gay or straight"): the lobby's, not this bot's thread
 		|| (!to && group_words(msg) && group_section(said))
-		|| (now - g_ThreadAt[id] >= 20.0 && to != bot && !quoted(msg, g_ThreadLine[id])))
+		|| (now - g_ThreadAt[id] >= banter_gap(id, bot) && to != bot && !quoted(msg, g_ThreadLine[id])))
 	{
 		g_ThreadBot[id] = 0
 		return false
@@ -7336,6 +7344,8 @@ bool:continue_thread(id, const msg[], const said[], to, bool:team)
 	new Float:chance = g_ThreadTurns[id] <= 1 ? 0.8 : 0.55
 	if (equal(section, "t_any"))
 		chance *= 0.6
+	if (banter_lines(id, bot) || banter_is(said))
+		chance = banter_calm(bot) ? 0.97 : 0.85
 	chance *= 0.6 + 0.4 * personality()
 	if (random_float(0.0, 1.0) > chance || !answer(bot, section, id, team, 0.0, false, true))
 		g_ThreadBot[id] = 0
@@ -17045,7 +17055,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (asked_back(id, msg, team) || again_said(id, msg, team) || talk_orders(id, msg, to, team))
 		return
 	// ("single file, everybody" isn't about anyone being single)
-	if (social[0] && contain(msg, "?") == -1 && (equal(social, "r_irl", 5) || equal(social, "r_vibe") || equal(social, "r_weather") || equal(social, "r_job")))
+	if (social[0] && (contain(msg, "?") == -1 || banter_new(social)) && (equal(social, "r_irl", 5) || equal(social, "r_vibe") || equal(social, "r_weather") || equal(social, "r_job")))
 	{
 		new list[3], args[3], places[3][32], targets[3][4], nt[3]
 		if (parse_intents(id, msg, list, args, places, targets, nt) && list[0] >= I_DROP)
@@ -17680,7 +17690,7 @@ bool:ai_stale(bot)
 {
 	new human = g_AiHuman[bot]
 	return !is_user_connected(bot) || get_user_userid(bot) != g_AiUser[bot] || !is_user_connected(human)
-		|| get_user_userid(human) != g_AiHumanUser[bot] || g_Round != g_AiRound[bot]
+		|| get_user_userid(human) != g_AiHumanUser[bot] || (g_Round != g_AiRound[bot] && g_AiBanter[bot] != BANTER_TALK)
 }
 
 ai_close(bot)
@@ -19030,6 +19040,15 @@ model_prompt(bot, human, out[], len)
 	if (asked < 0)
 		asked = anyline
 	copy(g_AiAsked[bot], charsmax(g_AiAsked[]), asked >= 0 ? g_HistText[idx[asked]] : g_HumanMsg)
+	// small talk: its card and that conversation, nothing of the game
+	g_AiBanter[bot] = model_fmt() >= 8 ? banter_ask(bot, human, g_AiAsked[bot], g_AiSection[bot]) : 0
+	if (g_AiBanter[bot] == BANTER_TALK)
+	{
+		model_facts_now(bot, g_AiFact[bot])
+		g_AiMapWho[bot] = 0
+		banter_prompt(bot, human, me, hn, idx, n, asked, out, len)
+		return
+	}
 	new sel[HIST], ns
 	// (run 8 was taught orders inside a busy 3-5 line chat: gm_ai_model_order_chat > 1 keeps that
 	// many lines on this path too, the asked line last)
@@ -19174,6 +19193,7 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 {
 	if (g_AiState[bot] || !is_user_connected(human))
 		return false
+	copy(g_AiSection[bot], charsmax(g_AiSection[]), section)
 	model_prompt(bot, human, g_AiPrompt[bot], charsmax(g_AiPrompt[]))
 	static body[3600]
 	// the chat template as the model was trained with it (Qwen3.5, thinking off), written out
@@ -19340,8 +19360,9 @@ model_parse(bot)
 	clean_ai(said)
 	// (round 3) its words against what it knows: a number that contradicts its facts (kills, hp,
 	// money, the score, the round, where it is) - the written line instead
-	new why[24]
-	if (model_check_facts(bot, said, why, charsmax(why)) || persona_check(bot, said, why, charsmax(why)))
+	// (small talk answered with the score: once more, below)
+	new why[24], bool:gamey = g_AiBanter[bot] && !g_AiAction[bot][0] && banter_gamey(said)
+	if ((!gamey && model_check_facts(bot, said, why, charsmax(why))) || persona_check(bot, said, why, charsmax(why)))
 	{
 		formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (%s)", said, why)
 		g_AiAction[bot][0] = 0
@@ -19379,7 +19400,7 @@ model_parse(bot)
 	}
 	// a word bots already said twice lately (or this bot in two of its own recent lines): once more,
 	// if there's time; a line that still repeats gives way to the written one
-	new bool:rep = model_repeats(said, bot)
+	new bool:rep = gamey || model_repeats(said, bot)
 	if (rep && (g_AiTries[bot] > 1 || get_gametime() - g_AiT0[bot] >= model_wait() * 0.6))
 	{
 		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
@@ -19402,6 +19423,8 @@ model_parse(bot)
 		model_done(bot, "", "repeat")
 		return
 	}
+	if (g_AiBanter[bot])
+		banter_short(bot, said)
 	model_done(bot, said, "model")
 }
 
@@ -20520,6 +20543,7 @@ public cmd_filter()
 //  - distress: "i want to die" is someone down, "kys noob" isn't; nothing unkind at them
 //  - how lines to the lobby, bait and personal questions are read
 #include <gm_botchat_casual>
+#include <gm_botchat_banter>
 
 // gm_botchat_parse "<line>": how a line said by voice is read (the orders' numbers, what and who for)
 public cmd_parse()

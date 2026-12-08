@@ -1,0 +1,269 @@
+/*
+ * gm_botchat_banter.inc - small talk (part of gm_botchat.sma, which includes it once).
+ *
+ * The model talks about whatever its prompt shows it, so with its kills, money, gun and the score in
+ * every prompt "how's your night" got "0/0 right now". A line that's only small talk is asked with
+ * the bot's card and that conversation, and nothing of the game (banter_prompt); a reply that's still
+ * only numbers and places is tried once more, then the written line is said (banter_gamey).
+ */
+
+new Float:g_BanterTill[33]      // a person's small talk goes on till then (what they say next belongs to it)
+new Regex:g_RxStat = REGEX_PATTERN_FAIL, Regex:g_RxGameWord = REGEX_PATTERN_FAIL
+
+// A line about the game ("how many kills", "where are they"): answered from the game. msg is normalized
+bool:banter_game(const msg[])
+{
+	static const W[][] = { "kill", "kills", "killed", "killing", "frag", "frags", "score", "round", "rounds", "bomb", "c4", "site",
+		"plant", "planted", "defuse", "awp", "awps", "ak", "m4", "deagle", "glock", "usp", "gun", "guns", "weapon", "ammo", "reload", "hp",
+		"health", "armor", "kevlar", "eco", "flash", "flashes", "smoke", "nade", "nades", "grenade", "grenades", "rush", "push", "enemy",
+		"enemies", "camp", "camper", "camping", "spawn", "tunnel", "tunnels", "rotate", "flank", "cover", "follow", "ct", "cts", "clutch", "ace",
+		"headshot", "hs", "hack", "hacks", "hacker", "hacking", "cheat", "cheating", "aimbot", "wallhack", "lag", "lagging", "ping", "knife",
+		"shoot", "shot", "shooting", "winning", "losing", "we win", "we won", "we lost", "we lose", "where are they", "where is he",
+		"this map", "next map", "nextmap", "timeleft", "stuck", "afk", "buy", "drop me", "your money", "much money", "money do you", "my back", "they are" }
+	return any_in(msg, W, sizeof W)
+}
+
+// The line without the words that only fill it ("so how are you guys doing tonight" -> "how are you doing")
+banter_plain(const msg[], out[], len)
+{
+	static const FILL[][] = { "guys", "man", "dude", "bro", "mate", "lads", "boys", "everyone", "everybody", "yo", "hey", "so", "well", "um", "uh",
+		"just", "really", "kinda", "all", "both", "right now", "tonight", "today", "actually", "honestly", "then", "hi", "hello", "ok" }
+	copy(out, len, msg)
+	replace_all(out, len, "yall", "you")
+	replace_all(out, len, ",", " ")
+	for (new i = 0; i < sizeof FILL; i++)
+		if (word_in(out, FILL[i]))
+			replace_word(out, len, FILL[i], " ")
+	while (contain(out, "  ") != -1)
+		replace_all(out, len, "  ", " ")
+	trim(out)
+}
+
+// Small talk the older lists don't know, as a section ([r_irl_...], [r_howru]). early: before the bait
+// lists ("my girlfriend dumped me" isn't bait); else whatever they left. msg is normalized
+bool:banter_section(const msg[], section[], len, bool:early)
+{
+	static c[160]
+	banter_plain(msg, c, charsmax(c))
+	if (!c[0] || banter_game(msg))
+		return false
+	if (early)
+	{
+		static const SAD[][] = { "broke up", "dumped", "gf left", "girlfriend left", "wife left", "boyfriend left", "feeling down", "feel down", "kinda down",
+			"bad day", "rough day", "shit day", "shitty day", "worst day", "bad night", "rough night", "bad week", "got fired", "lost my job", "im sad",
+			"feeling sad", "lonely", "stressed", "im sick", "i am sick", "a cold", "the flu", "headache", "hate my job", "hate work", "hate my boss",
+			"hate school", "school sucks", "work sucks", "job sucks", "failed my", "hate mondays", "my dog died", "my cat died", "passed away" }
+		static const LOVE[][] = { "you married", "got a wife", "your wife", "my wife", "got kids", "have kids", "any kids", "you got kids", "got a girlfriend",
+			"have a girlfriend", "got a gf", "have a gf", "your girlfriend", "you single", "seeing anyone", "my girlfriend", "my gf", "my boyfriend",
+			"my husband", "my kid", "my kids", "my son", "my daughter", "your kids" }
+		// ("my wife thinks your dick...", "be my gf", "send nudes": bait all the same)
+		static const CRUDE[][] = { "be my", "nudes", "nude", "sex", "sexy", "horny", "dick", "pussy", "naked", "porn", "cock", "boobs", "tits", "fuck", "inches" }
+		if (any_in(c, CRUDE, sizeof CRUDE))
+			return false
+		copy(section, len, any_in(c, SAD, sizeof SAD) ? "r_irl_sad" : any_in(c, LOVE, sizeof LOVE) ? "r_irl_love" : "")
+		return section[0] != 0
+	}
+	static const HOW[][] = { "hows your", "how was your", "you doing alright", "you alright", "doing ok", "doing okay", "you doing good", "how you been", "how have you been", "hows life",
+		"how is life", "hows things", "how are things", "hows it hanging", "how are you", "how you doing", "how are you feeling", "how is your", "how is it going" }
+	static const UPTO[][] = { "you up to", "been up to", "wyd", "whats new", "anything new", "on your mind", "what did you do", "guess what", "what have you been",
+		"what are you doing after", "you doing later", "learning" }
+	static const PLANS[][] = { "weekend", "any plans", "plans for", "doing tomorrow", "vacation", "holiday", "holidays", "christmas", "new years", "this summer", "summer break" }
+	static const TIRED[][] = { "tired", "exhausted", "sleepy", "cant sleep", "long day", "long week", "home from work", "off work", "from work", "up late", "up so late",
+		"be in bed", "come to bed", "to bed", "need sleep", "no sleep", "worn out", "insomnia", "go to sleep" }
+	static const BORED[][] = { "bored", "nothing to do", "entertain me", "talk to me", "boring day" }
+	static const NEWS[][] = { "my birthday", "new job", "passed my", "day off", "got a raise", "promoted", "i bought", "got a new", "new car", "new pc", "new house", "good mood",
+		"great day", "best day", "good day", "im happy", "i am happy", "so happy", "no work", "no school", "graduated", "engaged", "a baby", "getting married" }
+	static const TV[][] = { "movie", "movies", "anime", "tv", "tv show", "book", "books", "cinema", "star wars", "simpsons" }
+	static const MUSIC[][] = { "music", "listening to", "you listen to", "song", "songs", "band", "bands", "like metal", "hip hop" }
+	static const FOOD[][] = { "food", "hungry", "starving", "dinner", "lunch", "breakfast", "pizza", "lasagna", "burger", "burgers", "cooking", "you eat", "eating", "snack", "snacks" }
+	static const DRINK[][] = { "beer", "beers", "drinking", "coffee", "energy drinks", "energy drink", "wine", "whiskey", "vodka", "drunk" }
+	static const PET[][] = { "a cat", "my cat", "your cat", "cats", "a dog", "my dog", "your dog", "dogs", "pets", "puppy", "kitten", "hamster" }
+	static const GAMES[][] = { "other games", "diablo", "warcraft", "wc3", "quake", "starcraft", "doom", "half life", "playing this game", "playing cs", "to a lan", "been to lan" }
+	static const KIND[][] = { "love you", "youre funny", "you are funny", "youre cool", "you are cool", "you are nice", "youre nice", "you sound like", "you like me",
+		"best friend", "miss you", "proud of you", "you are awesome", "youre awesome", "appreciate you", "favorite person", "my friends" }
+	static const FAV[][] = { "favorite", "favourite", "would you rather", "do you like", "believe in", "would you do", "million dollars", "best band", "your dream", "you dream", "rate your",
+		"superpower", "if you could", "aliens", "ghosts", "summer or winter", "you prefer", "ever been to", "worst thing about", "best thing about", "best thing that" }
+	static const TALK[][] = { "tell me something", "tell us something", "tell me about", "your deal", "lets talk", "lets chat", "chill and talk", "say something", "have a chat",
+		"hobby", "hobbies", "you lift", "workout", "the gym", "sports", "football", "soccer", "basketball", "your town", "your city", "your brother", "your dad", "what pc",
+		"your pc", "my pc", "my computer", "your computer", "you having fun", "make me laugh", "my mom", "my dad", "my brother", "my boss", "my neighbor", "my car", "your car", "your job" }
+	copy(section, len, any_in(c, HOW, sizeof HOW) ? "r_howru" : any_in(c, PLANS, sizeof PLANS) ? "r_irl_plans" : any_in(c, NEWS, sizeof NEWS) ? "r_irl_news"
+		: any_in(c, TIRED, sizeof TIRED) ? "r_irl_tired" : any_in(c, BORED, sizeof BORED) ? "r_irl_bored" : any_in(c, KIND, sizeof KIND) ? "r_irl_kind"
+		: any_in(c, UPTO, sizeof UPTO) ? "r_irl_upto" : any_in(c, TV, sizeof TV) ? "r_irl_tv" : any_in(c, MUSIC, sizeof MUSIC) ? "r_irl_music"
+		: any_in(c, PET, sizeof PET) ? "r_irl_pet" : any_in(c, DRINK, sizeof DRINK) ? "r_irl_drink" : any_in(c, FOOD, sizeof FOOD) ? "r_irl_food"
+		: any_in(c, GAMES, sizeof GAMES) ? "r_irl_games" : any_in(c, FAV, sizeof FAV) ? "r_irl_fav" : any_in(c, TALK, sizeof TALK) ? "r_irl_talk" : "")
+	static const AWAKE[][] = { "whos awake", "who is awake", "whos up", "who is up", "whos there", "anyone up" }
+	if (!section[0] && any_in(c, AWAKE, sizeof AWAKE))
+		copy(section, len, "r_group_here")
+	// "what are you doing" between rounds; in one it may well be about what the bot's doing
+	if (!section[0] && (g_Freeze || g_RoundOver) && word_in(c, "what are you doing"))
+		copy(section, len, "r_irl_upto")
+	return section[0] != 0
+}
+
+// The sections only banter_section gives (an order in the same line comes first)
+bool:banter_new(const section[])
+{
+	static const S[][] = { "upto", "plans", "tired", "bored", "news", "sad", "love", "kind", "tv", "fav", "talk" }
+	for (new i = 0; i < sizeof S; i++)
+		if (equal(section, "r_irl_", 6) && equal(section[6], S[i]))
+			return true
+	return false
+}
+
+// A section that's small talk whoever says it
+bool:banter_is(const section[])
+{
+	static const S[][] = { "r_howru", "r_age", "r_from", "r_weather", "r_job", "r_life", "r_vibe", "r_story", "r_here", "r_group_here", "r_hi", "t_hi", "t_howru" }
+	if (equal(section, "r_irl", 5) || equal(section, "t_irl", 5))
+		return true
+	for (new i = 0; i < sizeof S; i++)
+		if (equal(section, S[i]))
+			return true
+	return false
+}
+
+// Nothing to do but talk: dead, freeze time, the round over
+bool:banter_calm(bot)
+{
+	return g_Freeze || g_RoundOver || !is_user_alive(bot)
+}
+
+// Busy with the round: fighting, the bomb down, the last one left
+bool:banter_clutch(bot)
+{
+	if (banter_calm(bot))
+		return false
+	if (in_combat(bot))
+		return true
+	if (teams_off())
+		return false
+	new mates
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != bot && is_user_alive(i) && get_user_team(i) == get_user_team(bot))
+			mates++
+	return g_BombPlanted || !mates
+}
+
+// What `bot`'s answer to `human`'s line is: BANTER_TALK, BANTER_CHECK or 0
+banter_ask(bot, human, const asked[], const section[])
+{
+	// (bots among themselves, right after a person's small talk: that goes on)
+	if (is_user_bot(human) && human != g_TestAsker)
+		return get_gametime() < g_BanterTill[0] && equal(section, "r_banter") ? BANTER_TALK : 0
+	new Float:now = get_gametime(), msg[160], own[24]
+	copy(msg, charsmax(msg), asked)
+	normalize(msg)
+	if (banter_game(msg))
+	{
+		g_BanterTill[human] = 0.0
+		return 0
+	}
+	// "who's alive": the game's, without anyone's numbers
+	if (word_in(msg, "alive") || word_in(msg, "dead"))
+		return BANTER_CHECK
+	// "hows it going", "whats up" with the round on the line: the usual prompt
+	if ((equal(section, "r_howru") || equal(section, "r_hi") || equal(section, "r_vibe")) && count_words(msg) <= 4 && banter_clutch(bot)
+		&& !word_in(msg, "night") && !word_in(msg, "day"))
+		return BANTER_CHECK
+	social_section(msg, own, charsmax(own))
+	// (orders and everything with its own facts or answer stay as they are)
+	new bool:open = equal(section, "r_named") || equal(section, "r_ack") || equal(section, "r_question") || equal(section, "r_group") || equal(section, "t_", 2)
+		|| equal(section, "r_lol") || equal(section, "r_np") || equal(section, "r_sorry") || equal(section, "r_how")
+	if (banter_is(section) || (open && (banter_is(own) || now < g_BanterTill[human])))
+	{
+		g_BanterTill[human] = now + 60.0
+		g_BanterTill[0] = now + 20.0
+		return BANTER_TALK
+	}
+	return open ? BANTER_CHECK : 0
+}
+
+// How much longer a chat with a person goes on when it's small talk: lines, and the seconds between them
+banter_lines(human, bot)
+{
+	return get_gametime() < g_BanterTill[human] ? (banter_calm(bot) ? 3 : 1) : 0
+}
+
+Float:banter_gap(human, bot)
+{
+	return get_gametime() < g_BanterTill[human] && banter_calm(bot) ? 40.0 : 20.0
+}
+
+// [game] [card] [people] [chat] Name>To: - what was said between these two lately, the line it answers,
+// and what other bots said to that already
+banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out[], len)
+{
+	new tmp[HIST], nt, post, low[128]
+	model_static(bot, out, len)
+	add(out, len, "[chat]")
+	for (new k = asked - 1; k >= 0 && nt < 4; k--)
+	{
+		new i = idx[k]
+		if (g_RoundNo - g_HistRound[i] > 1)
+			break
+		new bool:theirs = g_HistId[i] == human && equal(g_HistWho[i], hn) && (equal(g_HistTo[i], me) || equal(g_HistTo[i], "all") || equal(g_HistTo[i], "team"))
+		new bool:tothem = g_HistBot[i] && equal(g_HistTo[i], hn)
+		if (!theirs && !tothem)
+			continue
+		// (game talk before it would be what the answer's about)
+		copy(low, charsmax(low), g_HistText[i])
+		normalize(low)
+		if (banter_game(low) || banter_gamey(g_HistText[i]))
+			continue
+		tmp[nt++] = i
+	}
+	for (new k = nt - 1; k >= 0; k--)
+		banter_line(tmp[k], out, len)
+	if (asked >= 0)
+		banter_line(idx[asked], out, len)
+	else
+		add(out, len, "^n-")
+	for (new k = asked + 1; asked >= 0 && k < n && post < 2; k++)
+		if (g_HistBot[idx[k]] && g_HistId[idx[k]] != bot && !banter_gamey(g_HistText[idx[k]]))
+		{
+			banter_line(idx[k], out, len)
+			post++
+		}
+	add(out, len, fmt("^n%s>%s:", me, hn))
+}
+
+banter_line(i, out[], len)
+{
+	add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
+}
+
+// A reply to small talk that's about the numbers: kills, the score, money, hp; or a short one with
+// nothing in it but the game ("buy armor and play", "mid")
+bool:banter_gamey(const said[])
+{
+	static bool:made
+	new ret, err[96]
+	if (!g_Regex)
+		return false
+	if (!made)
+	{
+		made = true
+		g_RxStat = regex_compile("\b\d{1,2} ?(-|/|and|to|:) ?\d{1,2}\b(?!/)(?! ?(am|pm))|\b(\d+|no|zero) (kills?|deaths?|frags?|hp)\b|\b\d+hp\b|\$\d|\bround \d|\b(we|we'?re|were|im|i'?m) (up|down|ahead|behind|winning|losing)( (by )?\d|$)|\b(we'?re|we are) (winning|losing)\b|\bdied to\b", ret, err, charsmax(err), "i")
+		g_RxGameWord = regex_compile("\b(armou?r|glock|usp|deagle|ak|ak47|m4|m4a1|awp|bomb|site|cts?|ts|t side|ct side|freeze( time)?|this round|next round|round|eco|flank|rush|plant|defuse|long a|mid|tunnels|spawn|dust2?|enem(y|ies)|kills?|alive|dead|died)\b", ret, err, charsmax(err), "i")
+		if (g_RxStat < REGEX_OK || g_RxGameWord < REGEX_OK)
+			log_amx("gm_botchat: the small talk check doesn't compile (%s)", err)
+	}
+	// ("10/10", "24/7": not a score)
+	if (contain(said, "/10") == -1 && contain(said, "24/7") == -1 && contain(said, "9 to 5") == -1 && contain(said, "9-5") == -1
+		&& g_RxStat >= REGEX_OK && regex_match_c(said, g_RxStat, ret) > 0)
+		return true
+	return count_words(said) <= 6 && g_RxGameWord >= REGEX_OK && regex_match_c(said, g_RxGameWord, ret) > 0
+}
+
+// Said in a fight: the first bit of it
+banter_short(bot, said[])
+{
+	if (!in_combat(bot) || strlen(said) <= 32)
+		return
+	for (new i = 6; said[i]; i++)
+		if ((said[i] == ',' || said[i] == '.' || said[i] == '?') && said[i + 1] == ' ')
+		{
+			said[said[i] == '?' ? i + 1 : i] = 0
+			return
+		}
+}
