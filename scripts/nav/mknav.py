@@ -57,10 +57,10 @@ for a,b,k in M:
 # narrow ramps: walked down their middle (the brain's beam steering), nobody stopping on them
 for n,r in enumerate(A):
     x0,y0,x1,y1=r['box']
-    r['ramp']=min(x1-x0,y1-y0)<=25 and max(x1-x0,y1-y0)<=130 and sum(1 for d in r['dirs'] for q in d if 6<=abs(A[q]['z']-r['z'])<=20)>=2
+    r['ramp']=min(x1-x0,y1-y0)<=25 and max(x1-x0,y1-y0)<=25 and sum(1 for d in r['dirs'] for q in d if 6<=abs(A[q]['z']-r['z'])<=20)>=2
 print('ramp strips',[(tuple(round(v) for v in r['box']),round(r['z'])) for r in A if r['ramp']][:4],sum(r['ramp'] for r in A))
 # (out to the walls: a body's middle gets up to a cell further than the last spot)
-def none(x,y,z): return not any(abs(C[i][2]-z)<=40 for i in at.get((x,y),()))
+def none(x,y,z): return not any(C[i][2]-z<=40 for i in at.get((x,y),()))
 for r in A:
     x0,y0,x1,y1=r['box']; z=r['z']
     xs=[int(x0+12.5)+G*k for k in range(int((x1-x0)/G))]; ys=[int(y0+12.5)+G*k for k in range(int((y1-y0)/G))]
