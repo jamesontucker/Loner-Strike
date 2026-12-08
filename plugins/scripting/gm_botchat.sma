@@ -297,7 +297,7 @@ new g_AskBot[33], g_AskIntent[33], Float:g_AskAt[33]  // per person: the bot the
 new Float:g_ReqSetAt[33]             // when it took the order it has
 new Float:g_ReqHoldEnd[33]           // when a person's "wait" it took runs out
 new g_CrazyKind[33], g_CrazyStep[33], g_CrazyEnt[33]
-new g_CongaLead, g_CongaBy, g_CongaRound, Float:g_CongaUntil, g_CongaGoal, Float:g_CongaGoalAt, Float:g_CongaTo[3], Float:g_CongaWas[3], Float:g_CongaMoved
+new g_CongaLead, g_CongaBy, g_CongaRound, Float:g_CongaUntil, g_CongaGoal, Float:g_CongaGoalAt, Float:g_CongaTo[3], Float:g_CongaWas[3], Float:g_CongaMoved, Float:g_CongaWait
 new g_CongaPos[33], Float:g_CongaNudge[33], g_CongaAhead[33]
 enum { CR_NONE, CR_COMING, CR_STARTED, CR_SEEN }
 new g_CrazyState[33], Float:g_CrazyAt[33], g_CrazyTry[33], g_CrazyArg[33], bool:g_CrazyTurned[33], Float:g_CrazyYaw[33], g_CrazyNades[33], Float:g_CrazyFrom[33][3]
@@ -310,6 +310,7 @@ new bool:g_ReqShort[33]                  // a few seconds' order, not one to kee
 new bool:g_FtThere[33], Float:g_FtNudge[33]
 new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33], Float:g_FtPos[33][3], Float:g_FtMovedAt[33], Float:g_FtSaid
 new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], g_ReqPlace[33][32], bool:g_ReqTeam[33]
+#define TASK_GIFT 9680                     // the bomb on its way to someone (+ bot)
 #define TASK_CONGA 9670                    // the conga line (one)
 #define TASK_HOP 9630                      // jumps (+ bot)
 #define TASK_ORDERWATCH 9590               // seeing orders through (one for everyone)
@@ -7378,6 +7379,7 @@ enum
 #define DO_RELOAD 8
 #define CRAZY_KNIFE 1                     // "do something crazy", as "rush in with your knife"
 new g_ParseMsg[160]                       // the whole line being read (parse_intents)
+new g_LineTogether[16]                    // "come with me, lets rush a": where to, if they don't go themselves
 new bool:g_LineThrow, g_LineThrowArg, g_LineThrowPlace[32]   // bought, and thrown straight away
 #define RULE_PISTOL 1
 #define RULE_AWP 2
@@ -9160,7 +9162,28 @@ Float:buy_heard(id, to, plan, Float:extra)
 // to what it was on. Nobody near has one: one of them says so (on Always they buy next time)
 new g_UtKind[33], Float:g_UtAt[33][3], g_UtFor[33], Float:g_UtUntil[33], Float:g_UtThrow[33], Float:g_UtMove[33], g_UtHad[33], bool:g_UtMoved[33], g_UtTries[33], g_UtRound[33]
 new Float:g_UtNoneAt[33]
+new g_NadeWant[33], g_NadeRound[33], g_NadeFor[33], g_NadeKind[33], Float:g_NadeAt[33][3], bool:g_NadeHere[33], Float:g_NadeTry[33]
 new const UTIL_CSW[] = { 0, CSW_FLASHBANG, CSW_SMOKEGRENADE, CSW_HEGRENADE }
+
+// The teammate that throws it: the nearest to `from` with one, not throwing already (0 none)
+util_thrower(id, kind, const Float:from[3], not = 0)
+{
+	new t = get_user_team(id), best, Float:bd = 999999.0, Float:now = get_gametime()
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (b == id || b == not || !is_user_alive(b) || !is_user_bot(b) || get_user_team(b) != t || !user_has_weapon(b, UTIL_CSW[kind]) || (bot_afk(b) && !obey_always()) || g_UtUntil[b] > now)
+			continue
+		new Float:o[3]
+		pev(b, pev_origin, o)
+		new Float:d = get_distance_f(o, from) + (fighting(b) ? 2000.0 : 0.0)
+		if (d < bd)
+		{
+			bd = d
+			best = b
+		}
+	}
+	return best
+}
 
 Float:util_heard(id, to, packed, const place[], Float:extra)
 {
@@ -9177,7 +9200,7 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 	if (spot == SPOT_THERE && found)
 		for (new i = 0; i < 3; i++)
 			at[i] += normal[i] * 16.0
-	new bot = 0, Float:bestd = 999999.0, Float:ho[3]
+	new Float:ho[3], bot
 	if (is_user_alive(id))
 		pev(id, pev_origin, ho)
 	else
@@ -9185,19 +9208,32 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 	if (to && is_user_alive(to) && get_user_team(to) == t && user_has_weapon(to, csw))
 		bot = to
 	else
-		for (new b = 1; b <= MaxClients; b++)
+		bot = util_thrower(id, kind, ho)
+	// (on Always the ones near them carry one from now on)
+	if (obey_always() && g_BuyMode)
+	{
+		new done[33], nd
+		for (new k = 0; k < 3; k++)
 		{
-			if (b == id || !is_user_alive(b) || !is_user_bot(b) || get_user_team(b) != t || !user_has_weapon(b, csw) || (bot_afk(b) && !obey_always()) || g_UtUntil[b] > get_gametime())
-				continue
-			new Float:o[3]
-			pev(b, pev_origin, o)
-			new Float:d = get_distance_f(o, ho) + (fighting(b) ? 2000.0 : 0.0)
-			if (d < bestd)
+			new b = nearest_mate(id, done, nd)
+			if (!b)
+				break
+			done[nd++] = b
+			nade_want(b, 1 << (kind - 1))
+			// nobody has one, and this one can buy it now: it does, and throws it
+			if (!bot && found && nade_can_buy(b) && cs_get_user_money(b) >= 300)
 			{
-				bestd = d
-				bot = b
+				g_NadeFor[b] = id
+				g_NadeKind[b] = kind
+				g_NadeAt[b] = at
+				g_NadeHere[b] = false
+				answer_soon(b, "r_nade_buy", id, true, extra)
+				trace_bot(b)
+				trace_add(g_TrDecision, charsmax(g_TrDecision), "buys one")
+				return 1.5
 			}
 		}
+	}
 	if (!bot)
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "no grenade")
@@ -9205,12 +9241,6 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 		for (new b = 1; b <= MaxClients; b++)
 			if (is_user_alive(b) && is_user_bot(b) && get_user_team(b) == t && g_UtUntil[b] > get_gametime())
 				return 1.0
-		if (obey_always())
-		{
-			new b = to ? to : nearest_mate(id, "", 0)
-			if (b)
-				nade_want(b, 1 << (kind - 1))
-		}
 		new b = to && get_user_team(to) == t ? to : talker_mate(id)
 		if (b && is_user_connected(b) && get_gametime() - g_UtNoneAt[id] > 8.0 && random_float(0.0, 1.0) < say_no_odds(to ? 0.8 : 0.4, to != 0 || g_Direct))
 		{
@@ -9283,6 +9313,17 @@ public task_util(tid)
 	{
 		remove_task(tid)
 		g_UtUntil[bot] = 0.0
+		// dead on the way: the next one does it
+		new asker = g_UtFor[bot]
+		if (!is_user_alive(bot) && kind && !g_UtTries[bot] && g_UtRound[bot] == g_Round && !g_RoundOver && is_user_connected(asker))
+		{
+			new next = util_thrower(asker, kind, g_UtAt[bot], bot)
+			if (get_pcvar_num(g_pAskTest) >= 2)
+				server_print("[bc] util bot=%d dead, next=%d", bot, next)
+			if (next)
+				util_start(next, asker, kind, g_UtAt[bot])
+			return
+		}
 		if (get_pcvar_num(g_pAskTest) >= 2)
 			server_print("[bc] util bot=%d kind=%d %s", bot, kind, is_user_alive(bot) && g_UtTries[bot] && g_UtTries[bot] <= 5 ? "thrown" : "not thrown")
 		// back to what it was on
@@ -9318,7 +9359,6 @@ public task_util(tid)
 
 // "buy flashes", "everybody get a grenade", "buy a flash next time": now if it can, else the next time it
 // can (three rounds); the dead remember it too
-new g_NadeWant[33], g_NadeRound[33], g_NadeFor[33], g_NadeKind[33], Float:g_NadeAt[33][3], bool:g_NadeHere[33], Float:g_NadeTry[33]
 
 nade_want(bot, bits)
 {
@@ -9431,31 +9471,73 @@ Float:nades_heard(id, to, Float:extra)
 }
 
 // The small ones, done on the spot
-do_it(bot, what)
+// Stands still, eyes on a point
+look_hold(bot, Float:x, Float:y, Float:z, Float:secs)
+{
+	server_cmd("ls_bot %d freeze %.1f", bot, secs)
+	server_cmd("ls_bot %d lookat %.0f %.0f %.0f %.1f", bot, x, y, z, secs)
+	if (brain_cvar("bot_ls_exact_aim"))
+		server_cmd("ls_bot %d aimat %.0f %.0f %.0f %.1f", bot, x, y, z, secs)
+}
+
+// Its gun in its hands (running about with the knife out, as bots do)
+gun_out(bot)
+{
+	new gun = primary_csw(bot), name[24]
+	if (!gun)
+		gun = pistol_csw(bot)
+	if (!gun || get_user_weapon(bot) == gun)
+		return
+	get_weaponname(gun, name, charsmax(name))
+	engclient_cmd(bot, name)
+}
+
+pistol_csw(bot)
+{
+	static const PISTOLS[] = { CSW_GLOCK18, CSW_USP, CSW_P228, CSW_DEAGLE, CSW_FIVESEVEN, CSW_ELITE }
+	for (new i = 0; i < sizeof PISTOLS; i++)
+		if (user_has_weapon(bot, PISTOLS[i]))
+			return PISTOLS[i]
+	return 0
+}
+
+new g_TossTry[33], g_TossGun[33]
+
+do_it(bot, human, what)
 {
 	new Float:me[3], Float:p[3]
 	pev(bot, pev_origin, me)
 	ahead(bot, 120.0, 0.0, p)
 	switch (what)
 	{
+		// (stood still, the aim set outright - bot_ls_exact_aim: the brain levels any other look up at nothing)
 		case DO_SKY:
 		{
-			server_cmd("ls_bot %d lookat %.0f %.0f %.0f 3", bot, p[0], p[1], me[2] + 900.0)
+			look_hold(bot, p[0], p[1], me[2] + 900.0, 3.5)
+			gun_out(bot)
 			new data[2]
-			data[0] = 150
+			data[0] = 220
 			data[1] = get_user_userid(bot)
 			remove_task(TASK_FIRE + bot)
-			set_task(0.5, "task_fire", TASK_FIRE + bot, data, 2)
+			set_task(0.6, "task_fire", TASK_FIRE + bot, data, 2)
 		}
-		case DO_UP: server_cmd("ls_bot %d lookat %.0f %.0f %.0f 4", bot, p[0], p[1], me[2] + 900.0)
-		case DO_DOWN: server_cmd("ls_bot %d lookat %.0f %.0f %.0f 4", bot, p[0], p[1], me[2] - 300.0)
+		case DO_UP: look_hold(bot, p[0], p[1], me[2] + 900.0, 4.0)
+		case DO_DOWN: look_hold(bot, p[0], p[1], me[2] - 300.0, 4.0)
 		case DO_TOSS:
 		{
-			// up and out in front, where they can see it fly
-			server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1.2", bot, p[0], p[1], me[2] + 200.0)
-			server_cmd("ls_bot %d nopickup 4", bot)
+			// at whoever asked, a little up, so they see it fly
+			if (human >= 1 && human <= MaxClients && is_user_alive(human))
+			{
+				pev(human, pev_origin, p)
+				look_hold(bot, p[0], p[1], p[2] + 17.0 + 0.5 * entity_dist(bot, human), 2.0)
+			}
+			else
+				look_hold(bot, p[0], p[1], me[2] + 80.0, 2.0)
+			server_cmd("ls_bot %d nopickup 6", bot)
+			g_TossTry[bot] = 0
+			g_TossGun[bot] = primary_csw(bot)
 			remove_task(TASK_ACT + bot)
-			set_task(0.6, "task_toss", TASK_ACT + bot)
+			set_task(0.8, "task_toss", TASK_ACT + bot)
 		}
 		case DO_SPIN:
 		{
@@ -9473,19 +9555,24 @@ do_it(bot, what)
 	}
 }
 
+// The gun in its hands dropped (a pistol when that's all it has), and again if it didn't go
 public task_toss(tid)
 {
 	new bot = tid - TASK_ACT
 	if (!is_user_alive(bot))
 		return
-	new gun = primary_csw(bot), name[24]
-	if (gun)
-	{
-		get_weaponname(gun, name, charsmax(name))
-		engclient_cmd(bot, "drop", name)
-	}
-	else
-		engclient_cmd(bot, "drop")
+	new gun = g_TossGun[bot], name[24]
+	if (gun && !user_has_weapon(bot, gun))
+		return
+	if (!gun)
+		g_TossGun[bot] = gun = pistol_csw(bot)
+	if (!gun)
+		return
+	get_weaponname(gun, name, charsmax(name))
+	engclient_cmd(bot, name)
+	engclient_cmd(bot, "drop", name)
+	if (++g_TossTry[bot] < 4)
+		set_task(0.4, "task_toss", tid)
 }
 
 // What one of the other side was seen carrying (by a bot of team t): an awp, a rifle or smg,
@@ -9980,6 +10067,9 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	// where
 	if (word_in(c, "where") || word_in(c, "wheres"))
 	{
+		// ("whered you put it": the bomb)
+		if (word_in(c, "put it") || word_in(c, "drop it") || word_in(c, "leave it") || word_in(c, "put the") || word_in(c, "dropped it"))
+			return I_BOMB
 		static const THEM[][] = { "he", "him", "they", "them", "enemy", "enemies", "awper", "camper", "guy", "last one",
 			"the t", "the ct", "ts", "cts", "see", "saw", "come from", "he is", "they are", "rest", "everyone", "anyone" }
 		new bool:them = any_in(c, THEM, sizeof THEM)
@@ -10312,6 +10402,7 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	copy(rest, charsmax(rest), msg)
 	copy(g_ParseMsg, charsmax(g_ParseMsg), msg)
 	g_LineThrow = false
+	g_LineTogether[0] = 0
 	strip_duration(rest, charsmax(rest))
 	replace_string(rest, charsmax(rest), " up and down", " updown")
 	replace_string(rest, charsmax(rest), "hide and seek", "hideandseek")
@@ -10427,7 +10518,13 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	}
 	// ("come with me, lets rush a": with them)
 	else if (follow >= 0 && go >= 0 && !ntargets[go] && !ntargets[follow] && list[follow] == I_FOLLOW && !crowd[go])
+	{
 		drop = go
+		// (with them; if they don't set off, on ahead)
+		new spot = args[go] & 0xFF
+		if (spot == SPOT_A || spot == SPOT_B || spot == SPOT_MID)
+			formatex(g_LineTogether, charsmax(g_LineTogether), "%s %s", (args[go] & SPOT_RUSH) ? "rush" : "go", spot == SPOT_A ? "a" : spot == SPOT_B ? "b" : "mid")
+	}
 	// ("anyone got a flash? flash b": the flash)
 	else if (who >= 0 && util >= 0)
 		drop = who
@@ -10499,7 +10596,7 @@ strip_duration(msg[], len)
 }
 
 // ---- orders for later: "... when we get to the tunnel", "... when i say", "... next round" -----
-enum { LATER_NONE, LATER_PLACE, LATER_WORD, LATER_ROUND }
+enum { LATER_NONE, LATER_PLACE, LATER_WORD, LATER_ROUND, LATER_STILL }
 new g_Later[33], g_LaterText[33][128], bool:g_LaterTeam[33], Float:g_LaterAt[33][3], g_LaterRound[33], g_LaterUser[33], Float:g_LaterSet[33]
 new g_LastOrder[33][128], Float:g_LastOrderAt[33]
 
@@ -10700,6 +10797,18 @@ later_tick(id, Float:now)
 	if (g_LaterRound[id] != g_Round)
 	{
 		g_Later[id] = LATER_NONE
+		return
+	}
+	if (g_Later[id] == LATER_STILL)
+	{
+		new Float:o[3]
+		pev(id, pev_origin, o)
+		if (g_Freeze)
+			g_LaterSet[id] = now
+		else if (!is_user_alive(id) || get_distance_f(o, g_LaterAt[id]) > 350.0)
+			g_Later[id] = LATER_NONE
+		else if (now - g_LaterSet[id] > 8.0)
+			later_run(id)
 		return
 	}
 	if (g_Later[id] == LATER_PLACE && is_user_alive(id))
@@ -12268,7 +12377,7 @@ req_do(bot, human, it, arg)
 		case I_LINEUP: lineup_go(bot, human, arg)
 		case I_SHOOT: shoot_fire(bot, g_ShootAtEnt[bot], g_ShootAtPt[bot], 0.6, false)
 		case I_CRAZY: crazy_do(bot, human)
-		case I_DOIT: do_it(bot, arg)
+		case I_DOIT: do_it(bot, human, arg)
 		case I_PAIR: follow_on(bot)
 		case I_TRADE: trade_go(bot, human)
 		case I_BOOST: boost_go(bot, human)
@@ -12393,13 +12502,61 @@ lineup_go(bot, human, slot)
 // it'd be gone again before the person reaches it): until they have it, or 15 s after the drop
 new g_GiftFor, g_GiftUser, Float:g_GiftUntil
 
+new Float:g_GiftNear[33], Float:g_GiftAgain[33]
+
 bomb_gift(bot, human)
 {
+	g_GiftNear[bot] = 0.0
+	g_GiftAgain[bot] = get_gametime() + 4.0
 	server_cmd("ls_bot %d dropbomb %d%s", bot, human, force_arg(bot))
 	g_GiftFor = human
 	g_GiftUser = get_user_userid(human)
 	// (the walk over is 25 s at most)
 	g_GiftUntil = get_gametime() + 40.0
+	remove_task(TASK_GIFT + bot)
+	set_task(0.3, "task_gift", TASK_GIFT + bot, _, _, "b")
+}
+
+// On its way over with the bomb: within a few steps of them it drops it, whatever the brain waits for
+// (lined up just so); not getting there, it's sent again
+public task_gift(tid)
+{
+	new bot = tid - TASK_GIFT, human = g_GiftFor
+	new Float:now = get_gametime()
+	if (!human || now > g_GiftUntil || !is_user_alive(bot) || !is_user_alive(human) || get_user_userid(human) != g_GiftUser || !user_has_weapon(bot, CSW_C4)
+		|| g_BombPlanted || g_RoundOver)
+	{
+		remove_task(tid)
+		return
+	}
+	if (entity_dist(bot, human) < 220.0 && can_see(bot, human))
+	{
+		server_cmd("ls_bot %d lookent %d 1", bot, human)
+		server_cmd("ls_bot %d nopickup 12", bot)
+		new Float:view[3], Float:me[3], Float:at[3]
+		pev(bot, pev_v_angle, view)
+		pev(bot, pev_origin, me)
+		pev(human, pev_origin, at)
+		new Float:off = floatatan2(at[1] - me[1], at[0] - me[0], degrees) - view[1]
+		while (off > 180.0)
+			off -= 360.0
+		while (off < -180.0)
+			off += 360.0
+		if (g_GiftNear[bot] == 0.0)
+			g_GiftNear[bot] = now
+		// (facing them, or a second and a bit of trying to)
+		if (floatabs(off) < 45.0 || now - g_GiftNear[bot] > 1.2)
+			engclient_cmd(bot, "drop", "weapon_c4")
+	}
+	else
+	{
+		g_GiftNear[bot] = 0.0
+		if (now >= g_GiftAgain[bot])
+		{
+			g_GiftAgain[bot] = now + 4.0
+			server_cmd("ls_bot %d dropbomb %d%s", bot, human, force_arg(bot))
+		}
+	}
 }
 
 public fw_box_touch(box, toucher)
@@ -12755,6 +12912,7 @@ Float:conga_heard(id, to, bool:team, Float:extra)
 	g_CongaRound = g_Round
 	g_CongaUntil = order_until(g_LineSecs == 0.0 ? ORDER_ROUND : g_LineSecs, get_gametime())
 	g_CongaGoal = -1
+	g_CongaWait = get_gametime()
 	remove_task(TASK_CONGA)
 	set_task(1.0, "task_conga", TASK_CONGA, _, _, "b")
 	return 2.0
@@ -12815,7 +12973,7 @@ public task_conga()
 	}
 	if (g_Freeze)
 		return
-	new Float:far = 0.0
+	new Float:far = 0.0, near
 	for (new b = 1; b <= MaxClients; b++)
 	{
 		if (b == lead || !in_conga(b) || bot_target(b))
@@ -12825,6 +12983,8 @@ public task_conga()
 			ahead_ = lead
 		new Float:d = entity_dist(b, ahead_)
 		far = floatmax(far, entity_dist(b, lead))
+		if (entity_dist(b, lead) < 700.0)
+			near++
 		// (someone new ahead, or it's fallen behind or let go)
 		new Float:v[3]
 		pev(b, pev_vuser1, v)
@@ -12842,12 +13002,16 @@ public task_conga()
 	if (lead == g_CongaBy || !is_user_bot(lead) || bot_target(lead))
 		return
 	// the bot in front: waits for a tail that's a long way back, else on to the next place
-	if (far > 900.0 && n < 12)
+	// (most of them near is enough, and four seconds' wait at a time: one that's stuck or fighting
+	// somewhere doesn't hold the line up)
+	if (far > 900.0 && near * 2 < n && now < g_CongaWait + 4.0)
 	{
-		server_cmd("ls_bot %d freeze 1.5", lead)
+		server_cmd("ls_bot %d freeze 1.2", lead)
 		g_CongaMoved = now
 		return
 	}
+	if (now > g_CongaWait + 12.0)
+		g_CongaWait = now
 	new Float:o[3]
 	pev(lead, pev_origin, o)
 	if (get_distance_f(o, g_CongaWas) > 60.0)
@@ -12878,7 +13042,7 @@ public task_conga()
 	if (now >= g_CongaGoalAt)
 	{
 		g_CongaGoalAt = now + 8.0
-		server_cmd("ls_bot %d goto %.0f %.0f %.0f 1 0 bc for 60", lead, g_CongaTo[0], g_CongaTo[1], g_CongaTo[2])
+		server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", lead, g_CongaTo[0], g_CongaTo[1], g_CongaTo[2])
 	}
 }
 
@@ -16494,6 +16658,13 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// only answers the ones that aren't)
 	if (again_said(id, msg, team))
 		return
+	// ("single file, everybody" isn't about anyone being single)
+	if (social[0] && contain(msg, "?") == -1 && (equal(social, "r_irl", 5) || equal(social, "r_vibe") || equal(social, "r_weather") || equal(social, "r_job")))
+	{
+		new list[3], args[3], places[3][32], targets[3][4], nt[3]
+		if (parse_intents(id, msg, list, args, places, targets, nt) && list[0] >= I_DROP)
+			social[0] = 0
+	}
 	if (!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun"))
 	{
 		new now_[192]
@@ -16504,6 +16675,16 @@ heard_line(id, const said[], bool:team, bool:typed)
 		new bool:took = heard_intents(id, now_, to, team, typed)
 		if (took)
 		{
+			if (g_LineTogether[0] && is_user_alive(id))
+			{
+				g_Later[id] = LATER_STILL
+				copy(g_LaterText[id], charsmax(g_LaterText[]), g_LineTogether)
+				g_LaterTeam[id] = team
+				g_LaterRound[id] = g_Round
+				g_LaterUser[id] = get_user_userid(id)
+				g_LaterSet[id] = get_gametime()
+				pev(id, pev_origin, g_LaterAt[id])
+			}
 			copy(g_LastOrder[id], charsmax(g_LastOrder[]), now_)
 			g_LastOrderAt[id] = get_gametime()
 			return
