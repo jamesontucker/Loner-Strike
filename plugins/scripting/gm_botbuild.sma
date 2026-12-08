@@ -109,6 +109,7 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <ls_lang>
+#include <ls_cmd>
 
 #pragma dynamic 16384
 
@@ -2840,6 +2841,22 @@ start_build()
 	}
 	g_ActN = usable ? 1 : 0
 	g_Act[0] = usable ? order[first] : -1
+	// (the map's plan for the builders, if the bot brain gave one out: the base nearest where it says)
+	new Float:planAt[3]
+	if (usable && plan_base(planAt))
+	{
+		new Float:bd = 900.0
+		for (new i = 0; i < usable; i++)
+		{
+			new Float:d = get_distance_f(g_Center[order[i]], planAt)
+			if (d < bd)
+			{
+				bd = d
+				g_Act[0] = order[i]
+			}
+		}
+		log_amx("[botbuild] the plan's base: %s", bd < 900.0 ? "taken" : "no base near it")
+	}
 	g_Act[1] = -1
 	// a big team splits up: a second base (the best of the others, well away from the first),
 	// each with its own builders, as a full pub ends up with two or three camps
@@ -7520,5 +7537,49 @@ team_up(const bots[], nb)
 		}
 	}
 	dbg("builders teamed up:%s", n ? line : " none new")
+// Where the builders' plan (the map's Tactics, side "builders") puts the base: the last stop of the first
+// builder bot's part (false: no plan this round)
+bool:plan_base(Float:at[3])
+{
+	new p = get_cvar_pointer("ls_plan_route")
+	if (!p)
+		return false
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id) || !is_user_bot(id) || get_user_team(id) != 2)
+			continue
+		// (asked now through the brain's ls_cmd channel: never server_exec, the map change crash)
+		if (!ls_brain_now("ls_plan route %d", id))
+			continue
+		new r[1024], w[16], Float:v[3], at_ = 0, n = 0
+		get_pcvar_string(p, r, charsmax(r))
+		// "<serial> <group> <in it> <slot>" then "x y z do secs" a stop
+		for (new k = 0; k < 4 && at_ >= 0; k++)
+			at_ = argparse(r, at_, w, charsmax(w))
+		if (at_ < 0 || equal(w, "none") || contain(r, " none") >= 0)
+			continue
+		while (at_ >= 0)
+		{
+			new Float:c[3], bool:ok = true
+			for (new k = 0; k < 3 && ok; k++)
+			{
+				at_ = argparse(r, at_, w, charsmax(w))
+				ok = at_ >= 0
+				c[k] = str_to_float(w)
+			}
+			if (!ok)
+				break
+			v = c
+			n++
+			at_ = argparse(r, at_, w, charsmax(w))
+			at_ = at_ >= 0 ? argparse(r, at_, w, charsmax(w)) : -1
+		}
+		if (n)
+		{
+			at = v
+			return true
+		}
+	}
+	return false
 }
 
