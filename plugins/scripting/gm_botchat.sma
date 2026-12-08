@@ -310,6 +310,7 @@ new bool:g_ReqShort[33]                  // a few seconds' order, not one to kee
 new bool:g_FtThere[33], Float:g_FtNudge[33]
 new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33], Float:g_FtPos[33][3], Float:g_FtMovedAt[33], Float:g_FtSaid
 new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], g_ReqPlace[33][32], bool:g_ReqTeam[33]
+#define TASK_GUNOUT 9720                   // its gun kept in its hands (+ bot)
 #define TASK_GIFT 9680                     // the bomb on its way to someone (+ bot)
 #define TASK_CONGA 9670                    // the conga line (one)
 #define TASK_HOP 9630                      // jumps (+ bot)
@@ -9160,10 +9161,27 @@ Float:buy_heard(id, to, plan, Float:extra)
 // A grenade asked for: the one named if it has one, else the nearest teammate that does. It gets to
 // where it can throw it at the place (going there, or with whoever it follows), throws, and goes back
 // to what it was on. Nobody near has one: one of them says so (on Always they buy next time)
-new g_UtKind[33], Float:g_UtAt[33][3], g_UtFor[33], Float:g_UtUntil[33], Float:g_UtThrow[33], Float:g_UtMove[33], g_UtHad[33], bool:g_UtMoved[33], g_UtTries[33], g_UtRound[33]
+new g_UtKind[33], Float:g_UtAt[33][3], g_UtFor[33], Float:g_UtUntil[33], Float:g_UtThrow[33], Float:g_UtMove[33], g_UtHad[33], bool:g_UtMoved[33], bool:g_UtReady[33], g_UtTries[33], g_UtRound[33]
 new Float:g_UtNoneAt[33]
 new g_NadeWant[33], g_NadeRound[33], g_NadeFor[33], g_NadeKind[33], Float:g_NadeAt[33][3], bool:g_NadeHere[33], Float:g_NadeTry[33]
 new const UTIL_CSW[] = { 0, CSW_FLASHBANG, CSW_SMOKEGRENADE, CSW_HEGRENADE }
+
+bool:nade_give(bot, const cls[])
+{
+	new e = engfunc(EngFunc_CreateNamedEntity, engfunc(EngFunc_AllocString, cls))
+	if (!pev_valid(e))
+		return false
+	new Float:o[3]
+	pev(bot, pev_origin, o)
+	set_pev(e, pev_origin, o)
+	set_pev(e, pev_spawnflags, pev(e, pev_spawnflags) | (1 << 30))
+	dllfunc(DLLFunc_Spawn, e)
+	dllfunc(DLLFunc_Touch, e, bot)
+	// (not taken: gone again)
+	if (pev_valid(e) && pev(e, pev_owner) != bot)
+		engfunc(EngFunc_RemoveEntity, e)
+	return bool:user_has_weapon(bot, get_weaponid(cls))
+}
 
 // The teammate that throws it: the nearest to `from` with one, not throwing already (0 none)
 util_thrower(id, kind, const Float:from[3], not = 0)
@@ -9221,6 +9239,17 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 			done[nd++] = b
 			nade_want(b, 1 << (kind - 1))
 			// nobody has one, and this one can buy it now: it does, and throws it
+			// (too late to shop, on Always and not in a match: paid for all the same, and in its hands)
+			if (!bot && found && !nade_can_buy(b) && !match_like() && !g_Freeze && cs_get_user_money(b) >= 300)
+			{
+				static const CLS[][] = { "", "weapon_flashbang", "weapon_smokegrenade", "weapon_hegrenade" }
+				if (nade_give(b, CLS[kind]))
+				{
+					cs_set_user_money(b, cs_get_user_money(b) - (kind == 1 ? 200 : 300))
+					bot = b
+					trace_add(g_TrDecision, charsmax(g_TrDecision), "pays for one")
+				}
+			}
 			if (!bot && found && nade_can_buy(b) && cs_get_user_money(b) >= 300)
 			{
 				g_NadeFor[b] = id
@@ -9284,16 +9313,102 @@ util_start(bot, human, kind, const Float:at[3])
 	g_UtMove[bot] = now + (g_ReqAct[bot] == I_FOLLOW ? 10.0 : 0.0)
 	g_UtHad[bot] = cs_get_user_bpammo(bot, UTIL_CSW[kind])
 	g_UtMoved[bot] = false
+	g_UtReady[bot] = false
 	g_UtTries[bot] = 0
 	g_UtRound[bot] = g_Round
 	remove_task(TASK_UTIL + bot)
 	set_task(0.3, "task_util", TASK_UTIL + bot, _, _, "b")
 }
 
-// In range: in sight and not too far, or close by; after a while, near enough has to do
-bool:util_in_range(Float:d, bool:seen, Float:left)
+// How far from a point a grenade it throws now would go off, the best pitch for it in `pitch` (the
+// game's own throw: the arc flies at half gravity, 1.5 s to the bang)
+Float:util_plan(bot, kind, const Float:at[3], &Float:pitch)
 {
-	return d < 450.0 || (seen && d < 1150.0) || (d < 850.0 && left < 18.0)
+	new Float:o[3], Float:ofs[3], Float:best = 99999.0
+	pev(bot, pev_origin, o)
+	pev(bot, pev_view_ofs, ofs)
+	o[2] += ofs[2]
+	new Float:yaw = floatatan2(at[1] - o[1], at[0] - o[0], degrees)
+	new tr = create_tr2(), Float:f
+	for (new Float:a = -70.0; a <= 45.0; a += 5.0)
+	{
+		new Float:thr = a < 0.0 ? -10.0 + a * (80.0 / 90.0) : -10.0 + a * (100.0 / 90.0)
+		new Float:vel = floatmin((90.0 - thr) * 6.0, 750.0)
+		new Float:p[3], Float:q[3], Float:v[3]
+		v[0] = floatcos(thr, degrees) * floatcos(yaw, degrees) * vel
+		v[1] = floatcos(thr, degrees) * floatsin(yaw, degrees) * vel
+		v[2] = -floatsin(thr, degrees) * vel
+		p = o
+		for (new Float:s = 0.0; s < (kind == 2 ? 2.5 : 1.5); s += 0.1)
+		{
+			v[2] -= 40.0
+			for (new i = 0; i < 3; i++)
+				q[i] = p[i] + v[i] * 0.1
+			engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, bot, tr)
+			get_tr2(tr, TR_flFraction, f)
+			if (f < 1.0)
+			{
+				// (off a wall it drops about there; on the floor it stays)
+				get_tr2(tr, TR_vecEndPos, p)
+				break
+			}
+			p = q
+		}
+		new Float:d = get_distance_f(p, at)
+		// (where it goes off can be seen from: not the other side of a wall)
+		if (d < best && d < 600.0)
+		{
+			new Float:e[3]
+			e = at
+			e[2] += 40.0
+			p[2] += 8.0
+			engfunc(EngFunc_TraceLine, p, e, IGNORE_MONSTERS, bot, tr)
+			get_tr2(tr, TR_flFraction, f)
+			if (f < 0.95)
+				d += 250.0
+		}
+		if (d < best)
+		{
+			best = d
+			pitch = a
+		}
+	}
+	free_tr2(tr)
+	return best
+}
+
+// The grenade thrown, the game's own way (the weapon's release, from where it looks); the brain's own
+// throw swaps to another weapon before it leaves the hand, most times
+bool:util_throw(bot, kind, Float:pitch, Float:yaw)
+{
+	static const CLS[][] = { "", "weapon_flashbang", "weapon_smokegrenade", "weapon_hegrenade" }
+	if (!is_user_alive(bot) || !user_has_weapon(bot, UTIL_CSW[kind]))
+		return false
+	engclient_cmd(bot, CLS[kind])
+	new e = -1
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", CLS[kind])) > 0)
+		if (pev(e, pev_owner) == bot)
+			break
+	// (in its hands: get_user_weapon only knows a frame later)
+	if (e <= 0 || get_ent_data_entity(bot, "CBasePlayer", "m_pActiveItem") != e)
+		return false
+	new had = cs_get_user_bpammo(bot, UTIL_CSW[kind])
+	new Float:ang[3], Float:now = get_gametime()
+	ang[0] = pitch
+	ang[1] = yaw
+	set_pev(bot, pev_v_angle, ang)
+	set_pev(bot, pev_punchangle, Float:{ 0.0, 0.0, 0.0 })
+	set_ent_data_float(e, "CBaseEntity", "m_flStartThrow", now - 1.0)
+	set_ent_data_float(e, "CBaseEntity", "m_flReleaseThrow", now)
+	set_ent_data_float(e, "CBasePlayerWeapon", "m_flTimeWeaponIdle", 0.0)
+	ExecuteHamB(Ham_Weapon_WeaponIdle, e)
+	return cs_get_user_bpammo(bot, UTIL_CSW[kind]) < had || !user_has_weapon(bot, UTIL_CSW[kind])
+}
+
+// Good enough: it lands by the place; after a while, about there has to do
+bool:util_in_range(Float:miss, Float:left)
+{
+	return miss < 250.0 || (miss < 450.0 && left < 15.0)
 }
 
 public task_util(tid)
@@ -9312,20 +9427,23 @@ public task_util(tid)
 	if (done)
 	{
 		remove_task(tid)
+		new Float:until = g_UtUntil[bot]
 		g_UtUntil[bot] = 0.0
 		// dead on the way: the next one does it
 		new asker = g_UtFor[bot]
-		if (!is_user_alive(bot) && kind && !g_UtTries[bot] && g_UtRound[bot] == g_Round && !g_RoundOver && is_user_connected(asker))
+		// (or its grenade went some other way: the brain threw it on its own)
+		if (kind && !g_UtTries[bot] && now <= until && g_UtRound[bot] == g_Round && !g_RoundOver && is_user_connected(asker))
 		{
 			new next = util_thrower(asker, kind, g_UtAt[bot], bot)
 			if (get_pcvar_num(g_pAskTest) >= 2)
-				server_print("[bc] util bot=%d dead, next=%d", bot, next)
+				server_print("[bc] util bot=%d %s, next=%d", bot, is_user_alive(bot) ? "has none now" : "dead", next)
 			if (next)
 				util_start(next, asker, kind, g_UtAt[bot])
 			return
 		}
 		if (get_pcvar_num(g_pAskTest) >= 2)
-			server_print("[bc] util bot=%d kind=%d %s", bot, kind, is_user_alive(bot) && g_UtTries[bot] && g_UtTries[bot] <= 5 ? "thrown" : "not thrown")
+			server_print("[bc] util bot=%d kind=%d %s (alive %d, has %d, tries %d, %.0f s left)", bot, kind, g_UtTries[bot] && cs_get_user_bpammo(bot, UTIL_CSW[kind]) < g_UtHad[bot] ? "thrown" : "not thrown",
+				is_user_alive(bot), user_has_weapon(bot, UTIL_CSW[kind]), g_UtTries[bot], until - now)
 		// back to what it was on
 		if (g_UtMoved[bot] && is_user_alive(bot) && g_Fork)
 		{
@@ -9339,15 +9457,26 @@ public task_util(tid)
 	}
 	new Float:o[3]
 	pev(bot, pev_origin, o)
-	if (util_in_range(get_distance_f(o, g_UtAt[bot]), sees_point(bot, g_UtAt[bot]), g_UtUntil[bot] - now))
+	new Float:pitch, Float:miss = get_distance_f(o, g_UtAt[bot]) < 1300.0 ? util_plan(bot, kind, g_UtAt[bot], pitch) : 99999.0
+	if (util_in_range(miss, g_UtUntil[bot] - now))
 	{
 		if (now < g_UtThrow[bot])
 			return
-		static const KIND[][] = { "", "flash", "smoke", "he" }
-		g_UtThrow[bot] = now + 3.2
+		// (turned to it first, stood still)
+		new Float:yaw = floatatan2(g_UtAt[bot][1] - o[1], g_UtAt[bot][0] - o[0], degrees)
+		if (!g_UtReady[bot])
+		{
+			g_UtReady[bot] = true
+			g_UtThrow[bot] = now + 0.6
+			look_hold(bot, g_UtAt[bot][0], g_UtAt[bot][1], o[2] + 17.0 - floattan(pitch, degrees) * get_distance_f(o, g_UtAt[bot]), 1.0)
+			return
+		}
+		g_UtReady[bot] = false
+		g_UtThrow[bot] = now + 0.6
 		g_UtTries[bot]++
-		// (1: the gun down for it even in a push or with the bomb)
-		server_cmd("ls_bot %d throw %s %.0f %.0f %.0f 1", bot, KIND[kind], g_UtAt[bot][0], g_UtAt[bot][1], g_UtAt[bot][2] + 30.0)
+		new bool:went = util_throw(bot, kind, pitch, yaw)
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] util bot=%d %s, %.0f away, lands %.0f off, pitch %.0f, try %d", bot, went ? "throws" : "didn't", get_distance_f(o, g_UtAt[bot]), miss, pitch, g_UtTries[bot])
 	}
 	else if (now >= g_UtMove[bot] && !bot_target(bot))
 	{
@@ -9450,6 +9579,7 @@ Float:nades_heard(id, to, Float:extra)
 	new b = to ? to : talker_mate(id)
 	if (!b || teams_off() || get_user_team(b) != get_user_team(id) || !can_answer(b, id))
 		return to ? 1.0 : -1.0
+	trace_bot(b)
 	new text[64]
 	if (is_user_alive(b))
 	{
@@ -9462,7 +9592,10 @@ Float:nades_heard(id, to, Float:extra)
 			add(text, charsmax(text), text[0] ? " and a nade" : "a nade")
 	}
 	if (text[0] && speak_lang(b, id) == 0)
+		{
 		queue(b, id, text, 1, true, extra + typing_time(text, 0.8, 1.6), "r_util_have", true)
+		trace_add(g_TrReply, charsmax(g_TrReply), text)
+	}
 	else
 		answer_soon(b, text[0] ? "r_whohas_me" : "r_util_none", id, true, extra)
 	g_AskBot[id] = b
@@ -9492,6 +9625,22 @@ gun_out(bot)
 	engclient_cmd(bot, name)
 }
 
+new g_GunOut[33]
+
+public task_gun_out(tid)
+{
+	new bot = tid - TASK_GUNOUT
+	if (!is_user_alive(bot) || --g_GunOut[bot] < 0)
+	{
+		remove_task(tid)
+		return
+	}
+	gun_out(bot)
+	// (a moment for the gun and the turn; then a pistol a press at a time, the rest held down)
+	if (g_GunOut[bot] <= 8)
+		server_cmd("ls_bot %d fire %s", bot, get_user_weapon(bot) == pistol_csw(bot) ? "0.12" : "0.4")
+}
+
 pistol_csw(bot)
 {
 	static const PISTOLS[] = { CSW_GLOCK18, CSW_USP, CSW_P228, CSW_DEAGLE, CSW_FIVESEVEN, CSW_ELITE }
@@ -9513,13 +9662,12 @@ do_it(bot, human, what)
 		// (stood still, the aim set outright - bot_ls_exact_aim: the brain levels any other look up at nothing)
 		case DO_SKY:
 		{
-			look_hold(bot, p[0], p[1], me[2] + 900.0, 3.5)
+			look_hold(bot, p[0], p[1], me[2] + 900.0, 4.5)
 			gun_out(bot)
-			new data[2]
-			data[0] = 220
-			data[1] = get_user_userid(bot)
-			remove_task(TASK_FIRE + bot)
-			set_task(0.6, "task_fire", TASK_FIRE + bot, data, 2)
+			// (kept in its hands - the brain goes back to its knife when nothing's going on - and fired)
+			g_GunOut[bot] = 10
+			remove_task(TASK_GUNOUT + bot)
+			set_task(0.35, "task_gun_out", TASK_GUNOUT + bot, _, _, "b")
 		}
 		case DO_UP: look_hold(bot, p[0], p[1], me[2] + 900.0, 4.0)
 		case DO_DOWN: look_hold(bot, p[0], p[1], me[2] - 300.0, 4.0)
@@ -12252,7 +12400,6 @@ req_clear(bot)
 	g_ReqForce[bot] = false
 	g_ReqUntil[bot] = 0.0
 	remove_task(TASK_TIMER + bot)
-	remove_task(TASK_UTIL + bot)
 	req_stop_tasks(bot)
 }
 
@@ -12301,6 +12448,7 @@ req_stop_tasks(bot)
 	remove_task(TASK_GUARD + bot)
 	remove_task(TASK_TEACH + bot)
 	remove_task(TASK_PILE + bot)
+	remove_task(TASK_GIFT + bot)
 	g_Swing[bot] = false
 }
 
@@ -12502,12 +12650,13 @@ lineup_go(bot, human, slot)
 // it'd be gone again before the person reaches it): until they have it, or 15 s after the drop
 new g_GiftFor, g_GiftUser, Float:g_GiftUntil
 
-new Float:g_GiftNear[33], Float:g_GiftAgain[33]
+new Float:g_GiftNear[33], Float:g_GiftAgain[33], Float:g_GiftStart[33]
 
 bomb_gift(bot, human)
 {
 	g_GiftNear[bot] = 0.0
-	g_GiftAgain[bot] = get_gametime() + 4.0
+	g_GiftStart[bot] = get_gametime()
+	g_GiftAgain[bot] = get_gametime() + 3.0
 	server_cmd("ls_bot %d dropbomb %d%s", bot, human, force_arg(bot))
 	g_GiftFor = human
 	g_GiftUser = get_user_userid(human)
@@ -12523,39 +12672,39 @@ public task_gift(tid)
 {
 	new bot = tid - TASK_GIFT, human = g_GiftFor
 	new Float:now = get_gametime()
-	if (!human || now > g_GiftUntil || !is_user_alive(bot) || !is_user_alive(human) || get_user_userid(human) != g_GiftUser || !user_has_weapon(bot, CSW_C4)
-		|| g_BombPlanted || g_RoundOver)
+	new bool:gone = !human || now > g_GiftUntil || !is_user_alive(bot) || !is_user_alive(human) || get_user_userid(human) != g_GiftUser || g_BombPlanted || g_RoundOver
+	if (gone || !user_has_weapon(bot, CSW_C4))
 	{
 		remove_task(tid)
+		if (!gone)
+		{
+			answer_soon(bot, "r_givebomb_ok", human, !teams_off(), 0.0)
+			if (get_pcvar_num(g_pAskTest) >= 2)
+				server_print("[bc] gift bot=%d dropped %.0f off, %.1f s", bot, entity_dist(bot, human), now - g_GiftStart[bot])
+		}
+		if (g_ReqAct[bot] == I_GIVEBOMB)
+			req_clear(bot)
 		return
 	}
-	if (entity_dist(bot, human) < 220.0 && can_see(bot, human))
+	// (someone who won't stand still: further off does, after a while - in their sight)
+	new Float:near = now - g_GiftStart[bot] > 12.0 ? 600.0 : now - g_GiftStart[bot] > 6.0 ? 420.0 : 260.0
+	if (entity_dist(bot, human) < near && can_see(bot, human))
 	{
 		server_cmd("ls_bot %d lookent %d 1", bot, human)
 		server_cmd("ls_bot %d nopickup 12", bot)
-		new Float:view[3], Float:me[3], Float:at[3]
-		pev(bot, pev_v_angle, view)
-		pev(bot, pev_origin, me)
-		pev(human, pev_origin, at)
-		new Float:off = floatatan2(at[1] - me[1], at[0] - me[0], degrees) - view[1]
-		while (off > 180.0)
-			off -= 360.0
-		while (off < -180.0)
-			off += 360.0
 		if (g_GiftNear[bot] == 0.0)
 			g_GiftNear[bot] = now
-		// (facing them, or a second and a bit of trying to)
-		if (floatabs(off) < 45.0 || now - g_GiftNear[bot] > 1.2)
+		// (facing them, or a second of trying to)
+		if (facing(bot, human) || now - g_GiftNear[bot] > 1.0)
 			engclient_cmd(bot, "drop", "weapon_c4")
+		return
 	}
-	else
+	g_GiftNear[bot] = 0.0
+	if (now >= g_GiftAgain[bot])
 	{
-		g_GiftNear[bot] = 0.0
-		if (now >= g_GiftAgain[bot])
-		{
-			g_GiftAgain[bot] = now + 4.0
-			server_cmd("ls_bot %d dropbomb %d%s", bot, human, force_arg(bot))
-		}
+		// (over to where they are now)
+		g_GiftAgain[bot] = now + 3.0
+		server_cmd("ls_bot %d dropbomb %d%s", bot, human, force_arg(bot))
 	}
 }
 
@@ -13509,7 +13658,12 @@ crazy_start(bot, human)
 		// throws its gun as far as it can
 		case 16: { ahead(bot, 300.0, 400.0, p); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1", bot, p[0], p[1], p[2]); crazy_later(bot, 0.5); }
 		// a flash at its own feet
-		case 17: server_cmd("ls_bot %d throw flash %.0f %.0f %.0f 1", bot, me[0], me[1], me[2] - 30.0)
+		case 17:
+		{
+			new Float:view[3]
+			pev(bot, pev_v_angle, view)
+			util_throw(bot, 1, 85.0, view[1])
+		}
 		// throws the bomb (or its gun) far
 		case 18: { ahead(bot, 300.0, 400.0, p); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1", bot, p[0], p[1], p[2]); crazy_later(bot, 0.5); }
 		// shotgun only, rushing
@@ -13638,8 +13792,7 @@ public task_crazy(tid)
 				g_CrazyNades[bot] = crazy_nades(bot)
 			if (g_CrazyStep[bot] % 5 == 3)
 			{
-				ahead(bot, 500.0, 60.0, p)
-				server_cmd("ls_bot %d throw %s %.0f %.0f %.0f 1", bot, user_has_weapon(bot, CSW_HEGRENADE) ? "he" : user_has_weapon(bot, CSW_FLASHBANG) ? "flash" : "smoke", p[0], p[1], p[2])
+				util_throw(bot, user_has_weapon(bot, CSW_HEGRENADE) ? 3 : user_has_weapon(bot, CSW_FLASHBANG) ? 1 : 2, -15.0, view[1])
 			}
 		}
 		case 9, 31: { p[0] = me[0] + floatcos(a, radian) * 200.0; p[1] = me[1] + floatsin(a, radian) * 200.0; p[2] = me[2] + (k == 9 ? 300.0 : 20.0); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 0.5", bot, p[0], p[1], p[2]); }
@@ -15098,6 +15251,9 @@ req_took(bot, bool:ok)
 				copy(sec, charsmax(sec), "r_req_back")
 			else if (it == I_GOTO && g_ReqArg[bot] == SPOT_BOMB)
 				copy(sec, charsmax(sec), "r_req_defuse")
+			// (the bomb: on its way; "here" is for when it's dropped)
+			else if (it == I_GIVEBOMB)
+				copy(sec, charsmax(sec), "r_req_come")
 			else
 				req_section(it, sec, charsmax(sec))
 			answer_soon(bot, sec, human, team, g_ReqSayDelay[bot])
@@ -15999,6 +16155,11 @@ Float:release_for(id, to, Float:extra)
 			continue
 		if (crazy)
 			order_end_fun(b)
+		if (g_UtFor[b] == id)
+		{
+			remove_task(TASK_UTIL + b)
+			g_UtUntil[b] = 0.0
+		}
 		if (is_user_alive(b) && !g_ReqWaitLive[b] && g_Fork)
 			server_cmd("ls_bot %d release bc", b)
 		req_clear(b)
@@ -20791,7 +20952,7 @@ public cmd_selftest()
 		g_ReqAct[32] = act
 		g_ReqShort[32] = sh
 		set_pcvar_num(g_pObey, ob)
-		ok = ok && util_in_range(400.0, false, 30.0) && util_in_range(1000.0, true, 30.0) && !util_in_range(1000.0, false, 30.0) && !util_in_range(1500.0, true, 5.0)
+		ok = ok && util_in_range(200.0, 30.0) && !util_in_range(400.0, 30.0) && util_in_range(400.0, 10.0) && !util_in_range(600.0, 5.0)
 		ok ? pass++ : fail++
 		server_print("[selftest] %s a follow lasts the round on Always; a grenade's range", ok ? "PASS" : "FAIL")
 	}
