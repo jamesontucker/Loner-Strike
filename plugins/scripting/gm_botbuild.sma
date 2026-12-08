@@ -7214,7 +7214,7 @@ team_up(const bots[], nb)
 {
 	if (g_NoTeam)
 		return
-	new line[160], n
+	new line[256], n
 	for (new sl = 0; sl < g_ActN; sl++)
 	{
 		new list[32], m
@@ -7253,6 +7253,8 @@ team_up(const bots[], nb)
 				g_Mate[id] = last
 				n += formatex(line[n], charsmax(line) - n, " %d+%d", last, id)
 			}
+			else
+				n += formatex(line[n], charsmax(line) - n, " (%d+%d not: teams %d %d)", last, id, get_user_team(last), get_user_team(id))
 			last = 0
 		}
 	}
