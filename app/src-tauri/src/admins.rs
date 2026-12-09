@@ -651,7 +651,7 @@ fn edit_ban_file(g: &Game, kind: &str, f: impl FnOnce(&str) -> String) -> Result
     if new != old {
         if let Some((r, dir)) = &g.remote {
             let bytes: Vec<u8> = new.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect();
-            crate::remote::write_file(r, &format!("{dir}/{}", ban_file(kind)), &bytes)?;
+            crate::remote::write_in(r, &format!("{dir}/{}", ban_file(kind)), &bytes)?;
         }
         // (on a Linux server this computer's copy is only kept for sharing the list)
         crate::sys::write_latin1(&path, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWrite", "Couldn't write {{kind}} ({{reason}}).").arg("kind", &(ban_file(kind))).arg("reason", &e).en())?;

@@ -183,14 +183,16 @@ while [ "$i" -lt {wait} ]; do
 done
 if [ -z "$UP" ]; then
   WHY="$(sudo -n journalctl _SYSTEMD_UNIT={u}.service --since "$T0" --no-pager -o cat 2>/dev/null | grep -iE 'error|fail|cannot|unable' | tail -1 | cut -c1-200 || true)"
-  {off_now}
-  ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf "$D"
+{off_now}  ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf "$D"
   fail "llama-server didn't start${{WHY:+ ($WHY)}}. The chat model is off again."
 fi
 systemctl is-active --quiet {server} || sudo systemctl stop {u}
 # (the game reads it at every map start)
-mkdir -p "$(dirname "$HOME/{cfg}")"
+@IN
+umask 077
+{threads}{full_threads}mkdir -p "$(dirname "$HOME/{cfg}")"
 printf 'gm_ai_model_fmt {fmt}\ngm_ai_model_order_p {order_p}\ngm_ai_model_langs "{langs}"\ngm_ai_model_slots {slots}\ngm_ai_model_warm_gap %s\ngm_ai_model "127.0.0.1:{port}"\n' "$GAP" > "$HOME/{cfg}"
+@OUT
 echo "@@STEP ready"
 "#,
         dir = DIR,
@@ -250,11 +252,11 @@ const THREADS_SH: &str = r#"N="$(nproc)"; T=2; TB=2; GAP=1
 const FULL_THREADS_SH: &str = r#"if [ "$N" -ge 16 ]; then T=4; TB=8; elif [ "$N" -ge 12 ]; then T=4; TB=6; elif [ "$N" -ge 8 ]; then T=3; TB=4; fi
 "#;
 
-/// Takes the service off and tells the game (chatty.cfg) it's gone; one line.
+/// Takes the service off and tells the game (chatty.cfg) it's gone.
 fn off_now_sh(u: &str, cfg: &str) -> String {
     format!(
-        "sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload || true; \
-         [ -d \"$(dirname \"$HOME/{cfg}\")\" ] && printf 'gm_ai_model \"\"\\n' > \"$HOME/{cfg}\" || true"
+        "sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload || true\n@IN\n\
+         [ -d \"$(dirname \"$HOME/{cfg}\")\" ] && printf 'gm_ai_model \"\"\\n' > \"$HOME/{cfg}\" || true\n@OUT\n"
     )
 }
 
@@ -300,7 +302,7 @@ fn apply(e: &Entry, on: bool) -> Result<(), String> {
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("smartchat.linuxOnlyRemote", "That server is on this computer: it uses this computer's AI Conversation.").en())?;
     let mut last = String::new();
     let id = e.id.clone();
-    let code = remote::exec_stream(r, "bash -s", remote_sh(e, on).as_bytes(), |l| {
+    let code = remote::exec_script(r, &remote_sh(e, on), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {

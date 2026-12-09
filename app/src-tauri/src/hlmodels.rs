@@ -85,10 +85,10 @@ fn copy_local(server: &Path, name: &str, src: &Path, want: &str) -> Result<bool,
 }
 
 fn copy_remote(r: &crate::remote::RemoteInfo, id: &str, name: &str, src: &Path, want: &str) -> Result<bool, String> {
-    use crate::remote::{exec_quick, shell_quote, write_file};
+    use crate::remote::{exec_quick_in, shell_quote, write_in};
     let rel = format!("{}/valve/models/{name}.mdl", crate::remote::server_dir(id));
     let q = shell_quote(&rel);
-    let (_, out) = exec_quick(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"))?;
+    let (_, out) = exec_quick_in(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"), 15)?;
     let have = out.trim();
     // (no valve/models there: not an HLDS folder we know; left alone)
     if have == want || have == "none" {
@@ -96,8 +96,8 @@ fn copy_remote(r: &crate::remote::RemoteInfo, id: &str, name: &str, src: &Path, 
     }
     let data = std::fs::read(src).map_err(|e| crate::i18n::Msg::new("hlmodels.couldntReadMdl", "Couldn't read {{name}}.mdl ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
     let new = format!("{rel}.new");
-    write_file(r, &new, &data)?;
-    let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)))?;
+    write_in(r, &new, &data)?;
+    let (code, out) = exec_quick_in(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)), 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("hlmodels.couldntPutMdlInPlace", "Couldn't put {{name}}.mdl in place ({{details}}).").arg("name", &name).arg("details", &out.trim()).en());
     }

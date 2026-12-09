@@ -329,24 +329,156 @@ pub fn exec_quick_for(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, Stri
     })
 }
 
-/// A file on the machine, or None if it isn't there. Any other failure is an error, never
+// ---- in a server's folder: with the game's own limits (gamelimits.rs) -------------------------
+
+/// exec, in a server's folder
+pub fn exec_in(r: &RemoteInfo, cmd: &str) -> Result<(i32, String), String> {
+    let l = crate::gamelimits::of(r)?;
+    exec(r, &crate::gamelimits::command(l.as_ref(), cmd))
+}
+
+/// exec_quick_for, in a server's folder
+pub fn exec_quick_in(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, String), String> {
+    let l = crate::gamelimits::of(r)?;
+    exec_quick_for(r, &crate::gamelimits::command(l.as_ref(), cmd), secs)
+}
+
+/// A script all of which is in a server's folder, its output passed on line by line
+pub fn script_in(r: &RemoteInfo, text: &str, line: impl FnMut(&str)) -> Result<i32, String> {
+    let l = crate::gamelimits::of(r)?;
+    exec_stream(r, &crate::gamelimits::shell(l.as_ref()), text.as_bytes(), line)
+}
+
+/// A script with parts in a server's folder (gamelimits::script)
+pub fn exec_script(r: &RemoteInfo, text: &str, line: impl FnMut(&str)) -> Result<i32, String> {
+    let l = crate::gamelimits::of(r)?;
+    exec_stream(r, "bash -s", crate::gamelimits::script(l.as_ref(), text).as_bytes(), line)
+}
+
+/// Writes a file in a server's folder (making the folders it's in), replacing what's in it: only
+/// once all of it has come, so a connection cut part way leaves the file as it was. (Written into,
+/// not replaced: the file may be a link, or one that shared control's service holds.)
+pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
+    let l = crate::gamelimits::of(r)?;
+    let within = held_to(path)?;
+    let cmd = write_in_sh(path, data.len(), within.as_deref());
+    let mut last = String::new();
+    let code = exec_stream(r, &crate::gamelimits::filter(l.as_ref(), &cmd), data, |l| {
+        if !l.trim().is_empty() {
+            last = l.trim().to_string();
+        }
+    })
+    .map_err(|e| {
+        // (cut off part way: nothing changed, which is worth saying)
+        match e.strip_prefix(&format!("The connection to {} dropped (", r.host)).and_then(|why| why.strip_suffix(").")) {
+            Some(why) => crate::i18n::Msg::new("remote.savingCutOff", "The connection to {{host}} dropped while saving {{path}} ({{reason}}), so it wasn't changed. Try again.").arg("host", &r.host).arg("path", path).arg("reason", why).en(),
+            None => e,
+        }
+    })?;
+    if code != 0 {
+        return Err(problem(&last).unwrap_or_else(|| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", path).arg("reason", &last).en()));
+    }
+    Ok(())
+}
+
+fn write_in_sh(path: &str, size: usize, within: Option<&str>) -> String {
+    // (the new content whole first, in a file of its own, then written into place)
+    let take = format!("exec 2>&1; t=$(mktemp) && cat > \"$t\" && [ \"$(stat -c %s \"$t\")\" = {size} ]");
+    let end = "; c=$?; [ -z \"$t\" ] || rm -f -- \"$t\"; [ $c = 0 ]";
+    let Some(w) = within else {
+        return format!("{take} && p={} && mkdir -p -- \"${{p%/*}}\" && cat \"$t\" > \"$p\"{end}", shell_quote(path));
+    };
+    // held to the server's folder: the way there checked (INTO_SH), and a file that's a link
+    // written through only while it leads to somewhere in it
+    let rel = below(w, path);
+    let (dir, name) = rel.rsplit_once('/').unwrap_or((".", &rel));
+    format!(
+        "{take} && F={into} && eval \"$F\" && mkdir -p -- {w} && W=$(realpath -e -- {w}) && ls_into \"$W\" \"$W\" {dir} && p=\"$ls_dir\"/{name} && {{ [ ! -L \"$p\" ] || {{ q=$(realpath -m -- \"$p\"); case \"$q\" in \"$W\"/*) p=$q ;; *) echo \"Not written: outside this server's folder ($p is a link to $q).\"; false ;; esac; }}; }} && cat \"$t\" > \"$p\"{end}",
+        w = shell_quote(w),
+        dir = shell_quote(dir),
+        name = shell_quote(name),
+        into = shell_quote(INTO_SH),
+    )
+}
+
+/// Removes files in a server's folder (paths from the home folder, as write_in's); one that isn't
+/// there is fine. Held (ONLY_IN_THE_SERVERS_FOLDER), a path through a folder that's a link out of
+/// the server's folder is refused, never removed there (a file that's a link is removed itself).
+pub fn remove_in(r: &RemoteInfo, paths: &[String]) -> Result<(), String> {
+    if paths.is_empty() {
+        return Ok(());
+    }
+    let mut held = Vec::new();
+    for p in paths {
+        held.push(held_to(p)?);
+    }
+    let (code, out) = exec_in(r, &remove_sh(paths, &held))?;
+    if code != 0 {
+        let why = out.lines().map(str::trim).find(|l| !l.is_empty()).unwrap_or("").to_string();
+        return Err(problem(&out).unwrap_or_else(|| crate::i18n::Msg::new("remote.couldntRemove", "Couldn't remove it on the server ({{reason}}).").arg("reason", &why).en()));
+    }
+    Ok(())
+}
+
+fn remove_sh(paths: &[String], held: &[Option<String>]) -> String {
+    let mut out = format!("exec 2>&1; ls_no='Not removed'; F={}; eval \"$F\"; bad=0\n", shell_quote(INTO_SH));
+    for (p, w) in paths.iter().zip(held) {
+        match w {
+            None => out.push_str(&format!("rm -f -- {} || bad=1\n", shell_quote(p))),
+            Some(w) => {
+                let rel = below(w, p);
+                let (dir, name) = rel.rsplit_once('/').unwrap_or((".", &rel));
+                out.push_str(&format!(
+                    "if W=$(realpath -e -- {w} 2>/dev/null); then ls_into \"$W\" \"$W\" {dir} look; c=$?; if [ $c = 0 ]; then rm -f -- \"$ls_dir\"/{name} || bad=1; elif [ $c = 1 ]; then bad=1; fi; fi\n",
+                    w = shell_quote(w),
+                    dir = shell_quote(dir),
+                    name = shell_quote(name)
+                ));
+            }
+        }
+    }
+    out.push_str("[ $bad = 0 ]");
+    out
+}
+
+/// After a file's content, when it came whole
+const READ_END: &[u8] = b"\nLS-READ-END";
+
+/// A file in a server's folder, or None if it isn't there. Any other failure is an error, never
 /// an empty file.
 pub fn read_file_opt(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, String> {
-    with_session(r, |s| {
-        let sftp = s.sftp()?;
-        let mut f = match sftp.open(Path::new(path)) {
-            Ok(f) => f,
-            // LIBSSH2_FX_NO_SUCH_FILE
-            Err(e) if e.code() == ssh2::ErrorCode::SFTP(2) => return Ok(None),
-            Err(e) => return Err(e),
-        };
+    let l = crate::gamelimits::of(r)?;
+    let p = shell_quote(path);
+    let cmd = crate::gamelimits::filter(l.as_ref(), &format!("export LC_ALL=C; if cat -- {p} 2>/dev/null; then printf '\\nLS-READ-END'; exit 0; fi; cat -- {p} 2>&1 >/dev/null | grep -q 'No such file' && exit 44; exit 45"));
+    let (code, mut v, err) = with_session(r, |s| {
+        s.set_timeout(120_000);
+        let mut ch = s.channel_session()?;
+        ch.exec(&cmd)?;
+        ch.send_eof()?;
         let mut v = Vec::new();
-        (&mut f).take(MAX_READ + 1).read_to_end(&mut v).map_err(|e| ssh2::Error::new(ssh2::ErrorCode::Session(-7), Box::leak(e.to_string().into_boxed_str())))?;
+        (&mut ch).take(MAX_READ + 1).read_to_end(&mut v).map_err(|e| ssh2::Error::new(ssh2::ErrorCode::Session(-7), Box::leak(e.to_string().into_boxed_str())))?;
         if v.len() as u64 > MAX_READ {
             return Err(too_big_read()); // [Caps]
         }
-        Ok(Some(v))
-    })
+        // (what went wrong before the read itself, a sudo that no longer lets the user in, says so
+        // here: the file alone is on the output)
+        let mut err = Vec::new();
+        let _ = ch.stderr().take(64 << 10).read_to_end(&mut err);
+        ch.wait_close()?;
+        Ok((ch.exit_status()?, v, crate::rcon::latin1(&err)))
+    })?;
+    match code {
+        // (a read cut off part way is an error, not a shorter file)
+        0 if v.ends_with(READ_END) => {
+            v.truncate(v.len() - READ_END.len());
+            Ok(Some(v))
+        }
+        44 => Ok(None),
+        _ => Err(problem(&err).unwrap_or_else(|| {
+            let said = err.lines().map(str::trim).rfind(|l| !l.is_empty()).map(String::from).unwrap_or_else(|| code.to_string());
+            crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", path).arg("details", said).en()
+        })),
+    }
 }
 
 /// Runs `f` on the quick checks' session if it's free within a few seconds (long work
@@ -389,7 +521,7 @@ fn quick_once<T>(r: &RemoteInfo, f: &impl Fn(&Session, &std::cell::Cell<bool>) -
 
 /// Runs a command with `input` on its stdin, passing its output on line by line (long jobs).
 pub fn exec_stream(r: &RemoteInfo, cmd: &str, input: &[u8], line: impl FnMut(&str)) -> Result<i32, String> {
-    exec_feed(r, cmd, |w| if input.is_empty() { Ok(()) } else { w.write_all(input).map_err(|e| e.to_string()) }, line)
+    exec_feed(r, cmd, |w| if input.is_empty() { Ok(()) } else { w.write_all(input).map_err(|e| format!("The connection to {} dropped ({e}).", r.host)) }, line)
 }
 
 /// exec_stream with stdin written by `feed` as the command runs (an upload packed on the
@@ -407,7 +539,13 @@ fn exec_feed(r: &RemoteInfo, cmd: &str, feed: impl FnOnce(&mut dyn Write) -> Res
         let opened = {
             let g = s.lock().unwrap();
             g.set_timeout(30_000);
-            g.channel_session().and_then(|mut ch| ch.exec(&format!("{cmd} 2>&1")).map(|_| ch))
+            // (what the login shell itself prints to stderr before the command, a .bashrc's
+            // complaint, isn't the command's: left unread it would keep the channel from ever
+            // ending, and the job waiting for good)
+            g.channel_session().and_then(|mut ch| {
+                ch.handle_extended_data(ssh2::ExtendedData::Ignore)?;
+                ch.exec(&format!("{cmd} 2>&1")).map(|_| ch)
+            })
         };
         match opened {
             Ok(ch) => break (s, ch),
@@ -504,18 +642,9 @@ fn exec_feed(r: &RemoteInfo, cmd: &str, feed: impl FnOnce(&mut dyn Write) -> Res
     })
 }
 
+/// A file in a server's folder, which has to be there
 pub fn read_file(r: &RemoteInfo, path: &str) -> Result<Vec<u8>, String> {
-    with_session(r, |s| {
-        let sftp = s.sftp()?;
-        let mut f = sftp.open(Path::new(path))?;
-        let mut v = Vec::new();
-        // a read cut off part way is an error, not a shorter file
-        (&mut f).take(MAX_READ + 1).read_to_end(&mut v).map_err(|e| ssh2::Error::new(ssh2::ErrorCode::Session(-7), Box::leak(e.to_string().into_boxed_str())))?;
-        if v.len() as u64 > MAX_READ {
-            return Err(too_big_read()); // [Caps]
-        }
-        Ok(v)
-    })
+    read_file_opt(r, path)?.ok_or_else(|| crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", path).arg("details", "404").en())
 }
 
 /// W2 (fastdl.rs): `rel` under `root` is a plain file and no part of the way there is a link
@@ -547,7 +676,7 @@ pub fn list_files(r: &RemoteInfo, dir: &str) -> Result<std::collections::HashSet
     Ok(out.lines().filter(|l| !l.is_empty()).map(String::from).collect())
 }
 
-/// Writes a small file on the machine (replacing it).
+/// Writes a small file on the machine (replacing it): never in a server's folder (write_in).
 pub fn write_file(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
     with_session(r, |s| {
         let sftp = s.sftp()?;
@@ -578,6 +707,7 @@ impl<R: Read> Read for Counting<'_, R> {
 /// compressed archive unpacked there, telling `progress` (bytes sent, bytes in all) as
 /// the files go up.
 pub fn upload_dir_with(r: &RemoteInfo, from: &Path, to: &str, keep: &dyn Fn(&Path) -> bool, progress: &dyn Fn(u64, u64)) -> Result<u64, String> {
+    held_to(to)?;
     let files: Vec<PathBuf> = crate::archive::walk(from).into_iter().filter(|f| f.strip_prefix(from).is_ok_and(|rel| keep(rel)) && f.is_file()).collect();
     let total: u64 = files.iter().filter_map(|f| std::fs::metadata(f).ok()).map(|m| m.len()).sum();
     let sent = std::cell::Cell::new(0u64);
@@ -640,21 +770,16 @@ enum Piece {
 
 /// One piece of an upload: its files packed into the connection and unpacked there.
 fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: &std::cell::Cell<u64>, total: u64, progress: &dyn Fn(u64, u64)) -> Result<u64, Piece> {
+    let l = crate::gamelimits::of(r).map_err(Piece::Stalled)?;
     let mut count = 0u64;
-    let mut last = String::new();
+    let mut said: Vec<String> = Vec::new();
     let read_error = std::cell::RefCell::new(None::<String>);
     // packed straight into the connection as it goes up (a map pack would otherwise
     // sit whole in memory first); settings (the panel's RCON password, the join
     // password) readable by this user only
     let code = exec_feed(
         r,
-        // tar's own messages go to a file and only their end comes back once it's done:
-        // nothing reads the connection while the files go up, and a warning for every file
-        // would fill it, leave tar waiting to print and the upload waiting on tar for good
-        &format!(
-            "mkdir -p {to} && o=$(mktemp) && {{ tar xzf - -C {to} >\"$o\" 2>&1; c=$?; tail -n 5 \"$o\"; rm -f \"$o\"; [ $c = 0 ]; }} && {{ chmod -R go-rwx {to}/addons/amxmodx/data 2>/dev/null || true; }}",
-            to = shell_quote(to)
-        ),
+        &crate::gamelimits::filter(l.as_ref(), &unpack_sh(to)),
         |w| {
             let gz = flate2::write::GzEncoder::new(w, flate2::Compression::fast());
             let mut tar = tar::Builder::new(gz);
@@ -687,16 +812,131 @@ fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: 
             }
             tar.into_inner().and_then(|gz| gz.finish()).map(|_| ()).map_err(|e| e.to_string())
         },
-        |l| last = l.to_string(),
+        |l| said.push(l.to_string()),
     );
     if let Some(e) = read_error.into_inner() {
         return Err(Piece::Final(e));
     }
     match code {
         Ok(0) => Ok(count),
-        Ok(_) => Err(Piece::Final(format!("Couldn't unpack the files on the server ({last}). Try again."))),
+        Ok(_) => Err(Piece::Final(unpack_problem(&said))),
         Err(e) => Err(Piece::Stalled(e)),
     }
+}
+
+/// What the app writes, uploads and removes on a machine for a server is held to that server's own
+/// folder (loner-strike/servers/<id>), as a game panel's file manager is held to its server's
+/// directory: a path outside it, or a folder or file on the way that's a link out of it, is
+/// refused ("Not written: outside this server's folder"), with or without the game's limits.
+/// What the app manages for a server is all in that folder: its game files and configs, the
+/// plugins' data and logs (cstrike/logs, addons/amxmodx/logs, addons/amxmodx/data), HLTV's demos
+/// and hltv_admin.txt, valve/models and the fixed Ham Sandwich; FastDL is built and backups are
+/// kept on this computer, a restore writing back into the folder. The machine's own (helpers in
+/// loner-strike/bin and /usr/local/bin, ls-control, ls-voice, AI Conversation, the units) is
+/// set up by setup's scripts, never through these. Off: written where the name leads, links and
+/// all, as before 2.0.
+pub const ONLY_IN_THE_SERVERS_FOLDER: bool = true;
+
+/// The folder a path is held to (ONLY_IN_THE_SERVERS_FOLDER): Some(that server's folder), None when
+/// not held; refused when held and outside any server's folder
+pub fn held_to(path: &str) -> Result<Option<String>, String> {
+    held_to_as(ONLY_IN_THE_SERVERS_FOLDER, path)
+}
+
+fn held_to_as(on: bool, path: &str) -> Result<Option<String>, String> {
+    if !on {
+        return Ok(None);
+    }
+    servers_folder(path).map(Some).ok_or_else(|| crate::i18n::Msg::new("remote.outsideServersFolder", "Not written: {{path}} is outside this server's folder.").arg("path", path).en())
+}
+
+/// The server's own folder (loner-strike/servers/<id>, as given) a path on the machine is in
+pub fn servers_folder(path: &str) -> Option<String> {
+    let parts: Vec<&str> = path.split('/').collect();
+    let i = parts.windows(3).position(|w| w[0] == "loner-strike" && w[1] == "servers" && !["", ".", ".."].contains(&w[2]))?;
+    Some(parts[..i + 3].join("/"))
+}
+
+/// `path` from `within` on, which starts it (servers_folder): "." when it's that folder itself
+fn below(within: &str, path: &str) -> String {
+    path.strip_prefix(within).map(|r| r.trim_start_matches('/')).filter(|r| !r.is_empty()).unwrap_or(".").to_string()
+}
+
+/// A shell function: `ls_into ROOT FROM PATH [look]` goes from the folder FROM (ROOT or a real
+/// folder in it) down PATH, making the folders that aren't there (look: returning 2 instead), and
+/// leaves the real folder in $ls_dir. A folder on the way that's a link is followed only while it
+/// leads to somewhere in ROOT (a real path); one leading out of it, or a "..", is refused, said in
+/// a line starting $ls_no ("Not written"), and nothing is made past it. (Its own variables all
+/// start ls_: the scripts it's in keep theirs, write_in's temporary file $t say.)
+const INTO_SH: &str = r#"ls_into() {
+  ls_dir=$2; ls_rest=$3; ls_no=${ls_no:-Not written}
+  while [ -n "$ls_rest" ]; do
+    ls_c=${ls_rest%%/*}
+    if [ "$ls_c" = "$ls_rest" ]; then ls_rest=; else ls_rest=${ls_rest#*/}; fi
+    if [ -z "$ls_c" ] || [ "$ls_c" = . ]; then continue; fi
+    if [ "$ls_c" = .. ]; then echo "$ls_no: outside this server's folder ($3 goes up out of it)."; return 1; fi
+    ls_dir=$ls_dir/$ls_c
+    if [ -L "$ls_dir" ]; then
+      ls_t=$(realpath -e -- "$ls_dir") || { echo "$ls_no: $ls_dir is a link that leads nowhere."; return 1; }
+      case "$ls_t/" in "$1"/*) ls_dir=$ls_t ;; *) echo "$ls_no: outside this server's folder ($ls_dir is a link to $ls_t)."; return 1 ;; esac
+      [ -d "$ls_dir" ] || { echo "$ls_no: $ls_dir is not a folder."; return 1; }
+    elif [ ! -e "$ls_dir" ]; then
+      [ "$4" != look ] || return 2
+      mkdir -- "$ls_dir" || return 1
+    elif [ ! -d "$ls_dir" ]; then
+      echo "$ls_no: $ls_dir is not a folder."; return 1
+    fi
+  done
+}"#;
+
+/// What unpacks a piece of an upload on the machine: first into a folder of its own beside the
+/// files, then each file moved into place whole (a rename on the same disk), only once all of the
+/// piece has come: a connection cut part way, or the app closed, leaves every file as it was, never
+/// half a map or plugin. (Moved, as tar replaced them: a file that's a link is replaced, not written
+/// through.) The way to every file is checked before any moves (INTO_SH): a folder that's a link leading out of the
+/// server's folder is refused, as tar refuses one since its fix for CVE-2025-45582, with or without
+/// the limits; one leading elsewhere in it is followed. One left by a machine that went down is
+/// cleared a day later. tar's own messages go to a file and only their end comes back once it's
+/// done: nothing reads the connection while the files go up, and a warning for every file would
+/// fill it, leave tar waiting to print and the upload waiting on tar for good. (sh, not bash: the
+/// login shell runs it on a machine without the limits, where the " 2>&1" after it reaches only its
+/// last line: its first line folds in the rest's.)
+fn unpack_sh(to: &str) -> String {
+    let within = servers_folder(to).unwrap_or_else(|| to.to_string());
+    format!(
+        "exec 2>&1
+mkdir -p -- {w} && W=$(realpath -e -- {w}) || exit 1
+F={into}
+eval \"$F\"
+ls_into \"$W\" \"$W\" {rel} || exit 1
+R=$ls_dir
+find \"$R\" -maxdepth 1 -name '.ls-upload.*' -mmin +1440 -exec rm -rf -- {{}} + 2>/dev/null
+s=$(mktemp -d \"$R/.ls-upload.XXXXXX\") || exit 1
+trap 'rm -rf -- \"$s\"' EXIT
+o=$(mktemp) || exit 1
+tar xzf - -C \"$s\" >\"$o\" 2>&1; c=$?; tail -n 5 \"$o\"; rm -f -- \"$o\"
+[ $c = 0 ] || exit 1
+cd -- \"$s\" || exit 1
+find . ! -type d -exec sh -c 'eval \"$1\"; W=$2; R=$3; shift 3; for f; do ls_into \"$W\" \"$R\" \"${{f%/*}}\" || exit 1; done' sh \"$F\" \"$W\" \"$R\" {{}} + || exit 1
+find . ! -type d -exec sh -c 'eval \"$1\"; W=$2; R=$3; shift 3; for f; do ls_into \"$W\" \"$R\" \"${{f%/*}}\" && mv -fT -- \"$f\" \"$ls_dir/${{f##*/}}\" || exit 1; done' sh \"$F\" \"$W\" \"$R\" {{}} + || exit 1
+cd /
+chmod -R go-rwx \"$R/addons/amxmodx/data\" 2>/dev/null
+exit 0",
+        w = shell_quote(&within),
+        rel = shell_quote(&below(&within, to)),
+        into = shell_quote(INTO_SH),
+    )
+}
+
+/// Why a piece of an upload wasn't unpacked, from what the machine said: its reason (tar's
+/// "Exiting with failure status" is no reason), the disk or sudo in plain words.
+fn unpack_problem(said: &[String]) -> String {
+    let all = said.join("\n");
+    if let Some(p) = problem(&all) {
+        return p;
+    }
+    let why = said.iter().map(|l| l.trim()).find(|l| !l.is_empty() && !l.contains("Exiting with failure status")).or_else(|| said.iter().map(|l| l.trim()).rfind(|l| !l.is_empty())).unwrap_or("");
+    crate::i18n::Msg::new("remote.couldntUnpackOnServer", "Couldn't put the files in place on the server ({{reason}}).").arg("reason", why).en()
 }
 
 /// Text with Windows line endings (CR LF) turned into Linux ones (LF).
@@ -844,14 +1084,17 @@ done
 exit 0
 LSLOGS
 sudo chmod 755 /usr/local/sbin/lonerstrike-logs
-printf '[Unit]\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/sbin/lonerstrike-logs\nNice=19\nNoNewPrivileges=yes\nPrivateTmp=yes\n' "$(whoami)" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
+printf '[Unit]\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/sbin/lonerstrike-logs\nNice=19\n%s\n' "$(whoami)" "$(printf '%s' "$LIMITS" | sed "s|[\$]HOME|$HOME|g")" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
 printf '[Unit]\nDescription=Loner-Strike log upkeep, daily\n\n[Timer]\nOnCalendar=daily\nPersistent=true\nRandomizedDelaySec=1h\n\n[Install]\nWantedBy=timers.target\n' | sudo tee /etc/systemd/system/lonerstrike-logs.timer >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now lonerstrike-logs.timer >/dev/null 2>&1 || true
 
 step steamcmd
-mkdir -p "$BASE/steamcmd"; cd "$BASE/steamcmd"
-[ -x steamcmd.sh ] || curl -fsSL --proto '=https' https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar xz
+S="$BASE/steamcmd"
+# (signed in as root, an earlier version unpacked it with its makers' owner: a new one then)
+if { [ -e "$S/steamcmd.sh" ] && [ ! -O "$S/steamcmd.sh" ]; } || { [ -e "$S/linux32/steamcmd" ] && [ ! -O "$S/linux32/steamcmd" ]; }; then S="$BASE/steam"; fi
+mkdir -p "$S"; cd "$S"
+[ -x steamcmd.sh ] || curl -fsSL --proto '=https' https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar xz --no-same-owner
 
 step server
 mkdir -p "$SRV"
@@ -863,7 +1106,7 @@ for i in 1 2 3 4 5; do
 done
 [ -f "$SRV/hlds_linux" ] && [ -f "$SRV/$G/liblist.gam" ] || fail "Valve's download didn't finish. Try again in a while."
 mkdir -p "$HOME/.steam/sdk32"
-ln -sf "$BASE/steamcmd/linux32/steamclient.so" "$HOME/.steam/sdk32/steamclient.so"
+ln -sf "$S/linux32/steamclient.so" "$HOME/.steam/sdk32/steamclient.so"
 
 step foundation
 cd "$SRV/$G"; TMP=$(mktemp -d)
@@ -872,7 +1115,12 @@ fetch() {
   if curl -fsSL --proto '=https' --max-time 300 "$MIRROR/${1##*/}" -o "$TMP/$2" 2>/dev/null && echo "$3  $TMP/$2" | sha256sum -c --quiet - 2>/dev/null; then return 0; fi
   curl -fsSL --proto '=https' --retry 5 --retry-delay 3 "$1" -o "$TMP/$2" || fail "Couldn't download $2."; echo "$3  $TMP/$2" | sha256sum -c --quiet - || fail "$2 didn't match its checksum."
 }
-fetch "$MM_URL" mm.tar.xz "$MM_SHA"; tar xJf "$TMP/mm.tar.xz" -C .
+fetch "$MM_URL" mm.tar.xz "$MM_SHA"
+# (the same for Metamod's folder)
+if [ -d addons/metamod ] && [ ! -O addons/metamod ]; then
+  W="addons/metamod.was-$(date +%s)"; mv addons/metamod "$W"; mkdir addons/metamod; cp -R "$W/." addons/metamod/; rm -rf "$W" 2>/dev/null || true
+fi
+tar xJf "$TMP/mm.tar.xz" -C . --no-same-owner
 fetch "$AMXX_URL" amxx.tar.gz "$AMXX_SHA"; fetch "$AMXXCS_URL" amxxcs.tar.gz "$AMXXCS_SHA"
 # AMX Mod X's own settings already here stay as they are (users.ini with admins added in the
 # game, plugins.ini; the app sends its copy of the rest): only missing ones come from the download.
@@ -880,8 +1128,8 @@ fetch "$AMXX_URL" amxx.tar.gz "$AMXX_SHA"; fetch "$AMXXCS_URL" amxxcs.tar.gz "$A
 # were): everything else first, then the settings without replacing any (GNU tar 1.27+), the
 # cstrike package's before the base's, as it went over the base's where both have one
 CFGS='addons/amxmodx/configs/*'
-tar xzf "$TMP/amxx.tar.gz" -C . --exclude="$CFGS"; tar xzf "$TMP/amxxcs.tar.gz" -C . --exclude="$CFGS"
-tar xzf "$TMP/amxxcs.tar.gz" -C . --skip-old-files --wildcards "$CFGS"; tar xzf "$TMP/amxx.tar.gz" -C . --skip-old-files --wildcards "$CFGS"
+tar xzf "$TMP/amxx.tar.gz" -C . --no-same-owner --exclude="$CFGS"; tar xzf "$TMP/amxxcs.tar.gz" -C . --no-same-owner --exclude="$CFGS"
+tar xzf "$TMP/amxxcs.tar.gz" -C . --no-same-owner --skip-old-files --wildcards "$CFGS"; tar xzf "$TMP/amxx.tar.gz" -C . --no-same-owner --skip-old-files --wildcards "$CFGS"
 fetch "$RG_URL" rg.zip "$RG_SHA"; unzip -o -q "$TMP/rg.zip" "bin/linux32/cstrike/*" -d "$TMP/rg"; cp -rf "$TMP/rg/bin/linux32/cstrike/." .
 # Loner-Strike's engine (ReHLDS, which also tells the bots who is talking on voice). Valve's
 # engine files, which steamcmd just checked, are kept in .valve-engine to go back to
@@ -1057,6 +1305,8 @@ fn service_sh_for(id: &str, game: &str, args: &[String], list: &str, own_copies:
         r#"set -eu
 [ "$(id -u)" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ "$1" = -n ] && shift; "$@"; }}
 SRV="$HOME/{dir}"
+@IN
+SRV="$HOME/{dir}"
 PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.ini"
 [ -f "$PW" ] || PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.txt"
 if [ -f "$PW" ]; then
@@ -1067,7 +1317,9 @@ if [ -f "$PW" ]; then
 fi
 # the ban lists are the server's own (never uploaded): empty ones to start with, so the
 # game doesn't say it couldn't load them
+umask 022
 for f in banned.cfg listip.cfg; do [ -e "$SRV/{game}/$f" ] || : > "$SRV/{game}/$f"; done
+@OUT
 {sandbox_paths}
 {reunion_check}sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
 [Unit]
@@ -1119,7 +1371,9 @@ sudo tee /usr/local/bin/lsrcon >/dev/null <<'LSRCON'
 # lsrcon <port> <password file> <command>: a server command to a game on this machine,
 # for the Loner-Strike app (it sends commands over SSH, so the password stays here)
 import socket, sys
-port, pw = int(sys.argv[1]), open(sys.argv[2]).read().strip()
+port, pw = int(sys.argv[1]), open(sys.argv[2], encoding="latin-1").readline(200).strip()
+if not pw or not all("!" <= c <= "~" for c in pw):
+    sys.exit(2)
 P = b"\xff\xff\xff\xff"
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 s.settimeout(1.5)
@@ -1450,7 +1704,7 @@ pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
 
 /// The last lines of the server's console log.
 pub fn console(r: &RemoteInfo, id: &str, game: &str) -> Vec<String> {
-    exec_quick(r, &format!("tail -n 200 \"$HOME/{}/{game}/qconsole.log\" 2>/dev/null", server_dir(id)))
+    exec_quick_in(r, &format!("tail -n 200 \"$HOME/{}/{game}/qconsole.log\" 2>/dev/null", server_dir(id)), 15)
         .map(|(_, o)| o.lines().map(String::from).collect())
         .unwrap_or_default()
 }
@@ -1460,18 +1714,21 @@ pub fn console(r: &RemoteInfo, id: &str, game: &str) -> Vec<String> {
 /// its shared control service. `for_good`: the server is being deleted, so its visit count
 /// and the people helping run it go too (a rebuild keeps them).
 pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
-    let (code, out) = exec(
-        r,
-        &format!(
-            "{}{}{}{}{}rm -rf \"$HOME/{}\"",
-            if for_good { crate::webstatus::remove_sh(id) } else { crate::webstatus::off_sh(id) },
-            crate::control::agent::remove_sh(id, for_good),
-            crate::voice::remove_sh(id),
-            crate::smartchat::linux::remove_sh(id),
-            remove_units_sh(id),
-            server_dir(id)
-        ),
-    )?;
+    let dir = server_dir(id);
+    let units = format!(
+        "{}{}{}{}{}true",
+        if for_good { crate::webstatus::remove_sh(id) } else { crate::webstatus::off_sh(id) },
+        crate::control::agent::remove_sh(id, for_good),
+        crate::voice::remove_sh(id),
+        crate::smartchat::linux::remove_sh(id),
+        remove_units_sh(id)
+    );
+    let (mut code, mut out) = exec(r, &units)?;
+    if code == 0 {
+        // its folder, then what only its owner can remove of it (the folder itself, not through a link)
+        let _ = exec_in(r, &format!("rm -rf \"$HOME/{dir}\""));
+        (code, out) = exec(r, &format!("cd \"$HOME\" && if [ ! -L loner-strike ] && [ ! -L loner-strike/servers ]; then rm -rf {dir}; fi; [ ! -e {dir} ] && [ ! -L {dir} ]"))?;
+    }
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntRemoveServer", "Couldn't remove it from the server ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1529,12 +1786,14 @@ pub fn hltv_sh(id: &str, cfg: &str, admin: &str, port: u16, on: bool) -> String 
 SRV="$HOME/{dir}"
 # Valve's Linux server comes with HLTV; an old or partial download may not
 [ -x "$SRV/hltv" ] || exit 3
+@IN
+SRV="$HOME/{dir}"
 umask 077
 cat > "$SRV/loner-strike-hltv.cfg" <<'LSCFG'
 {cfg}
 LSCFG
 printf '%s\n' {admin} > "$SRV/hltv_admin.txt"
-umask 022
+@OUT
 {sandbox_paths}
 sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
@@ -1635,7 +1894,7 @@ pub fn cat_files(r: &RemoteInfo, dir: &str, rels: &[&str]) -> Result<Vec<Option<
         shell_quote(dir),
         shell_quote(&CAT_MARK.replace('\n', "\\n"))
     );
-    let (code, out) = exec_quick(r, &cmd)?;
+    let (code, out) = exec_quick_in(r, &cmd, 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntReadTheServersFiles", "Couldn't read the server's files ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1671,15 +1930,8 @@ pub fn game_file(g: &crate::game::Game, rel: &str) -> Result<Option<Vec<u8>>, St
 /// server there), and keeps this computer's copy the same.
 pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<(), String> {
     if let Some((r, dir)) = &g.remote {
-        let path = format!("{dir}/{rel}");
         // (its folder may not be there yet: data/studio_settings before a mode's first save)
-        if let Some((parent, _)) = path.rsplit_once('/') {
-            let (code, out) = exec_quick(r, &format!("mkdir -p {}", shell_quote(parent)))?;
-            if code != 0 {
-                return Err(crate::i18n::Msg::new("remote.couldntMakeTheServersFolder", "Couldn't make the server's folder for {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
-            }
-        }
-        write_file(r, &path, data)?;
+        write_in(r, &format!("{dir}/{rel}"), data)?;
     }
     let p = g.dir.join(rel);
     if let Some(d) = p.parent() {
@@ -1692,10 +1944,7 @@ pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<()
 /// there) and this computer's copy. A file that isn't there is fine.
 pub fn remove_game_file(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     if let Some((r, dir)) = &g.remote {
-        let (code, out) = exec_quick(r, &format!("rm -f {}", shell_quote(&format!("{dir}/{rel}"))))?;
-        if code != 0 {
-            return Err(out.trim().to_string());
-        }
+        remove_in(r, &[format!("{dir}/{rel}")])?;
     }
     match std::fs::remove_file(g.dir.join(rel)) {
         Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
@@ -1713,7 +1962,7 @@ pub fn take_log(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     let t = shell_quote(&format!("{rel}.taking"));
     // (a .taking left by a dropped connection is printed first, next time)
     let cmd = format!("cd {} 2>/dev/null || exit 0; [ -e {t} ] || mv {f} {t} 2>/dev/null || exit 0; cat {t} && rm -f {t}", shell_quote(dir));
-    let (code, out) = exec_quick(r, &cmd)?;
+    let (code, out) = exec_quick_in(r, &cmd, 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
     }
@@ -1751,14 +2000,14 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     }
     let rel = format!("{}/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so", server_dir(id));
     let q = shell_quote(&rel);
-    let (_, out) = exec_quick(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"))?;
+    let (_, out) = exec_quick_in(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"), 15)?;
     match out.trim() {
         HAM_LINUX_SHA | "none" => return Ok(false),
         _ => {}
     }
     let new = format!("{rel}.new");
-    write_file(r, &new, HAM_LINUX)?;
-    let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)))?;
+    write_in(r, &new, HAM_LINUX)?;
+    let (code, out) = exec_quick_in(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)), 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntPutTheFixedHam", "Couldn't put the fixed Ham Sandwich in place ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1778,7 +2027,7 @@ pub fn problem(said: &str) -> Option<String> {
     if said.contains("No space left on device") {
         return Some(crate::i18n::Msg::new("remote.diskFull", "The machine's disk is full. Free some space on it, then try again.").en());
     }
-    ["sudo: a password is required", "sudo: a terminal is required", "is not in the sudoers", "is not allowed to execute", "sudo: command not found", "sudo: not found"].iter().any(|s| said.contains(s)).then(|| {
+    ["sudo: a password is required", "sudo: interactive authentication is required", "sudo: a terminal is required", "is not in the sudoers", "is not allowed to execute", "sudo: command not found", "sudo: not found"].iter().any(|s| said.contains(s)).then(|| {
         crate::i18n::Msg::new("remote.needsSudo", "The user Loner-Strike signs in as can't use sudo without a password on the machine any more, which it could when the server was set up. Give it that back (or sign in as root), then try again.").en()
     })
 }
@@ -1792,6 +2041,28 @@ pub fn setup_stage(name: &str) -> Option<String> {
     let body = SETUP_SH.split(&format!("\nstep {name}\n")).nth(1)?;
     let body = body.split("\nstep ").next()?;
     Some(format!("{head}\n{apt}\n{body}\n"))
+}
+
+/// The setup script in two: the machine's part (packages, firewall, upkeep), and the server's (from
+/// Valve's download on), which is all in its own folders and needs nothing more than the game does.
+pub fn setup_machine_sh() -> &'static str {
+    SETUP_SH.split("\nstep steamcmd\n").next().unwrap_or_default()
+}
+
+pub fn setup_server_sh(id: &str, game: &str) -> String {
+    server_stage(id, game, SETUP_SH.split_once("\nstep steamcmd\n").map(|(_, t)| format!("step steamcmd\n{t}")).unwrap_or_default().as_str())
+}
+
+/// One stage of the server's part on its own (Reunion's), `extra` set for it
+pub fn setup_server_stage(id: &str, game: &str, name: &str, extra: &str) -> Option<String> {
+    let body = SETUP_SH.split_once("\nstep steamcmd\n")?.1.split(&format!("\nstep {name}\n")).nth(1)?.split("\nstep ").next()?;
+    Some(server_stage(id, game, &format!("{extra}\n{body}\n")))
+}
+
+fn server_stage(id: &str, game: &str, body: &str) -> String {
+    let head: String = SETUP_SH.lines().take_while(|l| !l.starts_with("[ \"$(uname -m)\"")).map(|l| format!("{l}\n")).collect();
+    // (one at a time on a machine, as ONE_AT_A_TIME)
+    format!("export {}\nexec 9<\"$HOME\"; flock -w 600 9 || exit 75\n{head}{body}", setup_env(id, game))
 }
 
 /// What the security check reads on the machine (one line each, key=value); nothing changes.
@@ -1828,7 +2099,7 @@ pub fn logs_now(r: &RemoteInfo, id: &str, game: &str) -> Result<(), String> {
         exec_stream(r, &format!("{} bash -s", setup_env(id, game)), sh.as_bytes(), |_| {})?;
     }
     // (as the servers' own user, the one the app logs in as: never root)
-    let (code, out) = exec(r, "/usr/local/sbin/lonerstrike-logs")?;
+    let (code, out) = exec_in(r, "/usr/local/sbin/lonerstrike-logs")?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.theLogUpkeepDidntRun", "The log upkeep didn't run ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1850,6 +2121,8 @@ pub fn setup_env(id: &str, game: &str) -> String {
     env.push(format!("REU_CFG={}", shell_quote(&crate::reunion::template_b64())));
     // "Allow players with their own copy of the game" (off for a server the app doesn't know)
     env.push(format!("REU_ON={}", if crate::servers::get(id).is_some_and(|e| e.own_copies) { 1 } else { 0 }));
+    // (the upkeep's unit has the game's limits too)
+    env.push(format!("LIMITS={}", shell_quote(SANDBOX)));
     env.join(" ")
 }
 
@@ -1916,6 +2189,48 @@ mod tests {
         let svc = service_sh_for("x", "cstrike", &["-game".to_string(), "cstrike".to_string()], "", true);
         let first: Vec<&str> = svc.lines().filter(|l| l.starts_with("#!") && l.contains("python")).collect();
         assert!(first.len() >= 5 && first.iter().all(|l| *l == "#!/usr/bin/python3 -IS"), "{first:?}");
+    }
+
+    /// The setup script's two parts are all of it; the server's needs no more than the game does
+    #[test]
+    #[cfg(unix)]
+    fn the_setup_scripts_parts() {
+        let (a, b) = (setup_machine_sh(), setup_server_sh("x", "cstrike"));
+        assert!(a.contains("\nstep security\n") && !a.contains("$SRV/") && !a.contains("step steamcmd"));
+        for s in ["steamcmd", "server", "foundation", "reunion", "ready"] {
+            assert!(b.contains(&format!("\nstep {s}\n")), "{s}");
+        }
+        let lines: usize = SETUP_SH.lines().count();
+        assert!(a.lines().count() + b.lines().count() >= lines);
+        assert!(!b.contains("sudo ") && !b.contains("apt-get"), "only the machine's part");
+        let reu = setup_server_stage("x", "cstrike", "reunion", "REU_OFF=1").unwrap();
+        assert!(reu.contains("\nREU_OFF=1\n") && reu.contains("sed -i '/reunion_mm/Id'") && !reu.contains("sudo ") && !reu.contains("\nstep "));
+        for sh in [a, b.as_str(), reu.as_str()] {
+            let o = std::process::Command::new("bash").arg("-n").arg("-c").arg(sh).output().unwrap();
+            assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        }
+    }
+
+    /// Everything the app's scripts do in a server's folder is marked so (gamelimits::script)
+    #[test]
+    fn scripts_mark_their_parts_in_a_servers_folder() {
+        for sh in [service_sh_for("x", "cstrike", &["-game".to_string()], "", true), hltv_sh("x", "cfg", "pw", 27020, true), crate::control::agent::install_sh("x", "cstrike", 9090)] {
+            let mut inside = false;
+            let (mut parts, mut unit) = (0, false);
+            for l in sh.lines() {
+                match l {
+                    "@IN" => (inside, parts) = (true, parts + 1),
+                    "@OUT" => inside = false,
+                    _ => {
+                        unit = (unit || l.contains("<<")) && !matches!(l, "EOF" | "LSRCON" | "LSWATCH" | "LSCRASH" | "LSREG" | "LSREUNION" | "LSCFG");
+                        let writes = [" > \"$SRV", "> \"$p\"", "chmod", "install -d", "rm -f"].iter().any(|w| l.contains(w)) && (l.contains("$SRV") || l.contains("loner-strike/servers"));
+                        assert!(inside || unit || !writes, "{l}");
+                        assert!(!inside || !l.contains("sudo"), "{l}");
+                    }
+                }
+            }
+            assert!(parts == 1 && !inside);
+        }
     }
 
     /// What goes in a server's unit is the app's own and the machine's names, never read from the
@@ -2055,5 +2370,280 @@ mod tests {
         assert!(same_machine(&m("Play.Example.com", None), &m("play.example.com", Some("SHA256:a"))));
         assert!(!same_machine(&m("203.0.113.10", Some("SHA256:a")), &m("203.0.113.11", Some("SHA256:b"))));
         assert!(!same_machine(&m("203.0.113.10", None), &m("203.0.113.11", None)));
+    }
+
+    /// Runs one of the machine's commands here (GNU tools, as on the machine), with `input`
+    fn run_here(dir: &Path, cmd: &str, input: &[u8]) -> (i32, String) {
+        use std::io::Write as _;
+        let mut p = std::process::Command::new("sh").arg("-c").arg(format!("{cmd} 2>&1")).current_dir(dir).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
+        let _ = p.stdin.take().unwrap().write_all(input);
+        let o = p.wait_with_output().unwrap();
+        (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).to_string())
+    }
+
+    fn tgz(files: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut tar = tar::Builder::new(flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast()));
+        for (name, data) in files {
+            let mut h = tar::Header::new_gnu();
+            h.set_size(data.len() as u64);
+            h.set_mode(0o644);
+            h.set_cksum();
+            tar.append_data(&mut h, name, *data).unwrap();
+        }
+        tar.into_inner().unwrap().finish().unwrap()
+    }
+
+    // (the machine's tools are GNU's: the tests that run its scripts here run on Linux only, and
+    // build everywhere)
+    #[cfg(unix)]
+    fn link(to: &Path, at: &Path) {
+        std::os::unix::fs::symlink(to, at).unwrap()
+    }
+    #[cfg(not(unix))]
+    fn link(_: &Path, _: &Path) {}
+    #[cfg(unix)]
+    fn mode(p: &Path) -> u32 {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::metadata(p).unwrap().permissions().mode() & 0o777
+    }
+    #[cfg(not(unix))]
+    fn mode(_: &Path) -> u32 {
+        0
+    }
+
+    /// An upload's piece goes in whole or not at all: cut short, every file is as it was and
+    /// nothing is left behind. A folder on the way that's a link is followed only inside the
+    /// server's folder: one leading out is refused before anything moves, and nothing is
+    /// written where it leads
+    #[test]
+    fn a_piece_goes_in_whole_or_not_at_all() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-unpack-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let server = root.join("loner-strike/servers/t");
+        let to = server.join("cstrike");
+        let up = unpack_sh("loner-strike/servers/t/cstrike");
+        std::fs::create_dir_all(to.join("maps")).unwrap();
+        std::fs::create_dir_all(server.join("shared")).unwrap();
+        std::fs::create_dir_all(root.join("outside")).unwrap();
+        // a link to elsewhere in the server's folder, and one out of it
+        link(&server.join("shared"), &to.join("sound"));
+        link(&root.join("outside"), &to.join("out"));
+        link(Path::new("/"), &to.join("root"));
+        std::fs::write(to.join("maps/de_x.bsp"), b"old map").unwrap();
+        std::fs::write(to.join("server.cfg"), b"old cfg").unwrap();
+        let big: Vec<u8> = (0..400_000u32).map(|i| (i.wrapping_mul(2654435761) >> 13) as u8).collect();
+        let whole = tgz(&[("server.cfg", b"new cfg"), ("maps/de_x.bsp", &big), ("addons/a b/é.amxx", b"plugin"), ("sound/x.wav", b"wav"), ("addons/amxmodx/data/s.ini", b"s")]);
+        let leftovers = || std::fs::read_dir(&to).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with(".ls-upload")).count();
+        // cut short part way: as it was, nothing new, nothing left over
+        for cut in [10, whole.len() / 2, whole.len() - 30] {
+            let (code, out) = run_here(&root, &up, &whole[..cut]);
+            assert_ne!(code, 0, "{out}");
+            assert_eq!(std::fs::read(to.join("maps/de_x.bsp")).unwrap(), b"old map");
+            assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"old cfg");
+            assert!(!to.join("addons").exists() && !server.join("shared/x.wav").exists() && leftovers() == 0, "{out}");
+        }
+        // whole: every file in place, through the link inside too, data private, nothing left over
+        let (code, out) = run_here(&root, &up, &whole);
+        assert_eq!(code, 0, "{out}");
+        assert_eq!(std::fs::read(to.join("maps/de_x.bsp")).unwrap(), big);
+        assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"new cfg");
+        assert_eq!(std::fs::read(to.join("addons/a b/é.amxx")).unwrap(), b"plugin");
+        assert_eq!(std::fs::read(server.join("shared/x.wav")).unwrap(), b"wav");
+        assert!(to.join("sound").is_symlink());
+        assert_eq!(mode(&to.join("addons/amxmodx/data")), 0o700);
+        assert_eq!(leftovers(), 0);
+        // through a link out of the server's folder (at any depth, or to /): refused before
+        // anything moves, nothing made or written there, and said
+        std::fs::create_dir_all(root.join("outside/deep")).unwrap();
+        for bad in ["out/x.cfg", "out/new/x.cfg", "root/tmp/ls-unpack-x.cfg", "maps/../out/x.cfg"] {
+            let (code, out) = run_here(&root, &up, &tgz(&[("server.cfg", b"newer"), (bad, b"x")]));
+            assert_ne!(code, 0, "{bad}: {out}");
+            assert!(out.contains("Not written") || out.contains(".."), "{bad}: {out}");
+            assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"new cfg", "{bad}: nothing moved");
+            assert!(std::fs::read_dir(root.join("outside")).unwrap().flatten().all(|e| e.file_name() == "deep") && !Path::new("/tmp/ls-unpack-x.cfg").exists(), "{bad}");
+            assert_eq!(leftovers(), 0);
+        }
+        // a link out of it inside a link in it: still refused
+        link(&root.join("outside"), &server.join("shared/out"));
+        let (code, out) = run_here(&root, &up, &tgz(&[("sound/out/x.cfg", b"x")]));
+        assert!(code != 0 && out.contains("Not written") && !root.join("outside/x.cfg").exists(), "{out}");
+        // the server's folder itself: a destination going up and out of it is refused
+        let (code, out) = run_here(&root, &unpack_sh("loner-strike/servers/t/cstrike/../../../outside"), &tgz(&[("x.cfg", b"x")]));
+        assert!(code != 0 && !root.join("outside/x.cfg").exists(), "{out}");
+        // a file that can't go in place: the reason, not tar's last word, and what was there stays
+        std::fs::write(to.join("maps/de_x.bsp"), b"old map").unwrap();
+        std::fs::create_dir_all(to.join("server.cfg.d")).unwrap();
+        let (code, out) = run_here(&root, &up, &tgz(&[("maps/de_x.bsp", b"new"), ("server.cfg.d", b"x")]));
+        assert_ne!(code, 0);
+        assert!(unpack_problem(&out.lines().map(String::from).collect::<Vec<_>>()).contains("server.cfg.d"), "{out}");
+        assert_eq!(leftovers(), 0);
+        // one left by a machine that went down is cleared after a day, a fresh one isn't
+        std::fs::create_dir_all(to.join(".ls-upload.old")).unwrap();
+        std::fs::create_dir_all(to.join(".ls-upload.new")).unwrap();
+        assert_eq!(run_here(&root, "touch -d '2 days ago' loner-strike/servers/t/cstrike/.ls-upload.old", b"").0, 0);
+        assert_eq!(run_here(&root, &up, &tgz(&[("a.cfg", b"a")])).0, 0);
+        assert!(!to.join(".ls-upload.old").exists() && to.join(".ls-upload.new").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A file written in a server's folder: only once all of it has come. Held to the folder
+    /// (ONLY_IN_THE_SERVERS_FOLDER), a link out of it on the way, or as the file, is refused
+    #[test]
+    fn a_file_is_written_whole_or_not_at_all() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-writein-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let server = root.join("loner-strike/servers/t");
+        std::fs::create_dir_all(server.join("cstrike")).unwrap();
+        std::fs::create_dir_all(root.join("outside")).unwrap();
+        link(&root.join("outside"), &server.join("cstrike/out"));
+        link(&root.join("outside/f.cfg"), &server.join("cstrike/f.cfg"));
+        link(&server.join("cstrike/server.cfg"), &server.join("cstrike/in.cfg"));
+        std::fs::create_dir_all(server.join("shared")).unwrap();
+        link(&server.join("shared"), &server.join("cstrike/sound"));
+        let w = "loner-strike/servers/t";
+        for within in [None, Some(w)] {
+            let p = |rel: &str| format!("loner-strike/servers/t/cstrike/{rel}");
+            std::fs::write(server.join("cstrike/server.cfg"), b"old").unwrap();
+            let (code, _) = run_here(&root, &write_in_sh(&p("server.cfg"), 10, within), b"new");
+            assert_ne!(code, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/server.cfg")).unwrap(), b"old");
+            assert_eq!(run_here(&root, &write_in_sh(&p("server.cfg"), 10, within), b"0123456789").0, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/server.cfg")).unwrap(), b"0123456789");
+            assert_eq!(run_here(&root, &write_in_sh(&p("new dir/é.cfg"), 1, within), b"x").0, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/new dir/é.cfg")).unwrap(), b"x");
+            // a link to a file in it: written through
+            assert_eq!(run_here(&root, &write_in_sh(&p("in.cfg"), 2, within), b"in").0, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/server.cfg")).unwrap(), b"in");
+            assert!(server.join("cstrike/in.cfg").is_symlink());
+            // through a folder that's a link in it
+            let (code, out) = run_here(&root, &write_in_sh(&p("sound/x.wav"), 3, within), b"wav");
+            assert_eq!(code, 0, "{out}");
+            assert_eq!(std::fs::read(server.join("shared/x.wav")).unwrap(), b"wav");
+            // out of it, through a folder, a file, or ..
+            for bad in ["out/x.cfg", "out/new/x.cfg", "f.cfg", "../../../../outside/y.cfg"] {
+                let (code, out) = run_here(&root, &write_in_sh(&p(bad), 1, within), b"x");
+                let wrote = std::fs::read_dir(root.join("outside")).unwrap().count() > 0;
+                if within.is_some() {
+                    assert!(code != 0 && !wrote, "{bad}: {out}");
+                    // (the reason, last: nothing after it, the temporary file gone quietly)
+                    assert!(out.trim_end().lines().last().is_some_and(|l| l.starts_with("Not written: outside this server's folder")), "{bad}: {out}");
+                } else {
+                    // (as before: where the name leads; the game's limits are what hold it)
+                    let _ = std::fs::remove_dir_all(root.join("outside"));
+                    std::fs::create_dir_all(root.join("outside")).unwrap();
+                }
+            }
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Removing in a server's folder: what's there goes (a file that's a link: the link), what isn't
+    /// is fine, and through a folder that's a link out of it nothing is removed
+    #[test]
+    fn removing_stays_in_the_servers_folder() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-remove-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let server = root.join("loner-strike/servers/t");
+        std::fs::create_dir_all(server.join("cstrike/maps")).unwrap();
+        std::fs::create_dir_all(root.join("outside")).unwrap();
+        std::fs::write(root.join("outside/keep.cfg"), b"keep").unwrap();
+        link(&root.join("outside"), &server.join("cstrike/out"));
+        link(&root.join("outside/keep.cfg"), &server.join("cstrike/l.cfg"));
+        std::fs::write(server.join("cstrike/maps/a.bsp"), b"a").unwrap();
+        let p = |rel: &str| format!("loner-strike/servers/t/cstrike/{rel}");
+        let held = |ps: &[String]| ps.iter().map(|x| held_to_as(true, x).unwrap()).collect::<Vec<_>>();
+        let ok = [p("maps/a.bsp"), p("maps/none.bsp"), p("nofolder/x"), p("l.cfg")];
+        let (code, out) = run_here(&root, &remove_sh(&ok, &held(&ok)), b"");
+        assert_eq!(code, 0, "{out}");
+        assert!(!server.join("cstrike/maps/a.bsp").exists() && !server.join("cstrike/l.cfg").exists() && !server.join("cstrike/nofolder").exists());
+        assert_eq!(std::fs::read(root.join("outside/keep.cfg")).unwrap(), b"keep");
+        for bad in [p("out/keep.cfg"), p("../../../../outside/keep.cfg")] {
+            let (code, out) = run_here(&root, &remove_sh(std::slice::from_ref(&bad), &held(std::slice::from_ref(&bad))), b"");
+            assert!(code != 0 && out.contains("Not removed: outside this server's folder"), "{bad}: {out}");
+            assert_eq!(std::fs::read(root.join("outside/keep.cfg")).unwrap(), b"keep");
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Held, every folder the app manages in a server's folder takes its writes
+    #[test]
+    fn the_apps_folders_in_a_server_take_writes() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-apps-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("loner-strike/servers/t")).unwrap();
+        for rel in ["cstrike/server.cfg", "cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/addons/amxmodx/data/gamemodes/x.json", "cstrike/logs/L1.log", "cstrike/addons/amxmodx/logs/x.log", "cstrike/addons/loner-strike/record.json", "cstrike/x.dem", "hltv_admin.txt", "valve/models/player.mdl.new", "cstrike/addons/amxmodx/modules/hamsandwich_amxx_i386.so.new"] {
+            let path = format!("loner-strike/servers/t/{rel}");
+            let w = held_to_as(true, &path).unwrap();
+            let (code, out) = run_here(&root, &write_in_sh(&path, 2, w.as_deref()), b"ok");
+            assert_eq!(code, 0, "{rel}: {out}");
+            assert_eq!(std::fs::read(root.join(&path)).unwrap(), b"ok", "{rel}");
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_servers_own_folder() {
+        assert_eq!(servers_folder("loner-strike/servers/a/cstrike/x.cfg").as_deref(), Some("loner-strike/servers/a"));
+        assert_eq!(servers_folder("/home/u/loner-strike/servers/a").as_deref(), Some("/home/u/loner-strike/servers/a"));
+        assert_eq!(servers_folder("loner-strike/servers/../x"), None);
+        assert_eq!(servers_folder("/etc/x"), None);
+        assert_eq!(below("loner-strike/servers/a", "loner-strike/servers/a"), ".");
+        assert_eq!(below("loner-strike/servers/a", "loner-strike/servers/a/cstrike/x"), "cstrike/x");
+        // held: the server's own folder, every folder the app manages there; nothing else
+        assert!(ONLY_IN_THE_SERVERS_FOLDER);
+        for p in ["loner-strike/servers/a/cstrike/server.cfg", "loner-strike/servers/a/cstrike/logs/L1.log", "loner-strike/servers/a/cstrike/addons/amxmodx/data/x", "loner-strike/servers/a/valve/models/x.mdl.new", "loner-strike/servers/a/hltv_admin.txt", "loner-strike/servers/a/./x.dem"] {
+            assert_eq!(held_to_as(true, p), Ok(Some("loner-strike/servers/a".to_string())), "{p}");
+        }
+        for p in ["/etc/x", "/home/u/.bashrc", ".ssh/authorized_keys", "loner-strike/voice/x.bin", "loner-strike/bin/lsctl", "loner-strike/control/x", "x.cfg"] {
+            assert!(held_to_as(true, p).is_err_and(|e| e.contains("outside this server's folder")), "{p}");
+            assert_eq!(held_to_as(false, p), Ok(None));
+        }
+    }
+
+    #[test]
+    fn what_a_failed_unpack_says() {
+        let said = |l: &[&str]| unpack_problem(&l.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        assert!(said(&["tar: maps/x.bsp: Cannot open: Permission denied", "tar: Exiting with failure status due to previous errors"]).contains("(tar: maps/x.bsp: Cannot open: Permission denied)"));
+        assert!(said(&["tar: Exiting with failure status due to previous errors"]).contains("Exiting"));
+        assert!(said(&["tar: x: Wrote only 512 of 10240 bytes", "tar: x: Cannot write: No space left on device"]).contains("disk is full"));
+        assert!(said(&["sudo: a password is required"]).contains("sudo"));
+        assert!(said(&["sudo: interactive authentication is required"]).contains("sudo without a password"));
+    }
+
+    /// The machine's scripts as they are sent, to try by hand on a Linux machine
+    #[test]
+    #[ignore]
+    fn print_machine_scripts() {
+        let t = "loner-strike/servers/t";
+        println!("@@unpack\n{}", unpack_sh(&format!("{t}/cstrike")));
+        println!("@@unpack-up\n{}", unpack_sh(&format!("{t}/cstrike/../../../outside")));
+        for (name, rel, size) in [("server10", "server.cfg", 10), ("newdir", "new dir/é.cfg", 1), ("in", "in.cfg", 2), ("out_x", "out/x.cfg", 1), ("out_new", "out/new/x.cfg", 1), ("f", "f.cfg", 1), ("up", "../../../../outside/y.cfg", 1)] {
+            let path = format!("{t}/cstrike/{rel}");
+            println!("@@w-{name}-none\n{}", write_in_sh(&path, size, None));
+            println!("@@w-{name}-held\n{}", write_in_sh(&path, size, Some(t)));
+        }
+        let ok: Vec<String> = ["maps/a.bsp", "maps/none.bsp", "nofolder/x", "l.cfg"].iter().map(|r| format!("{t}/cstrike/{r}")).collect();
+        println!("@@rm-ok\n{}", remove_sh(&ok, &ok.iter().map(|_| Some(t.to_string())).collect::<Vec<_>>()));
+        for (name, rel) in [("out", "out/keep.cfg"), ("up", "../../../../outside/keep.cfg")] {
+            let p = vec![format!("{t}/cstrike/{rel}")];
+            println!("@@rm-{name}\n{}", remove_sh(&p, &[Some(t.to_string())]));
+        }
+        for rel in ["cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/logs/L1.log", "cstrike/addons/amxmodx/logs/x.log", "cstrike/x.dem", "hltv_admin.txt", "valve/models/player.mdl.new"] {
+            let path = format!("{t}/{rel}");
+            println!("@@app-{}\n{}", rel.replace('/', "_"), write_in_sh(&path, 2, Some(t)));
+        }
+        println!("@@end");
     }
 }

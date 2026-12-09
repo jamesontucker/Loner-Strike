@@ -313,7 +313,7 @@ fn orders_cfg(e: &Entry) -> String {
 /// without it: what goes wrong here is said, and the rest goes on.
 fn orders_sh(e: &Entry, on: bool) -> String {
     let (u, cfg, server) = (orders_unit(&e.id), orders_cfg(e), remote::unit(&e.id));
-    let off = format!("sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service; [ -f \"$HOME/{cfg}\" ] && echo 'gm_orders_model \"\"' > \"$HOME/{cfg}\" || true\n");
+    let off = format!("sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service\n@IN\n[ -f \"$HOME/{cfg}\" ] && echo 'gm_orders_model \"\"' > \"$HOME/{cfg}\" || true\n@OUT\n");
     if !on {
         return off;
     }
@@ -366,7 +366,9 @@ WantedBy={server}.service
 EOF
 sudo systemctl daemon-reload
 sudo systemctl enable {u} >/dev/null 2>&1
+@IN
 echo 'gm_orders_model "127.0.0.1:{port}"' > "$HOME/{cfg}"
+@OUT
 if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
 else
 {off}fi
@@ -453,7 +455,9 @@ if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The speech model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
+@IN
 install -d -m 755 "$HOME/{vdir}"
+@OUT
 sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
@@ -580,7 +584,7 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         }
     }
     let mut last = String::new();
-    let code = remote::exec_stream(r, "bash -s", remote_sh(e, on, &p, orders).as_bytes(), |l| {
+    let code = remote::exec_script(r, &remote_sh(e, on, &p, orders), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {

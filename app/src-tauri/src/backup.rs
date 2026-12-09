@@ -1896,7 +1896,7 @@ impl Restore {
                 // the background sync never sends those
                 for key in &owned {
                     let bytes = std::fs::read(gdir.join(key)).map_err(|err| crate::i18n::Msg::new("backup.couldntRead", "Couldn't read {{key}} ({{reason}}).").arg("key", &key).arg("reason", &err).en())?;
-                    crate::remote::write_file(&r, &format!("{}/{}/{key}", crate::remote::server_dir(&e.id), e.game), &bytes)?;
+                    crate::remote::write_in(&r, &format!("{}/{}/{key}", crate::remote::server_dir(&e.id), e.game), &bytes)?;
                 }
                 job.detail(&format!("{} files uploaded", n + owned.len() as u64));
                 Ok(())
@@ -1904,7 +1904,7 @@ impl Restore {
             if matches!(self.target, Target::NewRemote(_)) {
                 job.run(&step("srv-service"), || {
                     let mut failed = String::new();
-                    let code = crate::remote::exec_stream(&r, "bash -s", crate::remote::service_sh(&e.id, &e.game, &servers::launch_args(&e), &e.connect()).as_bytes(), |line| {
+                    let code = crate::remote::exec_script(&r, &crate::remote::service_sh(&e.id, &e.game, &servers::launch_args(&e), &e.connect()), |line| {
                         if !line.starts_with("@@") && !line.trim().is_empty() {
                             failed = line.trim().to_string();
                         }

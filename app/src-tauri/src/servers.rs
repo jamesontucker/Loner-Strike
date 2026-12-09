@@ -562,10 +562,11 @@ pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, ga
     let data = format!("\"$HOME\"/{}", crate::remote::shell_quote(&format!("{}/{game}/addons/amxmodx/data/gamemodes", crate::remote::server_dir(id))));
     // (and a voice service written before 1.2, which names the RCON password file: its new name)
     let voice = format!(
-        "; f=/etc/systemd/system/{}.service; if [ -f \"$f\" ] && grep -q panel_rcon.txt \"$f\"; then sudo -n sed -i 's/panel_rcon[.]txt/panel_rcon.ini/g' \"$f\" && sudo -n systemctl daemon-reload; fi; true",
+        "f=/etc/systemd/system/{}.service; if [ -f \"$f\" ] && grep -q panel_rcon.txt \"$f\"; then sudo -n sed -i 's/panel_rcon[.]txt/panel_rcon.ini/g' \"$f\" && sudo -n systemctl daemon-reload; fi; true",
         crate::voice::unit(id)
     );
-    match crate::remote::exec_quick(r, &(crate::gamesecrets::migrate_sh(&data) + "; " + &crate::gamesecrets::tighten_sh(&crate::remote::unit(id)) + &voice)) {
+    let _ = crate::remote::exec_quick(r, &voice);
+    match crate::remote::exec_quick_in(r, &(crate::gamesecrets::migrate_sh(&data) + "; " + &crate::gamesecrets::tighten_sh(&crate::remote::unit(id))), 15) {
         Ok((0, out)) if !out.contains(crate::gamesecrets::NOT_MOVED) => {
             DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(id.to_string());
         }
@@ -1891,8 +1892,7 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         crate::remote::upload_dir_with(r, &e.dir.join(&e.game), &to, &|rel: &Path| changed.contains(&rel.to_string_lossy().replace('\\', "/")), progress)?;
     }
     for chunk in gone.chunks(80) {
-        let list = chunk.iter().map(|g| crate::remote::shell_quote(g)).collect::<Vec<_>>().join(" ");
-        crate::remote::exec(r, &format!("cd {} && rm -f -- {list}", crate::remote::shell_quote(&to)))?;
+        crate::remote::remove_in(r, &chunk.iter().map(|g| format!("{to}/{g}")).collect::<Vec<_>>())?;
     }
     match &held {
         None => {
@@ -2080,7 +2080,7 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
     // (from the list as it is now: the start options may have changed since `e` was read)
     let now = get(&e.id).unwrap_or_else(|| e.clone());
     let mut said = String::new();
-    let ok = crate::remote::exec_stream(r, "bash -s", crate::remote::service_sh(&now.id, &now.game, &launch_args(&now), &now.connect()).as_bytes(), |l| {
+    let ok = crate::remote::exec_script(r, &crate::remote::service_sh(&now.id, &now.game, &launch_args(&now), &now.connect()), |l| {
         said.push_str(l);
         said.push('\n');
     });
@@ -2201,7 +2201,7 @@ pub(crate) fn machine_setup(job: &setup::Job, r: &crate::remote::RemoteInfo, id:
     let mut failed = String::new();
     let mut last = String::new();
     let script = format!("{} {} bash -s", crate::remote::setup_env(id, g), crate::remote::ONE_AT_A_TIME);
-    let code = crate::remote::exec_stream(r, &script, crate::remote::SETUP_SH.as_bytes(), |line| {
+    let mut each = |line: &str| {
         if let Some(stage) = line.strip_prefix("@@STEP ") {
             if let Some((_, f, text)) = STAGES.iter().find(|(s, _, _)| *s == stage) {
                 job_progress(job, *f, text);
@@ -2213,7 +2213,11 @@ pub(crate) fn machine_setup(job: &setup::Job, r: &crate::remote::RemoteInfo, id:
         } else if !line.trim().is_empty() {
             last = line.trim().chars().take(160).collect();
         }
-    })?;
+    };
+    let mut code = crate::remote::exec_stream(r, &script, crate::remote::setup_machine_sh().as_bytes(), &mut each)?;
+    if code == 0 {
+        code = crate::remote::script_in(r, &crate::remote::setup_server_sh(id, g), &mut each)?;
+    }
     if code != 0 {
         if code == 75 {
             return Err(crate::i18n::Msg::new("remote.setupBusy", "Another setup is still running on that machine. Try again in a few minutes.").en());
@@ -2278,7 +2282,7 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
         job.run(&format!("{g}/srv-upload"), || upload(&entry).map(|n| setup::Progress::detail(job, &format!("{n} files uploaded"))))?;
         job.run(&format!("{g}/srv-service"), || {
             let mut failed = String::new();
-            let code = crate::remote::exec_stream(&r, "bash -s", crate::remote::service_sh(&entry.id, &entry.game, &launch_args(&entry), &entry.connect()).as_bytes(), |line| {
+            let code = crate::remote::exec_script(&r, &crate::remote::service_sh(&entry.id, &entry.game, &launch_args(&entry), &entry.connect()), |line| {
                 if !line.starts_with("@@") && !line.trim().is_empty() {
                     failed = line.trim().to_string();
                 }
@@ -2621,9 +2625,9 @@ pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
     if e.own_copies {
         remote_reunion_cfgs(r, e)?.needed()?;
     }
-    let sh = crate::remote::setup_stage("reunion").ok_or_else(|| crate::i18n::Msg::new("remote.appsSetupScriptMissing", "The app's setup script is missing a part.").en())?;
+    let sh = crate::remote::setup_server_stage(&e.id, &e.game, "reunion", &format!("REU_OFF={}", if e.own_copies { 0 } else { 1 })).ok_or_else(|| crate::i18n::Msg::new("remote.appsSetupScriptMissing", "The app's setup script is missing a part.").en())?;
     let (mut failed, mut last) = (String::new(), String::new());
-    let code = crate::remote::exec_stream(r, &format!("REU_OFF={} {} bash -s", if e.own_copies { 0 } else { 1 }, crate::remote::setup_env(&e.id, &e.game)), sh.as_bytes(), |l| {
+    let code = crate::remote::script_in(r, &sh, |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             failed = why.to_string();
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
@@ -4728,6 +4732,13 @@ fn security_items(e: &Entry) -> Result<Value, String> {
     }
     health.push(item("logs", "Logs kept in check", get("logs_timer") == "enabled",
         "Nothing trims the server's logs, so they grow until the disk is full. Loner-Strike can trim them once a day.", Some("security")));
+    // what the app itself does in the server's folder (uploads, settings): with the game's limits
+    // where the machine can (gamelimits), else said here, never only in the log
+    let mut items = items;
+    if let Ok(l) = crate::gamelimits::of(r) {
+        items.push(item("applimits", "Loner-Strike's own changes in the sandbox too", l.is_some(),
+            "This machine can't run what Loner-Strike does in the server's folder (uploads, settings, edits) with the game's limits, so that runs without them. It needs systemd 245 or newer (Ubuntu 20.04, Debian 11 and later) and sudo without a password for the user Loner-Strike signs in as.", None));
+    }
     let items: Vec<Value> = items.into_iter().chain(health).collect();
     Ok(json!({"ok": true, "items": items, "user": get("user")}))
 }
