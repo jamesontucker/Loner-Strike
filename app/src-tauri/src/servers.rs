@@ -2697,6 +2697,8 @@ pub fn migrate_panel_rcon() {
             migrate_local_secrets(e);
             retire_owner_passwords(e);
         }
+        // a start's one-shot cfg left behind by a crash (steam.rs: it can hold a join password)
+        crate::steam::remove_cmdline_leftovers();
         for e in load().iter().filter(|e| e.remote.is_none() && e.ready) {
             if !with_runs(|r| r.procs.contains_key(&e.id)) && !left_running(e) && ensure_panel_rcon(e) {
                 eprintln!("server {}: wrote the panel's RCON password file (made before 1.0)", e.id);
