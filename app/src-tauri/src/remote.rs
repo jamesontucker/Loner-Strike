@@ -360,7 +360,7 @@ pub fn exec_script(r: &RemoteInfo, text: &str, line: impl FnMut(&str)) -> Result
 /// not replaced: the file may be a link, or one that shared control's service holds.)
 pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
     let l = crate::gamelimits::of(r)?;
-    let within = if ONLY_IN_THE_SERVERS_FOLDER { servers_folder(path) } else { None };
+    let within = held_to(path)?;
     let cmd = write_in_sh(path, data.len(), within.as_deref());
     let mut last = String::new();
     let code = exec_stream(r, &crate::gamelimits::filter(l.as_ref(), &cmd), data, |l| {
@@ -393,12 +393,52 @@ fn write_in_sh(path: &str, size: usize, within: Option<&str>) -> String {
     let rel = below(w, path);
     let (dir, name) = rel.rsplit_once('/').unwrap_or((".", &rel));
     format!(
-        "{take} && F='{into}' && eval \"$F\" && mkdir -p -- {w} && W=$(realpath -e -- {w}) && ls_into \"$W\" \"$W\" {dir} && p=\"$ls_dir\"/{name} && {{ [ ! -L \"$p\" ] || {{ q=$(realpath -m -- \"$p\"); case \"$q\" in \"$W\"/*) p=$q ;; *) echo \"Not written: $p is a link that leads out of the server folder (to $q).\"; false ;; esac; }}; }} && cat \"$t\" > \"$p\"{end}",
+        "{take} && F={into} && eval \"$F\" && mkdir -p -- {w} && W=$(realpath -e -- {w}) && ls_into \"$W\" \"$W\" {dir} && p=\"$ls_dir\"/{name} && {{ [ ! -L \"$p\" ] || {{ q=$(realpath -m -- \"$p\"); case \"$q\" in \"$W\"/*) p=$q ;; *) echo \"Not written: outside this server's folder ($p is a link to $q).\"; false ;; esac; }}; }} && cat \"$t\" > \"$p\"{end}",
         w = shell_quote(w),
         dir = shell_quote(dir),
         name = shell_quote(name),
-        into = INTO_SH,
+        into = shell_quote(INTO_SH),
     )
+}
+
+/// Removes files in a server's folder (paths from the home folder, as write_in's); one that isn't
+/// there is fine. Held (ONLY_IN_THE_SERVERS_FOLDER), a path through a folder that's a link out of
+/// the server's folder is refused, never removed there (a file that's a link is removed itself).
+pub fn remove_in(r: &RemoteInfo, paths: &[String]) -> Result<(), String> {
+    if paths.is_empty() {
+        return Ok(());
+    }
+    let mut held = Vec::new();
+    for p in paths {
+        held.push(held_to(p)?);
+    }
+    let (code, out) = exec_in(r, &remove_sh(paths, &held))?;
+    if code != 0 {
+        let why = out.lines().map(str::trim).find(|l| !l.is_empty()).unwrap_or("").to_string();
+        return Err(problem(&out).unwrap_or_else(|| crate::i18n::Msg::new("remote.couldntRemove", "Couldn't remove it on the server ({{reason}}).").arg("reason", &why).en()));
+    }
+    Ok(())
+}
+
+fn remove_sh(paths: &[String], held: &[Option<String>]) -> String {
+    let mut out = format!("exec 2>&1; ls_no='Not removed'; F={}; eval \"$F\"; bad=0\n", shell_quote(INTO_SH));
+    for (p, w) in paths.iter().zip(held) {
+        match w {
+            None => out.push_str(&format!("rm -f -- {} || bad=1\n", shell_quote(p))),
+            Some(w) => {
+                let rel = below(w, p);
+                let (dir, name) = rel.rsplit_once('/').unwrap_or((".", &rel));
+                out.push_str(&format!(
+                    "if W=$(realpath -e -- {w} 2>/dev/null); then ls_into \"$W\" \"$W\" {dir} look; c=$?; if [ $c = 0 ]; then rm -f -- \"$ls_dir\"/{name} || bad=1; elif [ $c = 1 ]; then bad=1; fi; fi\n",
+                    w = shell_quote(w),
+                    dir = shell_quote(dir),
+                    name = shell_quote(name)
+                ));
+            }
+        }
+    }
+    out.push_str("[ $bad = 0 ]");
+    out
 }
 
 /// After a file's content, when it came whole
@@ -667,6 +707,7 @@ impl<R: Read> Read for Counting<'_, R> {
 /// compressed archive unpacked there, telling `progress` (bytes sent, bytes in all) as
 /// the files go up.
 pub fn upload_dir_with(r: &RemoteInfo, from: &Path, to: &str, keep: &dyn Fn(&Path) -> bool, progress: &dyn Fn(u64, u64)) -> Result<u64, String> {
+    held_to(to)?;
     let files: Vec<PathBuf> = crate::archive::walk(from).into_iter().filter(|f| f.strip_prefix(from).is_ok_and(|rel| keep(rel)) && f.is_file()).collect();
     let total: u64 = files.iter().filter_map(|f| std::fs::metadata(f).ok()).map(|m| m.len()).sum();
     let sent = std::cell::Cell::new(0u64);
@@ -783,11 +824,31 @@ fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: 
     }
 }
 
-/// Whether what the app writes by name in a server's folder (write_in: settings, lists, edits) is
-/// held to that folder as uploads are (INTO_SH), refusing a folder or file on the way that's a link
-/// out of it. Off: written where the name leads, links and all, as before (with the game's limits
-/// where the machine has them, the game's reach). The owner's call; uploads are held either way.
-pub const ONLY_IN_THE_SERVERS_FOLDER: bool = false;
+/// What the app writes, uploads and removes on a machine for a server is held to that server's own
+/// folder (loner-strike/servers/<id>), as a game panel's file manager is held to its server's
+/// directory: a path outside it, or a folder or file on the way that's a link out of it, is
+/// refused ("Not written: outside this server's folder"), with or without the game's limits.
+/// What the app manages for a server is all in that folder: its game files and configs, the
+/// plugins' data and logs (cstrike/logs, addons/amxmodx/logs, addons/amxmodx/data), HLTV's demos
+/// and hltv_admin.txt, valve/models and the fixed Ham Sandwich; FastDL is built and backups are
+/// kept on this computer, a restore writing back into the folder. The machine's own (helpers in
+/// loner-strike/bin and /usr/local/bin, ls-control, ls-voice, AI Conversation, the units) is
+/// set up by setup's scripts, never through these. Off: written where the name leads, links and
+/// all, as before 2.0.
+pub const ONLY_IN_THE_SERVERS_FOLDER: bool = true;
+
+/// The folder a path is held to (ONLY_IN_THE_SERVERS_FOLDER): Some(that server's folder), None when
+/// not held; refused when held and outside any server's folder
+pub fn held_to(path: &str) -> Result<Option<String>, String> {
+    held_to_as(ONLY_IN_THE_SERVERS_FOLDER, path)
+}
+
+fn held_to_as(on: bool, path: &str) -> Result<Option<String>, String> {
+    if !on {
+        return Ok(None);
+    }
+    servers_folder(path).map(Some).ok_or_else(|| crate::i18n::Msg::new("remote.outsideServersFolder", "Not written: {{path}} is outside this server's folder.").arg("path", path).en())
+}
 
 /// The server's own folder (loner-strike/servers/<id>, as given) a path on the machine is in
 pub fn servers_folder(path: &str) -> Option<String> {
@@ -801,27 +862,29 @@ fn below(within: &str, path: &str) -> String {
     path.strip_prefix(within).map(|r| r.trim_start_matches('/')).filter(|r| !r.is_empty()).unwrap_or(".").to_string()
 }
 
-/// A shell function: `ls_into ROOT FROM PATH` goes from the folder FROM (ROOT or a real folder in
-/// it) down PATH, making the folders that aren't there, and leaves the real folder in $ls_dir. A
-/// folder on the way that's a link is followed only while it leads to somewhere in ROOT (a real
-/// path); one leading out of it, or a "..", is refused, said in a line, and nothing is made past
-/// it. (No ' in it: it goes in quotes.)
+/// A shell function: `ls_into ROOT FROM PATH [look]` goes from the folder FROM (ROOT or a real
+/// folder in it) down PATH, making the folders that aren't there (look: returning 2 instead), and
+/// leaves the real folder in $ls_dir. A folder on the way that's a link is followed only while it
+/// leads to somewhere in ROOT (a real path); one leading out of it, or a "..", is refused, said in
+/// a line starting $ls_no ("Not written"), and nothing is made past it. (Its own variables all
+/// start ls_: the scripts it's in keep theirs, write_in's temporary file $t say.)
 const INTO_SH: &str = r#"ls_into() {
-  ls_dir=$2; rest=$3
-  while [ -n "$rest" ]; do
-    c=${rest%%/*}
-    if [ "$c" = "$rest" ]; then rest=; else rest=${rest#*/}; fi
-    if [ -z "$c" ] || [ "$c" = . ]; then continue; fi
-    if [ "$c" = .. ]; then echo "Not written: $3 goes up out of its folder."; return 1; fi
-    ls_dir=$ls_dir/$c
+  ls_dir=$2; ls_rest=$3; ls_no=${ls_no:-Not written}
+  while [ -n "$ls_rest" ]; do
+    ls_c=${ls_rest%%/*}
+    if [ "$ls_c" = "$ls_rest" ]; then ls_rest=; else ls_rest=${ls_rest#*/}; fi
+    if [ -z "$ls_c" ] || [ "$ls_c" = . ]; then continue; fi
+    if [ "$ls_c" = .. ]; then echo "$ls_no: outside this server's folder ($3 goes up out of it)."; return 1; fi
+    ls_dir=$ls_dir/$ls_c
     if [ -L "$ls_dir" ]; then
-      t=$(realpath -e -- "$ls_dir") || { echo "Not written: $ls_dir is a link that leads nowhere."; return 1; }
-      case "$t/" in "$1"/*) ls_dir=$t ;; *) echo "Not written: $ls_dir is a link that leads out of the server folder (to $t)."; return 1 ;; esac
-      [ -d "$ls_dir" ] || { echo "Not written: $ls_dir is not a folder."; return 1; }
+      ls_t=$(realpath -e -- "$ls_dir") || { echo "$ls_no: $ls_dir is a link that leads nowhere."; return 1; }
+      case "$ls_t/" in "$1"/*) ls_dir=$ls_t ;; *) echo "$ls_no: outside this server's folder ($ls_dir is a link to $ls_t)."; return 1 ;; esac
+      [ -d "$ls_dir" ] || { echo "$ls_no: $ls_dir is not a folder."; return 1; }
     elif [ ! -e "$ls_dir" ]; then
+      [ "$4" != look ] || return 2
       mkdir -- "$ls_dir" || return 1
     elif [ ! -d "$ls_dir" ]; then
-      echo "Not written: $ls_dir is not a folder."; return 1
+      echo "$ls_no: $ls_dir is not a folder."; return 1
     fi
   done
 }"#;
@@ -843,7 +906,7 @@ fn unpack_sh(to: &str) -> String {
     format!(
         "exec 2>&1
 mkdir -p -- {w} && W=$(realpath -e -- {w}) || exit 1
-F='{into}'
+F={into}
 eval \"$F\"
 ls_into \"$W\" \"$W\" {rel} || exit 1
 R=$ls_dir
@@ -861,7 +924,7 @@ chmod -R go-rwx \"$R/addons/amxmodx/data\" 2>/dev/null
 exit 0",
         w = shell_quote(&within),
         rel = shell_quote(&below(&within, to)),
-        into = INTO_SH,
+        into = shell_quote(INTO_SH),
     )
 }
 
@@ -1881,10 +1944,7 @@ pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<()
 /// there) and this computer's copy. A file that isn't there is fine.
 pub fn remove_game_file(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     if let Some((r, dir)) = &g.remote {
-        let (code, out) = exec_quick_in(r, &format!("rm -f {}", shell_quote(&format!("{dir}/{rel}"))), 15)?;
-        if code != 0 {
-            return Err(out.trim().to_string());
-        }
+        remove_in(r, &[format!("{dir}/{rel}")])?;
     }
     match std::fs::remove_file(g.dir.join(rel)) {
         Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
@@ -2444,6 +2504,8 @@ mod tests {
         link(&root.join("outside"), &server.join("cstrike/out"));
         link(&root.join("outside/f.cfg"), &server.join("cstrike/f.cfg"));
         link(&server.join("cstrike/server.cfg"), &server.join("cstrike/in.cfg"));
+        std::fs::create_dir_all(server.join("shared")).unwrap();
+        link(&server.join("shared"), &server.join("cstrike/sound"));
         let w = "loner-strike/servers/t";
         for within in [None, Some(w)] {
             let p = |rel: &str| format!("loner-strike/servers/t/cstrike/{rel}");
@@ -2459,19 +2521,74 @@ mod tests {
             assert_eq!(run_here(&root, &write_in_sh(&p("in.cfg"), 2, within), b"in").0, 0);
             assert_eq!(std::fs::read(server.join("cstrike/server.cfg")).unwrap(), b"in");
             assert!(server.join("cstrike/in.cfg").is_symlink());
+            // through a folder that's a link in it
+            let (code, out) = run_here(&root, &write_in_sh(&p("sound/x.wav"), 3, within), b"wav");
+            assert_eq!(code, 0, "{out}");
+            assert_eq!(std::fs::read(server.join("shared/x.wav")).unwrap(), b"wav");
             // out of it, through a folder, a file, or ..
             for bad in ["out/x.cfg", "out/new/x.cfg", "f.cfg", "../../../../outside/y.cfg"] {
                 let (code, out) = run_here(&root, &write_in_sh(&p(bad), 1, within), b"x");
                 let wrote = std::fs::read_dir(root.join("outside")).unwrap().count() > 0;
                 if within.is_some() {
                     assert!(code != 0 && !wrote, "{bad}: {out}");
-                    assert!(out.contains("Not written"), "{bad}: {out}");
+                    // (the reason, last: nothing after it, the temporary file gone quietly)
+                    assert!(out.trim_end().lines().last().is_some_and(|l| l.starts_with("Not written: outside this server's folder")), "{bad}: {out}");
                 } else {
                     // (as before: where the name leads; the game's limits are what hold it)
                     let _ = std::fs::remove_dir_all(root.join("outside"));
                     std::fs::create_dir_all(root.join("outside")).unwrap();
                 }
             }
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Removing in a server's folder: what's there goes (a file that's a link: the link), what isn't
+    /// is fine, and through a folder that's a link out of it nothing is removed
+    #[test]
+    fn removing_stays_in_the_servers_folder() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-remove-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let server = root.join("loner-strike/servers/t");
+        std::fs::create_dir_all(server.join("cstrike/maps")).unwrap();
+        std::fs::create_dir_all(root.join("outside")).unwrap();
+        std::fs::write(root.join("outside/keep.cfg"), b"keep").unwrap();
+        link(&root.join("outside"), &server.join("cstrike/out"));
+        link(&root.join("outside/keep.cfg"), &server.join("cstrike/l.cfg"));
+        std::fs::write(server.join("cstrike/maps/a.bsp"), b"a").unwrap();
+        let p = |rel: &str| format!("loner-strike/servers/t/cstrike/{rel}");
+        let held = |ps: &[String]| ps.iter().map(|x| held_to_as(true, x).unwrap()).collect::<Vec<_>>();
+        let ok = [p("maps/a.bsp"), p("maps/none.bsp"), p("nofolder/x"), p("l.cfg")];
+        let (code, out) = run_here(&root, &remove_sh(&ok, &held(&ok)), b"");
+        assert_eq!(code, 0, "{out}");
+        assert!(!server.join("cstrike/maps/a.bsp").exists() && !server.join("cstrike/l.cfg").exists() && !server.join("cstrike/nofolder").exists());
+        assert_eq!(std::fs::read(root.join("outside/keep.cfg")).unwrap(), b"keep");
+        for bad in [p("out/keep.cfg"), p("../../../../outside/keep.cfg")] {
+            let (code, out) = run_here(&root, &remove_sh(std::slice::from_ref(&bad), &held(std::slice::from_ref(&bad))), b"");
+            assert!(code != 0 && out.contains("Not removed: outside this server's folder"), "{bad}: {out}");
+            assert_eq!(std::fs::read(root.join("outside/keep.cfg")).unwrap(), b"keep");
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Held, every folder the app manages in a server's folder takes its writes
+    #[test]
+    fn the_apps_folders_in_a_server_take_writes() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-apps-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("loner-strike/servers/t")).unwrap();
+        for rel in ["cstrike/server.cfg", "cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/addons/amxmodx/data/gamemodes/x.json", "cstrike/logs/L1.log", "cstrike/addons/amxmodx/logs/x.log", "cstrike/addons/loner-strike/record.json", "cstrike/x.dem", "hltv_admin.txt", "valve/models/player.mdl.new", "cstrike/addons/amxmodx/modules/hamsandwich_amxx_i386.so.new"] {
+            let path = format!("loner-strike/servers/t/{rel}");
+            let w = held_to_as(true, &path).unwrap();
+            let (code, out) = run_here(&root, &write_in_sh(&path, 2, w.as_deref()), b"ok");
+            assert_eq!(code, 0, "{rel}: {out}");
+            assert_eq!(std::fs::read(root.join(&path)).unwrap(), b"ok", "{rel}");
         }
         let _ = std::fs::remove_dir_all(&root);
     }
@@ -2484,7 +2601,15 @@ mod tests {
         assert_eq!(servers_folder("/etc/x"), None);
         assert_eq!(below("loner-strike/servers/a", "loner-strike/servers/a"), ".");
         assert_eq!(below("loner-strike/servers/a", "loner-strike/servers/a/cstrike/x"), "cstrike/x");
-        assert!(!INTO_SH.contains('\''), "it goes in single quotes");
+        // held: the server's own folder, every folder the app manages there; nothing else
+        assert!(ONLY_IN_THE_SERVERS_FOLDER);
+        for p in ["loner-strike/servers/a/cstrike/server.cfg", "loner-strike/servers/a/cstrike/logs/L1.log", "loner-strike/servers/a/cstrike/addons/amxmodx/data/x", "loner-strike/servers/a/valve/models/x.mdl.new", "loner-strike/servers/a/hltv_admin.txt", "loner-strike/servers/a/./x.dem"] {
+            assert_eq!(held_to_as(true, p), Ok(Some("loner-strike/servers/a".to_string())), "{p}");
+        }
+        for p in ["/etc/x", "/home/u/.bashrc", ".ssh/authorized_keys", "loner-strike/voice/x.bin", "loner-strike/bin/lsctl", "loner-strike/control/x", "x.cfg"] {
+            assert!(held_to_as(true, p).is_err_and(|e| e.contains("outside this server's folder")), "{p}");
+            assert_eq!(held_to_as(false, p), Ok(None));
+        }
     }
 
     #[test]
@@ -2508,6 +2633,16 @@ mod tests {
             let path = format!("{t}/cstrike/{rel}");
             println!("@@w-{name}-none\n{}", write_in_sh(&path, size, None));
             println!("@@w-{name}-held\n{}", write_in_sh(&path, size, Some(t)));
+        }
+        let ok: Vec<String> = ["maps/a.bsp", "maps/none.bsp", "nofolder/x", "l.cfg"].iter().map(|r| format!("{t}/cstrike/{r}")).collect();
+        println!("@@rm-ok\n{}", remove_sh(&ok, &ok.iter().map(|_| Some(t.to_string())).collect::<Vec<_>>()));
+        for (name, rel) in [("out", "out/keep.cfg"), ("up", "../../../../outside/keep.cfg")] {
+            let p = vec![format!("{t}/cstrike/{rel}")];
+            println!("@@rm-{name}\n{}", remove_sh(&p, &[Some(t.to_string())]));
+        }
+        for rel in ["cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/logs/L1.log", "cstrike/addons/amxmodx/logs/x.log", "cstrike/x.dem", "hltv_admin.txt", "valve/models/player.mdl.new"] {
+            let path = format!("{t}/{rel}");
+            println!("@@app-{}\n{}", rel.replace('/', "_"), write_in_sh(&path, 2, Some(t)));
         }
         println!("@@end");
     }

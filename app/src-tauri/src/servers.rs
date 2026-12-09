@@ -1892,8 +1892,7 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         crate::remote::upload_dir_with(r, &e.dir.join(&e.game), &to, &|rel: &Path| changed.contains(&rel.to_string_lossy().replace('\\', "/")), progress)?;
     }
     for chunk in gone.chunks(80) {
-        let list = chunk.iter().map(|g| crate::remote::shell_quote(g)).collect::<Vec<_>>().join(" ");
-        crate::remote::exec_in(r, &format!("cd {} && rm -f -- {list}", crate::remote::shell_quote(&to)))?;
+        crate::remote::remove_in(r, &chunk.iter().map(|g| format!("{to}/{g}")).collect::<Vec<_>>())?;
     }
     match &held {
         None => {

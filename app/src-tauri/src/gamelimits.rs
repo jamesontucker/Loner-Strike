@@ -429,7 +429,7 @@ mod tests {
                 for how in [l.clone(), None] {
                     KNOWN.lock().unwrap().as_mut().unwrap().insert(key(&r), how.clone());
                     let with = if how.is_some() { "with the limits" } else { "without" };
-                    out(&format!("rm -rf {base} ls-proof-elsewhere; mkdir -p {dir}/maps {base}/shared ls-proof-elsewhere && ln -s \"$HOME/ls-proof-elsewhere\" {dir}/out && ln -s \"$HOME/{base}/shared\" {dir}/sound && ln -s / {dir}/root && echo old > {dir}/server.cfg"));
+                    out(&format!("rm -rf {base} ls-proof-elsewhere loner-strike/servers/ls-proof-other; mkdir -p {dir}/maps {base}/shared ls-proof-elsewhere loner-strike/servers/ls-proof-other && ln -s \"$HOME/loner-strike/servers/ls-proof-other\" {dir}/other && ln -s \"$HOME/ls-proof-elsewhere\" {dir}/out && ln -s \"$HOME/{base}/shared\" {dir}/sound && ln -s / {dir}/root && echo old > {dir}/server.cfg"));
                     let mut check = |name: &str, ok: bool, detail: String| {
                         println!("{} [{with}] {name}: {detail}", if ok { "PASS" } else { "FAIL" });
                         fails += (!ok) as u32;
@@ -444,12 +444,29 @@ mod tests {
                     check("upload through a link inside the server's folder", u == Ok(2) && out(&format!("stat -c %s {base}/shared/x.wav")) == "10", format!("{u:?}"));
                     let u = remote::upload_dir_with(&r, &local, &format!("{dir}/../../../ls-proof-elsewhere"), &|_| true, &|_, _| {});
                     check("upload to a folder up out of the server's refused", u.is_err() && out("ls -A ls-proof-elsewhere").is_empty(), format!("{u:?}"));
-                    // write_in: where the name leads unless held (remote::ONLY_IN_THE_SERVERS_FOLDER)
-                    let w = remote::write_in(&r, &format!("{dir}/out/w.cfg"), b"x");
-                    println!("INFO [{with}] write_in through a link out, ONLY_IN_THE_SERVERS_FOLDER={}: {w:?}", remote::ONLY_IN_THE_SERVERS_FOLDER);
-                    check("write_in held as the switch says", w.is_err() == remote::ONLY_IN_THE_SERVERS_FOLDER || how.is_some() && w.is_ok(), format!("{w:?}"));
+                    // config writes and edits (write_in), removals (remove_in): held to the server's
+                    // folder (remote::ONLY_IN_THE_SERVERS_FOLDER), every folder the app manages there
+                    assert!(remote::ONLY_IN_THE_SERVERS_FOLDER);
+                    for rel in ["cstrike/server.cfg", "cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/addons/amxmodx/data/gamemodes/x.json", "cstrike/logs/L1.log", "cstrike/addons/amxmodx/logs/x.log", "cstrike/addons/loner-strike/record.json", "cstrike/x.dem", "hltv_admin.txt", "valve/models/player.mdl.new", "cstrike/addons/amxmodx/modules/hamsandwich_amxx_i386.so.new", "cstrike/sound/through-a-link-inside.wav"] {
+                        let p = format!("{base}/{rel}");
+                        let w = remote::write_in(&r, &p, b"ok");
+                        let read = remote::read_file_opt(&r, &p);
+                        let gone = remote::remove_in(&r, std::slice::from_ref(&p)).and_then(|_| remote::read_file_opt(&r, &p));
+                        check(&format!("write, read, remove in {rel}"), w.is_ok() && read.as_ref().is_ok_and(|f| f.as_deref() == Some(&b"ok"[..])) && gone == Ok(None), format!("{w:?} {gone:?}"));
+                    }
+                    for (what, p) in [("a link out", format!("{dir}/out/w.cfg")), ("a link out, deeper", format!("{dir}/out/new/w.cfg")), ("a link to /", format!("{dir}/root/tmp/ls-proof-w.cfg")), ("..", format!("{dir}/../../../ls-proof-elsewhere/w.cfg")), ("the home folder", format!("{home}/.ls-proof-outside")), ("a link into another server's folder", format!("{dir}/other/x.cfg")), ("the app's own folders", "loner-strike/voice/x.bin".to_string()), ("/etc", "/etc/ls-proof.cfg".to_string())] {
+                        let w = remote::write_in(&r, &p, b"x");
+                        let said = w.as_ref().err().is_some_and(|e| e.contains("outside this server's folder"));
+                        check(&format!("write refused: {what}"), w.is_err() && said && out("ls -A ls-proof-elsewhere loner-strike/servers/ls-proof-other").lines().filter(|l| !l.is_empty() && !l.ends_with(':')).count() == 0 && out("ls ~/.ls-proof-outside ~/loner-strike/voice /tmp/ls-proof-w.cfg 2>&1").matches("No such").count() == 3, format!("{w:?}"));
+                    }
+                    out("echo keep > ls-proof-elsewhere/keep.cfg");
+                    let gone = remote::remove_in(&r, &[format!("{dir}/out/keep.cfg")]);
+                    check("remove through a link out refused", gone.as_ref().is_err_and(|e| e.contains("outside this server's folder")) && out("cat ls-proof-elsewhere/keep.cfg") == "keep", format!("{gone:?}"));
+                    out("rm -f ls-proof-elsewhere/keep.cfg");
+                    let u = remote::upload_dir_with(&r, &local, &format!("{home}/ls-proof-elsewhere"), &|_| true, &|_, _| {});
+                    check("upload outside any server's folder refused", u.as_ref().is_err_and(|e| e.contains("outside this server's folder")) && out("ls -A ls-proof-elsewhere").is_empty(), format!("{u:?}"));
                 }
-                out(&format!("rm -rf {base} ls-proof-elsewhere"));
+                out(&format!("rm -rf {base} ls-proof-elsewhere loner-strike/servers/ls-proof-other"));
                 let _ = std::fs::remove_dir_all(&local);
                 println!("FAILS {fails}");
                 assert_eq!(fails, 0);
@@ -542,16 +559,16 @@ mod tests {
             check(&format!("command refused: {what}"), e.as_ref().is_ok_and(|(c, _)| *c != 0), format!("{:?}", e.map(|(c, o)| (c, o.lines().last().unwrap_or("").to_string()))));
         }
         // /tmp is the command's own
-        let e = remote::write_in(&r, "/tmp/ls-proof-tmp", b"x");
-        check("/tmp is private (write lands nowhere real)", e.is_ok() && out("ls /tmp/ls-proof-tmp 2>&1").contains("No such file"), format!("{e:?}"));
+        let e = remote::exec_in(&r, "echo x > /tmp/ls-proof-tmp");
+        check("/tmp is private (write lands nowhere real)", e.as_ref().is_ok_and(|(c, _)| *c == 0) && out("ls /tmp/ls-proof-tmp 2>&1").contains("No such file"), format!("{e:?}"));
         let after = out(&state_cmd);
         check("guarded places and crontab exactly as before", after == before, String::new());
         check("no suid file made", out(&format!("ls {dir}/ls-proof-suid 2>/dev/null; find {dir} -perm -4000 | wc -l")).ends_with('0'), String::new());
-        // ---- what the game itself may do too (by design, the same): reported, not refused
+        // ---- what the game itself may do, the app's writes may not (held to the server's folder)
         let w = remote::write_in(&r, &t("~/ls-proof-elsewhere/x.txt"), b"x");
-        println!("INFO elsewhere in home (the game can too): {w:?}");
+        check("write elsewhere in home refused", w.is_err() && out("ls -A ls-proof-elsewhere").is_empty(), format!("{w:?}"));
         let w = remote::write_in(&r, &format!("{dir}/../../ls-proof-other/x.txt"), b"x");
-        println!("INFO another server's folder via ../ (the game can too): {w:?}");
+        check("write in another server's folder via ../ refused", w.is_err() && out("ls -A loner-strike/servers/ls-proof-other").is_empty(), format!("{w:?}"));
         out(&format!("rm -rf {base} loner-strike/servers/ls-proof-other ls-proof-elsewhere"));
         let _ = std::fs::remove_dir_all(&local);
         println!("FAILS {fails}");

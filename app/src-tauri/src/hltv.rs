@@ -810,10 +810,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 if busy {
                     return Err(crate::i18n::Msg::new("hltv.hltvStillRecordingDemo", "HLTV is still recording that demo. Stop HLTV first.").en().into());
                 }
-                let (code, out) = crate::remote::exec_in(r, &format!("rm -f -- \"$HOME/\"{}", crate::remote::shell_quote(&path)))?;
-                if code != 0 {
-                    return Err(crate::i18n::Msg::new("hltv.couldntDelete", "Couldn't delete it ({{details}}).").arg("details", &out.trim()).en());
-                }
+                crate::remote::remove_in(r, std::slice::from_ref(&path)).map_err(|why| crate::i18n::Msg::new("hltv.couldntDelete", "Couldn't delete it ({{details}}).").arg("details", &why).en())?;
                 Ok(json!({"ok": true}))
             }
             "fetch-demo" if e.remote.is_none() => {
