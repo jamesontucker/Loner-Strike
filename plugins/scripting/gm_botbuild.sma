@@ -845,6 +845,15 @@ plan_tick()
 	if (g_Plan == 0)
 	{
 		// the mesh read in steps, one a tick
+		// (the bot navigation not read in yet - a busy server, castle once in some fifty map starts: a
+		// second later, for up to 20, before calling it a map without one)
+		static waits
+		if (g_MeshStep == 0 && g_MeshAt == 0 && !botnav_has_mesh() && ++waits <= 20)
+		{
+			set_task(1.0, "task_plan", TASK_PLAN)
+			return
+		}
+		waits = 0
 		new r = (g_MeshStep == 0 && g_MeshAt == 0 && !botnav_has_mesh()) ? 0 : load_mesh(g_MeshStep, t0)
 		if (r == 0)
 		{
