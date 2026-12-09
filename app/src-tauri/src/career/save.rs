@@ -122,6 +122,8 @@ pub struct Round {
     pub vs: u32,
     /// each side's buy that round, [T, CT]: 0 a full buy, 1 a save, 2 a force
     pub buy: [u8; 2],
+    /// the plan each side began it with, [T, CT] ("" none: Slice 5)
+    pub plans: Vec<String>,
 }
 
 /// A kill: the round (0 the night's first), seconds into it, who killed whom (players' ids,

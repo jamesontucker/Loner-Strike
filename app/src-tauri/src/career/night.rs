@@ -310,6 +310,7 @@ fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) ->
             clutch: r["clutch"].as_str().unwrap_or("").chars().take(32).collect(),
             vs: r["vs"].as_u64().unwrap_or(0).min(5) as u32,
             buy: [r["buy"][0].as_u64().unwrap_or(0).min(2) as u8, r["buy"][1].as_u64().unwrap_or(0).min(2) as u8],
+            plans: r["plans"].as_array().map(|a| a.iter().take(2).map(|p| p.as_str().unwrap_or("").chars().take(40).collect()).collect()).unwrap_or_default(),
         });
     }
     // names to ids: yours and theirs (the person is "you"), else the name as it was

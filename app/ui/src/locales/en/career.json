@@ -807,5 +807,13 @@
       "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
       "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse."
     }
+  },
+  "scout": {
+    "title": "Scouting: {{clan}}",
+    "note": "What they ran, round by round, in {{nights}} of your nights against them and {{matches}} of their league matches.",
+    "onT": "On T",
+    "onCT": "On CT",
+    "runs": "{{runs}} of {{of}} rounds, won {{won}}",
+    "read": "The coach: {{clan}} go {{site}} most on T. Put three at the {{site}} choke when you're CT."
   }
 }

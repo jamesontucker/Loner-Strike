@@ -22,6 +22,8 @@ pub struct Fixture {
     /// tries on the hidden server that failed (three: it waits, with a note)
     pub tries: u32,
     pub note: String,
+    /// a real match's round log (who won each round, on which side, the plans): scouting
+    pub log: Vec<super::save::Round>,
 }
 
 /// The weeks of the round robin: every clan plays every other once (the circle method: the first

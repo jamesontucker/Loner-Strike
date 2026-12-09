@@ -59,7 +59,9 @@ export type Live = { id: string; phase: string; round: number; maxrounds: number
 export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
 /** Your game while a night is being played in it: the game itself running (hl.exe), seen since the start, seconds since the start */
 export type GameNow = { running: boolean; seen: boolean; since: number; missed?: boolean };
-export type View = { career: Career; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
+export type Pick = { plan: string; runs: number; won: number };
+export type Scout = { clan: string; t_rounds: number; ct_rounds: number; t: Pick[]; ct: Pick[]; t_site: string; nights: number; matches: number };
+export type View = { career: Career; scout?: Scout | null; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
 export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;

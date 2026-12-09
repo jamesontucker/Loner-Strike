@@ -212,3 +212,9 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-range .career-stat-bar > span { opacity: 0.75; }
 .career-stat.career-range { grid-template-columns: 96px 1fr 52px; }
 .career-range > b { white-space: nowrap; text-align: right; }
+
+/* Scouting (Slice 5) */
+.career-scout-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.career-scout-side h4 { margin: 0 0 6px; }
+.career-scout-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.career-note-line { margin-top: 8px; color: var(--signal); }

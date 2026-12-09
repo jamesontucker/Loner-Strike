@@ -117,6 +117,8 @@ new g_KN, g_KRound[LSC_MAXK], Float:g_KTime[LSC_MAXK], g_KBy[LSC_MAXK], g_KOf[LS
 new Float:g_LscRoundAt
 // each round's buys (gm_scrim's bot economy call for each side: 0 buy, 1 save, 2 force)
 new g_RBuyT[LSC_MAXR], g_RBuyCT[LSC_MAXR]
+// the plan each side began the round with (the brain's ls_plan_t / ls_plan_ct; "" none): scouting
+new g_RPlan[LSC_MAXR][2][40]
 // resume=: the score and rounds a night starts from again (crash rule: everyone at $4500)
 new g_LscResume[3], bool:g_LscResuming, bool:g_LscResumeMoney
 // cvars a Career night holds where they are: the same named players all match long
@@ -2313,6 +2315,21 @@ lsc_round_end(CsTeams:side)
 	g_RClutchVs[r] = 0
 	g_RBuyT[r] = g_SideBuy[1]
 	g_RBuyCT[r] = g_SideBuy[2]
+	for (new k = 0; k < 2; k++)
+	{
+		g_RPlan[r][k][0] = 0
+		new cv[] = "ls_plan_t", cv2[] = "ls_plan_ct"
+		if (get_cvar_pointer(k ? cv2 : cv))
+		{
+			new v[48]
+			get_cvar_string(k ? cv2 : cv, v, charsmax(v))
+			// ("!name": a person called it; the name either way)
+			if (v[0] == '!')
+				copy(g_RPlan[r][k], charsmax(g_RPlan[][]), v[1])
+			else
+				copy(g_RPlan[r][k], charsmax(g_RPlan[][]), v)
+		}
+	}
 	if (g_RSide[r] && g_ClutchBy[s] && is_user_connected(g_ClutchBy[s]))
 	{
 		new i = lsc_stat(g_ClutchBy[s])
@@ -2417,8 +2434,11 @@ lsc_write_json(const name[], bool:complete)
 		new who[72]
 		if (g_RClutch[r] >= 0)
 			json_escape(g_StName[g_RClutch[r]], who, charsmax(who))
-		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d]}", r ? "," : "", g_RWin[r],
-			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r])
+		new pt[88], pc[88]
+		json_escape(g_RPlan[r][0], pt, charsmax(pt))
+		json_escape(g_RPlan[r][1], pc, charsmax(pc))
+		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d],^"plans^":[^"%s^",^"%s^"]}", r ? "," : "", g_RWin[r],
+			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r], pt, pc)
 	}
 	// every kill: [round (0 = this night's first), seconds into it, killer, victim (names), killer x y z, victim x y z, headshot, weapon]
 	fprintf(f, "],^"kills^":[")

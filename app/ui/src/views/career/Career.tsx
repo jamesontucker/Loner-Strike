@@ -8,7 +8,7 @@ import { gameLanguage, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type Fixture, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Fail, type Fixture, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
 type Tab = "tryouts" | "week" | "league" | "locker" | "result";
@@ -288,6 +288,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
       </section>
       {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false} />}
+      {view.scout && <ScoutReport c={c} s={view.scout} />}
     </div>
   );
 }
@@ -1094,5 +1095,37 @@ function RangeBar({ label, lo, hi }: { label: string; lo: number; hi: number }) 
       </span>
       <b>{lo}-{hi}</b>
     </div>
+  );
+}
+
+// ---- Scouting ----------------------------------------------------------------------------
+
+/** What the next opponent ran before (their plans by side, from your nights and their league
+ *  matches), and the coach's read of it */
+function ScoutReport({ c, s }: { c: CareerData; s: Scout }) {
+  const { t } = useT("career");
+  const name = c.others.find((o) => o.id === s.clan)?.name ?? s.clan;
+  const side = (picks: Scout["t"], rounds: number, label: string) =>
+    rounds > 0 && (
+      <div className="panel career-scout-side">
+        <h4>{label}</h4>
+        <ul>
+          {picks.slice(0, 3).map((p) => (
+            <li key={p.plan}>
+              <b>{p.plan}</b> <span className="muted">{t("scout.runs", { runs: p.runs, of: rounds, won: p.won })}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  return (
+    <section className="career-scout">
+      <SectionHead title={t("scout.title", { clan: name })} note={t("scout.note", { nights: s.nights, matches: s.matches })} />
+      <div className="career-scout-sides">
+        {side(s.t, s.t_rounds, t("scout.onT"))}
+        {side(s.ct, s.ct_rounds, t("scout.onCT"))}
+      </div>
+      {s.t_site && <p className="career-note-line">{t("scout.read", { site: s.t_site, clan: name })}</p>}
+    </section>
   );
 }

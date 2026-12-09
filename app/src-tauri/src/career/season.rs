@@ -205,6 +205,7 @@ pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
     if let Some(f) = s.fixtures.get_mut(i) {
         f.score = Some(o.score);
         f.how = "skip".into();
+        f.log = o.log.clone();
     }
     s.queue.retain(|&q| q != i);
     s.running = None;
@@ -395,7 +396,23 @@ pub fn parse_fixture_score(text: &str, match_id: &str) -> Option<Outcome> {
     if v["id"].as_str()? != match_id || v["complete"].as_i64() != Some(1) {
         return None;
     }
-    Some(Outcome { score: [v["score"][0].as_u64()? as u32, v["score"][1].as_u64()? as u32], rounds: v["rounds"].as_u64().unwrap_or(0) as u32, map: v["map"].as_str().unwrap_or("").into(), how: "skip".into(), ..Default::default() })
+    // (the round log, for scouting: who won each round, on which side, with which plans)
+    let log = v["log"]
+        .as_array()
+        .map(|l| {
+            l.iter()
+                .take(80)
+                .map(|r| super::save::Round {
+                    w: r["w"].as_i64().unwrap_or(-1).clamp(-1, 1) as i8,
+                    side: r["side"].as_str().unwrap_or("").chars().take(2).collect(),
+                    why: r["why"].as_str().unwrap_or("").chars().take(8).collect(),
+                    plans: r["plans"].as_array().map(|a| a.iter().take(2).map(|p| p.as_str().unwrap_or("").chars().take(40).collect()).collect()).unwrap_or_default(),
+                    ..Default::default()
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    Some(Outcome { score: [v["score"][0].as_u64()? as u32, v["score"][1].as_u64()? as u32], rounds: v["rounds"].as_u64().unwrap_or(0) as u32, map: v["map"].as_str().unwrap_or("").into(), how: "skip".into(), log, ..Default::default() })
 }
 
 #[cfg(test)]
