@@ -194,6 +194,18 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
             nudge(c, &id, 0, 1);
         }
     }
+    // everyone of yours who played remembers the night: the score and their own numbers; and the
+    // night you carried (so the first thing they remember is tonight, not nothing)
+    let kind = if night.kind == "scrim" { "Scrim" } else { "Match" };
+    let carried = you.as_ref().is_some_and(|y| y.k >= 20 || (night.kind == "scrim" && y.k >= 10));
+    let mine: Vec<(String, u32, u32)> = bots.iter().map(|l| (l.id.clone(), l.k, l.d)).collect();
+    for (id, k, d) in mine {
+        let key = format!("memories.night{kind}{}", if us > them { "Won" } else if us < them { "Lost" } else { "Tied" });
+        remember(c, &id, &key, json!({"vsName": vs, "us": us, "them": them, "k": k, "d": d}), if us >= them { 1 } else { -1 }, &nid);
+        if let Some(y) = you.as_ref().filter(|_| carried) {
+            remember(c, &id, "memories.youCarried", json!({"k": y.k, "vsName": vs}), 1, &nid);
+        }
+    }
     // the best of yours that night feels it
     if let Some(best) = bots.first() {
         let id = best.id.clone();
@@ -438,6 +450,12 @@ mod tests {
         after_night(&mut c, &n, &outcome(7, 5));
         let ev: Vec<(&str, &str)> = c.events.iter().map(|e| (e.id.as_str(), e.who.as_str())).collect();
         assert_eq!(ev, [("scrimStar", "leek"), ("scrimWorst", "squishy"), ("move", "squishy"), ("poach", "leek")]);
+        // the worst's line has his own deaths (Squishy 10), not someone else's
+        let worst = c.events.iter().find(|e| e.id == "scrimWorst").unwrap();
+        assert_eq!(worst.args["d"], 10);
+        // everyone who played remembers the scrim with their own numbers
+        let m = &c.player("celery").unwrap().memories;
+        assert!(m.iter().any(|x| x.key == "memories.nightScrimWon" && x.args["d"] == 9), "{m:?}");
         assert_eq!(c.events[0].args["k"], 12);
         assert_eq!(c.events[1].args["star"], "Leek");
         // the score in the channel, and Nap's 1v2 remembered by Nap

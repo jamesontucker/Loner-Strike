@@ -610,10 +610,8 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
     run(`career:answer:${c.id}`, async () => {
       const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/answer`, { event: index, choice }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
+      // (the conversation stays open: the reply shows here; others waiting keep their "!")
       setView(r);
-      // on to the next one waiting, if this channel has none left
-      const left = r.career.events.map((e, i) => ({ e, i })).filter(({ e }) => e.answer === null);
-      if (!left.some(({ e }) => e.chan === chan) && left[0]) setChan(left[0].e.chan);
     }, t("locker.sending"));
   const sending = busy(`career:answer:${c.id}`) || busy(`career:say:${c.id}`);
   // AI Conversation: keep the model up while the Locker room is open

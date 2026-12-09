@@ -385,3 +385,18 @@ test("make a player on a budget and bring him to tryouts", async ({ page }) => {
   await expect(page.getByText("1 new in #findclan.")).toBeVisible();
   await shot(page, "make-player");
 });
+
+test("answering in a private message keeps it open, shows the reply, and the jerseys cost $20", async ({ page }) => {
+  const views = VIEWS();
+  const c = career(views, "after-scrim");
+  const before = (views["after-scrim"] as { career: { fund: number } }).career.fund;
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Locker room").click();
+  await page.locator(".career-irc-chans").getByRole("button", { name: /^Leek/ }).click();
+  await expect(page.locator(".career-irc-topic")).toHaveText("Leek");
+  await page.locator(".career-irc-choice").first().click();
+  // still with Leek, his reply there
+  await expect(page.locator(".career-irc-topic")).toHaveText("Leek");
+  await expect(page.locator(".career-irc-log")).toContainText("ok but i want number 69");
+  await expect(page.locator(".career-fund b")).toHaveText(`$${before - 20}`);
+});

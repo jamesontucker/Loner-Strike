@@ -681,7 +681,14 @@
     "tired": {
       "0": "You told them to rest",
       "1": "You needed them there"
-    }
+    },
+    "nightScrimWon": "Won the scrim {{us}}-{{them}} against {{vsName}}. Went {{k}}-{{d}}",
+    "nightScrimLost": "Lost the scrim {{us}}-{{them}} against {{vsName}}. Went {{k}}-{{d}}",
+    "nightScrimTied": "Tied the scrim {{us}}-{{them}} against {{vsName}}. Went {{k}}-{{d}}",
+    "nightMatchWon": "Beat {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
+    "nightMatchLost": "Lost to {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
+    "nightMatchTied": "Drew with {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
+    "youCarried": "You dropped {{k}} on {{vsName}}. The boss can play"
   },
   "errors": {
     "unreachable": "Loner-Strike didn't answer. Is the app still running?"
