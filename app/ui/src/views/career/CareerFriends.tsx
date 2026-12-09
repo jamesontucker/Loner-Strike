@@ -94,13 +94,13 @@ export function Ringer({ view, setView }: { view: View; setView: (v: View) => vo
             {short && <p className="career-warn">{t("career.ringerShort")}</p>}
             <div className="bf-ringer-pick">
               <label><span>{t("career.friend")}</span>
-                <select value={pick} onChange={(e) => setFriend(e.target.value)}>
+                <select aria-label={t("career.friend")} value={pick} onChange={(e) => setFriend(e.target.value)}>
                   {friends.map((f) => <option key={f.id} value={f.id}>{f.card.name}</option>)}
                 </select>
               </label>
               {!short && (
                 <label><span>{t("career.sitout")}</span>
-                  <select value={out} onChange={(e) => setSitout(e.target.value)}>
+                  <select aria-label={t("career.sitout")} value={out} onChange={(e) => setSitout(e.target.value)}>
                     {starters.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                   </select>
                 </label>

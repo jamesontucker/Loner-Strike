@@ -28,7 +28,9 @@ On a dedicated server there are no friends files, so nothing changes there.
 
 ## Files (all in `addons/amxmodx/data/gamemodes/` of the game the app plays)
 
-### friends.ini (app writes; on every change to the list and before every Play start)
+### botfriends.ini (app writes; on every change to the list and before every Play start)
+(Not `friends.ini`: in that folder it's the server name and join password of Server settings' Friends tab,
+`gamesecrets.rs` FRIENDS. The app never touches it.)
 ```
 ; Written by Loner-Strike: your bot friends (Play > Friends). Changed by the app: don't edit.
 [people]
@@ -45,7 +47,7 @@ Mira|0|random|0|real
   (no "real" facts; personality only), same as Career.
 - Missing or empty file: no friends, every plugin behaves as before.
 
-### friends_profiles.db (app writes, with friends.ini)
+### friends_profiles.db (app writes, with botfriends.ini)
 Bot profile blocks for the invited friends only, with their own template so the blocks stand alone:
 ```
 // Written by Loner-Strike: your invited bot friends. Changed by the app: don't edit.
@@ -67,7 +69,7 @@ friend is never stronger than a stranger with the same numbers.
 
 ### BotProfile_Friends.db (composed: the app for the first map, gamemodes.amxx for later maps)
 `friends_profiles.db` + a blank line + the bot style's file for that mode and map (the file the game would have loaded).
-First line: `// friends + <style file>` so it's only rewritten when the source changes. Used only when friends.ini
+First line: `// friends + <style file>` so it's only rewritten when the source changes. Used only when botfriends.ini
 has someone invited and the profiles file exists, and never on a Career night (`+localinfo ls_career`).
 It lives in the data folder like the other files: the app starts the map with
 `bot_profile_db "addons/amxmodx/data/gamemodes/BotProfile_Friends.db"` (a path in the game folder). With no bot
@@ -97,7 +99,7 @@ add|Nap|joker|humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70
 unfriend|Nap|tk|<unix>
 ```
 - `add`: `/friend <name>` in game (a bot in this game, matched like `/friend nap`); the plugin answers in chat. When
-  friends.ini already lists 32, the plugin says the list is full and writes nothing.
+  botfriends.ini already lists 32, the plugin says the list is full and writes nothing.
 - `unfriend`: rare and earned: a friend you keep teamkilling or insulting (affinity to you at -3 or lower, after
   several teamkills or insults in a day). The bot says why in chat once; reason `tk` or `insult`.
 

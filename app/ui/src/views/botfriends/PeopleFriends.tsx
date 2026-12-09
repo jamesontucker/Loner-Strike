@@ -101,26 +101,26 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
       <h3>{t("make.title")}</h3>
       <p className="muted">{t("make.note", { budget: BUDGET })}</p>
       <div className="bf-make-grid">
-        <label><span>{t("make.name")}</span><input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} /></label>
+        <label><span>{t("make.name")}</span><input aria-label={t("make.name")} value={name} maxLength={24} onChange={(e) => setName(e.target.value)} /></label>
         <label><span>{t("make.kind")}</span>
-          <select value={kind} onChange={(e) => setKind(e.target.value as "made" | "real")}>
+          <select aria-label={t("make.kind")} value={kind} onChange={(e) => setKind(e.target.value as "made" | "real")}>
             <option value="made">{t("make.kindMade")}</option>
             <option value="real">{t("make.kindReal")}</option>
           </select>
         </label>
         <label><span>{t("make.arch")}</span>
-          <select value={arch} onChange={(e) => setArch(e.target.value)}>
+          <select aria-label={t("make.arch")} value={arch} onChange={(e) => setArch(e.target.value)}>
             <option value="">{t("make.archNone")}</option>
             {archetypes.map((a) => <option key={a} value={a}>{a.replace(/_/g, " ")}</option>)}
           </select>
         </label>
         <label><span>{t("make.pos")}</span>
-          <select value={pos} onChange={(e) => { const p = e.target.value; setPos(p); setGun(p === "awp" ? "awp" : gun === "awp" ? "ak47" : gun); }}>
+          <select aria-label={t("make.pos")} value={pos} onChange={(e) => { const p = e.target.value; setPos(p); setGun(p === "awp" ? "awp" : gun === "awp" ? "ak47" : gun); }}>
             {POSITIONS.map((x) => <option key={x} value={x}>{t(`pos.${x}`)}</option>)}
           </select>
         </label>
         <label><span>{t("make.gun")}</span>
-          <select value={gun} onChange={(e) => setGun(e.target.value)}>{GUNS.map((g) => <option key={g} value={g}>{g}</option>)}</select>
+          <select aria-label={t("make.gun")} value={gun} onChange={(e) => setGun(e.target.value)}>{GUNS.map((g) => <option key={g} value={g}>{g}</option>)}</select>
         </label>
       </div>
       {kind === "real" && <p className="bf-rule" role="note">{t("make.realRule")}</p>}
@@ -129,7 +129,7 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
           <legend className="muted" style={{ padding: 0, marginBottom: 4 }}>{t("make.traits")}</legend>
           {traitList.map((x) => (
             <label key={x.key}><span>{TRAIT_WORDS()[x.key]?.label ?? x.key}</span>
-              <select value={traits[x.key] ?? ""} onChange={(e) => setTraits({ ...traits, [x.key]: e.target.value })}>
+              <select aria-label={TRAIT_WORDS()[x.key]?.label ?? x.key} value={traits[x.key] ?? ""} onChange={(e) => setTraits({ ...traits, [x.key]: e.target.value })}>
                 <option value="">{t("make.traitAny")}</option>
                 {x.values.map((v) => <option key={v} value={v}>{word(v)}</option>)}
               </select>
@@ -141,7 +141,7 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
         {[...SKILLS, "aggression" as const].map((k) => (
           <label key={k} className="bf-make-stat">
             <span>{t(`stats.${k}`)}</span>
-            <input type="range" min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} value={stats[k]} onChange={(e) => setStats({ ...stats, [k]: Number(e.target.value) })} />
+            <input type="range" aria-label={t(`stats.${k}`)} min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} value={stats[k]} onChange={(e) => setStats({ ...stats, [k]: Number(e.target.value) })} />
             <b>{stats[k]}</b>
           </label>
         ))}

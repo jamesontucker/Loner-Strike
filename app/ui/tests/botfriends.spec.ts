@@ -65,12 +65,12 @@ test("Play: the Friends row ticks who comes, always bring and the team", async (
   await expect(row.getByRole("checkbox", { name: "Bring Kettle" })).not.toBeChecked();
   await expect(row).toContainText("Friends count toward the bot count: 9 bots means 2 friends and 7 others.");
   await shot(page, "play-row");
-  await row.getByRole("checkbox", { name: "Bring Kettle" }).check();
+  await row.getByRole("checkbox", { name: "Bring Kettle" }).click();
   await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botfriends/update", { id: "f3", invited: true }]);
   await expect(row.locator(".bf-count")).toHaveText("3 of 8 coming");
   await row.getByRole("combobox", { name: "Team for Kettle" }).selectOption("with");
   await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botfriends/update", { id: "f3", team: "with" }]);
-  await row.locator(".bf-item").nth(3).getByRole("checkbox", { name: "Always bring" }).check();
+  await row.locator(".bf-item").nth(3).getByRole("checkbox", { name: "Always bring" }).click();
   await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botfriends/update", { id: "f4", always: true }]);
   // the Play button still starts the game with the bot count
   expect(await noSideScroll(page)).toBe(true);
@@ -96,8 +96,9 @@ test("Play: at most 8 friends come, with a clear note", async ({ page }) => {
   await expect(row).toContainText("Only 5 bots in this game: the first 5 friends come (always bring first).");
   await shot(page, "play-limit");
   // unticking one makes room
-  await row.getByRole("checkbox", { name: "Bring Pal1" }).uncheck();
-  await row.getByRole("checkbox", { name: "Bring Pal9" }).check();
+  await row.getByRole("checkbox", { name: "Bring Pal1", exact: true }).click();
+  await expect(row.getByRole("checkbox", { name: "Bring Pal1", exact: true })).not.toBeChecked();
+  await row.getByRole("checkbox", { name: "Bring Pal9" }).click();
   await expect(row.getByRole("checkbox", { name: "Bring Pal9" })).toBeChecked();
 });
 
@@ -181,7 +182,7 @@ async function openPeople(page: Page, f: ReturnType<typeof friends>) {
     return r.fulfill({ json: {} });
   });
   await page.goto("/tools-dev.html?open=people");
-  await page.getByRole("radio", { name: "Bot friends" }).or(page.getByRole("button", { name: "Bot friends" })).first().click();
+  await page.getByRole("button", { name: "Bot friends", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your bot friends" })).toBeVisible();
   return errors;
 }
@@ -205,7 +206,7 @@ test("People: the friends list, remove, export and import", async ({ page }) => 
   await cards.nth(2).getByRole("button", { name: "Remove" }).click();
   await expect(page.getByText("Remove Kettle from your bot friends?")).toBeVisible();
   await shot(page, "people-remove");
-  await page.getByRole("dialog").getByRole("button", { name: "Remove" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Remove" }).click();
   await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botfriends/remove", { id: "f3" }]);
   await expect(cards).toHaveCount(3);
   // import a .lsplayer
@@ -226,13 +227,13 @@ test("People: make a friend on a budget, after a real player", async ({ page }) 
   await expect(make).toBeVisible();
   const add = make.getByRole("button", { name: "Add friend" });
   await expect(add).toBeDisabled();
-  await make.getByLabel("Name").fill("Mirror");
+  await make.getByRole("textbox", { name: "Name", exact: true }).fill("Mirror");
   await expect(add).toBeEnabled();
-  await make.getByLabel("Kind", { exact: true }).selectOption("real");
+  await make.getByRole("combobox", { name: "Kind", exact: true }).selectOption("real");
   await expect(make.getByRole("note")).toContainText("chat stays personality-only and never claims anything about the real person");
-  await make.getByLabel("Kind of person").selectOption("joker");
-  await make.getByLabel("Humor").selectOption("dry");
-  await make.getByLabel("Position").selectOption("awp");
+  await make.getByRole("combobox", { name: "Kind of person" }).selectOption("joker");
+  await make.getByRole("combobox", { name: "Humor" }).selectOption("dry");
+  await make.getByRole("combobox", { name: "Position" }).selectOption("awp");
   // over the budget: can't add
   await make.getByRole("slider", { name: "Aim" }).fill("95");
   await make.getByRole("slider", { name: "Reflexes" }).fill("95");
@@ -309,8 +310,8 @@ test("Career: a friend as a ringer for the next night", async ({ page }) => {
   await open(page, { section: "career", handle: (p, post, b) => f.handle(p, post, b) ?? c.handle(p, post, b) });
   const ringer = page.getByRole("region", { name: "Ringer" });
   await expect(ringer).toContainText("A bot friend stands in for the next night only");
-  await ringer.getByLabel("Friend", { exact: true }).selectOption("f2");
-  await ringer.getByLabel("Sits out").selectOption("leek");
+  await ringer.getByRole("combobox", { name: "Friend", exact: true }).selectOption("f2");
+  await ringer.getByRole("combobox", { name: "Sits out" }).selectOption("leek");
   await shot(page, "career-ringer");
   await ringer.getByRole("button", { name: "Bring a ringer" }).click();
   await expect.poll(() => c.posts.at(-1)).toEqual([expect.stringMatching(/\/friends$/), { what: "ringer", friend: "f2", sitout: "leek" }]);

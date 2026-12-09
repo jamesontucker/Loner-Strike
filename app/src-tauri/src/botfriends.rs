@@ -6,7 +6,7 @@
 //!   computer: kind (`bot` met in a game, `made`, `real` made after a real player), invited,
 //!   always bring, team (with / against / random), when added, the shared history.
 //! - The game's files (addons/amxmodx/data/gamemodes of the local game), written on every change
-//!   and before every Play start: friends.ini (who they are for gm_people, and the list for
+//!   and before every Play start: botfriends.ini (who they are for gm_people, and the list for
 //!   gamemodes) and friends_profiles.db (the invited ones' bot profiles). At a Play start with
 //!   someone invited (never a Career night), BotProfile_Friends.db = those profiles + the bot
 //!   style's file, used as bot_profile_db.
@@ -33,7 +33,8 @@ use std::sync::Mutex;
 pub const MAX_FRIENDS: usize = 32;
 pub const MAX_INVITED: usize = 8;
 const STORE_FILE: &str = "botfriends.json";
-pub const FRIENDS_INI: &str = "friends.ini";
+/// (not friends.ini: that's the server name and password of Server settings' Friends tab, gamesecrets.rs)
+pub const FRIENDS_INI: &str = "botfriends.ini";
 pub const PROFILES_FILE: &str = "friends_profiles.db";
 pub const COMPOSED_FILE: &str = "BotProfile_Friends.db";
 pub const LAST_GAME_FILE: &str = "last_game.ini";
@@ -152,6 +153,10 @@ pub fn save(path: &Path, s: &Store) -> Result<(), String> {
 
 /// A card made fair (career::rosters::player_from: the name cleaned, stats within the budget)
 pub fn fair_card(card: &PlayerFile) -> Result<PlayerFile, String> {
+    // (a | in a name is a / everywhere the plugins write it: "GG | Glacier" is "GG / Glacier")
+    let mut card = card.clone();
+    card.name = card.name.replace('|', "/");
+    let card = &card;
     let p = rosters::player_from(card, "friend", "")?;
     let mut f = rosters::player_file(&p);
     // (no gender given stays open: Career's slider decides)
@@ -292,7 +297,7 @@ pub fn parse_last_game(text: &str) -> Option<LastGame> {
             continue;
         }
         let f: Vec<&str> = l.split('|').collect();
-        let name = night::safe_name(f[0]);
+        let name = night::safe_name(&f[0].replace('|', "/"));
         if name.is_empty() || g.players.len() >= 32 {
             continue;
         }
@@ -359,8 +364,15 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
             }
         }
     }
-    let style = kept.iter().find_map(|t| t.strip_prefix("style=")).unwrap_or("");
-    let pos = match style {
+    let style = kept.iter().find_map(|t| t.strip_prefix("style=")).unwrap_or("").to_string();
+    // (a card keeps 8 traits: the ones that make the person first; region goes in the country,
+    // hobbies, role and skill are rolled from the name again)
+    const ORDER: [&str; 8] = ["style", "temper", "humor", "warmth", "talk", "ego", "age", "skill"];
+    let region = kept.iter().find_map(|t| t.strip_prefix("region=")).unwrap_or("").to_string();
+    kept.retain(|t| t.split_once('=').is_some_and(|(k, _)| ORDER.contains(&k)));
+    kept.sort_by_key(|t| ORDER.iter().position(|k| t.starts_with(&format!("{k}="))).unwrap_or(9));
+    kept.dedup_by(|a, b| a.split('=').next() == b.split('=').next());
+    let pos = match style.as_str() {
         "rusher" | "ninja" | "knifer" => "entry",
         "awper" => "awp",
         "lurker" | "roamer" => "lurk",
@@ -368,7 +380,6 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
         "careful" | "camper" => "anchor",
         _ => "support",
     };
-    let region = kept.iter().find_map(|t| t.strip_prefix("region=")).unwrap_or("").to_string();
     PlayerFile {
         format: "lsplayer".into(),
         version: 1,
@@ -470,7 +481,7 @@ fn people_line(f: &Friend) -> String {
     )
 }
 
-/// friends.ini: who they are for gm_people ([people]) and the whole list ([friends])
+/// botfriends.ini: who they are for gm_people ([people]) and the whole list ([friends])
 pub fn friends_ini(s: &Store) -> String {
     let mut out = vec!["; Written by Loner-Strike: your bot friends (Play > Friends). Changed by the app: don't edit.".to_string(), "[people]".into()];
     out.extend(s.friends.iter().map(people_line));
@@ -517,10 +528,10 @@ pub fn profiles_db(s: &Store) -> String {
 
 /// BotProfile_Friends.db: the friends' profiles, a blank line, then the style's own file
 pub fn compose(profiles: &str, style_name: &str, style_text: &str) -> String {
-    format!("// friends + {style_name}\r\n{}\r\n{style_text}", profiles.trim_end())
+    format!("// friends + {style_name}\r\n{}\r\n\r\n{style_text}", profiles.trim_end())
 }
 
-/// friends.ini and friends_profiles.db into a game's data folder (the profiles file only while
+/// botfriends.ini and friends_profiles.db into a game's data folder (the profiles file only while
 /// someone is invited)
 pub fn write_game_files(data: &Path, s: &Store) -> std::io::Result<()> {
     write_if_changed(&data.join(FRIENDS_INI), &friends_ini(s))?;
@@ -930,16 +941,22 @@ mod tests {
     fn the_files_go_into_the_game() {
         let dir = std::env::temp_dir().join(format!("ls-botfriends-g-{}", std::process::id()));
         let data = dir.join(DATA_DIR);
+        // the game's friends.ini (Server settings' Friends tab: server name and password) is never touched
+        std::fs::create_dir_all(&data).unwrap();
+        let secret = data.join(crate::gamesecrets::FRIENDS);
+        std::fs::write(&secret, "{\"name\":\"x\",\"pw\":\"y\"}").unwrap();
         let mut s = Store::default();
         let a = add(&mut s, &card("Nap", 60), "bot", 1).unwrap();
         write_game_files(&data, &s).unwrap();
         assert!(data.join(FRIENDS_INI).is_file() && !data.join(PROFILES_FILE).exists(), "no profiles while nobody's invited");
+        assert_eq!(FRIENDS_INI, "botfriends.ini");
         update(&mut s, &a, &Change { invited: Some(true), ..Default::default() }).unwrap();
         write_game_files(&data, &s).unwrap();
         assert!(std::fs::read_to_string(data.join(PROFILES_FILE)).unwrap().contains("LSFriend Nap"));
         update(&mut s, &a, &Change { invited: Some(false), ..Default::default() }).unwrap();
         write_game_files(&data, &s).unwrap();
         assert!(!data.join(PROFILES_FILE).exists());
+        assert_eq!(std::fs::read_to_string(&secret).unwrap(), "{\"name\":\"x\",\"pw\":\"y\"}");
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -954,7 +971,15 @@ mod tests {
         assert!(parse_last_game("").is_none());
         // a bot's card from it: its person and numbers
         let c = card_from_people("Nap", "joker", &g.players[0].traits);
-        assert_eq!((c.arch.as_str(), c.pos.as_str(), c.traits.as_str()), ("joker", "lurk", "humor=dry temper=chill style=lurker"));
+        assert_eq!((c.arch.as_str(), c.pos.as_str(), c.traits.as_str()), ("joker", "lurk", "style=lurker temper=chill humor=dry"));
+        // every trait as the plugins write them: the person's first, hobbies and role dropped
+        let all = card_from_people("Pip", "-", "warmth=warm ego=normal temper=tilty talk=chatty humor=goofy age=teen skill=good role=regular region=fi style=rusher hobby=wow hobby=cars aim=50 reflexes=60 aggression=70 teamwork=40");
+        assert_eq!(all.traits, "style=rusher temper=tilty humor=goofy warmth=warm talk=chatty ego=normal age=teen skill=good");
+        assert_eq!((all.country.as_str(), all.pos.as_str(), all.stats.nerve, all.arch.as_str()), ("fi", "entry", 50, ""));
+        assert_eq!(fair_card(&all).unwrap().traits, all.traits, "all 8 kept");
+        // a | in a name is a / (as the plugins write it)
+        assert_eq!(parse_last_game("[players]\nGG | Glacier|-||1|1|0|0|1|0\n").unwrap().players[0].name, "GG / Glacier");
+        assert_eq!(fair_card(&card_from_people("GG | Glacier", "", "")).unwrap().name, "GG / Glacier");
         assert_eq!((c.stats.aim, c.stats.reflexes, c.stats.nerve, c.stats.aggression, c.stats.teamwork), (60, 55, 75, 40, 70));
         let awp = card_from_people("Guy", "", &g.players[1].traits);
         assert_eq!((awp.pos.as_str(), awp.gun.as_str()), ("awp", "awp"));
