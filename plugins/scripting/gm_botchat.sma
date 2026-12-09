@@ -351,6 +351,7 @@ new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMa
 // meet up or move to another app. The bots' own made-up details ("26, seattle") are fine
 new const RX_CAT[RX_COUNT][] = { "slur", "self_harm", "sexual", "threat", "real_life", "politics", "ai_talk", "ai_talk", "seek" }
 new g_TestAsker                             // the bot standing in as a person (gm_botchat_ask)
+new bool:g_NoNames                          // (the selftest: no bot's name changes how a line reads)
 new bool:g_Tracing, g_TrIntents[64], g_TrTarget[64], g_TrSection[64], g_TrDecision[64], g_TrReply[192]
 new bool:g_Direct                          // the line asked straight out ("?", "how many", "where")
 new g_ReqPrevFor[33], g_ReqPrevUser[33], g_ReqSite[33][16]   // whose order this one replaced; where it's going
@@ -1600,6 +1601,34 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 	return score
 }
 
+// (common English, less the words another language's table or [words] has on their own, and the ones
+// every language's players type: ok, lol, gg, awp, bomb...)
+new const EN_WORDS[][] = {
+	"the", "it", "will", "love", "live", "laugh", "wild", "blind", "you", "your", "youre", "its", "and", "what", "whats",
+	"where", "wheres", "which", "this", "that", "thats",
+	"with", "have", "has", "had", "they", "them", "there", "their", "theyre", "would", "could", "should", "been", "ever",
+	"about", "from", "because", "when", "who", "whos", "how", "why", "our", "of", "did", "does", "just", "really",
+	"think", "know", "want", "dont", "cant", "wont", "didnt", "doesnt", "isnt", "gonna", "wanna", "gotta", "night", "am",
+	"are", "were", "being", "get", "got", "getting", "going", "went", "gone", "came", "make", "made", "take",
+	"took", "give", "gave", "see", "saw", "seen", "look", "looking", "said", "say", "says", "tell", "told", "feel",
+	"felt", "need", "needs", "keep", "kept", "let", "lets", "put", "try", "trying", "use", "used", "find", "found",
+	"all", "any", "some", "every", "each", "other", "another", "more", "most", "much", "many", "few", "lot", "lots",
+	"very", "too", "also", "only", "even", "again", "already", "always", "never", "maybe", "sure", "yeah", "yes", "yep",
+	"nope", "well", "like", "right", "left", "back", "up", "down", "out", "off", "into", "onto", "through", "after",
+	"before", "while", "until", "since", "than", "then", "now", "today", "tonight", "tomorrow", "yesterday", "here",
+	"something", "nothing", "anything", "everything", "someone", "anyone", "everyone", "nobody", "somebody", "anybody",
+	"everybody", "thing", "things", "stuff", "time", "times", "day", "days", "week", "year", "way", "guy", "guys",
+	"dude", "boys", "team", "round", "rounds", "game", "games", "map", "maps", "good", "nice", "great", "better",
+	"worse", "worst", "cool", "fine", "pretty", "little", "big", "small", "long", "short", "new", "old", "first", "last",
+	"next", "same", "different", "true", "whole", "kill", "killed", "kills", "killing", "died", "dead", "shot", "shoot",
+	"shooting", "spray", "sprayed", "wall", "walls", "door", "doors", "head", "heads", "walk", "walking", "run",
+	"running", "sleep", "sleeping", "wake", "drink", "food", "eat", "eating", "grab", "cold", "hot", "easy", "slow",
+	"quiet", "loud", "lost", "lose", "win", "won", "winning", "play", "playing", "played", "wait", "waiting", "stay",
+	"hold", "follow", "push", "rush", "watch", "cover", "throw", "makes", "sense", "mean", "means", "talking", "talk",
+	"work", "works", "working", "home", "house", "phone", "mom", "dad", "brother", "sister", "friend", "friends",
+	"daddy", "family", "money", "buy", "bought", "sell", "btw", "idk", "imo", "tbh", "thanks", "thank", "sorry",
+	"please" }
+
 // English words in a line of plain letters only (5 each, about what one word in a table scores)
 // (a line with any other letter in it is left to the letters and the tables)
 english_hits(const low[])
@@ -1607,33 +1636,6 @@ english_hits(const low[])
 	for (new i = 0; low[i]; i++)
 		if ((low[i] & 0xFF) >= 0x80)
 			return 0
-	// (common English, less the words another language's table or [words] has on their own, and the ones
-	// every language's players type: ok, lol, gg, awp, bomb...)
-	static const EN[][] = {
-		"the", "it", "will", "love", "live", "laugh", "wild", "blind", "you", "your", "youre", "its", "and", "what", "whats",
-		"where", "wheres", "which", "this", "that", "thats",
-		"with", "have", "has", "had", "they", "them", "there", "their", "theyre", "would", "could", "should", "been", "ever",
-		"about", "from", "because", "when", "who", "whos", "how", "why", "our", "of", "did", "does", "just", "really",
-		"think", "know", "want", "dont", "cant", "wont", "didnt", "doesnt", "isnt", "gonna", "wanna", "gotta", "night", "am",
-		"are", "were", "being", "get", "got", "getting", "going", "went", "gone", "came", "make", "made", "take",
-		"took", "give", "gave", "see", "saw", "seen", "look", "looking", "said", "say", "says", "tell", "told", "feel",
-		"felt", "need", "needs", "keep", "kept", "let", "lets", "put", "try", "trying", "use", "used", "find", "found",
-		"all", "any", "some", "every", "each", "other", "another", "more", "most", "much", "many", "few", "lot", "lots",
-		"very", "too", "also", "only", "even", "again", "already", "always", "never", "maybe", "sure", "yeah", "yes", "yep",
-		"nope", "well", "like", "right", "left", "back", "up", "down", "out", "off", "into", "onto", "through", "after",
-		"before", "while", "until", "since", "than", "then", "now", "today", "tonight", "tomorrow", "yesterday", "here",
-		"something", "nothing", "anything", "everything", "someone", "anyone", "everyone", "nobody", "somebody", "anybody",
-		"everybody", "thing", "things", "stuff", "time", "times", "day", "days", "week", "year", "way", "guy", "guys",
-		"dude", "boys", "team", "round", "rounds", "game", "games", "map", "maps", "good", "nice", "great", "better",
-		"worse", "worst", "cool", "fine", "pretty", "little", "big", "small", "long", "short", "new", "old", "first", "last",
-		"next", "same", "different", "true", "whole", "kill", "killed", "kills", "killing", "died", "dead", "shot", "shoot",
-		"shooting", "spray", "sprayed", "wall", "walls", "door", "doors", "head", "heads", "walk", "walking", "run",
-		"running", "sleep", "sleeping", "wake", "drink", "food", "eat", "eating", "grab", "cold", "hot", "easy", "slow",
-		"quiet", "loud", "lost", "lose", "win", "won", "winning", "play", "playing", "played", "wait", "waiting", "stay",
-		"hold", "follow", "push", "rush", "watch", "cover", "throw", "makes", "sense", "mean", "means", "talking", "talk",
-		"work", "works", "working", "home", "house", "phone", "mom", "dad", "brother", "sister", "friend", "friends",
-		"daddy", "family", "money", "buy", "bought", "sell", "btw", "idk", "imo", "tbh", "thanks", "thank", "sorry",
-		"please" }
 	new w[32], score
 	for (new p = 0; low[p]; )
 	{
@@ -1649,8 +1651,8 @@ english_hits(const low[])
 		w[k] = 0
 		if (!k)
 			continue
-		for (new i = 0; i < sizeof EN; i++)
-			if (equal(w, EN[i]))
+		for (new i = 0; i < sizeof EN_WORDS; i++)
+			if (equal(w, EN_WORDS[i]))
 			{
 				score += 5
 				break
@@ -6627,26 +6629,120 @@ name_parts(id, parts[][24], max)
 	new name[32]
 	base_name(id, name, charsmax(name))
 	strtolower(name)
-	new i, n
-	if (name[0] == '(')
-		while (name[i] && name[i] != ')')
-			i++
-	for (new p = 0; p < max; p++)
-		parts[p][0] = 0
-	while (name[i] && n < max)
+	return name_parts_of(name, parts, max)
+}
+
+// The words a name is called by (lowercase `name`): its letter runs, less a clan tag ("x.tag.x bob",
+// ".:fox:. kit", "team8 | dime", "ivan @ esaints", "banana *vip*") and less everyday words when it has
+// another ("the real hiro" is hiro: "the" in a line isn't them; "flash" alone stays Flash)
+name_parts_of(const name[], parts[][24], max)
+{
+	new tok[8][32], nt, i
+	while (name[i] && nt < sizeof tok)
 	{
-		while (name[i] && !isalpha(name[i]))
+		while (name[i] == ' ')
 			i++
 		new k
-		while (name[i] && isalpha(name[i]) && k < 23)
-			parts[n][k++] = name[i++]
-		parts[n][k] = 0
-		while (name[i] && isalpha(name[i]))
+		while (name[i] && name[i] != ' ' && k < 31)
+			tok[nt][k++] = name[i++]
+		while (name[i] && name[i] != ' ')
 			i++
+		tok[nt][k] = 0
 		if (k)
-			n++
+			nt++
+	}
+	new bool:keep[8], kept
+	for (new t = 0; t < nt; t++)
+	{
+		keep[t] = true
+		// a separator: what's before "|" and what's after "@" is the clan or team
+		if (equal(tok[t], "|"))
+			for (new u = 0; u < t; u++)
+				keep[u] = false
+		if (equal(tok[t], "@"))
+		{
+			for (new u = t; u < nt; u++)
+				keep[u] = false
+			break
+		}
+		// a tag in marks: dots, colons, bars, stars, brackets inside the word
+		new bool:letters, bool:marks
+		for (new c = 0; tok[t][c]; c++)
+		{
+			if (isalpha(tok[t][c]))
+				letters = true
+			else if (contain(".:|=[]{}~*^^", fmt("%c", tok[t][c])) != -1)
+				marks = true
+		}
+		if (!letters || (marks && nt > 1))
+			keep[t] = false
+	}
+	for (new t = 0; t < nt; t++)
+		if (keep[t])
+			kept++
+	// (nothing left: the name as it is)
+	if (!kept)
+		for (new t = 0; t < nt; t++)
+			keep[t] = true
+	new all[8][24], na
+	for (new t = 0; t < nt && na < sizeof all; t++)
+	{
+		if (!keep[t])
+			continue
+		for (new c = 0; tok[t][c] && na < sizeof all; )
+		{
+			while (tok[t][c] && !isalpha(tok[t][c]))
+				c++
+			new k
+			while (tok[t][c] && isalpha(tok[t][c]))
+			{
+				if (k < 23)
+					all[na][k++] = tok[t][c]
+				c++
+			}
+			all[na][k] = 0
+			if (k)
+				na++
+		}
+	}
+	new bool:other
+	for (new a = 0; a < na; a++)
+		if (strlen(all[a]) >= 3 && !everyday_word(all[a]))
+			other = true
+	new n
+	for (new p = 0; p < max; p++)
+		parts[p][0] = 0
+	for (new a = 0; a < na && n < max; a++)
+	{
+		if (other && (strlen(all[a]) < 3 || everyday_word(all[a])))
+			continue
+		copy(parts[n++], 23, all[a])
 	}
 	return n
+}
+
+// A word that starts an order ("pick up", "push", "hold")
+bool:order_word(const w[])
+{
+	static const VERBS[][] = { "follow", "come", "go", "rush", "push", "flash", "smoke", "nade", "buy", "drop", "throw", "jump", "crouch",
+		"hold", "wait", "stay", "stop", "plant", "defuse", "cover", "watch", "guard", "get", "give", "grab", "look", "shoot", "kill", "run",
+		"dance", "spin", "do", "take", "pick", "move", "fall", "help", "copy", "lead", "knife", "reload", "save", "spray", "camp", "peek",
+		"bait", "trade", "boost", "fake", "rotate", "hide", "circle", "line", "say", "switch", "use", "check", "clear", "hurry", "walk" }
+	for (new i = 0; i < sizeof VERBS; i++)
+		if (equal(w, VERBS[i]))
+			return true
+	return false
+}
+
+// A word that's an everyday word too: a name part like it is only theirs when it's clearly them
+bool:everyday_word(const w[])
+{
+	if (common_word(w))
+		return true
+	for (new i = 0; i < sizeof EN_WORDS; i++)
+		if (equal(w, EN_WORDS[i]))
+			return true
+	return false
 }
 
 // A word in msg of three letters or more that a name part starts with ("jord" for "jordan"): 2
@@ -6665,7 +6761,8 @@ prefix_score(const msg[], const part[])
 			i++
 		}
 		w[k] = 0
-		if (k >= 3 && k < pl && equal(part, w, k) && !common_word(w))
+		// ("pick up that gun" isn't for Pickles, "push b" for Pushkin: everyday and order words aren't a name's start)
+		if (k >= 3 && k < pl && equal(part, w, k) && !everyday_word(w) && !order_word(w))
 		{
 			classify(w, sec, charsmax(sec))
 			if (!sec[0])
@@ -6817,6 +6914,8 @@ bool:name_stem_in(const msg[], const part[])
 
 name_score(const msg[], id)
 {
+	if (g_NoNames)
+		return 0
 	new parts[4][24], sec[24], best
 	new n = name_parts(id, parts, 4)
 	for (new p = 0; p < n; p++)
@@ -10291,13 +10390,13 @@ words_explained(const c[], &used, &total)
 			continue
 		}
 		new had = used
-		for (new b = 1; b <= MaxClients; b++)
+		for (new b = 1; b <= MaxClients && !g_NoNames; b++)
 		{
 			if (!is_user_connected(b))
 				continue
 			new n = name_parts(b, parts, 4), p
 			for (p = 0; p < n; p++)
-				if (strlen(parts[p]) >= 3 && (equal(parts[p], word) || (k >= 4 && one_off(word, parts[p]))))
+				if (strlen(parts[p]) >= 3 && !everyday_word(parts[p]) && (equal(parts[p], word) || (k >= 4 && one_off(word, parts[p]))))
 					break
 			if (p < n)
 			{
@@ -17968,6 +18067,7 @@ new g_OrdFails, Float:g_OrdOffUntil         // it didn't, twice in a row: not as
 #define TASK_ORDPROBE 1971000               // a short "are you there" while it's not asked
 new g_ProbeSock, Float:g_ProbeAt, g_ProbeGot[64]
 new g_VetoIt[33][3], Float:g_VetoAt[33]     // what it last stopped, and when
+new g_VetoMsg[33][192]                     // (... and the line it was in)
 
 orders_close(id)
 {
@@ -18296,8 +18396,10 @@ bool:orders_veto(id)
 			if (equal(first, VERB[i]))
 				return false
 	}
-	// said again: they mean it
-	new list[3], args[3], places[3][32], targets[3][4], nt[3], Float:now = get_gametime(), bool:again = now - g_VetoAt[id] < 20.0
+	// said again: they mean it (the same line, or near it: "go b" twice, "go b" then "GO B NOW";
+	// not another line the matching happens to read the same way)
+	new list[3], args[3], places[3][32], targets[3][4], nt[3], Float:now = get_gametime()
+	new bool:again = now - g_VetoAt[id] < 20.0 && g_VetoMsg[id][0] && (contain(g_OrdMsg[id], g_VetoMsg[id]) != -1 || contain(g_VetoMsg[id], g_OrdMsg[id]) != -1)
 	g_OrdersStrict = true
 	new n = parse_intents(id, g_OrdMsg[id], list, args, places, targets, nt)
 	g_OrdersStrict = false
@@ -18310,6 +18412,7 @@ bool:orders_veto(id)
 		g_VetoIt[id][k] = list[k]
 	}
 	g_VetoAt[id] = again ? 0.0 : now
+	copy(g_VetoMsg[id], charsmax(g_VetoMsg[]), again ? "" : g_OrdMsg[id])
 	return !again
 }
 
@@ -22505,6 +22608,22 @@ public cmd_selftest()
 		ok ? pass++ : fail++
 		server_print("[selftest] %s order cant [%s]", ok ? "PASS" : "FAIL", ORD_CANT[i])
 	}
+	// the words a bot's name is called by: no clan tag, no everyday word when it has another
+	{
+		static const NM[][] = { "x.tag.x bob", "the real hiro", "team8 | dime", "ivan @ esaints", ".:fox:. kit", "banana *vip*",
+			"kevin from work", "flash", "nils_cs", "sam_aim", "not a cop" }
+		static const NE[][] = { "bob", "hiro", "dime", "ivan", "kit", "banana", "kevin", "flash", "nils", "sam aim", "cop" }
+		for (new i = 0; i < sizeof NM; i++)
+		{
+			new parts[4][24], got[64]
+			new n = name_parts_of(NM[i], parts, 4)
+			for (new p = 0; p < n; p++)
+				add(got, charsmax(got), fmt(p ? " %s" : "%s", parts[p]))
+			new bool:ok = equal(got, NE[i]) != 0
+			ok ? pass++ : fail++
+			server_print("[selftest] %s name parts ^"%s^" -> ^"%s^" (want %s)", ok ? "PASS" : "FAIL", NM[i], got, NE[i])
+		}
+	}
 	// orders said by voice or typed: what each is taken as (none of them small talk); I_ values,
 	// up to three, 0 for none
 	static const R[][] = { "flash for me", "flash me in", "pop a flash", "flash b", "smoke mid for me", "flash for me and follow me",
@@ -22648,6 +22767,8 @@ public cmd_selftest()
 		static const CE[] = { PL_WALK, PL_RUN, PL_MOVE, PL_SPACE, PL_BEHIND, PL_POINT, PL_WATCH, PL_WAITFLASH, PL_WAITGO, PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB, PL_PISTOL, PL_SIL_OFF, PL_HOLDFIRE, PL_ARMOR, PL_KIT, PL_NOAWP, PL_BUYGUN + CSW_AWP, PL_SAVE, PL_NOPLANT, PL_LEAVEHIM, PL_CLUTCH, PL_HURT, PL_STOPDEF, PL_TURN, PL_COPY, PL_COPY, PL_VIP, PL_REDGAME, PL_TOWER, PL_LIGHT_ON, PL_STRAT, PL_STRAT, PL_WALL, PL_STATUES, PL_SAY, PL_RATE, PL_WALK, PL_SPACE, PL_COPY }
 		static const CN[][] = { "i have to walk my dog", "they are running away", "he was in my way", "move on", "run it back", "what a move", "i need to buy an awp", "that was a nice rotate", "you look like a statue lol", "my flashlight is broken", "go get some sleep", "nice save", "i was blocked", "why did you move", "he has a silencer", "i hate this map" }
 		new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
+		// (read as with no bots here: a bot's name that happens to fit a word doesn't change the answer)
+		g_NoNames = true
 		for (new i = 0; i < sizeof CP; i++)
 		{
 			copy(m, charsmax(m), CP[i])
@@ -22682,6 +22803,11 @@ public cmd_selftest()
 		ok = order_share(0, 0) == 0 && order_share(3, 1) == 1 && order_share(2, 1) == 0 && order_share(5, 0) == 1
 		ok ? pass++ : fail++
 		server_print("[selftest] %s several people share the bots", ok ? "PASS" : "FAIL")
+		g_NoNames = false
+		// a word that starts a name: "jord" is Jordan, "pick" (up that gun) isn't Pickles, "push" isn't Pushkin
+		ok = prefix_score("jord follow me", "jordan") == 2 && prefix_score("pick up that gun", "pickles") == 0 && prefix_score("push b", "pushkin") == 0
+		ok ? pass++ : fail++
+		server_print("[selftest] %s a name's start, not an order's word", ok ? "PASS" : "FAIL")
 	}
 	// two real sessions, line by line: what each is taken as (-1 in the rest: anything)
 	{
