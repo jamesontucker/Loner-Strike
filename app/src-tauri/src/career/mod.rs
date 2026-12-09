@@ -293,6 +293,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
             p.extra.remove("askedToSit");
         }
         story::grew(c, &changes, &n.id);
+        story::deck(c, &n, &o);
         // the league: your score in the calendar, and the week's other matches (after the night is
         // done, so the next opponent is the next one)
         season::after_my_night(c, &n, &o);
@@ -846,6 +847,7 @@ mod tests {
             }
             let changes = people::after_night(c, &n.kind, &o, &[]);
             story::grew(c, &changes, &n.id);
+            story::deck(c, &n, &o);
             season::after_my_night(c, &n, &o);
         };
         let mut playing = c.clone();

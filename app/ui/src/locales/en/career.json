@@ -417,6 +417,166 @@
           "reply": "so is yours, they're just worse"
         }
       }
+    },
+    "bench": {
+      "say": {
+        "0": "so am i ever going to play",
+        "1": "or am i here for moral support"
+      },
+      "choices": {
+        "0": {
+          "label": "you start next match, promise",
+          "reply": "noted. i put it in the spreadsheet"
+        },
+        "1": {
+          "label": "earn it",
+          "reply": "i have earned a pension. fine"
+        },
+        "2": {
+          "label": "...",
+          "reply": "* {{name}} is now known as {{name}}|bench"
+        }
+      }
+    },
+    "late": {
+      "say": {
+        "0": "just woke up",
+        "1": "installing steam again. 15 min",
+        "2": "it says 4 hours but its lying"
+      },
+      "choices": {
+        "0": {
+          "label": "we will wait",
+          "reply": "legend. bringing energy drinks"
+        },
+        "1": {
+          "label": "we have a ringer. sit this one out",
+          "reply": "is it ethan. is it ethan"
+        }
+      }
+    },
+    "cheat": {
+      "say": {
+        "0": "{{vs}} reported me lol",
+        "1": "admins want my demo. all of it",
+        "2": "even the part where i eat"
+      },
+      "choices": {
+        "0": {
+          "label": "sending it. we got you",
+          "reply": "you watched it?? all of it??"
+        },
+        "1": {
+          "label": "did you",
+          "reply": "did i what"
+        }
+      }
+    },
+    "dues": {
+      "say": {
+        "0": "server bill is due. $40",
+        "1": "i made a pie chart of who has paid",
+        "2": "it is a circle"
+      },
+      "choices": {
+        "0": {
+          "label": "i'll cover it. $40 from the fund",
+          "reply": "the circle is now full"
+        },
+        "1": {
+          "label": "everyone in for $5. $10 from the fund",
+          "reply": "collecting. leek sent a cd"
+        },
+        "2": {
+          "label": "what if we just dont",
+          "reply": "they sent a letter. with my name on it"
+        }
+      }
+    },
+    "kid": {
+      "say": {
+        "0": "good game tonight",
+        "1": "my kid watched the last round",
+        "2": "now there is a clan tag on the fridge"
+      },
+      "choices": {
+        "0": {
+          "label": "official member. make it permanent",
+          "reply": "there are tears. mine"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
+      }
+    },
+    "strat": {
+      "say": {
+        "0": "i found a spot",
+        "1": "nobody has EVER looked there",
+        "2": "its behind you right now actually"
+      },
+      "choices": {
+        "0": {
+          "label": "show me",
+          "reply": "ok stand still. no stiller"
+        },
+        "1": {
+          "label": "is it the vent",
+          "reply": "...no"
+        }
+      }
+    },
+    "music": {
+      "say": {
+        "0": "made a new warmup cd",
+        "1": "14 tracks of the same song",
+        "2": "track 9 is slightly louder"
+      },
+      "choices": {
+        "0": {
+          "label": "playing it on vent",
+          "reply": "CRANK IT"
+        },
+        "1": {
+          "label": "use headphones",
+          "reply": "you wouldnt say that to celery"
+        }
+      }
+    },
+    "tired": {
+      "say": {
+        "0": "might be off next match",
+        "1": "somebody small has an ear infection",
+        "2": "its me. im somebody small"
+      },
+      "choices": {
+        "0": {
+          "label": "rest. we got this",
+          "reply": "thanks boss"
+        },
+        "1": {
+          "label": "we need you",
+          "reply": "i know. ill be there"
+        }
+      }
+    },
+    "phone": {
+      "say": {
+        "0": "roommate is on the phone till 10",
+        "1": "can we move the match vs {{vs}}",
+        "2": "its her grandma i cant pick up and yell again"
+      },
+      "choices": {
+        "0": {
+          "label": "we start after 10 then",
+          "reply": "grandma says rush b"
+        },
+        "1": {
+          "label": "we need a sub then. sit this one",
+          "reply": "ok. ill listen on the radio i guess"
+        }
+      }
     }
   },
   "memories": {
@@ -458,6 +618,44 @@
     "rivalTaunt": {
       "0": "You asked for a rematch",
       "1": "You called their team bots"
+    },
+    "bench": {
+      "0": "You promised a start",
+      "1": "You said to earn it",
+      "2": "You left the message on read"
+    },
+    "late": {
+      "0": "You held up match night",
+      "1": "You played a ringer instead"
+    },
+    "cheat": {
+      "0": "You stood by them when {{vs}} yelled cheater",
+      "1": "You asked if they were cheating"
+    },
+    "dues": {
+      "0": "You paid for the server",
+      "1": "You made the whole clan chip in",
+      "2": "You let them deal with the bill"
+    },
+    "kid": {
+      "0": "You made the kid an honorary member",
+      "1": "You said gg and logged off"
+    },
+    "strat": {
+      "0": "You learned the spot",
+      "1": "You guessed the spot"
+    },
+    "music": {
+      "0": "You played the CD on vent",
+      "1": "You banned the CD"
+    },
+    "tired": {
+      "0": "You told them to rest",
+      "1": "You needed them there"
+    },
+    "phone": {
+      "0": "You moved match night for a phone call",
+      "1": "You got a sub over a phone call"
     }
   },
   "errors": {

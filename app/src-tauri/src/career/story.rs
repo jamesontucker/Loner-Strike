@@ -20,10 +20,12 @@ pub struct Choice {
     pub fund: i32,
     /// the asker sits out the next match and the bench plays
     pub sit_out: bool,
+    /// the asker starts the next match (the starter in the coldest form sits)
+    pub start: bool,
 }
 
 const fn c(feel: i8, morale: i8, weight: i8) -> Choice {
-    Choice { feel, morale, weight, other: None, fund: 0, sit_out: false }
+    Choice { feel, morale, weight, other: None, fund: 0, sit_out: false, start: false }
 }
 
 const SCRIM_STAR: &[Choice] = &[c(1, 1, 1), c(-1, 0, -1)];
@@ -33,6 +35,16 @@ const POACH: &[Choice] = &[Choice { fund: -20, ..c(2, 1, 2) }, c(-3, -2, -3)];
 const AFTER_WIN: &[Choice] = &[c(3, 1, 3), c(1, 0, 1)];
 const AFTER_LOSS: &[Choice] = &[Choice { other: Some(("blamed", -3, -2)), ..c(2, 0, 2) }, Choice { other: Some(("blamed", 2, 2)), ..c(-2, -1, -2) }, Choice { other: Some(("blamed", 1, 1)), ..c(1, 0, 1) }];
 const RIVAL_TAUNT: &[Choice] = &[c(1, 0, 1), c(-1, 0, -1)];
+// the deck (Slice 4): picked after a match night by what's true in the clan now
+const BENCH: &[Choice] = &[Choice { start: true, ..c(2, 2, 2) }, c(-1, -1, -1), c(-2, -1, -2)];
+const LATE: &[Choice] = &[c(2, 1, 2), Choice { sit_out: true, ..c(-2, -1, -2) }];
+const CHEAT: &[Choice] = &[c(3, 1, 3), c(-3, -2, -3)];
+const DUES: &[Choice] = &[Choice { fund: -40, ..c(2, 1, 2) }, Choice { fund: -10, ..c(0, 0, 0) }, c(-2, -1, -2)];
+const KID: &[Choice] = &[c(3, 2, 3), c(1, 0, 1)];
+const STRAT: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
+const MUSIC: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
+const TIRED: &[Choice] = &[c(2, 1, 2), c(0, 0, 0)];
+const PHONE: &[Choice] = &[c(2, 1, 2), Choice { sit_out: true, ..c(-2, -1, -2) }];
 
 /// The events of the first slice and their choices (texts: career.json events.<id>)
 pub fn choices(id: &str) -> &'static [Choice] {
@@ -44,6 +56,15 @@ pub fn choices(id: &str) -> &'static [Choice] {
         "afterWin" => AFTER_WIN,
         "afterLoss" => AFTER_LOSS,
         "rivalTaunt" => RIVAL_TAUNT,
+        "bench" => BENCH,
+        "late" => LATE,
+        "cheat" => CHEAT,
+        "dues" => DUES,
+        "kid" => KID,
+        "strat" => STRAT,
+        "music" => MUSIC,
+        "tired" => TIRED,
+        "phone" => PHONE,
         _ => &[],
     }
 }
@@ -51,7 +72,7 @@ pub fn choices(id: &str) -> &'static [Choice] {
 /// How many lines the one asking says before the choices (events.<id>.say.0..)
 pub fn lines(id: &str) -> usize {
     match id {
-        "move" | "afterWin" | "afterLoss" => 3,
+        "move" | "afterWin" | "afterLoss" | "late" | "cheat" | "dues" | "kid" | "strat" | "music" | "tired" | "phone" => 3,
         _ => 2,
     }
 }
@@ -84,7 +105,6 @@ fn ask(c: &mut Career, id: &str, who: &str, chan: &str, a: Value, night: &str) {
     c.events.push(Event { id: id.into(), who: who.into(), chan: chan.into(), night: night.into(), args: args(a), answer: None });
 }
 
-/// Adds a memory (the same key again counts up instead), keeping the strongest MAX_MEMORIES
 /// After a night's form, morale and growth (people.rs): a line in the channel for each of your
 /// players who grew, slipped or is sulking about the bench
 pub fn grew(c: &mut Career, changes: &[(String, &'static str, i32)], night: &str) {
@@ -104,6 +124,7 @@ pub fn grew(c: &mut Career, changes: &[(String, &'static str, i32)], night: &str
     }
 }
 
+/// Adds a memory (the same key again counts up instead), keeping the strongest MAX_MEMORIES
 pub fn remember(c: &mut Career, who: &str, key: &str, a: Value, weight: i8, night: &str) {
     if weight == 0 {
         return;
@@ -209,6 +230,88 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
     }
 }
 
+/// A seeded number for this career, week and key (the deck's dice: the same save gives the same
+/// week)
+fn roll(c: &Career, key: &str) -> u32 {
+    let mut h: u32 = 2166136261;
+    for b in c.id.bytes().chain(c.week.to_le_bytes()).chain(key.bytes()) {
+        h = (h ^ b as u32).wrapping_mul(16777619);
+    }
+    h ^ (h >> 13)
+}
+
+/// When an event was last asked (its week), from the save
+fn last_asked(c: &Career, id: &str) -> Option<u32> {
+    c.extra.get("asked").and_then(|a| a.get(id)).and_then(|v| v.as_u64()).map(|v| v as u32)
+}
+
+/// The deck (plan 2.4, Slice 4): after a match night, at most two events whose condition is true in
+/// the clan now (form, morale, the bench, the fund, what happened tonight), none asked again within
+/// four weeks, the once-a-season ones once. Called after people.rs has moved form and morale.
+pub fn deck(c: &mut Career, night: &Night, o: &Outcome) {
+    if night.kind != "match" {
+        return;
+    }
+    let nid = night.id.clone();
+    let me = c.clan.id.clone();
+    let week = c.week;
+    let won = o.score[0] > o.score[1];
+    let ours: Vec<super::save::Player> = c.players.iter().filter(|p| p.clan == me).cloned().collect();
+    let has = |id: &str| ours.iter().any(|p| p.id == id);
+    let mut picks: Vec<(&'static str, String, Value)> = Vec::new();
+    let fresh = |c: &Career, id: &str, gap: u32| last_asked(c, id).is_none_or(|w| week >= w + gap);
+    // someone at the bottom of their morale is late (or no-shows next time)
+    if let Some(p) = ours.iter().filter(|p| !p.bench && p.morale <= -2).min_by_key(|p| p.morale) {
+        if fresh(c, "late", 4) {
+            picks.push(("late", p.id.clone(), json!({"name": p.name})));
+        }
+    }
+    // the bench wants a start
+    if let Some(p) = ours.iter().find(|p| p.bench && p.morale <= 0) {
+        if fresh(c, "bench", 4) {
+            picks.push(("bench", p.id.clone(), json!({"name": p.name})));
+        }
+    }
+    // a huge night in a win: the other clan cries cheat
+    if won {
+        if let Some(l) = o.teams[0].iter().filter(|l| l.id != "you" && !l.id.is_empty()).find(|l| super::people::rating(l) >= 1.6 && l.k >= 22) {
+            if fresh(c, "cheat", 6) {
+                picks.push(("cheat", l.id.clone(), json!({"name": l.name, "k": l.k, "vs": c.clan_name(&night.vs)})));
+            }
+        }
+    }
+    // the server bill, every few weeks
+    if week >= 3 && fresh(c, "dues", 4) && has("ethan") {
+        picks.push(("dues", "ethan".into(), json!({"fund": c.fund})));
+    }
+    // once a season: Celery's kid after a win, Leek's warmup CD, Squishy's spot, Squishy's phone
+    if won && has("celery") && last_asked(c, "kid").is_none() && o.teams[0].iter().any(|l| l.id == "celery") {
+        picks.push(("kid", "celery".into(), json!({})));
+    }
+    if has("leek") && last_asked(c, "music").is_none() && week >= 2 && roll(c, "music") % 3 == 0 {
+        picks.push(("music", "leek".into(), json!({})));
+    }
+    if has("squishy") && last_asked(c, "strat").is_none() && week >= 3 && roll(c, "strat") % 3 == 0 {
+        picks.push(("strat", "squishy".into(), json!({})));
+    }
+    if has("squishy") && last_asked(c, "phone").is_none() && week >= 4 && roll(c, "phone") % 4 == 0 {
+        picks.push(("phone", "squishy".into(), json!({"vs": c.nights.iter().find(|x| x.kind == "match" && x.state != "done").map(|x| c.clan_name(&x.vs)).unwrap_or_default()})));
+    }
+    // cold form: tired
+    if let Some(p) = ours.iter().filter(|p| !p.bench && super::people::form_word(p) == "cold").min_by(|a, b| super::people::form(a).total_cmp(&super::people::form(b))) {
+        if fresh(c, "tired", 4) && roll(c, &format!("tired{}", p.id)) % 2 == 0 {
+            picks.push(("tired", p.id.clone(), json!({"name": p.name})));
+        }
+    }
+    // two at most: the ones that matter for the next match first (as listed)
+    for (id, who, a) in picks.into_iter().take(2) {
+        let chan = if matches!(id, "dues" | "kid" | "music") { "#clan".to_string() } else { who.clone() };
+        ask(c, id, &who, &chan, a, &nid);
+        let asked = c.extra.entry("asked").or_insert_with(|| json!({}));
+        asked[id] = json!(week);
+    }
+}
+
 /// Answers an event: the reply, the feelings, the memories and anything it changes
 pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String> {
     let e = c.events.get(index).cloned().ok_or_else(|| crate::i18n::Msg::new("career.noSuchEvent", "That message isn't there anymore.").en())?;
@@ -236,6 +339,20 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
         }
     }
     c.fund += ch.fund;
+    if ch.start {
+        // the asker starts; the starter in the coldest form sits
+        let me = c.clan.id.clone();
+        let out = c.players.iter().filter(|p| p.clan == me && !p.bench && p.id != e.who).min_by(|a, b| super::people::form(a).total_cmp(&super::people::form(b))).map(|p| p.id.clone());
+        if let Some(o) = out {
+            if let Some(p) = c.player_mut(&e.who) {
+                p.bench = false;
+            }
+            if let Some(p) = c.player_mut(&o) {
+                p.bench = true;
+            }
+            say(c, "#clan", &e.who, "irc.benchIn", json!({}), &nid);
+        }
+    }
     if ch.sit_out {
         // the asker sits the match out and the bench plays
         let bench: Vec<String> = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).map(|p| p.id.clone()).collect();
@@ -355,6 +472,62 @@ mod tests {
         let mut c = new_career("c-w", "cstrike", 1);
         after_night(&mut c, &n, &outcome(16, 9));
         assert!(c.events.iter().any(|e| e.id == "afterWin" && e.who == "celery"));
+    }
+
+    #[test]
+    fn every_event_has_its_words_and_as_many_choices_as_the_page_shows() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src");
+        let words: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("locales/en/career.json")).unwrap()).unwrap();
+        let page = std::fs::read_to_string(dir.join("views/career/types.ts")).unwrap();
+        for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "bench", "late", "cheat", "dues", "kid", "strat", "music", "tired", "phone"] {
+            let n = choices(id).len();
+            assert!(n > 0, "{id}");
+            assert_eq!(words["events"][id]["choices"].as_object().map(|o| o.len()), Some(n), "{id} choices");
+            assert_eq!(words["events"][id]["say"].as_object().map(|o| o.len()), Some(lines(id)), "{id} lines");
+            for i in 0..n {
+                assert!(words["memories"][id][i.to_string()].is_string(), "{id} memory {i}");
+            }
+            assert!(page.contains(&format!("{id}: {n}")), "{id} in CHOICES");
+        }
+    }
+
+    #[test]
+    fn the_deck_picks_from_whats_true_in_the_clan() {
+        let mut c = new_career("c-deck", "cstrike", 1);
+        c.week = 4;
+        let n = Night { id: "w3".into(), kind: "match".into(), vs: "ns".into(), ..Default::default() };
+        let mut o = Outcome { score: [16, 8], ..Default::default() };
+        o.teams[0] = vec![line("leek", "Leek", 28, 8, 4, 0, 0), line("celery", "Celery", 15, 12, 1, 1, 0)];
+        for l in &mut o.teams[0] {
+            l.rounds = 24;
+        }
+        // Nap is at the bottom of his morale; Ethan on the bench is fed up
+        c.player_mut("nap").unwrap().morale = -3;
+        c.player_mut("ethan").unwrap().morale = -1;
+        deck(&mut c, &n, &o);
+        let ids: Vec<&str> = c.events.iter().map(|e| e.id.as_str()).collect();
+        assert_eq!(ids, ["late", "bench"], "the two that matter for the next match first");
+        assert_eq!((c.events[0].who.as_str(), c.events[1].who.as_str()), ("nap", "ethan"));
+        // not again within four weeks
+        c.events.clear();
+        c.week = 5;
+        deck(&mut c, &n, &o);
+        assert!(!c.events.iter().any(|e| e.id == "late" || e.id == "bench"));
+        // Leek's 28 kills in a win: cheat; Celery played a win: the kid (once a season)
+        assert!(c.events.iter().any(|e| e.id == "cheat" && e.who == "leek"));
+        // the bench: a promised start puts Ethan in and the coldest starter out
+        c.events.clear();
+        c.week = 9;
+        c.player_mut("squishy").unwrap().extra.insert("form".into(), json!([0.3]));
+        deck(&mut c, &n, &o);
+        let i = c.events.iter().position(|e| e.id == "bench").expect("bench again after four weeks");
+        answer(&mut c, i, 0).unwrap();
+        assert!(!c.player("ethan").unwrap().bench);
+        assert!(c.player("squishy").unwrap().bench);
+        // a scrim brings no deck
+        c.events.clear();
+        deck(&mut c, &Night { kind: "scrim".into(), ..n.clone() }, &o);
+        assert!(c.events.is_empty());
     }
 
     #[test]
