@@ -1,5 +1,9 @@
 {
   "career": {
+    "asked": {
+      "move": 1,
+      "poach": 1
+    },
     "clan": {
       "id": "bh",
       "name": "Basement Heroes",
@@ -2776,7 +2780,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796819405,
+    "played": 1796820801,
     "players": [
       {
         "age": 19,
@@ -3997,6 +4001,20 @@
     "you_play": true
   },
   "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet",
+  "regions": [
+    "us",
+    "uk",
+    "de",
+    "se",
+    "fi",
+    "pl",
+    "fr",
+    "nl",
+    "dk",
+    "br",
+    "ru",
+    "au"
+  ],
   "sim": null,
   "speed": 3.0,
   "table": [
@@ -4073,6 +4091,14 @@
       "won": 0
     }
   ],
+  "tagStyles": [
+    "[tag]",
+    "tag|",
+    "-=tag=-",
+    "tag.",
+    "(tag)"
+  ],
+  "tryouts": null,
   "waiting": 0,
   "you_pos": "anchor"
 }

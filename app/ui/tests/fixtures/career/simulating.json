@@ -1913,6 +1913,20 @@
     "you_play": false
   },
   "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet",
+  "regions": [
+    "us",
+    "uk",
+    "de",
+    "se",
+    "fi",
+    "pl",
+    "fr",
+    "nl",
+    "dk",
+    "br",
+    "ru",
+    "au"
+  ],
   "sim": {
     "active": true,
     "elapsed": 120,
@@ -2000,6 +2014,14 @@
       "won": 0
     }
   ],
+  "tagStyles": [
+    "[tag]",
+    "tag|",
+    "-=tag=-",
+    "tag.",
+    "(tag)"
+  ],
+  "tryouts": null,
   "waiting": 0,
   "you_pos": "anchor"
 }
