@@ -25,11 +25,12 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (!path.startsWith("/api/career")) return undefined;
       if (post) posts.push([path, body]);
       if (path === "/api/career") return now === "none" ? { careers: [] } : list;
-      if (path === "/api/career/new") return (now = "fresh"), views.fresh;
+      if (path === "/api/career/new") return (now = (body as { kind?: string })?.kind === "own" ? "own-new" : "fresh"), views[now];
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
       if (path.endsWith("/stop")) return { ok: true };
       if (path.endsWith("/decline")) return views[now];
+      if (path.endsWith("/tryout")) return (now = "own-tryouts"), views[now];
       if (path.endsWith("/level")) {
         const v = structuredClone(views[now]) as { career: { league: { level: string } } };
         v.career.league.level = (body as { level: string }).level;
@@ -40,7 +41,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -254,4 +255,31 @@ test("a scrim can be turned down", async ({ page }) => {
   await scrim.getByRole("button", { name: "Turn it down" }).click();
   await expect(page.getByText("Scrim turned down.")).toBeVisible();
   expect(c.posts.some(([p, b]) => p.endsWith("/decline") && (b as { night: string }).night === "scrim1")).toBe(true);
+});
+
+test("your own clan: make it, then tryouts", async ({ page }) => {
+  const c = career(VIEWS(), "none");
+  await open(page, { section: "career", handle: c.handle });
+  await shot(page, "first-choice");
+  const form = page.locator(".career-own");
+  await expect(form.getByRole("button", { name: "Make the clan" })).toBeDisabled();
+  await form.getByLabel("Clan name").fill("Midnight Mice");
+  await form.getByLabel("Tag", { exact: true }).fill("MM");
+  await form.getByLabel("Tag style").selectOption("tag|");
+  await form.getByLabel("Home region").selectOption("fi");
+  await form.getByRole("button", { name: "Make the clan" }).click();
+  const made = c.posts.find(([p]) => p === "/api/career/new");
+  expect(made?.[1]).toMatchObject({ kind: "own", name: "Midnight Mice", tag: "MM", style: "tag|", region: "fi" });
+  // tryouts first: nobody signed, eight candidates with ranges
+  await expect(page.getByRole("tab", { name: "Tryouts" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".career-cand")).toHaveCount(8);
+  await expect(page.locator(".career-tryouts .career-warn")).toContainText("Sign 4");
+  await expect(page.locator(".career-cand").first().locator(".career-range").first()).toBeVisible();
+  // a report, then the view with two signed
+  await page.locator(".career-cand").first().getByRole("button", { name: "Read the report" }).click();
+  await expect(page.locator(".career-tryouts .career-player")).toHaveCount(2);
+  await expect(page.locator(".career-cand")).toHaveCount(6);
+  await expect(page.locator(".career-cand", { hasText: "The report says" })).toHaveCount(1);
+  await shot(page, "tryouts");
+  expect(await noSideScroll(page)).toBe(true);
 });

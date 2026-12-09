@@ -1096,7 +1096,15 @@ mod tests {
         let mut v = view(&lg, None);
         v["league_sim"] = json!({"run": {"kind": "career", "phase": "playing", "detail": "Round 12 of 30: 7 - 4", "error": null}, "active": true, "elapsed": 400, "left": 700, "fraction": 0.36});
         put("league", v);
-        // what the page posts back: the fixtures are what the app would answer
+        // your own clan: just made, then two signed and one candidate's report read
+        let clan = tryouts::own_clan("Midnight Mice", "MM", "tag|", "fi", &["#3a1f5c".into(), "#1b102b".into(), "#f2c14e".into()]).unwrap();
+        let mut own = new_own_career("c-20430-2", "cstrike", 1_765_000_000, clan);
+        put("own-new", view(&own, None));
+        tryouts::sign(&mut own, "t2").unwrap();
+        tryouts::sign(&mut own, "t3").unwrap();
+        tryouts::report(&mut own, "t1").unwrap();
+        put("own-tryouts", view(&own, None));
+                // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }
 
