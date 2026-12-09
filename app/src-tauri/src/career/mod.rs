@@ -2354,6 +2354,8 @@ mod tests {
         if let Some(o) = prac.night_mut("w1").and_then(|n| n.result.as_mut()) {
             for (i, r) in o.log.iter_mut().enumerate() {
                 r.rec = vec![1 + (i % 2) as u8, (i % 3 == 0) as u8, 2, (i % 4 == 0) as u8];
+                // (the plans each side began the round with, as the brain names them)
+                r.plans = vec![if i % 3 == 0 { "Split B" } else { "Execute A" }.into(), if i % 2 == 0 { "3-1-1 A" } else { "2-2-1 B" }.into()];
             }
         }
         let w1 = prac.night("w1").unwrap().clone();

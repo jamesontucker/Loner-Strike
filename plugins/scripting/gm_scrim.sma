@@ -140,6 +140,10 @@ new Float:g_LscRoundAt
 new g_RBuyT[LSC_MAXR], g_RBuyCT[LSC_MAXR]
 // the plan each side began the round with (the brain's ls_plan_t / ls_plan_ct; "" none): scouting
 new g_RPlan[LSC_MAXR][2][40]
+// each side's plan this round as last seen (the brain clears ls_plan_<side> when a plan is dropped:
+// after the plant, half the team down; the round still began with it)
+#define TASK_LSC_PLANS 7997
+new g_LscSeenPlan[2][40]
 // resume=: the score and rounds a night starts from again (crash rule: everyone at $4500)
 new g_LscResume[3], bool:g_LscResuming, bool:g_LscResumeMoney
 // cvars a Career night holds where they are: the same named players all match long
@@ -2298,6 +2302,9 @@ lsc_stat(id)
 
 lsc_new_round()
 {
+	g_LscSeenPlan[0][0] = g_LscSeenPlan[1][0] = 0
+	remove_task(TASK_LSC_PLANS)
+	set_task(0.5, "lsc_plans_tick", TASK_LSC_PLANS, "", 0, "b")
 	arrayset(g_RoundK, 0, sizeof g_RoundK)
 	g_FirstBlood = false
 	g_LscInRound = true
@@ -2463,6 +2470,19 @@ public ev_lsc_defused()
 }
 
 // the clan on that side (match team -> clan)
+public lsc_plans_tick()
+{
+	if (!g_Lsc || !get_cvar_pointer("ls_plan_t"))
+		return
+	for (new k = 0; k < 2; k++)
+	{
+		new v[48]
+		get_cvar_string(k ? "ls_plan_ct" : "ls_plan_t", v, charsmax(v))
+		if (v[0] && !g_LscSeenPlan[k][0])
+			copy(g_LscSeenPlan[k], charsmax(g_LscSeenPlan[]), v[v[0] == '!' ? 1 : 0])
+	}
+}
+
 public lsc_dry_freeze()
 {
 	for (new p = 1; p <= MaxClients; p++)
@@ -2540,6 +2560,9 @@ lsc_round_end(CsTeams:side)
 			else
 				copy(g_RPlan[r][k], charsmax(g_RPlan[][]), v)
 		}
+		// (dropped before the end: the one it began with)
+		if (!g_RPlan[r][k][0] && g_LscSeenPlan[k][0])
+			copy(g_RPlan[r][k], charsmax(g_RPlan[][]), g_LscSeenPlan[k])
 	}
 	if (g_RSide[r] && g_ClutchBy[s] && is_user_connected(g_ClutchBy[s]))
 	{
@@ -2594,6 +2617,7 @@ lsc_wrap_up(CsTeams:won)
 {
 	g_LscWon = won
 	remove_task(TASK_LSC_CALLS)
+	remove_task(TASK_LSC_PLANS)
 	set_cvar_num("mp_round_infinite", 1)
 	set_cvar_num("mp_timelimit", 0)
 	if (get_cvar_pointer("bot_stop"))
