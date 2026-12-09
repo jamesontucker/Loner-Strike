@@ -1576,6 +1576,9 @@ public task_hud()
 {
 	if (g_Lsc && g_Phase == PH_WARMUP && lsc_warmup_tick())
 		return
+	// a Career night nobody of yours plays in (you watch): people stay spectators all match
+	if (g_Lsc && g_LscHuman < 0)
+		lsc_keep_watching()
 	if (g_Phase == PH_WARMUP)
 	{
 		new notready[160], name[32], n = 0
@@ -1991,6 +1994,18 @@ bool:lsc_warmup_tick()
 		if (is_human(p))
 			ShowSyncHudMsg(p, g_Hud, "%s", ls_cmd_text(p, "SC_HUD_CAREER_READY", g_LscName[0], g_LscName[1], left))
 	return true
+}
+
+lsc_keep_watching()
+{
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_human(p) || !on_team(p))
+			continue
+		if (is_user_alive(p))
+			user_silentkill(p)
+		cs_set_user_team(p, CS_TEAM_SPECTATOR)
+	}
 }
 
 // Going live: which match team each clan is, and a clean sheet
