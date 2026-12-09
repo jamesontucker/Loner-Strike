@@ -162,6 +162,7 @@ export default function Career() {
       {tab === "league" && <League view={view} setView={setView} />}
       {tab === "locker" && <Locker c={c} setView={setView} talk={!!view.talk} />}
       {tab === "result" && <Result c={c} openTab={setTab} />}
+      {tab === "result" && view.recordings && <RecordingsPanel view={view} setView={setView} />}
     </div>
   );
 }
@@ -1471,6 +1472,42 @@ function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; busy?: bo
       <div className="row">
         <button className="btn" disabled={!ok} onClick={() => saveFile(`${p.name.trim().replace(/[^A-Za-z0-9_-]/g, "") || "player"}.lsplayer`, file())}>{t("make.save")}</button>
         {onAdd && <BusyButton className="btn primary" busy={!!busy} label={t("make.add")} busyLabel={t("night.saving")} disabled={!ok} onClick={() => onAdd(JSON.stringify(file()))} />}
+      </div>
+    </section>
+  );
+}
+
+// ---- Recordings --------------------------------------------------------------------------
+
+/** How much of this career's recordings are kept: the last N nights (finals and big nights always),
+ *  and a size cap */
+function RecordingsPanel({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const r = view.recordings!;
+  const [keep, setKeep] = useState(r.keep);
+  const [cap, setCap] = useState(r.cap_mb);
+  const key = `career:recordings:${c.id}`;
+  const save = () =>
+    run(key, async () => {
+      const v = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/recordings`, { keep, cap_mb: cap }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      toast(t("recordings.saved"));
+    }, t("night.saving"));
+  return (
+    <section className="panel career-recordings">
+      <h3>{t("recordings.title")}</h3>
+      <p className="muted">{t("recordings.now", { count: r.count, mb: r.mb })}</p>
+      <div className="career-own">
+        <label><span>{t("recordings.keep")}</span><input type="number" min={1} max={200} value={keep} onChange={(e) => setKeep(Math.max(1, Number(e.target.value) || 1))} /></label>
+        <label><span>{t("recordings.cap")}</span><input type="number" min={50} max={20000} step={50} value={cap} onChange={(e) => setCap(Math.max(50, Number(e.target.value) || 50))} /></label>
+      </div>
+      <p className="muted">{t("recordings.note")}</p>
+      <div className="row">
+        <BusyButton className="btn" busy={busy(key)} label={t("recordings.save")} busyLabel={t("night.saving")} disabled={keep === r.keep && cap === r.cap_mb} onClick={save} />
       </div>
     </section>
   );

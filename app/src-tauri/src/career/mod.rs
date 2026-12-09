@@ -28,6 +28,7 @@ pub mod night;
 pub mod people;
 pub mod playbook;
 pub mod quick;
+pub mod recordings;
 pub mod rosters;
 pub mod scouting;
 pub mod season;
@@ -161,7 +162,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let scout = c.next_night().filter(|n| n.kind == "match").map(|n| scouting::report(c, &n.vs)).filter(|r| r.t_rounds + r.ct_rounds > 0);
     let c = &tryouts::masked(c);
     let tryouts = (c.clan.id == tryouts::OWN).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": { let (keep, cap) = recordings::settings(c); let k = recordings::kept(c, &crate::localdata::dir("tools/recordings")); json!({"keep": keep, "cap_mb": cap, "count": k.len(), "mb": (k.iter().map(|x| x.2).sum::<u64>() as f64 / 1048576.0 * 10.0).round() / 10.0}) }, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -729,6 +730,34 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
 }
 
 #[derive(Deserialize)]
+struct RecordingsReq {
+    keep: u32,
+    cap_mb: u64,
+}
+
+/// How much of the career's recordings are kept (recordings.rs); trims at once
+async fn api_recordings(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<RecordingsReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        recordings::set(&mut c, req.keep, req.cap_mb);
+        let gone = recordings::trim(&mut c, &crate::localdata::dir("tools/recordings"));
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "recordings", "keep": req.keep, "cap_mb": req.cap_mb, "trimmed": gone.len()}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
 struct MoneyReq {
     /// "server" or "vent"
     what: String,
@@ -1131,6 +1160,8 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
         }
     }
     story::grew(c, &changes, &n.id);
+    // the recordings kept to the career's settings (the oldest trimmed first, big nights always kept)
+    recordings::trim(c, &crate::localdata::dir("tools/recordings"));
     // the week's money (a match week: chip-ins and the sponsor in, the server and Vent out)
     if n.kind == "match" {
         money::week(c, &n.id);
@@ -1332,6 +1363,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/tryout", post(api_tryout))
         .route("/api/career/:id/next-season", post(api_next_season))
         .route("/api/career/:id/money", post(api_money))
+        .route("/api/career/:id/recordings", post(api_recordings))
         .route("/api/career/:id/worlds", post(api_worlds))
         .route("/api/career/:id/say", post(api_say))
         .route("/api/career/:id/roster", get(api_roster))

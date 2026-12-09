@@ -255,3 +255,7 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-make-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
 .career-make-stat { display: grid; grid-template-columns: 90px 1fr 32px; gap: 8px; align-items: center; font-size: 14px; }
 .career-make .career-make-stat input[type="range"] { min-width: 0; width: 100%; }
+
+/* Recordings (Slice 9) */
+.career-recordings { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.career-recordings h3 { margin: 0; }

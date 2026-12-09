@@ -956,5 +956,14 @@
     "left_other": "{{count}} points left.",
     "over_one": "{{count}} point over the budget.",
     "over_other": "{{count}} points over the budget."
+  },
+  "recordings": {
+    "title": "Recordings",
+    "now": "{{count}} nights recorded, {{mb}} MB.",
+    "keep": "Keep the last (nights)",
+    "cap": "At most (MB)",
+    "note": "Finals, semifinals and World Finals games are always kept. Past these, the oldest go first; their results, scoreboards and the coach's notes stay.",
+    "save": "Save",
+    "saved": "Recording settings saved."
   }
 }
