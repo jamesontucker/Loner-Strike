@@ -1,0 +1,1662 @@
+{
+  "career": {
+    "clan": {
+      "id": "bh",
+      "name": "Basement Heroes",
+      "region": "us",
+      "tag": "bH"
+    },
+    "consequences": "standard",
+    "created": 1765000000,
+    "events": [
+      {
+        "answer": 0,
+        "args": {
+          "d": 12,
+          "k": 12,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "id": "scrimStar",
+        "night": "scrim1",
+        "who": "nap"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 12,
+          "k": 5,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "leek",
+        "id": "scrimWorst",
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "squishy",
+        "id": "move",
+        "night": "scrim1",
+        "who": "squishy"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "leek",
+        "id": "poach",
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "answer": null,
+        "args": {
+          "blamed": "Squishy",
+          "blamedId": "squishy",
+          "od": 6,
+          "them": 16,
+          "us": 7
+        },
+        "chan": "#clan",
+        "id": "afterLoss",
+        "night": "match1",
+        "who": "nap"
+      },
+      {
+        "answer": null,
+        "args": {
+          "k": 18,
+          "result": "won",
+          "them": 16,
+          "us": 7
+        },
+        "chan": "#find-a-scrim",
+        "id": "rivalTaunt",
+        "night": "match1",
+        "who": "kevin"
+      }
+    ],
+    "fund": 40,
+    "game": "cstrike",
+    "id": "c-20430-1",
+    "messages": [
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.0",
+        "n": 1,
+        "night": "",
+        "who": "*"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.1",
+        "n": 2,
+        "night": "",
+        "who": "*"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.2",
+        "n": 3,
+        "night": "",
+        "who": "leek"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.3",
+        "n": 4,
+        "night": "",
+        "who": "squishy"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.4",
+        "n": 5,
+        "night": "",
+        "who": "leek"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.5",
+        "n": 6,
+        "night": "",
+        "who": "squishy"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.6",
+        "n": 7,
+        "night": "",
+        "who": "celery"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.7",
+        "n": 8,
+        "night": "",
+        "who": "ethan"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.8",
+        "n": 9,
+        "night": "",
+        "who": "*"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.9",
+        "n": 10,
+        "night": "",
+        "who": "nap"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.10",
+        "n": 11,
+        "night": "",
+        "who": "celery"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.11",
+        "n": 12,
+        "night": "",
+        "who": "nap"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.12",
+        "n": 13,
+        "night": "",
+        "who": "nap"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.13",
+        "n": 14,
+        "night": "",
+        "who": "leek"
+      },
+      {
+        "args": {},
+        "chan": "#find-a-scrim",
+        "key": "irc.scrimChan.0",
+        "n": 15,
+        "night": "",
+        "who": "mustard"
+      },
+      {
+        "args": {},
+        "chan": "#find-a-scrim",
+        "key": "irc.scrimChan.1",
+        "n": 16,
+        "night": "",
+        "who": "sofa"
+      },
+      {
+        "args": {},
+        "chan": "#find-a-scrim",
+        "key": "irc.scrimChan.2",
+        "n": 17,
+        "night": "",
+        "who": "sofa"
+      },
+      {
+        "args": {
+          "map": "de_dust2",
+          "them": 10,
+          "us": 2,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "key": "irc.scrimLost",
+        "n": 18,
+        "night": "scrim1",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 12,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "key": "events.scrimStar.say.0",
+        "n": 19,
+        "night": "scrim1",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 12,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "key": "events.scrimStar.say.1",
+        "n": 20,
+        "night": "scrim1",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 5,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "leek",
+        "key": "events.scrimWorst.say.0",
+        "n": 21,
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 5,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "leek",
+        "key": "events.scrimWorst.say.1",
+        "n": 22,
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "squishy",
+        "key": "events.move.say.0",
+        "n": 23,
+        "night": "scrim1",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "squishy",
+        "key": "events.move.say.1",
+        "n": 24,
+        "night": "scrim1",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "squishy",
+        "key": "events.move.say.2",
+        "n": 25,
+        "night": "scrim1",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "leek",
+        "key": "events.poach.say.0",
+        "n": 26,
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "leek",
+        "key": "events.poach.say.1",
+        "n": 27,
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 12,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "key": "events.scrimStar.choices.0.label",
+        "n": 28,
+        "night": "scrim1",
+        "who": "you"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 12,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "key": "events.scrimStar.choices.0.reply",
+        "n": 29,
+        "night": "scrim1",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 5,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "leek",
+        "key": "events.scrimWorst.choices.0.label",
+        "n": 30,
+        "night": "scrim1",
+        "who": "you"
+      },
+      {
+        "args": {
+          "d": 12,
+          "k": 5,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "leek",
+        "key": "events.scrimWorst.choices.0.reply",
+        "n": 31,
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "squishy",
+        "key": "events.move.choices.0.label",
+        "n": 32,
+        "night": "scrim1",
+        "who": "you"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "squishy",
+        "key": "events.move.choices.0.reply",
+        "n": 33,
+        "night": "scrim1",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "leek",
+        "key": "events.poach.choices.0.label",
+        "n": 34,
+        "night": "scrim1",
+        "who": "you"
+      },
+      {
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "leek",
+        "key": "events.poach.choices.0.reply",
+        "n": 35,
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "args": {
+          "map": "de_dust2",
+          "them": 16,
+          "us": 7,
+          "vs": "Night Shift"
+        },
+        "chan": "#clan",
+        "key": "irc.matchLost",
+        "n": 36,
+        "night": "match1",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "name": "Nap",
+          "vs": 3
+        },
+        "chan": "#clan",
+        "key": "irc.clutched",
+        "n": 37,
+        "night": "match1",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "name": "Celery",
+          "vs": 2
+        },
+        "chan": "#clan",
+        "key": "irc.clutched",
+        "n": 38,
+        "night": "match1",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "blamed": "Squishy",
+          "blamedId": "squishy",
+          "od": 6,
+          "them": 16,
+          "us": 7
+        },
+        "chan": "#clan",
+        "key": "events.afterLoss.say.0",
+        "n": 39,
+        "night": "match1",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "blamed": "Squishy",
+          "blamedId": "squishy",
+          "od": 6,
+          "them": 16,
+          "us": 7
+        },
+        "chan": "#clan",
+        "key": "events.afterLoss.say.1",
+        "n": 40,
+        "night": "match1",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "blamed": "Squishy",
+          "blamedId": "squishy",
+          "od": 6,
+          "them": 16,
+          "us": 7
+        },
+        "chan": "#clan",
+        "key": "events.afterLoss.say.2",
+        "n": 41,
+        "night": "match1",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "k": 18,
+          "result": "won",
+          "them": 16,
+          "us": 7
+        },
+        "chan": "#find-a-scrim",
+        "key": "events.rivalTaunt.say.0",
+        "n": 42,
+        "night": "match1",
+        "who": "kevin"
+      },
+      {
+        "args": {
+          "k": 18,
+          "result": "won",
+          "them": 16,
+          "us": 7
+        },
+        "chan": "#find-a-scrim",
+        "key": "events.rivalTaunt.say.1",
+        "n": 43,
+        "night": "match1",
+        "who": "kevin"
+      }
+    ],
+    "name": "Basement Heroes",
+    "nights": [
+      {
+        "id": "scrim1",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_dust2",
+        "maxrounds": 12,
+        "overtime": false,
+        "playall": true,
+        "result": {
+          "date": "2026-12-08 22:34",
+          "log": [
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "loyly",
+              "side": "T",
+              "vs": 1,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "vihta",
+              "side": "CT",
+              "vs": 1,
+              "w": 1,
+              "why": "defuse"
+            },
+            {
+              "clutch": "",
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "time"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            }
+          ],
+          "map": "de_dust2",
+          "overtime": false,
+          "rounds": 12,
+          "score": [
+            2,
+            10
+          ],
+          "teams": [
+            [
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 12,
+                "defuse": 0,
+                "dmg": 1453,
+                "hs": 2,
+                "id": "nap",
+                "k": 12,
+                "k3": 1,
+                "k4": 0,
+                "k5": 0,
+                "name": "Nap",
+                "od": 2,
+                "ok": 1,
+                "plant": 1,
+                "rounds": 12,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 9,
+                "defuse": 0,
+                "dmg": 684,
+                "hs": 3,
+                "id": "squishy",
+                "k": 7,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Squishy",
+                "od": 1,
+                "ok": 1,
+                "plant": 2,
+                "rounds": 12,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 11,
+                "defuse": 0,
+                "dmg": 824,
+                "hs": 1,
+                "id": "celery",
+                "k": 6,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Celery",
+                "od": 1,
+                "ok": 1,
+                "plant": 0,
+                "rounds": 12,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 12,
+                "defuse": 0,
+                "dmg": 786,
+                "hs": 2,
+                "id": "leek",
+                "k": 5,
+                "k3": 1,
+                "k4": 0,
+                "k5": 0,
+                "name": "Leek",
+                "od": 4,
+                "ok": 2,
+                "plant": 0,
+                "rounds": 12,
+                "tk": 0
+              }
+            ],
+            [
+              {
+                "bot": 1,
+                "clutch": 1,
+                "d": 5,
+                "defuse": 1,
+                "dmg": 984,
+                "hs": 6,
+                "id": "vihta",
+                "k": 17,
+                "k3": 1,
+                "k4": 1,
+                "k5": 0,
+                "name": "vihta",
+                "od": 0,
+                "ok": 3,
+                "plant": 1,
+                "rounds": 12,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 1,
+                "d": 5,
+                "defuse": 0,
+                "dmg": 1004,
+                "hs": 1,
+                "id": "loyly",
+                "k": 9,
+                "k3": 1,
+                "k4": 0,
+                "k5": 0,
+                "name": "loyly",
+                "od": 2,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 12,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 6,
+                "defuse": 0,
+                "dmg": 1071,
+                "hs": 2,
+                "id": "tonttu",
+                "k": 7,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "tonttu",
+                "od": 0,
+                "ok": 2,
+                "plant": 0,
+                "rounds": 12,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 8,
+                "defuse": 0,
+                "dmg": 719,
+                "hs": 4,
+                "id": "kiuas",
+                "k": 7,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "kiuas",
+                "od": 2,
+                "ok": 2,
+                "plant": 1,
+                "rounds": 12,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 6,
+                "defuse": 0,
+                "dmg": 633,
+                "hs": 1,
+                "id": "sisu",
+                "k": 4,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "sisu",
+                "od": 1,
+                "ok": 1,
+                "plant": 1,
+                "rounds": 12,
+                "tk": 0
+              }
+            ]
+          ]
+        },
+        "starts": 1,
+        "state": "done",
+        "vs": "sr"
+      },
+      {
+        "id": "match1",
+        "kind": "match",
+        "knife": true,
+        "map": "de_dust2",
+        "maxrounds": 30,
+        "overtime": true,
+        "playall": false,
+        "result": {
+          "date": "2026-12-08 22:46",
+          "log": [
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "radiator",
+              "side": "T",
+              "vs": 1,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
+            },
+            {
+              "clutch": "Nap",
+              "side": "T",
+              "vs": 2,
+              "w": 0,
+              "why": "bomb"
+            },
+            {
+              "clutch": "Celery",
+              "side": "T",
+              "vs": 2,
+              "w": 0,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "defuse"
+            },
+            {
+              "clutch": "soggy",
+              "side": "CT",
+              "vs": 1,
+              "w": 1,
+              "why": "time"
+            },
+            {
+              "clutch": "Nap",
+              "side": "T",
+              "vs": 3,
+              "w": 0,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim"
+            },
+            {
+              "clutch": "",
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "bomb"
+            },
+            {
+              "clutch": "",
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "time"
+            }
+          ],
+          "map": "de_dust2",
+          "overtime": false,
+          "rounds": 23,
+          "score": [
+            7,
+            16
+          ],
+          "teams": [
+            [
+              {
+                "bot": 1,
+                "clutch": 2,
+                "d": 14,
+                "defuse": 0,
+                "dmg": 3087,
+                "hs": 6,
+                "id": "nap",
+                "k": 31,
+                "k3": 1,
+                "k4": 1,
+                "k5": 0,
+                "name": "Nap",
+                "od": 0,
+                "ok": 2,
+                "plant": 3,
+                "rounds": 23,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 18,
+                "defuse": 0,
+                "dmg": 1717,
+                "hs": 6,
+                "id": "leek",
+                "k": 12,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Leek",
+                "od": 3,
+                "ok": 5,
+                "plant": 0,
+                "rounds": 23,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 16,
+                "defuse": 0,
+                "dmg": 1458,
+                "hs": 3,
+                "id": "squishy",
+                "k": 8,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Squishy",
+                "od": 6,
+                "ok": 2,
+                "plant": 2,
+                "rounds": 23,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 1,
+                "d": 19,
+                "defuse": 0,
+                "dmg": 1231,
+                "hs": 3,
+                "id": "celery",
+                "k": 7,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Celery",
+                "od": 5,
+                "ok": 0,
+                "plant": 2,
+                "rounds": 23,
+                "tk": 0
+              }
+            ],
+            [
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 11,
+                "defuse": 0,
+                "dmg": 1770,
+                "hs": 2,
+                "id": "kevin",
+                "k": 18,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Kevin",
+                "od": 0,
+                "ok": 4,
+                "plant": 2,
+                "rounds": 23,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 12,
+                "defuse": 0,
+                "dmg": 1329,
+                "hs": 4,
+                "id": "lawnchair",
+                "k": 14,
+                "k3": 1,
+                "k4": 0,
+                "k5": 0,
+                "name": "lawnchair",
+                "od": 3,
+                "ok": 3,
+                "plant": 1,
+                "rounds": 23,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 14,
+                "defuse": 0,
+                "dmg": 1930,
+                "hs": 3,
+                "id": "clamp",
+                "k": 14,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "clamp",
+                "od": 3,
+                "ok": 2,
+                "plant": 2,
+                "rounds": 23,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 1,
+                "d": 13,
+                "defuse": 0,
+                "dmg": 1196,
+                "hs": 2,
+                "id": "soggy",
+                "k": 12,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "soggy",
+                "od": 1,
+                "ok": 2,
+                "plant": 3,
+                "rounds": 23,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 1,
+                "d": 9,
+                "defuse": 1,
+                "dmg": 1315,
+                "hs": 6,
+                "id": "radiator",
+                "k": 9,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "radiator",
+                "od": 2,
+                "ok": 3,
+                "plant": 3,
+                "rounds": 23,
+                "tk": 1
+              }
+            ]
+          ]
+        },
+        "starts": 1,
+        "state": "done",
+        "vs": "ns"
+      }
+    ],
+    "others": [
+      {
+        "id": "ns",
+        "name": "Night Shift",
+        "region": "us",
+        "tag": "NS"
+      },
+      {
+        "id": "sr",
+        "name": "Sauna Rush",
+        "region": "fi",
+        "tag": "SR"
+      }
+    ],
+    "pace": "own",
+    "played": 1765000000,
+    "players": [
+      {
+        "age": 19,
+        "arch": "",
+        "bench": false,
+        "clan": "bh",
+        "feel": 5,
+        "gun": "ak47",
+        "id": "leek",
+        "memories": [
+          {
+            "args": {
+              "d": 12,
+              "k": 5,
+              "star": "Nap",
+              "starId": "nap"
+            },
+            "count": 1,
+            "key": "memories.scrimWorst.0",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 2
+          },
+          {
+            "args": {
+              "vs": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.poach.0",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 2
+          }
+        ],
+        "morale": 2,
+        "name": "Leek",
+        "pitch": 105,
+        "pos": "entry",
+        "region": "us",
+        "stats": {
+          "aggression": 82,
+          "aim": 78,
+          "nerve": 52,
+          "reflexes": 74,
+          "teamwork": 52,
+          "utility": 50
+        },
+        "traits": "talk=chatty humor=goofy age=teen hobby=music"
+      },
+      {
+        "age": 22,
+        "arch": "",
+        "bench": false,
+        "clan": "bh",
+        "feel": 2,
+        "gun": "awp",
+        "id": "nap",
+        "memories": [
+          {
+            "args": {
+              "d": 12,
+              "k": 12,
+              "vs": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.scrimStar.0",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "vs": 3,
+              "vsName": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.clutched",
+            "night": "match1",
+            "week": 1,
+            "weight": 2
+          }
+        ],
+        "morale": 4,
+        "name": "Nap",
+        "pitch": 95,
+        "pos": "awp",
+        "region": "uk",
+        "stats": {
+          "aggression": 45,
+          "aim": 84,
+          "nerve": 56,
+          "reflexes": 80,
+          "teamwork": 58,
+          "utility": 48
+        },
+        "traits": "talk=quiet humor=dry age=adult hobby=sleep hobby=work"
+      },
+      {
+        "age": 31,
+        "arch": "helpful_vet",
+        "bench": false,
+        "clan": "bh",
+        "feel": 2,
+        "gun": "m4a1",
+        "id": "celery",
+        "memories": [
+          {
+            "args": {
+              "vs": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.move.other0",
+            "night": "scrim1",
+            "week": 1,
+            "weight": -1
+          },
+          {
+            "args": {
+              "vs": 2,
+              "vsName": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.clutched",
+            "night": "match1",
+            "week": 1,
+            "weight": 2
+          }
+        ],
+        "morale": 0,
+        "name": "Celery",
+        "pitch": 90,
+        "pos": "support",
+        "region": "us",
+        "stats": {
+          "aggression": 35,
+          "aim": 62,
+          "nerve": 74,
+          "reflexes": 60,
+          "teamwork": 88,
+          "utility": 80
+        },
+        "traits": "warmth=warm age=adult hobby=work"
+      },
+      {
+        "age": 18,
+        "arch": "",
+        "bench": false,
+        "clan": "bh",
+        "feel": 4,
+        "gun": "ak47",
+        "id": "squishy",
+        "memories": [
+          {
+            "args": {
+              "vs": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.move.0",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 2
+          }
+        ],
+        "morale": 1,
+        "name": "Squishy",
+        "pitch": 110,
+        "pos": "lurk",
+        "region": "us",
+        "stats": {
+          "aggression": 50,
+          "aim": 68,
+          "nerve": 66,
+          "reflexes": 70,
+          "teamwork": 60,
+          "utility": 55
+        },
+        "traits": "style=lurker warmth=cold talk=quiet age=teen"
+      },
+      {
+        "age": 43,
+        "arch": "",
+        "bench": true,
+        "clan": "bh",
+        "feel": 0,
+        "gun": "mp5",
+        "id": "ethan",
+        "memories": [],
+        "morale": 0,
+        "name": "Ethan007",
+        "pitch": 85,
+        "pos": "support",
+        "region": "us",
+        "stats": {
+          "aggression": 40,
+          "aim": 64,
+          "nerve": 70,
+          "reflexes": 58,
+          "teamwork": 74,
+          "utility": 72
+        },
+        "traits": "age=old humor=dry talk=normal hobby=work"
+      },
+      {
+        "age": 20,
+        "arch": "clutch_player",
+        "bench": false,
+        "clan": "ns",
+        "feel": -1,
+        "gun": "awp",
+        "id": "lawnchair",
+        "memories": [],
+        "morale": 0,
+        "name": "lawnchair",
+        "pitch": 100,
+        "pos": "awp",
+        "region": "us",
+        "stats": {
+          "aggression": 48,
+          "aim": 86,
+          "nerve": 70,
+          "reflexes": 82,
+          "teamwork": 64,
+          "utility": 52
+        },
+        "traits": "ego=showoff"
+      },
+      {
+        "age": 21,
+        "arch": "",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "ak47",
+        "id": "clamp",
+        "memories": [],
+        "morale": 0,
+        "name": "clamp",
+        "pitch": 95,
+        "pos": "entry",
+        "region": "us",
+        "stats": {
+          "aggression": 80,
+          "aim": 76,
+          "nerve": 54,
+          "reflexes": 78,
+          "teamwork": 60,
+          "utility": 50
+        },
+        "traits": "humor=troll"
+      },
+      {
+        "age": 26,
+        "arch": "",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "kevin",
+        "memories": [
+          {
+            "args": {
+              "them": 16,
+              "us": 7
+            },
+            "count": 1,
+            "key": "memories.beat",
+            "night": "match1",
+            "week": 1,
+            "weight": 1
+          }
+        ],
+        "morale": 0,
+        "name": "Kevin",
+        "pitch": 100,
+        "pos": "support",
+        "region": "us",
+        "stats": {
+          "aggression": 42,
+          "aim": 70,
+          "nerve": 68,
+          "reflexes": 66,
+          "teamwork": 78,
+          "utility": 76
+        },
+        "traits": "warmth=neutral talk=quiet"
+      },
+      {
+        "age": 24,
+        "arch": "patient_holder",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "radiator",
+        "memories": [],
+        "morale": 0,
+        "name": "radiator",
+        "pitch": 90,
+        "pos": "anchor",
+        "region": "us",
+        "stats": {
+          "aggression": 34,
+          "aim": 72,
+          "nerve": 76,
+          "reflexes": 68,
+          "teamwork": 72,
+          "utility": 64
+        },
+        "traits": ""
+      },
+      {
+        "age": 17,
+        "arch": "",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "ak47",
+        "id": "soggy",
+        "memories": [],
+        "morale": 0,
+        "name": "soggy",
+        "pitch": 110,
+        "pos": "lurk",
+        "region": "us",
+        "stats": {
+          "aggression": 56,
+          "aim": 68,
+          "nerve": 62,
+          "reflexes": 72,
+          "teamwork": 58,
+          "utility": 54
+        },
+        "traits": "age=teen humor=goofy"
+      },
+      {
+        "age": 23,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "ak47",
+        "id": "kiuas",
+        "memories": [],
+        "morale": 0,
+        "name": "kiuas",
+        "pitch": 95,
+        "pos": "entry",
+        "region": "fi",
+        "stats": {
+          "aggression": 74,
+          "aim": 70,
+          "nerve": 62,
+          "reflexes": 72,
+          "teamwork": 64,
+          "utility": 52
+        },
+        "traits": "talk=quiet humor=dry"
+      },
+      {
+        "age": 25,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "awp",
+        "id": "loyly",
+        "memories": [],
+        "morale": 0,
+        "name": "loyly",
+        "pitch": 90,
+        "pos": "awp",
+        "region": "fi",
+        "stats": {
+          "aggression": 40,
+          "aim": 74,
+          "nerve": 66,
+          "reflexes": 70,
+          "teamwork": 60,
+          "utility": 50
+        },
+        "traits": "talk=silent"
+      },
+      {
+        "age": 29,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "sisu",
+        "memories": [],
+        "morale": 0,
+        "name": "sisu",
+        "pitch": 85,
+        "pos": "anchor",
+        "region": "fi",
+        "stats": {
+          "aggression": 30,
+          "aim": 66,
+          "nerve": 80,
+          "reflexes": 62,
+          "teamwork": 70,
+          "utility": 60
+        },
+        "traits": ""
+      },
+      {
+        "age": 22,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "vihta",
+        "memories": [],
+        "morale": 0,
+        "name": "vihta",
+        "pitch": 100,
+        "pos": "support",
+        "region": "fi",
+        "stats": {
+          "aggression": 40,
+          "aim": 62,
+          "nerve": 66,
+          "reflexes": 60,
+          "teamwork": 78,
+          "utility": 74
+        },
+        "traits": "warmth=warm"
+      },
+      {
+        "age": 19,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "galil",
+        "id": "tonttu",
+        "memories": [],
+        "morale": 0,
+        "name": "tonttu",
+        "pitch": 110,
+        "pos": "lurk",
+        "region": "fi",
+        "stats": {
+          "aggression": 56,
+          "aim": 64,
+          "nerve": 60,
+          "reflexes": 68,
+          "teamwork": 58,
+          "utility": 50
+        },
+        "traits": "humor=goofy age=teen"
+      }
+    ],
+    "season": "spring",
+    "version": 1,
+    "week": 2,
+    "year": 2004
+  },
+  "live": null,
+  "next": null,
+  "waiting": 2,
+  "you_pos": "anchor"
+}
