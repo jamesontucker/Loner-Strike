@@ -1032,7 +1032,10 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         if let Some(f) = extra.profile.as_deref().filter(|f| g.dir.join(f).is_file()) {
             // (a Career night's own players)
             start.push(format!("bot_profile_db \"{f}\""));
-        } else if let Some(f) = (!career_night).then(|| crate::botfriends::before_play(&g.dir, Some(style.as_deref().unwrap_or("BotProfile.db")))).flatten() {
+        } else if let Some(f) = (!career_night).then(|| crate::botfriends::before_play(&g.dir, Some(&style.clone().unwrap_or_else(|| {
+            // (no bot style: the roster picked in the menu, as gamemodes.sma's wanted_profile)
+            effective(&g, &mode, "bot_profile_db").filter(|f| !f.contains("..") && !f.contains("BotProfile_Friends") && f.ends_with(".db") && g.dir.join(f).is_file()).unwrap_or_else(|| "BotProfile.db".into())
+        })))).flatten() {
             // (invited bot friends: their profiles first, then the style's file; botfriends.rs)
             start.push(format!("bot_profile_db \"{f}\""));
         } else if let Some(f) = style {
