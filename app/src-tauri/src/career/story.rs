@@ -526,7 +526,8 @@ mod tests {
             let n = choices(id).len();
             assert!(n > 0, "{id}");
             assert_eq!(words["events"][id]["choices"].as_object().map(|o| o.len()), Some(n), "{id} choices");
-            assert_eq!(words["events"][id]["say"].as_object().map(|o| o.len()), Some(lines(id)), "{id} lines");
+            // (a line's "_f" text for a woman isn't another line)
+            assert_eq!(words["events"][id]["say"].as_object().map(|o| o.keys().filter(|k| !k.ends_with("_f")).count()), Some(lines(id)), "{id} lines");
             for i in 0..n {
                 assert!(words["memories"][id][i.to_string()].is_string(), "{id} memory {i}");
             }
