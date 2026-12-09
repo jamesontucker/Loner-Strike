@@ -267,7 +267,7 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-round-legend b { color: var(--bone); }
 
 /* Consequences (consequences.rs): the start picker, the badge, warnings, the Graveyard and a memorial */
-.career-first-fate { margin: 4px 0 8px; }
+.career-first-fate { margin: 4px 0 22px; }
 .career-level.fate-hardcore b { color: var(--danger); }
 .career-badge {
   display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; padding: 1px 8px; border-radius: 3px;

@@ -1340,7 +1340,7 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
       {s.ended && (
         <section className={`panel career-ended ${s.ended}`}>
           <p>{t(`league.ended.${s.ended}`, { league: s.name })}</p>
-          {view.ladder?.next && !view.worlds?.qualified && !(view.worlds?.lan && !view.worlds.lan.w.ended && !view.worlds.lan.w.stayed) && (
+          {view.ladder?.next && !view.era?.finale && !view.worlds?.qualified && !(view.worlds?.lan && !view.worlds.lan.w.ended && !view.worlds.lan.w.stayed) && (
             <>
               <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder.next)}`, { division: t(`ladder.divisions.${view.ladder.next}`) })}</p>
               <BusyButton className="btn primary career-big" busy={busy(`career:next:${c.id}`)} label={t("ladder.start")} busyLabel={t("ladder.starting")} onClick={nextSeason} />

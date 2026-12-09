@@ -802,6 +802,8 @@ test("the era's finale: the legacy, then keep going", async ({ page }) => {
   await tab(page, "League").click();
   const fin = page.locator(".career-finale");
   await expect(fin).toContainText("The end of an era");
+  // (the next season waits for the finale: the server refuses it until then)
+  await expect(page.getByRole("button", { name: "Start next season" })).toHaveCount(0);
   await shot(page, "era-finale");
   await fin.getByRole("button", { name: "Keep going" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Keep going" }).click();
