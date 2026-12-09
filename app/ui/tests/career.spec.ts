@@ -31,6 +31,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/stop")) return { ok: true };
       if (path.endsWith("/decline")) return views[now];
       if (path.endsWith("/tryout")) return (now = "own-tryouts"), views[now];
+      if (path.endsWith("/next-season")) return (now = "next-season"), views[now];
       if (path.endsWith("/level")) {
         const v = structuredClone(views[now]) as { career: { league: { level: string } } };
         v.career.league.level = (body as { level: string }).level;
@@ -41,7 +42,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -281,5 +282,22 @@ test("your own clan: make it, then tryouts", async ({ page }) => {
   await expect(page.locator(".career-cand")).toHaveCount(6);
   await expect(page.locator(".career-cand", { hasText: "The report says" })).toHaveCount(1);
   await shot(page, "tryouts");
+  expect(await noSideScroll(page)).toBe(true);
+});
+
+test("the end of a season: how it ended, up the ladder, the next season", async ({ page }) => {
+  const c = career(VIEWS(), "season-end");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "League").click();
+  await expect(page.locator(".career-ended")).toContainText("Champions of the Dial Tone League");
+  await expect(page.locator(".career-next-div")).toHaveText("Promoted: next season you play in Main.");
+  await shot(page, "season-end");
+  await page.getByRole("button", { name: "Start next season" }).click();
+  expect(c.posts.some(([p]) => p.endsWith("/next-season"))).toBe(true);
+  await expect(page.locator(".career-head .career-sub")).toContainText("Summer 2004, week 1");
+  await expect(page.locator(".career-history li")).toHaveCount(1);
+  await expect(page.locator(".career-history li").first()).toContainText("finished 1 of 8");
+  await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
+  await shot(page, "next-season");
   expect(await noSideScroll(page)).toBe(true);
 });

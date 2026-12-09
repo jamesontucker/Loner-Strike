@@ -1237,6 +1237,26 @@ mod tests {
         tryouts::sign(&mut own, "t3").unwrap();
         tryouts::report(&mut own, "t1").unwrap();
         put("own-tryouts", view(&own, None));
+                // a season to its end (every match of yours won, the rest from the quick model), then the next
+        let mut end = new_career("c-20430-3", "cstrike", 1_765_000_000);
+        end.league.as_mut().unwrap().level = "quick".into();
+        for _ in 0..12 {
+            let Some(n) = end.nights.iter().find(|n| n.state != "done" && n.kind == "match").cloned() else { break };
+            let us: Vec<Player> = season::five(&end, "bh").into_iter().cloned().collect();
+            let them: Vec<Player> = season::five(&end, &n.vs).into_iter().cloned().collect();
+            let mut o = quick::play(&us.iter().collect::<Vec<_>>(), &them.iter().collect::<Vec<_>>(), 30, true, 99);
+            if o.score[0] <= o.score[1] {
+                o.score = [16, o.score[0].min(14)];
+            }
+            o.how = "quick".into();
+            end.events.clear();
+            finish_night(&mut end, &n, o);
+            end.events.clear();
+        }
+        assert_eq!(end.league.as_ref().unwrap().ended, "champions");
+        put("season-end", view(&end, None));
+        ladder::next_season(&mut end, &|m| m.to_string()).unwrap();
+        put("next-season", view(&end, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }
