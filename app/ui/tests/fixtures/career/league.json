@@ -369,7 +369,138 @@
       ],
       "level": "balanced",
       "name": "Dial Tone League",
-      "news": [],
+      "news": [
+        {
+          "args": {
+            "l": "Basement Heroes",
+            "ls": 4,
+            "map": "de_dust2",
+            "quick": false,
+            "w": "Night Shift",
+            "ws": 16
+          },
+          "key": "news.rout",
+          "week": 1
+        },
+        {
+          "args": {
+            "l": "56k Warriors",
+            "ls": 13,
+            "map": "de_dust2",
+            "quick": false,
+            "w": "Last Bullet",
+            "ws": 16
+          },
+          "key": "news.win",
+          "week": 1
+        },
+        {
+          "args": {
+            "l": "Dial-Up Heroes",
+            "ls": 15,
+            "map": "de_dust2",
+            "quick": true,
+            "w": "Pixel Reapers",
+            "ws": 19
+          },
+          "key": "news.win",
+          "week": 1
+        },
+        {
+          "args": {
+            "l": "Ctrl Alt Defeat",
+            "ls": 12,
+            "map": "de_dust2",
+            "quick": true,
+            "w": "No Scope Needed",
+            "ws": 16
+          },
+          "key": "news.win",
+          "week": 1
+        },
+        {
+          "args": {
+            "clan": "No Scope Needed",
+            "lost": 0,
+            "won": 2
+          },
+          "key": "news.top",
+          "week": 1
+        },
+        {
+          "args": {
+            "stage": "league",
+            "week": 1
+          },
+          "key": "news.week",
+          "week": 1
+        },
+        {
+          "args": {
+            "l": "Last Bullet",
+            "ls": 11,
+            "map": "de_inferno",
+            "quick": false,
+            "w": "Basement Heroes",
+            "ws": 16
+          },
+          "key": "news.win",
+          "week": 2
+        },
+        {
+          "args": {
+            "l": "Night Shift",
+            "ls": 11,
+            "map": "de_inferno",
+            "quick": false,
+            "w": "Pixel Reapers",
+            "ws": 16
+          },
+          "key": "news.win",
+          "week": 2
+        },
+        {
+          "args": {
+            "l": "56k Warriors",
+            "ls": 14,
+            "map": "de_inferno",
+            "quick": true,
+            "w": "Ctrl Alt Defeat",
+            "ws": 16
+          },
+          "key": "news.close",
+          "week": 2
+        },
+        {
+          "args": {
+            "l": "Dial-Up Heroes",
+            "ls": 13,
+            "map": "de_inferno",
+            "quick": true,
+            "w": "No Scope Needed",
+            "ws": 16
+          },
+          "key": "news.win",
+          "week": 2
+        },
+        {
+          "args": {
+            "clan": "No Scope Needed",
+            "lost": 0,
+            "won": 2
+          },
+          "key": "news.top",
+          "week": 2
+        },
+        {
+          "args": {
+            "stage": "league",
+            "week": 2
+          },
+          "key": "news.week",
+          "week": 2
+        }
+      ],
       "queue": [
         10
       ],
