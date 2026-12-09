@@ -1501,6 +1501,8 @@ bool:enemy_in_sight(id, Float:radius)
 	pev(id, pev_view_ofs, eye)
 	eye[0] += org[0]; eye[1] += org[1]; eye[2] += org[2]
 	new team = get_user_team(id)
+	new bool:knife = get_user_weapon(id) == CSW_KNIFE
+	new Float:myFeet = org[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
 	for (new i = 1; i <= g_MaxPlayers; i++)
 	{
 		if (i == id || !is_user_alive(i) || get_user_team(i) == team)
@@ -1511,6 +1513,10 @@ bool:enemy_in_sight(id, Float:radius)
 			continue
 		pev(i, pev_origin, other)
 		if (get_distance_f(org, other) > radius)
+			continue
+		// up somewhere a knife can't reach (a roof, a ledge): the brain's own way there is the map's
+		// nav, which doesn't climb - handed over, it stood under him; gm_botnav keeps the route up
+		if (knife && other[2] - ((pev(i, pev_flags) & FL_DUCKING) ? 18.0 : 36.0) > myFeet + 60.0)
 			continue
 		other[2] += 17.0
 		engfunc(EngFunc_TraceLine, eye, other, IGNORE_MONSTERS, id, 0)
