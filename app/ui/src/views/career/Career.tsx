@@ -905,7 +905,7 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
       {s.ended && (
         <section className={`panel career-ended ${s.ended}`}>
           <p>{t(`league.ended.${s.ended}`, { league: s.name })}</p>
-          {view.ladder?.next && (
+          {view.ladder?.next && !view.worlds?.qualified && !(view.worlds?.lan && !view.worlds.lan.w.ended && !view.worlds.lan.w.stayed) && (
             <>
               <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder.next)}`, { division: t(`ladder.divisions.${view.ladder.next}`) })}</p>
               <BusyButton className="btn primary career-big" busy={busy(`career:next:${c.id}`)} label={t("ladder.start")} busyLabel={t("ladder.starting")} onClick={nextSeason} />
@@ -1280,11 +1280,12 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
           <table key={g} className="panel career-table">
             <caption>{t("worlds.group", { g: g === 0 ? "A" : "B" })}</caption>
             <thead>
-              <tr><th scope="col">{t("league.cols.clan")}</th><th scope="col">{t("league.cols.won")}</th><th scope="col">{t("league.cols.lost")}</th><th scope="col">{t("league.cols.rounds")}</th></tr>
+              <tr><th scope="col">#</th><th scope="col">{t("league.cols.clan")}</th><th scope="col">{t("league.cols.won")}</th><th scope="col">{t("league.cols.lost")}</th><th scope="col">{t("league.cols.rounds")}</th></tr>
             </thead>
             <tbody>
               {rows.map((r, i) => (
                 <tr key={r.clan} className={`${r.clan === me ? "you" : ""}${i === 1 ? " cut" : ""}`}>
+                  <td>{i + 1}</td>
                   <th scope="row"><span className="career-tag">{tag(r.clan)}</span> {name(r.clan)}</th>
                   <td>{r.won}</td><td>{r.lost}</td><td>{r.rounds_for - r.rounds_against}</td>
                 </tr>
