@@ -6,6 +6,8 @@ export type LiveState = {
   map: string;
   nav: number;
   career: number;
+  /** a Career night is on (gm_scrim): Play's controls are locked */
+  lsc?: number;
   navbatch: number;
   navleft: number;
   /** bots playing now */

@@ -974,7 +974,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
   const metaTitle = [
     `${mode} · ${playersText}${st.bots > 0 ? ` ${t("strip.bots", { count: st.bots })}` : ""}`,
     st.timelimit > 0 && st.timeleft >= 0 ? t("strip.left", { time: clock(st.timeleft) }) : "",
-    st.nextmap ? t("strip.next", { map: st.nextmap }) : "",
+    st.nextmap && !st.lsc ? t("strip.next", { map: st.nextmap }) : "",
   ].filter(Boolean).join(" · ");
   return (
     <header className="strip" data-tauri-drag-region>
@@ -989,7 +989,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
             </button>
             {st.bots > 0 && <span className="strip-slots"> {t("strip.bots", { count: st.bots })}</span>}
             {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${t("strip.left", { time: clock(st.timeleft) })}` : ""}
-            {st.nextmap ? <span className="strip-next"> · {t("strip.next", { map: st.nextmap })}</span> : null}
+            {st.nextmap && !st.lsc ? <span className="strip-next"> · {t("strip.next", { map: st.nextmap })}</span> : null}
             {st.paused ? <span className="strip-pill">{t("strip.paused")}</span> : null}
             {st.recording ? <span className="strip-pill rec">{t("strip.recording")}</span> : null}
           </div>

@@ -2252,3 +2252,5 @@ section > .bot-talk.quiet + .section-head { margin-top: 16px; }
 .nav-item .nav-tagline { flex-basis: 100%; margin-inline-start: 30px; font-weight: 400; font-size: 12px; line-height: 1.2; }
 /* Play's link back into Career */
 .continue-career { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0 0 14px; padding: 8px 12px; background: var(--panel); box-shadow: var(--raised); border-radius: 3px; }
+/* the quick bar during a Career night: why the map, bots and rounds aren't there */
+.qb-note { align-self: center; font-size: 13px; color: var(--bone-dim); padding: 0 8px; }

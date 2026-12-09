@@ -26,7 +26,9 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
   const [text, setText] = useState("");
   const st = data.state;
   const me = data.players.find((p) => p.host);
-  const career = !!st.career;
+  // CZ's Tour of Duty, or a Loner-Strike Career night: the map, the round and the bots are the night's
+  const night = !!st.lsc;
+  const career = !!st.career || night;
   const here = maps.find((m) => m.name.toLowerCase() === st.map.toLowerCase());
 
   const randomMap = () => {
@@ -126,7 +128,8 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
     <div className="quick" aria-label={tr("misc:quick.actions")}>
       <div className="quick-inner">
         {/* toggles: a double click would undo itself, so one at a time */}
-        {!mod && <button className="qb" aria-pressed={!!st.paused} disabled={busy(`quick:${targetKey()}:pause`)} onClick={() => once(`quick:${targetKey()}:pause`, () => run("gm_pause"), st.paused ? tr("misc:quick.resuming") : tr("misc:quick.pausing"))}>{st.paused ? tr("misc:quick.resume") : tr("misc:quick.pause")}</button>}
+        {night && <span className="qb-note">{tr("career:quickLocked")}</span>}
+        {!mod && !night && <button className="qb" aria-pressed={!!st.paused} disabled={busy(`quick:${targetKey()}:pause`)} onClick={() => once(`quick:${targetKey()}:pause`, () => run("gm_pause"), st.paused ? tr("misc:quick.resuming") : tr("misc:quick.pausing"))}>{st.paused ? tr("misc:quick.resume") : tr("misc:quick.pause")}</button>}
         {!career && !mod && <Menu label={tr("misc:quick.round")} items={round} />}
         {!career && <span ref={mapMenu} className="contents"><Menu label={tr("misc:quick.map")} items={map} /></span>}
         {!career && !mod && (
@@ -146,7 +149,7 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
             <button className="qb" aria-label={tr("misc:quick.more")} disabled={botsBusy || botCount >= st.maxplayers - 1} aria-busy={botsBusy || undefined} onClick={() => setBots(Math.min(st.maxplayers - 1, botCount + 1))}>+</button>
           </div>
         )}
-        {!mod && <Menu label={tr("misc:quick.you")} items={you} active={!!me?.god || !!me?.noclip} />}
+        {!mod && !night && <Menu label={tr("misc:quick.you")} items={you} active={!!me?.god || !!me?.noclip} />}
         <button ref={announceButton} className="qb qb-full" aria-pressed={announcing} onClick={() => setAnnouncing((a) => !a)}>{tr("misc:quick.announce")}</button>
         {/* records your own game: a server has none (its HLTV records it) */}
         {targetKey() === "local" && (

@@ -81,7 +81,9 @@
       "watch": "You watched it.",
       "skip": "Your bots played it while you were away."
     },
-    "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here."
+    "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
+    "gameStarting": "The game is starting. It can take a minute, longer the first time.",
+    "missed": "The game started, but not as tonight's Career night: its setup didn't reach the game. Quit the game, then press Play again here."
   },
   "lineup": {
     "title": "Tonight's five",
@@ -446,5 +448,6 @@
     "costOpenings": "You lost {{lost}} of {{of}} opening duels, {{count}} of them {{name}}'s. You played most rounds a man down.",
     "tryTiming": "On their T side, their first kill came at {{place}} between {{from}} and {{to}}, in {{count}} of {{of}} rounds. Be there with two before then.",
     "tryForce": "You forced {{count}} times and lost every one. Save, and buy together the round after."
-  }
+  },
+  "quickLocked": "Career night: the map, bots and rounds are the night's. Manage it in Career."
 }

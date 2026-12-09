@@ -23,9 +23,10 @@ pub const RESULT_FILE: &str = "career_result.json";
 pub const LIVE_FILE: &str = "career_live.json";
 
 /// The id the game gets for this start of a night: unique per start, so a result from an
-/// earlier try is never taken for this one
+/// earlier try is never taken for this one. Letters, digits and underscores only: the game's
+/// command line (through Steam and hl.exe) cuts a value at a "-" (it arrived as "c" on a Mac)
 pub fn match_id(c: &Career, n: &Night) -> String {
-    format!("{}-{}-{}", c.id, n.id, n.starts)
+    format!("{}_{}_{}", c.id, n.id, n.starts).chars().map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '_' }).collect()
 }
 
 /// Whether you're one of the five tonight (Play); watching or skipping, you aren't
@@ -391,8 +392,8 @@ mod tests {
         // four of yours (the bench sits out, you take a place) and their five
         assert_eq!(home.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Leek", "Nap", "Celery", "Squishy"]);
         assert_eq!(away.len(), 5);
-        let ini = match_ini(&c, n, "c-test-scrim1-1");
-        for line in ["id=c-test-scrim1-1", "kind=scrim", "maxrounds=12", "playall=1", "knife=0", "overtime=0", "side0=CT", "human=0", "team0=Basement Heroes", "team1=Sauna Rush", "bots0=Leek,Nap,Celery,Squishy", "bots1=kiuas,loyly,sisu,vihta,tonttu"] {
+        let ini = match_ini(&c, n, "c_test_scrim1_1");
+        for line in ["id=c_test_scrim1_1", "kind=scrim", "maxrounds=12", "playall=1", "knife=0", "overtime=0", "side0=CT", "human=0", "team0=Basement Heroes", "team1=Sauna Rush", "bots0=Leek,Nap,Celery,Squishy", "bots1=kiuas,loyly,sisu,vihta,tonttu"] {
             assert!(ini.contains(&format!("{line}\r\n")), "{line}\n{ini}");
         }
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
@@ -427,7 +428,7 @@ mod tests {
         std::fs::create_dir_all(&data).unwrap();
         std::fs::write(data.join(RESULT_FILE), "old").unwrap();
         let id = write_files(&d, &data, &c, n).unwrap();
-        assert_eq!(id, "c-test-match1-0");
+        assert_eq!(id, "c_test_match1_0", "only what the command line keeps whole");
         assert!(!data.join(RESULT_FILE).exists(), "last night's result goes");
         assert!(d.join(PROFILE).is_file() && data.join(PEOPLE_FILE).is_file());
         assert!(std::fs::read_to_string(data.join(MATCH_FILE)).unwrap().contains("bots1=lawnchair,clamp,Kevin,radiator,soggy\r\n"));
@@ -435,22 +436,22 @@ mod tests {
     }
 
     /// what gm_scrim writes (lsc_write_result), with the person as "Player"
-    pub const RESULT: &str = r#"{"id":"c-test-match1-0","kind":"match","map":"de_dust2","date":"2026-12-08 21:40","ts":1,"maxrounds":30,"rounds":29,"overtime":0,"human":0,"score":[16,13],"winner":0,"teams":[{"name":"Basement Heroes","players":[{"name":"Leek","bot":1,"k":21,"d":19,"hs":9,"dmg":2380,"ok":5,"od":6,"clutch":0,"k3":2,"k4":0,"k5":0,"plant":3,"defuse":0,"tk":0,"rounds":29},{"name":"Player","bot":0,"k":24,"d":17,"hs":11,"dmg":2710,"ok":4,"od":2,"clutch":1,"k3":1,"k4":1,"k5":0,"plant":1,"defuse":2,"tk":0,"rounds":29}]},{"name":"Night Shift","players":[{"name":"lawnchair","bot":1,"k":27,"d":18,"hs":14,"dmg":2900,"ok":7,"od":3,"clutch":2,"k3":3,"k4":0,"k5":0,"plant":0,"defuse":1,"tk":0,"rounds":29}]}],"log":[{"w":1,"side":"T","why":"elim","clutch":"","vs":0},{"w":0,"side":"CT","why":"defuse","clutch":"Player","vs":2,"buy":[2,0]}],"kills":[[0,41.5,"lawnchair","Leek",100,-200,64,900,-150,0,1,"awp"],[1,12.0,"Player","lawnchair",5,6,7,8,9,10,0,"m4a1"]],"complete":1}"#;
+    pub const RESULT: &str = r#"{"id":"c_test_match1_0","kind":"match","map":"de_dust2","date":"2026-12-08 21:40","ts":1,"maxrounds":30,"rounds":29,"overtime":0,"human":0,"score":[16,13],"winner":0,"teams":[{"name":"Basement Heroes","players":[{"name":"Leek","bot":1,"k":21,"d":19,"hs":9,"dmg":2380,"ok":5,"od":6,"clutch":0,"k3":2,"k4":0,"k5":0,"plant":3,"defuse":0,"tk":0,"rounds":29},{"name":"Player","bot":0,"k":24,"d":17,"hs":11,"dmg":2710,"ok":4,"od":2,"clutch":1,"k3":1,"k4":1,"k5":0,"plant":1,"defuse":2,"tk":0,"rounds":29}]},{"name":"Night Shift","players":[{"name":"lawnchair","bot":1,"k":27,"d":18,"hs":14,"dmg":2900,"ok":7,"od":3,"clutch":2,"k3":3,"k4":0,"k5":0,"plant":0,"defuse":1,"tk":0,"rounds":29}]}],"log":[{"w":1,"side":"T","why":"elim","clutch":"","vs":0},{"w":0,"side":"CT","why":"defuse","clutch":"Player","vs":2,"buy":[2,0]}],"kills":[[0,41.5,"lawnchair","Leek",100,-200,64,900,-150,0,1,"awp"],[1,12.0,"Player","lawnchair",5,6,7,8,9,10,0,"m4a1"]],"complete":1}"#;
 
     #[test]
     fn reads_the_result() {
         let c = career();
         let n = c.night("match1").unwrap();
-        let r = parse_result(RESULT, "c-test-match1-0", &c, n).unwrap();
+        let r = parse_result(RESULT, "c_test_match1_0", &c, n).unwrap();
         assert_eq!(r.score, [16, 13]);
         assert_eq!(r.rounds, 29);
         assert_eq!(r.teams[0].iter().map(|l| (l.id.as_str(), l.k)).collect::<Vec<_>>(), [("you", 24), ("leek", 21)], "best first, the person is you");
         assert_eq!(r.teams[1][0].id, "lawnchair");
         assert_eq!((r.log[1].w, r.log[1].why.as_str(), r.log[1].clutch.as_str(), r.log[1].vs), (0, "defuse", "Player", 2));
         // another start's result, an unfinished one, or junk: none
-        assert!(parse_result(RESULT, "c-test-match1-1", &c, n).is_none());
-        assert!(parse_result(&RESULT.replace("\"complete\":1", "\"complete\":0"), "c-test-match1-0", &c, n).is_none());
-        assert!(parse_result("{", "c-test-match1-0", &c, n).is_none());
+        assert!(parse_result(RESULT, "c_test_match1_1", &c, n).is_none());
+        assert!(parse_result(&RESULT.replace("\"complete\":1", "\"complete\":0"), "c_test_match1_0", &c, n).is_none());
+        assert!(parse_result("{", "c_test_match1_0", &c, n).is_none());
         assert!(parse_live(r#"{"id":"x","round":3}"#, "x").is_some());
         assert_eq!(r.log[1].buy, [2, 0]);
         assert_eq!(r.kills.len(), 2);
@@ -459,7 +460,7 @@ mod tests {
         assert_eq!((r.kills[1].by.as_str(), r.kills[1].of.as_str()), ("you", "lawnchair"));
         // a night so far reads without being complete
         let part = RESULT.replace("\"complete\":1", "\"complete\":0");
-        assert!(parse_so_far(&part, "c-test-match1-0", &c, n).is_some());
+        assert!(parse_so_far(&part, "c_test_match1_0", &c, n).is_some());
         assert!(parse_live(r#"{"id":"y","round":3}"#, "x").is_none());
     }
 

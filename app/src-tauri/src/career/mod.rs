@@ -113,15 +113,15 @@ fn fresh_id(root: &std::path::Path) -> String {
 
 /// What the page needs besides the career itself
 fn view(c: &Career, live: Option<Value>) -> Value {
-    let (live, sim) = match live {
-        Some(v) if v.get("sim").is_some() || v.get("live").is_some() => (v["live"].clone(), v["sim"].clone()),
-        other => (other.unwrap_or(Value::Null), Value::Null),
+    let (live, sim, game) = match live {
+        Some(v) if v.get("sim").is_some() || v.get("live").is_some() => (v["live"].clone(), v["sim"].clone(), v["game"].clone()),
+        other => (other.unwrap_or(Value::Null), Value::Null, Value::Null),
     };
     let next = c.next_night().map(|n| {
         let [home, away] = night::lineup(c, n);
         json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>(), "you_play": night::you_play(n)})
     });
-    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "you_pos": world::YOU_POS, "speed": SPEED})
+    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED})
 }
 
 fn summary(c: &Career) -> Value {
@@ -231,14 +231,26 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     }
     let live_now = live.as_deref().and_then(|t| night::parse_live(t, &id));
     let sim = (n.state == "simulating").then(crate::tools::health::career_progress).flatten();
+    // the game itself (hl.exe: under CrossOver the launcher exits at once while the game boots)
+    let running = n.state == "playing" && crate::sys::game_running();
+    if running && !n.seen {
+        if let Some(nn) = c.night_mut(&n.id) {
+            nn.seen = true;
+        }
+    }
     // stopped: the hidden server's run ended without a result (stopped, failed, the game
     // started, the app closed), or your game closed after the night went live
     let stopped = match n.state.as_str() {
         "simulating" => !sim.as_ref().is_some_and(|p| p["active"].as_bool().unwrap_or(false)),
-        _ => live_now.is_some() && !crate::sys::game_running(),
+        _ => live_now.is_some() && !running,
     };
     if !stopped {
-        return Some(json!({"live": live_now, "sim": sim}));
+        // (the page says the game is starting, being played, or closed without a result)
+        // (the game has been up two minutes and the night never told us it's on: it didn't take)
+        let since = now().saturating_sub(n.started);
+        let missed = n.state == "playing" && running && live_now.is_none() && since > 120;
+        let game = json!({"running": running, "seen": n.seen || running, "since": since, "missed": missed});
+        return Some(json!({"live": live_now, "sim": sim, "game": game}));
     }
     // the night so far (with the part before it, when this try went on from a stop)
     let so_far = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n)).filter(|o| !o.log.is_empty()).map(|o| match (&n.so_far, o.resumed_at) {
@@ -316,9 +328,9 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Repl
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let before: Vec<String> = c.nights.iter().map(|n| n.state.clone()).collect();
+        let before: Vec<(String, bool)> = c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect();
         let live = bring_in(&st, &mut c);
-        if c.nights.iter().map(|n| n.state.clone()).collect::<Vec<_>>() != before {
+        if c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
             if let Err(e) = save::save_to(&save::dir(&c.id), &c) {
                 return err(e);
             }
@@ -433,6 +445,8 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
     n.how = how.into();
     n.starts += 1;
     n.note.clear();
+    n.started = now();
+    n.seen = false;
     Ok(n)
 }
 
@@ -620,7 +634,7 @@ mod tests {
         let mut playing = c.clone();
         playing.night_mut("scrim1").unwrap().state = "playing".into();
         playing.night_mut("scrim1").unwrap().starts = 1;
-        put("playing", view(&playing, Some(json!({"id": "c-20430-1-scrim1-1", "phase": "live", "round": 7, "maxrounds": 12, "half": 2, "overtime": 0, "score": [4, 3]}))));
+        put("playing", view(&playing, Some(json!({"id": "c_20430_1_scrim1_1", "phase": "live", "round": 7, "maxrounds": 12, "half": 2, "overtime": 0, "score": [4, 3]}))));
         // skipped: bots playing it on the hidden server, then stopped after seven rounds
         let mut sim = c.clone();
         {
@@ -629,7 +643,7 @@ mod tests {
             n.how = "skip".into();
             n.starts = 1;
         }
-        let live = json!({"id": "c-20430-1-scrim1-1", "phase": "live", "round": 4, "maxrounds": 12, "half": 1, "overtime": 0, "score": [2, 2]});
+        let live = json!({"id": "c_20430_1_scrim1_1", "phase": "live", "round": 4, "maxrounds": 12, "half": 1, "overtime": 0, "score": [2, 2]});
         let run = json!({"run": {"kind": "career", "phase": "playing", "detail": "Round 5 of 12: 2 - 2", "error": null}, "active": true, "elapsed": 120, "left": 160, "fraction": 0.4});
         put("simulating", view(&sim, Some(json!({"live": live, "sim": run}))));
         {

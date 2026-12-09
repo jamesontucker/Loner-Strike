@@ -118,7 +118,11 @@ new g_RBuyT[LSC_MAXR], g_RBuyCT[LSC_MAXR]
 new g_LscResume[3], bool:g_LscResuming, bool:g_LscResumeMoney
 // cvars a Career night holds where they are: the same named players all match long
 new const LSC_FIX[][] = { "gm_regulars", "0", "gm_clans", "0", "gm_botjoin", "0", "gm_botvotes", "0", "gm_churn", "0",
-	"mp_autoteambalance", "0", "mp_limitteams", "0", "bot_quota_mode", "normal", "bot_join_after_player", "0", "bot_auto_vacate", "0" }
+	"mp_autoteambalance", "0", "mp_limitteams", "0", "bot_quota_mode", "normal", "bot_join_after_player", "0", "bot_auto_vacate", "0",
+	// (a night ends when the match does: no rotation, votes or time limit)
+	"mp_timelimit", "0", "gm_rtv", "0", "gm_modevote", "0", "gm_modevote_every", "0" }
+// the game was started for a Career night (localinfo) that isn't this one: said in chat
+new bool:g_LscMissed
 
 new g_Phase = PH_NONE
 new bool:g_Ready[33], g_ReadyOrder[33], g_ReadyCount
@@ -165,6 +169,8 @@ public plugin_init()
 	g_pPlayers   = register_cvar("gm_scrim_players", "10")
 	g_pPauses    = register_cvar("gm_scrim_pauses", "2")
 	g_pPauseTime = register_cvar("gm_scrim_pausetime", "60")
+	// 1 on a Career night (gamemodes tells the app, which locks Play's controls)
+	set_pcvar_num(register_cvar("gm_scrim_career", "0"), 0)
 
 	register_srvcmd("gm_scrimreload", "srv_reload")
 	register_srvcmd("gm_scrimstatus", "srv_status")
@@ -232,6 +238,7 @@ public plugin_cfg()
 	if (g_Career)
 		return
 	g_Lsc = lsc_load()
+	set_cvar_num("gm_scrim_career", g_Lsc ? 1 : 0)
 	// The Game Mode Menu puts the mode's and the saved settings back at 4 seconds
 	set_task(6.0, "task_begin")
 }
@@ -242,10 +249,14 @@ public plugin_end()
 	restore_money()
 	// the next mode isn't a match (cvars outlive the plugin)
 	set_cvar_num("gm_scrim_phase", 0)
+	set_cvar_num("gm_scrim_career", 0)
 }
 
 public task_begin()
 {
+	// started for a Career night that didn't arrive: nobody should think this is it
+	if (g_LscMissed)
+		set_task(5.0, "task_lsc_missed", TASK_LSC + 2, _, _, "b")
 	load_settings()
 	if (g_Lsc)
 		lsc_begin()
@@ -1742,6 +1753,7 @@ bool:lsc_load()
 	if (!f)
 	{
 		log_amx("[Match] Career night %s: no career_match.ini", want)
+		g_LscMissed = true
 		return false
 	}
 	g_LscId[0] = g_LscKind[0] = 0
@@ -1794,6 +1806,7 @@ bool:lsc_load()
 	if (!equal(g_LscId, want))
 	{
 		log_amx("[Match] Career night %s: career_match.ini is for %s", want, g_LscId)
+		g_LscMissed = true
 		return false
 	}
 	// (playing all rounds: no overtime, and a tie is a tie)
@@ -1850,6 +1863,8 @@ lsc_begin()
 	g_RN = 0
 	set_task(2.0, "task_lsc_add", TASK_LSC, _, _, "b")
 	server_print("[Match] Career night %s (%s): %s vs %s", g_LscId, g_LscKind, g_LscName[0], g_LscName[1])
+	// (the app knows the night took: it's in the game now)
+	lsc_write_live()
 }
 
 // A player by exact name (0: not here)
@@ -1918,7 +1933,13 @@ public task_lsc_add()
 	}
 	lsc_fix_cvars()
 	if (!lsc_missing())
+	{
+		// (all in: the quota is the night's players, so nothing adds a stranger or takes one out)
+		new want = g_LscBotN[0] + g_LscBotN[1]
+		if (get_cvar_num("bot_quota") != want)
+			set_cvar_num("bot_quota", want)
 		return
+	}
 	if (++g_LscAdds > 10)
 	{
 		if (g_LscAdds == 11)
@@ -2084,6 +2105,7 @@ lsc_new_round()
 	g_ClutchBy[1] = g_ClutchBy[2] = 0
 	g_ClutchVs[1] = g_ClutchVs[2] = 0
 	g_Why = WHY_NONE
+	lsc_fix_cvars()
 	// (everyone on a team has a line, kills or not)
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
@@ -2295,6 +2317,12 @@ lsc_round_end(CsTeams:side)
 		else
 			g_StK3[i]++
 	}
+}
+
+public task_lsc_missed()
+{
+	if (g_Phase == PH_WARMUP)
+		msg(0, "SC_CAREER_MISSED")
 }
 
 public task_lsc_result()

@@ -893,6 +893,7 @@ SC_HUD_WARMUP_WAIT_MORE = Warmup: %d/%d ready^nType /ready^nWaiting for: %s and 
 SC_HUD_CAREER_JOIN = %s vs %s^nWaiting for %d more to join
 SC_HUD_CAREER_READY = %s vs %s^nType /ready to start. It starts by itself in %d s.
 SC_CAREER_OVER = The match is over. The result is waiting in Loner-Strike.
+SC_CAREER_MISSED = This isn't your Career night: its setup didn't reach the game. Quit, then press Play again in Loner-Strike.
 SC_VOTE_TITLE = You won the knife round.^nPick your side:
 SC_STAY_CT = Stay CT
 SC_STAY_T = Stay T

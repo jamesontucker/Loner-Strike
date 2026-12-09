@@ -197,6 +197,10 @@ pub struct Night {
     pub starts: u32,
     /// how it's being played now ("play", "watch", "skip")
     pub how: String,
+    /// when this try was started (unix seconds), and whether the game itself (hl.exe, not a
+    /// launcher like CrossOver's, which exits at once) has been seen running since
+    pub started: u64,
+    pub seen: bool,
     /// the night so far, when it stopped before the end (a crash, the game closed, the
     /// simulation stopped): it goes on from there (the crash rule)
     pub so_far: Option<Outcome>,

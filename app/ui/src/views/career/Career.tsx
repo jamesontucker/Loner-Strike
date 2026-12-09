@@ -8,7 +8,7 @@ import { gameLanguage, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
 type Tab = "week" | "locker" | "result";
@@ -221,7 +221,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         <SectionHead title={t("tabs.week")} />
         <div className="career-nights">
           {c.nights.map((n) => (
-            <NightCard key={n.id} c={c} n={n} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
+            <NightCard key={n.id} c={c} n={n} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
           ))}
         </div>
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
@@ -235,13 +235,16 @@ function rulesLine(n: Night) {
   return n.playall ? tr("career:night.rulesScrim", { rounds: n.maxrounds }) : tr("career:night.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
 }
 
-function NightCard({ c, n, isNext, live, sim, speed, waiting, setView, openTab }: { c: CareerData; n: Night; isNext: boolean; live: Live | null; sim: Sim | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
+function NightCard({ c, n, isNext, live, sim, game, speed, waiting, setView, openTab }: { c: CareerData; n: Night; isNext: boolean; live: Live | null; sim: Sim | null; game: GameNow | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
   const { t } = useT("career");
   const toast = useToast();
   const ask = useConfirm();
   const { run, busy } = useActions();
   const { state } = useGameState();
-  const gameOpen = !!state && (state.online || !!state.game_open);
+  // the game itself, as the app sees it (hl.exe: CrossOver's launcher exits at once while the game
+  // boots); "closed" only once it was seen and is gone, or nothing came up within five minutes
+  const gameOpen = !!game?.running || (!!state && (state.online || !!state.game_open));
+  const booting = !gameOpen && !game?.seen && (game?.since ?? Infinity) < 300;
   const vs = c.others.find((o) => o.id === n.vs);
   const key = `career:start:${c.id}`;
   const starting = busy(key);
@@ -305,8 +308,12 @@ function NightCard({ c, n, isNext, live, sim, speed, waiting, setView, openTab }
         <div className="career-playing" aria-live="polite">
           <p className="career-live-tag">{n.how === "watch" ? t("night.watching") : t("night.playing")}</p>
           {live && live.phase === "live" ? <p className="career-live-score">{t("night.liveScore", { round: live.round + 1, max: live.maxrounds, us: live.score[0], them: live.score[1] })}</p> : live ? <p>{t("night.liveWarmup")}</p> : null}
-          {gameOpen ? (
+          {game?.missed ? (
+            <p className="career-warn" role="alert">{t("night.missed")}</p>
+          ) : gameOpen ? (
             <p className="muted">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>
+          ) : booting ? (
+            <p className="muted" aria-busy="true"><span className="spinner" aria-hidden="true" /> {t("night.gameStarting")}</p>
           ) : (
             <>
               <p className="career-warn">{t("night.noResult")}</p>
