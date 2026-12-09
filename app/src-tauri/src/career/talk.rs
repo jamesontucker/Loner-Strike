@@ -79,7 +79,7 @@ pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: 
             human: "you".into(),
             history: history.iter().rev().take(6).rev().map(|h| crate::smartchat::reply::plain(h, 120)).collect(),
             context: json!({"place": "the clan's IRC channel", "clan": c.clan.name, "week": c.week}).as_object().cloned().unwrap_or_default(),
-            traits: crate::smartchat::reply::plain(&format!("{} {}, {} years old, plays {}", p.traits, p.region, p.age, p.pos), 160),
+            traits: crate::smartchat::reply::plain(&format!("{} {}, {}, {} years old, plays {}", p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
             relation: if p.clan == c.clan.id { "clanmate".into() } else { "rival".into() },
             events,
             rude: true,

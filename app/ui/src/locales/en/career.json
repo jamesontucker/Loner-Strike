@@ -139,7 +139,7 @@
       "entry": "First through the door on T. Takes the opening duel.",
       "awp": "Holds the long angle. One per team, the same player every round.",
       "lurk": "Works the other side of the map alone. Catches rotations.",
-      "support": "Flashes and smokes for the entry, and trades his death.",
+      "support": "Flashes and smokes for the entry, and trades the entry's death.",
       "anchor": "Holds a site alone on CT; the second rifle behind the entry on T."
     },
     "stats": "Numbers",
@@ -356,7 +356,10 @@
       "nerve": "{{name}} stays calmer in close rounds now. (Nerve +1)",
       "teamwork": "{{name}} is calling out more and trading better. (Teamwork +1)",
       "utility": "{{name}} is landing his grenades better. (Utility +1)",
-      "slower": "{{name}} says the beta was better. His reflexes agree. (Reflexes -1)"
+      "slower": "{{name}} says the beta was better. His reflexes agree. (Reflexes -1)",
+      "aim_f": "{{name}} is hitting shots she didn't hit a month ago. (Aim +1)",
+      "utility_f": "{{name}} is landing her grenades better. (Utility +1)",
+      "slower_f": "{{name}} says the beta was better. Her reflexes agree. (Reflexes -1)"
     },
     "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening",
     "noServer": "200 ping on their server again. i shot first i swear",
@@ -467,7 +470,8 @@
       "say": {
         "0": "{{us}}-{{them}}",
         "1": "{{blamed}} died first {{od}} times. FIRST",
-        "2": "we play 4v5 every round he does that"
+        "2": "we play 4v5 every round he does that",
+        "2_f": "we play 4v5 every round she does that"
       },
       "choices": {
         "0": {
@@ -476,7 +480,8 @@
         },
         "1": {
           "label": "you trade him then. thats your job",
-          "reply": "wow. ok. wow"
+          "reply": "wow. ok. wow",
+          "label_f": "you trade her then. thats your job"
         },
         "2": {
           "label": "both of you, go eat something",
@@ -725,9 +730,9 @@
     "nightMatchLost": "Lost to {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
     "nightMatchTied": "Drew with {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
     "youCarried": "You dropped {{k}} on {{vsName}}. The boss can play",
-    "kickedMate": "You kicked {{name}}, his duo",
-    "kickedTold": "You kicked him out. At least you told him",
-    "kickedUntold": "You kicked him out by changing the topic",
+    "kickedMate": "You kicked out {{name}}, my duo partner",
+    "kickedTold": "You kicked me out. At least you told me",
+    "kickedUntold": "You kicked me out by changing the topic",
     "goalMet": "The season met what the clan expected",
     "goalMissed": "The season fell short of what the clan expected"
   },
@@ -844,12 +849,16 @@
     "known": {
       "unknown": "What people say about him: rough guesses.",
       "report": "From the report: closer, still not exact.",
-      "seen": "You saw him play: these are his real numbers."
+      "seen": "You saw him play: these are his real numbers.",
+      "unknown_f": "What people say about her: rough guesses.",
+      "seen_f": "You saw her play: these are her real numbers."
     },
     "cond": {
       "starter": "Only joins if he starts.",
       "awp": "Only joins as the AWPer.",
-      "fee": "Wants ${{fee}} for his cable bill."
+      "fee": "Wants ${{fee}} for his cable bill.",
+      "starter_f": "Only joins if she starts.",
+      "fee_f": "Wants ${{fee}} for her cable bill."
     },
     "lines": {
       "0": "lf clan. have mic. have own server (its my brothers)",
@@ -870,8 +879,11 @@
       "great": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign him before somebody else does.",
       "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
       "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse.",
-      "reopen": "*** tryouts are open again. need {{need}}. #findclan is busy"
-    }
+      "reopen": "*** tryouts are open again. need {{need}}. #findclan is busy",
+      "great_f": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign her before somebody else does.",
+      "rough_f": "{{name}} went {{k}}-{{d}} in the tryout. She blamed her mouse. It was a nice mouse."
+    },
+    "sign_f": "Sign her"
   },
   "scout": {
     "title": "Scouting: {{clan}}",
@@ -1005,7 +1017,14 @@
     "left_one": "{{count}} point left.",
     "left_other": "{{count}} points left.",
     "over_one": "{{count}} point over the budget.",
-    "over_other": "{{count}} points over the budget."
+    "over_other": "{{count}} points over the budget.",
+    "add_f": "Bring her to tryouts",
+    "gender": "Player",
+    "genders": {
+      "any": "Let the career's slider decide",
+      "m": "Man",
+      "f": "Woman"
+    }
   },
   "recordings": {
     "title": "Recordings",
@@ -1204,9 +1223,13 @@
       "taunt": {
         "0": "can't wait for {{map}}. i know every call you're about to make",
         "1": "still running the same stuff? we'll be ready",
-        "2": "tell your entry i said hi. he still peeks the same corner"
-      }
-    }
+        "2": "tell your entry i said hi. still peeking the same corner?"
+      },
+      "mateSad_f": "that sucks. she was my duo",
+      "mateAngry_f": "you didn't even tell her? that's cold"
+    },
+    "tell_f": "Tell her first",
+    "note_f": "Telling her is kinder: her friends take it better, and she's less likely to hold a grudge. Some kicked players are never seen again. Some join another clan in your league, and remember everything, including your strats."
   },
   "takeover": {
     "title": "Or take over a clan",
@@ -1268,5 +1291,13 @@
         "notLast": "last. great. just great"
       }
     }
+  },
+  "people": {
+    "title": "Players",
+    "note": "How many of the players the world makes are women: candidates, other clans, everyone not written into the story. Clan chat, AI Conversation and the texts follow it.",
+    "slider": "Men to women",
+    "men": "Men",
+    "women": "Women",
+    "value": "{{women}}% women, {{men}}% men"
   }
 }

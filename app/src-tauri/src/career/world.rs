@@ -190,6 +190,12 @@ pub const MAP_POOL: &[&str] = &["de_dust2", "de_inferno", "de_aztec", "de_cbble"
 
 /// Your own starting position and the slot you take in the five.
 pub const YOU_POS: &str = "anchor";
+/// The people with written bios and lines keep the gender they were written with (people.rs)
+pub const WRITTEN: &[(&str, &str)] = &[
+    ("leek", "m"), ("nap", "m"), ("celery", "f"), ("squishy", "m"), ("ethan", "m"),
+    ("lawnchair", "m"), ("clamp", "m"), ("kevin", "m"), ("radiator", "m"), ("soggy", "m"),
+    ("kiuas", "m"), ("loyly", "m"), ("sisu", "m"), ("vihta", "m"), ("tonttu", "m"),
+];
 /// Who sits out when you play: the bench player (Ethan007 at the start).
 pub const BENCH: &str = "ethan";
 

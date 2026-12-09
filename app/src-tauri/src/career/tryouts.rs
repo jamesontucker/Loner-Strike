@@ -221,6 +221,7 @@ pub fn reopen(c: &mut Career) -> bool {
     c.extra.insert("tryoutBatch".into(), json!(batch));
     let fresh = candidates(c);
     c.players.extend(fresh);
+    super::people::assign_genders(c);
     let posts: Vec<(String, u32)> = c.players.iter().filter(|p| p.clan == TRIAL).map(|p| (p.id.clone(), p.extra.get("line").and_then(|v| v.as_u64()).unwrap_or(0) as u32)).collect();
     super::story::say(c, "#clan", "*", "tryouts.irc.reopen", json!({"need": NEED.saturating_sub(signed(c))}), "");
     for (id, line) in posts {
@@ -318,7 +319,8 @@ pub fn after_tryout(c: &mut Career, n: &Night, o: &super::save::Outcome) {
     }
     let (k, d) = line.map(|l| (l.k, l.d)).unwrap_or((0, 0));
     let key = if k >= d + 4 { "tryouts.irc.great" } else if d > k + 4 { "tryouts.irc.rough" } else { "tryouts.irc.fine" };
-    super::story::say(c, "#clan", "*", key, json!({"name": name, "k": k, "d": d, "us": o.score[0], "them": o.score[1]}), &n.id);
+    let g = c.player(&who).map(|p| super::people::gender(p).to_string()).unwrap_or_default();
+    super::story::say(c, "#clan", "*", key, json!({"name": name, "k": k, "d": d, "us": o.score[0], "them": o.score[1], "g": g}), &n.id);
 }
 
 /// A new own clan's first lines: the empty channel, and the candidates' posts in #findclan

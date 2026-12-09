@@ -464,7 +464,7 @@ test("Consequences: picked at the start, Hardcore warned about", async ({ page }
   await shot(page, "fate-first");
   await page.getByRole("button", { name: "Start a career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore", pace: "own" }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore", pace: "own", women: 10 }]);
 });
 
 test("Relaxed: a lost night can be replayed, and a stopped night start over", async ({ page }) => {
@@ -568,7 +568,7 @@ test("Real time: picked at the start with your nights and time", async ({ page }
   await shot(page, "clock-first");
   await page.getByRole("button", { name: "Start a career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "realtime", nights: [0, 3, 5], minute: 1200 }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "realtime", nights: [0, 3, 5], minute: 1200, women: 10 }]);
 });
 
 test("Real time: a match night days away is closed; the scrim any time; the panel", async ({ page }) => {
@@ -667,11 +667,24 @@ test("take over a clan: the league's clans with what they expect, then Night Shi
   await shot(page, "takeover-pick");
   await ns.getByRole("button", { name: "Take over Night Shift" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own" }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own", women: 10 }]);
   await expect(page.getByRole("heading", { name: "Night Shift", level: 1 })).toBeVisible();
   await tab(page, "League").click();
   await expect(page.locator(".career-expect")).toContainText("This season the clan expects:");
   await tab(page, "Locker room").click();
   await expect(page.locator(".career-irc-log")).toContainText("you are now the captain of Night Shift");
   await shot(page, "takeover-locker");
+});
+
+test("the Men to Women slider goes with the new career", async ({ page }) => {
+  const c = career(VIEWS(), "none");
+  await open(page, { section: "career", handle: c.handle });
+  const slider = page.getByRole("slider", { name: "Men to women" });
+  await expect(page.locator(".career-slider output")).toHaveText("10% women, 90% men");
+  await slider.fill("50");
+  await expect(page.locator(".career-slider output")).toHaveText("50% women, 50% men");
+  await shot(page, "people-slider");
+  await page.getByRole("button", { name: "Start a career" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "own", women: 50 }]);
 });

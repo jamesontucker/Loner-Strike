@@ -714,6 +714,8 @@ struct NewReq {
     roster: String,
     /// kind "takeover": the league clan you take over (takeover.rs)
     clan: String,
+    /// the Men <-> Women slider: the share of women among the players the world makes (0-100)
+    women: Option<u8>,
     /// Relaxed / Standard / Hardcore (plan 9.4; empty: Standard)
     consequences: String,
     /// "own" or "realtime" (plan 9.4b), and Real time's nights (0 Sunday .. 6 Saturday) and time
@@ -773,6 +775,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         }
         let mut c = c;
         c.consequences = level.clone();
+        c.extra.insert("women".into(), json!(req.women.unwrap_or(people::DEFAULT_WOMEN).min(100)));
+        // (the pre-made world's people got none yet: given now, by the slider)
+        for p in c.players.iter_mut() {
+            p.extra.remove("g");
+        }
+        people::assign_genders(&mut c);
         if let Err(e) = pace::set_up(&mut c, &req.pace, &req.nights, req.minute.unwrap_or(pace::DEFAULT_MINUTE)) {
             return err(e);
         }
@@ -1130,6 +1138,7 @@ async fn api_import(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
             Ok(d) => d,
             Err(e) => return err(e),
         };
+        people::assign_genders(&mut c);
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "import", "as": req.into, "done": done}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => {
@@ -1261,6 +1270,7 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
         return Err(e);
     }
     takeover::set_goal(c);
+    people::assign_genders(c);
     let gone = people::leave(c);
     if !gone.is_empty() || tryouts::signed(c) < tryouts::NEED {
         tryouts::reopen(c);

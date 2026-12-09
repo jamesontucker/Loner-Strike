@@ -91,7 +91,8 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
         return Err(crate::i18n::Msg::new("career.nightOn", "A night is on right now. Wait for it to end.").en());
     }
     let night = c.nights.iter().rev().find(|n| n.state == "done").map(|n| n.id.clone()).unwrap_or_default();
-    let a = json!({"name": p.name});
+    // ("g": the page says him or her)
+    let a = json!({"name": p.name, "g": super::people::gender(&p)});
     // how it happened
     if told {
         super::story::say(c, who, "you", "kick.irc.tellYou", a.clone(), &night);

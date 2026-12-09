@@ -334,3 +334,8 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-take-top h3 { margin: 0; }
 .career-expect { border-left: 4px solid var(--signal); }
 .career-expect p { margin: 0 0 4px; }
+
+/* The Men <-> Women slider (people.rs) */
+.career-slider { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.career-slider input[type="range"] { flex: 1; min-width: 160px; max-width: 420px; accent-color: var(--signal); }
+.career-slider output { flex-basis: 100%; }

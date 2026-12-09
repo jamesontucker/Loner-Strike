@@ -207,6 +207,45 @@ fn grow(p: &mut Player) -> Option<&'static str> {
     })
 }
 
+/// The share of women among the players the world makes (the Men <-> Women slider), percent
+pub const DEFAULT_WOMEN: u8 = 10;
+
+pub fn women_share(c: &Career) -> u8 {
+    c.extra.get("women").and_then(|v| v.as_u64()).map(|v| v.min(100) as u8).unwrap_or(DEFAULT_WOMEN)
+}
+
+/// "f" or "m" (players from before the slider: "m")
+pub fn gender(p: &Player) -> &str {
+    match p.extra.get("g").and_then(|v| v.as_str()) {
+        Some("f") => "f",
+        _ => "m",
+    }
+}
+
+/// Gives everyone without one a gender: the written people as written (world.rs), everyone else
+/// by the career's share, seeded per player (so it never changes once given)
+pub fn assign_genders(c: &mut Career) {
+    let share = women_share(c) as u32;
+    let id = c.id.clone();
+    for p in c.players.iter_mut().filter(|p| p.extra.get("g").is_none()) {
+        let g = match super::world::WRITTEN.iter().find(|(w, _)| *w == p.id) {
+            Some((_, g)) => *g,
+            None => {
+                let mut h: u32 = 2166136261;
+                for b in id.bytes().chain(b"/g/".iter().copied()).chain(p.id.bytes()) {
+                    h = (h ^ b as u32).wrapping_mul(16777619);
+                }
+                if (h ^ (h >> 16)) % 100 < share {
+                    "f"
+                } else {
+                    "m"
+                }
+            }
+        };
+        p.extra.insert("g".into(), serde_json::json!(g));
+    }
+}
+
 /// The clan id of players who left yours (they stay in the save: what they remember stays)
 pub const LEFT: &str = "left";
 
@@ -333,5 +372,27 @@ mod tests {
         let all = c.players.iter().filter(|p| p.clan == me).count();
         assert_eq!(starters, all.min(super::super::tryouts::NEED));
     }
-}
 
+    #[test]
+    fn the_slider_gives_genders_and_the_written_keep_theirs() {
+        for (share, want) in [(0u8, "m"), (100u8, "f")] {
+            let mut c = super::super::new_career("c-1", "cstrike", 1);
+            c.extra.insert("women".into(), serde_json::json!(share));
+            assign_genders(&mut c);
+            assert_eq!(gender(c.player("celery").unwrap()), "f", "written as she is");
+            assert_eq!(gender(c.player("leek").unwrap()), "m");
+            let made: Vec<&str> = c.players.iter().filter(|p| !super::super::world::WRITTEN.iter().any(|(w, _)| *w == p.id)).map(gender).collect();
+            assert!(!made.is_empty() && made.iter().all(|g| *g == want), "share {share}");
+        }
+        // about the share, and never changing once given
+        let mut c = super::super::new_career("c-2", "cstrike", 1);
+        c.extra.insert("women".into(), serde_json::json!(50));
+        assign_genders(&mut c);
+        let first: Vec<String> = c.players.iter().map(|p| gender(p).to_string()).collect();
+        let women = first.iter().filter(|g| *g == "f").count();
+        assert!(women > 5 && women < c.players.len() - 5, "{women} of {}", c.players.len());
+        c.extra.insert("women".into(), serde_json::json!(0));
+        assign_genders(&mut c);
+        assert_eq!(c.players.iter().map(|p| gender(p).to_string()).collect::<Vec<_>>(), first);
+    }
+}

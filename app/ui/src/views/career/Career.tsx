@@ -174,7 +174,7 @@ export default function Career() {
 
 type StartWith = NewClan | { roster: string } | { takeover: string };
 type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
-type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number };
+type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number };
 type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
 const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
 const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
@@ -189,11 +189,12 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
   const [time, setTime] = useState("19:30");
   const minute = (() => { const [h, m] = time.split(":").map(Number); return (h || 0) * 60 + (m || 0); })();
   const paceOk = pace === "own" || (nights.length >= 1 && nights.length <= 3);
+  const [women, setWomen] = useState(10);
   const [world, setWorld] = useState<TakeOption[] | null>(null);
   useEffect(() => {
     getJson<{ clans: TakeOption[] }>("/api/career/world").then((r) => setWorld(Array.isArray(r?.clans) ? r.clans : [])).catch(() => setWorld([]));
   }, []);
-  const start = (own?: StartWith) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute } : { consequences: level, pace });
+  const start = (own?: StartWith) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute, women } : { consequences: level, pace, women });
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
@@ -244,6 +245,15 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
             {!paceOk && <p className="career-warn">{t("clock.pickNights")}</p>}
           </div>
         )}
+      </section>
+      <section className="career-first-fate career-people-pick">
+        <SectionHead title={t("people.title")} note={t("people.note")} />
+        <div className="career-slider">
+          <span>{t("people.men")}</span>
+          <input type="range" min={0} max={100} step={5} value={women} aria-label={t("people.slider")} aria-valuetext={t("people.value", { women, men: 100 - women })} onChange={(e) => setWomen(Number(e.target.value))} />
+          <span>{t("people.women")}</span>
+          <output className="muted">{t("people.value", { women, men: 100 - women })}</output>
+        </div>
       </section>
       <div className="career-first-choices">
         <section className="panel career-first-choice">
@@ -339,6 +349,9 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
     </div>
   );
 }
+
+/** A text about one player, as he or she: the key's "_f" text for a woman, when it has one */
+const gk = (key: string, g?: unknown) => (g === "f" && hasText(`${key}_f`, "career") ? `${key}_f` : key);
 
 /** A weekday's name in the page's language (0 Sunday) */
 const weekday = (d: number) => fmtDate(new Date(Date.UTC(2026, 10, 1 + d, 12)), { weekday: "long", timeZone: "UTC" });
@@ -849,7 +862,7 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
       if (!text || !to) return;
       const history = lines.slice(-6).map((m) => `<${nickOf(c, m.who)}> ${tr(`career:${m.key}`, m.args as Record<string, string>)}`);
       const memories = (c.players.find((p) => p.id === to)?.memories ?? []).slice(-4).map(memoryText);
-      const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(`events.${here.e.id}.choices.${k}.label`, here.e.args as Record<string, string>)) : [];
+      const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(gk(`events.${here.e.id}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)) : [];
       const r = await postJson<(View & { counted?: number | null }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       setTyped("");
@@ -887,7 +900,7 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
             {Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => (
               <button key={k} type="button" className="career-irc-choice" disabled={sending} onClick={() => answer(here.i, k)}>
                 <span className="career-irc-n" aria-hidden="true">{sending ? <span className="spinner" /> : k + 1}</span>
-                {sending ? t("locker.sending") : t(`events.${here.e.id}.choices.${k}.label`, here.e.args as Record<string, string>)}
+                {sending ? t("locker.sending") : t(gk(`events.${here.e.id}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)}
               </button>
             ))}
           </div>
@@ -921,7 +934,7 @@ function nickOf(c: CareerData, who: string) {
 
 function LogLine({ m, c, chan, pick }: { m: Message; c: CareerData; chan: string; pick: (id: string) => void }) {
   const { t } = useT("career");
-  const text = t(m.key, { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
+  const text = t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
   if (m.who === "*") {
     return (
       <p className="career-irc-line system">
@@ -992,11 +1005,11 @@ function Person({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View
         <div className="career-kick" role="group" aria-label={t("kick.open", { name: p.name })}>
           <p>{t("kick.how", { name: p.name })}</p>
           <div className="row">
-            <BusyButton className="btn danger" busy={busy(key)} label={t("kick.tell")} busyLabel={t("kick.kicking")} onClick={() => kick(true)} />
+            <BusyButton className="btn danger" busy={busy(key)} label={t(gk("kick.tell", p.g))} busyLabel={t("kick.kicking")} onClick={() => kick(true)} />
             <button type="button" className="btn danger" disabled={busy(key)} onClick={() => kick(false)}>{t("kick.topic")}</button>
             <button type="button" className="btn" disabled={busy(key)} onClick={() => setKicking(false)}>{t("first.cancel")}</button>
           </div>
-          <p className="muted">{t("kick.note")}</p>
+          <p className="muted">{t(gk("kick.note", p.g))}</p>
         </div>
       )}
     </div>
@@ -1467,7 +1480,7 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
                   </div>
                   <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
                   <p className="career-cand-line">&ldquo;{t(`tryouts.lines.${p.line ?? 0}`)}&rdquo;</p>
-                  {cond && <p className="career-cand-cond">{t(`tryouts.cond.${cond}`, { fee: info.fee })}</p>}
+                  {cond && <p className="career-cand-cond">{t(gk(`tryouts.cond.${cond}`, p.g), { fee: info.fee })}</p>}
                   {known === "seen" ? (
                     STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} />)
                   ) : (
@@ -1478,11 +1491,11 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
                   )}
                   {known === "report" && p.report && <p className="muted">{t("tryouts.reportLine", { best: t(`lineup.${p.report.best}`).toLowerCase(), worst: t(`lineup.${p.report.worst}`).toLowerCase() })}</p>}
                   {p.tryout && <p className="career-cand-tryout">{t("tryouts.tryoutLine", { k: p.tryout.k, d: p.tryout.d, us: p.tryout.score[0], them: p.tryout.score[1] })}</p>}
-                  <p className="muted career-cand-known">{t(`tryouts.known.${known}`)}</p>
+                  <p className="muted career-cand-known">{t(gk(`tryouts.known.${known}`, p.g))}</p>
                   <div className="row">
                     {known === "unknown" && <BusyButton className="btn" busy={busyAny("report")} label={t("tryouts.report")} busyLabel={t("night.saving")} onClick={() => act(p, "report")} />}
                     {known !== "seen" && <BusyButton className="btn" busy={busyAny("night")} label={t("tryouts.night")} busyLabel={t("tryouts.settingUp")} disabled={!!tryoutOn} onClick={() => act(p, "night")} />}
-                    <BusyButton className="btn primary" busy={busyAny("sign")} label={t("tryouts.sign")} busyLabel={t("night.saving")} disabled={mine.length >= info.max} onClick={() => act(p, "sign")} />
+                    <BusyButton className="btn primary" busy={busyAny("sign")} label={t(gk("tryouts.sign", p.g))} busyLabel={t("night.saving")} disabled={mine.length >= info.max} onClick={() => act(p, "sign")} />
                   </div>
                 </article>
               );
@@ -1898,11 +1911,11 @@ const SKILLS = ["aim", "reflexes", "nerve", "teamwork", "utility"] as const;
  *  your tryouts */
 function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; busy?: boolean }) {
   const { t } = useT("career");
-  const [p, setP] = useState({ name: "", country: "us", age: 20, pos: "entry", gun: "ak47", bio: "", stats: { aim: 68, reflexes: 68, nerve: 68, teamwork: 68, utility: 68, aggression: 50 } });
+  const [p, setP] = useState({ name: "", country: "us", age: 20, pos: "entry", gun: "ak47", gender: "", bio: "", stats: { aim: 68, reflexes: 68, nerve: 68, teamwork: 68, utility: 68, aggression: 50 } });
   const used = SKILLS.reduce((n, k) => n + p.stats[k], 0);
   const left = BUDGET - used;
   const setStat = (k: keyof typeof p.stats, v: number) => setP((x) => ({ ...x, stats: { ...x.stats, [k]: v } }));
-  const file = () => ({ format: "lsplayer", version: 1, name: p.name.trim(), country: p.country, age: p.age, pos: p.pos, gun: p.gun, traits: "", bio: p.bio, pitch: 100, stats: p.stats });
+  const file = () => ({ format: "lsplayer", version: 1, name: p.name.trim(), country: p.country, age: p.age, pos: p.pos, gun: p.gun, traits: "", bio: p.bio, pitch: 100, stats: p.stats, gender: p.gender });
   const ok = p.name.trim().length >= 2 && left >= 0;
   return (
     <section className="panel career-make">
@@ -1913,6 +1926,7 @@ function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; busy?: bo
         <label><span>{t("first.region")}</span><select value={p.country} onChange={(e) => setP({ ...p, country: e.target.value })}>{REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}</select></label>
         <label><span>{t("make.age")}</span><input type="number" min={13} max={60} value={p.age} onChange={(e) => setP({ ...p, age: Number(e.target.value) || 20 })} /></label>
         <label><span>{t("make.pos")}</span><select value={p.pos} onChange={(e) => setP({ ...p, pos: e.target.value, gun: e.target.value === "awp" ? "awp" : p.gun === "awp" ? "ak47" : p.gun })}>{["entry", "awp", "support", "lurk", "anchor"].map((x) => <option key={x} value={x}>{t(`lineup.pos.${x}`)}</option>)}</select></label>
+        <label><span>{t("make.gender")}</span><select value={p.gender} onChange={(e) => setP({ ...p, gender: e.target.value })}>{["", "m", "f"].map((g) => <option key={g} value={g}>{t(`make.genders.${g || "any"}`)}</option>)}</select></label>
         <label><span>{t("make.gun")}</span><select value={p.gun} onChange={(e) => setP({ ...p, gun: e.target.value })}>{["ak47", "m4a1", "awp", "mp5", "galil", "famas", "deagle"].map((g) => <option key={g} value={g}>{g}</option>)}</select></label>
         <label className="career-make-bio"><span>{t("make.bio")}</span><input value={p.bio} maxLength={240} onChange={(e) => setP({ ...p, bio: e.target.value })} placeholder={t("make.bioPlaceholder")} /></label>
       </div>
@@ -1928,7 +1942,7 @@ function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; busy?: bo
       <p className={left < 0 ? "career-warn" : "muted"}>{left < 0 ? t("make.over", { count: -left }) : t("make.left", { count: left })}</p>
       <div className="row">
         <button className="btn" disabled={!ok} onClick={() => saveFile(`${p.name.trim().replace(/[^A-Za-z0-9_-]/g, "") || "player"}.lsplayer`, file())}>{t("make.save")}</button>
-        {onAdd && <BusyButton className="btn primary" busy={!!busy} label={t("make.add")} busyLabel={t("night.saving")} disabled={!ok} onClick={() => onAdd(JSON.stringify(file()))} />}
+        {onAdd && <BusyButton className="btn primary" busy={!!busy} label={t(gk("make.add", p.gender))} busyLabel={t("night.saving")} disabled={!ok} onClick={() => onAdd(JSON.stringify(file()))} />}
       </div>
     </section>
   );

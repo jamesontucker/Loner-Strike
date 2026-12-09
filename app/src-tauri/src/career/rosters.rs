@@ -34,6 +34,8 @@ pub struct PlayerFile {
     pub bio: String,
     pub pitch: u8,
     pub stats: Stats,
+    /// "f" or "m" ("" : the career's Men <-> Women slider decides)
+    pub gender: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -96,6 +98,9 @@ pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, Strin
     if !f.bio.trim().is_empty() {
         p.extra.insert("bio".into(), json!(f.bio.chars().filter(|c| !c.is_control()).take(240).collect::<String>()));
     }
+    if f.gender == "f" || f.gender == "m" {
+        p.extra.insert("g".into(), json!(f.gender));
+    }
     p.extra.insert("custom".into(), json!(true));
     Ok(p)
 }
@@ -114,6 +119,7 @@ pub fn player_file(p: &Player) -> PlayerFile {
         bio: p.extra.get("bio").and_then(|v| v.as_str()).unwrap_or("").into(),
         pitch: p.pitch,
         stats: p.stats.clone(),
+        gender: super::people::gender(p).into(),
     }
 }
 
@@ -227,7 +233,7 @@ mod tests {
     use super::*;
 
     fn pf(name: &str, aim: u8) -> PlayerFile {
-        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 } }
+        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new() }
     }
 
     #[test]

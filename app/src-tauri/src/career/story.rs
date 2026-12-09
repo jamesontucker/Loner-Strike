@@ -114,10 +114,12 @@ pub fn grew(c: &mut Career, changes: &[(String, &'static str, i32)], night: &str
             continue;
         }
         let name = p.name.clone();
+        // (the page words it as he or she: "g" picks the _f text when there's one)
+        let g = super::people::gender(p).to_string();
         match *what {
             "satOut" => say(c, "#clan", id, "irc.satOut", json!({}), night),
-            "slower" => say(c, "#clan", "*", "irc.grew.slower", json!({"name": name}), night),
-            "aim" | "reflexes" | "nerve" | "teamwork" | "utility" => say(c, "#clan", "*", &format!("irc.grew.{what}"), json!({"name": name}), night),
+            "slower" => say(c, "#clan", "*", "irc.grew.slower", json!({"name": name, "g": g}), night),
+            "aim" | "reflexes" | "nerve" | "teamwork" | "utility" => say(c, "#clan", "*", &format!("irc.grew.{what}"), json!({"name": name, "g": g}), night),
             _ => {}
         }
     }
@@ -237,7 +239,8 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
             // the one who died first most often takes the blame from the night's best
             let blamed = bots.iter().filter(|b| b.id != best.id).max_by_key(|b| (b.od, b.d)).copied();
             if let Some(b) = blamed {
-                ask(c, "afterLoss", &best.id, "#clan", json!({"blamed": b.name, "blamedId": b.id, "od": b.od, "us": us, "them": them}), &nid);
+                let g = c.player(&b.id).map(|p| super::people::gender(p).to_string()).unwrap_or_default();
+                ask(c, "afterLoss", &best.id, "#clan", json!({"blamed": b.name, "blamedId": b.id, "od": b.od, "us": us, "them": them, "g": g}), &nid);
             }
         }
         // their best in #find-a-scrim

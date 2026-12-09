@@ -24,6 +24,8 @@ export type Player = {
   tryout?: { k: number; d: number; hs: number; rounds: number; score: [number, number] };
   bench: boolean;
   memories: Memory[];
+  /** "f" or "m" (people.rs: the Men <-> Women slider) */
+  g?: "f" | "m";
   /** left your clan (people.rs, kick.rs), or back for revenge in another clan (kick.rs) */
   left?: { season: string; year: number; why: string };
   grudge?: { clan: string; site: number | null; season: string; year: number };
