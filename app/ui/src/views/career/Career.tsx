@@ -7,7 +7,7 @@ import { gameLanguage, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Career as CareerData, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
 type Tab = "week" | "locker" | "result";
@@ -46,7 +46,7 @@ export default function Career() {
 
   const loadList = useCallback(async () => {
     try {
-      const r = await getJson<{ careers: Summary[] } | { error: string }>("/api/career");
+      const r = await getJson<{ careers: Summary[] } | Fail>("/api/career");
       if (failed(r)) return setError(r.error);
       setError("");
       const careers = Array.isArray(r.careers) ? r.careers : [];
@@ -197,7 +197,7 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
         ariaLabel={t("header.switch")}
         className="btn"
         groups={[
-          { items: list.map((s) => ({ label: `${s.clan} (${s.id})`, pressed: s.id === c.id, on: () => pick(s.id) })) },
+          { items: list.map((s) => ({ label: `${s.clan}: ${t("header.when", { year: s.year, week: s.week })}`, pressed: s.id === c.id, on: () => pick(s.id) })) },
           { items: [
             { label: t("header.newCareer"), on: start, busy: busy("career:new"), busyLabel: t("first.starting") },
             { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy("career:delete"), busyLabel: t("header.deleting") },
