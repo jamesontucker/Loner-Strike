@@ -18234,7 +18234,8 @@ bool:orders_there(id)
 // True when the line waits for the model
 bool:orders_ask(id, const msg[], bool:team, bool:typed)
 {
-	if (g_OrdDone || !orders_there(id) || count_words(msg) < 2)
+	// (a line replayed once its bot is free went through the orders already: chat only now)
+	if (g_OrdDone || g_Replaying || !orders_there(id) || count_words(msg) < 2)
 		return false
 	if (!orders_send(id, msg, team, typed))
 	{

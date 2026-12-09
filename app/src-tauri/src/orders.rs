@@ -337,8 +337,15 @@ fn tick(st: &Shared) {
 pub fn watch(st: Shared) {
     std::thread::spawn(move || {
         let _ = std::fs::remove_file(crate::localdata::dir("voice").join(OLD_FILE));
+        // (AI Conversation or voice commands on without it, as for someone who had them before the order
+        // model came: fetched once in the background, tried again an hour later if that failed)
+        let mut fetch_tried: Option<std::time::Instant> = None;
         loop {
             std::thread::sleep(Duration::from_secs(2));
+            if !here() && wanted() && offered() && fetch_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
+                fetch_tried = Some(std::time::Instant::now());
+                std::thread::spawn(|| fetch_along(&|_| {}));
+            }
             if (here() && wanted()) || with_run(|r| r.run.is_some() || !r.told.is_empty()) {
                 tick(&st);
             }
