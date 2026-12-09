@@ -220,7 +220,9 @@ function FirstTime({ start, busy, cancel }: { start: (own?: NewClan | { roster: 
             </div>
           </form>
           <p className="muted career-or">{t("first.orRoster")}</p>
-          <FilePick label={t("first.roster")} accept=".lsroster,.json" disabled={busy} onText={(text) => start({ roster: text })} />
+          <div className="row">
+            <FilePick label={t("first.roster")} accept=".lsroster,.json" disabled={busy} onText={(text) => start({ roster: text })} />
+          </div>
         </section>
       </div>
     </div>
