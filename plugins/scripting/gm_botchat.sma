@@ -17953,7 +17953,7 @@ voice_name(id, msg[])
 // hero, dropping the bomb in mid"): just talk. Not when it starts with a bot's name and an order's
 // verb, nor when they've just said the same: they mean it.
 
-#define TASK_ORDERS 9710                    // a line's wait (+ person)
+#define TASK_ORDERS 1970000                 // a line's wait (+ person; apart from TASK_GUNOUT, which 9710 + a person ran into)
 #define ORDERS_REQ 900
 new g_OrdSock[33], g_OrdSent[33], Float:g_OrdAt[33], g_OrdUser[33]
 new g_OrdReq[33][ORDERS_REQ], g_OrdGot[33][320]
@@ -17964,6 +17964,9 @@ new bool:g_OrdTalk                          // (... as talk: the model's sure it
 new bool:g_OrdMore                          // (there's more to the line than the matching explains)
 new bool:g_OrdAnswered                      // (... and it did answer)
 new g_OrdFails, Float:g_OrdOffUntil         // it didn't, twice in a row: not asked for a while
+#define ORDERS_OFF 10.0                     // (how long at most: it's asked again sooner once a probe gets an answer)
+#define TASK_ORDPROBE 1971000               // a short "are you there" while it's not asked
+new g_ProbeSock, Float:g_ProbeAt, g_ProbeGot[64]
 new g_VetoIt[33][3], Float:g_VetoAt[33]     // what it last stopped, and when
 
 orders_close(id)
@@ -17972,6 +17975,86 @@ orders_close(id)
 		socket_close(g_OrdSock[id])
 	g_OrdSock[id] = 0
 	remove_task(TASK_ORDERS + id)
+}
+
+// While it's not asked: a tiny question each 2 s; an answer in time and it's asked again at once
+public task_ordprobe()
+{
+	new Float:now = get_gametime()
+	if (now >= g_OrdOffUntil)
+	{
+		probe_close()
+		remove_task(TASK_ORDPROBE)
+		return
+	}
+	if (g_ProbeSock > 0)
+	{
+		if (now - g_ProbeAt > get_pcvar_float(g_pOrdersWait))
+		{
+			probe_close()
+			return
+		}
+		new chunk[64]
+		while (socket_is_readable(g_ProbeSock, 0))
+		{
+			new got = socket_recv(g_ProbeSock, chunk, charsmax(chunk))
+			if (got <= 0)
+			{
+				probe_close()
+				return
+			}
+			chunk[min(got, charsmax(chunk))] = 0
+			add(g_ProbeGot, charsmax(g_ProbeGot), chunk)
+			if (contain(g_ProbeGot, "^n") >= 0)
+			{
+				// (it answers again: back to asking it)
+				probe_close()
+				g_OrdOffUntil = 0.0
+				g_OrdFails = 0
+				remove_task(TASK_ORDPROBE)
+				return
+			}
+		}
+		return
+	}
+	if (now - g_ProbeAt < 2.0)
+		return
+	new addr[48], err
+	get_pcvar_string(g_pOrders, addr, charsmax(addr))
+	new colon = contain(addr, ":")
+	if (colon <= 0)
+		return
+	new port = str_to_num(addr[colon + 1])
+	addr[colon] = 0
+	g_ProbeAt = now
+	g_ProbeGot[0] = 0
+	g_ProbeSock = socket_open(addr, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
+	if (g_ProbeSock <= 0)
+	{
+		g_ProbeSock = 0
+		return
+	}
+	// (sent when the connection's up: the next tick if not now)
+	static const ASK[] = "t^tbot^ta^thello^n"
+	if (!socket_is_writable(g_ProbeSock, 0) || socket_send(g_ProbeSock, ASK, strlen(ASK)) < strlen(ASK))
+	{
+		// (once more on the next tick, on the same connection)
+		set_task(0.2, "task_probesend")
+	}
+}
+
+public task_probesend()
+{
+	static const ASK[] = "t^tbot^ta^thello^n"
+	if (g_ProbeSock > 0 && socket_is_writable(g_ProbeSock, 0))
+		socket_send(g_ProbeSock, ASK, strlen(ASK))
+}
+
+probe_close()
+{
+	if (g_ProbeSock > 0)
+		socket_close(g_ProbeSock)
+	g_ProbeSock = 0
 }
 
 // What's being asked, with no tabs or line ends in it
@@ -18166,7 +18249,9 @@ orders_heard(id, const line[], bool:no = false)
 	else if (++g_OrdFails >= 2)
 	{
 		g_OrdFails = 0
-		g_OrdOffUntil = get_gametime() + 30.0
+		g_OrdOffUntil = get_gametime() + ORDERS_OFF
+		if (!task_exists(TASK_ORDPROBE))
+			set_task(1.0, "task_ordprobe", TASK_ORDPROBE, _, _, "b")
 	}
 	g_TestAsker = g_OrdTest[id] ? id : 0
 	if (get_pcvar_num(g_pAskTest) >= 2)
