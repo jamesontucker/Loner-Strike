@@ -1656,6 +1656,7 @@ public cmd_friend(id)
 {
 	new arg[64]
 	read_args(arg, charsmax(arg))
+	trim(arg)
 	remove_quotes(arg)
 	friend_cmd(id, arg)
 	return PLUGIN_HANDLED
@@ -1666,6 +1667,7 @@ public cmd_friend_srv()
 {
 	new arg[64]
 	read_args(arg, charsmax(arg))
+	trim(arg)
 	remove_quotes(arg)
 	new you = lsf_you()
 	if (!you)
