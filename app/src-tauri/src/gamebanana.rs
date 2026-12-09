@@ -1006,7 +1006,7 @@ impl MapStore {
         for (path, dest) in &plan {
             // (a file named like one of Half-Life's own (valve/) isn't put in cstrike, where it would
             // replace that sound or sprite on every other map too: the map uses the game's.
-            // ze_nuke_v1 brings Condition Zero's cricket.wav and computalk2.wav under stock names)
+            // some maps bring Condition Zero's cricket.wav and computalk2.wav under stock names)
             if !dest.to_lowercase().ends_with(".bsp") && !self.cstrike.join(dest).exists() && valve.as_ref().is_some_and(|v| exists_ci(v, dest)) {
                 kept.push(dest.clone());
                 continue;
@@ -1710,7 +1710,7 @@ mod tests {
     }
 
     /// A download that brings a file under one of Half-Life's own names (valve/) leaves it out:
-    /// the game's stays the one every map uses (ze_nuke_v1's cricket.wav).
+    /// the game's stays the one every map uses (a map's own cricket.wav, say).
     #[test]
     fn map_files_named_like_half_life_ones_are_left_out() {
         use std::io::Write;
