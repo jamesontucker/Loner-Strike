@@ -79,5 +79,5 @@ Done: items 10-12 green at ee721bf7e (97 cargo, 92 Playwright, overlay 9, mcp::r
 checked and fixed (7607517a9); fixtures copied back (ee721bf7e, incl. finale/hall/calling); docs/notes/Career.md has items
 3-12 (4410a268c); Windows brain: mp-dryrun1.dll (705b28a3) and mp-tac1.dll (1cefa0e9, includes dry run + Tactics fixes).
 PC scripts added: `pwall.cmd` (tsc + Playwright only), `rd.ps1 <log> [pattern]` (grep a log).
-1. Mac test rebuild: watch build/career/rebuild2.log for REBUILT; tell the coordinator with the commit.
+1. Mac test build REBUILT at ee721bf7e (14:22 Dec 9), Career plugins + mp-tac1.dll in the Mac game (before: build/career/game-before-20261209-1422).
 2. Translations last (when copy is stable).
