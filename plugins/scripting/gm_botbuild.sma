@@ -215,7 +215,7 @@ new g_InBase[MAX_AREAS]                                // bit k: in candidate ba
 // ---- the base candidates (once a map) --------------------------------------------------------
 new g_Plan                                             // 0 not yet, 1 working, 2 done, -1 no mesh / nothing found
 new g_SeedAt, g_SeedStep
-new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt   // (the blocks within SUPPLY_WALK of each place; each block's area)
+new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt, Float:g_TripR[512], Float:g_TripH[512]   // (the blocks within SUPPLY_WALK of each place; each block's area)
 #define SUPPLY_WALK 700.0
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
@@ -966,8 +966,22 @@ plan_tick()
 	}
 	if (g_SupAt < g_CandN && g_TripAt < g_TripN)
 	{
+		// (where a builder stands to take it, as fetch_spot finds it at the build)
 		for (; g_TripAt < g_TripN && ms_since(t0) < PLAN_MS; g_TripAt++)
-			g_TripA[g_TripAt] = botnav_area_at(g_TripP[g_TripAt])
+		{
+			new i = g_TripAt, Float:p[3]
+			g_TripA[i] = -1
+			for (new d = 0; d < 8 && g_TripA[i] < 0; d++)
+			{
+				new Float:ang = d * 45.0 * 3.14159265 / 180.0
+				p[0] = g_TripP[i][0] + floatcos(ang) * g_TripR[i]
+				p[1] = g_TripP[i][1] + floatsin(ang) * g_TripR[i]
+				p[2] = g_TripP[i][2] - g_TripH[i] + 16.0
+				new a = botnav_area_at(p)
+				if (a >= 0 && a < g_AN && g_DH[a] >= 0.0 && !g_ZSide[a])
+					g_TripA[i] = a
+			}
+		}
 		set_task(0.05, "task_plan", TASK_PLAN)
 		return
 	}
@@ -1985,13 +1999,13 @@ score_pocket(s, Float:size, Float:need)
 	g_CandBlocks[slot] = g_LastBlocks
 }
 
-// Whether there are blocks enough within a walk of base k to build it: twice what it needs (bots don't
-// always get the best), at least eight; true when it wasn't counted (Base spots, saved bases)
+// Whether there are blocks enough within a walk of base k to build it: what it needs and two more;
+// true when it wasn't counted (Base spots, saved bases)
 bool:supplied(k)
 {
 	if (k < 0 || k >= MAX_CAND || g_SupAt <= k || g_Marked)
 		return true
-	return float(g_CandSupply[k]) >= floatmax(8.0, g_CandBlocks[k] * 2.0)
+	return float(g_CandSupply[k]) >= g_CandBlocks[k] + 2.0
 }
 
 // The candidate slot for a base at c this good (-1: not good enough): the best few, each its own place
@@ -2053,6 +2067,8 @@ Float:trip_cost(const Float:c[3], Float:need)
 			pev(e, pev_maxs, hi)
 			for (new j = 0; j < 3; j++)
 				g_TripP[g_TripN][j] = o[j] + (lo[j] + hi[j]) * 0.5
+			g_TripR[g_TripN] = floatmax(hi[0] - lo[0], hi[1] - lo[1]) * 0.5 + 40.0
+			g_TripH[g_TripN] = (hi[2] - lo[2]) * 0.5
 			g_TripN++
 		}
 	}
