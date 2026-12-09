@@ -896,7 +896,7 @@
     "short": "The fund has ${{fund}} and the trip costs ${{cost}}. Win some money first, or stay home.",
     "note": "Eight clans, two groups of four (each plays the others once), the top two of each to the semifinals, then the final. Semifinals and final are best of three, maps by veto.",
     "vetoTitle": "Map veto against {{clan}}",
-    "vetoNote": "Each side strikes a map, you first, twice. The three left are played in a drawn order.",
+    "vetoNote": "Each side strikes one map, you first. The three left are played in a drawn order.",
     "struck": "{{clan}} struck {{map}}",
     "strike": "Strike {{map}}",
     "group": "Group {{g}}",

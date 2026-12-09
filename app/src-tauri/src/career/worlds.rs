@@ -288,8 +288,8 @@ pub fn veto_open(w: &Worlds, me: &str) -> Option<Series> {
 }
 
 /// You strike a map; they strike theirs (the map they did worst on of what's left: their real
-/// results on it, else drawn); after two each the three left are played in a drawn order and the
-/// series' nights are on
+/// results on it, else drawn); the three left are played in a drawn order and the series' nights
+/// are on
 pub fn strike(c: &mut Career, map: &str, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
     let Some(mut w) = get(c) else { return Err(crate::i18n::Msg::new("career.noWorlds", "There's no LAN on.").en()) };
     let me = c.clan.id.clone();
@@ -310,7 +310,7 @@ pub fn strike(c: &mut Career, map: &str, map_for: &dyn Fn(&str) -> String) -> Re
     };
     let theirs = left.iter().max_by_key(|m| (lost_on(m), roll(c, &format!("{}{m}", s2.id)) as i64)).cloned().unwrap_or_default();
     s2.bans.push((them, theirs));
-    if s2.bans.len() >= 4 {
+    if s2.bans.len() >= 2 {
         s2.maps = drawn(c, &s2.id, &s2.bans);
         let vs = if s2.a == me { s2.b.clone() } else { s2.a.clone() };
         for (g, m) in s2.maps.iter().enumerate() {
@@ -374,13 +374,13 @@ mod tests {
         let s = veto_open(&w, "bh").expect("your semifinal's veto");
         assert_eq!(s.a, "bh");
         assert!(!play_mine(&mut c, 16, 0), "no nights until the veto");
-        // two strikes each: three maps, drawn order, three nights
+        // a strike each: three maps, drawn order, three nights
+        assert!(strike(&mut c, "de_mirage", &|m| m.into()).is_err(), "not in the pool");
         strike(&mut c, "de_nuke", &|m| m.into()).unwrap();
-        assert!(strike(&mut c, "de_nuke", &|m| m.into()).is_err(), "struck already");
-        let left: Vec<String> = POOL.iter().map(|m| m.to_string()).filter(|m| !get(&c).unwrap().series[0].bans.iter().any(|(_, b)| b == m)).collect();
-        strike(&mut c, &left[0], &|m| m.into()).unwrap();
+        assert!(strike(&mut c, "de_train", &|m| m.into()).is_err(), "the veto's done");
         let s = get(&c).unwrap().series.iter().find(|s| s.a == "bh" || s.b == "bh").cloned().unwrap();
-        assert_eq!((s.bans.len(), s.maps.len()), (4, 3));
+        assert_eq!((s.bans.len(), s.maps.len()), (2, 3));
+        assert_eq!(s.bans[0], ("bh".to_string(), "de_nuke".to_string()));
         assert!(s.maps.iter().all(|m| !s.bans.iter().any(|(_, b)| b == m)));
         assert_eq!(c.nights.iter().filter(|n| n.id.starts_with("lan_sf")).count(), 3);
         // 2-0: the third game goes; the other semi was played; the final's veto waits
@@ -391,12 +391,7 @@ mod tests {
         assert!(w.series.iter().filter(|s| s.id.starts_with("sf")).all(|s| s.winner().is_some()));
         let f = veto_open(&w, "bh").expect("the final's veto");
         assert_eq!(f.id, "final");
-        for _ in 0..2 {
-            let w = get(&c).unwrap();
-            let s = veto_open(&w, "bh").unwrap();
-            let m = POOL.iter().find(|m| !s.bans.iter().any(|(_, b)| b == *m)).unwrap().to_string();
-            strike(&mut c, &m, &|m| m.into()).unwrap();
-        }
+        strike(&mut c, "de_aztec", &|m| m.into()).unwrap();
         // lose one, win two
         play_mine(&mut c, 10, 16);
         play_mine(&mut c, 16, 8);
