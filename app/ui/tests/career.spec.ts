@@ -418,3 +418,13 @@ test("answering in the clan channel keeps it open; a reply elsewhere gets its ma
   await page.clock.runFor(60_000);
   await expect(page.locator(".career-irc-topic")).toHaveText("#basement-heroes");
 });
+
+test("the round boxes have a legend and each round its story", async ({ page }) => {
+  const c = career(VIEWS(), "after-match");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Last result").click();
+  await expect(page.locator(".career-round-legend")).toContainText("the bomb went off");
+  const first = page.locator(".career-rounds .career-round").first();
+  await expect(first).toHaveAttribute("title", /Round 1/);
+  await expect(first).toHaveAttribute("title", /opened on/);
+});

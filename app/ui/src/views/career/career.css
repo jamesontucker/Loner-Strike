@@ -259,3 +259,9 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 /* Recordings (Slice 9) */
 .career-recordings { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .career-recordings h3 { margin: 0; }
+
+/* The round boxes' legend */
+.career-round-legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--bone-dim); align-items: center; }
+.career-round-legend li { display: inline-flex; gap: 6px; align-items: center; }
+.career-round-legend .career-round { width: 14px; height: 14px; display: inline-block; }
+.career-round-legend b { color: var(--bone); }

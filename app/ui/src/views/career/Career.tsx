@@ -857,7 +857,7 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
         )}
       </section>
       <Coach notes={r.coach ?? []} recording={r.recording ?? null} />
-      <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} />
+      <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} who={(id) => c.players.find((p) => p.id === id)?.name ?? id} />
       <section>
         <SectionHead title={t("result.board")} />
         <div className="career-boards">
@@ -917,7 +917,7 @@ function Coach({ notes, recording }: { notes: Note[]; recording: string | null }
   );
 }
 
-function Rounds({ r, half, us, them }: { r: Outcome; half: number; us: string; them: string }) {
+function Rounds({ r, half, us, them, who: whoName }: { r: Outcome; half: number; us: string; them: string; who?: (id: string) => string }) {
   const { t } = useT("career");
   return (
     <section>
@@ -925,7 +925,14 @@ function Rounds({ r, half, us, them }: { r: Outcome; half: number; us: string; t
       <ol className="career-rounds">
         {r.log.map((x, i) => {
           const who = x.w === 0 ? us : x.w === 1 ? them : "-";
-          const title = t("result.roundTitle", { n: i + 1, who, side: x.side || "-", why: t(`result.why.${x.why}`) }) + (x.clutch ? `. ${t("result.roundClutch", { name: x.clutch, vs: x.vs })}` : "");
+          // the round's story: who won it and how, who opened, the clutch, the money
+          const first = (r.kills ?? []).filter((k) => k.round === i).sort((a, b) => a.t - b.t)[0];
+          const name = (id: string) => (id === "you" ? t("lineup.you") : whoName ? whoName(id) : id);
+          const parts = [t("result.roundTitle", { n: i + 1, who, side: x.side || "-", why: t(`result.why.${x.why}`) })];
+          if (first) parts.push(t("result.roundOpened", { by: name(first.by), of: name(first.of), t: Math.round(first.t) }));
+          if (x.clutch) parts.push(t("result.roundClutch", { name: x.clutch, vs: x.vs }));
+          if (x.buy) parts.push(t("result.roundBuys", { t: t(`result.buy.${x.buy[0]}`), ct: t(`result.buy.${x.buy[1]}`) }));
+          const title = parts.join(". ");
           return (
             <li key={i} className={`career-round ${x.w === 0 ? "us" : x.w === 1 ? "them" : "draw"}${x.clutch ? " clutch" : ""}${i === half ? " second-half" : ""}`} title={title} aria-label={title}>
               <span aria-hidden="true">{x.why === "bomb" ? "B" : x.why === "defuse" ? "D" : x.why === "time" ? "T" : ""}</span>
@@ -933,6 +940,15 @@ function Rounds({ r, half, us, them }: { r: Outcome; half: number; us: string; t
           );
         })}
       </ol>
+      <ul className="career-round-legend" aria-label={t("result.legend.title")}>
+        <li><span className="career-round us" aria-hidden="true" /> {t("result.legend.won")}</li>
+        <li><span className="career-round them" aria-hidden="true" /> {t("result.legend.lost")}</li>
+        <li><b>B</b> {t("result.legend.bomb")}</li>
+        <li><b>D</b> {t("result.legend.defuse")}</li>
+        <li><b>T</b> {t("result.legend.time")}</li>
+        <li><span className="career-round us clutch" aria-hidden="true" /> {t("result.legend.clutch")}</li>
+        <li className="muted">{t("result.legend.hover")}</li>
+      </ul>
     </section>
   );
 }

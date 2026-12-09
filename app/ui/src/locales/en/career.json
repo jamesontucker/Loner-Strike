@@ -270,7 +270,24 @@
       "quick": "Skipped with Match simulation set to Quick: the result comes from the league report, no server ran."
     },
     "standIn": "{{name}} played in your place, so it was five against five.",
-    "noStandIn": "Nobody was on the bench, so your clan played four against five."
+    "noStandIn": "Nobody was on the bench, so your clan played four against five.",
+    "roundOpened": "{{by}} opened on {{of}} at {{t}} s",
+    "roundBuys": "Buys: T {{t}}, CT {{ct}}",
+    "buy": {
+      "0": "full buy",
+      "1": "save",
+      "2": "force buy"
+    },
+    "legend": {
+      "title": "What the boxes mean",
+      "won": "you won it",
+      "lost": "they won it",
+      "bomb": "the bomb went off",
+      "defuse": "defused",
+      "time": "time ran out",
+      "clutch": "a clutch (outlined)",
+      "hover": "Point at a round for its story: who opened, the clutch, the money."
+    }
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
