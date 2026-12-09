@@ -306,7 +306,7 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-clock-time span { color: var(--bone-dim); font-size: 13px; }
 .career-at { margin: 0; }
 .career-clock { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.career-clock .check { display: flex; align-items: center; gap: 8px; }
+.career-auto { font-weight: 500; }
 .career-clock-move label, .career-realtime label { display: flex; flex-direction: column; gap: 4px; }
 .career-clock-move label span, .career-realtime label span { color: var(--bone-dim); font-size: 13px; }
 .career-realtime { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }

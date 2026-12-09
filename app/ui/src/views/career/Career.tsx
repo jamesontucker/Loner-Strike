@@ -1647,7 +1647,7 @@ function ClockControls({ c, n, clock, setView }: { c: CareerData; n: Night; cloc
   const moveKey = `career:move:${c.id}`;
   return (
     <div className="career-clock">
-      <label className="check">
+      <label className="check-row career-auto">
         <input type="checkbox" checked={!!n.auto} disabled={busy(autoKey)} onChange={(e) => void post({ what: "auto", night: n.id, on: e.target.checked }, autoKey, () => toast(e.target.checked ? t("clock.autoOn") : t("clock.autoOff")))} />
         <span>{t("clock.auto")}</span>
         {busy(autoKey) && <span className="spinner" aria-hidden="true" />}
