@@ -269,7 +269,7 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
               <button key={s.id} type="button" className="panel career-grave" onClick={() => open(s.id)}>
                 <b>{s.clan}</b>
                 <span>{t(`fate.how.${s.dead?.how ?? "broke"}.short`)}</span>
-                <span className="muted">{t("header.when", { season: t(`seasons.${s.dead?.season || "spring"}`), year: s.dead?.year ?? s.year, week: s.week })}</span>
+                <span className="muted">{t("fate.ended", { season: t(`seasons.${s.dead?.season || "spring"}`), year: s.dead?.year ?? s.year })}</span>
               </button>
             ))}
           </div>
@@ -347,7 +347,7 @@ function Header({ c, fate, list, pick, start, setView, onDeleted }: { c: CareerD
       </div>
       <div className="career-fund">
         <span>{t("header.fund")}<Info text={t("header.fundInfo")} /></span>
-        <b>${c.fund}</b>
+        <b>{c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`}</b>
       </div>
       <Menu
         label={t("header.switch")}

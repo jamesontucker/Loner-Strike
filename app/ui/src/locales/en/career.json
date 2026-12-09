@@ -1088,7 +1088,7 @@
     },
     "broke": {
       "title": "The fund is empty.",
-      "text": "{{weeks}} match weeks in the red with no sponsor (${{fund}}). A whole season like this and the clan is done.",
+      "text": "{{weeks}} match weeks in the red with no sponsor (the fund is at {{fund}}). A whole season like this and the clan is done.",
       "irc": "*** the server bill bounced. nobody's said it out loud yet"
     },
     "walkout": {

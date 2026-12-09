@@ -295,3 +295,5 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-memorial-record b { color: var(--signal); font-size: 20px; }
 .career-memorial-players, .career-memorial-moments { margin: 0; padding-left: 18px; line-height: 1.6; }
 .career-memorial-choice { border-left: 4px solid var(--signal); }
+.career-first-fate .career-warn { margin: 8px 0 0; }
+.career-memorial-choice .row { margin: 4px 0 10px; }

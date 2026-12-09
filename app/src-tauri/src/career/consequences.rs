@@ -304,7 +304,8 @@ pub fn warnings(c: &Career) -> Vec<Value> {
         }
         let f = fate(c);
         if f["broke"].as_u64().unwrap_or(0) > 0 {
-            out.push(json!({"key": "broke", "args": {"weeks": f["broke"], "fund": c.fund}}));
+            let fund = if c.fund < 0 { format!("-${}", -c.fund) } else { format!("${}", c.fund) };
+            out.push(json!({"key": "broke", "args": {"weeks": f["broke"], "fund": fund}}));
         }
         let starters = super::people::wants_out(c).iter().filter(|id| c.player(id).is_some_and(|p| !p.bench)).count();
         if starters >= WALKOUT - 1 {
