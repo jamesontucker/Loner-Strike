@@ -1489,6 +1489,9 @@ check_map_presets()
 		// (a variant of the preset's mode stays: Battle Royale Duos on a br_ map) W3
 		if (target == g_Cur || mode_family(g_ModeId[target], g_ModeId[g_Cur])) // W3
 			return
+		// an escape map from before ze_ (zm_*: Zombie Plague's preset) stays in Zombie Escape
+		if (equali(g_ModeId[g_Cur], "ze") && zm_escape_map(map))
+			return
 		// a map with more models than the engine can load with the mode's own (the server
 		// would stop while loading it): stay in this mode
 		if (!mode_fits_map(target, map))
@@ -6648,6 +6651,23 @@ new const MODE_ALSO[][][] =
 	{ "laststand", "de_dust2 de_inferno de_nuke de_aztec cs_office" }
 }
 
+// Escape maps from before the ze_ prefix, named zm_ (the app's zm_escape.rs KNOWN; it also finds
+// others by their entities and switches to them in Zombie Escape explicitly, gm_mode ze <map>)
+new const ZM_ESCAPE_MAPS[] = "zm_osprey_escape"
+
+bool:zm_escape_map(const map[])
+{
+	if (!equali(map, "zm_", 3))
+		return false
+	if (containi(map, "escape") >= 0)
+		return true
+	new tok[32], pos
+	while ((pos = argparse(ZM_ESCAPE_MAPS, pos, tok, charsmax(tok))) != -1)
+		if (equali(map, tok))
+			return true
+	return false
+}
+
 // The MODE_ALSO entry of this mode or its family (br_duo, br_squads: br), or -1
 also_of(const id[])
 {
@@ -6835,7 +6855,7 @@ mode_maps(mode, Array:out)
 		for (new i = 0; i < ArraySize(g_Maps); i++)
 		{
 			ArrayGetString(g_Maps, i, map, charsmax(map))
-			if (made_for(id, map, pats, ids) || (also >= 0 && also_fits(also, map)))
+			if (made_for(id, map, pats, ids) || (also >= 0 && also_fits(also, map)) || (equali(id, "ze") && zm_escape_map(map)))
 				add_suited(map, bool:ArrayGetCell(g_MapNav, i), withNav, without, seen, hidden)
 		}
 		if (!needs_maps(id) && also < 0 && ArraySize(withNav) < 3)

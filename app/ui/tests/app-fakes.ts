@@ -32,7 +32,7 @@ export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; voice?: object; ai?: object; phone?: boolean };
+export type Fake = { section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; state?: object; voice?: object; ai?: object; phone?: boolean };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -47,13 +47,13 @@ export async function open(page: Page, fake: Fake = {}) {
     if (fake.failModes && path === "/api/app/start-options") return r.fulfill({ status: 500, body: "no" });
     const answer: Record<string, unknown> = {
       "/api/app": { version: "1.2.0", update: null, game: fake.noGame ? null : { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed }, bots: 9, lastmap: "de_dust2" },
-      "/api/state": fake.live ? LIVE : { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: !!fake.game_open },
+      "/api/state": fake.live ? { ...LIVE, modes: fake.modes ?? MODES, state: { ...STATE, ...fake.state } } : { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: !!fake.game_open },
       "/api/setup/scan": { installs: [{ hl: "/fake", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: true, components: ["core"], foreign: false }] }], catalog: [], native_mac: false },
-      "/api/app/start-options": { mode: "classic", modes: MODES.map((m) => ({ ...m, settings: {} })) },
+      "/api/app/start-options": { mode: "classic", modes: (fake.modes ?? MODES).map((m) => ({ ...m, settings: {} })) },
       "/api/maps": fake.maps ?? [],
       "/api/app/launch": { ok: true },
       "/api/modes/csdm/maps": ["de_nuke"],
-      "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
+      "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: fake.modes ?? MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
       "/api/smartchat": fake.ai ?? ai(false),
       "/api/playvoice": fake.voice ?? voice(false),
       "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] },

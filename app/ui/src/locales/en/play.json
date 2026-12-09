@@ -109,7 +109,11 @@
     "label": "Maps",
     "noMatchGetMore": "No map matches. Find more in <link>Get more</link>.",
     "favorite": "favorite",
-    "recentShort": "Recent"
+    "recentShort": "Recent",
+    "otherMaps": "Other maps",
+    "showAll": "Show all maps",
+    "includeZm": "Include old zm_ escape maps",
+    "zmEscapeTag": "zm_ escape"
   },
   "switch": {
     "noFavorites": "No favorite maps yet. Star maps on the <link>Maps page</link>.",

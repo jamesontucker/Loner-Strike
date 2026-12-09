@@ -101,6 +101,8 @@ export type MapInfo = {
   fav: boolean;
   hidden: boolean;
   recent: number;
+  /** a zm_ map that is an escape map from before ze_ (Zombie Escape lists it): why */
+  zmEscape?: "known" | "name" | "content";
   /** only in the other game's maps folder: left out of lists unless asked for */
   other?: boolean;
   /** that game: "Condition Zero" or "Counter-Strike 1.6" */
