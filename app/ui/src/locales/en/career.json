@@ -1,0 +1,357 @@
+{
+  "title": "Career",
+  "subtitle": "Run a CS clan, 2003-2007",
+  "first": {
+    "title": "Run a CS clan",
+    "text": "You run a clan around 2004. Its nights are real CS: you and four named bots against another clan's five, on a real map. Between nights the clan talks in the Locker room, and people remember what you said and what happened.",
+    "clan": "You start with Basement Heroes: four regulars, one on the bench, and you.",
+    "nights": "First a scrim against Sauna Rush, then a match night against Night Shift, the league's unbeaten side.",
+    "start": "Start a career",
+    "starting": "Starting your career…",
+    "started": "Career started."
+  },
+  "header": {
+    "when": "Spring {{year}}, week {{week}}",
+    "fund": "Clan fund",
+    "fundInfo": "What the clan has to spend. Members chip in; promises like jerseys cost money.",
+    "switch": "Careers",
+    "newCareer": "Start another career",
+    "delete": "Delete this career",
+    "deleteAsk": "Delete {{name}} and everything saved in it? This can't be undone.",
+    "deleteOk": "Delete it",
+    "deleted": "Career deleted.",
+    "deleting": "Deleting…"
+  },
+  "tabs": {
+    "label": "Career",
+    "week": "This week",
+    "locker": "Locker room",
+    "result": "Last result"
+  },
+  "night": {
+    "scrim": "Scrim",
+    "match": "Match night",
+    "vs": "vs {{clan}}",
+    "rulesScrim": "{{rounds}} rounds, all of them played. Sides switch halfway.",
+    "rulesMatch": "First to {{win}} of {{rounds}} rounds. Knife round for sides, overtime on a tie.",
+    "map": "Map: {{map}}",
+    "next": "Up next",
+    "later": "Later this week",
+    "done": "Played",
+    "play": "Play",
+    "playIt": "Play it in the game",
+    "starting": "Starting the game…",
+    "started": "The game is starting. Join your team and type /ready.",
+    "playNote": "You're one of the five. The game starts in Match mode with both clans by name; type /ready when you're in.",
+    "waitingAnswers_one": "{{count}} person in the Locker room is waiting for an answer first.",
+    "waitingAnswers_other": "{{count}} people in the Locker room are waiting for an answer first.",
+    "toLocker": "Open the Locker room",
+    "playing": "Being played now",
+    "liveScore": "Round {{round}} of {{max}}: {{us}} - {{them}}",
+    "liveWarmup": "Warming up. Type /ready in the game.",
+    "playInGame": "Finish it in the game. The result comes here by itself.",
+    "noResult": "No result came back. The game closed before the match was over.",
+    "playAgain": "Play it again",
+    "won": "Won {{us}} - {{them}}",
+    "lost": "Lost {{us}} - {{them}}",
+    "tied": "Tied {{us}} - {{them}}",
+    "seeResult": "See the result",
+    "allDone": "That's the week. The full season comes in the next part of Career.",
+    "gameOther": "Switch to {{game}} at the top of the app to play this career."
+  },
+  "lineup": {
+    "title": "Tonight's five",
+    "theirs": "Their five",
+    "you": "You",
+    "youNote": "You play. Your numbers come from what you do.",
+    "bench": "On the bench",
+    "pos": {
+      "entry": "Entry",
+      "awp": "AWPer",
+      "lurk": "Lurker",
+      "support": "Support",
+      "anchor": "Anchor"
+    },
+    "posInfo": {
+      "entry": "First through the door on T. Takes the opening duel.",
+      "awp": "Holds the long angle. One per team, the same player every round.",
+      "lurk": "Works the other side of the map alone. Catches rotations.",
+      "support": "Flashes and smokes for the entry, and trades his death.",
+      "anchor": "Holds a site alone on CT; the second rifle behind the entry on T."
+    },
+    "stats": "Numbers",
+    "aim": "Aim",
+    "reflexes": "Reflexes",
+    "nerve": "Nerve",
+    "teamwork": "Teamwork",
+    "aggression": "Aggression",
+    "statInfo": {
+      "aim": "How well they hit: where they sit between the bot style's best and worst aim, and their skill.",
+      "reflexes": "How fast they react to an enemy coming into view.",
+      "nerve": "How they hold up when it goes wrong. Low nerve tilts after deaths; high stays chill.",
+      "teamwork": "Trades, follows the plan, waits for the team.",
+      "aggression": "Peeks and pushes instead of holding."
+    },
+    "morale": "Morale",
+    "feel": "About you",
+    "moods": {
+      "-5": "Done with you",
+      "-4": "Furious",
+      "-3": "Bitter",
+      "-2": "Annoyed",
+      "-1": "Cool",
+      "0": "Neutral",
+      "1": "Fine",
+      "2": "Happy",
+      "3": "Loyal",
+      "4": "Would die for you",
+      "5": "Family"
+    },
+    "age": "{{age}}, {{region}}"
+  },
+  "regions": {
+    "us": "USA",
+    "uk": "UK",
+    "fi": "Finland",
+    "se": "Sweden",
+    "de": "Germany"
+  },
+  "locker": {
+    "network": "irc.lonernet",
+    "messages": "Messages",
+    "waiting": "{{name}} is waiting for you",
+    "sending": "Sending…",
+    "empty": "Nothing here yet.",
+    "remembers": "What {{name}} remembers",
+    "noMemories": "Nothing yet. They'll remember what you say and what happens.",
+    "times": "{{text}} ({{count}} times)",
+    "week": "Week {{week}}",
+    "pick": "Pick someone to see who they are.",
+    "you": "You",
+    "joined": "Now talking in {{chan}}"
+  },
+  "result": {
+    "none": "No result yet. Play the next night from This week.",
+    "victory": "Victory",
+    "defeat": "Defeat",
+    "draw": "Draw",
+    "line": "{{kind}} against {{clan}} on {{map}}, {{rounds}} rounds.",
+    "potm": "Player of the match",
+    "potmLine": "{{k}} kills, {{d}} deaths",
+    "potmClutch_one": "{{count}} clutch",
+    "potmClutch_other": "{{count}} clutches",
+    "board": "Scoreboard",
+    "cols": {
+      "name": "Player",
+      "k": "Kills",
+      "d": "Deaths",
+      "hs": "HS",
+      "adr": "ADR",
+      "open": "Opening",
+      "clutch": "Clutches",
+      "multi": "3k+"
+    },
+    "colInfo": {
+      "hs": "Share of kills that were headshots.",
+      "adr": "Damage dealt per round.",
+      "open": "First kills of a round won and lost.",
+      "multi": "Rounds with three or more kills."
+    },
+    "rounds": "Round by round",
+    "roundTitle": "Round {{n}}: {{who}} on {{side}}, {{why}}",
+    "roundClutch": "{{name}} clutched 1v{{vs}}",
+    "why": {
+      "elim": "everyone down",
+      "bomb": "the bomb went off",
+      "defuse": "defused",
+      "time": "time ran out",
+      "rescue": "hostages rescued",
+      "draw": "a draw",
+      "": "round won"
+    },
+    "half": "Half",
+    "changed": "What it changed",
+    "remembersLine": "{{name}} remembers: {{text}}",
+    "nothingChanged": "Nobody took anything from it. Yet.",
+    "toLocker": "Open the Locker room",
+    "back": "Back to the week",
+    "you": "you"
+  },
+  "continue": {
+    "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
+    "go": "Open Career"
+  },
+  "bios": {
+    "leek": "19, Ohio. Burns a warmup CD for every match. Tilts by round four.",
+    "nap": "22, Manchester. Works nights at a gas station and practices between customers.",
+    "celery": "31, Michigan. A parent who plays after bedtime. The only calm voice on vent.",
+    "squishy": "18, Toronto. Shares one phone line with four roommates.",
+    "ethan": "43, Houston. An accountant. Keeps the clan budget in a spreadsheet nobody asked for.",
+    "lawnchair": "20. Best AWP in the league, and he'll tell you about it.",
+    "clamp": "21. Swings first, thinks later. Mostly swings.",
+    "kevin": "26. Every clan has a Kevin. Night Shift's is the quiet one.",
+    "radiator": "24. Holds B like it owes him money.",
+    "soggy": "17. Nobody knows how he got there. He's always there.",
+    "kiuas": "23. Goes in first and says sorry after.",
+    "loyly": "25. Says one word a match. It's usually \"nice\".",
+    "sisu": "29. Has never panicked. Has been asked.",
+    "vihta": "22. Flashes for everyone, thanks no one.",
+    "tonttu": "19. Lurks so far away he's on another map."
+  },
+  "irc": {
+    "start": {
+      "0": "Now talking in #{{chan}}",
+      "1": "Topic is \"scrim thu vs sauna rush. match sunday vs night shift. BE ON TIME (nap)\"",
+      "2": "who keeps changing the server password",
+      "3": "me. i forgot it so i made a new one",
+      "4": "whats the new one",
+      "5": "forgot it",
+      "6": "its on the sticky on the forum",
+      "7": "the beta didnt need passwords",
+      "8": "Nap has joined",
+      "9": "sorry im late",
+      "10": "practice is tomorrow",
+      "11": "then im early",
+      "12": "do we have a plan for night shift",
+      "13": "yes. shoot them"
+    },
+    "scrimChan": {
+      "0": "5v5 dust2 ur server. must be good. no cheaters",
+      "1": "anyone want to scrim, we are nice",
+      "2": "hello"
+    },
+    "scrimWon": "{{us}}-{{them}} vs {{vs}}. scrims count if we win",
+    "scrimLost": "{{us}}-{{them}} vs {{vs}}. its a scrim. it doesnt count. it counts a little",
+    "scrimTied": "{{us}}-{{them}}. a tie. nobody likes a tie",
+    "matchWon": "{{us}}-{{them}}. WE BEAT NIGHT SHIFT. somebody write it down",
+    "matchLost": "{{us}}-{{them}}. close enough to hurt",
+    "matchTied": "{{us}}-{{them}}. a draw. against them. ill take it",
+    "youCarried": "boss went {{k}}-{{d}}. who taught you that",
+    "youRough": "boss went {{k}}-{{d}}. its ok we all have nights",
+    "youFine": "{{k}}-{{d}} from the boss. solid",
+    "youClutched": "the boss won a 1v{{vs}}. i saw it. i SAW it",
+    "clutched": "{{name}} 1v{{vs}}. i stood up. my chair is gone",
+    "benchIn": "im in?? ok. finding my mouse"
+  },
+  "events": {
+    "scrimStar": {
+      "say": {
+        "0": "{{k}} kills in a scrim. somebody screenshot that",
+        "1": "sunday is going to be easy"
+      },
+      "choices": {
+        "0": { "label": "that was disgusting. do it again sunday", "reply": "already practicing the face i make" },
+        "1": { "label": "its a scrim. sunday counts", "reply": "ok. wow. ok" }
+      }
+    },
+    "scrimWorst": {
+      "say": {
+        "0": "sorry about tonight. {{d}} deaths",
+        "1": "my mouse was on the wrong pad. its a long story"
+      },
+      "choices": {
+        "0": { "label": "happens. scrims are for that", "reply": "thanks. buying a new pad. or finding the right one" },
+        "1": { "label": "fix it before sunday", "reply": "yeah. ok" },
+        "2": { "label": "{{star}} carried you. say thanks", "reply": "thanks {{star}}. i guess" }
+      }
+    },
+    "move": {
+      "say": {
+        "0": "roommate is on the phone till 10 sunday",
+        "1": "can we move the match to 10:30",
+        "2": "its her grandma i cant pick up and yell again"
+      },
+      "choices": {
+        "0": { "label": "moved. tell grandma hi", "reply": "grandma says rush b" },
+        "1": { "label": "we need a sub then. ethan plays", "reply": "ok. ill listen on the radio i guess" }
+      }
+    },
+    "poach": {
+      "say": {
+        "0": "{{vs}} asked me to join",
+        "1": "they have jerseys"
+      },
+      "choices": {
+        "0": { "label": "we will get jerseys. $20 from the fund", "reply": "ok but i want number 69" },
+        "1": { "label": "good luck man", "reply": "oh. i thought youd say no" }
+      }
+    },
+    "afterWin": {
+      "say": {
+        "0": "good game tonight",
+        "1": "my kid watched the last round",
+        "2": "now there is a clan tag on the fridge"
+      },
+      "choices": {
+        "0": { "label": "official member. make it permanent", "reply": "there are tears. mine" },
+        "1": { "label": "lol gg", "reply": "gg" }
+      }
+    },
+    "afterLoss": {
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{blamed}} died first {{od}} times. FIRST",
+        "2": "we play 4v5 every round he does that"
+      },
+      "choices": {
+        "0": { "label": "{{blamed}}, slow down sunday", "reply": "thank you. justice" },
+        "1": { "label": "you trade him then. thats your job", "reply": "wow. ok. wow" },
+        "2": { "label": "both of you, go eat something", "reply": "...i did skip dinner" }
+      }
+    },
+    "rivalTaunt": {
+      "say": {
+        "0": "{{them}}-{{us}}. bring a pillow next time",
+        "1": "basement heroes lol. more like daycare"
+      },
+      "choices": {
+        "0": { "label": "gg. rematch next month?", "reply": "we'll see. maybe. probably not" },
+        "1": { "label": "your whole team is bots", "reply": "so is yours, they're just worse" }
+      }
+    }
+  },
+  "memories": {
+    "clutched": "Won a 1v{{vs}} against {{vsName}}. You saw it",
+    "sawYouClutch": "Watched you win a 1v{{vs}} against {{vsName}}",
+    "beat": "Beat you {{them}}-{{us}}",
+    "lostTo": "Lost to you {{them}}-{{us}}. Says it was lag",
+    "scrimStar": {
+      "0": "You said the scrim was disgusting, in the good way",
+      "1": "You said the scrim didn't count"
+    },
+    "scrimWorst": {
+      "0": "You said bad scrims happen",
+      "1": "You told them to fix it before Sunday",
+      "2": "You told them to thank {{star}}",
+      "other2": "You said they carried {{star}}'s scrim"
+    },
+    "move": {
+      "0": "You moved a whole match for a phone call",
+      "other0": "The match moved to 10:30. Past bedtime",
+      "1": "You got a sub over a phone call"
+    },
+    "poach": {
+      "0": "You promised jerseys",
+      "1": "You didn't even try to keep them"
+    },
+    "afterWin": {
+      "0": "You made the kid an honorary member",
+      "1": "You said gg and logged off"
+    },
+    "afterLoss": {
+      "0": "You took their side after a loss",
+      "other0": "You blamed them for the loss",
+      "1": "You said it was their job to trade",
+      "other1": "You stood up for them after a loss",
+      "2": "You sent them to eat dinner. It helped",
+      "other2": "You sent them to eat dinner too"
+    },
+    "rivalTaunt": {
+      "0": "You asked for a rematch",
+      "1": "You called their team bots"
+    }
+  },
+  "errors": {
+    "unreachable": "Loner-Strike didn't answer. Is the app still running?"
+  }
+}

@@ -63,6 +63,14 @@ fn clan(seed: &world::ClanSeed) -> Clan {
     Clan { id: seed.id.into(), name: seed.name.into(), tag: seed.tag.into(), region: seed.region.into(), ..Default::default() }
 }
 
+/// A map for the career's game: Condition Zero has its own versions of the classics
+fn map_for(game: &str, map: &str) -> String {
+    match (game, map) {
+        ("czero", "de_dust2") => "de_dust2_cz".into(),
+        _ => map.into(),
+    }
+}
+
 /// A new career from the pre-made world
 pub fn new_career(id: &str, game: &str, at: u64) -> Career {
     let mut c = Career {
@@ -87,7 +95,7 @@ pub fn new_career(id: &str, game: &str, at: u64) -> Career {
     }
     c.nights = world::NIGHTS
         .iter()
-        .map(|n| Night { id: n.id.into(), kind: n.kind.into(), vs: n.vs.into(), map: n.map.into(), maxrounds: n.maxrounds, playall: n.playall, knife: n.knife, overtime: n.overtime, state: "next".into(), ..Default::default() })
+        .map(|n| Night { id: n.id.into(), kind: n.kind.into(), vs: n.vs.into(), map: map_for(game, n.map), maxrounds: n.maxrounds, playall: n.playall, knife: n.knife, overtime: n.overtime, state: "next".into(), ..Default::default() })
         .collect();
     story::opening(&mut c);
     c
@@ -344,6 +352,8 @@ mod tests {
         assert_eq!(c.nights.iter().map(|n| (n.id.as_str(), n.state.as_str())).collect::<Vec<_>>(), [("scrim1", "next"), ("match1", "next")]);
         assert_eq!(c.next_night().unwrap().id, "scrim1");
         assert!(c.messages.iter().any(|m| m.key == "irc.start.0"));
+        assert_eq!(new_career("c-2", "czero", 7).nights[0].map, "de_dust2_cz", "CZ's own dust2");
+        assert_eq!(c.nights[1].map, "de_dust2");
         // it saves and loads as it is
         let back = save::from_text(&save::to_text(&c).unwrap()).unwrap();
         assert_eq!(back, c);

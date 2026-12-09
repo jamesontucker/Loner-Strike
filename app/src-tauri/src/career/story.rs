@@ -40,6 +40,14 @@ pub fn choices(id: &str) -> &'static [Choice] {
     }
 }
 
+/// How many lines the one asking says before the choices (events.<id>.say.0..)
+pub fn lines(id: &str) -> usize {
+    match id {
+        "move" | "afterWin" | "afterLoss" => 3,
+        _ => 2,
+    }
+}
+
 fn args(v: Value) -> Map<String, Value> {
     v.as_object().cloned().unwrap_or_default()
 }
@@ -62,6 +70,9 @@ pub fn say(c: &mut Career, chan: &str, who: &str, key: &str, a: Value, night: &s
 }
 
 fn ask(c: &mut Career, id: &str, who: &str, chan: &str, a: Value, night: &str) {
+    for i in 0..lines(id) {
+        say(c, chan, who, &format!("events.{id}.say.{i}"), a.clone(), night);
+    }
     c.events.push(Event { id: id.into(), who: who.into(), chan: chan.into(), night: night.into(), args: args(a), answer: None });
 }
 
@@ -193,7 +204,7 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
         };
         if let Some(o) = other.filter(|o| *o != e.who) {
             nudge(c, &o, feel, if feel < 0 { -1 } else { 0 });
-            remember(c, &o, &format!("memories.{}.{choice}.other", e.id), Value::Object(e.args.clone()), weight, &nid);
+            remember(c, &o, &format!("memories.{}.other{choice}", e.id), Value::Object(e.args.clone()), weight, &nid);
         }
     }
     c.fund += ch.fund;
@@ -286,11 +297,14 @@ mod tests {
         // the star gets a word when you point at him
         let worst = c.events.iter().position(|e| e.id == "scrimWorst").unwrap();
         answer(&mut c, worst, 2).unwrap();
-        assert_eq!(c.player("leek").unwrap().memories.last().unwrap().key, "memories.scrimWorst.2.other");
+        assert_eq!(c.player("leek").unwrap().memories.last().unwrap().key, "memories.scrimWorst.other2");
         assert!(answer(&mut c, worst + 100, 0).is_err());
         let star = c.events.iter().position(|e| e.id == "scrimStar").unwrap();
         assert!(answer(&mut c, star, 9).is_err());
-        // your words and theirs are in the log
+        // what they asked, your answer and theirs are in the log, in that order
+        let at = |k: &str| c.messages.iter().position(|m| m.key == k).unwrap();
+        assert!(at("events.poach.say.0") < at("events.poach.say.1") && at("events.poach.say.1") < at("events.poach.choices.0.label"));
+        assert_eq!(c.messages[at("events.poach.say.0")].chan, "leek", "a private message");
         assert!(c.messages.iter().any(|m| m.who == "you" && m.key == "events.poach.choices.0.label"));
         assert!(c.messages.iter().any(|m| m.who == "leek" && m.key == "events.poach.choices.0.reply"));
     }
