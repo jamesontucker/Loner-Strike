@@ -29,6 +29,7 @@
         "lb",
         "ns"
       ],
+      "division": "open",
       "ended": "",
       "fixtures": [
         {
@@ -7988,7 +7989,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796824412,
+    "played": 1796825301,
     "players": [
       {
         "age": 19,
@@ -9231,6 +9232,16 @@
     "year": 2004
   },
   "game": null,
+  "ladder": {
+    "divisions": [
+      "open",
+      "main",
+      "premier",
+      "invite"
+    ],
+    "history": [],
+    "next": null
+  },
   "league_sim": {
     "active": true,
     "elapsed": 400,

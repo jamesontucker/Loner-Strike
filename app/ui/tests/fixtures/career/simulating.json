@@ -23,6 +23,7 @@
         "lb",
         "ns"
       ],
+      "division": "open",
       "ended": "",
       "fixtures": [
         {
@@ -1903,6 +1904,16 @@
     "year": 2004
   },
   "game": null,
+  "ladder": {
+    "divisions": [
+      "open",
+      "main",
+      "premier",
+      "invite"
+    ],
+    "history": [],
+    "next": null
+  },
   "league_sim": null,
   "levels": [
     "quick",
