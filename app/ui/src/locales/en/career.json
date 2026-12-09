@@ -937,8 +937,6 @@
     "gun": "Gun",
     "bio": "Bio",
     "bioPlaceholder": "the Swede with the deagle",
-    "left": "{{left}} points left.",
-    "over": "{{over}} points over the budget.",
     "save": "Save as a .lsplayer file",
     "add": "Bring him to tryouts",
     "bringTitle": "Bring your own",
@@ -948,6 +946,10 @@
     "rivalTitle": "A clan from a roster",
     "rivalNote": "A .lsroster someone made joins your league next season, in the weakest clan's place.",
     "importRival": "Import a roster as a rival clan",
-    "rivalAdded": "They're in. Next season they're in your league."
+    "rivalAdded": "They're in. Next season they're in your league.",
+    "left_one": "{{count}} point left.",
+    "left_other": "{{count}} points left.",
+    "over_one": "{{count}} point over the budget.",
+    "over_other": "{{count}} points over the budget."
   }
 }

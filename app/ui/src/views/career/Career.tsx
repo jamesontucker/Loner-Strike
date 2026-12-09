@@ -1444,7 +1444,7 @@ function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; busy?: bo
           </label>
         ))}
       </div>
-      <p className={left < 0 ? "career-warn" : "muted"}>{left < 0 ? t("make.over", { over: -left }) : t("make.left", { left })}</p>
+      <p className={left < 0 ? "career-warn" : "muted"}>{left < 0 ? t("make.over", { count: -left }) : t("make.left", { count: left })}</p>
       <div className="row">
         <button className="btn" disabled={!ok} onClick={() => saveFile(`${p.name.trim().replace(/[^A-Za-z0-9_-]/g, "") || "player"}.lsplayer`, file())}>{t("make.save")}</button>
         {onAdd && <BusyButton className="btn primary" busy={!!busy} label={t("make.add")} busyLabel={t("night.saving")} disabled={!ok} onClick={() => onAdd(JSON.stringify(file()))} />}
