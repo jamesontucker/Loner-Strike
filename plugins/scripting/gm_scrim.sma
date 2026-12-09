@@ -941,7 +941,8 @@ public ev_newround()
 		if (g_AnnounceLive)
 		{
 			g_AnnounceLive = false
-			set_hudmessage(80, 220, 120, -1.0, 0.3, 0, 0.0, 5.0, 0.2, 0.5, -1)
+			// (a little higher than the game's own center messages)
+			set_hudmessage(80, 220, 120, -1.0, 0.24, 0, 0.0, 5.0, 0.2, 0.5, -1)
 			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_LIVE")
 			msg(0, "SC_LIVE")
 		}
@@ -1877,6 +1878,11 @@ lsc_begin()
 	// with the next normal game: it's set again from friends.cfg)
 	if (g_LscHost[0])
 		set_cvar_string("hostname", g_LscHost)
+	// Misc Stats' pub announcements (its red "Prepare to FIGHT! Round 1" sat on top of the match's
+	// green "LIVE" at the start, both centered at 0.3; then its multi-kill and round lines) aren't
+	// for a clan match: off for the night (a map change brings it back)
+	if (is_plugin_loaded("miscstats.amxx", true) != -1)
+		pause("ac", "miscstats.amxx")
 	// only the night's players: nobody from the quota
 	server_cmd("bot_kick")
 	server_cmd("bot_quota 0")
