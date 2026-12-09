@@ -2050,62 +2050,62 @@
       {
         "division": "main",
         "id": "m1",
-        "name": "Second Couches",
+        "name": "Paper Mice",
         "region": "us",
         "style": "rush",
-        "tag": "SC"
+        "tag": "PM"
       },
       {
         "division": "main",
         "id": "m2",
-        "name": "Neon Toasters",
+        "name": "Hollow Fridges",
         "region": "us",
         "style": "awp",
-        "tag": "NT"
+        "tag": "HF"
       },
       {
         "division": "main",
         "id": "m3",
-        "name": "Midnight Owls",
+        "name": "Broken Monks",
         "region": "us",
         "style": "fakes",
-        "tag": "MO"
+        "tag": "BM"
       },
       {
         "division": "main",
         "id": "m4",
-        "name": "Iron Owls",
+        "name": "Iron Wolves",
         "region": "us",
         "style": "slow",
-        "tag": "IO"
+        "tag": "IW"
       },
       {
         "division": "main",
         "id": "m5",
-        "name": "Neon Sockets",
+        "name": "Second Ghosts",
         "region": "us",
         "style": "rush",
-        "tag": "NS"
+        "tag": "SG"
       },
       {
         "division": "main",
         "id": "m6",
-        "name": "Paper Antennas",
+        "name": "Lucky Owls",
         "region": "us",
         "style": "rush",
-        "tag": "PA"
+        "tag": "LO"
       },
       {
         "division": "main",
         "id": "m7",
-        "name": "Spare Toasters",
+        "name": "Velvet Comets",
         "region": "us",
         "style": "fakes",
-        "tag": "ST"
+        "tag": "VC"
       }
     ],
     "pace": "own",
-    "played": 1796825301,
+    "played": 1796825567,
     "players": [
       {
         "age": 19,
