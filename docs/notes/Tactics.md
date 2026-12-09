@@ -93,9 +93,24 @@ The chase itself is the brain's even though HNS runs with bot_ls_fight 0 (LsKnif
 at a run and a little ahead, never backing off a hider, out of sight to where he was last seen - no wall-hack -
 then done there, gm_botnav looks round); it stabs once a stab reaches (46) and crouches to one crouched by it.
 Light: the engine gives a bot light level 0 (only a client reports its own), so every still bot hider was "in
-the dark" in a lit yard. The brain now sets each bot's light level from the map's lightmaps after each move
+the dark" in a lit yard. Roofs: a hider up a roof or ledge (feet 60+ above) was handed to the brain's fight, whose
+nav doesn't climb, and the seeker stood under him (tip, 38 rounds: 261 sightings of a hider above, 44 killed; on
+the level 87 of 97) - now hidenseek.sma and gm_botnav keep such a hider out of the fight hand-over and gm_botnav routes
+up to where he was seen. Crouched hiders: the path step stood the seeker up every frame, so its crouch never lasted
+and the stab went over a hider crouched in a corner (30% of those stabs landed; four seekers missed one for 14 s) -
+the crouch is set again after the step. The brain now sets each bot's light level from the map's lightmaps after each move
 (cs_bot_ls_light.cpp; style 0 at the letter zp_lighting / hns_lights set), and `ls_light x y z` answers for a spot
 (the cvar ls_light) - the stealth plugin uses that for hiding spots.
+
+### Zombie Plague humans on dust2 (cs_bot_ls_zombie.cpp, 2.0 work)
+Humans win 0-11% there (ice_attack3 / deko2: 44-49%). Found: at the first turn (13 s in, zp_delay 10) half the
+humans are still on their way, a median 440-500 from their holdout; the first zombie dies in about 26 of 42 rounds,
+but only after it has infected someone; a group's holdout falls about 5 times a round and the moves are where the
+"far from the holdout" infections come from. Tried, each 50-90 rounds on the PC: a fallen holdout's next one close by
+and not past the zombies (kept: 8 of 72 won), holdouts in reach of each other and the last of a group staying unless
+another is within 900 (kept: 2 of 55), only holdouts reachable before the turn (reverted: 1 of 91, less damage).
+Plans with spawn camps or CT-side camps did no better (1 of 69, 3 of 51). bot_ls_trace logs each holdout pick
+(`LS_ZP base ... why=start|none yet|fell`) and each lone human sent on (`LS_ZP lone`).
 
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
@@ -122,6 +137,21 @@ the dark" in a lit yard. The brain now sets each bot's light level from the map'
   from after a person's reaction (0.1-0.75 s by skill; two after the same man go together), an average one peeks a
   step (160) or flashes first, careful/camper/AWPer styles hold the angle (as before), a newer one now and then
   freezes or backs off. Never where he is, only where he was heard. Log: `LS_TRADE bot= for= dist= skill= <what>`.
+- **Pairs** (`bot_ls_pairs 1`, cs_bot_ls_team.cpp LsPairTick; no plan on that side): trades were rare because at most
+  deaths no teammate was within earshot (dust2: 3% of deaths traded; within 300 of a teammate 31-41% were). At the
+  start of a round (0.5 s after freeze time) each side's bots that play together pair up: a roll on 60% + 30%
+  teamwork + 20% skill, lurkers, ninjas, the bomb, a team's AWPer and anyone on an order or plan left out (not the
+  loner rule: a pub roster's teamwork is mostly under 0.35, and nobody paired). The best entry score leads; the partner
+  is the best team player near him, never a rusher, knifer or camper (they go first or hold their angle); up to half
+  the side. The partner follows (stock follow, 180-500 behind, no "bored" stop); when the entry keeps still 1.5 s it
+  takes a crossfire spot by him (200-450 off, same level, seeing him and where he looks, 25 degrees off his line, not
+  in front of him) and goes on with him when he moves. An entry with its partner 900+ behind waits 1-2 s (three times
+  a round, first 50 s). Over at the plant, the push into the site (the execute's own trader), an order, a plan, the
+  bomb. The partner's trade: peek chance +0.35, and a careful one peeks too. Log: `LS_PAIR team= lead= mate=`,
+  `LS_PAIR cross`, `LS_PAIR end`, `LS_TRADE ... (pair)`.
+  Measured (dust2, `none|none`, same rosters each way, 38-40 rounds a side): T deaths traded 4% -> 11%, CT 7% -> 5%,
+  T won 60% -> 66% (noise at this size). The moving side gains; the holding side doesn't yet. A roster heavy in campers
+  and careful players pairs less and trades less (pr3: 47 "hold (style)").
 - **Reading a hit** (CT plans): per site over the last 4 s, Ts seen (the carrier 2), heard running near a CT (half
   each, 2 at most), their flash/smoke/HE going off there (0.75). Two seen or 2.5 in all: everyone not told to stay goes
   but one per other site; the hit site's own, two or more down on numbers, fall back out of its sight toward their
