@@ -26,6 +26,7 @@ pub mod ladder;
 pub mod league;
 pub mod money;
 pub mod night;
+pub mod pace;
 pub mod people;
 pub mod playbook;
 pub mod quick;
@@ -168,9 +169,11 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         json!({"keep": keep, "cap_mb": cap, "count": k.len(), "mb": (k.iter().map(|x| x.2).sum::<u64>() as f64 / 1048576.0 * 10.0).round() / 10.0})
     };
     let fate = consequences::view(&save::dir(&c.id), c);
+    let mut clock = pace::view(c, now());
+    clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "consequences": fate, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "consequences": fate, "clock": clock, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -477,6 +480,134 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     }
 }
 
+/// Real time (pace.rs): times for new match nights, a scrim falling through, a no-show, a night
+/// the bots were asked to play started at its time. Whether anything changed.
+fn clock_tick(st: &Shared, c: &mut Career) -> bool {
+    if !pace::realtime(c) {
+        return false;
+    }
+    let mut changed = pace::schedule(c, now(), &pace::offset);
+    let before = c.nights.iter().filter(|n| n.state == "done").count();
+    for _ in 0..c.nights.len() {
+        match pace::due(c, now()) {
+            Some(d) if d.starts_with("noshow:") => {
+                let Some(n) = c.night(&d["noshow:".len()..]).cloned() else { break };
+                save::journal(&save::dir(&c.id), json!({"at": now(), "what": "noShow", "night": n.id}));
+                finish_night(c, &n, pace::no_show(&n));
+                pace::after_no_show(c, &n);
+                changed = true;
+            }
+            Some(id) => {
+                // (the bots play it: not while the game runs or another night is on; tried again
+                // next minute, and never a no-show while it waits)
+                let mut t = c.clone();
+                if !crate::sys::game_running() && skip_now(st, &mut t, &id, false).is_ok() {
+                    *c = t;
+                    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "autoStart", "night": id}));
+                    changed = true;
+                }
+                break;
+            }
+            None => break,
+        }
+    }
+    changed || c.nights.iter().filter(|n| n.state == "done").count() != before
+}
+
+/// Real time's reminders: a desktop notification (and the career's Discord webhook, when it has
+/// one) 30 minutes before a night and at its time
+fn remind(st: &Shared, c: &mut Career) -> bool {
+    let Some((night, mins)) = pace::reminder(c, now()) else { return false };
+    let Some(n) = c.night(&night) else { return false };
+    let vs = c.clan_name(&n.vs);
+    let text = if mins > 0 {
+        crate::i18n::Msg::new("career.remindSoon", "{{clan}}: the match night vs {{vs}} starts in 30 minutes.").arg("clan", &c.clan.name).arg("vs", &vs).en()
+    } else {
+        crate::i18n::Msg::new("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en()
+    };
+    if let Some(app) = st.app.get() {
+        use tauri_plugin_notification::NotificationExt;
+        let _ = app.notification().builder().title("Loner-Strike Career").body(&text).show();
+    }
+    if let Some(hook) = std::fs::read_to_string(save::dir(&c.id).join(pace_hook_file())).ok().map(|h| h.trim().to_string()).filter(|h| !h.is_empty()) {
+        let body = json!({"content": text, "allowed_mentions": {"parse": []}, "username": "Loner-Strike"});
+        // (never log the webhook's address: it carries its token)
+        std::thread::spawn(move || {
+            if crate::sys::http().post(&hook).timeout(std::time::Duration::from_secs(10)).json(&body).send().is_err() {
+                crate::diagnostics::log_error("career reminder", "couldn't reach Discord");
+            }
+        });
+    }
+    true
+}
+
+/// The career's Discord webhook for reminders: beside the career, never in its file
+fn pace_hook_file() -> &'static str {
+    "discord-hook.txt"
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct PaceReq {
+    /// "own" (to your own pace, for good), "auto" {night, on}, "reschedule" {night, at},
+    /// "vacation" {from, to}, "discord" {url: "" to remove}
+    what: String,
+    night: String,
+    on: bool,
+    at: u64,
+    from: u64,
+    to: u64,
+    url: String,
+}
+
+/// Real time's controls (pace.rs)
+async fn api_pace(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<PaceReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let mut extra = json!({});
+        let done = match req.what.as_str() {
+            "own" => pace::to_own(&mut c),
+            "auto" => pace::set_auto(&mut c, &req.night, req.on),
+            "reschedule" => pace::reschedule(&mut c, &req.night, req.at, now()).map(|yes| extra = json!({"agreed": yes})),
+            "vacation" => pace::vacation(&mut c, req.from, req.to, now(), &pace::offset),
+            "discord" => {
+                let file = save::dir(&c.id).join(pace_hook_file());
+                if req.url.trim().is_empty() {
+                    let _ = std::fs::remove_file(&file);
+                    Ok(())
+                } else {
+                    crate::webstatus::clean_hook(&req.url).and_then(|h| crate::sys::write_atomic(&file, h.as_bytes()).map_err(|e| e.to_string()))
+                }
+            }
+            _ => Err(crate::i18n::Msg::new("career.badPaceAction", "That isn't something Real time does.").en()),
+        };
+        if let Err(e) = done {
+            return err(e);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": format!("pace.{}", req.what), "night": req.night}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                if let (Some(o), Some(x)) = (v.as_object_mut(), extra.as_object()) {
+                    for (k, val) in x {
+                        o.insert(k.clone(), val.clone());
+                    }
+                }
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 /// Your night comes first: a league match on the hidden server is stopped (it starts again from the
 /// beginning later, with the same match id) and the night can have the server
 fn yield_league(c: &mut Career) {
@@ -503,12 +634,15 @@ fn ticker(st: Shared) {
     std::thread::spawn(move || loop {
         std::thread::sleep(std::time::Duration::from_secs(60));
         for c in save::list_in(&save::root()) {
-            if c.league.as_ref().is_none_or(|s| s.queue.is_empty() && s.running.is_none()) {
+            if c.league.as_ref().is_none_or(|s| s.queue.is_empty() && s.running.is_none()) && !pace::realtime(&c) {
                 continue;
             }
             let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
             let Ok(mut c) = load(&c.id) else { continue };
-            if tick_season(&st, &mut c) {
+            let open = consequences::check_open(&c).is_ok();
+            let clocked = open && clock_tick(&st, &mut c);
+            let reminded = open && remind(&st, &mut c);
+            if tick_season(&st, &mut c) || clocked || reminded {
                 let _ = save::save_to(&save::dir(&c.id), &c);
             }
         }
@@ -566,6 +700,11 @@ struct NewReq {
     roster: String,
     /// Relaxed / Standard / Hardcore (plan 9.4; empty: Standard)
     consequences: String,
+    /// "own" or "realtime" (plan 9.4b), and Real time's nights (0 Sunday .. 6 Saturday) and time
+    /// (minute of the day)
+    pace: String,
+    nights: Vec<u8>,
+    minute: Option<u32>,
 }
 
 async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<NewReq>) -> Reply {
@@ -611,6 +750,10 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         };
         let mut c = c;
         c.consequences = level.clone();
+        if let Err(e) = pace::set_up(&mut c, &req.pace, &req.nights, req.minute.unwrap_or(pace::DEFAULT_MINUTE)) {
+            return err(e);
+        }
+        pace::schedule(&mut c, now(), &pace::offset);
         match save::save_to(&save::dir(&id), &c) {
             Ok(()) => {
                 save::journal(&save::dir(&id), json!({"at": now(), "what": "new", "game": game, "consequences": level}));
@@ -631,9 +774,10 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Repl
             Err(e) => return err(e),
         };
         let before: Vec<(String, bool)> = c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect();
+        let clocked = consequences::check_open(&c).is_ok() && clock_tick(&st, &mut c);
         let live = bring_in(&st, &mut c);
         let league = tick_season(&st, &mut c);
-        if league || c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
+        if league || clocked || c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
             if let Err(e) = save::save_to(&save::dir(&c.id), &c) {
                 return err(e);
             }
@@ -1395,6 +1539,9 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
     if !tryouts::ready(c) && c.night(night).is_some_and(|n| n.kind != "tryout") {
         return Err(crate::i18n::Msg::new("career.needFour", "Sign four players in Tryouts first: a clan needs five, you and four.").en());
     }
+    if let Some(n) = c.night(night) {
+        pace::may_start(c, n, now())?;
+    }
     let start_over = consequences::may_start_over(c);
     let n = c.night_mut(night).expect("the next night");
     if !resume && n.so_far.is_some() && !start_over {
@@ -1430,66 +1577,62 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        // Match simulation Quick: no server ever runs; the night from the quick model, at once
-        if c.league.as_ref().is_some_and(|s| s.level == "quick") {
-            let n = match ready_to_start(&mut c, &req.night, "quick", req.resume) {
-                Ok(n) => n.clone(),
-                Err(e) => return err(e),
-            };
-            let o = quick_night(&c, &n);
-            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "quick", "night": n.id, "score": o.score}));
-            consequences::keep_before(&save::dir(&c.id), &c, &n.id);
-            finish_night(&mut c, &n, o);
-            return match save::save_to(&save::dir(&c.id), &c) {
-                Ok(()) => ok(view(&c, None)),
-                Err(e) => err(e),
-            };
-        }
-        if let Err(e) = game_for(&st, &c) {
+        if let Err(e) = skip_now(&st, &mut c, &req.night, req.resume) {
             return err(e);
         }
-        let n = match ready_to_start(&mut c, &req.night, "skip", req.resume) {
-            Ok(n) => n.clone(),
-            Err(e) => return err(e),
-        };
-        let match_id = night::match_id(&c, &n);
-        let [home, away] = night::lineup(&c, &n);
-        let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
-        let data = "addons/amxmodx/data/gamemodes";
-        let mut files = vec![
-            (night::PROFILE.to_string(), night::profile_db(&all)),
-            (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
-            (format!("{data}/{}", night::MATCH_FILE), night::match_ini(&c, &n, &match_id)),
-        ];
-        if n.kind != "tryout" {
-            if let Ok(g) = game_for(&st, &c) {
-                with_plans(&mut files, plan_files(&g, &c, &n.map, &c.clan.id.clone(), &n.vs));
-            }
-        }
-        let out = sim_dir(&c, &match_id);
-        let _ = std::fs::remove_dir_all(&out);
-        // (the time limit: every round played, at the speed, and a margin to start and finish)
-        let rounds = n.maxrounds as f32 + if n.overtime { 6.0 } else { 0.0 };
-        let minutes = (rounds * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
-        let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: SPEED, out };
-        yield_league(&mut c);
-        if let Err(e) = crate::tools::health::start_career(&st, &n.map, minutes, run) {
-            return err(e);
-        }
-        if let Some(nn) = c.night_mut(&n.id) {
-            nn.state = "simulating".into();
-            nn.how = "skip".into();
-            nn.starts = n.starts;
-            nn.so_far = n.so_far.clone();
-        }
-        c.played = now();
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "skip", "night": n.id, "match": match_id, "resume": req.resume}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
             Err(e) => err(e),
         }
     })
     .await
+}
+
+/// Skip, the work: the quick model on Quick, else the night's bots on the hidden server (a few
+/// times faster than real time). The career is changed only as far as it went; the caller saves.
+fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<(), String> {
+    // Match simulation Quick: no server ever runs; the night from the quick model, at once
+    if c.league.as_ref().is_some_and(|s| s.level == "quick") {
+        let n = ready_to_start(c, night, "quick", resume)?.clone();
+        let o = quick_night(c, &n);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "quick", "night": n.id, "score": o.score}));
+        consequences::keep_before(&save::dir(&c.id), c, &n.id);
+        finish_night(c, &n, o);
+        return Ok(());
+    }
+    game_for(st, c)?;
+    let n = ready_to_start(c, night, "skip", resume)?.clone();
+    let match_id = night::match_id(c, &n);
+    let [home, away] = night::lineup(c, &n);
+    let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
+    let data = "addons/amxmodx/data/gamemodes";
+    let mut files = vec![
+        (night::PROFILE.to_string(), night::profile_db(&all)),
+        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
+        (format!("{data}/{}", night::MATCH_FILE), night::match_ini(c, &n, &match_id)),
+    ];
+    if n.kind != "tryout" {
+        if let Ok(g) = game_for(st, c) {
+            with_plans(&mut files, plan_files(&g, c, &n.map, &c.clan.id.clone(), &n.vs));
+        }
+    }
+    let out = sim_dir(c, &match_id);
+    let _ = std::fs::remove_dir_all(&out);
+    // (the time limit: every round played, at the speed, and a margin to start and finish)
+    let rounds = n.maxrounds as f32 + if n.overtime { 6.0 } else { 0.0 };
+    let minutes = (rounds * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
+    let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: SPEED, out };
+    yield_league(c);
+    crate::tools::health::start_career(st, &n.map, minutes, run)?;
+    if let Some(nn) = c.night_mut(&n.id) {
+        nn.state = "simulating".into();
+        nn.how = "skip".into();
+        nn.starts = n.starts;
+        nn.so_far = n.so_far.clone();
+    }
+    c.played = now();
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "skip", "night": n.id, "match": match_id, "resume": resume}));
+    Ok(())
 }
 
 #[derive(Deserialize)]
@@ -1589,6 +1732,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/replay", post(api_replay))
         .route("/api/career/:id/transfer", post(api_transfer))
         .route("/api/career/:id/go-on", post(api_go_on))
+        .route("/api/career/:id/pace", post(api_pace))
 }
 
 #[cfg(test)]

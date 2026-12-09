@@ -307,6 +307,10 @@ pub fn warnings(c: &Career) -> Vec<Value> {
             let fund = if c.fund < 0 { format!("-${}", -c.fund) } else { format!("${}", c.fund) };
             out.push(json!({"key": "broke", "args": {"weeks": f["broke"], "fund": fund}}));
         }
+        let missed = super::pace::no_shows(c);
+        if missed > 0 {
+            out.push(json!({"key": "noShows", "args": {"count": missed}}));
+        }
         let starters = super::people::wants_out(c).iter().filter(|id| c.player(id).is_some_and(|p| !p.bench)).count();
         if starters >= WALKOUT - 1 {
             out.push(json!({"key": "walkout", "args": {"names": leaving.join(", "), "count": starters}}));
