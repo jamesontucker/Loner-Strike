@@ -128,8 +128,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>(), "you_play": night::you_play(n)})
     });
     // the league: the table, and the match bots are playing for it now
-    let table = c.season.as_ref().map(|s| league::standings(&s.clans, &s.fixtures));
-    let league_sim = c.season.as_ref().and_then(|s| s.running.as_ref()).and_then(|_| crate::tools::health::career_progress());
+    let table = c.league.as_ref().map(|s| league::standings(&s.clans, &s.fixtures));
+    let league_sim = c.league.as_ref().and_then(|s| s.running.as_ref()).and_then(|_| crate::tools::health::career_progress());
     json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS})
 }
 
@@ -335,7 +335,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
 /// waiting with a note), and the next one started when nothing else runs and you aren't playing.
 /// Whether anything changed.
 fn tick_season(st: &Shared, c: &mut Career) -> bool {
-    let Some(s) = c.season.clone() else { return false };
+    let Some(s) = c.league.clone() else { return false };
     let progress = crate::tools::health::career_progress();
     let active = progress.as_ref().is_some_and(|p| p["active"].as_bool().unwrap_or(false));
     if let Some((i, mid)) = s.running.clone() {
@@ -351,7 +351,7 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         // it stopped without a result
         let failed = progress.as_ref().is_some_and(|p| p["run"]["phase"] == "failed");
         let why = progress.as_ref().and_then(|p| p["run"]["error"].as_str().map(String::from)).unwrap_or_default();
-        let sm = c.season.as_mut().expect("the season");
+        let sm = c.league.as_mut().expect("the season");
         sm.running = None;
         if failed {
             if let Some(f) = sm.fixtures.get_mut(i) {
@@ -378,7 +378,7 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let run = crate::tools::health::CareerRun { match_id: mid.clone(), files, timescale: SPEED, out };
     match crate::tools::health::start_career(st, &f.map, minutes, run) {
         Ok(_) => {
-            c.season.as_mut().expect("the season").running = Some((i, mid));
+            c.league.as_mut().expect("the season").running = Some((i, mid));
             true
         }
         Err(_) => false,
@@ -388,7 +388,7 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
 /// Your night comes first: a league match on the hidden server is stopped (it starts again from the
 /// beginning later, with the same match id) and the night can have the server
 fn yield_league(c: &mut Career) {
-    let Some(s) = c.season.as_mut() else { return };
+    let Some(s) = c.league.as_mut() else { return };
     if s.running.take().is_none() {
         return;
     }
@@ -411,7 +411,7 @@ fn ticker(st: Shared) {
     std::thread::spawn(move || loop {
         std::thread::sleep(std::time::Duration::from_secs(60));
         for c in save::list_in(&save::root()) {
-            if c.season.as_ref().is_none_or(|s| s.queue.is_empty() && s.running.is_none()) {
+            if c.league.as_ref().is_none_or(|s| s.queue.is_empty() && s.running.is_none()) {
                 continue;
             }
             let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
@@ -690,15 +690,15 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let Some(s) = c.season.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
+        let Some(s) = c.league.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
         s.level = req.level.clone();
         // (lower: what's waiting is played by the quick model now; matches already played stay as they were)
         if req.level == "quick" || req.level == "light" {
             let waiting: Vec<usize> = s.queue.drain(..).collect();
             for i in waiting {
-                let f = c.season.as_ref().unwrap().fixtures[i].clone();
+                let f = c.league.as_ref().unwrap().fixtures[i].clone();
                 let o = quick::play(&season::five(&c, &f.a), &season::five(&c, &f.b), 30, true, season::seed(&c, i));
-                let s = c.season.as_mut().unwrap();
+                let s = c.league.as_mut().unwrap();
                 s.fixtures[i].score = Some(o.score);
                 s.fixtures[i].how = "quick".into();
             }
@@ -892,14 +892,14 @@ mod tests {
             season::after_my_night(&mut lg, &n, &o);
         }
         // (the real ones: all but the last done by bots, the last running)
-        let q = lg.season.as_ref().unwrap().queue.clone();
+        let q = lg.league.as_ref().unwrap().queue.clone();
         for (k, i) in q.iter().enumerate() {
             if k + 1 < q.len() {
-                let f = lg.season.as_ref().unwrap().fixtures[*i].clone();
+                let f = lg.league.as_ref().unwrap().fixtures[*i].clone();
                 let o = quick::play(&season::five(&lg, &f.a), &season::five(&lg, &f.b), 30, true, *i as u64);
                 season::real_done(&mut lg, *i, &o);
             } else {
-                lg.season.as_mut().unwrap().running = Some((*i, season::fixture_match_id(&lg, *i, 1)));
+                lg.league.as_mut().unwrap().running = Some((*i, season::fixture_match_id(&lg, *i, 1)));
             }
         }
         let mut v = view(&lg, None);

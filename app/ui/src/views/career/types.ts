@@ -43,7 +43,7 @@ export type Career = {
   nights: Night[];
   messages: Message[];
   events: Event[];
-  season?: Season | null;
+  league?: Season | null;
 };
 export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
 /** The hidden server playing a skipped night (tools/health.rs progress) */

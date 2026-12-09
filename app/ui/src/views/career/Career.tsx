@@ -778,7 +778,7 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
   const toast = useToast();
   const { run, busy } = useActions();
   const c = view.career;
-  const s = c.season;
+  const s = c.league;
   if (!s) return <p className="panel muted">{t("league.none")}</p>;
   const name = (id: string) => (id === c.clan.id ? c.clan.name : c.others.find((o) => o.id === id)?.name ?? id);
   const tag = (id: string) => (id === c.clan.id ? c.clan.tag : c.others.find((o) => o.id === id)?.tag ?? "");
@@ -879,7 +879,7 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
   );
 }
 
-function FixtureRow({ f, i, s, you, name, tag, sim }: { f: Fixture; i: number; s: NonNullable<CareerData["season"]>; you: string; name: (id: string) => string; tag: (id: string) => string; sim: Sim | null }) {
+function FixtureRow({ f, i, s, you, name, tag, sim }: { f: Fixture; i: number; s: NonNullable<CareerData["league"]>; you: string; name: (id: string) => string; tag: (id: string) => string; sim: Sim | null }) {
   const { t } = useT("career");
   const mine = f.a === you || f.b === you;
   const how = f.score

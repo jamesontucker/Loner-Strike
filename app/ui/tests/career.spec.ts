@@ -30,8 +30,8 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
       if (path.endsWith("/stop")) return { ok: true };
       if (path.endsWith("/level")) {
-        const v = structuredClone(views[now]) as { career: { season: { level: string } } };
-        v.career.season.level = (body as { level: string }).level;
+        const v = structuredClone(views[now]) as { career: { league: { level: string } } };
+        v.career.league.level = (body as { level: string }).level;
         return (views[now] = v);
       }
       if (path.endsWith("/answer")) return (now = "answered"), views.answered;

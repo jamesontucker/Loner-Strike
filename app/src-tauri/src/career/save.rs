@@ -262,7 +262,7 @@ pub struct Career {
     pub messages: Vec<Message>,
     pub events: Vec<Event>,
     /// the season: the league, its calendar and results (Slice 3; None in a career from before)
-    pub season: Option<super::season::Season>,
+    pub league: Option<super::season::Season>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
