@@ -372,10 +372,10 @@ test("make a player on a budget and bring him to tryouts", async ({ page }) => {
   // over the budget: can't bring him
   await make.getByRole("slider", { name: "Aim" }).fill("95");
   await make.getByRole("slider", { name: "Reflexes" }).fill("95");
-  await expect(make.getByText(/points over the budget/)).toBeVisible();
+  await expect(make.getByText(/points? over the budget/)).toBeVisible();
   await expect(make.getByRole("button", { name: "Bring him to tryouts" })).toBeDisabled();
   await make.getByRole("slider", { name: "Reflexes" }).fill("40");
-  await expect(make.getByText(/points left/)).toBeVisible();
+  await expect(make.getByText(/points? left/)).toBeVisible();
   await make.getByRole("button", { name: "Bring him to tryouts" }).click();
   const sent = c.posts.find(([p]) => p.endsWith("/import"));
   expect(sent?.[1]).toMatchObject({ as: "candidates" });
