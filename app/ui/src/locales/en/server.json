@@ -145,6 +145,11 @@
     "updatedVersionBackupOlder": "Updated to this version, as the backup had older ones: {{names}}.",
     "websiteDownloadsDiscordIsntSet": "Website, downloads & Discord isn't set up on the machine yet: {{reason}}"
   },
+  "botfriends": {
+    "couldntSave": "Couldn't save your bot friends ({{reason}}).",
+    "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",
+    "gone": "That friend isn't in your list anymore."
+  },
   "browser": {
     "couldntReachLonerStrike": "Couldn't reach the Loner-Strike server list.",
     "couldntReachTheLonerStrike": "Couldn't reach the Loner-Strike server list. Check your internet connection.",
@@ -203,6 +208,7 @@
     "badCareerFile": "That isn't a Loner-Strike career file.",
     "badConsequences": "That isn't one of the levels.",
     "badFinale": "That isn't a way on.",
+    "badFriends": "That isn't something a friend can do here.",
     "badHow": "That isn't a way to play a night.",
     "badImport": "That isn't a way to bring a roster in.",
     "badLevel": "That isn't a Match simulation level.",

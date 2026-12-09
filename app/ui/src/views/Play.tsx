@@ -16,6 +16,7 @@ import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
 import { ContinueCareer } from "./career/ContinueCareer";
+import { FriendsRow, LastGamePanel, UnfriendNote } from "./botfriends/PlayFriends";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
@@ -262,6 +263,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             {t("start.stuck")}
           </Banner>
         )}
+        {targetKey() === "local" && <UnfriendNote />}
         <div className="start-box start-grid">
           {modes.length > 0 && mode ? (
             <div className="field">
@@ -356,6 +358,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             </div>
           )}
           {mode && <ModeSettings mode={mode.id} />}
+          {targetKey() === "local" && botCount > 0 && <FriendsRow bots={botCount} />}
         </div>
         <BusyButton
           className="btn launch"
@@ -368,6 +371,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <button type="button" className="link inline" disabled={busy(key("open"))} aria-busy={busy(key("open"))} onClick={() => launchMenu()}>{busy(key("open")) ? tr("play:launch.opening", { game }) : t("start.openMainMenu")}</button>
         </PlayLinks>
       </div>
+      {targetKey() === "local" && <LastGamePanel />}
       {(recent.length > 0 || favs.length > 0) && (
         <section className="jump">
           <div className="section-title">

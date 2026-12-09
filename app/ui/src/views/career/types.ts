@@ -29,6 +29,10 @@ export type Player = {
   /** left your clan (people.rs, kick.rs), or back for revenge in another clan (kick.rs) */
   left?: { season: string; year: number; why: string };
   grudge?: { clan: string; site: number | null; season: string; year: number };
+  /** one of your bot friends (career/friends.rs): their id in the list; a ringer's night, and who sat it out */
+  friend?: string;
+  ringer?: string;
+  satOut?: string;
 };
 export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[] };
 export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };

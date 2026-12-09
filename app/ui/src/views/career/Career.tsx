@@ -8,6 +8,7 @@ import { fmtDate, gameLanguage, hasText, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
+import { FriendRecruits, Ringer } from "./CareerFriends";
 import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Clock, type RoleView, type Fail, type Fate, type Fixture, type Memorial, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
@@ -535,6 +536,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
       {view.role && <RolePanel view={view} setView={setView} />}
       {view.knows && <Practice view={view} setView={setView} />}
       {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false && view.role?.kind !== "coach"} />}
+      {view.next && next && <Ringer view={view} setView={setView} />}
       {view.scout && <ScoutReport c={c} s={view.scout} />}
       {view.money && <Fund view={view} setView={setView} />}
       {view.clock?.pace === "realtime" && <RealTime c={c} clock={view.clock} setView={setView} />}
@@ -757,7 +759,7 @@ function PlayerCard({ p, you, pos = "anchor", infos, ours }: { p?: Player; you?:
   return (
     <div className={`panel career-player${p.bench ? " bench" : ""}`}>
       <div className="career-player-top">
-        <h4>{p.name}</h4>
+        <h4>{p.name}{p.ringer && <> <span className="bf-mark">{tr("botfriends:career.ringerTitle")}</span></>}</h4>
         <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
       </div>
       <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
@@ -1563,7 +1565,7 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
               return (
                 <article key={p.id} className="panel career-cand" aria-label={p.name}>
                   <div className="career-player-top">
-                    <h4>{p.name}</h4>
+                    <h4>{p.name}{p.friend && <> <span className="bf-mark">{tr("botfriends:career.mark")}</span></>}</h4>
                     <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
                   </div>
                   <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
@@ -1594,6 +1596,7 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
         )}
         {tryoutOn && <p className="muted">{t("tryouts.oneOn")}</p>}
       </section>
+      <FriendRecruits view={view} setView={setView} />
       <section>
         <SectionHead title={t("make.bringTitle")} note={t("make.bringNote")} />
         <div className="row">

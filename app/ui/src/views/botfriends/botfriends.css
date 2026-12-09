@@ -1,0 +1,70 @@
+/* Bot friends: Play's Friends row and last game, the People page's list and card form, Career's
+   recruits and ringer */
+.start-grid > .bf-row { grid-column: 1 / -1; }
+.bf-row > span:first-child { display: flex; align-items: center; gap: 6px; }
+.bf-count { font-weight: 400; margin-inline-start: 6px; }
+.bf-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 14px; }
+.bf-item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 8px; background: var(--panel); box-shadow: var(--raised); border-radius: 2px; }
+.bf-item.on { outline: 1px solid var(--signal); outline-offset: -1px; }
+.bf-tick { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+.bf-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bf-always { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--bone-dim); white-space: nowrap; cursor: pointer; }
+.start-box select.bf-team, .bf-team { min-width: 0; width: auto; height: 30px; padding: 2px 6px; font-size: 14px; flex: 0 0 auto; }
+.bf-tick input, .bf-always input { width: 16px; height: 16px; accent-color: var(--signal); margin: 0; }
+.bf-tick .spinner { flex: 0 0 auto; }
+.bf-none, .bf-small { margin: 4px 0 0; font-size: 14px; }
+.bf-warn { margin: 4px 0 0; color: var(--warn); font-weight: 600; }
+.bf-manage { justify-self: start; margin-top: 2px; font-size: 14px; }
+.bf-row .bf-manage { align-self: flex-start; }
+
+.bf-unfriend { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 8px 12px; background: var(--panel); box-shadow: var(--raised); border-inline-start: 3px solid var(--warn); border-radius: 3px; max-width: 760px; box-sizing: border-box; }
+.bf-unfriend p { margin: 0; }
+
+.bf-last { margin-top: 24px; }
+.bf-last-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; max-width: 980px; }
+.bf-last-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin: 0; }
+.bf-last-who { display: flex; flex-direction: column; min-width: 0; }
+.bf-last-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bf-likes { font-size: 13px; }
+.bf-likes.high { color: var(--ok); }
+.bf-likes.low { color: var(--weak); }
+.bf-mark { display: inline-block; padding: 1px 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--signal-ink); background: var(--signal); border-radius: 2px; white-space: nowrap; }
+
+/* People: the friends tab */
+.bf-people { display: grid; gap: 16px; max-width: 1100px; }
+.bf-people-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.bf-people-head .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.bf-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.bf-card { margin: 0; padding: 10px 12px; display: grid; gap: 6px; }
+.bf-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.bf-card-top h4 { margin: 0; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bf-card p { margin: 0; font-size: 14px; }
+.bf-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 10px; font-size: 13px; color: var(--bone-dim); }
+.bf-stats b { color: var(--bone); font-weight: 600; }
+.bf-card .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+.bf-make { padding: 12px 14px; display: grid; gap: 10px; margin: 0; }
+.bf-make h3 { margin: 0; }
+.bf-make p { margin: 0; }
+.bf-make-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 14px; }
+.bf-make-grid label, .bf-make-traits label { display: grid; gap: 4px; font-size: 14px; }
+.bf-make-grid :is(input, select), .bf-make-traits select { min-width: 0; width: 100%; box-sizing: border-box; height: 34px; padding: 4px 8px; font-size: 15px; color: var(--bone); background: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; }
+.bf-make-traits { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; }
+.bf-make-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 18px; }
+.bf-make-stat { display: grid; grid-template-columns: 90px minmax(0, 1fr) 32px; align-items: center; gap: 8px; font-size: 14px; }
+.bf-make-stat b { text-align: end; }
+.bf-rule { padding: 8px 10px; border-inline-start: 3px solid var(--signal); background: var(--bg); font-size: 14px; }
+.bf-over { color: var(--warn); font-weight: 600; }
+.bf-make .row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Career: recruits and ringer */
+.bf-career { display: grid; gap: 10px; }
+.bf-career-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.bf-career-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin: 0; }
+.bf-career-list li > div { display: flex; flex-direction: column; min-width: 0; }
+.bf-ringer { padding: 10px 12px; display: grid; gap: 8px; margin: 0; }
+.bf-ringer p { margin: 0; }
+.bf-ringer-pick { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; }
+.bf-ringer-pick label { display: grid; gap: 4px; font-size: 14px; }
+.bf-ringer-pick select { min-width: 180px; height: 36px; padding: 4px 8px; font-size: 15px; color: var(--bone); background: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; }
+@media (max-width: 640px) { .bf-list, .bf-cards, .bf-last-list { grid-template-columns: minmax(0, 1fr); } }
