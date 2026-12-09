@@ -17,6 +17,9 @@
 	                                           kit/nokit), defused, bomb_drop, bomb_get, hostage_touch,
 	                                           hostage_rescue, hostage_kill, spray, pickup (detail: CSW id)
 
+	In a player's own game the app puts data/gamemodes/simrec_career.ini beside it: there it
+	records only a Career night (localinfo ls_career) and leaves the bots' trace alone.
+
 	It also turns on Loner-Strike's bot trace (bot_ls_trace 1: lstrace.csv in the server's
 	folder), each map and round, so a recording comes with what the bots were doing and why.
 */
@@ -41,8 +44,27 @@ new const GUNS[][] = { "weapon_p228", "weapon_scout", "weapon_xm1014", "weapon_m
 	"weapon_m4a1", "weapon_tmp", "weapon_g3sg1", "weapon_deagle", "weapon_sg552", "weapon_ak47",
 	"weapon_p90", "weapon_knife" }
 
+// a player's own game, for Career nights only (simrec_career.ini)
+new bool:g_CareerOnly
+
+// In a player's own game: on anything but a Career night it does nothing
+bool:off_here()
+{
+	new dir[128], path[192], night[48]
+	get_localinfo("amxx_datadir", dir, charsmax(dir))
+	formatex(path, charsmax(path), "%s/gamemodes/simrec_career.ini", dir)
+	g_CareerOnly = file_exists(path) != 0
+	get_localinfo("ls_career", night, charsmax(night))
+	return g_CareerOnly && !night[0]
+}
+
 public plugin_init()
 {
+	if (off_here())
+	{
+		register_plugin("Sim recorder", "1.0", "loner-strike")
+		return
+	}
 	register_plugin("Sim recorder", "1.0", "loner-strike")
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	// (RegisterHamPlayer: Condition Zero bots are a different class)
@@ -76,7 +98,7 @@ public plugin_init()
 
 public plugin_cfg()
 {
-	if (cvar_exists("bot_ls_trace"))
+	if (cvar_exists("bot_ls_trace") && !g_CareerOnly)
 		server_cmd("bot_ls_trace 1")
 }
 
@@ -167,7 +189,7 @@ public ev_round_start()
 {
 	if (g_File)
 		fprintf(g_File, "R,%.2f,start^n", get_gametime())
-	if (cvar_exists("bot_ls_trace"))
+	if (cvar_exists("bot_ls_trace") && !g_CareerOnly)
 		server_cmd("bot_ls_trace 1")
 }
 

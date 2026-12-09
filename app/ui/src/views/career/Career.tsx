@@ -643,7 +643,7 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
           </div>
         )}
       </section>
-      <Coach notes={r.coach ?? []} recording={r.recording ?? null} how={r.how ?? "play"} />
+      <Coach notes={r.coach ?? []} recording={r.recording ?? null} />
       <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} />
       <section>
         <SectionHead title={t("result.board")} />
@@ -670,7 +670,7 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
 
 /** The coach's three notes (career/coach.rs), each with its rounds, and the moment in Replay
  *  when the night was recorded */
-function Coach({ notes, recording, how }: { notes: Note[]; recording: string | null; how: string }) {
+function Coach({ notes, recording }: { notes: Note[]; recording: string | null }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -699,7 +699,7 @@ function Coach({ notes, recording, how }: { notes: Note[]; recording: string | n
       ) : (
         <p className="panel muted">{t("result.coachNone")}</p>
       )}
-      {!recording && how !== "skip" && <p className="muted career-coach-note">{t("result.notRecorded")}</p>}
+      {!recording && <p className="muted career-coach-note">{t("result.notRecorded")}</p>}
     </section>
   );
 }

@@ -192,7 +192,7 @@ test("the coach's notes on the result", async ({ page }) => {
   expect(notes.length).toBeGreaterThan(0);
   await expect(page.locator(".career-note")).toHaveCount(notes.length);
   await expect(page.locator(".career-note .career-note-kind").first()).toHaveText(/Keep doing this|This cost you|Try this next time/);
-  // a night you played isn't recorded for Replay (yet): said, and no Watch in Replay
+  // a night with no recording: said, and no Watch in Replay
   await expect(page.getByRole("button", { name: "Watch in Replay" })).toHaveCount(0);
   await expect(page.locator(".career-coach-note")).toBeVisible();
 });

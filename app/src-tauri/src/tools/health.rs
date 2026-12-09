@@ -1209,8 +1209,9 @@ fn hash_hex(s: &str) -> String {
     sha2::Sha256::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// Builds gm_simrec.amxx in the hidden server (once per version of its source).
-fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> Result<(), String> {
+/// Builds gm_simrec.amxx in the hidden server (once per version of its source); Career puts it
+/// in the player's own game the same way (career/mod.rs)
+pub(crate) fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> Result<(), String> {
     let out = am.join("plugins").join("gm_simrec.amxx");
     let stamp = am.join("plugins").join("gm_simrec.amxx.src");
     let hash = hash_hex(SIMREC_SMA);

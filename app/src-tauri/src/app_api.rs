@@ -618,6 +618,8 @@ pub(crate) struct StartExtra {
     pub(crate) profile: Option<String>,
     /// more for the command line, after the app's own
     pub(crate) args: Vec<String>,
+    /// plugins for this start only, after the mode's own (plugins-gamemode.ini)
+    pub(crate) plugins: Vec<String>,
 }
 
 /// The settings the Start a game screen offers: cvar, saved for every mode (global.cfg)
@@ -984,6 +986,19 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     if let Some(m) = req.mode.as_deref().filter(|m| !m.is_empty()) {
         if let Err(e) = start_in(&g, m, map.as_deref().filter(|_| !req.menu), &req.settings) {
             return json!({"error": e});
+        }
+    }
+    if !extra.plugins.is_empty() {
+        // (a Career night's recorder: listed after the mode's plugins, for this start)
+        let ini = g.dir.join("addons/amxmodx/configs/plugins-gamemode.ini");
+        let mut text = crate::sys::read_latin1(&ini).unwrap_or_default();
+        for p in &extra.plugins {
+            if !text.lines().any(|l| l.split_whitespace().next().is_some_and(|w| w.eq_ignore_ascii_case(p))) {
+                text = format!("{}\n{p}\n", text.trim_end());
+            }
+        }
+        if let Err(e) = crate::sys::write_atomic(&ini, text.as_bytes()) {
+            return json!({"error": crate::i18n::Msg::new("appApi.couldntSwitchTheMode", "Couldn't switch the mode ({{reason}}).").arg("reason", &e).en()});
         }
     }
     // Play voice's push-to-talk key, in userconfig.cfg for this start

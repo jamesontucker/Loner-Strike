@@ -164,6 +164,52 @@ fn ours(c: &Career, n: &Night) -> Vec<String> {
     v
 }
 
+/// The marker that keeps gm_simrec to Career nights in your own game (it records nothing else)
+const RECORDER_MARK: &str = "simrec_career.ini";
+
+/// gm_simrec in your game for Career nights: built once per version (as the map simulator builds
+/// it in its hidden server), with the marker that keeps it to Career nights. Whether it's there.
+fn recorder_in_game(st: &Shared) -> bool {
+    let (Some(g), Some(install)) = (st.game(), crate::servers::client(st)) else { return false };
+    if g.remote.is_some() || g.dedicated {
+        return false;
+    }
+    let mark = g.data.join(RECORDER_MARK);
+    if crate::sys::write_atomic(&mark, b"; Loner-Strike: gm_simrec in this game records Career nights only (and nothing else)\r\n").is_err() {
+        return false;
+    }
+    match crate::tools::health::ensure_recorder(&install, &g.dir.join("addons/amxmodx"), "your game") {
+        Ok(()) => true,
+        Err(e) => {
+            crate::diagnostics::log_error("career: the recorder", &e);
+            false
+        }
+    }
+}
+
+/// The night's recording in your game (gm_simrec's newest file since the night started) into the
+/// recordings folder for Replay, the game's copies of it removed; its name
+fn take_recording(g: &crate::game::Game, n: &Night, match_id: &str) -> Option<String> {
+    let dir = g.dir.join("addons/amxmodx/data/simrec");
+    let since = std::time::UNIX_EPOCH + std::time::Duration::from_secs(n.started.saturating_sub(5));
+    let mine: Vec<std::path::PathBuf> = std::fs::read_dir(&dir)
+        .ok()?
+        .flatten()
+        .filter(|e| e.path().extension().is_some_and(|x| x.eq_ignore_ascii_case("csv")))
+        .filter(|e| e.metadata().and_then(|m| m.modified()).is_ok_and(|t| t >= since))
+        .map(|e| e.path())
+        .collect();
+    let biggest = mine.iter().max_by_key(|p| std::fs::metadata(p).map(|m| m.len()).unwrap_or(0))?.clone();
+    let out = crate::localdata::dir("tools/recordings");
+    let name = format!("career-{match_id}_{}", biggest.file_name()?.to_string_lossy());
+    std::fs::create_dir_all(&out).ok()?;
+    std::fs::copy(&biggest, out.join(&name)).ok()?;
+    for p in &mine {
+        let _ = std::fs::remove_file(p);
+    }
+    Some(name)
+}
+
 /// The coach's notes for a night: place names from the map's nav (with the usual callouts of a
 /// well-known map, as the callout editor suggests them), and Replay moments when it was recorded
 fn coach_for(st: &Shared, n: &Night, o: &save::Outcome, ours: &[String]) -> Vec<save::Note> {
@@ -205,7 +251,10 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         (read(out.join(night::RESULT_FILE)), read(out.join(night::LIVE_FILE)), read(out.join("recording.txt")).map(|s| s.trim().to_string()).filter(|s| !s.is_empty()))
     } else {
         let g = game_for(st, c).ok()?;
-        (read(g.data.join(night::RESULT_FILE)), read(g.data.join(night::LIVE_FILE)), None)
+        let result = read(g.data.join(night::RESULT_FILE));
+        // (the recording, once the night is over in your game)
+        let recording = result.as_deref().and_then(|t| night::parse_result(t, &id, c, &n)).and_then(|_| take_recording(&g, &n, &id));
+        (result, read(g.data.join(night::LIVE_FILE)), recording)
     };
     if let Some(mut o) = result.as_deref().and_then(|t| night::parse_result(t, &id, c, &n)) {
         if o.resumed_at > 0 {
@@ -416,8 +465,12 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         Ok(v) => v,
         Err(e) => return err(e),
     };
+    // the recorder, for the coach's Replay moments (a night plays on without it if it can't be built)
+    let st3 = st.clone();
+    let recorder = blocking(move || recorder_in_game(&st3)).await;
     let req = crate::app_api::LaunchReq { restart: false, map: Some(map), menu: false, bots: None, mode: Some(crate::scrim::MODE.into()), settings: Default::default(), lang: req.lang };
-    let extra = crate::app_api::StartExtra { profile: Some(night::PROFILE.into()), args: vec!["+localinfo".into(), "ls_career".into(), match_id] };
+    let plugins = if recorder { vec!["gm_simrec.amxx".to_string()] } else { vec![] };
+    let extra = crate::app_api::StartExtra { profile: Some(night::PROFILE.into()), args: vec!["+localinfo".into(), "ls_career".into(), match_id], plugins };
     let r = crate::app_api::launch(&st, on.is_some(), req, extra).await;
     if let Some(e) = r.get("error").and_then(|e| e.as_str()) {
         return err(e.to_string());

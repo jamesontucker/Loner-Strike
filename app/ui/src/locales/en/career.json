@@ -213,7 +213,7 @@
     "watchReplay": "Watch in Replay",
     "opening": "Opening…",
     "noRecordingNow": "The recording isn't in the recordings folder anymore.",
-    "notRecorded": "Nights you play or watch aren't recorded for Replay yet; skipped nights are."
+    "notRecorded": "There's no recording of this night for Replay."
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
