@@ -10842,16 +10842,39 @@ bool:indirect(const c[], const plain[], out[], len)
 
 // Grenades, however they're asked for: bought ("buy flashes", "get a nade", "we need to flash next time"),
 // thrown ("can you guys flash the bomb site", "throw it" after one's been said), counted ("got any nades?")
+// What a grenade did to someone, not one asked for: "lost 60 hp to a nade at spawn", "died to a flash",
+// "took 80 from that nade" (the whole line, as read in English: the same said in any language)
+bool:nade_hurt(const line[])
+{
+	static const HURT[][] = { "died to", "killed by", "hit by", "got hit", "to a nade", "by a nade", "to the nade", "by the nade",
+		"from a nade", "from the nade", "to a flash", "to my own", "damage", "dmg" }
+	if (!nade_word(line))
+		return false
+	if (any_in(line, HURT, sizeof HURT))
+		return true
+	// ("lost 60 hp", "took 80": the number right after it, or the hp; "we lost a, smoke it" is still an order)
+	if (!word_in(line, "lost") && !word_in(line, "took"))
+		return false
+	if (word_in(line, "hp") || word_in(line, "health"))
+		return true
+	static const W[][] = { "lost ", "took " }
+	for (new k = 0; k < sizeof W; k++)
+	{
+		new at = contain(line, W[k])
+		if (at >= 0 && isdigit(line[at + 5]))
+			return true
+	}
+	return false
+}
+
 nade_intent(const c[], &arg, place[], plen)
 {
 	new kind = nade_word(c), line = nade_word(g_ParseMsg)
 	if (!kind && !(line && word_in(c, "throw")))
 		return I_NONE
 	static const NOT[][] = { "drop", "give me", "fake", "teach", "show me", "nice flash", "nice nade", "nice smoke", "nice grenade", "where", "spot", "lineup", "fire in the hole", "my flash", "flashed", "that flash", "who",
-		"was", "were", "i have", "i got", "ive got", "ill", "i will", "im gonna", "im going to", "buy me", "get me", "only",
-		// (what a grenade did to someone: "lost 60 hp to a nade", "died to a flash")
-		"lost", "died", "killed by", "hit by", "to a nade", "by a nade", "to the nade", "by the nade", "from a nade", "from the nade" }
-	if (any_in(c, NOT, sizeof NOT))
+		"was", "were", "i have", "i got", "ive got", "ill", "i will", "im gonna", "im going to", "buy me", "get me", "only" }
+	if (any_in(c, NOT, sizeof NOT) || nade_hurt(g_ParseMsg))
 		return I_NONE
 	static const HAVE[][] = { "you have", "you got", "you guys have", "you guys got", "have you got", "how many", "got any", "have any" }
 	if (kind && any_in(c, HAVE, sizeof HAVE) && !word_in(c, "have to") && !word_in(c, "got to"))
@@ -11219,7 +11242,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		return I_CROUCH
 	}
 	// a grenade asked for ("flash for me", "smoke mid", "nade them")
-	new kind = util_kind(c)
+	new kind = nade_hurt(g_ParseMsg) ? 0 : util_kind(c)
 	if (kind)
 	{
 		new probe[160], spot
