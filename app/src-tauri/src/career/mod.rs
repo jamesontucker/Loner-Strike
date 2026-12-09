@@ -252,7 +252,8 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         nn.so_far = so_far;
     }
     nn.note = why;
-    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "stopped", "night": n.id, "match": id, "rounds": nn.so_far.as_ref().map(|o| o.log.len())}));
+    let rounds = nn.so_far.as_ref().map(|o| o.log.len());
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "stopped", "night": n.id, "match": id, "rounds": rounds}));
     None
 }
 

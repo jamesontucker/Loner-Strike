@@ -265,7 +265,7 @@ mod tests {
                 vec![line("you", "Player", 9, 7, 1, 1, 0), line("leek", "Leek", 12, 6, 4, 1, 0), line("nap", "Nap", 8, 8, 1, 2, 1), line("celery", "Celery", 5, 9, 0, 1, 0), line("squishy", "Squishy", 3, 10, 0, 4, 0)],
                 vec![line("kiuas", "kiuas", 10, 8, 2, 1, 0)],
             ],
-            log: vec![super::super::save::Round { w: 0, side: "CT".into(), why: "elim".into(), clutch: "Nap".into(), vs: 2 }],
+            log: vec![super::super::save::Round { w: 0, side: "CT".into(), why: "elim".into(), clutch: "Nap".into(), vs: 2, ..Default::default() }],
             ..Default::default()
         }
     }
