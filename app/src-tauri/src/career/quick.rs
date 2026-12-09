@@ -18,14 +18,16 @@ use rand::{Rng, SeedableRng};
 
 /// (aim, reflexes, nerve, teamwork) in a player's part of their five's strength
 pub const WEIGHTS: [f32; 4] = [0.45, 0.2, 0.15, 0.2];
-/// The strength gap (0-100 scale) that makes a round about 62/38
-pub const SLOPE: f32 = 10.0;
+/// How much a strength gap moves a round (logistic: a round's log-odds go up 0.49 per SLOPE points).
+/// Calibration set 3 (2026-12-09, gm_hb_career_spread 4.5, both clans on plans, 8 MR15 matches):
+/// a 10-point gap wins about 56% of rounds, so about three MR15s in four; 15 points about 83%
+pub const SLOPE: f32 = 21.3;
 /// How much more often T wins a round between equal fives (de_dust2), on the log-odds (half of it:
 /// x = 2 * T_EDGE). Slice 0: T won 317 of 500 rounds (63%) between the same two fives
 pub const T_EDGE: f32 = 0.27;
 /// Where the numbers come from. The side edge is measured; the strength slope and weights are
 /// first guesses until bench runs between fives of different strength set them
-pub const CALIBRATED: &str = "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet";
+pub const CALIBRATED: &str = "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses";
 
 /// A five's strength, 0-100
 pub fn strength(five: &[&Player]) -> f32 {
@@ -181,9 +183,9 @@ mod tests {
         // equal fives: T a little more often, CT a little less
         assert!((round_chance(70.0, 70.0, "T") - 0.634).abs() < 0.01);
         assert!((round_chance(70.0, 70.0, "CT") - 0.366).abs() < 0.01);
-        // ten points better: about 62% on average over the sides
+        // ten points better: about 56% of rounds on average over the sides (calibration set 3)
         let avg = (round_chance(80.0, 70.0, "T") + round_chance(80.0, 70.0, "CT")) / 2.0;
-        assert!((avg - 0.62).abs() < 0.02, "{avg}");
+        assert!((avg - 0.56).abs() < 0.02, "{avg}");
     }
 
     #[test]
@@ -201,9 +203,9 @@ mod tests {
         assert_eq!(kills, deaths);
         // the same seed, the same match
         assert_eq!(play(&ra, &rb, 30, true, 7), o);
-        // over many: the stronger five wins most, not all
+        // over many: ten points stronger wins about three MR15s in four (65-85%), not all
         let wins = (0..200).filter(|s| { let o = play(&ra, &rb, 30, true, *s); o.score[0] > o.score[1] }).count();
-        assert!((130..200).contains(&wins), "{wins}");
+        assert!((130..=170).contains(&wins), "{wins}");
         // a scrim: all twelve
         assert_eq!(play_all(&ra, &rb, 12, 5).rounds, 12);
         // MR12 without overtime: past half wins, or a 12-12 tie

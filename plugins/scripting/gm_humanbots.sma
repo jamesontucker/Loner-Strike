@@ -265,8 +265,10 @@ public plugin_init()
 	g_pBhopReal  = register_cvar("gm_hb_bhop_real", "0")
 	g_pTilt      = register_cvar("gm_hb_tilt", "1")
 	// Career players (gm_people aim=): how far apart aim 0 and aim 100 are, as a ratio of their
-	// skill multipliers (6: aim 100 plays at 0.40, aim 50 at 0.98, aim 0 at 2.4)
-	g_pCareerSpread = register_cvar("gm_hb_career_spread", "6.0")
+	// skill multipliers (4.5: aim 100 plays at 0.40, aim 50 at 0.85, aim 0 at 1.8). Calibrated
+	// 2026-12-09 on 8 MR15s between league clans: a clan 10 points stronger wins about three in
+	// four, 15 points about five in six (6 made it near certain)
+	g_pCareerSpread = register_cvar("gm_hb_career_spread", "4.5")
 	g_pShowoff   = register_cvar("gm_hb_showoff", "1")
 	g_pHabits    = register_cvar("gm_hb_habits", "1")
 	g_pAfk       = register_cvar("gm_hb_afk", "1")
