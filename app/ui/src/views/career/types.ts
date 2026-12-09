@@ -15,16 +15,23 @@ export type Player = {
   morale: number;
   /** the last three nights' ratings (people.rs) */
   form?: number[];
+  /** a candidate (tryouts.rs): his #findclan line, condition, what you know, his ranges, report and tryout night */
+  line?: number;
+  cond?: string;
+  known?: string;
+  range?: Partial<Record<"aim" | "reflexes" | "nerve" | "teamwork" | "aggression", [number, number]>>;
+  report?: { best: string; worst: string };
+  tryout?: { k: number; d: number; hs: number; rounds: number; score: [number, number] };
   bench: boolean;
   memories: Memory[];
 };
-export type Clan = { id: string; name: string; tag: string; region: string };
+export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[] };
 export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };
 export type Round = { w: number; side: string; why: string; clutch: string; vs: number; buy?: [number, number] };
 export type Kill = { round: number; t: number; by: string; of: string; at: [number, number, number]; fell: [number, number, number]; hs: boolean; gun: string };
 export type Note = { kind: "keep" | "cost" | "try"; key: string; args: Record<string, unknown>; rounds: number[]; replay: [string, number] | null };
 export type Outcome = { score: [number, number]; rounds: number; overtime: boolean; map: string; date: string; teams: [Line[], Line[]]; log: Round[]; kills?: Kill[]; how?: "play" | "watch" | "skip" | "quick" | ""; resumed_at?: number; coach?: Note[]; recording?: string | null };
-export type Night = { id: string; kind: "scrim" | "match"; vs: string; map: string; maxrounds: number; playall: boolean; knife: boolean; overtime: boolean; state: "next" | "playing" | "simulating" | "stopped" | "done"; starts: number; how?: string; so_far?: Outcome | null; note?: string; result: Outcome | null };
+export type Night = { id: string; kind: "scrim" | "match" | "tryout"; vs: string; map: string; maxrounds: number; playall: boolean; knife: boolean; overtime: boolean; state: "next" | "playing" | "simulating" | "stopped" | "done"; starts: number; how?: string; so_far?: Outcome | null; note?: string; result: Outcome | null };
 export type Message = { n: number; chan: string; who: string; key: string; args: Record<string, unknown>; night: string };
 export type Event = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
 export type Fixture = { week: number; stage: "league" | "semi" | "final"; a: string; b: string; map: string; score: [number, number] | null; how: string; tries?: number; note?: string };
@@ -52,7 +59,7 @@ export type Live = { id: string; phase: string; round: number; maxrounds: number
 export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
 /** Your game while a night is being played in it: the game itself running (hl.exe), seen since the start, seconds since the start */
 export type GameNow = { running: boolean; seen: boolean; since: number; missed?: boolean };
-export type View = { career: Career; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
+export type View = { career: Career; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
 export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;

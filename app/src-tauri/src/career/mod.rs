@@ -26,6 +26,7 @@ pub mod night;
 pub mod people;
 pub mod quick;
 pub mod season;
+pub mod tryouts;
 pub mod save;
 pub mod story;
 pub mod world;
@@ -112,6 +113,24 @@ pub fn new_career(id: &str, game: &str, at: u64) -> Career {
     c
 }
 
+/// A new career with your own clan (Slice 4): nobody but you, eight candidates in #findclan, the
+/// same league and calendar as the pre-made world (your clan in Basement Heroes' place)
+pub fn new_own_career(id: &str, game: &str, at: u64, clan: Clan) -> Career {
+    let mut c = new_career(id, game, at);
+    c.name = clan.name.clone();
+    c.clan = clan;
+    // (the pre-made clan's players and Locker room go; the league's clans stay)
+    c.players.retain(|p| p.clan != world::HOME.id);
+    c.messages.clear();
+    c.events.clear();
+    c.league = None;
+    let cands = tryouts::candidates(&c);
+    c.players.extend(cands);
+    season::start(&mut c, &|m| map_for(game, m));
+    tryouts::opening(&mut c);
+    c
+}
+
 /// A new career's id: c-<date>-<n>, the first free one
 fn fresh_id(root: &std::path::Path) -> String {
     let day = now() / 86400;
@@ -131,7 +150,9 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     // the league: the table, and the match bots are playing for it now
     let table = c.league.as_ref().map(|s| league::standings(&s.clans, &s.fixtures));
     let league_sim = c.league.as_ref().and_then(|s| s.running.as_ref()).and_then(|_| crate::tools::health::career_progress());
-    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED})
+    let c = &tryouts::masked(c);
+    let tryouts = (c.clan.id == tryouts::OWN).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
+    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED})
 }
 
 fn summary(c: &Career) -> Value {
@@ -442,17 +463,40 @@ async fn api_list() -> Reply {
     ok(json!({"careers": list.iter().map(summary).collect::<Vec<_>>()}))
 }
 
-async fn api_new(State(st): State<Shared>, headers: HeaderMap) -> Reply {
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct NewReq {
+    /// "own" for your own clan (then the rest), else the pre-made Basement Heroes
+    kind: String,
+    name: String,
+    tag: String,
+    style: String,
+    region: String,
+    colors: Vec<String>,
+}
+
+async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<NewReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
     let Some(g) = st.game() else { return err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()) };
     let game = g.name.clone();
+    let own = if req.kind == "own" {
+        match tryouts::own_clan(&req.name, &req.tag, &req.style, &req.region, &req.colors) {
+            Ok(c) => Some(c),
+            Err(e) => return err(e),
+        }
+    } else {
+        None
+    };
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let root = save::root();
         let id = fresh_id(&root);
-        let c = new_career(&id, &game, now());
+        let c = match own {
+            Some(clan) => new_own_career(&id, &game, now(), clan),
+            None => new_career(&id, &game, now()),
+        };
         match save::save_to(&save::dir(&id), &c) {
             Ok(()) => {
                 save::journal(&save::dir(&id), json!({"at": now(), "what": "new", "game": game}));
@@ -590,6 +634,49 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
 }
 
 #[derive(Deserialize)]
+struct TryoutReq {
+    player: String,
+    /// "report", "night" (a tryout night, then played like any night) or "sign"
+    what: String,
+}
+
+/// Tryouts (Slice 4): read a candidate's report, put on a tryout night for him, or sign him
+async fn api_tryout(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<TryoutReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") && req.what != "report" {
+            return err(crate::i18n::Msg::new("career.nightOn", "A night is on right now. Wait for it to end.").en());
+        }
+        let r = match req.what.as_str() {
+            "report" => tryouts::report(&mut c, &req.player),
+            "night" => tryouts::tryout_night(&mut c, &req.player).map(|_| ()),
+            "sign" => tryouts::sign(&mut c, &req.player),
+            _ => Err(crate::i18n::Msg::new("career.badTryout", "That isn't something tryouts do.").en()),
+        };
+        if let Err(e) = r {
+            return err(e);
+        }
+        if req.what == "sign" {
+            let name = c.player(&req.player).map(|p| p.name.clone()).unwrap_or_default();
+            story::say(&mut c, "#clan", "*", "tryouts.irc.joined", json!({"name": name}), "");
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "tryout", "player": req.player, "do": req.what}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
 struct DeclineReq {
     night: String,
 }
@@ -641,6 +728,17 @@ fn decline(c: &mut Career, night: &str) -> Result<(), String> {
 /// A night's result is in (played, watched, skipped or from the quick model): the Locker room, the
 /// night done, people's form, morale and growth, the deck, then the league
 fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
+    if n.kind == "tryout" {
+        tryouts::after_tryout(c, n, &o);
+        if let Some(nn) = c.night_mut(&n.id) {
+            nn.state = "done".into();
+            nn.result = Some(o);
+            nn.so_far = None;
+            nn.note.clear();
+        }
+        c.played = now();
+        return;
+    }
     story::after_night(c, n, &o);
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "done".into();
@@ -676,6 +774,9 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
     }
     if c.nights.iter().any(|n| n.state == "simulating") {
         return Err(crate::i18n::Msg::new("career.simBusy", "Bots are playing a night right now. Stop them first, or wait for the result.").en());
+    }
+    if !tryouts::ready(c) && c.night(night).is_some_and(|n| n.kind != "tryout") {
+        return Err(crate::i18n::Msg::new("career.needFour", "Sign four players in Tryouts first: a clan needs five, you and four.").en());
     }
     let n = c.night_mut(night).expect("the next night");
     if !resume {
@@ -846,6 +947,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/stop", post(api_stop))
         .route("/api/career/:id/level", post(api_level))
         .route("/api/career/:id/decline", post(api_decline))
+        .route("/api/career/:id/tryout", post(api_tryout))
         .route("/api/career/:id/delete", post(api_delete))
 }
 
@@ -1020,6 +1122,47 @@ mod tests {
         assert_eq!(c.night("w1").unwrap().state, "done");
         assert_eq!(c.week, 2);
         assert!(c.league.as_ref().unwrap().fixtures[0].score.is_some());
+    }
+
+    #[test]
+    fn your_own_clan_from_tryouts_to_its_first_night() {
+        let clan = tryouts::own_clan("Midnight Mice", "MM", "tag|", "fi", &[]).unwrap();
+        let mut c = new_own_career("c-own2", "cstrike", 1, clan);
+        assert_eq!((c.clan.id.as_str(), c.name.as_str()), ("own", "Midnight Mice"));
+        assert!(!c.players.iter().any(|p| p.clan == world::HOME.id));
+        assert_eq!(c.players.iter().filter(|p| p.clan == tryouts::TRIAL).count(), 8);
+        // the same league with you in it, week 1 against Night Shift
+        assert!(c.league.as_ref().unwrap().clans.contains(&"own".to_string()));
+        assert_eq!(c.night("w1").unwrap().vs, "ns");
+        // the channel and #findclan
+        assert!(c.messages.iter().any(|m| m.chan == "#findclan"));
+        // no nights before four are signed; a tryout night is fine
+        assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
+        let t = tryouts::tryout_night(&mut c, "t1").unwrap();
+        assert!(ready_to_start(&mut c, &t, "skip", false).is_ok());
+        // a tryout night from the quick model: done, and you know him now
+        let n = c.night(&t).unwrap().clone();
+        let o = quick_night(&c, &n);
+        assert_eq!(o.teams[0].len(), 2);
+        finish_night(&mut c, &n, o);
+        assert_eq!(tryouts::known(c.player("t1").unwrap()), "seen");
+        assert_eq!(c.week, 1, "a tryout isn't a week");
+        for p in ["t1", "t2", "t3", "t5"] {
+            tryouts::sign(&mut c, p).unwrap();
+        }
+        assert!(ready_to_start(&mut c, "scrim1", "play", false).is_ok());
+        // the view: candidates' numbers hidden, yours shown
+        let v = view(&c, None);
+        let cand = v["career"]["players"].as_array().unwrap().iter().find(|p| p["id"] == "t4").unwrap();
+        assert_eq!(cand["stats"]["aim"], 0);
+        assert!(cand["range"]["aim"].is_array());
+        assert_eq!(v["tryouts"]["signed"], 4);
+        // the Locker room speaks with your own people
+        let nn = c.night("scrim1").unwrap().clone();
+        let o = quick_night(&c, &nn);
+        finish_night(&mut c, &nn, o);
+        let ours: Vec<String> = c.players.iter().filter(|p| p.clan == "own").map(|p| p.id.clone()).collect();
+        assert!(c.messages.iter().filter(|m| m.night == "scrim1" && m.chan == "#clan").all(|m| m.who == "*" || ours.contains(&m.who)), "nobody from Basement Heroes");
     }
 
     #[test]

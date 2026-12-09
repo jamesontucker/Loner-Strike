@@ -11,7 +11,7 @@ import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToas
 import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type Fixture, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
-type Tab = "week" | "league" | "locker" | "result";
+type Tab = "tryouts" | "week" | "league" | "locker" | "result";
 const TABS: Tab[] = ["week", "league", "locker", "result"];
 
 function saved(key: string, fallback: string) {
@@ -100,16 +100,19 @@ export default function Career() {
     lastDone.current = done;
   }, [view]);
 
-  const start = () =>
+  /** a new career: the pre-made clan, or your own (the creation form's answers) */
+  const start = (own?: NewClan) =>
     run("career:new", async () => {
-      const r = await postJson<View | { ok: false; error: string }>("/api/career/new").catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const r = await postJson<View | { ok: false; error: string }>("/api/career/new", own ? { kind: "own", ...own } : {}).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.started"));
+      setCreating(false);
       setView(r);
-      setTab("week");
+      setTab(r.tryouts ? "tryouts" : "week");
       setId(r.career.id);
       void loadList();
     }, t("first.starting"));
+  const [creating, setCreating] = useState(false);
 
   if (!list) {
     return (
@@ -119,7 +122,7 @@ export default function Career() {
       </div>
     );
   }
-  if (!list.length) return <FirstTime start={start} busy={busy("career:new")} />;
+  if (!list.length || creating) return <FirstTime start={start} busy={busy("career:new")} cancel={list.length ? () => setCreating(false) : undefined} />;
   if (!view) {
     return (
       <div className="stack career">
@@ -132,15 +135,16 @@ export default function Career() {
   const waiting = view.waiting;
   return (
     <div className="career">
-      <Header c={c} list={list} pick={setId} start={start} onDeleted={() => { setView(null); setId(""); void loadList(); }} />
+      <Header c={c} list={list} pick={setId} start={() => setCreating(true)} onDeleted={() => { setView(null); setId(""); void loadList(); }} />
       <div className="chips career-tabs" role="tablist" aria-label={t("tabs.label")}>
-        {TABS.map((id) => (
+        {(view.tryouts ? (["tryouts", ...TABS] as Tab[]) : TABS).map((id) => (
           <button key={id} type="button" role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>
             {t(`tabs.${id}`)}
             {id === "locker" && waiting > 0 && <span className="count" aria-label={t("night.waitingAnswers", { count: waiting })}>{waiting}</span>}
           </button>
         ))}
       </div>
+      {tab === "tryouts" && view.tryouts && <Tryouts view={view} setView={setView} openTab={setTab} />}
       {tab === "week" && <Week view={view} setView={setView} openTab={setTab} />}
       {tab === "league" && <League view={view} setView={setView} />}
       {tab === "locker" && <Locker c={c} setView={setView} />}
@@ -149,24 +153,80 @@ export default function Career() {
   );
 }
 
-function FirstTime({ start, busy }: { start: () => void; busy: boolean }) {
+type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
+const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
+const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
+
+/** The first page: start with Basement Heroes, or make your own clan (name, tag and its style,
+ *  home region, crest colors) and hold tryouts */
+function FirstTime({ start, busy, cancel }: { start: (own?: NewClan) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
+  const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
+  const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
+  const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
+  const canMake = own.name.trim().length >= 2 && own.tag.trim().length > 0;
   return (
     <div className="career career-first">
       <div className="career-first-hero">
         <h1>{t("first.title")}</h1>
         <p className="career-sub">{t("subtitle")}</p>
         <p>{t("first.text")}</p>
-        <p>{t("first.clan")}</p>
-        <p>{t("first.nights")}</p>
-        <BusyButton className="btn primary career-big" busy={busy} label={t("first.start")} busyLabel={t("first.starting")} onClick={start} />
+      </div>
+      <div className="career-first-choices">
+        <section className="panel career-first-choice">
+          <h2>{t("first.premadeTitle")}</h2>
+          <p>{t("first.clan")}</p>
+          <p>{t("first.nights")}</p>
+          <BusyButton className="btn primary career-big" busy={busy} label={t("first.start")} busyLabel={t("first.starting")} onClick={() => start()} />
+        </section>
+        <section className="panel career-first-choice">
+          <h2>{t("first.ownTitle")}</h2>
+          <p>{t("first.ownText")}</p>
+          <form className="career-own" onSubmit={(e) => { e.preventDefault(); if (canMake) start(own); }}>
+            <label>
+              <span>{t("first.name")}</span>
+              <input value={own.name} maxLength={24} onChange={(e) => set("name", e.target.value)} placeholder={t("first.namePlaceholder")} />
+            </label>
+            <label>
+              <span>{t("first.tag")}</span>
+              <input value={own.tag} maxLength={5} onChange={(e) => set("tag", e.target.value.replace(/\s/g, ""))} placeholder="MM" />
+            </label>
+            <label>
+              <span>{t("first.style")}</span>
+              <select value={own.style} onChange={(e) => set("style", e.target.value)}>
+                {TAG_STYLES.map((st) => <option key={st} value={st}>{st.replace("tag", own.tag || "MM")}Player</option>)}
+              </select>
+            </label>
+            <label>
+              <span>{t("first.region")}</span>
+              <select value={own.region} onChange={(e) => set("region", e.target.value)}>
+                {REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
+              </select>
+            </label>
+            <fieldset className="career-colors">
+              <legend>{t("first.colors")}</legend>
+              {own.colors.map((col, i) => (
+                <label key={i}>
+                  <span>{t(`first.color.${i}`)}</span>
+                  <input type="color" value={col} onChange={(e) => setColor(i, e.target.value)} />
+                </label>
+              ))}
+              <Crest tag={own.tag || "?"} colors={own.colors} />
+            </fieldset>
+            <div className="row">
+              <BusyButton type="submit" className="btn primary career-big" busy={busy} label={t("first.ownStart")} busyLabel={t("first.starting")} disabled={!canMake} />
+              {cancel && <button type="button" className="btn" onClick={cancel}>{t("first.cancel")}</button>}
+            </div>
+          </form>
+        </section>
       </div>
     </div>
   );
 }
 
-function Crest({ tag }: { tag: string }) {
-  return <span className="career-crest" aria-hidden="true">{tag}</span>;
+function Crest({ tag, colors }: { tag: string; colors?: string[] }) {
+  const style = colors && colors.length === 3 ? { background: colors[0], borderColor: colors[1], color: colors[2] } : undefined;
+  return <span className="career-crest" style={style} aria-hidden="true">{tag}</span>;
 }
 
 function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summary[]; pick: (id: string) => void; start: () => void; onDeleted: () => void }) {
@@ -185,7 +245,7 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
   };
   return (
     <div className="career-head">
-      <Crest tag={c.clan.tag} />
+      <Crest tag={c.clan.tag} colors={c.clan.colors} />
       <div className="career-head-name">
         <h1>{c.clan.name}</h1>
         <p className="career-sub">{t("header.when", { year: c.year, week: c.week })}</p>
@@ -497,7 +557,7 @@ function Locker({ c, setView }: { c: CareerData; setView: (v: View) => void }) {
   const pending = c.events.map((e, i) => ({ e, i })).filter(({ e }) => e.answer === null);
   // channels: the clan's, the scrim finder, then private messages
   const dms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => !ch.startsWith("#")))];
-  const chans = ["#clan", "#find-a-scrim", ...dms];
+  const chans = ["#clan", "#find-a-scrim", ...(c.messages.some((m) => m.chan === "#findclan") ? ["#findclan"] : []), ...dms];
   const [chan, setChan] = useState(() => pending[0]?.e.chan ?? "#clan");
   const [who, setWho] = useState<string | null>(null);
   useEffect(() => {
@@ -938,5 +998,101 @@ function FixtureRow({ f, i, s, you, name, tag, sim }: { f: Fixture; i: number; s
       {f.note && !f.score && <span className="career-warn career-fx-note">{t("league.admins", { why: f.note })}</span>}
       <span className="muted career-fx-map">{f.map}</span>
     </li>
+  );
+}
+
+// ---- Tryouts -----------------------------------------------------------------------------
+
+/** Your own clan's tryouts: who you've signed, and the candidates from #findclan with what you
+ *  know of them (ranges, a report, or their real numbers after a tryout night) */
+function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) => void; openTab: (t: Tab) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const info = view.tryouts!;
+  const mine = c.players.filter((p) => p.clan === c.clan.id);
+  const cands = c.players.filter((p) => p.clan === "trial");
+  const tryoutOn = c.nights.find((n) => n.kind === "tryout" && n.state !== "done");
+  const act = (who: Player, what: "report" | "night" | "sign") =>
+    run(`career:tryout:${who.id}:${what}`, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/tryout`, { player: who.id, what }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      if (what === "sign") toast(t("tryouts.signed", { name: who.name }));
+      if (what === "night") {
+        toast(t("tryouts.nightOn", { name: who.name }));
+        openTab("week");
+      }
+    }, what === "night" ? t("tryouts.settingUp") : t("night.saving"));
+  return (
+    <div className="stack career-tryouts">
+      <section>
+        <SectionHead title={t("tryouts.title")} note={t("tryouts.note", { tag: info.tag })} />
+        <p className={`panel ${info.ready ? "" : "career-warn"}`}>
+          {info.ready ? t("tryouts.ready", { count: info.signed, max: info.max }) : t("tryouts.needMore", { count: info.signed, need: info.need })}
+        </p>
+        {mine.length > 0 && (
+          <div className="career-lineup">
+            {mine.map((p) => <PlayerCard key={p.id} p={p} ours />)}
+          </div>
+        )}
+      </section>
+      <section>
+        <SectionHead title={t("tryouts.candidates")} note={t("tryouts.candidatesNote")} />
+        {cands.length ? (
+          <div className="career-cands">
+            {cands.map((p) => {
+              const known = (p.known ?? "unknown") as "unknown" | "report" | "seen";
+              const cond = p.cond ?? "";
+              const busyAny = (w: string) => busy(`career:tryout:${p.id}:${w}`);
+              return (
+                <article key={p.id} className="panel career-cand" aria-label={p.name}>
+                  <div className="career-player-top">
+                    <h4>{p.name}</h4>
+                    <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
+                  </div>
+                  <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
+                  <p className="career-cand-line">&ldquo;{t(`tryouts.lines.${p.line ?? 0}`)}&rdquo;</p>
+                  {cond && <p className="career-cand-cond">{t(`tryouts.cond.${cond}`, { fee: info.fee })}</p>}
+                  {known === "seen" ? (
+                    STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} />)
+                  ) : (
+                    STATS.map((s) => {
+                      const r = p.range?.[s] ?? [0, 100];
+                      return <RangeBar key={s} label={t(`lineup.${s}`)} lo={r[0]} hi={r[1]} />;
+                    })
+                  )}
+                  {known === "report" && p.report && <p className="muted">{t("tryouts.reportLine", { best: t(`lineup.${p.report.best}`), worst: t(`lineup.${p.report.worst}`) })}</p>}
+                  {p.tryout && <p className="career-cand-tryout">{t("tryouts.tryoutLine", { k: p.tryout.k, d: p.tryout.d, us: p.tryout.score[0], them: p.tryout.score[1] })}</p>}
+                  <p className="muted career-cand-known">{t(`tryouts.known.${known}`)}</p>
+                  <div className="row">
+                    {known === "unknown" && <BusyButton className="btn" busy={busyAny("report")} label={t("tryouts.report")} busyLabel={t("night.saving")} onClick={() => act(p, "report")} />}
+                    {known !== "seen" && <BusyButton className="btn" busy={busyAny("night")} label={t("tryouts.night")} busyLabel={t("tryouts.settingUp")} disabled={!!tryoutOn} onClick={() => act(p, "night")} />}
+                    <BusyButton className="btn primary" busy={busyAny("sign")} label={t("tryouts.sign")} busyLabel={t("night.saving")} disabled={mine.length >= info.max} onClick={() => act(p, "sign")} />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="panel muted">{t("tryouts.none")}</p>
+        )}
+        {tryoutOn && <p className="muted">{t("tryouts.oneOn")}</p>}
+      </section>
+    </div>
+  );
+}
+
+/** A stat you don't know exactly yet: its range */
+function RangeBar({ label, lo, hi }: { label: string; lo: number; hi: number }) {
+  return (
+    <div className="career-stat career-range">
+      <span className="career-stat-name">{label}</span>
+      <span className="career-stat-bar" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((lo + hi) / 2)} aria-valuetext={`${lo}-${hi}`}>
+        <span style={{ marginLeft: `${lo}%`, width: `${Math.max(2, hi - lo)}%` }} />
+      </span>
+      <b>{lo}-{hi}</b>
+    </div>
   );
 }

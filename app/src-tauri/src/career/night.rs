@@ -37,6 +37,9 @@ pub fn you_play(n: &Night) -> bool {
 /// Tonight's players: your clan's bots (not the bench; you take a place, or when you watch or
 /// skip, the first on the bench does) and theirs
 pub fn lineup<'a>(c: &'a Career, n: &Night) -> [Vec<&'a Player>; 2] {
+    if n.kind == "tryout" {
+        return super::tryouts::lineup(c, n, you_play(n));
+    }
     let mut home: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect();
     if !you_play(n) {
         home.extend(c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).take(1));
@@ -195,7 +198,8 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
     let mut lines = vec![
         "; Written by Loner-Strike for a Career night.".to_string(),
         format!("id={id}"),
-        format!("kind={}", n.kind),
+        // (a tryout is a short scrim to the plugin)
+        format!("kind={}", if n.kind == "tryout" { "scrim" } else { n.kind.as_str() }),
         format!("maxrounds={}", n.maxrounds),
         format!("playall={}", n.playall as u8),
         format!("knife={}", (n.knife && resume.is_none()) as u8),

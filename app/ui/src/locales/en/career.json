@@ -8,7 +8,23 @@
     "nights": "First a scrim against Sauna Rush, then a match night against Night Shift, the league's unbeaten side.",
     "start": "Start a career",
     "starting": "Starting your career…",
-    "started": "Career started."
+    "started": "Career started.",
+    "premadeTitle": "Basement Heroes",
+    "ownTitle": "Your own clan",
+    "ownText": "Name it, pick a tag, and hold tryouts. You start with nobody but you, $60 and a server password nobody remembers.",
+    "name": "Clan name",
+    "namePlaceholder": "Midnight Mice",
+    "tag": "Tag",
+    "style": "Tag style",
+    "region": "Home region",
+    "colors": "Crest colors",
+    "color": {
+      "0": "Background",
+      "1": "Border",
+      "2": "Letters"
+    },
+    "ownStart": "Make the clan",
+    "cancel": "Cancel"
   },
   "header": {
     "when": "Spring {{year}}, week {{week}}",
@@ -27,7 +43,8 @@
     "week": "This week",
     "locker": "Locker room",
     "result": "Last result",
-    "league": "League"
+    "league": "League",
+    "tryouts": "Tryouts"
   },
   "night": {
     "scrim": "Scrim",
@@ -90,7 +107,8 @@
     "declined": "Scrim turned down.",
     "declinedNote": "You turned this scrim down.",
     "saving": "Saving…",
-    "quickDone": "Skipped. The result is in, from the league report."
+    "quickDone": "Skipped. The result is in, from the league report.",
+    "tryout": "Tryout night"
   },
   "lineup": {
     "title": "Tonight's five",
@@ -293,12 +311,12 @@
     "benchIn": "im in?? ok. finding my mouse",
     "satOut": "cool so im just the guy who pays for the server now",
     "grew": {
-      "aim": "* {{name}} is hitting shots he didn't hit a month ago. (Aim +1)",
-      "reflexes": "* {{name}} is reacting faster. (Reflexes +1)",
-      "nerve": "* {{name}} stays calmer in close rounds now. (Nerve +1)",
-      "teamwork": "* {{name}} is calling out more and trading better. (Teamwork +1)",
-      "utility": "* {{name}} is landing his grenades better. (Utility +1)",
-      "slower": "* {{name}} says the beta was better. His reflexes agree. (Reflexes -1)"
+      "aim": "{{name}} is hitting shots he didn't hit a month ago. (Aim +1)",
+      "reflexes": "{{name}} is reacting faster. (Reflexes +1)",
+      "nerve": "{{name}} stays calmer in close rounds now. (Nerve +1)",
+      "teamwork": "{{name}} is calling out more and trading better. (Teamwork +1)",
+      "utility": "{{name}} is landing his grenades better. (Utility +1)",
+      "slower": "{{name}} says the beta was better. His reflexes agree. (Reflexes -1)"
     },
     "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening"
   },
@@ -734,5 +752,53 @@
     "week": "Week {{week}}",
     "rivalLoss": "{{clan}} beat you {{them}}-{{us}}. They'll be talking about that one for weeks. A rivalry is born.",
     "rivalWin": "You edged {{clan}} {{us}}-{{them}}. They didn't take it well. A rivalry is born."
+  },
+  "tryouts": {
+    "title": "Tryouts",
+    "note": "Your roster for {{tag}}. A clan needs five: you and four. A fifth sits on the bench.",
+    "needMore": "You've signed {{count}}. Sign {{need}} before your first night.",
+    "ready": "{{count}} signed. You can play your nights; up to {{max}} besides you.",
+    "candidates": "#findclan",
+    "candidatesNote": "People looking for a clan. You don't know their numbers yet: read a report, or put on a tryout night and see for yourself.",
+    "none": "Nobody's looking for a clan right now.",
+    "report": "Read the report",
+    "night": "Tryout night",
+    "sign": "Sign him",
+    "settingUp": "Setting it up…",
+    "signed": "{{name}} joined the clan.",
+    "nightOn": "Tryout night with {{name}} is on This week: play it, watch it or skip it.",
+    "oneOn": "A tryout night is on This week. Finish it before the next one.",
+    "reportLine": "The report says: best at {{best}}, weakest at {{worst}}.",
+    "tryoutLine": "Tryout night: {{k}} kills, {{d}} deaths ({{us}} - {{them}}).",
+    "known": {
+      "unknown": "What people say about him: rough guesses.",
+      "report": "From the report: closer, still not exact.",
+      "seen": "You saw him play: these are his real numbers."
+    },
+    "cond": {
+      "starter": "Only joins if he starts.",
+      "awp": "Only joins as the AWPer.",
+      "fee": "Wants ${{fee}} for his cable bill."
+    },
+    "lines": {
+      "0": "lf clan. have mic. have own server (its my brothers)",
+      "1": "looking for serious clan. i practice 6 hours a day. my mom says 4",
+      "2": "ex-cal player. which cal? does it matter",
+      "3": "good aim, bad attitude. working on the aim",
+      "4": "will play any position as long as its awp",
+      "5": "need a clan that plays after 10. i have school",
+      "6": "top fragger on my lan. there were 3 of us",
+      "7": "quiet, reliable, owns a headset that works"
+    },
+    "irc": {
+      "open": {
+        "0": "Now talking in #{{tag}}",
+        "1": "Topic is 'tryouts this week. need 4. bring your own mouse'"
+      },
+      "joined": "{{name}} has joined the clan",
+      "great": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign him before somebody else does.",
+      "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
+      "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse."
+    }
   }
 }

@@ -192,3 +192,21 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-news { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .career-ended { font-size: 18px; font-weight: 700; }
 .career-ended.champions { color: var(--ok); }
+
+/* Your own clan and tryouts (Slice 4) */
+.career-first-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
+.career-first-choice { display: flex; flex-direction: column; gap: 10px; }
+.career-first-choice h2 { margin: 0; }
+.career-own { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; align-items: end; }
+.career-own label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.career-own .row { grid-column: 1 / -1; }
+.career-colors { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+.career-colors legend { font-size: 14px; margin-bottom: 4px; }
+.career-colors input[type="color"] { width: 48px; height: 30px; padding: 0; border: 1px solid var(--line); background: none; }
+.career-cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.career-cand { display: flex; flex-direction: column; gap: 6px; }
+.career-cand-line { font-style: italic; color: var(--bone); }
+.career-cand-cond { color: var(--weak); font-size: 13px; font-weight: 600; }
+.career-cand-tryout { color: var(--ok); font-size: 13px; }
+.career-cand-known { font-size: 12px; }
+.career-range .career-stat-bar > span { opacity: 0.75; }

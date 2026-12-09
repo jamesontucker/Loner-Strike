@@ -162,7 +162,8 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
     let won = us > them;
     let you = o.teams[0].iter().find(|l| l.id == "you").cloned();
     // the night in the channel
-    let lead = if night.kind == "scrim" { "nap" } else { "celery" };
+    let lead = if night.kind == "scrim" { voice(c, "nap", "joker") } else { voice(c, "celery", "lead") };
+    let lead = lead.as_str();
     let key = match (night.kind.as_str(), us.cmp(&them)) {
         ("scrim", std::cmp::Ordering::Greater) => "irc.scrimWon",
         ("scrim", std::cmp::Ordering::Less) => "irc.scrimLost",
@@ -175,18 +176,19 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
     // your night, as the clan saw it
     if let Some(y) = &you {
         let k = if y.k >= 20 || (night.kind == "scrim" && y.k >= 10) { "irc.youCarried" } else if y.d > y.k + 5 { "irc.youRough" } else { "irc.youFine" };
-        let who = bots.first().map(|l| l.id.clone()).unwrap_or_else(|| "leek".into());
+        let who = bots.first().map(|l| l.id.clone()).unwrap_or_else(|| voice(c, "leek", "joker"));
         say(c, "#clan", &who, k, json!({"k": y.k, "d": y.d}), &nid);
     }
     // a clutch someone saw: the clutcher remembers it
     for l in o.teams[0].iter().filter(|l| l.clutch > 0) {
         let r = o.log.iter().filter(|r| r.w == 0 && r.clutch == l.name).map(|r| r.vs).max().unwrap_or(1);
         if l.id == "you" {
-            let w = bots.last().map(|b| b.id.clone()).unwrap_or_else(|| "squishy".into());
+            let w = bots.last().map(|b| b.id.clone()).unwrap_or_else(|| voice(c, "squishy", "joker"));
             say(c, "#clan", &w, "irc.youClutched", json!({"vs": r}), &nid);
             remember(c, &w, "memories.sawYouClutch", json!({"vs": r, "vsName": vs}), 2, &nid);
         } else {
-            say(c, "#clan", "celery", "irc.clutched", json!({"name": l.name, "vs": r}), &nid);
+            let lead = voice(c, "celery", "lead");
+            say(c, "#clan", &lead, "irc.clutched", json!({"name": l.name, "vs": r}), &nid);
             let id = l.id.clone();
             remember(c, &id, "memories.clutched", json!({"vs": r, "vsName": vs}), 2, &nid);
             nudge(c, &id, 0, 1);
@@ -217,7 +219,8 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         }
     } else {
         if won {
-            ask(c, "afterWin", "celery", "#clan", json!({"us": us, "them": them, "vs": vs}), &nid);
+            let lead = voice(c, "celery", "lead");
+            ask(c, "afterWin", &lead, "#clan", json!({"us": us, "them": them, "vs": vs}), &nid);
         } else if let Some(best) = bots.first() {
             // the one who died first most often takes the blame from the night's best
             let blamed = bots.iter().filter(|b| b.id != best.id).max_by_key(|b| (b.od, b.d)).copied();
@@ -233,6 +236,22 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
             remember(c, &id, if won { "memories.lostTo" } else { "memories.beat" }, json!({"us": us, "them": them}), if won { -1 } else { 1 }, &nid);
         }
     }
+}
+
+/// Who says it: the pre-made clan's person when they're in your clan, else whoever of yours fits
+/// the part ("lead" the most teamwork, "joker" the youngest, "vet" the oldest), else the server
+pub fn voice(c: &Career, prefer: &str, role: &str) -> String {
+    let me = &c.clan.id;
+    if c.player(prefer).is_some_and(|p| &p.clan == me) {
+        return prefer.into();
+    }
+    let ours = c.players.iter().filter(|p| &p.clan == me);
+    let pick = match role {
+        "joker" => ours.min_by_key(|p| p.age),
+        "vet" => ours.max_by_key(|p| p.age),
+        _ => ours.max_by_key(|p| p.stats.teamwork),
+    };
+    pick.map(|p| p.id.clone()).unwrap_or_else(|| "*".into())
 }
 
 /// A seeded number for this career, week and key (the deck's dice: the same save gives the same
@@ -286,8 +305,9 @@ pub fn deck(c: &mut Career, night: &Night, o: &Outcome) {
         }
     }
     // the server bill, every few weeks
-    if week >= 3 && fresh(c, "dues", 4) && has("ethan") {
-        picks.push(("dues", "ethan".into(), json!({"fund": c.fund})));
+    let vet = voice(c, "ethan", "vet");
+    if week >= 3 && fresh(c, "dues", 4) && vet != "*" {
+        picks.push(("dues", vet, json!({"fund": c.fund})));
     }
     // once a season: Celery's kid after a win, Leek's warmup CD, Squishy's spot
     if won && has("celery") && last_asked(c, "kid").is_none() && o.teams[0].iter().any(|l| l.id == "celery") {
