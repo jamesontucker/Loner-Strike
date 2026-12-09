@@ -372,7 +372,7 @@
       {
         "args": {},
         "chan": "#findclan",
-        "key": "tryouts.lines.0",
+        "key": "tryouts.lines.1",
         "n": 3,
         "night": "",
         "who": "t1"
@@ -380,7 +380,7 @@
       {
         "args": {},
         "chan": "#findclan",
-        "key": "tryouts.lines.3",
+        "key": "tryouts.lines.2",
         "n": 4,
         "night": "",
         "who": "t2"
@@ -396,7 +396,7 @@
       {
         "args": {},
         "chan": "#findclan",
-        "key": "tryouts.lines.2",
+        "key": "tryouts.lines.4",
         "n": 6,
         "night": "",
         "who": "t4"
@@ -404,7 +404,7 @@
       {
         "args": {},
         "chan": "#findclan",
-        "key": "tryouts.lines.3",
+        "key": "tryouts.lines.5",
         "n": 7,
         "night": "",
         "who": "t5"
@@ -412,7 +412,7 @@
       {
         "args": {},
         "chan": "#findclan",
-        "key": "tryouts.lines.5",
+        "key": "tryouts.lines.6",
         "n": 8,
         "night": "",
         "who": "t6"
@@ -420,7 +420,7 @@
       {
         "args": {},
         "chan": "#findclan",
-        "key": "tryouts.lines.2",
+        "key": "tryouts.lines.7",
         "n": 9,
         "night": "",
         "who": "t7"
@@ -428,7 +428,7 @@
       {
         "args": {},
         "chan": "#findclan",
-        "key": "tryouts.lines.3",
+        "key": "tryouts.lines.0",
         "n": 10,
         "night": "",
         "who": "t8"
@@ -1712,7 +1712,7 @@
         "gun": "ak47",
         "id": "t1",
         "known": "report",
-        "line": 0,
+        "line": 1,
         "memories": [],
         "morale": 0,
         "name": "wobble",
@@ -1760,11 +1760,11 @@
         "arch": "",
         "bench": false,
         "clan": "own",
-        "cond": "starter",
+        "cond": "awp",
         "feel": 1,
         "gun": "awp",
         "id": "t2",
-        "line": 3,
+        "line": 2,
         "memories": [],
         "morale": 0,
         "name": "glitch",
@@ -1812,11 +1812,11 @@
         "arch": "",
         "bench": false,
         "clan": "trial",
-        "cond": "awp",
+        "cond": "starter",
         "feel": 0,
         "gun": "m4a1",
         "id": "t4",
-        "line": 2,
+        "line": 4,
         "memories": [],
         "morale": 0,
         "name": "mouse_pad",
@@ -1864,7 +1864,7 @@
         "feel": 0,
         "gun": "ak47",
         "id": "t5",
-        "line": 3,
+        "line": 5,
         "memories": [],
         "morale": 0,
         "name": "TopNotch",
@@ -1912,7 +1912,7 @@
         "feel": 0,
         "gun": "m4a1",
         "id": "t6",
-        "line": 5,
+        "line": 6,
         "memories": [],
         "morale": 0,
         "name": "Sparkle",
@@ -1960,7 +1960,7 @@
         "feel": 0,
         "gun": "m4a1",
         "id": "t7",
-        "line": 2,
+        "line": 7,
         "memories": [],
         "morale": 0,
         "name": "Hush",
@@ -2008,7 +2008,7 @@
         "feel": 0,
         "gun": "ak47",
         "id": "t8",
-        "line": 3,
+        "line": 0,
         "memories": [],
         "morale": 0,
         "name": "Tango",
