@@ -9,7 +9,7 @@
 
 use super::save::Career;
 use super::story;
-use serde_json::{json, Value};
+use serde_json::json;
 
 /// Words that make a typed answer warm or cold (lowercase; a word or a short phrase)
 const WARM: &[&str] = &["thanks", "thank", "thx", "ty", "sure", "ok", "okay", "np", "no problem", "of course", "yes", "yeah", "yep", "ya", "promise", "we got", "got you", "got u", "legend", "nice", "gg", "proud", "love", "good", "great", "deal", "fine", "sorry", "my bad", "rest", "take care", "dont worry", "don't worry", "welcome", "glad", "lets go", "let's go"];
@@ -103,10 +103,6 @@ pub fn say_raw(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) {
 pub fn choices_of(id: &str, labels: &[String]) -> (Vec<String>, Vec<i8>) {
     let ch = story::choices(id);
     (labels.iter().take(ch.len()).cloned().collect(), ch.iter().map(|c| c.feel).collect())
-}
-
-pub fn reply_line(v: &Value) -> Option<String> {
-    v.get("text").and_then(|t| t.as_str()).map(String::from)
 }
 
 #[cfg(test)]
