@@ -1063,7 +1063,7 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
                       return <RangeBar key={s} label={t(`lineup.${s}`)} lo={r[0]} hi={r[1]} />;
                     })
                   )}
-                  {known === "report" && p.report && <p className="muted">{t("tryouts.reportLine", { best: t(`lineup.${p.report.best}`), worst: t(`lineup.${p.report.worst}`) })}</p>}
+                  {known === "report" && p.report && <p className="muted">{t("tryouts.reportLine", { best: t(`lineup.${p.report.best}`).toLowerCase(), worst: t(`lineup.${p.report.worst}`).toLowerCase() })}</p>}
                   {p.tryout && <p className="career-cand-tryout">{t("tryouts.tryoutLine", { k: p.tryout.k, d: p.tryout.d, us: p.tryout.score[0], them: p.tryout.score[1] })}</p>}
                   <p className="muted career-cand-known">{t(`tryouts.known.${known}`)}</p>
                   <div className="row">

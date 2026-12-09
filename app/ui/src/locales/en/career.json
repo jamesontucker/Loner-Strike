@@ -172,7 +172,14 @@
     "uk": "UK",
     "fi": "Finland",
     "se": "Sweden",
-    "de": "Germany"
+    "de": "Germany",
+    "pl": "Poland",
+    "fr": "France",
+    "nl": "Netherlands",
+    "dk": "Denmark",
+    "br": "Brazil",
+    "ru": "Russia",
+    "au": "Australia"
   },
   "locker": {
     "network": "irc.lonernet",

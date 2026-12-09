@@ -41,7 +41,7 @@ const HANDLES: &[&str] = &[
 /// The positions the eight cover (the first five: one of each)
 const POSITIONS: &[&str] = &["entry", "awp", "support", "lurk", "anchor", "entry", "support", "lurk"];
 /// Conditions (tryouts.cond.*): "" none
-const CONDITIONS: &[&str] = &["", "starter", "", "awp", "fee", "", "starter", ""];
+const CONDITIONS: &[&str] = &["", "awp", "", "starter", "fee", "", "starter", ""];
 
 /// A seeded number from the career, a candidate and a key
 fn roll(c: &Career, who: &str, key: &str) -> u32 {
@@ -133,7 +133,8 @@ pub fn candidates(c: &Career) -> Vec<Player> {
                 pitch: (85 + r("pitch") % 30) as u8,
                 ..Default::default()
             };
-            p.extra.insert("line".into(), json!((r("line") % 8) as u32));
+            // (each his own line: the eight turned by a seeded offset)
+            p.extra.insert("line".into(), json!(((roll(c, "", "lines") as usize + i) % 8) as u32));
             p.extra.insert("cond".into(), json!(CONDITIONS[i]));
             p
         })
@@ -323,6 +324,12 @@ mod tests {
         assert!(t.iter().all(|p| (30..=90).contains(&p.stats.aim) && (15..=35).contains(&p.age)));
         // nobody's named like a league player
         assert!(t.iter().all(|p| c.players.iter().filter(|q| q.name.eq_ignore_ascii_case(&p.name)).count() == 1));
+        // every one his own line; the AWP condition on the AWPer
+        let mut lines: Vec<u64> = t.iter().map(|p| p.extra["line"].as_u64().unwrap()).collect();
+        lines.sort();
+        lines.dedup();
+        assert_eq!(lines.len(), 8);
+        assert!(t.iter().filter(|p| p.extra["cond"] == "awp").all(|p| p.pos == "awp"));
         // the page sees ranges: 20 wide, then 8 after a report, the truth inside; the number once seen
         let m = masked(&c);
         let p = m.player("t1").unwrap();
@@ -344,9 +351,12 @@ mod tests {
     fn signing_with_conditions_and_the_bench() {
         let mut c = own();
         assert!(!ready(&c));
-        // t4: only as the AWPer; t2 is an AWPer: sign t2 first and t4 can't join
+        // t2: only as the AWPer; with an AWPer signed first he won't join
+        let mut c2 = c.clone();
+        c2.player_mut("t1").unwrap().pos = "awp".into();
+        sign(&mut c2, "t1").unwrap();
+        assert!(sign(&mut c2, "t2").is_err());
         sign(&mut c, "t2").unwrap();
-        assert!(sign(&mut c, "t4").is_err());
         // t5: a fee
         let fund = c.fund;
         sign(&mut c, "t5").unwrap();
@@ -355,6 +365,7 @@ mod tests {
         sign(&mut c, "t3").unwrap();
         assert!(ready(&c));
         // the fifth sits on the bench, unless he only joins as a starter (t7): then someone sits
+        // (t4 too only joins as a starter; the bench is full after t7 anyway)
         sign(&mut c, "t7").unwrap();
         assert_eq!(c.players.iter().filter(|p| p.clan == OWN && !p.bench).count(), 4);
         assert!(!c.player("t7").unwrap().bench);
