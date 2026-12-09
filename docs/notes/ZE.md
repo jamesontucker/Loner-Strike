@@ -1058,3 +1058,30 @@ doesn't swim). 16 maps checked; 13 had holes. The sets, hashes and per-map lists
 Brain: zombie bots let a human they can't get to be for 25 s (another, or a wait off to the side of its way out); bots
 swim up in deep water; climbs out of water kept only where a face under the surface allows; ZE humans don't step off into
 deep water.
+
+## 2026-12-09: ze_nuke_v1 can't be won as built
+
+The escape (the train `train_nuke` and its button `train_escape_2` at (2958 3232 -340)) is in a tunnel that no player gets
+to. Bots can't learn their way there because there isn't one.
+
+- A body flood from the spawns reaches y up to 1600, z 0 to 376. Seeded at the button with no spawns, it reaches the
+  tunnel, the crawl vent (covers *49, *50, *54..*57) and the whole north part, y 525 and up, z -448 to 32. The two meet
+  only along one diagonal wall from (1000 475) to (300 1375): world brush 0 to 128 high, 8-12 thick.
+- Over that wall is a player clip in the world's own hull data, not a brush entity. At (640 990) the standing and crouched
+  hulls are solid from z 40 to 800, while a point there is empty. No killtarget is anywhere in the map, and there's no
+  door, breakable or wall toggle within 200 units. No teleport, ladder or push links the two sides either.
+- The train only runs inside the tunnel, to the nuke's trigger at x -900, and the nuke (`a1hurt`) covers the whole map.
+- In the nav, the tunnel's 125 areas have no links at all. The north part (581 areas) has 65 one-way drops into the spawn
+  side and no way in.
+- So the standing still there (52-79% of each minute) is humans waiting at the farthest point they can reach. The
+  pinned catalog entry (funmaps.json, mod 98255) and the live nav pack still list it.
+
+Tried on the way, both left off by default: a boost over thin walls (`bot_ls_ze_wallboost`), which correctly refuses this
+wall ("something above the wall"), and the crawl vent merged into the nav (`kit/inst/nukevent.nav` on the bench).
+
+## 2026-12-09: boosts work again
+
+Since humans walked through each other (a9ee4fbc), a climber fell through its base: ze_moon_palace_b3 had 632 boosts given
+up and none climbed in three rounds. Two humans one above the other now stay solid (f5bfcc5c): 39 and 68 climbs in three
+rounds each, and moon_palace escaped 3 times in 6. The boost queue (a second base, base and climber swapping:
+`bot_ls_ze_boostq`) didn't add to that (moon 1 in 3 with it, 2 in 3 without; safe_base4 0 in 3 both ways) and is off by default.
