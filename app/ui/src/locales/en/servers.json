@@ -724,6 +724,10 @@
       "label": "The game in its sandbox",
       "why": "The game's service is from an older Loner-Strike. It's updated at the server's next start."
     },
+    "applimits": {
+      "label": "Loner-Strike's own changes in the sandbox too",
+      "why": "This machine can't run what Loner-Strike does in the server's folder (uploads, settings, edits) with the game's limits, so that runs without them. It needs systemd 245 or newer (Ubuntu 20.04, Debian 11 and later) and sudo without a password for the user Loner-Strike signs in as."
+    },
     "memory": {
       "why": "Memory is nearly used up, so the machine may slow down or stop the server. Fewer bots or servers on this machine help, or a plan with more memory."
     },

@@ -366,6 +366,13 @@ pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
         if !l.trim().is_empty() {
             last = l.trim().to_string();
         }
+    })
+    .map_err(|e| {
+        // (cut off part way: nothing changed, which is worth saying)
+        match e.strip_prefix(&format!("The connection to {} dropped (", r.host)).and_then(|why| why.strip_suffix(").")) {
+            Some(why) => crate::i18n::Msg::new("remote.savingCutOff", "The connection to {{host}} dropped while saving {{path}} ({{reason}}), so it wasn't changed. Try again.").arg("host", &r.host).arg("path", path).arg("reason", why).en(),
+            None => e,
+        }
     })?;
     if code != 0 {
         return Err(problem(&last).unwrap_or_else(|| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", path).arg("reason", &last).en()));
@@ -375,7 +382,7 @@ pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
 
 fn write_in_sh(path: &str, size: usize) -> String {
     format!(
-        "p={}; t=$(mktemp) && cat > \"$t\" && [ \"$(stat -c %s \"$t\")\" = {size} ] && mkdir -p -- \"${{p%/*}}\" && cat \"$t\" > \"$p\"; c=$?; [ -z \"$t\" ] || rm -f -- \"$t\"; [ $c = 0 ]",
+        "exec 2>&1; p={}; t=$(mktemp) && cat > \"$t\" && [ \"$(stat -c %s \"$t\")\" = {size} ] && mkdir -p -- \"${{p%/*}}\" && cat \"$t\" > \"$p\"; c=$?; [ -z \"$t\" ] || rm -f -- \"$t\"; [ $c = 0 ]",
         shell_quote(path)
     )
 }
@@ -389,7 +396,7 @@ pub fn read_file_opt(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, Stri
     let l = crate::gamelimits::of(r)?;
     let p = shell_quote(path);
     let cmd = crate::gamelimits::filter(l.as_ref(), &format!("export LC_ALL=C; if cat -- {p} 2>/dev/null; then printf '\\nLS-READ-END'; exit 0; fi; cat -- {p} 2>&1 >/dev/null | grep -q 'No such file' && exit 44; exit 45"));
-    let (code, mut v) = with_session(r, |s| {
+    let (code, mut v, err) = with_session(r, |s| {
         s.set_timeout(120_000);
         let mut ch = s.channel_session()?;
         ch.exec(&cmd)?;
@@ -399,8 +406,12 @@ pub fn read_file_opt(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, Stri
         if v.len() as u64 > MAX_READ {
             return Err(too_big_read()); // [Caps]
         }
+        // (what went wrong before the read itself, a sudo that no longer lets the user in, says so
+        // here: the file alone is on the output)
+        let mut err = Vec::new();
+        let _ = ch.stderr().take(64 << 10).read_to_end(&mut err);
         ch.wait_close()?;
-        Ok((ch.exit_status()?, v))
+        Ok((ch.exit_status()?, v, crate::rcon::latin1(&err)))
     })?;
     match code {
         // (a read cut off part way is an error, not a shorter file)
@@ -409,7 +420,10 @@ pub fn read_file_opt(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, Stri
             Ok(Some(v))
         }
         44 => Ok(None),
-        _ => Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", path).arg("details", code).en()),
+        _ => Err(problem(&err).unwrap_or_else(|| {
+            let said = err.lines().map(str::trim).rfind(|l| !l.is_empty()).map(String::from).unwrap_or_else(|| code.to_string());
+            crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", path).arg("details", said).en()
+        })),
     }
 }
 
@@ -453,7 +467,7 @@ fn quick_once<T>(r: &RemoteInfo, f: &impl Fn(&Session, &std::cell::Cell<bool>) -
 
 /// Runs a command with `input` on its stdin, passing its output on line by line (long jobs).
 pub fn exec_stream(r: &RemoteInfo, cmd: &str, input: &[u8], line: impl FnMut(&str)) -> Result<i32, String> {
-    exec_feed(r, cmd, |w| if input.is_empty() { Ok(()) } else { w.write_all(input).map_err(|e| e.to_string()) }, line)
+    exec_feed(r, cmd, |w| if input.is_empty() { Ok(()) } else { w.write_all(input).map_err(|e| format!("The connection to {} dropped ({e}).", r.host)) }, line)
 }
 
 /// exec_stream with stdin written by `feed` as the command runs (an upload packed on the
@@ -471,7 +485,13 @@ fn exec_feed(r: &RemoteInfo, cmd: &str, feed: impl FnOnce(&mut dyn Write) -> Res
         let opened = {
             let g = s.lock().unwrap();
             g.set_timeout(30_000);
-            g.channel_session().and_then(|mut ch| ch.exec(&format!("{cmd} 2>&1")).map(|_| ch))
+            // (what the login shell itself prints to stderr before the command, a .bashrc's
+            // complaint, isn't the command's: left unread it would keep the channel from ever
+            // ending, and the job waiting for good)
+            g.channel_session().and_then(|mut ch| {
+                ch.handle_extended_data(ssh2::ExtendedData::Ignore)?;
+                ch.exec(&format!("{cmd} 2>&1")).map(|_| ch)
+            })
         };
         match opened {
             Ok(ch) => break (s, ch),
@@ -697,20 +717,14 @@ enum Piece {
 fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: &std::cell::Cell<u64>, total: u64, progress: &dyn Fn(u64, u64)) -> Result<u64, Piece> {
     let l = crate::gamelimits::of(r).map_err(Piece::Stalled)?;
     let mut count = 0u64;
-    let mut last = String::new();
+    let mut said: Vec<String> = Vec::new();
     let read_error = std::cell::RefCell::new(None::<String>);
     // packed straight into the connection as it goes up (a map pack would otherwise
     // sit whole in memory first); settings (the panel's RCON password, the join
     // password) readable by this user only
     let code = exec_feed(
         r,
-        // tar's own messages go to a file and only their end comes back once it's done:
-        // nothing reads the connection while the files go up, and a warning for every file
-        // would fill it, leave tar waiting to print and the upload waiting on tar for good
-        &crate::gamelimits::filter(l.as_ref(), &format!(
-            "mkdir -p {to} && o=$(mktemp) && {{ tar xzf - -C {to} >\"$o\" 2>&1; c=$?; tail -n 5 \"$o\"; rm -f \"$o\"; [ $c = 0 ]; }} && {{ chmod -R go-rwx {to}/addons/amxmodx/data 2>/dev/null || true; }}",
-            to = shell_quote(to)
-        )),
+        &crate::gamelimits::filter(l.as_ref(), &unpack_sh(to)),
         |w| {
             let gz = flate2::write::GzEncoder::new(w, flate2::Compression::fast());
             let mut tar = tar::Builder::new(gz);
@@ -743,16 +757,55 @@ fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: 
             }
             tar.into_inner().and_then(|gz| gz.finish()).map(|_| ()).map_err(|e| e.to_string())
         },
-        |l| last = l.to_string(),
+        |l| said.push(l.to_string()),
     );
     if let Some(e) = read_error.into_inner() {
         return Err(Piece::Final(e));
     }
     match code {
         Ok(0) => Ok(count),
-        Ok(_) => Err(Piece::Final(format!("Couldn't unpack the files on the server ({last}). Try again."))),
+        Ok(_) => Err(Piece::Final(unpack_problem(&said))),
         Err(e) => Err(Piece::Stalled(e)),
     }
+}
+
+/// What unpacks a piece of an upload on the machine: first into a folder of its own beside the
+/// files, then each file moved into place whole (a rename on the same disk), only once all of the
+/// piece has come: a connection cut part way, or the app closed, leaves every file as it was, never
+/// half a map or plugin. (Moved, as tar replaced them: a file that's a link is replaced, not written
+/// through. Through a folder that's a link it goes on, to a disk of the owner's say, which tar no
+/// longer follows since its fix for CVE-2025-45582.) One left by a machine that went down is
+/// cleared a day later. tar's own messages go to a file and only their end comes back once it's
+/// done: nothing reads the connection while the files go up, and a warning for every file would
+/// fill it, leave tar waiting to print and the upload waiting on tar for good. (sh, not bash: the
+/// login shell runs it on a machine without the limits, where the " 2>&1" after it reaches only its
+/// last line: its first line folds in the rest's.)
+fn unpack_sh(to: &str) -> String {
+    format!(
+        "exec 2>&1
+mkdir -p -- {to} && T=$(CDPATH= cd -- {to} && pwd) || exit 1
+find \"$T\" -maxdepth 1 -name '.ls-upload.*' -mmin +1440 -exec rm -rf -- {{}} + 2>/dev/null
+s=$(mktemp -d \"$T/.ls-upload.XXXXXX\") || exit 1
+trap 'rm -rf -- \"$s\"' EXIT
+o=$(mktemp) || exit 1
+tar xzf - -C \"$s\" >\"$o\" 2>&1; c=$?; tail -n 5 \"$o\"; rm -f -- \"$o\"
+[ $c = 0 ] || exit 1
+(cd -- \"$s\" && find . ! -type d -exec sh -c 'for f; do mkdir -p -- \"$0/${{f%/*}}\" && mv -fT -- \"$f\" \"$0/$f\" || exit 1; done' \"$T\" {{}} +) || exit 1
+chmod -R go-rwx \"$T/addons/amxmodx/data\" 2>/dev/null
+exit 0",
+        to = shell_quote(to)
+    )
+}
+
+/// Why a piece of an upload wasn't unpacked, from what the machine said: its reason (tar's
+/// "Exiting with failure status" is no reason), the disk or sudo in plain words.
+fn unpack_problem(said: &[String]) -> String {
+    let all = said.join("\n");
+    if let Some(p) = problem(&all) {
+        return p;
+    }
+    let why = said.iter().map(|l| l.trim()).find(|l| !l.is_empty() && !l.contains("Exiting with failure status")).or_else(|| said.iter().map(|l| l.trim()).rfind(|l| !l.is_empty())).unwrap_or("");
+    crate::i18n::Msg::new("remote.couldntUnpackOnServer", "Couldn't put the files in place on the server ({{reason}}).").arg("reason", why).en()
 }
 
 /// Text with Windows line endings (CR LF) turned into Linux ones (LF).
@@ -1846,7 +1899,7 @@ pub fn problem(said: &str) -> Option<String> {
     if said.contains("No space left on device") {
         return Some(crate::i18n::Msg::new("remote.diskFull", "The machine's disk is full. Free some space on it, then try again.").en());
     }
-    ["sudo: a password is required", "sudo: a terminal is required", "is not in the sudoers", "is not allowed to execute", "sudo: command not found", "sudo: not found"].iter().any(|s| said.contains(s)).then(|| {
+    ["sudo: a password is required", "sudo: interactive authentication is required", "sudo: a terminal is required", "is not in the sudoers", "is not allowed to execute", "sudo: command not found", "sudo: not found"].iter().any(|s| said.contains(s)).then(|| {
         crate::i18n::Msg::new("remote.needsSudo", "The user Loner-Strike signs in as can't use sudo without a password on the machine any more, which it could when the server was set up. Give it that back (or sign in as root), then try again.").en()
     })
 }
@@ -2189,5 +2242,133 @@ mod tests {
         assert!(same_machine(&m("Play.Example.com", None), &m("play.example.com", Some("SHA256:a"))));
         assert!(!same_machine(&m("203.0.113.10", Some("SHA256:a")), &m("203.0.113.11", Some("SHA256:b"))));
         assert!(!same_machine(&m("203.0.113.10", None), &m("203.0.113.11", None)));
+    }
+
+    /// Runs one of the machine's commands here (GNU tools, as on the machine), with `input`
+    fn run_here(dir: &Path, cmd: &str, input: &[u8]) -> (i32, String) {
+        use std::io::Write as _;
+        let mut p = std::process::Command::new("sh").arg("-c").arg(format!("{cmd} 2>&1")).current_dir(dir).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
+        let _ = p.stdin.take().unwrap().write_all(input);
+        let o = p.wait_with_output().unwrap();
+        (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).to_string())
+    }
+
+    fn tgz(files: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut tar = tar::Builder::new(flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast()));
+        for (name, data) in files {
+            let mut h = tar::Header::new_gnu();
+            h.set_size(data.len() as u64);
+            h.set_mode(0o644);
+            h.set_cksum();
+            tar.append_data(&mut h, name, *data).unwrap();
+        }
+        tar.into_inner().unwrap().finish().unwrap()
+    }
+
+    // (the machine's tools are GNU's: the tests that run its scripts here run on Linux only, and
+    // build everywhere)
+    #[cfg(unix)]
+    fn link(to: &Path, at: &Path) {
+        std::os::unix::fs::symlink(to, at).unwrap()
+    }
+    #[cfg(not(unix))]
+    fn link(_: &Path, _: &Path) {}
+    #[cfg(unix)]
+    fn mode(p: &Path) -> u32 {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::metadata(p).unwrap().permissions().mode() & 0o777
+    }
+    #[cfg(not(unix))]
+    fn mode(_: &Path) -> u32 {
+        0
+    }
+
+    /// An upload's piece goes in whole or not at all: cut short, every file is as it was and
+    /// nothing is left behind; through a folder that's a link, it goes on
+    #[test]
+    fn a_piece_goes_in_whole_or_not_at_all() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-unpack-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let to = root.join("cstrike");
+        std::fs::create_dir_all(to.join("maps")).unwrap();
+        std::fs::create_dir_all(root.join("disk")).unwrap();
+        link(&root.join("disk"), &to.join("sounds"));
+        std::fs::write(to.join("maps/de_x.bsp"), b"old map").unwrap();
+        std::fs::write(to.join("server.cfg"), b"old cfg").unwrap();
+        let big: Vec<u8> = (0..400_000u32).map(|i| (i.wrapping_mul(2654435761) >> 13) as u8).collect();
+        let whole = tgz(&[("server.cfg", b"new cfg"), ("maps/de_x.bsp", &big), ("addons/a b/é.amxx", b"plugin"), ("sounds/x.wav", b"wav"), ("addons/amxmodx/data/s.ini", b"s")]);
+        let leftovers = || std::fs::read_dir(&to).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with(".ls-upload")).count();
+        // cut short part way: as it was, nothing new, nothing left over
+        for cut in [10, whole.len() / 2, whole.len() - 30] {
+            let (code, out) = run_here(&root, &unpack_sh("cstrike"), &whole[..cut]);
+            assert_ne!(code, 0, "{out}");
+            assert_eq!(std::fs::read(to.join("maps/de_x.bsp")).unwrap(), b"old map");
+            assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"old cfg");
+            assert!(!to.join("addons").exists() && !root.join("disk/x.wav").exists() && leftovers() == 0, "{out}");
+        }
+        // whole: every file in place, through the link too, data private, nothing left over
+        let (code, out) = run_here(&root, &unpack_sh("cstrike"), &whole);
+        assert_eq!(code, 0, "{out}");
+        assert_eq!(std::fs::read(to.join("maps/de_x.bsp")).unwrap(), big);
+        assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"new cfg");
+        assert_eq!(std::fs::read(to.join("addons/a b/é.amxx")).unwrap(), b"plugin");
+        assert_eq!(std::fs::read(root.join("disk/x.wav")).unwrap(), b"wav");
+        assert!(to.join("sounds").is_symlink());
+        assert_eq!(mode(&to.join("addons/amxmodx/data")), 0o700);
+        assert_eq!(leftovers(), 0);
+        // a file that can't go in place: the reason, not tar's last word, and what was there stays
+        std::fs::write(to.join("maps/de_x.bsp"), b"old map").unwrap();
+        std::fs::create_dir_all(to.join("server.cfg.d")).unwrap();
+        let (code, out) = run_here(&root, &unpack_sh("cstrike"), &tgz(&[("maps/de_x.bsp", b"new"), ("server.cfg.d", b"x")]));
+        assert_ne!(code, 0);
+        assert!(unpack_problem(&out.lines().map(String::from).collect::<Vec<_>>()).contains("server.cfg.d"), "{out}");
+        assert_eq!(leftovers(), 0);
+        // one left by a machine that went down is cleared after a day, a fresh one isn't
+        std::fs::create_dir_all(to.join(".ls-upload.old")).unwrap();
+        std::fs::create_dir_all(to.join(".ls-upload.new")).unwrap();
+        assert_eq!(run_here(&root, "touch -d '2 days ago' cstrike/.ls-upload.old", b"").0, 0);
+        assert_eq!(run_here(&root, &unpack_sh("cstrike"), &tgz(&[("a.cfg", b"a")])).0, 0);
+        assert!(!to.join(".ls-upload.old").exists() && to.join(".ls-upload.new").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A file written in a server's folder: only once all of it has come
+    #[test]
+    fn a_file_is_written_whole_or_not_at_all() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-writein-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("cstrike")).unwrap();
+        std::fs::write(root.join("cstrike/server.cfg"), b"old").unwrap();
+        let (code, _) = run_here(&root, &write_in_sh("cstrike/server.cfg", 10), b"new");
+        assert_ne!(code, 0);
+        assert_eq!(std::fs::read(root.join("cstrike/server.cfg")).unwrap(), b"old");
+        assert_eq!(run_here(&root, &write_in_sh("cstrike/server.cfg", 10), b"0123456789").0, 0);
+        assert_eq!(std::fs::read(root.join("cstrike/server.cfg")).unwrap(), b"0123456789");
+        assert_eq!(run_here(&root, &write_in_sh("cstrike/new dir/é.cfg", 1), b"x").0, 0);
+        assert_eq!(std::fs::read(root.join("cstrike/new dir/é.cfg")).unwrap(), b"x");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn what_a_failed_unpack_says() {
+        let said = |l: &[&str]| unpack_problem(&l.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        assert!(said(&["tar: maps/x.bsp: Cannot open: Permission denied", "tar: Exiting with failure status due to previous errors"]).contains("(tar: maps/x.bsp: Cannot open: Permission denied)"));
+        assert!(said(&["tar: Exiting with failure status due to previous errors"]).contains("Exiting"));
+        assert!(said(&["tar: x: Wrote only 512 of 10240 bytes", "tar: x: Cannot write: No space left on device"]).contains("disk is full"));
+        assert!(said(&["sudo: a password is required"]).contains("sudo"));
+        assert!(said(&["sudo: interactive authentication is required"]).contains("sudo without a password"));
+    }
+
+    /// The machine's scripts as they are sent, to try by hand on a Linux machine
+    #[test]
+    #[ignore]
+    fn print_machine_scripts() {
+        println!("@@UNPACK\n{}\n@@WRITE\n{}\n@@END", unpack_sh("cstrike"), write_in_sh("cstrike/server.cfg", 10));
     }
 }

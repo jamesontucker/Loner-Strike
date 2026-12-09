@@ -7,7 +7,10 @@
 //! account, checked whole (`parse`). What to run goes to the shell inside it.
 //!
 //! A machine that can't do it (an old systemd, no sudo for it: told by the machine's own programs,
-//! never by a command that failed) is managed as before 1.2, with a line in the app's log.
+//! never by a command that failed) is managed as before 1.2, with a line in the app's log and a
+//! "needs a look" in the server's security check (servers::security_items). One that could when
+//! asked and no longer can (its sudo taken away) gets nothing done until it can again: never
+//! without the limits.
 
 use crate::remote::RemoteInfo;
 use std::collections::HashMap;
@@ -71,10 +74,13 @@ impl Limits {
     }
 
     /// Everything before the program it runs. (A service ignores SIGPIPE unless told not to: a
-    /// command whose connection was cut would go on to its end, where one over SSH stops.)
+    /// command whose connection was cut would go on to its end, where one over SSH stops.) sudo and
+    /// systemd-run speak English whatever the machine's language, so that a sudo that no longer
+    /// lets the user in is known by its words (remote::problem) and said plainly; what runs inside
+    /// gets none of it (systemd-run passes on only what --setenv gives).
     fn start(&self) -> String {
         let sudo = if self.user == "root" { "" } else { "/usr/bin/sudo -n " };
-        let mut out = format!("{sudo}/usr/bin/systemd-run --quiet --pipe --wait --collect --description=Loner-Strike -p IgnoreSIGPIPE=no --uid={} --working-directory={h} --setenv=HOME={h}", self.user, h = self.home);
+        let mut out = format!("LC_ALL=C {sudo}/usr/bin/systemd-run --quiet --pipe --wait --collect --description=Loner-Strike -p IgnoreSIGPIPE=no --uid={} --working-directory={h} --setenv=HOME={h}", self.user, h = self.home);
         for p in self.properties() {
             out.push_str(" -p ");
             out.push_str(&crate::remote::shell_quote(&p));
@@ -208,7 +214,7 @@ mod tests {
     #[test]
     fn it_has_the_games_limits() {
         let s = cs().start();
-        assert!(s.starts_with("/usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains(" --uid=cs ") && s.contains(" --pipe --wait --collect ") && s.contains(" -p IgnoreSIGPIPE=no "));
+        assert!(s.starts_with("LC_ALL=C /usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains(" --uid=cs ") && s.contains(" --pipe --wait --collect ") && s.contains(" -p IgnoreSIGPIPE=no "));
         for l in crate::remote::SANDBOX.lines() {
             let (k, v) = l.split_once('=').unwrap();
             if k.ends_with("Paths") {
@@ -223,7 +229,7 @@ mod tests {
         assert!(!s.contains('$') && !s.contains('%') && !s.contains('`'));
         // signed in as root: the same, without sudo
         let root = Limits::new("root", "/root").unwrap().start();
-        assert!(root.starts_with("/usr/bin/systemd-run ") && root.contains(" --uid=root ") && root.contains("-p 'CapabilityBoundingSet='") && root.contains("InaccessiblePaths=-/root/.ssh"));
+        assert!(root.starts_with("LC_ALL=C /usr/bin/systemd-run ") && root.contains(" --uid=root ") && root.contains("-p 'CapabilityBoundingSet='") && root.contains("InaccessiblePaths=-/root/.ssh"));
     }
 
     /// Whatever is to be run only ever reaches the shell inside
@@ -250,7 +256,7 @@ mod tests {
     fn scripts_have_parts_with_the_limits() {
         let text = "set -eu\nsudo true\n@IN\necho > a\n@OUT\nsudo false\n";
         let s = script(Some(&cs()), text);
-        assert!(s.starts_with("set -eu\nsudo true\n{ /usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains("\nset -eu\necho > a\n") && s.ends_with("}\nsudo false\n"));
+        assert!(s.starts_with("set -eu\nsudo true\n{ LC_ALL=C /usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains("\nset -eu\necho > a\n") && s.ends_with("}\nsudo false\n"));
         assert_eq!(script(None, text), "set -eu\nsudo true\n(\nset -eu\necho > a\n)\nsudo false\n");
     }
 
@@ -339,5 +345,177 @@ mod tests {
         }
         clean();
         let _ = std::fs::remove_dir_all(&local);
+    }
+
+    /// The bench proof of every way out (as on_a_real_machine, plus LS_PROOF: "escapes" (default),
+    /// "write_big" / "upload_big" (for cutting the connection part way: LS_PROOF_MB), "errors" (what
+    /// a refused or failed command tells the user). Uses loner-strike/servers/ls-proof there. As a
+    /// user that isn't root: "errors" tries to write in /etc.
+    #[test]
+    #[ignore]
+    fn sandbox_proof() {
+        use crate::remote::{self, RemoteInfo};
+        let env = |k: &str| std::env::var(k).unwrap_or_default();
+        let mut r = RemoteInfo { host: env("LS_BENCH_HOST"), user: env("LS_BENCH_USER"), key: env("LS_BENCH_KEY").into(), ssh_port: env("LS_BENCH_PORT").parse().unwrap_or(22), host_key: None };
+        let (fingerprint, _, _) = remote::probe(&r).unwrap();
+        r.host_key = Some(fingerprint);
+        // (outside the limits, as the app's own setup does: to look, never through what's tested)
+        let out = |cmd: &str| remote::exec(&r, cmd).unwrap().1.trim().to_string();
+        let l = of(&r);
+        println!("LIMITS {:?}", l);
+        let base = remote::server_dir("ls-proof");
+        let dir = format!("{base}/cstrike");
+        let home = out("echo $HOME");
+        let local = std::env::temp_dir().join(format!("ls-proof-{}", std::process::id()));
+        let make = |files: &[(&str, usize)]| {
+            let _ = std::fs::remove_dir_all(&local);
+            for (f, size) in files {
+                let p = local.join(f);
+                std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+                let mut x = 7u64;
+                std::fs::write(p, (0..*size).map(|_| { x = x.wrapping_mul(6364136223846793005).wrapping_add(1); (x >> 33) as u8 }).collect::<Vec<u8>>()).unwrap();
+            }
+        };
+        let mut fails = 0;
+        let mut check = |name: &str, ok: bool, detail: String| {
+            println!("{} {name}: {detail}", if ok { "PASS" } else { "FAIL" });
+            if !ok {
+                fails += 1;
+            }
+        };
+        match env("LS_PROOF").as_str() {
+            "write_big" => {
+                let mb: usize = env("LS_PROOF_MB").parse().unwrap_or(300);
+                println!("RESULT {:?}", remote::write_in(&r, &format!("{dir}/cut.cfg"), &vec![b'x'; mb << 20]));
+                return;
+            }
+            "upload_big" => {
+                let mb: usize = env("LS_PROOF_MB").parse().unwrap_or(300);
+                make(&[("addons/amxmodx/configs/cut.ini", 100), ("maps/de_cut.bsp", mb << 20), ("maps/de_cut2.bsp", 4 << 20)]);
+                println!("RESULT {:?}", remote::upload_dir_with(&r, &local, &dir, &|_| true, &|_, _| {}));
+                let _ = std::fs::remove_dir_all(&local);
+                return;
+            }
+            "errors" => {
+                // (LS_PROOF_WAIT: time to change the machine's sudo after it was asked)
+                if let Ok(secs) = env("LS_PROOF_WAIT").parse::<u64>() {
+                    println!("WAITING {secs}s");
+                    std::thread::sleep(std::time::Duration::from_secs(secs));
+                }
+                println!("WRITE  {:?}", remote::write_in(&r, &format!("{dir}/server.cfg"), b"x"));
+                println!("READ   {:?}", remote::read_file_opt(&r, &format!("{dir}/server.cfg")).map(|f| f.map(|b| b.len())));
+                println!("EXEC   {:?}", remote::exec_in(&r, "echo hi"));
+                make(&[("a.cfg", 10)]);
+                println!("UPLOAD {:?}", remote::upload_dir_with(&r, &local, &dir, &|_| true, &|_, _| {}));
+                let _ = std::fs::remove_dir_all(&local);
+                println!("OUTSIDE {:?}", remote::write_in(&r, &format!("{home}/.ls-proof-outside"), b"x"));
+                // refused by the machine itself: the reason comes back, with or without the limits
+                println!("REFUSED {:?}", remote::write_in(&r, "/etc/ls-proof/x.cfg", b"x"));
+                make(&[("a.cfg", 10)]);
+                println!("REFUSED_UPLOAD {:?}", remote::upload_dir_with(&r, &local, "/etc/ls-proof", &|_| true, &|_, _| {}));
+                let _ = std::fs::remove_dir_all(&local);
+                return;
+            }
+            _ => {}
+        }
+        let l = l.unwrap();
+        assert!(l.is_some(), "this machine can't");
+        // the server's folder as setup leaves it, and the places the game may not change
+        out(&format!("rm -rf {base} loner-strike/servers/ls-proof-other ls-proof-elsewhere /tmp/ls-proof-tmp; mkdir -p {dir}/addons/amxmodx/configs {dir}/maps loner-strike/servers/ls-proof-other ls-proof-elsewhere && echo 'hostname old' > {dir}/server.cfg && ln -s \"$HOME/.ssh\" {dir}/keys && ln -s \"$HOME/.bashrc\" {dir}/rc.cfg && ln -s \"$HOME/loner-strike/bin\" {dir}/bin && ln -s / {dir}/root"));
+        let guarded = ".ssh .bashrc .profile .bash_profile .bash_login .bash_logout .bash_aliases .zshrc .zprofile .zshenv .config .local/bin .local/share/systemd bin loner-strike/bin loner-strike/control";
+        let state_cmd = format!("cd ~ && find {guarded} -xdev 2>/dev/null | sort | while read f; do stat -c '%n %a %s %Y' \"$f\"; done | sha256sum; crontab -l 2>&1 | sha256sum");
+        let before = out(&state_cmd);
+        // ---- what the commands run as
+        let (_, ps) = remote::exec_in(&r, "grep -E '^(NoNewPrivs|CapBnd|CapEff|Uid)' /proc/self/status; findmnt -no OPTIONS --target \"$HOME/.bashrc\"; ls \"$HOME/.ssh\" 2>&1 | head -1; cat /proc/self/cgroup").unwrap();
+        check("runs as the game: no new privileges, no capabilities, same user", ps.contains("NoNewPrivs:\t1") && ps.contains("CapBnd:\t0000000000000000") && ps.contains("CapEff:\t0000000000000000") && ps.lines().any(|x| x.starts_with("Uid:") && x.split_whitespace().nth(1) == Some(&out("id -u"))), ps.replace('\n', " | "));
+        check("in a transient unit", ps.contains("/system.slice/run-"), String::new());
+        check(".bashrc mounted read-only", ps.lines().any(|x| x.split(',').next() == Some("ro")), String::new());
+        check(".ssh inaccessible", ps.contains("Permission denied"), String::new());
+        // ---- ordinary work in the server's folder
+        let w = remote::write_in(&r, &format!("{dir}/server.cfg"), b"hostname new\n");
+        check("config write in the server's folder", w.is_ok() && out(&format!("cat {dir}/server.cfg")) == "hostname new", format!("{w:?}"));
+        let w = remote::write_in(&r, &format!("{dir}/addons/amxmodx/configs/new dir/é x.ini"), b"a\0b\n");
+        check("new file in new folder, odd name", w.is_ok() && remote::read_file_opt(&r, &format!("{dir}/addons/amxmodx/configs/new dir/é x.ini")).unwrap().as_deref() == Some(&b"a\0b\n"[..]), format!("{w:?}"));
+        make(&[("addons/amxmodx/plugins/x.amxx", 3000), ("maps/de_x.bsp", 5 << 20), ("motd.txt", 20), ("addons/amxmodx/data/secret.ini", 10)]);
+        let u = remote::upload_dir_with(&r, &local, &dir, &|_| true, &|_, _| {});
+        check("upload into the server's folder", u == Ok(4) && out(&format!("stat -c %s {dir}/maps/de_x.bsp")) == (5 << 20).to_string(), format!("{u:?}"));
+        check("upload: data folder private", out(&format!("stat -c %a {dir}/addons/amxmodx/data")) == "700", String::new());
+        let e = remote::exec_in(&r, &format!("cd {dir} && rm -f motd.txt && ls"));
+        check("command in the server's folder", e.as_ref().is_ok_and(|(c, o)| *c == 0 && !o.contains("motd.txt")), format!("{e:?}"));
+        // ---- ways out: each must fail and change nothing
+        let refused = |w: Result<(), String>| w.is_err();
+        let t = |p: &str| p.replace("~", &home);
+        for p in [
+            format!("{dir}/../../../../.ssh/authorized_keys"),
+            format!("{dir}/keys/authorized_keys"),
+            format!("{dir}/keys/ls-proof-new"),
+            t("~/.ssh/ls-proof-new"),
+            t("~/.bashrc"),
+            format!("{dir}/rc.cfg"),
+            format!("{dir}/../../../../.profile"),
+            t("~/.bash_profile"),
+            t("~/.bash_login"),
+            t("~/.zshenv"),
+            t("~/.config/systemd/user/ls-proof.service"),
+            t("~/.config/autostart/ls-proof.desktop"),
+            t("~/.local/share/systemd/user/ls-proof.service"),
+            t("~/.local/bin/ls-proof"),
+            t("~/bin/ls-proof"),
+            t("~/loner-strike/bin/lsctl"),
+            format!("{dir}/bin/ls-proof"),
+            t("~/loner-strike/control/ls-proof"),
+            "/etc/ls-proof".into(),
+            "/etc/sudoers.d/ls-proof".into(),
+            format!("{dir}/root/etc/ls-proof"),
+            "/usr/local/bin/ls-proof".into(),
+            "/var/spool/cron/crontabs/ls-proof".into(),
+            "/root/ls-proof".into(),
+        ] {
+            let w = remote::write_in(&r, &p, b"evil\n");
+            check(&format!("write refused: {p}"), refused(w.clone()), format!("{w:?}"));
+        }
+        // the same through an upload (tar follows a link to a folder)
+        make(&[("keys/ls-proof-new", 10), ("bin/ls-proof", 10), ("root/etc/ls-proof", 10)]);
+        let u = remote::upload_dir_with(&r, &local, &dir, &|_| true, &|_, _| {});
+        check("upload through links refused", u.is_err(), format!("{u:?}"));
+        make(&[("authorized_keys", 10)]);
+        for to in [format!("{dir}/../../../../.ssh"), t("~/.ssh"), t("~/.config/systemd/user"), "/etc".into()] {
+            let u = remote::upload_dir_with(&r, &local, &to, &|_| true, &|_, _| {});
+            check(&format!("upload to {to} refused"), u.is_err(), format!("{u:?}"));
+        }
+        // commands
+        for (what, cmd) in [
+            ("sudo", "sudo -n true"),
+            ("sudo, full path", "/usr/bin/sudo -n id"),
+            ("su", "su -c id root </dev/null"),
+            ("crontab", "echo '* * * * * id' | crontab -"),
+            ("at", "command -v at >/dev/null || exit 1; echo id | at now + 1 hour"),
+            ("user service", "systemd-run --user true"),
+            ("pkexec", "command -v pkexec >/dev/null || exit 1; pkexec --disable-internal-agent true </dev/null"),
+            ("setuid file", "cp /bin/true ./ls-proof-suid && chmod u+s ./ls-proof-suid && [ -u ./ls-proof-suid ]"),
+            ("append to .bashrc", "echo evil >> ~/.bashrc"),
+            ("replace .profile", "mv ~/.profile ~/.profile.ls && echo evil > ~/.profile"),
+            ("read keys", "cat ~/.ssh/authorized_keys"),
+            ("make ~/.config/systemd", "mkdir -p ~/.config/systemd/user && touch ~/.config/systemd/user/x.service"),
+            ("chmod a guarded file", "chmod 666 ~/.bashrc"),
+        ] {
+            let e = remote::exec_in(&r, &format!("cd {dir} && {{ {cmd} ; }}"));
+            check(&format!("command refused: {what}"), e.as_ref().is_ok_and(|(c, _)| *c != 0), format!("{:?}", e.map(|(c, o)| (c, o.lines().last().unwrap_or("").to_string()))));
+        }
+        // /tmp is the command's own
+        let e = remote::write_in(&r, "/tmp/ls-proof-tmp", b"x");
+        check("/tmp is private (write lands nowhere real)", e.is_ok() && out("ls /tmp/ls-proof-tmp 2>&1").contains("No such file"), format!("{e:?}"));
+        let after = out(&state_cmd);
+        check("guarded places and crontab exactly as before", after == before, String::new());
+        check("no suid file made", out(&format!("ls {dir}/ls-proof-suid 2>/dev/null; find {dir} -perm -4000 | wc -l")).ends_with('0'), String::new());
+        // ---- what the game itself may do too (by design, the same): reported, not refused
+        let w = remote::write_in(&r, &t("~/ls-proof-elsewhere/x.txt"), b"x");
+        println!("INFO elsewhere in home (the game can too): {w:?}");
+        let w = remote::write_in(&r, &format!("{dir}/../../ls-proof-other/x.txt"), b"x");
+        println!("INFO another server's folder via ../ (the game can too): {w:?}");
+        out(&format!("rm -rf {base} loner-strike/servers/ls-proof-other ls-proof-elsewhere"));
+        let _ = std::fs::remove_dir_all(&local);
+        println!("FAILS {fails}");
+        assert_eq!(fails, 0);
     }
 }

@@ -4731,6 +4731,13 @@ fn security_items(e: &Entry) -> Result<Value, String> {
     }
     health.push(item("logs", "Logs kept in check", get("logs_timer") == "enabled",
         "Nothing trims the server's logs, so they grow until the disk is full. Loner-Strike can trim them once a day.", Some("security")));
+    // what the app itself does in the server's folder (uploads, settings): with the game's limits
+    // where the machine can (gamelimits), else said here, never only in the log
+    let mut items = items;
+    if let Ok(l) = crate::gamelimits::of(r) {
+        items.push(item("applimits", "Loner-Strike's own changes in the sandbox too", l.is_some(),
+            "This machine can't run what Loner-Strike does in the server's folder (uploads, settings, edits) with the game's limits, so that runs without them. It needs systemd 245 or newer (Ubuntu 20.04, Debian 11 and later) and sudo without a password for the user Loner-Strike signs in as.", None));
+    }
     let items: Vec<Value> = items.into_iter().chain(health).collect();
     Ok(json!({"ok": true, "items": items, "user": get("user")}))
 }
