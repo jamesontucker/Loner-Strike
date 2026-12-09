@@ -806,6 +806,14 @@ lean_with_clan(id, a, const name[], const bare[], seed)
 // levels) gm_humanbots goes by this one instead
 align_skill(id, a, seed)
 {
+	// someone in [people] with an aim: known by that (newbie average good pro; a skill= of
+	// their own still wins, it's applied after)
+	if (g_FixOf[id] >= 0 && g_FixAim[g_FixOf[id]] >= 0)
+	{
+		new aim = g_FixAim[g_FixOf[id]]
+		g_Trait[id][T_SKILL] = aim < 50 ? 0 : aim < 65 ? 1 : aim < 78 ? 2 : 3
+		return
+	}
 	if (!LibraryExists("gm_humanbots", LibType_Library) || g_NoHbStyle)
 		return
 	// gm_humanbots: classic pub mm vet newbie locked hacker god (-1: none)
