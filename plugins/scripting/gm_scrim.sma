@@ -92,6 +92,8 @@ new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscK
 // (plans=1: the app wrote the night's two plan files, maps/<map>.career_a.lsp with the first clan on T
 // and career_b with it on CT; the brain is pointed at the right one whenever the sides change)
 new bool:g_LscPlans
+// when the person may be joined up to their side next (lsc_warmup_tick)
+new Float:g_LscJoinTry[33]
 // the clan the person plays for (0 or 1; -1: nobody plays, the bots alone)
 new g_LscHuman = -1
 new g_LscName[2][48], CsTeams:g_LscStart0
@@ -1519,6 +1521,7 @@ public task_pausable_off()
 
 public client_disconnected(id)
 {
+	g_LscJoinTry[id] = 0.0
 	g_Ready[id] = false
 	g_ReadyOrder[id] = 0
 	g_Vote[id] = 0
@@ -2004,8 +2007,18 @@ bool:lsc_warmup_tick()
 		}
 		else
 		{
-			engclient_cmd(p, "jointeam", mine == CS_TEAM_T ? "1" : "2")
-			engclient_cmd(p, "joinclass", "5")
+			// not on a team yet: join them up, but only once they've been in a few seconds and
+			// at most every 4 s. Each try makes the game open (and close) its team and class
+			// menus on their screen; tried every second while the client was still setting up
+			// (the welcome window, the first menus), the CS client crashed under Wine with a
+			// VGUI heap assert (vgui2 Panel.cpp, 2026-12-09)
+			new Float:now = get_gametime()
+			if (get_user_time(p, 1) >= 3 && now >= g_LscJoinTry[p])
+			{
+				g_LscJoinTry[p] = now + 4.0
+				engclient_cmd(p, "jointeam", mine == CS_TEAM_T ? "1" : "2")
+				engclient_cmd(p, "joinclass", "5")
+			}
 		}
 	}
 	new missing = lsc_missing()

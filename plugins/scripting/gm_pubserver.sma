@@ -2610,6 +2610,12 @@ public client_putinserver(id)
 		make_room_early(id)
 	if (is_user_bot(id) || is_user_hltv(id) || g_Career)
 		return
+	// a Career night has its own words on screen, and no HTML window opening while the
+	// player is being put on their clan's side (the welcome is still there with /welcome)
+	new lsc[48]
+	get_localinfo("ls_career", lsc, charsmax(lsc))
+	if (lsc[0])
+		return
 	new mode = get_pcvar_num(g_pWelcome)
 	if (mode <= 0)
 		return
