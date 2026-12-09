@@ -18235,17 +18235,29 @@ order_spot(it, arg)
 	return (spot >= SPOT_A && spot <= SPOT_MID) || spot == SPOT_PLACE ? spot : 0
 }
 
-// The model's order can't be carried out by anyone here (dead, nobody fit, not in this mode): one says so
+// The model's order can't be carried out by anyone here (dead, nobody fit, not in this mode): one says so.
+// False (the line goes on to chat) when the line as said is small talk: the model took it for an order and
+// it can't be done anyway, so a chat answer fits better than "cant"
 new const ORD_CANT[][] = { "r_req_cant", "r_req_you_dead", "r_req_mode" }
 
-orders_cant(id, to, bool:team)
+bool:orders_cant(id, to, bool:team, const msg[], const said[])
 {
+	new social[24]
+	social_section(said, social, charsmax(social))
+	if (social[0] && !word_in(said, "follow") && !word_in(said, "come") && !word_in(said, "drop") && !word_in(said, "go"))
+		return false
 	new b = to ? to : talker_mate(id)
 	if (!b || !can_answer(b, id))
-		return
-	new t = get_user_team(id)
-	answer_soon(b, ORD_CANT[teams_off() || (t != 1 && t != 2) || g_SteeredMode ? 2 : !is_user_alive(id) ? 1 : 0], id, team, 0.3)
+		return true
+	// (dead: "follow who lol" is said to a follow or come only; anything else is just not now)
+	new t = get_user_team(id), list[3], args[3], places[3][32], targets[3][4], nt[3], bool:near
+	new n = parse_intents(id, msg, list, args, places, targets, nt)
+	for (new k = 0; k < n; k++)
+		if (list[k] == I_FOLLOW || list[k] == I_COME)
+			near = true
+	answer_soon(b, ORD_CANT[teams_off() || (t != 1 && t != 2) || g_SteeredMode ? 2 : !is_user_alive(id) && near ? 1 : 0], id, team, 0.3)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), "cant")
+	return true
 }
 
 bool:orders_take(id, const line[])
@@ -18313,8 +18325,7 @@ bool:orders_take(id, const line[])
 	{
 		// (an order the model is sure of that nobody here can carry out: a bot says so, rather than
 		// the line being read again as talk and answered as if someone was only named)
-		orders_cant(id, to, team)
-		return true
+		return orders_cant(id, to, team, msg, g_OrdMsg[id])
 	}
 	copy(g_LastOrder[id], charsmax(g_LastOrder[]), msg)
 	g_LastOrderAt[id] = get_gametime()
