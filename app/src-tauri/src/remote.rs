@@ -360,7 +360,8 @@ pub fn exec_script(r: &RemoteInfo, text: &str, line: impl FnMut(&str)) -> Result
 /// not replaced: the file may be a link, or one that shared control's service holds.)
 pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
     let l = crate::gamelimits::of(r)?;
-    let cmd = write_in_sh(path, data.len());
+    let within = if ONLY_IN_THE_SERVERS_FOLDER { servers_folder(path) } else { None };
+    let cmd = write_in_sh(path, data.len(), within.as_deref());
     let mut last = String::new();
     let code = exec_stream(r, &crate::gamelimits::filter(l.as_ref(), &cmd), data, |l| {
         if !l.trim().is_empty() {
@@ -380,10 +381,23 @@ pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
     Ok(())
 }
 
-fn write_in_sh(path: &str, size: usize) -> String {
+fn write_in_sh(path: &str, size: usize, within: Option<&str>) -> String {
+    // (the new content whole first, in a file of its own, then written into place)
+    let take = format!("exec 2>&1; t=$(mktemp) && cat > \"$t\" && [ \"$(stat -c %s \"$t\")\" = {size} ]");
+    let end = "; c=$?; [ -z \"$t\" ] || rm -f -- \"$t\"; [ $c = 0 ]";
+    let Some(w) = within else {
+        return format!("{take} && p={} && mkdir -p -- \"${{p%/*}}\" && cat \"$t\" > \"$p\"{end}", shell_quote(path));
+    };
+    // held to the server's folder: the way there checked (INTO_SH), and a file that's a link
+    // written through only while it leads to somewhere in it
+    let rel = below(w, path);
+    let (dir, name) = rel.rsplit_once('/').unwrap_or((".", &rel));
     format!(
-        "exec 2>&1; p={}; t=$(mktemp) && cat > \"$t\" && [ \"$(stat -c %s \"$t\")\" = {size} ] && mkdir -p -- \"${{p%/*}}\" && cat \"$t\" > \"$p\"; c=$?; [ -z \"$t\" ] || rm -f -- \"$t\"; [ $c = 0 ]",
-        shell_quote(path)
+        "{take} && F='{into}' && eval \"$F\" && mkdir -p -- {w} && W=$(realpath -e -- {w}) && ls_into \"$W\" \"$W\" {dir} && p=\"$ls_dir\"/{name} && {{ [ ! -L \"$p\" ] || {{ q=$(realpath -m -- \"$p\"); case \"$q\" in \"$W\"/*) p=$q ;; *) echo \"Not written: $p is a link that leads out of the server folder (to $q).\"; false ;; esac; }}; }} && cat \"$t\" > \"$p\"{end}",
+        w = shell_quote(w),
+        dir = shell_quote(dir),
+        name = shell_quote(name),
+        into = INTO_SH,
     )
 }
 
@@ -769,31 +783,85 @@ fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: 
     }
 }
 
+/// Whether what the app writes by name in a server's folder (write_in: settings, lists, edits) is
+/// held to that folder as uploads are (INTO_SH), refusing a folder or file on the way that's a link
+/// out of it. Off: written where the name leads, links and all, as before (with the game's limits
+/// where the machine has them, the game's reach). The owner's call; uploads are held either way.
+pub const ONLY_IN_THE_SERVERS_FOLDER: bool = false;
+
+/// The server's own folder (loner-strike/servers/<id>, as given) a path on the machine is in
+pub fn servers_folder(path: &str) -> Option<String> {
+    let parts: Vec<&str> = path.split('/').collect();
+    let i = parts.windows(3).position(|w| w[0] == "loner-strike" && w[1] == "servers" && !["", ".", ".."].contains(&w[2]))?;
+    Some(parts[..i + 3].join("/"))
+}
+
+/// `path` from `within` on, which starts it (servers_folder): "." when it's that folder itself
+fn below(within: &str, path: &str) -> String {
+    path.strip_prefix(within).map(|r| r.trim_start_matches('/')).filter(|r| !r.is_empty()).unwrap_or(".").to_string()
+}
+
+/// A shell function: `ls_into ROOT FROM PATH` goes from the folder FROM (ROOT or a real folder in
+/// it) down PATH, making the folders that aren't there, and leaves the real folder in $ls_dir. A
+/// folder on the way that's a link is followed only while it leads to somewhere in ROOT (a real
+/// path); one leading out of it, or a "..", is refused, said in a line, and nothing is made past
+/// it. (No ' in it: it goes in quotes.)
+const INTO_SH: &str = r#"ls_into() {
+  ls_dir=$2; rest=$3
+  while [ -n "$rest" ]; do
+    c=${rest%%/*}
+    if [ "$c" = "$rest" ]; then rest=; else rest=${rest#*/}; fi
+    if [ -z "$c" ] || [ "$c" = . ]; then continue; fi
+    if [ "$c" = .. ]; then echo "Not written: $3 goes up out of its folder."; return 1; fi
+    ls_dir=$ls_dir/$c
+    if [ -L "$ls_dir" ]; then
+      t=$(realpath -e -- "$ls_dir") || { echo "Not written: $ls_dir is a link that leads nowhere."; return 1; }
+      case "$t/" in "$1"/*) ls_dir=$t ;; *) echo "Not written: $ls_dir is a link that leads out of the server folder (to $t)."; return 1 ;; esac
+      [ -d "$ls_dir" ] || { echo "Not written: $ls_dir is not a folder."; return 1; }
+    elif [ ! -e "$ls_dir" ]; then
+      mkdir -- "$ls_dir" || return 1
+    elif [ ! -d "$ls_dir" ]; then
+      echo "Not written: $ls_dir is not a folder."; return 1
+    fi
+  done
+}"#;
+
 /// What unpacks a piece of an upload on the machine: first into a folder of its own beside the
 /// files, then each file moved into place whole (a rename on the same disk), only once all of the
 /// piece has come: a connection cut part way, or the app closed, leaves every file as it was, never
 /// half a map or plugin. (Moved, as tar replaced them: a file that's a link is replaced, not written
-/// through. Through a folder that's a link it goes on, to a disk of the owner's say, which tar no
-/// longer follows since its fix for CVE-2025-45582.) One left by a machine that went down is
+/// through.) The way to every file is checked before any moves (INTO_SH): a folder that's a link leading out of the
+/// server's folder is refused, as tar refuses one since its fix for CVE-2025-45582, with or without
+/// the limits; one leading elsewhere in it is followed. One left by a machine that went down is
 /// cleared a day later. tar's own messages go to a file and only their end comes back once it's
 /// done: nothing reads the connection while the files go up, and a warning for every file would
 /// fill it, leave tar waiting to print and the upload waiting on tar for good. (sh, not bash: the
 /// login shell runs it on a machine without the limits, where the " 2>&1" after it reaches only its
 /// last line: its first line folds in the rest's.)
 fn unpack_sh(to: &str) -> String {
+    let within = servers_folder(to).unwrap_or_else(|| to.to_string());
     format!(
         "exec 2>&1
-mkdir -p -- {to} && T=$(CDPATH= cd -- {to} && pwd) || exit 1
-find \"$T\" -maxdepth 1 -name '.ls-upload.*' -mmin +1440 -exec rm -rf -- {{}} + 2>/dev/null
-s=$(mktemp -d \"$T/.ls-upload.XXXXXX\") || exit 1
+mkdir -p -- {w} && W=$(realpath -e -- {w}) || exit 1
+F='{into}'
+eval \"$F\"
+ls_into \"$W\" \"$W\" {rel} || exit 1
+R=$ls_dir
+find \"$R\" -maxdepth 1 -name '.ls-upload.*' -mmin +1440 -exec rm -rf -- {{}} + 2>/dev/null
+s=$(mktemp -d \"$R/.ls-upload.XXXXXX\") || exit 1
 trap 'rm -rf -- \"$s\"' EXIT
 o=$(mktemp) || exit 1
 tar xzf - -C \"$s\" >\"$o\" 2>&1; c=$?; tail -n 5 \"$o\"; rm -f -- \"$o\"
 [ $c = 0 ] || exit 1
-(cd -- \"$s\" && find . ! -type d -exec sh -c 'for f; do mkdir -p -- \"$0/${{f%/*}}\" && mv -fT -- \"$f\" \"$0/$f\" || exit 1; done' \"$T\" {{}} +) || exit 1
-chmod -R go-rwx \"$T/addons/amxmodx/data\" 2>/dev/null
+cd -- \"$s\" || exit 1
+find . ! -type d -exec sh -c 'eval \"$1\"; W=$2; R=$3; shift 3; for f; do ls_into \"$W\" \"$R\" \"${{f%/*}}\" || exit 1; done' sh \"$F\" \"$W\" \"$R\" {{}} + || exit 1
+find . ! -type d -exec sh -c 'eval \"$1\"; W=$2; R=$3; shift 3; for f; do ls_into \"$W\" \"$R\" \"${{f%/*}}\" && mv -fT -- \"$f\" \"$ls_dir/${{f##*/}}\" || exit 1; done' sh \"$F\" \"$W\" \"$R\" {{}} + || exit 1
+cd /
+chmod -R go-rwx \"$R/addons/amxmodx/data\" 2>/dev/null
 exit 0",
-        to = shell_quote(to)
+        w = shell_quote(&within),
+        rel = shell_quote(&below(&within, to)),
+        into = INTO_SH,
     )
 }
 
@@ -2284,7 +2352,9 @@ mod tests {
     }
 
     /// An upload's piece goes in whole or not at all: cut short, every file is as it was and
-    /// nothing is left behind; through a folder that's a link, it goes on
+    /// nothing is left behind. A folder on the way that's a link is followed only inside the
+    /// server's folder: one leading out is refused before anything moves, and nothing is
+    /// written where it leads
     #[test]
     fn a_piece_goes_in_whole_or_not_at_all() {
         if !cfg!(target_os = "linux") {
@@ -2292,50 +2362,75 @@ mod tests {
         }
         let root = std::env::temp_dir().join(format!("ls-unpack-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        let to = root.join("cstrike");
+        let server = root.join("loner-strike/servers/t");
+        let to = server.join("cstrike");
+        let up = unpack_sh("loner-strike/servers/t/cstrike");
         std::fs::create_dir_all(to.join("maps")).unwrap();
-        std::fs::create_dir_all(root.join("disk")).unwrap();
-        link(&root.join("disk"), &to.join("sounds"));
+        std::fs::create_dir_all(server.join("shared")).unwrap();
+        std::fs::create_dir_all(root.join("outside")).unwrap();
+        // a link to elsewhere in the server's folder, and one out of it
+        link(&server.join("shared"), &to.join("sound"));
+        link(&root.join("outside"), &to.join("out"));
+        link(Path::new("/"), &to.join("root"));
         std::fs::write(to.join("maps/de_x.bsp"), b"old map").unwrap();
         std::fs::write(to.join("server.cfg"), b"old cfg").unwrap();
         let big: Vec<u8> = (0..400_000u32).map(|i| (i.wrapping_mul(2654435761) >> 13) as u8).collect();
-        let whole = tgz(&[("server.cfg", b"new cfg"), ("maps/de_x.bsp", &big), ("addons/a b/é.amxx", b"plugin"), ("sounds/x.wav", b"wav"), ("addons/amxmodx/data/s.ini", b"s")]);
+        let whole = tgz(&[("server.cfg", b"new cfg"), ("maps/de_x.bsp", &big), ("addons/a b/é.amxx", b"plugin"), ("sound/x.wav", b"wav"), ("addons/amxmodx/data/s.ini", b"s")]);
         let leftovers = || std::fs::read_dir(&to).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with(".ls-upload")).count();
         // cut short part way: as it was, nothing new, nothing left over
         for cut in [10, whole.len() / 2, whole.len() - 30] {
-            let (code, out) = run_here(&root, &unpack_sh("cstrike"), &whole[..cut]);
+            let (code, out) = run_here(&root, &up, &whole[..cut]);
             assert_ne!(code, 0, "{out}");
             assert_eq!(std::fs::read(to.join("maps/de_x.bsp")).unwrap(), b"old map");
             assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"old cfg");
-            assert!(!to.join("addons").exists() && !root.join("disk/x.wav").exists() && leftovers() == 0, "{out}");
+            assert!(!to.join("addons").exists() && !server.join("shared/x.wav").exists() && leftovers() == 0, "{out}");
         }
-        // whole: every file in place, through the link too, data private, nothing left over
-        let (code, out) = run_here(&root, &unpack_sh("cstrike"), &whole);
+        // whole: every file in place, through the link inside too, data private, nothing left over
+        let (code, out) = run_here(&root, &up, &whole);
         assert_eq!(code, 0, "{out}");
         assert_eq!(std::fs::read(to.join("maps/de_x.bsp")).unwrap(), big);
         assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"new cfg");
         assert_eq!(std::fs::read(to.join("addons/a b/é.amxx")).unwrap(), b"plugin");
-        assert_eq!(std::fs::read(root.join("disk/x.wav")).unwrap(), b"wav");
-        assert!(to.join("sounds").is_symlink());
+        assert_eq!(std::fs::read(server.join("shared/x.wav")).unwrap(), b"wav");
+        assert!(to.join("sound").is_symlink());
         assert_eq!(mode(&to.join("addons/amxmodx/data")), 0o700);
         assert_eq!(leftovers(), 0);
+        // through a link out of the server's folder (at any depth, or to /): refused before
+        // anything moves, nothing made or written there, and said
+        std::fs::create_dir_all(root.join("outside/deep")).unwrap();
+        for bad in ["out/x.cfg", "out/new/x.cfg", "root/tmp/ls-unpack-x.cfg", "maps/../out/x.cfg"] {
+            let (code, out) = run_here(&root, &up, &tgz(&[("server.cfg", b"newer"), (bad, b"x")]));
+            assert_ne!(code, 0, "{bad}: {out}");
+            assert!(out.contains("Not written") || out.contains(".."), "{bad}: {out}");
+            assert_eq!(std::fs::read(to.join("server.cfg")).unwrap(), b"new cfg", "{bad}: nothing moved");
+            assert!(std::fs::read_dir(root.join("outside")).unwrap().flatten().all(|e| e.file_name() == "deep") && !Path::new("/tmp/ls-unpack-x.cfg").exists(), "{bad}");
+            assert_eq!(leftovers(), 0);
+        }
+        // a link out of it inside a link in it: still refused
+        link(&root.join("outside"), &server.join("shared/out"));
+        let (code, out) = run_here(&root, &up, &tgz(&[("sound/out/x.cfg", b"x")]));
+        assert!(code != 0 && out.contains("Not written") && !root.join("outside/x.cfg").exists(), "{out}");
+        // the server's folder itself: a destination going up and out of it is refused
+        let (code, out) = run_here(&root, &unpack_sh("loner-strike/servers/t/cstrike/../../../outside"), &tgz(&[("x.cfg", b"x")]));
+        assert!(code != 0 && !root.join("outside/x.cfg").exists(), "{out}");
         // a file that can't go in place: the reason, not tar's last word, and what was there stays
         std::fs::write(to.join("maps/de_x.bsp"), b"old map").unwrap();
         std::fs::create_dir_all(to.join("server.cfg.d")).unwrap();
-        let (code, out) = run_here(&root, &unpack_sh("cstrike"), &tgz(&[("maps/de_x.bsp", b"new"), ("server.cfg.d", b"x")]));
+        let (code, out) = run_here(&root, &up, &tgz(&[("maps/de_x.bsp", b"new"), ("server.cfg.d", b"x")]));
         assert_ne!(code, 0);
         assert!(unpack_problem(&out.lines().map(String::from).collect::<Vec<_>>()).contains("server.cfg.d"), "{out}");
         assert_eq!(leftovers(), 0);
         // one left by a machine that went down is cleared after a day, a fresh one isn't
         std::fs::create_dir_all(to.join(".ls-upload.old")).unwrap();
         std::fs::create_dir_all(to.join(".ls-upload.new")).unwrap();
-        assert_eq!(run_here(&root, "touch -d '2 days ago' cstrike/.ls-upload.old", b"").0, 0);
-        assert_eq!(run_here(&root, &unpack_sh("cstrike"), &tgz(&[("a.cfg", b"a")])).0, 0);
+        assert_eq!(run_here(&root, "touch -d '2 days ago' loner-strike/servers/t/cstrike/.ls-upload.old", b"").0, 0);
+        assert_eq!(run_here(&root, &up, &tgz(&[("a.cfg", b"a")])).0, 0);
         assert!(!to.join(".ls-upload.old").exists() && to.join(".ls-upload.new").exists());
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// A file written in a server's folder: only once all of it has come
+    /// A file written in a server's folder: only once all of it has come. Held to the folder
+    /// (ONLY_IN_THE_SERVERS_FOLDER), a link out of it on the way, or as the file, is refused
     #[test]
     fn a_file_is_written_whole_or_not_at_all() {
         if !cfg!(target_os = "linux") {
@@ -2343,16 +2438,53 @@ mod tests {
         }
         let root = std::env::temp_dir().join(format!("ls-writein-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        std::fs::create_dir_all(root.join("cstrike")).unwrap();
-        std::fs::write(root.join("cstrike/server.cfg"), b"old").unwrap();
-        let (code, _) = run_here(&root, &write_in_sh("cstrike/server.cfg", 10), b"new");
-        assert_ne!(code, 0);
-        assert_eq!(std::fs::read(root.join("cstrike/server.cfg")).unwrap(), b"old");
-        assert_eq!(run_here(&root, &write_in_sh("cstrike/server.cfg", 10), b"0123456789").0, 0);
-        assert_eq!(std::fs::read(root.join("cstrike/server.cfg")).unwrap(), b"0123456789");
-        assert_eq!(run_here(&root, &write_in_sh("cstrike/new dir/é.cfg", 1), b"x").0, 0);
-        assert_eq!(std::fs::read(root.join("cstrike/new dir/é.cfg")).unwrap(), b"x");
+        let server = root.join("loner-strike/servers/t");
+        std::fs::create_dir_all(server.join("cstrike")).unwrap();
+        std::fs::create_dir_all(root.join("outside")).unwrap();
+        link(&root.join("outside"), &server.join("cstrike/out"));
+        link(&root.join("outside/f.cfg"), &server.join("cstrike/f.cfg"));
+        link(&server.join("cstrike/server.cfg"), &server.join("cstrike/in.cfg"));
+        let w = "loner-strike/servers/t";
+        for within in [None, Some(w)] {
+            let p = |rel: &str| format!("loner-strike/servers/t/cstrike/{rel}");
+            std::fs::write(server.join("cstrike/server.cfg"), b"old").unwrap();
+            let (code, _) = run_here(&root, &write_in_sh(&p("server.cfg"), 10, within), b"new");
+            assert_ne!(code, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/server.cfg")).unwrap(), b"old");
+            assert_eq!(run_here(&root, &write_in_sh(&p("server.cfg"), 10, within), b"0123456789").0, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/server.cfg")).unwrap(), b"0123456789");
+            assert_eq!(run_here(&root, &write_in_sh(&p("new dir/é.cfg"), 1, within), b"x").0, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/new dir/é.cfg")).unwrap(), b"x");
+            // a link to a file in it: written through
+            assert_eq!(run_here(&root, &write_in_sh(&p("in.cfg"), 2, within), b"in").0, 0);
+            assert_eq!(std::fs::read(server.join("cstrike/server.cfg")).unwrap(), b"in");
+            assert!(server.join("cstrike/in.cfg").is_symlink());
+            // out of it, through a folder, a file, or ..
+            for bad in ["out/x.cfg", "out/new/x.cfg", "f.cfg", "../../../../outside/y.cfg"] {
+                let (code, out) = run_here(&root, &write_in_sh(&p(bad), 1, within), b"x");
+                let wrote = std::fs::read_dir(root.join("outside")).unwrap().count() > 0;
+                if within.is_some() {
+                    assert!(code != 0 && !wrote, "{bad}: {out}");
+                    assert!(out.contains("Not written"), "{bad}: {out}");
+                } else {
+                    // (as before: where the name leads; the game's limits are what hold it)
+                    let _ = std::fs::remove_dir_all(root.join("outside"));
+                    std::fs::create_dir_all(root.join("outside")).unwrap();
+                }
+            }
+        }
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_servers_own_folder() {
+        assert_eq!(servers_folder("loner-strike/servers/a/cstrike/x.cfg").as_deref(), Some("loner-strike/servers/a"));
+        assert_eq!(servers_folder("/home/u/loner-strike/servers/a").as_deref(), Some("/home/u/loner-strike/servers/a"));
+        assert_eq!(servers_folder("loner-strike/servers/../x"), None);
+        assert_eq!(servers_folder("/etc/x"), None);
+        assert_eq!(below("loner-strike/servers/a", "loner-strike/servers/a"), ".");
+        assert_eq!(below("loner-strike/servers/a", "loner-strike/servers/a/cstrike/x"), "cstrike/x");
+        assert!(!INTO_SH.contains('\''), "it goes in single quotes");
     }
 
     #[test]
@@ -2369,6 +2501,14 @@ mod tests {
     #[test]
     #[ignore]
     fn print_machine_scripts() {
-        println!("@@UNPACK\n{}\n@@WRITE\n{}\n@@END", unpack_sh("cstrike"), write_in_sh("cstrike/server.cfg", 10));
+        let t = "loner-strike/servers/t";
+        println!("@@unpack\n{}", unpack_sh(&format!("{t}/cstrike")));
+        println!("@@unpack-up\n{}", unpack_sh(&format!("{t}/cstrike/../../../outside")));
+        for (name, rel, size) in [("server10", "server.cfg", 10), ("newdir", "new dir/é.cfg", 1), ("in", "in.cfg", 2), ("out_x", "out/x.cfg", 1), ("out_new", "out/new/x.cfg", 1), ("f", "f.cfg", 1), ("up", "../../../../outside/y.cfg", 1)] {
+            let path = format!("{t}/cstrike/{rel}");
+            println!("@@w-{name}-none\n{}", write_in_sh(&path, size, None));
+            println!("@@w-{name}-held\n{}", write_in_sh(&path, size, Some(t)));
+        }
+        println!("@@end");
     }
 }

@@ -324,10 +324,16 @@ mod tests {
         println!("read:    {:?}", remote::read_file_opt(&r, &format!("{dir}/out/ls-bench")).map(|f| f.is_some()));
         assert!(!remote::read_file_opt(&r, &format!("{dir}/out/ls-bench")).is_ok_and(|f| f.is_some()));
         assert_eq!(state(), before, "outside the server's folder: as it was");
-        // ordinary work, and an owner's folder on another disk
+        // a folder that's a link out of the server's folder (an owner's other disk): uploads don't
+        // go through it (remote::unpack_sh), nothing written there
         out(&format!("rm {dir}/out"));
+        let through = send(&[("maps/de_x.bsp", 5000)]);
+        println!("through a link out: {through:?}");
+        assert!(through.is_err() && out("ls -A ls-bench-disk").is_empty(), "nothing on the other disk");
+        // ordinary work
+        out(&format!("rm {dir}/maps"));
         send(&[("addons/a b/x.amxx", 3000), ("maps/de_x.bsp", 5000), ("server.cfg", 20)]).unwrap();
-        assert_eq!(out("stat -c %s ls-bench-disk/de_x.bsp"), "5000", "maps on another disk");
+        assert_eq!(out(&format!("stat -c %s {dir}/maps/de_x.bsp")), "5000");
         assert_eq!(out(&format!("stat -c %U '{dir}/addons/a b/x.amxx'")), out("id -un"));
         remote::write_in(&r, &format!("{dir}/new/é.txt"), b"a\0b\n").unwrap();
         assert_eq!(remote::read_file_opt(&r, &format!("{dir}/new/é.txt")).unwrap().as_deref(), Some(&b"a\0b\n"[..]));
@@ -414,6 +420,39 @@ mod tests {
                 make(&[("a.cfg", 10)]);
                 println!("REFUSED_UPLOAD {:?}", remote::upload_dir_with(&r, &local, "/etc/ls-proof", &|_| true, &|_, _| {}));
                 let _ = std::fs::remove_dir_all(&local);
+                return;
+            }
+            "links" => {
+                // links in the server's folder, with the limits and as without them
+                let l = l.unwrap();
+                let mut fails = 0;
+                for how in [l.clone(), None] {
+                    KNOWN.lock().unwrap().as_mut().unwrap().insert(key(&r), how.clone());
+                    let with = if how.is_some() { "with the limits" } else { "without" };
+                    out(&format!("rm -rf {base} ls-proof-elsewhere; mkdir -p {dir}/maps {base}/shared ls-proof-elsewhere && ln -s \"$HOME/ls-proof-elsewhere\" {dir}/out && ln -s \"$HOME/{base}/shared\" {dir}/sound && ln -s / {dir}/root && echo old > {dir}/server.cfg"));
+                    let mut check = |name: &str, ok: bool, detail: String| {
+                        println!("{} [{with}] {name}: {detail}", if ok { "PASS" } else { "FAIL" });
+                        fails += (!ok) as u32;
+                    };
+                    for bad in ["out/x.cfg", "out/new/x.cfg", "root/tmp/ls-proof-x.cfg"] {
+                        make(&[("server.cfg", 5), (bad, 10)]);
+                        let u = remote::upload_dir_with(&r, &local, &dir, &|_| true, &|_, _| {});
+                        check(&format!("upload through a link out ({bad}) refused, nothing moved"), u.is_err() && out("ls -A ls-proof-elsewhere").is_empty() && out("ls /tmp/ls-proof-x.cfg 2>&1").contains("No such") && out(&format!("cat {dir}/server.cfg")) == "old", format!("{u:?}"));
+                    }
+                    make(&[("sound/x.wav", 10), ("maps/de_y.bsp", 10)]);
+                    let u = remote::upload_dir_with(&r, &local, &dir, &|_| true, &|_, _| {});
+                    check("upload through a link inside the server's folder", u == Ok(2) && out(&format!("stat -c %s {base}/shared/x.wav")) == "10", format!("{u:?}"));
+                    let u = remote::upload_dir_with(&r, &local, &format!("{dir}/../../../ls-proof-elsewhere"), &|_| true, &|_, _| {});
+                    check("upload to a folder up out of the server's refused", u.is_err() && out("ls -A ls-proof-elsewhere").is_empty(), format!("{u:?}"));
+                    // write_in: where the name leads unless held (remote::ONLY_IN_THE_SERVERS_FOLDER)
+                    let w = remote::write_in(&r, &format!("{dir}/out/w.cfg"), b"x");
+                    println!("INFO [{with}] write_in through a link out, ONLY_IN_THE_SERVERS_FOLDER={}: {w:?}", remote::ONLY_IN_THE_SERVERS_FOLDER);
+                    check("write_in held as the switch says", w.is_err() == remote::ONLY_IN_THE_SERVERS_FOLDER || how.is_some() && w.is_ok(), format!("{w:?}"));
+                }
+                out(&format!("rm -rf {base} ls-proof-elsewhere"));
+                let _ = std::fs::remove_dir_all(&local);
+                println!("FAILS {fails}");
+                assert_eq!(fails, 0);
                 return;
             }
             _ => {}
