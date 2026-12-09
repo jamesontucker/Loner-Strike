@@ -28,6 +28,7 @@ pub mod night;
 pub mod people;
 pub mod playbook;
 pub mod quick;
+pub mod rosters;
 pub mod scouting;
 pub mod season;
 pub mod tryouts;
@@ -537,6 +538,8 @@ struct NewReq {
     style: String,
     region: String,
     colors: Vec<String>,
+    /// kind "roster": a .lsroster file's text, your starting clan
+    roster: String,
 }
 
 async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<NewReq>) -> Reply {
@@ -547,7 +550,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
     let game = g.name.clone();
     let own = if req.kind == "own" {
         match tryouts::own_clan(&req.name, &req.tag, &req.style, &req.region, &req.colors) {
-            Ok(c) => Some(c),
+            Ok(c) => Some((c, vec![])),
+            Err(e) => return err(e),
+        }
+    } else if req.kind == "roster" {
+        match rosters::parse(&req.roster).and_then(|r| rosters::as_start(&r)) {
+            Ok(v) => Some(v),
             Err(e) => return err(e),
         }
     } else {
@@ -558,7 +566,17 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         let root = save::root();
         let id = fresh_id(&root);
         let c = match own {
-            Some(clan) => new_own_career(&id, &game, now(), clan),
+            Some((clan, players)) => {
+                let mut c = new_own_career(&id, &game, now(), clan);
+                // (a roster's players are signed from the start; the candidates stay in #findclan)
+                for mut p in players {
+                    if c.players.iter().any(|q| q.name.eq_ignore_ascii_case(&p.name)) {
+                        p.name = format!("{}2", p.name);
+                    }
+                    c.players.push(p);
+                }
+                c
+            }
             None => new_career(&id, &game, now()),
         };
         match save::save_to(&save::dir(&id), &c) {
@@ -776,6 +794,64 @@ async fn api_worlds(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "worlds", "do": req.what, "map": req.map}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// Your clan as a .lsroster file (rosters.rs)
+async fn api_roster(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || match load(&id) {
+        Ok(c) => ok(serde_json::to_value(rosters::roster_of(&c)).unwrap_or_default()),
+        Err(e) => err(e),
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct ImportReq {
+    /// "candidates" or "rival"
+    #[serde(rename = "as")]
+    into: String,
+    text: String,
+}
+
+/// A .lsplayer or .lsroster file into this career: as tryout candidates, or as a rival clan that
+/// joins the league next season
+async fn api_import(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<ImportReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let r = match rosters::parse(&req.text) {
+            Ok(r) => r,
+            Err(e) => return err(e),
+        };
+        let done = match req.into.as_str() {
+            "candidates" => rosters::as_candidates(&mut c, &r).map(|n| json!({"candidates": n})),
+            "rival" => rosters::as_rival(&mut c, &r).map(|id| json!({"rival": id})),
+            _ => Err(crate::i18n::Msg::new("career.badImport", "That isn't a way to bring a roster in.").en()),
+        };
+        let done = match done {
+            Ok(d) => d,
+            Err(e) => return err(e),
+        };
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "import", "as": req.into, "done": done}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["imported"] = done;
+                ok(v)
+            }
             Err(e) => err(e),
         }
     })
@@ -1216,6 +1292,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/money", post(api_money))
         .route("/api/career/:id/worlds", post(api_worlds))
         .route("/api/career/:id/say", post(api_say))
+        .route("/api/career/:id/roster", get(api_roster))
+        .route("/api/career/:id/import", post(api_import))
         .route("/api/career/:id/delete", post(api_delete))
 }
 

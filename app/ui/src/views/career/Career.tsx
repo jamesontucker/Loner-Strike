@@ -101,9 +101,10 @@ export default function Career() {
   }, [view]);
 
   /** a new career: the pre-made clan, or your own (the creation form's answers) */
-  const start = (own?: NewClan) =>
+  const start = (own?: NewClan | { roster: string }) =>
     run("career:new", async () => {
-      const r = await postJson<View | { ok: false; error: string }>("/api/career/new", own ? { kind: "own", ...own } : {}).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const body = !own ? {} : "roster" in own ? { kind: "roster", roster: own.roster } : { kind: "own", ...own };
+      const r = await postJson<View | { ok: false; error: string }>("/api/career/new", body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.started"));
       setCreating(false);
@@ -159,7 +160,7 @@ const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru
 
 /** The first page: start with Basement Heroes, or make your own clan (name, tag and its style,
  *  home region, crest colors) and hold tryouts */
-function FirstTime({ start, busy, cancel }: { start: (own?: NewClan) => void; busy: boolean; cancel?: () => void }) {
+function FirstTime({ start, busy, cancel }: { start: (own?: NewClan | { roster: string }) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
@@ -218,6 +219,8 @@ function FirstTime({ start, busy, cancel }: { start: (own?: NewClan) => void; bu
               {cancel && <button type="button" className="btn" onClick={cancel}>{t("first.cancel")}</button>}
             </div>
           </form>
+          <p className="muted career-or">{t("first.orRoster")}</p>
+          <FilePick label={t("first.roster")} accept=".lsroster,.json" disabled={busy} onText={(text) => start({ roster: text })} />
         </section>
       </div>
     </div>
@@ -234,6 +237,12 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
   const ask = useConfirm();
   const toast = useToast();
   const { run, busy } = useActions();
+  const exportRoster = async () => {
+    const r = await getJson<Record<string, unknown> | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/roster`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+    if (failed(r)) return toast(r.error, true);
+    saveFile(`${c.clan.tag.replace(/[^A-Za-z0-9_-]/g, "") || "clan"}.lsroster`, r);
+    toast(t("header.exported"));
+  };
   const remove = async () => {
     if (!(await ask(t("header.deleteAsk", { name: c.clan.name }), { ok: t("header.deleteOk"), danger: true }))) return;
     await run("career:delete", async () => {
@@ -262,6 +271,7 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
           { items: list.map((s) => ({ label: `${s.clan}: ${t("header.when", { season: t(`seasons.${s.season || "spring"}`), year: s.year, week: s.week })}`, pressed: s.id === c.id, on: () => pick(s.id) })) },
           { items: [
             { label: t("header.newCareer"), on: start, busy: busy("career:new"), busyLabel: t("first.starting") },
+            { label: t("header.exportRoster"), on: () => void exportRoster() },
             { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy("career:delete"), busyLabel: t("header.deleting") },
           ] },
         ]}
@@ -946,6 +956,15 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
         </section>
       )}
       {view.worlds && (view.worlds.qualified || (view.worlds.lan && !view.worlds.lan.w.stayed)) && <WorldFinals view={view} setView={setView} name={name} tag={tag} />}
+      <section>
+        <SectionHead title={t("make.rivalTitle")} note={t("make.rivalNote")} />
+        <FilePick label={t("make.importRival")} accept=".lsroster,.json" disabled={busy(`career:rival:${c.id}`)} onText={(text) => run(`career:rival:${c.id}`, async () => {
+          const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/import`, { as: "rival", text }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+          if (failed(r)) return toast(r.error, true);
+          setView(r);
+          toast(t("make.rivalAdded"));
+        }, t("night.saving"))} />
+      </section>
       {(view.ladder?.history ?? []).length > 0 && (
         <section>
           <SectionHead title={t("ladder.history")} />
@@ -1076,6 +1095,13 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
   const mine = c.players.filter((p) => p.clan === c.clan.id);
   const cands = c.players.filter((p) => p.clan === "trial");
   const tryoutOn = c.nights.find((n) => n.kind === "tryout" && n.state !== "done");
+  const bring = (text: string, into: "candidates" | "rival") =>
+    run(`career:import:${c.id}`, async () => {
+      const r = await postJson<(View & { imported?: { candidates?: number } }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/import`, { as: into, text }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t("make.brought", { count: r.imported?.candidates ?? 0 }));
+    }, t("night.saving"));
   const act = (who: Player, what: "report" | "night" | "sign") =>
     run(`career:tryout:${who.id}:${what}`, async () => {
       const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/tryout`, { player: who.id, what }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
@@ -1141,6 +1167,13 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
           <p className="panel muted">{t("tryouts.none")}</p>
         )}
         {tryoutOn && <p className="muted">{t("tryouts.oneOn")}</p>}
+      </section>
+      <section>
+        <SectionHead title={t("make.bringTitle")} note={t("make.bringNote")} />
+        <div className="row">
+          <FilePick label={t("make.import")} accept=".lsplayer,.lsroster,.json" disabled={busy(`career:import:${c.id}`)} onText={(text) => bring(text, "candidates")} />
+        </div>
+        <MakePlayer onAdd={(text) => bring(text, "candidates")} busy={busy(`career:import:${c.id}`)} />
       </section>
     </div>
   );
@@ -1338,6 +1371,82 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
           ))}
         </ul>
       )}
+    </section>
+  );
+}
+
+// ---- Players and rosters as files ----------------------------------------------------------
+
+/** Picks a file and hands over its text */
+function FilePick({ label, accept, disabled, onText }: { label: string; accept: string; disabled?: boolean; onText: (text: string) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <button type="button" className="btn" disabled={disabled} onClick={() => input.current?.click()}>{label}</button>
+      <input
+        ref={input}
+        type="file"
+        accept={accept}
+        hidden
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (f) onText(await f.text());
+        }}
+      />
+    </>
+  );
+}
+
+/** Saves text as a file the person keeps */
+function saveFile(name: string, data: unknown) {
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const BUDGET = 340;
+const SKILLS = ["aim", "reflexes", "nerve", "teamwork", "utility"] as const;
+
+/** Make a player from a point budget and save it as a .lsplayer file to share, or bring him into
+ *  your tryouts */
+function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; busy?: boolean }) {
+  const { t } = useT("career");
+  const [p, setP] = useState({ name: "", country: "us", age: 20, pos: "entry", gun: "ak47", bio: "", stats: { aim: 68, reflexes: 68, nerve: 68, teamwork: 68, utility: 68, aggression: 50 } });
+  const used = SKILLS.reduce((n, k) => n + p.stats[k], 0);
+  const left = BUDGET - used;
+  const setStat = (k: keyof typeof p.stats, v: number) => setP((x) => ({ ...x, stats: { ...x.stats, [k]: v } }));
+  const file = () => ({ format: "lsplayer", version: 1, name: p.name.trim(), country: p.country, age: p.age, pos: p.pos, gun: p.gun, traits: "", bio: p.bio, pitch: 100, stats: p.stats });
+  const ok = p.name.trim().length >= 2 && left >= 0;
+  return (
+    <section className="panel career-make">
+      <h3>{t("make.title")}</h3>
+      <p className="muted">{t("make.note", { budget: BUDGET })}</p>
+      <div className="career-own">
+        <label><span>{t("make.name")}</span><input value={p.name} maxLength={24} onChange={(e) => setP({ ...p, name: e.target.value })} /></label>
+        <label><span>{t("first.region")}</span><select value={p.country} onChange={(e) => setP({ ...p, country: e.target.value })}>{REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}</select></label>
+        <label><span>{t("make.age")}</span><input type="number" min={13} max={60} value={p.age} onChange={(e) => setP({ ...p, age: Number(e.target.value) || 20 })} /></label>
+        <label><span>{t("make.pos")}</span><select value={p.pos} onChange={(e) => setP({ ...p, pos: e.target.value, gun: e.target.value === "awp" ? "awp" : p.gun === "awp" ? "ak47" : p.gun })}>{["entry", "awp", "support", "lurk", "anchor"].map((x) => <option key={x} value={x}>{t(`lineup.pos.${x}`)}</option>)}</select></label>
+        <label><span>{t("make.gun")}</span><select value={p.gun} onChange={(e) => setP({ ...p, gun: e.target.value })}>{["ak47", "m4a1", "awp", "mp5", "galil", "famas", "deagle"].map((g) => <option key={g} value={g}>{g}</option>)}</select></label>
+        <label className="career-make-bio"><span>{t("make.bio")}</span><input value={p.bio} maxLength={240} onChange={(e) => setP({ ...p, bio: e.target.value })} placeholder={t("make.bioPlaceholder")} /></label>
+      </div>
+      <div className="career-make-stats">
+        {[...SKILLS, "aggression" as const].map((k) => (
+          <label key={k} className="career-make-stat">
+            <span>{t(`lineup.${k}`)}</span>
+            <input type="range" min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} value={p.stats[k]} onChange={(e) => setStat(k, Number(e.target.value))} />
+            <b>{p.stats[k]}</b>
+          </label>
+        ))}
+      </div>
+      <p className={left < 0 ? "career-warn" : "muted"}>{left < 0 ? t("make.over", { over: -left }) : t("make.left", { left })}</p>
+      <div className="row">
+        <button className="btn" disabled={!ok} onClick={() => saveFile(`${p.name.trim().replace(/[^A-Za-z0-9_-]/g, "") || "player"}.lsplayer`, file())}>{t("make.save")}</button>
+        {onAdd && <BusyButton className="btn primary" busy={!!busy} label={t("make.add")} busyLabel={t("night.saving")} disabled={!ok} onClick={() => onAdd(JSON.stringify(file()))} />}
+      </div>
     </section>
   );
 }

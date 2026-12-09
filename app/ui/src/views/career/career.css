@@ -246,3 +246,11 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 /* Typing in the Locker room (Slice 7, AI Conversation) */
 .career-irc-type { display: flex; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); }
 .career-irc-type input { flex: 1; min-width: 0; font-family: inherit; }
+
+/* Players and rosters as files (Slice 8) */
+.career-or { margin-top: 8px; }
+.career-make { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.career-make h3 { margin: 0; }
+.career-make-bio { grid-column: span 2; }
+.career-make-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
+.career-make-stat { display: grid; grid-template-columns: 90px 1fr 32px; gap: 8px; align-items: center; font-size: 14px; }

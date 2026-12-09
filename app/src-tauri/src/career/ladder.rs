@@ -191,8 +191,19 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         c.season = SEASONS[si + 1].into();
     }
     c.week = 1;
-    // the division and its clans
-    let others = clans_for(c, &next);
+    // the division and its clans; a clan brought in from a roster takes the weakest one's place
+    let mut others = clans_for(c, &next);
+    let joining: Vec<String> = c.extra.get("joining").and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default();
+    for id in joining {
+        if others.contains(&id) || !c.others.iter().any(|o| o.id == id) {
+            continue;
+        }
+        if let Some(weakest) = others.iter().min_by_key(|o| (super::quick::strength(&season::five(c, o)) * 10.0) as i64).cloned() {
+            others.retain(|o| *o != weakest);
+            others.push(id);
+        }
+    }
+    c.extra.remove("joining");
     let rival = if next == "open" {
         world::RIVAL.id.to_string()
     } else {
@@ -273,6 +284,13 @@ mod tests {
         // the same clans again if you come back to Main (made once)
         let made_ids: Vec<String> = made.iter().map(|o| o.id.clone()).collect();
         assert_eq!(clans_for(&mut c, "main"), made_ids);
+        // a clan brought in from a roster joins the next season in the weakest one's place
+        let r = super::super::rosters::roster_of(&c);
+        let imp = super::super::rosters::as_rival(&mut c, &r).unwrap();
+        c.league.as_mut().unwrap().ended = "missed".into();
+        next_season(&mut c, &|m| m.to_string()).unwrap();
+        assert!(c.league.as_ref().unwrap().clans.contains(&imp));
+        assert_eq!(c.league.as_ref().unwrap().clans.len(), 8);
         // names never clash
         let mut names: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
         names.sort();

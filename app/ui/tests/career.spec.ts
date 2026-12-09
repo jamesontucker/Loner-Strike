@@ -32,6 +32,8 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/decline")) return views[now];
       if (path.endsWith("/tryout")) return (now = "own-tryouts"), views[now];
       if (path.endsWith("/next-season")) return (now = "next-season"), views[now];
+      if (path.endsWith("/import")) return { ...(views[now] as object), imported: { candidates: 1 } };
+      if (path.endsWith("/roster")) return { format: "lsroster", version: 1, clan: { name: "Midnight Mice", tag: "MM" }, players: [] };
       if (path.endsWith("/say")) {
         const v = structuredClone(views[now]) as { career: { messages: unknown[]; events: { answer: number | null }[] }; counted?: number | null };
         const b = body as { chan: string; text: string; event: number | null };
@@ -359,4 +361,27 @@ test("without AI Conversation: no typing, nothing locked or missing", async ({ p
   await tab(page, "Locker room").click();
   await expect(page.locator(".career-irc-type")).toHaveCount(0);
   await expect(page.getByText(/requires|AI Conversation/i)).toHaveCount(0);
+});
+
+test("make a player on a budget and bring him to tryouts", async ({ page }) => {
+  const c = career(VIEWS(), "own-tryouts");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Tryouts").click();
+  const make = page.locator(".career-make");
+  await make.getByLabel("Name").fill("Sw3de");
+  // over the budget: can't bring him
+  await make.getByRole("slider", { name: "Aim" }).fill("95");
+  await make.getByRole("slider", { name: "Reflexes" }).fill("95");
+  await expect(make.getByText(/points over the budget/)).toBeVisible();
+  await expect(make.getByRole("button", { name: "Bring him to tryouts" })).toBeDisabled();
+  await make.getByRole("slider", { name: "Reflexes" }).fill("50");
+  await expect(make.getByText(/points left/)).toBeVisible();
+  await make.getByRole("button", { name: "Bring him to tryouts" }).click();
+  const sent = c.posts.find(([p]) => p.endsWith("/import"));
+  expect(sent?.[1]).toMatchObject({ as: "candidates" });
+  const file = JSON.parse((sent?.[1] as { text: string }).text);
+  expect(file).toMatchObject({ format: "lsplayer", name: "Sw3de" });
+  expect(file.stats.aim).toBe(95);
+  await expect(page.getByText("1 new in #findclan.")).toBeVisible();
+  await shot(page, "make-player");
 });

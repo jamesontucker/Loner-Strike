@@ -24,7 +24,9 @@
       "2": "Letters"
     },
     "ownStart": "Make the clan",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "orRoster": "Or bring a clan someone made: a .lsroster file, as your starting clan.",
+    "roster": "Start with a roster file"
   },
   "header": {
     "when": "{{season}} {{year}}, week {{week}}",
@@ -36,7 +38,9 @@
     "deleteAsk": "Delete {{name}} and everything saved in it? This can't be undone.",
     "deleteOk": "Delete it",
     "deleted": "Career deleted.",
-    "deleting": "Deleting…"
+    "deleting": "Deleting…",
+    "exportRoster": "Export your clan as a roster",
+    "exported": "Saved your clan as a roster file."
   },
   "tabs": {
     "label": "Career",
@@ -166,7 +170,8 @@
       "steady": "Steady",
       "cold": "Cold"
     },
-    "formInfo": "How the last three nights went (kills, deaths, opening duels, clutches). Hot form adds a little aim tonight, cold takes a little."
+    "formInfo": "How the last three nights went (kills, deaths, opening duels, clutches). Hot form adds a little aim tonight, cold takes a little.",
+    "utility": "Utility"
   },
   "regions": {
     "us": "USA",
@@ -922,5 +927,27 @@
     "sayTo": "Say something to {{name}}",
     "send": "Send",
     "counted": "Counted as: {{choice}}"
+  },
+  "make": {
+    "title": "Make a player",
+    "note": "Five skills from {{budget}} points, so a shared player is never a superman. Aggression is a style, not a skill: it's free.",
+    "name": "Name",
+    "age": "Age",
+    "pos": "Position",
+    "gun": "Gun",
+    "bio": "Bio",
+    "bioPlaceholder": "the Swede with the deagle",
+    "left": "{{left}} points left.",
+    "over": "{{over}} points over the budget.",
+    "save": "Save as a .lsplayer file",
+    "add": "Bring him to tryouts",
+    "bringTitle": "Bring your own",
+    "bringNote": "A player or roster someone made (.lsplayer, .lsroster) joins #findclan as candidates, unknown until you see them play like anyone.",
+    "import": "Import a player or roster file",
+    "brought": "{{count}} new in #findclan.",
+    "rivalTitle": "A clan from a roster",
+    "rivalNote": "A .lsroster someone made joins your league next season, in the weakest clan's place.",
+    "importRival": "Import a roster as a rival clan",
+    "rivalAdded": "They're in. Next season they're in your league."
   }
 }
