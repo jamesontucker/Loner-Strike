@@ -192,6 +192,21 @@
       "statusPage": "status page"
     }
   },
+  "career": {
+    "alreadyAnswered": "You already answered that.",
+    "answerFirst": "Someone in the Locker room is waiting for an answer first.",
+    "closeGameFirst": "Counter-Strike is open. Close it, then start tonight from here.",
+    "couldntDelete": "Couldn't delete the career ({{reason}}).",
+    "couldntPrepare": "Couldn't get the game ready for tonight ({{reason}}).",
+    "couldntSave": "Couldn't save the career ({{reason}}).",
+    "newerSave": "This career was saved by a newer Loner-Strike. Update the app to play it.",
+    "noSuchChoice": "That isn't one of the answers.",
+    "noSuchEvent": "That message isn't there anymore.",
+    "notFound": "That career isn't on this computer.",
+    "notTonight": "That night isn't the next one.",
+    "otherGame": "This career is played in {{game}}. Switch to it at the top of the app first.",
+    "ownGameOnly": "Career nights are played in your own game, on this computer."
+  },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",
     "lettersOnly": "\"{{word}}\" can only have letters and digits the game can show.",
