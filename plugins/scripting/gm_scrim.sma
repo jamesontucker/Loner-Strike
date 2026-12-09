@@ -108,6 +108,10 @@ new g_StK[LSC_MAXP], g_StD[LSC_MAXP], g_StHs[LSC_MAXP], g_StDmg[LSC_MAXP], g_StO
 new g_StClutch[LSC_MAXP], g_StK3[LSC_MAXP], g_StK4[LSC_MAXP], g_StK5[LSC_MAXP], g_StPlant[LSC_MAXP], g_StDefuse[LSC_MAXP]
 new g_StTk[LSC_MAXP], g_StRounds[LSC_MAXP]
 new g_RoundK[33], bool:g_FirstBlood, Float:g_PreHp[33]
+// a live round of the night is being played: from its start to its end. Kills and damage outside
+// (the second before the going-live restart, between a round's end and the next, the half-time
+// restart, after the night's over) don't count: an extra opening duel came from one of those
+new bool:g_LscInRound
 // this round's last one standing per side (1 T, 2 CT) and how many enemies were left then
 new g_ClutchBy[3], g_ClutchVs[3]
 // rounds: the career team that won (-1 a draw), the side it won on (1 T, 2 CT), how
@@ -845,6 +849,8 @@ go_live(bool:swap)
 	set_cvar_num("mp_timelimit", 0)
 
 	set_phase(PH_LIVE)
+	// (the round that's on is the warmup's: nothing counts until the restart's first round)
+	g_LscInRound = false
 	g_Side0 = CS_TEAM_CT
 	g_Score[0] = g_Score[1] = 0
 	g_Rounds = 0
@@ -1106,6 +1112,7 @@ round_won(CsTeams:side)
 	if (g_IgnoreEnd || g_RoundOver)
 		return
 	g_RoundOver = true
+	g_LscInRound = false
 	if (g_Phase == PH_KNIFE)
 	{
 		if (side == CS_TEAM_T || side == CS_TEAM_CT)
@@ -1204,6 +1211,7 @@ public task_halftime()
 	if (g_Phase != PH_LIVE)
 		return
 	swap_teams()
+	g_LscInRound = false
 	g_Side0 = g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT
 	g_Half++
 	if (g_Lsc)
@@ -1262,6 +1270,7 @@ team_label(t, out[], len)
 finish()
 {
 	set_phase(PH_OVER)
+	g_LscInRound = false
 	remove_task(TASK_NEXT)
 	new l0[40], l1[40]
 	team_label(0, l0, charsmax(l0))
@@ -2161,6 +2170,7 @@ lsc_new_round()
 {
 	arrayset(g_RoundK, 0, sizeof g_RoundK)
 	g_FirstBlood = false
+	g_LscInRound = true
 	g_ClutchBy[1] = g_ClutchBy[2] = 0
 	g_ClutchVs[1] = g_ClutchVs[2] = 0
 	g_Why = WHY_NONE
@@ -2173,7 +2183,7 @@ lsc_new_round()
 
 public ev_lsc_death()
 {
-	if (!g_Lsc || g_Phase != PH_LIVE)
+	if (!g_Lsc || g_Phase != PH_LIVE || !g_LscInRound)
 		return
 	new k = read_data(1), v = read_data(2), hs = read_data(3)
 	new vi = lsc_stat(v)
@@ -2265,7 +2275,7 @@ public fw_lsc_damage_pre(victim, inflictor, attacker, Float:damage, bits)
 
 public fw_lsc_damage_post(victim, inflictor, attacker, Float:damage, bits)
 {
-	if (!g_Lsc || g_Phase != PH_LIVE || attacker < 1 || attacker > MaxClients || attacker == victim || !is_user_connected(attacker)
+	if (!g_Lsc || g_Phase != PH_LIVE || !g_LscInRound || attacker < 1 || attacker > MaxClients || attacker == victim || !is_user_connected(attacker)
 		|| victim < 1 || victim > MaxClients || cs_get_user_team(attacker) == cs_get_user_team(victim))
 		return HAM_IGNORED
 	new dealt = clamp(floatround(g_PreHp[victim]) - max(get_user_health(victim), 0), 0, 100)
