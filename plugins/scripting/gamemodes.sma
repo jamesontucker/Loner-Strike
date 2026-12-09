@@ -33,6 +33,7 @@
 #include <ls_lang>
 #include <ls_motd>
 #include <ls_cmd>
+#include <ls_friends>
 
 // (menus and messages build long texts on the stack: longer still in some languages)
 #pragma dynamic 16384
@@ -59,6 +60,10 @@ native gm_chat_blocked(id, const text[])
 #define TASK_PAUSE    5000
 #define TASK_RECLAIM  5100
 #define TASK_CLAIMNOTE 5200
+#define TASK_FRIENDS  5300
+#define FRIENDS_DB "BotProfile_Friends.db"   // bot friends' blocks + the style's file (docs/notes/BotFriends.md)
+#define TASK_FRIENDS_ADD 5301
+#define TASK_FRIENDS_TEAM 5302
 
 // Help pages are shown as an HTML MOTD: the page's text, escaped, between these (kept in step
 // with scripts/help-pages-check.py, which checks every page fits the MOTD in every language)
@@ -748,6 +753,9 @@ public plugin_cfg()
 	apply_ls_cvars()
 	set_task(1.0, "task_apply")
 	set_task(4.0, "task_reapply_saved")
+	// invited bot friends join by name, once the saved bot count is back (and before gm_pubserver
+	// starts letting the rest in a few at a time, at 6 s)
+	set_task(4.3, "task_friends_invite", TASK_FRIENDS)
 	set_task(5.0, "task_learn_guard_start")
 	set_task(30.0, "task_edicts", TASK_EDICTS, _, _, "b")
 	remember_recent()
@@ -2561,7 +2569,7 @@ bool:ls_career_on()
 
 apply_botstyle_for(mode, const map[], bool:presets)
 {
-	if (!get_cvar_pointer("gm_botstyle") || g_Career || ls_career_on())
+	if (g_Career || ls_career_on())
 		return
 	// a map with a preset switches to its mode as it loads
 	if (presets && presets_enabled())
@@ -2571,8 +2579,34 @@ apply_botstyle_for(mode, const map[], bool:presets)
 			mode = p
 	}
 	new file[48]
-	if (botstyle_file(get_cvar_num("gm_botstyle"), mode, map, file, charsmax(file)))
+	new bool:styled = get_cvar_pointer("gm_botstyle") && botstyle_file(get_cvar_num("gm_botstyle"), mode, map, file, charsmax(file))
+	if (!styled)
+		roster_file(file, charsmax(file))
+	// invited bot friends: their blocks in front of that file (BotProfile_Friends.db)
+	if (friends_profile(file, file, charsmax(file)))
+	{
 		set_cvar_string("bot_profile_db", file)
+		return
+	}
+	if (styled)
+		set_cvar_string("bot_profile_db", file)
+	else
+	{
+		// friends no longer invited: back to the roster
+		new cur[48]
+		get_cvar_string("bot_profile_db", cur, charsmax(cur))
+		if (equali(cur, FRIENDS_DB))
+			set_cvar_string("bot_profile_db", file)
+	}
+}
+
+// The roster picked in the menu (Classic when it's missing)
+roster_file(out[], len)
+{
+	new r = find_setting("bot_profile_db")
+	copy(out, len, g_SavedHas[r] ? g_SavedVal[r] : "BotProfile.db")
+	if (!out[0] || equali(out, FRIENDS_DB) || !file_exists(out, true))
+		copy(out, len, "BotProfile.db")
 }
 
 // The personalities file of bot style st for how bots play in that mode on that map.
@@ -2602,6 +2636,13 @@ bool:botstyle_file(st, mode, const map[], file[], len)
 // roster (Classic when that file is missing)
 wanted_profile(mode, const map[], out[], len)
 {
+	wanted_profile_base(mode, map, out, len)
+	// invited bot friends: the same file with their blocks in front
+	friends_profile(out, out, len)
+}
+
+wanted_profile_base(mode, const map[], out[], len)
+{
 	// a Career match (the app starts it with +localinfo ls_career <match id>): its own players,
 	// named in BotProfile_Career.db, whatever the bot style says
 	if (ls_career_on())
@@ -2621,7 +2662,7 @@ wanted_profile(mode, const map[], out[], len)
 		copy(out, len, g_SavedVal[r])
 	else
 		copy(out, len, g_ProfileLoaded)
-	if (!out[0] || !file_exists(out, true))
+	if (!out[0] || equali(out, FRIENDS_DB) || !file_exists(out, true))
 		copy(out, len, "BotProfile.db")
 }
 
@@ -4651,7 +4692,11 @@ do_set(id, s, const rawval[])
 	else if (equal(cvar, "bot_difficulty"))
 		respawn_bots()
 	else if (equal(cvar, "bot_profile_db"))
+	{
 		gm_print(id, "GM_ROSTER_NEXT_MAP")
+		// (with friends invited: the new roster with their blocks in front)
+		apply_botstyle()
+	}
 	else if (equal(cvar, "gm_botstyle"))
 	{
 		apply_ls_cvars()
@@ -4662,6 +4707,8 @@ do_set(id, s, const rawval[])
 			// back to the roster picked in the menu
 			new r = find_setting("bot_profile_db")
 			set_cvar_string("bot_profile_db", g_SavedHas[r] ? g_SavedVal[r] : "BotProfile.db")
+			// (with friends invited: that roster with their blocks in front)
+			apply_botstyle()
 		}
 		gm_print(0, "GM_BOTSTYLE_CHANGED")
 	}
@@ -6541,6 +6588,9 @@ round_result(const text[])
 	if (get_gametime() - g_LastWin < 1.0)
 		return
 	g_LastWin = get_gametime()
+	// friends on your side or against you, just before the next round
+	if (!task_exists(TASK_FRIENDS_TEAM))
+		set_task(3.6, "task_friends_team", TASK_FRIENDS_TEAM)
 	add_event(fmt("^"kind^":^"round^",^"text^":^"%s^"", text))
 }
 
@@ -7054,4 +7104,316 @@ public msg_botprogress(msgid, dest, ent)
 		}
 	}
 	return PLUGIN_HANDLED
+}
+
+// ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
+// The app writes friends.ini and friends_profiles.db (the invited friends' bot profile blocks)
+// in data/gamemodes. With someone invited, bots load from BotProfile_Friends.db: those blocks
+// in front of the file the game would have loaded (composed here for later maps; the app does
+// the first). At map start the invited friends join by name (bot_add "<name>"), and before each
+// round a friend set to play with you or against you is moved to that side. Never in a Career
+// match or CZ's own Career; friends play at their own level (their blocks, nothing added here).
+
+
+new g_FrName[LSF_MAX][32], g_FrInv[LSF_MAX], g_FrTeam[LSF_MAX], g_FrAlways[LSF_MAX], g_FrKind[LSF_MAX], g_FrCount
+new g_FrAdd[LSF_MAX], g_FrAddN, g_FrTries
+
+// Plain team modes, where who's on which side doesn't matter to the mode (gm_pubserver's clans list)
+new const FRIEND_TEAM_MODES[][] = { "classic", "csdm", "gungame_team", "gungame_solo", "knife", "grenadewar", "pistols", "deagle", "awp", "scoutz", "paintball", "war3", "shero", "fun" }
+
+bool:friends_team_mode()
+{
+	if (g_Cur < 0)
+		return false
+	for (new i = 0; i < sizeof FRIEND_TEAM_MODES; i++)
+		if (equal(g_ModeId[g_Cur], FRIEND_TEAM_MODES[i]))
+			return true
+	return false
+}
+
+friends_profiles_path(out[], len)
+{
+	formatex(out, len, "%s/friends_profiles.db", g_DataDir)
+}
+
+// Someone invited, their profiles written, and not a Career match: friends come to this game
+bool:friends_on()
+{
+	if (g_Career || ls_career_on())
+		return false
+	g_FrCount = lsf_load(g_FrName, g_FrInv, g_FrTeam, g_FrAlways, g_FrKind)
+	new bool:any
+	for (new i = 0; i < g_FrCount; i++)
+		if (g_FrInv[i])
+			any = true
+	if (!any)
+		return false
+	new path[192]
+	friends_profiles_path(path, charsmax(path))
+	return bool:file_exists(path)
+}
+
+// With friends invited: BotProfile_Friends.db made from base (rewritten only when it would
+// change) and its name in out; false (out untouched) without friends
+bool:friends_profile(const base[], out[], len)
+{
+	if (!friends_on())
+		return false
+	new style[48]
+	copy(style, charsmax(style), base)
+	if (!style[0] || equali(style, FRIENDS_DB) || !file_exists(style, true))
+		copy(style, charsmax(style), "BotProfile.db")
+	if (!friends_compose(style))
+		return false
+	copy(out, len, FRIENDS_DB)
+	return true
+}
+
+// The file's lines as they should be: "// friends + <style>", friends_profiles.db, a blank line,
+// the style's file. Compared with what's there first, so a map change rewrites it only when
+// the invites or the style changed
+bool:friends_compose(const style[])
+{
+	new src[192], header[96]
+	friends_profiles_path(src, charsmax(src))
+	formatex(header, charsmax(header), "// friends + %s", style)
+	if (friends_same(header, src, style))
+		return true
+	new fs = fopen(src, "rt")
+	if (!fs)
+		return false
+	new fb = fopen(style, "rt", true)
+	new fo = fopen(FRIENDS_DB, "wt")
+	if (!fo)
+	{
+		fclose(fs)
+		if (fb)
+			fclose(fb)
+		log_amx("Friends: can't write %s", FRIENDS_DB)
+		return false
+	}
+	static line[512]
+	fprintf(fo, "%s^n", header)
+	while (fgets(fs, line, charsmax(line)))
+	{
+		friends_chomp(line)
+		fprintf(fo, "%s^n", line)
+	}
+	fprintf(fo, "^n")
+	if (fb)
+	{
+		while (fgets(fb, line, charsmax(line)))
+		{
+			friends_chomp(line)
+			fprintf(fo, "%s^n", line)
+		}
+		fclose(fb)
+	}
+	fclose(fo)
+	fclose(fs)
+	log_amx("Friends: wrote %s (friends + %s)", FRIENDS_DB, style)
+	return true
+}
+
+bool:friends_same(const header[], const src[], const style[])
+{
+	new fo = fopen(FRIENDS_DB, "rt")
+	if (!fo)
+		return false
+	static have[512], want[512]
+	new bool:same = friends_next(fo, have, charsmax(have)) && equal(have, header)
+	for (new part = 0; part < 3 && same; part++)
+	{
+		if (part == 1)
+		{
+			same = friends_next(fo, have, charsmax(have)) && !have[0]
+			continue
+		}
+		new f = part == 0 ? fopen(src, "rt") : fopen(style, "rt", true)
+		if (!f)
+			continue
+		while (same && fgets(f, want, charsmax(want)))
+		{
+			friends_chomp(want)
+			same = friends_next(fo, have, charsmax(have)) && equal(have, want)
+		}
+		fclose(f)
+	}
+	// (and nothing after)
+	if (same && friends_next(fo, have, charsmax(have)))
+		same = false
+	fclose(fo)
+	return same
+}
+
+bool:friends_next(f, out[], len)
+{
+	out[0] = 0
+	if (!fgets(f, out, len))
+		return false
+	friends_chomp(out)
+	return true
+}
+
+friends_chomp(s[])
+{
+	new n = strlen(s)
+	while (n > 0 && (s[n - 1] == '^n' || s[n - 1] == '^r'))
+		s[--n] = 0
+}
+
+bool:friend_in_game(i)
+{
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_connected(id) && is_user_bot(id) && lsf_match(id, g_FrName, g_FrCount) == i)
+			return true
+	return false
+}
+
+// Map start: the invited friends not here yet join by name. The bot count goes down by as many
+// first (bot_add puts it back up by one each), so it still says how many bots there are
+public task_friends_invite()
+{
+	if (g_Reloading || navbatch_active() || !friends_on())
+		return
+	// the bots came from another file (the reload to load it hasn't happened): no blocks to add from
+	if (!equali(g_ProfileLoaded, FRIENDS_DB))
+	{
+		log_amx("Friends: bots loaded %s, not %s - nobody brought in", g_ProfileLoaded, FRIENDS_DB)
+		return
+	}
+	new map[32]
+	get_mapname(map, charsmax(map))
+	if (!has_nav(map))
+		return
+	// a listen server: not before its host is in (the game keeps player 1 for them)
+	if (!is_dedicated_server() && !get_playersnum_ex(GetPlayers_ExcludeBots))
+	{
+		if (++g_FrTries < 90)
+			set_task(1.0, "task_friends_invite", TASK_FRIENDS)
+		return
+	}
+	new target = bot_quota_target(), q = get_cvar_num("bot_quota")
+	if (target <= 0)
+		return
+	// always-bring first, then the rest, in the list's order; never more than the bot count
+	g_FrAddN = 0
+	for (new pass = 0; pass < 2; pass++)
+		for (new i = 0; i < g_FrCount && g_FrAddN < target; i++)
+			if (g_FrInv[i] && (pass == 0) == (g_FrAlways[i] != 0) && !friend_in_game(i))
+				g_FrAdd[g_FrAddN++] = i
+	if (!g_FrAddN)
+		return
+	new bots = get_playersnum_ex(GetPlayers_ExcludeHuman)
+	new mode[12]
+	get_cvar_string("bot_quota_mode", mode, charsmax(mode))
+	if (equali(mode, "match"))
+	{
+		// (per person: the count isn't bots, so it's set back as it was after the adds)
+		friends_add_now()
+		server_cmd("bot_quota %d", q)
+		return
+	}
+	if (target == q && bots + g_FrAddN > q)
+	{
+		// the bots are in already: some leave first, then the friends take their places
+		server_cmd("bot_quota %d", q - g_FrAddN)
+		set_task(1.0, "task_friends_add", TASK_FRIENDS_ADD)
+		return
+	}
+	// (bots still joining, or joining a few at a time: the full count, with the friends in it)
+	server_cmd("bot_quota %d", target - g_FrAddN)
+	friends_add_now()
+}
+
+public task_friends_add()
+{
+	friends_add_now()
+}
+
+friends_add_now()
+{
+	new you = lsf_you()
+	new yt = you ? get_user_team(you) : 0
+	new bool:teams = friends_team_mode() && !get_cvar_num("gm_scrim_phase") && (yt == 1 || yt == 2)
+	for (new k = 0; k < g_FrAddN; k++)
+	{
+		new i = g_FrAdd[k]
+		new cmd[12] = "bot_add"
+		if (teams && g_FrTeam[i] != LSF_RANDOM)
+		{
+			new want = g_FrTeam[i] == LSF_WITH ? yt : 3 - yt
+			copy(cmd, charsmax(cmd), want == 1 ? "bot_add_t" : "bot_add_ct")
+		}
+		new name[32]
+		copy(name, charsmax(name), g_FrName[i])
+		replace_all(name, charsmax(name), "^"", "")
+		replace_all(name, charsmax(name), ";", "")
+		server_cmd("%s ^"%s^"", cmd, name)
+		log_amx("Friends: bringing %s (%s)", name, cmd)
+	}
+	g_FrAddN = 0
+}
+
+// Just before a round: a friend who plays with you (or against you) on the wrong side swaps with
+// a bot that isn't a friend on the side it wants, so team sizes stay (as gm_pubserver's clans).
+// Only the dead move; plain team modes only, never in a match, a scrim or a Career
+public task_friends_team()
+{
+	if (g_Career || ls_career_on() || get_cvar_num("gm_scrim_phase") || !friends_team_mode())
+		return
+	new you = lsf_you()
+	if (!you)
+		return
+	new CsTeams:yt = cs_get_user_team(you)
+	if (yt != CS_TEAM_T && yt != CS_TEAM_CT)
+		return
+	g_FrCount = lsf_load(g_FrName, g_FrInv, g_FrTeam, g_FrAlways, g_FrKind)
+	if (!g_FrCount)
+		return
+	new fr[33]
+	for (new id = 1; id <= MaxClients; id++)
+		fr[id] = (is_user_connected(id) && is_user_bot(id)) ? lsf_match(id, g_FrName, g_FrCount) : -1
+	for (new a = 1; a <= MaxClients; a++)
+	{
+		if (fr[a] < 0 || g_FrTeam[fr[a]] == LSF_RANDOM || a == you || is_user_alive(a))
+			continue
+		new CsTeams:ta = cs_get_user_team(a)
+		if (ta != CS_TEAM_T && ta != CS_TEAM_CT)
+			continue
+		new CsTeams:want = g_FrTeam[fr[a]] == LSF_WITH ? yt : (yt == CS_TEAM_T ? CS_TEAM_CT : CS_TEAM_T)
+		if (ta == want)
+			continue
+		new name[32]
+		get_user_name(a, name, charsmax(name))
+		// a bot that isn't a friend on that side takes this one's place
+		new swapped
+		for (new c = 1; c <= MaxClients && !swapped; c++)
+		{
+			if (c == a || c == you || fr[c] >= 0 || !is_user_connected(c) || !is_user_bot(c) || is_user_alive(c) || cs_get_user_team(c) != want)
+				continue
+			cs_set_user_team(a, want)
+			cs_set_user_team(c, ta)
+			swapped = c
+		}
+		// nobody to swap with: moved anyway when that side is two or more short
+		if (!swapped)
+		{
+			new onT, onCT
+			for (new p = 1; p <= MaxClients; p++)
+				if (is_user_connected(p))
+					switch (cs_get_user_team(p))
+					{
+						case CS_TEAM_T: onT++
+						case CS_TEAM_CT: onCT++
+					}
+			if ((want == CS_TEAM_T ? onT : onCT) + 1 < (ta == CS_TEAM_T ? onT : onCT))
+			{
+				cs_set_user_team(a, want)
+				swapped = -1
+			}
+		}
+		if (swapped)
+			log_amx("Friends: %s moved to %s (%s you)", name, want == CS_TEAM_T ? "T" : "CT", g_FrTeam[fr[a]] == LSF_WITH ? "with" : "against")
+	}
 }

@@ -48,9 +48,14 @@
 #include <nvault>
 #include <hamsandwich>
 #include <ls_botlang>
+#include <ls_lang>
+#include <ls_friends>
 
-// gm_humanbots (optional): the aim style a bot plays with (its skill follows it)
+// gm_humanbots (optional): the aim style a bot plays with (its skill follows it); how good
 native hb_bot_style(id)
+native hb_bot_level(id)
+// gm_botchat (optional): a line from a section, now
+native botchat_say_now(id, const section[], other, bool:team)
 
 #define PLUGIN  "People"
 #define VERSION "1.0"
@@ -91,7 +96,7 @@ new g_ConfA[MAX_CONFLICTS], g_ConfAV[MAX_CONFLICTS], g_ConfB[MAX_CONFLICTS], g_C
 new g_Weights[T_COUNT][MAX_VALUES], g_WeightCount[T_COUNT]
 // fixed people ([people]): the bare name, its archetype's name ("" keeps the rolled one), its
 // fixed traits (-1 rolled) and hobbies (-1 rolled)
-#define MAX_FIXED 64
+#define MAX_FIXED 128
 new g_FixName[MAX_FIXED][32], g_FixArch[MAX_FIXED][32], g_FixTrait[MAX_FIXED][T_COUNT], g_FixHobby[MAX_FIXED][2], g_FixCount
 // a Career player's aim and reflexes, 0-100 (-1 none): gm_humanbots plays them by these
 new g_FixAim[MAX_FIXED], g_FixReflex[MAX_FIXED]
@@ -125,11 +130,26 @@ new g_MapMood = -1                   // the lobby mood people are worked out in 
 new g_Alias[33][32]                  // who they really are while called something else ("Player")
 new g_Arch[33], g_Trait[33][T_COUNT], g_Hobby[33][2]
 
+// Bot friends (friends.ini's [friends], and friend_events.txt not yet taken in by the app)
+new g_FrName[LSF_MAX][32], g_FrInv[LSF_MAX], g_FrTeam[LSF_MAX], g_FrAlways[LSF_MAX], g_FrKind[LSF_MAX], g_FrCount
+new Float:g_FrReadAt = -100.0
+new g_FrCarry[33]                    // a friend's feelings about you: the change not applied yet (thirds)
+new Trie:g_Gone                      // who left this game: bare name -> their last_game.ini line
+
 public plugin_init()
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	register_srvcmd("gm_people", "cmd_people")
 	register_srvcmd("gm_people_reload", "cmd_reload")
+	// bot friends: who "you" are (a bench server stands a bot in; empty: the listen server's host)
+	register_cvar("gm_friends_you", "")
+	ls_register_dictionaries()
+	register_clcmd("say", "cmd_say")
+	register_clcmd("say_team", "cmd_say")
+	register_clcmd("friend", "cmd_friend")
+	register_logevent("ev_round_end", 2, "1=Round_End")
+	register_srvcmd("gm_friend", "cmd_friend_srv")
+	g_Gone = TrieCreate()
 	// the lobby mood (the app's Lobby mood): 0 friendly, 1 normal, 2 toxic
 	g_pMood = register_cvar("gm_mood", "1")
 	register_event("DeathMsg", "ev_death", "a")
@@ -142,6 +162,8 @@ public plugin_init()
 
 public plugin_end()
 {
+	// who was in this game, for the app (the last word on it: the map's end)
+	write_last_game()
 	for (new a = 1; a <= MaxClients; a++)
 		save_all(a)
 	if (g_Vault != INVALID_HANDLE)
@@ -204,11 +226,31 @@ send_persona(id)
 	}
 	if (!person(id))
 		return
+	new Float:aggr, Float:team, style
+	aggr_team(id, aggr, team, style)
+	// (and the name it really is: the brain seeds its habits from it, so a regular who shows up
+	// as "Dave_" plays as Dave; quotes and semicolons can't go through server_cmd)
+	new real[32]
+	copy(real, charsmax(real), g_For[id])
+	replace_all(real, charsmax(real), "^"", "'")
+	replace_all(real, charsmax(real), ";", ":")
+	server_cmd("ls_bot %d persona %.2f %.2f %d %d %d %d ^"%s^"", id, floatclamp(aggr, 0.0, 1.0), floatclamp(team, 0.0, 1.0),
+		style, g_Trait[id][T_TEMPER], g_Trait[id][T_HUMOR], g_Trait[id][T_SKILL], real)
+	// how it talks on the voice chatter: talk 0-4, temper 0-2, warmth 0-2, humor 0-3, a try-hard
+	// (a pro or an objective player) 0|1; an older brain ignores it
+	server_cmd("ls_bot %d chatter %d %d %d %d %d", id, clamp(g_Trait[id][T_TALK], 0, 4), clamp(g_Trait[id][T_TEMPER], 0, 2),
+		clamp(g_Trait[id][T_WARMTH], 0, 2), clamp(g_Trait[id][T_HUMOR], 0, 3), (g_Trait[id][T_SKILL] == 3 || g_Trait[id][T_STYLE] == 9) ? 1 : 0)
+}
+
+// The aggression and teamwork (0-1) the brain plays a bot by, and its playstyle (person() first)
+aggr_team(id, &Float:aggr, &Float:team, &style)
+{
 	// rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun
 	static const Float:AGGR[] = { 0.9, 0.65, 0.35, 0.2, 0.15, 0.35, 0.95, 0.5, 0.4, 0.55, 0.6 }
 	static const Float:TEAM[] = { 0.25, 0.2, 0.05, 0.35, 0.3, 0.3, 0.15, 0.45, 0.05, 0.75, 0.25 }
-	new style = clamp(g_Trait[id][T_STYLE], 0, sizeof AGGR - 1)
-	new Float:aggr = AGGR[style], Float:team = TEAM[style]
+	style = clamp(g_Trait[id][T_STYLE], 0, sizeof AGGR - 1)
+	aggr = AGGR[style]
+	team = TEAM[style]
 	aggr += 0.1 * float(g_Trait[id][T_TEMPER] - 1)
 	if (g_Trait[id][T_AGE] == 0)
 		aggr += 0.1
@@ -229,22 +271,12 @@ send_persona(id)
 		aggr = float(g_FixAggr[f]) / 100.0
 	if (f >= 0 && g_FixTeam[f] >= 0)
 		team = float(g_FixTeam[f]) / 100.0
-	// (and the name it really is: the brain seeds its habits from it, so a regular who shows up
-	// as "Dave_" plays as Dave; quotes and semicolons can't go through server_cmd)
-	new real[32]
-	copy(real, charsmax(real), g_For[id])
-	replace_all(real, charsmax(real), "^"", "'")
-	replace_all(real, charsmax(real), ";", ":")
-	server_cmd("ls_bot %d persona %.2f %.2f %d %d %d %d ^"%s^"", id, floatclamp(aggr, 0.0, 1.0), floatclamp(team, 0.0, 1.0),
-		style, g_Trait[id][T_TEMPER], g_Trait[id][T_HUMOR], g_Trait[id][T_SKILL], real)
-	// how it talks on the voice chatter: talk 0-4, temper 0-2, warmth 0-2, humor 0-3, a try-hard
-	// (a pro or an objective player) 0|1; an older brain ignores it
-	server_cmd("ls_bot %d chatter %d %d %d %d %d", id, clamp(g_Trait[id][T_TALK], 0, 4), clamp(g_Trait[id][T_TEMPER], 0, 2),
-		clamp(g_Trait[id][T_WARMTH], 0, 2), clamp(g_Trait[id][T_HUMOR], 0, 3), (g_Trait[id][T_SKILL] == 3 || g_Trait[id][T_STYLE] == 9) ? 1 : 0)
 }
 
 public client_disconnected(id)
 {
+	// (still in this game's list for the app, as they were when they left)
+	remember_gone(id)
 	g_Alias[id][0] = 0
 	save_all(id)
 	for (new j = 1; j <= MaxClients; j++)
@@ -264,17 +296,26 @@ public plugin_natives()
 	register_native("people_alias", "n_alias")
 	register_native("people_name", "n_name")
 	register_native("people_mood", "n_mood")
+	register_native("people_is_friend", "n_is_friend")
+	register_native("people_friend_kind", "n_friend_kind")
+	register_native("people_you", "n_you")
+	register_native("people_friends_you", "n_friends_you")
 	set_native_filter("native_filter")
 }
 
-// (an hb_ native missing at load, from an older gm_humanbots: noted, so it's never called)
-new bool:g_NoHbStyle
+// (an hb_ native missing at load, from an older gm_humanbots: noted, so it's never called; and
+// gm_botchat's)
+new bool:g_NoHbStyle, bool:g_NoHbLevel, bool:g_NoBotchat
 
 public native_filter(const name[], index, trap)
 {
 	if (!trap && equal(name, "hb_bot_style"))
 		g_NoHbStyle = true
-	return (!trap && equal(name, "hb_", 3)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+	if (!trap && equal(name, "hb_bot_level"))
+		g_NoHbLevel = true
+	if (!trap && equal(name, "botchat_", 8))
+		g_NoBotchat = true
+	return (!trap && (equal(name, "hb_", 3) || equal(name, "botchat_", 8))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 public cmd_reload()
@@ -299,6 +340,10 @@ load_people()
 	add(path, charsmax(path), "/gamemodes/people.ini")
 	if (!read_people_file(path, false))
 		log_amx("[gm_people] %s is missing: bots are plain players", path)
+	// your bot friends (the app's friends.ini): the same person in every game
+	lsf_path(path, charsmax(path))
+	read_people_file(path, true)
+	friends_load()
 	// a Career match's people, written by the app ([people] only), read only when the app started
 	// the game for that match (+localinfo ls_career <match id>): a file left behind by a crash
 	// changes nobody in an ordinary game
@@ -1096,6 +1141,13 @@ public n_match(plugin, params)
 		// (lop compares to -1, 0 or 1 as numbers: "-1" isn't a word list value)
 		return compare(have, op, str_to_num(value))
 	}
+	// friend: 1 this bot is your friend and the other is you, 2 both are your friends, 0 neither
+	if (equal(key, "friend"))
+	{
+		new other = get_param(2)
+		new have = friend_pair(id, other) ? 1 : (is_friend_id(id) && is_friend_id(other)) ? 2 : 0
+		return compare(have, op, str_to_num(value))
+	}
 	new t = trait_index(key)
 	if (t < 0)
 		return -1
@@ -1215,7 +1267,10 @@ bool:memory(a, b)
 	new key[80], val[80], ts
 	memory_key(a, b, key, charsmax(key))
 	if (!nvault_lookup(g_Vault, key, val, charsmax(val), ts))
+	{
+		friend_first(a, b)
 		return true
+	}
 	new f[7][12]
 	parse(val, f[0], 11, f[1], 11, f[2], 11, f[3], 11, f[4], 11, f[5], 11, f[6], 11)
 	g_TogDay[a][b] = str_to_num(f[5])
@@ -1230,6 +1285,7 @@ bool:memory(a, b)
 	new weeks = (get_systime() - ts) / (7 * 86400)
 	for (new w = 0; w < weeks && w < 60 && g_Aff[a][b]; w++)
 		g_Aff[a][b] = toward_zero(g_Aff[a][b] * 9, 10)
+	friend_first(a, b)
 	return true
 }
 
@@ -1316,6 +1372,13 @@ feel(a, b, change)
 {
 	if (!memory(a, b))
 		return
+	// a friend's feelings about you move at a third of the speed, good and bad (the rest carried)
+	if (friend_pair(a, b))
+	{
+		new total = g_FrCarry[a] + change
+		change = toward_zero(total, 3)
+		g_FrCarry[a] = total - change * 3
+	}
 	g_Aff[a][b] = clamp(g_Aff[a][b] + change, -50, 50)
 	g_MemDirty[a][b] = true
 }
@@ -1338,6 +1401,9 @@ public ev_death()
 		if (equal(weapon, "knife"))
 			change -= 3
 		feel(victim, killer, change)
+		// you keep teamkilling a friend: one day it's had enough
+		if (team && friend_pair(victim, killer))
+			friend_wronged(victim, killer, "tk")
 	}
 	// the bot that killed: it remembers having the better of them
 	if (is_user_bot(killer) && memory(killer, victim))
@@ -1407,6 +1473,9 @@ public n_note(plugin, params)
 				g_NoteSum[bot][other] += change
 				feel(bot, other, change)
 			}
+			// (insulting a friend, again and again: counted toward an unfriend)
+			if ((i == 5 || i == 6) && friend_pair(bot, other))
+				friend_wronged(bot, other, "insult")
 			return 1
 		}
 	return 0
@@ -1456,4 +1525,404 @@ value_name(const list[], index, out[], len)
 			return
 	}
 	formatex(out, len, "%d", index)
+}
+
+// ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
+// Friends are friends of "you" (gm_friends_you, else the listen server's host). A friend's
+// [people] line (friends.ini) makes it the same person everywhere; its feelings about you start
+// at 3 the first time and move at a third of the usual speed; /friend <name> asks the app to add
+// a bot that's in the game (friend_events.txt); you keep teamkilling or insulting a friend and
+// it may unfriend you (rare: rel -3 or lower after three in a day). last_game.ini: who was in the
+// game, for the app's "Who was in your last game".
+
+friends_load()
+{
+	g_FrCount = lsf_load(g_FrName, g_FrInv, g_FrTeam, g_FrAlways, g_FrKind)
+	g_FrReadAt = get_gametime()
+}
+
+friends_fresh()
+{
+	if (get_gametime() - g_FrReadAt >= 5.0 || get_gametime() < g_FrReadAt)
+		friends_load()
+}
+
+// Which friend a player is (-1 none): bots only
+friend_of(id)
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || !is_user_bot(id))
+		return -1
+	friends_fresh()
+	return g_FrCount ? lsf_match(id, g_FrName, g_FrCount) : -1
+}
+
+bool:is_friend_id(id)
+{
+	return friend_of(id) >= 0
+}
+
+// A friend bot (a) and you (b)
+bool:friend_pair(a, b)
+{
+	return a != b && b >= 1 && b <= MaxClients && b == lsf_you() && is_friend_id(a)
+}
+
+// The first time a friend's memory of you is loaded as a friend: it likes you (rel 3), once
+friend_first(a, b)
+{
+	if (!friend_pair(a, b) || g_Vault == INVALID_HANDLE)
+		return
+	new na[40], key[64], val[8], ts
+	memory_name(a, na, charsmax(na))
+	formatex(key, charsmax(key), "#fr|%s", na)
+	if (nvault_lookup(g_Vault, key, val, charsmax(val), ts))
+		return
+	nvault_set(g_Vault, key, "1")
+	if (g_Aff[a][b] < 30)
+	{
+		g_Aff[a][b] = 30
+		g_MemDirty[a][b] = true
+	}
+}
+
+// You teamkilled or insulted a friend: counted for the day; at rel -3 or lower after three in
+// a day, it's done with you
+friend_wronged(bot, you, const why[])
+{
+	if (g_Vault == INVALID_HANDLE || !memory(bot, you))
+		return
+	new na[40], key[64], val[32], ts, day[12], cnt[8]
+	memory_name(bot, na, charsmax(na))
+	formatex(key, charsmax(key), "#unf|%s", na)
+	new n
+	if (nvault_lookup(g_Vault, key, val, charsmax(val), ts))
+	{
+		parse(val, day, charsmax(day), cnt, charsmax(cnt))
+		if (str_to_num(day) == today())
+			n = str_to_num(cnt)
+	}
+	n++
+	nvault_set(g_Vault, key, fmt("%d %d", today(), n))
+	if (n >= 3 && toward_zero(g_Aff[bot][you], 10) <= -3)
+		unfriend(bot, you, why)
+}
+
+unfriend(bot, you, const why[])
+{
+	new f = friend_of(bot)
+	if (f < 0)
+		return
+	new name[32]
+	copy(name, charsmax(name), g_FrName[f])
+	friend_event(fmt("unfriend|%s|%s|%d", name, why, get_systime()))
+	friends_load()
+	log_amx("[gm_people] friend %s unfriended you (%s)", name, why)
+	// it says why, once
+	new sec[32]
+	formatex(sec, charsmax(sec), "friend_unfriend_%s", why)
+	if (g_NoBotchat || !LibraryExists("gm_botchat", LibType_Library) || !botchat_say_now(bot, sec, you, false))
+		engclient_cmd(bot, "say", equal(why, "tk") ? "ok im done. unfriended, enjoy teamkilling someone else" : "nah im done with u. unfriended")
+}
+
+friend_event(const line[])
+{
+	new path[160]
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/friend_events.txt")
+	new f = fopen(path, "at")
+	if (!f)
+	{
+		log_amx("[gm_people] can't write %s", path)
+		return
+	}
+	fprintf(f, "%s^n", line)
+	fclose(f)
+}
+
+// "/friend <name>" (say, say_team) and "friend <name>" in the console
+public cmd_say(id)
+{
+	new msg[96]
+	read_args(msg, charsmax(msg))
+	remove_quotes(msg)
+	trim(msg)
+	if (!equali(msg, "/friend", 7) || (msg[7] && msg[7] != ' '))
+		return PLUGIN_CONTINUE
+	friend_cmd(id, msg[7])
+	return PLUGIN_HANDLED
+}
+
+public cmd_friend(id)
+{
+	new arg[64]
+	read_args(arg, charsmax(arg))
+	remove_quotes(arg)
+	friend_cmd(id, arg)
+	return PLUGIN_HANDLED
+}
+
+// gm_friend <name>: as if "you" said /friend <name> (a bench server; answers on the console)
+public cmd_friend_srv()
+{
+	new arg[64]
+	read_args(arg, charsmax(arg))
+	remove_quotes(arg)
+	new you = lsf_you()
+	if (!you)
+	{
+		server_print("[gm_people] nobody is ^"you^" (gm_friends_you)")
+		return PLUGIN_HANDLED
+	}
+	friend_cmd(you, arg, true)
+	return PLUGIN_HANDLED
+}
+
+friend_say(id, bool:console, const key[], const name[] = "")
+{
+	if (console)
+		server_print("[gm_people] %L", LANG_SERVER, key, name)
+	else
+		client_print(id, print_chat, "%L", id, key, name)
+}
+
+friend_cmd(id, const what[], bool:console = false)
+{
+	if (id != lsf_you())
+	{
+		friend_say(id, console, "PPL_FRIEND_ONLY_YOU")
+		return
+	}
+	new want[32]
+	copy(want, charsmax(want), what)
+	trim(want)
+	if (!want[0])
+	{
+		friend_say(id, console, "PPL_FRIEND_USAGE")
+		return
+	}
+	// the bot: its name exactly (without a clan tag, any case), else the first that has it in it
+	new bot, name[32], bare[32]
+	for (new pass = 0; pass < 2 && !bot; pass++)
+		for (new i = 1; i <= MaxClients && !bot; i++)
+		{
+			if (i == id || !is_user_connected(i) || !is_user_bot(i) || is_user_hltv(i))
+				continue
+			get_user_name(i, name, charsmax(name))
+			lsf_bare(name, bare, charsmax(bare))
+			if ((pass == 0 && equali(bare, want)) || (pass == 1 && containi(bare, want) != -1))
+				bot = i
+		}
+	if (!bot)
+	{
+		friend_say(id, console, "PPL_FRIEND_NONE", want)
+		return
+	}
+	// its own name (a renamed newcomer's real one; "Dave#2" stays Dave)
+	new real[40]
+	memory_name(bot, real, charsmax(real))
+	new hash = contain(real, "#")
+	if (hash > 0)
+		real[hash] = 0
+	lsf_clean(real)
+	if (is_friend_id(bot))
+	{
+		friend_say(id, console, "PPL_FRIEND_ALREADY", real)
+		return
+	}
+	friends_fresh()
+	if (g_FrCount >= LSF_MAX)
+	{
+		friend_say(id, console, "PPL_FRIEND_FULL")
+		return
+	}
+	new arch[32], traits[200]
+	if (person(bot))
+	{
+		copy(arch, charsmax(arch), g_ArchName[g_Arch[bot]])
+		person_traits(bot, traits, charsmax(traits))
+	}
+	else
+		copy(arch, charsmax(arch), "-")
+	friend_event(fmt("add|%s|%s|%s|%d", real, arch, traits, get_systime()))
+	friends_load()
+	log_amx("[gm_people] /friend %s", real)
+	friend_say(id, console, "PPL_FRIEND_ADDED", real)
+	// it likes you already (rel 3, as any friend's first time) and says so
+	if (memory(bot, id))
+		friend_first(bot, id)
+	if (!g_NoBotchat && LibraryExists("gm_botchat", LibType_Library))
+		botchat_say_now(bot, "friend_added", id, false)
+}
+
+// Who a bot is, as a [people] line's traits: every trait, both hobbies, and the aim, reflexes,
+// aggression and teamwork it plays by (a fixed person's own; else from how good it plays)
+person_traits(id, out[], len)
+{
+	out[0] = 0
+	new val[16]
+	for (new t = 0; t < T_COUNT; t++)
+	{
+		value_name(TRAIT_VALUES[t], g_Trait[id][t], val, charsmax(val))
+		add(out, len, fmt("%s%s=%s", out[0] ? " " : "", TRAIT_NAME[t], val))
+	}
+	for (new k = 0; k < 2; k++)
+		if (g_Hobby[id][k] >= 0)
+		{
+			value_name(HOBBIES, g_Hobby[id][k], val, charsmax(val))
+			add(out, len, fmt(" hobby=%s", val))
+		}
+	static const LEVEL[] = { 30, 50, 65, 80 }
+	new level = (!g_NoHbLevel && LibraryExists("gm_humanbots", LibType_Library)) ? hb_bot_level(id) : -1
+	if (level < 0 || level > 3)
+		level = clamp(g_Trait[id][T_SKILL], 0, 3)
+	new h = name_seed(g_For[id])
+	new aim = clamp(LEVEL[level] + h % 17 - 8, 5, 99), reflexes = clamp(LEVEL[level] + (h / 17) % 17 - 8, 5, 99)
+	new f = g_FixOf[id]
+	if (f >= 0 && g_FixAim[f] >= 0)
+		aim = g_FixAim[f]
+	if (f >= 0 && g_FixReflex[f] >= 0)
+		reflexes = g_FixReflex[f]
+	new Float:aggr, Float:team, style
+	aggr_team(id, aggr, team, style)
+	add(out, len, fmt(" aim=%d reflexes=%d aggression=%d teamwork=%d", aim, reflexes,
+		clamp(floatround(aggr * 100.0), 0, 100), clamp(floatround(team * 100.0), 0, 100)))
+}
+
+// ---- last_game.ini ------------------------------------------------------------------------
+
+public ev_round_end()
+{
+	write_last_game()
+}
+
+// A player's line: name|archetype|traits|kills|deaths|rel|fam|bot|friend (rel and fam: what
+// that bot thinks of you)
+bool:player_line(id, you, out[], len)
+{
+	if (!is_user_connected(id) || id == you || is_user_hltv(id))
+		return false
+	new name[40], arch[32], traits[200], rel, fam
+	new bool:bot = bool:is_user_bot(id)
+	if (bot)
+	{
+		memory_name(id, name, charsmax(name))
+		new hash = contain(name, "#")
+		if (hash > 0)
+			name[hash] = 0
+	}
+	else
+		get_user_name(id, name, charsmax(name))
+	lsf_clean(name)
+	copy(arch, charsmax(arch), "-")
+	if (bot && person(id))
+	{
+		copy(arch, charsmax(arch), g_ArchName[g_Arch[id]])
+		person_traits(id, traits, charsmax(traits))
+	}
+	if (bot && you && memory(id, you))
+	{
+		rel = toward_zero(g_Aff[id][you], 10)
+		fam = g_Fam[id][you]
+	}
+	formatex(out, len, "%s|%s|%s|%d|%d|%d|%d|%d|%d", name, arch, traits, get_user_frags(id), get_user_deaths(id), rel, fam,
+		bot ? 1 : 0, is_friend_id(id) ? 1 : 0)
+	return true
+}
+
+remember_gone(id)
+{
+	new you = lsf_you()
+	if (!you || id == you || !is_user_connected(id))
+		return
+	new line[320], name[32], bare[32]
+	if (!player_line(id, you, line, charsmax(line)))
+		return
+	get_user_name(id, name, charsmax(name))
+	lsf_bare(name, bare, charsmax(bare))
+	TrieSetString(g_Gone, bare, line)
+}
+
+write_last_game()
+{
+	new you = lsf_you()
+	if (!you)
+		return
+	new path[160], tmp[168], mode[32]
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/current.txt")
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		fgets(f, mode, charsmax(mode))
+		trim(mode)
+		fclose(f)
+	}
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/last_game.ini")
+	formatex(tmp, charsmax(tmp), "%s.part", path)
+	f = fopen(tmp, "wt")
+	if (!f)
+		return
+	new map[32], line[320], name[32], bare[32]
+	get_mapname(map, charsmax(map))
+	fprintf(f, "map=%s^nmode=%s^nwhen=%d^n[players]^n", map, mode, get_systime())
+	fprintf(f, "; name|archetype|traits with aim= reflexes= aggression= teamwork=|kills|deaths|rel|fam|bot|friend^n")
+	new Trie:here = TrieCreate()
+	for (new id = 1; id <= MaxClients; id++)
+		if (player_line(id, you, line, charsmax(line)))
+		{
+			fprintf(f, "%s^n", line)
+			get_user_name(id, name, charsmax(name))
+			lsf_bare(name, bare, charsmax(bare))
+			TrieSetCell(here, bare, 1)
+		}
+	// and the ones who left (as they were then)
+	new TrieIter:it = TrieIterCreate(g_Gone)
+	while (!TrieIterEnded(it))
+	{
+		TrieIterGetKey(it, bare, charsmax(bare))
+		if (!TrieKeyExists(here, bare) && TrieIterGetString(it, line, charsmax(line)))
+			fprintf(f, "%s^n", line)
+		TrieIterNext(it)
+	}
+	TrieIterDestroy(it)
+	TrieDestroy(here)
+	fclose(f)
+	if (file_exists(path))
+		delete_file(path)
+	rename_file(tmp, path, 1)
+}
+
+// ---- natives -------------------------------------------------------------------------------
+
+// people_is_friend(id): 1 a bot that's one of your friends
+public n_is_friend(plugin, params)
+{
+	return is_friend_id(get_param(1)) ? 1 : 0
+}
+
+// people_friend_kind(id): 0 not a friend, 1 met in a game, 2 made, 3 made after a real player
+// (lines never claim things about the real person: personality only)
+public n_friend_kind(plugin, params)
+{
+	new f = friend_of(get_param(1))
+	return f < 0 ? 0 : g_FrKind[f]
+}
+
+// people_you(): who "you" are (0: nobody: a dedicated server without gm_friends_you)
+public n_you(plugin, params)
+{
+	return lsf_you()
+}
+
+// people_friends_you(): how many of your friends are in the game now (0 with no "you")
+public n_friends_you(plugin, params)
+{
+	if (!lsf_you())
+		return 0
+	new n
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_friend_id(id))
+			n++
+	return n
 }
