@@ -987,6 +987,7 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
             </p>
           )}
           {r.how === "forfeit" && <p className="career-standin">{t("fate.forfeited")}</p>}
+          {r.how === "noshow" && <p className="career-standin">{t("result.how.noshow")}</p>}
           <div className="row">
             <button className="btn primary" onClick={() => openTab("locker")}>{t("result.toLocker")}</button>
             <button className="btn" onClick={() => openTab("week")}>{t("result.back")}</button>

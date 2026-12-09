@@ -2022,6 +2022,27 @@ mod tests {
         consequences::die(&mut dead, "walkout", 1_765_400_000);
         put("dead", view(&dead, None));
         put("list-fallen", json!({"careers": [summary(&c), summary(&dead)]}));
+        // Real time: the match night days away (closed), then minutes away (open, the bots asked to
+        // play it), and a no-show
+        let mut rt = new_career("c-20430-6", "cstrike", 1_765_000_000);
+        pace::set_up(&mut rt, "realtime", &[0, 3], pace::DEFAULT_MINUTE).unwrap();
+        story::answer(&mut rt, 0, 0).ok();
+        rt.events.clear();
+        let t0 = now();
+        pace::schedule(&mut rt, t0 + 2 * 86400, &pace::offset);
+        put("realtime", view(&rt, None));
+        let mut open = rt.clone();
+        open.night_mut("scrim1").unwrap().state = "done".into();
+        open.night_mut("scrim1").unwrap().how = "declined".into();
+        open.night_mut("scrim1").unwrap().note = "fellThrough".into();
+        open.night_mut("w1").unwrap().extra.insert("at".into(), json!(t0 + 300));
+        pace::set_auto(&mut open, "w1", true).unwrap();
+        put("realtime-open", view(&open, None));
+        let mut missed = open.clone();
+        let n = missed.night("w1").unwrap().clone();
+        finish_night(&mut missed, &n, pace::no_show(&n));
+        pace::after_no_show(&mut missed, &n);
+        put("realtime-noshow", view(&missed, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }

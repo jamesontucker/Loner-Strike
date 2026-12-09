@@ -36,6 +36,16 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/replay")) return (now = "after-scrim"), views[now];
       if (path.endsWith("/transfer")) return { ok: true, file: { format: "lscareer", transfer: "ab12" } };
       if (path.endsWith("/go-on")) return (now = "next-season"), views[now];
+      if (path.endsWith("/pace")) {
+        const b = body as { what: string; on?: boolean };
+        const v = structuredClone(views[now]) as { career: { nights: { id: string; auto?: boolean }[] }; clock: { pace: string; asked: number; discord?: boolean; lost: unknown } };
+        if (b.what === "auto") v.career.nights.find((n) => n.id === "w1")!.auto = b.on;
+        if (b.what === "reschedule") v.clock.asked += 1;
+        if (b.what === "discord") v.clock.discord = true;
+        if (b.what === "own") (v.clock.pace = "own"), (v.clock.lost = { season: "spring", year: 2004 });
+        views[now] = v;
+        return b.what === "reschedule" ? { ...v, agreed: false } : v;
+      }
       if (path === "/api/career/new") return (now = (body as { kind?: string })?.kind === "own" ? "own-new" : "fresh"), views[now];
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
@@ -64,7 +74,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -539,4 +549,75 @@ test("the Graveyard on the first page", async ({ page }) => {
   await expect(yard).toContainText("Graveyard");
   await expect(yard.locator(".career-grave")).toHaveText([/Basement Heroes.*the roster walked out/]);
   await shot(page, "fate-graveyard");
+});
+
+test("Real time: picked at the start with your nights and time", async ({ page }) => {
+  const c = career(VIEWS(), "none");
+  await open(page, { section: "career", handle: c.handle });
+  const pace = page.getByRole("radiogroup", { name: "Pace" });
+  await pace.getByRole("radio", { name: /^Real time/ }).click();
+  const nights = page.getByRole("group", { name: "Match nights" });
+  await expect(nights.getByRole("button", { name: "Sunday" })).toHaveAttribute("aria-pressed", "true");
+  await expect(nights.getByRole("button", { name: "Wednesday" })).toHaveAttribute("aria-pressed", "true");
+  await nights.getByRole("button", { name: "Friday" }).click();
+  await expect(nights.getByRole("button", { name: "Monday" })).toBeDisabled();
+  await page.getByLabel("At").fill("20:00");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "clock-first");
+  await page.getByRole("button", { name: "Start a career" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "realtime", nights: [0, 3, 5], minute: 1200 }]);
+});
+
+test("Real time: a match night days away is closed; the scrim any time; the panel", async ({ page }) => {
+  const c = career(VIEWS(), "realtime");
+  await open(page, { section: "career", handle: c.handle });
+  await expect(page.locator(".career-badge.fate-clock")).toHaveText(/^Real time/);
+  const [scrim, match] = [page.locator(".career-night").nth(0), page.locator(".career-night").nth(1)];
+  await expect(scrim).toContainText("play it any time before the match night");
+  await expect(match.locator(".career-at")).toContainText(/in \d+ d \d+ h/);
+  await expect(page.getByText("Your nights: Sunday, Wednesday at 7:30")).toBeVisible();
+  await page.getByLabel("Discord webhook link").fill("https://discord.com/api/webhooks/1/abc");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-6/pace", { what: "discord", url: "https://discord.com/api/webhooks/1/abc" }]);
+  await expect(page.getByText("Reminders also go to a Discord channel.")).toBeVisible();
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "clock-week");
+});
+
+test("Real time: open minutes before, the bots at the time, asking to move it, own pace for good", async ({ page }) => {
+  const c = career(VIEWS(), "realtime-open");
+  await open(page, { section: "career", handle: c.handle });
+  const match = page.locator(".career-night.next");
+  await expect(match).toContainText("in 5 min");
+  await expect(match.getByRole("button", { name: "Play it in the game" })).toBeEnabled();
+  const auto = match.getByRole("checkbox", { name: /Let the bots play it/ });
+  await expect(auto).toBeChecked();
+  await auto.uncheck();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-6/pace", { what: "auto", night: "w1", on: false }]);
+  await match.getByRole("button", { name: /Ask to move it \(3 left/ }).click();
+  await match.getByRole("button", { name: "Ask them" }).click();
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts[1][1]).toMatchObject({ what: "reschedule", night: "w1", at: expect.any(Number) });
+  await expect(page.getByText("They said no.")).toBeVisible();
+  await shot(page, "clock-open");
+  await page.getByRole("button", { name: "Careers" }).click();
+  await page.getByRole("menuitem", { name: "Switch to your own pace" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Switch to your own pace" }).click();
+  await expect.poll(() => c.posts.length).toBe(3);
+  expect(c.posts[2]).toEqual(["/api/career/c-20430-6/pace", { what: "own" }]);
+  await expect(page.locator(".career-badge.lost")).toHaveText("Was Real time");
+});
+
+test("Real time: a no-show is a forfeit, and the fallen-through scrim says so", async ({ page }) => {
+  const c = career(VIEWS(), "realtime-noshow");
+  await open(page, { section: "career", handle: c.handle });
+  await expect(page.locator(".career-night").first()).toContainText("It fell through");
+  await tab(page, "Last result").click();
+  await expect(page.locator(".career-hero h1")).toHaveText("Defeat");
+  await expect(page.locator(".career-hero")).toContainText("0 : 16");
+  await expect(page.locator(".career-hero")).toContainText("No-show");
+  await shot(page, "clock-noshow");
 });
