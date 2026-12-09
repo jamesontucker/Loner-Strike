@@ -3356,20 +3356,23 @@ adapt(Float:held, bool:won)
 // Beside the map's saved bases (data/gamemodes/bases/<map>.bots): the bot builders' damage on bot zombies
 // (bb_bot_damage, 0.6-6.0: bots on bots only - people's damage never changes) and the hard doors' tries.
 // A map comes back where it left off; with the start value the same for every map, five rounds didn't
-// settle it (castle and inferno want it lower, aztec and street higher). Kept only while the map's bases
-// are the same (its file, mesh, Base spots or saved bases changed: started over)
+// settle it (castle and inferno want it lower, aztec and street higher). Kept only while the map's base
+// data is the same (its file, mesh, Base spots or saved bases changed: started over)
 new g_AdRounds, g_AdSig
 
 adapt_sig()
 {
-	new h = 7 + g_SbN * 131
-	for (new k = 0; k < g_CandN; k++)
+	// (the map's own files - the map, its bot navigation, its Base spots - and the saved bases: not the
+	// search's places, those change with how many have joined when it runs)
+	static const EXT[][] = { "bsp", "nav", "lsh" }
+	new path[96], h = 7 + g_SbN * 131
+	for (new i = 0; i < sizeof EXT; i++)
 	{
-		h = h * 31 + floatround(g_Center[k][0] / 8.0)
-		h = h * 31 + floatround(g_Center[k][1] / 8.0)
-		h = h * 31 + floatround(g_Center[k][2] / 8.0)
-		h = h * 31 + g_CandSpot[k] + (g_Plot[k] ? 1000 : 0) + g_RegN[k] * 7 + g_OpN0[k] * 13
+		formatex(path, charsmax(path), "maps/%s.%s", g_SbMap, EXT[i])
+		h = h * 31 + (file_exists(path) ? file_size(path) : -1)
 	}
+	for (new i = 0; i < g_SbN; i++)
+		h = h * 31 + g_SbBN[i]
 	return h & 0x7fffffff
 }
 
