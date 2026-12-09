@@ -29,7 +29,7 @@ pub fn rating(l: &Line) -> f32 {
     // (kills and survival per round, opening duels and clutches as extras: an HLTV-1.0-like mix)
     let kpr = l.k as f32 / r;
     let spr = (r - l.d.min(l.rounds) as f32) / r;
-    let x = (kpr / 0.68 + 0.7 * spr / 0.32 + 0.1 * (l.ok as f32 - l.od as f32) + 0.15 * l.clutch as f32) / 2.7;
+    let x = (kpr / 0.68 + 0.7 * spr / 0.32 + 0.1 * (l.ok as f32 - l.od as f32) + 0.15 * l.clutch as f32) / 1.7;
     x.clamp(0.0, 2.5)
 }
 
@@ -72,9 +72,12 @@ pub fn tonight_stats(p: &Player) -> Stats {
     s
 }
 
-/// How far a player can grow: from their best stat now and their age (seeded per player: the same
-/// every time)
+/// How far a player can grow: set the first time from their best stat and age (seeded per player),
+/// then kept (growing doesn't raise it)
 pub fn ceiling(p: &Player) -> u8 {
+    if let Some(c) = p.extra.get("ceiling").and_then(|v| v.as_u64()) {
+        return c as u8;
+    }
     let best = p.stats.aim.max(p.stats.reflexes);
     let room = match p.age {
         0..=17 => 16,
@@ -170,6 +173,7 @@ fn grow(p: &mut Player) -> Option<&'static str> {
         return None;
     }
     let cap = ceiling(p);
+    p.extra.insert("ceiling".into(), serde_json::json!(cap));
     // what the position uses most
     let order: &[&str] = match p.pos.as_str() {
         "awp" | "entry" => &["aim", "reflexes", "nerve"],
