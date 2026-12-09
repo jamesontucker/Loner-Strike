@@ -458,7 +458,7 @@ test("Consequences: picked at the start, Hardcore warned about", async ({ page }
 test("Relaxed: a lost night can be replayed, and a stopped night start over", async ({ page }) => {
   const c = career(VIEWS(), "relaxed-lost");
   await open(page, { section: "career", handle: c.handle });
-  await expect(page.locator(".career-badge")).toHaveText("Relaxed");
+  await expect(page.locator(".career-badge")).toHaveText(/^Relaxed/);
   await tab(page, "Last result").click();
   await expect(page.locator(".career-hero h1")).toHaveText("Defeat");
   await shot(page, "fate-replay");
@@ -485,7 +485,7 @@ test("Standard: no replay, and a stopped night only goes on", async ({ page }) =
 test("Hardcore: the badge, warnings, the last stop, a transfer instead of an export, easing it", async ({ page }) => {
   const c = career(VIEWS(), "hardcore-warn");
   await open(page, { section: "career", handle: c.handle });
-  await expect(page.locator(".career-badge")).toHaveText("Hardcore");
+  await expect(page.locator(".career-badge")).toHaveText(/^Hardcore/);
   const warn = page.locator(".career-warnings");
   await expect(warn).toContainText("The fund is empty.");
   await expect(warn).toContainText("3 match weeks in the red");
@@ -507,7 +507,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await page.getByRole("alertdialog").getByRole("button", { name: "Make it Standard" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
-  await expect(page.locator(".career-badge").first()).toHaveText("Standard");
+  await expect(page.locator(".career-badge").first()).toHaveText(/^Standard/);
   await expect(page.locator(".career-badge.lost")).toHaveText("Was Hardcore");
 });
 

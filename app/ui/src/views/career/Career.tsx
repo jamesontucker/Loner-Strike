@@ -382,7 +382,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         <section className="panel career-warnings" role="status">
           {warnings.map((w) => (
             <p key={w.key} className={w.key === "leaving" ? "" : "career-warn"}>
-              <b>{t(`warnings.${w.key}.title`)}</b> {t(`warnings.${w.key}.text`, w.args)}
+              <b>{t(`warnings.${w.key}.title`)}</b> {t(`warnings.${w.key}.text`, w.args as Record<string, string | number>)}
             </p>
           ))}
         </section>
