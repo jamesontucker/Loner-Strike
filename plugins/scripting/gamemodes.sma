@@ -61,7 +61,8 @@ native gm_chat_blocked(id, const text[])
 #define TASK_RECLAIM  5100
 #define TASK_CLAIMNOTE 5200
 #define TASK_FRIENDS  5300
-#define FRIENDS_DB "BotProfile_Friends.db"   // bot friends' blocks + the style's file (docs/notes/BotFriends.md)
+// bot friends' blocks + the style's file (docs/notes/BotFriends.md): in the data folder, bot_profile_db names it by this path
+#define FRIENDS_DB "addons/amxmodx/data/gamemodes/BotProfile_Friends.db"
 #define TASK_FRIENDS_ADD 5301
 #define TASK_FRIENDS_TEAM 5302
 
@@ -456,7 +457,7 @@ new bool:g_Career
 new bool:g_LearnGuard, Float:g_LearnTimelimit
 new bool:g_Reloading
 new bool:g_FirstMap               // the first map since the server started
-new g_ProfileLoaded[48]           // bot_profile_db as this map loaded (CZ reads it before plugins)
+new g_ProfileLoaded[96]           // bot_profile_db as this map loaded (CZ reads it before plugins)
 new g_CurGone                     // gm_modes_reload: the mode playing now was taken off (listed until the map changes, not picked again)
 new g_GoMode = -1                 // the mode picked for the next map (-1: the current one)
 new g_NextMode = -1, g_NextMap[32] // a vote's mode for when this map ends (gm_pubserver), and its map
@@ -770,7 +771,7 @@ check_first_profile(const map[])
 {
 	if (!g_FirstMap || navbatch_active())
 		return
-	new want[48]
+	new want[96]
 	wanted_profile(g_Cur, map, want, charsmax(want))
 	if (equali(want, g_ProfileLoaded))
 		return
@@ -888,7 +889,7 @@ check_roster_file()
 		log_amx("Bot roster %s is missing - using BotProfile.db", g_SavedVal[r])
 		set_setting(r, "BotProfile.db")
 	}
-	new cur[48]
+	new cur[96]
 	get_cvar_string("bot_profile_db", cur, charsmax(cur))
 	if (!cur[0] || !file_exists(cur, true))
 		set_cvar_string("bot_profile_db", "BotProfile.db")
@@ -2578,7 +2579,7 @@ apply_botstyle_for(mode, const map[], bool:presets)
 		if (p >= 0)
 			mode = p
 	}
-	new file[48]
+	new file[96]
 	new bool:styled = get_cvar_pointer("gm_botstyle") && botstyle_file(get_cvar_num("gm_botstyle"), mode, map, file, charsmax(file))
 	if (!styled)
 		roster_file(file, charsmax(file))
@@ -2593,7 +2594,7 @@ apply_botstyle_for(mode, const map[], bool:presets)
 	else
 	{
 		// friends no longer invited: back to the roster
-		new cur[48]
+		new cur[96]
 		get_cvar_string("bot_profile_db", cur, charsmax(cur))
 		if (equali(cur, FRIENDS_DB))
 			set_cvar_string("bot_profile_db", file)
@@ -7159,7 +7160,7 @@ bool:friends_profile(const base[], out[], len)
 {
 	if (!friends_on())
 		return false
-	new style[48]
+	new style[96]
 	copy(style, charsmax(style), base)
 	if (!style[0] || equali(style, FRIENDS_DB) || !file_exists(style, true))
 		copy(style, charsmax(style), "BotProfile.db")
@@ -7335,14 +7336,27 @@ friends_add_now()
 {
 	new you = lsf_you()
 	new yt = you ? get_user_team(you) : 0
-	new bool:teams = friends_team_mode() && !get_cvar_num("gm_scrim_phase") && (yt == 1 || yt == 2)
+	new bool:teams = friends_team_mode() && !get_cvar_num("gm_scrim_phase")
+	// the sides as they are (the game kicks a bot from a side two or more bigger than the other,
+	// and the newest could be a friend): each friend goes where it should, and a bot that isn't
+	// a friend changes sides first if that side would be two bigger
+	new on[3]
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_connected(id) && (get_user_team(id) == 1 || get_user_team(id) == 2))
+			on[get_user_team(id)]++
 	for (new k = 0; k < g_FrAddN; k++)
 	{
 		new i = g_FrAdd[k]
 		new cmd[12] = "bot_add"
-		if (teams && g_FrTeam[i] != LSF_RANDOM)
+		if (teams)
 		{
-			new want = g_FrTeam[i] == LSF_WITH ? yt : 3 - yt
+			new want = (g_FrTeam[i] != LSF_RANDOM && (yt == 1 || yt == 2)) ? (g_FrTeam[i] == LSF_WITH ? yt : 3 - yt) : (on[1] <= on[2] ? 1 : 2)
+			if (on[want] >= on[3 - want] + 1 && friends_make_room(want, you))
+			{
+				on[want]--
+				on[3 - want]++
+			}
+			on[want]++
 			copy(cmd, charsmax(cmd), want == 1 ? "bot_add_t" : "bot_add_ct")
 		}
 		new name[32]
@@ -7353,6 +7367,24 @@ friends_add_now()
 		log_amx("Friends: bringing %s (%s)", name, cmd)
 	}
 	g_FrAddN = 0
+}
+
+// A bot that isn't a friend (nor you) goes from that side to the other (a dead one first; a living
+// one starts again at its new side's spawn: the map has only just started)
+bool:friends_make_room(team, you)
+{
+	new pick
+	for (new pass = 0; pass < 2 && !pick; pass++)
+		for (new id = 1; id <= MaxClients && !pick; id++)
+			if (id != you && is_user_connected(id) && is_user_bot(id) && get_user_team(id) == team
+				&& lsf_match(id, g_FrName, g_FrCount) < 0 && (pass == 1 || !is_user_alive(id)))
+				pick = id
+	if (!pick)
+		return false
+	cs_set_user_team(pick, team == 1 ? CS_TEAM_CT : CS_TEAM_T)
+	if (is_user_alive(pick))
+		ExecuteHamB(Ham_CS_RoundRespawn, pick)
+	return true
 }
 
 // Just before a round: a friend who plays with you (or against you) on the wrong side swaps with

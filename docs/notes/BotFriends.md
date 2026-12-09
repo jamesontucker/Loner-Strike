@@ -65,6 +65,8 @@ Skill comes from the card's stats the same way a Career night does it (`career::
 friend is never stronger than a stranger with the same numbers.
 
 ### BotProfile_Friends.db (composed: the app for the first map, gamemodes.amxx for later maps)
+In `addons/amxmodx/data/gamemodes/` like the others; `bot_profile_db` is that relative path
+(`addons/amxmodx/data/gamemodes/BotProfile_Friends.db`).
 `friends_profiles.db` + a blank line + the bot style's file for that mode and map (the file the game would have loaded).
 First line: `// friends + <style file>`. gamemodes.amxx compares the whole file with what it would write (that line,
 friends_profiles.db, a blank line, the style file) and rewrites it only when something differs, so a new invite with
