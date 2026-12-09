@@ -268,7 +268,12 @@ mod tests {
         c.league.as_mut().unwrap().level = "quick".into();
         // lose everything in Main: last, back to Open
         finish(&mut c, 0, 16);
-        assert!(!c.league.as_ref().unwrap().ended.is_empty());
+        {
+            let s = c.league.as_ref().unwrap();
+            let open: Vec<String> = s.fixtures.iter().filter(|f| f.score.is_none()).map(|f| format!("{}{} {}-{}", f.stage, f.week, f.a, f.b)).collect();
+            let mine: Vec<String> = c.nights.iter().map(|n| format!("{}:{}", n.id, n.state)).collect();
+            assert!(!s.ended.is_empty(), "open {open:?} queue {:?} nights {mine:?}", s.queue);
+        }
         assert_eq!(next_division(&c), "open");
         c.season = "winter".into();
         next_season(&mut c, &|m| m.to_string()).unwrap();
