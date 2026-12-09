@@ -209,7 +209,8 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         format!("overtime={}", n.overtime as u8),
         format!("side0={}", resume.map_or("CT", |r| r.3)),
         format!("human={}", if you_play(n) { 0 } else { -1 }),
-        format!("hostname={}", safe_name(&server_title(c, n))),
+        // (longer than a name may be: the server's name holds 63)
+        format!("hostname={}", server_title(c, n).chars().filter(|ch| !matches!(ch, '"' | ';' | '\\' | '\r' | '\n') && !ch.is_control()).take(60).collect::<String>()),
         format!("team0={}", safe_name(&c.clan.name)),
         format!("team1={}", safe_name(&c.clan_name(&n.vs))),
         format!("bots0={}", names(&home)),
