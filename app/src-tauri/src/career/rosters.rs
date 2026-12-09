@@ -36,6 +36,9 @@ pub struct PlayerFile {
     pub stats: Stats,
     /// "f" or "m" ("" : the career's Men <-> Women slider decides)
     pub gender: String,
+    /// gm_people's archetype (a bot friend's frozen person; "" : rolled from the name)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub arch: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -93,6 +96,7 @@ pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, Strin
         // (only the traits the people plugin knows: key=value words)
         traits: f.traits.split_whitespace().filter(|t| t.contains('=') && t.len() < 24 && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '=' || c == '_')).take(8).collect::<Vec<_>>().join(" "),
         pitch: if f.pitch == 0 { 100 } else { f.pitch.clamp(70, 130) },
+        arch: clean_arch(&f.arch),
         ..Default::default()
     };
     if !f.bio.trim().is_empty() {
@@ -120,7 +124,17 @@ pub fn player_file(p: &Player) -> PlayerFile {
         pitch: p.pitch,
         stats: p.stats.clone(),
         gender: super::people::gender(p).into(),
+        arch: p.arch.clone(),
     }
+}
+
+/// An archetype name as gm_people writes them (letters, digits, _; "-" or anything else: none)
+pub fn clean_arch(a: &str) -> String {
+    let a = a.trim();
+    if a.is_empty() || a.len() > 32 || !a.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+        return String::new();
+    }
+    a.to_lowercase()
 }
 
 /// Your clan as a roster file (you're not in it: you're the person)
@@ -233,7 +247,7 @@ mod tests {
     use super::*;
 
     fn pf(name: &str, aim: u8) -> PlayerFile {
-        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new() }
+        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new(), arch: String::new() }
     }
 
     #[test]

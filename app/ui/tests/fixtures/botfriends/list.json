@@ -1,0 +1,213 @@
+{
+  "friends": [
+    {
+      "id": "f1",
+      "card": {
+        "format": "lsplayer",
+        "version": 1,
+        "name": "Nap",
+        "country": "se",
+        "age": 22,
+        "pos": "lurk",
+        "gun": "ak47",
+        "traits": "humor=dry temper=chill style=lurker",
+        "bio": "",
+        "pitch": 100,
+        "stats": {
+          "aim": 66,
+          "reflexes": 62,
+          "nerve": 75,
+          "teamwork": 70,
+          "aggression": 40,
+          "utility": 60
+        },
+        "gender": "",
+        "arch": "joker"
+      },
+      "kind": "bot",
+      "invited": true,
+      "always": true,
+      "team": "with",
+      "added": 1765200000,
+      "history": {
+        "games": 14,
+        "last": 1765280000,
+        "affinity": 4,
+        "kills": 96,
+        "deaths": 71
+      }
+    },
+    {
+      "id": "f2",
+      "card": {
+        "format": "lsplayer",
+        "version": 1,
+        "name": "Mira",
+        "country": "us",
+        "age": 22,
+        "pos": "support",
+        "gun": "m4a1",
+        "traits": "warmth=warm talk=chatty",
+        "bio": "",
+        "pitch": 100,
+        "stats": {
+          "aim": 70,
+          "reflexes": 68,
+          "nerve": 64,
+          "teamwork": 72,
+          "aggression": 35,
+          "utility": 62
+        },
+        "gender": "f",
+        "arch": "polite_regular"
+      },
+      "kind": "real",
+      "invited": true,
+      "always": false,
+      "team": "random",
+      "added": 1765200000,
+      "history": {
+        "games": 3,
+        "last": 1765190000,
+        "affinity": 3,
+        "kills": 20,
+        "deaths": 18
+      }
+    },
+    {
+      "id": "f3",
+      "card": {
+        "format": "lsplayer",
+        "version": 1,
+        "name": "Kettle",
+        "country": "uk",
+        "age": 22,
+        "pos": "entry",
+        "gun": "ak47",
+        "traits": "humor=goofy",
+        "bio": "",
+        "pitch": 100,
+        "stats": {
+          "aim": 72,
+          "reflexes": 70,
+          "nerve": 55,
+          "teamwork": 60,
+          "aggression": 80,
+          "utility": 50
+        },
+        "gender": ""
+      },
+      "kind": "made",
+      "invited": false,
+      "always": false,
+      "team": "against",
+      "added": 1765200000,
+      "history": {
+        "games": 0,
+        "last": 0,
+        "affinity": 0,
+        "kills": 0,
+        "deaths": 0
+      }
+    },
+    {
+      "id": "f4",
+      "card": {
+        "format": "lsplayer",
+        "version": 1,
+        "name": "Sauna",
+        "country": "fi",
+        "age": 22,
+        "pos": "awp",
+        "gun": "awp",
+        "traits": "temper=tilty",
+        "bio": "",
+        "pitch": 100,
+        "stats": {
+          "aim": 78,
+          "reflexes": 72,
+          "nerve": 52,
+          "teamwork": 58,
+          "aggression": 45,
+          "utility": 60
+        },
+        "gender": "",
+        "arch": "salty_vet"
+      },
+      "kind": "bot",
+      "invited": false,
+      "always": false,
+      "team": "random",
+      "added": 1765200000,
+      "history": {
+        "games": 6,
+        "last": 1765100000,
+        "affinity": 2,
+        "kills": 40,
+        "deaths": 33
+      }
+    }
+  ],
+  "max": 32,
+  "maxInvited": 8,
+  "invited": 2,
+  "last": {
+    "map": "de_dust2",
+    "mode": "classic",
+    "when": 1765280000,
+    "players": [
+      {
+        "name": "Nap",
+        "arch": "joker",
+        "traits": "humor=dry temper=chill style=lurker aim=66 reflexes=62 aggression=40 teamwork=70",
+        "kills": 12,
+        "deaths": 9,
+        "rel": 4,
+        "fam": 6,
+        "bot": true,
+        "friend": true
+      },
+      {
+        "name": "Gravel",
+        "arch": "salty_vet",
+        "traits": "temper=tilty style=camper aim=58 reflexes=55 aggression=30 teamwork=40",
+        "kills": 8,
+        "deaths": 11,
+        "rel": -1,
+        "fam": 2,
+        "bot": true,
+        "friend": false
+      },
+      {
+        "name": "Pixie",
+        "arch": "nice_guy",
+        "traits": "warmth=warm humor=goofy style=rusher aim=62 reflexes=66 aggression=70 teamwork=60",
+        "kills": 10,
+        "deaths": 10,
+        "rel": 2,
+        "fam": 1,
+        "bot": true,
+        "friend": false
+      },
+      {
+        "name": "you",
+        "arch": "",
+        "traits": "",
+        "kills": 20,
+        "deaths": 7,
+        "rel": 0,
+        "fam": 0,
+        "bot": false,
+        "friend": false
+      }
+    ]
+  },
+  "notes": [
+    {
+      "name": "Toaster",
+      "reason": "tk",
+      "at": 1765270000
+    }
+  ],
+  "game": true
+}

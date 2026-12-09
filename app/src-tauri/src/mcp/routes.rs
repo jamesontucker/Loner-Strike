@@ -207,6 +207,13 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/finale"),
     ("POST", "/api/career/:id/call"),
     ("POST", "/api/career/:id/why"),
+    ("POST", "/api/career/:id/friends"),
+    ("GET", "/api/botfriends"),
+    ("POST", "/api/botfriends/add"),
+    ("POST", "/api/botfriends/update"),
+    ("POST", "/api/botfriends/remove"),
+    ("POST", "/api/botfriends/import"),
+    ("GET", "/api/botfriends/:id/export"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/servercontent"),
@@ -701,6 +708,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
+    ("/api/botfriends/remove", &["id"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
@@ -1359,6 +1367,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/skip" {
         return Policy::Ask("play the career's next night with bots on a hidden server".into());
     }
+    // a bot friend's card and your history together go (export it first to keep the card)
+    if route == "/api/botfriends/remove" {
+        return Policy::Ask("remove a bot friend from your list (the history together goes too)".into());
+    }
     if route == "/api/career/:id/delete" {
         return Policy::Ask("delete a career and everything saved in it".into());
     }
@@ -1558,6 +1570,10 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/why",
     "/api/career/:id/import",
     "/api/career/import",
+    "/api/career/:id/friends",
+    "/api/botfriends/add",
+    "/api/botfriends/update",
+    "/api/botfriends/import",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
@@ -1769,6 +1785,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
+    ("/api/botfriends", "bot friends: bots kept as friends, invited to Play games (at most 8 of 32), with who was in your last game; add, invite, team, import or export a .lsplayer (removing asks)"),
     ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), the next night: play or watch it ({night, how, resume}), skip it (bots on a hidden server: {night, resume}), stop that"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),

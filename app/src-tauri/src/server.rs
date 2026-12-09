@@ -333,6 +333,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
         .merge(crate::chatwords::routes())
         .merge(crate::scrim::routes())
         .merge(crate::career::routes())
+        .merge(crate::botfriends::routes())
         .merge(crate::overlay::routes())
         .merge(crate::community::routes())
         .merge(crate::deeplink::routes()) // P5: loner-strike:// links
