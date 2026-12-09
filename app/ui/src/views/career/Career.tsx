@@ -603,9 +603,9 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
   }, [chans.join(",")]);
   const label = (ch: string) => (ch === "#clan" ? clanChan : ch.startsWith("#") ? ch : c.players.find((p) => p.id === ch)?.name ?? ch);
   // Real IRC, not instant: lines that were here when the Locker room opened show at once; new ones
-  // (replies to what you said) arrive one by one, after the time it takes to type them (2-8 s,
-  // longer for someone sulking: they're away first). Your own lines show at once. Nothing waits on
-  // them: you can switch conversations, and a line landing elsewhere gets its "!".
+  // (replies to what you said) arrive one by one after a small human delay (about 1-2 s, a bit
+  // more for a long line; someone sulking is away first). Your own lines show at once. Nothing
+  // waits on them: you can switch conversations, and a line landing elsewhere gets its "!".
   const [shownUpTo, setShownUpTo] = useState(() => Math.max(0, ...c.messages.map((m) => m.n)));
   const [unread, setUnread] = useState<string[]>([]);
   const [away, setAway] = useState<{ n: number; chan: string; who: string } | null>(null);
@@ -625,13 +625,13 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
       } else {
         const text = tr(`career:${m.key}`, m.args as Record<string, string>);
         const sulking = (c.players.find((p) => p.id === m.who)?.morale ?? 0) <= -2;
-        const jitter = ((m.n * 2654435761) >>> 0) % 1500;
-        let typing = Math.min(8000, Math.max(2000, 1500 + text.length * 90)) + jitter;
+        const jitter = ((m.n * 2654435761) >>> 0) % 600;
+        let typing = Math.min(2600, 900 + text.length * 15) + jitter;
         if (sulking && at === 0) {
           // (away first, then back to it)
           const shown = at + 1200;
           timers.current.push(window.setTimeout(() => setAway({ n: m.n, chan: m.chan, who: m.who }), shown));
-          typing += 9000;
+          typing += 3000;
         }
         at += typing;
       }
