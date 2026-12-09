@@ -1986,7 +1986,7 @@ fn run_career(p: Plan) -> Result<Option<String>, String> {
             std::fs::copy(data.join(f), c.out.join(f)).map_err(|e| e.to_string())?;
         }
     }
-    let _ = std::fs::write(c.out.join("console.log"), cut(&console, 1 << 20));
+    let _ = std::fs::write(c.out.join("console.log"), redact_rcon(&cut(&console, 1 << 20)));
     // (the biggest one: the map's first load can leave an empty file)
     if let Some(rec) = recs.iter().max_by_key(|f| std::fs::metadata(f).map(|m| m.len()).unwrap_or(0)) {
         let dir = crate::localdata::dir("tools/recordings");
@@ -2081,6 +2081,29 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
 pub(crate) fn career_progress() -> Option<Value> {
     let v = progress();
     (v["run"]["kind"] == "career").then_some(v)
+}
+
+/// A console log with every rcon password hidden: Valve's engine (a CZ server without our ReHLDS)
+/// writes `rcon <challenge> "<password>" <command>` into its log as it is, and the log is kept with
+/// the career
+pub(crate) fn redact_rcon(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(i) = rest.find("rcon ") {
+        out.push_str(&rest[..i + 5]);
+        rest = &rest[i + 5..];
+        // "<challenge> "<password>"": keep the challenge, hide what's between the quotes
+        let digits = rest.chars().take_while(|c| c.is_ascii_digit()).count();
+        if digits > 0 && rest[digits..].starts_with(" \"") {
+            if let Some(end) = rest[digits + 2..].find('"') {
+                out.push_str(&rest[..digits]);
+                out.push_str(" \"***\"");
+                rest = &rest[digits + 2 + end + 1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 /// Stops the Career night on the hidden server (it can go on later from its last round)
@@ -2979,6 +3002,15 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
             println!("rounds {:?}\nfindings {:?}", rep.rounds, rep.findings.iter().map(|f| &f.text).collect::<Vec<_>>());
             println!("perf {}", serde_json::to_string_pretty(&rep.perf).unwrap());
         }
+    }
+
+    #[test]
+    fn rcon_passwords_never_reach_a_kept_log() {
+        let log = "rcon 2291566540 \"s3cretPw\" sys_timescale 3\nL 12/09: Rcon: \"rcon 22 \"s3cretPw\" status\nrcon_password is set\n";
+        let r = redact_rcon(log);
+        assert!(!r.contains("s3cretPw"), "{r}");
+        assert!(r.contains("rcon 2291566540 \"***\" sys_timescale 3"));
+        assert!(r.contains("rcon_password is set"));
     }
 
     /// `LS_TEST_SIM=~/loner-strike-sim cargo test real_sweep -- --nocapture`.
