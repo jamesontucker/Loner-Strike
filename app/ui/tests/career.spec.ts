@@ -462,7 +462,7 @@ test("Consequences: picked at the start, Hardcore warned about", async ({ page }
   await shot(page, "fate-first");
   await page.getByRole("button", { name: "Start a career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore" }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore", pace: "own" }]);
 });
 
 test("Relaxed: a lost night can be replayed, and a stopped night start over", async ({ page }) => {
@@ -561,7 +561,7 @@ test("Real time: picked at the start with your nights and time", async ({ page }
   await expect(nights.getByRole("button", { name: "Wednesday" })).toHaveAttribute("aria-pressed", "true");
   await nights.getByRole("button", { name: "Friday" }).click();
   await expect(nights.getByRole("button", { name: "Monday" })).toBeDisabled();
-  await page.getByLabel("At").fill("20:00");
+  await page.getByLabel("At", { exact: true }).fill("20:00");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "clock-first");
   await page.getByRole("button", { name: "Start a career" }).click();
@@ -589,7 +589,8 @@ test("Real time: a match night days away is closed; the scrim any time; the pane
 test("Real time: open minutes before, the bots at the time, asking to move it, own pace for good", async ({ page }) => {
   const c = career(VIEWS(), "realtime-open");
   await open(page, { section: "career", handle: c.handle });
-  const match = page.locator(".career-night.next");
+  await expect(page.locator(".career-night").first()).toContainText("It fell through");
+  const match = page.locator(".career-night").filter({ hasText: "vs Night Shift" });
   await expect(match).toContainText("in 5 min");
   await expect(match.getByRole("button", { name: "Play it in the game" })).toBeEnabled();
   const auto = match.getByRole("checkbox", { name: /Let the bots play it/ });
@@ -611,10 +612,10 @@ test("Real time: open minutes before, the bots at the time, asking to move it, o
   await expect(page.locator(".career-badge.lost")).toHaveText("Was Real time");
 });
 
-test("Real time: a no-show is a forfeit, and the fallen-through scrim says so", async ({ page }) => {
+test("Real time: a no-show is a forfeit", async ({ page }) => {
   const c = career(VIEWS(), "realtime-noshow");
   await open(page, { section: "career", handle: c.handle });
-  await expect(page.locator(".career-night").first()).toContainText("It fell through");
+  await expect(page.locator(".career-night").first()).toContainText("No-show: nobody started it in time.");
   await tab(page, "Last result").click();
   await expect(page.locator(".career-hero h1")).toHaveText("Defeat");
   await expect(page.locator(".career-hero")).toContainText("0 : 16");
