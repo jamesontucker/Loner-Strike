@@ -92,6 +92,8 @@ new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscK
 // (plans=1: the app wrote the night's two plan files, maps/<map>.career_a.lsp with the first clan on T
 // and career_b with it on CT; the brain is pointed at the right one whenever the sides change)
 new bool:g_LscPlans
+// the server's name tonight ("bH vs SR - scrim"), for the scoreboard; "" keeps the server's own
+new g_LscHost[64]
 // when the person may be joined up to their side next (lsc_warmup_tick)
 new Float:g_LscJoinTry[33]
 // the clan the person plays for (0 or 1; -1: nobody plays, the bots alone)
@@ -1775,6 +1777,7 @@ bool:lsc_load()
 	g_LscKnife = true
 	g_LscOt = true
 	g_LscPlans = false
+	g_LscHost[0] = 0
 	g_LscHuman = 0
 	g_LscStart0 = CS_TEAM_CT
 	g_LscBotN[0] = g_LscBotN[1] = 0
@@ -1800,6 +1803,7 @@ bool:lsc_load()
 		else if (equal(key, "knife"))     g_LscKnife = str_to_num(val) != 0
 		else if (equal(key, "overtime"))  g_LscOt = str_to_num(val) != 0
 		else if (equal(key, "plans"))     g_LscPlans = str_to_num(val) != 0
+		else if (equal(key, "hostname"))  copy(g_LscHost, charsmax(g_LscHost), val)
 		else if (equal(key, "human"))     g_LscHuman = clamp(str_to_num(val), -1, 1)
 		else if (equal(key, "side0"))     g_LscStart0 = equali(val, "T") ? CS_TEAM_T : CS_TEAM_CT
 		else if (equal(key, "team0"))     copy(g_LscName[0], charsmax(g_LscName[]), val)
@@ -1869,6 +1873,10 @@ lsc_fix_cvars()
 lsc_begin()
 {
 	lsc_fix_cvars()
+	// the scoreboard's title: tonight's clans and what it is (the server's saved name comes back
+	// with the next normal game: it's set again from friends.cfg)
+	if (g_LscHost[0])
+		set_cvar_string("hostname", g_LscHost)
 	// only the night's players: nobody from the quota
 	server_cmd("bot_kick")
 	server_cmd("bot_quota 0")
@@ -2068,6 +2076,8 @@ lsc_live()
 			lsc_stat(p)
 	remove_task(TASK_LSC)
 	lsc_plans()
+	if (g_LscHost[0])
+		set_cvar_string("hostname", g_LscHost)
 }
 
 // Each clan plays its own plans: the brain reads the file with the first clan on the side it's on

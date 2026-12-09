@@ -209,6 +209,7 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         format!("overtime={}", n.overtime as u8),
         format!("side0={}", resume.map_or("CT", |r| r.3)),
         format!("human={}", if you_play(n) { 0 } else { -1 }),
+        format!("hostname={}", safe_name(&server_title(c, n))),
         format!("team0={}", safe_name(&c.clan.name)),
         format!("team1={}", safe_name(&c.clan_name(&n.vs))),
         format!("bots0={}", names(&home)),
@@ -218,6 +219,24 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         lines.push(format!("resume={a},{b},{r}"));
     }
     lines.join("\r\n") + "\r\n"
+}
+
+/// The server's name tonight, era-style, for the scoreboard: "bH vs SR - scrim", "bH vs NS - Dial
+/// Tone League week 1", "bH vs NS - Dial Tone League final", "bH vs KSK - World Finals"
+pub fn server_title(c: &Career, n: &Night) -> String {
+    let tag = |id: &str| if id == c.clan.id { c.clan.tag.clone() } else { c.others.iter().find(|o| o.id == id).map(|o| o.tag.clone()).unwrap_or_default() };
+    let league = c.league.as_ref().map(|s| s.name.clone()).unwrap_or_default();
+    let what = match n.kind.as_str() {
+        "scrim" => "scrim".to_string(),
+        "tryout" => "tryout".to_string(),
+        "lan" => "World Finals".to_string(),
+        _ => match n.id.as_str() {
+            "semi" => format!("{league} semifinal"),
+            "final" => format!("{league} final"),
+            id => id.strip_prefix('w').map(|w| format!("{league} week {w}")).unwrap_or(league.clone()),
+        },
+    };
+    format!("{} vs {} - {what}", tag(&c.clan.id), tag(&n.vs))
 }
 
 /// Writes tonight's files into the game (`dir` the game folder, `data` its gamemodes data folder)
@@ -393,6 +412,15 @@ mod tests {
 
     fn career() -> Career {
         new_career("c-test", "cstrike", 1)
+    }
+
+    #[test]
+    fn the_servers_name_tonight() {
+        let c = super::super::new_career("c-host", "cstrike", 1);
+        assert_eq!(server_title(&c, c.night("scrim1").unwrap()), "bH vs SR - scrim");
+        assert_eq!(server_title(&c, c.night("w1").unwrap()), "bH vs NS - Dial Tone League week 1");
+        let ini = match_ini(&c, c.night("w1").unwrap(), "c_host_w1_1");
+        assert!(ini.contains("hostname=bH vs NS - Dial Tone League week 1\r\n"), "{ini}");
     }
 
     #[test]
