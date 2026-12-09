@@ -215,6 +215,8 @@ new g_InBase[MAX_AREAS]                                // bit k: in candidate ba
 // ---- the base candidates (once a map) --------------------------------------------------------
 new g_Plan                                             // 0 not yet, 1 working, 2 done, -1 no mesh / nothing found
 new g_SeedAt, g_SeedStep
+new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt   // (the blocks within SUPPLY_WALK of each place; each block's area)
+#define SUPPLY_WALK 700.0
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
@@ -274,7 +276,7 @@ new Float:g_Wait[33][3], bool:g_Waiting[33]           // no base to build: where
 new bool:g_Building
 
 new g_BN
-new g_BEnt[MAX_BLK], g_BState[MAX_BLK], g_BBy[MAX_BLK]
+new g_BEnt[MAX_BLK], g_BState[MAX_BLK], g_BBy[MAX_BLK], g_BTried[MAX_BLK]   // (g_BTried: fetches of it that came to nothing this round)
 new Float:g_BSize[MAX_BLK][3], Float:g_BOff[MAX_BLK][3], Float:g_BHome[MAX_BLK][3], Float:g_BFetch[MAX_BLK][3]
 new Float:g_BAt[MAX_BLK][3], bool:g_BMoved[MAX_BLK]          // (debug log: where a block was put, and whether it's been said it moved)
 new Float:g_BFar[MAX_ACT][MAX_BLK]                      // Base spots: the walk from each base to it (-1.0: none)
@@ -827,6 +829,7 @@ public task_plan()
 // (a new search: nothing of the last one's carried over)
 plan_fresh()
 {
+	g_SupAt = g_TripAt = 0
 	g_WallOn = false
 	g_WallG = 0
 }
@@ -952,14 +955,48 @@ plan_tick()
 		set_task(0.05, "task_plan", TASK_PLAN)
 		return
 	}
+	// each place's blocks within a walk of it, a place a tick (a flood each): the bots shouldn't build where
+	// they can't get the blocks - castle's second base had none within 400 and its walls stayed open
+	// (first the area each block lies in, as many a tick as the budget allows: a block off the mesh is a
+	// slow look-up)
+	if (g_SupAt < g_CandN && !g_TripOk)
+	{
+		new Float:c0[3]
+		trip_cost(c0, 4.0)
+	}
+	if (g_SupAt < g_CandN && g_TripAt < g_TripN)
+	{
+		for (; g_TripAt < g_TripN && ms_since(t0) < PLAN_MS; g_TripAt++)
+			g_TripA[g_TripAt] = botnav_area_at(g_TripP[g_TripAt])
+		set_task(0.05, "task_plan", TASK_PLAN)
+		return
+	}
+	if (g_SupAt < g_CandN)
+	{
+		new k = g_SupAt++, Float:from[3], n
+		vec_copy(g_Center[k], from)
+		from[2] += 8.0
+		botnav_flood(0, from)
+		for (new i = 0; i < g_TripN; i++)
+		{
+			new Float:d = g_TripA[i] >= 0 ? botnav_flood_dist(0, g_TripA[i]) : -1.0
+			if (d >= 0.0 && d < SUPPLY_WALK)
+				n++
+		}
+		g_CandSupply[k] = n
+		set_task(0.05, "task_plan", TASK_PLAN)
+		return
+	}
 	dbg("map walls not there: %d low, %d high, %d something else, %d walkable beyond", g_WallWhy[0], g_WallWhy[1], g_WallWhy[2], g_WallWhy[3])
 	dbg("room corners: %d areas big enough, %d corners with no wall, %d not level, %d at the spawn, %d kept", g_CornerWhy[0], g_CornerWhy[1], g_CornerWhy[2], g_CornerWhy[3], g_CornerWhy[4])
 	g_Plan = g_CandN > 0 ? 2 : -1
+	adapt_load()
 	g_WallOn = false
 	for (new k = 0; k < g_CandN; k++)
 	{
 		for (new r = 0; r < g_RegN[k]; r++)
 			g_InBase[g_Reg[k][r]] |= 1 << k
+		dbg("base %d: %d blocks within a walk of %.0f, needs about %.0f%s", k, g_CandSupply[k], SUPPLY_WALK, g_CandBlocks[k], supplied(k) ? "" : " - too few to build it")
 		if (g_Plot[k] && !g_CandSpot[k])
 			log_amx("[botbuild] base %d at %.0f %.0f %.0f: against the map's walls, %.0f by %.0f, score %.1f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
 				g_PlotHi[k][0] - g_PlotLo[k][0], g_PlotHi[k][1] - g_PlotLo[k][1], g_CandScore[k])
@@ -1948,6 +1985,15 @@ score_pocket(s, Float:size, Float:need)
 	g_CandBlocks[slot] = g_LastBlocks
 }
 
+// Whether there are blocks enough within a walk of base k to build it: twice what it needs (bots don't
+// always get the best), at least eight; true when it wasn't counted (Base spots, saved bases)
+bool:supplied(k)
+{
+	if (k < 0 || k >= MAX_CAND || g_SupAt <= k || g_Marked)
+		return true
+	return float(g_CandSupply[k]) >= floatmax(8.0, g_CandBlocks[k] * 2.0)
+}
+
 // The candidate slot for a base at c this good (-1: not good enough): the best few, each its own place
 cand_slot(const Float:c[3], Float:score)
 {
@@ -2752,12 +2798,17 @@ start_build()
 	}
 	else
 	{
-		// (nor one nobody gets into)
+		// (nor one nobody gets into; the ones with the blocks close by first - one without only when
+		// that's all there is)
 		usable = 0
-		for (new i = 0; i < g_CandN; i++)
-			if (!g_CandBad[order[i]])
-				order[usable++] = order[i]
-		first = usable ? min(first, usable - 1) : 0
+		for (new pass = 0; pass < 2; pass++)
+			for (new i = 0; i < g_CandN; i++)
+				if (!g_CandBad[order[i]] && supplied(order[i]) == (pass == 0))
+					order[usable++] = order[i]
+		new good
+		while (good < usable && supplied(order[good]))
+			good++
+		first = good ? min(first, good - 1) : 0
 	}
 	g_ActN = usable ? 1 : 0
 	g_Act[0] = usable ? order[first] : -1
@@ -2773,8 +2824,9 @@ start_build()
 			new k = order[i]
 			if (k == g_Act[0])
 				continue
-			// (a much worse place than the first: all of them build the one, as people crowd into the good base)
-			if (!g_Marked && g_CandScore[k] > floatmax(20.0, g_CandScore[g_Act[0]] + 6.0))
+			// (a much worse place than the first: all of them build the one, as people crowd into the good base;
+			// nor one without the blocks close by)
+			if (!g_Marked && (g_CandScore[k] > floatmax(20.0, g_CandScore[g_Act[0]] + 6.0) || !supplied(k)))
 				continue
 			// (nor when either needs more blocks than half the team puts in)
 			if (!g_Marked && (g_CandBlocks[k] > 4.0 * nb / 2 || g_CandBlocks[g_Act[0]] > 4.0 * nb / 2))
@@ -3212,6 +3264,8 @@ public bb_spawned(id, first)
 		return
 	// (killed while building, or put back at the spawn: whatever it was doing is off)
 	g_S = g_BotBase[id]
+	if (g_Task[id] == T_FETCH || g_Task[id] == T_CARRY)
+		dbg("%d: back at the spawn while %s block %d", id, g_Task[id] == T_FETCH ? "fetching" : "carrying", g_TBlk[id] >= 0 ? g_BEnt[g_TBlk[id]] : 0)
 	drop_block(id, false)
 	if (g_TBlk[id] >= 0 || g_TOp[id] >= 0)
 		give_up(id, false)
@@ -3273,10 +3327,107 @@ adapt(Float:held, bool:won)
 	// (under 1.0 too: with the builders teamed up a base holds, and at their normal damage the bot builders
 	// still won four rounds in five on castle and inferno)
 	to = floatclamp(to, 0.6, 6.0)
-	if (to == d)
+	if (to != d)
+	{
+		set_pcvar_float(pDmg, to)
+		log_amx("[botbuild] bot builders hit bot zombies %.2f times as hard from now on", to)
+	}
+	adapt_save(to, tries)
+}
+
+// ---- what adapt() learned, kept per map between visits ------------------------------------------------
+// Beside the map's saved bases (data/gamemodes/bases/<map>.bots): the bot builders' damage on bot zombies
+// (bb_bot_damage, 0.6-6.0: bots on bots only - people's damage never changes) and the hard doors' tries.
+// A map comes back where it left off; with the start value the same for every map, five rounds didn't
+// settle it (castle and inferno want it lower, aztec and street higher). Kept only while the map's bases
+// are the same (its file, mesh, Base spots or saved bases changed: started over)
+new g_AdRounds, g_AdSig
+
+adapt_sig()
+{
+	new h = 7 + g_SbN * 131
+	for (new k = 0; k < g_CandN; k++)
+	{
+		h = h * 31 + floatround(g_Center[k][0] / 8.0)
+		h = h * 31 + floatround(g_Center[k][1] / 8.0)
+		h = h * 31 + floatround(g_Center[k][2] / 8.0)
+		h = h * 31 + g_CandSpot[k] + (g_Plot[k] ? 1000 : 0) + g_RegN[k] * 7 + g_OpN0[k] * 13
+	}
+	return h & 0x7fffffff
+}
+
+adapt_path(out[], len)
+{
+	formatex(out, len, "%s/gamemodes/bases/%s.bots", g_SbDir_, g_SbMap)
+}
+
+adapt_load()
+{
+	g_AdRounds = 0
+	g_AdSig = adapt_sig()
+	if (!g_SbMap[0] || !get_pcvar_num(g_pAdapt) || g_Plan != 2)
 		return
-	set_pcvar_float(pDmg, to)
-	log_amx("[botbuild] bot builders hit bot zombies %.2f times as hard from now on", to)
+	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds
+	adapt_path(path, charsmax(path))
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new bool:head
+	while (fgets(f, line, charsmax(line)) > 0)
+	{
+		trim(line)
+		if (!head)
+		{
+			head = equal(line, "lsbots 1") != 0
+			if (!head)
+				break
+			continue
+		}
+		parse(line, key, charsmax(key), val, charsmax(val))
+		if (equal(key, "bases"))
+			sig = str_to_num(val)
+		else if (equal(key, "damage"))
+			dmg = str_to_float(val)
+		else if (equal(key, "tries"))
+			tries = str_to_num(val)
+		else if (equal(key, "rounds"))
+			rounds = str_to_num(val)
+	}
+	fclose(f)
+	if (!head || sig != g_AdSig || dmg < 0.0)
+	{
+		log_amx("[botbuild] %s's bases aren't what they were: the bot damage starts over", g_SbMap)
+		return
+	}
+	g_AdRounds = rounds
+	new pDmg = get_cvar_pointer("bb_bot_damage")
+	if (pDmg)
+		set_pcvar_float(pDmg, floatclamp(dmg, 0.6, 6.0))
+	if (tries >= 0)
+		set_pcvar_num(g_pZTry, clamp(tries, 4, 45))
+	log_amx("[botbuild] %s as last time: bot builders hit bot zombies %.2f times as hard, hard doors %d in 100 (%d rounds so far)",
+		g_SbMap, floatclamp(dmg, 0.6, 6.0), clamp(tries, 4, 45), rounds)
+}
+
+adapt_save(Float:dmg, tries)
+{
+	if (!g_SbMap[0] || g_Plan != 2)
+		return
+	new dir[160], path[192]
+	formatex(dir, charsmax(dir), "%s/gamemodes", g_SbDir_)
+	if (!dir_exists(dir))
+		mkdir(dir)
+	add(dir, charsmax(dir), "/bases")
+	if (!dir_exists(dir))
+		mkdir(dir)
+	adapt_path(path, charsmax(path))
+	new f = fopen(path, "wt")
+	if (!f)
+		return
+	g_AdRounds++
+	fprintf(f, "lsbots 1^n// Loner-Strike: what the Base Builder bots learned on %s (gm_botbuild)^nbases %d^ndamage %.3f^ntries %d^nrounds %d^n",
+		g_SbMap, g_AdSig, dmg, tries, g_AdRounds)
+	fclose(f)
 }
 
 public bb_end_round()
@@ -3373,6 +3524,7 @@ collect_blocks()
 		g_BEnt[b] = ent
 		g_BState[b] = B_FREE
 		g_BBy[b] = 0
+		g_BTried[b] = 0
 		// where to stand to take it
 		if (!fetch_spot(b))
 			continue
@@ -3956,9 +4108,16 @@ loiter(id, why = L_OTHER)
 give_up(id, bool:bad)
 {
 	new b = g_TBlk[id]
-	// (one dropped on the way is placed, or back home and free, already)
+	// (one dropped on the way is placed, or back home and free, already. One nobody got to twice -
+	// whatever stopped them, a fall, a respawn, a way that isn't there - is left: castle's second camp
+	// went for the same far block every 2-3 s the whole build)
 	if (b >= 0 && g_BState[b] == B_TAKEN)
 	{
+		if (g_Task[id] == T_FETCH && !bad && ++g_BTried[b] >= 2)
+		{
+			bad = true
+			dbg("%d: block %d left: fetched twice, never got", id, g_BEnt[b])
+		}
 		g_BState[b] = bad ? B_BAD : B_FREE
 		g_BBy[b] = 0
 	}
@@ -3978,6 +4137,7 @@ fetch_tick(id, Float:now)
 	// (someone else took it)
 	if (!pev_valid(ent) || (pev(ent, pev_iuser1) && pev(ent, pev_iuser1) != id) || pev(ent, pev_iuser3))
 	{
+		dbg("%d: block %d taken by %d (moving it: %d)", id, ent, pev_valid(ent) ? pev(ent, pev_iuser1) : 0, pev_valid(ent) ? pev(ent, pev_iuser3) : 0)
 		g_Stat[ST_STOLEN]++
 		give_up(id, false)
 		return
