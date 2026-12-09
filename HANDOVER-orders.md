@@ -82,4 +82,4 @@ F:\ls-train3\V4_LIGHT_DONE) -> run17 (big model, train6, seed 21). STOP5C stops 
 Vulkan speed (vk.ps1, 2026-12-09 01:56): small model 306 tok/s generation on the GPU vs 22-28 on 2-4 CPU threads; big 164 vs 8-9.
 Bench tools (testbench_ubuntu ~/int120): run.sh (disk guard 5 GB), t6.py/t6n.py/t6r.py (row marks), pa.py, pq.py, st.py (selftest),
 lf.py (gm_lang_file, bench-only build via bench_lang.py), configs botchat-requests.d35.ini / .int120.ini to swap in.
-Mac scripts in the session scratchpad (t5.sh, tn.sh, fair.sh, ab.sh) are not kept: copy the commands above.
+Mac-side scripts (t5.sh, tn.sh, fair.sh, ab.sh, rp*.sh...): ~/loner-strike-sim/intent2/bench-scripts (paths inside point at an old scratchpad: fix S=).
