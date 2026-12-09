@@ -1435,6 +1435,36 @@ mod tests {
     /// A match night with both clans' plans, for the bench: `LS_CAREER_OUT=<dir> LS_SIM_HL=<a Half-Life
     /// folder with the map and its nav> cargo test career_plan_files -- --ignored` writes
     /// <dir>/w1plans (as a skipped night, with maps/de_dust2.career_a.lsp and _b)
+    /// A Condition Zero night for the bench: `LS_CAREER_OUT=<dir> LS_SIM_HL=<a CZ server folder>
+    /// cargo test career_cz_files -- --ignored` writes <dir>/czscrim (the preseason scrim as a
+    /// skipped night, on de_dust2_cz, with both clans' plans when the map's nav is there)
+    #[test]
+    #[ignore]
+    fn career_cz_files() {
+        let out = std::path::PathBuf::from(std::env::var("LS_CAREER_OUT").expect("LS_CAREER_OUT"));
+        let hl = std::path::PathBuf::from(std::env::var("LS_SIM_HL").expect("LS_SIM_HL"));
+        let g = crate::game::Game::new(&hl, "czero");
+        let mut c = new_career("c-cz", "czero", 1);
+        c.night_mut("scrim1").unwrap().how = "skip".into();
+        c.night_mut("scrim1").unwrap().starts = 1;
+        let n = c.night("scrim1").unwrap().clone();
+        assert_eq!(n.map, "de_dust2_cz");
+        let d = out.join("czscrim");
+        let id = night::write_files(&d, &d.join("data"), &c, &n).unwrap();
+        let plans = plan_files(&g, &c, &n.map, "bh", "sr");
+        println!("{id} plans {}", plans.len());
+        if !plans.is_empty() {
+            let ini = d.join("data").join(night::MATCH_FILE);
+            let text = std::fs::read_to_string(&ini).unwrap() + "plans=1\r\n";
+            std::fs::write(&ini, text).unwrap();
+        }
+        for (rel, text) in plans {
+            let p = d.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, text).unwrap();
+        }
+    }
+
     #[test]
     #[ignore]
     fn career_plan_files() {
