@@ -21980,14 +21980,15 @@ public cmd_selftest()
 	}
 	{
 		static const MQ[][] = { "lol what is pickle doing", "wtf is pickle doing", "wheres pickle", "is pickle alive?", "pickle alive?", "what is pickle even doing",
-			"pickle what are you doing", "hows your night pickle", "pickle go b", "i love pickles", "pickle ok go b" }
-		static const MQE[] = { 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 }
+			"pickle what are you doing", "hows your night pickle", "pickle go b", "i love pickles", "pickle ok go b",
+			"pickle has the bomb and he is. where is he even going?", "pickle, where is he?" }
+		static const MQE[] = { 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0 }
 		for (new i = 0; i < sizeof MQ; i++)
 		{
 			new m[128]
 			copy(m, charsmax(m), MQ[i])
 			normalize(m)
-			new bool:got = mate_phrase(m, "pickle"), bool:ok = got == (MQE[i] != 0)
+			new bool:got = mate_about(m, "pickle"), bool:ok = got == (MQE[i] != 0)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s mate ^"%s^" -> %s", ok ? "PASS" : "FAIL", MQ[i], got ? "about pickle" : "not")
 		}

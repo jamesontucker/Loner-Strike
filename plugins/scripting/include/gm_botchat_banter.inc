@@ -298,13 +298,35 @@ bool:mate_phrase(const msg[], const name[])
 	static const P[][] = { "what is x doing", "whats x doing", "what x doing", "what is x even doing", "whats x even doing", "wtf is x doing", "wtf x doing",
 		"what the hell is x doing", "what the fuck is x doing", "wth is x doing", "what is x up to", "whats x up to", "where is x", "wheres x", "where x at",
 		"where did x go", "is x alive", "x alive", "x still alive", "is x still alive", "is x dead", "x dead", "hows x doing", "how is x doing",
-		"is x ok", "whats up with x", "x where", "where is x going", "wheres x going", "what is x camping" }
+		"is x ok", "whats up with x", "x where", "where is x going", "wheres x going", "where is x even going", "wheres x even going",
+		"what is x camping" }
 	new c[160]
 	copy(c, charsmax(c), msg)
 	if (!word_in(c, name))
 		return false
 	replace_word(c, charsmax(c), name, "x")
 	return any_in(c, P, sizeof P)
+}
+
+// Said about that one, not to them ("gill has the bomb and hes... where is he even going?"): a "he" later
+// in the line is them ("gill, where is he?" asks gill about someone else)
+bool:mate_told(const msg[], const name[])
+{
+	static const V[][] = { "has", "is", "was", "went", "just", "keeps", "got", "had", "did", "does", "said" }
+	new w[48]
+	for (new i = 0; i < sizeof V; i++)
+	{
+		formatex(w, charsmax(w), "%s %s", name, V[i])
+		if (word_in(msg, w))
+			return true
+	}
+	return false
+}
+
+// Asked about the one called `name`, by name or as "he" after a line about them
+bool:mate_about(const msg[], const name[])
+{
+	return mate_phrase(msg, name) || (mate_told(msg, name) && (mate_phrase(msg, "he") || mate_phrase(msg, "she")))
 }
 
 // The teammate `id` asks about (0 none)
@@ -319,7 +341,7 @@ mate_asked(id, const msg[])
 			continue
 		new n = name_parts(i, parts, 4)
 		for (new p = 0; p < n; p++)
-			if (strlen(parts[p]) >= 3 && mate_phrase(msg, parts[p]))
+			if (strlen(parts[p]) >= 3 && mate_about(msg, parts[p]))
 				return i
 	}
 	return 0
