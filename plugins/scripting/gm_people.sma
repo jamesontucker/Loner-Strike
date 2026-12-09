@@ -35,7 +35,9 @@
 	Career match and which is read only in one (+localinfo ls_career). The archetype ("-" keeps
 	the rolled one) and every trait named are theirs in every lobby and style, whatever the name
 	would roll; traits not named are rolled from the name as usual. Names match without a clan
-	tag, any case ("[bH]Leek" is Leek). hobby=x twice fixes both hobbies.
+	tag, any case ("[bH]Leek" is Leek). hobby=x twice fixes both hobbies. aim= and reflexes= (0-100)
+	aren't traits: people_get(id, "aim"/"reflexes") hands them to gm_humanbots, which plays the
+	bot by them instead of by its name.
 	Console: gm_people <name or #userid> shows who a bot is (", fixed" for a [people] one);
 	gm_people_reload re-reads people.ini and people_fixed.ini.
 */
@@ -90,6 +92,10 @@ new g_Weights[T_COUNT][MAX_VALUES], g_WeightCount[T_COUNT]
 // fixed traits (-1 rolled) and hobbies (-1 rolled)
 #define MAX_FIXED 64
 new g_FixName[MAX_FIXED][32], g_FixArch[MAX_FIXED][32], g_FixTrait[MAX_FIXED][T_COUNT], g_FixHobby[MAX_FIXED][2], g_FixCount
+// a Career player's aim and reflexes, 0-100 (-1 none): gm_humanbots plays them by these
+new g_FixAim[MAX_FIXED], g_FixReflex[MAX_FIXED]
+// the [people] entry each player's person came from (-1 none)
+new g_FixOf[33] = { -1, ... }
 // whether each player's person came from [people]
 new bool:g_Fixed[33]
 
@@ -352,9 +358,21 @@ read_fixed(const line[])
 	for (new t = 0; t < T_COUNT; t++)
 		g_FixTrait[f][t] = -1
 	g_FixHobby[f][0] = g_FixHobby[f][1] = -1
+	g_FixAim[f] = g_FixReflex[f] = -1
 	new tok[32], p
 	while (next_word(fixed, p, tok, charsmax(tok)))
 	{
+		// aim=NN, reflexes=NN (0-100): how gm_humanbots plays them, not a trait
+		if (equal(tok, "aim=", 4))
+		{
+			g_FixAim[f] = clamp(str_to_num(tok[4]), 0, 100)
+			continue
+		}
+		if (equal(tok, "reflexes=", 9))
+		{
+			g_FixReflex[f] = clamp(str_to_num(tok[9]), 0, 100)
+			continue
+		}
 		new t, v
 		if (!parse_pair(tok, t, v))
 			continue
@@ -584,6 +602,7 @@ bool:person(id)
 	// someone named in [people]: their archetype in every lobby, and their traits over the rolled ones
 	new fix = fixed_index(bare)
 	g_Fixed[id] = fix >= 0
+	g_FixOf[id] = fix
 	new fixArch = fix >= 0 && g_FixArch[fix][0] ? arch_index(g_FixArch[fix]) : -1
 	if (fix >= 0 && g_FixArch[fix][0] && fixArch < 0)
 		log_amx("[gm_people] [people] %s: no archetype called %s (rolled instead)", g_FixName[fix], g_FixArch[fix])
@@ -1089,6 +1108,11 @@ public n_get(plugin, params)
 		return g_Hobby[id][0]
 	if (equal(key, "hobby2"))
 		return g_Hobby[id][1]
+	// a [people] entry's aim and reflexes (-1: not set)
+	if (equal(key, "aim"))
+		return g_FixOf[id] >= 0 ? g_FixAim[g_FixOf[id]] : -1
+	if (equal(key, "reflexes"))
+		return g_FixOf[id] >= 0 ? g_FixReflex[g_FixOf[id]] : -1
 	new t = trait_index(key)
 	return t < 0 ? -1 : g_Trait[id][t]
 }
@@ -1387,6 +1411,10 @@ public cmd_people()
 		value_name(HOBBIES, g_Hobby[id][0], h1, charsmax(h1))
 		value_name(HOBBIES, g_Hobby[id][1], h2, charsmax(h2))
 		add(out, charsmax(out), fmt(" hobbies=%s,%s", h1, h2))
+		if (g_FixOf[id] >= 0 && g_FixAim[g_FixOf[id]] >= 0)
+			add(out, charsmax(out), fmt(" aim=%d", g_FixAim[g_FixOf[id]]))
+		if (g_FixOf[id] >= 0 && g_FixReflex[g_FixOf[id]] >= 0)
+			add(out, charsmax(out), fmt(" reflexes=%d", g_FixReflex[g_FixOf[id]]))
 		server_print("%s", out)
 	}
 	return PLUGIN_HANDLED
