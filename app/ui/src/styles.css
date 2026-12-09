@@ -2263,3 +2263,8 @@ html.overlay body { background: var(--bg); }
   font-family: var(--stencil); font-size: 14px; color: var(--bone);
 }
 .overlay-bar .btn { min-height: 0; height: 22px; padding: 0 10px; font-size: 16px; line-height: 1; }
+/* the plan trail's switch (TrailSwitch.tsx): Career's Your role, and small in the overlay's bar */
+.trail-switch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.trail-switch .name { display: inline-flex; align-items: center; gap: 4px; }
+.trail-switch.compact { margin: 0 0 0 auto; gap: 6px; font-family: var(--text); font-size: 12px; cursor: default; }
+.trail-switch.compact .seg button { min-height: 0; height: 22px; padding: 0 8px; font-size: 12px; }

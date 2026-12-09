@@ -765,6 +765,22 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   await expect(panel.getByRole("combobox", { name: "Starting position" })).toHaveCount(0);
 });
 
+test("your role: the plan trail's switch, on by default, saved for the next game", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const c = career(VIEWS(), "role");
+  await open(page, { section: "career", handle: c.handle, posts });
+  const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) });
+  const trail = panel.getByRole("group", { name: "Plan trail" });
+  await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
+  await shot(page, "role-trail");
+  await trail.getByRole("button", { name: "Off" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/app/saved-settings")?.[1]).toEqual({ cvar: "gm_trail", value: "0" });
+  await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
+  // the coach doesn't play: no trail to show
+  await panel.getByRole("radio", { name: /^Manager-coach/ }).click();
+  await expect(panel.getByRole("group", { name: "Plan trail" })).toHaveCount(0);
+});
+
 test("practice: what they know, a practice match on, the plans on the result", async ({ page }) => {
   const c = career(VIEWS(), "practice");
   await open(page, { section: "career", handle: c.handle });
@@ -846,6 +862,29 @@ test("in the overlay window: its own bar, the compact app, Career's next night",
   await shot(page, "overlay");
   await bar.getByRole("button", { name: "Close the overlay" }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay")?.[1]).toEqual({ on: false });
+});
+
+test("in the overlay over a game: the plan trail's switch in its bar changes the game's", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const c = career(VIEWS(), "playing");
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", live: true, handle: (p, post, b) => (p === "/api/cmd" ? { ok: true, output: [] } : c.handle(p, post, b)), posts, query: "overlay=1" });
+  const bar = page.locator(".overlay-bar");
+  const trail = bar.getByRole("group", { name: "Plan trail" });
+  await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "overlay-trail");
+  await trail.getByRole("button", { name: "Off" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/cmd")?.[1]).toEqual({ cmd: "gm_set", args: ["gm_trail", "0"] });
+  await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("in the overlay with no game: no trail switch", async ({ page }) => {
+  const c = career(VIEWS(), "fresh");
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", handle: c.handle, query: "overlay=1" });
+  await expect(page.locator(".overlay-bar")).toBeVisible();
+  await expect(page.locator(".overlay-bar").getByRole("group", { name: "Plan trail" })).toHaveCount(0);
 });
 
 test("calls during your night: suggest a plan to your caller, or overrule", async ({ page }) => {

@@ -32,6 +32,7 @@ import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./vie
 import { serverText, tr, Trans, useT } from "./i18n";
 import { modeName } from "./gameText";
 import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
+import { TrailSwitch } from "./views/TrailSwitch";
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -110,6 +111,7 @@ function OverlayBar() {
   return (
     <div className="overlay-bar" data-tauri-drag-region>
       <span data-tauri-drag-region>{t("overlay.title")}</span>
+      <TrailSwitch compact />
       <button type="button" className="btn" aria-label={t("overlay.close")} onClick={() => void postJson("/api/app/overlay", { on: false }).catch(() => {})}>
         ×
       </button>

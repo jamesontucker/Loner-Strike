@@ -9,6 +9,7 @@ import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
 import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Clock, type RoleView, type Fail, type Fate, type Fixture, type Memorial, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { TrailSwitch } from "../TrailSwitch";
 import "./career.css";
 
 type Tab = "tryouts" | "week" | "league" | "locker" | "result";
@@ -1943,6 +1944,7 @@ function RolePanel({ view, setView }: { view: View; setView: (v: View) => void }
           </label>
           {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
         </div>
+        {r.kind !== "coach" && <TrailSwitch />}
         {r.caller !== "you" && <p className="muted">{t(gk("role.howToCall", mine.find((p) => p.id === r.caller)?.g), { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
       </div>
     </section>
