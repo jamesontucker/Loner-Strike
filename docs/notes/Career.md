@@ -154,6 +154,94 @@ default Sunday and Wednesday, 7:30 pm); pace.rs.
 - Agents (MCP): the bots playing a night, a move, a vacation, leaving Real time and the Discord link
   ask; turning the bots off doesn't.
 
+## Kicking and revenge (plan 2.4b)
+kick.rs; POST /:id/kick {player, tell}. You tell him (a private message, then #clan hears it) or he
+finds out from the topic (that costs more). His two closest mates feel it and remember; if he was
+dragging the clan down, the rest are a little relieved. His fate comes from his temper and ego, how
+it was done, how long he played for you and how he felt about you, plus a seeded roll:
+- **Gone**: a last away message, his name greyed out, never seen again.
+- **Back for revenge**: he joins a league clan (your rival if it's in your league) in place of their
+  weakest, keeps his memories, talks trash in #find-a-scrim, plays your match fired up (nerve +6,
+  aggression +10), and his clan's CT book stacks the site your T rounds hit most while he was with
+  you (playbook::with_counter). It fades an eighth a match night, and by more than half when your
+  T rounds since went mostly to the other site.
+A clan short of players opens tryouts again. State: the player's extra "left" or "grudge".
+
+## Taking over a clan (plan 9.6)
+takeover.rs; the first page's "Take over a clan" (POST /api/career/new kind "takeover"). The
+league's eight clans by strength, each with its goal (top: win the league; bottom: don't finish
+last; the one above it: surprise somebody; the rest: make the playoffs). Its five become yours (you
+take a starting spot, its weakest starter goes to the bench), Basement Heroes takes its place in the
+league, your rival is the strongest of the rest, and the star is wary of you at first. The goal is
+judged when the season turns (morale and a memory up or down) and a new one set.
+
+## Men and women (plan 9.5)
+people.rs assign_genders; the first page's Men/Women slider (`women`, 0-100, default 10). Everyone
+generated gets a gender by that share, seeded per player, given once; the written people keep
+theirs (world::WRITTEN). Texts with a `_f` twin are used for women; the AI Conversation persona and
+the player files say it too.
+
+## League matches that stop (plan 4)
+season.rs, mod.rs (keep_fixture_rounds, api_league). A real league match on the hidden server that
+stops without a result (the game started, the app closed) goes on from its last good round next
+time. Three failures: the whole match again, once; after that it waits with a note for the admins
+and the page says why (never guessed). POST /:id/league {pause} stops the league's matches until
+resumed (a match running stops and goes on later).
+
+## Rival skill curve (plan 9.4b)
+curve.rs; POST /:id/league {rivals: gentle|normal|steep}. Where clans start (Gentle -5, Steep +4 on
+aim, reflexes, nerve, teamwork), how new clans are made up the ladder (plus a point a year since
+2004 on Normal, half on Gentle, one and a half on Steep), and weekly growth (after each of your match
+nights every starter of the other clans in your league may gain a point: 15/30/45%). Changing it
+changes what comes next, never what's done.
+
+## Your role (plan 9.3)
+role.rs, brain (bot_ls_caller, bot_ls_you_kind), gm_scrim and gm_tactics; POST /:id/role {kind, pos,
+caller}. Three separate things: running the clan (Player-captain, or Manager-coach: your five are
+bots and you watch or skip), your starting position (entry, AWPer, lurker, support, anchor: the brain
+gives you a group of that kind in each plan), and who calls (you, or one of your four). A bot caller
+picks how plans finish, tells you your spot each round in team chat and calls rotations on CT. In
+chat you suggest ("how about rush b": he may say no, by trust) or overrule ("lets do rush b"). The
+record per round (gm_scrim "you": whether you went where he sent you, judged 20 s in), suggestions,
+taken, overrules; after the night he reacts (ignored 3+ times: annoyed; followed in most of 5+:
+pleased; 2+ overrules: he remembers).
+
+## Practice (plan 2.8)
+knows.rs, brain (bot_ls_knows, bot_ls_dryrun), gm_scrim; POST /:id/practice {what: dryrun|spar,
+style}. "Knows it" per player and plan, 0-100 (new plans 35, other clans' books 70); rises with
+rounds run (dry run 6, scrim 5, match 3) and fades 2 a week for plans not run (not under 20). The
+night's maps/career.knows goes to the brain: a plan less known throws further off and waits less at
+its meetings. A dry run: no bot sees an enemy (bot_ls_dryrun), the plans walked as in a match. A
+practice match is against a sparring clan playing a style (rush, awp, slow, fakes, plain, or as your
+rival plays). Scrims leak: a clan you scrimmed or played learns where your T rounds go (knows::leak). gm_scrim's "rec" (meetings made and missed,
+throws) is shown per plan after a night.
+
+## The years (plan 9.2)
+era.rs; POST /:id/finale {what: continue|new}. MR12 until winter 2004, MR15 after; aztec and dust
+leave as nuke and train come in (2005 on); each new year veterans from 30 may retire (a farewell,
+tryouts for yours, new talent for others) and the news says what changed. 2007's World Finals are
+"the last Dallas"; when 2007 ends the legacy is written into the Hall of Fame (careers/hall.json,
+GET /api/career/hall), then continue (endless years) or a new career with carry-overs (the world
+code, a veteran, a little money, rivals who remember). World codes: a career's generated world
+comes from its seed; a new career can start from another's code (GET /api/career/world).
+
+## The overlay and calls (plan 8b)
+overlay.rs (crate root), App.tsx (?overlay=1), gm_extras; POST /api/app/overlay {on?}. Our own
+frameless always-on-top window (never anything in the game process) with the compact app (Play,
+Bots, Career), at the screen's right edge, on every desktop (over CrossOver on a Mac). Opened from
+the top bar, or from in the game: say /overlay, or bind a key to `ls_overlay` (gm_extras writes
+data/gamemodes/lsoverlay/toggle.cmd, polled three times a second). Windows true fullscreen hides
+it: windowed/borderless, or the phone page. Calls during your night from the phone or the overlay
+(CareerCalls): POST /:id/call {how: suggest|call, plan} goes to the game through the host's voice
+channel as if said in chat.
+
+## The coach: why a round went that way (plan 4)
+coach.rs why; POST /:id/why {night, round}; WhyRound on Last result. Only what happened, by weight:
+the opening duel and the trade, a man down early, the buys, the plans each side ran and how yours
+went (meetings missed, grenades), a clutch, how it ended, and whether you went where your caller
+sent you. Each reason is {key, args} for the page; with AI Conversation up, the coach phrases the
+same facts in his own words (nothing added). Works fully without AI Conversation.
+
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
