@@ -4863,12 +4863,6 @@ bool:hnsseek_fighting(plr)
 			continue;
 		}
 		pev(h, pev_origin, fThem);
-		// (one up on a roof or a ledge isn't a fight the knife can have from here: the route up is ours -
-		// the brain's nav doesn't climb, and seekers stood under hiders they could see: 32 killed of 173)
-		if( fThem[2] - ((pev(h, pev_flags) & FL_DUCKING) ? 18.0 : 36.0) > fMe[2] - ((pev(plr, pev_flags) & FL_DUCKING) ? 18.0 : 36.0) + 60.0 )
-		{
-			continue;
-		}
 		if( get_distance_f(fMe, fThem) < 780.0 )
 		{
 			fThem[2] += 17.0;
