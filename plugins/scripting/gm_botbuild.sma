@@ -218,6 +218,7 @@ new g_SeedAt, g_SeedStep
 new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt, Float:g_TripR[512], Float:g_TripH[512]   // (the blocks within SUPPLY_WALK of each place; each block's area)
 #define SUPPLY_WALK 700.0
 new Float:g_OutUntil[33]                                  // (step_aside: sent out of a block's place, till then)
+new g_AdRounds, g_AdSig                                  // (adapt's memory: rounds this map has had, its files' signature)
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
@@ -3353,21 +3354,25 @@ adapt(Float:held, bool:won)
 	// hard doors' tries up only once it's as low as it goes. The zombies win too easily: the tries down
 	// first, the damage up only once they're as low as they go (castle kept tries at 12 while it lost
 	// round after round - they only came down with the damage under 1.5)
+	// (smaller steps the more rounds this map has had: one round says little - street's damage went 2.16,
+	// 1.40, 1.96, 2.26, 1.80, 2.53, 2.91, 1.89 one round to the next, never settling. Full steps for a new
+	// map, a third of them after some 30 rounds)
+	new Float:g = floatclamp(6.0 / (6.0 + float(g_AdRounds)), 0.3, 1.0)
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
 	new tries = get_pcvar_num(g_pZTry), was = tries
 	if (won && g_Left >= 3)
 	{
 		if (d > 0.6)
-			to = d * (g_Left >= 5 ? 0.65 : 0.8)
+			to = d * floatpower(g_Left >= 5 ? 0.65 : 0.8, g)
 		else
-			tries = min(tries + (g_Left >= 5 ? 12 : 8), 45)
+			tries = min(tries + max(1, floatround((g_Left >= 5 ? 12.0 : 8.0) * g)), 45)
 	}
 	else if (!won && held < 180.0)
 	{
 		if (tries > 4)
-			tries = max(tries - (held < 90.0 ? 8 : 4), 4)
+			tries = max(tries - max(1, floatround((held < 90.0 ? 8.0 : 4.0) * g)), 4)
 		else
-			to = d * (held < 90.0 ? 1.4 : 1.15)
+			to = d * floatpower(held < 90.0 ? 1.4 : 1.15, g)
 	}
 	if (tries != was)
 	{
@@ -3389,7 +3394,6 @@ adapt(Float:held, bool:won)
 // A map comes back where it left off; with the start value the same for every map, five rounds didn't
 // settle it (castle and inferno want it lower, aztec and street higher). Kept only while the map's base
 // data is the same (its file, mesh, Base spots or saved bases changed: started over)
-new g_AdRounds, g_AdSig
 
 adapt_sig()
 {
