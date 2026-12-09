@@ -595,7 +595,8 @@
       "squishy",
       "ethan"
     ],
-    "id": "scrim1"
+    "id": "scrim1",
+    "you_play": false
   },
   "sim": {
     "active": true,

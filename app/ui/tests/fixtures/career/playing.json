@@ -594,7 +594,8 @@
       "celery",
       "squishy"
     ],
-    "id": "scrim1"
+    "id": "scrim1",
+    "you_play": true
   },
   "sim": null,
   "speed": 3.0,
