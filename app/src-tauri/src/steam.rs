@@ -355,6 +355,17 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
     }
     // (and the last Join's code out of its config.cfg, which runs after these options)
     crate::servers::clear_join_secrets(hl);
+    // a value with a "+" or "-" in it would arrive cut (the game's command line ends a +command
+    // at the next "+" or "-" anywhere): those commands go through a one-shot cfg instead
+    let (kept, lines) = cut_commands(args);
+    if !lines.is_empty() {
+        let game = if appid == "80" { "czero" } else { "cstrike" };
+        let cfg = hl.join(game).join(CMDLINE_CFG);
+        crate::sys::write_atomic(&cfg, format!("// Written by Loner-Strike for this start: the start's commands the command line would cut. Removed once the game is up.\r\n{}\r\n", lines.join("\r\n")).as_bytes())
+            .map_err(|e| crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en())?;
+        remove_when_up(cfg);
+    }
+    let args: &[String] = &kept;
     if !via_steam(hl) {
         return launch_direct(hl, if appid == "80" { "czero" } else { "cstrike" }, args);
     }
@@ -397,6 +408,54 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
         cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
         cmd.spawn().map(crate::sys::reap).map_err(|e| format!("Couldn't start Steam ({e}). Is Steam installed?"))
     }
+}
+
+/// The one-shot cfg for a start's commands the command line would cut (cut_commands)
+pub const CMDLINE_CFG: &str = "ls_cmdline.cfg";
+
+/// The game's command line (Quake's stuffcmds) ends a "+command" at the next "+" or "-"
+/// anywhere, not only after a space: `+connect my-server.net` arrives as `+connect my`, and a
+/// join password or a value like `c-1-x` is cut the same way. The arguments to keep on the
+/// command line, and the lines for a cfg: a +command with such a value and every +command after
+/// it (so they still run in order), with `+exec` of the cfg in their place. Switches ("-novid",
+/// "-w 1280") stay where they are.
+pub fn cut_commands(args: &[String]) -> (Vec<String>, Vec<String>) {
+    let mut kept = Vec::new();
+    let mut lines: Vec<String> = Vec::new();
+    let mut i = 0;
+    while i < args.len() {
+        let a = &args[i];
+        let mut j = i + 1;
+        while j < args.len() && !args[j].starts_with('+') && !args[j].starts_with('-') {
+            j += 1;
+        }
+        let values = &args[i + 1..j];
+        let cut = a.starts_with('+') && values.iter().any(|v| v.contains('-') || v.contains('+'));
+        if a.starts_with('+') && (cut || !lines.is_empty()) {
+            if lines.is_empty() {
+                kept.extend(["+exec".to_string(), CMDLINE_CFG.to_string()]);
+            }
+            let quoted: Vec<String> = values.iter().map(|v| format!("\"{v}\"")).collect();
+            lines.push(format!("{} {}", &a[1..], quoted.join(" ")).trim_end().to_string());
+        } else {
+            kept.extend(args[i..j].iter().cloned());
+        }
+        i = j;
+    }
+    (kept, lines)
+}
+
+/// Removes the one-shot cfg once the game is up (or after ten minutes): it can hold a join password
+fn remove_when_up(cfg: std::path::PathBuf) {
+    std::thread::spawn(move || {
+        let start = std::time::Instant::now();
+        while start.elapsed() < std::time::Duration::from_secs(600) && !crate::sys::game_running() {
+            std::thread::sleep(std::time::Duration::from_secs(5));
+        }
+        // (the game runs its command line a little after it starts)
+        std::thread::sleep(std::time::Duration::from_secs(45));
+        let _ = std::fs::remove_file(&cfg);
+    });
 }
 
 /// The program that starts a copy of the game on its own (not through Steam), with what goes
@@ -823,5 +882,29 @@ mod too_old_tests {
         std::fs::write(d.join("SDL2.dll"), b"").unwrap();
         assert!(!super::too_old(&d));
         let _ = std::fs::remove_dir_all(&d);
+    }
+}
+
+#[cfg(test)]
+mod cut_tests {
+    use super::*;
+
+    #[test]
+    fn commands_the_command_line_would_cut_go_through_a_cfg() {
+        let v = |a: &[&str]| a.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        // nothing to cut: as it was
+        let plain = v(&["-condebug", "+setinfo", "lang", "de", "+exec", "loner_start.cfg"]);
+        assert_eq!(cut_commands(&plain), (plain.clone(), vec![]));
+        // a Career night's id, a host name, a password: those and every +command after, in order
+        let (kept, lines) = cut_commands(&v(&["-condebug", "+localinfo", "ls_career", "c-1-scrim1-1", "+exec", "loner_start.cfg"]));
+        assert_eq!(kept, v(&["-condebug", "+exec", CMDLINE_CFG]));
+        assert_eq!(lines, ["localinfo \"ls_career\" \"c-1-scrim1-1\"", "exec \"loner_start.cfg\""]);
+        let (kept, lines) = cut_commands(&v(&["+password", "ab-cd", "+setinfo", "_lsc", "x", "+connect", "my-server.net:27015"]));
+        assert_eq!(kept, v(&["+exec", CMDLINE_CFG]));
+        assert_eq!(lines, ["password \"ab-cd\"", "setinfo \"_lsc\" \"x\"", "connect \"my-server.net:27015\""]);
+        // a switch's value and a +command before the cut stay on the command line
+        let (kept, lines) = cut_commands(&v(&["-w", "1280", "+password", "x", "+connect", "my-host:27015", "-novid"]));
+        assert_eq!(kept, v(&["-w", "1280", "+password", "x", "+exec", CMDLINE_CFG, "-novid"]));
+        assert_eq!(lines, ["connect \"my-host:27015\""]);
     }
 }

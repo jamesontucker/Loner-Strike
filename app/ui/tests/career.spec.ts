@@ -196,3 +196,16 @@ test("the coach's notes on the result", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Watch in Replay" })).toHaveCount(0);
   await expect(page.locator(".career-coach-note")).toBeVisible();
 });
+
+test("during a Career night, Play's quick controls are the night's", async ({ page }) => {
+  await open(page, { section: "play", live: true, state: { mode: "match", lsc: 1, nextmap: "cs_havana" } });
+  const quick = page.locator(".quick");
+  await expect(quick).toContainText("Career night: the map, bots and rounds are the night's.");
+  for (const name of ["Map", "Round", "You"]) await expect(quick.getByRole("button", { name, exact: true })).toHaveCount(0);
+  await expect(quick.getByRole("group", { name: "Bots" })).toHaveCount(0);
+  await expect(page.locator(".strip-next")).toHaveCount(0);
+  // an ordinary game keeps them
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await open(page, { section: "play", live: true, state: { mode: "match", nextmap: "cs_havana" } });
+  await expect(page.locator(".quick").getByRole("button", { name: "Map", exact: true })).toBeVisible();
+});
