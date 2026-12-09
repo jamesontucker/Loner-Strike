@@ -2537,9 +2537,18 @@ apply_botstyle()
 	apply_botstyle_for(g_Cur, map, true)
 }
 
+// A Career match from the app: +localinfo ls_career <match id> on the command line, and its
+// players' file there (BotProfile_Career.db). Not CZ's own Career (g_Career, Tour of Duty).
+bool:ls_career_on()
+{
+	new career[48]
+	get_localinfo("ls_career", career, charsmax(career))
+	return career[0] && file_exists("BotProfile_Career.db", true)
+}
+
 apply_botstyle_for(mode, const map[], bool:presets)
 {
-	if (!get_cvar_pointer("gm_botstyle") || g_Career)
+	if (!get_cvar_pointer("gm_botstyle") || g_Career || ls_career_on())
 		return
 	// a map with a preset switches to its mode as it loads
 	if (presets && presets_enabled())
@@ -2580,6 +2589,13 @@ bool:botstyle_file(st, mode, const map[], file[], len)
 // roster (Classic when that file is missing)
 wanted_profile(mode, const map[], out[], len)
 {
+	// a Career match (the app starts it with +localinfo ls_career <match id>): its own players,
+	// named in BotProfile_Career.db, whatever the bot style says
+	if (ls_career_on())
+	{
+		copy(out, len, "BotProfile_Career.db")
+		return
+	}
 	if (get_cvar_pointer("gm_botstyle"))
 	{
 		new s = find_setting("gm_botstyle")

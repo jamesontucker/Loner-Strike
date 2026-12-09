@@ -30,6 +30,13 @@
 	  capped for the buy time (pistol and armour money) and given back after, less
 	  what they spent. A bot calls it in team chat now and then.
 
+	Career nights (Loner-Strike's Career mode; not CZ's own Career, Tour of Duty): when the app
+	  starts the game with +localinfo ls_career <id> and data/gamemodes/career_match.ini has the
+	  same id, this map is that night: both clans' players are added by name to their sides (no
+	  quota bots, no renames), the person stays on their clan's side, the rounds and rules come
+	  from the file (a scrim can play all of its rounds), and the end writes career_result.json
+	  (per player: kills, deaths, headshots, damage, opening duels, clutches, multi-kills, plants,
+	  defuses; per round: who won, on which side and how). career_live.json follows each round.
 	Settings: data/gamemodes/scrim.cfg (written by the app), re-read with gm_scrimreload.
 	Server commands: gm_scrimreload, gm_scrimstatus, gm_scrim <start|restart|warmup|pause|unpause>
 	Cvars: gm_scrim_maxrounds, gm_scrim_overtime, gm_scrim_knife, gm_scrim_bots,
@@ -73,6 +80,34 @@ new g_Set[sizeof OVERRIDE][16], bool:g_HaveSet[sizeof OVERRIDE]
 new g_pMaxRounds, g_pOvertime, g_pKnife, g_pBots, g_pPlayers, g_pPauses, g_pPauseTime
 new g_DataDir[128], g_Hud, g_MsgTeamScore
 new bool:g_Career
+
+// ---- a Career night (career_match.ini; see the top) -----------------------------------------
+#define TASK_LSC      7990
+#define LSC_BOTS      6
+#define LSC_MAXP      16
+#define LSC_MAXR      48
+new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscKnife, bool:g_LscOt
+// the clan the person plays for (0 or 1; -1: nobody plays, the bots alone)
+new g_LscHuman = -1
+new g_LscName[2][48], CsTeams:g_LscStart0
+new g_LscBots[2][LSC_BOTS][32], g_LscBotN[2], g_LscAdds, Float:g_LscAllInAt
+// the match team (gm_scrim's 0/1) career team 0 is, from when the match goes live
+new g_LscOf0
+// stats, by name (a player who leaves and comes back keeps theirs)
+new g_StName[LSC_MAXP][32], g_StTeam[LSC_MAXP], bool:g_StBot[LSC_MAXP], g_StN
+new g_StK[LSC_MAXP], g_StD[LSC_MAXP], g_StHs[LSC_MAXP], g_StDmg[LSC_MAXP], g_StOk[LSC_MAXP], g_StOd[LSC_MAXP]
+new g_StClutch[LSC_MAXP], g_StK3[LSC_MAXP], g_StK4[LSC_MAXP], g_StK5[LSC_MAXP], g_StPlant[LSC_MAXP], g_StDefuse[LSC_MAXP]
+new g_StTk[LSC_MAXP], g_StRounds[LSC_MAXP]
+new g_RoundK[33], bool:g_FirstBlood, Float:g_PreHp[33]
+// this round's last one standing per side (1 T, 2 CT) and how many enemies were left then
+new g_ClutchBy[3], g_ClutchVs[3]
+// rounds: the career team that won (-1 a draw), the side it won on (1 T, 2 CT), how
+new g_RWin[LSC_MAXR], g_RSide[LSC_MAXR], g_RWhy[LSC_MAXR], g_RClutch[LSC_MAXR], g_RClutchVs[LSC_MAXR], g_RN, g_Why
+enum { WHY_NONE, WHY_ELIM, WHY_BOMB, WHY_DEFUSE, WHY_TIME, WHY_RESCUE, WHY_DRAW }
+new const WHY_NAME[][] = { "", "elim", "bomb", "defuse", "time", "rescue", "draw" }
+// cvars a Career night holds where they are: the same named players all match long
+new const LSC_FIX[][] = { "gm_regulars", "0", "gm_clans", "0", "gm_botjoin", "0", "gm_botvotes", "0", "gm_churn", "0",
+	"mp_autoteambalance", "0", "mp_limitteams", "0", "bot_quota_mode", "normal", "bot_join_after_player", "0", "bot_auto_vacate", "0" }
 
 new g_Phase = PH_NONE
 new bool:g_Ready[33], g_ReadyOrder[33], g_ReadyCount
@@ -154,6 +189,14 @@ public plugin_init()
 	register_event("TeamInfo", "ev_teaminfo", "a")
 	g_MsgTeamScore = get_user_msgid("TeamScore")
 	register_message(g_MsgTeamScore, "msg_teamscore")
+	// a Career night's numbers
+	register_event("DeathMsg", "ev_lsc_death", "a")
+	RegisterHamPlayer(Ham_TakeDamage, "fw_lsc_damage_pre", 0)
+	RegisterHamPlayer(Ham_TakeDamage, "fw_lsc_damage_post", 1)
+	register_event("TextMsg", "ev_lsc_why", "a", "2&#Target_Bombed", "2&#Bomb_Defused", "2&#Target_Saved", "2&#CTs_Win",
+		"2&#Terrorists_Win", "2&#All_Hostages_Rescued", "2&#Hostages_Not_Rescued", "2&#Round_Draw")
+	register_logevent("ev_lsc_planted", 3, "2=Planted_The_Bomb")
+	register_logevent("ev_lsc_defused", 3, "2=Defused_The_Bomb")
 
 	get_datadir(g_DataDir, charsmax(g_DataDir))
 	add(g_DataDir, charsmax(g_DataDir), "/gamemodes")
@@ -177,6 +220,7 @@ public plugin_cfg()
 	g_Career = pass[0] && (equali(team, "CT") || equali(team, "T"))
 	if (g_Career)
 		return
+	g_Lsc = lsc_load()
 	// The Game Mode Menu puts the mode's and the saved settings back at 4 seconds
 	set_task(6.0, "task_begin")
 }
@@ -192,7 +236,10 @@ public plugin_end()
 public task_begin()
 {
 	load_settings()
-	apply_bots()
+	if (g_Lsc)
+		lsc_begin()
+	else
+		apply_bots()
 	enter_warmup(false)
 	set_task(1.0, "task_hud", TASK_HUD, _, _, "b")
 }
@@ -209,7 +256,7 @@ load_settings()
 
 public srv_reload()
 {
-	if (g_Career)
+	if (g_Career || g_Lsc)
 		return PLUGIN_HANDLED
 	load_settings()
 	apply_bots()
@@ -574,7 +621,8 @@ public cmd_notready(id)
 
 check_ready()
 {
-	if (g_Phase != PH_WARMUP || task_exists(TASK_START))
+	// (a Career night waits for all of its players)
+	if (g_Phase != PH_WARMUP || task_exists(TASK_START) || (g_Lsc && lsc_missing()))
 		return
 	if (ready_count() >= needed())
 	{
@@ -592,7 +640,7 @@ public task_start()
 
 start_match()
 {
-	if (get_pcvar_num(g_pKnife))
+	if (g_Lsc ? g_LscKnife : get_pcvar_num(g_pKnife) != 0)
 		start_knife()
 	else
 		go_live(false)
@@ -767,8 +815,10 @@ go_live(bool:swap)
 	g_Score[0] = g_Score[1] = 0
 	g_Rounds = 0
 	g_Half = 1
-	g_MaxRounds = get_pcvar_num(g_pMaxRounds) == 24 ? 24 : 30
-	g_OtOn = get_pcvar_num(g_pOvertime) != 0
+	g_MaxRounds = g_Lsc ? g_LscMax : (get_pcvar_num(g_pMaxRounds) == 24 ? 24 : 30)
+	g_OtOn = g_Lsc ? g_LscOt : get_pcvar_num(g_pOvertime) != 0
+	if (g_Lsc)
+		lsc_live()
 	g_InOt = false
 	g_OtRound = g_OtBlock = 0
 	g_PausesLeft[0] = g_PausesLeft[1] = clamp(get_pcvar_num(g_pPauses), 0, 10)
@@ -849,6 +899,8 @@ public ev_newround()
 	if (g_Phase == PH_LIVE)
 	{
 		add_roster()
+		if (g_Lsc)
+			lsc_new_round()
 		// after the round's money is paid out
 		set_task(0.2, "task_bot_buy")
 		if (g_AnnounceLive)
@@ -1022,6 +1074,8 @@ round_won(CsTeams:side)
 	if (g_Phase != PH_LIVE)
 		return
 	g_PistolWon = pistol_round() ? (_:side) : 0
+	if (g_Lsc)
+		lsc_round_end(side)
 	g_Rounds++
 	if (side == CS_TEAM_T || side == CS_TEAM_CT)
 		g_Score[team_of(side)]++
@@ -1033,6 +1087,8 @@ round_won(CsTeams:side)
 	else
 		msg(0, side == CS_TEAM_CT ? "SC_CTS_WIN" : "SC_TS_WIN", line)
 	check_progress()
+	if (g_Lsc && g_Phase == PH_LIVE)
+		lsc_write_live()
 }
 
 // After each live round: half-time, overtime or the end
@@ -1041,7 +1097,8 @@ check_progress()
 	new a = g_Score[0], b = g_Score[1], half = g_MaxRounds / 2
 	if (!g_InOt)
 	{
-		if (a > half || b > half)
+		// (a Career scrim plays all of its rounds)
+		if ((a > half || b > half) && !(g_Lsc && g_LscAll))
 			return finish()
 		if (g_Rounds == half)
 			return halftime()
@@ -1146,6 +1203,11 @@ bool:team_captain(t, name[], len)
 team_label(t, out[], len)
 {
 	new name[32]
+	if (g_Lsc)
+	{
+		copy(out, len, g_LscName[t == g_LscOf0 ? 0 : 1])
+		return
+	}
 	if (team_captain(t, name, charsmax(name)))
 		formatex(out, len, "Team %s", name)
 	else
@@ -1183,6 +1245,14 @@ finish()
 	}
 	write_result(l0, l1)
 	write_status()
+	if (g_Lsc)
+	{
+		// the night is over: the app reads it; the game stays where it is until the person leaves
+		lsc_write_result()
+		lsc_write_live()
+		msg(0, "SC_CAREER_OVER")
+		return 0
+	}
 	msg(0, "SC_BACK_TO_WARMUP")
 	set_task(20.0, "task_after_match", TASK_NEXT)
 	return 0
@@ -1484,6 +1554,8 @@ public task_respawn(taskid)
 
 public task_hud()
 {
+	if (g_Lsc && g_Phase == PH_WARMUP && lsc_warmup_tick())
+		return
 	if (g_Phase == PH_WARMUP)
 	{
 		new notready[160], name[32], n = 0
@@ -1626,4 +1698,561 @@ write_status()
 	}
 	fprintf(f, "]}^n")
 	fclose(f)
+}
+
+// ---------------------------------------------------------------------------
+// A Career night (Loner-Strike's Career mode; the top of the file)
+// ---------------------------------------------------------------------------
+
+// career_match.ini, when the app started this game for it (+localinfo ls_career <id>):
+//   id=  kind=match|scrim  maxrounds=  playall=0|1  knife=0|1  overtime=0|1  side0=CT|T
+//   human=0|1|-1  team0=  team1=  bots0=Name,Name,...  bots1=...
+bool:lsc_load()
+{
+	new want[48]
+	get_localinfo("ls_career", want, charsmax(want))
+	if (!want[0])
+		return false
+	new path[192]
+	formatex(path, charsmax(path), "%s/career_match.ini", g_DataDir)
+	new f = fopen(path, "rt")
+	if (!f)
+	{
+		log_amx("[Match] Career night %s: no career_match.ini", want)
+		return false
+	}
+	g_LscId[0] = g_LscKind[0] = 0
+	g_LscMax = 30
+	g_LscAll = false
+	g_LscKnife = true
+	g_LscOt = true
+	g_LscHuman = 0
+	g_LscStart0 = CS_TEAM_CT
+	g_LscBotN[0] = g_LscBotN[1] = 0
+	copy(g_LscName[0], charsmax(g_LscName[]), "Team 1")
+	copy(g_LscName[1], charsmax(g_LscName[]), "Team 2")
+	new line[256], key[16], val[200]
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		new eq = contain(line, "=")
+		if (!line[0] || line[0] == ';' || eq <= 0)
+			continue
+		copy(key, min(eq, charsmax(key)), line)
+		copy(val, charsmax(val), line[eq + 1])
+		trim(key)
+		trim(val)
+		if (equal(key, "id"))             copy(g_LscId, charsmax(g_LscId), val)
+		else if (equal(key, "kind"))      copy(g_LscKind, charsmax(g_LscKind), val)
+		else if (equal(key, "maxrounds")) g_LscMax = clamp(str_to_num(val), 2, 30) & ~1
+		else if (equal(key, "playall"))   g_LscAll = str_to_num(val) != 0
+		else if (equal(key, "knife"))     g_LscKnife = str_to_num(val) != 0
+		else if (equal(key, "overtime"))  g_LscOt = str_to_num(val) != 0
+		else if (equal(key, "human"))     g_LscHuman = clamp(str_to_num(val), -1, 1)
+		else if (equal(key, "side0"))     g_LscStart0 = equali(val, "T") ? CS_TEAM_T : CS_TEAM_CT
+		else if (equal(key, "team0"))     copy(g_LscName[0], charsmax(g_LscName[]), val)
+		else if (equal(key, "team1"))     copy(g_LscName[1], charsmax(g_LscName[]), val)
+		else if (equal(key, "bots0"))     lsc_names(val, 0)
+		else if (equal(key, "bots1"))     lsc_names(val, 1)
+	}
+	fclose(f)
+	if (!equal(g_LscId, want))
+	{
+		log_amx("[Match] Career night %s: career_match.ini is for %s", want, g_LscId)
+		return false
+	}
+	// (playing all rounds: no overtime, and a tie is a tie)
+	if (g_LscAll)
+		g_LscOt = false
+	return true
+}
+
+// "Name,Name,..." into clan t's players
+lsc_names(const list[], t)
+{
+	new name[32], n = 0, i = 0
+	for (;;)
+	{
+		new c = list[i]
+		if (c == ',' || !c)
+		{
+			name[n] = 0
+			trim(name)
+			if (name[0] && g_LscBotN[t] < LSC_BOTS)
+				copy(g_LscBots[t][g_LscBotN[t]++], charsmax(g_LscBots[][]), name)
+			n = 0
+			if (!c)
+				break
+		}
+		else if (n < charsmax(name))
+			name[n++] = c
+		i++
+	}
+}
+
+lsc_fix_cvars()
+{
+	for (new i = 0; i < sizeof LSC_FIX; i += 2)
+	{
+		if (!get_cvar_pointer(LSC_FIX[i]))
+			continue
+		new cur[16]
+		get_cvar_string(LSC_FIX[i], cur, charsmax(cur))
+		if (!equal(cur, LSC_FIX[i + 1]))
+			set_cvar_string(LSC_FIX[i], LSC_FIX[i + 1])
+	}
+}
+
+lsc_begin()
+{
+	lsc_fix_cvars()
+	// only the night's players: nobody from the quota
+	server_cmd("bot_kick")
+	server_cmd("bot_quota 0")
+	g_LscAdds = 0
+	g_LscAllInAt = 0.0
+	g_StN = 0
+	g_RN = 0
+	set_task(2.0, "task_lsc_add", TASK_LSC, _, _, "b")
+	server_print("[Match] Career night %s (%s): %s vs %s", g_LscId, g_LscKind, g_LscName[0], g_LscName[1])
+}
+
+// A player by exact name (0: not here)
+lsc_find(const name[])
+{
+	new n[32]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p))
+			continue
+		get_user_name(p, n, charsmax(n))
+		if (equal(n, name))
+			return p
+	}
+	return 0
+}
+
+// The side clan c plays on now: where its players are, else where it starts
+CsTeams:lsc_side_of(c)
+{
+	for (new i = 0; i < g_LscBotN[c]; i++)
+	{
+		new p = lsc_find(g_LscBots[c][i])
+		if (p && on_team(p))
+			return cs_get_user_team(p)
+	}
+	if (c == g_LscHuman)
+		for (new p = 1; p <= MaxClients; p++)
+			if (is_human(p) && on_team(p))
+				return cs_get_user_team(p)
+	new CsTeams:other = g_LscStart0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT
+	return c == 0 ? g_LscStart0 : other
+}
+
+// Which clan a player is in (by name, a person by the clan they play for)
+lsc_team_of(id)
+{
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	for (new c = 0; c < 2; c++)
+		for (new i = 0; i < g_LscBotN[c]; i++)
+			if (equal(g_LscBots[c][i], name))
+				return c
+	if (!is_user_bot(id) && g_LscHuman >= 0)
+		return g_LscHuman
+	return cs_get_user_team(id) == lsc_side_of(0) ? 0 : 1
+}
+
+lsc_missing()
+{
+	new n = 0
+	for (new c = 0; c < 2; c++)
+		for (new i = 0; i < g_LscBotN[c]; i++)
+			if (!lsc_find(g_LscBots[c][i]))
+				n++
+	return n
+}
+
+// Adds whoever of the night's players isn't in yet, on their clan's side (every 2 s in warmup)
+public task_lsc_add()
+{
+	if (!g_Lsc || g_Phase != PH_WARMUP)
+	{
+		remove_task(TASK_LSC)
+		return
+	}
+	lsc_fix_cvars()
+	if (!lsc_missing())
+		return
+	if (++g_LscAdds > 10)
+	{
+		if (g_LscAdds == 11)
+			log_amx("[Match] Career night %s: %d players couldn't be added (BotProfile_Career.db?)", g_LscId, lsc_missing())
+		return
+	}
+	for (new c = 0; c < 2; c++)
+	{
+		new CsTeams:side = lsc_side_of(c)
+		for (new i = 0; i < g_LscBotN[c]; i++)
+			if (!lsc_find(g_LscBots[c][i]))
+				server_cmd("bot_add_%s ^"%s^"", side == CS_TEAM_CT ? "ct" : "t", g_LscBots[c][i])
+	}
+}
+
+// Warmup on a Career night: the person on their clan's side, the HUD, and the start once
+// everyone's in (when the person types /ready, or by itself after a minute and a half)
+#define LSC_WAIT 90
+bool:lsc_warmup_tick()
+{
+	new humans = 0, ready = 0
+	new CsTeams:mine = g_LscHuman >= 0 ? lsc_side_of(g_LscHuman) : CS_TEAM_SPECTATOR
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_human(p))
+			continue
+		new CsTeams:t = cs_get_user_team(p)
+		if (g_LscHuman < 0)
+		{
+			// nobody plays tonight: a person here watches
+			if (t == CS_TEAM_T || t == CS_TEAM_CT)
+			{
+				if (is_user_alive(p))
+					user_silentkill(p)
+				cs_set_user_team(p, CS_TEAM_SPECTATOR)
+			}
+			continue
+		}
+		humans++
+		if (g_Ready[p])
+			ready++
+		if (t == mine)
+			continue
+		if (t == CS_TEAM_T || t == CS_TEAM_CT)
+		{
+			if (is_user_alive(p))
+				user_silentkill(p)
+			cs_set_user_team(p, mine)
+			queue_respawn(p, 0.5)
+		}
+		else
+		{
+			engclient_cmd(p, "jointeam", mine == CS_TEAM_T ? "1" : "2")
+			engclient_cmd(p, "joinclass", "5")
+		}
+	}
+	new missing = lsc_missing()
+	set_hudmessage(120, 200, 255, 0.02, 0.2, 0, 0.0, 1.1, 0.0, 0.0, -1)
+	if (missing)
+	{
+		g_LscAllInAt = 0.0
+		for (new p = 1; p <= MaxClients; p++)
+			if (is_human(p))
+				ShowSyncHudMsg(p, g_Hud, "%s", ls_cmd_text(p, "SC_HUD_CAREER_JOIN", g_LscName[0], g_LscName[1], missing))
+		return true
+	}
+	if (g_LscAllInAt == 0.0)
+		g_LscAllInAt = get_gametime()
+	new left = max(0, LSC_WAIT - floatround(get_gametime() - g_LscAllInAt))
+	if ((!humans || ready >= humans || !left) && !task_exists(TASK_START))
+		set_task(3.0, "task_start", TASK_START)
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_human(p))
+			ShowSyncHudMsg(p, g_Hud, "%s", ls_cmd_text(p, "SC_HUD_CAREER_READY", g_LscName[0], g_LscName[1], left))
+	return true
+}
+
+// Going live: which match team each clan is, and a clean sheet
+lsc_live()
+{
+	g_LscOf0 = lsc_side_of(0) == CS_TEAM_CT ? 0 : 1
+	g_StN = 0
+	g_RN = 0
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
+			lsc_stat(p)
+	remove_task(TASK_LSC)
+}
+
+// A player's line in the stats (-1: no room)
+lsc_stat(id)
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id))
+		return -1
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	for (new i = 0; i < g_StN; i++)
+		if (equal(g_StName[i], name))
+			return i
+	if (g_StN >= LSC_MAXP)
+		return -1
+	new i = g_StN++
+	copy(g_StName[i], charsmax(g_StName[]), name)
+	g_StBot[i] = is_user_bot(id) != 0
+	g_StTeam[i] = lsc_team_of(id)
+	g_StK[i] = g_StD[i] = g_StHs[i] = g_StDmg[i] = g_StOk[i] = g_StOd[i] = 0
+	g_StClutch[i] = g_StK3[i] = g_StK4[i] = g_StK5[i] = g_StPlant[i] = g_StDefuse[i] = g_StTk[i] = g_StRounds[i] = 0
+	return i
+}
+
+lsc_new_round()
+{
+	arrayset(g_RoundK, 0, sizeof g_RoundK)
+	g_FirstBlood = false
+	g_ClutchBy[1] = g_ClutchBy[2] = 0
+	g_ClutchVs[1] = g_ClutchVs[2] = 0
+	g_Why = WHY_NONE
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_hltv(p) || !on_team(p))
+			continue
+		new i = lsc_stat(p)
+		if (i >= 0)
+			g_StRounds[i]++
+	}
+}
+
+public ev_lsc_death()
+{
+	if (!g_Lsc || g_Phase != PH_LIVE)
+		return
+	new k = read_data(1), v = read_data(2), hs = read_data(3)
+	new vi = lsc_stat(v)
+	if (vi >= 0)
+		g_StD[vi]++
+	if (k >= 1 && k <= MaxClients && k != v && is_user_connected(k))
+	{
+		new ki = lsc_stat(k)
+		if (ki >= 0)
+		{
+			if (cs_get_user_team(k) == cs_get_user_team(v))
+				g_StTk[ki]++
+			else
+			{
+				g_StK[ki]++
+				if (hs)
+					g_StHs[ki]++
+				g_RoundK[k]++
+				if (!g_FirstBlood && !g_RoundOver)
+				{
+					g_FirstBlood = true
+					g_StOk[ki]++
+					if (vi >= 0)
+						g_StOd[vi]++
+				}
+			}
+		}
+	}
+	if (!g_RoundOver)
+		lsc_clutch_check(v)
+}
+
+// The last one standing on a side, with enemies left: a clutch if the side wins the round
+lsc_clutch_check(dead)
+{
+	new alive[3], last[3]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (p == dead || !is_user_alive(p))
+			continue
+		new t = _:cs_get_user_team(p)
+		if (t == 1 || t == 2)
+		{
+			alive[t]++
+			last[t] = p
+		}
+	}
+	for (new s = 1; s <= 2; s++)
+	{
+		if (alive[s] == 1 && alive[3 - s] >= 1 && !g_ClutchBy[s])
+		{
+			g_ClutchBy[s] = last[s]
+			g_ClutchVs[s] = alive[3 - s]
+		}
+	}
+}
+
+public fw_lsc_damage_pre(victim, inflictor, attacker, Float:damage, bits)
+{
+	if (g_Lsc && victim >= 1 && victim <= MaxClients)
+		g_PreHp[victim] = float(max(get_user_health(victim), 0))
+	return HAM_IGNORED
+}
+
+public fw_lsc_damage_post(victim, inflictor, attacker, Float:damage, bits)
+{
+	if (!g_Lsc || g_Phase != PH_LIVE || attacker < 1 || attacker > MaxClients || attacker == victim || !is_user_connected(attacker)
+		|| victim < 1 || victim > MaxClients || cs_get_user_team(attacker) == cs_get_user_team(victim))
+		return HAM_IGNORED
+	new dealt = clamp(floatround(g_PreHp[victim]) - max(get_user_health(victim), 0), 0, 100)
+	new i = lsc_stat(attacker)
+	if (i >= 0)
+		g_StDmg[i] += dealt
+	return HAM_IGNORED
+}
+
+// How the round ended (the game's centre text, around the round's end)
+public ev_lsc_why()
+{
+	if (!g_Lsc)
+		return
+	new m[32], w = WHY_NONE
+	read_data(2, m, charsmax(m))
+	if (equal(m, "#Target_Bombed"))                                   w = WHY_BOMB
+	else if (equal(m, "#Bomb_Defused"))                               w = WHY_DEFUSE
+	else if (equal(m, "#Target_Saved") || equal(m, "#Hostages_Not_Rescued")) w = WHY_TIME
+	else if (equal(m, "#All_Hostages_Rescued"))                       w = WHY_RESCUE
+	else if (equal(m, "#Round_Draw"))                                 w = WHY_DRAW
+	else                                                              w = WHY_ELIM
+	// (after the round was counted: that round's)
+	if (g_RoundOver && g_RN > 0 && g_RWhy[g_RN - 1] == WHY_NONE)
+		g_RWhy[g_RN - 1] = w
+	else
+		g_Why = w
+}
+
+lsc_planter(bool:defuse)
+{
+	if (!g_Lsc || g_Phase != PH_LIVE)
+		return
+	new arg[96], name[32]
+	read_logargv(0, arg, charsmax(arg))
+	parse_loguser(arg, name, charsmax(name))
+	new p = lsc_find(name)
+	new i = p ? lsc_stat(p) : -1
+	if (i < 0)
+		return
+	if (defuse)
+		g_StDefuse[i]++
+	else
+		g_StPlant[i]++
+}
+
+public ev_lsc_planted()
+{
+	lsc_planter(false)
+}
+
+public ev_lsc_defused()
+{
+	lsc_planter(true)
+}
+
+// the clan on that side (match team -> clan)
+lsc_clan_of_side(CsTeams:side)
+{
+	return team_of(side) == g_LscOf0 ? 0 : 1
+}
+
+lsc_score(c)
+{
+	return g_Score[c == 0 ? g_LscOf0 : 1 - g_LscOf0]
+}
+
+lsc_round_end(CsTeams:side)
+{
+	if (g_RN >= LSC_MAXR)
+		return
+	new r = g_RN++, s = _:side
+	g_RSide[r] = (s == 1 || s == 2) ? s : 0
+	g_RWin[r] = g_RSide[r] ? lsc_clan_of_side(side) : -1
+	g_RWhy[r] = g_Why != WHY_NONE ? g_Why : (g_RSide[r] ? WHY_NONE : WHY_DRAW)
+	g_RClutch[r] = -1
+	g_RClutchVs[r] = 0
+	if (g_RSide[r] && g_ClutchBy[s] && is_user_connected(g_ClutchBy[s]))
+	{
+		new i = lsc_stat(g_ClutchBy[s])
+		if (i >= 0)
+		{
+			g_StClutch[i]++
+			g_RClutch[r] = i
+			g_RClutchVs[r] = g_ClutchVs[s]
+		}
+	}
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (g_RoundK[p] < 3 || !is_user_connected(p))
+			continue
+		new i = lsc_stat(p)
+		if (i < 0)
+			continue
+		if (g_RoundK[p] >= 5)
+			g_StK5[i]++
+		else if (g_RoundK[p] == 4)
+			g_StK4[i]++
+		else
+			g_StK3[i]++
+	}
+}
+
+// A file the app reads: written whole, then put in place
+lsc_put(const tmp[], const final[])
+{
+	if (file_exists(final))
+		delete_file(final)
+	rename_file(tmp, final, 1)
+}
+
+// career_live.json: where the night is (the app shows it, and a crashed night can start again from it)
+lsc_write_live()
+{
+	new tmp[192], final[192]
+	formatex(tmp, charsmax(tmp), "%s/career_live.json.tmp", g_DataDir)
+	formatex(final, charsmax(final), "%s/career_live.json", g_DataDir)
+	new f = fopen(tmp, "wt")
+	if (!f)
+		return
+	new id[96]
+	json_escape(g_LscId, id, charsmax(id))
+	fprintf(f, "{^"id^":^"%s^",^"phase^":^"%s^",^"round^":%d,^"maxrounds^":%d,^"half^":%d,^"overtime^":%d,^"score^":[%d,%d],^"ts^":%d}^n",
+		id, PHASE_NAME[g_Phase], g_Rounds, g_MaxRounds, g_Half, g_InOt, lsc_score(0), lsc_score(1), get_systime())
+	fclose(f)
+	lsc_put(tmp, final)
+}
+
+// career_result.json: the whole night, for the app
+lsc_write_result()
+{
+	new tmp[192], final[192]
+	formatex(tmp, charsmax(tmp), "%s/career_result.json.tmp", g_DataDir)
+	formatex(final, charsmax(final), "%s/career_result.json", g_DataDir)
+	new f = fopen(tmp, "wt")
+	if (!f)
+		return
+	new id[96], map[32], date[24], esc[72]
+	json_escape(g_LscId, id, charsmax(id))
+	get_mapname(map, charsmax(map))
+	get_time("%Y-%m-%d %H:%M", date, charsmax(date))
+	new a = lsc_score(0), b = lsc_score(1)
+	fprintf(f, "{^"id^":^"%s^",^"kind^":^"%s^",^"map^":^"%s^",^"date^":^"%s^",^"ts^":%d,^"maxrounds^":%d,^"rounds^":%d,^"overtime^":%d,^"human^":%d,^"score^":[%d,%d],^"winner^":%d,^"teams^":[",
+		id, g_LscKind, map, date, get_systime(), g_MaxRounds, g_Rounds, g_InOt, g_LscHuman, a, b, a > b ? 0 : (b > a ? 1 : -1))
+	for (new c = 0; c < 2; c++)
+	{
+		json_escape(g_LscName[c], esc, charsmax(esc))
+		fprintf(f, "%s{^"name^":^"%s^",^"players^":[", c ? "," : "", esc)
+		new first = true
+		for (new i = 0; i < g_StN; i++)
+		{
+			if (g_StTeam[i] != c)
+				continue
+			json_escape(g_StName[i], esc, charsmax(esc))
+			fprintf(f, "%s{^"name^":^"%s^",^"bot^":%d,^"k^":%d,^"d^":%d,^"hs^":%d,^"dmg^":%d,^"ok^":%d,^"od^":%d,^"clutch^":%d,^"k3^":%d,^"k4^":%d,^"k5^":%d,^"plant^":%d,^"defuse^":%d,^"tk^":%d,^"rounds^":%d}",
+				first ? "" : ",", esc, g_StBot[i], g_StK[i], g_StD[i], g_StHs[i], g_StDmg[i], g_StOk[i], g_StOd[i], g_StClutch[i],
+				g_StK3[i], g_StK4[i], g_StK5[i], g_StPlant[i], g_StDefuse[i], g_StTk[i], g_StRounds[i])
+			first = false
+		}
+		fprintf(f, "]}")
+	}
+	fprintf(f, "],^"log^":[")
+	for (new r = 0; r < g_RN; r++)
+	{
+		new who[72]
+		if (g_RClutch[r] >= 0)
+			json_escape(g_StName[g_RClutch[r]], who, charsmax(who))
+		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d}", r ? "," : "", g_RWin[r],
+			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r])
+	}
+	fprintf(f, "],^"complete^":1}^n")
+	fclose(f)
+	lsc_put(tmp, final)
 }

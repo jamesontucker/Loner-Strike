@@ -30,7 +30,14 @@
 	fade back toward neutral over weeks without seeing each other.
 	The lobby mood a bot was worked out in is the one the map started with: changing it
 	mid-map changes how bots talk now (people_mood) but who they are only from the next map.
-	Console: gm_people <name or #userid> shows who a bot is; gm_people_reload re-reads people.ini.
+	Fixed people: a [people] section names someone outright: "name|archetype|trait=value ...".
+	It lives in people.ini, or in data/gamemodes/people_fixed.ini, which the app writes for a
+	Career match and which is read only in one (+localinfo ls_career). The archetype ("-" keeps
+	the rolled one) and every trait named are theirs in every lobby and style, whatever the name
+	would roll; traits not named are rolled from the name as usual. Names match without a clan
+	tag, any case ("[bH]Leek" is Leek). hobby=x twice fixes both hobbies.
+	Console: gm_people <name or #userid> shows who a bot is (", fixed" for a [people] one);
+	gm_people_reload re-reads people.ini and people_fixed.ini.
 */
 
 #include <amxmodx>
@@ -79,6 +86,12 @@ new g_ArchCount, g_ArchTotal
 new g_ConfA[MAX_CONFLICTS], g_ConfAV[MAX_CONFLICTS], g_ConfB[MAX_CONFLICTS], g_ConfBV[MAX_CONFLICTS], g_ConfCount
 // weights for rolled traits
 new g_Weights[T_COUNT][MAX_VALUES], g_WeightCount[T_COUNT]
+// fixed people ([people]): the bare name, its archetype's name ("" keeps the rolled one), its
+// fixed traits (-1 rolled) and hobbies (-1 rolled)
+#define MAX_FIXED 64
+new g_FixName[MAX_FIXED][32], g_FixArch[MAX_FIXED][32], g_FixTrait[MAX_FIXED][T_COUNT], g_FixHobby[MAX_FIXED][2], g_FixCount
+// whether each player's person came from [people]
+new bool:g_Fixed[33]
 
 // What bot a remembers about b (a is always a bot; b a bot or a person), loaded the first
 // time it's needed this map, saved when either leaves or the map ends. Feelings in tenths:
@@ -252,6 +265,7 @@ public native_filter(const name[], index, trap)
 public cmd_reload()
 {
 	load_people()
+	server_print("[gm_people] %d fixed people", g_FixCount)
 	for (new i = 1; i <= MaxClients; i++)
 		g_For[i][0] = 0
 	server_print("[gm_people] %d archetypes", g_ArchCount)
@@ -262,18 +276,32 @@ public cmd_reload()
 
 load_people()
 {
-	g_ArchCount = g_ArchTotal = g_ConfCount = 0
+	g_ArchCount = g_ArchTotal = g_ConfCount = g_FixCount = 0
 	for (new t = 0; t < T_COUNT; t++)
 		g_WeightCount[t] = 0
 	new path[160]
 	get_configsdir(path, charsmax(path))
 	add(path, charsmax(path), "/gamemodes/people.ini")
+	if (!read_people_file(path, false))
+		log_amx("[gm_people] %s is missing: bots are plain players", path)
+	// a Career match's people, written by the app ([people] only), read only when the app started
+	// the game for that match (+localinfo ls_career <match id>): a file left behind by a crash
+	// changes nobody in an ordinary game
+	new career[48]
+	get_localinfo("ls_career", career, charsmax(career))
+	if (career[0])
+	{
+		get_datadir(path, charsmax(path))
+		add(path, charsmax(path), "/gamemodes/people_fixed.ini")
+		read_people_file(path, true)
+	}
+}
+
+bool:read_people_file(const path[], bool:peopleOnly)
+{
 	new f = fopen(path, "rt")
 	if (!f)
-	{
-		log_amx("[gm_people] %s is missing: bots are plain players", path)
-		return
-	}
+		return false
 	new line[256], section[16]
 	while (!feof(f))
 	{
@@ -286,7 +314,11 @@ load_people()
 			copyc(section, charsmax(section), line[1], ']')
 			continue
 		}
-		if (equal(section, "archetypes"))
+		if (equal(section, "people"))
+			read_fixed(line)
+		else if (peopleOnly)
+			continue
+		else if (equal(section, "archetypes"))
 			read_archetype(line)
 		else if (equal(section, "conflicts"))
 			read_conflict(line)
@@ -294,6 +326,63 @@ load_people()
 			read_weights(line)
 	}
 	fclose(f)
+	return true
+}
+
+// "name|archetype|trait=value ..." (a later line for the same name replaces it)
+read_fixed(const line[])
+{
+	new name[32], arch[32], fixed[200]
+	new pos = split_field(line, 0, name, charsmax(name))
+	pos = split_field(line, pos, arch, charsmax(arch))
+	split_field(line, pos, fixed, charsmax(fixed))
+	new bare[32]
+	bare_name(name, bare, charsmax(bare))
+	if (!bare[0])
+		return
+	new f = fixed_index(bare)
+	if (f < 0)
+	{
+		if (g_FixCount >= MAX_FIXED)
+			return
+		f = g_FixCount++
+	}
+	copy(g_FixName[f], charsmax(g_FixName[]), bare)
+	copy(g_FixArch[f], charsmax(g_FixArch[]), equal(arch, "-") ? "" : arch)
+	for (new t = 0; t < T_COUNT; t++)
+		g_FixTrait[f][t] = -1
+	g_FixHobby[f][0] = g_FixHobby[f][1] = -1
+	new tok[32], p
+	while (next_word(fixed, p, tok, charsmax(tok)))
+	{
+		new t, v
+		if (!parse_pair(tok, t, v))
+			continue
+		if (t < T_COUNT)
+			g_FixTrait[f][t] = v
+		else if (g_FixHobby[f][0] < 0)
+			g_FixHobby[f][0] = v
+		else
+			g_FixHobby[f][1] = v
+	}
+}
+
+// The [people] entry for a bare name, any case (-1: none)
+fixed_index(const bare[])
+{
+	for (new f = 0; f < g_FixCount; f++)
+		if (equali(g_FixName[f], bare))
+			return f
+	return -1
+}
+
+// An archetype by its name (-1: none)
+arch_index(const name[])
+{
+	for (new a = 0; a < g_ArchCount; a++)
+		if (equali(g_ArchName[a], name))
+			return a
+	return -1
 }
 
 read_archetype(const line[])
@@ -492,6 +581,12 @@ bool:person(id)
 		format(bare, charsmax(bare), "%s#%d", bare, str_to_num(name[1]) + 1)
 	new seed = name_seed(bare)
 	new rnd = seed
+	// someone named in [people]: their archetype in every lobby, and their traits over the rolled ones
+	new fix = fixed_index(bare)
+	g_Fixed[id] = fix >= 0
+	new fixArch = fix >= 0 && g_FixArch[fix][0] ? arch_index(g_FixArch[fix]) : -1
+	if (fix >= 0 && g_FixArch[fix][0] && fixArch < 0)
+		log_amx("[gm_people] [people] %s: no archetype called %s (rolled instead)", g_FixName[fix], g_FixArch[fix])
 
 	// the archetype: someone already known keeps theirs, whatever the mood or style now (a
 	// change of lobby doesn't make a regular someone else); a new name rolls one as for a plain
@@ -526,12 +621,14 @@ bool:person(id)
 	}
 	if (a < 0)
 		a = roll_arch(rnd, 1, 1)
+	if (fixArch >= 0)
+		a = fixArch
 	if (g_Vault != INVALID_HANDLE && (!found || !equal(known, g_ArchName[a])))
 		nvault_set(g_Vault, archKey, g_ArchName[a])
 	// this lobby's lean: one that doesn't fit the mood (now and then), or a good or pro player
 	// by definition in a Newbie lobby, is someone else here, the same someone every time in
 	// this kind of lobby (from the name), and back to themselves in a plain one
-	if ((mood != 1 && !mood_fits(a, mood)) || (style == 4 && g_ArchFixed[a][T_SKILL] >= 2))
+	if (fixArch < 0 && ((mood != 1 && !mood_fits(a, mood)) || (style == 4 && g_ArchFixed[a][T_SKILL] >= 2)))
 	{
 		new lean = seed ^ (0x51ED27 + mood * 131 + (style == 4 ? 7 : 0))
 		if ((style == 4 && g_ArchFixed[a][T_SKILL] >= 2) || next_rand(lean) % 100 < (mood == 0 ? 60 : 50))
@@ -551,6 +648,17 @@ bool:person(id)
 	if (g_Hobby[id][1] == g_Hobby[id][0])
 		g_Hobby[id][1] = (g_Hobby[id][1] + 1 + next_rand(rnd) % (HOBBY_COUNT - 1)) % HOBBY_COUNT
 	person_rest(id, a, rnd, mood, style, name, bare, seed)
+	if (fix >= 0)
+	{
+		for (new t = 0; t < T_COUNT; t++)
+			if (g_FixTrait[fix][t] >= 0)
+				g_Trait[id][t] = g_FixTrait[fix][t]
+		for (new h = 0; h < 2; h++)
+			if (g_FixHobby[fix][h] >= 0)
+				g_Hobby[id][h] = g_FixHobby[fix][h]
+		if (g_Hobby[id][0] == g_Hobby[id][1] && g_FixHobby[fix][1] < 0)
+			g_Hobby[id][1] = (g_Hobby[id][1] + 1) % HOBBY_COUNT
+	}
 	return true
 }
 
@@ -1269,7 +1377,7 @@ public cmd_people()
 		if (arg[0] && containi(name, arg) == -1 && !(arg[0] == '#' && str_to_num(arg[1]) == get_user_userid(id)))
 			continue
 		new out[256], val[16]
-		formatex(out, charsmax(out), "%s: %s (%c)", name, g_ArchName[g_Arch[id]], g_ArchLetter[g_Arch[id]])
+		formatex(out, charsmax(out), "%s: %s (%c%s)", name, g_ArchName[g_Arch[id]], g_ArchLetter[g_Arch[id]], g_Fixed[id] ? ", fixed" : "")
 		for (new t = 0; t < T_COUNT; t++)
 		{
 			value_name(TRAIT_VALUES[t], g_Trait[id][t], val, charsmax(val))
