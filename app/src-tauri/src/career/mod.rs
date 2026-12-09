@@ -423,8 +423,8 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
     if story::waiting(c) > 0 {
         return Err(crate::i18n::Msg::new("career.answerFirst", "Someone in the Locker room is waiting for an answer first.").en());
     }
-    if c.nights.iter().any(|n| n.state == "simulating" && n.id != night) {
-        return Err(crate::i18n::Msg::new("career.simBusy", "Another night is being played by bots right now.").en());
+    if c.nights.iter().any(|n| n.state == "simulating") {
+        return Err(crate::i18n::Msg::new("career.simBusy", "Bots are playing a night right now. Stop them first, or wait for the result.").en());
     }
     let n = c.night_mut(night).expect("the next night");
     if !resume {
@@ -677,6 +677,9 @@ mod tests {
         c.events.clear();
         c.night_mut("match1").unwrap().state = "simulating".into();
         assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
+        c.night_mut("match1").unwrap().state = "next".into();
+        c.night_mut("scrim1").unwrap().state = "simulating".into();
+        assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err(), "not the one the bots are playing either");
     }
 
     #[test]

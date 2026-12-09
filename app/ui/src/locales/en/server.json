@@ -195,6 +195,7 @@
   "career": {
     "alreadyAnswered": "You already answered that.",
     "answerFirst": "Someone in the Locker room is waiting for an answer first.",
+    "badHow": "That isn't a way to play a night.",
     "closeGameFirst": "Counter-Strike is open. Close it, then start tonight from here.",
     "couldntDelete": "Couldn't delete the career ({{reason}}).",
     "couldntPrepare": "Couldn't get the game ready for tonight ({{reason}}).",
@@ -204,8 +205,10 @@
     "noSuchEvent": "That message isn't there anymore.",
     "notFound": "That career isn't on this computer.",
     "notTonight": "That night isn't the next one.",
+    "nothingToStop": "No night is being played by bots right now.",
     "otherGame": "This career is played in {{game}}. Switch to it at the top of the app first.",
-    "ownGameOnly": "Career nights are played in your own game, on this computer."
+    "ownGameOnly": "Career nights are played in your own game, on this computer.",
+    "simBusy": "Bots are playing a night right now. Stop them first, or wait for the result."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",
