@@ -305,6 +305,10 @@ bool:mate_phrase(const msg[], const name[])
 	if (!word_in(c, name))
 		return false
 	replace_word(c, charsmax(c), name, "x")
+	// ("pickle, where are you?" asks pickle where it is: theirs to answer, not about them)
+	static const YOU[][] = { "where are you", "where r you", "where you", "you at", "where were you", "wheres your", "where is your", "where did you" }
+	if (any_in(c, YOU, sizeof YOU))
+		return false
 	return any_in(c, P, sizeof P)
 }
 
