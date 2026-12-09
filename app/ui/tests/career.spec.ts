@@ -45,6 +45,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
         return (views[now] = v);
       }
       if (path.endsWith("/practice")) return views[now];
+      if (path.endsWith("/call")) return { ok: true };
       if (path.endsWith("/role")) {
         const v = structuredClone(views[now]) as { role: Record<string, string> };
         Object.assign(v.role, body as object);
@@ -92,11 +93,11 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover", "role", "practice", "finale"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover", "role", "practice", "finale", "calling"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
-  const { errors } = await open(page, { section: "career", handle: c.handle });
+  await open(page, { section: "career", handle: c.handle });
   await expect(page.getByRole("heading", { name: "Career", level: 1 })).toBeVisible();
   await expect(page.locator(".career-first .career-sub")).toHaveText("Run a CS clan, 2003-2007");
   await expect(page.locator("aside").getByRole("button", { name: /Career/ })).toContainText("Run a CS clan, 2003-2007");
@@ -794,9 +795,9 @@ test("practice: put on a dry run", async ({ page }) => {
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/practice", { what: "spar", style: "rush" }]);
 });
 
-test("the era's finale: the legacy, then keep going; the Hall of Fame and world codes on the first page", async ({ page }) => {
+test("the era's finale: the legacy, then keep going", async ({ page }) => {
   const c = career(VIEWS(), "finale");
-  await open(page, { section: "career", handle: c.handle });
+  const { errors } = await open(page, { section: "career", handle: c.handle });
   await tab(page, "League").click();
   const fin = page.locator(".career-finale");
   await expect(fin).toContainText("The end of an era");
@@ -805,15 +806,56 @@ test("the era's finale: the legacy, then keep going; the Hall of Fame and world 
   await page.getByRole("alertdialog").getByRole("button", { name: "Keep going" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-8/finale", { what: "continue" }]);
-  // the first page
-  c.set("none");
-  await page.reload();
+});
+
+test("the Hall of Fame and world codes on the first page", async ({ page }) => {
+  const c = career(VIEWS(), "none");
+  await open(page, { section: "career", handle: c.handle });
   const hall = page.locator(".career-hall");
   await expect(hall.locator(".career-hall-entry")).toHaveCount(2);
   await expect(hall).toContainText("saw the era out in 2007");
   await page.getByRole("textbox", { name: "World code (optional)" }).fill("c-20430-1");
   await shot(page, "era-hall");
   await page.getByRole("button", { name: "Start a career" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0][1]).toMatchObject({ seed: "c-20430-1" });
+});
+
+test("the overlay: the app over the game, opened from the top bar, closed from its own bar", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const c = career(VIEWS(), "fresh");
+  await open(page, { section: "career", handle: (p, post, b) => (p === "/api/app/overlay" ? { ok: true, open: true } : c.handle(p, post, b)), posts });
+  await page.getByRole("button", { name: "Overlay" }).click();
+  await expect.poll(() => posts.filter(([p]) => p === "/api/app/overlay").length).toBe(1);
+  await expect(page.getByText("The overlay is open.")).toBeVisible();
+});
+
+test("in the overlay window: its own bar, the compact app, Career's next night", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const c = career(VIEWS(), "fresh");
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", handle: (p, post, b) => (p === "/api/app/overlay" ? { ok: true, open: false } : c.handle(p, post, b)), posts, query: "overlay=1" });
+  const bar = page.locator(".overlay-bar");
+  await expect(bar).toBeVisible();
+  await expect(page.getByRole("button", { name: "Overlay" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Basement Heroes", level: 1 })).toBeVisible();
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "overlay");
+  await bar.getByRole("button", { name: "Close the overlay" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay")?.[1]).toEqual({ on: false });
+});
+
+test("calls during your night: suggest a plan to your caller, or overrule", async ({ page }) => {
+  const c = career(VIEWS(), "calling");
+  await open(page, { section: "career", handle: c.handle });
+  const box = page.locator(".career-calls");
+  await box.getByRole("combobox", { name: "Plan" }).fill("Rush B");
+  await box.getByRole("button", { name: "Suggest it to Celery" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/call", { how: "suggest", plan: "Rush B" }]);
+  await expect(page.getByText("Suggested Rush B to Celery.")).toBeVisible();
+  await box.getByRole("button", { name: "Overrule: run it" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
-  expect(c.posts[1][1]).toMatchObject({ seed: "c-20430-1" });
+  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/call", { how: "call", plan: "Rush B" }]);
+  await shot(page, "calls");
 });

@@ -198,6 +198,7 @@
     "answerFirst": "Someone in the Locker room is waiting for an answer first.",
     "askAhead": "Moving a night has to be asked at least three days ahead.",
     "askedEnough": "You've asked to move three nights this season. The league says play them.",
+    "badCall": "That isn't a way to call a plan.",
     "badCaller": "The caller has to be one of your players.",
     "badCareerFile": "That isn't a Loner-Strike career file.",
     "badConsequences": "That isn't one of the levels.",
@@ -218,10 +219,12 @@
     "badTime": "That isn't a time of day.",
     "badTryout": "That isn't something tryouts do.",
     "badWorlds": "That isn't something the World Finals do.",
+    "callInGame": "Calls go to your night while you're playing it.",
     "cantDecline": "Only the next scrim can be turned down.",
     "cantReplay": "That night can't be replayed: only the last night played, when it wasn't won.",
     "closeGameFirst": "Counter-Strike is open. Close it, then start tonight from here.",
     "coachWatches": "You're the coach: watch the night or skip it. Your five play it.",
+    "couldntCall": "Couldn't send the call ({{reason}}).",
     "couldntDelete": "Couldn't delete the career ({{reason}}).",
     "couldntPrepare": "Couldn't get the game ready for tonight ({{reason}}).",
     "couldntSave": "Couldn't save the career ({{reason}}).",
@@ -245,6 +248,7 @@
     "noCandidate": "That player isn't trying out anymore.",
     "noFinale": "The era isn't over yet.",
     "noHardcoreExport": "A Hardcore career has no copies. Move it to another computer with a transfer file instead.",
+    "noPlanName": "Which plan?",
     "noSeason": "This career has no season.",
     "noSuchChoice": "That isn't one of the answers.",
     "noSuchClan": "That clan isn't in the league.",
@@ -806,6 +810,10 @@
     "theHiddenServerDidntStart": "The hidden server didn't start ({{reason}}).",
     "theHiddenServersStartFile": "The hidden server's start file couldn't be written ({{reason}}).",
     "valvesServerForCameWithout": "Valve's server for {{game}} came without bots and your game has none to lend it. Open Mods and click Repair, then try again."
+  },
+  "overlay": {
+    "couldntOpen": "Couldn't open the overlay ({{reason}}).",
+    "noWindow": "The overlay opens from the app's window."
   },
   "panelApi": {
     "couldntFindConditionZero": "Couldn't find Condition Zero or Counter-Strike 1.6 on this computer."

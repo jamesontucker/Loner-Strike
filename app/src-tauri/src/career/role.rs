@@ -133,6 +133,22 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
     }
 }
 
+/// A call from the phone or the overlay during your night, as the host's words to the bots
+/// (gm_extras' file channel, the same path Play voice takes): a suggestion the caller may turn
+/// down, or a call that wins (gm_tactics)
+pub fn call_line(how: &str, plan: &str) -> Result<String, String> {
+    let plan: String = plan.chars().filter(|ch| ch.is_alphanumeric() || matches!(ch, ' ' | '-' | ',')).take(40).collect();
+    let plan = plan.trim();
+    if plan.is_empty() {
+        return Err(crate::i18n::Msg::new("career.noPlanName", "Which plan?").en());
+    }
+    match how {
+        "suggest" => Ok(format!("ask host how about {plan}")),
+        "call" => Ok(format!("ask host lets do {plan}")),
+        _ => Err(crate::i18n::Msg::new("career.badCall", "That isn't a way to call a plan.").en()),
+    }
+}
+
 pub fn view(c: &Career) -> Value {
     json!({"kind": kind(c), "pos": pos(c), "caller": caller(c), "kinds": KINDS, "positions": POSITIONS})
 }
@@ -144,6 +160,15 @@ mod tests {
 
     fn career() -> Career {
         super::super::new_career("c-1", "cstrike", 1)
+    }
+
+    #[test]
+    fn calls_from_the_phone_are_the_hosts_words() {
+        assert_eq!(call_line("suggest", "Rush B").unwrap(), "ask host how about Rush B");
+        assert_eq!(call_line("call", "Pick, then A").unwrap(), "ask host lets do Pick, then A");
+        assert_eq!(call_line("call", "x\"; quit").unwrap(), "ask host lets do x quit", "nothing that could end the line");
+        assert!(call_line("call", "  ").is_err());
+        assert!(call_line("yell", "Rush B").is_err());
     }
 
     #[test]

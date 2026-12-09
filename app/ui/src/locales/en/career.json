@@ -1427,5 +1427,14 @@
     "codePlaceholder": "from another career",
     "copyCode": "Copy world code ({{code}})",
     "copied": "World code copied."
+  },
+  "calls": {
+    "label": "Plan",
+    "suggest": "Suggest it to {{name}}",
+    "overrule": "Overrule: run it",
+    "call": "Call it",
+    "sending": "Sending…",
+    "suggested": "Suggested {{plan}} to {{name}}. Watch team chat for the answer.",
+    "called": "Called: {{plan}}."
   }
 }

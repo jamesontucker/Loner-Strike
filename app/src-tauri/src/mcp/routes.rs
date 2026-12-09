@@ -174,6 +174,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/scrim"),
     ("GET", "/api/career"),
     ("POST", "/api/career/new"),
+    ("POST", "/api/app/overlay"),
     ("GET", "/api/career/world"),
     ("GET", "/api/career/hall"),
     ("GET", "/api/career/:id"),
@@ -204,6 +205,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/role"),
     ("POST", "/api/career/:id/practice"),
     ("POST", "/api/career/:id/finale"),
+    ("POST", "/api/career/:id/call"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/servercontent"),
@@ -1536,6 +1538,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    "/api/app/overlay",
     "/api/career/new",
     "/api/career/:id/answer",
     "/api/career/:id/stop",
@@ -1550,6 +1553,7 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/league",
     "/api/career/:id/role",
     "/api/career/:id/practice",
+    "/api/career/:id/call",
     "/api/career/:id/import",
     "/api/career/import",
     "/api/admins/settings",

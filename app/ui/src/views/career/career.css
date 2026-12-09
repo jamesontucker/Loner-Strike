@@ -372,3 +372,8 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-hall-entry span { font-size: 14px; }
 .career-code { display: flex; flex-direction: column; gap: 4px; max-width: 360px; }
 .career-code > span { color: var(--bone-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+
+/* Calls during your night (role.rs): from the phone or the overlay */
+.career-calls { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.career-calls label { display: flex; flex-direction: column; gap: 4px; }
+.career-calls label > span { color: var(--bone-dim); font-size: 13px; }

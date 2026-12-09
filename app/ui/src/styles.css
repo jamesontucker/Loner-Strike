@@ -2254,3 +2254,12 @@ section > .bot-talk.quiet + .section-head { margin-top: 16px; }
 .continue-career { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0 0 14px; padding: 8px 12px; background: var(--panel); box-shadow: var(--raised); border-radius: 3px; }
 /* the quick bar during a Career night: why the map, bots and rounds aren't there */
 .qb-note { align-self: center; font-size: 13px; color: var(--bone-dim); padding: 0 8px; }
+
+/* The overlay (overlay.rs): the app in its own always-on-top window over the game, phone-width */
+html.overlay body { background: var(--bg); }
+.overlay-bar {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 30px; padding: 0 6px 0 12px; background: var(--panel-2); box-shadow: var(--raised); user-select: none; cursor: grab;
+  font-family: var(--stencil); font-size: 14px; color: var(--bone);
+}
+.overlay-bar .btn { min-height: 0; height: 22px; padding: 0 10px; font-size: 16px; line-height: 1; }

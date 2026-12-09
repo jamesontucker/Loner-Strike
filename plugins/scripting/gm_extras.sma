@@ -188,6 +188,11 @@ public plugin_init()
 	set_task(0.2, "task_lsvoice", TASK_LINK_POLL + 2, _, _, "b")
 	// Play voice's push to talk: the host's voice key says when it's held (cmd_ls_ptt)
 	register_clcmd("ls_ptt", "cmd_ls_ptt")
+	// the app's overlay over the game (Loner-Strike's own window, nothing in the game): a key bound to
+	// ls_overlay, or /overlay in chat, from the host of a game on this computer
+	register_clcmd("ls_overlay", "cmd_ls_overlay")
+	register_clcmd("say /overlay", "cmd_ls_overlay")
+	register_clcmd("say_team /overlay", "cmd_ls_overlay")
 	register_event("30", "ev_intermission", "a")
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	// the game's own disconnect: not called on a map change (AMX Mod X's client_disconnected is)
@@ -986,6 +991,24 @@ voice_host_userid()
 	if (is_dedicated_server() || !is_user_connected(1) || is_user_bot(1))
 		return 0
 	return get_user_userid(1)
+}
+
+public cmd_ls_overlay(id)
+{
+	if (id != 1 || is_dedicated_server())
+		return PLUGIN_CONTINUE
+	new dir[160], path[180]
+	formatex(dir, charsmax(dir), "%s/lsoverlay", g_DataDir)
+	if (!dir_exists(dir))
+		mkdir(dir)
+	formatex(path, charsmax(path), "%s/toggle.cmd", dir)
+	new f = fopen(path, "wt")
+	if (f)
+	{
+		fprintf(f, "toggle^n")
+		fclose(f)
+	}
+	return PLUGIN_HANDLED
 }
 
 public cmd_ls_ptt(id)

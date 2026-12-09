@@ -1511,6 +1511,44 @@ async fn api_practice(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req
 
 #[derive(Deserialize, Default)]
 #[serde(default)]
+struct CallReq {
+    /// "suggest" or "call"
+    how: String,
+    plan: String,
+}
+
+/// A plan call from the phone or the overlay during your night (role.rs call_line)
+async fn api_call(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<CallReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if !c.nights.iter().any(|n| n.state == "playing" && n.how == "play") {
+            return err(crate::i18n::Msg::new("career.callInGame", "Calls go to your night while you're playing it.").en());
+        }
+        let line = match role::call_line(&req.how, &req.plan) {
+            Ok(l) => l,
+            Err(e) => return err(e),
+        };
+        let Ok(g) = game_for(&st, &c) else { return err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()) };
+        let dir = g.data.join("lsvoice");
+        let _ = std::fs::create_dir_all(&dir);
+        let name = format!("call{}", now() % 100000);
+        let tmp = dir.join(format!("{name}.tmp"));
+        match std::fs::write(&tmp, format!("{line}\n")).and_then(|_| std::fs::rename(&tmp, dir.join(format!("{name}.cmd")))) {
+            Ok(()) => ok(json!({"ok": true})),
+            Err(e) => err(crate::i18n::Msg::new("career.couldntCall", "Couldn't send the call ({{reason}}).").arg("reason", &e).en()),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
 struct RoleReq {
     kind: Option<String>,
     pos: Option<String>,
@@ -2124,6 +2162,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/role", post(api_role))
         .route("/api/career/:id/practice", post(api_practice))
         .route("/api/career/:id/finale", post(api_finale))
+        .route("/api/career/:id/call", post(api_call))
 }
 
 #[cfg(test)]
@@ -2490,6 +2529,11 @@ mod tests {
         f2["clan"] = json!("Midnight Mice");
         f2["career"] = json!(dead.id);
         put("hall", json!({"hall": [l, f2]}));
+        // a night being played, Celery calling: the calls from the phone or the overlay
+        let mut calling = playing.clone();
+        role::set(&mut calling, None, None, Some("celery")).unwrap();
+        calling.night_mut("scrim1").unwrap().how = "play".into();
+        put("calling", view(&calling, Some(json!({"live": {"id": "c_20430_1_scrim1_1", "phase": "live", "round": 7, "maxrounds": 12, "half": 2, "overtime": 0, "score": [4, 3]}, "game": {"running": true, "seen": true, "since": 300}}))));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }

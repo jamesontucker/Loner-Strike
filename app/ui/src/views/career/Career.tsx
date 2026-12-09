@@ -527,7 +527,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         <SectionHead title={t("tabs.week")} />
         <div className="career-nights">
           {around(c.nights).map((n) => (
-            <NightCard key={n.id} c={c} n={n} fate={view.consequences} clock={view.clock} role={view.role} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
+            <NightCard key={n.id} c={c} n={n} fate={view.consequences} clock={view.clock} role={view.role} plans={view.knows?.plans} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
           ))}
         </div>
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
@@ -555,7 +555,7 @@ function rulesLine(n: Night) {
   return n.playall ? tr("career:night.rulesScrim", { rounds: n.maxrounds }) : tr("career:night.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
 }
 
-function NightCard({ c, n, fate, clock, role, isNext, live, sim, game, speed, waiting, setView, openTab }: { c: CareerData; n: Night; fate?: Fate; clock?: Clock; role?: RoleView; isNext: boolean; live: Live | null; sim: Sim | null; game: GameNow | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
+function NightCard({ c, n, fate, clock, role, plans, isNext, live, sim, game, speed, waiting, setView, openTab }: { c: CareerData; n: Night; fate?: Fate; clock?: Clock; role?: RoleView; plans?: string[]; isNext: boolean; live: Live | null; sim: Sim | null; game: GameNow | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
   const { t } = useT("career");
   const toast = useToast();
   const ask = useConfirm();
@@ -663,6 +663,7 @@ function NightCard({ c, n, fate, clock, role, isNext, live, sim, game, speed, wa
               <BusyButton className="btn primary" busy={starting} label={t("night.playAgain")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => start(n.how === "watch" ? "watch" : "play")} />
             </>
           )}
+          {n.how === "play" && live?.phase === "live" && <CallBox c={c} plans={plans ?? []} caller={role?.caller ?? "you"} />}
         </div>
       )}
       {n.state === "simulating" && (
@@ -1802,6 +1803,37 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
 // ---- Players and rosters as files ----------------------------------------------------------
 
 /** Picks a file and hands over its text */
+/** Calls during your night, from the phone or the overlay (role.rs): a suggestion to your caller,
+ *  or a call (an overrule when a bot calls) */
+function CallBox({ c, plans, caller }: { c: CareerData; plans: string[]; caller: string }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const [plan, setPlan] = useState(plans[0] ?? "");
+  const botCalls = caller !== "you";
+  const name = c.players.find((p) => p.id === caller)?.name ?? "";
+  const key = `career:call:${c.id}`;
+  const send = (how: "suggest" | "call") =>
+    run(key, async () => {
+      const r = await postJson<{ ok: boolean } | Fail>(`/api/career/${encodeURIComponent(c.id)}/call`, { how, plan }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(how === "suggest" ? t("calls.suggested", { name, plan }) : t("calls.called", { plan }));
+    }, t("calls.sending"));
+  return (
+    <form className="career-calls" onSubmit={(e) => { e.preventDefault(); if (plan.trim()) send(botCalls ? "suggest" : "call"); }}>
+      <label>
+        <span>{t("calls.label")}</span>
+        <input list="career-plan-names" value={plan} maxLength={40} onChange={(e) => setPlan(e.target.value)} aria-label={t("calls.label")} />
+        <datalist id="career-plan-names">{plans.map((p) => <option key={p} value={p} />)}</datalist>
+      </label>
+      <div className="row">
+        {botCalls && <BusyButton type="submit" className="btn" busy={busy(key)} label={t("calls.suggest", { name })} busyLabel={t("calls.sending")} disabled={!plan.trim()} />}
+        <button type="button" className={botCalls ? "btn danger" : "btn primary"} disabled={busy(key) || !plan.trim()} onClick={() => send("call")}>{botCalls ? t("calls.overrule") : t("calls.call")}</button>
+      </div>
+    </form>
+  );
+}
+
 /** Practice (knows.rs): a dry run or a practice match against a style, and what each of yours knows */
 function Practice({ view, setView }: { view: View; setView: (v: View) => void }) {
   const { t } = useT("career");

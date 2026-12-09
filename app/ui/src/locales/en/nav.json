@@ -180,5 +180,13 @@
     "ios": "Put Loner-Strike on your home screen: tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens like an app.",
     "android": "Put Loner-Strike on your home screen: tap <b>⋮</b>, then <b>Add to Home screen</b>.",
     "gotIt": "Got it"
+  },
+  "overlay": {
+    "title": "Loner-Strike",
+    "close": "Close the overlay",
+    "button": "Overlay",
+    "info": "Loner-Strike in a small window that stays over the game. In the game: say /overlay, or bind a key to ls_overlay (bind F9 ls_overlay). Play windowed or borderless: over true fullscreen it can't show.",
+    "opened": "The overlay is open. It stays over the game (windowed or borderless).",
+    "failed": "Couldn't open the overlay."
   }
 }

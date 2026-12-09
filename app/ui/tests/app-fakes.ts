@@ -32,7 +32,7 @@ export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; voice?: object; ai?: object; phone?: boolean };
+export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; voice?: object; ai?: object; phone?: boolean; query?: string };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -70,7 +70,7 @@ export async function open(page: Page, fake: Fake = {}) {
     localStorage.setItem("ls.section", section);
     localStorage.setItem("ls-seen-version", "1.2.0");
   }, fake.section ?? "bots");
-  await page.goto("/");
+  await page.goto(fake.query ? `/?${fake.query}` : "/");
   if (!fake.section) await expect(page.getByRole("heading", { name: "Bots", exact: true, level: 2 })).toBeVisible();
   return { errors, fake };
 }
