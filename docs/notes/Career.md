@@ -134,6 +134,26 @@ Picked on the first page (Relaxed / Standard / Hardcore); consequences.rs.
   off-season, every level (people::leave); the bench steps in, and tryouts open again for any clan
   short of players (tryouts::reopen, a fresh batch of candidates per off-season).
 
+## Pace: Real time (plan 9.4b)
+Picked on the first page (Your own pace / Real time with one to three nights a week and a time;
+default Sunday and Wednesday, 7:30 pm); pace.rs.
+- Match nights (and World Finals games) get times in order, each the next of your nights after the
+  one before (`at` on the night; local time with summer time: localtime_r / Windows
+  SystemTimeToTzSpecificLocalTime). An in-world week goes by every half real week.
+- A match night opens 15 minutes before its time and must be started within 15 minutes after, or
+  it's a no-show (0-16 forfeit; Hardcore shows no-shows as a warning, never a death). "Let the bots
+  play it at the time" starts it on the hidden server by itself (or as soon as the app runs again).
+- The scrim is played any time before the match night; unplayed when the match night opens, it
+  falls through.
+- Asking to move a night: 3 days ahead, 3 a season, within a week, between the nights around it;
+  the other clan says yes 70% of the time (seeded). Vacation: 2 days ahead, 14 days a season.
+- Reminders 30 minutes before and at the time: a desktop notification, and a Discord webhook kept
+  in careers/<id>/discord-hook.txt (not in career.json, so exports never carry it).
+- The ticker (once a minute) and every page load run the clock (clock_tick) and reminders.
+- Switching to your own pace is for good ("Was Real time").
+- Agents (MCP): the bots playing a night, a move, a vacation, leaving Real time and the Discord link
+  ask; turning the bots off doesn't.
+
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
