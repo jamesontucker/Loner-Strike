@@ -185,7 +185,7 @@ native botnav_status(id)
 native botnav_area_count()
 native botnav_area(index, Float:center[3])
 native botnav_area_at(Float:pos[3])
-native botnav_flood(slot, Float:origin[3])
+native botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)
 native Float:botnav_flood_dist(slot, area)
 native botnav_area_box(index, Float:lo[3], Float:hi[3])
 native botnav_area_link(index, n)
@@ -990,7 +990,8 @@ plan_tick()
 		new k = g_SupAt++, Float:from[3], n
 		vec_copy(g_Center[k], from)
 		from[2] += 8.0
-		botnav_flood(0, from)
+		// (only as far as it counts: a whole map's flood was 8-13 ms a tick)
+		botnav_flood(0, from, 0, SUPPLY_WALK)
 		for (new i = 0; i < g_TripN; i++)
 		{
 			new Float:d = g_TripA[i] >= 0 ? botnav_flood_dist(0, g_TripA[i]) : -1.0

@@ -34,7 +34,7 @@
 	                                             the area's extent (its corners' lowest and highest z)
 	  botnav_area_link(index, n)                 the area its nth link goes to (-1 none; the count
 	                                             is botnav_area's exits)
-	  botnav_flood(slot, Float:origin[3], ladders = 0)
+	  botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)  (farther: stop at that distance)
 	                                             walking distance from origin to every area (slots 0, 1);
 	                                             ladders 1: up and down the map's ladders too (the
 	                                             brain climbs them; the .nav has no links for them)
@@ -939,7 +939,8 @@ link_ladders()
 		log_amx("Bot navigation: %d ladders join %d pairs of areas (for floods that climb)", ladders, g_LadN)
 }
 
-flood(slot, s, bool:ladders = false)
+// (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
+flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 {
 	for (new a = 0; a < g_Areas; a++)
 		g_Flood[slot][a] = -1.0
@@ -953,6 +954,8 @@ flood(slot, s, bool:ladders = false)
 		new a = heap_pop()
 		if (g_DoneAt[a] == g_Search)
 			continue
+		if (farther > 0.0 && g_Cost[a] > farther)
+			break
 		g_DoneAt[a] = g_Search
 		g_Flood[slot][a] = g_Cost[a]
 		reached++
@@ -1757,7 +1760,7 @@ public n_flood(plugin, params)
 	new Float:pos[3]
 	get_array_f(2, pos, 3)
 	new s = area_at(pos)
-	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0)
+	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0, params >= 4 ? get_param_f(4) : 0.0)
 }
 
 public Float:n_flood_dist(plugin, params)
