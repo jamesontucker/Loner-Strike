@@ -1,0 +1,145 @@
+/* Career (views/career/Career.tsx): the app's olive panels, the mockup's layout (v5). */
+.career { max-width: 1180px; }
+.career-sub { color: var(--bone-dim); margin: 2px 0 0; }
+.career-big { font-size: 17px; padding: 10px 22px; }
+.career-warn { color: var(--warn); }
+
+/* first time */
+.career-first-hero { max-width: 640px; padding: 24px 0; }
+.career-first-hero h1 { font-family: var(--stencil); font-size: 44px; margin: 0; }
+.career-first-hero p { line-height: 1.45; }
+.career-first-hero .career-sub { font-size: 18px; margin-bottom: 18px; }
+
+/* header */
+.career-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.career-head-name { flex: 1; min-width: 200px; }
+.career-head h1 { margin: 0; font-family: var(--stencil); font-size: 34px; line-height: 1.05; }
+.career-crest {
+  display: inline-grid; place-items: center; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 4px;
+  background: #24395c; color: var(--signal); font-weight: 700; font-size: 18px; box-shadow: var(--raised); flex: none;
+}
+.career-fund { display: flex; flex-direction: column; align-items: flex-end; background: var(--panel); box-shadow: var(--raised); padding: 6px 12px; border-radius: 3px; }
+.career-fund span { color: var(--bone-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+.career-fund b { color: var(--signal); font-size: 20px; }
+.career-tabs { margin-bottom: 18px; }
+.career-tabs .count { margin-left: 6px; background: var(--signal); color: var(--signal-ink); border-radius: 8px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+
+/* the week's nights */
+.career-nights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.career-night { display: flex; flex-direction: column; gap: 8px; border-top: 4px solid var(--line); }
+.career-night.next { border-top-color: var(--signal); }
+.career-night.done { border-top-color: var(--bone-faint); }
+.career-night.playing { border-top-color: var(--ok); }
+.career-night-top { display: flex; justify-content: space-between; align-items: baseline; }
+.career-kind { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 13px; }
+.career-kind.scrim { color: var(--ct); }
+.career-kind.match { color: var(--t); }
+.career-when { color: var(--bone-dim); font-size: 13px; }
+.career-night-vs { display: flex; gap: 12px; align-items: center; }
+.career-night-vs h3 { margin: 0; font-size: 20px; }
+.career-night-vs p { margin: 2px 0 0; }
+.career-rules { margin: 0; color: var(--bone-dim); }
+.career-score { font-family: var(--stencil); font-size: 28px; margin: 4px 0; }
+.career-score.won { color: var(--ok); }
+.career-score.lost { color: var(--weak); }
+.career-play, .career-playing { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.career-play p, .career-playing p { margin: 0; }
+.career-live-tag { color: var(--ok); font-weight: 700; }
+.career-live-score { font-family: var(--stencil); font-size: 24px; }
+.career-done { margin-top: 10px; }
+
+/* players */
+.career-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.career-player { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; }
+.career-player.you { border-left: 3px solid var(--signal); }
+.career-player-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.career-player h4 { margin: 0; font-size: 18px; }
+.career-pos { color: var(--signal); font-size: 13px; display: inline-flex; align-items: center; gap: 4px; margin: 0; }
+.career-player-who { margin: 0 0 4px; font-size: 13px; }
+.career-stat { display: grid; grid-template-columns: 96px 1fr 28px; align-items: center; gap: 8px; font-size: 13px; }
+.career-stat-name { display: inline-flex; align-items: center; gap: 4px; color: var(--bone-dim); }
+.career-stat-bar { height: 8px; background: var(--line); box-shadow: var(--sunken); border-radius: 2px; overflow: hidden; }
+.career-stat-bar > span { display: block; height: 100%; background: var(--signal); }
+.career-stat b { text-align: right; }
+.career-player-feel { margin: 4px 0 0; font-size: 13px; display: flex; gap: 6px; color: var(--bone-dim); }
+.career-mood { color: var(--bone); }
+.career-mood.good { color: var(--ok); }
+.career-mood.bad { color: var(--weak); }
+.career-bench { margin-top: 8px; }
+
+/* Locker room: an IRC client */
+.career-irc { display: grid; grid-template-columns: 200px 1fr 300px; gap: 0; min-height: 560px; background: var(--side); box-shadow: var(--sunken); border-radius: 3px; }
+.career-irc-chans { padding: 10px 8px; border-right: 1px solid var(--line); font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: 14px; }
+.career-irc-net { color: var(--bone-dim); padding: 4px 8px 8px; }
+.career-irc-head { color: var(--bone-dim); padding: 10px 8px 4px; font-family: var(--text); }
+.career-irc-chan { display: flex; justify-content: space-between; width: 100%; text-align: left; background: none; border: 0; color: var(--bone); padding: 5px 8px; cursor: pointer; font: inherit; border-radius: 2px; }
+.career-irc-chan[aria-current] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
+.career-irc-bang { background: var(--signal); color: var(--signal-ink); padding: 0 6px; border-radius: 2px; font-weight: 700; }
+.career-irc-main { display: flex; flex-direction: column; min-width: 0; }
+.career-irc-topic { padding: 8px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.career-irc-log { flex: 1; overflow-y: auto; max-height: 520px; padding: 10px 12px; font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: 14px; line-height: 1.55; }
+.career-irc-line { margin: 0; overflow-wrap: anywhere; }
+.career-irc-line.system { color: var(--bone-dim); }
+.career-irc-line.you { color: var(--signal); }
+.career-irc-time { color: var(--bone-faint); }
+.career-irc-who { background: none; border: 0; padding: 0; font: inherit; color: var(--ct); cursor: pointer; }
+span.career-irc-who { cursor: default; color: var(--bone-dim); }
+.career-irc-line.you .career-irc-who { color: var(--signal); }
+.career-irc-answer { border-top: 1px solid var(--line); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.career-irc-answer p { margin: 0; color: var(--bone-dim); }
+.career-irc-choice { display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px 10px; background: var(--panel); color: var(--bone); border: 0; box-shadow: var(--raised); border-radius: 2px; cursor: pointer; font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: 14px; }
+.career-irc-choice:hover:not(:disabled) { background: var(--panel-2); }
+.career-irc-choice:disabled { opacity: .7; cursor: progress; }
+.career-irc-n { color: var(--signal); min-width: 14px; }
+.career-irc-side { border-left: 1px solid var(--line); padding: 10px 12px; overflow-y: auto; max-height: 600px; }
+.career-irc-nicks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 12px; font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+.career-irc-nick { background: none; border: 0; text-align: left; color: var(--bone); padding: 3px 6px; cursor: pointer; font: inherit; border-radius: 2px; }
+.career-irc-nick[aria-pressed="true"] { background: var(--panel-2); box-shadow: var(--raised); }
+.career-person h3 { margin: 0; font-family: var(--stencil); font-size: 26px; }
+.career-person h4 { margin: 14px 0 6px; }
+.career-memories { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.career-memories li { border-left: 3px solid var(--bone-faint); padding-left: 8px; display: flex; flex-direction: column; }
+.career-memories li.good { border-left-color: var(--ok); }
+.career-memories li.bad { border-left-color: var(--weak); }
+.career-memories li .muted { font-size: 12px; }
+
+/* result */
+.career-hero { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end; padding: 24px; }
+.career-hero h1 { font-family: var(--stencil); font-size: 64px; margin: 0; line-height: 1; }
+.career-hero.victory h1 { color: var(--ok); }
+.career-hero.defeat h1 { color: var(--weak); }
+.career-hero-score { font-family: var(--stencil); font-size: 48px; color: var(--signal); margin: 4px 0 8px; }
+.career-potm { display: flex; flex-direction: column; align-items: flex-end; background: var(--side); box-shadow: var(--sunken); padding: 12px 16px; border-radius: 3px; }
+.career-potm span:first-child { color: var(--signal); }
+.career-potm b { font-family: var(--stencil); font-size: 32px; }
+.career-rounds { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.career-round { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 2px; font-size: 12px; font-weight: 700; color: var(--signal-ink); box-shadow: var(--raised); }
+.career-round.us { background: var(--ok); }
+.career-round.them { background: var(--weak); }
+.career-round.draw { background: var(--bone-faint); }
+.career-round.clutch { outline: 2px solid var(--signal); outline-offset: 1px; }
+.career-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+.career-board { width: 100%; border-collapse: collapse; font-size: 14px; }
+.career-board caption { text-align: left; font-weight: 700; font-size: 17px; padding: 0 0 6px; }
+.career-board th, .career-board td { padding: 5px 6px; text-align: right; }
+.career-board th:first-child, .career-board td:first-child { text-align: left; }
+.career-board thead th { color: var(--bone-dim); font-weight: 600; white-space: nowrap; }
+.career-board tbody tr + tr { border-top: 1px solid var(--line); }
+.career-board tr.you th { color: var(--signal); }
+.career-changed { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.career-changed li { border-left: 3px solid var(--bone-faint); padding-left: 10px; }
+.career-changed li.good { border-left-color: var(--ok); }
+.career-changed li.bad { border-left-color: var(--weak); }
+
+@media (max-width: 1100px) {
+  .career-irc { grid-template-columns: 170px 1fr; }
+  .career-irc-side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+}
+@media (max-width: 700px) {
+  .career-irc { grid-template-columns: 1fr; }
+  .career-irc-chans { border-right: 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px; }
+  .career-irc-chans > div { flex: none; }
+  .career-irc-chan { width: auto; }
+  .career-boards { grid-template-columns: 1fr; }
+  .career-board { display: block; overflow-x: auto; }
+}

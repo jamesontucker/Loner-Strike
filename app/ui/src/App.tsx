@@ -44,11 +44,15 @@ const GetMore = lazyPage(() => import("./views/GetMore").then((m) => ({ default:
 const MySkins = lazyPage(() => import("./views/GetMore").then((m) => ({ default: m.MySkins })));
 // (three.js comes with it, in its own chunks: never imported from here)
 const Tools = lazyPage(() => import("./views/tools/Tools"));
+// 2.0.0: Career (run a clan; its nights are real matches)
+const Career = lazyPage(() => import("./views/career/Career"));
 
 // Your own game's pages, grouped like a server's tabs (Game, People), then the rest.
 // ⌘1-⌘9 follow this order.
 // (names: nav.json section.<id>, group.<group>)
-const NAV: { id: Section; icon: string; group?: string; live?: boolean }[] = [
+const NAV: { id: Section; icon: string; group?: string; live?: boolean; sub?: string }[] = [
+  // Career is its own place, first: the main starting page (CAREER-PLAN.md, the name)
+  { id: "career", icon: "career", sub: "career:subtitle" },
   { id: "play", icon: "play", group: "game" },
   { id: "bots", icon: "bots", live: true },
   { id: "match", icon: "rules", live: true },
@@ -408,6 +412,7 @@ function Shell() {
       {t(`section.${n.id}`)}
       {/* the title above doesn't show on touch: the More sheet says it */}
       {sub && n.live && !localOnline && !worksSaved(n.id) && <small className="nav-sub">{t("needsGame")}</small>}
+      {n.sub && <small className="nav-sub nav-tagline">{tr(n.sub)}</small>}
       {n.id === "players" && myPlayers > 0 && <span className="count">{myPlayers}</span>}
       {pill(n.id)}
     </button>
@@ -516,6 +521,7 @@ function Shell() {
                 ) : (
                   <PlayIdle app={app} reason={state.online ? "" : state.reason} gameOpen={gameOpen} maps={maps} openSetup={openSetup} />
                 ))}
+              {section === "career" && <Career />}
               {section === "maps" && <Maps current={online?.state.map} live={!!online} maps={allMaps} loading={mapsQ.isLoading} reload={refreshMaps} refresh={refresh} getMore={() => go("more")} />}
               {section === "bots" && (online || !lost) && <Bots data={online} refresh={refresh} />}
               {section === "match" && !online && !lost && <SavedSettingsPage cat={2} />}

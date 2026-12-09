@@ -15,6 +15,7 @@ import { DocsLink } from "./DocsLink";
 import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
+import { ContinueCareer } from "./career/ContinueCareer";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
@@ -253,6 +254,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <h1>{t("start.title")}</h1>
           <div className="section-actions"><DocsLink to="playing" what="playing" small={false} /></div>
         </div>
+        {targetKey() === "local" && <ContinueCareer />}
         {/* (a phone can't restart the game: what to do there) */}
         {gameOpen && !ON_THIS_COMPUTER && <p className="muted">{t("start.openOnComputer", { game })}</p>}
         {stuck && ON_THIS_COMPUTER && (
