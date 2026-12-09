@@ -631,7 +631,8 @@ test("Real time: a no-show is a forfeit", async ({ page }) => {
 });
 
 test("kicking a clan member from the Locker room: how he finds out, then he's back in another clan", async ({ page }) => {
-  const c = career(VIEWS(), "answered");
+  // (from the same night as the fixture he's kicked in: no new result to switch tabs for)
+  const c = career(VIEWS(), "after-match");
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "Locker room").click();
   await page.locator(".career-irc-nicks").getByRole("button", { name: "Leek" }).click();
