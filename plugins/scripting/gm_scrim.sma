@@ -94,6 +94,13 @@ new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscK
 new bool:g_LscPlans
 // the server's name tonight ("bH vs SR - scrim"), for the scoreboard; "" keeps the server's own
 new g_LscHost[64]
+// caller=: your clan's in-game leader (a bot's name; "" you call); youpos=: your starting position
+// (entry, awp, support, lurk, anchor). The brain gives your group to you and the caller tells you
+// where (bot_ls_caller, bot_ls_you_kind); its mid-round calls (rotate) are said in team chat.
+#define TASK_LSC_CALLS 7996
+new g_LscCaller[32], g_LscYouPos[12], g_LscYouSerial, g_LscCallSerial, g_LscTrust = 50
+// each round: whether you went where the caller sent you (-2 no call, -1 not judged, 0 no, 1 yes), and where
+new g_RYou[LSC_MAXR], g_RYouAt[LSC_MAXR][28]
 // when the person may be joined up to their side next (lsc_warmup_tick)
 new Float:g_LscJoinTry[33]
 // the clan the person plays for (0 or 1; -1: nobody plays, the bots alone)
@@ -1789,6 +1796,7 @@ bool:lsc_load()
 	g_LscOt = true
 	g_LscPlans = false
 	g_LscHost[0] = 0
+	g_LscCaller[0] = g_LscYouPos[0] = 0
 	g_LscHuman = 0
 	g_LscStart0 = CS_TEAM_CT
 	g_LscBotN[0] = g_LscBotN[1] = 0
@@ -1815,6 +1823,9 @@ bool:lsc_load()
 		else if (equal(key, "overtime"))  g_LscOt = str_to_num(val) != 0
 		else if (equal(key, "plans"))     g_LscPlans = str_to_num(val) != 0
 		else if (equal(key, "hostname"))  copy(g_LscHost, charsmax(g_LscHost), val)
+		else if (equal(key, "caller"))    copy(g_LscCaller, charsmax(g_LscCaller), val)
+		else if (equal(key, "youpos"))    copy(g_LscYouPos, charsmax(g_LscYouPos), val)
+		else if (equal(key, "trust"))     g_LscTrust = clamp(str_to_num(val), 0, 100)
 		else if (equal(key, "human"))     g_LscHuman = clamp(str_to_num(val), -1, 1)
 		else if (equal(key, "side0"))     g_LscStart0 = equali(val, "T") ? CS_TEAM_T : CS_TEAM_CT
 		else if (equal(key, "team0"))     copy(g_LscName[0], charsmax(g_LscName[]), val)
@@ -2092,8 +2103,112 @@ lsc_live()
 			lsc_stat(p)
 	remove_task(TASK_LSC)
 	lsc_plans()
+	lsc_calls_on()
 	if (g_LscHost[0])
 		set_cvar_string("hostname", g_LscHost)
+}
+
+// The caller and your spot for the brain, and the calls said in team chat (a brain without them:
+// nothing changes)
+lsc_calls_on()
+{
+	if (get_cvar_pointer("bot_ls_caller"))
+		set_cvar_string("bot_ls_caller", g_Lsc ? g_LscCaller : "")
+	if (get_cvar_pointer("bot_ls_you_kind"))
+		set_cvar_string("bot_ls_you_kind", g_Lsc && g_LscHuman >= 0 ? g_LscYouPos : "")
+	if (get_cvar_pointer("gm_career_trust"))
+		set_cvar_num("gm_career_trust", g_LscTrust)
+	if (get_cvar_pointer("gm_career_calls"))
+		set_cvar_string("gm_career_calls", "")
+	remove_task(TASK_LSC_CALLS)
+	if (g_Lsc && g_LscCaller[0] && g_LscHuman >= 0)
+		set_task(0.5, "lsc_calls_tick", TASK_LSC_CALLS, "", 0, "b")
+}
+
+// The person playing tonight (0: none)
+lsc_person()
+{
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_human(p) && on_team(p))
+			return p
+	return 0
+}
+
+// The caller on the person's side, alive (0: none)
+lsc_caller_bot(person)
+{
+	if (!person || !g_LscCaller[0])
+		return 0
+	new CsTeams:t = cs_get_user_team(person), name[32]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || cs_get_user_team(p) != t)
+			continue
+		get_user_name(p, name, charsmax(name))
+		if (equali(name, g_LscCaller))
+			return p
+	}
+	return 0
+}
+
+// A nav place for chat: "BombsiteB" -> "bombsite b", "MiddleDoors" -> "middle doors"
+lsc_place(const src[], out[], len)
+{
+	new n = 0
+	for (new i = 0; src[i] && n < len - 1; i++)
+	{
+		new ch = src[i]
+		new bool:up = ch >= 'A' && ch <= 'Z', bool:dig = ch >= '0' && ch <= '9'
+		new bool:prevDig = src[i - (i > 0 ? 1 : 0)] >= '0' && src[i - (i > 0 ? 1 : 0)] <= '9'
+		if (i > 0 && (up || (dig && !prevDig)) && n < len - 2)
+			out[n++] = ' '
+		out[n++] = up ? ch + 32 : ch
+	}
+	out[n] = 0
+}
+
+public lsc_calls_tick()
+{
+	if (!g_Lsc || g_Phase != PH_LIVE)
+		return
+	new person = lsc_person()
+	if (!person)
+		return
+	new bool:ct = cs_get_user_team(person) == CS_TEAM_CT
+	new v[96], serial[12], rest[84]
+	// your spot this round: "<serial> <group> <place> ..."
+	get_cvar_string(ct ? "ls_you_ct" : "ls_you_t", v, charsmax(v))
+	strtok(v, serial, charsmax(serial), rest, charsmax(rest), ' ')
+	if (serial[0] && str_to_num(serial) != g_LscYouSerial)
+	{
+		g_LscYouSerial = str_to_num(serial)
+		new grp[8], at[40], place[48]
+		strtok(rest, grp, charsmax(grp), at, charsmax(at), ' ')
+		new bot = lsc_caller_bot(person)
+		if (bot && at[0] && !equal(at, "-"))
+		{
+			new you[32]
+			get_user_name(person, you, charsmax(you))
+			lsc_place(at, place, charsmax(place))
+			engclient_cmd(bot, "say_team", fmt(ct ? "%s you hold %s" : "%s you take %s", you, place))
+		}
+	}
+	// a call mid-round: "<serial> <caller>|<call>|<place>"
+	get_cvar_string(ct ? "ls_call_ct" : "ls_call_t", v, charsmax(v))
+	strtok(v, serial, charsmax(serial), rest, charsmax(rest), ' ')
+	if (serial[0] && str_to_num(serial) != g_LscCallSerial)
+	{
+		g_LscCallSerial = str_to_num(serial)
+		new who[32], call[16], at[40], place[48]
+		strtok(rest, who, charsmax(who), rest, charsmax(rest), '|')
+		strtok(rest, call, charsmax(call), at, charsmax(at), '|')
+		new bot = lsc_caller_bot(person)
+		if (bot && equali(who, g_LscCaller) && equal(call, "rotate"))
+		{
+			lsc_place(at, place, charsmax(place))
+			engclient_cmd(bot, "say_team", fmt("rotate %s", place))
+		}
+	}
 }
 
 // Each clan plays its own plans: the brain reads the file with the first clan on the side it's on
@@ -2355,6 +2470,23 @@ lsc_round_end(CsTeams:side)
 	g_RClutchVs[r] = 0
 	g_RBuyT[r] = g_SideBuy[1]
 	g_RBuyCT[r] = g_SideBuy[2]
+	// where the caller sent you, and whether you went (the brain's ls_you_<side>: "<serial> <group> <place> <went>")
+	g_RYou[r] = -2
+	g_RYouAt[r][0] = 0
+	new person = g_LscCaller[0] ? lsc_person() : 0
+	if (person && get_cvar_pointer("ls_you_t"))
+	{
+		new v[96], a[12], b[8], at[40], went[8]
+		get_cvar_string(cs_get_user_team(person) == CS_TEAM_CT ? "ls_you_ct" : "ls_you_t", v, charsmax(v))
+		strtok(v, a, charsmax(a), v, charsmax(v), ' ')
+		strtok(v, b, charsmax(b), v, charsmax(v), ' ')
+		strtok(v, at, charsmax(at), went, charsmax(went), ' ')
+		if (a[0] && str_to_num(a) == g_LscYouSerial)
+		{
+			g_RYou[r] = went[0] ? clamp(str_to_num(went), -1, 1) : -1
+			copy(g_RYouAt[r], charsmax(g_RYouAt[]), equal(at, "-") ? "" : at)
+		}
+	}
 	for (new k = 0; k < 2; k++)
 	{
 		g_RPlan[r][k][0] = 0
@@ -2422,6 +2554,7 @@ new CsTeams:g_LscWon
 lsc_wrap_up(CsTeams:won)
 {
 	g_LscWon = won
+	remove_task(TASK_LSC_CALLS)
 	set_cvar_num("mp_round_infinite", 1)
 	set_cvar_num("mp_timelimit", 0)
 	if (get_cvar_pointer("bot_stop"))
@@ -2553,6 +2686,13 @@ lsc_write_json(const name[], bool:complete)
 		}
 		fprintf(f, "]}")
 	}
+	// your calls over the caller's head (gm_tactics): suggested, taken, overruled
+	new calls[32]
+	if (get_cvar_pointer("gm_career_calls"))
+		get_cvar_string("gm_career_calls", calls, charsmax(calls))
+	new cs[3][8]
+	parse(calls, cs[0], charsmax(cs[]), cs[1], charsmax(cs[]), cs[2], charsmax(cs[]))
+	fprintf(f, "],^"calls^":[%d,%d,%d", str_to_num(cs[0]), str_to_num(cs[1]), str_to_num(cs[2]))
 	fprintf(f, "],^"log^":[")
 	for (new r = 0; r < g_RN; r++)
 	{
@@ -2562,8 +2702,8 @@ lsc_write_json(const name[], bool:complete)
 		new pt[88], pc[88]
 		json_escape(g_RPlan[r][0], pt, charsmax(pt))
 		json_escape(g_RPlan[r][1], pc, charsmax(pc))
-		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d],^"plans^":[^"%s^",^"%s^"]}", r ? "," : "", g_RWin[r],
-			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r], pt, pc)
+		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d],^"plans^":[^"%s^",^"%s^"],^"you^":[%d,^"%s^"]}", r ? "," : "", g_RWin[r],
+			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r], pt, pc, g_RYou[r], g_RYouAt[r])
 	}
 	// every kill: [round (0 = this night's first), seconds into it, killer, victim (names), killer x y z, victim x y z, headshot, weapon]
 	fprintf(f, "],^"kills^":[")

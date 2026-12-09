@@ -216,6 +216,8 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         format!("bots0={}", names(&home)),
         format!("bots1={}", names(&away)),
     ];
+    // (your caller, his trust in you, your spot: role.rs)
+    lines.extend(super::role::ini_lines(c, n, &home, you_play(n)));
     if let Some((a, b, r, _)) = resume {
         lines.push(format!("resume={a},{b},{r}"));
     }
@@ -333,8 +335,14 @@ fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) ->
             vs: r["vs"].as_u64().unwrap_or(0).min(5) as u32,
             buy: [r["buy"][0].as_u64().unwrap_or(0).min(2) as u8, r["buy"][1].as_u64().unwrap_or(0).min(2) as u8],
             plans: r["plans"].as_array().map(|a| a.iter().take(2).map(|p| p.as_str().unwrap_or("").chars().take(40).collect()).collect()).unwrap_or_default(),
+            // (the caller sent you somewhere: [-1 not judged / 0 / 1, the place]; -2 no call)
+            you: r["you"].as_array().and_then(|a| {
+                let w = a.first()?.as_i64()?;
+                (w >= -1).then(|| (w.clamp(-1, 1) as i8, a.get(1).and_then(|p| p.as_str()).unwrap_or("").chars().filter(|c| c.is_ascii_alphanumeric()).take(28).collect()))
+            }),
         });
     }
+    out.calls = [0, 1, 2].map(|i| v["calls"][i].as_u64().unwrap_or(0).min(99) as u32);
     // names to ids: yours and theirs (the person is "you"), else the name as it was
     let id_of = |name: &str| -> String {
         out.teams.iter().flatten().find(|l| l.name == name).map(|l| if l.id.is_empty() { l.name.clone() } else { l.id.clone() }).unwrap_or_else(|| name.chars().take(32).collect())

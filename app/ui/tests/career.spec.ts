@@ -44,6 +44,11 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
         if (b.rivals) (v as unknown as { rivals: string }).rivals = b.rivals;
         return (views[now] = v);
       }
+      if (path.endsWith("/role")) {
+        const v = structuredClone(views[now]) as { role: Record<string, string> };
+        Object.assign(v.role, body as object);
+        return (views[now] = v);
+      }
       if (path.endsWith("/kick")) return (now = "kicked"), { ...(views.kicked as object), kicked: { player: "leek", fate: "revenge" } };
       if (path.endsWith("/pace")) {
         const b = body as { what: string; on?: boolean };
@@ -84,7 +89,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover", "role"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -729,4 +734,27 @@ test("Rival skill: picked at the start, changed later in League", async ({ page 
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/league", { rivals: "gentle" }]);
   await expect(page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Gentle/ })).toHaveAttribute("aria-checked", "true");
   await shot(page, "rivals-league");
+});
+
+test("your role: who calls and your spot, the calls on the result, the coach watches", async ({ page }) => {
+  const c = career(VIEWS(), "role");
+  await open(page, { section: "career", handle: c.handle });
+  const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) });
+  await expect(panel.getByLabel(/Who calls/)).toHaveValue("celery");
+  await expect(panel.getByLabel(/Starting position/)).toHaveValue("awp");
+  await expect(panel).toContainText("Celery calls.");
+  await shot(page, "role-week");
+  await panel.getByLabel(/Who calls/).selectOption("you");
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/role", { caller: "you" }]);
+  await tab(page, "Last result").click();
+  await expect(page.locator(".career-hero")).toContainText(/You went where your caller sent you in \d+ of \d+ rounds/);
+  await expect(page.locator(".career-hero")).toContainText("2 suggestions, 1 taken.");
+  await expect(page.locator(".career-hero")).toContainText("You overruled him once.");
+  await tab(page, "This week").click();
+  await panel.getByRole("radio", { name: /^Manager-coach/ }).click();
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/role", { kind: "coach" }]);
+  await expect(page.locator(".career-night.next").first().getByRole("button", { name: "Play it in the game" })).toHaveCount(0);
+  await expect(panel.getByLabel(/Starting position/)).toHaveCount(0);
 });

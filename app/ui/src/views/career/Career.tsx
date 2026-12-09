@@ -8,7 +8,7 @@ import { fmtDate, gameLanguage, hasText, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Clock, type Fail, type Fate, type Fixture, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Clock, type RoleView, type Fail, type Fate, type Fixture, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
 type Tab = "tryouts" | "week" | "league" | "locker" | "result";
@@ -509,12 +509,13 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         <SectionHead title={t("tabs.week")} />
         <div className="career-nights">
           {around(c.nights).map((n) => (
-            <NightCard key={n.id} c={c} n={n} fate={view.consequences} clock={view.clock} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
+            <NightCard key={n.id} c={c} n={n} fate={view.consequences} clock={view.clock} role={view.role} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
           ))}
         </div>
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
       </section>
-      {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false} />}
+      {view.role && <RolePanel view={view} setView={setView} />}
+      {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false && view.role?.kind !== "coach"} />}
       {view.scout && <ScoutReport c={c} s={view.scout} />}
       {view.money && <Fund view={view} setView={setView} />}
       {view.clock?.pace === "realtime" && <RealTime c={c} clock={view.clock} setView={setView} />}
@@ -533,7 +534,7 @@ function rulesLine(n: Night) {
   return n.playall ? tr("career:night.rulesScrim", { rounds: n.maxrounds }) : tr("career:night.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
 }
 
-function NightCard({ c, n, fate, clock, isNext, live, sim, game, speed, waiting, setView, openTab }: { c: CareerData; n: Night; fate?: Fate; clock?: Clock; isNext: boolean; live: Live | null; sim: Sim | null; game: GameNow | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
+function NightCard({ c, n, fate, clock, role, isNext, live, sim, game, speed, waiting, setView, openTab }: { c: CareerData; n: Night; fate?: Fate; clock?: Clock; role?: RoleView; isNext: boolean; live: Live | null; sim: Sim | null; game: GameNow | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
   const { t } = useT("career");
   const toast = useToast();
   const ask = useConfirm();
@@ -583,12 +584,14 @@ function NightCard({ c, n, fate, clock, isNext, live, sim, game, speed, waiting,
   const bench = c.players.find((p) => p.clan === c.clan.id && p.bench);
   const so = n.so_far;
   const soScore = so ? so.log.reduce((s, x) => (x.w === 0 ? [s[0] + 1, s[1]] : x.w === 1 ? [s[0], s[1] + 1] : s), [0, 0]) : null;
+  // the Manager-coach watches or skips (role.rs)
+  const coachRole = role?.kind === "coach";
   // Real time: a match night opens 15 minutes before its time
   const closed = clock?.pace === "realtime" && !!n.at && clock.now + clock.openEarly < n.at;
   /** Play, Watch and Skip (resume: going on from a stop) */
   const ways = (resume: boolean) => (
     <div className="row career-ways">
-      <BusyButton className="btn primary career-big" busy={starting} label={resume ? t("night.goOnPlay") : t("night.playIt")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => start("play", resume)} />
+      {!(coachRole && n.kind !== "tryout") && <BusyButton className="btn primary career-big" busy={starting} label={resume ? t("night.goOnPlay") : t("night.playIt")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => start("play", resume)} />}
       <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("watch", resume)}>{t("night.watch")}</button>
       <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("skip", resume)}>{t("night.skip")}</button>
       {n.kind === "scrim" && !resume && <BusyButton className="btn" busy={busy(declineKey)} label={t("night.decline")} busyLabel={t("night.saving")} disabled={starting} onClick={decline} />}
@@ -1055,6 +1058,11 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
   const potm = [...all].sort((a, b) => rating(b) - rating(a))[0];
   const nameOf = (l: Line) => (l.id === "you" ? t("lineup.you") : l.name);
   const played = r.log.length > 0 || all.length > 0;
+  // your caller's record tonight: sent somewhere and went, suggestions, overrules (role.rs)
+  const judged = r.log.filter((x) => x.you && x.you[0] >= 0);
+  const went = judged.filter((x) => x.you![0] === 1).length;
+  const [sug, taken, over] = r.calls ?? [0, 0, 0];
+  const callsLine = judged.length || sug || over ? [judged.length ? t("role.went", { went, judged: judged.length }) : "", sug ? t("role.suggested", { count: sug, taken }) : "", over ? t("role.overruledLine", { count: over }) : ""].filter(Boolean).join(" ") : "";
   const changed = c.players.flatMap((p) => p.memories.filter((m) => m.night === n.id).map((m) => ({ p, m })));
   // who played in your place on a skipped or watched night: your clan's player who's on the bench
   const standIn = c.players.find((p) => p.clan === c.clan.id && p.bench && r.teams[0].some((l) => l.id === p.id || l.name === p.name));
@@ -1082,6 +1090,7 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
           )}
           {r.how === "forfeit" && <p className="career-standin">{t("fate.forfeited")}</p>}
           {r.how === "noshow" && <p className="career-standin">{t("result.how.noshow")}</p>}
+          {callsLine && <p className="career-standin">{callsLine}</p>}
           <div className="row">
             <button className="btn primary" onClick={() => openTab("locker")}>{t("result.toLocker")}</button>
             <button className="btn" onClick={() => openTab("week")}>{t("result.back")}</button>
@@ -1769,6 +1778,58 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
 // ---- Players and rosters as files ----------------------------------------------------------
 
 /** Picks a file and hands over its text */
+/** Your role (role.rs): Player-captain or Manager-coach, your starting position, who calls */
+function RolePanel({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const r = view.role!;
+  const key = `career:role:${c.id}`;
+  const set = (body: object) =>
+    run(key, async () => {
+      const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/role`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      toast(t("role.saved"));
+    }, t("night.saving"));
+  const mine = c.players.filter((p) => p.clan === c.clan.id);
+  return (
+    <section>
+      <SectionHead title={t("role.title")} note={t("role.note")} />
+      <div className="career-role">
+        <div className="career-levels" role="radiogroup" aria-label={t("role.kindLabel")}>
+          {r.kinds.map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={r.kind === k} className="panel career-level" disabled={busy(key)} onClick={() => r.kind !== k && set({ kind: k })}>
+              <b>{t(`role.kinds.${k}.name`)}</b>
+              <span>{t(`role.kinds.${k}.text`)}</span>
+            </button>
+          ))}
+        </div>
+        <div className="row career-role-picks">
+          {r.kind !== "coach" && (
+            <label>
+              <span>{t("role.pos")}<Info text={t("role.posInfo")} /></span>
+              <select value={r.pos} disabled={busy(key)} onChange={(e) => set({ pos: e.target.value })}>
+                {r.positions.map((p) => <option key={p} value={p}>{t(`lineup.pos.${p}`)}</option>)}
+              </select>
+            </label>
+          )}
+          <label>
+            <span>{t("role.caller")}<Info text={t("role.callerInfo")} /></span>
+            <select value={r.caller} disabled={busy(key)} onChange={(e) => set({ caller: e.target.value })}>
+              <option value="you">{t("role.youCall")}</option>
+              {mine.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+          </label>
+          {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
+        </div>
+        {r.caller !== "you" && <p className="muted">{t("role.howToCall", { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
+      </div>
+    </section>
+  );
+}
+
 /** Real time, one night: the bots play it at the time, or ask the other clan to move it */
 function ClockControls({ c, n, clock, setView }: { c: CareerData; n: Night; clock: Clock; setView: (v: View) => void }) {
   const { t } = useT("career");

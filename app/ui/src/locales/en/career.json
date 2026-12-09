@@ -734,7 +734,10 @@
     "kickedTold": "You kicked me out. At least you told me",
     "kickedUntold": "You kicked me out by changing the topic",
     "goalMet": "The season met what the clan expected",
-    "goalMissed": "The season fell short of what the clan expected"
+    "goalMissed": "The season fell short of what the clan expected",
+    "ignoredCalls": "You ignored my calls {{ignored}} times in one night",
+    "followedCalls": "You went where I called, {{went}} of {{judged}} rounds",
+    "overruled": "You overruled my calls {{overruled}} times"
   },
   "errors": {
     "unreachable": "Loner-Strike didn't answer. Is the app still running?"
@@ -1325,5 +1328,37 @@
       "text": "Tougher from the start, sharper up the ladder, and rivals that keep getting better."
     },
     "changed": "Rival skill is {{name}} from now on."
+  },
+  "role": {
+    "title": "Your role",
+    "note": "Who runs the clan, where you start, and who calls the plays.",
+    "kindLabel": "Your role",
+    "kinds": {
+      "player": {
+        "name": "Player-captain",
+        "text": "You run the clan and play as one of the five."
+      },
+      "coach": {
+        "name": "Manager-coach",
+        "text": "You run the clan from the side: your five play, you watch or skip the nights."
+      }
+    },
+    "pos": "Starting position",
+    "posInfo": "Where you start in each plan: the plan's group of that kind is yours, the bots take the rest. It can change between nights.",
+    "caller": "Who calls",
+    "callerInfo": "You call the plays, or one of your players does. A caller picks how plans finish, tells you your spot each round and calls the rotation.",
+    "youCall": "You call",
+    "howToCall": "{{name}} calls. In game: \"how about rush b\" suggests a plan (he may say no), \"lets do rush b\" overrules him (it wins, and he remembers).",
+    "saved": "Saved for the next night.",
+    "went": "You went where your caller sent you in {{went}} of {{judged}} rounds.",
+    "suggested_one": "{{count}} suggestion, {{taken}} taken.",
+    "suggested_other": "{{count}} suggestions, {{taken}} taken.",
+    "overruledLine_one": "You overruled him once.",
+    "overruledLine_other": "You overruled him {{count}} times.",
+    "irc": {
+      "ignored": "i told you where to go {{ignored}} times and you went somewhere else. why do i even call",
+      "followed": "good stuff tonight. you were where i needed you",
+      "overruled": "you overruled me {{overruled}} times. maybe you should call then"
+    }
   }
 }

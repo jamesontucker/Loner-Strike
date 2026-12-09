@@ -124,6 +124,8 @@ pub struct Round {
     pub buy: [u8; 2],
     /// the plan each side began it with, [T, CT] ("" none: Slice 5)
     pub plans: Vec<String>,
+    /// where your caller sent you and whether you went (-1 not judged, 0 no, 1 yes; role.rs)
+    pub you: Option<(i8, String)>,
 }
 
 /// A kill: the round (0 the night's first), seconds into it, who killed whom (players' ids,
@@ -177,6 +179,8 @@ pub struct Outcome {
     pub coach: Vec<Note>,
     /// the full recording kept for Replay (skipped nights: the hidden server records them)
     pub recording: Option<String>,
+    /// your calls over the bot caller's head: [suggested, taken, overruled] (role.rs)
+    pub calls: [u32; 3],
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]

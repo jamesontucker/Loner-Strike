@@ -718,6 +718,11 @@ public plugin_cfg()
 	// game, even later in the same game session, plays the map's own plans
 	if (get_cvar_pointer("bot_ls_plans_file") && !ls_career_on())
 		set_cvar_string("bot_ls_plans_file", "")
+	// (and its caller and the person's spot)
+	if (get_cvar_pointer("bot_ls_caller") && !ls_career_on())
+		set_cvar_string("bot_ls_caller", "")
+	if (get_cvar_pointer("bot_ls_you_kind") && !ls_career_on())
+		set_cvar_string("bot_ls_you_kind", "")
 	if (g_Career)
 	{
 		career_cleanup()

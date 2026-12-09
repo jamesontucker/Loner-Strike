@@ -33,6 +33,7 @@ pub mod people;
 pub mod playbook;
 pub mod quick;
 pub mod recordings;
+pub mod role;
 pub mod rosters;
 pub mod scouting;
 pub mod season;
@@ -177,7 +178,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -954,6 +955,10 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             Some("watch") => "watch",
             Some(_) => return Err(crate::i18n::Msg::new("career.badHow", "That isn't a way to play a night.").en()),
         };
+        // (the Manager-coach doesn't play: watch it from the side, or skip it)
+        if how == "play" && role::coach(&c) && c.night(&req.night).is_some_and(|n| n.kind != "tryout") {
+            return Err(crate::i18n::Msg::new("career.coachWatches", "You're the coach: watch the night or skip it. Your five play it.").en());
+        }
         let n = ready_to_start(&mut c, &req.night, how, req.resume)?;
         n.state = "playing".into();
         let n = n.clone();
@@ -1353,6 +1358,40 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     Ok(())
 }
 
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct RoleReq {
+    kind: Option<String>,
+    pos: Option<String>,
+    caller: Option<String>,
+}
+
+/// Your role, starting position and who calls (role.rs)
+async fn api_role(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<RoleReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") {
+            return err(crate::i18n::Msg::new("career.nightOn", "A night is on right now. Wait for it to end.").en());
+        }
+        if let Err(e) = role::set(&mut c, req.kind.as_deref(), req.pos.as_deref(), req.caller.as_deref()) {
+            return err(e);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "role", "role": role::view(&c)}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 #[derive(Deserialize)]
 struct KickReq {
     player: String,
@@ -1646,6 +1685,10 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
         return;
     }
     story::after_night(c, n, &o);
+    // (your caller on how you took his calls: role.rs)
+    if o.how == "play" {
+        role::after_night(c, n, &o);
+    }
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "done".into();
         nn.result = Some(o.clone());
@@ -1893,6 +1936,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/pace", post(api_pace))
         .route("/api/career/:id/kick", post(api_kick))
         .route("/api/career/:id/league", post(api_league))
+        .route("/api/career/:id/role", post(api_role))
 }
 
 #[cfg(test)]
@@ -2217,6 +2261,16 @@ mod tests {
         let mut taken = new_career("c-20430-7", "cstrike", 1_765_000_000);
         takeover::take_over(&mut taken, "ns", &|m| m.to_string()).unwrap();
         put("takeover", view(&taken, None));
+        // your role: Celery calls, you start as the AWPer; the last match's record of his calls
+        let mut called = c.clone();
+        role::set(&mut called, None, Some("awp"), Some("celery")).unwrap();
+        if let Some(o) = called.night_mut("w1").and_then(|n| n.result.as_mut()) {
+            for (i, r) in o.log.iter_mut().enumerate() {
+                r.you = Some((if i % 4 == 0 { 0 } else { 1 }, "BombsiteB".into()));
+            }
+            o.calls = [2, 1, 1];
+        }
+        put("role", view(&called, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }
