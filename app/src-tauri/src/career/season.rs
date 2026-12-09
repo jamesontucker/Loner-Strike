@@ -491,6 +491,21 @@ mod tests {
                 std::fs::create_dir_all(f.parent().unwrap()).unwrap();
                 std::fs::write(f, text).unwrap();
             }
+            // (with LS_SIM_HL, a Half-Life folder with the map: both clans' plans too)
+            if let Ok(hl) = std::env::var("LS_SIM_HL") {
+                let g = crate::game::Game::new(std::path::Path::new(&hl), "cstrike");
+                let plans = super::super::plan_files(&g, &c2, "de_dust2", a, b);
+                if !plans.is_empty() {
+                    let ini = dir.join("data").join(super::super::night::MATCH_FILE);
+                    let text = std::fs::read_to_string(&ini).unwrap() + "plans=1\r\n";
+                    std::fs::write(&ini, text).unwrap();
+                }
+                for (rel, text) in plans {
+                    let p = dir.join(rel);
+                    std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+                    std::fs::write(p, text).unwrap();
+                }
+            }
             tsv += &format!("{a}\t{b}\t{:.1}\t{:.1}\n", quick::strength(&five(&c2, a)), quick::strength(&five(&c2, b)));
         }
         std::fs::write(out.join("strengths.tsv"), tsv).unwrap();
