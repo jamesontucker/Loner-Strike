@@ -242,3 +242,7 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-veto { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 .career-veto h3 { margin: 0; }
 .career-bans { list-style: none; margin: 0; padding: 0; color: var(--bone-dim); }
+
+/* Typing in the Locker room (Slice 7, AI Conversation) */
+.career-irc-type { display: flex; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); }
+.career-irc-type input { flex: 1; min-width: 0; font-family: inherit; }

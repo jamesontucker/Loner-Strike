@@ -214,6 +214,23 @@ pub(crate) fn server_model(e: &crate::servers::Entry, s: &crate::app_api::Settin
     catalog::picked_or(e.chatty.model.as_deref().or(s.smart_chat_model.as_deref()), machine().recommended())
 }
 
+/// Whether AI Conversation can answer outside a game (Career's Locker room): it's on, a model's
+/// downloaded and this computer can run it
+pub(crate) fn ready_for_talk() -> bool {
+    load_settings().smart_chat && chosen().is_some() && catalog::runtime().is_some()
+}
+
+/// A reply from the model the Try it sheet or the Career Locker room keeps up (they start it with
+/// /api/smartchat/try/start); None when it isn't ready, is too slow, or writes something filtered
+pub(crate) fn reply_now(req: &ReplyReq) -> Option<String> {
+    with_run(|r| {
+        if let Some((_, at)) = r.trial.as_mut() {
+            *at = Instant::now();
+        }
+    });
+    write_reply(&req.clone().tidy()).ok().and_then(|w| w.text)
+}
+
 /// The model your own game uses: the chosen one, if it's downloaded.
 pub(crate) fn chosen() -> Option<&'static Model> {
     Some(picked_model()).filter(|m| runtime::has_model(m))

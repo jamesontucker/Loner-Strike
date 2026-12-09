@@ -147,7 +147,7 @@ export default function Career() {
       {tab === "tryouts" && view.tryouts && <Tryouts view={view} setView={setView} openTab={setTab} />}
       {tab === "week" && <Week view={view} setView={setView} openTab={setTab} />}
       {tab === "league" && <League view={view} setView={setView} />}
-      {tab === "locker" && <Locker c={c} setView={setView} />}
+      {tab === "locker" && <Locker c={c} setView={setView} talk={!!view.talk} />}
       {tab === "result" && <Result c={c} openTab={setTab} />}
     </div>
   );
@@ -551,7 +551,7 @@ const clockOf = (n: number) => {
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 };
 
-function Locker({ c, setView }: { c: CareerData; setView: (v: View) => void }) {
+function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => void; talk?: boolean }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -579,7 +579,33 @@ function Locker({ c, setView }: { c: CareerData; setView: (v: View) => void }) {
       const left = r.career.events.map((e, i) => ({ e, i })).filter(({ e }) => e.answer === null);
       if (!left.some(({ e }) => e.chan === chan) && left[0]) setChan(left[0].e.chan);
     }, t("locker.sending"));
-  const sending = busy(`career:answer:${c.id}`);
+  const sending = busy(`career:answer:${c.id}`) || busy(`career:say:${c.id}`);
+  // AI Conversation: keep the model up while the Locker room is open
+  useEffect(() => {
+    if (!talk) return;
+    const keep = () => void postJson("/api/smartchat/try/start", {}).catch(() => undefined);
+    keep();
+    const timer = window.setInterval(keep, 20_000);
+    return () => {
+      window.clearInterval(timer);
+      void postJson("/api/smartchat/try/stop", {}).catch(() => undefined);
+    };
+  }, [talk]);
+  const [typed, setTyped] = useState("");
+  const to = here?.e.who ?? (chan.startsWith("#") ? shown?.id : chan);
+  const say = () =>
+    run(`career:say:${c.id}`, async () => {
+      const text = typed.trim();
+      if (!text || !to) return;
+      const history = lines.slice(-6).map((m) => `<${nickOf(c, m.who)}> ${tr(`career:${m.key}`, m.args as Record<string, string>)}`);
+      const memories = (c.players.find((p) => p.id === to)?.memories ?? []).slice(-4).map(memoryText);
+      const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(`events.${here.e.id}.choices.${k}.label`, here.e.args as Record<string, string>)) : [];
+      const r = await postJson<(View & { counted?: number | null }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setTyped("");
+      setView(r);
+      if (here && typeof r.counted === "number") toast(t("talk.counted", { choice: labels[r.counted] ?? "" }));
+    }, t("locker.sending"));
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
@@ -614,6 +640,12 @@ function Locker({ c, setView }: { c: CareerData; setView: (v: View) => void }) {
               </button>
             ))}
           </div>
+        )}
+        {talk && to && (
+          <form className="career-irc-type" onSubmit={(e) => { e.preventDefault(); say(); }}>
+            <input value={typed} maxLength={200} disabled={sending} onChange={(e) => setTyped(e.target.value)} placeholder={here ? t("talk.orType") : t("talk.sayTo", { name: nickOf(c, to) })} aria-label={here ? t("talk.orType") : t("talk.sayTo", { name: nickOf(c, to) })} />
+            <BusyButton type="submit" className="btn" busy={busy(`career:say:${c.id}`)} label={t("talk.send")} busyLabel={t("locker.sending")} disabled={!typed.trim()} />
+          </form>
         )}
       </div>
       <aside className="career-irc-side">

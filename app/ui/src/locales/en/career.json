@@ -915,5 +915,12 @@
       "semi": "Out in the semifinals. ${{prize}}. {{champion}} won it.",
       "group": "Out in the group stage. The buffet was good. {{champion}} won it."
     }
+  },
+  "talk": {
+    "raw": "{{text}}",
+    "orType": "Or type your own answer",
+    "sayTo": "Say something to {{name}}",
+    "send": "Send",
+    "counted": "Counted as: {{choice}}"
   }
 }

@@ -34,6 +34,7 @@ pub mod tryouts;
 pub mod worlds;
 pub mod save;
 pub mod story;
+pub mod talk;
 pub mod world;
 
 use crate::panel_api::from_panel;
@@ -159,7 +160,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let scout = c.next_night().filter(|n| n.kind == "match").map(|n| scouting::report(c, &n.vs)).filter(|r| r.t_rounds + r.ct_rounds > 0);
     let c = &tryouts::masked(c);
     let tryouts = (c.clan.id == tryouts::OWN).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -781,6 +782,72 @@ async fn api_worlds(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     .await
 }
 
+#[derive(Deserialize)]
+struct SayReq {
+    /// the channel ("#clan", a person's id for a private message)
+    chan: String,
+    /// who you're talking to (a person's id)
+    to: String,
+    text: String,
+    /// an event you're answering (its index), with its choices as the page showed them
+    event: Option<usize>,
+    #[serde(default)]
+    labels: Vec<String>,
+    /// the last lines here and what they remember, as the page shows them (for the prompt)
+    #[serde(default)]
+    history: Vec<String>,
+    #[serde(default)]
+    memories: Vec<String>,
+}
+
+/// Typing in the Locker room (talk.rs): your line; an event's answer counts as its nearest written
+/// choice; with AI Conversation on, the reply from the local model
+async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<SayReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    if req.text.trim().is_empty() {
+        return err(crate::i18n::Msg::new("career.typeSomething", "Type something first.").en());
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
+        talk::say_raw(&mut c, &req.chan, "you", &req.text, &night);
+        let mut counted = None;
+        if let Some(i) = req.event {
+            let Some(e) = c.events.get(i).cloned() else { return err(crate::i18n::Msg::new("career.noSuchEvent", "That message isn't there anymore.").en()) };
+            let (labels, feels) = talk::choices_of(&e.id, &req.labels);
+            let choice = talk::classify(&req.text, &labels, &feels);
+            if let Err(x) = story::answer(&mut c, i, choice) {
+                return err(x);
+            }
+            counted = Some(choice);
+        }
+        // the reply in their own words, when the model's up (else the written reply stands)
+        if crate::smartchat::ready_for_talk() {
+            if let Some(r) = talk::request(&c, &req.to, &req.text, &req.history, &req.memories) {
+                if let Some(text) = crate::smartchat::reply_now(&r) {
+                    talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
+                }
+            }
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "say", "chan": req.chan, "event": req.event, "counted": counted}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["counted"] = json!(counted);
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 /// The next season (ladder.rs): once this one's over
 async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
@@ -1148,6 +1215,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/next-season", post(api_next_season))
         .route("/api/career/:id/money", post(api_money))
         .route("/api/career/:id/worlds", post(api_worlds))
+        .route("/api/career/:id/say", post(api_say))
         .route("/api/career/:id/delete", post(api_delete))
 }
 

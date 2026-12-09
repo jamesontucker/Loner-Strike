@@ -32,6 +32,14 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/decline")) return views[now];
       if (path.endsWith("/tryout")) return (now = "own-tryouts"), views[now];
       if (path.endsWith("/next-season")) return (now = "next-season"), views[now];
+      if (path.endsWith("/say")) {
+        const v = structuredClone(views[now]) as { career: { messages: unknown[]; events: { answer: number | null }[] }; counted?: number | null };
+        const b = body as { chan: string; text: string; event: number | null };
+        v.career.messages.push({ n: 999, chan: b.chan, who: "you", key: "talk.raw", args: { text: b.text }, night: "" });
+        if (b.event !== null) v.career.events[b.event].answer = 0;
+        v.counted = b.event === null ? null : 0;
+        return (views[now] = v);
+      }
       if (path.endsWith("/worlds")) return (now = (body as { what: string }).what === "go" ? "worlds-veto" : now), views[now];
       if (path.endsWith("/level")) {
         const v = structuredClone(views[now]) as { career: { league: { level: string } } };
@@ -323,4 +331,32 @@ test("the World Finals: invited, going, the groups and the map veto", async ({ p
   await page.locator(".career-veto").getByRole("button", { name: "Strike de_nuke" }).click();
   expect(c.posts.some(([p, b]) => p.endsWith("/worlds") && (b as { what: string; map: string }).map === "de_nuke")).toBe(true);
   expect(await noSideScroll(page)).toBe(true);
+});
+
+test("with AI Conversation on: type your own answer in the Locker room", async ({ page }) => {
+  const views = VIEWS();
+  (views["after-scrim"] as { talk?: boolean }).talk = true;
+  const c = career(views, "after-scrim");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Locker room").click();
+  const input = page.getByRole("textbox", { name: "Or type your own answer" });
+  await expect(input).toBeVisible();
+  // the written choices are still there beside it
+  await expect(page.locator(".career-irc-choice").first()).toBeVisible();
+  await input.fill("you're a legend, thanks");
+  await page.getByRole("button", { name: "Send" }).click();
+  const sent = c.posts.find(([p]) => p.endsWith("/say"));
+  expect(sent?.[1]).toMatchObject({ text: "you're a legend, thanks" });
+  expect(((sent?.[1] as { labels: string[] }).labels ?? []).length).toBeGreaterThan(1);
+  await expect(page.getByText(/^Counted as:/)).toBeVisible();
+  await expect(page.locator(".career-irc-line.you").last()).toContainText("you're a legend, thanks");
+  await shot(page, "talk");
+});
+
+test("without AI Conversation: no typing, nothing locked or missing", async ({ page }) => {
+  const c = career(VIEWS(), "after-scrim");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Locker room").click();
+  await expect(page.locator(".career-irc-type")).toHaveCount(0);
+  await expect(page.getByText(/requires|AI Conversation/i)).toHaveCount(0);
 });
