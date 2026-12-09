@@ -94,12 +94,12 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
     let a = json!({"name": p.name});
     // how it happened
     if told {
-        super::story::say(c, who, "you", "kick.tell.you", a.clone(), &night);
-        super::story::say(c, who, who, "kick.tell.him", a.clone(), &night);
-        super::story::say(c, "#clan", "*", "kick.tell.clan", a.clone(), &night);
+        super::story::say(c, who, "you", "kick.irc.tellYou", a.clone(), &night);
+        super::story::say(c, who, who, "kick.irc.tellHim", a.clone(), &night);
+        super::story::say(c, "#clan", "*", "kick.irc.tellClan", a.clone(), &night);
     } else {
-        super::story::say(c, "#clan", "*", "kick.topic", a.clone(), &night);
-        super::story::say(c, "#clan", who, "kick.findsOut", a.clone(), &night);
+        super::story::say(c, "#clan", "*", "kick.irc.topic", a.clone(), &night);
+        super::story::say(c, "#clan", who, "kick.irc.findsOut", a.clone(), &night);
     }
     // the clan
     let dragging = super::people::form(&p) < 0.85 || p.morale <= -2;
@@ -112,7 +112,7 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
         super::story::remember(c, m, "memories.kickedMate", a.clone(), d, &night);
     }
     if let Some(m) = close.first() {
-        super::story::say(c, "#clan", m, if told { "kick.mateSad" } else { "kick.mateAngry" }, a.clone(), &night);
+        super::story::say(c, "#clan", m, if told { "kick.irc.mateSad" } else { "kick.irc.mateAngry" }, a.clone(), &night);
     }
     if dragging {
         let rest: Vec<String> = c.players.iter().filter(|q| q.clan == c.clan.id && q.id != who && !close.contains(&q.id)).map(|q| q.id.clone()).collect();
@@ -122,7 +122,7 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
             }
         }
         if let Some(r) = rest.first() {
-            super::story::say(c, "#clan", r, "kick.relieved", a.clone(), &night);
+            super::story::say(c, "#clan", r, "kick.irc.relieved", a.clone(), &night);
         }
     }
     // his fate
@@ -146,9 +146,9 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
         q.extra.remove("askedToSit");
         q.extra.insert("grudge".into(), json!({"clan": me, "site": site, "done": done, "season": season, "year": year}));
         let clan = c.clan_name(&to);
-        super::story::say(c, "#find-a-scrim", who, "kick.joined", json!({"clan": clan}), &night);
+        super::story::say(c, "#find-a-scrim", who, "kick.irc.joined", json!({"clan": clan}), &night);
         let lead = super::story::voice(c, "celery", "lead");
-        super::story::say(c, "#clan", &lead, "kick.traitor", json!({"name": p.name, "clan": clan}), &night);
+        super::story::say(c, "#clan", &lead, "kick.irc.traitor", json!({"name": p.name, "clan": clan}), &night);
         "revenge"
     } else {
         let q = c.player_mut(who).expect("him");
@@ -156,7 +156,7 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
         q.bench = false;
         q.extra.remove("askedToSit");
         q.extra.insert("left".into(), json!({"season": season, "year": year, "why": "kicked"}));
-        super::story::say(c, "#clan", "*", "kick.gone", a.clone(), &night);
+        super::story::say(c, "#clan", "*", "kick.irc.gone", a.clone(), &night);
         "gone"
     };
     super::tryouts::fill_starters(c);
@@ -240,7 +240,7 @@ pub fn taunts(c: &mut Career) {
         }
         t[&key] = json!(true);
         let line = roll(c, &key) % 3;
-        super::story::say(c, "#find-a-scrim", &id, &format!("kick.taunt.{line}"), json!({"map": n.map}), "");
+        super::story::say(c, "#find-a-scrim", &id, &format!("kick.irc.taunt.{line}"), json!({"map": n.map}), "");
     }
 }
 
@@ -265,8 +265,8 @@ mod tests {
         let close = mates(&c, &p);
         let before: Vec<i8> = close.iter().map(|m| c.player(m).unwrap().feel).collect();
         let fate = kick(&mut c, &id, false).unwrap();
-        assert!(c.messages.iter().any(|m| m.key == "kick.topic"));
-        assert!(c.messages.iter().any(|m| m.key == "kick.findsOut" && m.who == id));
+        assert!(c.messages.iter().any(|m| m.key == "kick.irc.topic"));
+        assert!(c.messages.iter().any(|m| m.key == "kick.irc.findsOut" && m.who == id));
         for (m, b) in close.iter().zip(before) {
             assert_eq!(c.player(m).unwrap().feel, (b - 2).clamp(-5, 5), "untold costs two with his mates");
         }
@@ -322,8 +322,8 @@ mod tests {
         assert_eq!(him.clan, rival, "to your rival");
         assert!(!him.bench, "he starts for them");
         assert_eq!(super::super::season::five(&c, &rival).iter().filter(|p| p.id == id).count(), 1);
-        assert!(c.messages.iter().any(|m| m.key == "kick.joined" && m.chan == "#find-a-scrim"));
-        assert!(c.messages.iter().any(|m| m.key == "kick.traitor"));
+        assert!(c.messages.iter().any(|m| m.key == "kick.irc.joined" && m.chan == "#find-a-scrim"));
+        assert!(c.messages.iter().any(|m| m.key == "kick.irc.traitor"));
         let (site, w) = knows(&c, &rival).unwrap();
         assert_eq!(site, 1, "B");
         assert!(w > 0.99);
@@ -348,7 +348,7 @@ mod tests {
         taunts(&mut c);
         let next = c.next_night().map(|n| n.vs.clone());
         if next.as_deref() == Some(rival.as_str()) {
-            assert_eq!(c.messages.iter().filter(|m| m.key.starts_with("kick.taunt.")).count(), 1);
+            assert_eq!(c.messages.iter().filter(|m| m.key.starts_with("kick.irc.taunt.")).count(), 1);
         }
     }
 

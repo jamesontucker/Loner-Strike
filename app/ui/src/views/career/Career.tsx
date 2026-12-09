@@ -792,6 +792,8 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
   const lines = c.messages.filter((m) => m.chan === chan && (m.n <= shownUpTo || m.who === "you"));
   const here = pending.find(({ e }) => e.chan === chan);
   const people = c.players.filter((p) => p.clan === c.clan.id);
+  // (those who left or were kicked: greyed out at the bottom of the list)
+  const former = c.players.filter((p) => p.clan !== c.clan.id && (p.left || (p.grudge && p.grudge.clan === c.clan.id)));
   const shown = c.players.find((p) => p.id === (who ?? here?.e.who ?? (chan.startsWith("#") ? people[0]?.id : chan)));
   const answer = (index: number, choice: number) =>
     run(`career:answer:${c.id}`, async () => {
@@ -875,8 +877,11 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
           {people.map((p) => (
             <button key={p.id} type="button" className="career-irc-nick" aria-pressed={shown?.id === p.id} onClick={() => setWho(p.id)}>{p.name}</button>
           ))}
+          {former.map((p) => (
+            <button key={p.id} type="button" className="career-irc-nick former" aria-pressed={shown?.id === p.id} title={p.grudge ? t("kick.nowIn", { clan: c.others.find((o) => o.id === p.clan)?.name ?? p.clan }) : t("kick.left")} onClick={() => setWho(p.id)}>{p.name}</button>
+          ))}
         </div>
-        {shown ? <Person p={shown} /> : <p className="muted">{t("locker.pick")}</p>}
+        {shown ? <Person p={shown} c={c} setView={setView} /> : <p className="muted">{t("locker.pick")}</p>}
       </aside>
     </div>
   );
@@ -916,12 +921,26 @@ function memoryText(m: { key: string; args: Record<string, unknown>; count: numb
   return m.count > 1 ? tr("career:locker.times", { text, count: m.count }) : text;
 }
 
-function Person({ p }: { p: Player }) {
+function Person({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View) => void }) {
   const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const [kicking, setKicking] = useState(false);
   const memories = [...p.memories].reverse();
+  const ours = p.clan === c.clan.id;
+  const key = `career:kick:${c.id}`;
+  const kick = (told: boolean) =>
+    run(key, async () => {
+      const v = await postJson<(View & { kicked?: { fate: string } }) | Fail>(`/api/career/${encodeURIComponent(c.id)}/kick`, { player: p.id, told }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setKicking(false);
+      setView(v);
+      toast(t(v.kicked?.fate === "revenge" ? "kick.wentRevenge" : "kick.wentGone", { name: p.name }));
+    }, t("kick.kicking"));
   return (
     <div className="career-person">
       <h3>{p.name}</h3>
+      {!ours && <p className="muted">{p.grudge ? t("kick.nowIn", { clan: c.others.find((o) => o.id === p.clan)?.name ?? p.clan }) : t("kick.left")}</p>}
       <p className="career-pos">{t(`lineup.pos.${p.pos}`)}</p>
       <p className="muted">{t(`bios.${p.id}`)}</p>
       <p className="career-player-feel"><span>{t("lineup.feel")}</span> <Mood feel={p.feel} /></p>
@@ -938,6 +957,20 @@ function Person({ p }: { p: Player }) {
         </ol>
       ) : (
         <p className="muted">{t("locker.noMemories")}</p>
+      )}
+      {ours && !kicking && (
+        <button type="button" className="link inline danger" onClick={() => setKicking(true)}>{t("kick.open", { name: p.name })}</button>
+      )}
+      {ours && kicking && (
+        <div className="career-kick" role="group" aria-label={t("kick.open", { name: p.name })}>
+          <p>{t("kick.how", { name: p.name })}</p>
+          <div className="row">
+            <BusyButton className="btn danger" busy={busy(key)} label={t("kick.tell")} busyLabel={t("kick.kicking")} onClick={() => kick(true)} />
+            <button type="button" className="btn danger" disabled={busy(key)} onClick={() => kick(false)}>{t("kick.topic")}</button>
+            <button type="button" className="btn" disabled={busy(key)} onClick={() => setKicking(false)}>{t("first.cancel")}</button>
+          </div>
+          <p className="muted">{t("kick.note")}</p>
+        </div>
       )}
     </div>
   );

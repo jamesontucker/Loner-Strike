@@ -36,6 +36,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/replay")) return (now = "after-scrim"), views[now];
       if (path.endsWith("/transfer")) return { ok: true, file: { format: "lscareer", transfer: "ab12" } };
       if (path.endsWith("/go-on")) return (now = "next-season"), views[now];
+      if (path.endsWith("/kick")) return (now = "kicked"), { ...(views.kicked as object), kicked: { player: "leek", fate: "revenge" } };
       if (path.endsWith("/pace")) {
         const b = body as { what: string; on?: boolean };
         const v = structuredClone(views[now]) as { career: { nights: { id: string; auto?: boolean }[] }; clock: { pace: string; asked: number; discord?: boolean; lost: unknown } };
@@ -74,7 +75,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -626,4 +627,28 @@ test("Real time: a no-show is a forfeit", async ({ page }) => {
   await expect(page.locator(".career-hero")).toContainText("never played");
   await expect(page.getByRole("heading", { name: "Scoreboard" })).toHaveCount(0);
   await shot(page, "clock-noshow");
+});
+
+test("kicking a clan member from the Locker room: how he finds out, then he's back in another clan", async ({ page }) => {
+  const c = career(VIEWS(), "answered");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Locker room").click();
+  await page.locator(".career-irc-nicks").getByRole("button", { name: "Leek" }).click();
+  await page.getByRole("button", { name: "Kick Leek from the clan…" }).click();
+  const how = page.getByRole("group", { name: "Kick Leek from the clan…" });
+  await expect(how).toContainText("How does Leek find out?");
+  await shot(page, "kick-ask");
+  await how.getByRole("button", { name: "Just change the topic" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/kick", { player: "leek", told: false }]);
+  await expect(page.getByText("Leek is gone. And already talking in #find-a-scrim.")).toBeVisible();
+  const former = page.locator(".career-irc-nick.former");
+  await expect(former).toHaveText(["Leek"]);
+  await former.click();
+  await expect(page.locator(".career-person")).toContainText("Plays for Night Shift now.");
+  await expect(page.getByRole("button", { name: /Kick Leek/ })).toHaveCount(0);
+  await page.locator(".career-irc-chans").getByRole("button", { name: /find-a-scrim/ }).click();
+  await expect(page.locator(".career-irc-log")).toContainText("i know how you play");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "kick-revenge");
 });

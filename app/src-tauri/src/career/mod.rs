@@ -2090,6 +2090,15 @@ mod tests {
         finish_night(&mut missed, &n, pace::no_show(&n));
         pace::after_no_show(&mut missed, &n);
         put("realtime-noshow", view(&missed, None));
+        // kicked: Leek (a hothead star, kicked by the topic) back for revenge in Night Shift
+        let mut kicked = c.clone();
+        {
+            let p = kicked.player_mut("leek").unwrap();
+            p.stats.aggression = 95;
+            p.feel = -4;
+        }
+        assert_eq!(kick::kick(&mut kicked, "leek", false).unwrap(), "revenge");
+        put("kicked", view(&kicked, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }

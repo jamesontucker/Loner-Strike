@@ -24,6 +24,9 @@ export type Player = {
   tryout?: { k: number; d: number; hs: number; rounds: number; score: [number, number] };
   bench: boolean;
   memories: Memory[];
+  /** left your clan (people.rs, kick.rs), or back for revenge in another clan (kick.rs) */
+  left?: { season: string; year: number; why: string };
+  grudge?: { clan: string; site: number | null; season: string; year: number };
 };
 export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[] };
 export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };

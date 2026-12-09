@@ -315,3 +315,9 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-realtime .grow { flex: 1; min-width: 200px; }
 .career-realtime input[type="password"] { width: 100%; }
 .career-clock .link { align-self: flex-start; }
+
+/* Kicking (kick.rs) */
+.career-irc-nick.former { color: var(--bone-faint); opacity: .6; text-decoration: line-through; }
+.career-kick { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.career-kick p { margin: 0; }
+.career-person .link.danger { color: var(--danger); align-self: flex-start; margin-top: 10px; }

@@ -724,7 +724,10 @@
     "nightMatchWon": "Beat {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
     "nightMatchLost": "Lost to {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
     "nightMatchTied": "Drew with {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
-    "youCarried": "You dropped {{k}} on {{vsName}}. The boss can play"
+    "youCarried": "You dropped {{k}} on {{vsName}}. The boss can play",
+    "kickedMate": "You kicked {{name}}, his duo",
+    "kickedTold": "You kicked him out. At least you told him",
+    "kickedUntold": "You kicked him out by changing the topic"
   },
   "errors": {
     "unreachable": "Loner-Strike didn't answer. Is the app still running?"
@@ -1172,5 +1175,35 @@
     "discordRemoved": "No more Discord reminders.",
     "noShows_one": "{{count}} no-show this career.",
     "noShows_other": "{{count}} no-shows this career."
+  },
+  "kick": {
+    "open": "Kick {{name}} from the clan…",
+    "how": "How does {{name}} find out?",
+    "tell": "Tell him first",
+    "topic": "Just change the topic",
+    "note": "Telling him is kinder: his friends take it better, and he's less likely to hold a grudge. Some kicked players are never seen again. Some join another clan in your league, and remember everything, including your strats.",
+    "kicking": "Kicking…",
+    "wentGone": "{{name}} is gone.",
+    "wentRevenge": "{{name}} is gone. And already talking in #find-a-scrim.",
+    "left": "Not in the clan anymore.",
+    "nowIn": "Plays for {{clan}} now.",
+    "irc": {
+      "tellYou": "hey. this is hard to say but we're going a different way. you're out. sorry man",
+      "tellHim": "wow. ok. after everything. fine",
+      "tellClan": "*** {{name}} has been removed from the clan roster",
+      "topic": "*** topic changed: roster: everyone but {{name}}. tryouts sunday",
+      "findsOut": "uh. did i just get kicked by TOPIC? seriously?",
+      "mateSad": "that sucks. he was my duo",
+      "mateAngry": "you didn't even tell him? that's cold",
+      "relieved": "honestly it was time",
+      "joined": "just joined {{clan}}. see you on the server. i know how you play",
+      "traitor": "{{name}} joined {{clan}}. traitor",
+      "gone": "*** {{name}} set away: 'retired. gg'",
+      "taunt": {
+        "0": "can't wait for {{map}}. i know every call you're about to make",
+        "1": "still running the same stuff? we'll be ready",
+        "2": "tell your entry i said hi. he still peeks the same corner"
+      }
+    }
   }
 }
