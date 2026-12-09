@@ -800,6 +800,48 @@ async fn api_worlds(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     .await
 }
 
+/// The whole career as one file (save.rs export)
+async fn api_export(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || match load(&id) {
+        Ok(c) => ok(save::export(&save::dir(&c.id), &c)),
+        Err(e) => err(e),
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct ImportCareerReq {
+    text: String,
+}
+
+/// A career file into this app, under a new id (its game must be the one you're playing to play it)
+async fn api_import_career(headers: HeaderMap, Json(req): Json<ImportCareerReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let id = fresh_id(&save::root());
+        let (c, journal) = match save::import(&req.text, &id) {
+            Ok(v) => v,
+            Err(e) => return err(e),
+        };
+        let dir = save::dir(&id);
+        if let Err(e) = save::save_to(&dir, &c) {
+            return err(e);
+        }
+        for j in journal {
+            save::journal(&dir, j);
+        }
+        save::journal(&dir, json!({"at": now(), "what": "imported"}));
+        ok(view(&c, None))
+    })
+    .await
+}
+
 /// Your clan as a .lsroster file (rosters.rs)
 async fn api_roster(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
@@ -1293,6 +1335,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/worlds", post(api_worlds))
         .route("/api/career/:id/say", post(api_say))
         .route("/api/career/:id/roster", get(api_roster))
+        .route("/api/career/:id/export", get(api_export))
+        .route("/api/career/import", post(api_import_career))
         .route("/api/career/:id/import", post(api_import))
         .route("/api/career/:id/delete", post(api_delete))
 }

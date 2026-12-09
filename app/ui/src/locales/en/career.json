@@ -26,7 +26,10 @@
     "ownStart": "Make the clan",
     "cancel": "Cancel",
     "orRoster": "Or bring a clan someone made: a .lsroster file, as your starting clan.",
-    "roster": "Start with a roster file"
+    "roster": "Start with a roster file",
+    "orImport": "Or carry on a career from another computer: a .lscareer file.",
+    "import": "Import a career file",
+    "imported": "Career imported."
   },
   "header": {
     "when": "{{season}} {{year}}, week {{week}}",
@@ -40,7 +43,9 @@
     "deleted": "Career deleted.",
     "deleting": "Deleting…",
     "exportRoster": "Export your clan as a roster",
-    "exported": "Saved your clan as a roster file."
+    "exported": "Saved your clan as a roster file.",
+    "exportCareer": "Export this career",
+    "exportedCareer": "Saved the career as one file. Recordings stay on this computer."
   },
   "tabs": {
     "label": "Career",

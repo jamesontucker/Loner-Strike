@@ -372,6 +372,38 @@ pub fn journal(folder: &Path, entry: Value) {
 }
 
 /// Every career on this computer, newest played first (from the folders: no index to go stale)
+/// A whole career as one file to keep or move to another computer: the state and its journal
+/// (recordings stay where they are: they're referenced by name)
+pub fn export(folder: &Path, c: &Career) -> Value {
+    let journal: Vec<Value> = std::fs::read_to_string(folder.join("journal.jsonl")).unwrap_or_default().lines().filter_map(|l| serde_json::from_str(l).ok()).collect();
+    serde_json::json!({"format": "lscareer", "version": VERSION, "career": serde_json::to_value(c).unwrap_or_default(), "journal": journal})
+}
+
+/// A career file back as a career (under a new id) and its journal lines; never a newer version
+pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
+    let bad = || crate::i18n::Msg::new("career.badCareerFile", "That isn't a Loner-Strike career file.").en();
+    if text.len() > 32 << 20 {
+        return Err(bad());
+    }
+    let v: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|_| bad())?;
+    if v["format"] != "lscareer" {
+        return Err(bad());
+    }
+    if v["version"].as_u64().unwrap_or(0) > VERSION as u64 {
+        return Err(crate::i18n::Msg::new("career.newerFile", "That career was saved by a newer Loner-Strike. Update the app to open it.").en());
+    }
+    let mut c: Career = serde_json::from_value(v["career"].clone()).map_err(|_| bad())?;
+    c.id = id.into();
+    // (a night that was on when it was saved isn't on here)
+    for n in c.nights.iter_mut().filter(|n| n.state == "playing" || n.state == "simulating") {
+        n.state = "stopped".into();
+    }
+    if let Some(s) = c.league.as_mut() {
+        s.running = None;
+    }
+    Ok((c, v["journal"].as_array().cloned().unwrap_or_default()))
+}
+
 pub fn list_in(root: &Path) -> Vec<Career> {
     let mut out: Vec<Career> = std::fs::read_dir(root)
         .into_iter()
@@ -396,6 +428,27 @@ mod tests {
         let d = std::env::temp_dir().join(format!("ls-career-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         d
+    }
+
+    #[test]
+    fn a_career_as_one_file_and_back() {
+        let dir = std::env::temp_dir().join(format!("ls-career-export-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut c = super::super::new_career("c-exp", "cstrike", 1);
+        c.night_mut("scrim1").unwrap().state = "playing".into();
+        save_to(&dir, &c).unwrap();
+        journal(&dir, serde_json::json!({"what": "new"}));
+        let file = export(&dir, &c);
+        let (back, j) = import(&file.to_string(), "c-imp").unwrap();
+        assert_eq!(back.id, "c-imp");
+        assert_eq!(back.night("scrim1").unwrap().state, "stopped", "not on here");
+        assert_eq!(back.players, c.players);
+        assert_eq!(j.len(), 1);
+        let mut newer = file.clone();
+        newer["version"] = serde_json::json!(VERSION + 1);
+        assert!(import(&newer.to_string(), "x").is_err());
+        assert!(import("{}", "x").is_err());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

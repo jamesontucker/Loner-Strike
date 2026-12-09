@@ -114,6 +114,18 @@ export default function Career() {
       void loadList();
     }, t("first.starting"));
   const [creating, setCreating] = useState(false);
+  /** a career file (Export this career) back into the app */
+  const importCareer = (text: string) =>
+    run("career:new", async () => {
+      const r = await postJson<View | { ok: false; error: string }>("/api/career/import", { text }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("first.imported"));
+      setCreating(false);
+      setView(r);
+      setTab("week");
+      setId(r.career.id);
+      void loadList();
+    }, t("first.starting"));
 
   if (!list) {
     return (
@@ -123,7 +135,7 @@ export default function Career() {
       </div>
     );
   }
-  if (!list.length || creating) return <FirstTime start={start} busy={busy("career:new")} cancel={list.length ? () => setCreating(false) : undefined} />;
+  if (!list.length || creating) return <FirstTime start={start} importCareer={importCareer} busy={busy("career:new")} cancel={list.length ? () => setCreating(false) : undefined} />;
   if (!view) {
     return (
       <div className="stack career">
@@ -160,7 +172,7 @@ const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru
 
 /** The first page: start with Basement Heroes, or make your own clan (name, tag and its style,
  *  home region, crest colors) and hold tryouts */
-function FirstTime({ start, busy, cancel }: { start: (own?: NewClan | { roster: string }) => void; busy: boolean; cancel?: () => void }) {
+function FirstTime({ start, importCareer, busy, cancel }: { start: (own?: NewClan | { roster: string }) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
@@ -179,6 +191,10 @@ function FirstTime({ start, busy, cancel }: { start: (own?: NewClan | { roster: 
           <p>{t("first.clan")}</p>
           <p>{t("first.nights")}</p>
           <BusyButton className="btn primary career-big" busy={busy} label={t("first.start")} busyLabel={t("first.starting")} onClick={() => start()} />
+          <p className="muted career-or">{t("first.orImport")}</p>
+          <div className="row">
+            <FilePick label={t("first.import")} accept=".lscareer,.json" disabled={busy} onText={importCareer} />
+          </div>
         </section>
         <section className="panel career-first-choice">
           <h2>{t("first.ownTitle")}</h2>
@@ -239,6 +255,12 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
   const ask = useConfirm();
   const toast = useToast();
   const { run, busy } = useActions();
+  const exportCareer = async () => {
+    const r = await getJson<Record<string, unknown> | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/export`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+    if (failed(r)) return toast(r.error, true);
+    saveFile(`${c.clan.tag.replace(/[^A-Za-z0-9_-]/g, "") || "career"}-${c.season}${c.year}.lscareer`, r);
+    toast(t("header.exportedCareer"));
+  };
   const exportRoster = async () => {
     const r = await getJson<Record<string, unknown> | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/roster`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
     if (failed(r)) return toast(r.error, true);
@@ -274,6 +296,7 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
           { items: [
             { label: t("header.newCareer"), on: start, busy: busy("career:new"), busyLabel: t("first.starting") },
             { label: t("header.exportRoster"), on: () => void exportRoster() },
+            { label: t("header.exportCareer"), on: () => void exportCareer() },
             { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy("career:delete"), busyLabel: t("header.deleting") },
           ] },
         ]}
