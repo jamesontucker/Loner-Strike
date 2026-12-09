@@ -1959,7 +1959,12 @@ mod tests {
         c.night_mut("scrim1").unwrap().note = "the hidden server closed".into();
         let n = ready_to_start(&mut c, "scrim1", "skip", true).unwrap();
         assert_eq!((n.so_far.as_ref(), n.starts, n.note.as_str()), (Some(&so), 2, ""));
+        // (Standard: it only goes on; Relaxed: it can start over and the rounds go)
+        assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
+        assert!(c.night("scrim1").unwrap().so_far.is_some());
+        c.consequences = "relaxed".into();
         assert!(ready_to_start(&mut c, "scrim1", "play", false).unwrap().so_far.is_none());
+        c.consequences = "standard".into();
         // the Locker room first, and one night with bots at a time
         c.events.push(save::Event { id: "poach".into(), ..Default::default() });
         assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
