@@ -373,6 +373,21 @@ mod tests {
         assert!(sign(&mut c, "t6").is_err(), "full");
     }
 
+    /// A tryout night's files for the bench (as a skipped one: him and another candidate against
+    /// two of Sauna Rush): `LS_CAREER_OUT=<dir> cargo test career_tryout_files -- --ignored`
+    #[test]
+    #[ignore]
+    fn career_tryout_files() {
+        let out = std::path::PathBuf::from(std::env::var("LS_CAREER_OUT").expect("LS_CAREER_OUT"));
+        let mut c = own();
+        let id = tryout_night(&mut c, "t3").unwrap();
+        c.night_mut(&id).unwrap().how = "skip".into();
+        c.night_mut(&id).unwrap().starts = 1;
+        let n = c.night(&id).unwrap().clone();
+        let d = out.join("tryout");
+        println!("{}", super::super::night::write_files(&d, &d.join("data"), &c, &n).unwrap());
+    }
+
     #[test]
     fn a_tryout_night_is_the_next_night_and_shows_him() {
         let mut c = own();
