@@ -138,7 +138,7 @@ test("the result: score, player of the match, rounds, scoreboards, what it chang
   const [us, them] = match.score;
   await expect(page.locator(".career-hero h1")).toHaveText(us > them ? "Victory" : us < them ? "Defeat" : "Draw");
   await expect(page.locator(".career-hero-score")).toHaveText(`${us} : ${them}`);
-  await expect(page.locator(".career-round")).toHaveCount(match.log.length);
+  await expect(page.locator(".career-rounds .career-round")).toHaveCount(match.log.length);
   await expect(page.locator(".career-board")).toHaveCount(2);
   await expect(page.locator(".career-board").first().locator("tbody tr")).toHaveCount(match.teams[0].length);
   await expect(page.locator(".career-potm b")).not.toBeEmpty();
