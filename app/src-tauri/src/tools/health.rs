@@ -2907,8 +2907,10 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
         let map = var("LS_SIM_MAP").unwrap_or_else(|| "de_dust2".into());
         let mode = var("LS_SIM_MODE").unwrap_or_else(|| "classic".into());
         let num = |k: &str, d: u32| var(k).and_then(|v| v.parse().ok()).unwrap_or(d);
-        let game = "cstrike";
-        let mf = super::super::mapinfo::MapFile { name: map.clone(), bsp: hl.join(game).join("maps").join(format!("{map}.bsp")), game: game.into(), hl: hl.clone(), czero: false };
+        // (LS_SIM_GAME=czero: a Condition Zero server)
+        let game_name = var("LS_SIM_GAME").filter(|g| g == "czero").unwrap_or_else(|| "cstrike".into());
+        let game = game_name.as_str();
+        let mf = super::super::mapinfo::MapFile { name: map.clone(), bsp: hl.join(game).join("maps").join(format!("{map}.bsp")), game: game.into(), hl: hl.clone(), czero: game == "czero" };
         let (nav, lsv) = nav_files(&hl, &mf);
         let kind = if cfg!(windows) { "windows" } else if cfg!(target_os = "macos") { "crossover" } else { "linux" };
         let client = crate::steam::Install { hl: hl.clone(), kind: kind.into(), bottle: None, games: vec![game.into()], dedicated: false };
