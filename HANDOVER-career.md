@@ -23,7 +23,7 @@ Fixtures come from the ignored Rust test `career_ui_fixtures` and are committed 
 | 8 | Your role (Player-captain/Manager-coach, starting position, who calls; caller tells your spot, rotations; suggest vs overrule; record + reactions) | role.rs + brain + gm_scrim/gm_tactics | done, green; bench saw `finish ... caller="Celery"` |
 | 9 | Practice ("knows it" per player/plan, dry runs, practice matches vs a style, leaks, per-plan record) | knows.rs + brain + gm_scrim | done, green; bench dry run: 0 kills, plans walked, meetings timed out at knows 20 |
 | 10 | Era years (MR12 until winter 2004, map pool by year, retirements + new talent, 2007 finale: legacy, Hall of Fame, keep going or new career with carry-overs, world codes) | era.rs | built; last run had only the finale/hall test failing for a test-harness reason, fixed (split tests) at `60b9c3733`+; **not yet seen green** |
-| 11 | Overlay + phone | overlay.rs (new, crate root), App.tsx OVERLAY, gm_extras `/overlay` + `ls_overlay`, CareerCalls box, `/api/career/:id/call` | built; run at `8495e6b70` was in progress (TS fix + exact test names); Rust tests outside the career filter: `F:\ls-career\ct2.cmd` (overlay + mcp::routes) queued after it |
+| 11 | Overlay + phone | overlay.rs (new, crate root), App.tsx OVERLAY, gm_extras `/overlay` + `ls_overlay`, CareerCalls box, `/api/career/:id/call` | green at `8495e6b70`: cargo 96, Playwright 90, overlay 2 + mcp::routes 9 (era tests green there too) |
 | 12 | Coach v2 ("why did we lose round N", AI phrasing when AI Conversation is up) | coach::why, `/api/career/:id/why`, WhyRound | committed `098375fab`, **not yet run**; translations deliberately left for last (user: once copy is stable) |
 
 ## Tested vs needs a real game (a person in it)
@@ -40,7 +40,8 @@ Fixtures come from the ignored Rust test `career_ui_fixtures` and are committed 
 | 07008c42 | bot_ls_plans_file | mp-plans1.dll | built earlier |
 | 22859369 | bot_ls_caller, bot_ls_you_kind, ls_you_*, ls_call_*, "you" in LS_PLANROUND | mp-calls1.dll | built |
 | b145cad7 | bot_ls_knows + knows effects, ls_plan_rec_* | mp-practice1.dll | built |
-| 705b28a3 | bot_ls_dryrun (no bot sees an enemy) | **not built yet** | built (current cs.so) |
+| 705b28a3 | bot_ls_dryrun (no bot sees an enemy) | in mp-tac1.dll | built |
+| fbc114fc..1cefa0e9 | the Tactics agent's proven CT fixes, cherry-picked (805f766e, 6cd3b8ba, 08490942, 7a1c50fa, 45c43c05; stack commits left out) | mp-tac1.dll (building at handover) | ~/career-brain/rebuild.sh (queued at handover) |
 Windows build: `F:\ls-career-brain\rgb.cmd <name>` via `F:\ls-career\bg.ps1` (bundle `rgc.bundle` of career-plans first).
 Linux: copy changed .cpp files into `~/career-brain/rgd/regamedll/dlls/bot/`, run `~/career-brain/bld.sh` (writes build/make.rc).
 The Tactics agent's CT-hold fixes on ls-120plans are still to cherry-pick into career-plans when they say "proven".
