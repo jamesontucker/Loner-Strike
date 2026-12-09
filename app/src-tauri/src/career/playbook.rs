@@ -51,6 +51,9 @@ pub struct Graph {
     slow: Vec<bool>,
     next: Vec<Vec<usize>>,
     cells: HashMap<(i32, i32), Vec<usize>>,
+    /// areas one can walk to from the spawns (`keep_reachable`): a stop is only ever put on those,
+    /// never on a box top or a ledge island the bots can't get to
+    reach: Vec<bool>,
 }
 
 /// A way from one point to another: its corners and length (`broken`: no way, a straight line)
@@ -79,7 +82,7 @@ impl Ord for Open {
 impl Graph {
     pub fn new(nav: &Nav) -> Graph {
         let index: HashMap<u32, usize> = nav.areas.iter().enumerate().map(|(i, a)| (a.id, i)).collect();
-        let mut g = Graph { boxes: vec![], z: vec![], mid: vec![], slow: vec![], next: vec![], cells: HashMap::new() };
+        let mut g = Graph { boxes: vec![], z: vec![], mid: vec![], slow: vec![], next: vec![], cells: HashMap::new(), reach: vec![] };
         for (i, a) in nav.areas.iter().enumerate() {
             let (x0, x1) = (a.lo[0].min(a.hi[0]), a.lo[0].max(a.hi[0]));
             let (y0, y1) = (a.lo[1].min(a.hi[1]), a.lo[1].max(a.hi[1]));
@@ -98,7 +101,30 @@ impl Graph {
             n.dedup();
             g.next.push(n);
         }
+        g.reach = vec![true; g.boxes.len()];
         g
+    }
+
+    /// Only the areas walkable from these points count from now on (the spawns: what isn't joined
+    /// to them, a box top or a ledge, is left out)
+    pub fn keep_reachable(&mut self, from: &[[f32; 3]]) {
+        let n = self.boxes.len();
+        let mut seen = vec![false; n];
+        let mut todo: Vec<usize> = from.iter().filter_map(|p| self.area_at(p[0], p[1], Some(p[2]))).collect();
+        for &i in &todo {
+            seen[i] = true;
+        }
+        while let Some(u) = todo.pop() {
+            for &v in &self.next[u] {
+                if !seen[v] {
+                    seen[v] = true;
+                    todo.push(v);
+                }
+            }
+        }
+        if seen.iter().any(|&x| x) {
+            self.reach = seen;
+        }
     }
 
     fn floor(&self, i: usize, x: f32, y: f32) -> f32 {
@@ -112,7 +138,7 @@ impl Graph {
     fn areas_at(&self, x: f32, y: f32) -> Vec<usize> {
         self.cells
             .get(&((x / CELL).floor() as i32, (y / CELL).floor() as i32))
-            .map(|l| l.iter().copied().filter(|&i| { let b = self.boxes[i]; x >= b[0] && y >= b[1] && x <= b[2] && y <= b[3] }).collect())
+            .map(|l| l.iter().copied().filter(|&i| { let b = self.boxes[i]; self.reach[i] && x >= b[0] && y >= b[1] && x <= b[2] && y <= b[3] }).collect())
             .unwrap_or_default()
     }
 
@@ -135,6 +161,9 @@ impl Graph {
             return best;
         }
         for (i, b) in self.boxes.iter().enumerate() {
+            if !self.reach[i] {
+                continue;
+            }
             let dx = (b[0] - x).max(0.0).max(x - b[2]);
             let dy = (b[1] - y).max(0.0).max(y - b[3]);
             let d = dx * dx + dy * dy + z.map_or(0.0, |z| (self.mid[i] - z).abs() * 0.01);
@@ -618,6 +647,15 @@ mod tests {
         assert_eq!(along(&[[0.0, 0.0], [10.0, 0.0], [10.0, 10.0]], 15.0), [10.0, 5.0]);
         // a point off the nav snaps onto it
         assert_eq!(g.snap(-50.0, 100.0, None)[0], 0.0);
+        // an island nobody can walk to is never snapped to
+        let mut n2 = nav();
+        let id = n2.areas.len() as u32 + 100;
+        n2.areas.push(Area { id, attr: 0, lo: [1000.0, 900.0, 160.0], hi: [1100.0, 1000.0, 160.0], ne_z: 160.0, sw_z: 160.0, conns: Default::default(), hiding: vec![], approach: vec![], encounters: vec![], place: 0 });
+        let mut g2 = Graph::new(&n2);
+        assert_eq!(g2.snap(1050.0, 950.0, Some(160.0))[2], 160.0, "before: the island");
+        g2.keep_reachable(&[[100.0, 1000.0, 0.0]]);
+        let p = g2.snap(1050.0, 950.0, Some(160.0));
+        assert!(p[2] == 0.0 && !(p[0] >= 1000.0 && p[0] <= 1100.0 && p[1] >= 900.0 && p[1] <= 1000.0), "{p:?}");
     }
 
     #[test]

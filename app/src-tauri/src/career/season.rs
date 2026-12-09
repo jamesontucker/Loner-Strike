@@ -154,8 +154,9 @@ pub fn next_opponent(c: &Career) -> Option<String> {
 /// and the next stage when a week is done
 pub fn after_my_night(c: &mut Career, night: &Night, o: &Outcome) {
     let Some(s) = c.league.as_mut() else { return };
-    let Some(i) = s.fixtures.iter().position(|f| night_id(f) == night.id) else { return };
     let me = c.clan.id.clone();
+    // (your fixture that week: every one of the week's fixtures has the same night id)
+    let Some(i) = s.fixtures.iter().position(|f| night_id(f) == night.id && (f.a == me || f.b == me)) else { return };
     let f = &mut s.fixtures[i];
     f.score = Some(if f.a == me { o.score } else { [o.score[1], o.score[0]] });
     f.how = o.how.clone();

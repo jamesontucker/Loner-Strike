@@ -189,7 +189,10 @@ fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &s
     let Some(nav) = m.sibling("nav").and_then(|p| std::fs::read(p).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok()) else { return vec![] };
     let Ok(bsp) = crate::goldsrc::bsp::Bsp::open(&m.bsp, false) else { return vec![] };
     let marks = crate::tools::overview::find_marks(&bsp, &crate::goldsrc::entities::parse(&bsp.entities));
-    let graph = playbook::Graph::new(&nav);
+    let mut graph = playbook::Graph::new(&nav);
+    // (only what's walkable from the spawns: no stop on a box top or a ledge island)
+    let Some(first) = playbook::places(&graph, &nav, &marks) else { return vec![] };
+    graph.keep_reachable(&[first.t, first.ct]);
     let Some(at) = playbook::places(&graph, &nav, &marks) else { return vec![] };
     let book = |clan: &str| -> crate::tools::tactics::format::Tactics {
         let extra = if clan == c.clan.id { c.clan.extra.clone() } else { c.others.iter().find(|o| o.id == clan).map(|o| o.extra.clone()).unwrap_or_default() };
