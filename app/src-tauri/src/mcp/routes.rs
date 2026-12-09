@@ -1757,6 +1757,14 @@ mod roles_policy_tests {
     use super::*;
     use serde_json::json;
 
+    #[test]
+    fn career_routes_that_delete_or_start_ask() {
+        let none = json!({});
+        for p in ["/api/career/c-1/recordings", "/api/career/c-1/delete", "/api/career/c-1/play", "/api/career/c-1/skip"] {
+            assert!(matches!(policy("POST", p, &none), Policy::Ask(_)), "{p} asks");
+        }
+    }
+
     /// P5: community roles: reading is reading; anything that grants or takes access, or is
     /// public, asks; the Discord owner code (a credential) is the person's alone and hidden.
     #[test]
