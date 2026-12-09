@@ -4900,7 +4900,11 @@ step_aside(const Float:lo[3], const Float:hi[3])
 			vec_copy(out, g_TWork[id])
 			g_TLeg[id] = 2
 		}
-		go_to(id, out)
+		// (one waiting about is held there by the brain, not walking a route: held somewhere else)
+		if (g_Brain && (g_Task[id] == T_LOITER || g_Task[id] == T_NONE || g_Task[id] == T_WAIT))
+			server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 24 0 160", id, out[0], out[1], out[2])
+		else
+			go_to(id, out)
 	}
 }
 
