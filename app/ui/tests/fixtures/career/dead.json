@@ -126,11 +126,13 @@
         {
           "a": "bh",
           "b": "m7",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -138,11 +140,13 @@
         {
           "a": "m6",
           "b": "m1",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -150,11 +154,13 @@
         {
           "a": "m2",
           "b": "m5",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -162,11 +168,13 @@
         {
           "a": "m4",
           "b": "m3",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -174,11 +182,13 @@
         {
           "a": "m6",
           "b": "bh",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -186,11 +196,13 @@
         {
           "a": "m7",
           "b": "m5",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -198,11 +210,13 @@
         {
           "a": "m4",
           "b": "m1",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -210,11 +224,13 @@
         {
           "a": "m2",
           "b": "m3",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -222,11 +238,13 @@
         {
           "a": "bh",
           "b": "m5",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -234,11 +252,13 @@
         {
           "a": "m4",
           "b": "m6",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -246,11 +266,13 @@
         {
           "a": "m7",
           "b": "m3",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -258,11 +280,13 @@
         {
           "a": "m2",
           "b": "m1",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -270,11 +294,13 @@
         {
           "a": "m4",
           "b": "bh",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -282,11 +308,13 @@
         {
           "a": "m5",
           "b": "m3",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -294,11 +322,13 @@
         {
           "a": "m2",
           "b": "m6",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -306,11 +336,13 @@
         {
           "a": "m7",
           "b": "m1",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -318,11 +350,13 @@
         {
           "a": "bh",
           "b": "m3",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -330,11 +364,13 @@
         {
           "a": "m2",
           "b": "m4",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -342,11 +378,13 @@
         {
           "a": "m5",
           "b": "m1",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -354,11 +392,13 @@
         {
           "a": "m7",
           "b": "m6",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -366,11 +406,13 @@
         {
           "a": "m2",
           "b": "bh",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -378,11 +420,13 @@
         {
           "a": "m3",
           "b": "m1",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -390,11 +434,13 @@
         {
           "a": "m7",
           "b": "m4",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -402,11 +448,13 @@
         {
           "a": "m5",
           "b": "m6",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -414,11 +462,13 @@
         {
           "a": "bh",
           "b": "m1",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -426,11 +476,13 @@
         {
           "a": "m7",
           "b": "m2",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -438,11 +490,13 @@
         {
           "a": "m3",
           "b": "m6",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -450,11 +504,13 @@
         {
           "a": "m5",
           "b": "m4",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -474,6 +530,7 @@
           "week": 0
         }
       ],
+      "paused": false,
       "queue": [],
       "rival": "m1",
       "rivals": [],
@@ -988,7 +1045,7 @@
       },
       {
         "args": {
-          "k": 22,
+          "k": 21,
           "result": "lost",
           "them": 8,
           "us": 16
@@ -1001,7 +1058,7 @@
       },
       {
         "args": {
-          "k": 22,
+          "k": 21,
           "result": "lost",
           "them": 8,
           "us": 16
@@ -1149,6 +1206,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Nap"
         },
         "chan": "#clan",
@@ -1159,6 +1217,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Leek"
         },
         "chan": "#clan",
@@ -1169,6 +1228,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Squishy"
         },
         "chan": "#clan",
@@ -1179,6 +1239,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Ethan007"
         },
         "chan": "#clan",
@@ -1238,7 +1299,7 @@
       },
       {
         "args": {
-          "k": 25,
+          "k": 24,
           "result": "lost",
           "them": 15,
           "us": 19
@@ -1251,7 +1312,7 @@
       },
       {
         "args": {
-          "k": 25,
+          "k": 24,
           "result": "lost",
           "them": 15,
           "us": 19
@@ -1264,6 +1325,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Nap"
         },
         "chan": "#clan",
@@ -1274,6 +1336,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Leek"
         },
         "chan": "#clan",
@@ -1284,6 +1347,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Ethan007"
         },
         "chan": "#clan",
@@ -1294,6 +1358,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Squishy"
         },
         "chan": "#clan",
@@ -1452,7 +1517,7 @@
       },
       {
         "args": {
-          "k": 24,
+          "k": 23,
           "result": "lost",
           "them": 15,
           "us": 19
@@ -1465,7 +1530,7 @@
       },
       {
         "args": {
-          "k": 24,
+          "k": 23,
           "result": "lost",
           "them": 15,
           "us": 19
@@ -1478,6 +1543,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Nap"
         },
         "chan": "#clan",
@@ -1488,6 +1554,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Leek"
         },
         "chan": "#clan",
@@ -1498,6 +1565,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Ethan007"
         },
         "chan": "#clan",
@@ -1508,6 +1576,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Squishy"
         },
         "chan": "#clan",
@@ -1621,7 +1690,7 @@
       },
       {
         "args": {
-          "k": 24,
+          "k": 22,
           "result": "lost",
           "them": 15,
           "us": 19
@@ -1630,11 +1699,11 @@
         "key": "events.rivalTaunt.say.0",
         "n": 90,
         "night": "w7",
-        "who": "lagswitch"
+        "who": "packetloss"
       },
       {
         "args": {
-          "k": 24,
+          "k": 22,
           "result": "lost",
           "them": 15,
           "us": 19
@@ -1643,10 +1712,11 @@
         "key": "events.rivalTaunt.say.1",
         "n": 91,
         "night": "w7",
-        "who": "lagswitch"
+        "who": "packetloss"
       },
       {
         "args": {
+          "g": "m",
           "name": "Nap"
         },
         "chan": "#clan",
@@ -1657,6 +1727,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Leek"
         },
         "chan": "#clan",
@@ -1667,6 +1738,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Ethan007"
         },
         "chan": "#clan",
@@ -1677,6 +1749,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Squishy"
         },
         "chan": "#clan",
@@ -1867,6 +1940,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Nap"
         },
         "chan": "#clan",
@@ -1877,6 +1951,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Leek"
         },
         "chan": "#clan",
@@ -1887,6 +1962,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Ethan007"
         },
         "chan": "#clan",
@@ -1897,6 +1973,7 @@
       },
       {
         "args": {
+          "g": "m",
           "name": "Squishy"
         },
         "chan": "#clan",
@@ -1965,7 +2042,7 @@
         "key": "events.rivalTaunt.say.0",
         "n": 119,
         "night": "final",
-        "who": "lawnchair"
+        "who": "clamp"
       },
       {
         "args": {
@@ -1978,7 +2055,7 @@
         "key": "events.rivalTaunt.say.1",
         "n": 120,
         "night": "final",
-        "who": "lawnchair"
+        "who": "clamp"
       },
       {
         "args": {
@@ -2373,7 +2450,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796848094,
+    "played": 1796851945,
     "players": [
       {
         "age": 19,
@@ -3062,7 +3139,19 @@
         ],
         "gun": "ak47",
         "id": "packetloss",
-        "memories": [],
+        "memories": [
+          {
+            "args": {
+              "them": 15,
+              "us": 19
+            },
+            "count": 1,
+            "key": "memories.lostTo",
+            "night": "w7",
+            "week": 7,
+            "weight": -1
+          }
+        ],
         "morale": 0,
         "name": "pktl0ss",
         "pitch": 110,
@@ -3072,7 +3161,7 @@
         "stats": {
           "aggression": 72,
           "aim": 54,
-          "nerve": 48,
+          "nerve": 50,
           "reflexes": 56,
           "teamwork": 50,
           "utility": 44
@@ -3099,9 +3188,9 @@
         "rounds": 34,
         "stats": {
           "aggression": 30,
-          "aim": 52,
+          "aim": 53,
           "nerve": 58,
-          "reflexes": 50,
+          "reflexes": 51,
           "teamwork": 56,
           "utility": 50
         },
@@ -3114,23 +3203,11 @@
         "clan": "56k",
         "feel": 0,
         "form": [
-          1.0299999713897705
+          0.9800000190734863
         ],
         "gun": "galil",
         "id": "lagswitch",
-        "memories": [
-          {
-            "args": {
-              "them": 15,
-              "us": 19
-            },
-            "count": 1,
-            "key": "memories.lostTo",
-            "night": "w7",
-            "week": 7,
-            "weight": -1
-          }
-        ],
+        "memories": [],
         "morale": 0,
         "name": "L4gSw1tch",
         "pitch": 115,
@@ -3141,7 +3218,7 @@
           "aggression": 56,
           "aim": 50,
           "nerve": 46,
-          "reflexes": 54,
+          "reflexes": 55,
           "teamwork": 46,
           "utility": 42
         },
@@ -3154,7 +3231,7 @@
         "clan": "56k",
         "feel": 0,
         "form": [
-          0.800000011920929
+          0.8500000238418579
         ],
         "gun": "mp5",
         "id": "dialtone",
@@ -3167,10 +3244,10 @@
         "rounds": 34,
         "stats": {
           "aggression": 36,
-          "aim": 48,
-          "nerve": 56,
-          "reflexes": 50,
-          "teamwork": 60,
+          "aim": 49,
+          "nerve": 57,
+          "reflexes": 51,
+          "teamwork": 62,
           "utility": 58
         },
         "traits": "age=adult"
@@ -3195,8 +3272,8 @@
         "rounds": 34,
         "stats": {
           "aggression": 42,
-          "aim": 56,
-          "nerve": 52,
+          "aim": 57,
+          "nerve": 53,
           "reflexes": 52,
           "teamwork": 48,
           "utility": 40
@@ -3224,9 +3301,9 @@
         "stats": {
           "aggression": 74,
           "aim": 58,
-          "nerve": 52,
+          "nerve": 53,
           "reflexes": 60,
-          "teamwork": 54,
+          "teamwork": 55,
           "utility": 48
         },
         "traits": "age=teen humor=goofy"
@@ -3238,7 +3315,7 @@
         "clan": "duh",
         "feel": 0,
         "form": [
-          1.0299999713897705
+          1.0
         ],
         "gun": "awp",
         "id": "handshake",
@@ -3263,9 +3340,9 @@
         "rounds": 34,
         "stats": {
           "aggression": 40,
-          "aim": 60,
+          "aim": 61,
           "nerve": 58,
-          "reflexes": 56,
+          "reflexes": 59,
           "teamwork": 50,
           "utility": 44
         },
@@ -3278,7 +3355,7 @@
         "clan": "duh",
         "feel": 0,
         "form": [
-          0.9300000071525574
+          0.949999988079071
         ],
         "gun": "m4a1",
         "id": "busysignal",
@@ -3292,7 +3369,7 @@
         "stats": {
           "aggression": 38,
           "aim": 52,
-          "nerve": 60,
+          "nerve": 61,
           "reflexes": 54,
           "teamwork": 62,
           "utility": 60
@@ -3319,10 +3396,10 @@
         "rounds": 34,
         "stats": {
           "aggression": 52,
-          "aim": 54,
-          "nerve": 50,
+          "aim": 55,
+          "nerve": 51,
           "reflexes": 58,
-          "teamwork": 48,
+          "teamwork": 49,
           "utility": 46
         },
         "traits": "age=kid"
@@ -3347,9 +3424,9 @@
         "rounds": 34,
         "stats": {
           "aggression": 32,
-          "aim": 56,
-          "nerve": 62,
-          "reflexes": 52,
+          "aim": 57,
+          "nerve": 63,
+          "reflexes": 53,
           "teamwork": 58,
           "utility": 52
         },
@@ -3389,8 +3466,8 @@
         "rounds": 18,
         "stats": {
           "aggression": 56,
-          "aim": 69,
-          "nerve": 58,
+          "aim": 70,
+          "nerve": 59,
           "reflexes": 70,
           "teamwork": 54,
           "utility": 46
@@ -3401,7 +3478,7 @@
         "age": 20,
         "arch": "",
         "bench": false,
-        "ceiling": 78,
+        "ceiling": 80,
         "clan": "nsn",
         "feel": 0,
         "form": [
@@ -3419,10 +3496,10 @@
         "rounds": 18,
         "stats": {
           "aggression": 76,
-          "aim": 65,
+          "aim": 66,
           "nerve": 56,
-          "reflexes": 66,
-          "teamwork": 56,
+          "reflexes": 69,
+          "teamwork": 57,
           "utility": 48
         },
         "traits": "ego=showoff"
@@ -3431,7 +3508,7 @@
         "age": 22,
         "arch": "",
         "bench": false,
-        "ceiling": 70,
+        "ceiling": 71,
         "clan": "nsn",
         "feel": 0,
         "form": [
@@ -3451,8 +3528,8 @@
           "aggression": 40,
           "aim": 58,
           "nerve": 62,
-          "reflexes": 60,
-          "teamwork": 66,
+          "reflexes": 61,
+          "teamwork": 67,
           "utility": 65
         },
         "traits": ""
@@ -3465,8 +3542,8 @@
         "clan": "nsn",
         "feel": 0,
         "form": [
-          0.9300000071525574,
-          0.9300000071525574
+          0.949999988079071,
+          0.949999988079071
         ],
         "gun": "ak47",
         "id": "flick",
@@ -3479,10 +3556,10 @@
         "rounds": 18,
         "stats": {
           "aggression": 54,
-          "aim": 62,
+          "aim": 65,
           "nerve": 55,
           "reflexes": 66,
-          "teamwork": 56,
+          "teamwork": 57,
           "utility": 50
         },
         "traits": "age=teen"
@@ -3495,8 +3572,8 @@
         "clan": "nsn",
         "feel": 0,
         "form": [
-          0.8100000023841858,
-          0.8100000023841858
+          0.7799999713897705,
+          0.7799999713897705
         ],
         "gun": "m4a1",
         "id": "tapdance",
@@ -3511,7 +3588,7 @@
           "aggression": 34,
           "aim": 61,
           "nerve": 64,
-          "reflexes": 58,
+          "reflexes": 59,
           "teamwork": 62,
           "utility": 56
         },
@@ -3538,8 +3615,8 @@
         "stats": {
           "aggression": 76,
           "aim": 66,
-          "nerve": 56,
-          "reflexes": 68,
+          "nerve": 57,
+          "reflexes": 69,
           "teamwork": 58,
           "utility": 48
         },
@@ -3552,7 +3629,7 @@
         "clan": "cad",
         "feel": 0,
         "form": [
-          1.0499999523162842
+          1.0299999713897705
         ],
         "gun": "awp",
         "id": "bluescreen",
@@ -3577,10 +3654,10 @@
         "rounds": 34,
         "stats": {
           "aggression": 42,
-          "aim": 68,
+          "aim": 70,
           "nerve": 60,
-          "reflexes": 64,
-          "teamwork": 56,
+          "reflexes": 65,
+          "teamwork": 59,
           "utility": 46
         },
         "traits": "humor=dry"
@@ -3592,7 +3669,7 @@
         "clan": "cad",
         "feel": 0,
         "form": [
-          0.949999988079071
+          0.9800000190734863
         ],
         "gun": "ak47",
         "id": "alttab",
@@ -3607,8 +3684,8 @@
           "aggression": 52,
           "aim": 62,
           "nerve": 56,
-          "reflexes": 66,
-          "teamwork": 56,
+          "reflexes": 67,
+          "teamwork": 57,
           "utility": 50
         },
         "traits": ""
@@ -3633,10 +3710,10 @@
         "rounds": 34,
         "stats": {
           "aggression": 38,
-          "aim": 58,
-          "nerve": 64,
+          "aim": 59,
+          "nerve": 65,
           "reflexes": 58,
-          "teamwork": 70,
+          "teamwork": 71,
           "utility": 68
         },
         "traits": ""
@@ -3662,7 +3739,7 @@
         "stats": {
           "aggression": 30,
           "aim": 62,
-          "nerve": 66,
+          "nerve": 69,
           "reflexes": 60,
           "teamwork": 64,
           "utility": 56
@@ -3689,10 +3766,10 @@
         "rounds": 29,
         "stats": {
           "aggression": 78,
-          "aim": 70,
+          "aim": 71,
           "nerve": 54,
           "reflexes": 70,
-          "teamwork": 60,
+          "teamwork": 61,
           "utility": 48
         },
         "traits": ""
@@ -3729,10 +3806,10 @@
         "rounds": 29,
         "stats": {
           "aggression": 44,
-          "aim": 72,
-          "nerve": 62,
+          "aim": 73,
+          "nerve": 63,
           "reflexes": 68,
-          "teamwork": 58,
+          "teamwork": 59,
           "utility": 46
         },
         "traits": ""
@@ -3758,7 +3835,7 @@
         "stats": {
           "aggression": 38,
           "aim": 62,
-          "nerve": 66,
+          "nerve": 67,
           "reflexes": 62,
           "teamwork": 70,
           "utility": 70
@@ -3787,8 +3864,8 @@
           "aggression": 56,
           "aim": 66,
           "nerve": 58,
-          "reflexes": 68,
-          "teamwork": 58,
+          "reflexes": 69,
+          "teamwork": 59,
           "utility": 50
         },
         "traits": "age=teen"
@@ -3813,10 +3890,10 @@
         "rounds": 29,
         "stats": {
           "aggression": 32,
-          "aim": 64,
-          "nerve": 70,
-          "reflexes": 62,
-          "teamwork": 66,
+          "aim": 65,
+          "nerve": 71,
+          "reflexes": 63,
+          "teamwork": 67,
           "utility": 58
         },
         "traits": ""
@@ -3841,9 +3918,9 @@
         "rounds": 24,
         "stats": {
           "aggression": 78,
-          "aim": 70,
-          "nerve": 60,
-          "reflexes": 72,
+          "aim": 71,
+          "nerve": 61,
+          "reflexes": 73,
           "teamwork": 62,
           "utility": 50
         },
@@ -3856,7 +3933,7 @@
         "clan": "lb",
         "feel": 0,
         "form": [
-          1.350000023841858
+          1.309999942779541
         ],
         "gun": "awp",
         "id": "chamber",
@@ -3869,10 +3946,10 @@
         "rounds": 24,
         "stats": {
           "aggression": 44,
-          "aim": 74,
-          "nerve": 66,
+          "aim": 76,
+          "nerve": 67,
           "reflexes": 70,
-          "teamwork": 60,
+          "teamwork": 61,
           "utility": 48
         },
         "traits": ""
@@ -3884,7 +3961,7 @@
         "clan": "lb",
         "feel": 0,
         "form": [
-          1.2400000095367432
+          1.2699999809265137
         ],
         "gun": "m4a1",
         "id": "reload",
@@ -3898,9 +3975,9 @@
         "stats": {
           "aggression": 40,
           "aim": 64,
-          "nerve": 68,
-          "reflexes": 62,
-          "teamwork": 74,
+          "nerve": 69,
+          "reflexes": 64,
+          "teamwork": 75,
           "utility": 72
         },
         "traits": "warmth=warm"
@@ -3912,7 +3989,7 @@
         "clan": "lb",
         "feel": 0,
         "form": [
-          1.3799999952316284
+          1.350000023841858
         ],
         "gun": "ak47",
         "id": "tracer",
@@ -3937,10 +4014,10 @@
         "rounds": 24,
         "stats": {
           "aggression": 54,
-          "aim": 68,
+          "aim": 70,
           "nerve": 62,
-          "reflexes": 70,
-          "teamwork": 60,
+          "reflexes": 71,
+          "teamwork": 61,
           "utility": 52
         },
         "traits": "talk=silent"
@@ -3952,7 +4029,7 @@
         "clan": "lb",
         "feel": 0,
         "form": [
-          1.2000000476837158
+          1.2400000095367432
         ],
         "gun": "m4a1",
         "id": "casing",
@@ -3965,10 +4042,10 @@
         "rounds": 24,
         "stats": {
           "aggression": 32,
-          "aim": 66,
+          "aim": 67,
           "nerve": 72,
           "reflexes": 64,
-          "teamwork": 68,
+          "teamwork": 69,
           "utility": 60
         },
         "traits": ""
@@ -3983,7 +4060,7 @@
         "form": [
           1.350000023841858,
           1.350000023841858,
-          1.350000023841858
+          1.309999942779541
         ],
         "gun": "awp",
         "id": "lawnchair",
@@ -3993,10 +4070,10 @@
               "them": 8,
               "us": 16
             },
-            "count": 3,
+            "count": 2,
             "key": "memories.lostTo",
-            "night": "final",
-            "week": 10,
+            "night": "w8",
+            "week": 8,
             "weight": -1
           }
         ],
@@ -4009,9 +4086,9 @@
         "stats": {
           "aggression": 48,
           "aim": 78,
-          "nerve": 70,
+          "nerve": 73,
           "reflexes": 77,
-          "teamwork": 64,
+          "teamwork": 65,
           "utility": 52
         },
         "traits": "ego=showoff"
@@ -4026,11 +4103,23 @@
         "form": [
           1.309999942779541,
           1.309999942779541,
-          1.309999942779541
+          1.350000023841858
         ],
         "gun": "ak47",
         "id": "clamp",
-        "memories": [],
+        "memories": [
+          {
+            "args": {
+              "them": 8,
+              "us": 16
+            },
+            "count": 1,
+            "key": "memories.lostTo",
+            "night": "final",
+            "week": 10,
+            "weight": -1
+          }
+        ],
         "morale": 0,
         "name": "clamp",
         "pitch": 95,
@@ -4039,10 +4128,10 @@
         "rounds": 22,
         "stats": {
           "aggression": 80,
-          "aim": 71,
-          "nerve": 54,
+          "aim": 73,
+          "nerve": 56,
           "reflexes": 72,
-          "teamwork": 60,
+          "teamwork": 61,
           "utility": 50
         },
         "traits": "humor=troll"
@@ -4071,9 +4160,9 @@
         "stats": {
           "aggression": 42,
           "aim": 67,
-          "nerve": 68,
+          "nerve": 70,
           "reflexes": 64,
-          "teamwork": 78,
+          "teamwork": 79,
           "utility": 76
         },
         "traits": "warmth=neutral talk=quiet"
@@ -4082,7 +4171,7 @@
         "age": 24,
         "arch": "patient_holder",
         "bench": false,
-        "ceiling": 75,
+        "ceiling": 76,
         "clan": "ns",
         "feel": 0,
         "form": [
@@ -4103,8 +4192,8 @@
           "aggression": 34,
           "aim": 67,
           "nerve": 74,
-          "reflexes": 64,
-          "teamwork": 72,
+          "reflexes": 67,
+          "teamwork": 73,
           "utility": 64
         },
         "traits": ""
@@ -4132,8 +4221,8 @@
         "rounds": 22,
         "stats": {
           "aggression": 56,
-          "aim": 62,
-          "nerve": 61,
+          "aim": 63,
+          "nerve": 62,
           "reflexes": 66,
           "teamwork": 58,
           "utility": 54
@@ -5118,7 +5207,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796848094,
+    "now": 1796851945,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -5205,6 +5294,37 @@
     "warnings": []
   },
   "game": null,
+  "knows": {
+    "plans": [],
+    "rows": [
+      {
+        "id": "leek",
+        "levels": [],
+        "name": "Leek"
+      },
+      {
+        "id": "nap",
+        "levels": [],
+        "name": "Nap"
+      },
+      {
+        "id": "celery",
+        "levels": [],
+        "name": "Celery"
+      },
+      {
+        "id": "squishy",
+        "levels": [],
+        "name": "Squishy"
+      },
+      {
+        "id": "ethan",
+        "levels": [],
+        "name": "Ethan007"
+      }
+    ],
+    "start": 35
+  },
   "ladder": {
     "divisions": [
       "open",
@@ -5498,9 +5618,34 @@
     "ru",
     "au"
   ],
+  "rivals": "normal",
+  "role": {
+    "caller": "you",
+    "kind": "player",
+    "kinds": [
+      "player",
+      "coach"
+    ],
+    "pos": "anchor",
+    "positions": [
+      "entry",
+      "awp",
+      "support",
+      "lurk",
+      "anchor"
+    ]
+  },
   "scout": null,
   "sim": null,
   "speed": 3.0,
+  "styles": [
+    "rush",
+    "awp",
+    "slow",
+    "fakes",
+    "plain",
+    "rival"
+  ],
   "table": [
     {
       "clan": "bh",
@@ -5582,6 +5727,7 @@
     "tag.",
     "(tag)"
   ],
+  "takeover": null,
   "talk": false,
   "tryouts": null,
   "waiting": 0,

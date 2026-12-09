@@ -35,11 +35,13 @@
         {
           "a": "own",
           "b": "ns",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -47,11 +49,13 @@
         {
           "a": "lb",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -59,11 +63,13 @@
         {
           "a": "duh",
           "b": "pr",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -71,11 +77,13 @@
         {
           "a": "cad",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -83,11 +91,13 @@
         {
           "a": "lb",
           "b": "own",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -95,11 +105,13 @@
         {
           "a": "ns",
           "b": "pr",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -107,11 +119,13 @@
         {
           "a": "cad",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -119,11 +133,13 @@
         {
           "a": "duh",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -131,11 +147,13 @@
         {
           "a": "own",
           "b": "pr",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -143,11 +161,13 @@
         {
           "a": "cad",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -155,11 +175,13 @@
         {
           "a": "ns",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -167,11 +189,13 @@
         {
           "a": "duh",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -179,11 +203,13 @@
         {
           "a": "cad",
           "b": "own",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -191,11 +217,13 @@
         {
           "a": "pr",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -203,11 +231,13 @@
         {
           "a": "duh",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -215,11 +245,13 @@
         {
           "a": "ns",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -227,11 +259,13 @@
         {
           "a": "own",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -239,11 +273,13 @@
         {
           "a": "duh",
           "b": "cad",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -251,11 +287,13 @@
         {
           "a": "pr",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -263,11 +301,13 @@
         {
           "a": "ns",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -275,11 +315,13 @@
         {
           "a": "duh",
           "b": "own",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -287,11 +329,13 @@
         {
           "a": "nsn",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -299,11 +343,13 @@
         {
           "a": "ns",
           "b": "cad",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -311,11 +357,13 @@
         {
           "a": "pr",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -323,11 +371,13 @@
         {
           "a": "own",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -335,11 +385,13 @@
         {
           "a": "ns",
           "b": "duh",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -347,11 +399,13 @@
         {
           "a": "nsn",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -359,11 +413,13 @@
         {
           "a": "pr",
           "b": "cad",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -372,6 +428,7 @@
       "level": "balanced",
       "name": "Dial Tone League",
       "news": [],
+      "paused": false,
       "queue": [],
       "rival": "ns",
       "rivals": [],
@@ -2094,7 +2151,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796848094,
+    "now": 1796851945,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -2118,6 +2175,22 @@
     "warnings": []
   },
   "game": null,
+  "knows": {
+    "plans": [],
+    "rows": [
+      {
+        "id": "t2",
+        "levels": [],
+        "name": "gl1tch"
+      },
+      {
+        "id": "t3",
+        "levels": [],
+        "name": "zzz"
+      }
+    ],
+    "start": 35
+  },
   "ladder": {
     "divisions": [
       "open",
@@ -2185,9 +2258,34 @@
     "ru",
     "au"
   ],
+  "rivals": "normal",
+  "role": {
+    "caller": "you",
+    "kind": "player",
+    "kinds": [
+      "player",
+      "coach"
+    ],
+    "pos": "anchor",
+    "positions": [
+      "entry",
+      "awp",
+      "support",
+      "lurk",
+      "anchor"
+    ]
+  },
   "scout": null,
   "sim": null,
   "speed": 3.0,
+  "styles": [
+    "rush",
+    "awp",
+    "slow",
+    "fakes",
+    "plain",
+    "rival"
+  ],
   "table": [
     {
       "clan": "own",
@@ -2269,6 +2367,7 @@
     "tag.",
     "(tag)"
   ],
+  "takeover": null,
   "talk": false,
   "tryouts": {
     "fee": 15,

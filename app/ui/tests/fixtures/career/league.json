@@ -39,6 +39,7 @@
         {
           "a": "bh",
           "b": "ns",
+          "from": 0,
           "how": "play",
           "log": [],
           "map": "de_dust2",
@@ -47,6 +48,7 @@
             4,
             16
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -54,6 +56,7 @@
         {
           "a": "lb",
           "b": "56k",
+          "from": 0,
           "how": "skip",
           "log": [
             {
@@ -63,10 +66,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -75,10 +80,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -87,10 +94,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -99,10 +108,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -111,10 +122,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -123,10 +136,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -135,10 +150,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -147,10 +164,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -159,10 +178,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -171,10 +192,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -183,10 +206,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -195,10 +220,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -207,10 +234,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -219,10 +248,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -231,10 +262,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -243,10 +276,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -255,10 +290,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "time"
+              "why": "time",
+              "you": null
             },
             {
               "buy": [
@@ -267,10 +304,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -279,10 +318,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -291,10 +332,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -303,10 +346,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -315,10 +360,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -327,10 +374,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -339,10 +388,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -351,10 +402,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -363,10 +416,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -375,10 +430,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -387,10 +444,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -399,10 +458,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -411,10 +472,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             }
           ],
           "map": "de_dust2",
@@ -423,6 +486,7 @@
             16,
             14
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -430,6 +494,7 @@
         {
           "a": "duh",
           "b": "pr",
+          "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_dust2",
@@ -438,6 +503,7 @@
             16,
             10
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -445,6 +511,7 @@
         {
           "a": "cad",
           "b": "nsn",
+          "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_dust2",
@@ -453,6 +520,7 @@
             12,
             16
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 1
@@ -460,6 +528,7 @@
         {
           "a": "lb",
           "b": "bh",
+          "from": 0,
           "how": "skip",
           "log": [],
           "map": "de_inferno",
@@ -468,6 +537,7 @@
             14,
             16
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -475,6 +545,7 @@
         {
           "a": "ns",
           "b": "pr",
+          "from": 0,
           "how": "skip",
           "log": [
             {
@@ -484,10 +555,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -496,10 +569,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -508,10 +583,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -520,10 +597,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -532,10 +611,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -544,10 +625,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -556,10 +639,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -568,10 +653,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -580,10 +667,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -592,10 +681,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -604,10 +695,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -616,10 +709,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -628,10 +723,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -640,10 +737,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -652,10 +751,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -664,10 +765,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -676,10 +779,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -688,10 +793,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -700,10 +807,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -712,10 +821,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -724,10 +835,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -736,10 +849,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -748,10 +863,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -760,10 +877,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -772,10 +891,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -784,10 +905,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -796,10 +919,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             }
           ],
           "map": "de_inferno",
@@ -808,6 +933,7 @@
             11,
             16
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -815,6 +941,7 @@
         {
           "a": "cad",
           "b": "56k",
+          "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_inferno",
@@ -823,6 +950,7 @@
             16,
             14
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -830,6 +958,7 @@
         {
           "a": "duh",
           "b": "nsn",
+          "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_inferno",
@@ -838,6 +967,7 @@
             16,
             19
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 2
@@ -845,6 +975,7 @@
         {
           "a": "bh",
           "b": "pr",
+          "from": 0,
           "how": "play",
           "log": [],
           "map": "de_aztec",
@@ -853,6 +984,7 @@
             19,
             15
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -860,6 +992,7 @@
         {
           "a": "cad",
           "b": "lb",
+          "from": 0,
           "how": "skip",
           "log": [
             {
@@ -869,10 +1002,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -881,10 +1016,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -893,10 +1030,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -905,10 +1044,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -917,10 +1058,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -929,10 +1072,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -941,10 +1086,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -953,10 +1100,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -965,10 +1114,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -977,10 +1128,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -989,10 +1142,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "time"
+              "why": "time",
+              "you": null
             },
             {
               "buy": [
@@ -1001,10 +1156,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -1013,10 +1170,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1025,10 +1184,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1037,10 +1198,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -1049,10 +1212,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1061,10 +1226,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1073,10 +1240,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -1085,10 +1254,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1097,10 +1268,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -1109,10 +1282,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1121,10 +1296,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -1133,10 +1310,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1145,10 +1324,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1157,10 +1338,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1169,10 +1352,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "time"
+              "why": "time",
+              "you": null
             },
             {
               "buy": [
@@ -1181,10 +1366,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -1193,10 +1380,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             }
           ],
           "map": "de_aztec",
@@ -1205,6 +1394,7 @@
             16,
             12
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -1212,11 +1402,13 @@
         {
           "a": "ns",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -1224,6 +1416,7 @@
         {
           "a": "duh",
           "b": "56k",
+          "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_aztec",
@@ -1232,6 +1425,7 @@
             16,
             12
           ],
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 3
@@ -1239,11 +1433,13 @@
         {
           "a": "cad",
           "b": "bh",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -1251,11 +1447,13 @@
         {
           "a": "pr",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -1263,11 +1461,13 @@
         {
           "a": "duh",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -1275,11 +1475,13 @@
         {
           "a": "ns",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_cbble",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 4
@@ -1287,11 +1489,13 @@
         {
           "a": "bh",
           "b": "nsn",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -1299,11 +1503,13 @@
         {
           "a": "duh",
           "b": "cad",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -1311,11 +1517,13 @@
         {
           "a": "pr",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -1323,11 +1531,13 @@
         {
           "a": "ns",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 5
@@ -1335,11 +1545,13 @@
         {
           "a": "duh",
           "b": "bh",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -1347,11 +1559,13 @@
         {
           "a": "nsn",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -1359,11 +1573,13 @@
         {
           "a": "ns",
           "b": "cad",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -1371,11 +1587,13 @@
         {
           "a": "pr",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_inferno",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 6
@@ -1383,11 +1601,13 @@
         {
           "a": "bh",
           "b": "56k",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -1395,11 +1615,13 @@
         {
           "a": "ns",
           "b": "duh",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -1407,11 +1629,13 @@
         {
           "a": "nsn",
           "b": "lb",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -1419,11 +1643,13 @@
         {
           "a": "pr",
           "b": "cad",
+          "from": 0,
           "how": "",
           "log": [],
           "map": "de_dust",
           "note": "",
           "score": null,
+          "so_far": [],
           "stage": "league",
           "tries": 0,
           "week": 7
@@ -1572,6 +1798,7 @@
           "week": 2
         }
       ],
+      "paused": false,
       "queue": [
         10
       ],
@@ -1985,6 +2212,7 @@
         "args": {
           "blamed": "Celery",
           "blamedId": "celery",
+          "g": "m",
           "od": 4,
           "them": 16,
           "us": 4
@@ -1999,6 +2227,7 @@
         "args": {
           "blamed": "Celery",
           "blamedId": "celery",
+          "g": "m",
           "od": 4,
           "them": 16,
           "us": 4
@@ -2013,6 +2242,7 @@
         "args": {
           "blamed": "Celery",
           "blamedId": "celery",
+          "g": "m",
           "od": 4,
           "them": 16,
           "us": 4
@@ -2113,6 +2343,11 @@
         "overtime": false,
         "playall": true,
         "result": {
+          "calls": [
+            0,
+            0,
+            0
+          ],
           "coach": [
             {
               "args": {
@@ -3511,10 +3746,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3523,10 +3760,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -3535,10 +3774,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3547,10 +3788,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3559,10 +3802,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3571,10 +3816,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3583,10 +3830,12 @@
               ],
               "clutch": "Nap",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 3,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -3595,10 +3844,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3607,10 +3858,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3619,10 +3872,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -3631,10 +3886,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -3643,10 +3900,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             }
           ],
           "map": "de_dust2",
@@ -3873,6 +4132,11 @@
         "overtime": true,
         "playall": false,
         "result": {
+          "calls": [
+            0,
+            0,
+            0
+          ],
           "coach": [
             {
               "args": {
@@ -6143,10 +6407,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6155,10 +6421,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6167,10 +6435,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6179,10 +6449,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6191,10 +6463,12 @@
               ],
               "clutch": "lawnchair",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 2,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6203,10 +6477,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6215,10 +6491,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6227,10 +6505,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6239,10 +6519,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6251,10 +6533,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6263,10 +6547,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6275,10 +6561,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6287,10 +6575,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6299,10 +6589,12 @@
               ],
               "clutch": "radiator",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 2,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6311,10 +6603,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6323,10 +6617,12 @@
               ],
               "clutch": "Nap",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 4,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6335,10 +6631,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6347,10 +6645,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6359,10 +6659,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "time"
+              "why": "time",
+              "you": null
             },
             {
               "buy": [
@@ -6371,10 +6673,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "time"
+              "why": "time",
+              "you": null
             }
           ],
           "map": "de_dust2",
@@ -6619,6 +6923,11 @@
         "overtime": true,
         "playall": false,
         "result": {
+          "calls": [
+            0,
+            0,
+            0
+          ],
           "coach": [],
           "date": "",
           "how": "skip",
@@ -6631,10 +6940,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "time"
+              "why": "time",
+              "you": null
             },
             {
               "buy": [
@@ -6643,10 +6954,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6655,10 +6968,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6667,10 +6982,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6679,10 +6996,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -6691,10 +7010,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -6703,10 +7024,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6715,10 +7038,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6727,10 +7052,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6739,10 +7066,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6751,10 +7080,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6763,10 +7094,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6775,10 +7108,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -6787,10 +7122,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6799,10 +7136,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6811,10 +7150,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6823,10 +7164,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6835,10 +7178,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6847,10 +7192,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6859,10 +7206,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6871,10 +7220,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -6883,10 +7234,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6895,10 +7248,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6907,10 +7262,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6919,46 +7276,12 @@
               ],
               "clutch": "",
               "plans": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "defuse"
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "elim"
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "defuse"
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -6967,10 +7290,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -6979,10 +7304,54 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "defuse",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             }
           ],
           "map": "",
@@ -7227,6 +7596,11 @@
         "overtime": true,
         "playall": false,
         "result": {
+          "calls": [
+            0,
+            0,
+            0
+          ],
           "coach": [],
           "date": "",
           "how": "play",
@@ -7239,10 +7613,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7251,10 +7627,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7263,10 +7641,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "time"
+              "why": "time",
+              "you": null
             },
             {
               "buy": [
@@ -7275,10 +7655,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7287,10 +7669,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7299,10 +7683,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7311,10 +7697,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7323,10 +7711,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -7335,10 +7725,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7347,10 +7739,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7359,10 +7753,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7371,10 +7767,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "time"
+              "why": "time",
+              "you": null
             },
             {
               "buy": [
@@ -7383,10 +7781,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7395,10 +7795,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7407,10 +7809,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7419,10 +7823,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7431,10 +7837,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7443,10 +7851,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7455,10 +7865,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7467,10 +7879,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "defuse"
+              "why": "defuse",
+              "you": null
             },
             {
               "buy": [
@@ -7479,10 +7893,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7491,10 +7907,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7503,10 +7921,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7515,10 +7935,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7527,10 +7949,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7539,10 +7963,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 1,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7551,10 +7977,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7563,10 +7991,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7575,10 +8005,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7587,10 +8019,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7599,10 +8033,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7611,10 +8047,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             },
             {
               "buy": [
@@ -7623,10 +8061,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "T",
               "vs": 0,
               "w": 0,
-              "why": "bomb"
+              "why": "bomb",
+              "you": null
             },
             {
               "buy": [
@@ -7635,10 +8075,12 @@
               ],
               "clutch": "",
               "plans": [],
+              "rec": [],
               "side": "CT",
               "vs": 0,
               "w": 0,
-              "why": "elim"
+              "why": "elim",
+              "you": null
             }
           ],
           "map": "",
@@ -7754,10 +8196,10 @@
                 "clutch": 0,
                 "d": 27,
                 "defuse": 0,
-                "dmg": 3094,
-                "hs": 13,
+                "dmg": 3179,
+                "hs": 14,
                 "id": "scythe",
-                "k": 34,
+                "k": 35,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -7773,10 +8215,10 @@
                 "clutch": 0,
                 "d": 24,
                 "defuse": 0,
-                "dmg": 1776,
-                "hs": 7,
+                "dmg": 1946,
+                "hs": 9,
                 "id": "aliasing",
-                "k": 19,
+                "k": 21,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -7792,33 +8234,14 @@
                 "clutch": 0,
                 "d": 22,
                 "defuse": 0,
-                "dmg": 1479,
-                "hs": 8,
+                "dmg": 1394,
+                "hs": 7,
                 "id": "deadpixel",
-                "k": 16,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "d3adpixel",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 34,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 23,
-                "defuse": 0,
-                "dmg": 1453,
-                "hs": 5,
-                "id": "moire",
                 "k": 15,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "moire",
+                "name": "d3adpixel",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -7838,6 +8261,25 @@
                 "k4": 0,
                 "k5": 0,
                 "name": "vsync",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 34,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 23,
+                "defuse": 0,
+                "dmg": 1283,
+                "hs": 3,
+                "id": "moire",
+                "k": 13,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "moire",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -8050,7 +8492,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796848094,
+    "played": 1796851945,
     "players": [
       {
         "age": 19,
@@ -8402,7 +8844,7 @@
         "region": "us",
         "stats": {
           "aggression": 72,
-          "aim": 54,
+          "aim": 55,
           "nerve": 48,
           "reflexes": 56,
           "teamwork": 50,
@@ -8451,7 +8893,7 @@
         "stats": {
           "aggression": 56,
           "aim": 50,
-          "nerve": 46,
+          "nerve": 47,
           "reflexes": 54,
           "teamwork": 46,
           "utility": 42
@@ -8475,7 +8917,7 @@
         "stats": {
           "aggression": 36,
           "aim": 48,
-          "nerve": 56,
+          "nerve": 57,
           "reflexes": 50,
           "teamwork": 60,
           "utility": 58
@@ -8954,7 +9396,7 @@
         "region": "us",
         "stats": {
           "aggression": 56,
-          "aim": 66,
+          "aim": 67,
           "nerve": 58,
           "reflexes": 68,
           "teamwork": 58,
@@ -9005,7 +9447,7 @@
           "aim": 70,
           "nerve": 60,
           "reflexes": 72,
-          "teamwork": 62,
+          "teamwork": 63,
           "utility": 50
         },
         "traits": ""
@@ -9225,7 +9667,7 @@
           "aim": 66,
           "nerve": 74,
           "reflexes": 64,
-          "teamwork": 72,
+          "teamwork": 73,
           "utility": 64
         },
         "traits": ""
@@ -9416,7 +9858,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796848094,
+    "now": 1796851945,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -9440,6 +9882,37 @@
     "warnings": []
   },
   "game": null,
+  "knows": {
+    "plans": [],
+    "rows": [
+      {
+        "id": "leek",
+        "levels": [],
+        "name": "Leek"
+      },
+      {
+        "id": "nap",
+        "levels": [],
+        "name": "Nap"
+      },
+      {
+        "id": "celery",
+        "levels": [],
+        "name": "Celery"
+      },
+      {
+        "id": "squishy",
+        "levels": [],
+        "name": "Squishy"
+      },
+      {
+        "id": "ethan",
+        "levels": [],
+        "name": "Ethan007"
+      }
+    ],
+    "start": 35
+  },
   "ladder": {
     "divisions": [
       "open",
@@ -9541,9 +10014,34 @@
     "ru",
     "au"
   ],
+  "rivals": "normal",
+  "role": {
+    "caller": "you",
+    "kind": "player",
+    "kinds": [
+      "player",
+      "coach"
+    ],
+    "pos": "anchor",
+    "positions": [
+      "entry",
+      "awp",
+      "support",
+      "lurk",
+      "anchor"
+    ]
+  },
   "scout": null,
   "sim": null,
   "speed": 3.0,
+  "styles": [
+    "rush",
+    "awp",
+    "slow",
+    "fakes",
+    "plain",
+    "rival"
+  ],
   "table": [
     {
       "clan": "duh",
@@ -9625,6 +10123,7 @@
     "tag.",
     "(tag)"
   ],
+  "takeover": null,
   "talk": false,
   "tryouts": null,
   "waiting": 0,
