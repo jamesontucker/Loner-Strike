@@ -3270,7 +3270,9 @@ adapt(Float:held, bool:won)
 		set_pcvar_num(g_pZTry, tries)
 		log_amx("[botbuild] zombie bots get over a hard door %d times in 100 from now on (the least skilled)", tries)
 	}
-	to = floatclamp(to, 1.0, 6.0)
+	// (under 1.0 too: with the builders teamed up a base holds, and at their normal damage the bot builders
+	// still won four rounds in five on castle and inferno)
+	to = floatclamp(to, 0.6, 6.0)
 	if (to == d)
 		return
 	set_pcvar_float(pDmg, to)
