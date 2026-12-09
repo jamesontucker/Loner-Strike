@@ -1,4 +1,4 @@
-# Handover: the order model (2026-12-08, 13:00)
+# Handover: the order model (2026-12-08 13:00; update 2026-12-09 06:30 at the end)
 
 What it is: a small model (ls-intent, `app/intent-agent`) reads lines said or typed to the bots when gm_botchat's
 phrase matcher doesn't explain the whole line. Comes with bot voice commands or AI Conversation (no switch of its own).
@@ -54,3 +54,32 @@ Veto: model >= 95% sure a line it was asked about is no order -> the matcher's p
 - For the orders agent: matcher-false.tsv / matcher-false2.tsv in ~/loner-strike-sim/intent2; "go tunnels" on dust2.
 - Other languages stay on the matcher (the model isn't asked outside English).
 - Licenses: Qwen3 0.6B / 1.7B Apache 2.0 (CREDITS.md updated); the old Gemma model is gone from the app.
+
+## Update 2026-12-09 06:30
+Commits on intent-120 since 84da8fa51 (local, none pushed; all merge cleanly into test-120 f2d07e1e8):
+- 216157078 English lines no longer read as another language for one word (english_hits in detect_lang); bomb question rules; gm_botchat_lang.
+- 8182e21ae grenade damage reports never grenade orders (nade_hurt).
+- ddf219e81 (replaces 5cd90cce2) a sure model order is never swallowed: orders_cant (r_req_cant / r_req_you_dead / r_req_mode); a
+  name only in a question doesn't make the model's order give way.
+- cc53bbf67 review fixes: "follow who lol" only for a dead person's follow/come; small talk goes to chat instead of "cant".
+- b3d20bf6c ls-intent: reads the line whole up to 2 s; optional vulkan feature + --gpu <layers> (needs the Vulkan SDK to build; not built).
+- 9fa157a1f back-off 10 s + probe every 2 s; TASK_ORDERS 1970000 (was 9710, ran into TASK_GUNOUT).
+banter-120: c99d7a328 ("he" after a line about a teammate), 3f4b208cd ("<name>, where are you?" not a teammate question). In test-120.
+
+Bar results (bench; plugin = test-120 d35/f2d07e1e8 + the intent-120 commits; scores via live.py, blind lines never read):
+- no model: 106 / 4 x3 (every build since 216157078).
+- run 3 with model: 124/0, 126/0, 126/0 (d35 + cc53bbf67).
+- fair retest on the idle GPU (d35 + banter fix): run3 124/0 123/0 123/0; 5a 127-128 / 3 (model's); 5b 124-127 / 1; 5c 126 / 1-2. None pass.
+- run 6 (train6 = train5 + gen6.py hard negatives/contrast positives x2, dev-select6 with "save your gun" = p_survive), first
+  test with v4 on the GPU: 130/0, 129/0, 129/1 (the 1 = row 162, matcher-only, model not asked). Model's own false 0 in all.
+  NEXT: run 6 fair retest x3 when the GPU is idle; if it holds 0 false: prepare it to replace run 3 (F:\ls-train2\run6\q4.gguf,
+  sha256 + size into orders.rs SMALL, copy to F:\ls-orders under the small name) and tell the coordinator; don't install/upload.
+- Row 162/183 (non-orders): read as info/play by the matcher when the model isn't asked: after a back-off (2 timeouts), or rarely
+  (once in ~12 runs) for a state-dependent reason not yet found (debug build gm_botchat-d35dbg2 on the bench prints why).
+
+PC chain: F:\ls-train2\pc\chain5e.ps1 (log chain5.txt): run6 done 05:09 -> GO_V4 (AI Conversation v4 + Light, its agent writes
+F:\ls-train3\V4_LIGHT_DONE) -> run17 (big model, train6, seed 21). STOP5C stops it between steps.
+Vulkan speed (vk.ps1, 2026-12-09 01:56): small model 306 tok/s generation on the GPU vs 22-28 on 2-4 CPU threads; big 164 vs 8-9.
+Bench tools (testbench_ubuntu ~/int120): run.sh (disk guard 5 GB), t6.py/t6n.py/t6r.py (row marks), pa.py, pq.py, st.py (selftest),
+lf.py (gm_lang_file, bench-only build via bench_lang.py), configs botchat-requests.d35.ini / .int120.ini to swap in.
+Mac-side scripts (t5.sh, tn.sh, fair.sh, ab.sh, rp*.sh...): ~/loner-strike-sim/intent2/bench-scripts (paths inside point at an old scratchpad: fix S=).

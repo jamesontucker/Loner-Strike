@@ -3,7 +3,10 @@
 //! fine-tune of Qwen3 0.6B: ~/loner-strike-sim/intent2) run with llama.cpp, kept loaded. The game asks
 //! it only for lines its own phrase matching doesn't fully understand.
 //!
-//!   ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>]
+//!   ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>] [--gpu <layers>]
+//!
+//! --gpu: layers put on the graphics card (99: all), only in a build with the vulkan feature; with no
+//! card it can use (or a load that fails there) it runs on the processor as without it.
 //!
 //! It listens on 127.0.0.1 only; with no --port it reads stdin (for tests). One line asked:
 //!     <side> \t <bots, with | between> \t <places, with | between> \t <what was said>
@@ -21,7 +24,7 @@ use llama_cpp_2::model::params::LlamaModelParams;
 use llama_cpp_2::model::LlamaModel;
 use llama_cpp_2::token::LlamaToken;
 use llama_cpp_2::vocab::LlamaVocab;
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufRead, Read, Write};
 use std::num::NonZeroU32;
 use std::time::Duration;
 
@@ -34,18 +37,19 @@ struct Args {
     port: u16,
     threads: i32,
     gate: f32,
+    gpu: u32,
 }
 
 fn usage(why: &str) -> ! {
     if !why.is_empty() {
         eprintln!("ls-intent: {why}");
     }
-    eprintln!("ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>]");
+    eprintln!("ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>] [--gpu <layers>]");
     std::process::exit(2);
 }
 
 fn args() -> Args {
-    let mut a = Args { model: String::new(), port: 0, threads: 2, gate: 0.8 };
+    let mut a = Args { model: String::new(), port: 0, threads: 2, gate: 0.8, gpu: 0 };
     let v: Vec<String> = std::env::args().skip(1).collect();
     for p in v.chunks(2) {
         let [k, x] = p else { usage("an option without a value") };
@@ -54,6 +58,7 @@ fn args() -> Args {
             "--port" => a.port = x.parse().unwrap_or(0),
             "--threads" => a.threads = x.parse().unwrap_or(2),
             "--gate" => a.gate = x.parse().unwrap_or(0.8),
+            "--gpu" => a.gpu = x.parse().unwrap_or(0),
             _ => usage(&format!("unknown option {k}")),
         }
     }
@@ -140,10 +145,17 @@ fn main() {
         std::process::exit(1);
     });
     backend.void_logs();
-    let model = LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default()).unwrap_or_else(|e| {
-        eprintln!("ls-intent: can't load the model {}: {e}", a.model);
-        std::process::exit(1);
-    });
+    // (on the graphics card when asked and this build has it; the processor if that doesn't load)
+    let on_card = cfg!(feature = "vulkan") && a.gpu > 0;
+    let model = on_card
+        .then(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default().with_n_gpu_layers(a.gpu)).ok())
+        .flatten()
+        .map(Ok)
+        .unwrap_or_else(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default()))
+        .unwrap_or_else(|e| {
+            eprintln!("ls-intent: can't load the model {}: {e}", a.model);
+            std::process::exit(1);
+        });
     let params = LlamaContextParams::default().with_n_ctx(NonZeroU32::new(CTX)).with_n_batch(CTX).with_n_ubatch(128).with_n_threads(a.threads).with_n_threads_batch(a.threads);
     let ctx = model.new_context(&backend, params).unwrap_or_else(|e| {
         eprintln!("ls-intent: can't start the model: {e}");
@@ -169,13 +181,36 @@ fn main() {
     println!("ls-intent: ready on 127.0.0.1:{}", a.port);
     for c in listener.incoming() {
         let Ok(mut c) = c else { continue };
-        // one at a time; someone who connects and says nothing doesn't hold it up
-        let _ = c.set_read_timeout(Some(Duration::from_millis(500)));
+        // one at a time; someone who connects and says nothing doesn't hold it up for long
+        let Some(l) = read_asked(&c) else { continue };
         let _ = c.set_write_timeout(Some(Duration::from_millis(500)));
-        let mut l = String::new();
-        if BufReader::new((&c).take(2048)).read_line(&mut l).is_err() || !l.ends_with('\n') {
-            continue;
-        }
         let _ = c.write_all(format!("{}\n", asker.answer(&l, a.gate)).as_bytes());
+    }
+}
+
+/// The one line asked, however slowly it comes in pieces (the game sends it a bit at a time when its
+/// side is busy, a test link is slower still): up to 2 s in all, 4 KB at most. None: nothing whole came.
+fn read_asked(c: &std::net::TcpStream) -> Option<String> {
+    let until = std::time::Instant::now() + Duration::from_millis(2000);
+    let mut got = Vec::new();
+    let mut buf = [0u8; 1024];
+    loop {
+        let left = until.checked_duration_since(std::time::Instant::now())?;
+        c.set_read_timeout(Some(left.max(Duration::from_millis(1)))).ok()?;
+        match (&*c).read(&mut buf) {
+            Ok(0) => return None,
+            Ok(n) => {
+                got.extend_from_slice(&buf[..n]);
+                if let Some(end) = got.iter().position(|b| *b == b'\n') {
+                    got.truncate(end + 1);
+                    return Some(String::from_utf8_lossy(&got).into_owned());
+                }
+                if got.len() > 4096 {
+                    return None;
+                }
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(_) => return None,
+        }
     }
 }
