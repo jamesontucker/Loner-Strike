@@ -36,7 +36,9 @@
 	  quota bots, no renames), the person stays on their clan's side, the rounds and rules come
 	  from the file (a scrim can play all of its rounds), and the end writes career_result.json
 	  (per player: kills, deaths, headshots, damage, opening duels, clutches, multi-kills, plants,
-	  defuses; per round: who won, on which side and how). career_live.json follows each round.
+	  defuses; per round: who won, on which side, how, each side's buy; every kill with its round
+	  time and where the two stood). career_live.json is the same, so far, after every round
+	  (complete 0): a night that stops can start again from it (resume=, the crash rule).
 	Settings: data/gamemodes/scrim.cfg (written by the app), re-read with gm_scrimreload.
 	Server commands: gm_scrimreload, gm_scrimstatus, gm_scrim <start|restart|warmup|pause|unpause>
 	Cvars: gm_scrim_maxrounds, gm_scrim_overtime, gm_scrim_knife, gm_scrim_bots,
@@ -105,6 +107,15 @@ new g_ClutchBy[3], g_ClutchVs[3]
 new g_RWin[LSC_MAXR], g_RSide[LSC_MAXR], g_RWhy[LSC_MAXR], g_RClutch[LSC_MAXR], g_RClutchVs[LSC_MAXR], g_RN, g_Why
 enum { WHY_NONE, WHY_ELIM, WHY_BOMB, WHY_DEFUSE, WHY_TIME, WHY_RESCUE, WHY_DRAW }
 new const WHY_NAME[][] = { "", "elim", "bomb", "defuse", "time", "rescue", "draw" }
+// every kill this night: round, seconds into it, killer and victim (stat lines), where each stood,
+// a headshot, the weapon
+#define LSC_MAXK      480
+new g_KN, g_KRound[LSC_MAXK], Float:g_KTime[LSC_MAXK], g_KBy[LSC_MAXK], g_KOf[LSC_MAXK], g_KPos[LSC_MAXK][6], bool:g_KHs[LSC_MAXK], g_KGun[LSC_MAXK][12]
+new Float:g_LscRoundAt
+// each round's buys (gm_scrim's bot economy call for each side: 0 buy, 1 save, 2 force)
+new g_RBuyT[LSC_MAXR], g_RBuyCT[LSC_MAXR]
+// resume=: the score and rounds a night starts from again (crash rule: everyone at $4500)
+new g_LscResume[3], bool:g_LscResuming, bool:g_LscResumeMoney
 // cvars a Career night holds where they are: the same named players all match long
 new const LSC_FIX[][] = { "gm_regulars", "0", "gm_clans", "0", "gm_botjoin", "0", "gm_botvotes", "0", "gm_churn", "0",
 	"mp_autoteambalance", "0", "mp_limitteams", "0", "bot_quota_mode", "normal", "bot_join_after_player", "0", "bot_auto_vacate", "0" }
@@ -817,14 +828,15 @@ go_live(bool:swap)
 	g_Half = 1
 	g_MaxRounds = g_Lsc ? g_LscMax : (get_pcvar_num(g_pMaxRounds) == 24 ? 24 : 30)
 	g_OtOn = g_Lsc ? g_LscOt : get_pcvar_num(g_pOvertime) != 0
-	if (g_Lsc)
-		lsc_live()
 	g_InOt = false
 	g_OtRound = g_OtBlock = 0
 	g_PausesLeft[0] = g_PausesLeft[1] = clamp(get_pcvar_num(g_pPauses), 0, 10)
 	g_PausePending = false
 	g_RosterN[0] = g_RosterN[1] = 0
 	g_AnnounceLive = true
+	// (a Career night: which clan is which match team, a clean sheet, or where it stopped)
+	if (g_Lsc)
+		lsc_live()
 	g_IgnoreEnd = true
 	server_cmd("sv_restart 1")
 	msg(0, g_OtOn ? "SC_GOING_LIVE_OT" : "SC_GOING_LIVE", g_MaxRounds / 2 + 1, g_MaxRounds / 2)
@@ -926,6 +938,13 @@ public ev_newround()
 public ev_round_start()
 {
 	g_InFreeze = false
+	g_LscRoundAt = get_gametime()
+	// (a resumed night's $4500 was handed out by the restart: back to the usual from here)
+	if (g_LscResumeMoney && g_Phase == PH_LIVE)
+	{
+		g_LscResumeMoney = false
+		restore_money()
+	}
 	// buy time runs from here
 	remove_task(TASK_BOTMONEY)
 	set_task(floatmax(get_cvar_float("mp_buytime"), 0.1) * 60.0 + 1.0, "task_give_back", TASK_BOTMONEY)
@@ -1730,6 +1749,7 @@ bool:lsc_load()
 	g_LscHuman = 0
 	g_LscStart0 = CS_TEAM_CT
 	g_LscBotN[0] = g_LscBotN[1] = 0
+	g_LscResuming = false
 	copy(g_LscName[0], charsmax(g_LscName[]), "Team 1")
 	copy(g_LscName[1], charsmax(g_LscName[]), "Team 2")
 	new line[256], key[16], val[200]
@@ -1756,6 +1776,16 @@ bool:lsc_load()
 		else if (equal(key, "team1"))     copy(g_LscName[1], charsmax(g_LscName[]), val)
 		else if (equal(key, "bots0"))     lsc_names(val, 0)
 		else if (equal(key, "bots1"))     lsc_names(val, 1)
+		else if (equal(key, "resume"))
+		{
+			new a[8], b[8], r[8]
+			strtok(val, a, charsmax(a), val, charsmax(val), ',')
+			strtok(val, b, charsmax(b), r, charsmax(r), ',')
+			g_LscResume[0] = max(str_to_num(a), 0)
+			g_LscResume[1] = max(str_to_num(b), 0)
+			g_LscResume[2] = max(str_to_num(r), 0)
+			g_LscResuming = g_LscResume[2] > 0
+		}
 	}
 	fclose(f)
 	if (!equal(g_LscId, want))
@@ -1969,10 +1999,46 @@ lsc_live()
 	g_LscOf0 = lsc_side_of(0) == CS_TEAM_CT ? 0 : 1
 	g_StN = 0
 	g_RN = 0
+	g_KN = 0
+	if (g_LscResuming)
+		lsc_resume()
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
 			lsc_stat(p)
 	remove_task(TASK_LSC)
+}
+
+// Starting again from where a night stopped (the app writes resume= and the sides as they were):
+// the score and rounds, the half, overtime, and everyone at $4500 for the first round
+// ($10000 in overtime), as the leagues' crash rules had it
+lsc_resume()
+{
+	new r = g_LscResume[2], half = g_MaxRounds / 2
+	g_Score[g_LscOf0] = g_LscResume[0]
+	g_Score[1 - g_LscOf0] = g_LscResume[1]
+	g_Rounds = r
+	g_Half = r >= half ? 2 : 1
+	if (r >= g_MaxRounds && g_OtOn)
+	{
+		// (at the start of an overtime block: the app resumes there)
+		g_InOt = true
+		g_OtRound = 0
+		g_OtBlock = (r - g_MaxRounds) / (OT_HALF * 2)
+		g_OtBase[0] = g_Score[0]
+		g_OtBase[1] = g_Score[1]
+		set_ot_money()
+	}
+	else
+	{
+		if (!g_MoneyChanged)
+		{
+			get_cvar_string("mp_startmoney", g_StartMoney, charsmax(g_StartMoney))
+			g_MoneyChanged = true
+		}
+		set_cvar_num("mp_startmoney", 4500)
+		g_LscResumeMoney = true
+	}
+	server_print("[Match] Career night %s goes on from %d-%d after %d rounds", g_LscId, g_LscResume[0], g_LscResume[1], r)
 }
 
 // A player's line in the stats (-1: no room)
@@ -2030,6 +2096,7 @@ public ev_lsc_death()
 				if (hs)
 					g_StHs[ki]++
 				g_RoundK[k]++
+				lsc_log_kill(k, v, ki, vi, hs)
 				if (!g_FirstBlood && !g_RoundOver)
 				{
 					g_FirstBlood = true
@@ -2042,6 +2109,30 @@ public ev_lsc_death()
 	}
 	if (!g_RoundOver)
 		lsc_clutch_check(v)
+}
+
+lsc_log_kill(k, v, ki, vi, hs)
+{
+	if (g_KN >= LSC_MAXK)
+		return
+	new n = g_KN++
+	g_KRound[n] = g_RN
+	g_KTime[n] = g_InFreeze ? 0.0 : get_gametime() - g_LscRoundAt
+	g_KBy[n] = ki
+	g_KOf[n] = vi
+	g_KHs[n] = hs != 0
+	new Float:o[3]
+	pev(k, pev_origin, o)
+	g_KPos[n][0] = floatround(o[0])
+	g_KPos[n][1] = floatround(o[1])
+	g_KPos[n][2] = floatround(o[2])
+	pev(v, pev_origin, o)
+	g_KPos[n][3] = floatround(o[0])
+	g_KPos[n][4] = floatround(o[1])
+	g_KPos[n][5] = floatround(o[2])
+	new w[24]
+	read_data(4, w, charsmax(w))
+	copy(g_KGun[n], charsmax(g_KGun[]), w)
 }
 
 // The last one standing on a side, with enemies left: a clutch if the side wins the round
@@ -2156,6 +2247,8 @@ lsc_round_end(CsTeams:side)
 	g_RWhy[r] = g_Why != WHY_NONE ? g_Why : (g_RSide[r] ? WHY_NONE : WHY_DRAW)
 	g_RClutch[r] = -1
 	g_RClutchVs[r] = 0
+	g_RBuyT[r] = g_SideBuy[1]
+	g_RBuyCT[r] = g_SideBuy[2]
 	if (g_RSide[r] && g_ClutchBy[s] && is_user_connected(g_ClutchBy[s]))
 	{
 		new i = lsc_stat(g_ClutchBy[s])
@@ -2202,29 +2295,24 @@ lsc_put(const tmp[], const final[])
 	rename_file(tmp, final, 1)
 }
 
-// career_live.json: where the night is (the app shows it, and a crashed night can start again from it)
+// career_live.json: the night so far, in career_result.json's shape (complete 0), after every round:
+// the app shows where it is, and a night that stops can start again from it
 lsc_write_live()
 {
-	new tmp[192], final[192]
-	formatex(tmp, charsmax(tmp), "%s/career_live.json.tmp", g_DataDir)
-	formatex(final, charsmax(final), "%s/career_live.json", g_DataDir)
-	new f = fopen(tmp, "wt")
-	if (!f)
-		return
-	new id[96]
-	json_escape(g_LscId, id, charsmax(id))
-	fprintf(f, "{^"id^":^"%s^",^"phase^":^"%s^",^"round^":%d,^"maxrounds^":%d,^"half^":%d,^"overtime^":%d,^"score^":[%d,%d],^"ts^":%d}^n",
-		id, PHASE_NAME[g_Phase], g_Rounds, g_MaxRounds, g_Half, g_InOt, lsc_score(0), lsc_score(1), get_systime())
-	fclose(f)
-	lsc_put(tmp, final)
+	lsc_write_json("career_live.json", false)
 }
 
 // career_result.json: the whole night, for the app
 lsc_write_result()
 {
+	lsc_write_json("career_result.json", true)
+}
+
+lsc_write_json(const name[], bool:complete)
+{
 	new tmp[192], final[192]
-	formatex(tmp, charsmax(tmp), "%s/career_result.json.tmp", g_DataDir)
-	formatex(final, charsmax(final), "%s/career_result.json", g_DataDir)
+	formatex(tmp, charsmax(tmp), "%s/%s.tmp", g_DataDir, name)
+	formatex(final, charsmax(final), "%s/%s", g_DataDir, name)
 	new f = fopen(tmp, "wt")
 	if (!f)
 		return
@@ -2233,8 +2321,9 @@ lsc_write_result()
 	get_mapname(map, charsmax(map))
 	get_time("%Y-%m-%d %H:%M", date, charsmax(date))
 	new a = lsc_score(0), b = lsc_score(1)
-	fprintf(f, "{^"id^":^"%s^",^"kind^":^"%s^",^"map^":^"%s^",^"date^":^"%s^",^"ts^":%d,^"maxrounds^":%d,^"rounds^":%d,^"overtime^":%d,^"human^":%d,^"score^":[%d,%d],^"winner^":%d,^"teams^":[",
-		id, g_LscKind, map, date, get_systime(), g_MaxRounds, g_Rounds, g_InOt, g_LscHuman, a, b, a > b ? 0 : (b > a ? 1 : -1))
+	fprintf(f, "{^"id^":^"%s^",^"kind^":^"%s^",^"map^":^"%s^",^"date^":^"%s^",^"ts^":%d,^"phase^":^"%s^",^"round^":%d,^"half^":%d,^"maxrounds^":%d,^"rounds^":%d,^"overtime^":%d,^"human^":%d,^"from^":[%d,%d,%d],^"score^":[%d,%d],^"winner^":%d,^"teams^":[",
+		id, g_LscKind, map, date, get_systime(), PHASE_NAME[g_Phase], g_Rounds, g_Half, g_MaxRounds, g_Rounds, g_InOt, g_LscHuman,
+		g_LscResuming ? g_LscResume[0] : 0, g_LscResuming ? g_LscResume[1] : 0, g_LscResuming ? g_LscResume[2] : 0, a, b, a > b ? 0 : (b > a ? 1 : -1))
 	for (new c = 0; c < 2; c++)
 	{
 		json_escape(g_LscName[c], esc, charsmax(esc))
@@ -2258,10 +2347,20 @@ lsc_write_result()
 		new who[72]
 		if (g_RClutch[r] >= 0)
 			json_escape(g_StName[g_RClutch[r]], who, charsmax(who))
-		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d}", r ? "," : "", g_RWin[r],
-			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r])
+		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d]}", r ? "," : "", g_RWin[r],
+			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r])
 	}
-	fprintf(f, "],^"complete^":1}^n")
+	// every kill: [round (0 = this night's first), seconds into it, killer, victim (names), killer x y z, victim x y z, headshot, weapon]
+	fprintf(f, "],^"kills^":[")
+	for (new n = 0; n < g_KN; n++)
+	{
+		new kn[72], vn[72]
+		json_escape(g_KBy[n] >= 0 ? g_StName[g_KBy[n]] : "", kn, charsmax(kn))
+		json_escape(g_KOf[n] >= 0 ? g_StName[g_KOf[n]] : "", vn, charsmax(vn))
+		fprintf(f, "%s[%d,%.1f,^"%s^",^"%s^",%d,%d,%d,%d,%d,%d,%d,^"%s^"]", n ? "," : "", g_KRound[n], g_KTime[n], kn, vn,
+			g_KPos[n][0], g_KPos[n][1], g_KPos[n][2], g_KPos[n][3], g_KPos[n][4], g_KPos[n][5], g_KHs[n], g_KGun[n])
+	}
+	fprintf(f, "],^"complete^":%d}^n", complete)
 	fclose(f)
 	lsc_put(tmp, final)
 }

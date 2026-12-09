@@ -177,6 +177,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/career/:id"),
     ("POST", "/api/career/:id/answer"),
     ("POST", "/api/career/:id/play"),
+    ("POST", "/api/career/:id/skip"),
+    ("POST", "/api/career/:id/stop"),
     ("POST", "/api/career/:id/delete"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
@@ -665,7 +667,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/app/direct", &["on"]),
     ("/api/app/game", &["hl", "game"]),
     ("/api/app/launch", &["map", "mode", "bots", "menu", "restart", "settings", "lang"]),
-    ("/api/career/:id/play", &["night", "lang"]),
+    ("/api/career/:id/play", &["night", "how", "resume", "lang"]),
+    ("/api/career/:id/skip", &["night", "resume"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
@@ -1321,6 +1324,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/play" {
         return Policy::Ask("start the game for the career's next night".into());
     }
+    if route == "/api/career/:id/skip" {
+        return Policy::Ask("play the career's next night with bots on a hidden server".into());
+    }
     if route == "/api/career/:id/delete" {
         return Policy::Ask("delete a career and everything saved in it".into());
     }
@@ -1471,6 +1477,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 pub const CHANGES: &[&str] = &[
     "/api/career/new",
     "/api/career/:id/answer",
+    "/api/career/:id/stop",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
@@ -1682,7 +1689,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
-    ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), starting the next night ({night})"),
+    ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), the next night: play or watch it ({night, how, resume}), skip it (bots on a hidden server: {night, resume}), stop that"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
     ("/api/welcome", "the welcome message"),

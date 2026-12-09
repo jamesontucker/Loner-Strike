@@ -14,9 +14,13 @@
 //!   POST /api/career/new                  starts one (the pre-made clan)
 //!   GET  /api/career/:id                  one career; brings in a finished night's result
 //!   POST /api/career/:id/answer           {event, choice}: a Locker room answer
-//!   POST /api/career/:id/play             {night}: starts the game for that night
+//!   POST /api/career/:id/play             {night, how: play|watch, resume}: starts the game for
+//!                                         that night (watch: you spectate, the bench plays)
+//!   POST /api/career/:id/skip             {night, resume}: bots play it on a hidden server at 3x
+//!   POST /api/career/:id/stop             stops that (it can go on later from its last round)
 //!   POST /api/career/:id/delete           removes it
 
+pub mod coach;
 pub mod night;
 pub mod save;
 pub mod story;
@@ -109,11 +113,15 @@ fn fresh_id(root: &std::path::Path) -> String {
 
 /// What the page needs besides the career itself
 fn view(c: &Career, live: Option<Value>) -> Value {
+    let (live, sim) = match live {
+        Some(v) if v.get("sim").is_some() || v.get("live").is_some() => (v["live"].clone(), v["sim"].clone()),
+        other => (other.unwrap_or(Value::Null), Value::Null),
+    };
     let next = c.next_night().map(|n| {
         let [home, away] = night::lineup(c, n);
         json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>()})
     });
-    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "you_pos": world::YOU_POS})
+    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "you_pos": world::YOU_POS, "speed": SPEED})
 }
 
 fn summary(c: &Career) -> Value {
@@ -136,26 +144,116 @@ fn game_for(st: &Shared, c: &Career) -> Result<std::sync::Arc<crate::game::Game>
     Ok(g)
 }
 
-/// A night that was started: its result if the game wrote it (then it's done, and the
-/// Locker room hears about it); otherwise how far it got
+/// How much faster than real time a skipped night runs (Slice 0: 3.00x on Windows and in
+/// CrossOver with sys_timescale 3 and sys_ticrate 100)
+pub const SPEED: f32 = 3.0;
+/// A round's game time, roughly, for the hidden server's time limit
+const ROUND_SECS: f32 = 110.0;
+
+/// Where a skipped night's result, its night so far and the recording's name land
+fn sim_dir(c: &Career, match_id: &str) -> std::path::PathBuf {
+    save::dir(&c.id).join("sims").join(match_id)
+}
+
+/// Your clan's players tonight, by id ("you" when you played)
+fn ours(c: &Career, n: &Night) -> Vec<String> {
+    let mut v: Vec<String> = night::lineup(c, n)[0].iter().map(|p| p.id.clone()).collect();
+    if night::you_play(n) {
+        v.push("you".into());
+    }
+    v
+}
+
+/// The coach's notes for a night: place names from the map's nav (with the usual callouts of a
+/// well-known map, as the callout editor suggests them), and Replay moments when it was recorded
+fn coach_for(st: &Shared, n: &Night, o: &save::Outcome, ours: &[String]) -> Vec<save::Note> {
+    let nav = st.game().and_then(|g| {
+        let mf = crate::tools::mapinfo::locate(&g, &o.map)?;
+        let file = crate::tools::health::nav_files(&g.hl, &mf).0?;
+        let bytes = crate::caps::read_file(&file, "nav", crate::goldsrc::nav::MAX_NAV).ok()?;
+        let mut nav = crate::goldsrc::nav::Nav::parse(&bytes).ok()?;
+        let usual = crate::tools::callouts::usual_callouts(&o.map, &nav);
+        let _ = crate::tools::callouts::apply_changes(&mut nav, &usual);
+        Some(nav)
+    });
+    let places = |p: [i32; 3]| crate::tools::health::place_at(nav.as_ref(), [p[0] as f32, p[1] as f32, p[2] as f32]);
+    // the live rounds' starts in the recording: its last rounds, as many as the night had
+    let starts: Vec<f32> = o
+        .recording
+        .as_ref()
+        .and_then(|name| std::fs::File::open(crate::localdata::dir("tools/recordings").join(name)).ok())
+        .and_then(|f| crate::tools::replay::parse_recording(std::io::BufReader::new(f)).ok())
+        .map(|r| {
+            let ended: Vec<f32> = r.rounds.iter().filter(|x| x.end.is_some()).map(|x| x.start).collect();
+            ended[ended.len().saturating_sub(o.log.len())..].to_vec()
+        })
+        .unwrap_or_default();
+    let rec = o.recording.as_deref().filter(|_| starts.len() == o.log.len()).map(|name| (name, starts.as_slice()));
+    let _ = n;
+    coach::notes(o, ours, &places, rec)
+}
+
+/// A night that was started (in your game, or on the hidden server): its result when it was
+/// written (then it's done, the coach has a look and the Locker room hears about it); else where
+/// it is; and a night that stopped before the end is kept to go on from (the crash rule)
 fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
-    let n = c.nights.iter().find(|n| n.state == "playing")?.clone();
-    let g = game_for(st, c).ok()?;
+    let n = c.nights.iter().find(|n| n.state == "playing" || n.state == "simulating")?.clone();
     let id = night::match_id(c, &n);
-    let data = g.data.clone();
-    if let Some(o) = std::fs::read_to_string(data.join(night::RESULT_FILE)).ok().and_then(|t| night::parse_result(&t, &id, c, &n)) {
+    let read = |p: std::path::PathBuf| std::fs::read_to_string(p).ok();
+    let (result, live, recording) = if n.state == "simulating" {
+        let out = sim_dir(c, &id);
+        (read(out.join(night::RESULT_FILE)), read(out.join(night::LIVE_FILE)), read(out.join("recording.txt")).map(|s| s.trim().to_string()).filter(|s| !s.is_empty()))
+    } else {
+        let g = game_for(st, c).ok()?;
+        (read(g.data.join(night::RESULT_FILE)), read(g.data.join(night::LIVE_FILE)), None)
+    };
+    if let Some(mut o) = result.as_deref().and_then(|t| night::parse_result(t, &id, c, &n)) {
+        if o.resumed_at > 0 {
+            if let Some(before) = &n.so_far {
+                o = night::merge(before, &o, o.resumed_at);
+            }
+        }
+        o.how = if n.how.is_empty() { "play".into() } else { n.how.clone() };
+        o.recording = recording;
+        o.coach = coach_for(st, &n, &o, &ours(c, &n));
         story::after_night(c, &n, &o);
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "score": o.score, "rounds": o.rounds}));
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
         let nn = c.night_mut(&n.id)?;
         nn.state = "done".into();
         nn.result = Some(o);
+        nn.so_far = None;
+        nn.note.clear();
         c.played = now();
         if n.kind == "match" {
             c.week += 1;
         }
         return None;
     }
-    std::fs::read_to_string(data.join(night::LIVE_FILE)).ok().and_then(|t| night::parse_live(&t, &id))
+    let live_now = live.as_deref().and_then(|t| night::parse_live(t, &id));
+    let sim = (n.state == "simulating").then(crate::tools::health::career_progress).flatten();
+    // stopped: the hidden server's run ended without a result (stopped, failed, the game
+    // started, the app closed), or your game closed after the night went live
+    let stopped = match n.state.as_str() {
+        "simulating" => !sim.as_ref().is_some_and(|p| p["active"].as_bool().unwrap_or(false)),
+        _ => live_now.is_some() && !crate::sys::game_running(),
+    };
+    if !stopped {
+        return Some(json!({"live": live_now, "sim": sim}));
+    }
+    // the night so far (with the part before it, when this try went on from a stop)
+    let so_far = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n)).filter(|o| !o.log.is_empty()).map(|o| match (&n.so_far, o.resumed_at) {
+        (Some(before), r) if r > 0 => night::merge(before, &o, r),
+        _ => o,
+    });
+    let why = sim.as_ref().and_then(|p| p["run"]["error"].as_str().map(String::from)).unwrap_or_default();
+    let nn = c.night_mut(&n.id)?;
+    nn.state = if so_far.is_some() || nn.so_far.is_some() { "stopped".into() } else { "next".into() };
+    if so_far.is_some() {
+        nn.so_far = so_far;
+    }
+    nn.note = why;
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "stopped", "night": n.id, "match": id, "rounds": nn.so_far.as_ref().map(|o| o.log.len())}));
+    None
 }
 
 fn load(id: &str) -> Result<Career, String> {
@@ -217,9 +315,9 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Repl
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let before = c.nights.iter().filter(|n| n.state == "done").count();
+        let before: Vec<String> = c.nights.iter().map(|n| n.state.clone()).collect();
         let live = bring_in(&st, &mut c);
-        if c.nights.iter().filter(|n| n.state == "done").count() != before {
+        if c.nights.iter().map(|n| n.state.clone()).collect::<Vec<_>>() != before {
             if let Err(e) = save::save_to(&save::dir(&c.id), &c) {
                 return err(e);
             }
@@ -262,6 +360,12 @@ async fn api_answer(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
 #[derive(Deserialize)]
 struct PlayReq {
     night: String,
+    /// "play" (one of the five) or "watch" (spectating: the bench plays)
+    #[serde(default)]
+    how: Option<String>,
+    /// a stopped night: go on from where it stopped (else from the start)
+    #[serde(default)]
+    resume: bool,
     /// the panel's language for the game's text (as Play sends it)
     #[serde(default)]
     lang: Option<String>,
@@ -280,15 +384,12 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         if crate::sys::game_running() {
             return Err(crate::i18n::Msg::new("career.closeGameFirst", "Counter-Strike is open. Close it, then start tonight from here.").en());
         }
-        let next = c.next_night().map(|n| n.id.clone());
-        if next.as_deref() != Some(req.night.as_str()) {
-            return Err(crate::i18n::Msg::new("career.notTonight", "That night isn't the next one.").en());
-        }
-        if story::waiting(&c) > 0 {
-            return Err(crate::i18n::Msg::new("career.answerFirst", "Someone in the Locker room is waiting for an answer first.").en());
-        }
-        let n = c.night_mut(&req.night).expect("the next night");
-        n.starts += 1;
+        let how = match req.how.as_deref() {
+            None | Some("play") => "play",
+            Some("watch") => "watch",
+            Some(_) => return Err(crate::i18n::Msg::new("career.badHow", "That isn't a way to play a night.").en()),
+        };
+        let n = ready_to_start(&mut c, &req.night, how, req.resume)?;
         n.state = "playing".into();
         let n = n.clone();
         let match_id = night::write_files(&g.dir, &g.data, &c, &n)?;
@@ -309,6 +410,101 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         return err(e.to_string());
     }
     ok(view(&c, None))
+}
+
+/// The next night, checked and set up for a start: the Locker room answered, nothing else
+/// being played, and how it's played; a stopped night goes on (resume) or starts over
+fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -> Result<&'a mut Night, String> {
+    let next = c.next_night().map(|n| n.id.clone());
+    if next.as_deref() != Some(night) {
+        return Err(crate::i18n::Msg::new("career.notTonight", "That night isn't the next one.").en());
+    }
+    if story::waiting(c) > 0 {
+        return Err(crate::i18n::Msg::new("career.answerFirst", "Someone in the Locker room is waiting for an answer first.").en());
+    }
+    if c.nights.iter().any(|n| n.state == "simulating" && n.id != night) {
+        return Err(crate::i18n::Msg::new("career.simBusy", "Another night is being played by bots right now.").en());
+    }
+    let n = c.night_mut(night).expect("the next night");
+    if !resume {
+        n.so_far = None;
+    }
+    n.how = how.into();
+    n.starts += 1;
+    n.note.clear();
+    Ok(n)
+}
+
+#[derive(Deserialize)]
+struct SkipReq {
+    night: String,
+    #[serde(default)]
+    resume: bool,
+}
+
+/// Skip: the night's bots (the bench in your place) play it on a hidden server, a few times
+/// faster than real time, one night at a time and never while you play
+async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<SkipReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if let Err(e) = game_for(&st, &c) {
+            return err(e);
+        }
+        let n = match ready_to_start(&mut c, &req.night, "skip", req.resume) {
+            Ok(n) => n.clone(),
+            Err(e) => return err(e),
+        };
+        let match_id = night::match_id(&c, &n);
+        let [home, away] = night::lineup(&c, &n);
+        let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
+        let data = "addons/amxmodx/data/gamemodes";
+        let files = vec![
+            (night::PROFILE.to_string(), night::profile_db(&all)),
+            (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
+            (format!("{data}/{}", night::MATCH_FILE), night::match_ini(&c, &n, &match_id)),
+        ];
+        let out = sim_dir(&c, &match_id);
+        let _ = std::fs::remove_dir_all(&out);
+        // (the time limit: every round played, at the speed, and a margin to start and finish)
+        let rounds = n.maxrounds as f32 + if n.overtime { 6.0 } else { 0.0 };
+        let minutes = (rounds * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
+        let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: SPEED, out };
+        if let Err(e) = crate::tools::health::start_career(&st, &n.map, minutes, run) {
+            return err(e);
+        }
+        if let Some(nn) = c.night_mut(&n.id) {
+            nn.state = "simulating".into();
+            nn.how = "skip".into();
+            nn.starts = n.starts;
+            nn.so_far = n.so_far.clone();
+        }
+        c.played = now();
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "skip", "night": n.id, "match": match_id, "resume": req.resume}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// Stops the night the bots are playing on the hidden server: it's kept from its last round
+async fn api_stop(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    if !crate::tools::health::stop_career() {
+        return err(crate::i18n::Msg::new("career.nothingToStop", "No night is being played by bots right now.").en());
+    }
+    let _ = id;
+    ok(json!({"ok": true}))
 }
 
 async fn api_delete(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
@@ -335,6 +531,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id", get(api_get))
         .route("/api/career/:id/answer", post(api_answer))
         .route("/api/career/:id/play", post(api_play))
+        .route("/api/career/:id/skip", post(api_skip))
+        .route("/api/career/:id/stop", post(api_stop))
         .route("/api/career/:id/delete", post(api_delete))
 }
 
@@ -424,6 +622,27 @@ mod tests {
         put("after-match", view(&c, None));
         // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
+    }
+
+    #[test]
+    fn starting_a_night() {
+        let mut c = new_career("c-s", "cstrike", 1);
+        assert!(ready_to_start(&mut c, "match1", "play", false).is_err(), "not the next one");
+        let n = ready_to_start(&mut c, "scrim1", "watch", false).unwrap();
+        assert_eq!((n.how.as_str(), n.starts), ("watch", 1));
+        // a stopped night: going on keeps the night so far, starting over drops it
+        let so = save::Outcome { log: vec![save::Round { w: 0, side: "CT".into(), ..Default::default() }], ..Default::default() };
+        c.night_mut("scrim1").unwrap().so_far = Some(so.clone());
+        c.night_mut("scrim1").unwrap().note = "the hidden server closed".into();
+        let n = ready_to_start(&mut c, "scrim1", "skip", true).unwrap();
+        assert_eq!((n.so_far.as_ref(), n.starts, n.note.as_str()), (Some(&so), 2, ""));
+        assert!(ready_to_start(&mut c, "scrim1", "play", false).unwrap().so_far.is_none());
+        // the Locker room first, and one night with bots at a time
+        c.events.push(save::Event { id: "poach".into(), ..Default::default() });
+        assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
+        c.events.clear();
+        c.night_mut("match1").unwrap().state = "simulating".into();
+        assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
     }
 
     #[test]

@@ -120,6 +120,37 @@ pub struct Round {
     pub why: String,
     pub clutch: String,
     pub vs: u32,
+    /// each side's buy that round, [T, CT]: 0 a full buy, 1 a save, 2 a force
+    pub buy: [u8; 2],
+}
+
+/// A kill: the round (0 the night's first), seconds into it, who killed whom (players' ids,
+/// "you" for the person, else their names), where each stood, a headshot, the weapon
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Kill {
+    pub round: u32,
+    pub t: f32,
+    pub by: String,
+    pub of: String,
+    pub at: [i32; 3],
+    pub fell: [i32; 3],
+    pub hs: bool,
+    pub gun: String,
+}
+
+/// A coach's note (CAREER-PLAN.md 2.7): a key and values the panel words, the rounds it's
+/// about, and a moment to watch in Replay when the night was recorded
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Note {
+    /// "keep", "cost" or "try" (keep doing this, this cost you, try this next time)
+    pub kind: String,
+    pub key: String,
+    pub args: Map<String, Value>,
+    pub rounds: Vec<u32>,
+    /// the recording (Replay's id) and a game time in it, when there's one
+    pub replay: Option<(String, f32)>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -134,6 +165,16 @@ pub struct Outcome {
     /// [your clan's lines, theirs]
     pub teams: [Vec<Line>; 2],
     pub log: Vec<Round>,
+    pub kills: Vec<Kill>,
+    /// "play" (you were one of the five), "watch" (you spectated) or "skip" (bots alone, on a
+    /// hidden server); "quick" never: a night is always played for real
+    pub how: String,
+    /// rounds it started from again after stopping (0: from the start)
+    pub resumed_at: u32,
+    /// the coach's notes (coach.rs)
+    pub coach: Vec<Note>,
+    /// the full recording kept for Replay (skipped nights: the hidden server records them)
+    pub recording: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -148,10 +189,19 @@ pub struct Night {
     pub playall: bool,
     pub knife: bool,
     pub overtime: bool,
-    /// "next" (not played), "playing" (the game was started for it), "done"
+    /// "next" (not played), "playing" (the game was started for it), "simulating" (bots play
+    /// it on a hidden server), "stopped" (it stopped before the end: it can go on from
+    /// `so_far`), "done"
     pub state: String,
     /// how many times it was started (the match id the game gets is night id + this)
     pub starts: u32,
+    /// how it's being played now ("play", "watch", "skip")
+    pub how: String,
+    /// the night so far, when it stopped before the end (a crash, the game closed, the
+    /// simulation stopped): it goes on from there (the crash rule)
+    pub so_far: Option<Outcome>,
+    /// why the last try didn't finish (the simulation's own words), when it didn't
+    pub note: String,
     pub result: Option<Outcome>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,

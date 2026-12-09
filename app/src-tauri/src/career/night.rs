@@ -12,7 +12,7 @@
 //! files when that id is set and matches, so files left behind change nothing in a normal game.
 //! After it: career_result.json (the whole night) and career_live.json (round by round).
 
-use super::save::{Career, Line, Night, Outcome, Player, Round};
+use super::save::{Career, Kill, Line, Night, Outcome, Player, Round};
 use serde_json::Value;
 use std::path::Path;
 
@@ -28,12 +28,60 @@ pub fn match_id(c: &Career, n: &Night) -> String {
     format!("{}-{}-{}", c.id, n.id, n.starts)
 }
 
-/// Tonight's players: your clan's bots (not the bench; you take a place) and theirs
+/// Whether you're one of the five tonight (Play); watching or skipping, you aren't
+pub fn you_play(n: &Night) -> bool {
+    n.how.is_empty() || n.how == "play"
+}
+
+/// Tonight's players: your clan's bots (not the bench; you take a place, or when you watch or
+/// skip, the first on the bench does) and theirs
 pub fn lineup<'a>(c: &'a Career, n: &Night) -> [Vec<&'a Player>; 2] {
-    [
-        c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect(),
-        c.players.iter().filter(|p| p.clan == n.vs).collect(),
-    ]
+    let mut home: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect();
+    if !you_play(n) {
+        home.extend(c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).take(1));
+    }
+    [home, c.players.iter().filter(|p| p.clan == n.vs).collect()]
+}
+
+/// Which side your clan is on in round `r` (0-based), from the round before it: the side it
+/// won or lost that round on, switched at half-time and halfway through an overtime block
+pub fn side_at(log: &[Round], r: usize, maxrounds: u32) -> Option<&'static str> {
+    let last = log.get(r.checked_sub(1)?)?;
+    let ours = match (last.w, last.side.as_str()) {
+        (0, "T") | (1, "CT") => "T",
+        (0, "CT") | (1, "T") => "CT",
+        _ => return None,
+    };
+    let (r, half) = (r as u32, maxrounds / 2);
+    // (gm_scrim switches at half-time and halfway through each overtime block of six, not between blocks)
+    let switch = r == half || (r > maxrounds && (r - maxrounds) % 6 == 3);
+    Some(match (ours, switch) {
+        ("T", true) => "CT",
+        ("CT", true) => "T",
+        (s, _) => s,
+    })
+}
+
+/// Where a stopped night goes on from: the score, the rounds played and your side then (None:
+/// from the start). In overtime it goes back to the start of the overtime block.
+pub fn resume_point(n: &Night) -> Option<(u32, u32, u32, &'static str)> {
+    let so = n.so_far.as_ref()?;
+    let mut r = so.log.len() as u32;
+    if r == 0 {
+        return None;
+    }
+    if r > n.maxrounds && n.overtime {
+        r = n.maxrounds + (r - n.maxrounds) / 6 * 6;
+    }
+    let [mut a, mut b] = [0u32, 0u32];
+    for x in so.log.iter().take(r as usize) {
+        match x.w {
+            0 => a += 1,
+            1 => b += 1,
+            _ => {}
+        }
+    }
+    Some((a, b, r, side_at(&so.log, r as usize, n.maxrounds)?))
 }
 
 /// A name the game and the files can carry: no quotes, separators or line breaks
@@ -139,23 +187,26 @@ pub fn people_ini(players: &[&Player]) -> String {
 pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
     let [home, away] = lineup(c, n);
     let names = |v: &[&Player]| v.iter().map(|p| safe_name(&p.name)).collect::<Vec<_>>().join(",");
-    [
+    let resume = resume_point(n);
+    let mut lines = vec![
         "; Written by Loner-Strike for a Career night.".to_string(),
         format!("id={id}"),
         format!("kind={}", n.kind),
         format!("maxrounds={}", n.maxrounds),
         format!("playall={}", n.playall as u8),
-        format!("knife={}", n.knife as u8),
+        format!("knife={}", (n.knife && resume.is_none()) as u8),
         format!("overtime={}", n.overtime as u8),
-        "side0=CT".into(),
-        "human=0".into(),
+        format!("side0={}", resume.map_or("CT", |r| r.3)),
+        format!("human={}", if you_play(n) { 0 } else { -1 }),
         format!("team0={}", safe_name(&c.clan.name)),
         format!("team1={}", safe_name(&c.clan_name(&n.vs))),
         format!("bots0={}", names(&home)),
         format!("bots1={}", names(&away)),
-    ]
-    .join("\r\n")
-        + "\r\n"
+    ];
+    if let Some((a, b, r, _)) = resume {
+        lines.push(format!("resume={a},{b},{r}"));
+    }
+    lines.join("\r\n") + "\r\n"
 }
 
 /// Writes tonight's files into the game (`dir` the game folder, `data` its gamemodes data folder)
@@ -181,8 +232,17 @@ pub fn write_files(dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<Str
 /// The night's result from career_result.json's text, when it's this night's and complete.
 /// Names become the players' ids (the person, whoever they played as, is "you").
 pub fn parse_result(text: &str, id: &str, c: &Career, n: &Night) -> Option<Outcome> {
+    parse_outcome(text, id, c, n, true)
+}
+
+/// career_live.json's night so far (or a result: complete or not)
+pub fn parse_so_far(text: &str, id: &str, c: &Career, n: &Night) -> Option<Outcome> {
+    parse_outcome(text, id, c, n, false)
+}
+
+fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) -> Option<Outcome> {
     let v: Value = serde_json::from_str(text.trim()).ok()?;
-    if v["id"].as_str()? != id || v["complete"].as_i64() != Some(1) {
+    if v["id"].as_str()? != id || (complete && v["complete"].as_i64() != Some(1)) || !v["teams"].is_array() {
         return None;
     }
     let [home, away] = lineup(c, n);
@@ -195,6 +255,9 @@ pub fn parse_result(text: &str, id: &str, c: &Career, n: &Night) -> Option<Outco
         score: [v["score"][0].as_u64()? as u32, v["score"][1].as_u64()? as u32],
         rounds: num(&v, "rounds"),
         overtime: v["overtime"].as_i64().unwrap_or(0) != 0,
+        how: n.how.clone(),
+        // (a night that went on from where it stopped: the rounds it started from)
+        resumed_at: v["from"][2].as_u64().unwrap_or(0) as u32,
         map: v["map"].as_str().unwrap_or(&n.map).chars().take(32).collect(),
         date: v["date"].as_str().unwrap_or("").chars().take(20).collect(),
         ..Default::default()
@@ -235,9 +298,74 @@ pub fn parse_result(text: &str, id: &str, c: &Career, n: &Night) -> Option<Outco
             why: r["why"].as_str().unwrap_or("").chars().take(8).collect(),
             clutch: r["clutch"].as_str().unwrap_or("").chars().take(32).collect(),
             vs: r["vs"].as_u64().unwrap_or(0).min(5) as u32,
+            buy: [r["buy"][0].as_u64().unwrap_or(0).min(2) as u8, r["buy"][1].as_u64().unwrap_or(0).min(2) as u8],
         });
     }
+    // names to ids: yours and theirs (the person is "you"), else the name as it was
+    let id_of = |name: &str| -> String {
+        out.teams.iter().flatten().find(|l| l.name == name).map(|l| if l.id.is_empty() { l.name.clone() } else { l.id.clone() }).unwrap_or_else(|| name.chars().take(32).collect())
+    };
+    let pos = |k: &Value, i: usize| [k[i].as_f64().unwrap_or(0.0) as i32, k[i + 1].as_f64().unwrap_or(0.0) as i32, k[i + 2].as_f64().unwrap_or(0.0) as i32];
+    let kills: Vec<Kill> = v["kills"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .take(2000)
+        .map(|k| Kill {
+            round: k[0].as_u64().unwrap_or(0) as u32,
+            t: k[1].as_f64().unwrap_or(0.0) as f32,
+            by: id_of(k[2].as_str().unwrap_or("")),
+            of: id_of(k[3].as_str().unwrap_or("")),
+            at: pos(k, 4),
+            fell: pos(k, 7),
+            hs: k[10].as_i64().unwrap_or(0) != 0,
+            gun: k[11].as_str().unwrap_or("").chars().take(16).collect(),
+        })
+        .collect();
+    out.kills = kills;
     Some(out)
+}
+
+/// A stopped night and the rest of it (played from `resume_point`): one night. The rest's
+/// score is the whole night's; its rounds come after the ones kept; the players' numbers add up
+/// (in overtime the night goes back to its block's start, so the numbers of the rounds between
+/// count twice: a small overcount kept rather than guessed away).
+pub fn merge(before: &Outcome, rest: &Outcome, from: u32) -> Outcome {
+    let mut out = rest.clone();
+    let mut log: Vec<Round> = before.log.iter().take(from as usize).cloned().collect();
+    log.extend(rest.log.iter().cloned());
+    out.log = log;
+    out.rounds = out.log.len() as u32;
+    out.resumed_at = from;
+    let keep = |k: &&Kill| k.round < from;
+    let mut kills: Vec<Kill> = before.kills.iter().filter(keep).cloned().collect();
+    kills.extend(rest.kills.iter().map(|k| Kill { round: k.round + from, ..k.clone() }));
+    out.kills = kills;
+    for t in 0..2 {
+        for b in &before.teams[t] {
+            match out.teams[t].iter_mut().find(|l| l.name == b.name) {
+                Some(l) => {
+                    l.k += b.k;
+                    l.d += b.d;
+                    l.hs += b.hs;
+                    l.dmg += b.dmg;
+                    l.ok += b.ok;
+                    l.od += b.od;
+                    l.clutch += b.clutch;
+                    l.k3 += b.k3;
+                    l.k4 += b.k4;
+                    l.k5 += b.k5;
+                    l.plant += b.plant;
+                    l.defuse += b.defuse;
+                    l.tk += b.tk;
+                    l.rounds += b.rounds;
+                }
+                None => out.teams[t].push(b.clone()),
+            }
+        }
+        out.teams[t].sort_by(|a, b| b.k.cmp(&a.k).then(a.d.cmp(&b.d)));
+    }
+    out
 }
 
 /// career_live.json's text, when it's for this start of the night
@@ -307,7 +435,7 @@ mod tests {
     }
 
     /// what gm_scrim writes (lsc_write_result), with the person as "Player"
-    pub const RESULT: &str = r#"{"id":"c-test-match1-0","kind":"match","map":"de_dust2","date":"2026-12-08 21:40","ts":1,"maxrounds":30,"rounds":29,"overtime":0,"human":0,"score":[16,13],"winner":0,"teams":[{"name":"Basement Heroes","players":[{"name":"Leek","bot":1,"k":21,"d":19,"hs":9,"dmg":2380,"ok":5,"od":6,"clutch":0,"k3":2,"k4":0,"k5":0,"plant":3,"defuse":0,"tk":0,"rounds":29},{"name":"Player","bot":0,"k":24,"d":17,"hs":11,"dmg":2710,"ok":4,"od":2,"clutch":1,"k3":1,"k4":1,"k5":0,"plant":1,"defuse":2,"tk":0,"rounds":29}]},{"name":"Night Shift","players":[{"name":"lawnchair","bot":1,"k":27,"d":18,"hs":14,"dmg":2900,"ok":7,"od":3,"clutch":2,"k3":3,"k4":0,"k5":0,"plant":0,"defuse":1,"tk":0,"rounds":29}]}],"log":[{"w":1,"side":"T","why":"elim","clutch":"","vs":0},{"w":0,"side":"CT","why":"defuse","clutch":"Player","vs":2}],"complete":1}"#;
+    pub const RESULT: &str = r#"{"id":"c-test-match1-0","kind":"match","map":"de_dust2","date":"2026-12-08 21:40","ts":1,"maxrounds":30,"rounds":29,"overtime":0,"human":0,"score":[16,13],"winner":0,"teams":[{"name":"Basement Heroes","players":[{"name":"Leek","bot":1,"k":21,"d":19,"hs":9,"dmg":2380,"ok":5,"od":6,"clutch":0,"k3":2,"k4":0,"k5":0,"plant":3,"defuse":0,"tk":0,"rounds":29},{"name":"Player","bot":0,"k":24,"d":17,"hs":11,"dmg":2710,"ok":4,"od":2,"clutch":1,"k3":1,"k4":1,"k5":0,"plant":1,"defuse":2,"tk":0,"rounds":29}]},{"name":"Night Shift","players":[{"name":"lawnchair","bot":1,"k":27,"d":18,"hs":14,"dmg":2900,"ok":7,"od":3,"clutch":2,"k3":3,"k4":0,"k5":0,"plant":0,"defuse":1,"tk":0,"rounds":29}]}],"log":[{"w":1,"side":"T","why":"elim","clutch":"","vs":0},{"w":0,"side":"CT","why":"defuse","clutch":"Player","vs":2,"buy":[2,0]}],"kills":[[0,41.5,"lawnchair","Leek",100,-200,64,900,-150,0,1,"awp"],[1,12.0,"Player","lawnchair",5,6,7,8,9,10,0,"m4a1"]],"complete":1}"#;
 
     #[test]
     fn reads_the_result() {
@@ -324,6 +452,71 @@ mod tests {
         assert!(parse_result(&RESULT.replace("\"complete\":1", "\"complete\":0"), "c-test-match1-0", &c, n).is_none());
         assert!(parse_result("{", "c-test-match1-0", &c, n).is_none());
         assert!(parse_live(r#"{"id":"x","round":3}"#, "x").is_some());
+        assert_eq!(r.log[1].buy, [2, 0]);
+        assert_eq!(r.kills.len(), 2);
+        let k = &r.kills[0];
+        assert_eq!((k.round, k.t, k.by.as_str(), k.of.as_str(), k.at, k.fell, k.hs, k.gun.as_str()), (0, 41.5, "lawnchair", "leek", [100, -200, 64], [900, -150, 0], true, "awp"));
+        assert_eq!((r.kills[1].by.as_str(), r.kills[1].of.as_str()), ("you", "lawnchair"));
+        // a night so far reads without being complete
+        let part = RESULT.replace("\"complete\":1", "\"complete\":0");
+        assert!(parse_so_far(&part, "c-test-match1-0", &c, n).is_some());
         assert!(parse_live(r#"{"id":"y","round":3}"#, "x").is_none());
+    }
+
+    fn round(w: i8, side: &str) -> Round {
+        Round { w, side: side.into(), ..Default::default() }
+    }
+
+    #[test]
+    fn watching_or_skipping_the_bench_plays() {
+        let mut c = career();
+        let mut n = c.night("match1").unwrap().clone();
+        n.how = "watch".into();
+        assert_eq!(lineup(&c, &n)[0].iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Leek", "Nap", "Celery", "Squishy", "Ethan007"]);
+        let ini = match_ini(&c, &n, "x");
+        assert!(ini.contains("human=-1\r\n") && ini.contains("bots0=Leek,Nap,Celery,Squishy,Ethan007\r\n"), "{ini}");
+        n.how = "skip".into();
+        assert!(match_ini(&c, &n, "x").contains("human=-1\r\n"));
+        n.how = "play".into();
+        assert!(match_ini(&c, &n, "x").contains("human=0\r\n"));
+        c.players.retain(|p| p.id != "ethan");
+        n.how = "skip".into();
+        assert_eq!(lineup(&c, &n)[0].len(), 4, "no bench: four");
+    }
+
+    #[test]
+    fn a_stopped_night_goes_on_from_where_it_was() {
+        let c = career();
+        let mut n = c.night("match1").unwrap().clone();
+        assert_eq!(resume_point(&n), None);
+        // 15 won on CT, then 2 lost on T (they won on CT)
+        let mut log: Vec<Round> = (0..15).map(|_| round(0, "CT")).collect();
+        log.extend([round(1, "CT"), round(1, "CT")]);
+        n.so_far = Some(Outcome { log: log.clone(), ..Default::default() });
+        assert_eq!(resume_point(&n), Some((15, 2, 17, "T")));
+        let ini = match_ini(&c, &n, "x");
+        assert!(ini.contains("resume=15,2,17\r\n") && ini.contains("side0=T\r\n") && ini.contains("knife=0\r\n"), "{ini}");
+        // stopped right at half-time: the sides switch for the next round
+        n.so_far = Some(Outcome { log: log[..15].to_vec(), ..Default::default() });
+        assert_eq!(resume_point(&n), Some((15, 0, 15, "T")));
+        // in overtime: back to the block's start, and halfway through a block the sides switch
+        let mut ot: Vec<Round> = (0..15).map(|_| round(0, "CT")).chain((0..15).map(|_| round(1, "T"))).collect();
+        ot.extend([round(0, "CT"), round(0, "CT"), round(1, "T"), round(0, "T")]);
+        n.so_far = Some(Outcome { log: ot.clone(), ..Default::default() });
+        assert_eq!(resume_point(&n), Some((15, 15, 30, "CT")));
+        assert_eq!(side_at(&ot, 33, 30), Some("T"), "three into overtime: switched");
+        assert_eq!(side_at(&ot, 34, 30), Some("T"));
+    }
+
+    #[test]
+    fn a_stopped_night_and_its_rest_are_one_night() {
+        let line = |id: &str, k: u32, d: u32| Line { id: id.into(), name: id.into(), k, d, rounds: 10, ..Default::default() };
+        let kill = |round: u32| Kill { round, by: "leek".into(), of: "kevin".into(), ..Default::default() };
+        let before = Outcome { score: [6, 4], teams: [vec![line("leek", 8, 5)], vec![line("kevin", 5, 8)]], log: (0..10).map(|i| round(if i < 6 { 0 } else { 1 }, "CT")).collect(), kills: vec![kill(0), kill(9)], ..Default::default() };
+        let rest = Outcome { score: [16, 9], teams: [vec![line("leek", 20, 10), line("ethan", 3, 4)], vec![line("kevin", 9, 20)]], log: (0..15).map(|_| round(0, "T")).collect(), kills: vec![kill(0)], ..Default::default() };
+        let m = merge(&before, &rest, 10);
+        assert_eq!((m.score, m.rounds, m.resumed_at), ([16, 9], 25, 10));
+        assert_eq!(m.teams[0].iter().map(|l| (l.id.as_str(), l.k, l.d, l.rounds)).collect::<Vec<_>>(), [("leek", 28, 15, 20), ("ethan", 3, 4, 10)]);
+        assert_eq!(m.kills.iter().map(|k| k.round).collect::<Vec<_>>(), [0, 9, 10]);
     }
 }
