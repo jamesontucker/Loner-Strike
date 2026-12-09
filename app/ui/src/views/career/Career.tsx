@@ -305,10 +305,10 @@ function NightCard({ c, n, isNext, live, waiting, setView, openTab }: { c: Caree
   );
 }
 
-function Bar({ label, value, info }: { label: string; value: number; info: string }) {
+function Bar({ label, value, info }: { label: string; value: number; info?: string }) {
   return (
     <div className="career-stat">
-      <span className="career-stat-name">{label}<Info text={info} /></span>
+      <span className="career-stat-name">{label}{info && <Info text={info} />}</span>
       <span className="career-stat-bar" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
         <span style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
       </span>
@@ -323,7 +323,8 @@ function Mood({ feel }: { feel: number }) {
   return <span className={`career-mood ${v > 0 ? "good" : v < 0 ? "bad" : ""}`}>{t(`lineup.moods.${v}`)}</span>;
 }
 
-function PlayerCard({ p, you, pos = "anchor" }: { p?: Player; you?: boolean; pos?: string }) {
+/** A player and their numbers; `infos`: what each number does (on the first card of a row only) */
+function PlayerCard({ p, you, pos = "anchor", infos }: { p?: Player; you?: boolean; pos?: string; infos?: boolean }) {
   const { t } = useT("career");
   if (you || !p) {
     return (
@@ -343,7 +344,7 @@ function PlayerCard({ p, you, pos = "anchor" }: { p?: Player; you?: boolean; pos
         <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
       </div>
       <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
-      {STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} info={t(`lineup.statInfo.${s}`)} />)}
+      {STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} info={infos ? t(`lineup.statInfo.${s}`) : undefined} />)}
       {p.clan !== "ns" && p.clan !== "sr" && (
         <p className="career-player-feel">
           <span>{t("lineup.feel")}</span> <Mood feel={p.feel} />
@@ -364,7 +365,7 @@ function Lineup({ c, home, away, vs, youPos }: { c: CareerData; home: string[]; 
         <SectionHead title={t("lineup.title")} />
         <div className="career-players">
           <PlayerCard you pos={youPos} />
-          {home.map((id) => <PlayerCard key={id} p={by(id)} />)}
+          {home.map((id, i) => <PlayerCard key={id} p={by(id)} infos={i === 0} />)}
         </div>
         {bench.length > 0 && (
           <p className="muted career-bench">
@@ -375,7 +376,7 @@ function Lineup({ c, home, away, vs, youPos }: { c: CareerData; home: string[]; 
       <section>
         <SectionHead title={`${t("lineup.theirs")}: ${theirs?.name ?? vs}`} />
         <div className="career-players">
-          {away.map((id) => <PlayerCard key={id} p={by(id)} />)}
+          {away.map((id, i) => <PlayerCard key={id} p={by(id)} infos={i === 0} />)}
         </div>
       </section>
     </>
@@ -577,7 +578,7 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
           </div>
         )}
       </section>
-      <Rounds r={r} us={c.clan.name} them={vs?.name ?? n.vs} />
+      <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} />
       <section>
         <SectionHead title={t("result.board")} />
         <div className="career-boards">
@@ -601,7 +602,7 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
   );
 }
 
-function Rounds({ r, us, them }: { r: Outcome; us: string; them: string }) {
+function Rounds({ r, half, us, them }: { r: Outcome; half: number; us: string; them: string }) {
   const { t } = useT("career");
   return (
     <section>
@@ -611,7 +612,7 @@ function Rounds({ r, us, them }: { r: Outcome; us: string; them: string }) {
           const who = x.w === 0 ? us : x.w === 1 ? them : "-";
           const title = t("result.roundTitle", { n: i + 1, who, side: x.side || "-", why: t(`result.why.${x.why}`) }) + (x.clutch ? `. ${t("result.roundClutch", { name: x.clutch, vs: x.vs })}` : "");
           return (
-            <li key={i} className={`career-round ${x.w === 0 ? "us" : x.w === 1 ? "them" : "draw"}${x.clutch ? " clutch" : ""}`} title={title} aria-label={title}>
+            <li key={i} className={`career-round ${x.w === 0 ? "us" : x.w === 1 ? "them" : "draw"}${x.clutch ? " clutch" : ""}${i === half ? " second-half" : ""}`} title={title} aria-label={title}>
               <span aria-hidden="true">{x.why === "bomb" ? "B" : x.why === "defuse" ? "D" : x.why === "time" ? "T" : ""}</span>
             </li>
           );

@@ -118,6 +118,8 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-round.them { background: var(--weak); }
 .career-round.draw { background: var(--bone-faint); }
 .career-round.clutch { outline: 2px solid var(--signal); outline-offset: 1px; }
+/* half-time */
+.career-round.second-half { margin-inline-start: 14px; }
 .career-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
 .career-board { width: 100%; border-collapse: collapse; font-size: 14px; }
 .career-board caption { text-align: left; font-weight: 700; font-size: 17px; padding: 0 0 6px; }
