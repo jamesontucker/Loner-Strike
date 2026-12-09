@@ -22,6 +22,7 @@
 
 pub mod coach;
 pub mod kick;
+pub mod knows;
 pub mod consequences;
 pub mod curve;
 pub mod ladder;
@@ -178,7 +179,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -235,8 +236,12 @@ fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &s
         }
         out
     };
-    let (a, b) = playbook::night_files(&book(home), &book(away));
-    vec![(format!("maps/{map}.{}.lsp", playbook::FILE_A), a), (format!("maps/{map}.{}.lsp", playbook::FILE_B), b)]
+    let (hb, ab) = (book(home), book(away));
+    let (a, b) = playbook::night_files(&hb, &ab);
+    // (how well each player knows each plan: knows.rs)
+    let names = |t: &crate::tools::tactics::format::Tactics| t.plans.iter().map(|p| p.name.clone()).collect::<Vec<_>>();
+    let knows = knows::file_text(c, &season::five(c, home), &season::five(c, away), &names(&hb), &names(&ab));
+    vec![(format!("maps/{map}.{}.lsp", playbook::FILE_A), a), (format!("maps/{map}.{}.lsp", playbook::FILE_B), b), (format!("maps/{}.knows", knows::FILE), knows)]
 }
 
 /// The match file with plans=1 when there are plan files (gm_scrim then switches them)
@@ -244,9 +249,13 @@ fn with_plans(files: &mut Vec<(String, String)>, plans: Vec<(String, String)>) {
     if plans.is_empty() {
         return;
     }
+    let knows = plans.iter().any(|(p, _)| p.ends_with(".knows"));
     for (path, text) in files.iter_mut() {
         if path.ends_with(night::MATCH_FILE) {
             text.push_str("plans=1\r\n");
+            if knows {
+                text.push_str("knows=1\r\n");
+            }
         }
     }
     files.extend(plans);
@@ -370,6 +379,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
             for f in [playbook::FILE_A, playbook::FILE_B] {
                 let _ = std::fs::remove_file(g.dir.join(format!("maps/{}.{f}.lsp", n.map)));
             }
+            let _ = std::fs::remove_file(g.dir.join(format!("maps/{}.knows", knows::FILE)));
         }
         if o.resumed_at > 0 {
             if let Some(before) = &n.so_far {
@@ -965,10 +975,12 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         let match_id = night::write_files(&g.dir, &g.data, &c, &n)?;
         // each clan's plans (not on a tryout: a 2v2 plays as bots do)
         if n.kind != "tryout" {
-            let plans = plan_files(&g, &c, &n.map, &c.clan.id.clone(), &n.vs);
+            let styled = knows::styled(&c, &n);
+            let plans = plan_files(&g, styled.as_ref().unwrap_or(&c), &n.map, &c.clan.id.clone(), &n.vs);
             if !plans.is_empty() {
                 let ini = g.data.join(night::MATCH_FILE);
-                let text = std::fs::read_to_string(&ini).unwrap_or_default() + "plans=1\r\n";
+                let knows = if plans.iter().any(|(p, _)| p.ends_with(".knows")) { "knows=1\r\n" } else { "" };
+                let text = std::fs::read_to_string(&ini).unwrap_or_default() + "plans=1\r\n" + knows;
                 let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
                 crate::sys::write_atomic(&ini, text.as_bytes()).map_err(fail)?;
                 for (rel, text) in plans {
@@ -1360,6 +1372,38 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
 
 #[derive(Deserialize, Default)]
 #[serde(default)]
+struct PracticeReq {
+    /// "dryrun" or "spar"
+    what: String,
+    style: String,
+}
+
+/// A practice night (knows.rs): a dry run, or a practice match against a style
+async fn api_practice(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<PracticeReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let night = match knows::practice_night(&mut c, &req.what, &req.style) {
+            Ok(n) => n,
+            Err(e) => return err(e),
+        };
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "practice", "night": night, "kind": req.what, "style": req.style}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
 struct RoleReq {
     kind: Option<String>,
     pos: Option<String>,
@@ -1637,6 +1681,11 @@ async fn api_decline(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req)
 
 fn decline(c: &mut Career, night: &str) -> Result<(), String> {
     let n = c.night(night).cloned().ok_or_else(|| crate::i18n::Msg::new("career.notTonight", "That night isn't the next one.").en())?;
+    // (a practice night you put on yourself: just gone, nobody minds)
+    if n.extra.get("practice").is_some() && n.state == "next" {
+        c.nights.retain(|x| x.id != night);
+        return Ok(());
+    }
     if n.kind != "scrim" || c.next_night().map(|x| x.id.as_str()) != Some(night) || n.state != "next" {
         return Err(crate::i18n::Msg::new("career.cantDecline", "Only the next scrim can be turned down.").en());
     }
@@ -1673,6 +1722,19 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
         worlds::after_my_night(c, n, &o);
         return;
     }
+    if n.kind == "dryrun" {
+        // a dry run: plans better known, the walk-through in #clan; no score, form or story
+        knows::after_night(c, n, &o);
+        knows::after_dry_run(c, n, &o);
+        if let Some(nn) = c.night_mut(&n.id) {
+            nn.state = "done".into();
+            nn.result = Some(o);
+            nn.so_far = None;
+            nn.note.clear();
+        }
+        c.played = now();
+        return;
+    }
     if n.kind == "tryout" {
         tryouts::after_tryout(c, n, &o);
         if let Some(nn) = c.night_mut(&n.id) {
@@ -1688,6 +1750,15 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     // (your caller on how you took his calls: role.rs)
     if o.how == "play" {
         role::after_night(c, n, &o);
+    }
+    // (practice: tonight's plans better known; a week's unused ones fade; a scrim partner learns yours)
+    knows::after_night(c, n, &o);
+    if n.kind == "match" {
+        let used = knows::used_this_week(c, n);
+        knows::fade(c, &used);
+    }
+    if n.kind == "scrim" || n.kind == "match" {
+        knows::leak(c, n, &o);
     }
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "done".into();
@@ -1792,6 +1863,9 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
 fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<(), String> {
     // Match simulation Quick: no server ever runs; the night from the quick model, at once
     if c.league.as_ref().is_some_and(|s| s.level == "quick") {
+        if c.night(night).is_some_and(|n| n.kind == "dryrun") {
+            return Err(crate::i18n::Msg::new("career.dryRunNeedsServer", "A dry run is walked in the game or on the hidden server: Match simulation Quick doesn't run one. Play it or watch it.").en());
+        }
         let n = ready_to_start(c, night, "quick", resume)?.clone();
         let o = quick_night(c, &n);
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "quick", "night": n.id, "score": o.score}));
@@ -1813,7 +1887,10 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     ];
     if n.kind != "tryout" {
         if let Ok(g) = game_for(st, c) {
-            with_plans(&mut files, plan_files(&g, c, &n.map, &c.clan.id.clone(), &n.vs));
+            // (a practice match: the sparring clan plays the style asked for)
+            let styled = knows::styled(c, &n);
+            let cc = styled.as_ref().unwrap_or(c);
+            with_plans(&mut files, plan_files(&g, cc, &n.map, &c.clan.id.clone(), &n.vs));
         }
     }
     let out = sim_dir(c, &match_id);
@@ -1937,6 +2014,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/kick", post(api_kick))
         .route("/api/career/:id/league", post(api_league))
         .route("/api/career/:id/role", post(api_role))
+        .route("/api/career/:id/practice", post(api_practice))
 }
 
 #[cfg(test)]
@@ -2271,6 +2349,18 @@ mod tests {
             o.calls = [2, 1, 1];
         }
         put("role", view(&called, None));
+        // practice: what the match taught (with a practice record on its rounds), and a practice match put on
+        let mut prac = c.clone();
+        if let Some(o) = prac.night_mut("w1").and_then(|n| n.result.as_mut()) {
+            for (i, r) in o.log.iter_mut().enumerate() {
+                r.rec = vec![1 + (i % 2) as u8, (i % 3 == 0) as u8, 2, (i % 4 == 0) as u8];
+            }
+        }
+        let w1 = prac.night("w1").unwrap().clone();
+        let o = w1.result.clone().unwrap();
+        knows::after_night(&mut prac, &Night { kind: "scrim".into(), ..w1.clone() }, &o);
+        knows::practice_night(&mut prac, "spar", "rival").unwrap();
+        put("practice", view(&prac, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }

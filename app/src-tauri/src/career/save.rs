@@ -126,6 +126,8 @@ pub struct Round {
     pub plans: Vec<String>,
     /// where your caller sent you and whether you went (-1 not judged, 0 no, 1 yes; role.rs)
     pub you: Option<(i8, String)>,
+    /// your clan's practice record that round: meetings made, timed out, throws, missed (knows.rs)
+    pub rec: Vec<u8>,
 }
 
 /// A kill: the round (0 the night's first), seconds into it, who killed whom (players' ids,

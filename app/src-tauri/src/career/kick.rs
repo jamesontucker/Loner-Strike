@@ -185,7 +185,20 @@ fn grudge_of(p: &Player) -> Option<&Value> {
 /// then, 0 A / 1 B, how well it still holds 0-1), when it's worth anything
 pub fn knows(c: &Career, clan: &str) -> Option<(usize, f32)> {
     let done_now = c.nights.iter().filter(|n| n.state == "done").count();
-    c.players
+    // (a clan you scrimmed or played: half as much, fading the same way: knows.rs leak)
+    let leaked = c.others.iter().find(|o| o.id == clan).and_then(|o| o.extra.get("leak")).and_then(|l| {
+        let site = l["site"].as_u64()? as usize;
+        let since = l["done"].as_u64().unwrap_or(0) as usize;
+        let matches = c.nights.iter().filter(|n| n.state == "done").skip(since).filter(|n| n.kind == "match").count();
+        let mut w = 0.5 - FADE * 0.5 * matches as f32;
+        if let Some((now, rounds)) = your_t_site(c, since) {
+            if now != site && rounds >= 10 {
+                w *= 0.4;
+            }
+        }
+        (w > 0.15).then_some((site, w))
+    });
+    let kicked = c.players
         .iter()
         .filter(|p| p.clan == clan)
         .filter_map(|p| {
@@ -206,7 +219,11 @@ pub fn knows(c: &Career, clan: &str) -> Option<(usize, f32)> {
             let _ = done_now;
             (w > 0.15).then_some((site, w))
         })
-        .max_by(|a, b| a.1.total_cmp(&b.1))
+        .max_by(|a, b| a.1.total_cmp(&b.1));
+    match (kicked, leaked) {
+        (Some(k), Some(l)) => Some(if k.1 >= l.1 { k } else { l }),
+        (k, l) => k.or(l),
+    }
 }
 
 /// A night's players as they play it: someone back for revenge plays his old clan fired up

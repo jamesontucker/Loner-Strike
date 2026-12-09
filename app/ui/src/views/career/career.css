@@ -344,3 +344,19 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-role { display: flex; flex-direction: column; gap: 10px; }
 .career-role-picks label { display: flex; flex-direction: column; gap: 4px; }
 .career-role-picks label > span { color: var(--bone-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+
+/* Practice (knows.rs) */
+.career-practice { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.career-practice .panel { display: flex; flex-direction: column; gap: 8px; }
+.career-practice h4 { margin: 0; }
+.career-practice .btn { align-self: flex-start; }
+.career-knows-wrap { overflow-x: auto; margin-top: 12px; }
+.career-knows { border-collapse: collapse; min-width: 100%; }
+.career-knows caption { text-align: left; color: var(--bone-dim); padding-bottom: 6px; }
+.career-knows th, .career-knows td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.career-knows td { font-variant-numeric: tabular-nums; }
+.career-knows td.good { color: var(--ok); }
+.career-knows td.bad { color: var(--warn); }
+.career-plan-record { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.career-plan-record li { display: flex; flex-direction: column; gap: 2px; }
+.career-plan-record span { color: var(--bone-dim); font-size: 14px; }

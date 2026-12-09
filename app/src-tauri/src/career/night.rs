@@ -201,7 +201,7 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
     let mut lines = vec![
         "; Written by Loner-Strike for a Career night.".to_string(),
         format!("id={id}"),
-        // (a tryout is a short scrim to the plugin)
+        // (a tryout is a short scrim to the plugin; a dry run is its own: the other side stands still)
         format!("kind={}", if n.kind == "tryout" { "scrim" } else { n.kind.as_str() }),
         format!("maxrounds={}", n.maxrounds),
         format!("playall={}", n.playall as u8),
@@ -335,6 +335,7 @@ fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) ->
             vs: r["vs"].as_u64().unwrap_or(0).min(5) as u32,
             buy: [r["buy"][0].as_u64().unwrap_or(0).min(2) as u8, r["buy"][1].as_u64().unwrap_or(0).min(2) as u8],
             plans: r["plans"].as_array().map(|a| a.iter().take(2).map(|p| p.as_str().unwrap_or("").chars().take(40).collect()).collect()).unwrap_or_default(),
+            rec: r["rec"].as_array().map(|a| a.iter().take(4).map(|x| x.as_u64().unwrap_or(0).min(99) as u8).collect()).unwrap_or_default(),
             // (the caller sent you somewhere: [-1 not judged / 0 / 1, the place]; -2 no call)
             you: r["you"].as_array().and_then(|a| {
                 let w = a.first()?.as_i64()?;

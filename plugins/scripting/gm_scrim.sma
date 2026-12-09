@@ -99,6 +99,12 @@ new g_LscHost[64]
 // where (bot_ls_caller, bot_ls_you_kind); its mid-round calls (rotate) are said in team chat.
 #define TASK_LSC_CALLS 7996
 new g_LscCaller[32], g_LscYouPos[12], g_LscYouSerial, g_LscCallSerial, g_LscTrust = 50
+// knows=1: the app wrote maps/career.knows (how well each player knows each plan: the brain's
+// bot_ls_knows). kind=dryrun: a dry run, the other side stands still unarmed and can't be hurt
+new bool:g_LscKnows
+// each round, your clan's practice record (the brain's ls_plan_rec_<side>): meetings made, timed
+// out, throws, missed
+new g_RRec[LSC_MAXR][4]
 // each round: whether you went where the caller sent you (-2 no call, -1 not judged, 0 no, 1 yes), and where
 new g_RYou[LSC_MAXR], g_RYouAt[LSC_MAXR][28]
 // when the person may be joined up to their side next (lsc_warmup_tick)
@@ -982,6 +988,9 @@ public ev_round_start()
 		g_LscResumeMoney = false
 		restore_money()
 	}
+	// a dry run: the other clan stands where it spawned, unarmed and unhurt
+	if (g_Lsc && g_Phase == PH_LIVE && equal(g_LscKind, "dryrun"))
+		set_task(0.2, "lsc_dry_freeze")
 	// buy time runs from here
 	remove_task(TASK_BOTMONEY)
 	set_task(floatmax(get_cvar_float("mp_buytime"), 0.1) * 60.0 + 1.0, "task_give_back", TASK_BOTMONEY)
@@ -1797,6 +1806,7 @@ bool:lsc_load()
 	g_LscPlans = false
 	g_LscHost[0] = 0
 	g_LscCaller[0] = g_LscYouPos[0] = 0
+	g_LscKnows = false
 	g_LscHuman = 0
 	g_LscStart0 = CS_TEAM_CT
 	g_LscBotN[0] = g_LscBotN[1] = 0
@@ -1826,6 +1836,7 @@ bool:lsc_load()
 		else if (equal(key, "caller"))    copy(g_LscCaller, charsmax(g_LscCaller), val)
 		else if (equal(key, "youpos"))    copy(g_LscYouPos, charsmax(g_LscYouPos), val)
 		else if (equal(key, "trust"))     g_LscTrust = clamp(str_to_num(val), 0, 100)
+		else if (equal(key, "knows"))     g_LscKnows = str_to_num(val) != 0
 		else if (equal(key, "human"))     g_LscHuman = clamp(str_to_num(val), -1, 1)
 		else if (equal(key, "side0"))     g_LscStart0 = equali(val, "T") ? CS_TEAM_T : CS_TEAM_CT
 		else if (equal(key, "team0"))     copy(g_LscName[0], charsmax(g_LscName[]), val)
@@ -2118,6 +2129,10 @@ lsc_calls_on()
 		set_cvar_string("bot_ls_you_kind", g_Lsc && g_LscHuman >= 0 ? g_LscYouPos : "")
 	if (get_cvar_pointer("gm_career_trust"))
 		set_cvar_num("gm_career_trust", g_LscTrust)
+	if (get_cvar_pointer("bot_ls_knows"))
+		set_cvar_string("bot_ls_knows", g_Lsc && g_LscKnows ? "career" : "")
+	if (get_cvar_pointer("bot_ls_dryrun"))
+		set_cvar_num("bot_ls_dryrun", g_Lsc && equal(g_LscKind, "dryrun") ? 1 : 0)
 	if (get_cvar_pointer("gm_career_calls"))
 		set_cvar_string("gm_career_calls", "")
 	remove_task(TASK_LSC_CALLS)
@@ -2448,6 +2463,20 @@ public ev_lsc_defused()
 }
 
 // the clan on that side (match team -> clan)
+public lsc_dry_freeze()
+{
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || !on_team(p))
+			continue
+		if (lsc_clan_of_side(cs_get_user_team(p)) != 1)
+			continue
+		strip_user_weapons(p)
+		set_user_godmode(p, 1)
+		set_pev(p, pev_flags, pev(p, pev_flags) | FL_FROZEN)
+	}
+}
+
 lsc_clan_of_side(CsTeams:side)
 {
 	return team_of(side) == g_LscOf0 ? 0 : 1
@@ -2470,6 +2499,16 @@ lsc_round_end(CsTeams:side)
 	g_RClutchVs[r] = 0
 	g_RBuyT[r] = g_SideBuy[1]
 	g_RBuyCT[r] = g_SideBuy[2]
+	// your clan's practice record this round (the brain's ls_plan_rec_<side>: "<serial> <made> <timed out> <throws> <missed>")
+	arrayset(g_RRec[r], 0, 4)
+	if (get_cvar_pointer("ls_plan_rec_t"))
+	{
+		new v[64], a[5][12]
+		get_cvar_string(lsc_side_of(0) == CS_TEAM_CT ? "ls_plan_rec_ct" : "ls_plan_rec_t", v, charsmax(v))
+		parse(v, a[0], charsmax(a[]), a[1], charsmax(a[]), a[2], charsmax(a[]), a[3], charsmax(a[]), a[4], charsmax(a[]))
+		for (new k = 0; k < 4; k++)
+			g_RRec[r][k] = clamp(str_to_num(a[k + 1]), 0, 99)
+	}
 	// where the caller sent you, and whether you went (the brain's ls_you_<side>: "<serial> <group> <place> <went>")
 	g_RYou[r] = -2
 	g_RYouAt[r][0] = 0
@@ -2702,8 +2741,9 @@ lsc_write_json(const name[], bool:complete)
 		new pt[88], pc[88]
 		json_escape(g_RPlan[r][0], pt, charsmax(pt))
 		json_escape(g_RPlan[r][1], pc, charsmax(pc))
-		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d],^"plans^":[^"%s^",^"%s^"],^"you^":[%d,^"%s^"]}", r ? "," : "", g_RWin[r],
-			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r], pt, pc, g_RYou[r], g_RYouAt[r])
+		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d],^"plans^":[^"%s^",^"%s^"],^"you^":[%d,^"%s^"],^"rec^":[%d,%d,%d,%d]}", r ? "," : "", g_RWin[r],
+			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r], pt, pc, g_RYou[r], g_RYouAt[r],
+			g_RRec[r][0], g_RRec[r][1], g_RRec[r][2], g_RRec[r][3])
 	}
 	// every kill: [round (0 = this night's first), seconds into it, killer, victim (names), killer x y z, victim x y z, headshot, weapon]
 	fprintf(f, "],^"kills^":[")

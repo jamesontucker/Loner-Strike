@@ -356,7 +356,7 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
 }
 
 /** A text about one player, as he or she: the key's "_f" text for a woman, when it has one */
-const gk = (key: string, g?: unknown) => (g === "f" && hasText(`${key}_f`, "career") ? `${key}_f` : key);
+const gk = (key: string, g?: unknown) => (g === "f" && (hasText(`${key}_f`, "career") || hasText(`${key}_f_other`, "career")) ? `${key}_f` : key);
 
 /** Rival skill: Gentle / Normal / Steep (curve.rs) */
 function RivalPick({ value, set, disabled }: { value: string; set: (v: string) => void; disabled?: boolean }) {
@@ -515,6 +515,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
       </section>
       {view.role && <RolePanel view={view} setView={setView} />}
+      {view.knows && <Practice view={view} setView={setView} />}
       {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false && view.role?.kind !== "coach"} />}
       {view.scout && <ScoutReport c={c} s={view.scout} />}
       {view.money && <Fund view={view} setView={setView} />}
@@ -531,6 +532,8 @@ function around(nights: Night[]) {
 }
 
 function rulesLine(n: Night) {
+  if (n.kind === "dryrun") return tr("career:practice.dryRunRules", { rounds: n.maxrounds });
+  if (n.style) return tr("career:practice.sparRules", { rounds: n.maxrounds, style: tr(`career:practice.styles.${n.style}`) });
   return n.playall ? tr("career:night.rulesScrim", { rounds: n.maxrounds }) : tr("career:night.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
 }
 
@@ -594,7 +597,7 @@ function NightCard({ c, n, fate, clock, role, isNext, live, sim, game, speed, wa
       {!(coachRole && n.kind !== "tryout") && <BusyButton className="btn primary career-big" busy={starting} label={resume ? t("night.goOnPlay") : t("night.playIt")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => start("play", resume)} />}
       <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("watch", resume)}>{t("night.watch")}</button>
       <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("skip", resume)}>{t("night.skip")}</button>
-      {n.kind === "scrim" && !resume && <BusyButton className="btn" busy={busy(declineKey)} label={t("night.decline")} busyLabel={t("night.saving")} disabled={starting} onClick={decline} />}
+      {(n.kind === "scrim" || n.kind === "dryrun") && !resume && <BusyButton className="btn" busy={busy(declineKey)} label={n.practice ? t("practice.callOff") : t("night.decline")} busyLabel={t("night.saving")} disabled={starting} onClick={decline} />}
     </div>
   );
   return (
@@ -1062,7 +1065,7 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
   const judged = r.log.filter((x) => x.you && x.you[0] >= 0);
   const went = judged.filter((x) => x.you![0] === 1).length;
   const [sug, taken, over] = r.calls ?? [0, 0, 0];
-  const callsLine = judged.length || sug || over ? [judged.length ? t("role.went", { went, judged: judged.length }) : "", sug ? t("role.suggested", { count: sug, taken }) : "", over ? t("role.overruledLine", { count: over }) : ""].filter(Boolean).join(" ") : "";
+  const callsLine = judged.length || sug || over ? [judged.length ? t("role.went", { went, judged: judged.length }) : "", sug ? t("role.suggested", { count: sug, taken }) : "", over ? t(gk("role.overruledLine", c.players.find((p) => p.id === c.role?.caller)?.g), { count: over }) : ""].filter(Boolean).join(" ") : "";
   const changed = c.players.flatMap((p) => p.memories.filter((m) => m.night === n.id).map((m) => ({ p, m })));
   // who played in your place on a skipped or watched night: your clan's player who's on the bench
   const standIn = c.players.find((p) => p.clan === c.clan.id && p.bench && r.teams[0].some((l) => l.id === p.id || l.name === p.name));
@@ -1125,6 +1128,7 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
           </div>
         )}
       </section>
+      {played && <PlanRecord r={r} />}
       {/* (a no-show has no rounds: nothing to coach, count or score) */}
       {played && (
         <>
@@ -1778,6 +1782,68 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
 // ---- Players and rosters as files ----------------------------------------------------------
 
 /** Picks a file and hands over its text */
+/** Practice (knows.rs): a dry run or a practice match against a style, and what each of yours knows */
+function Practice({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const k = view.knows!;
+  const [style, setStyle] = useState("rival");
+  const on = c.nights.some((n) => n.practice && n.state !== "done");
+  const key = `career:practice:${c.id}`;
+  const add = (what: string) =>
+    run(key, async () => {
+      const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/practice`, { what, style: what === "spar" ? style : "" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      toast(t("practice.added"));
+    }, t("night.saving"));
+  return (
+    <section>
+      <SectionHead title={t("practice.title")} note={t("practice.note")} />
+      <div className="career-practice">
+        <div className="panel">
+          <h4>{t("practice.dryRun")}</h4>
+          <p className="muted">{t("practice.dryRunText")}</p>
+          <BusyButton className="btn" busy={busy(key)} label={t("practice.addDryRun")} busyLabel={t("night.saving")} disabled={on} onClick={() => add("dryrun")} />
+        </div>
+        <div className="panel">
+          <h4>{t("practice.spar")}</h4>
+          <p className="muted">{t("practice.sparText")}</p>
+          <div className="row">
+            <select value={style} aria-label={t("practice.styleLabel")} onChange={(e) => setStyle(e.target.value)}>
+              {(view.styles ?? []).map((s) => <option key={s} value={s}>{t(`practice.styles.${s}`)}</option>)}
+            </select>
+            <BusyButton className="btn" busy={busy(key)} label={t("practice.addSpar")} busyLabel={t("night.saving")} disabled={on} onClick={() => add("spar")} />
+          </div>
+        </div>
+      </div>
+      {on && <p className="muted">{t("practice.onNow")}</p>}
+      {k.plans.length > 0 ? (
+        <div className="career-knows-wrap">
+          <table className="career-knows">
+            <caption>{t("practice.knowsTitle")}</caption>
+            <thead>
+              <tr><th scope="col">{t("result.cols.name")}</th>{k.plans.map((p) => <th key={p} scope="col">{p}</th>)}</tr>
+            </thead>
+            <tbody>
+              {k.rows.map((r) => (
+                <tr key={r.id}>
+                  <th scope="row">{r.name}</th>
+                  {r.levels.map((l, i) => <td key={i} className={l >= 70 ? "good" : l < 40 ? "bad" : ""}>{l}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="muted">{t("practice.knowsNone", { start: k.start })}</p>
+      )}
+    </section>
+  );
+}
+
 /** Your role (role.rs): Player-captain or Manager-coach, your starting position, who calls */
 function RolePanel({ view, setView }: { view: View; setView: (v: View) => void }) {
   const { t } = useT("career");
@@ -1824,7 +1890,7 @@ function RolePanel({ view, setView }: { view: View; setView: (v: View) => void }
           </label>
           {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
         </div>
-        {r.caller !== "you" && <p className="muted">{t("role.howToCall", { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
+        {r.caller !== "you" && <p className="muted">{t(gk("role.howToCall", mine.find((p) => p.id === r.caller)?.g), { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
       </div>
     </section>
   );
@@ -1930,6 +1996,39 @@ function RealTime({ c, clock, setView }: { c: CareerData; clock: Clock; setView:
         </div>
       </div>
       {clock.noShows > 0 && <p className="career-warn">{t("clock.noShows", { count: clock.noShows })}</p>}
+    </section>
+  );
+}
+
+/** Tonight per plan of yours: rounds, won, meetings made of all, throws that landed (knows.rs record) */
+function PlanRecord({ r }: { r: Outcome }) {
+  const { t } = useT("career");
+  const by = new Map<string, number[]>();
+  for (const x of r.log) {
+    const yoursT = (x.w === 0 && x.side === "T") || (x.w === 1 && x.side === "CT");
+    const yoursCT = (x.w === 0 && x.side === "CT") || (x.w === 1 && x.side === "T");
+    const plan = (yoursT ? x.plans?.[0] : yoursCT ? x.plans?.[1] : "") || "";
+    if (!plan) continue;
+    const e = by.get(plan) ?? [0, 0, 0, 0, 0, 0];
+    e[0]++;
+    e[1] += x.w === 0 ? 1 : 0;
+    (x.rec ?? []).forEach((v, i) => (e[2 + i] += v));
+    by.set(plan, e);
+  }
+  if (!by.size) return null;
+  return (
+    <section>
+      <SectionHead title={t("practice.recordTitle")} note={t("practice.recordNote")} />
+      <ul className="career-plan-record">
+        {[...by.entries()].map(([plan, e]) => (
+          <li key={plan} className="panel">
+            <b>{plan}</b>
+            <span>{t("practice.recordRounds", { rounds: e[0], won: e[1] })}</span>
+            {e[2] + e[3] > 0 && <span className={e[3] > e[2] ? "career-warn" : ""}>{t("practice.recordMeets", { met: e[2], meets: e[2] + e[3] })}</span>}
+            {e[4] > 0 && <span>{t("practice.recordThrows", { good: e[4] - e[5], thrown: e[4] })}</span>}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
