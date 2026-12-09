@@ -1307,5 +1307,23 @@
     "men": "Men",
     "women": "Women",
     "value": "{{women}}% women, {{men}}% men"
+  },
+  "rivals": {
+    "title": "Rival skill",
+    "note": "How good the other clans are, as a curve: easier at the bottom, tougher at the top, everyone getting better over the season and the years.",
+    "later": "Moves the curve from now on: the clans you meet next and how fast they improve. What's done stays.",
+    "gentle": {
+      "name": "Gentle",
+      "text": "Softer clans at the bottom, a slower climb in skill, and the top stays in reach."
+    },
+    "normal": {
+      "name": "Normal",
+      "text": "The league as written: clans improve a little each week and a point a year."
+    },
+    "steep": {
+      "name": "Steep",
+      "text": "Tougher from the start, sharper up the ladder, and rivals that keep getting better."
+    },
+    "changed": "Rival skill is {{name}} from now on."
   }
 }

@@ -38,8 +38,10 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/go-on")) return (now = "next-season"), views[now];
       if (path.endsWith("/league")) {
         const v = structuredClone(views[now]) as { career: { league: { paused?: boolean; running: unknown } } };
-        v.career.league.paused = (body as { paused: boolean }).paused;
+        const b = body as { paused?: boolean; rivals?: string };
+        if (b.paused !== undefined) v.career.league.paused = b.paused;
         if (v.career.league.paused) v.career.league.running = null;
+        if (b.rivals) (v as unknown as { rivals: string }).rivals = b.rivals;
         return (views[now] = v);
       }
       if (path.endsWith("/kick")) return (now = "kicked"), { ...(views.kicked as object), kicked: { player: "leek", fate: "revenge" } };
@@ -470,7 +472,7 @@ test("Consequences: picked at the start, Hardcore warned about", async ({ page }
   await shot(page, "fate-first");
   await page.getByRole("button", { name: "Start a career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore", pace: "own", women: 10 }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore", pace: "own", women: 10, rivals: "normal" }]);
 });
 
 test("Relaxed: a lost night can be replayed, and a stopped night start over", async ({ page }) => {
@@ -574,7 +576,7 @@ test("Real time: picked at the start with your nights and time", async ({ page }
   await shot(page, "clock-first");
   await page.getByRole("button", { name: "Start a career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "realtime", nights: [0, 3, 5], minute: 1200, women: 10 }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "realtime", nights: [0, 3, 5], minute: 1200, women: 10, rivals: "normal" }]);
 });
 
 test("Real time: a match night days away is closed; the scrim any time; the panel", async ({ page }) => {
@@ -674,7 +676,7 @@ test("take over a clan: the league's clans with what they expect, then Night Shi
   await shot(page, "takeover-pick");
   await ns.getByRole("button", { name: "Take over Night Shift" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own", women: 10 }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own", women: 10, rivals: "normal" }]);
   await expect(page.getByRole("heading", { name: "Night Shift", level: 1 })).toBeVisible();
   await tab(page, "League").click();
   await expect(page.locator(".career-expect")).toContainText("This season the clan expects:");
@@ -693,7 +695,7 @@ test("the Men to Women slider goes with the new career", async ({ page }) => {
   await shot(page, "people-slider");
   await page.getByRole("button", { name: "Start a career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "own", women: 50 }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "own", women: 50, rivals: "normal" }]);
 });
 
 test("the league's matches can be paused and resumed", async ({ page }) => {
@@ -708,4 +710,23 @@ test("the league's matches can be paused and resumed", async ({ page }) => {
   await page.getByRole("button", { name: "Resume the league's matches" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/league", { paused: false }]);
+});
+
+test("Rival skill: picked at the start, changed later in League", async ({ page }) => {
+  const c = career(VIEWS(), "none");
+  await open(page, { section: "career", handle: c.handle });
+  const pick = page.getByRole("radiogroup", { name: "Rival skill" });
+  await expect(pick.getByRole("radio", { name: /^Normal/ })).toHaveAttribute("aria-checked", "true");
+  await pick.getByRole("radio", { name: /^Steep/ }).click();
+  await page.getByRole("button", { name: "Start a career" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0][1]).toMatchObject({ rivals: "steep" });
+  c.set("league");
+  await page.reload();
+  await tab(page, "League").click();
+  await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Gentle/ }).click();
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/league", { rivals: "gentle" }]);
+  await expect(page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Gentle/ })).toHaveAttribute("aria-checked", "true");
+  await shot(page, "rivals-league");
 });

@@ -78,7 +78,7 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
     if have.len() >= 7 {
         return have;
     }
-    let (lo, hi) = level(division);
+    let (lo, hi) = super::curve::level(c, division, level(division));
     let taken_names: Vec<String> = c.others.iter().map(|o| o.name.clone()).collect();
     // (seven names, no word used twice in a division, none taken)
     let mut names: Vec<String> = Vec::new();

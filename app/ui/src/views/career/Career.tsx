@@ -174,7 +174,7 @@ export default function Career() {
 
 type StartWith = NewClan | { roster: string } | { takeover: string };
 type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
-type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number };
+type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number; rivals?: string };
 type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
 const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
 const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
@@ -190,11 +190,12 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
   const minute = (() => { const [h, m] = time.split(":").map(Number); return (h || 0) * 60 + (m || 0); })();
   const paceOk = pace === "own" || (nights.length >= 1 && nights.length <= 3);
   const [women, setWomen] = useState(10);
+  const [rivals, setRivals] = useState("normal");
   const [world, setWorld] = useState<TakeOption[] | null>(null);
   useEffect(() => {
     getJson<{ clans: TakeOption[] }>("/api/career/world").then((r) => setWorld(Array.isArray(r?.clans) ? r.clans : [])).catch(() => setWorld([]));
   }, []);
-  const start = (own?: StartWith) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute, women } : { consequences: level, pace, women });
+  const start = (own?: StartWith) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute, women, rivals } : { consequences: level, pace, women, rivals });
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
@@ -245,6 +246,10 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
             {!paceOk && <p className="career-warn">{t("clock.pickNights")}</p>}
           </div>
         )}
+      </section>
+      <section className="career-first-fate">
+        <SectionHead title={t("rivals.title")} note={t("rivals.note")} />
+        <RivalPick value={rivals} set={setRivals} disabled={busy} />
       </section>
       <section className="career-first-fate career-people-pick">
         <SectionHead title={t("people.title")} note={t("people.note")} />
@@ -352,6 +357,21 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
 
 /** A text about one player, as he or she: the key's "_f" text for a woman, when it has one */
 const gk = (key: string, g?: unknown) => (g === "f" && hasText(`${key}_f`, "career") ? `${key}_f` : key);
+
+/** Rival skill: Gentle / Normal / Steep (curve.rs) */
+function RivalPick({ value, set, disabled }: { value: string; set: (v: string) => void; disabled?: boolean }) {
+  const { t } = useT("career");
+  return (
+    <div className="career-levels" role="radiogroup" aria-label={t("rivals.title")}>
+      {["gentle", "normal", "steep"].map((r) => (
+        <button key={r} type="button" role="radio" aria-checked={value === r} className="panel career-level" disabled={disabled} onClick={() => value !== r && set(r)}>
+          <b>{t(`rivals.${r}.name`)}</b>
+          <span>{t(`rivals.${r}.text`)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /** A weekday's name in the page's language (0 Sunday) */
 const weekday = (d: number) => fmtDate(new Date(Date.UTC(2026, 10, 1 + d, 12)), { weekday: "long", timeZone: "UTC" });
@@ -1374,6 +1394,18 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
           </p>
         )}
         <p className="muted">{t("league.levelAlways")}</p>
+        <SectionHead title={t("rivals.title")} note={t("rivals.later")} />
+        <RivalPick
+          value={view.rivals ?? "normal"}
+          disabled={busy(`career:rivals:${c.id}`)}
+          set={(r) => run(`career:rivals:${c.id}`, async () => {
+            const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/league`, { rivals: r }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+            if (failed(v)) return toast(v.error, true);
+            setView(v);
+            toast(t("rivals.changed", { name: t(`rivals.${r}.name`) }));
+          }, t("league.saving"))}
+        />
+        {busy(`career:rivals:${c.id}`) && <p className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</p>}
         {s.level !== "quick" && (
           <div className="row career-league-pause">
             <BusyButton

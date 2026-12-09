@@ -23,6 +23,7 @@
 pub mod coach;
 pub mod kick;
 pub mod consequences;
+pub mod curve;
 pub mod ladder;
 pub mod league;
 pub mod money;
@@ -176,7 +177,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -652,9 +653,12 @@ fn keep_fixture_rounds(c: &mut Career, i: usize, mid: &str) {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Default)]
+#[serde(default)]
 struct LeagueReq {
-    paused: bool,
+    paused: Option<bool>,
+    /// Rival skill from now on (curve.rs)
+    rivals: Option<String>,
 }
 
 /// Pause or resume the league's real matches (a match running stops and goes on from its last
@@ -672,13 +676,21 @@ async fn api_league(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
         if c.league.is_none() {
             return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en());
         }
-        if req.paused {
-            yield_league(&mut c);
+        if let Some(r) = &req.rivals {
+            if let Err(e) = curve::set(&mut c, r) {
+                return err(e);
+            }
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "rivals", "to": r}));
         }
-        if let Some(s) = c.league.as_mut() {
-            s.paused = req.paused;
+        if let Some(paused) = req.paused {
+            if paused {
+                yield_league(&mut c);
+            }
+            if let Some(s) = c.league.as_mut() {
+                s.paused = paused;
+            }
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": if paused { "leaguePaused" } else { "leagueResumed" }}));
         }
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": if req.paused { "leaguePaused" } else { "leagueResumed" }}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
             Err(e) => err(e),
@@ -772,6 +784,8 @@ struct NewReq {
     clan: String,
     /// the Men <-> Women slider: the share of women among the players the world makes (0-100)
     women: Option<u8>,
+    /// Rival skill: "gentle", "normal" (empty) or "steep" (curve.rs)
+    rivals: String,
     /// Relaxed / Standard / Hardcore (plan 9.4; empty: Standard)
     consequences: String,
     /// "own" or "realtime" (plan 9.4b), and Real time's nights (0 Sunday .. 6 Saturday) and time
@@ -837,6 +851,10 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             p.extra.remove("g");
         }
         people::assign_genders(&mut c);
+        if let Err(e) = curve::set(&mut c, if req.rivals.is_empty() { "normal" } else { &req.rivals }) {
+            return err(e);
+        }
+        curve::at_start(&mut c);
         if let Err(e) = pace::set_up(&mut c, &req.pace, &req.nights, req.minute.unwrap_or(pace::DEFAULT_MINUTE)) {
             return err(e);
         }
@@ -1652,6 +1670,8 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     if n.kind == "match" {
         money::week(c, &n.id);
         consequences::after_week(c);
+        // (the other clans get better over the season: curve.rs)
+        curve::after_week(c, &n.id);
     }
     story::deck(c, n, &o);
     // the league: your score in the calendar, and the week's other matches (after the night is
