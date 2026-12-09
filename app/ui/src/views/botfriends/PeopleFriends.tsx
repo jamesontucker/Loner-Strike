@@ -32,7 +32,7 @@ function FriendCard({ f }: { f: BotFriend }) {
   const toast = useToast();
   const post = useFriendsPost();
   const { run, busy } = useActions();
-  const h = f.history;
+  const h = f.history ?? { games: 0, last: 0 };
   const remove = async () => {
     if (!(await ask(t("people.removeAsk", { name: f.card.name }), { ok: t("people.remove"), danger: true }))) return;
     await run(`botfriends:remove:${f.id}`, async () => {

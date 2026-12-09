@@ -39,12 +39,12 @@ function friends(start: List = LIST(), posts: [string, Record<string, unknown>][
       if (path.endsWith("/remove")) v.friends = v.friends.filter((f) => f.id !== b.id);
       if (path.endsWith("/add")) {
         const name = (b.from_last as string) ?? (b.card as { name: string }).name;
-        v.friends.push({ id: `f${v.friends.length + 10}`, card: { ...(v.friends[0].card as object), name }, kind: b.from_last ? "bot" : b.kind, invited: false, always: false, team: "random" } as Friend);
+        v.friends.push({ id: `f${v.friends.length + 10}`, card: { ...(v.friends[0].card as object), name }, kind: b.from_last ? "bot" : b.kind, invited: false, always: false, team: "random", added: 1, history: { games: 1, last: 1, affinity: 3, kills: 0, deaths: 0 } } as Friend);
         v.last?.players.forEach((p) => p.name === name && (p.friend = true));
       }
       if (path.endsWith("/import")) {
         const card = JSON.parse(b.text as string);
-        v.friends.push({ id: "f20", card, kind: "made", invited: false, always: false, team: "random" } as Friend);
+        v.friends.push({ id: "f20", card, kind: "made", invited: false, always: false, team: "random", added: 1, history: { games: 0, last: 0, affinity: 0, kills: 0, deaths: 0 } } as Friend);
         return { ...structuredClone(v), invited: v.friends.filter((f) => f.invited).length, done: "f20" };
       }
       return { ...structuredClone(v), invited: v.friends.filter((f) => f.invited).length };
@@ -240,7 +240,7 @@ test("People: make a friend on a budget, after a real player", async ({ page }) 
   await expect(make).toContainText("points over the budget");
   await expect(add).toBeDisabled();
   await shot(page, "make");
-  await make.getByRole("slider", { name: "Reflexes" }).fill("50");
+  await make.getByRole("slider", { name: "Reflexes" }).fill("40");
   await expect(make).toContainText("points left");
   await add.click();
   await expect.poll(() => f.posts.at(-1)?.[0]).toBe("/api/botfriends/add");
