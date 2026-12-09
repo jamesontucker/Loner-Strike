@@ -27,7 +27,7 @@ Locker room reacting, people remembering.
   try never counts for a new one).
 
 ## The files a night is played from
-In the game folder: `BotProfile_Career.db` (each player tonight: Skill = 0.75 aim + 0.25 reflexes,
+In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
 - `career_match.ini` (gm_scrim): `id kind maxrounds playall knife overtime side0 human team0 team1 bots0 bots1`
 - `people_fixed.ini` (gm_people `[people]`): archetype, traits, temper from nerve (72+ chill, 55 and

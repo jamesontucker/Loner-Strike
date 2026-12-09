@@ -89,12 +89,15 @@ pub fn profile_db(players: &[&Player]) -> String {
         "\tSkill = 60", "\tAggression = 50", "\tReactionTime = 0.1", "\tAttackDelay = 0", "\tTeamwork = 75",
         "\tWeaponPreference = none", "\tCost = 0", "\tDifficulty = EASY+NORMAL+HARD+EXPERT", "\tVoicePitch = 100", "\tSkin = 0",
         "End", "",
+        // (a bot's line is "<templates> <name>": a name alone reads as a template, and the file
+        // fails to load. This one adds nothing to Default.)
+        "Template Career", "End", "",
     ]
     .iter()
     .map(|s| s.to_string())
     .collect();
     for p in players {
-        out.push(safe_name(&p.name));
+        out.push(format!("Career {}", safe_name(&p.name)));
         out.push(format!("\tSkill = {}", profile_skill(p)));
         out.push(format!("\tAggression = {}", p.stats.aggression.min(100)));
         out.push(format!("\tTeamwork = {}", p.stats.teamwork.min(100)));
@@ -266,8 +269,9 @@ mod tests {
         }
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
         let db = profile_db(&all);
-        assert!(db.contains("\r\nNap\r\n\tSkill = 83\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
-        assert_eq!(db.matches("\r\nEnd\r\n").count(), 10, "Default and nine players");
+        assert!(db.contains("\r\nTemplate Career\r\nEnd\r\n"), "{db}");
+        assert!(db.contains("\r\nCareer Nap\r\n\tSkill = 83\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
+        assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
         let people = people_ini(&all);
         assert!(people.contains("\r\nLeek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us aim=78 reflexes=74 aggression=82 teamwork=52\r\n"), "{people}");
         assert!(people.contains("\r\nCelery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us aim=62"), "{people}");
