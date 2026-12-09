@@ -26,16 +26,24 @@ const fn c(feel: i8, morale: i8, weight: i8) -> Choice {
     Choice { feel, morale, weight, other: None, fund: 0, sit_out: false }
 }
 
+const SCRIM_STAR: &[Choice] = &[c(1, 1, 1), c(-1, 0, -1)];
+const SCRIM_WORST: &[Choice] = &[c(2, 1, 2), c(-1, -1, -2), Choice { other: Some(("star", 1, 1)), ..c(-1, -1, -1) }];
+const MOVE: &[Choice] = &[Choice { other: Some(("celery", -1, -1)), ..c(2, 1, 2) }, Choice { sit_out: true, ..c(-2, -1, -2) }];
+const POACH: &[Choice] = &[Choice { fund: -20, ..c(2, 1, 2) }, c(-3, -2, -3)];
+const AFTER_WIN: &[Choice] = &[c(3, 1, 3), c(1, 0, 1)];
+const AFTER_LOSS: &[Choice] = &[Choice { other: Some(("blamed", -3, -2)), ..c(2, 0, 2) }, Choice { other: Some(("blamed", 2, 2)), ..c(-2, -1, -2) }, Choice { other: Some(("blamed", 1, 1)), ..c(1, 0, 1) }];
+const RIVAL_TAUNT: &[Choice] = &[c(1, 0, 1), c(-1, 0, -1)];
+
 /// The events of the first slice and their choices (texts: career.json events.<id>)
 pub fn choices(id: &str) -> &'static [Choice] {
     match id {
-        "scrimStar" => &[c(1, 1, 1), c(-1, 0, -1)],
-        "scrimWorst" => &[c(2, 1, 2), c(-1, -1, -2), Choice { other: Some(("star", 1, 1)), ..c(-1, -1, -1) }],
-        "move" => &[Choice { other: Some(("celery", -1, -1)), ..c(2, 1, 2) }, Choice { sit_out: true, ..c(-2, -1, -2) }],
-        "poach" => &[Choice { fund: -20, ..c(2, 1, 2) }, c(-3, -2, -3)],
-        "afterWin" => &[c(3, 1, 3), c(1, 0, 1)],
-        "afterLoss" => &[Choice { other: Some(("blamed", -3, -2)), ..c(2, 0, 2) }, Choice { other: Some(("blamed", 2, 2)), ..c(-2, -1, -2) }, Choice { other: Some(("blamed", 1, 1)), ..c(1, 0, 1) }],
-        "rivalTaunt" => &[c(1, 0, 1), c(-1, 0, -1)],
+        "scrimStar" => SCRIM_STAR,
+        "scrimWorst" => SCRIM_WORST,
+        "move" => MOVE,
+        "poach" => POACH,
+        "afterWin" => AFTER_WIN,
+        "afterLoss" => AFTER_LOSS,
+        "rivalTaunt" => RIVAL_TAUNT,
         _ => &[],
     }
 }

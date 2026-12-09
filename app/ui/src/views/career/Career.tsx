@@ -49,9 +49,10 @@ export default function Career() {
       const r = await getJson<{ careers: Summary[] } | { error: string }>("/api/career");
       if (failed(r)) return setError(r.error);
       setError("");
-      setList(r.careers);
+      const careers = Array.isArray(r.careers) ? r.careers : [];
+      setList(careers);
       // the one you had open, else the last played
-      setId((cur) => (r.careers.some((c) => c.id === cur) ? cur : r.careers[0]?.id ?? ""));
+      setId((cur) => (careers.some((c) => c.id === cur) ? cur : careers[0]?.id ?? ""));
     } catch (e) {
       if (!isAbort(e)) setError(t("errors.unreachable"));
     }

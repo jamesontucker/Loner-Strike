@@ -364,6 +364,68 @@ mod tests {
         assert_eq!((s["nights"].as_u64(), s["wins"].as_u64()), (Some(0), Some(0)));
     }
 
+    /// A night's files for a bench run of the real game (the plugins read them):
+    /// LS_CAREER_OUT=<dir> cargo test career_bench_files -- --ignored
+    #[test]
+    #[ignore]
+    fn career_bench_files() {
+        let out = std::path::PathBuf::from(std::env::var("LS_CAREER_OUT").expect("LS_CAREER_OUT"));
+        let mut c = new_career("c-bench", "cstrike", 1);
+        for id in ["scrim1", "match1"] {
+            let n = c.night_mut(id).unwrap();
+            n.starts = 1;
+            let n = n.clone();
+            let d = out.join(id);
+            println!("{id}: {}", night::write_files(&d, &d.join("data"), &c, &n).unwrap());
+        }
+    }
+
+    /// The Career page's test fixtures (app/ui/tests/fixtures/career), from real results the
+    /// plugin wrote on the bench: LS_CAREER_RESULTS=<dir with scrim1.json and match1.json>
+    /// cargo test career_ui_fixtures -- --ignored
+    #[test]
+    #[ignore]
+    fn career_ui_fixtures() {
+        let results = std::path::PathBuf::from(std::env::var("LS_CAREER_RESULTS").expect("LS_CAREER_RESULTS"));
+        let out = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/tests/fixtures/career");
+        std::fs::create_dir_all(&out).unwrap();
+        let put = |name: &str, v: Value| std::fs::write(out.join(format!("{name}.json")), serde_json::to_string_pretty(&v).unwrap() + "\n").unwrap();
+        let mut c = new_career("c-20430-1", "cstrike", 1_765_000_000);
+        put("fresh", view(&c, None));
+        put("list", json!({"careers": [summary(&c)]}));
+        // the scrim being played, then its result (the real one, under this career's match id)
+        let play = |c: &mut Career, id: &str, file: &str| {
+            let n = c.night_mut(id).unwrap();
+            n.starts = 1;
+            n.state = "done".into();
+            let n = n.clone();
+            let text = std::fs::read_to_string(results.join(file)).unwrap();
+            let v: Value = serde_json::from_str(text.trim()).unwrap();
+            let text = text.replace(v["id"].as_str().unwrap(), &night::match_id(c, &n));
+            let o = night::parse_result(&text, &night::match_id(c, &n), c, &n).expect("the bench result reads");
+            story::after_night(c, &n, &o);
+            c.night_mut(id).unwrap().result = Some(o);
+            if n.kind == "match" {
+                c.week += 1;
+            }
+        };
+        let mut playing = c.clone();
+        playing.night_mut("scrim1").unwrap().state = "playing".into();
+        playing.night_mut("scrim1").unwrap().starts = 1;
+        put("playing", view(&playing, Some(json!({"id": "c-20430-1-scrim1-1", "phase": "live", "round": 7, "maxrounds": 12, "half": 2, "overtime": 0, "score": [4, 3]}))));
+        play(&mut c, "scrim1", "scrim1.json");
+        put("after-scrim", view(&c, None));
+        // answered: Squishy's move (moved), Leek's jerseys, and the rest with the first answer
+        for i in 0..c.events.len() {
+            story::answer(&mut c, i, 0).unwrap();
+        }
+        put("answered", view(&c, None));
+        play(&mut c, "match1", "match1.json");
+        put("after-match", view(&c, None));
+        // what the page posts back: the fixtures are what the app would answer
+        println!("fixtures in {}", out.display());
+    }
+
     #[test]
     fn ids_are_fresh() {
         let d = std::env::temp_dir().join(format!("ls-career-ids-{}", std::process::id()));
