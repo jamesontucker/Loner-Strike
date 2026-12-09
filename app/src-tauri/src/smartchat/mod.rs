@@ -226,7 +226,7 @@ pub(crate) fn tiers_json(current: &'static Model, m: catalog::Machine, uploaded:
         .into_iter()
         .filter_map(|t| catalog::for_tier(t, uploaded).map(|x| (t, x)))
         .map(|(t, x)| json!({"tier": t.key(), "model": x.id, "name": x.name, "size": x.size, "downloaded": runtime::has_model(x),
-                             "recommended": t == rec, "slow": m.slow_for(t)}))
+                             "local": x.local_file().is_some(), "recommended": t == rec, "slow": m.slow_for(t)}))
         .collect();
     json!({"current": current.tier.key(), "tiers": list, "cores": m.cores, "ram": m.ram})
 }
