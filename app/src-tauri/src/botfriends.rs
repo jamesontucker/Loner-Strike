@@ -128,9 +128,6 @@ impl Store {
     }
 }
 
-fn msg(key: &'static str, en: &'static str) -> String {
-    crate::i18n::Msg::new(key, en).en()
-}
 
 fn now() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
@@ -172,11 +169,11 @@ pub fn player_of(card: &PlayerFile, id: &str, clan: &str) -> Result<Player, Stri
 /// Adds a friend: the card made fair, the name not taken, at most 32
 pub fn add(s: &mut Store, card: &PlayerFile, kind: &str, at: u64) -> Result<String, String> {
     if s.friends.len() >= MAX_FRIENDS {
-        return Err(msg("botfriends.full", "You have 32 friends already. Remove one first."));
+        return Err(crate::i18n::Msg::new("botfriends.full", "You have 32 friends already. Remove one first.").en());
     }
     let card = fair_card(card)?;
     if s.find(&card.name).is_some() {
-        return Err(msg("botfriends.already", "That one is your friend already."));
+        return Err(crate::i18n::Msg::new("botfriends.already", "That one is your friend already.").en());
     }
     let kind = if KINDS.contains(&kind) { kind } else { "made" };
     let id = s.fresh_id();
@@ -194,10 +191,10 @@ pub struct Change {
 
 pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
     let invited_now = s.invited();
-    let f = s.friends.iter_mut().find(|f| f.id == id).ok_or_else(|| msg("botfriends.gone", "That friend isn't in your list anymore."))?;
+    let f = s.friends.iter_mut().find(|f| f.id == id).ok_or_else(|| crate::i18n::Msg::new("botfriends.gone", "That friend isn't in your list anymore.").en())?;
     if let Some(t) = &ch.team {
         if !TEAMS.contains(&t.as_str()) {
-            return Err(msg("botfriends.badTeam", "A friend plays with you, against you, or on a random team."));
+            return Err(crate::i18n::Msg::new("botfriends.badTeam", "A friend plays with you, against you, or on a random team.").en());
         }
         f.team = t.clone();
     }
@@ -205,7 +202,7 @@ pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
     let want = ch.invited.or(ch.always.filter(|a| *a));
     if let Some(inv) = want {
         if inv && !f.invited && invited_now >= MAX_INVITED {
-            return Err(msg("botfriends.maxInvited", "8 friends can come at once. Untick one first."));
+            return Err(crate::i18n::Msg::new("botfriends.maxInvited", "8 friends can come at once. Untick one first.").en());
         }
         f.invited = inv;
         if !inv {
@@ -219,13 +216,13 @@ pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
 }
 
 pub fn remove(s: &mut Store, id: &str) -> Result<Friend, String> {
-    let i = s.friends.iter().position(|f| f.id == id).ok_or_else(|| msg("botfriends.gone", "That friend isn't in your list anymore."))?;
+    let i = s.friends.iter().position(|f| f.id == id).ok_or_else(|| crate::i18n::Msg::new("botfriends.gone", "That friend isn't in your list anymore.").en())?;
     Ok(s.friends.remove(i))
 }
 
 /// A friend as a .lsplayer file: the card only, never the history
 pub fn export(s: &Store, id: &str) -> Result<PlayerFile, String> {
-    let f = s.friends.iter().find(|f| f.id == id).ok_or_else(|| msg("botfriends.gone", "That friend isn't in your list anymore."))?;
+    let f = s.friends.iter().find(|f| f.id == id).ok_or_else(|| crate::i18n::Msg::new("botfriends.gone", "That friend isn't in your list anymore.").en())?;
     let mut card = f.card.clone();
     card.format = "lsplayer".into();
     card.version = 1;
@@ -235,7 +232,7 @@ pub fn export(s: &Store, id: &str) -> Result<PlayerFile, String> {
 /// A .lsplayer file's text as a new friend (kind made)
 pub fn import(s: &mut Store, text: &str, at: u64) -> Result<String, String> {
     let r = rosters::parse(text)?;
-    let bad = || msg("botfriends.onePlayer", "A friend comes from a .lsplayer file (one player).");
+    let bad = || crate::i18n::Msg::new("botfriends.onePlayer", "A friend comes from a .lsplayer file (one player).").en();
     let v: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|_| bad())?;
     if v["format"].as_str() != Some("lsplayer") || r.players.len() != 1 {
         return Err(bad());
@@ -696,7 +693,7 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<A
         change(&st, |s| {
             let id = if let Some(name) = req.from_last.as_deref() {
                 let g = data.as_deref().and_then(|d| crate::sys::read_latin1(&d.join(LAST_GAME_FILE)).ok()).and_then(|t| parse_last_game(&t));
-                let p = g.as_ref().and_then(|g| g.players.iter().find(|p| p.name.eq_ignore_ascii_case(name.trim()) && p.bot)).ok_or_else(|| msg("botfriends.notInLast", "That bot wasn't in your last game."))?;
+                let p = g.as_ref().and_then(|g| g.players.iter().find(|p| p.name.eq_ignore_ascii_case(name.trim()) && p.bot)).ok_or_else(|| crate::i18n::Msg::new("botfriends.notInLast", "That bot wasn't in your last game.").en())?;
                 let id = add(s, &card_from_people(&p.name, &p.arch, &p.traits), "bot", now())?;
                 if let Some(f) = s.friends.iter_mut().find(|f| f.id == id) {
                     // (that game counts as your first together)
@@ -707,7 +704,7 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<A
                 let kind = if req.kind.as_deref() == Some("real") { "real" } else { "made" };
                 add(s, card, kind, now())?
             } else {
-                return Err(msg("botfriends.whoToAdd", "Pick a bot from your last game, or make one."));
+                return Err(crate::i18n::Msg::new("botfriends.whoToAdd", "Pick a bot from your last game, or make one.").en());
             };
             Ok(json!(id))
         })

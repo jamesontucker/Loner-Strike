@@ -146,9 +146,16 @@
     "websiteDownloadsDiscordIsntSet": "Website, downloads & Discord isn't set up on the machine yet: {{reason}}"
   },
   "botfriends": {
+    "already": "That one is your friend already.",
+    "badTeam": "A friend plays with you, against you, or on a random team.",
     "couldntSave": "Couldn't save your bot friends ({{reason}}).",
     "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",
-    "gone": "That friend isn't in your list anymore."
+    "full": "You have 32 friends already. Remove one first.",
+    "gone": "That friend isn't in your list anymore.",
+    "maxInvited": "8 friends can come at once. Untick one first.",
+    "notInLast": "That bot wasn't in your last game.",
+    "onePlayer": "A friend comes from a .lsplayer file (one player).",
+    "whoToAdd": "Pick a bot from your last game, or make one."
   },
   "browser": {
     "couldntReachLonerStrike": "Couldn't reach the Loner-Strike server list.",
@@ -238,6 +245,9 @@
     "dryRunNeedsServer": "A dry run is walked in the game or on the hidden server: Match simulation Quick doesn't run one. Play it or watch it.",
     "feeShort": "{{name}} wants ${{fee}}, and the fund doesn't have it.",
     "finaleFirst": "That was the era's last season. See its finale in League first.",
+    "friendNoTryouts": "Tryouts aren't open now.",
+    "friendSigned": "That friend plays for your clan already.",
+    "friendThere": "That friend is in this career already.",
     "goOnOnly": "Results stick: a stopped night goes on from where it stopped.",
     "hardcoreAtStart": "Hardcore is picked when a career starts. It can't be turned on later.",
     "lanDecide": "You're going to the World Finals: go, or stay home, first.",
@@ -255,6 +265,7 @@
     "noFinale": "The era isn't over yet.",
     "noHardcoreExport": "A Hardcore career has no copies. Move it to another computer with a transfer file instead.",
     "noPlanName": "Which plan?",
+    "noRingerNight": "A ringer is for the next scrim or match, before it starts.",
     "noSeason": "This career has no season.",
     "noSuchChoice": "That isn't one of the answers.",
     "noSuchClan": "That clan isn't in the league.",
@@ -263,6 +274,7 @@
     "noSuchRound": "That round isn't in the night.",
     "noVeto": "There's no map veto waiting.",
     "noWorlds": "There's no LAN on.",
+    "notAStarter": "That player isn't one of your starters.",
     "notDead": "This clan is still alive.",
     "notFound": "That career isn't on this computer.",
     "notMember": "He isn't in your clan.",
@@ -273,6 +285,7 @@
     "notYet": "That night isn't on yet: it opens 15 minutes before its time.",
     "nothingToStop": "No night is being played by bots right now.",
     "onePractice": "Play the practice night that's on first.",
+    "oneRinger": "One ringer a night: send the other one home first.",
     "oneTryout": "Finish the tryout night that's on first.",
     "otherGame": "This career is played in {{game}}. Switch to it at the top of the app first.",
     "ownGameOnly": "Career nights are played in your own game, on this computer.",
@@ -295,7 +308,8 @@
     "typeSomething": "Type something first.",
     "vacationAhead": "A vacation is announced at least two days ahead.",
     "vacationLong": "That's more than the 14 days of vacation a season ({{left}} left).",
-    "wantsAwp": "{{name}} only joins as the AWPer, and you have one."
+    "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",
+    "whoSitsOut": "Pick who sits this night out."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",

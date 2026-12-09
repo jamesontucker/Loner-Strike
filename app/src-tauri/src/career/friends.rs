@@ -13,9 +13,6 @@ use super::save::Career;
 use super::tryouts::{self, TRIAL};
 use serde_json::json;
 
-fn msg(key: &'static str, en: &'static str) -> String {
-    crate::i18n::Msg::new(key, en).en()
-}
 
 fn friend_of(p: &super::save::Player) -> Option<&str> {
     p.extra.get("friend").and_then(|v| v.as_str())
@@ -41,10 +38,10 @@ fn fresh_id(c: &Career, prefix: &str) -> String {
 /// A friend to tryouts (as a candidate you already know)
 pub fn recruit(c: &mut Career, friend: &str, card: &PlayerFile) -> Result<String, String> {
     if !tryouts::open(c) {
-        return Err(msg("career.friendNoTryouts", "Tryouts aren't open now."));
+        return Err(crate::i18n::Msg::new("career.friendNoTryouts", "Tryouts aren't open now.").en());
     }
     if c.players.iter().any(|p| friend_of(p) == Some(friend) && ringer_night(p).is_none()) {
-        return Err(msg("career.friendThere", "That friend is in this career already."));
+        return Err(crate::i18n::Msg::new("career.friendThere", "That friend is in this career already.").en());
     }
     let id = fresh_id(c, "fr");
     let mut p = crate::botfriends::player_of(card, &id, TRIAL)?;
@@ -60,9 +57,9 @@ pub fn recruit(c: &mut Career, friend: &str, card: &PlayerFile) -> Result<String
 
 /// The night a ringer can be brought to: the next one, a scrim or a match, not started
 fn ringer_slot(c: &Career) -> Result<String, String> {
-    let n = c.next_night().ok_or_else(|| msg("career.noRingerNight", "A ringer is for the next scrim or match, before it starts."))?;
+    let n = c.next_night().ok_or_else(|| crate::i18n::Msg::new("career.noRingerNight", "A ringer is for the next scrim or match, before it starts.").en())?;
     if !["scrim", "match"].contains(&n.kind.as_str()) || n.state != "next" {
-        return Err(msg("career.noRingerNight", "A ringer is for the next scrim or match, before it starts."));
+        return Err(crate::i18n::Msg::new("career.noRingerNight", "A ringer is for the next scrim or match, before it starts.").en());
     }
     Ok(n.id.clone())
 }
@@ -77,21 +74,21 @@ pub fn starters(c: &Career) -> usize {
 pub fn ringer(c: &mut Career, friend: &str, card: &PlayerFile, sitout: Option<&str>) -> Result<String, String> {
     let night = ringer_slot(c)?;
     if c.players.iter().any(|p| ringer_night(p).is_some()) {
-        return Err(msg("career.oneRinger", "One ringer a night: send the other one home first."));
+        return Err(crate::i18n::Msg::new("career.oneRinger", "One ringer a night: send the other one home first.").en());
     }
     if c.players.iter().any(|p| friend_of(p) == Some(friend) && p.clan == c.clan.id) {
-        return Err(msg("career.friendSigned", "That friend plays for your clan already."));
+        return Err(crate::i18n::Msg::new("career.friendSigned", "That friend plays for your clan already.").en());
     }
     let short = starters(c) < tryouts::NEED;
     let me = c.clan.id.clone();
     let out = match sitout.filter(|s| !s.is_empty()) {
         Some(who) => {
-            let p = c.players.iter_mut().find(|p| p.id == who && p.clan == me && !p.bench).ok_or_else(|| msg("career.notAStarter", "That player isn't one of your starters."))?;
+            let p = c.players.iter_mut().find(|p| p.id == who && p.clan == me && !p.bench).ok_or_else(|| crate::i18n::Msg::new("career.notAStarter", "That player isn't one of your starters.").en())?;
             p.bench = true;
             Some(who.to_string())
         }
         None if short => None,
-        None => return Err(msg("career.whoSitsOut", "Pick who sits this night out.")),
+        None => return Err(crate::i18n::Msg::new("career.whoSitsOut", "Pick who sits this night out.").en()),
     };
     let id = fresh_id(c, "ring");
     let mut p = crate::botfriends::player_of(card, &id, &me)?;
