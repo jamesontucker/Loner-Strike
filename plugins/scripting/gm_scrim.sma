@@ -1297,6 +1297,7 @@ finish()
 		set_task(1.5, "task_lsc_result", TASK_LSC + 1)
 		lsc_write_live()
 		msg(0, "SC_CAREER_OVER")
+		lsc_wrap_up(a == b ? CS_TEAM_UNASSIGNED : ((a > b ? 0 : 1) == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)))
 		return 0
 	}
 	msg(0, "SC_BACK_TO_WARMUP")
@@ -2396,6 +2397,91 @@ public task_lsc_missed()
 {
 	if (g_Phase == PH_WARMUP)
 		msg(0, "SC_CAREER_MISSED")
+}
+
+// ---- the end of a night: gg, and everyone goes home --------------------------------------
+// Like a real one: the score stays up, nobody fights on (everyone frozen and unhurt, no new
+// round), the bots type their gg's (a few each side, by who they are), then leave one by one over
+// the next half minute, the losing side a little sooner, someone with a "gtg" first. The person
+// stays until they quit.
+
+#define TASK_LSC_GG    8100
+#define TASK_LSC_LEAVE 8200
+new CsTeams:g_LscWon
+
+lsc_wrap_up(CsTeams:won)
+{
+	g_LscWon = won
+	set_cvar_num("mp_round_infinite", 1)
+	set_cvar_num("mp_timelimit", 0)
+	if (get_cvar_pointer("bot_stop"))
+		set_cvar_num("bot_stop", 1)
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_hltv(p))
+			continue
+		if (is_user_alive(p))
+		{
+			set_user_godmode(p, 1)
+			set_pev(p, pev_flags, pev(p, pev_flags) | FL_FROZEN)
+		}
+		if (!is_user_bot(p))
+			continue
+		new CsTeams:t = cs_get_user_team(p)
+		new bool:winner = won != CS_TEAM_UNASSIGNED && t == won
+		new h = lsc_hash(p)
+		// most say gg, in their own words, a second or six apart
+		if (h % 10 < 8)
+			set_task(1.5 + float(h % 60) / 10.0, "task_lsc_gg", TASK_LSC_GG + p)
+		// and go: the losing side 10-25 s, the winners 18-40 s
+		new Float:leave = winner ? 18.0 + float(h % 220) / 10.0 : 10.0 + float(h % 150) / 10.0
+		set_task(leave, "task_lsc_leave", TASK_LSC_LEAVE + p)
+	}
+}
+
+lsc_hash(p)
+{
+	new name[32], h = 5381
+	get_user_name(p, name, charsmax(name))
+	for (new i = 0; name[i]; i++)
+		h = ((h << 5) + h + name[i]) & 0x7FFFFFFF
+	return h
+}
+
+public task_lsc_gg(taskid)
+{
+	new p = taskid - TASK_LSC_GG
+	if (!is_user_connected(p) || !is_user_bot(p))
+		return
+	static const WIN[][] = { "gg", "gg wp", "ggs", "gg all", "gg ez", "gg wp nice try", "gg :)", "ggwp" }
+	static const LOSE[][] = { "gg", "gg wp", "ggs", "gg, rematch?", "gg we'll get u next time", "gg lag", "gg wp, too good", "gg i guess" }
+	static const DRAW[][] = { "gg", "gg close one", "ggs", "gg wp all" }
+	new CsTeams:t = cs_get_user_team(p)
+	new h = lsc_hash(p) / 7
+	if (g_LscWon == CS_TEAM_UNASSIGNED)
+		engclient_cmd(p, "say", DRAW[h % sizeof DRAW])
+	else if (t == g_LscWon)
+		engclient_cmd(p, "say", WIN[h % sizeof WIN])
+	else
+		engclient_cmd(p, "say", LOSE[h % sizeof LOSE])
+}
+
+public task_lsc_leave(taskid)
+{
+	new p = taskid - TASK_LSC_LEAVE
+	if (!is_user_connected(p) || !is_user_bot(p))
+		return
+	static const BYE[][] = { "gtg", "cya sunday", "cya", "gotta go, gn", "bed. gn all", "cya next week" }
+	new h = lsc_hash(p) / 13
+	if (h % 3 == 0)
+		engclient_cmd(p, "say", BYE[h % sizeof BYE])
+	// (the quota follows, so nobody's added back in their place)
+	new left = 0
+	for (new i = 1; i <= MaxClients; i++)
+		if (is_user_connected(i) && is_user_bot(i))
+			left++
+	set_cvar_num("bot_quota", max(0, left - 1))
+	server_cmd("kick #%d", get_user_userid(p))
 }
 
 public task_lsc_result()
