@@ -108,6 +108,10 @@
         "who": "ethan"
       }
     ],
+    "fate": {
+      "broke": 0,
+      "weeks": 1
+    },
     "fund": 38,
     "game": "cstrike",
     "id": "c-20430-1",
@@ -160,8 +164,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            15,
-            19
+            16,
+            10
           ],
           "stage": "league",
           "tries": 0,
@@ -2628,7 +2632,7 @@
                 "k5": 0,
                 "name": "Celery",
                 "od": 3,
-                "ok": 1,
+                "ok": 0,
                 "plant": 1,
                 "rounds": 12,
                 "tk": 0
@@ -2724,7 +2728,7 @@
                 "k4": 0,
                 "k5": 0,
                 "name": "tonttu",
-                "od": 2,
+                "od": 1,
                 "ok": 0,
                 "plant": 1,
                 "rounds": 12,
@@ -5755,7 +5759,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796840741,
+    "played": 1796848094,
     "players": [
       {
         "age": 19,
@@ -5772,6 +5776,20 @@
         "memories": [
           {
             "args": {
+              "d": 5,
+              "k": 9,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
               "vs": "Night Shift"
             },
             "count": 1,
@@ -5779,6 +5797,20 @@
             "night": "scrim1",
             "week": 1,
             "weight": 2
+          },
+          {
+            "args": {
+              "d": 18,
+              "k": 4,
+              "them": 16,
+              "us": 4,
+              "vsName": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.nightMatchLost",
+            "night": "w1",
+            "week": 1,
+            "weight": -1
           }
         ],
         "morale": 0,
@@ -5825,6 +5857,20 @@
             "args": {
               "d": 4,
               "k": 20,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 4,
+              "k": 20,
               "vs": "Sauna Rush"
             },
             "count": 1,
@@ -5843,6 +5889,20 @@
             "night": "w1",
             "week": 1,
             "weight": 2
+          },
+          {
+            "args": {
+              "d": 16,
+              "k": 15,
+              "them": 16,
+              "us": 4,
+              "vsName": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.nightMatchLost",
+            "night": "w1",
+            "week": 1,
+            "weight": -1
           }
         ],
         "morale": 4,
@@ -5868,12 +5928,26 @@
         "clan": "bh",
         "feel": 4,
         "form": [
-          0.7799999713897705,
+          0.7200000286102295,
           0.2800000011920929
         ],
         "gun": "m4a1",
         "id": "celery",
         "memories": [
+          {
+            "args": {
+              "d": 7,
+              "k": 5,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
           {
             "args": {
               "d": 7,
@@ -5894,6 +5968,20 @@
             "count": 1,
             "key": "memories.move.other0",
             "night": "scrim1",
+            "week": 1,
+            "weight": -1
+          },
+          {
+            "args": {
+              "d": 19,
+              "k": 9,
+              "them": 16,
+              "us": 4,
+              "vsName": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.nightMatchLost",
+            "night": "w1",
             "week": 1,
             "weight": -1
           }
@@ -5929,6 +6017,20 @@
         "memories": [
           {
             "args": {
+              "d": 7,
+              "k": 5,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
               "vs": "Night Shift"
             },
             "count": 1,
@@ -5936,6 +6038,20 @@
             "night": "scrim1",
             "week": 1,
             "weight": 2
+          },
+          {
+            "args": {
+              "d": 14,
+              "k": 10,
+              "them": 16,
+              "us": 4,
+              "vsName": "Night Shift"
+            },
+            "count": 1,
+            "key": "memories.nightMatchLost",
+            "night": "w1",
+            "week": 1,
+            "weight": -1
           }
         ],
         "morale": 0,
@@ -6970,7 +7086,7 @@
         "clan": "sr",
         "feel": 0,
         "form": [
-          0.46000000834465027
+          0.5199999809265137
         ],
         "gun": "galil",
         "id": "tonttu",
@@ -6996,6 +7112,41 @@
     "version": 1,
     "week": 2,
     "year": 2004
+  },
+  "clock": {
+    "asked": 0,
+    "asks": 3,
+    "days": [
+      0,
+      3
+    ],
+    "discord": false,
+    "grace": 900,
+    "lost": null,
+    "minute": 1170,
+    "noShows": 0,
+    "now": 1796848094,
+    "openEarly": 900,
+    "pace": "own",
+    "vacationDays": 0,
+    "vacationMax": 14,
+    "vacations": []
+  },
+  "consequences": {
+    "badgeLost": null,
+    "dead": null,
+    "fell": null,
+    "level": "standard",
+    "levels": [
+      "relaxed",
+      "standard",
+      "hardcore"
+    ],
+    "moved": null,
+    "replay": null,
+    "startOver": false,
+    "stops": null,
+    "warnings": []
   },
   "game": null,
   "ladder": {
@@ -7067,7 +7218,7 @@
     "id": "s2",
     "you_play": true
   },
-  "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet",
+  "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses",
   "recordings": {
     "cap_mb": 500,
     "count": 0,
@@ -7102,12 +7253,12 @@
       "won": 1
     },
     {
-      "clan": "pr",
+      "clan": "duh",
       "drawn": 0,
       "lost": 0,
       "played": 1,
-      "rounds_against": 15,
-      "rounds_for": 19,
+      "rounds_against": 10,
+      "rounds_for": 16,
       "won": 1
     },
     {
@@ -7138,21 +7289,21 @@
       "won": 0
     },
     {
-      "clan": "duh",
-      "drawn": 0,
-      "lost": 1,
-      "played": 1,
-      "rounds_against": 19,
-      "rounds_for": 15,
-      "won": 0
-    },
-    {
       "clan": "cad",
       "drawn": 0,
       "lost": 1,
       "played": 1,
       "rounds_against": 16,
       "rounds_for": 12,
+      "won": 0
+    },
+    {
+      "clan": "pr",
+      "drawn": 0,
+      "lost": 1,
+      "played": 1,
+      "rounds_against": 16,
+      "rounds_for": 10,
       "won": 0
     },
     {

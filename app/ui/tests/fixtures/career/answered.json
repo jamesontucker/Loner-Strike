@@ -2404,7 +2404,7 @@
                 "k5": 0,
                 "name": "Celery",
                 "od": 3,
-                "ok": 1,
+                "ok": 0,
                 "plant": 1,
                 "rounds": 12,
                 "tk": 0
@@ -2500,7 +2500,7 @@
                 "k4": 0,
                 "k5": 0,
                 "name": "tonttu",
-                "od": 2,
+                "od": 1,
                 "ok": 0,
                 "plant": 1,
                 "rounds": 12,
@@ -2821,7 +2821,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796840741,
+    "played": 1796848094,
     "players": [
       {
         "age": 19,
@@ -2835,6 +2835,20 @@
         "gun": "ak47",
         "id": "leek",
         "memories": [
+          {
+            "args": {
+              "d": 5,
+              "k": 9,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
           {
             "args": {
               "vs": "Night Shift"
@@ -2889,6 +2903,20 @@
             "args": {
               "d": 4,
               "k": 20,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 4,
+              "k": 20,
               "vs": "Sauna Rush"
             },
             "count": 1,
@@ -2921,11 +2949,25 @@
         "clan": "bh",
         "feel": 4,
         "form": [
-          0.7799999713897705
+          0.7200000286102295
         ],
         "gun": "m4a1",
         "id": "celery",
         "memories": [
+          {
+            "args": {
+              "d": 7,
+              "k": 5,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
           {
             "args": {
               "d": 7,
@@ -2978,6 +3020,20 @@
         "gun": "ak47",
         "id": "squishy",
         "memories": [
+          {
+            "args": {
+              "d": 7,
+              "k": 5,
+              "them": 3,
+              "us": 9,
+              "vsName": "Sauna Rush"
+            },
+            "count": 1,
+            "key": "memories.nightScrimWon",
+            "night": "scrim1",
+            "week": 1,
+            "weight": 1
+          },
           {
             "args": {
               "vs": "Night Shift"
@@ -3988,7 +4044,7 @@
         "clan": "sr",
         "feel": 0,
         "form": [
-          0.46000000834465027
+          0.5199999809265137
         ],
         "gun": "galil",
         "id": "tonttu",
@@ -4014,6 +4070,41 @@
     "version": 1,
     "week": 1,
     "year": 2004
+  },
+  "clock": {
+    "asked": 0,
+    "asks": 3,
+    "days": [
+      0,
+      3
+    ],
+    "discord": false,
+    "grace": 900,
+    "lost": null,
+    "minute": 1170,
+    "noShows": 0,
+    "now": 1796848094,
+    "openEarly": 900,
+    "pace": "own",
+    "vacationDays": 0,
+    "vacationMax": 14,
+    "vacations": []
+  },
+  "consequences": {
+    "badgeLost": null,
+    "dead": null,
+    "fell": null,
+    "level": "standard",
+    "levels": [
+      "relaxed",
+      "standard",
+      "hardcore"
+    ],
+    "moved": null,
+    "replay": null,
+    "startOver": false,
+    "stops": null,
+    "warnings": []
   },
   "game": null,
   "ladder": {
@@ -4064,7 +4155,7 @@
     "id": "w1",
     "you_play": true
   },
-  "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet",
+  "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses",
   "recordings": {
     "cap_mb": 500,
     "count": 0,

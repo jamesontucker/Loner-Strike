@@ -574,7 +574,7 @@
       },
       {
         "args": {
-          "k": 25,
+          "k": 26,
           "result": "lost",
           "them": 14,
           "us": 16
@@ -587,7 +587,7 @@
       },
       {
         "args": {
-          "k": 25,
+          "k": 26,
           "result": "lost",
           "them": 14,
           "us": 16
@@ -649,7 +649,7 @@
       },
       {
         "args": {
-          "k": 20,
+          "k": 21,
           "result": "lost",
           "them": 14,
           "us": 16
@@ -662,7 +662,7 @@
       },
       {
         "args": {
-          "k": 20,
+          "k": 21,
           "result": "lost",
           "them": 14,
           "us": 16
@@ -760,20 +760,20 @@
       },
       {
         "args": {
-          "name": "Nap"
+          "name": "Squishy"
         },
         "chan": "#clan",
-        "key": "irc.grew.reflexes",
+        "key": "irc.grew.nerve",
         "n": 37,
         "night": "lan_g3",
         "who": "*"
       },
       {
         "args": {
-          "name": "Squishy"
+          "name": "Nap"
         },
         "chan": "#clan",
-        "key": "irc.grew.nerve",
+        "key": "irc.grew.reflexes",
         "n": 38,
         "night": "lan_g3",
         "who": "*"
@@ -1090,10 +1090,10 @@
               ],
               "clutch": "",
               "plans": [],
-              "side": "T",
+              "side": "CT",
               "vs": 0,
-              "w": 1,
-              "why": "bomb"
+              "w": 0,
+              "why": "defuse"
             },
             {
               "buy": [
@@ -1126,10 +1126,10 @@
               ],
               "clutch": "",
               "plans": [],
-              "side": "T",
+              "side": "CT",
               "vs": 0,
-              "w": 1,
-              "why": "bomb"
+              "w": 0,
+              "why": "defuse"
             },
             {
               "buy": [
@@ -1286,13 +1286,49 @@
               "vs": 0,
               "w": 1,
               "why": "elim"
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim"
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "defuse"
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
             }
           ],
           "map": "de_inferno",
           "overtime": false,
           "recording": null,
           "resumed_at": 0,
-          "rounds": 19,
+          "rounds": 22,
           "score": [
             16,
             14
@@ -1302,12 +1338,12 @@
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 16,
+                "d": 18,
                 "defuse": 0,
-                "dmg": 864,
-                "hs": 5,
+                "dmg": 1105,
+                "hs": 7,
                 "id": "leek",
-                "k": 10,
+                "k": 13,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1315,18 +1351,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 17,
+                "d": 19,
                 "defuse": 0,
-                "dmg": 911,
+                "dmg": 1171,
                 "hs": 4,
                 "id": "celery",
-                "k": 10,
+                "k": 13,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1334,7 +1370,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
@@ -1342,29 +1378,10 @@
                 "clutch": 0,
                 "d": 17,
                 "defuse": 0,
-                "dmg": 879,
-                "hs": 4,
-                "id": "nap",
-                "k": 9,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Nap",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 19,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 16,
-                "defuse": 0,
-                "dmg": 619,
+                "dmg": 954,
                 "hs": 2,
                 "id": "squishy",
-                "k": 6,
+                "k": 10,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1372,7 +1389,26 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 18,
+                "defuse": 0,
+                "dmg": 993,
+                "hs": 5,
+                "id": "nap",
+                "k": 10,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Nap",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 22,
                 "tk": 0
               },
               {
@@ -1380,10 +1416,10 @@
                 "clutch": 0,
                 "d": 16,
                 "defuse": 0,
-                "dmg": 241,
-                "hs": 1,
+                "dmg": 472,
+                "hs": 3,
                 "id": "ethan",
-                "k": 2,
+                "k": 4,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1391,7 +1427,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               }
             ],
@@ -1399,12 +1435,12 @@
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 10,
+                "d": 13,
                 "defuse": 0,
-                "dmg": 2167,
-                "hs": 9,
+                "dmg": 2243,
+                "hs": 11,
                 "id": "wf3p4",
-                "k": 25,
+                "k": 26,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1412,18 +1448,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 8,
+                "d": 11,
                 "defuse": 0,
-                "dmg": 1558,
+                "dmg": 1876,
                 "hs": 12,
                 "id": "wf3p2",
-                "k": 18,
+                "k": 20,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1431,16 +1467,16 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 4,
+                "d": 8,
                 "defuse": 0,
-                "dmg": 1506,
-                "hs": 6,
+                "dmg": 1582,
+                "hs": 7,
                 "id": "wf3p5",
                 "k": 17,
                 "k3": 0,
@@ -1450,18 +1486,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 8,
+                "d": 10,
                 "defuse": 0,
-                "dmg": 1157,
-                "hs": 6,
+                "dmg": 1212,
+                "hs": 7,
                 "id": "wf3p1",
-                "k": 12,
+                "k": 14,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1469,18 +1505,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 7,
+                "d": 8,
                 "defuse": 0,
-                "dmg": 978,
+                "dmg": 973,
                 "hs": 4,
                 "id": "wf3p3",
-                "k": 10,
+                "k": 11,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1488,7 +1524,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               }
             ]
@@ -1548,10 +1584,10 @@
               ],
               "clutch": "",
               "plans": [],
-              "side": "T",
+              "side": "CT",
               "vs": 0,
-              "w": 1,
-              "why": "bomb"
+              "w": 0,
+              "why": "defuse"
             },
             {
               "buy": [
@@ -1584,10 +1620,10 @@
               ],
               "clutch": "",
               "plans": [],
-              "side": "T",
+              "side": "CT",
               "vs": 0,
-              "w": 1,
-              "why": "bomb"
+              "w": 0,
+              "why": "defuse"
             },
             {
               "buy": [
@@ -1744,13 +1780,49 @@
               "vs": 0,
               "w": 1,
               "why": "elim"
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim"
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "defuse"
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim"
             }
           ],
           "map": "de_train",
           "overtime": false,
           "recording": null,
           "resumed_at": 0,
-          "rounds": 19,
+          "rounds": 22,
           "score": [
             16,
             14
@@ -1760,12 +1832,12 @@
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 16,
+                "d": 18,
                 "defuse": 0,
-                "dmg": 864,
-                "hs": 5,
+                "dmg": 1105,
+                "hs": 7,
                 "id": "leek",
-                "k": 10,
+                "k": 13,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1773,18 +1845,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 17,
+                "d": 19,
                 "defuse": 0,
-                "dmg": 911,
+                "dmg": 1171,
                 "hs": 4,
                 "id": "celery",
-                "k": 10,
+                "k": 13,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1792,7 +1864,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
@@ -1800,29 +1872,10 @@
                 "clutch": 0,
                 "d": 17,
                 "defuse": 0,
-                "dmg": 879,
-                "hs": 4,
-                "id": "nap",
-                "k": 9,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Nap",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 19,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 16,
-                "defuse": 0,
-                "dmg": 619,
+                "dmg": 954,
                 "hs": 2,
                 "id": "squishy",
-                "k": 6,
+                "k": 10,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1830,7 +1883,26 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 18,
+                "defuse": 0,
+                "dmg": 993,
+                "hs": 5,
+                "id": "nap",
+                "k": 10,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Nap",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 22,
                 "tk": 0
               },
               {
@@ -1838,10 +1910,10 @@
                 "clutch": 0,
                 "d": 16,
                 "defuse": 0,
-                "dmg": 241,
-                "hs": 1,
+                "dmg": 472,
+                "hs": 3,
                 "id": "ethan",
-                "k": 2,
+                "k": 4,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1849,7 +1921,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               }
             ],
@@ -1857,12 +1929,12 @@
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 10,
+                "d": 13,
                 "defuse": 0,
-                "dmg": 1742,
-                "hs": 8,
+                "dmg": 1818,
+                "hs": 9,
                 "id": "wf6p4",
-                "k": 20,
+                "k": 21,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1870,18 +1942,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 8,
+                "d": 11,
                 "defuse": 0,
-                "dmg": 1558,
+                "dmg": 1881,
                 "hs": 12,
                 "id": "wf6p2",
-                "k": 18,
+                "k": 20,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1889,16 +1961,16 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 4,
+                "d": 8,
                 "defuse": 0,
-                "dmg": 1506,
-                "hs": 6,
+                "dmg": 1582,
+                "hs": 7,
                 "id": "wf6p5",
                 "k": 17,
                 "k3": 0,
@@ -1908,26 +1980,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 7,
-                "defuse": 0,
-                "dmg": 1412,
-                "hs": 4,
-                "id": "wf6p3",
-                "k": 15,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "t0lstoy",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               },
               {
@@ -1935,10 +1988,29 @@
                 "clutch": 0,
                 "d": 8,
                 "defuse": 0,
-                "dmg": 1157,
-                "hs": 6,
+                "dmg": 1398,
+                "hs": 5,
+                "id": "wf6p3",
+                "k": 16,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "t0lstoy",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 22,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 10,
+                "defuse": 0,
+                "dmg": 1212,
+                "hs": 7,
                 "id": "wf6p1",
-                "k": 12,
+                "k": 14,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -1946,7 +2018,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 19,
+                "rounds": 22,
                 "tk": 0
               }
             ]
@@ -2018,9 +2090,9 @@
               ],
               "clutch": "",
               "plans": [],
-              "side": "T",
+              "side": "CT",
               "vs": 0,
-              "w": 1,
+              "w": 0,
               "why": "elim"
             },
             {
@@ -2249,6 +2321,18 @@
               "side": "T",
               "vs": 0,
               "w": 0,
+              "why": "elim"
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
               "why": "elim"
             },
             {
@@ -2268,7 +2352,7 @@
           "overtime": false,
           "recording": null,
           "resumed_at": 0,
-          "rounds": 24,
+          "rounds": 25,
           "score": [
             16,
             14
@@ -2280,8 +2364,8 @@
                 "clutch": 0,
                 "d": 19,
                 "defuse": 0,
-                "dmg": 1360,
-                "hs": 6,
+                "dmg": 1428,
+                "hs": 5,
                 "id": "celery",
                 "k": 16,
                 "k3": 0,
@@ -2291,18 +2375,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 20,
+                "d": 21,
                 "defuse": 0,
-                "dmg": 1334,
+                "dmg": 1337,
                 "hs": 6,
                 "id": "leek",
-                "k": 14,
+                "k": 15,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -2310,37 +2394,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 18,
+                "d": 19,
                 "defuse": 0,
-                "dmg": 1061,
-                "hs": 5,
-                "id": "nap",
-                "k": 11,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Nap",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 18,
-                "defuse": 0,
-                "dmg": 989,
+                "dmg": 1138,
                 "hs": 4,
                 "id": "squishy",
-                "k": 11,
+                "k": 12,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -2348,7 +2413,26 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 19,
+                "defuse": 0,
+                "dmg": 887,
+                "hs": 5,
+                "id": "nap",
+                "k": 10,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Nap",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 25,
                 "tk": 0
               },
               {
@@ -2356,10 +2440,10 @@
                 "clutch": 0,
                 "d": 17,
                 "defuse": 0,
-                "dmg": 552,
-                "hs": 4,
+                "dmg": 811,
+                "hs": 5,
                 "id": "ethan",
-                "k": 6,
+                "k": 8,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -2367,7 +2451,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               }
             ],
@@ -2377,8 +2461,8 @@
                 "clutch": 0,
                 "d": 15,
                 "defuse": 0,
-                "dmg": 2627,
-                "hs": 10,
+                "dmg": 2608,
+                "hs": 11,
                 "id": "wf4p4",
                 "k": 29,
                 "k3": 0,
@@ -2388,7 +2472,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               },
               {
@@ -2396,10 +2480,10 @@
                 "clutch": 0,
                 "d": 13,
                 "defuse": 0,
-                "dmg": 1748,
+                "dmg": 1907,
                 "hs": 13,
                 "id": "wf4p2",
-                "k": 20,
+                "k": 22,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -2407,15 +2491,15 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 9,
+                "d": 10,
                 "defuse": 0,
-                "dmg": 1650,
+                "dmg": 1542,
                 "hs": 6,
                 "id": "wf4p5",
                 "k": 18,
@@ -2426,18 +2510,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 11,
+                "d": 12,
                 "defuse": 0,
-                "dmg": 1281,
+                "dmg": 1327,
                 "hs": 8,
                 "id": "wf4p1",
-                "k": 15,
+                "k": 14,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -2445,18 +2529,18 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               },
               {
                 "bot": 1,
                 "clutch": 0,
-                "d": 10,
+                "d": 11,
                 "defuse": 0,
-                "dmg": 952,
-                "hs": 4,
+                "dmg": 1170,
+                "hs": 5,
                 "id": "wf4p3",
-                "k": 10,
+                "k": 12,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
@@ -2464,7 +2548,7 @@
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
-                "rounds": 24,
+                "rounds": 25,
                 "tk": 0
               }
             ]
@@ -2577,7 +2661,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796840741,
+    "played": 1796848094,
     "players": [
       {
         "age": 19,
@@ -2587,19 +2671,62 @@
         "clan": "bh",
         "feel": 2,
         "form": [
-          0.6600000262260437,
-          0.6600000262260437,
+          0.75,
+          0.75,
           0.7200000286102295
         ],
         "gun": "ak47",
         "id": "leek",
-        "memories": [],
+        "memories": [
+          {
+            "args": {
+              "d": 18,
+              "k": 13,
+              "them": 14,
+              "us": 16,
+              "vsName": "Gato Preto"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 18,
+              "k": 13,
+              "them": 14,
+              "us": 16,
+              "vsName": "Kvass"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g2",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 21,
+              "k": 15,
+              "them": 14,
+              "us": 16,
+              "vsName": "Polar Night"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g3",
+            "week": 1,
+            "weight": 1
+          }
+        ],
         "morale": 5,
         "name": "Leek",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
-        "rounds": 12,
+        "rounds": 19,
         "stats": {
           "aggression": 82,
           "aim": 78,
@@ -2618,19 +2745,62 @@
         "clan": "bh",
         "feel": 1,
         "form": [
-          0.550000011920929,
-          0.550000011920929,
-          0.7200000286102295
+          0.6299999952316284,
+          0.6299999952316284,
+          0.6499999761581421
         ],
         "gun": "awp",
         "id": "nap",
-        "memories": [],
-        "morale": 1,
+        "memories": [
+          {
+            "args": {
+              "d": 18,
+              "k": 10,
+              "them": 14,
+              "us": 16,
+              "vsName": "Gato Preto"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 18,
+              "k": 10,
+              "them": 14,
+              "us": 16,
+              "vsName": "Kvass"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g2",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 19,
+              "k": 10,
+              "them": 14,
+              "us": 16,
+              "vsName": "Polar Night"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g3",
+            "week": 1,
+            "weight": 1
+          }
+        ],
+        "morale": 3,
         "name": "Nap",
         "pitch": 95,
         "pos": "awp",
         "region": "uk",
-        "rounds": 12,
+        "rounds": 19,
         "stats": {
           "aggression": 45,
           "aim": 84,
@@ -2648,19 +2818,62 @@
         "clan": "bh",
         "feel": 3,
         "form": [
-          0.5899999737739563,
-          0.5899999737739563,
-          0.8399999737739563
+          0.6899999976158142,
+          0.6899999976158142,
+          0.8600000143051147
         ],
         "gun": "m4a1",
         "id": "celery",
-        "memories": [],
-        "morale": 2,
+        "memories": [
+          {
+            "args": {
+              "d": 19,
+              "k": 13,
+              "them": 14,
+              "us": 16,
+              "vsName": "Gato Preto"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 19,
+              "k": 13,
+              "them": 14,
+              "us": 16,
+              "vsName": "Kvass"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g2",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 19,
+              "k": 16,
+              "them": 14,
+              "us": 16,
+              "vsName": "Polar Night"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g3",
+            "week": 1,
+            "weight": 1
+          }
+        ],
+        "morale": 4,
         "name": "Celery",
         "pitch": 90,
         "pos": "support",
         "region": "us",
-        "rounds": 12,
+        "rounds": 19,
         "stats": {
           "aggression": 35,
           "aim": 62,
@@ -2679,19 +2892,62 @@
         "clan": "bh",
         "feel": 2,
         "form": [
-          0.47999998927116394,
-          0.47999998927116394,
+          0.6899999976158142,
+          0.6899999976158142,
           0.7200000286102295
         ],
         "gun": "ak47",
         "id": "squishy",
-        "memories": [],
-        "morale": 1,
+        "memories": [
+          {
+            "args": {
+              "d": 17,
+              "k": 10,
+              "them": 14,
+              "us": 16,
+              "vsName": "Gato Preto"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 17,
+              "k": 10,
+              "them": 14,
+              "us": 16,
+              "vsName": "Kvass"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g2",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 19,
+              "k": 12,
+              "them": 14,
+              "us": 16,
+              "vsName": "Polar Night"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g3",
+            "week": 1,
+            "weight": 1
+          }
+        ],
+        "morale": 3,
         "name": "Squishy",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
-        "rounds": 12,
+        "rounds": 19,
         "stats": {
           "aggression": 50,
           "aim": 68,
@@ -2709,19 +2965,62 @@
         "clan": "bh",
         "feel": 0,
         "form": [
-          0.28999999165534973,
-          0.28999999165534973,
-          0.5899999737739563
+          0.5099999904632568,
+          0.5099999904632568,
+          0.6899999976158142
         ],
         "gun": "mp5",
         "id": "ethan",
-        "memories": [],
-        "morale": 0,
+        "memories": [
+          {
+            "args": {
+              "d": 16,
+              "k": 4,
+              "them": 14,
+              "us": 16,
+              "vsName": "Gato Preto"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g1",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 16,
+              "k": 4,
+              "them": 14,
+              "us": 16,
+              "vsName": "Kvass"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g2",
+            "week": 1,
+            "weight": 1
+          },
+          {
+            "args": {
+              "d": 17,
+              "k": 8,
+              "them": 14,
+              "us": 16,
+              "vsName": "Polar Night"
+            },
+            "count": 1,
+            "key": "memories.nightMatchWon",
+            "night": "lan_g3",
+            "week": 1,
+            "weight": 1
+          }
+        ],
+        "morale": 1,
         "name": "Ethan007",
         "pitch": 85,
         "pos": "support",
         "region": "us",
-        "rounds": 12,
+        "rounds": 19,
         "stats": {
           "aggression": 40,
           "aim": 64,
@@ -3939,7 +4238,7 @@
         "clan": "wf3",
         "feel": 0,
         "form": [
-          1.2899999618530273
+          1.25
         ],
         "gun": "ak47",
         "id": "wf3p1",
@@ -3949,7 +4248,7 @@
         "pitch": 93,
         "pos": "entry",
         "region": "br",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 72,
           "aim": 88,
@@ -3967,7 +4266,7 @@
         "clan": "wf3",
         "feel": 0,
         "form": [
-          1.559999942779541
+          1.4299999475479126
         ],
         "gun": "awp",
         "id": "wf3p2",
@@ -3977,7 +4276,7 @@
         "pitch": 101,
         "pos": "awp",
         "region": "br",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 58,
           "aim": 83,
@@ -3995,7 +4294,7 @@
         "clan": "wf3",
         "feel": 0,
         "form": [
-          1.2699999809265137
+          1.25
         ],
         "gun": "ak47",
         "id": "wf3p3",
@@ -4005,7 +4304,7 @@
         "pitch": 113,
         "pos": "support",
         "region": "br",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 45,
           "aim": 82,
@@ -4023,7 +4322,7 @@
         "clan": "wf3",
         "feel": 0,
         "form": [
-          1.75
+          1.5499999523162842
         ],
         "gun": "m4a1",
         "id": "wf3p4",
@@ -4045,7 +4344,7 @@
         "pitch": 99,
         "pos": "lurk",
         "region": "br",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 60,
           "aim": 85,
@@ -4063,7 +4362,7 @@
         "clan": "wf3",
         "feel": 0,
         "form": [
-          1.7899999618530273
+          1.4900000095367432
         ],
         "gun": "ak47",
         "id": "wf3p5",
@@ -4073,7 +4372,7 @@
         "pitch": 92,
         "pos": "anchor",
         "region": "br",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 46,
           "aim": 86,
@@ -4091,7 +4390,7 @@
         "clan": "wf4",
         "feel": 0,
         "form": [
-          1.2400000095367432
+          1.149999976158142
         ],
         "gun": "ak47",
         "id": "wf4p1",
@@ -4101,7 +4400,7 @@
         "pitch": 96,
         "pos": "entry",
         "region": "fi",
-        "rounds": 24,
+        "rounds": 25,
         "stats": {
           "aggression": 78,
           "aim": 73,
@@ -4119,7 +4418,7 @@
         "clan": "wf4",
         "feel": 0,
         "form": [
-          1.309999942779541
+          1.3799999952316284
         ],
         "gun": "awp",
         "id": "wf4p2",
@@ -4129,7 +4428,7 @@
         "pitch": 104,
         "pos": "awp",
         "region": "fi",
-        "rounds": 24,
+        "rounds": 25,
         "stats": {
           "aggression": 42,
           "aim": 77,
@@ -4147,7 +4446,7 @@
         "clan": "wf4",
         "feel": 0,
         "form": [
-          1.1100000143051147
+          1.1399999856948853
         ],
         "gun": "ak47",
         "id": "wf4p3",
@@ -4157,7 +4456,7 @@
         "pitch": 102,
         "pos": "support",
         "region": "fi",
-        "rounds": 24,
+        "rounds": 25,
         "stats": {
           "aggression": 39,
           "aim": 71,
@@ -4175,7 +4474,7 @@
         "clan": "wf4",
         "feel": 0,
         "form": [
-          1.5299999713897705
+          1.5199999809265137
         ],
         "gun": "m4a1",
         "id": "wf4p4",
@@ -4197,7 +4496,7 @@
         "pitch": 107,
         "pos": "lurk",
         "region": "fi",
-        "rounds": 24,
+        "rounds": 25,
         "stats": {
           "aggression": 59,
           "aim": 77,
@@ -4215,7 +4514,7 @@
         "clan": "wf4",
         "feel": 0,
         "form": [
-          1.4500000476837158
+          1.3899999856948853
         ],
         "gun": "ak47",
         "id": "wf4p5",
@@ -4225,7 +4524,7 @@
         "pitch": 92,
         "pos": "anchor",
         "region": "fi",
-        "rounds": 24,
+        "rounds": 25,
         "stats": {
           "aggression": 36,
           "aim": 72,
@@ -4363,7 +4662,7 @@
         "clan": "wf6",
         "feel": 0,
         "form": [
-          1.2899999618530273
+          1.25
         ],
         "gun": "ak47",
         "id": "wf6p1",
@@ -4373,7 +4672,7 @@
         "pitch": 109,
         "pos": "entry",
         "region": "ru",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 50,
           "aim": 88,
@@ -4391,7 +4690,7 @@
         "clan": "wf6",
         "feel": 0,
         "form": [
-          1.559999942779541
+          1.4299999475479126
         ],
         "gun": "awp",
         "id": "wf6p2",
@@ -4401,7 +4700,7 @@
         "pitch": 103,
         "pos": "awp",
         "region": "ru",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 49,
           "aim": 86,
@@ -4419,7 +4718,7 @@
         "clan": "wf6",
         "feel": 0,
         "form": [
-          1.5
+          1.4500000476837158
         ],
         "gun": "ak47",
         "id": "wf6p3",
@@ -4429,7 +4728,7 @@
         "pitch": 113,
         "pos": "support",
         "region": "ru",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 75,
           "aim": 87,
@@ -4447,7 +4746,7 @@
         "clan": "wf6",
         "feel": 0,
         "form": [
-          1.5199999809265137
+          1.350000023841858
         ],
         "gun": "m4a1",
         "id": "wf6p4",
@@ -4469,7 +4768,7 @@
         "pitch": 112,
         "pos": "lurk",
         "region": "ru",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 70,
           "aim": 82,
@@ -4487,7 +4786,7 @@
         "clan": "wf6",
         "feel": 0,
         "form": [
-          1.7899999618530273
+          1.4900000095367432
         ],
         "gun": "ak47",
         "id": "wf6p5",
@@ -4497,7 +4796,7 @@
         "pitch": 107,
         "pos": "anchor",
         "region": "ru",
-        "rounds": 19,
+        "rounds": 22,
         "stats": {
           "aggression": 71,
           "aim": 85,
@@ -4539,7 +4838,7 @@
           "note": "",
           "score": [
             16,
-            5
+            6
           ],
           "stage": "group",
           "tries": 0,
@@ -4568,8 +4867,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            16,
-            12
+            17,
+            19
           ],
           "stage": "group",
           "tries": 0,
@@ -4613,7 +4912,7 @@
           "map": "de_nuke",
           "note": "",
           "score": [
-            8,
+            9,
             16
           ],
           "stage": "group",
@@ -4629,7 +4928,7 @@
           "note": "",
           "score": [
             16,
-            9
+            11
           ],
           "stage": "group",
           "tries": 0,
@@ -4659,7 +4958,7 @@
           "note": "",
           "score": [
             16,
-            14
+            10
           ],
           "stage": "group",
           "tries": 0,
@@ -4673,7 +4972,7 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            7,
+            14,
             16
           ],
           "stage": "group",
@@ -4733,8 +5032,8 @@
               16
             ],
             [
-              19,
-              16
+              16,
+              13
             ],
             [
               10,
@@ -4756,6 +5055,41 @@
       "year": 2004
     },
     "year": 2004
+  },
+  "clock": {
+    "asked": 0,
+    "asks": 3,
+    "days": [
+      0,
+      3
+    ],
+    "discord": false,
+    "grace": 900,
+    "lost": null,
+    "minute": 1170,
+    "noShows": 0,
+    "now": 1796848094,
+    "openEarly": 900,
+    "pace": "own",
+    "vacationDays": 0,
+    "vacationMax": 14,
+    "vacations": []
+  },
+  "consequences": {
+    "badgeLost": null,
+    "dead": null,
+    "fell": null,
+    "level": "standard",
+    "levels": [
+      "relaxed",
+      "standard",
+      "hardcore"
+    ],
+    "moved": null,
+    "replay": null,
+    "startOver": false,
+    "stops": null,
+    "warnings": []
   },
   "game": null,
   "ladder": {
@@ -4809,7 +5143,7 @@
     "id": "scrim1",
     "you_play": true
   },
-  "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet",
+  "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses",
   "recordings": {
     "cap_mb": 500,
     "count": 0,
@@ -4936,26 +5270,26 @@
             "drawn": 0,
             "lost": 1,
             "played": 3,
-            "rounds_against": 31,
+            "rounds_against": 32,
             "rounds_for": 46,
             "won": 2
           },
           {
-            "clan": "wf3",
+            "clan": "wf4",
             "drawn": 0,
             "lost": 2,
             "played": 3,
-            "rounds_against": 44,
-            "rounds_for": 40,
+            "rounds_against": 49,
+            "rounds_for": 39,
             "won": 1
           },
           {
-            "clan": "wf4",
+            "clan": "wf3",
             "drawn": 0,
             "lost": 3,
             "played": 3,
-            "rounds_against": 48,
-            "rounds_for": 31,
+            "rounds_against": 51,
+            "rounds_for": 41,
             "won": 0
           }
         ],
@@ -4965,7 +5299,7 @@
             "drawn": 0,
             "lost": 0,
             "played": 3,
-            "rounds_against": 30,
+            "rounds_against": 32,
             "rounds_for": 51,
             "won": 3
           },
@@ -4974,7 +5308,7 @@
             "drawn": 0,
             "lost": 1,
             "played": 3,
-            "rounds_against": 41,
+            "rounds_against": 38,
             "rounds_for": 48,
             "won": 2
           },
@@ -4983,8 +5317,8 @@
             "drawn": 0,
             "lost": 2,
             "played": 3,
-            "rounds_against": 39,
-            "rounds_for": 39,
+            "rounds_against": 46,
+            "rounds_for": 37,
             "won": 1
           },
           {
@@ -4993,7 +5327,7 @@
             "lost": 3,
             "played": 3,
             "rounds_against": 48,
-            "rounds_for": 20,
+            "rounds_for": 28,
             "won": 0
           }
         ]
@@ -5037,7 +5371,7 @@
             "note": "",
             "score": [
               16,
-              5
+              6
             ],
             "stage": "group",
             "tries": 0,
@@ -5066,8 +5400,8 @@
             "map": "de_dust2",
             "note": "",
             "score": [
-              16,
-              12
+              17,
+              19
             ],
             "stage": "group",
             "tries": 0,
@@ -5111,7 +5445,7 @@
             "map": "de_nuke",
             "note": "",
             "score": [
-              8,
+              9,
               16
             ],
             "stage": "group",
@@ -5127,7 +5461,7 @@
             "note": "",
             "score": [
               16,
-              9
+              11
             ],
             "stage": "group",
             "tries": 0,
@@ -5157,7 +5491,7 @@
             "note": "",
             "score": [
               16,
-              14
+              10
             ],
             "stage": "group",
             "tries": 0,
@@ -5171,7 +5505,7 @@
             "map": "de_dust2",
             "note": "",
             "score": [
-              7,
+              14,
               16
             ],
             "stage": "group",
@@ -5231,8 +5565,8 @@
                 16
               ],
               [
-                19,
-                16
+                16,
+                13
               ],
               [
                 10,
