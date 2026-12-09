@@ -398,6 +398,18 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     for n in c.nights.iter_mut().filter(|n| n.state == "playing" || n.state == "simulating") {
         n.state = "stopped".into();
     }
+    // (a recording is a file on the computer it came from: only a plain name of ours is kept, and
+    // it's only used if that file is in this computer's recordings folder)
+    for o in c.nights.iter_mut().filter_map(|n| n.result.as_mut()) {
+        if o.recording.as_deref().is_some_and(|r| !super::recordings::plain_name(r)) {
+            o.recording = None;
+        }
+        for note in o.coach.iter_mut() {
+            if note.replay.as_ref().is_some_and(|(r, _)| !super::recordings::plain_name(r)) {
+                note.replay = None;
+            }
+        }
+    }
     if let Some(s) = c.league.as_mut() {
         s.running = None;
     }
@@ -448,6 +460,11 @@ mod tests {
         newer["version"] = serde_json::json!(VERSION + 1);
         assert!(import(&newer.to_string(), "x").is_err());
         assert!(import("{}", "x").is_err());
+        // a recording that names a path is dropped on import
+        let mut evil = file.clone();
+        evil["career"]["nights"][0]["result"] = serde_json::json!({"recording": "../../etc/passwd"});
+        let (back, _) = import(&evil.to_string(), "c-evil").unwrap();
+        assert!(back.nights[0].result.as_ref().unwrap().recording.is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }
 

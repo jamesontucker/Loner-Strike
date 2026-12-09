@@ -1342,6 +1342,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/delete" {
         return Policy::Ask("delete a career and everything saved in it".into());
     }
+    if route == "/api/career/:id/recordings" {
+        return Policy::Ask("change how many of a career's recordings are kept (older ones past it are deleted)".into());
+    }
     if route == "/api/app/launch" {
         return if on("restart") { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
     }

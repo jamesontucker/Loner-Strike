@@ -22,6 +22,35 @@ pub fn set(c: &mut Career, keep: u32, cap_mb: u64) {
     c.extra.insert("recordings".into(), json!({"keep": keep.clamp(1, 200), "cap_mb": cap_mb.clamp(50, 20_000)}));
 }
 
+/// A recording's name as Career writes it (career-<match id>_<file>.csv): one plain file name,
+/// letters, digits, dots, dashes and underscores, never a path (a save from elsewhere could say
+/// anything there)
+pub fn plain_name(name: &str) -> bool {
+    let p = std::path::Path::new(name);
+    let mut parts = p.components();
+    let one = matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(_)), None));
+    one && name.starts_with("career-")
+        && name.to_ascii_lowercase().ends_with(".csv")
+        && name.len() <= 200
+        && !name.contains("..")
+        && name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_'))
+}
+
+/// The recording's file, only when it's a plain name and really in the recordings folder (no link
+/// pointing out of it)
+pub fn file_in(dir: &std::path::Path, name: &str) -> Option<std::path::PathBuf> {
+    if !plain_name(name) {
+        return None;
+    }
+    let joined = dir.join(name);
+    let meta = std::fs::symlink_metadata(&joined).ok()?;
+    if meta.file_type().is_symlink() {
+        return None;
+    }
+    let (real_dir, real) = (std::fs::canonicalize(dir).ok()?, std::fs::canonicalize(&joined).ok()?);
+    (real.parent() == Some(real_dir.as_path())).then_some(real)
+}
+
 /// A big night: always kept
 pub fn big(night_id: &str) -> bool {
     night_id == "semi" || night_id == "final" || night_id.starts_with("lan_")
@@ -33,7 +62,7 @@ pub fn kept(c: &Career, dir: &std::path::Path) -> Vec<(String, String, u64)> {
         .iter()
         .filter_map(|n| {
             let name = n.result.as_ref()?.recording.clone()?;
-            let size = std::fs::metadata(dir.join(&name)).map(|m| m.len()).unwrap_or(0);
+            let size = file_in(dir, &name).and_then(|f| std::fs::metadata(f).ok()).map(|m| m.len()).unwrap_or(0);
             Some((n.id.clone(), name, size))
         })
         .collect()
@@ -66,7 +95,10 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
         let Some(n) = c.night_mut(&id) else { continue };
         let Some(o) = n.result.as_mut() else { continue };
         if let Some(name) = o.recording.take() {
-            let _ = std::fs::remove_file(dir.join(&name));
+            // (only a file of ours in the recordings folder is ever removed)
+            if let Some(f) = file_in(dir, &name) {
+                let _ = std::fs::remove_file(f);
+            }
             files.push(name);
         }
         for note in o.coach.iter_mut() {
@@ -114,5 +146,36 @@ mod tests {
         // (the cap's floor is 50 MB: with 6 MB nothing more goes)
         assert!(trim(&mut c, &dir).is_empty());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn only_a_plain_name_in_the_folder_is_ever_touched() {
+        let base = std::env::temp_dir().join(format!("ls-rec-safe-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let dir = base.join("recordings");
+        std::fs::create_dir_all(&dir).unwrap();
+        let outside = base.join("career-precious.csv");
+        std::fs::write(&outside, b"keep me").unwrap();
+        for bad in ["../career-precious.csv", "career-../../x.csv", "/etc/career-x.csv", "C:\\career-x.csv", "career-a/b.csv", "notours.csv", "career-x.txt", ""] {
+            assert!(!plain_name(bad), "{bad}");
+            assert!(file_in(&dir, bad).is_none(), "{bad}");
+        }
+        assert!(plain_name("career-c_1_w1_1_de_dust2_1796.csv"));
+        // a link in the folder pointing out of it
+        #[cfg(unix)]
+        {
+            std::os::unix::fs::symlink(&outside, dir.join("career-link.csv")).unwrap();
+            assert!(file_in(&dir, "career-link.csv").is_none());
+        }
+        // trimming a save that names files outside: nothing outside goes
+        let mut c = super::super::new_career("c-safe", "cstrike", 1);
+        c.nights.clear();
+        for (i, name) in ["../career-precious.csv", "career-link.csv", "/tmp/career-x.csv"].iter().enumerate() {
+            c.nights.push(super::super::save::Night { id: format!("w{}", i + 1), state: "done".into(), result: Some(Outcome { recording: Some(name.to_string()), ..Default::default() }), ..Default::default() });
+        }
+        set(&mut c, 1, 50);
+        trim(&mut c, &dir);
+        assert!(outside.exists(), "the file outside the folder is still there");
+        let _ = std::fs::remove_dir_all(&base);
     }
 }
