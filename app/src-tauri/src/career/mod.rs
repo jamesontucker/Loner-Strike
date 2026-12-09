@@ -2360,6 +2360,10 @@ mod tests {
         let o = w1.result.clone().unwrap();
         knows::after_night(&mut prac, &Night { kind: "scrim".into(), ..w1.clone() }, &o);
         knows::practice_night(&mut prac, "spar", "rival").unwrap();
+        // (the Locker room answered: the night's buttons show)
+        for i in 0..prac.events.len() {
+            let _ = story::answer(&mut prac, i, 0);
+        }
         put("practice", view(&prac, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
