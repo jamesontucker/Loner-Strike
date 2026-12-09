@@ -123,6 +123,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_botchat_humans",  "Bots answer your chat", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_obey",    "Bots follow orders", "0 1 2 3",                "Rarely|Their own way|Mostly|Always",  CAT_BOT,    SC_GLOBAL, "" },
 	{ "bot_ls_plans",       "Bots use tactics", "0 1 2",                    "Never|Sometimes|Always",              CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_trail",           "Plan trail",       "0 1",                      "Off|On",                              CAT_BOT,    SC_GLOBAL, "" },
 	// the bots' language (ls_botlang.inc): auto is the host's (the app's language); some from elsewhere
 	// (their choices, every language, come from ls_botlang.inc: setting_choices)
 	{ "gm_botlang",         "Bots' language",   "", "", CAT_BOT, SC_GLOBAL, "" },
