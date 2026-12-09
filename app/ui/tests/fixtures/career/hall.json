@@ -1,0 +1,138 @@
+{
+  "hall": [
+    {
+      "at": 1765500000,
+      "best": {
+        "division": "open",
+        "place": 1
+      },
+      "career": "c-20430-8",
+      "clan": "Basement Heroes",
+      "clans": 8,
+      "division": "main",
+      "fund": 160,
+      "how": "finale",
+      "lost": 0,
+      "moments": [
+        {
+          "key": "bigWin",
+          "map": "de_inferno",
+          "night": "final",
+          "recording": null,
+          "them": 8,
+          "us": 16,
+          "vs": "Night Shift"
+        }
+      ],
+      "place": 1,
+      "players": [
+        {
+          "age": 19,
+          "aim": 79,
+          "id": "leek",
+          "name": "Leek",
+          "pos": "entry"
+        },
+        {
+          "age": 22,
+          "aim": 85,
+          "id": "nap",
+          "name": "Nap",
+          "pos": "awp"
+        },
+        {
+          "age": 31,
+          "aim": 62,
+          "id": "celery",
+          "name": "Celery",
+          "pos": "support"
+        },
+        {
+          "age": 18,
+          "aim": 70,
+          "id": "squishy",
+          "name": "Squishy",
+          "pos": "lurk"
+        },
+        {
+          "age": 43,
+          "aim": 64,
+          "id": "ethan",
+          "name": "Ethan007",
+          "pos": "support"
+        }
+      ],
+      "season": "winter",
+      "seasons": 2,
+      "titles": 1,
+      "won": 8,
+      "year": 2007
+    },
+    {
+      "at": 1765400000,
+      "best": {
+        "division": "open",
+        "place": 3
+      },
+      "career": "c-20430-5",
+      "clan": "Midnight Mice",
+      "clans": 8,
+      "division": "main",
+      "fund": 160,
+      "how": "walkout",
+      "lost": 3,
+      "moments": [
+        {
+          "key": "closeWin",
+          "map": "de_inferno",
+          "them": 14,
+          "us": 16,
+          "vs": "Dial-Up Demons"
+        }
+      ],
+      "place": 1,
+      "players": [
+        {
+          "age": 19,
+          "aim": 79,
+          "id": "leek",
+          "name": "Leek",
+          "pos": "entry"
+        },
+        {
+          "age": 22,
+          "aim": 85,
+          "id": "nap",
+          "name": "Nap",
+          "pos": "awp"
+        },
+        {
+          "age": 31,
+          "aim": 62,
+          "id": "celery",
+          "name": "Celery",
+          "pos": "support"
+        },
+        {
+          "age": 18,
+          "aim": 70,
+          "id": "squishy",
+          "name": "Squishy",
+          "pos": "lurk"
+        },
+        {
+          "age": 43,
+          "aim": 64,
+          "id": "ethan",
+          "name": "Ethan007",
+          "pos": "support"
+        }
+      ],
+      "season": "summer",
+      "seasons": 2,
+      "titles": 0,
+      "won": 4,
+      "year": 2004
+    }
+  ]
+}

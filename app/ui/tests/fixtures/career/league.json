@@ -500,8 +500,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            16,
-            10
+            13,
+            8
           ],
           "so_far": [],
           "stage": "league",
@@ -517,8 +517,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            12,
-            16
+            10,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -947,8 +947,8 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            16,
-            14
+            13,
+            9
           ],
           "so_far": [],
           "stage": "league",
@@ -964,8 +964,8 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            16,
-            19
+            20,
+            22
           ],
           "so_far": [],
           "stage": "league",
@@ -1422,8 +1422,8 @@
           "map": "de_aztec",
           "note": "",
           "score": [
-            16,
-            12
+            13,
+            10
           ],
           "so_far": [],
           "stage": "league",
@@ -1656,6 +1656,7 @@
         }
       ],
       "level": "balanced",
+      "maxrounds": 24,
       "name": "Dial Tone League",
       "news": [
         {
@@ -1694,11 +1695,11 @@
         {
           "args": {
             "l": "Pixel Reapers",
-            "ls": 10,
+            "ls": 8,
             "map": "de_dust2",
             "quick": true,
             "w": "Dial-Up Heroes",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 1
@@ -1706,11 +1707,11 @@
         {
           "args": {
             "l": "Ctrl Alt Defeat",
-            "ls": 12,
+            "ls": 10,
             "map": "de_dust2",
             "quick": true,
             "w": "No Scope Needed",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 1
@@ -1759,25 +1760,25 @@
         {
           "args": {
             "l": "56k Warriors",
-            "ls": 14,
+            "ls": 9,
             "map": "de_inferno",
             "quick": true,
             "w": "Ctrl Alt Defeat",
-            "ws": 16
+            "ws": 13
           },
-          "key": "news.close",
+          "key": "news.win",
           "week": 2
         },
         {
           "args": {
             "l": "Dial-Up Heroes",
-            "ls": 16,
+            "ls": 20,
             "map": "de_inferno",
             "quick": true,
             "w": "No Scope Needed",
-            "ws": 19
+            "ws": 22
           },
-          "key": "news.win",
+          "key": "news.close",
           "week": 2
         },
         {
@@ -4127,7 +4128,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -6918,7 +6919,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -7591,7 +7592,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_aztec",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -8320,7 +8321,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_cbble",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -8356,7 +8357,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -8392,7 +8393,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -8428,7 +8429,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -8492,7 +8493,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796851945,
+    "played": 1796853825,
     "players": [
       {
         "age": 19,
@@ -9858,7 +9859,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796851945,
+    "now": 1796853825,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -9880,6 +9881,12 @@
     "startOver": false,
     "stops": null,
     "warnings": []
+  },
+  "era": {
+    "finale": false,
+    "lastYear": 2007,
+    "legacy": null,
+    "rounds": 24
   },
   "game": null,
   "knows": {
@@ -10032,6 +10039,7 @@
     ]
   },
   "scout": null,
+  "seed": "c-20430-1",
   "sim": null,
   "speed": 3.0,
   "styles": [
@@ -10048,17 +10056,8 @@
       "drawn": 0,
       "lost": 1,
       "played": 3,
-      "rounds_against": 41,
-      "rounds_for": 48,
-      "won": 2
-    },
-    {
-      "clan": "nsn",
-      "drawn": 0,
-      "lost": 0,
-      "played": 2,
-      "rounds_against": 28,
-      "rounds_for": 35,
+      "rounds_against": 40,
+      "rounds_for": 46,
       "won": 2
     },
     {
@@ -10066,8 +10065,17 @@
       "drawn": 0,
       "lost": 1,
       "played": 3,
-      "rounds_against": 42,
-      "rounds_for": 44,
+      "rounds_against": 34,
+      "rounds_for": 39,
+      "won": 2
+    },
+    {
+      "clan": "nsn",
+      "drawn": 0,
+      "lost": 0,
+      "played": 2,
+      "rounds_against": 30,
+      "rounds_for": 35,
       "won": 2
     },
     {
@@ -10102,8 +10110,8 @@
       "drawn": 0,
       "lost": 2,
       "played": 3,
-      "rounds_against": 46,
-      "rounds_for": 41,
+      "rounds_against": 43,
+      "rounds_for": 39,
       "won": 1
     },
     {
@@ -10111,8 +10119,8 @@
       "drawn": 0,
       "lost": 3,
       "played": 3,
-      "rounds_against": 48,
-      "rounds_for": 40,
+      "rounds_against": 42,
+      "rounds_for": 33,
       "won": 0
     }
   ],

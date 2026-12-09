@@ -470,6 +470,7 @@
         }
       ],
       "level": "balanced",
+      "maxrounds": 24,
       "name": "Dial Tone League",
       "news": [],
       "paused": false,
@@ -2537,7 +2538,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -2573,7 +2574,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -2609,7 +2610,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_aztec",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -2645,7 +2646,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_cbble",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -2681,7 +2682,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -2717,7 +2718,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -2753,7 +2754,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -2817,7 +2818,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796851945,
+    "played": 1796853825,
     "players": [
       {
         "age": 19,
@@ -4024,7 +4025,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796851945,
+    "now": 1796853825,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -4046,6 +4047,12 @@
     "startOver": false,
     "stops": null,
     "warnings": []
+  },
+  "era": {
+    "finale": false,
+    "lastYear": 2007,
+    "legacy": null,
+    "rounds": 24
   },
   "game": null,
   "knows": {
@@ -4166,6 +4173,7 @@
     ]
   },
   "scout": null,
+  "seed": "c-20430-1",
   "sim": null,
   "speed": 3.0,
   "styles": [

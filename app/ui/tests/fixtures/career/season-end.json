@@ -6,7 +6,7 @@
       "kid": 2,
       "music": 7,
       "strat": 5,
-      "tired": 9
+      "tired": 11
     },
     "clan": {
       "id": "bh",
@@ -64,8 +64,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            16,
-            12
+            13,
+            9
           ],
           "so_far": [],
           "stage": "league",
@@ -81,8 +81,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            16,
-            12
+            20,
+            22
           ],
           "so_far": [],
           "stage": "league",
@@ -98,8 +98,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            16,
-            7
+            13,
+            4
           ],
           "so_far": [],
           "stage": "league",
@@ -132,8 +132,8 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            16,
-            12
+            13,
+            6
           ],
           "so_far": [],
           "stage": "league",
@@ -149,8 +149,8 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            16,
-            10
+            13,
+            8
           ],
           "so_far": [],
           "stage": "league",
@@ -166,8 +166,8 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            8,
-            16
+            6,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -200,8 +200,8 @@
           "map": "de_aztec",
           "note": "",
           "score": [
-            16,
-            12
+            13,
+            7
           ],
           "so_far": [],
           "stage": "league",
@@ -217,8 +217,8 @@
           "map": "de_aztec",
           "note": "",
           "score": [
-            16,
-            11
+            13,
+            8
           ],
           "so_far": [],
           "stage": "league",
@@ -234,8 +234,8 @@
           "map": "de_aztec",
           "note": "",
           "score": [
-            22,
-            20
+            11,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -268,8 +268,8 @@
           "map": "de_cbble",
           "note": "",
           "score": [
-            12,
-            16
+            9,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -285,8 +285,8 @@
           "map": "de_cbble",
           "note": "",
           "score": [
-            8,
-            16
+            10,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -302,8 +302,8 @@
           "map": "de_cbble",
           "note": "",
           "score": [
-            16,
-            9
+            13,
+            7
           ],
           "so_far": [],
           "stage": "league",
@@ -337,7 +337,7 @@
           "note": "",
           "score": [
             7,
-            16
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -353,8 +353,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            11,
-            16
+            16,
+            14
           ],
           "so_far": [],
           "stage": "league",
@@ -370,8 +370,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            9,
-            16
+            7,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -404,7 +404,7 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            16,
+            13,
             10
           ],
           "so_far": [],
@@ -421,8 +421,8 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            16,
-            14
+            9,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -438,7 +438,7 @@
           "map": "de_inferno",
           "note": "",
           "score": [
-            16,
+            13,
             11
           ],
           "so_far": [],
@@ -472,8 +472,8 @@
           "map": "de_dust",
           "note": "",
           "score": [
-            16,
-            12
+            13,
+            8
           ],
           "so_far": [],
           "stage": "league",
@@ -506,8 +506,8 @@
           "map": "de_dust",
           "note": "",
           "score": [
-            16,
-            12
+            13,
+            11
           ],
           "so_far": [],
           "stage": "league",
@@ -516,14 +516,31 @@
         },
         {
           "a": "bh",
-          "b": "ns",
+          "b": "cad",
           "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": [
-            16,
+            19,
+            15
+          ],
+          "so_far": [],
+          "stage": "league",
+          "tries": 0,
+          "week": 8
+        },
+        {
+          "a": "ns",
+          "b": "lb",
+          "from": 0,
+          "how": "quick",
+          "log": [],
+          "map": "de_aztec",
+          "note": "",
+          "score": [
+            13,
             8
           ],
           "so_far": [],
@@ -532,16 +549,16 @@
           "week": 8
         },
         {
-          "a": "cad",
-          "b": "lb",
+          "a": "pr",
+          "b": "nsn",
           "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": [
-            16,
-            12
+            13,
+            9
           ],
           "so_far": [],
           "stage": "league",
@@ -549,33 +566,16 @@
           "week": 8
         },
         {
-          "a": "nsn",
-          "b": "pr",
+          "a": "56k",
+          "b": "duh",
           "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_aztec",
           "note": "",
           "score": [
-            16,
-            14
-          ],
-          "so_far": [],
-          "stage": "league",
-          "tries": 0,
-          "week": 8
-        },
-        {
-          "a": "duh",
-          "b": "56k",
-          "from": 0,
-          "how": "quick",
-          "log": [],
-          "map": "de_aztec",
-          "note": "",
-          "score": [
-            19,
-            17
+            11,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -584,15 +584,15 @@
         },
         {
           "a": "bh",
-          "b": "nsn",
+          "b": "pr",
           "from": 0,
           "how": "quick",
           "log": [],
           "map": "de_dust2",
           "note": "",
           "score": [
-            19,
-            15
+            16,
+            13
           ],
           "so_far": [],
           "stage": "semi",
@@ -608,8 +608,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            13,
-            16
+            6,
+            13
           ],
           "so_far": [],
           "stage": "semi",
@@ -635,6 +635,7 @@
         }
       ],
       "level": "quick",
+      "maxrounds": 24,
       "name": "Dial Tone League",
       "news": [
         {
@@ -652,35 +653,35 @@
         {
           "args": {
             "l": "56k Warriors",
-            "ls": 12,
+            "ls": 9,
             "map": "de_dust2",
             "quick": true,
             "w": "Last Bullet",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 1
         },
         {
           "args": {
-            "l": "Pixel Reapers",
-            "ls": 12,
+            "l": "Dial-Up Heroes",
+            "ls": 20,
             "map": "de_dust2",
             "quick": true,
-            "w": "Dial-Up Heroes",
-            "ws": 16
+            "w": "Pixel Reapers",
+            "ws": 22
           },
-          "key": "news.win",
+          "key": "news.close",
           "week": 1
         },
         {
           "args": {
             "l": "No Scope Needed",
-            "ls": 7,
+            "ls": 4,
             "map": "de_dust2",
             "quick": true,
             "w": "Ctrl Alt Defeat",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 1
@@ -717,11 +718,11 @@
         {
           "args": {
             "l": "Pixel Reapers",
-            "ls": 12,
+            "ls": 6,
             "map": "de_inferno",
             "quick": true,
             "w": "Night Shift",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 2
@@ -729,11 +730,11 @@
         {
           "args": {
             "l": "56k Warriors",
-            "ls": 10,
+            "ls": 8,
             "map": "de_inferno",
             "quick": true,
             "w": "Ctrl Alt Defeat",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 2
@@ -741,11 +742,11 @@
         {
           "args": {
             "l": "Dial-Up Heroes",
-            "ls": 8,
+            "ls": 6,
             "map": "de_inferno",
             "quick": true,
             "w": "No Scope Needed",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 2
@@ -782,11 +783,11 @@
         {
           "args": {
             "l": "Last Bullet",
-            "ls": 12,
+            "ls": 7,
             "map": "de_aztec",
             "quick": true,
             "w": "Ctrl Alt Defeat",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 3
@@ -794,30 +795,30 @@
         {
           "args": {
             "l": "No Scope Needed",
-            "ls": 11,
+            "ls": 8,
             "map": "de_aztec",
             "quick": true,
             "w": "Night Shift",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 3
         },
         {
           "args": {
-            "l": "56k Warriors",
-            "ls": 20,
+            "l": "Dial-Up Heroes",
+            "ls": 11,
             "map": "de_aztec",
             "quick": true,
-            "w": "Dial-Up Heroes",
-            "ws": 22
+            "w": "56k Warriors",
+            "ws": 13
           },
           "key": "news.close",
           "week": 3
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ctrl Alt Defeat",
             "lost": 0,
             "won": 3
           },
@@ -826,7 +827,7 @@
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ctrl Alt Defeat",
             "played": 3
           },
           "key": "news.unbeaten",
@@ -834,7 +835,7 @@
         },
         {
           "args": {
-            "clan": "Ctrl Alt Defeat",
+            "clan": "Basement Heroes",
             "played": 3
           },
           "key": "news.unbeaten",
@@ -863,11 +864,11 @@
         {
           "args": {
             "l": "Pixel Reapers",
-            "ls": 12,
+            "ls": 9,
             "map": "de_cbble",
             "quick": true,
             "w": "No Scope Needed",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 4
@@ -875,11 +876,11 @@
         {
           "args": {
             "l": "Dial-Up Heroes",
-            "ls": 8,
+            "ls": 10,
             "map": "de_cbble",
             "quick": true,
             "w": "Last Bullet",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 4
@@ -887,11 +888,11 @@
         {
           "args": {
             "l": "56k Warriors",
-            "ls": 9,
+            "ls": 7,
             "map": "de_cbble",
             "quick": true,
             "w": "Night Shift",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 4
@@ -940,31 +941,31 @@
             "map": "de_dust2",
             "quick": true,
             "w": "Ctrl Alt Defeat",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 5
         },
         {
           "args": {
-            "l": "Pixel Reapers",
-            "ls": 11,
+            "l": "56k Warriors",
+            "ls": 14,
             "map": "de_dust2",
             "quick": true,
-            "w": "56k Warriors",
+            "w": "Pixel Reapers",
             "ws": 16
           },
-          "key": "news.win",
+          "key": "news.close",
           "week": 5
         },
         {
           "args": {
             "l": "Night Shift",
-            "ls": 9,
+            "ls": 7,
             "map": "de_dust2",
             "quick": true,
             "w": "Last Bullet",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 5
@@ -1013,21 +1014,21 @@
             "map": "de_inferno",
             "quick": true,
             "w": "No Scope Needed",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 6
         },
         {
           "args": {
-            "l": "Ctrl Alt Defeat",
-            "ls": 14,
+            "l": "Night Shift",
+            "ls": 9,
             "map": "de_inferno",
             "quick": true,
-            "w": "Night Shift",
-            "ws": 16
+            "w": "Ctrl Alt Defeat",
+            "ws": 13
           },
-          "key": "news.close",
+          "key": "news.win",
           "week": 6
         },
         {
@@ -1037,9 +1038,9 @@
             "map": "de_inferno",
             "quick": true,
             "w": "Pixel Reapers",
-            "ws": 16
+            "ws": 13
           },
-          "key": "news.upset",
+          "key": "news.close",
           "week": 6
         },
         {
@@ -1082,11 +1083,11 @@
         {
           "args": {
             "l": "Dial-Up Heroes",
-            "ls": 12,
+            "ls": 8,
             "map": "de_dust",
             "quick": true,
             "w": "Night Shift",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 7
@@ -1106,13 +1107,13 @@
         {
           "args": {
             "l": "Ctrl Alt Defeat",
-            "ls": 12,
+            "ls": 11,
             "map": "de_dust",
             "quick": true,
             "w": "Pixel Reapers",
-            "ws": 16
+            "ws": 13
           },
-          "key": "news.upset",
+          "key": "news.close",
           "week": 7
         },
         {
@@ -1142,12 +1143,12 @@
         },
         {
           "args": {
-            "l": "Night Shift",
-            "ls": 8,
+            "l": "Ctrl Alt Defeat",
+            "ls": 15,
             "map": "de_aztec",
             "quick": true,
             "w": "Basement Heroes",
-            "ws": 16
+            "ws": 19
           },
           "key": "news.win",
           "week": 8
@@ -1155,35 +1156,35 @@
         {
           "args": {
             "l": "Last Bullet",
-            "ls": 12,
+            "ls": 8,
             "map": "de_aztec",
             "quick": true,
-            "w": "Ctrl Alt Defeat",
-            "ws": 16
+            "w": "Night Shift",
+            "ws": 13
           },
           "key": "news.win",
           "week": 8
         },
         {
           "args": {
-            "l": "Pixel Reapers",
-            "ls": 14,
+            "l": "No Scope Needed",
+            "ls": 9,
             "map": "de_aztec",
             "quick": true,
-            "w": "No Scope Needed",
-            "ws": 16
+            "w": "Pixel Reapers",
+            "ws": 13
           },
-          "key": "news.close",
+          "key": "news.win",
           "week": 8
         },
         {
           "args": {
             "l": "56k Warriors",
-            "ls": 17,
+            "ls": 11,
             "map": "de_aztec",
             "quick": true,
             "w": "Dial-Up Heroes",
-            "ws": 19
+            "ws": 13
           },
           "key": "news.close",
           "week": 8
@@ -1215,12 +1216,12 @@
         },
         {
           "args": {
-            "l": "No Scope Needed",
-            "ls": 15,
+            "l": "Pixel Reapers",
+            "ls": 13,
             "map": "de_dust2",
             "quick": true,
             "w": "Basement Heroes",
-            "ws": 19
+            "ws": 16
           },
           "key": "news.win",
           "week": 9
@@ -1228,11 +1229,11 @@
         {
           "args": {
             "l": "Ctrl Alt Defeat",
-            "ls": 13,
+            "ls": 6,
             "map": "de_dust2",
             "quick": true,
             "w": "Night Shift",
-            "ws": 16
+            "ws": 13
           },
           "key": "news.win",
           "week": 9
@@ -2504,9 +2505,9 @@
       {
         "args": {
           "map": "",
-          "them": 8,
-          "us": 16,
-          "vs": "Night Shift"
+          "them": 15,
+          "us": 19,
+          "vs": "Ctrl Alt Defeat"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -2516,9 +2517,9 @@
       },
       {
         "args": {
-          "them": 8,
-          "us": 16,
-          "vs": "Night Shift"
+          "them": 15,
+          "us": 19,
+          "vs": "Ctrl Alt Defeat"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -2528,9 +2529,9 @@
       },
       {
         "args": {
-          "them": 8,
-          "us": 16,
-          "vs": "Night Shift"
+          "them": 15,
+          "us": 19,
+          "vs": "Ctrl Alt Defeat"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -2540,9 +2541,9 @@
       },
       {
         "args": {
-          "them": 8,
-          "us": 16,
-          "vs": "Night Shift"
+          "them": 15,
+          "us": 19,
+          "vs": "Ctrl Alt Defeat"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -2552,134 +2553,104 @@
       },
       {
         "args": {
-          "k": 21,
+          "k": 24,
           "result": "lost",
-          "them": 8,
-          "us": 16
+          "them": 15,
+          "us": 19
         },
         "chan": "#find-a-scrim",
         "key": "events.rivalTaunt.say.0",
         "n": 100,
         "night": "w8",
-        "who": "lawnchair"
+        "who": "bluescreen"
       },
       {
         "args": {
-          "k": 21,
+          "k": 24,
           "result": "lost",
-          "them": 8,
-          "us": 16
+          "them": 15,
+          "us": 19
         },
         "chan": "#find-a-scrim",
         "key": "events.rivalTaunt.say.1",
         "n": 101,
         "night": "w8",
-        "who": "lawnchair"
-      },
-      {
-        "args": {
-          "name": "Squishy"
-        },
-        "chan": "squishy",
-        "key": "events.tired.say.0",
-        "n": 102,
-        "night": "w8",
-        "who": "squishy"
-      },
-      {
-        "args": {
-          "name": "Squishy"
-        },
-        "chan": "squishy",
-        "key": "events.tired.say.1",
-        "n": 103,
-        "night": "w8",
-        "who": "squishy"
-      },
-      {
-        "args": {
-          "name": "Squishy"
-        },
-        "chan": "squishy",
-        "key": "events.tired.say.2",
-        "n": 104,
-        "night": "w8",
-        "who": "squishy"
+        "who": "bluescreen"
       },
       {
         "args": {
           "map": "",
-          "them": 15,
-          "us": 19,
-          "vs": "No Scope Needed"
+          "them": 13,
+          "us": 16,
+          "vs": "Pixel Reapers"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
+        "n": 102,
+        "night": "semi",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "them": 13,
+          "us": 16,
+          "vs": "Pixel Reapers"
+        },
+        "chan": "#clan",
+        "key": "events.afterWin.say.0",
+        "n": 103,
+        "night": "semi",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "them": 13,
+          "us": 16,
+          "vs": "Pixel Reapers"
+        },
+        "chan": "#clan",
+        "key": "events.afterWin.say.1",
+        "n": 104,
+        "night": "semi",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "them": 13,
+          "us": 16,
+          "vs": "Pixel Reapers"
+        },
+        "chan": "#clan",
+        "key": "events.afterWin.say.2",
         "n": 105,
         "night": "semi",
         "who": "celery"
       },
       {
         "args": {
-          "them": 15,
-          "us": 19,
-          "vs": "No Scope Needed"
-        },
-        "chan": "#clan",
-        "key": "events.afterWin.say.0",
-        "n": 106,
-        "night": "semi",
-        "who": "celery"
-      },
-      {
-        "args": {
-          "them": 15,
-          "us": 19,
-          "vs": "No Scope Needed"
-        },
-        "chan": "#clan",
-        "key": "events.afterWin.say.1",
-        "n": 107,
-        "night": "semi",
-        "who": "celery"
-      },
-      {
-        "args": {
-          "them": 15,
-          "us": 19,
-          "vs": "No Scope Needed"
-        },
-        "chan": "#clan",
-        "key": "events.afterWin.say.2",
-        "n": 108,
-        "night": "semi",
-        "who": "celery"
-      },
-      {
-        "args": {
           "k": 24,
           "result": "lost",
-          "them": 15,
-          "us": 19
+          "them": 13,
+          "us": 16
         },
         "chan": "#find-a-scrim",
         "key": "events.rivalTaunt.say.0",
-        "n": 109,
+        "n": 106,
         "night": "semi",
-        "who": "quickscope"
+        "who": "scythe"
       },
       {
         "args": {
           "k": 24,
           "result": "lost",
-          "them": 15,
-          "us": 19
+          "them": 13,
+          "us": 16
         },
         "chan": "#find-a-scrim",
         "key": "events.rivalTaunt.say.1",
-        "n": 110,
+        "n": 107,
         "night": "semi",
-        "who": "quickscope"
+        "who": "scythe"
       },
       {
         "args": {
@@ -2688,7 +2659,7 @@
         },
         "chan": "#clan",
         "key": "irc.grew.aim",
-        "n": 111,
+        "n": 108,
         "night": "semi",
         "who": "*"
       },
@@ -2699,18 +2670,7 @@
         },
         "chan": "#clan",
         "key": "irc.grew.aim",
-        "n": 112,
-        "night": "semi",
-        "who": "*"
-      },
-      {
-        "args": {
-          "g": "m",
-          "name": "Ethan007"
-        },
-        "chan": "#clan",
-        "key": "irc.grew.slower",
-        "n": 113,
+        "n": 109,
         "night": "semi",
         "who": "*"
       },
@@ -2721,7 +2681,18 @@
         },
         "chan": "#clan",
         "key": "irc.grew.aim",
-        "n": 114,
+        "n": 110,
+        "night": "semi",
+        "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Ethan007"
+        },
+        "chan": "#clan",
+        "key": "irc.grew.slower",
+        "n": 111,
         "night": "semi",
         "who": "*"
       },
@@ -2734,7 +2705,7 @@
         },
         "chan": "#clan",
         "key": "irc.matchWon",
-        "n": 115,
+        "n": 112,
         "night": "final",
         "who": "celery"
       },
@@ -2746,7 +2717,7 @@
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
-        "n": 116,
+        "n": 113,
         "night": "final",
         "who": "celery"
       },
@@ -2758,7 +2729,7 @@
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
-        "n": 117,
+        "n": 114,
         "night": "final",
         "who": "celery"
       },
@@ -2770,7 +2741,7 @@
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
-        "n": 118,
+        "n": 115,
         "night": "final",
         "who": "celery"
       },
@@ -2783,7 +2754,7 @@
         },
         "chan": "#find-a-scrim",
         "key": "events.rivalTaunt.say.0",
-        "n": 119,
+        "n": 116,
         "night": "final",
         "who": "clamp"
       },
@@ -2796,9 +2767,53 @@
         },
         "chan": "#find-a-scrim",
         "key": "events.rivalTaunt.say.1",
-        "n": 120,
+        "n": 117,
         "night": "final",
         "who": "clamp"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Leek"
+        },
+        "chan": "#clan",
+        "key": "irc.grew.reflexes",
+        "n": 118,
+        "night": "final",
+        "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap"
+        },
+        "chan": "#clan",
+        "key": "irc.grew.reflexes",
+        "n": 119,
+        "night": "final",
+        "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Squishy"
+        },
+        "chan": "#clan",
+        "key": "irc.grew.nerve",
+        "n": 120,
+        "night": "final",
+        "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Ethan007"
+        },
+        "chan": "#clan",
+        "key": "irc.grew.slower",
+        "n": 121,
+        "night": "final",
+        "who": "*"
       },
       {
         "args": {
@@ -2806,16 +2821,6 @@
         },
         "chan": "#clan",
         "key": "events.dues.say.0",
-        "n": 121,
-        "night": "final",
-        "who": "ethan"
-      },
-      {
-        "args": {
-          "fund": 60
-        },
-        "chan": "#clan",
-        "key": "events.dues.say.1",
         "n": 122,
         "night": "final",
         "who": "ethan"
@@ -2825,10 +2830,50 @@
           "fund": 60
         },
         "chan": "#clan",
-        "key": "events.dues.say.2",
+        "key": "events.dues.say.1",
         "n": 123,
         "night": "final",
         "who": "ethan"
+      },
+      {
+        "args": {
+          "fund": 60
+        },
+        "chan": "#clan",
+        "key": "events.dues.say.2",
+        "n": 124,
+        "night": "final",
+        "who": "ethan"
+      },
+      {
+        "args": {
+          "name": "Squishy"
+        },
+        "chan": "squishy",
+        "key": "events.tired.say.0",
+        "n": 125,
+        "night": "final",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "name": "Squishy"
+        },
+        "chan": "squishy",
+        "key": "events.tired.say.1",
+        "n": 126,
+        "night": "final",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "name": "Squishy"
+        },
+        "chan": "squishy",
+        "key": "events.tired.say.2",
+        "n": 127,
+        "night": "final",
+        "who": "squishy"
       }
     ],
     "name": "Basement Heroes",
@@ -2857,7 +2902,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -3446,7 +3491,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -4035,7 +4080,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_aztec",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -4694,7 +4739,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_cbble",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5423,7 +5468,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -6152,7 +6197,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -6881,7 +6926,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -7602,7 +7647,7 @@
         "started": 0,
         "starts": 0,
         "state": "next",
-        "vs": "lb"
+        "vs": "ns"
       },
       {
         "how": "",
@@ -7610,578 +7655,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_aztec",
-        "maxrounds": 30,
-        "note": "",
-        "overtime": true,
-        "playall": false,
-        "result": {
-          "calls": [
-            0,
-            0,
-            0
-          ],
-          "coach": [],
-          "date": "",
-          "how": "quick",
-          "kills": [],
-          "log": [
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 0,
-              "why": "time",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 0,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "bomb",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "bomb",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "bomb",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 0,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 0,
-              "why": "defuse",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 0,
-              "why": "defuse",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "bomb",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 0,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 0,
-              "why": "bomb",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "defuse",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "T",
-              "vs": 0,
-              "w": 0,
-              "why": "elim",
-              "you": null
-            },
-            {
-              "buy": [
-                0,
-                0
-              ],
-              "clutch": "",
-              "plans": [],
-              "rec": [],
-              "side": "CT",
-              "vs": 0,
-              "w": 1,
-              "why": "elim",
-              "you": null
-            }
-          ],
-          "map": "",
-          "overtime": false,
-          "recording": null,
-          "resumed_at": 0,
-          "rounds": 24,
-          "score": [
-            16,
-            8
-          ],
-          "teams": [
-            [
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 17,
-                "defuse": 0,
-                "dmg": 1656,
-                "hs": 9,
-                "id": "leek",
-                "k": 18,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Leek",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 18,
-                "defuse": 0,
-                "dmg": 1704,
-                "hs": 7,
-                "id": "nap",
-                "k": 18,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Nap",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 19,
-                "defuse": 0,
-                "dmg": 1122,
-                "hs": 3,
-                "id": "celery",
-                "k": 12,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Celery",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 19,
-                "defuse": 0,
-                "dmg": 824,
-                "hs": 1,
-                "id": "squishy",
-                "k": 8,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Squishy",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 19,
-                "defuse": 0,
-                "dmg": 631,
-                "hs": 1,
-                "id": "ethan",
-                "k": 7,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Ethan007",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              }
-            ],
-            [
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 13,
-                "defuse": 0,
-                "dmg": 1911,
-                "hs": 11,
-                "id": "lawnchair",
-                "k": 21,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "lawnchair",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 13,
-                "defuse": 0,
-                "dmg": 1742,
-                "hs": 11,
-                "id": "clamp",
-                "k": 20,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "clamp",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 13,
-                "defuse": 0,
-                "dmg": 1730,
-                "hs": 7,
-                "id": "radiator",
-                "k": 20,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "radiator",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 13,
-                "defuse": 0,
-                "dmg": 1633,
-                "hs": 6,
-                "id": "kevin",
-                "k": 19,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "Kevin",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 11,
-                "defuse": 0,
-                "dmg": 1110,
-                "hs": 7,
-                "id": "soggy",
-                "k": 12,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "soggy",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 24,
-                "tk": 0
-              }
-            ]
-          ]
-        },
-        "seen": false,
-        "so_far": null,
-        "started": 0,
-        "starts": 0,
-        "state": "done",
-        "vs": "ns"
-      },
-      {
-        "how": "",
-        "id": "semi",
-        "kind": "match",
-        "knife": true,
-        "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -8786,14 +8260,14 @@
                 "clutch": 0,
                 "d": 23,
                 "defuse": 0,
-                "dmg": 2184,
-                "hs": 10,
-                "id": "quickscope",
+                "dmg": 2252,
+                "hs": 9,
+                "id": "bluescreen",
                 "k": 24,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "qu1ckscope",
+                "name": "blu3screen",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -8805,14 +8279,14 @@
                 "clutch": 0,
                 "d": 23,
                 "defuse": 0,
-                "dmg": 2074,
+                "dmg": 2014,
                 "hs": 9,
-                "id": "hardscope",
+                "id": "escape",
                 "k": 22,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "H4rdscope",
+                "name": "EscKey",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -8824,33 +8298,33 @@
                 "clutch": 0,
                 "d": 23,
                 "defuse": 0,
-                "dmg": 1827,
-                "hs": 6,
-                "id": "flick",
-                "k": 21,
-                "k3": 0,
-                "k4": 0,
-                "k5": 0,
-                "name": "fl1ck",
-                "od": 0,
-                "ok": 0,
-                "plant": 0,
-                "rounds": 34,
-                "tk": 0
-              },
-              {
-                "bot": 1,
-                "clutch": 0,
-                "d": 23,
-                "defuse": 0,
-                "dmg": 1708,
+                "dmg": 1878,
                 "hs": 8,
-                "id": "crosshair",
-                "k": 20,
+                "id": "alttab",
+                "k": 22,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "xhair",
+                "name": "alttab",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 34,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 23,
+                "defuse": 0,
+                "dmg": 1479,
+                "hs": 4,
+                "id": "sysrq",
+                "k": 17,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "SysRq",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -8862,14 +8336,14 @@
                 "clutch": 0,
                 "d": 22,
                 "defuse": 0,
-                "dmg": 1283,
-                "hs": 7,
-                "id": "tapdance",
-                "k": 13,
+                "dmg": 1462,
+                "hs": 8,
+                "id": "taskmgr",
+                "k": 15,
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "tapd4nce",
+                "name": "taskmgr",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -8884,7 +8358,648 @@
         "started": 0,
         "starts": 0,
         "state": "done",
-        "vs": "nsn"
+        "vs": "cad"
+      },
+      {
+        "how": "",
+        "id": "semi",
+        "kind": "match",
+        "knife": true,
+        "map": "de_dust2",
+        "maxrounds": 24,
+        "note": "",
+        "overtime": true,
+        "playall": false,
+        "result": {
+          "calls": [
+            0,
+            0,
+            0
+          ],
+          "coach": [],
+          "date": "",
+          "how": "quick",
+          "kills": [],
+          "log": [
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "time",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "defuse",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "defuse",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 0,
+              "why": "defuse",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "bomb",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "bomb",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "defuse",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "bomb",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "elim",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "T",
+              "vs": 0,
+              "w": 0,
+              "why": "bomb",
+              "you": null
+            },
+            {
+              "buy": [
+                0,
+                0
+              ],
+              "clutch": "",
+              "plans": [],
+              "rec": [],
+              "side": "CT",
+              "vs": 0,
+              "w": 1,
+              "why": "elim",
+              "you": null
+            }
+          ],
+          "map": "",
+          "overtime": false,
+          "recording": null,
+          "resumed_at": 0,
+          "rounds": 29,
+          "score": [
+            16,
+            13
+          ],
+          "teams": [
+            [
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 19,
+                "defuse": 0,
+                "dmg": 2154,
+                "hs": 12,
+                "id": "nap",
+                "k": 25,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Nap",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 17,
+                "defuse": 0,
+                "dmg": 1879,
+                "hs": 11,
+                "id": "leek",
+                "k": 21,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Leek",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 21,
+                "defuse": 0,
+                "dmg": 1425,
+                "hs": 5,
+                "id": "celery",
+                "k": 16,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Celery",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 20,
+                "defuse": 0,
+                "dmg": 1020,
+                "hs": 2,
+                "id": "squishy",
+                "k": 12,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Squishy",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 21,
+                "defuse": 0,
+                "dmg": 1092,
+                "hs": 2,
+                "id": "ethan",
+                "k": 12,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "Ethan007",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              }
+            ],
+            [
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 18,
+                "defuse": 0,
+                "dmg": 2054,
+                "hs": 11,
+                "id": "scythe",
+                "k": 24,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "scythe",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 18,
+                "defuse": 0,
+                "dmg": 1971,
+                "hs": 11,
+                "id": "deadpixel",
+                "k": 22,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "d3adpixel",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 17,
+                "defuse": 0,
+                "dmg": 1951,
+                "hs": 6,
+                "id": "aliasing",
+                "k": 21,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "aliasing",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 17,
+                "defuse": 0,
+                "dmg": 1539,
+                "hs": 7,
+                "id": "moire",
+                "k": 17,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "moire",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              },
+              {
+                "bot": 1,
+                "clutch": 0,
+                "d": 16,
+                "defuse": 0,
+                "dmg": 1327,
+                "hs": 8,
+                "id": "vsync",
+                "k": 14,
+                "k3": 0,
+                "k4": 0,
+                "k5": 0,
+                "name": "vsync",
+                "od": 0,
+                "ok": 0,
+                "plant": 0,
+                "rounds": 29,
+                "tk": 0
+              }
+            ]
+          ]
+        },
+        "seen": false,
+        "so_far": null,
+        "started": 0,
+        "starts": 0,
+        "state": "done",
+        "vs": "pr"
       },
       {
         "how": "",
@@ -8892,7 +9007,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -9509,7 +9624,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796851945,
+    "played": 1796853825,
     "players": [
       {
         "age": 19,
@@ -9519,8 +9634,8 @@
         "clan": "bh",
         "feel": 2,
         "form": [
-          1.0199999809265137,
           1.3200000524520874,
+          1.159999966621399,
           1.0199999809265137
         ],
         "gun": "ak47",
@@ -9534,7 +9649,7 @@
               "us": 16,
               "vsName": "Night Shift"
             },
-            "count": 3,
+            "count": 2,
             "key": "memories.nightMatchWon",
             "night": "final",
             "week": 10,
@@ -9562,10 +9677,10 @@
               "us": 16,
               "vsName": "Pixel Reapers"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w3",
-            "week": 3,
+            "night": "semi",
+            "week": 9,
             "weight": 1
           },
           {
@@ -9576,10 +9691,10 @@
               "us": 19,
               "vsName": "Ctrl Alt Defeat"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w4",
-            "week": 4,
+            "night": "w8",
+            "week": 8,
             "weight": 1
           },
           {
@@ -9590,10 +9705,10 @@
               "us": 19,
               "vsName": "No Scope Needed"
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.nightMatchWon",
-            "night": "semi",
-            "week": 9,
+            "night": "w5",
+            "week": 5,
             "weight": 1
           },
           {
@@ -9630,12 +9745,12 @@
         "pitch": 105,
         "pos": "entry",
         "region": "us",
-        "rounds": 45,
+        "rounds": 0,
         "stats": {
           "aggression": 82,
           "aim": 79,
           "nerve": 52,
-          "reflexes": 78,
+          "reflexes": 79,
           "teamwork": 52,
           "utility": 50
         },
@@ -9649,8 +9764,8 @@
         "clan": "bh",
         "feel": 1,
         "form": [
-          0.9700000286102295,
           1.409999966621399,
+          1.190000057220459,
           0.9700000286102295
         ],
         "gun": "awp",
@@ -9664,7 +9779,7 @@
               "us": 16,
               "vsName": "Night Shift"
             },
-            "count": 3,
+            "count": 2,
             "key": "memories.nightMatchWon",
             "night": "final",
             "week": 10,
@@ -9692,10 +9807,10 @@
               "us": 16,
               "vsName": "Pixel Reapers"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w3",
-            "week": 3,
+            "night": "semi",
+            "week": 9,
             "weight": 1
           },
           {
@@ -9706,10 +9821,10 @@
               "us": 19,
               "vsName": "Ctrl Alt Defeat"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w4",
-            "week": 4,
+            "night": "w8",
+            "week": 8,
             "weight": 1
           },
           {
@@ -9720,10 +9835,10 @@
               "us": 19,
               "vsName": "No Scope Needed"
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.nightMatchWon",
-            "night": "semi",
-            "week": 9,
+            "night": "w5",
+            "week": 5,
             "weight": 1
           },
           {
@@ -9760,12 +9875,12 @@
         "pitch": 95,
         "pos": "awp",
         "region": "uk",
-        "rounds": 45,
+        "rounds": 0,
         "stats": {
           "aggression": 45,
           "aim": 85,
           "nerve": 56,
-          "reflexes": 84,
+          "reflexes": 85,
           "teamwork": 58,
           "utility": 48
         },
@@ -9778,8 +9893,8 @@
         "clan": "bh",
         "feel": 3,
         "form": [
-          0.699999988079071,
           1.0099999904632568,
+          0.8299999833106995,
           0.699999988079071
         ],
         "gun": "m4a1",
@@ -9793,7 +9908,7 @@
               "us": 16,
               "vsName": "Night Shift"
             },
-            "count": 3,
+            "count": 2,
             "key": "memories.nightMatchWon",
             "night": "final",
             "week": 10,
@@ -9821,10 +9936,10 @@
               "us": 16,
               "vsName": "Pixel Reapers"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w3",
-            "week": 3,
+            "night": "semi",
+            "week": 9,
             "weight": 1
           },
           {
@@ -9835,10 +9950,10 @@
               "us": 19,
               "vsName": "Ctrl Alt Defeat"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w4",
-            "week": 4,
+            "night": "w8",
+            "week": 8,
             "weight": 1
           },
           {
@@ -9849,10 +9964,10 @@
               "us": 19,
               "vsName": "No Scope Needed"
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.nightMatchWon",
-            "night": "semi",
-            "week": 9,
+            "night": "w5",
+            "week": 5,
             "weight": 1
           },
           {
@@ -9889,7 +10004,7 @@
         "pitch": 90,
         "pos": "support",
         "region": "us",
-        "rounds": 45,
+        "rounds": 0,
         "stats": {
           "aggression": 35,
           "aim": 62,
@@ -9908,8 +10023,8 @@
         "clan": "bh",
         "feel": 2,
         "form": [
-          0.5600000023841858,
           0.8999999761581421,
+          0.7599999904632568,
           0.5899999737739563
         ],
         "gun": "ak47",
@@ -9923,10 +10038,10 @@
               "us": 16,
               "vsName": "Night Shift"
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.nightMatchWon",
-            "night": "w8",
-            "week": 8,
+            "night": "w1",
+            "week": 1,
             "weight": 1
           },
           {
@@ -9951,10 +10066,10 @@
               "us": 16,
               "vsName": "Pixel Reapers"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w3",
-            "week": 3,
+            "night": "semi",
+            "week": 9,
             "weight": 1
           },
           {
@@ -9965,10 +10080,10 @@
               "us": 19,
               "vsName": "Ctrl Alt Defeat"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w4",
-            "week": 4,
+            "night": "w8",
+            "week": 8,
             "weight": 1
           },
           {
@@ -9979,10 +10094,10 @@
               "us": 19,
               "vsName": "No Scope Needed"
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.nightMatchWon",
-            "night": "semi",
-            "week": 9,
+            "night": "w5",
+            "week": 5,
             "weight": 1
           },
           {
@@ -10033,11 +10148,11 @@
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
-        "rounds": 45,
+        "rounds": 0,
         "stats": {
           "aggression": 50,
           "aim": 70,
-          "nerve": 69,
+          "nerve": 70,
           "reflexes": 70,
           "teamwork": 60,
           "utility": 55
@@ -10051,8 +10166,8 @@
         "clan": "bh",
         "feel": 0,
         "form": [
-          0.5199999809265137,
           0.9100000262260437,
+          0.7099999785423279,
           0.47999998927116394
         ],
         "gun": "mp5",
@@ -10066,10 +10181,10 @@
               "us": 16,
               "vsName": "Night Shift"
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.nightMatchWon",
-            "night": "w8",
-            "week": 8,
+            "night": "w1",
+            "week": 1,
             "weight": 1
           },
           {
@@ -10094,10 +10209,10 @@
               "us": 16,
               "vsName": "Pixel Reapers"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w3",
-            "week": 3,
+            "night": "semi",
+            "week": 9,
             "weight": 1
           },
           {
@@ -10108,10 +10223,10 @@
               "us": 19,
               "vsName": "Ctrl Alt Defeat"
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.nightMatchWon",
-            "night": "w4",
-            "week": 4,
+            "night": "w8",
+            "week": 8,
             "weight": 1
           },
           {
@@ -10122,10 +10237,10 @@
               "us": 19,
               "vsName": "No Scope Needed"
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.nightMatchWon",
-            "night": "semi",
-            "week": 9,
+            "night": "w5",
+            "week": 5,
             "weight": 1
           },
           {
@@ -10176,12 +10291,12 @@
         "pitch": 85,
         "pos": "support",
         "region": "us",
-        "rounds": 45,
+        "rounds": 0,
         "stats": {
           "aggression": 40,
           "aim": 64,
           "nerve": 70,
-          "reflexes": 53,
+          "reflexes": 52,
           "teamwork": 74,
           "utility": 72
         },
@@ -10495,11 +10610,9 @@
         "age": 18,
         "arch": "awp_whore",
         "bench": false,
-        "ceiling": 88,
         "clan": "nsn",
         "feel": 0,
         "form": [
-          1.0299999713897705,
           1.0299999713897705
         ],
         "gun": "awp",
@@ -10510,10 +10623,10 @@
               "them": 15,
               "us": 19
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.lostTo",
-            "night": "semi",
-            "week": 9,
+            "night": "w5",
+            "week": 5,
             "weight": -1
           }
         ],
@@ -10522,10 +10635,10 @@
         "pitch": 100,
         "pos": "awp",
         "region": "us",
-        "rounds": 18,
+        "rounds": 34,
         "stats": {
           "aggression": 56,
-          "aim": 70,
+          "aim": 69,
           "nerve": 59,
           "reflexes": 70,
           "teamwork": 54,
@@ -10537,11 +10650,9 @@
         "age": 20,
         "arch": "",
         "bench": false,
-        "ceiling": 80,
         "clan": "nsn",
         "feel": 0,
         "form": [
-          0.9800000190734863,
           0.9800000190734863
         ],
         "gun": "ak47",
@@ -10552,10 +10663,10 @@
         "pitch": 105,
         "pos": "entry",
         "region": "us",
-        "rounds": 18,
+        "rounds": 34,
         "stats": {
           "aggression": 76,
-          "aim": 66,
+          "aim": 65,
           "nerve": 56,
           "reflexes": 69,
           "teamwork": 57,
@@ -10567,11 +10678,9 @@
         "age": 22,
         "arch": "",
         "bench": false,
-        "ceiling": 71,
         "clan": "nsn",
         "feel": 0,
         "form": [
-          0.9300000071525574,
           0.9300000071525574
         ],
         "gun": "m4a1",
@@ -10582,14 +10691,14 @@
         "pitch": 95,
         "pos": "support",
         "region": "us",
-        "rounds": 18,
+        "rounds": 34,
         "stats": {
           "aggression": 40,
           "aim": 58,
           "nerve": 62,
           "reflexes": 61,
           "teamwork": 67,
-          "utility": 65
+          "utility": 64
         },
         "traits": ""
       },
@@ -10597,11 +10706,9 @@
         "age": 17,
         "arch": "",
         "bench": false,
-        "ceiling": 86,
         "clan": "nsn",
         "feel": 0,
         "form": [
-          0.949999988079071,
           0.949999988079071
         ],
         "gun": "ak47",
@@ -10612,11 +10719,11 @@
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
-        "rounds": 18,
+        "rounds": 34,
         "stats": {
           "aggression": 54,
           "aim": 65,
-          "nerve": 55,
+          "nerve": 54,
           "reflexes": 66,
           "teamwork": 57,
           "utility": 50
@@ -10627,11 +10734,9 @@
         "age": 26,
         "arch": "",
         "bench": false,
-        "ceiling": 69,
         "clan": "nsn",
         "feel": 0,
         "form": [
-          0.7799999713897705,
           0.7799999713897705
         ],
         "gun": "m4a1",
@@ -10642,10 +10747,10 @@
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
-        "rounds": 18,
+        "rounds": 34,
         "stats": {
           "aggression": 34,
-          "aim": 61,
+          "aim": 60,
           "nerve": 64,
           "reflexes": 59,
           "teamwork": 62,
@@ -10657,9 +10762,11 @@
         "age": 20,
         "arch": "",
         "bench": false,
+        "ceiling": 85,
         "clan": "cad",
         "feel": 0,
         "form": [
+          0.9800000190734863,
           0.9800000190734863
         ],
         "gun": "ak47",
@@ -10670,10 +10777,10 @@
         "pitch": 105,
         "pos": "entry",
         "region": "us",
-        "rounds": 34,
+        "rounds": 18,
         "stats": {
           "aggression": 76,
-          "aim": 66,
+          "aim": 67,
           "nerve": 57,
           "reflexes": 69,
           "teamwork": 58,
@@ -10685,9 +10792,11 @@
         "age": 24,
         "arch": "",
         "bench": false,
+        "ceiling": 73,
         "clan": "cad",
         "feel": 0,
         "form": [
+          1.0299999713897705,
           1.0299999713897705
         ],
         "gun": "awp",
@@ -10698,10 +10807,10 @@
               "them": 15,
               "us": 19
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.lostTo",
-            "night": "w4",
-            "week": 4,
+            "night": "w8",
+            "week": 8,
             "weight": -1
           }
         ],
@@ -10710,12 +10819,12 @@
         "pitch": 95,
         "pos": "awp",
         "region": "us",
-        "rounds": 34,
+        "rounds": 18,
         "stats": {
           "aggression": 42,
           "aim": 70,
           "nerve": 60,
-          "reflexes": 65,
+          "reflexes": 66,
           "teamwork": 59,
           "utility": 46
         },
@@ -10725,9 +10834,11 @@
         "age": 18,
         "arch": "afk_er",
         "bench": false,
+        "ceiling": 78,
         "clan": "cad",
         "feel": 0,
         "form": [
+          0.9800000190734863,
           0.9800000190734863
         ],
         "gun": "ak47",
@@ -10738,11 +10849,11 @@
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
-        "rounds": 34,
+        "rounds": 18,
         "stats": {
           "aggression": 52,
           "aim": 62,
-          "nerve": 56,
+          "nerve": 57,
           "reflexes": 67,
           "teamwork": 57,
           "utility": 50
@@ -10756,6 +10867,7 @@
         "clan": "cad",
         "feel": 0,
         "form": [
+          0.8500000238418579,
           0.8500000238418579
         ],
         "gun": "m4a1",
@@ -10766,12 +10878,12 @@
         "pitch": 90,
         "pos": "support",
         "region": "us",
-        "rounds": 34,
+        "rounds": 18,
         "stats": {
           "aggression": 38,
           "aim": 59,
           "nerve": 65,
-          "reflexes": 58,
+          "reflexes": 57,
           "teamwork": 71,
           "utility": 68
         },
@@ -10784,6 +10896,7 @@
         "clan": "cad",
         "feel": 0,
         "form": [
+          0.8399999737739563,
           0.8399999737739563
         ],
         "gun": "m4a1",
@@ -10794,7 +10907,7 @@
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
-        "rounds": 34,
+        "rounds": 18,
         "stats": {
           "aggression": 30,
           "aim": 62,
@@ -10809,10 +10922,12 @@
         "age": 19,
         "arch": "",
         "bench": false,
+        "ceiling": 87,
         "clan": "pr",
         "feel": 0,
         "form": [
-          1.1100000143051147
+          1.1100000143051147,
+          1.1399999856948853
         ],
         "gun": "ak47",
         "id": "deadpixel",
@@ -10822,12 +10937,12 @@
         "pitch": 105,
         "pos": "entry",
         "region": "us",
-        "rounds": 29,
+        "rounds": 8,
         "stats": {
           "aggression": 78,
           "aim": 71,
           "nerve": 54,
-          "reflexes": 70,
+          "reflexes": 71,
           "teamwork": 61,
           "utility": 48
         },
@@ -10837,10 +10952,12 @@
         "age": 22,
         "arch": "backline_awper",
         "bench": false,
+        "ceiling": 83,
         "clan": "pr",
         "feel": 0,
         "form": [
-          1.2300000190734863
+          1.2300000190734863,
+          1.2000000476837158
         ],
         "gun": "awp",
         "id": "scythe",
@@ -10850,10 +10967,10 @@
               "them": 13,
               "us": 16
             },
-            "count": 1,
+            "count": 2,
             "key": "memories.lostTo",
-            "night": "w3",
-            "week": 3,
+            "night": "semi",
+            "week": 9,
             "weight": -1
           }
         ],
@@ -10862,12 +10979,12 @@
         "pitch": 95,
         "pos": "awp",
         "region": "us",
-        "rounds": 29,
+        "rounds": 8,
         "stats": {
           "aggression": 44,
           "aim": 73,
           "nerve": 63,
-          "reflexes": 68,
+          "reflexes": 69,
           "teamwork": 59,
           "utility": 46
         },
@@ -10877,9 +10994,11 @@
         "age": 25,
         "arch": "",
         "bench": false,
+        "ceiling": 70,
         "clan": "pr",
         "feel": 0,
         "form": [
+          1.0399999618530273,
           1.0399999618530273
         ],
         "gun": "m4a1",
@@ -10890,10 +11009,10 @@
         "pitch": 90,
         "pos": "support",
         "region": "us",
-        "rounds": 29,
+        "rounds": 8,
         "stats": {
           "aggression": 38,
-          "aim": 62,
+          "aim": 63,
           "nerve": 67,
           "reflexes": 62,
           "teamwork": 70,
@@ -10905,9 +11024,11 @@
         "age": 17,
         "arch": "",
         "bench": false,
+        "ceiling": 89,
         "clan": "pr",
         "feel": 0,
         "form": [
+          1.159999966621399,
           1.159999966621399
         ],
         "gun": "galil",
@@ -10918,11 +11039,11 @@
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
-        "rounds": 29,
+        "rounds": 8,
         "stats": {
           "aggression": 56,
           "aim": 66,
-          "nerve": 58,
+          "nerve": 59,
           "reflexes": 69,
           "teamwork": 59,
           "utility": 50
@@ -10936,6 +11057,7 @@
         "clan": "pr",
         "feel": 0,
         "form": [
+          0.9900000095367432,
           0.9900000095367432
         ],
         "gun": "m4a1",
@@ -10946,7 +11068,7 @@
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
-        "rounds": 29,
+        "rounds": 8,
         "stats": {
           "aggression": 32,
           "aim": 65,
@@ -11113,11 +11235,9 @@
         "age": 20,
         "arch": "clutch_player",
         "bench": false,
-        "ceiling": 95,
         "clan": "ns",
         "feel": -1,
         "form": [
-          1.350000023841858,
           1.350000023841858,
           1.309999942779541
         ],
@@ -11129,10 +11249,10 @@
               "them": 8,
               "us": 16
             },
-            "count": 2,
+            "count": 1,
             "key": "memories.lostTo",
-            "night": "w8",
-            "week": 8,
+            "night": "w1",
+            "week": 1,
             "weight": -1
           }
         ],
@@ -11141,12 +11261,12 @@
         "pitch": 100,
         "pos": "awp",
         "region": "us",
-        "rounds": 22,
+        "rounds": 48,
         "stats": {
           "aggression": 48,
           "aim": 78,
           "nerve": 73,
-          "reflexes": 77,
+          "reflexes": 76,
           "teamwork": 65,
           "utility": 52
         },
@@ -11156,11 +11276,9 @@
         "age": 21,
         "arch": "",
         "bench": false,
-        "ceiling": 83,
         "clan": "ns",
         "feel": 0,
         "form": [
-          1.309999942779541,
           1.309999942779541,
           1.350000023841858
         ],
@@ -11184,10 +11302,10 @@
         "pitch": 95,
         "pos": "entry",
         "region": "us",
-        "rounds": 22,
+        "rounds": 48,
         "stats": {
           "aggression": 80,
-          "aim": 73,
+          "aim": 72,
           "nerve": 56,
           "reflexes": 72,
           "teamwork": 61,
@@ -11199,11 +11317,9 @@
         "age": 26,
         "arch": "",
         "bench": false,
-        "ceiling": 70,
         "clan": "ns",
         "feel": 0,
         "form": [
-          1.2699999809265137,
           1.2699999809265137,
           1.2699999809265137
         ],
@@ -11215,10 +11331,10 @@
         "pitch": 100,
         "pos": "support",
         "region": "us",
-        "rounds": 22,
+        "rounds": 48,
         "stats": {
           "aggression": 42,
-          "aim": 67,
+          "aim": 66,
           "nerve": 70,
           "reflexes": 64,
           "teamwork": 79,
@@ -11230,11 +11346,9 @@
         "age": 24,
         "arch": "patient_holder",
         "bench": false,
-        "ceiling": 76,
         "clan": "ns",
         "feel": 0,
         "form": [
-          1.309999942779541,
           1.309999942779541,
           1.309999942779541
         ],
@@ -11246,10 +11360,10 @@
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
-        "rounds": 22,
+        "rounds": 48,
         "stats": {
           "aggression": 34,
-          "aim": 67,
+          "aim": 66,
           "nerve": 74,
           "reflexes": 67,
           "teamwork": 73,
@@ -11261,11 +11375,9 @@
         "age": 17,
         "arch": "",
         "bench": false,
-        "ceiling": 87,
         "clan": "ns",
         "feel": 0,
         "form": [
-          1.1299999952316284,
           1.1299999952316284,
           1.1299999952316284
         ],
@@ -11277,11 +11389,11 @@
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
-        "rounds": 22,
+        "rounds": 48,
         "stats": {
           "aggression": 56,
           "aim": 63,
-          "nerve": 62,
+          "nerve": 61,
           "reflexes": 66,
           "teamwork": 58,
           "utility": 54
@@ -11426,7 +11538,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796851945,
+    "now": 1796853825,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -11448,6 +11560,12 @@
     "startOver": false,
     "stops": null,
     "warnings": []
+  },
+  "era": {
+    "finale": false,
+    "lastYear": 2007,
+    "legacy": null,
+    "rounds": 24
   },
   "game": null,
   "knows": {
@@ -11769,6 +11887,7 @@
     ]
   },
   "scout": null,
+  "seed": "c-20430-3",
   "sim": null,
   "speed": 3.0,
   "styles": [
@@ -11785,8 +11904,8 @@
       "drawn": 0,
       "lost": 0,
       "played": 8,
-      "rounds_against": 97,
-      "rounds_for": 140,
+      "rounds_against": 104,
+      "rounds_for": 143,
       "won": 8
     },
     {
@@ -11794,8 +11913,8 @@
       "drawn": 0,
       "lost": 3,
       "played": 8,
-      "rounds_against": 99,
-      "rounds_for": 121,
+      "rounds_against": 86,
+      "rounds_for": 106,
       "won": 5
     },
     {
@@ -11803,53 +11922,53 @@
       "drawn": 0,
       "lost": 3,
       "played": 8,
-      "rounds_against": 106,
-      "rounds_for": 105,
+      "rounds_against": 79,
+      "rounds_for": 89,
       "won": 5
     },
     {
-      "clan": "nsn",
+      "clan": "pr",
       "drawn": 0,
-      "lost": 4,
+      "lost": 3,
       "played": 8,
-      "rounds_against": 114,
-      "rounds_for": 114,
-      "won": 4
+      "rounds_against": 107,
+      "rounds_for": 105,
+      "won": 5
     },
     {
       "clan": "lb",
       "drawn": 0,
       "lost": 4,
       "played": 8,
-      "rounds_against": 110,
-      "rounds_for": 110,
+      "rounds_against": 98,
+      "rounds_for": 92,
       "won": 4
     },
     {
-      "clan": "duh",
+      "clan": "nsn",
       "drawn": 0,
       "lost": 5,
       "played": 8,
-      "rounds_against": 132,
-      "rounds_for": 107,
+      "rounds_against": 102,
+      "rounds_for": 92,
       "won": 3
-    },
-    {
-      "clan": "pr",
-      "drawn": 0,
-      "lost": 6,
-      "played": 8,
-      "rounds_against": 119,
-      "rounds_for": 106,
-      "won": 2
     },
     {
       "clan": "56k",
       "drawn": 0,
       "lost": 7,
       "played": 8,
-      "rounds_against": 135,
-      "rounds_for": 109,
+      "rounds_against": 111,
+      "rounds_for": 87,
+      "won": 1
+    },
+    {
+      "clan": "duh",
+      "drawn": 0,
+      "lost": 7,
+      "played": 8,
+      "rounds_against": 117,
+      "rounds_for": 90,
       "won": 1
     }
   ],

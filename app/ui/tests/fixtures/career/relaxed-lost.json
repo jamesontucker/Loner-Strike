@@ -170,8 +170,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            16,
-            10
+            13,
+            8
           ],
           "so_far": [],
           "stage": "league",
@@ -187,8 +187,8 @@
           "map": "de_dust2",
           "note": "",
           "score": [
-            12,
-            16
+            10,
+            13
           ],
           "so_far": [],
           "stage": "league",
@@ -533,6 +533,7 @@
         }
       ],
       "level": "balanced",
+      "maxrounds": 24,
       "name": "Dial Tone League",
       "news": [],
       "paused": false,
@@ -2859,7 +2860,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5650,7 +5651,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5686,7 +5687,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_aztec",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5722,7 +5723,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_cbble",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5758,7 +5759,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5794,7 +5795,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_inferno",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5830,7 +5831,7 @@
         "kind": "match",
         "knife": true,
         "map": "de_dust",
-        "maxrounds": 30,
+        "maxrounds": 24,
         "note": "",
         "overtime": true,
         "playall": false,
@@ -5894,7 +5895,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796851945,
+    "played": 1796853825,
     "players": [
       {
         "age": 19,
@@ -7260,7 +7261,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796851945,
+    "now": 1796853825,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -7282,6 +7283,12 @@
     "startOver": true,
     "stops": null,
     "warnings": []
+  },
+  "era": {
+    "finale": false,
+    "lastYear": 2007,
+    "legacy": null,
+    "rounds": 24
   },
   "game": null,
   "knows": {
@@ -7423,6 +7430,7 @@
     ]
   },
   "scout": null,
+  "seed": "c-20430-1",
   "sim": null,
   "speed": 3.0,
   "styles": [
@@ -7448,8 +7456,8 @@
       "drawn": 0,
       "lost": 0,
       "played": 1,
-      "rounds_against": 10,
-      "rounds_for": 16,
+      "rounds_against": 8,
+      "rounds_for": 13,
       "won": 1
     },
     {
@@ -7457,8 +7465,8 @@
       "drawn": 0,
       "lost": 0,
       "played": 1,
-      "rounds_against": 12,
-      "rounds_for": 16,
+      "rounds_against": 10,
+      "rounds_for": 13,
       "won": 1
     },
     {
@@ -7484,8 +7492,8 @@
       "drawn": 0,
       "lost": 1,
       "played": 1,
-      "rounds_against": 16,
-      "rounds_for": 12,
+      "rounds_against": 13,
+      "rounds_for": 10,
       "won": 0
     },
     {
@@ -7493,8 +7501,8 @@
       "drawn": 0,
       "lost": 1,
       "played": 1,
-      "rounds_against": 16,
-      "rounds_for": 10,
+      "rounds_against": 13,
+      "rounds_for": 8,
       "won": 0
     },
     {
