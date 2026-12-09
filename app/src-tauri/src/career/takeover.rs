@@ -17,10 +17,6 @@ use super::save::{Career, Clan, Night};
 use super::world;
 use serde_json::{json, Value};
 
-/// The goals, best first: (id, place needed: 1 the title, 4 the playoffs, the clan count - 1
-/// not last; "surprise": a win over a clan stronger on paper)
-pub const GOALS: &[&str] = &["win", "playoffs", "surprise", "notLast"];
-
 fn strength(c: &Career, clan: &str) -> f32 {
     super::quick::strength(&super::season::five(c, clan))
 }

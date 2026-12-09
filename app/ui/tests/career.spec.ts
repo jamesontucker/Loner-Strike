@@ -650,7 +650,8 @@ test("kicking a clan member from the Locker room: how he finds out, then he's ba
   await expect(page.locator(".career-person")).toContainText("Plays for Night Shift now.");
   await expect(page.getByRole("button", { name: /Kick Leek/ })).toHaveCount(0);
   await page.locator(".career-irc-chans").getByRole("button", { name: /find-a-scrim/ }).click();
-  await expect(page.locator(".career-irc-log")).toContainText("i know how you play");
+  // (new lines come in at chat speed, one after another)
+  await expect(page.locator(".career-irc-log")).toContainText("i know how you play", { timeout: 20000 });
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "kick-revenge");
 });
