@@ -1,0 +1,615 @@
+{
+  "career": {
+    "clan": {
+      "id": "bh",
+      "name": "Basement Heroes",
+      "region": "us",
+      "tag": "bH"
+    },
+    "consequences": "standard",
+    "created": 1765000000,
+    "events": [],
+    "fund": 60,
+    "game": "cstrike",
+    "id": "c-20430-1",
+    "messages": [
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.0",
+        "n": 1,
+        "night": "",
+        "who": "*"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.1",
+        "n": 2,
+        "night": "",
+        "who": "*"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.2",
+        "n": 3,
+        "night": "",
+        "who": "leek"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.3",
+        "n": 4,
+        "night": "",
+        "who": "squishy"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.4",
+        "n": 5,
+        "night": "",
+        "who": "leek"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.5",
+        "n": 6,
+        "night": "",
+        "who": "squishy"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.6",
+        "n": 7,
+        "night": "",
+        "who": "celery"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.7",
+        "n": 8,
+        "night": "",
+        "who": "ethan"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.8",
+        "n": 9,
+        "night": "",
+        "who": "*"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.9",
+        "n": 10,
+        "night": "",
+        "who": "nap"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.10",
+        "n": 11,
+        "night": "",
+        "who": "celery"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.11",
+        "n": 12,
+        "night": "",
+        "who": "nap"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.12",
+        "n": 13,
+        "night": "",
+        "who": "nap"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.start.13",
+        "n": 14,
+        "night": "",
+        "who": "leek"
+      },
+      {
+        "args": {},
+        "chan": "#find-a-scrim",
+        "key": "irc.scrimChan.0",
+        "n": 15,
+        "night": "",
+        "who": "mustard"
+      },
+      {
+        "args": {},
+        "chan": "#find-a-scrim",
+        "key": "irc.scrimChan.1",
+        "n": 16,
+        "night": "",
+        "who": "sofa"
+      },
+      {
+        "args": {},
+        "chan": "#find-a-scrim",
+        "key": "irc.scrimChan.2",
+        "n": 17,
+        "night": "",
+        "who": "sofa"
+      }
+    ],
+    "name": "Basement Heroes",
+    "nights": [
+      {
+        "how": "skip",
+        "id": "scrim1",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_dust2",
+        "maxrounds": 12,
+        "note": "",
+        "overtime": false,
+        "playall": true,
+        "result": null,
+        "so_far": null,
+        "starts": 1,
+        "state": "simulating",
+        "vs": "sr"
+      },
+      {
+        "how": "",
+        "id": "match1",
+        "kind": "match",
+        "knife": true,
+        "map": "de_dust2",
+        "maxrounds": 30,
+        "note": "",
+        "overtime": true,
+        "playall": false,
+        "result": null,
+        "so_far": null,
+        "starts": 0,
+        "state": "next",
+        "vs": "ns"
+      }
+    ],
+    "others": [
+      {
+        "id": "ns",
+        "name": "Night Shift",
+        "region": "us",
+        "tag": "NS"
+      },
+      {
+        "id": "sr",
+        "name": "Sauna Rush",
+        "region": "fi",
+        "tag": "SR"
+      }
+    ],
+    "pace": "own",
+    "played": 1765000000,
+    "players": [
+      {
+        "age": 19,
+        "arch": "",
+        "bench": false,
+        "clan": "bh",
+        "feel": 2,
+        "gun": "ak47",
+        "id": "leek",
+        "memories": [],
+        "morale": 0,
+        "name": "Leek",
+        "pitch": 105,
+        "pos": "entry",
+        "region": "us",
+        "stats": {
+          "aggression": 82,
+          "aim": 78,
+          "nerve": 52,
+          "reflexes": 74,
+          "teamwork": 52,
+          "utility": 50
+        },
+        "traits": "talk=chatty humor=goofy age=teen hobby=music"
+      },
+      {
+        "age": 22,
+        "arch": "",
+        "bench": false,
+        "clan": "bh",
+        "feel": 1,
+        "gun": "awp",
+        "id": "nap",
+        "memories": [],
+        "morale": 0,
+        "name": "Nap",
+        "pitch": 95,
+        "pos": "awp",
+        "region": "uk",
+        "stats": {
+          "aggression": 45,
+          "aim": 84,
+          "nerve": 56,
+          "reflexes": 80,
+          "teamwork": 58,
+          "utility": 48
+        },
+        "traits": "talk=quiet humor=dry age=adult hobby=sleep hobby=work"
+      },
+      {
+        "age": 31,
+        "arch": "helpful_vet",
+        "bench": false,
+        "clan": "bh",
+        "feel": 3,
+        "gun": "m4a1",
+        "id": "celery",
+        "memories": [],
+        "morale": 0,
+        "name": "Celery",
+        "pitch": 90,
+        "pos": "support",
+        "region": "us",
+        "stats": {
+          "aggression": 35,
+          "aim": 62,
+          "nerve": 74,
+          "reflexes": 60,
+          "teamwork": 88,
+          "utility": 80
+        },
+        "traits": "warmth=warm age=adult hobby=work"
+      },
+      {
+        "age": 18,
+        "arch": "",
+        "bench": false,
+        "clan": "bh",
+        "feel": 2,
+        "gun": "ak47",
+        "id": "squishy",
+        "memories": [],
+        "morale": 0,
+        "name": "Squishy",
+        "pitch": 110,
+        "pos": "lurk",
+        "region": "us",
+        "stats": {
+          "aggression": 50,
+          "aim": 68,
+          "nerve": 66,
+          "reflexes": 70,
+          "teamwork": 60,
+          "utility": 55
+        },
+        "traits": "style=lurker warmth=cold talk=quiet age=teen"
+      },
+      {
+        "age": 43,
+        "arch": "",
+        "bench": true,
+        "clan": "bh",
+        "feel": 0,
+        "gun": "mp5",
+        "id": "ethan",
+        "memories": [],
+        "morale": 0,
+        "name": "Ethan007",
+        "pitch": 85,
+        "pos": "support",
+        "region": "us",
+        "stats": {
+          "aggression": 40,
+          "aim": 64,
+          "nerve": 70,
+          "reflexes": 58,
+          "teamwork": 74,
+          "utility": 72
+        },
+        "traits": "age=old humor=dry talk=normal hobby=work"
+      },
+      {
+        "age": 20,
+        "arch": "clutch_player",
+        "bench": false,
+        "clan": "ns",
+        "feel": -1,
+        "gun": "awp",
+        "id": "lawnchair",
+        "memories": [],
+        "morale": 0,
+        "name": "lawnchair",
+        "pitch": 100,
+        "pos": "awp",
+        "region": "us",
+        "stats": {
+          "aggression": 48,
+          "aim": 86,
+          "nerve": 70,
+          "reflexes": 82,
+          "teamwork": 64,
+          "utility": 52
+        },
+        "traits": "ego=showoff"
+      },
+      {
+        "age": 21,
+        "arch": "",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "ak47",
+        "id": "clamp",
+        "memories": [],
+        "morale": 0,
+        "name": "clamp",
+        "pitch": 95,
+        "pos": "entry",
+        "region": "us",
+        "stats": {
+          "aggression": 80,
+          "aim": 76,
+          "nerve": 54,
+          "reflexes": 78,
+          "teamwork": 60,
+          "utility": 50
+        },
+        "traits": "humor=troll"
+      },
+      {
+        "age": 26,
+        "arch": "",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "kevin",
+        "memories": [],
+        "morale": 0,
+        "name": "Kevin",
+        "pitch": 100,
+        "pos": "support",
+        "region": "us",
+        "stats": {
+          "aggression": 42,
+          "aim": 70,
+          "nerve": 68,
+          "reflexes": 66,
+          "teamwork": 78,
+          "utility": 76
+        },
+        "traits": "warmth=neutral talk=quiet"
+      },
+      {
+        "age": 24,
+        "arch": "patient_holder",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "radiator",
+        "memories": [],
+        "morale": 0,
+        "name": "radiator",
+        "pitch": 90,
+        "pos": "anchor",
+        "region": "us",
+        "stats": {
+          "aggression": 34,
+          "aim": 72,
+          "nerve": 76,
+          "reflexes": 68,
+          "teamwork": 72,
+          "utility": 64
+        },
+        "traits": ""
+      },
+      {
+        "age": 17,
+        "arch": "",
+        "bench": false,
+        "clan": "ns",
+        "feel": 0,
+        "gun": "ak47",
+        "id": "soggy",
+        "memories": [],
+        "morale": 0,
+        "name": "soggy",
+        "pitch": 110,
+        "pos": "lurk",
+        "region": "us",
+        "stats": {
+          "aggression": 56,
+          "aim": 68,
+          "nerve": 62,
+          "reflexes": 72,
+          "teamwork": 58,
+          "utility": 54
+        },
+        "traits": "age=teen humor=goofy"
+      },
+      {
+        "age": 23,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "ak47",
+        "id": "kiuas",
+        "memories": [],
+        "morale": 0,
+        "name": "kiuas",
+        "pitch": 95,
+        "pos": "entry",
+        "region": "fi",
+        "stats": {
+          "aggression": 74,
+          "aim": 70,
+          "nerve": 62,
+          "reflexes": 72,
+          "teamwork": 64,
+          "utility": 52
+        },
+        "traits": "talk=quiet humor=dry"
+      },
+      {
+        "age": 25,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "awp",
+        "id": "loyly",
+        "memories": [],
+        "morale": 0,
+        "name": "loyly",
+        "pitch": 90,
+        "pos": "awp",
+        "region": "fi",
+        "stats": {
+          "aggression": 40,
+          "aim": 74,
+          "nerve": 66,
+          "reflexes": 70,
+          "teamwork": 60,
+          "utility": 50
+        },
+        "traits": "talk=silent"
+      },
+      {
+        "age": 29,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "sisu",
+        "memories": [],
+        "morale": 0,
+        "name": "sisu",
+        "pitch": 85,
+        "pos": "anchor",
+        "region": "fi",
+        "stats": {
+          "aggression": 30,
+          "aim": 66,
+          "nerve": 80,
+          "reflexes": 62,
+          "teamwork": 70,
+          "utility": 60
+        },
+        "traits": ""
+      },
+      {
+        "age": 22,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "m4a1",
+        "id": "vihta",
+        "memories": [],
+        "morale": 0,
+        "name": "vihta",
+        "pitch": 100,
+        "pos": "support",
+        "region": "fi",
+        "stats": {
+          "aggression": 40,
+          "aim": 62,
+          "nerve": 66,
+          "reflexes": 60,
+          "teamwork": 78,
+          "utility": 74
+        },
+        "traits": "warmth=warm"
+      },
+      {
+        "age": 19,
+        "arch": "",
+        "bench": false,
+        "clan": "sr",
+        "feel": 0,
+        "gun": "galil",
+        "id": "tonttu",
+        "memories": [],
+        "morale": 0,
+        "name": "tonttu",
+        "pitch": 110,
+        "pos": "lurk",
+        "region": "fi",
+        "stats": {
+          "aggression": 56,
+          "aim": 64,
+          "nerve": 60,
+          "reflexes": 68,
+          "teamwork": 58,
+          "utility": 50
+        },
+        "traits": "humor=goofy age=teen"
+      }
+    ],
+    "season": "spring",
+    "version": 1,
+    "week": 1,
+    "year": 2004
+  },
+  "live": {
+    "half": 1,
+    "id": "c-20430-1-scrim1-1",
+    "maxrounds": 12,
+    "overtime": 0,
+    "phase": "live",
+    "round": 4,
+    "score": [
+      2,
+      2
+    ]
+  },
+  "next": {
+    "away": [
+      "kiuas",
+      "loyly",
+      "sisu",
+      "vihta",
+      "tonttu"
+    ],
+    "home": [
+      "leek",
+      "nap",
+      "celery",
+      "squishy",
+      "ethan"
+    ],
+    "id": "scrim1"
+  },
+  "sim": {
+    "active": true,
+    "elapsed": 120,
+    "fraction": 0.4,
+    "left": 160,
+    "run": {
+      "detail": "Round 5 of 12: 2 - 2",
+      "error": null,
+      "kind": "career",
+      "phase": "playing"
+    }
+  },
+  "speed": 3.0,
+  "waiting": 0,
+  "you_pos": "anchor"
+}

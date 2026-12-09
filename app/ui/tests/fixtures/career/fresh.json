@@ -153,27 +153,33 @@
     "name": "Basement Heroes",
     "nights": [
       {
+        "how": "",
         "id": "scrim1",
         "kind": "scrim",
         "knife": false,
         "map": "de_dust2",
         "maxrounds": 12,
+        "note": "",
         "overtime": false,
         "playall": true,
         "result": null,
+        "so_far": null,
         "starts": 0,
         "state": "next",
         "vs": "sr"
       },
       {
+        "how": "",
         "id": "match1",
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
         "maxrounds": 30,
+        "note": "",
         "overtime": true,
         "playall": false,
         "result": null,
+        "so_far": null,
         "starts": 0,
         "state": "next",
         "vs": "ns"
@@ -579,6 +585,8 @@
     ],
     "id": "scrim1"
   },
+  "sim": null,
+  "speed": 3.0,
   "waiting": 0,
   "you_pos": "anchor"
 }

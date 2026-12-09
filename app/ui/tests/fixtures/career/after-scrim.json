@@ -312,17 +312,39 @@
     "name": "Basement Heroes",
     "nights": [
       {
+        "how": "",
         "id": "scrim1",
         "kind": "scrim",
         "knife": false,
         "map": "de_dust2",
         "maxrounds": 12,
+        "note": "",
         "overtime": false,
         "playall": true,
         "result": {
+          "coach": [
+            {
+              "args": {
+                "d": 12,
+                "id": "nap",
+                "k": 12,
+                "name": "Nap"
+              },
+              "key": "coach.keepBest",
+              "kind": "keep",
+              "replay": null,
+              "rounds": []
+            }
+          ],
           "date": "2026-12-08 22:34",
+          "how": "play",
+          "kills": [],
           "log": [
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "T",
               "vs": 0,
@@ -330,6 +352,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "T",
               "vs": 0,
@@ -337,6 +363,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "T",
               "vs": 0,
@@ -344,6 +374,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "T",
               "vs": 0,
@@ -351,6 +385,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "loyly",
               "side": "T",
               "vs": 1,
@@ -358,6 +396,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "T",
               "vs": 0,
@@ -365,6 +407,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "vihta",
               "side": "CT",
               "vs": 1,
@@ -372,6 +418,10 @@
               "why": "defuse"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "CT",
               "vs": 0,
@@ -379,6 +429,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "T",
               "vs": 0,
@@ -386,6 +440,10 @@
               "why": "bomb"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "CT",
               "vs": 0,
@@ -393,6 +451,10 @@
               "why": "time"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "T",
               "vs": 0,
@@ -400,6 +462,10 @@
               "why": "elim"
             },
             {
+              "buy": [
+                0,
+                0
+              ],
               "clutch": "",
               "side": "CT",
               "vs": 0,
@@ -409,6 +475,8 @@
           ],
           "map": "de_dust2",
           "overtime": false,
+          "recording": null,
+          "resumed_at": 0,
           "rounds": 12,
           "score": [
             2,
@@ -592,19 +660,23 @@
             ]
           ]
         },
+        "so_far": null,
         "starts": 1,
         "state": "done",
         "vs": "sr"
       },
       {
+        "how": "",
         "id": "match1",
         "kind": "match",
         "knife": true,
         "map": "de_dust2",
         "maxrounds": 30,
+        "note": "",
         "overtime": true,
         "playall": false,
         "result": null,
+        "so_far": null,
         "starts": 0,
         "state": "next",
         "vs": "ns"
@@ -1010,6 +1082,8 @@
     ],
     "id": "match1"
   },
+  "sim": null,
+  "speed": 3.0,
   "waiting": 4,
   "you_pos": "anchor"
 }
