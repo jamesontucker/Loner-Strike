@@ -217,6 +217,7 @@ new g_Plan                                             // 0 not yet, 1 working, 
 new g_SeedAt, g_SeedStep
 new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt, Float:g_TripR[512], Float:g_TripH[512]   // (the blocks within SUPPLY_WALK of each place; each block's area)
 #define SUPPLY_WALK 700.0
+new Float:g_OutUntil[33]                                  // (step_aside: sent out of a block's place, till then)
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
@@ -4886,6 +4887,20 @@ step_aside(const Float:lo[3], const Float:hi[3])
 		v[ac] = p[ac] > (lo[ac] + hi[ac]) * 0.5 ? 220.0 : -220.0
 		v[1 - ac] = 0.0
 		set_pev(id, pev_velocity, v)
+		// (and somewhere to stand out of it: one carrying a block to a place right there walked straight
+		// back in - a block waited 6 s and was let go of. Not one putting its own in)
+		if (g_Task[id] == T_PLACE || get_gametime() < g_OutUntil[id])
+			continue
+		new Float:out[3]
+		vec_copy(p, out)
+		out[ac] = p[ac] > (lo[ac] + hi[ac]) * 0.5 ? hi[ac] + 40.0 : lo[ac] - 40.0
+		g_OutUntil[id] = get_gametime() + 3.0
+		if (g_Task[id] == T_CARRY)
+		{
+			vec_copy(out, g_TWork[id])
+			g_TLeg[id] = 2
+		}
+		go_to(id, out)
 	}
 }
 
