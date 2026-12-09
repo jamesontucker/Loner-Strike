@@ -2500,7 +2500,8 @@ public client_putinserver(id)
 			return
 		}
 		// a friend of yours, and you're here: hi to you, by name
-		set_task(random_float(4.0, 9.0), "task_friend_hi", TASK_FRIEND_HI + id)
+		if (!task_exists(TASK_FRIEND_HI + id))
+			set_task(random_float(4.0, 9.0), "task_friend_hi", TASK_FRIEND_HI + id)
 		if (random_num(1, 100) <= 30 && greet_slot())
 			want(id, "greet", 0, 0.5, random_float(2.0, 8.0) + 2.0 * float(g_GreetCount))
 		// a clanmate already here says hi to them
@@ -24594,6 +24595,8 @@ public cmd_jail()
 // on some rounds one on your side sticks with you and trades you ("trade me"). Lines:
 // botchat-friends.ini. A friend made after a real player is personality only, like any line here.
 
+new g_FrHiUser[33]                  // the friend that said hi to you in this slot (its userid)
+
 bool:friends_ok()
 {
 	return g_PeopleLib && !g_NoFriends
@@ -24635,8 +24638,10 @@ friends_list(list[32], skip = 0)
 public task_friend_hi(tid)
 {
 	new bot = tid - TASK_FRIEND_HI, you = you_id()
-	if (!you || bot == you || !friend_bot(bot))
+	if (!you || bot == you || !friend_bot(bot) || g_FrHiUser[bot] == get_user_userid(bot))
 		return
+	// (once for this bot while it's here)
+	g_FrHiUser[bot] = get_user_userid(bot)
 	want(bot, "friend_hi", you, 1.5, -1.0, 1)
 }
 
