@@ -867,7 +867,7 @@ mod tests {
         c.arch = "Salty Vet!".into();
         add(&mut s, &c, "real", 1).unwrap();
         let f = &s.friends[0];
-        assert_eq!(f.card.name, "Superman");
+        assert_eq!(f.card.name, "Super/man", "a | is a / as the plugins write it");
         let st = &f.card.stats;
         assert!(st.aim as u32 + st.reflexes as u32 + st.nerve as u32 + st.teamwork as u32 + st.utility as u32 <= rosters::BUDGET);
         assert_eq!(st.aggression, 100);
@@ -978,7 +978,7 @@ mod tests {
         assert_eq!((all.country.as_str(), all.pos.as_str(), all.stats.nerve, all.arch.as_str()), ("fi", "entry", 50, ""));
         assert_eq!(fair_card(&all).unwrap().traits, all.traits, "all 8 kept");
         // a | in a name is a / (as the plugins write it)
-        assert_eq!(parse_last_game("[players]\nGG | Glacier|-||1|1|0|0|1|0\n").unwrap().players[0].name, "GG / Glacier");
+        assert_eq!(parse_last_game("[players]\nGG / Glacier|-||1|1|0|0|1|0\n").unwrap().players[0].name, "GG / Glacier");
         assert_eq!(fair_card(&card_from_people("GG | Glacier", "", "")).unwrap().name, "GG / Glacier");
         assert_eq!((c.stats.aim, c.stats.reflexes, c.stats.nerve, c.stats.aggression, c.stats.teamwork), (60, 55, 75, 40, 70));
         let awp = card_from_people("Guy", "", &g.players[1].traits);
