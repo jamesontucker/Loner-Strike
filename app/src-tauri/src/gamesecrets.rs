@@ -32,11 +32,12 @@ pub const RENAMED: &[(&str, &str, bool)] = &[
     ("lslink/answers.txt", LSLINK_ANSWERS, true),
 ];
 
-/// Every secret file name, old and new (never copied to a new server, uploaded or listed)
+/// Every secret file name, old and new (never copied to a new server, uploaded or listed); the
+/// game's one-shot start cfg too (steam.rs CMDLINE_CFG: it can hold a join password)
 pub fn is_secret(name: &str) -> bool {
     let n = name.to_ascii_lowercase();
     let base = n.rsplit('/').next().unwrap_or(&n);
-    RENAMED.iter().any(|(old, new, _)| base == old.rsplit('/').next().unwrap_or(old) || base == new.rsplit('/').next().unwrap_or(new)) || base == OWNER_PASSWORDS || is_old_copy(base)
+    base == crate::steam::CMDLINE_CFG || RENAMED.iter().any(|(old, new, _)| base == old.rsplit('/').next().unwrap_or(old) || base == new.rsplit('/').next().unwrap_or(new)) || base == OWNER_PASSWORDS || is_old_copy(base)
 }
 
 /// Whether a file name is a copy `migrate` kept of an old secret file that differed from its .ini
