@@ -558,6 +558,27 @@ pub fn era_playbook(g: &Graph, at: &Places, style_name: &str) -> Tactics {
     t
 }
 
+/// What someone you kicked told them (kick.rs): a stack on the site your T rounds hit most, in
+/// their CT book as often as what he knows still holds (`w` 0-1: up to three gun rounds, and the
+/// pistol round too when it's fresh)
+pub fn with_counter(t: &mut Tactics, g: &Graph, at: &Places, site: usize, w: f32) {
+    let name = if site == 0 { "Stack A" } else { "Stack B" };
+    if !t.plans.iter().any(|p| p.side == "ct" && p.name == name) {
+        let Some(p) = from_template(g, at, "stack", site, name) else { return };
+        t.plans.push(p);
+    }
+    let Some(book) = t.books.iter_mut().find(|b| b.side == "ct") else { return };
+    let n = (w * 3.0).round() as usize;
+    for _ in 0..n {
+        book.lines.push(BookLine { slot: "gun".into(), plan: name.into() });
+    }
+    if w > 0.6 {
+        if let Some(l) = book.lines.iter_mut().find(|l| l.slot == "pistol") {
+            l.plan = name.into();
+        }
+    }
+}
+
 /// One side of a clan's playbook (its plans and book for that side; the throws come along)
 fn side_of(t: &Tactics, side: &str) -> Tactics {
     Tactics {

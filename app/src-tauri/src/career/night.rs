@@ -245,7 +245,9 @@ pub fn server_title(c: &Career, n: &Night) -> String {
 pub fn write_files(dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<String, String> {
     let id = match_id(c, n);
     let [home, away] = lineup(c, n);
-    let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
+    // (someone back for revenge plays his old clan fired up: kick.rs)
+    let fired = super::kick::fired_up(c, n, &home.iter().chain(away.iter()).copied().collect::<Vec<_>>());
+    let all: Vec<&Player> = fired.iter().collect();
     let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
     std::fs::create_dir_all(data).map_err(fail)?;
     for f in [RESULT_FILE, LIVE_FILE] {

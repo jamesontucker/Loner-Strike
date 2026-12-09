@@ -197,6 +197,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/transfer"),
     ("POST", "/api/career/:id/go-on"),
     ("POST", "/api/career/:id/pace"),
+    ("POST", "/api/career/:id/kick"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/servercontent"),
@@ -689,6 +690,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/recordings", &["keep", "cap_mb"]),
     ("/api/career/:id/consequences", &["level"]),
     ("/api/career/:id/replay", &["night"]),
+    ("/api/career/:id/kick", &["player", "told"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
@@ -1374,6 +1376,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             _ => Policy::Ask("set where a career's reminders are posted on Discord".into()),
         };
     }
+    if route == "/api/career/:id/kick" {
+        return Policy::Ask("kick a player out of the career's clan (he may never come back, or come back against you)".into());
+    }
     if route == "/api/career/:id/go-on" {
         return Policy::Ask("go on after a Hardcore clan died, as Standard (the badge goes for good)".into());
     }
@@ -1798,7 +1803,7 @@ mod roles_policy_tests {
             assert!(matches!(policy("POST", "/api/career/c-1/pace", &body), Policy::Ask(_)), "{body} asks");
         }
         assert_eq!(policy("POST", "/api/career/c-1/pace", &json!({"what": "auto", "on": false})), Policy::Change);
-        for p in ["/api/career/c-1/recordings", "/api/career/c-1/delete", "/api/career/c-1/play", "/api/career/c-1/skip", "/api/career/c-1/consequences", "/api/career/c-1/replay", "/api/career/c-1/transfer", "/api/career/c-1/go-on", "/api/career/c-1/pace"] {
+        for p in ["/api/career/c-1/recordings", "/api/career/c-1/delete", "/api/career/c-1/play", "/api/career/c-1/skip", "/api/career/c-1/consequences", "/api/career/c-1/replay", "/api/career/c-1/transfer", "/api/career/c-1/go-on", "/api/career/c-1/pace", "/api/career/c-1/kick"] {
             assert!(matches!(policy("POST", p, &none), Policy::Ask(_)), "{p} asks");
         }
     }

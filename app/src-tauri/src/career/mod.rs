@@ -21,6 +21,7 @@
 //!   POST /api/career/:id/delete           removes it
 
 pub mod coach;
+pub mod kick;
 pub mod consequences;
 pub mod ladder;
 pub mod league;
@@ -212,8 +213,12 @@ fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &s
     let Some(at) = playbook::places(&graph, &nav, &marks) else { return vec![] };
     let book = |clan: &str| -> crate::tools::tactics::format::Tactics {
         let extra = if clan == c.clan.id { c.clan.extra.clone() } else { c.others.iter().find(|o| o.id == clan).map(|o| o.extra.clone()).unwrap_or_default() };
-        let era = playbook::era_playbook(&graph, &at, &playbook::style_of(clan, &extra));
+        let mut era = playbook::era_playbook(&graph, &at, &playbook::style_of(clan, &extra));
         if clan != c.clan.id {
+            // (someone you kicked told them where your T rounds go: kick.rs)
+            if let Some((site, w)) = kick::knows(c, clan) {
+                playbook::with_counter(&mut era, &graph, &at, site, w);
+            }
             return era;
         }
         // yours: your Tactics plans, side by side; a side with none plays the plain book
@@ -897,6 +902,8 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
     // (you aren't in it: the bench takes your place)
     let n = &Night { how: "quick".into(), ..n.clone() };
     let [home, away] = night::lineup(c, n);
+    let (home, away) = (kick::fired_up(c, n, &home), kick::fired_up(c, n, &away));
+    let (home, away): (Vec<&Player>, Vec<&Player>) = (home.iter().collect(), away.iter().collect());
     let seed = format!("{}/{}/{}", c.id, n.id, n.starts).bytes().fold(1469598103934665603u64, |h, b| (h ^ b as u64).wrapping_mul(1099511628211));
     let mut o = match (n.so_far.as_ref(), night::resume_point(n)) {
         // a stopped night goes on from where it stopped
@@ -1238,6 +1245,43 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
 }
 
 #[derive(Deserialize)]
+struct KickReq {
+    player: String,
+    /// tell him first (else he finds out from the topic)
+    #[serde(default)]
+    told: bool,
+}
+
+/// Kicks a clan member (kick.rs): gone, or back for revenge in a league clan
+async fn api_kick(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<KickReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let fate = match kick::kick(&mut c, &req.player, req.told) {
+            Ok(f) => f,
+            Err(e) => return err(e),
+        };
+        c.played = now();
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "kick", "player": req.player, "told": req.told, "fate": fate}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["kicked"] = json!({"player": req.player, "fate": fate});
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
 struct ConsequencesReq {
     level: String,
 }
@@ -1523,6 +1567,7 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     // done, so the next opponent is the next one)
     season::after_my_night(c, n, &o);
     consequences::post_warnings(c, &n.id);
+    kick::taunts(c);
 }
 
 fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -> Result<&'a mut Night, String> {
@@ -1604,7 +1649,8 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     let n = ready_to_start(c, night, "skip", resume)?.clone();
     let match_id = night::match_id(c, &n);
     let [home, away] = night::lineup(c, &n);
-    let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
+    let fired = kick::fired_up(c, &n, &home.iter().chain(away.iter()).copied().collect::<Vec<_>>());
+    let all: Vec<&Player> = fired.iter().collect();
     let data = "addons/amxmodx/data/gamemodes";
     let mut files = vec![
         (night::PROFILE.to_string(), night::profile_db(&all)),
@@ -1733,6 +1779,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/transfer", post(api_transfer))
         .route("/api/career/:id/go-on", post(api_go_on))
         .route("/api/career/:id/pace", post(api_pace))
+        .route("/api/career/:id/kick", post(api_kick))
 }
 
 #[cfg(test)]
