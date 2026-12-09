@@ -34,6 +34,7 @@ mod hltv;
 mod i18n; // messages the panel can translate (docs/TRANSLATING.md)
 mod lists;
 mod maps;
+mod zm_escape;
 mod mcp;
 mod mapcopy;
 mod modevote;

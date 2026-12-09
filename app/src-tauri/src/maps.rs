@@ -261,6 +261,7 @@ impl Game {
         let pics = Pictures::index(self);
         let misses = self.store.misses();
         let mut lookups = Vec::new();
+        let zm_cache = crate::localdata::join(&self.app, "cache").join("zm_escape.json");
         let list = found
             .into_iter()
             .map(|(key, (name, in_cz, own))| {
@@ -276,6 +277,13 @@ impl Game {
                 };
                 let mut m = json!({"name": name, "cat": map_category(&name), "nav": navs.contains(&key), "thumb": thumb,
                                    "by": by.get(&key).cloned().unwrap_or_else(|| "Other".into()), "title": self.map_title(&name)});
+                // an escape map from before ze_ (Zombie Escape lists it too)
+                if key.starts_with("zm_") {
+                    let bsp = self.game_dirs().into_iter().map(|g| g.join("maps").join(format!("{name}.bsp"))).find(|p| p.is_file());
+                    if let Some(why) = crate::zm_escape::check(&name, bsp.as_deref(), &zm_cache) {
+                        m["zmEscape"] = json!(why.as_str());
+                    }
+                }
                 match from.get(&key) {
                     Some((id, mod_name, pack)) => {
                         m["source"] = json!("download");
