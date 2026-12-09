@@ -360,9 +360,8 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
     let (kept, lines) = cut_commands(args);
     if !lines.is_empty() {
         let game = if appid == "80" { "czero" } else { "cstrike" };
-        let cfg = hl.join(game).join(CMDLINE_CFG);
-        crate::sys::write_atomic(&cfg, format!("// Written by Loner-Strike for this start: the start's commands the command line would cut. Removed once the game is up.\r\n{}\r\n", lines.join("\r\n")).as_bytes())
-            .map_err(|e| crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en())?;
+        // (never logged: it can hold a join password)
+        let cfg = write_cmdline_cfg(&hl.join(game), &lines).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en())?;
         remove_when_up(cfg);
     }
     let args: &[String] = &kept;
@@ -445,15 +444,41 @@ pub fn cut_commands(args: &[String]) -> (Vec<String>, Vec<String>) {
     (kept, lines)
 }
 
-/// Removes the one-shot cfg once the game is up (or after ten minutes): it can hold a join password
+/// The one-shot cfg in a game folder, readable by this user only (it can hold a join password).
+/// A .cfg: the engine never serves one to players (its download filter), and gamesecrets treats
+/// the name as a secret (never copied to a server, uploaded or listed).
+pub fn write_cmdline_cfg(game_dir: &Path, lines: &[String]) -> std::io::Result<std::path::PathBuf> {
+    let cfg = game_dir.join(CMDLINE_CFG);
+    crate::sys::write_private(&cfg, format!("// Written by Loner-Strike for this start: the start's commands the command line would cut. Removed once the game is up.\r\n{}\r\n", lines.join("\r\n")).as_bytes())?;
+    Ok(cfg)
+}
+
+/// One left behind (the app closed or crashed before removing it): gone at app start, when the
+/// game isn't running (a running one read it when it started)
+pub fn remove_cmdline_leftovers() {
+    if crate::sys::game_running() {
+        return;
+    }
+    for install in find_installs() {
+        for g in ["cstrike", "czero"] {
+            let _ = std::fs::remove_file(install.hl.join(g).join(CMDLINE_CFG));
+        }
+    }
+}
+
+/// Removes the one-shot cfg once the game is up and has read it, when the game closes sooner, or
+/// after ten minutes when it never came up: it can hold a join password
 fn remove_when_up(cfg: std::path::PathBuf) {
     std::thread::spawn(move || {
         let start = std::time::Instant::now();
         while start.elapsed() < std::time::Duration::from_secs(600) && !crate::sys::game_running() {
             std::thread::sleep(std::time::Duration::from_secs(5));
         }
-        // (the game runs its command line a little after it starts)
-        std::thread::sleep(std::time::Duration::from_secs(45));
+        // (the game runs its command line a little after it starts; one that closes sooner is done with it)
+        let up = std::time::Instant::now();
+        while up.elapsed() < std::time::Duration::from_secs(45) && crate::sys::game_running() {
+            std::thread::sleep(std::time::Duration::from_secs(3));
+        }
         let _ = std::fs::remove_file(&cfg);
     });
 }
@@ -906,5 +931,25 @@ mod cut_tests {
         let (kept, lines) = cut_commands(&v(&["-w", "1280", "+password", "x", "+connect", "my-host:27015", "-novid"]));
         assert_eq!(kept, v(&["-w", "1280", "+password", "x", "+exec", CMDLINE_CFG, "-novid"]));
         assert_eq!(lines, ["connect \"my-host:27015\""]);
+    }
+
+    #[test]
+    fn the_one_shot_cfg_is_private_and_a_secret() {
+        let d = std::env::temp_dir().join(format!("ls-cmdline-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let cfg = write_cmdline_cfg(&d, &["password \"ab-cd\"".to_string(), "connect \"my-host:27015\"".to_string()]).unwrap();
+        assert_eq!(cfg, d.join(CMDLINE_CFG));
+        let text = std::fs::read_to_string(&cfg).unwrap();
+        assert!(text.contains("password \"ab-cd\"\r\nconnect \"my-host:27015\"\r\n"), "{text}");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(std::fs::metadata(&cfg).unwrap().permissions().mode() & 0o777, 0o600, "this user only");
+        }
+        // a .cfg the engine never serves, and a name nothing copies, uploads or lists
+        assert!(CMDLINE_CFG.ends_with(".cfg"));
+        assert!(crate::gamesecrets::is_secret(CMDLINE_CFG) && crate::gamesecrets::is_secret("cstrike/ls_cmdline.cfg"));
+        let _ = std::fs::remove_dir_all(&d);
     }
 }
