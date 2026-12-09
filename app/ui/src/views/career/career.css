@@ -360,3 +360,15 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-plan-record { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .career-plan-record li { display: flex; flex-direction: column; gap: 2px; }
 .career-plan-record span { color: var(--bone-dim); font-size: 14px; }
+
+/* The years (era.rs): the finale, the legacy, the Hall of Fame, world codes */
+.career-finale { border-left: 4px solid var(--signal); }
+.career-finale h2 { margin: 2px 0 6px; font-family: var(--stencil); }
+.career-legacy h3 { margin: 0 0 4px; }
+.career-hall { margin-top: 24px; }
+.career-hall-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.career-hall-entry { display: flex; flex-direction: column; gap: 2px; border-top: 3px solid var(--signal); }
+.career-hall-entry.fell { border-top-color: var(--bone-faint); }
+.career-hall-entry span { font-size: 14px; }
+.career-code { display: flex; flex-direction: column; gap: 4px; max-width: 360px; }
+.career-code > span { color: var(--bone-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }

@@ -738,7 +738,8 @@
     "goalMissed": "The season fell short of what the clan expected",
     "ignoredCalls": "You ignored my calls {{ignored}} times in one night",
     "followedCalls": "You went where I called, {{went}} of {{judged}} rounds",
-    "overruled": "You overruled my calls {{overruled}} times"
+    "overruled": "You overruled my calls {{overruled}} times",
+    "oldRival": "Remembers {{clan}} from before"
   },
   "errors": {
     "unreachable": "Loner-Strike didn't answer. Is the app still running?"
@@ -839,7 +840,9 @@
     "rivalWin": "You edged {{clan}} {{us}}-{{them}}. They didn't take it well. A rivalry is born.",
     "promoted": "{{clan}} move up to the {{league}}, with ${{prize}} in prize money.",
     "relegated": "{{clan}} drop down to the {{league}}. Nobody's talking about it. Everybody's talking about it.",
-    "stayed": "{{clan}} stay in the {{league}} for another season."
+    "stayed": "{{clan}} stay in the {{league}} for another season.",
+    "mapsChanged": "{{year}}: the leagues' map pool changes. In: {{came}}. Out: {{went}}.",
+    "lastYear": "{{year}}: everyone says this is the last big year. Make it count."
   },
   "tryouts": {
     "title": "Tryouts",
@@ -997,7 +1000,8 @@
       "final": "Second in the world. ${{prize}}, and a forum thread about how close it was. {{champion}} took the trophy.",
       "semi": "Out in the semifinals. ${{prize}}. {{champion}} won it.",
       "group": "Out in the group stage. The buffet was good. {{champion}} won it."
-    }
+    },
+    "titleLast": "World Finals: the last big LAN of the era"
   },
   "talk": {
     "raw": "{{text}}",
@@ -1398,5 +1402,30 @@
     "irc": {
       "dryRun": "dry run done. {{plans}} plans walked, met up {{met}} of {{meets}} times, {{throws}} of {{thrown}} nades landed"
     }
+  },
+  "era": {
+    "irc": {
+      "farewell": "thats it for me guys. new job, real life, all that. was fun. gg"
+    },
+    "finaleKicker": "Winter {{year}}",
+    "finaleTitle": "The end of an era",
+    "finaleText": "That was the era's last season. {{clan}}'s legacy goes into the Hall of Fame. Then the years can go on, or you can start a new career that carries some of this one with it.",
+    "continue": "Keep going",
+    "continueAsk": "Keep going past the era? The legacy is written now; the years go on.",
+    "continued": "The years go on.",
+    "new": "New career with carry-overs",
+    "newAsk": "Start a new career with carry-overs? This one's legacy is written. The new one starts in the same world, with your best player as a veteran, $40, and rivals who remember you.",
+    "newStarted": "A new career, the same world.",
+    "newNote": "A new career keeps this world's code, so the same people and clans show up.",
+    "legacy": "Legacy",
+    "legacyLine": "{{seasons}} seasons, {{won}}-{{lost}} in matches, {{titles}} titles. Best finish: {{best}}.",
+    "hall": "Hall of Fame",
+    "hallNote": "Every career that saw the era out, and every Hardcore clan that didn't, on this computer.",
+    "hallLegacy": "saw the era out in {{year}}",
+    "code": "World code (optional)",
+    "codeInfo": "Another career's world code: the same generated people and clans. Find a career's code in its Careers menu.",
+    "codePlaceholder": "from another career",
+    "copyCode": "Copy world code ({{code}})",
+    "copied": "World code copied."
   }
 }

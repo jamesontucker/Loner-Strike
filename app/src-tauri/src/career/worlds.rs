@@ -154,9 +154,10 @@ pub fn go(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String
     c.extra.insert("worlds".into(), serde_json::to_value(&w).unwrap_or_default());
     // your three group nights
     let me = c.clan.id.clone();
+    let rounds = super::era::maxrounds_now(c);
     for f in w.fixtures.iter().filter(|f| f.a == me || f.b == me) {
         let vs = if f.a == me { f.b.clone() } else { f.a.clone() };
-        c.nights.push(Night { id: format!("lan_g{}", f.week), kind: "lan".into(), vs, map: f.map.clone(), maxrounds: 30, knife: true, overtime: true, state: "next".into(), ..Default::default() });
+        c.nights.push(Night { id: format!("lan_g{}", f.week), kind: "lan".into(), vs, map: f.map.clone(), maxrounds: rounds, knife: true, overtime: true, state: "next".into(), ..Default::default() });
     }
     Ok(())
 }
@@ -313,8 +314,9 @@ pub fn strike(c: &mut Career, map: &str, map_for: &dyn Fn(&str) -> String) -> Re
     if s2.bans.len() >= 2 {
         s2.maps = drawn(c, &s2.id, &s2.bans);
         let vs = if s2.a == me { s2.b.clone() } else { s2.a.clone() };
+        let rounds = super::era::maxrounds_now(c);
         for (g, m) in s2.maps.iter().enumerate() {
-            c.nights.push(Night { id: format!("lan_{}_{}", s2.id, g + 1), kind: "lan".into(), vs: vs.clone(), map: map_for(m), maxrounds: 30, knife: true, overtime: true, state: "next".into(), ..Default::default() });
+            c.nights.push(Night { id: format!("lan_{}_{}", s2.id, g + 1), kind: "lan".into(), vs: vs.clone(), map: map_for(m), maxrounds: rounds, knife: true, overtime: true, state: "next".into(), ..Default::default() });
         }
     }
     if let Some(x) = w.series.iter_mut().find(|x| x.id == s2.id) {

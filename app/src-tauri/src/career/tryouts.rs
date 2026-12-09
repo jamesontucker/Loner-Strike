@@ -46,7 +46,7 @@ const CONDITIONS: &[&str] = &["", "awp", "", "starter", "fee", "", "starter", ""
 /// A seeded number from the career, a candidate and a key
 fn roll(c: &Career, who: &str, key: &str) -> u32 {
     let mut h: u32 = 2166136261;
-    for b in c.id.bytes().chain(who.bytes()).chain(key.bytes()) {
+    for b in c.seed().bytes().chain(who.bytes()).chain(key.bytes()) {
         h = (h ^ b as u32).wrapping_mul(16777619);
     }
     (h ^ (h >> 15)).wrapping_mul(2246822519)

@@ -25,6 +25,7 @@ pub mod kick;
 pub mod knows;
 pub mod consequences;
 pub mod curve;
+pub mod era;
 pub mod ladder;
 pub mod league;
 pub mod money;
@@ -124,6 +125,11 @@ pub fn new_career(id: &str, game: &str, at: u64) -> Career {
         .collect();
     // the season: the league's calendar and your nights in it (week 1: Night Shift)
     season::start(&mut c, &|m| map_for(game, m));
+    // (the year's rules for the written nights too: MR12 in spring 2004, era.rs)
+    let rounds = era::maxrounds_now(&c);
+    for n in c.nights.iter_mut().filter(|n| n.kind == "match") {
+        n.maxrounds = rounds;
+    }
     story::opening(&mut c);
     c
 }
@@ -179,7 +185,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -497,8 +503,9 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     match crate::tools::health::start_career(st, &f.map, minutes, run) {
         Ok(_) => {
             let sm = c.league.as_mut().expect("the season");
+            let rounds = season::rounds(sm);
             if let Some(fx) = sm.fixtures.get_mut(i) {
-                fx.from = season::fixture_resume(fx).map_or(0, |r| r.2);
+                fx.from = season::fixture_resume(fx, rounds).map_or(0, |r| r.2);
             }
             sm.running = Some((i, mid));
             true
@@ -767,6 +774,79 @@ async fn blocking<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> 
     tokio::task::spawn_blocking(f).await.expect("career task")
 }
 
+/// The Hall of Fame: legacies and fallen Hardcore clans of every career on this computer
+async fn api_hall() -> Reply {
+    let all = blocking(|| era::hall(&save::root())).await;
+    ok(json!({"hall": all}))
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct FinaleReq {
+    /// "continue" (the years go on) or "new" (a new career with carry-overs)
+    what: String,
+}
+
+/// The era's finale (era.rs): the legacy written, then on, or a new career with carry-overs
+async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<FinaleReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    let game = st.game().map(|g| g.name.clone());
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if !era::finale_due(&c) && c.extra.get("legacy").is_none() {
+            return err(crate::i18n::Msg::new("career.noFinale", "The era isn't over yet.").en());
+        }
+        if c.extra.get("legacy").is_none() {
+            era::write_legacy(&save::root(), &mut c, now());
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "legacy"}));
+        }
+        match req.what.as_str() {
+            "continue" => {
+                era::go_on_after(&mut c);
+                if let Err(e) = turn_season(&mut c) {
+                    return err(e);
+                }
+                match save::save_to(&save::dir(&c.id), &c) {
+                    Ok(()) => ok(view(&c, None)),
+                    Err(e) => err(e),
+                }
+            }
+            "new" => {
+                if let Err(e) = save::save_to(&save::dir(&c.id), &c) {
+                    return err(e);
+                }
+                let root = save::root();
+                let nid = fresh_id(&root);
+                let g = game.unwrap_or_else(|| c.game.clone());
+                let mut n = new_career(&nid, &g, now());
+                n.extra.insert("women".into(), json!(people::women_share(&c)));
+                n.extra.insert("rivals".into(), json!(curve::setting(&c)));
+                era::carry_over(&mut n, &c);
+                for p in n.players.iter_mut().filter(|p| p.extra.get("veteran").is_none()) {
+                    p.extra.remove("g");
+                }
+                people::assign_genders(&mut n);
+                curve::at_start(&mut n);
+                match save::save_to(&save::dir(&nid), &n) {
+                    Ok(()) => {
+                        save::journal(&save::dir(&nid), json!({"at": now(), "what": "new", "game": g, "carriedFrom": c.id}));
+                        ok(view(&n, None))
+                    }
+                    Err(e) => err(e),
+                }
+            }
+            _ => err(crate::i18n::Msg::new("career.badFinale", "That isn't a way on.").en()),
+        }
+    })
+    .await
+}
+
 /// The clans a new career could take over (a fresh world's league, the strongest first)
 async fn api_world(State(st): State<Shared>) -> Reply {
     let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
@@ -797,6 +877,8 @@ struct NewReq {
     women: Option<u8>,
     /// Rival skill: "gentle", "normal" (empty) or "steep" (curve.rs)
     rivals: String,
+    /// a world code (another career's seed: the same generated world; era.rs)
+    seed: String,
     /// Relaxed / Standard / Hardcore (plan 9.4; empty: Standard)
     consequences: String,
     /// "own" or "realtime" (plan 9.4b), and Real time's nights (0 Sunday .. 6 Saturday) and time
@@ -857,6 +939,18 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         let mut c = c;
         c.consequences = level.clone();
         c.extra.insert("women".into(), json!(req.women.unwrap_or(people::DEFAULT_WOMEN).min(100)));
+        let code: String = req.seed.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect();
+        if !code.is_empty() {
+            c.extra.insert("seed".into(), json!(code));
+            // (your own clan's candidates come from the world too)
+            if c.clan.id == tryouts::OWN {
+                c.players.retain(|p| p.clan != tryouts::TRIAL);
+                let cands = tryouts::candidates(&c);
+                c.players.extend(cands);
+                c.messages.clear();
+                tryouts::opening(&mut c);
+            }
+        }
         // (the pre-made world's people got none yet: given now, by the slider)
         for p in c.players.iter_mut() {
             p.extra.remove("g");
@@ -1321,6 +1415,10 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
             Err(e) => return err(e),
         };
         let _ = &st;
+        // 2007's end: the era's finale first (legacy, then continue or a new career)
+        if era::finale_due(&c) && c.extra.get("continued").is_none() {
+            return err(crate::i18n::Msg::new("career.finaleFirst", "That was the era's last season. See its finale in League first.").en());
+        }
         // Hardcore: the clan may die here (last in Open twice, broke all season, the roster walking out)
         if let Some(how) = consequences::death(&c, &people::wants_out(&c)) {
             if let Some(s) = c.league.as_ref() {
@@ -1332,6 +1430,13 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
                 return err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
             }
             consequences::die(&mut c, how, now());
+            // (and into the Hall of Fame with the legacies)
+            if let Some(mut d) = consequences::dead(&c) {
+                d["clan"] = json!(c.clan.name);
+                d["tag"] = json!(c.clan.tag);
+                d["career"] = json!(c.id);
+                era::add_to_hall(&save::root(), &d);
+            }
             save::journal(&save::dir(&c.id), json!({"at": now(), "what": "died", "how": how, "season": c.season, "year": c.year}));
             return match save::save_to(&save::dir(&c.id), &c) {
                 Ok(()) => ok(view(&c, None)),
@@ -1361,12 +1466,14 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
         return Err(e);
     }
     takeover::set_goal(c);
+    // (a new year: older, some retire, the maps change: era.rs)
+    let retired = if c.season == "spring" { era::new_year(c) } else { vec![] };
     people::assign_genders(c);
     let gone = people::leave(c);
     if !gone.is_empty() || tryouts::signed(c) < tryouts::NEED {
         tryouts::reopen(c);
     }
-    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "nextSeason", "season": c.season, "year": c.year, "division": c.league.as_ref().map(|s| s.division.clone()), "left": gone}));
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "nextSeason", "season": c.season, "year": c.year, "division": c.league.as_ref().map(|s| s.division.clone()), "left": gone, "retired": retired}));
     Ok(())
 }
 
@@ -1938,7 +2045,7 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
             let waiting: Vec<usize> = s.queue.drain(..).collect();
             for i in waiting {
                 let f = c.league.as_ref().unwrap().fixtures[i].clone();
-                let o = quick::play(&season::five(&c, &f.a), &season::five(&c, &f.b), 30, true, season::seed(&c, i));
+                let o = quick::play(&season::five(&c, &f.a), &season::five(&c, &f.b), c.league.as_ref().map_or(30, season::rounds), true, season::seed(&c, i));
                 let s = c.league.as_mut().unwrap();
                 s.fixtures[i].score = Some(o.score);
                 s.fixtures[i].how = "quick".into();
@@ -1988,6 +2095,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career", get(api_list))
         .route("/api/career/new", post(api_new))
         .route("/api/career/world", get(api_world))
+        .route("/api/career/hall", get(api_hall))
         .route("/api/career/:id", get(api_get))
         .route("/api/career/:id/answer", post(api_answer))
         .route("/api/career/:id/play", post(api_play))
@@ -2015,6 +2123,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/league", post(api_league))
         .route("/api/career/:id/role", post(api_role))
         .route("/api/career/:id/practice", post(api_practice))
+        .route("/api/career/:id/finale", post(api_finale))
 }
 
 #[cfg(test)]
@@ -2367,6 +2476,20 @@ mod tests {
             let _ = story::answer(&mut prac, i, 0);
         }
         put("practice", view(&prac, None));
+        // the era's finale: winter 2007 over; and the Hall of Fame with its legacy and a fallen clan
+        let mut fin = end.clone();
+        fin.id = "c-20430-8".into();
+        fin.year = era::FINALE_YEAR;
+        fin.season = "winter".into();
+        fin.league.as_mut().unwrap().ended = "final".into();
+        put("finale", view(&fin, None));
+        let mut l = consequences::memorial(&fin, "finale", 1_765_500_000);
+        l["clan"] = json!(fin.clan.name);
+        l["career"] = json!(fin.id);
+        let mut f2 = consequences::dead(&dead).unwrap();
+        f2["clan"] = json!("Midnight Mice");
+        f2["career"] = json!(dead.id);
+        put("hall", json!({"hall": [l, f2]}));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }

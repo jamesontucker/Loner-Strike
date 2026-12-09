@@ -175,6 +175,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/career"),
     ("POST", "/api/career/new"),
     ("GET", "/api/career/world"),
+    ("GET", "/api/career/hall"),
     ("GET", "/api/career/:id"),
     ("POST", "/api/career/:id/answer"),
     ("POST", "/api/career/:id/play"),
@@ -202,6 +203,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/league"),
     ("POST", "/api/career/:id/role"),
     ("POST", "/api/career/:id/practice"),
+    ("POST", "/api/career/:id/finale"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/servercontent"),
@@ -1382,6 +1384,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route == "/api/career/:id/kick" {
         return Policy::Ask("kick a player out of the career's clan (he may never come back, or come back against you)".into());
+    }
+    if route == "/api/career/:id/finale" {
+        return Policy::Ask("end a career's era: write its legacy, then go on or start a new career".into());
     }
     if route == "/api/career/:id/go-on" {
         return Policy::Ask("go on after a Hardcore clan died, as Standard (the badge goes for good)".into());

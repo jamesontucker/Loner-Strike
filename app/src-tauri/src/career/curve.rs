@@ -70,7 +70,7 @@ pub fn level(c: &Career, division: &str, base: (u32, u32)) -> (u32, u32) {
 
 fn roll(c: &Career, key: &str) -> u32 {
     let mut h: u32 = 2166136261;
-    for b in c.id.bytes().chain(key.bytes()) {
+    for b in c.seed().bytes().chain(key.bytes()) {
         h = (h ^ b as u32).wrapping_mul(16777619);
     }
     (h ^ (h >> 15)).wrapping_mul(2246822519)

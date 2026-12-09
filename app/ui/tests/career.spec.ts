@@ -62,6 +62,8 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
         return b.what === "reschedule" ? { ...v, agreed: false } : v;
       }
       if (path === "/api/career/world") return fixture("world");
+      if (path === "/api/career/hall") return fixture("hall");
+      if (path.endsWith("/finale")) return (now = (body as { what: string }).what === "continue" ? "next-season" : "fresh"), views[now];
       if (path === "/api/career/new") return (now = (body as { kind?: string })?.kind === "own" ? "own-new" : (body as { kind?: string })?.kind === "takeover" ? "takeover" : "fresh"), views[now];
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
@@ -90,7 +92,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover", "role", "practice"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover", "role", "practice", "finale"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -108,7 +110,8 @@ test("first time: start a career, then the week", async ({ page }) => {
   await expect(nights.nth(0)).toContainText("vs Sauna Rush");
   await expect(nights.nth(0)).toContainText("12 rounds, all of them played");
   await expect(nights.nth(1)).toContainText("vs Night Shift");
-  await expect(nights.nth(1)).toContainText("First to 16 of 30 rounds");
+  // (spring 2004: MR12, the era's rules)
+  await expect(nights.nth(1)).toContainText("First to 13 of 24 rounds");
   await expect(nights.nth(0).getByRole("button", { name: "Play it in the game" })).toBeEnabled();
   await expect(nights.nth(1).getByRole("button")).toHaveCount(0);
   const five = page.locator(".career-players").first().locator(".career-player h4");
@@ -789,4 +792,28 @@ test("practice: put on a dry run", async ({ page }) => {
   await page.getByRole("button", { name: "Put on a practice match" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/practice", { what: "spar", style: "rush" }]);
+});
+
+test("the era's finale: the legacy, then keep going; the Hall of Fame and world codes on the first page", async ({ page }) => {
+  const c = career(VIEWS(), "finale");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "League").click();
+  const fin = page.locator(".career-finale");
+  await expect(fin).toContainText("The end of an era");
+  await shot(page, "era-finale");
+  await fin.getByRole("button", { name: "Keep going" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Keep going" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-8/finale", { what: "continue" }]);
+  // the first page
+  c.set("none");
+  await page.reload();
+  const hall = page.locator(".career-hall");
+  await expect(hall.locator(".career-hall-entry")).toHaveCount(2);
+  await expect(hall).toContainText("saw the era out in 2007");
+  await page.getByRole("textbox", { name: "World code (optional)" }).fill("c-20430-1");
+  await shot(page, "era-hall");
+  await page.getByRole("button", { name: "Start a career" }).click();
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts[1][1]).toMatchObject({ seed: "c-20430-1" });
 });

@@ -81,13 +81,17 @@ pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &st
     clans.extend(others);
     let mut fixtures = Vec::new();
     for (w, games) in league::round_robin(&clans).into_iter().enumerate() {
-        let map = map_for(world::MAP_POOL[w % world::MAP_POOL.len()]);
+        let pool = super::era::pool(c.year);
+        let map = map_for(pool[w % pool.len()]);
         for (a, b) in games {
             fixtures.push(Fixture { week: w as u32 + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() });
         }
     }
     let level = c.league.as_ref().map(|s| s.level.clone()).filter(|l| !l.is_empty()).unwrap_or_else(|| "balanced".into());
-    c.league = Some(Season { name: name.into(), clans, fixtures, level, rival: rival.into(), division: division.into(), ..Default::default() });
+    let mut season = Season { name: name.into(), clans, fixtures, level, rival: rival.into(), division: division.into(), ..Default::default() };
+    // (the year's rules: MR12 or MR15, era.rs)
+    season.extra.insert("maxrounds".into(), json!(super::era::maxrounds(c.year, &c.season)));
+    c.league = Some(season);
     add_my_nights(c);
 }
 
@@ -107,8 +111,13 @@ pub fn add_my_nights(c: &mut Career) {
             let partner = scrim_partner(c, f.week, &vs);
             c.nights.push(Night { id: format!("s{}", f.week), kind: "scrim".into(), vs: partner, map: f.map.clone(), maxrounds: 12, playall: true, state: "next".into(), ..Default::default() });
         }
-        c.nights.push(Night { id, kind: "match".into(), vs, map: f.map.clone(), maxrounds: 30, knife: true, overtime: true, state: "next".into(), ..Default::default() });
+        c.nights.push(Night { id, kind: "match".into(), vs, map: f.map.clone(), maxrounds: rounds(&s), knife: true, overtime: true, state: "next".into(), ..Default::default() });
     }
+}
+
+/// A season's match length: its year's rules (an older save: MR15)
+pub fn rounds(s: &Season) -> u32 {
+    s.extra.get("maxrounds").and_then(|v| v.as_u64()).map(|v| v as u32).unwrap_or(30)
 }
 
 /// A scrim partner for a week: the sparring clan or a league clan, turning week to week, never the
@@ -197,7 +206,7 @@ pub fn play_week(c: &mut Career, week: u32, stage: &str) {
         if real(&s.level, &s, f, next.as_deref()) {
             queue.push(i);
         } else {
-            let o = quick::play(&five(c, &f.a), &five(c, &f.b), 30, true, seed(c, i));
+            let o = quick::play(&five(c, &f.a), &five(c, &f.b), rounds(c.league.as_ref().expect("the season")), true, seed(c, i));
             quick_done.push((i, o.score));
         }
     }
@@ -249,7 +258,8 @@ pub fn advance(c: &mut Career) {
         let me = c.clan.id.clone();
         let made: Vec<Fixture> = match (last.stage.as_str(), last.week) {
             ("league", 7) => {
-                let map = map_like(&s.fixtures[0].map, world::MAP_POOL[7 % world::MAP_POOL.len()]);
+                let pool = super::era::pool(c.year);
+                let map = map_like(&s.fixtures[0].map, pool[7 % pool.len()]);
                 league::positional(&table).into_iter().map(|(a, b)| Fixture { week: 8, stage: "league".into(), a, b, map: map.clone(), ..Default::default() }).collect()
             }
             ("league", 8) => {
@@ -376,12 +386,12 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
     let (a, b) = (five(c, &f.a), five(c, &f.b));
     let all: Vec<&super::save::Player> = a.iter().chain(b.iter()).copied().collect();
     let names = |v: &[&super::save::Player]| v.iter().map(|p| night::safe_name(&p.name)).collect::<Vec<_>>().join(",");
-    let resume = fixture_resume(f);
+    let resume = fixture_resume(f, rounds(s));
     let mut ini = vec![
         "; Written by Loner-Strike for a league match of a Career season.".to_string(),
         format!("id={match_id}"),
         "kind=match".into(),
-        "maxrounds=30".into(),
+        format!("maxrounds={}", rounds(s)),
         "playall=0".into(),
         format!("knife={}", resume.is_none() as u8),
         "overtime=1".into(),
@@ -405,11 +415,11 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
 }
 
 /// Where a stopped league match goes on from (the fixture's a as team 0): the night's crash rule
-pub fn fixture_resume(f: &Fixture) -> Option<(u32, u32, u32, &'static str)> {
+pub fn fixture_resume(f: &Fixture, maxrounds: u32) -> Option<(u32, u32, u32, &'static str)> {
     if f.so_far.is_empty() {
         return None;
     }
-    let n = super::save::Night { maxrounds: 30, overtime: true, so_far: Some(Outcome { log: f.so_far.clone(), ..Default::default() }), ..Default::default() };
+    let n = super::save::Night { maxrounds, overtime: true, so_far: Some(Outcome { log: f.so_far.clone(), ..Default::default() }), ..Default::default() };
     night::resume_point(&n)
 }
 
@@ -610,7 +620,7 @@ mod tests {
         assert!(parse_fixture_so_far(&live, "other").is_empty(), "another try's file");
         let f = &mut c.league.as_mut().unwrap().fixtures[i];
         f.so_far = rounds;
-        assert_eq!(fixture_resume(f).map(|r| (r.0, r.1, r.2)), Some((5, 2, 7)));
+        assert_eq!(fixture_resume(f, 30).map(|r| (r.0, r.1, r.2)), Some((5, 2, 7)));
         let files = fixture_files(&c, i, "m2").unwrap();
         let ini = &files.iter().find(|(p, _)| p.ends_with(night::MATCH_FILE)).unwrap().1;
         assert!(ini.contains("resume=5,2,7") && ini.contains("knife=0"), "{ini}");

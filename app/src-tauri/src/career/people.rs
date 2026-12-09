@@ -226,7 +226,7 @@ pub fn gender(p: &Player) -> &str {
 /// by the career's share, seeded per player (so it never changes once given)
 pub fn assign_genders(c: &mut Career) {
     let share = women_share(c) as u32;
-    let id = c.id.clone();
+    let id = c.seed().to_string();
     for p in c.players.iter_mut().filter(|p| p.extra.get("g").is_none()) {
         let g = match super::world::WRITTEN.iter().find(|(w, _)| *w == p.id) {
             Some((_, g)) => *g,

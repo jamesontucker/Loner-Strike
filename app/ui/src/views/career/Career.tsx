@@ -8,7 +8,7 @@ import { fmtDate, gameLanguage, hasText, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Clock, type RoleView, type Fail, type Fate, type Fixture, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Clock, type RoleView, type Fail, type Fate, type Fixture, type Memorial, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
 type Tab = "tryouts" | "week" | "league" | "locker" | "result";
@@ -79,6 +79,15 @@ export default function Career() {
   useEffect(() => {
     void loadList();
   }, [loadList]);
+  // (a new career started from another page part: open it)
+  useEffect(() => {
+    const open = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (id) (setId(id), void loadList());
+    };
+    window.addEventListener("career-open", open);
+    return () => window.removeEventListener("career-open", open);
+  }, [loadList]);
   useEffect(() => {
     if (!id) return;
     keep("ls.career", id);
@@ -147,7 +156,7 @@ export default function Career() {
   const c = view.career;
   const waiting = view.waiting;
   const fate = view.consequences;
-  const header = <Header c={c} fate={fate} clock={view.clock} list={list} pick={setId} start={() => setCreating(true)} setView={(v) => (setView(v), void loadList())} onDeleted={() => { setView(null); setId(""); void loadList(); }} />;
+  const header = <Header c={c} fate={fate} clock={view.clock} seed={view.seed} list={list} pick={setId} start={() => setCreating(true)} setView={(v) => (setView(v), void loadList())} onDeleted={() => { setView(null); setId(""); void loadList(); }} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   if (fate?.dead) return <div className="career">{header}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
   if (fate?.moved) return <div className="career">{header}<section className="panel career-moved"><h2>{t("fate.movedTitle")}</h2><p>{t("fate.movedText")}</p></section></div>;
@@ -191,11 +200,12 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
   const paceOk = pace === "own" || (nights.length >= 1 && nights.length <= 3);
   const [women, setWomen] = useState(10);
   const [rivals, setRivals] = useState("normal");
+  const [code, setCode] = useState("");
   const [world, setWorld] = useState<TakeOption[] | null>(null);
   useEffect(() => {
     getJson<{ clans: TakeOption[] }>("/api/career/world").then((r) => setWorld(Array.isArray(r?.clans) ? r.clans : [])).catch(() => setWorld([]));
   }, []);
-  const start = (own?: StartWith) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute, women, rivals } : { consequences: level, pace, women, rivals });
+  const start = (own?: StartWith) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute, women, rivals, ...(code.trim() ? { seed: code.trim() } : {}) } : { consequences: level, pace, women, rivals, ...(code.trim() ? { seed: code.trim() } : {}) });
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
@@ -259,6 +269,12 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
           <span>{t("people.women")}</span>
           <output className="muted">{t("people.value", { women, men: 100 - women })}</output>
         </div>
+      </section>
+      <section className="career-first-fate">
+        <label className="career-code">
+          <span>{t("era.code")}<Info text={t("era.codeInfo")} /></span>
+          <input value={code} maxLength={40} onChange={(e) => setCode(e.target.value.replace(/[^A-Za-z0-9-]/g, ""))} placeholder={t("era.codePlaceholder")} aria-label={t("era.code")} />
+        </label>
       </section>
       <div className="career-first-choices">
         <section className="panel career-first-choice">
@@ -337,6 +353,7 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
           </div>
         )}
       </section>
+      <HallOfFame />
       {fallen.length > 0 && (
         <section className="career-graveyard">
           <SectionHead title={t("fate.graveyard")} note={t("fate.graveyardNote")} />
@@ -389,7 +406,7 @@ function Crest({ tag, colors }: { tag: string; colors?: string[] }) {
   return <span className="career-crest" style={style} aria-hidden="true">{tag}</span>;
 }
 
-function Header({ c, fate, clock, list, pick, start, setView, onDeleted }: { c: CareerData; fate?: Fate; clock?: Clock; list: Summary[]; pick: (id: string) => void; start: () => void; setView: (v: View) => void; onDeleted: () => void }) {
+function Header({ c, fate, clock, seed, list, pick, start, setView, onDeleted }: { c: CareerData; fate?: Fate; clock?: Clock; seed?: string; list: Summary[]; pick: (id: string) => void; start: () => void; setView: (v: View) => void; onDeleted: () => void }) {
   const { t } = useT("career");
   const ask = useConfirm();
   const toast = useToast();
@@ -478,6 +495,7 @@ function Header({ c, fate, clock, list, pick, start, setView, onDeleted }: { c: 
             ...(live ? (["relaxed", "standard"] as const).filter((l) => l !== level).map((l) => ({ label: t("fate.easeTo", { level: t(`fate.levels.${l}.name`) }), on: () => void ease(l), busy: busy(`career:fate:${c.id}`), busyLabel: t("night.saving") })) : []),
             ...(live && clock?.pace === "realtime" ? [{ label: t("clock.toOwn"), on: () => void toOwn(), busy: busy(`career:pace:${c.id}`), busyLabel: t("night.saving") }] : []),
             ...(live ? [{ label: t("header.exportRoster"), on: () => void exportRoster() }] : []),
+            ...(seed ? [{ label: t("era.copyCode", { code: seed }), on: () => void navigator.clipboard?.writeText(seed).then(() => toast(t("era.copied")), () => toast(seed)) }] : []),
             ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${c.id}`), busyLabel: t("fate.transferring") }] : fate?.moved ? [] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
             { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy("career:delete"), busyLabel: t("header.deleting") },
           ] },
@@ -1307,6 +1325,8 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
     }, t("ladder.starting"));
   return (
     <div className="stack career-league">
+      {view.era?.finale && <Finale view={view} setView={setView} />}
+      {view.era?.legacy && <Legacy l={view.era.legacy} />}
       {view.takeover?.goal && (
         <section className="panel career-expect">
           <p><b>{t("takeover.expects")}</b> {t(`takeover.goals.${view.takeover.goal}.label`)} {t(`takeover.goals.${view.takeover.goal}.text`)}</p>
@@ -1711,7 +1731,7 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
   if (wf.qualified) {
     return (
       <section className="panel career-worlds-go">
-        <h2>{t("worlds.title")}</h2>
+        <h2>{t(view.career.year >= (view.era?.lastYear ?? 2007) && view.career.year === (view.era?.lastYear ?? 2007) ? "worlds.titleLast" : "worlds.title")}</h2>
         <p>{t("worlds.invited", { cost: wf.cost })}</p>
         <div className="row">
           <BusyButton className="btn primary career-big" busy={working} label={t("worlds.go", { cost: wf.cost })} busyLabel={t("night.saving")} disabled={c.fund < wf.cost} onClick={() => post("go")} />
@@ -1725,7 +1745,7 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
   const me = c.clan.id;
   return (
     <section className="career-worlds">
-      <SectionHead title={t("worlds.title")} note={t("worlds.note")} />
+      <SectionHead title={t(view.career.year === (view.era?.lastYear ?? 2007) ? "worlds.titleLast" : "worlds.title")} note={t("worlds.note")} />
       {lan.w.ended && <p className={`panel career-ended ${lan.w.ended}`}>{t(`worlds.ended.${lan.w.ended}`, { champion: lan.w.champion ?? "", prize: lan.w.paid ?? 0 })}</p>}
       {lan.veto && (
         <div className="panel career-veto">
@@ -2000,6 +2020,49 @@ function RealTime({ c, clock, setView }: { c: CareerData; clock: Clock; setView:
   );
 }
 
+/** The era's finale (era.rs): 2007's last season is over; the legacy, then on or a new career */
+function Finale({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const ask = useConfirm();
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const key = `career:finale:${c.id}`;
+  const go = async (what: "continue" | "new") => {
+    if (!(await ask(t(what === "continue" ? "era.continueAsk" : "era.newAsk"), { ok: t(what === "continue" ? "era.continue" : "era.new") }))) return;
+    await run(key, async () => {
+      const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/finale`, { what }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      toast(t(what === "continue" ? "era.continued" : "era.newStarted"));
+      setView(v);
+      if (what === "new") window.dispatchEvent(new CustomEvent("career-open", { detail: v.career.id }));
+    }, t("night.saving"));
+  };
+  return (
+    <section className="panel career-finale">
+      <p className="career-sub">{t("era.finaleKicker", { year: view.era?.lastYear ?? 2007 })}</p>
+      <h2>{t("era.finaleTitle")}</h2>
+      <p>{t("era.finaleText", { clan: c.clan.name })}</p>
+      <div className="row">
+        <BusyButton className="btn primary" busy={busy(key)} label={t("era.continue")} busyLabel={t("night.saving")} onClick={() => go("continue")} />
+        <button type="button" className="btn" disabled={busy(key)} onClick={() => go("new")}>{t("era.new")}</button>
+      </div>
+      <p className="muted">{t("era.newNote")}</p>
+    </section>
+  );
+}
+
+/** The career's legacy, once the era's over */
+function Legacy({ l }: { l: Memorial & { clan?: string } }) {
+  const { t } = useT("career");
+  return (
+    <section className="panel career-legacy">
+      <h3>{t("era.legacy")}</h3>
+      <p>{t("era.legacyLine", { seasons: l.seasons, won: l.won, lost: l.lost, titles: l.titles, best: l.best ? t("fate.bestLine", { division: t(`ladder.divisions.${l.best.division}`), place: l.best.place }) : "-" })}</p>
+    </section>
+  );
+}
+
 /** Tonight per plan of yours: rounds, won, meetings made of all, throws that landed (knows.rs record) */
 function PlanRecord({ r }: { r: Outcome }) {
   const { t } = useT("career");
@@ -2026,6 +2089,30 @@ function PlanRecord({ r }: { r: Outcome }) {
             <span>{t("practice.recordRounds", { rounds: e[0], won: e[1] })}</span>
             {e[2] + e[3] > 0 && <span className={e[3] > e[2] ? "career-warn" : ""}>{t("practice.recordMeets", { met: e[2], meets: e[2] + e[3] })}</span>}
             {e[4] > 0 && <span>{t("practice.recordThrows", { good: e[4] - e[5], thrown: e[4] })}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The Hall of Fame: every career's legacy and fallen Hardcore clan on this computer (era.rs) */
+function HallOfFame() {
+  const { t } = useT("career");
+  const [hall, setHall] = useState<(Memorial & { clan?: string; career?: string })[] | null>(null);
+  useEffect(() => {
+    getJson<{ hall: (Memorial & { clan?: string })[] }>("/api/career/hall").then((r) => setHall(Array.isArray(r?.hall) ? r.hall : [])).catch(() => setHall([]));
+  }, []);
+  if (!hall || !hall.length) return null;
+  return (
+    <section className="career-hall">
+      <SectionHead title={t("era.hall")} note={t("era.hallNote")} />
+      <ul className="career-hall-list">
+        {hall.map((h, i) => (
+          <li key={i} className={`panel career-hall-entry ${h.how === "finale" ? "legacy" : "fell"}`}>
+            <b>{h.clan}</b>
+            <span>{h.how === "finale" ? t("era.hallLegacy", { year: h.year }) : t(`fate.how.${h.how}.short`)}</span>
+            <span className="muted">{t("era.legacyLine", { seasons: h.seasons, won: h.won, lost: h.lost, titles: h.titles, best: h.best ? t("fate.bestLine", { division: t(`ladder.divisions.${h.best.division}`), place: h.best.place }) : "-" })}</span>
           </li>
         ))}
       </ul>

@@ -294,6 +294,11 @@ impl Career {
     pub fn night_mut(&mut self, id: &str) -> Option<&mut Night> {
         self.nights.iter_mut().find(|n| n.id == id)
     }
+    /// The world's seed: what makes its generated people and clans (a world code shared from another
+    /// career, else this career's own id; era.rs)
+    pub fn seed(&self) -> &str {
+        self.extra.get("seed").and_then(|v| v.as_str()).filter(|s| !s.is_empty()).unwrap_or(&self.id)
+    }
     /// The first night not played yet
     pub fn next_night(&self) -> Option<&Night> {
         self.nights.iter().find(|n| n.state != "done")
