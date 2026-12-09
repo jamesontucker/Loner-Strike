@@ -36,7 +36,7 @@ use axum::extract::{Path as UrlPath, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::routing::{get, post};
 use axum::{Json, Router};
-use save::{Career, Clan, Night, Player, Stats};
+use save::{Career, Clan, Night, Outcome, Player, Stats};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::sync::Mutex;
