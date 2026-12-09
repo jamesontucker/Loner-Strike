@@ -1247,8 +1247,9 @@ finish()
 	write_status()
 	if (g_Lsc)
 	{
-		// the night is over: the app reads it; the game stays where it is until the person leaves
-		lsc_write_result()
+		// the night is over: the app reads it (in a moment: the game's text saying how the last
+		// round ended comes just after it's counted); the game stays where it is until the person leaves
+		set_task(1.5, "task_lsc_result", TASK_LSC + 1)
 		lsc_write_live()
 		msg(0, "SC_CAREER_OVER")
 		return 0
@@ -2002,14 +2003,10 @@ lsc_new_round()
 	g_ClutchBy[1] = g_ClutchBy[2] = 0
 	g_ClutchVs[1] = g_ClutchVs[2] = 0
 	g_Why = WHY_NONE
+	// (everyone on a team has a line, kills or not)
 	for (new p = 1; p <= MaxClients; p++)
-	{
-		if (!is_user_connected(p) || is_user_hltv(p) || !on_team(p))
-			continue
-		new i = lsc_stat(p)
-		if (i >= 0)
-			g_StRounds[i]++
-	}
+		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
+			lsc_stat(p)
 }
 
 public ev_lsc_death()
@@ -2171,6 +2168,13 @@ lsc_round_end(CsTeams:side)
 	}
 	for (new p = 1; p <= MaxClients; p++)
 	{
+		// a round played: by who was on a team when it ended (a restart's extra new round isn't one)
+		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
+		{
+			new j = lsc_stat(p)
+			if (j >= 0)
+				g_StRounds[j]++
+		}
 		if (g_RoundK[p] < 3 || !is_user_connected(p))
 			continue
 		new i = lsc_stat(p)
@@ -2183,6 +2187,11 @@ lsc_round_end(CsTeams:side)
 		else
 			g_StK3[i]++
 	}
+}
+
+public task_lsc_result()
+{
+	lsc_write_result()
 }
 
 // A file the app reads: written whole, then put in place
