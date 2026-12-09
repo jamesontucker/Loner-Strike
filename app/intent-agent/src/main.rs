@@ -147,15 +147,12 @@ fn main() {
     backend.void_logs();
     // (on the graphics card when asked and this build has it; the processor if that doesn't load)
     let on_card = cfg!(feature = "vulkan") && a.gpu > 0;
-    let model = on_card
-        .then(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default().with_n_gpu_layers(a.gpu)).ok())
-        .flatten()
-        .map(Ok)
-        .unwrap_or_else(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default()))
-        .unwrap_or_else(|e| {
-            eprintln!("ls-intent: can't load the model {}: {e}", a.model);
-            std::process::exit(1);
-        });
+    let card_model = on_card.then(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default().with_n_gpu_layers(a.gpu)).ok()).flatten();
+    let on_card = card_model.is_some();
+    let model = card_model.map(Ok).unwrap_or_else(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default())).unwrap_or_else(|e| {
+        eprintln!("ls-intent: can't load the model {}: {e}", a.model);
+        std::process::exit(1);
+    });
     let params = LlamaContextParams::default().with_n_ctx(NonZeroU32::new(CTX)).with_n_batch(CTX).with_n_ubatch(128).with_n_threads(a.threads).with_n_threads_batch(a.threads);
     let ctx = model.new_context(&backend, params).unwrap_or_else(|e| {
         eprintln!("ls-intent: can't start the model: {e}");
@@ -178,7 +175,7 @@ fn main() {
     });
     // (the first line reads the whole model in: that's done before anyone waits for it)
     asker.answer("t\tbot\ta\thello", 1.0);
-    println!("ls-intent: ready on 127.0.0.1:{}", a.port);
+    println!("ls-intent: ready on 127.0.0.1:{} ({})", a.port, where_it_runs(on_card));
     for c in listener.incoming() {
         let Ok(mut c) = c else { continue };
         // one at a time; someone who connects and says nothing doesn't hold it up for long
@@ -212,5 +209,18 @@ fn read_asked(c: &std::net::TcpStream) -> Option<String> {
             Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
             Err(_) => return None,
         }
+    }
+}
+
+/// Where the model is: the graphics card it was put on, or the processor (said with "ready", so the app
+/// can tell a card was really used and fall back to the processor build when it wasn't)
+fn where_it_runs(on_card: bool) -> String {
+    use llama_cpp_2::{list_llama_ggml_backend_devices, LlamaBackendDeviceType};
+    let card = on_card
+        .then(|| list_llama_ggml_backend_devices().into_iter().find(|d| matches!(d.device_type, LlamaBackendDeviceType::Gpu | LlamaBackendDeviceType::IntegratedGpu)))
+        .flatten();
+    match card {
+        Some(d) => format!("gpu: {}, {} MB free", d.description, d.memory_free >> 20),
+        None => "cpu".into(),
     }
 }
