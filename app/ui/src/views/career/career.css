@@ -314,3 +314,4 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-realtime h4 { margin: 0; }
 .career-realtime .grow { flex: 1; min-width: 200px; }
 .career-realtime input[type="password"] { width: 100%; }
+.career-clock .link { align-self: flex-start; }

@@ -600,6 +600,7 @@ test("Real time: open minutes before, the bots at the time, asking to move it, o
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-6/pace", { what: "auto", night: "w1", on: false }]);
   await expect(auto).not.toBeChecked();
+  await expect(page.getByText("You're playing it yourself.")).toBeVisible();
   await match.getByRole("button", { name: /Ask to move it \(3 left/ }).click();
   await match.getByRole("button", { name: "Ask them" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
