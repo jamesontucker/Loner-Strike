@@ -32,6 +32,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/decline")) return views[now];
       if (path.endsWith("/tryout")) return (now = "own-tryouts"), views[now];
       if (path.endsWith("/next-season")) return (now = "next-season"), views[now];
+      if (path.endsWith("/worlds")) return (now = (body as { what: string }).what === "go" ? "worlds-veto" : now), views[now];
       if (path.endsWith("/level")) {
         const v = structuredClone(views[now]) as { career: { league: { level: string } } };
         v.career.league.level = (body as { level: string }).level;
@@ -42,7 +43,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -299,5 +300,25 @@ test("the end of a season: how it ended, up the ladder, the next season", async 
   await expect(page.locator(".career-history li").first()).toContainText("finished 1 of 8");
   await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
   await shot(page, "next-season");
+  expect(await noSideScroll(page)).toBe(true);
+});
+
+test("the World Finals: invited, going, the groups and the map veto", async ({ page }) => {
+  const c = career(VIEWS(), "worlds-invited");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "League").click();
+  const go = page.getByRole("button", { name: /Go to the LAN/ });
+  await expect(go).toBeEnabled();
+  await shot(page, "worlds-invited");
+  await go.click();
+  expect(c.posts.some(([p, b]) => p.endsWith("/worlds") && (b as { what: string }).what === "go")).toBe(true);
+  // the groups: two tables of four; you won yours; the semifinal waits for your strike
+  await expect(page.locator(".career-worlds-groups table")).toHaveCount(2);
+  await expect(page.locator(".career-worlds-groups tr.you")).toHaveCount(1);
+  await expect(page.locator(".career-veto")).toBeVisible();
+  await expect(page.locator(".career-veto").getByRole("button", { name: /^Strike / })).toHaveCount(5);
+  await shot(page, "worlds-veto");
+  await page.locator(".career-veto").getByRole("button", { name: "Strike de_nuke" }).click();
+  expect(c.posts.some(([p, b]) => p.endsWith("/worlds") && (b as { what: string; map: string }).map === "de_nuke")).toBe(true);
   expect(await noSideScroll(page)).toBe(true);
 });

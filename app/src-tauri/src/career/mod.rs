@@ -1352,6 +1352,29 @@ mod tests {
         put("season-end", view(&end, None));
         ladder::next_season(&mut end, &|m| m.to_string()).unwrap();
         put("next-season", view(&end, None));
+                // the World Finals: invited (the Invite final lost), then the groups won and the semifinal's veto
+        let mut lan = new_career("c-20430-4", "cstrike", 1_765_000_000);
+        {
+            let s = lan.league.as_mut().unwrap();
+            s.division = "invite".into();
+            s.ended = "final".into();
+            s.fixtures.push(league::Fixture { week: 10, stage: "final".into(), a: "ns".into(), b: "bh".into(), score: Some([16, 12]), map: "de_inferno".into(), ..Default::default() });
+        }
+        lan.fund = 300;
+        lan.events.clear();
+        put("worlds-invited", view(&lan, None));
+        worlds::go(&mut lan, &|m| m.to_string()).unwrap();
+        for _ in 0..3 {
+            let n = lan.nights.iter().find(|n| n.kind == "lan" && n.state != "done").cloned().unwrap();
+            let us: Vec<Player> = season::five(&lan, "bh").into_iter().cloned().collect();
+            let them: Vec<Player> = season::five(&lan, &n.vs).into_iter().cloned().collect();
+            let mut o = quick::play(&us.iter().collect::<Vec<_>>(), &them.iter().collect::<Vec<_>>(), 30, true, 5);
+            o.score = [16, o.score[1].min(14)];
+            o.how = "quick".into();
+            finish_night(&mut lan, &n, o);
+            lan.events.clear();
+        }
+        put("worlds-veto", view(&lan, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }
