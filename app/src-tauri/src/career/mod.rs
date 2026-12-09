@@ -275,18 +275,19 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
         story::after_night(c, &n, &o);
-        // the league: your score in the calendar, and the week's other matches
-        season::after_my_night(c, &n, &o);
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
         let nn = c.night_mut(&n.id)?;
         nn.state = "done".into();
-        nn.result = Some(o);
+        nn.result = Some(o.clone());
         nn.so_far = None;
         nn.note.clear();
         c.played = now();
         if n.kind == "match" {
             c.week += 1;
         }
+        // the league: your score in the calendar, and the week's other matches (after the night is
+        // done, so the next opponent is the next one)
+        season::after_my_night(c, &n, &o);
         return None;
     }
     let live_now = live.as_deref().and_then(|t| night::parse_live(t, &id));
