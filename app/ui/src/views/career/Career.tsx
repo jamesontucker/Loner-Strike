@@ -1810,14 +1810,14 @@ function RolePanel({ view, setView }: { view: View; setView: (v: View) => void }
           {r.kind !== "coach" && (
             <label>
               <span>{t("role.pos")}<Info text={t("role.posInfo")} /></span>
-              <select value={r.pos} disabled={busy(key)} onChange={(e) => set({ pos: e.target.value })}>
+              <select value={r.pos} aria-label={t("role.pos")} disabled={busy(key)} onChange={(e) => set({ pos: e.target.value })}>
                 {r.positions.map((p) => <option key={p} value={p}>{t(`lineup.pos.${p}`)}</option>)}
               </select>
             </label>
           )}
           <label>
             <span>{t("role.caller")}<Info text={t("role.callerInfo")} /></span>
-            <select value={r.caller} disabled={busy(key)} onChange={(e) => set({ caller: e.target.value })}>
+            <select value={r.caller} aria-label={t("role.caller")} disabled={busy(key)} onChange={(e) => set({ caller: e.target.value })}>
               <option value="you">{t("role.youCall")}</option>
               {mine.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>

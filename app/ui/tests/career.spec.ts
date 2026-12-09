@@ -740,11 +740,11 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   const c = career(VIEWS(), "role");
   await open(page, { section: "career", handle: c.handle });
   const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) });
-  await expect(panel.getByLabel(/Who calls/)).toHaveValue("celery");
-  await expect(panel.getByLabel(/Starting position/)).toHaveValue("awp");
+  await expect(panel.getByRole("combobox", { name: "Who calls" })).toHaveValue("celery");
+  await expect(panel.getByRole("combobox", { name: "Starting position" })).toHaveValue("awp");
   await expect(panel).toContainText("Celery calls.");
   await shot(page, "role-week");
-  await panel.getByLabel(/Who calls/).selectOption("you");
+  await panel.getByRole("combobox", { name: "Who calls" }).selectOption("you");
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/role", { caller: "you" }]);
   await tab(page, "Last result").click();
@@ -756,5 +756,5 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/role", { kind: "coach" }]);
   await expect(page.locator(".career-night.next").first().getByRole("button", { name: "Play it in the game" })).toHaveCount(0);
-  await expect(panel.getByLabel(/Starting position/)).toHaveCount(0);
+  await expect(panel.getByRole("combobox", { name: "Starting position" })).toHaveCount(0);
 });
