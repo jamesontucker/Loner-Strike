@@ -924,17 +924,22 @@ link_ladders()
 		new Float:lx = (mn[0] + mx[0]) * 0.5, Float:ly = (mn[1] + mx[1]) * 0.5
 		new foot[8], nf, top[8], nt
 		new Float:fzv[8]
+		// (the floor at a ladder's top often has no area of its own on a map's learned mesh - a roof edge the
+		// bots never walked: then the nearest area up there in a straight line from the top, up to 240 off.
+		// hns_floppytown: the hiders' spawn roof, 170 from its ladder, was cut off from everyone else)
+		for (new pass = 0; pass < 2 && (pass == 0 || nt == 0); pass++)
 		for (new a = 0; a < g_Areas; a++)
 		{
 			new Float:dx = floatmax(0.0, floatmax(g_AX0[a] - mx[0], mn[0] - g_AX1[a]))
 			new Float:dy = floatmax(0.0, floatmax(g_AY0[a] - mx[1], mn[1] - g_AY1[a]))
-			if (dx > 40.0 || dy > 40.0)
+			new Float:reach = pass ? 240.0 : 40.0
+			if (dx > reach || dy > reach)
 				continue
 			new Float:p[3], Float:q[3]
 			p[0] = floatclamp(lx, g_AX0[a], g_AX1[a])
 			p[1] = floatclamp(ly, g_AY0[a], g_AY1[a])
 			p[2] = area_z(a, p[0], p[1])
-			new bool:isFoot = p[2] > mn[2] - 48.0 && p[2] < mn[2] + 40.0
+			new bool:isFoot = !pass && p[2] > mn[2] - 48.0 && p[2] < mn[2] + 40.0
 			new bool:isTop = p[2] > mx[2] - 48.0 && p[2] < mx[2] + 40.0
 			if (!isFoot && !isTop)
 				continue
