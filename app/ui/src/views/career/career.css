@@ -377,3 +377,12 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-calls { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .career-calls label { display: flex; flex-direction: column; gap: 4px; }
 .career-calls label > span { color: var(--bone-dim); font-size: 13px; }
+
+/* Ask the coach about a round (coach.rs why) */
+.career-why form label { display: flex; flex-direction: column; gap: 4px; }
+.career-why form label > span { color: var(--bone-dim); font-size: 13px; }
+.career-why form { align-items: flex-end; }
+.career-why-answer { margin-top: 10px; }
+.career-why-answer h4 { margin: 0 0 6px; }
+.career-why-answer ul { margin: 0; padding-left: 18px; line-height: 1.55; }
+.career-why-said { font-style: italic; color: var(--bone); }

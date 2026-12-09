@@ -1436,5 +1436,25 @@
     "sending": "Sending…",
     "suggested": "Suggested {{plan}} to {{name}}. Watch team chat for the answer.",
     "called": "Called: {{plan}}."
+  },
+  "why": {
+    "label": "Ask the coach about",
+    "roundWon": "round {{n}} (won)",
+    "roundLost": "round {{n}} (lost)",
+    "ask": "Why?",
+    "asking": "Thinking…",
+    "titleWon": "Why we won round {{n}}",
+    "titleLost": "Why we lost round {{n}}",
+    "openedWon": "{{by}} opened it on {{of}} at {{t}} s, and their side didn't trade it.",
+    "openedTraded": "{{by}} opened it on {{of}} at {{t}} s, but was traded right away.",
+    "openedLostTraded": "{{by}} got the first kill on {{of}} at {{t}} s; we traded it.",
+    "openedLost": "{{by}} got the first kill on {{of}} at {{t}} s, and nobody traded it.",
+    "downEarly": "By 30 seconds we'd lost {{us}} to their {{them}}.",
+    "buys": "We were on a {{ours}} buy, they were on a {{theirs}} buy.",
+    "plans": "We ran {{plan}} against their {{theirs}}. Meetups missed: {{missed}}. Grenades that went wrong: {{bad}}.",
+    "clutchTheirs": "{{who}} won a 1v{{vs}} for them.",
+    "clutchOurs": "{{who}} won a 1v{{vs}} for us.",
+    "ended": "It ended: {{why}}.",
+    "notThere": "You weren't where the caller sent you ({{place}})."
   }
 }

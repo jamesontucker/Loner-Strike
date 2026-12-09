@@ -46,6 +46,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       }
       if (path.endsWith("/practice")) return views[now];
       if (path.endsWith("/call")) return { ok: true };
+      if (path.endsWith("/why")) return { ok: true, round: (body as { round: number }).round, won: false, reasons: [{ key: "why.openedLost", args: { by: "clamp", of: "Leek", t: 12.4, traded: false } }, { key: "why.buys", args: { ours: "force", theirs: "full" } }, { key: "why.ended", args: { why: "defuse", won: false } }], said: null };
       if (path.endsWith("/role")) {
         const v = structuredClone(views[now]) as { role: Record<string, string> };
         Object.assign(v.role, body as object);
@@ -858,4 +859,21 @@ test("calls during your night: suggest a plan to your caller, or overrule", asyn
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/call", { how: "call", plan: "Rush B" }]);
   await shot(page, "calls");
+});
+
+test("ask the coach why a round was lost", async ({ page }) => {
+  const c = career(VIEWS(), "after-match");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Last result").click();
+  const why = page.locator(".career-why");
+  await why.getByRole("combobox", { name: "Ask the coach about" }).selectOption({ index: 0 });
+  await why.getByRole("button", { name: "Why?" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/why", { night: "w1", round: 0 }]);
+  const ans = page.locator(".career-why-answer");
+  await expect(ans).toContainText("Why we lost round 1");
+  await expect(ans).toContainText("clamp got the first kill on Leek at 12.4 s, and nobody traded it.");
+  await expect(ans).toContainText("We were on a force buy, they were on a full buy.");
+  await expect(ans).toContainText("It ended: defused.");
+  await shot(page, "why");
 });

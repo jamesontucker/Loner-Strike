@@ -60,6 +60,76 @@ fn replay_at(rec: RoundStarts, round: u32, t: f32) -> Option<(String, f32)> {
     starts.get(round as usize).map(|s| (id.to_string(), (s + t - 3.0).max(0.0)))
 }
 
+/// Why a round went the way it did (CAREER-PLAN.md 4: "why did we lose round 14?"): only what
+/// happened, in order of weight: the opening duel and whether it was traded, being a player down
+/// early, the buys, the plans each side ran and how yours went (meetings missed, grenades), how it
+/// ended, a clutch, and whether you went where your caller sent you. Each reason: {key, args}
+/// for the page, and a plain English line for AI Conversation's coach to phrase (never shown).
+pub fn why(o: &Outcome, round: usize, ours: &[String]) -> Vec<(String, Value, String)> {
+    let mine = |id: &str| ours.iter().any(|x| x == id);
+    let mut out: Vec<(String, Value, String)> = Vec::new();
+    let Some(r) = o.log.get(round) else { return out };
+    let won = r.w == 0;
+    let side = our_side(r).unwrap_or("T");
+    let name = |id: &str| -> String { o.teams.iter().flatten().find(|l| l.id == id || l.name == id).map(|l| if l.id == "you" { "you".to_string() } else { l.name.clone() }).unwrap_or_else(|| id.to_string()) };
+    let mut ks: Vec<&Kill> = o.kills.iter().filter(|k| k.round as usize == round).collect();
+    ks.sort_by(|a, b| a.t.total_cmp(&b.t));
+    // the opening duel, and the trade
+    if let Some(first) = ks.first() {
+        let ours_opened = mine(&first.by);
+        let traded = ks.iter().skip(1).any(|k| k.t - first.t <= 3.0 && k.of == first.by);
+        let a = json!({"by": name(&first.by), "of": name(&first.of), "t": (first.t * 10.0).round() / 10.0, "traded": traded});
+        let key = match (ours_opened, traded) {
+            (true, false) => "why.openedWon",
+            (true, true) => "why.openedTraded",
+            (false, true) => "why.openedLostTraded",
+            (false, false) => "why.openedLost",
+        };
+        let en = format!("{} killed {} first at {:.0} seconds{}", name(&first.by), name(&first.of), first.t, if traded { ", and was traded" } else { ", not traded" });
+        out.push((key.into(), a, en));
+        // a man down early: deaths of ours before their second death, in the first 30 s
+        let (mut us_dead, mut them_dead) = (0, 0);
+        for k in ks.iter().filter(|k| k.t <= 30.0) {
+            if mine(&k.of) {
+                us_dead += 1;
+            } else {
+                them_dead += 1;
+            }
+        }
+        if us_dead >= them_dead + 2 {
+            out.push(("why.downEarly".into(), json!({"us": us_dead, "them": them_dead}), format!("by 30 seconds we had lost {us_dead} players to their {them_dead}")));
+        }
+    }
+    // the buys: [T, CT], 0 full, 1 save, 2 force
+    let (ours_buy, theirs_buy) = if side == "T" { (r.buy[0], r.buy[1]) } else { (r.buy[1], r.buy[0]) };
+    if ours_buy != theirs_buy {
+        let word = |b: u8| ["full", "save", "force"][b.min(2) as usize];
+        out.push(("why.buys".into(), json!({"ours": word(ours_buy), "theirs": word(theirs_buy)}), format!("we were on a {} buy, they were on a {} buy", word(ours_buy), word(theirs_buy))));
+    }
+    // the plans and how ours went
+    let (ours_plan, theirs_plan) = if side == "T" { (r.plans.first(), r.plans.get(1)) } else { (r.plans.get(1), r.plans.first()) };
+    if let Some(p) = ours_plan.filter(|p| !p.is_empty()) {
+        let missed = r.rec.get(1).copied().unwrap_or(0);
+        let bad = r.rec.get(3).copied().unwrap_or(0);
+        let a = json!({"plan": p, "theirs": theirs_plan.cloned().unwrap_or_default(), "missed": missed, "bad": bad});
+        out.push(("why.plans".into(), a, format!("we ran {p} against their {}{}{}", theirs_plan.map(String::as_str).filter(|x| !x.is_empty()).unwrap_or("default"), if missed > 0 { format!(", missed {missed} meetup(s)") } else { String::new() }, if bad > 0 { format!(", {bad} grenade(s) went wrong") } else { String::new() })));
+    }
+    // a clutch
+    if !r.clutch.is_empty() {
+        let theirs = !mine(&r.clutch);
+        out.push((if theirs { "why.clutchTheirs" } else { "why.clutchOurs" }.into(), json!({"who": name(&r.clutch), "vs": r.vs}), format!("{} won a 1v{} clutch", name(&r.clutch), r.vs)));
+    }
+    // how it ended
+    out.push(("why.ended".into(), json!({"why": r.why, "won": won}), format!("the round ended by {}", if r.why.is_empty() { "elimination" } else { &r.why })));
+    // where the caller sent you
+    if let Some((went, at)) = &r.you {
+        if *went == 0 {
+            out.push(("why.notThere".into(), json!({"place": place_words(at)}), format!("you were not where the caller sent you ({})", place_words(at))));
+        }
+    }
+    out
+}
+
 /// The notes for a night. `ours`: your clan's players' ids ("you" among them when you played).
 pub fn notes(o: &Outcome, ours: &[String], places: Places, rec: RoundStarts) -> Vec<Note> {
     let mine = |id: &str| ours.iter().any(|x| x == id);
@@ -284,5 +354,23 @@ mod tests {
         let n = notes(&o, &["you".to_string()], &none, None);
         assert_eq!(n.iter().map(|x| x.key.as_str()).collect::<Vec<_>>(), ["coach.tryForce"]);
         assert_eq!(n[0].rounds, [2, 3]);
+    }
+
+    #[test]
+    fn why_a_round_was_lost() {
+        let mut o = Outcome::default();
+        o.teams[0].push(super::super::save::Line { id: "leek".into(), name: "Leek".into(), ..Default::default() });
+        o.teams[1].push(super::super::save::Line { id: "".into(), name: "clamp".into(), ..Default::default() });
+        o.log.push(Round { w: 1, side: "CT".into(), why: "defuse".into(), buy: [2, 0], plans: vec!["Rush B".into(), "2-2-1 B".into()], rec: vec![0, 1, 2, 1], clutch: "clamp".into(), vs: 2, you: Some((0, "BombsiteB".into())), ..Default::default() });
+        o.kills = vec![
+            Kill { round: 0, t: 12.0, by: "clamp".into(), of: "leek".into(), ..Default::default() },
+            Kill { round: 0, t: 20.0, by: "clamp".into(), of: "you".into(), ..Default::default() },
+        ];
+        let w = why(&o, 0, &["leek".into(), "you".into()]);
+        let keys: Vec<&str> = w.iter().map(|x| x.0.as_str()).collect();
+        assert_eq!(keys, ["why.openedLost", "why.downEarly", "why.buys", "why.plans", "why.clutchTheirs", "why.ended", "why.notThere"]);
+        assert_eq!(w[2].1["ours"], "force");
+        assert!(w[3].2.contains("missed 1 meetup"));
+        assert!(why(&o, 5, &[]).is_empty());
     }
 }

@@ -253,6 +253,8 @@
     "noSuchChoice": "That isn't one of the answers.",
     "noSuchClan": "That clan isn't in the league.",
     "noSuchEvent": "That message isn't there anymore.",
+    "noSuchNight": "That night isn't in the career.",
+    "noSuchRound": "That round isn't in the night.",
     "noVeto": "There's no map veto waiting.",
     "noWorlds": "There's no LAN on.",
     "notDead": "This clan is still alive.",

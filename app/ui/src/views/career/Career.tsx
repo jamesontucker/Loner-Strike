@@ -1153,6 +1153,7 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
         <>
           <Coach notes={r.coach ?? []} recording={r.recording ?? null} />
           <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} who={(id) => c.players.find((p) => p.id === id)?.name ?? id} />
+          <WhyRound c={c} n={n} r={r} />
           <section>
             <SectionHead title={t("result.board")} />
             <div className="career-boards">
@@ -2091,6 +2092,53 @@ function Legacy({ l }: { l: Memorial & { clan?: string } }) {
     <section className="panel career-legacy">
       <h3>{t("era.legacy")}</h3>
       <p>{t("era.legacyLine", { seasons: l.seasons, won: l.won, lost: l.lost, titles: l.titles, best: l.best ? t("fate.bestLine", { division: t(`ladder.divisions.${l.best.division}`), place: l.best.place }) : "-" })}</p>
+    </section>
+  );
+}
+
+/** Ask the coach about a round (coach.rs why): what happened in it, in order of weight, and with AI
+ *  Conversation on, the coach saying it his way */
+function WhyRound({ c, n, r }: { c: CareerData; n: Night; r: Outcome }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  // (the last round lost, to start with)
+  const lastLost = r.log.map((x, i) => (x.w === 1 ? i : -1)).filter((i) => i >= 0).pop() ?? 0;
+  const [round, setRound] = useState(lastLost);
+  const [ans, setAns] = useState<{ round: number; won: boolean; reasons: { key: string; args: Record<string, unknown> }[]; said: string | null } | null>(null);
+  useEffect(() => setAns(null), [n.id]);
+  const key = `career:why:${c.id}`;
+  const ask = () =>
+    run(key, async () => {
+      const v = await postJson<{ ok: true; round: number; won: boolean; reasons: { key: string; args: Record<string, unknown> }[]; said: string | null } | Fail>(`/api/career/${encodeURIComponent(c.id)}/why`, { night: n.id, round }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setAns(v);
+    }, t("why.asking"));
+  const words = (x: { key: string; args: Record<string, unknown> }) => {
+    const a = { ...x.args } as Record<string, string | number | boolean>;
+    if (x.key === "why.ended") a.why = t(`result.why.${String(x.args.why ?? "")}`);
+    if (typeof a.by === "string" && a.by === "you") a.by = t("lineup.you");
+    if (typeof a.of === "string" && a.of === "you") a.of = t("lineup.you");
+    return t(x.key, a as Record<string, string | number>);
+  };
+  return (
+    <section className="career-why">
+      <form className="row" onSubmit={(e) => { e.preventDefault(); ask(); }}>
+        <label>
+          <span>{t("why.label")}</span>
+          <select value={round} onChange={(e) => setRound(Number(e.target.value))} aria-label={t("why.label")}>
+            {r.log.map((x, i) => <option key={i} value={i}>{t(x.w === 0 ? "why.roundWon" : "why.roundLost", { n: i + 1 })}</option>)}
+          </select>
+        </label>
+        <BusyButton type="submit" className="btn" busy={busy(key)} label={t("why.ask")} busyLabel={t("why.asking")} />
+      </form>
+      {ans && (
+        <div className="panel career-why-answer" aria-live="polite">
+          <h4>{t(ans.won ? "why.titleWon" : "why.titleLost", { n: ans.round + 1 })}</h4>
+          {ans.said && <p className="career-why-said">&ldquo;{ans.said}&rdquo;</p>}
+          <ul>{ans.reasons.map((x, i) => <li key={i}>{words(x)}</li>)}</ul>
+        </div>
+      )}
     </section>
   );
 }

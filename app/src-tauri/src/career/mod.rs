@@ -1511,6 +1511,59 @@ async fn api_practice(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req
 
 #[derive(Deserialize, Default)]
 #[serde(default)]
+struct WhyReq {
+    night: String,
+    /// 0 the night's first
+    round: usize,
+}
+
+/// "Why did we lose round 14?" (coach.rs why): the reasons from what happened, and with AI
+/// Conversation on, the coach saying it in his own words
+async fn api_why(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<WhyReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let Some(n) = c.night(&req.night).cloned() else { return err(crate::i18n::Msg::new("career.noSuchNight", "That night isn't in the career.").en()) };
+        let Some(o) = n.result.as_ref() else { return err(crate::i18n::Msg::new("career.noSuchNight", "That night isn't in the career.").en()) };
+        let reasons = coach::why(o, req.round, &ours(&c, &n));
+        if reasons.is_empty() {
+            return err(crate::i18n::Msg::new("career.noSuchRound", "That round isn't in the night.").en());
+        }
+        let won = o.log.get(req.round).is_some_and(|r| r.w == 0);
+        // (the coach's own words, when the model's up: from the same facts, nothing more)
+        let said = crate::smartchat::ready_for_talk()
+            .then(|| {
+                let r = crate::smartchat::reply::ReplyReq {
+                    bot: "Coach".into(),
+                    persona: "f".into(),
+                    mood: "normal".into(),
+                    kind: "reply".into(),
+                    message: format!("why did we {} round {}?", if won { "win" } else { "lose" }, req.round + 1),
+                    human: "you".into(),
+                    context: json!({"place": "the clan's IRC channel, after a match", "clan": c.clan.name}).as_object().cloned().unwrap_or_default(),
+                    traits: "the clan's coach: plain, short, only what happened".into(),
+                    relation: "clanmate".into(),
+                    events: reasons.iter().map(|x| crate::smartchat::reply::plain(&x.2, 120)).collect(),
+                    rude: false,
+                    lobby: "normal".into(),
+                    ..Default::default()
+                }
+                .tidy();
+                crate::smartchat::reply_now(&r)
+            })
+            .flatten();
+        ok(json!({"ok": true, "round": req.round, "won": won, "reasons": reasons.iter().map(|x| json!({"key": x.0, "args": x.1})).collect::<Vec<_>>(), "said": said}))
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
 struct CallReq {
     /// "suggest" or "call"
     how: String,
@@ -2163,6 +2216,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/practice", post(api_practice))
         .route("/api/career/:id/finale", post(api_finale))
         .route("/api/career/:id/call", post(api_call))
+        .route("/api/career/:id/why", post(api_why))
 }
 
 #[cfg(test)]
