@@ -79,14 +79,19 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
     }
     let (lo, hi) = level(division);
     let taken_names: Vec<String> = c.others.iter().map(|o| o.name.clone()).collect();
+    // (seven names, no word used twice in a division, none taken)
     let mut names: Vec<String> = Vec::new();
-    let mut k = roll(c, &format!("{division}/names")) as usize;
-    while names.len() < 7 {
-        let n = format!("{} {}", ADJ[k % ADJ.len()], NOUN[(k / ADJ.len()) % NOUN.len()]);
-        if !taken_names.contains(&n) && !names.contains(&n) && n != c.clan.name {
+    let (ka, kn) = (roll(c, &format!("{division}/adj")) as usize, roll(c, &format!("{division}/noun")) as usize);
+    let mut i = 0usize;
+    while names.len() < 7 && i < 400 {
+        let adj = ADJ[(ka + i * 7) % ADJ.len()];
+        let noun = NOUN[(kn + i * 3) % NOUN.len()];
+        let n = format!("{adj} {noun}");
+        let used = names.iter().any(|x| x.starts_with(&format!("{adj} ")) || x.ends_with(&format!(" {noun}")));
+        if !used && !taken_names.contains(&n) && n != c.clan.name {
             names.push(n);
         }
-        k = k.wrapping_mul(1103515245).wrapping_add(12345) % 1_000_003;
+        i += 1;
     }
     let styles = ["rush", "awp", "slow", "fakes", "plain"];
     let taken: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
@@ -248,6 +253,12 @@ mod tests {
         assert_eq!(history(&c).len(), 1);
         assert_eq!(history(&c)[0]["ended"], "champions");
         assert!(s.news.iter().any(|n| n.key == "news.promoted"));
+        // no word twice among a division's names
+        let words: Vec<&str> = made.iter().flat_map(|o| o.name.split(' ')).collect();
+        let mut w2 = words.clone();
+        w2.sort();
+        w2.dedup();
+        assert_eq!(w2.len(), words.len(), "{words:?}");
         // the same clans again if you come back to Main (made once)
         let made_ids: Vec<String> = made.iter().map(|o| o.id.clone()).collect();
         assert_eq!(clans_for(&mut c, "main"), made_ids);
