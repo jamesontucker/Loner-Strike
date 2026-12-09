@@ -584,6 +584,8 @@ mod tests {
     fn a_stopped_night_goes_on_from_where_it_was() {
         let c = career();
         let mut n = c.night("w1").unwrap().clone();
+        // (an MR15 night: the rounds below are counted for it)
+        n.maxrounds = 30;
         assert_eq!(resume_point(&n), None);
         // 15 won on CT, then 2 lost on T (they won on CT)
         let mut log: Vec<Round> = (0..15).map(|_| round(0, "CT")).collect();

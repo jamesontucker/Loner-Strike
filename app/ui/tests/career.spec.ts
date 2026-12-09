@@ -640,7 +640,7 @@ test("Real time: a no-show is a forfeit", async ({ page }) => {
   await expect(page.locator(".career-night").first()).toContainText("No-show: nobody started it in time.");
   await tab(page, "Last result").click();
   await expect(page.locator(".career-hero h1")).toHaveText("Defeat");
-  await expect(page.locator(".career-hero")).toContainText("0 : 16");
+  await expect(page.locator(".career-hero")).toContainText("0 : 13");
   await expect(page.locator(".career-hero")).toContainText("No-show");
   await expect(page.locator(".career-hero")).toContainText("never played");
   await expect(page.getByRole("heading", { name: "Scoreboard" })).toHaveCount(0);

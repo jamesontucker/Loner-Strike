@@ -493,7 +493,7 @@ mod tests {
         assert!(c.messages.iter().any(|x| x.key == "irc.scrimFellThrough"));
         assert_eq!(due(&mut c, a + GRACE + 1), Some(format!("noshow:{}", m.id)));
         let o = no_show(&m);
-        assert_eq!(o.score, [0, 16]);
+        assert_eq!(o.score, [0, m.maxrounds / 2 + 1]);
         after_no_show(&mut c, &m);
         assert_eq!(no_shows(&c), 1);
         // the bots play it when asked to

@@ -204,8 +204,16 @@ pub fn carry_over(new: &mut Career, old: &Career) {
         p.memories.clear();
         p.feel = 3;
         p.extra.insert("veteran".into(), json!(old.clan.name));
-        if !new.players.iter().any(|q| q.name.eq_ignore_ascii_case(&p.name)) {
-            new.players.push(p);
+        // (the same person already in this world: they're the veteran; else they come along)
+        let me = new.clan.id.clone();
+        match new.players.iter_mut().find(|q| q.name.eq_ignore_ascii_case(&p.name)) {
+            Some(q) => {
+                q.extra.insert("veteran".into(), json!(old.clan.name));
+                if q.clan == me {
+                    q.feel = 3;
+                }
+            }
+            None => new.players.push(p),
         }
     }
     // (the clans that beat you or that you beat in the old career remember)
