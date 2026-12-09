@@ -18235,6 +18235,19 @@ order_spot(it, arg)
 	return (spot >= SPOT_A && spot <= SPOT_MID) || spot == SPOT_PLACE ? spot : 0
 }
 
+// The model's order can't be carried out by anyone here (dead, nobody fit, not in this mode): one says so
+new const ORD_CANT[][] = { "r_req_cant", "r_req_you_dead", "r_req_mode" }
+
+orders_cant(id, to, bool:team)
+{
+	new b = to ? to : talker_mate(id)
+	if (!b || !can_answer(b, id))
+		return
+	new t = get_user_team(id)
+	answer_soon(b, ORD_CANT[teams_off() || (t != 1 && t != 2) || g_SteeredMode ? 2 : !is_user_alive(id) ? 1 : 0], id, team, 0.3)
+	trace_add(g_TrDecision, charsmax(g_TrDecision), "cant")
+}
+
 bool:orders_take(id, const line[])
 {
 	new bool:team = g_OrdTeam[id]
@@ -18267,6 +18280,10 @@ bool:orders_take(id, const line[])
 		return false
 	for (new i = 0; i < had; i++)
 	{
+		// (a bot named in a question or by a word that's also a name isn't one the order must keep: only
+		// an order the line's own reading would carry out is the line's instead of the model's)
+		if (wlist[i] < I_DROP)
+			continue
 		for (new t = 0; t < wnt[i]; t++)
 		{
 			new bool:kept
@@ -18293,7 +18310,12 @@ bool:orders_take(id, const line[])
 	if (to && ((team && get_user_team(to) != get_user_team(id)) || to == id))
 		to = 0
 	if (!heard_intents(id, msg, to, team, g_OrdTyped[id]))
-		return false
+	{
+		// (an order the model is sure of that nobody here can carry out: a bot says so, rather than
+		// the line being read again as talk and answered as if someone was only named)
+		orders_cant(id, to, team)
+		return true
+	}
 	copy(g_LastOrder[id], charsmax(g_LastOrder[]), msg)
 	g_LastOrderAt[id] = get_gametime()
 	return true
@@ -22379,6 +22401,13 @@ public cmd_selftest()
 			ok ? pass++ : fail++
 			server_print("[selftest] %s bye ^"%s^" -> ^"%s^" %s", ok ? "PASS" : "FAIL", BY[i], m, sec[0] ? sec : "-")
 		}
+	}
+	// an order the model is sure of that nobody can carry out is answered, never dropped: each answer has lines
+	for (new i = 0; i < sizeof ORD_CANT; i++)
+	{
+		new Array:list, bool:ok = TrieGetCell(g_Sections, ORD_CANT[i], list) && ArraySize(list) > 0
+		ok ? pass++ : fail++
+		server_print("[selftest] %s order cant [%s]", ok ? "PASS" : "FAIL", ORD_CANT[i])
 	}
 	// orders said by voice or typed: what each is taken as (none of them small talk); I_ values,
 	// up to three, 0 for none
