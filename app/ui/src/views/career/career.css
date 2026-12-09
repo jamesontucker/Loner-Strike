@@ -181,8 +181,8 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-fx-team.b { grid-area: b; }
 .career-fx-score { grid-area: score; font-size: 20px; min-width: 64px; text-align: center; }
 .career-fx-how { grid-area: how; text-align: center; font-size: 13px; color: var(--bone-dim); }
-.career-fx-how.skip { color: var(--ok); }
-.career-fx-how.quick { color: var(--bone-faint); font-style: italic; }
+.career-fx-how[data-how="skip"] { color: var(--ok); }
+.career-fx-how[data-how="quick"] { color: var(--bone-faint); font-style: italic; }
 .career-fx-note { grid-area: note; text-align: center; font-size: 13px; }
 .career-fx-map { grid-area: map; text-align: center; font-size: 12px; }
 .career-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }

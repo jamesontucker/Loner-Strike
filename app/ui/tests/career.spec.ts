@@ -226,7 +226,7 @@ test("the league: the table, the week's matches and how each was played, the lev
   await expect(page.locator(".career-table tr.you")).toHaveCount(1);
   await expect(page.locator(".career-table tr", { hasText: "Night Shift" }).locator(".career-rival")).toBeVisible();
   // the week's matches: real ones played by bots, the league report's, one being played now
-  await expect(page.locator(".career-fx-how.quick").first()).toHaveText("League report");
+  await expect(page.locator('.career-fx-how[data-how="quick"]').first()).toHaveText("League report");
   await expect(page.locator(".career-fixture", { hasText: "Round 12 of 30" })).toHaveCount(1);
   await expect(page.locator(".career-news li").first()).toBeVisible();
   await shot(page, "league");
