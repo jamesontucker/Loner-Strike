@@ -1,5 +1,9 @@
 {
   "career": {
+    "asked": {
+      "bench": 2,
+      "late": 2
+    },
     "clan": {
       "id": "bh",
       "name": "Basement Heroes",
@@ -953,6 +957,56 @@
         "n": 43,
         "night": "w1",
         "who": "clamp"
+      },
+      {
+        "args": {
+          "name": "Celery"
+        },
+        "chan": "celery",
+        "key": "events.late.say.0",
+        "n": 44,
+        "night": "w1",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "name": "Celery"
+        },
+        "chan": "celery",
+        "key": "events.late.say.1",
+        "n": 45,
+        "night": "w1",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "name": "Celery"
+        },
+        "chan": "celery",
+        "key": "events.late.say.2",
+        "n": 46,
+        "night": "w1",
+        "who": "celery"
+      },
+      {
+        "args": {
+          "name": "Ethan007"
+        },
+        "chan": "ethan",
+        "key": "events.bench.say.0",
+        "n": 47,
+        "night": "w1",
+        "who": "ethan"
+      },
+      {
+        "args": {
+          "name": "Ethan007"
+        },
+        "chan": "ethan",
+        "key": "events.bench.say.1",
+        "n": 48,
+        "night": "w1",
+        "who": "ethan"
       }
     ],
     "name": "Basement Heroes",
@@ -5415,6 +5469,24 @@
       },
       {
         "how": "",
+        "id": "s2",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_inferno",
+        "maxrounds": 12,
+        "note": "",
+        "overtime": false,
+        "playall": true,
+        "result": null,
+        "seen": false,
+        "so_far": null,
+        "started": 0,
+        "starts": 0,
+        "state": "next",
+        "vs": "sr"
+      },
+      {
+        "how": "",
         "id": "w2",
         "kind": "match",
         "knife": true,
@@ -5939,6 +6011,24 @@
         "starts": 0,
         "state": "done",
         "vs": "lb"
+      },
+      {
+        "how": "",
+        "id": "s3",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_aztec",
+        "maxrounds": 12,
+        "note": "",
+        "overtime": false,
+        "playall": true,
+        "result": null,
+        "seen": false,
+        "so_far": null,
+        "started": 0,
+        "starts": 0,
+        "state": "next",
+        "vs": "duh"
       },
       {
         "how": "",
@@ -6546,6 +6636,24 @@
       },
       {
         "how": "",
+        "id": "s4",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_cbble",
+        "maxrounds": 12,
+        "note": "",
+        "overtime": false,
+        "playall": true,
+        "result": null,
+        "seen": false,
+        "so_far": null,
+        "started": 0,
+        "starts": 0,
+        "state": "next",
+        "vs": "pr"
+      },
+      {
+        "how": "",
         "id": "w4",
         "kind": "match",
         "knife": true,
@@ -6554,6 +6662,24 @@
         "note": "",
         "overtime": true,
         "playall": false,
+        "result": null,
+        "seen": false,
+        "so_far": null,
+        "started": 0,
+        "starts": 0,
+        "state": "next",
+        "vs": "cad"
+      },
+      {
+        "how": "",
+        "id": "s5",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_dust2",
+        "maxrounds": 12,
+        "note": "",
+        "overtime": false,
+        "playall": true,
         "result": null,
         "seen": false,
         "so_far": null,
@@ -6582,6 +6708,24 @@
       },
       {
         "how": "",
+        "id": "s6",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_inferno",
+        "maxrounds": 12,
+        "note": "",
+        "overtime": false,
+        "playall": true,
+        "result": null,
+        "seen": false,
+        "so_far": null,
+        "started": 0,
+        "starts": 0,
+        "state": "next",
+        "vs": "nsn"
+      },
+      {
+        "how": "",
         "id": "w6",
         "kind": "match",
         "knife": true,
@@ -6597,6 +6741,24 @@
         "starts": 0,
         "state": "next",
         "vs": "duh"
+      },
+      {
+        "how": "",
+        "id": "s7",
+        "kind": "scrim",
+        "knife": false,
+        "map": "de_dust",
+        "maxrounds": 12,
+        "note": "",
+        "overtime": false,
+        "playall": true,
+        "result": null,
+        "seen": false,
+        "so_far": null,
+        "started": 0,
+        "starts": 0,
+        "state": "next",
+        "vs": "cad"
       },
       {
         "how": "",
@@ -6668,7 +6830,7 @@
       }
     ],
     "pace": "own",
-    "played": 1765000000,
+    "played": 1796819405,
     "players": [
       {
         "age": 19,
@@ -6676,6 +6838,10 @@
         "bench": false,
         "clan": "bh",
         "feel": 4,
+        "form": [
+          1.5199999809265137,
+          0.30000001192092896
+        ],
         "gun": "ak47",
         "id": "leek",
         "memories": [
@@ -6690,11 +6856,12 @@
             "weight": 2
           }
         ],
-        "morale": 1,
+        "morale": 0,
         "name": "Leek",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
+        "rounds": 32,
         "stats": {
           "aggression": 82,
           "aim": 78,
@@ -6711,6 +6878,10 @@
         "bench": false,
         "clan": "bh",
         "feel": 2,
+        "form": [
+          2.5,
+          0.8799999952316284
+        ],
         "gun": "awp",
         "id": "nap",
         "memories": [
@@ -6749,11 +6920,12 @@
             "weight": 2
           }
         ],
-        "morale": 5,
+        "morale": 4,
         "name": "Nap",
         "pitch": 95,
         "pos": "awp",
         "region": "uk",
+        "rounds": 32,
         "stats": {
           "aggression": 45,
           "aim": 84,
@@ -6770,6 +6942,10 @@
         "bench": false,
         "clan": "bh",
         "feel": 4,
+        "form": [
+          0.7799999713897705,
+          0.2800000011920929
+        ],
         "gun": "m4a1",
         "id": "celery",
         "memories": [
@@ -6797,11 +6973,12 @@
             "weight": -1
           }
         ],
-        "morale": 0,
+        "morale": -2,
         "name": "Celery",
         "pitch": 90,
         "pos": "support",
         "region": "us",
+        "rounds": 32,
         "stats": {
           "aggression": 35,
           "aim": 62,
@@ -6818,6 +6995,10 @@
         "bench": false,
         "clan": "bh",
         "feel": 4,
+        "form": [
+          0.9599999785423279,
+          0.8199999928474426
+        ],
         "gun": "ak47",
         "id": "squishy",
         "memories": [
@@ -6832,11 +7013,12 @@
             "weight": 2
           }
         ],
-        "morale": 1,
+        "morale": 0,
         "name": "Squishy",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
+        "rounds": 32,
         "stats": {
           "aggression": 50,
           "aim": 68,
@@ -6861,6 +7043,7 @@
         "pitch": 85,
         "pos": "support",
         "region": "us",
+        "satOut": 1,
         "stats": {
           "aggression": 40,
           "aim": 64,
@@ -7597,6 +7780,9 @@
         "bench": false,
         "clan": "ns",
         "feel": -1,
+        "form": [
+          2.0199999809265137
+        ],
         "gun": "awp",
         "id": "lawnchair",
         "memories": [],
@@ -7605,6 +7791,7 @@
         "pitch": 100,
         "pos": "awp",
         "region": "us",
+        "rounds": 20,
         "stats": {
           "aggression": 48,
           "aim": 78,
@@ -7621,6 +7808,9 @@
         "bench": false,
         "clan": "ns",
         "feel": 0,
+        "form": [
+          2.0
+        ],
         "gun": "ak47",
         "id": "clamp",
         "memories": [
@@ -7641,6 +7831,7 @@
         "pitch": 95,
         "pos": "entry",
         "region": "us",
+        "rounds": 20,
         "stats": {
           "aggression": 80,
           "aim": 70,
@@ -7657,6 +7848,9 @@
         "bench": false,
         "clan": "ns",
         "feel": 0,
+        "form": [
+          1.7100000381469727
+        ],
         "gun": "m4a1",
         "id": "kevin",
         "memories": [],
@@ -7665,6 +7859,7 @@
         "pitch": 100,
         "pos": "support",
         "region": "us",
+        "rounds": 20,
         "stats": {
           "aggression": 42,
           "aim": 66,
@@ -7681,6 +7876,9 @@
         "bench": false,
         "clan": "ns",
         "feel": 0,
+        "form": [
+          1.6299999952316284
+        ],
         "gun": "m4a1",
         "id": "radiator",
         "memories": [],
@@ -7689,6 +7887,7 @@
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
+        "rounds": 20,
         "stats": {
           "aggression": 34,
           "aim": 66,
@@ -7705,6 +7904,9 @@
         "bench": false,
         "clan": "ns",
         "feel": 0,
+        "form": [
+          0.6600000262260437
+        ],
         "gun": "ak47",
         "id": "soggy",
         "memories": [],
@@ -7713,6 +7915,7 @@
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
+        "rounds": 20,
         "stats": {
           "aggression": 56,
           "aim": 62,
@@ -7729,6 +7932,9 @@
         "bench": false,
         "clan": "sr",
         "feel": 0,
+        "form": [
+          0.7300000190734863
+        ],
         "gun": "ak47",
         "id": "kiuas",
         "memories": [],
@@ -7737,6 +7943,7 @@
         "pitch": 95,
         "pos": "entry",
         "region": "fi",
+        "rounds": 12,
         "stats": {
           "aggression": 74,
           "aim": 70,
@@ -7753,6 +7960,9 @@
         "bench": false,
         "clan": "sr",
         "feel": 0,
+        "form": [
+          0.6800000071525574
+        ],
         "gun": "awp",
         "id": "loyly",
         "memories": [],
@@ -7761,6 +7971,7 @@
         "pitch": 90,
         "pos": "awp",
         "region": "fi",
+        "rounds": 12,
         "stats": {
           "aggression": 40,
           "aim": 74,
@@ -7777,6 +7988,9 @@
         "bench": false,
         "clan": "sr",
         "feel": 0,
+        "form": [
+          0.6600000262260437
+        ],
         "gun": "m4a1",
         "id": "sisu",
         "memories": [],
@@ -7785,6 +7999,7 @@
         "pitch": 85,
         "pos": "anchor",
         "region": "fi",
+        "rounds": 12,
         "stats": {
           "aggression": 30,
           "aim": 66,
@@ -7801,6 +8016,9 @@
         "bench": false,
         "clan": "sr",
         "feel": 0,
+        "form": [
+          0.3700000047683716
+        ],
         "gun": "m4a1",
         "id": "vihta",
         "memories": [],
@@ -7809,6 +8027,7 @@
         "pitch": 100,
         "pos": "support",
         "region": "fi",
+        "rounds": 12,
         "stats": {
           "aggression": 40,
           "aim": 62,
@@ -7825,6 +8044,9 @@
         "bench": false,
         "clan": "sr",
         "feel": 0,
+        "form": [
+          0.46000000834465027
+        ],
         "gun": "galil",
         "id": "tonttu",
         "memories": [],
@@ -7833,6 +8055,7 @@
         "pitch": 110,
         "pos": "lurk",
         "region": "fi",
+        "rounds": 12,
         "stats": {
           "aggression": 56,
           "aim": 64,
@@ -7871,11 +8094,11 @@
   "live": null,
   "next": {
     "away": [
-      "escape",
-      "bluescreen",
-      "alttab",
-      "sysrq",
-      "taskmgr"
+      "kiuas",
+      "loyly",
+      "sisu",
+      "vihta",
+      "tonttu"
     ],
     "home": [
       "leek",
@@ -7883,7 +8106,7 @@
       "celery",
       "squishy"
     ],
-    "id": "w4",
+    "id": "s2",
     "you_play": true
   },
   "quick_model": "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet",
