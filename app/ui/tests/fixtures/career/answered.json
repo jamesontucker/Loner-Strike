@@ -3596,9 +3596,9 @@
         "region": "us",
         "stats": {
           "aggression": 48,
-          "aim": 86,
+          "aim": 78,
           "nerve": 70,
-          "reflexes": 82,
+          "reflexes": 76,
           "teamwork": 64,
           "utility": 52
         },
@@ -3620,9 +3620,9 @@
         "region": "us",
         "stats": {
           "aggression": 80,
-          "aim": 76,
+          "aim": 70,
           "nerve": 54,
-          "reflexes": 78,
+          "reflexes": 72,
           "teamwork": 60,
           "utility": 50
         },
@@ -3644,9 +3644,9 @@
         "region": "us",
         "stats": {
           "aggression": 42,
-          "aim": 70,
+          "aim": 66,
           "nerve": 68,
-          "reflexes": 66,
+          "reflexes": 64,
           "teamwork": 78,
           "utility": 76
         },
@@ -3668,9 +3668,9 @@
         "region": "us",
         "stats": {
           "aggression": 34,
-          "aim": 72,
-          "nerve": 76,
-          "reflexes": 68,
+          "aim": 66,
+          "nerve": 74,
+          "reflexes": 64,
           "teamwork": 72,
           "utility": 64
         },
@@ -3692,9 +3692,9 @@
         "region": "us",
         "stats": {
           "aggression": 56,
-          "aim": 68,
-          "nerve": 62,
-          "reflexes": 72,
+          "aim": 62,
+          "nerve": 60,
+          "reflexes": 66,
           "teamwork": 58,
           "utility": 54
         },

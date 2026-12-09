@@ -206,13 +206,10 @@ pub fn advance(c: &mut Career) {
         let Some(last) = s.fixtures.iter().max_by_key(|f| (f.week, f.stage == "final")).cloned() else { return };
         let all_done = s.fixtures.iter().filter(|f| f.week == last.week && f.stage == last.stage).all(|f| f.score.is_some());
         if !all_done {
+            news_for_played_weeks(c);
             return;
         }
-        if s.news.iter().any(|n| n.week == last.week && n.key.starts_with("news.week")) {
-            // (the news for it was written: was the next stage made? if not, make it)
-        } else {
-            write_news(c, last.week, &last.stage);
-        }
+        news_for_played_weeks(c);
         let s = c.league.clone().expect("the season");
         let table = league::standings(&s.clans, &s.fixtures);
         let me = c.clan.id.clone();
@@ -262,6 +259,25 @@ pub fn advance(c: &mut Career) {
         play_week(c, week, &stage);
         // (play_week calls advance again: the loop ends there)
         return;
+    }
+}
+
+/// The news for every week that's all played and has none yet, in calendar order (a week can be
+/// done before the one before it: a real match of that one may still be waiting)
+fn news_for_played_weeks(c: &mut Career) {
+    let Some(s) = c.league.clone() else { return };
+    let mut weeks: Vec<(u32, String)> = Vec::new();
+    for f in &s.fixtures {
+        if !weeks.iter().any(|(w, st)| *w == f.week && *st == f.stage) {
+            weeks.push((f.week, f.stage.clone()));
+        }
+    }
+    for (w, st) in weeks {
+        let done = s.fixtures.iter().filter(|f| f.week == w && f.stage == st).all(|f| f.score.is_some());
+        let written = s.news.iter().any(|n| n.week == w && n.key == "news.week");
+        if done && !written {
+            write_news(c, w, &st);
+        }
     }
 }
 
@@ -396,6 +412,9 @@ mod tests {
         let s = c.league.clone().unwrap();
         assert!(s.fixtures.iter().filter(|f| f.week <= 7).all(|f| f.score.is_some()));
         assert!(s.fixtures.iter().filter(|f| f.week <= 7 && f.a != "bh" && f.b != "bh").all(|f| f.how == "quick"));
+        // the news for every week, in order
+        let weeks: Vec<u32> = s.news.iter().filter(|n| n.key == "news.week").map(|n| n.week).collect();
+        assert_eq!(weeks, (1..=7).collect::<Vec<_>>());
         // week 8: first against second, made from the table, with a night for you
         assert_eq!(s.fixtures.iter().filter(|f| f.week == 8).count(), 4);
         // (the table after week 7: week 8's others are already played by now)
