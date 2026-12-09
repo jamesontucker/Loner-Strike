@@ -579,6 +579,8 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
 /// One of your nights from the quick model (Match simulation Quick): your five with the bench in
 /// your place against theirs, seeded by the career and the night
 fn quick_night(c: &Career, n: &Night) -> Outcome {
+    // (you aren't in it: the bench takes your place)
+    let n = &Night { how: "quick".into(), ..n.clone() };
     let [home, away] = night::lineup(c, n);
     let seed = format!("{}/{}/{}", c.id, n.id, n.starts).bytes().fold(1469598103934665603u64, |h, b| (h ^ b as u64).wrapping_mul(1099511628211));
     let mut o = if n.playall { quick::play_all(&home, &away, n.maxrounds, seed) } else { quick::play(&home, &away, n.maxrounds, n.overtime, seed) };
