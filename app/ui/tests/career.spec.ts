@@ -29,6 +29,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
       if (path.endsWith("/stop")) return { ok: true };
+      if (path.endsWith("/decline")) return views[now];
       if (path.endsWith("/level")) {
         const v = structuredClone(views[now]) as { career: { league: { level: string } } };
         v.career.league.level = (body as { level: string }).level;
@@ -241,4 +242,16 @@ test("the league: the table, the week's matches and how each was played, the lev
   await expect(page.getByRole("radio", { name: /Quick/ })).toHaveAttribute("aria-checked", "true");
   expect(c.posts.some(([p, b]) => p.endsWith("/level") && (b as { level: string }).level === "quick")).toBe(true);
   expect(await noSideScroll(page)).toBe(true);
+});
+
+test("a scrim can be turned down", async ({ page }) => {
+  const c = career(VIEWS(), "fresh");
+  await open(page, { section: "career", handle: c.handle });
+  const scrim = page.locator(".career-night").first();
+  await expect(scrim.getByRole("button", { name: "Turn it down" })).toBeVisible();
+  // a match night can't be
+  await expect(page.locator(".career-night").nth(1).getByRole("button", { name: "Turn it down" })).toHaveCount(0);
+  await scrim.getByRole("button", { name: "Turn it down" }).click();
+  await expect(page.getByText("Scrim turned down.")).toBeVisible();
+  expect(c.posts.some(([p, b]) => p.endsWith("/decline") && (b as { night: string }).night === "scrim1")).toBe(true);
 });

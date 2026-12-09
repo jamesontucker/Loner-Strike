@@ -264,8 +264,18 @@ function NightCard({ c, n, isNext, live, sim, game, speed, waiting, setView, ope
       const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/${path}`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       setView(r);
-      toast(how === "skip" ? t("night.skipStarted") : how === "watch" ? t("night.watchStarted") : t("night.started"));
+      // (Match simulation Quick: a skip is done at once, from the league report)
+      const quick = how === "skip" && r.career.nights.find((x) => x.id === n.id)?.state === "done";
+      toast(quick ? t("night.quickDone") : how === "skip" ? t("night.skipStarted") : how === "watch" ? t("night.watchStarted") : t("night.started"));
     }, how === "skip" ? t("night.skipStarting") : t("night.starting"));
+  const declineKey = `career:decline:${c.id}`;
+  const decline = () =>
+    run(declineKey, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/decline`, { night: n.id }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t("night.declined"));
+    }, t("night.saving"));
   const stop = () =>
     run(`career:stop:${c.id}`, async () => {
       const r = await postJson<{ ok: boolean; error?: string }>(`/api/career/${encodeURIComponent(c.id)}/stop`).catch(() => ({ ok: false, error: t("errors.unreachable") }));
@@ -289,6 +299,7 @@ function NightCard({ c, n, isNext, live, sim, game, speed, waiting, setView, ope
       <BusyButton className="btn primary career-big" busy={starting} label={resume ? t("night.goOnPlay") : t("night.playIt")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => start("play", resume)} />
       <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("watch", resume)}>{t("night.watch")}</button>
       <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("skip", resume)}>{t("night.skip")}</button>
+      {n.kind === "scrim" && !resume && <BusyButton className="btn" busy={busy(declineKey)} label={t("night.decline")} busyLabel={t("night.saving")} disabled={starting} onClick={decline} />}
     </div>
   );
   return (
@@ -305,6 +316,7 @@ function NightCard({ c, n, isNext, live, sim, game, speed, waiting, setView, ope
         </div>
       </div>
       <p className="career-rules">{rulesLine(n)}</p>
+      {n.state === "done" && n.how === "declined" && <p className="muted">{t("night.declinedNote")}</p>}
       {n.state === "done" && score && outcome && (
         <>
           <p className={`career-score ${outcome}`}>{t(`night.${outcome}`, score)}</p>
@@ -649,7 +661,7 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
           <h1>{t(`result.${how}`)}</h1>
           <p className="career-hero-score">{us} : {them}</p>
           <p>{t("result.line", { kind: t(`night.${n.kind}`), clan: vs?.name ?? n.vs, map: r.map, rounds: r.rounds })}</p>
-          {(r.how === "skip" || r.how === "watch") && (
+          {(r.how === "skip" || r.how === "watch" || r.how === "quick") && (
             <p className="career-standin">
               {t(`result.how.${r.how}`)}{" "}
               {standIn ? t("result.standIn", { name: standIn.name }) : t("result.noStandIn")}

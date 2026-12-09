@@ -57,7 +57,7 @@
     "lost": "Lost {{us}} - {{them}}",
     "tied": "Tied {{us}} - {{them}}",
     "seeResult": "See the result",
-    "allDone": "That's the week. The full season comes in the next part of Career.",
+    "allDone": "That's the season. See how it ended in League.",
     "gameOther": "Switch to {{game}} at the top of the app to play this career.",
     "watch": "Watch",
     "skip": "Skip: bots play it",
@@ -80,11 +80,17 @@
     "startOverAsk": "Start this night over from 0 - 0? The rounds played so far are dropped.",
     "how": {
       "watch": "You watched it.",
-      "skip": "Your bots played it while you were away."
+      "skip": "Your bots played it while you were away.",
+      "quick": "From the league report (Match simulation: Quick)."
     },
     "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
     "gameStarting": "The game is starting. It can take a minute, longer the first time.",
-    "missed": "The game started, but not as tonight's Career night: its setup didn't reach the game. Quit the game, then press Play again here."
+    "missed": "The game started, but not as tonight's Career night: its setup didn't reach the game. Quit the game, then press Play again here.",
+    "decline": "Turn it down",
+    "declined": "Scrim turned down.",
+    "declinedNote": "You turned this scrim down.",
+    "saving": "Saving…",
+    "quickDone": "Skipped. The result is in, from the league report."
   },
   "lineup": {
     "title": "Tonight's five",
@@ -224,7 +230,8 @@
     "notRecorded": "There's no recording of this night for Replay.",
     "how": {
       "skip": "Skipped: your clan's bots played it on a hidden server.",
-      "watch": "Watched: you spectated while your clan's bots played."
+      "watch": "Watched: you spectated while your clan's bots played.",
+      "quick": "Skipped with Match simulation set to Quick: the result comes from the league report, no server ran."
     },
     "standIn": "{{name}} played in your place, so it was five against five.",
     "noStandIn": "Nobody was on the bench, so your clan played four against five."
@@ -292,7 +299,8 @@
       "teamwork": "* {{name}} is calling out more and trading better. (Teamwork +1)",
       "utility": "* {{name}} is landing his grenades better. (Utility +1)",
       "slower": "* {{name}} says the beta was better. His reflexes agree. (Reflexes -1)"
-    }
+    },
+    "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening"
   },
   "events": {
     "scrimStar": {

@@ -81,7 +81,9 @@ pub fn start(c: &mut Career, map_for: &dyn Fn(&str) -> String) {
     add_my_nights(c);
 }
 
-/// Your nights for fixtures that don't have one yet
+/// Your nights for fixtures that don't have one yet; each league week from the second also gets a
+/// scrim night before its match (plan 2.8b: practice on the week's map against a partner who isn't
+/// that week's opponent: you can play it, watch it, skip it or turn it down)
 pub fn add_my_nights(c: &mut Career) {
     let Some(s) = c.league.clone() else { return };
     let me = c.clan.id.clone();
@@ -91,8 +93,23 @@ pub fn add_my_nights(c: &mut Career) {
             continue;
         }
         let vs = if f.a == me { f.b.clone() } else { f.a.clone() };
+        if f.stage == "league" && f.week >= 2 {
+            let partner = scrim_partner(c, f.week, &vs);
+            c.nights.push(Night { id: format!("s{}", f.week), kind: "scrim".into(), vs: partner, map: f.map.clone(), maxrounds: 12, playall: true, state: "next".into(), ..Default::default() });
+        }
         c.nights.push(Night { id, kind: "match".into(), vs, map: f.map.clone(), maxrounds: 30, knife: true, overtime: true, state: "next".into(), ..Default::default() });
     }
+}
+
+/// A scrim partner for a week: the sparring clan or a league clan, turning week to week, never the
+/// week's opponent
+pub fn scrim_partner(c: &Career, week: u32, opponent: &str) -> String {
+    let mut pool: Vec<String> = c.others.iter().map(|o| o.id.clone()).filter(|o| o != opponent).collect();
+    pool.sort();
+    if pool.is_empty() {
+        return String::new();
+    }
+    pool[(week as usize * 3) % pool.len()].clone()
 }
 
 /// The players of a clan, in the night's order: its starters, then the bench to make five (your
@@ -404,6 +421,13 @@ mod tests {
         let w1 = c.night("w1").unwrap();
         assert_eq!((w1.vs.as_str(), w1.map.as_str()), ("ns", "de_dust2"));
         assert_eq!(c.nights.iter().filter(|n| n.id.starts_with('w')).count(), 7);
+        // a scrim before each league week's match from the second, never against that week's opponent
+        let ids: Vec<&str> = c.nights.iter().map(|n| n.id.as_str()).collect();
+        assert_eq!(&ids[..5], ["scrim1", "w1", "s2", "w2", "s3"]);
+        for w in 2..=7 {
+            let (s, m) = (c.night(&format!("s{w}")).unwrap(), c.night(&format!("w{w}")).unwrap());
+            assert!(s.vs != m.vs && s.playall && s.maxrounds == 12 && s.map == m.map, "week {w}");
+        }
         // all quick: the week's others are played at once, and the season moves on by itself
         c.league.as_mut().unwrap().level = "quick".into();
         for _ in 0..7 {
@@ -440,7 +464,7 @@ mod tests {
         play_mine(&mut c, 16, 14);
         assert_eq!(c.league.as_ref().unwrap().ended, "champions");
         assert!(c.league.as_ref().unwrap().news.iter().any(|n| n.key == "news.champions"));
-        assert_eq!(c.nights.iter().filter(|n| n.state != "done").count(), 1, "the preseason scrim never played here");
+        assert!(c.nights.iter().filter(|n| n.state != "done").all(|n| n.kind == "scrim"), "only the scrims never played here");
     }
 
     /// The quick model's calibration: league matches between clans of known strength gaps, as

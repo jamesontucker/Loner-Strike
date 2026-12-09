@@ -49,6 +49,15 @@ pub fn round_chance(a: f32, b: f32, a_side: &str) -> f32 {
 /// then on a tie, when it has overtime, blocks of six (first to four; 3-3 plays another block).
 /// `seed` makes it the same match every time.
 pub fn play(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, seed: u64) -> Outcome {
+    run(a, b, maxrounds, overtime, false, seed)
+}
+
+/// A scrim from the quick model: every round played (a scrim plays all its rounds), no overtime
+pub fn play_all(a: &[&Player], b: &[&Player], maxrounds: u32, seed: u64) -> Outcome {
+    run(a, b, maxrounds, false, true, seed)
+}
+
+fn run(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bool, seed: u64) -> Outcome {
     let mut rng = StdRng::seed_from_u64(seed);
     let (sa, sb) = (strength(a), strength(b));
     let aims: [Vec<f32>; 2] = [a.iter().map(|p| p.stats.aim as f32).collect(), b.iter().map(|p| p.stats.aim as f32).collect()];
@@ -76,7 +85,7 @@ pub fn play(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, seed: 
     };
     let switch = |s: &str| if s == "CT" { "T" } else { "CT" };
     for r in 0..maxrounds {
-        if score[0] > half || score[1] > half {
+        if !playall && (score[0] > half || score[1] > half) {
             break;
         }
         if r == half {
@@ -195,6 +204,8 @@ mod tests {
         // over many: the stronger five wins most, not all
         let wins = (0..200).filter(|s| { let o = play(&ra, &rb, 30, true, *s); o.score[0] > o.score[1] }).count();
         assert!((130..200).contains(&wins), "{wins}");
+        // a scrim: all twelve
+        assert_eq!(play_all(&ra, &rb, 12, 5).rounds, 12);
         // MR12 without overtime: past half wins, or a 12-12 tie
         for seed in 0..50 {
             let o = play(&ra, &rb, 24, false, seed);

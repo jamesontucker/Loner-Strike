@@ -275,28 +275,8 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         o.how = if n.how.is_empty() { "play".into() } else { n.how.clone() };
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
-        story::after_night(c, &n, &o);
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
-        let nn = c.night_mut(&n.id)?;
-        nn.state = "done".into();
-        nn.result = Some(o.clone());
-        nn.so_far = None;
-        nn.note.clear();
-        c.played = now();
-        if n.kind == "match" {
-            c.week += 1;
-        }
-        // people: form, morale and growth from the night
-        let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
-        let changes = people::after_night(c, &n.kind, &o, &asked);
-        for p in c.players.iter_mut() {
-            p.extra.remove("askedToSit");
-        }
-        story::grew(c, &changes, &n.id);
-        story::deck(c, &n, &o);
-        // the league: your score in the calendar, and the week's other matches (after the night is
-        // done, so the next opponent is the next one)
-        season::after_my_night(c, &n, &o);
+        finish_night(c, &n, o);
         return None;
     }
     let live_now = live.as_deref().and_then(|t| night::parse_live(t, &id));
@@ -596,6 +576,94 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
 
 /// The next night, checked and set up for a start: the Locker room answered, nothing else
 /// being played, and how it's played; a stopped night goes on (resume) or starts over
+/// One of your nights from the quick model (Match simulation Quick): your five with the bench in
+/// your place against theirs, seeded by the career and the night
+fn quick_night(c: &Career, n: &Night) -> Outcome {
+    let [home, away] = night::lineup(c, n);
+    let seed = format!("{}/{}/{}", c.id, n.id, n.starts).bytes().fold(1469598103934665603u64, |h, b| (h ^ b as u64).wrapping_mul(1099511628211));
+    let mut o = if n.playall { quick::play_all(&home, &away, n.maxrounds, seed) } else { quick::play(&home, &away, n.maxrounds, n.overtime, seed) };
+    o.map = n.map.clone();
+    o.how = "quick".into();
+    o
+}
+
+#[derive(Deserialize)]
+struct DeclineReq {
+    night: String,
+}
+
+/// Turns a scrim down (plan 2.8b): it's done without being played; someone who wanted the practice
+/// is a little less happy
+async fn api_decline(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<DeclineReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if let Err(e) = decline(&mut c, &req.night) {
+            return err(e);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "decline", "night": req.night}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+fn decline(c: &mut Career, night: &str) -> Result<(), String> {
+    let n = c.night(night).cloned().ok_or_else(|| crate::i18n::Msg::new("career.notTonight", "That night isn't the next one.").en())?;
+    if n.kind != "scrim" || c.next_night().map(|x| x.id.as_str()) != Some(night) || n.state != "next" {
+        return Err(crate::i18n::Msg::new("career.cantDecline", "Only the next scrim can be turned down.").en());
+    }
+    if let Some(nn) = c.night_mut(night) {
+        nn.state = "done".into();
+        nn.how = "declined".into();
+    }
+    // the starter keenest on practice (the most teamwork) is a little less happy
+    let me = c.clan.id.clone();
+    if let Some(p) = c.players.iter_mut().filter(|p| p.clan == me && !p.bench).max_by_key(|p| p.stats.teamwork) {
+        p.morale = (p.morale - 1).clamp(-5, 5);
+        let id = p.id.clone();
+        let vs = c.clan_name(&n.vs);
+        story::say(c, "#clan", &id, "irc.scrimDeclined", json!({"vs": vs}), night);
+    }
+    Ok(())
+}
+
+/// A night's result is in (played, watched, skipped or from the quick model): the Locker room, the
+/// night done, people's form, morale and growth, the deck, then the league
+fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
+    story::after_night(c, n, &o);
+    if let Some(nn) = c.night_mut(&n.id) {
+        nn.state = "done".into();
+        nn.result = Some(o.clone());
+        nn.so_far = None;
+        nn.note.clear();
+    }
+    c.played = now();
+    if n.kind == "match" {
+        c.week += 1;
+    }
+    let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
+    let changes = people::after_night(c, &n.kind, &o, &asked);
+    if n.kind == "match" {
+        for p in c.players.iter_mut() {
+            p.extra.remove("askedToSit");
+        }
+    }
+    story::grew(c, &changes, &n.id);
+    story::deck(c, n, &o);
+    // the league: your score in the calendar, and the week's other matches (after the night is
+    // done, so the next opponent is the next one)
+    season::after_my_night(c, n, &o);
+}
+
 fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -> Result<&'a mut Night, String> {
     let next = c.next_night().map(|n| n.id.clone());
     if next.as_deref() != Some(night) {
@@ -638,6 +706,20 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        // Match simulation Quick: no server ever runs; the night from the quick model, at once
+        if c.league.as_ref().is_some_and(|s| s.level == "quick") {
+            let n = match ready_to_start(&mut c, &req.night, "quick", false) {
+                Ok(n) => n.clone(),
+                Err(e) => return err(e),
+            };
+            let o = quick_night(&c, &n);
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "quick", "night": n.id, "score": o.score}));
+            finish_night(&mut c, &n, o);
+            return match save::save_to(&save::dir(&c.id), &c) {
+                Ok(()) => ok(view(&c, None)),
+                Err(e) => err(e),
+            };
+        }
         if let Err(e) = game_for(&st, &c) {
             return err(e);
         }
@@ -761,6 +843,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/skip", post(api_skip))
         .route("/api/career/:id/stop", post(api_stop))
         .route("/api/career/:id/level", post(api_level))
+        .route("/api/career/:id/decline", post(api_decline))
         .route("/api/career/:id/delete", post(api_delete))
 }
 
@@ -777,7 +860,7 @@ mod tests {
         assert_eq!(c.players.len(), 45);
         assert!(c.player("ethan").unwrap().bench && !c.player("leek").unwrap().bench);
         assert_eq!(c.nights.iter().take(2).map(|n| (n.id.as_str(), n.state.as_str(), n.vs.as_str())).collect::<Vec<_>>(), [("scrim1", "next", "sr"), ("w1", "next", "ns")]);
-        assert_eq!(c.nights.len(), 8, "the scrim and the seven round-robin weeks");
+        assert_eq!(c.nights.len(), 14, "the preseason scrim, the seven round-robin weeks and a scrim before weeks 2-7");
         assert_eq!(c.next_night().unwrap().id, "scrim1");
         assert!(c.messages.iter().any(|m| m.key == "irc.start.0"));
         assert_eq!(new_career("c-2", "czero", 7).nights[0].map, "de_dust2_cz", "CZ's own dust2");
@@ -840,15 +923,7 @@ mod tests {
             o.how = "play".into();
             // (no nav here: the notes that need none)
             o.coach = coach::notes(&o, &ours(c, &n), &|_| String::new(), None);
-            story::after_night(c, &n, &o);
-            c.night_mut(id).unwrap().result = Some(o.clone());
-            if n.kind == "match" {
-                c.week += 1;
-            }
-            let changes = people::after_night(c, &n.kind, &o, &[]);
-            story::grew(c, &changes, &n.id);
-            story::deck(c, &n, &o);
-            season::after_my_night(c, &n, &o);
+            finish_night(c, &n, o);
         };
         let mut playing = c.clone();
         playing.night_mut("scrim1").unwrap().state = "playing".into();
@@ -919,6 +994,30 @@ mod tests {
         put("league", v);
         // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
+    }
+
+    #[test]
+    fn turning_a_scrim_down_and_a_quick_night() {
+        let mut c = new_career("c-dq", "cstrike", 1);
+        // only the next night, and only a scrim
+        assert!(decline(&mut c, "w1").is_err());
+        let celery = c.player("celery").unwrap().morale;
+        decline(&mut c, "scrim1").unwrap();
+        assert_eq!((c.night("scrim1").unwrap().state.as_str(), c.night("scrim1").unwrap().how.as_str()), ("done", "declined"));
+        // Celery (the most teamwork) wanted the practice
+        assert_eq!(c.player("celery").unwrap().morale, (celery - 1).clamp(-5, 5));
+        assert!(c.messages.iter().any(|m| m.key == "irc.scrimDeclined"));
+        // a quick night: the bench in your place, every round, the same every time
+        let n = c.night("w1").unwrap().clone();
+        let o = quick_night(&c, &n);
+        assert_eq!(o.how, "quick");
+        assert_eq!(o.teams[0].len(), 5);
+        assert!(o.teams[0].iter().any(|l| l.id == "ethan"));
+        assert_eq!(quick_night(&c, &n), o);
+        finish_night(&mut c, &n, o);
+        assert_eq!(c.night("w1").unwrap().state, "done");
+        assert_eq!(c.week, 2);
+        assert!(c.league.as_ref().unwrap().fixtures[0].score.is_some());
     }
 
     #[test]
