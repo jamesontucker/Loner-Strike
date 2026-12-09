@@ -857,10 +857,11 @@ plan_tick()
 		new r = (g_MeshStep == 0 && g_MeshAt == 0 && !botnav_has_mesh()) ? 0 : load_mesh(g_MeshStep, t0)
 		if (r == 0)
 		{
+			log_amx("[botbuild] no bot navigation for this map: bots play Base Builder without building (mesh step %d, %d areas, mesh %s)",
+				g_MeshStep, g_AN, botnav_has_mesh() ? "there" : "not there")
 			g_Plan = -1
 			g_MeshStep = g_MeshAt = 0
 			g_MeshPre = false
-			log_amx("[botbuild] no bot navigation for this map: bots play Base Builder without building")
 			return
 		}
 		if (r == 1)
