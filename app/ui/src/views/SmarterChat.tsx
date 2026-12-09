@@ -17,7 +17,7 @@ export type Model = { id: string; name: string; size: number; speed: string; goo
 export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[]; choose?: string[] } | null;
 export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; running: string | null; trial: boolean };
 /** One of the two models to pick from: Light or Full. */
-export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; recommended: boolean; slow: boolean };
+export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; local?: boolean; recommended: boolean; slow: boolean };
 /** The Light/Full choice for one place (your game, a server): only shown with both there. */
 export type Choice = { current: string; tiers: TierOption[]; cores?: number; ram?: number };
 export type ScInfo = { enabled: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; download: Download; status: Status; choice?: Choice; error?: string };
@@ -74,7 +74,7 @@ export function ModelChoice({ choice, target, download, busy, disabled, machine,
                 <b>{tierName(t.tier)}</b> <span className="muted">{size(t.size)}</span>
               </span>
               {t.recommended && <span className="tag ok">{machine ? tr("bots:smartChat.recommendedServer") : tr("bots:smartChat.recommended")}</span>}
-              <small className="muted">{t.downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}</small>
+              <small className="muted">{t.local ? tr("bots:smartChat.localFile") : t.downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}</small>
             </span>
           </label>
         ))}
@@ -318,7 +318,7 @@ export function SmarterChat() {
             <div>
               <b>{tr("bots:smartChat.model")}</b>
               <p className="muted">
-                {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
+                {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).local ? tr("bots:smartChat.localFile") : (tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
               </p>
             </div>
             <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
