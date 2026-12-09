@@ -52,7 +52,7 @@ pub const SMALL: Size = Size {
     bytes: 396_704_608,
     gate: "0.8",
     veto: "0.95",
-    wait: "1.0",
+    wait: "1.5",
 };
 /// Qwen3 1.7B: understands more, about three times slower.
 pub const BIG: Size = Size {
