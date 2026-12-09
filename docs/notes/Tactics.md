@@ -116,6 +116,15 @@ the crouch is set again after the step. The brain now sets each bot's light leve
 (the cvar ls_light) - the stealth plugin uses that for hiding spots.
 
 ### Zombie Plague humans on dust2 (cs_bot_ls_zombie.cpp, 2.0 work)
+2026-12-09, 6e111924's two parts split (PC, 53 rounds each on ice_attack3): without the first-zombie focus fire humans won
+74%, with it 57% (the tip's earlier run 65%, before 6e111924 44-49%); dust2 5% (2 of 39) and 6% (2 of 33), zombies killed
+0.69 and 1.30 a round. The focus fire isn't what raised ice - the reachable first holdout is - so it stays. Dust2 against
+ice (same brain, traces): holdouts fall 4.9 times a round against 1.6-2.0, each held a median 14 s against 22 s, and a
+dust2 fall is mostly two zombies on two humans (59 of 201; ice: an empty holdout, 47 of 84). Its best holdouts (CT
+spawn, the T spawn corners, A) last a median 23-42 s; plans that camped the humans at fixed spots did no better (1 of 69,
+3 of 51). The map has no camp a group of four can hold against two zombies coming from more than one side: the evidence points to the
+map more than the holdout pick (not proven by a camp built for it).
+
 Humans win 0-11% there (ice_attack3 / deko2: 44-49%). Found: at the first turn (13 s in, zp_delay 10) half the
 humans are still on their way, a median 440-500 from their holdout; the first zombie dies in about 26 of 42 rounds,
 but only after it has infected someone; a group's holdout falls about 5 times a round and the moves are where the
@@ -181,6 +190,32 @@ band now.
   each, 2 at most), their flash/smoke/HE going off there (0.75). Two seen or 2.5 in all: everyone not told to stay goes
   but one per other site; the hit site's own, two or more down on numbers, fall back out of its sight toward their
   spawn to take it back with the help. Log: `LS_PLAN hit team=CT site= seen= score= ts=`, out `falling back`.
+- **Stacking for the retake** (CT plans, 2.0): a site read as hit, the CTs rotating to it and its own (once three Ts,
+  or two more than them, are on it) meet just out of its sight on the way in from their spawn (the first area 500+
+  from its middle the site can't see) and go in together when all are there, or three, or 12 s on; a flash goes into
+  the way in first (two at most). One at a time from wherever they were, each was the next to die. After the plant
+  the usual retake. Log: `LS_PLAN stack`, `stack go ... there= of= after=`.
+- **Stops the nav can't reach** (2.0): a stop on a box top or a ledge the mesh has no way onto is held from the nearest
+  reachable spot (250 off at most, `LS_PLAN moved`); a stop with truly no way bans only its own nav area. Before, dust2's
+  T stop on an A box (1207,2514,160) banned every stop within 120 - the CT A holds - and 3-2 B left A empty.
+- **Routes** (2.0): a plan bot's way to its next stop, a rotation, a trade peek and a crossfire swing take the route
+  they ask for (`LsMoveToRoute`). The stock MoveTo state takes the safest route (round where teammates died) whatever
+  it's asked: 12 of 80 CT plan paths on dust2 went round through mid and the tunnels (spawn to B by A: 8215 units
+  against 2449); none of 175 after. `bot_ls_trace` logs each way (`LS_PLAN way ... len= shortest= places=`).
+- **Jobs passed on** (need=1): not into the spot its one died at under 30 s ago (`LS_PLAN not passed`): the mid
+  holder fell early and the B holder sent after him fell too.
+- **Measured** (2026-12-09, dust2, both sides on plans, Career's fixed roster of ten named bots - gm_regulars/clans/
+  botjoin/churn and autoteambalance off over rcon, the roster checked each block, teams swapped each 15 rounds; random
+  rosters swung 6-14 T wins a block and hid everything). Career's choke books, T won: bench (Linux, 60 rounds each)
+  88% with the old brain, 70% with the fixes above (stops, routes, jobs passed on, peek routes: branch tac-fixes), 62%
+  and 70% with the stack added (two versions); PC 71% (90 rounds) and 60% (90), the stack 80% (60). The fixes are a
+  clear gain on both; the stack isn't proven (rotators get caught crossing mid doors on their way; most stacks go with
+  none there). T book against no CT plan (bench, 60 each): 82% old brain, 70% with the fixes - their routes and peeks
+  change no-plan play too; whether that's the T side weaker or the CTs' trades better isn't split yet. With the old
+  brain the CT books were worth nothing (88% with them against 82% without). At a CT death (trace and a BSP line check
+  of the killer): no CT within 900 in 39-55%, CTs near but none with sight of him 14-33%, one with sight 12-46% -
+  mostly already fighting another T; 2-7% of CT deaths traded: they lose to numbers while spread out. The mid hold at
+  xbox (-238,905, in both book sets) is dead by 35 s in about 70% of the rounds it's used.
 - **Dropped**: under half alive, bomb planted, bomb lost (T), under 35 s (T), "forget the plan". One bot leaves it
   when ordered, rotating, or following someone.
 - **Saved throws**: the brain notes every throw (place, view, speed, where it went off). A bot walks to the
