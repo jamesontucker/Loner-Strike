@@ -93,10 +93,15 @@ The chase itself is the brain's even though HNS runs with bot_ls_fight 0 (LsKnif
 at a run and a little ahead, never backing off a hider, out of sight to where he was last seen - no wall-hack -
 then done there, gm_botnav looks round); it stabs once a stab reaches (46) and crouches to one crouched by it.
 Light: the engine gives a bot light level 0 (only a client reports its own), so every still bot hider was "in
-the dark" in a lit yard. Roofs: a hider up a roof or ledge (feet 60+ above) was handed to the brain's fight, whose
-nav doesn't climb, and the seeker stood under him (tip, 38 rounds: 261 sightings of a hider above, 44 killed; on
-the level 87 of 97) - now hidenseek.sma and gm_botnav keep such a hider out of the fight hand-over and gm_botnav routes
-up to where he was seen. Crouched hiders: the path step stood the seeker up every frame, so its crouch never lasted
+the dark" in a lit yard. Roofs (the blocker on hns_floppytown): the hiders spawn on a roof (z 852) and its learned
+.nav is a ground mesh plus rooftop islands - the spawn roof is 5 areas joined to nothing; the map has about 35
+func_ladders, but only 2-5 have nav areas at both ends. So hider bots hide on the spawn roof (103 of the 120 alive at
+round end, tip, 38 rounds), seekers see them from below (261 sightings of a hider above, 44 killed; on the level 87 of
+97) and only get up when the brain happens to climb a ladder off-mesh. gm_botnav now routes over ladders (BN_LADDERS,
+a ladder top without an area joined to the nearest one up there within 240), and HNS bots use it - 5 ladders, 14
+area pairs instead of 2 and 3, but no change in the result (0 of 38 no plan, 4 of 40 with the plan; hiders still 98%
+up). What's missing is the roofs in the nav: a mesh that covers them and their ladders. Keeping hiders up high out of
+the fight hand-off was tried and reverted (0 of 38, 0.76 killed a round against 2 and 1.4). Crouched hiders: the path step stood the seeker up every frame, so its crouch never lasted
 and the stab went over a hider crouched in a corner (30% of those stabs landed; four seekers missed one for 14 s) -
 the crouch is set again after the step. The brain now sets each bot's light level from the map's lightmaps after each move
 (cs_bot_ls_light.cpp; style 0 at the letter zp_lighting / hns_lights set), and `ls_light x y z` answers for a spot
@@ -149,9 +154,11 @@ Plans with spawn camps or CT-side camps did no better (1 of 69, 3 of 51). bot_ls
   a round, first 50 s). Over at the plant, the push into the site (the execute's own trader), an order, a plan, the
   bomb. The partner's trade: peek chance +0.35, and a careful one peeks too. Log: `LS_PAIR team= lead= mate=`,
   `LS_PAIR cross`, `LS_PAIR end`, `LS_TRADE ... (pair)`.
-  Measured (dust2, `none|none`, same rosters each way, 38-40 rounds a side): T deaths traded 4% -> 11%, CT 7% -> 5%,
-  T won 60% -> 66% (noise at this size). The moving side gains; the holding side doesn't yet. A roster heavy in campers
-  and careful players pairs less and trades less (pr3: 47 "hold (style)").
+  Measured (dust2, `none|none`, each server's roster played with pairs on and off, swapped; diag3.py): partner 180-500
+  behind, 117 rounds a side: T deaths traded 4% -> 8%, CT 8% -> 7%, T won 58% -> 63%; partner 130-320 behind, 79
+  rounds: T 6% -> 9%, CT 6% -> 9%, T won 52% -> 54% (round balance within noise both times). Short of 20-35%: at a lead's
+  death the partner was a median 480 behind (the reason for the closer gap), and a roster heavy in campers and careful
+  players pairs less and holds instead of trading (pr3: 47 "hold (style)" in 40 rounds).
 - **Reading a hit** (CT plans): per site over the last 4 s, Ts seen (the carrier 2), heard running near a CT (half
   each, 2 at most), their flash/smoke/HE going off there (0.75). Two seen or 2.5 in all: everyone not told to stay goes
   but one per other site; the hit site's own, two or more down on numbers, fall back out of its sight toward their
