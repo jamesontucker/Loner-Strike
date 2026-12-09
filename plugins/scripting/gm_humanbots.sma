@@ -55,7 +55,7 @@
 	gm_hb_reaction   1 human reaction times
 	gm_hb_aim        1 flicks, wobble and bursts
 	gm_hb_scope      1 looking down a scope, the wobble is smaller (as much as the zoom makes
-	                   it on Hard and Expert, half that on Normal, none on Easy); 0 no help on any
+	                   it on Normal and Hard, a bit more on Expert, none on Easy); 0 none
 	gm_hb_mistakes   1 occasional mistakes
 	gm_hb_bhop       1 Locked In, Gods and Hackers bunnyhop between fights (hackers by cheating)
 	gm_hb_bhop_real  0 1: Locked In and Gods hop for real, with the keys and view (the bot brain's ls_air hop),
@@ -2230,7 +2230,7 @@ public fw_postthink(id)
 		{
 			// (not on Easy, and less on Normal and in a newbie lobby: nobody new to
 			// the game should be picked off from across the map)
-			static const Float:HELP[] = { 0.0, 0.5, 1.0, 1.0 }
+			static const Float:HELP[] = { 0.0, 1.0, 1.0, 1.15 }
 			new Float:help = HELP[clamp(g_pDifficulty ? get_pcvar_num(g_pDifficulty) : 2, 0, 3)] * floatclamp(get_pcvar_float(g_pScope), 0.0, 1.0)
 			if (bot_style(id) == STYLE_NEWBIE)
 				help = floatmin(help, 0.25)
