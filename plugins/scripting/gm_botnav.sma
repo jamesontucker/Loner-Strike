@@ -34,7 +34,7 @@
 	                                             the area's extent (its corners' lowest and highest z)
 	  botnav_area_link(index, n)                 the area its nth link goes to (-1 none; the count
 	                                             is botnav_area's exits)
-	  botnav_flood(slot, Float:origin[3], ladders = 0)
+	  botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)  (farther: stop at that distance)
 	                                             walking distance from origin to every area (slots 0, 1);
 	                                             ladders 1: up and down the map's ladders too (the
 	                                             brain climbs them; the .nav has no links for them)
@@ -107,6 +107,13 @@ new g_Conn[MAX_CONNS]
 new g_ConnFail[MAX_CONNS]
 new bool:g_Deadly[MAX_AREAS], g_DeadlyN
 new bool:g_Walled[MAX_AREAS]                  // botnav_wall
+// a grid over the mesh for area_at: each cell lists the areas whose box (4 units out) touches it.
+// A scan of every area was 0.1-0.5 ms a call, and callers ask a lot (the Base Builder base search
+// asked thousands of times)
+#define GRID_MAX   96
+#define GRID_ENT   65536
+new bool:g_GridOk, g_GW, g_GH, Float:g_GX, Float:g_GY, Float:g_GCell
+new g_GFirst[GRID_MAX * GRID_MAX + 1], g_GList[GRID_ENT]
 new g_IdMap[MAX_IDMAP]
 new Float:g_SX[MAX_SPOTS], Float:g_SY[MAX_SPOTS], Float:g_SZ[MAX_SPOTS], g_SFlags[MAX_SPOTS], g_SArea[MAX_SPOTS]
 
@@ -152,6 +159,7 @@ public plugin_init()
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("botnav_info", "cmd_info")
+	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
 }
@@ -258,6 +266,7 @@ skip(f, bytes)
 load_mesh()
 {
 	g_Loaded = false
+	g_GridOk = false
 	g_Areas = g_Conns = g_Spots = 0
 	arrayset(g_ConnFail, 0, MAX_CONNS)
 	g_FloodDone[0] = g_FloodDone[1] = false
@@ -410,6 +419,8 @@ load_mesh()
 		g_Conn[c] = (cid >= 0 && cid < MAX_IDMAP) ? g_IdMap[cid] : -1
 	}
 	g_Loaded = g_Areas > 0
+	if (g_Loaded)
+		grid_build()
 	log_amx("Bot navigation: %d areas, %d links, %d hiding spots from %s%s", g_Areas, g_Conns, g_Spots, path,
 		dropped ? " (map too big, some areas left out)" : "")
 }
@@ -499,7 +510,136 @@ nearest_visible_area(const Float:pos[3])
 	return -1
 }
 
+// The grid cells an area's box (4 units out) covers
+grid_span(a, &x0, &y0, &x1, &y1)
+{
+	x0 = clamp(floatround((g_AX0[a] - 4.0 - g_GX) / g_GCell, floatround_floor), 0, g_GW - 1)
+	x1 = clamp(floatround((g_AX1[a] + 4.0 - g_GX) / g_GCell, floatround_floor), 0, g_GW - 1)
+	y0 = clamp(floatround((g_AY0[a] - 4.0 - g_GY) / g_GCell, floatround_floor), 0, g_GH - 1)
+	y1 = clamp(floatround((g_AY1[a] + 4.0 - g_GY) / g_GCell, floatround_floor), 0, g_GH - 1)
+}
+
+grid_build()
+{
+	g_GridOk = false
+	new Float:lx = 999999.0, Float:ly = 999999.0, Float:hx = -999999.0, Float:hy = -999999.0
+	for (new a = 0; a < g_Areas; a++)
+	{
+		lx = floatmin(lx, g_AX0[a] - 4.0); hx = floatmax(hx, g_AX1[a] + 4.0)
+		ly = floatmin(ly, g_AY0[a] - 4.0); hy = floatmax(hy, g_AY1[a] + 4.0)
+	}
+	g_GX = lx
+	g_GY = ly
+	g_GCell = floatmax(128.0, floatmax(hx - lx, hy - ly) / float(GRID_MAX - 1))
+	g_GW = clamp(floatround((hx - lx) / g_GCell, floatround_floor) + 1, 1, GRID_MAX)
+	g_GH = clamp(floatround((hy - ly) / g_GCell, floatround_floor) + 1, 1, GRID_MAX)
+	new cells = g_GW * g_GH, x0, y0, x1, y1, n
+	arrayset(g_GFirst, 0, cells + 1)
+	// (counted, then each cell's list laid out after the last's)
+	for (new a = 0; a < g_Areas; a++)
+	{
+		grid_span(a, x0, y0, x1, y1)
+		n += (x1 - x0 + 1) * (y1 - y0 + 1)
+		for (new y = y0; y <= y1; y++)
+			for (new x = x0; x <= x1; x++)
+				g_GFirst[y * g_GW + x + 1]++
+	}
+	if (n > GRID_ENT)
+	{
+		log_amx("Bot navigation: the mesh is too big to index (%d), looking areas up the slow way", n)
+		return
+	}
+	for (new c = 0; c < cells; c++)
+		g_GFirst[c + 1] += g_GFirst[c]
+	static fill[GRID_MAX * GRID_MAX]
+	for (new c = 0; c < cells; c++)
+		fill[c] = g_GFirst[c]
+	for (new a = 0; a < g_Areas; a++)
+	{
+		grid_span(a, x0, y0, x1, y1)
+		for (new y = y0; y <= y1; y++)
+			for (new x = x0; x <= x1; x++)
+				g_GList[fill[y * g_GW + x]++] = a
+	}
+	g_GridOk = true
+}
+
+// The area under a point (-1: none); its floors below the point first, the closest one wins, else the
+// nearest. The same answer as looking through every area in order (ties go to the lower number)
 area_at(const Float:pos[3])
+{
+	if (!g_GridOk)
+		return area_at_slow(pos)
+	new best = -1, Float:bestScore = 999999.0
+	new cx = floatround((pos[0] - g_GX) / g_GCell, floatround_floor), cy = floatround((pos[1] - g_GY) / g_GCell, floatround_floor)
+	if (cx >= 0 && cx < g_GW && cy >= 0 && cy < g_GH)
+	{
+		new c = cy * g_GW + cx
+		for (new i = g_GFirst[c]; i < g_GFirst[c + 1]; i++)
+		{
+			new a = g_GList[i]
+			if (pos[0] < g_AX0[a] - 4.0 || pos[0] > g_AX1[a] + 4.0 || pos[1] < g_AY0[a] - 4.0 || pos[1] > g_AY1[a] + 4.0)
+				continue
+			new Float:dz = pos[2] - area_z(a, pos[0], pos[1])
+			if (dz < -30.0 || dz > 120.0)
+				continue
+			new Float:score = dz >= 0.0 ? dz : 500.0 - dz
+			if (score < bestScore || (score == bestScore && a < best))
+			{
+				bestScore = score
+				best = a
+			}
+		}
+	}
+	if (best != -1)
+		return best
+	// the nearest: rings of cells out from the point's, until no cell further out can hold a nearer one
+	cx = clamp(cx, 0, g_GW - 1)
+	cy = clamp(cy, 0, g_GH - 1)
+	bestScore = 999999999.0
+	new rmax = max(max(cx, g_GW - 1 - cx), max(cy, g_GH - 1 - cy)), seen
+	for (new r = 0; r <= rmax; r++)
+	{
+		// (far above or below everything, or out where the cells are empty, the rings don't end soon:
+		// every area once is less)
+		if (seen > g_Areas)
+			return area_nearest(pos)
+		for (new y = cy - r; y <= cy + r; y++)
+		{
+			if (y < 0 || y >= g_GH)
+				continue
+			// (the ring: the whole row at its top and bottom, the two ends between)
+			new step = (y == cy - r || y == cy + r) ? 1 : 2 * r
+			for (new x = cx - r; x <= cx + r; x += max(step, 1))
+			{
+				if (x < 0 || x >= g_GW)
+					continue
+				new c = y * g_GW + x
+				seen += 1 + g_GFirst[c + 1] - g_GFirst[c]
+				for (new i = g_GFirst[c]; i < g_GFirst[c + 1]; i++)
+				{
+					new a = g_GList[i]
+					new Float:dx = pos[0] - floatclamp(pos[0], g_AX0[a], g_AX1[a])
+					new Float:dy = pos[1] - floatclamp(pos[1], g_AY0[a], g_AY1[a])
+					new Float:dz = (pos[2] - 36.0 - g_ACz[a]) * 2.0
+					new Float:d = dx * dx + dy * dy + dz * dz
+					if (d < bestScore || (d == bestScore && a < best))
+					{
+						bestScore = d
+						best = a
+					}
+				}
+			}
+		}
+		// (every area not seen yet is at least r cells away)
+		new Float:edge = float(r) * g_GCell
+		if (best != -1 && bestScore < edge * edge)
+			break
+	}
+	return best
+}
+
+area_at_slow(const Float:pos[3])
 {
 	new best = -1, Float:bestScore = 999999.0
 	for (new a = 0; a < g_Areas; a++)
@@ -519,8 +659,13 @@ area_at(const Float:pos[3])
 	}
 	if (best != -1)
 		return best
+	return area_nearest(pos)
+}
 
-	bestScore = 999999999.0
+// (the nearest area, looking through them all)
+area_nearest(const Float:pos[3])
+{
+	new best = -1, Float:bestScore = 999999999.0
 	for (new a = 0; a < g_Areas; a++)
 	{
 		new Float:dx = pos[0] - floatclamp(pos[0], g_AX0[a], g_AX1[a])
@@ -794,7 +939,8 @@ link_ladders()
 		log_amx("Bot navigation: %d ladders join %d pairs of areas (for floods that climb)", ladders, g_LadN)
 }
 
-flood(slot, s, bool:ladders = false)
+// (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
+flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 {
 	for (new a = 0; a < g_Areas; a++)
 		g_Flood[slot][a] = -1.0
@@ -808,6 +954,8 @@ flood(slot, s, bool:ladders = false)
 		new a = heap_pop()
 		if (g_DoneAt[a] == g_Search)
 			continue
+		if (farther > 0.0 && g_Cost[a] > farther)
+			break
 		g_DoneAt[a] = g_Search
 		g_Flood[slot][a] = g_Cost[a]
 		reached++
@@ -1612,7 +1760,7 @@ public n_flood(plugin, params)
 	new Float:pos[3]
 	get_array_f(2, pos, 3)
 	new s = area_at(pos)
-	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0)
+	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0, params >= 4 ? get_param_f(4) : 0.0)
 }
 
 public Float:n_flood_dist(plugin, params)
@@ -1679,5 +1827,48 @@ public cmd_info()
 		server_print("  %-20s %-8s waypoint %d/%d stuck %d%s%s", name, NAMES[g_State[id]], g_W[id], g_PathLen[id],
 			g_Stuck[id], g_Released[id] ? " (fighting)" : "", g_Partial[id] ? " (partial route)" : "")
 	}
+	return PLUGIN_HANDLED
+}
+
+// (a check: the grid's answers against looking through every area, at points all over the mesh and
+// off it, and what each costs)
+public cmd_gridtest()
+{
+	if (!g_GridOk)
+	{
+		log_amx("botnav_gridtest: no grid (%d areas)", g_Areas)
+		return PLUGIN_HANDLED
+	}
+	static Float:pt[4000][3]
+	for (new i = 0; i < sizeof pt; i++)
+	{
+		new a = random(g_Areas)
+		pt[i][0] = g_GX - 300.0 + random_float(0.0, float(g_GW) * g_GCell + 600.0)
+		pt[i][1] = g_GY - 300.0 + random_float(0.0, float(g_GH) * g_GCell + 600.0)
+		pt[i][2] = g_ACz[a] + random_float(-60.0, 160.0)
+		// (half of them on an area, its edges and corners too)
+		if (i & 1)
+		{
+			pt[i][0] = random(4) ? random_float(g_AX0[a], g_AX1[a]) : (random(2) ? g_AX0[a] - 4.0 : g_AX1[a] + 4.0)
+			pt[i][1] = random(4) ? random_float(g_AY0[a], g_AY1[a]) : (random(2) ? g_AY0[a] - 4.0 : g_AY1[a] + 4.0)
+		}
+	}
+	new bad, t = tickcount()
+	for (new i = 0; i < sizeof pt; i++)
+		if (area_at(pt[i]) != area_at_slow(pt[i]))
+		{
+			if (bad++ < 5)
+				log_amx("  differs at %.1f %.1f %.1f: %d, every area %d", pt[i][0], pt[i][1], pt[i][2], area_at(pt[i]), area_at_slow(pt[i]))
+		}
+	t = tickcount()
+	for (new i = 0; i < sizeof pt; i++)
+		area_at(pt[i])
+	new fast = tickcount() - t
+	t = tickcount()
+	for (new i = 0; i < sizeof pt; i++)
+		area_at_slow(pt[i])
+	new slow = tickcount() - t
+	log_amx("botnav_gridtest: %d areas, grid %dx%d of %.0f, %d points, %d differ; %d ms with the grid, %d ms without (ms may wrap)",
+		g_Areas, g_GW, g_GH, g_GCell, sizeof pt, bad, fast, slow)
 	return PLUGIN_HANDLED
 }

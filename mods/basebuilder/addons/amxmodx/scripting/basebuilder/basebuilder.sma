@@ -477,6 +477,27 @@ public plugin_natives(){
 	register_native("bb_bot_buy", 		"return_botBuy",1);
 	register_native("bb_bot_unlock", 	"return_botUnlock",1);
 	register_native("bb_bot_clone", 	"return_botClone",1);
+	register_native("bb_bot_team", 		"return_botTeam",1);
+}
+// Loner-Strike: two bot builders team up as the team menu does (mate 0: it leaves its team) - a
+// builder who dies hands its blocks to a living teammate instead of their going (removeCamp), so a
+// shared base doesn't fall apart bot by bot. Bots only, and leaving only while building, as the menu
+public return_botTeam(id, mate){
+	if(!is_user_connected(id) || !is_user_bot(id)) return 0;
+	if(mate == 0){
+		if(!userTeam[id]) return 1;
+		if(!buildTime && !prepTime) return 0;
+		new was = userTeam[id];
+		userTeam[was] = 0;
+		userTeam[id] = 0;
+		return 1;
+	}
+	if(mate == id || !is_user_connected(mate) || !is_user_bot(mate) || get_user_team(id) != get_user_team(mate)) return 0;
+	if(userTeam[id] == mate) return 1;
+	if(userTeam[id] || userTeam[mate]) return 0;
+	userTeam[id] = mate;
+	userTeam[mate] = id;
+	return 1;
 }
 // Loner-Strike: a bot builder's class, as the class menu sets it (now in build and prep time,
 // at the next spawn after that); its level raised to "level" (what the bot's persona has
@@ -2386,6 +2407,7 @@ public cmdSay(id){
 			return PLUGIN_HANDLED;
 		} else {
 			if((equal(szMessage, "/bases") || equal(szMessage, "/savebase")) && lsBases(id, "sb_menu_cf")) return PLUGIN_HANDLED;
+			if(equal(szMessage, "/helpbase") && lsBases(id, "sb_help_cf")) return PLUGIN_HANDLED;
 			if(isAdmin(id)){
 				if( adminCommands(id, szMessage) == PLUGIN_HANDLED )
 					return PLUGIN_HANDLED;
