@@ -15,7 +15,13 @@ friends are NOT stronger than strangers (a friend plays at its own card's level)
   slowly, `/friend`, last game list, rare unfriend), `gm_botchat` (greet by name, chat to you more, banter, defend you,
   stick with you / trade you), `gm_tactics` (more likely to follow your calls when Tactics isn't on Always),
   `gm_humanbots` (friends never cheat outside a Hackers lobby).
-- **Career**: friends offered as first recruits (tryout candidates when you build a clan) and as ringers.
+- **Career** (`app/src-tauri/src/career/friends.rs`, route `POST /api/career/:id/friends`): friends offered as first
+  recruits (a tryout candidate you already know: numbers shown, `friend` = the friend's id) and as ringers (one per
+  night, for the next scrim or match before it starts; short of four starters the ringer fills the gap, otherwise a
+  starter you pick sits out; after that night, or turned down, the ringer goes home and the starter is back).
+- **App routes** (`/api/botfriends`): list (GET; applies friend_events.txt and last_game.ini), add (from the last
+  game by name, or a made card with kind made/real), update (invited, always, team; `dismiss` clears unfriend notes),
+  remove (asks agents), import (a .lsplayer's text), `GET /api/botfriends/:id/export` (the card). Never a path.
 
 "You" for friends is the person playing in the app's game: the listen server's host (player 1 on a listen server).
 On a dedicated server there are no friends files, so nothing changes there.
@@ -63,6 +69,10 @@ friend is never stronger than a stranger with the same numbers.
 `friends_profiles.db` + a blank line + the bot style's file for that mode and map (the file the game would have loaded).
 First line: `// friends + <style file>` so it's only rewritten when the source changes. Used only when friends.ini
 has someone invited and the profiles file exists, and never on a Career night (`+localinfo ls_career`).
+It lives in the data folder like the other files: the app starts the map with
+`bot_profile_db "addons/amxmodx/data/gamemodes/BotProfile_Friends.db"` (a path in the game folder). With no bot
+style set, the style's file is the game's own `BotProfile.db`. The app removes friends_profiles.db while nobody is
+invited.
 
 ### last_game.ini (gm_people writes; at each round end and map end)
 ```
@@ -75,6 +85,11 @@ Nap|joker|humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70|12|
 ```
 `rel` and `fam` are what that bot thinks of you (gm_people's numbers). The app shows it as "Who was in your last game"
 (Play, after a game) with Add friend, and updates the friends' history from it (games together, affinity, kills).
+The app counts a game once: the same map and mode written again within 3 hours with nobody's numbers lower is the
+same game (only the new kills and deaths are added); `when` going back or numbers going down is a new game.
+A bot added from this list gets a card from its traits: `style=` gives the position (rusher/ninja/knifer entry,
+awper awp, lurker/roamer lurk, careful/camper anchor, else support), `temper=` the nerve (chill 75, normal 62,
+tilty 50), utility 60, then the usual budget.
 
 ### friend_events.txt (gm_people appends; the app reads and then empties it)
 ```
