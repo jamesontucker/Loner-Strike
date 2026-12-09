@@ -83,3 +83,18 @@ Vulkan speed (vk.ps1, 2026-12-09 01:56): small model 306 tok/s generation on the
 Bench tools (testbench_ubuntu ~/int120): run.sh (disk guard 5 GB), t6.py/t6n.py/t6r.py (row marks), pa.py, pq.py, st.py (selftest),
 lf.py (gm_lang_file, bench-only build via bench_lang.py), configs botchat-requests.d35.ini / .int120.ini to swap in.
 Mac-side scripts (t5.sh, tn.sh, fair.sh, ab.sh, rp*.sh...): ~/loner-strike-sim/intent2/bench-scripts (paths inside point at an old scratchpad: fix S=).
+
+## Update 2026-12-09 12:45
+- Run 6 replaces run 3: e0c17d5de (orders.rs SMALL = loner-orders-small-2-Q4_K_M.gguf, sha256 99dd0851..., 396,704,608 bytes,
+  staged at F:\ls-orders\; not uploaded: upload needs the user's OK at release prep) + 619ad1cd1 (SMALL.wait 1.5).
+- More commits: 63fcb0d53 (bot names: clan tags, everyday-word parts, veto "said again" needs the same line, g_NoNames selftest),
+  2e3fc45f7 (ls-intent ready line: gpu/cpu), 460048457 (bomb requests answered at once; freeze drop at the feet; order-word names
+  need "@name"/"name,"), 3ed09582d (order model fetched when AI Conversation/voice on but missing; replayed lines not re-asked).
+  Cuts: test-120 08186f0e3 / 9dec096ca contain them (bar: run 6 130/128/127 0 false; no model 106/4; selftest 1035).
+- Bars with AI Conversation on (banter 958fc5a13, chat model out of orders): 130/0, 128/0, 131/0; 0 orders from the chat model.
+- Vulkan: SDK 1.4.363.1 installed on the PC (C:\VulkanSDK); ls-intent --features vulkan builds (F:\ls-train2\t-vk, pc\buildvk2.ps1).
+  NEXT, when the GPU is idle (chain5f writes "GPU idle: run 6 retest", ends on F:\ls-train2\GO_RUN17 or 2 h): run 6 fair retest x3,
+  Vulkan speed/VRAM/GPU-busy (pc\gputest.py: CPU vs --gpu 99, answers must match), then write GO_RUN17. Then packaging
+  (two binaries, app picks Vulkan when vulkan-1.dll + ready line says gpu, CPU fallback per session, shown in AI & voice).
+- Mac Metal ls-intent build: only when FL Studio (OsxFL) isn't running, the heavy-lock is free and disk allows (macslots/RULES.md).
+- PC process handling: only this agent's processes, by port (pc\killmine.ps1, pc\primine.ps1): 27499 ls-intent, 27496 llama-server.
