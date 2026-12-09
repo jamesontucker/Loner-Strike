@@ -4,7 +4,9 @@ You run a clan around 2004; its nights are real CS matches with named bots, play
 Design: ~/loner-strike-bench/season-mockup/CAREER-PLAN.md (the plan) and the v5 mockup. This file is
 what's built. Slice 1 ("One scrim and one night vs Night Shift"): a pre-made clan (Basement Heroes),
 a 12-round scrim against Sauna Rush, a match night against Night Shift, the real result back, the
-Locker room reacting, people remembering.
+Locker room reacting, people remembering. Slice 2: watch a night (you spectate, the bench plays),
+skip it (your five play it on a hidden server at 3x), stop and go on from the last round (the crash
+rule), and the coach's three notes with Replay moments.
 
 ## The app (app/src-tauri/src/career)
 - `save.rs`: one folder per career, `<app>/careers/<id>/`: `career.json` (the state, `version`, a
@@ -20,11 +22,31 @@ Locker room reacting, people remembering.
   `afterWin` / `afterLoss` (the one with the most opening deaths gets blamed), `rivalTaunt`. A choice
   changes how the asker feels about you (-5..5), morale, the fund, the lineup, and adds memories
   (merged when repeated, the strongest twelve kept). The next night waits until all are answered.
-- `mod.rs`: the API (`/api/career`, `/new`, `/:id`, `/:id/answer`, `/:id/play`, `/:id/delete`).
-  Getting a career brings in a night's result once the game wrote it. Play starts the game the way
-  Play does (`app_api::launch`) in Match mode on the night's map, with `BotProfile_Career.db` and
-  `+localinfo ls_career <match id>` (`<career>-<night>-<start number>`: a result from an earlier
-  try never counts for a new one).
+- `coach.rs`: three notes from the night's kills (with where the two stood and when in the round),
+  rounds and buys: keep doing this (opening duels won, a side won, the best player), this cost you
+  (the place most of you died, or opening duels lost), try this next time (when and where their first
+  kill came on their T rounds, or force buys that lost). Place names from the map's nav with the usual
+  callouts of a well-known map; a Replay moment when the night was recorded.
+- `mod.rs`: the API (`/api/career`, `/new`, `/:id`, `/:id/answer`, `/:id/play` {night, how:
+  play|watch, resume}, `/:id/skip` {night, resume}, `/:id/stop`, `/:id/delete`). Getting a career
+  brings in a night's result once it was written (your game's data folder, or the skip's folder under
+  the career). Play starts the game the way Play does (`app_api::launch`) in Match mode on the night's
+  map, with `BotProfile_Career.db`, `+localinfo ls_career <match id>` and gm_simrec listed for that
+  start. The match id is `<career>_<night>_<start number>`, letters, digits and underscores only (the
+  game's command line cuts a value at "-"): a result from an earlier try never counts for a new one.
+  The real game (hl.exe, not a launcher) is watched: the page says it's starting until it's seen,
+  playing while it runs, and that it closed only once it's gone; two minutes up with no word from the
+  night (career_live.json) means the night didn't take.
+- Skip: `tools/health.rs` `start_career` runs the night on the map simulator's hidden server (one
+  run at a time with it, never while the game or one of your servers runs: it stops if either
+  starts), at `sys_timescale` 3 (Slice 0: 3.00x on Windows and in CrossOver), until the result is
+  written; the result, the night so far and the recording (career-<match id>_... in the recordings
+  folder) go to `careers/<id>/sims/<match id>/`.
+- Stopped nights: a night that stops before the end (a crash, the game closed, the skip stopped)
+  keeps its rounds so far (career_live.json, the whole result so far after every round). Going on
+  writes `resume=<us>,<them>,<rounds>` and the side it was on: gm_scrim starts from that score,
+  half and overtime block, everyone at $4,500 for the first round back ($10,000 in overtime), and
+  the two parts are merged into one night.
 
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
@@ -44,6 +66,8 @@ crash change nothing in a normal game:
   per round who won, on which side, how, and any clutch).
 - gm_people: the `[people]` entries; `people_get(id, "aim"/"reflexes")` for gm_humanbots, and the
   aggression and teamwork the brain is told (`send_persona`).
+- gm_simrec: in your game (the app puts `simrec_career.ini` beside it) it records only a Career
+  night, without the bots' trace; hidden servers record as always.
 - gm_humanbots: a Career player sits in the bot style's skill range by aim (not by its name), and its
   reaction times scale with reflexes (50 as the style has them, 100 a third quicker).
 
