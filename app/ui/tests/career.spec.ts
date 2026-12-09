@@ -312,6 +312,8 @@ test("the World Finals: invited, going, the groups and the map veto", async ({ p
   await shot(page, "worlds-invited");
   await go.click();
   expect(c.posts.some(([p, b]) => p.endsWith("/worlds") && (b as { what: string }).what === "go")).toBe(true);
+  // (the fake answers with the group days already played: the page opens their result; back to the League)
+  await tab(page, "League").click();
   // the groups: two tables of four; you won yours; the semifinal waits for your strike
   await expect(page.locator(".career-worlds-groups table")).toHaveCount(2);
   await expect(page.locator(".career-worlds-groups tr.you")).toHaveCount(1);

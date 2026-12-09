@@ -1371,6 +1371,7 @@ mod tests {
             let mut o = quick::play(&us.iter().collect::<Vec<_>>(), &them.iter().collect::<Vec<_>>(), 30, true, 5);
             o.score = [16, o.score[1].min(14)];
             o.how = "quick".into();
+            o.map = n.map.clone();
             finish_night(&mut lan, &n, o);
             lan.events.clear();
         }
