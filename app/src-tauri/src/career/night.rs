@@ -97,7 +97,10 @@ pub fn safe_name(name: &str) -> String {
 
 /// The bot's internal skill (how it moves, buys, throws): mostly aim, some reflexes
 pub fn profile_skill(p: &Player) -> u8 {
-    ((p.stats.aim as f32 * 0.75 + p.stats.reflexes as f32 * 0.25).round() as u32).min(100) as u8
+    // (the bot's decisions and the brain's own skill checks: spread wider than the stats, around
+    // 60, so a better clan also plays smarter; 15-100, never hopeless)
+    let raw = p.stats.aim as f32 * 0.75 + p.stats.reflexes as f32 * 0.25;
+    (60.0 + (raw - 60.0) * 1.6).round().clamp(15.0, 100.0) as u8
 }
 
 /// Nerve as gm_people's temper: steady ones are chill, shaky ones tilt (gm_humanbots tilts by it)
@@ -406,7 +409,7 @@ mod tests {
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
         let db = profile_db(&all);
         assert!(db.contains("\r\nTemplate Career\r\nEnd\r\n"), "{db}");
-        assert!(db.contains("\r\nCareer Nap\r\n\tSkill = 83\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
+        assert!(db.contains("\r\nCareer Nap\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
         assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
         let people = people_ini(&all);
         assert!(people.contains("\r\nLeek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us aim=78 reflexes=74 aggression=82 teamwork=52\r\n"), "{people}");

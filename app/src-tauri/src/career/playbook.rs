@@ -308,9 +308,27 @@ pub fn places(g: &Graph, nav: &Nav, marks: &[Mark]) -> Option<Places> {
 
 // ---- the templates on the map (plans.ts fromTemplate) ------------------------------------------
 
+/// CT setups of the era that hold up better than the page's site holds (SEASON-ERA-RESEARCH.md
+/// part 3: "smokes at small chokes", one floater, retake together): held at the chokes in front of
+/// a site (`near`: where Ts come in), not in its middle
+const CAREER_TEMPLATES: &str = r#"[
+  {"id":"choke311","side":"ct","name":"3-1-1","opts":{},"groups":[
+    {"name":"Choke","count":3,"opts":{},"stops":["spawn",{"to":"near","do":"hold","throw":"smoke","on":"contact"}],"post":["site"]},
+    {"name":"Mid","count":1,"opts":{"for":"rotator","need":"1"},"stops":["spawn",{"to":"mid","do":"hold"}]},
+    {"name":"Other site","count":1,"opts":{"for":"anchor","need":"1"},"stops":["spawn",{"to":"othernear","do":"hold","throw":"flash","on":"contact"}]}]},
+  {"id":"choke221","side":"ct","name":"2-2-1","opts":{},"groups":[
+    {"name":"Choke","count":2,"opts":{},"stops":["spawn",{"to":"near","do":"hold","throw":"smoke","on":"contact"}],"post":["site"]},
+    {"name":"Second way","count":1,"opts":{},"stops":["spawn",{"to":"near2","do":"hold","throw":"flash","on":"contact"}],"post":["site"]},
+    {"name":"Other site","count":2,"opts":{"for":"anchor"},"stops":["spawn",{"to":"othernear","do":"hold","throw":"smoke","on":"contact"}],"post":["othersite"]}]}
+]"#;
+
 fn templates() -> &'static Vec<Value> {
     static T: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
-    T.get_or_init(|| serde_json::from_str(include_str!("../tools/tactics/templates.json")).unwrap_or_default())
+    T.get_or_init(|| {
+        let mut all: Vec<Value> = serde_json::from_str(include_str!("../tools/tactics/templates.json")).unwrap_or_default();
+        all.extend(serde_json::from_str::<Vec<Value>>(CAREER_TEMPLATES).unwrap_or_default());
+        all
+    })
 }
 
 /// A template's plan for one site of the map (`site` 0: A, 1: B)
@@ -403,13 +421,14 @@ const RUSH: Style = Style {
         ("rush", 0, "Rush A", "often"),
         ("execute", 0, "Execute A", "normal"),
         ("eco", 1, "Eco rush B", ""),
-        ("push", 0, "Push A", "often"),
-        ("212", 1, "2-1-2", "normal"),
+        ("choke221", 1, "2-2-1 B", "often"),
+        ("choke311", 0, "3-1-1 A", "normal"),
+        ("push", 0, "Push A", "rarely"),
         ("ecostack", 1, "Save B", ""),
     ],
     finish: &[],
     book_t: &[("pistol", "Rush B"), ("won", "Rush B"), ("lost", "Rush A"), ("gun", "Rush A"), ("gun", "Execute A"), ("gun", "Rush B"), ("slump", "Execute A")],
-    book_ct: &[("pistol", "2-1-2"), ("gun", "Push A"), ("gun", "2-1-2"), ("lost", "2-1-2")],
+    book_ct: &[("pistol", "2-2-1 B"), ("gun", "2-2-1 B"), ("gun", "3-1-1 A"), ("lost", "3-1-1 A"), ("slump", "Push A")],
 };
 
 const AWP: Style = Style {
@@ -418,13 +437,14 @@ const AWP: Style = Style {
         ("pick", 1, "Pick, then B", "normal"),
         ("split", 0, "Split A", "normal"),
         ("eco", 1, "Eco rush B", ""),
-        ("32", 0, "3-2 A", "often"),
-        ("212", 1, "2-1-2", "normal"),
+        ("choke311", 0, "3-1-1 A", "often"),
+        ("choke221", 1, "2-2-1 B", "normal"),
+        ("212", 1, "2-1-2", "rarely"),
         ("ecostack", 0, "Save A", ""),
     ],
     finish: &[],
     book_t: &[("pistol", "Split A"), ("gun", "Pick, then A"), ("gun", "Pick, then B"), ("lost", "Split A"), ("last", "Split A")],
-    book_ct: &[("pistol", "2-1-2"), ("gun", "3-2 A"), ("gun", "2-1-2")],
+    book_ct: &[("pistol", "3-1-1 A"), ("gun", "3-1-1 A"), ("gun", "2-2-1 B"), ("lost", "3-1-1 A"), ("slump", "2-1-2")],
 };
 
 const SLOW: Style = Style {
@@ -434,13 +454,14 @@ const SLOW: Style = Style {
         ("split", 1, "Split B", "normal"),
         ("contact", 1, "Contact B", "normal"),
         ("eco", 0, "Eco rush A", ""),
-        ("212", 1, "2-1-2", "often"),
-        ("retake", 0, "Give A, retake", "normal"),
+        ("choke311", 0, "3-1-1 A", "often"),
+        ("choke221", 1, "2-2-1 B", "normal"),
+        ("retake", 0, "Give A, retake", "rarely"),
         ("ecostack", 1, "Save B", ""),
     ],
     finish: &[("Default", &["Split A", "Split B"])],
     book_t: &[("pistol", "Contact B"), ("gun", "Default"), ("gun", "Default"), ("gun", "Split B"), ("lost", "Contact B")],
-    book_ct: &[("pistol", "2-1-2"), ("gun", "2-1-2"), ("gun", "Give A, retake")],
+    book_ct: &[("pistol", "3-1-1 A"), ("gun", "3-1-1 A"), ("gun", "2-2-1 B"), ("slump", "Give A, retake")],
 };
 
 const FAKES: Style = Style {
@@ -450,14 +471,14 @@ const FAKES: Style = Style {
         ("execute", 0, "Execute A", "normal"),
         ("split", 1, "Split B", "normal"),
         ("eco", 0, "Eco rush A", ""),
-        ("32", 1, "3-2 B", "normal"),
+        ("choke221", 0, "2-2-1 A", "often"),
+        ("choke311", 1, "3-1-1 B", "normal"),
         ("stack", 0, "Stack A", "rarely"),
-        ("212", 0, "2-1-2", "normal"),
         ("ecostack", 0, "Save A", ""),
     ],
     finish: &[],
     book_t: &[("pistol", "Execute A"), ("gun", "Fake B, hit A"), ("gun", "Fake A, hit B"), ("gun", "Split B"), ("won", "Fake B, hit A")],
-    book_ct: &[("pistol", "2-1-2"), ("gun", "3-2 B"), ("gun", "2-1-2"), ("slump", "Stack A")],
+    book_ct: &[("pistol", "2-2-1 A"), ("gun", "2-2-1 A"), ("gun", "3-1-1 B"), ("slump", "Stack A")],
 };
 
 const PLAIN: Style = Style {
@@ -466,13 +487,13 @@ const PLAIN: Style = Style {
         ("split", 1, "Split B", "normal"),
         ("default", 1, "Default", "normal"),
         ("eco", 1, "Eco rush B", ""),
-        ("212", 0, "2-1-2", "often"),
-        ("32", 1, "3-2 B", "normal"),
+        ("choke311", 0, "3-1-1 A", "often"),
+        ("choke221", 1, "2-2-1 B", "normal"),
         ("ecostack", 1, "Save B", ""),
     ],
     finish: &[("Default", &["Split B", "Execute A"])],
     book_t: &[("pistol", "Execute A"), ("gun", "Execute A"), ("gun", "Split B"), ("gun", "Default")],
-    book_ct: &[("pistol", "2-1-2"), ("gun", "2-1-2"), ("gun", "3-2 B")],
+    book_ct: &[("pistol", "3-1-1 A"), ("gun", "3-1-1 A"), ("gun", "2-2-1 B")],
 };
 
 fn style(name: &str) -> &'static Style {
@@ -622,6 +643,11 @@ mod tests {
             }
             assert!(format::problem(&t).is_none(), "{s}: {:?}", format::problem(&t));
         }
+        // the era CT setups hold at the chokes, not the site middles
+        let t = era_playbook(&g, &at, "awp");
+        let choke = t.plans.iter().find(|p| p.name == "3-1-1 A").unwrap();
+        let hold = choke.groups[0].stops.last().unwrap().at;
+        assert!((hold[0] - at.sites[0].1[0]).hypot(hold[1] - at.sites[0].1[1]) > 300.0, "{hold:?}");
         // the night: ours on T in a, theirs on T in b; the brain's reader takes both back
         let ours = era_playbook(&g, &at, "plain");
         let theirs = era_playbook(&g, &at, "rush");

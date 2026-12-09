@@ -224,6 +224,7 @@ enum { KIND_RUSHER, KIND_ROAMER, KIND_LURKER, KIND_CAREFUL }
 new Float:g_Skill[33], g_SkillStyle[33]
 // a Career player's reflexes: its reaction times times this (1.0: as its skill has them)
 new Float:g_Quick[33] = { 1.0, ... }
+new g_pCareerSpread
 new g_Target[33], g_LastTarget[33]
 new Float:g_LostAt[33], Float:g_TargetAngVel[33], Float:g_TargetDist[33]
 new Float:g_Unlock[33]
@@ -263,6 +264,9 @@ public plugin_init()
 	g_pBhop      = register_cvar("gm_hb_bhop", "1")
 	g_pBhopReal  = register_cvar("gm_hb_bhop_real", "0")
 	g_pTilt      = register_cvar("gm_hb_tilt", "1")
+	// Career players (gm_people aim=): how far apart aim 0 and aim 100 are, as a ratio of their
+	// skill multipliers (6: aim 100 plays at 0.40, aim 50 at 0.98, aim 0 at 2.4)
+	g_pCareerSpread = register_cvar("gm_hb_career_spread", "6.0")
 	g_pShowoff   = register_cvar("gm_hb_showoff", "1")
 	g_pHabits    = register_cvar("gm_hb_habits", "1")
 	g_pAfk       = register_cvar("gm_hb_afk", "1")
@@ -1302,10 +1306,14 @@ sample_skill(id, s)
 	new aim = g_PeopleLib ? people_get(id, "aim") : -1
 	if (aim >= 0)
 	{
-		g_Skill[id] = STYLES[s][ST_SkillLo] + (STYLES[s][ST_SkillHi] - STYLES[s][ST_SkillLo]) * (1.0 - float(aim) / 100.0)
-		// reflexes (0-100): its reactions alone, 50 as the style has them, 100 a third quicker
+		// (a Career player: wider than a lobby's range, so a clan with better aim is clearly better;
+		// still a person at both ends: the best is a sharp pub regular, not a Hacker, and the worst
+		// a newbie who hits something. Skill scales reactions, tracking, spray and recoil alike)
+		new Float:spread = floatclamp(get_pcvar_float(g_pCareerSpread), 1.5, 10.0)
+		g_Skill[id] = 0.40 * floatpower(spread, (100.0 - float(clamp(aim, 0, 100))) / 100.0)
+		// reflexes (0-100): its reactions alone, 50 as the style has them, 100 near half again quicker
 		new rf = people_get(id, "reflexes")
-		g_Quick[id] = rf >= 0 ? 1.0 + (50.0 - float(rf)) / 150.0 : 1.0
+		g_Quick[id] = rf >= 0 ? 1.0 + (50.0 - float(clamp(rf, 0, 100))) / 110.0 : 1.0
 		return
 	}
 	g_Quick[id] = 1.0
