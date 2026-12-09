@@ -1,0 +1,417 @@
+//! A career on disk (CAREER-PLAN.md 6): one folder per career under <app>/careers/<id>/ with
+//! career.json (the whole state, a schema version and a checksum) and journal.jsonl (what
+//! happened, appended: results, choices, memories). Written with the app's atomic write;
+//! the last three good copies are kept as career.json.1-3, and a damaged file falls back to
+//! the newest good copy. Unknown fields are kept (`extra`), so an older app doesn't drop
+//! what a newer one wrote.
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+use sha2::{Digest, Sha256};
+use std::path::{Path, PathBuf};
+
+/// career.json's format; a newer file than this is opened read-only (never rewritten)
+pub const VERSION: u32 = 1;
+const COPIES: usize = 3;
+/// A career's folder name: letters, digits and dashes, short
+pub fn valid_id(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 40 && id.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-')
+}
+
+pub fn root() -> PathBuf {
+    crate::sys::app_dir().join("careers")
+}
+
+pub fn dir(id: &str) -> PathBuf {
+    root().join(id)
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Stats {
+    pub aim: u8,
+    pub reflexes: u8,
+    pub nerve: u8,
+    pub teamwork: u8,
+    pub aggression: u8,
+    pub utility: u8,
+}
+
+/// Something a player remembers (plan 4): a key the panel translates, its values, and how it
+/// felt (-3..3). `count` merges the same thing happening again.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Memory {
+    pub week: u32,
+    pub night: String,
+    pub key: String,
+    pub args: Map<String, Value>,
+    pub weight: i8,
+    pub count: u32,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Player {
+    pub id: String,
+    pub name: String,
+    /// the clan's id (world.rs)
+    pub clan: String,
+    pub pos: String,
+    pub stats: Stats,
+    pub gun: String,
+    pub age: u8,
+    pub region: String,
+    pub arch: String,
+    pub traits: String,
+    pub pitch: u8,
+    /// how they feel about you, -5..5
+    pub feel: i8,
+    /// morale, -5..5 (plan 2.3)
+    pub morale: i8,
+    /// sits out tonight (your clan's sixth)
+    pub bench: bool,
+    pub memories: Vec<Memory>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Clan {
+    pub id: String,
+    pub name: String,
+    pub tag: String,
+    pub region: String,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+/// One player's numbers from a night (the plugin's career_result.json)
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Line {
+    pub name: String,
+    /// the player's id in the save ("you" for the person); empty when the name isn't known
+    pub id: String,
+    pub bot: u8,
+    pub k: u32,
+    pub d: u32,
+    pub hs: u32,
+    pub dmg: u32,
+    pub ok: u32,
+    pub od: u32,
+    pub clutch: u32,
+    pub k3: u32,
+    pub k4: u32,
+    pub k5: u32,
+    pub plant: u32,
+    pub defuse: u32,
+    pub tk: u32,
+    pub rounds: u32,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Round {
+    /// 0 your clan, 1 them, -1 a draw
+    pub w: i8,
+    pub side: String,
+    pub why: String,
+    pub clutch: String,
+    pub vs: u32,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Outcome {
+    /// [your clan, them]
+    pub score: [u32; 2],
+    pub rounds: u32,
+    pub overtime: bool,
+    pub map: String,
+    pub date: String,
+    /// [your clan's lines, theirs]
+    pub teams: [Vec<Line>; 2],
+    pub log: Vec<Round>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Night {
+    pub id: String,
+    /// "scrim" or "match"
+    pub kind: String,
+    pub vs: String,
+    pub map: String,
+    pub maxrounds: u32,
+    pub playall: bool,
+    pub knife: bool,
+    pub overtime: bool,
+    /// "next" (not played), "playing" (the game was started for it), "done"
+    pub state: String,
+    /// how many times it was started (the match id the game gets is night id + this)
+    pub starts: u32,
+    pub result: Option<Outcome>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+/// A Locker room message or event (plan 2.4): a key and its values; `who` is a player's id,
+/// "*" the channel itself. Choices are keys too.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Message {
+    pub n: u32,
+    /// "#clan", "#find-a-scrim" or a player's id (a private message)
+    pub chan: String,
+    pub who: String,
+    pub key: String,
+    pub args: Map<String, Value>,
+    /// the night it came after (empty: the start)
+    pub night: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Event {
+    pub id: String,
+    pub who: String,
+    pub chan: String,
+    pub night: String,
+    pub args: Map<String, Value>,
+    /// the choice's index once answered
+    pub answer: Option<usize>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Career {
+    pub version: u32,
+    pub id: String,
+    pub name: String,
+    /// "cstrike" or "czero"
+    pub game: String,
+    pub created: u64,
+    pub played: u64,
+    pub year: u32,
+    pub season: String,
+    pub week: u32,
+    /// Relaxed / Standard / Hardcore and own pace / real time (plan 9.4, 9.4b)
+    pub consequences: String,
+    pub pace: String,
+    pub fund: i32,
+    pub clan: Clan,
+    pub others: Vec<Clan>,
+    pub players: Vec<Player>,
+    pub nights: Vec<Night>,
+    pub messages: Vec<Message>,
+    pub events: Vec<Event>,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl Career {
+    pub fn player(&self, id: &str) -> Option<&Player> {
+        self.players.iter().find(|p| p.id == id)
+    }
+    pub fn player_mut(&mut self, id: &str) -> Option<&mut Player> {
+        self.players.iter_mut().find(|p| p.id == id)
+    }
+    pub fn clan_name(&self, id: &str) -> String {
+        if self.clan.id == id {
+            return self.clan.name.clone();
+        }
+        self.others.iter().find(|c| c.id == id).map(|c| c.name.clone()).unwrap_or_default()
+    }
+    pub fn night(&self, id: &str) -> Option<&Night> {
+        self.nights.iter().find(|n| n.id == id)
+    }
+    pub fn night_mut(&mut self, id: &str) -> Option<&mut Night> {
+        self.nights.iter_mut().find(|n| n.id == id)
+    }
+    /// The first night not played yet
+    pub fn next_night(&self) -> Option<&Night> {
+        self.nights.iter().find(|n| n.state != "done")
+    }
+    /// The next free message number
+    pub fn next_n(&self) -> u32 {
+        self.messages.iter().map(|m| m.n).max().map_or(1, |n| n + 1)
+    }
+}
+
+/// The checksum over the file's text without its own "sum" field
+fn sum_of(v: &Value) -> String {
+    let mut v = v.clone();
+    if let Some(o) = v.as_object_mut() {
+        o.remove("sum");
+    }
+    let mut h = Sha256::new();
+    h.update(serde_json::to_vec(&v).unwrap_or_default());
+    h.finalize().iter().take(12).map(|b| format!("{b:02x}")).collect()
+}
+
+/// The file's text: the career with its checksum
+pub fn to_text(c: &Career) -> Result<String, String> {
+    let mut v = serde_json::to_value(c).map_err(|e| e.to_string())?;
+    let sum = sum_of(&v);
+    v.as_object_mut().ok_or("not an object")?.insert("sum".into(), Value::String(sum));
+    serde_json::to_string_pretty(&v).map_err(|e| e.to_string())
+}
+
+/// A career from a file's text; None when it isn't one, its checksum is wrong, or it's empty
+pub fn from_text(text: &str) -> Option<Career> {
+    let v: Value = serde_json::from_str(text).ok()?;
+    let sum = v.get("sum")?.as_str()?.to_string();
+    if sum != sum_of(&v) {
+        return None;
+    }
+    let mut v = v;
+    v.as_object_mut()?.remove("sum");
+    let c: Career = serde_json::from_value(v).ok()?;
+    (c.version >= 1 && valid_id(&c.id)).then_some(c)
+}
+
+fn copy_path(file: &Path, n: usize) -> PathBuf {
+    file.with_file_name(format!("career.json.{n}"))
+}
+
+/// Loads a career: career.json, else the newest good copy (and says which)
+pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
+    let file = folder.join("career.json");
+    if let Some(c) = std::fs::read_to_string(&file).ok().and_then(|t| from_text(&t)) {
+        return Some((c, None));
+    }
+    (1..=COPIES).find_map(|n| std::fs::read_to_string(copy_path(&file, n)).ok().and_then(|t| from_text(&t)).map(|c| (c, Some(n))))
+}
+
+/// Saves a career: the current file moves down the copies (keeping three), then the new one
+/// goes in atomically. A career from a newer app is never written over.
+pub fn save_to(folder: &Path, c: &Career) -> Result<(), String> {
+    if c.version > VERSION {
+        return Err(crate::i18n::Msg::new("career.newerSave", "This career was saved by a newer Loner-Strike. Update the app to play it.").en());
+    }
+    let text = to_text(c)?;
+    std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+    let file = folder.join("career.json");
+    // (only a good file becomes a copy: a damaged one never pushes a good copy out)
+    if std::fs::read_to_string(&file).ok().and_then(|t| from_text(&t)).is_some() {
+        for n in (1..COPIES).rev() {
+            let _ = std::fs::rename(copy_path(&file, n), copy_path(&file, n + 1));
+        }
+        let _ = std::fs::copy(&file, copy_path(&file, 1));
+    }
+    crate::sys::write_atomic(&file, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("career.couldntSave", "Couldn't save the career ({{reason}}).").arg("reason", &e).en())
+}
+
+/// Adds a line to the career's journal (what happened, in order)
+pub fn journal(folder: &Path, entry: Value) {
+    use std::io::Write;
+    let _ = std::fs::create_dir_all(folder);
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(folder.join("journal.jsonl")) {
+        let _ = writeln!(f, "{entry}");
+    }
+}
+
+/// Every career on this computer, newest played first (from the folders: no index to go stale)
+pub fn list_in(root: &Path) -> Vec<Career> {
+    let mut out: Vec<Career> = std::fs::read_dir(root)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.path().is_dir())
+        .filter_map(|e| load_from(&e.path()).map(|(c, _)| c))
+        .collect();
+    out.sort_by(|a, b| b.played.cmp(&a.played).then(b.created.cmp(&a.created)));
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample() -> Career {
+        Career { version: VERSION, id: "c-1".into(), name: "Basement Heroes".into(), game: "cstrike".into(), fund: 60, ..Default::default() }
+    }
+
+    fn scratch(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("ls-career-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        d
+    }
+
+    #[test]
+    fn a_career_round_trips_with_its_checksum() {
+        let c = sample();
+        let t = to_text(&c).unwrap();
+        assert_eq!(from_text(&t), Some(c.clone()));
+        // a changed value without a new checksum isn't trusted
+        assert_eq!(from_text(&t.replace("\"fund\": 60", "\"fund\": 6000")), None);
+        assert_eq!(from_text("{}"), None);
+        assert_eq!(from_text("not json"), None);
+    }
+
+    #[test]
+    fn unknown_fields_are_kept() {
+        let mut v = serde_json::to_value(sample()).unwrap();
+        v["from_the_future"] = serde_json::json!({"a": 1});
+        v["players"] = serde_json::json!([{"id": "leek", "name": "Leek", "shoe_size": 44}]);
+        let c: Career = serde_json::from_value(v).unwrap();
+        let back = serde_json::to_value(&c).unwrap();
+        assert_eq!(back["from_the_future"]["a"], 1);
+        assert_eq!(back["players"][0]["shoe_size"], 44);
+    }
+
+    #[test]
+    fn three_copies_and_a_damaged_file_falls_back() {
+        let d = scratch("copies");
+        let mut c = sample();
+        for fund in [1, 2, 3, 4, 5] {
+            c.fund = fund;
+            save_to(&d, &c).unwrap();
+        }
+        assert_eq!(load_from(&d).unwrap().0.fund, 5);
+        assert_eq!(from_text(&std::fs::read_to_string(d.join("career.json.1")).unwrap()).unwrap().fund, 4);
+        assert_eq!(from_text(&std::fs::read_to_string(d.join("career.json.3")).unwrap()).unwrap().fund, 2);
+        assert!(!d.join("career.json.4").exists());
+        // damaged: the newest good copy, and saying which
+        std::fs::write(d.join("career.json"), "{\"half\": ").unwrap();
+        let (got, from) = load_from(&d).unwrap();
+        assert_eq!((got.fund, from), (4, Some(1)));
+        // saving again doesn't push a good copy out for the damaged file
+        c.fund = 6;
+        save_to(&d, &c).unwrap();
+        assert_eq!(from_text(&std::fs::read_to_string(d.join("career.json.1")).unwrap()).unwrap().fund, 4);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_newer_career_is_never_written_over() {
+        let d = scratch("newer");
+        let mut c = sample();
+        c.version = VERSION + 1;
+        assert!(save_to(&d, &c).is_err());
+        assert!(!d.join("career.json").exists());
+    }
+
+    #[test]
+    fn ids_and_the_list() {
+        assert!(valid_id("c-20261208-1"));
+        for bad in ["", "../x", "A", "a b", "a/b", &"x".repeat(41)] {
+            assert!(!valid_id(bad), "{bad}");
+        }
+        let d = scratch("list");
+        let mut a = sample();
+        a.id = "a".into();
+        a.played = 5;
+        let mut b = sample();
+        b.id = "b".into();
+        b.played = 9;
+        save_to(&d.join("a"), &a).unwrap();
+        save_to(&d.join("b"), &b).unwrap();
+        std::fs::create_dir_all(d.join("junk")).unwrap();
+        std::fs::write(d.join("junk/career.json"), "x").unwrap();
+        assert_eq!(list_in(&d).iter().map(|c| c.id.as_str()).collect::<Vec<_>>(), ["b", "a"]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

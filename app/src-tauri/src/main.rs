@@ -4,6 +4,7 @@
 
 mod admins;
 mod app_api;
+mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
 mod archive;
 mod caps; // [Caps]

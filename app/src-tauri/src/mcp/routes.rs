@@ -172,6 +172,12 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/playvoice/meter"),
     ("GET", "/api/playvoice/mics"),
     ("GET", "/api/scrim"),
+    ("GET", "/api/career"),
+    ("POST", "/api/career/new"),
+    ("GET", "/api/career/:id"),
+    ("POST", "/api/career/:id/answer"),
+    ("POST", "/api/career/:id/play"),
+    ("POST", "/api/career/:id/delete"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/servercontent"),
@@ -659,6 +665,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/app/direct", &["on"]),
     ("/api/app/game", &["hl", "game"]),
     ("/api/app/launch", &["map", "mode", "bots", "menu", "restart", "settings", "lang"]),
+    ("/api/career/:id/play", &["night", "lang"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
@@ -1311,6 +1318,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/tools/editor/assets/copy" && b("to").and_then(Value::as_str) != Some("project") {
         return Policy::Ask("copy the map's files into the game's download folder".into());
     }
+    if route == "/api/career/:id/play" {
+        return Policy::Ask("start the game for the career's next night".into());
+    }
+    if route == "/api/career/:id/delete" {
+        return Policy::Ask("delete a career and everything saved in it".into());
+    }
     if route == "/api/app/launch" {
         return if on("restart") { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
     }
@@ -1456,6 +1469,8 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    "/api/career/new",
+    "/api/career/:id/answer",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
@@ -1667,6 +1682,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
+    ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), starting the next night ({night})"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
     ("/api/welcome", "the welcome message"),
