@@ -447,16 +447,20 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         if active {
             return false;
         }
-        // it stopped without a result
+        // it stopped without a result: it goes on from its last good round next time
         let failed = progress.as_ref().is_some_and(|p| p["run"]["phase"] == "failed");
         let why = progress.as_ref().and_then(|p| p["run"]["error"].as_str().map(String::from)).unwrap_or_default();
+        keep_fixture_rounds(c, i, &mid);
         let sm = c.league.as_mut().expect("the season");
         sm.running = None;
         if failed {
             if let Some(f) = sm.fixtures.get_mut(i) {
                 f.tries += 1;
                 f.note = why;
-                if f.tries >= 3 {
+                if f.tries == 3 {
+                    // (three failures going on from a stop: the whole match again, once)
+                    f.so_far.clear();
+                } else if f.tries >= 4 {
                     // (never guessed: the week waits for it, and the page says why)
                     sm.queue.retain(|&q| q != i);
                 }
@@ -480,7 +484,11 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let run = crate::tools::health::CareerRun { match_id: mid.clone(), files, timescale: SPEED, out };
     match crate::tools::health::start_career(st, &f.map, minutes, run) {
         Ok(_) => {
-            c.league.as_mut().expect("the season").running = Some((i, mid));
+            let sm = c.league.as_mut().expect("the season");
+            if let Some(fx) = sm.fixtures.get_mut(i) {
+                fx.from = season::fixture_resume(fx).map_or(0, |r| r.2);
+            }
+            sm.running = Some((i, mid));
             true
         }
         Err(_) => false,
@@ -619,9 +627,7 @@ async fn api_pace(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
 /// beginning later, with the same match id) and the night can have the server
 fn yield_league(c: &mut Career) {
     let Some(s) = c.league.as_mut() else { return };
-    if s.running.take().is_none() {
-        return;
-    }
+    let Some((i, mid)) = s.running.take() else { return };
     crate::tools::health::stop_career();
     for _ in 0..30 {
         if !crate::tools::health::career_progress().is_some_and(|p| p["active"].as_bool().unwrap_or(false)) {
@@ -629,6 +635,56 @@ fn yield_league(c: &mut Career) {
         }
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
+    // (the rounds it got to: it goes on from there later)
+    keep_fixture_rounds(c, i, &mid);
+}
+
+/// A league match that stopped: the rounds it got to (when more than it had), to go on from
+fn keep_fixture_rounds(c: &mut Career, i: usize, mid: &str) {
+    let out = sim_dir(c, mid);
+    let rounds = std::fs::read_to_string(out.join(night::LIVE_FILE)).map(|t| season::parse_fixture_so_far(&t, mid)).unwrap_or_default();
+    let Some(f) = c.league.as_mut().and_then(|s| s.fixtures.get_mut(i)) else { return };
+    // (this try started from `from`: its rounds come after those)
+    let mut all: Vec<save::Round> = f.so_far.iter().take(f.from as usize).cloned().collect();
+    all.extend(rounds);
+    if all.len() > f.so_far.len() {
+        f.so_far = all;
+    }
+}
+
+#[derive(Deserialize)]
+struct LeagueReq {
+    paused: bool,
+}
+
+/// Pause or resume the league's real matches (a match running stops and goes on from its last
+/// good round when resumed)
+async fn api_league(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<LeagueReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if c.league.is_none() {
+            return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en());
+        }
+        if req.paused {
+            yield_league(&mut c);
+        }
+        if let Some(s) = c.league.as_mut() {
+            s.paused = req.paused;
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": if req.paused { "leaguePaused" } else { "leagueResumed" }}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
 }
 
 /// Plays the league's real matches in the background (once a minute, while the app runs): every
@@ -1816,6 +1872,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/go-on", post(api_go_on))
         .route("/api/career/:id/pace", post(api_pace))
         .route("/api/career/:id/kick", post(api_kick))
+        .route("/api/career/:id/league", post(api_league))
 }
 
 #[cfg(test)]

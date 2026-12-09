@@ -1374,6 +1374,23 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
           </p>
         )}
         <p className="muted">{t("league.levelAlways")}</p>
+        {s.level !== "quick" && (
+          <div className="row career-league-pause">
+            <BusyButton
+              className="btn"
+              busy={busy(`career:league:${c.id}`)}
+              label={s.paused ? t("league.resume") : t("league.pause")}
+              busyLabel={t("league.saving")}
+              onClick={() => run(`career:league:${c.id}`, async () => {
+                const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/league`, { paused: !s.paused }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+                if (failed(v)) return toast(v.error, true);
+                setView(v);
+                toast(s.paused ? t("league.resumed") : t("league.paused"));
+              }, t("league.saving"))}
+            />
+            <span className="muted">{s.paused ? t("league.pausedNote") : t("league.pauseNote")}</span>
+          </div>
+        )}
       </section>
       <section>
         <SectionHead title={t("league.news")} />
@@ -1402,7 +1419,11 @@ function FixtureRow({ f, i, s, you, name, tag, sim }: { f: Fixture; i: number; s
     : sim
       ? sim.run.detail || t("league.playingNow")
       : s.queue.includes(i)
-        ? t("league.queued")
+        ? f.so_far && f.so_far.length > 0
+          ? t("league.goesOn", { round: f.so_far.length })
+          : s.paused
+            ? t("league.pausedQueued")
+            : t("league.queued")
         : f.note
           ? t("league.waiting")
           : mine

@@ -811,7 +811,15 @@
       "final": "Second in the {{league}}. So close somebody wrote a forum post about it.",
       "semi": "Out in the semifinals of the {{league}}.",
       "missed": "Missed the playoffs. Fifth place is a feeling."
-    }
+    },
+    "goesOn": "Stopped at round {{round}}: goes on from there",
+    "pausedQueued": "Waiting (paused)",
+    "pause": "Pause the league's matches",
+    "resume": "Resume the league's matches",
+    "paused": "Paused. No league match starts until you resume.",
+    "resumed": "The league's matches go on.",
+    "pauseNote": "They run in the background, never while you play. Pause stops the one running; it goes on from its last round later.",
+    "pausedNote": "Paused: the table waits for them."
   },
   "news": {
     "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",

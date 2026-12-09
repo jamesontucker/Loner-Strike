@@ -24,6 +24,10 @@ pub struct Fixture {
     pub note: String,
     /// a real match's round log (who won each round, on which side, the plans): scouting
     pub log: Vec<super::save::Round>,
+    /// the rounds played when a real match stopped before the end: it goes on from the last good
+    /// round (season.rs), with `from` the rounds the try going on now started from
+    pub so_far: Vec<super::save::Round>,
+    pub from: u32,
 }
 
 /// The weeks of the round robin: every clan plays every other once (the circle method: the first

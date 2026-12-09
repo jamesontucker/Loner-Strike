@@ -51,6 +51,8 @@ pub struct Season {
     pub ended: String,
     /// the ladder (ladder.rs): "open", "main", "premier", "invite" ("" an older save: open)
     pub division: String,
+    /// the league's real matches paused by you (the page's Pause): none starts until resumed
+    pub paused: bool,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
@@ -214,7 +216,12 @@ pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
     if let Some(f) = s.fixtures.get_mut(i) {
         f.score = Some(o.score);
         f.how = "skip".into();
-        f.log = o.log.clone();
+        // (a match that went on from a stop: the rounds before it, then this try's)
+        let mut log: Vec<super::save::Round> = f.so_far.iter().take(f.from as usize).cloned().collect();
+        log.extend(o.log.iter().cloned());
+        f.log = log;
+        f.so_far.clear();
+        f.from = 0;
     }
     s.queue.retain(|&q| q != i);
     s.running = None;
@@ -356,7 +363,7 @@ fn write_news(c: &mut Career, week: u32, stage: &str) {
 /// The next real match to start, when nothing is running: its index and its night's files
 pub fn next_real(c: &Career) -> Option<usize> {
     let s = c.league.as_ref()?;
-    if s.running.is_some() {
+    if s.running.is_some() || s.paused {
         return None;
     }
     s.queue.first().copied()
@@ -369,29 +376,68 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
     let (a, b) = (five(c, &f.a), five(c, &f.b));
     let all: Vec<&super::save::Player> = a.iter().chain(b.iter()).copied().collect();
     let names = |v: &[&super::save::Player]| v.iter().map(|p| night::safe_name(&p.name)).collect::<Vec<_>>().join(",");
-    let ini = [
+    let resume = fixture_resume(f);
+    let mut ini = vec![
         "; Written by Loner-Strike for a league match of a Career season.".to_string(),
         format!("id={match_id}"),
         "kind=match".into(),
         "maxrounds=30".into(),
         "playall=0".into(),
-        "knife=1".into(),
+        format!("knife={}", resume.is_none() as u8),
         "overtime=1".into(),
-        "side0=CT".into(),
+        format!("side0={}", resume.map_or("CT", |r| r.3)),
         "human=-1".into(),
         format!("team0={}", night::safe_name(&c.clan_name(&f.a))),
         format!("team1={}", night::safe_name(&c.clan_name(&f.b))),
         format!("bots0={}", names(&a)),
         format!("bots1={}", names(&b)),
-    ]
-    .join("\r\n")
-        + "\r\n";
+    ];
+    if let Some((x, y, r, _)) = resume {
+        ini.push(format!("resume={x},{y},{r}"));
+    }
+    let ini = ini.join("\r\n") + "\r\n";
     let data = "addons/amxmodx/data/gamemodes";
     Some(vec![
         (night::PROFILE.to_string(), night::profile_db(&all)),
         (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
         (format!("{data}/{}", night::MATCH_FILE), ini),
     ])
+}
+
+/// Where a stopped league match goes on from (the fixture's a as team 0): the night's crash rule
+pub fn fixture_resume(f: &Fixture) -> Option<(u32, u32, u32, &'static str)> {
+    if f.so_far.is_empty() {
+        return None;
+    }
+    let n = super::save::Night { maxrounds: 30, overtime: true, so_far: Some(Outcome { log: f.so_far.clone(), ..Default::default() }), ..Default::default() };
+    night::resume_point(&n)
+}
+
+/// The rounds a stopped league match got to, from the live file (the fixture's a as team 0)
+pub fn parse_fixture_so_far(text: &str, match_id: &str) -> Vec<super::save::Round> {
+    let Ok(v) = serde_json::from_str::<Value>(text.trim()) else { return vec![] };
+    if v["id"].as_str() != Some(match_id) {
+        return vec![];
+    }
+    rounds_of(&v)
+}
+
+fn rounds_of(v: &Value) -> Vec<super::save::Round> {
+    v["log"]
+        .as_array()
+        .map(|l| {
+            l.iter()
+                .take(80)
+                .map(|r| super::save::Round {
+                    w: r["w"].as_i64().unwrap_or(-1).clamp(-1, 1) as i8,
+                    side: r["side"].as_str().unwrap_or("").chars().take(2).collect(),
+                    why: r["why"].as_str().unwrap_or("").chars().take(8).collect(),
+                    plans: r["plans"].as_array().map(|a| a.iter().take(2).map(|p| p.as_str().unwrap_or("").chars().take(40).collect()).collect()).unwrap_or_default(),
+                    ..Default::default()
+                })
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 /// A real league match's id: the career, the fixture and how many times it was started
@@ -406,21 +452,7 @@ pub fn parse_fixture_score(text: &str, match_id: &str) -> Option<Outcome> {
         return None;
     }
     // (the round log, for scouting: who won each round, on which side, with which plans)
-    let log = v["log"]
-        .as_array()
-        .map(|l| {
-            l.iter()
-                .take(80)
-                .map(|r| super::save::Round {
-                    w: r["w"].as_i64().unwrap_or(-1).clamp(-1, 1) as i8,
-                    side: r["side"].as_str().unwrap_or("").chars().take(2).collect(),
-                    why: r["why"].as_str().unwrap_or("").chars().take(8).collect(),
-                    plans: r["plans"].as_array().map(|a| a.iter().take(2).map(|p| p.as_str().unwrap_or("").chars().take(40).collect()).collect()).unwrap_or_default(),
-                    ..Default::default()
-                })
-                .collect()
-        })
-        .unwrap_or_default();
+    let log = rounds_of(&v);
     Some(Outcome { score: [v["score"][0].as_u64()? as u32, v["score"][1].as_u64()? as u32], rounds: v["rounds"].as_u64().unwrap_or(0) as u32, map: v["map"].as_str().unwrap_or("").into(), how: "skip".into(), log, ..Default::default() })
 }
 
@@ -565,5 +597,37 @@ mod tests {
         assert_eq!(fixture_match_id(&c, 3, 1), "c_bal_f3_1");
         assert!(parse_fixture_score(r#"{"id":"c_bal_f3_1","complete":1,"score":[16,11],"rounds":27}"#, "c_bal_f3_1").is_some_and(|o| o.score == [16, 11]));
         assert!(parse_fixture_score(r#"{"id":"c_bal_f3_1","complete":0,"score":[6,1]}"#, "c_bal_f3_1").is_none());
+    }
+
+    #[test]
+    fn a_stopped_league_match_goes_on_from_its_last_good_round() {
+        let mut c = new_career("c-1", "cstrike", 1);
+        let i = c.league.as_ref().unwrap().fixtures.iter().position(|f| f.a != c.clan.id && f.b != c.clan.id).unwrap();
+        // seven rounds in (a won 5 on CT), then it stopped
+        let live = json!({"id": "m1", "log": (0..7).map(|k| json!({"w": if k < 5 { 0 } else { 1 }, "side": if k < 5 { "CT" } else { "T" }, "why": "elim", "plans": ["Rush B", "3-1-1 A"]})).collect::<Vec<_>>()}).to_string();
+        let rounds = parse_fixture_so_far(&live, "m1");
+        assert_eq!(rounds.len(), 7);
+        assert!(parse_fixture_so_far(&live, "other").is_empty(), "another try's file");
+        let f = &mut c.league.as_mut().unwrap().fixtures[i];
+        f.so_far = rounds;
+        assert_eq!(fixture_resume(f).map(|r| (r.0, r.1, r.2)), Some((5, 2, 7)));
+        let files = fixture_files(&c, i, "m2").unwrap();
+        let ini = &files.iter().find(|(p, _)| p.ends_with(night::MATCH_FILE)).unwrap().1;
+        assert!(ini.contains("resume=5,2,7") && ini.contains("knife=0"), "{ini}");
+        // the rest comes in: the log is the rounds before and after
+        c.league.as_mut().unwrap().fixtures[i].from = 7;
+        let rest = Outcome { score: [16, 9], log: vec![Default::default(); 18], ..Default::default() };
+        real_done(&mut c, i, &rest);
+        let f = &c.league.as_ref().unwrap().fixtures[i];
+        assert_eq!(f.log.len(), 25);
+        assert!(f.so_far.is_empty());
+        assert_eq!(f.score, Some([16, 9]));
+        // paused: nothing starts
+        let s = c.league.as_mut().unwrap();
+        s.queue = vec![i];
+        s.paused = true;
+        assert_eq!(next_real(&c), None);
+        c.league.as_mut().unwrap().paused = false;
+        assert_eq!(next_real(&c), Some(i));
     }
 }

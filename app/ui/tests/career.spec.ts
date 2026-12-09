@@ -36,6 +36,12 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/replay")) return (now = "after-scrim"), views[now];
       if (path.endsWith("/transfer")) return { ok: true, file: { format: "lscareer", transfer: "ab12" } };
       if (path.endsWith("/go-on")) return (now = "next-season"), views[now];
+      if (path.endsWith("/league")) {
+        const v = structuredClone(views[now]) as { career: { league: { paused?: boolean; running: unknown } } };
+        v.career.league.paused = (body as { paused: boolean }).paused;
+        if (v.career.league.paused) v.career.league.running = null;
+        return (views[now] = v);
+      }
       if (path.endsWith("/kick")) return (now = "kicked"), { ...(views.kicked as object), kicked: { player: "leek", fate: "revenge" } };
       if (path.endsWith("/pace")) {
         const b = body as { what: string; on?: boolean };
@@ -688,4 +694,18 @@ test("the Men to Women slider goes with the new career", async ({ page }) => {
   await page.getByRole("button", { name: "Start a career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "own", women: 50 }]);
+});
+
+test("the league's matches can be paused and resumed", async ({ page }) => {
+  const c = career(VIEWS(), "league");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "League").click();
+  await page.getByRole("button", { name: "Pause the league's matches" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/league", { paused: true }]);
+  await expect(page.getByText("Paused: the table waits for them.")).toBeVisible();
+  await shot(page, "league-paused");
+  await page.getByRole("button", { name: "Resume the league's matches" }).click();
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/league", { paused: false }]);
 });

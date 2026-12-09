@@ -39,9 +39,9 @@ export type Outcome = { score: [number, number]; rounds: number; overtime: boole
 export type Night = { id: string; kind: "scrim" | "match" | "tryout" | "lan"; vs: string; map: string; maxrounds: number; playall: boolean; knife: boolean; overtime: boolean; state: "next" | "playing" | "simulating" | "stopped" | "done"; starts: number; how?: string; at?: number; auto?: boolean; moved?: boolean; so_far?: Outcome | null; note?: string; result: Outcome | null };
 export type Message = { n: number; chan: string; who: string; key: string; args: Record<string, unknown>; night: string };
 export type Event = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
-export type Fixture = { week: number; stage: "league" | "semi" | "final"; a: string; b: string; map: string; score: [number, number] | null; how: string; tries?: number; note?: string };
+export type Fixture = { week: number; stage: "league" | "semi" | "final"; a: string; b: string; map: string; score: [number, number] | null; how: string; tries?: number; note?: string; so_far?: Round[]; from?: number };
 export type News = { week: number; key: string; args: Record<string, unknown> };
-export type Season = { division?: string; name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; rivals?: string[]; queue: number[]; running: [number, string] | null; news: News[]; ended: string };
+export type Season = { division?: string; name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; rivals?: string[]; queue: number[]; running: [number, string] | null; news: News[]; ended: string; paused?: boolean };
 export type Row = { clan: string; played: number; won: number; lost: number; drawn: number; rounds_for: number; rounds_against: number };
 export type Career = {
   id: string;
