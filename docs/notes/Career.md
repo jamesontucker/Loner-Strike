@@ -7,6 +7,7 @@ a 12-round scrim against Sauna Rush, a match night against Night Shift, the real
 Locker room reacting, people remembering. Slice 2: watch a night (you spectate, the bench plays),
 skip it (your five play it on a hidden server at 3x), stop and go on from the last round (the crash
 rule), and the coach's three notes with Replay moments. Slice 3: a season in the Dial Tone League.
+Slice 4: people (form, morale, growth, the event deck), a scrim each week, your own clan and tryouts.
 
 ## The app (app/src-tauri/src/career)
 - `save.rs`: one folder per career, `<app>/careers/<id>/`: `career.json` (the state, `version`, a
@@ -67,6 +68,25 @@ rule), and the coach's three notes with Replay moments. Slice 3: a season in the
   minute) brings in league results and starts the next.
 - The page: a League tab (table with the playoff line, this and last week's matches and how each was
   played, the level, the news); This week shows the last, next and following night.
+
+## People and your own clan (Slice 4)
+- `people.rs`: a night's rating (kills and survival per round, opening duels, clutches; 1.0 even),
+  form (the last three), morale from nights (win +1, loss -1, a big night +1, a bad match -1, a
+  sixth man -1 every second match he sits out unasked), growth (a step per 50 rounds played toward a
+  ceiling set once from age and talent; none from 28; reflexes slip from 33). `tonight(p)`: form +-3%
+  on aim, morale on nerve and a little aim, together capped at +-8%; the profile, the [people] line
+  and the quick model all use it.
+- `story.rs` `deck`: after a match, at most two events whose condition is true now (late, bench,
+  cheat, dues, kid, music, strat, tired), none again within four weeks, the once-a-season ones once.
+  `voice(c, prefer, role)`: the pre-made person if they're yours, else who fits (lead, joker, vet).
+- Weekly scrims: `s2`..`s7` before each league week's match, on its map, against a partner who isn't
+  that week's opponent; `/:id/decline` turns one down. On Match simulation Quick a skip is the quick
+  model at once (`how: quick`).
+- `tryouts.rs`: `/new` with `kind: own` (name, tag, style, region, colors) makes clan `own` in Basement
+  Heroes' place, with eight candidates (clan `trial`) and nights blocked until four are signed.
+  `/:id/tryout` {player, what: report|night|sign}. The view masks candidates' numbers (ranges +-10,
+  +-4 after a report) until a tryout night (`kind: tryout`, 2v2, 10 rounds all played, a scrim to
+  gm_scrim). Conditions: starter, awp, fee ($15).
 
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
