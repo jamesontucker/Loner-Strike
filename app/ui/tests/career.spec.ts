@@ -29,12 +29,17 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
       if (path.endsWith("/stop")) return { ok: true };
+      if (path.endsWith("/level")) {
+        const v = structuredClone(views[now]) as { career: { season: { level: string } } };
+        v.career.season.level = (body as { level: string }).level;
+        return (views[now] = v);
+      }
       if (path.endsWith("/answer")) return (now = "answered"), views.answered;
       return views[now];
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -208,4 +213,27 @@ test("during a Career night, Play's quick controls are the night's", async ({ pa
   await page.unrouteAll({ behavior: "ignoreErrors" });
   await open(page, { section: "play", live: true, state: { mode: "match", nextmap: "cs_havana" } });
   await expect(page.locator(".quick").getByRole("button", { name: "Map", exact: true })).toBeVisible();
+});
+
+test("the league: the table, the week's matches and how each was played, the level, the news", async ({ page }) => {
+  const c = career(VIEWS(), "league");
+  await open(page, "career", c.handle);
+  await tab(page, "League").click();
+  const rows = page.locator(".career-table tbody tr");
+  await expect(rows).toHaveCount(8);
+  // the playoff line under 4th, you marked, Night Shift the rival
+  await expect(rows.nth(3)).toHaveClass(/cut/);
+  await expect(page.locator(".career-table tr.you")).toHaveCount(1);
+  await expect(page.locator(".career-table tr", { hasText: "Night Shift" }).locator(".career-rival")).toBeVisible();
+  // the week's matches: real ones played by bots, the league report's, one being played now
+  await expect(page.locator(".career-fx-how.quick").first()).toHaveText("League report");
+  await expect(page.locator(".career-fixture", { hasText: "Round 12 of 30" })).toHaveCount(1);
+  await expect(page.locator(".career-news li").first()).toBeVisible();
+  await shot(page, "league");
+  // the level: Balanced now; Quick posts and shows
+  await expect(page.getByRole("radio", { name: /Balanced/ })).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("radio", { name: /Quick/ }).click();
+  await expect(page.getByRole("radio", { name: /Quick/ })).toHaveAttribute("aria-checked", "true");
+  expect(c.posts.some(([p, b]) => p.endsWith("/level") && (b as { level: string }).level === "quick")).toBe(true);
+  expect(await noSideScroll(page)).toBe(true);
 });

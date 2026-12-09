@@ -832,10 +832,11 @@ mod tests {
             // (no nav here: the notes that need none)
             o.coach = coach::notes(&o, &ours(c, &n), &|_| String::new(), None);
             story::after_night(c, &n, &o);
-            c.night_mut(id).unwrap().result = Some(o);
+            c.night_mut(id).unwrap().result = Some(o.clone());
             if n.kind == "match" {
                 c.week += 1;
             }
+            season::after_my_night(c, &n, &o);
         };
         let mut playing = c.clone();
         playing.night_mut("scrim1").unwrap().state = "playing".into();
@@ -874,6 +875,36 @@ mod tests {
         put("answered", view(&c, None));
         play(&mut c, "w1", "match1.json");
         put("after-match", view(&c, None));
+        // the league three weeks on: your weeks 2 and 3 from the quick model (in place of nights
+        // played), the week's others as the level has them, and one being played by bots now
+        let mut lg = c.clone();
+        lg.events.clear();
+        for (w, seed) in [("w2", 11u64), ("w3", 12)] {
+            let n = lg.night(w).unwrap().clone();
+            let us = season::five(&lg, &lg.clan.id.clone()).into_iter().cloned().collect::<Vec<_>>();
+            let them = season::five(&lg, &n.vs).into_iter().cloned().collect::<Vec<_>>();
+            let mut o = quick::play(&us.iter().collect::<Vec<_>>(), &them.iter().collect::<Vec<_>>(), 30, true, seed);
+            o.how = if w == "w2" { "skip".into() } else { "play".into() };
+            let nn = lg.night_mut(w).unwrap();
+            nn.state = "done".into();
+            nn.result = Some(o.clone());
+            lg.week += 1;
+            season::after_my_night(&mut lg, &n, &o);
+        }
+        // (the real ones: all but the last done by bots, the last running)
+        let q = lg.season.as_ref().unwrap().queue.clone();
+        for (k, i) in q.iter().enumerate() {
+            if k + 1 < q.len() {
+                let f = lg.season.as_ref().unwrap().fixtures[*i].clone();
+                let o = quick::play(&season::five(&lg, &f.a), &season::five(&lg, &f.b), 30, true, *i as u64);
+                season::real_done(&mut lg, *i, &o);
+            } else {
+                lg.season.as_mut().unwrap().running = Some((*i, season::fixture_match_id(&lg, *i, 1)));
+            }
+        }
+        let mut v = view(&lg, None);
+        v["league_sim"] = json!({"run": {"kind": "career", "phase": "playing", "detail": "Round 12 of 30: 7 - 4", "error": null}, "active": true, "elapsed": 400, "left": 700, "fraction": 0.36});
+        put("league", v);
         // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }
