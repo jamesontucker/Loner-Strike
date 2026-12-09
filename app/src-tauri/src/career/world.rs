@@ -61,18 +61,20 @@ pub const HOME: ClanSeed = ClanSeed {
     ],
 };
 
-/// Night Shift: the league's unbeaten side, the rival on match night.
+/// Night Shift: the league's unbeaten side, the rival on match night. About even with your five on
+/// paper (a first match night should be winnable): real nights at 5v5 went 4-16 and 1-16 when they
+/// were 3-4 skill points better, so a small gap on paper is a big one in the game.
 pub const RIVAL: ClanSeed = ClanSeed {
     id: "ns",
     name: "Night Shift",
     tag: "NS",
     region: "us",
     players: &[
-        p("lawnchair", "lawnchair", "awp", [86, 82, 70, 64, 48, 52], "awp", 20, "us", "clutch_player", "ego=showoff", -1, 100),
-        p("clamp", "clamp", "entry", [76, 78, 54, 60, 80, 50], "ak47", 21, "us", "-", "humor=troll", 0, 95),
-        p("kevin", "Kevin", "support", [70, 66, 68, 78, 42, 76], "m4a1", 26, "us", "-", "warmth=neutral talk=quiet", 0, 100),
-        p("radiator", "radiator", "anchor", [72, 68, 76, 72, 34, 64], "m4a1", 24, "us", "patient_holder", "", 0, 90),
-        p("soggy", "soggy", "lurk", [68, 72, 62, 58, 56, 54], "ak47", 17, "us", "-", "age=teen humor=goofy", 0, 110),
+        p("lawnchair", "lawnchair", "awp", [78, 76, 70, 64, 48, 52], "awp", 20, "us", "clutch_player", "ego=showoff", -1, 100),
+        p("clamp", "clamp", "entry", [70, 72, 54, 60, 80, 50], "ak47", 21, "us", "-", "humor=troll", 0, 95),
+        p("kevin", "Kevin", "support", [66, 64, 68, 78, 42, 76], "m4a1", 26, "us", "-", "warmth=neutral talk=quiet", 0, 100),
+        p("radiator", "radiator", "anchor", [66, 64, 74, 72, 34, 64], "m4a1", 24, "us", "patient_holder", "", 0, 90),
+        p("soggy", "soggy", "lurk", [62, 66, 60, 58, 56, 54], "ak47", 17, "us", "-", "age=teen humor=goofy", 0, 110),
     ],
 };
 
@@ -179,7 +181,8 @@ pub const PIXEL_REAPERS: ClanSeed = ClanSeed {
     ],
 };
 
-/// The league's clans besides yours, strongest last (the order the calendar seeds from)
+/// The league's clans besides yours (the order the calendar seeds from; Night Shift last, so it's
+/// week 1's opponent)
 pub const LEAGUE: &[&ClanSeed] = &[&WARRIORS_56K, &DIAL_UP, &NO_SCOPE, &CTRL_ALT, &PIXEL_REAPERS, &LAST_BULLET, &RIVAL];
 
 /// The maps of the season's weeks (the era's pool, each with its own bot nav in both games)

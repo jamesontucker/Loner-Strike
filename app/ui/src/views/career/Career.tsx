@@ -619,6 +619,8 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
   const potm = [...all].sort((a, b) => rating(b) - rating(a))[0];
   const nameOf = (l: Line) => (l.id === "you" ? t("lineup.you") : l.name);
   const changed = c.players.flatMap((p) => p.memories.filter((m) => m.night === n.id).map((m) => ({ p, m })));
+  // who played in your place on a skipped or watched night: your clan's player who's on the bench
+  const standIn = c.players.find((p) => p.clan === c.clan.id && p.bench && r.teams[0].some((l) => l.id === p.id || l.name === p.name));
   return (
     <div className="stack career-result">
       {done.length > 1 && (
@@ -635,6 +637,12 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
           <h1>{t(`result.${how}`)}</h1>
           <p className="career-hero-score">{us} : {them}</p>
           <p>{t("result.line", { kind: t(`night.${n.kind}`), clan: vs?.name ?? n.vs, map: r.map, rounds: r.rounds })}</p>
+          {(r.how === "skip" || r.how === "watch") && (
+            <p className="career-standin">
+              {t(`result.how.${r.how}`)}{" "}
+              {standIn ? t("result.standIn", { name: standIn.name }) : t("result.noStandIn")}
+            </p>
+          )}
           <div className="row">
             <button className="btn primary" onClick={() => openTab("locker")}>{t("result.toLocker")}</button>
             <button className="btn" onClick={() => openTab("week")}>{t("result.back")}</button>

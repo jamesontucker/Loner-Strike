@@ -214,7 +214,13 @@
     "watchReplay": "Watch in Replay",
     "opening": "Opening…",
     "noRecordingNow": "The recording isn't in the recordings folder anymore.",
-    "notRecorded": "There's no recording of this night for Replay."
+    "notRecorded": "There's no recording of this night for Replay.",
+    "how": {
+      "skip": "Skipped: your clan's bots played it on a hidden server.",
+      "watch": "Watched: you spectated while your clan's bots played."
+    },
+    "standIn": "{{name}} played in your place, so it was five against five.",
+    "noStandIn": "Nobody was on the bench, so your clan played four against five."
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",

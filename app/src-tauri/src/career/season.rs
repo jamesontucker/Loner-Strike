@@ -95,9 +95,11 @@ pub fn add_my_nights(c: &mut Career) {
     }
 }
 
-/// The players of a clan, in the night's order (its first five)
+/// The players of a clan, in the night's order: its starters, then the bench to make five (your
+/// clan has four starters and you: with you not there, the bench stands in, as on a skipped night)
 pub fn five<'a>(c: &'a Career, clan: &str) -> Vec<&'a super::save::Player> {
-    c.players.iter().filter(|p| p.clan == clan && !p.bench).take(5).collect()
+    let of = |bench: bool| c.players.iter().filter(move |p| p.clan == clan && p.bench == bench);
+    of(false).chain(of(true)).take(5).collect()
 }
 
 /// A seed for a fixture's quick match: the same every time for that career and fixture
@@ -420,6 +422,35 @@ mod tests {
         assert_eq!(c.league.as_ref().unwrap().ended, "champions");
         assert!(c.league.as_ref().unwrap().news.iter().any(|n| n.key == "news.champions"));
         assert_eq!(c.nights.iter().filter(|n| n.state != "done").count(), 1, "the preseason scrim never played here");
+    }
+
+    /// The quick model's calibration: league matches between clans of known strength gaps, as
+    /// the hidden server plays them. `LS_CAREER_OUT=<dir> cargo test career_calibration_files --
+    /// --ignored` writes one folder per match (BotProfile_Career.db and data/*.ini, match id
+    /// cal_<a>_<b>) and strengths.tsv (a, b, strength a, strength b)
+    #[test]
+    #[ignore]
+    fn career_calibration_files() {
+        let out = std::path::PathBuf::from(std::env::var("LS_CAREER_OUT").expect("LS_CAREER_OUT"));
+        let c = new_career("cal", "cstrike", 1);
+        let pairs = [("ns", "56k"), ("lb", "duh"), ("pr", "nsn"), ("cad", "56k"), ("ns", "lb"), ("bh", "ns"), ("nsn", "duh"), ("pr", "cad")];
+        let mut tsv = String::from("a\tb\tsa\tsb\n");
+        let mut c2 = c.clone();
+        for (a, b) in pairs {
+            let s = c2.league.as_mut().unwrap();
+            s.fixtures.push(Fixture { week: 99, stage: "cal".into(), a: a.into(), b: b.into(), map: "de_dust2".into(), ..Default::default() });
+            let i = s.fixtures.len() - 1;
+            let id = format!("cal_{a}_{b}");
+            let dir = out.join(&id);
+            for (path, text) in fixture_files(&c2, i, &id).unwrap() {
+                let rel = path.replace("addons/amxmodx/data/gamemodes/", "data/");
+                let f = dir.join(rel);
+                std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+                std::fs::write(f, text).unwrap();
+            }
+            tsv += &format!("{a}\t{b}\t{:.1}\t{:.1}\n", quick::strength(&five(&c2, a)), quick::strength(&five(&c2, b)));
+        }
+        std::fs::write(out.join("strengths.tsv"), tsv).unwrap();
     }
 
     #[test]
