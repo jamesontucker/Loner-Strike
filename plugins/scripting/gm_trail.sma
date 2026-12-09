@@ -19,8 +19,9 @@
 	  gm_trail_debug 1   logs each answer, and asks for the first bot of each side as if it were a person
 	                     (a bench check: the brain's answer for a person in its place)
 
-	The app or the overlay changing gm_trail on your own game takes back your own /trail choice, so the
-	switch you last touched is the one that counts.
+	Whichever switch was touched last counts: gm_trail's last change is kept with its time, and a /trail
+	from before it gives way to it (the app's or the overlay's switch on your own game wins over an old
+	/trail; a /trail after it wins over the switch).
 */
 
 #include <amxmodx>
@@ -44,6 +45,9 @@ new g_Vault = INVALID_HANDLE
 new g_Beam
 
 new bool:g_On[33]
+new g_ChoseAt[33]              // when they last said /trail (0: never, or before gm_trail last changed)
+new g_DefaultAt                  // when gm_trail last changed
+new bool:g_DefaultReady
 new g_Pts[33][MAX_POINTS][3]
 new g_NPts[33]
 new g_Spot[33][3]
@@ -85,6 +89,7 @@ public plugin_cfg()
 	g_pVer = get_cvar_pointer("ls_trail_ver")
 	g_pAnswer = get_cvar_pointer("ls_plan_trail")
 	g_Vault = nvault_open("gm_trail")
+	set_task(5.0, "task_default")
 }
 
 public plugin_end()
@@ -113,12 +118,17 @@ public client_putinserver(id)
 	g_SaidWait[id][0] = 0
 	g_SeenVer[id] = -1
 	g_On[id] = get_pcvar_num(g_pOn) != 0
+	g_ChoseAt[id] = 0
 	if (is_user_bot(id) || g_Vault == INVALID_HANDLE)
 		return
 	new key[48], val[8], ts
 	vault_key(id, key, charsmax(key))
-	if (nvault_lookup(g_Vault, key, val, charsmax(val), ts))
+	// (their own /trail counts when it's newer than the last change of gm_trail)
+	if (nvault_lookup(g_Vault, key, val, charsmax(val), ts) && ts >= g_DefaultAt)
+	{
 		g_On[id] = str_to_num(val) != 0
+		g_ChoseAt[id] = ts
+	}
 }
 
 public client_disconnected(id)
@@ -131,6 +141,7 @@ public cmd_trail(id)
 	if (!is_user_connected(id) || is_user_bot(id))
 		return PLUGIN_HANDLED
 	g_On[id] = !g_On[id]
+	g_ChoseAt[id] = get_systime()
 	if (g_Vault != INVALID_HANDLE)
 	{
 		new key[48]
@@ -150,41 +161,46 @@ public cmd_trail(id)
 	return PLUGIN_HANDLED
 }
 
-// The app or the overlay set gm_trail: on your own game (a listen server's host, or the one person on
-// it) that's your choice now, over a /trail from before
+// gm_trail's last change (the app's switch, the overlay's), kept with its time: a /trail from before it
+// gives way, one after it counts. Looked at once the map's configs have run (a restart's cvar is the
+// default for a moment), then on each change.
+public task_default()
+{
+	g_DefaultReady = true
+	check_default()
+}
+
 public on_default(pcvar, const old[], const now[])
 {
-	new on = str_to_num(now) != 0
-	new who = 0
-	if (!is_dedicated_server())
-		who = (is_user_connected(1) && !is_user_bot(1)) ? 1 : 0
-	else
-	{
-		new n
-		for (new i = 1; i <= MaxClients; i++)
-			if (is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i))
-			{
-				n++
-				who = i
-			}
-		if (n != 1)
-			who = 0
-	}
-	if (!who)
+	if (g_DefaultReady)
+		check_default()
+}
+
+check_default()
+{
+	new on = get_pcvar_num(g_pOn) != 0
+	if (g_Vault == INVALID_HANDLE)
 		return
-	g_On[who] = bool:on
-	if (g_Vault != INVALID_HANDLE)
+	new val[8], ts
+	if (nvault_lookup(g_Vault, "_default", val, charsmax(val), ts) && (str_to_num(val) != 0) == bool:on)
 	{
-		new key[48]
-		vault_key(who, key, charsmax(key))
-		nvault_remove(g_Vault, key)
+		g_DefaultAt = ts
+		return
 	}
-	if (!on)
-		clear_trail(who)
-	else
+	nvault_set(g_Vault, "_default", on ? "1" : "0")
+	g_DefaultAt = get_systime()
+	for (new i = 1; i <= MaxClients; i++)
 	{
-		g_SeenVer[who] = -1
-		g_ShowUntil[who] = get_gametime() + 15.0
+		if (!is_user_connected(i) || is_user_bot(i) || g_ChoseAt[i] >= g_DefaultAt)
+			continue
+		g_On[i] = bool:on
+		if (!on)
+			clear_trail(i)
+		else
+		{
+			g_SeenVer[i] = -1
+			g_ShowUntil[i] = get_gametime() + 15.0
+		}
 	}
 }
 
@@ -220,6 +236,12 @@ bool:showing(id)
 {
 	if (!g_On[id] || !g_Has[id] || equal(g_State[id], "there"))
 		return false
+	return in_window(id)
+}
+
+// Within the time it's shown: freeze time, the round's first gm_trail_until seconds, a while after a change
+bool:in_window(id)
+{
 	new Float:until = get_pcvar_float(g_pUntil)
 	if (g_Frozen || until <= 0.0)
 		return true
@@ -270,7 +292,8 @@ public task_tick()
 				clear_trail(id)
 			continue
 		}
-		if (now - g_AskedAt[id] < 1.0 && g_SeenVer[id] == ver)
+		// (nothing new for them: asked a second ago, or past the time it's shown - a change still shows)
+		if (g_SeenVer[id] == ver && (now - g_AskedAt[id] < 1.0 || (!is_user_bot(id) && !in_window(id))))
 			continue
 		g_AskedAt[id] = now
 		if (ls_brain_now("ls_plan trail %d%s", id, is_user_bot(id) ? " person" : ""))
