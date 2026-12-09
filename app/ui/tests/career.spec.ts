@@ -217,7 +217,7 @@ test("during a Career night, Play's quick controls are the night's", async ({ pa
 
 test("the league: the table, the week's matches and how each was played, the level, the news", async ({ page }) => {
   const c = career(VIEWS(), "league");
-  await open(page, "career", c.handle);
+  await open(page, { section: "career", handle: c.handle });
   await tab(page, "League").click();
   const rows = page.locator(".career-table tbody tr");
   await expect(rows).toHaveCount(8);
