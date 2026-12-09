@@ -34,6 +34,9 @@ native botnav_has_mesh();
 /* hns_bot_stealth: how likely a seeker looking at a hiding spot makes out someone crouched there */
 native Float:hns_stealth_look(seeker, const Float:spot[3], Float:secs);
 native botnav_path_to(id, const Float:target[3], flags = 0);
+// a seeker's routes climb the map's ladders (gm_botnav BN_LADDERS): on hns_floppytown 197 of 204 hiders spawned up on
+// roofs joined to the ground only by ladders, and 113 of the 120 left alive at round end were still up there
+#define HS_ROUTE 2
 native botnav_stop(id);
 native botnav_hold(id, duck = 1);
 native botnav_status(id);
@@ -43,7 +46,7 @@ native botnav_hiding_spot(index, Float:pos[3]);
 native botnav_spot_area(index);
 native botnav_area_count();
 native botnav_area(index, Float:center[3]);
-native botnav_flood(slot, const Float:origin[3]);
+native botnav_flood(slot, const Float:origin[3], ladders = 0);
 native Float:botnav_flood_dist(slot, area);
 native botnav_route(const Float:from[3], const Float:to[3], Float:out[], maxpts);
 native botnav_set_speed(id, Float:speed);
@@ -3892,7 +3895,8 @@ hnsbot_floods()
 	if( ent > 0 )
 	{
 		pev(ent, pev_origin, fOrigin);
-		botnav_flood(0, fOrigin);
+		// (the seekers' walk counts the ladders: they climb them - most hiders spawn up on the roofs)
+		botnav_flood(0, fOrigin, 1);
 	}
 	
 	ent = engfunc(EngFunc_FindEntityByString, 0, "classname", "info_player_deathmatch");
@@ -3900,7 +3904,9 @@ hnsbot_floods()
 	if( ent > 0 )
 	{
 		pev(ent, pev_origin, fOrigin);
-		botnav_flood(1, fOrigin);
+		// (and the hiders' too: on hns_floppytown their spawn is a roof of five areas whose only way off is a
+		// ladder - without it every hider bot hid on the spawn roof, 103 of the 120 still alive at round end)
+		botnav_flood(1, fOrigin, 1);
 	}
 }
 
@@ -4055,7 +4061,7 @@ hnsbot_go_hide(plr)
 	botnav_set_fight(plr, 0.0);
 	// running only while the seekers can't hear it (hide time); after that a walk
 	botnav_set_speed(plr, (g_HideTimer > 0) ? 0.0 : HB_WALK);
-	botnav_path_to(plr, fSpot, 0);
+	botnav_path_to(plr, fSpot, HS_ROUTE);
 	hnsbot_moving(plr);
 	g_HbState[plr] = HB_GOING;
 }
@@ -4943,7 +4949,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
 		botnav_set_speed(plr, 0.0);
-		botnav_path_to(plr, g_fHsClue[plr], 0);
+		botnav_path_to(plr, g_fHsClue[plr], HS_ROUTE);
 		hnsbot_moving(plr);
 		return true;
 	}
@@ -5148,7 +5154,7 @@ hnsseek_next(plr)
 	}
 
 	g_HsTarget[plr] = best;
-	botnav_path_to(plr, fTo, 0);
+	botnav_path_to(plr, fTo, HS_ROUTE);
 	hnsbot_moving(plr);
 }
 
@@ -5275,7 +5281,7 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 				return g_PlAt[plr] < g_PlN[plr];
 			}
 			g_HsTarget[plr] = -3;
-			botnav_path_to(plr, fTo, 0);
+			botnav_path_to(plr, fTo, HS_ROUTE);
 			hnsbot_moving(plr);
 		}
 		return true;
@@ -5365,7 +5371,7 @@ bool:hnsseek_near(plr, const Float:fAround[3], Float:fRange)
 		return false;
 	}
 	g_HsTarget[plr] = best;
-	botnav_path_to(plr, fTo, 0);
+	botnav_path_to(plr, fTo, HS_ROUTE);
 	hnsbot_moving(plr);
 	return true;
 }

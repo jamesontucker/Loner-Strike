@@ -17,7 +17,8 @@
 
 	Natives (declare them in the plugin that uses them):
 	  botnav_has_mesh()                          1 when the map has a mesh
-	  botnav_path_to(id, Float:target[3], flags) send a bot there (BN_PERSIST = 1: never give up)
+	  botnav_path_to(id, Float:target[3], flags) send a bot there (BN_PERSIST = 1: never give up;
+	                                             BN_LADDERS = 2: up and down the map's ladders too)
 	  botnav_stop(id)                            hand the bot back to its brain
 	  botnav_hold(id, duck)                      keep the bot still (crouched)
 	  botnav_status(id)                          0 idle 1 routing 2 moving 3 arrived 4 failed 5 holding
@@ -86,6 +87,7 @@
 #define BN_HOLD    5
 
 #define BN_PERSIST 1
+#define BN_LADDERS 2
 
 #define TICK       0.1
 #define TASK_TICK  48120
@@ -153,6 +155,9 @@ new g_MaxPlayers, g_pGravity
 #define MAX_LADLINKS 512
 new g_LadA[MAX_LADLINKS], g_LadB[MAX_LADLINKS], Float:g_LadCost[MAX_LADLINKS], g_LadN
 new bool:g_OnLad[MAX_AREAS]
+new Float:g_LadX[MAX_LADLINKS], Float:g_LadY[MAX_LADLINKS]   // the ladder's middle, for a route that climbs it
+new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
+new bool:g_UseLad                                  // (astar: this search may climb)
 
 public plugin_init()
 {
@@ -871,8 +876,36 @@ astar(s, g, &bool:reached)
 			g_Parent[b] = a
 			heap_push(b, cost + center_dist(b, g))
 		}
+		// (a route that may climb: up or down the ladders beside this area)
+		if (!g_UseLad || !g_OnLad[a])
+			continue
+		for (new l = 0; l < g_LadN; l++)
+		{
+			new b = g_LadA[l] == a ? g_LadB[l] : (g_LadB[l] == a ? g_LadA[l] : -1)
+			if (b < 0 || g_DoneAt[b] == g_Search)
+				continue
+			new Float:cost = g_Cost[a] + g_LadCost[l]
+			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
+				continue
+			g_SeenAt[b] = g_Search
+			g_Cost[b] = cost
+			g_Parent[b] = a
+			heap_push(b, cost + center_dist(b, g))
+		}
 	}
 	return best
+}
+
+// The ladder link between two areas of a route (-1: they're joined on foot)
+ladder_between(a, b)
+{
+	for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+		if (g_Conn[c] == b)
+			return -1
+	for (new l = 0; l < g_LadN; l++)
+		if ((g_LadA[l] == a && g_LadB[l] == b) || (g_LadA[l] == b && g_LadB[l] == a))
+			return l
+	return -1
 }
 
 // Each func_ladder: the areas beside it (within 40 units, a clear line to it) whose floor is at its
@@ -930,6 +963,8 @@ link_ladders()
 				g_LadA[g_LadN] = foot[i]
 				g_LadB[g_LadN] = top[j]
 				g_LadCost[g_LadN] = (mx[2] - mn[2]) * 1.5 + 50.0
+				g_LadX[g_LadN] = lx
+				g_LadY[g_LadN] = ly
 				g_OnLad[foot[i]] = true
 				g_OnLad[top[j]] = true
 				g_LadN++
@@ -1016,7 +1051,9 @@ compute_path(id)
 	}
 
 	new bool:reached
+	g_UseLad = (g_Flags[id] & BN_LADDERS) != 0 && g_LadN > 0
 	new last = astar(s, g, reached)
+	g_UseLad = false
 	if (!reached && last == s && s != g)
 	{
 		fail(id)
@@ -1058,6 +1095,7 @@ set_waypoint(id, w, const Float:org[3])
 	g_WpJump[id] = false
 	g_WpDuck[id] = false
 	g_WpJumpV[id] = 270.0
+	g_WpLad[id] = -1
 	if (w >= n)
 	{
 		new last = g_Path[id][n - 1]
@@ -1075,6 +1113,23 @@ set_waypoint(id, w, const Float:org[3])
 	{
 		new a = g_Path[id][w - 1], b = g_Path[id][w]
 		portal(a, b, org, g_Wp[id])
+		new lad = (g_Flags[id] & BN_LADDERS) ? ladder_between(a, b) : -1
+		if (lad >= 0)
+		{
+			// up or down a ladder: to its middle, then the climb (fw_postthink)
+			g_WpLad[id] = lad
+			g_Wp[id][0] = g_LadX[lad]
+			g_Wp[id][1] = g_LadY[lad]
+			g_Wp[id][2] = area_z(a, g_ACx[a], g_ACy[a])
+			if (g_AimW[id] <= w)
+			{
+				g_AimW[id] = w
+				g_Aim[id] = g_Wp[id]
+			}
+			g_Best[id] = 999999.0
+			g_ProgressAt[id] = get_gametime()
+			return
+		}
 		new Float:dz = g_Wp[id][2] - area_z(a, g_Wp[id][0], g_Wp[id][1])
 		if (g_Deadly[b] && !g_Deadly[a])
 		{
@@ -1108,7 +1163,7 @@ set_waypoint(id, w, const Float:org[3])
 look_ahead(id, const Float:org[3])
 {
 	new n = g_PathLen[id], w = g_W[id]
-	if (w >= n || g_WpJump[id] || g_WpDuck[id])
+	if (w >= n || g_WpJump[id] || g_WpDuck[id] || g_WpLad[id] >= 0)
 		return
 	new Float:pt[3], Float:bestPt[3], best = w
 	new last = w + 5 < n ? w + 5 : n
@@ -1190,6 +1245,53 @@ public fw_postthink(id)
 		return FMRES_IGNORED
 	}
 
+	// a route's ladder: on it, climb to the floor of the area at its other end, then step off onto it
+	if (!g_Released[id] && g_WpLad[id] >= 0 && g_W[id] < g_PathLen[id])
+	{
+		new lad = g_WpLad[id], b = g_Path[id][g_W[id]]
+		new Float:o[3]
+		pev(id, pev_origin, o)
+		if (in_area(b, o))
+		{
+			set_waypoint(id, g_W[id] + 1, o)
+			return FMRES_IGNORED
+		}
+		if (pev(id, pev_movetype) == MOVETYPE_FLY)
+		{
+			new Float:floorB = area_z(b, g_ACx[b], g_ACy[b]), Float:feet = o[2] - 36.0
+			new Float:tx = g_LadX[lad] - o[0], Float:ty = g_LadY[lad] - o[1], Float:l2
+			if (feet > floorB - 20.0 && feet < floorB + 40.0)
+			{
+				// level with it: off the ladder onto the area
+				tx = g_ACx[b] - o[0]
+				ty = g_ACy[b] - o[1]
+				l2 = floatsqroot(tx * tx + ty * ty)
+				if (l2 > 1.0)
+				{
+					vel[0] = tx / l2 * 200.0
+					vel[1] = ty / l2 * 200.0
+				}
+				vel[2] = feet < floorB + 4.0 ? 120.0 : 0.0
+			}
+			else
+			{
+				// along it, held to it
+				l2 = floatsqroot(tx * tx + ty * ty)
+				vel[0] = l2 > 1.0 ? tx / l2 * floatmin(60.0, l2 * 4.0) : 0.0
+				vel[1] = l2 > 1.0 ? ty / l2 * floatmin(60.0, l2 * 4.0) : 0.0
+				vel[2] = floorB > feet ? 200.0 : -200.0
+			}
+			set_pev(id, pev_velocity, vel)
+			g_ProgressAt[id] = get_gametime()
+			return FMRES_IGNORED
+		}
+		// (off it at the other end's level, not yet on that area: on along the route, not back to the ladder)
+		if (floatabs(o[2] - 36.0 - area_z(b, g_ACx[b], g_ACy[b])) < 40.0 && dist2d(o, g_Wp[id]) < 120.0)
+		{
+			set_waypoint(id, g_W[id] + 1, o)
+			return FMRES_IGNORED
+		}
+	}
 	if (g_Released[id] || pev(id, pev_movetype) == MOVETYPE_FLY)
 		return FMRES_IGNORED                         // fighting, or on a ladder: the brain drives
 	new Float:speed
@@ -1221,7 +1323,7 @@ public fw_postthink(id)
 				break
 			}
 		}
-		if (g_W[id] == w && dist2d(org, g_Wp[id]) < 16.0)
+		if (g_W[id] == w && g_WpLad[id] < 0 && dist2d(org, g_Wp[id]) < 16.0)
 		{
 			set_waypoint(id, w + 1, org)
 			g_Stuck[id] = 0
