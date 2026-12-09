@@ -104,8 +104,11 @@ up). What was missing was the roofs' ladders in gm_botnav: its ladder rule trace
 inside the wall the ladder is on, and threw out 25 of 34. Fixed (a line that stops at the wall right at the ladder
 counts), and a new nav for the map (navpack/hns-20261209: the ZE hole-merge flood with ladders, 22 areas merged into the
 holes, 92 walk/jump/drop links the learner missed added by navdrops.py, .lsv relearned): 29 ladders join 51 area pairs.
-Seekers then won 6 of 40 (2.15 hiders killed a round) on the bench. hns_2k12 had the same trouble (no ladder linked,
-hiders' spawn joined to 2 areas): its merged nav (99 areas, 137 links) joins 400 of 441 areas with its ladders. Keeping hiders up high out of
+Seekers then won 6 of 40 (2.15 hiders killed a round) on the bench, 13 of 43 and 9 of 41 (plan) on the PC - 28 of 124
+(23%) against 2 of 38 on the old nav. hns_2k12 had the same trouble (no ladder linked,
+hiders' spawn joined to 2 areas): its merged nav (99 areas, 137 links) joins 400 of 441 areas with its ladders. There the seekers
+win anyway: 69 of 72 on the old nav, 68 of 72 on the new one (hiders die 43 s in, a median 470 from their spawn) - its
+hiders are the weak side, the opposite of floppytown. Keeping hiders up high out of
 the fight hand-off was tried and reverted (0 of 38, 0.76 killed a round against 2 and 1.4). Crouched hiders: the path step stood the seeker up every frame, so its crouch never lasted
 and the stab went over a hider crouched in a corner (30% of those stabs landed; four seekers missed one for 14 s) -
 the crouch is set again after the step. The brain now sets each bot's light level from the map's lightmaps after each move
@@ -169,6 +172,11 @@ band now.
   rounds: T 6% -> 9%, CT 6% -> 9%, T won 52% -> 54% (round balance within noise both times). Short of 20-35%: at a lead's
   death the partner was a median 480 behind (the reason for the closer gap), and a roster heavy in campers and careful
   players pairs less and holds instead of trading (pr3: 47 "hold (style)" in 40 rounds).
+  Keeping up (0b71897c: back on its heels past 350, runs past 280, leaves a noise once 350 off): the partner's median
+  distance at its entry's death went from 480 to 309 (inferno, 27 deaths), but only 5 of those 27 were traded. Same-roster
+  A/B with it: dust2 (78 rounds) T deaths traded 9% -> 4%, CT 3% -> 9%, T won 80% -> 53%; inferno (79) CT 4% -> 7%, T 9% ->
+  7%, T won 60% -> 46%; Pistols, Deagle, AWP (20 rounds each) ran clean, trades 2-13% both ways. Within noise; the
+  distance is fixed, what's left is what the partner does in the second after (the swing, the peek, holding).
 - **Reading a hit** (CT plans): per site over the last 4 s, Ts seen (the carrier 2), heard running near a CT (half
   each, 2 at most), their flash/smoke/HE going off there (0.75). Two seen or 2.5 in all: everyone not told to stay goes
   but one per other site; the hit site's own, two or more down on numbers, fall back out of its sight toward their
