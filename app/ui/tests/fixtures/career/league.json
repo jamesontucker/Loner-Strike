@@ -15,7 +15,7 @@
     "consequences": "standard",
     "created": 1765000000,
     "events": [],
-    "fund": 40,
+    "fund": 38,
     "game": "cstrike",
     "id": "c-20430-1",
     "league": {
@@ -1581,6 +1581,28 @@
         "c_20430_1_f10_1"
       ]
     },
+    "ledger": [
+      {
+        "fund": 38,
+        "lines": [
+          {
+            "amount": 8,
+            "count": 4,
+            "key": "money.chipIn"
+          },
+          {
+            "amount": -8,
+            "key": "money.server"
+          },
+          {
+            "amount": -2,
+            "key": "money.vent"
+          }
+        ],
+        "night": "w1",
+        "week": 2
+      }
+    ],
     "messages": [
       {
         "args": {},
@@ -7044,7 +7066,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Chamber",
+                "name": "Ch4mber",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -7063,7 +7085,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "tracer",
+                "name": "tr4cer",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -7082,7 +7104,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "reload",
+                "name": "r3load",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -7101,7 +7123,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "casing",
+                "name": "c4sing",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -7120,7 +7142,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "magdump",
+                "name": "m4gdump",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -7738,7 +7760,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "deadpixel",
+                "name": "d3adpixel",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -7989,7 +8011,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796825301,
+    "played": 1796838041,
     "players": [
       {
         "age": 19,
@@ -8223,7 +8245,7 @@
         "id": "packetloss",
         "memories": [],
         "morale": 0,
-        "name": "packetloss",
+        "name": "pktl0ss",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -8247,7 +8269,7 @@
         "id": "chokepoint",
         "memories": [],
         "morale": 0,
-        "name": "chokepoint",
+        "name": "ch0kept",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -8271,7 +8293,7 @@
         "id": "lagswitch",
         "memories": [],
         "morale": 0,
-        "name": "LagSwitch",
+        "name": "L4gSw1tch",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -8295,7 +8317,7 @@
         "id": "dialtone",
         "memories": [],
         "morale": 0,
-        "name": "dialtone",
+        "name": "d1altone",
         "pitch": 85,
         "pos": "support",
         "region": "us",
@@ -8319,7 +8341,7 @@
         "id": "sixtyping",
         "memories": [],
         "morale": 0,
-        "name": "60ping",
+        "name": "60p1ng",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -8343,7 +8365,7 @@
         "id": "modem",
         "memories": [],
         "morale": 0,
-        "name": "modem",
+        "name": "m0d3m",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -8367,7 +8389,7 @@
         "id": "handshake",
         "memories": [],
         "morale": 0,
-        "name": "handshake",
+        "name": "hndshk",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -8391,7 +8413,7 @@
         "id": "busysignal",
         "memories": [],
         "morale": 0,
-        "name": "BusySignal",
+        "name": "busys1gnal",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -8415,7 +8437,7 @@
         "id": "aol",
         "memories": [],
         "morale": 0,
-        "name": "aol_keyword",
+        "name": "aOl_kw",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -8439,7 +8461,7 @@
         "id": "baud",
         "memories": [],
         "morale": 0,
-        "name": "baud",
+        "name": "baudr8",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -8463,7 +8485,7 @@
         "id": "quickscope",
         "memories": [],
         "morale": 0,
-        "name": "quickscope",
+        "name": "qu1ckscope",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -8487,7 +8509,7 @@
         "id": "hardscope",
         "memories": [],
         "morale": 0,
-        "name": "Hardscope",
+        "name": "H4rdscope",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -8511,7 +8533,7 @@
         "id": "crosshair",
         "memories": [],
         "morale": 0,
-        "name": "crosshair",
+        "name": "xhair",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -8535,7 +8557,7 @@
         "id": "flick",
         "memories": [],
         "morale": 0,
-        "name": "flick",
+        "name": "fl1ck",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -8559,7 +8581,7 @@
         "id": "tapdance",
         "memories": [],
         "morale": 0,
-        "name": "tapdance",
+        "name": "tapd4nce",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -8583,7 +8605,7 @@
         "id": "escape",
         "memories": [],
         "morale": 0,
-        "name": "Escape",
+        "name": "EscKey",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -8607,7 +8629,7 @@
         "id": "bluescreen",
         "memories": [],
         "morale": 0,
-        "name": "bluescreen",
+        "name": "blu3screen",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -8631,7 +8653,7 @@
         "id": "alttab",
         "memories": [],
         "morale": 0,
-        "name": "alt_tab",
+        "name": "alttab",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -8703,7 +8725,7 @@
         "id": "deadpixel",
         "memories": [],
         "morale": 0,
-        "name": "deadpixel",
+        "name": "d3adpixel",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -8823,7 +8845,7 @@
         "id": "magdump",
         "memories": [],
         "morale": 0,
-        "name": "magdump",
+        "name": "m4gdump",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -8847,7 +8869,7 @@
         "id": "chamber",
         "memories": [],
         "morale": 0,
-        "name": "Chamber",
+        "name": "Ch4mber",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -8871,7 +8893,7 @@
         "id": "reload",
         "memories": [],
         "morale": 0,
-        "name": "reload",
+        "name": "r3load",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -8895,7 +8917,7 @@
         "id": "tracer",
         "memories": [],
         "morale": 0,
-        "name": "tracer",
+        "name": "tr4cer",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -8919,7 +8941,7 @@
         "id": "casing",
         "memories": [],
         "morale": 0,
-        "name": "casing",
+        "name": "c4sing",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -9261,6 +9283,40 @@
     "full"
   ],
   "live": null,
+  "money": {
+    "costs": {
+      "chipIn": 2,
+      "server": 8,
+      "vent": 2
+    },
+    "keep": {
+      "server": true,
+      "vent": true
+    },
+    "ledger": [
+      {
+        "fund": 38,
+        "lines": [
+          {
+            "amount": 8,
+            "count": 4,
+            "key": "money.chipIn"
+          },
+          {
+            "amount": -8,
+            "key": "money.server"
+          },
+          {
+            "amount": -2,
+            "key": "money.vent"
+          }
+        ],
+        "night": "w1",
+        "week": 2
+      }
+    ],
+    "sponsor": null
+  },
   "next": {
     "away": [
       "kiuas",
@@ -9379,5 +9435,17 @@
   ],
   "tryouts": null,
   "waiting": 0,
+  "worlds": {
+    "cost": 160,
+    "lan": null,
+    "pool": [
+      "de_dust2",
+      "de_inferno",
+      "de_nuke",
+      "de_train",
+      "de_aztec"
+    ],
+    "qualified": false
+  },
   "you_pos": "anchor"
 }
