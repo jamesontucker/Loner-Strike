@@ -568,23 +568,6 @@
           "reply": "i know. ill be there"
         }
       }
-    },
-    "phone": {
-      "say": {
-        "0": "roommate is on the phone till 10",
-        "1": "can we move the match vs {{vs}}",
-        "2": "its her grandma i cant pick up and yell again"
-      },
-      "choices": {
-        "0": {
-          "label": "we start after 10 then",
-          "reply": "grandma says rush b"
-        },
-        "1": {
-          "label": "we need a sub then. sit this one",
-          "reply": "ok. ill listen on the radio i guess"
-        }
-      }
     }
   },
   "memories": {
@@ -660,10 +643,6 @@
     "tired": {
       "0": "You told them to rest",
       "1": "You needed them there"
-    },
-    "phone": {
-      "0": "You moved match night for a phone call",
-      "1": "You got a sub over a phone call"
     }
   },
   "errors": {

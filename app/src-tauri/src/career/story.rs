@@ -44,7 +44,7 @@ const KID: &[Choice] = &[c(3, 2, 3), c(1, 0, 1)];
 const STRAT: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
 const MUSIC: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
 const TIRED: &[Choice] = &[c(2, 1, 2), c(0, 0, 0)];
-const PHONE: &[Choice] = &[c(2, 1, 2), Choice { sit_out: true, ..c(-2, -1, -2) }];
+
 
 /// The events of the first slice and their choices (texts: career.json events.<id>)
 pub fn choices(id: &str) -> &'static [Choice] {
@@ -64,7 +64,6 @@ pub fn choices(id: &str) -> &'static [Choice] {
         "strat" => STRAT,
         "music" => MUSIC,
         "tired" => TIRED,
-        "phone" => PHONE,
         _ => &[],
     }
 }
@@ -72,7 +71,7 @@ pub fn choices(id: &str) -> &'static [Choice] {
 /// How many lines the one asking says before the choices (events.<id>.say.0..)
 pub fn lines(id: &str) -> usize {
     match id {
-        "move" | "afterWin" | "afterLoss" | "late" | "cheat" | "dues" | "kid" | "strat" | "music" | "tired" | "phone" => 3,
+        "move" | "afterWin" | "afterLoss" | "late" | "cheat" | "dues" | "kid" | "strat" | "music" | "tired" => 3,
         _ => 2,
     }
 }
@@ -208,8 +207,14 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         }
         // (next up: the first match night still to play)
         let rival = c.nights.iter().find(|x| x.kind == "match" && x.state != "done").map(|x| c.clan_name(&x.vs)).unwrap_or_default();
-        ask(c, "move", "squishy", "squishy", json!({"vs": rival}), &nid);
-        ask(c, "poach", "leek", "leek", json!({"vs": rival}), &nid);
+        // (once a season: the phone call and the jerseys)
+        let week = c.week;
+        for (id, who) in [("move", "squishy"), ("poach", "leek")] {
+            if c.player(who).is_some_and(|p| p.clan == c.clan.id) && last_asked(c, id).is_none() {
+                ask(c, id, who, who, json!({"vs": rival}), &nid);
+                c.extra.entry("asked").or_insert_with(|| json!({}))[id] = json!(week);
+            }
+        }
     } else {
         if won {
             ask(c, "afterWin", "celery", "#clan", json!({"us": us, "them": them, "vs": vs}), &nid);
@@ -284,7 +289,7 @@ pub fn deck(c: &mut Career, night: &Night, o: &Outcome) {
     if week >= 3 && fresh(c, "dues", 4) && has("ethan") {
         picks.push(("dues", "ethan".into(), json!({"fund": c.fund})));
     }
-    // once a season: Celery's kid after a win, Leek's warmup CD, Squishy's spot, Squishy's phone
+    // once a season: Celery's kid after a win, Leek's warmup CD, Squishy's spot
     if won && has("celery") && last_asked(c, "kid").is_none() && o.teams[0].iter().any(|l| l.id == "celery") {
         picks.push(("kid", "celery".into(), json!({})));
     }
@@ -293,9 +298,6 @@ pub fn deck(c: &mut Career, night: &Night, o: &Outcome) {
     }
     if has("squishy") && last_asked(c, "strat").is_none() && week >= 3 && roll(c, "strat") % 3 == 0 {
         picks.push(("strat", "squishy".into(), json!({})));
-    }
-    if has("squishy") && last_asked(c, "phone").is_none() && week >= 4 && roll(c, "phone") % 4 == 0 {
-        picks.push(("phone", "squishy".into(), json!({"vs": c.nights.iter().find(|x| x.kind == "match" && x.state != "done").map(|x| c.clan_name(&x.vs)).unwrap_or_default()})));
     }
     // cold form: tired
     if let Some(p) = ours.iter().filter(|p| !p.bench && super::people::form_word(p) == "cold").min_by(|a, b| super::people::form(a).total_cmp(&super::people::form(b))) {
@@ -479,7 +481,7 @@ mod tests {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src");
         let words: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("locales/en/career.json")).unwrap()).unwrap();
         let page = std::fs::read_to_string(dir.join("views/career/types.ts")).unwrap();
-        for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "bench", "late", "cheat", "dues", "kid", "strat", "music", "tired", "phone"] {
+        for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "bench", "late", "cheat", "dues", "kid", "strat", "music", "tired"] {
             let n = choices(id).len();
             assert!(n > 0, "{id}");
             assert_eq!(words["events"][id]["choices"].as_object().map(|o| o.len()), Some(n), "{id} choices");
