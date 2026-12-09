@@ -2050,6 +2050,13 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
             for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json"] {
                 let _ = std::fs::remove_file(hidden.join(&game).join("addons/amxmodx/data/gamemodes").join(f));
             }
+            // (and its plan files, Career's maps/<map>.career_a.lsp and career_b)
+            for e in std::fs::read_dir(hidden.join(&game).join("maps")).into_iter().flatten().flatten() {
+                let n = e.file_name().to_string_lossy().to_lowercase();
+                if n.ends_with(".career_a.lsp") || n.ends_with(".career_b.lsp") {
+                    let _ = std::fs::remove_file(e.path());
+                }
+            }
         }
         update(|run| match r {
             Ok(_) => {
@@ -2935,7 +2942,11 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
                         ("BotProfile_Career.db".into(), read("BotProfile_Career.db")),
                         ("addons/amxmodx/data/gamemodes/career_match.ini".into(), read("data/career_match.ini")),
                         ("addons/amxmodx/data/gamemodes/people_fixed.ini".into(), read("data/people_fixed.ini")),
-                    ],
+                    ]
+                    .into_iter()
+                    // (and the night's plan files, when the folder has them: maps/<map>.career_a.lsp...)
+                    .chain(std::fs::read_dir(d.join("maps")).into_iter().flatten().flatten().map(|e| (format!("maps/{}", e.file_name().to_string_lossy()), std::fs::read_to_string(e.path()).unwrap_or_default())))
+                    .collect(),
                     timescale: var("LS_SIM_TIMESCALE").and_then(|v| v.parse().ok()).unwrap_or(3.0),
                     out: d.join("out"),
                 }

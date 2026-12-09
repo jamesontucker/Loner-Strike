@@ -24,6 +24,7 @@ pub mod coach;
 pub mod league;
 pub mod night;
 pub mod people;
+pub mod playbook;
 pub mod quick;
 pub mod season;
 pub mod tryouts;
@@ -175,6 +176,50 @@ fn game_for(st: &Shared, c: &Career) -> Result<std::sync::Arc<crate::game::Game>
     Ok(g)
 }
 
+/// The night's two plan files (playbook.rs), as (path in the game folder, text): `home` your clan
+/// (or a league match's first clan), `away` the other. Your clan plays your own Tactics plans for
+/// the map (each side that has none: a plain era book); the others their style's era playbook.
+/// None when the map's nav or bomb sites aren't there (the bots then play as they always do).
+fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str) -> Vec<(String, String)> {
+    let Some(m) = crate::tools::mapinfo::locate(g, map) else { return vec![] };
+    let Some(nav) = m.sibling("nav").and_then(|p| std::fs::read(p).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok()) else { return vec![] };
+    let Ok(bsp) = crate::goldsrc::bsp::Bsp::open(&m.bsp, false) else { return vec![] };
+    let marks = crate::tools::overview::find_marks(&bsp, &crate::goldsrc::entities::parse(&bsp.entities));
+    let graph = playbook::Graph::new(&nav);
+    let Some(at) = playbook::places(&graph, &nav, &marks) else { return vec![] };
+    let book = |clan: &str| -> crate::tools::tactics::format::Tactics {
+        let extra = if clan == c.clan.id { c.clan.extra.clone() } else { c.others.iter().find(|o| o.id == clan).map(|o| o.extra.clone()).unwrap_or_default() };
+        let era = playbook::era_playbook(&graph, &at, &playbook::style_of(clan, &extra));
+        if clan != c.clan.id {
+            return era;
+        }
+        // yours: your Tactics plans, side by side; a side with none plays the plain book
+        let mine = std::fs::read_to_string(crate::tools::tactics::read_path(g, map)).ok().and_then(|t| crate::tools::tactics::format::parse(&t).ok()).map(|(t, _)| t).unwrap_or_default();
+        let mut out = crate::tools::tactics::format::Tactics { throws: mine.throws.clone(), ..Default::default() };
+        for side in ["t", "ct"] {
+            let src = if mine.plans.iter().any(|p| p.side == side) { &mine } else { &era };
+            out.plans.extend(src.plans.iter().filter(|p| p.side == side).cloned());
+            out.books.extend(src.books.iter().filter(|b| b.side == side).cloned());
+        }
+        out
+    };
+    let (a, b) = playbook::night_files(&book(home), &book(away));
+    vec![(format!("maps/{map}.{}.lsp", playbook::FILE_A), a), (format!("maps/{map}.{}.lsp", playbook::FILE_B), b)]
+}
+
+/// The match file with plans=1 when there are plan files (gm_scrim then switches them)
+fn with_plans(files: &mut Vec<(String, String)>, plans: Vec<(String, String)>) {
+    if plans.is_empty() {
+        return;
+    }
+    for (path, text) in files.iter_mut() {
+        if path.ends_with(night::MATCH_FILE) {
+            text.push_str("plans=1\r\n");
+        }
+    }
+    files.extend(plans);
+}
+
 /// How much faster than real time a skipped night runs (Slice 0: 3.00x on Windows and in
 /// CrossOver with sys_timescale 3 and sys_ticrate 100)
 pub const SPEED: f32 = 3.0;
@@ -288,6 +333,12 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         (result, read(g.data.join(night::LIVE_FILE)), recording)
     };
     if let Some(mut o) = result.as_deref().and_then(|t| night::parse_result(t, &id, c, &n)) {
+        // (the night's plan files in your game go: the next game plays the map's own plans)
+        if let Ok(g) = game_for(st, c) {
+            for f in [playbook::FILE_A, playbook::FILE_B] {
+                let _ = std::fs::remove_file(g.dir.join(format!("maps/{}.{f}.lsp", n.map)));
+            }
+        }
         if o.resumed_at > 0 {
             if let Some(before) = &n.so_far {
                 o = night::merge(before, &o, o.resumed_at);
@@ -381,7 +432,10 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let Some(i) = season::next_real(c) else { return false };
     let f = s.fixtures[i].clone();
     let mid = season::fixture_match_id(c, i, f.tries + 1);
-    let Some(files) = season::fixture_files(c, i, &mid) else { return false };
+    let Some(mut files) = season::fixture_files(c, i, &mid) else { return false };
+    if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
+        with_plans(&mut files, plan_files(&g, c, &f.map, &f.a, &f.b));
+    }
     let out = sim_dir(c, &mid);
     let _ = std::fs::remove_dir_all(&out);
     let minutes = (36.0 * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
@@ -595,6 +649,19 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         n.state = "playing".into();
         let n = n.clone();
         let match_id = night::write_files(&g.dir, &g.data, &c, &n)?;
+        // each clan's plans (not on a tryout: a 2v2 plays as bots do)
+        if n.kind != "tryout" {
+            let plans = plan_files(&g, &c, &n.map, &c.clan.id.clone(), &n.vs);
+            if !plans.is_empty() {
+                let ini = g.data.join(night::MATCH_FILE);
+                let text = std::fs::read_to_string(&ini).unwrap_or_default() + "plans=1\r\n";
+                let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
+                crate::sys::write_atomic(&ini, text.as_bytes()).map_err(fail)?;
+                for (rel, text) in plans {
+                    crate::sys::write_atomic(&g.dir.join(rel), text.as_bytes()).map_err(fail)?;
+                }
+            }
+        }
         c.played = now();
         save::save_to(&save::dir(&c.id), &c)?;
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "start", "night": n.id, "match": match_id}));
@@ -834,11 +901,16 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         let [home, away] = night::lineup(&c, &n);
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
         let data = "addons/amxmodx/data/gamemodes";
-        let files = vec![
+        let mut files = vec![
             (night::PROFILE.to_string(), night::profile_db(&all)),
             (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
             (format!("{data}/{}", night::MATCH_FILE), night::match_ini(&c, &n, &match_id)),
         ];
+        if n.kind != "tryout" {
+            if let Ok(g) = game_for(&st, &c) {
+                with_plans(&mut files, plan_files(&g, &c, &n.map, &c.clan.id.clone(), &n.vs));
+            }
+        }
         let out = sim_dir(&c, &match_id);
         let _ = std::fs::remove_dir_all(&out);
         // (the time limit: every round played, at the speed, and a margin to start and finish)
@@ -1004,6 +1076,34 @@ mod tests {
     /// The Career page's test fixtures (app/ui/tests/fixtures/career), from real results the
     /// plugin wrote on the bench: LS_CAREER_RESULTS=<dir with scrim1.json and match1.json>
     /// cargo test career_ui_fixtures -- --ignored
+    /// A match night with both clans' plans, for the bench: `LS_CAREER_OUT=<dir> LS_SIM_HL=<a Half-Life
+    /// folder with the map and its nav> cargo test career_plan_files -- --ignored` writes
+    /// <dir>/w1plans (as a skipped night, with maps/de_dust2.career_a.lsp and _b)
+    #[test]
+    #[ignore]
+    fn career_plan_files() {
+        let out = std::path::PathBuf::from(std::env::var("LS_CAREER_OUT").expect("LS_CAREER_OUT"));
+        let hl = std::path::PathBuf::from(std::env::var("LS_SIM_HL").expect("LS_SIM_HL"));
+        let g = crate::game::Game::new(&hl, "cstrike");
+        let mut c = new_career("c-bench", "cstrike", 1);
+        c.night_mut("w1").unwrap().how = "skip".into();
+        c.night_mut("w1").unwrap().starts = 4;
+        let n = c.night("w1").unwrap().clone();
+        let d = out.join("w1plans");
+        let id = night::write_files(&d, &d.join("data"), &c, &n).unwrap();
+        let plans = plan_files(&g, &c, &n.map, "bh", "ns");
+        assert_eq!(plans.len(), 2, "the map's nav and sites were found");
+        let ini = d.join("data").join(night::MATCH_FILE);
+        let text = std::fs::read_to_string(&ini).unwrap() + "plans=1\r\n";
+        std::fs::write(&ini, text).unwrap();
+        for (rel, text) in plans {
+            let p = d.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, text).unwrap();
+        }
+        println!("{id}");
+    }
+
     #[test]
     #[ignore]
     fn career_ui_fixtures() {

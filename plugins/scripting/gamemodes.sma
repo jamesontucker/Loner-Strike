@@ -714,6 +714,10 @@ public plugin_cfg()
 	}
 	// server.cfg (run after plugin_init) can bring back an old password
 	apply_panel_rcon()
+	// Career's per-night plan file (gm_scrim points the brain at it on a Career night): any other
+	// game, even later in the same game session, plays the map's own plans
+	if (get_cvar_pointer("bot_ls_plans_file") && !ls_career_on())
+		set_cvar_string("bot_ls_plans_file", "")
 	if (g_Career)
 	{
 		career_cleanup()

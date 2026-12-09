@@ -89,6 +89,9 @@ new bool:g_Career
 #define LSC_MAXP      16
 #define LSC_MAXR      48
 new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscKnife, bool:g_LscOt
+// (plans=1: the app wrote the night's two plan files, maps/<map>.career_a.lsp with the first clan on T
+// and career_b with it on CT; the brain is pointed at the right one whenever the sides change)
+new bool:g_LscPlans
 // the clan the person plays for (0 or 1; -1: nobody plays, the bots alone)
 new g_LscHuman = -1
 new g_LscName[2][48], CsTeams:g_LscStart0
@@ -239,6 +242,9 @@ public plugin_cfg()
 		return
 	g_Lsc = lsc_load()
 	set_cvar_num("gm_scrim_career", g_Lsc ? 1 : 0)
+	// (not a Career night, or one without plan files: the map's own plans)
+	if (!g_Lsc || !g_LscPlans)
+		lsc_plans()
 	// The Game Mode Menu puts the mode's and the saved settings back at 4 seconds
 	set_task(6.0, "task_begin")
 }
@@ -1193,6 +1199,8 @@ public task_halftime()
 	swap_teams()
 	g_Side0 = g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT
 	g_Half++
+	if (g_Lsc)
+		lsc_plans()
 	g_IgnoreEnd = true
 	server_cmd("sv_restart 1")
 	send_scores()
@@ -1761,6 +1769,7 @@ bool:lsc_load()
 	g_LscAll = false
 	g_LscKnife = true
 	g_LscOt = true
+	g_LscPlans = false
 	g_LscHuman = 0
 	g_LscStart0 = CS_TEAM_CT
 	g_LscBotN[0] = g_LscBotN[1] = 0
@@ -1785,6 +1794,7 @@ bool:lsc_load()
 		else if (equal(key, "playall"))   g_LscAll = str_to_num(val) != 0
 		else if (equal(key, "knife"))     g_LscKnife = str_to_num(val) != 0
 		else if (equal(key, "overtime"))  g_LscOt = str_to_num(val) != 0
+		else if (equal(key, "plans"))     g_LscPlans = str_to_num(val) != 0
 		else if (equal(key, "human"))     g_LscHuman = clamp(str_to_num(val), -1, 1)
 		else if (equal(key, "side0"))     g_LscStart0 = equali(val, "T") ? CS_TEAM_T : CS_TEAM_CT
 		else if (equal(key, "team0"))     copy(g_LscName[0], charsmax(g_LscName[]), val)
@@ -2042,6 +2052,23 @@ lsc_live()
 		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
 			lsc_stat(p)
 	remove_task(TASK_LSC)
+	lsc_plans()
+}
+
+// Each clan plays its own plans: the brain reads the file with the first clan on the side it's on
+// now (bot_ls_plans_file; a brain without it plays the map's own plans, as before)
+lsc_plans()
+{
+	if (!get_cvar_pointer("bot_ls_plans_file"))
+		return
+	if (!g_Lsc || !g_LscPlans)
+	{
+		set_cvar_string("bot_ls_plans_file", "")
+		return
+	}
+	new CsTeams:side0 = g_LscOf0 == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)
+	set_cvar_string("bot_ls_plans_file", side0 == CS_TEAM_T ? "career_a" : "career_b")
+	server_cmd("ls_plan reload")
 }
 
 // Starting again from where a night stopped (the app writes resume= and the sides as they were):
