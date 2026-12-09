@@ -880,7 +880,9 @@
             ]
           ]
         },
+        "seen": false,
         "so_far": null,
+        "started": 0,
         "starts": 1,
         "state": "done",
         "vs": "sr"
@@ -1355,7 +1357,9 @@
             ]
           ]
         },
+        "seen": false,
         "so_far": null,
+        "started": 0,
         "starts": 1,
         "state": "done",
         "vs": "ns"
@@ -1837,6 +1841,7 @@
     "week": 2,
     "year": 2004
   },
+  "game": null,
   "live": null,
   "next": null,
   "sim": null,

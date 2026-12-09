@@ -163,7 +163,9 @@
         "overtime": false,
         "playall": true,
         "result": null,
+        "seen": false,
         "so_far": null,
+        "started": 0,
         "starts": 0,
         "state": "next",
         "vs": "sr"
@@ -179,7 +181,9 @@
         "overtime": true,
         "playall": false,
         "result": null,
+        "seen": false,
         "so_far": null,
+        "started": 0,
         "starts": 0,
         "state": "next",
         "vs": "ns"
@@ -568,6 +572,7 @@
     "week": 1,
     "year": 2004
   },
+  "game": null,
   "live": null,
   "next": {
     "away": [
