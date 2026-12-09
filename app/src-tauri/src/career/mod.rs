@@ -576,6 +576,12 @@ mod tests {
             let n = n.clone();
             let d = out.join(id);
             println!("{id}: {}", night::write_files(&d, &d.join("data"), &c, &n).unwrap());
+            // skipped: the bench in your place, nobody playing
+            let mut n = n.clone();
+            n.how = "skip".into();
+            n.starts = 3;
+            let d = out.join(format!("{id}-skip"));
+            println!("{id}-skip: {}", night::write_files(&d, &d.join("data"), &c, &n).unwrap());
         }
     }
 
