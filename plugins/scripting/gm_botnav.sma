@@ -946,10 +946,13 @@ link_ladders()
 			// (on the ladder's side of the wall it's on)
 			p[2] += 36.0
 			q[0] = lx; q[1] = ly; q[2] = floatclamp(p[2], mn[2] + 8.0, mx[2] - 8.0)
-			new Float:frac
+			new Float:frac, Float:hit[3]
 			engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
 			get_tr2(0, TR_flFraction, frac)
-			if (frac < 1.0)
+			get_tr2(0, TR_vecEndPos, hit)
+			// (the ladder's middle is often in the wall it's on - a line that stops at the wall right at the
+			// ladder reached it: on hns_floppytown this rule threw out 25 of its 34 ladders)
+			if (frac < 1.0 && (floatmax(0.0, floatmax(mn[0] - hit[0], hit[0] - mx[0])) > 20.0 || floatmax(0.0, floatmax(mn[1] - hit[1], hit[1] - mx[1])) > 20.0))
 				continue
 			if (isFoot && nf < sizeof foot)
 			{
