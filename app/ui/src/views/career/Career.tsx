@@ -602,7 +602,51 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
     if (!chans.includes(chan)) setChan("#clan");
   }, [chans.join(",")]);
   const label = (ch: string) => (ch === "#clan" ? clanChan : ch.startsWith("#") ? ch : c.players.find((p) => p.id === ch)?.name ?? ch);
-  const lines = c.messages.filter((m) => m.chan === chan);
+  // Real IRC, not instant: lines that were here when the Locker room opened show at once; new ones
+  // (replies to what you said) arrive one by one, after the time it takes to type them (2-8 s,
+  // longer for someone sulking: they're away first). Your own lines show at once. Nothing waits on
+  // them: you can switch conversations, and a line landing elsewhere gets its "!".
+  const [shownUpTo, setShownUpTo] = useState(() => Math.max(0, ...c.messages.map((m) => m.n)));
+  const [unread, setUnread] = useState<string[]>([]);
+  const [away, setAway] = useState<{ n: number; chan: string; who: string } | null>(null);
+  const chanRef = useRef(chan);
+  chanRef.current = chan;
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach((x) => window.clearTimeout(x)), []);
+  useEffect(() => {
+    const waiting = c.messages.filter((m) => m.n > shownUpTo).sort((a, b) => a.n - b.n);
+    if (!waiting.length) return;
+    timers.current.forEach((x) => window.clearTimeout(x));
+    timers.current = [];
+    let at = 0;
+    for (const m of waiting) {
+      if (m.who === "you" || m.who === "*") {
+        at += m.who === "you" ? 0 : 400;
+      } else {
+        const text = tr(`career:${m.key}`, m.args as Record<string, string>);
+        const sulking = (c.players.find((p) => p.id === m.who)?.morale ?? 0) <= -2;
+        const jitter = ((m.n * 2654435761) >>> 0) % 1500;
+        let typing = Math.min(8000, Math.max(2000, 1500 + text.length * 90)) + jitter;
+        if (sulking && at === 0) {
+          // (away first, then back to it)
+          const shown = at + 1200;
+          timers.current.push(window.setTimeout(() => setAway({ n: m.n, chan: m.chan, who: m.who }), shown));
+          typing += 9000;
+        }
+        at += typing;
+      }
+      const when = at;
+      timers.current.push(
+        window.setTimeout(() => {
+          setShownUpTo((x) => Math.max(x, m.n));
+          setAway((a) => (a && a.who === m.who ? null : a));
+          if (m.chan !== chanRef.current) setUnread((u) => (u.includes(m.chan) ? u : [...u, m.chan]));
+        }, when),
+      );
+    }
+  }, [c.messages.length]);
+  useEffect(() => setUnread((u) => u.filter((x) => x !== chan)), [chan]);
+  const lines = c.messages.filter((m) => m.chan === chan && (m.n <= shownUpTo || m.who === "you"));
   const here = pending.find(({ e }) => e.chan === chan);
   const people = c.players.filter((p) => p.clan === c.clan.id);
   const shown = c.players.find((p) => p.id === (who ?? here?.e.who ?? (chan.startsWith("#") ? people[0]?.id : chan)));
@@ -653,7 +697,7 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
             {i === 2 && <div className="career-irc-head">{t("locker.messages")}</div>}
             <button type="button" className="career-irc-chan" aria-current={chan === ch ? "true" : undefined} onClick={() => { setChan(ch); setWho(null); }}>
               {label(ch)}
-              {pending.some(({ e }) => e.chan === ch) && <span className="career-irc-bang" aria-hidden="true">!</span>}
+              {(pending.some(({ e }) => e.chan === ch) || unread.includes(ch)) && <span className="career-irc-bang" aria-hidden="true">!</span>}
             </button>
           </div>
         ))}
@@ -663,6 +707,7 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
         <div className="career-irc-log" ref={log} role="log" aria-label={label(chan)}>
           {lines.length === 0 && <p className="muted">{t("locker.empty")}</p>}
           {lines.map((m) => <LogLine key={m.n} m={m} c={c} chan={label(chan)} pick={setWho} />)}
+          {away && away.chan === chan && <p className="career-irc-line system">* {t("talk.away", { name: nickOf(c, away.who) })}</p>}
         </div>
         {here && (
           <div className="career-irc-answer" aria-busy={sending || undefined}>

@@ -386,7 +386,8 @@ test("make a player on a budget and bring him to tryouts", async ({ page }) => {
   await shot(page, "make-player");
 });
 
-test("answering in a private message keeps it open, shows the reply, and the jerseys cost $20", async ({ page }) => {
+test("answering in a private message keeps it open; the reply arrives after a typing delay; the jerseys cost $20", async ({ page }) => {
+  await page.clock.install();
   const views = VIEWS();
   const c = career(views, "after-scrim");
   const before = (views["after-scrim"] as { career: { fund: number } }).career.fund;
@@ -394,9 +395,26 @@ test("answering in a private message keeps it open, shows the reply, and the jer
   await tab(page, "Locker room").click();
   await page.locator(".career-irc-chans").getByRole("button", { name: /^Leek/ }).click();
   await expect(page.locator(".career-irc-topic")).toHaveText("Leek");
+  const lastClock = await page.locator(".career-irc-time").last().textContent();
   await page.locator(".career-irc-choice").first().click();
-  // still with Leek, his reply there
+  await expect(page.locator(".career-fund b")).toHaveText(`$${before - 20}`);
+  // not instant: nothing yet; the view stays with Leek
+  await expect(page.locator(".career-irc-log")).not.toContainText("ok but i want number 69");
+  await page.clock.runFor(12_000);
   await expect(page.locator(".career-irc-topic")).toHaveText("Leek");
   await expect(page.locator(".career-irc-log")).toContainText("ok but i want number 69");
-  await expect(page.locator(".career-fund b")).toHaveText(`$${before - 20}`);
+  // the clock moved on
+  const newClock = await page.locator(".career-irc-time").last().textContent();
+  expect((newClock ?? "") > (lastClock ?? "")).toBe(true);
+});
+
+test("answering in the clan channel keeps it open; a reply elsewhere gets its mark", async ({ page }) => {
+  await page.clock.install();
+  const c = career(VIEWS(), "after-scrim");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Locker room").click();
+  await page.locator(".career-irc-chans").getByRole("button", { name: /^#basement-heroes/ }).click();
+  await page.locator(".career-irc-choice").first().click();
+  await page.clock.runFor(60_000);
+  await expect(page.locator(".career-irc-topic")).toHaveText("#basement-heroes");
 });

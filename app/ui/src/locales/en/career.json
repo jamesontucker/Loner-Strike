@@ -938,7 +938,8 @@
     "orType": "Or type your own answer",
     "sayTo": "Say something to {{name}}",
     "send": "Send",
-    "counted": "Counted as: {{choice}}"
+    "counted": "Counted as: {{choice}}",
+    "away": "{{name}} is away"
   },
   "make": {
     "title": "Make a player",
