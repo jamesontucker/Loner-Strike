@@ -22,9 +22,9 @@ Fixtures come from the ignored Rust test `career_ui_fixtures` and are committed 
 | 7 | Rival skill curve (Gentle/Normal/Steep: start shift, ladder levels + years, weekly growth) | curve.rs | done, green |
 | 8 | Your role (Player-captain/Manager-coach, starting position, who calls; caller tells your spot, rotations; suggest vs overrule; record + reactions) | role.rs + brain + gm_scrim/gm_tactics | done, green; bench saw `finish ... caller="Celery"` |
 | 9 | Practice ("knows it" per player/plan, dry runs, practice matches vs a style, leaks, per-plan record) | knows.rs + brain + gm_scrim | done, green; bench dry run: 0 kills, plans walked, meetings timed out at knows 20 |
-| 10 | Era years (MR12 until winter 2004, map pool by year, retirements + new talent, 2007 finale: legacy, Hall of Fame, keep going or new career with carry-overs, world codes) | era.rs | built; last run had only the finale/hall test failing for a test-harness reason, fixed (split tests) at `60b9c3733`+; **not yet seen green** |
-| 11 | Overlay + phone | overlay.rs (new, crate root), App.tsx OVERLAY, gm_extras `/overlay` + `ls_overlay`, CareerCalls box, `/api/career/:id/call` | green at `8495e6b70`: cargo 96, Playwright 90, overlay 2 + mcp::routes 9 (era tests green there too) |
-| 12 | Coach v2 ("why did we lose round N", AI phrasing when AI Conversation is up) | coach::why, `/api/career/:id/why`, WhyRound | committed `098375fab`, **not yet run**; translations deliberately left for last (user: once copy is stable) |
+| 10 | Era years | era.rs | **done, green** (ee721bf7e: 97 cargo, 92 Playwright); finale hides Start next season (server refuses it) |
+| 11 | Overlay + phone calls | overlay.rs, App.tsx OVERLAY, gm_extras, CareerCalls, `/api/career/:id/call` | **done, green** (overlay 9 + mcp::routes 2 via ct2.cmd) |
+| 12 | Coach v2 (why did we lose round N) | coach::why, `/api/career/:id/why`, WhyRound | **done, green**; screenshot checked; translations last |
 
 ## Tested vs needs a real game (a person in it)
 - Unit tests (cargo, `cargo test career` on the PC: 96 at the last green run) and Playwright (90 tests) cover the rules and the page.
@@ -52,7 +52,7 @@ freeze + bot_ls_dryrun, round plan kept when dropped), gm_tactics (suggest/overr
 gamemodes (clears bot_ls_caller/you_kind/knows/dryrun off Career nights), gm_extras (`/overlay`, `ls_overlay`).
 
 ## Mac test build
-Last rebuilt at `89a34902d` (earlier today). Nothing from this session is in it. Rebuild only when asked, under
+Rebuild to `ee721bf7e` started 14:11 Dec 9 with `rebuild2.sh <commit>` (waits for hl.exe/OsxFL/heavy-lock, git archive into src, guard.sh, then installs build/career/plugins/*.amxx + brain/mp-tac1.dll into the Mac game's cstrike, old files kept in build/career/game-before-*); log `rebuild2.log` ends with REBUILT. guard.sh now also stops for OsxFL/hl.exe. Rebuild only when asked, under
 `~/loner-strike-sim/macslots/RULES.md` part 3 (heavy-lock, guard.sh, never while hl.exe runs in CrossOver).
 
 ## Throwaway CZ server
@@ -74,9 +74,10 @@ session failed in a second, nothing built). Never print keys/rcon passwords/conf
 push; no Co-Authored-By; US English in English files; busy feedback (spinner + label) on slow actions; screenshots
 checked before calling UI done; no bare `git stash`/`pop` (WIP commits instead; the "accidental pop" stash is left as asked).
 
-## Next steps
-1. Read the results of the run at `8495e6b70` (all.log) and `ct2.cmd`; then sync `098375fab` and run `all.cmd`; fix,
-   check the era/overlay/why screenshots, copy fixtures back and commit.
-2. Build mp.dll for 705b28a3 (dry run) on the PC.
-3. Write items 3-12 into docs/notes/Career.md.
-4. Report items 10-12 to the coordinator; translations stay last.
+## Next steps (updated by the second agent, Dec 9 ~14:15)
+Done: items 10-12 green at ee721bf7e (97 cargo, 92 Playwright, overlay 9, mcp::routes 2); screenshots era/overlay/calls/why
+checked and fixed (7607517a9); fixtures copied back (ee721bf7e, incl. finale/hall/calling); docs/notes/Career.md has items
+3-12 (4410a268c); Windows brain: mp-dryrun1.dll (705b28a3) and mp-tac1.dll (1cefa0e9, includes dry run + Tactics fixes).
+PC scripts added: `pwall.cmd` (tsc + Playwright only), `rd.ps1 <log> [pattern]` (grep a log).
+1. Mac test rebuild: watch build/career/rebuild2.log for REBUILT; tell the coordinator with the commit.
+2. Translations last (when copy is stable).
