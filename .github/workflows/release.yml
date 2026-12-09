@@ -71,6 +71,8 @@ jobs:
             extra_bins: ',"binaries/7zz"'
           - platform: windows-latest
             args: ""
+            # the order model's graphics card build (ls-intent with Vulkan)
+            extra_bins: ',"binaries/ls-intent-vk"'
           # the oldest Ubuntu runner: the AppImage runs on systems at least this new (glibc 2.35)
           - platform: ubuntu-22.04
             args: ""
@@ -226,12 +228,30 @@ jobs:
           mkdir -p "$B"
           for p in voice intent; do
             cd "$GITHUB_WORKSPACE/app/$p-agent"
-            cargo build --release --locked --target aarch64-apple-darwin
-            cargo build --release --locked --target x86_64-apple-darwin
+            # (ls-intent puts the order model on a Mac's graphics with Metal: --gpu, the processor if that fails)
+            F=""; [ "$p" = intent ] && F="--features metal"
+            cargo build --release --locked --target aarch64-apple-darwin $F
+            cargo build --release --locked --target x86_64-apple-darwin $F
             cp target/aarch64-apple-darwin/release/ls-$p "$B/ls-$p-aarch64-apple-darwin"
             cp target/x86_64-apple-darwin/release/ls-$p "$B/ls-$p-x86_64-apple-darwin"
             lipo -create "$B/ls-$p-aarch64-apple-darwin" "$B/ls-$p-x86_64-apple-darwin" -output "$B/ls-$p-universal-apple-darwin"
           done
+
+      # LunarG's Vulkan SDK (glslc for ggml's shaders, the loader's import library) for ls-intent's
+      # graphics card build: pinned, its signature checked, installed silently with the default parts
+      - name: Vulkan SDK (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        run: |
+          $v = "1.4.363.1"
+          $exe = "$env:RUNNER_TEMP\vulkansdk.exe"
+          Invoke-WebRequest -UseBasicParsing "https://sdk.lunarg.com/sdk/download/$v/windows/vulkansdk-windows-X64-$v.exe" -OutFile $exe
+          $sig = Get-AuthenticodeSignature $exe
+          if ($sig.Status -ne "Valid" -or $sig.SignerCertificate.Subject -notmatch 'CN="LunarG, Inc\."') { throw "Vulkan SDK installer signature: $($sig.Status) $($sig.SignerCertificate.Subject)" }
+          & $exe --root "C:\VulkanSDK\$v" --accept-licenses --default-answer --confirm-command install | Out-Null
+          if (-not (Test-Path "C:\VulkanSDK\$v\Bin\glslc.exe")) { throw "Vulkan SDK didn't install" }
+          "VULKAN_SDK=C:\VulkanSDK\$v" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "C:\VulkanSDK\$v\Bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       # The C runtime is linked in (crt-static, and llama.cpp's own switch for it), so they run
       # without Microsoft's Visual C++ redistributable; checked below. CMake picks the runtime
@@ -252,13 +272,16 @@ jobs:
           # ~0.4 s. Set here they're used as given; llama-cpp-sys gets /O2 by itself.)
           ( cd app/voice-agent && CMAKE_C_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" cargo build --release --locked && cp target/release/ls-voice.exe ../src-tauri/binaries/ls-voice-x86_64-pc-windows-msvc.exe )
           ( cd app/intent-agent && cargo build --release --locked && cp target/release/ls-intent.exe ../src-tauri/binaries/ls-intent-x86_64-pc-windows-msvc.exe )
+          # the order model on the graphics card: a second build with Vulkan (the app picks it where Vulkan's
+          # loader, vulkan-1.dll, comes with the card's driver, and falls back to the one above)
+          ( cd app/intent-agent && CARGO_TARGET_DIR=target-vk cargo build --release --locked --features vulkan && cp target-vk/release/ls-intent.exe ../src-tauri/binaries/ls-intent-vk-x86_64-pc-windows-msvc.exe )
 
       - name: Check ls-voice and ls-intent need no Visual C++ runtime (Windows)
         if: matrix.platform == 'windows-latest'
         shell: pwsh
         run: |
           $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
-          foreach ($p in "voice", "intent") {
+          foreach ($p in "voice", "intent", "intent-vk") {
             $deps = & $dumpbin /dependents "app\src-tauri\binaries\ls-$p-x86_64-pc-windows-msvc.exe" | Out-String
             Write-Output $deps
             if ($deps -match "(?i)msvcp|vcruntime|vcomp") { throw "ls-$p needs the Visual C++ runtime" }

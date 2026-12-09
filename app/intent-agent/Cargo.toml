@@ -17,6 +17,8 @@ llama-cpp-2 = { version = "0.1.161", default-features = false }
 [features]
 # the graphics card through Vulkan (--gpu); building it needs the Vulkan SDK (glslc, the loader's lib)
 vulkan = ["llama-cpp-2/vulkan"]
+# a Mac's graphics (--gpu): the app's Mac build has it
+metal = ["llama-cpp-2/metal"]
 
 [profile.release]
 opt-level = 3
