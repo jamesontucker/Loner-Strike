@@ -260,8 +260,9 @@ fn start(model: &std::path::Path) -> Option<Running> {
     Some(Running { child, port, file: model.to_path_buf(), ready: false, started: Instant::now(), on_card })
 }
 
-/// A graphics card the model can use: Vulkan's loader (installed with a card's driver) on Windows,
-/// Metal on a Mac. Linux has the processor build only for now.
+/// A graphics card the model can use: Vulkan's loader (installed with a card's driver: vulkan-1.dll
+/// on Windows, libvulkan.so.1 on Linux), Metal on a Mac. With the loader but no card (a server, a VM)
+/// the card build says so in its "ready" line and the processor build takes over.
 fn card_here() -> bool {
     if cfg!(target_os = "macos") {
         return true;
@@ -270,7 +271,7 @@ fn card_here() -> bool {
         let root = std::env::var_os("SystemRoot").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows"));
         return root.join("System32").join("vulkan-1.dll").is_file();
     }
-    false
+    ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64"].iter().any(|d| std::path::Path::new(d).join("libvulkan.so.1").exists())
 }
 
 /// How long a line waits for it here, once (with the game running): a few different lines, the
