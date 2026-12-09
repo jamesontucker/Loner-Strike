@@ -85,6 +85,25 @@ fn ask(c: &mut Career, id: &str, who: &str, chan: &str, a: Value, night: &str) {
 }
 
 /// Adds a memory (the same key again counts up instead), keeping the strongest MAX_MEMORIES
+/// After a night's form, morale and growth (people.rs): a line in the channel for each of your
+/// players who grew, slipped or is sulking about the bench
+pub fn grew(c: &mut Career, changes: &[(String, &'static str, i32)], night: &str) {
+    let me = c.clan.id.clone();
+    for (id, what, _) in changes {
+        let Some(p) = c.player(id) else { continue };
+        if p.clan != me {
+            continue;
+        }
+        let name = p.name.clone();
+        match *what {
+            "satOut" => say(c, "#clan", id, "irc.satOut", json!({}), night),
+            "slower" => say(c, "#clan", "*", "irc.grew.slower", json!({"name": name}), night),
+            "aim" | "reflexes" | "nerve" | "teamwork" | "utility" => say(c, "#clan", "*", &format!("irc.grew.{what}"), json!({"name": name}), night),
+            _ => {}
+        }
+    }
+}
+
 pub fn remember(c: &mut Career, who: &str, key: &str, a: Value, weight: i8, night: &str) {
     if weight == 0 {
         return;
@@ -226,6 +245,8 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
             }
             if let Some(p) = c.player_mut(&e.who) {
                 p.bench = true;
+                // (asked for it: sitting out doesn't cost morale)
+                p.extra.insert("askedToSit".into(), json!(true));
             }
             say(c, "#clan", b, "irc.benchIn", json!({}), &nid);
         }

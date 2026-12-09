@@ -13,6 +13,8 @@ export type Player = {
   region: string;
   feel: number;
   morale: number;
+  /** the last three nights' ratings (people.rs) */
+  form?: number[];
   bench: boolean;
   memories: Memory[];
 };

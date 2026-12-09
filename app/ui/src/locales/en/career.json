@@ -134,7 +134,14 @@
       "4": "Would die for you",
       "5": "Family"
     },
-    "age": "{{age}}, {{region}}"
+    "age": "{{age}}, {{region}}",
+    "form": "Form",
+    "forms": {
+      "hot": "Hot",
+      "steady": "Steady",
+      "cold": "Cold"
+    },
+    "formInfo": "How the last three nights went (kills, deaths, opening duels, clutches). Hot form adds a little aim tonight, cold takes a little."
   },
   "regions": {
     "us": "USA",
@@ -276,7 +283,16 @@
     "youFine": "{{k}}-{{d}} from the boss. solid",
     "youClutched": "the boss won a 1v{{vs}}. i saw it. i SAW it",
     "clutched": "{{name}} 1v{{vs}}. i stood up. my chair is gone",
-    "benchIn": "im in?? ok. finding my mouse"
+    "benchIn": "im in?? ok. finding my mouse",
+    "satOut": "cool so im just the guy who pays for the server now",
+    "grew": {
+      "aim": "* {{name}} is hitting shots he didn't hit a month ago. (Aim +1)",
+      "reflexes": "* {{name}} is reacting faster. (Reflexes +1)",
+      "nerve": "* {{name}} stays calmer in close rounds now. (Nerve +1)",
+      "teamwork": "* {{name}} is calling out more and trading better. (Teamwork +1)",
+      "utility": "* {{name}} is landing his grenades better. (Utility +1)",
+      "slower": "* {{name}} says the beta was better. His reflexes agree. (Reflexes -1)"
+    }
   },
   "events": {
     "scrimStar": {

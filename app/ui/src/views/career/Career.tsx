@@ -395,8 +395,15 @@ function Mood({ feel }: { feel: number }) {
   return <span className={`career-mood ${v > 0 ? "good" : v < 0 ? "bad" : ""}`}>{t(`lineup.moods.${v}`)}</span>;
 }
 
+/** Form from the last three nights' ratings (people.rs form_word) */
+function formWord(p: Player) {
+  const f = p.form ?? [];
+  const avg = f.length ? f.reduce((a, b) => a + b, 0) / f.length : 1;
+  return avg >= 1.15 ? "hot" : avg <= 0.85 ? "cold" : "steady";
+}
+
 /** A player and their numbers; `infos`: what each number does (on the first card of a row only) */
-function PlayerCard({ p, you, pos = "anchor", infos }: { p?: Player; you?: boolean; pos?: string; infos?: boolean }) {
+function PlayerCard({ p, you, pos = "anchor", infos, ours }: { p?: Player; you?: boolean; pos?: string; infos?: boolean; ours?: boolean }) {
   const { t } = useT("career");
   if (you || !p) {
     return (
@@ -417,7 +424,12 @@ function PlayerCard({ p, you, pos = "anchor", infos }: { p?: Player; you?: boole
       </div>
       <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
       {STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} info={infos ? t(`lineup.statInfo.${s}`) : undefined} />)}
-      {p.clan !== "ns" && p.clan !== "sr" && (
+      {p.form && p.form.length > 0 && (
+        <p className="career-player-feel">
+          <span>{t("lineup.form")}{infos && <Info text={t("lineup.formInfo")} />}</span> <span className={`career-mood ${formWord(p) === "hot" ? "good" : formWord(p) === "cold" ? "bad" : ""}`}>{t(`lineup.forms.${formWord(p)}`)}</span>
+        </p>
+      )}
+      {ours && (
         <p className="career-player-feel">
           <span>{t("lineup.feel")}</span> <Mood feel={p.feel} />
         </p>
@@ -438,7 +450,7 @@ function Lineup({ c, home, away, vs, youPos, youPlay }: { c: CareerData; home: s
         <SectionHead title={t("lineup.title")} />
         <div className="career-players">
           {youPlay && <PlayerCard you pos={youPos} />}
-          {home.map((id, i) => <PlayerCard key={id} p={by(id)} infos={i === 0} />)}
+          {home.map((id, i) => <PlayerCard key={id} p={by(id)} infos={i === 0} ours />)}
         </div>
         {bench.length > 0 && (
           <p className="muted career-bench">

@@ -33,7 +33,8 @@ pub fn strength(five: &[&Player]) -> f32 {
         return 0.0;
     }
     let one = |p: &Player| WEIGHTS[0] * p.stats.aim as f32 + WEIGHTS[1] * p.stats.reflexes as f32 + WEIGHTS[2] * p.stats.nerve as f32 + WEIGHTS[3] * p.stats.teamwork as f32;
-    five.iter().map(|p| one(p)).sum::<f32>() / five.len() as f32
+    // (as they play tonight: form and morale)
+    five.iter().map(|p| one(&super::people::tonight(p))).sum::<f32>() / five.len() as f32
 }
 
 /// The chance the first five wins a round, on that side ("T" or "CT")

@@ -146,6 +146,8 @@ pub fn profile_db(players: &[&Player]) -> String {
     .map(|s| s.to_string())
     .collect();
     for p in players {
+        // (as they play tonight: form and morale, people.rs)
+        let p = &super::people::tonight(p);
         out.push(format!("Career {}", safe_name(&p.name)));
         out.push(format!("\tSkill = {}", profile_skill(p)));
         out.push(format!("\tAggression = {}", p.stats.aggression.min(100)));
@@ -162,6 +164,7 @@ pub fn profile_db(players: &[&Player]) -> String {
 pub fn people_ini(players: &[&Player]) -> String {
     let mut out = vec!["; Written by Loner-Strike for a Career night (read only on one).".to_string(), "[people]".into()];
     for p in players {
+        let p = &super::people::tonight(p);
         let mut traits: Vec<String> = p.traits.split_whitespace().filter(|t| !t.starts_with("temper=") && !t.starts_with("style=")).map(String::from).collect();
         traits.push(format!("temper={}", temper(p.stats.nerve)));
         // (a style in the traits wins over the position's: a lurker who's an anchor tonight)

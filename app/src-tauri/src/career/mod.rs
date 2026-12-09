@@ -23,6 +23,7 @@
 pub mod coach;
 pub mod league;
 pub mod night;
+pub mod people;
 pub mod quick;
 pub mod season;
 pub mod save;
@@ -285,6 +286,13 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         if n.kind == "match" {
             c.week += 1;
         }
+        // people: form, morale and growth from the night
+        let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
+        let changes = people::after_night(c, &n.kind, &o, &asked);
+        for p in c.players.iter_mut() {
+            p.extra.remove("askedToSit");
+        }
+        story::grew(c, &changes, &n.id);
         // the league: your score in the calendar, and the week's other matches (after the night is
         // done, so the next opponent is the next one)
         season::after_my_night(c, &n, &o);
@@ -836,6 +844,8 @@ mod tests {
             if n.kind == "match" {
                 c.week += 1;
             }
+            let changes = people::after_night(c, &n.kind, &o, &[]);
+            story::grew(c, &changes, &n.id);
             season::after_my_night(c, &n, &o);
         };
         let mut playing = c.clone();
