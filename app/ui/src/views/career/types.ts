@@ -39,7 +39,7 @@ export type Career = {
   events: Event[];
 };
 export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
-export type View = { career: Career; waiting: number; next: { id: string; home: string[]; away: string[] } | null; live: Live | null };
+export type View = { career: Career; you_pos: string; waiting: number; next: { id: string; home: string[]; away: string[] } | null; live: Live | null };
 export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;

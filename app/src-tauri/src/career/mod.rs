@@ -113,7 +113,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         let [home, away] = night::lineup(c, n);
         json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>()})
     });
-    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live})
+    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "you_pos": world::YOU_POS})
 }
 
 fn summary(c: &Career) -> Value {

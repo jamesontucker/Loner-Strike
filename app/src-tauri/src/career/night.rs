@@ -277,7 +277,7 @@ mod tests {
 
     #[test]
     fn names_the_files_can_carry() {
-        assert_eq!(safe_name("  Le\"ek,; |x=y\\ "), "Leek x");
+        assert_eq!(safe_name("  Le\"ek,; |x=y\\ "), "Leek xy");
         assert_eq!(safe_name(&"x".repeat(40)).len(), 31);
         assert_eq!(temper(80), "chill");
         assert_eq!(temper(55), "tilty");

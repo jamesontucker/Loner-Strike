@@ -225,7 +225,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         </div>
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
       </section>
-      {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} />}
+      {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} />}
     </div>
   );
 }
@@ -323,14 +323,14 @@ function Mood({ feel }: { feel: number }) {
   return <span className={`career-mood ${v > 0 ? "good" : v < 0 ? "bad" : ""}`}>{t(`lineup.moods.${v}`)}</span>;
 }
 
-function PlayerCard({ p, you }: { p?: Player; you?: boolean }) {
+function PlayerCard({ p, you, pos = "anchor" }: { p?: Player; you?: boolean; pos?: string }) {
   const { t } = useT("career");
   if (you || !p) {
     return (
       <div className="panel career-player you">
         <div className="career-player-top">
           <h4>{t("lineup.you")}</h4>
-          <span className="career-pos">{t("lineup.pos.anchor")}<Info text={t("lineup.posInfo.anchor")} /></span>
+          <span className="career-pos">{t(`lineup.pos.${pos}`)}<Info text={t(`lineup.posInfo.${pos}`)} /></span>
         </div>
         <p className="muted">{t("lineup.youNote")}</p>
       </div>
@@ -353,7 +353,7 @@ function PlayerCard({ p, you }: { p?: Player; you?: boolean }) {
   );
 }
 
-function Lineup({ c, home, away, vs }: { c: CareerData; home: string[]; away: string[]; vs: string }) {
+function Lineup({ c, home, away, vs, youPos }: { c: CareerData; home: string[]; away: string[]; vs: string; youPos: string }) {
   const { t } = useT("career");
   const by = (id: string) => c.players.find((p) => p.id === id);
   const bench = c.players.filter((p) => p.clan === c.clan.id && p.bench);
@@ -363,7 +363,7 @@ function Lineup({ c, home, away, vs }: { c: CareerData; home: string[]; away: st
       <section>
         <SectionHead title={t("lineup.title")} />
         <div className="career-players">
-          <PlayerCard you />
+          <PlayerCard you pos={youPos} />
           {home.map((id) => <PlayerCard key={id} p={by(id)} />)}
         </div>
         {bench.length > 0 && (
