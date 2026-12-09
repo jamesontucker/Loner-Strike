@@ -364,16 +364,16 @@
     "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening",
     "noServer": "200 ping on their server again. i shot first i swear",
     "noVent": "where r u. WHERE R U. typing this while dead",
-    "replayMatch": "*** admins okayed a replay vs {{vs}}. same map, from 0-0. nobody mention the first one",
-    "replayScrim": "*** {{vs}} said sure, run it back",
+    "replayMatch": "admins okayed a replay vs {{vs}}. same map, from 0-0. nobody mention the first one",
+    "replayScrim": "{{vs}} said sure, run it back",
     "leaving": "gg guys. found another team. it's been fun, mostly",
     "wentOn": {
-      "relegated": "*** the league let the clan back in at the bottom. no more chances",
-      "broke": "*** an old member paid off the debt. 'don't make me regret this'",
-      "walkout": "*** what's left of the clan is still here. tryouts are open"
+      "relegated": "the league let the clan back in at the bottom. no more chances",
+      "broke": "an old member paid off the debt. 'don't make me regret this'",
+      "walkout": "what's left of the clan is still here. tryouts are open"
     },
-    "noShow": "*** {{vs}} waited 15 minutes on the server. forfeit. the admins posted it in the league thread",
-    "scrimFellThrough": "*** the scrim vs {{vs}} never happened. nobody's sure whose fault it was",
+    "noShow": "{{vs}} waited 15 minutes on the server. forfeit. the admins posted it in the league thread",
+    "scrimFellThrough": "the scrim vs {{vs}} never happened. nobody's sure whose fault it was",
     "moveYes": "np, that works for us",
     "moveNo": "can't do that time, half our guys work. play it when it's set",
     "vacationBye": "heading out for {{days}} days. don't disband while i'm gone",
@@ -887,7 +887,7 @@
       "great": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign him before somebody else does.",
       "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
       "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse.",
-      "reopen": "*** tryouts are open again. need {{need}}. #findclan is busy",
+      "reopen": "tryouts are open again. need {{need}}. #findclan is busy",
       "great_f": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign her before somebody else does.",
       "rough_f": "{{name}} went {{k}}-{{d}} in the tryout. She blamed her mouse. It was a nice mouse."
     },
@@ -1125,27 +1125,27 @@
     "relegation": {
       "title": "One more last place and the league drops you.",
       "text": "Last in Open last season, and {{place}} of {{clans}} now.",
-      "irc": "*** admin: reminder, clans finishing last in Open twice in a row lose their spot. you're on the list"
+      "irc": "admin: reminder, clans finishing last in Open twice in a row lose their spot. you're on the list"
     },
     "broke": {
       "title": "The fund is empty.",
       "text": "{{weeks}} match weeks in the red with no sponsor (the fund is at {{fund}}). A whole season like this and the clan is done.",
-      "irc": "*** the server bill bounced. nobody's said it out loud yet"
+      "irc": "the server bill bounced. nobody's said it out loud yet"
     },
     "walkout": {
       "title": "The roster is about to walk out.",
       "text": "{{names}} are looking at other clans. Three leaving in the off-season would end the clan.",
-      "irc": "*** two of you were seen idling in another clan's channel"
+      "irc": "two of you were seen idling in another clan's channel"
     },
     "leaving": {
       "title": "Someone wants out.",
       "text": "{{names}} will leave in the off-season unless things change: a win, minutes, a kind word.",
-      "irc": "*** {{names}} changed their away message to 'looking for a team'"
+      "irc": "{{names}} changed their away message to 'looking for a team'"
     },
     "noShows": {
       "title": "No-shows count against you.",
       "text": "{{count}} no-show(s) this career. The league remembers, and so does everyone in #clan.",
-      "irc": "*** someone in the league thread asked if your clan still exists"
+      "irc": "someone in the league thread asked if your clan still exists"
     }
   },
   "clock": {
@@ -1219,15 +1219,15 @@
     "irc": {
       "tellYou": "hey. this is hard to say but we're going a different way. you're out. sorry man",
       "tellHim": "wow. ok. after everything. fine",
-      "tellClan": "*** {{name}} has been removed from the clan roster",
-      "topic": "*** topic changed: roster: everyone but {{name}}. tryouts sunday",
+      "tellClan": "{{name}} has been removed from the clan roster",
+      "topic": "topic changed: roster: everyone but {{name}}. tryouts sunday",
       "findsOut": "uh. did i just get kicked by TOPIC? seriously?",
       "mateSad": "that sucks. he was my duo",
       "mateAngry": "you didn't even tell him? that's cold",
       "relieved": "honestly it was time",
       "joined": "just joined {{clan}}. see you on the server. i know how you play",
       "traitor": "{{name}} joined {{clan}}. traitor",
-      "gone": "*** {{name}} set away: 'retired. gg'",
+      "gone": "{{name}} set away: 'retired. gg'",
       "taunt": {
         "0": "can't wait for {{map}}. i know every call you're about to make",
         "1": "still running the same stuff? we'll be ready",
@@ -1274,17 +1274,17 @@
     "judgedMet": "{{season}} {{year}}: {{goal}} Met it.",
     "judgedMissed": "{{season}} {{year}}: {{goal}} Missed it.",
     "irc": {
-      "joined": "*** you are now the captain of {{clan}}",
+      "joined": "you are now the captain of {{clan}}",
       "wary": "so you're the new guy running things. we'll see",
       "hello": {
         "0": "welcome. don't change the strats too much pls",
         "1": "hey captain. when's practice"
       },
       "goal": {
-        "win": "*** topic: new captain. same goal: WIN THE LEAGUE",
-        "playoffs": "*** topic: new captain. top four or bust",
-        "surprise": "*** topic: new captain. let's ruin someone's season",
-        "notLast": "*** topic: new captain. just don't finish last ok"
+        "win": "topic: new captain. same goal: WIN THE LEAGUE",
+        "playoffs": "topic: new captain. top four or bust",
+        "surprise": "topic: new captain. let's ruin someone's season",
+        "notLast": "topic: new captain. just don't finish last ok"
       },
       "met": {
         "win": "we did it. told you we'd win it",

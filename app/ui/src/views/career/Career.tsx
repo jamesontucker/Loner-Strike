@@ -1000,7 +1000,7 @@ function Person({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View
   return (
     <div className="career-person">
       <h3>{p.name}</h3>
-      {!ours && <p className="muted">{p.grudge ? t("kick.nowIn", { clan: c.others.find((o) => o.id === p.clan)?.name ?? p.clan }) : t("kick.left")}</p>}
+      {!ours && (p.left || p.grudge?.clan === c.clan.id) && <p className="muted">{p.grudge ? t("kick.nowIn", { clan: c.others.find((o) => o.id === p.clan)?.name ?? p.clan }) : t("kick.left")}</p>}
       <p className="career-pos">{t(`lineup.pos.${p.pos}`)}</p>
       {hasText(`bios.${p.id}`, "career") && <p className="muted">{t(`bios.${p.id}`)}</p>}
       <p className="career-player-feel"><span>{t("lineup.feel")}</span> <Mood feel={p.feel} /></p>
