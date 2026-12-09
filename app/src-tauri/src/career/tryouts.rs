@@ -85,11 +85,14 @@ pub fn candidates(c: &Career) -> Vec<Player> {
     // (names in the league are taken; the candidates' own aren't, so it's the same eight every time)
     let taken: Vec<String> = c.players.iter().filter(|p| p.clan != TRIAL).map(|p| p.name.to_lowercase()).collect();
     let names: Vec<&str> = HANDLES.iter().copied().filter(|h| !taken.contains(&h.to_lowercase())).collect();
-    let start = (roll(c, "", "names") as usize) % names.len().max(1);
+    // (a later off-season's batch: other people, other ids)
+    let batch = c.extra.get("tryoutBatch").and_then(|v| v.as_u64()).unwrap_or(0);
+    let salt = if batch == 0 { String::new() } else { format!("b{batch}") };
+    let start = (roll(c, &salt, "names") as usize) % names.len().max(1);
     (0..8)
         .map(|i| {
             let name = names[(start + i * 5) % names.len()];
-            let id = format!("t{}", i + 1);
+            let id = if batch == 0 { format!("t{}", i + 1) } else { format!("b{batch}t{}", i + 1) };
             let r = |k: &str| roll(c, &id, k);
             let pos = POSITIONS[i];
             // a level for him (48-74), then each stat around it, the position's own a bit higher
@@ -134,7 +137,7 @@ pub fn candidates(c: &Career) -> Vec<Player> {
                 ..Default::default()
             };
             // (each his own line: the eight turned by a seeded offset)
-            p.extra.insert("line".into(), json!(((roll(c, "", "lines") as usize + i) % 8) as u32));
+            p.extra.insert("line".into(), json!(((roll(c, &salt, "lines") as usize + i) % 8) as u32));
             p.extra.insert("cond".into(), json!(CONDITIONS[i]));
             p
         })
@@ -189,7 +192,41 @@ pub fn signed(c: &Career) -> usize {
 
 /// Whether the clan can play its nights (four besides you)
 pub fn ready(c: &Career) -> bool {
-    c.clan.id != OWN || signed(c) >= NEED
+    signed(c) >= NEED
+}
+
+/// Tryouts are open: your own clan from the start, or any clan short of players after people
+/// left (new candidates in #findclan)
+pub fn open(c: &Career) -> bool {
+    c.clan.id == OWN || c.players.iter().any(|p| p.clan == TRIAL)
+}
+
+/// The bench steps in until four start (when there are four)
+pub fn fill_starters(c: &mut Career) {
+    let me = c.clan.id.clone();
+    while c.players.iter().filter(|p| p.clan == me && !p.bench).count() < NEED {
+        let Some(p) = c.players.iter_mut().filter(|p| p.clan == me && p.bench).max_by_key(|p| p.stats.aim) else { break };
+        p.bench = false;
+    }
+}
+
+/// A new off-season's candidates when the clan is short (the old ones who didn't sign go): eight
+/// fresh people in #findclan, seeded by the season
+pub fn reopen(c: &mut Career) -> bool {
+    c.players.retain(|p| p.clan != TRIAL);
+    if signed(c) >= MAX {
+        return false;
+    }
+    let batch = c.extra.get("tryoutBatch").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
+    c.extra.insert("tryoutBatch".into(), json!(batch));
+    let fresh = candidates(c);
+    c.players.extend(fresh);
+    let posts: Vec<(String, u32)> = c.players.iter().filter(|p| p.clan == TRIAL).map(|p| (p.id.clone(), p.extra.get("line").and_then(|v| v.as_u64()).unwrap_or(0) as u32)).collect();
+    super::story::say(c, "#clan", "*", "tryouts.irc.reopen", json!({"need": NEED.saturating_sub(signed(c))}), "");
+    for (id, line) in posts {
+        super::story::say(c, "#findclan", &id, &format!("tryouts.lines.{line}"), json!({}), "");
+    }
+    true
 }
 
 /// Reads a candidate's report: narrower ranges and what he's good at

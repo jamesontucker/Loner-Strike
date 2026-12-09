@@ -21,6 +21,7 @@
 //!   POST /api/career/:id/delete           removes it
 
 pub mod coach;
+pub mod consequences;
 pub mod ladder;
 pub mod league;
 pub mod money;
@@ -166,16 +167,17 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         let k = recordings::kept(c, &crate::localdata::dir("tools/recordings"));
         json!({"keep": keep, "cap_mb": cap, "count": k.len(), "mb": (k.iter().map(|x| x.2).sum::<u64>() as f64 / 1048576.0 * 10.0).round() / 10.0})
     };
+    let fate = consequences::view(&save::dir(&c.id), c);
     let c = &tryouts::masked(c);
-    let tryouts = (c.clan.id == tryouts::OWN).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
+    json!({"career": c, "consequences": fate, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
     let done: Vec<&Night> = c.nights.iter().filter(|n| n.state == "done").collect();
     let (w, l) = done.iter().filter(|n| n.kind == "match").filter_map(|n| n.result.as_ref()).fold((0, 0), |(w, l), r| if r.score[0] > r.score[1] { (w + 1, l) } else if r.score[0] < r.score[1] { (w, l + 1) } else { (w, l) });
     json!({"id": c.id, "name": c.name, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week,
-        "consequences": c.consequences, "pace": c.pace, "played": c.played, "nights": done.len(), "wins": w, "losses": l})
+        "consequences": consequences::level(c), "pace": c.pace, "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l})
 }
 
 /// The game's gamemodes data folder and game folder for this career, if it's the game that's set up
@@ -366,6 +368,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
+        consequences::keep_before(&save::dir(&c.id), c, &n.id);
         finish_night(c, &n, o);
         return None;
     }
@@ -406,6 +409,13 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     nn.note = why;
     let rounds = nn.so_far.as_ref().map(|o| o.log.len());
     save::journal(&save::dir(&c.id), json!({"at": now(), "what": "stopped", "night": n.id, "match": id, "rounds": rounds}));
+    // Hardcore: leaving the same played night twice is a forfeit (once is a crash)
+    if consequences::count_stop(c, &n.id) {
+        let n = c.night(&n.id)?.clone();
+        let o = consequences::forfeit(&n);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "forfeit", "night": n.id, "score": o.score}));
+        finish_night(c, &n, o);
+    }
     None
 }
 
@@ -505,6 +515,13 @@ fn ticker(st: Shared) {
     });
 }
 
+/// A career that can change (not moved to another computer, not a dead Hardcore clan)
+fn load_open(id: &str) -> Result<Career, String> {
+    let c = load(id)?;
+    consequences::check_open(&c)?;
+    Ok(c)
+}
+
 fn load(id: &str) -> Result<Career, String> {
     if !save::valid_id(id) {
         return Err(crate::i18n::Msg::new("career.notFound", "That career isn't on this computer.").en());
@@ -547,6 +564,8 @@ struct NewReq {
     colors: Vec<String>,
     /// kind "roster": a .lsroster file's text, your starting clan
     roster: String,
+    /// Relaxed / Standard / Hardcore (plan 9.4; empty: Standard)
+    consequences: String,
 }
 
 async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<NewReq>) -> Reply {
@@ -555,6 +574,10 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
     }
     let Some(g) = st.game() else { return err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()) };
     let game = g.name.clone();
+    let level = if req.consequences.is_empty() { "standard".to_string() } else { req.consequences.clone() };
+    if !consequences::valid(&level) {
+        return err(crate::i18n::Msg::new("career.badConsequences", "That isn't one of the levels.").en());
+    }
     let own = if req.kind == "own" {
         match tryouts::own_clan(&req.name, &req.tag, &req.style, &req.region, &req.colors) {
             Ok(c) => Some((c, vec![])),
@@ -586,9 +609,11 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             }
             None => new_career(&id, &game, now()),
         };
+        let mut c = c;
+        c.consequences = level.clone();
         match save::save_to(&save::dir(&id), &c) {
             Ok(()) => {
-                save::journal(&save::dir(&id), json!({"at": now(), "what": "new", "game": game}));
+                save::journal(&save::dir(&id), json!({"at": now(), "what": "new", "game": game, "consequences": level}));
                 ok(view(&c, None))
             }
             Err(e) => err(e),
@@ -630,7 +655,7 @@ async fn api_answer(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -670,7 +695,7 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
     // the files for tonight, and the night marked as started
     let prepared = blocking(move || -> Result<(Career, String, String), String> {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = load(&id)?;
+        let mut c = load_open(&id)?;
         let g = game_for(&st2, &c)?;
         if crate::sys::game_running() {
             return Err(crate::i18n::Msg::new("career.closeGameFirst", "Counter-Strike is open. Close it, then start tonight from here.").en());
@@ -729,7 +754,15 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
     let n = &Night { how: "quick".into(), ..n.clone() };
     let [home, away] = night::lineup(c, n);
     let seed = format!("{}/{}/{}", c.id, n.id, n.starts).bytes().fold(1469598103934665603u64, |h, b| (h ^ b as u64).wrapping_mul(1099511628211));
-    let mut o = if n.playall { quick::play_all(&home, &away, n.maxrounds, seed) } else { quick::play(&home, &away, n.maxrounds, n.overtime, seed) };
+    let mut o = match (n.so_far.as_ref(), night::resume_point(n)) {
+        // a stopped night goes on from where it stopped
+        (Some(before), Some((_, _, r, side))) => {
+            let rest = quick::go_on(&home, &away, n.maxrounds, n.overtime, n.playall, seed, &before.log[..r as usize], side);
+            night::merge(before, &rest, r)
+        }
+        _ if n.playall => quick::play_all(&home, &away, n.maxrounds, seed),
+        _ => quick::play(&home, &away, n.maxrounds, n.overtime, seed),
+    };
     o.map = n.map.clone();
     o.how = "quick".into();
     o
@@ -748,7 +781,7 @@ async fn api_recordings(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -780,7 +813,7 @@ async fn api_money(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -809,7 +842,7 @@ async fn api_worlds(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -841,6 +874,7 @@ async fn api_export(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
         return forbidden();
     }
     blocking(move || match load(&id) {
+        Ok(c) if consequences::hardcore(&c) && consequences::dead(&c).is_none() => err(crate::i18n::Msg::new("career.noHardcoreExport", "A Hardcore career has no copies. Move it to another computer with a transfer file instead.").en()),
         Ok(c) => ok(save::export(&save::dir(&c.id), &c)),
         Err(e) => err(e),
     })
@@ -860,10 +894,15 @@ async fn api_import_career(headers: HeaderMap, Json(req): Json<ImportCareerReq>)
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let id = fresh_id(&save::root());
-        let (c, journal) = match save::import(&req.text, &id) {
+        let (mut c, journal) = match save::import(&req.text, &id) {
             Ok(v) => v,
             Err(e) => return err(e),
         };
+        // (Hardcore: only from its transfer file, once on this computer)
+        let file: Value = serde_json::from_str(req.text.trim_start_matches('\u{feff}')).unwrap_or_default();
+        if let Err(e) = consequences::accept_import(&save::root(), &mut c, &file) {
+            return err(e);
+        }
         let dir = save::dir(&id);
         if let Err(e) = save::save_to(&dir, &c) {
             return err(e);
@@ -905,7 +944,7 @@ async fn api_import(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -964,7 +1003,7 @@ async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Js
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -1008,16 +1047,178 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let _ = &st;
+        // Hardcore: the clan may die here (last in Open twice, broke all season, the roster walking out)
+        if let Some(how) = consequences::death(&c, &people::wants_out(&c)) {
+            if let Some(s) = c.league.as_ref() {
+                if !s.ended.is_empty() && (worlds::qualified(&c) || worlds::get(&c).is_some_and(|w| w.ended.is_empty() && w.extra.get("stayed").is_none())) {
+                    return err(crate::i18n::Msg::new("career.lanOn", "Finish the World Finals first.").en());
+                }
+            }
+            if c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
+                return err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
+            }
+            consequences::die(&mut c, how, now());
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "died", "how": how, "season": c.season, "year": c.year}));
+            return match save::save_to(&save::dir(&c.id), &c) {
+                Ok(()) => ok(view(&c, None)),
+                Err(e) => err(e),
+            };
+        }
+        if let Err(e) = turn_season(&mut c) {
+            return err(e);
+        }
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// The season turns: the ladder, then the off-season (those who want out leave; tryouts open when
+/// the clan is short)
+fn turn_season(c: &mut Career) -> Result<(), String> {
+    let game = c.game.clone();
+    ladder::next_season(c, &|m| map_for(&game, m))?;
+    let gone = people::leave(c);
+    if !gone.is_empty() || tryouts::signed(c) < tryouts::NEED {
+        tryouts::reopen(c);
+    }
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "nextSeason", "season": c.season, "year": c.year, "division": c.league.as_ref().map(|s| s.division.clone()), "left": gone}));
+    Ok(())
+}
+
+#[derive(Deserialize)]
+struct ConsequencesReq {
+    level: String,
+}
+
+/// Consequences mid-career: easier only (consequences.rs)
+async fn api_consequences(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<ConsequencesReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let from = consequences::level(&c).to_string();
+        match consequences::change(&mut c, &req.level) {
+            Ok(false) => return ok(view(&c, None)),
+            Ok(true) => {}
+            Err(e) => return err(e),
+        }
+        // (Relaxed's copy is only for Relaxed)
+        if !consequences::may_start_over(&c) {
+            let _ = std::fs::remove_file(save::dir(&c.id).join(consequences::BEFORE));
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "consequences", "from": from, "to": req.level}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct ReplayReq {
+    night: String,
+}
+
+/// Relaxed: the last night played, when it wasn't won, back to before it was played
+async fn api_replay(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<ReplayReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let dir = save::dir(&c.id);
+        if consequences::replayable(&dir, &c).as_deref() != Some(req.night.as_str()) {
+            return err(crate::i18n::Msg::new("career.cantReplay", "That night can't be replayed: only the last night played, when it wasn't won.").en());
+        }
+        // (a league match bots are playing since goes: it's played again after)
+        yield_league(&mut c);
+        let back = match consequences::replay(&dir, &c, &req.night) {
+            Ok(b) => b,
+            Err(e) => return err(e),
+        };
+        // (the replaced night's recording isn't anyone's now)
+        let rec = c.night(&req.night).and_then(|n| n.result.as_ref()).and_then(|o| o.recording.clone());
+        if let Some(r) = rec.and_then(|r| recordings::file_in(&crate::localdata::dir("tools/recordings"), &r)) {
+            let _ = std::fs::remove_file(r);
+        }
+        save::journal(&dir, json!({"at": now(), "what": "replay", "night": req.night}));
+        match save::save_to(&dir, &back) {
+            Ok(()) => ok(view(&back, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// Hardcore: the one-way transfer file; the career here stops
+async fn api_transfer(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let tid = match consequences::transfer(&save::root(), &mut c) {
+            Ok(t) => t,
+            Err(e) => return err(e),
+        };
+        let dir = save::dir(&c.id);
+        save::journal(&dir, json!({"at": now(), "what": "transfer"}));
+        let mut file = save::export(&dir, &c);
+        file["transfer"] = json!(tid);
+        consequences::lock_moved(&mut c, &tid, now());
+        match save::save_to(&dir, &c) {
+            Ok(()) => ok(json!({"ok": true, "file": file})),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// After a Hardcore clan died: go on as Standard (the badge gone for good); the season turns
+async fn api_go_on(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = match load(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let game = c.game.clone();
-        if let Err(e) = ladder::next_season(&mut c, &|m| map_for(&game, m)) {
+        if consequences::moved(&c) {
+            return err(crate::i18n::Msg::new("career.moved", "This career moved to another computer. It's played there now.").en());
+        }
+        let how = match consequences::go_on(&mut c) {
+            Ok(h) => h,
+            Err(e) => return err(e),
+        };
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "wentOn", "how": how}));
+        if let Err(e) = turn_season(&mut c) {
             return err(e);
         }
-        let _ = &st;
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "nextSeason", "season": c.season, "year": c.year, "division": c.league.as_ref().map(|s| s.division.clone())}));
+        story::say(&mut c, "#clan", "*", &format!("irc.wentOn.{how}"), json!({}), "");
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
             Err(e) => err(e),
@@ -1040,7 +1241,7 @@ async fn api_tryout(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -1082,7 +1283,7 @@ async fn api_decline(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req)
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -1171,11 +1372,13 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     // the week's money (a match week: chip-ins and the sponsor in, the server and Vent out)
     if n.kind == "match" {
         money::week(c, &n.id);
+        consequences::after_week(c);
     }
     story::deck(c, n, &o);
     // the league: your score in the calendar, and the week's other matches (after the night is
     // done, so the next opponent is the next one)
     season::after_my_night(c, n, &o);
+    consequences::post_warnings(c, &n.id);
 }
 
 fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -> Result<&'a mut Night, String> {
@@ -1192,7 +1395,11 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
     if !tryouts::ready(c) && c.night(night).is_some_and(|n| n.kind != "tryout") {
         return Err(crate::i18n::Msg::new("career.needFour", "Sign four players in Tryouts first: a clan needs five, you and four.").en());
     }
+    let start_over = consequences::may_start_over(c);
     let n = c.night_mut(night).expect("the next night");
+    if !resume && n.so_far.is_some() && !start_over {
+        return Err(crate::i18n::Msg::new("career.goOnOnly", "Results stick: a stopped night goes on from where it stopped.").en());
+    }
     if !resume {
         n.so_far = None;
     }
@@ -1219,18 +1426,19 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
         // Match simulation Quick: no server ever runs; the night from the quick model, at once
         if c.league.as_ref().is_some_and(|s| s.level == "quick") {
-            let n = match ready_to_start(&mut c, &req.night, "quick", false) {
+            let n = match ready_to_start(&mut c, &req.night, "quick", req.resume) {
                 Ok(n) => n.clone(),
                 Err(e) => return err(e),
             };
             let o = quick_night(&c, &n);
             save::journal(&save::dir(&c.id), json!({"at": now(), "what": "quick", "night": n.id, "score": o.score}));
+            consequences::keep_before(&save::dir(&c.id), &c, &n.id);
             finish_night(&mut c, &n, o);
             return match save::save_to(&save::dir(&c.id), &c) {
                 Ok(()) => ok(view(&c, None)),
@@ -1299,7 +1507,7 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
     }
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let mut c = match load(&id) {
+        let mut c = match load_open(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
@@ -1377,6 +1585,10 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/import", post(api_import_career))
         .route("/api/career/:id/import", post(api_import))
         .route("/api/career/:id/delete", post(api_delete))
+        .route("/api/career/:id/consequences", post(api_consequences))
+        .route("/api/career/:id/replay", post(api_replay))
+        .route("/api/career/:id/transfer", post(api_transfer))
+        .route("/api/career/:id/go-on", post(api_go_on))
 }
 
 #[cfg(test)]

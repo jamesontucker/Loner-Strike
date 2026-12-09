@@ -175,7 +175,8 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     let me = table.iter().find(|r| r.clan == c.clan.id).cloned().unwrap_or_default();
     let won = prize(&div, &s.ended);
     // the history
-    let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won, "worlds": lan});
+    let moments = super::consequences::moments(c);
+    let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "clans": table.len(), "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won, "worlds": lan, "moments": moments});
     c.extra.remove("worlds");
     let hist = c.extra.entry("history").or_insert_with(|| json!([]));
     if let Some(a) = hist.as_array_mut() {
@@ -191,6 +192,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         c.season = SEASONS[si + 1].into();
     }
     c.week = 1;
+    super::consequences::new_season(c);
     // the division and its clans; a clan brought in from a roster takes the weakest one's place
     let mut others = clans_for(c, &next);
     let joining: Vec<String> = c.extra.get("joining").and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default();

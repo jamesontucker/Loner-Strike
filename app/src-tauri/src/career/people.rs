@@ -207,6 +207,32 @@ fn grow(p: &mut Player) -> Option<&'static str> {
     })
 }
 
+/// The clan id of players who left yours (they stay in the save: what they remember stays)
+pub const LEFT: &str = "left";
+
+/// Your players who want out (plan 2.3: low morale and cold toward you, or very cold): they go in
+/// the off-season unless something changes before then
+pub fn wants_out(c: &Career) -> Vec<String> {
+    c.players.iter().filter(|p| p.clan == c.clan.id && ((p.morale <= -3 && p.feel <= -2) || p.feel <= -4)).map(|p| p.id.clone()).collect()
+}
+
+/// The off-season: those who want out leave (a last line in #clan, the name greyed out). The bench
+/// fills the starting four. Returns who left.
+pub fn leave(c: &mut Career) -> Vec<String> {
+    let going = wants_out(c);
+    let (season, year) = (c.season.clone(), c.year);
+    for id in &going {
+        if let Some(p) = c.player_mut(id) {
+            p.clan = LEFT.into();
+            p.bench = false;
+            p.extra.insert("left".into(), serde_json::json!({"season": season, "year": year, "why": "wantedOut"}));
+        }
+        super::story::say(c, "#clan", id, "irc.leaving", serde_json::json!({}), "");
+    }
+    super::tryouts::fill_starters(c);
+    going
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -286,4 +312,26 @@ mod tests {
         let mut prime = Player { id: "p".into(), age: 28, ..Default::default() };
         assert_eq!(grow(&mut prime), None);
     }
+
+    #[test]
+    fn the_cold_and_unhappy_leave_in_the_off_season() {
+        let mut c = super::super::new_career("c-1", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let mine: Vec<String> = c.players.iter().filter(|p| p.clan == me && !p.bench).map(|p| p.id.clone()).collect();
+        assert!(wants_out(&c).is_empty());
+        c.player_mut(&mine[0]).unwrap().morale = -3;
+        c.player_mut(&mine[0]).unwrap().feel = -2;
+        c.player_mut(&mine[1]).unwrap().feel = -4;
+        c.player_mut(&mine[2]).unwrap().morale = -5;
+        assert_eq!(wants_out(&c), vec![mine[0].clone(), mine[1].clone()], "low morale alone isn't enough");
+        let gone = leave(&mut c);
+        assert_eq!(gone.len(), 2);
+        assert_eq!(c.player(&mine[0]).unwrap().clan, LEFT);
+        assert!(c.messages.iter().any(|m| m.who == mine[1] && m.key == "irc.leaving"));
+        // the bench steps in: four start if there are four
+        let starters = c.players.iter().filter(|p| p.clan == me && !p.bench).count();
+        let all = c.players.iter().filter(|p| p.clan == me).count();
+        assert_eq!(starters, all.min(super::super::tryouts::NEED));
+    }
 }
+

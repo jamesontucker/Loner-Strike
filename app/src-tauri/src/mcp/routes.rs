@@ -192,6 +192,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/import"),
     ("POST", "/api/career/:id/import"),
     ("POST", "/api/career/:id/delete"),
+    ("POST", "/api/career/:id/consequences"),
+    ("POST", "/api/career/:id/replay"),
+    ("POST", "/api/career/:id/transfer"),
+    ("POST", "/api/career/:id/go-on"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/servercontent"),
@@ -682,6 +686,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/play", &["night", "how", "resume", "lang"]),
     ("/api/career/:id/skip", &["night", "resume"]),
     ("/api/career/:id/recordings", &["keep", "cap_mb"]),
+    ("/api/career/:id/consequences", &["level"]),
+    ("/api/career/:id/replay", &["night"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
@@ -1346,6 +1352,18 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/recordings" {
         return Policy::Ask("change how many of a career's recordings are kept (older ones past it are deleted)".into());
     }
+    if route == "/api/career/:id/consequences" {
+        return Policy::Ask("change a career's Consequences (easing Hardcore loses its badge for good)".into());
+    }
+    if route == "/api/career/:id/replay" {
+        return Policy::Ask("take back the career's last night and play it again".into());
+    }
+    if route == "/api/career/:id/transfer" {
+        return Policy::Ask("make a Hardcore career's transfer file (the career stops on this computer)".into());
+    }
+    if route == "/api/career/:id/go-on" {
+        return Policy::Ask("go on after a Hardcore clan died, as Standard (the badge goes for good)".into());
+    }
     if route == "/api/app/launch" {
         return if on("restart") { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
     }
@@ -1761,7 +1779,7 @@ mod roles_policy_tests {
     #[test]
     fn career_routes_that_delete_or_start_ask() {
         let none = json!({});
-        for p in ["/api/career/c-1/recordings", "/api/career/c-1/delete", "/api/career/c-1/play", "/api/career/c-1/skip"] {
+        for p in ["/api/career/c-1/recordings", "/api/career/c-1/delete", "/api/career/c-1/play", "/api/career/c-1/skip", "/api/career/c-1/consequences", "/api/career/c-1/replay", "/api/career/c-1/transfer", "/api/career/c-1/go-on"] {
             assert!(matches!(policy("POST", p, &none), Policy::Ask(_)), "{p} asks");
         }
     }

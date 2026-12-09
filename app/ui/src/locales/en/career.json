@@ -107,7 +107,8 @@
     "how": {
       "watch": "You watched it.",
       "skip": "Your bots played it while you were away.",
-      "quick": "From the league report (Match simulation: Quick)."
+      "quick": "From the league report (Match simulation: Quick).",
+      "forfeit": "Forfeit."
     },
     "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
     "gameStarting": "The game is starting. It can take a minute, longer the first time.",
@@ -267,7 +268,8 @@
     "how": {
       "skip": "Skipped: your clan's bots played it on a hidden server.",
       "watch": "Watched: you spectated while your clan's bots played.",
-      "quick": "Skipped with Match simulation set to Quick: the result comes from the league report, no server ran."
+      "quick": "Skipped with Match simulation set to Quick: the result comes from the league report, no server ran.",
+      "forfeit": "Forfeit: the night was left a second time."
     },
     "standIn": "{{name}} played in your place, so it was five against five.",
     "noStandIn": "Nobody was on the bench, so your clan played four against five.",
@@ -355,7 +357,15 @@
     },
     "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening",
     "noServer": "200 ping on their server again. i shot first i swear",
-    "noVent": "where r u. WHERE R U. typing this while dead"
+    "noVent": "where r u. WHERE R U. typing this while dead",
+    "replayMatch": "*** admins okayed a replay vs {{vs}}. same map, from 0-0. nobody mention the first one",
+    "replayScrim": "*** {{vs}} said sure, run it back",
+    "leaving": "gg guys. found another team. it's been fun, mostly",
+    "wentOn": {
+      "relegated": "*** the league let the clan back in at the bottom. no more chances",
+      "broke": "*** an old member paid off the debt. 'don't make me regret this'",
+      "walkout": "*** what's left of the clan is still here. tryouts are open"
+    }
   },
   "events": {
     "scrimStar": {
@@ -845,7 +855,8 @@
       "joined": "{{name}} has joined the clan",
       "great": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign him before somebody else does.",
       "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
-      "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse."
+      "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse.",
+      "reopen": "*** tryouts are open again. need {{need}}. #findclan is busy"
     }
   },
   "scout": {
@@ -990,5 +1001,105 @@
     "note": "Finals, semifinals and World Finals games are always kept. Past these, the oldest go first; their results, scoreboards and the coach's notes stay.",
     "save": "Save",
     "saved": "Recording settings saved."
+  },
+  "fate": {
+    "title": "Consequences",
+    "note": "How much a loss costs you. Picked now: it can be made easier later, never harder.",
+    "levels": {
+      "relaxed": {
+        "name": "Relaxed",
+        "text": "Lost a night? Replay it. A night that stopped halfway can start over."
+      },
+      "standard": {
+        "name": "Standard",
+        "text": "Results stick. A night that stops halfway goes on from where it stopped, the way leagues handled a crash."
+      },
+      "hardcore": {
+        "name": "Hardcore",
+        "text": "One career, saved after every step, no copies. Leave a played night twice and it's a forfeit. The clan can die: last in Open two seasons running, broke a whole season, or the roster walking out."
+      }
+    },
+    "hardcoreWarn": "Hardcore can't be turned on later. If the clan dies, it gets a memorial, and you choose: the end, or go on as Standard without the badge.",
+    "easeTo": "Make it {{level}}",
+    "easeAsk": "Make this career {{level}}?",
+    "easeHardcoreAsk": "Make this career {{level}}? The Hardcore badge goes for good: Hardcore can't be turned back on.",
+    "easeOk": "Make it {{level}}",
+    "eased": "This career is {{level}} now.",
+    "badgeLost": "Was Hardcore",
+    "badgeFell": "Fell once",
+    "badgeLostInfo": "Hardcore until {{season}} {{year}}.",
+    "transfer": "Move to another computer…",
+    "transferAsk": "Make this career's transfer file? A Hardcore career has no copies: the file is the only way to keep playing, and the career stops on this computer as soon as it's made. Import the file on the other computer.",
+    "transferOk": "Make the transfer file",
+    "transferring": "Making the file…",
+    "transferred": "Transfer file saved. Import it on the other computer to go on there.",
+    "movedTitle": "This career moved",
+    "movedText": "Its transfer file was made, so it's played on another computer now. You can delete it here from the menu.",
+    "lastStop": "Hardcore: this night stopped once already. If it stops again, it's a forfeit.",
+    "noStartOver": "Results stick on this level: it goes on from where it stopped.",
+    "forfeited": "Forfeit: the night was left a second time, and the league gave it to the other clan.",
+    "replay": "Replay this night",
+    "replayAsk": "Replay this night? Everything it changed goes back: the score, the table, the Locker room, the money. The other clans' results from this week are played again too.",
+    "replayed": "It's the next night again.",
+    "graveyard": "Graveyard",
+    "graveyardNote": "Hardcore clans that didn't make it. Open one to read its memorial.",
+    "memorial": "In memory of",
+    "ended": "Gone in {{season}} {{year}}",
+    "how": {
+      "relegated": {
+        "short": "dropped by the league",
+        "text": "Last in Open two seasons running. The admins dropped {{clan}} from the league, and the channel went quiet."
+      },
+      "broke": {
+        "short": "ran out of money",
+        "text": "A whole season in the red with no sponsor. The server went first, then Vent, then {{clan}}."
+      },
+      "walkout": {
+        "short": "the roster walked out",
+        "text": "Three of the four who played with you left in one off-season. {{clan}} was a tag with nobody behind it."
+      }
+    },
+    "seasons": "Seasons",
+    "record": "Matches won - lost",
+    "titles": "Titles",
+    "best": "Best finish",
+    "bestLine": "{{division}}, place {{place}}",
+    "players": "The last roster",
+    "moments": {
+      "title": "Best moments",
+      "none": "Nothing big enough to remember. That's part of the story too.",
+      "bigWin": "{{us}} - {{them}} over {{vs}} on {{map}}",
+      "closeWin": "{{us}} - {{them}} against {{vs}} on {{map}}, down to the last rounds",
+      "ace": "{{who}} took all five against {{vs}} on {{map}}",
+      "clutches": "{{who}} won {{count}} clutches against {{vs}} on {{map}}"
+    },
+    "whatNow": "What now?",
+    "whatNowText": "On Hardcore this is the end. Or go on as Standard, the way some people did after the forums posted the obituary: the memorial stays, the Hardcore badge goes for good.",
+    "goOn": "Go on as Standard",
+    "goOnAsk": "Go on as Standard? The Hardcore badge goes for good. The memorial stays in the career.",
+    "wentOn": "The clan goes on. The next season starts.",
+    "restInPeace": "Or leave it here: the memorial stays in the Graveyard on the Career page."
+  },
+  "warnings": {
+    "relegation": {
+      "title": "One more last place and the league drops you.",
+      "text": "Last in Open last season, and {{place}} of {{clans}} now.",
+      "irc": "*** admin: reminder, clans finishing last in Open twice in a row lose their spot. you're on the list"
+    },
+    "broke": {
+      "title": "The fund is empty.",
+      "text": "{{weeks}} match weeks in the red with no sponsor (${{fund}}). A whole season like this and the clan is done.",
+      "irc": "*** the server bill bounced. nobody's said it out loud yet"
+    },
+    "walkout": {
+      "title": "The roster is about to walk out.",
+      "text": "{{names}} are looking at other clans. Three leaving in the off-season would end the clan.",
+      "irc": "*** two of you were seen idling in another clan's channel"
+    },
+    "leaving": {
+      "title": "Someone wants out.",
+      "text": "{{names}} will leave in the off-season unless things change: a win, minutes, a kind word.",
+      "irc": "*** {{names}} changed their away message to 'looking for a team'"
+    }
   }
 }

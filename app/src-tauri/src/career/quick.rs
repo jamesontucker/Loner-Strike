@@ -51,25 +51,42 @@ pub fn round_chance(a: f32, b: f32, a_side: &str) -> f32 {
 /// then on a tie, when it has overtime, blocks of six (first to four; 3-3 plays another block).
 /// `seed` makes it the same match every time.
 pub fn play(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, seed: u64) -> Outcome {
-    run(a, b, maxrounds, overtime, false, seed)
+    run(a, b, maxrounds, overtime, false, seed, &[], "CT")
+}
+
+/// The rest of a stopped night from the quick model: `before` the rounds already played (to a
+/// half or an overtime block's start, as night::resume_point gives), `side` the first five's side
+/// in the next round. Only the new rounds and kills are in the result (night::merge joins them);
+/// the score is the whole night's.
+pub fn go_on(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bool, seed: u64, before: &[Round], side: &str) -> Outcome {
+    run(a, b, maxrounds, overtime, playall, seed, before, side)
 }
 
 /// A scrim from the quick model: every round played (a scrim plays all its rounds), no overtime
 pub fn play_all(a: &[&Player], b: &[&Player], maxrounds: u32, seed: u64) -> Outcome {
-    run(a, b, maxrounds, false, true, seed)
+    run(a, b, maxrounds, false, true, seed, &[], "CT")
 }
 
-fn run(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bool, seed: u64) -> Outcome {
+#[allow(clippy::too_many_arguments)]
+fn run(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bool, seed: u64, before: &[Round], side0: &str) -> Outcome {
     let mut rng = StdRng::seed_from_u64(seed);
     let (sa, sb) = (strength(a), strength(b));
     let aims: [Vec<f32>; 2] = [a.iter().map(|p| p.stats.aim as f32).collect(), b.iter().map(|p| p.stats.aim as f32).collect()];
     let half = maxrounds / 2;
     let mut score = [0u32; 2];
+    for x in before {
+        match x.w {
+            0 => score[0] += 1,
+            1 => score[1] += 1,
+            _ => {}
+        }
+    }
+    let from = before.len() as u32;
     let mut log = Vec::new();
     let mut lines: [Vec<Line>; 2] = [a.iter().map(|p| line(p)).collect(), b.iter().map(|p| line(p)).collect()];
     // a starts CT (the knife round's pick doesn't change the odds); sides switch at half-time and
     // halfway through each overtime block
-    let mut a_side = "CT";
+    let mut a_side = if before.is_empty() { "CT" } else if side0 == "T" { "T" } else { "CT" };
     let round = |score: &mut [u32; 2], a_side: &str, log: &mut Vec<Round>, lines: &mut [Vec<Line>; 2], rng: &mut StdRng| -> usize {
         let won = rng.gen::<f32>() < round_chance(sa, sb, a_side);
         let w = if won { 0 } else { 1 };
@@ -86,18 +103,19 @@ fn run(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bo
         w
     };
     let switch = |s: &str| if s == "CT" { "T" } else { "CT" };
-    for r in 0..maxrounds {
+    for r in from..maxrounds {
         if !playall && (score[0] > half || score[1] > half) {
             break;
         }
-        if r == half {
+        // (going on from a stop, the side given is already this round's)
+        if r == half && !(r == from && from > 0) {
             a_side = switch(a_side);
         }
         round(&mut score, a_side, &mut log, &mut lines, &mut rng);
     }
     // overtime: at most ten blocks (a tie after that stays a tie)
     let mut blocks = 0;
-    while overtime && score[0] == score[1] && log.len() as u32 >= maxrounds && blocks < 10 {
+    while overtime && score[0] == score[1] && from + log.len() as u32 >= maxrounds && blocks < 10 {
         let mut ob = [0u32; 2];
         for i in 0..6 {
             if ob[0] == 4 || ob[1] == 4 {
@@ -111,12 +129,13 @@ fn run(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bo
         }
         blocks += 1;
     }
-    let rounds = log.len() as u32;
+    let new = log.len() as u32;
+    let rounds = from + new;
     for (t, team) in lines.iter_mut().enumerate() {
         for (i, l) in team.iter_mut().enumerate() {
-            l.rounds = rounds;
+            l.rounds = new;
             // damage: about 85 a kill, and some that didn't finish anyone
-            l.dmg = l.k * 85 + (rng.gen_range(0..40) as f32 * aims[t].get(i).copied().unwrap_or(50.0) / 100.0) as u32 * rounds / 4;
+            l.dmg = l.k * 85 + (rng.gen_range(0..40) as f32 * aims[t].get(i).copied().unwrap_or(50.0) / 100.0) as u32 * new / 4;
         }
         team.sort_by(|x, y| y.k.cmp(&x.k).then(x.d.cmp(&y.d)));
     }
