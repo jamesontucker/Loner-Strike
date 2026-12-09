@@ -224,3 +224,12 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-ended p { margin: 0; }
 .career-next-div { font-size: 15px; font-weight: 600; color: var(--bone); }
 .career-history { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+
+/* The clan fund (Slice 6) */
+.career-fund-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.career-fund-item { display: flex; flex-direction: column; gap: 6px; }
+.career-check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.career-ledger { list-style: none; margin: 12px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.career-ledger li { display: flex; justify-content: space-between; gap: 12px; }
+.career-ledger li.in b { color: var(--ok); }
+.career-ledger li.out b { color: var(--weak); }

@@ -325,7 +325,9 @@
       "utility": "{{name}} is landing his grenades better. (Utility +1)",
       "slower": "{{name}} says the beta was better. His reflexes agree. (Reflexes -1)"
     },
-    "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening"
+    "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening",
+    "noServer": "200 ping on their server again. i shot first i swear",
+    "noVent": "where r u. WHERE R U. typing this while dead"
   },
   "events": {
     "scrimStar": {
@@ -847,6 +849,42 @@
       "final": "lost the final",
       "semi": "out in the semifinals",
       "missed": "missed the playoffs"
+    }
+  },
+  "money": {
+    "title": "Clan fund",
+    "note": "Each match week: members chip in ${{chip}} each (the ones who aren't sulking), the fund pays for these.",
+    "items": {
+      "server": {
+        "name": "Your server (${{cost}} a week)",
+        "text": "Without it you play on theirs, and someone complains about the ping all week."
+      },
+      "vent": {
+        "name": "Vent (${{cost}} a week)",
+        "text": "Without it the clan types its calls. Everyone's a little more on edge."
+      }
+    },
+    "sponsors": {
+      "lanCafe": "Sponsor: the LAN café down the street",
+      "headsets": "Sponsor: a headset brand",
+      "hardware": "Sponsor: a hardware brand"
+    },
+    "sponsorText": "Pays ${{pays}} a week. Wants results.",
+    "lastWeek": "Last week",
+    "chipIn": "{{count}} members chipped in",
+    "sponsor": "{{who}}",
+    "server": "The server",
+    "vent": "Vent",
+    "no_server": "No server this week",
+    "no_vent": "No Vent this week",
+    "broke": "(the fund couldn't pay)",
+    "kept": {
+      "server": "The server stays.",
+      "vent": "Vent stays."
+    },
+    "dropped": {
+      "server": "No more server. Their place, their ping.",
+      "vent": "No more Vent. Typing it is."
     }
   }
 }

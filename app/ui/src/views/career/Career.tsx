@@ -289,6 +289,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
       </section>
       {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false} />}
       {view.scout && <ScoutReport c={c} s={view.scout} />}
+      {view.money && <Fund view={view} setView={setView} />}
     </div>
   );
 }
@@ -1162,4 +1163,60 @@ function nextWay(from: string, to: string) {
   const order = ["open", "main", "premier", "invite"];
   const d = order.indexOf(to) - order.indexOf(from);
   return d > 0 ? "up" : d < 0 ? "down" : "same";
+}
+
+// ---- The clan fund -----------------------------------------------------------------------
+
+/** What the fund pays for each match week (the server, Vent), what comes in, and last week */
+function Fund({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const m = view.money!;
+  const last = m.ledger[m.ledger.length - 1];
+  const set = (what: "server" | "vent", on: boolean) =>
+    run(`career:money:${c.id}:${what}`, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/money`, { what, on }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t(`money.${on ? "kept" : "dropped"}.${what}`));
+    }, t("night.saving"));
+  return (
+    <section className="career-fund-panel">
+      <SectionHead title={t("money.title")} note={t("money.note", { chip: m.costs.chipIn })} />
+      <div className="career-fund-items">
+        {(["server", "vent"] as const).map((what) => (
+          <div key={what} className="panel career-fund-item">
+            <label className="career-check">
+              <input type="checkbox" checked={m.keep[what]} disabled={busy(`career:money:${c.id}:${what}`)} onChange={(e) => set(what, e.target.checked)} />
+              <b>{t(`money.items.${what}.name`, { cost: m.costs[what] })}</b>
+            </label>
+            <span className="muted">{t(`money.items.${what}.text`)}</span>
+            {busy(`career:money:${c.id}:${what}`) && (
+              <span className="muted" role="status">
+                <span className="spinner" aria-hidden="true" /> {t("night.saving")}
+              </span>
+            )}
+          </div>
+        ))}
+        {m.sponsor && (
+          <div className="panel career-fund-item">
+            <b>{t(`money.sponsors.${m.sponsor.who}`)}</b>
+            <span className="muted">{t("money.sponsorText", { pays: m.sponsor.pays })}</span>
+          </div>
+        )}
+      </div>
+      {last && (
+        <ul className="panel career-ledger" aria-label={t("money.lastWeek")}>
+          {last.lines.map((l, i) => (
+            <li key={i} className={l.amount < 0 ? "out" : l.amount > 0 ? "in" : "none"}>
+              <span>{t(l.key, { count: l.count ?? 0, who: l.who ? t(`money.sponsors.${l.who}`) : "" })}{l.broke ? ` ${t("money.broke")}` : ""}</span>
+              <b>{l.amount > 0 ? `+$${l.amount}` : l.amount < 0 ? `-$${-l.amount}` : ""}</b>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
 }

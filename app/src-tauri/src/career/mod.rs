@@ -23,6 +23,7 @@
 pub mod coach;
 pub mod ladder;
 pub mod league;
+pub mod money;
 pub mod night;
 pub mod people;
 pub mod playbook;
@@ -157,7 +158,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let scout = c.next_night().filter(|n| n.kind == "match").map(|n| scouting::report(c, &n.vs)).filter(|r| r.t_rounds + r.ct_rounds > 0);
     let c = &tryouts::masked(c);
     let tryouts = (c.clan.id == tryouts::OWN).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -707,6 +708,37 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
     o
 }
 
+#[derive(Deserialize)]
+struct MoneyReq {
+    /// "server" or "vent"
+    what: String,
+    on: bool,
+}
+
+/// Keep or drop the clan's server or Vent (money.rs)
+async fn api_money(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<MoneyReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    if req.what != "server" && req.what != "vent" {
+        return err(crate::i18n::Msg::new("career.badMoney", "That isn't something the fund pays for.").en());
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        money::set_wants(&mut c, &req.what, req.on);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "money", "item": req.what, "on": req.on}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 /// The next season (ladder.rs): once this one's over
 async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
@@ -857,6 +889,10 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
         }
     }
     story::grew(c, &changes, &n.id);
+    // the week's money (a match week: chip-ins and the sponsor in, the server and Vent out)
+    if n.kind == "match" {
+        money::week(c, &n.id);
+    }
     story::deck(c, n, &o);
     // the league: your score in the calendar, and the week's other matches (after the night is
     // done, so the next opponent is the next one)
@@ -1053,6 +1089,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/decline", post(api_decline))
         .route("/api/career/:id/tryout", post(api_tryout))
         .route("/api/career/:id/next-season", post(api_next_season))
+        .route("/api/career/:id/money", post(api_money))
         .route("/api/career/:id/delete", post(api_delete))
 }
 
