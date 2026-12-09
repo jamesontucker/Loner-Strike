@@ -233,3 +233,12 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-ledger li { display: flex; justify-content: space-between; gap: 12px; }
 .career-ledger li.in b { color: var(--ok); }
 .career-ledger li.out b { color: var(--weak); }
+
+/* The World Finals (Slice 6) */
+.career-worlds-go { display: flex; flex-direction: column; gap: 10px; }
+.career-worlds-go h2 { margin: 0; }
+.career-worlds-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 12px 0; }
+.career-worlds-groups caption { text-align: left; font-weight: 700; padding: 6px 8px; }
+.career-veto { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.career-veto h3 { margin: 0; }
+.career-bans { list-style: none; margin: 0; padding: 0; color: var(--bone-dim); }

@@ -913,6 +913,7 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
           )}
         </section>
       )}
+      {view.worlds && (view.worlds.qualified || (view.worlds.lan && !view.worlds.lan.w.stayed)) && <WorldFinals view={view} setView={setView} name={name} tag={tag} />}
       {(view.ladder?.history ?? []).length > 0 && (
         <section>
           <SectionHead title={t("ladder.history")} />
@@ -1213,6 +1214,93 @@ function Fund({ view, setView }: { view: View; setView: (v: View) => void }) {
             <li key={i} className={l.amount < 0 ? "out" : l.amount > 0 ? "in" : "none"}>
               <span>{t(l.key, { count: l.count ?? 0, who: l.who ? t(`money.sponsors.${l.who}`) : "" })}{l.broke ? ` ${t("money.broke")}` : ""}</span>
               <b>{l.amount > 0 ? `+$${l.amount}` : l.amount < 0 ? `-$${-l.amount}` : ""}</b>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+// ---- The World Finals --------------------------------------------------------------------
+
+/** The LAN: going (or not), the two groups, the semifinals and final with your map veto */
+function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: View) => void; name: (id: string) => string; tag: (id: string) => string }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const wf = view.worlds!;
+  const post = (what: string, map = "") =>
+    run(`career:worlds:${c.id}`, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/worlds`, { what, map }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t(`worlds.done.${what}`, { map }));
+    }, t("night.saving"));
+  const working = busy(`career:worlds:${c.id}`);
+  if (wf.qualified) {
+    return (
+      <section className="panel career-worlds-go">
+        <h2>{t("worlds.title")}</h2>
+        <p>{t("worlds.invited", { cost: wf.cost })}</p>
+        <div className="row">
+          <BusyButton className="btn primary career-big" busy={working} label={t("worlds.go", { cost: wf.cost })} busyLabel={t("night.saving")} disabled={c.fund < wf.cost} onClick={() => post("go")} />
+          <button className="btn" disabled={working} onClick={() => post("stay")}>{t("worlds.stay")}</button>
+        </div>
+        {c.fund < wf.cost && <p className="career-warn">{t("worlds.short", { fund: c.fund, cost: wf.cost })}</p>}
+      </section>
+    );
+  }
+  const lan = wf.lan!;
+  const me = c.clan.id;
+  return (
+    <section className="career-worlds">
+      <SectionHead title={t("worlds.title")} note={t("worlds.note")} />
+      {lan.w.ended && <p className={`panel career-ended ${lan.w.ended}`}>{t(`worlds.ended.${lan.w.ended}`, { champion: lan.w.champion ?? "", prize: lan.w.paid ?? 0 })}</p>}
+      {lan.veto && (
+        <div className="panel career-veto">
+          <h3>{t("worlds.vetoTitle", { clan: name(lan.veto.a === me ? lan.veto.b : lan.veto.a) })}</h3>
+          <p className="muted">{t("worlds.vetoNote")}</p>
+          {lan.veto.bans.length > 0 && (
+            <ul className="career-bans">
+              {lan.veto.bans.map(([who, m]) => <li key={m}>{t("worlds.struck", { clan: name(who), map: m })}</li>)}
+            </ul>
+          )}
+          <div className="row" role="group" aria-label={t("worlds.vetoTitle", { clan: "" })}>
+            {wf.pool.filter((m) => !lan.veto!.bans.some(([, b]) => b === m)).map((m) => (
+              <button key={m} className="btn" disabled={working} onClick={() => post("strike", m)}>{t("worlds.strike", { map: m })}</button>
+            ))}
+          </div>
+          {working && <p className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</p>}
+        </div>
+      )}
+      <div className="career-worlds-groups">
+        {lan.tables.map((rows, g) => (
+          <table key={g} className="panel career-table">
+            <caption>{t("worlds.group", { g: g === 0 ? "A" : "B" })}</caption>
+            <thead>
+              <tr><th scope="col">{t("league.cols.clan")}</th><th scope="col">{t("league.cols.won")}</th><th scope="col">{t("league.cols.lost")}</th><th scope="col">{t("league.cols.rounds")}</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r.clan} className={`${r.clan === me ? "you" : ""}${i === 1 ? " cut" : ""}`}>
+                  <th scope="row"><span className="career-tag">{tag(r.clan)}</span> {name(r.clan)}</th>
+                  <td>{r.won}</td><td>{r.lost}</td><td>{r.rounds_for - r.rounds_against}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </div>
+      {lan.w.series.length > 0 && (
+        <ul className="career-fixtures">
+          {lan.w.series.map((s) => (
+            <li key={s.id} className={`panel career-fixture${s.a === me || s.b === me ? " mine" : ""}`}>
+              <span className="career-fx-team a"><span className="career-tag">{tag(s.a)}</span> {name(s.a)}</span>
+              <b className="career-fx-score">{s.wins[0]} : {s.wins[1]}</b>
+              <span className="career-fx-team b">{name(s.b)} <span className="career-tag">{tag(s.b)}</span></span>
+              <span className="career-fx-how">{t(`worlds.stage.${s.id.startsWith("sf") ? "semi" : "final"}`)}{s.maps.length ? `: ${s.maps.map((m, i) => (s.games[i] ? `${m} ${s.games[i][0]}-${s.games[i][1]}` : m)).join(", ")}` : ""}</span>
             </li>
           ))}
         </ul>

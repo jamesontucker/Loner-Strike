@@ -158,6 +158,16 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     if s.ended.is_empty() {
         return Err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
     }
+    // (the World Finals first, when you're there; a year's LAN goes into the history)
+    if let Some(w) = super::worlds::get(c) {
+        if w.ended.is_empty() && w.extra.get("stayed").is_none() {
+            return Err(crate::i18n::Msg::new("career.lanOn", "Finish the World Finals first.").en());
+        }
+    }
+    let lan = super::worlds::get(c).map(|w| if w.extra.get("stayed").is_some() { "stayed".to_string() } else { w.ended });
+    if super::worlds::qualified(c) {
+        return Err(crate::i18n::Msg::new("career.lanDecide", "You're going to the World Finals: go, or stay home, first.").en());
+    }
     let div = if s.division.is_empty() { "open".to_string() } else { s.division.clone() };
     let next = next_division(c);
     let table = league::standings(&s.clans, &s.fixtures);
@@ -165,7 +175,8 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     let me = table.iter().find(|r| r.clan == c.clan.id).cloned().unwrap_or_default();
     let won = prize(&div, &s.ended);
     // the history
-    let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won});
+    let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won, "worlds": lan});
+    c.extra.remove("worlds");
     let hist = c.extra.entry("history").or_insert_with(|| json!([]));
     if let Some(a) = hist.as_array_mut() {
         a.push(entry_line);

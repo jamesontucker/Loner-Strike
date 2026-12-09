@@ -108,7 +108,8 @@
     "declinedNote": "You turned this scrim down.",
     "saving": "Saving…",
     "quickDone": "Skipped. The result is in, from the league report.",
-    "tryout": "Tryout night"
+    "tryout": "Tryout night",
+    "lan": "World Finals"
   },
   "lineup": {
     "title": "Tonight's five",
@@ -885,6 +886,34 @@
     "dropped": {
       "server": "No more server. Their place, their ping.",
       "vent": "No more Vent. Typing it is."
+    }
+  },
+  "worlds": {
+    "title": "World Finals",
+    "invited": "You made the Invite final: you're invited to the World Finals LAN. Flights and the entry cost ${{cost}} from the fund.",
+    "go": "Go to the LAN (${{cost}})",
+    "stay": "Stay home",
+    "short": "The fund has ${{fund}} and the trip costs ${{cost}}. Win some money first, or stay home.",
+    "note": "Eight clans, two groups of four (each plays the others once), the top two of each to the semifinals, then the final. Semifinals and final are best of three, maps by veto.",
+    "vetoTitle": "Map veto against {{clan}}",
+    "vetoNote": "Each side strikes a map, you first, twice. The three left are played in a drawn order.",
+    "struck": "{{clan}} struck {{map}}",
+    "strike": "Strike {{map}}",
+    "group": "Group {{g}}",
+    "stage": {
+      "semi": "Semifinal",
+      "final": "Final"
+    },
+    "done": {
+      "go": "Bags packed. See you in the ballroom.",
+      "stay": "You stay home. The LAN goes on without you.",
+      "strike": "{{map}} struck."
+    },
+    "ended": {
+      "champions": "World champions. ${{prize}} in prize money, and nobody is ever going to stop talking about it.",
+      "final": "Second in the world. ${{prize}}, and a forum thread about how close it was. {{champion}} took the trophy.",
+      "semi": "Out in the semifinals. ${{prize}}. {{champion}} won it.",
+      "group": "Out in the group stage. The buffet was good. {{champion}} won it."
     }
   }
 }

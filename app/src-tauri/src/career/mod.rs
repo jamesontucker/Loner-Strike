@@ -31,6 +31,7 @@ pub mod quick;
 pub mod scouting;
 pub mod season;
 pub mod tryouts;
+pub mod worlds;
 pub mod save;
 pub mod story;
 pub mod world;
@@ -158,7 +159,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let scout = c.next_night().filter(|n| n.kind == "match").map(|n| scouting::report(c, &n.vs)).filter(|r| r.t_rounds + r.ct_rounds > 0);
     let c = &tryouts::masked(c);
     let tryouts = (c.clan.id == tryouts::OWN).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -739,6 +740,47 @@ async fn api_money(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
     .await
 }
 
+#[derive(Deserialize)]
+struct WorldsReq {
+    /// "go", "stay" (home) or "strike" (a map in your series' veto)
+    what: String,
+    #[serde(default)]
+    map: String,
+}
+
+/// The World Finals (worlds.rs): go (the fund pays the trip) or stay home, and the map veto
+async fn api_worlds(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<WorldsReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let game = c.game.clone();
+        let r = match req.what.as_str() {
+            "go" => worlds::go(&mut c, &|m| map_for(&game, m)),
+            "stay" if worlds::qualified(&c) => {
+                c.extra.insert("worlds".into(), json!({"stayed": true}));
+                Ok(())
+            }
+            "strike" => worlds::strike(&mut c, &req.map, &|m| map_for(&game, m)),
+            _ => Err(crate::i18n::Msg::new("career.badWorlds", "That isn't something the World Finals do.").en()),
+        };
+        if let Err(e) = r {
+            return err(e);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "worlds", "do": req.what, "map": req.map}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 /// The next season (ladder.rs): once this one's over
 async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
@@ -859,6 +901,21 @@ fn decline(c: &mut Career, night: &str) -> Result<(), String> {
 /// A night's result is in (played, watched, skipped or from the quick model): the Locker room, the
 /// night done, people's form, morale and growth, the deck, then the league
 fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
+    if n.kind == "lan" {
+        // a World Finals game: the Locker room and people as after a match; the LAN goes on
+        story::after_night(c, n, &o);
+        if let Some(nn) = c.night_mut(&n.id) {
+            nn.state = "done".into();
+            nn.result = Some(o.clone());
+            nn.so_far = None;
+            nn.note.clear();
+        }
+        c.played = now();
+        let changes = people::after_night(c, "match", &o, &[]);
+        story::grew(c, &changes, &n.id);
+        worlds::after_my_night(c, n, &o);
+        return;
+    }
     if n.kind == "tryout" {
         tryouts::after_tryout(c, n, &o);
         if let Some(nn) = c.night_mut(&n.id) {
@@ -1090,6 +1147,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/tryout", post(api_tryout))
         .route("/api/career/:id/next-season", post(api_next_season))
         .route("/api/career/:id/money", post(api_money))
+        .route("/api/career/:id/worlds", post(api_worlds))
         .route("/api/career/:id/delete", post(api_delete))
 }
 
