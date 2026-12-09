@@ -248,7 +248,7 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
       <Crest tag={c.clan.tag} colors={c.clan.colors} />
       <div className="career-head-name">
         <h1>{c.clan.name}</h1>
-        <p className="career-sub">{t("header.when", { year: c.year, week: c.week })}</p>
+        <p className="career-sub">{t("header.when", { season: t(`seasons.${c.season || "spring"}`), year: c.year, week: c.week })}</p>
       </div>
       <div className="career-fund">
         <span>{t("header.fund")}<Info text={t("header.fundInfo")} /></span>
@@ -259,7 +259,7 @@ function Header({ c, list, pick, start, onDeleted }: { c: CareerData; list: Summ
         ariaLabel={t("header.switch")}
         className="btn"
         groups={[
-          { items: list.map((s) => ({ label: `${s.clan}: ${t("header.when", { year: s.year, week: s.week })}`, pressed: s.id === c.id, on: () => pick(s.id) })) },
+          { items: list.map((s) => ({ label: `${s.clan}: ${t("header.when", { season: t(`seasons.${s.season || "spring"}`), year: s.year, week: s.week })}`, pressed: s.id === c.id, on: () => pick(s.id) })) },
           { items: [
             { label: t("header.newCareer"), on: start, busy: busy("career:new"), busyLabel: t("first.starting") },
             { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy("career:delete"), busyLabel: t("header.deleting") },
@@ -892,9 +892,36 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
       toast(t("league.levelSaved", { level: t(`league.levels.${level}.name`) }));
     }, t("league.saving"));
   const latest = Math.max(0, ...s.news.map((n) => n.week));
+  const nextSeason = () =>
+    run(`career:next:${c.id}`, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/next-season`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t("ladder.started"));
+    }, t("ladder.starting"));
   return (
     <div className="stack career-league">
-      {s.ended && <p className={`panel career-ended ${s.ended}`}>{t(`league.ended.${s.ended}`, { league: s.name })}</p>}
+      {s.ended && (
+        <section className={`panel career-ended ${s.ended}`}>
+          <p>{t(`league.ended.${s.ended}`, { league: s.name })}</p>
+          {view.ladder?.next && (
+            <>
+              <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder.next)}`, { division: t(`ladder.divisions.${view.ladder.next}`) })}</p>
+              <BusyButton className="btn primary career-big" busy={busy(`career:next:${c.id}`)} label={t("ladder.start")} busyLabel={t("ladder.starting")} onClick={nextSeason} />
+            </>
+          )}
+        </section>
+      )}
+      {(view.ladder?.history ?? []).length > 0 && (
+        <section>
+          <SectionHead title={t("ladder.history")} />
+          <ul className="panel career-history">
+            {view.ladder!.history.map((h, i) => (
+              <li key={i}>{t("ladder.line", { season: t(`seasons.${h.season}`), year: h.year, league: h.league, place: h.place, won: h.won, lost: h.lost, ended: t(`ladder.ended.${h.ended || "missed"}`) })}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section>
         <SectionHead title={s.name} note={t("league.note")} />
         <table className="panel career-table">
@@ -1128,4 +1155,11 @@ function ScoutReport({ c, s }: { c: CareerData; s: Scout }) {
       {s.t_site && <p className="career-note-line">{t("scout.read", { site: s.t_site, clan: name })}</p>}
     </section>
   );
+}
+
+/** Up, down or the same, between two divisions */
+function nextWay(from: string, to: string) {
+  const order = ["open", "main", "premier", "invite"];
+  const d = order.indexOf(to) - order.indexOf(from);
+  return d > 0 ? "up" : d < 0 ? "down" : "same";
 }

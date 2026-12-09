@@ -36,7 +36,7 @@ export type Message = { n: number; chan: string; who: string; key: string; args:
 export type Event = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
 export type Fixture = { week: number; stage: "league" | "semi" | "final"; a: string; b: string; map: string; score: [number, number] | null; how: string; tries?: number; note?: string };
 export type News = { week: number; key: string; args: Record<string, unknown> };
-export type Season = { name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; rivals?: string[]; queue: number[]; running: [number, string] | null; news: News[]; ended: string };
+export type Season = { division?: string; name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; rivals?: string[]; queue: number[]; running: [number, string] | null; news: News[]; ended: string };
 export type Row = { clan: string; played: number; won: number; lost: number; drawn: number; rounds_for: number; rounds_against: number };
 export type Career = {
   id: string;
@@ -61,7 +61,8 @@ export type Sim = { run: { phase: string; detail: string; error: string | null }
 export type GameNow = { running: boolean; seen: boolean; since: number; missed?: boolean };
 export type Pick = { plan: string; runs: number; won: number };
 export type Scout = { clan: string; t_rounds: number; ct_rounds: number; t: Pick[]; ct: Pick[]; t_site: string; nights: number; matches: number };
-export type View = { career: Career; scout?: Scout | null; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
+export type HistoryLine = { season: string; year: number; division: string; league: string; place: number; won: number; lost: number; ended: string; prize: number };
+export type View = { career: Career; scout?: Scout | null; ladder?: { next: string | null; history: HistoryLine[]; divisions: string[] }; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
 export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;

@@ -21,6 +21,7 @@
 //!   POST /api/career/:id/delete           removes it
 
 pub mod coach;
+pub mod ladder;
 pub mod league;
 pub mod night;
 pub mod people;
@@ -156,7 +157,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let scout = c.next_night().filter(|n| n.kind == "match").map(|n| scouting::report(c, &n.vs)).filter(|r| r.t_rounds + r.ct_rounds > 0);
     let c = &tryouts::masked(c);
     let tryouts = (c.clan.id == tryouts::OWN).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout})
+    json!({"career": c, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -703,6 +704,31 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
     o
 }
 
+/// The next season (ladder.rs): once this one's over
+async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let game = c.game.clone();
+        if let Err(e) = ladder::next_season(&mut c, &|m| map_for(&game, m)) {
+            return err(e);
+        }
+        let _ = &st;
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "nextSeason", "season": c.season, "year": c.year, "division": c.league.as_ref().map(|s| s.division.clone())}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 #[derive(Deserialize)]
 struct TryoutReq {
     player: String,
@@ -1023,6 +1049,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/level", post(api_level))
         .route("/api/career/:id/decline", post(api_decline))
         .route("/api/career/:id/tryout", post(api_tryout))
+        .route("/api/career/:id/next-season", post(api_next_season))
         .route("/api/career/:id/delete", post(api_delete))
 }
 

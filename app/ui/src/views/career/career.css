@@ -218,3 +218,9 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-scout-side h4 { margin: 0 0 6px; }
 .career-scout-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .career-note-line { margin-top: 8px; color: var(--signal); }
+
+/* The ladder (Slice 6) */
+.career-ended { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.career-ended p { margin: 0; }
+.career-next-div { font-size: 15px; font-weight: 600; color: var(--bone); }
+.career-history { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 6px; }

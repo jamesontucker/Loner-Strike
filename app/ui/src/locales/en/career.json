@@ -27,7 +27,7 @@
     "cancel": "Cancel"
   },
   "header": {
-    "when": "Spring {{year}}, week {{week}}",
+    "when": "{{season}} {{year}}, week {{week}}",
     "fund": "Clan fund",
     "fundInfo": "What the clan has to spend. Members chip in; promises like jerseys cost money.",
     "switch": "Careers",
@@ -758,7 +758,10 @@
     "champions": "{{clan}} are the champions.",
     "week": "Week {{week}}",
     "rivalLoss": "{{clan}} beat you {{them}}-{{us}}. They'll be talking about that one for weeks. A rivalry is born.",
-    "rivalWin": "You edged {{clan}} {{us}}-{{them}}. They didn't take it well. A rivalry is born."
+    "rivalWin": "You edged {{clan}} {{us}}-{{them}}. They didn't take it well. A rivalry is born.",
+    "promoted": "{{clan}} move up to the {{league}}, with ${{prize}} in prize money.",
+    "relegated": "{{clan}} drop down to the {{league}}. Nobody's talking about it. Everybody's talking about it.",
+    "stayed": "{{clan}} stay in the {{league}} for another season."
   },
   "tryouts": {
     "title": "Tryouts",
@@ -815,5 +818,35 @@
     "onCT": "On CT",
     "runs": "{{runs}} of {{of}} rounds, won {{won}}",
     "read": "The coach: {{clan}} go {{site}} most on T. Put three at the {{site}} choke when you're CT."
+  },
+  "seasons": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "fall": "Fall",
+    "winter": "Winter"
+  },
+  "ladder": {
+    "divisions": {
+      "open": "Open",
+      "main": "Main",
+      "premier": "Premier",
+      "invite": "Invite"
+    },
+    "next": {
+      "up": "Promoted: next season you play in {{division}}.",
+      "down": "Relegated: next season you play in {{division}}.",
+      "same": "Next season you stay in {{division}}."
+    },
+    "start": "Start next season",
+    "starting": "Starting the season…",
+    "started": "A new season. Same clan, new calendar.",
+    "history": "Seasons played",
+    "line": "{{season}} {{year}}, {{league}}: finished {{place}} of 8, {{won}}-{{lost}}, {{ended}}.",
+    "ended": {
+      "champions": "champions",
+      "final": "lost the final",
+      "semi": "out in the semifinals",
+      "missed": "missed the playoffs"
+    }
   }
 }

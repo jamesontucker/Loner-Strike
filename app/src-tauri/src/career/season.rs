@@ -49,6 +49,8 @@ pub struct Season {
     pub news: Vec<News>,
     /// how the season ended for you: "champions", "final", "semi", "missed" (empty while it runs)
     pub ended: String,
+    /// the ladder (ladder.rs): "open", "main", "premier", "invite" ("" an older save: open)
+    pub division: String,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
@@ -67,8 +69,14 @@ fn args(v: Value) -> Map<String, Value> {
 
 /// The season for a new career: the clans, weeks 1-7, and your nights for them
 pub fn start(c: &mut Career, map_for: &dyn Fn(&str) -> String) {
+    let others: Vec<String> = world::LEAGUE.iter().map(|s| s.id.to_string()).collect();
+    start_with(c, others, world::LEAGUE_NAME, "open", world::RIVAL.id, map_for);
+}
+
+/// A season in a division: you and these seven, weeks 1-7 and your nights for them
+pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &str, rival: &str, map_for: &dyn Fn(&str) -> String) {
     let mut clans = vec![c.clan.id.clone()];
-    clans.extend(world::LEAGUE.iter().map(|s| s.id.to_string()));
+    clans.extend(others);
     let mut fixtures = Vec::new();
     for (w, games) in league::round_robin(&clans).into_iter().enumerate() {
         let map = map_for(world::MAP_POOL[w % world::MAP_POOL.len()]);
@@ -76,8 +84,8 @@ pub fn start(c: &mut Career, map_for: &dyn Fn(&str) -> String) {
             fixtures.push(Fixture { week: w as u32 + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() });
         }
     }
-    let rival = world::RIVAL.id.to_string();
-    c.league = Some(Season { name: world::LEAGUE_NAME.into(), clans, fixtures, level: "balanced".into(), rival, ..Default::default() });
+    let level = c.league.as_ref().map(|s| s.level.clone()).filter(|l| !l.is_empty()).unwrap_or_else(|| "balanced".into());
+    c.league = Some(Season { name: name.into(), clans, fixtures, level, rival: rival.into(), division: division.into(), ..Default::default() });
     add_my_nights(c);
 }
 
