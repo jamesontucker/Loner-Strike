@@ -228,6 +228,11 @@ test("the league: the table, the week's matches and how each was played, the lev
   // the week's matches: real ones played by bots, the league report's, one being played now
   await expect(page.locator('.career-fx-how[data-how="quick"]').first()).toHaveText("League report");
   await expect(page.locator(".career-fixture", { hasText: "Round 12 of 30" })).toHaveCount(1);
+  // the newest week first: your next night's week, then the one being played, then the last
+  const heads = await page.locator(".career-league h2, .career-league h3").allTextContents();
+  const weekHeads = heads.filter((h) => /^Week \d+$/.test(h.trim())).map((h) => Number(h.trim().slice(5)));
+  expect(weekHeads.length).toBeGreaterThan(1);
+  expect([...weekHeads].sort((x, y) => y - x)).toEqual(weekHeads);
   await expect(page.locator(".career-news li").first()).toBeVisible();
   await shot(page, "league");
   // the level: Balanced now; Quick posts and shows

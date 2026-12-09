@@ -786,7 +786,11 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
   const weeks = [...new Set(s.fixtures.map((f) => `${f.stage}:${f.week}`))];
   // the week being played (the first with something unplayed), and the one before it
   const open = weeks.find((w) => s.fixtures.some((f) => `${f.stage}:${f.week}` === w && !f.score)) ?? weeks[weeks.length - 1];
-  const shown = weeks.slice(Math.max(0, weeks.indexOf(open) - 1), weeks.indexOf(open) + 1);
+  // the week of your next night, the first one still being played and the one before it: the
+  // newest first
+  const mine = s.fixtures.find((f) => (f.a === c.clan.id || f.b === c.clan.id) && !f.score);
+  const upTo = Math.max(weeks.indexOf(open), mine ? weeks.indexOf(`${mine.stage}:${mine.week}`) : -1);
+  const shown = weeks.slice(Math.max(0, weeks.indexOf(open) - 1), upTo + 1).reverse();
   const setLevel = (level: string) =>
     run(`career:level:${c.id}`, async () => {
       const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/level`, { level }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
