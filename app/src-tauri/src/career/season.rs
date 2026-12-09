@@ -37,8 +37,11 @@ pub struct Season {
     pub fixtures: Vec<Fixture>,
     /// the Match simulation level (LEVELS)
     pub level: String,
-    /// the season's rival (seeded: the league's strongest other clan)
+    /// the season's rival (seeded: Night Shift)
     pub rival: String,
+    /// rivals made by results: a clan that beat you by three rounds or fewer, or that you beat by
+    /// two or fewer (the newest last, two at most)
+    pub rivals: Vec<String>,
     /// fixtures waiting to be played by bots on the hidden server (their indexes), first first
     pub queue: Vec<usize>,
     /// the one being played now, and the match id it was started with
@@ -110,7 +113,7 @@ pub fn seed(c: &Career, i: usize) -> u64 {
 pub fn real(level: &str, s: &Season, f: &Fixture, next_opponent: Option<&str>) -> bool {
     match level {
         "full" => true,
-        "balanced" => f.a == s.rival || f.b == s.rival || next_opponent.is_some_and(|o| f.a == o || f.b == o),
+        "balanced" => rivals(s).iter().any(|r| f.a == *r || f.b == *r) || next_opponent.is_some_and(|o| f.a == o || f.b == o),
         _ => false,
     }
 }
@@ -131,7 +134,24 @@ pub fn after_my_night(c: &mut Career, night: &Night, o: &Outcome) {
     f.how = o.how.clone();
     let week = f.week;
     let stage = f.stage.clone();
+    // a close one makes a rival
+    let vs = night.vs.clone();
+    let (us, them) = (o.score[0] as i64, o.score[1] as i64);
+    if vs != s.rival && !s.rivals.contains(&vs) && ((them > us && them - us <= 3) || (us > them && us - them <= 2)) {
+        s.rivals.push(vs.clone());
+        if s.rivals.len() > 2 {
+            s.rivals.remove(0);
+        }
+        let name = c.clan_name(&vs);
+        let s = c.season.as_mut().expect("the season");
+        s.news.push(News { week, key: if them > us { "news.rivalLoss" } else { "news.rivalWin" }.into(), args: args(json!({"clan": name, "us": us, "them": them})) });
+    }
     play_week(c, week, &stage);
+}
+
+/// Your rivals: the seeded one and the ones made by results
+pub fn rivals(s: &Season) -> Vec<&str> {
+    std::iter::once(s.rival.as_str()).chain(s.rivals.iter().map(String::as_str)).collect()
 }
 
 /// The week's other matches: the quick ones now, the real ones into the queue
@@ -378,10 +398,16 @@ mod tests {
         assert_eq!(s.fixtures.iter().filter(|f| f.week == 8).count(), 4);
         let table = league::standings(&s.clans, &s.fixtures);
         assert_eq!(table[0].clan, "bh", "seven wins");
-        let w8 = c.night("w8").unwrap();
+        let w8 = c.night("w8").unwrap().clone();
         assert_eq!(w8.vs, table[1].clan);
         assert!(s.news.iter().any(|n| n.key == "news.unbeaten" && n.args["clan"] == "Basement Heroes"));
-        play_mine(&mut c, 16, 12);
+        play_mine(&mut c, 16, 14);
+        // a close win makes a rival, with a line in the news
+        let s8 = c.season.clone().unwrap();
+        if w8.vs != "ns" {
+            assert_eq!(s8.rivals, [w8.vs.clone()]);
+            assert!(s8.news.iter().any(|n| n.key == "news.rivalWin"));
+        }
         // the semifinal: 1 v 4
         let semi = c.night("semi").unwrap().clone();
         let t = league::standings(&s.clans, &c.season.as_ref().unwrap().fixtures);
@@ -399,6 +425,8 @@ mod tests {
         let mut c = new_career("c-bal", "cstrike", 1);
         play_mine(&mut c, 9, 16);
         let s = c.season.clone().unwrap();
+        // a 9-16 loss isn't close: no new rival
+        assert!(s.rivals.is_empty());
         // week 1's three others: the ones with Night Shift (the rival) or week 2's opponent are queued
         let w2 = c.night("w2").unwrap().vs.clone();
         let others: Vec<(usize, &Fixture)> = s.fixtures.iter().enumerate().filter(|(_, f)| f.week == 1 && f.a != "bh" && f.b != "bh").collect();

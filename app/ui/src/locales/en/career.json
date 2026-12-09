@@ -524,6 +524,8 @@
     "top": "{{clan}} lead the table at {{won}}-{{lost}}.",
     "unbeaten": "{{clan}} are still unbeaten after {{played}}.",
     "champions": "{{clan}} are the champions.",
-    "week": "Week {{week}}"
+    "week": "Week {{week}}",
+    "rivalLoss": "{{clan}} beat you {{them}}-{{us}}. They'll be talking about that one for weeks. A rivalry is born.",
+    "rivalWin": "You edged {{clan}} {{us}}-{{them}}. They didn't take it well. A rivalry is born."
   }
 }

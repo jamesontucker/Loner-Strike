@@ -817,7 +817,7 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
                 <td>{i + 1}</td>
                 <th scope="row">
                   <span className="career-tag">{tag(r.clan)}</span> {name(r.clan)}
-                  {r.clan === s.rival && <span className="career-rival">{t("league.rival")}</span>}
+                  {(r.clan === s.rival || (s.rivals ?? []).includes(r.clan)) && <span className="career-rival">{t("league.rival")}</span>}
                 </th>
                 <td>{r.played}</td>
                 <td>{r.won}</td>

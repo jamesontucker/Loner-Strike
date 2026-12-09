@@ -27,7 +27,7 @@ export type Message = { n: number; chan: string; who: string; key: string; args:
 export type Event = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
 export type Fixture = { week: number; stage: "league" | "semi" | "final"; a: string; b: string; map: string; score: [number, number] | null; how: string; tries?: number; note?: string };
 export type News = { week: number; key: string; args: Record<string, unknown> };
-export type Season = { name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; queue: number[]; running: [number, string] | null; news: News[]; ended: string };
+export type Season = { name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; rivals?: string[]; queue: number[]; running: [number, string] | null; news: News[]; ended: string };
 export type Row = { clan: string; played: number; won: number; lost: number; drawn: number; rounds_for: number; rounds_against: number };
 export type Career = {
   id: string;
