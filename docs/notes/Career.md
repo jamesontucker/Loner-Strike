@@ -8,6 +8,8 @@ Locker room reacting, people remembering. Slice 2: watch a night (you spectate, 
 skip it (your five play it on a hidden server at 3x), stop and go on from the last round (the crash
 rule), and the coach's three notes with Replay moments. Slice 3: a season in the Dial Tone League.
 Slice 4: people (form, morale, growth, the event deck), a scrim each week, your own clan and tryouts.
+Slice 5: each clan plays its own plans, scouting. Slice 6: the ladder, seasons and years, the clan
+fund, the World Finals.
 
 ## The app (app/src-tauri/src/career)
 - `save.rs`: one folder per career, `<app>/careers/<id>/`: `career.json` (the state, `version`, a
@@ -87,6 +89,28 @@ Slice 4: people (form, morale, growth, the event deck), a scrim each week, your 
   `/:id/tryout` {player, what: report|night|sign}. The view masks candidates' numbers (ranges +-10,
   +-4 after a report) until a tryout night (`kind: tryout`, 2v2, 10 rounds all played, a scrim to
   gm_scrim). Conditions: starter, awp, fee ($15).
+
+## Tactics in a night (Slice 5)
+- `playbook.rs`: the Tactics page's route search (route.ts) and template placement (plans.ts) in Rust,
+  stops only on areas walkable from the spawns. Era playbooks by style (rush, awp, slow, fakes,
+  plain; a clan's `style` or by id), CT setups at the chokes (3-1-1, 2-2-1; the CT mid player on the
+  CT side of mid). Yours: your own Tactics plans for the map, a side with none the plain book.
+- A night writes `maps/<map>.career_a.lsp` (the first clan on T) and `career_b` (on CT), with
+  `plans=1` in the match file. gm_scrim sets `bot_ls_plans_file` (the career-plans brain) at the live
+  start and every side change; gamemodes clears it off a Career night; the files go after the night.
+- `scouting.rs`: gm_scrim logs each round's plans per side; a clan's picks by side from your nights
+  against them and its real league matches (`Fixture.log`); This week shows it for the next opponent.
+
+## The world (Slice 6)
+- `ladder.rs`: Open, Main, Premier, Invite; champions up, last down; seasons spring to winter, then the
+  year; seven made clans a division (seeded, distinct words); prizes doubling each step, entry for
+  Premier and Invite; `/:id/next-season`; the history.
+- `money.rs`: each match week chip-ins ($2 a content member) and a sponsor from Main in; the server
+  ($8) and Vent ($2) out, or going without (morale); `/:id/money` {what, on}; a ledger.
+- `worlds.rs`: the Invite finalists go to the World Finals with six clans from other regions (travel
+  and entry from the fund): two groups of four (Bo1), semis and final best of three with a strike
+  each from the five-map pool, your games as `lan_*` nights, the rest from the quick model, prize
+  money. `/:id/worlds` {what: go|stay|strike, map}.
 
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
