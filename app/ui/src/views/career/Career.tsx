@@ -4,11 +4,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getJson, isAbort, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
 import { useNav } from "../../store";
-import { gameLanguage, tr, useT } from "../../i18n";
+import { fmtDate, gameLanguage, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Fail, type Fate, type Fixture, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Scout, type Career as CareerData, type Clock, type Fail, type Fate, type Fixture, type Moment, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
 type Tab = "tryouts" | "week" | "league" | "locker" | "result";
@@ -101,9 +101,9 @@ export default function Career() {
   }, [view]);
 
   /** a new career: the pre-made clan, or your own (the creation form's answers) */
-  const start = (own?: NewClan | { roster: string }, consequences = "standard") =>
+  const start = (own?: NewClan | { roster: string }, opts: StartOpts = { consequences: "standard", pace: "own" }) =>
     run("career:new", async () => {
-      const body = { ...(!own ? {} : "roster" in own ? { kind: "roster", roster: own.roster } : { kind: "own", ...own }), consequences };
+      const body = { ...(!own ? {} : "roster" in own ? { kind: "roster", roster: own.roster } : { kind: "own", ...own }), ...opts };
       const r = await postJson<View | { ok: false; error: string }>("/api/career/new", body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.started"));
@@ -147,7 +147,7 @@ export default function Career() {
   const c = view.career;
   const waiting = view.waiting;
   const fate = view.consequences;
-  const header = <Header c={c} fate={fate} list={list} pick={setId} start={() => setCreating(true)} setView={(v) => (setView(v), void loadList())} onDeleted={() => { setView(null); setId(""); void loadList(); }} />;
+  const header = <Header c={c} fate={fate} clock={view.clock} list={list} pick={setId} start={() => setCreating(true)} setView={(v) => (setView(v), void loadList())} onDeleted={() => { setView(null); setId(""); void loadList(); }} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   if (fate?.dead) return <div className="career">{header}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
   if (fate?.moved) return <div className="career">{header}<section className="panel career-moved"><h2>{t("fate.movedTitle")}</h2><p>{t("fate.movedText")}</p></section></div>;
@@ -172,16 +172,22 @@ export default function Career() {
   );
 }
 
+type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number };
 type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
 const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
 const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
 
 /** The first page: start with Basement Heroes, or make your own clan (name, tag and its style,
  *  home region, crest colors) and hold tryouts */
-function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: { start: (own?: NewClan | { roster: string }, consequences?: string) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void; fallen: Summary[]; open: (id: string) => void }) {
+function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: { start: (own?: NewClan | { roster: string }, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void; fallen: Summary[]; open: (id: string) => void }) {
   const { t } = useT("career");
   const [level, setLevel] = useState("standard");
-  const start = (own?: NewClan | { roster: string }) => begin(own, level);
+  const [pace, setPace] = useState("own");
+  const [nights, setNights] = useState<number[]>([0, 3]);
+  const [time, setTime] = useState("19:30");
+  const minute = (() => { const [h, m] = time.split(":").map(Number); return (h || 0) * 60 + (m || 0); })();
+  const paceOk = pace === "own" || (nights.length >= 1 && nights.length <= 3);
+  const start = (own?: NewClan | { roster: string }) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute } : { consequences: level, pace });
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
@@ -204,6 +210,34 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
           ))}
         </div>
         {level === "hardcore" && <p className="career-warn">{t("fate.hardcoreWarn")}</p>}
+      </section>
+      <section className="career-first-fate">
+        <SectionHead title={t("clock.title")} note={t("clock.note")} />
+        <div className="career-levels" role="radiogroup" aria-label={t("clock.title")}>
+          {["own", "realtime"].map((p) => (
+            <button key={p} type="button" role="radio" aria-checked={pace === p} className="panel career-level" disabled={busy} onClick={() => setPace(p)}>
+              <b>{t(`clock.paces.${p}.name`)}</b>
+              <span>{t(`clock.paces.${p}.text`)}</span>
+            </button>
+          ))}
+        </div>
+        {pace === "realtime" && (
+          <div className="career-clock-pick">
+            <div className="chips" role="group" aria-label={t("clock.nights")}>
+              <span className="muted">{t("clock.nights")}</span>
+              {[0, 1, 2, 3, 4, 5, 6].map((d) => (
+                <button key={d} type="button" className="chip" aria-pressed={nights.includes(d)} disabled={busy || (!nights.includes(d) && nights.length >= 3)} onClick={() => setNights((x) => (x.includes(d) ? x.filter((y) => y !== d) : [...x, d].sort()))}>
+                  {weekday(d)}
+                </button>
+              ))}
+            </div>
+            <label className="career-clock-time">
+              <span>{t("clock.time")}</span>
+              <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+            </label>
+            {!paceOk && <p className="career-warn">{t("clock.pickNights")}</p>}
+          </div>
+        )}
       </section>
       <div className="career-first-choices">
         <section className="panel career-first-choice">
@@ -279,12 +313,23 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
   );
 }
 
+/** A weekday's name in the page's language (0 Sunday) */
+const weekday = (d: number) => fmtDate(new Date(Date.UTC(2026, 10, 1 + d, 12)), { weekday: "long", timeZone: "UTC" });
+/** A night's time in the page's language, local time */
+const when = (at: number) => fmtDate(at * 1000, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+/** How long until a time: "2 d 3 h", "45 min" */
+function until(at: number, now: number) {
+  const s = Math.max(0, at - now);
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.ceil((s % 3600) / 60);
+  return d > 0 ? tr("career:clock.inDays", { d, h }) : h > 0 ? tr("career:clock.inHours", { h, m: m % 60 }) : tr("career:clock.inMinutes", { m });
+}
+
 function Crest({ tag, colors }: { tag: string; colors?: string[] }) {
   const style = colors && colors.length === 3 ? { background: colors[0], borderColor: colors[1], color: colors[2] } : undefined;
   return <span className="career-crest" style={style} aria-hidden="true">{tag}</span>;
 }
 
-function Header({ c, fate, list, pick, start, setView, onDeleted }: { c: CareerData; fate?: Fate; list: Summary[]; pick: (id: string) => void; start: () => void; setView: (v: View) => void; onDeleted: () => void }) {
+function Header({ c, fate, clock, list, pick, start, setView, onDeleted }: { c: CareerData; fate?: Fate; clock?: Clock; list: Summary[]; pick: (id: string) => void; start: () => void; setView: (v: View) => void; onDeleted: () => void }) {
   const { t } = useT("career");
   const ask = useConfirm();
   const toast = useToast();
@@ -310,6 +355,16 @@ function Header({ c, fate, list, pick, start, setView, onDeleted }: { c: CareerD
       const r = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/consequences`, { level: to }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("fate.eased", { level: t(`fate.levels.${to}.name`) }));
+      setView(r);
+    }, t("night.saving"));
+  };
+  /** Real time to your own pace, for good */
+  const toOwn = async () => {
+    if (!(await ask(t("clock.toOwnAsk"), { ok: t("clock.toOwn"), danger: true }))) return;
+    await run(`career:pace:${c.id}`, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/pace`, { what: "own" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("clock.toOwnDone"));
       setView(r);
     }, t("night.saving"));
   };
@@ -342,6 +397,8 @@ function Header({ c, fate, list, pick, start, setView, onDeleted }: { c: CareerD
         <p className="career-sub">
           {t("header.when", { season: t(`seasons.${c.season || "spring"}`), year: c.year, week: c.week })}
           <span className={`career-badge fate-${level}`}>{t(`fate.levels.${level}.name`)}<Info text={t(`fate.levels.${level}.text`)} /></span>
+          {clock?.pace === "realtime" && <span className="career-badge fate-clock">{t("clock.paces.realtime.name")}<Info text={t("clock.paces.realtime.text")} /></span>}
+          {clock?.lost && <span className="career-badge lost">{t("clock.badgeLost")}</span>}
           {fate?.badgeLost && <span className="career-badge lost" title={t("fate.badgeLostInfo", { season: t(`seasons.${fate.badgeLost.season || "spring"}`), year: fate.badgeLost.year })}>{t(fate.badgeLost.fell ? "fate.badgeFell" : "fate.badgeLost")}</span>}
         </p>
       </div>
@@ -359,6 +416,7 @@ function Header({ c, fate, list, pick, start, setView, onDeleted }: { c: CareerD
           { items: [
             { label: t("header.newCareer"), on: start, busy: busy("career:new"), busyLabel: t("first.starting") },
             ...(live ? (["relaxed", "standard"] as const).filter((l) => l !== level).map((l) => ({ label: t("fate.easeTo", { level: t(`fate.levels.${l}.name`) }), on: () => void ease(l), busy: busy(`career:fate:${c.id}`), busyLabel: t("night.saving") })) : []),
+            ...(live && clock?.pace === "realtime" ? [{ label: t("clock.toOwn"), on: () => void toOwn(), busy: busy(`career:pace:${c.id}`), busyLabel: t("night.saving") }] : []),
             ...(live ? [{ label: t("header.exportRoster"), on: () => void exportRoster() }] : []),
             ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${c.id}`), busyLabel: t("fate.transferring") }] : fate?.moved ? [] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
             { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy("career:delete"), busyLabel: t("header.deleting") },
@@ -391,7 +449,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         <SectionHead title={t("tabs.week")} />
         <div className="career-nights">
           {around(c.nights).map((n) => (
-            <NightCard key={n.id} c={c} n={n} fate={view.consequences} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
+            <NightCard key={n.id} c={c} n={n} fate={view.consequences} clock={view.clock} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
           ))}
         </div>
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
@@ -399,6 +457,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
       {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false} />}
       {view.scout && <ScoutReport c={c} s={view.scout} />}
       {view.money && <Fund view={view} setView={setView} />}
+      {view.clock?.pace === "realtime" && <RealTime c={c} clock={view.clock} setView={setView} />}
     </div>
   );
 }
@@ -414,7 +473,7 @@ function rulesLine(n: Night) {
   return n.playall ? tr("career:night.rulesScrim", { rounds: n.maxrounds }) : tr("career:night.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
 }
 
-function NightCard({ c, n, fate, isNext, live, sim, game, speed, waiting, setView, openTab }: { c: CareerData; n: Night; fate?: Fate; isNext: boolean; live: Live | null; sim: Sim | null; game: GameNow | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
+function NightCard({ c, n, fate, clock, isNext, live, sim, game, speed, waiting, setView, openTab }: { c: CareerData; n: Night; fate?: Fate; clock?: Clock; isNext: boolean; live: Live | null; sim: Sim | null; game: GameNow | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
   const { t } = useT("career");
   const toast = useToast();
   const ask = useConfirm();
@@ -464,6 +523,8 @@ function NightCard({ c, n, fate, isNext, live, sim, game, speed, waiting, setVie
   const bench = c.players.find((p) => p.clan === c.clan.id && p.bench);
   const so = n.so_far;
   const soScore = so ? so.log.reduce((s, x) => (x.w === 0 ? [s[0] + 1, s[1]] : x.w === 1 ? [s[0], s[1] + 1] : s), [0, 0]) : null;
+  // Real time: a match night opens 15 minutes before its time
+  const closed = clock?.pace === "realtime" && !!n.at && clock.now + clock.openEarly < n.at;
   /** Play, Watch and Skip (resume: going on from a stop) */
   const ways = (resume: boolean) => (
     <div className="row career-ways">
@@ -487,7 +548,14 @@ function NightCard({ c, n, fate, isNext, live, sim, game, speed, waiting, setVie
         </div>
       </div>
       <p className="career-rules">{rulesLine(n)}</p>
-      {n.state === "done" && n.how === "declined" && <p className="muted">{t("night.declinedNote")}</p>}
+      {clock?.pace === "realtime" && n.at && n.state !== "done" && (
+        <p className="career-at">
+          <b>{when(n.at)}</b> <span className="muted">{n.at > clock.now ? until(n.at, clock.now) : t("clock.onNow")}</span>
+          {n.moved && <span className="muted"> {t("clock.moved")}</span>}
+        </p>
+      )}
+      {clock?.pace === "realtime" && n.kind === "scrim" && n.state === "next" && <p className="muted">{t("clock.scrimAnyTime")}</p>}
+      {n.state === "done" && n.how === "declined" && <p className="muted">{n.note === "fellThrough" ? t("clock.fellThrough") : t("night.declinedNote")}</p>}
       {n.state === "done" && score && outcome && (
         <>
           <p className={`career-score ${outcome}`}>{t(`night.${outcome}`, score)}</p>
@@ -551,7 +619,8 @@ function NightCard({ c, n, fate, isNext, live, sim, game, speed, waiting, setVie
             <>
               {n.note && <p className="career-warn">{n.note}</p>}
               <p className="muted">{t("night.playNote")}</p>
-              {ways(false)}
+              {closed ? <p className="career-warn">{t("clock.opensAt", { time: when(n.at! - clock!.openEarly) })}</p> : ways(false)}
+              {clock?.pace === "realtime" && n.at && <ClockControls c={c} n={n} clock={clock} setView={setView} />}
               <p className="muted career-ways-note">{bench ? t("night.waysNote", { speed, bench: bench.name }) : t("night.waysNoteNoBench", { speed })}</p>
             </>
           )}
@@ -1559,6 +1628,110 @@ function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: Vi
 // ---- Players and rosters as files ----------------------------------------------------------
 
 /** Picks a file and hands over its text */
+/** Real time, one night: the bots play it at the time, or ask the other clan to move it */
+function ClockControls({ c, n, clock, setView }: { c: CareerData; n: Night; clock: Clock; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const [moving, setMoving] = useState(false);
+  const [to, setTo] = useState(() => local(n.at! + 86400));
+  const post = (body: object, key: string, done?: (v: View & { agreed?: boolean }) => void) =>
+    run(key, async () => {
+      const v = await postJson<(View & { agreed?: boolean }) | Fail>(`/api/career/${encodeURIComponent(c.id)}/pace`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      done?.(v);
+    }, t("night.saving"));
+  const autoKey = `career:auto:${c.id}`;
+  const moveKey = `career:move:${c.id}`;
+  return (
+    <div className="career-clock">
+      <label className="check">
+        <input type="checkbox" checked={!!n.auto} disabled={busy(autoKey)} onChange={(e) => void post({ what: "auto", night: n.id, on: e.target.checked }, autoKey, () => toast(e.target.checked ? t("clock.autoOn") : t("clock.autoOff")))} />
+        <span>{t("clock.auto")}</span>
+        {busy(autoKey) && <span className="spinner" aria-hidden="true" />}
+      </label>
+      {!moving ? (
+        <button type="button" className="link inline" disabled={clock.asked >= clock.asks} onClick={() => setMoving(true)}>
+          {t("clock.askMove", { left: clock.asks - clock.asked })}
+        </button>
+      ) : (
+        <form className="row career-clock-move" onSubmit={(e) => { e.preventDefault(); void post({ what: "reschedule", night: n.id, at: Math.floor(new Date(to).getTime() / 1000) }, moveKey, (v) => { toast(v.agreed ? t("clock.moveYes") : t("clock.moveNo"), !v.agreed); setMoving(false); }); }}>
+          <label>
+            <span>{t("clock.moveTo")}</span>
+            <input type="datetime-local" value={to} onChange={(e) => setTo(e.target.value)} />
+          </label>
+          <BusyButton type="submit" className="btn" busy={busy(moveKey)} label={t("clock.ask")} busyLabel={t("clock.asking")} />
+          <button type="button" className="btn" onClick={() => setMoving(false)}>{t("first.cancel")}</button>
+        </form>
+      )}
+      <p className="muted">{t("clock.moveRules")}</p>
+    </div>
+  );
+}
+
+/** A unix time as a datetime-local value (local time) */
+function local(at: number) {
+  const d = new Date(at * 1000);
+  const p = (x: number) => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/** Real time for the career: your nights, a vacation, reminders on Discord */
+function RealTime({ c, clock, setView }: { c: CareerData; clock: Clock; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const day = (at: number) => local(at).slice(0, 10);
+  const [from, setFrom] = useState(() => day(clock.now + 3 * 86400));
+  const [to, setTo] = useState(() => day(clock.now + 10 * 86400));
+  const [hook, setHook] = useState("");
+  const post = (body: object, key: string, ok: string) =>
+    run(key, async () => {
+      const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/pace`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      setHook("");
+      toast(ok);
+    }, t("night.saving"));
+  const time = fmtDate(new Date(2026, 0, 1, Math.floor(clock.minute / 60), clock.minute % 60), { hour: "numeric", minute: "2-digit" });
+  const vKey = `career:vacation:${c.id}`;
+  const dKey = `career:discord:${c.id}`;
+  return (
+    <section>
+      <SectionHead title={t("clock.title")} note={t("clock.yourNights", { days: clock.days.map(weekday).join(", "), time })} />
+      <div className="career-realtime">
+        <div className="panel">
+          <h4>{t("clock.vacation")}</h4>
+          <p className="muted">{t("clock.vacationNote", { left: clock.vacationMax - clock.vacationDays })}</p>
+          {clock.vacations.map((v) => <p key={v.from}>{t("clock.vacationLine", { from: fmtDate(v.from * 1000, { month: "long", day: "numeric" }), to: fmtDate(v.to * 1000, { month: "long", day: "numeric" }) })}</p>)}
+          <form className="row" onSubmit={(e) => { e.preventDefault(); void post({ what: "vacation", from: Math.floor(new Date(`${from}T00:00`).getTime() / 1000), to: Math.floor(new Date(`${to}T23:59`).getTime() / 1000) }, vKey, t("clock.vacationSet")); }}>
+            <label><span>{t("clock.from")}</span><input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+            <label><span>{t("clock.to")}</span><input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
+            <BusyButton type="submit" className="btn" busy={busy(vKey)} label={t("clock.takeVacation")} busyLabel={t("night.saving")} />
+          </form>
+        </div>
+        <div className="panel">
+          <h4>{t("clock.reminders")}</h4>
+          <p className="muted">{t("clock.remindersNote")}</p>
+          {clock.discord ? (
+            <div className="row">
+              <span>{t("clock.discordOn")}</span>
+              <BusyButton className="btn" busy={busy(dKey)} label={t("clock.discordOff")} busyLabel={t("night.saving")} onClick={() => void post({ what: "discord", url: "" }, dKey, t("clock.discordRemoved"))} />
+            </div>
+          ) : (
+            <form className="row" onSubmit={(e) => { e.preventDefault(); if (hook.trim()) void post({ what: "discord", url: hook }, dKey, t("clock.discordSaved")); }}>
+              <label className="grow"><span>{t("clock.discordLink")}</span><input type="password" autoComplete="off" value={hook} placeholder="https://discord.com/api/webhooks/…" onChange={(e) => setHook(e.target.value)} /></label>
+              <BusyButton type="submit" className="btn" busy={busy(dKey)} label={t("clock.discordSave")} busyLabel={t("night.saving")} disabled={!hook.trim()} />
+            </form>
+          )}
+        </div>
+      </div>
+      {clock.noShows > 0 && <p className="career-warn">{t("clock.noShows", { count: clock.noShows })}</p>}
+    </section>
+  );
+}
+
 /** A dead Hardcore clan's memorial: how it ended, the record, the players, the moments; then the
  *  end, or going on as Standard */
 function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<Fate["dead"]>; setView: (v: View) => void }) {

@@ -108,7 +108,8 @@
       "watch": "You watched it.",
       "skip": "Your bots played it while you were away.",
       "quick": "From the league report (Match simulation: Quick).",
-      "forfeit": "Forfeit."
+      "forfeit": "Forfeit.",
+      "noshow": "No-show: nobody started it in time."
     },
     "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
     "gameStarting": "The game is starting. It can take a minute, longer the first time.",
@@ -269,7 +270,8 @@
       "skip": "Skipped: your clan's bots played it on a hidden server.",
       "watch": "Watched: you spectated while your clan's bots played.",
       "quick": "Skipped with Match simulation set to Quick: the result comes from the league report, no server ran.",
-      "forfeit": "Forfeit: the night was left a second time."
+      "forfeit": "Forfeit: the night was left a second time.",
+      "noshow": "No-show: nobody started it within 15 minutes of its time, so the league gave it to the other clan."
     },
     "standIn": "{{name}} played in your place, so it was five against five.",
     "noStandIn": "Nobody was on the bench, so your clan played four against five.",
@@ -365,7 +367,13 @@
       "relegated": "*** the league let the clan back in at the bottom. no more chances",
       "broke": "*** an old member paid off the debt. 'don't make me regret this'",
       "walkout": "*** what's left of the clan is still here. tryouts are open"
-    }
+    },
+    "noShow": "*** {{vs}} waited 15 minutes on the server. forfeit. the admins posted it in the league thread",
+    "scrimFellThrough": "*** the scrim vs {{vs}} never happened. nobody's sure whose fault it was",
+    "moveYes": "np, that works for us",
+    "moveNo": "can't do that time, half our guys work. play it when it's set",
+    "vacationBye": "heading out for {{days}} days. don't disband while i'm gone",
+    "vacationReply": "have fun. we'll be here. probably"
   },
   "events": {
     "scrimStar": {
@@ -1100,6 +1108,68 @@
       "title": "Someone wants out.",
       "text": "{{names}} will leave in the off-season unless things change: a win, minutes, a kind word.",
       "irc": "*** {{names}} changed their away message to 'looking for a team'"
+    },
+    "noShows": {
+      "title": "No-shows count against you.",
+      "text": "{{count}} no-show(s) this career. The league remembers, and so does everyone in #clan.",
+      "irc": "*** someone in the league thread asked if your clan still exists"
     }
+  },
+  "clock": {
+    "title": "Pace",
+    "note": "Play when you like, or on the real clock: match nights at fixed times, like a real league.",
+    "paces": {
+      "own": {
+        "name": "Your own pace",
+        "text": "Nights happen when you play them. Stop for a month, come back, nothing moved."
+      },
+      "realtime": {
+        "name": "Real time",
+        "text": "Match nights on your nights at your time. Miss one and it's a forfeit, the way leagues ran it. Can be switched to your own pace later, never back."
+      }
+    },
+    "nights": "Match nights",
+    "time": "At",
+    "pickNights": "Pick one to three nights a week.",
+    "badgeLost": "Was Real time",
+    "toOwn": "Switch to your own pace",
+    "toOwnAsk": "Switch this career to your own pace? Nights stop having times. The Real time badge goes for good: it can't be switched back.",
+    "toOwnDone": "This career is at your own pace now.",
+    "onNow": "on now",
+    "inDays": "in {{d}} d {{h}} h",
+    "inHours": "in {{h}} h {{m}} min",
+    "inMinutes": "in {{m}} min",
+    "moved": "(moved)",
+    "scrimAnyTime": "Arranged in IRC: play it any time before the match night. If it isn't played when the match night opens, it falls through.",
+    "fellThrough": "It fell through: the match night came first.",
+    "opensAt": "It opens at {{time}}, 15 minutes before. Start it within 15 minutes of its time, or it's a forfeit.",
+    "auto": "Can't make it? Let the bots play it at the time (your bench in your place).",
+    "autoOn": "The bots play it at the time.",
+    "autoOff": "You're playing it yourself.",
+    "askMove": "Ask to move it ({{left}} left this season)",
+    "moveTo": "New time",
+    "ask": "Ask them",
+    "asking": "Asking…",
+    "moveYes": "They said yes. The night moved.",
+    "moveNo": "They said no. It stays where it was (the asking still counts).",
+    "moveRules": "Asked at least three days ahead, three times a season, to a time within a week. The other clan can say no.",
+    "yourNights": "Your nights: {{days}} at {{time}}.",
+    "vacation": "Vacation",
+    "vacationNote": "Announced at least two days ahead. Match nights in it move past it. {{left}} days left this season.",
+    "vacationLine": "Away {{from}} to {{to}}",
+    "from": "From",
+    "to": "To",
+    "takeVacation": "Take the vacation",
+    "vacationSet": "Vacation set. The clan said bye in #clan.",
+    "reminders": "Reminders",
+    "remindersNote": "A desktop notification 30 minutes before each match night and when it starts. Add a Discord webhook to get them on your phone too. The link stays on this computer: exported careers don't carry it.",
+    "discordLink": "Discord webhook link",
+    "discordSave": "Save",
+    "discordSaved": "Reminders go to Discord too.",
+    "discordOn": "Reminders also go to a Discord channel.",
+    "discordOff": "Stop",
+    "discordRemoved": "No more Discord reminders.",
+    "noShows_one": "{{count}} no-show this career.",
+    "noShows_other": "{{count}} no-shows this career."
   }
 }

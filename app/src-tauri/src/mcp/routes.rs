@@ -1365,7 +1365,11 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route == "/api/career/:id/pace" {
         return match b("what").and_then(Value::as_str) {
-            Some("auto") | Some("reschedule") | Some("vacation") => Policy::Change,
+            // (turning it off only gives the night back to the person)
+            Some("auto") if !on("on") => Policy::Change,
+            Some("auto") => Policy::Ask("have the bots play the career's next night on a hidden server at its time".into()),
+            Some("reschedule") => Policy::Ask("ask the other clan to move a career night (it spends one of the season's three asks)".into()),
+            Some("vacation") => Policy::Ask("take a vacation in a Real time career (it spends vacation days and moves the nights in it)".into()),
             Some("own") => Policy::Ask("switch a Real time career to your own pace (the badge goes for good)".into()),
             _ => Policy::Ask("set where a career's reminders are posted on Discord".into()),
         };
@@ -1788,6 +1792,12 @@ mod roles_policy_tests {
     #[test]
     fn career_routes_that_delete_or_start_ask() {
         let none = json!({});
+        // Real time: the bots playing a night, a move, a vacation and leaving Real time ask; only
+        // giving a night back to the person doesn't
+        for body in [json!({"what": "auto", "on": true}), json!({"what": "reschedule"}), json!({"what": "vacation"}), json!({"what": "own"}), json!({"what": "discord"})] {
+            assert!(matches!(policy("POST", "/api/career/c-1/pace", &body), Policy::Ask(_)), "{body} asks");
+        }
+        assert_eq!(policy("POST", "/api/career/c-1/pace", &json!({"what": "auto", "on": false})), Policy::Change);
         for p in ["/api/career/c-1/recordings", "/api/career/c-1/delete", "/api/career/c-1/play", "/api/career/c-1/skip", "/api/career/c-1/consequences", "/api/career/c-1/replay", "/api/career/c-1/transfer", "/api/career/c-1/go-on", "/api/career/c-1/pace"] {
             assert!(matches!(policy("POST", p, &none), Policy::Ask(_)), "{p} asks");
         }
