@@ -18,9 +18,11 @@ export type Player = {
 };
 export type Clan = { id: string; name: string; tag: string; region: string };
 export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };
-export type Round = { w: number; side: string; why: string; clutch: string; vs: number };
-export type Outcome = { score: [number, number]; rounds: number; overtime: boolean; map: string; date: string; teams: [Line[], Line[]]; log: Round[] };
-export type Night = { id: string; kind: "scrim" | "match"; vs: string; map: string; maxrounds: number; playall: boolean; knife: boolean; overtime: boolean; state: "next" | "playing" | "done"; starts: number; result: Outcome | null };
+export type Round = { w: number; side: string; why: string; clutch: string; vs: number; buy?: [number, number] };
+export type Kill = { round: number; t: number; by: string; of: string; at: [number, number, number]; fell: [number, number, number]; hs: boolean; gun: string };
+export type Note = { kind: "keep" | "cost" | "try"; key: string; args: Record<string, unknown>; rounds: number[]; replay: [string, number] | null };
+export type Outcome = { score: [number, number]; rounds: number; overtime: boolean; map: string; date: string; teams: [Line[], Line[]]; log: Round[]; kills?: Kill[]; how?: "play" | "watch" | "skip" | ""; resumed_at?: number; coach?: Note[]; recording?: string | null };
+export type Night = { id: string; kind: "scrim" | "match"; vs: string; map: string; maxrounds: number; playall: boolean; knife: boolean; overtime: boolean; state: "next" | "playing" | "simulating" | "stopped" | "done"; starts: number; how?: string; so_far?: Outcome | null; note?: string; result: Outcome | null };
 export type Message = { n: number; chan: string; who: string; key: string; args: Record<string, unknown>; night: string };
 export type Event = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
 export type Career = {
@@ -39,7 +41,9 @@ export type Career = {
   events: Event[];
 };
 export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
-export type View = { career: Career; you_pos: string; waiting: number; next: { id: string; home: string[]; away: string[] } | null; live: Live | null };
+/** The hidden server playing a skipped night (tools/health.rs progress) */
+export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
+export type View = { career: Career; you_pos: string; sim?: Sim | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[] } | null; live: Live | null };
 export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;

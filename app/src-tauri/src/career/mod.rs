@@ -601,7 +601,10 @@ mod tests {
             let text = std::fs::read_to_string(results.join(file)).unwrap();
             let v: Value = serde_json::from_str(text.trim()).unwrap();
             let text = text.replace(v["id"].as_str().unwrap(), &night::match_id(c, &n));
-            let o = night::parse_result(&text, &night::match_id(c, &n), c, &n).expect("the bench result reads");
+            let mut o = night::parse_result(&text, &night::match_id(c, &n), c, &n).expect("the bench result reads");
+            o.how = "play".into();
+            // (no nav here: the notes that need none)
+            o.coach = coach::notes(&o, &ours(c, &n), &|_| String::new(), None);
             story::after_night(c, &n, &o);
             c.night_mut(id).unwrap().result = Some(o);
             if n.kind == "match" {
@@ -612,6 +615,30 @@ mod tests {
         playing.night_mut("scrim1").unwrap().state = "playing".into();
         playing.night_mut("scrim1").unwrap().starts = 1;
         put("playing", view(&playing, Some(json!({"id": "c-20430-1-scrim1-1", "phase": "live", "round": 7, "maxrounds": 12, "half": 2, "overtime": 0, "score": [4, 3]}))));
+        // skipped: bots playing it on the hidden server, then stopped after seven rounds
+        let mut sim = c.clone();
+        {
+            let n = sim.night_mut("scrim1").unwrap();
+            n.state = "simulating".into();
+            n.how = "skip".into();
+            n.starts = 1;
+        }
+        let live = json!({"id": "c-20430-1-scrim1-1", "phase": "live", "round": 4, "maxrounds": 12, "half": 1, "overtime": 0, "score": [2, 2]});
+        let run = json!({"run": {"kind": "career", "phase": "playing", "detail": "Round 5 of 12: 2 - 2", "error": null}, "active": true, "elapsed": 120, "left": 160, "fraction": 0.4});
+        put("simulating", view(&sim, Some(json!({"live": live, "sim": run}))));
+        {
+            let text = std::fs::read_to_string(results.join("scrim1.json")).unwrap();
+            let v: Value = serde_json::from_str(text.trim()).unwrap();
+            let n = sim.night("scrim1").unwrap().clone();
+            let text = text.replace(v["id"].as_str().unwrap(), &night::match_id(&sim, &n));
+            let mut so = night::parse_so_far(&text, &night::match_id(&sim, &n), &sim, &n).unwrap();
+            so.log.truncate(7);
+            let n = sim.night_mut("scrim1").unwrap();
+            n.state = "stopped".into();
+            n.so_far = Some(so);
+            n.note = "Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.".into();
+        }
+        put("stopped", view(&sim, None));
         play(&mut c, "scrim1", "scrim1.json");
         put("after-scrim", view(&c, None));
         // answered: Squishy's move (moved), Leek's jerseys, and the rest with the first answer

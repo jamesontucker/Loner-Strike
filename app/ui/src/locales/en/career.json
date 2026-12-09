@@ -57,7 +57,31 @@
     "tied": "Tied {{us}} - {{them}}",
     "seeResult": "See the result",
     "allDone": "That's the week. The full season comes in the next part of Career.",
-    "gameOther": "Switch to {{game}} at the top of the app to play this career."
+    "gameOther": "Switch to {{game}} at the top of the app to play this career.",
+    "watch": "Watch",
+    "skip": "Skip: bots play it",
+    "waysNote": "Watch: you spectate in the game and {{bench}} plays for you. Skip: your five play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
+    "watchStarted": "The game is starting. You watch; the match starts by itself.",
+    "skipStarted": "Your five are playing it on a hidden server.",
+    "skipStarting": "Starting the bots…",
+    "watching": "Being watched now",
+    "watchInGame": "Watch it in the game. The result comes here by itself.",
+    "simulating": "Bots are playing it ({{speed}}x)",
+    "simPreparing": "Getting the hidden server ready",
+    "simNote": "It stops if you start the game or one of your servers, and goes on from its last round later.",
+    "stop": "Stop",
+    "stopping": "Stopping…",
+    "stopAsked": "Stopping. It keeps the rounds played so far.",
+    "stoppedAt": "Stopped after round {{round}} at {{us}} - {{them}}.",
+    "goOnNote": "It goes on from there, the way leagues did after a crash: the score and sides kept, everyone at $4,500 for the first round back.",
+    "goOnPlay": "Go on: play",
+    "startOver": "Start it over",
+    "startOverAsk": "Start this night over from 0 - 0? The rounds played so far are dropped.",
+    "how": {
+      "watch": "You watched it.",
+      "skip": "Your bots played it while you were away."
+    },
+    "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here."
   },
   "lineup": {
     "title": "Tonight's five",
@@ -175,7 +199,19 @@
     "nothingChanged": "Nobody took anything from it. Yet.",
     "toLocker": "Open the Locker room",
     "back": "Back to the week",
-    "you": "you"
+    "you": "you",
+    "coach": "Coach's notes",
+    "coachKind": {
+      "keep": "Keep doing this",
+      "cost": "This cost you",
+      "try": "Try this next time"
+    },
+    "coachRounds": "Rounds {{rounds}}",
+    "coachNone": "Nothing stood out enough for a note this time.",
+    "watchReplay": "Watch in Replay",
+    "opening": "Opening…",
+    "noRecordingNow": "The recording isn't in the recordings folder anymore.",
+    "notRecorded": "Nights you play or watch aren't recorded for Replay yet; skipped nights are."
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
@@ -240,8 +276,14 @@
         "1": "sunday is going to be easy"
       },
       "choices": {
-        "0": { "label": "that was disgusting. do it again sunday", "reply": "already practicing the face i make" },
-        "1": { "label": "its a scrim. sunday counts", "reply": "ok. wow. ok" }
+        "0": {
+          "label": "that was disgusting. do it again sunday",
+          "reply": "already practicing the face i make"
+        },
+        "1": {
+          "label": "its a scrim. sunday counts",
+          "reply": "ok. wow. ok"
+        }
       }
     },
     "scrimWorst": {
@@ -250,9 +292,18 @@
         "1": "my mouse was on the wrong pad. its a long story"
       },
       "choices": {
-        "0": { "label": "happens. scrims are for that", "reply": "thanks. buying a new pad. or finding the right one" },
-        "1": { "label": "fix it before sunday", "reply": "yeah. ok" },
-        "2": { "label": "{{star}} carried you. say thanks", "reply": "thanks {{star}}. i guess" }
+        "0": {
+          "label": "happens. scrims are for that",
+          "reply": "thanks. buying a new pad. or finding the right one"
+        },
+        "1": {
+          "label": "fix it before sunday",
+          "reply": "yeah. ok"
+        },
+        "2": {
+          "label": "{{star}} carried you. say thanks",
+          "reply": "thanks {{star}}. i guess"
+        }
       }
     },
     "move": {
@@ -262,8 +313,14 @@
         "2": "its her grandma i cant pick up and yell again"
       },
       "choices": {
-        "0": { "label": "moved. tell grandma hi", "reply": "grandma says rush b" },
-        "1": { "label": "we need a sub then. ethan plays", "reply": "ok. ill listen on the radio i guess" }
+        "0": {
+          "label": "moved. tell grandma hi",
+          "reply": "grandma says rush b"
+        },
+        "1": {
+          "label": "we need a sub then. ethan plays",
+          "reply": "ok. ill listen on the radio i guess"
+        }
       }
     },
     "poach": {
@@ -272,8 +329,14 @@
         "1": "they have jerseys"
       },
       "choices": {
-        "0": { "label": "we will get jerseys. $20 from the fund", "reply": "ok but i want number 69" },
-        "1": { "label": "good luck man", "reply": "oh. i thought youd say no" }
+        "0": {
+          "label": "we will get jerseys. $20 from the fund",
+          "reply": "ok but i want number 69"
+        },
+        "1": {
+          "label": "good luck man",
+          "reply": "oh. i thought youd say no"
+        }
       }
     },
     "afterWin": {
@@ -283,8 +346,14 @@
         "2": "now there is a clan tag on the fridge"
       },
       "choices": {
-        "0": { "label": "official member. make it permanent", "reply": "there are tears. mine" },
-        "1": { "label": "lol gg", "reply": "gg" }
+        "0": {
+          "label": "official member. make it permanent",
+          "reply": "there are tears. mine"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
       }
     },
     "afterLoss": {
@@ -294,9 +363,18 @@
         "2": "we play 4v5 every round he does that"
       },
       "choices": {
-        "0": { "label": "{{blamed}}, slow down sunday", "reply": "thank you. justice" },
-        "1": { "label": "you trade him then. thats your job", "reply": "wow. ok. wow" },
-        "2": { "label": "both of you, go eat something", "reply": "...i did skip dinner" }
+        "0": {
+          "label": "{{blamed}}, slow down sunday",
+          "reply": "thank you. justice"
+        },
+        "1": {
+          "label": "you trade him then. thats your job",
+          "reply": "wow. ok. wow"
+        },
+        "2": {
+          "label": "both of you, go eat something",
+          "reply": "...i did skip dinner"
+        }
       }
     },
     "rivalTaunt": {
@@ -305,8 +383,14 @@
         "1": "basement heroes lol. more like daycare"
       },
       "choices": {
-        "0": { "label": "gg. rematch next month?", "reply": "we'll see. maybe. probably not" },
-        "1": { "label": "your whole team is bots", "reply": "so is yours, they're just worse" }
+        "0": {
+          "label": "gg. rematch next month?",
+          "reply": "we'll see. maybe. probably not"
+        },
+        "1": {
+          "label": "your whole team is bots",
+          "reply": "so is yours, they're just worse"
+        }
       }
     }
   },
@@ -353,5 +437,14 @@
   },
   "errors": {
     "unreachable": "Loner-Strike didn't answer. Is the app still running?"
+  },
+  "coach": {
+    "keepOpenings": "{{name}} won {{won}} opening duels and lost {{lost}}. Let them go first.",
+    "keepSide": "You won {{won}} of {{of}} rounds on {{side}}. Whatever you did there, it works.",
+    "keepBest": "{{name}} went {{k}}-{{d}}. Build around that.",
+    "costPlace": "{{count}} of your {{deaths}} deaths came at {{place}}. They know you're there.",
+    "costOpenings": "You lost {{lost}} of {{of}} opening duels, {{count}} of them {{name}}'s. You played most rounds a man down.",
+    "tryTiming": "On their T side, their first kill came at {{place}} between {{from}} and {{to}}, in {{count}} of {{of}} rounds. Be there with two before then.",
+    "tryForce": "You forced {{count}} times and lost every one. Save, and buy together the round after."
   }
 }

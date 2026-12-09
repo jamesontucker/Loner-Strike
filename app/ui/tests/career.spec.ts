@@ -27,12 +27,14 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path === "/api/career") return now === "none" ? { careers: [] } : list;
       if (path === "/api/career/new") return (now = "fresh"), views.fresh;
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
+      if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
+      if (path.endsWith("/stop")) return { ok: true };
       if (path.endsWith("/answer")) return (now = "answered"), views.answered;
       return views[now];
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "after-scrim", "answered", "after-match"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -68,7 +70,7 @@ test("playing a night: it starts the game, then shows the live score", async ({ 
   const play = page.locator(".career-night").first().getByRole("button", { name: "Play it in the game" });
   await play.click();
   await expect(page.locator(".career-playing")).toContainText("Round 8 of 12: 4 - 3");
-  expect(c.posts).toEqual([["/api/career/c-20430-1/play", { night: "scrim1", lang: expect.any(String) }]]);
+  expect(c.posts).toEqual([["/api/career/c-20430-1/play", { night: "scrim1", how: "play", resume: false, lang: expect.any(String) }]]);
   await expect(page.locator(".career-playing")).toContainText("Finish it in the game");
   await shot(page, "playing");
 });
@@ -137,4 +139,57 @@ test("Play links back to the career", async ({ page }) => {
   await expect(page.locator(".continue-career")).toContainText("Continue your career: Basement Heroes, Spring 2004 week 1");
   await page.locator(".continue-career").getByRole("button", { name: "Open Career" }).click();
   await expect(page.getByRole("heading", { name: "Basement Heroes", level: 1 })).toBeVisible();
+});
+
+test("skip: bots play it on a hidden server, with its progress and Stop", async ({ page }) => {
+  const c = career(VIEWS(), "fresh");
+  const { errors } = await open(page, { section: "career", handle: c.handle });
+  const night = page.locator(".career-night").first();
+  // the three ways, and who plays for you
+  await expect(night.getByRole("button", { name: "Play it in the game" })).toBeVisible();
+  await expect(night.getByRole("button", { name: "Watch" })).toBeVisible();
+  await expect(night.locator(".career-ways-note")).toContainText("Ethan007 plays for you");
+  await night.getByRole("button", { name: "Skip: bots play it" }).click();
+  await expect(night).toContainText("Bots are playing it (3x)");
+  await expect(night.locator(".career-live-score")).toHaveText("Round 5 of 12: 2 - 2");
+  await expect(night.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "40");
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/skip", { night: "scrim1", resume: false }]);
+  await shot(page, "simulating");
+  await night.getByRole("button", { name: "Stop" }).click();
+  await expect.poll(() => c.posts.map(([p]) => p)).toContain("/api/career/c-20430-1/stop");
+  expect(errors).toEqual([]);
+});
+
+test("a stopped night goes on from its last round, or starts over", async ({ page }) => {
+  const c = career(VIEWS(), "stopped");
+  await open(page, { section: "career", handle: c.handle });
+  const night = page.locator(".career-night").first();
+  await expect(night).toContainText("Stopped after round 7");
+  await expect(night).toContainText("Close the game first");
+  await shot(page, "stopped");
+  await night.getByRole("button", { name: "Go on: play" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/play", { night: "scrim1", how: "play", resume: true, lang: expect.any(String) }]);
+});
+
+test("watch: you spectate, the bench plays", async ({ page }) => {
+  const c = career(VIEWS(), "fresh");
+  await open(page, { section: "career", handle: c.handle });
+  await page.locator(".career-night").first().getByRole("button", { name: "Watch" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/play", { night: "scrim1", how: "watch", resume: false, lang: expect.any(String) }]);
+});
+
+test("the coach's notes on the result", async ({ page }) => {
+  const views = VIEWS();
+  const c = career(views, "after-match");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Last result").click();
+  const notes = views["after-match"].career.nights[1].result.coach;
+  expect(notes.length).toBeGreaterThan(0);
+  await expect(page.locator(".career-note")).toHaveCount(notes.length);
+  await expect(page.locator(".career-note .career-note-kind").first()).toHaveText(/Keep doing this|This cost you|Try this next time/);
+  // a night you played isn't recorded for Replay (yet): said, and no Watch in Replay
+  await expect(page.getByRole("button", { name: "Watch in Replay" })).toHaveCount(0);
+  await expect(page.locator(".career-coach-note")).toBeVisible();
 });

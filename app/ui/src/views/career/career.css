@@ -146,3 +146,18 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
   .career-boards { grid-template-columns: 1fr; }
   .career-board { display: block; overflow-x: auto; }
 }
+
+/* Slice 2: the ways to play a night, the bots playing one, the coach */
+.career-ways { margin-top: 2px; }
+.career-ways-note { font-size: 13px; }
+.career-sim-bar { width: 100%; height: 8px; background: var(--line); box-shadow: var(--sunken); border-radius: 2px; overflow: hidden; }
+.career-sim-bar > span { display: block; height: 100%; background: var(--ok); }
+.career-coach { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.career-note { display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--bone-faint); }
+.career-note p { margin: 0; }
+.career-note.keep { border-top-color: var(--ok); }
+.career-note.cost { border-top-color: var(--weak); }
+.career-note.try { border-top-color: var(--signal); }
+.career-note-kind { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--bone-dim); }
+.career-note .btn { align-self: flex-start; }
+.career-coach-note { margin-top: 8px; font-size: 13px; }

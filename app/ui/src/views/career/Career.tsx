@@ -3,11 +3,12 @@
 // Locker room (the clan's IRC, events you answer, what people remember) and the last result.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getJson, isAbort, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
+import { useNav } from "../../store";
 import { gameLanguage, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
 type Tab = "week" | "locker" | "result";
@@ -85,7 +86,7 @@ export default function Career() {
     void loadOne();
   }, [id, loadOne]);
   // a night being played: its score and its result come in by themselves
-  const playing = !!view?.career.nights.some((n) => n.state === "playing");
+  const playing = !!view?.career.nights.some((n) => n.state === "playing" || n.state === "simulating");
   useEffect(() => {
     const timer = setInterval(() => !document.hidden && void loadOne(), playing ? 3000 : 20000);
     return () => clearInterval(timer);
@@ -220,7 +221,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         <SectionHead title={t("tabs.week")} />
         <div className="career-nights">
           {c.nights.map((n) => (
-            <NightCard key={n.id} c={c} n={n} isNext={n === next} live={n.state === "playing" ? view.live : null} waiting={view.waiting} setView={setView} openTab={openTab} />
+            <NightCard key={n.id} c={c} n={n} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
           ))}
         </div>
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
@@ -234,24 +235,51 @@ function rulesLine(n: Night) {
   return n.playall ? tr("career:night.rulesScrim", { rounds: n.maxrounds }) : tr("career:night.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
 }
 
-function NightCard({ c, n, isNext, live, waiting, setView, openTab }: { c: CareerData; n: Night; isNext: boolean; live: Live | null; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
+function NightCard({ c, n, isNext, live, sim, speed, waiting, setView, openTab }: { c: CareerData; n: Night; isNext: boolean; live: Live | null; sim: Sim | null; speed: number; waiting: number; setView: (v: View) => void; openTab: (t: Tab) => void }) {
   const { t } = useT("career");
   const toast = useToast();
+  const ask = useConfirm();
   const { run, busy } = useActions();
   const { state } = useGameState();
   const gameOpen = !!state && (state.online || !!state.game_open);
   const vs = c.others.find((o) => o.id === n.vs);
-  const key = `career:play:${c.id}`;
-  const play = () =>
+  const key = `career:start:${c.id}`;
+  const starting = busy(key);
+  /** play or watch in the game, or skip (bots on a hidden server); a stopped night goes on or starts over */
+  const start = (how: "play" | "watch" | "skip", resume = false) =>
     run(key, async () => {
-      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/play`, { night: n.id, lang: gameLanguage() }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const path = how === "skip" ? "skip" : "play";
+      const body = how === "skip" ? { night: n.id, resume } : { night: n.id, how, resume, lang: gameLanguage() };
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/${path}`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       setView(r);
-      toast(t("night.started"));
-    }, t("night.starting"));
+      toast(how === "skip" ? t("night.skipStarted") : how === "watch" ? t("night.watchStarted") : t("night.started"));
+    }, how === "skip" ? t("night.skipStarting") : t("night.starting"));
+  const stop = () =>
+    run(`career:stop:${c.id}`, async () => {
+      const r = await postJson<{ ok: boolean; error?: string }>(`/api/career/${encodeURIComponent(c.id)}/stop`).catch(() => ({ ok: false, error: t("errors.unreachable") }));
+      if (failed(r)) toast(r.error, true);
+      else toast(t("night.stopAsked"));
+    }, t("night.stopping"));
+  const startOver = async () => {
+    if (!(await ask(t("night.startOverAsk"), { ok: t("night.startOver") }))) return;
+    await start("play");
+  };
   const r = n.result;
   const score = r ? { us: r.score[0], them: r.score[1] } : null;
   const outcome = score ? (score.us > score.them ? "won" : score.us < score.them ? "lost" : "tied") : null;
+  // who plays in your place when you watch or skip
+  const bench = c.players.find((p) => p.clan === c.clan.id && p.bench);
+  const so = n.so_far;
+  const soScore = so ? so.log.reduce((s, x) => (x.w === 0 ? [s[0] + 1, s[1]] : x.w === 1 ? [s[0], s[1] + 1] : s), [0, 0]) : null;
+  /** Play, Watch and Skip (resume: going on from a stop) */
+  const ways = (resume: boolean) => (
+    <div className="row career-ways">
+      <BusyButton className="btn primary career-big" busy={starting} label={resume ? t("night.goOnPlay") : t("night.playIt")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => start("play", resume)} />
+      <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("watch", resume)}>{t("night.watch")}</button>
+      <button className="btn" disabled={!ON_THIS_COMPUTER || starting} onClick={() => start("skip", resume)}>{t("night.skip")}</button>
+    </div>
+  );
   return (
     <article className={`panel career-night ${n.state}${isNext ? " next" : ""}`} aria-label={`${t(`night.${n.kind}`)} ${t("night.vs", { clan: vs?.name ?? n.vs })}`}>
       <div className="career-night-top">
@@ -269,21 +297,48 @@ function NightCard({ c, n, isNext, live, waiting, setView, openTab }: { c: Caree
       {n.state === "done" && score && outcome && (
         <>
           <p className={`career-score ${outcome}`}>{t(`night.${outcome}`, score)}</p>
+          {r?.how && r.how !== "play" && <p className="muted">{t(`night.how.${r.how}`)}</p>}
           <button className="btn" onClick={() => openTab("result")}>{t("night.seeResult")}</button>
         </>
       )}
       {n.state === "playing" && (
         <div className="career-playing" aria-live="polite">
-          <p className="career-live-tag">{t("night.playing")}</p>
+          <p className="career-live-tag">{n.how === "watch" ? t("night.watching") : t("night.playing")}</p>
           {live && live.phase === "live" ? <p className="career-live-score">{t("night.liveScore", { round: live.round + 1, max: live.maxrounds, us: live.score[0], them: live.score[1] })}</p> : live ? <p>{t("night.liveWarmup")}</p> : null}
           {gameOpen ? (
-            <p className="muted">{t("night.playInGame")}</p>
+            <p className="muted">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>
           ) : (
             <>
               <p className="career-warn">{t("night.noResult")}</p>
-              <BusyButton className="btn primary" busy={busy(key)} label={t("night.playAgain")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={play} />
+              <BusyButton className="btn primary" busy={starting} label={t("night.playAgain")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => start(n.how === "watch" ? "watch" : "play")} />
             </>
           )}
+        </div>
+      )}
+      {n.state === "simulating" && (
+        <div className="career-playing" aria-live="polite">
+          <p className="career-live-tag">{t("night.simulating", { speed })}</p>
+          {live && live.phase === "live" ? (
+            <p className="career-live-score">{t("night.liveScore", { round: live.round + 1, max: live.maxrounds, us: live.score[0], them: live.score[1] })}</p>
+          ) : (
+            <p>{sim?.run.detail || t("night.simPreparing")}</p>
+          )}
+          {sim && sim.active && (
+            <div className="career-sim-bar" role="progressbar" aria-label={t("night.simulating", { speed })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((sim.fraction ?? 0) * 100)}>
+              <span style={{ width: `${Math.round((sim.fraction ?? 0) * 100)}%` }} />
+            </div>
+          )}
+          <p className="muted">{t("night.simNote")}</p>
+          <BusyButton className="btn" busy={busy(`career:stop:${c.id}`)} label={t("night.stop")} busyLabel={t("night.stopping")} onClick={stop} />
+        </div>
+      )}
+      {n.state === "stopped" && so && soScore && (
+        <div className="career-play">
+          <p className="career-warn">{t("night.stoppedAt", { round: so.log.length, us: soScore[0], them: soScore[1] })}</p>
+          {n.note && <p className="muted">{n.note}</p>}
+          <p className="muted">{t("night.goOnNote")}</p>
+          {ways(true)}
+          <button className="link inline" disabled={starting} onClick={startOver}>{t("night.startOver")}</button>
         </div>
       )}
       {n.state === "next" && isNext && (
@@ -295,8 +350,10 @@ function NightCard({ c, n, isNext, live, waiting, setView, openTab }: { c: Caree
             </>
           ) : (
             <>
+              {n.note && <p className="career-warn">{n.note}</p>}
               <p className="muted">{t("night.playNote")}</p>
-              <BusyButton className="btn primary career-big" busy={busy(key)} label={t("night.playIt")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={play} />
+              {ways(false)}
+              <p className="muted career-ways-note">{bench ? t("night.waysNote", { speed, bench: bench.name }) : t("night.waysNoteNoBench", { speed })}</p>
             </>
           )}
         </div>
@@ -578,6 +635,7 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
           </div>
         )}
       </section>
+      <Coach notes={r.coach ?? []} recording={r.recording ?? null} how={r.how ?? "play"} />
       <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} />
       <section>
         <SectionHead title={t("result.board")} />
@@ -599,6 +657,42 @@ function Result({ c, openTab }: { c: CareerData; openTab: (t: Tab) => void }) {
         )}
       </section>
     </div>
+  );
+}
+
+/** The coach's three notes (career/coach.rs), each with its rounds, and the moment in Replay
+ *  when the night was recorded */
+function Coach({ notes, recording, how }: { notes: Note[]; recording: string | null; how: string }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const go = useNav((s) => s.go);
+  const watch = (n: Note, i: number) =>
+    run(`career:replay:${i}`, async () => {
+      const r = await getJson<{ recordings?: { id: string; file: string }[] }>("/api/tools/recordings").catch(() => null);
+      const rid = r?.recordings?.find((x) => x.file === n.replay![0] || x.file.endsWith(`/${n.replay![0]}`) || x.file.endsWith(`\\${n.replay![0]}`))?.id;
+      if (!rid) return toast(t("result.noRecordingNow"), true);
+      go("tools", `replay:${rid}@${n.replay![1].toFixed(1)}`);
+    }, t("result.opening"));
+  return (
+    <section>
+      <SectionHead title={t("result.coach")} />
+      {notes.length ? (
+        <ol className="career-coach">
+          {notes.map((n, i) => (
+            <li key={i} className={`panel career-note ${n.kind}`}>
+              <span className="career-note-kind">{t(`result.coachKind.${n.kind}`)}</span>
+              <p>{t(n.key, n.args as Record<string, string>)}</p>
+              {n.rounds.length > 0 && <p className="muted">{t("result.coachRounds", { rounds: n.rounds.join(", ") })}</p>}
+              {n.replay && ON_THIS_COMPUTER && <BusyButton className="btn small" busy={busy(`career:replay:${i}`)} label={t("result.watchReplay")} busyLabel={t("result.opening")} onClick={() => watch(n, i)} />}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="panel muted">{t("result.coachNone")}</p>
+      )}
+      {!recording && how !== "skip" && <p className="muted career-coach-note">{t("result.notRecorded")}</p>}
+    </section>
   );
 }
 
