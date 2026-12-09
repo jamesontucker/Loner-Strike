@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getJson, isAbort, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
 import { useNav } from "../../store";
-import { fmtDate, gameLanguage, tr, useT } from "../../i18n";
+import { fmtDate, gameLanguage, hasText, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
@@ -101,9 +101,9 @@ export default function Career() {
   }, [view]);
 
   /** a new career: the pre-made clan, or your own (the creation form's answers) */
-  const start = (own?: NewClan | { roster: string }, opts: StartOpts = { consequences: "standard", pace: "own" }) =>
+  const start = (own?: StartWith, opts: StartOpts = { consequences: "standard", pace: "own" }) =>
     run("career:new", async () => {
-      const body = { ...(!own ? {} : "roster" in own ? { kind: "roster", roster: own.roster } : { kind: "own", ...own }), ...opts };
+      const body = { ...(!own ? {} : "roster" in own ? { kind: "roster", roster: own.roster } : "takeover" in own ? { kind: "takeover", clan: own.takeover } : { kind: "own", ...own }), ...opts };
       const r = await postJson<View | { ok: false; error: string }>("/api/career/new", body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.started"));
@@ -172,6 +172,8 @@ export default function Career() {
   );
 }
 
+type StartWith = NewClan | { roster: string } | { takeover: string };
+type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
 type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number };
 type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
 const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
@@ -179,7 +181,7 @@ const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru
 
 /** The first page: start with Basement Heroes, or make your own clan (name, tag and its style,
  *  home region, crest colors) and hold tryouts */
-function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: { start: (own?: NewClan | { roster: string }, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void; fallen: Summary[]; open: (id: string) => void }) {
+function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: { start: (own?: StartWith, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void; fallen: Summary[]; open: (id: string) => void }) {
   const { t } = useT("career");
   const [level, setLevel] = useState("standard");
   const [pace, setPace] = useState("own");
@@ -187,7 +189,11 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
   const [time, setTime] = useState("19:30");
   const minute = (() => { const [h, m] = time.split(":").map(Number); return (h || 0) * 60 + (m || 0); })();
   const paceOk = pace === "own" || (nights.length >= 1 && nights.length <= 3);
-  const start = (own?: NewClan | { roster: string }) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute } : { consequences: level, pace });
+  const [world, setWorld] = useState<TakeOption[] | null>(null);
+  useEffect(() => {
+    getJson<{ clans: TakeOption[] }>("/api/career/world").then((r) => setWorld(Array.isArray(r?.clans) ? r.clans : [])).catch(() => setWorld([]));
+  }, []);
+  const start = (own?: StartWith) => paceOk && begin(own, pace === "realtime" ? { consequences: level, pace, nights, minute } : { consequences: level, pace });
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
@@ -295,6 +301,27 @@ function FirstTime({ start: begin, importCareer, busy, cancel, fallen, open }: {
           </div>
         </section>
       </div>
+      <section className="career-takeover">
+        <SectionHead title={t("takeover.title")} note={t("takeover.note")} />
+        {!world ? <Skeleton rows={3} /> : (
+          <div className="career-take-list">
+            {world.filter((o) => !o.premade).map((o) => (
+              <article key={o.id} className={`panel career-take goal-${o.goal}`}>
+                <div className="career-take-top">
+                  <Crest tag={o.tag} />
+                  <div>
+                    <h3>{o.name}</h3>
+                    <p className="muted">{t("takeover.rank", { rank: o.rank, strength: Math.round(o.strength) })} · {t(`takeover.styles.${o.style}`)}</p>
+                  </div>
+                </div>
+                <p><b>{t(`takeover.goals.${o.goal}.label`)}</b> {t(`takeover.goals.${o.goal}.text`)}</p>
+                <p className="muted">{t("takeover.stars", { stars: o.stars.map((p) => `${p.name} (${t(`lineup.pos.${p.pos}`)}, ${t("lineup.aim")} ${p.aim})`).join(", ") })}</p>
+                <BusyButton className="btn" busy={busy} label={t("takeover.take", { name: o.name })} busyLabel={t("first.starting")} disabled={!paceOk} onClick={() => start({ takeover: o.id })} />
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
       {fallen.length > 0 && (
         <section className="career-graveyard">
           <SectionHead title={t("fate.graveyard")} note={t("fate.graveyardNote")} />
@@ -942,7 +969,7 @@ function Person({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View
       <h3>{p.name}</h3>
       {!ours && <p className="muted">{p.grudge ? t("kick.nowIn", { clan: c.others.find((o) => o.id === p.clan)?.name ?? p.clan }) : t("kick.left")}</p>}
       <p className="career-pos">{t(`lineup.pos.${p.pos}`)}</p>
-      <p className="muted">{t(`bios.${p.id}`)}</p>
+      {hasText(`bios.${p.id}`, "career") && <p className="muted">{t(`bios.${p.id}`)}</p>}
       <p className="career-player-feel"><span>{t("lineup.feel")}</span> <Mood feel={p.feel} /></p>
       <p className="career-player-feel"><span>{t("lineup.morale")}</span> <Mood feel={p.morale} /></p>
       <h4>{t("locker.remembers", { name: p.name })}</h4>
@@ -1234,6 +1261,14 @@ function League({ view, setView }: { view: View; setView: (v: View) => void }) {
     }, t("ladder.starting"));
   return (
     <div className="stack career-league">
+      {view.takeover?.goal && (
+        <section className="panel career-expect">
+          <p><b>{t("takeover.expects")}</b> {t(`takeover.goals.${view.takeover.goal}.label`)} {t(`takeover.goals.${view.takeover.goal}.text`)}</p>
+          {(view.takeover.judged ?? []).map((j) => (
+            <p key={j.season} className="muted">{t(j.met ? "takeover.judgedMet" : "takeover.judgedMissed", { season: t(`seasons.${j.season.split("-")[0]}`), year: j.season.split("-")[1], goal: t(`takeover.goals.${j.goal}.label`) })}</p>
+          ))}
+        </section>
+      )}
       {s.ended && (
         <section className={`panel career-ended ${s.ended}`}>
           <p>{t(`league.ended.${s.ended}`, { league: s.name })}</p>

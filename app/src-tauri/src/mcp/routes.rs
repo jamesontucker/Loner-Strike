@@ -174,6 +174,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/scrim"),
     ("GET", "/api/career"),
     ("POST", "/api/career/new"),
+    ("GET", "/api/career/world"),
     ("GET", "/api/career/:id"),
     ("POST", "/api/career/:id/answer"),
     ("POST", "/api/career/:id/play"),

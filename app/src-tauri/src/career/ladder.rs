@@ -71,7 +71,8 @@ const POS: &[&str] = &["entry", "awp", "support", "lurk", "anchor"];
 /// A division's seven clans: the ones made before, else seven new ones (with their players)
 pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
     if division == "open" {
-        return world::LEAGUE.iter().map(|s| s.id.to_string()).collect();
+        // (a clan you took over is you: Basement Heroes plays in its place, takeover.rs)
+        return world::LEAGUE.iter().map(|s| if s.id == c.clan.id { world::HOME.id.to_string() } else { s.id.to_string() }).collect();
     }
     let have: Vec<String> = c.others.iter().filter(|o| o.extra.get("division").and_then(|v| v.as_str()) == Some(division)).map(|o| o.id.clone()).collect();
     if have.len() >= 7 {
@@ -206,7 +207,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         }
     }
     c.extra.remove("joining");
-    let rival = if next == "open" {
+    let rival = if next == "open" && world::RIVAL.id != c.clan.id {
         world::RIVAL.id.to_string()
     } else {
         // (the strongest of them)

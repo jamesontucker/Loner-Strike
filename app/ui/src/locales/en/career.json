@@ -727,7 +727,9 @@
     "youCarried": "You dropped {{k}} on {{vsName}}. The boss can play",
     "kickedMate": "You kicked {{name}}, his duo",
     "kickedTold": "You kicked him out. At least you told him",
-    "kickedUntold": "You kicked him out by changing the topic"
+    "kickedUntold": "You kicked him out by changing the topic",
+    "goalMet": "The season met what the clan expected",
+    "goalMissed": "The season fell short of what the clan expected"
   },
   "errors": {
     "unreachable": "Loner-Strike didn't answer. Is the app still running?"
@@ -1203,6 +1205,67 @@
         "0": "can't wait for {{map}}. i know every call you're about to make",
         "1": "still running the same stuff? we'll be ready",
         "2": "tell your entry i said hi. he still peeks the same corner"
+      }
+    }
+  },
+  "takeover": {
+    "title": "Or take over a clan",
+    "note": "Become the captain of a clan already in the league. Each comes with what its players expect from you.",
+    "rank": "No. {{rank}} on paper (strength {{strength}})",
+    "styles": {
+      "rush": "rushers",
+      "awp": "AWP-heavy",
+      "slow": "slow defaults",
+      "fakes": "fake-happy",
+      "plain": "by the book"
+    },
+    "goals": {
+      "win": {
+        "label": "Top team.",
+        "text": "Expectations: win the league."
+      },
+      "playoffs": {
+        "label": "Middle of the table.",
+        "text": "Expectations: make the playoffs."
+      },
+      "surprise": {
+        "label": "Regional underdog.",
+        "text": "Expectations: beat somebody you shouldn't."
+      },
+      "notLast": {
+        "label": "Struggling.",
+        "text": "Expectations: don't finish last."
+      }
+    },
+    "stars": "Best players: {{stars}}",
+    "take": "Take over {{name}}",
+    "expects": "This season the clan expects:",
+    "judgedMet": "{{season}} {{year}}: {{goal}} Met it.",
+    "judgedMissed": "{{season}} {{year}}: {{goal}} Missed it.",
+    "irc": {
+      "joined": "*** you are now the captain of {{clan}}",
+      "wary": "so you're the new guy running things. we'll see",
+      "hello": {
+        "0": "welcome. don't change the strats too much pls",
+        "1": "hey captain. when's practice"
+      },
+      "goal": {
+        "win": "*** topic: new captain. same goal: WIN THE LEAGUE",
+        "playoffs": "*** topic: new captain. top four or bust",
+        "surprise": "*** topic: new captain. let's ruin someone's season",
+        "notLast": "*** topic: new captain. just don't finish last ok"
+      },
+      "met": {
+        "win": "we did it. told you we'd win it",
+        "playoffs": "playoffs. that's what we said",
+        "surprise": "nobody saw that coming. we did",
+        "notLast": "not last! small wins"
+      },
+      "missed": {
+        "win": "we were supposed to WIN. what happened",
+        "playoffs": "no playoffs. this isn't good enough",
+        "surprise": "we didn't beat anybody good. again",
+        "notLast": "last. great. just great"
       }
     }
   }

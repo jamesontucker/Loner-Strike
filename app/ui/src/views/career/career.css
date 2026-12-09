@@ -321,3 +321,16 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-kick { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .career-kick p { margin: 0; }
 .career-person .link.danger { color: var(--danger); align-self: flex-start; margin-top: 10px; }
+
+/* Taking over a clan (takeover.rs) */
+.career-takeover { margin-top: 24px; }
+.career-take-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.career-take { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--line); }
+.career-take.goal-win { border-top-color: var(--signal); }
+.career-take.goal-notLast { border-top-color: var(--danger); }
+.career-take p { margin: 0; line-height: 1.4; }
+.career-take .btn { align-self: flex-start; }
+.career-take-top { display: flex; gap: 10px; align-items: center; }
+.career-take-top h3 { margin: 0; }
+.career-expect { border-left: 4px solid var(--signal); }
+.career-expect p { margin: 0 0 4px; }

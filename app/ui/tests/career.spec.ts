@@ -47,7 +47,8 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
         views[now] = v;
         return b.what === "reschedule" ? { ...v, agreed: false } : v;
       }
-      if (path === "/api/career/new") return (now = (body as { kind?: string })?.kind === "own" ? "own-new" : "fresh"), views[now];
+      if (path === "/api/career/world") return fixture("world");
+      if (path === "/api/career/new") return (now = (body as { kind?: string })?.kind === "own" ? "own-new" : (body as { kind?: string })?.kind === "takeover" ? "takeover" : "fresh"), views[now];
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
       if (path.endsWith("/stop")) return { ok: true };
@@ -75,7 +76,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -651,4 +652,25 @@ test("kicking a clan member from the Locker room: how he finds out, then he's ba
   await expect(page.locator(".career-irc-log")).toContainText("i know how you play");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "kick-revenge");
+});
+
+test("take over a clan: the league's clans with what they expect, then Night Shift is yours", async ({ page }) => {
+  const c = career(VIEWS(), "none");
+  await open(page, { section: "career", handle: c.handle });
+  const cards = page.locator(".career-take");
+  await expect(cards).toHaveCount(7);
+  const ns = cards.filter({ hasText: "Night Shift" });
+  await expect(ns).toContainText("Expectations:");
+  await expect(ns).toContainText("Best players:");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "takeover-pick");
+  await ns.getByRole("button", { name: "Take over Night Shift" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own" }]);
+  await expect(page.getByRole("heading", { name: "Night Shift", level: 1 })).toBeVisible();
+  await tab(page, "League").click();
+  await expect(page.locator(".career-expect")).toContainText("This season the clan expects:");
+  await tab(page, "Locker room").click();
+  await expect(page.locator(".career-irc-log")).toContainText("you are now the captain of Night Shift");
+  await shot(page, "takeover-locker");
 });

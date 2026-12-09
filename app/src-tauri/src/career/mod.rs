@@ -39,6 +39,7 @@ pub mod tryouts;
 pub mod worlds;
 pub mod save;
 pub mod story;
+pub mod takeover;
 pub mod talk;
 pub mod world;
 
@@ -170,11 +171,12 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         json!({"keep": keep, "cap_mb": cap, "count": k.len(), "mb": (k.iter().map(|x| x.2).sum::<u64>() as f64 / 1048576.0 * 10.0).round() / 10.0})
     };
     let fate = consequences::view(&save::dir(&c.id), c);
+    let takeover_v = takeover::taken_over(c).then(|| json!({"goal": takeover::goal(c), "judged": c.extra["takeover"]["judged"].clone()}));
     let mut clock = pace::view(c, now());
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "consequences": fate, "clock": clock, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -686,6 +688,13 @@ async fn blocking<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> 
     tokio::task::spawn_blocking(f).await.expect("career task")
 }
 
+/// The clans a new career could take over (a fresh world's league, the strongest first)
+async fn api_world(State(st): State<Shared>) -> Reply {
+    let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
+    let fresh = new_career("c-world", &game, now());
+    ok(json!({"clans": takeover::options(&fresh)}))
+}
+
 async fn api_list() -> Reply {
     let list = blocking(|| save::list_in(&save::root())).await;
     ok(json!({"careers": list.iter().map(summary).collect::<Vec<_>>()}))
@@ -703,6 +712,8 @@ struct NewReq {
     colors: Vec<String>,
     /// kind "roster": a .lsroster file's text, your starting clan
     roster: String,
+    /// kind "takeover": the league clan you take over (takeover.rs)
+    clan: String,
     /// Relaxed / Standard / Hardcore (plan 9.4; empty: Standard)
     consequences: String,
     /// "own" or "realtime" (plan 9.4b), and Real time's nights (0 Sunday .. 6 Saturday) and time
@@ -753,6 +764,13 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             }
             None => new_career(&id, &game, now()),
         };
+        let mut c = c;
+        if req.kind == "takeover" {
+            let g2 = game.clone();
+            if let Err(e) = takeover::take_over(&mut c, &req.clan, &|m| map_for(&g2, m)) {
+                return err(e);
+            }
+        }
         let mut c = c;
         c.consequences = level.clone();
         if let Err(e) = pace::set_up(&mut c, &req.pace, &req.nights, req.minute.unwrap_or(pace::DEFAULT_MINUTE)) {
@@ -1235,7 +1253,14 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
 /// the clan is short)
 fn turn_season(c: &mut Career) -> Result<(), String> {
     let game = c.game.clone();
-    ladder::next_season(c, &|m| map_for(&game, m))?;
+    // (a clan you took over judges the season against what it expected: takeover.rs)
+    let before = c.clone();
+    takeover::judge(c);
+    if let Err(e) = ladder::next_season(c, &|m| map_for(&game, m)) {
+        *c = before;
+        return Err(e);
+    }
+    takeover::set_goal(c);
     let gone = people::leave(c);
     if !gone.is_empty() || tryouts::signed(c) < tryouts::NEED {
         tryouts::reopen(c);
@@ -1756,6 +1781,7 @@ pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/career", get(api_list))
         .route("/api/career/new", post(api_new))
+        .route("/api/career/world", get(api_world))
         .route("/api/career/:id", get(api_get))
         .route("/api/career/:id/answer", post(api_answer))
         .route("/api/career/:id/play", post(api_play))
@@ -2099,6 +2125,11 @@ mod tests {
         }
         assert_eq!(kick::kick(&mut kicked, "leek", false).unwrap(), "revenge");
         put("kicked", view(&kicked, None));
+        // taking over: the clans to pick from, then Night Shift taken over
+        put("world", json!({"clans": takeover::options(&new_career("c-world", "cstrike", 1_765_000_000))}));
+        let mut taken = new_career("c-20430-7", "cstrike", 1_765_000_000);
+        takeover::take_over(&mut taken, "ns", &|m| m.to_string()).unwrap();
+        put("takeover", view(&taken, None));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }
