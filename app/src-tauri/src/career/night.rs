@@ -355,7 +355,36 @@ fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) ->
         })
         .collect();
     out.kills = kills;
+    recount_openings(&mut out);
     Some(out)
+}
+
+/// Opening duels from the kill log: the first kill of each round, one a round (the plugin's own
+/// count could take two in a round when the game started a round twice around a restart: 13 for
+/// 12 rounds). Only when there's a kill log.
+pub fn recount_openings(o: &mut Outcome) {
+    if o.kills.is_empty() {
+        return;
+    }
+    for l in o.teams.iter_mut().flatten() {
+        l.ok = 0;
+        l.od = 0;
+    }
+    let mut rounds: Vec<u32> = o.kills.iter().map(|k| k.round).collect();
+    rounds.sort_unstable();
+    rounds.dedup();
+    for r in rounds {
+        let Some(first) = o.kills.iter().filter(|k| k.round == r).min_by(|a, b| a.t.total_cmp(&b.t)).cloned() else { continue };
+        let line = |o: &mut Outcome, id: &str| -> Option<(usize, usize)> {
+            o.teams.iter().enumerate().find_map(|(t, team)| team.iter().position(|l| l.id == id || (l.id.is_empty() && l.name == id)).map(|i| (t, i)))
+        };
+        if let Some((t, i)) = line(o, &first.by) {
+            o.teams[t][i].ok += 1;
+        }
+        if let Some((t, i)) = line(o, &first.of) {
+            o.teams[t][i].od += 1;
+        }
+    }
 }
 
 /// A stopped night and the rest of it (played from `resume_point`): one night. The rest's
@@ -397,6 +426,7 @@ pub fn merge(before: &Outcome, rest: &Outcome, from: u32) -> Outcome {
         }
         out.teams[t].sort_by(|a, b| b.k.cmp(&a.k).then(a.d.cmp(&b.d)));
     }
+    recount_openings(&mut out);
     out
 }
 
@@ -413,6 +443,20 @@ mod tests {
 
     fn career() -> Career {
         new_career("c-test", "cstrike", 1)
+    }
+
+    #[test]
+    fn one_opening_duel_a_round_from_the_kill_log() {
+        let k = |round: u32, t: f32, by: &str, of: &str| Kill { round, t, by: by.into(), of: of.into(), ..Default::default() };
+        let l = |id: &str, ok: u32| Line { id: id.into(), name: id.into(), ok, od: ok, ..Default::default() };
+        let mut o = Outcome { teams: [vec![l("leek", 3), l("nap", 2)], vec![l("kevin", 2)]], ..Default::default() };
+        // round 0: Leek first; round 1 two kills at once around a restart, the earlier counts; round 2: Kevin
+        o.kills = vec![k(0, 10.0, "leek", "kevin"), k(0, 20.0, "kevin", "nap"), k(1, 5.0, "nap", "kevin"), k(1, 4.0, "kevin", "leek"), k(2, 30.0, "kevin", "nap")];
+        recount_openings(&mut o);
+        let ok: u32 = o.teams.iter().flatten().map(|x| x.ok).sum();
+        let od: u32 = o.teams.iter().flatten().map(|x| x.od).sum();
+        assert_eq!((ok, od), (3, 3), "one a round");
+        assert_eq!((o.teams[0][0].ok, o.teams[1][0].ok), (1, 2));
     }
 
     #[test]
