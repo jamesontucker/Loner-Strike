@@ -35,9 +35,10 @@
 	Career match and which is read only in one (+localinfo ls_career). The archetype ("-" keeps
 	the rolled one) and every trait named are theirs in every lobby and style, whatever the name
 	would roll; traits not named are rolled from the name as usual. Names match without a clan
-	tag, any case ("[bH]Leek" is Leek). hobby=x twice fixes both hobbies. aim= and reflexes= (0-100)
-	aren't traits: people_get(id, "aim"/"reflexes") hands them to gm_humanbots, which plays the
-	bot by them instead of by its name.
+	tag, any case ("[bH]Leek" is Leek). hobby=x twice fixes both hobbies. aim= reflexes=
+	aggression= teamwork= (0-100) aren't traits: aim and reflexes go to gm_humanbots
+	(people_get), which plays the bot by them instead of by its name; aggression and teamwork are
+	what the bot brain is told (send_persona) instead of what the traits make of them.
 	Console: gm_people <name or #userid> shows who a bot is (", fixed" for a [people] one);
 	gm_people_reload re-reads people.ini and people_fixed.ini.
 */
@@ -94,6 +95,8 @@ new g_Weights[T_COUNT][MAX_VALUES], g_WeightCount[T_COUNT]
 new g_FixName[MAX_FIXED][32], g_FixArch[MAX_FIXED][32], g_FixTrait[MAX_FIXED][T_COUNT], g_FixHobby[MAX_FIXED][2], g_FixCount
 // a Career player's aim and reflexes, 0-100 (-1 none): gm_humanbots plays them by these
 new g_FixAim[MAX_FIXED], g_FixReflex[MAX_FIXED]
+// ... and the aggression and teamwork the bot brain plays them by, 0-100 (-1: from the traits)
+new g_FixAggr[MAX_FIXED], g_FixTeam[MAX_FIXED]
 // the [people] entry each player's person came from (-1 none)
 new g_FixOf[33] = { -1, ... }
 // whether each player's person came from [people]
@@ -220,6 +223,12 @@ send_persona(id)
 	new h = name_seed(g_For[id])
 	aggr += float(h % 21 - 10) / 100.0
 	team += float((h / 21) % 21 - 10) / 100.0
+	// a Career player's own aggression and teamwork ([people] aggression= teamwork=), as they are
+	new f = g_FixOf[id]
+	if (f >= 0 && g_FixAggr[f] >= 0)
+		aggr = float(g_FixAggr[f]) / 100.0
+	if (f >= 0 && g_FixTeam[f] >= 0)
+		team = float(g_FixTeam[f]) / 100.0
 	// (and the name it really is: the brain seeds its habits from it, so a regular who shows up
 	// as "Dave_" plays as Dave; quotes and semicolons can't go through server_cmd)
 	new real[32]
@@ -358,10 +367,20 @@ read_fixed(const line[])
 	for (new t = 0; t < T_COUNT; t++)
 		g_FixTrait[f][t] = -1
 	g_FixHobby[f][0] = g_FixHobby[f][1] = -1
-	g_FixAim[f] = g_FixReflex[f] = -1
+	g_FixAim[f] = g_FixReflex[f] = g_FixAggr[f] = g_FixTeam[f] = -1
 	new tok[32], p
 	while (next_word(fixed, p, tok, charsmax(tok)))
 	{
+		if (equal(tok, "aggression=", 11))
+		{
+			g_FixAggr[f] = clamp(str_to_num(tok[11]), 0, 100)
+			continue
+		}
+		if (equal(tok, "teamwork=", 9))
+		{
+			g_FixTeam[f] = clamp(str_to_num(tok[9]), 0, 100)
+			continue
+		}
 		// aim=NN, reflexes=NN (0-100): how gm_humanbots plays them, not a trait
 		if (equal(tok, "aim=", 4))
 		{
