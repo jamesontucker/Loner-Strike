@@ -185,7 +185,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     };
     // a fresh calendar: the preseason scrim, then the season's weeks
     c.nights.clear();
-    let scrim = world::NIGHTS[0];
+    let scrim = &world::NIGHTS[0];
     c.nights.push(super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim.vs.into(), map: map_for(scrim.map), maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
     season::start_with(c, others, &league_name(&next), &next, &rival, map_for);
     c.fund -= entry(&next);
@@ -249,7 +249,8 @@ mod tests {
         assert_eq!(history(&c)[0]["ended"], "champions");
         assert!(s.news.iter().any(|n| n.key == "news.promoted"));
         // the same clans again if you come back to Main (made once)
-        assert_eq!(clans_for(&mut c, "main"), made.iter().map(|o| o.id.clone()).collect::<Vec<_>>());
+        let made_ids: Vec<String> = made.iter().map(|o| o.id.clone()).collect();
+        assert_eq!(clans_for(&mut c, "main"), made_ids);
         // names never clash
         let mut names: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
         names.sort();
