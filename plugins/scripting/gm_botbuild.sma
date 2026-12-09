@@ -4821,6 +4821,7 @@ place_tick(id, Float:now)
 		give_up(id, false)
 		return
 	}
+	reseat(id, b)
 	set_block_center(b, g_PTo[id])
 	settle(b, id)
 	place_audit(id, b)
@@ -4873,6 +4874,7 @@ bool:finish_place(id)
 	}
 	if (box_taken(lo, hi))
 		return false
+	reseat(id, b)
 	set_block_center(b, g_PTo[id])
 	settle(b, id)
 	place_audit(id, b)
@@ -4882,6 +4884,17 @@ bool:finish_place(id)
 	g_Placed[id]++
 	g_Stat[ST_PLACED]++
 	return true
+}
+
+// What a block's to sit on, looked at again as it goes in: a teammate's block it was to go on may not
+// have got there after all (one hung 64 over the ground on aztec)
+reseat(id, b)
+{
+	if (g_TOp[id] < 0)
+		return
+	new Float:rest, inside
+	if (support_under(id, b, g_PTo[id], rest, inside) && inside < 5 && floatabs(g_PTo[id][2] - g_BSize[b][2] * 0.5 - rest) > 4.0)
+		g_PTo[id][2] = rest + g_BSize[b][2] * 0.5
 }
 
 // The wall as it is now a block's in: the cells it covers rise to its top (if it sits on what's there,
