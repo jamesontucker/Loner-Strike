@@ -2,7 +2,7 @@
 # finished on its own (not cut by the length cap) and says all of its words (Whisper, in its language); ends on silence.
 import os,sys,json,subprocess,shutil; os.environ['CUDA_VISIBLE_DEVICES']='-1'
 import numpy as np,soundfile as sf,librosa,torch; torch.set_num_threads(4)
-sys.path.insert(0,'F:/ls-tts'); import guard,goofy,abtest_lib as L; from loose import LOOSE; from exact import check; from score import wer
+sys.path.insert(0,'F:/ls-tts'); import guard,goofy,abtest_lib as L; from loose import LOOSE; from exact import check,check_ref; from score import wer
 R='F:/ls-tts'; C=R+'/out/cast'; V=json.load(open(C+'/voices.json')); ids=sorted(V) if sys.argv[1]=='all' else sys.argv[1].split(',')
 CAP=300  # frames (12.5 a second): 24 s, far past any of these lines
 for vid in ids:
@@ -22,7 +22,7 @@ for vid in ids:
         a,sr=sf.read(f); d=len(a)/sr
         whole=d<CAP/12.5-1 and d>3
         h=''
-        if whole: whole,h=check(text,a,sr,v['lang'])
+        if whole: whole,h=check_ref(text,a,sr,v['lang'])
         e,info=L.even(a,sr); g=goofy.goof(goofy.feats(a,sr),v['feat'],v['sex'])
         print(vid,k,'whole' if whole else 'CUT/OFF',round(d,1),'s',info,'goof',round(g,2),('| '+h) if h else '',flush=True)
         if whole and d<16: cand.append((e+g+(2*wer(text,h) if h else 0),f))

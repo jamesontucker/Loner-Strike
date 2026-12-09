@@ -12,7 +12,7 @@ def hear(a,sr,lang='English'):
     pr,mo=_w[m]; x=pr(librosa.resample(np.asarray(a,dtype=np.float32),orig_sr=sr,target_sr=16000),sampling_rate=16000,return_tensors='pt').input_features
     kw={} if m=='en' else dict(language=m,task='transcribe')
     return pr.batch_decode(mo.generate(x,max_new_tokens=80,**kw),skip_special_tokens=True)[0]
-FILL={'uh','um','ah','oh','äh','ähm','э','ээ','э-э','euh','eh','ehm','é','hm'}
+FILL={'uh','um','ah','oh','heh','hah','ha','pff','pfft','mm','hmm','mhm','äh','ähm','э','ээ','э-э','euh','eh','ehm','é','hm'}
 N=lambda t:[w for w in re.sub(r"[^\w' ]",' ',t.lower().replace('’',"'").replace('okay','ok').replace('gonna','going to').replace('ё','е')).split() if w not in FILL]
 def wer(a,b):
     a,b=N(a),N(b); d=list(range(len(b)+1))
