@@ -21,7 +21,10 @@
 //!   POST /api/career/:id/delete           removes it
 
 pub mod coach;
+pub mod league;
 pub mod night;
+pub mod quick;
+pub mod season;
 pub mod save;
 pub mod story;
 pub mod world;
@@ -70,7 +73,7 @@ fn clan(seed: &world::ClanSeed) -> Clan {
 /// A map for the career's game: Condition Zero has its own versions of the classics
 fn map_for(game: &str, map: &str) -> String {
     match (game, map) {
-        ("czero", "de_dust2") => "de_dust2_cz".into(),
+        ("czero", "de_dust2" | "de_inferno" | "de_aztec" | "de_cbble" | "de_dust") => format!("{map}_cz"),
         _ => map.into(),
     }
 }
@@ -91,16 +94,19 @@ pub fn new_career(id: &str, game: &str, at: u64) -> Career {
         pace: "own".into(),
         fund: 60,
         clan: clan(&world::HOME),
-        others: vec![clan(&world::RIVAL), clan(&world::SPARRING)],
+        // the league's clans (Night Shift among them), then the scrim partner
+        others: world::LEAGUE.iter().map(|s| clan(s)).chain([clan(&world::SPARRING)]).collect(),
         ..Default::default()
     };
-    for (seed, id) in [(&world::HOME, world::HOME.id), (&world::RIVAL, world::RIVAL.id), (&world::SPARRING, world::SPARRING.id)] {
-        c.players.extend(seed.players.iter().map(|p| player(p, id)));
+    for seed in [&world::HOME].into_iter().chain(world::LEAGUE.iter().copied()).chain([&world::SPARRING]) {
+        c.players.extend(seed.players.iter().map(|p| player(p, seed.id)));
     }
     c.nights = world::NIGHTS
         .iter()
         .map(|n| Night { id: n.id.into(), kind: n.kind.into(), vs: n.vs.into(), map: map_for(game, n.map), maxrounds: n.maxrounds, playall: n.playall, knife: n.knife, overtime: n.overtime, state: "next".into(), ..Default::default() })
         .collect();
+    // the season: the league's calendar and your nights in it (week 1: Night Shift)
+    season::start(&mut c, &|m| map_for(game, m));
     story::opening(&mut c);
     c
 }
@@ -121,7 +127,10 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         let [home, away] = night::lineup(c, n);
         json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>(), "you_play": night::you_play(n)})
     });
-    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED})
+    // the league: the table, and the match bots are playing for it now
+    let table = c.season.as_ref().map(|s| league::standings(&s.clans, &s.fixtures));
+    let league_sim = c.season.as_ref().and_then(|s| s.running.as_ref()).and_then(|_| crate::tools::health::career_progress());
+    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS})
 }
 
 fn summary(c: &Career) -> Value {
@@ -266,6 +275,8 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
         story::after_night(c, &n, &o);
+        // the league: your score in the calendar, and the week's other matches
+        season::after_my_night(c, &n, &o);
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
         let nn = c.night_mut(&n.id)?;
         nn.state = "done".into();
@@ -316,6 +327,99 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     let rounds = nn.so_far.as_ref().map(|o| o.log.len());
     save::journal(&save::dir(&c.id), json!({"at": now(), "what": "stopped", "night": n.id, "match": id, "rounds": rounds}));
     None
+}
+
+/// The league's real matches (season.rs): the one on the hidden server brought in when it's done
+/// (or back in line when it stopped: the game started, the app closed; three failures leave it
+/// waiting with a note), and the next one started when nothing else runs and you aren't playing.
+/// Whether anything changed.
+fn tick_season(st: &Shared, c: &mut Career) -> bool {
+    let Some(s) = c.season.clone() else { return false };
+    let progress = crate::tools::health::career_progress();
+    let active = progress.as_ref().is_some_and(|p| p["active"].as_bool().unwrap_or(false));
+    if let Some((i, mid)) = s.running.clone() {
+        let out = sim_dir(c, &mid);
+        if let Some(o) = std::fs::read_to_string(out.join(night::RESULT_FILE)).ok().and_then(|t| season::parse_fixture_score(&t, &mid)) {
+            season::real_done(c, i, &o);
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "fixture": i, "match": mid, "score": o.score}));
+            return true;
+        }
+        if active {
+            return false;
+        }
+        // it stopped without a result
+        let failed = progress.as_ref().is_some_and(|p| p["run"]["phase"] == "failed");
+        let why = progress.as_ref().and_then(|p| p["run"]["error"].as_str().map(String::from)).unwrap_or_default();
+        let sm = c.season.as_mut().expect("the season");
+        sm.running = None;
+        if failed {
+            if let Some(f) = sm.fixtures.get_mut(i) {
+                f.tries += 1;
+                f.note = why;
+                if f.tries >= 3 {
+                    // (never guessed: the week waits for it, and the page says why)
+                    sm.queue.retain(|&q| q != i);
+                }
+            }
+        }
+        return true;
+    }
+    if s.queue.is_empty() || active || c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") || crate::sys::game_running() {
+        return false;
+    }
+    let Some(i) = season::next_real(c) else { return false };
+    let f = s.fixtures[i].clone();
+    let mid = season::fixture_match_id(c, i, f.tries + 1);
+    let Some(files) = season::fixture_files(c, i, &mid) else { return false };
+    let out = sim_dir(c, &mid);
+    let _ = std::fs::remove_dir_all(&out);
+    let minutes = (36.0 * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
+    let run = crate::tools::health::CareerRun { match_id: mid.clone(), files, timescale: SPEED, out };
+    match crate::tools::health::start_career(st, &f.map, minutes, run) {
+        Ok(_) => {
+            c.season.as_mut().expect("the season").running = Some((i, mid));
+            true
+        }
+        Err(_) => false,
+    }
+}
+
+/// Your night comes first: a league match on the hidden server is stopped (it starts again from the
+/// beginning later, with the same match id) and the night can have the server
+fn yield_league(c: &mut Career) {
+    let Some(s) = c.season.as_mut() else { return };
+    if s.running.take().is_none() {
+        return;
+    }
+    crate::tools::health::stop_career();
+    for _ in 0..30 {
+        if !crate::tools::health::career_progress().is_some_and(|p| p["active"].as_bool().unwrap_or(false)) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+}
+
+/// Plays the league's real matches in the background (once a minute, while the app runs): every
+/// career with some waiting
+fn ticker(st: Shared) {
+    static STARTED: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    if STARTED.set(()).is_err() {
+        return;
+    }
+    std::thread::spawn(move || loop {
+        std::thread::sleep(std::time::Duration::from_secs(60));
+        for c in save::list_in(&save::root()) {
+            if c.season.as_ref().is_none_or(|s| s.queue.is_empty() && s.running.is_none()) {
+                continue;
+            }
+            let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+            let Ok(mut c) = load(&c.id) else { continue };
+            if tick_season(&st, &mut c) {
+                let _ = save::save_to(&save::dir(&c.id), &c);
+            }
+        }
+    });
 }
 
 fn load(id: &str) -> Result<Career, String> {
@@ -371,6 +475,7 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap) -> Reply {
 }
 
 async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Reply {
+    ticker(st.clone());
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = match load(&id) {
@@ -379,7 +484,8 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Repl
         };
         let before: Vec<(String, bool)> = c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect();
         let live = bring_in(&st, &mut c);
-        if c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
+        let league = tick_season(&st, &mut c);
+        if league || c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
             if let Err(e) = save::save_to(&save::dir(&c.id), &c) {
                 return err(e);
             }
@@ -544,6 +650,7 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         let rounds = n.maxrounds as f32 + if n.overtime { 6.0 } else { 0.0 };
         let minutes = (rounds * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
         let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: SPEED, out };
+        yield_league(&mut c);
         if let Err(e) = crate::tools::health::start_career(&st, &n.map, minutes, run) {
             return err(e);
         }
@@ -555,6 +662,48 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         }
         c.played = now();
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "skip", "night": n.id, "match": match_id, "resume": req.resume}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct LevelReq {
+    level: String,
+}
+
+/// The Match simulation level (season.rs): how the league's other matches are played from now on
+async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<LevelReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    if !season::LEVELS.contains(&req.level.as_str()) {
+        return err(crate::i18n::Msg::new("career.badLevel", "That isn't a Match simulation level.").en());
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let Some(s) = c.season.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
+        s.level = req.level.clone();
+        // (lower: what's waiting is played by the quick model now; matches already played stay as they were)
+        if req.level == "quick" || req.level == "light" {
+            let waiting: Vec<usize> = s.queue.drain(..).collect();
+            for i in waiting {
+                let f = c.season.as_ref().unwrap().fixtures[i].clone();
+                let o = quick::play(&season::five(&c, &f.a), &season::five(&c, &f.b), 30, true, season::seed(&c, i));
+                let s = c.season.as_mut().unwrap();
+                s.fixtures[i].score = Some(o.score);
+                s.fixtures[i].how = "quick".into();
+            }
+            season::advance(&mut c);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "level", "level": req.level}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
             Err(e) => err(e),
@@ -601,6 +750,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/play", post(api_play))
         .route("/api/career/:id/skip", post(api_skip))
         .route("/api/career/:id/stop", post(api_stop))
+        .route("/api/career/:id/level", post(api_level))
         .route("/api/career/:id/delete", post(api_delete))
 }
 
@@ -612,10 +762,12 @@ mod tests {
     fn a_new_career_from_the_premade_world() {
         let c = new_career("c-1", "cstrike", 7);
         assert_eq!((c.clan.name.as_str(), c.clan.tag.as_str(), c.fund, c.week), ("Basement Heroes", "bH", 60, 1));
-        assert_eq!(c.others.iter().map(|o| o.name.as_str()).collect::<Vec<_>>(), ["Night Shift", "Sauna Rush"]);
-        assert_eq!(c.players.len(), 15);
+        assert_eq!(c.others.len(), 8, "seven league clans and the scrim partner");
+        assert!(c.others.iter().any(|o| o.name == "Night Shift") && c.others.last().unwrap().name == "Sauna Rush");
+        assert_eq!(c.players.len(), 45);
         assert!(c.player("ethan").unwrap().bench && !c.player("leek").unwrap().bench);
-        assert_eq!(c.nights.iter().map(|n| (n.id.as_str(), n.state.as_str())).collect::<Vec<_>>(), [("scrim1", "next"), ("match1", "next")]);
+        assert_eq!(c.nights.iter().take(2).map(|n| (n.id.as_str(), n.state.as_str(), n.vs.as_str())).collect::<Vec<_>>(), [("scrim1", "next", "sr"), ("w1", "next", "ns")]);
+        assert_eq!(c.nights.len(), 8, "the scrim and the seven round-robin weeks");
         assert_eq!(c.next_night().unwrap().id, "scrim1");
         assert!(c.messages.iter().any(|m| m.key == "irc.start.0"));
         assert_eq!(new_career("c-2", "czero", 7).nights[0].map, "de_dust2_cz", "CZ's own dust2");
@@ -637,7 +789,7 @@ mod tests {
     fn career_bench_files() {
         let out = std::path::PathBuf::from(std::env::var("LS_CAREER_OUT").expect("LS_CAREER_OUT"));
         let mut c = new_career("c-bench", "cstrike", 1);
-        for id in ["scrim1", "match1"] {
+        for id in ["scrim1", "w1"] {
             let n = c.night_mut(id).unwrap();
             n.starts = 1;
             let n = n.clone();
@@ -719,7 +871,7 @@ mod tests {
             story::answer(&mut c, i, 0).unwrap();
         }
         put("answered", view(&c, None));
-        play(&mut c, "match1", "match1.json");
+        play(&mut c, "w1", "match1.json");
         put("after-match", view(&c, None));
         // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
@@ -728,7 +880,7 @@ mod tests {
     #[test]
     fn starting_a_night() {
         let mut c = new_career("c-s", "cstrike", 1);
-        assert!(ready_to_start(&mut c, "match1", "play", false).is_err(), "not the next one");
+        assert!(ready_to_start(&mut c, "w1", "play", false).is_err(), "not the next one");
         let n = ready_to_start(&mut c, "scrim1", "watch", false).unwrap();
         assert_eq!((n.how.as_str(), n.starts), ("watch", 1));
         // a stopped night: going on keeps the night so far, starting over drops it
@@ -742,9 +894,9 @@ mod tests {
         c.events.push(save::Event { id: "poach".into(), ..Default::default() });
         assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
         c.events.clear();
-        c.night_mut("match1").unwrap().state = "simulating".into();
+        c.night_mut("w1").unwrap().state = "simulating".into();
         assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err());
-        c.night_mut("match1").unwrap().state = "next".into();
+        c.night_mut("w1").unwrap().state = "next".into();
         c.night_mut("scrim1").unwrap().state = "simulating".into();
         assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err(), "not the one the bots are playing either");
     }

@@ -1,0 +1,424 @@
+//! A season (CAREER-PLAN.md 2.5 and 3, Slice 3): the Dial Tone League's eight clans, seven
+//! round-robin weeks and a positional week 8, then the top four's semifinals and a final. Your
+//! nights are your fixtures; the week's other matches are played after yours, by the player's
+//! Match simulation level (plan part 3):
+//! - Quick: none on a server: the quick model for every one (yours you still play, watch or skip)
+//! - Light: also quick (your own skipped nights are the only real ones, and those are yours)
+//! - Balanced (the default): the matches of your rival and your next opponent really played by
+//!   bots on the hidden server, one at a time; the rest from the quick model
+//! - Full: every match really played by bots
+//! A real one waits in the queue and runs when nothing else does (never while you play: the
+//! hidden server stops when the game starts, and goes on from its last round later).
+//! The news page is made from the week's real results.
+
+use super::league::{self, Fixture};
+use super::save::{Career, Night, Outcome};
+use super::{night, quick, world};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Map, Value};
+
+pub const LEVELS: &[&str] = &["quick", "light", "balanced", "full"];
+
+/// A news item (keys and values: the panel's career namespace, news.*)
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct News {
+    pub week: u32,
+    pub key: String,
+    pub args: Map<String, Value>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Season {
+    pub name: String,
+    /// the clans, yours first
+    pub clans: Vec<String>,
+    pub fixtures: Vec<Fixture>,
+    /// the Match simulation level (LEVELS)
+    pub level: String,
+    /// the season's rival (seeded: the league's strongest other clan)
+    pub rival: String,
+    /// fixtures waiting to be played by bots on the hidden server (their indexes), first first
+    pub queue: Vec<usize>,
+    /// the one being played now, and the match id it was started with
+    pub running: Option<(usize, String)>,
+    pub news: Vec<News>,
+    /// how the season ended for you: "champions", "final", "semi", "missed" (empty while it runs)
+    pub ended: String,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+/// A fixture's night id for your clan ("w3", "semi", "final")
+pub fn night_id(f: &Fixture) -> String {
+    match f.stage.as_str() {
+        "league" => format!("w{}", f.week),
+        s => s.to_string(),
+    }
+}
+
+fn args(v: Value) -> Map<String, Value> {
+    v.as_object().cloned().unwrap_or_default()
+}
+
+/// The season for a new career: the clans, weeks 1-7, and your nights for them
+pub fn start(c: &mut Career, map_for: &dyn Fn(&str) -> String) {
+    let mut clans = vec![c.clan.id.clone()];
+    clans.extend(world::LEAGUE.iter().map(|s| s.id.to_string()));
+    let mut fixtures = Vec::new();
+    for (w, games) in league::round_robin(&clans).into_iter().enumerate() {
+        let map = map_for(world::MAP_POOL[w % world::MAP_POOL.len()]);
+        for (a, b) in games {
+            fixtures.push(Fixture { week: w as u32 + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() });
+        }
+    }
+    let rival = world::RIVAL.id.to_string();
+    c.season = Some(Season { name: world::LEAGUE_NAME.into(), clans, fixtures, level: "balanced".into(), rival, ..Default::default() });
+    add_my_nights(c);
+}
+
+/// Your nights for fixtures that don't have one yet
+pub fn add_my_nights(c: &mut Career) {
+    let Some(s) = c.season.clone() else { return };
+    let me = c.clan.id.clone();
+    for f in s.fixtures.iter().filter(|f| f.a == me || f.b == me) {
+        let id = night_id(f);
+        if c.night(&id).is_some() {
+            continue;
+        }
+        let vs = if f.a == me { f.b.clone() } else { f.a.clone() };
+        c.nights.push(Night { id, kind: "match".into(), vs, map: f.map.clone(), maxrounds: 30, knife: true, overtime: true, state: "next".into(), ..Default::default() });
+    }
+}
+
+/// The players of a clan, in the night's order (its first five)
+pub fn five<'a>(c: &'a Career, clan: &str) -> Vec<&'a super::save::Player> {
+    c.players.iter().filter(|p| p.clan == clan && !p.bench).take(5).collect()
+}
+
+/// A seed for a fixture's quick match: the same every time for that career and fixture
+pub fn seed(c: &Career, i: usize) -> u64 {
+    let mut h: u64 = 1469598103934665603;
+    for b in c.id.bytes().chain((i as u64).to_le_bytes()) {
+        h = (h ^ b as u64).wrapping_mul(1099511628211);
+    }
+    h
+}
+
+/// Whether a fixture is really played by bots at this level (else the quick model)
+pub fn real(level: &str, s: &Season, f: &Fixture, next_opponent: Option<&str>) -> bool {
+    match level {
+        "full" => true,
+        "balanced" => f.a == s.rival || f.b == s.rival || next_opponent.is_some_and(|o| f.a == o || f.b == o),
+        _ => false,
+    }
+}
+
+/// Your next opponent (the next night not played), if any
+pub fn next_opponent(c: &Career) -> Option<String> {
+    c.nights.iter().find(|n| n.state != "done" && n.kind == "match").map(|n| n.vs.clone())
+}
+
+/// After one of your nights: its score in the calendar, the week's other matches played or queued,
+/// and the next stage when a week is done
+pub fn after_my_night(c: &mut Career, night: &Night, o: &Outcome) {
+    let Some(s) = c.season.as_mut() else { return };
+    let Some(i) = s.fixtures.iter().position(|f| night_id(f) == night.id) else { return };
+    let me = c.clan.id.clone();
+    let f = &mut s.fixtures[i];
+    f.score = Some(if f.a == me { o.score } else { [o.score[1], o.score[0]] });
+    f.how = o.how.clone();
+    let week = f.week;
+    let stage = f.stage.clone();
+    play_week(c, week, &stage);
+}
+
+/// The week's other matches: the quick ones now, the real ones into the queue
+pub fn play_week(c: &mut Career, week: u32, stage: &str) {
+    let next = next_opponent(c);
+    let Some(s) = c.season.clone() else { return };
+    let mut queue = s.queue.clone();
+    let mut quick_done = Vec::new();
+    for (i, f) in s.fixtures.iter().enumerate() {
+        if f.week != week || f.stage != stage || f.score.is_some() || f.a == c.clan.id || f.b == c.clan.id || queue.contains(&i) || s.running.as_ref().is_some_and(|r| r.0 == i) {
+            continue;
+        }
+        if real(&s.level, &s, f, next.as_deref()) {
+            queue.push(i);
+        } else {
+            let o = quick::play(&five(c, &f.a), &five(c, &f.b), 30, true, seed(c, i));
+            quick_done.push((i, o.score));
+        }
+    }
+    let s = c.season.as_mut().expect("the season");
+    s.queue = queue;
+    for (i, score) in quick_done {
+        s.fixtures[i].score = Some(score);
+        s.fixtures[i].how = "quick".into();
+    }
+    advance(c);
+}
+
+/// A real match of the queue is in: its score
+pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
+    let Some(s) = c.season.as_mut() else { return };
+    if let Some(f) = s.fixtures.get_mut(i) {
+        f.score = Some(o.score);
+        f.how = "skip".into();
+    }
+    s.queue.retain(|&q| q != i);
+    s.running = None;
+    advance(c);
+}
+
+/// A week (or stage) all played: the news, then what comes next (week 8 by the table, the
+/// semifinals, the final, the end)
+pub fn advance(c: &mut Career) {
+    loop {
+        let Some(s) = c.season.clone() else { return };
+        if !s.ended.is_empty() {
+            return;
+        }
+        // the latest stage with fixtures, and whether it's all played
+        let Some(last) = s.fixtures.iter().max_by_key(|f| (f.week, f.stage == "final")).cloned() else { return };
+        let all_done = s.fixtures.iter().filter(|f| f.week == last.week && f.stage == last.stage).all(|f| f.score.is_some());
+        if !all_done {
+            return;
+        }
+        if s.news.iter().any(|n| n.week == last.week && n.key.starts_with("news.week")) {
+            // (the news for it was written: was the next stage made? if not, make it)
+        } else {
+            write_news(c, last.week, &last.stage);
+        }
+        let s = c.season.clone().expect("the season");
+        let table = league::standings(&s.clans, &s.fixtures);
+        let me = c.clan.id.clone();
+        let made: Vec<Fixture> = match (last.stage.as_str(), last.week) {
+            ("league", 7) => {
+                let map = map_like(&s.fixtures[0].map, world::MAP_POOL[7 % world::MAP_POOL.len()]);
+                league::positional(&table).into_iter().map(|(a, b)| Fixture { week: 8, stage: "league".into(), a, b, map: map.clone(), ..Default::default() }).collect()
+            }
+            ("league", 8) => {
+                let map = map_like(&last.map, "de_dust2");
+                league::semifinals(&table).into_iter().map(|(a, b)| Fixture { week: 9, stage: "semi".into(), a, b, map: map.clone(), ..Default::default() }).collect()
+            }
+            ("semi", _) => {
+                let winners: Vec<String> = s.fixtures.iter().filter(|f| f.stage == "semi").map(league::winner).filter(|w| !w.is_empty()).collect();
+                if winners.len() == 2 {
+                    vec![Fixture { week: 10, stage: "final".into(), a: winners[0].clone(), b: winners[1].clone(), map: map_like(&last.map, "de_inferno"), ..Default::default() }]
+                } else {
+                    vec![]
+                }
+            }
+            _ => vec![],
+        };
+        let sm = c.season.as_mut().expect("the season");
+        if made.is_empty() {
+            if last.stage == "final" || (last.stage == "semi" && !sm.fixtures.iter().any(|f| f.stage == "final")) {
+                let champion = league::winner(&last);
+                sm.ended = if champion == me {
+                    "champions".into()
+                } else if last.a == me || last.b == me {
+                    "final".into()
+                } else if sm.fixtures.iter().any(|f| f.stage == "semi" && (f.a == me || f.b == me)) {
+                    "semi".into()
+                } else {
+                    "missed".into()
+                };
+                let name = c.clan_name(&champion);
+                let sm = c.season.as_mut().expect("the season");
+                sm.news.push(News { week: last.week, key: "news.champions".into(), args: args(json!({"clan": name})) });
+            }
+            return;
+        }
+        let week = made[0].week;
+        let stage = made[0].stage.clone();
+        sm.fixtures.extend(made);
+        // (missed the playoffs: you watch them happen)
+        add_my_nights(c);
+        play_week(c, week, &stage);
+        // (play_week calls advance again: the loop ends there)
+        return;
+    }
+}
+
+/// The same game's version of a stock map, like the one given (de_dust2_cz for CZ)
+fn map_like(like: &str, map: &str) -> String {
+    if like.ends_with("_cz") {
+        format!("{map}_cz")
+    } else {
+        map.to_string()
+    }
+}
+
+/// The week's news from its results (plan 2.5: "a news page with predictions and comment trolls")
+fn write_news(c: &mut Career, week: u32, stage: &str) {
+    let Some(s) = c.season.clone() else { return };
+    let table = league::standings(&s.clans, &s.fixtures);
+    let rank = |clan: &str| table.iter().position(|r| r.clan == clan).unwrap_or(0);
+    let mut items = Vec::new();
+    let played: Vec<&Fixture> = s.fixtures.iter().filter(|f| f.week == week && f.stage == stage && f.score.is_some()).collect();
+    for f in &played {
+        let [x, y] = f.score.unwrap();
+        let (w, l, ws, ls) = if x >= y { (&f.a, &f.b, x, y) } else { (&f.b, &f.a, y, x) };
+        let key = if ws == ls {
+            "news.draw"
+        } else if ws - ls >= 10 {
+            "news.rout"
+        } else if ws - ls <= 2 {
+            "news.close"
+        } else if rank(w) > rank(l) + 2 {
+            "news.upset"
+        } else {
+            "news.win"
+        };
+        items.push(News { week, key: key.into(), args: args(json!({"w": c.clan_name(w), "l": c.clan_name(l), "ws": ws, "ls": ls, "map": f.map, "quick": f.how == "quick"})) });
+    }
+    // the table's top, and anyone unbeaten
+    if stage == "league" {
+        if let Some(top) = table.first() {
+            items.push(News { week, key: "news.top".into(), args: args(json!({"clan": c.clan_name(&top.clan), "won": top.won, "lost": top.lost})) });
+        }
+        for r in table.iter().filter(|r| r.lost == 0 && r.played >= 3) {
+            items.push(News { week, key: "news.unbeaten".into(), args: args(json!({"clan": c.clan_name(&r.clan), "played": r.played})) });
+        }
+    }
+    items.push(News { week, key: "news.week".into(), args: args(json!({"week": week, "stage": stage})) });
+    c.season.as_mut().expect("the season").news.extend(items);
+}
+
+/// The next real match to start, when nothing is running: its index and its night's files
+pub fn next_real(c: &Career) -> Option<usize> {
+    let s = c.season.as_ref()?;
+    if s.running.is_some() {
+        return None;
+    }
+    s.queue.first().copied()
+}
+
+/// The files for a real league match between two other clans (nobody of yours: both fives are bots)
+pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String, String)>> {
+    let s = c.season.as_ref()?;
+    let f = s.fixtures.get(i)?;
+    let (a, b) = (five(c, &f.a), five(c, &f.b));
+    let all: Vec<&super::save::Player> = a.iter().chain(b.iter()).copied().collect();
+    let names = |v: &[&super::save::Player]| v.iter().map(|p| night::safe_name(&p.name)).collect::<Vec<_>>().join(",");
+    let ini = [
+        "; Written by Loner-Strike for a league match of a Career season.".to_string(),
+        format!("id={match_id}"),
+        "kind=match".into(),
+        "maxrounds=30".into(),
+        "playall=0".into(),
+        "knife=1".into(),
+        "overtime=1".into(),
+        "side0=CT".into(),
+        "human=-1".into(),
+        format!("team0={}", night::safe_name(&c.clan_name(&f.a))),
+        format!("team1={}", night::safe_name(&c.clan_name(&f.b))),
+        format!("bots0={}", names(&a)),
+        format!("bots1={}", names(&b)),
+    ]
+    .join("\r\n")
+        + "\r\n";
+    let data = "addons/amxmodx/data/gamemodes";
+    Some(vec![
+        (night::PROFILE.to_string(), night::profile_db(&all)),
+        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
+        (format!("{data}/{}", night::MATCH_FILE), ini),
+    ])
+}
+
+/// A real league match's id: the career, the fixture and how many times it was started
+pub fn fixture_match_id(c: &Career, i: usize, tries: u32) -> String {
+    format!("{}_f{i}_{tries}", c.id).chars().map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '_' }).collect()
+}
+
+/// A real league match's result from career_result.json: the score (team0 is the fixture's a)
+pub fn parse_fixture_score(text: &str, match_id: &str) -> Option<Outcome> {
+    let v: Value = serde_json::from_str(text.trim()).ok()?;
+    if v["id"].as_str()? != match_id || v["complete"].as_i64() != Some(1) {
+        return None;
+    }
+    Some(Outcome { score: [v["score"][0].as_u64()? as u32, v["score"][1].as_u64()? as u32], rounds: v["rounds"].as_u64().unwrap_or(0) as u32, map: v["map"].as_str().unwrap_or("").into(), how: "skip".into(), ..Default::default() })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::new_career;
+    use super::*;
+
+    fn play_mine(c: &mut Career, us: u32, them: u32) {
+        let n = c.nights.iter().find(|n| n.state != "done" && n.kind == "match").cloned().unwrap();
+        let o = Outcome { score: [us, them], how: "play".into(), ..Default::default() };
+        c.night_mut(&n.id).unwrap().state = "done".into();
+        after_my_night(c, &n, &o);
+    }
+
+    #[test]
+    fn a_season_from_start_to_the_end() {
+        let mut c = new_career("c-season", "cstrike", 1);
+        let s = c.season.clone().unwrap();
+        assert_eq!(s.clans.len(), 8);
+        assert_eq!(s.fixtures.len(), 28);
+        assert_eq!(s.level, "balanced");
+        // week 1: Night Shift (the first plays the last in the circle)
+        let w1 = c.night("w1").unwrap();
+        assert_eq!((w1.vs.as_str(), w1.map.as_str()), ("ns", "de_dust2"));
+        assert_eq!(c.nights.iter().filter(|n| n.id.starts_with('w')).count(), 7);
+        // all quick: the week's others are played at once, and the season moves on by itself
+        c.season.as_mut().unwrap().level = "quick".into();
+        for _ in 0..7 {
+            play_mine(&mut c, 16, 10);
+        }
+        let s = c.season.clone().unwrap();
+        assert!(s.fixtures.iter().filter(|f| f.week <= 7).all(|f| f.score.is_some()));
+        assert!(s.fixtures.iter().filter(|f| f.week <= 7 && f.a != "bh" && f.b != "bh").all(|f| f.how == "quick"));
+        // week 8: first against second, made from the table, with a night for you
+        assert_eq!(s.fixtures.iter().filter(|f| f.week == 8).count(), 4);
+        let table = league::standings(&s.clans, &s.fixtures);
+        assert_eq!(table[0].clan, "bh", "seven wins");
+        let w8 = c.night("w8").unwrap();
+        assert_eq!(w8.vs, table[1].clan);
+        assert!(s.news.iter().any(|n| n.key == "news.unbeaten" && n.args["clan"] == "Basement Heroes"));
+        play_mine(&mut c, 16, 12);
+        // the semifinal: 1 v 4
+        let semi = c.night("semi").unwrap().clone();
+        let t = league::standings(&s.clans, &c.season.as_ref().unwrap().fixtures);
+        assert_eq!(semi.vs, t[3].clan);
+        play_mine(&mut c, 16, 3);
+        assert!(c.night("final").is_some());
+        play_mine(&mut c, 16, 14);
+        assert_eq!(c.season.as_ref().unwrap().ended, "champions");
+        assert!(c.season.as_ref().unwrap().news.iter().any(|n| n.key == "news.champions"));
+        assert_eq!(c.nights.iter().filter(|n| n.state != "done").count(), 1, "the preseason scrim never played here");
+    }
+
+    #[test]
+    fn balanced_queues_the_rivals_and_the_next_opponents_matches() {
+        let mut c = new_career("c-bal", "cstrike", 1);
+        play_mine(&mut c, 9, 16);
+        let s = c.season.clone().unwrap();
+        // week 1's three others: the ones with Night Shift (the rival) or week 2's opponent are queued
+        let w2 = c.night("w2").unwrap().vs.clone();
+        let others: Vec<(usize, &Fixture)> = s.fixtures.iter().enumerate().filter(|(_, f)| f.week == 1 && f.a != "bh" && f.b != "bh").collect();
+        for (i, f) in &others {
+            let wanted = f.a == "ns" || f.b == "ns" || f.a == w2 || f.b == w2;
+            assert_eq!(s.queue.contains(i), wanted, "{f:?}");
+            assert_eq!(f.score.is_some(), !wanted);
+        }
+        // a real one comes in: its score, out of the queue
+        let i = s.queue[0];
+        real_done(&mut c, i, &Outcome { score: [16, 8], ..Default::default() });
+        let s = c.season.clone().unwrap();
+        assert_eq!((s.fixtures[i].score, s.fixtures[i].how.as_str()), (Some([16, 8]), "skip"));
+        assert!(!s.queue.contains(&i));
+        // the files for it: both fives are bots, nobody watches
+        let files = fixture_files(&c, s.queue.first().copied().unwrap_or(i), "c_bal_f3_1").unwrap();
+        let ini = &files[2].1;
+        assert!(ini.contains("human=-1\r\n") && ini.contains("id=c_bal_f3_1\r\n"), "{ini}");
+        assert_eq!(fixture_match_id(&c, 3, 1), "c_bal_f3_1");
+        assert!(parse_fixture_score(r#"{"id":"c_bal_f3_1","complete":1,"score":[16,11],"rounds":27}"#, "c_bal_f3_1").is_some_and(|o| o.score == [16, 11]));
+        assert!(parse_fixture_score(r#"{"id":"c_bal_f3_1","complete":0,"score":[6,1]}"#, "c_bal_f3_1").is_none());
+    }
+}

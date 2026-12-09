@@ -8,11 +8,11 @@ import { gameLanguage, tr, useT } from "../../i18n";
 import { Menu } from "../../menu";
 import { useGameState } from "../../queries";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../../ui";
-import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
+import { CHOICES, failed, rating, STATS, type Career as CareerData, type Fail, type Fixture, type GameNow, type Note, type Sim, type Line, type Live, type Message, type Night, type Outcome, type Player, type Summary, type View } from "./types";
 import "./career.css";
 
-type Tab = "week" | "locker" | "result";
-const TABS: Tab[] = ["week", "locker", "result"];
+type Tab = "week" | "league" | "locker" | "result";
+const TABS: Tab[] = ["week", "league", "locker", "result"];
 
 function saved(key: string, fallback: string) {
   try {
@@ -142,6 +142,7 @@ export default function Career() {
         ))}
       </div>
       {tab === "week" && <Week view={view} setView={setView} openTab={setTab} />}
+      {tab === "league" && <League view={view} setView={setView} />}
       {tab === "locker" && <Locker c={c} setView={setView} />}
       {tab === "result" && <Result c={c} openTab={setTab} />}
     </div>
@@ -220,7 +221,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
       <section>
         <SectionHead title={t("tabs.week")} />
         <div className="career-nights">
-          {c.nights.map((n) => (
+          {around(c.nights).map((n) => (
             <NightCard key={n.id} c={c} n={n} isNext={n === next} live={n.state === "playing" || n.state === "simulating" ? view.live : null} sim={n.state === "simulating" ? view.sim ?? null : null} game={n.state === "playing" ? view.game ?? null : null} speed={view.speed ?? 3} waiting={view.waiting} setView={setView} openTab={openTab} />
           ))}
         </div>
@@ -229,6 +230,13 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
       {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false} />}
     </div>
   );
+}
+
+/** This week's nights: the last one played, the next, and the one after it */
+function around(nights: Night[]) {
+  const next = nights.findIndex((n) => n.state !== "done");
+  if (next < 0) return nights.slice(-1);
+  return nights.slice(Math.max(0, next - 1), next + 2);
 }
 
 function rulesLine(n: Night) {
@@ -760,3 +768,139 @@ function Board({ title, lines, nameOf }: { title: string; lines: Line[]; nameOf:
   );
 }
 
+
+// ---- League ------------------------------------------------------------------------------
+
+/** The league: the table (the top four go to the playoffs), this week's and last week's
+ *  matches and how each was played, the Match simulation level, the playoffs and the news */
+function League({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const s = c.season;
+  if (!s) return <p className="panel muted">{t("league.none")}</p>;
+  const name = (id: string) => (id === c.clan.id ? c.clan.name : c.others.find((o) => o.id === id)?.name ?? id);
+  const tag = (id: string) => (id === c.clan.id ? c.clan.tag : c.others.find((o) => o.id === id)?.tag ?? "");
+  const table = view.table ?? [];
+  const weeks = [...new Set(s.fixtures.map((f) => `${f.stage}:${f.week}`))];
+  // the week being played (the first with something unplayed), and the one before it
+  const open = weeks.find((w) => s.fixtures.some((f) => `${f.stage}:${f.week}` === w && !f.score)) ?? weeks[weeks.length - 1];
+  const shown = weeks.slice(Math.max(0, weeks.indexOf(open) - 1), weeks.indexOf(open) + 1);
+  const setLevel = (level: string) =>
+    run(`career:level:${c.id}`, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/level`, { level }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t("league.levelSaved", { level: t(`league.levels.${level}.name`) }));
+    }, t("league.saving"));
+  const latest = Math.max(0, ...s.news.map((n) => n.week));
+  return (
+    <div className="stack career-league">
+      {s.ended && <p className={`panel career-ended ${s.ended}`}>{t(`league.ended.${s.ended}`, { league: s.name })}</p>}
+      <section>
+        <SectionHead title={s.name} note={t("league.note")} />
+        <table className="panel career-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">{t("league.cols.clan")}</th>
+              <th scope="col">{t("league.cols.played")}</th>
+              <th scope="col">{t("league.cols.won")}</th>
+              <th scope="col">{t("league.cols.lost")}</th>
+              <th scope="col">{t("league.cols.rounds")}<Info text={t("league.cols.roundsInfo")} /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {table.map((r, i) => (
+              <tr key={r.clan} className={`${r.clan === c.clan.id ? "you" : ""}${i === 3 ? " cut" : ""}`}>
+                <td>{i + 1}</td>
+                <th scope="row">
+                  <span className="career-tag">{tag(r.clan)}</span> {name(r.clan)}
+                  {r.clan === s.rival && <span className="career-rival">{t("league.rival")}</span>}
+                </th>
+                <td>{r.played}</td>
+                <td>{r.won}</td>
+                <td>{r.lost}</td>
+                <td>{r.rounds_for - r.rounds_against > 0 ? "+" : ""}{r.rounds_for - r.rounds_against}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted career-cut-note">{t("league.cutNote")}</p>
+      </section>
+      {shown.map((w) => {
+        const [stage, week] = w.split(":");
+        const fx = s.fixtures.map((f, i) => ({ f, i })).filter(({ f }) => f.stage === stage && String(f.week) === week);
+        return (
+          <section key={w}>
+            <SectionHead title={stage === "league" ? t("league.week", { week }) : t(`league.stage.${stage}`)} />
+            <ul className="career-fixtures">
+              {fx.map(({ f, i }) => (
+                <FixtureRow key={i} f={f} i={i} s={s} you={c.clan.id} name={name} tag={tag} sim={s.running && s.running[0] === i ? view.league_sim ?? null : null} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <section>
+        <SectionHead title={t("league.levelTitle")} note={t("league.levelNote")} />
+        <div className="career-levels" role="radiogroup" aria-label={t("league.levelTitle")}>
+          {(view.levels ?? ["quick", "light", "balanced", "full"]).map((l) => (
+            <button key={l} type="button" role="radio" aria-checked={s.level === l} className="panel career-level" disabled={busy(`career:level:${c.id}`)} onClick={() => s.level !== l && setLevel(l)}>
+              <b>{t(`league.levels.${l}.name`)}</b>
+              <span>{t(`league.levels.${l}.text`)}</span>
+            </button>
+          ))}
+        </div>
+        {busy(`career:level:${c.id}`) && (
+          <p className="muted" role="status">
+            <span className="spinner" aria-hidden="true" /> {t("league.saving")}
+          </p>
+        )}
+        <p className="muted">{t("league.levelAlways")}</p>
+      </section>
+      <section>
+        <SectionHead title={t("league.news")} />
+        {s.news.length ? (
+          <ul className="panel career-news">
+            {[...s.news].filter((n) => n.week === latest && n.key !== "news.week").map((n, i) => (
+              <li key={i}>
+                {t(n.key, n.args as Record<string, string>)}
+                {n.args.quick === true && <span className="muted"> {t("league.fromReport")}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="panel muted">{t("league.noNews")}</p>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function FixtureRow({ f, i, s, you, name, tag, sim }: { f: Fixture; i: number; s: NonNullable<CareerData["season"]>; you: string; name: (id: string) => string; tag: (id: string) => string; sim: Sim | null }) {
+  const { t } = useT("career");
+  const mine = f.a === you || f.b === you;
+  const how = f.score
+    ? t(`league.how.${f.how || "quick"}`)
+    : sim
+      ? sim.run.detail || t("league.playingNow")
+      : s.queue.includes(i)
+        ? t("league.queued")
+        : f.note
+          ? t("league.waiting")
+          : mine
+            ? t("league.yours")
+            : t("league.toPlay");
+  return (
+    <li className={`panel career-fixture${mine ? " mine" : ""}${f.score ? "" : " open"}`}>
+      <span className="career-fx-team a"><span className="career-tag">{tag(f.a)}</span> {name(f.a)}</span>
+      <b className="career-fx-score">{f.score ? `${f.score[0]} : ${f.score[1]}` : t("league.vs")}</b>
+      <span className="career-fx-team b">{name(f.b)} <span className="career-tag">{tag(f.b)}</span></span>
+      <span className={`career-fx-how ${f.score ? f.how || "quick" : "open"}`}>{how}</span>
+      {f.note && !f.score && <span className="career-warn career-fx-note">{t("league.admins", { why: f.note })}</span>}
+      <span className="muted career-fx-map">{f.map}</span>
+    </li>
+  );
+}

@@ -166,7 +166,8 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         if let (Some(star), Some(worst)) = (bots.first(), bots.last().filter(|w| bots.len() > 1 && rating(w) < rating(bots[0]))) {
             ask(c, "scrimWorst", &worst.id, worst.id.as_str(), json!({"k": worst.k, "d": worst.d, "star": star.name, "starId": star.id}), &nid);
         }
-        let rival = c.clan_name("ns");
+        // (next up: the first match night still to play)
+        let rival = c.nights.iter().find(|x| x.kind == "match" && x.state != "done").map(|x| c.clan_name(&x.vs)).unwrap_or_default();
         ask(c, "move", "squishy", "squishy", json!({"vs": rival}), &nid);
         ask(c, "poach", "leek", "leek", json!({"vs": rival}), &nid);
     } else {
@@ -320,7 +321,7 @@ mod tests {
     #[test]
     fn after_a_loss_the_one_who_died_first_is_blamed_and_the_rival_remembers() {
         let mut c = new_career("c-l", "cstrike", 1);
-        let n = c.night("match1").unwrap().clone();
+        let n = c.night("w1").unwrap().clone();
         let mut o = outcome(12, 16);
         o.teams[1] = vec![line("lawnchair", "lawnchair", 25, 12, 5, 1, 1)];
         after_night(&mut c, &n, &o);

@@ -91,6 +91,100 @@ pub const SPARRING: ClanSeed = ClanSeed {
     ],
 };
 
+/// The Dial Tone League (CAREER-PLAN.md 2.5: made-up names, the mockup's strengths): you, Night
+/// Shift and six more. Each clan's players sit around its strength.
+pub const LEAGUE_NAME: &str = "Dial Tone League";
+
+pub const DIAL_UP: ClanSeed = ClanSeed {
+    id: "duh",
+    name: "Dial-Up Heroes",
+    tag: "DUH",
+    region: "us",
+    players: &[
+        p("modem", "modem", "entry", [58, 60, 52, 54, 74, 48], "ak47", 16, "us", "-", "age=teen humor=goofy", 0, 110),
+        p("handshake", "handshake", "awp", [60, 56, 58, 50, 40, 44], "awp", 19, "us", "-", "talk=quiet", 0, 100),
+        p("busysignal", "BusySignal", "support", [52, 54, 60, 62, 38, 60], "m4a1", 24, "us", "-", "warmth=warm", 0, 95),
+        p("aol", "aol_keyword", "lurk", [54, 58, 50, 48, 52, 46], "ak47", 15, "us", "-", "age=kid", 0, 115),
+        p("baud", "baud", "anchor", [56, 52, 62, 58, 32, 52], "m4a1", 31, "us", "-", "age=adult", 0, 90),
+    ],
+};
+
+pub const NO_SCOPE: ClanSeed = ClanSeed {
+    id: "nsn",
+    name: "No Scope Needed",
+    tag: "NSN",
+    region: "us",
+    players: &[
+        p("quickscope", "quickscope", "awp", [68, 70, 58, 54, 56, 46], "awp", 18, "us", "awp_whore", "", 0, 100),
+        p("hardscope", "Hardscope", "entry", [64, 66, 56, 56, 76, 48], "ak47", 20, "us", "-", "ego=showoff", 0, 105),
+        p("crosshair", "crosshair", "support", [58, 60, 62, 66, 40, 64], "m4a1", 22, "us", "-", "", 0, 95),
+        p("flick", "flick", "lurk", [62, 66, 54, 56, 54, 50], "ak47", 17, "us", "-", "age=teen", 0, 110),
+        p("tapdance", "tapdance", "anchor", [60, 58, 64, 62, 34, 56], "m4a1", 26, "us", "-", "humor=dry", 0, 90),
+    ],
+};
+
+pub const WARRIORS_56K: ClanSeed = ClanSeed {
+    id: "56k",
+    name: "56k Warriors",
+    tag: "56k",
+    region: "us",
+    players: &[
+        p("packetloss", "packetloss", "entry", [54, 56, 48, 50, 72, 44], "ak47", 17, "us", "-", "humor=troll", 0, 110),
+        p("chokepoint", "chokepoint", "anchor", [52, 50, 58, 56, 30, 50], "m4a1", 29, "us", "-", "", 0, 90),
+        p("lagswitch", "LagSwitch", "lurk", [50, 54, 46, 46, 56, 42], "galil", 16, "us", "blames_lag", "", 0, 115),
+        p("dialtone", "dialtone", "support", [48, 50, 56, 60, 36, 58], "mp5", 35, "us", "-", "age=adult", 0, 85),
+        p("sixtyping", "60ping", "awp", [56, 52, 52, 48, 42, 40], "awp", 21, "us", "-", "", 0, 100),
+    ],
+};
+
+pub const LAST_BULLET: ClanSeed = ClanSeed {
+    id: "lb",
+    name: "Last Bullet",
+    tag: "LB",
+    region: "us",
+    players: &[
+        p("magdump", "magdump", "entry", [70, 72, 60, 62, 78, 50], "ak47", 21, "us", "-", "", 0, 105),
+        p("chamber", "Chamber", "awp", [74, 70, 66, 60, 44, 48], "awp", 23, "us", "quiet_good_player", "", 0, 95),
+        p("reload", "reload", "support", [64, 62, 68, 74, 40, 72], "m4a1", 27, "us", "-", "warmth=warm", 0, 90),
+        p("tracer", "tracer", "lurk", [68, 70, 62, 60, 54, 52], "ak47", 19, "us", "-", "talk=silent", 0, 110),
+        p("casing", "casing", "anchor", [66, 64, 72, 68, 32, 60], "m4a1", 30, "us", "patient_holder", "", 0, 85),
+    ],
+};
+
+pub const CTRL_ALT: ClanSeed = ClanSeed {
+    id: "cad",
+    name: "Ctrl Alt Defeat",
+    tag: "CAD",
+    region: "us",
+    players: &[
+        p("escape", "Escape", "entry", [66, 68, 56, 58, 76, 48], "ak47", 20, "us", "-", "", 0, 105),
+        p("bluescreen", "bluescreen", "awp", [68, 64, 60, 56, 42, 46], "awp", 24, "us", "-", "humor=dry", 0, 95),
+        p("alttab", "alt_tab", "lurk", [62, 66, 56, 56, 52, 50], "ak47", 18, "us", "afk_er", "", 0, 110),
+        p("sysrq", "SysRq", "support", [58, 58, 64, 70, 38, 68], "m4a1", 33, "us", "stats_nerd", "", 0, 90),
+        p("taskmgr", "taskmgr", "anchor", [62, 60, 66, 64, 30, 56], "m4a1", 28, "us", "-", "", 0, 85),
+    ],
+};
+
+pub const PIXEL_REAPERS: ClanSeed = ClanSeed {
+    id: "pr",
+    name: "Pixel Reapers",
+    tag: "PR",
+    region: "us",
+    players: &[
+        p("deadpixel", "deadpixel", "entry", [70, 70, 54, 60, 78, 48], "ak47", 19, "us", "-", "", 0, 105),
+        p("scythe", "scythe", "awp", [72, 68, 62, 58, 44, 46], "awp", 22, "us", "backline_awper", "", 0, 95),
+        p("moire", "moire", "support", [62, 62, 66, 70, 38, 70], "m4a1", 25, "us", "-", "", 0, 90),
+        p("aliasing", "aliasing", "lurk", [66, 68, 58, 58, 56, 50], "galil", 17, "us", "-", "age=teen", 0, 110),
+        p("vsync", "vsync", "anchor", [64, 62, 70, 66, 32, 58], "m4a1", 29, "us", "-", "", 0, 85),
+    ],
+};
+
+/// The league's clans besides yours, strongest last (the order the calendar seeds from)
+pub const LEAGUE: &[&ClanSeed] = &[&WARRIORS_56K, &DIAL_UP, &NO_SCOPE, &CTRL_ALT, &PIXEL_REAPERS, &LAST_BULLET, &RIVAL];
+
+/// The maps of the season's weeks (the era's pool, each with its own bot nav in both games)
+pub const MAP_POOL: &[&str] = &["de_dust2", "de_inferno", "de_aztec", "de_cbble", "de_dust2", "de_inferno", "de_dust", "de_aztec"];
+
 /// Your own starting position and the slot you take in the five.
 pub const YOU_POS: &str = "anchor";
 /// Who sits out when you play: the bench player (Ethan007 at the start).
@@ -110,5 +204,4 @@ pub struct NightSeed {
 
 pub const NIGHTS: &[NightSeed] = &[
     NightSeed { id: "scrim1", kind: "scrim", vs: "sr", map: "de_dust2", maxrounds: 12, playall: true, knife: false, overtime: false },
-    NightSeed { id: "match1", kind: "match", vs: "ns", map: "de_dust2", maxrounds: 30, playall: false, knife: true, overtime: true },
 ];

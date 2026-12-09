@@ -26,7 +26,8 @@
     "label": "Career",
     "week": "This week",
     "locker": "Locker room",
-    "result": "Last result"
+    "result": "Last result",
+    "league": "League"
   },
   "night": {
     "scrim": "Scrim",
@@ -449,5 +450,80 @@
     "tryTiming": "On their T side, their first kill came at {{place}} between {{from}} and {{to}}, in {{count}} of {{of}} rounds. Be there with two before then.",
     "tryForce": "You forced {{count}} times and lost every one. Save, and buy together the round after."
   },
-  "quickLocked": "Career night: the map, bots and rounds are the night's. Manage it in Career."
+  "quickLocked": "Career night: the map, bots and rounds are the night's. Manage it in Career.",
+  "league": {
+    "none": "This career has no league season.",
+    "note": "Eight clans, everyone plays everyone once, then week 8 by the table and the playoffs.",
+    "cols": {
+      "clan": "Clan",
+      "played": "Played",
+      "won": "Won",
+      "lost": "Lost",
+      "rounds": "Rounds",
+      "roundsInfo": "Rounds won minus rounds lost: the first thing that splits clans on the same wins."
+    },
+    "rival": "Rival",
+    "cutNote": "The top four go to the playoffs: 1st against 4th, 2nd against 3rd, then the final.",
+    "week": "Week {{week}}",
+    "stage": {
+      "semi": "Semifinals",
+      "final": "Final"
+    },
+    "vs": "vs",
+    "how": {
+      "play": "You played it",
+      "watch": "You watched it",
+      "skip": "Played by bots",
+      "quick": "League report"
+    },
+    "queued": "Bots will play it on the hidden server",
+    "playingNow": "Being played by bots now",
+    "waiting": "Waiting for the league",
+    "admins": "League admins are looking into this match: {{why}}",
+    "yours": "Your match night",
+    "toPlay": "After your match night",
+    "levelTitle": "Match simulation",
+    "levelNote": "How the league's other matches are played. Change it any time; matches already played keep their results.",
+    "levels": {
+      "quick": {
+        "name": "Quick",
+        "text": "No servers ever run. Every other match comes from the league report, instantly."
+      },
+      "light": {
+        "name": "Light",
+        "text": "Only your own skipped nights are played by bots. The rest come from the league report."
+      },
+      "balanced": {
+        "name": "Balanced",
+        "text": "Your rival's and your next opponent's matches are played by bots on a hidden server, one at a time. The rest come from the league report."
+      },
+      "full": {
+        "name": "Full",
+        "text": "Every match is played by bots. For a strong computer: about half an hour of bots in the background per evening."
+      }
+    },
+    "levelAlways": "Bots never play while you're in the game, and you can pause them from This week.",
+    "levelSaved": "Match simulation: {{level}}.",
+    "saving": "Saving…",
+    "news": "League news",
+    "noNews": "No news yet. The first week's results bring some.",
+    "fromReport": "(from the league report)",
+    "ended": {
+      "champions": "Champions of the {{league}}. Somebody call Celery's kid.",
+      "final": "Second in the {{league}}. So close somebody wrote a forum post about it.",
+      "semi": "Out in the semifinals of the {{league}}.",
+      "missed": "Missed the playoffs. Fifth place is a feeling."
+    }
+  },
+  "news": {
+    "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",
+    "rout": "{{w}} ran over {{l}}, {{ws}}-{{ls}}. Somebody check on {{l}}.",
+    "close": "{{w}} edged {{l}} {{ws}}-{{ls}}. Nobody slept.",
+    "upset": "Upset: {{w}} beat {{l}} {{ws}}-{{ls}}. The forum is on fire.",
+    "draw": "{{w}} and {{l}} drew {{ws}}-{{ls}}.",
+    "top": "{{clan}} lead the table at {{won}}-{{lost}}.",
+    "unbeaten": "{{clan}} are still unbeaten after {{played}}.",
+    "champions": "{{clan}} are the champions.",
+    "week": "Week {{week}}"
+  }
 }

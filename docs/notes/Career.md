@@ -6,7 +6,7 @@ what's built. Slice 1 ("One scrim and one night vs Night Shift"): a pre-made cla
 a 12-round scrim against Sauna Rush, a match night against Night Shift, the real result back, the
 Locker room reacting, people remembering. Slice 2: watch a night (you spectate, the bench plays),
 skip it (your five play it on a hidden server at 3x), stop and go on from the last round (the crash
-rule), and the coach's three notes with Replay moments.
+rule), and the coach's three notes with Replay moments. Slice 3: a season in the Dial Tone League.
 
 ## The app (app/src-tauri/src/career)
 - `save.rs`: one folder per career, `<app>/careers/<id>/`: `career.json` (the state, `version`, a
@@ -48,6 +48,26 @@ rule), and the coach's three notes with Replay moments.
   half and overtime block, everyone at $4,500 for the first round back ($10,000 in overtime), and
   the two parts are merged into one night.
 
+## The season (Slice 3)
+- `league.rs`: eight clans, seven round-robin weeks (circle method), week 8 by the table (1st v 2nd,
+  3rd v 4th...), semifinals 1 v 4 and 2 v 3, a final. Table: wins, round difference, rounds won,
+  head to head.
+- `quick.rs`: the quick model: a match in a real night's shape (score, round log, box score) from the
+  fives' strength (aim, reflexes, nerve, teamwork weighted), a T-side edge, kills and headshots by aim;
+  seeded per career and fixture, so the same match every time. Its constants are first guesses
+  (`CALIBRATED` says so) until they're set from bench runs.
+- `season.rs`: the calendar (your nights are `w1`..`w8`, `semi`, `final`), your score into it, the
+  week's other matches by the Match simulation level (Quick and Light: the quick model; Balanced,
+  the default: your rival's and next opponent's played by bots on the hidden server, one at a time;
+  Full: all of them), the next stage when a week is done, the news from the results, how the season
+  ended. Real league matches: `human=-1`, match id `<career>_f<fixture>_<try>`; they never run while
+  you play or a night of yours is on the hidden server (skipping one stops the league match; it
+  starts over later). A match that fails three times waits with a note (never guessed).
+- `mod.rs`: `/:id/level` {level}; the view has `table` and `league_sim`; a background ticker (once a
+  minute) brings in league results and starts the next.
+- The page: a League tab (table with the playoff line, this and last week's matches and how each was
+  played, the level, the news); This week shows the last, next and following night.
+
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
@@ -78,7 +98,8 @@ someone is and what they remember), Last result (score, player of the match, rou
 scoreboards, what it changed). Career is first in the sidebar; Play has "Continue your career".
 
 ## Testing
-- Rust: `cargo test career` (save, night files and result, story, the new career).
+- Rust: `cargo test career` (save, night files and result, story, the new career, league, quick model,
+  a whole season).
 - Page: `npx playwright test -c tests/bots.config.ts career.spec.ts`; its fixtures come from real
   bench results: `LS_CAREER_RESULTS=<dir with scrim1.json, match1.json> cargo test career_ui_fixtures -- --ignored`.
 - A night on a hidden server: `LS_CAREER_OUT=<dir> cargo test career_bench_files -- --ignored` writes

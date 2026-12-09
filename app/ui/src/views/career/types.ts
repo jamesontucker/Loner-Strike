@@ -25,6 +25,10 @@ export type Outcome = { score: [number, number]; rounds: number; overtime: boole
 export type Night = { id: string; kind: "scrim" | "match"; vs: string; map: string; maxrounds: number; playall: boolean; knife: boolean; overtime: boolean; state: "next" | "playing" | "simulating" | "stopped" | "done"; starts: number; how?: string; so_far?: Outcome | null; note?: string; result: Outcome | null };
 export type Message = { n: number; chan: string; who: string; key: string; args: Record<string, unknown>; night: string };
 export type Event = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
+export type Fixture = { week: number; stage: "league" | "semi" | "final"; a: string; b: string; map: string; score: [number, number] | null; how: string; tries?: number; note?: string };
+export type News = { week: number; key: string; args: Record<string, unknown> };
+export type Season = { name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; queue: number[]; running: [number, string] | null; news: News[]; ended: string };
+export type Row = { clan: string; played: number; won: number; lost: number; drawn: number; rounds_for: number; rounds_against: number };
 export type Career = {
   id: string;
   name: string;
@@ -39,13 +43,14 @@ export type Career = {
   nights: Night[];
   messages: Message[];
   events: Event[];
+  season?: Season | null;
 };
 export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
 /** The hidden server playing a skipped night (tools/health.rs progress) */
 export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
 /** Your game while a night is being played in it: the game itself running (hl.exe), seen since the start, seconds since the start */
 export type GameNow = { running: boolean; seen: boolean; since: number; missed?: boolean };
-export type View = { career: Career; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
+export type View = { career: Career; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
 export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;
