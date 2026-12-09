@@ -112,6 +112,28 @@ fund, the World Finals.
   each from the five-map pool, your games as `lan_*` nights, the rest from the quick model, prize
   money. `/:id/worlds` {what: go|stay|strike, map}.
 
+## Consequences (plan 9.4)
+Picked on the first page (Relaxed / Standard / Hardcore); consequences.rs.
+- **Relaxed**: the last night played, when it wasn't won, can be replayed (Last result: Replay this
+  night). Each result on Relaxed first writes the career as it was to careers/<id>/before.json;
+  POST /:id/replay puts that back (the league match running then is stopped, the replaced night's
+  recording deleted). A stopped night can start over.
+- **Standard**: results stick; a stopped night only goes on from where it stopped (the API refuses a
+  start over; on Match simulation Quick the quick model plays the rest: quick::go_on).
+- **Hardcore**: as Standard, plus: no export (the menu offers Move to another computer: POST
+  /:id/transfer makes the file with a one-time id and locks the career here; careers/transfers.json
+  keeps the ids this computer has made or taken, and import refuses one it has seen or a Hardcore
+  file without one); a played night that stops twice is a forfeit (once is a crash); the clan can die
+  at the turn of a season: last in Open two seasons running, every match week broke with no sponsor,
+  or three starters leaving. Warnings show on This week and go to #clan once a season. A dead clan
+  shows its memorial (record, best finish, players, moments kept per season in the history) and
+  sits in the Graveyard (first page, Careers menu); POST /:id/go-on goes on as Standard.
+- Easier only, mid-career (Careers menu: Make it Standard / Relaxed); easing Hardcore keeps a
+  "Was Hardcore" mark. Hardcore is never turned on later.
+- Players who want out (morale -3 or less and feel -2 or less, or feel -4 or less) leave in the
+  off-season, every level (people::leave); the bench steps in, and tryouts open again for any clan
+  short of players (tryouts::reopen, a fresh batch of candidates per off-season).
+
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:

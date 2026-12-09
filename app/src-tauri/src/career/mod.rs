@@ -1846,6 +1846,38 @@ mod tests {
             lan.events.clear();
         }
         put("worlds-veto", view(&lan, None));
+        // Consequences: a lost match on Relaxed (it can be replayed), Hardcore with warnings and a
+        // night stopped once, a Hardcore clan that died (its memorial), and the list with it
+        let mut relaxed = c.clone();
+        relaxed.consequences = "relaxed".into();
+        let mut v = view(&relaxed, None);
+        assert!(relaxed.night("w1").and_then(|n| n.result.as_ref()).is_some_and(|o| o.score[0] < o.score[1]), "the bench match was lost");
+        v["consequences"]["replay"] = json!("w1");
+        put("relaxed-lost", v);
+        let mut hard = sim.clone();
+        hard.consequences = "hardcore".into();
+        hard.fund = -12;
+        {
+            let n = hard.night_mut("scrim1").unwrap();
+            n.how = "play".into();
+            n.extra.insert("stops".into(), json!(1));
+        }
+        for _ in 0..3 {
+            consequences::after_week(&mut hard);
+        }
+        let unhappy = hard.players.iter().find(|p| p.clan == hard.clan.id && !p.bench).map(|p| p.id.clone()).unwrap();
+        if let Some(p) = hard.player_mut(&unhappy) {
+            p.morale = -4;
+            p.feel = -3;
+        }
+        put("hardcore-warn", view(&hard, None));
+        let mut dead = end.clone();
+        dead.id = "c-20430-5".into();
+        dead.consequences = "hardcore".into();
+        dead.extra.insert("history".into(), json!([{"season": "winter", "year": 2003, "division": "open", "place": 3, "clans": 8, "won": 4, "lost": 3, "ended": "missed", "moments": [{"key": "closeWin", "vs": "Dial-Up Demons", "us": 16, "them": 14, "map": "de_inferno"}]}]));
+        consequences::die(&mut dead, "walkout", 1_765_400_000);
+        put("dead", view(&dead, None));
+        put("list-fallen", json!({"careers": [summary(&c), summary(&dead)]}));
                 // what the page posts back: the fixtures are what the app would answer
         println!("fixtures in {}", out.display());
     }

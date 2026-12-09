@@ -17,14 +17,25 @@ const noSideScroll = (page: Page) => page.evaluate(() => document.documentElemen
 /** Career's answers: a list, and the open career's view (changed by what the page posts) */
 function career(views: Record<string, unknown>, start: string, posts: [string, unknown][] = []) {
   let now = start;
-  const list = fixture("list");
+  let listName = "list";
+  const list = () => fixture(listName);
   return {
     posts,
     set: (v: string) => (now = v),
+    useList: (name: string) => (listName = name),
     handle: (path: string, post: boolean, body: unknown) => {
       if (!path.startsWith("/api/career")) return undefined;
       if (post) posts.push([path, body]);
-      if (path === "/api/career") return now === "none" ? { careers: [] } : list;
+      if (path === "/api/career") return now === "none" ? { careers: [] } : list();
+      if (path.endsWith("/consequences")) {
+        const v = structuredClone(views[now]) as { consequences: { level: string; badgeLost: unknown } };
+        if (v.consequences.level === "hardcore") v.consequences.badgeLost = { season: "spring", year: 2004 };
+        v.consequences.level = (body as { level: string }).level;
+        return (views[now] = v);
+      }
+      if (path.endsWith("/replay")) return (now = "after-scrim"), views[now];
+      if (path.endsWith("/transfer")) return { ok: true, file: { format: "lscareer", transfer: "ab12" } };
+      if (path.endsWith("/go-on")) return (now = "next-season"), views[now];
       if (path === "/api/career/new") return (now = (body as { kind?: string })?.kind === "own" ? "own-new" : "fresh"), views[now];
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
@@ -53,7 +64,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
-const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto"].map((n) => [n, fixture(n)]));
+const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
@@ -427,4 +438,105 @@ test("the round boxes have a legend and each round its story", async ({ page }) 
   const first = page.locator(".career-rounds .career-round").first();
   await expect(first).toHaveAttribute("title", /Round 1/);
   await expect(first).toHaveAttribute("title", /opened on/);
+});
+
+test("Consequences: picked at the start, Hardcore warned about", async ({ page }) => {
+  const c = career(VIEWS(), "none");
+  await open(page, { section: "career", handle: c.handle });
+  const levels = page.getByRole("radiogroup", { name: "Consequences" });
+  await expect(levels.getByRole("radio")).toHaveText([/^Relaxed/, /^Standard/, /^Hardcore/]);
+  await expect(levels.getByRole("radio", { name: /^Standard/ })).toHaveAttribute("aria-checked", "true");
+  await levels.getByRole("radio", { name: /^Hardcore/ }).click();
+  await expect(page.getByText("Hardcore can't be turned on later.")).toBeVisible();
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "fate-first");
+  await page.getByRole("button", { name: "Start a career" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore" }]);
+});
+
+test("Relaxed: a lost night can be replayed, and a stopped night start over", async ({ page }) => {
+  const c = career(VIEWS(), "relaxed-lost");
+  await open(page, { section: "career", handle: c.handle });
+  await expect(page.locator(".career-badge")).toHaveText("Relaxed");
+  await tab(page, "Last result").click();
+  await expect(page.locator(".career-hero h1")).toHaveText("Defeat");
+  await shot(page, "fate-replay");
+  await page.getByRole("button", { name: "Replay this night" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Replay this night" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/replay", { night: "w1" }]);
+  await expect(page.getByRole("tab", { name: "This week" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("Standard: no replay, and a stopped night only goes on", async ({ page }) => {
+  const c = career(VIEWS(), "stopped");
+  await open(page, { section: "career", handle: c.handle });
+  const night = page.locator(".career-night").first();
+  await expect(night).toContainText("goes on from where it stopped");
+  await expect(night.getByRole("button", { name: "Start it over" })).toHaveCount(0);
+  c.set("after-match");
+  await page.reload();
+  await tab(page, "Last result").click();
+  await expect(page.locator(".career-hero h1")).toHaveText("Defeat");
+  await expect(page.getByRole("button", { name: "Replay this night" })).toHaveCount(0);
+});
+
+test("Hardcore: the badge, warnings, the last stop, a transfer instead of an export, easing it", async ({ page }) => {
+  const c = career(VIEWS(), "hardcore-warn");
+  await open(page, { section: "career", handle: c.handle });
+  await expect(page.locator(".career-badge")).toHaveText("Hardcore");
+  const warn = page.locator(".career-warnings");
+  await expect(warn).toContainText("The fund is empty.");
+  await expect(warn).toContainText("3 match weeks in the red");
+  await expect(warn).toContainText("Someone wants out.");
+  await expect(page.locator(".career-night").first()).toContainText("If it stops again, it's a forfeit.");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "fate-hardcore");
+  await page.getByRole("button", { name: "Careers" }).click();
+  await expect(page.getByRole("menuitem", { name: "Export this career" })).toHaveCount(0);
+  await expect(page.getByRole("menuitem", { name: "Make it Standard" })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
+  await expect(page.getByRole("alertdialog")).toContainText("the career stops on this computer");
+  await page.getByRole("alertdialog").getByRole("button", { name: "Make the transfer file" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0][0]).toBe("/api/career/c-20430-1/transfer");
+  await page.getByRole("button", { name: "Careers" }).click();
+  await page.getByRole("menuitem", { name: "Make it Standard" }).click();
+  await expect(page.getByRole("alertdialog")).toContainText("The Hardcore badge goes for good");
+  await page.getByRole("alertdialog").getByRole("button", { name: "Make it Standard" }).click();
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
+  await expect(page.locator(".career-badge").first()).toHaveText("Standard");
+  await expect(page.locator(".career-badge.lost")).toHaveText("Was Hardcore");
+});
+
+test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standard", async ({ page }) => {
+  const c = career(VIEWS(), "dead");
+  await open(page, { section: "career", handle: c.handle });
+  const m = page.locator(".career-memorial");
+  await expect(m.locator("h1")).toHaveText("Basement Heroes");
+  await expect(m).toContainText("Three of the four who played with you left in one off-season.");
+  await expect(m.locator(".career-memorial-record")).toContainText("Seasons");
+  await expect(m.locator(".career-memorial-moments")).toContainText("16 - 14 against Dial-Up Demons on de_inferno");
+  await expect(page.locator(".career-tabs")).toHaveCount(0);
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "fate-memorial");
+  await m.getByRole("button", { name: "Go on as Standard" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Go on as Standard" }).click();
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0][0]).toBe("/api/career/c-20430-5/go-on");
+  await expect(page.locator(".career-tabs")).toBeVisible();
+});
+
+test("the Graveyard on the first page", async ({ page }) => {
+  const c = career(VIEWS(), "fresh");
+  c.useList("list-fallen");
+  await open(page, { section: "career", handle: c.handle });
+  await page.getByRole("button", { name: "Careers" }).click();
+  await page.getByRole("menuitem", { name: "Start another career" }).click();
+  const yard = page.locator(".career-graveyard");
+  await expect(yard).toContainText("Graveyard");
+  await expect(yard.locator(".career-grave")).toHaveText([/Basement Heroes.*the roster walked out/]);
+  await shot(page, "fate-graveyard");
 });
