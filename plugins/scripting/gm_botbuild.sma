@@ -3360,12 +3360,15 @@ adapt(Float:held, bool:won)
 	new Float:g = floatclamp(6.0 / (6.0 + float(g_AdRounds)), 0.3, 1.0)
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
 	new tries = get_pcvar_num(g_pZTry), was = tries
+	// (each step up the same size as the one down, a clear win either way the bigger: steps of different
+	// sizes settle where they balance, not at half - 0.65 down for a win against 1.15 up for a loss held
+	// aztec at about one win in four)
 	if (won && g_Left >= 3)
 	{
 		if (d > 0.6)
-			to = d * floatpower(g_Left >= 5 ? 0.65 : 0.8, g)
+			to = d / floatpower(g_Left >= 5 ? 1.4 : 1.15, g)
 		else
-			tries = min(tries + max(1, floatround((g_Left >= 5 ? 12.0 : 8.0) * g)), 45)
+			tries = min(tries + max(1, floatround((g_Left >= 5 ? 8.0 : 4.0) * g)), 45)
 	}
 	else if (!won && held < 180.0)
 	{
