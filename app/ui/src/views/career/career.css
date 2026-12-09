@@ -39,13 +39,14 @@
 .career-night-vs h3 { margin: 0; font-size: 20px; }
 .career-night-vs p { margin: 2px 0 0; }
 .career-rules { margin: 0; color: var(--bone-dim); }
-.career-score { font-family: var(--stencil); font-size: 28px; margin: 4px 0; }
+.career-score { font-family: var(--text); font-weight: 700; font-size: 24px; margin: 4px 0; }
 .career-score.won { color: var(--ok); }
 .career-score.lost { color: var(--weak); }
 .career-play, .career-playing { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .career-play p, .career-playing p { margin: 0; }
 .career-live-tag { color: var(--ok); font-weight: 700; }
-.career-live-score { font-family: var(--stencil); font-size: 24px; }
+/* (the stencil font draws "-" as a running man: plain text for a score with one) */
+.career-live-score { font-family: var(--text); font-weight: 700; font-size: 22px; }
 .career-done { margin-top: 10px; }
 
 /* players */
