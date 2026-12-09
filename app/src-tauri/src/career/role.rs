@@ -172,7 +172,9 @@ mod tests {
         assert!(lines.iter().any(|l| l.starts_with("trust=")));
         assert!(lines.contains(&"youpos=entry".to_string()));
         assert!(!ini_lines(&c, &n, &five, false).iter().any(|l| l.starts_with("youpos")), "watching: no spot");
+        let owned: Vec<super::super::save::Player> = five.iter().map(|p| (*p).clone()).collect();
         set(&mut c, None, None, Some("you")).unwrap();
+        let five: Vec<&super::super::save::Player> = owned.iter().collect();
         assert!(!ini_lines(&c, &n, &five, true).iter().any(|l| l.starts_with("caller")));
     }
 
