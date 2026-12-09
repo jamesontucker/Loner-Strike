@@ -100,7 +100,12 @@ round end, tip, 38 rounds), seekers see them from below (261 sightings of a hide
 97) and only get up when the brain happens to climb a ladder off-mesh. gm_botnav now routes over ladders (BN_LADDERS,
 a ladder top without an area joined to the nearest one up there within 240), and HNS bots use it - 5 ladders, 14
 area pairs instead of 2 and 3, but no change in the result (0 of 38 no plan, 4 of 40 with the plan; hiders still 98%
-up). What's missing is the roofs in the nav: a mesh that covers them and their ladders. Keeping hiders up high out of
+up). What was missing was the roofs' ladders in gm_botnav: its ladder rule traced to the ladder's middle, which is often
+inside the wall the ladder is on, and threw out 25 of 34. Fixed (a line that stops at the wall right at the ladder
+counts), and a new nav for the map (navpack/hns-20261209: the ZE hole-merge flood with ladders, 22 areas merged into the
+holes, 92 walk/jump/drop links the learner missed added by navdrops.py, .lsv relearned): 29 ladders join 51 area pairs.
+Seekers then won 6 of 40 (2.15 hiders killed a round) on the bench. hns_2k12 had the same trouble (no ladder linked,
+hiders' spawn joined to 2 areas): its merged nav (99 areas, 137 links) joins 400 of 441 areas with its ladders. Keeping hiders up high out of
 the fight hand-off was tried and reverted (0 of 38, 0.76 killed a round against 2 and 1.4). Crouched hiders: the path step stood the seeker up every frame, so its crouch never lasted
 and the stab went over a hider crouched in a corner (30% of those stabs landed; four seekers missed one for 14 s) -
 the crouch is set again after the step. The brain now sets each bot's light level from the map's lightmaps after each move
@@ -116,6 +121,11 @@ and not past the zombies (kept: 8 of 72 won), holdouts in reach of each other an
 another is within 900 (kept: 2 of 55), only holdouts reachable before the turn (reverted: 1 of 91, less damage).
 Plans with spawn camps or CT-side camps did no better (1 of 69, 3 of 51). bot_ls_trace logs each holdout pick
 (`LS_ZP base ... why=start|none yet|fell`) and each lone human sent on (`LS_ZP lone`).
+Then (6e111924): the round's first holdout reachable on foot before the turn by every member (`LS_ZP reach`), and for
+8 s after the turn everyone who sees a first zombie shoots it. At the turn the humans were a median 300 from the holdout
+(was 440-500), 36% still moving (45%), 62% of those near the first zombie fired in 6 s (50%), it died in 49 of 79
+rounds - and humans still won 2 of 83 on dust2. On ice_attack3 they won 88 of 135 (65%; 44-49% before): above the 40-50%
+band now.
 
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
