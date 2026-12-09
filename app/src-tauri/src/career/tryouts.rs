@@ -82,7 +82,8 @@ pub fn own_clan(name: &str, tag: &str, style: &str, region: &str, colors: &[Stri
 
 /// The eight candidates for a new clan (seeded by the career: the same eight every time)
 pub fn candidates(c: &Career) -> Vec<Player> {
-    let taken: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
+    // (names in the league are taken; the candidates' own aren't, so it's the same eight every time)
+    let taken: Vec<String> = c.players.iter().filter(|p| p.clan != TRIAL).map(|p| p.name.to_lowercase()).collect();
     let names: Vec<&str> = HANDLES.iter().copied().filter(|h| !taken.contains(&h.to_lowercase())).collect();
     let start = (roll(c, "", "names") as usize) % names.len().max(1);
     (0..8)
