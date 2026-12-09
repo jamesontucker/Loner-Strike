@@ -1,0 +1,220 @@
+{
+  "clans": [
+    {
+      "goal": "win",
+      "id": "bh",
+      "name": "Basement Heroes",
+      "premade": true,
+      "rank": 1,
+      "region": "us",
+      "stars": [
+        {
+          "age": 22,
+          "aim": 84,
+          "id": "nap",
+          "name": "Nap",
+          "pos": "awp"
+        },
+        {
+          "age": 19,
+          "aim": 78,
+          "id": "leek",
+          "name": "Leek",
+          "pos": "entry"
+        }
+      ],
+      "strength": 68.5,
+      "style": "plain",
+      "tag": "bH"
+    },
+    {
+      "goal": "playoffs",
+      "id": "ns",
+      "name": "Night Shift",
+      "premade": false,
+      "rank": 2,
+      "region": "us",
+      "stars": [
+        {
+          "age": 20,
+          "aim": 78,
+          "id": "lawnchair",
+          "name": "lawnchair",
+          "pos": "awp"
+        },
+        {
+          "age": 21,
+          "aim": 70,
+          "id": "clamp",
+          "name": "clamp",
+          "pos": "entry"
+        }
+      ],
+      "strength": 67.5,
+      "style": "awp",
+      "tag": "NS"
+    },
+    {
+      "goal": "playoffs",
+      "id": "lb",
+      "name": "Last Bullet",
+      "premade": false,
+      "rank": 3,
+      "region": "us",
+      "stars": [
+        {
+          "age": 23,
+          "aim": 74,
+          "id": "chamber",
+          "name": "Ch4mber",
+          "pos": "awp"
+        },
+        {
+          "age": 21,
+          "aim": 70,
+          "id": "magdump",
+          "name": "m4gdump",
+          "pos": "entry"
+        }
+      ],
+      "strength": 67.0999984741211,
+      "style": "slow",
+      "tag": "LB"
+    },
+    {
+      "goal": "playoffs",
+      "id": "pr",
+      "name": "Pixel Reapers",
+      "premade": false,
+      "rank": 4,
+      "region": "us",
+      "stars": [
+        {
+          "age": 22,
+          "aim": 72,
+          "id": "scythe",
+          "name": "scythe",
+          "pos": "awp"
+        },
+        {
+          "age": 19,
+          "aim": 70,
+          "id": "deadpixel",
+          "name": "d3adpixel",
+          "pos": "entry"
+        }
+      ],
+      "strength": 65.0,
+      "style": "rush",
+      "tag": "PR"
+    },
+    {
+      "goal": "playoffs",
+      "id": "cad",
+      "name": "Ctrl Alt Defeat",
+      "premade": false,
+      "rank": 5,
+      "region": "us",
+      "stars": [
+        {
+          "age": 24,
+          "aim": 68,
+          "id": "bluescreen",
+          "name": "blu3screen",
+          "pos": "awp"
+        },
+        {
+          "age": 20,
+          "aim": 66,
+          "id": "escape",
+          "name": "EscKey",
+          "pos": "entry"
+        }
+      ],
+      "strength": 62.29999923706055,
+      "style": "fakes",
+      "tag": "CAD"
+    },
+    {
+      "goal": "playoffs",
+      "id": "nsn",
+      "name": "No Scope Needed",
+      "premade": false,
+      "rank": 6,
+      "region": "us",
+      "stars": [
+        {
+          "age": 18,
+          "aim": 68,
+          "id": "quickscope",
+          "name": "qu1ckscope",
+          "pos": "awp"
+        },
+        {
+          "age": 20,
+          "aim": 64,
+          "id": "hardscope",
+          "name": "H4rdscope",
+          "pos": "entry"
+        }
+      ],
+      "strength": 61.5,
+      "style": "awp",
+      "tag": "NSN"
+    },
+    {
+      "goal": "surprise",
+      "id": "duh",
+      "name": "Dial-Up Heroes",
+      "premade": false,
+      "rank": 7,
+      "region": "us",
+      "stars": [
+        {
+          "age": 19,
+          "aim": 60,
+          "id": "handshake",
+          "name": "hndshk",
+          "pos": "awp"
+        },
+        {
+          "age": 16,
+          "aim": 58,
+          "id": "modem",
+          "name": "m0d3m",
+          "pos": "entry"
+        }
+      ],
+      "strength": 55.70000076293945,
+      "style": "rush",
+      "tag": "DUH"
+    },
+    {
+      "goal": "notLast",
+      "id": "56k",
+      "name": "56k Warriors",
+      "premade": false,
+      "rank": 8,
+      "region": "us",
+      "stars": [
+        {
+          "age": 21,
+          "aim": 56,
+          "id": "sixtyping",
+          "name": "60p1ng",
+          "pos": "awp"
+        },
+        {
+          "age": 17,
+          "aim": 54,
+          "id": "packetloss",
+          "name": "pktl0ss",
+          "pos": "entry"
+        }
+      ],
+      "strength": 52.099998474121094,
+      "style": "rush",
+      "tag": "56k"
+    }
+  ]
+}

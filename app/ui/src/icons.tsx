@@ -2,6 +2,8 @@
 
 const P: Record<string, string> = {
   play: '<path d="M7 4.5v15l12-7.5z"/>',
+  // a cup: Career (a clan's season, its trophies)
+  career: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M9.5 17h5v3h-5z"/>',
   maps: '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
   bots: '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/>',
   match: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',

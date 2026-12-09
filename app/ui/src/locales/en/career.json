@@ -1,0 +1,1460 @@
+{
+  "title": "Career",
+  "subtitle": "Run a CS clan, 2003-2007",
+  "first": {
+    "title": "Career",
+    "text": "You run a clan around 2004. Its nights are real CS: you and four named bots against another clan's five, on a real map. Between nights the clan talks in the Locker room, and people remember what you said and what happened.",
+    "clan": "You start with Basement Heroes: four regulars, one on the bench, and you.",
+    "nights": "First a scrim against Sauna Rush, then a match night against Night Shift, the league's unbeaten side.",
+    "start": "Start a career",
+    "starting": "Starting your career…",
+    "started": "Career started.",
+    "premadeTitle": "Basement Heroes",
+    "ownTitle": "Your own clan",
+    "ownText": "Name it, pick a tag, and hold tryouts. You start with nobody but you, $60 and a server password nobody remembers.",
+    "name": "Clan name",
+    "namePlaceholder": "Midnight Mice",
+    "tag": "Tag",
+    "style": "Tag style",
+    "region": "Home region",
+    "colors": "Crest colors",
+    "color": {
+      "0": "Background",
+      "1": "Border",
+      "2": "Letters"
+    },
+    "ownStart": "Make the clan",
+    "cancel": "Cancel",
+    "orRoster": "Or bring a clan someone made: a .lsroster file, as your starting clan.",
+    "roster": "Start with a roster file",
+    "orImport": "Or carry on a career from another computer: a .lscareer file.",
+    "import": "Import a career file",
+    "imported": "Career imported."
+  },
+  "header": {
+    "when": "{{season}} {{year}}, week {{week}}",
+    "fund": "Clan fund",
+    "fundInfo": "What the clan has to spend. Members chip in; promises like jerseys cost money.",
+    "switch": "Careers",
+    "newCareer": "Start another career",
+    "delete": "Delete this career",
+    "deleteAsk": "Delete {{name}} and everything saved in it? This can't be undone.",
+    "deleteOk": "Delete it",
+    "deleted": "Career deleted.",
+    "deleting": "Deleting…",
+    "exportRoster": "Export your clan as a roster",
+    "exported": "Saved your clan as a roster file.",
+    "exportCareer": "Export this career",
+    "exportedCareer": "Saved the career as one file. Recordings stay on this computer."
+  },
+  "tabs": {
+    "label": "Career",
+    "week": "This week",
+    "locker": "Locker room",
+    "result": "Last result",
+    "league": "League",
+    "tryouts": "Tryouts"
+  },
+  "night": {
+    "scrim": "Scrim",
+    "match": "Match night",
+    "vs": "vs {{clan}}",
+    "rulesScrim": "{{rounds}} rounds, all of them played. Sides switch halfway.",
+    "rulesMatch": "First to {{win}} of {{rounds}} rounds. Knife round for sides, overtime on a tie.",
+    "map": "Map: {{map}}",
+    "next": "Up next",
+    "later": "Later this week",
+    "done": "Played",
+    "play": "Play",
+    "playIt": "Play it in the game",
+    "starting": "Starting the game…",
+    "started": "The game is starting. Join your team and type /ready.",
+    "playNote": "You're one of the five. The game starts in Match mode with both clans by name; type /ready when you're in.",
+    "waitingAnswers_one": "{{count}} person in the Locker room is waiting for an answer first.",
+    "waitingAnswers_other": "{{count}} people in the Locker room are waiting for an answer first.",
+    "toLocker": "Open the Locker room",
+    "playing": "Being played now",
+    "liveScore": "Round {{round}} of {{max}}: {{us}} - {{them}}",
+    "liveWarmup": "Warming up. Type /ready in the game.",
+    "playInGame": "Finish it in the game. The result comes here by itself.",
+    "noResult": "No result came back. The game closed before the match was over.",
+    "playAgain": "Play it again",
+    "won": "Won {{us}} - {{them}}",
+    "lost": "Lost {{us}} - {{them}}",
+    "tied": "Tied {{us}} - {{them}}",
+    "seeResult": "See the result",
+    "allDone": "That's the season. See how it ended in League.",
+    "gameOther": "Switch to {{game}} at the top of the app to play this career.",
+    "watch": "Watch",
+    "skip": "Skip: bots play it",
+    "waysNote": "Watch: you spectate in the game and {{bench}} plays for you. Skip: your five play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
+    "watchStarted": "The game is starting. You watch; the match starts by itself.",
+    "skipStarted": "Your five are playing it on a hidden server.",
+    "skipStarting": "Starting the bots…",
+    "watching": "Being watched now",
+    "watchInGame": "Watch it in the game. The result comes here by itself.",
+    "simulating": "Bots are playing it ({{speed}}x)",
+    "simPreparing": "Getting the hidden server ready",
+    "simNote": "It stops if you start the game or one of your servers, and goes on from its last round later.",
+    "stop": "Stop",
+    "stopping": "Stopping…",
+    "stopAsked": "Stopping. It keeps the rounds played so far.",
+    "stoppedAt": "Stopped after round {{round}} at {{us}} - {{them}}.",
+    "goOnNote": "It goes on from there, the way leagues did after a crash: the score and sides kept, everyone at $4,500 for the first round back.",
+    "goOnPlay": "Go on: play",
+    "startOver": "Start it over",
+    "startOverAsk": "Start this night over from 0 - 0? The rounds played so far are dropped.",
+    "how": {
+      "watch": "You watched it.",
+      "skip": "Your bots played it while you were away.",
+      "quick": "From the league report (Match simulation: Quick).",
+      "forfeit": "Forfeit.",
+      "noshow": "No-show: nobody started it in time."
+    },
+    "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
+    "gameStarting": "The game is starting. It can take a minute, longer the first time.",
+    "missed": "The game started, but not as tonight's Career night: its setup didn't reach the game. Quit the game, then press Play again here.",
+    "decline": "Turn it down",
+    "declined": "Scrim turned down.",
+    "declinedNote": "You turned this scrim down.",
+    "saving": "Saving…",
+    "quickDone": "Skipped. The result is in, from the league report.",
+    "tryout": "Tryout night",
+    "lan": "World Finals",
+    "dryrun": "Dry run"
+  },
+  "lineup": {
+    "title": "Tonight's five",
+    "theirs": "Their five",
+    "you": "You",
+    "youNote": "You play. Your numbers come from what you do.",
+    "bench": "On the bench",
+    "pos": {
+      "entry": "Entry",
+      "awp": "AWPer",
+      "lurk": "Lurker",
+      "support": "Support",
+      "anchor": "Anchor"
+    },
+    "posInfo": {
+      "entry": "First through the door on T. Takes the opening duel.",
+      "awp": "Holds the long angle. One per team, the same player every round.",
+      "lurk": "Works the other side of the map alone. Catches rotations.",
+      "support": "Flashes and smokes for the entry, and trades the entry's death.",
+      "anchor": "Holds a site alone on CT; the second rifle behind the entry on T."
+    },
+    "stats": "Numbers",
+    "aim": "Aim",
+    "reflexes": "Reflexes",
+    "nerve": "Nerve",
+    "teamwork": "Teamwork",
+    "aggression": "Aggression",
+    "statInfo": {
+      "aim": "How well they hit: where they sit between the bot style's best and worst aim, and their skill.",
+      "reflexes": "How fast they react to an enemy coming into view.",
+      "nerve": "How they hold up when it goes wrong. Low nerve tilts after deaths; high stays chill.",
+      "teamwork": "Trades, follows the plan, waits for the team.",
+      "aggression": "Peeks and pushes instead of holding."
+    },
+    "morale": "Morale",
+    "feel": "About you",
+    "moods": {
+      "-5": "Done with you",
+      "-4": "Furious",
+      "-3": "Bitter",
+      "-2": "Annoyed",
+      "-1": "Cool",
+      "0": "Neutral",
+      "1": "Fine",
+      "2": "Happy",
+      "3": "Loyal",
+      "4": "Would die for you",
+      "5": "Family"
+    },
+    "age": "{{age}}, {{region}}",
+    "form": "Form",
+    "forms": {
+      "hot": "Hot",
+      "steady": "Steady",
+      "cold": "Cold"
+    },
+    "formInfo": "How the last three nights went (kills, deaths, opening duels, clutches). Hot form adds a little aim tonight, cold takes a little.",
+    "utility": "Utility"
+  },
+  "regions": {
+    "us": "USA",
+    "uk": "UK",
+    "fi": "Finland",
+    "se": "Sweden",
+    "de": "Germany",
+    "pl": "Poland",
+    "fr": "France",
+    "nl": "Netherlands",
+    "dk": "Denmark",
+    "br": "Brazil",
+    "ru": "Russia",
+    "au": "Australia"
+  },
+  "locker": {
+    "network": "irc.lonernet",
+    "messages": "Messages",
+    "waiting": "{{name}} is waiting for you",
+    "sending": "Sending…",
+    "empty": "Nothing here yet.",
+    "remembers": "What {{name}} remembers",
+    "noMemories": "Nothing yet. They'll remember what you say and what happens.",
+    "times": "{{text}} ({{count}} times)",
+    "week": "Week {{week}}",
+    "pick": "Pick someone to see who they are.",
+    "you": "You",
+    "joined": "Now talking in {{chan}}"
+  },
+  "result": {
+    "none": "No result yet. Play the next night from This week.",
+    "victory": "Victory",
+    "defeat": "Defeat",
+    "draw": "Draw",
+    "line": "{{kind}} against {{clan}} on {{map}}, {{rounds}} rounds.",
+    "potm": "Player of the match",
+    "potmLine": "{{k}} kills, {{d}} deaths",
+    "potmClutch_one": "{{count}} clutch",
+    "potmClutch_other": "{{count}} clutches",
+    "board": "Scoreboard",
+    "cols": {
+      "name": "Player",
+      "k": "Kills",
+      "d": "Deaths",
+      "hs": "HS",
+      "adr": "ADR",
+      "open": "Opening",
+      "clutch": "Clutches",
+      "multi": "3k+"
+    },
+    "colInfo": {
+      "hs": "Share of kills that were headshots.",
+      "adr": "Damage dealt per round.",
+      "open": "First kills of a round won and lost.",
+      "multi": "Rounds with three or more kills."
+    },
+    "rounds": "Round by round",
+    "roundTitle": "Round {{n}}: {{who}} on {{side}}, {{why}}",
+    "roundClutch": "{{name}} clutched 1v{{vs}}",
+    "why": {
+      "elim": "everyone down",
+      "bomb": "the bomb went off",
+      "defuse": "defused",
+      "time": "time ran out",
+      "rescue": "hostages rescued",
+      "draw": "a draw",
+      "": "round won"
+    },
+    "half": "Half",
+    "changed": "What it changed",
+    "remembersLine": "{{name}} remembers: {{text}}",
+    "nothingChanged": "Nobody took anything from it. Yet.",
+    "toLocker": "Open the Locker room",
+    "back": "Back to the week",
+    "you": "you",
+    "coach": "Coach's notes",
+    "coachKind": {
+      "keep": "Keep doing this",
+      "cost": "This cost you",
+      "try": "Try this next time"
+    },
+    "coachRounds": "Rounds {{rounds}}",
+    "coachNone": "Nothing stood out enough for a note this time.",
+    "watchReplay": "Watch in Replay",
+    "opening": "Opening…",
+    "noRecordingNow": "The recording isn't in the recordings folder anymore.",
+    "notRecorded": "There's no recording of this night for Replay.",
+    "how": {
+      "skip": "Skipped: your clan's bots played it on a hidden server.",
+      "watch": "Watched: you spectated while your clan's bots played.",
+      "quick": "Skipped with Match simulation set to Quick: the result comes from the league report, no server ran.",
+      "forfeit": "Forfeit: the night was left a second time.",
+      "noshow": "No-show: nobody started it within 15 minutes of its time, so the league gave it to the other clan."
+    },
+    "standIn": "{{name}} played in your place, so it was five against five.",
+    "noStandIn": "Nobody was on the bench, so your clan played four against five.",
+    "roundOpened": "{{by}} opened on {{of}} at {{t}} s",
+    "roundBuys": "Buys: T {{t}}, CT {{ct}}",
+    "buy": {
+      "0": "full buy",
+      "1": "save",
+      "2": "force buy"
+    },
+    "legend": {
+      "title": "What the boxes mean",
+      "won": "you won it",
+      "lost": "they won it",
+      "bomb": "the bomb went off",
+      "defuse": "defused",
+      "time": "time ran out",
+      "clutch": "a clutch (outlined)",
+      "hover": "Point at a round for its story: who opened, the clutch, the money."
+    },
+    "lineUnplayed": "{{kind}} against {{clan}} on {{map}}, never played."
+  },
+  "continue": {
+    "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
+    "go": "Open Career"
+  },
+  "bios": {
+    "leek": "19, Ohio. Burns a warmup CD for every match. Tilts by round four.",
+    "nap": "22, Manchester. Works nights at a gas station and practices between customers.",
+    "celery": "31, Michigan. A parent who plays after bedtime. The only calm voice on vent.",
+    "squishy": "18, Toronto. Shares one phone line with four roommates.",
+    "ethan": "43, Houston. An accountant. Keeps the clan budget in a spreadsheet nobody asked for.",
+    "lawnchair": "20. Best AWP in the league, and he'll tell you about it.",
+    "clamp": "21. Swings first, thinks later. Mostly swings.",
+    "kevin": "26. Every clan has a Kevin. Night Shift's is the quiet one.",
+    "radiator": "24. Holds B like it owes him money.",
+    "soggy": "17. Nobody knows how he got there. He's always there.",
+    "kiuas": "23. Goes in first and says sorry after.",
+    "loyly": "25. Says one word a match. It's usually \"nice\".",
+    "sisu": "29. Has never panicked. Has been asked.",
+    "vihta": "22. Flashes for everyone, thanks no one.",
+    "tonttu": "19. Lurks so far away he's on another map."
+  },
+  "irc": {
+    "start": {
+      "0": "Now talking in #{{chan}}",
+      "1": "Topic is \"scrim thu vs sauna rush. match sunday vs night shift. BE ON TIME (nap)\"",
+      "2": "who keeps changing the server password",
+      "3": "me. i forgot it so i made a new one",
+      "4": "whats the new one",
+      "5": "forgot it",
+      "6": "its on the sticky on the forum",
+      "7": "the beta didnt need passwords",
+      "8": "Nap has joined",
+      "9": "sorry im late",
+      "10": "practice is tomorrow",
+      "11": "then im early",
+      "12": "do we have a plan for night shift",
+      "13": "yes. shoot them"
+    },
+    "scrimChan": {
+      "0": "5v5 dust2 ur server. must be good. no cheaters",
+      "1": "anyone want to scrim, we are nice",
+      "2": "hello"
+    },
+    "scrimWon": "{{us}}-{{them}} vs {{vs}}. scrims count if we win",
+    "scrimLost": "{{us}}-{{them}} vs {{vs}}. its a scrim. it doesnt count. it counts a little",
+    "scrimTied": "{{us}}-{{them}}. a tie. nobody likes a tie",
+    "matchWon": "{{us}}-{{them}}. WE BEAT NIGHT SHIFT. somebody write it down",
+    "matchLost": "{{us}}-{{them}}. close enough to hurt",
+    "matchTied": "{{us}}-{{them}}. a draw. against them. ill take it",
+    "youCarried": "boss went {{k}}-{{d}}. who taught you that",
+    "youRough": "boss went {{k}}-{{d}}. its ok we all have nights",
+    "youFine": "{{k}}-{{d}} from the boss. solid",
+    "youClutched": "the boss won a 1v{{vs}}. i saw it. i SAW it",
+    "clutched": "{{name}} 1v{{vs}}. i stood up. my chair is gone",
+    "benchIn": "im in?? ok. finding my mouse",
+    "satOut": "cool so im just the guy who pays for the server now",
+    "grew": {
+      "aim": "{{name}} is hitting shots he didn't hit a month ago. (Aim +1)",
+      "reflexes": "{{name}} is reacting faster. (Reflexes +1)",
+      "nerve": "{{name}} stays calmer in close rounds now. (Nerve +1)",
+      "teamwork": "{{name}} is calling out more and trading better. (Teamwork +1)",
+      "utility": "{{name}} is landing his grenades better. (Utility +1)",
+      "slower": "{{name}} says the beta was better. His reflexes agree. (Reflexes -1)",
+      "aim_f": "{{name}} is hitting shots she didn't hit a month ago. (Aim +1)",
+      "utility_f": "{{name}} is landing her grenades better. (Utility +1)",
+      "slower_f": "{{name}} says the beta was better. Her reflexes agree. (Reflexes -1)"
+    },
+    "scrimDeclined": "we're not scrimming {{vs}}?? i blocked off the whole evening",
+    "noServer": "200 ping on their server again. i shot first i swear",
+    "noVent": "where r u. WHERE R U. typing this while dead",
+    "replayMatch": "admins okayed a replay vs {{vs}}. same map, from 0-0. nobody mention the first one",
+    "replayScrim": "{{vs}} said sure, run it back",
+    "leaving": "gg guys. found another team. it's been fun, mostly",
+    "wentOn": {
+      "relegated": "the league let the clan back in at the bottom. no more chances",
+      "broke": "an old member paid off the debt. 'don't make me regret this'",
+      "walkout": "what's left of the clan is still here. tryouts are open"
+    },
+    "noShow": "{{vs}} waited 15 minutes on the server. forfeit. the admins posted it in the league thread",
+    "scrimFellThrough": "the scrim vs {{vs}} never happened. nobody's sure whose fault it was",
+    "moveYes": "np, that works for us",
+    "moveNo": "can't do that time, half our guys work. play it when it's set",
+    "vacationBye": "heading out for {{days}} days. don't disband while i'm gone",
+    "vacationReply": "have fun. we'll be here. probably"
+  },
+  "events": {
+    "scrimStar": {
+      "say": {
+        "0": "{{k}} kills in a scrim. somebody screenshot that",
+        "1": "sunday is going to be easy"
+      },
+      "choices": {
+        "0": {
+          "label": "that was disgusting. do it again sunday",
+          "reply": "already practicing the face i make"
+        },
+        "1": {
+          "label": "its a scrim. sunday counts",
+          "reply": "ok. wow. ok"
+        }
+      }
+    },
+    "scrimWorst": {
+      "say": {
+        "0": "sorry about tonight. {{d}} deaths",
+        "1": "my mouse was on the wrong pad. its a long story"
+      },
+      "choices": {
+        "0": {
+          "label": "happens. scrims are for that",
+          "reply": "thanks. buying a new pad. or finding the right one"
+        },
+        "1": {
+          "label": "fix it before sunday",
+          "reply": "yeah. ok"
+        },
+        "2": {
+          "label": "{{star}} carried you. say thanks",
+          "reply": "thanks {{star}}. i guess"
+        }
+      }
+    },
+    "move": {
+      "say": {
+        "0": "roommate is on the phone till 10 sunday",
+        "1": "can we move the match to 10:30",
+        "2": "its her grandma i cant pick up and yell again"
+      },
+      "choices": {
+        "0": {
+          "label": "moved. tell grandma hi",
+          "reply": "grandma says rush b"
+        },
+        "1": {
+          "label": "we need a sub then. ethan plays",
+          "reply": "ok. ill listen on the radio i guess"
+        }
+      }
+    },
+    "poach": {
+      "say": {
+        "0": "{{vs}} asked me to join",
+        "1": "they have jerseys"
+      },
+      "choices": {
+        "0": {
+          "label": "we will get jerseys. $20 from the fund",
+          "reply": "ok but i want number 69"
+        },
+        "1": {
+          "label": "good luck man",
+          "reply": "oh. i thought youd say no"
+        }
+      }
+    },
+    "afterWin": {
+      "say": {
+        "0": "good game tonight",
+        "1": "my kid watched the last round",
+        "2": "now there is a clan tag on the fridge"
+      },
+      "choices": {
+        "0": {
+          "label": "official member. make it permanent",
+          "reply": "there are tears. mine"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
+      }
+    },
+    "afterLoss": {
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{blamed}} died first {{od}} times. FIRST",
+        "2": "we play 4v5 every round he does that",
+        "2_f": "we play 4v5 every round she does that"
+      },
+      "choices": {
+        "0": {
+          "label": "{{blamed}}, slow down sunday",
+          "reply": "thank you. justice"
+        },
+        "1": {
+          "label": "you trade him then. thats your job",
+          "reply": "wow. ok. wow",
+          "label_f": "you trade her then. thats your job"
+        },
+        "2": {
+          "label": "both of you, go eat something",
+          "reply": "...i did skip dinner"
+        }
+      }
+    },
+    "rivalTaunt": {
+      "say": {
+        "0": "{{them}}-{{us}}. bring a pillow next time",
+        "1": "basement heroes lol. more like daycare"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. rematch next month?",
+          "reply": "we'll see. maybe. probably not"
+        },
+        "1": {
+          "label": "your whole team is bots",
+          "reply": "so is yours, they're just worse"
+        }
+      }
+    },
+    "bench": {
+      "say": {
+        "0": "so am i ever going to play",
+        "1": "or am i here for moral support"
+      },
+      "choices": {
+        "0": {
+          "label": "you start next match, promise",
+          "reply": "noted. i put it in the spreadsheet"
+        },
+        "1": {
+          "label": "earn it",
+          "reply": "i have earned a pension. fine"
+        },
+        "2": {
+          "label": "...",
+          "reply": "* {{name}} is now known as {{name}}|bench"
+        }
+      }
+    },
+    "late": {
+      "say": {
+        "0": "just woke up",
+        "1": "installing steam again. 15 min",
+        "2": "it says 4 hours but its lying"
+      },
+      "choices": {
+        "0": {
+          "label": "we will wait",
+          "reply": "legend. bringing energy drinks"
+        },
+        "1": {
+          "label": "we have a ringer. sit this one out",
+          "reply": "is it ethan. is it ethan"
+        }
+      }
+    },
+    "cheat": {
+      "say": {
+        "0": "{{vs}} reported me lol",
+        "1": "admins want my demo. all of it",
+        "2": "even the part where i eat"
+      },
+      "choices": {
+        "0": {
+          "label": "sending it. we got you",
+          "reply": "you watched it?? all of it??"
+        },
+        "1": {
+          "label": "did you",
+          "reply": "did i what"
+        }
+      }
+    },
+    "dues": {
+      "say": {
+        "0": "server bill is due. $40",
+        "1": "i made a pie chart of who has paid",
+        "2": "it is a circle"
+      },
+      "choices": {
+        "0": {
+          "label": "i'll cover it. $40 from the fund",
+          "reply": "the circle is now full"
+        },
+        "1": {
+          "label": "everyone in for $5. $10 from the fund",
+          "reply": "collecting. leek sent a cd"
+        },
+        "2": {
+          "label": "what if we just dont",
+          "reply": "they sent a letter. with my name on it"
+        }
+      }
+    },
+    "kid": {
+      "say": {
+        "0": "good game tonight",
+        "1": "my kid watched the last round",
+        "2": "now there is a clan tag on the fridge"
+      },
+      "choices": {
+        "0": {
+          "label": "official member. make it permanent",
+          "reply": "there are tears. mine"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
+      }
+    },
+    "strat": {
+      "say": {
+        "0": "i found a spot",
+        "1": "nobody has EVER looked there",
+        "2": "its behind you right now actually"
+      },
+      "choices": {
+        "0": {
+          "label": "show me",
+          "reply": "ok stand still. no stiller"
+        },
+        "1": {
+          "label": "is it the vent",
+          "reply": "...no"
+        }
+      }
+    },
+    "music": {
+      "say": {
+        "0": "made a new warmup cd",
+        "1": "14 tracks of the same song",
+        "2": "track 9 is slightly louder"
+      },
+      "choices": {
+        "0": {
+          "label": "playing it on vent",
+          "reply": "CRANK IT"
+        },
+        "1": {
+          "label": "use headphones",
+          "reply": "you wouldnt say that to celery"
+        }
+      }
+    },
+    "tired": {
+      "say": {
+        "0": "might be off next match",
+        "1": "somebody small has an ear infection",
+        "2": "its me. im somebody small"
+      },
+      "choices": {
+        "0": {
+          "label": "rest. we got this",
+          "reply": "thanks boss"
+        },
+        "1": {
+          "label": "we need you",
+          "reply": "i know. ill be there"
+        }
+      }
+    }
+  },
+  "memories": {
+    "clutched": "Won a 1v{{vs}} against {{vsName}}. You saw it",
+    "sawYouClutch": "Watched you win a 1v{{vs}} against {{vsName}}",
+    "beat": "Beat you {{them}}-{{us}}",
+    "lostTo": "Lost to you {{them}}-{{us}}. Says it was lag",
+    "scrimStar": {
+      "0": "You said the scrim was disgusting, in the good way",
+      "1": "You said the scrim didn't count"
+    },
+    "scrimWorst": {
+      "0": "You said bad scrims happen",
+      "1": "You told them to fix it before Sunday",
+      "2": "You told them to thank {{star}}",
+      "other2": "You said they carried {{star}}'s scrim"
+    },
+    "move": {
+      "0": "You moved a whole match for a phone call",
+      "other0": "The match moved to 10:30. Past bedtime",
+      "1": "You got a sub over a phone call"
+    },
+    "poach": {
+      "0": "You promised jerseys",
+      "1": "You didn't even try to keep them"
+    },
+    "afterWin": {
+      "0": "You made the kid an honorary member",
+      "1": "You said gg and logged off"
+    },
+    "afterLoss": {
+      "0": "You took their side after a loss",
+      "other0": "You blamed them for the loss",
+      "1": "You said it was their job to trade",
+      "other1": "You stood up for them after a loss",
+      "2": "You sent them to eat dinner. It helped",
+      "other2": "You sent them to eat dinner too"
+    },
+    "rivalTaunt": {
+      "0": "You asked for a rematch",
+      "1": "You called their team bots"
+    },
+    "bench": {
+      "0": "You promised a start",
+      "1": "You said to earn it",
+      "2": "You left the message on read"
+    },
+    "late": {
+      "0": "You held up match night",
+      "1": "You played a ringer instead"
+    },
+    "cheat": {
+      "0": "You stood by them when {{vs}} yelled cheater",
+      "1": "You asked if they were cheating"
+    },
+    "dues": {
+      "0": "You paid for the server",
+      "1": "You made the whole clan chip in",
+      "2": "You let them deal with the bill"
+    },
+    "kid": {
+      "0": "You made the kid an honorary member",
+      "1": "You said gg and logged off"
+    },
+    "strat": {
+      "0": "You learned the spot",
+      "1": "You guessed the spot"
+    },
+    "music": {
+      "0": "You played the CD on vent",
+      "1": "You banned the CD"
+    },
+    "tired": {
+      "0": "You told them to rest",
+      "1": "You needed them there"
+    },
+    "nightScrimWon": "Won the scrim {{us}}-{{them}} against {{vsName}}. Went {{k}}-{{d}}",
+    "nightScrimLost": "Lost the scrim {{us}}-{{them}} against {{vsName}}. Went {{k}}-{{d}}",
+    "nightScrimTied": "Tied the scrim {{us}}-{{them}} against {{vsName}}. Went {{k}}-{{d}}",
+    "nightMatchWon": "Beat {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
+    "nightMatchLost": "Lost to {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
+    "nightMatchTied": "Drew with {{vsName}} {{us}}-{{them}}. Went {{k}}-{{d}}",
+    "youCarried": "You dropped {{k}} on {{vsName}}. The boss can play",
+    "kickedMate": "You kicked out {{name}}, my duo partner",
+    "kickedTold": "You kicked me out. At least you told me",
+    "kickedUntold": "You kicked me out by changing the topic",
+    "goalMet": "The season met what the clan expected",
+    "goalMissed": "The season fell short of what the clan expected",
+    "ignoredCalls": "You ignored my calls {{ignored}} times in one night",
+    "followedCalls": "You went where I called, {{went}} of {{judged}} rounds",
+    "overruled": "You overruled my calls {{overruled}} times",
+    "oldRival": "Remembers {{clan}} from before"
+  },
+  "errors": {
+    "unreachable": "Loner-Strike didn't answer. Is the app still running?"
+  },
+  "coach": {
+    "keepOpenings": "{{name}} won {{won}} opening duels and lost {{lost}}. Let them go first.",
+    "keepSide": "You won {{won}} of {{of}} rounds on {{side}}. Whatever you did there, it works.",
+    "keepBest": "{{name}} went {{k}}-{{d}}. Build around that.",
+    "costPlace": "{{count}} of your {{deaths}} deaths came at {{place}}. They know you're there.",
+    "costOpenings": "You lost {{lost}} of {{of}} opening duels, {{count}} of them {{name}}'s. You played most rounds a man down.",
+    "tryTiming": "On their T side, their first kill came at {{place}} between {{from}} and {{to}}, in {{count}} of {{of}} rounds. Be there with two before then.",
+    "tryForce": "You forced {{count}} times and lost every one. Save, and buy together the round after."
+  },
+  "quickLocked": "Career night: the map, bots and rounds are the night's. Manage it in Career.",
+  "league": {
+    "none": "This career has no league season.",
+    "note": "Eight clans, everyone plays everyone once, then week 8 by the table and the playoffs.",
+    "cols": {
+      "clan": "Clan",
+      "played": "Played",
+      "won": "Won",
+      "lost": "Lost",
+      "rounds": "Rounds",
+      "roundsInfo": "Rounds won minus rounds lost: the first thing that splits clans on the same wins."
+    },
+    "rival": "Rival",
+    "cutNote": "The top four go to the playoffs: 1st against 4th, 2nd against 3rd, then the final.",
+    "week": "Week {{week}}",
+    "stage": {
+      "semi": "Semifinals",
+      "final": "Final"
+    },
+    "vs": "vs",
+    "how": {
+      "play": "You played it",
+      "watch": "You watched it",
+      "skip": "Played by bots",
+      "quick": "League report"
+    },
+    "queued": "Bots will play it on the hidden server",
+    "playingNow": "Being played by bots now",
+    "waiting": "Waiting for the league",
+    "admins": "League admins are looking into this match: {{why}}",
+    "yours": "Your match night",
+    "toPlay": "After your match night",
+    "levelTitle": "Match simulation",
+    "levelNote": "How the league's other matches are played. Change it any time; matches already played keep their results.",
+    "levels": {
+      "quick": {
+        "name": "Quick",
+        "text": "No servers ever run. Every other match comes from the league report, instantly."
+      },
+      "light": {
+        "name": "Light",
+        "text": "Only your own skipped nights are played by bots. The rest come from the league report."
+      },
+      "balanced": {
+        "name": "Balanced",
+        "text": "Your rival's and your next opponent's matches are played by bots on a hidden server, one at a time. The rest come from the league report."
+      },
+      "full": {
+        "name": "Full",
+        "text": "Every match is played by bots. For a strong computer: about half an hour of bots in the background per evening."
+      }
+    },
+    "levelAlways": "Bots never play while you're in the game, and you can pause them from This week.",
+    "levelSaved": "Match simulation: {{level}}.",
+    "saving": "Saving…",
+    "news": "League news",
+    "noNews": "No news yet. The first week's results bring some.",
+    "fromReport": "(from the league report)",
+    "ended": {
+      "champions": "Champions of the {{league}}. Somebody call Celery's kid.",
+      "final": "Second in the {{league}}. So close somebody wrote a forum post about it.",
+      "semi": "Out in the semifinals of the {{league}}.",
+      "missed": "Missed the playoffs. Fifth place is a feeling."
+    },
+    "goesOn": "Stopped at round {{round}}: goes on from there",
+    "pausedQueued": "Waiting (paused)",
+    "pause": "Pause the league's matches",
+    "resume": "Resume the league's matches",
+    "paused": "Paused. No league match starts until you resume.",
+    "resumed": "The league's matches go on.",
+    "pauseNote": "They run in the background, never while you play. Pause stops the one running; it goes on from its last round later.",
+    "pausedNote": "Paused: the table waits for them."
+  },
+  "news": {
+    "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",
+    "rout": "{{w}} ran over {{l}}, {{ws}}-{{ls}}. Somebody check on {{l}}.",
+    "close": "{{w}} edged {{l}} {{ws}}-{{ls}}. Nobody slept.",
+    "upset": "Upset: {{w}} beat {{l}} {{ws}}-{{ls}}. The forum is on fire.",
+    "draw": "{{w}} and {{l}} drew {{ws}}-{{ls}}.",
+    "top": "{{clan}} lead the table at {{won}}-{{lost}}.",
+    "unbeaten": "{{clan}} are still unbeaten after {{played}}.",
+    "champions": "{{clan}} are the champions.",
+    "week": "Week {{week}}",
+    "rivalLoss": "{{clan}} beat you {{them}}-{{us}}. They'll be talking about that one for weeks. A rivalry is born.",
+    "rivalWin": "You edged {{clan}} {{us}}-{{them}}. They didn't take it well. A rivalry is born.",
+    "promoted": "{{clan}} move up to the {{league}}, with ${{prize}} in prize money.",
+    "relegated": "{{clan}} drop down to the {{league}}. Nobody's talking about it. Everybody's talking about it.",
+    "stayed": "{{clan}} stay in the {{league}} for another season.",
+    "mapsChanged": "{{year}}: the leagues' map pool changes. In: {{came}}. Out: {{went}}.",
+    "lastYear": "{{year}}: everyone says this is the last big year. Make it count."
+  },
+  "tryouts": {
+    "title": "Tryouts",
+    "note": "Your roster for {{tag}}. A clan needs five: you and four. A fifth sits on the bench.",
+    "needMore": "You've signed {{count}}. Sign {{need}} before your first night.",
+    "ready": "{{count}} signed. You can play your nights; up to {{max}} besides you.",
+    "candidates": "#findclan",
+    "candidatesNote": "People looking for a clan. You don't know their numbers yet: read a report, or put on a tryout night and see for yourself.",
+    "none": "Nobody's looking for a clan right now.",
+    "report": "Read the report",
+    "night": "Tryout night",
+    "sign": "Sign him",
+    "settingUp": "Setting it up…",
+    "signed": "{{name}} joined the clan.",
+    "nightOn": "Tryout night with {{name}} is on This week: play it, watch it or skip it.",
+    "oneOn": "A tryout night is on This week. Finish it before the next one.",
+    "reportLine": "The report says: best at {{best}}, weakest at {{worst}}.",
+    "tryoutLine": "Tryout night: {{k}} kills, {{d}} deaths ({{us}} - {{them}}).",
+    "known": {
+      "unknown": "What people say about him: rough guesses.",
+      "report": "From the report: closer, still not exact.",
+      "seen": "You saw him play: these are his real numbers.",
+      "unknown_f": "What people say about her: rough guesses.",
+      "seen_f": "You saw her play: these are her real numbers."
+    },
+    "cond": {
+      "starter": "Only joins if he starts.",
+      "awp": "Only joins as the AWPer.",
+      "fee": "Wants ${{fee}} for his cable bill.",
+      "starter_f": "Only joins if she starts.",
+      "fee_f": "Wants ${{fee}} for her cable bill."
+    },
+    "lines": {
+      "0": "lf clan. have mic. have own server (its my brothers)",
+      "1": "looking for serious clan. i practice 6 hours a day. my mom says 4",
+      "2": "ex-cal player. which cal? does it matter",
+      "3": "good aim, bad attitude. working on the aim",
+      "4": "will play any position as long as its awp",
+      "5": "need a clan that plays after 10. i have school",
+      "6": "top fragger on my lan. there were 3 of us",
+      "7": "quiet, reliable, owns a headset that works"
+    },
+    "irc": {
+      "open": {
+        "0": "Now talking in #{{tag}}",
+        "1": "Topic is 'tryouts this week. need 4. bring your own mouse'"
+      },
+      "joined": "{{name}} has joined the clan",
+      "great": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign him before somebody else does.",
+      "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
+      "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse.",
+      "reopen": "tryouts are open again. need {{need}}. #findclan is busy",
+      "great_f": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign her before somebody else does.",
+      "rough_f": "{{name}} went {{k}}-{{d}} in the tryout. She blamed her mouse. It was a nice mouse."
+    },
+    "sign_f": "Sign her"
+  },
+  "scout": {
+    "title": "Scouting: {{clan}}",
+    "note": "What they ran, round by round, in {{nights}} of your nights against them and {{matches}} of their league matches.",
+    "onT": "On T",
+    "onCT": "On CT",
+    "runs": "{{runs}} of {{of}} rounds, won {{won}}",
+    "read": "The coach: {{clan}} go {{site}} most on T. Put three at the {{site}} choke when you're CT."
+  },
+  "seasons": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "fall": "Fall",
+    "winter": "Winter"
+  },
+  "ladder": {
+    "divisions": {
+      "open": "Open",
+      "main": "Main",
+      "premier": "Premier",
+      "invite": "Invite"
+    },
+    "next": {
+      "up": "Promoted: next season you play in {{division}}.",
+      "down": "Relegated: next season you play in {{division}}.",
+      "same": "Next season you stay in {{division}}."
+    },
+    "start": "Start next season",
+    "starting": "Starting the season…",
+    "started": "A new season. Same clan, new calendar.",
+    "history": "Seasons played",
+    "line": "{{season}} {{year}}, {{league}}: finished {{place}} of 8, {{won}}-{{lost}}, {{ended}}.",
+    "ended": {
+      "champions": "champions",
+      "final": "lost the final",
+      "semi": "out in the semifinals",
+      "missed": "missed the playoffs"
+    }
+  },
+  "money": {
+    "title": "Clan fund",
+    "note": "Each match week: members chip in ${{chip}} each (the ones who aren't sulking), the fund pays for these.",
+    "items": {
+      "server": {
+        "name": "Your server (${{cost}} a week)",
+        "text": "Without it you play on theirs, and someone complains about the ping all week."
+      },
+      "vent": {
+        "name": "Vent (${{cost}} a week)",
+        "text": "Without it the clan types its calls. Everyone's a little more on edge."
+      }
+    },
+    "sponsors": {
+      "lanCafe": "Sponsor: the LAN café down the street",
+      "headsets": "Sponsor: a headset brand",
+      "hardware": "Sponsor: a hardware brand"
+    },
+    "sponsorText": "Pays ${{pays}} a week. Wants results.",
+    "lastWeek": "Last week",
+    "chipIn": "{{count}} members chipped in",
+    "sponsor": "{{who}}",
+    "server": "The server",
+    "vent": "Vent",
+    "no_server": "No server this week",
+    "no_vent": "No Vent this week",
+    "broke": "(the fund couldn't pay)",
+    "kept": {
+      "server": "The server stays.",
+      "vent": "Vent stays."
+    },
+    "dropped": {
+      "server": "No more server. Their place, their ping.",
+      "vent": "No more Vent. Typing it is."
+    }
+  },
+  "worlds": {
+    "title": "World Finals",
+    "invited": "You made the Invite final: you're invited to the World Finals LAN. Flights and the entry cost ${{cost}} from the fund.",
+    "go": "Go to the LAN (${{cost}})",
+    "stay": "Stay home",
+    "short": "The fund has ${{fund}} and the trip costs ${{cost}}. Win some money first, or stay home.",
+    "note": "Eight clans, two groups of four (each plays the others once), the top two of each to the semifinals, then the final. Semifinals and final are best of three, maps by veto.",
+    "vetoTitle": "Map veto against {{clan}}",
+    "vetoNote": "Each side strikes one map, you first. The three left are played in a drawn order.",
+    "struck": "{{clan}} struck {{map}}",
+    "strike": "Strike {{map}}",
+    "group": "Group {{g}}",
+    "stage": {
+      "semi": "Semifinal",
+      "final": "Final"
+    },
+    "done": {
+      "go": "Bags packed. See you in the ballroom.",
+      "stay": "You stay home. The LAN goes on without you.",
+      "strike": "{{map}} struck."
+    },
+    "ended": {
+      "champions": "World champions. ${{prize}} in prize money, and nobody is ever going to stop talking about it.",
+      "final": "Second in the world. ${{prize}}, and a forum thread about how close it was. {{champion}} took the trophy.",
+      "semi": "Out in the semifinals. ${{prize}}. {{champion}} won it.",
+      "group": "Out in the group stage. The buffet was good. {{champion}} won it."
+    },
+    "titleLast": "World Finals: the last big LAN of the era"
+  },
+  "talk": {
+    "raw": "{{text}}",
+    "orType": "Or type your own answer",
+    "sayTo": "Say something to {{name}}",
+    "send": "Send",
+    "counted": "Counted as: {{choice}}",
+    "away": "{{name}} is away"
+  },
+  "make": {
+    "title": "Make a player",
+    "note": "Five skills from {{budget}} points, so a shared player is never a superman. Aggression is a style, not a skill: it's free.",
+    "name": "Name",
+    "age": "Age",
+    "pos": "Position",
+    "gun": "Gun",
+    "bio": "Bio",
+    "bioPlaceholder": "the Swede with the deagle",
+    "save": "Save as a .lsplayer file",
+    "add": "Bring him to tryouts",
+    "bringTitle": "Bring your own",
+    "bringNote": "A player or roster someone made (.lsplayer, .lsroster) joins #findclan as candidates, unknown until you see them play like anyone.",
+    "import": "Import a player or roster file",
+    "brought": "{{count}} new in #findclan.",
+    "rivalTitle": "A clan from a roster",
+    "rivalNote": "A .lsroster someone made joins your league next season, in the weakest clan's place.",
+    "importRival": "Import a roster as a rival clan",
+    "rivalAdded": "They're in. Next season they're in your league.",
+    "left_one": "{{count}} point left.",
+    "left_other": "{{count}} points left.",
+    "over_one": "{{count}} point over the budget.",
+    "over_other": "{{count}} points over the budget.",
+    "add_f": "Bring her to tryouts",
+    "gender": "Player",
+    "genders": {
+      "any": "Let the career's slider decide",
+      "m": "Man",
+      "f": "Woman"
+    }
+  },
+  "recordings": {
+    "title": "Recordings",
+    "now": "{{count}} nights recorded, {{mb}} MB.",
+    "keep": "Keep the last (nights)",
+    "cap": "At most (MB)",
+    "note": "Finals, semifinals and World Finals games are always kept. Past these, the oldest go first; their results, scoreboards and the coach's notes stay.",
+    "save": "Save",
+    "saved": "Recording settings saved."
+  },
+  "fate": {
+    "title": "Consequences",
+    "note": "How much a loss costs you. Picked now: it can be made easier later, never harder.",
+    "levels": {
+      "relaxed": {
+        "name": "Relaxed",
+        "text": "Lost a night? Replay it. A night that stopped halfway can start over."
+      },
+      "standard": {
+        "name": "Standard",
+        "text": "Results stick. A night that stops halfway goes on from where it stopped, the way leagues handled a crash."
+      },
+      "hardcore": {
+        "name": "Hardcore",
+        "text": "One career, saved after every step, no copies. Leave a played night twice and it's a forfeit. The clan can die: last in Open two seasons running, broke a whole season, or the roster walking out."
+      }
+    },
+    "hardcoreWarn": "Hardcore can't be turned on later. If the clan dies, it gets a memorial, and you choose: the end, or go on as Standard without the badge.",
+    "easeTo": "Make it {{level}}",
+    "easeAsk": "Make this career {{level}}?",
+    "easeHardcoreAsk": "Make this career {{level}}? The Hardcore badge goes for good: Hardcore can't be turned back on.",
+    "easeOk": "Make it {{level}}",
+    "eased": "This career is {{level}} now.",
+    "badgeLost": "Was Hardcore",
+    "badgeFell": "Fell once",
+    "badgeLostInfo": "Hardcore until {{season}} {{year}}.",
+    "transfer": "Move to another computer…",
+    "transferAsk": "Make this career's transfer file? A Hardcore career has no copies: the file is the only way to keep playing, and the career stops on this computer as soon as it's made. Import the file on the other computer.",
+    "transferOk": "Make the transfer file",
+    "transferring": "Making the file…",
+    "transferred": "Transfer file saved. Import it on the other computer to go on there.",
+    "movedTitle": "This career moved",
+    "movedText": "Its transfer file was made, so it's played on another computer now. You can delete it here from the menu.",
+    "lastStop": "Hardcore: this night stopped once already. If it stops again, it's a forfeit.",
+    "noStartOver": "Results stick on this level: it goes on from where it stopped.",
+    "forfeited": "Forfeit: the night was left a second time, and the league gave it to the other clan.",
+    "replay": "Replay this night",
+    "replayAsk": "Replay this night? Everything it changed goes back: the score, the table, the Locker room, the money. The other clans' results from this week are played again too.",
+    "replayed": "It's the next night again.",
+    "graveyard": "Graveyard",
+    "graveyardNote": "Hardcore clans that didn't make it. Open one to read its memorial.",
+    "memorial": "In memory of",
+    "ended": "Gone in {{season}} {{year}}",
+    "how": {
+      "relegated": {
+        "short": "dropped by the league",
+        "text": "Last in Open two seasons running. The admins dropped {{clan}} from the league, and the channel went quiet."
+      },
+      "broke": {
+        "short": "ran out of money",
+        "text": "A whole season in the red with no sponsor. The server went first, then Vent, then {{clan}}."
+      },
+      "walkout": {
+        "short": "the roster walked out",
+        "text": "Three of the four who played with you left in one off-season. {{clan}} was a tag with nobody behind it."
+      }
+    },
+    "seasons": "Seasons",
+    "record": "Matches won - lost",
+    "titles": "Titles",
+    "best": "Best finish",
+    "bestLine": "{{division}}, place {{place}}",
+    "players": "The last roster",
+    "moments": {
+      "title": "Best moments",
+      "none": "Nothing big enough to remember. That's part of the story too.",
+      "bigWin": "{{us}} - {{them}} over {{vs}} on {{map}}",
+      "closeWin": "{{us}} - {{them}} against {{vs}} on {{map}}, down to the last rounds",
+      "ace": "{{who}} took all five against {{vs}} on {{map}}",
+      "clutches": "{{who}} won {{count}} clutches against {{vs}} on {{map}}"
+    },
+    "whatNow": "What now?",
+    "whatNowText": "On Hardcore this is the end. Or go on as Standard, the way some people did after the forums posted the obituary: the memorial stays, the Hardcore badge goes for good.",
+    "goOn": "Go on as Standard",
+    "goOnAsk": "Go on as Standard? The Hardcore badge goes for good. The memorial stays in the career.",
+    "wentOn": "The clan goes on. The next season starts.",
+    "restInPeace": "Or leave it here: the memorial stays in the Graveyard on the Career page."
+  },
+  "warnings": {
+    "relegation": {
+      "title": "One more last place and the league drops you.",
+      "text": "Last in Open last season, and {{place}} of {{clans}} now.",
+      "irc": "admin: reminder, clans finishing last in Open twice in a row lose their spot. you're on the list"
+    },
+    "broke": {
+      "title": "The fund is empty.",
+      "text": "{{weeks}} match weeks in the red with no sponsor (the fund is at {{fund}}). A whole season like this and the clan is done.",
+      "irc": "the server bill bounced. nobody's said it out loud yet"
+    },
+    "walkout": {
+      "title": "The roster is about to walk out.",
+      "text": "{{names}} are looking at other clans. Three leaving in the off-season would end the clan.",
+      "irc": "two of you were seen idling in another clan's channel"
+    },
+    "leaving": {
+      "title": "Someone wants out.",
+      "text": "{{names}} will leave in the off-season unless things change: a win, minutes, a kind word.",
+      "irc": "{{names}} changed their away message to 'looking for a team'"
+    },
+    "noShows": {
+      "title": "No-shows count against you.",
+      "text": "{{count}} no-show(s) this career. The league remembers, and so does everyone in #clan.",
+      "irc": "someone in the league thread asked if your clan still exists"
+    }
+  },
+  "clock": {
+    "title": "Pace",
+    "note": "Play when you like, or on the real clock: match nights at fixed times, like a real league.",
+    "paces": {
+      "own": {
+        "name": "Your own pace",
+        "text": "Nights happen when you play them. Stop for a month, come back, nothing moved."
+      },
+      "realtime": {
+        "name": "Real time",
+        "text": "Match nights on your nights at your time. Miss one and it's a forfeit, the way leagues ran it. Can be switched to your own pace later, never back."
+      }
+    },
+    "nights": "Match nights",
+    "time": "At",
+    "pickNights": "Pick one to three nights a week.",
+    "badgeLost": "Was Real time",
+    "toOwn": "Switch to your own pace",
+    "toOwnAsk": "Switch this career to your own pace? Nights stop having times. The Real time badge goes for good: it can't be switched back.",
+    "toOwnDone": "This career is at your own pace now.",
+    "onNow": "on now",
+    "inDays": "in {{d}} d {{h}} h",
+    "inHours": "in {{h}} h {{m}} min",
+    "inMinutes": "in {{m}} min",
+    "moved": "(moved)",
+    "scrimAnyTime": "Arranged in IRC: play it any time before the match night. If it isn't played when the match night opens, it falls through.",
+    "fellThrough": "It fell through: the match night came first.",
+    "opensAt": "It opens at {{time}}, 15 minutes before. Start it within 15 minutes of its time, or it's a forfeit.",
+    "auto": "Can't make it? Let the bots play it at the time (your bench in your place).",
+    "autoOn": "The bots play it at the time.",
+    "autoOff": "You're playing it yourself.",
+    "askMove": "Ask to move it ({{left}} left this season)",
+    "moveTo": "New time",
+    "ask": "Ask them",
+    "asking": "Asking…",
+    "moveYes": "They said yes. The night moved.",
+    "moveNo": "They said no. It stays where it was (the asking still counts).",
+    "moveRules": "Asked at least three days ahead, three times a season, to a time within a week. The other clan can say no.",
+    "yourNights": "Your nights: {{days}} at {{time}}.",
+    "vacation": "Vacation",
+    "vacationNote": "Announced at least two days ahead. Match nights in it move past it. {{left}} days left this season.",
+    "vacationLine": "Away {{from}} to {{to}}",
+    "from": "From",
+    "to": "To",
+    "takeVacation": "Take the vacation",
+    "vacationSet": "Vacation set. The clan said bye in #clan.",
+    "reminders": "Reminders",
+    "remindersNote": "A desktop notification 30 minutes before each match night and when it starts. Add a Discord webhook to get them on your phone too. The link stays on this computer: exported careers don't carry it.",
+    "discordLink": "Discord webhook link",
+    "discordSave": "Save",
+    "discordSaved": "Reminders go to Discord too.",
+    "discordOn": "Reminders also go to a Discord channel.",
+    "discordOff": "Stop",
+    "discordRemoved": "No more Discord reminders.",
+    "noShows_one": "{{count}} no-show this career.",
+    "noShows_other": "{{count}} no-shows this career."
+  },
+  "kick": {
+    "open": "Kick {{name}} from the clan…",
+    "how": "How does {{name}} find out?",
+    "tell": "Tell him first",
+    "topic": "Just change the topic",
+    "note": "Telling him is kinder: his friends take it better, and he's less likely to hold a grudge. Some kicked players are never seen again. Some join another clan in your league, and remember everything, including your strats.",
+    "kicking": "Kicking…",
+    "wentGone": "{{name}} is gone.",
+    "wentRevenge": "{{name}} is gone. And already talking in #find-a-scrim.",
+    "left": "Not in the clan anymore.",
+    "nowIn": "Plays for {{clan}} now.",
+    "irc": {
+      "tellYou": "hey. this is hard to say but we're going a different way. you're out. sorry man",
+      "tellHim": "wow. ok. after everything. fine",
+      "tellClan": "{{name}} has been removed from the clan roster",
+      "topic": "topic changed: roster: everyone but {{name}}. tryouts sunday",
+      "findsOut": "uh. did i just get kicked by TOPIC? seriously?",
+      "mateSad": "that sucks. he was my duo",
+      "mateAngry": "you didn't even tell him? that's cold",
+      "relieved": "honestly it was time",
+      "joined": "just joined {{clan}}. see you on the server. i know how you play",
+      "traitor": "{{name}} joined {{clan}}. traitor",
+      "gone": "{{name}} set away: 'retired. gg'",
+      "taunt": {
+        "0": "can't wait for {{map}}. i know every call you're about to make",
+        "1": "still running the same stuff? we'll be ready",
+        "2": "tell your entry i said hi. still peeking the same corner?"
+      },
+      "mateSad_f": "that sucks. she was my duo",
+      "mateAngry_f": "you didn't even tell her? that's cold"
+    },
+    "tell_f": "Tell her first",
+    "note_f": "Telling her is kinder: her friends take it better, and she's less likely to hold a grudge. Some kicked players are never seen again. Some join another clan in your league, and remember everything, including your strats."
+  },
+  "takeover": {
+    "title": "Or take over a clan",
+    "note": "Become the captain of a clan already in the league. Each comes with what its players expect from you.",
+    "rank": "No. {{rank}} on paper (strength {{strength}})",
+    "styles": {
+      "rush": "rushers",
+      "awp": "AWP-heavy",
+      "slow": "slow defaults",
+      "fakes": "fake-happy",
+      "plain": "by the book"
+    },
+    "goals": {
+      "win": {
+        "label": "Top team.",
+        "text": "Expectations: win the league."
+      },
+      "playoffs": {
+        "label": "Middle of the table.",
+        "text": "Expectations: make the playoffs."
+      },
+      "surprise": {
+        "label": "Regional underdog.",
+        "text": "Expectations: beat somebody you shouldn't."
+      },
+      "notLast": {
+        "label": "Struggling.",
+        "text": "Expectations: don't finish last."
+      }
+    },
+    "stars": "Best players: {{stars}}",
+    "take": "Take over {{name}}",
+    "expects": "This season the clan expects:",
+    "judgedMet": "{{season}} {{year}}: {{goal}} Met it.",
+    "judgedMissed": "{{season}} {{year}}: {{goal}} Missed it.",
+    "irc": {
+      "joined": "you are now the captain of {{clan}}",
+      "wary": "so you're the new guy running things. we'll see",
+      "hello": {
+        "0": "welcome. don't change the strats too much pls",
+        "1": "hey captain. when's practice"
+      },
+      "goal": {
+        "win": "topic: new captain. same goal: WIN THE LEAGUE",
+        "playoffs": "topic: new captain. top four or bust",
+        "surprise": "topic: new captain. let's ruin someone's season",
+        "notLast": "topic: new captain. just don't finish last ok"
+      },
+      "met": {
+        "win": "we did it. told you we'd win it",
+        "playoffs": "playoffs. that's what we said",
+        "surprise": "nobody saw that coming. we did",
+        "notLast": "not last! small wins"
+      },
+      "missed": {
+        "win": "we were supposed to WIN. what happened",
+        "playoffs": "no playoffs. this isn't good enough",
+        "surprise": "we didn't beat anybody good. again",
+        "notLast": "last. great. just great"
+      }
+    }
+  },
+  "people": {
+    "title": "Players",
+    "note": "How many of the players the world makes are women: candidates, other clans, everyone not written into the story. Clan chat, AI Conversation and the texts follow it.",
+    "slider": "Men to women",
+    "men": "Men",
+    "women": "Women",
+    "value": "{{women}}% women, {{men}}% men"
+  },
+  "rivals": {
+    "title": "Rival skill",
+    "note": "How good the other clans are, as a curve: easier at the bottom, tougher at the top, everyone getting better over the season and the years.",
+    "later": "Moves the curve from now on: the clans you meet next and how fast they improve. What's done stays.",
+    "gentle": {
+      "name": "Gentle",
+      "text": "Softer clans at the bottom, a slower climb in skill, and the top stays in reach."
+    },
+    "normal": {
+      "name": "Normal",
+      "text": "The league as written: clans improve a little each week and a point a year."
+    },
+    "steep": {
+      "name": "Steep",
+      "text": "Tougher from the start, sharper up the ladder, and rivals that keep getting better."
+    },
+    "changed": "Rival skill is {{name}} from now on."
+  },
+  "role": {
+    "title": "Your role",
+    "note": "Who runs the clan, where you start, and who calls the plays.",
+    "kindLabel": "Your role",
+    "kinds": {
+      "player": {
+        "name": "Player-captain",
+        "text": "You run the clan and play as one of the five."
+      },
+      "coach": {
+        "name": "Manager-coach",
+        "text": "You run the clan from the side: your five play, you watch or skip the nights."
+      }
+    },
+    "pos": "Starting position",
+    "posInfo": "Where you start in each plan: the plan's group of that kind is yours, the bots take the rest. It can change between nights.",
+    "caller": "Who calls",
+    "callerInfo": "You call the plays, or one of your players does. A caller picks how plans finish, tells you your spot each round and calls the rotation.",
+    "youCall": "You call",
+    "howToCall": "{{name}} calls. In game: \"how about rush b\" suggests a plan (he may say no), \"lets do rush b\" overrules him (it wins, and he remembers).",
+    "saved": "Saved for the next night.",
+    "went": "You went where your caller sent you in {{went}} of {{judged}} rounds.",
+    "suggested_one": "{{count}} suggestion, {{taken}} taken.",
+    "suggested_other": "{{count}} suggestions, {{taken}} taken.",
+    "overruledLine_one": "You overruled him once.",
+    "overruledLine_other": "You overruled him {{count}} times.",
+    "irc": {
+      "ignored": "i told you where to go {{ignored}} times and you went somewhere else. why do i even call",
+      "followed": "good stuff tonight. you were where i needed you",
+      "overruled": "you overruled me {{overruled}} times. maybe you should call then"
+    },
+    "howToCall_f": "{{name}} calls. In game: \"how about rush b\" suggests a plan (she may say no), \"lets do rush b\" overrules her (it wins, and she remembers).",
+    "overruledLine_f_one": "You overruled her once.",
+    "overruledLine_f_other": "You overruled her {{count}} times."
+  },
+  "practice": {
+    "title": "Practice",
+    "note": "Practice is how your bots learn the plans. A plan they know well: on time to their spots, they wait for each other at the meetings, the grenades land where they should.",
+    "dryRun": "Dry run",
+    "dryRunText": "Your five walk your plans on the next match's map with nobody shooting back. Learns the plans the most.",
+    "addDryRun": "Put on a dry run",
+    "spar": "Practice match",
+    "sparText": "12 rounds against Sauna Rush playing a style you pick, on the next match's map.",
+    "styleLabel": "They play like",
+    "styles": {
+      "rush": "Rushers",
+      "awp": "AWP-heavy",
+      "slow": "Slow defaults",
+      "fakes": "Fake-happy",
+      "plain": "By the book",
+      "rival": "Your rival"
+    },
+    "addSpar": "Put on a practice match",
+    "added": "It's the next night.",
+    "onNow": "There's a practice night on: play it, watch it, skip it or call it off first.",
+    "callOff": "Call it off",
+    "dryRunRules": "{{rounds}} rounds walking your plans, the other side standing still.",
+    "sparRules": "{{rounds}} rounds, all played, against {{style}}.",
+    "knowsTitle": "How well they know each plan",
+    "knowsNone": "Nobody's run a plan yet. Each one starts at {{start}} of 100 until it's practiced.",
+    "recordTitle": "Plans tonight",
+    "recordNote": "Your rounds by plan: how they went, the meetings they made, the grenades that landed.",
+    "recordRounds": "{{won}} of {{rounds}} rounds won",
+    "recordMeets": "met up {{met}} of {{meets}} times",
+    "recordThrows": "{{good}} of {{thrown}} grenades landed",
+    "irc": {
+      "dryRun": "dry run done. {{plans}} plans walked, met up {{met}} of {{meets}} times, {{throws}} of {{thrown}} nades landed"
+    }
+  },
+  "era": {
+    "irc": {
+      "farewell": "thats it for me guys. new job, real life, all that. was fun. gg"
+    },
+    "finaleKicker": "Winter {{year}}",
+    "finaleTitle": "The end of an era",
+    "finaleText": "That was the era's last season. The legacy of {{clan}} goes into the Hall of Fame. Then the years can go on, or you can start a new career that carries some of this one with it.",
+    "continue": "Keep going",
+    "continueAsk": "Keep going past the era? The legacy is written now; the years go on.",
+    "continued": "The years go on.",
+    "new": "New career with carry-overs",
+    "newAsk": "Start a new career with carry-overs? This one's legacy is written. The new one starts in the same world, with your best player as a veteran, $40, and rivals who remember you.",
+    "newStarted": "A new career, the same world.",
+    "newNote": "A new career keeps this world's code, so the same people and clans show up.",
+    "legacy": "Legacy",
+    "legacyLine": "{{seasons}} seasons, {{won}}-{{lost}} in matches, {{titles}} titles. Best finish: {{best}}.",
+    "hall": "Hall of Fame",
+    "hallNote": "Every career that saw the era out, and every Hardcore clan that didn't, on this computer.",
+    "hallLegacy": "saw the era out in {{year}}",
+    "code": "World code (optional)",
+    "codeInfo": "Another career's world code: the same generated people and clans. Find a career's code in its Careers menu.",
+    "codePlaceholder": "from another career",
+    "copyCode": "Copy world code ({{code}})",
+    "copied": "World code copied."
+  },
+  "calls": {
+    "label": "Plan",
+    "suggest": "Suggest it to {{name}}",
+    "overrule": "Overrule: run it",
+    "call": "Call it",
+    "sending": "Sending…",
+    "suggested": "Suggested {{plan}} to {{name}}. Watch team chat for the answer.",
+    "called": "Called: {{plan}}."
+  },
+  "why": {
+    "label": "Ask the coach about",
+    "roundWon": "round {{n}} (won)",
+    "roundLost": "round {{n}} (lost)",
+    "ask": "Why?",
+    "asking": "Thinking…",
+    "titleWon": "Why we won round {{n}}",
+    "titleLost": "Why we lost round {{n}}",
+    "openedWon": "{{by}} opened it on {{of}} at {{t}} s, and their side didn't trade it.",
+    "openedTraded": "{{by}} opened it on {{of}} at {{t}} s, but was traded right away.",
+    "openedLostTraded": "{{by}} got the first kill on {{of}} at {{t}} s; we traded it.",
+    "openedLost": "{{by}} got the first kill on {{of}} at {{t}} s, and nobody traded it.",
+    "downEarly": "By 30 seconds we'd lost {{us}} to their {{them}}.",
+    "buys": "We were on a {{ours}} buy, they were on a {{theirs}} buy.",
+    "plans": "We ran {{plan}} against their {{theirs}}. Meetups missed: {{missed}}. Grenades that went wrong: {{bad}}.",
+    "clutchTheirs": "{{who}} won a 1v{{vs}} for them.",
+    "clutchOurs": "{{who}} won a 1v{{vs}} for us.",
+    "ended": "It ended: {{why}}.",
+    "notThere": "You weren't where the caller sent you ({{place}})."
+  }
+}

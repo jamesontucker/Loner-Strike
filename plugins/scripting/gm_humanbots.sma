@@ -222,6 +222,9 @@ enum { PLAY_TEAM, PLAY_SOLO, PLAY_HOLD }                // gm_botplay (gamemodes
 enum { KIND_RUSHER, KIND_ROAMER, KIND_LURKER, KIND_CAREFUL }
 
 new Float:g_Skill[33], g_SkillStyle[33]
+// a Career player's reflexes: its reaction times times this (1.0: as its skill has them)
+new Float:g_Quick[33] = { 1.0, ... }
+new g_pCareerSpread
 new g_Target[33], g_LastTarget[33]
 new Float:g_LostAt[33], Float:g_TargetAngVel[33], Float:g_TargetDist[33]
 new Float:g_Unlock[33]
@@ -261,6 +264,11 @@ public plugin_init()
 	g_pBhop      = register_cvar("gm_hb_bhop", "1")
 	g_pBhopReal  = register_cvar("gm_hb_bhop_real", "0")
 	g_pTilt      = register_cvar("gm_hb_tilt", "1")
+	// Career players (gm_people aim=): how far apart aim 0 and aim 100 are, as a ratio of their
+	// skill multipliers (4.5: aim 100 plays at 0.40, aim 50 at 0.85, aim 0 at 1.8). Calibrated
+	// 2026-12-09 on 8 MR15s between league clans: a clan 10 points stronger wins about three in
+	// four, 15 points about five in six (6 made it near certain)
+	g_pCareerSpread = register_cvar("gm_hb_career_spread", "4.5")
 	g_pShowoff   = register_cvar("gm_hb_showoff", "1")
 	g_pHabits    = register_cvar("gm_hb_habits", "1")
 	g_pAfk       = register_cvar("gm_hb_afk", "1")
@@ -1295,6 +1303,22 @@ sample_skill(id, s)
 	cache_temper(id)
 	new h = name_hash(id)
 	new Float:at = float((h / 11) % 1000) / 1000.0
+	// a Career player (gm_people's [people] aim=, 0-100): where in the style's range it sits
+	// comes from that instead of its name (aim 100 the style's best, 0 its worst)
+	new aim = g_PeopleLib ? people_get(id, "aim") : -1
+	if (aim >= 0)
+	{
+		// (a Career player: wider than a lobby's range, so a clan with better aim is clearly better;
+		// still a person at both ends: the best is a sharp pub regular, not a Hacker, and the worst
+		// a newbie who hits something. Skill scales reactions, tracking, spray and recoil alike)
+		new Float:spread = floatclamp(get_pcvar_float(g_pCareerSpread), 1.5, 10.0)
+		g_Skill[id] = 0.40 * floatpower(spread, (100.0 - float(clamp(aim, 0, 100))) / 100.0)
+		// reflexes (0-100): its reactions alone, 50 as the style has them, 100 near half again quicker
+		new rf = people_get(id, "reflexes")
+		g_Quick[id] = rf >= 0 ? 1.0 + (50.0 - float(clamp(rf, 0, 100))) / 110.0 : 1.0
+		return
+	}
+	g_Quick[id] = 1.0
 	// Pub lobbies are lopsided: a few sharp players, a crowd of average ones, some bad
 	new Float:mid = (STYLES[s][ST_SkillLo] + STYLES[s][ST_SkillHi]) / 2.0
 	if (s == STYLE_PUB)
@@ -1667,7 +1691,7 @@ engage(id, target, Float:angle, Float:dist, s, Float:now)
 	// (Gods' skill is 0: a hair of it, so the flick and its overshoot are a real person's,
 	// not a frame's)
 	new Float:skill = s == STYLE_GOD ? floatmax(skill_of(id), 0.10) : skill_of(id)
-	new Float:rt = ex_gaussian(STYLES[s][ST_RtMu], STYLES[s][ST_RtSigma], STYLES[s][ST_RtTau]) * skill
+	new Float:rt = ex_gaussian(STYLES[s][ST_RtMu], STYLES[s][ST_RtSigma], STYLES[s][ST_RtTau]) * skill * g_Quick[id]
 	rt *= (1.0 + dist / 3000.0) * (1.0 + angle / 90.0)
 	new Float:vel[3]
 	pev(target, pev_velocity, vel)

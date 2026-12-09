@@ -2247,3 +2247,19 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .now-mode-what p { margin: 2px 0 0; font-size: 14px; }
 section > .bot-talk.quiet + .section-head { margin-top: 16px; }
 @media (max-width: 640px) { .start-grid, .start-rules-fields { grid-template-columns: minmax(0, 1fr); } .start h1 { font-size: 28px; } }
+/* Career's line under its name in the sidebar ("Run a CS clan, 2003-2007") */
+.nav-item:has(.nav-tagline) { flex-wrap: wrap; row-gap: 0; }
+.nav-item .nav-tagline { flex-basis: 100%; margin-inline-start: 30px; font-weight: 400; font-size: 12px; line-height: 1.2; }
+/* Play's link back into Career */
+.continue-career { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0 0 14px; padding: 8px 12px; background: var(--panel); box-shadow: var(--raised); border-radius: 3px; }
+/* the quick bar during a Career night: why the map, bots and rounds aren't there */
+.qb-note { align-self: center; font-size: 13px; color: var(--bone-dim); padding: 0 8px; }
+
+/* The overlay (overlay.rs): the app in its own always-on-top window over the game, phone-width */
+html.overlay body { background: var(--bg); }
+.overlay-bar {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 30px; padding: 0 6px 0 12px; background: var(--panel-2); box-shadow: var(--raised); user-select: none; cursor: grab;
+  font-family: var(--stencil); font-size: 14px; color: var(--bone);
+}
+.overlay-bar .btn { min-height: 0; height: 22px; padding: 0 10px; font-size: 16px; line-height: 1; }

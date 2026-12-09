@@ -4,6 +4,7 @@
 
 mod admins;
 mod app_api;
+mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
 mod archive;
 mod caps; // [Caps]
@@ -39,6 +40,7 @@ mod mapcopy;
 mod modevote;
 mod notify;
 mod orders; // the order model: comes with voice commands and AI Conversation
+mod overlay; // 2.0.0: the app over the game, our own always-on-top window
 mod panel_api;
 mod playvoice; // voice commands to bots from the host's microphone in Play
 mod pluginpack;
@@ -187,6 +189,8 @@ fn main() {
             orders::watch(state.clone());
             // Play voice: the host's microphone, only while it's on and the game hosts a map
             playvoice::watch(state.clone());
+            // the overlay, asked for from inside the game (say /overlay, or a key bound to ls_overlay)
+            overlay::watch(state.clone());
             // AI agents (MCP), if turned on in Settings
             mcp::start(&state);
             #[cfg(target_os = "macos")]
@@ -215,6 +219,7 @@ fn main() {
             let handle = app.handle().clone();
             let next_panel = std::sync::atomic::AtomicU32::new(1);
             let start_url = url.clone();
+            let _ = overlay::BASE.set(url.to_string());
             let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
                 .on_new_window(move |url, features| {
                     if url.as_str() != "about:blank" {

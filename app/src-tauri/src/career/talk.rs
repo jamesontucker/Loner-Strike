@@ -1,0 +1,139 @@
+//! Typing in the Locker room (CAREER-PLAN.md 4, Slice 7). Career is complete without it: every
+//! event has written choices. With AI Conversation on, there's also "or type your own": what you
+//! type goes into the channel, and the one you're talking to answers in character from the local
+//! model, given who they are, how they feel about you and what they remember.
+//!
+//! Fair either way: an answer typed to an event is classified to the nearest written choice by
+//! its tone (warm or cold, or the choice it names), so the consequences are the same ones the
+//! choices have. Talk outside an event changes nothing but the channel.
+
+use super::save::Career;
+use super::story;
+use serde_json::json;
+
+/// Words that make a typed answer warm or cold (lowercase; a word or a short phrase)
+const WARM: &[&str] = &["thanks", "thank", "thx", "ty", "sure", "ok", "okay", "np", "no problem", "of course", "yes", "yeah", "yep", "ya", "promise", "we got", "got you", "got u", "legend", "nice", "gg", "proud", "love", "good", "great", "deal", "fine", "sorry", "my bad", "rest", "take care", "dont worry", "don't worry", "welcome", "glad", "lets go", "let's go"];
+const COLD: &[&str] = &["no", "nope", "nah", "stfu", "shut up", "your fault", "ur fault", "noob", "bad", "trash", "whatever", "idc", "don't care", "dont care", "leave", "kick", "bench", "earn it", "too bad", "deal with it", "cry", "loser", "never", "forget it", "quit", "lol no", "why"];
+
+/// How warm a typed answer is: positive warm, negative cold, 0 neither
+pub fn tone(text: &str) -> i32 {
+    let t = format!(" {} ", text.to_lowercase().chars().map(|c| if c.is_alphanumeric() || c == '\'' { c } else { ' ' }).collect::<String>());
+    let has = |w: &str| t.contains(&format!(" {w} "));
+    WARM.iter().filter(|w| has(w)).count() as i32 - COLD.iter().filter(|w| has(w)).count() as i32
+}
+
+/// The written choice a typed answer counts as: the one whose words it shares most (the choice's
+/// own text, `labels`), else by tone (the warmest choice for a warm answer, the coldest for a
+/// cold one, by what each does to how they feel about you: `feels`), else the first
+pub fn classify(text: &str, labels: &[String], feels: &[i8]) -> usize {
+    let words = |s: &str| -> Vec<String> { s.to_lowercase().split(|c: char| !c.is_alphanumeric()).filter(|w| w.len() > 2).map(String::from).collect() };
+    let mine = words(text);
+    let best = labels
+        .iter()
+        .enumerate()
+        .map(|(i, l)| (i, words(l).iter().filter(|w| mine.contains(w)).count()))
+        .max_by_key(|(i, n)| (*n, std::cmp::Reverse(*i)));
+    if let Some((i, n)) = best {
+        if n >= 2 {
+            return i;
+        }
+    }
+    let t = tone(text);
+    if feels.is_empty() {
+        return 0;
+    }
+    if t > 0 {
+        return feels.iter().enumerate().max_by_key(|(i, f)| (**f, std::cmp::Reverse(*i))).map(|(i, _)| i).unwrap_or(0);
+    }
+    if t < 0 {
+        return feels.iter().enumerate().min_by_key(|(i, f)| (**f, *i)).map(|(i, _)| i).unwrap_or(0);
+    }
+    0
+}
+
+/// The prompt for one reply: who they are and how they feel, what they remember (the page sends
+/// those lines as it shows them), the last lines here
+pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: &[String]) -> Option<crate::smartchat::reply::ReplyReq> {
+    let p = c.player(who)?;
+    let feel = match p.feel {
+        f if f >= 3 => "likes you a lot",
+        f if f >= 1 => "likes you",
+        f if f <= -3 => "is fed up with you",
+        f if f <= -1 => "is annoyed with you",
+        _ => "is fine with you",
+    };
+    let mood = match p.morale {
+        m if m >= 2 => "happy",
+        m if m <= -2 => "sulking",
+        _ => "normal",
+    };
+    let mut events: Vec<String> = memories.iter().take(4).map(|m| crate::smartchat::reply::plain(m, 120)).collect();
+    events.push(format!("{} {feel}", p.name));
+    Some(
+        crate::smartchat::reply::ReplyReq {
+            bot: p.name.clone(),
+            persona: if p.arch.is_empty() { "f".into() } else { p.arch.replace('_', " ") },
+            mood: mood.into(),
+            kind: "reply".into(),
+            message: crate::smartchat::reply::plain(text, 160),
+            human: "you".into(),
+            history: history.iter().rev().take(6).rev().map(|h| crate::smartchat::reply::plain(h, 120)).collect(),
+            context: json!({"place": "the clan's IRC channel", "clan": c.clan.name, "week": c.week}).as_object().cloned().unwrap_or_default(),
+            traits: crate::smartchat::reply::plain(&format!("{} {}, {}, {} years old, plays {}", p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
+            relation: if p.clan == c.clan.id { "clanmate".into() } else { "rival".into() },
+            events,
+            rude: true,
+            lobby: "normal".into(),
+            ..Default::default()
+        }
+        .tidy(),
+    )
+}
+
+/// Your line in a channel (kept as you typed it: it isn't translated)
+pub fn say_raw(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) {
+    let t = crate::smartchat::reply::plain(text, 200);
+    if !t.is_empty() {
+        story::say(c, chan, who, "talk.raw", json!({"text": t}), night);
+    }
+}
+
+/// An event's choices as the classifier sees them: (labels as the page showed them, how each
+/// changes their feelings about you)
+pub fn choices_of(id: &str, labels: &[String]) -> (Vec<String>, Vec<i8>) {
+    let ch = story::choices(id);
+    (labels.iter().take(ch.len()).cloned().collect(), ch.iter().map(|c| c.feel).collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_typed_answer_counts_as_the_nearest_choice() {
+        let labels: Vec<String> = ["we will get jerseys. $20 from the fund", "good luck man"].iter().map(|s| s.to_string()).collect();
+        let feels = [2i8, -3];
+        // the words of a choice
+        assert_eq!(classify("ok fine we will get you jerseys", &labels, &feels), 0);
+        // by tone: warm to the warmest, cold to the coldest
+        assert_eq!(classify("you're a legend, thanks for telling me", &labels, &feels), 0);
+        assert_eq!(classify("lol no. leave then", &labels, &feels), 1);
+        // neither: the first
+        assert_eq!(classify("hmm", &labels, &feels), 0);
+        assert!(tone("thx man, we got this") > 0 && tone("your fault, noob") < 0 && tone("") == 0);
+        // "no" inside a word isn't "no"
+        assert_eq!(tone("nothing to say"), 0);
+    }
+
+    #[test]
+    fn the_prompt_knows_who_and_what_they_remember() {
+        let c = super::super::new_career("c-talk", "cstrike", 1);
+        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()]).unwrap();
+        assert_eq!((r.bot.as_str(), r.relation.as_str()), ("Celery", "clanmate"));
+        assert!(r.events.iter().any(|e| e.contains("paused")) && r.events.iter().any(|e| e.contains("likes you")));
+        assert_eq!(r.history, ["<Leek> gg"]);
+        assert!(request(&c, "nobody", "hi", &[], &[]).is_none());
+        let (labels, feels) = choices_of("poach", &["a".into(), "b".into(), "c".into()]);
+        assert_eq!((labels.len(), feels.len()), (2, 2));
+    }
+}

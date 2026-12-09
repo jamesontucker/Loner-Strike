@@ -1,0 +1,95 @@
+// What the app sends for Career (app/src-tauri/src/career/save.rs and mod.rs).
+
+export type Stats = { aim: number; reflexes: number; nerve: number; teamwork: number; aggression: number; utility: number };
+export type Memory = { week: number; night: string; key: string; args: Record<string, unknown>; weight: number; count: number };
+export type Player = {
+  id: string;
+  name: string;
+  clan: string;
+  pos: string;
+  stats: Stats;
+  gun: string;
+  age: number;
+  region: string;
+  feel: number;
+  morale: number;
+  /** the last three nights' ratings (people.rs) */
+  form?: number[];
+  /** a candidate (tryouts.rs): his #findclan line, condition, what you know, his ranges, report and tryout night */
+  line?: number;
+  cond?: string;
+  known?: string;
+  range?: Partial<Record<"aim" | "reflexes" | "nerve" | "teamwork" | "aggression", [number, number]>>;
+  report?: { best: string; worst: string };
+  tryout?: { k: number; d: number; hs: number; rounds: number; score: [number, number] };
+  bench: boolean;
+  memories: Memory[];
+  /** "f" or "m" (people.rs: the Men <-> Women slider) */
+  g?: "f" | "m";
+  /** left your clan (people.rs, kick.rs), or back for revenge in another clan (kick.rs) */
+  left?: { season: string; year: number; why: string };
+  grudge?: { clan: string; site: number | null; season: string; year: number };
+};
+export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[] };
+export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };
+export type Round = { w: number; side: string; why: string; clutch: string; vs: number; buy?: [number, number]; you?: [number, string] | null; plans?: string[]; rec?: number[] };
+export type Kill = { round: number; t: number; by: string; of: string; at: [number, number, number]; fell: [number, number, number]; hs: boolean; gun: string };
+export type Note = { kind: "keep" | "cost" | "try"; key: string; args: Record<string, unknown>; rounds: number[]; replay: [string, number] | null };
+export type Outcome = { score: [number, number]; rounds: number; overtime: boolean; map: string; date: string; teams: [Line[], Line[]]; log: Round[]; kills?: Kill[]; how?: "play" | "watch" | "skip" | "quick" | "forfeit" | "noshow" | ""; resumed_at?: number; coach?: Note[]; recording?: string | null; calls?: [number, number, number] };
+export type Night = { id: string; kind: "scrim" | "match" | "tryout" | "lan" | "dryrun"; vs: string; map: string; maxrounds: number; playall: boolean; knife: boolean; overtime: boolean; state: "next" | "playing" | "simulating" | "stopped" | "done"; starts: number; how?: string; at?: number; auto?: boolean; moved?: boolean; practice?: string; style?: string; so_far?: Outcome | null; note?: string; result: Outcome | null };
+export type Message = { n: number; chan: string; who: string; key: string; args: Record<string, unknown>; night: string };
+export type Event = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
+export type Fixture = { week: number; stage: "league" | "semi" | "final"; a: string; b: string; map: string; score: [number, number] | null; how: string; tries?: number; note?: string; so_far?: Round[]; from?: number };
+export type News = { week: number; key: string; args: Record<string, unknown> };
+export type Season = { division?: string; name: string; clans: string[]; fixtures: Fixture[]; level: string; rival: string; rivals?: string[]; queue: number[]; running: [number, string] | null; news: News[]; ended: string; paused?: boolean };
+export type Row = { clan: string; played: number; won: number; lost: number; drawn: number; rounds_for: number; rounds_against: number };
+export type Career = {
+  id: string;
+  name: string;
+  game: string;
+  year: number;
+  season: string;
+  week: number;
+  fund: number;
+  clan: Clan;
+  others: Clan[];
+  players: Player[];
+  nights: Night[];
+  messages: Message[];
+  events: Event[];
+  league?: Season | null;
+  /** your role (role.rs), as saved */
+  role?: { kind?: string; pos?: string; caller?: string };
+};
+export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
+/** The hidden server playing a skipped night (tools/health.rs progress) */
+export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
+/** Your game while a night is being played in it: the game itself running (hl.exe), seen since the start, seconds since the start */
+export type GameNow = { running: boolean; seen: boolean; since: number; missed?: boolean };
+export type Pick = { plan: string; runs: number; won: number };
+export type Scout = { clan: string; t_rounds: number; ct_rounds: number; t: Pick[]; ct: Pick[]; t_site: string; nights: number; matches: number };
+export type HistoryLine = { season: string; year: number; division: string; league: string; place: number; won: number; lost: number; ended: string; prize: number };
+export type Ledger = { week: number; night: string; fund: number; lines: { key: string; amount: number; count?: number; who?: string; broke?: boolean }[] };
+export type Money = { keep: { server: boolean; vent: boolean }; costs: { server: number; vent: number; chipIn: number }; sponsor: { who: string; pays: number } | null; ledger: Ledger[] };
+export type Series = { id: string; a: string; b: string; bans: [string, string][]; maps: string[]; games: [number, number][]; wins: [number, number] };
+export type Lan = { w: { year: number; groups: [string[], string[]]; fixtures: Fixture[]; series: Series[]; ended: string; paid?: number; champion?: string; stayed?: boolean }; tables: [Row[], Row[]]; veto: Series | null };
+/** Consequences (consequences.rs): the level, warnings, a dead clan's memorial, a replay, a transfer lock */
+export type Moment = { key: string; night?: string; vs?: string; us?: number; them?: number; map?: string; who?: string; count?: number };
+export type Memorial = { how: string; at: number; season: string; year: number; division: string; place: number; clans: number; seasons: number; won: number; lost: number; titles: number; best: { division: string; place: number } | null; players: { id: string; name: string; pos: string; age: number; aim: number }[]; moments: Moment[]; fund: number };
+export type Fate = { level: "relaxed" | "standard" | "hardcore"; levels: string[]; badgeLost: { season: string; year: number; fell?: boolean } | null; warnings: { key: string; args: Record<string, unknown> }[]; dead: Memorial | null; fell: Memorial | null; moved: { at: number } | null; replay: string | null; startOver: boolean; stops: number | null };
+/** Pace (pace.rs): Real time's nights, counters and vacations */
+export type Clock = { pace: "own" | "realtime"; days: number[]; minute: number; now: number; openEarly: number; grace: number; asked: number; asks: number; vacationDays: number; vacationMax: number; vacations: { from: number; to: number }[]; lost: { season: string; year: number } | null; noShows: number; discord?: boolean };
+export type RoleView = { kind: string; pos: string; caller: string; kinds: string[]; positions: string[] };
+export type View = { career: Career; seed?: string; era?: { finale: boolean; legacy: (Memorial & { clan?: string }) | null; rounds: number; lastYear: number }; knows?: { plans: string[]; rows: { id: string; name: string; levels: number[] }[]; start: number }; styles?: string[]; role?: RoleView; rivals?: string; consequences?: Fate; clock?: Clock; takeover?: { goal: string | null; judged: { season: string; goal: string; met: boolean }[] | null } | null; talk?: boolean; recordings?: { keep: number; cap_mb: number; count: number; mb: number }; worlds?: { qualified: boolean; cost: number; pool: string[]; lan: Lan | null }; money?: Money; scout?: Scout | null; ladder?: { next: string | null; history: HistoryLine[]; divisions: string[] }; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
+export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number; consequences?: string; dead?: { how: string; season: string; year: number } | null; moved?: boolean; badgeLost?: boolean };
+export type Fail = { ok: false; error: string };
+export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;
+
+/** How many choices each event has (story.rs choices()) */
+export const CHOICES: Record<string, number> = { scrimStar: 2, scrimWorst: 3, move: 2, poach: 2, afterWin: 2, afterLoss: 3, rivalTaunt: 2, bench: 3, late: 2, cheat: 2, dues: 3, kid: 2, strat: 2, music: 2, tired: 2 };
+
+/** The five numbers that are real bot settings today (night.rs): utility has no lever yet, so it isn't shown */
+export const STATS = ["aim", "reflexes", "nerve", "teamwork", "aggression"] as const;
+
+/** A line's worth, as story.rs rates it: kills and opening kills count, deaths cost */
+export const rating = (l: Line) => l.k * 2 + l.ok - l.d * 2 - l.od + l.clutch * 2;

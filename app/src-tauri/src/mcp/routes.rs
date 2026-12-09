@@ -172,6 +172,41 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/playvoice/meter"),
     ("GET", "/api/playvoice/mics"),
     ("GET", "/api/scrim"),
+    ("GET", "/api/career"),
+    ("POST", "/api/career/new"),
+    ("POST", "/api/app/overlay"),
+    ("GET", "/api/career/world"),
+    ("GET", "/api/career/hall"),
+    ("GET", "/api/career/:id"),
+    ("POST", "/api/career/:id/answer"),
+    ("POST", "/api/career/:id/play"),
+    ("POST", "/api/career/:id/skip"),
+    ("POST", "/api/career/:id/stop"),
+    ("POST", "/api/career/:id/level"),
+    ("POST", "/api/career/:id/decline"),
+    ("POST", "/api/career/:id/tryout"),
+    ("POST", "/api/career/:id/next-season"),
+    ("POST", "/api/career/:id/money"),
+    ("POST", "/api/career/:id/recordings"),
+    ("POST", "/api/career/:id/worlds"),
+    ("POST", "/api/career/:id/say"),
+    ("GET", "/api/career/:id/roster"),
+    ("GET", "/api/career/:id/export"),
+    ("POST", "/api/career/import"),
+    ("POST", "/api/career/:id/import"),
+    ("POST", "/api/career/:id/delete"),
+    ("POST", "/api/career/:id/consequences"),
+    ("POST", "/api/career/:id/replay"),
+    ("POST", "/api/career/:id/transfer"),
+    ("POST", "/api/career/:id/go-on"),
+    ("POST", "/api/career/:id/pace"),
+    ("POST", "/api/career/:id/kick"),
+    ("POST", "/api/career/:id/league"),
+    ("POST", "/api/career/:id/role"),
+    ("POST", "/api/career/:id/practice"),
+    ("POST", "/api/career/:id/finale"),
+    ("POST", "/api/career/:id/call"),
+    ("POST", "/api/career/:id/why"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/servercontent"),
@@ -659,6 +694,13 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/app/direct", &["on"]),
     ("/api/app/game", &["hl", "game"]),
     ("/api/app/launch", &["map", "mode", "bots", "menu", "restart", "settings", "lang"]),
+    ("/api/career/:id/play", &["night", "how", "resume", "lang"]),
+    ("/api/career/:id/skip", &["night", "resume"]),
+    ("/api/career/:id/recordings", &["keep", "cap_mb"]),
+    ("/api/career/:id/consequences", &["level"]),
+    ("/api/career/:id/replay", &["night"]),
+    ("/api/career/:id/kick", &["player", "told"]),
+    ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
@@ -1311,6 +1353,47 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/tools/editor/assets/copy" && b("to").and_then(Value::as_str) != Some("project") {
         return Policy::Ask("copy the map's files into the game's download folder".into());
     }
+    if route == "/api/career/:id/play" {
+        return Policy::Ask("start the game for the career's next night".into());
+    }
+    if route == "/api/career/:id/skip" {
+        return Policy::Ask("play the career's next night with bots on a hidden server".into());
+    }
+    if route == "/api/career/:id/delete" {
+        return Policy::Ask("delete a career and everything saved in it".into());
+    }
+    if route == "/api/career/:id/recordings" {
+        return Policy::Ask("change how many of a career's recordings are kept (older ones past it are deleted)".into());
+    }
+    if route == "/api/career/:id/consequences" {
+        return Policy::Ask("change a career's Consequences (easing Hardcore loses its badge for good)".into());
+    }
+    if route == "/api/career/:id/replay" {
+        return Policy::Ask("take back the career's last night and play it again".into());
+    }
+    if route == "/api/career/:id/transfer" {
+        return Policy::Ask("make a Hardcore career's transfer file (the career stops on this computer)".into());
+    }
+    if route == "/api/career/:id/pace" {
+        return match b("what").and_then(Value::as_str) {
+            // (turning it off only gives the night back to the person)
+            Some("auto") if !on("on") => Policy::Change,
+            Some("auto") => Policy::Ask("have the bots play the career's next night on a hidden server at its time".into()),
+            Some("reschedule") => Policy::Ask("ask the other clan to move a career night (it spends one of the season's three asks)".into()),
+            Some("vacation") => Policy::Ask("take a vacation in a Real time career (it spends vacation days and moves the nights in it)".into()),
+            Some("own") => Policy::Ask("switch a Real time career to your own pace (the badge goes for good)".into()),
+            _ => Policy::Ask("set where a career's reminders are posted on Discord".into()),
+        };
+    }
+    if route == "/api/career/:id/kick" {
+        return Policy::Ask("kick a player out of the career's clan (he may never come back, or come back against you)".into());
+    }
+    if route == "/api/career/:id/finale" {
+        return Policy::Ask("end a career's era: write its legacy, then go on or start a new career".into());
+    }
+    if route == "/api/career/:id/go-on" {
+        return Policy::Ask("go on after a Hardcore clan died, as Standard (the badge goes for good)".into());
+    }
     if route == "/api/app/launch" {
         return if on("restart") { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
     }
@@ -1456,6 +1539,25 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    "/api/app/overlay",
+    "/api/career/new",
+    "/api/career/:id/answer",
+    "/api/career/:id/stop",
+    "/api/career/:id/level",
+    "/api/career/:id/decline",
+    "/api/career/:id/tryout",
+    "/api/career/:id/next-season",
+    "/api/career/:id/money",
+    "/api/career/:id/recordings",
+    "/api/career/:id/worlds",
+    "/api/career/:id/say",
+    "/api/career/:id/league",
+    "/api/career/:id/role",
+    "/api/career/:id/practice",
+    "/api/career/:id/call",
+    "/api/career/:id/why",
+    "/api/career/:id/import",
+    "/api/career/import",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
@@ -1667,6 +1769,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
+    ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), the next night: play or watch it ({night, how, resume}), skip it (bots on a hidden server: {night, resume}), stop that"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
     ("/api/welcome", "the welcome message"),
@@ -1708,6 +1811,20 @@ pub fn area_of(path: &str) -> &'static str {
 mod roles_policy_tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn career_routes_that_delete_or_start_ask() {
+        let none = json!({});
+        // Real time: the bots playing a night, a move, a vacation and leaving Real time ask; only
+        // giving a night back to the person doesn't
+        for body in [json!({"what": "auto", "on": true}), json!({"what": "reschedule"}), json!({"what": "vacation"}), json!({"what": "own"}), json!({"what": "discord"})] {
+            assert!(matches!(policy("POST", "/api/career/c-1/pace", &body), Policy::Ask(_)), "{body} asks");
+        }
+        assert_eq!(policy("POST", "/api/career/c-1/pace", &json!({"what": "auto", "on": false})), Policy::Change);
+        for p in ["/api/career/c-1/recordings", "/api/career/c-1/delete", "/api/career/c-1/play", "/api/career/c-1/skip", "/api/career/c-1/consequences", "/api/career/c-1/replay", "/api/career/c-1/transfer", "/api/career/c-1/go-on", "/api/career/c-1/pace", "/api/career/c-1/kick"] {
+            assert!(matches!(policy("POST", p, &none), Policy::Ask(_)), "{p} asks");
+        }
+    }
 
     /// P5: community roles: reading is reading; anything that grants or takes access, or is
     /// public, asks; the Discord owner code (a credential) is the person's alone and hidden.

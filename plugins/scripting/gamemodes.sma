@@ -714,6 +714,19 @@ public plugin_cfg()
 	}
 	// server.cfg (run after plugin_init) can bring back an old password
 	apply_panel_rcon()
+	// Career's per-night plan file (gm_scrim points the brain at it on a Career night): any other
+	// game, even later in the same game session, plays the map's own plans
+	if (get_cvar_pointer("bot_ls_plans_file") && !ls_career_on())
+		set_cvar_string("bot_ls_plans_file", "")
+	// (and its caller and the person's spot)
+	if (get_cvar_pointer("bot_ls_caller") && !ls_career_on())
+		set_cvar_string("bot_ls_caller", "")
+	if (get_cvar_pointer("bot_ls_you_kind") && !ls_career_on())
+		set_cvar_string("bot_ls_you_kind", "")
+	if (get_cvar_pointer("bot_ls_knows") && !ls_career_on())
+		set_cvar_string("bot_ls_knows", "")
+	if (get_cvar_pointer("bot_ls_dryrun") && !ls_career_on())
+		set_cvar_num("bot_ls_dryrun", 0)
 	if (g_Career)
 	{
 		career_cleanup()
@@ -2537,9 +2550,18 @@ apply_botstyle()
 	apply_botstyle_for(g_Cur, map, true)
 }
 
+// A Career match from the app: +localinfo ls_career <match id> on the command line, and its
+// players' file there (BotProfile_Career.db). Not CZ's own Career (g_Career, Tour of Duty).
+bool:ls_career_on()
+{
+	new career[48]
+	get_localinfo("ls_career", career, charsmax(career))
+	return career[0] && file_exists("BotProfile_Career.db", true)
+}
+
 apply_botstyle_for(mode, const map[], bool:presets)
 {
-	if (!get_cvar_pointer("gm_botstyle") || g_Career)
+	if (!get_cvar_pointer("gm_botstyle") || g_Career || ls_career_on())
 		return
 	// a map with a preset switches to its mode as it loads
 	if (presets && presets_enabled())
@@ -2580,6 +2602,13 @@ bool:botstyle_file(st, mode, const map[], file[], len)
 // roster (Classic when that file is missing)
 wanted_profile(mode, const map[], out[], len)
 {
+	// a Career match (the app starts it with +localinfo ls_career <match id>): its own players,
+	// named in BotProfile_Career.db, whatever the bot style says
+	if (ls_career_on())
+	{
+		copy(out, len, "BotProfile_Career.db")
+		return
+	}
 	if (get_cvar_pointer("gm_botstyle"))
 	{
 		new s = find_setting("gm_botstyle")
@@ -5190,10 +5219,12 @@ public srv_status()
 	if (!f)
 		return PLUGIN_HANDLED
 
-	fprintf(f, "{^"t^":^"state^",^"learn^":%d,^"learnstep^":^"%s^",^"mode^":^"%s^",^"map^":^"%s^",^"nav^":%d,^"career^":%d,^"navbatch^":%d,^"navleft^":%d,^"bots^":%d,^"quota^":%d,^"humans^":%d,^"maxplayers^":%d,^"timeleft^":%d,^"presets^":%d,^"addons_pending^":%d,^"version^":^"%s^",^"crashmap^":^"%s^",^"preset^":^"%s^",^"peaceful^":%d,^"paused^":%d,^"recording^":%d,^"timelimit^":%d,^"rounds_t^":%d,^"rounds_ct^":%d,^"nextmap^":^"%s^",^"safemode^":^"%s^"}^n",
+	fprintf(f, "{^"t^":^"state^",^"learn^":%d,^"learnstep^":^"%s^",^"mode^":^"%s^",^"map^":^"%s^",^"nav^":%d,^"career^":%d,^"navbatch^":%d,^"navleft^":%d,^"bots^":%d,^"quota^":%d,^"humans^":%d,^"maxplayers^":%d,^"timeleft^":%d,^"presets^":%d,^"addons_pending^":%d,^"version^":^"%s^",^"crashmap^":^"%s^",^"preset^":^"%s^",^"peaceful^":%d,^"paused^":%d,^"recording^":%d,^"timelimit^":%d,^"rounds_t^":%d,^"rounds_ct^":%d,^"nextmap^":^"%s^",^"safemode^":^"%s^",^"lsc^":%d}^n",
 		g_LearnPct, g_LearnStep, g_ModeId[g_Cur], map, has_nav(map), g_Career, navbatch_active(), navbatch_active() ? navqueue_count() : 0,
 		get_playersnum_ex(GetPlayers_ExcludeHuman), bot_quota_target(), get_playersnum_ex(GetPlayers_ExcludeBots), MaxClients,
-		get_timeleft(), presets_enabled(), addons_pending(), VERSION, g_CrashMap, pesc, get_cvar_num("bot_zombie"), g_Paused, g_Recording, get_cvar_num("mp_timelimit"), g_RoundsT, g_RoundsCT, next_map_name(), safe_note())
+		get_timeleft(), presets_enabled(), addons_pending(), VERSION, g_CrashMap, pesc, get_cvar_num("bot_zombie"), g_Paused, g_Recording, get_cvar_num("mp_timelimit"), g_RoundsT, g_RoundsCT, next_map_name(), safe_note(),
+		// (a Career night is on: gm_scrim says so; the app locks Play's controls)
+		get_cvar_pointer("gm_scrim_career") ? get_cvar_num("gm_scrim_career") : 0)
 
 	for (new i = 0; i < g_ModeCount; i++)
 	{

@@ -1,0 +1,46 @@
+{
+  "careers": [
+    {
+      "badgeLost": false,
+      "clan": "Basement Heroes",
+      "consequences": "standard",
+      "dead": null,
+      "game": "cstrike",
+      "id": "c-20430-1",
+      "losses": 1,
+      "moved": false,
+      "name": "Basement Heroes",
+      "nights": 2,
+      "pace": "own",
+      "played": 1796853825,
+      "season": "spring",
+      "tag": "bH",
+      "week": 2,
+      "wins": 0,
+      "year": 2004
+    },
+    {
+      "badgeLost": false,
+      "clan": "Basement Heroes",
+      "consequences": "hardcore",
+      "dead": {
+        "how": "walkout",
+        "season": "summer",
+        "year": 2004
+      },
+      "game": "cstrike",
+      "id": "c-20430-5",
+      "losses": 0,
+      "moved": false,
+      "name": "Basement Heroes",
+      "nights": 0,
+      "pace": "own",
+      "played": 1796853825,
+      "season": "summer",
+      "tag": "bH",
+      "week": 1,
+      "wins": 0,
+      "year": 2004
+    }
+  ]
+}
