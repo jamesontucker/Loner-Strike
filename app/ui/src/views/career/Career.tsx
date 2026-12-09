@@ -1033,7 +1033,7 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
           {info.ready ? t("tryouts.ready", { count: info.signed, max: info.max }) : t("tryouts.needMore", { count: info.signed, need: info.need })}
         </p>
         {mine.length > 0 && (
-          <div className="career-lineup">
+          <div className="career-players">
             {mine.map((p) => <PlayerCard key={p.id} p={p} ours />)}
           </div>
         )}
