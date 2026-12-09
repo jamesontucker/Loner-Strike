@@ -117,6 +117,11 @@ the dark" in a lit yard. The brain now sets each bot's light level from the map'
   peeking the same man leave together (the nearer waits up to 1 s). The rest hold the corner. A crossfire partner in a
   hold looks at the corner the one its partner is fighting comes round, and a moment later (0.35-1.25 s by skill),
   still out of its sight, peeks him too. Log: `LS_PLAN trade ... peek|hold|sees`, `LS_PLAN swing`.
+- **Trades without a plan** (`bot_ls_trade 1`, cs_bot_ls_team.cpp LsTradeReact): a teammate down within earshot
+  (900, same level) to someone it can't see - the bold and good swing a short way (260) to see where the shots came
+  from after a person's reaction (0.1-0.75 s by skill; two after the same man go together), an average one peeks a
+  step (160) or flashes first, careful/camper/AWPer styles hold the angle (as before), a newer one now and then
+  freezes or backs off. Never where he is, only where he was heard. Log: `LS_TRADE bot= for= dist= skill= <what>`.
 - **Reading a hit** (CT plans): per site over the last 4 s, Ts seen (the carrier 2), heard running near a CT (half
   each, 2 at most), their flash/smoke/HE going off there (0.75). Two seen or 2.5 in all: everyone not told to stay goes
   but one per other site; the hit site's own, two or more down on numbers, fall back out of its sight toward their
