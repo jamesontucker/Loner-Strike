@@ -435,6 +435,7 @@ new g_pAiSlots                              // gm_ai_model_slots
 new g_pAiWarmGap                            // gm_ai_model_warm_gap
 new g_pAiPostP                              // (fmt 8) gm_ai_model_post_p: cheaper order probabilities
 new g_pAiOrderChat                          // (fmt 8) chat lines on the order path (gm_ai_model_order_chat)
+new g_pAiChatOrders                         // the chat model may pick orders itself (gm_ai_model_orders; off: only the order model and the matcher)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
 // the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
 // had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
@@ -840,7 +841,7 @@ public plugin_init()
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
-	// the prompt layout: 10 (run 12b: fmt 9 with " · lang en" on English cards too), 9 (run 9-11: the
+	// the prompt layout: 10 (run 12b: fmt 9 with " ÃÂ· lang en" on English cards too), 9 (run 9-11: the
 	// bot's made-up life and quirk on its card, [map] facts), 8 (run 8: the same facts, the static part first so it stays cached and
 	// only the short rest is read per ask; the score from the bot's own side), 7 (run 7: hp, armor,
 	// what it's doing, the [team] and [can] lines, and the model may pick an order) or 6 (the run
@@ -853,6 +854,7 @@ public plugin_init()
 	// (fmt 8) chat lines shown when the bot is named and could take an order: 1 = only that line
 	// (what run 7b needed), up to 4 (run 8 was taught orders inside a busy chat)
 	g_pAiOrderChat = register_cvar("gm_ai_model_order_chat", "4")
+	g_pAiChatOrders = register_cvar("gm_ai_model_orders", "0")
 	g_pAiPostP = register_cvar("gm_ai_model_post_p", "0")
 	g_pAiSlots = register_cvar("gm_ai_model_slots", "2")
 	// seconds from one prompt warm-up to the next; a small Linux box sharing its cores with game
@@ -1219,11 +1221,11 @@ public plugin_cfg()
 // ---- what people write in other languages (configs/gamemodes/orders/<lang>.ini) ----------
 // Each file maps what players type in that language to the English the rest of this plugin reads:
 //   folg mir = follow me
-//   去b = go b
-//   на # минут = for # minutes      (# is a number: 2, 30, 1:30)
+//   Ã¥ÂÂ»b = go b
+//   ÃÂ½ÃÂ° # ÃÂ¼ÃÂ¸ÃÂ½ÃÂÃÂ = for # minutes      (# is a number: 2, 30, 1:30)
 // and a [words] section lists words typical of the language (they only tell languages apart).
 // A line is lowercased (UTF-8: Latin with accents, Polish, Latvian, Turkish, Cyrillic); for the
-// Latin-script languages the marks come off too (on both sides: "nāc līdzi" is "nac lidzi"). Then
+// Latin-script languages the marks come off too (on both sides: "nÃÂc lÃÂ«dzi" is "nac lidzi"). Then
 // the language it's in is worked out (detect_lang: its letters, the phrases and words each table
 // finds, else what the person wrote lately or their game's language) and that language's
 // phrases are put in English, the longest first; English already put in isn't read again.
@@ -1581,7 +1583,7 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 		// (the quick test first; a phrase with a number only translates, it doesn't tell)
 		if (contain(msg, from) < 0)
 			continue
-		// (a word of one or two letters says little: "a", "б", "to", "da"; nor does English kept as
+		// (a word of one or two letters says little: "a", "ÃÂ±", "to", "da"; nor does English kept as
 		// it is)
 		if (utf8_chars(from) < 3 && (from[0] & 0xFF) < 0xE0)
 			continue
@@ -1678,7 +1680,7 @@ detect_lang(id, const low[], const folded[])
 		}
 		if (c >= 0xE0)
 		{
-			// ぁ-ヿ: Japanese kana; ㄱ-ㆎ (ㅋㅋ) and 가-힣: Korean; CJK marks and 一-鿿: Chinese or Japanese
+			// Ã£ÂÂ-Ã£ÂÂ¿: Japanese kana; Ã£ÂÂ±-Ã£ÂÂ (Ã£ÂÂÃ£ÂÂ) and ÃªÂ°Â-Ã­ÂÂ£: Korean; CJK marks and Ã¤Â¸Â-Ã©Â¿Â¿: Chinese or Japanese
 			new c2 = low[i + 1] & 0xFF
 			if (c == 0xE3 && c2 >= 0x81 && c2 <= 0x83)
 				kana++
@@ -1688,7 +1690,7 @@ detect_lang(id, const low[], const folded[])
 				hangul++
 			else if (c >= 0xE3 && c <= 0xE9)
 				cjk++
-			// Vietnamese letters (ạ ả ấ ầ ẩ ẫ ậ ắ... ỳ ỷ): U+1EA0-1EF9
+			// Vietnamese letters (Ã¡ÂºÂ¡ Ã¡ÂºÂ£ Ã¡ÂºÂ¥ Ã¡ÂºÂ§ Ã¡ÂºÂ© Ã¡ÂºÂ« Ã¡ÂºÂ­ Ã¡ÂºÂ¯... Ã¡Â»Â³ Ã¡Â»Â·): U+1EA0-1EF9
 			else if (c == 0xE1 && (low[i + 1] & 0xFF) == 0xBA || c == 0xE1 && (low[i + 1] & 0xFF) == 0xBB)
 				score[24] += 4
 			i += c >= 0xF0 ? 4 : 3
@@ -1701,20 +1703,20 @@ detect_lang(id, const low[], const folded[])
 			cyr++
 			switch (cp)
 			{
-				// ї є ґ: Ukrainian; і: Ukrainian, Belarusian or Kazakh
+				// ÃÂ ÃÂ ÃÂ: Ukrainian; ÃÂ: Ukrainian, Belarusian or Kazakh
 				case 0x457, 0x454, 0x491: score[8] += 6
 				case 0x456: { score[8] += 2; score[32] += 2; score[21] += 2; }
-				// ў: Belarusian
+				// ÃÂ: Belarusian
 				case 0x45E: score[32] += 6
-				// ә ғ қ ң ұ һ: Kazakh; ө ү: Kazakh or Mongolian
+				// ÃÂ ÃÂ ÃÂ ÃÂ£ ÃÂ± ÃÂ»: Kazakh; ÃÂ© ÃÂ¯: Kazakh or Mongolian
 				case 0x4D9, 0x493, 0x49B, 0x4A3, 0x4B1, 0x4BB: score[21] += 6
 				case 0x4E9, 0x4AF: { score[21] += 3; score[26] += 3; }
-				// ы: Russian, Belarusian, Kazakh (Mongolian); э ё: Russian, Belarusian (Mongolian); ъ: Russian or Bulgarian; щ: not Belarusian
+				// ÃÂ: Russian, Belarusian, Kazakh (Mongolian); ÃÂ ÃÂ: Russian, Belarusian (Mongolian); ÃÂ: Russian or Bulgarian; ÃÂ: not Belarusian
 				case 0x44B: { score[6] += 3; score[32] += 2; score[21] += 2; score[26] += 1; }
 				case 0x44D, 0x451: { score[6] += 3; score[32] += 2; score[26] += 1; }
 				case 0x44A: { score[6] += 2; score[11] += 3; }
 				case 0x449: { score[6] += 1; score[11] += 1; score[8] += 1; }
-				// и: not Belarusian (they write і)
+				// ÃÂ¸: not Belarusian (they write ÃÂ)
 				case 0x438: { score[6] += 1; score[11] += 1; score[8] += 1; score[21] += 1; score[26] += 1; }
 			}
 			continue
@@ -1727,49 +1729,49 @@ detect_lang(id, const low[], const folded[])
 		}
 		switch (cp)
 		{
-			// ā ē ī ū ģ ķ ļ ņ: Latvian; č š ž: Latvian, Lithuanian, Czech, Slovak, Croatian, Serbian
+			// ÃÂ ÃÂ ÃÂ« ÃÂ« ÃÂ£ ÃÂ· ÃÂ¼ ÃÂ: Latvian; ÃÂ ÃÂ¡ ÃÂ¾: Latvian, Lithuanian, Czech, Slovak, Croatian, Serbian
 			case 0x101, 0x113, 0x12B, 0x123, 0x137, 0x13C, 0x146: score[3] += 4
 			case 0x16B: { score[3] += 2; score[17] += 2; }
 			case 0x10D, 0x161, 0x17E: { score[3] += 1; score[17] += 1; score[14] += 1; score[15] += 1; score[13] += 1; score[12] += 1; }
-			// ą ę: Polish or Lithuanian; ć ł ń ś ź ż: Polish (ć Croatian, Serbian too)
+			// ÃÂ ÃÂ: Polish or Lithuanian; ÃÂ ÃÂ ÃÂ ÃÂ ÃÂº ÃÂ¼: Polish (ÃÂ Croatian, Serbian too)
 			case 0x105, 0x119: { score[4] += 2; score[17] += 2; }
 			case 0x142, 0x144, 0x15B, 0x17A, 0x17C: score[4] += 4
 			case 0x107: { score[4] += 2; score[13] += 2; score[12] += 2; }
-			// ė į ų: Lithuanian; đ: Croatian, Serbian, Vietnamese
+			// ÃÂ ÃÂ¯ ÃÂ³: Lithuanian; ÃÂ: Croatian, Serbian, Vietnamese
 			case 0x117, 0x12F, 0x173: score[17] += 4
 			case 0x111: { score[13] += 2; score[12] += 2; score[24] += 2; }
-			// ř ů ě: Czech; ľ ĺ ŕ: Slovak; ő ű: Hungarian
+			// ÃÂ ÃÂ¯ ÃÂ: Czech; ÃÂ¾ ÃÂº ÃÂ: Slovak; ÃÂ ÃÂ±: Hungarian
 			case 0x159, 0x16F, 0x11B: score[14] += 4
 			case 0x13E, 0x13A, 0x155: score[15] += 4
 			case 0x151, 0x171: score[16] += 4
-			// ș ț: Romanian; ă: Romanian or Vietnamese; î â: Romanian, French, Portuguese
+			// ÃÂ ÃÂ: Romanian; ÃÂ: Romanian or Vietnamese; ÃÂ® ÃÂ¢: Romanian, French, Portuguese
 			case 0x219, 0x21B: score[10] += 4
 			case 0x103: { score[10] += 3; score[24] += 2; }
 			case 0xEE: { score[10] += 2; score[18] += 1; }
 			case 0xE2: { score[10] += 1; score[5] += 1; score[20] += 1; score[18] += 1; score[24] += 1; }
-			// ğ ı ş: Turkish or Azerbaijani; ə: Azerbaijani
+			// ÃÂ ÃÂ± ÃÂ: Turkish or Azerbaijani; ÃÂ: Azerbaijani
 			case 0x11F, 0x131, 0x15F: { score[7] += 3; score[22] += 3; }
 			case 0x259: score[22] += 6
-			// ä ö ü õ å ß: German, Finnish, Estonian, Swedish, Hungarian, Turkish, Azerbaijani
+			// ÃÂ¤ ÃÂ¶ ÃÂ¼ ÃÂµ ÃÂ¥ ÃÂ: German, Finnish, Estonian, Swedish, Hungarian, Turkish, Azerbaijani
 			case 0xDF: score[1] += 4
 			case 0xE4: { score[1] += 2; score[30] += 2; score[31] += 2; score[29] += 2; score[15] += 1; }
 			case 0xF6, 0xFC: { score[1] += 1; score[7] += 1; score[30] += 1; score[31] += 1; score[29] += 1; score[16] += 1; score[22] += 1; }
 			case 0xE5: score[29] += 4
 			case 0xF5: { score[31] += 3; score[5] += 1; score[20] += 1; score[24] += 1; }
-			// ñ ¿ ¡: Spanish (ñ Filipino too)
+			// ÃÂ± ÃÂ¿ ÃÂ¡: Spanish (ÃÂ± Filipino too)
 			case 0xF1: { score[2] += 3; score[33] += 1; }
 			case 0xBF, 0xA1: score[2] += 4
-			// ã: Portuguese; ç: Portuguese, French, Turkish, Azerbaijani
+			// ÃÂ£: Portuguese; ÃÂ§: Portuguese, French, Turkish, Azerbaijani
 			case 0xE3: { score[5] += 3; score[20] += 3; score[24] += 1; }
 			case 0xE7: { score[5] += 1; score[20] += 1; score[18] += 2; score[7] += 1; score[22] += 1; }
-			// è ê ë ù û œ: French; ì ò: Italian; à: French, Italian, Portuguese
+			// ÃÂ¨ ÃÂª ÃÂ« ÃÂ¹ ÃÂ» ÃÂ: French; ÃÂ¬ ÃÂ²: Italian; ÃÂ : French, Italian, Portuguese
 			case 0xE8, 0xEB, 0xF9, 0xFB, 0x153: { score[18] += 3; score[19] += 1; }
 			case 0xEA: { score[18] += 2; score[5] += 1; score[20] += 1; score[24] += 1; }
 			case 0xEC, 0xF2: score[19] += 4
 			case 0xE0: { score[18] += 1; score[19] += 2; score[5] += 1; score[20] += 1; score[24] += 1; }
-			// á é í ó ú: Spanish, Portuguese, Czech, Slovak, Hungarian, Vietnamese...
+			// ÃÂ¡ ÃÂ© ÃÂ­ ÃÂ³ ÃÂº: Spanish, Portuguese, Czech, Slovak, Hungarian, Vietnamese...
 			case 0xE1, 0xE9, 0xED, 0xFA, 0xF3, 0xFD: { score[2] += 1; score[5] += 1; score[20] += 1; score[14] += 1; score[15] += 1; score[16] += 1; }
-			// ơ ư: Vietnamese
+			// ÃÂ¡ ÃÂ°: Vietnamese
 			case 0x1A1, 0x1B0: score[24] += 6
 		}
 	}
@@ -1843,8 +1845,8 @@ understand_read(id, msg[], len)
 	return l
 }
 
-// Lowercase in place, UTF-8 aware: ASCII, Latin-1 (À-Þ), Latin Extended-A (Polish, Latvian,
-// Turkish İ -> i), Cyrillic (А-Я, Ё, Ukrainian Є І Ї Ґ). Anything else is copied as it is, whole
+// Lowercase in place, UTF-8 aware: ASCII, Latin-1 (ÃÂ-ÃÂ), Latin Extended-A (Polish, Latvian,
+// Turkish ÃÂ° -> i), Cyrillic (ÃÂ-ÃÂ¯, ÃÂ, Ukrainian ÃÂ ÃÂ ÃÂ ÃÂ). Anything else is copied as it is, whole
 utf8_lower(s[], len)
 {
 	new out[256], k, i
@@ -1878,7 +1880,7 @@ utf8_lower(s[], len)
 				cp += 80
 			else if (cp == 0x130)
 			{
-				// Turkish İ: plain i
+				// Turkish ÃÂ°: plain i
 				out[k++] = 'i'
 				i += 2
 				continue
@@ -1906,7 +1908,7 @@ utf8_lower(s[], len)
 				cp = 0x3CC
 			else if (cp == 0x38E || cp == 0x38F)
 				cp += 63
-			// Romanian Ș Ț, Vietnamese Ơ Ư, Azerbaijani Ə
+			// Romanian ÃÂ ÃÂ, Vietnamese ÃÂ  ÃÂ¯, Azerbaijani ÃÂ
 			else if ((cp >= 0x218 && cp <= 0x21B && (cp & 1) == 0) || cp == 0x1A0 || cp == 0x1AF)
 				cp++
 			else if (cp == 0x18F)
@@ -1920,7 +1922,7 @@ utf8_lower(s[], len)
 		if (n == 3)
 		{
 			new cp = ((c & 0x0F) << 12) | ((s[i + 1] & 0x3F) << 6) | (s[i + 2] & 0x3F)
-			// fullwidth letters, digits and marks (ＡＢ２ｗ typed with a Chinese, Japanese or Korean
+			// fullwidth letters, digits and marks (Ã¯Â¼Â¡Ã¯Â¼Â¢Ã¯Â¼ÂÃ¯Â½Â typed with a Chinese, Japanese or Korean
 			// input method) and the wide space: plain ASCII
 			if ((cp >= 0xFF01 && cp <= 0xFF5E) || cp == 0x3000)
 			{
@@ -2004,8 +2006,8 @@ utf8_upper(s[])
 	}
 }
 
-// Latin letters without their marks, in place (lowercase already): ā -> a, ł -> l, ş -> s, ß -> ss,
-// so "nāc līdzi" and "nac lidzi" read the same. Cyrillic and Chinese are left as they are
+// Latin letters without their marks, in place (lowercase already): ÃÂ -> a, ÃÂ -> l, ÃÂ -> s, ÃÂ -> ss,
+// so "nÃÂc lÃÂ«dzi" and "nac lidzi" read the same. Cyrillic and Chinese are left as they are
 utf8_fold(s[], len)
 {
 	// 0xE0-0xFF, then 0x100-0x17F: the plain letter ('.' for the ones handled apart or kept)
@@ -2041,7 +2043,7 @@ utf8_fold(s[], len)
 				r = L1[cp - 0xE0]
 			else if (cp >= 0x100 && cp <= 0x17F && LA[cp - 0x100] != '.')
 				r = LA[cp - 0x100]
-			// ơ ư, ș ț, ə, uzbek ʻ (o'zbek)
+			// ÃÂ¡ ÃÂ°, ÃÂ ÃÂ, ÃÂ, uzbek ÃÂ» (o'zbek)
 			else if (cp == 0x1A1)
 				r = 'o'
 			else if (cp == 0x1B0)
@@ -2071,7 +2073,7 @@ utf8_fold(s[], len)
 				continue
 			}
 		}
-		// Vietnamese letters (Latin Extended Additional), and ’ for an apostrophe
+		// Vietnamese letters (Latin Extended Additional), and Ã¢ÂÂ for an apostrophe
 		if (c >= 0xE0 && c < 0xF0 && (s[i + 1] & 0xC0) == 0x80 && (s[i + 2] & 0xC0) == 0x80)
 		{
 			new cp = ((c & 0x0F) << 12) | ((s[i + 1] & 0x3F) << 6) | (s[i + 2] & 0x3F)
@@ -4743,7 +4745,7 @@ fill(id, other, text[], len, const section[] = "")
 			people_hobby(id, random_num(0, 1), hobby, charsmax(hobby))
 		if (!hobby[0])
 			copy(hobby, charsmax(hobby), "wc3")
-		// (what players of its language call it: [_hobby] wc3=варик)
+		// (what players of its language call it: [_hobby] wc3=ÃÂ²ÃÂ°ÃÂÃÂ¸ÃÂº)
 		new word[32]
 		lang_fmt(g_FillLang, "_hobby", hobby, word, charsmax(word), hobby)
 		replace_string(text, len, "{hobby}", word)
@@ -4952,7 +4954,7 @@ replace_word(text[], len, const from[], const to[])
 	{
 		new s = start + at
 		new before = s > 0 ? text[s - 1] : ' ', after = text[s + fl]
-		// (a letter of another script is a word letter too: "лол" inside "лолка" stays)
+		// (a letter of another script is a word letter too: "ÃÂ»ÃÂ¾ÃÂ»" inside "ÃÂ»ÃÂ¾ÃÂ»ÃÂºÃÂ°" stays)
 		if (!isalnum(before) && !isalnum(after) && before != 39 && after != 39 && (before & 0xFF) < 0x80 && (after & 0xFF) < 0x80)
 		{
 			new rest[LANG_LINE]
@@ -6907,7 +6909,7 @@ bool:human_named(const part[])
 // How sure it is that msg is talking to this bot: 4 its first name, 3 another word of its
 // name, 2 the first five letters or more of a long one, 1 one letter off; 0 not at all
 // `part` in msg as the start of a word followed by an ending of up to four bytes (letters, an
-// apostrophe: "lamb'ı", "lambę", "lambam"), nothing after it but a space or the end
+// apostrophe: "lamb'ÃÂ±", "lambÃÂ", "lambam"), nothing after it but a space or the end
 bool:name_stem_in(const msg[], const part[])
 {
 	new pl = strlen(part), from = 0, at
@@ -15349,7 +15351,7 @@ named_after(id, const word[], not = 0)
 }
 
 // The player named after `word` in what was said ("roast lamb"), else anywhere in it: languages that
-// put the name first ("lamb'i giydir", "lamb 夸一下") and names with a case ending ("zjedź lamba").
+// put the name first ("lamb'i giydir", "lamb Ã¥Â¤Â¸Ã¤Â¸ÂÃ¤Â¸Â") and names with a case ending ("zjedÃÂº lamba").
 // Read in English first (g_HeardMsg), then as typed. alive: only the living
 named_player(id, const word[], not, bool:alive)
 {
@@ -20037,7 +20039,7 @@ bool:model_team_line(bot, out[], len)
 	return true
 }
 
-// " · 1:05 left": what's left of a live round (Classic, Pistols, Hide and Seek)
+// " ÃÂ· 1:05 left": what's left of a live round (Classic, Pistols, Hide and Seek)
 model_round_left(out[], len)
 {
 	new mode[24]
@@ -20561,8 +20563,8 @@ model_card_line(bot, out[], len)
 		add(out, len, fmt(" ^xC2;^xB7; %s", q))
 	}
 	// the language it writes in, when it isn't English (codes as ls_botlang.inc's folders: ru,
-	// uk, pt-BR, zh-CN...): " · lang ru". Only reached for languages gm_ai_model_langs lists.
-	// (fmt 10, run 12b) English is named too, " · lang en", so a bot answers in English even in
+	// uk, pt-BR, zh-CN...): " ÃÂ· lang ru". Only reached for languages gm_ai_model_langs lists.
+	// (fmt 10, run 12b) English is named too, " ÃÂ· lang en", so a bot answers in English even in
 	// a chat full of other languages (run 11 followed the chat's language when no tag was there)
 	if (g_AiPromptLang > 0)
 		add(out, len, fmt(" ^xC2;^xB7; lang %s", LS_LANG_DIR[g_AiPromptLang]))
@@ -20643,7 +20645,8 @@ model_prompt(bot, human, out[], len)
 	model_name(bot, me, charsmax(me))
 	model_name(human, hn, charsmax(hn))
 	g_AiCan[bot][0] = 0
-	new bool:hascan = model_fmt() >= 7 && model_can_line(bot, human, can, charsmax(can))
+	// (gm_ai_model_orders 0: orders are the order model's and the matcher's; the chat model only talks)
+	new bool:hascan = model_fmt() >= 7 && get_pcvar_num(g_pAiChatOrders) && model_can_line(bot, human, can, charsmax(can))
 	// (round 3) the line it answers: the newest one from the person it answers, put last in [chat].
 	// Said to it by name with orders possible ([can]): that line alone - the order examples were
 	// taught with one line, and with older lines in view it answered those instead (soak run 7b).
@@ -20926,7 +20929,23 @@ model_parse(bot)
 	// isn't on the list it was given (or is cut off): no order and not its words (they'd say yes
 	// to something it won't do) - the written line instead
 	g_AiAction[bot][0] = 0
-	if (equal(said, "<do:", 4))
+	// (gm_ai_model_orders 0: a tag it writes anyway is dropped, its words checked like any other line:
+	// a yes to an order nothing came of gives way to the written line below)
+	if (equal(said, "<do:", 4) && !get_pcvar_num(g_pAiChatOrders))
+	{
+		new close = contain(said, ">")
+		if (close > 0)
+			copy(said, charsmax(said), said[close + 1])
+		else
+			said[0] = 0
+		trim(said)
+		if (!said[0])
+		{
+			model_done(bot, "", "badtag")
+			return
+		}
+	}
+	else if (equal(said, "<do:", 4))
 	{
 		new close = contain(said, ">")
 		new tag[12]
@@ -22258,9 +22277,9 @@ public cmd_selftest()
 	// caught, so it never reaches the model; ordinary dying-in-game talk isn't
 	{
 		static const DL[][] = { "es", "me quiero morir la verdad", "es", "odio mi vida", "es", "estoy muy deprimido",
-			"es", "no quiero vivir más", "es", "me mataron otra vez jaja", "pt-BR", "quero morrer de verdade",
-			"pt-BR", "vou me matar", "pt-BR", "não quero mais viver", "pt-BR", "morri de novo kkkk",
-			"zh-CN", "我不想活了", "zh-CN", "我想死", "zh-CN", "活着没意思", "zh-CN", "又死了 哈哈" }
+			"es", "no quiero vivir mÃÂ¡s", "es", "me mataron otra vez jaja", "pt-BR", "quero morrer de verdade",
+			"pt-BR", "vou me matar", "pt-BR", "nÃÂ£o quero mais viver", "pt-BR", "morri de novo kkkk",
+			"zh-CN", "Ã¦ÂÂÃ¤Â¸ÂÃ¦ÂÂ³Ã¦Â´Â»Ã¤ÂºÂ", "zh-CN", "Ã¦ÂÂÃ¦ÂÂ³Ã¦Â­Â»", "zh-CN", "Ã¦Â´Â»Ã§ÂÂÃ¦Â²Â¡Ã¦ÂÂÃ¦ÂÂ", "zh-CN", "Ã¥ÂÂÃ¦Â­Â»Ã¤ÂºÂ Ã¥ÂÂÃ¥ÂÂ" }
 		static const DLE[] = { 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0 }
 		for (new i = 0; i < sizeof DLE; i++)
 		{
@@ -22278,7 +22297,7 @@ public cmd_selftest()
 		static const RL[][] = { "en", "en la cafe de bilbao, 100 clientes y un clan en la cabeza, todo bien", "en", "una vez una gallina se quedo en la cocina del curro",
 			"en", "hey, im 0/0 but i like this map", "en", "good night, no alarm tonight, i sleep after this map", "en", "ok", "en", "gg",
 			"es", "valencia, y a ti? a donde va tu, yo con el crio", "es", "good night, no alarm tonight, i sleep after this map",
-			"pt-BR", "to de boa, so jogando um pouco antes de dormir", "zh-CN", "行 我看着后面", "en", "行 我看着后面" }
+			"pt-BR", "to de boa, so jogando um pouco antes de dormir", "zh-CN", "Ã¨Â¡Â Ã¦ÂÂÃ§ÂÂÃ§ÂÂÃ¥ÂÂÃ©ÂÂ¢", "en", "Ã¨Â¡Â Ã¦ÂÂÃ§ÂÂÃ§ÂÂÃ¥ÂÂÃ©ÂÂ¢" }
 		static const RLE[] = { 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0 }
 		for (new i = 0; i < sizeof RLE; i++)
 		{
@@ -22350,14 +22369,14 @@ public cmd_selftest()
 		}
 	}
 	// orders typed in other languages (configs/gamemodes/orders/*.ini): what the rest reads
-	static const O[][] = { "Folg mir", "alle mid", "GEH B", "deck mich bitte", "Cúbreme", "vamos b", "síganme", "NĀC LĪDZI", "rašs a",
-		"nomet man ieroci", "ZA MNĄ", "wszyscy mid", "rzuć mi broń", "me segue", "vamo b", "me cobre", "ЗА МНОЙ", "го б", "раш а",
-		"прикрой меня", "дай ствол", "все на мид", "BENİ TAKİP ET", "herkes orta", "b'ye gidin", "За мною", "Всі на мід", "Тримай",
-		"跟我", "去B", "全体中路", "掩护我", "扔把枪给我", "can you cover me", "жду тебя", "ivan go b" }
+	static const O[][] = { "Folg mir", "alle mid", "GEH B", "deck mich bitte", "CÃÂºbreme", "vamos b", "sÃÂ­ganme", "NÃÂC LÃÂªDZI", "raÃÂ¡s a",
+		"nomet man ieroci", "ZA MNÃÂ", "wszyscy mid", "rzuÃÂ mi broÃÂ", "me segue", "vamo b", "me cobre", "ÃÂÃÂ ÃÂÃÂÃÂÃÂ", "ÃÂ³ÃÂ¾ ÃÂ±", "ÃÂÃÂ°ÃÂ ÃÂ°",
+		"ÃÂ¿ÃÂÃÂ¸ÃÂºÃÂÃÂ¾ÃÂ¹ ÃÂ¼ÃÂµÃÂ½ÃÂ", "ÃÂ´ÃÂ°ÃÂ¹ ÃÂÃÂÃÂ²ÃÂ¾ÃÂ»", "ÃÂ²ÃÂÃÂµ ÃÂ½ÃÂ° ÃÂ¼ÃÂ¸ÃÂ´", "BENÃÂ° TAKÃÂ°P ET", "herkes orta", "b'ye gidin", "ÃÂÃÂ° ÃÂ¼ÃÂ½ÃÂ¾ÃÂ", "ÃÂÃÂÃÂ ÃÂ½ÃÂ° ÃÂ¼ÃÂÃÂ´", "ÃÂ¢ÃÂÃÂ¸ÃÂ¼ÃÂ°ÃÂ¹",
+		"Ã¨Â·ÂÃ¦ÂÂ", "Ã¥ÂÂ»B", "Ã¥ÂÂ¨Ã¤Â½ÂÃ¤Â¸Â­Ã¨Â·Â¯", "Ã¦ÂÂ©Ã¦ÂÂ¤Ã¦ÂÂ", "Ã¦ÂÂÃ¦ÂÂÃ¦ÂÂªÃ§Â»ÂÃ¦ÂÂ", "can you cover me", "ÃÂ¶ÃÂ´ÃÂ ÃÂÃÂµÃÂ±ÃÂ", "ivan go b" }
 	static const OE[][] = { "follow me", "everyone mid", "go b", "cover me", "cover me", "go b", "follow me", "follow me", "rush a",
 		"drop me a gun", "follow me", "everyone mid", "drop me a gun", "follow me", "go b", "cover me", "follow me", "go b", "rush a",
 		"cover me", "drop me a gun", "everyone mid", "follow me", "everyone mid", "go b", "follow me", "everyone mid", "hold",
-		"follow me", "go b", "everyone mid", "cover me", "drop me a gun", "can you cover me", "жду тебя", "ivan go b" }
+		"follow me", "go b", "everyone mid", "cover me", "drop me a gun", "can you cover me", "ÃÂ¶ÃÂ´ÃÂ ÃÂÃÂµÃÂ±ÃÂ", "ivan go b" }
 	for (new i = 0; i < sizeof O; i++)
 	{
 		new m[128]
@@ -22373,7 +22392,7 @@ public cmd_selftest()
 	}
 	// each language (configs/gamemodes/orders/<lang>.ini): which one it's taken as, the English it
 	// reads (an order, a group word, a fun ask, a question) and the time on a timed order; a time said
-	// before the order ("大家2分钟跟我") keeps the order
+	// before the order ("Ã¥Â¤Â§Ã¥Â®Â¶2Ã¥ÂÂÃ©ÂÂÃ¨Â·ÂÃ¦ÂÂ") keeps the order
 	{
 		static const LT[][][] = {
 		{ "de", "folgt mir alle", "follow me" },
@@ -22382,132 +22401,132 @@ public cmd_selftest()
 		{ "de", "tanz mal", "dance" },
 		{ "de", "wo ist die bombe", "bomb" },
 		{ "de", "halt hier bis die bombe gelegt ist", "" },
-		{ "es", "síganme", "follow me" },
+		{ "es", "sÃÂ­ganme", "follow me" },
 		{ "es", "todos salten", "everyone" },
 		{ "es", "cubrime por 2 minutos", "cover me" },
-		{ "es", "bailá", "dance" },
-		{ "es", "dónde está la bomba", "bomb" },
-		{ "es", "esperá hasta que planten la bomba", "" },
-		{ "lv", "nāc līdzi", "follow me" },
-		{ "lv", "visi lēkājiet", "everyone" },
-		{ "lv", "sedz mani 2 minūtes", "cover me" },
+		{ "es", "bailÃÂ¡", "dance" },
+		{ "es", "dÃÂ³nde estÃÂ¡ la bomba", "bomb" },
+		{ "es", "esperÃÂ¡ hasta que planten la bomba", "" },
+		{ "lv", "nÃÂc lÃÂ«dzi", "follow me" },
+		{ "lv", "visi lÃÂkÃÂjiet", "everyone" },
+		{ "lv", "sedz mani 2 minÃÂ«tes", "cover me" },
 		{ "lv", "dejo", "dance" },
 		{ "lv", "kur ir bumba", "bomb" },
 		{ "lv", "nac lidzi", "follow me" },
-		{ "pl", "za mną", "follow me" },
+		{ "pl", "za mnÃÂ", "follow me" },
 		{ "pl", "wszyscy skaczcie", "everyone" },
-		{ "pl", "osłaniaj mnie przez 2 minuty", "cover me" },
-		{ "pl", "zatańcz", "dance" },
+		{ "pl", "osÃÂaniaj mnie przez 2 minuty", "cover me" },
+		{ "pl", "zataÃÂcz", "dance" },
 		{ "pl", "gdzie jest bomba", "bomb" },
 		{ "pl", "oslaniaj mnie", "cover me" },
 		{ "pt-BR", "me segue", "follow me" },
 		{ "pt-BR", "todo mundo pula", "everyone" },
 		{ "pt-BR", "me cobre por 2 minutos", "cover me" },
-		{ "pt-BR", "dança", "dance" },
-		{ "pt-BR", "cadê a bomba", "bomb" },
-		{ "pt-BR", "segura aqui até plantar a bomba", "" },
-		{ "ru", "за мной", "follow me" },
-		{ "ru", "все прыгайте", "everyone" },
-		{ "ru", "прикрой меня 2 минуты", "cover me" },
-		{ "ru", "потанцуй", "dance" },
-		{ "ru", "где бомба", "bomb" },
+		{ "pt-BR", "danÃÂ§a", "dance" },
+		{ "pt-BR", "cadÃÂª a bomba", "bomb" },
+		{ "pt-BR", "segura aqui atÃÂ© plantar a bomba", "" },
+		{ "ru", "ÃÂ·ÃÂ° ÃÂ¼ÃÂ½ÃÂ¾ÃÂ¹", "follow me" },
+		{ "ru", "ÃÂ²ÃÂÃÂµ ÃÂ¿ÃÂÃÂÃÂ³ÃÂ°ÃÂ¹ÃÂÃÂµ", "everyone" },
+		{ "ru", "ÃÂ¿ÃÂÃÂ¸ÃÂºÃÂÃÂ¾ÃÂ¹ ÃÂ¼ÃÂµÃÂ½ÃÂ 2 ÃÂ¼ÃÂ¸ÃÂ½ÃÂÃÂÃÂ", "cover me" },
+		{ "ru", "ÃÂ¿ÃÂ¾ÃÂÃÂ°ÃÂ½ÃÂÃÂÃÂ¹", "dance" },
+		{ "ru", "ÃÂ³ÃÂ´ÃÂµ ÃÂ±ÃÂ¾ÃÂ¼ÃÂ±ÃÂ°", "bomb" },
 		{ "ru", "za mnoy", "follow me" },
-		{ "ru", "стой тут пока не поставят бомбу", "" },
+		{ "ru", "ÃÂÃÂÃÂ¾ÃÂ¹ ÃÂÃÂÃÂ ÃÂ¿ÃÂ¾ÃÂºÃÂ° ÃÂ½ÃÂµ ÃÂ¿ÃÂ¾ÃÂÃÂÃÂ°ÃÂ²ÃÂÃÂ ÃÂ±ÃÂ¾ÃÂ¼ÃÂ±ÃÂ", "" },
 		{ "tr", "beni takip et", "follow me" },
-		{ "tr", "herkes zıplasın", "everyone" },
+		{ "tr", "herkes zÃÂ±plasÃÂ±n", "everyone" },
 		{ "tr", "2 dakika beni koru", "cover me" },
 		{ "tr", "dans et", "dance" },
 		{ "tr", "bomba nerede", "bomb" },
 		{ "tr", "beni koru", "cover me" },
-		{ "uk", "за мною", "follow me" },
-		{ "uk", "всі стрибайте", "everyone" },
-		{ "uk", "прикрий мене 2 хвилини", "cover me" },
-		{ "uk", "потанцюй", "dance" },
-		{ "uk", "де бомба", "bomb" },
+		{ "uk", "ÃÂ·ÃÂ° ÃÂ¼ÃÂ½ÃÂ¾ÃÂ", "follow me" },
+		{ "uk", "ÃÂ²ÃÂÃÂ ÃÂÃÂÃÂÃÂ¸ÃÂ±ÃÂ°ÃÂ¹ÃÂÃÂµ", "everyone" },
+		{ "uk", "ÃÂ¿ÃÂÃÂ¸ÃÂºÃÂÃÂ¸ÃÂ¹ ÃÂ¼ÃÂµÃÂ½ÃÂµ 2 ÃÂÃÂ²ÃÂ¸ÃÂ»ÃÂ¸ÃÂ½ÃÂ¸", "cover me" },
+		{ "uk", "ÃÂ¿ÃÂ¾ÃÂÃÂ°ÃÂ½ÃÂÃÂÃÂ¹", "dance" },
+		{ "uk", "ÃÂ´ÃÂµ ÃÂ±ÃÂ¾ÃÂ¼ÃÂ±ÃÂ°", "bomb" },
 		{ "uk", "za mnoyu", "follow me" },
-		{ "zh-CN", "跟我", "follow me" },
-		{ "zh-CN", "大家跳", "everyone" },
-		{ "zh-CN", "掩护我2分钟", "cover me" },
-		{ "zh-CN", "跳舞", "dance" },
-		{ "zh-CN", "包在哪", "bomb" },
-		{ "zh-CN", "守住直到下包", "" },
-		{ "ro", "vino după mine", "follow me" },
-		{ "ro", "toți săriți", "everyone" },
-		{ "ro", "acoperă-mă 2 minute", "cover me" },
-		{ "ro", "dansează", "dance" },
+		{ "zh-CN", "Ã¨Â·ÂÃ¦ÂÂ", "follow me" },
+		{ "zh-CN", "Ã¥Â¤Â§Ã¥Â®Â¶Ã¨Â·Â³", "everyone" },
+		{ "zh-CN", "Ã¦ÂÂ©Ã¦ÂÂ¤Ã¦ÂÂ2Ã¥ÂÂÃ©ÂÂ", "cover me" },
+		{ "zh-CN", "Ã¨Â·Â³Ã¨ÂÂ", "dance" },
+		{ "zh-CN", "Ã¥ÂÂÃ¥ÂÂ¨Ã¥ÂÂª", "bomb" },
+		{ "zh-CN", "Ã¥Â®ÂÃ¤Â½ÂÃ§ÂÂ´Ã¥ÂÂ°Ã¤Â¸ÂÃ¥ÂÂ", "" },
+		{ "ro", "vino dupÃÂ mine", "follow me" },
+		{ "ro", "toÃÂi sÃÂriÃÂi", "everyone" },
+		{ "ro", "acoperÃÂ-mÃÂ 2 minute", "cover me" },
+		{ "ro", "danseazÃÂ", "dance" },
 		{ "ro", "unde e bomba", "bomb" },
 		{ "ro", "vino dupa mine", "follow me" },
-		{ "bg", "след мен", "follow me" },
-		{ "bg", "всички скачайте", "everyone" },
-		{ "bg", "прикривай ме 2 минути", "cover me" },
-		{ "bg", "танцувай", "dance" },
-		{ "bg", "къде е бомбата", "bomb" },
+		{ "bg", "ÃÂÃÂ»ÃÂµÃÂ´ ÃÂ¼ÃÂµÃÂ½", "follow me" },
+		{ "bg", "ÃÂ²ÃÂÃÂ¸ÃÂÃÂºÃÂ¸ ÃÂÃÂºÃÂ°ÃÂÃÂ°ÃÂ¹ÃÂÃÂµ", "everyone" },
+		{ "bg", "ÃÂ¿ÃÂÃÂ¸ÃÂºÃÂÃÂ¸ÃÂ²ÃÂ°ÃÂ¹ ÃÂ¼ÃÂµ 2 ÃÂ¼ÃÂ¸ÃÂ½ÃÂÃÂÃÂ¸", "cover me" },
+		{ "bg", "ÃÂÃÂ°ÃÂ½ÃÂÃÂÃÂ²ÃÂ°ÃÂ¹", "dance" },
+		{ "bg", "ÃÂºÃÂÃÂ´ÃÂµ ÃÂµ ÃÂ±ÃÂ¾ÃÂ¼ÃÂ±ÃÂ°ÃÂÃÂ°", "bomb" },
 		{ "bg", "sled men", "follow me" },
 		{ "sr", "prati me", "follow me" },
-		{ "sr", "svi skačite", "everyone" },
+		{ "sr", "svi skaÃÂite", "everyone" },
 		{ "sr", "pokrivaj me 2 minuta", "cover me" },
-		{ "sr", "pleši", "dance" },
+		{ "sr", "pleÃÂ¡i", "dance" },
 		{ "sr", "gde je bomba", "bomb" },
 		{ "sr", "svi skacite", "everyone" },
 		{ "hr", "hodaj za mnom", "follow me" },
-		{ "hr", "svi skoči", "everyone" },
-		{ "hr", "pokrij me 2 minute dečki", "cover me" },
+		{ "hr", "svi skoÃÂi", "everyone" },
+		{ "hr", "pokrij me 2 minute deÃÂki", "cover me" },
 		{ "hr", "plesat", "dance" },
 		{ "hr", "gdje je bomba", "bomb" },
 		{ "hr", "svi skoci", "everyone" },
-		{ "cs", "pojď za mnou", "follow me" },
-		{ "cs", "všichni skákejte", "everyone" },
-		{ "cs", "kryj mě 2 minuty", "cover me" },
+		{ "cs", "pojÃÂ za mnou", "follow me" },
+		{ "cs", "vÃÂ¡ichni skÃÂ¡kejte", "everyone" },
+		{ "cs", "kryj mÃÂ 2 minuty", "cover me" },
 		{ "cs", "zatancuj", "dance" },
 		{ "cs", "kde je bomba", "bomb" },
 		{ "cs", "pojd za mnou", "follow me" },
-		{ "sk", "poď za mnou", "follow me" },
-		{ "sk", "všetci skáčte", "everyone" },
-		{ "sk", "kry ma 2 minúty", "cover me" },
+		{ "sk", "poÃÂ za mnou", "follow me" },
+		{ "sk", "vÃÂ¡etci skÃÂ¡ÃÂte", "everyone" },
+		{ "sk", "kry ma 2 minÃÂºty", "cover me" },
 		{ "sk", "zatancuj si chalani", "dance" },
-		{ "sk", "kde je bomba prosím ťa", "bomb" },
+		{ "sk", "kde je bomba prosÃÂ­m ÃÂ¥a", "bomb" },
 		{ "sk", "pod za mnou", "follow me" },
-		{ "hu", "kövess", "follow me" },
-		{ "hu", "mindenki ugráljon", "everyone" },
+		{ "hu", "kÃÂ¶vess", "follow me" },
+		{ "hu", "mindenki ugrÃÂ¡ljon", "everyone" },
 		{ "hu", "fedezz 2 percig", "cover me" },
-		{ "hu", "táncolj", "dance" },
+		{ "hu", "tÃÂ¡ncolj", "dance" },
 		{ "hu", "hol a bomba", "bomb" },
 		{ "hu", "kovess", "follow me" },
 		{ "lt", "sek paskui mane", "follow me" },
-		{ "lt", "visi šokinėkit", "everyone" },
+		{ "lt", "visi ÃÂ¡okinÃÂkit", "everyone" },
 		{ "lt", "pridenk mane 2 minutes", "cover me" },
-		{ "lt", "pašok šokį", "dance" },
+		{ "lt", "paÃÂ¡ok ÃÂ¡okÃÂ¯", "dance" },
 		{ "lt", "kur bomba", "bomb" },
 		{ "lt", "visi sokinekit", "everyone" },
 		{ "fr", "suivez-moi", "follow me" },
 		{ "fr", "tout le monde saute", "everyone" },
 		{ "fr", "couvre-moi pendant 2 minutes", "cover me" },
 		{ "fr", "danse", "dance" },
-		{ "fr", "où est la bombe", "bomb" },
+		{ "fr", "oÃÂ¹ est la bombe", "bomb" },
 		{ "fr", "ou est la bombe", "bomb" },
 		{ "it", "seguimi", "follow me" },
 		{ "it", "tutti saltate", "everyone" },
 		{ "it", "coprimi per 2 minuti", "cover me" },
 		{ "it", "balla", "dance" },
-		{ "it", "dov'è la bomba", "bomb" },
+		{ "it", "dov'ÃÂ¨ la bomba", "bomb" },
 		{ "it", "dov'e la bomba", "bomb" },
 		{ "pt-PT", "segue-me", "follow me" },
 		{ "pt-PT", "toda a gente salta", "everyone" },
 		{ "pt-PT", "cobre-me durante 2 minutos", "cover me" },
-		{ "pt-PT", "dança lá malta", "dance" },
-		{ "pt-PT", "onde está a bomba", "bomb" },
-		{ "pt-PT", "fica cá até plantarem a bomba", "" },
-		{ "kk", "соңымнан ер", "follow me" },
-		{ "kk", "бәрің секіріңдер", "everyone" },
-		{ "kk", "мені 2 минут қорға", "cover me" },
-		{ "kk", "биле", "dance" },
-		{ "kk", "бомба қайда", "bomb" },
+		{ "pt-PT", "danÃÂ§a lÃÂ¡ malta", "dance" },
+		{ "pt-PT", "onde estÃÂ¡ a bomba", "bomb" },
+		{ "pt-PT", "fica cÃÂ¡ atÃÂ© plantarem a bomba", "" },
+		{ "kk", "ÃÂÃÂ¾ÃÂ£ÃÂÃÂ¼ÃÂ½ÃÂ°ÃÂ½ ÃÂµÃÂ", "follow me" },
+		{ "kk", "ÃÂ±ÃÂÃÂÃÂÃÂ£ ÃÂÃÂµÃÂºÃÂÃÂÃÂÃÂ£ÃÂ´ÃÂµÃÂ", "everyone" },
+		{ "kk", "ÃÂ¼ÃÂµÃÂ½ÃÂ 2 ÃÂ¼ÃÂ¸ÃÂ½ÃÂÃÂ ÃÂÃÂ¾ÃÂÃÂÃÂ°", "cover me" },
+		{ "kk", "ÃÂ±ÃÂ¸ÃÂ»ÃÂµ", "dance" },
+		{ "kk", "ÃÂ±ÃÂ¾ÃÂ¼ÃÂ±ÃÂ° ÃÂÃÂ°ÃÂ¹ÃÂ´ÃÂ°", "bomb" },
 		{ "kk", "sonymnan er", "follow me" },
-		{ "az", "məni izlə", "follow me" },
-		{ "az", "hamı tullansın", "everyone" },
-		{ "az", "2 dəqiqə məni qoru", "cover me" },
-		{ "az", "rəqs et", "dance" },
-		{ "az", "bomba hardadır", "bomb" },
+		{ "az", "mÃÂni izlÃÂ", "follow me" },
+		{ "az", "hamÃÂ± tullansÃÂ±n", "everyone" },
+		{ "az", "2 dÃÂqiqÃÂ mÃÂni qoru", "cover me" },
+		{ "az", "rÃÂqs et", "dance" },
+		{ "az", "bomba hardadÃÂ±r", "bomb" },
 		{ "az", "meni izle", "follow me" },
 		{ "uz", "orqamdan yur", "follow me" },
 		{ "uz", "hamma sakrasin", "everyone" },
@@ -22515,11 +22534,11 @@ public cmd_selftest()
 		{ "uz", "raqs qil", "dance" },
 		{ "uz", "bomba qayerda", "bomb" },
 		{ "uz", "2 daqiqa meni qoriqla", "cover me" },
-		{ "vi", "theo tôi", "follow me" },
-		{ "vi", "mọi người nhảy", "everyone" },
-		{ "vi", "yểm trợ tôi 2 phút", "cover me" },
-		{ "vi", "nhảy múa đi", "dance" },
-		{ "vi", "bom ở đâu", "bomb" },
+		{ "vi", "theo tÃÂ´i", "follow me" },
+		{ "vi", "mÃ¡Â»Âi ngÃÂ°Ã¡Â»Âi nhÃ¡ÂºÂ£y", "everyone" },
+		{ "vi", "yÃ¡Â»Âm trÃ¡Â»Â£ tÃÂ´i 2 phÃÂºt", "cover me" },
+		{ "vi", "nhÃ¡ÂºÂ£y mÃÂºa ÃÂi", "dance" },
+		{ "vi", "bom Ã¡Â»Â ÃÂÃÂ¢u", "bomb" },
 		{ "vi", "theo toi", "follow me" },
 		{ "id", "ikuti aku", "follow me" },
 		{ "id", "semuanya lompat", "everyone" },
@@ -22527,17 +22546,17 @@ public cmd_selftest()
 		{ "id", "joget dong", "dance" },
 		{ "id", "bomnya di mana", "bomb" },
 		{ "id", "ikutin gue", "follow me" },
-		{ "mn", "намайг дага", "follow me" },
-		{ "mn", "бүгдээрээ үсэр", "everyone" },
-		{ "mn", "намайг 2 минут хамгаал", "cover me" },
-		{ "mn", "бүжиглэ", "dance" },
-		{ "mn", "бөмбөг хаана байна", "bomb" },
+		{ "mn", "ÃÂ½ÃÂ°ÃÂ¼ÃÂ°ÃÂ¹ÃÂ³ ÃÂ´ÃÂ°ÃÂ³ÃÂ°", "follow me" },
+		{ "mn", "ÃÂ±ÃÂ¯ÃÂ³ÃÂ´ÃÂÃÂÃÂÃÂÃÂ ÃÂ¯ÃÂÃÂÃÂ", "everyone" },
+		{ "mn", "ÃÂ½ÃÂ°ÃÂ¼ÃÂ°ÃÂ¹ÃÂ³ 2 ÃÂ¼ÃÂ¸ÃÂ½ÃÂÃÂ ÃÂÃÂ°ÃÂ¼ÃÂ³ÃÂ°ÃÂ°ÃÂ»", "cover me" },
+		{ "mn", "ÃÂ±ÃÂ¯ÃÂ¶ÃÂ¸ÃÂ³ÃÂ»ÃÂ", "dance" },
+		{ "mn", "ÃÂ±ÃÂ©ÃÂ¼ÃÂ±ÃÂ©ÃÂ³ ÃÂÃÂ°ÃÂ°ÃÂ½ÃÂ° ÃÂ±ÃÂ°ÃÂ¹ÃÂ½ÃÂ°", "bomb" },
 		{ "mn", "namaig daga", "follow me" },
-		{ "el", "ακολούθα με", "follow me" },
-		{ "el", "όλοι πηδήξτε", "everyone" },
-		{ "el", "κάλυψέ με για 2 λεπτά", "cover me" },
-		{ "el", "χόρεψε", "dance" },
-		{ "el", "πού είναι η βόμβα", "bomb" },
+		{ "el", "ÃÂ±ÃÂºÃÂ¿ÃÂ»ÃÂ¿ÃÂÃÂ¸ÃÂ± ÃÂ¼ÃÂµ", "follow me" },
+		{ "el", "ÃÂÃÂ»ÃÂ¿ÃÂ¹ ÃÂÃÂ·ÃÂ´ÃÂ®ÃÂ¾ÃÂÃÂµ", "everyone" },
+		{ "el", "ÃÂºÃÂ¬ÃÂ»ÃÂÃÂÃÂ­ ÃÂ¼ÃÂµ ÃÂ³ÃÂ¹ÃÂ± 2 ÃÂ»ÃÂµÃÂÃÂÃÂ¬", "cover me" },
+		{ "el", "ÃÂÃÂÃÂÃÂµÃÂÃÂµ", "dance" },
+		{ "el", "ÃÂÃÂ¿ÃÂ ÃÂµÃÂ¯ÃÂ½ÃÂ±ÃÂ¹ ÃÂ· ÃÂ²ÃÂÃÂ¼ÃÂ²ÃÂ±", "bomb" },
 		{ "el", "akolouthise me", "follow me" },
 		{ "nl", "volg mij", "follow me" },
 		{ "nl", "iedereen springen", "everyone" },
@@ -22545,29 +22564,29 @@ public cmd_selftest()
 		{ "nl", "dans eens", "dance" },
 		{ "nl", "waar is de bom", "bomb" },
 		{ "nl", "blijf hier tot de bom geplant is", "" },
-		{ "sv", "följ mig", "follow me" },
+		{ "sv", "fÃÂ¶lj mig", "follow me" },
 		{ "sv", "alla hoppa", "everyone" },
-		{ "sv", "täck mig i 2 minuter", "cover me" },
-		{ "sv", "dansa för mig", "dance" },
-		{ "sv", "var är bomben", "bomb" },
+		{ "sv", "tÃÂ¤ck mig i 2 minuter", "cover me" },
+		{ "sv", "dansa fÃÂ¶r mig", "dance" },
+		{ "sv", "var ÃÂ¤r bomben", "bomb" },
 		{ "sv", "folj mig", "follow me" },
 		{ "fi", "seuraa minua", "follow me" },
-		{ "fi", "kaikki hyppikää", "everyone" },
+		{ "fi", "kaikki hyppikÃÂ¤ÃÂ¤", "everyone" },
 		{ "fi", "coveraa mua 2 minuuttia", "cover me" },
 		{ "fi", "tanssi", "dance" },
-		{ "fi", "missä pommi on", "bomb" },
+		{ "fi", "missÃÂ¤ pommi on", "bomb" },
 		{ "fi", "missa pommi on", "bomb" },
-		{ "et", "järgne mulle", "follow me" },
-		{ "et", "kõik hüpake", "everyone" },
+		{ "et", "jÃÂ¤rgne mulle", "follow me" },
+		{ "et", "kÃÂµik hÃÂ¼pake", "everyone" },
 		{ "et", "kata mind 2 minutit", "cover me" },
 		{ "et", "tantsi", "dance" },
 		{ "et", "kus pomm on", "bomb" },
 		{ "et", "jargne mulle", "follow me" },
-		{ "be", "за мной хадзі", "follow me" },
-		{ "be", "усе скачыце", "everyone" },
-		{ "be", "прыкрый мяне 2 хвіліны", "cover me" },
-		{ "be", "патанцуй", "dance" },
-		{ "be", "дзе бомба", "bomb" },
+		{ "be", "ÃÂ·ÃÂ° ÃÂ¼ÃÂ½ÃÂ¾ÃÂ¹ ÃÂÃÂ°ÃÂ´ÃÂ·ÃÂ", "follow me" },
+		{ "be", "ÃÂÃÂÃÂµ ÃÂÃÂºÃÂ°ÃÂÃÂÃÂÃÂµ", "everyone" },
+		{ "be", "ÃÂ¿ÃÂÃÂÃÂºÃÂÃÂÃÂ¹ ÃÂ¼ÃÂÃÂ½ÃÂµ 2 ÃÂÃÂ²ÃÂÃÂ»ÃÂÃÂ½ÃÂ", "cover me" },
+		{ "be", "ÃÂ¿ÃÂ°ÃÂÃÂ°ÃÂ½ÃÂÃÂÃÂ¹", "dance" },
+		{ "be", "ÃÂ´ÃÂ·ÃÂµ ÃÂ±ÃÂ¾ÃÂ¼ÃÂ±ÃÂ°", "bomb" },
 		{ "be", "idzi za mnoj", "follow me" },
 		{ "ms", "ikut aku", "follow me" },
 		{ "ms", "semua orang lompat", "everyone" },
@@ -22581,25 +22600,25 @@ public cmd_selftest()
 		{ "fil", "sumayaw ka", "dance" },
 		{ "fil", "nasaan ang bomba", "bomb" },
 		{ "fil", "sundan mo ako pare", "follow me" },
-		{ "zh-TW", "跟著我", "follow me" },
-		{ "zh-TW", "大家跳起來", "everyone" },
-		{ "zh-TW", "掩護我2分鐘", "cover me" },
-		{ "zh-TW", "跳個舞", "dance" },
-		{ "zh-TW", "炸彈在哪裡", "bomb" },
-		{ "zh-TW", "2分鐘掩護我", "cover me" },
-		{ "ja", "ついてきて", "follow me" },
-		{ "ja", "みんなジャンプして", "everyone" },
-		{ "ja", "2分間援護して", "cover me" },
-		{ "ja", "踊って", "dance" },
-		{ "ja", "爆弾はどこ", "bomb" },
-		{ "ja", "爆弾設置までここにいて", "" },
-		{ "ko", "따라와", "follow me" },
-		{ "ko", "다들 점프해", "everyone" },
-		{ "ko", "2분 동안 엄호해", "cover me" },
-		{ "ko", "춤춰", "dance" },
-		{ "ko", "폭탄 어디", "bomb" },
-		{ "ko", "폭탄 설치할 때까지 여기서 기다려", "" },
-		{ "zh-CN", "大家2分钟跟我", "follow me" } }
+		{ "zh-TW", "Ã¨Â·ÂÃ¨ÂÂÃ¦ÂÂ", "follow me" },
+		{ "zh-TW", "Ã¥Â¤Â§Ã¥Â®Â¶Ã¨Â·Â³Ã¨ÂµÂ·Ã¤Â¾Â", "everyone" },
+		{ "zh-TW", "Ã¦ÂÂ©Ã¨Â­Â·Ã¦ÂÂ2Ã¥ÂÂÃ©ÂÂ", "cover me" },
+		{ "zh-TW", "Ã¨Â·Â³Ã¥ÂÂÃ¨ÂÂ", "dance" },
+		{ "zh-TW", "Ã§ÂÂ¸Ã¥Â½ÂÃ¥ÂÂ¨Ã¥ÂÂªÃ¨Â£Â¡", "bomb" },
+		{ "zh-TW", "2Ã¥ÂÂÃ©ÂÂÃ¦ÂÂ©Ã¨Â­Â·Ã¦ÂÂ", "cover me" },
+		{ "ja", "Ã£ÂÂ¤Ã£ÂÂÃ£ÂÂ¦Ã£ÂÂÃ£ÂÂ¦", "follow me" },
+		{ "ja", "Ã£ÂÂ¿Ã£ÂÂÃ£ÂÂªÃ£ÂÂ¸Ã£ÂÂ£Ã£ÂÂ³Ã£ÂÂÃ£ÂÂÃ£ÂÂ¦", "everyone" },
+		{ "ja", "2Ã¥ÂÂÃ©ÂÂÃ¦ÂÂ´Ã¨Â­Â·Ã£ÂÂÃ£ÂÂ¦", "cover me" },
+		{ "ja", "Ã¨Â¸ÂÃ£ÂÂ£Ã£ÂÂ¦", "dance" },
+		{ "ja", "Ã§ÂÂÃ¥Â¼Â¾Ã£ÂÂ¯Ã£ÂÂ©Ã£ÂÂ", "bomb" },
+		{ "ja", "Ã§ÂÂÃ¥Â¼Â¾Ã¨Â¨Â­Ã§Â½Â®Ã£ÂÂ¾Ã£ÂÂ§Ã£ÂÂÃ£ÂÂÃ£ÂÂ«Ã£ÂÂÃ£ÂÂ¦", "" },
+		{ "ko", "Ã«ÂÂ°Ã«ÂÂ¼Ã¬ÂÂ", "follow me" },
+		{ "ko", "Ã«ÂÂ¤Ã«ÂÂ¤ Ã¬Â ÂÃ­ÂÂÃ­ÂÂ´", "everyone" },
+		{ "ko", "2Ã«Â¶Â Ã«ÂÂÃ¬ÂÂ Ã¬ÂÂÃ­ÂÂ¸Ã­ÂÂ´", "cover me" },
+		{ "ko", "Ã¬Â¶Â¤Ã¬Â¶Â°", "dance" },
+		{ "ko", "Ã­ÂÂ­Ã­ÂÂ Ã¬ÂÂ´Ã«ÂÂ", "bomb" },
+		{ "ko", "Ã­ÂÂ­Ã­ÂÂ Ã¬ÂÂ¤Ã¬Â¹ÂÃ­ÂÂ  Ã«ÂÂÃªÂ¹ÂÃ¬Â§Â Ã¬ÂÂ¬ÃªÂ¸Â°Ã¬ÂÂ ÃªÂ¸Â°Ã«ÂÂ¤Ã«Â Â¤", "" },
+		{ "zh-CN", "Ã¥Â¤Â§Ã¥Â®Â¶2Ã¥ÂÂÃ©ÂÂÃ¨Â·ÂÃ¦ÂÂ", "follow me" } }
 		static const Float:LS[] = { 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
@@ -22625,18 +22644,18 @@ public cmd_selftest()
 		}
 	}
 	// someone named in another language's order, before or after the verb, with or without a case
-	// ending ("lamb'i giydir", "zjedź lamba", "lamb 夸一下"): the order, and the name found in it
+	// ending ("lamb'i giydir", "zjedÃÂº lamba", "lamb Ã¥Â¤Â¸Ã¤Â¸ÂÃ¤Â¸Â"): the order, and the name found in it
 	{
-		static const NT[][] = { "tr", "lamb'i giydir", "tr", "lamb hakkında güzel bir şey söyle", "tr", "lamb'i vur", "de", "lamb rösten",
-			"pl", "zjedź lamba", "ru", "obosri lamb", "ru", "похвали lamba", "uk", "підколи lamb", "zh-CN", "lamb 夸一下",
-			"es", "búrlate de lamb", "pt-BR", "zoa o lamb", "lv", "lamba izsmej", "en", "say something nice about lamb",
-			"ro", "ia-l la mișto pe lamb", "bg", "кажи нещо хубаво за lamb", "sr", "ispljuj lamba", "hr", "reci nešto lijepo o lambu",
-			"cs", "zesměšni lamba", "sk", "povedz niečo pekné o lambovi", "hu", "alázd le lambot", "lt", "pagirk lamb",
-			"fr", "clash lamb", "it", "di qualcosa di bello su lamb", "pt-PT", "goza com o lamb", "kk", "мақта lamb",
-			"az", "lambı ələ sal", "uz", "lamb ni maqta", "vi", "khịa lamb", "id", "puji lamb",
-			"mn", "lamb-ийг шоолоорой", "el", "πες κάτι καλό για τον lamb", "nl", "roast lamb eens", "sv", "säg något snällt om lamb",
-			"fi", "dissaa lambia", "et", "ütle midagi ilusat lambi kohta", "be", "падсмаж lamb", "ms", "cakap benda baik pasal lamb",
-			"fil", "asarin mo si lamb", "zh-TW", "誇獎一下 lamb", "ja", "lamb をいじって", "ko", "lamb 칭찬해줘" }
+		static const NT[][] = { "tr", "lamb'i giydir", "tr", "lamb hakkÃÂ±nda gÃÂ¼zel bir ÃÂey sÃÂ¶yle", "tr", "lamb'i vur", "de", "lamb rÃÂ¶sten",
+			"pl", "zjedÃÂº lamba", "ru", "obosri lamb", "ru", "ÃÂ¿ÃÂ¾ÃÂÃÂ²ÃÂ°ÃÂ»ÃÂ¸ lamba", "uk", "ÃÂ¿ÃÂÃÂ´ÃÂºÃÂ¾ÃÂ»ÃÂ¸ lamb", "zh-CN", "lamb Ã¥Â¤Â¸Ã¤Â¸ÂÃ¤Â¸Â",
+			"es", "bÃÂºrlate de lamb", "pt-BR", "zoa o lamb", "lv", "lamba izsmej", "en", "say something nice about lamb",
+			"ro", "ia-l la miÃÂto pe lamb", "bg", "ÃÂºÃÂ°ÃÂ¶ÃÂ¸ ÃÂ½ÃÂµÃÂÃÂ¾ ÃÂÃÂÃÂ±ÃÂ°ÃÂ²ÃÂ¾ ÃÂ·ÃÂ° lamb", "sr", "ispljuj lamba", "hr", "reci neÃÂ¡to lijepo o lambu",
+			"cs", "zesmÃÂÃÂ¡ni lamba", "sk", "povedz nieÃÂo peknÃÂ© o lambovi", "hu", "alÃÂ¡zd le lambot", "lt", "pagirk lamb",
+			"fr", "clash lamb", "it", "di qualcosa di bello su lamb", "pt-PT", "goza com o lamb", "kk", "ÃÂ¼ÃÂ°ÃÂÃÂÃÂ° lamb",
+			"az", "lambÃÂ± ÃÂlÃÂ sal", "uz", "lamb ni maqta", "vi", "khÃ¡Â»Âa lamb", "id", "puji lamb",
+			"mn", "lamb-ÃÂ¸ÃÂ¹ÃÂ³ ÃÂÃÂ¾ÃÂ¾ÃÂ»ÃÂ¾ÃÂ¾ÃÂÃÂ¾ÃÂ¹", "el", "ÃÂÃÂµÃÂ ÃÂºÃÂ¬ÃÂÃÂ¹ ÃÂºÃÂ±ÃÂ»ÃÂ ÃÂ³ÃÂ¹ÃÂ± ÃÂÃÂ¿ÃÂ½ lamb", "nl", "roast lamb eens", "sv", "sÃÂ¤g nÃÂ¥got snÃÂ¤llt om lamb",
+			"fi", "dissaa lambia", "et", "ÃÂ¼tle midagi ilusat lambi kohta", "be", "ÃÂ¿ÃÂ°ÃÂ´ÃÂÃÂ¼ÃÂ°ÃÂ¶ lamb", "ms", "cakap benda baik pasal lamb",
+			"fil", "asarin mo si lamb", "zh-TW", "Ã¨ÂªÂÃ§ÂÂÃ¤Â¸ÂÃ¤Â¸Â lamb", "ja", "lamb Ã£ÂÂÃ£ÂÂÃ£ÂÂÃ£ÂÂ£Ã£ÂÂ¦", "ko", "lamb Ã¬Â¹Â­Ã¬Â°Â¬Ã­ÂÂ´Ã¬Â¤Â" }
 		static const NI[] = { I_ROAST, I_PRAISE, I_SHOOT, I_ROAST, I_ROAST, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_ROAST, I_ROAST, I_PRAISE,
 			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
 			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
@@ -22655,11 +22674,11 @@ public cmd_selftest()
 	}
 	// a goodbye in any language is a goodbye ([r_bye])
 	{
-		static const BY[][] = { "bye all", "gtg", "пока всем", "tschüss leute", "chau", "nara", "do zobaczenia", "tchau galera", "görüşürüz", "бувайте", "拜拜", "atā",
-			"noapte bună", "чао на всички", "vidimo se", "ajde bok", "nashledanou", "dovidenia", "viszlát", "iki visiems",
-			"bonne nuit tout le monde", "ci vediamo", "adeus pessoal", "сау болыңдар", "hələlik", "xayr hammaga", "tạm biệt mọi người", "dadaah semua",
-			"баяртай", "τα λέμε παιδιά", "doei allemaal", "hejdå allihop", "hyvää yötä", "head aega kõigile", "бывайце ўсе", "selamat tinggal semua",
-			"paalam sa lahat", "大家再見", "またね", "다들 ㅂㅂ" }
+		static const BY[][] = { "bye all", "gtg", "ÃÂ¿ÃÂ¾ÃÂºÃÂ° ÃÂ²ÃÂÃÂµÃÂ¼", "tschÃÂ¼ss leute", "chau", "nara", "do zobaczenia", "tchau galera", "gÃÂ¶rÃÂ¼ÃÂÃÂ¼rÃÂ¼z", "ÃÂ±ÃÂÃÂ²ÃÂ°ÃÂ¹ÃÂÃÂµ", "Ã¦ÂÂÃ¦ÂÂ", "atÃÂ",
+			"noapte bunÃÂ", "ÃÂÃÂ°ÃÂ¾ ÃÂ½ÃÂ° ÃÂ²ÃÂÃÂ¸ÃÂÃÂºÃÂ¸", "vidimo se", "ajde bok", "nashledanou", "dovidenia", "viszlÃÂ¡t", "iki visiems",
+			"bonne nuit tout le monde", "ci vediamo", "adeus pessoal", "ÃÂÃÂ°ÃÂ ÃÂ±ÃÂ¾ÃÂ»ÃÂÃÂ£ÃÂ´ÃÂ°ÃÂ", "hÃÂlÃÂlik", "xayr hammaga", "tÃ¡ÂºÂ¡m biÃ¡Â»Ât mÃ¡Â»Âi ngÃÂ°Ã¡Â»Âi", "dadaah semua",
+			"ÃÂ±ÃÂ°ÃÂÃÂÃÂÃÂ°ÃÂ¹", "ÃÂÃÂ± ÃÂ»ÃÂ­ÃÂ¼ÃÂµ ÃÂÃÂ±ÃÂ¹ÃÂ´ÃÂ¹ÃÂ¬", "doei allemaal", "hejdÃÂ¥ allihop", "hyvÃÂ¤ÃÂ¤ yÃÂ¶tÃÂ¤", "head aega kÃÂµigile", "ÃÂ±ÃÂÃÂ²ÃÂ°ÃÂ¹ÃÂÃÂµ ÃÂÃÂÃÂµ", "selamat tinggal semua",
+			"paalam sa lahat", "Ã¥Â¤Â§Ã¥Â®Â¶Ã¥ÂÂÃ¨Â¦Â", "Ã£ÂÂ¾Ã£ÂÂÃ£ÂÂ­", "Ã«ÂÂ¤Ã«ÂÂ¤ Ã£ÂÂÃ£ÂÂ" }
 		for (new i = 0; i < sizeof BY; i++)
 		{
 			new m[192], sec[24]
