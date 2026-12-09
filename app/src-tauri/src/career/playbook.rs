@@ -343,7 +343,7 @@ pub fn places(g: &Graph, nav: &Nav, marks: &[Mark]) -> Option<Places> {
 const CAREER_TEMPLATES: &str = r#"[
   {"id":"choke311","side":"ct","name":"3-1-1","opts":{},"groups":[
     {"name":"Choke","count":3,"opts":{},"stops":["spawn",{"to":"near","do":"hold","throw":"smoke","on":"contact"}],"post":["site"]},
-    {"name":"Mid","count":1,"opts":{"for":"rotator","need":"1"},"stops":["spawn",{"to":"mid","do":"hold"}]},
+    {"name":"Mid","count":1,"opts":{"for":"rotator","need":"1"},"stops":["spawn",{"to":"ctmid","do":"hold"}]},
     {"name":"Other site","count":1,"opts":{"for":"anchor","need":"1"},"stops":["spawn",{"to":"othernear","do":"hold","throw":"flash","on":"contact"}]}]},
   {"id":"choke221","side":"ct","name":"2-2-1","opts":{},"groups":[
     {"name":"Choke","count":2,"opts":{},"stops":["spawn",{"to":"near","do":"hold","throw":"smoke","on":"contact"}],"post":["site"]},
@@ -387,6 +387,9 @@ pub fn from_template(g: &Graph, at: &Places, tpl_id: &str, site: usize, name: &s
         ("near2", near2),
         ("othernear", back(&g.route(at.t, other, None), 900.0)),
         ("mid", g.snap(mx, my, None)),
+        // (the CT side of mid: a CT watching mid from there, not from the middle the T AWPs look
+        // down; dust2's mid player held from the CT side of the doors)
+        ("ctmid", { let [cx, cy] = along(&across.pts, across.len * 0.72); g.snap(cx, cy, None) }),
     ]
     .into_iter()
     .collect();

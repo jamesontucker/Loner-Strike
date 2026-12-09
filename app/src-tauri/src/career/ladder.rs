@@ -63,8 +63,8 @@ fn roll(c: &Career, key: &str) -> u32 {
 const ADJ: &[&str] = &["Midnight", "Static", "Broken", "Lucky", "Silent", "Rusty", "Neon", "Cold", "Paper", "Iron", "Velvet", "Crooked", "Lazy", "Atomic", "Plastic", "Hollow", "Second", "Quiet", "Loud", "Spare"];
 const NOUN: &[&str] = &["Fridges", "Ravens", "Bandits", "Monks", "Pixels", "Toasters", "Wolves", "Sockets", "Kings", "Ghosts", "Cowboys", "Sharks", "Owls", "Pilots", "Hammers", "Comets", "Couches", "Mice", "Antennas", "Lanterns"];
 const HANDLES: &[&str] = &[
-    "zap", "Mortar", "fizz", "Breeze", "kettle", "R0ck", "dust", "Vortex", "toad", "Quill", "snipz", "Brick", "jolt", "Ember", "nacho", "Cipher", "wisp", "Gauge", "Pebble", "Rook",
-    "fuse", "Blink", "marble", "Static", "hex", "Pylon", "crumb", "Rivet", "gust", "Tempo", "loaf", "Mantis", "drift", "Socket", "bolt", "Larch", "pip", "Hazard", "ink", "Fable",
+    "z4p", "M0rtar", "f1zz", "Br33ze", "k3ttle", "R0ck", "dvst", "V0rtex", "t0ad", "Qu1ll", "snipz", "Br1ck", "j0lt", "Emb3r", "n4cho", "C1pher", "w1sp", "G4uge", "P3bble", "R00k",
+    "fuz3", "Bl1nk", "m4rble", "St4tic", "h3x", "Pyl0n", "crumbz", "R1vet", "gvst", "T3mpo", "l0af", "M4ntis", "dr1ft", "S0cket", "b0lt", "L4rch", "p1p", "H4zard", "1nk", "F4ble",
 ];
 const POS: &[&str] = &["entry", "awp", "support", "lurk", "anchor"];
 
