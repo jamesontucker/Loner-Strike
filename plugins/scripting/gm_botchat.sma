@@ -6721,6 +6721,17 @@ name_parts_of(const name[], parts[][24], max)
 	return n
 }
 
+// Called by that name for sure: "@flash", or "flash," / "flash:" leading the line
+bool:called_by(const msg[], const part[])
+{
+	new at[26]
+	formatex(at, charsmax(at), "@%s", part)
+	if (contain(msg, at) != -1)
+		return true
+	new l = strlen(part)
+	return equal(msg, part, l) && (msg[l] == ',' || msg[l] == ':')
+}
+
 // A word that starts an order ("pick up", "push", "hold")
 bool:order_word(const w[])
 {
@@ -6926,6 +6937,10 @@ name_score(const msg[], id)
 		// a bot called "Lag" or "Ghost": "lag" in chat is about lag, not about them
 		classify(parts[p], sec, charsmax(sec))
 		if (sec[0] || human_named(parts[p]))
+			continue
+		// a name that's an order's or an everyday word, "Flash" or "Rush": "flash for me", "buy flashes" are the
+		// order, not him; only "@flash" or "flash," leading the line is (common words keep their own rule below)
+		if (!common_word(parts[p]) && (order_word(parts[p]) || everyday_word(parts[p])) && !called_by(msg, parts[p]))
 			continue
 		if (word_in(msg, parts[p]))
 		{
@@ -7442,7 +7457,10 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	clear_state()
 	if (!ok)
 		return false
-	queue(bot, human, text, 1, team, extra + typing_time(text, 1.2, 3.0), section, quiet)
+	// (an answer to an order, "here" for the bomb, "after this guy": typed right away, as people do when
+	// they're asked for something; chat gets the usual moment to read it first)
+	new bool:ack = equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
+	queue(bot, human, text, 1, team, extra + (ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet)
 	return true
 }
 
@@ -16770,12 +16788,24 @@ Float:bomb_request(id, to, it, arg, bool:team, Float:extra)
 	}
 	new bot = carrier
 	trace_bot(bot)
-	if (!can_answer(bot, id) || (g_WasBusy[bot] && get_pcvar_num(g_pLevel) < 3))
+	// (the carrier busy typing something else still hears it: the bomb isn't left to wait behind its chat,
+	// its answer just comes after the line it's typing)
+	if (!can_answer(bot, id))
 		return 0.0
 	new Float:me[3], Float:them[3]
 	pev(bot, pev_origin, me)
 	pev(id, pev_origin, them)
 	new Float:apart = get_distance_f(me, them)
+	// freeze time: dropped at its feet at once, as people do ("here"), picked up when the round starts
+	if (g_Freeze && it == I_GIVEBOMB && alive_asker(id))
+	{
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "dropped in freeze")
+		server_cmd("ls_bot %d lookent %d 1.5", bot, id)
+		server_cmd("ls_bot %d nopickup 15", bot)
+		engclient_cmd(bot, "drop", "weapon_c4")
+		answer_soon(bot, "r_givebomb_ok", id, tt, extra)
+		return 2.0
+	}
 	// the site it's nearest, and how far
 	new near = -1, Float:neard = 999999.0
 	for (new k = 0; k < g_SiteCount; k++)
@@ -16823,7 +16853,8 @@ Float:bomb_request(id, to, it, arg, bool:team, Float:extra)
 			}
 		}
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "after the fight")
-		req_after_fight(bot, id, it, spot, "", team, random_float(0.0, 1.0) < say_no_odds(0.75, true), rep >= 2, extra)
+		// (always said: asked for the bomb, nobody waits through a fight in silence - "after this guy")
+		req_after_fight(bot, id, it, spot, "", team, true, rep >= 2, extra)
 		// (the third time: now, the fight broken off)
 		if (req_force_now(bot, rep))
 			trace_add(g_TrDecision, charsmax(g_TrDecision), "forced")
@@ -16861,7 +16892,8 @@ Float:bomb_request(id, to, it, arg, bool:team, Float:extra)
 		}
 	}
 	trace_add(g_TrDecision, charsmax(g_TrDecision), "yes")
-	new bool:say = random_float(0.0, 1.0) < say_yes_odds(to ? 0.9 : 0.75, to != 0)
+	// (the bomb: always said, so nobody waits wondering while it comes over)
+	new bool:say = it == I_GIVEBOMB || random_float(0.0, 1.0) < say_yes_odds(to ? 0.9 : 0.75, to != 0)
 	req_set(bot, id, it, spot, "", team, say, true, 1)
 	// (in freeze time, by them: just dropped in front of them)
 	if (g_Freeze && it == I_GIVEBOMB && obey_always() && apart < 500.0 && alive_asker(id))
@@ -16878,7 +16910,8 @@ Float:bomb_request(id, to, it, arg, bool:team, Float:extra)
 	{
 		g_ReqWaitLive[bot] = true
 		g_ReqSayYes[bot] = false
-		if (say)
+		// (the bomb asked for in freeze time: said at once, given when the round starts)
+		if (say || it == I_GIVEBOMB || it == I_PLANT)
 			answer(bot, "r_req_after", id, tt, extra)
 	}
 	else
@@ -22806,6 +22839,8 @@ public cmd_selftest()
 		g_NoNames = false
 		// a word that starts a name: "jord" is Jordan, "pick" (up that gun) isn't Pickles, "push" isn't Pushkin
 		ok = prefix_score("jord follow me", "jordan") == 2 && prefix_score("pick up that gun", "pickles") == 0 && prefix_score("push b", "pushkin") == 0
+		// a bot called Flash: "flash for me" is the order, "flash, follow me" and "@flash go b" are him
+		ok = ok && !called_by("flash for me", "flash") && called_by("flash, follow me", "flash") && called_by("ok @flash go b", "flash")
 		ok ? pass++ : fail++
 		server_print("[selftest] %s a name's start, not an order's word", ok ? "PASS" : "FAIL")
 	}
