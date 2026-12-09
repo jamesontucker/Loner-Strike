@@ -20,10 +20,12 @@ use rand::{Rng, SeedableRng};
 pub const WEIGHTS: [f32; 4] = [0.45, 0.2, 0.15, 0.2];
 /// The strength gap (0-100 scale) that makes a round about 62/38
 pub const SLOPE: f32 = 10.0;
-/// How much more often T wins a round between equal fives (de_dust2), on the log-odds
-pub const T_EDGE: f32 = 0.09;
-/// Where the numbers come from (set from the Slice 0 bench runs when they're in)
-pub const CALIBRATED: &str = "not yet: first guesses, to be set from the Slice 0 bench runs";
+/// How much more often T wins a round between equal fives (de_dust2), on the log-odds (half of it:
+/// x = 2 * T_EDGE). Slice 0: T won 317 of 500 rounds (63%) between the same two fives
+pub const T_EDGE: f32 = 0.27;
+/// Where the numbers come from. The side edge is measured; the strength slope and weights are
+/// first guesses until bench runs between fives of different strength set them
+pub const CALIBRATED: &str = "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives (PC 1x/3x/3x@300, Ubuntu 1x/3x): T 63%. Strength slope and weights: not measured yet";
 
 /// A five's strength, 0-100
 pub fn strength(five: &[&Player]) -> f32 {
@@ -167,8 +169,8 @@ mod tests {
         let refs: Vec<&Player> = a.iter().collect();
         assert!((strength(&refs) - 70.0).abs() < 0.01);
         // equal fives: T a little more often, CT a little less
-        assert!((round_chance(70.0, 70.0, "T") - 0.545).abs() < 0.01);
-        assert!((round_chance(70.0, 70.0, "CT") - 0.455).abs() < 0.01);
+        assert!((round_chance(70.0, 70.0, "T") - 0.634).abs() < 0.01);
+        assert!((round_chance(70.0, 70.0, "CT") - 0.366).abs() < 0.01);
         // ten points better: about 62% on average over the sides
         let avg = (round_chance(80.0, 70.0, "T") + round_chance(80.0, 70.0, "CT")) / 2.0;
         assert!((avg - 0.62).abs() < 0.02, "{avg}");

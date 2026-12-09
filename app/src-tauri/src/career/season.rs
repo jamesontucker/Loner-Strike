@@ -396,7 +396,9 @@ mod tests {
         assert!(s.fixtures.iter().filter(|f| f.week <= 7 && f.a != "bh" && f.b != "bh").all(|f| f.how == "quick"));
         // week 8: first against second, made from the table, with a night for you
         assert_eq!(s.fixtures.iter().filter(|f| f.week == 8).count(), 4);
-        let table = league::standings(&s.clans, &s.fixtures);
+        // (the table after week 7: week 8's others are already played by now)
+        let seven: Vec<Fixture> = s.fixtures.iter().filter(|f| f.week <= 7).cloned().collect();
+        let table = league::standings(&s.clans, &seven);
         assert_eq!(table[0].clan, "bh", "seven wins");
         let w8 = c.night("w8").unwrap().clone();
         assert_eq!(w8.vs, table[1].clan);

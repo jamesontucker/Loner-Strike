@@ -171,8 +171,8 @@ mod tests {
         let fx = vec![f("us", "a", 16, 10), f("b", "c", 16, 14), f("us", "b", 12, 16), f("a", "c", 16, 2), f("us", "c", 16, 0), f("a", "b", 16, 8), Fixture { stage: "league".into(), a: "a".into(), b: "us".into(), ..Default::default() }];
         let t = standings(&cl, &fx);
         assert_eq!(t.iter().map(|r| (r.clan.as_str(), r.won, r.lost)).collect::<Vec<_>>(), [("us", 2, 1), ("a", 2, 1), ("b", 2, 1), ("c", 0, 3)]);
-        // us +26, a +12, b -4: round difference
-        assert_eq!((t[0].diff(), t[1].diff(), t[2].diff()), (26, 12, -4));
+        // us +18, a +16, b -2: round difference
+        assert_eq!((t[0].diff(), t[1].diff(), t[2].diff()), (18, 16, -2));
         assert_eq!(positional(&t), [("us".to_string(), "a".to_string()), ("b".to_string(), "c".to_string())]);
         assert_eq!(semifinals(&t), [("us".to_string(), "c".to_string()), ("a".to_string(), "b".to_string())]);
         assert_eq!(winner(&fx[2]), "b");

@@ -130,7 +130,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     // the league: the table, and the match bots are playing for it now
     let table = c.league.as_ref().map(|s| league::standings(&s.clans, &s.fixtures));
     let league_sim = c.league.as_ref().and_then(|s| s.running.as_ref()).and_then(|_| crate::tools::health::career_progress());
-    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS})
+    json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": world::YOU_POS, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED})
 }
 
 fn summary(c: &Career) -> Value {
