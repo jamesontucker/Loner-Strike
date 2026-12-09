@@ -127,7 +127,7 @@ function OverlayButton() {
       className="qb"
       title={t("overlay.info")}
       onClick={async () => {
-        const r = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", {}).catch(() => ({ ok: false, error: t("overlay.failed") }));
+        const r: { ok: boolean; open?: boolean; error?: string } = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", {}).catch(() => ({ ok: false, error: t("overlay.failed") }));
         if (!r.ok) toast(r.error || t("overlay.failed"), true);
         else if (r.open) toast(t("overlay.opened"));
       }}

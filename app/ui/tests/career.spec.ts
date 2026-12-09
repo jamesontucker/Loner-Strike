@@ -97,7 +97,7 @@ const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopp
 
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
-  await open(page, { section: "career", handle: c.handle });
+  const { errors } = await open(page, { section: "career", handle: c.handle });
   await expect(page.getByRole("heading", { name: "Career", level: 1 })).toBeVisible();
   await expect(page.locator(".career-first .career-sub")).toHaveText("Run a CS clan, 2003-2007");
   await expect(page.locator("aside").getByRole("button", { name: /Career/ })).toContainText("Run a CS clan, 2003-2007");
@@ -825,7 +825,7 @@ test("the overlay: the app over the game, opened from the top bar, closed from i
   const posts: [string, Record<string, unknown>][] = [];
   const c = career(VIEWS(), "fresh");
   await open(page, { section: "career", handle: (p, post, b) => (p === "/api/app/overlay" ? { ok: true, open: true } : c.handle(p, post, b)), posts });
-  await page.getByRole("button", { name: "Overlay" }).click();
+  await page.getByRole("button", { name: "Overlay", exact: true }).click();
   await expect.poll(() => posts.filter(([p]) => p === "/api/app/overlay").length).toBe(1);
   await expect(page.getByText("The overlay is open.")).toBeVisible();
 });
@@ -837,7 +837,7 @@ test("in the overlay window: its own bar, the compact app, Career's next night",
   await open(page, { section: "career", handle: (p, post, b) => (p === "/api/app/overlay" ? { ok: true, open: false } : c.handle(p, post, b)), posts, query: "overlay=1" });
   const bar = page.locator(".overlay-bar");
   await expect(bar).toBeVisible();
-  await expect(page.getByRole("button", { name: "Overlay" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Overlay", exact: true })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Basement Heroes", level: 1 })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "overlay");
