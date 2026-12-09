@@ -291,7 +291,8 @@
       "time": "time ran out",
       "clutch": "a clutch (outlined)",
       "hover": "Point at a round for its story: who opened, the clutch, the money."
-    }
+    },
+    "lineUnplayed": "{{kind}} against {{clan}} on {{map}}, never played."
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",

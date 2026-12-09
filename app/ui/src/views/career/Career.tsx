@@ -961,6 +961,7 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
   const all = [...r.teams[0], ...r.teams[1]];
   const potm = [...all].sort((a, b) => rating(b) - rating(a))[0];
   const nameOf = (l: Line) => (l.id === "you" ? t("lineup.you") : l.name);
+  const played = r.log.length > 0 || all.length > 0;
   const changed = c.players.flatMap((p) => p.memories.filter((m) => m.night === n.id).map((m) => ({ p, m })));
   // who played in your place on a skipped or watched night: your clan's player who's on the bench
   const standIn = c.players.find((p) => p.clan === c.clan.id && p.bench && r.teams[0].some((l) => l.id === p.id || l.name === p.name));
@@ -979,7 +980,7 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
         <div>
           <h1>{t(`result.${how}`)}</h1>
           <p className="career-hero-score">{us} : {them}</p>
-          <p>{t("result.line", { kind: t(`night.${n.kind}`), clan: vs?.name ?? n.vs, map: r.map, rounds: r.rounds })}</p>
+          <p>{played ? t("result.line", { kind: t(`night.${n.kind}`), clan: vs?.name ?? n.vs, map: r.map, rounds: r.rounds }) : t("result.lineUnplayed", { kind: t(`night.${n.kind}`), clan: vs?.name ?? n.vs, map: r.map })}</p>
           {(r.how === "skip" || r.how === "watch" || r.how === "quick") && (
             <p className="career-standin">
               {t(`result.how.${r.how}`)}{" "}
@@ -1022,15 +1023,20 @@ function Result({ c, fate, setView, openTab }: { c: CareerData; fate?: Fate; set
           </div>
         )}
       </section>
-      <Coach notes={r.coach ?? []} recording={r.recording ?? null} />
-      <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} who={(id) => c.players.find((p) => p.id === id)?.name ?? id} />
-      <section>
-        <SectionHead title={t("result.board")} />
-        <div className="career-boards">
-          <Board title={c.clan.name} lines={r.teams[0]} nameOf={nameOf} />
-          <Board title={vs?.name ?? n.vs} lines={r.teams[1]} nameOf={nameOf} />
-        </div>
-      </section>
+      {/* (a no-show has no rounds: nothing to coach, count or score) */}
+      {played && (
+        <>
+          <Coach notes={r.coach ?? []} recording={r.recording ?? null} />
+          <Rounds r={r} half={n.maxrounds / 2} us={c.clan.name} them={vs?.name ?? n.vs} who={(id) => c.players.find((p) => p.id === id)?.name ?? id} />
+          <section>
+            <SectionHead title={t("result.board")} />
+            <div className="career-boards">
+              <Board title={c.clan.name} lines={r.teams[0]} nameOf={nameOf} />
+              <Board title={vs?.name ?? n.vs} lines={r.teams[1]} nameOf={nameOf} />
+            </div>
+          </section>
+        </>
+      )}
       <section>
         <SectionHead title={t("result.changed")} />
         {changed.length ? (
