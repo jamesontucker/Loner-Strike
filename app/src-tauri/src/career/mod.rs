@@ -119,7 +119,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     };
     let next = c.next_night().map(|n| {
         let [home, away] = night::lineup(c, n);
-        json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>()})
+        json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>(), "you_play": night::you_play(n)})
     });
     json!({"career": c, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "you_pos": world::YOU_POS, "speed": SPEED})
 }

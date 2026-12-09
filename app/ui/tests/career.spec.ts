@@ -154,6 +154,9 @@ test("skip: bots play it on a hidden server, with its progress and Stop", async 
   await expect(night.locator(".career-live-score")).toHaveText("Round 5 of 12: 2 - 2");
   await expect(night.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "40");
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/skip", { night: "scrim1", resume: false }]);
+  // your five without you: the bench plays, and nobody's left on it
+  await expect(page.locator(".career-players").first().locator(".career-player h4")).toHaveText(["Leek", "Nap", "Celery", "Squishy", "Ethan007"]);
+  await expect(page.locator(".career-bench")).toHaveCount(0);
   await shot(page, "simulating");
   await night.getByRole("button", { name: "Stop" }).click();
   await expect.poll(() => c.posts.map(([p]) => p)).toContain("/api/career/c-20430-1/stop");

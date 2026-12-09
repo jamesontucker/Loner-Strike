@@ -43,7 +43,7 @@ export type Career = {
 export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
 /** The hidden server playing a skipped night (tools/health.rs progress) */
 export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
-export type View = { career: Career; you_pos: string; sim?: Sim | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[] } | null; live: Live | null };
+export type View = { career: Career; you_pos: string; sim?: Sim | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
 export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;

@@ -226,7 +226,7 @@ function Week({ view, setView, openTab }: { view: View; setView: (v: View) => vo
         </div>
         {!next && <p className="muted career-done">{t("night.allDone")}</p>}
       </section>
-      {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} />}
+      {view.next && next && <Lineup c={c} home={view.next.home} away={view.next.away} vs={next.vs} youPos={view.you_pos} youPlay={view.next.you_play !== false} />}
     </div>
   );
 }
@@ -411,17 +411,18 @@ function PlayerCard({ p, you, pos = "anchor", infos }: { p?: Player; you?: boole
   );
 }
 
-function Lineup({ c, home, away, vs, youPos }: { c: CareerData; home: string[]; away: string[]; vs: string; youPos: string }) {
+function Lineup({ c, home, away, vs, youPos, youPlay }: { c: CareerData; home: string[]; away: string[]; vs: string; youPos: string; youPlay: boolean }) {
   const { t } = useT("career");
   const by = (id: string) => c.players.find((p) => p.id === id);
-  const bench = c.players.filter((p) => p.clan === c.clan.id && p.bench);
+  // (watching or skipping, the bench player in your place is one of the five)
+  const bench = c.players.filter((p) => p.clan === c.clan.id && p.bench && !home.includes(p.id));
   const theirs = c.others.find((o) => o.id === vs);
   return (
     <>
       <section>
         <SectionHead title={t("lineup.title")} />
         <div className="career-players">
-          <PlayerCard you pos={youPos} />
+          {youPlay && <PlayerCard you pos={youPos} />}
           {home.map((id, i) => <PlayerCard key={id} p={by(id)} infos={i === 0} />)}
         </div>
         {bench.length > 0 && (
