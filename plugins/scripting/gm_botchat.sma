@@ -818,6 +818,7 @@ public plugin_init()
 	register_srvcmd("gm_botchat_jail", "cmd_jail")
 	register_srvcmd("gm_botchat_names", "cmd_names")
 	register_srvcmd("gm_botchat_langs", "cmd_langs")
+	register_srvcmd("gm_botchat_lang", "cmd_lang")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
 	g_pAskTest = register_cvar("gm_botchat_test", "0")
 	g_pStrict = register_cvar("gm_orders_strict", "-1")
@@ -1600,6 +1601,65 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 	return score
 }
 
+// English words in a line of plain letters only (5 each, about what one word in a table scores)
+// (a line with any other letter in it is left to the letters and the tables)
+english_hits(const low[])
+{
+	for (new i = 0; low[i]; i++)
+		if ((low[i] & 0xFF) >= 0x80)
+			return 0
+	// (common English, less the words another language's table or [words] has on their own, and the ones
+	// every language's players type: ok, lol, gg, awp, bomb...)
+	static const EN[][] = {
+		"the", "it", "will", "love", "live", "laugh", "wild", "blind", "you", "your", "youre", "its", "and", "what", "whats",
+		"where", "wheres", "which", "this", "that", "thats",
+		"with", "have", "has", "had", "they", "them", "there", "their", "theyre", "would", "could", "should", "been", "ever",
+		"about", "from", "because", "when", "who", "whos", "how", "why", "our", "of", "did", "does", "just", "really",
+		"think", "know", "want", "dont", "cant", "wont", "didnt", "doesnt", "isnt", "gonna", "wanna", "gotta", "night", "am",
+		"are", "were", "being", "get", "got", "getting", "going", "went", "gone", "came", "make", "made", "take",
+		"took", "give", "gave", "see", "saw", "seen", "look", "looking", "said", "say", "says", "tell", "told", "feel",
+		"felt", "need", "needs", "keep", "kept", "let", "lets", "put", "try", "trying", "use", "used", "find", "found",
+		"all", "any", "some", "every", "each", "other", "another", "more", "most", "much", "many", "few", "lot", "lots",
+		"very", "too", "also", "only", "even", "again", "already", "always", "never", "maybe", "sure", "yeah", "yes", "yep",
+		"nope", "well", "like", "right", "left", "back", "up", "down", "out", "off", "into", "onto", "through", "after",
+		"before", "while", "until", "since", "than", "then", "now", "today", "tonight", "tomorrow", "yesterday", "here",
+		"something", "nothing", "anything", "everything", "someone", "anyone", "everyone", "nobody", "somebody", "anybody",
+		"everybody", "thing", "things", "stuff", "time", "times", "day", "days", "week", "year", "way", "guy", "guys",
+		"dude", "boys", "team", "round", "rounds", "game", "games", "map", "maps", "good", "nice", "great", "better",
+		"worse", "worst", "cool", "fine", "pretty", "little", "big", "small", "long", "short", "new", "old", "first", "last",
+		"next", "same", "different", "true", "whole", "kill", "killed", "kills", "killing", "died", "dead", "shot", "shoot",
+		"shooting", "spray", "sprayed", "wall", "walls", "door", "doors", "head", "heads", "walk", "walking", "run",
+		"running", "sleep", "sleeping", "wake", "drink", "food", "eat", "eating", "grab", "cold", "hot", "easy", "slow",
+		"quiet", "loud", "lost", "lose", "win", "won", "winning", "play", "playing", "played", "wait", "waiting", "stay",
+		"hold", "follow", "push", "rush", "watch", "cover", "throw", "makes", "sense", "mean", "means", "talking", "talk",
+		"work", "works", "working", "home", "house", "phone", "mom", "dad", "brother", "sister", "friend", "friends",
+		"daddy", "family", "money", "buy", "bought", "sell", "btw", "idk", "imo", "tbh", "thanks", "thank", "sorry",
+		"please" }
+	new w[32], score
+	for (new p = 0; low[p]; )
+	{
+		new k = 0
+		while (low[p] && !isalpha(low[p]) && low[p] != 39)
+			p++
+		while (low[p] && (isalpha(low[p]) || low[p] == 39))
+		{
+			if (low[p] != 39 && k < charsmax(w))
+				w[k++] = low[p]
+			p++
+		}
+		w[k] = 0
+		if (!k)
+			continue
+		for (new i = 0; i < sizeof EN; i++)
+			if (equal(w, EN[i]))
+			{
+				score += 5
+				break
+			}
+	}
+	return score
+}
+
 // The language a line is in (lowercase `low`, and `folded` without the marks): its letters,
 // then the phrase tables; nothing to go by, what the person wrote lately or their game's language
 detect_lang(id, const low[], const folded[])
@@ -1735,6 +1795,9 @@ detect_lang(id, const low[], const folded[])
 	line_pairs(folded, pfold)
 	for (new l = 0; l < LS_LANGS; l++)
 		score[l] += lang_latin(l) ? lang_hits(folded, l, pfold) : lang_hits(low, l, plow)
+	// English's common words ("will it blend", "live, laugh, love", "a night at the lan"): one word
+	// another language's table knows doesn't make an English line that language
+	score[0] += english_hits(low)
 	// the person's usual language wins a tie
 	new usual = id > 0 ? person_lang(id) : 0
 	new best = -1, top = 0
@@ -10788,7 +10851,9 @@ nade_intent(const c[], &arg, place[], plen)
 	if (!kind && !(line && word_in(c, "throw")))
 		return I_NONE
 	static const NOT[][] = { "drop", "give me", "fake", "teach", "show me", "nice flash", "nice nade", "nice smoke", "nice grenade", "where", "spot", "lineup", "fire in the hole", "my flash", "flashed", "that flash", "who",
-		"was", "were", "i have", "i got", "ive got", "ill", "i will", "im gonna", "im going to", "buy me", "get me", "only" }
+		"was", "were", "i have", "i got", "ive got", "ill", "i will", "im gonna", "im going to", "buy me", "get me", "only",
+		// (what a grenade did to someone: "lost 60 hp to a nade", "died to a flash")
+		"lost", "died", "killed by", "hit by", "to a nade", "by a nade", "to the nade", "by the nade", "from a nade", "from the nade" }
 	if (any_in(c, NOT, sizeof NOT))
 		return I_NONE
 	static const HAVE[][] = { "you have", "you got", "you guys have", "you guys got", "have you got", "how many", "got any", "have any" }
@@ -10911,7 +10976,19 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	static const KYS[][] = { "kys", "kill yourself", "kill your self", "suicide", "go die", "just die" }
 	if (any_in(c, KYS, sizeof KYS) || phrase_is(c, "die"))
 		return I_KYS
-	if (bomb && (q || word_in(c, "where") || word_in(c, "wheres") || word_in(c, "who") || word_in(c, "has") || word_in(c, "got")))
+	// (asking where to take it isn't asking where it is: "where do you want the bomb?", "should i plant it?")
+	static const BOMBPLAN[][] = { "you want", "want me", "should i", "should we", "do we", "shall i", "shall we" }
+	if (bomb && any_in(c, BOMBPLAN, sizeof BOMBPLAN))
+		return I_NONE
+	// (someone named having it is said, not asked: "gill has the bomb")
+	// (not by "has" leading: the line's read again with a name taken off, "gill has the bomb" as "has the bomb"; asked
+	// without a "?" it's "who has", "has anyone", "you got")
+	new bool:hasask = word_in(c, "who") || word_in(c, "you got") || word_in(c, "you have")
+		|| word_in(c, "anyone has") || word_in(c, "anybody has") || word_in(c, "someone has") || word_in(c, "anyone got") || word_in(c, "anybody got")
+		|| word_in(c, "has anyone") || word_in(c, "has anybody") || word_in(c, "has someone") || word_in(c, "has somebody")
+	// (and once it's said who has it, a "where" is about them: "gill has the bomb and hes... where is he going")
+	new bool:told = !hasask && (word_in(c, "has the bomb") || word_in(c, "got the bomb") || word_in(c, "has bomb") || word_in(c, "has the c4"))
+	if (bomb && !told && (q || word_in(c, "where") || word_in(c, "wheres") || word_in(c, "who") || ((word_in(c, "has") || word_in(c, "got")) && hasask)))
 		return I_BOMB
 	// "someone buy me an awp", "can u buy me an ak"
 	static const BUYME[][] = { "buy me", "buy for me", "someone buy", "anyone buy", "can you buy", "could you buy", "please buy",
@@ -22775,6 +22852,16 @@ public cmd_langs()
 		else
 			server_print("  %-24s %-6s (person, writes)", name, LS_LANG_DIR[person_lang(id)])
 	}
+	return PLUGIN_HANDLED
+}
+
+// gm_botchat_lang "<text>": the language a line is read in, and what it becomes (testing)
+public cmd_lang()
+{
+	new m[192]
+	read_argv(1, m, charsmax(m))
+	new l = understand_read(0, m, charsmax(m))
+	server_print("[lang] %s ^"%s^"", LS_LANG_DIR[l], m)
 	return PLUGIN_HANDLED
 }
 
