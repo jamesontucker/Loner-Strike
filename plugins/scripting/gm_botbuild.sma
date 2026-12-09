@@ -3339,27 +3339,31 @@ adapt(Float:held, bool:won)
 		pDmg = get_cvar_pointer("bb_bot_damage")
 	if (!pDmg || !get_pcvar_num(g_pAdapt) || !g_ActN)
 		return
+	// one balance, two levers in turn. The builders hold too easily: their damage down first, the
+	// hard doors' tries up only once it's as low as it goes. The zombies win too easily: the tries down
+	// first, the damage up only once they're as low as they go (castle kept tries at 12 while it lost
+	// round after round - they only came down with the damage under 1.5)
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
-	if (won)
-		to = d * (g_Left >= 5 ? 0.65 : g_Left >= 3 ? 0.8 : 1.0)
-	else
-		to = d * (held < 90.0 ? 1.4 : held < 180.0 ? 1.15 : 1.0)
-	// (the damage as low as it goes and they still hold easily: the zombies get over the hard doors
-	// more often; back down when the zombies win fast)
 	new tries = get_pcvar_num(g_pZTry), was = tries
-	if (won && g_Left >= 3 && to < 1.0)
-		// (faster once the damage is as low as it goes: that's all that's left to even it - inferno held 3
-		// rounds in 3 at the floor while the tries crept up 4 at a time)
-		tries = min(tries + (to <= 0.6 ? (g_Left >= 5 ? 12 : 8) : (g_Left >= 5 ? 8 : 4)), 45)
-	else if (!won && held < 120.0 && d <= 1.5)
-		tries = max(tries - 4, 4)
+	if (won && g_Left >= 3)
+	{
+		if (d > 0.6)
+			to = d * (g_Left >= 5 ? 0.65 : 0.8)
+		else
+			tries = min(tries + (g_Left >= 5 ? 12 : 8), 45)
+	}
+	else if (!won && held < 180.0)
+	{
+		if (tries > 4)
+			tries = max(tries - (held < 90.0 ? 8 : 4), 4)
+		else
+			to = d * (held < 90.0 ? 1.4 : 1.15)
+	}
 	if (tries != was)
 	{
 		set_pcvar_num(g_pZTry, tries)
 		log_amx("[botbuild] zombie bots get over a hard door %d times in 100 from now on (the least skilled)", tries)
 	}
-	// (under 1.0 too: with the builders teamed up a base holds, and at their normal damage the bot builders
-	// still won four rounds in five on castle and inferno)
 	to = floatclamp(to, 0.6, 6.0)
 	if (to != d)
 	{
