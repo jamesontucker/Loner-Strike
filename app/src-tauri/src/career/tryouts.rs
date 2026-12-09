@@ -121,7 +121,7 @@ pub fn candidates(c: &Career) -> Vec<Player> {
                 }
             };
             let mut p = Player {
-                id,
+                id: id.clone(),
                 name: name.into(),
                 clan: TRIAL.into(),
                 pos: pos.into(),
