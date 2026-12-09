@@ -3111,9 +3111,23 @@ start_slot()
 		new o = g_DoorOp[g_S]
 		new Float:w = g_OpA1[k][o] - g_OpA0[k][o]
 		new Float:dc = w * 0.5 + random_float(-0.2, 0.2) * floatmax(0.0, w - DOOR_W - 32.0)
-		// (a plot's at the wall's end: one long block closes the rest, sticking out past the corner)
+		// (a plot's at the wall's end, one long block closing the rest: the end that runs into the map's
+		// wall - at the corner with the next wall the zombies walked round the hard door's sill, the way
+		// in on aztec in 4 rounds of 9 lost. With no map's wall at either end, in the middle)
 		if (g_Plot[k])
-			dc = DOOR_W * 0.5
+		{
+			new cells = g_Cells[g_S][o], a = 0, z = 0
+			while (a < cells && g_H[g_S][o][a] >= g_OpTop[k][o])
+				a++
+			while (z < cells && g_H[g_S][o][cells - 1 - z] >= g_OpTop[k][o])
+				z++
+			if (z > 0 && z < cells)
+				dc = (cells - z) * CELL - DOOR_W * 0.5
+			else if (a > 0 && a < cells)
+				dc = a * CELL + DOOR_W * 0.5
+			else
+				dc = w * 0.5
+		}
 		for (new c = 0; c < g_Cells[g_S][o]; c++)
 		{
 			new Float:c0 = c * CELL, Float:c1 = c0 + CELL
@@ -3333,7 +3347,9 @@ adapt(Float:held, bool:won)
 	// more often; back down when the zombies win fast)
 	new tries = get_pcvar_num(g_pZTry), was = tries
 	if (won && g_Left >= 3 && to < 1.0)
-		tries = min(tries + (g_Left >= 5 ? 8 : 4), 45)
+		// (faster once the damage is as low as it goes: that's all that's left to even it - inferno held 3
+		// rounds in 3 at the floor while the tries crept up 4 at a time)
+		tries = min(tries + (to <= 0.6 ? (g_Left >= 5 ? 12 : 8) : (g_Left >= 5 ? 8 : 4)), 45)
 	else if (!won && held < 120.0 && d <= 1.5)
 		tries = max(tries - 4, 4)
 	if (tries != was)
@@ -4816,6 +4832,19 @@ place_tick(id, Float:now)
 		step_aside(lo, hi)
 		if (now - g_TAt[id] < 6.0)
 			return
+		if (get_pcvar_num(g_pDebug))
+		{
+			new who[128], n, Float:p[3]
+			for (new q = 1; q <= MaxClients; q++)
+			{
+				if (!is_user_alive(q))
+					continue
+				pev(q, pev_origin, p)
+				if (p[0] > lo[0] - 16.0 && p[0] < hi[0] + 16.0 && p[1] > lo[1] - 16.0 && p[1] < hi[1] + 16.0 && p[2] > lo[2] - 36.0 && p[2] < hi[2] + 36.0)
+					n += formatex(who[n], charsmax(who) - n, " %d(%s%s task %d)", q, is_user_bot(q) ? "bot" : "person", g_DoorHold[q] ? ", door holder" : "", g_Task[q])
+			}
+			dbg("%d: block %d not put in: in the way for 6 s:%s", id, g_BEnt[b], who)
+		}
 		g_Stat[ST_BLOCKED]++
 		drop_stray(id)
 		give_up(id, false)
@@ -4924,6 +4953,9 @@ bool:support_under(id, b, const Float:at[3], &Float:rest, &inside = 0)
 {
 	new ent = g_BEnt[b], was = pev(ent, pev_solid), Float:p[3], Float:q[3], Float:f, bool:any
 	inside = 0
+	// (blocks nobody's moved don't count: Base Builder takes them all away when the prep starts - one lying
+	// on the wall's line had a block put on top of it, 96 over the ground once it was gone)
+	blocks_off()
 	set_pev(ent, pev_solid, SOLID_NOT)
 	rest = -99999.0
 	new Float:from = at[2] - g_BSize[b][2] * 0.5 + 8.0
@@ -4965,6 +4997,7 @@ bool:support_under(id, b, const Float:at[3], &Float:rest, &inside = 0)
 			rest = floatmax(rest, top)
 		}
 	}
+	blocks_on()
 	set_pev(ent, pev_solid, was)
 	return any
 }
