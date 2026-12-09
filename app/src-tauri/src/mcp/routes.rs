@@ -681,6 +681,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/app/launch", &["map", "mode", "bots", "menu", "restart", "settings", "lang"]),
     ("/api/career/:id/play", &["night", "how", "resume", "lang"]),
     ("/api/career/:id/skip", &["night", "resume"]),
+    ("/api/career/:id/recordings", &["keep", "cap_mb"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
