@@ -1,7 +1,7 @@
 /*
  * ls_friends.inc - your bot friends (docs/notes/BotFriends.md), as every plugin reads them.
  *
- * The app writes data/gamemodes/friends.ini: [people] (gm_people's fixed-people lines) and
+ * The app writes data/gamemodes/botfriends.ini (friends.ini is the server name and password): [people] (gm_people's fixed-people lines) and
  * [friends], one line a friend: name|invited|team|always|kind (team with/against/random, kind
  * bot/made/real). No file, or an empty one: no friends, and nothing changes anywhere.
  *
@@ -29,10 +29,10 @@ enum { LSF_NONE = 0, LSF_BOT, LSF_MADE, LSF_REAL }
 stock lsf_path(out[], len)
 {
 	get_datadir(out, len)
-	add(out, len, "/gamemodes/friends.ini")
+	add(out, len, "/gamemodes/botfriends.ini")
 }
 
-// Every friend in friends.ini's [friends], in the file's order: the bare names and their
+// Every friend in botfriends.ini's [friends], in the file's order: the bare names and their
 // fields. Returns how many.
 stock lsf_load(names[][32], invited[], team[], always[], kind[], most = LSF_MAX)
 {

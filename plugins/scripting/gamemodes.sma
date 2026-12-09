@@ -7107,7 +7107,7 @@ public msg_botprogress(msgid, dest, ent)
 }
 
 // ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
-// The app writes friends.ini and friends_profiles.db (the invited friends' bot profile blocks)
+// The app writes botfriends.ini and friends_profiles.db (the invited friends' bot profile blocks)
 // in data/gamemodes. With someone invited, bots load from BotProfile_Friends.db: those blocks
 // in front of the file the game would have loaded (composed here for later maps; the app does
 // the first). At map start the invited friends join by name (bot_add "<name>"), and before each

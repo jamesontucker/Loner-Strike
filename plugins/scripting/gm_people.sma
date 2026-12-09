@@ -130,7 +130,7 @@ new g_MapMood = -1                   // the lobby mood people are worked out in 
 new g_Alias[33][32]                  // who they really are while called something else ("Player")
 new g_Arch[33], g_Trait[33][T_COUNT], g_Hobby[33][2]
 
-// Bot friends (friends.ini's [friends], and friend_events.txt not yet taken in by the app)
+// Bot friends (botfriends.ini's [friends], and friend_events.txt not yet taken in by the app)
 new g_FrName[LSF_MAX][32], g_FrInv[LSF_MAX], g_FrTeam[LSF_MAX], g_FrAlways[LSF_MAX], g_FrKind[LSF_MAX], g_FrCount
 new Float:g_FrReadAt = -100.0
 new g_FrCarry[33]                    // a friend's feelings about you: the change not applied yet (thirds)
@@ -340,7 +340,7 @@ load_people()
 	add(path, charsmax(path), "/gamemodes/people.ini")
 	if (!read_people_file(path, false))
 		log_amx("[gm_people] %s is missing: bots are plain players", path)
-	// your bot friends (the app's friends.ini): the same person in every game
+	// your bot friends (the app's botfriends.ini): the same person in every game
 	lsf_path(path, charsmax(path))
 	read_people_file(path, true)
 	friends_load()
@@ -1529,7 +1529,7 @@ value_name(const list[], index, out[], len)
 
 // ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
 // Friends are friends of "you" (gm_friends_you, else the listen server's host). A friend's
-// [people] line (friends.ini) makes it the same person everywhere; its feelings about you start
+// [people] line (botfriends.ini) makes it the same person everywhere; its feelings about you start
 // at 3 the first time and move at a third of the usual speed; /friend <name> asks the app to add
 // a bot that's in the game (friend_events.txt); you keep teamkilling or insulting a friend and
 // it may unfriend you (rare: rel -3 or lower after three in a day). last_game.ini: who was in the

@@ -24588,7 +24588,7 @@ public cmd_jail()
 }
 
 // ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
-// Friends (gm_people: friends.ini) are friends of "you" (gm_friends_you, else the listen server's
+// Friends (gm_people: botfriends.ini) are friends of "you" (gm_friends_you, else the listen server's
 // host). They say hi to you by name, say more to you and answer you more (inside the director's
 // caps), banter with you and with each other, stick up for you when someone trash-talks you, and
 // on some rounds one on your side sticks with you and trades you ("trade me"). Lines:

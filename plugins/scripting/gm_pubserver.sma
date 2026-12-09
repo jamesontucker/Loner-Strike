@@ -2860,7 +2860,7 @@ show_welcome(id)
 }
 
 // ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
-// A friend (friends.ini's [friends]) is never renamed, never the one to leave (come & go,
+// A friend (botfriends.ini's [friends]) is never renamed, never the one to leave (come & go,
 // making room for a person) and never put on a side for a clan. Read again every few seconds,
 // as the app changes the list.
 
