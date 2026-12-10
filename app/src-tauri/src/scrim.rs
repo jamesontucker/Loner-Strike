@@ -27,7 +27,7 @@ const RELOAD: &str = "gm_scrimreload";
 const STATUS: &str = "gm_scrimstatus";
 const STATUS_DONE: &str = "Scrim status written";
 /// The app's buttons: each becomes "gm_scrim <action>".
-const ACTIONS: &[&str] = &["start", "restart", "warmup", "pause", "unpause"];
+const ACTIONS: &[&str] = &["start", "restart", "warmup", "pause", "unpause", "timeout"];
 const MAX_ROUNDS: &[u32] = &[24, 30];
 const MAX_MATCHES: usize = 50;
 static LOCK: Mutex<()> = Mutex::new(());
@@ -287,6 +287,7 @@ mod tests {
     fn scrim_actions_are_fixed() {
         assert_eq!(action_command("pause").as_deref(), Some("gm_scrim pause"));
         assert_eq!(action_command("start").as_deref(), Some("gm_scrim start"));
+        assert_eq!(action_command("timeout").as_deref(), Some("gm_scrim timeout"), "the overlay's Timeout");
         for bad in ["", "quit", "start; quit", "pause\nquit", "START"] {
             assert!(action_command(bad).is_none(), "{bad:?}");
         }

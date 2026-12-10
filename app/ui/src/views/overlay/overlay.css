@@ -1,0 +1,98 @@
+/* The overlay's panel (OverlayPanel.tsx), the in-game menu and the phone view: mockup v5 18-21.
+   The same panel sits over the game picture on the Career page's Overlay page, and fills the
+   overlay window (html.overlay .ovwin). */
+.ovp {
+  --ovline: #3b4435;
+  background: rgba(38, 43, 32, .94);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(0, 0, 0, .5);
+  font: 500 14px/1.35 var(--text);
+  color: var(--bone);
+  text-align: left;
+}
+.ovp button, .phs button {
+  font: 600 13px/1.2 var(--text); color: var(--bone); background: var(--panel); border: 0; border-radius: 0;
+  box-shadow: var(--raised); padding: 6px; cursor: pointer; min-height: 0;
+}
+.ovp button:hover:not(:disabled) { background: var(--panel-2); }
+.ovp button:active:not(:disabled) { box-shadow: var(--sunken); }
+.ovp button:disabled { opacity: .55; cursor: default; }
+.ovp .spinner { width: 11px; height: 11px; vertical-align: -1px; }
+.ovt { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--side); padding: 5px 9px; font-size: 13px; }
+.ovt > span { color: var(--bone-dim); font-size: 12px; }
+.ovtabs { display: flex; gap: 2px; padding: 4px 6px 0; }
+.ovtabs button { flex: 1; padding: 5px 4px; font-size: 13px; text-align: center; }
+.ovtabs [aria-selected="true"] { background: #262b20; box-shadow: var(--sunken); color: var(--signal); }
+.ovbody { padding: 0 10px 2px; }
+.ovp .ovbody > * { margin-left: 0; margin-right: 0; }
+.ovp .dim, .phs .dim { color: var(--bone-dim); }
+.ovp .ok { color: var(--ok); }
+.ovp .cnt, .phs .cnt { background: var(--signal); color: var(--signal-ink); padding: 0 6px; margin-left: 2px; font-weight: 700; }
+
+/* Game: mode and map, difficulty, bots and style */
+.ovp .ovd { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 8px; margin-bottom: 8px; align-items: center; }
+.ovd dt { color: var(--bone-dim); }
+.ovd dd { margin: 0; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ovp .ovmini { font: 13px/1.6 "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; background: #262b20; padding: 4px 8px; }
+.ovp .ovmini:hover:not(:disabled) { background: #1f2319; }
+.ovl2 { display: block; font-size: 12.5px; color: var(--bone-dim); margin: 6px 0 2px; }
+.ovseg { display: flex; gap: 3px; }
+.ovseg button { flex: 1; padding: 5px 2px; font-size: 12.5px; text-align: center; }
+.ovseg [aria-pressed="true"] { background: #262b20; box-shadow: var(--sunken); color: var(--signal); }
+.ovp .ovrow { display: flex; align-items: center; gap: 4px; margin-top: 8px; margin-bottom: 10px; }
+.ovrow .ovl2 { margin: 0 4px 0 0; }
+.ovrow b { min-width: 20px; text-align: center; }
+.ovrow .ovright { margin-left: auto; }
+.ovp .ovnote { font-size: 13px; color: var(--bone-dim); text-align: center; margin-top: 4px; margin-bottom: 8px; }
+
+/* Bots, Orders, Maps */
+.ovb { display: flex; gap: 3px; margin: 6px 0; }
+.ovp .ovb { margin-top: 6px; margin-bottom: 6px; }
+.ovb > button, .ovb > div, .ovb .ovbtn { flex: 1; }
+.ovb button { padding: 6px; font-size: 13px; text-align: center; width: 100%; }
+.ovb.col { flex-direction: column; margin-top: 8px; }
+.ovl { display: grid; gap: 3px; margin: 8px 0; font-size: 13px; list-style: none; padding: 0; }
+.ovp .ovl { margin-top: 8px; margin-bottom: 8px; }
+.ovl li { border-bottom: 1px solid var(--ovline); padding-bottom: 3px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+/* Career: score, round, the call, timeout and suggest, elsewhere, Locker room */
+.ovsc { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 8px; }
+.ovsc span { display: flex; gap: 5px; align-items: center; }
+.ovsc em { font: 800 30px/1 var(--stencil); font-style: normal; color: var(--signal); white-space: nowrap; }
+.ovc { text-align: center; font-size: 13px; color: var(--bone-dim); margin: 2px 0 0; }
+.ovo { padding: 4px 0; border-top: 1px solid var(--ovline); font-size: 13px; margin-top: 0; margin-bottom: 0; }
+.ovo:last-child { padding-bottom: 8px; }
+.ovp .ovcall { margin-top: 4px; margin-bottom: 8px; }
+.ovcall .career-calls { margin: 0; }
+
+/* The in-game menu, as the game draws it */
+.amx { position: absolute; left: 2%; top: 28%; margin: 0; font: 600 clamp(11px, 1.9cqw, 20px)/1.35 var(--text); color: #fff; text-shadow: 1px 1px 0 #000; white-space: pre; background: none; padding: 0; }
+.amx b { color: #ffd23c; }
+.amx i { font-style: normal; color: #ffd23c; }
+.amx span span { color: #9a9a9a; }
+.amx .amxd { color: #9a9a9a; font-size: .8em; }
+
+/* The phone */
+.phn { position: absolute; right: 4%; top: 6%; bottom: -6%; aspect-ratio: 9 / 18.5; background: #0e100b; border-radius: 22px; padding: 8px; box-shadow: 0 12px 30px rgba(0, 0, 0, .6), inset 0 0 0 2px #3a3f33; }
+.phs { height: 100%; overflow: hidden; border-radius: 15px; background: var(--bg); font-size: 12px; padding: 8px 9px; color: var(--bone); }
+.phs .ovb { margin: 6px 0; }
+.phs .ovb button { font-size: 12px; padding: 6px; }
+.phs .ovb button.on { background: #262b20; box-shadow: var(--sunken); color: var(--signal); }
+.phs .ovl { margin: 4px 0; font-size: 12px; }
+.phs h4 { margin: 8px 0 3px; font-size: 13px; font-weight: 700; }
+.phs .ovc { margin: 2px 0 0; }
+.pht { display: flex; justify-content: space-between; font-size: 12px; }
+
+/* The overlay window: the panel is the whole window */
+.ovwin { min-height: calc(100vh - 30px); background: var(--bg); }
+.ovwin .ovp { font-size: 15px; box-shadow: none; background: transparent; }
+.ovwin .ovt { display: none; }
+.ovwin .ovtabs { padding: 6px 6px 0; }
+.ovwin .ovtabs button { padding: 10px 4px; font-size: 14px; min-height: 40px; }
+.ovwin .ovseg button { padding: 9px 2px; font-size: 14px; }
+.ovwin .ovb button { padding: 9px 6px; font-size: 14px; }
+.ovwin .ovmini { min-height: 32px; padding: 5px 10px; }
+.ovwin .ovd, .ovwin .ovl, .ovwin .ovo, .ovwin .ovc { font-size: 15px; }
+.ovwin .ovsc em { font-size: 34px; }
+.ovwin-off { padding: 18px 14px; color: var(--bone-dim); }
+.overlay-bar .overlay-bar-btns { display: flex; gap: 4px; }
+.overlay-bar .overlay-bar-btns .btn[aria-pressed="true"] { color: var(--signal); }

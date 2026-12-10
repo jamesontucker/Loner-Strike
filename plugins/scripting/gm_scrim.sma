@@ -319,7 +319,7 @@ public srv_reload()
 	return PLUGIN_HANDLED
 }
 
-// gm_scrim <start|restart|warmup|pause|unpause>: the app's buttons (as an admin)
+// gm_scrim <start|restart|warmup|pause|unpause|timeout>: the app's buttons (as an admin; timeout: the host's team's own)
 public srv_scrim()
 {
 	if (g_Career || g_Phase == PH_NONE)
@@ -334,6 +334,7 @@ public srv_scrim()
 	else if (equal(a, "warmup"))  admin_warmup("@HOST@")
 	else if (equal(a, "pause"))   request_pause(0, -1, "@HOST@")
 	else if (equal(a, "unpause")) do_unpause("@HOST@")
+	else if (equal(a, "timeout")) host_timeout()
 	else                          server_print("[Match] Unknown action.")
 	write_status()
 	return PLUGIN_HANDLED
@@ -1426,6 +1427,33 @@ public cmd_pause(id)
 	}
 	request_pause(id, team_of(side), name)
 	return PLUGIN_HANDLED
+}
+
+// The overlay's Timeout (gm_scrim timeout): the host's own team's tactical pause, one of theirs
+// (in a Career night the host's clan; anywhere else as if their captain said /pause)
+host_timeout()
+{
+	new host = 0
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_human(p) && !is_user_hltv(p))
+		{
+			host = p
+			break
+		}
+	if (!host)
+	{
+		server_print("[Match] Nobody to call it.")
+		return
+	}
+	new CsTeams:side = cs_get_user_team(host)
+	if (side != CS_TEAM_T && side != CS_TEAM_CT)
+	{
+		server_print("[Match] Join a team first.")
+		return
+	}
+	new name[32]
+	get_user_name(host, name, charsmax(name))
+	request_pause(host, team_of(side), name)
 }
 
 // team: 0/1 for a captain's tactical pause, -1 for an admin
@@ -2756,7 +2784,15 @@ lsc_write_json(const name[], bool:complete)
 	new cs[3][8]
 	parse(calls, cs[0], charsmax(cs[]), cs[1], charsmax(cs[]), cs[2], charsmax(cs[]))
 	fprintf(f, "],^"calls^":[%d,%d,%d", str_to_num(cs[0]), str_to_num(cs[1]), str_to_num(cs[2]))
-	fprintf(f, "],^"log^":[")
+	// for the overlay's Career tab: your side now, your clan's timeouts left, your side's plan (the brain's ls_plan_t/ct)
+	new CsTeams:ours = g_LscOf0 == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)
+	new plan[48], pesc[100]
+	new pp = get_cvar_pointer(ours == CS_TEAM_T ? "ls_plan_t" : "ls_plan_ct")
+	if (pp)
+		get_pcvar_string(pp, plan, charsmax(plan))
+	json_escape(plan, pesc, charsmax(pesc))
+	fprintf(f, "],^"side^":^"%s^",^"pauses^":%d,^"plan^":^"%s^"", ours == CS_TEAM_T ? "T" : "CT", g_PausesLeft[g_LscOf0], pesc)
+	fprintf(f, ",^"log^":[")
 	for (new r = 0; r < g_RN; r++)
 	{
 		new who[72]
