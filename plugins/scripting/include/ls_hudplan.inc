@@ -55,11 +55,18 @@
  * comes back by itself.
  *
  * ---- Regions, priorities, queue -------------------------------------------------------------
- *   BANNER  center, top third under the spectator bar: clutch callout, trophy, ritual
- *   MATCH   center, under BANNER and above the game's center print: lo3/LIVE, match point,
- *           overtime, half-time, match over (gm_scrim)
- *   TOAST   center, between the crosshair and the chat: milestones, contracts done, scrapbook
- *   CORNER  left, under the radar: HLTV viewers, coach contracts (alive, live, no menu)
+ *   (y of the first line; lines LSR_STEP = 0.036 apart; boxes checked at 800x600 to 1920x1080)
+ *   BANNER  y 0.115, 2 lines, center, DHUD: clutch callout, trophy, ritual (under the spectator bar)
+ *   MATCH   y 0.205, 3 lines, center, DHUD: lo3/LIVE, match point, overtime, half-time,
+ *           match over (gm_scrim): ends above the game's center print (0.35)
+ *   TOAST   y 0.555, 2 lines, center, DHUD: milestones, contracts done, scrapbook: between the
+ *           crosshair (damage numbers 0.44-0.50) and the hints (0.65); the chat starts lower
+ *           (0.75 at 800x600)
+ *   CORNER  x 0.015 y 0.195, 3 lines, one sync-object channel: HLTV viewers, coach contracts;
+ *           only while alive (no spectator bars), live, and without a menu open (menus start
+ *           at ~0.18 for long ones), under the radar (fixed 135 px)
+ *   Pub nights with Quake sounds: MATCH and TOAST move up into BANNER's place (one queue), so
+ *   nothing of ours is in miscstats' rows (0.25-0.38, 0.50 left, 0.60, 0.75, 0.85 left).
  * One message per region at a time (DHUD can't be taken back, so the next one waits until the
  * last has faded). Higher priority first; a message that waited past its deadline is dropped.
  * A region waits while anything listed above is showing over it (gm_careerfeel follows the game's

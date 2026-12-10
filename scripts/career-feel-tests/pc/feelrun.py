@@ -71,12 +71,17 @@ open(R+'\\'+DIR+'.pid','w').write(str(p.pid)); open(R+'\\'+DIR+'.rcon','w').writ
 t0=time.time(); say('started pid',p.pid,'port',port)
 stopped=''
 try:
-    steps=sorted(Q.get('steps',[]),key=lambda s:s[0]); i=0
+    steps=Q.get('steps',[]); i=0; rt0=None
     while time.time()-t0<Q['secs'] and p.poll() is None:
         if user_game(): stopped='user game'; break
         if commit_gb()>71: stopped='commit'; break
         if os.path.exists(STOPF): stopped='STOP file'; break
-        while i<len(steps) and time.time()-t0>=steps[i][0]:
+        if rt0 is None and os.path.exists(G+r'\career_result.json') and '"complete":1' in open(G+r'\career_result.json',encoding='latin-1').read(): rt0=time.time(); say('result in')
+        while i<len(steps) and ((len(steps[i])<3 and time.time()-t0>=steps[i][0]) or (len(steps[i])>2 and rt0 is not None and time.time()-rt0>=steps[i][0])):
+            if steps[i][1].startswith('!del '):
+                fn=G+'\\'+steps[i][1][5:]
+                if os.path.exists(fn): os.remove(fn)
+                say('deleted',fn); i+=1; continue
             r=rcon(port,pw,steps[i][1]); say('rcon',steps[i][1],'->',r.strip()[-1500:].replace('\n',' / '))
             if Q.get('dump'): open(OUT+'\\dump_%03d.txt'%int(steps[i][0]),'a',encoding='latin-1').write('>>> '+steps[i][1]+'\n'+r+'\n')
             i+=1

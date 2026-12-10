@@ -1390,7 +1390,7 @@ public task_bot_say(taskid)
 
 bool:hltv_shown()
 {
-	return g_Lv[F_HLTV] >= 2 || g_Lv[F_HLTV] == 1 && g_Big
+	return g_HltvBase > 0 && (g_Lv[F_HLTV] >= 2 || g_Lv[F_HLTV] == 1 && g_Big)
 }
 
 public task_hltv()
