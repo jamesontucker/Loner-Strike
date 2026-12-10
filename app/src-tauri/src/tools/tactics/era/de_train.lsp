@@ -11,17 +11,25 @@ book t gun name=B execute
 book t gun name=Mid rush
 book t gun name=VP default A
 book t gun name=VP inside fake 1-1-3
+book t gun name=VP default 2-2-1
 book t gun name=VP inside slow B
+book t gun name=VP outside 1-2-2
+book t gun name=fnatic 1-2-2 outside split
+book t gun name=Hacker slow inner fake to outside
+book t gun name=EG fast outside split
 book t gun name=Eco rush ivy
 book t last name=Default 2-1-2
 book t pistol name=NiP pistol fast ladder
 book t pistol name=fnatic pistol ivy
+book t gun name=NiP 1 ivy 2 mid 2 ladder
 book t gun name=SK 2-1-2 outside
 book t gun name=mousesports fake outside to inner
 book t gun name=fnatic 4 ivy 1 mid
 book t gun name=NiP save 4-1 alley
+book t gun name=3D 2-1-2
 book t gun name=wNv save
 book t gun name=SK save full alley
+book t gun name=4K 2-1-2 outer plants
 book t gun name=zEx inner hard
 book t gun name=Demo: B down the stairs
 book t gun name=Demo: B down the stairs
@@ -33,6 +41,14 @@ book t gun name=Demo: default, collapse A
 book t gun name=Demo: default, collapse B
 book t gun name=Demo: default, collapse B
 book t gun name=Demo: ivy show, B
+book t gun name=Rival 5 white halls inner
+book t gun name=wNv inner rush
+book t gun name=fnatic mid rush outer, then inner
+book t gun name=Fake outer to inner via low ramp
+book t gun name=fnatic 2 mid 3 inside fake
+book t gun name=compLexity fake 3-1-1
+book t gun name=compLexity NoA
+book t gun name=SK inside, alley flank through CT spawn
 book ct mix
 book ct pistol name=CSS pistol 2 out 3 in
 book ct pistol name=VP pistol 3 A 1 link 1 B
@@ -41,15 +57,19 @@ book ct gun name=CSS setup A
 book ct gun name=CSS setup B
 book ct gun name=CSS setup C
 book ct gun name=VP default 3-1-1
+book ct gun name=VP default aggressive
 book ct gun name=VP variant 1
 book ct gun name=VP variant 2
 book ct gun name=Pentagram 4-1 outside
+book ct gun name=VP eco
 book ct pistol name=NiP 1-4 pistol
 book ct gun name=SK inner pair, bomb-train AWP
 book ct gun name=fnatic fixed outside
 book ct gun name=wNv spawn 4-1
+book ct gun name=wNv eco all inner
 book ct pistol name=fnatic 1-4 pistol
 book ct gun name=wNv 3-2
+book ct gun name=3D deagle save outer stack
 book ct gun name=Team9 alley, two lower inner
 book ct gun name=Demo 3-0-2
 book ct gun name=Demo 3-0-2
@@ -418,7 +438,7 @@ stop -550 -395 16 do=hold until=60 throw=smoke,flash
 stop -600 -425 -224
 stop -450 -275 -224
 post -550 -395 16
-plan t deadline=88 src=Hacker.GM era=2006 conf=well id=p4-train-hacker ref=GF-PFP-42648 name=Hacker slow inner fake to outside
+plan t deadline=88 src=Hacker.GM era=2006 conf=well id=p4-train-hacker ref=GF-PFP-42648 often=rarely name=Hacker slow inner fake to outside
 group 1 name=BB: ladder room, Z smoke
 stop -1760 1568 -224
 stop -625 150 16
@@ -690,7 +710,7 @@ stop 1750 -1400 -324
 stop 1300 -925 -324
 stop 260 -1280 -360 do=hold on=contact
 post 900 -1300 -360
-plan ct src=VP era=2007 conf=well id=train-ct-vpd2 name=VP default aggressive
+plan ct src=VP era=2007 conf=well id=train-ct-vpd2 often=rarely name=VP default aggressive
 group 2 name=Mid HEs
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -778,7 +798,7 @@ stop 900 -600 -224
 stop 700 100 -224
 stop -450 -275 -224 do=hold on=contact
 post 1050 -100 -224
-plan ct when=broke buy=save src=VP era=2007 conf=well id=train-ct-vpeco name=VP eco
+plan ct when=broke buy=save src=VP era=2007 conf=well id=train-ct-vpeco often=rarely name=VP eco
 group 1 name=Car 4 link
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -1166,7 +1186,7 @@ stop 1000 450 -224
 stop 1600 -250 -224
 post 1600 -250 -224
 post 1300 -160 -224
-plan t often=often src=NiP era=2006 conf=well id=p5-train-nip1 ref=GF-33563 name=NiP 1 ivy 2 mid 2 ladder
+plan t often=normal src=NiP era=2006 conf=well id=p5-train-nip1 ref=GF-33563 name=NiP 1 ivy 2 mid 2 ladder
 group 2 job=entry name=RobbaN zet: mid, smoke the 5 train
 stop -1700 1350 -224
 stop -300 720 -224
@@ -1586,7 +1606,7 @@ stop 1750 -1400 -324
 stop 1300 -925 -324
 stop 900 -1300 -360 do=hold on=contact
 post 1300 -925 -324
-plan ct when=broke buy=save src=wNv era=2006 conf=well id=p5-train-wnveco ref=GF-34888 name=wNv eco all inner
+plan ct when=broke buy=save src=wNv era=2006 conf=well id=p5-train-wnveco ref=GF-34888 often=rarely name=wNv eco all inner
 group 1 gun=save name=tK: stall in the connector
 stop 1750 -1400 -324
 stop 1600 -850 -324 do=hold on=contact
@@ -2044,7 +2064,7 @@ stop 1600 -850 -324
 stop 1600 -250 -224
 stop 1300 -160 -224 do=hold on=contact
 post 1300 -160 -224
-plan ct when=broke buy=save src=3D era=2006 conf=well id=p6-train-3deco name=3D deagle save outer stack
+plan ct when=broke buy=save src=3D era=2006 conf=well id=p6-train-3deco often=rarely name=3D deagle save outer stack
 group 4 gun=save name=Outer stack
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -2115,7 +2135,7 @@ stop 1000 450 -224 throw=flash
 stop 1300 -160 -224
 post 1300 -160 -224
 post 1600 -250 -224
-plan t often=often src=4Kings era=2003 conf=well id=p4-mp-4k-train-t ref=GF-5267 name=4K 2-1-2 outer plants
+plan t often=rarely src=4Kings era=2003 conf=well id=p4-mp-4k-train-t ref=GF-5267 name=4K 2-1-2 outer plants
 group 1 name=Mangiacapra: mid
 stop -1700 1350 -224
 stop -300 720 -224
@@ -2520,7 +2540,7 @@ stop 1750 -1400 -324
 stop 1600 -850 -324
 stop 900 -600 -224 do=hold on=contact
 post 900 -600 -224
-plan t deadline=45 src=demos-2008 era=all conf=well id=demo-train-1 name=Demo: B down the stairs
+plan t deadline=45 src=demos-2008 era=all conf=well id=demo-train-1 often=often name=Demo: B down the stairs
 group 4 for=bomb name=Inner
 stop -1760 1568 -224
 stop -625 150 16
