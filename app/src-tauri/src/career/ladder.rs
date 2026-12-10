@@ -68,23 +68,29 @@ const HANDLES: &[&str] = &[
 ];
 const POS: &[&str] = &["entry", "awp", "support", "lurk", "anchor"];
 
-/// A division's seven clans: the ones made before, else seven new ones (with their players)
+/// A division's other clans (seven, or five in a short season: length.rs): the ones made before,
+/// else new ones (with their players)
 pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
+    let need = super::length::division_size(c) - 1;
     if division == "open" {
         // (a clan you took over is you: Basement Heroes plays in its place, takeover.rs)
-        return world::LEAGUE.iter().map(|s| if s.id == c.clan.id { world::HOME.id.to_string() } else { s.id.to_string() }).collect();
+        let all: Vec<String> = world::LEAGUE.iter().map(|s| if s.id == c.clan.id { world::HOME.id.to_string() } else { s.id.to_string() }).collect();
+        // (a short season: the rival and Basement Heroes always in, the rest in the league's order)
+        return fit(all, need, &[world::RIVAL.id, world::HOME.id]);
     }
     let have: Vec<String> = c.others.iter().filter(|o| o.extra.get("division").and_then(|v| v.as_str()) == Some(division)).map(|o| o.id.clone()).collect();
-    if have.len() >= 7 {
-        return have;
+    if have.len() >= need {
+        return have.into_iter().take(need).collect();
     }
     let (lo, hi) = super::curve::level(c, division, level(division));
     let taken_names: Vec<String> = c.others.iter().map(|o| o.name.clone()).collect();
-    // (seven names, no word used twice in a division, none taken)
-    let mut names: Vec<String> = Vec::new();
+    // (the names, no word used twice in a division, none taken; a division made for short seasons
+    // and grown to eight later keeps its five and adds names after them)
+    let mut names: Vec<String> = have.iter().map(|id| c.clan_name(id)).collect();
+    let made_before = names.len();
     let (ka, kn) = (roll(c, &format!("{division}/adj")) as usize, roll(c, &format!("{division}/noun")) as usize);
     let mut i = 0usize;
-    while names.len() < 7 && i < 400 {
+    while names.len() < need && i < 400 {
         let adj = ADJ[(ka + i * 7) % ADJ.len()];
         let noun = NOUN[(kn + i * 3) % NOUN.len()];
         let n = format!("{adj} {noun}");
@@ -97,8 +103,8 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
     let styles = ["rush", "awp", "slow", "fakes", "plain"];
     let taken: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
     let mut handles = HANDLES.iter().filter(|h| !taken.contains(&h.to_lowercase())).cycle().skip(roll(c, division) as usize % HANDLES.len());
-    let mut ids = Vec::new();
-    for (i, name) in names.iter().enumerate() {
+    let mut ids = have;
+    for (i, name) in names.iter().enumerate().skip(made_before) {
         let id = format!("{}{}", &division[..1], i + 1);
         let tag: String = name.split(' ').filter_map(|w| w.chars().next()).collect();
         let clan_level = lo + roll(c, &format!("{id}/level")) % (hi - lo + 1);
@@ -134,6 +140,25 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
         ids.push(id);
     }
     ids
+}
+
+/// `need` of the clans in order, the ones in `keep` always among them (a short season's Open)
+pub fn fit(all: Vec<String>, need: usize, keep: &[&str]) -> Vec<String> {
+    if all.len() <= need {
+        return all;
+    }
+    let kept = all.iter().filter(|id| keep.contains(&id.as_str())).count().min(need);
+    let mut room = need - kept;
+    let mut out = Vec::new();
+    for id in all {
+        if keep.contains(&id.as_str()) && out.len() < need {
+            out.push(id);
+        } else if room > 0 {
+            room -= 1;
+            out.push(id);
+        }
+    }
+    out
 }
 
 /// Where a season leaves you: up one, down one, or the same
@@ -179,6 +204,8 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     let moments = super::consequences::moments(c);
     let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "clans": table.len(), "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won, "worlds": lan, "moments": moments});
     c.extra.remove("worlds");
+    // (the champion into the league's history: past.rs)
+    super::past::record(c, &s);
     let hist = c.extra.entry("history").or_insert_with(|| json!([]));
     if let Some(a) = hist.as_array_mut() {
         a.push(entry_line);

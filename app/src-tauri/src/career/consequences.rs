@@ -419,6 +419,8 @@ pub fn memorial(c: &Career, how: &str, at: u64) -> Value {
     json!({
         "how": how, "at": at, "season": c.season, "year": c.year, "division": division(c), "place": p, "clans": n,
         "seasons": hist.len() + 1, "won": won, "lost": lost, "titles": titles,
+        // (how the career was set up, so careers compare fairly in the Hall of Fame: length.rs)
+        "startYear": super::length::start_year(c), "length": super::length::length(c),
         "best": best.map(|(d, p)| json!({"division": super::ladder::DIVISIONS[d], "place": p})),
         "players": players, "moments": moments_all, "fund": c.fund,
     })

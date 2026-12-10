@@ -4,7 +4,8 @@
 //! - **Your star** (your best player, never you) can only be poached when he's unhappy (morale or
 //!   how he feels about you at -2 or lower), and only after a **warning week**: first a rumor in
 //!   #clan and on the forum, then, if he's still unhappy a week later, a bigger clan's offer (one
-//!   question). Nothing before week 2 or after the roster lock (week 6).
+//!   question). Nothing before week 2 or after the roster lock (week 6; week 4 in a short
+//!   season, length.rs).
 //! - **Loyalty** = how he feels + morale + his memories' weights + seasons with you; **pull** =
 //!   how much stronger their clan is, and the money. Your answers: talk to him (he stays when
 //!   loyalty beats pull, else he goes anyway), the fund pays him (always stays, -$20) or let him
@@ -20,6 +21,7 @@ use super::events;
 use super::save::{Career, Player};
 use serde_json::{json, Value};
 
+/// The roster lock in a normal season (a short one's: `length::lock_week`)
 pub const LOCK_WEEK: u32 = 6;
 pub const PAY: i32 = 20;
 pub const APPROACH: i32 = 10;
@@ -69,7 +71,7 @@ pub fn pull(c: &Career, from: &str) -> i32 {
 }
 
 fn locked(c: &Career) -> bool {
-    c.week > LOCK_WEEK
+    c.week > super::length::lock_week(c)
 }
 
 /// A match week: a warning first; a week later, still unhappy, an offer (returns the one to
@@ -206,7 +208,7 @@ pub fn approach(c: &mut Career, player: &str, quiet: bool) -> Result<String, Str
         return Err(crate::i18n::Msg::new("more.transfersOff", "Transfers are off in this career's Living world settings.").en());
     }
     if locked(c) {
-        return Err(crate::i18n::Msg::new("more.rosterLocked", "Rosters are locked after week 6.").en());
+        return Err(crate::i18n::Msg::new("more.rosterLocked", "Rosters are locked after week {{week}}.").arg("week", super::length::lock_week(c)).en());
     }
     let w = events::abs_week(c);
     if st(c)["approached"].as_u64() == Some(w as u64) {
@@ -244,7 +246,7 @@ pub fn approach(c: &mut Career, player: &str, quiet: bool) -> Result<String, Str
         super::rivalry::add(c, &p.clan, 8, "more.rivalry.why.poachedTheirs");
         "yes"
     } else if found {
-        let until = w + COLD_WEEKS;
+        let until = w + super::length::span(c, COLD_WEEKS);
         let s = st_mut(c);
         if !s["cold"].is_object() {
             s["cold"] = json!({});
@@ -296,7 +298,7 @@ pub fn view(c: &Career) -> Value {
     json!({
         "loyalty": loy, "pull": pul,
         "on": events::feature(c, "transfers"),
-        "locked": locked(c), "lockWeek": LOCK_WEEK,
+        "locked": locked(c), "lockWeek": super::length::lock_week(c),
         "star": star, "warned": warned,
         "offer": s["offer"].clone(),
         "approachedThisWeek": s["approached"].as_u64() == Some(events::abs_week(c) as u64),

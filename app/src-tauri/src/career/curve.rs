@@ -6,9 +6,11 @@
 //!   career starts (Gentle -5, Steep +4 on aim, reflexes, nerve and teamwork).
 //! - **Up the ladder**: a division's new clans are made around its level (ladder.rs), moved by the
 //!   setting (Gentle lower, Steep higher, more so the higher the division), plus a point a year
-//!   since 2004 on Normal (half on Gentle, one and a half on Steep).
+//!   since the career's start (2004 unless it started in another year, length.rs) on Normal (half
+//!   on Gentle, one and a half on Steep).
 //! - **Over a season**: after each of your match nights, every starter of the other clans in your
-//!   league may get a point in one skill (Gentle 15%, Normal 30%, Steep 45%; seeded).
+//!   league may get a point in one skill (Gentle 15%, Normal 30%, Steep 45%; seeded; raised by
+//!   8/6 in a short season, so a season's growth is the same).
 //! - Changing it mid-career changes what comes next, never what's done.
 
 use super::save::Career;
@@ -54,10 +56,10 @@ pub fn at_start(c: &mut Career) {
     }
 }
 
-/// A division's level range for new clans, moved by the setting and the years since 2004
+/// A division's level range for new clans, moved by the setting and the years since the start
 pub fn level(c: &Career, division: &str, base: (u32, u32)) -> (u32, u32) {
     let step = super::ladder::DIVISIONS.iter().position(|d| *d == division).unwrap_or(0) as i32;
-    let years = c.year.saturating_sub(2004) as i32;
+    let years = c.year.saturating_sub(super::length::start_year(c)) as i32;
     let (shift, per_year) = match setting(c) {
         "gentle" => (-3 - step, 0.5),
         "steep" => (2 + step * 2, 1.5),
@@ -78,11 +80,14 @@ fn roll(c: &Career, key: &str) -> u32 {
 
 /// After your match night: the other clans' starters in your league may get a point
 pub fn after_week(c: &mut Career, night: &str) -> usize {
-    let chance = match setting(c) {
-        "gentle" => 15,
-        "steep" => 45,
-        _ => 30,
-    };
+    let chance = super::length::per_week(
+        c,
+        match setting(c) {
+            "gentle" => 15,
+            "steep" => 45,
+            _ => 30,
+        },
+    ) as u32;
     let Some(s) = c.league.as_ref() else { return 0 };
     let clans: Vec<String> = s.clans.iter().filter(|id| **id != c.clan.id).cloned().collect();
     let mut who: Vec<(String, u32)> = Vec::new();

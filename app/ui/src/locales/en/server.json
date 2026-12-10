@@ -198,6 +198,7 @@
     "answerFirst": "Someone in the Locker room is waiting for an answer first.",
     "askAhead": "Moving a night has to be asked at least three days ahead.",
     "askedEnough": "You've asked to move three nights this season. The league says play them.",
+    "askedEnoughN": "You've asked to move {{n}} nights this season. The league says play them.",
     "badCall": "That isn't a way to call a plan.",
     "badCaller": "The caller has to be one of your players.",
     "badCareerFile": "That isn't a Loner-Strike career file.",
@@ -293,6 +294,7 @@
     "typeSomething": "Type something first.",
     "vacationAhead": "A vacation is announced at least two days ahead.",
     "vacationLong": "That's more than the 14 days of vacation a season ({{left}} left).",
+    "vacationLonger": "That's more than the {{max}} days of vacation a season ({{left}} left).",
     "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",
     "noSuchGear": "That isn't in the shop.",
     "hasLook": "Your clan already has that.",
@@ -307,7 +309,12 @@
     "badMore": "That isn't something the clan can do here.",
     "badSiteItem": "That isn't on your site.",
     "claimNoLoss": "You can only claim against a clan that beat you.",
-    "claimOnce": "One claim a season."
+    "claimOnce": "One claim a season.",
+    "alreadyNormal": "This career's seasons are already normal length.",
+    "badLength": "Seasons are normal or short.",
+    "badStartYear": "A career starts in one of the years 2003 to 2007.",
+    "lengthBetween": "Seasons can go back to normal length between two seasons: when this one is over.",
+    "lengthOnlyNormal": "Seasons can only go from short to normal, between two seasons."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",
@@ -2666,7 +2673,7 @@
   },
   "more": {
     "transfersOff": "Transfers are off in this career's Living world settings.",
-    "rosterLocked": "Rosters are locked after week 6.",
+    "rosterLocked": "Rosters are locked after week {{week}}.",
     "oneApproach": "One approach a week.",
     "noSuchTarget": "That player isn't in another clan.",
     "approachFund": "The clan fund can't pay for an offer.",

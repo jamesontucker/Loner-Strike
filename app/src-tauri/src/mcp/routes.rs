@@ -202,6 +202,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/transfer"),
     ("POST", "/api/career/:id/go-on"),
     ("POST", "/api/career/:id/pace"),
+    ("POST", "/api/career/:id/length"),
     ("POST", "/api/career/:id/kick"),
     ("POST", "/api/career/:id/more"),
     ("GET", "/api/career/:id/site-file/:name"),
@@ -740,6 +741,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/skip", &["night", "resume"]),
     ("/api/career/:id/recordings", &["keep", "cap_mb"]),
     ("/api/career/:id/consequences", &["level"]),
+    ("/api/career/:id/length", &["length"]),
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
     ("/api/career/:id/finale", &["what"]),
@@ -1500,6 +1502,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/recordings" {
         return Policy::Ask("change how many of a career's recordings are kept (older ones past it are deleted)".into());
     }
+    if route == "/api/career/:id/length" {
+        return Policy::Ask("turn a career's short seasons into normal ones from the next season (it can't go back)".into());
+    }
     if route == "/api/career/:id/consequences" {
         return Policy::Ask("change a career's Consequences (easing Hardcore loses its badge for good)".into());
     }
@@ -1941,7 +1946,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
-    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files; /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller} (see /world), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}; asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
+    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files; /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller, start_year: 2003-2007 (default 2004; a later start comes with the league's past, older veterans and that year's MR12/MR15 rules and maps), length: normal|short (normal: 8 clans, 8 league weeks; short: 6 clans, 6 league weeks, weekly money and events scaled so a season adds up the same)} (see /world: its length block has the choices and the estimate's numbers; a career's view has length {startYear, length, weeks, lockWeek, estimate, toNormal} and past {seasons: the league's champions}), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}; asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /length {length: normal} (short seasons to normal between two seasons, never back), /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
     ("/api/career/:id/more", "Career extras, one route: {do, ...} answers the whole view plus did. Plain: rest, restInstead {night}, events {freq, off}, world {preset, features}, site {custom}, siteMute {on}, cupSkip {cup}, pickupInvite {player}. Asking: buy {what, who} (from the fund), cupJoin {cup}, poach {player, quiet}, claimThem {clan}, siteDelete {what, index}, siteFile {kind, name, data: base64} (music or a banner picture), siteFileRemove {kind}, skins {made: [{unlock, target, png}]} (earned looks as Skin Studio skins; without made it only deletes the skins of looks that are gone)"),
     ("/api/career/:id/site-file", "a file of the career's clan site (its music or banner picture), by name"),
     ("/api/community", "chat filter, gags, player reports, stats"),
