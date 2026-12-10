@@ -5,10 +5,10 @@
 // Art: original CSS/SVG. Earned looks become Skin Studio skins (FLAGS.skinStudio: "Make the
 // skins", earnedSkins.ts), and the cabinet has a share card (FLAGS.share: trophy_cabinet).
 import { useState, type ReactNode } from "react";
-import { useT } from "../../../i18n";
+import { tr, useT } from "../../../i18n";
 import { ShareButton } from "../../../share/ShareButton";
 import { card } from "../../../share/cards";
-import { useNav } from "../../../store";
+import { crossGo } from "../../../hubs";
 import { cabinetTrophies, clanRef, crestImages } from "../shareCards";
 import { BusyButton, useConfirm, useToast } from "../../../ui";
 import { Crest } from "../art";
@@ -359,7 +359,7 @@ export default function Cabinet({ view, setView }: TabProps) {
                   <span><b>{t(P("cab.u.skins"))}</b><small>{pendingSkins ? t(P("cab.u.skinsToMake"), { n: pendingSkins }) : t(P("cab.u.skinsMade"))}</small></span>
                   <span className="mp-row-btns">
                     {pendingSkins > 0 && <BusyButton className="btn" busy={drawing || busy("more:skins")} label={t(P("cab.makeSkins"))} busyLabel={t(P("cab.making"))} onClick={() => void makeSkins()} />}
-                    <button type="button" className="btn" onClick={() => useNav.getState().go("tools", "skins")}>{t(P("cab.openSkins"))}</button>
+                    <button type="button" className="btn" onClick={() => void crossGo("tools:skins", null, { key: "career", label: `${tr("nav:hub.career")} · ${c.clan.name}` })}>{t(P("cab.openSkins"))}</button>
                   </span>
                 </li>
               )}

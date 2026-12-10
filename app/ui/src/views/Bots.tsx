@@ -6,6 +6,7 @@ import { botsNote, botTarget, type Online, type Setting } from "../types";
 /** Keys that move a range input: only these send the new bot count. */
 const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"];
 import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from "../ui";
+import { SeeAlso } from "../crossLinks";
 import { BotCommands } from "./BotCommands";
 import { BotSprays } from "./BotSprays";
 import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
@@ -57,7 +58,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
   const tabs: [BotsTab, string][] = [["bots", tr("servers:tabs.bots")], ["ai", tr("servers:tabs.aiVoice")]];
   return (
     <div>
-      <SectionHead docs={tab === "ai" ? "talking-to-bots" : "bot-settings"} title={tr("bots:title")} />
+      <SectionHead docs={tab === "ai" ? "talking-to-bots" : "bot-settings"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
       <div className="chips bots-tabs" role="tablist" aria-label={tr("bots:title")}>
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" className="chip" aria-selected={tab === id} onClick={() => setBotsTab(id)}>

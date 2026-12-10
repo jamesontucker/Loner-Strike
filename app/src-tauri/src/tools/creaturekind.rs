@@ -142,7 +142,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
         ..Default::default()
     };
     let mut readme = format!(
-        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA creature for Counter-Strike 1.6 and Condition Zero with Loner-Strike's bots (lonerstrike.com).\r\nIn the app: Tools > Community, Get. Its type is {shared}: modes and maps spawn it by that name.\r\n",
+        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA creature for Counter-Strike 1.6 and Condition Zero with Loner-Strike's bots (lonerstrike.com).\r\nIn the app: Community, Get. Its type is {shared}: modes and maps spawn it by that name.\r\n",
         item.summary
     );
     if let Some(r) = &remix_of {
@@ -196,7 +196,7 @@ pub fn gamebanana_form(p: &Package) -> Value {
     let it = &p.item;
     let names: Vec<&str> = it.creatures.iter().map(|c| c.name.as_str()).collect();
     let mut text = format!(
-        "{}\n\nA creature for Loner-Strike's bots (lonerstrike.com): open Tools > Community in the app and click Get. Its type is {}; modes and maps spawn it by that name. Nothing in the download runs code: it's a creatures.ini section with its model and sounds.\n",
+        "{}\n\nA creature for Loner-Strike's bots (lonerstrike.com): open Community in the app and click Get. Its type is {}; modes and maps spawn it by that name. Nothing in the download runs code: it's a creatures.ini section with its model and sounds.\n",
         it.summary,
         names.last().copied().unwrap_or("")
     );

@@ -1,0 +1,222 @@
+// 2.0's sidebar (hubs.ts, HubNav.tsx): six hubs, the one you're in unfolded, each reopening its
+// last page, ⌘1-⌘6, Jump to (⌘K / Ctrl+K), the one-time "the menu moved" note, cross-links and
+// the phone's More sheet. The app's own page with every request faked (app-fakes.ts):
+//   npx playwright test -c tests/bots.config.ts nav-hubs
+// LS_SHOTS=<folder> also saves pictures of the sidebar.
+import { expect, test, type Page } from "@playwright/test";
+import { open } from "./app-fakes";
+
+const MOD = process.platform === "darwin" ? "Meta" : "Control";
+const side = (page: Page) => page.locator("aside");
+const hub = (page: Page, name: string) => side(page).locator(".hub-head", { hasText: name });
+const career = { careers: [{ id: "c1", name: "Basement", clan: "Basement Heroes", tag: "BH", game: "cstrike", year: 2004, season: "spring", week: 3, played: 2, nights: 10, wins: 1, losses: 1, card: { waiting: 4 } }] };
+const SERVERS = { servers: [
+  { id: "s1", name: "Dust2 only", state: "running", uptime: 600, outdated: [], shared: null },
+  { id: "s2", name: "Zombie night", state: "stopped", uptime: 0, outdated: [], shared: null },
+] };
+/** Opens the app as someone who already used 2.0 (no "the menu moved" note) */
+async function app(page: Page, section = "play", answers: Record<string, unknown> = {}) {
+  await page.addInitScript(() => localStorage.setItem("ls.navMoved", "done"));
+  const r = await open(page, { section, answers: { "/api/career": career, ...answers } });
+  await expect(page.locator(".shell")).toBeVisible();
+  return r;
+}
+async function shot(page: Page, name: string) {
+  if (!process.env.LS_SHOTS) return;
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${process.env.LS_SHOTS}/${name}-${page.viewportSize()!.width}.png` });
+}
+
+test("six hubs: the one you're in unfolds, the others are one row with a line and a pill", async ({ page }) => {
+  await app(page, "play", { "/api/servers": SERVERS });
+  await expect(page.getByRole("heading", { name: "Start a game" })).toBeVisible();
+  await expect(side(page).locator(".hub-head")).toHaveCount(6);
+  for (const name of ["Career", "Play", "Host", "Create", "Library", "Community"]) await expect(hub(page, name)).toBeVisible();
+  // Play is open on Quick play (the page's title stays Start a game)
+  await expect(hub(page, "Play")).toHaveAttribute("aria-expanded", "true");
+  await expect(side(page).getByRole("button", { name: "Quick play" })).toHaveAttribute("aria-current", "page");
+  await expect(side(page).getByRole("button", { name: "Find servers" })).toBeVisible();
+  // the folded hubs: what they'd open, and their pills
+  await expect(hub(page, "Career")).toContainText("Week 3 · Basement Heroes");
+  await expect(hub(page, "Career").locator(".attn")).toHaveText("4");
+  await expect(hub(page, "Host")).toContainText("1 of 2 running");
+  await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "false");
+  await expect(side(page).getByRole("button", { name: "Moderation" })).toHaveCount(0);
+  // Settings stays at the bottom
+  await expect(page.locator(".nav-pinned").getByRole("button", { name: "Settings" })).toBeVisible();
+  await shot(page, "hubs-play");
+});
+
+test("Host has your servers and your game's people pages; Moderation has its own id now", async ({ page }) => {
+  await app(page, "play", { "/api/servers": SERVERS });
+  await hub(page, "Host").click();
+  await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "true");
+  const host = side(page).locator(".hub-pages");
+  await expect(host.getByRole("button", { name: /Dust2 only/ })).toBeVisible();
+  for (const name of ["Moderation", "Stats", "Admins", "Welcome page"]) await expect(host.getByRole("button", { name })).toBeVisible();
+  await shot(page, "hubs-host");
+  await host.getByRole("button", { name: "Moderation" }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ls.section"))).toBe("moderation");
+});
+
+test("a 1.1 app left on Moderation (id community) opens on Moderation", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ls.navMoved", "done"));
+  await open(page, { section: "community", answers: { "/api/career": career } });
+  await expect(side(page).getByRole("button", { name: "Moderation" })).toHaveAttribute("aria-current", "page");
+  await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("a click on a hub reopens its last page", async ({ page }) => {
+  await app(page, "play");
+  await side(page).getByRole("button", { name: "Rules" }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ls.section"))).toBe("match");
+  await hub(page, "Library").click();
+  await expect(side(page).getByRole("button", { name: "Maps" })).toHaveAttribute("aria-current", "page");
+  await side(page).getByRole("button", { name: "Sounds" }).click();
+  // Play folded says where a click goes, and goes there
+  await expect(hub(page, "Play")).toContainText("Rules");
+  await hub(page, "Play").click();
+  await expect(side(page).getByRole("button", { name: "Rules" })).toHaveAttribute("aria-current", "page");
+  await hub(page, "Library").click();
+  await expect(side(page).getByRole("button", { name: "Sounds" })).toHaveAttribute("aria-current", "page");
+  // remembered across a restart (the fake app opens on Play again)
+  await page.reload();
+  await hub(page, "Library").click();
+  await expect(side(page).getByRole("button", { name: "Sounds" })).toHaveAttribute("aria-current", "page");
+});
+
+test("⌘1-⌘6 open the hubs", async ({ page }) => {
+  await app(page, "play");
+  await page.locator("main").click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press(`${MOD}+5`);
+  await expect(side(page).getByRole("button", { name: "Maps" })).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press(`${MOD}+3`);
+  await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press(`${MOD}+1`);
+  await expect(hub(page, "Career")).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press(`${MOD}+2`);
+  await expect(side(page).getByRole("button", { name: "Quick play" })).toHaveAttribute("aria-current", "page");
+});
+
+test("Jump to (⌘K): pages by name, hub or other words; Enter goes", async ({ page }) => {
+  await app(page, "play", { "/api/servers": SERVERS });
+  await page.keyboard.press(`${MOD}+k`);
+  const dlg = page.getByRole("dialog", { name: "Jump to" });
+  await expect(dlg).toBeVisible();
+  await expect(dlg.getByRole("searchbox")).toBeFocused();
+  // with nothing typed: every page
+  await expect(dlg.getByRole("option").first()).toBeVisible();
+  await dlg.getByRole("searchbox").fill("rules");
+  await expect(dlg.getByRole("option").first()).toContainText("Rules");
+  await shot(page, "jump");
+  await page.keyboard.press("Enter");
+  await expect(dlg).toBeHidden();
+  await expect(side(page).getByRole("button", { name: "Rules" })).toHaveAttribute("aria-current", "page");
+  // other words: GameBanana finds Get more; a server by its name
+  await side(page).locator(".jump-btn").click();
+  await dlg.getByRole("searchbox").fill("gamebanana");
+  await expect(dlg.getByRole("option").first()).toContainText("Get more");
+  await dlg.getByRole("searchbox").fill("zombie night");
+  await expect(dlg.getByRole("option").first()).toContainText("Zombie night");
+  // ⌘K again closes it
+  await page.keyboard.press(`${MOD}+k`);
+  await expect(dlg).toBeHidden();
+});
+
+test("Create: only the current group stays open; peek at another", async ({ page }) => {
+  await app(page, "play");
+  await hub(page, "Create").click();
+  await expect(side(page).getByRole("button", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+  // from the overview: all folded, with counts
+  const fold = side(page).locator(".hub-group-fold");
+  await expect(fold).toHaveCount(3);
+  await expect(fold.nth(1)).toContainText("Test & fix · 5");
+  await fold.nth(1).click();
+  await expect(side(page).getByRole("button", { name: "Replay" })).toBeVisible();
+  await expect(side(page).getByRole("button", { name: "Map editor" })).toHaveCount(0);
+  // Create's overview lists Create's tools only (the Library's and Community's are in their hubs)
+  await expect(page.locator("main h2", { hasText: "Create" })).toBeVisible();
+  await expect(page.locator(".tools-card", { hasText: "Spray maker" })).toHaveCount(0);
+  await expect(page.locator(".tools-card", { hasText: "Weapon Studio" })).toBeVisible();
+  await shot(page, "hubs-create");
+});
+
+test("the one-time note for 1.1 users: shown once, gone after Got it", async ({ page }) => {
+  // (a 1.1 app left ls.section behind)
+  await open(page, { section: "play", movedNote: true, answers: { "/api/career": career } });
+  const note = side(page).locator(".moved-note");
+  await expect(note).toContainText("The menu moved");
+  await shot(page, "moved-note");
+  await note.getByRole("button", { name: "Got it" }).click();
+  await expect(note).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Start a game" })).toBeVisible();
+  await expect(note).toHaveCount(0);
+});
+
+test("a first run has no moved note", async ({ page }) => {
+  await page.addInitScript(() => {
+    // (nothing from 1.1: the note is decided before the app writes anything)
+    if (!sessionStorage.getItem("cleared")) {
+      localStorage.clear();
+      sessionStorage.setItem("cleared", "1");
+    }
+  });
+  await page.goto("/");
+  await page.route((u) => u.pathname.startsWith("/api/"), (r) => r.fulfill({ json: {} }));
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ls.navMoved"))).toBe("done");
+});
+
+test("cross-links: Bots ↔ Bot people, Test in Play, Back to", async ({ page }) => {
+  await app(page, "bots");
+  await page.getByRole("button", { name: /Who the bots are: Bot people/ }).click();
+  await expect(side(page).getByRole("button", { name: "Bot people" })).toHaveAttribute("aria-current", "page");
+  await expect(hub(page, "Library")).toHaveAttribute("aria-expanded", "true");
+  const back = page.locator(".back-pill");
+  await expect(back).toHaveText(/Back to Bots/);
+  await shot(page, "back-pill");
+  await back.click();
+  await expect(page.getByRole("heading", { name: "Bots", exact: true, level: 2 })).toBeVisible();
+  await expect(back).toHaveCount(0);
+});
+
+test("Play's banner after Test in Play says where you came from", async ({ page }) => {
+  await app(page, "play");
+  // (as Test in Play leaves it: the studio is where it came from)
+  await page.evaluate(async () => {
+    const m = await import("/src/hubs.ts");
+    m.useOrigin.getState().set({ key: "tools:weapons", label: "Weapon Studio" });
+  });
+  await expect(page.locator(".banner", { hasText: "You came from Weapon Studio." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Edit in Weapon Studio" })).toBeVisible();
+  await expect(page.locator(".back-pill")).toHaveText(/Back to Weapon Studio/);
+  await shot(page, "play-edit-in");
+});
+
+test("phone: the bottom bar stays; More lists the hubs with Jump to on top", async ({ page }) => {
+  await page.setViewportSize({ width: 440, height: 900 });
+  await app(page, "play", { "/api/servers": SERVERS });
+  const bar = page.getByRole("navigation", { name: "Sections" });
+  await expect(bar.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Servers" })).toBeVisible();
+  await bar.getByRole("button", { name: "More" }).click();
+  const sheet = page.locator(".more-sheet");
+  await expect(sheet.locator(".jump-btn")).toBeVisible();
+  await expect(sheet.locator(".hub-head")).toHaveCount(6);
+  await shot(page, "phone-more");
+  await sheet.locator(".hub-head", { hasText: "Library" }).click();
+  await expect(page.getByRole("heading", { name: "Maps", level: 2 })).toBeVisible();
+});
+
+test("⌘K in the map editor is the editor's palette, not Jump to", async ({ page }) => {
+  await app(page, "play");
+  await page.evaluate(async () => {
+    const tp = await import("/src/stores/toolPage.ts");
+    const st = await import("/src/store.ts");
+    tp.useToolPage.setState({ tool: "editor" });
+    st.useNav.setState({ section: "tools" });
+  });
+  await page.keyboard.press(`${MOD}+k`);
+  await page.waitForTimeout(300);
+  await expect(page.getByRole("dialog", { name: "Jump to" })).toHaveCount(0);
+});

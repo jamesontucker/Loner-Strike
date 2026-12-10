@@ -20,7 +20,7 @@ import { useToolPage } from "../../../stores/toolPage";
 import { useTools } from "../../../stores/tools";
 import { useConfirm } from "../../../ui";
 import type { Vec3 } from "../viewer/coords";
-import { TOOLS } from "../registry";
+import { CREATE_GROUPS, TOOLS } from "../registry";
 import { currentAddress, lastAddress, parseAddress, subscribeAddress } from "./address";
 import "./shell.css";
 import { tr, useLang, type Vars } from "../../../i18n";
@@ -345,9 +345,10 @@ function useTrail(): Crumb[] {
   const lang = useLang((s) => s.lang);
   return useMemo(() => {
     const entry = TOOLS.find((t) => t.id === tool);
-    if (!entry) return [{ label: tx("tools") }];
+    if (!entry) return [{ label: tr("nav:hub.create") }];
+    // (2.0: Create's tools start at its overview; the Library's and Community's at themselves)
     const trail: Crumb[] = [
-      { label: tx("tools"), address: "overview", title: tx("tool") },
+      ...(CREATE_GROUPS.includes(entry.group) ? [{ label: tr("nav:hub.create"), address: "overview", title: tx("tool") }] : []),
       { label: entry.label, address: tool, title: tx("backStart", { label: entry.label }) },
     ];
     if (reported) trail.push(...reported);

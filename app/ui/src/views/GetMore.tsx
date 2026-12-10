@@ -5,6 +5,7 @@ import { useNav, type Section } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
 import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
+import { crossGo } from "../hubs";
 import { CommunityLink } from "./tools/community/chip";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
 import { fmtDate, hasText, serverText, tr, useT, fmtFixed } from "../i18n";
@@ -512,6 +513,12 @@ export function MyContent({ kinds, title, note, empty, extra }: { kinds: string[
   );
 }
 
+/** Skin Studio from Skins & models: a cross-link (the studio says Back to Skins & models) */
+function OpenSkinStudio() {
+  const ask = useConfirm();
+  return <button className="btn" onClick={() => void crossGo("tools:skins", ask)}>{tr("skins:openStudio")}</button>;
+}
+
 export function MySkins() {
   const { t } = useT("getMore");
   return (
@@ -523,7 +530,7 @@ export function MySkins() {
       extra={
         <div className="banner row">
           <span>{tr("skins:makeOwnHint")}</span>
-          <button className="btn" onClick={() => useNav.getState().go("tools", "skins")}>{tr("skins:openStudio")}</button>
+          <OpenSkinStudio />
         </div>
       }
     />

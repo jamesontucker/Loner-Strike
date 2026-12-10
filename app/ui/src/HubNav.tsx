@@ -1,0 +1,292 @@
+// 2.0's sidebar (hubs.ts): Jump to, the six hubs (the one you're in unfolded), and the global
+// Jump to palette (⌘K / Ctrl+K). The same list is the phone's More sheet.
+
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { create } from "zustand";
+import { ON_THIS_COMPUTER } from "./api";
+import { ALL_PAGES, hubOf, HUBS, hubTarget, jumpKey, openPage, pageOf, pageWords, SETTINGS_PAGE, useCurrentPage, useMovedNote, type HubDef, type HubId, type PageDef } from "./hubs";
+import { Trans, tr, useT } from "./i18n";
+import { Icon } from "./icons";
+import { useServers } from "./queries";
+import { useNav } from "./store";
+import { afterSheetBack, Sheet, useConfirm } from "./ui";
+import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
+
+export type HubStatus = Partial<Record<HubId, { hint?: string; pill?: ReactNode; dot?: "on" | "warn" }>>;
+
+const caret = (open: boolean, size = 14) => (
+  <svg className="fold-caret" aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d={open ? "M6 9l6 6 6-6" : "M9 6l6 6-6 6"} />
+  </svg>
+);
+
+/** The hubs. `servers`: the Host hub's list of servers (App's ServersNav), in place of its All
+ *  servers page; `pagePill`/`greyed`: a page's count and whether it waits for a game. */
+export function HubNav({ status, servers, pagePill, greyed, onGo, sheet }: { status: HubStatus; servers: ReactNode; pagePill: (key: string) => ReactNode; greyed: (p: PageDef) => boolean; onGo: (key: string) => void; sheet?: boolean }) {
+  const { t } = useT("nav");
+  const here = useCurrentPage();
+  const hereHub = hubOf(here);
+  // the hub you're in can be folded by clicking it (it unfolds again when you move)
+  const [folded, setFolded] = useState(false);
+  useEffect(() => setFolded(false), [here]);
+  return (
+    <div className={sheet ? "hubs hubs-sheet" : "hubs"}>
+      <JumpButton />
+      <MovedNote />
+      {HUBS.map((h, i) => (
+        <Hub key={h.id} hub={h} n={i + 1} here={hereHub === h.id} open={hereHub === h.id && !folded} current={here} status={status[h.id]} servers={servers} pagePill={pagePill} greyed={greyed} sheet={sheet}
+          onHead={() => {
+            if (hereHub === h.id && h.pages.length > 1) setFolded(!folded);
+            else onGo(hubTarget(h.id));
+          }}
+          onGo={onGo}
+        />
+      ))}
+      {/* (the sidebar keeps Settings pinned below; the sheet lists it last) */}
+      {sheet && (
+        <>
+          <div className="nav-group">{t("group.app")}</div>
+          <button className="nav-item" aria-current={here === "settings" ? "page" : undefined} onClick={() => onGo("settings")}>
+            <Icon name="settings" />
+            {t("section.settings")}
+            {pagePill("settings")}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Hub({ hub, n, here, open, current, status, servers, pagePill, greyed, onHead, onGo, sheet }: { hub: HubDef; n: number; here: boolean; open: boolean; current: string; status?: HubStatus[HubId]; servers: ReactNode; pagePill: (key: string) => ReactNode; greyed: (p: PageDef) => boolean; onHead: () => void; onGo: (key: string) => void; sheet?: boolean }) {
+  const { t } = useT("nav");
+  const single = hub.pages.length === 1;
+  const label = hub.label();
+  const id = `hub-${hub.id}${sheet ? "-sheet" : ""}`;
+  // the community's update count lives with its hub (told once a session)
+  const pill = hub.id === "community" ? <CommunityPill /> : status?.pill;
+  return (
+    <div className={`hub${here ? " here" : ""}${open ? " open" : ""}`} data-hub={hub.id}>
+      <button
+        className="hub-head"
+        aria-expanded={single ? undefined : open}
+        aria-controls={single || !open ? undefined : id}
+        aria-current={single && here ? "page" : undefined}
+        title={`${label} (${jumpKey().replace("K", String(n))})`}
+        onClick={onHead}
+      >
+        <Icon name={hub.icon} />
+        <span className="hub-text">
+          <span className="hub-name">{label}</span>
+          {status?.hint && (!open || single) && <small className="hub-hint">{status.hint}</small>}
+        </span>
+        {status?.dot && <span className={`side-dot ${status.dot}`} aria-hidden="true" />}
+        {pill}
+        {!single && caret(open)}
+      </button>
+      {open && !single && (
+        <div className="hub-pages" id={id} role="group" aria-label={label}>
+          <HubPages hub={hub} current={current} servers={servers} pagePill={pagePill} greyed={greyed} onGo={onGo} sheet={sheet} />
+        </div>
+      )}
+      {/* (an untitled hint for screen readers: what the folded row opens) */}
+      {!open && !single && <span className="sr-only">{t("hub.opens", { page: pageOf(hubTarget(hub.id).split("@")[0])?.label() ?? "" })}</span>}
+    </div>
+  );
+}
+
+function HubPages({ hub, current, servers, pagePill, greyed, onGo, sheet }: { hub: HubDef; current: string; servers: ReactNode; pagePill: (key: string) => ReactNode; greyed: (p: PageDef) => boolean; onGo: (key: string) => void; sheet?: boolean }) {
+  const { t } = useT("nav");
+  const hereGroup = hub.pages.find((p) => p.key === current)?.group ?? "";
+  // Create: only the current group stays open, plus one you open to look in
+  const [peek, setPeek] = useState<string | null>(null);
+  useEffect(() => setPeek(null), [current]);
+  const item = (p: PageDef) => {
+    if (p.key === "servers") return <div key="servers">{servers}</div>;
+    const grey = greyed(p);
+    return (
+      <button key={p.key} className={`nav-item hub-page${grey ? " needs-game" : ""}`} aria-current={current === p.key ? "page" : undefined} title={grey ? `${p.desc()} · ${t("needsHostedGame")}` : p.desc()} onClick={() => onGo(p.key)}>
+        <Icon name={p.icon} size={16} />
+        <span className="hub-page-name">{p.label()}</span>
+        {sheet && grey && <small className="nav-sub">{t("needsGame")}</small>}
+        {pagePill(p.key)}
+      </button>
+    );
+  };
+  return (
+    <>
+      {hub.pages.filter((p) => !p.group).map(item)}
+      {hub.groups.map((g) => {
+        const pages = hub.pages.filter((p) => p.group === g.id);
+        if (!pages.length) return null;
+        const open = !hub.foldGroups || g.id === hereGroup || g.id === peek;
+        return (
+          <div key={g.id} role="group" aria-label={g.label()}>
+            {hub.foldGroups ? (
+              <button type="button" className="nav-subgroup hub-group-fold" aria-expanded={open} onClick={() => setPeek(open && g.id !== hereGroup ? null : g.id)}>
+                <span>{open ? g.label() : t("hub.groupCount", { group: g.label(), n: pages.length })}</span>
+                {caret(open, 11)}
+              </button>
+            ) : (
+              <div className="nav-subgroup">{g.label()}</div>
+            )}
+            {open && pages.map(item)}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+function CommunityPill() {
+  const { t } = useT("nav");
+  const updates = useCommunityUpdates();
+  useCommunityUpdateNotice(updates);
+  return <CountBadge n={updates} title={t("tools.communityUpdatesReady", { count: updates })} />;
+}
+
+/** The one-time note for people coming from 1.1's long list. */
+function MovedNote() {
+  const { t } = useT("nav");
+  const { show, done } = useMovedNote();
+  if (!show) return null;
+  return (
+    <div className="moved-note" role="note">
+      <b>{t("moved.title")}</b>
+      <p>
+        <Trans t={t} k="moved.text" vars={{ key: jumpKey() }} components={{ kbd: <kbd /> }} />
+      </p>
+      <button type="button" className="btn small" onClick={done}>{t("moved.ok")}</button>
+    </div>
+  );
+}
+
+// ---- Jump to ------------------------------------------------------------------------------
+
+export const useJump = create<{ open: boolean; set: (v: boolean) => void }>((set) => ({ open: false, set: (open) => set({ open }) }));
+
+function JumpButton() {
+  const { t } = useT("nav");
+  return (
+    <button type="button" className="jump-btn" aria-haspopup="dialog" aria-keyshortcuts={jumpKey() === "⌘K" ? "Meta+K" : "Control+K"} onClick={() => useJump.getState().set(true)}>
+      <Icon name="search" size={15} />
+      <span>{t("jump.button")}</span>
+      {/* (a phone has no keys for it) */}
+      {ON_THIS_COMPUTER && <kbd>{jumpKey()}</kbd>}
+    </button>
+  );
+}
+
+type JumpItem = { id: string; label: string; note: string; side: string; run: () => void };
+
+/** Lowercase words of what's typed. */
+const words = (q: string) => q.toLowerCase().split(/\s+/).filter(Boolean);
+
+/** The pages (and servers) matching what's typed, best first: names that start with it, then
+ *  names that have it, then the rest that match (a hub, a one-line description, other words). */
+export function matchPages(q: string, o: { all?: boolean } = {}): PageDef[] {
+  const w = words(q);
+  const pages = [...ALL_PAGES, SETTINGS_PAGE];
+  if (!w.length) return o.all ? pages : [];
+  const ql = q.trim().toLowerCase();
+  const score = (p: PageDef) => {
+    const l = p.label().toLowerCase();
+    return l.startsWith(ql) ? 0 : l.includes(ql) ? 1 : 2;
+  };
+  return pages.filter((p) => w.every((x) => pageWords(p).includes(x))).sort((a, b) => score(a) - score(b));
+}
+/** Only pages whose name has what's typed (the map editor's palette: its commands come first,
+ *  and pages show only when a page's name is being typed). */
+export function pagesNamed(q: string): PageDef[] {
+  const ql = q.trim().toLowerCase();
+  if (ql.length < 2) return [];
+  const starts = (p: PageDef) => Number(!p.label().toLowerCase().startsWith(ql));
+  return [...ALL_PAGES, SETTINGS_PAGE].filter((p) => p.label().toLowerCase().includes(ql)).sort((a, b) => starts(a) - starts(b));
+}
+/** "Create · Map editor" style note for a page in a list */
+export const pageNote = (p: PageDef) => {
+  const h = HUBS.find((x) => x.pages.includes(p));
+  return h ? h.label() : tr("nav:group.app");
+};
+
+/** ⌘K anywhere but the map editor (which opens its own palette, with the pages under Go to). */
+export function JumpPalette() {
+  const { t } = useT("nav");
+  const open = useJump((s) => s.open);
+  if (!open) return null;
+  return <JumpSheet onClose={() => useJump.getState().set(false)} label={t("jump.title")} />;
+}
+
+function JumpSheet({ onClose, label }: { onClose: () => void; label: string }) {
+  const { t } = useT("nav");
+  const ask = useConfirm();
+  const [q, setQ] = useState("");
+  const [at, setAt] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+  const servers = useServers().data?.servers ?? [];
+  const here = useCurrentPage();
+  const items: JumpItem[] = useMemo(() => {
+    const go = (key: string) => () => void openPage(key, ask);
+    const pages = matchPages(q, { all: true }).filter((p) => p.key !== here).map((p): JumpItem => ({ id: p.key, label: p.label(), note: p.desc(), side: pageNote(p), run: go(p.key) }));
+    const w = words(q);
+    const srv = servers.filter((s) => w.length > 0 && w.every((x) => `${s.name} ${tr("nav:hub.host")} server`.toLowerCase().includes(x))).slice(0, 6).map((s): JumpItem => ({ id: `srv:${s.id}`, label: s.name, note: s.shared ? t("servers.sharedWithYou") : t("jump.server"), side: t("hub.host"), run: go(`servers@${s.id}`) }));
+    const acts: JumpItem[] = [];
+    if (ON_THIS_COMPUTER) acts.push({ id: "act:new-server", label: t("servers.new"), note: t("jump.newServerNote"), side: t("hub.host"), run: () => void openPage("servers", ask).then((ok) => ok && useNav.getState().go("servers", "new")) });
+    acts.push({ id: "act:updates", label: t("jump.updates"), note: t("jump.updatesNote"), side: t("group.app"), run: () => window.dispatchEvent(new CustomEvent("ls-menu", { detail: "updates" })) });
+    const actsShown = w.length ? acts.filter((a) => w.every((x) => `${a.label} ${a.note}`.toLowerCase().includes(x))) : [];
+    return [...pages, ...srv, ...actsShown];
+  }, [q, servers, here, ask, t]);
+  useEffect(() => setAt(0), [q]);
+  useEffect(() => {
+    list.current?.querySelector<HTMLElement>(`[data-i="${at}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [at]);
+  const run = (it: JumpItem | undefined) => {
+    if (!it) return;
+    onClose();
+    // (once the sheet has taken its history entry off, so the new page's entry stays)
+    void afterSheetBack().then(it.run);
+  };
+  return (
+    <Sheet label={label} onClose={onClose} className="sheet ed-palette jump-palette">
+      <input
+        className="ed-palette-input"
+        autoFocus
+        type="search"
+        placeholder={t("jump.placeholder")}
+        value={q}
+        aria-label={label}
+        aria-controls="jump-list"
+        aria-activedescendant={items[at] ? `jump-${at}` : undefined}
+        onChange={(e) => setQ(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setAt((i) => Math.min(items.length - 1, i + 1));
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setAt((i) => Math.max(0, i - 1));
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            run(items[at]);
+          }
+        }}
+      />
+      <ul className="ed-palette-list" id="jump-list" ref={list} role="listbox" aria-label={t("jump.results")}>
+        {items.length === 0 && <li className="muted ed-palette-empty">{t("jump.nothing", { search: q })}</li>}
+        {items.map((it, i) => (
+          <li key={it.id} id={`jump-${i}`} data-i={i} role="option" aria-selected={i === at}>
+            <button type="button" className={i === at ? "on" : undefined} tabIndex={-1} onPointerMove={() => setAt(i)} onClick={() => run(it)}>
+              <span className="ed-palette-label">
+                {it.label}
+                <span className="muted small-note"> · {it.note}</span>
+              </span>
+              <span className="ed-palette-side">
+                <span className="muted small-note">{it.side}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="small-note muted">{t("jump.keys")}</p>
+    </Sheet>
+  );
+}

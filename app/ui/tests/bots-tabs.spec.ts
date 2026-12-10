@@ -48,7 +48,7 @@ test("the Bots tab points to AI & voice, with how it's set", async ({ page }) =>
   // remembered, and the heading and tabs stay where they were
   const at = await tab(page, "Bots").boundingBox();
   const side = page.locator("aside");
-  await side.getByRole("button", { name: "Play", exact: true }).click();
+  await side.getByRole("button", { name: "Quick play", exact: true }).click();
   await side.getByRole("button", { name: "Bots", exact: true }).click();
   await expect(tab(page, "AI & voice")).toHaveAttribute("aria-selected", "true");
   await tab(page, "Bots").click();
