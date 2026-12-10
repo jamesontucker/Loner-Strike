@@ -218,7 +218,7 @@ new g_SeedAt, g_SeedStep
 new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt, Float:g_TripR[512], Float:g_TripH[512]   // (the blocks within SUPPLY_WALK of each place; each block's area)
 #define SUPPLY_WALK 700.0
 new Float:g_OutUntil[33]                                  // (step_aside: sent out of a block's place, till then)
-new g_AdRounds, g_AdSig                                  // (adapt's memory: rounds this map has had, its files' signature)
+new g_AdRounds, g_AdSig, g_AdRecent, g_AdSeen                                  // (adapt's memory: rounds this map has had, its files' signature)
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
@@ -3357,7 +3357,17 @@ adapt(Float:held, bool:won)
 	// (smaller steps the more rounds this map has had: one round says little - street's damage went 2.16,
 	// 1.40, 1.96, 2.26, 1.80, 2.53, 2.91, 1.89 one round to the next, never settling. Full steps for a new
 	// map, a third of them after some 30 rounds)
+	// ...but full steps again while the last six rounds are lopsided (one builder win or none, or five or
+	// more): small steps kept castle and inferno near a builder win in four for visit after visit)
+	g_AdRecent = ((g_AdRecent << 1) | (won ? 1 : 0)) & 63
+	if (g_AdSeen < 6)
+		g_AdSeen++
+	new wins
+	for (new i = 0; i < 6; i++)
+		wins += (g_AdRecent >> i) & 1
 	new Float:g = floatclamp(6.0 / (6.0 + float(g_AdRounds)), 0.3, 1.0)
+	if (g_AdSeen >= 6 && (wins <= 1 || wins >= 5))
+		g = 1.0
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
 	new tries = get_pcvar_num(g_pZTry), was = tries
 	// (each step up the same size as the one down, a clear win either way the bigger: steps of different
@@ -3421,11 +3431,11 @@ adapt_path(out[], len)
 
 adapt_load()
 {
-	g_AdRounds = 0
+	g_AdRounds = g_AdRecent = g_AdSeen = 0
 	g_AdSig = adapt_sig()
 	if (!g_SbMap[0] || !get_pcvar_num(g_pAdapt) || g_Plan != 2)
 		return
-	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds
+	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds, recent, seen
 	adapt_path(path, charsmax(path))
 	new f = fopen(path, "rt")
 	if (!f)
@@ -3450,6 +3460,13 @@ adapt_load()
 			tries = str_to_num(val)
 		else if (equal(key, "rounds"))
 			rounds = str_to_num(val)
+		else if (equal(key, "recent"))
+		{
+			new a[12], b[12]
+			parse(line, key, charsmax(key), a, charsmax(a), b, charsmax(b))
+			recent = str_to_num(a) & 63
+			seen = clamp(str_to_num(b), 0, 6)
+		}
 	}
 	fclose(f)
 	if (!head || sig != g_AdSig || dmg < 0.0)
@@ -3458,6 +3475,8 @@ adapt_load()
 		return
 	}
 	g_AdRounds = rounds
+	g_AdRecent = recent
+	g_AdSeen = seen
 	new pDmg = get_cvar_pointer("bb_bot_damage")
 	if (pDmg)
 		set_pcvar_float(pDmg, floatclamp(dmg, 0.6, 6.0))
@@ -3483,8 +3502,8 @@ adapt_save(Float:dmg, tries)
 	if (!f)
 		return
 	g_AdRounds++
-	fprintf(f, "lsbots 1^n// Loner-Strike: what the Base Builder bots learned on %s (gm_botbuild)^nbases %d^ndamage %.3f^ntries %d^nrounds %d^n",
-		g_SbMap, g_AdSig, dmg, tries, g_AdRounds)
+	fprintf(f, "lsbots 1^n// Loner-Strike: what the Base Builder bots learned on %s (gm_botbuild)^nbases %d^ndamage %.3f^ntries %d^nrounds %d^nrecent %d %d^n",
+		g_SbMap, g_AdSig, dmg, tries, g_AdRounds, g_AdRecent, g_AdSeen)
 	fclose(f)
 }
 
