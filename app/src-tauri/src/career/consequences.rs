@@ -1,0 +1,657 @@
+//! Consequences (CAREER-PLAN.md 9.4): Relaxed / Standard / Hardcore, picked when a career starts.
+//!
+//! - **Relaxed**: a lost (or tied) night can be replayed: the career goes back to just before it
+//!   (a copy kept in before.json each time a night ends), and a stopped night can start over.
+//! - **Standard**: results stick. A stopped night goes on from where it stopped (the crash rule),
+//!   never from the start.
+//! - **Hardcore**: as Standard, and
+//!   - no copy to take anywhere: the career moves to another computer only with a one-way transfer
+//!     file (making it locks the career here; each file has a one-time id, and an id this computer
+//!     has seen is refused);
+//!   - one stop a night is a crash; leaving a played night a second time is a forfeit;
+//!   - the clan can die, only when earned, with warnings first: last in Open two seasons running,
+//!     broke a whole season with no sponsor, or three of the four who play with you walking out in
+//!     one off-season. Then a memorial (the record, the players, the best moments), and a choice:
+//!     the end, or go on as Standard with the Hardcore badge gone for good.
+//! - Hardcore can be made easier mid-career, never turned on later.
+//!
+//! State in the career's extra: "fate" {dead, broke, weeks, warned, lost}, "moved" {at, tid},
+//! "transfer" (the last transfer id).
+
+use super::save::{self, Career, Night, Outcome};
+use serde_json::{json, Value};
+use std::path::Path;
+
+pub const LEVELS: &[&str] = &["relaxed", "standard", "hardcore"];
+/// The copy of the career from just before the last night's result (Relaxed's replay)
+pub const BEFORE: &str = "before.json";
+/// Transfer ids this computer has made or taken in (one file for all careers)
+const USED: &str = "transfers.json";
+/// Starters (besides you) leaving in one off-season that kill a Hardcore clan
+pub const WALKOUT: usize = 3;
+
+pub fn valid(level: &str) -> bool {
+    LEVELS.contains(&level)
+}
+
+/// The career's level ("standard" for anything else, as careers from before had)
+pub fn level(c: &Career) -> &str {
+    match c.consequences.as_str() {
+        "relaxed" => "relaxed",
+        "hardcore" => "hardcore",
+        _ => "standard",
+    }
+}
+
+pub fn hardcore(c: &Career) -> bool {
+    level(c) == "hardcore"
+}
+
+/// A stopped night may start over from 0-0 (else it goes on from where it stopped)
+pub fn may_start_over(c: &Career) -> bool {
+    level(c) == "relaxed"
+}
+
+fn fate(c: &Career) -> Value {
+    c.extra.get("fate").cloned().unwrap_or_else(|| json!({}))
+}
+
+fn fate_mut(c: &mut Career) -> &mut Value {
+    let f = c.extra.entry("fate").or_insert_with(|| json!({}));
+    if !f.is_object() {
+        *f = json!({});
+    }
+    f
+}
+
+/// How the clan died (Hardcore), when it did and nobody went on
+pub fn dead(c: &Career) -> Option<Value> {
+    fate(c).get("dead").filter(|d| d.is_object()).cloned()
+}
+
+/// The career moved to another computer with a transfer file
+pub fn moved(c: &Career) -> bool {
+    c.extra.get("moved").is_some_and(|m| m.is_object())
+}
+
+/// Whether the career can change: not moved away, not dead
+pub fn check_open(c: &Career) -> Result<(), String> {
+    if moved(c) {
+        return Err(crate::i18n::Msg::new("career.moved", "This career moved to another computer. It's played there now.").en());
+    }
+    if dead(c).is_some() {
+        return Err(crate::i18n::Msg::new("career.dead", "This clan is gone. Its memorial stays in the Graveyard.").en());
+    }
+    Ok(())
+}
+
+/// Changes the level mid-career: easier only (Hardcore goes for good, and is never turned on later)
+pub fn change(c: &mut Career, to: &str) -> Result<bool, String> {
+    if !valid(to) {
+        return Err(crate::i18n::Msg::new("career.badConsequences", "That isn't one of the levels.").en());
+    }
+    let from = level(c).to_string();
+    if from == to {
+        return Ok(false);
+    }
+    if to == "hardcore" {
+        return Err(crate::i18n::Msg::new("career.hardcoreAtStart", "Hardcore is picked when a career starts. It can't be turned on later.").en());
+    }
+    if from == "hardcore" {
+        let (season, year) = (c.season.clone(), c.year);
+        fate_mut(c)["lost"] = json!({"season": season, "year": year});
+    }
+    c.consequences = to.into();
+    Ok(true)
+}
+
+/// The Hardcore badge was given up (eased, or went on after the clan died)
+pub fn badge_lost(c: &Career) -> Option<Value> {
+    fate(c).get("lost").filter(|v| v.is_object()).cloned()
+}
+
+// ---- Relaxed: replay a night -----------------------------------------------------------------
+
+/// Before a night's result goes in: on Relaxed, the career as it is now (to replay it); other
+/// levels keep no copy
+pub fn keep_before(folder: &Path, c: &Career, night: &str) {
+    let file = folder.join(BEFORE);
+    if level(c) != "relaxed" {
+        let _ = std::fs::remove_file(file);
+        return;
+    }
+    if let Ok(text) = save::to_text(c) {
+        let v = json!({"night": night, "career": text});
+        let _ = crate::sys::write_atomic(&file, v.to_string().as_bytes());
+    }
+}
+
+/// The night a replay would take back (the last one played, lost or tied, on Relaxed), if any
+pub fn replayable(folder: &Path, c: &Career) -> Option<String> {
+    if level(c) != "relaxed" || c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") {
+        return None;
+    }
+    let v: Value = serde_json::from_str(&std::fs::read_to_string(folder.join(BEFORE)).ok()?).ok()?;
+    let night = v["night"].as_str()?.to_string();
+    let before = save::from_text(v["career"].as_str()?)?;
+    let n = c.night(&night)?;
+    let o = n.result.as_ref()?;
+    let done = |k: &Career| k.nights.iter().filter(|n| n.state == "done").count();
+    let same_time = before.id == c.id && before.season == c.season && before.year == c.year;
+    let just_that = done(&before) + 1 == done(c) && before.night(&night).is_some_and(|b| b.state != "done");
+    (o.score[0] <= o.score[1] && same_time && just_that).then_some(night)
+}
+
+/// Relaxed: the career back to just before `night` was played (it's the next night again)
+pub fn replay(folder: &Path, c: &Career, night: &str) -> Result<Career, String> {
+    if level(c) != "relaxed" {
+        return Err(crate::i18n::Msg::new("career.replayRelaxed", "Only a Relaxed career can replay a night.").en());
+    }
+    if replayable(folder, c).as_deref() != Some(night) {
+        return Err(crate::i18n::Msg::new("career.cantReplay", "That night can't be replayed: only the last night played, when it wasn't won.").en());
+    }
+    let v: Value = serde_json::from_str(&std::fs::read_to_string(folder.join(BEFORE)).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    let mut back = save::from_text(v["career"].as_str().unwrap_or_default()).ok_or("the copy is damaged")?;
+    let tries = c.night(night).and_then(|n| n.extra.get("replays")).and_then(|v| v.as_u64()).unwrap_or(0) + 1;
+    let n = back.night_mut(night).ok_or("the night isn't in the copy")?;
+    n.state = "next".into();
+    n.so_far = None;
+    n.how.clear();
+    n.note.clear();
+    n.seen = false;
+    n.extra.insert("replays".into(), json!(tries));
+    // (the league's match that may have been running then isn't now)
+    if let Some(s) = back.league.as_mut() {
+        s.running = None;
+    }
+    // (what you set since stays: the level, recordings settings)
+    back.consequences = c.consequences.clone();
+    back.played = c.played;
+    let vs = back.night(night).map(|n| back.clan_name(&n.vs)).unwrap_or_default();
+    let key = if back.night(night).is_some_and(|n| n.kind == "match") { "irc.replayMatch" } else { "irc.replayScrim" };
+    super::story::say(&mut back, "#clan", "*", key, json!({"vs": vs}), night);
+    let _ = std::fs::remove_file(folder.join(BEFORE));
+    Ok(back)
+}
+
+// ---- Hardcore: leaving a night ---------------------------------------------------------------
+
+/// A played night stopped (the game closed mid-match): counted, and on Hardcore the second stop
+/// of the same night is a forfeit. True when this one is.
+pub fn count_stop(c: &mut Career, night: &str) -> bool {
+    let hard = hardcore(c);
+    let Some(n) = c.night_mut(night) else { return false };
+    if !(n.how == "play" || n.how == "watch") {
+        return false;
+    }
+    let stops = n.extra.get("stops").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
+    n.extra.insert("stops".into(), json!(stops));
+    hard && stops >= 2
+}
+
+/// A forfeit: the night so far, lost by the forfeit score (the rounds to win, against what you had)
+pub fn forfeit(n: &Night) -> Outcome {
+    let mut o = n.so_far.clone().unwrap_or_default();
+    let win = n.maxrounds / 2 + 1;
+    let them = o.score[1].max(win);
+    o.score = [o.score[0].min(them.saturating_sub(1)), them];
+    o.map = if o.map.is_empty() { n.map.clone() } else { o.map };
+    o.how = "forfeit".into();
+    o.rounds = o.log.len() as u32;
+    o
+}
+
+// ---- Hardcore: moving to another computer ----------------------------------------------------
+
+fn used_file(root: &Path) -> std::path::PathBuf {
+    root.join(USED)
+}
+
+fn used(root: &Path) -> Vec<String> {
+    std::fs::read_to_string(used_file(root)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default()
+}
+
+fn mark_used(root: &Path, tid: &str) -> Result<(), String> {
+    let mut all = used(root);
+    if !all.iter().any(|t| t == tid) {
+        all.push(tid.into());
+    }
+    std::fs::create_dir_all(root).map_err(|e| e.to_string())?;
+    crate::sys::write_atomic(&used_file(root), serde_json::to_string(&all).unwrap_or_default().as_bytes()).map_err(|e| e.to_string())
+}
+
+/// Hardcore's only copy: the transfer file's career (with a fresh one-time id), and the career
+/// here locked (moved). The id is remembered here, so this file can't come back to this computer.
+pub fn transfer(root: &Path, c: &mut Career) -> Result<String, String> {
+    check_open(c)?;
+    if !hardcore(c) {
+        return Err(crate::i18n::Msg::new("career.transferHardcore", "Only a Hardcore career moves with a transfer file. Export this one instead.").en());
+    }
+    if c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") {
+        return Err(crate::i18n::Msg::new("career.transferBusy", "Finish or stop the night that's on first.").en());
+    }
+    use rand::Rng;
+    let tid: String = (0..16).map(|_| format!("{:x}", rand::thread_rng().gen_range(0..16u8))).collect();
+    mark_used(root, &tid)?;
+    c.extra.insert("transfer".into(), json!(tid));
+    Ok(tid)
+}
+
+/// After the file is made: the career here stops
+pub fn lock_moved(c: &mut Career, tid: &str, at: u64) {
+    c.extra.insert("moved".into(), json!({"at": at, "tid": tid}));
+}
+
+/// A Hardcore career coming in: only from a transfer file whose id this computer hasn't seen
+pub fn accept_import(root: &Path, c: &mut Career, file: &Value) -> Result<(), String> {
+    c.extra.remove("moved");
+    if !hardcore(c) {
+        return Ok(());
+    }
+    if dead(c).is_some() {
+        return Ok(());
+    }
+    let tid = file["transfer"].as_str().unwrap_or_default();
+    let ours = c.extra.get("transfer").and_then(|v| v.as_str()).unwrap_or_default();
+    if tid.is_empty() || tid != ours {
+        return Err(crate::i18n::Msg::new("career.needTransfer", "A Hardcore career moves only with its transfer file.").en());
+    }
+    if used(root).iter().any(|t| t == tid) {
+        return Err(crate::i18n::Msg::new("career.transferUsed", "That transfer file was already used on this computer.").en());
+    }
+    mark_used(root, tid)
+}
+
+// ---- Hardcore: warnings and the clan dying ---------------------------------------------------
+
+fn division(c: &Career) -> String {
+    c.league.as_ref().map(|s| if s.division.is_empty() { "open".to_string() } else { s.division.clone() }).unwrap_or_else(|| "open".into())
+}
+
+/// Your place in the table now (1 the top) and how many clans
+fn place(c: &Career) -> (usize, usize) {
+    let Some(s) = c.league.as_ref() else { return (0, 0) };
+    let table = super::league::standings(&s.clans, &s.fixtures);
+    (table.iter().position(|r| r.clan == c.clan.id).map_or(0, |p| p + 1), table.len())
+}
+
+/// Last in Open the season before (from the history)
+fn last_in_open_before(c: &Career) -> bool {
+    let h = super::ladder::history(c);
+    h.last().is_some_and(|e| e["division"] == "open" && e["place"].as_u64().unwrap_or(0) as usize >= e["clans"].as_u64().unwrap_or(super::world::LEAGUE.len() as u64 + 1) as usize)
+}
+
+/// After each match week's money: the weeks this season, and how many in a row ended broke with
+/// no sponsor
+pub fn after_week(c: &mut Career) {
+    let sponsor = super::money::sponsor(&division(c)).is_some();
+    let broke = c.fund < 0 && !sponsor;
+    let f = fate_mut(c);
+    f["weeks"] = json!(f["weeks"].as_u64().unwrap_or(0) + 1);
+    f["broke"] = json!(if broke { f["broke"].as_u64().unwrap_or(0) + 1 } else { 0 });
+}
+
+/// The warnings showing now (all levels see who wants out; the rest are Hardcore's), as
+/// {key, args}: the page words them, and each goes to #clan once a season
+pub fn warnings(c: &Career) -> Vec<Value> {
+    let mut out = Vec::new();
+    let leaving: Vec<String> = super::people::wants_out(c).iter().filter_map(|id| c.player(id).map(|p| p.name.clone())).collect();
+    if hardcore(c) && dead(c).is_none() {
+        let (p, n) = place(c);
+        let played = c.league.as_ref().map(|s| s.fixtures.iter().filter(|f| f.score.is_some() && (f.a == c.clan.id || f.b == c.clan.id)).count()).unwrap_or(0);
+        if division(c) == "open" && last_in_open_before(c) && n > 0 && p + 1 >= n && played >= 2 {
+            out.push(json!({"key": "relegation", "args": {"place": p, "clans": n}}));
+        }
+        let f = fate(c);
+        if f["broke"].as_u64().unwrap_or(0) > 0 {
+            let fund = if c.fund < 0 { format!("-${}", -c.fund) } else { format!("${}", c.fund) };
+            out.push(json!({"key": "broke", "args": {"weeks": f["broke"], "fund": fund}}));
+        }
+        let missed = super::pace::no_shows(c);
+        if missed > 0 {
+            out.push(json!({"key": "noShows", "args": {"count": missed}}));
+        }
+        let starters = super::people::wants_out(c).iter().filter(|id| c.player(id).is_some_and(|p| !p.bench)).count();
+        if starters >= WALKOUT - 1 {
+            out.push(json!({"key": "walkout", "args": {"names": leaving.join(", "), "count": starters}}));
+        }
+    }
+    if !leaving.is_empty() && !out.iter().any(|w| w["key"] == "walkout") {
+        out.push(json!({"key": "leaving", "args": {"names": leaving.join(", "), "count": leaving.len()}}));
+    }
+    out
+}
+
+/// New warnings into #clan (each once a season)
+pub fn post_warnings(c: &mut Career, night: &str) {
+    let stamp = format!("{}-{}", c.season, c.year);
+    for w in warnings(c) {
+        let key = w["key"].as_str().unwrap_or_default().to_string();
+        if fate(c)["warned"][&key] == json!(stamp) {
+            continue;
+        }
+        let f = fate_mut(c);
+        if !f["warned"].is_object() {
+            f["warned"] = json!({});
+        }
+        f["warned"][&key] = json!(stamp);
+        super::story::say(c, "#clan", "*", &format!("warnings.{key}.irc"), w["args"].clone(), night);
+    }
+}
+
+/// At the end of a season (before the next starts), whether a Hardcore clan dies, and how:
+/// "relegated" (last in Open twice running), "broke" (every match week of the season broke with no
+/// sponsor), "walkout" (three or more of the four who play with you leaving)
+pub fn death(c: &Career, leaving: &[String]) -> Option<&'static str> {
+    if !hardcore(c) || dead(c).is_some() {
+        return None;
+    }
+    let (p, n) = place(c);
+    if division(c) == "open" && n > 0 && p >= n && last_in_open_before(c) {
+        return Some("relegated");
+    }
+    let f = fate(c);
+    let weeks = f["weeks"].as_u64().unwrap_or(0);
+    if weeks >= 4 && f["broke"].as_u64().unwrap_or(0) >= weeks {
+        return Some("broke");
+    }
+    let starters = leaving.iter().filter(|id| c.player(id).is_some_and(|p| !p.bench)).count();
+    if starters >= WALKOUT {
+        return Some("walkout");
+    }
+    None
+}
+
+/// A season's best moments from its nights (kept in the history: past seasons' nights go): the
+/// biggest win, the closest, aces and clutches
+pub fn moments(c: &Career) -> Vec<Value> {
+    let mut out = Vec::new();
+    let done: Vec<&Night> = c.nights.iter().filter(|n| n.state == "done" && n.kind != "tryout").collect();
+    let wins: Vec<(&Night, &Outcome)> = done.iter().filter_map(|n| n.result.as_ref().map(|o| (*n, o))).filter(|(_, o)| o.score[0] > o.score[1]).collect();
+    if let Some((n, o)) = wins.iter().max_by_key(|(_, o)| o.score[0] as i64 - o.score[1] as i64) {
+        out.push(json!({"key": "bigWin", "night": n.id, "vs": c.clan_name(&n.vs), "us": o.score[0], "them": o.score[1], "map": n.map, "recording": o.recording}));
+    }
+    if let Some((n, o)) = wins.iter().filter(|(_, o)| o.score[0] - o.score[1] <= 2).max_by_key(|(_, o)| o.rounds) {
+        out.push(json!({"key": "closeWin", "night": n.id, "vs": c.clan_name(&n.vs), "us": o.score[0], "them": o.score[1], "map": n.map, "recording": o.recording}));
+    }
+    for n in &done {
+        let Some(o) = n.result.as_ref() else { continue };
+        for l in o.teams[0].iter().filter(|l| l.k5 > 0 || l.clutch >= 2) {
+            let name = if l.id == "you" { "you".to_string() } else { l.name.clone() };
+            let key = if l.k5 > 0 { "ace" } else { "clutches" };
+            out.push(json!({"key": key, "night": n.id, "who": name, "count": if l.k5 > 0 { l.k5 } else { l.clutch }, "vs": c.clan_name(&n.vs), "map": n.map, "recording": o.recording}));
+        }
+    }
+    out.truncate(6);
+    out
+}
+
+/// The memorial: how it ended, the record, the players, the moments (every season's)
+pub fn memorial(c: &Career, how: &str, at: u64) -> Value {
+    let hist = super::ladder::history(c);
+    let (mut won, mut lost) = (0u64, 0u64);
+    let mut moments_all: Vec<Value> = Vec::new();
+    let mut best: Option<(usize, u64)> = None;
+    for e in &hist {
+        won += e["won"].as_u64().unwrap_or(0);
+        lost += e["lost"].as_u64().unwrap_or(0);
+        if let Some(m) = e["moments"].as_array() {
+            moments_all.extend(m.iter().cloned());
+        }
+        let d = super::ladder::DIVISIONS.iter().position(|x| e["division"] == *x).unwrap_or(0);
+        let p = e["place"].as_u64().unwrap_or(99);
+        if best.is_none_or(|(bd, bp)| d > bd || (d == bd && p < bp)) {
+            best = Some((d, p));
+        }
+    }
+    // (this season too)
+    if let Some(s) = c.league.as_ref() {
+        let table = super::league::standings(&s.clans, &s.fixtures);
+        if let Some(me) = table.iter().find(|r| r.clan == c.clan.id) {
+            won += me.won as u64;
+            lost += me.lost as u64;
+        }
+    }
+    moments_all.extend(moments(c));
+    let titles = hist.iter().filter(|e| e["ended"] == "champions").count();
+    let players: Vec<Value> = c.players.iter().filter(|p| p.clan == c.clan.id).map(|p| json!({"id": p.id, "name": p.name, "pos": p.pos, "age": p.age, "aim": p.stats.aim})).collect();
+    let (p, n) = place(c);
+    json!({
+        "how": how, "at": at, "season": c.season, "year": c.year, "division": division(c), "place": p, "clans": n,
+        "seasons": hist.len() + 1, "won": won, "lost": lost, "titles": titles,
+        "best": best.map(|(d, p)| json!({"division": super::ladder::DIVISIONS[d], "place": p})),
+        "players": players, "moments": moments_all, "fund": c.fund,
+    })
+}
+
+/// The clan dies: the memorial written, the career closed
+pub fn die(c: &mut Career, how: &str, at: u64) {
+    let m = memorial(c, how, at);
+    fate_mut(c)["dead"] = m;
+}
+
+/// Going on after the clan died, as Standard: the badge gone for good, the memorial kept (as
+/// "fell"), and what killed it put right enough to go on (a debt paid by an old member, the clan
+/// staying in Open). The season then turns as usual.
+pub fn go_on(c: &mut Career) -> Result<String, String> {
+    let Some(d) = dead(c) else { return Err(crate::i18n::Msg::new("career.notDead", "This clan is still alive.").en()) };
+    let how = d["how"].as_str().unwrap_or_default().to_string();
+    let lost = json!({"season": c.season, "year": c.year, "fell": true});
+    let f = fate_mut(c);
+    f["fell"] = d;
+    f.as_object_mut().map(|o| o.remove("dead"));
+    f["lost"] = lost;
+    c.consequences = "standard".into();
+    if how == "broke" {
+        c.fund = 0;
+    }
+    let f = fate_mut(c);
+    f["broke"] = json!(0);
+    Ok(how)
+}
+
+/// A new season: the week counts start again
+pub fn new_season(c: &mut Career) {
+    let f = fate_mut(c);
+    f["weeks"] = json!(0);
+    f["broke"] = json!(0);
+}
+
+/// For the page: the level, the badge, warnings, the memorial, a replay, a transfer lock
+pub fn view(folder: &Path, c: &Career) -> Value {
+    json!({
+        "level": level(c),
+        "levels": LEVELS,
+        "badgeLost": badge_lost(c),
+        "warnings": warnings(c),
+        "dead": dead(c),
+        "fell": fate(c).get("fell").cloned(),
+        "moved": c.extra.get("moved").cloned(),
+        "replay": replayable(folder, c),
+        "startOver": may_start_over(c),
+        "stops": c.next_night().and_then(|n| n.extra.get("stops")).cloned(),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn career(level: &str) -> Career {
+        let mut c = super::super::new_career("c-1", "cstrike", 1);
+        c.consequences = level.into();
+        c
+    }
+
+    fn scratch(name: &str) -> std::path::PathBuf {
+        let d = std::env::temp_dir().join(format!("ls-conseq-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    fn lost(n: &mut Night, us: u32, them: u32) {
+        n.state = "done".into();
+        n.result = Some(Outcome { score: [us, them], rounds: us + them, ..Default::default() });
+    }
+
+    #[test]
+    fn easier_only_and_hardcore_never_later() {
+        let mut c = career("hardcore");
+        assert!(change(&mut c, "standard").unwrap());
+        assert_eq!(level(&c), "standard");
+        assert!(badge_lost(&c).is_some(), "the badge goes for good");
+        assert!(change(&mut c, "hardcore").is_err());
+        assert!(change(&mut c, "relaxed").unwrap());
+        assert!(change(&mut c, "standard").unwrap(), "relaxed and standard both ways");
+        assert!(change(&mut c, "nope").is_err());
+        let mut s = career("");
+        assert_eq!(level(&s), "standard", "careers from before are standard");
+        assert!(!change(&mut s, "standard").unwrap());
+    }
+
+    #[test]
+    fn relaxed_replays_the_last_lost_night_only() {
+        let dir = scratch("replay");
+        let mut c = career("relaxed");
+        let id = c.nights[0].id.clone();
+        keep_before(&dir, &c, &id);
+        let fund = c.fund;
+        lost(&mut c.nights[0], 4, 8);
+        c.fund += 50;
+        c.messages.clear();
+        assert_eq!(replayable(&dir, &c).as_deref(), Some(id.as_str()));
+        let back = replay(&dir, &c, &id).unwrap();
+        assert_eq!(back.nights[0].state, "next");
+        assert_eq!(back.fund, fund, "everything the night changed goes back");
+        assert_eq!(back.nights[0].extra["replays"], 1);
+        assert!(back.messages.iter().any(|m| m.key == "irc.replayScrim"));
+        assert!(replayable(&dir, &back).is_none(), "the copy is used up");
+        // a win isn't replayed
+        keep_before(&dir, &back, &id);
+        let mut w = back.clone();
+        lost(&mut w.nights[0], 9, 3);
+        assert!(replayable(&dir, &w).is_none());
+        // nor on Standard (no copy kept)
+        let mut s = career("standard");
+        keep_before(&dir, &s, &id);
+        assert!(!dir.join(BEFORE).exists());
+        lost(&mut s.nights[0], 1, 9);
+        assert!(replay(&dir, &s, &id).is_err());
+    }
+
+    #[test]
+    fn a_second_stop_on_hardcore_is_a_forfeit() {
+        let mut c = career("hardcore");
+        let id = c.nights[0].id.clone();
+        c.nights[0].how = "play".into();
+        c.nights[0].maxrounds = 30;
+        c.nights[0].so_far = Some(Outcome { score: [9, 3], log: vec![Default::default(); 12], ..Default::default() });
+        assert!(!count_stop(&mut c, &id), "the first is a crash");
+        assert!(count_stop(&mut c, &id), "the second is leaving");
+        let o = forfeit(&c.nights[0]);
+        assert_eq!(o.score, [9, 16]);
+        assert_eq!(o.how, "forfeit");
+        let mut s = career("standard");
+        s.nights[0].how = "play".into();
+        let id = s.nights[0].id.clone();
+        assert!(!count_stop(&mut s, &id) && !count_stop(&mut s, &id), "Standard never forfeits");
+        let mut k = career("hardcore");
+        k.nights[0].how = "skip".into();
+        let id = k.nights[0].id.clone();
+        assert!(!count_stop(&mut k, &id) && !count_stop(&mut k, &id), "a sim stopping isn't leaving");
+    }
+
+    #[test]
+    fn a_transfer_goes_one_way() {
+        let root = scratch("transfer");
+        let mut c = career("hardcore");
+        let tid = transfer(&root, &mut c).unwrap();
+        let file = json!({"format": "lscareer", "transfer": tid, "career": c.clone()});
+        lock_moved(&mut c, &tid, 5);
+        assert!(check_open(&c).is_err(), "locked here");
+        // the file can't come back to this computer
+        let mut back: Career = serde_json::from_value(file["career"].clone()).unwrap();
+        assert!(accept_import(&root, &mut back, &file).is_err());
+        // on another computer it comes in once
+        let other = scratch("transfer-other");
+        let mut there: Career = serde_json::from_value(file["career"].clone()).unwrap();
+        accept_import(&other, &mut there, &file).unwrap();
+        assert!(check_open(&there).is_ok());
+        let mut again: Career = serde_json::from_value(file["career"].clone()).unwrap();
+        assert!(accept_import(&other, &mut again, &file).is_err(), "once");
+        // a Hardcore career without its transfer id doesn't come in
+        let mut plain: Career = serde_json::from_value(file["career"].clone()).unwrap();
+        assert!(accept_import(&scratch("plain"), &mut plain, &json!({"format": "lscareer"})).is_err());
+        // Standard careers move freely, and have no transfer
+        let mut s = career("standard");
+        assert!(transfer(&root, &mut s).is_err());
+        assert!(accept_import(&root, &mut s, &json!({})).is_ok());
+    }
+
+    #[test]
+    fn deaths_need_earning_and_warn_first() {
+        // broke: every match week of the season under zero with no sponsor (Open has none)
+        let mut c = career("hardcore");
+        c.fund = -5;
+        for _ in 0..7 {
+            after_week(&mut c);
+        }
+        assert!(warnings(&c).iter().any(|w| w["key"] == "broke"));
+        assert_eq!(death(&c, &[]), Some("broke"));
+        c.fund = 5;
+        after_week(&mut c);
+        assert_eq!(death(&c, &[]), None, "one good week clears it");
+        // Standard never dies
+        let mut s = career("standard");
+        s.fund = -5;
+        for _ in 0..7 {
+            after_week(&mut s);
+        }
+        assert_eq!(death(&s, &[]), None);
+        assert!(!warnings(&s).iter().any(|w| w["key"] == "broke"));
+        // walkout: three starters
+        let k = career("hardcore");
+        let four: Vec<String> = k.players.iter().filter(|p| p.clan == k.clan.id && !p.bench).map(|p| p.id.clone()).take(3).collect();
+        assert_eq!(death(&k, &four[..2]), None);
+        assert_eq!(death(&k, &four), Some("walkout"));
+    }
+
+    #[test]
+    fn last_in_open_twice_is_the_end() {
+        let mut c = career("hardcore");
+        let s = c.league.as_mut().unwrap();
+        let me = c.clan.id.clone();
+        // every match of yours lost
+        for f in s.fixtures.iter_mut() {
+            f.score = Some(if f.a == me { [0, 16] } else if f.b == me { [16, 0] } else { [16, 14] });
+        }
+        assert_eq!(death(&c, &[]), None, "the first time is a warning");
+        let n = c.league.as_ref().unwrap().clans.len();
+        c.extra.insert("history".into(), json!([{"division": "open", "place": n, "clans": n, "won": 0, "lost": 7}]));
+        assert!(warnings(&c).iter().any(|w| w["key"] == "relegation"));
+        assert_eq!(death(&c, &[]), Some("relegated"));
+    }
+
+    #[test]
+    fn the_memorial_and_going_on() {
+        let mut c = career("hardcore");
+        lost(&mut c.nights[0], 13, 2);
+        c.nights[0].result.as_mut().unwrap().teams[0].push(super::super::save::Line { name: "Celery".into(), id: "celery".into(), k5: 1, ..Default::default() });
+        c.extra.insert("history".into(), json!([{"division": "main", "place": 2, "won": 5, "lost": 2, "ended": "champions", "moments": [{"key": "bigWin"}]}]));
+        die(&mut c, "broke", 9);
+        let d = dead(&c).unwrap();
+        assert_eq!(d["how"], "broke");
+        assert_eq!(d["titles"], 1);
+        assert_eq!(d["best"]["division"], "main");
+        assert!(d["moments"].as_array().unwrap().iter().any(|m| m["key"] == "ace" && m["who"] == "Celery"));
+        assert!(check_open(&c).is_err());
+        c.fund = -30;
+        assert_eq!(go_on(&mut c).unwrap(), "broke");
+        assert!(check_open(&c).is_ok());
+        assert_eq!(level(&c), "standard");
+        assert_eq!(c.fund, 0, "an old member paid the debt");
+        assert!(badge_lost(&c).is_some());
+        assert!(c.extra["fate"]["fell"].is_object(), "the memorial stays");
+    }
+}

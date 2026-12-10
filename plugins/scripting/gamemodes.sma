@@ -596,6 +596,10 @@ public plugin_init()
 	set_task(60.0, "task_autodiff", TASK_AUTODIFF, _, _, "b")
 
 	register_clcmd("gamequick", "cmd_quick")
+	// the Loner-Strike menu: the overlay's controls in the game (fullscreen)
+	register_clcmd("lsmenu", "cmd_lsmenu")
+	register_clcmd("say /lsmenu", "cmd_lsmenu")
+	register_clcmd("say_team /lsmenu", "cmd_lsmenu")
 	register_clcmd("say /q", "cmd_quick")
 	register_clcmd("gm_savepos", "cmd_savepos")
 	register_clcmd("gm_loadpos", "cmd_loadpos")
@@ -714,6 +718,19 @@ public plugin_cfg()
 	}
 	// server.cfg (run after plugin_init) can bring back an old password
 	apply_panel_rcon()
+	// Career's per-night plan file (gm_scrim points the brain at it on a Career night): any other
+	// game, even later in the same game session, plays the map's own plans
+	if (get_cvar_pointer("bot_ls_plans_file") && !ls_career_on())
+		set_cvar_string("bot_ls_plans_file", "")
+	// (and its caller and the person's spot)
+	if (get_cvar_pointer("bot_ls_caller") && !ls_career_on())
+		set_cvar_string("bot_ls_caller", "")
+	if (get_cvar_pointer("bot_ls_you_kind") && !ls_career_on())
+		set_cvar_string("bot_ls_you_kind", "")
+	if (get_cvar_pointer("bot_ls_knows") && !ls_career_on())
+		set_cvar_string("bot_ls_knows", "")
+	if (get_cvar_pointer("bot_ls_dryrun") && !ls_career_on())
+		set_cvar_num("bot_ls_dryrun", 0)
 	if (g_Career)
 	{
 		career_cleanup()
@@ -2540,9 +2557,18 @@ apply_botstyle()
 	apply_botstyle_for(g_Cur, map, true)
 }
 
+// A Career match from the app: +localinfo ls_career <match id> on the command line, and its
+// players' file there (BotProfile_Career.db). Not CZ's own Career (g_Career, Tour of Duty).
+bool:ls_career_on()
+{
+	new career[48]
+	get_localinfo("ls_career", career, charsmax(career))
+	return career[0] && file_exists("BotProfile_Career.db", true)
+}
+
 apply_botstyle_for(mode, const map[], bool:presets)
 {
-	if (!get_cvar_pointer("gm_botstyle") || g_Career)
+	if (!get_cvar_pointer("gm_botstyle") || g_Career || ls_career_on())
 		return
 	// a map with a preset switches to its mode as it loads
 	if (presets && presets_enabled())
@@ -2583,6 +2609,13 @@ bool:botstyle_file(st, mode, const map[], file[], len)
 // roster (Classic when that file is missing)
 wanted_profile(mode, const map[], out[], len)
 {
+	// a Career match (the app starts it with +localinfo ls_career <match id>): its own players,
+	// named in BotProfile_Career.db, whatever the bot style says
+	if (ls_career_on())
+	{
+		copy(out, len, "BotProfile_Career.db")
+		return
+	}
 	if (get_cvar_pointer("gm_botstyle"))
 	{
 		new s = find_setting("gm_botstyle")
@@ -5193,10 +5226,12 @@ public srv_status()
 	if (!f)
 		return PLUGIN_HANDLED
 
-	fprintf(f, "{^"t^":^"state^",^"learn^":%d,^"learnstep^":^"%s^",^"mode^":^"%s^",^"map^":^"%s^",^"nav^":%d,^"career^":%d,^"navbatch^":%d,^"navleft^":%d,^"bots^":%d,^"quota^":%d,^"humans^":%d,^"maxplayers^":%d,^"timeleft^":%d,^"presets^":%d,^"addons_pending^":%d,^"version^":^"%s^",^"crashmap^":^"%s^",^"preset^":^"%s^",^"peaceful^":%d,^"paused^":%d,^"recording^":%d,^"timelimit^":%d,^"rounds_t^":%d,^"rounds_ct^":%d,^"nextmap^":^"%s^",^"safemode^":^"%s^"}^n",
+	fprintf(f, "{^"t^":^"state^",^"learn^":%d,^"learnstep^":^"%s^",^"mode^":^"%s^",^"map^":^"%s^",^"nav^":%d,^"career^":%d,^"navbatch^":%d,^"navleft^":%d,^"bots^":%d,^"quota^":%d,^"humans^":%d,^"maxplayers^":%d,^"timeleft^":%d,^"presets^":%d,^"addons_pending^":%d,^"version^":^"%s^",^"crashmap^":^"%s^",^"preset^":^"%s^",^"peaceful^":%d,^"paused^":%d,^"recording^":%d,^"timelimit^":%d,^"rounds_t^":%d,^"rounds_ct^":%d,^"nextmap^":^"%s^",^"safemode^":^"%s^",^"lsc^":%d}^n",
 		g_LearnPct, g_LearnStep, g_ModeId[g_Cur], map, has_nav(map), g_Career, navbatch_active(), navbatch_active() ? navqueue_count() : 0,
 		get_playersnum_ex(GetPlayers_ExcludeHuman), bot_quota_target(), get_playersnum_ex(GetPlayers_ExcludeBots), MaxClients,
-		get_timeleft(), presets_enabled(), addons_pending(), VERSION, g_CrashMap, pesc, get_cvar_num("bot_zombie"), g_Paused, g_Recording, get_cvar_num("mp_timelimit"), g_RoundsT, g_RoundsCT, next_map_name(), safe_note())
+		get_timeleft(), presets_enabled(), addons_pending(), VERSION, g_CrashMap, pesc, get_cvar_num("bot_zombie"), g_Paused, g_Recording, get_cvar_num("mp_timelimit"), g_RoundsT, g_RoundsCT, next_map_name(), safe_note(),
+		// (a Career night is on: gm_scrim says so; the app locks Play's controls)
+		get_cvar_pointer("gm_scrim_career") ? get_cvar_num("gm_scrim_career") : 0)
 
 	for (new i = 0; i < g_ModeCount; i++)
 	{
@@ -5450,7 +5485,7 @@ public task_pause_check()
 	set_cvar_num("pausable", 0)
 }
 
-// gm_do <addtime|endround|money|heal|demo>: one-click actions for the host
+// gm_do <addtime|endround|money|heal|votemap|demo>: one-click actions for the host
 public srv_do()
 {
 	status_stale()
@@ -5481,6 +5516,11 @@ public srv_do()
 	{
 		cs_set_user_money(host, max(get_cvar_num("mp_maxmoney"), 16000))
 		gm_print(host, "GM_MONEY_TOPPED")
+	}
+	else if (equal(arg, "votemap") && host)
+	{
+		// (the overlay's map Vote: the same map vote menu as F4's, on the host's screen)
+		client_cmd(host, "amx_votemapmenu")
 	}
 	else if (equal(arg, "heal") && host && is_user_alive(host))
 	{
@@ -6388,6 +6428,187 @@ bool:grid_allows(id, const cvar[])
 bool:mode_vote_here()
 {
 	return is_plugin_loaded("gm_pubserver.amxx", true) != -1
+}
+
+// ---------------------------------------------------------------------------
+// The Loner-Strike menu (say /lsmenu, a key bound to lsmenu, or /overlay with the app's menu setting): the overlay's controls inside the
+// game, for true fullscreen where the overlay window can't show (the app's Overlay page). A
+// Career night: a timeout and orders; mode, map and bots are the league's.
+// ---------------------------------------------------------------------------
+
+new const LS_ORDERS[][] = { "follow me", "wait here", "go b", "save your gun", "drop me an awp" }
+new const LS_ORDER_KEYS[][] = { "GM_LS_ORDER_FOLLOW", "GM_LS_ORDER_HOLD", "GM_LS_ORDER_GOB", "GM_LS_ORDER_SAVE", "GM_LS_ORDER_AWP" }
+
+public cmd_lsmenu(id)
+{
+	if (has_access(id))
+		show_lsmenu(id)
+	return PLUGIN_HANDLED
+}
+
+bool:ls_night()
+{
+	return get_cvar_pointer("gm_scrim_career") && get_cvar_num("gm_scrim_career") != 0
+}
+
+show_lsmenu(id)
+{
+	new bool:night = ls_night() || g_Career
+	new menu = gm_menu(fmt("%L", id, night ? "GM_LS_TITLE_CAREER" : "GM_LS_TITLE"), "lsmenu_handler")
+	if (night)
+	{
+		menu_additem(menu, fmt("%L", id, "GM_LS_TIMEOUT"), "timeout")
+		menu_additem(menu, fmt("%L", id, "GM_LS_ORDERS"), "orders")
+		menu_additem(menu, fmt("\d%L", id, "GM_LS_BOTS_LOCKED"), "locked")
+		menu_additem(menu, fmt("\d%L", id, "GM_LS_MAP_LOCKED"), "locked")
+		menu_addtext(menu, fmt("%L", id, "GM_LS_CALLS_HINT"), 0)
+	}
+	else
+	{
+		new s = find_setting("bot_difficulty")
+		menu_additem(menu, fmt("%L", id, "GM_LS_MODE", mode_shown(id, g_Cur)), "mode")
+		menu_additem(menu, fmt("%L", id, "GM_LS_MAP"), "map")
+		menu_additem(menu, fmt("%L", id, "GM_LS_BOTS", get_playersnum_ex(GetPlayers_ExcludeHuman)), "bots")
+		if (s >= 0)
+			menu_additem(menu, fmt("%L", id, "GM_LS_DIFF", diff_name(id, get_cvar_num("bot_difficulty"))), "diff")
+		if (find_setting("gm_botstyle") >= 0)
+			menu_additem(menu, fmt("%L", id, "GM_LS_STYLE"), "style")
+		menu_additem(menu, fmt("%L", id, "GM_LS_ORDERS"), "orders")
+		menu_additem(menu, fmt("%L", id, "GM_LS_VOTE"), "vote")
+	}
+	menu_nav(menu, id, "GM_MENU_MORE", "GM_MENU_EXIT_LS", 0, 0)
+	menu_display(id, menu)
+}
+
+public lsmenu_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		return PLUGIN_HANDLED
+	}
+	new info[16]
+	get_info(menu, item, info, charsmax(info))
+	menu_destroy(menu)
+	if (!can_match(id))
+		return PLUGIN_HANDLED
+	new bool:night = ls_night() || g_Career
+	if (equal(info, "orders"))         show_lsorders(id)
+	else if (equal(info, "timeout"))   server_cmd("gm_scrim timeout")
+	else if (equal(info, "locked"))
+	{
+		gm_print(id, "GM_LS_LOCKED")
+		show_lsmenu(id)
+	}
+	else if (night)                    show_lsmenu(id)
+	else if (equal(info, "mode"))      show_modes(id)
+	else if (equal(info, "map"))
+	{
+		g_PickMode[id] = -1
+		show_map_root(id)
+	}
+	else if (equal(info, "bots"))      show_settings(id, CAT_BOT, 0)
+	else if (equal(info, "diff"))      show_lspick(id, find_setting("bot_difficulty"))
+	else if (equal(info, "style"))     show_lspick(id, find_setting("gm_botstyle"))
+	else if (equal(info, "vote"))
+	{
+		new menu2 = gm_menu(fmt("%L", id, "GM_LS_VOTE_TITLE"), "lsvote_handler")
+		menu_additem(menu2, fmt("%L", id, "GM_QUICK_VOTEMAP"), "votemap")
+		if (mode_vote_here())
+			menu_additem(menu2, fmt("%L", id, "GM_QUICK_VOTEMODE"), "votemode")
+		menu_nav(menu2, id)
+		menu_display(id, menu2)
+	}
+	return PLUGIN_HANDLED
+}
+
+public lsvote_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		if (is_user_connected(id))
+			show_lsmenu(id)
+		return PLUGIN_HANDLED
+	}
+	new info[16]
+	get_info(menu, item, info, charsmax(info))
+	menu_destroy(menu)
+	if (can_match(id))
+		client_cmd(id, equal(info, "votemap") ? "amx_votemapmenu" : "gm_votemode")
+	return PLUGIN_HANDLED
+}
+
+// one setting's values to pick from (bot difficulty, bot style)
+show_lspick(id, s)
+{
+	if (s < 0)
+		return
+	new svals[256], slabels[640], sname[48], cur[40], val[40], label[48]
+	get_cvar_string(SETTINGS[s][SD_Cvar], cur, charsmax(cur))
+	setting_choices(s, svals, charsmax(svals), slabels, charsmax(slabels))
+	setting_lang(id, s, svals, sname, charsmax(sname), slabels, charsmax(slabels))
+	new menu = gm_menu(fmt("\y%s", sname), "lspick_handler")
+	for (new i = 0; i < 32; i++)
+	{
+		nth_token(svals, i, val, charsmax(val))
+		if (!val[0])
+			break
+		value_label(svals, slabels, val, label, charsmax(label))
+		menu_additem(menu, equal(val, cur) ? fmt("%s \y*", label) : label, fmt("%d %s", s, val))
+	}
+	menu_nav(menu, id)
+	menu_display(id, menu)
+}
+
+public lspick_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		if (is_user_connected(id))
+			show_lsmenu(id)
+		return PLUGIN_HANDLED
+	}
+	new info[48], ss[8], val[40]
+	get_info(menu, item, info, charsmax(info))
+	menu_destroy(menu)
+	if (!can_match(id))
+		return PLUGIN_HANDLED
+	parse(info, ss, charsmax(ss), val, charsmax(val))
+	new s = str_to_num(ss)
+	if (s >= 0 && s < sizeof SETTINGS)
+		do_set(id, s, val)
+	show_lsmenu(id)
+	return PLUGIN_HANDLED
+}
+
+// orders to your bots: said for you in team chat, in the words they understand (gm_botchat)
+show_lsorders(id)
+{
+	new menu = gm_menu(fmt("%L", id, "GM_LS_ORDERS_TITLE"), "lsorders_handler")
+	for (new i = 0; i < sizeof LS_ORDERS; i++)
+		menu_additem(menu, fmt("%L", id, LS_ORDER_KEYS[i]), fmt("%d", i))
+	menu_nav(menu, id)
+	menu_display(id, menu)
+}
+
+public lsorders_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		if (is_user_connected(id))
+			show_lsmenu(id)
+		return PLUGIN_HANDLED
+	}
+	new info[8]
+	get_info(menu, item, info, charsmax(info))
+	menu_destroy(menu)
+	new i = str_to_num(info)
+	if (i >= 0 && i < sizeof LS_ORDERS && is_user_connected(id))
+		engclient_cmd(id, "say_team", LS_ORDERS[i])
+	return PLUGIN_HANDLED
 }
 
 // What F4 item each role may use (show_quick shows the same): Moderators and up keep the game

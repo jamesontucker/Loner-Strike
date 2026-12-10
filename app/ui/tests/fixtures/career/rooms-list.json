@@ -1,0 +1,265 @@
+{
+  "careers": [
+    {
+      "badgeLost": false,
+      "clan": "Basement Heroes",
+      "consequences": "standard",
+      "dead": null,
+      "game": "cstrike",
+      "id": "c-20430-1",
+      "losses": 1,
+      "moved": false,
+      "name": "Basement Heroes",
+      "nights": 7,
+      "pace": "own",
+      "played": 1796853825,
+      "season": "spring",
+      "tag": "bH",
+      "week": 5,
+      "wins": 3,
+      "year": 2004,
+      "card": {
+        "league": {
+          "name": "Dial Tone League",
+          "division": "open"
+        },
+        "place": 2,
+        "clans": 8,
+        "next": [
+          {
+            "kind": "scrim",
+            "vs": "Sauna Rush",
+            "map": "de_parkade",
+            "at": null
+          },
+          {
+            "kind": "match",
+            "vs": "Night Shift",
+            "map": "de_parkade",
+            "at": null
+          }
+        ],
+        "waiting": 2,
+        "role": {
+          "kind": "player",
+          "pos": "anchor",
+          "caller": "Celery"
+        },
+        "seed": "c-20430-1",
+        "rivals": "normal",
+        "mb": 1843.2,
+        "keep": 10,
+        "cap_mb": 2000,
+        "warnings": [],
+        "since": {
+          "season": "spring",
+          "year": 2004
+        },
+        "takeover": false,
+        "region": "us"
+      }
+    },
+    {
+      "badgeLost": false,
+      "clan": "Night Shift",
+      "consequences": "hardcore",
+      "dead": null,
+      "game": "cstrike",
+      "id": "c-20430-2",
+      "losses": 19,
+      "moved": false,
+      "name": "Night Shift",
+      "nights": 0,
+      "pace": "realtime",
+      "played": 1796253825,
+      "season": "winter",
+      "tag": "NS",
+      "week": 3,
+      "wins": 41,
+      "year": 2005,
+      "card": {
+        "league": {
+          "name": "Dial Tone League",
+          "division": "main"
+        },
+        "place": 3,
+        "clans": 8,
+        "next": [
+          {
+            "kind": "match",
+            "vs": "Last Bullet",
+            "map": "de_ferry",
+            "at": 1797000000
+          }
+        ],
+        "waiting": 0,
+        "role": {
+          "kind": "coach",
+          "pos": "anchor",
+          "caller": "clamp"
+        },
+        "seed": "c-20430-2",
+        "rivals": "normal",
+        "mb": 3174.4,
+        "keep": 20,
+        "cap_mb": 5000,
+        "warnings": [
+          {
+            "key": "leaving",
+            "args": {
+              "names": "clamp, kevin",
+              "count": 2
+            }
+          }
+        ],
+        "since": {
+          "season": "spring",
+          "year": 2004
+        },
+        "takeover": true,
+        "region": "us"
+      }
+    },
+    {
+      "badgeLost": false,
+      "clan": "Midnight Mice",
+      "consequences": "relaxed",
+      "dead": null,
+      "game": "czero",
+      "id": "c-20430-3",
+      "losses": 3,
+      "moved": false,
+      "name": "Midnight Mice",
+      "nights": 0,
+      "pace": "own",
+      "played": 1795000000,
+      "season": "summer",
+      "tag": "MM",
+      "week": 2,
+      "wins": 5,
+      "year": 2004,
+      "card": {
+        "league": {
+          "name": "Dial Tone League",
+          "division": "open"
+        },
+        "place": 4,
+        "clans": 8,
+        "next": [
+          {
+            "kind": "scrim",
+            "vs": "Sauna Rush",
+            "map": "de_parkade",
+            "at": null
+          },
+          {
+            "kind": "match",
+            "vs": "Night Shift",
+            "map": "de_parkade",
+            "at": null
+          }
+        ],
+        "waiting": 1,
+        "role": {
+          "kind": "player",
+          "pos": "entry",
+          "caller": "you"
+        },
+        "seed": "c-20430-3",
+        "rivals": "normal",
+        "mb": 420,
+        "keep": 10,
+        "cap_mb": 500,
+        "warnings": [],
+        "since": {
+          "season": "spring",
+          "year": 2004
+        },
+        "takeover": false,
+        "region": "fi"
+      }
+    },
+    {
+      "badgeLost": true,
+      "clan": "Free Pizza",
+      "consequences": "standard",
+      "dead": null,
+      "game": "cstrike",
+      "id": "c-20430-4",
+      "losses": 61,
+      "moved": false,
+      "name": "Free Pizza",
+      "nights": 0,
+      "pace": "own",
+      "played": 1793000000,
+      "season": "fall",
+      "tag": "FP",
+      "week": 7,
+      "wins": 88,
+      "year": 2006,
+      "card": {
+        "league": {
+          "name": "Dial Tone League",
+          "division": "premier"
+        },
+        "place": 1,
+        "clans": 8,
+        "next": [
+          {
+            "kind": "scrim",
+            "vs": "Sauna Rush",
+            "map": "de_parkade",
+            "at": null
+          },
+          {
+            "kind": "match",
+            "vs": "Night Shift",
+            "map": "de_parkade",
+            "at": null
+          }
+        ],
+        "waiting": 0,
+        "role": {
+          "kind": "player",
+          "pos": "lurk",
+          "caller": "you"
+        },
+        "seed": "c-20430-4",
+        "rivals": "normal",
+        "mb": 6553.6,
+        "keep": 5,
+        "cap_mb": 8000,
+        "warnings": [],
+        "since": {
+          "season": "spring",
+          "year": 2004
+        },
+        "takeover": false,
+        "region": "us"
+      }
+    },
+    {
+      "badgeLost": false,
+      "clan": "Basement Heroes",
+      "consequences": "hardcore",
+      "dead": {
+        "how": "walkout",
+        "season": "summer",
+        "year": 2004
+      },
+      "game": "cstrike",
+      "id": "c-20430-5",
+      "losses": 0,
+      "moved": false,
+      "name": "Basement Heroes",
+      "nights": 0,
+      "pace": "own",
+      "played": 1796853825,
+      "season": "summer",
+      "tag": "bH",
+      "week": 1,
+      "wins": 0,
+      "year": 2004
+    }
+  ]
+}

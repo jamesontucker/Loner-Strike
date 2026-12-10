@@ -1,0 +1,230 @@
+// The overlay (mockup v5 18-21): the Career page's Overlay page (OverlayTab.tsx), and the overlay
+// window itself (/?overlay=1, LiveOverlay.tsx) over a normal game and over a Career night.
+// LS_SHOTS=<folder>: also takes a picture of each state.
+import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { MAPS, open, shot as picture } from "./app-fakes";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
+const shot = (page: Page, name: string) => picture(page, `career-overlay-${name}`);
+const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+/** nothing on this page runs past the window's edge (the Career top bar is the shell's) */
+const pageFits = (page: Page) => page.evaluate(() => [...document.querySelectorAll(".ovpage *")].every((e) => e.getBoundingClientRect().right <= window.innerWidth + 1));
+
+/** Career's answers (a list and one view), the overlay's settings, the phone page, game commands */
+function fakes(viewName: string, posts: [string, unknown][] = []) {
+  const view = fixture(viewName);
+  const settings = { borderless: false, menu: true };
+  let phone = { enabled: false };
+  return {
+    posts,
+    handle: (path: string, post: boolean, body: unknown) => {
+      // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
+      if (path === "/api/career") return fixture("list");
+      if (path.startsWith("/api/career/")) return path.endsWith("/call") ? { ok: true } : view;
+      if (path === "/api/app/overlay/settings") return post ? Object.assign(settings, body) : settings;
+      if (path === "/api/app/phone") return post ? (phone = { enabled: (body as { enabled: boolean }).enabled }) : phone;
+      if (path === "/api/app/overlay") return { ok: true, open: true };
+      if (path === "/api/cmd") return { ok: true, output: [] };
+      if (path === "/api/scrim/action") return { ok: true };
+      if (path === "/api/admins/kick") return { ok: true };
+      return undefined;
+    },
+  };
+}
+
+const BOTS = ["Fudge", "Kevin", "xX_sn1per_Xx", "grandpa_joe"].map((name, i) => ({ uid: 10 + i, name, team: i % 2 ? "CT" : "T", bot: 1, alive: 1, hp: 100, armor: 0, money: 800, frags: [12, 3, 9, 7][i], deaths: 2, god: 0, noclip: 0, frozen: 0, host: 0 }));
+const ME = { uid: 2, name: "you", team: "CT", bot: 0, alive: 1, hp: 100, armor: 100, money: 4750, frags: 4, deaths: 1, god: 0, noclip: 0, frozen: 0, host: 1 };
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("ls.career.inside", "1");
+    localStorage.setItem("ls.career.tab", "overlay");
+  });
+});
+
+test("the Overlay page: a normal game, the window on top, the panel's Game tab and the settings for the whole app", async ({ page }) => {
+  const f = fakes("calling");
+  const { errors } = await open(page, { section: "career", handle: f.handle });
+  const pg = page.locator(".ovpage");
+  await expect(pg.getByRole("heading", { name: "The overlay", level: 2 })).toBeVisible();
+  await expect(pg.getByRole("button", { name: /A normal game/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(pg.getByRole("button", { name: /Window on top/ })).toHaveAttribute("aria-pressed", "true");
+  const panel = pg.locator(".ovover .ovp");
+  await expect(panel.getByRole("tab")).toHaveText(["Game", "Bots", "Orders", "Maps"]);
+  await expect(panel.getByRole("tab", { name: "Game" })).toHaveAttribute("aria-selected", "true");
+  await expect(panel.locator(".ovd")).toContainText("de_dust2");
+  await expect(panel.getByRole("button", { name: "Hard" })).toHaveAttribute("aria-pressed", "true");
+  await panel.getByRole("button", { name: "One bot more" }).click();
+  await expect(panel.locator(".ovrow b")).toHaveText("10");
+  await panel.getByRole("button", { name: "One bot fewer" }).click();
+  // the box: what it does, where it works, the settings (whole app)
+  const box = pg.locator(".ovs");
+  await expect(box.getByRole("heading", { name: "Window on top" })).toBeVisible();
+  await expect(box).toContainText("for the whole app");
+  const menuKey = box.getByRole("button", { name: /menu key in the game/ });
+  await expect(menuKey).toHaveAttribute("aria-pressed", "true");
+  await box.getByRole("button", { name: /Start the game as a borderless window/ }).click();
+  await expect.poll(() => f.posts.find(([p]) => p === "/api/app/overlay/settings")?.[1]).toEqual({ borderless: true });
+  await expect(box.getByRole("button", { name: /Start the game as a borderless window/ })).toHaveAttribute("aria-pressed", "true");
+  await box.getByRole("button", { name: /Phone page/ }).click();
+  await expect.poll(() => f.posts.find(([p]) => p === "/api/app/phone")?.[1]).toEqual({ enabled: true });
+  await box.getByRole("button", { name: /Start the game as a borderless window/ }).click();
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "18-normal");
+  // the other tabs
+  await panel.getByRole("tab", { name: "Bots" }).click();
+  await expect(panel.locator(".ovl li")).toHaveCount(4);
+  await expect(panel.getByRole("button", { name: "Add a bot" })).toBeVisible();
+  await panel.getByRole("tab", { name: "Orders" }).click();
+  await expect(panel.locator(".ovb button")).toHaveText(["Follow me", "Hold here", "Go B", "Save", "Drop me an AWP"]);
+  await panel.getByRole("tab", { name: "Maps" }).click();
+  await expect(panel.locator(".ovl")).toContainText("Next: de_inferno");
+  // Open the overlay (the real window)
+  await box.getByRole("button", { name: "Open the overlay" }).click();
+  await expect.poll(() => f.posts.find(([p]) => p === "/api/app/overlay")?.[1]).toEqual({ on: true });
+  expect(errors).toEqual([]);
+});
+
+test("the Overlay page: a Career match adds the Career tab, and mode, map and bots are locked", async ({ page }) => {
+  const f = fakes("calling");
+  await open(page, { section: "career", handle: f.handle });
+  const pg = page.locator(".ovpage");
+  await pg.getByRole("button", { name: /A Career match/ }).click();
+  const panel = pg.locator(".ovover .ovp");
+  await expect(panel.getByRole("tab")).toHaveText(["Career", "Game", "Bots", "Orders", "Maps"]);
+  await expect(panel.getByRole("tab", { name: "Career" })).toHaveAttribute("aria-selected", "true");
+  await expect(panel.locator(".ovsc")).toContainText("9 : 7");
+  await expect(panel).toContainText("Round 17, second half, you are T");
+  await expect(panel.getByRole("button", { name: "Timeout (1 left)" })).toBeVisible();
+  await expect(pg.locator(".ovhmsg")).toContainText("Celery: you hold mid doors");
+  await shot(page, "19-career");
+  await panel.getByRole("tab", { name: "Game" }).click();
+  await expect(panel.getByRole("button", { name: "Switch…" })).toBeDisabled();
+  await expect(panel.getByRole("button", { name: "Change…" })).toBeDisabled();
+  await expect(panel.getByRole("button", { name: "One bot more" })).toBeDisabled();
+  await expect(panel).toContainText("Locked by the league for this match.");
+  await expect(panel).toContainText("Match (league rules)");
+});
+
+test("the Overlay page: the in-game menu and the phone, both cases", async ({ page }) => {
+  const f = fakes("calling");
+  await open(page, { section: "career", handle: f.handle });
+  const pg = page.locator(".ovpage");
+  await pg.getByRole("button", { name: /In-game menu/ }).click();
+  const menu = pg.locator(".amx");
+  await expect(menu).toContainText("1. Game mode (Classic)");
+  await expect(menu).toContainText("7. Vote");
+  await expect(menu).toContainText("0. Exit");
+  await expect(pg.locator(".ovs h2")).toHaveText("In-game menu");
+  await shot(page, "20-menu");
+  await pg.getByRole("button", { name: /A Career match/ }).click();
+  await expect(menu).toContainText(/Strike: Career/);
+  await expect(menu).toContainText("Map (locked)");
+  await pg.getByRole("button", { name: /A normal game/ }).click();
+  await pg.getByRole("button", { name: /Phone/ }).first().click();
+  const phone = pg.locator(".ovphone-in .phn");
+  await expect(phone).toContainText("Classic on de_dust2");
+  await expect(phone).toContainText("Bots 9");
+  await expect(pg.locator(".ovs h2")).toHaveText("Phone");
+  await shot(page, "21-phone");
+  await pg.getByRole("button", { name: /A Career match/ }).click();
+  await expect(phone.locator(".ovsc")).toContainText("9 : 7");
+});
+
+test("the Overlay page on a phone: the panel and the phone below the picture, full size", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const f = fakes("calling");
+  await open(page, { section: "career", handle: f.handle });
+  const pg = page.locator(".ovpage");
+  await expect(pg.locator(".ovover .ovp")).toBeHidden();
+  const below = pg.locator(".ovpm .ovp");
+  await expect(below).toBeVisible();
+  const box = await below.boundingBox();
+  expect(box!.width).toBeGreaterThan(300);
+  await shot(page, "18-normal");
+  expect(await pageFits(page)).toBe(true);
+  await pg.getByRole("button", { name: /A Career match/ }).click();
+  await expect(below.getByRole("tab", { name: "Career" })).toHaveAttribute("aria-selected", "true");
+  await shot(page, "19-career");
+  await pg.getByRole("button", { name: /A normal game/ }).click();
+  await pg.getByRole("button", { name: /In-game menu/ }).click();
+  await expect(pg.locator(".amx")).toBeVisible();
+  await shot(page, "20-menu");
+  await pg.getByRole("button", { name: /Phone/ }).first().click();
+  await expect(pg.locator(".phm .phn")).toBeVisible();
+  expect(await pageFits(page)).toBe(true);
+  await shot(page, "21-phone");
+});
+
+test("the overlay window over a normal game: the panel, its commands go to the game", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const f = fakes("fresh");
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", live: true, maps: MAPS, players: [ME, ...BOTS], handle: f.handle, posts, query: "overlay=1" });
+  await expect(page.locator(".overlay-bar")).toBeVisible();
+  const panel = page.locator(".ovwin .ovp");
+  await expect(panel.getByRole("tab")).toHaveText(["Game", "Bots", "Orders", "Maps"]);
+  await expect(panel.locator(".ovd")).toContainText("Classic");
+  await expect(panel.locator(".ovd")).toContainText("de_dust2");
+  await expect(panel.locator(".ovrow b")).toHaveText("9");
+  await shot(page, "window-normal");
+  const cmds = () => posts.filter(([p]) => p === "/api/cmd").map(([, b]) => b);
+  await panel.getByRole("button", { name: "Expert" }).click();
+  await expect.poll(cmds).toContainEqual({ cmd: "gm_set", args: ["bot_difficulty", "3"] });
+  await panel.getByRole("button", { name: "One bot more" }).click();
+  await expect.poll(cmds).toContainEqual({ cmd: "gm_bots", args: ["count", "10"] });
+  await panel.getByRole("button", { name: "Switch…" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "Deathmatch" }).click();
+  await expect.poll(cmds).toContainEqual({ cmd: "gm_mode", args: ["csdm"] });
+  await panel.getByRole("tab", { name: "Bots" }).click();
+  await expect(panel.locator(".ovl li").first()).toContainText("Fudge, 12 kills");
+  await panel.getByRole("button", { name: "Kick" }).first().click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/admins/kick")?.[1]).toEqual({ uid: 10, reason: "" });
+  await panel.getByRole("tab", { name: "Orders" }).click();
+  await panel.getByRole("button", { name: "Hold here" }).click();
+  await expect.poll(cmds).toContainEqual({ cmd: "gm_order", args: ["2", "hold"] });
+  await expect(page.getByText("Order sent: Hold here")).toBeVisible();
+  await panel.getByRole("tab", { name: "Maps" }).click();
+  await panel.getByRole("button", { name: "Vote" }).click();
+  await expect.poll(cmds).toContainEqual({ cmd: "gm_do", args: ["votemap"] });
+  expect(await noSideScroll(page)).toBe(true);
+  // the whole app is a click away, and back
+  await page.locator(".overlay-bar").getByRole("button", { name: "Full app" }).click();
+  await expect(page.locator(".ovwin")).toHaveCount(0);
+  await page.locator(".overlay-bar").getByRole("button", { name: "Panel" }).click();
+  await expect(page.locator(".ovwin")).toBeVisible();
+});
+
+test("the overlay window over a Career night: the Career tab first, the league's locks, a timeout", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const f = fakes("calling");
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", live: true, maps: MAPS, players: [ME, ...BOTS], state: { lsc: 1 }, handle: f.handle, posts, query: "overlay=1" });
+  const panel = page.locator(".ovwin .ovp");
+  await expect(panel.getByRole("tab")).toHaveText(["Career", "Game", "Bots", "Orders", "Maps"]);
+  await expect(panel.getByRole("tab", { name: "Career" })).toHaveAttribute("aria-selected", "true");
+  await expect(panel.locator(".ovsc")).toContainText("4 : 3");
+  await expect(panel).toContainText("Round 8, second half");
+  await expect(panel.locator(".ovd")).toContainText("Celery");
+  await shot(page, "window-career");
+  await panel.getByRole("button", { name: "Timeout" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/scrim/action")?.[1]).toEqual({ action: "timeout" });
+  // suggest a plan to the caller: the Career page's call box
+  await panel.getByRole("button", { name: "Suggest a plan" }).click();
+  await panel.getByRole("combobox", { name: "Plan" }).fill("Rush B");
+  await panel.getByRole("button", { name: "Suggest it to Celery" }).click();
+  await expect.poll(() => posts.find(([p]) => p.endsWith("/call"))?.[1]).toMatchObject({ how: "suggest", plan: "Rush B" });
+  await panel.getByRole("tab", { name: "Game" }).click();
+  await expect(panel.getByRole("button", { name: "Switch…" })).toBeDisabled();
+  await expect(panel.getByRole("button", { name: "One bot more" })).toBeDisabled();
+  await expect(panel).toContainText("Locked by the league for this match.");
+  await panel.getByRole("tab", { name: "Bots" }).click();
+  await expect(panel).toContainText("League match: no adding or kicking.");
+  await expect(panel.getByRole("button", { name: "Kick" })).toHaveCount(0);
+  await shot(page, "window-career-game");
+});

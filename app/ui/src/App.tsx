@@ -44,11 +44,17 @@ const GetMore = lazyPage(() => import("./views/GetMore").then((m) => ({ default:
 const MySkins = lazyPage(() => import("./views/GetMore").then((m) => ({ default: m.MySkins })));
 // (three.js comes with it, in its own chunks: never imported from here)
 const Tools = lazyPage(() => import("./views/tools/Tools"));
+// 2.0.0: Career (run a clan; its nights are real matches)
+const Career = lazyPage(() => import("./views/career/Career"));
+// the overlay window's panel (views/overlay)
+const LiveOverlay = lazyPage(() => import("./views/overlay/LiveOverlay"));
 
 // Your own game's pages, grouped like a server's tabs (Game, People), then the rest.
 // ⌘1-⌘9 follow this order.
 // (names: nav.json section.<id>, group.<group>)
-const NAV: { id: Section; icon: string; group?: string; live?: boolean }[] = [
+const NAV: { id: Section; icon: string; group?: string; live?: boolean; sub?: string }[] = [
+  // Career is its own place, first: the main starting page (CAREER-PLAN.md, the name)
+  { id: "career", icon: "career", sub: "career:subtitle" },
   { id: "play", icon: "play", group: "game" },
   { id: "bots", icon: "bots", live: true },
   { id: "match", icon: "rules", live: true },
@@ -78,20 +84,91 @@ const NAV: { id: Section; icon: string; group?: string; live?: boolean }[] = [
 
 applyScale(savedScale());
 
+/** The overlay (overlay.rs): this page in Loner-Strike's own always-on-top window over the game */
+export const OVERLAY = new URLSearchParams(location.search).has("overlay");
+if (OVERLAY) document.documentElement.classList.add("overlay");
+
+/** The overlay window shows its panel, or the whole app (compact) when asked */
+function savedFull() {
+  try {
+    return localStorage.getItem("ls.overlay.full") === "1";
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  const [full, setFullState] = useState(savedFull);
+  const setFull = (v: boolean) => {
+    try {
+      localStorage.setItem("ls.overlay.full", v ? "1" : "");
+    } catch {
+      /* private window */
+    }
+    setFullState(v);
+  };
   return (
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <ConfirmProvider>
-          <Shell />
+          {OVERLAY && <OverlayBar full={full} setFull={setFull} />}
+          {OVERLAY && !full ? (
+            <Suspense fallback={null}>
+              <LiveOverlay />
+            </Suspense>
+          ) : (
+            <Shell />
+          )}
           {/* 1.2: unsaved work in a tool is asked about before the app quits */}
           {ON_THIS_COMPUTER && <QuitGuard />}
           {/* one radio for the whole app, setup included: what's playing carries on from
               setup into the panel (on this computer; phones control the game, not music) */}
-          {ON_THIS_COMPUTER && <Radio />}
+          {ON_THIS_COMPUTER && !OVERLAY && <Radio />}
         </ConfirmProvider>
       </ToastProvider>
     </QueryClientProvider>
+  );
+}
+
+/** The overlay's own bar: drag it, the panel or the whole app, close it */
+function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) => void }) {
+  const { t } = useT("nav");
+  return (
+    <div className="overlay-bar" data-tauri-drag-region>
+      <span data-tauri-drag-region>{t("overlay.title")}</span>
+      <span className="overlay-bar-btns">
+        <button type="button" className="btn" title={t("overlay.viewInfo")} onClick={() => setFull(!full)}>
+          {full ? t("overlay.panel") : t("overlay.fullApp")}
+        </button>
+        <button type="button" className="btn" aria-label={t("overlay.close")} onClick={() => void postJson("/api/app/overlay", { on: false }).catch(() => {})}>
+          ×
+        </button>
+      </span>
+    </div>
+  );
+}
+
+/** The top bar's button for the overlay (on this computer) */
+function OverlayButton() {
+  const { t } = useT("nav");
+  const toast = useToast();
+  // (inside Career its own top bar has Overlay: the page with the window, the in-game menu, the
+  // phone and "Open the overlay"; two buttons with one name doing different things confused people)
+  const section = useNav((s) => s.section);
+  if (section === "career") return null;
+  return (
+    <button
+      type="button"
+      className="qb"
+      title={t("overlay.info")}
+      onClick={async () => {
+        const r: { ok: boolean; open?: boolean; error?: string } = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", {}).catch(() => ({ ok: false, error: t("overlay.failed") }));
+        if (!r.ok) toast(r.error || t("overlay.failed"), true);
+        else if (r.open) toast(t("overlay.opened"));
+      }}
+    >
+      {t("overlay.button")}
+    </button>
   );
 }
 
@@ -408,6 +485,7 @@ function Shell() {
       {t(`section.${n.id}`)}
       {/* the title above doesn't show on touch: the More sheet says it */}
       {sub && n.live && !localOnline && !worksSaved(n.id) && <small className="nav-sub">{t("needsGame")}</small>}
+      {n.sub && <small className="nav-sub nav-tagline">{tr(n.sub)}</small>}
       {n.id === "players" && myPlayers > 0 && <span className="count">{myPlayers}</span>}
       {pill(n.id)}
     </button>
@@ -516,6 +594,7 @@ function Shell() {
                 ) : (
                   <PlayIdle app={app} reason={state.online ? "" : state.reason} gameOpen={gameOpen} maps={maps} openSetup={openSetup} />
                 ))}
+              {section === "career" && <Career />}
               {section === "maps" && <Maps current={online?.state.map} live={!!online} maps={allMaps} loading={mapsQ.isLoading} reload={refreshMaps} refresh={refresh} getMore={() => go("more")} />}
               {section === "bots" && (online || !lost) && <Bots data={online} refresh={refresh} />}
               {section === "match" && !online && !lost && <SavedSettingsPage cat={2} />}
@@ -945,7 +1024,8 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
           {lost ? reason : server || app?.game ? "" : reason}
         </div>
         <div className="strip-actions">
-          {ON_THIS_COMPUTER && <RadioButton />}
+          {ON_THIS_COMPUTER && !OVERLAY && <OverlayButton />}
+          {ON_THIS_COMPUTER && !OVERLAY && <RadioButton />}
           <Working />
           <span className={`live${lost ? " off-line" : ""}`}>{lost ? t("strip.cantReach") : gameOpen ? t("strip.notHosting") : t("strip.notRunning")}</span>
         </div>
@@ -968,7 +1048,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
   const metaTitle = [
     `${mode} · ${playersText}${st.bots > 0 ? ` ${t("strip.bots", { count: st.bots })}` : ""}`,
     st.timelimit > 0 && st.timeleft >= 0 ? t("strip.left", { time: clock(st.timeleft) }) : "",
-    st.nextmap ? t("strip.next", { map: st.nextmap }) : "",
+    st.nextmap && !st.lsc ? t("strip.next", { map: st.nextmap }) : "",
   ].filter(Boolean).join(" · ");
   return (
     <header className="strip" data-tauri-drag-region>
@@ -983,7 +1063,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
             </button>
             {st.bots > 0 && <span className="strip-slots"> {t("strip.bots", { count: st.bots })}</span>}
             {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${t("strip.left", { time: clock(st.timeleft) })}` : ""}
-            {st.nextmap ? <span className="strip-next"> · {t("strip.next", { map: st.nextmap })}</span> : null}
+            {st.nextmap && !st.lsc ? <span className="strip-next"> · {t("strip.next", { map: st.nextmap })}</span> : null}
             {st.paused ? <span className="strip-pill">{t("strip.paused")}</span> : null}
             {st.recording ? <span className="strip-pill rec">{t("strip.recording")}</span> : null}
           </div>
@@ -1005,7 +1085,8 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
             <button type="button" className="strip-pill strip-pill-btn" title={t("strip.healthTab")} onClick={() => useNav.getState().openServerTab("health" as Section)}>{t("strip.updateWaiting")}</button>
           ) : null}
         {srv && srv.state === "running" && srv.uptime > 0 && <span className="strip-up" title={srvUptime(srv.uptime)}>{srvUptime(srv.uptime)}</span>}
-        {ON_THIS_COMPUTER && <RadioButton />}
+        {ON_THIS_COMPUTER && !OVERLAY && <OverlayButton />}
+        {ON_THIS_COMPUTER && !OVERLAY && <RadioButton />}
         <Working />
         <span className={`live${reconnecting ? "" : " on"}`}>{reconnecting ? t("strip.reconnecting") : t("strip.live")}</span>
       </div>

@@ -1079,6 +1079,18 @@ const FROM_GAME: &str = "game";
 /// How the page says it, when there's no server to copy.
 const FROM_GAME_NOTE: &str = "There's no server on this computer, so the simulator makes a hidden temporary one from your game's files and removes it afterward (the first time it downloads Valve's server, about 1 GB).";
 
+/// A Career night bots play on the hidden server (career/mod.rs, skipping a night): its files
+/// in the game folder, the night's id for the plugins, how fast it runs, where what it makes goes
+pub(crate) struct CareerRun {
+    pub match_id: String,
+    /// (path inside the game folder, text)
+    pub files: Vec<(String, String)>,
+    /// sys_timescale once it's up (1.0: real time)
+    pub timescale: f32,
+    /// career_result.json, career_live.json and the recording are copied here
+    pub out: PathBuf,
+}
+
 struct Plan {
     asked: Asked,
     mode_name: String,
@@ -1098,6 +1110,8 @@ struct Plan {
     lsp: Option<PathBuf>,
     /// those to test, or None: a plain simulation
     test: Option<plans::Test>,
+    /// a Career night (Match mode, its own players, until its result is written)
+    career: Option<CareerRun>,
 }
 
 /// Leaves out what the copy doesn't need or mustn't share: Valve's download records, maps
@@ -1195,8 +1209,9 @@ fn hash_hex(s: &str) -> String {
     sha2::Sha256::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// Builds gm_simrec.amxx in the hidden server (once per version of its source).
-fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> Result<(), String> {
+/// Builds gm_simrec.amxx in the hidden server (once per version of its source); Career puts it
+/// in the player's own game the same way (career/mod.rs)
+pub(crate) fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> Result<(), String> {
     let out = am.join("plugins").join("gm_simrec.amxx");
     let stamp = am.join("plugins").join("gm_simrec.amxx.src");
     let hash = hash_hex(SIMREC_SMA);
@@ -1265,13 +1280,24 @@ fn configure(gdir: &Path, a: &Asked, password: &str, extra: &str) -> Result<(), 
 
 /// The hidden server's start options: this computer only, never listed.
 pub fn server_args(game: &str, port: u16, password: &str, map: &str) -> Vec<String> {
-    [
-        "-console", "-game", game, "-port", &port.to_string(), "+ip", "127.0.0.1", "-nomaster", "-insecure", "-condebug", "+sv_lan", "1", "+maxplayers", "24",
-        "+rcon_password", password, "+map", map, "+exec", "health.cfg",
-    ]
-    .iter()
-    .map(|s| s.to_string())
-    .collect()
+    server_args_with(game, port, password, map, &[])
+}
+
+/// The same with more before the map (a Career night's +localinfo has to be set when the map's
+/// plugins load)
+pub fn server_args_with(game: &str, port: u16, password: &str, map: &str, before_map: &[String]) -> Vec<String> {
+    let mut v: Vec<String> = ["-console", "-game", game, "-port", &port.to_string(), "+ip", "127.0.0.1", "-nomaster", "-insecure", "-condebug", "+sv_lan", "1", "+maxplayers", "24", "+rcon_password", password]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    v.extend(before_map.iter().cloned());
+    v.extend(["+map", map, "+exec", "health.cfg"].iter().map(|s| s.to_string()));
+    v
+}
+
+/// A Career night's own start options: its id for the plugins and its players' file
+fn career_args(p: &Plan) -> Vec<String> {
+    p.career.as_ref().map_or_else(Vec::new, |c| ["+localinfo", "ls_career", &c.match_id, "+bot_profile_db", "BotProfile_Career.db"].iter().map(|s| s.to_string()).collect())
 }
 
 #[cfg(unix)]
@@ -1401,7 +1427,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         r.detail = format!("Starting the hidden server on {}", p.asked.map);
     });
     let game = p.src.game.clone();
-    let mut child = spawn(&p.client, &p.hidden, &server_args(&game, port, &password, &p.asked.map), out)?;
+    let mut child = spawn(&p.client, &p.hidden, &server_args_with(&game, port, &password, &p.asked.map, &career_args(p)), out)?;
     crate::sys::tie_to_app(&child);
     let rcon = crate::rcon::Rcon::at(password.clone(), "127.0.0.1", port);
     let total = Duration::from_secs(p.test.as_ref().map_or(p.asked.minutes as u64 * 60, plans::Test::longest));
@@ -1425,7 +1451,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         let mut out = std::fs::OpenOptions::new().append(true).open(&logs[2]).map_err(|e| e.to_string())?;
         use std::io::Write;
         let _ = writeln!(out, "\n{RESTART_MARK}");
-        *child = spawn(&p.client, &p.hidden, &server_args(&game, port, &password, &p.asked.map), out)?;
+        *child = spawn(&p.client, &p.hidden, &server_args_with(&game, port, &password, &p.asked.map, &career_args(p)), out)?;
         crate::sys::tie_to_app(child);
         Ok(())
     };
@@ -1483,7 +1509,12 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         // the bot count, set directly a few times (the plugins ramp it, or hold it for people)
         if nudges < 6 && last_nudge.elapsed() >= Duration::from_secs(8) {
             last_nudge = Instant::now();
-            if rcon.send(&format!("bot_join_after_player 0;bot_quota {}", p.asked.bots)).is_ok() {
+            // (a Career night adds its own players: the speed instead)
+            let nudge = match &p.career {
+                Some(c) => format!("sys_timescale {}", c.timescale),
+                None => format!("bot_join_after_player 0;bot_quota {}", p.asked.bots),
+            };
+            if rcon.send(&nudge).is_ok() {
                 nudges += 1;
                 if playing.is_none() {
                     playing = Some(Instant::now());
@@ -1514,6 +1545,23 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 }
                 _ => {}
             }
+        }
+        if let (Some(c), Some(_)) = (&p.career, playing) {
+            let data = gdir.join("addons/amxmodx/data/gamemodes");
+            let read = |f: &str| std::fs::read_to_string(data.join(f)).ok().and_then(|t| serde_json::from_str::<Value>(t.trim()).ok()).filter(|v| v["id"] == c.match_id.as_str());
+            if read("career_result.json").is_some_and(|v| v["complete"] == 1) {
+                break Ended::Done;
+            }
+            if let Some(v) = read("career_live.json") {
+                let (r, m) = (v["round"].as_u64().unwrap_or(0), v["maxrounds"].as_u64().unwrap_or(0));
+                update(|run| run.detail = format!("Round {} of {m}: {} - {}", r + 1, v["score"][0], v["score"][1]));
+            } else {
+                update(|run| run.detail = "Warming up".into());
+            }
+            if playing.is_some_and(|t| t.elapsed() >= total) {
+                break Ended::Done;
+            }
+            continue;
         }
         match playing {
             None if retry_reason(&tail(&logs[2], 1 << 16), false, started.elapsed(), retries, hang_retries).is_some() => {
@@ -1661,6 +1709,14 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
     copy_map(p, &gdir)?;
     // (the copy leaves out logs; AMX Mod X doesn't make its folder and says so as an error)
     let _ = std::fs::create_dir_all(gdir.join("addons/amxmodx/logs"));
+    if let Some(c) = &p.career {
+        for (rel, text) in &c.files {
+            write(&gdir.join(rel), text)?;
+        }
+        for f in ["career_result.json", "career_live.json"] {
+            let _ = std::fs::remove_file(gdir.join("addons/amxmodx/data/gamemodes").join(f));
+        }
+    }
     let install = crate::steam::Install { hl: p.hidden.clone(), kind: p.client.kind.clone(), bottle: p.client.bottle.clone(), games: vec![p.src.game.clone()], dedicated: true };
     update(|r| r.detail = "Getting the recorder ready".into());
     ensure_recorder(&install, &gdir.join("addons/amxmodx"), &p.src.name)?;
@@ -1910,6 +1966,156 @@ struct StartReq {
 }
 
 /// Checks a start and makes its plan.
+/// A Career night on the hidden server: until its result is written (or the time is up), then
+/// the result, the night so far and the recording into the career's folder. The recording also
+/// goes to the recordings folder (career-<match id>_...csv) for Replay; its name is in
+/// `out/recording.txt`.
+fn run_career(p: Plan) -> Result<Option<String>, String> {
+    let Some(c) = p.career.as_ref() else { return Err(INTERNAL.into()) };
+    let gdir = prepare(&p)?;
+    let (ended, recs, console) = play(&p, &gdir)?;
+    update(|r| {
+        r.phase = "reading";
+        r.detail = "Bringing the result in".into();
+    });
+    std::fs::create_dir_all(&c.out).map_err(|e| e.to_string())?;
+    let data = gdir.join("addons/amxmodx/data/gamemodes");
+    for f in ["career_result.json", "career_live.json"] {
+        let _ = std::fs::remove_file(c.out.join(f));
+        if data.join(f).is_file() {
+            std::fs::copy(data.join(f), c.out.join(f)).map_err(|e| e.to_string())?;
+        }
+    }
+    let _ = std::fs::write(c.out.join("console.log"), redact_rcon(&cut(&console, 1 << 20)));
+    // (the biggest one: the map's first load can leave an empty file)
+    if let Some(rec) = recs.iter().max_by_key(|f| std::fs::metadata(f).map(|m| m.len()).unwrap_or(0)) {
+        let dir = crate::localdata::dir("tools/recordings");
+        let name = format!("career-{}_{}", c.match_id, rec.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default());
+        if std::fs::create_dir_all(&dir).is_ok() && std::fs::copy(rec, dir.join(&name)).is_ok() {
+            let _ = std::fs::write(c.out.join("recording.txt"), &name);
+        }
+    }
+    match ended {
+        Ended::Stopped => Err(STOPPED.into()),
+        Ended::Busy(why) => Err(why),
+        Ended::NoStart => Err("the hidden server didn't come up within 4 minutes.".into()),
+        Ended::Closed | Ended::Done => Ok(None),
+    }
+}
+
+/// Starts a Career night on the hidden server (career/mod.rs): one run at a time with the map
+/// simulator, never while the game or one of your servers runs (it stops if either starts)
+pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerRun) -> Result<Value, String> {
+    let req = StartReq { map: map.into(), mode: "match".into(), minutes: Some(minutes), bots: Some(0), server: None, runs: None, skills: vec![], weapon: None, against: vec![], plan_t: None, plan_ct: None, rounds: None };
+    let mut p = plan(st, req)?;
+    // (the plugin adds the night's players; minutes past the simulator's own limit for a long night)
+    p.asked.bots = 0;
+    p.asked.minutes = minutes;
+    p.career = Some(career);
+    {
+        let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
+        if cur.as_ref().is_some_and(Run::active) {
+            return Err(crate::i18n::Msg::new("tools.health.aSimulationIsAlreadyRunning", "A simulation is already running. Wait for it, or stop it first.").en().into());
+        }
+        *cur = Some(Run {
+            kind: "career",
+            step: 1,
+            steps: 1,
+            id: p.id.clone(),
+            map: p.asked.map.clone(),
+            mode: p.asked.mode.clone(),
+            mode_name: p.mode_name.clone(),
+            minutes,
+            bots: 10,
+            server: p.src.name.clone(),
+            phase: "preparing",
+            detail: "Getting ready".into(),
+            started: now_ms(),
+            ..Default::default()
+        });
+    }
+    STOP.store(false, Ordering::SeqCst);
+    let id = p.id.clone();
+    std::thread::spawn(move || {
+        let (hidden, game, temporary) = (p.hidden.clone(), p.src.game.clone(), p.src.dir.is_none());
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_career(p))).unwrap_or_else(|_| Err(INTERNAL.into()));
+        pkill_hidden(&hidden);
+        if temporary {
+            if hidden.file_name().is_some_and(|n| n == HIDDEN) && std::env::var_os("LS_KEEP_SIM_SERVER").is_none() {
+                let _ = std::fs::remove_dir_all(&hidden);
+            }
+        } else {
+            tidy(&hidden, &game);
+            // (the night's files go too: nothing of it stays in the copy)
+            for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json"] {
+                let _ = std::fs::remove_file(hidden.join(&game).join("addons/amxmodx/data/gamemodes").join(f));
+            }
+            // (and its plan files, Career's maps/<map>.career_a.lsp and career_b)
+            for e in std::fs::read_dir(hidden.join(&game).join("maps")).into_iter().flatten().flatten() {
+                let n = e.file_name().to_string_lossy().to_lowercase();
+                if n.ends_with(".career_a.lsp") || n.ends_with(".career_b.lsp") {
+                    let _ = std::fs::remove_file(e.path());
+                }
+            }
+        }
+        update(|run| match r {
+            Ok(_) => {
+                run.phase = "done";
+                run.detail = "Done".into();
+            }
+            Err(e) if e == STOPPED => {
+                run.phase = "stopped";
+                run.detail = "Stopped".into();
+            }
+            Err(e) => {
+                run.phase = if e.starts_with("Close the game") || e.starts_with("Stop your server") { "stopped" } else { "failed" };
+                run.detail = String::new();
+                run.error = Some(e);
+            }
+        });
+    });
+    Ok(json!({"ok": true, "id": id}))
+}
+
+/// The Career night being played on the hidden server, if that's what runs (or ran last)
+pub(crate) fn career_progress() -> Option<Value> {
+    let v = progress();
+    (v["run"]["kind"] == "career").then_some(v)
+}
+
+/// A console log with every rcon password hidden: Valve's engine (a CZ server without our ReHLDS)
+/// writes `rcon <challenge> "<password>" <command>` into its log as it is, and the log is kept with
+/// the career
+pub(crate) fn redact_rcon(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(i) = rest.find("rcon ") {
+        out.push_str(&rest[..i + 5]);
+        rest = &rest[i + 5..];
+        // "<challenge> "<password>"": keep the challenge, hide what's between the quotes
+        let digits = rest.chars().take_while(|c| c.is_ascii_digit()).count();
+        if digits > 0 && rest[digits..].starts_with(" \"") {
+            if let Some(end) = rest[digits + 2..].find('"') {
+                out.push_str(&rest[..digits]);
+                out.push_str(" \"***\"");
+                rest = &rest[digits + 2 + end + 1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+/// Stops the Career night on the hidden server (it can go on later from its last round)
+pub(crate) fn stop_career() -> bool {
+    let career = RUN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|r| r.active() && r.kind == "career");
+    if career {
+        STOP.store(true, Ordering::SeqCst);
+        update(|r| r.detail = "Stopping".into());
+    }
+    career
+}
+
 fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     if !crate::maps::safe_arg(&req.map) {
         return Err(BAD_NAME.into());
@@ -1983,6 +2189,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
         duel,
         lsp,
         test,
+        career: None,
     })
 }
 
@@ -2723,8 +2930,10 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
         let map = var("LS_SIM_MAP").unwrap_or_else(|| "de_dust2".into());
         let mode = var("LS_SIM_MODE").unwrap_or_else(|| "classic".into());
         let num = |k: &str, d: u32| var(k).and_then(|v| v.parse().ok()).unwrap_or(d);
-        let game = "cstrike";
-        let mf = super::super::mapinfo::MapFile { name: map.clone(), bsp: hl.join(game).join("maps").join(format!("{map}.bsp")), game: game.into(), hl: hl.clone(), czero: false };
+        // (LS_SIM_GAME=czero: a Condition Zero server)
+        let game_name = var("LS_SIM_GAME").filter(|g| g == "czero").unwrap_or_else(|| "cstrike".into());
+        let game = game_name.as_str();
+        let mf = super::super::mapinfo::MapFile { name: map.clone(), bsp: hl.join(game).join("maps").join(format!("{map}.bsp")), game: game.into(), hl: hl.clone(), czero: game == "czero" };
         let (nav, lsv) = nav_files(&hl, &mf);
         let kind = if cfg!(windows) { "windows" } else if cfg!(target_os = "macos") { "crossover" } else { "linux" };
         let client = crate::steam::Install { hl: hl.clone(), kind: kind.into(), bottle: None, games: vec![game.into()], dedicated: false };
@@ -2748,7 +2957,33 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
             }),
             lsp: None,
             test: None,
+            // (LS_SIM_CAREER=<folder with BotProfile_Career.db and data/*.ini> LS_SIM_CAREER_ID=<match id>: a Career night)
+            career: var("LS_SIM_CAREER").map(|d| {
+                let d = PathBuf::from(d);
+                let read = |f: &str| std::fs::read_to_string(d.join(f)).unwrap_or_default();
+                CareerRun {
+                    match_id: var("LS_SIM_CAREER_ID").unwrap_or_default(),
+                    files: vec![
+                        ("BotProfile_Career.db".into(), read("BotProfile_Career.db")),
+                        ("addons/amxmodx/data/gamemodes/career_match.ini".into(), read("data/career_match.ini")),
+                        ("addons/amxmodx/data/gamemodes/people_fixed.ini".into(), read("data/people_fixed.ini")),
+                    ]
+                    .into_iter()
+                    // (and the night's plan files, when the folder has them: maps/<map>.career_a.lsp...)
+                    .chain(std::fs::read_dir(d.join("maps")).into_iter().flatten().flatten().map(|e| (format!("maps/{}", e.file_name().to_string_lossy()), std::fs::read_to_string(e.path()).unwrap_or_default())))
+                    .collect(),
+                    timescale: var("LS_SIM_TIMESCALE").and_then(|v| v.parse().ok()).unwrap_or(3.0),
+                    out: d.join("out"),
+                }
+            }),
         };
+        if p.career.is_some() {
+            *RUN.lock().unwrap() = Some(Run { kind: "career", phase: "preparing", ..Default::default() });
+            let r = run_career(p);
+            pkill_hidden(&hidden);
+            println!("{r:?}");
+            return;
+        }
         let balance = var("LS_SIM_BALANCE").and_then(|v| v.parse::<u32>().ok());
         *RUN.lock().unwrap() = Some(Run { kind: if balance.is_some() { "balance" } else { "sim" }, phase: "preparing", step: 1, steps: balance.unwrap_or(1), ..Default::default() });
         let id = p.id.clone();
@@ -2767,6 +3002,15 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
             println!("rounds {:?}\nfindings {:?}", rep.rounds, rep.findings.iter().map(|f| &f.text).collect::<Vec<_>>());
             println!("perf {}", serde_json::to_string_pretty(&rep.perf).unwrap());
         }
+    }
+
+    #[test]
+    fn rcon_passwords_never_reach_a_kept_log() {
+        let log = "rcon 2291566540 \"s3cretPw\" sys_timescale 3\nL 12/09: Rcon: \"rcon 22 \"s3cretPw\" status\nrcon_password is set\n";
+        let r = redact_rcon(log);
+        assert!(!r.contains("s3cretPw"), "{r}");
+        assert!(r.contains("rcon 2291566540 \"***\" sys_timescale 3"));
+        assert!(r.contains("rcon_password is set"));
     }
 
     /// `LS_TEST_SIM=~/loner-strike-sim cargo test real_sweep -- --nocapture`.

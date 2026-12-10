@@ -1,0 +1,281 @@
+# Career: run a CS clan (2.0.0)
+
+You run a clan around 2004; its nights are real CS matches with named bots, played in the game.
+Design: ~/loner-strike-bench/season-mockup/CAREER-PLAN.md (the plan) and the v5 mockup. This file is
+what's built. Slice 1 ("One scrim and one night vs Night Shift"): a pre-made clan (Basement Heroes),
+a 12-round scrim against Sauna Rush, a match night against Night Shift, the real result back, the
+Locker room reacting, people remembering. Slice 2: watch a night (you spectate, the bench plays),
+skip it (your five play it on a hidden server at 3x), stop and go on from the last round (the crash
+rule), and the coach's three notes with Replay moments. Slice 3: a season in the Dial Tone League.
+Slice 4: people (form, morale, growth, the event deck), a scrim each week, your own clan and tryouts.
+Slice 5: each clan plays its own plans, scouting. Slice 6: the ladder, seasons and years, the clan
+fund, the World Finals.
+
+## The app (app/src-tauri/src/career)
+- `save.rs`: one folder per career, `<app>/careers/<id>/`: `career.json` (the state, `version`, a
+  `sum` checksum over the rest), `career.json.1-3` (the last three good copies; a damaged file falls
+  back to the newest good one), `journal.jsonl` (what happened, appended). Unknown fields are kept;
+  a newer version is never written over. Text is keys and values (the panel's `career` namespace).
+- `world.rs`: the pre-made clans and the two nights. Stats are 0-100: aim, reflexes, nerve,
+  teamwork, aggression (utility is kept but has no lever yet, so the page doesn't show it).
+- `night.rs`: the files a night is played from (below) and the result read back.
+- `story.rs`: the Locker room. After a night: the score in the channel, your night as the clan saw
+  it, clutches (and who remembers them), then events picked from the real numbers: `scrimStar`,
+  `scrimWorst`, `move` (the asker can sit out: the bench plays), `poach` (jerseys cost $20),
+  `afterWin` / `afterLoss` (the one with the most opening deaths gets blamed), `rivalTaunt`. A choice
+  changes how the asker feels about you (-5..5), morale, the fund, the lineup, and adds memories
+  (merged when repeated, the strongest twelve kept). The next night waits until all are answered.
+- `coach.rs`: three notes from the night's kills (with where the two stood and when in the round),
+  rounds and buys: keep doing this (opening duels won, a side won, the best player), this cost you
+  (the place most of you died, or opening duels lost), try this next time (when and where their first
+  kill came on their T rounds, or force buys that lost). Place names from the map's nav with the usual
+  callouts of a well-known map; a Replay moment when the night was recorded.
+- `mod.rs`: the API (`/api/career`, `/new`, `/:id`, `/:id/answer`, `/:id/play` {night, how:
+  play|watch, resume}, `/:id/skip` {night, resume}, `/:id/stop`, `/:id/delete`). Getting a career
+  brings in a night's result once it was written (your game's data folder, or the skip's folder under
+  the career). Play starts the game the way Play does (`app_api::launch`) in Match mode on the night's
+  map, with `BotProfile_Career.db`, `+localinfo ls_career <match id>` and gm_simrec listed for that
+  start. The match id is `<career>_<night>_<start number>`, letters, digits and underscores only (the
+  game's command line cuts a value at "-"): a result from an earlier try never counts for a new one.
+  The real game (hl.exe, not a launcher) is watched: the page says it's starting until it's seen,
+  playing while it runs, and that it closed only once it's gone; two minutes up with no word from the
+  night (career_live.json) means the night didn't take.
+- Let bots play (the UI word; "skip" in the code): `tools/health.rs` `start_career` runs the night on the map simulator's hidden server (one
+  run at a time with it, never while the game or one of your servers runs: it stops if either
+  starts), at `sys_timescale` 3 (Slice 0: 3.00x on Windows and in CrossOver), until the result is
+  written; the result, the night so far and the recording (career-<match id>_... in the recordings
+  folder) go to `careers/<id>/sims/<match id>/`.
+- Stopped nights: a night that stops before the end (a crash, the game closed, the skip stopped)
+  keeps its rounds so far (career_live.json, the whole result so far after every round). Going on
+  writes `resume=<us>,<them>,<rounds>` and the side it was on: gm_scrim starts from that score,
+  half and overtime block, everyone at $4,500 for the first round back ($10,000 in overtime), and
+  the two parts are merged into one night.
+
+## The season (Slice 3)
+- `league.rs`: eight clans, seven round-robin weeks (circle method), week 8 by the table (1st v 2nd,
+  3rd v 4th...), semifinals 1 v 4 and 2 v 3, a final. Table: wins, round difference, rounds won,
+  head to head.
+- `quick.rs`: the quick model: a match in a real night's shape (score, round log, box score) from the
+  fives' strength (aim, reflexes, nerve, teamwork weighted), a T-side edge, kills and headshots by aim;
+  seeded per career and fixture, so the same match every time. Its constants are first guesses
+  (`CALIBRATED` says so) until they're set from bench runs.
+- `season.rs`: the calendar (your nights are `w1`..`w8`, `semi`, `final`), your score into it, the
+  week's other matches by the Match simulation level (Quick and Light: the quick model; Balanced,
+  the default: your rival's and next opponent's played by bots on the hidden server, one at a time;
+  Full: all of them), the next stage when a week is done, the news from the results, how the season
+  ended. Real league matches: `human=-1`, match id `<career>_f<fixture>_<try>`; they never run while
+  you play or a night of yours is on the hidden server (skipping one stops the league match; it
+  starts over later). A match that fails three times waits with a note (never guessed).
+- `mod.rs`: `/:id/level` {level}; the view has `table` and `league_sim`; a background ticker (once a
+  minute) brings in league results and starts the next.
+- The page: a League tab (table with the playoff line, this and last week's matches and how each was
+  played, the level, the news); This week shows the last, next and following night.
+
+## People and your own clan (Slice 4)
+- `people.rs`: a night's rating (kills and survival per round, opening duels, clutches; 1.0 even),
+  form (the last three), morale from nights (win +1, loss -1, a big night +1, a bad match -1, a
+  sixth man -1 every second match he sits out unasked), growth (a step per 50 rounds played toward a
+  ceiling set once from age and talent; none from 28; reflexes slip from 33). `tonight(p)`: form +-3%
+  on aim, morale on nerve and a little aim, together capped at +-8%; the profile, the [people] line
+  and the quick model all use it.
+- `story.rs` `deck`: after a match, at most two events whose condition is true now (late, bench,
+  cheat, dues, kid, music, strat, tired), none again within four weeks, the once-a-season ones once.
+  `voice(c, prefer, role)`: the pre-made person if they're yours, else who fits (lead, joker, vet).
+- Weekly scrims: `s2`..`s7` before each league week's match, on its map, against a partner who isn't
+  that week's opponent; `/:id/decline` turns one down. On Match simulation Quick a skip is the quick
+  model at once (`how: quick`).
+- `tryouts.rs`: `/new` with `kind: own` (name, tag, style, region, colors) makes clan `own` in Basement
+  Heroes' place, with eight candidates (clan `trial`) and nights blocked until four are signed.
+  `/:id/tryout` {player, what: report|night|sign}. The view masks candidates' numbers (ranges +-10,
+  +-4 after a report) until a tryout night (`kind: tryout`, 2v2, 10 rounds all played, a scrim to
+  gm_scrim). Conditions: starter, awp, fee ($15).
+
+## Tactics in a night (Slice 5)
+- `playbook.rs`: the Tactics page's route search (route.ts) and template placement (plans.ts) in Rust,
+  stops only on areas walkable from the spawns. Era playbooks by style (rush, awp, slow, fakes,
+  plain; a clan's `style` or by id), CT setups at the chokes (3-1-1, 2-2-1; the CT mid player on the
+  CT side of mid). Yours: your own Tactics plans for the map, a side with none the plain book.
+- A night writes `maps/<map>.career_a.lsp` (the first clan on T) and `career_b` (on CT), with
+  `plans=1` in the match file. gm_scrim sets `bot_ls_plans_file` (the career-plans brain) at the live
+  start and every side change; gamemodes clears it off a Career night; the files go after the night.
+- `scouting.rs`: gm_scrim logs each round's plans per side; a clan's picks by side from your nights
+  against them and its real league matches (`Fixture.log`); This week shows it for the next opponent.
+
+## The world (Slice 6)
+- `ladder.rs`: Open, Main, Premier, Invite; champions up, last down; seasons spring to winter, then the
+  year; seven made clans a division (seeded, distinct words); prizes doubling each step, entry for
+  Premier and Invite; `/:id/next-season`; the history.
+- `money.rs`: each match week chip-ins ($2 a content member) and a sponsor from Main in; the server
+  ($8) and Vent ($2) out, or going without (morale); `/:id/money` {what, on}; a ledger.
+- `worlds.rs`: the Invite finalists go to the World Finals with six clans from other regions (travel
+  and entry from the fund): two groups of four (Bo1), semis and final best of three with a strike
+  each from the five-map pool, your games as `lan_*` nights, the rest from the quick model, prize
+  money. `/:id/worlds` {what: go|stay|strike, map}.
+
+## Consequences (plan 9.4)
+Picked on the first page (Relaxed / Standard / Hardcore); consequences.rs.
+- **Relaxed**: the last night played, when it wasn't won, can be replayed (Last result: Replay this
+  night). Each result on Relaxed first writes the career as it was to careers/<id>/before.json;
+  POST /:id/replay puts that back (the league match running then is stopped, the replaced night's
+  recording deleted). A stopped night can start over.
+- **Standard**: results stick; a stopped night only goes on from where it stopped (the API refuses a
+  start over; on Match simulation Quick the quick model plays the rest: quick::go_on).
+- **Hardcore**: as Standard, plus: no export (the menu offers Move to another computer: POST
+  /:id/transfer makes the file with a one-time id and locks the career here; careers/transfers.json
+  keeps the ids this computer has made or taken, and import refuses one it has seen or a Hardcore
+  file without one); a played night that stops twice is a forfeit (once is a crash); the clan can die
+  at the turn of a season: last in Open two seasons running, every match week broke with no sponsor,
+  or three starters leaving. Warnings show on This week and go to #clan once a season. A dead clan
+  shows its memorial (record, best finish, players, moments kept per season in the history) and
+  sits in the Graveyard (first page, Careers menu); POST /:id/go-on goes on as Standard.
+- Easier only, mid-career (Careers menu: Make it Standard / Relaxed); easing Hardcore keeps a
+  "Was Hardcore" mark. Hardcore is never turned on later.
+- Players who want out (morale -3 or less and feel -2 or less, or feel -4 or less) leave in the
+  off-season, every level (people::leave); the bench steps in, and tryouts open again for any clan
+  short of players (tryouts::reopen, a fresh batch of candidates per off-season).
+
+## Pace: Real time (plan 9.4b)
+Picked on the first page (Your own pace / Real time with one to three nights a week and a time;
+default Sunday and Wednesday, 7:30 pm); pace.rs.
+- Match nights (and World Finals games) get times in order, each the next of your nights after the
+  one before (`at` on the night; local time with summer time: localtime_r / Windows
+  SystemTimeToTzSpecificLocalTime). An in-world week goes by every half real week.
+- A match night opens 15 minutes before its time and must be started within 15 minutes after, or
+  it's a no-show (0-16 forfeit; Hardcore shows no-shows as a warning, never a death). "Let the bots
+  play it at the time" starts it on the hidden server by itself (or as soon as the app runs again).
+- The scrim is played any time before the match night; unplayed when the match night opens, it
+  falls through.
+- Asking to move a night: 3 days ahead, 3 a season, within a week, between the nights around it;
+  the other clan says yes 70% of the time (seeded). Vacation: 2 days ahead, 14 days a season.
+- Reminders 30 minutes before and at the time: a desktop notification, and a Discord webhook kept
+  in careers/<id>/discord-hook.txt (not in career.json, so exports never carry it).
+- The ticker (once a minute) and every page load run the clock (clock_tick) and reminders.
+- Switching to your own pace is for good ("Was Real time").
+- Agents (MCP): the bots playing a night, a move, a vacation, leaving Real time and the Discord link
+  ask; turning the bots off doesn't.
+
+## Kicking and revenge (plan 2.4b)
+kick.rs; POST /:id/kick {player, tell}. You tell him (a private message, then #clan hears it) or he
+finds out from the topic (that costs more). His two closest mates feel it and remember; if he was
+dragging the clan down, the rest are a little relieved. His fate comes from his temper and ego, how
+it was done, how long he played for you and how he felt about you, plus a seeded roll:
+- **Gone**: a last away message, his name greyed out, never seen again.
+- **Back for revenge**: he joins a league clan (your rival if it's in your league) in place of their
+  weakest, keeps his memories, talks trash in #find-a-scrim, plays your match fired up (nerve +6,
+  aggression +10), and his clan's CT book stacks the site your T rounds hit most while he was with
+  you (playbook::with_counter). It fades an eighth a match night, and by more than half when your
+  T rounds since went mostly to the other site.
+A clan short of players opens tryouts again. State: the player's extra "left" or "grudge".
+
+## Taking over a clan (plan 9.6)
+takeover.rs; the first page's "Take over a clan" (POST /api/career/new kind "takeover"). The
+league's eight clans by strength, each with its goal (top: win the league; bottom: don't finish
+last; the one above it: surprise somebody; the rest: make the playoffs). Its five become yours (you
+take a starting spot, its weakest starter goes to the bench), Basement Heroes takes its place in the
+league, your rival is the strongest of the rest, and the star is wary of you at first. The goal is
+judged when the season turns (morale and a memory up or down) and a new one set.
+
+## Men and women (plan 9.5)
+people.rs assign_genders; the first page's Men/Women slider (`women`, 0-100, default 10). Everyone
+generated gets a gender by that share, seeded per player, given once; the written people keep
+theirs (world::WRITTEN). Texts with a `_f` twin are used for women; the AI Conversation persona and
+the player files say it too.
+
+## League matches that stop (plan 4)
+season.rs, mod.rs (keep_fixture_rounds, api_league). A real league match on the hidden server that
+stops without a result (the game started, the app closed) goes on from its last good round next
+time. Three failures: the whole match again, once; after that it waits with a note for the admins
+and the page says why (never guessed). POST /:id/league {pause} stops the league's matches until
+resumed (a match running stops and goes on later).
+
+## Rival skill curve (plan 9.4b)
+curve.rs; POST /:id/league {rivals: gentle|normal|steep}. Where clans start (Gentle -5, Steep +4 on
+aim, reflexes, nerve, teamwork), how new clans are made up the ladder (plus a point a year since
+2004 on Normal, half on Gentle, one and a half on Steep), and weekly growth (after each of your match
+nights every starter of the other clans in your league may gain a point: 15/30/45%). Changing it
+changes what comes next, never what's done.
+
+## Your role (plan 9.3)
+role.rs, brain (bot_ls_caller, bot_ls_you_kind), gm_scrim and gm_tactics; POST /:id/role {kind, pos,
+caller}. Three separate things: running the clan (Player-captain, or Manager-coach: your five are
+bots and you watch or skip), your starting position (entry, AWPer, lurker, support, anchor: the brain
+gives you a group of that kind in each plan), and who calls (you, or one of your four). A bot caller
+picks how plans finish, tells you your spot each round in team chat and calls rotations on CT. In
+chat you suggest ("how about rush b": he may say no, by trust) or overrule ("lets do rush b"). The
+record per round (gm_scrim "you": whether you went where he sent you, judged 20 s in), suggestions,
+taken, overrules; after the night he reacts (ignored 3+ times: annoyed; followed in most of 5+:
+pleased; 2+ overrules: he remembers).
+
+## Practice (plan 2.8)
+knows.rs, brain (bot_ls_knows, bot_ls_dryrun), gm_scrim; POST /:id/practice {what: dryrun|spar,
+style}. "Knows it" per player and plan, 0-100 (new plans 35, other clans' books 70); rises with
+rounds run (dry run 6, scrim 5, match 3) and fades 2 a week for plans not run (not under 20). The
+night's maps/career.knows goes to the brain: a plan less known throws further off and waits less at
+its meetings. A dry run: no bot sees an enemy (bot_ls_dryrun), the plans walked as in a match. A
+practice match is against a sparring clan playing a style (rush, awp, slow, fakes, plain, or as your
+rival plays). Scrims leak: a clan you scrimmed or played learns where your T rounds go (knows::leak). gm_scrim's "rec" (meetings made and missed,
+throws) is shown per plan after a night.
+
+## The years (plan 9.2)
+era.rs; POST /:id/finale {what: continue|new}. MR12 until winter 2004, MR15 after; aztec and dust
+leave as nuke and train come in (2005 on); each new year veterans from 30 may retire (a farewell,
+tryouts for yours, new talent for others) and the news says what changed. 2007's World Finals are
+"the last Dallas"; when 2007 ends the legacy is written into the Hall of Fame (careers/hall.json,
+GET /api/career/hall), then continue (endless years) or a new career with carry-overs (the world
+code, a veteran, a little money, rivals who remember). World codes: a career's generated world
+comes from its seed; a new career can start from another's code (GET /api/career/world).
+
+## The overlay and calls (plan 8b)
+overlay.rs (crate root), App.tsx (?overlay=1), gm_extras; POST /api/app/overlay {on?}. Our own
+frameless always-on-top window (never anything in the game process) with the compact app (Play,
+Bots, Career), at the screen's right edge, on every desktop (over CrossOver on a Mac). Opened from
+the top bar, or from in the game: say /overlay, or bind a key to `ls_overlay` (gm_extras writes
+data/gamemodes/lsoverlay/toggle.cmd, polled three times a second). Windows true fullscreen hides
+it: windowed/borderless, or the phone page. Calls during your night from the phone or the overlay
+(CareerCalls): POST /:id/call {how: suggest|call, plan} goes to the game through the host's voice
+channel as if said in chat.
+
+## The coach: why a round went that way (plan 4)
+coach.rs why; POST /:id/why {night, round}; WhyRound on Last result. Only what happened, by weight:
+the opening duel and the trade, a man down early, the buys, the plans each side ran and how yours
+went (meetings missed, grenades), a clutch, how it ended, and whether you went where your caller
+sent you. Each reason is {key, args} for the page; with AI Conversation up, the coach phrases the
+same facts in his own words (nothing added). Works fully without AI Conversation.
+
+## The files a night is played from
+In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
+Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
+- `career_match.ini` (gm_scrim): `id kind maxrounds playall knife overtime side0 human team0 team1 bots0 bots1`
+- `people_fixed.ini` (gm_people `[people]`): archetype, traits, temper from nerve (72+ chill, 55 and
+  below tilty), playstyle from the position, and `aim= reflexes= aggression= teamwork=`.
+
+Every plugin reads them only when `localinfo ls_career` is set and matches, so files left behind by a
+crash change nothing in a normal game:
+- gamemodes: keeps `BotProfile_Career.db` loaded (its first-map check would otherwise load the bot
+  style's file and reload the map, and the named players couldn't be added).
+- gm_scrim: adds both clans by name to their sides (no quota bots, renames, churn or balance), keeps
+  the person on their clan's side, starts once everyone's in (`/ready`, or by itself after 90 s),
+  plays the night's rules (a scrim plays all its rounds), writes `career_live.json` every round and
+  `career_result.json` at the end (per player k d hs dmg ok od clutch k3 k4 k5 plant defuse tk rounds;
+  per round who won, on which side, how, and any clutch).
+- gm_people: the `[people]` entries; `people_get(id, "aim"/"reflexes")` for gm_humanbots, and the
+  aggression and teamwork the brain is told (`send_persona`).
+- gm_simrec: in your game (the app puts `simrec_career.ini` beside it) it records only a Career
+  night, without the bots' trace; hidden servers record as always.
+- gm_humanbots: a Career player sits in the bot style's skill range by aim (not by its name), and its
+  reaction times scale with reflexes (50 as the style has them, 100 a third quicker).
+
+## The page (app/ui/src/views/career)
+`Career.tsx`: first time (start a career), then This week (the nights, Play, tonight's five with
+their numbers, their five), Locker room (an IRC client: channels, private messages, answers, who
+someone is and what they remember), Last result (score, player of the match, round by round,
+scoreboards, what it changed). Career is first in the sidebar; Play has "Continue your career".
+
+## Testing
+- Rust: `cargo test career` (save, night files and result, story, the new career, league, quick model,
+  a whole season).
+- Page: `npx playwright test -c tests/bots.config.ts career.spec.ts`; its fixtures come from real
+  bench results: `LS_CAREER_RESULTS=<dir with scrim1.json, match1.json> cargo test career_ui_fixtures -- --ignored`.
+- A night on a hidden server: `LS_CAREER_OUT=<dir> cargo test career_bench_files -- --ignored` writes
+  the files; start Match mode with `+localinfo ls_career c-bench-<night>-1` and them in place. With
+  no person there it's 4 of yours against their 5.

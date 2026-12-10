@@ -29,6 +29,11 @@
 #define MAX_RECORDS 128
 
 new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
+// A Career night with a bot caller (the brain's bot_ls_caller): a person's call is a suggestion he
+// may turn down ("suggest ...", "how about ..."), or an overrule that wins ("lets do ...", "plan ...");
+// gm_career_trust (0-100, from the app) is how likely he takes a suggestion. Counted for the app in
+// gm_career_calls: "<suggested> <taken> <overruled>"
+new g_Suggested, g_Taken, g_Overruled
 new g_Done[3]                // the last result of each side's it has written down
 new g_Last[3][48]
 
@@ -37,6 +42,8 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	ls_register_dictionaries()
 	register_clcmd("say", "cmd_say")
+	register_cvar("gm_career_trust", "50")
+	register_cvar("gm_career_calls", "")
 	register_clcmd("say_team", "cmd_say")
 	set_task(1.0, "task_now", 0, _, _, "b")
 }
@@ -248,6 +255,35 @@ public tactics_said(id, const said[])
 		ask(cmd, res, charsmax(res), text, charsmax(text))
 		return 0
 	}
+	// Career: the caller on your side (a bot), when there's one tonight
+	new caller = career_caller(id)
+	static const SUGGEST[][] = { "suggest ", "how about ", "what about ", "maybe ", "we could do ", "should we do " }
+	for (new i = 0; i < sizeof SUGGEST && caller; i++)
+	{
+		new len = strlen(SUGGEST[i])
+		if (!equal(msg, SUGGEST[i], len) || !msg[len])
+			continue
+		g_Suggested++
+		new tp = get_cvar_pointer("gm_career_trust")
+		new trust = tp ? clamp(get_pcvar_num(tp), 0, 100) : 50
+		if (random_num(0, 99) >= trust)
+		{
+			engclient_cmd(caller, "say_team", "nah not this round")
+			career_count()
+			return 1
+		}
+		formatex(cmd, charsmax(cmd), "ls_plan call %s 100 %s", side[team], msg[len])
+		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
+		{
+			engclient_cmd(caller, "say_team", "we dont have that one")
+			career_count()
+			return 1
+		}
+		g_Taken++
+		engclient_cmd(caller, "say_team", fmt("ok %s", text))
+		career_count()
+		return 1
+	}
 	static const DO[][] = { "lets do ", "lets run ", "lets play ", "lets go with ", "lets try ", "let us do ", "can we do ", "we do ", "ok do ", "do ", "run ", "play ", "go with ", "plan " }
 	for (new i = 0; i < sizeof DO; i++)
 	{
@@ -260,9 +296,44 @@ public tactics_said(id, const said[])
 		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
 			return 0
 		client_print(id, print_chat, "%L", id, equal(res, "next") ? "TAC_NEXT" : "TAC_RUNNING", text)
+		// (over the caller's head: it wins, and he remembers)
+		if (caller)
+		{
+			g_Overruled++
+			engclient_cmd(caller, "say_team", "fine. your call")
+			career_count()
+		}
 		return 1
 	}
 	return 0
+}
+
+// The bot caller on the person's side tonight (bot_ls_caller names him), alive; 0 none
+career_caller(id)
+{
+	if (!get_cvar_pointer("bot_ls_caller") || !is_user_connected(id) || is_user_bot(id))
+		return 0
+	new want[32], name[32]
+	get_cvar_string("bot_ls_caller", want, charsmax(want))
+	if (!want[0])
+		return 0
+	new team = get_user_team(id)
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || get_user_team(p) != team)
+			continue
+		get_user_name(p, name, charsmax(name))
+		if (equali(name, want))
+			return p
+	}
+	return 0
+}
+
+career_count()
+{
+	new p = get_cvar_pointer("gm_career_calls")
+	if (p)
+		set_pcvar_string(p, fmt("%d %d %d", g_Suggested, g_Taken, g_Overruled))
 }
 
 // A team starting a plan: one of its bots says its name, if there's a person to read it

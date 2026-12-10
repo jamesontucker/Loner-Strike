@@ -85,6 +85,14 @@ pub struct Settings {
     /// voice commands' language and speech model, for Play voice and servers here (voice.rs)
     #[serde(default)]
     pub voice: crate::voice::Prefs,
+    /// the overlay (overlay.rs): Play starts the game as a borderless window, so the overlay
+    /// window can sit on top of it
+    #[serde(default)]
+    pub overlay_borderless: bool,
+    /// and /overlay or the ls_overlay key in the game opens the Loner-Strike menu in the game
+    /// (for true fullscreen) instead of the window
+    #[serde(default)]
+    pub overlay_menu: bool,
 }
 
 /// A new phone access key.
@@ -587,27 +595,39 @@ fn last_map(st: &Shared) -> Option<String> {
 }
 
 #[derive(Deserialize, Default)]
-struct LaunchReq {
+pub(crate) struct LaunchReq {
     /// the game is already open: close it first (a running game ignores a new launch)
     #[serde(default)]
-    restart: bool,
+    pub(crate) restart: bool,
     /// start a server on this map (or the last one) instead of the main menu
     #[serde(default)]
-    map: Option<String>,
+    pub(crate) map: Option<String>,
     #[serde(default)]
-    menu: bool,
+    pub(crate) menu: bool,
     /// how many bots to start with (saved, like the Bots page does)
     #[serde(default)]
-    bots: Option<u32>,
+    pub(crate) bots: Option<u32>,
     /// the mode to start in, and a few of its settings (saved the way the menu saves them)
     #[serde(default)]
-    mode: Option<String>,
+    pub(crate) mode: Option<String>,
     #[serde(default)]
-    settings: std::collections::HashMap<String, String>,
+    pub(crate) settings: std::collections::HashMap<String, String>,
     /// the language the player picked in the app (not Automatic), as AMX Mod X's code: the
     /// game's `lang` setting, so our plugins' text follows the app (docs/TRANSLATING.md)
     #[serde(default)]
-    lang: Option<String>,
+    pub(crate) lang: Option<String>,
+}
+
+/// What a start adds beyond Play's choices: a Career night (career/mod.rs) names its own bot
+/// profile file and passes its match id on the command line (+localinfo ls_career <id>)
+#[derive(Default)]
+pub(crate) struct StartExtra {
+    /// a personalities file in the game folder, instead of the bot style's
+    pub(crate) profile: Option<String>,
+    /// more for the command line, after the app's own
+    pub(crate) args: Vec<String>,
+    /// plugins for this start only, after the mode's own (plugins-gamemode.ini)
+    pub(crate) plugins: Vec<String>,
 }
 
 /// The settings the Start a game screen offers: cvar, saved for every mode (global.cfg)
@@ -935,40 +955,58 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
+    (StatusCode::OK, Json(launch(&st, on.is_some(), req, StartExtra::default()).await))
+}
+
+/// Starts the game as Play asks (and a Career night, with `extra`): {"ok": true} or {"error"}
+pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra: StartExtra) -> Value {
     // nothing is written into a game that's being restored
     if st.game().is_some_and(|g| crate::backup::restoring_game(&g.hl)) {
-        return (StatusCode::OK, Json(json!({"error": crate::backup::RESTORING_GAME})));
+        return json!({"error": crate::backup::RESTORING_GAME});
     }
     // a game that's already open ignores a new launch: closing it is for the person at
     // the computer
     if req.restart {
-        if on.is_none() {
-            return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.closeCounterStrikeComputer", "Close Counter-Strike on the computer, then start the game.").en()})));
+        if !on_computer {
+            return json!({"error": crate::i18n::Msg::new("appApi.closeCounterStrikeComputer", "Close Counter-Strike on the computer, then start the game.").en()});
         }
         if let Err(e) = tokio::task::spawn_blocking(crate::sys::close_game).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("appApi.couldntCloseTheGame", "Couldn't close the game.").en().into())) {
-            return (StatusCode::OK, Json(json!({"error": e})));
+            return json!({"error": e});
         }
     }
     let Some(g) = st.game() else {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()})));
+        return json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()});
     };
     if g.dedicated {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from the Servers tab.").en()})));
+        return json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from the Servers tab.").en()});
     }
     if let Some(n) = req.bots {
         if let Err(e) = save_bots(&g.dir, n) {
-            return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("saved.couldntSaveTheBotCount", "Couldn't save the bot count ({{reason}}).").arg("reason", &e).en()})));
+            return json!({"error": crate::i18n::Msg::new("saved.couldntSaveTheBotCount", "Couldn't save the bot count ({{reason}}).").arg("reason", &e).en()});
         }
     }
     let map = req.map.filter(|m| m.len() <= 31 && m.chars().all(|c| c.is_ascii_alphanumeric() || "_.-".contains(c)));
     if let Some(why) = map.as_deref().and_then(|m| g.cant_load(m)) {
-        return (StatusCode::OK, Json(json!({"error": why})));
+        return json!({"error": why});
     }
     // (a last map this game can't load, say from a start that failed, isn't tried again)
-    let map = map.or_else(|| last_map(&st).map(|m| if g.cant_load(&m).is_some() { crate::servers::default_map() } else { m }));
+    let map = map.or_else(|| last_map(st).map(|m| if g.cant_load(&m).is_some() { crate::servers::default_map() } else { m }));
     if let Some(m) = req.mode.as_deref().filter(|m| !m.is_empty()) {
         if let Err(e) = start_in(&g, m, map.as_deref().filter(|_| !req.menu), &req.settings) {
-            return (StatusCode::OK, Json(json!({"error": e})));
+            return json!({"error": e});
+        }
+    }
+    if !extra.plugins.is_empty() {
+        // (a Career night's recorder: listed after the mode's plugins, for this start)
+        let ini = g.dir.join("addons/amxmodx/configs/plugins-gamemode.ini");
+        let mut text = crate::sys::read_latin1(&ini).unwrap_or_default();
+        for p in &extra.plugins {
+            if !text.lines().any(|l| l.split_whitespace().next().is_some_and(|w| w.eq_ignore_ascii_case(p))) {
+                text = format!("{}\n{p}\n", text.trim_end());
+            }
+        }
+        if let Err(e) = crate::sys::write_atomic(&ini, text.as_bytes()) {
+            return json!({"error": crate::i18n::Msg::new("appApi.couldntSwitchTheMode", "Couldn't switch the mode ({{reason}}).").arg("reason", &e).en()});
         }
     }
     // Play voice's push-to-talk key, in userconfig.cfg for this start
@@ -976,6 +1014,10 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
     let appid = if g.name == "cstrike" { "10" } else { "80" };
     // the game's console goes to qconsole.log, so a crash can be looked into afterwards
     let mut game_args: Vec<String> = vec!["-condebug".into()];
+    // the overlay's borderless window: the game in a window without a frame at the screen's size
+    if load_settings().overlay_borderless {
+        game_args.extend(crate::overlay::borderless_args(st.app.get().and_then(crate::overlay::screen_size)));
+    }
     if let Some(l) = req.lang.as_deref().filter(|l| (2..=3).contains(&l.len()) && l.bytes().all(|c| c.is_ascii_lowercase())) {
         game_args.extend(["+setinfo".into(), "lang".into(), l.to_string()]);
         // the engine saved the last one in config.cfg, which runs after the command line
@@ -991,7 +1033,10 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
         // a bot style's personalities are read when the map loads, so they go in first
         // (the plugin only switches them from the next map)
         let style = req.settings.get("gm_botstyle").cloned().or_else(|| effective(&g, &current_mode(&g), "gm_botstyle")).and_then(|s| s.parse::<usize>().ok()).and_then(|i| BOT_STYLE_FILES.get(i)).filter(|f| !f.is_empty() && g.dir.join(f).is_file());
-        if let Some(f) = style {
+        if let Some(f) = extra.profile.as_deref().filter(|f| g.dir.join(f).is_file()) {
+            // (a Career night's own players)
+            start.push(format!("bot_profile_db \"{f}\""));
+        } else if let Some(f) = style {
             // how they play together in this mode on this map (botplay.ini), when that file is there
             let mode = req.mode.clone().filter(|m| !m.is_empty()).unwrap_or_else(|| current_mode(&g));
             let f = flavoured_style_file(&g.dir, f, &mode, &m);
@@ -1005,8 +1050,10 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
 ", start.join("
 ")) };
     if let Err(e) = crate::sys::write_atomic(&start_cfg, text.as_bytes()) {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en()})));
+        return json!({"error": crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en()});
     }
+    // (before the start file: localinfo has to be set when the map's plugins load)
+    game_args.extend(extra.args);
     if !start.is_empty() {
         game_args.extend(["+exec".into(), START_CFG.into()]);
     }
@@ -1016,8 +1063,8 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
         tokio::task::spawn_blocking(move || crate::hamguard::before_start(&dir, "Play")).await.ok().flatten()
     };
     match crate::steam::launch(&g.hl, appid, &game_args) {
-        Ok(()) => (StatusCode::OK, Json(json!({"ok": true, "note": restored}))),
-        Err(e) => (StatusCode::OK, Json(json!({"error": e}))),
+        Ok(()) => json!({"ok": true, "note": restored}),
+        Err(e) => json!({"error": e}),
     }
 }
 

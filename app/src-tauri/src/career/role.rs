@@ -1,0 +1,228 @@
+//! Your role (CAREER-PLAN.md 9.3): three separate things.
+//!
+//! 1. **Running the clan**: always you. Player-captain (you play) or Manager-coach (you don't: your
+//!    five are bots, the bench in your place, and you watch or skip the nights).
+//! 2. **Your starting position**: entry, AWPer, lurker, support or anchor; it can change between
+//!    nights. The brain gives you a group of that kind in each plan (bot_ls_you_kind) and fills the
+//!    rest with bots.
+//! 3. **Who calls**: you, or one of your four as the in-game leader. A bot caller picks how plans
+//!    finish, tells you your spot at the start of each round ("Celery: you hold bombsite b") and
+//!    calls the rotation on CT. You can suggest a plan in chat ("how about rush b": he may say no,
+//!    by how much he trusts you) or overrule him ("lets do rush b": it wins, and he remembers).
+//!
+//! The record: each round, whether you went where he sent you (gm_scrim's "you": judged 20 s in),
+//! and the night's suggestions, the ones taken, and overrules. After the night the caller reacts:
+//! sent somewhere and ignored three times or more, he's annoyed (-1) and says so; followed in most
+//! rounds (at least five judged), he's pleased (+1); two overrules or more, he remembers (-1).
+//!
+//! State: the career's extra "role" {kind, pos, caller} ("player", world::YOU_POS, "you" by default).
+
+use super::save::{Career, Night, Outcome};
+use serde_json::{json, Value};
+
+pub const KINDS: &[&str] = &["player", "coach"];
+pub const POSITIONS: &[&str] = &["entry", "awp", "support", "lurk", "anchor"];
+
+fn get(c: &Career) -> Value {
+    c.extra.get("role").cloned().unwrap_or_else(|| json!({}))
+}
+
+/// "player" (Player-captain) or "coach" (Manager-coach)
+pub fn kind(c: &Career) -> String {
+    get(c)["kind"].as_str().filter(|k| KINDS.contains(k)).unwrap_or("player").to_string()
+}
+
+pub fn pos(c: &Career) -> String {
+    get(c)["pos"].as_str().filter(|k| POSITIONS.contains(k)).unwrap_or(super::world::YOU_POS).to_string()
+}
+
+/// Who calls: "you", or the id of one of your players
+pub fn caller(c: &Career) -> String {
+    let id = get(c)["caller"].as_str().unwrap_or("you").to_string();
+    if id != "you" && c.player(&id).is_some_and(|p| p.clan == c.clan.id) {
+        id
+    } else {
+        "you".into()
+    }
+}
+
+pub fn coach(c: &Career) -> bool {
+    kind(c) == "coach"
+}
+
+/// Sets what's given (each checked); the caller must be one of yours
+pub fn set(c: &mut Career, kind: Option<&str>, pos: Option<&str>, caller: Option<&str>) -> Result<(), String> {
+    let mut r = get(c);
+    if !r.is_object() {
+        r = json!({});
+    }
+    if let Some(k) = kind {
+        if !KINDS.contains(&k) {
+            return Err(crate::i18n::Msg::new("career.badRole", "That isn't a role.").en());
+        }
+        r["kind"] = json!(k);
+    }
+    if let Some(p) = pos {
+        if !POSITIONS.contains(&p) {
+            return Err(crate::i18n::Msg::new("career.badPosition", "That isn't a position.").en());
+        }
+        r["pos"] = json!(p);
+    }
+    if let Some(who) = caller {
+        if who != "you" && !c.player(who).is_some_and(|p| p.clan == c.clan.id) {
+            return Err(crate::i18n::Msg::new("career.badCaller", "The caller has to be one of your players.").en());
+        }
+        r["caller"] = json!(who);
+    }
+    c.extra.insert("role".into(), r);
+    Ok(())
+}
+
+/// The night file's lines: the caller (a bot of yours in tonight's five) and your position (when you
+/// play), and how much he trusts you (0-100: how he feels about you and his teamwork)
+pub fn ini_lines(c: &Career, n: &Night, home: &[&super::save::Player], you_play: bool) -> Vec<String> {
+    let mut out = Vec::new();
+    if n.kind == "tryout" {
+        return out;
+    }
+    let who = caller(c);
+    if let Some(p) = home.iter().find(|p| p.id == who) {
+        out.push(format!("caller={}", super::clan::game_name(c, p)));
+        let trust = (50 + p.feel as i32 * 8 + (p.stats.teamwork as i32 - 60) / 2).clamp(5, 95);
+        out.push(format!("trust={trust}"));
+    }
+    if you_play {
+        out.push(format!("youpos={}", pos(c)));
+    }
+    out
+}
+
+/// What the night's record says about the calls: (sent and judged, went, overruled, suggested, taken)
+pub fn record(o: &Outcome) -> (u32, u32, u32, u32, u32) {
+    let judged: Vec<i8> = o.log.iter().filter_map(|r| r.you.as_ref().map(|y| y.0)).filter(|w| *w >= 0).collect();
+    let went = judged.iter().filter(|w| **w == 1).count() as u32;
+    (judged.len() as u32, went, o.calls[2], o.calls[0], o.calls[1])
+}
+
+/// After a night you played with a bot caller: how he takes it (feel, a memory, a line in #clan)
+pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
+    let who = caller(c);
+    if who == "you" || !o.teams[0].iter().any(|l| l.id == who) {
+        return;
+    }
+    let (judged, went, overruled, _, _) = record(o);
+    let ignored = judged - went;
+    let mut feel = 0i8;
+    let args = json!({"went": went, "judged": judged, "ignored": ignored, "overruled": overruled});
+    if ignored >= 3 {
+        feel -= 1;
+        super::story::remember(c, &who, "memories.ignoredCalls", args.clone(), -1, &n.id);
+        super::story::say(c, "#clan", &who, "role.irc.ignored", args.clone(), &n.id);
+    } else if judged >= 5 && went * 10 >= judged * 7 {
+        feel += 1;
+        super::story::remember(c, &who, "memories.followedCalls", args.clone(), 1, &n.id);
+        super::story::say(c, "#clan", &who, "role.irc.followed", args.clone(), &n.id);
+    }
+    if overruled >= 2 {
+        feel -= 1;
+        super::story::remember(c, &who, "memories.overruled", args.clone(), -1, &n.id);
+        super::story::say(c, "#clan", &who, "role.irc.overruled", args.clone(), &n.id);
+    }
+    if let Some(p) = c.player_mut(&who) {
+        p.feel = (p.feel + feel).clamp(-5, 5);
+    }
+}
+
+/// A call from the phone or the overlay during your night, as the host's words to the bots
+/// (gm_extras' file channel, the same path Play voice takes): a suggestion the caller may turn
+/// down, or a call that wins (gm_tactics)
+pub fn call_line(how: &str, plan: &str) -> Result<String, String> {
+    let plan: String = plan.chars().filter(|ch| ch.is_alphanumeric() || matches!(ch, ' ' | '-' | ',')).take(40).collect();
+    let plan = plan.trim();
+    if plan.is_empty() {
+        return Err(crate::i18n::Msg::new("career.noPlanName", "Which plan?").en());
+    }
+    match how {
+        "suggest" => Ok(format!("ask host how about {plan}")),
+        "call" => Ok(format!("ask host lets do {plan}")),
+        _ => Err(crate::i18n::Msg::new("career.badCall", "That isn't a way to call a plan.").en()),
+    }
+}
+
+pub fn view(c: &Career) -> Value {
+    json!({"kind": kind(c), "pos": pos(c), "caller": caller(c), "kinds": KINDS, "positions": POSITIONS})
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::save::{Line, Round};
+    use super::*;
+
+    fn career() -> Career {
+        super::super::new_career("c-1", "cstrike", 1)
+    }
+
+    #[test]
+    fn calls_from_the_phone_are_the_hosts_words() {
+        assert_eq!(call_line("suggest", "Rush B").unwrap(), "ask host how about Rush B");
+        assert_eq!(call_line("call", "Pick, then A").unwrap(), "ask host lets do Pick, then A");
+        assert_eq!(call_line("call", "x\"; quit").unwrap(), "ask host lets do x quit", "nothing that could end the line");
+        assert!(call_line("call", "  ").is_err());
+        assert!(call_line("yell", "Rush B").is_err());
+    }
+
+    #[test]
+    fn defaults_and_checks() {
+        let mut c = career();
+        assert_eq!((kind(&c).as_str(), pos(&c).as_str(), caller(&c).as_str()), ("player", "anchor", "you"));
+        set(&mut c, Some("coach"), Some("awp"), Some("celery")).unwrap();
+        assert!(coach(&c));
+        assert_eq!((pos(&c).as_str(), caller(&c).as_str()), ("awp", "celery"));
+        assert!(set(&mut c, Some("boss"), None, None).is_err());
+        assert!(set(&mut c, None, Some("sniper"), None).is_err());
+        assert!(set(&mut c, None, None, Some("lawnchair")).is_err(), "not yours");
+        // a caller who left isn't the caller anymore
+        c.player_mut("celery").unwrap().clan = super::super::people::LEFT.into();
+        assert_eq!(caller(&c), "you");
+    }
+
+    #[test]
+    fn the_night_file_names_the_caller_and_your_spot() {
+        let mut c = career();
+        set(&mut c, None, Some("entry"), Some("celery")).unwrap();
+        let n = c.nights[0].clone();
+        let five: Vec<&super::super::save::Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect();
+        let lines = ini_lines(&c, &n, &five, true);
+        assert!(lines.contains(&"caller=[bH]Celery".to_string()), "{lines:?}");
+        assert!(lines.iter().any(|l| l.starts_with("trust=")));
+        assert!(lines.contains(&"youpos=entry".to_string()));
+        assert!(!ini_lines(&c, &n, &five, false).iter().any(|l| l.starts_with("youpos")), "watching: no spot");
+        let owned: Vec<super::super::save::Player> = five.iter().map(|p| (*p).clone()).collect();
+        set(&mut c, None, None, Some("you")).unwrap();
+        let five: Vec<&super::super::save::Player> = owned.iter().collect();
+        assert!(!ini_lines(&c, &n, &five, true).iter().any(|l| l.starts_with("caller")));
+    }
+
+    #[test]
+    fn the_caller_reacts_to_the_record() {
+        let mut c = career();
+        set(&mut c, None, None, Some("celery")).unwrap();
+        let n = c.nights[0].clone();
+        let mut o = Outcome { teams: [vec![Line { id: "celery".into(), ..Default::default() }], vec![]], ..Default::default() };
+        o.log = (0..8).map(|i| Round { you: Some((if i < 4 { 0 } else { 1 }, "BombsiteB".into())), ..Default::default() }).collect();
+        o.calls = [1, 0, 2];
+        assert_eq!(record(&o), (8, 4, 2, 1, 0));
+        let before = c.player("celery").unwrap().feel;
+        after_night(&mut c, &n, &o);
+        assert_eq!(c.player("celery").unwrap().feel, (before - 2).clamp(-5, 5), "ignored four times and overruled twice");
+        assert!(c.messages.iter().any(|m| m.key == "role.irc.ignored"));
+        assert!(c.messages.iter().any(|m| m.key == "role.irc.overruled"));
+        // followed: pleased
+        let mut good = o.clone();
+        good.log = (0..8).map(|_| Round { you: Some((1, "BombsiteB".into())), ..Default::default() }).collect();
+        good.calls = [0, 0, 0];
+        let before = c.player("celery").unwrap().feel;
+        after_night(&mut c, &n, &good);
+        assert_eq!(c.player("celery").unwrap().feel, (before + 1).clamp(-5, 5));
+    }
+}

@@ -1,0 +1,291 @@
+//! Custom players and shareable rosters (CAREER-PLAN.md 5, Slice 8): players and clans are just
+//! files, so people can make them, share them and bring them into a career.
+//!
+//! - `.lsplayer` (JSON): a name, country, age, position, gun, traits, a bio, a voice pitch and
+//!   stats from a **point budget** (`BUDGET` over aim, reflexes, nerve, teamwork and utility, each
+//!   20-95), so a shared player is never a superman. Aggression is a style, not a skill: free.
+//! - `.lsroster`: a clan (name, tag, home region, crest colors) and 5-7 players.
+//! - Into a career: a roster as your starting clan, as a rival clan (it takes a league place from
+//!   next season), or its players (and single players) as tryout candidates.
+//! - Nothing real ships: no real players' names in what the app makes; people may make their own.
+
+use super::save::{Career, Clan, Player, Stats};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+
+/// What a player's five skills may add up to (an average of 68)
+pub const BUDGET: u32 = 340;
+pub const MIN_STAT: u8 = 20;
+pub const MAX_STAT: u8 = 95;
+pub const POSITIONS: &[&str] = &["entry", "awp", "support", "lurk", "anchor"];
+pub const GUNS: &[&str] = &["ak47", "m4a1", "awp", "mp5", "galil", "famas", "deagle"];
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct PlayerFile {
+    pub format: String,
+    pub version: u32,
+    pub name: String,
+    pub country: String,
+    pub age: u8,
+    pub pos: String,
+    pub gun: String,
+    pub traits: String,
+    pub bio: String,
+    pub pitch: u8,
+    pub stats: Stats,
+    /// "f" or "m" ("" : the career's Men <-> Women slider decides)
+    pub gender: String,
+    /// a voice pack name when the voice pack is installed ("" none; budget::valid_voice)
+    pub voice: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct ClanFile {
+    pub name: String,
+    pub tag: String,
+    pub region: String,
+    pub colors: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct RosterFile {
+    pub format: String,
+    pub version: u32,
+    pub clan: ClanFile,
+    pub players: Vec<PlayerFile>,
+}
+
+fn clean_text(s: &str, max: usize) -> String {
+    super::night::safe_name(s).trim().chars().filter(|c| !c.is_control()).take(max).collect()
+}
+
+/// A player from a file, made fair: the name cleaned, the stats in range and within the budget
+/// (over it, every skill is cut by the same share), the rest kept to what the game knows
+pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, String> {
+    let name = clean_text(&f.name, 24);
+    if name.chars().count() < 2 {
+        return Err(crate::i18n::Msg::new("career.playerName", "A player needs a name (two letters at least).").en());
+    }
+    let mut s = f.stats.clone();
+    for v in [&mut s.aim, &mut s.reflexes, &mut s.nerve, &mut s.teamwork, &mut s.utility] {
+        *v = (*v).clamp(MIN_STAT, MAX_STAT);
+    }
+    s.aggression = s.aggression.clamp(0, 100);
+    let total = s.aim as u32 + s.reflexes as u32 + s.nerve as u32 + s.teamwork as u32 + s.utility as u32;
+    if total > BUDGET {
+        let k = BUDGET as f32 / total as f32;
+        for v in [&mut s.aim, &mut s.reflexes, &mut s.nerve, &mut s.teamwork, &mut s.utility] {
+            *v = ((*v as f32 * k).floor() as u8).max(MIN_STAT);
+        }
+    }
+    let pos = if POSITIONS.contains(&f.pos.as_str()) { f.pos.clone() } else { "support".into() };
+    let gun = if GUNS.contains(&f.gun.as_str()) { f.gun.clone() } else if pos == "awp" { "awp".into() } else { "ak47".into() };
+    let mut p = Player {
+        id: id.into(),
+        name,
+        clan: clan.into(),
+        pos,
+        stats: s,
+        gun,
+        age: f.age.clamp(13, 60),
+        region: clean_text(&f.country, 4).to_lowercase(),
+        // (only the traits the people plugin knows: key=value words)
+        traits: f.traits.split_whitespace().filter(|t| t.contains('=') && t.len() < 24 && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '=' || c == '_')).take(8).collect::<Vec<_>>().join(" "),
+        pitch: if f.pitch == 0 { 100 } else { f.pitch.clamp(70, 130) },
+        ..Default::default()
+    };
+    if !f.bio.trim().is_empty() {
+        p.extra.insert("bio".into(), json!(f.bio.chars().filter(|c| !c.is_control()).take(240).collect::<String>()));
+    }
+    if f.gender == "f" || f.gender == "m" {
+        p.extra.insert("g".into(), json!(f.gender));
+    }
+    if super::budget::valid_voice(&f.voice) {
+        p.extra.insert("voice".into(), json!(f.voice));
+    }
+    p.extra.insert("custom".into(), json!(true));
+    Ok(p)
+}
+
+/// The file for a player (for sharing)
+pub fn player_file(p: &Player) -> PlayerFile {
+    PlayerFile {
+        format: "lsplayer".into(),
+        version: 1,
+        name: p.name.clone(),
+        country: p.region.clone(),
+        age: p.age,
+        pos: p.pos.clone(),
+        gun: p.gun.clone(),
+        traits: p.traits.clone(),
+        bio: p.extra.get("bio").and_then(|v| v.as_str()).unwrap_or("").into(),
+        pitch: p.pitch,
+        stats: p.stats.clone(),
+        gender: super::people::gender(p).into(),
+        voice: p.extra.get("voice").and_then(|v| v.as_str()).unwrap_or("").into(),
+    }
+}
+
+/// Your clan as a roster file (you're not in it: you're the person)
+pub fn roster_of(c: &Career) -> RosterFile {
+    RosterFile {
+        format: "lsroster".into(),
+        version: 1,
+        clan: ClanFile {
+            name: c.clan.name.clone(),
+            tag: c.clan.tag.clone(),
+            region: c.clan.region.clone(),
+            colors: c.clan.extra.get("colors").and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default(),
+        },
+        players: c.players.iter().filter(|p| p.clan == c.clan.id).map(player_file).collect(),
+    }
+}
+
+/// A file's text as a roster: a .lsroster, or a single .lsplayer as a one-player roster
+pub fn parse(text: &str) -> Result<RosterFile, String> {
+    let bad = || crate::i18n::Msg::new("career.badRosterFile", "That isn't a Loner-Strike player or roster file.").en();
+    if text.len() > 256 * 1024 {
+        return Err(bad());
+    }
+    let v: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|_| bad())?;
+    match v["format"].as_str() {
+        Some("lsroster") => {
+            let r: RosterFile = serde_json::from_value(v).map_err(|_| bad())?;
+            if r.players.is_empty() || r.players.len() > 7 {
+                return Err(crate::i18n::Msg::new("career.rosterSize", "A roster has 1 to 7 players.").en());
+            }
+            Ok(r)
+        }
+        Some("lsplayer") => {
+            let p: PlayerFile = serde_json::from_value(v).map_err(|_| bad())?;
+            Ok(RosterFile { format: "lsroster".into(), version: 1, players: vec![p], ..Default::default() })
+        }
+        _ => Err(bad()),
+    }
+}
+
+/// A name nobody in the career has (a clash gets a number)
+fn free_name(c: &Career, name: &str) -> String {
+    let taken = |n: &str| c.players.iter().any(|p| p.name.eq_ignore_ascii_case(n));
+    if !taken(name) {
+        return name.into();
+    }
+    (2..).map(|i| format!("{name}{i}")).find(|n| !taken(n)).unwrap()
+}
+
+/// A roster's players as tryout candidates (unknown until a report or a tryout night, like any)
+pub fn as_candidates(c: &mut Career, r: &RosterFile) -> Result<usize, String> {
+    let mut n = 0;
+    for f in &r.players {
+        let id = format!("x{}", c.players.iter().filter(|p| p.id.starts_with('x')).count() + 1);
+        let mut p = player_from(f, &id, super::tryouts::TRIAL)?;
+        p.name = free_name(c, &p.name);
+        // (scaled to the career's cap; those numbers are his potential, he starts lower)
+        super::budget::bring_in(c, &mut p);
+        p.extra.insert("line".into(), json!(n as u32 % 8));
+        p.extra.insert("cond".into(), json!(""));
+        c.players.push(p);
+        n += 1;
+    }
+    Ok(n)
+}
+
+/// A roster as a rival clan: it's in the career now and takes a place in the league from next
+/// season (the weakest clan of your division makes room)
+pub fn as_rival(c: &mut Career, r: &RosterFile) -> Result<String, String> {
+    if r.players.len() < 5 {
+        return Err(crate::i18n::Msg::new("career.rosterFive", "A clan needs five players.").en());
+    }
+    let n = c.others.iter().filter(|o| o.id.starts_with("imp")).count() + 1;
+    let id = format!("imp{n}");
+    let name = clean_text(&r.clan.name, 24);
+    let name = if name.chars().count() < 2 { format!("Imported {n}") } else { name };
+    let tag: String = clean_text(&r.clan.tag, 5).chars().filter(|ch| !ch.is_whitespace()).collect();
+    let mut clan = Clan { id: id.clone(), name, tag: if tag.is_empty() { format!("I{n}") } else { tag }, region: clean_text(&r.clan.region, 4).to_lowercase(), ..Default::default() };
+    clan.extra.insert("imported".into(), json!(true));
+    for (j, f) in r.players.iter().take(7).enumerate() {
+        let mut p = player_from(f, &format!("{id}p{}", j + 1), &id)?;
+        p.name = free_name(c, &p.name);
+        // (a rival's players fit the cap too; no potential to grow into)
+        super::budget::fit(c, &mut p);
+        c.players.push(p);
+    }
+    super::clan::sanitize(&mut clan);
+    c.others.push(clan);
+    let q = c.extra.entry("joining").or_insert_with(|| json!([]));
+    if let Some(a) = q.as_array_mut() {
+        a.push(json!(id));
+    }
+    Ok(id)
+}
+
+/// A roster as your own starting clan: its name and tag, its players signed (the first four
+/// start, the rest on the bench)
+pub fn as_start(r: &RosterFile) -> Result<(Clan, Vec<Player>), String> {
+    if r.players.len() < 4 {
+        return Err(crate::i18n::Msg::new("career.rosterFour", "Your clan needs four players besides you.").en());
+    }
+    let clan = super::tryouts::own_clan(&r.clan.name, &r.clan.tag, "[tag]", &r.clan.region, &r.clan.colors)?;
+    let mut out = Vec::new();
+    for (j, f) in r.players.iter().take(super::tryouts::MAX).enumerate() {
+        let mut p = player_from(f, &format!("m{}", j + 1), super::tryouts::OWN)?;
+        p.bench = j >= 4;
+        p.feel = 2;
+        out.push(p);
+    }
+    Ok((clan, out))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pf(name: &str, aim: u8) -> PlayerFile {
+        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new(), voice: String::new() }
+    }
+
+    #[test]
+    fn a_player_file_is_made_fair() {
+        // 95+80+70+60+60 = 365 over 340: every skill cut by the same share; nothing over 95
+        let p = player_from(&pf("Deagle;Swede", 99), "x1", "trial").unwrap();
+        let s = &p.stats;
+        assert!(s.aim as u32 + s.reflexes as u32 + s.nerve as u32 + s.teamwork as u32 + s.utility as u32 <= BUDGET);
+        assert!(s.aim <= MAX_STAT && s.aim > s.reflexes);
+        assert_eq!(p.name, "DeagleSwede");
+        assert_eq!(p.traits, "humor=dry", "only traits the plugin knows");
+        assert_eq!(p.pitch, 100);
+        assert!(player_from(&pf("x", 60), "x1", "trial").is_err());
+        // a file and back
+        let back = player_file(&p);
+        assert_eq!((back.format.as_str(), back.name.as_str(), back.stats.aim), ("lsplayer", "DeagleSwede", s.aim));
+    }
+
+    #[test]
+    fn rosters_in_and_out_of_a_career() {
+        let mut c = super::super::new_career("c-rost", "cstrike", 1);
+        // your clan out as a roster, and parsed back
+        let r = roster_of(&c);
+        assert_eq!((r.clan.name.as_str(), r.players.len()), ("Basement Heroes", 5));
+        let text = serde_json::to_string(&r).unwrap();
+        let back = parse(&text).unwrap();
+        assert_eq!(back, r);
+        // a single player file reads as a one-player roster; junk doesn't
+        assert_eq!(parse(&serde_json::to_string(&pf("Swede", 80)).unwrap()).unwrap().players.len(), 1);
+        assert!(parse("{\"format\":\"x\"}").is_err() && parse("nope").is_err());
+        // as candidates: names that clash get a number
+        let n = as_candidates(&mut c, &back).unwrap();
+        assert_eq!(n, 5);
+        assert!(c.players.iter().any(|p| p.clan == "trial" && p.name == "Leek2"));
+        // as a rival: in the career, joining the league next season
+        let id = as_rival(&mut c, &back).unwrap();
+        assert_eq!(c.players.iter().filter(|p| p.clan == id).count(), 5);
+        assert_eq!(c.extra["joining"], json!([id]));
+        // as a starting clan
+        let (clan, players) = as_start(&back).unwrap();
+        assert_eq!((clan.id.as_str(), players.len(), players.iter().filter(|p| p.bench).count()), ("own", 5, 1));
+        assert!(as_start(&RosterFile { players: vec![pf("a1", 50), pf("b1", 50)], ..Default::default() }).is_err());
+    }
+}
