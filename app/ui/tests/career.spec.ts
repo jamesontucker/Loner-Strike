@@ -792,6 +792,7 @@ test("your role: the plan trail's switch, on by default, saved for the next game
   const posts: [string, Record<string, unknown>][] = [];
   const c = career(VIEWS(), "role");
   await open(page, { section: "career", handle: c.handle, posts });
+  await tab(page, "Team").click();
   const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) });
   const trail = panel.getByRole("group", { name: "Plan trail" });
   await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
