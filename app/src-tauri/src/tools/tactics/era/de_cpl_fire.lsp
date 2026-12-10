@@ -11,7 +11,6 @@ book t gun name=CSS 2-3 A split
 book t gun name=CSS B rush
 book t gun name=CSS save: short B, one flash
 book t gun name=CSS save: smoke B, walk the tracks
-book t slump name=CSS spread
 book t last name=CSS mid: boost over the fence
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
@@ -19,7 +18,6 @@ book ct won name=Era-style: anti-eco 1-2-2
 book ct gun name=CSS default
 book ct gun name=Era-style: 3-1-1 A heavy
 book ct gun name=Era-style: eco stack B
-book ct slump name=CSS default
 plan t often=often id=fire-t-spread src=CSS era=all conf=well ref=CSS-cpl_fire name=CSS spread
 finish name=CSS 2-3 A split
 finish name=CSS 2-3 B split

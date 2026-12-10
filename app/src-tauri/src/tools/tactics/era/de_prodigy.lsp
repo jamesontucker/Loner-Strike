@@ -9,7 +9,6 @@ book t gun name=Era-style: crates to A, flash first
 book t gun name=Era-style: fake B, take A
 book t gun name=Era-style: B split long hall and crates
 book t gun name=Era-style: eco flash rush B
-book t slump name=Era-style: smoke the doors, windows to B
 book t last name=Era-style: fake B, take A
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
@@ -17,7 +16,6 @@ book ct won name=Era-style: anti-eco, guard house back
 book ct gun name=Era-style: crate AWP, guard the A vents
 book ct gun name=Era-style: pipe AWP, B heavy
 book ct gun name=Era-style: eco stack B
-book ct slump name=Era-style: crate AWP, guard the A vents
 plan t when=pistol id=prod-era-pistolb src=era-style era=all conf=inferred ref=Fandom-prodigy name=Era-style: pistol long hall to B
 group 4 for=bomb name=Windows, long hall
 stop 2100 700 -391

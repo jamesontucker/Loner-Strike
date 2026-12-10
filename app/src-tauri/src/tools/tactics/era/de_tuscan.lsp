@@ -11,7 +11,6 @@ book t gun name=compLexity default 2-2-1 (mill)
 book t gun name=ESC: A through mid and right ramp
 book t gun name=compLexity eco (mill)
 book t gun name=TUSCAN-05: fast B over the bridge
-book t slump name=compLexity default 2-2-1 (mill)
 book t last name=CSS fake A, take B (mill)
 book ct mix
 book ct pistol name=compLexity pistol (mill)
@@ -22,7 +21,6 @@ book ct gun name=compLexity mid push (mill)
 book ct gun name=compLexity standard 2-1-2 (mill)
 book ct gun name=Community: B banana AWP, link held
 book ct gun name=Era-style: eco stack A
-book ct slump name=Community: B banana AWP, link held
 plan t when=pistol src=CSS id=tusc-t1 era=2005-2012 conf=inferred ref=mill-reuse name=CSS pistol A at 0:40 (mill)
 group 2 for=bomb name=Kitty pair
 stop 300 2300 192

@@ -12,7 +12,6 @@ book t gun name=Slow B
 book t gun name=Fake B to A
 book t gun name=Spread
 book t gun name=Eco rush A halls
-book t slump name=Spread
 book t last name=Default A
 book t gun name=GB split: mid into the connector
 book t gun name=Fake mid, B after a pick
@@ -24,7 +23,6 @@ book ct gun name=A setup
 book ct gun name=B setup
 book ct gun name=Back-of-B AWP, floater
 book ct gun name=GameStar five roles
-book ct slump name=B setup
 book ct pistol name=GB pistol A overstack
 book ct gun name=compLexity cbble
 plan t deadline=75 src=CSS era=all conf=well id=cbble-t1 name=Default A

@@ -11,7 +11,6 @@ book t gun name=FORGE-06: B split rush
 book t gun name=Era-style: B rush through the back
 book t gun name=Era-style: spread
 book t gun name=Era-style: eco rush the back
-book t slump name=Era-style: spread
 book t last name=Era-style: fake A, take B back
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
@@ -21,7 +20,6 @@ book ct gun name=FORGE-06: 3 B (2 on the back), 2 A
 book ct gun name=Era-style: A setup
 book ct gun name=Era-style: early mid contest
 book ct gun name=Era-style: eco stack B
-book ct slump name=Era-style: B setup, man on the back
 plan t when=pistol id=forge-era-pistolb src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: pistol 4-1 B main
 group 4 for=bomb name=B main
 stop 1800 -500 64

@@ -7,7 +7,6 @@ book t gun name=Water hit, door lurker
 book t gun name=Bridge push
 book t gun name=Eco rush water
 book t gun name=Eco rush bridge
-book t slump name=Bridge push
 book t last name=Water hit, door lurker
 book ct mix
 book ct pistol name=Standard 2-2-1
@@ -18,7 +17,6 @@ book ct gun name=Bridge hold, doors push
 book ct gun name=Bridge courtyard
 book ct gun name=1 doors 2 water
 book ct gun name=2 doors 1 water
-book ct slump name=Standard 2-2-1
 plan t deadline=72 src=Aztec-RU era=all conf=well id=aztec-t1 name=Water hit, door lurker
 if contact at=-540,-1510,-224 name=Water switch to bridge site
 group 3 for=bomb name=Water

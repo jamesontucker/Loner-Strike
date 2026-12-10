@@ -10,7 +10,6 @@ book t gun name=Era-style: B through mid, smokes
 book t gun name=Era-style: fake B, take A
 book t gun name=Era-style: spread
 book t gun name=Era-style: eco hunt mid
-book t slump name=Era-style: 4-1 lurker default
 book t last name=Era-style: A split 2-3
 book ct mix
 book ct pistol name=Era-style: pistol A crossfire
@@ -20,7 +19,6 @@ book ct gun name=Era-style: site-heavy, light mid
 book ct gun name=Era-style: aggressive mid
 book ct gun name=Era-style: 2-1-2
 book ct gun name=Era-style: eco stack A
-book ct slump name=Era-style: site-heavy, light mid
 plan t when=pistol id=mirage-era-pistol src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: pistol mid, B on call
 group 1 job=bait name=Fake A at the pit, back to mid
 stop 1150 700 0

@@ -11,7 +11,6 @@ book t gun name=CSS spread
 book t gun name=CSS primary B
 book t gun name=CSS fake B, take A
 book t gun name=Fnatic eco: hunt the mid CT
-book t slump name=Fnatic default 4-1
 book t last name=Fnatic A split 2-3
 book ct mix
 book ct pistol name=Fnatic pistol A crossfire
@@ -23,7 +22,6 @@ book ct gun name=CSS 3-1-1
 book ct gun name=CSS 2-1-2
 book ct gun name=CSS detailed: preflash the ramp
 book ct gun name=Era-style: eco stack A
-book ct slump name=Fnatic default: site-heavy
 plan t when=pistol id=strike-t1 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic pistol: mid to 10, B on call
 group 1 job=bait name=cArn: fake A, back over the parapet
 stop 1150 700 0
