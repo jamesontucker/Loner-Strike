@@ -391,7 +391,7 @@
   "spotsEnemy": "When it spots an enemy.",
   "come": "Where they come from",
   "width": "Width",
-  "noServersYetMake": "You have no servers yet. Make one on the Servers page.",
+  "noServersYetMake": "You have no servers yet. Make one under Host › New server.",
   "gameDoesntStands": " Your game doesn't have it, so {{path}} stands in.",
   "gameIsntRunningMap": "Your game isn't running a map: start one to try your creatures.",
   "types": "Your types",

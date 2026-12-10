@@ -94,7 +94,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "No servers are on the list right now. Host one under Servers and turn on \"On the Loner-Strike server list\" on its Who can join tab.",
+    "noServersAreOnThe": "No servers are on the list right now. Make one under Host › New server and turn on \"On the Loner-Strike server list\" on its Who can join tab.",
     "noFavoritesYetAddA": "No favorites yet. Add a server by its address, or pick one in another tab and press Add to favorites.",
     "serversYouJoinFromHere": "Servers you join from here show up here.",
     "noGamesFoundOnYour": "No games found on your network. Check the game is running on the other computer and that you're both on the same Wi-Fi, then click Refresh all."

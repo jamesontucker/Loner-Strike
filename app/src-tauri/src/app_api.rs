@@ -978,7 +978,7 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         return json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()});
     };
     if g.dedicated {
-        return json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from the Servers tab.").en()});
+        return json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from Host.").en()});
     }
     if let Some(n) = req.bots {
         if let Err(e) = save_bots(&g.dir, n) {

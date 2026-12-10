@@ -372,7 +372,7 @@
     "title": "Send my weapons to…",
     "intro": "Your weapons go to your servers with their models, sounds and HUD pictures. A server's own weapons are never touched.",
     "looking": "Looking at your servers…",
-    "noServers": "No servers yet. Make one under Servers.",
+    "noServers": "No servers yet. Make one under Host › New server.",
     "servers": "Servers",
     "uploaded": "(on another computer: uploaded)",
     "send": "Send",

@@ -785,7 +785,7 @@ pub(crate) fn compiler(g: &Game) -> Result<(PathBuf, crate::steam::Install), Str
     if !exe.is_file() {
         return Err(crate::i18n::Msg::new("tools.plugins.yourGameHasNoAmx", "Your game has no AMX Mod X compiler yet. Install the basics (Mods page) first.").en().into());
     }
-    let install = install_of(g).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.couldntFindYourGames", "Couldn't find your game's install to run the compiler in. Set up your game on the Setup page first.").en())?;
+    let install = install_of(g).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.couldntFindYourGames", "Couldn't find your game's install to run the compiler in. Set up your game first: Settings › Setup.").en())?;
     if install.kind == "crossover" && !Path::new(CROSSOVER_WINE).is_file() {
         return Err(crate::i18n::Msg::new("tools.plugins.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications, so plugins can't be compiled on this Mac.").en().into());
     }
