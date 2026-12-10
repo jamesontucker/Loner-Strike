@@ -46,7 +46,7 @@ pub fn share_sheet(app: &tauri::AppHandle, path: &Path, x: f64, y: f64) -> Resul
 mod mac {
     use objc2::rc::Retained;
     use objc2::runtime::AnyObject;
-    use objc2::MainThreadMarker;
+    use objc2::{AnyThread, MainThreadMarker};
     use objc2_app_kit::{NSSharingServicePicker, NSView};
     use objc2_foundation::{NSArray, NSPoint, NSRect, NSRectEdge, NSSize, NSString, NSURL};
     use std::cell::RefCell;
@@ -58,7 +58,7 @@ mod mac {
 
     /// On the main thread: the picker for one file, at (x, y) from the view's top left.
     pub fn show(view: usize, path: &str, x: f64, y: f64) -> Result<(), String> {
-        let mtm = MainThreadMarker::new().ok_or("not on the main thread")?;
+        let _main = MainThreadMarker::new().ok_or("not on the main thread")?;
         if view == 0 {
             return Err("The Loner-Strike window isn't open.".into());
         }
