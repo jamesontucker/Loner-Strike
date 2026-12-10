@@ -989,7 +989,7 @@ stop 100 1520 0 throw=flash
 stop 420 2050 -128
 stop 1050 2500 96
 post 330 1650 24
-plan t deadline=75 src=GotFrag Midway era=2004 conf=common id=p5-d2-fake1 ref=GF-5621 name=Fake B, A via cat
+plan t deadline=75 src=GotFrag-Midway era=2004 conf=common id=p5-d2-fake1 ref=GF-5621 name=Fake B, A via cat
 group 2 job=bait name=Sell B
 stop -750 -790 127
 stop -1950 450 1
@@ -1007,7 +1007,7 @@ stop 1050 2500 96
 post 1050 2500 96
 post 420 2050 -128
 post 1420 2450 73
-plan t when=broke buy=save src=GotFrag Midway era=2004 conf=common id=p5-d2-fake2 ref=GF-5621 name=Save fake: fake A, plant B
+plan t when=broke buy=save src=GotFrag-Midway era=2004 conf=common id=p5-d2-fake2 ref=GF-5621 name=Save fake: fake A, plant B
 group 4 job=bait name=Long impact
 stop -750 -790 127
 stop 450 0 0
