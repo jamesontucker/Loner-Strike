@@ -1057,7 +1057,7 @@ fn mcp_route_coverage() {
     let mut files = vec![];
     walk(std::path::Path::new("src"), &mut files);
     for f in files.iter().filter(|f| !f.components().any(|c| c.as_os_str() == "mcp")) {
-        let t = without_test_items(&std::fs::read_to_string(f).unwrap());
+        let t = without_test_items(&source_text(&std::fs::read_to_string(f).unwrap()));
         for c in re.captures_iter(&t) {
             for m in ["get", "post"] {
                 let (up, path) = (m.to_uppercase(), &c[1]);
@@ -1076,6 +1076,12 @@ fn mcp_route_coverage() {
         assert!(!why.is_empty());
         assert!(matches!(routes::policy(m, &p.replace(':', "x"), &json!({})), routes::Policy::UserOnly(_)), "{m} {p}");
     }
+}
+
+/// Source text as these checks read it: LF line ends, whatever the checkout has (Git for Windows'
+/// core.autocrlf=true checks the source out with CRLF, and the checks look for "\n}\n" and "{\n").
+fn source_text(t: &str) -> String {
+    t.replace("\r\n", "\n")
 }
 
 /// A file's text without its #[cfg(test)] items (a test module anywhere in the file, a test-only
@@ -1786,7 +1792,7 @@ impl Handlers {
                     }
                 } else if name.ends_with(".rs") && name != "tests.rs" && !name.ends_with("_tests.rs") {
                     let module = if name == "mod.rs" { d.file_name().unwrap().to_string_lossy().to_string() } else { name.trim_end_matches(".rs").to_string() };
-                    out.push((module, std::fs::read_to_string(&p).unwrap()));
+                    out.push((module, source_text(&std::fs::read_to_string(&p).unwrap())));
                 }
             }
         }
@@ -2302,7 +2308,7 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
     }
     // each of Career's extras ({do} on /more, career/more.rs act and the skins one in career/mod.rs)
     // is described, and has a policy of its own (not the catch-all question)
-    let src = include_str!("../career/more.rs");
+    let src = source_text(include_str!("../career/more.rs"));
     let act = &src[src.find("pub fn act(").unwrap()..];
     let act = &act[..act.find("\n}\n").unwrap()];
     let mut dos: Vec<String> = regex::Regex::new(r#"(?m)^\s+"(\w+)" =>"#).unwrap().captures_iter(act).map(|c| c[1].to_string()).collect();
