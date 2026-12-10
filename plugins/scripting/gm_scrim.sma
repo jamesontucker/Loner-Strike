@@ -175,7 +175,7 @@ new CsTeams:g_VoteSide, g_Vote[33], g_VoteMenus[33] = { -1, ... }
 enum { BUY_FULL, BUY_ECO, BUY_FORCE }
 #define TASK_BOTMONEY 6301
 #define TASK_CALLBUY  6310
-new g_pBotEco, g_SideBuy[3], g_Held[33], g_Cap[33]
+new g_pBotEco, g_pLast, g_SideBuy[3], g_Held[33], g_Cap[33]
 // each side's buy this round for Loner-Strike's bot brain (gm_scrim_buy_t / _ct: 0 buy, 1 save, 2 force)
 new g_pBuySide[3]
 new g_PausesLeft[2], bool:g_PausePending, g_PauseTeam = -1, bool:g_Paused, g_PausedAt, g_PauseBy[32]
@@ -197,6 +197,9 @@ public plugin_init()
 	g_pKnife     = register_cvar("gm_scrim_knife", "1")
 	g_pBots      = register_cvar("gm_scrim_bots", "1")
 	g_pBotEco    = register_cvar("gm_scrim_boteco", "1")
+	// (1 on a half's last round or a match point: money won't carry over, so the bots buy what they can and the
+	// brain's books take their "last" plans; the brain reads it since the match keeps mp_maxrounds at 0)
+	g_pLast      = register_cvar("gm_scrim_last", "0")
 	g_pBuySide[1] = register_cvar("gm_scrim_buy_t", "0")
 	g_pBuySide[2] = register_cvar("gm_scrim_buy_ct", "0")
 	g_pPlayers   = register_cvar("gm_scrim_players", "10")
@@ -287,6 +290,7 @@ public plugin_end()
 	restore_money()
 	// the next mode isn't a match (cvars outlive the plugin)
 	set_cvar_num("gm_scrim_phase", 0)
+	set_cvar_num("gm_scrim_last", 0)
 	set_cvar_num("gm_scrim_career", 0)
 }
 
@@ -1024,8 +1028,19 @@ bool:pistol_round()
 	return !g_InOt && (g_Rounds == 0 || g_Rounds == g_MaxRounds / 2)
 }
 
+// The half's last round, or one side a round from the match
+bool:last_round()
+{
+	if (g_Phase != PH_LIVE || g_InOt)
+		return false
+	if (g_Rounds == g_MaxRounds / 2 - 1 || g_Rounds == g_MaxRounds - 1)
+		return true
+	return side_score(CS_TEAM_T) >= g_MaxRounds / 2 || side_score(CS_TEAM_CT) >= g_MaxRounds / 2
+}
+
 public task_bot_buy()
 {
+	set_pcvar_num(g_pLast, last_round() ? 1 : 0)
 	if (g_Phase != PH_LIVE || !get_pcvar_num(g_pBotEco))
 	{
 		set_pcvar_num(g_pBuySide[1], BUY_FULL)
@@ -1063,7 +1078,8 @@ plan_side(t)
 		// one round from losing the match: saving doesn't help, buy what you can
 		new CsTeams:side = t == 1 ? CS_TEAM_T : CS_TEAM_CT
 		new them = side_score(side == CS_TEAM_T ? CS_TEAM_CT : CS_TEAM_T)
-		new last = them >= g_MaxRounds / 2
+		// (the half's last round too: the money doesn't carry into the next half)
+		new last = them >= g_MaxRounds / 2 || last_round()
 		g_SideBuy[t] = (last || (avg >= 2500 && random_num(1, 100) <= 30)) ? BUY_FORCE : BUY_ECO
 	}
 	// (the bot brain reads it when the bots buy: 0.5 s or more into the round, after this)
