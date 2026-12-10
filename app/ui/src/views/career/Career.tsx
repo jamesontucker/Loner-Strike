@@ -271,7 +271,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund }: { view: View; 
           </button>
         ))}
       </nav>
-      <div className="career-stat">
+      <div className="career-topstat">
         <span className="career-season-line">
           {t("header.when", { season: t(`seasons.${c.season || "spring"}`), year: c.year, week: c.week })}
           {place >= 0 && (

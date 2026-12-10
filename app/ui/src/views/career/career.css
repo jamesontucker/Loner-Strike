@@ -30,7 +30,7 @@
 .career-tabs button { padding: 9px 16px; font-size: 16px; white-space: nowrap; }
 .career-tabs [aria-selected="true"] { background: var(--deep, #262b20); box-shadow: var(--sunken); color: var(--signal); }
 .career-tabs .count { background: var(--signal); color: var(--signal-ink); padding: 0 6px; margin-left: 7px; font-weight: 700; }
-.career-stat { margin-left: auto; display: flex; gap: 8px 18px; align-items: center; font-size: 15px; flex-wrap: wrap; justify-content: flex-end; }
+.career-topstat { flex: 1 0 100%; display: flex; gap: 8px 18px; align-items: center; font-size: 15px; flex-wrap: wrap; justify-content: flex-end; }
 .career-season-line { color: var(--bone-dim); white-space: nowrap; }
 .career-season-line b { color: var(--bone); font-weight: 700; }
 .career-fund-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; padding: 7px 10px; background: var(--deep, #262b20); box-shadow: var(--sunken); }
@@ -47,7 +47,10 @@ button.career-fund-chip { background: var(--deep, #262b20) !important; box-shado
 @media (max-width: 700px) {
   .career-tabs { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
   .career-tabs button { min-height: 44px; padding: 8px 6px; font-size: 15px; text-align: center; }
-  .career-stat { margin-left: 0; width: 100%; justify-content: space-between; }
+  .career-topstat { justify-content: flex-start; gap: 8px; }
+  .career-season-line { white-space: normal; flex: 1 0 100%; }
+  .career-util { margin-left: auto; }
+  .career-switch { width: 100%; }
   .career-util button, .career-fund-chip { min-height: 44px; }
 }
 
