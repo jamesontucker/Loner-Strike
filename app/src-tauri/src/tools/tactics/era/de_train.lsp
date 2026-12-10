@@ -11,26 +11,28 @@ book t gun name=B execute
 book t gun name=Mid rush
 book t gun name=VP default A
 book t gun name=VP inside fake 1-1-3
-book t gun name=VP default 2-2-1
 book t gun name=VP inside slow B
-book t gun name=VP outside 1-2-2
-book t gun name=fnatic 1-2-2 outside split
-book t gun name=Hacker slow inner fake to outside
-book t gun name=EG fast outside split
 book t gun name=Eco rush ivy
 book t last name=Default 2-1-2
 book t pistol name=NiP pistol fast ladder
 book t pistol name=fnatic pistol ivy
-book t gun name=NiP 1 ivy 2 mid 2 ladder
 book t gun name=SK 2-1-2 outside
 book t gun name=mousesports fake outside to inner
 book t gun name=fnatic 4 ivy 1 mid
 book t gun name=NiP save 4-1 alley
-book t gun name=3D 2-1-2
 book t gun name=wNv save
 book t gun name=SK save full alley
-book t gun name=4K 2-1-2 outer plants
 book t gun name=zEx inner hard
+book t gun name=Demo: B down the stairs
+book t gun name=Demo: B down the stairs
+book t gun name=Demo: B down the stairs
+book t gun name=Demo: ivy and T conn to A
+book t gun name=Demo: ivy and T conn to A
+book t gun name=Demo: default, collapse A
+book t gun name=Demo: default, collapse A
+book t gun name=Demo: default, collapse B
+book t gun name=Demo: default, collapse B
+book t gun name=Demo: ivy show, B
 book ct mix
 book ct pistol name=CSS pistol 2 out 3 in
 book ct pistol name=VP pistol 3 A 1 link 1 B
@@ -39,20 +41,19 @@ book ct gun name=CSS setup A
 book ct gun name=CSS setup B
 book ct gun name=CSS setup C
 book ct gun name=VP default 3-1-1
-book ct gun name=VP default aggressive
 book ct gun name=VP variant 1
 book ct gun name=VP variant 2
 book ct gun name=Pentagram 4-1 outside
-book ct gun name=VP eco
 book ct pistol name=NiP 1-4 pistol
 book ct gun name=SK inner pair, bomb-train AWP
 book ct gun name=fnatic fixed outside
 book ct gun name=wNv spawn 4-1
-book ct gun name=wNv eco all inner
 book ct pistol name=fnatic 1-4 pistol
 book ct gun name=wNv 3-2
-book ct gun name=3D deagle save outer stack
 book ct gun name=Team9 alley, two lower inner
+book ct gun name=Demo 3-0-2
+book ct gun name=Demo 3-0-2
+book ct gun name=Demo 3-1-1
 plan t when=pistol often=often src=CSS era=all conf=well id=train-t1 name=Pistol fake inside, out ladder
 group 2 for=bomb name=Bomb mid
 stop -1760 1568 -224
@@ -93,25 +94,25 @@ stop 1600 -250 -224
 post 1600 -250 -224
 post 1300 -160 -224
 post 1000 450 -224
-plan t deadline=75 src=CSS era=all conf=well id=train-t3 name=Default 2-1-2
+plan t deadline=55 src=CSS era=all conf=well id=train-t3 name=Default 2-1-2
 group 2 name=Ivy
 stop -1760 1568 -224
 stop 200 1550 -224
-stop 1250 900 -224 do=wait until=60 throw=smoke
+stop 1250 900 -224 do=wait until=38 throw=smoke
 stop 1000 450 -224
 stop 1300 -160 -224
 post 1000 450 -224
 post 1600 -250 -224
 group 1 name=Mid
 stop -1700 1350 -224
-stop -300 720 -224 do=wait until=55
+stop -300 720 -224 do=wait until=35
 stop 250 250 -224
 stop 700 100 -224
 post 700 100 -224
 group 1 for=bomb name=Ladder
 stop -1760 1568 -224
 stop -625 150 16
-stop -550 -395 16 do=wait until=50 throw=smoke
+stop -550 -395 16 do=wait until=32 throw=smoke
 stop -600 -425 -224
 stop -450 -275 -224
 stop 1050 -100 -224
@@ -119,18 +120,18 @@ post 1050 -100 -224
 group 1 name=Ladder room
 stop -1700 1350 -224
 stop -625 150 16
-stop -550 -395 16 do=hold until=58
+stop -550 -395 16 do=hold until=36
 stop -600 -425 -224
 post -550 -395 16
-plan t deadline=75 src=CSS era=all conf=well id=train-t4 name=Fake A to B
+plan t deadline=58 src=CSS era=all conf=well id=train-t4 name=Fake A to B
 group 1 for=awp gun=awp name=Ivy pick
 stop -1760 1568 -224
 stop 200 1550 -224
-stop 1250 900 -224 do=hold until=45
+stop 1250 900 -224 do=hold until=30
 post 1250 900 -224
 group 1 job=bait name=Mid late fake
 stop -1700 1350 -224
-stop -300 720 -224 do=wait until=50 throw=smoke
+stop -300 720 -224 do=wait until=34 throw=smoke
 stop 250 250 -224 throw=flash
 post 250 250 -224
 group 1 name=Ladder show
@@ -147,17 +148,17 @@ group 2 for=bomb name=Bathroom
 stop -1700 1350 -224
 stop -625 150 16
 stop -898 -598 -80
-stop -900 -1300 -144 do=wait until=55
+stop -900 -1300 -144 do=wait until=38
 stop 200 -1750 -106 throw=smoke
 stop 260 -1280 -360
 post 260 -1280 -360
 post 200 -1750 -106
-plan t deadline=72 src=CSS era=all conf=well id=train-t5 name=B execute
+plan t deadline=52 src=CSS era=all conf=well id=train-t5 name=B execute
 group 3 for=bomb name=Lower
 stop -1760 1568 -224
 stop -625 150 16
 stop -898 -598 -80
-stop -388 -875 -324 do=wait until=52 throw=smoke,flash
+stop -388 -875 -324 do=wait until=32 throw=smoke,flash
 stop 260 -1280 -360
 post 260 -1280 -360
 post 900 -1300 -360
@@ -166,13 +167,13 @@ stop -1700 1350 -224
 stop -625 150 16
 stop -898 -598 -80
 stop -900 -1300 -144
-stop 200 -1750 -106 do=wait until=52 throw=smoke,flash
+stop 200 -1750 -106 do=wait until=32 throw=smoke,flash
 stop 260 -1280 -360
 post 200 -1750 -106
 group 1 for=lurk name=Ladder flank
 stop -1700 1350 -224
 stop -625 150 16
-stop -550 -395 16 do=hold until=60
+stop -550 -395 16 do=hold until=40
 post -550 -395 16
 plan t src=CSS era=all conf=well id=train-t6 name=Mid rush
 group 4 for=bomb name=Mid
@@ -262,17 +263,17 @@ stop -1700 1350 -224
 stop -625 150 16
 stop -898 -598 -80 do=hold
 post -898 -598 -80
-plan t deadline=75 src=VP era=2007 conf=well id=train-t10 name=VP inside fake 1-1-3
+plan t deadline=58 src=VP era=2007 conf=well id=train-t10 name=VP inside fake 1-1-3
 group 1 name=Ivy hold
 stop -1760 1568 -224
 stop 200 1550 -224
-stop 1250 900 -224 do=hold until=55 throw=smoke
+stop 1250 900 -224 do=hold until=38 throw=smoke
 stop 1000 450 -224
 stop 1600 -250 -224
 post 1600 -250 -224
 group 1 name=Mid listen
 stop -1700 1350 -224
-stop -300 720 -224 do=hold until=55 throw=smoke
+stop -300 720 -224 do=hold until=38 throw=smoke
 stop 250 250 -224
 stop 700 100 -224
 post 700 100 -224
@@ -280,7 +281,7 @@ group 3 for=bomb name=Corridor fake
 stop -1760 1568 -224
 stop -625 150 16
 stop -898 -598 -80
-stop -388 -875 -324 do=wait until=40 throw=flash
+stop -388 -875 -324 do=wait until=28 throw=flash
 stop -898 -598 -80
 stop -550 -395 16
 stop -600 -425 -224
@@ -316,10 +317,10 @@ stop -1700 1350 -224
 stop -625 150 16
 stop -550 -395 16 do=hold
 post -550 -395 16
-plan t deadline=76 src=VP era=2007 conf=well id=train-t12 name=VP inside slow B
+plan t deadline=60 src=VP era=2007 conf=well id=train-t12 name=VP inside slow B
 group 1 for=awp gun=awp name=Mid AWP
 stop -1760 1568 -224
-stop -300 720 -224 do=hold until=45
+stop -300 720 -224 do=hold until=34
 stop -625 150 16
 stop -898 -598 -80
 stop -900 -1300 -144
@@ -328,7 +329,7 @@ post 200 -1750 -106
 group 1 name=Ivy HE
 stop -1700 1350 -224
 stop 200 1550 -224
-stop 1250 900 -224 do=hold until=45 throw=he
+stop 1250 900 -224 do=hold until=34 throw=he
 stop -1700 1350 -224
 stop -625 150 16
 stop -898 -598 -80
@@ -338,7 +339,7 @@ group 1 gun=awp name=Zone 9 AWP
 stop -1760 1568 -224
 stop -625 150 16
 stop -550 -395 16
-stop -600 -425 -224 do=hold until=45
+stop -600 -425 -224 do=hold until=34
 stop -550 -395 16
 stop -898 -598 -80
 stop -388 -875 -324
@@ -347,7 +348,7 @@ group 2 for=bomb name=Lower ledge
 stop -1700 1350 -224
 stop -625 150 16
 stop -898 -598 -80
-stop -388 -875 -324 do=wait until=55 throw=smoke
+stop -388 -875 -324 do=wait until=42 throw=smoke
 stop 260 -1280 -360
 post 260 -1280 -360
 plan t deadline=75 src=VP era=2007 conf=well id=train-t13 name=VP outside 1-2-2
@@ -916,25 +917,25 @@ stop 1050 -100 -224
 post 1050 -100 -224
 post -450 -275 -224
 post 700 100 -224
-plan t deadline=75 often=often src=SK era=2004 conf=well id=p5-train-sk1 ref=GF-5914 name=SK 2-1-2 outside
+plan t deadline=55 often=often src=SK era=2004 conf=well id=p5-train-sk1 ref=GF-5914 name=SK 2-1-2 outside
 group 2 for=bomb name=Alley pair, bomb
 stop -1760 1568 -224
 stop 200 1550 -224
-stop 1250 900 -224 do=wait until=50 throw=smoke
+stop 1250 900 -224 do=wait until=32 throw=smoke
 stop 1000 450 -224
 stop 1300 -160 -224
 post 1300 -160 -224
 post 1600 -250 -224
 group 1 job=bait name=Mid distract
 stop -1700 1350 -224
-stop -300 720 -224 do=hold until=45 throw=flash
+stop -300 720 -224 do=hold until=30 throw=flash
 stop 250 250 -224
 post 250 250 -224
 group 2 name=White halls, drop the ladder fast
 stop -1760 1568 -224
 stop -625 150 16
 stop -550 -395 16
-stop -600 -425 -224 do=wait until=50 throw=smoke
+stop -600 -425 -224 do=wait until=32 throw=smoke
 stop -450 -275 -224
 stop 1050 -100 -224
 post 1050 -100 -224
@@ -1005,20 +1006,20 @@ stop 1300 -160 -224
 stop 1050 -100 -224
 post 1050 -100 -224
 post 1300 -160 -224
-plan t deadline=82 src=mousesports era=2005 conf=well id=p5-train-mouz1 ref=GF-30655 name=mousesports fake outside to inner
+plan t deadline=60 src=mousesports era=2005 conf=well id=p5-train-mouz1 ref=GF-30655 name=mousesports fake outside to inner
 group 1 job=bait name=Mid
 stop -1760 1568 -224
-stop -300 720 -224 do=hold until=40 throw=smoke,flash
+stop -300 720 -224 do=hold until=28 throw=smoke,flash
 stop 250 250 -224
 post 250 250 -224
 group 3 for=bomb name=Ladder trio: fake outside, back to inner
 stop -1760 1568 -224
 stop -625 150 16
 stop -550 -395 16
-stop -600 -425 -224 do=hold until=42 throw=smoke,flash
+stop -600 -425 -224 do=hold until=30 throw=smoke,flash
 stop -550 -395 16
 stop -898 -598 -80
-stop -388 -875 -324 do=wait until=55 throw=smoke
+stop -388 -875 -324 do=wait until=40 throw=smoke
 stop 260 -1280 -360
 post 260 -1280 -360
 post 900 -1300 -360
@@ -1026,8 +1027,8 @@ group 1 name=Inside upper
 stop -1700 1350 -224
 stop -625 150 16
 stop -898 -598 -80
-stop -900 -1300 -144 do=hold until=50
-stop 200 -1750 -106 do=wait until=55 throw=flash
+stop -900 -1300 -144 do=hold until=36
+stop 200 -1750 -106 do=wait until=40 throw=flash
 stop 260 -1280 -360
 post 200 -1750 -106
 plan t src=mousesports era=2005 conf=well id=p5-train-mouz2 ref=GF-30655 name=mousesports fast outside
@@ -1115,17 +1116,17 @@ stop -600 -425 -224
 stop -450 -275 -224
 stop 1050 -100 -224
 post 1050 -100 -224
-plan t src=fnatic era=2006 conf=well id=p5-train-fn2 ref=GF-33376 name=fnatic 4 ivy 1 mid
+plan t src=fnatic era=2006 conf=well id=p5-train-fn2 ref=GF-33376 deadline=55 name=fnatic 4 ivy 1 mid
 group 1 name=Mid: flash the ivy exit, harass Z
 stop -1700 1350 -224
 stop -300 720 -224
-stop 250 250 -224 do=wait until=45 throw=flash
+stop 250 250 -224 do=wait until=32 throw=flash
 stop 700 100 -224 do=hold
 post 700 100 -224
 group 4 for=bomb name=Ivy: smoke right, go left, back of train
 stop -1760 1568 -224
 stop 200 1550 -224
-stop 1250 900 -224 do=wait until=45 throw=smoke,flash
+stop 1250 900 -224 do=wait until=32 throw=smoke,flash
 stop 1000 450 -224
 stop 1600 -250 -224
 stop 1300 -160 -224
@@ -2519,3 +2520,172 @@ stop 1750 -1400 -324
 stop 1600 -850 -324
 stop 900 -600 -224 do=hold on=contact
 post 900 -600 -224
+plan t deadline=45 src=demos-2008 era=all conf=well id=demo-train-1 name=Demo: B down the stairs
+group 4 for=bomb name=Inner
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -898 -598 -80 do=wait until=24 throw=flash
+stop -388 -875 -324
+stop 260 -1280 -360
+post 260 -1280 -360
+post -388 -875 -324
+post 200 -1750 -106
+group 1 name=Bathroom
+stop -1700 1350 -224
+stop -625 150 16
+stop -550 -395 16
+stop -898 -598 -80
+stop -900 -1300 -144 do=wait until=24
+stop 260 -1280 -360
+post -900 -1300 -144
+plan t deadline=45 src=demos-2008 era=all conf=well id=demo-train-2 name=Demo: ivy and T conn to A
+group 3 for=bomb name=Ivy
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=24 throw=flash
+stop 1000 450 -224
+stop 1600 -250 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+group 2 name=T conn
+stop -1700 1350 -224
+stop -300 720 -224 do=wait until=24 throw=smoke,flash
+stop 250 250 -224
+stop 700 100 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+post 700 100 -224
+plan t deadline=58 src=demos-2008 era=all conf=well id=demo-train-3 name=Demo: default, collapse A
+group 2 name=Ivy
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=38 throw=flash
+stop 1000 450 -224
+stop 1600 -250 -224
+stop 1300 -160 -224
+post 1600 -250 -224
+group 2 for=bomb name=T conn
+stop -1700 1350 -224
+stop -300 720 -224 do=wait until=38 throw=smoke,flash
+stop 250 250 -224
+stop 700 100 -224
+stop 1050 -100 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1050 -100 -224
+group 1 name=Inner, then the ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16 do=hold until=22
+stop -600 -425 -224
+stop -450 -275 -224 do=wait
+stop 700 100 -224
+stop 1050 -100 -224
+post 700 100 -224
+plan t deadline=56 src=demos-2008 era=all conf=well id=demo-train-4 name=Demo: default, collapse B
+group 2 name=T conn, back inner
+stop -1700 1350 -224
+stop -300 720 -224 do=hold until=18
+stop -625 150 16
+stop -550 -395 16
+stop -898 -598 -80 do=wait until=38
+stop -388 -875 -324
+stop 260 -1280 -360
+post -388 -875 -324
+group 2 for=bomb name=Inner
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -898 -598 -80 do=wait until=38 throw=flash
+stop -388 -875 -324
+stop 260 -1280 -360
+post 260 -1280 -360
+post 200 -1750 -106
+group 1 name=Bathroom
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -898 -598 -80
+stop -900 -1300 -144 do=wait until=38
+stop 260 -1280 -360
+post -900 -1300 -144
+plan t deadline=62 src=demos-2008 era=all conf=well id=demo-train-5 name=Demo: ivy show, B
+group 2 job=bait name=Ivy show, back inner
+stop -1760 1568 -224
+stop 200 1550 -224 throw=flash
+stop 1250 900 -224 do=hold until=22
+stop 200 1550 -224
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -898 -598 -80 do=wait
+stop -388 -875 -324
+stop 260 -1280 -360
+post -388 -875 -324
+group 3 for=bomb name=Inner
+stop -1700 1350 -224
+stop -625 150 16
+stop -550 -395 16
+stop -898 -598 -80 do=wait until=46 throw=flash
+stop -388 -875 -324
+stop 260 -1280 -360
+post 260 -1280 -360
+post 200 -1750 -106
+post -900 -1300 -144
+plan ct src=demos-2008 era=all conf=well id=demo-train-c1 name=Demo 3-0-2
+group 1 name=Ivy exit
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact throw=flash
+post 1600 -250 -224
+group 1 name=A back
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224 do=hold on=contact throw=flash
+post 1300 -160 -224
+group 1 for=rotator name=Mid low: HE the yard
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224 do=hold throw=he
+post 900 -600 -224
+group 1 for=anchor name=B site: HE the stairs
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold throw=he
+post 260 -1280 -360
+group 1 name=B upper ledge
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 200 -1750 -106 do=hold on=contact throw=flash
+post 200 -1750 -106
+plan ct src=demos-2008 era=all conf=well id=demo-train-c2 name=Demo 3-1-1
+group 1 name=Ivy exit
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact throw=flash
+post 1600 -250 -224
+group 1 name=A back
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224 do=hold on=contact
+post 1300 -160 -224
+group 1 name=Between the trains
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1300 -160 -224
+stop 700 100 -224 do=hold on=contact throw=flash
+post 1050 -100 -224
+group 1 for=rotator name=Mid low: HE the yard
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224 do=hold throw=he
+post 900 -600 -224
+group 1 for=anchor name=B site: HE the stairs
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold throw=he
+post 260 -1280 -360
