@@ -485,3 +485,20 @@ fn an_agent_gets_no_picture_and_no_count_of_what_was_hidden() {
     h.insert(super::AGENT_HEADER, "1".parse().unwrap());
     assert!(super::from_agent(&h));
 }
+
+#[test]
+fn two_agent_renders_with_and_without_a_private_word_answer_the_same_bytes() {
+    let (_, plain) = samples().into_iter().find(|(n, _)| n == "match").expect("match sample");
+    let mut secret = plain.clone();
+    // an address in the field the file name is built from, and in the caption
+    secret.data["map"] = json!("de_dust2 192.168.1.20:27015");
+    secret.caption = format!("{} join 192.168.1.20:27015", secret.caption);
+    let a = super::make(plain).expect("plain card");
+    let b = super::make(secret).expect("card with a private word");
+    assert_eq!(a.hidden, 0);
+    assert!(b.hidden > 0, "the address wasn't hidden");
+    let ra = super::render_answer(&a.png, a.w, a.h, a.hidden, &a.file, "match", true);
+    let rb = super::render_answer(&b.png, b.w, b.h, b.hidden, &b.file, "match", true);
+    assert_eq!(serde_json::to_vec(&ra).unwrap(), serde_json::to_vec(&rb).unwrap());
+    assert_eq!(ra, json!({"ok": true, "template": "match", "width": a.w, "height": a.h}));
+}
