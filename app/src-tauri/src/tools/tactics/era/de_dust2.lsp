@@ -8,37 +8,60 @@ book t gun name=compLexity default split
 book t gun name=SoA slow mid to A
 book t gun name=Verge: AWPs pick mid
 book t gun name=compLexity strat long take
+book t gun name=2-3 split A
+book t gun name=Spread
+book t gun name=mousesports spread to mid and cat
 book t gun name=Eco rush B
 book t gun name=Eco rush long
 book t last name=2-3 split A
 book t pistol name=Bootman pistol fake to long A
 book t pistol name=3D pistol cat
+book t gun name=3D 1-3-1
+book t gun name=fnatic spread default
+book t gun name=SK default
+book t gun name=Save fake: fake A, plant B
 book t gun name=wNv diversion B to cat
+book t gun name=zEx 3 long rush
 book t gun name=zEx all cat rush
 book t gun name=Demo: mid to cat, A short
 book t gun name=Demo: mid to cat, A short
-book t gun name=Demo: mid to cat, A short
-book t gun name=Demo: B through the tunnels
 book t gun name=Demo: B through the tunnels
 book t gun name=Demo: B through the tunnels
 book t gun name=Demo: long A
-book t gun name=Demo: default, collapse A
+book t gun name=Demo: long A
 book t gun name=Demo: default, collapse A
 book t gun name=Demo: default, collapse B
 book t gun name=Demo: B rush
 book t gun name=Demo: B show, A short
 book t gun name=Demo: cat show, B
+book t gun name=fnatic 5 long
+book t gun name=fnatic 3 long 2 cat blitz
+book t gun name=compLexity storm (Derek)
+book t gun name=compLexity cat take long A
+book t gun name=SK B all five
+book t gun name=compLexity taking B
+book t gun name=compLexity fake cat hit B
+book t gun name=Rival B tunnels creep
+book t gun name=fnatic 4 mid, dsn backdoor B
 book ct mix
 book ct pistol name=CSS pistol 2-2-1
 book ct pistol name=compLexity pistol cat push
 book ct pistol name=Project_kr pistol mid-heavy
 book ct won name=compLexity anti-eco 1-2-2
 book ct gun name=3-1-1 A heavy
+book ct gun name=Cat open
 book ct gun name=2-1-2 strong B
 book ct gun name=compLexity default
+book ct gun name=compLexity aggressive mid
+book ct gun name=Eco stack B
 book ct pistol name=Rival pistol cat stack
 book ct pistol name=3D pistol 3-2
+book ct gun name=Chinese mid control
 book ct gun name=EG spawn hugging 2-1-2
+book ct gun name=Eco S.W.A.T.
+book ct gun name=Eco 2-3 catwalk
+book ct gun name=SK save B stack
+book ct gun name=Bootman 2-2-1 vs cat
 book ct gun name=TEC default
 book ct gun name=Team9 conservative, B retake with five
 book ct gun name=Demo 3-0-2
@@ -158,7 +181,7 @@ stop -927 1339 -112
 stop -250 1350 16 do=wait throw=flash
 stop -400 1665 -128
 post -250 1350 16
-plan t src=CSS era=all conf=well id=d2-t5 name=Verge: AWPs pick mid
+plan t src=CSS era=all conf=well id=d2-t5 often=rarely name=Verge: AWPs pick mid
 finish name=Verge: take B
 finish name=Verge: no pick, cat
 group 2 for=awp gun=awp name=AWPs
@@ -236,7 +259,7 @@ stop 1350 2250 2
 stop 1050 2500 96
 post 1420 2450 73
 post 1050 2500 96
-plan t deadline=75 src=CSS era=all conf=well id=d2-t7 name=2-3 split A
+plan t deadline=75 src=CSS era=all conf=well id=d2-t7 often=often name=2-3 split A
 group 3 for=bomb name=Long
 stop -750 -790 127
 stop 450 0 0
@@ -257,7 +280,7 @@ stop 420 2050 -128
 stop 1050 2500 96
 post 420 2050 -128
 post 330 1650 24
-plan t src=CSS era=all conf=well id=d2-t8 name=Spread
+plan t src=CSS era=all conf=well id=d2-t8 often=rarely name=Spread
 finish name=2-3 split A
 finish name=Verge: take B
 group 2 name=Long
@@ -440,7 +463,7 @@ stop 0 2250 -128
 stop -700 2250 -114
 stop -1600 2350 1 do=hold on=contact throw=flash
 post -700 2250 -114
-plan ct src=CSS era=all conf=well id=d2-ct-catopen name=Cat open
+plan ct src=CSS era=all conf=well id=d2-ct-catopen often=rarely name=Cat open
 group 2 name=Long
 stop 0 2250 -128
 stop 600 2300 -97
@@ -560,7 +583,7 @@ stop 600 2300 -97
 stop 420 2050 -128
 stop 330 1650 24 do=hold on=contact throw=he
 post 1050 2500 96
-plan ct when=broke src=inferred era=all conf=inferred id=eco-ct name=Eco stack B
+plan ct when=broke src=inferred era=all conf=inferred id=eco-ct often=rarely name=Eco stack B
 group 5 gun=save name=Stack
 stop 0 2250 -128
 stop -700 2250 -114
@@ -682,7 +705,7 @@ group 2 name=Stevenson Bechdholt: A side
 stop -650 -750 127
 stop -450 0 0 do=hold until=45
 stop -250 450 0
-plan t src=SK era=2004 conf=well id=p5-d2-sk ref=GF-5914 name=SK default
+plan t src=SK era=2004 conf=well id=p5-d2-sk ref=GF-5914 often=rarely name=SK default
 finish name=SK: long A
 finish name=SK: 1-2-2
 group 1 name=B halls watch
@@ -758,7 +781,7 @@ stop -700 2250 -114
 stop -1100 2300 -24
 stop -1600 2350 1
 post -1100 2300 -24
-plan t deadline=80 often=often src=3D era=2005 conf=well id=p5-d2-3d1 ref=GF-29834 name=3D 1-3-1
+plan t deadline=80 often=normal src=3D era=2005 conf=well id=p5-d2-3d1 ref=GF-29834 name=3D 1-3-1
 group 1 name=B fake, mid doors smoke
 stop -750 -790 127
 stop -1950 450 1
@@ -876,7 +899,7 @@ stop 1050 2500 96
 post 1050 2500 96
 post 420 2050 -128
 post 1420 2450 73
-plan t src=fnatic era=2006 conf=well id=p5-d2-fn1 ref=GF-33376 name=fnatic spread default
+plan t src=fnatic era=2006 conf=well id=p5-d2-fn1 ref=GF-33376 often=rarely name=fnatic spread default
 finish name=fnatic 5 long
 finish name=fnatic 4 mid, dsn backdoor B
 group 1 name=Archi: long
@@ -1018,7 +1041,7 @@ stop 1050 2500 96
 post 1050 2500 96
 post 420 2050 -128
 post 1420 2450 73
-plan t when=broke buy=save src=GotFrag-Midway era=2004 conf=common id=p5-d2-fake2 ref=GF-5621 name=Save fake: fake A, plant B
+plan t when=broke buy=save src=GotFrag-Midway era=2004 conf=common id=p5-d2-fake2 ref=GF-5621 often=rarely name=Save fake: fake A, plant B
 group 4 job=bait name=Long impact
 stop -750 -790 127
 stop 450 0 0
@@ -1354,7 +1377,7 @@ stop 330 1650 24
 stop 100 1520 0 do=hold until=25 throw=flash
 stop 330 1650 24 do=hold on=contact
 post 420 2050 -128
-plan ct often=often src=wNv.GM era=2006 conf=well id=p6-d2-china ref=GF-34657 name=Chinese mid control
+plan ct often=rarely src=wNv.GM era=2006 conf=well id=p6-d2-china ref=GF-34657 name=Chinese mid control
 group 2 name=Fast cat push
 stop 0 2250 -128
 stop 600 2300 -97
@@ -1394,7 +1417,7 @@ stop -400 1665 -128
 stop -250 1350 16
 stop 100 1520 0 do=hold on=contact throw=flash
 post 330 1650 24
-plan ct when=broke buy=save src=Rival era=2005 conf=common id=p6-d2-swat ref=GF-29671 name=Eco S.W.A.T.
+plan ct when=broke buy=save src=Rival era=2005 conf=common id=p6-d2-swat ref=GF-29671 often=rarely name=Eco S.W.A.T.
 group 4 gun=save name=Cat four, HEs on the peek
 stop 0 2250 -128
 stop 600 2300 -97
@@ -1414,7 +1437,7 @@ stop -1950 450 1
 stop -1676 1032 32 throw=he
 stop -1950 1800 8 do=hold on=contact
 post -1950 1800 8
-plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-d2-catwalk ref=GF-29671 name=Eco 2-3 catwalk
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-d2-catwalk ref=GF-29671 often=rarely name=Eco 2-3 catwalk
 group 3 gun=save name=Mid to cat, HEs
 stop 0 2250 -128
 stop -450 1700 -128 throw=smoke
@@ -1534,7 +1557,7 @@ stop 420 2050 -128
 stop 1050 2500 96
 post 1050 2500 96
 post 420 2050 -128
-plan ct when=broke buy=save src=SK era=2004 conf=well id=p5-d2-skct0 ref=GF-5914 name=SK save B stack
+plan ct when=broke buy=save src=SK era=2004 conf=well id=p5-d2-skct0 ref=GF-5914 often=rarely name=SK save B stack
 group 4 gun=save name=B stack, mid smoked
 stop 0 2250 -128
 stop -450 1700 -128 throw=smoke
@@ -1546,7 +1569,7 @@ stop 0 2250 -128
 stop -700 2250 -114
 stop -1100 2300 -24 do=hold on=contact
 post -1600 2350 1
-plan ct src=Bootman era=2006 conf=common id=p6-d2-221 ref=GF-32238 name=Bootman 2-2-1 vs cat
+plan ct src=Bootman era=2006 conf=common id=p6-d2-221 ref=GF-32238 often=rarely name=Bootman 2-2-1 vs cat
 group 2 name=A
 stop 0 2250 -128
 stop 600 2300 -97
@@ -1625,7 +1648,7 @@ stop -250 450 0 do=hold until=30
 stop 100 1520 0
 stop 420 2050 -128
 post 420 2050 -128
-plan t src=zEx era=2003 conf=well id=p4-mp-zex-d2-t2 ref=GF-5269 name=zEx all cat rush
+plan t src=zEx era=2003 conf=well id=p4-mp-zex-d2-t2 ref=GF-5269 often=rarely name=zEx all cat rush
 group 5 for=bomb name=Cat
 stop -650 -750 127
 stop -450 0 0
@@ -2131,7 +2154,7 @@ stop 100 1520 0 do=wait
 stop 420 2050 -128
 stop 1050 2500 96
 post 420 2050 -128
-plan t deadline=60 src=demos-2008 era=all conf=well id=demo-dust2-2 name=Demo: B through the tunnels
+plan t deadline=60 src=demos-2008 era=all conf=well id=demo-dust2-2 often=often name=Demo: B through the tunnels
 group 3 for=bomb name=Tunnels
 stop -750 -790 127
 stop -1950 450 1
@@ -2161,7 +2184,7 @@ stop -1950 1300 32
 stop -1950 1800 8
 stop -1600 2350 1
 post -1950 1800 8
-plan t deadline=55 src=demos-2008 era=all conf=well id=demo-dust2-3 name=Demo: long A
+plan t deadline=55 src=demos-2008 era=all conf=well id=demo-dust2-3 often=often name=Demo: long A
 group 4 for=bomb name=Long
 stop -750 -790 127
 stop 450 0 0
