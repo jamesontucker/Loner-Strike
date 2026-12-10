@@ -125,3 +125,15 @@ Live Web Audio effect (low-pass ~11-16 kHz, light sample-rate crush, optional mo
   into career-more-120 when done, then full tsc + Playwright + cargo career, screenshots vs v6 PNGs.
 - UX audit agent (career-120) suggestions for v6, kept to the approved mockup except the rest CTA naming the next real night:
   presets with switches collapsed, Drama folded into the site switch, no "You" bar in tiredness. Listed for the user.
+
+### UI state (2026-12-09, ~20:30)
+- Merged into career-more-120: career-more-ui-site, -league, -people; career-120 at a14632fd6 (UX audit 2 + crest security).
+- Fixes after merging: Locker room answers our six questions (types.ts CHOICES + eventKey -> more.events.*); our questions never block
+  (types.ts oldWaiting used by Week's next step and tonight card); events settings moved from extra "events" (it shadowed
+  Career.events!) to "living" (people agent, events.rs, test settings_never_shadow_the_question_list); CUSTOM badge on the
+  Careers list + top bar (summary "custom"); free days say "Free day" (rest nights are a real kind now); quiet win post key
+  more.site.post.wonQuiet (no "thanks to the 0 who watched").
+- Last full Playwright (large, before the career-120 merge): 152 passed, 2 failed (both fixed after). cargo career:: 142 passed.
+- Screenshots per group: ~/loner-strike-bench/season-mockup/v6-real/{site,league,people}/.
+- Open: the UX agent's last career-120 commit (wording: "Let bots play", "Play it", week2.restPass) still to merge; World page
+  forgets a kind you turned off while its feature is off; autoplay in real webviews unverified (needs the app).
