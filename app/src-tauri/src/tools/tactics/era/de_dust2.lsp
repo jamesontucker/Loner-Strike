@@ -66,25 +66,34 @@ stop 1050 2500 96
 post 420 2050 -128
 post 330 1650 24
 plan t when=pistol src=compLexity era=2005-2007 conf=well id=d2-t2 name=compLexity pistol short A
-group 4 move=walk name=Short
+group 3 move=walk name=Danny Corey Tyler: lower, HE stairs
 stop -750 -790 127
 stop -1950 450 1
 stop -1676 1032 32
 stop -927 1339 -112
 stop -250 1350 16
-stop 100 1520 0 do=wait throw=flash
+stop 100 1520 0 do=wait throw=he,flash
 stop 420 2050 -128
 stop 1050 2500 96
 post 1050 2500 96
 post 420 2050 -128
 post 1420 2450 73
-post 1350 2250 2
-group 1 name=Mid watch
+group 1 for=bomb name=Matt: mid count, then bomb to cat
 stop -650 -750 127
 stop -450 0 0
 stop -250 450 0 do=hold until=40
 stop 100 1520 0
-post 330 1650 24
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+group 1 name=Justin: long sneak
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=hold until=45
+stop 1400 1550 2
+stop 1350 2250 2
+post 1350 2250 2
 plan t deadline=75 src=compLexity era=2005-2007 conf=well id=d2-t3 name=compLexity default split
 group 2 name=Tunnels
 stop -750 -790 127
@@ -391,7 +400,8 @@ stop 600 2300 -97
 stop 1350 2250 2 do=hold on=contact
 post 1050 2500 96
 plan ct when=pistol src=compLexity era=2005-2007 conf=well id=d2-ct-colpistol name=compLexity pistol cat push
-group 3 name=Cat push
+if contact at=-1600,2350,1 name=compLexity: B retake through tunnels
+group 3 name=Corey Matt Danny: cat boost, push
 stop 0 2250 -128
 stop 600 2300 -97
 stop 420 2050 -128
@@ -477,6 +487,7 @@ stop -700 2250 -114
 stop -1100 2300 -24 do=hold on=contact throw=flash
 post -1600 2350 1
 plan ct src=compLexity era=2005-2007 conf=well id=d2-ct-col name=compLexity default
+if died=2 at=1050,2500,96 name=compLexity: A retake from CT spawn
 group 1 name=Long
 stop 0 2250 -128
 stop 600 2300 -97
@@ -542,10 +553,11 @@ post -1600 2350 1
 group 2 for=rotator name=Mid doors
 stop 0 2250 -128
 stop -450 1700 -128 do=hold on=contact throw=flash
-group 1 for=anchor name=A
+group 1 for=anchor name=Matt: cat, nade primed
 stop 0 2250 -128
 stop 600 2300 -97
-stop 420 2050 -128 do=hold on=contact
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact throw=he
 post 1050 2500 96
 plan ct when=broke src=inferred era=all conf=inferred id=eco-ct name=Eco stack B
 group 5 gun=save name=Stack
@@ -1727,3 +1739,372 @@ stop -700 2250 -114 do=wait throw=flash
 stop -1600 2350 1
 stop -2050 2700 32
 post -2050 2700 32
+plan t deadline=85 often=rarely src=compLexity era=2006 conf=well id=col06-d2-storm name=compLexity storm (Derek)
+group 1 for=lurk name=Tyler: sell a fake, then lurk
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8 do=hold for=5 throw=flash
+stop -927 1339 -112
+stop -250 1350 16
+stop 100 1520 0 do=hold until=70
+post 100 1520 0
+group 2 job=bait name=Danny Derek: fake B
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=wait until=45
+stop -1950 1800 8 do=hold for=6 throw=smoke,flash
+stop -1676 1032 32
+stop -1950 450 1
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+post 650 700 0
+group 2 for=bomb name=Corey Matt: listen long, then work it
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0 do=hold until=55
+stop 800 800 0 throw=flash
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 1050 2500 96
+post 1420 2450 73
+plan t deadline=85 src=compLexity era=2006 conf=well id=col06-d2-cat name=compLexity taking catwalk
+group 1 name=Matt: long flank
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=hold until=60
+stop 1400 1550 2
+stop 1350 2250 2
+post 1350 2250 2
+group 1 for=bomb name=Justin: tunnel-wall smoke, bomb
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112 throw=flash,smoke
+stop -250 1350 16 do=wait until=45
+stop 100 1520 0
+stop 420 2050 -128 throw=smoke,flash
+stop 1050 2500 96
+post 1050 2500 96
+group 2 move=walk name=Corey Danny: peek xbox, cat slow
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112
+stop -250 1350 16 do=wait until=45 throw=smoke
+stop 100 1520 0
+stop 330 1650 24
+stop 420 2050 -128 throw=flash,he
+stop 1050 2500 96
+post 1420 2450 73
+post 1350 2850 127
+group 1 name=Tyler: closet spam, flank, cat flash
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=35
+stop -927 1339 -112
+stop -250 1350 16 do=wait until=45 throw=flash
+stop 100 1520 0
+post 100 1520 0
+plan t deadline=80 often=rarely src=compLexity era=2006 conf=well id=col06-d2-b name=compLexity taking B
+group 1 job=entry for=bomb name=Justin: first in, bomb
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=50 throw=smoke
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+post -1600 2350 1
+group 1 job=flank name=Tyler: close flash, closet, flank
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=50 throw=flash,flash
+stop -1676 1032 32 do=hold
+post -1676 1032 32
+group 1 name=Corey: flash the platform
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=50 throw=smoke
+stop -1950 1800 8 throw=flash
+stop -2016 1943 0
+post -2016 1943 0
+group 2 name=Matt and smokers: flash over the wall
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=50 throw=smoke,smoke
+stop -1950 1800 8 throw=flash,flash
+stop -2050 2700 32
+post -2050 2700 32
+post -1450 2050 0
+plan t deadline=85 often=rarely src=compLexity era=2006 conf=well id=col06-d2-fakemid name=compLexity fake mid split A
+group 1 for=awp gun=awp name=Danny: AWP mid, then long
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=40
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0
+stop 1400 1550 2
+stop 1350 2250 2
+post 1350 2250 2
+group 3 for=bomb name=Matt Tyler Corey: smoke CT spawn, cat
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112
+stop -250 1350 16 do=wait until=45 throw=smoke,smoke
+stop 100 1520 0 throw=flash,he
+stop 330 1650 24 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+group 1 name=Justin: long after the nades
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0 do=hold until=50
+stop 800 800 0 throw=smoke,flash
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 1420 2450 73
+plan t deadline=85 often=rarely src=compLexity era=2006 conf=well id=col06-d2-fakecat name=compLexity fake cat hit B
+group 1 for=awp gun=awp name=Danny: AWP, B tunnel
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8 do=hold until=55
+stop -1600 2350 1
+post -2016 1943 0
+group 2 for=bomb name=Matt Tyler: B tunnels, bomb
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=55 throw=smoke,flash
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+stop -2050 2700 32
+post -1600 2350 1
+post -2050 2700 32
+group 1 job=bait name=Corey: lower to cat, xbox smoke
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112
+stop -250 1350 16 throw=smoke
+stop 100 1520 0 do=hold until=50 throw=flash
+stop 330 1650 24
+stop 420 2050 -128
+post 420 2050 -128
+group 1 name=Justin: fake long, mid nades, B
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=hold for=5
+stop 650 700 0
+stop -450 0 0
+stop -250 450 0 do=hold until=50 throw=he,flash
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 1800 8
+stop -1600 2350 1
+post -1950 1800 8
+plan t deadline=88 often=rarely src=compLexity era=2006 conf=well id=col06-d2-catlong name=compLexity cat take long A
+group 2 name=Tyler Corey: lower, xbox smoke, cat
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112
+stop -250 1350 16 throw=smoke,he
+stop 100 1520 0 do=hold until=55 throw=flash
+stop 330 1650 24
+stop 420 2050 -128
+post 420 2050 -128
+group 1 for=awp name=Danny: flash long, corner, pit
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 throw=flash
+stop 1100 750 0
+stop 1435 420 -91 do=hold
+post 1435 420 -91
+group 2 for=bomb name=Matt Justin: long, smoke it, to cat
+stop -650 -750 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait until=40 throw=flash
+stop 1100 750 0 do=hold until=50 throw=smoke
+stop 650 700 0
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 1420 2450 73
+plan t deadline=88 often=rarely src=compLexity era=2006 conf=well id=col06-d2-catlongb name=compLexity cat take long A, go B
+group 1 for=awp name=Danny: B early, watch pushes
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8 do=hold until=60
+stop -1600 2350 1
+post -2050 2700 32
+group 1 for=bomb name=Tyler: xbox smoke, cat flash, B
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112
+stop -250 1350 16 throw=smoke,he
+stop 100 1520 0 do=hold until=50 throw=flash
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 1800 8 do=wait until=60
+stop -1600 2350 1
+post -1600 2350 1
+group 3 job=bait name=Matt Justin Corey: long, cat to A
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 throw=flash
+stop 1100 750 0 do=hold until=45 throw=smoke
+stop 650 700 0
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+plan t deadline=88 often=rarely src=compLexity era=2006 conf=well id=col06-d2-dfake name=compLexity cat take double fake
+group 2 job=bait name=Justin Corey: cat, ramp smoke, hold
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112
+stop -250 1350 16
+stop 100 1520 0 throw=flash
+stop 330 1650 24 do=hold until=55 throw=smoke,flash
+stop 100 1520 0 do=hold
+post 100 1520 0
+group 1 for=bomb name=Danny: flash cat, xbox, bomb to B
+stop -750 -790 127
+stop -450 0 0
+stop -250 450 0 throw=flash
+stop -238 905 16 do=hold until=60
+stop -250 450 0
+stop -450 0 0
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8
+stop -1600 2350 1
+post -1600 2350 1
+group 2 name=Tyler Matt: B after the cat boost
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=hold until=55
+stop -1950 1800 8 throw=flash,flash
+stop -1600 2350 1
+stop -2050 2700 32
+post -2050 2700 32
+post -2016 1943 0
+plan ct often=never src=compLexity era=2006 conf=well id=col06-d2-rtb name=compLexity: B retake through tunnels
+group 3 job=flank name=Cat trio: flank through the tunnels
+stop 420 2050 -128
+stop 330 1650 24
+stop 100 1520 0
+stop -250 1350 16
+stop -927 1339 -112
+stop -1676 1032 32 throw=flash
+stop -1950 1800 8 do=wait
+stop -1600 2350 1
+post -1600 2350 1
+group 1 name=Justin: flashes over the wall
+stop 1350 2250 2
+stop 600 2300 -97
+stop 0 2250 -128
+stop -700 2250 -114 do=wait throw=flash,flash
+stop -1600 2350 1
+post -1100 2300 -24
+group 1 name=Tyler: back of B
+stop -2050 2700 32 do=wait
+stop -1600 2350 1
+post -2050 2700 32
+plan ct often=never src=compLexity era=2006 conf=well id=col06-d2-rta name=compLexity: A retake from CT spawn
+group 2 name=Flash up into the site
+stop 330 1650 24
+stop 420 2050 -128 do=wait throw=flash,flash
+stop 1050 2500 96
+post 1050 2500 96
+group 3 name=Rush out of spawn, nades on cat
+stop 0 2250 -128
+stop 600 2300 -97 do=wait throw=he
+stop 420 2050 -128
+stop 1050 2500 96
+post 1350 2250 2
+post 1420 2450 73
+plan ct often=rarely src=compLexity era=2006 conf=well id=col06-d2-ctmidpush name=compLexity CT mid push
+group 2 name=Corey Matt: long take, then mid
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2
+stop 800 800 0 do=hold until=35 throw=flash
+stop 650 700 0
+stop -250 450 0 do=hold on=contact
+post -250 450 0
+group 2 job=flank name=Justin Tyler: cat, flank T spawn
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 throw=smoke,flash
+stop 100 1520 0 do=hold until=35
+stop -250 1350 16
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 450 1 do=hold on=contact
+post -1950 450 1
+group 1 for=awp gun=awp name=Danny: AWP B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2050 2700 32 do=hold on=contact
+post -1600 2350 1
+plan ct often=rarely src=compLexity era=2006 conf=well id=col06-d2-cttriple name=compLexity triple boost cat spam
+group 1 for=rotator name=Justin: boosts, back to mid
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold for=4
+stop -450 1700 -128 do=hold on=contact
+post -450 1700 -128
+group 1 name=Third A player: stays cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24
+stop 100 1520 0 do=hold until=30 on=contact throw=he
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+group 2 name=Matt Corey: nade, fall back long
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24
+stop 100 1520 0 do=hold until=30 throw=he
+stop 420 2050 -128
+stop 1350 2250 2
+stop 1400 1550 2 do=hold on=contact
+post 1350 2250 2
+group 1 for=anchor name=Danny: spawn flash, then long
+stop 0 2250 -128 throw=flash
+stop 600 2300 -97
+stop 1350 2250 2 do=hold on=contact
+post 1050 2500 96
