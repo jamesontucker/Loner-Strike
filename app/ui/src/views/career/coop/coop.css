@@ -16,7 +16,7 @@
 .coop-grid .coop-card { margin-top: 0; }
 .coop-card .k, .coop-tonight .k, .coop-card-me .k { color: var(--signal); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
 .coop-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--bone-faint); margin: 6px 0; flex: 1 1 200px; min-width: 0; }
-.coop-field.small { flex: 0 1 120px; }
+.coop-field.small { flex: 0 1 150px; }
 .coop-field input, .coop-field select, .coop-field textarea { width: 100%; box-sizing: border-box; }
 .coop-code { display: block; font-family: ui-monospace, Menlo, monospace; background: #20241b; padding: 10px; color: var(--signal); margin: 8px 0; overflow-wrap: anywhere; }
 .coop-checks { margin: 6px 0; padding-left: 18px; font-size: 13px; }
@@ -30,7 +30,8 @@
 .coop-list { list-style: none; padding: 0; display: grid; gap: 6px; }
 .coop-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #2d3227; padding: 8px 10px; flex-wrap: wrap; }
 .coop-join { margin-top: 10px; }
-.coop-fhead { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+.coop-fhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; margin-bottom: 8px; }
+.coop-fhead > .link { grid-column: 1 / -1; justify-self: start; }
 .coop-fhead h1 { margin: 0; font-family: var(--stencil); }
 .coop-pill { padding: 3px 10px; font-size: 13px; background: #2d3227; }
 .coop-pill.on::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; }
@@ -63,3 +64,9 @@
   .coop-table thead { display: none; }
   .coop-table tr { display: grid; }
 }
+/* (tonight's card sits in a narrow day column on Week: everything wraps inside it) */
+.coop-tonight { box-sizing: border-box; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.coop-tonight .rooms-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.coop-tonight .btn { white-space: normal; text-align: left; max-width: 100%; }
+.coop-ready li { flex-wrap: wrap; gap: 2px 8px; }
+.coop-prompt { box-sizing: border-box; max-width: 100%; }

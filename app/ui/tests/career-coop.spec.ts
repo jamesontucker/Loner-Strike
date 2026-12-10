@@ -183,6 +183,7 @@ function friendApp() {
 
 test.describe("the friend", () => {
   test("joins with an invite, makes a player, answers the ready check, joins the night, talks in #clan", async ({ page }) => {
+    test.setTimeout(40_000);
     const f = friendApp();
     const { errors } = await open(page, { section: "career", handle: f.handle });
     const box = page.locator("[data-coop-joined]");

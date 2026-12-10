@@ -234,7 +234,7 @@ function TeamView({ v }: { v: FriendView }) {
   );
   return (
     <section className="rooms-box coop-box">
-      <div className="coop-plates"><div className="coop-plate host"><b>{v.host}</b><small>{t("captain")}</small><span className="coop-tag person">{t("person")}</span></div>{five.map(plate)}</div>
+      <div className="coop-plates"><div className="coop-plate host"><Portrait id="you" name={v.host} game={v.career.game} size={96} /><b>{v.host}</b><small>{t("captain")}</small><span className="coop-tag person">{t("person")}</span></div>{five.map(plate)}</div>
       {bench.length > 0 && <><h4>{t("benchTitle")}</h4><div className="coop-plates">{bench.map(plate)}</div></>}
       <p className="rooms-small rooms-dim">{t("teamNote", { host: v.host })}</p>
     </section>
