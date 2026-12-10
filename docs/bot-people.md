@@ -98,6 +98,45 @@ kills on and deaths to, a nickname, up to three memories ("knifed me on italy"),
 joke. Per pair of bots: affinity and rivalry. Affinity drifts back toward 0 over weeks;
 memories fade. All of it is a condition lines can use.
 
+### Moments and nicknames (2.0.0, memory step 1)
+
+gm_people keeps, per bot and person (never bot and bot), up to 3 **moments** and a **nickname**
+next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
+
+| Kind | When | Good? | Strength |
+|---|---|---|---|
+| `clutch` | you win a round as the last one standing against 2 or more; every bot on your side | good | N-1 for a 1vN |
+| `trade` | you kill the one who killed it less than 5 s ago (3 in 10 times) | good | 1 |
+| `knife` | it knifes you | good (for it) | 2 |
+| `tk` | you teamkill it | bad | 2 |
+| `knifed` | you knife it | bad | 2 |
+| `rude` | you insult or blame it (people_note insult/accuse) | bad | 1 |
+
+- Once a map per kind. The same kind again: one stronger (at most 5), and it fades from then;
+  where and when it **first** happened stay the story ("again?? like dust2").
+- Fading: a good moment lasts 14 + 7 x strength days, a bad one 4 + 3 x strength (**bad memories
+  fade faster**, the user's pick). A 4th moment replaces the one that would fade first, if that
+  one would fade before the new one.
+- Nickname: from the strongest moment once it's strength 2+ ("clutch god", "1v3 guy", "inferno
+  hero", "tk guy", "stabby"...), or from the start of your name after 3 days together. One from a
+  bad moment goes when that moment fades; a strong good moment (3+) replaces it.
+- **gm_memory** (Bots > Bots remember you; on by default, public servers too): 0 remembers
+  nothing new and brings nothing up; what's saved stays until cleared.
+- Conditions: `moment>=1`, `mgood>=1`, `mbad>=1`, `mkind=clutch` (the line's moment), `mdays>=1`,
+  `nick=1`. Slots: `{nickname}`, `{moment_map}`, `{moment_kind}`, `{moment_detail}` (1v3),
+  `{moment_when}`, `{days}`. Lines: `botchat-memory.ini` ([memory_hi] when you join,
+  [memory_banter] from a friend, [memory_again_<kind>] when it happens again on another day).
+  `{other}` is now and then the nickname (1 in 5).
+- Brought up rarely: at most 3 joining lines a map, and "again" lines once a bot and 4 in all a map;
+  friends bring them up more (half their hellos, a third of their banter).
+- AI Conversation: the [memory] line gets `remembers: <the 2 strongest in words>` and
+  `calls them: <nickname>`; the app's model gets them as `memory` and `nickname`.
+- Files (data/gamemodes): `memories.txt` (gm_people writes it: what the bots remember about *you*,
+  the app's player; bots not in this game keep their lines) and `memory_forget.txt` (the app
+  writes `all|<unix>` or `bot|<name>|<unix>`; gm_people forgets everything from before then at map
+  start and before writing memories.txt). App routes: `GET /api/botmemory`, `POST
+  /api/botmemory/clear {bot?}` (MCP: asks). The "What bots remember" page is step A2.
+
 ## Stages
 
 1. Rules over lines and the director, with the existing lines unchanged.

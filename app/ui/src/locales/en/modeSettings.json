@@ -226,6 +226,13 @@
       "1": "Classic CZ names"
     }
   },
+  "gm_memory": {
+    "name": "Bots remember you",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "gm_churn": {
     "name": "Players come & go",
     "options": {

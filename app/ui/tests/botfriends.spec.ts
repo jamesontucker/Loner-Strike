@@ -88,7 +88,7 @@ test("Play: at most 8 friends come, with a clear note", async ({ page }) => {
   await expect(row.locator(".bf-count")).toHaveText("8 of 8 coming");
   await expect(row).toContainText("8 friends can come at once.");
   await row.getByRole("checkbox", { name: "Bring Pal9" }).click();
-  await expect(row.getByRole("alert")).toHaveText("8 friends can come at once. Untick one to bring another.");
+  await expect(row.getByRole("alert")).toHaveText("8 friends can come at once. Uncheck one to bring another.");
   await expect(row.getByRole("checkbox", { name: "Bring Pal9" })).not.toBeChecked();
   expect(f.posts).toEqual([]);
   // fewer bots than friends: says who comes

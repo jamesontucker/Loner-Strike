@@ -207,7 +207,7 @@ pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
     let want = ch.invited.or(ch.always.filter(|a| *a));
     if let Some(inv) = want {
         if inv && !f.invited && invited_now >= MAX_INVITED {
-            return Err(crate::i18n::Msg::new("botfriends.maxInvited", "8 friends can come at once. Untick one first.").en());
+            return Err(crate::i18n::Msg::new("botfriends.maxInvited", "8 friends can come at once. Uncheck one first.").en());
         }
         f.invited = inv;
         if !inv {

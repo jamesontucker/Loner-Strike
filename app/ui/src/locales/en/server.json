@@ -152,10 +152,14 @@
     "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",
     "full": "You have 32 friends already. Remove one first.",
     "gone": "That friend isn't in your list anymore.",
-    "maxInvited": "8 friends can come at once. Untick one first.",
+    "maxInvited": "8 friends can come at once. Uncheck one first.",
     "notInLast": "That bot wasn't in your last game.",
     "onePlayer": "A friend comes from a .lsplayer file (one player).",
     "whoToAdd": "Pick a bot from your last game, or make one."
+  },
+  "botmemory": {
+    "badName": "That isn't a bot's name.",
+    "noGame": "Set up your game first: bots' memories live in it."
   },
   "browser": {
     "couldntReachLonerStrike": "Couldn't reach the Loner-Strike server list.",

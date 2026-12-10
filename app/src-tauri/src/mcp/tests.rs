@@ -1575,6 +1575,23 @@ fn botfriends_routes_follow_the_policy() {
     assert!(matches!(routes::policy("POST", "/api/botfriends/delete-all", &none), routes::Policy::UserOnly(_)));
 }
 
+/// What bots remember (botmemory.rs): reading is reading; clearing asks, saying whether it's one
+/// bot's memories or everything, and which bot; nothing else under it is let through.
+#[test]
+fn botmemory_routes_follow_the_policy() {
+    let none = json!({});
+    assert_eq!(routes::policy("GET", "/api/botmemory", &none), routes::Policy::Read);
+    match routes::policy("POST", "/api/botmemory/clear", &json!({"bot": "Nap"})) {
+        routes::Policy::Ask(w) => assert!(w.contains("this bot remembers") && w.contains("Nap"), "{w}"),
+        other => panic!("clearing one bot asks: {other:?}"),
+    }
+    match routes::policy("POST", "/api/botmemory/clear", &none) {
+        routes::Policy::Ask(w) => assert!(w.contains("everything every bot remembers"), "{w}"),
+        other => panic!("clearing everything asks: {other:?}"),
+    }
+    assert!(matches!(routes::policy("POST", "/api/botmemory/forget-all", &none), routes::Policy::UserOnly(_)));
+}
+
 /// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon
 /// is a change, removing one asks, the whole-list save asks (a weapon left out is removed), and
 /// sending to servers and publishing ask; nothing about weapons is let through unlisted.

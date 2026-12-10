@@ -176,3 +176,22 @@ unfriend|Nap|tk|<unix>
   favor friends.
 - Not changed for friends anywhere: aim, reflexes, skill, the profile's numbers (friends play at their own card's
   level).
+
+## AI Conversation and friends made after a real player (2026-12-10)
+The user's rule: a friend made "after a real player" (kind `real`) is a fictional character with that personality
+only, and the chat model is told so; it never makes claims about the real person.
+- Trained model (gm_botchat, `gm_ai_model`): that bot's system line gets "<Name> is a fictional character with this
+  personality only: never claim anything about the real person the name comes from." (`MODEL_PRE_FICTION`, the same
+  for its warm-up and its asks, so the cache holds), and its `[card]` drops the made-up age/city/job for
+  "fictional character, personality only".
+- The app's model (`POST /api/botchat/reply`): the plugin sends `"fictional": true`; `smartchat/reply.rs` adds it to
+  the line about who the bot is (`FICTION`) and a rule to the system prompt (`FICTION_RULE`), and the Try it trained
+  prompt says it too. Tests: `fictional_friend_is_told_so`.
+- Written lines: {age} {city} {job} lines (asked how old, where from, what job) are shrugged off for such a friend
+  ("lol not telling") instead of a made-up life that would read as facts about the person.
+
+## Memories (memory step 1, 2026-12-10)
+Friends use the moments and nicknames of docs/bot-people.md ("Moments and nicknames"): half a friend's hellos to you
+bring up a shared moment from another day ([memory_hi]), a third of its banter ([memory_banter]); "again" lines
+come at full odds from a friend (0.7 from others). AI Conversation's [memory] line has the 2 strongest moments and the
+nickname.
