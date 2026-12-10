@@ -8,12 +8,12 @@ use std::collections::BTreeMap;
 
 pub const VERSION: u32 = 1;
 pub const MAX_FILE: usize = 256 * 1024;
-pub const MAX_PLANS: usize = 64;
-pub const MAX_GROUPS: usize = 4;
+pub const MAX_PLANS: usize = 128;
+pub const MAX_GROUPS: usize = 5;
 pub const MAX_STOPS: usize = 12;
 pub const MAX_THROWS: usize = 64;
 pub const MAX_FINISH: usize = 6;
-pub const MAX_BOOK: usize = 32;
+pub const MAX_BOOK: usize = 64;
 /// A name's length, in bytes of UTF-8 (the brain's NAME_LEN).
 pub const MAX_NAME: usize = 40;
 const MAX_COORD: f32 = 16384.0;
