@@ -59,6 +59,7 @@ pub mod league;
 pub mod length;
 pub mod past;
 pub mod lineup;
+pub mod maps;
 pub mod money;
 pub mod night;
 pub mod pace;
@@ -609,7 +610,24 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         return false;
     }
     let Some(i) = season::next_real(c) else { return false };
-    let f = s.fixtures[i].clone();
+    let mut f = s.fixtures[i].clone();
+    // (never on a map that isn't there: it downloads first; one that can't be had (offline,
+    // GameBanana down) is played on the stock map closest to it, and the fixture says so)
+    if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
+        if let maps::Need::Missing(m) = maps::check(&g, &f.map) {
+            let gave_up = m.is_none_or(|m| maps::prefetch(&g, &[f.map.clone()]).contains(&f.map) && g.store.job_list().iter().any(|j| j.mod_id == m.mod_id && j.state == "error"));
+            if !gave_up {
+                return false;
+            }
+            let instead = maps::instead(&c.game, &f.map);
+            let sm = c.league.as_mut().expect("the season");
+            if let Some(fx) = sm.fixtures.get_mut(i) {
+                fx.note = crate::i18n::Msg::new("career.mapInsteadNote", "Played on {{instead}}: {{map}} couldn't be downloaded.").arg("instead", &instead).arg("map", &fx.map).en();
+                fx.map = instead.clone();
+            }
+            f.map = instead;
+        }
+    }
     let mid = season::fixture_match_id(c, i, f.tries + 1);
     let Some(mut files) = season::fixture_files(c, i, &mid) else { return false };
     if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
@@ -1301,6 +1319,10 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Repl
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        // (the maps the coming nights and this year's pool need, downloading ahead when missing)
+        if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
+            maps::prefetch(&g, &maps::wanted(&c));
+        }
         let before: Vec<(String, bool)> = c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect();
         let clocked = consequences::check_open(&c).is_ok() && clock_tick(&st, &mut c);
         let live = bring_in(&st, &mut c);
@@ -1362,6 +1384,11 @@ struct PlayReq {
 async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<PlayReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
+    }
+    // (never on a map that isn't there: the panel downloads it first, or plays it on another)
+    let (st1, id1, night1) = (st.clone(), id.clone(), req.night.clone());
+    if let Some(r) = blocking(move || missing_map(&st1, &id1, &night1, "play")).await {
+        return r;
     }
     let st2 = st.clone();
     // (the match report's link in the game: this app's own local address)
@@ -1442,6 +1469,95 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         return err(e.to_string());
     }
     ok(view(&c, None))
+}
+
+/// A night's map that isn't on this computer, as the panel's answer to Play or Skip: what it
+/// is, whether it can be downloaded (an era map: maps.rs) and the stock map it would be played
+/// on instead. None when the map is there, or there's nothing to check (Match simulation Quick
+/// plays no map; a career in the other game or a missing night gets its own error further on).
+fn missing_map(st: &Shared, id: &str, night: &str, how: &str) -> Option<Reply> {
+    let c = load(id).ok()?;
+    if how == "skip" && c.league.as_ref().is_some_and(|s| s.level == "quick") {
+        return None;
+    }
+    let g = game_for(st, &c).ok()?;
+    let map = c.night(night)?.map.clone();
+    let maps::Need::Missing(m) = maps::check(&g, &map) else { return None };
+    let instead = maps::instead(&c.game, &map);
+    let error = match m {
+        Some(_) => crate::i18n::Msg::new("career.mapMissing", "Tonight is on {{map}}, which isn't on this computer yet. Get it first, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
+        None => crate::i18n::Msg::new("career.mapGone", "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
+    };
+    Some(ok(json!({"ok": false, "error": error, "missingMap": {"map": map, "night": night, "fetch": m.is_some(), "size": m.map(|m| m.bsp), "instead": instead}})))
+}
+
+#[derive(Deserialize)]
+struct MapReq {
+    night: String,
+}
+
+/// Downloads a night's era map (the map store's job; its progress at /api/gb/jobs)
+async fn api_get_map(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<MapReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let g = match game_for(&st, &c) {
+            Ok(g) => g,
+            Err(e) => return err(e),
+        };
+        let Some(map) = c.night(&req.night).map(|n| n.map.clone()) else { return err(crate::i18n::Msg::new("career.noSuchNight", "That night isn't in the career.").en()) };
+        let Some(m) = maps::era(&map) else { return err(crate::i18n::Msg::new("career.mapNotFetchable", "{{map}} isn't one Loner-Strike downloads. Repair the game in Mods.").arg("map", &map).en()) };
+        if maps::find(&g, &map).is_some() {
+            return ok(json!({"ok": true, "job": "", "map": map, "size": m.bsp}));
+        }
+        match maps::fetch(&g, m) {
+            job if job.is_empty() => err(crate::i18n::Msg::new("career.mapNotStarted", "Couldn't start downloading {{map}}. Try again in a moment.").arg("map", &map).en()),
+            job => ok(json!({"ok": true, "job": job, "map": map, "size": m.bsp})),
+        }
+    })
+    .await
+}
+
+/// Plays a night whose map can't be had on the stock map closest to it (maps.rs `instead`); the
+/// night keeps the map it was on (map_was) so its pages say so
+async fn api_map_instead(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<MapReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let g = match game_for(&st, &c) {
+            Ok(g) => g,
+            Err(e) => return err(e),
+        };
+        let game = c.game.clone();
+        let Some(n) = c.night_mut(&req.night).filter(|n| n.state == "next" || n.state == "stopped") else {
+            return err(crate::i18n::Msg::new("career.noSuchNight", "That night isn't in the career.").en());
+        };
+        if maps::find(&g, &n.map).is_some() {
+            return err(crate::i18n::Msg::new("career.mapThere", "{{map}} is on this computer now: play tonight on it.").arg("map", &n.map).en());
+        }
+        let instead = maps::instead(&game, &n.map);
+        let was = std::mem::replace(&mut n.map, instead);
+        n.extra.insert("map_was".into(), json!(was));
+        let (night, map) = (n.id.clone(), n.map.clone());
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "map_instead", "night": night, "was": was, "map": map}));
+        c.played = now();
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
 }
 
 /// The next night, checked and set up for a start: the Locker room answered, nothing else
@@ -2580,6 +2696,9 @@ async fn api_skip(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         return forbidden();
     }
     blocking(move || {
+        if let Some(r) = missing_map(&st, &id, &req.night, "skip") {
+            return r;
+        }
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = match load_open(&id) {
             Ok(c) => c,
@@ -2740,6 +2859,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/answer", post(api_answer))
         .route("/api/career/:id/play", post(api_play))
         .route("/api/career/:id/skip", post(api_skip))
+        .route("/api/career/:id/get-map", post(api_get_map))
+        .route("/api/career/:id/map-instead", post(api_map_instead))
         .route("/api/career/:id/stop", post(api_stop))
         .route("/api/career/:id/level", post(api_level))
         .route("/api/career/:id/decline", post(api_decline))

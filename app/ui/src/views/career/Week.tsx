@@ -180,6 +180,7 @@ function NightBlock({ n, view, isNext, setView, openTab }: { n: Night; view: Vie
         <span>
           <b>{vs?.name ?? n.vs}</b>
           <small className="wk-dim">{timeText ? t("week2.mapAt", { map: n.map, time: timeText }) : n.map}</small>
+          {typeof n.map_was === "string" && n.map_was && <small className="wk-dim">{t("night.mapWas", { map: n.map, was: n.map_was })}</small>}
         </span>
       </div>
       <MoreNightLine n={n} view={view} setView={setView} />
@@ -240,7 +241,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
     <>
       {!gameReady && <NoGameLine />}
       <div className="wk-row wk-dact career-ways">
-        {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play", resume)} />}
+        {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play", resume)} />}
         <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
         <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
       </div>
@@ -270,7 +271,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
           ) : (
             <>
               <p className="career-warn wk-sm">{t("night.noResult")}</p>
-              <BusyButton className="wk-go" busy={a.starting} label={t("night.playAgain")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start(n.how === "watch" ? "watch" : "play")} />
+              <BusyButton className="wk-go" busy={a.starting} label={t("night.playAgain")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start(n.how === "watch" ? "watch" : "play")} />
             </>
           )}
           <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "night", n.id)}>{t("week2.openMatch")}</button>

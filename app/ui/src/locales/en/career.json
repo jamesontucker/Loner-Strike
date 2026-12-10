@@ -425,7 +425,15 @@
     "quickDone": "Done. The result is in, from the league report.",
     "tryout": "Tryout night",
     "lan": "World Finals",
-    "dryrun": "Dry run"
+    "dryrun": "Dry run",
+    "mapGetting": "Getting {{map}}…",
+    "mapGettingPct": "Getting {{map}}… {{pct}}%",
+    "mapGot": "{{map}} is in. Starting the night…",
+    "mapGetFailed": "Couldn't download {{map}} ({{reason}}).",
+    "mapGetSlow": "{{map}} is taking too long to download.",
+    "mapInsteadAsk": "{{map}} isn't on this computer and can't be downloaded right now (offline, or GameBanana is down). Play tonight on {{instead}} instead? The night says so afterward.",
+    "mapInsteadOk": "Play on {{map}}",
+    "mapWas": "Played on {{map}} instead of {{was}}: {{was}} couldn't be downloaded."
   },
   "lineup": {
     "title": "Tonight's five",

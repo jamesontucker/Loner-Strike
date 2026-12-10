@@ -4,7 +4,8 @@
 import { useTools } from "../../stores/tools";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, gameLanguage, tr, useT } from "../../i18n";
-import { useNav } from "../../store";
+import { useActivityStore, useNav } from "../../store";
+import { useState } from "react";
 import { useAppInfo } from "../../queries";
 import { useConfirm, useToast } from "../../ui";
 import { failed, type Career as CareerData, type Clock, type Fixture, type Night, type Outcome, type View } from "./types";
@@ -58,6 +59,9 @@ export const goTo = (openTab: (t: Tab) => void, tab: Tab, night: string) => (pic
 
 // ---- the night's actions -----------------------------------------------------------------
 
+/** A night's map that isn't on this computer (career/mod.rs missing_map) */
+type MissingMap = { map: string; night: string; fetch: boolean; size?: number | null; instead: string };
+
 export function useNightActions(c: CareerData, n: Night | undefined, setView: (v: View) => void) {
   const { t } = useT("career");
   const toast = useToast();
@@ -66,13 +70,59 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
   const key = `career:start:${c.id}`;
   const declineKey = `career:decline:${c.id}`;
   const stopKey = `career:stop:${c.id}`;
+  // the night's map downloading before it starts (maps.rs): the button says how far it is
+  const [mapLabel, setMapLabel] = useState<string | null>(null);
+  const say = (label: string | null) => {
+    setMapLabel(label);
+    if (label) useActivityStore.setState((s) => (key in s.running ? { running: { ...s.running, [key]: label } } : s));
+  };
+  /** The night's map isn't on this computer: download it (true when it's in), or, when it can't be
+   *  had, play the night on the stock map closest to it (true when switched); false: not now */
+  const bringMap = async (m: MissingMap): Promise<boolean> => {
+    const base = `/api/career/${encodeURIComponent(c.id)}`;
+    const instead = async () => {
+      if (!(await ask(t("night.mapInsteadAsk", { map: m.map, instead: m.instead }), { ok: t("night.mapInsteadOk", { map: m.instead }) }))) return false;
+      const v = await postJson<View | { ok: false; error: string }>(`${base}/map-instead`, { night: m.night }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true), false;
+      setView(v);
+      return true;
+    };
+    if (!m.fetch) return instead();
+    say(t("night.mapGetting", { map: m.map }));
+    try {
+      const g = await postJson<{ ok: true; job: string } | { ok: false; error: string }>(`${base}/get-map`, { night: m.night }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(g)) return toast(g.error, true), instead();
+      if (!g.job) return true;
+      // (the map store's job, every half second; given up on after ten minutes)
+      const until = Date.now() + 10 * 60_000;
+      while (Date.now() < until) {
+        await new Promise((ok) => setTimeout(ok, 500));
+        const jobs = await getJson<{ jobs?: { id: string; state: string; got: number; size: number; message: string }[] }>("/api/gb/jobs").catch(() => null);
+        const j = jobs?.jobs?.find((x) => x.id === g.job);
+        if (!j) continue;
+        if (j.state === "done") return toast(t("night.mapGot", { map: m.map })), true;
+        if (j.state === "error") return toast(t("night.mapGetFailed", { map: m.map, reason: j.message }), true), instead();
+        if (j.size > 0) say(t("night.mapGettingPct", { map: m.map, pct: Math.min(99, Math.round((100 * j.got) / j.size)) }));
+      }
+      toast(t("night.mapGetSlow", { map: m.map }), true);
+      return instead();
+    } finally {
+      say(null);
+    }
+  };
   /** play or watch in the game, or skip (bots on a hidden server); a stopped night goes on or starts over */
   const start = (how: "play" | "watch" | "skip", resume = false) =>
     n &&
     run(key, async () => {
       const path = how === "skip" ? "skip" : "play";
       const body = how === "skip" ? { night: n.id, resume } : { night: n.id, how, resume, lang: gameLanguage() };
-      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/${path}`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const go = () => postJson<View | { ok: false; error: string; missingMap?: MissingMap }>(`/api/career/${encodeURIComponent(c.id)}/${path}`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      let r = await go();
+      // (never on a map that isn't there: it comes in first, or the night moves to another)
+      if (failed(r) && "missingMap" in r && r.missingMap) {
+        if (!(await bringMap(r.missingMap))) return;
+        r = await go();
+      }
       if (failed(r)) return toast(r.error, true);
       setView(r);
       // (Match simulation Quick: a skip is done at once, from the league report)
@@ -97,7 +147,7 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
     if (!(await ask(t("night.startOverAsk"), { ok: t("night.startOver") }))) return;
     await start("play");
   };
-  return { start, decline, stop, startOver, starting: busy(key), declining: busy(declineKey), stopping: busy(stopKey) };
+  return { start, decline, stop, startOver, starting: busy(key), startingLabel: mapLabel, declining: busy(declineKey), stopping: busy(stopKey) };
 }
 
 /** Opens a night's recording in Replay (at a moment, when given) */

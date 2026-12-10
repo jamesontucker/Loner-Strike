@@ -390,7 +390,13 @@
       "andMore": "And {{n}} more in your career.",
       "titleAll": "Loner-Strike Career",
       "test": "This is how Career's notifications look. Click it to open Career."
-    }
+    },
+    "mapGone": "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.",
+    "mapInsteadNote": "Played on {{instead}}: {{map}} couldn't be downloaded.",
+    "mapMissing": "Tonight is on {{map}}, which isn't on this computer yet. Get it first, or play tonight on {{instead}}.",
+    "mapNotFetchable": "{{map}} isn't one Loner-Strike downloads. Repair the game in Mods.",
+    "mapNotStarted": "Couldn't start downloading {{map}}. Try again in a moment.",
+    "mapThere": "{{map}} is on this computer now: play tonight on it."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",

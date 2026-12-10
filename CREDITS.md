@@ -83,6 +83,20 @@ Zombie Escape maps pinned for the mode (each CC BY-NC-ND 4.0 on GameBanana, down
 | [ze_safe_base4](https://gamebanana.com/mods/97971) | z0h1r-LK, for the Dark Professional community; map idea Roobal |
 | [ze_mario_tower_lg](https://gamebanana.com/mods/98226) | JaiiRiToO (Jairito Mapper), LG; signature thanks DEAD, gameplay ideas sR. L[!]Mo |
 
+Career's era maps, core content: setup downloads each one with the fun and popular maps, straight from GameBanana and unchanged, and Career gets one again before a night that needs it. Loner-Strike adds only its own bot navigation for them (the nav pack). Each page carries GameBanana's CC BY-NC-ND 4.0 license, with "download and install" allowed and "redistribute on other sites" marked "ask", so Loner-Strike doesn't host these files. None of the readmes add terms. The map files were checked to be whole: every texture is inside the .bsp, and every model, sprite, sky and sound they name is in the download or the game (sizes and SHA-256 in app/src-tauri/src/career/maps.rs).
+
+| Map | By (from the map's own text and the GameBanana page) | Download |
+|---|---|---|
+| [de_cpl_mill](https://gamebanana.com/mods/83491) | Not named (GameBanana lists the author as unknown); uploaded by Tobbit. The same .bsp as de_clan1_mill | de_cpl_mill_2.zip, 2,018,675 bytes, MD5 68ffc1b880c773906735b62386b98109 |
+| [de_clan1_mill](https://gamebanana.com/mods/83420) | Not named (GameBanana lists the author as unknown); uploaded by LANDVOGT | 1,910,623 bytes, MD5 39b27634bd3bdb67aadadc21c991188a |
+| [de_cpl_fire](https://gamebanana.com/mods/83489) | Chris "n@rby" Auty; uploaded by irq433 (its .nav by Tigre11ify isn't used: the nav pack's goes in) | de_cpl_fire_69ad4.rar, 3,070,832 bytes, MD5 ec775b45d347a26e36b48dd8d333e7e5 |
+| [de_cpl_strike](https://gamebanana.com/mods/83493) | BubkeZ; uploaded by vulcanQ | de_cpl_strike_2.rar, 3,330,934 bytes, MD5 b3894debc9c5ce4f9ecd33b80cca8157 |
+| [de_russka](https://gamebanana.com/mods/84906) | Colin "Brute" Volrath (brutesmaps.com), thanks to CEVO | de_russka12-1-2010.zip, 3,640,616 bytes, MD5 740238edce6baf3eee9e6d349784510f |
+| [de_forge](https://gamebanana.com/mods/84037) | Colin "Brute" Volrath (brutesmaps.com), version 5.0 (March 6, 2012), thanks to CEVO | de_forge_v5_march6_2012.zip, 5,396,579 bytes, MD5 a574104828264f31df55ea3f824a8e67 |
+| [de_tuscan](https://gamebanana.com/mods/85281) | Colin "Brute" Volrath (brutesmaps.com), thanks to CEVO | de_tuscan_3.zip, 4,366,316 bytes, MD5 36ffec96d2900d7f5986e444c1a47540 |
+| [de_mirage](https://gamebanana.com/mods/84487) (the 1.6 map) | BubkeZ; uploaded by Deuxbag | de_mirage.7z, 3,043,983 bytes, MD5 4affcc665fc85229fc81c05bc656b999 |
+| [de_contra](https://gamebanana.com/mods/83477) | Designed by Sov.Ps, built by SuperJer (superjer.com); thanks to team aznstyle, midway, alchemist and the GotFrag staff | 3,135,370 bytes, MD5 2656e4fc2ad34b9ddc96c291371416cb |
+
 ## From your own game
 Setup's music (Half-Life's menu theme and pieces of its soundtrack) and the app's button sounds are played from your own copy of Half-Life; Loner-Strike doesn't include them. The game and its files are Valve's.
 

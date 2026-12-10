@@ -117,7 +117,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
               ) : (
                 <>
                   {!gameReady && <NoGameLine />}
-                  {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={t("night.playIt")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play")} />}
+                  {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={t("night.playIt")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play")} />}
                   <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("watch")}>{t("night.watch")}</button>
                   <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("skip")}>{t("week2.skip")}</button>
                 </>
@@ -306,7 +306,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
                   <StopNote n={n} hard={view.consequences?.level === "hardcore"} />
                   <p className="wk-sm wk-dim">{t("night.goOnNote")}</p>
                   <div className="wk-row wk-dact">
-                    <BusyButton className="wk-go" busy={a.starting} label={t("night.goOnPlay")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start("play", true)} />
+                    <BusyButton className="wk-go" busy={a.starting} label={t("night.goOnPlay")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start("play", true)} />
                     <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || a.starting} onClick={() => a.start("watch", true)}>{t("night.watch")}</button>
                     <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || a.starting} onClick={() => a.start("skip", true)}>{t("week2.skip")}</button>
                   </div>

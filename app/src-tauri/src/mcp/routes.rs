@@ -188,6 +188,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/answer"),
     ("POST", "/api/career/:id/play"),
     ("POST", "/api/career/:id/skip"),
+    ("POST", "/api/career/:id/get-map"),
+    ("POST", "/api/career/:id/map-instead"),
     ("POST", "/api/career/:id/stop"),
     ("POST", "/api/career/:id/level"),
     ("POST", "/api/career/:id/decline"),
@@ -759,6 +761,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/app/launch", &["map", "mode", "bots", "menu", "restart", "settings", "lang"]),
     ("/api/career/:id/play", &["night", "how", "resume", "lang"]),
     ("/api/career/:id/skip", &["night", "resume"]),
+    ("/api/career/:id/get-map", &["night"]),
+    ("/api/career/:id/map-instead", &["night"]),
     ("/api/career/:id/recordings", &["keep", "cap_mb"]),
     ("/api/career/:id/consequences", &["level"]),
     ("/api/career/:id/length", &["length"]),
@@ -1531,6 +1535,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             "clear everything every bot remembers about you (moments and nicknames, for good)".into()
         });
     }
+    if route == "/api/career/:id/map-instead" {
+        return Policy::Ask("play a career night on another map, because its own map isn't on this computer".into());
+    }
     if route == "/api/career/:id/delete" {
         return Policy::Ask("delete a career and everything saved in it".into());
     }
@@ -1749,6 +1756,7 @@ pub const CHANGES: &[&str] = &[
     "/api/app/notifications/test",
     "/api/career/new",
     "/api/career/:id/answer",
+    "/api/career/:id/get-map",
     "/api/career/:id/stop",
     "/api/career/:id/level",
     "/api/career/:id/decline",
