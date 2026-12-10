@@ -167,6 +167,57 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
     Ok(fate)
 }
 
+/// What kicking him would do, told and untold, without doing it (the Team tab's kick dialog):
+/// his nights with you, his mates' feeling change, who'd be relieved, who comes off the bench,
+/// how many are left, his likely fate and why, the clan he'd join and the plans it would learn
+/// (your T rounds' site and the plans you ran there most).
+pub fn preview(c: &Career, who: &str) -> Result<Value, String> {
+    let p = c.players.iter().find(|p| p.id == who && p.clan == c.clan.id).ok_or_else(|| crate::i18n::Msg::new("career.notMember", "He isn't in your clan.").en())?;
+    let close = mates(c, p);
+    let dragging = super::people::form(p) < 0.85 || p.morale <= -2;
+    let relieved: Vec<&String> = if dragging { c.players.iter().filter(|q| q.clan == c.clan.id && q.id != who && !close.contains(&q.id)).map(|q| &q.id).collect() } else { vec![] };
+    // (fill_starters: the best aim on the bench takes his place)
+    let sub = (!p.bench).then(|| c.players.iter().filter(|q| q.clan == c.clan.id && q.bench).max_by_key(|q| q.stats.aim).map(|q| q.id.clone())).flatten();
+    let site = your_t_site(c, 0).map(|s| s.0);
+    let mut ran: Vec<(String, u32)> = Vec::new();
+    if let Some(s) = site {
+        let want = if s == 0 { "A" } else { "B" };
+        for o in c.nights.iter().filter(|n| n.state == "done").filter_map(|n| n.result.as_ref()) {
+            for r in &o.log {
+                let Some(plan) = r.plans.first() else { continue };
+                if super::scouting::site_of(plan) != want {
+                    continue;
+                }
+                match ran.iter_mut().find(|x| x.0 == *plan) {
+                    Some(x) => x.1 += 1,
+                    None => ran.push((plan.clone(), 1)),
+                }
+            }
+        }
+    }
+    ran.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    let way = |told: bool| {
+        let score = fate_score(c, p, told);
+        json!({"fate": if score >= REVENGE_AT { "revenge" } else { "gone" }, "mates": close.iter().map(|m| json!({"id": m, "d": if told { -1 } else { -2 }})).collect::<Vec<_>>()})
+    };
+    Ok(json!({
+        "player": who,
+        "nights": tenure(c, who),
+        "relieved": relieved,
+        "sub": sub,
+        "left": super::tryouts::signed(c).saturating_sub(1),
+        "need": super::tryouts::NEED,
+        "temper": p.stats.aggression >= 64,
+        "ego": p.stats.aim >= 78,
+        "sulking": p.feel <= -2,
+        "clan": new_clan(c).map(|id| c.clan_name(&id)),
+        "site": site.map(|s| if s == 0 { "A" } else { "B" }),
+        "plans": ran.iter().take(3).map(|x| &x.0).collect::<Vec<_>>(),
+        "dm": way(true),
+        "topic": way(false),
+    }))
+}
+
 /// The clan he goes to: your rival if it's in your league, else the league's strongest
 fn new_clan(c: &Career) -> Option<String> {
     let s = c.league.as_ref()?;
@@ -298,6 +349,41 @@ mod tests {
         // the bench steps in
         assert_eq!(mine(&c).len(), 4);
         assert!(kick(&mut c, &id, true).is_err(), "he's gone already");
+    }
+
+    #[test]
+    fn the_preview_says_what_a_kick_would_do_and_changes_nothing() {
+        let mut c = career();
+        {
+            let p = c.player_mut("leek").unwrap();
+            p.stats.aggression = 95;
+            p.stats.aim = 95;
+            p.feel = -4;
+        }
+        let n0 = c.nights[0].id.clone();
+        let log: Vec<Round> = (0..12).map(|i| Round { w: 0, side: "T".into(), plans: vec![if i % 3 == 0 { "Split B".into() } else { "Rush B".into() }, "".into()], ..Default::default() }).collect();
+        {
+            let n = c.night_mut(&n0).unwrap();
+            n.state = "done".into();
+            n.result = Some(Outcome { score: [12, 0], log, teams: [vec![Line { id: "leek".into(), ..Default::default() }], vec![]], ..Default::default() });
+        }
+        let before = c.clone();
+        let v = preview(&c, "leek").unwrap();
+        assert_eq!(c, before, "nothing changed");
+        let close = mates(&c, c.player("leek").unwrap());
+        assert_eq!(v["dm"]["mates"], json!(close.iter().map(|m| json!({"id": m, "d": -1})).collect::<Vec<_>>()));
+        assert_eq!(v["topic"]["mates"][0]["d"], json!(-2));
+        assert_eq!(v["topic"]["fate"], json!("revenge"));
+        assert_eq!((v["sub"].as_str(), v["left"].as_u64(), v["nights"].as_u64()), (Some("ethan"), Some(4), Some(1)));
+        assert_eq!((v["site"].as_str(), v["plans"].clone()), (Some("B"), json!(["Rush B", "Split B"])));
+        assert_eq!(v["clan"], json!(c.clan_name(&c.league.as_ref().unwrap().rival)));
+        assert_eq!((v["temper"].as_bool(), v["ego"].as_bool(), v["sulking"].as_bool()), (Some(true), Some(true), Some(true)));
+        // what really happens matches it
+        let fate = kick(&mut c, "leek", false).unwrap();
+        assert_eq!(fate, "revenge");
+        assert!(!c.player("ethan").unwrap().bench, "the bench came in");
+        assert!(preview(&c, "leek").is_err(), "not yours anymore");
+        assert!(preview(&c, "ethan").unwrap()["sub"].is_null(), "nobody left on the bench");
     }
 
     #[test]
