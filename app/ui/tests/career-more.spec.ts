@@ -17,6 +17,7 @@ test("a Full world shows every page's link, each opens inside its tab", async ({
     await page.locator(".career-tabs").getByRole("tab", { name: { clan: "Clan", league: "League", week: "Week", team: "Team", locker: "Locker room" }[tab]! }).click();
     for (const p of pages) await expect(page.locator(`[data-more-link="${p}"]`)).toBeVisible();
   }
+  await page.locator(".career-tabs").getByRole("tab", { name: "League" }).click();
   await page.locator('[data-more-link="m-forum"]').click();
   await expect(page.locator(".career-tabs").getByRole("tab", { name: "League" })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-forum");

@@ -8,7 +8,7 @@ import { BusyButton, useToast } from "../../ui";
 import { hash } from "./art";
 import { Portrait } from "./models";
 import { clockOf, formWord, gk, memoryText, Mood, nickOf, slug } from "./parts";
-import { CHOICES, failed, type Career as CareerData, type Fail, type Message, type Player, type View } from "./types";
+import { CHOICES, eventKey, failed, type Career as CareerData, type Fail, type Message, type Player, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
 import { morePagesFor } from "./more/Links";
@@ -138,7 +138,7 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
       if (!text || !to) return;
       const history = lines.slice(-6).map((m) => `<${nickOf(c, m.who)}> ${tr(`career:${m.key}`, m.args as Record<string, string>)}`);
       const memories = (c.players.find((p) => p.id === to)?.memories ?? []).slice(-4).map(memoryText);
-      const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(gk(`events.${here.e.id}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)) : [];
+      const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(gk(`${eventKey(here.e.id)}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)) : [];
       const r = await postJson<(View & { counted?: number | null }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       setTyped("");
@@ -183,7 +183,7 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
             {Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => (
               <button key={k} type="button" className="career-irc-choice" disabled={sending} onClick={() => answer(here.i, k)}>
                 <span className="career-irc-n" aria-hidden="true">{sending ? <span className="spinner" /> : k + 1}</span>
-                {sending ? t("locker.sending") : t(gk(`events.${here.e.id}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)}
+                {sending ? t("locker.sending") : t(gk(`${eventKey(here.e.id)}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)}
               </button>
             ))}
           </div>

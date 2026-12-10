@@ -89,7 +89,9 @@ export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;
 
 /** How many choices each event has (story.rs choices()) */
-export const CHOICES: Record<string, number> = { scrimStar: 2, scrimWorst: 3, move: 2, poach: 2, afterWin: 2, afterLoss: 3, rivalTaunt: 2, bench: 3, late: 2, cheat: 2, dues: 3, kid: 2, strat: 2, music: 2, tired: 2 };
+export const CHOICES: Record<string, number> = { scrimStar: 2, scrimWorst: 3, move: 2, poach: 2, afterWin: 2, afterLoss: 3, rivalTaunt: 2, bench: 3, late: 2, cheat: 2, dues: 3, kid: 2, strat: 2, music: 2, tired: 2, /* the Career additions' (more.rs; texts under more.events) */ pcBroke: 3, lifeAway: 2, claimDemo: 2, sponsorOffer: 2, poachOffer: 3, pickupFind: 2 };
+/** where a Locker room question's texts live: ours (the Career additions) under more.events */
+export const eventKey = (id: string) => (["pcBroke", "lifeAway", "claimDemo", "sponsorOffer", "poachOffer", "pickupFind"].includes(id) ? `more.events.${id}` : `events.${id}`);
 
 /** The five numbers that are real bot settings today (night.rs): utility has no lever yet, so it isn't shown */
 export const STATS = ["aim", "reflexes", "nerve", "teamwork", "aggression"] as const;
