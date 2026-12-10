@@ -925,6 +925,25 @@ pub fn start_ready(c: &mut Career, night: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// The host kicked a friend's player through the Locker room (kick.rs fates apply to the player): the
+/// friend's access ends too, and he's off tonight's server
+pub fn kicked(c: &mut Career, mate: &str) {
+    if let Some(p) = c.players.iter_mut().find(|p| p.extra.get("coop").and_then(|v| v.as_str()) == Some(mate)) {
+        let name = link::mate(mate).map(|m| m.name).unwrap_or_default();
+        p.extra.remove("coop");
+        p.extra.insert("wasPerson".into(), json!(name));
+    }
+    let mut k = get(c);
+    if let Some(r) = k.ready.as_mut() {
+        r.answers.remove(mate);
+    }
+    k.avail.remove(mate);
+    put(c, &k);
+    if let Ok(m) = link::remove(mate) {
+        nights::revoke(&c.id, &m.steam);
+    }
+}
+
 /// Start one division up (Main), for a co-op clan of 3+ before its first league match
 pub fn start_up(c: &mut Career) -> Result<(), String> {
     if !may_start_up(c) {

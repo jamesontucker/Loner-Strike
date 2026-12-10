@@ -1887,10 +1887,15 @@ async fn api_kick(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        // (co-op: kicking a friend's player takes the friend out too: coop/mod.rs)
+        let person = c.player(&req.player).and_then(coop::human_of).map(String::from);
         let fate = match kick::kick(&mut c, &req.player, req.told) {
             Ok(f) => f,
             Err(e) => return err(e),
         };
+        if let Some(mate) = person {
+            coop::kicked(&mut c, &mate);
+        }
         c.played = now();
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "kick", "player": req.player, "told": req.told, "fate": fate}));
         match save::save_to(&save::dir(&c.id), &c) {
