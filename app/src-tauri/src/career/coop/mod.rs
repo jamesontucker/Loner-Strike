@@ -25,7 +25,7 @@ use crate::panel_api::from_panel;
 use crate::server::Shared;
 use axum::extract::{Path as UrlPath, State};
 use axum::http::{HeaderMap, StatusCode};
-use axum::routing::{get, post};
+use axum::routing::post;
 use axum::{Extension, Json, Router};
 use link::{Clanmate, Mate};
 use serde::{Deserialize, Serialize};
@@ -1489,7 +1489,7 @@ friend_post!(api_friend_officer, "officer");
 /// The app window's routes (the host's panel, and the friend's own side: friend.rs)
 pub fn routes() -> Router<Shared> {
     Router::new()
-        .route("/api/career/:id/coop", get(api_host_get).post(api_host_post))
+        .route("/api/career/:id/coop", axum::routing::get(api_host_get).post(api_host_post))
         .merge(friend::local_routes())
 }
 
@@ -1497,7 +1497,7 @@ pub fn routes() -> Router<Shared> {
 pub fn share_routes() -> Router<Shared> {
     Router::new()
         .route("/api/coop/redeem", post(api_redeem))
-        .route("/api/coop/friend/view", get(api_friend_view))
+        .route("/api/coop/friend/view", axum::routing::get(api_friend_view))
         .route("/api/coop/friend/player", post(api_friend_player))
         .route("/api/coop/friend/ready", post(api_friend_ready))
         .route("/api/coop/friend/say", post(api_friend_say))
