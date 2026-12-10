@@ -913,7 +913,7 @@ pub fn close_vote(c: &mut Career, vid: &str, pick: Option<usize>) -> Result<(), 
     // the Locker room reacts (within the events limits: one line, no event)
     if let Some(m) = ignored.first().and_then(|m| link::mate(m)) {
         if let Some(p) = player_of(c, &m.id).map(|p| p.id.clone()) {
-            super::story::remember(c, &p, "memories.coopOverruled", json!({"about": about}), -1, &night);
+            super::story::remember(c, &p, "coop.memories.overruled", json!({"about": about}), -1, &night);
         }
     }
     Ok(())
