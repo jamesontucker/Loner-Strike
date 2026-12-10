@@ -213,6 +213,8 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         // (a tryout is a short scrim to the plugin; a dry run is its own: the other side stands still)
         format!("kind={}", if n.kind == "tryout" { "scrim" } else { n.kind.as_str() }),
         format!("maxrounds={}", n.maxrounds),
+        // (the era's round time: 1:45, CAL 2004 and on; tactics-research set-roundtime)
+        "roundtime=1.75".to_string(),
         format!("playall={}", n.playall as u8),
         format!("knife={}", (n.knife && resume.is_none()) as u8),
         format!("overtime={}", n.overtime as u8),

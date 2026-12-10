@@ -92,6 +92,9 @@ new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscK
 // (plans=1: the app wrote the night's two plan files, maps/<map>.career_a.lsp with the first clan on T
 // and career_b with it on CT; the brain is pointed at the right one whenever the sides change)
 new bool:g_LscPlans
+// (a Career night's round time in minutes, 0: the server's own; the server's own is put back at the end)
+new Float:g_LscRoundTime
+new Float:g_OldRoundTime = -1.0
 // the server's name tonight ("bH vs SR - scrim"), for the scoreboard; "" keeps the server's own
 new g_LscHost[64]
 // caller=: your clan's in-game leader (a bot's name; "" you call); youpos=: your starting position
@@ -278,6 +281,8 @@ public plugin_cfg()
 
 public plugin_end()
 {
+	if (g_OldRoundTime >= 0.0)
+		set_cvar_float("mp_roundtime", g_OldRoundTime)
 	restore_live()
 	restore_money()
 	// the next mode isn't a match (cvars outlive the plugin)
@@ -865,6 +870,13 @@ go_live(bool:swap)
 	set_cvar_num("mp_maxrounds", 0)
 	set_cvar_num("mp_winlimit", 0)
 	set_cvar_num("mp_timelimit", 0)
+	// (the era's round time on a Career night: 1:45)
+	if (g_Lsc && g_LscRoundTime > 0.0)
+	{
+		if (g_OldRoundTime < 0.0)
+			g_OldRoundTime = get_cvar_float("mp_roundtime")
+		set_cvar_float("mp_roundtime", g_LscRoundTime)
+	}
 
 	set_phase(PH_LIVE)
 	// (the round that's on is the warmup's: nothing counts until the restart's first round)
@@ -1918,6 +1930,7 @@ bool:lsc_load()
 	g_LscKnife = true
 	g_LscOt = true
 	g_LscPlans = false
+	g_LscRoundTime = 0.0
 	g_LscHost[0] = 0
 	g_LscCaller[0] = g_LscYouPos[0] = 0
 	g_LscKnows = false
@@ -1946,6 +1959,7 @@ bool:lsc_load()
 		else if (equal(key, "knife"))     g_LscKnife = str_to_num(val) != 0
 		else if (equal(key, "overtime"))  g_LscOt = str_to_num(val) != 0
 		else if (equal(key, "plans"))     g_LscPlans = str_to_num(val) != 0
+		else if (equal(key, "roundtime")) g_LscRoundTime = floatclamp(str_to_float(val), 0.0, 9.0)
 		else if (equal(key, "hostname"))  copy(g_LscHost, charsmax(g_LscHost), val)
 		else if (equal(key, "caller"))    copy(g_LscCaller, charsmax(g_LscCaller), val)
 		else if (equal(key, "youpos"))    copy(g_LscYouPos, charsmax(g_LscYouPos), val)
