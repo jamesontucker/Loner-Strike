@@ -2600,7 +2600,26 @@ bool:ls_career_on()
 {
 	new career[48]
 	get_localinfo("ls_career", career, charsmax(career))
-	return career[0] && file_exists("BotProfile_Career.db", true)
+	if (!career[0] || !file_exists("BotProfile_Career.db", true))
+		return false
+	// (and the night's file is still there and for this id: the app takes it away before any
+	// other start, and +localinfo lasts for the whole game process)
+	new dir[128], path[192], line[96]
+	get_localinfo("amxx_datadir", dir, charsmax(dir))
+	formatex(path, charsmax(path), "%s/gamemodes/career_match.ini", dir[0] ? dir : "addons/amxmodx/data")
+	new f = fopen(path, "rt")
+	if (!f)
+		return false
+	new bool:ok = false
+	while (!feof(f) && !ok)
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		if (equal(line, "id=", 3) && equal(line[3], career))
+			ok = true
+	}
+	fclose(f)
+	return ok
 }
 
 apply_botstyle_for(mode, const map[], bool:presets)
