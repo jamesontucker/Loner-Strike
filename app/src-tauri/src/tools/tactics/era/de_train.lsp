@@ -908,7 +908,7 @@ stop 1250 900 -224 do=hold until=40
 stop 1000 450 -224
 stop 1600 -250 -224
 post 1600 -250 -224
-group 4 for=bomb name=Mid: smoke alley and the 5 train, out left
+group 4 for=bomb name=Mid: smoke alley and 5 train, out left
 stop -1700 1350 -224
 stop -300 720 -224
 stop 250 250 -224 do=wait until=40 throw=smoke,flash
@@ -1124,7 +1124,7 @@ stop -300 720 -224
 stop 250 250 -224 do=wait until=45 throw=flash
 stop 700 100 -224 do=hold
 post 700 100 -224
-group 4 for=bomb name=Ivy: smoke right, go left, back of the bomb train
+group 4 for=bomb name=Ivy: smoke right, go left, back of train
 stop -1760 1568 -224
 stop 200 1550 -224
 stop 1250 900 -224 do=wait until=45 throw=smoke,flash
@@ -1135,7 +1135,7 @@ post 1600 -250 -224
 post 1600 -850 -324
 post 1300 -160 -224
 plan t when=pistol src=NiP era=2006 conf=well id=p5-train-nipp ref=GF-33563 name=NiP pistol fast ladder
-group 2 name=RobbaN walle: flash ivy, 5 train, bomb train
+group 2 name=RobbaN walle: flash ivy and the trains
 stop -1700 1350 -224
 stop -300 720 -224
 stop 250 250 -224 throw=flash,flash
@@ -1216,7 +1216,7 @@ stop 1050 -100 -224
 post 1050 -100 -224
 post 1300 -160 -224
 plan t when=pistol src=wNv era=2006 conf=well id=p5-train-wnvp ref=GF-34888 name=wNv pistol 3-1-1
-group 1 job=bait name=Sakula: harass from the back of the 5 train
+group 1 job=bait name=Sakula: harass from the 5 train
 stop -1700 1350 -224
 stop -300 720 -224
 stop 250 250 -224 do=hold until=40
@@ -1326,7 +1326,7 @@ stop 1600 -850 -324
 stop 1600 -250 -224
 stop 1300 -160 -224 do=hold on=contact
 post 1300 -160 -224
-group 2 for=rotator name=CT spawn ramp: alley back route, rotate inner
+group 2 for=rotator name=CT spawn ramp: alley route, rotate inner
 stop 1750 -1400 -324
 stop 1300 -925 -324 do=hold on=contact
 post 260 -1280 -360
@@ -1356,7 +1356,7 @@ stop 900 -600 -224
 stop 700 100 -224 throw=flash
 stop 250 250 -224 do=hold on=contact
 post 700 100 -224
-group 2 for=anchor name=medias ph33r: inner AWP far back, low ramp
+group 2 for=anchor name=medias ph33r: inner AWP, low ramp
 stop 1750 -1400 -324
 stop 1300 -925 -324
 stop 260 -1280 -360 do=hold on=contact
