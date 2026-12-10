@@ -20,6 +20,7 @@
 //!   POST /api/career/:id/stop             stops that (it can go on later from its last round)
 //!   POST /api/career/:id/delete           removes it
 
+pub mod clan;
 pub mod coach;
 pub mod kick;
 pub mod knows;
@@ -185,7 +186,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::MAX, "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    json!({"career": c, "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
 }
 
 fn summary(c: &Career) -> Value {
@@ -1634,6 +1635,65 @@ async fn api_role(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
     .await
 }
 
+/// The Clan tab's save (clan.rs set): logo, name, tag, tagStyle, logoOnPlayers
+async fn api_clan(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<Value>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        // (the names in the game wear the tag: not while a night is on)
+        let names = ["name", "tag", "tagStyle"].iter().any(|k| req.get(*k).is_some_and(|v| !v.is_null()));
+        if names && c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") {
+            return err(crate::i18n::Msg::new("career.nightOn", "A night is on right now. Wait for it to end.").en());
+        }
+        if let Err(e) = clan::set(&mut c, &req) {
+            return err(e);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "clan", "name": c.clan.name, "tag": c.clan.tag}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct CrestReq {
+    clan: String,
+    /// the PNG, base64 (art.tsx crestPng)
+    png: String,
+}
+
+/// A clan's crest picture (clan.rs save_crest): yours on every save, another clan's the first
+/// time the page shows it
+async fn api_crest(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<CrestReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        use base64::Engine;
+        let c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let b64 = req.png.split_once("base64,").map_or(req.png.as_str(), |(_, b)| b);
+        let Ok(png) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) else {
+            return err(crate::i18n::Msg::new("career.crestBad", "The crest picture isn't a 512 x 512 PNG.").en());
+        };
+        match clan::save_crest(&c, &save::dir(&c.id), &req.clan, &png) {
+            Ok(_) => ok(json!({"ok": true, "crests": clan::crests(&save::dir(&c.id))})),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 #[derive(Deserialize)]
 struct KickReq {
     player: String,
@@ -2079,8 +2139,8 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     let all: Vec<&Player> = fired.iter().collect();
     let data = "addons/amxmodx/data/gamemodes";
     let mut files = vec![
-        (night::PROFILE.to_string(), night::profile_db(&all)),
-        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
+        (night::PROFILE.to_string(), night::profile_db(c, &all)),
+        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(c, &all)),
         (format!("{data}/{}", night::MATCH_FILE), night::match_ini(c, &n, &match_id)),
     ];
     if n.kind != "tryout" {
@@ -2217,6 +2277,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/finale", post(api_finale))
         .route("/api/career/:id/call", post(api_call))
         .route("/api/career/:id/why", post(api_why))
+        .route("/api/career/:id/clan", post(api_clan))
+        .route("/api/career/:id/crest", post(api_crest))
 }
 
 #[cfg(test)]

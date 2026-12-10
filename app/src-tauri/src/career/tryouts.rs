@@ -29,7 +29,8 @@ pub const MAX: usize = 5;
 pub const FEE: i32 = 15;
 
 /// Tag styles of the era (how the tag goes on a name)
-pub const TAG_STYLES: &[&str] = &["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
+/// (the Clan tab offers the first six, as the v5 mockup; "(tag)" stays for clans that have it)
+pub const TAG_STYLES: &[&str] = &["[tag]", "tag|", "-=tag=-", "tag.", "{tag}", "~tag~", "(tag)"];
 /// Home regions to pick from
 pub const REGIONS: &[&str] = &["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
 

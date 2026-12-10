@@ -87,7 +87,7 @@ pub fn ini_lines(c: &Career, n: &Night, home: &[&super::save::Player], you_play:
     }
     let who = caller(c);
     if let Some(p) = home.iter().find(|p| p.id == who) {
-        out.push(format!("caller={}", super::night::safe_name(&p.name)));
+        out.push(format!("caller={}", super::clan::game_name(c, p)));
         let trust = (50 + p.feel as i32 * 8 + (p.stats.teamwork as i32 - 60) / 2).clamp(5, 95);
         out.push(format!("trust={trust}"));
     }
@@ -193,7 +193,7 @@ mod tests {
         let n = c.nights[0].clone();
         let five: Vec<&super::super::save::Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect();
         let lines = ini_lines(&c, &n, &five, true);
-        assert!(lines.contains(&"caller=Celery".to_string()), "{lines:?}");
+        assert!(lines.contains(&"caller=[bH]Celery".to_string()), "{lines:?}");
         assert!(lines.iter().any(|l| l.starts_with("trust=")));
         assert!(lines.contains(&"youpos=entry".to_string()));
         assert!(!ini_lines(&c, &n, &five, false).iter().any(|l| l.starts_with("youpos")), "watching: no spot");
