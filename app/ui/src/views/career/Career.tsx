@@ -1554,6 +1554,8 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
           </div>
         )}
       </section>
+      {/* (your bot friends first: they're your first recruits) */}
+      <FriendRecruits view={view} setView={setView} />
       <section>
         <SectionHead title={t("tryouts.candidates")} note={t("tryouts.candidatesNote")} />
         {cands.length ? (
@@ -1596,7 +1598,6 @@ function Tryouts({ view, setView, openTab }: { view: View; setView: (v: View) =>
         )}
         {tryoutOn && <p className="muted">{t("tryouts.oneOn")}</p>}
       </section>
-      <FriendRecruits view={view} setView={setView} />
       <section>
         <SectionHead title={t("make.bringTitle")} note={t("make.bringNote")} />
         <div className="row">

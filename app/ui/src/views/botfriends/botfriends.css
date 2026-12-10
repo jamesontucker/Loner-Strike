@@ -9,7 +9,7 @@
 .bf-tick { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
 .bf-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bf-always { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--bone-dim); white-space: nowrap; cursor: pointer; }
-.start-box select.bf-team, .bf-team { min-width: 0; width: auto; height: 30px; padding: 2px 6px; font-size: 14px; flex: 0 0 auto; }
+.start-box select.bf-team, .bf-team { min-width: 128px; width: auto; height: 30px; padding: 2px 26px 2px 8px; font-size: 14px; flex: 0 0 auto; }
 .bf-tick input, .bf-always input { width: 16px; height: 16px; accent-color: var(--signal); margin: 0; }
 .bf-tick .spinner { flex: 0 0 auto; }
 .bf-none, .bf-small { margin: 4px 0 0; font-size: 14px; }
