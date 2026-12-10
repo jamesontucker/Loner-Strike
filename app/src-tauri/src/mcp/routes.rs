@@ -835,6 +835,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
 #[cfg(test)]
 pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
+    ("/api/career/:id/pace", &["url"], "a Discord webhook address: a secret, so the question says only that reminders go to Discord"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
     ("/api/admins/person", &["id", "name", "role", "was"], "in the question's own words"),
     ("/api/admins/remove", &["id"], "in the question's own words"),
