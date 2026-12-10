@@ -4082,5 +4082,25 @@
     "storyTop": "Top fragger",
     "storyTopText": "{{name}} led the clan in kills.",
     "kills": "{{n}} kills"
+  },
+  "coop": {
+    "irc": {
+      "invited": "* {{name}} joined with the co-op invite. Welcome to the clan.",
+      "joined": "* {{name}} is in the clan now (a person, not a bot).",
+      "left": "* {{name}} left the clan for good.",
+      "stays": "* {{name}}'s player stays on the roster as a bot.",
+      "cant": "can't make it tonight, sorry",
+      "crashed": "my game crashed, back in a sec",
+      "startedUp": "* We start one division up: {{league}}.",
+      "voteOpen": "* Vote: {{about}}. Pick in the Co-op panel.",
+      "votePicked": "* {{about}}: we go {{pick}}.",
+      "suggestionTaken": "* Captain took {{who}}'s idea: {{text}}",
+      "suggestionNot": "* Captain passed on {{who}}'s idea ({{text}}): {{why}}",
+      "aim": "did {{minutes}} minutes of aim practice tonight",
+      "pickup": "played a {{minutes}}-minute pickup game in #pickup"
+    },
+    "memories": {
+      "overruled": "The captain went the other way on {{about}}."
+    }
   }
 }

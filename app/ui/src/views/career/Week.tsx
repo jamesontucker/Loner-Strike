@@ -4,6 +4,7 @@ import { ON_THIS_COMPUTER } from "../../api";
 import { fmtDate, useT } from "../../i18n";
 import { useGameState } from "../../queries";
 import { BusyButton } from "../../ui";
+import { CoopTonight } from "./coop/CoopHost";
 import { Crest } from "./art";
 import { ClockControls, RealTime, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
@@ -234,6 +235,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
   const ways = (resume: boolean) => (
     <>
       {!gameReady && <NoGameLine />}
+      <CoopTonight view={view} n={n} setView={setView} openTab={openTab} />
       <div className="wk-row wk-dact career-ways">
         {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play", resume)} />}
         <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>

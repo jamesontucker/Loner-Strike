@@ -1,0 +1,65 @@
+/* Co-op Career (v8 mockups): the host's panel, tonight's ready check, the friend's pages */
+.coop-box { margin-top: 12px; }
+.coop-box h3 { margin: 4px 0 6px; }
+.coop-box h4 { margin: 12px 0 6px; color: var(--signal); font-size: 14px; text-transform: uppercase; letter-spacing: .04em; }
+.coop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.coop-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; margin: 10px 0 4px; }
+.coop-table th { text-align: left; font-weight: 500; color: var(--bone-faint); font-size: 13px; padding: 0 8px; }
+.coop-table td { background: #2d3227; padding: 8px; vertical-align: middle; }
+.coop-table td small { display: block; color: var(--bone-faint); font-size: 12px; }
+.coop-table tr.coop-ours td { box-shadow: inset 3px 0 0 var(--signal); }
+.coop-on { color: var(--ok); font-weight: 600; }
+.coop-bad { color: var(--danger); }
+.coop-check { display: flex; gap: 6px; align-items: center; margin: 4px 0; cursor: pointer; }
+.coop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.coop-card { background: var(--panel); box-shadow: var(--raised); padding: 12px 14px; margin-top: 12px; min-width: 0; }
+.coop-grid .coop-card { margin-top: 0; }
+.coop-card .k, .coop-tonight .k, .coop-card-me .k { color: var(--signal); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.coop-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--bone-faint); margin: 6px 0; flex: 1 1 200px; min-width: 0; }
+.coop-field.small { flex: 0 1 120px; }
+.coop-field input, .coop-field select, .coop-field textarea { width: 100%; box-sizing: border-box; }
+.coop-code { display: block; font-family: ui-monospace, Menlo, monospace; background: #20241b; padding: 10px; color: var(--signal); margin: 8px 0; overflow-wrap: anywhere; }
+.coop-checks { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+.coop-tonight { background: #2d3227; box-shadow: var(--sunken); padding: 10px 12px; margin: 10px 0; }
+.coop-tonight-note { margin: 8px 0; }
+.coop-ready { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; }
+.coop-ready li { display: flex; justify-content: space-between; background: var(--panel); padding: 6px 10px; }
+.coop-prompt { box-shadow: inset 0 0 0 2px var(--signal); padding: 10px 12px; margin: 8px 0; }
+.coop-vote { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.coop-why { min-width: 140px; }
+.coop-list { list-style: none; padding: 0; display: grid; gap: 6px; }
+.coop-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #2d3227; padding: 8px 10px; flex-wrap: wrap; }
+.coop-join { margin-top: 10px; }
+.coop-fhead { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+.coop-fhead h1 { margin: 0; font-family: var(--stencil); }
+.coop-pill { padding: 3px 10px; font-size: 13px; background: #2d3227; }
+.coop-pill.on::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; }
+.coop-pill.off { color: var(--danger); }
+.coop-tabs { display: flex; gap: 4px; margin: 10px 0 0; flex-wrap: wrap; }
+.coop-tabs button { background: var(--panel); box-shadow: var(--raised); border: 0; color: var(--bone); padding: 7px 14px; cursor: pointer; font: inherit; }
+.coop-tabs button.on { background: #2d3227; box-shadow: var(--sunken); color: var(--signal); }
+.coop-plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.coop-plate { background: var(--panel); box-shadow: var(--raised); padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.coop-plate.me { box-shadow: inset 0 0 0 2px var(--signal); }
+.coop-plate b { font-family: var(--stencil); font-size: 18px; }
+.coop-plate small { color: var(--signal); font-size: 12px; }
+.coop-tag { font-size: 11px; padding: 1px 6px; background: #20241b; color: var(--bone-faint); text-transform: uppercase; letter-spacing: .05em; }
+.coop-tag.person { background: var(--signal); color: var(--signal-ink); }
+.coop-ready-banner { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; background: #2d3227; padding: 10px 14px; margin: 10px 0; }
+.coop-ready-banner.on { box-shadow: inset 0 0 0 2px var(--signal); }
+.coop-ready-banner p { margin: 2px 0 0; }
+.coop-irc { background: #1e2219; padding: 10px 12px; margin-top: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.coop-irc-lines { max-height: 340px; overflow-y: auto; }
+.coop-irc-lines p { margin: 2px 0; overflow-wrap: anywhere; }
+.coop-irc-lines b { color: var(--ct); font-weight: 500; }
+.coop-say { flex: 1 1 200px; min-width: 0; }
+.coop-bar { display: grid; grid-template-columns: 100px minmax(0, 1fr) 54px; gap: 8px; align-items: center; margin: 3px 0; font-size: 13px; }
+.coop-bar i { display: block; height: 8px; background: var(--signal); box-shadow: inset 0 0 0 1px #20241b; }
+.coop-bar i.up { background: var(--ok); }
+.coop-bar b { text-align: right; }
+.coop-slider { display: grid; grid-template-columns: 100px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; }
+.coop-wrap { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .coop-table thead { display: none; }
+  .coop-table tr { display: grid; }
+}

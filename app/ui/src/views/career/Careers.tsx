@@ -12,6 +12,7 @@ import { Portrait } from "./models";
 import { FilePick, saveFile, type Tab } from "./parts";
 import { failed, type Fail, type Memorial, type Moment, type Summary, type View } from "./types";
 import "./rooms.css";
+import { CoopClan, CoopJoined } from "./coop/CoopFriend";
 
 type HallEntry = Memorial & { clan?: string; career?: string };
 
@@ -37,6 +38,8 @@ function lastPlayed(at: number, t: T) {
 export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string, tab?: Tab) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
   const { t } = useT("career");
   const [hall, setHall] = useState<HallEntry[] | null>(null);
+  // co-op: a clan this app plays in as a friend, open in place of the list
+  const [clan, setClan] = useState<string | null>(null);
   useEffect(() => {
     getJson<{ hall: HallEntry[] }>("/api/career/hall").then((r) => setHall(Array.isArray(r?.hall) ? r.hall : [])).catch(() => setHall([]));
   }, []);
@@ -46,6 +49,8 @@ export default function Careers({ list, current, view, open, create, quick, star
   const rest = alive.filter((s) => s !== cur);
   const total = alive.reduce((n, s) => n + (s.card?.mb ?? 0), 0);
   const graveyard = <Graveyard hall={hall ?? []} fallen={fallen} open={open} />;
+  if (clan) return <CoopClan id={clan} back={() => setClan(null)} />;
+  const joined = <CoopJoined openClan={setClan} />;
 
   if (!cur) {
     return (
@@ -80,6 +85,7 @@ export default function Careers({ list, current, view, open, create, quick, star
             <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onText={importCareer} /> }} />
           </p>
         </section>
+        {joined}
         {(fallen.length > 0 || (hall?.length ?? 0) > 0) && graveyard}
       </div>
     );
@@ -106,6 +112,7 @@ export default function Careers({ list, current, view, open, create, quick, star
           </section>
         </>
       )}
+      {joined}
       {(fallen.length > 0 || (hall?.length ?? 0) > 0) && graveyard}
     </div>
   );

@@ -11,6 +11,7 @@ import { failed, type Fail, type Summary, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
 import MoreLinks from "./more/Links";
+import CoopHost from "./coop/CoopHost";
 
 const ALL_KEEP = 200;
 const ALL_CAP = 20000;
@@ -32,6 +33,7 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
           {view.recordings && <Storage view={view} setView={setView} />}
           <ThisCareer view={view} setView={setView} />
           {view.career.league && <LeagueSettings view={view} setView={setView} />}
+          <CoopHost view={view} setView={setView} openTab={openTab} />
         </div>
         <Sizes view={view} />
       </div>
