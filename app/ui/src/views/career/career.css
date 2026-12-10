@@ -416,3 +416,4 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-why-answer h4 { margin: 0 0 6px; }
 .career-why-answer ul { margin: 0; padding-left: 18px; line-height: 1.55; }
 .career-why-said { font-style: italic; color: var(--bone); }
+.career-season-line .career-badge { margin-left: 8px; }

@@ -203,7 +203,7 @@ test("Play links back to the career", async ({ page }) => {
   await open(page, { section: "play", handle: c.handle });
   await expect(page.locator(".continue-career")).toContainText("Continue your career: Basement Heroes, Spring 2004 week 1");
   await page.locator(".continue-career").getByRole("button", { name: "Open Career" }).click();
-  await expect(page.getByRole("heading", { name: "Basement Heroes", level: 1 })).toBeVisible();
+  await expect(page.locator(".career-switch")).toContainText("Basement Heroes");
 });
 
 test("skip: bots play it on a hidden server, with its progress and Stop", async ({ page }) => {
@@ -354,7 +354,7 @@ test("the end of a season: how it ended, up the ladder, the next season", async 
   await shot(page, "season-end");
   await page.getByRole("button", { name: "Start next season" }).click();
   expect(c.posts.some(([p]) => p.endsWith("/next-season"))).toBe(true);
-  await expect(page.locator(".career-head .career-sub")).toContainText("Summer 2004, week 1");
+  await expect(page.locator(".career-season-line")).toContainText("Summer 2004, week 1");
   await expect(page.locator(".career-history li")).toHaveCount(1);
   await expect(page.locator(".career-history li").first()).toContainText("finished 1 of 8");
   await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
@@ -505,7 +505,7 @@ test("Relaxed: a lost night can be replayed, and a stopped night start over", as
   await page.getByRole("alertdialog").getByRole("button", { name: "Replay this night" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/replay", { night: "w1" }]);
-  await expect(page.getByRole("tab", { name: "This week" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: "Week" })).toHaveAttribute("aria-selected", "true");
 });
 
 test("Standard: no replay, and a stopped night only goes on", async ({ page }) => {
@@ -548,8 +548,8 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.locator(".career-badge").first()).toHaveText(/^Standard/);
-  await expect(page.locator(".career-badge.lost")).toHaveText("Was Hardcore");
+  // (Standard, the default, has no badge inside the career)
+  await expect(page.locator(".career-season-line .career-badge")).toHaveText("Was Hardcore");
 });
 
 test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standard", async ({ page }) => {

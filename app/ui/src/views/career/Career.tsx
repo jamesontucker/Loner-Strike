@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getJson, isAbort, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
-import { LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
+import { Info, LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
 import { failed, type Fail, type Summary, type View } from "./types";
 import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from "./parts";
 import NewCareer from "./NewCareer";
@@ -215,8 +215,9 @@ export default function Career() {
   const fate = view.consequences;
   const top = <CareerTop view={view} tab={tab} setTab={setTab} switchCareer={() => enter(false)} openFund={() => setFundOpen(true)} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
-  if (fate?.dead) return <div className="career">{top}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
-  if (fate?.moved) return <div className="career">{top}<section className="panel career-moved"><h2>{t("fate.movedTitle")}</h2><p>{t("fate.movedText")}</p></section></div>;
+  const bare = <CareerTop view={view} tab={tab} setTab={setTab} switchCareer={() => enter(false)} openFund={() => setFundOpen(true)} bare />;
+  if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
+  if (fate?.moved) return <div className="career">{bare}<section className="panel career-moved"><h2>{t("fate.movedTitle")}</h2><p>{t("fate.movedText")}</p></section></div>;
   const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab;
   return (
     <div className="career" data-tab={shown}>
@@ -246,9 +247,10 @@ export default function Career() {
 
 /** The career's top bar (mockup v5): the career switcher, the rooms, the season line, the clan
  *  fund, Overlay and Settings. */
-function CareerTop({ view, tab, setTab, switchCareer, openFund }: { view: View; tab: Tab; setTab: (t: Tab) => void; switchCareer: () => void; openFund: () => void }) {
+function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: View; tab: Tab; setTab: (t: Tab) => void; switchCareer: () => void; openFund: () => void; /** a dead or moved career: only the switcher */ bare?: boolean }) {
   const { t } = useT("career");
   const c = view.career;
+  const fate = view.consequences;
   const tabs = view.tryouts ? (["tryouts", ...TABS] as Tab[]) : TABS;
   // "2nd of 8 in Open": your place in the league table, when there is one
   const table = view.table ?? [];
@@ -264,15 +266,15 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund }: { view: View; 
           <small>‹ {t("header.switchCareer")}</small>
         </span>
       </button>
-      <nav className="career-tabs" role="tablist" aria-label={t("tabs.label")}>
+      {!bare && <nav className="career-tabs" role="tablist" aria-label={t("tabs.label")}>
         {tabs.map((id) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
             {t(`tabs.${id}`)}
             {id === "locker" && view.waiting > 0 && <span className="count" title={t("night.waitingAnswers", { count: view.waiting })} aria-label={t("night.waitingAnswers", { count: view.waiting })}>{view.waiting}</span>}
           </button>
         ))}
-      </nav>
-      <div className="career-topstat">
+      </nav>}
+      {!bare && <div className="career-topstat">
         <span className="career-season-line">
           {t("header.when", { season: t(`seasons.${c.season || "spring"}`), year: c.year, week: c.week })}
           {place >= 0 && (
@@ -281,6 +283,10 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund }: { view: View; 
               <b>{ord(place + 1)}</b> {t("header.ofIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}
             </>
           )}
+          {fate && fate.level !== "standard" && <span className={`career-badge fate-${fate.level}`}>{t(`fate.levels.${fate.level}.name`)}<Info text={t(`fate.levels.${fate.level}.text`)} /></span>}
+          {view.clock?.pace === "realtime" && <span className="career-badge fate-clock">{t("clock.paces.realtime.name")}<Info text={t("clock.paces.realtime.text")} /></span>}
+          {view.clock?.lost && <span className="career-badge lost">{t("clock.badgeLost")}</span>}
+          {fate?.badgeLost && <span className="career-badge lost" title={t("fate.badgeLostInfo", { season: t(`seasons.${fate.badgeLost.season || "spring"}`), year: fate.badgeLost.year })}>{t(fate.badgeLost.fell ? "fate.badgeFell" : "fate.badgeLost")}</span>}
         </span>
         {view.money ? (
           <button type="button" className="career-fund-chip" onClick={openFund} title={t("header.fundInfo")}>
@@ -295,7 +301,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund }: { view: View; 
           <button type="button" aria-pressed={tab === "overlay"} onClick={() => setTab("overlay")}>{t("tabs.overlay")}</button>
           <button type="button" aria-pressed={tab === "settings"} onClick={() => setTab("settings")}>{t("tabs.settings")}</button>
         </span>
-      </div>
+      </div>}
     </header>
   );
 }
