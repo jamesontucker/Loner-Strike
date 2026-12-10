@@ -318,7 +318,7 @@ pub fn build(f: &Facts) -> String {
 }
 
 /// The secrets a game or server folder keeps: the panel's RCON password and the join password.
-fn folder_secrets(game_dir: &Path) -> Vec<String> {
+pub(crate) fn folder_secrets(game_dir: &Path) -> Vec<String> {
     let data = game_dir.join("addons/amxmodx/data/gamemodes");
     let mut out = Vec::new();
     // (the old names too: a folder not moved over yet)

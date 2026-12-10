@@ -6,9 +6,12 @@
 //!   an account) are dropped by name, at any depth.
 //! - In the text that's left: email addresses, IP addresses (v4 and v6, with ports), Steam IDs
 //!   (STEAM_0:1:2, [U:1:2], 7656119…, VALVE_), `sv_password`/`rcon_password`/`password=` values,
-//!   `connect <address>` and Discord webhook links become "[hidden]".
+//!   `connect <address>`, `host.name:port`, Discord webhook links (any form), Steam profile
+//!   links, key-like link query values (`?token=`, `&api_key=`) and the user name in home folder
+//!   paths (/Users/<name>, /home/<name>, C:\Users\<name>) become "[hidden]".
 //! - The words the app knows are private here (the Steam account's sign-in names, the servers'
-//!   join and console passwords) become "[hidden]" wherever they appear.
+//!   join, console and HLTV passwords, the Discord webhooks, the computer's user name) become
+//!   "[hidden]" wherever they appear.
 //! - The player's own in-game name stays only if they chose to show it; otherwise it reads "Me".
 
 use regex::Regex;
@@ -21,7 +24,7 @@ pub const ME: &str = "Me";
 /// Field names whose values never go on a card.
 const PRIVATE_KEYS: &[&str] = &[
     "ip", "ips", "address", "addr", "host", "hostname", "email", "mail", "password", "passwd", "pass", "sv_password", "rcon", "rcon_password", "steamid", "steam_id", "steamid64",
-    "steam", "account", "account_name", "accountname", "login", "webhook", "hook", "token", "secret", "key", "api_key", "auth", "cookie", "session", "connect", "port",
+    "steam", "account", "account_name", "accountname", "login", "webhook", "hook", "token", "secret", "key", "api_key", "apikey", "auth", "cookie", "session", "connect", "port",
 ];
 
 /// What the filter knows about this computer.
@@ -41,8 +44,15 @@ fn patterns() -> &'static Patterns {
     P.get_or_init(|| {
         let r = |s: &str| Regex::new(s).expect("privacy pattern");
         Patterns(vec![
-            // a webhook link first (it holds digits an IP or ID rule would half-take)
-            (r(r"(?i)https?://[^\s]*discord(?:app)?\.com/api/webhooks/[^\s]*"), HIDDEN),
+            // a webhook link first (it holds digits an IP or ID rule would half-take): with or
+            // without https://, any subdomain (ptb., canary.), an API version or none
+            (r(r"(?i)(?:https?://)?(?:[a-z0-9-]+\.)*discord(?:app)?\.com/api(?:/v\d+)?/webhooks/[^\s]*"), HIDDEN),
+            // a Steam profile link (custom name or the 7656119... number)
+            (r(r"(?i)(?:https?://)?(?:[a-z0-9-]+\.)*steamcommunity\.com/(?:id|profiles)/[^\s/?#]+"), HIDDEN),
+            // a link's query value whose name says it's a key: ?token=, &api_key=, &sig=, ...
+            (r(r"(?i)([?&][a-z0-9_.-]*(?:token|key|secret|auth|sig|password)[a-z0-9_.-]*=)[^&\s#]+"), "${1}[hidden]"),
+            // a home folder names the computer's user: /Users/<name>, /home/<name>, C:\Users\<name>
+            (r(r"(?i)((?:\b[a-z]:)?[\\/](?:users|home)[\\/])[^\s\\/\x22'<>|:*?]+"), "${1}[hidden]"),
             (r(r"(?i)[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}"), HIDDEN),
             (r(r"(?i)\b(?:STEAM|VALVE)_[0-5]:[01]:\d+\b"), HIDDEN),
             (r(r"(?i)\[U:1:\d+\]"), HIDDEN),
@@ -50,6 +60,9 @@ fn patterns() -> &'static Patterns {
             (r(r"(?i)\b((?:sv_|rcon_)password)\s*[=:]?\s*(?:\x22[^\x22]*\x22|[^\s]+)"), "$1 [hidden]"),
             (r(r"(?i)\b(password|passwd|pw)\s*[=:]\s*(?:\x22[^\x22]*\x22|[^\s]+)"), "$1: [hidden]"),
             (r(r"(?i)\b(connect)\s+[^\s;]+"), "$1 [hidden]"),
+            // a server's name with its port: "join cs.example.org:27015" (a letter top-level part,
+            // so a score 16:14, a time 12:30 or a map de_dust2 stays)
+            (r(r"(?i)\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}:\d{2,5}\b"), HIDDEN),
             (r(r"\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}(?::\d{1,5})?\b"), HIDDEN),
             // IPv6: "::" in it, or five or more groups (a time like 12:30:45 has three)
             (r(r"(?i)\b(?:[0-9a-f]{1,4}:){1,7}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4})*)?|\b(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}\b"), HIDDEN),
@@ -129,8 +142,36 @@ pub fn clean(v: &mut Value, p: &Private) -> usize {
 }
 
 pub fn is_private_key(k: &str) -> bool {
-    let k = k.to_ascii_lowercase().replace('-', "_");
-    PRIVATE_KEYS.contains(&k.as_str()) || k.ends_with("_password") || k.ends_with("_token") || k.ends_with("_secret") || k.ends_with("_webhook") || k.ends_with("_ip") || k.ends_with("_steamid")
+    let k = snake(k);
+    // (and run together: hostName, host_name and hostname are one name)
+    let joined = k.replace('_', "");
+    PRIVATE_KEYS.contains(&k.as_str())
+        || PRIVATE_KEYS.contains(&joined.as_str())
+        || ["password", "passwd", "token", "secret", "webhook", "steamid"].iter().any(|w| joined.contains(w))
+        || k.ends_with("_ip")
+        || k.ends_with("_ips")
+}
+
+/// A field name in snake_case: serverIp -> server_ip, APIKey -> api_key, rcon-password ->
+/// rcon_password.
+fn snake(k: &str) -> String {
+    let c: Vec<char> = k.chars().collect();
+    let mut out = String::with_capacity(k.len() + 4);
+    for (i, &ch) in c.iter().enumerate() {
+        if ch == '-' || ch == ' ' || ch == '.' {
+            out.push('_');
+            continue;
+        }
+        if ch.is_uppercase() && i > 0 {
+            let prev = c[i - 1];
+            let next_lower = c.get(i + 1).is_some_and(|n| n.is_lowercase());
+            if prev.is_lowercase() || prev.is_ascii_digit() || (prev.is_uppercase() && next_lower) {
+                out.push('_');
+            }
+        }
+        out.extend(ch.to_lowercase());
+    }
+    out
 }
 
 /// `from` replaced in `s` ignoring case (letters compared one by one, so any script works).

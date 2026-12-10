@@ -700,6 +700,7 @@ use super::prompt::{self, quoted};
 pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/cards/discord/post", &["card.template", "card.caption", "message"]),
     ("/api/cards/os-share", &["card.template", "card.caption"]),
+    ("/api/cards/copy", &["template", "caption"]),
     ("/api/safety/restore", &["id", "seq"]),
     ("/api/safety/undo", &["from", "to"]),
     ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),
@@ -849,6 +850,7 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/career/:id/pace", &["url"], "a Discord webhook address: a secret, never shown"),
     ("/api/career/:id/more", &["data", "made"], "a picked file's bytes, or the sticker pictures the page drew for earned looks: the question says it's music, a banner picture or the earned looks"),
     ("/api/cards/os-share", &["x", "y"], "where the sheet opens in the window"),
+    ("/api/cards/copy", &["data", "size", "show_name", "images"], "the card's words are in the question's own words (card_question); its size and the name switch add none; a picture is refused"),
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
     ("/api/admins/person", &["id", "name", "role", "was"], "in the question's own words"),
@@ -1019,10 +1021,9 @@ fn ask_all(asks: &[&str]) -> Option<Policy> {
 
 /// What an agent may do with one request. A question says what it's done to (SHOWN).
 /// The question for sending a share card outward (see decide).
-fn card_question(route: &str, body: &Value) -> Policy {
+fn card_question(route: &str, card: &Value) -> Policy {
     const MAX: usize = 1200;
-    let card = &body["card"];
-    if card.get("images").and_then(Value::as_object).is_some_and(|m| !m.is_empty()) {
+    if card_has_pictures(card) {
         return user_only("A share card with a picture in it is shared from the app's own page, where the person sees it first; agents can send cards made of text only.");
     }
     fn texts(v: &Value, out: &mut Vec<String>) {
@@ -1041,9 +1042,22 @@ fn card_question(route: &str, body: &Value) -> Policy {
         return user_only("That share card has more text than a question can show; the person can share it from the app's own page.");
     }
     let template = card["template"].as_str().unwrap_or("");
-    let what = if route.ends_with("/post") { "post a share card (a picture made from this text) to your Discord channel" } else { "open the system's share sheet with a share card (a picture made from this text)" };
+    let what = match route {
+        "/api/cards/discord/post" => "post a share card (a picture made from this text) to your Discord channel",
+        "/api/cards/copy" => "put a share card (a picture made from this text) on your clipboard",
+        _ => "open the system's share sheet with a share card (a picture made from this text)",
+    };
     let on_it = if all.is_empty() { String::from("nothing but the template") } else { format!("\"{}\"", prompt::shown(&all, MAX)) };
     Policy::Ask(format!("{what}: a {} card with {on_it}", prompt::shown(template, 40)))
+}
+
+/// Whether a card carries pictures (anything in `images` but nothing: a wrong-typed value counts).
+fn card_has_pictures(card: &Value) -> bool {
+    match card.get("images") {
+        None | Some(Value::Null) => false,
+        Some(Value::Object(m)) => !m.is_empty(),
+        Some(_) => true,
+    }
 }
 
 pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
@@ -1253,7 +1267,16 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     // card with a picture (a page capture, a 3D view) can't be shown in a question, so those are
     // shared from the app's own page only
     if route == "/api/cards/discord/post" || route == "/api/cards/os-share" {
+        return card_question(route, &body["card"]);
+    }
+    // the clipboard: a picture there gets pasted as the person's own, so the question shows
+    // every word too (the body is the card itself)
+    if route == "/api/cards/copy" {
         return card_question(route, body);
+    }
+    // a preview made from pictures is the app's own page's (what the person sees before sharing)
+    if route == "/api/cards/render" && card_has_pictures(body) {
+        return user_only("A share card with a picture in it is made on the app's own page; agents can make cards of text only.");
     }
     // outward or public: asked every time
     let outward = [
@@ -1637,11 +1660,10 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/why",
     "/api/career/:id/import",
     "/api/career/import",
-    // share cards: a picture made (and filtered for privacy), saved where the person picks, or
-    // on the clipboard; nothing leaves the computer
+    // share cards: a picture made (and filtered for privacy; no count of what was hidden for an
+    // agent) or saved where the person picks; nothing leaves the computer (copying asks, above)
     "/api/cards/render",
     "/api/cards/save",
-    "/api/cards/copy",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
@@ -1840,7 +1862,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/state", "the game being played or the server named by target: map, mode, players, settings"),
     ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode..."),
     ("/api/maps", "the game's maps"),
-    ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render, save, copy; posting to Discord or the share sheet asks)"),
+    ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render and save; copying, posting to Discord or the share sheet asks; pictures in a card are the app page's only)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),
     ("/api/health", "Loner-Strike's setup check in the game"),

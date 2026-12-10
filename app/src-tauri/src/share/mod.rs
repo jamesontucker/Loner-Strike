@@ -4,8 +4,9 @@
 //!
 //! - `GET  /api/cards`                 the templates, the in-game name (for the "show my name"
 //!                                     switch), and whether a Discord webhook is set
-//! - `POST /api/cards/render`          a card -> `{png (base64), width, height, hidden}`; the
-//!                                     preview every share starts with
+//! - `POST /api/cards/render`          a card -> `{png (base64), width, height, hidden}` (no
+//!                                     `hidden` for an agent: from_agent); the preview every
+//!                                     share starts with
 //! - `POST /api/cards/save`            the card saved where the player picks (the system's dialog)
 //! - `POST /api/cards/copy`            the card on the clipboard as a picture
 //! - `POST /api/cards/os-share`        the system's share sheet with the card (macOS, Windows)
@@ -66,29 +67,70 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 
 // ---- privacy here -----------------------------------------------------------------------------
 
-/// What this computer keeps private: the Steam account's sign-in names, every local server's
-/// join and console passwords, and the player's names (in-game and Steam).
+/// What this computer keeps private: the Steam account's sign-in names, every server's join,
+/// console and HLTV passwords and website-status secrets (servers on another machine too: their
+/// files are kept here), the share and website-status Discord webhooks, a remote machine's
+/// address, the computer's user name, and the player's names (in-game and Steam). Read only to
+/// hide them: never logged.
 pub fn private_here(show_name: bool) -> privacy::Private {
     let mut words = crate::steam::account_names();
-    for e in crate::servers::load().iter().filter(|e| e.remote.is_none()) {
+    for e in crate::servers::load().iter() {
         let g = e.dir.join(&e.game);
-        let mut files = vec![g.join("server.cfg"), g.join("listenserver.cfg")];
-        files.push(g.join("addons/amxmodx/data/gamemodes").join(crate::gamesecrets::PANEL_RCON));
-        for f in files {
-            let Ok(t) = std::fs::read_to_string(&f) else { continue };
-            if f.extension().is_none_or(|x| x != "cfg") {
-                words.push(t.trim().to_string());
-                continue;
+        for f in [g.join("server.cfg"), g.join("listenserver.cfg")] {
+            if let Ok(t) = std::fs::read_to_string(&f) {
+                words.extend(cfg_passwords(&t));
             }
-            words.extend(cfg_passwords(&t));
+        }
+        // the panel's RCON password, Owners' passwords and the join password (the files
+        // diagnostics leaves out)
+        words.extend(crate::diagnostics::folder_secrets(&g));
+        words.push(e.hltv.password.clone());
+        words.extend(crate::hltv::admin_password(e));
+        words.extend(crate::webstatus::saved_token(&e.id));
+        for h in crate::webstatus::saved_hooks(&e.id) {
+            words.extend(hook_words(&h));
+        }
+        if let Some(r) = &e.remote {
+            words.push(r.host.clone());
         }
     }
+    if let Some(h) = hook() {
+        words.extend(hook_words(&h));
+    }
+    words.extend(user_names());
+    words.iter_mut().for_each(|w| *w = w.trim().to_string());
     words.retain(|w| w.chars().count() >= 3);
     words.sort();
     words.dedup();
     let mut names: Vec<String> = [crate::steam::player_name(), crate::steam::persona_name()].into_iter().flatten().collect();
     names.dedup();
     privacy::Private { words, names, show_name }
+}
+
+/// A Discord webhook link and its token (the last part) on its own.
+pub fn hook_words(url: &str) -> Vec<String> {
+    let url = url.trim();
+    let mut out = vec![url.to_string()];
+    if let Some(token) = url.trim_end_matches('/').rsplit('/').next().filter(|t| t.len() >= 16) {
+        out.push(token.to_string());
+    }
+    out
+}
+
+/// The computer's user name (its home folder's name, and what the system says), but not a
+/// common word one ("admin" on a card is someone's rank, not this computer).
+fn user_names() -> Vec<String> {
+    let mut out: Vec<String> = ["USER", "USERNAME", "LOGNAME"].iter().filter_map(|k| std::env::var(k).ok()).collect();
+    out.extend(dirs::home_dir().and_then(|h| h.file_name().map(|n| n.to_string_lossy().to_string())));
+    out.retain(|n| plain_user_name(n));
+    out
+}
+
+/// Whether a user name is worth hiding everywhere (not a word every card could have).
+pub fn plain_user_name(n: &str) -> bool {
+    const COMMON: &[&str] = &["user", "admin", "administrator", "root", "owner", "guest", "player", "ubuntu", "steam", "public", "default", "home", "users"];
+    let n = n.trim();
+    n.chars().count() >= 3 && !COMMON.iter().any(|c| n.eq_ignore_ascii_case(c))
 }
 
 /// The values of `sv_password` and `rcon_password` lines in a .cfg.
@@ -183,13 +225,32 @@ async fn api_get(h: HeaderMap) -> Reply {
     .await
 }
 
+/// Set on every request an agent makes through the connector (mcp/catalog.rs call); the app's
+/// own pages never send it.
+pub const AGENT_HEADER: &str = "x-ls-agent";
+
+pub fn from_agent(h: &HeaderMap) -> bool {
+    h.contains_key(AGENT_HEADER)
+}
+
+/// What render answers. How many things were hidden is for the person's own page only: an
+/// agent could try words one by one and learn from the count which are private here.
+pub fn render_answer(png: &[u8], w: u32, h: u32, hidden: usize, file: &str, agent: bool) -> Value {
+    let mut v = json!({"png": base64::engine::general_purpose::STANDARD.encode(png), "width": w, "height": h, "file": file});
+    if !agent {
+        v["hidden"] = json!(hidden);
+    }
+    v
+}
+
 async fn api_render(h: HeaderMap, Json(req): Json<CardReq>) -> Reply {
     if !crate::panel_api::from_panel(&h) {
         return forbidden();
     }
+    let agent = from_agent(&h);
     blocking(move || {
         let m = make(req)?;
-        Ok(json!({"png": base64::engine::general_purpose::STANDARD.encode(&m.png), "width": m.w, "height": m.h, "hidden": m.hidden, "file": m.file}))
+        Ok(render_answer(&m.png, m.w, m.h, m.hidden, &m.file, agent))
     })
     .await
 }
