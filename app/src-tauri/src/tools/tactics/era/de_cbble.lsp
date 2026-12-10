@@ -7,14 +7,17 @@ book t lost name=Force B
 book t gun name=Default A
 book t gun name=Strong A halls
 book t gun name=Fake A to B
-book t gun name=B rush
 book t gun name=Slow B
-book t gun name=Fake B to A
-book t gun name=Spread
 book t gun name=Eco rush A halls
 book t last name=Default A
-book t gun name=GB split: mid into the connector
-book t gun name=Fake mid, B after a pick
+book t gun name=Demo: B through the halls
+book t gun name=Demo: B through the halls
+book t gun name=Demo: B through the halls
+book t gun name=Demo: A through mid and the halls
+book t gun name=Demo: A through mid and the halls
+book t gun name=Demo: A through mid and the halls
+book t gun name=Demo: mid show, B
+book t gun name=Demo: default, collapse A
 book ct mix
 book ct pistol name=Pistol 3 B 2 A halls
 book ct pistol name=Pistol 2 B 2 connector 1 tower
@@ -25,12 +28,15 @@ book ct gun name=Back-of-B AWP, floater
 book ct gun name=GameStar five roles
 book ct pistol name=GB pistol A overstack
 book ct gun name=compLexity cbble
-plan t deadline=75 src=CSS era=all conf=well id=cbble-t1 name=Default A
+book ct gun name=Demo 2-0-3
+book ct gun name=Demo 2-0-3
+book ct gun name=Demo 3-0-2
+plan t deadline=70 src=CSS era=all conf=well id=cbble-t1 name=Default A
 group 2 for=bomb name=A halls
 stop 300 2100 30
 stop -1500 2150 -89
 stop -2031 1749 0
-stop -3105 192 0 do=wait until=55 throw=smoke,smoke
+stop -3105 192 0 do=wait until=48 throw=smoke,smoke
 stop -2850 -400 0
 stop -2800 -1750 48
 post -2800 -1750 48
@@ -45,22 +51,22 @@ group 1 name=Mid
 stop 464 2256 -256
 stop -1500 2150 -89
 stop -1900 1200 0
-stop -2256 276 -256 do=wait until=55 throw=smoke
+stop -2256 276 -256 do=wait until=48 throw=smoke
 stop -2300 -300 -129
 stop -2250 -850 0
 post -2250 -850 0
 group 1 for=lurk name=B halls flank
 stop 464 2256 -256
 stop -300 1500 0
-stop -775 618 0 do=hold until=55
+stop -775 618 0 do=hold until=48
 stop -550 -100 0
 post -550 -100 0
-plan t deadline=75 src=CSS era=all conf=well id=cbble-t2 name=Strong A halls
+plan t deadline=70 src=CSS era=all conf=well id=cbble-t2 name=Strong A halls
 group 3 for=bomb name=A halls
 stop 300 2100 30
 stop -1500 2150 -89
 stop -2031 1749 0
-stop -3105 192 0 do=wait until=55 throw=smoke,flash
+stop -3105 192 0 do=wait until=48 throw=smoke,flash
 stop -2850 -400 0
 stop -2800 -1750 48
 post -2800 -1750 48
@@ -69,7 +75,7 @@ group 1 for=awp gun=awp name=Mid AWP
 stop 464 2256 -256
 stop -1500 2150 -89
 stop -1900 1200 0
-stop -2256 276 -256 do=hold until=55 throw=smoke
+stop -2256 276 -256 do=hold until=48 throw=smoke
 post -2300 -300 -129
 group 1 name=Flank then mid
 stop 464 2256 -256
@@ -80,7 +86,7 @@ stop -1500 2150 -89
 stop -1900 1200 0
 stop -2256 276 -256
 post -2256 276 -256
-plan t deadline=78 src=CSS era=all conf=well id=cbble-t3 name=Fake A to B
+plan t deadline=72 src=CSS era=all conf=well id=cbble-t3 name=Fake A to B
 group 2 name=A fake
 stop 300 2100 30
 stop -1500 2150 -89
@@ -96,7 +102,7 @@ post 1070 -1040 -128
 group 1 job=bait name=Mid distract
 stop 464 2256 -256
 stop -1500 2150 -89
-stop -1900 1200 0 do=hold until=60
+stop -1900 1200 0 do=hold until=48
 stop -2256 276 -256
 post -2256 276 -256
 group 1 name=Mid to B
@@ -112,7 +118,7 @@ post 1200 -1300 -128
 group 1 for=bomb name=B
 stop 464 2256 -256
 stop -300 1500 0
-stop -775 618 0 do=wait until=55
+stop -775 618 0 do=wait until=46
 stop -550 -100 0 throw=flash
 stop 1070 -1040 -128
 post 1070 -1040 -128
@@ -134,13 +140,13 @@ stop -775 618 0
 stop -150 -300 8
 stop 1070 -1040 -128 throw=smoke
 post -600 -1000 -128
-plan t deadline=75 src=CSS era=all conf=well id=cbble-t5 name=Slow B
+plan t deadline=72 src=CSS era=all conf=well id=cbble-t5 name=Slow B
 group 4 move=walk for=bomb name=B
 stop 464 2256 -256
 stop -300 1500 0
 stop -775 618 0
 stop -550 -100 0 do=wait until=45 throw=smoke
-stop -150 -300 8 do=wait until=55 throw=smoke,smoke,flash
+stop -150 -300 8 do=wait until=48 throw=smoke,smoke,flash
 stop 1070 -1040 -128
 post 1070 -1040 -128
 post 1200 -1300 -128
@@ -149,7 +155,7 @@ group 1 job=bait name=A distract
 stop 300 2100 30
 stop -1500 2150 -89
 stop -2031 1749 0
-stop -3105 192 0 do=hold until=60
+stop -3105 192 0 do=hold until=50
 post -3105 192 0
 plan t deadline=78 src=CSS era=all conf=well id=cbble-t6 name=Fake B to A
 group 4 for=bomb name=B then mid
@@ -660,3 +666,144 @@ stop -600 -1000 -128
 stop 1070 -1040 -128
 stop 1200 -1300 -128 do=hold on=contact
 post 1070 -1040 -128
+plan t deadline=55 src=demos-2008 era=all conf=well id=demo-cbble-1 name=Demo: B through the halls
+group 4 for=bomb name=B halls
+stop 464 2256 -256
+stop -300 1500 0
+stop -775 618 0
+stop -550 -100 0 do=wait until=28 throw=he,flash
+stop -150 -300 8
+stop 1070 -1040 -128
+post 1070 -1040 -128
+post 1200 -1300 -128
+post -150 -300 8
+group 1 for=lurk name=Mid lurk
+stop 300 2100 30
+stop -1500 2150 -89
+stop -2031 1749 0
+stop -1900 1200 0 do=hold until=40
+post -1900 1200 0
+plan t deadline=62 src=demos-2008 era=all conf=well id=demo-cbble-2 name=Demo: A through mid and the halls
+group 3 for=bomb name=Mid to the connector
+stop 464 2256 -256
+stop -1500 2150 -89
+stop -2031 1749 0
+stop -1900 1200 0 do=wait until=30 throw=flash
+stop -2256 276 -256
+stop -2300 -300 -129
+stop -2250 -850 0 throw=flash
+stop -2800 -1750 48
+post -2800 -1750 48
+post -2250 -850 0
+group 2 name=Long halls
+stop 300 2100 30
+stop -1500 2150 -89
+stop -2031 1749 0
+stop -3105 192 0 do=wait until=30
+stop -2850 -400 0 throw=flash
+stop -2800 -1750 48
+post -2850 -400 0
+plan t deadline=62 src=demos-2008 era=all conf=well id=demo-cbble-3 name=Demo: mid show, B
+group 2 job=bait name=Mid show, back to the halls
+stop 300 2100 30
+stop -1500 2150 -89
+stop -2031 1749 0 throw=he
+stop -1900 1200 0 do=hold until=24
+stop -775 618 0
+stop -550 -100 0 do=wait
+stop -150 -300 8
+stop 1070 -1040 -128
+post -150 -300 8
+group 3 for=bomb name=B halls
+stop 464 2256 -256
+stop -300 1500 0
+stop -775 618 0
+stop -550 -100 0 do=wait until=36 throw=he,flash
+stop -150 -300 8
+stop 1070 -1040 -128
+post 1070 -1040 -128
+post 1200 -1300 -128
+plan t deadline=66 src=demos-2008 era=all conf=well id=demo-cbble-4 name=Demo: default, collapse A
+group 2 for=bomb name=Mid to the connector
+stop 464 2256 -256
+stop -1500 2150 -89
+stop -2031 1749 0
+stop -1900 1200 0 do=wait until=40 throw=flash
+stop -2256 276 -256
+stop -2300 -300 -129
+stop -2250 -850 0 throw=flash
+stop -2800 -1750 48
+post -2800 -1750 48
+group 2 name=Long halls
+stop 300 2100 30
+stop -1500 2150 -89
+stop -2031 1749 0
+stop -3105 192 0 do=wait until=40
+stop -2850 -400 0 throw=flash
+stop -2800 -1750 48
+post -2850 -400 0
+group 1 name=B halls show, then mid
+stop 464 2256 -256
+stop -300 1500 0
+stop -775 618 0
+stop -550 -100 0 do=hold until=22
+stop -775 618 0
+stop -1900 1200 0 do=wait
+stop -2256 276 -256
+stop -2300 -300 -129
+stop -2250 -850 0
+post -2250 -850 0
+plan ct src=demos-2008 era=all conf=well id=demo-cbble-c1 name=Demo 2-0-3
+group 1 name=Grass: HE the platform
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128
+stop -150 -300 8 do=hold throw=he
+post -150 -300 8
+group 1 for=anchor name=B site
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128
+stop 1070 -1040 -128 do=hold on=contact throw=flash
+post 1070 -1040 -128
+group 1 for=rotator name=B connector
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128 do=hold on=contact
+post -600 -1000 -128
+group 1 name=Connector door
+stop -2350 -1300 0
+stop -2250 -850 0 do=hold on=contact throw=flash
+post -2250 -850 0
+group 1 name=A halls end
+stop -2350 -1300 0
+stop -2800 -1750 48
+stop -2850 -400 0 do=hold on=contact
+post -2800 -1750 48
+plan ct src=demos-2008 era=all conf=well id=demo-cbble-c2 name=Demo 3-0-2
+group 1 name=Grass: HE the platform
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128
+stop -150 -300 8 do=hold throw=he
+post -150 -300 8
+group 1 for=anchor name=B site
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128
+stop 1070 -1040 -128 do=hold on=contact throw=flash
+post 1070 -1040 -128
+group 1 name=Connector door
+stop -2350 -1300 0
+stop -2250 -850 0 do=hold on=contact throw=flash
+post -2250 -850 0
+group 1 name=Mid low
+stop -2350 -1300 0
+stop -2250 -850 0
+stop -2300 -300 -129 do=hold on=contact
+post -2300 -300 -129
+group 1 name=A halls end
+stop -2350 -1300 0
+stop -2800 -1750 48
+stop -2850 -400 0 do=hold on=contact
+post -2800 -1750 48
