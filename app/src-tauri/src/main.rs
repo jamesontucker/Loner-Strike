@@ -42,6 +42,9 @@ mod mcp;
 mod mapcopy;
 mod modevote;
 mod notify;
+mod careernotify; // Career's desktop notifications (career/alerts.rs decides which)
+mod notifyperm; // whether the system lets the app notify (macOS asks)
+mod tray; // keep running in the tray / menu bar while a Real time career is on (opt-in)
 mod orders; // the order model: comes with voice commands and AI Conversation
 mod overlay; // 2.0.0: the app over the game, our own always-on-top window
 mod panel_api;
@@ -121,12 +124,8 @@ fn main() {
         // one copy at a time (on Windows a second double-click would start another, with
         // its own background work and port): opening it again brings the window forward
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            use tauri::Manager;
-            if let Some(w) = app.get_webview_window("main") {
-                let _ = w.unminimize();
-                let _ = w.show();
-                let _ = w.set_focus();
-            }
+            // (also from the tray: hidden, the window comes back)
+            tray::show_main(app);
         }))
         // P5: loner-strike:// links (after single-instance, which hands a second launch's link here)
         .plugin(tauri_plugin_deep_link::init())
@@ -142,6 +141,13 @@ fn main() {
         .on_window_event(|window, event| {
             use tauri::Manager;
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                // keep running in the tray (the person's choice, Settings › Notifications): the
+                // window hides, the app goes on until Quit
+                if window.label() == "main" && !quitguard::leaving() && tray::keeps_running(window.app_handle()) {
+                    api.prevent_close();
+                    tray::hide_main(window.app_handle());
+                    return;
+                }
                 if window.label() == "main" && !quitguard::leaving() {
                     api.prevent_close();
                     quitguard::quit_when_allowed(window.app_handle(), "close");
@@ -181,6 +187,9 @@ fn main() {
             // ready-made bot navigation for the maps this computer's game has (navpack.rs)
             navpack::start_loop();
             notify::watch(app.handle().clone(), state.clone());
+            // Career's notifications, and the tray icon while a Real time career wants it
+            careernotify::watch(app.handle().clone());
+            tray::start(app.handle().clone());
             // crash alerts to Discord, for servers that asked for them
             crashes::watch();
             // where the fixed Ham Sandwich is, for putting it back before Play and local starts
@@ -276,7 +285,7 @@ fn main() {
             show_when_loaded(window, start_url);
             Ok(())
         })
-        .build(tauri::generate_context!())
+        .build(context())
         .expect("Loner-Strike couldn't start")
         .run(move |app, event| {
             // 1.2: a quit by the person from outside the window (the Dock's Quit, the system's
@@ -305,6 +314,11 @@ fn main() {
                 control::shutdown();
             }
         });
+}
+
+/// The app's Tauri context (tauri.conf.json, the icons): the app's, and careernotify's test window's
+fn context() -> tauri::Context<tauri::Wry> {
+    tauri::generate_context!()
 }
 
 /// The main window's page has finished loading at least once.

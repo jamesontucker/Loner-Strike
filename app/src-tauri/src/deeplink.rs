@@ -9,6 +9,9 @@
 //! over 12 digits) is ignored. A link that arrives while the app runs goes straight to the page
 //! (the same window event the macOS menu uses); one that started the app waits here until the
 //! page asks for it once it's loaded (POST /api/app/deep-link from the app's own page, which hands it over once).
+//!
+//! The same slot carries a Career page from a clicked notification (careernotify.rs, `hand`): never
+//! from a link, only from the app itself, checked by `career_address`.
 
 use crate::server::Shared;
 use axum::http::HeaderMap;
@@ -72,6 +75,28 @@ pub fn open(links: &[String]) -> bool {
     true
 }
 
+/// The Career pages a notification opens (careernotify.rs): `career:` (Career), or
+/// `career:<id>:<page>[:<arg>]`, the arg a night's id or a Locker room channel.
+pub const CAREER_PAGES: &[&str] = &["week", "night", "result", "locker", "league", "team", "m-cup", "m-cabinet", "m-transfers"];
+
+pub fn career_address(a: &str) -> bool {
+    if a == "career:" {
+        return true;
+    }
+    let mut parts = a.splitn(4, ':');
+    let (Some("career"), Some(id), Some(page)) = (parts.next(), parts.next(), parts.next()) else { return false };
+    let arg = parts.next().unwrap_or("");
+    crate::career::save::valid_id(id) && CAREER_PAGES.contains(&page) && arg.len() <= 40 && arg.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'#')) && (parts.next().is_none())
+}
+
+/// A page the app itself asks for (a notification clicked): it waits for the page like a link
+/// (never anything but a checked Career address)
+pub fn hand(address: &str) {
+    if career_address(address) {
+        *PENDING.lock().unwrap_or_else(|e| e.into_inner()) = Some(address.to_string());
+    }
+}
+
 /// The waiting link, once (the page asks when it has loaded).
 pub fn take() -> Option<String> {
     PENDING.lock().unwrap_or_else(|e| e.into_inner()).take()
@@ -129,6 +154,16 @@ mod tests {
     }
 
     #[test]
+    fn career_pages_from_notifications() {
+        for ok in ["career:", "career:c-1:week", "career:c-1:locker:#clan", "career:c-1:locker:#find-a-scrim", "career:abc:night:w3", "career:abc:m-cup"] {
+            assert!(career_address(ok), "{ok}");
+        }
+        for bad in ["career", "career:C1:week", "career:c1:settings", "career:c1:locker:a b", "career:c1:night:w3:x", "career:../x:week", "career:c1:night:<script>", "community:mod:5", "career:c1:locker:#clan%20"] {
+            assert!(!career_address(bad), "{bad}");
+        }
+    }
+
+    #[test]
     fn a_link_waits_until_the_page_asks() {
         // (the one PENDING slot: these steps in one test)
         assert!(!open(&["https://evil.example/x".into()]));
@@ -136,5 +171,10 @@ mod tests {
         assert!(open(&["nope".into(), "loner-strike://community/spray/7".into()]));
         assert_eq!(take().as_deref(), Some("community:spray:7"));
         assert_eq!(take(), None, "handed over once");
+        // a notification's Career page: only a checked address waits for the page
+        hand("career:c1:settings");
+        assert_eq!(take(), None);
+        hand("career:c1:result:w2");
+        assert_eq!(take().as_deref(), Some("career:c1:result:w2"));
     }
 }

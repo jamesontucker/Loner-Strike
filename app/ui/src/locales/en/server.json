@@ -307,7 +307,41 @@
     "badMore": "That isn't something the clan can do here.",
     "badSiteItem": "That isn't on your site.",
     "claimNoLoss": "You can only claim against a clan that beat you.",
-    "claimOnce": "One claim a season."
+    "claimOnce": "One claim a season.",
+    "notify": {
+      "title": "{{clan}}: Career",
+      "poach": "Another clan wants {{who}}. Answer in the Locker room.",
+      "poachFrom": "{{from}} wants {{who}}. Answer in the Locker room.",
+      "taunt": "{{who}} is talking trash in {{chan}}.",
+      "message": "{{who}} in {{chan}} wants an answer.",
+      "dm": "{{who}} sent you a private message.",
+      "scrim": "{{vs}} asked for a scrim on {{map}}. Play it, watch it, skip it or turn it down.",
+      "sim": "Your bots finished the night vs {{vs}} on {{map}}: {{us}}-{{them}}.",
+      "result": "{{a}} {{sa}}-{{sb}} {{b}} on {{map}}.",
+      "champions": "Champions! {{clan}} won the {{season}}.",
+      "cup": "You're invited to the {{cup}} this weekend. Join it or let it go.",
+      "worlds": "{{clan}} qualified for the World Finals LAN!",
+      "trophyOf": "a trophy ({{name}})",
+      "trophy": "a trophy",
+      "engrave": "an engraved gun",
+      "clutch": "a clutch decal",
+      "mvp": "the season's MVP trim",
+      "lanGold": "LAN gold",
+      "lanSilver": "LAN silver",
+      "award": "an award",
+      "earned": "Earned: {{what}}. It's in the trophy cabinet.",
+      "earnedBy": "{{who}} earned {{what}}. It's in the trophy cabinet.",
+      "idle": "Your next night is ready: {{vs}} on {{map}}, whenever you are.",
+      "manyMessages": "{{n}} new messages in {{chan}}.",
+      "manyResults": "{{n}} league results came in.",
+      "manySims": "Your bots finished {{n}} nights.",
+      "manyTaunts": "{{n}} rivals are talking trash.",
+      "manyAwards": "{{n}} new trophies and awards.",
+      "many": "{{n}} new things in your career.",
+      "andMore": "And {{n}} more in your career.",
+      "titleAll": "Loner-Strike Career",
+      "test": "This is how Career's notifications look. Click it to open Career."
+    }
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",
@@ -2677,5 +2711,17 @@
     "cupNoClans": "Not enough clans signed up for that cup.",
     "siteFileBad": "That file can't be used here: an MP3 for the music, a PNG, JPEG or GIF picture for the banner.",
     "siteFileBig": "That file is too big (music up to 15 MB, pictures up to 2 MB)."
+  },
+  "notify": {
+    "badKind": "That isn't one of Career's notifications.",
+    "badTime": "Quiet hours are a time of day.",
+    "noWindow": "Notifications come from the app on this computer.",
+    "noSettings": "Couldn't open the system's notification settings ({{reason}})."
+  },
+  "tray": {
+    "next": "Next: {{when}} vs {{vs}} ({{map}})",
+    "none": "No match night on the clock",
+    "open": "Open Loner-Strike",
+    "quit": "Quit Loner-Strike"
   }
 }

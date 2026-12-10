@@ -12,7 +12,7 @@ tauri-build = { version = "2", features = [] }
 flate2 = "1"
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-updater = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-process = "2"
@@ -81,6 +81,9 @@ windows = { version = "0.62", features = ["ApplicationModel_DataTransfer", "Foun
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", features = ["NSArray", "NSGeometry", "NSString", "NSURL"] }
 objc2-app-kit = { version = "0.3", features = ["NSResponder", "NSSharingService", "NSView"] }
+# notifyperm.rs: asking macOS for permission to notify (Career notifications)
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "bitflags", "UNUserNotificationCenter", "UNNotificationSettings"] }
+block2 = "0.6"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }

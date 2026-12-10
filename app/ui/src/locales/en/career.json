@@ -3105,7 +3105,8 @@
       "copy": "Copy",
       "leagueTitle": "The league",
       "pauseTitle": "Pause the league",
-      "ended": "ended"
+      "ended": "ended",
+      "notifyTitle": "Notifications"
     }
   },
   "team2": {

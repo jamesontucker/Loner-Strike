@@ -27,6 +27,8 @@ import SettingsTab from "./SettingsTab";
 import OverlayTab from "./OverlayTab";
 import MorePage from "./more/MorePage";
 import { isMore, parentTab, MORE_PAGES } from "./more/pages";
+import { useNav } from "../../store";
+import { pick } from "./weekKit";
 import "./career.css";
 
 /** the clan's rooms, in the evening's order (UX-REVIEW: Week first) */
@@ -110,6 +112,23 @@ export default function Career() {
   useEffect(() => {
     void loadList();
   }, [loadList]);
+  // a Career notification clicked (App.tsx's deep link, careernotify.rs): "career:<id>:<page>[:<arg>]"
+  // opens that career on that page; the arg is the night (Match night, Result) or the Locker room's
+  // channel. "career:" alone is just this page.
+  const focus = useNav((s) => s.focus);
+  useEffect(() => {
+    if (!focus?.startsWith("career:")) return;
+    useNav.getState().clearFocus();
+    const [, to, page, ...rest] = focus.split(":");
+    if (!to) return;
+    const arg = rest.join(":");
+    const tab = ([...TABS, ...PAGES] as string[]).includes(page) ? (page as Tab) : "week";
+    if (arg) pick(tab, arg);
+    setId(to);
+    enter(true);
+    setTab(tab);
+    void loadList();
+  }, [focus]); // eslint-disable-line react-hooks/exhaustive-deps
   // (a new career started from another page part: open it)
   useEffect(() => {
     const open = (e: Event) => {

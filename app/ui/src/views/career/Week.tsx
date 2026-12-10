@@ -13,6 +13,7 @@ import "./week.css";
 import MoreLinks from "./more/Links";
 import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
+import CareerReminders from "../notify/CareerReminders";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -27,6 +28,8 @@ export default function Week({ view, setView, openTab }: TabProps) {
   return (
     <div className="wk-page wk-week">
       <MoreLinks view={view} openTab={openTab} tab="week" />
+      {/* the phone: the computer's notifications for this career, and its next night */}
+      {!ON_THIS_COMPUTER && <CareerReminders career={c.id} />}
       <section className="wk-hdr">
         <div>
           <h2>{t("week2.title")}</h2>

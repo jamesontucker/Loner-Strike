@@ -13,6 +13,7 @@ import type { TabProps } from "./tabProps";
 import "./rooms.css";
 import { morePagesFor } from "./more/Links";
 import { openMore } from "./more/pages";
+import { picked } from "./weekKit";
 
 export default function LockerTab({ view, setView, openTab }: TabProps) {
   // (the Career additions' way in here is a channel: #pickup opens its page, when PUGs are on)
@@ -51,7 +52,8 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
   // channels: the clan's, the scrim finder, then private messages
   const dms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => !ch.startsWith("#")))];
   const chans = ["#clan", "#find-a-scrim", ...(c.messages.some((m) => m.chan === "#findclan") ? ["#findclan"] : []), ...dms];
-  const [chan, setChan] = useState(() => pending[0]?.e.chan ?? "#clan");
+  // (a notification opens the channel it was about: Career.tsx's pick)
+  const [chan, setChan] = useState(() => picked("locker") ?? pending[0]?.e.chan ?? "#clan");
   const [who, setWho] = useState<string | null>(null);
   useEffect(() => {
     if (!chans.includes(chan)) setChan("#clan");

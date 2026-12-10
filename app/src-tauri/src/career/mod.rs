@@ -47,6 +47,7 @@ pub mod lineup;
 pub mod money;
 pub mod night;
 pub mod pace;
+pub mod alerts; // Career desktop notifications: which moments notify and how (careernotify.rs shows them)
 pub mod people;
 pub mod playbook;
 pub mod quick;
@@ -602,9 +603,12 @@ fn remind(st: &Shared, c: &mut Career) -> bool {
     } else {
         crate::i18n::Msg::new("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en()
     };
-    if let Some(app) = st.app.get() {
-        use tauri_plugin_notification::NotificationExt;
-        let _ = app.notification().builder().title("Loner-Strike Career").body(&text).show();
+    // (the desktop notification follows Settings › Notifications: held in the game and in quiet
+    // hours, not shown with the app in front; careernotify.rs)
+    if st.app.get().is_some() {
+        if let Some(m) = alerts::reminder(c, &night, mins, now()) {
+            crate::careernotify::push(m, events::preset(c));
+        }
     }
     if let Some(hook) = std::fs::read_to_string(save::dir(&c.id).join(pace_hook_file())).ok().map(|h| h.trim().to_string()).filter(|h| !h.is_empty()) {
         let body = json!({"content": text, "allowed_mentions": {"parse": []}, "username": "Loner-Strike"});
