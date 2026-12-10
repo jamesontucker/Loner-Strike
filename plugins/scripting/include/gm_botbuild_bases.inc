@@ -2820,6 +2820,8 @@ public sb_prethink(id)
 	new Float:now = get_gametime()
 	if (get_user_team(id) == USER_ZOMBIE)
 	{
+		if (bb_game())
+			hd_off_sill(id, now)
 		if (bb_game() && now >= next[id])
 		{
 			next[id] = now + 0.2
@@ -3489,6 +3491,53 @@ bool:hd_pick(id, Float:now)
 		return true
 	}
 	return false
+}
+
+// A zombie bot on top of a hard door's sill that didn't get there on its try (a try that missed or
+// was held up half way, standing on another zombie): off it, outwards. From the sill it only had to
+// crouch under the lid - on street most zombies in over the door had no try that got them in, so the
+// tries the balance sets weren't what let zombies in
+hd_off_sill(id, Float:now)
+{
+	if (g_RpBase[id] >= 0)
+		return
+	new Float:me[3]
+	pev(id, pev_origin, me)
+	for (new s = 0; s < g_ActN; s++)
+	{
+		new i = SB_MAX + s
+		if (sb_is(g_Act[s]) || g_Act[s] == HELPK || !g_SbBN[i] || sb_idx(s) != i || !g_SbPN[i])
+			continue
+		new Float:top = g_SbAt[i][0][2] + g_SbSz[i][0][2] * 0.5
+		if (floatabs(me[0] - g_SbAt[i][0][0]) > g_SbSz[i][0][0] * 0.5 + 16.0 || floatabs(me[1] - g_SbAt[i][0][1]) > g_SbSz[i][0][1] * 0.5 + 16.0
+			|| me[2] < top + 8.0 || me[2] > top + 80.0 || !sb_placed(s, 0))
+			continue
+		new Float:v[3], Float:l
+		for (new j = 0; j < 2; j++)
+		{
+			v[j] = g_SbWay[i][0][j] - g_SbIn[i][j]
+			l += v[j] * v[j]
+		}
+		l = floatsqroot(l)
+		if (l < 1.0)
+			continue
+		new Float:o[2] = { 0.0, 0.0 }
+		for (new j = 0; j < 2; j++)
+			o[j] = v[j] / l * 250.0
+		pev(id, pev_velocity, v)
+		v[0] = o[0]
+		v[1] = o[1]
+		v[2] = floatmin(v[2], 0.0)
+		set_pev(id, pev_velocity, v)
+		g_NoHop[id] = now + 1.0
+		static Float:said[33]
+		if (now > said[id])
+		{
+			said[id] = now + 2.0
+			dbg("zombie %d off the sill of base %d's hard door (no try got it there)", id, g_Act[s])
+		}
+		return
+	}
 }
 
 hd_home(s, t)
