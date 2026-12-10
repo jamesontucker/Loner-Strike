@@ -205,8 +205,8 @@
       "autoplaySub": "Starts quietly with a short fade-in, stops when you leave the site. Never during a match or while the game runs.",
       "lofi": "Lo-fi (2004 web radio)",
       "lofiSub": "Plays your MP3 like an old web stream: softer highs and a little crunch. Your file stays as it is.",
-        "mono": "Mono",
-        "monoSub": "One channel, like a 56k stream. Only with Lo-fi on.",
+      "mono": "Mono",
+      "monoSub": "One channel, like a 56k stream. Only with Lo-fi on.",
       "volume": "Volume",
       "mutedNote": "All site music is muted in Career settings.",
       "avatars": "Clan logo as members' avatars",
@@ -2352,7 +2352,12 @@
     "you": "You",
     "board": "Counter-Terrorists",
     "score": "Score",
-    "crestNote": "Your crest: on the wall, the banner, your sprays and every page."
+    "crestNote": "Your crest: on the wall, the banner, your sprays and every page.",
+    "needsJerseys": "Needs jerseys first: buy them from the clan fund in the Trophy cabinet.",
+    "openCabinet": "Trophy cabinet",
+    "skinStudio": "Skin Studio",
+    "skinStudioText": "Your clan's earned looks show up there as skins. Make your own for weapons and player models too.",
+    "openSkinStudio": "Open Skin Studio"
   },
   "week2": {
     "title": "The week",

@@ -135,8 +135,7 @@ test("how you wear the tag: the names show it, and it saves", async ({ page }) =
   await expect(page.locator(".career-top, .career").first()).toContainText("Basement Heroes");
 });
 
-// (hidden behind features.ts LOGO_ON_PLAYERS until skins-120 is merged: turn this test on with it)
-test.skip("the logo on your players: the vest shows it, and it saves", async ({ page }) => {
+test("the logo on your players: the vest shows it, and it saves", async ({ page }) => {
   const c = career();
   await open(page, { section: "career", handle: c.handle });
   const tab = page.locator(".clan2");
@@ -149,4 +148,30 @@ test.skip("the logo on your players: the vest shows it, and it saves", async ({ 
   expect(await tab.locator(".clan2-vest").innerHTML()).toContain("clipPath");
   await expect(tab.locator(".clan2-wearlogo")).toContainText("wear the crest");
   await expect.poll(() => clanPosts(c)).toEqual([{ logoOnPlayers: true }]);
+  // (no jerseys yet: the tab says so; the night only patches the models with them)
+  await expect(tab.locator('[data-needs="jerseys"]')).toContainText("Needs jerseys");
+});
+
+test("the logo on your players: no jerseys note once the clan wears jerseys", async ({ page }) => {
+  const c = career();
+  const v = fixture("more-custom");
+  const handle = (path: string, post: boolean, body: unknown) => {
+    const r = c.handle(path, post, body) as Record<string, unknown> | undefined;
+    // (a Custom world: jerseys are free)
+    return r && typeof r === "object" && "career" in r ? { ...r, more: v.more } : r;
+  };
+  await open(page, { section: "career", handle });
+  const tab = page.locator(".clan2");
+  await tab.getByRole("switch", { name: "Logo on your players" }).click();
+  await expect(tab.locator(".clan2-wearlogo")).toContainText("wear the crest");
+  await expect(tab.locator('[data-needs="jerseys"]')).toHaveCount(0);
+});
+
+test("the Clan tab links to Skin Studio", async ({ page }) => {
+  const c = career();
+  await open(page, { section: "career", handle: c.handle });
+  const link = page.locator("[data-skin-studio-link]");
+  await expect(link).toContainText("Skin Studio");
+  await link.getByRole("button", { name: "Open Skin Studio" }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ls.section"))).toContain("tools");
 });

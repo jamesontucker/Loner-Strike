@@ -526,7 +526,7 @@ pub fn valid_id(id: &str) -> bool {
     !id.is_empty() && id.len() <= 64 && id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_')
 }
 
-pub(super) fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, String> {
+pub(crate) fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, String> {
     if !valid_id(id) {
         return Err("That isn't a saved skin.".into());
     }

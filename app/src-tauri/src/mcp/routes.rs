@@ -847,7 +847,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
 #[cfg(test)]
 pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/career/:id/pace", &["url"], "a Discord webhook address: a secret, never shown"),
-    ("/api/career/:id/more", &["data"], "a picked file's bytes: the question says it's music or a banner picture"),
+    ("/api/career/:id/more", &["data", "made"], "a picked file's bytes, or the sticker pictures the page drew for earned looks: the question says it's music, a banner picture or the earned looks"),
     ("/api/cards/os-share", &["x", "y"], "where the sheet opens in the window"),
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
@@ -1455,6 +1455,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             Some("siteFile") => Policy::Ask("put a file into the career's clan site (music or a banner picture)".into()),
             Some("siteFileRemove") => Policy::Ask("remove the music or banner picture from the career's clan site".into()),
             Some("claimThem") => Policy::Ask("claim another clan in the career cheats (it backfires if nothing is found)".into()),
+            Some("skins") => Policy::Ask("make the career's earned looks into Skin Studio skins (and delete the skins of looks that are gone)".into()),
             Some("rest" | "restInstead" | "events" | "world" | "site" | "siteMute" | "cupSkip" | "pickupInvite") => Policy::Change,
             _ => Policy::Ask("use the career's extras".into()),
         };
