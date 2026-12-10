@@ -2546,3 +2546,13 @@ async fn a_bot_spray_for_a_server_asks() {
     assert_eq!(routes::on_a_server("/api/botsprays/set", &json!({})), None);
     assert_eq!(routes::policy("POST", "/api/botsprays/add", &body), routes::Policy::Change);
 }
+
+#[test]
+fn bot_style_note_says_which_styles_run_the_era_playbooks() {
+    let n = crate::mcp::settings_tools::note("gm_botstyle").expect("a note for the bot style");
+    for s in ["5 Locked in", "7 Gods", "2 Matchmaking", "9 LAN party"] {
+        let part = n.split("; ").find(|p| p.starts_with(s)).unwrap_or_else(|| panic!("{s} in {n}"));
+        assert!(part.contains("era playbooks") || part.contains("era plays"), "{part}");
+    }
+    assert!(!n.split("; ").find(|p| p.starts_with("1 Pub")).unwrap().contains("era"));
+}

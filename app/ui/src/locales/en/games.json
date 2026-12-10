@@ -24,13 +24,13 @@
     "4": "New players: slow to react, they spray and miss a lot",
     "1": "A typical public server: a few sharp players, most average, some bad",
     "8": "Everyone different, from new to very good. A regular keeps their level",
-    "9": "Friends at a LAN: every level, lots of banter, and they play together",
-    "2": "Solid players who work as a team",
+    "9": "Friends at a LAN: every level, lots of banter, and they play together, with simple era plays (defaults and rushes) on maps without your own Tactics",
+    "2": "Solid players who work as a team. On maps without your own Tactics they run simpler era playbooks",
     "3": "Experienced: quick, accurate, short bursts",
     "10": "Good aim, slow and methodical. They camp a lot and rarely talk",
-    "5": "Very good and focused. They bunnyhop between fights",
+    "5": "Very good and focused. They bunnyhop between fights and run the pro era playbooks on maps without your own Tactics",
     "6": "A hacking server: everyone cheats (wallhacks, aimbots, spinbots, triggerbots), each their own way",
-    "7": "Everything maxed. Nearly every bullet near you is a headshot"
+    "7": "Everything maxed. Nearly every bullet near you is a headshot, and they run the pro era playbooks on maps without your own Tactics"
   },
   "botsNote": {
     "waiting": "Bots join when someone does",
