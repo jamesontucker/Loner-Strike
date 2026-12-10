@@ -3378,6 +3378,13 @@ adapt(Float:held, bool:won)
 	// it sat at one builder win in three)
 	new Float:step = won ? (g_Left >= 5 ? 1.4 : g_Left >= 3 ? 1.15 : 1.05) : (held < 90.0 ? 1.4 : held < 180.0 ? 1.15 : 1.05)
 	new tstep = won ? (g_Left >= 5 ? 8 : g_Left >= 3 ? 4 : 1) : (held < 90.0 ? 8 : held < 180.0 ? 4 : 1)
+	// (...but not while the last six are lopsided: then the side is clear, however close each round was.
+	// Inferno's builders won 6 in a row with 1-2 left at the bell, and its tries rose 1 a round)
+	if (g_AdSeen >= 6 && (wins <= 1 || wins >= 5))
+	{
+		step = floatmax(step, 1.15)
+		tstep = max(tstep, 4)
+	}
 	if (won)
 	{
 		if (d > 0.6)
@@ -4239,7 +4246,9 @@ fetch_tick(id, Float:now)
 	}
 	if (st == BN_FAILED || now > g_TUntil[id] || st == BN_ARRIVED)
 	{
-		dbg("%d: block %d out of reach", id, ent)
+		dbg("%d: block %d out of reach (%s, %.0f away, %.0f up, fetch spot %.0f from it, %.0f s in)", id, ent,
+			st == BN_FAILED ? "no way" : st == BN_ARRIVED ? "there, not seen" : now > g_TUntil[id] ? "time up" : "?",
+			d, c[2] - me[2], get_distance_f(g_BFetch[b], c), now - g_TAt[id])
 		g_Stat[ST_REACH]++
 		give_up(id, true)
 	}
