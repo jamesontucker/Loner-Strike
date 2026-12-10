@@ -902,7 +902,7 @@ pub fn running_game_dirs() -> Vec<String> {
 
 /// The folder before \hl.exe in a process line or path ("C:\Games\Half-Life\hl.exe -steam"
 /// -> "C:\Games\Half-Life").
-fn game_dir_in(line: &str) -> Option<String> {
+pub(crate) fn game_dir_in(line: &str) -> Option<String> {
     // (ASCII lowercase keeps byte positions the same as the line's)
     let low = line.to_ascii_lowercase();
     let at = low.find("\\hl.exe")?;

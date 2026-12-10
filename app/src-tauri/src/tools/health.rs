@@ -985,6 +985,9 @@ struct Run {
     step: u32,
     steps: u32,
     skill: Option<u8>,
+    /// how the hidden server ended when it closed by itself: {code, signal, log, dumps}
+    /// (career/crash.rs server_exit; a Career night's stop is judged from it)
+    exit: Option<Value>,
 }
 
 impl Run {
@@ -1421,6 +1424,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     }
     let _ = std::fs::remove_file(p.hidden.join("lstrace.csv"));
     let port = free_port()?;
+    let began = now_ms() / 1000;
     let out = std::fs::File::create(&logs[2]).map_err(|e| e.to_string())?;
     update(|r| {
         r.phase = "starting";
@@ -1460,7 +1464,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         if STOP.load(Ordering::SeqCst) {
             break Ended::Stopped;
         }
-        if matches!(child.try_wait(), Ok(Some(_))) {
+        if let Ok(Some(status)) = child.try_wait() {
             // a server that couldn't reach Steam's library as it came up (seen on the first
             // start of a freshly set up one under CrossOver) usually does on a second try
             if playing.is_none() && retry_reason(&tail(&logs[2], 1 << 16), true, started.elapsed(), retries, hang_retries).is_some() {
@@ -1479,6 +1483,9 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 started = Instant::now();
                 continue;
             }
+            // (how it went: its exit, its console's last words, the brain's crash log)
+            let console = tail(&logs[2], 1 << 16);
+            update(|r| r.exit = Some(crate::career::crash::server_exit(&status, gdir, began, &console)));
             break Ended::Closed;
         }
         if last_check.elapsed() >= Duration::from_secs(10) {

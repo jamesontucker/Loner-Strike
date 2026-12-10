@@ -13,6 +13,7 @@ import "./week.css";
 import MoreLinks from "./more/Links";
 import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
+import { StopHistory, StopNote } from "./stops";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -185,6 +186,7 @@ function NightBlock({ n, view, isNext, setView, openTab }: { n: Night; view: Vie
             {t(`week2.${outcomeOf(r)}`, { us: r.score[0], them: r.score[1] })}
           </button>
           <p className="wk-sm wk-dim">{round ? `${round}. ` : ""}{howLine(n)}</p>
+          <StopHistory n={n} compact />
           {outcomeOf(r) === "lost" && r.log.length > 0 ? (
             <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "why", n.id)}>{t("week2.whyLost")}</button>
           ) : r.recording && ON_THIS_COMPUTER ? (
@@ -290,9 +292,9 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
       {n.state === "stopped" && so && soScore && (
         <div className="career-play">
           <p className="career-warn wk-sm">{t("night.stoppedAt", { round: so.log.length, us: soScore[0], them: soScore[1] })}</p>
-          {n.note && <p className="wk-sm wk-dim">{n.note}</p>}
+          <StopNote n={n} hard={fate?.level === "hardcore"} />
           <p className="wk-sm wk-dim">{t("night.goOnNote")}</p>
-          {fate?.level === "hardcore" && (n.how === "play" || n.how === "watch") && <p className="career-warn wk-sm">{t("fate.lastStop")}</p>}
+          {fate?.level === "hardcore" && (n.how === "play" || n.how === "watch") && (fate.stops ?? 0) >= 1 && <p className="career-warn wk-sm">{t("fate.lastStop")}</p>}
           {ways(true)}
           {(fate?.startOver ?? true) ? <button type="button" className="link inline wk-sm" disabled={a.starting} onClick={a.startOver}>{t("night.startOver")}</button> : <p className="wk-sm wk-dim">{t("fate.noStartOver")}</p>}
         </div>

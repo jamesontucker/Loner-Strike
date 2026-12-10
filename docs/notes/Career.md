@@ -123,7 +123,8 @@ Picked on the first page (Relaxed / Standard / Hardcore); consequences.rs.
 - **Hardcore**: as Standard, plus: no export (the menu offers Move to another computer: POST
   /:id/transfer makes the file with a one-time id and locks the career here; careers/transfers.json
   keeps the ids this computer has made or taken, and import refuses one it has seen or a Hardcore
-  file without one); a played night that stops twice is a forfeit (once is a crash); the clan can die
+  file without one); leaving a played night a second time is a forfeit, and a genuine crash never
+  counts as leaving (career/crash.rs, below); the clan can die
   at the turn of a season: last in Open two seasons running, every match week broke with no sponsor,
   or three starters leaving. Warnings show on This week and go to #clan once a season. A dead clan
   shows its memorial (record, best finish, players, moments kept per season in the history) and
@@ -264,6 +265,27 @@ crash change nothing in a normal game:
   night, without the bots' trace; hidden servers record as always.
 - gm_humanbots: a Career player sits in the bot style's skill range by aim (not by its name), and its
   reaction times scale with reflexes (50 as the style has them, 100 a third quicker).
+
+## Crash or quit (career/crash.rs)
+Every stop of a night is judged crash / quit / unknown and kept in the night's `stoplog` (and the
+journal, `what: stop`, with the evidence); the page says it in plain words ("The game crashed. This
+doesn't count as leaving. The night goes on from round 14.") and lists a night's stops on its card
+and result. A crash never counts as leaving; leaving (disconnect, quit, closing the window, leaving
+the server) does; unknown is let go once a night, a second unknown the same night counts.
+- Evidence: gm_scrim's `end` in career_live.json ("left"/"shutdown" on a clean shutdown, "fatal"
+  with the text from FM_Sys_Error); the app's watch of hl.exe (Windows: the exit code from a
+  handle, the engine's Fatal Error box; Linux: /proc CoreDumping, a zombie's status, Proton's
+  winedbg; macOS: CrossOver's winedbg); dumps written during the night (the brain's ls_crash log and
+  crash files, WER AppCrash/AppHang, LocalDumps, Steam dumps, *.mdmp, /tmp/dumps, /var/crash,
+  coredumpctl, macOS DiagnosticReports for wine); engine error lines in qconsole.log after the
+  night's start (not typed `] echo` lines); `night-on.json` in the career folder (written at a
+  night's start, gone at its end) with the app's session (an app run that never closed cleanly: the
+  app crashed) and the boot time (a restart since; Windows' System log 41/6008/1074, the previous
+  boot's journal, macOS's shutdown cause say planned or not); the hidden server's exit status,
+  console and crash log (a skipped night never counts, but is told right).
+- A hard kill (Task Manager, taskkill /F: exit 1; SIGKILL) with no dump, no fatal word and no log
+  line is unknown: it looks like a crash that left nothing behind. An engine error line alone is
+  never a crash (`echo` would fake it; a real fatal error is heard by the game DLL).
 
 ## The page (app/ui/src/views/career)
 `Career.tsx`: first time (start a career), then This week (the nights, Play, tonight's five with
