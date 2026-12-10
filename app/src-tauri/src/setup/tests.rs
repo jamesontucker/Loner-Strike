@@ -523,6 +523,16 @@ fn bots_enabled_in_game_init() {
     assert_eq!(enable_bots("sv_x 1").unwrap(), "sv_x 1\r\nbot_enable \"1\"\r\n");
 }
 
+#[test]
+fn condition_zero_gets_its_hostages() {
+    use crate::setup::core::set_cfg_cvar;
+    let cfg = "// Enables the improve AI for hostages from CS:CZ\r\nhostage_ai_enable \"0\"\r\nmp_hullbounds_sets \"1\"\r\n";
+    assert_eq!(set_cfg_cvar(cfg, "hostage_ai_enable", "1").unwrap(), "// Enables the improve AI for hostages from CS:CZ\r\nhostage_ai_enable \"1\"\r\nmp_hullbounds_sets \"1\"\r\n");
+    assert_eq!(set_cfg_cvar("hostage_ai_enable 1\n", "hostage_ai_enable", "1"), None);
+    assert_eq!(set_cfg_cvar("x 1", "hostage_ai_enable", "1").unwrap(), "x 1\r\nhostage_ai_enable \"1\"\r\n");
+    assert_eq!(set_cfg_cvar("bot_enable 0\n", "hostage_ai_enable", "1").unwrap(), "bot_enable 0\r\nhostage_ai_enable \"1\"\r\n", "another cvar is left alone");
+}
+
 
 /// A full uninstall's cleanup of what the app and the bot brain write outside the record
 #[test]
