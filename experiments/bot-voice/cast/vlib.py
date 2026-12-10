@@ -35,6 +35,7 @@ def tighten(a,sr):
     out=[a[iv[0][0]:iv[0][1]]]
     for (s0,e0),(s1,e1) in zip(iv,iv[1:]): out+=[a[e0:e0+min(s1-e0,int(.2*sr))],a[s1:e1]]
     return np.concatenate(out)
+BATCH=int(os.environ.get("VBATCH","6"))
 HZ={'m':(78,165),'f':(150,262)}
 class Baker:
     def __init__(s):
@@ -55,8 +56,8 @@ class Baker:
                 f=f'{V2}/bake/{name}_{k}.wav'
                 if not done(name) and not os.path.exists(f):
                     it=copy.copy(s.tmpl[0]); r=it.ref_spk_embedding; it.ref_spk_embedding=e.reshape(r.shape).to(r.dtype).to(r.device); todo.append((f,BAKE[lang],lang,it))
-        for i in range(0,len(todo),24):
-            stop(); ch=todo[i:i+24]; torch.manual_seed(seed+i)
+        for i in range(0,len(todo),BATCH):
+            stop(); ch=todo[i:i+BATCH]; torch.manual_seed(seed+i)
             w,sr=s.m.generate_voice_clone(text=[t for _,t,_,_ in ch],language=[l for _,_,l,_ in ch],voice_clone_prompt=[it for _,_,_,it in ch],max_new_tokens=220)
             for (f,_,_,_),x in zip(ch,w): sf.write(f,x,sr)
         out={}

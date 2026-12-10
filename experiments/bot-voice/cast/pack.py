@@ -1,7 +1,7 @@
 # pack.py (PC, CPU): the game's voice pack from the made-ahead lines: lsv-encode (Opus 24 kHz 32 kbps) every
 # picked line of every kept voice, voices.ini (name sex age language id), lines.ini (what bot chat types -> line)
 import os,sys,json,subprocess,shutil; sys.path.insert(0,'F:/ls-tts')
-B='F:/ls-tts'; V2=B+'/out/v2'; OUT=B+'/out/pack/gm_botvoice'; ENC=B+'/lsv-encode.exe'
+B='F:/ls-tts'; V2=B+'/out/v2'; TEST=os.environ.get('PACKTEST')=='1'; OUT=B+('/out/packtest/gm_botvoice' if TEST else '/out/pack/gm_botvoice'); ENC=B+'/lsv-encode.exe'
 import importlib.util; sp=importlib.util.spec_from_file_location('lines',B+'/lines.py'); L=importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
 VO=json.load(open(V2+'/voices.json')); kept=sorted(n for n,v in VO.items() if v.get('keep')); ID={n:i+1 for i,n in enumerate(kept)}
 PH={'fuck':"fuck|fk|fck|fuuck|fuuuck|fuck this",'fuck2':"ah fuck|ahh fuck|ah fk|aah fuck",'noway':"no way|no wayy|noway",
@@ -49,7 +49,7 @@ for old,meta in hist.items():
     ret.append(f'{old} {best}')
 open(f'{OUT}/retired.ini','w').write('; old new: voices an older pack had, and the closest voice now (by fingerprint)\n'+'\n'.join(ret)+'\n')
 for n in now: hist[n]=dict(sex=VO[n]['sex'],age=VO[n]['age'],lang=VO[n]['lang'])
-json.dump(hist,open(H,'w'))
+if not TEST: json.dump(hist,open(H,'w'))
 size=sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(OUT) for f in fs); nfiles=sum(len(fs) for _,_,fs in os.walk(OUT))
 print('voices',len(rows),'clips',len(jobs)-len(bad),'failed',len(bad),'pack %.1f MB'%(size/2**20),'files',nfiles)
 if bad: print('\n'.join(bad[:20]))

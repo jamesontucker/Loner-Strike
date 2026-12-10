@@ -18,8 +18,10 @@ MOOD={'fuck':"Frustrated, a short outburst.",'fuck2':"Annoyed, under the breath.
 'thanks':"Casual, a little quiet.",'gg':"Relaxed and friendly.",'backup':"Urgent, a bit stressed.",
 'n_fuck':"Frustrated, a short outburst.",'n_dude':"Exasperated, disbelieving."}
 NNO={'German':"Firm, annoyed.",'Russian':"Resigned, it's over.",'Portuguese':"Happy, impressed.",'French':"Impressed, friendly.",'Spanish':"Dismissive.",'Italian':"Impressed, friendly."}
-N=4; BS=25; KEEP=json.load(open(V2+'/voices.json')); FP=torch.load(V2+'/fp.pt')
+N=4; BS=int(os.environ.get("VBATCH5","10")); KEEP=json.load(open(V2+'/voices.json')); FP=torch.load(V2+'/fp.pt')
 first=['dad','ozzy','mel','kai']; names=[n for n in first if KEEP.get(n,{}).get('keep')]+sorted([n for n,v in KEEP.items() if v.get('keep') and n not in first],key=lambda n:(KEEP[n]['kind']!='blend',n))
+FILL=os.path.basename(sys.argv[0]).startswith('phase5fill')
+ALT={'bombdown':"the bomb's down.",'defusing':"I'm defusing.",'hesone':"he's one hp.",'twoa':"two on A.",'laugh':"ha ha ha ha."}
 if len(sys.argv)>1: names=[n for n in names if n in sys.argv[1].split(',')]
 stop()
 from qwen_tts import Qwen3TTSModel
@@ -34,11 +36,17 @@ def say(xv,items,seed):
 syl=lambda t:sum(max(1,len(re.findall(r'[aeiouyäöüéèàáíóúãõâêôœ]+',w))) for w in re.findall(r"[^\W\d_']+",t.lower()))
 for vn in names:
     v=KEEP[vn]; D=f'{V2}/lines/{vn}'
-    if os.path.exists(D+'/picks.json'): continue
-    os.makedirs(D,exist_ok=True); lang=v['lang']; ref=v['feat']; sex=v['sex']
+    lang=v['lang']; ref=v['feat']; sex=v['sex']
     todo=[(i,t,c,'English',MOOD[i]) for i,t,c in L.ALL]+[(i,t,1,lang,MOOD.get(i) or NNO[lang]) for i,t in L.NATIVE.get(lang,[])]
     best={}; tries={}
-    for rnd in range(3):
+    if FILL:
+        if not os.path.exists(D+'/picks.json'): continue
+        old=json.load(open(D+'/picks.json',encoding='utf-8'))
+        if not old['missing'] or old.get('filled'): continue
+        miss=set(old['missing']); todo=[(i,ALT.get(i,t),c,lg,m) for i,t,c,lg,m in todo if i in miss]
+    elif os.path.exists(D+'/picks.json'): continue
+    os.makedirs(D,exist_ok=True)
+    for rnd in range(6 if FILL else 3):
         left=[x for x in todo if x[0] not in best]
         if not left: break
         jobs=[(x,k) for k in range(N) for x in left]
@@ -58,6 +66,8 @@ for vn in names:
                 if lid not in best or sc<best[lid][0]: best[lid]=(sc,a,h,round(d,2))
     for lid,(sc,a,h,d) in best.items(): sf.write(f'{D}/{lid}.wav',a,24000)
     miss=[x[0] for x in todo if x[0] not in best]
-    json.dump(dict(picked={k:dict(score=round(b[0],2),heard=b[2],sec=b[3]) for k,b in best.items()},missing=miss,tries=tries),open(D+'/picks.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+    pk={k:dict(score=round(b[0],2),heard=b[2],sec=b[3]) for k,b in best.items()}
+    if FILL: pk={**old['picked'],**pk}; tries={k:old['tries'].get(k,0)+tries.get(k,0) for k in set(old['tries'])|set(tries)}
+    json.dump(dict(picked=pk,missing=miss,tries=tries,filled=FILL),open(D+'/picks.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
     print(vn,lang,sex,'lines',len(best),'/',len(todo),'missing',miss,flush=True)
-print('PHASE5W DONE')
+print('PHASE5F DONE' if FILL else 'PHASE5W DONE')

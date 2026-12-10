@@ -23,7 +23,9 @@ for s in 'mf':
     H=sorted(S,key=lambda k:FT[k]['hz']); t=len(H)//3; D=mean(H[:t])-mean(H[-t:])
     AX[s]=dict(A=A,gap=float(gap),D=D)
     print(s,'young',len(Y),'old',len(Ol),'|A| %.2f for %.0f years, |D| %.2f (%.0f vs %.0f Hz)'%(A.norm(),gap,D.norm(),np.mean([FT[k]['hz'] for k in H[:t]]),np.mean([FT[k]['hz'] for k in H[-t:]])),flush=True)
-torch.save(dict(MU=MU,AX=AX),V2+'/space.pt')
+# (frozen after the first run: new originals must not move the centers the kept voices were judged by)
+if os.path.exists(V2+'/space.pt'): SPc=torch.load(V2+'/space.pt'); MU,AX=SPc['MU'],SPc['AX']
+else: torch.save(dict(MU=MU,AX=AX),V2+'/space.pt')
 # the cast so far: the 54 baked blends (pairs.json), then women's blends
 P=json.load(open(O+'/pairs.json')); BK=torch.load(O+'/baked2.pt')
 VO=json.load(open(V2+'/voices.json')) if os.path.exists(V2+'/voices.json') else {}
@@ -33,26 +35,28 @@ for name,a,b,sex,lang,age in P:
     if name in BK and name not in VO:
         VO[name]=dict(kind='blend',src=[a,b],sex=sex,lang=lang,age=age,feat=goofy.feats(*sf.read(f'{O}/bake2/{name}.wav')),bake=f'{O}/bake2/{name}.wav'); FP[name]=BK[name].ravel().float()
 save()
-W=[k for k in ok if C[k]['sex']=='f']; done={tuple(sorted(v['src'])) for v in VO.values() if v['kind']=='blend'}
-cands=sorted([(abs(C[a]['age']-C[b]['age']),a,b) for i,a in enumerate(W) for b in W[i+1:] if C[a]['lang']==C[b]['lang'] and abs(C[a]['age']-C[b]['age'])<=12 and tuple(sorted((a,b))) not in done])
-print('women blend candidates',len(cands),flush=True)
+done={tuple(sorted(v['src'])) for v in VO.values() if v['kind']=='blend'}; tried=set(json.load(open(V2+'/tried.json'))) if os.path.exists(V2+'/tried.json') else set()
+# new blends: women (any pair), men only with a new original in it (the old men's pairs are pairs.json)
+cands=sorted([(abs(C[a]['age']-C[b]['age']),a,b) for sx in 'fm' for W in [[k for k in ok if C[k]['sex']==sx]] for i,a in enumerate(W) for b in W[i+1:] if C[a]['lang']==C[b]['lang'] and abs(C[a]['age']-C[b]['age'])<=12 and tuple(sorted((a,b))) not in done and (sx=='f' or a in NW or b in NW) and f'{a}{b}' not in tried])
+print('new blend candidates',len(cands),flush=True)
 def fits(e,sex,skip=()):
     w=[csim(e,FP[n],MU[sex]) for n,v in VO.items() if v['sex']==sex and v.get('keep',True) and n not in skip]
     return (max(w) if w else -1)
 jobs=[]
 for _,a,b in cands:
-    name=f'w{a}{b}'
+    sx=C[a]['sex']; name=f'{"w" if sx=="f" else "n"}{a}{b}'
     if name in VO: continue
-    e=blend(X[a],X[b]); s=fits(e,'f')
+    e=blend(X[a],X[b]); s=fits(e,sx); tried.add(f'{a}{b}')
     if s>LIM+0.03: print('skip',name,'too close %.2f'%s,flush=True); continue
-    jobs.append((name,e,C[a]['lang'],'f',None,a,b))
+    jobs.append((name,e,C[a]['lang'],sx,None,a,b))
+json.dump(sorted(tried),open(V2+'/tried.json','w'))
 for i in range(0,len(jobs),8):
     ch=jobs[i:i+8]; R=bk.bake_many([j[:5] for j in ch])
     for name,e,lang,sex,_,a,b in ch:
         r=R[name]
         if not r: print('bake',name,'no clean take',flush=True); continue
-        fp,ft=r; s=fits(fp,'f')
-        VO[name]=dict(kind='blend',src=[a,b],sex='f',lang=lang,age=round((C[a]['age']+C[b]['age'])/2),feat=ft,bake=f'{V2}/bake/{name}.wav',keep=s<=LIM,near=round(s,3))
+        fp,ft=r; s=fits(fp,sex)
+        VO[name]=dict(kind='blend',src=[a,b],sex=sex,lang=lang,age=round((C[a]['age']+C[b]['age'])/2),feat=ft,bake=f'{V2}/bake/{name}.wav',keep=s<=LIM,near=round(s,3))
         FP[name]=fp.ravel().float(); save(); print('bake',name,lang,VO[name]['age'],'nearest %.2f'%s,'KEEP' if s<=LIM else 'too close',flush=True)
 # the 54 older blends: greedy, the fake-round four first
 order=['dad','ozzy','mel','kai']+[p[0] for p in P if p[0] not in ('dad','ozzy','mel','kai')]

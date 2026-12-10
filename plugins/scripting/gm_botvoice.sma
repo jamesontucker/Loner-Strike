@@ -52,7 +52,7 @@ new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "Frenc
 // gm_people's regions (people.ini order) -> the language a bot from there speaks with friends
 new const REGIONS[][] = { "us","uk","de","se","pl","ru","br","fr","nl","es","au","fi","dk","lv","tr","ua","cn","ro","bg","rs","hr","cz","sk","hu","lt","it","pt","kz","az","uz","vn","id","mn","gr","ee","by","ph","my","tw","jp","kr" }
 // gm_people's ages: kid teen adult old -> the voices' ages that fit
-new const AGE_LO[] = { 17, 18, 22, 40 }
+new const AGE_LO[] = { 16, 17, 22, 40 }
 new const AGE_HI[] = { 21, 24, 41, 66 }
 
 new g_Dir[128]
