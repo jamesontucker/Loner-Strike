@@ -2248,7 +2248,7 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     }
     story::after_night(c, n, &o);
     // (your caller on how you took his calls: role.rs)
-    if o.how == "play" {
+    if o.how == "play" || o.how == "coop" {
         role::after_night(c, n, &o);
     }
     // (practice: tonight's plans better known; a week's unused ones fade; a scrim partner learns yours)
