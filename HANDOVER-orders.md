@@ -98,3 +98,45 @@ Mac-side scripts (t5.sh, tn.sh, fair.sh, ab.sh, rp*.sh...): ~/loner-strike-sim/i
   (two binaries, app picks Vulkan when vulkan-1.dll + ready line says gpu, CPU fallback per session, shown in AI & voice).
 - Mac Metal ls-intent build: only when FL Studio (OsxFL) isn't running, the heavy-lock is free and disk allows (macslots/RULES.md).
 - PC process handling: only this agent's processes, by port (pc\killmine.ps1, pc\primine.ps1): 27499 ls-intent, 27496 llama-server.
+
+## Update 2026-12-09 15:50 (full state for a fresh agent)
+Small model = RUN 6 (confirmed): F:\ls-orders\loner-orders-small-2-Q4_K_M.gguf (= F:\ls-train2\run6\q4.gguf),
+sha256 99dd0851901ffb420056588473dd806029fba21876ed872e91d75fbae03a596a, 396,704,608 bytes; orders.rs SMALL (e0c17d5de),
+SMALL.wait 1.5 (619ad1cd1). Not uploaded to dl.lonerstrike.com (user's OK at release prep); integration installs point
+LONER_STRIKE_ORDERS_MODEL at the staged file. Idle-GPU retest on cut 9dec096ca: CPU 128/131/132, Vulkan 132/132/130, 0 false.
+Run 3 (small-1) stays on disk.
+
+intent-120 commits since 84da8fa51 (all local, none pushed, merge cleanly into test-120):
+216157078 language guard | 8182e21ae grenade damage | ddf219e81+cc53bbf67 sure orders never swallowed, cant lines |
+b3d20bf6c ls-intent 2 s read, --gpu, vulkan feature | 9fa157a1f back-off 10 s + probe | 63fcb0d53 names (tags, everyday
+parts, veto same-line, g_NoNames) | e0c17d5de run 6 | 619ad1cd1 wait 1.5 | 2e3fc45f7 ready line gpu/cpu |
+460048457 bomb: freeze drop at feet + instant acks, order-word names need "@x"/"x," | 3ed09582d fetch when wanted+missing,
+replay guard | 0100d3540 Vulkan/Metal packaging (Windows ls-intent-vk, Mac --features metal, AI & voice "Running on ...") |
+e2346fa95 Linux Vulkan (ubuntu:22.04 Docker build -> build/linux-vk, release.yml artifact, libvulkan.so.1 check).
+In cuts: up to 3ed09582d (test-120 9dec096ca). Next cut: 0100d3540 (+ e2346fa95 after its test).
+banter-120 (mine): c99d7a328, 3f4b208cd; AI Conversation agent's 958fc5a13 (chat model out of orders; bars with it on:
+130/128/131, 0 chat-model orders).
+
+Risky bot names (roster regular_names.ini): names that are only order/everyday words need "@name" or "name," now
+(Flash, Sniper, follow me, where is bomb, ...); clan tags without brackets and "the real X"/"not X" are handled.
+List: ~/loner-strike-sim/intent2/risky-names.json.
+
+Untested: orders.rs/OrderFiles.tsx of 0100d3540, 3ed09582d (no Rust/UI build on the Mac; integration build compiles and
+must look at the AI & voice tab); e2346fa95 entirely: build with `./scripts/build-voice-agent.sh` on the Mac's Docker when
+macslots/RULES.md allows (heavy-lock, no FL Studio/hl.exe, disk >= 3 GB, clean Docker volumes loner-strike-vk-* after), then
+on testbench_ubuntu (Vulkan loader, no GPU): ls-intent-vk must start, print "(cpu)" in its ready line, answer like the CPU
+build; keep build tools off the bench. Mac Metal ls-intent: same Mac rules.
+
+Vulkan (PC RTX 2080 Ti, run 6): 32 ms median / 65 ms p95 per answer (CPU 330/605), +573 MB VRAM, burst GPU busy ~47%;
+one 8.6 s stall seen once in 1,800 answers (not reproduced); 587/600 same order line, no correctness flips. The Vulkan
+build uses the GPU even with --gpu 0, so the CPU fallback is the separate binary. SDK 1.4.363.1 at C:\VulkanSDK on the PC
+(user-approved); build: F:\ls-train2\pc\buildvk2.ps1 -> F:\ls-train2\t-vk\release\ls-intent.exe; tests pc\gputest.py.
+
+PC GPU: run17 (big model, Qwen3-1.7B on train6) is HELD (F:\ls-train2\STOP5C; coordinator: voice lines first, not needed for
+2.0). chain5g.ps1 is waiting for GO_RUN17 and will stop at STOP5C. To run it later: delete STOP5C, start chain5g (go5g.ps1).
+GPU lock protocol (with the voice agent a9c197ea4adb80209): F:\gpu-lock created atomically (CreateNew), one line owner/job/
+start; holder uses the GPU; F:\gpu-want asks the voice agent to yield (it stops within ~30 s); chain5g takes/returns the lock.
+PC processes: only mine, by port (pc\killmine.ps1 / primine.ps1: 27499 ls-intent, 27496 llama-server).
+Stash note: my WIP stash 1b866159f is kept as local branch intent-120-wip-20261209-0642 (superseded; the hook blocks
+stash drop, someone may drop it by SHA).
+Bench scripts (Mac side): ~/loner-strike-sim/intent2/bench-scripts (fix S= paths); results rep-*.out in intent2/.
