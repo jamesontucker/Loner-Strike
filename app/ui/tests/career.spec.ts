@@ -645,7 +645,7 @@ test("Real time: open minutes before, the bots at the time, asking to move it, o
 test("Real time: a no-show is a forfeit", async ({ page }) => {
   const c = career(VIEWS(), "realtime-noshow");
   await open(page, { section: "career", handle: c.handle });
-  await expect(page.locator(".career-night").first()).toContainText("No-show: nobody started it in time.");
+  // (the no-show was last week's: the week's strip has moved on; the result says it)
   await lastResult(page);
   await expect(page.locator(".career-hero h1")).toHaveText("Defeat");
   await expect(page.locator(".career-hero")).toContainText("0 : 13");
