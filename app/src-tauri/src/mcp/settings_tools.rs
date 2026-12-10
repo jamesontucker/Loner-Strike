@@ -25,7 +25,7 @@ pub fn specs() -> Vec<Spec> {
                 "values": {"type": "boolean", "description": "Also each setting's value: saved for the next game, and live when a game is running"},
                 "server": server_prop(),
             }), &[]),
-            description: "Every setting the Game Mode Menu and the Bots, Rules and Fun pages offer (gamemodes.sma's table: bot style, difficulty, AI chat and bots' language, Rules, Fun, and the modes' own: gm_ze_*, gm_jb_*, gm_race_*, gm_gg_*, zp_*, ...): cvar, name, page, choices (value and label), scope (every mode, per mode, or live only), which modes have it, and a one-line description. Set one with settings_set." },
+            description: "Every setting the Game Mode Menu and the Bots, Rules and Fun pages offer (gamemodes.sma's table: bot style, difficulty, AI chat and bots' language, Rules, Fun, and the modes' own: gm_ze_*, gm_jb_*, gm_race_*, gm_gg_*, zp_*, ...): cvar, name, page, choices (value and label), scope (every mode, per mode, or live only), which modes have it, a one-line description, and, in a list of 40 or fewer, the page's own note when it has one (e.g. gm_hostage_ai: Condition Zero or classic hostages, from the next map; gm_trail: the plan trail on the floor, which each player can still switch with /trail). Set one with settings_set." },
         Spec { name: "settings_set", title: "Game settings: set", kind: Change,
             schema: || obj(json!({
                 "cvar": {"type": "string", "description": "A setting from settings_list"},
@@ -83,6 +83,17 @@ fn about(d: &Def, modes: &Option<Vec<String>>) -> String {
     out
 }
 
+/// The most settings a list shows with their notes.
+const NOTES_UP_TO: usize = 40;
+
+/// The pages' own words about a setting, when they have some (rules.json's notes and info: what
+/// the person reads beside it, e.g. gm_hostage_ai's "takes effect on the next map", gm_trail's /trail).
+pub fn note(cvar: &str) -> Option<String> {
+    static NOTES: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    let v = NOTES.get_or_init(|| serde_json::from_str(include_str!("../../../ui/src/locales/en/rules.json")).unwrap_or_default());
+    ["notes", "info"].iter().find_map(|k| v[k][cvar].as_str()).map(String::from)
+}
+
 /// The settings agents can see (the hidden rows aren't settings a page shows, except none).
 fn shown() -> impl Iterator<Item = &'static Def> {
     saved::defs().iter().filter(|d| d.cat != saved::CAT_HIDDEN)
@@ -121,9 +132,15 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
                     let fits = words.iter().all(|w| text.contains(w.as_str()))
                         && want_page.is_none_or(|p| p == page(d))
                         && mode.as_ref().is_none_or(|m| modes.as_ref().is_none_or(|ms| ms.contains(m)));
-                    fits.then(|| json!({"cvar": d.cvar, "name": d.name, "page": page(d), "scope": scope(d), "modes": modes.clone().map(Value::from).unwrap_or(json!("all")), "needs": d.flag, "choices": choices(d), "about": about(d, &modes)}))
+                    fits.then(|| json!({"cvar": d.cvar, "name": d.name, "page": page(d), "scope": scope(d), "modes": modes.clone().map(Value::from).unwrap_or(json!("all")), "needs": d.flag, "choices": choices(d), "about": about(d, &modes), "note": note(&d.cvar)}))
                 })
                 .collect();
+            // (the notes only in a short list: the whole table with them would be cut short)
+            if list.len() > NOTES_UP_TO {
+                list.iter_mut().filter_map(Value::as_object_mut).for_each(|o| {
+                    o.remove("note");
+                });
+            }
             if a["values"].as_bool() == Some(true) {
                 let t = target(ctx, a).await?;
                 let q = mode.as_ref().map(|m| format!("?mode={m}")).unwrap_or_default();

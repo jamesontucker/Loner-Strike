@@ -199,6 +199,12 @@ fn remember_code(id: &str, v: &Value) {
     }
 }
 
+/// Tests: an owner code on the card, as a claim leaves it.
+#[cfg(test)]
+pub(crate) fn seed_owner_code(id: &str, code: &str, expires: u64) {
+    remember_code(id, &json!({"owner_code": code, "expires": expires}));
+}
+
 fn view(id: &str, v: &Value) -> Value {
     let linked = v["owner_linked"].as_bool().unwrap_or(false);
     let code = OWNER_CODES.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(id).cloned()).filter(|(_, e)| *e > now() && !linked);

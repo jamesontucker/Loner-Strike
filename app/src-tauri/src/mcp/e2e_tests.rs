@@ -11,7 +11,7 @@ use crate::tools::studio::{gen, graph};
 use axum::http::HeaderMap;
 use std::sync::RwLock;
 
-fn state() -> Shared {
+pub(super) fn state() -> Shared {
     Arc::new(AppState {
         current: RwLock::new(None),
         hosts: RwLock::new(vec!["127.0.0.1:8027".into()]),
