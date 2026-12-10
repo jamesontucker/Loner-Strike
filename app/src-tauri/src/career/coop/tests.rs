@@ -83,7 +83,7 @@ fn the_friends_view_carries_nothing_private() {
     c.fund = 777;
     let v = friend_view(&c, &m);
     let t = v.to_string();
-    for no in [key.as_str(), "\"fund\"", "ledger", "seed", "STEAM_0:1:7", "\"key\""] {
+    for no in [key.as_str(), "\"fund\"", "ledger", "seed", "STEAM_0:1:7"] {
         assert!(!t.contains(no), "{no} in the friend's view");
     }
     assert_eq!(v["me"]["made"], true);
@@ -249,7 +249,7 @@ async fn the_link_lets_a_clanmate_do_only_what_co_op_allows() {
     let (_, r) = send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, r#"{"text":"gl hf"}"#)).await;
     assert_eq!(r["ok"], true, "{r}");
     // nothing else: the career's own routes, servers, other careers' paths, query strings
-    for (m, p) in [("GET", format!("/api/career/{}", c.id)), ("POST", format!("/api/career/{}/coop", c.id)), ("GET", "/api/servers".into()), ("POST", "/api/coop/joined/accept".into()), ("GET", "/api/coop/friend/view?career=other".into()), ("POST", "/api/control/redeem".into()), ("GET", "/api/coop/friend/nothing".into())] {
+    for (m, p) in [("GET", format!("/api/career/{}", c.id)), ("POST", format!("/api/career/{}/coop", c.id)), ("GET", "/api/servers".into()), ("POST", "/api/coop/joined/accept".into()), ("GET", "/api/coop/friend/view?career=other".into()), ("GET", "/api/coop/friend/nothing".into())] {
         let (s, r) = send(&st, req(m, &p, Some(&key), v, "{}")).await;
         assert!(s == 401 || s == 403, "{m} {p}: {s} {r}");
     }

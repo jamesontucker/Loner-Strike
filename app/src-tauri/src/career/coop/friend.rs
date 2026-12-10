@@ -436,7 +436,7 @@ async fn api_accept(State(st): State<Shared>, headers: HeaderMap, on: On, Json(r
         if r.peek {
             return peek(&r.invite).map_or_else(err, ok);
         }
-        let steam = crate::servers::client(&st).and_then(|c| crate::steam::own_steamid(Some(&c.hl))).or_else(|| crate::steam::own_steamid(None)).unwrap_or_default();
+        let steam = crate::servers::client(&st).and_then(|c| crate::steam::own_steamid(Some(c.hl.as_path()))).or_else(|| crate::steam::own_steamid(None)).unwrap_or_default();
         let name = if r.name.trim().is_empty() { crate::steam::player_name().unwrap_or_default() } else { r.name.clone() };
         match accept(&r.invite, &name, &steam) {
             Ok(j) => ok(json!({"ok": true, "joined": public(&j)})),
