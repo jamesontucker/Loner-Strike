@@ -25,12 +25,14 @@ import LockerTab from "./LockerTab";
 import ClanTab from "./ClanTab";
 import SettingsTab from "./SettingsTab";
 import OverlayTab from "./OverlayTab";
+import MorePage from "./more/MorePage";
+import { isMore, parentTab, MORE_PAGES } from "./more/pages";
 import "./career.css";
 
 /** the clan's rooms, in the evening's order (UX-REVIEW: Week first) */
 export const TABS: Tab[] = ["week", "team", "league", "practice", "scouting", "locker", "clan"];
 /** pages reached from a tab or the top bar, not in the strip */
-const PAGES: Tab[] = ["result", "settings", "overlay", "tryouts", "night", "why"];
+const PAGES: Tab[] = ["result", "settings", "overlay", "tryouts", "night", "why", ...(Object.keys(MORE_PAGES) as Tab[])];
 
 function saved(key: string, fallback: string) {
   try {
@@ -241,6 +243,7 @@ export default function Career() {
       {shown === "result" && <ResultPage view={view} setView={setView} openTab={setTab} />}
       {shown === "night" && <MatchNightPage view={view} setView={setView} openTab={setTab} />}
       {shown === "why" && <WhyLost view={view} setView={setView} openTab={setTab} />}
+      {isMore(shown) && <MorePage page={shown} view={view} setView={setView} openTab={setTab} />}
       {fundOpen && view.money && (
         <Sheet label={t("header.fund")} onClose={() => setFundOpen(false)} className="sheet career-fund-sheet">
           <Fund view={view} setView={setView} onClose={() => setFundOpen(false)} />
@@ -276,7 +279,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
       </button>
       {!bare && <nav className="career-tabs" role="tablist" aria-label={t("tabs.label")} onKeyDown={(e) => {
         // the tabs pattern: arrows, Home and End move between the tabs
-        const i = tabs.indexOf(tab);
+        const i = tabs.indexOf(parentTab(tab) as Tab);
         const to = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
         if (to < 0 || i < 0) return;
         e.preventDefault();
@@ -285,7 +288,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
         requestAnimationFrame(() => nav.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus());
       }}>
         {tabs.map((id) => (
-          <button key={id} type="button" role="tab" aria-selected={tab === id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
+          <button key={id} type="button" role="tab" aria-selected={parentTab(tab) === id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
             {t(`tabs.${id}`)}
             {id === "locker" && view.waiting > 0 && <span className="count" title={t("night.waitingAnswers", { count: view.waiting })} aria-label={t("night.waitingAnswers", { count: view.waiting })}>{view.waiting}</span>}
           </button>
@@ -316,7 +319,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
         )}
         <span className="career-util">
           <button type="button" aria-pressed={tab === "overlay"} onClick={() => setTab("overlay")}>{t("tabs.overlay")}</button>
-          <button type="button" aria-pressed={tab === "settings"} onClick={() => setTab("settings")}>{t("tabs.settings")}</button>
+          <button type="button" aria-pressed={parentTab(tab) === "settings"} onClick={() => setTab("settings")}>{t("tabs.settings")}</button>
         </span>
       </div>}
     </header>

@@ -141,12 +141,13 @@ pub fn set_custom(c: &mut Career, v: &Value) -> Result<(), String> {
     }
     m.insert("blocks".into(), json!(blocks));
     m.insert("welcome".into(), json!(clean(v["welcome"].as_str().unwrap_or(""), 600)));
-    // (the MP3 player: the file only comes from the upload; never plays unless asked)
+    // (the MP3 player: the file only comes from the upload; never plays unless asked; "lofi": the
+    // page's live 2004 web radio effect, on by default, the file is never re-encoded)
     let old = c.extra.get("site").and_then(|s| s.get("custom")).and_then(|x| x.get("music")).cloned().unwrap_or(json!({}));
     let mu = &v["music"];
     m.insert(
         "music".into(),
-        json!({"file": old["file"].clone(), "title": old["title"].clone(), "on": mu["on"].as_bool().unwrap_or(false), "autoplay": mu["autoplay"].as_bool().unwrap_or(false), "volume": mu["volume"].as_u64().unwrap_or(30).min(100)}),
+        json!({"file": old["file"].clone(), "title": old["title"].clone(), "on": mu["on"].as_bool().unwrap_or(false), "autoplay": mu["autoplay"].as_bool().unwrap_or(false), "lofi": mu["lofi"].as_bool().unwrap_or(true), "volume": mu["volume"].as_u64().unwrap_or(30).min(100)}),
     );
     if let Some(img) = c.extra.get("site").and_then(|s| s.get("custom")).and_then(|x| x.get("image")).cloned().filter(|_| !m.contains_key("image")) {
         m.insert("image".into(), img);
@@ -366,6 +367,7 @@ mod tests {
         set_custom(&mut c, &json!({"music": {"on": true}})).unwrap();
         assert_eq!(view(&c)["custom"]["music"]["file"], json!("music.mp3"));
         assert_eq!(view(&c)["custom"]["music"]["autoplay"], json!(false), "autoplay off by default");
+        assert_eq!(view(&c)["custom"]["music"]["lofi"], json!(true), "the 2004 web radio effect on by default");
         assert!(file_path(&dir, "music.mp3").is_some() && file_path(&dir, "../career.json").is_none());
         remove_file(&mut c, &dir, "music").unwrap();
         assert!(file_path(&dir, "music.mp3").is_none());

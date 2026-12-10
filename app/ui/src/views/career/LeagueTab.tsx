@@ -14,6 +14,7 @@ import { failed, type Career as CareerData, type Fail, type Fixture, type Memori
 import { WORLD } from "./worldmap";
 import stageArt from "./league-stage.webp";
 import "./league.css";
+import MoreLinks from "./more/Links";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -306,6 +307,7 @@ export function League({ view, setView, openTab }: TabProps) {
   const there = [...c.others].filter((o) => (CONTINENT[o.region] ?? "") === sel && sel !== home);
   return (
     <div className="stack career-league lg">
+      <MoreLinks view={view} openTab={openTab} tab="league" />
       {view.era?.finale && <Finale view={view} setView={setView} />}
       {view.era?.legacy && <Legacy l={view.era.legacy} />}
       {view.takeover?.goal && (

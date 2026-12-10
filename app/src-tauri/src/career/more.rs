@@ -305,6 +305,36 @@ mod tests {
         ours_asked
     }
 
+    /// The Playwright fixtures for the Career additions' screens (app/ui/tests/fixtures/career/more-*.json):
+    /// real views from seasons played with the quick model. `cargo test career_more_fixtures -- --ignored`
+    #[test]
+    #[ignore]
+    fn career_more_fixtures() {
+        let out = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/tests/fixtures/career");
+        std::fs::create_dir_all(&out).unwrap();
+        let put = |name: &str, v: Value| std::fs::write(out.join(format!("{name}.json")), serde_json::to_string_pretty(&v).unwrap() + "\n").unwrap();
+        let fresh = cr::new_career("c-20430-m1", "cstrike", 1_765_000_000);
+        put("more-fresh", cr::view(&fresh, None));
+        // a Full world on Lots, half a season in, with the clan's own MP3 on the site
+        let mut f = cr::new_career("c-20430-m2", "cstrike", 1_765_000_000);
+        events::set_world(&mut f, "full", &serde_json::Map::new()).unwrap();
+        events::set(&mut f, "lots", &[]).unwrap();
+        f.fund = 120;
+        play_season(&mut f, 9);
+        let dir = std::env::temp_dir().join(format!("ls-more-fixtures-{}", std::process::id()));
+        cr::site::save_file(&mut f, &dir, "music", "Dust2 Anthem (bH remix).mp3", b"ID3\x03\x00fixture").unwrap();
+        cr::site::set_custom(&mut f, &json!({"theme": "camo", "title": "", "slogan": "", "music": {"on": true}})).unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
+        put("more-full", cr::view(&f, None));
+        // a Focused world (core only) and a Custom world
+        let mut fo = cr::new_career("c-20430-m3", "cstrike", 1_765_000_000);
+        events::set_world(&mut fo, "focused", &serde_json::Map::new()).unwrap();
+        put("more-focused", cr::view(&fo, None));
+        let mut cw = cr::new_career("c-20430-m4", "cstrike", 1_765_000_000);
+        cw.extra.insert("customWorld".into(), json!(true));
+        put("more-custom", cr::view(&cw, None));
+    }
+
     #[test]
     fn rest_nights_are_in_the_calendar_and_never_a_wait() {
         let mut c = cr::new_career("more1", "cstrike", 1);

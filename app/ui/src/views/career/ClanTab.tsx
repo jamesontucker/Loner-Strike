@@ -13,6 +13,7 @@ import { failed, type Fail, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import wall from "./stage-wall.webp";
 import "./clan.css";
+import MoreLinks from "./more/Links";
 
 /** the ways to wear a tag the tab offers (tryouts.rs TAG_STYLES: the mockup's six) */
 export const WEAR = ["[tag]", "tag|", "-=tag=-", "tag.", "{tag}", "~tag~"];
@@ -24,7 +25,7 @@ const SCORES = [14, 22, 31, 11, 17];
 
 type Body = { logo?: Logo; tagStyle?: string; logoOnPlayers?: boolean; name?: string; tag?: string };
 
-export default function ClanTab({ view, setView }: TabProps) {
+export default function ClanTab({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
   const toast = useToast();
   const c = view.career;
@@ -116,6 +117,7 @@ export default function ClanTab({ view, setView }: TabProps) {
 
   return (
     <section className="clan2" aria-label={t("clan2.title")}>
+      <MoreLinks view={view} openTab={openTab} tab="clan" />
       <div className="clan2-in">
       <Wall logo={logo} tag={shown} name={name} style={style} you={t("clan2.you")} five={five.map((p) => p.name)} board={t("clan2.board")} score={t("clan2.score")} id={id} />
       <div className="clan2-mk">

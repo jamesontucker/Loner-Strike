@@ -9,6 +9,7 @@ import { diskSize } from "./Careers";
 import { failed, type Fail, type Summary, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
+import MoreLinks from "./more/Links";
 
 const ALL_KEEP = 200;
 const ALL_CAP = 20000;
@@ -18,6 +19,7 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
   return (
     <div className="rooms-settings">
+      <MoreLinks view={view} openTab={openTab} tab="settings" />
       <header className="rooms-hdr">
         <div>
           <h1>{t("rooms.settings.title")}</h1>

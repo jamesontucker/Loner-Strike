@@ -14,6 +14,7 @@ import type { TabProps } from "./tabProps";
 import { failed, STATS, type Career, type Fail, type Player, type View } from "./types";
 import type { Heads, StagePerson } from "./Lineup3D";
 import "./team.css";
+import MoreLinks from "./more/Links";
 
 const YOU = "you";
 /** left to right on the stage, as the mockup stands them: the anchor in the middle */
@@ -240,6 +241,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
 
   return (
     <div className="team-tab">
+      <MoreLinks view={view} openTab={openTab} tab="team" />
       <section ref={stageRef} className={`team-stage${drawn ? " drawn" : ""}`} aria-label={t("team2.stage")}>
         {!drawn && (
           <div className="team-wall" aria-hidden="true">

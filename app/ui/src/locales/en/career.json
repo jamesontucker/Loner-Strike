@@ -1,5 +1,6 @@
 {
   "title": "Career",
+  "moreSite": {},
   "subtitle": "Run a CS clan, 2003-2007",
   "first": {
     "title": "Career",
@@ -1145,6 +1146,7 @@
     "fall": "Fall",
     "winter": "Winter"
   },
+  "moreLeague": {},
   "ladder": {
     "divisions": {
       "open": "Open",
@@ -2893,5 +2895,23 @@
         "yourClaim": "You called them cheaters"
       }
     }
-  }
+  },
+  "moreLinks": {
+    "label": "More",
+    "m-site": "Your website",
+    "m-cabinet": "Trophy cabinet",
+    "m-gear": "Gear shop",
+    "m-forum": "Forum and news",
+    "m-rivals": "Rivals",
+    "m-claim": "Cheating claim",
+    "m-cup": "Weekend cup",
+    "m-hltv": "HLTV viewers",
+    "m-life": "Real life",
+    "m-transfers": "Transfers",
+    "m-make": "Make a player",
+    "m-pickup": "#pickup",
+    "m-world": "Living world and events",
+    "back": "Back"
+  },
+  "morePeople": {}
 }

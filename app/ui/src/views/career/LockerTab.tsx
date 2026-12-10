@@ -11,9 +11,15 @@ import { clockOf, formWord, gk, memoryText, Mood, nickOf, slug } from "./parts";
 import { CHOICES, failed, type Career as CareerData, type Fail, type Message, type Player, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
+import MoreLinks from "./more/Links";
 
-export default function LockerTab({ view, setView }: TabProps) {
-  return <Locker c={view.career} setView={setView} talk={!!view.talk} />;
+export default function LockerTab({ view, setView, openTab }: TabProps) {
+  return (
+    <>
+      <MoreLinks view={view} openTab={openTab} tab="locker" />
+      <Locker c={view.career} setView={setView} talk={!!view.talk} />
+    </>
+  );
 }
 
 /** the mockup's nick colors: one per person, from their id */

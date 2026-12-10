@@ -5,9 +5,10 @@ import { fmtDate, hasText, tr, useT } from "../../i18n";
 import { BusyButton, Info, SectionHead, useConfirm, useToast } from "../../ui";
 import { failed, STATS, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type View } from "./types";
 import "./career.css";
+import type { MoreTab } from "./more/pages";
 
 
-export type Tab = "tryouts" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why";
+export type Tab = "tryouts" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | MoreTab;
 
 export type StartWith = NewClan | { roster: string } | { takeover: string };
 export type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };

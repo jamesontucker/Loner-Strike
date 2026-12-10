@@ -10,6 +10,7 @@ import type { TabProps } from "./tabProps";
 import type { Career as CareerData, Clock, Fate, Night, RoleView, View } from "./types";
 import { clanName, clanOf, feed, goTo, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, type Day, type DayItem } from "./weekKit";
 import "./week.css";
+import MoreLinks from "./more/Links";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -23,6 +24,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
   const realtime = view.clock?.pace === "realtime";
   return (
     <div className="wk-page wk-week">
+      <MoreLinks view={view} openTab={openTab} tab="week" />
       <section className="wk-hdr">
         <div>
           <h2>{t("week2.title")}</h2>
