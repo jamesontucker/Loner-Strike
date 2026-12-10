@@ -160,3 +160,50 @@ test("ux: arrow keys move between the tabs; Practice names the Week's scrim day"
   await page.locator(".career-tabs").getByRole("tab", { name: "Practice" }).click();
   await expect(page.locator(".pr-hdr")).toContainText("Wednesday is a scrim night");
 });
+
+test("security: a hostile crest or tag from a file can't put markup in the page", async ({ page }) => {
+  const evil = (v: Record<string, any>) => {
+    v.career.clan.tag = `x"><img src=x onerror="window.__pwned=1">`;
+    v.career.clan.logo = { sh: 1, pat: 2, sym: 17, c1: `#000"/><img src=x onerror="window.__pwned=2"><rect x="`, c2: "#000000", c3: "#ffffff" };
+    v.career.clan.name = `Evil <img src=x onerror="window.__pwned=3">`;
+    for (const o of v.career.others) o.logo = { sh: `0"/><img src=x onerror="window.__pwned=4">`, pat: 0, sym: 0, c1: "#111111", c2: "#222222", c3: "#333333" };
+    v.career.others[0].tag = `<svg onload="window.__pwned=5">`;
+    return v;
+  };
+  const v = evil(fixture("fresh"));
+  await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+  await open(page, { section: "career", handle: (p) => (p.startsWith("/api/career") ? (p === "/api/career" ? fixture("rooms-list") : v) : undefined) });
+  await expect(page.getByRole("heading", { name: "The week" })).toBeVisible();
+  for (const name of ["League", "Clan", "Team"]) {
+    await page.locator(".career-tabs").getByRole("tab", { name, exact: true }).click();
+    await page.waitForTimeout(700);
+  }
+  expect(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned ?? 0)).toBe(0);
+  expect(await page.locator(".career-crest img, .clan2-wall img, .clan2-grid img, svg img, .career-crest svg[onload]").count()).toBe(0);
+});
+
+test("ux: no game set up: Play, Watch and Skip wait, with the reason and Set up; one Overlay button", async ({ page }) => {
+  const c = career("fresh");
+  await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+  await open(page, { section: "career", handle: c.handle, noCore: true });
+  const now = page.locator(".wk-day.now");
+  await expect(now.locator(".wk-nogame")).toContainText("Set up the game first");
+  await expect(now.getByRole("button", { name: "Set up the game" })).toBeVisible();
+  for (const b of ["Play", "Watch", "Skip"]) await expect(now.getByRole("button", { name: b, exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Overlay", exact: true })).toHaveCount(1);
+  await snap(page, "25-no-game-fixed", false);
+});
+
+test("ux: League settings live in Career settings; the League tab links there", async ({ page }) => {
+  const c = career("league");
+  await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "league")));
+  await open(page, { section: "career", handle: c.handle });
+  await expect(page.getByRole("radiogroup", { name: "Match simulation" })).toHaveCount(0);
+  await expect(page.getByRole("radiogroup", { name: "Rival skill" })).toHaveCount(0);
+  await snap(page, "26-league-fixed");
+  await page.locator(".lg-settings-link").getByRole("button", { name: "League settings" }).click();
+  await expect(page.getByRole("radiogroup", { name: "Match simulation" })).toBeVisible();
+  await expect(page.getByRole("radiogroup", { name: "Rival skill" })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /Pause the league's matches|Resume the league's matches/ })).toBeVisible();
+  await snap(page, "27-settings-league");
+});

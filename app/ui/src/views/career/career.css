@@ -420,3 +420,18 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 /* a person's portrait (models.tsx), wherever it shows: the picture fills the box it's given */
 .career-portrait { display: inline-block; flex: none; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #4a5240, #23281c 75%); }
 .career-portrait img, .career-portrait svg { display: block; width: 100%; height: 100%; }
+
+/* One heading face across Career (UX audit 2): the stencil display, as every tab's own headings.
+   The app-wide SectionHead and the Overlay page used the Counter-Strike logo face. */
+:root { --career-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; }
+.career-league .section-head h2 { font: 800 25px/1 var(--career-head); letter-spacing: .02em; text-transform: none; }
+
+/* Portraits: a soft pulse while drawing, the picture fades in (no grey stand-in figure) */
+.career-portrait[data-state="loading"] { animation: career-pulse 1.4s ease-in-out infinite; }
+.career-portrait[data-state="drawn"] img { animation: career-fade .35s ease-out; }
+@keyframes career-pulse { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+@keyframes career-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .career-portrait[data-state="loading"], .career-portrait[data-state="drawn"] img { animation: none; } }
+/* (on the first-time hero and the League stage the tile itself is see-through: nothing until drawn) */
+.rooms-first-art .career-portrait[data-state="loading"], .lg-stage .career-portrait[data-state="loading"], .rooms-first-art .career-portrait[data-state="none"], .lg-stage .career-portrait[data-state="none"] { background: none; animation: none; }
+.rooms-first-art .career-portrait[data-state="none"] svg, .lg-stage .career-portrait[data-state="none"] svg { display: none; }

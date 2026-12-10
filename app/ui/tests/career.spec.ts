@@ -27,7 +27,8 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     useList: (name: string) => (listName = name),
     handle: (path: string, post: boolean, body: unknown) => {
       if (!path.startsWith("/api/career")) return undefined;
-      if (post) posts.push([path, body]);
+      // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
       if (path === "/api/career") return now === "none" ? { careers: [] } : list();
       if (path.endsWith("/consequences")) {
         const v = structuredClone(views[now]) as { consequences: { level: string; badgeLost: unknown } };
@@ -298,7 +299,9 @@ test("the league: the table, the week's matches and how each was played, the lev
   expect([...weekHeads].sort((x, y) => y - x)).toEqual(weekHeads);
   await expect(page.locator(".career-news li").first()).toBeVisible();
   await shot(page, "league");
-  // the level: Balanced now; Quick posts and shows
+  // the level (Match simulation, in Career settings): Balanced now; Quick posts and shows
+  await expect(page.locator(".lg-settings-link")).toContainText("Match simulation: Balanced.");
+  await page.locator(".lg-settings-link").getByRole("button", { name: "League settings" }).click();
   await expect(page.getByRole("radio", { name: /Balanced/ })).toHaveAttribute("aria-checked", "true");
   await page.getByRole("radio", { name: /Quick/ }).click();
   await expect(page.getByRole("radio", { name: /Quick/ })).toHaveAttribute("aria-checked", "true");
@@ -728,7 +731,7 @@ test("the Men to Women slider goes with the new career", async ({ page }) => {
 test("the league's matches can be paused and resumed", async ({ page }) => {
   const c = career(VIEWS(), "league");
   await open(page, { section: "career", handle: c.handle });
-  await tab(page, "League").click();
+  await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
   await page.getByRole("button", { name: "Pause the league's matches" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/league", { paused: true }]);
@@ -739,7 +742,7 @@ test("the league's matches can be paused and resumed", async ({ page }) => {
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/league", { paused: false }]);
 });
 
-test("Rival skill: picked at the start, changed later in League", async ({ page }) => {
+test("Rival skill: picked at the start, changed later in Career settings", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
   await page.getByRole("button", { name: "Start your first career" }).click();
@@ -751,7 +754,7 @@ test("Rival skill: picked at the start, changed later in League", async ({ page 
   expect(c.posts[0][1]).toMatchObject({ rivals: "steep" });
   c.set("league");
   await page.reload();
-  await tab(page, "League").click();
+  await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Gentle/ }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/league", { rivals: "gentle" }]);
@@ -854,7 +857,8 @@ test("the Hall of Fame and world codes on the first page", async ({ page }) => {
 test("the overlay: the app over the game, opened from the top bar, closed from its own bar", async ({ page }) => {
   const posts: [string, Record<string, unknown>][] = [];
   const c = career(VIEWS(), "fresh");
-  await open(page, { section: "career", handle: (p, post, b) => (p === "/api/app/overlay" ? { ok: true, open: true } : c.handle(p, post, b)), posts });
+  // (outside Career: inside it, Career's own Overlay button opens its Overlay page instead)
+  await open(page, { section: "bots", handle: (p, post, b) => (p === "/api/app/overlay" ? { ok: true, open: true } : c.handle(p, post, b)), posts });
   await page.getByRole("button", { name: "Overlay", exact: true }).click();
   await expect.poll(() => posts.filter(([p]) => p === "/api/app/overlay").length).toBe(1);
   await expect(page.getByText("The overlay is open.")).toBeVisible();

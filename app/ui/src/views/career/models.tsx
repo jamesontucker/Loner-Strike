@@ -88,30 +88,33 @@ export function portraitOf(model: string, game: string, size: number): Promise<s
   return p;
 }
 
-/** A person's portrait (square): their model's head and shoulders; a plain silhouette until
- *  it's drawn, or where 3D or the game's files aren't there. */
+/** A person's portrait (square): their model's head and shoulders. While it's drawn: a soft
+ *  pulsing tile (no grey stand-in figure); then the picture fades in. A plain silhouette only
+ *  where it can't be drawn (no 3D, no game files). Already drawn (memory): shown at once. */
 export function Portrait({ id, name, game, size = 48, className = "" }: { id: string; name: string; game: string; size?: number; className?: string }) {
   const model = modelOf(id, game);
-  const [url, setUrl] = useState<string | null>(null);
+  // undefined: still drawing; null: can't be drawn here; a string: the picture
+  const [url, setUrl] = useState<string | null | undefined>(undefined);
   useEffect(() => {
     let live = true;
-    setUrl(null);
+    setUrl(undefined);
     portraitOf(model, game, size).then((u) => live && setUrl(u));
     return () => {
       live = false;
     };
   }, [model, game, size]);
+  const state = url ? "drawn" : url === null ? "none" : "loading";
   return (
-    <span className={`career-portrait ${className}`} style={{ width: size, height: size }} role="img" aria-label={name} data-model={model} data-drawn={url ? "1" : undefined}>
+    <span className={`career-portrait ${className}`} style={{ width: size, height: size }} role="img" aria-label={name} aria-busy={state === "loading" || undefined} data-model={model} data-drawn={url ? "1" : undefined} data-state={state}>
       {url ? (
         <img src={url} width={size} height={size} alt="" draggable={false} />
-      ) : (
+      ) : url === null ? (
         <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
           <rect width="48" height="48" fill="#2b3124" />
           <circle cx="24" cy="19" r="9" fill="#4b5542" />
           <path d="M6 48c2-11 9-16 18-16s16 5 18 16Z" fill="#4b5542" />
         </svg>
-      )}
+      ) : null}
     </span>
   );
 }

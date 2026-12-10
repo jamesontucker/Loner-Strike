@@ -6,6 +6,7 @@ import { getJson, postJson, useActions } from "../../api";
 import { Trans, useT } from "../../i18n";
 import { BusyButton, useConfirm, useToast } from "../../ui";
 import { diskSize } from "./Careers";
+import { FilePick } from "./parts";
 import { failed, type Fail, type Summary, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
@@ -28,6 +29,7 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
         <div className="rooms-setl">
           {view.recordings && <Storage view={view} setView={setView} />}
           <ThisCareer view={view} setView={setView} />
+          {view.career.league && <LeagueSettings view={view} setView={setView} />}
         </div>
         <Sizes view={view} />
       </div>
@@ -111,6 +113,8 @@ function Sizes({ view }: { view: View }) {
   }, [view.recordings?.mb, view.recordings?.keep, view.recordings?.cap_mb]);
   const rows = (list ?? []).map((s) => (s.id === view.career.id && view.recordings ? { ...s, card: { ...(s.card ?? ({} as NonNullable<Summary["card"]>)), mb: view.recordings.mb, keep: view.recordings.keep, cap_mb: view.recordings.cap_mb } } : s));
   const used = rows.reduce((n, s) => n + (s.card?.mb ?? 0), 0);
+  // (careers with the same clan name, e.g. two Quick starts: told apart by where they are)
+  const twice = new Set(rows.map((s) => s.clan).filter((n, i, all) => all.indexOf(n) !== i));
   return (
     <section className="rooms-box rooms-sizes">
       <h2>{t("rooms.settings.perCareer")}</h2>
@@ -125,7 +129,7 @@ function Sizes({ view }: { view: View }) {
         <tbody>
           {rows.map((s, i) => (
             <tr key={s.id} className={s.id === view.career.id ? "us" : ""}>
-              <td><i className="rooms-sq" style={{ background: COLORS[i % COLORS.length] }} />{s.clan}{s.id === view.career.id && <span className="rooms-dim"> · {t("rooms.settings.thisCareer")}</span>}</td>
+              <td><i className="rooms-sq" style={{ background: COLORS[i % COLORS.length] }} />{s.clan}{twice.has(s.clan) && <span className="rooms-dim"> · {t("header.when", { season: t(`seasons.${s.season || "spring"}`), year: s.year, week: s.week })}{s.dead ? ` · ${t("rooms.settings.ended")}` : ""}</span>}{s.id === view.career.id && <span className="rooms-dim"> · {t("rooms.settings.thisCareer")}</span>}</td>
               <td className="n">{diskSize(s.card?.mb ?? 0)}</td>
               <td>{s.card ? (s.card.keep >= ALL_KEEP && s.card.cap_mb >= ALL_CAP ? t("rooms.settings.all") : t("rooms.settings.keepsLine", { n: s.card.keep, size: diskSize(s.card.cap_mb) })) : ""}</td>
             </tr>
@@ -218,6 +222,77 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
           </div>
         </div>
       )}
+    </section>
+  );
+}
+
+/** The league's own settings (moved here from the League tab): how the other matches are
+ *  played, pausing them, and a rival clan from a roster file. Rival skill is in This career. */
+function LeagueSettings({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const s = c.league!;
+  const id = encodeURIComponent(c.id);
+  const setLevel = (level: string) =>
+    run(`career:level:${c.id}`, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${id}/level`, { level }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t("league.levelSaved", { level: t(`league.levels.${level}.name`) }));
+    }, t("league.saving"));
+  return (
+    <section className="rooms-box rooms-league">
+      <h2>{t("rooms.settings.leagueTitle")}</h2>
+      <div className="rooms-this-row">
+        <span className="rooms-lab">{t("league.levelTitle")}</span>
+        <p className="rooms-small rooms-dim">{t("league.levelNote")}</p>
+        <div className="career-levels rooms-levels" role="radiogroup" aria-label={t("league.levelTitle")}>
+          {(view.levels ?? ["quick", "light", "balanced", "full"]).map((l) => (
+            <button key={l} type="button" role="radio" aria-checked={s.level === l} className="panel career-level" disabled={busy(`career:level:${c.id}`)} onClick={() => s.level !== l && setLevel(l)}>
+              <b>{t(`league.levels.${l}.name`)}</b>
+              <span>{t(`league.levels.${l}.text`)}</span>
+            </button>
+          ))}
+        </div>
+        <p className="rooms-small rooms-dim">
+          {busy(`career:level:${c.id}`) ? <span role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</span> : t("league.levelAlways")}
+        </p>
+      </div>
+      {s.level !== "quick" && (
+        <div className="rooms-this-row career-league-pause">
+          <span className="rooms-lab">{t("rooms.settings.pauseTitle")}</span>
+          <div className="rooms-row">
+            <BusyButton
+              className="btn"
+              busy={busy(`career:league:${c.id}`)}
+              label={s.paused ? t("league.resume") : t("league.pause")}
+              busyLabel={t("league.saving")}
+              onClick={() => run(`career:league:${c.id}`, async () => {
+                const v = await postJson<View | Fail>(`/api/career/${id}/league`, { paused: !s.paused }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+                if (failed(v)) return toast(v.error, true);
+                setView(v);
+                toast(s.paused ? t("league.resumed") : t("league.paused"));
+              }, t("league.saving"))}
+            />
+          </div>
+          <p className="rooms-small rooms-dim">{s.paused ? t("league.pausedNote") : t("league.pauseNote")}</p>
+        </div>
+      )}
+      <div className="rooms-this-row">
+        <span className="rooms-lab">{t("make.rivalTitle")}</span>
+        <p className="rooms-small rooms-dim">{t("make.rivalNote")}</p>
+        <div className="rooms-row">
+          <FilePick label={t("make.importRival")} accept=".lsroster,.json" disabled={busy(`career:rival:${c.id}`)} onText={(text) => run(`career:rival:${c.id}`, async () => {
+            const r = await postJson<View | Fail>(`/api/career/${id}/import`, { as: "rival", text }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+            if (failed(r)) return toast(r.error, true);
+            setView(r);
+            toast(t("make.rivalAdded"));
+          }, t("night.saving"))} />
+          {busy(`career:rival:${c.id}`) && <span className="rooms-small" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
+        </div>
+      </div>
     </section>
   );
 }

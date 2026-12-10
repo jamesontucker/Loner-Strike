@@ -32,12 +32,14 @@ const REP = { level: "reliable", score: 0.72, lines: [{ good: true, key: "showed
 function career(views: Record<string, Record<string, unknown>>, start: string) {
   let now = start;
   const posts: [string, unknown][] = [];
-  for (const v of Object.values(views)) v.reputation ??= REP;
+  // (the fixtures carry the real reputation: "new" before any scrim; these tests show a worked-in one)
+  for (const v of Object.values(views)) if (!v.reputation || (v.reputation as { level?: string }).level === "new") v.reputation = REP;
   return {
     posts,
     handle: (path: string, post: boolean, body: unknown) => {
       if (!path.startsWith("/api/career")) return undefined;
-      if (post) posts.push([path, body]);
+      // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
       if (path === "/api/career") return fixture("list");
       if (path.endsWith("/play")) return (now = "playing"), views.playing;
       if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
@@ -164,14 +166,16 @@ test("the result: Defeat with the score, player of the match, coach's notes, wha
   await expect(page.locator(".career-note")).toHaveCount(r.coach.length);
   await expect(page.locator(".career-changed li").first()).toBeVisible();
   await expect(page.locator(".wk-board tbody tr")).toHaveCount(r.teams[0].length + r.teams[1].length);
-  await expect(page.getByRole("button", { name: "On to the next one" })).toBeVisible();
+  // (people wait in the Locker room after this one: that's the first step, the week second)
+  await expect(page.locator(".wk-rs-btns .wk-go")).toContainText("Open the Locker room");
+  await expect(page.getByRole("button", { name: "Back to the week" })).toBeVisible();
   // the scrim's result too
   await page.getByRole("button", { name: /Scrim: vs Sauna Rush/ }).click();
   await expect(page.locator(".career-hero")).toContainText("Sauna Rush");
   await page.getByRole("button", { name: /Match night: vs Night Shift/ }).click();
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "result");
-  await page.getByRole("button", { name: "On to the next one" }).click();
+  await page.getByRole("button", { name: "Back to the week" }).click();
   await expect(page.getByRole("heading", { name: "The week" })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -180,7 +184,10 @@ test("match night: the lineup, the steps, the server, your caller, tonight; Play
   const c = career(VIEWS(), "after-scrim");
   const views = VIEWS();
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  await page.getByRole("button", { name: "Get ready for Sunday" }).click();
+  // (people wait in the Locker room: the Week's big button says so; League's Get ready still opens the night)
+  await expect(page.getByRole("button", { name: "Answer the Locker room first" })).toBeVisible();
+  await page.locator(".career-tabs").getByRole("tab", { name: "League", exact: true }).click();
+  await page.locator(".lg-stage").getByRole("button", { name: "Get ready" }).click();
   await expect(page.locator(".wk-ritn")).toHaveText("Match night");
   await expect(page.locator(".wk-vsline")).toContainText("League round 1 against Night Shift");
   await expect(page.locator(".wk-rit li")).toHaveCount(6);

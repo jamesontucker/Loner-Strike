@@ -78,11 +78,21 @@ export function Result({ view, setView, openTab }: TabProps) {
           {r.how === "noshow" && <p className="career-standin">{t("result.how.noshow")}</p>}
           {callsLine && <p className="career-standin">{callsLine}</p>}
           <div className="wk-row wk-rs-btns">
-            <button type="button" className="wk-go" onClick={() => openTab("week")}>{t("week2.result.next")}</button>
-            <button type="button" className="wk-btn wk-big" onClick={() => openTab("locker")}>
-              {t("result.toLocker")}
-              {view.waiting > 0 && <span className="wk-cnt">{view.waiting}</span>}
-            </button>
+            {/* (one next step: people waiting in the Locker room come first, as on the Week) */}
+            {view.waiting > 0 ? (
+              <>
+                <button type="button" className="wk-go" onClick={() => openTab("locker")}>
+                  {t("result.toLocker")}
+                  <span className="wk-cnt">{view.waiting}</span>
+                </button>
+                <button type="button" className="wk-btn wk-big" onClick={() => openTab("week")}>{t("week2.result.toWeek")}</button>
+              </>
+            ) : (
+              <>
+                <button type="button" className="wk-go" onClick={() => openTab("week")}>{t("week2.result.next")}</button>
+                <button type="button" className="wk-btn wk-big" onClick={() => openTab("locker")}>{t("result.toLocker")}</button>
+              </>
+            )}
             {fate?.replay === n.id && (
               <BusyButton
                 className="wk-btn wk-big"

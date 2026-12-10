@@ -34,7 +34,8 @@ function career(view: V) {
     posts,
     handle: (path: string, post: boolean, body: unknown) => {
       if (!path.startsWith("/api/career")) return undefined;
-      if (post) posts.push([path, body]);
+      // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
       if (path === "/api/career") return fixture("list");
       if (path === "/api/career/hall") return fixture("hall");
       if (path.endsWith("/say")) {
@@ -93,12 +94,14 @@ test("league tab: the next match on the stage, the season road, the map and the 
   await page.getByRole("group", { name: "Regions" }).getByRole("button", { name: "North America" }).click();
   // the week's matches and the rest are still there
   await expect(page.locator(".career-fixture", { hasText: "Round 12 of 30" })).toHaveCount(1);
-  await expect(page.getByRole("radiogroup", { name: "Match simulation" })).toBeVisible();
+  // (the league's settings live in Career settings now; the League tab links there)
+  await expect(page.getByRole("radiogroup", { name: "Match simulation" })).toHaveCount(0);
+  await expect(page.locator(".lg-settings-link").getByRole("button", { name: "League settings" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "league2");
-  // Get ready: the night is on the Week
+  // Get ready: the night's own page, as Get ready is on the Week
   await stage.getByRole("button", { name: "Get ready" }).click();
-  await expect(tab(page, "Week")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".wk-nightpage, .wk-matchpage")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -120,7 +123,7 @@ test("practice tab: the scrim night, #find-a-scrim, offers, plans to drill, what
   const c = career(v);
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await tab(page, "Practice").click();
-  await expect(page.locator(".pr-hdr")).toContainText(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day is a scrim night\. 1 book an opponent below or pick a sparring team, 2 tick the plans to drill, 3 play it or watch\./);
+  await expect(page.locator(".pr-hdr")).toContainText(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day is a scrim night\. 1 book an opponent below or pick a sparring team, 2 for a dry run or a sparring team, tick the plans to drill; 3 play it or watch\./);
   // #find-a-scrim's log, and a line to post
   const fsc = page.getByRole("region", { name: "#find-a-scrim" });
   await expect(fsc.getByRole("log").locator(".pr-ln")).not.toHaveCount(0);

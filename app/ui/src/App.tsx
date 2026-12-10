@@ -152,6 +152,10 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
 function OverlayButton() {
   const { t } = useT("nav");
   const toast = useToast();
+  // (inside Career its own top bar has Overlay: the page with the window, the in-game menu, the
+  // phone and "Open the overlay"; two buttons with one name doing different things confused people)
+  const section = useNav((s) => s.section);
+  if (section === "career") return null;
   return (
     <button
       type="button"
