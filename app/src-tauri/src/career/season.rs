@@ -567,7 +567,7 @@ mod tests {
             // (with LS_SIM_HL, a Half-Life folder with the map: both clans' plans too)
             if let Ok(hl) = std::env::var("LS_SIM_HL") {
                 let g = crate::game::Game::new(std::path::Path::new(&hl), "cstrike");
-                let plans = super::super::plan_files(&g, &c2, "de_dust2", a, b);
+                let plans = super::super::plan_files(&g, &c2, "de_dust2", a, b, "match");
                 if !plans.is_empty() {
                     let ini = dir.join("data").join(super::super::night::MATCH_FILE);
                     let text = std::fs::read_to_string(&ini).unwrap() + "plans=1\r\n";
