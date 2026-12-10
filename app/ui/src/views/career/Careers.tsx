@@ -125,6 +125,8 @@ function Badges({ s }: { s: Summary }) {
       {level === "hardcore" && pace === "realtime" && <span className="rooms-bdg ultimate">{t("rooms.careers.badges.ultimate")}</span>}
       {s.badgeLost && <span className="rooms-bdg gone">{t("rooms.careers.badges.wasHardcore")}</span>}
       {s.custom && <span className="rooms-bdg custom" data-custom-badge>{t("morePeople.nc.badge")}</span>}
+      {s.length === "short" && <span className="rooms-bdg own" data-length="short">{t("rooms.newc.lengths.short.season")}</span>}
+      {s.startYear && s.startYear !== 2004 && <span className="rooms-bdg own" data-start-year={s.startYear}>{t("rooms.careers.fromYear", { year: s.startYear })}</span>}
     </div>
   );
 }
@@ -362,6 +364,7 @@ function MemorialCard({ h, open, moment }: { h: HallEntry; open?: () => void; mo
           <p>{t("rooms.careers.memLineShort", { season: t(`seasons.${h.season || "spring"}`), year: h.year, won: h.won, lost: h.lost })} {legacy ? t("era.legacyLine", { seasons: h.seasons, won: h.won, lost: h.lost, titles: h.titles, best: h.best ? t("fate.bestLine", { division: t(`ladder.divisions.${h.best.division}`), place: h.best.place }) : "-" }) : t("rooms.careers.badges.hardcore") + "."}</p>
         </div>
       </div>
+      {h.startYear && <p className="rooms-small rooms-dim rooms-setup">{t("rooms.careers.setupLine", { year: h.startYear, length: t(`rooms.newc.lengths.${h.length === "short" ? "short" : "normal"}.season`) })}</p>}
       <p className="rooms-how"><b>{legacy ? t("rooms.careers.sawEra") + "." : t("rooms.careers.howEnded")}</b> {legacy ? t("era.hallLegacy", { year: h.year }) : t(`fate.how.${h.how}.text`, { clan: h.clan ?? "", place: h.place, clans: h.clans })}</p>
       <div className="rooms-mcols">
         <div>

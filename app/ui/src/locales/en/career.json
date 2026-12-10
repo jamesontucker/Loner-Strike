@@ -281,6 +281,10 @@
         "theirs": "lol @ {{name}}",
         "neutral": "gl both"
       }
+    },
+    "titles": {
+      "title": "League titles",
+      "line": "{{season}} {{year}}: beat {{l}} {{ws}}-{{ls}}"
     }
   },
   "subtitle": "Run a CS clan, 2003-2007",
@@ -1343,7 +1347,17 @@
       }
     },
     "simNow": "Match simulation: {{level}}.",
-    "toSettings": "League settings"
+    "toSettings": "League settings",
+    "past": {
+      "title": "League history",
+      "line": "{{season}} {{year}}: {{w}} beat {{l}} {{ws}}-{{ls}} in the final",
+      "lineLeague": "{{season}} {{year}}, {{league}}: {{w}} beat {{l}} {{ws}}-{{ls}} in the final",
+      "before": "before you",
+      "founded": "The Dial Tone League since spring {{year}}.",
+      "rivalry": "{{a}} and {{b}} have met in {{finals}} finals.",
+      "older_one": "{{count}} more season",
+      "older_other": "{{count}} more seasons"
+    }
   },
   "news": {
     "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",
@@ -1361,7 +1375,14 @@
     "relegated": "{{clan}} drop down to the {{league}}. Nobody's talking about it. Everybody's talking about it.",
     "stayed": "{{clan}} stay in the {{league}} for another season.",
     "mapsChanged": "{{year}}: the leagues' map pool changes. In: {{came}}. Out: {{went}}.",
-    "lastYear": "{{year}}: everyone says this is the last big year. Make it count."
+    "lastYear": "{{year}}: everyone says this is the last big year. Make it count.",
+    "past": {
+      "lastFinal": "Last season's final: {{w}} beat {{l}} {{ws}}-{{ls}}.",
+      "dynasty": "{{clan}} have won {{titles}} of the league's {{seasons}} seasons. Everyone wants to be the clan that stops them.",
+      "rivalry": "{{a}} and {{b}} again? They've met in {{finals}} finals.",
+      "retired": "{{name}} ({{clan}}) retired in {{year}}. The forum still argues about whether anyone aimed better.",
+      "rules": "{{year}}: league matches are MR{{rounds}}, and the map pool is {{maps}}."
+    }
   },
   "tryouts": {
     "title": "Tryouts",
@@ -2765,7 +2786,7 @@
     },
     "roster": {
       "word": "roster lock",
-      "text": "Roster lock: after week 6 nobody new can join until the season ends."
+      "text": "Roster lock: in a season's last two league weeks (after week 6, or week 4 in short seasons) nobody new can join until the season ends."
     },
     "igl": {
       "word": "In-game leader",
@@ -2779,7 +2800,7 @@
   "rooms": {
     "careers": {
       "title": "Career",
-      "sub": "Run a Counter-Strike clan from 2004 to 2007. Pick up where you left off, or start a new career.",
+      "sub": "Run a Counter-Strike clan from 2003 to 2007. Pick up where you left off, or start a new career.",
       "newCareer": "New career",
       "import": "Import a career file",
       "lastPlayed": "Last played {{when}}",
@@ -2872,7 +2893,9 @@
       "todayDay": "today, {{time}}",
       "moreOf": "More for {{name}}",
       "openMemorial": "Open its page",
-      "settings": "Settings…"
+      "settings": "Settings…",
+      "fromYear": "From {{year}}",
+      "setupLine": "Started spring {{year}} · {{length}}"
     },
     "newc": {
       "back": "Careers",
@@ -2880,6 +2903,43 @@
       "sub": "Six choices, then you're in. The recommended ones are already picked.",
       "world": "The world",
       "worldText": "A fresh world from 2004: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
+      "worldTextYear": "A world from {{year}}: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
+      "startYear": "Starts in",
+      "springYear": "Spring {{year}}",
+      "yearSub": {
+        "2003": "MR12, year one",
+        "2004": "MR12 until winter",
+        "2005": "MR15, new maps",
+        "2006": "MR15",
+        "2007": "the era's last year"
+      },
+      "pastText_one": "The league already has {{count}} season behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
+      "pastText_other": "The league already has {{count}} seasons behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
+      "pastNone": "The Dial Tone League's first season: no past yet, everyone starts even.",
+      "seasonLength": "Season length",
+      "lengths": {
+        "normal": {
+          "name": "Normal",
+          "sub": "{{clans}} clans, {{weeks}} league weeks",
+          "season": "Normal seasons",
+          "text": "{{clans}} clans: everyone plays everyone once ({{rr}} weeks), week {{weeks}} by the table, then the playoffs."
+        },
+        "short": {
+          "name": "Short",
+          "sub": "{{clans}} clans, {{weeks}} league weeks",
+          "season": "Short seasons",
+          "text": "{{clans}} clans: everyone plays everyone once ({{rr}} weeks), week {{weeks}} by the table, then the playoffs. Weekly money, events and rivals' growth go up so a season adds up the same; rosters lock after week {{lock}}."
+        }
+      },
+      "estimate_one": "About {{count}} season to the {{finale}} finale · ~{{hours}} h at a typical mix",
+      "estimate_other": "About {{count}} seasons to the {{finale}} finale · ~{{hours}} h at a typical mix",
+      "estimateWeeks_one": "Real time: about {{count}} week",
+      "estimateWeeks_other": "Real time: about {{count}} weeks",
+      "estimateMonths_one": "Real time: about {{count}} month",
+      "estimateMonths_other": "Real time: about {{count}} months",
+      "estimateYears_one": "Real time: about {{count}} year",
+      "estimateYears_other": "Real time: about {{count}} years",
+      "estimateInfo": "A typical mix: about half your matches played, the rest watched or skipped, a scrim now and then: about {{minutes}} minutes a match night. A season is its league weeks and the playoffs; on Real time each of your nights is one match night. After the finale the years can go on.",
       "seed": "World seed",
       "seedNote": "(to share or replay a world)",
       "fate": "Consequences",
@@ -2911,7 +2971,9 @@
       "chartAxis": "Rival bots' skill, weakest to best clan in your league, if you go up one league a year",
       "chartAxisPhone": "Rivals' skill, weakest to best, going up a league a year",
       "chartLabel": "Rival skill rises from {{lo}} to {{hi}} in Open, 2004 to {{lo2}} to {{hi2}} in Invite, 2007",
+      "chartLabelFrom": "Rival skill rises from {{lo}} to {{hi}} in Open, {{y1}} to {{lo2}} to {{hi2}} in Invite, {{y2}}",
       "rivalsLine": "<0>{{lo}}–{{hi}}</0> in <1>Open</1>, 2004, up to <2>{{lo2}}–{{hi2}}</2> in Invite, 2007 (stock bots on Hard are about 50). Each clan also has its own form and growth.",
+      "rivalsLineFrom": "<0>{{lo}}–{{hi}}</0> in <1>Open</1>, {{y1}}, up to <2>{{lo2}}–{{hi2}}</2> in Invite, {{y2}} (stock bots on Hard are about 50). Each clan also has its own form and growth.",
       "players": "Players",
       "you": "You in the clan",
       "howPart": "How you take part",
@@ -3009,6 +3071,9 @@
       "springOf": "Spring 2004",
       "sumNights": "Match nights",
       "sumOwn": "when you start them",
+      "sumLength": "Length",
+      "sumLengthLine_one": "{{name}}, {{count}} season · ~{{hours}} h",
+      "sumLengthLine_other": "{{name}}, {{count}} seasons · ~{{hours}} h",
       "sumRivals": "Rivals",
       "sumRivalsLine": "{{name}}, {{lo}}–{{hi}} rising",
       "sumYou": "You",
@@ -3105,7 +3170,16 @@
       "copy": "Copy",
       "leagueTitle": "The league",
       "pauseTitle": "Pause the league",
-      "ended": "ended"
+      "ended": "ended",
+      "lengthTitle": "Length",
+      "startedIn": "Started spring {{year}}",
+      "toNormal": "Normal seasons from next season",
+      "toNormalAsk": "From next season on: eight clans and eight league weeks. Short seasons can't come back. Switch?",
+      "toNormalDone": "Next season is a normal one.",
+      "lengthNoteShort": "Picked at the start. Short seasons can turn into normal ones between two seasons, never back.",
+      "lengthNoteWait": "Picked at the start. When this season is over, short seasons can turn into normal ones (never back).",
+      "lengthNote": "Picked at the start and kept for the whole career.",
+      "wasShort": "Short seasons until {{season}} {{year}}"
     }
   },
   "team2": {
@@ -3508,7 +3582,8 @@
       "cup": "{{winner}} win the {{name}}",
       "derby": "Derby: {{a}} {{us}} : {{them}} {{b}} on {{map}}",
       "result": "{{a}} {{us}} : {{them}} {{b}} on {{map}}",
-      "transfer": "{{name}} leaves {{us}} for {{them}}"
+      "transfer": "{{name}} leaves {{us}} for {{them}}",
+      "pastChampion": "{{w}} beat {{l}} in last season's final"
     },
     "site": {
       "post": {
@@ -3545,7 +3620,8 @@
         "closeLoss": "A close loss",
         "poached": "They took your player",
         "poachedTheirs": "You took one of their players",
-        "yourClaim": "You called them cheaters"
+        "yourClaim": "You called them cheaters",
+        "past": "From the seasons before you"
       }
     }
   },

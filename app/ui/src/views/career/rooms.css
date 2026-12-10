@@ -386,3 +386,10 @@
 .rooms-people { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .rooms-people input[type="range"] { flex: 1 1 120px; min-width: 100px; }
 .rooms-people output { flex-basis: 100%; font-size: 14px; }
+
+/* New career: the start year, the season length and the estimate (length.rs) */
+.rooms-years button { min-width: 0; flex: 1 1 96px; }
+.rooms-new .rooms-estimate { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 2px; padding: 9px 12px; background: var(--deep); box-shadow: var(--sunken); font-size: 15px; }
+.rooms-estimate b { color: var(--signal); font-weight: 700; }
+.rooms-estimate span { color: var(--bone); }
+.rooms-length-row .rooms-row { flex-wrap: wrap; }
