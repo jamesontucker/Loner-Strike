@@ -12,9 +12,13 @@ book t gun name=CSS fake A, take B
 book t gun name=compLexity default 2-2-1
 book t gun name=compLexity pick: flash mid, hit A
 book t gun name=compLexity eco
-book t gun name=FAKE-04: blue door fake, B both sides
-book t gun name=SK sewer rush to the squeaky door
 book t last name=CSS fake A, take B
+book t gun name=Demo: kitty to A
+book t gun name=Demo: kitty to A
+book t gun name=Demo: kitty to A
+book t gun name=Demo: kitty and sewers to A
+book t gun name=Demo: kitty and sewers to A
+book t gun name=Demo: A rush through kitty
 book ct mix
 book ct pistol name=compLexity pistol left side
 book ct pistol name=Rival pistol triple stack mid
@@ -25,7 +29,9 @@ book ct gun name=CSS setup C: sewer man
 book ct gun name=compLexity mid push
 book ct gun name=compLexity standard 2-1-2
 book ct gun name=compLexity 2-1-2 kitty push
-book ct gun name=Era-style: eco stack A
+book ct gun name=Demo 3-1-1
+book ct gun name=Demo 3-1-1
+book ct gun name=Demo 3-0-2
 plan t when=pistol src=CSS era=all conf=well id=mill-t1 ref=CSS-mill name=CSS pistol A at 0:40
 group 2 for=bomb name=Kitty pair
 stop 170 -350 0
@@ -33,7 +39,7 @@ stop -400 100 0
 stop -950 320 -112 do=wait until=30
 stop -900 1000 -112
 stop -850 1450 -112
-stop -1300 1550 -110 do=hold until=65
+stop -1300 1550 -110 do=hold until=45
 stop -1430 1850 -54 throw=flash
 stop -1250 2250 0
 stop -500 2350 0
@@ -45,7 +51,7 @@ stop -400 100 0
 stop -950 320 -112 do=wait until=30
 stop -850 1450 -112
 stop -300 1550 -112
-stop 60 1850 -54 do=hold until=65
+stop 60 1850 -54 do=hold until=45
 stop 0 2250 0 throw=flash
 stop -500 2350 0
 post 0 2250 0
@@ -57,18 +63,18 @@ stop 650 520 -128
 stop 625 800 -114
 stop 450 1200 -112 do=hold until=45
 stop 60 1150 -112
-stop 60 1850 -54 do=hold until=65
+stop 60 1850 -54 do=hold until=45
 stop 0 2250 0
 stop -500 2350 0
 post 0 2250 0
-plan t deadline=80 often=often src=CSS era=all conf=well id=mill-t2 ref=CSS-mill name=CSS default A at 0:40
+plan t deadline=62 often=often src=CSS era=all conf=well id=mill-t2 ref=CSS-mill name=CSS default A at 0:40
 group 2 for=bomb name=Kitty
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112 do=wait until=30
 stop -900 1000 -112
 stop -850 1450 -112
-stop -1300 1550 -110 do=hold until=65
+stop -1300 1550 -110 do=hold until=42
 stop -1430 1850 -54 throw=flash
 stop -1250 2250 0
 stop -500 2350 0
@@ -80,7 +86,7 @@ stop -400 100 0
 stop -950 320 -112 do=wait until=30
 stop -850 1450 -112
 stop -300 1550 -112 throw=smoke
-stop 60 1850 -54 do=hold until=65
+stop 60 1850 -54 do=hold until=42
 stop 0 2250 0 throw=flash
 stop -500 2350 0
 post 0 2250 0
@@ -90,19 +96,19 @@ stop 1000 0 -96
 stop 650 520 -128
 stop 625 800 -114
 stop 450 1200 -112
-stop 60 1150 -112 do=hold until=65
+stop 60 1150 -112 do=hold until=42
 stop 60 1850 -54
 stop 0 2250 0
 stop -500 2350 0
 post -850 2580 0
-plan t deadline=80 src=CSS era=all conf=well id=mill-t3 ref=CSS-mill name=CSS strong kitty
+plan t deadline=62 src=CSS era=all conf=well id=mill-t3 ref=CSS-mill name=CSS strong kitty
 group 3 for=bomb name=Kitty
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112 do=wait until=30
 stop -900 1000 -112
 stop -850 1450 -112
-stop -1300 1550 -110 do=hold until=65
+stop -1300 1550 -110 do=hold until=42
 stop -1430 1850 -54 throw=flash,smoke
 stop -1250 2250 0
 stop -500 2350 0
@@ -115,7 +121,7 @@ stop -400 100 0
 stop -950 320 -112 do=wait until=30
 stop -850 1450 -112
 stop -300 1550 -112
-stop 60 1850 -54 do=hold until=65
+stop 60 1850 -54 do=hold until=42
 stop 0 2250 0 throw=flash
 stop -500 2350 0
 post 0 2250 0
@@ -124,17 +130,17 @@ stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
 stop 625 800 -114
-stop 450 1200 -112 do=hold until=60
+stop 450 1200 -112 do=hold until=45
 stop 60 1150 -112
 stop 60 1850 -54
 post 60 1850 -54
-plan t deadline=80 src=CSS era=all conf=well id=mill-t4 ref=CSS-mill name=CSS A sewer
+plan t deadline=62 src=CSS era=all conf=well id=mill-t4 ref=CSS-mill name=CSS A sewer
 group 1 for=lurk name=Sewer under A
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112
 stop -1130 800 -270
-stop -1130 1800 -270 do=hold until=55
+stop -1130 1800 -270 do=hold until=40
 stop -1125 2550 -157
 stop -850 2580 0 throw=flash,smoke
 stop -500 2350 0
@@ -145,7 +151,7 @@ stop -400 100 0
 stop -950 320 -112 do=wait until=30
 stop -900 1000 -112
 stop -850 1450 -112
-stop -1300 1550 -110 do=hold until=60
+stop -1300 1550 -110 do=hold until=42
 stop -1430 1850 -54 throw=flash
 stop -1250 2250 0
 stop -500 2350 0
@@ -158,11 +164,11 @@ stop 650 520 -128
 stop 625 800 -114
 stop 450 1200 -112
 stop 60 1150 -112
-stop 60 1850 -54 do=hold until=60
+stop 60 1850 -54 do=hold until=42
 stop 0 2250 0 throw=flash
 stop -500 2350 0
 post 0 2250 0
-plan t deadline=85 src=CSS era=all conf=well id=mill-t5 ref=CSS-mill name=CSS B sewer
+plan t deadline=66 src=CSS era=all conf=well id=mill-t5 ref=CSS-mill name=CSS B sewer
 group 3 for=bomb name=Sewer trio with the bomb
 stop 170 -350 0
 stop -400 100 0
@@ -193,15 +199,15 @@ stop 1100 2500 208
 stop 1525 2500 208
 post 1100 2500 208
 post 1525 2500 208
-plan t deadline=90 limit=1 src=CSS era=all conf=well id=mill-t6 ref=CSS-mill name=CSS fake A, take B
+plan t deadline=68 limit=1 src=CSS era=all conf=well id=mill-t6 ref=CSS-mill name=CSS fake A, take B
 group 1 name=Kitty fake
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112 do=wait until=25
 stop -900 1000 -112
 stop -850 1450 -112
-stop -1300 1550 -110 do=hold until=50 throw=flash,smoke
-stop -1430 1850 -54 do=hold until=58 throw=flash
+stop -1300 1550 -110 do=hold until=36 throw=flash,smoke
+stop -1430 1850 -54 do=hold until=42 throw=flash
 stop -1250 2250 0 do=hold on=contact
 post -1250 2250 0
 group 2 name=Mid smoke, cross to B
@@ -210,7 +216,7 @@ stop -400 100 0
 stop -950 320 -112 do=wait until=25
 stop -850 1450 -112
 stop -300 1550 -112 throw=smoke
-stop 60 1850 -54 do=hold until=55 throw=flash
+stop 60 1850 -54 do=hold until=40 throw=flash
 stop 60 1150 -112
 stop 450 1200 -112
 stop 950 1250 -112
@@ -224,7 +230,7 @@ stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
 stop 625 800 -114
-stop 450 1200 -112 do=hold until=55
+stop 450 1200 -112 do=hold until=40
 stop 950 1250 -112
 stop 1000 1550 -78
 stop 750 1900 -25 do=wait throw=flash
@@ -345,13 +351,13 @@ stop -1300 1550 -110
 stop -1430 1850 -54
 stop -1250 2250 0
 post -1250 2250 0
-plan t deadline=80 often=often src=compLexity era=2005-2007 conf=well id=mill-t10 ref=PB-col-mill name=compLexity default 2-2-1
+plan t deadline=62 often=often src=compLexity era=2005-2007 conf=well id=mill-t10 ref=PB-col-mill name=compLexity default 2-2-1
 group 2 name=fRoD, tr1p: hold 5
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
 stop 625 800 -114
-stop 450 1200 -112 do=hold until=60
+stop 450 1200 -112 do=hold until=42
 stop 60 1150 -112
 stop 60 1850 -54 throw=flash
 stop 0 2250 0
@@ -363,7 +369,7 @@ stop -400 100 0
 stop -950 320 -112
 stop -900 1000 -112
 stop -850 1450 -112
-stop -1300 1550 -110 do=hold until=60
+stop -1300 1550 -110 do=hold until=42
 stop -1430 1850 -54 throw=flash
 stop -1250 2250 0
 stop -500 2350 0
@@ -374,18 +380,18 @@ stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112
 stop -1130 800 -270
-stop -1130 1800 -270 do=hold until=55
+stop -1130 1800 -270 do=hold until=40
 stop -1125 2550 -157
 stop -850 2580 0
 post -850 2580 0
-plan t deadline=80 src=compLexity era=2005-2007 conf=well id=mill-t10b ref=PB-col-mill name=compLexity pick: flash mid, hit A
+plan t deadline=62 src=compLexity era=2005-2007 conf=well id=mill-t10b ref=PB-col-mill name=compLexity pick: flash mid, hit A
 group 3 for=bomb name=Warden, tr1p, fRoD: flash mid
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
 stop 625 800 -114
 stop 450 1200 -112
-stop 60 1150 -112 do=hold until=55
+stop 60 1150 -112 do=hold until=40
 stop 60 1850 -54 throw=flash,flash
 stop 0 2250 0
 stop -500 2350 0
@@ -397,7 +403,7 @@ stop -400 100 0
 stop -950 320 -112
 stop -900 1000 -112
 stop -850 1450 -112
-stop -1300 1550 -110 do=hold until=58
+stop -1300 1550 -110 do=hold until=42
 stop -1430 1850 -54 throw=flash
 stop -1250 2250 0
 stop -500 2350 0
@@ -746,3 +752,129 @@ stop 800 2980 48
 stop 1300 2980 59
 stop 1850 2600 208 do=hold on=contact
 post 1850 2600 208
+plan t deadline=55 src=demos-2008 era=all conf=well id=demo-cpl_mill-1 name=Demo: kitty to A
+group 4 for=bomb name=Kitty
+stop 170 -350 0
+stop -400 100 0
+stop -950 320 -112
+stop -900 1000 -112
+stop -850 1450 -112
+stop -1300 1550 -110 do=wait until=28 throw=flash
+stop -1430 1850 -54 throw=flash
+stop -1250 2250 0
+stop -500 2350 0
+post -500 2350 0
+post -850 2580 0
+post -1250 2250 0
+group 1 name=Mid
+stop 450 -350 -1
+stop 1000 0 -96
+stop 650 520 -128
+stop 450 1200 -112
+stop 60 1150 -112 do=wait until=28
+stop 60 1850 -54 throw=flash
+stop 0 2250 0
+stop -500 2350 0
+post 0 2250 0
+plan t deadline=58 src=demos-2008 era=all conf=well id=demo-cpl_mill-2 name=Demo: kitty and sewers to A
+group 3 for=bomb name=Kitty
+stop 170 -350 0
+stop -400 100 0
+stop -950 320 -112
+stop -900 1000 -112
+stop -850 1450 -112
+stop -1300 1550 -110 do=wait until=30 throw=flash
+stop -1430 1850 -54 throw=flash
+stop -1250 2250 0
+stop -500 2350 0
+post -500 2350 0
+post -1250 2250 0
+group 2 name=Sewers
+stop 450 -350 -1
+stop -400 100 0
+stop -950 320 -112
+stop -1130 800 -270
+stop -1130 1800 -270 do=wait until=30
+stop -25 2400 -158
+stop -600 2420 -153
+stop -1125 2550 -157
+stop -850 2580 0
+post -850 2580 0
+plan t deadline=28 src=demos-2008 era=all conf=well id=demo-cpl_mill-3 name=Demo: A rush through kitty
+group 4 for=bomb name=Kitty
+stop 170 -350 0
+stop -400 100 0
+stop -950 320 -112
+stop -900 1000 -112
+stop -1300 1550 -110 do=wait throw=flash
+stop -1430 1850 -54 throw=flash
+stop -1250 2250 0
+stop -500 2350 0
+post -500 2350 0
+post -850 2580 0
+post -1250 2250 0
+group 1 name=Mid
+stop 450 -350 -1
+stop 1000 0 -96
+stop 650 520 -128
+stop 450 1200 -112
+stop 60 1150 -112 do=wait
+stop 60 1850 -54 throw=flash
+stop 0 2250 0
+stop -500 2350 0
+post 0 2250 0
+plan ct src=demos-2008 era=all conf=well id=demo-cpl_mill-c1 name=Demo 3-1-1
+group 1 name=A back: HE the kitty exit
+stop 100 3650 48
+stop 100 2800 0
+stop -850 2580 0 do=hold throw=he
+post -850 2580 0
+group 1 name=A site
+stop 100 3650 48
+stop 100 2800 0
+stop -500 2350 0 do=hold on=contact throw=flash
+post -500 2350 0
+group 1 name=A west
+stop 100 3650 48
+stop 100 2800 0
+stop -850 2580 0
+stop -1250 2250 0 do=hold on=contact throw=flash
+post -1250 2250 0
+group 1 for=rotator name=CT top
+stop 100 3650 48
+stop 100 2800 0 do=hold on=contact
+post 100 2800 0
+group 1 for=anchor name=B hold
+stop 100 3650 48
+stop 800 2980 48
+stop 1300 2980 59
+stop 1525 2500 208 do=hold on=contact
+post 1850 2600 208
+plan ct src=demos-2008 era=all conf=well id=demo-cpl_mill-c2 name=Demo 3-0-2
+group 1 name=A back: HE the kitty exit
+stop 100 3650 48
+stop 100 2800 0
+stop -850 2580 0 do=hold throw=he
+post -850 2580 0
+group 1 name=A site
+stop 100 3650 48
+stop 100 2800 0
+stop -500 2350 0 do=hold on=contact throw=flash
+post -500 2350 0
+group 1 name=A west
+stop 100 3650 48
+stop 100 2800 0
+stop -850 2580 0
+stop -1250 2250 0 do=hold on=contact throw=flash
+post -1250 2250 0
+group 1 for=anchor name=B hold
+stop 100 3650 48
+stop 800 2980 48
+stop 1300 2980 59
+stop 1525 2500 208 do=hold on=contact
+post 1850 2600 208
+group 1 name=Bridge
+stop 100 3650 48
+stop 800 2980 48
+stop 1100 2500 208 do=hold on=contact
+post 1100 2500 208
