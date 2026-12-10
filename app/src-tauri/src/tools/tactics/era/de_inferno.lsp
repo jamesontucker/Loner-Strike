@@ -9,20 +9,31 @@ book t gun name=Banana execute
 book t gun name=Banana fake to apartments site
 book t gun name=Banana split through mid
 book t gun name=Apartments site execute
+book t gun name=Spread
+book t gun name=GSC carpets default
 book t gun name=GSC carpets and mid
 book t gun name=GSC fast banana
+book t gun name=GSC fast apartments site 2-2-1
 book t gun name=GSC eco stack apartments
 book t gun name=Eco rush banana
 book t gun name=VP eco up long
+book t gun name=VP default 3-2
 book t gun name=VP fast switch to banana site
+book t gun name=x3o apartments site rush
 book t gun name=compLexity banana triple smoke
 book t last name=Banana execute
 book t pistol name=Bootman pistol sandwich
 book t pistol name=3D pistol mid fake to B
+book t gun name=compLexity 2-1-2 window to A
+book t gun name=H2k B rush
 book t gun name=H2k default 1-4
+book t gun name=EG 2-1-2 start
 book t pistol name=mousesports pistol 4 halls
+book t gun name=SK A 1-3-1
 book t gun name=compLexity slow B
 book t gun name=H2k eco rush A left
+book t gun name=GX 1-2-2 to the apartments site
+book t gun name=Team9 mid then halls
 book t gun name=Demo: banana take, B
 book t gun name=Demo: banana take, B
 book t gun name=Demo: banana take, B
@@ -34,6 +45,14 @@ book t gun name=Demo: apartments show, banana
 book t gun name=Demo: default, collapse banana
 book t gun name=Demo: default, collapse A
 book t gun name=Demo: default, collapse A
+book t gun name=Rival slow banana
+book t gun name=SK.swe B: two smoke waves
+book t gun name=3D default to B
+book t gun name=SK B four up banana
+book t gun name=WEW patient banana
+book t gun name=compLexity wait for counters B
+book t gun name=compLexity wrap around B
+book t gun name=compLexity mid fake to B
 book ct mix
 book ct pistol name=Pistol 2 banana 3 A
 book ct pistol name=Pistol aggressive banana
@@ -44,14 +63,18 @@ book ct gun name=AWP banana 1-1-1-2
 book ct gun name=2 banana 1 apartments 2 mid
 book ct gun name=2 banana 1 site 2 right mid
 book ct gun name=GSC 3-2
+book ct gun name=VP default fast frags
 book ct gun name=VP default variation
 book ct gun name=VP passive
+book ct gun name=VP eco
 book ct gun name=H2k 3-2 default
 book ct gun name=mousesports smoke mid
 book ct gun name=fnatic A default
+book ct gun name=Eco middle dip squeeze
 book ct pistol name=H2k 2-3 pistol
 book ct gun name=SK.swe 3 B 2 A passive
 book ct gun name=Forze double smoke mid
+book ct gun name=Eco 4-1 hall push
 book ct gun name=TEC AWP left mid, 2 right mid
 book ct gun name=Demo 3-0-2
 book ct gun name=Demo 3-0-2
@@ -202,7 +225,7 @@ stop 1400 300 160 throw=flash
 stop 1800 300 160
 stop 2300 300 160
 post 1800 300 160
-plan t src=CSS era=all conf=well id=inf-t6 name=Spread
+plan t src=CSS era=all conf=well id=inf-t6 often=rarely name=Spread
 finish name=Banana execute
 finish name=Apartments site execute
 group 2 name=Banana
@@ -291,7 +314,7 @@ stop 450 2750 160
 post 450 2750 160
 post 300 3100 160
 post 650 2000 128
-plan t src=GSC era=2007 conf=well id=inf-t8b name=GSC fast apartments site 2-2-1
+plan t src=GSC era=2007 conf=well id=inf-t8b often=rarely name=GSC fast apartments site 2-2-1
 group 2 for=bomb name=Apartments
 stop -1425 0 -32
 stop 400 -100 74
@@ -452,7 +475,7 @@ stop 1400 300 160 throw=flash
 stop 1800 300 160
 stop 2300 300 160
 post 2050 900 136
-plan t src=VP era=2006 conf=well id=p4-inf-vp4 name=VP default 3-2
+plan t src=VP era=2006 conf=well id=p4-inf-vp4 often=rarely name=VP default 3-2
 finish name=VP default: hit A
 finish name=VP default: fake A, B
 group 2 name=F_1N Snoop: long
@@ -539,7 +562,7 @@ stop 300 3100 160
 post 450 2750 160
 post 300 3100 160
 post 600 2450 176
-plan t src=x3o era=2008 conf=well id=p4-inf-x3o ref=GF-PFP-42406 name=x3o apartments site rush
+plan t src=x3o era=2008 conf=well id=p4-inf-x3o ref=GF-PFP-42406 often=rarely name=x3o apartments site rush
 group 1 name=goodfornothing: mid
 stop -1450 300 -63
 stop 275 750 50
@@ -824,7 +847,7 @@ stop 2250 1000 160
 stop 2300 300 160 do=hold on=contact
 post 2250 1000 160
 post 2500 1250 160
-plan ct when=broke buy=save src=VP era=2006 conf=well id=p4-inf-vpct3 name=VP eco
+plan ct when=broke buy=save src=VP era=2006 conf=well id=p4-inf-vpct3 often=rarely name=VP eco
 group 1 name=Top of banana
 stop 2200 2450 80
 stop 900 3200 160
@@ -842,7 +865,7 @@ stop 900 3200 160
 stop 450 2750 160
 stop 600 2450 176 do=hold on=contact
 post 2200 2450 80
-plan ct src=VP era=2006 conf=well id=p4-inf-vpct4 name=VP default fast frags
+plan ct src=VP era=2006 conf=well id=p4-inf-vpct4 often=rarely name=VP default fast frags
 group 1 name=LeX: mid push
 stop 2200 2450 80
 stop 1750 1750 160
@@ -942,7 +965,7 @@ group 1 name=HEL1: sleeve
 stop 2200 2450 80
 stop 900 3200 160 do=hold on=contact throw=flash
 post 900 3200 160
-plan t deadline=80 src=Rival era=2004 conf=well id=p5-inf-rival1 ref=GF-5861 name=Rival slow banana
+plan t deadline=80 src=Rival era=2004 conf=well id=p5-inf-rival1 ref=GF-5861 often=rarely name=Rival slow banana
 group 3 move=walk for=bomb name=Banana
 stop -1450 300 -63
 stop 150 700 96
@@ -963,7 +986,7 @@ stop 650 2000 128 throw=flash,flash
 stop 600 2450 176
 post 650 2000 128
 post 600 2450 176
-plan t src=EG era=2004 conf=well id=p5-inf-eg ref=GF-5870 name=EG 2-1-2 start
+plan t src=EG era=2004 conf=well id=p5-inf-eg ref=GF-5870 often=rarely name=EG 2-1-2 start
 finish name=EG: mid clump
 finish name=EG: 3-2 right side
 finish name=Banana execute
@@ -1008,7 +1031,7 @@ stop 2035 -250 272 throw=flash
 stop 2300 300 160
 post 2035 -250 272
 post 2600 -300 102
-plan t deadline=78 often=often src=compLexity era=2005 conf=well id=p6-inf-col1 ref=GF-29494 name=compLexity 2-1-2 window to A
+plan t deadline=78 often=normal src=compLexity era=2005 conf=well id=p6-inf-col1 ref=GF-29494 name=compLexity 2-1-2 window to A
 group 2 name=Banana spam, then mid
 stop -1450 300 -63
 stop 150 700 96
@@ -1565,7 +1588,7 @@ stop 2200 2450 80
 stop 2500 1250 160
 stop 2300 300 160 do=hold on=contact
 post 2300 300 160
-plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-inf-ecodip ref=GF-29671 name=Eco middle dip squeeze
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-inf-ecodip ref=GF-29671 often=rarely name=Eco middle dip squeeze
 group 2 gun=save name=Best spawns: down mid, HE the dip
 stop 2200 2450 80
 stop 1750 1750 160
@@ -1716,7 +1739,7 @@ stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96 do=hold until=60
 post 150 1300 96
-plan t src=SK era=2004 conf=well id=p5-inf-sk-a ref=GF-5914 name=SK A 1-3-1
+plan t src=SK era=2004 conf=well id=p5-inf-sk-a ref=GF-5914 often=rarely name=SK A 1-3-1
 group 1 for=lurk name=Banana flank
 stop -1450 300 -63
 stop 150 700 96
@@ -1740,7 +1763,7 @@ stop 1800 300 160 throw=flash
 stop 2300 300 160
 post 2300 300 160
 post 1800 300 160
-plan t src=SK era=2004 conf=well id=p5-inf-sk-b ref=GF-5914 name=SK B four up banana
+plan t src=SK era=2004 conf=well id=p5-inf-sk-b ref=GF-5914 often=rarely name=SK B four up banana
 group 4 for=bomb name=Banana, no fake
 stop -1450 300 -63
 stop 150 700 96
@@ -1892,7 +1915,7 @@ stop 1800 -400 272 do=wait until=45
 stop 2035 -250 272
 stop 2300 300 160
 post 2035 -250 272
-plan t src=WEW era=2005 conf=well id=p5-inf-wew ref=GF-6171 name=WEW patient banana
+plan t src=WEW era=2005 conf=well id=p5-inf-wew ref=GF-6171 often=rarely name=WEW patient banana
 group 2 name=Scouts
 stop -1425 0 -32
 stop 900 570 96
@@ -1985,7 +2008,7 @@ stop 2200 2450 80
 stop 2500 1250 160
 stop 2300 300 160 do=hold on=contact
 post 2300 300 160
-plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-inf-eco41 ref=GF-29671 name=Eco 4-1 hall push
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-inf-eco41 ref=GF-29671 often=rarely name=Eco 4-1 hall push
 group 1 gun=save name=Banana: HEs deep, then spots
 stop 2200 2450 80
 stop 900 3200 160
@@ -2133,7 +2156,7 @@ stop 900 3200 160
 stop 450 2750 160
 stop 650 2000 128 do=hold on=contact
 post 900 3200 160
-plan t often=often src=GX era=2003 conf=well id=p4-mp-gx-inf-t ref=GF-5263 name=GX 1-2-2 to the apartments site
+plan t often=rarely src=GX era=2003 conf=well id=p4-mp-gx-inf-t ref=GF-5263 name=GX 1-2-2 to the apartments site
 group 1 for=awp gun=awp name=AWP: watches banana
 stop -1450 300 -63
 stop 150 700 96
@@ -2272,7 +2295,7 @@ stop 350 1700 120 do=wait throw=flash
 stop 650 2000 128
 stop 450 2750 160
 post 650 2000 128
-plan t often=often src=Team9 era=2003 conf=well id=p4-mp-t9-inf-t ref=GF-5271 name=Team9 mid then halls
+plan t often=rarely src=Team9 era=2003 conf=well id=p4-mp-t9-inf-t ref=GF-5271 name=Team9 mid then halls
 group 1 for=lurk name=Vesslan: alone on banana
 stop -1450 300 -63
 stop 150 700 96
