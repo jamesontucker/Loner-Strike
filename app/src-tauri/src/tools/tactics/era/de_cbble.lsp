@@ -14,6 +14,8 @@ book t gun name=Spread
 book t gun name=Eco rush A halls
 book t slump name=Spread
 book t last name=Default A
+book t gun name=GB split: mid into the connector
+book t gun name=Fake mid, B after a pick
 book ct mix
 book ct pistol name=Pistol 3 B 2 A halls
 book ct pistol name=Pistol 2 B 2 connector 1 tower
@@ -23,6 +25,8 @@ book ct gun name=B setup
 book ct gun name=Back-of-B AWP, floater
 book ct gun name=GameStar five roles
 book ct slump name=B setup
+book ct pistol name=GB pistol A overstack
+book ct gun name=compLexity cbble
 plan t deadline=75 src=CSS era=all conf=well id=cbble-t1 name=Default A
 group 2 for=bomb name=A halls
 stop 300 2100 30
@@ -372,4 +376,127 @@ stop -2350 -1300 0
 stop -1391 -1051 -64
 stop -600 -1000 -128
 stop 1070 -1040 -128 do=hold on=contact throw=he
+post -600 -1000 -128
+plan t deadline=80 src=GB era=2005 conf=well id=p6-cb-gb-split ref=GF-29255 name=GB split: mid into the connector
+group 1 name=B halls hold
+stop 464 2256 -256
+stop -300 1500 0
+stop -775 618 0 do=hold until=55
+stop -550 -100 0
+stop 1070 -1040 -128
+post -550 -100 0
+group 2 job=flank name=Mid, turn left into the connector
+stop 300 2100 30
+stop -1500 2150 -89
+stop -1900 1200 0
+stop -2256 276 -256 do=wait until=50 throw=flash
+stop -2300 -300 -129
+stop -2250 -850 0
+stop -1391 -1051 -64
+stop -600 -1000 -128 throw=flash
+stop 1070 -1040 -128
+post -600 -1000 -128
+post -1391 -1051 -64
+group 2 for=bomb name=B halls, bomb
+stop 464 2256 -256
+stop -300 1500 0
+stop -775 618 0 do=wait until=50
+stop -550 -100 0 throw=flash
+stop 1070 -1040 -128
+stop 1200 -1300 -128
+post 1070 -1040 -128
+post 1200 -1300 -128
+plan t deadline=78 src=x6tence era=2005 conf=well id=p6-cb-fakemid ref=GF-29255 name=Fake mid, B after a pick
+group 2 job=bait name=Mid show
+stop 300 2100 30
+stop -1500 2150 -89
+stop -1900 1200 0 do=hold until=45 throw=smoke,flash
+stop -2256 276 -256
+post -2256 276 -256
+group 3 for=bomb name=B
+stop 464 2256 -256
+stop -300 1500 0
+stop -775 618 0 do=wait until=45
+stop -550 -100 0 throw=flash
+stop -150 -300 8
+stop 1070 -1040 -128
+post 1070 -1040 -128
+post 1200 -1300 -128
+post -600 -1000 -128
+plan t deadline=75 src=x6tence era=2005 conf=well id=p6-cb-x6t ref=GF-29255 name=x6 4-1 A halls
+group 4 for=bomb name=A halls stack
+stop 300 2100 30
+stop -1500 2150 -89
+stop -2031 1749 0
+stop -3105 192 0 do=wait until=50 throw=smoke,smoke,flash
+stop -2850 -400 0
+stop -2800 -1750 48
+post -2800 -1750 48
+post -2850 -400 0
+post -2250 -850 0
+group 1 for=lurk name=B halls watch
+stop 464 2256 -256
+stop -300 1500 0
+stop -775 618 0 do=hold until=55
+post -550 -100 0
+plan ct often=rarely src=x6tence era=2005 conf=well id=p6-cb-x6ct ref=GF-29255 name=x6 4-1, one in the connector
+group 2 for=anchor name=A halls
+stop -2350 -1300 0
+stop -2800 -1750 48
+stop -2850 -400 0 do=hold on=contact
+post -2800 -1750 48
+group 1 name=Mid
+stop -2350 -1300 0
+stop -2250 -850 0
+stop -2300 -300 -129 do=hold on=contact
+post -2250 -850 0
+group 1 name=A site
+stop -2350 -1300 0
+stop -2800 -1750 48 do=hold on=contact
+post -2800 -1750 48
+group 1 for=rotator need=1 name=Connector
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128 do=hold on=contact
+post -600 -1000 -128
+plan ct when=pistol src=GB era=2005 conf=well id=p6-cb-gbct ref=GF-29255 name=GB pistol A overstack
+group 2 name=A halls
+stop -2350 -1300 0
+stop -2800 -1750 48
+stop -2850 -400 0 do=hold on=contact
+post -2800 -1750 48
+group 2 for=rotator name=A, near the connector
+stop -2350 -1300 0
+stop -2250 -850 0 do=hold on=contact
+post -2800 -1750 48
+group 1 for=anchor name=B from the back
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128
+stop 1070 -1040 -128
+stop 1200 -1300 -128 do=hold on=contact
+post 1070 -1040 -128
+plan ct src=compLexity era=2005 conf=well id=p6-cb-colct ref=GF-30700 name=compLexity cbble
+group 1 for=awp gun=awp name=Warden: AWP back of the site
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128
+stop 1070 -1040 -128
+stop 1200 -1300 -128 do=hold on=contact
+post 1070 -1040 -128
+group 1 name=Sunman: bottom of the ramp
+stop -2350 -1300 0
+stop -2250 -850 0
+stop -2300 -300 -129 do=hold on=contact
+post -2250 -850 0
+group 1 gun=awp name=fRoD: AWP spot
+stop -2350 -1300 0
+stop -2800 -1750 48
+stop -2850 -400 0 do=hold on=contact
+post -2800 -1750 48
+group 2 name=Storm tr1p: stacks
+stop -2350 -1300 0
+stop -1391 -1051 -64
+stop -600 -1000 -128
+stop 1070 -1040 -128 do=hold on=contact
 post -600 -1000 -128
