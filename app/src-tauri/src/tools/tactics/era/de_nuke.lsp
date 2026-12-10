@@ -12,7 +12,11 @@ book t gun name=NoA gun upper outside
 book t gun name=NoA ramp to lower
 book t gun name=NoA slow lower
 book t gun name=Upper rush
+book t gun name=Outside to upper
+book t gun name=Ramp pick
 book t gun name=Squeaky execute to lower
+book t gun name=Spread
+book t gun name=Lower rush
 book t gun name=NoA eco upper
 book t gun name=NoA deagle ramp push
 book t gun name=Pentagram default
@@ -20,11 +24,14 @@ book t gun name=Pentagram ramp delay
 book t gun name=Pentagram 3-2 split upper
 book t gun name=Pentagram lower via upper
 book t gun name=MiBR fast upper
+book t gun name=NoA save: fake upper, vent plant
 book t gun name=CAL upper front
 book t gun name=CAL upper from the rafters
 book t gun name=CAL lower from outside
 book t last name=NoA gun upper doors
+book t gun name=Webster 3/2 fast upper split
 book t pistol name=Webster pistol 1-3-1 fast upper
+book t gun name=Webster upper rush
 book t gun name=mousesports inner tactic
 book t gun name=zEx outside man, split upper
 book t gun name=GX save ramp rush
@@ -38,7 +45,14 @@ book t gun name=Demo: upper show, ramp to lower
 book t gun name=Demo: default, collapse lower
 book t gun name=Demo: default, collapse upper
 book t gun name=Demo: default, collapse upper
-book ct order
+book t gun name=TEC outside, vents to lower
+book t gun name=4K outside, ramp, then upper
+book t gun name=Webster fake upper to ramp
+book t gun name=eoL fake ramp to upper
+book t gun name=fnatic spam, then lower
+book t gun name=GX wait outside for a pick
+book t gun name=JMC outside slow
+book ct mix
 book ct pistol name=NoA pistol 3 ramp
 book ct pistol name=CSS pistol
 book ct pistol name=Pentagram pistol 3-1-1
@@ -49,12 +63,19 @@ book ct gun name=NoA 2-1-2
 book ct gun name=NoA 1-3-1
 book ct gun name=CSS 2-2-1 floater
 book ct gun name=Pentagram default 3-1-1
+book ct gun name=Pentagram partly aggressive
 book ct gun name=CAL 1-5 positions
 book ct gun name=WEW upper hold
+book ct gun name=AGaming four-man lobby push
+book ct gun name=NoA eco 3 upper 2 radio
+book ct gun name=NoA ramp stack
 book ct gun name=JMC 1-1-3 ramp stack
 book ct gun name=fnatic 3 upper 2 ramp
+book ct gun name=Eco middle squeeze
 book ct pistol name=Webster pistol flexible
 book ct gun name=Rival 2 ramp 2 upper outside colt
+book ct gun name=Eco outside squeeze
+book ct gun name=Eco UK lobby flash
 book ct pistol name=zEx pistol: ramp stack, retake upper
 book ct gun name=GG rafters AWP watches outside
 book ct gun name=Demo 2-2-1
@@ -266,7 +287,7 @@ stop -250 -950 -416
 stop 240 -950 -408 throw=flash
 stop 680 -775 -416
 post 680 -775 -416
-plan t src=CSS era=all conf=well id=nuke-t8 name=Ramp pick
+plan t src=CSS era=all conf=well id=nuke-t8 often=rarely name=Ramp pick
 finish name=Ramp pick: go lower
 finish name=Ramp pick: fake lower, upper
 group 3 for=awp gun=awp name=Ramp
@@ -358,7 +379,7 @@ stop 350 250 -417 do=wait until=40 throw=flash
 stop 638 200 -561
 stop 525 -250 -641
 post 525 -250 -641
-plan t src=CSS era=all conf=well id=nuke-t10 name=Spread
+plan t src=CSS era=all conf=well id=nuke-t10 often=rarely name=Spread
 finish name=Spread: three-way upper
 finish name=Spread: backway and ramp
 group 1 for=awp gun=awp name=Outside AWP
@@ -425,7 +446,7 @@ stop 450 -650 -768
 stop 650 -900 -768
 post 1225 -980 -752
 post 525 -250 -641
-plan t src=community era=all conf=low id=nuke-t11 name=Lower rush
+plan t src=community era=all conf=low id=nuke-t11 often=rarely name=Lower rush
 group 4 for=bomb name=Radio to lower
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -894,7 +915,7 @@ stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 950 -1900 -416 do=hold on=contact
 post 1100 -1650 -416
-plan ct when=broke buy=save src=NoA era=2007 conf=well id=nuke-ct-eco name=NoA eco 3 upper 2 radio
+plan ct when=broke buy=save src=NoA era=2007 conf=well id=nuke-ct-eco often=rarely name=NoA eco 3 upper 2 radio
 group 3 name=Upper
 stop 3200 -500 -352
 stop 1700 -1500 -416
@@ -911,7 +932,7 @@ stop 350 250 -417
 stop 150 -300 -416 do=hold until=30 on=contact
 stop 350 250 -417 do=hold on=contact
 post 525 -250 -641
-plan ct when=broke buy=save src=NoA era=2007 conf=well id=nuke-ct-ramp name=NoA ramp stack
+plan ct when=broke buy=save src=NoA era=2007 conf=well id=nuke-ct-ramp often=rarely name=NoA ramp stack
 group 4 name=Ramp boxes
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -1119,7 +1140,7 @@ group 1 name=Passive outside
 stop 3200 -500 -352
 stop 1700 -1500 -416 do=hold on=contact
 post 750 -1600 -416
-plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct4 name=Pentagram partly aggressive
+plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct4 often=rarely name=Pentagram partly aggressive
 group 1 name=TaZ: rails into the hut
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold until=25 on=contact
@@ -1675,7 +1696,7 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact
 post 525 -250 -641
-plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecomid ref=GF-29671 name=Eco middle squeeze
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecomid ref=GF-29671 often=rarely name=Eco middle squeeze
 group 3 gun=save name=Best spawns: ramp room to lobby, HEs
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -1884,7 +1905,7 @@ stop -250 -950 -416 do=wait until=40
 stop 240 -775 -416 throw=flash
 stop 680 -775 -416
 post 680 -775 -416
-plan t src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbup ref=GF-37928 name=Webster upper rush
+plan t src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbup ref=GF-37928 often=rarely name=Webster upper rush
 group 1 job=entry name=#1: smoke squeaky, out the hut
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -1917,7 +1938,7 @@ stop 950 -1900 -416
 stop 1100 -1650 -416
 stop 750 -1600 -416
 post 750 -1600 -416
-plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecoout ref=GF-29671 name=Eco outside squeeze
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecoout ref=GF-29671 often=rarely name=Eco outside squeeze
 group 3 gun=save name=Best spawns: outside, HE close outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
@@ -2171,7 +2192,7 @@ group 1 name=Outside from the spawn boxes
 stop 3200 -500 -352
 stop 1700 -1500 -416 do=hold on=contact
 post 750 -1600 -416
-plan ct when=broke buy=save src=UK era=2007 conf=common id=p6-nuke-ukflash ref=GF-37928 name=Eco UK lobby flash
+plan ct when=broke buy=save src=UK era=2007 conf=common id=p6-nuke-ukflash ref=GF-37928 often=rarely name=Eco UK lobby flash
 group 1 gun=save name=#1: two flashes into the lobby
 stop 3200 -500 -352
 stop 1060 -950 -88
