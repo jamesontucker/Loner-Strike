@@ -48,6 +48,7 @@ pub mod weaponkind;
 pub mod weaponlayer;
 pub mod weaponassets;
 pub mod weaponviz;
+pub mod weaponskins; // 2.0: Skin Studio (new textures on weapon models, client-side)
 pub mod classes; // Class Studio (docs/CLASSES.md): classes.ini, per-mode lists, model check
 pub mod classviz;
 pub mod classkind; // Community's class kind
@@ -363,6 +364,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(creatures::routes())
         .merge(drafts::routes())
         .merge(weapons::routes())
+        .merge(weaponskins::routes())
         .merge(weaponsend::routes())
         .merge(weaponkind::routes())
         .merge(classes::routes())

@@ -17,6 +17,7 @@ pub mod spr; // P5: sprites for the editor's Content Browser
 pub mod sprwrite; // T1fix: the Sprite maker
 pub mod wad;
 pub mod wadwrite;
+pub mod texquant; // 2.0: Weapon skins (pictures to 8-bit model textures)
 
 use std::fmt;
 

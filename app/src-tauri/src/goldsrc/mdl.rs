@@ -542,6 +542,59 @@ pub fn texture_rgba(t: &Texture) -> super::wad::Rgba {
     super::wad::Rgba { width: t.width, height: t.height, pixels: out }
 }
 
+/// Where a texture's pixels and palette sit in a model file (the Weapon skins editor writes
+/// them in place: nothing else in the file moves or changes).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TextureSlot {
+    pub width: u32,
+    pub height: u32,
+    pub flags: i32,
+    /// file offset of the palette indices (width × height bytes, then the palette)
+    pub at: usize,
+    /// palette bytes the file really has (768, or fewer when a tool cut the last one short)
+    pub palette_len: usize,
+}
+
+/// The textures' places in a model file (or its `<name>T.mdl`), checked like `Model::parse`.
+pub fn texture_slots(bytes: &[u8]) -> Result<Vec<TextureSlot>> {
+    let r = Le::new(bytes, WHAT);
+    if r.bytes(0, 4).ok() != Some(b"IDST".as_slice()) || r.i32(4)? != 10 || r.len() < 244 {
+        return Err(Error::NotFormat { what: WHAT, detail: "no version 10 studio model header".into() });
+    }
+    let (nt, ot) = table(&r, 180, 184, 80, MAX_TEXTURES, "textures")?;
+    let mut out = Vec::with_capacity(nt);
+    for i in 0..nt {
+        let o = ot + i * 80;
+        let (w, h) = (r.i32(o + 68)?, r.i32(o + 72)?);
+        if w <= 0 || h <= 0 || w as u32 > MAX_TEX_SIDE || h as u32 > MAX_TEX_SIDE {
+            return Err(Error::damaged(WHAT, format!("texture {i} is {w}×{h}")));
+        }
+        let at = r.u32(o + 76)? as usize;
+        let n = (w * h) as usize;
+        r.bytes(at, n)?;
+        let palette_len = r.len().saturating_sub(at + n).min(768);
+        if palette_len < 768 - 64 {
+            return Err(Error::damaged(WHAT, format!("texture {i}'s palette is cut short")));
+        }
+        out.push(TextureSlot { width: w as u32, height: h as u32, flags: r.i32(o + 64)?, at, palette_len });
+    }
+    Ok(out)
+}
+
+/// Writes texture `index`'s palette indices and 256-colour palette into the file in place. The
+/// size must be the texture's own; every other byte is left exactly as it was.
+pub fn write_texture(bytes: &mut [u8], index: usize, pixels: &[u8], palette: &[u8]) -> Result<()> {
+    let slots = texture_slots(bytes)?;
+    let s = slots.get(index).ok_or_else(|| Error::damaged(WHAT, format!("there's no texture {index}")))?;
+    if pixels.len() != (s.width * s.height) as usize || palette.len() != 768 {
+        return Err(Error::damaged(WHAT, format!("texture {index} is {}×{}, the new one isn't", s.width, s.height)));
+    }
+    bytes[s.at..s.at + pixels.len()].copy_from_slice(pixels);
+    let p = s.at + pixels.len();
+    bytes[p..p + s.palette_len].copy_from_slice(&palette[..s.palette_len]);
+    Ok(())
+}
+
 /// Builds a model file (tests): one bone, one body part with one model of `tris`
 /// triangles as a strip, one 8×8 texture, two skin families.
 #[cfg(test)]
@@ -734,6 +787,46 @@ mod tests {
         assert!(close(transform(&mats[1], [0.0; 3]), [5.0, 0.0, 10.0]));
         assert!(close(transform(&mats[1], [1.0, 0.0, 0.0]), [5.0, 1.0, 10.0]));
         assert!(close(rotate(&mats[1], [1.0, 0.0, 0.0]), [0.0, 1.0, 0.0]));
+    }
+
+    #[test]
+    fn texture_write_round_trip() {
+        let good = fixture::build(false);
+        let m = Model::parse(good.clone()).unwrap();
+        let slots = texture_slots(&good).unwrap();
+        assert_eq!(slots.len(), 1);
+        assert_eq!((slots[0].width, slots[0].height), (m.textures[0].width, m.textures[0].height));
+        let n = (slots[0].width * slots[0].height) as usize;
+        let pixels: Vec<u8> = (0..n).map(|i| (i * 7 % 256) as u8).collect();
+        let palette: Vec<u8> = (0..768).map(|i| (255 - i % 256) as u8).collect();
+        let mut b = good.clone();
+        write_texture(&mut b, 0, &pixels, &palette).unwrap();
+        assert_eq!(b.len(), good.len());
+        // the changed texture loads in the parser, and nothing else in the file changed
+        let m2 = Model::parse(b.clone()).unwrap();
+        assert_eq!(m2.textures[0].pixels, pixels);
+        assert_eq!(m2.textures[0].palette[..slots[0].palette_len], palette[..slots[0].palette_len]);
+        assert_eq!(m2.bones, m.bones);
+        assert_eq!(m2.bodyparts, m.bodyparts);
+        let span = slots[0].at..slots[0].at + n + slots[0].palette_len;
+        for (i, (x, y)) in good.iter().zip(&b).enumerate() {
+            if !span.contains(&i) {
+                assert_eq!(x, y, "byte {i} changed");
+            }
+        }
+        // written back, it's the file it was
+        write_texture(&mut b, 0, &m.textures[0].pixels, &m.textures[0].palette).unwrap();
+        assert_eq!(&b[..span.start], &good[..span.start]);
+        assert_eq!(&b[span.end..], &good[span.end..]);
+        // a wrong size or a missing texture is refused, the file untouched
+        let before = b.clone();
+        assert!(write_texture(&mut b, 0, &pixels[1..], &palette).is_err());
+        assert!(write_texture(&mut b, 3, &pixels, &palette).is_err());
+        assert_eq!(b, before);
+        // the companion file's textures too
+        let mut t = fixture::textures_file();
+        write_texture(&mut t, 0, &pixels, &palette).unwrap();
+        assert_eq!(Model::parse(t).unwrap().textures[0].pixels, pixels);
     }
 
     #[test]
