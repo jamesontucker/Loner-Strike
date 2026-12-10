@@ -7,7 +7,7 @@ book t lost name=Era-style: force B main
 book t gun name=Era-style: early mid, then A
 book t gun name=Era-style: strong A halls
 book t gun name=Era-style: fake A, take B back
-book t gun name=Era-style: B split main and back
+book t gun name=FORGE-06: B split rush
 book t gun name=Era-style: B rush through the back
 book t gun name=Era-style: spread
 book t gun name=Era-style: eco rush the back
@@ -17,6 +17,7 @@ book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
 book ct won name=Era-style: anti-eco nade stack
 book ct gun name=Era-style: B setup, man on the back
+book ct gun name=FORGE-06: 3 B (2 on the back), 2 A
 book ct gun name=Era-style: A setup
 book ct gun name=Era-style: early mid contest
 book ct gun name=Era-style: eco stack B
@@ -135,7 +136,7 @@ stop -1008 -1384 -64
 post -1008 -1384 -64
 post -650 -1480 -64
 post -950 -850 -64
-plan t deadline=75 id=forge-era-bsplit src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: B split main and back
+plan t deadline=75 src=FORGE-06 era=2006-2007 conf=common id=p5-forge ref=FORGE-06 name=FORGE-06: B split rush
 group 3 for=bomb name=B main
 stop 1800 -500 64
 stop 900 -450 64
@@ -179,7 +180,7 @@ stop -950 -850 -64
 stop -1008 -1384 -64
 post -950 -850 -64
 plan t id=forge-era-spread src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: spread
-finish name=Era-style: B split main and back
+finish name=FORGE-06: B split rush
 finish name=Era-style: early mid, then A
 group 2 name=Mid
 stop 1650 -200 64
@@ -274,6 +275,29 @@ stop -900 -200 -64
 stop -950 -850 -64 do=hold on=contact throw=flash
 post -1008 -1384 -64
 post -650 -1480 -64
+plan ct src=FORGE-06 era=2006-2007 conf=common id=p5-forge-ct ref=FORGE-06 name=FORGE-06: 3 B (2 on the back), 2 A
+group 2 for=anchor need=1 name=B back entrance, riflers close
+stop -1300 1050 64
+stop -1800 0 64
+stop -1700 -1100 64
+stop -1008 -1384 -64
+stop -650 -1480 -64 do=hold on=contact throw=flash
+post -1008 -1384 -64
+group 1 for=awp gun=awp name=AWP: platform on B main
+stop -1300 1050 64
+stop -1000 500 64
+stop -1000 150 1
+stop -900 -200 -64
+stop -950 -850 -64
+stop -300 -1050 64 do=hold on=contact
+post -950 -850 -64
+group 2 name=A: stack mid ramp or halls
+stop -1300 1050 64
+stop -1450 1250 64
+stop -1576 1500 112
+stop -950 1450 64 do=hold on=contact throw=flash
+post -1576 1500 112
+post -800 1050 62
 plan ct often=often id=forge-era-ctb src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: B setup, man on the back
 group 1 for=anchor need=1 name=B main
 stop -1300 1050 64
