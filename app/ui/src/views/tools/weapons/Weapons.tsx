@@ -520,6 +520,9 @@ export default function Weapons() {
                   action={
                     <>
                       {!part && modes.data?.modes && <AddToModes on={onIn.length > 0} busy={!!working} onClick={() => setChoosing(true)} />}
+                      <button type="button" className="btn" title={tr("skins:changeLookHelp")} onClick={() => useNav.getState().go("tools", `skins:custom:${shown.name}`)}>
+                        {tr("skins:changeLook")}
+                      </button>
                       <PlayIt dirty={dirty} quiet={dirty || (!part && !onIn.length)} busy={!!working && !playing && working !== tx("busy.remixing")} working={working} onClick={() => void play()} />
                     </>
                   }

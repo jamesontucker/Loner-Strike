@@ -466,6 +466,14 @@ fn remove_files_as(game: Option<&crate::game::Game>, it: &Installed, updating: b
                 }
             }
         }
+        // Skin Studio: the skin it put with your skins (taken off your game first if it's on)
+        Kind::Skin => {
+            if let Some(g) = game {
+                if !updating {
+                    super::weaponskins::uninstall_shared(g, &it.key())?;
+                }
+            }
+        }
         // Weapon Studio: its block in weapons.ini and the files only it wrote
         Kind::Weapon => {
             if let Some(g) = game {

@@ -134,6 +134,9 @@ pub enum Kind {
     /// Class Studio: one shared player class (`gb<id>_<name>`), installed as a block in classes.ini
     /// with the custom weapons and creature types it carries (tools/classkind.rs)
     Class,
+    /// Skin Studio: one weapon skin (new textures for a stock or shared weapon's models), kept with
+    /// your skins and applied from Skin Studio (tools/weaponskins.rs)
+    Skin,
     #[default]
     #[serde(other)]
     Other,
@@ -150,6 +153,7 @@ impl Kind {
             "creature" => Kind::Creature,
             "weapon" => Kind::Weapon,
             "class" => Kind::Class,
+            "skin" => Kind::Skin,
             _ => return None,
         })
     }
@@ -167,7 +171,7 @@ impl Kind {
     /// Try it works for this kind (prefabs go to the map editor's library, not an installer section).
     pub fn can_install(self) -> bool {
         // (modes: Game Mode Studio graphs, built on this computer by the Studio's compiler)
-        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature || self == Kind::Weapon || self == Kind::Class
+        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature || self == Kind::Weapon || self == Kind::Class || self == Kind::Skin
     }
 
     /// Why there's no one-click install for this kind yet.
@@ -606,6 +610,9 @@ pub struct Item {
     /// Weapon Studio: the shared weapons it brings (weapons/weapons.ini in the package)
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub weapons: Vec<super::weaponkind::ItemWeapon>,
+    /// Skin Studio: the weapon a skin is for and how much it changes
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin: Option<super::weaponskins::ItemSkin>,
     /// Weapon Studio: shared weapons it uses that come from Community on their own (by name,
     /// `gb<id>_<name>`): Get fetches them, asking first, ≤ 16
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1832,6 +1839,18 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
         let _ = std::fs::remove_dir_all(&tmp);
         return r;
     }
+    if kind == Kind::Skin {
+        // Skin Studio: a skin goes in with your skins (checked like a skin file you open); you
+        // apply it in Skin Studio. No job, nothing written into the game here.
+        let file = pick_file(&files, asked, listed)?;
+        let f = files.iter().find(|f| f["id"].as_i64() == Some(file)).cloned().unwrap_or_default();
+        note.file = file;
+        note.md5 = s(&f["md5"]);
+        let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::weaponskins::MAX_ZIP, false)?;
+        let r = super::weaponskins::install_shared(game, &src, note.clone(), it.as_ref());
+        let _ = std::fs::remove_dir_all(&tmp);
+        return r;
+    }
     if kind == Kind::Weapon {
         // Weapon Studio: a weapon is a block in weapons.ini (plus its files), no job
         let file = pick_file(&files, asked, listed)?;
@@ -2766,6 +2785,7 @@ pub fn authors_block(it: &Item, own: &str, maker: &dyn Fn(i64) -> Option<String>
         Kind::Creature => ("Creature", "creature"),
         Kind::Weapon => ("Weapon", "weapon"),
         Kind::Class => ("Class", "class"),
+        Kind::Skin => ("Weapon skin", "skin"),
         Kind::Spray => ("Spray", "spray"),
         Kind::Texture => ("Textures", "textures"),
         Kind::Other => ("Author", "work"),
@@ -2804,6 +2824,9 @@ pub fn gamebanana_form(p: &Package) -> Value {
     }
     if it.kind == Kind::Class {
         return super::classkind::gamebanana_form(p);
+    }
+    if it.kind == Kind::Skin {
+        return super::weaponskins::gamebanana_form(p);
     }
     if it.kind == Kind::Prefab {
         let mut text = format!("{}\n\nA map editor prefab made with Loner-Strike (lonerstrike.com): open Tools > Community in the app and click Try it to add it to your prefab library. prefabs/*.map is a plain Valve 220 .map for any GoldSrc editor.\n", it.summary);

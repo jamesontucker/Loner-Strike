@@ -56,6 +56,8 @@ mod tests {
             .route("/api/navs/learn", get(|| async { Json(json!({"result": null, "running": false})) }).post(|| async { Json(json!({"error": "Learning a map needs the app."})) }))
             // textures & models: GameBanana downloads in progress
             .route("/api/gb/jobs", get(|| async { Json(json!({"jobs": []})) }))
+            // Skins & models (?page=skins): nothing installed from GameBanana here
+            .route("/api/gb/installed", get(|| async { Json(json!([])) }))
             .route("/api/tools/dev", get(|| async { Json(json!({"dev": true})) }));
         // History & restore, and "Undo" after a save (safety.rs), like the app's listener
         let app = super::super::local_routes().merge(extra).merge(crate::safety::routes()).layer(axum::middleware::from_fn(crate::safety::mark_saves)).with_state(st);

@@ -43,6 +43,8 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
   // Weapon Studio: a weapon, handed over by its Share button ("community:publish:weapon:<name>")
   // Class Studio: a class, handed over by its Share button ("community:publish:class:<name>")
   if (map?.startsWith("class:")) return <PublishClass name={map.slice(6)} onBack={() => useNav.getState().go("tools", "classes")} onDone={onDone} />;
+  // Skin Studio: a skin, handed over by its Publish button ("community:publish:skin:<id>")
+  if (map?.startsWith("skin:")) return <PublishSkin id={map.slice(5)} onBack={() => useNav.getState().go("tools", "skins")} onDone={onDone} />;
   if (map?.startsWith("weapon:")) return <PublishWeapon name={map.slice(7)} onBack={() => useNav.getState().go("tools", "weapons")} onDone={onDone} />;
   if (map) return <PublishMap map={map} onBack={() => onMap(undefined)} onDone={onDone} />;
   return (
@@ -1158,5 +1160,83 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
           </div>
         )}
     </>
+  );
+}
+
+// ---- a weapon skin (Skin Studio) -------------------------------------------------------------------
+
+const SkinPreview = lazy(() => import("../skins/SkinPreview"));
+type SkinReady = { id: string; name: string; weapon: string; label?: string; textures: number; models: string[]; needs: string[]; blockers: string[]; member?: number; error?: string };
+
+/** One of your skins as a skin file, with a picture of it in 3D. */
+function PublishSkin({ id, onBack, onDone }: { id: string; onBack: () => void; onDone: () => void }) {
+  const toast = useToast();
+  const q = useQuery({ queryKey: ["tools", "community", "ready-skin", id], queryFn: () => getJson<SkinReady>(`/api/tools/community/publish-skin/${encodeURIComponent(id)}`), retry: false });
+  const [title, setTitle] = useState("");
+  const [summary, setSummary] = useState("");
+  const [author, setAuthor, remember] = useAuthor();
+  const [picture, setPicture] = useState<string | null>(null);
+  const [memberText, setMemberText] = useState("");
+  const [done, setDone] = useState<{ pkg: Package; form: Form } | null>(null);
+  const view = useRef<HTMLDivElement>(null);
+  const { working, run } = useBusy();
+  useEffect(() => {
+    if (q.data?.name) setTitle((v) => v || q.data.name);
+  }, [q.data?.name]);
+  const head = <Head title={q.data?.name || id} kind={tx("skinKind")} onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("readingSkin")} /></div>;
+  if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, tx("couldntReadSkin"))} onRetry={() => q.refetch()} /></div>;
+  if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
+  const r = q.data;
+  const weapon = r.label || r.weapon.replace(/^custom:/, "");
+  const snap = () => {
+    const c = view.current?.querySelector("canvas");
+    try {
+      const url = c?.toDataURL("image/png");
+      if (!url || url.length < 200) return toast(tx("couldntTakePictureWait"), true);
+      setPicture(url);
+    } catch {
+      toast(tx("couldntTakePicture"), true);
+    }
+  };
+  const build = () =>
+    run(tx("packing"), async () => {
+      remember();
+      const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-skin/${encodeURIComponent(id)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText), preview: { name: "preview.png", data: picture ?? "" } });
+      if (res.error) return toast(serverText(res), true);
+      setDone({ pkg: res.package, form: res.form });
+    });
+  const blocked = r.blockers.length > 0;
+  return (
+    <div className="cm-pub" data-testid="cm-pub-skin">
+      {head}
+      <Step n={1} title={tx("checks")}>
+        <Checks rows={[
+          { state: "ok", title: tx("skinKind"), why: tx("skinSharedAs", { textures: tr("skins:changedCount", { count: r.textures }).replace(/\.$/, ""), weapon }) },
+          ...r.needs.map((n) => ({ state: "ok" as const, title: tx("skinKind"), why: tx("skinNeeds", { weapon: n }) })),
+          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+        ]} />
+      </Step>
+      <Step n={2} title={tx("details")}>
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutThing")} />
+        <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />
+      </Step>
+      <Step n={3} title={tx("pictureNote")} note={tx("turnGoodAngleTake")}>
+        <div className="cm-creature-shot">
+          <div ref={view} className="cm-creature-view">
+            <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3dView")}</p>}>
+              <SkinPreview id={id} />
+            </Suspense>
+          </div>
+          <div className="cm-creature-pic">
+            {picture ? <img src={picture} alt={tx("pictureLabel", { name: title || id })} /> : <p className="muted small-note">{tx("noPictureYet")}</p>}
+            <button type="button" className="btn small" onClick={snap}>{picture ? tx("takeAgain") : tx("takePictureAlt")}</button>
+          </div>
+        </div>
+      </Step>
+      <Action note={blocked ? tx("fixWhatsAboveFirst") : !title.trim() || !author.trim() ? tx("giveNameSayMade") : !(r.member || memberFrom(memberText)) ? tx("addGamebananaProfile") : !picture ? tx("takePicture") : tx("nextUploadSkins")}>
+        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || !title.trim() || !author.trim() || !picture || !(r.member || memberFrom(memberText))} onClick={build} />
+      </Action>
+    </div>
   );
 }

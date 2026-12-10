@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { addFromFile, getJson, isAbort, ON_THIS_COMPUTER, isSharedId, postJson, targetKey, useActions, usePoll, useStable } from "../api";
 import { useAppInfo, useGameState, useMaps } from "../queries";
 import { useNav, type Section } from "../store";
@@ -484,7 +484,7 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
  *  and a way to get more of that kind (Get more, opened on it): a chip per kind when there's
  *  more than one. */
 const KIND_NAMES = (): Record<string, string> => ({ skins: tr("getMore:weaponSkins"), players: tr("getMore:playerModels"), sprays: tr("getMore:section.sprays.name"), sprites: tr("getMore:effects"), gui: tr("getMore:hudMenus"), sounds: tr("getMore:sounds"), textures: tr("getMore:section.textures.name") });
-export function MyContent({ kinds, title, note, empty }: { kinds: string[]; title: string; note: string; empty: string }) {
+export function MyContent({ kinds, title, note, empty, extra }: { kinds: string[]; title: string; note: string; empty: string; /** shown under the heading (Skins & models: Skin Studio) */ extra?: ReactNode }) {
   const { t } = useT("getMore");
   const [kind, setKind] = useState<string>(kinds.length > 1 ? "all" : kinds[0]);
   const these = kind === "all" ? kinds : [kind];
@@ -506,6 +506,7 @@ export function MyContent({ kinds, title, note, empty }: { kinds: string[]; titl
           </div>
         )}
       </div>
+      {extra}
       <InstalledList key={kind} only={these} onChanged={() => {}} empty={empty} />
     </div>
   );
@@ -519,6 +520,12 @@ export function MySkins() {
       title={t("skinsModels")}
       note={t("skins.note")}
       empty={t("skins.none")}
+      extra={
+        <div className="banner row">
+          <span>{tr("skins:makeOwnHint")}</span>
+          <button className="btn" onClick={() => useNav.getState().go("tools", "skins")}>{tr("skins:openStudio")}</button>
+        </div>
+      }
     />
   );
 }

@@ -54,7 +54,7 @@ TAG_ALSO = "Loner-Strike"
 GB_HOST = "gamebanana.com"
 GB_API = f"https://{GB_HOST}/apiv11"
 USER_AGENT = "LonerStrike/1.0 (community server; +https://lonerstrike.com)"
-KINDS = ("map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class")
+KINDS = ("map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class", "skin")
 MODELS = {"mod": "Mod", "mods": "Mod", "spray": "Spray", "sprays": "Spray"}
 # GameBanana's CS 1.6 categories (COMMUNITY.md section 1)
 CAT_MAPS, CAT_PREFABS, CAT_TEXTURES, CAT_AMXX = 5474, 451, 681, 3521
@@ -142,6 +142,7 @@ _MODE_ID = re.compile(r"^[A-Za-z0-9_]{1,32}$")
 
 # custom creatures a map, mode, prefab or creature package carries: the rules live in formats.py
 # (the checker child reads the fragment itself)
+from formats import skin_weapon_ok  # noqa: E402 (Skin Studio: the weapon a skin is for)
 from formats import BUILTIN_CREATURES, CREATURES_FILE, CREATURES_TYPES, creature_name_ok, creatures_ini_problem, creatures_ini_sections, creatures_ini_types, namespace_is  # noqa: E402,F401
 
 
@@ -440,7 +441,8 @@ def clean_item(raw):
     # ...and the shared weapons it uses that come from Community on their own (fetched on install)
     needs = []
     for n in _list(raw, "needsWeapons", 16):
-        if not _weapon_name(n) or kind not in WEAPON_KINDS:
+        # (a Skin Studio skin of a shared custom weapon needs that weapon)
+        if not _weapon_name(n) or kind not in WEAPON_KINDS + ("skin",):
             _bad("needsWeapons")
         if n not in needs and not any(w["name"] == n for w in weapons):
             needs.append(n)
@@ -475,6 +477,18 @@ def clean_item(raw):
         if kind not in ("weapon", "mode", "creature", "prefab", "class"):
             _bad("logicCapabilities")
         it["logicCapabilities"] = lcaps
+
+    # Skin Studio: which weapon a skin is for and how much it changes
+    sk = _obj(raw, "skin")
+    if kind == "skin":
+        if sk is None or not skin_weapon_ok(sk.get("weapon")):
+            _bad("skin")
+        it["skin"] = {"weapon": sk["weapon"], "textures": _int(sk, "textures", 1, 64), "models": _int(sk, "models", 1, 3)}
+        w = sk["weapon"]
+        if w.startswith("custom:") and w[7:] not in it.get("needsWeapons", []):
+            _bad("needsWeapons")
+    elif sk is not None:
+        _bad("skin")
 
     m = _obj(raw, "map")
     if kind == "map" and m is None:
@@ -974,6 +988,20 @@ def _weapon_bundle_path(kind, p, parts, ext):
     return kind in ("mode", "creature", "prefab", "class") and p.startswith("weapons/logic/") and len(parts) == 3 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[2]) is not None
 
 
+def refine_kind(facts, manifest):
+    """A skin is uploaded among GameBanana's weapon skins like a custom weapon: its package's
+    loner-strike.json says which (only ever narrowing a skins page to "skin")."""
+    if manifest is None or facts.get("kind") not in ("weapon", "creature"):
+        return facts
+    try:
+        d = json.loads(manifest.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        return facts
+    if isinstance(d, dict) and isinstance(d.get("item"), dict) and d["item"].get("kind") == "skin":
+        return dict(facts, kind="skin")
+    return facts
+
+
 def allowed_path(kind, p):
     """May this (normalised) path be in a package of this kind? An allow-list: anything not
     named here is refused."""
@@ -986,6 +1014,10 @@ def allowed_path(kind, p):
     if p == CREATURES_FILE:
         # (a weapon or class brings the creature types its behaviors spawn)
         return kind in ("map", "mode", "prefab", "creature", "weapon", "class")
+    if kind == "skin":
+        # Skin Studio: one skin file (pictures for a weapon's textures, checked by formats.check_skin)
+        # and a preview picture; nothing else
+        return p == "skins/skin.lsskin" or (top == "skins" and len(parts) == 2 and parts[1].startswith("preview") and ext in (".png", ".jpg", ".jpeg"))
     if kind == "weapon":
         # Weapon Studio: one shared custom weapon: its weapons.ini section, its own models, sounds and
         # sprites, its HUD entry (sprites/weapon_lsw_<name>.txt), a preview picture
@@ -1243,7 +1275,7 @@ def build_item(model, gb, facts, sizes, manifest):
     kind, f = facts["kind"], facts["file"]
     if manifest is not None:
         it = package_item(manifest, kind)
-    elif kind in ("map", "mode", "prefab", "creature", "weapon", "class"):
+    elif kind in ("map", "mode", "prefab", "creature", "weapon", "class", "skin"):
         raise Reject(422, "The package has no loner-strike.json. Make it with the app's Publish and upload that zip unchanged.")
     else:
         it = {"kind": kind, "summary": "", "games": ["cstrike"], "tags": []}
@@ -1270,6 +1302,8 @@ def build_item(model, gb, facts, sizes, manifest):
         sid = int(facts.get("submitterId") or 0)
         if sid <= 0 or any(not c["name"].startswith(f"gb{sid}_") for c in it["classes"]):
             raise Reject(422, "The package's classes aren't named for the GameBanana member who uploaded it. Make it again with Publish, with your own profile link.")
+    if kind == "skin" and not any(p.replace("\\", "/").lower() == "skins/skin.lsskin" for p in sizes):
+        raise Reject(422, "The package lists a skin but doesn't include it. Make it again with Publish.")
     if kind == "class" and not any(p.replace("\\", "/").lower() == "classes/classes.ini" for p in sizes):
         raise Reject(422, "The package lists a class but doesn't include it. Make it again with Publish.")
     it.pop("health", None)
@@ -1387,7 +1421,7 @@ def gb_link(model, gb):
 # Discord link buttons take http(s) only, so not the app's loner-strike:// link: the docs say how
 # to open Community and install from it
 INSTALL_LINK = "https://lonerstrike.com/docs.html#community-try"
-KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature", "weapon": "Weapon", "class": "Class"}
+KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature", "weapon": "Weapon", "class": "Class", "skin": "Weapon skin"}
 
 
 def public_card(item, update):
@@ -2061,7 +2095,7 @@ def index_item(row):
     if it.get("source"):
         out["source"] = True
     # what it brings and needs (Creature, Weapon and Class Studio): the app finds other makers' items by these
-    for k in ("creatures", "weapons", "needsWeapons", "classes", "needsClasses", "logicCapabilities"):
+    for k in ("creatures", "weapons", "needsWeapons", "classes", "needsClasses", "logicCapabilities", "skin"):
         if it.get(k):
             out[k] = it[k]
     out.update(screenshots=list(it.get("screenshots") or [])[:MAX_SHOTS], tags=list(it.get("tags") or []),
@@ -2160,6 +2194,7 @@ class Community:
             raise Reject(502, "GameBanana's file server didn't answer. Try again in a few minutes.")
         finally:
             self.pkg_slots.release()
+        facts = refine_kind(facts, manifest)
         check_package(list(sizes), facts["kind"])
         item = build_item(model, gb, dict(facts, file=f), sizes, manifest)
         # the files themselves, one by one (kept with the entry; not part of the index)

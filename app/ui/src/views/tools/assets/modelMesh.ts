@@ -46,10 +46,11 @@ export function modelGeometry(bundle: ModelBundle) {
 }
 
 /** One texture per model texture; `done` is called as each one arrives (or fails). */
-export function modelTextures(item: { folder: string; path: string }, bundle: ModelBundle, done: () => void) {
+/** `urls`: pictures to draw instead of the file's own, per texture (Skin Studio's live preview). */
+export function modelTextures(item: { folder: string; path: string }, bundle: ModelBundle, done: () => void, urls?: (string | undefined)[]) {
   const loader = new THREE.TextureLoader();
   return bundle.textures.map((_, i) => {
-    const t = loader.load(modelTextureUrl(item, i), done, undefined, done);
+    const t = loader.load(urls?.[i] ?? modelTextureUrl(item, i), done, undefined, done);
     t.flipY = false;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = 4;
