@@ -2236,3 +2236,286 @@ stop 1600 -850 -324
 stop 900 -600 -224
 stop 700 100 -224 do=hold on=contact
 post 900 -600 -224
+plan t when=pistol often=rarely src=compLexity era=2006 conf=well id=col06-train-tpistol1 name=compLexity pistol inner walk
+group 3 move=walk name=Corey Danny Matt: peek the low ramp
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=wait throw=flash
+stop 260 -1280 -360
+post -388 -875 -324
+post 260 -1280 -360
+group 2 for=bomb name=Derek Tyler: follow, nade Z, plant
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait
+stop -388 -875 -324
+stop 260 -1280 -360 throw=he
+stop 900 -1300 -360
+post 900 -1300 -360
+post 260 -1280 -360
+plan t deadline=80 often=rarely src=compLexity era=2006 conf=well id=col06-train-311 name=compLexity 3-1-1 modified
+group 1 job=bait name=Danny: low ramp smoke and flash
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=hold until=45 throw=smoke,flash
+post -388 -875 -324
+group 3 for=bomb name=Alley: left smokes, haul to CT spawn
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=50 throw=smoke,smoke,smoke
+stop 1000 450 -224 throw=flash,flash
+stop 1600 -250 -224
+stop 1300 -160 -224
+post 1600 -250 -224
+post 1300 -160 -224
+post 1600 -850 -324
+group 1 for=lurk name=Matt: ladder room box
+stop -1700 1350 -224
+stop -625 150 16
+stop -550 -395 16 do=hold
+post -550 -395 16
+plan t deadline=85 often=rarely src=compLexity era=2006 conf=well id=col06-train-fake311 name=compLexity fake 3-1-1
+group 2 for=bomb name=Danny Matt: low ramp smoke, upper
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 throw=smoke,flash
+stop -898 -598 -80
+stop -900 -1300 -144
+stop 200 -1750 -106 do=hold until=55
+stop 260 -1280 -360
+post 260 -1280 -360
+post 200 -1750 -106
+group 3 job=flank name=Alley: smoke, rush into CT spawn
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=50 throw=smoke
+stop 1000 450 -224
+stop 1600 -250 -224
+stop 1600 -850 -324
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360
+post 1300 -925 -324
+plan t deadline=85 often=rarely src=compLexity era=2006 conf=well id=col06-train-squeeze name=compLexity squeeze
+group 3 job=bait name=Danny Matt Derek: inner to CT spawn
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait until=45 throw=flash
+stop -388 -875 -324 throw=smoke,smoke
+stop 260 -1280 -360 throw=flash
+stop 1300 -925 -324 throw=flash
+stop 1600 -850 -324
+stop 1600 -250 -224
+post 1600 -250 -224
+group 2 move=walk for=bomb name=Tyler Corey: alley slow, CT spawn
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=45
+stop 1000 450 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+plan t deadline=82 often=rarely src=compLexity era=2006 conf=well id=col06-train-fakedefault name=compLexity 4th round fake default
+group 1 name=Matt: mid flash, smoke, to inner
+stop -1700 1350 -224
+stop -300 720 -224 throw=flash
+stop 250 250 -224 throw=smoke,flash
+stop -300 720 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324
+stop 260 -1280 -360
+post 260 -1280 -360
+group 2 job=flank name=Tyler Corey: alley, smoke right
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 throw=smoke,flash
+stop 1000 450 -224
+stop 1600 -250 -224
+stop 1600 -850 -324
+stop 1300 -925 -324
+post 1300 -925 -324
+group 1 for=awp gun=awp name=Danny: AWP on the ramp
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=hold
+post -388 -875 -324
+group 1 for=bomb name=Derek: bomb, inner
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait until=45
+stop -388 -875 -324
+stop 260 -1280 -360
+post 900 -1300 -360
+plan t when=pistol often=rarely src=compLexity era=2006 conf=well id=col06-train-tpistol2 name=compLexity pistol top ramp drop
+group 4 for=bomb name=Inner, top ramp, drop and plant
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -900 -1300 -144
+stop 200 -1750 -106 do=wait throw=smoke,flash
+stop 260 -1280 -360
+stop 900 -1300 -360
+post 900 -1300 -360
+post 260 -1280 -360
+group 1 job=bait name=Matt: bait the nades
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=hold for=6
+stop -898 -598 -80
+stop -900 -1300 -144
+stop 200 -1750 -106
+stop 260 -1280 -360
+post 200 -1750 -106
+plan t buy=force src=compLexity era=2006 conf=well id=col06-train-r2 name=compLexity round 2 inner (Galils)
+group 2 job=bait name=First spawns: bait the nades
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=hold for=4
+stop -898 -598 -80 do=wait
+stop -388 -875 -324
+stop 260 -1280 -360
+post 260 -1280 -360
+group 2 for=bomb name=Low smokes, flash, nade Z
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait throw=smoke,smoke
+stop -388 -875 -324 throw=flash
+stop 260 -1280 -360 throw=he
+stop 900 -1300 -360
+post 900 -1300 -360
+post 1300 -925 -324
+group 1 job=flank name=Matt: top smoke and nade, flank
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -900 -1300 -144 throw=smoke
+stop 200 -1750 -106 throw=he
+stop -900 -1300 -144 do=hold
+post -900 -1300 -144
+plan t deadline=85 often=rarely src=compLexity era=2006 conf=well id=col06-train-noa name=compLexity NoA
+group 3 for=bomb name=Down the ladder, smokes, back inner
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=hold until=45
+stop -550 -395 16 throw=smoke,smoke,smoke
+stop -898 -598 -80
+stop -388 -875 -324 do=wait until=55
+stop 260 -1280 -360
+post 260 -1280 -360
+post 900 -1300 -360
+group 1 job=bait name=Tyler: alley flashes, distraction
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=45 throw=flash
+stop 1000 450 -224 do=hold
+post 1000 450 -224
+group 1 name=Matt: inner flank
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=hold until=55
+stop -388 -875 -324
+stop 260 -1280 -360
+post -388 -875 -324
+plan t deadline=80 often=rarely src=compLexity era=2006 conf=well id=col06-train-innerhold name=compLexity inner hold
+group 4 for=bomb name=Left ramp, push, flash far
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait throw=smoke,smoke
+stop -388 -875 -324 throw=flash,flash
+stop 260 -1280 -360
+stop 900 -1300 -360
+post 900 -1300 -360
+post 260 -1280 -360
+post 1300 -925 -324
+group 1 name=Danny: top halls peeker
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -900 -1300 -144
+stop 200 -1750 -106 do=hold
+post 200 -1750 -106
+plan t deadline=82 often=rarely src=compLexity era=2006 conf=well id=col06-train-fakeinner name=compLexity fake inner hold
+group 3 job=bait name=Inner: smokes, push into Z
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait throw=smoke,smoke
+stop -388 -875 -324 throw=flash,flash
+stop 260 -1280 -360
+stop 1300 -925 -324
+stop 1600 -850 -324
+post 1600 -850 -324
+group 1 for=bomb name=Matt: top smoke, ladder, bomb
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait throw=smoke
+stop -550 -395 16
+stop -600 -425 -224
+stop -450 -275 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+group 1 name=Danny: mid, delayed
+stop -1700 1350 -224
+stop -300 720 -224 do=hold until=55
+stop 250 250 -224
+stop 700 100 -224
+post 700 100 -224
+plan t deadline=85 often=rarely src=compLexity era=2006 conf=well id=col06-train-delaymid name=compLexity delay mid and ladder
+group 2 name=Corey Tyler: mid smokes and flashes
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait until=55 throw=smoke,flash,flash
+stop 700 100 -224
+post 700 100 -224
+group 1 name=Justin: ladder room spam, boost
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16 throw=flash
+stop -600 -425 -224 do=wait until=55 throw=flash
+stop -450 -275 -224
+post -450 -275 -224
+group 1 name=Danny: ladder room box
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16 do=hold until=55
+stop -600 -425 -224
+stop -450 -275 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+group 1 for=bomb name=Matt: under the ladder train, bomb
+stop -1700 1350 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait until=55
+stop -450 -275 -224
+stop 1050 -100 -224
+stop 1300 -160 -224
+post 1050 -100 -224
+post 1300 -160 -224
+plan ct when=pistol src=compLexity era=2006 conf=well id=col06-train-ctpistol name=compLexity pistol Sunman
+group 3 name=First three: nades over the wall
+stop 1750 -1400 -324
+stop 1600 -850 -324 throw=he
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+group 1 name=Above the ladder: T stairs
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224
+stop -450 -275 -224
+stop -600 -425 -224 do=hold on=contact
+post -450 -275 -224
+group 1 name=Mid
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224 do=hold on=contact
+post 900 -600 -224
