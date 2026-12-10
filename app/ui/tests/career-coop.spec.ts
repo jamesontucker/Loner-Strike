@@ -61,6 +61,9 @@ function host() {
           case "ready-wait": if (hv.ready) hv.ready.late = false; return { ok: true };
           case "start-night": hv.server = { night: b.night }; return { ok: true };
           case "remove": hv.friends = []; return { ok: true };
+          case "vote-open": hv.votes.unshift({ id: "v9", kind: "plan", night: "", about: String(b.about), options: b.options as string[], count: [0, 1], picked: null }); return { ok: true, id: "v9" };
+          case "vote-close": hv.votes = hv.votes.map((v) => (v.id === b.vote ? { ...v, picked: b.pick } : v)); return { ok: true };
+          case "answer-suggestion": hv.suggestions = hv.suggestions.map((s) => (s.id === b.suggestion ? { ...s, taken: b.take, why: b.why } : s)); return { ok: true };
           default: return { ok: true };
         }
       }
@@ -180,6 +183,35 @@ function friendApp() {
     },
   };
 }
+
+test.describe("stage 2", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
+  });
+
+  test("the host opens a vote, picks, and answers a friend's suggestion with why", async ({ page }) => {
+    const h = host();
+    h.hv.on = true;
+    h.view.career.coop.on = true;
+    h.kevJoins();
+    h.hv.suggestions = [{ id: "s1", from: "m1", name: "Kev", kind: "sign", text: "sign the awper from #pickup", taken: null, why: "", at: 0, week: 6 }];
+    await open(page, { section: "career", handle: h.handle });
+    await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
+    const s2 = page.locator("[data-coop-stage2]");
+    await s2.getByLabel("Vote on").fill("T opening on de_dust2");
+    await s2.getByLabel(/Choices/).fill("Long, Mid");
+    await s2.getByRole("button", { name: "Open the vote" }).click();
+    await expect(s2.locator("[data-vote=v9]")).toContainText("Long 0 · Mid 1", { timeout: 8000 });
+    await s2.locator("[data-vote=v9]").getByRole("button", { name: "Pick Mid" }).click();
+    await expect(s2.locator("[data-vote=v9]")).toContainText("Picked: Mid", { timeout: 8000 });
+    const sug = s2.locator("[data-suggestion=s1]");
+    await sug.getByPlaceholder(/Why/).fill("no money this week");
+    await sug.getByRole("button", { name: "Not now" }).click();
+    await expect.poll(() => h.posts.find(([, b]) => b.do === "answer-suggestion")?.[1]).toMatchObject({ take: false, why: "no money this week" });
+    await expect(sug).toContainText("not taken: no money this week", { timeout: 8000 });
+    await shot(page, "host-stage2");
+  });
+});
 
 test.describe("the friend", () => {
   test("joins with an invite, makes a player, answers the ready check, joins the night, talks in #clan", async ({ page }) => {
