@@ -180,7 +180,7 @@ function NightBlock({ n, view, isNext, setView, openTab }: { n: Night; view: Vie
         <span>
           <b>{vs?.name ?? n.vs}</b>
           <small className="wk-dim">{timeText ? t("week2.mapAt", { map: n.map, time: timeText }) : n.map}</small>
-          {typeof n.map_was === "string" && n.map_was && <small className="wk-dim">{t("night.mapWas", { map: n.map, was: n.map_was })}</small>}
+          {typeof n.map_was === "string" && n.map_was && <small className="wk-dim">{t("night.mapWas", { was: n.map_was })}</small>}
         </span>
       </div>
       <MoreNightLine n={n} view={view} setView={setView} />

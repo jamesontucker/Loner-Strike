@@ -72,8 +72,9 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
   const stopKey = `career:stop:${c.id}`;
   // the night's map downloading before it starts (maps.rs): the button says how far it is
   const [mapLabel, setMapLabel] = useState<string | null>(null);
-  const say = (label: string | null) => {
-    setMapLabel(label);
+  // (the button is narrow: a short label there; the activity line up top names the map)
+  const say = (label: string | null, short: string | null = label) => {
+    setMapLabel(short);
     if (label) useActivityStore.setState((s) => (key in s.running ? { running: { ...s.running, [key]: label } } : s));
   };
   /** The night's map isn't on this computer: download it (true when it's in), or, when it can't be
@@ -88,7 +89,7 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
       return true;
     };
     if (!m.fetch) return instead();
-    say(t("night.mapGetting", { map: m.map }));
+    say(t("night.mapGetting", { map: m.map }), t("night.mapGettingShort"));
     try {
       const g = await postJson<{ ok: true; job: string } | { ok: false; error: string }>(`${base}/get-map`, { night: m.night }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(g)) return toast(g.error, true), instead();
@@ -102,7 +103,10 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
         if (!j) continue;
         if (j.state === "done") return toast(t("night.mapGot", { map: m.map })), true;
         if (j.state === "error") return toast(t("night.mapGetFailed", { map: m.map, reason: j.message }), true), instead();
-        if (j.size > 0) say(t("night.mapGettingPct", { map: m.map, pct: Math.min(99, Math.round((100 * j.got) / j.size)) }));
+        if (j.size > 0) {
+          const pct = Math.min(99, Math.round((100 * j.got) / j.size));
+          say(t("night.mapGettingPct", { map: m.map, pct }), t("night.mapGettingShortPct", { pct }));
+        }
       }
       toast(t("night.mapGetSlow", { map: m.map }), true);
       return instead();

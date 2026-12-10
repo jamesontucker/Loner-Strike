@@ -275,7 +275,9 @@ test("a night on a map that isn't here: it downloads first and the button says h
   const { errors } = await open(page, { section: "career", handle });
   const tonight = page.locator(".wk-day.now");
   await tonight.getByRole("button", { name: "Play it", exact: true }).click();
-  await expect(tonight.getByRole("button", { name: /Getting de_cpl_mill… 50%/ })).toBeVisible();
+  await expect(tonight.getByRole("button", { name: "Downloading 50%" })).toBeVisible();
+  // (the activity line up top names the map)
+  await expect(page.getByRole("status").getByText("Getting de_cpl_mill… 50%")).toBeVisible();
   await shots(page, "map-getting");
   await expect(page.getByText("de_cpl_mill is in. Starting the night…")).toBeVisible();
   await expect.poll(() => c.posts.map((p) => p[0].split("/").pop())).toEqual(["play", "get-map", "play"]);
@@ -313,7 +315,8 @@ test("a night whose map can't be downloaded: asked, it plays on the stock map, a
   await shots(page, "map-instead-ask");
   await ask.getByRole("button", { name: "Play on de_train" }).click();
   await expect.poll(() => c.posts.map((p) => p[0].split("/").pop())).toEqual(["play", "get-map", "map-instead", "play"]);
-  await expect(page.getByText("Played on de_train instead of de_cpl_mill: de_cpl_mill couldn't be downloaded.")).toBeVisible();
+  await expect(tonight).toContainText("de_train");
+  await expect(tonight).toContainText("Instead of de_cpl_mill, which couldn't be downloaded");
   await shots(page, "map-instead-done");
   expect(errors).toEqual([]);
 });
