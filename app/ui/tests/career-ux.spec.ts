@@ -75,7 +75,7 @@ test("ux walk: first time, quick start, every tab, a night", async ({ page }) =>
   }
   // a night: Week, Play
   await tab(page, "Week").click();
-  await page.locator(".wk-day.now").getByRole("button", { name: "Play", exact: true }).click();
+  await page.locator(".wk-day.now").getByRole("button", { name: "Play it", exact: true }).click();
   await page.waitForTimeout(800);
   await snap(page, "12-playing");
   c.set("after-scrim");
@@ -189,7 +189,7 @@ test("ux: no game set up: Play, Watch and Skip wait, with the reason and Set up;
   const now = page.locator(".wk-day.now");
   await expect(now.locator(".wk-nogame")).toContainText("Set up the game first");
   await expect(now.getByRole("button", { name: "Set up the game" })).toBeVisible();
-  for (const b of ["Play", "Watch", "Skip"]) await expect(now.getByRole("button", { name: b, exact: true })).toBeDisabled();
+  for (const b of ["Play it", "Watch", "Let bots play"]) await expect(now.getByRole("button", { name: b, exact: true })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Overlay", exact: true })).toHaveCount(1);
   await snap(page, "25-no-game-fixed", false);
 });
@@ -206,4 +206,20 @@ test("ux: League settings live in Career settings; the League tab links there", 
   await expect(page.getByRole("radiogroup", { name: "Rival skill" })).toHaveCount(1);
   await expect(page.getByRole("button", { name: /Pause the league's matches|Resume the league's matches/ })).toBeVisible();
   await snap(page, "27-settings-league");
+});
+
+test("ux: the three ways read Play it / Watch / Let bots play; the first week says rest nights pass", async ({ page }) => {
+  const c = career("fresh");
+  await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+  await open(page, { section: "career", handle: c.handle });
+  const now = page.locator(".wk-day.now");
+  await expect(now.getByRole("button", { name: "Play it", exact: true })).toBeVisible();
+  await expect(now.getByRole("button", { name: "Let bots play", exact: true })).toBeVisible();
+  await expect(now.getByRole("button", { name: "Skip", exact: true })).toHaveCount(0);
+  await expect(page.locator(".wk-restnote")).toHaveText("Rest nights pass when you start the next night.");
+  await page.locator(".career-tabs").getByRole("tab", { name: "Practice", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Set up and go to the night" })).toBeVisible();
+  await page.getByRole("button", { name: "Set up and go to the night" }).click();
+  await expect(page.locator(".wk-nightpage")).toBeVisible();
+  await expect(page.locator(".wk-golive").getByRole("button", { name: "Play it", exact: true })).toBeVisible();
 });

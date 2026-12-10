@@ -147,15 +147,16 @@ test("practice tab: the scrim night, #find-a-scrim, offers, plans to drill, what
   await expect(page.locator(".pr-coach h2")).toHaveText(/^Coach/);
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "practice2");
-  await page.getByRole("button", { name: "Start the dry run" }).click();
+  await page.getByRole("button", { name: "Set up and go to the night" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/practice", { what: "dryrun", style: "", drill: ["Split B"] }]);
-  await expect(tab(page, "Week")).toHaveAttribute("aria-selected", "true");
+  // (Set up and go to the night: the night's page, or the Week when the fake's view has no practice night)
+  await expect(page.locator(".wk-nightpage, .wk-matchpage, .wk-week").first()).toBeVisible();
   // a sparring team playing like the rival; and a line posted in #find-a-scrim
   await tab(page, "Practice").click();
   await page.getByRole("radio", { name: /^Sparring team/ }).click();
   await page.getByRole("radiogroup", { name: "They play like" }).getByRole("radio", { name: /Like Night Shift/ }).click();
-  await page.getByRole("button", { name: "Start practice" }).click();
+  await page.getByRole("button", { name: "Set up and go to the night" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/practice", { what: "spar", style: "rival", drill: [] }]);
   await tab(page, "Practice").click();

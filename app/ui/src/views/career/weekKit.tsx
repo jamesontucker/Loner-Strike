@@ -129,7 +129,7 @@ export function roundName(c: CareerData, n: Night) {
   const i = c.nights.filter((x) => x.kind === "match" && x.id !== "semi" && x.id !== "final").findIndex((x) => x.id === n.id);
   return i >= 0 ? tr("career:week2.leagueRound", { n: i + 1 }) : "";
 }
-/** how a done night went: "You played", "Skipped. Played by bots", "Turned down"... */
+/** how a done night went: "You played", "Bots played it", "Turned down"... */
 export function howLine(n: Night) {
   if (n.how === "declined") return tr(n.note === "fellThrough" ? "career:clock.fellThrough" : "career:night.declinedNote");
   const h = n.result?.how || "play";

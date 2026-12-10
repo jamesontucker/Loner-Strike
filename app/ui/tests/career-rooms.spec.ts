@@ -118,21 +118,21 @@ test("More menus: what the old career menu did, for each career", async ({ page 
   await ns.getByRole("button", { name: "More for Night Shift" }).click();
   await expect(page.getByRole("menuitem", { name: "Export this career" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Move to another computer…" })).toBeVisible();
-  await expect(page.getByRole("menuitem", { name: "Switch to your own pace" })).toBeVisible();
+  // (consequences and pace are in the career's own Settings: More has "Settings…", not copies of them)
+  await expect(page.getByRole("menuitem", { name: "Switch to your own pace" })).toHaveCount(0);
+  await expect(page.getByRole("menuitem", { name: "Make it Standard" })).toHaveCount(0);
+  await expect(page.getByRole("menuitem", { name: "Settings…" })).toBeVisible();
   await expect(page.getByRole("menuitem", { name: "Copy world code (c-20430-2)" })).toBeVisible();
   await shot(page, "more");
-  await page.getByRole("menuitem", { name: "Make it Standard" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make it Standard" }).click();
-  await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/c-20430-2/consequences", { level: "standard" }]);
+  await page.keyboard.press("Escape");
   // the current career's: export and delete
   await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
   await expect(page.getByRole("menuitem", { name: "Export this career" })).toBeVisible();
   await expect(page.getByRole("menuitem", { name: "Export your clan as a roster" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete it" }).click();
-  await expect.poll(() => c.posts.length).toBe(2);
-  expect(c.posts[1][0]).toBe("/api/career/c-20430-1/delete");
+  await expect.poll(() => c.posts.length).toBe(1);
+  expect(c.posts[0][0]).toBe("/api/career/c-20430-1/delete");
 });
 
 test("the first time: the hero, Quick start with the recommended settings", async ({ page }) => {

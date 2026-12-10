@@ -8,7 +8,7 @@ import { BusyButton, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
 import { clockOf, gk, when } from "./parts";
-import { nightOf, weekDays } from "./weekKit";
+import { goTo, nightOf, weekDays } from "./weekKit";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Night, type View } from "./types";
 import "./league.css";
@@ -62,14 +62,17 @@ export default function PracticeTab({ view, setView, openTab }: TabProps) {
   };
   const map = nextMatch?.map ?? booked?.map ?? "";
   const key = `career:practice:${c.id}`;
+  // Set up and go to the night: the night's own page, where it's played (Practice never starts one)
   const start = () => {
-    if (kind === "scrim") return openTab("week");
+    if (kind === "scrim") return booked ? goTo(openTab, "night", booked.id) : openTab("week");
     run(key, async () => {
       const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/practice`, { what: kind, style: kind === "spar" ? style : "", drill }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(v)) return toast(v.error, true);
       setView(v);
       toast(t("practice.added"));
-      openTab("week");
+      const night = v.career.nights.find((n) => n.practice && n.state !== "done");
+      if (night) goTo(openTab, "night", night.id);
+      else openTab("week");
     }, t("night.saving"));
   };
   const rival = c.league?.rival ? name(c.league.rival) : "";

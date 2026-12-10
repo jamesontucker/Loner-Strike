@@ -359,3 +359,4 @@
 .wk-week > section:not(.wk-hdr):not(.wk-three):not(.career-warnings) { margin-top: 18px; }
 .wk-nogame { display: grid; gap: 6px; justify-items: start; }
 .wk-nogame p { margin: 0; }
+.wk-restnote { margin: 4px 0 0; }

@@ -64,6 +64,8 @@ export default function Week({ view, setView, openTab }: TabProps) {
         </div>
       )}
       <Rhythm days={days} clock={view.clock} />
+      {/* (the first week, own pace: most days are rest nights; say once that they don't wait) */}
+      {!realtime && !c.nights.some((n) => n.state === "done") && <p className="wk-sm wk-dim wk-restnote">{t("week2.restPass")}</p>}
       {realtime && tonight?.at && tonight.state === "next" && view.clock && (
         <div className="wk-tonight-clock">
           <ClockControls c={c} n={tonight} clock={view.clock} setView={setView} />
