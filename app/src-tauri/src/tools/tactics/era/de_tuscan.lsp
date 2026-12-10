@@ -7,6 +7,7 @@ book t gun name=CSS default A at 0:40 (mill)
 book t gun name=CSS strong kitty (mill)
 book t gun name=CSS A sewer (mill)
 book t gun name=CSS fake A, take B (mill)
+book t gun name=compLexity default 2-2-1 (mill)
 book t gun name=ESC: A through mid and right ramp
 book t gun name=compLexity eco (mill)
 book t gun name=TUSCAN-05: fast B over the bridge
@@ -23,8 +24,10 @@ book ct pistol name=compLexity pistol (mill)
 book ct won name=compLexity anti-eco 2-1-2 (mill)
 book ct gun name=CSS default (mill)
 book ct gun name=CSS setup C: sewer man (mill)
+book ct gun name=compLexity mid push (mill)
 book ct gun name=compLexity standard 2-1-2 (mill)
 book ct gun name=Community: B banana AWP, link held
+book ct gun name=Era-style: eco stack A
 book ct gun name=Demo 4-0-1
 book ct gun name=Demo 4-0-1
 book ct gun name=Demo 3-0-2
@@ -488,7 +491,7 @@ stop 650 -700 192
 stop 1250 -650 32
 stop 1650 -200 -65 do=hold on=contact
 post 650 -700 192
-plan ct src=compLexity id=tusc-ct5 era=2005-2012 conf=inferred ref=mill-reuse name=compLexity mid push (mill)
+plan ct src=compLexity id=tusc-ct5 era=2005-2012 conf=inferred ref=mill-reuse often=rarely name=compLexity mid push (mill)
 group 1 for=anchor name=B end
 stop -113 -1689 240
 stop 0 -1150 216
@@ -566,7 +569,7 @@ stop 300 -650 192
 stop 576 -420 192
 stop 1050 -250 192 do=hold on=contact throw=flash
 post 576 -420 192
-plan ct when=broke buy=save src=era-style era=all conf=inferred id=tusc-era-cteco name=Era-style: eco stack A
+plan ct when=broke buy=save src=era-style era=all conf=inferred id=tusc-era-cteco often=rarely name=Era-style: eco stack A
 group 3 gun=save name=A, HEs
 stop -113 -1689 240
 stop 0 -1150 216
