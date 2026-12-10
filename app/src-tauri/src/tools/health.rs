@@ -1128,7 +1128,7 @@ pub(crate) fn coop_match() -> Option<String> {
 /// A console command on the running Career night's server (co-op: kicking someone removed)
 pub(crate) fn career_cmd(cmd: &str) -> Result<String, String> {
     let (pw, port) = CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()).clone().ok_or_else(|| INTERNAL.to_string())?;
-    crate::rcon::Rcon::at(pw, "127.0.0.1", port).send(cmd).map_err(|e| e.to_string())
+    crate::rcon::Rcon::at(pw, "127.0.0.1", port).send(cmd).map_err(|e| format!("{e:?}"))
 }
 
 /// A Career night bots play on the hidden server (career/mod.rs, skipping a night): its files
