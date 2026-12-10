@@ -30,6 +30,7 @@ book t gun name=CAL upper from the rafters
 book t gun name=CAL lower from outside
 book t slump name=Spread
 book t last name=NoA gun upper doors
+book t gun name=Webster 3/2 fast upper split
 book ct order
 book ct pistol name=NoA pistol 3 ramp
 book ct pistol name=CSS pistol
@@ -48,6 +49,9 @@ book ct gun name=AGaming four-man lobby push
 book ct gun name=NoA eco 3 upper 2 radio
 book ct gun name=NoA ramp stack
 book ct slump name=NoA 1-3-1
+book ct gun name=JMC 1-1-3 ramp stack
+book ct gun name=fnatic 3 upper 2 ramp
+book ct gun name=Eco middle squeeze
 plan t when=pistol often=often src=NoA era=2007 conf=well id=nuke-t1 name=NoA pistol upper
 group 1 job=flank name=Hut flash then heaven
 stop -2600 -900 -414
@@ -465,7 +469,7 @@ stop 680 -775 -416
 post 680 -775 -416
 post 600 -1150 -416
 post 850 -850 -416
-plan t when=pistol src=Pentagram era=2007 conf=well id=p4-nuke-pgs1 ref=PB-PGS-nuke name=Pentagram pistol upper
+plan t when=pistol src=Pentagram era=2006 conf=well id=p4-nuke-pgs1 ref=PB-PGS-nuke name=Pentagram pistol upper
 group 1 job=bait name=TaZ: ramp noise
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -503,7 +507,7 @@ stop 680 -775 -416
 stop 600 -1150 -416
 stop 750 -1600 -416
 post 750 -1600 -416
-plan t src=Pentagram era=2007 conf=well id=p4-nuke-pgs2 name=Pentagram anti-eco 3-2
+plan t src=Pentagram era=2006 conf=well id=p4-nuke-pgs2 name=Pentagram anti-eco 3-2
 group 1 for=bomb name=Loord: bomb, hut
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -539,7 +543,7 @@ stop 1100 -1650 -416
 stop 750 -1600 -416
 stop 600 -1150 -416
 post 750 -1600 -416
-plan t src=Pentagram era=2007 conf=well id=p4-nuke-pgs3 name=Pentagram anti-eco: outside then ramp
+plan t src=Pentagram era=2006 conf=well id=p4-nuke-pgs3 name=Pentagram anti-eco: outside then ramp
 group 2 name=LUq NEO: clear outside
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -562,7 +566,7 @@ stop 650 -900 -768
 post 650 -900 -768
 post 450 -650 -768
 post 1225 -980 -752
-plan t deadline=75 src=Pentagram era=2007 conf=well id=p4-nuke-pgs4 name=Pentagram default
+plan t deadline=75 src=Pentagram era=2006 conf=well id=p4-nuke-pgs4 name=Pentagram default
 group 2 name=Roof wallbang
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -590,7 +594,7 @@ stop 1100 -1650 -416
 stop 750 -1600 -416
 stop 600 -1150 -416
 post 750 -1600 -416
-plan t deadline=75 src=Pentagram era=2007 conf=well id=p4-nuke-pgs5 name=Pentagram ramp delay
+plan t deadline=75 src=Pentagram era=2006 conf=well id=p4-nuke-pgs5 name=Pentagram ramp delay
 group 1 name=LUq: red box
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -622,7 +626,7 @@ stop 650 -900 -768
 post 1225 -980 -752
 post 450 -650 -768
 post 525 -250 -641
-plan t deadline=72 src=Pentagram era=2007 conf=well id=p4-nuke-pgs6 name=Pentagram 3-2 split upper
+plan t deadline=72 src=Pentagram era=2006 conf=well id=p4-nuke-pgs6 name=Pentagram 3-2 split upper
 group 2 job=entry name=Inside: draw fire
 stop -2700 -650 -416
 stop -1000 -1080 -416
@@ -643,7 +647,7 @@ stop 680 -775 -416
 post 680 -775 -416
 post 600 -1150 -416
 post 750 -1600 -416
-plan t deadline=72 src=Pentagram era=2007 conf=well id=p4-nuke-pgs7 name=Pentagram lower via upper
+plan t deadline=72 src=Pentagram era=2006 conf=well id=p4-nuke-pgs7 name=Pentagram lower via upper
 group 2 name=Upper, drop the vents
 stop -2700 -650 -416
 stop -1000 -1080 -416
@@ -1034,7 +1038,7 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact
 post 525 -250 -641
-plan ct when=pistol src=Pentagram era=2007 conf=well id=p4-nuke-pgsct1 name=Pentagram pistol 3-1-1
+plan ct when=pistol src=Pentagram era=2006 conf=well id=p4-nuke-pgsct1 name=Pentagram pistol 3-1-1
 group 3 name=Upper crossfire
 stop 3200 -500 -352
 stop 1700 -1500 -416
@@ -1054,7 +1058,7 @@ group 1 name=TaZ: heaven
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
-plan ct src=Pentagram era=2007 conf=well id=p4-nuke-pgsct2 name=Pentagram anti-eco
+plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct2 name=Pentagram anti-eco
 group 1 name=Ramp through radio
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -1084,7 +1088,7 @@ stop 750 -1600 -416
 stop 600 -1150 -416
 stop 680 -775 -416 do=hold on=contact
 post 680 -775 -416
-plan ct src=Pentagram era=2007 conf=well id=p4-nuke-pgsct3 name=Pentagram default 3-1-1
+plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct3 name=Pentagram default 3-1-1
 group 1 name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -1107,7 +1111,7 @@ group 1 name=Passive outside
 stop 3200 -500 -352
 stop 1700 -1500 -416 do=hold on=contact
 post 750 -1600 -416
-plan ct src=Pentagram era=2007 conf=well id=p4-nuke-pgsct4 name=Pentagram partly aggressive
+plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct4 name=Pentagram partly aggressive
 group 1 name=TaZ: rails into the hut
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold until=25 on=contact
@@ -1226,3 +1230,459 @@ stop 1100 -50 -416
 stop 350 250 -417
 stop 150 -300 -416 do=hold on=contact throw=flash,flash
 post 1100 -50 -416
+plan t deadline=85 often=rarely src=Rival era=2004 conf=well id=p5-nuke-rival ref=GF-5861 name=Rival slow roof and rock
+group 2 name=Roof boost
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -200 -900 -176 do=hold until=60 throw=flash
+stop -250 -950 -416
+stop 240 -950 -408
+stop 680 -775 -416
+post 850 -850 -416
+group 1 name=Rock: spam the rafters
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=60
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+post 750 -1600 -416
+group 1 name=Early ramp-room nades
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=hold until=60 throw=flash,smoke,he
+stop -120 -600 -416
+stop -250 -950 -416
+stop 240 -775 -416
+stop 680 -775 -416
+post 600 -1150 -416
+group 1 for=bomb name=Bomb
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=62
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+plan t deadline=70 src=3D era=2005 conf=well id=p5-nuke-3d ref=GF-29834 name=3D door staging upper
+group 2 job=entry name=Open the door, nade the outside entrance
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=30 throw=flash
+stop 240 -775 -416 throw=smoke,he,flash
+stop 680 -775 -416
+stop 600 -1150 -416
+post 600 -1150 -416
+post 750 -1600 -416
+group 2 for=bomb name=Hut
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=30
+stop 240 -950 -408 throw=he,flash
+stop 680 -775 -416
+post 680 -775 -416
+group 1 name=Outside
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 throw=smoke
+stop 950 -1900 -416
+stop 1100 -1650 -416 do=wait
+stop 750 -1600 -416
+post 750 -1600 -416
+plan t src=JMC era=2006 conf=well id=p5-nuke-jmc ref=GF-33550 name=JMC upper rush by spawn
+group 1 job=entry name=Best spawn: squeaky with a flash, hut
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=flash
+stop 240 -950 -408 throw=flash,he
+stop 680 -775 -416
+post 850 -850 -416
+group 2 name=Next spawns: nades on the main choke
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=flash,smoke
+stop 680 -775 -416
+stop 600 -1150 -416
+post 600 -1150 -416
+post 750 -1600 -416
+group 1 for=bomb name=Bomb, holds the flank first
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold for=6
+stop 240 -950 -408
+stop 680 -775 -416
+post 680 -775 -416
+group 1 for=lurk name=Last spawn: flank
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=45
+stop -120 -600 -416
+post -250 -950 -416
+plan t deadline=70 src=GotFrag Webster era=2007 conf=common id=p5-nuke-tb32 ref=GF-37928 name=Webster 3/2 fast upper split
+group 2 job=entry name=#1 #2 outside: smoke the box, into main
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 throw=flash,smoke
+stop 950 -1900 -416 throw=flash
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+post 750 -1600 -416
+post 600 -1150 -416
+group 1 name=#3 outside: smoke the window room
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 throw=smoke
+stop 950 -1900 -416 throw=flash
+stop 1100 -1650 -416
+stop 750 -1600 -416
+post 750 -1600 -416
+group 1 for=lurk name=#4 lobby: squeaky smoke, then radio
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 throw=smoke,flash
+stop -120 -600 -416 do=hold until=45
+stop 150 -300 -416 do=hold
+post -120 -600 -416
+group 1 for=bomb name=#5 last spawn: bomb through squeaky
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=30 throw=flash
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+plan t deadline=72 src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbfake ref=GF-37928 name=Webster fake upper to ramp
+group 1 name=#1: upper opening, then ramp
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=35
+stop 240 -775 -416 throw=smoke,flash
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+post 525 -250 -641
+group 1 job=bait name=#2: squeaky, vents watch
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=35
+stop 240 -775 -416 do=hold until=60 throw=flash
+post 240 -775 -416
+group 2 name=#3 #4: radio, then down
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=wait until=40
+stop 350 250 -417
+stop 638 200 -561 throw=smoke
+stop 525 -250 -641
+stop 450 -650 -768
+post 450 -650 -768
+post 1225 -980 -752
+group 1 for=bomb name=#5 bomb: double flash the ramp
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=wait until=40 throw=flash,flash
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 650 -900 -768
+post 650 -900 -768
+plan t deadline=70 src=eoL era=2007 conf=common id=p5-nuke-eol ref=GF-37928 name=eoL fake ramp to upper
+group 2 job=bait name=Ramp runners, four flashes
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 throw=flash,flash
+stop 350 250 -417 throw=flash,flash
+stop 638 200 -561 do=hold for=6
+post 638 200 -561
+group 1 name=#3: flash from radio, walk back
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=hold for=4 throw=flash
+stop -120 -600 -416
+stop -250 -950 -416
+stop 240 -950 -408
+stop 680 -775 -416
+post 850 -850 -416
+group 2 for=bomb name=#4 #5: upper on the reload
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=38
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+post 600 -1150 -416
+plan t deadline=80 src=Begrip era=2004 conf=common id=p5-nuke-slowfast ref=GF-37928 name=Begrip slow-fast
+group 1 name=P1: the nook
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416 do=wait until=36 throw=flash
+stop 600 -1150 -416
+post 750 -1600 -416
+group 1 name=P2: ramp nades, then squeaky
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=hold until=30 throw=he,smoke,flash
+stop -120 -600 -416
+stop -250 -950 -416
+stop 240 -775 -416 do=wait until=36
+stop 680 -775 -416
+post 600 -1150 -416
+group 2 for=bomb name=P3 P5: dark spot, bomb
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416 do=hold until=30
+stop -250 -950 -416 do=wait until=36 throw=flash,flash
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+post 850 -850 -416
+group 1 name=P4: spam the hut, flash the roof
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=32
+stop -250 -950 -416 do=wait until=36 throw=flash
+stop 240 -950 -408
+stop 680 -775 -416
+post 1060 -950 -88
+plan t deadline=85 often=rarely src=fnatic era=2006 conf=well id=p5-nuke-fnspam ref=GF-33376 name=fnatic spam, then lower
+group 1 name=dsn: roof to rock, spam
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -200 -900 -176 do=hold until=45
+stop -250 -950 -416
+stop -450 -1700 -416
+stop 300 -2100 -416
+stop 925 -1825 -640
+stop 775 -2112 -768
+post 775 -2112 -768
+group 2 for=bomb name=Outside walk, smoke the lower choke
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=45
+stop 925 -1825 -640 throw=smoke
+stop 775 -2112 -768
+stop 650 -900 -768
+post 650 -900 -768
+post 775 -2112 -768
+group 2 name=Lobby spam, ramp
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416 do=hold until=45
+stop 150 -300 -416
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+post 525 -250 -641
+post 450 -650 -768
+plan t when=pistol src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbp ref=GF-37928 name=Webster pistol ramp rush
+group 1 job=entry name=Flasher: deep then close, HE the boxes
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 throw=flash,flash
+stop 350 250 -417 throw=he
+stop 638 200 -561
+stop 525 -250 -641
+post 525 -250 -641
+group 4 for=bomb name=Ramp rush, plant lower
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=wait
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 450 -650 -768
+stop 650 -900 -768
+post 650 -900 -768
+post 450 -650 -768
+post 1225 -980 -752
+plan t when=pistol src=fnatic era=2006 conf=well id=p5-nuke-fnp ref=GF-33376 name=fnatic pistol hut walk
+group 5 move=walk for=bomb name=All five walk into the hut, rush out
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -950 -408 do=wait until=30 throw=flash
+stop 680 -775 -416
+stop 600 -1150 -416
+post 680 -775 -416
+post 600 -1150 -416
+post 850 -850 -416
+plan t when=broke buy=save src=compLexity era=2006 conf=well id=p6-nuke-coleco name=coL deagle eco lower
+group 4 for=bomb name=Ramp room, plant lower
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=wait throw=flash
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 450 -650 -768
+stop 650 -900 -768
+post 650 -900 -768
+post 450 -650 -768
+group 1 name=fRoD: behind the glass
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=wait
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 450 -650 -768
+stop 1225 -980 -752
+post 1225 -980 -752
+plan ct src=JMC era=2006 conf=well id=p5-nuke-jmcct ref=GF-33550 name=JMC 1-1-3 ramp stack
+if contact at=680,-775,-416 name=Ramp trio flanks through the lobby
+group 1 name=hostile: outside
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+group 1 for=anchor name=Des1re: rafters
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact throw=flash
+post 1060 -950 -88
+group 3 name=exodus hanes Ph33r: ramp-room boxes
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+plan ct often=never src=JMC era=2006 conf=well id=p5-nuke-flank ref=GF-33550 name=Ramp trio flanks through the lobby
+group 1 name=Outside holds
+stop 950 -1900 -416 do=hold on=contact
+post 750 -1600 -416
+group 1 name=Rafters
+stop 1060 -950 -88 do=hold on=contact throw=flash
+post 1060 -950 -88
+group 3 job=flank name=Ramp: radio, lobby, hit from behind
+stop 350 250 -417
+stop 150 -300 -416
+stop -120 -600 -416
+stop -250 -950 -416 throw=flash
+stop 240 -775 -416
+stop 680 -775 -416
+post 680 -775 -416
+plan ct src=SK era=2005 conf=common id=p5-nuke-tbagg ref=GF-37928 name=Webster aggressive (SK)
+if contact at=240,-950,-408 name=Ramp trio flanks through the lobby
+group 1 for=anchor name=#1 floor: smoke the hut corner, hut boxes
+stop 3200 -500 -352
+stop 1060 -950 -88 throw=smoke
+stop 850 -850 -416
+stop 680 -775 -416 do=hold on=contact throw=flash,flash
+post 600 -1150 -416
+group 1 name=#2 main: flash outside, then squeaky
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416 throw=flash
+stop 600 -1150 -416 do=hold on=contact throw=flash
+post 750 -1600 -416
+group 1 name=#3 ladder: flash the hut every round
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact throw=flash,flash
+post 1060 -950 -88
+group 2 name=Ramp pair: push and spam
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416 do=hold on=contact
+post 350 250 -417
+plan ct src=fnatic era=2006 conf=well id=p5-nuke-fnct ref=GF-33376 name=fnatic 3 upper 2 ramp
+group 1 name=dsn: lone aggressive ramp peeker
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416 do=hold on=contact throw=flash
+post 350 250 -417
+group 1 for=rotator name=f0rest: deagle, rotator
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact throw=flash
+post 380 -1350 -416
+group 2 name=Tentpole cArn: floor, nades primed
+stop 3200 -500 -352
+stop 1060 -950 -88 throw=smoke
+stop 850 -850 -416
+stop 680 -775 -416 do=hold on=contact throw=flash
+post 600 -1150 -416
+post 680 -775 -416
+group 1 for=anchor name=Archi: passive rafters
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact throw=smoke,flash
+post 1060 -950 -88
+plan ct often=rarely src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbpass ref=GF-37928 name=Webster passive: concede upper
+group 1 name=Garage behind the pipe
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416 do=hold on=contact
+post 750 -1600 -416
+group 1 name=Outside bait, spam squeaky
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+group 1 name=Heaven
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+group 2 for=anchor name=Ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecomid ref=GF-29671 name=Eco middle squeeze
+group 3 gun=save name=Best spawns: ramp room into the lobby, HEs
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416 throw=he
+stop -120 -600 -416
+stop -250 -950 -416 do=hold on=contact
+post -250 -950 -416
+group 2 gun=save name=Last two: outside, hut window, squeaky
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 throw=he
+stop 240 -775 -416
+stop -250 -950 -416 do=hold on=contact
+post 240 -950 -408
