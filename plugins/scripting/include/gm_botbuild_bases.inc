@@ -3497,6 +3497,12 @@ bool:hd_pick(id, Float:now)
 // was held up half way, standing on another zombie): off it, outwards. From the sill it only had to
 // crouch under the lid - on street most zombies in over the door had no try that got them in, so the
 // tries the balance sets weren't what let zombies in
+// Slot s's base has its hard door's sill in place
+bool:hd_built(s)
+{
+	return s >= 0 && s < g_ActN && g_SbBN[SB_MAX + s] > 0 && sb_idx(s) == SB_MAX + s && sb_placed(s, 0)
+}
+
 hd_off_sill(id, Float:now)
 {
 	if (g_RpBase[id] >= 0)

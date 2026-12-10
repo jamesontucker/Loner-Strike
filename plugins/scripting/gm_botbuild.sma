@@ -5644,7 +5644,9 @@ public task_defend(id)
 		// has to go past)
 		// (behind the door's second wall when that's up)
 		new bool:deep = g_InnerOf[g_S][o] >= 0 && g_Sealed[g_S][g_InnerOf[g_S][o]]
-		op_point(o, door_mid() + random_float(-14.0, 14.0), deep ? random_float(90.0, 120.0) : random_float(48.0, 84.0), spot)
+		// (back from a hard door, out of a knife's reach through the slot over its sill: on street
+		// and aztec the holders were knifed from outside before any zombie got in)
+		op_point(o, door_mid() + random_float(-14.0, 14.0), deep ? random_float(90.0, 120.0) : hd_built(g_S) ? random_float(96.0, 128.0) : random_float(48.0, 84.0), spot)
 		prio = 95
 		radius = 40.0
 		// (how exactly it holds: the better and the regulars stand their ground, a newbie or
