@@ -718,7 +718,11 @@ pub fn simplify(p: &mut Plan, tier: u8) {
     for g in p.groups.iter_mut() {
         for s in g.stops.iter_mut() {
             if let Some(t) = s.opts.get("throw").cloned() {
-                let keep: Vec<&str> = t.split(',').filter(|k| if tier == 0 { *k == "flash" } else { *k != "smoke" }).collect();
+                let mut keep: Vec<&str> = t.split(',').filter(|k| if tier == 0 { *k == "flash" } else { *k != "smoke" }).collect();
+                // (Open: one flash at most)
+                if tier == 0 {
+                    keep.truncate(1);
+                }
                 if keep.is_empty() {
                     s.opts.remove("throw");
                 } else {
