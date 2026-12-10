@@ -22,6 +22,8 @@ book t gun name=fnatic spread default
 book t gun name=SK default
 book t gun name=Save fake: fake A, plant B
 book t gun name=wNv diversion B to cat
+book t gun name=zEx 3 long rush
+book t gun name=zEx all cat rush
 book ct mix
 book ct pistol name=CSS pistol 2-2-1
 book ct pistol name=compLexity pistol cat push
@@ -42,6 +44,8 @@ book ct gun name=Eco S.W.A.T.
 book ct gun name=Eco 2-3 catwalk
 book ct gun name=SK save B stack
 book ct gun name=Bootman 2-2-1 vs cat
+book ct gun name=TEC default
+book ct gun name=Team9 conservative, B retake with five
 plan t when=pistol often=often src=CSS era=all conf=well id=d2-t1 name=Pistol long A
 group 3 for=bomb name=Long
 stop -750 -790 127
@@ -1591,3 +1595,137 @@ stop -450 1700 -128 do=hold until=30
 stop -400 1665 -128
 stop -250 1350 16 do=hold on=contact throw=flash
 post -450 1700 -128
+plan t src=zEx era=2003 conf=well id=p4-mp-zex-d2-t ref=GF-5269 name=zEx 3 long rush
+group 3 for=bomb name=Long rush
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 throw=flash
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 1050 2500 96
+post 1420 2450 73
+post 1350 2250 2
+group 2 name=Mid
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=30
+stop 100 1520 0
+stop 420 2050 -128
+post 420 2050 -128
+plan t src=zEx era=2003 conf=well id=p4-mp-zex-d2-t2 ref=GF-5269 name=zEx all cat rush
+group 5 for=bomb name=Cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 throw=smoke
+stop 100 1520 0 throw=flash,flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+post 1420 2450 73
+plan t when=broke buy=save often=rarely src=TEC era=2003 conf=well id=p4-mp-tec-save ref=GF-5266 name=TEC save: stack in spawn
+group 5 gun=save name=Stack in spawn
+stop -750 -790 127
+stop -650 -750 127 do=hold
+post -650 -750 127
+plan ct src=GX era=2003 conf=well id=p4-mp-gx-d2-ct ref=GF-5263 name=GX 2 cat, AWP long
+group 2 name=Aihama Kim: cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+group 1 for=awp gun=awp name=Maldonado: AWP long
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold on=contact
+post 1350 2250 2
+group 1 for=rotator name=Mid
+stop 0 2250 -128
+stop -450 1700 -128 do=hold on=contact
+post -450 1700 -128
+group 1 for=anchor name=B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1 do=hold on=contact
+post -1600 2350 1
+plan ct src=TEC era=2003 conf=well id=p4-mp-tec-d2-ct ref=GF-5266 name=TEC default
+if contact at=-1600,2350,1 name=TEC: B retake from outside
+group 1 name=Stromberg: mid, double doors
+stop 0 2250 -128
+stop -450 1700 -128 do=hold on=contact
+post -450 1700 -128
+group 1 for=anchor name=J.Gilbert: solo B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1 do=hold on=contact
+post -700 2250 -114
+group 1 gun=rifle name=Mudaly: long, no AWP
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold on=contact
+post 1350 2250 2
+group 2 name=M.Gilbert Moore: cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+plan ct often=never src=TEC era=2003 conf=well id=p4-mp-tec-d2-rt ref=GF-5266 name=TEC: B retake from outside
+group 2 name=Doors, flashes
+stop -700 2250 -114
+stop -1100 2300 -24 do=wait throw=flash,flash
+stop -1600 2350 1
+post -1600 2350 1
+group 2 job=flank name=Mid, flank through the tunnels
+stop -450 1700 -128
+stop -400 1665 -128
+stop -250 1350 16
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 1800 8 do=wait throw=flash
+stop -1600 2350 1
+post -2050 2700 32
+group 1 name=Back off to the window
+stop -1200 2600 133 do=wait throw=flash
+stop -1600 2350 1
+post -1600 2350 1
+plan ct src=Team9 era=2003 conf=well id=p4-mp-t9-d2-ct ref=GF-5271 name=Team9 conservative, B retake with five
+if contact at=-1600,2350,1 name=Team9: B retake with five
+group 1 name=Long: one player
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold on=contact
+post 1350 2250 2
+group 1 name=Vesslan: supports long
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2 do=hold on=contact
+post 1050 2500 96
+group 3 name=Cat stack, off the stairs
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128 do=hold on=contact throw=flash
+post 420 2050 -128
+plan ct often=never src=Team9 era=2003 conf=well id=p4-mp-t9-d2-rt ref=GF-5271 name=Team9: B retake with five
+group 3 name=Through CT spawn
+stop 420 2050 -128
+stop 600 2300 -97
+stop 0 2250 -128
+stop -700 2250 -114 do=wait throw=flash
+stop -1100 2300 -24
+stop -1600 2350 1
+post -1600 2350 1
+group 2 name=Mid, through the doors
+stop 1350 2250 2
+stop 600 2300 -97
+stop 0 2250 -128
+stop -700 2250 -114 do=wait throw=flash
+stop -1600 2350 1
+stop -2050 2700 32
+post -2050 2700 32
