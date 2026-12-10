@@ -125,7 +125,7 @@
 #define MAX_BLK    400
 #define MAX_CAND   11                                  // (Base spots: up to SBK, 8; then two saved bases; the last, a person's base the bots help with)
 #define HELPK      10
-#define MAX_AUTO   5                                   // (the bots' own picks)
+#define MAX_AUTO   8                                   // (the bots' own picks: up to SBK. More than the camps use - the supply count comes after the search, and inferno's five best were mostly places with no blocks near: one camp)
 #define MAX_SPOT   16
 #define SPOT_TRIES 4
 #define POCKET_GOOD 12.0
