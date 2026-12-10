@@ -269,7 +269,6 @@
   .wk-arena { grid-template-columns: 200px minmax(0, 1fr) 200px; }
   .wk-rit { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .wk-pre .career-portrait { width: 80px !important; height: 80px !important; }
-  .wk-pre .career-portrait svg { width: 80px; height: 80px; }
 }
 /* phones */
 @media (max-width: 760px) {

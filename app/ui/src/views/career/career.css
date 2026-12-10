@@ -417,3 +417,6 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-why-answer ul { margin: 0; padding-left: 18px; line-height: 1.55; }
 .career-why-said { font-style: italic; color: var(--bone); }
 .career-season-line .career-badge { margin-left: 8px; }
+/* a person's portrait (models.tsx), wherever it shows: the picture fills the box it's given */
+.career-portrait { display: inline-block; flex: none; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #4a5240, #23281c 75%); }
+.career-portrait img, .career-portrait svg { display: block; width: 100%; height: 100%; }

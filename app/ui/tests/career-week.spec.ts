@@ -22,7 +22,7 @@ async function shots(page: Page, name: string) {
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${process.env.LS_SHOTS}/career-week-${name}-phone.png`, fullPage: true });
   // (the page's own content fits, but for the tables that scroll sideways; the shell's top bar is the shell's)
-  expect(await page.evaluate(() => [...document.querySelectorAll(".wk-page *")].filter((e) => !e.closest(".wk-fullboard, .wk-rtab-wrap")).every((e) => e.getBoundingClientRect().right <= window.innerWidth + 1))).toBe(true);
+  expect(await page.evaluate(() => [...document.querySelectorAll(".wk-page *")].filter((e) => !e.closest(".wk-fullboard, .wk-rtab-wrap") && e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => `${e.tagName}.${e.className}`).slice(0, 5))).toEqual([]);
   await page.setViewportSize(w);
 }
 

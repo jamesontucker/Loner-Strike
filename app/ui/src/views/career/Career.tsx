@@ -11,6 +11,7 @@ import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from 
 import NewCareer from "./NewCareer";
 import Fund from "./Fund";
 import { Crest } from "./art";
+import { syncCrests } from "./crestFiles";
 import Careers from "./Careers";
 import Week from "./Week";
 import MatchNightPage from "./MatchNight";
@@ -122,6 +123,11 @@ export default function Career() {
     setView(null);
     void loadOne();
   }, [id, loadOne]);
+  // every clan's crest picture saved for the night's models and sprays (crestFiles.ts; the app
+  // lists the ones there, so this writes only what's missing)
+  useEffect(() => {
+    if (view?.crests) void syncCrests(view);
+  }, [view?.career.id, view?.crests?.length]); // eslint-disable-line react-hooks/exhaustive-deps
   // a night being played: its score and its result come in by themselves
   const playing = !!view?.career.nights.some((n) => n.state === "playing" || n.state === "simulating");
   useEffect(() => {

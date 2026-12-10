@@ -52,8 +52,14 @@ export async function open(page: Page, fake: Fake = {}) {
       const api = process.env.LS_MODEL_API;
       if (!api) return r.fulfill({ status: 404, body: "" });
       const u = new URL(r.request().url());
-      const res = await r.fetch({ url: api + u.pathname + u.search }).catch(() => null);
-      return res ? r.fulfill({ response: res }) : r.fulfill({ status: 404, body: "" });
+      try {
+        const res = await r.fetch({ url: api + u.pathname + u.search });
+        const body = await res.body();
+        return await r.fulfill({ status: res.status(), headers: res.headers(), body });
+      } catch {
+        // (the page or test moved on while the model was on its way)
+        return r.fulfill({ status: 404, body: "" }).catch(() => undefined);
+      }
     }
     // (a spec's own answers first: Career's)
     const own = fake.handle?.(path, post, post ? r.request().postDataJSON() : null);

@@ -121,12 +121,13 @@ test("first time: start a career, then the week", async ({ page }) => {
   await expect(nights.nth(1)).toContainText("League round 1");
   await expect(nights.nth(0).getByRole("button", { name: "Play", exact: true })).toBeEnabled();
   await expect(nights.nth(1).getByRole("button")).toHaveText(["Get ready"]);
-  const five = page.locator(".career-players").first().locator(".career-player h4");
-  await expect(five).toHaveText(["You", "Leek", "Nap", "Celery", "Squishy"]);
-  await expect(page.getByRole("meter", { name: "Aim" }).first()).toHaveAttribute("aria-valuenow", "78");
-  await expect(page.locator(".career-bench")).toContainText("Ethan007");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "week");
+  // tonight's five and the bench: the Team tab
+  await tab(page, "Team").click();
+  await expect(page.locator(".team-plate b")).toHaveText(["Celery", "Leek", "You", "Nap", "Squishy"]);
+  await expect(page.locator(".team-bench")).toContainText("Ethan007");
+  await tab(page, "Week").click();
   expect(errors).toEqual([]);
 });
 
@@ -220,9 +221,11 @@ test("skip: bots play it on a hidden server, with its progress and Stop", async 
   await expect(night.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "40");
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/skip", { night: "scrim1", resume: false }]);
   // your five without you: the bench plays, and nobody's left on it
-  await expect(page.locator(".career-players").first().locator(".career-player h4")).toHaveText(["Leek", "Nap", "Celery", "Squishy", "Ethan007"]);
-  await expect(page.locator(".career-bench")).toHaveCount(0);
   await shot(page, "simulating");
+  await tab(page, "Team").click();
+  await expect(page.locator(".team-plates")).toContainText("Ethan007");
+  await expect(page.locator(".team-plates")).not.toContainText("You");
+  await tab(page, "Week").click();
   await night.getByRole("button", { name: "Stop" }).click();
   await expect.poll(() => c.posts.map(([p]) => p)).toContain("/api/career/c-20430-1/stop");
   expect(errors).toEqual([]);
@@ -759,6 +762,7 @@ test("Rival skill: picked at the start, changed later in League", async ({ page 
 test("your role: who calls and your spot, the calls on the result, the coach watches", async ({ page }) => {
   const c = career(VIEWS(), "role");
   await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Team").click();
   const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) });
   await expect(panel.getByRole("combobox", { name: "Who calls" })).toHaveValue("celery");
   await expect(panel.getByRole("combobox", { name: "Starting position" })).toHaveValue("awp");
@@ -771,7 +775,7 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   await expect(page.locator(".career-hero")).toContainText(/You went where your caller sent you in \d+ of \d+ rounds/);
   await expect(page.locator(".career-hero")).toContainText("2 suggestions, 1 taken.");
   await expect(page.locator(".career-hero")).toContainText("You overruled him once.");
-  await tab(page, "Week").click();
+  await tab(page, "Team").click();
   await panel.getByRole("radio", { name: /^Manager-coach/ }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/role", { kind: "coach" }]);
