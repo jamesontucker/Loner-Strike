@@ -139,3 +139,8 @@ Live Web Audio effect (low-pass ~11-16 kHz, light sample-rate crush, optional mo
   cargo career:: 143, mcp:: 60. PC models dev server stopped after the runs.
 - Open: World page
   forgets a kind you turned off while its feature is off; autoplay in real webviews unverified (needs the app).
+- Coordinator fixes (20:50): FRAGAMP shows only "Now playing on [tag] radio"-style status lines (no explanations, no Lo-fi box on
+  the site); Mono is its own switch (site.rs music.mono, default on; customizer, live in the player); won posts thank the real
+  crowd (site.rs read viewers from the career's night: rep.rs stores it there; before, every post was "0"/quiet); Clear spam
+  kept (it works: siteDelete per vandal shout, tested). Green: Playwright 158 large + 158 small, cargo career:: 143.
+  Shots: ~/loner-strike-bench/season-mockup/v6-real/site-fix/. Helper branches kept on request.
