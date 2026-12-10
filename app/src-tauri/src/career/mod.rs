@@ -2352,7 +2352,7 @@ mod tests {
         assert_eq!(c.players.len(), 45);
         assert!(c.player("ethan").unwrap().bench && !c.player("leek").unwrap().bench);
         assert_eq!(c.nights.iter().take(2).map(|n| (n.id.as_str(), n.state.as_str(), n.vs.as_str())).collect::<Vec<_>>(), [("scrim1", "next", "sr"), ("w1", "next", "ns")]);
-        assert_eq!(c.nights.len(), 14, "the preseason scrim, the seven round-robin weeks and a scrim before weeks 2-7");
+        assert_eq!(c.nights.len(), 20, "the preseason scrim, the seven round-robin weeks, a scrim and a rest night before weeks 2-7");
         assert_eq!(c.next_night().unwrap().id, "scrim1");
         assert!(c.messages.iter().any(|m| m.key == "irc.start.0"));
         assert_eq!(new_career("c-2", "czero", 7).nights[0].map, "de_dust2_cz", "CZ's own dust2");

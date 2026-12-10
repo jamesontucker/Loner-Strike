@@ -208,7 +208,7 @@ mod tests {
         assert_eq!(spares(&c), 1);
         assert!(buy(&mut c, "spares", "").is_err(), "fund too low");
         // a broken PC with spares: fixed quietly; never twice inside the cooldown
-        c.extra.insert("events".into(), json!({"freq": "lots"}));
+        c.extra.insert("events".into(), json!({"freq": "lots", "world": "full"}));
         let mut broke = None;
         for w in 1..200 {
             c.week = w;

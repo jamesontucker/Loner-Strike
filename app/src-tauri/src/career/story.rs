@@ -557,6 +557,22 @@ mod tests {
     }
 
     #[test]
+    fn the_career_additions_questions_have_their_words() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src");
+        let words: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("locales/en/career.json")).unwrap()).unwrap();
+        for id in super::super::more::OURS {
+            let n = choices(id).len();
+            assert!(n > 0, "{id}");
+            let w = &words["more"]["events"][id];
+            assert_eq!(w["choices"].as_object().map(|o| o.len()), Some(n), "{id} choices");
+            assert_eq!(w["say"].as_object().map(|o| o.len()), Some(lines(id)), "{id} lines");
+            for i in 0..n {
+                assert!(words["more"]["memories"][id][i.to_string()].is_string(), "{id} memory {i}");
+            }
+        }
+    }
+
+    #[test]
     fn the_deck_picks_from_whats_true_in_the_clan() {
         let mut c = new_career("c-deck", "cstrike", 1);
         c.week = 4;
@@ -578,8 +594,8 @@ mod tests {
         c.week = 5;
         deck(&mut c, &n, &o);
         assert!(!c.events.iter().any(|e| e.id == "late" || e.id == "bench"));
-        // Leek's 28 kills in a win: cheat; Celery played a win: the kid (once a season)
-        assert!(c.events.iter().any(|e| e.id == "cheat" && e.who == "leek"));
+        // Leek's 28 kills in a win: no "cheat" question here anymore (accuse.rs has its own rules)
+        assert!(!c.events.iter().any(|e| e.id == "cheat"));
         // the bench: a promised start puts Ethan in and the coldest starter out
         c.events.clear();
         c.week = 9;

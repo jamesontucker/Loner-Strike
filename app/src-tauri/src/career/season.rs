@@ -495,7 +495,8 @@ mod tests {
         assert_eq!(c.nights.iter().filter(|n| n.id.starts_with('w')).count(), 7);
         // a scrim before each league week's match from the second, never against that week's opponent
         let ids: Vec<&str> = c.nights.iter().map(|n| n.id.as_str()).collect();
-        assert_eq!(&ids[..5], ["scrim1", "w1", "s2", "w2", "s3"]);
+        // (a rest night before each week's scrim: Standard has burnout on)
+        assert_eq!(&ids[..6], ["scrim1", "w1", "r2", "s2", "w2", "r3"]);
         for w in 2..=7 {
             let (s, m) = (c.night(&format!("s{w}")).unwrap(), c.night(&format!("w{w}")).unwrap());
             assert!(s.vs != m.vs && s.playall && s.maxrounds == 12 && s.map == m.map, "week {w}");

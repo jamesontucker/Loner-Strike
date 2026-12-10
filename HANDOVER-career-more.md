@@ -1,7 +1,7 @@
 # Career more: handover (2026-12-09, evening)
 
 Branch **career-more-120** in worktree `~/loner-strike-career-more`, cut from career-120 at `b52600f05`.
-Local commits only, never push, no Co-Authored-By, never a bare `git stash`. HEAD: `e4fe853c1` (WIP).
+Local commits only, never push, no Co-Authored-By, never a bare `git stash`. HEAD: see git log (agent 2's commits on top of e4fe853c1).
 Task brief: CAREER-PLAN.md "Additions approved 2026-12-09" (items 1-12), the user's design rules, the
 structure (Core vs Living world), all in `~/loner-strike-bench/season-mockup/CAREER-PLAN.md` (end of file).
 Base handover (PC/Ubuntu scripts, rules): `~/loner-strike-career/HANDOVER-career.md`.
@@ -35,24 +35,49 @@ Edits to existing files: `night::lineup` (players away sit out, the bench fills 
 and `money::week` (local sponsor pay), mod.rs (`pub mod` lines only).
 Expect compile fixes on the first PC build (borrow details in site::push, rest tests use `crate::career::rest`, etc.).
 
-## Still to do (in order)
-1. **Compile and test on the PC** (`F:\ls-career`: bundle career-more-120, `ct.cmd career`). Fix the errors. Existing tests may break once rest nights are added to `season::add_my_nights` (night counts).
-2. **more.rs orchestrator + wiring** (keep mod.rs edits small):
-   - `finish_night` -> `more::after_night(c, n, o)`: rest/gear/looks/site/rep/rivalry/accuse, the life/gear-break checks the night before a match, and match-week calls (`gear::after_week`, `rivalry::after_week(met)`, `accuse::after_week`, `looks::sync_sponsor`). Respect `events::feature` (Living world) for every extra.
-   - `ready_to_start` and `decline` -> `rest::pass_before(c, night)` first, plus default-answering our unanswered events (so they never block).
-   - `season::add_my_nights`: push `rest::night_for(w)` before each week's scrim from week 2 (only when the "burnout" feature is on).
-   - `pace::due`: a `"rest"` arm -> `if rest::passes_now(..) { rest::pass(..); continue } else return None`.
-   - story.rs: add choices and lines for our events (pcBroke, lifeAway, claimDemo, sponsorOffer, poachOffer, pickupFind) and a hook in `story::answer` -> `more::answered(c, &e, choice)`. Make `story::ask` pub(crate). Route asks through `events::may_ask` + `asked`. Remove the old "cheat" pick from `story::deck` (replaced by accuse.rs).
-   - `view()` -> `"more": more::view(c)` (events, world, rest, gear, life, rivalry, rep, looks, site, accuse, cups, transfers, pickup, budget).
-   - One route `POST /api/career/:id/more {do, ...}`: rest, restInstead, buy (gear/looks), events, world, site (custom), siteDelete, claimThem, cupJoin, poach, ask-quietly, pickupInvite. Policy::Ask for spend/delete/act (buy, siteDelete, cupJoin, poach, claimThem).
-3. **cups.rs** (item 8): offered every ~3 weeks; one-day 8-clan bracket; your rounds are nights of kind "cup" (play/watch/skip via the runner; check `night::match_ini` kind handling and `finish_night` (treat like lan: story+people as a match, then `cups::after_my_night`)); other games use the quick model (quick.rs); prize + rep + trophy (`looks::earn`); `cupWins` for budget.rs. Real time: rounds at 2, 5 and 8 pm. Needs a **bench night on Ubuntu** (cup using the runner).
-4. **transfers.rs** (item 9): poach offers for your star only after a warning week and only if unhappy (morale/feel low); loyalty = feel + morale + memory weights + tenure vs pull (division gap) and money; choices: stay talk / fund pays (-$20) / let go (+fee, he joins them, `rivalry::add` +15). Your approach to theirs: ask quietly (free) / approach ($10); found out -> they turn down scrims 2 weeks. Roster lock after week 6. News lines.
-5. **pickup.rs** (item 10): weekly simulated PUGs for some of your players (tiredness +6, a little form); a found talent becomes a tryout candidate (`tryouts`/`rosters::as_candidates`-style); "noticed" feeds transfers. #pickup channel lines.
-6. **budget.rs, rest of item 11**: apply `cap` in rosters::player_from for Make a player/imports (scale down like the over-budget rule); potential vs now (player extra "ceiling" is already used by people::ceiling: set it from the chosen numbers and start the player ~20% lower); Custom world at career start (NewReq flag -> extra customWorld; refuse Hardcore; exclude from `era::add_to_hall` and the ratings index); voice: player extra "voice" (voice agent format: pack name like "m0208", [a-z0-9_], max 23); export in .lsplayer (`PlayerFile.voice`); before a Career night call `botvoice::pin(dir, name, id)` (voice-120: `app/src-tauri/src/botvoice.rs`, not merged; cast from `<cstrike>/addons/amxmodx/data/gm_botvoice/voices.ini`, previews in `preview/<name>.ogg`).
-7. **Looks visuals** (item 1): Skin Studio API on skins-120 at `35d9c65b6` (`tools/playerskins.rs`: `make_skin(g, target, name, &[StickerSpec], earned)`, `apply_skin`, `delete_skin`; `weaponskins::send_to_server` covers server_pack; text stickers: `textSticker({text, font: "cs"|"stencil"|"tech"|"block", color: "#rrggbb", outline?})` -> `Promise<{png (data URL), width, height}>` in `app/ui/src/views/tools/skins/stickers.ts`, on skins-120 since UI commit `697bb1fdd` (branch at `cfded4bf3`); decode the base64 after the comma and pass the bytes as `StickerSpec.png`. Skins with `earned` show an "Earned" tag in Skin Studio, with the label on hover). The Career UI agent owns the per-night jersey patch (`write_clan_model`), gated by `looks::jersey_patch`. **Open question to the user** (the coordinator is asking): does "logo on your players" need bought jerseys?
-8. **UI after the user's OK**: components in `app/ui/src/views/career/more/<Name>.tsx` + `more.css` + `more/types.ts`; send the Career UI agent (abaf81fdb69823373) a list of {component, tab, props}; they mount them. Rest and cup rows go to their Week strip as night-like rows. Don't edit parts.tsx, career.css or the tab files. Rebase onto career-120 when they report done.
-9. Tests: cargo career tests (PC), fixtures (`career_ui_fixtures`), tsc, Playwright, screenshots checked. Bench nights on Ubuntu for burnout/gear dips on bots and cups.
-10. Fill the `more.*` locale keys used in the Rust code (grep `"more.`).
+## Done since the first handover (agent 2, Dec 9 evening)
+- WIP compiled clean on the PC (worktree `F:\ls-career\wt-more`, shared target `F:\ls-career\target`; sync with
+  `~/loner-strike-sim/careerui/sync.sh ~/loner-strike-career-more more`; build+test with
+  `F:\ls-career\bg.ps1 "F:\ls-career\more-ct.cmd career::"` -> `F:\ls-career\more-ct.log` (more-ct.ps1 builds with
+  --no-run, then runs the test exe directly so it doesn't queue twice on the shared cargo lock). wt-more needed
+  `app/ui/dist/index.html` (placeholder) and the untracked `resources/linux/ls-voice|ls-intent` copied from repo.
+- `more.rs`: before_start (our questions take defaults, rest nights pass: own pace), after_night (tiredness, gear,
+  potential growth, crowds, rivalry, looks, site, cups; match week: restless bench, gear/rivalry/accuse/looks/cups/
+  pickup weekly, one question a week), answered (story::answer hook), act (route), view ("more" in the career view).
+- mod.rs hooks: finish_night wraps finish_night_core + more::after_night; cup nights finish like LAN games;
+  ready_to_start + decline call more::before_start; rest nights can't be played (error, pass them); route
+  `POST /api/career/:id/more {do,...}` (24 MB body limit) and `GET /api/career/:id/site-file/:name`; NewReq
+  `custom_world` (refuses Hardcore) + `world` preset; roster start fitted with budget::bring_in.
+- season::add_my_nights adds rest nights `r<week>` (burnout feature on); pace::due passes rest nights on the clock;
+  scheduled_kind includes "cup"; night::server_title cup name.
+- story.rs: our ids + choices, ekey() (texts under more.events.<id>, memories more.memories.<id>), ask pub(crate),
+  old "cheat" pick removed (accuse.rs replaces it).
+- cups.rs, transfers.rs, pickup.rs written with tests. Roster max 8 (tryouts::MAX 7 besides you, Custom 11, full()/full_msg()).
+- looks.rs: personal awards leave with the player (mine/former/rival.personal), jerseys rule flag
+  (looksRules.jerseysFree, default free only in Custom world: PENDING user confirmation), skin_plan/set_skin for Skin
+  Studio (one skin per stock model for clan patches; adapter to make_skin after skins-120 merges, no cherry-pick).
+- site.rs: MIDI replaced by music {file,title,on,autoplay,volume}; save_file/remove_file/file_path (sniffed bytes,
+  fixed names); app-wide mute (`<careers root>/site-music-muted`); view.music.autoplay only with file+option+not muted.
+  The UI must: never play during a night or while the game runs, start low with a fade-in, stop on leaving the site.
+- budget.rs: fit, bring_in (potential, start 80%), grow, valid_voice, view; .lsplayer `voice` field (export/import).
+  Hall of Fame skips custom careers (no ratings index exists in the code yet).
+- accuse: "not proven" is now +1 rep (a false claim helps you).
+- en locale: `more` at the end of career.json; Msg keys added to server.json (`more.*`, new `career.*`).
+- MCP: `/api/career/:id/more` policy (Ask: buy, siteDelete, siteFile, siteFileRemove, cupJoin, poach, claimThem;
+  Change: rest, restInstead, events, world, site, siteMute, cupSkip, pickupInvite) + test in mcp/tests.rs.
+- CAREER-PLAN.md: "More decisions" block (roster 8, personal awards, site music). Mockup v6 sources updated
+  (autoplay option, mute switch, Former members shelf, roster 7/8 tag, Custom world line); PNGs 01/03/13/16/18 re-shot.
+
+## Still to do
+1. Get the cargo career tests green (see the last more-ct.log), then mcp::routes tests.
+2. Voice: `botvoice::pin(dir, name, id)` before a Career night once voice-120 merges; voice preview list in the UI.
+3. Skin Studio adapter after skins-120 merges into test-120 (make_skin per skin_plan entry with no skin; delete gone).
+4. Bench nights on Ubuntu: a cup day with the runner; burnout/laptop dips on bots.
+5. UI (only after the coordinator says the user approved v6): components in views/career/more/, mount list to the
+   Career UI agent. Includes: rest rows + Rest button, cup card (join/skip), MP3 player block (Range-served
+   site-file), customizer music options, Career settings "Mute all site music" (do "siteMute"), Living world settings,
+   transfers/pickup cards, trophy cabinet with Former members shelf, potential vs now on Make a player, Custom world
+   toggle on the new-career form (`custom_world`), the UI CHOICES map for our 6 event ids (more.events.<id> keys).
 
 ## Mockups (v6)
 `~/loner-strike-bench/season-mockup/v6/loner-career-additions.html` + PNGs (01-18, 02b, phone variants). Sources in `v6/src`

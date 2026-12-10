@@ -430,6 +430,17 @@ mod tests {
         assert_eq!(c.players.iter().filter(|p| p.clan == OWN && !p.bench).count(), 4);
         assert!(!c.player("t7").unwrap().bench);
         assert_eq!(c.players.iter().filter(|p| p.clan == OWN && p.bench).count(), 1);
+        // eight members at most (you and seven): fill the bench, then it's full
+        let mut k = 0;
+        while !full(&c) {
+            k += 1;
+            let mut p = c.player("t7").unwrap().clone();
+            p.id = format!("filler{k}");
+            p.name = format!("filler{k}");
+            p.bench = true;
+            c.players.push(p);
+        }
+        assert_eq!(signed(&c), MAX);
         assert!(sign(&mut c, "t6").is_err(), "full");
     }
 

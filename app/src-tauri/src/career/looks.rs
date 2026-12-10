@@ -212,10 +212,20 @@ pub fn skin_plan(c: &Career) -> Vec<Value> {
             "sponsor_patch" => format!("[{tag}] sponsor patch"),
             _ => format!("[{tag}] LAN star"),
         };
-        out.push(json!({"unlock": id, "target": target, "spot": spot, "size": size, "opacity": 1.0, "show": show, "skin": l["skin"].clone(), "gone": l["gone"].clone(),
-            "earned": {"source": "career", "unlock": id, "label": label, "career": c.id}}));
+        // (a clan patch: one skin per stock model the clan can wear; make_skin takes real models)
+        let targets: Vec<String> = if target == "player:clan" { player_models(c).iter().map(|m| format!("player:{m}")).collect() } else { vec![target] };
+        for t in targets {
+            out.push(json!({"unlock": id, "target": t, "spot": spot, "size": size, "opacity": 1.0, "show": show, "skin": l["skin"].clone(), "gone": l["gone"].clone(),
+                "earned": {"source": "career", "unlock": id, "label": label, "career": c.id}}));
+        }
     }
     out
+}
+
+/// The stock player models of the career's game (Condition Zero adds spetsnaz and militia)
+pub fn player_models(c: &Career) -> Vec<&'static str> {
+    let cz = c.game == "czero";
+    ["urban", "gsg9", "sas", "gign", "spetsnaz", "terror", "leet", "arctic", "guerilla", "militia"].into_iter().filter(|m| cz || !matches!(*m, "spetsnaz" | "militia")).collect()
 }
 
 /// Skin Studio made the skin for an unlock: its id kept, so it's made once

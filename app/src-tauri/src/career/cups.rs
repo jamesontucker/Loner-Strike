@@ -293,6 +293,7 @@ mod tests {
     fn offer(c: &mut Career) -> String {
         let w = events::abs_week(c);
         put(c, json!({"id": format!("c{w}"), "name": NAMES[0], "state": "offer", "entry": ENTRY, "prize": PRIZE, "offered": w}));
+        c.extra.insert("cupLast".into(), json!(w));
         format!("c{w}")
     }
 

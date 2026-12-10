@@ -94,7 +94,7 @@ mod tests {
     #[test]
     fn someone_is_away_next_week_and_misses_nights() {
         let mut c = crate::career::new_career("life1", "cstrike", 1);
-        c.extra.insert("events".into(), json!({"freq": "lots"}));
+        c.extra.insert("events".into(), json!({"freq": "lots", "world": "full"}));
         let mut got = None;
         for wk in 1..120 {
             c.week = wk;
