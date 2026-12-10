@@ -1863,6 +1863,7 @@ impl Handlers {
 const BY_HAND: &[(&str, &[&str])] = &[
     ("/api/tools/skins/save", &["id", "name", "weapon", "models", "dither", "created", "game", "earned"]),
     ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
+    ("/api/career/:id/feel", &["do", "night", "round", "set", "mute", "quakeLeague"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
     ("/api/gb/install", &["mod", "file", "section"]),
@@ -2245,6 +2246,8 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         ("/api/career/:id/clan", "/api/career"),
         ("/api/career/:id/more", "/api/career/:id/more"),
         ("/api/career/:id/site-file/:name", "/api/career/:id/site-file"),
+        ("/api/career/:id/scrapbook/:name", "/api/career/:id/scrapbook"),
+        ("/api/career/:id/feel", "/api/career"),
         ("/api/app/overlay", "/api/app/overlay"),
         ("/api/app/overlay/settings", "/api/app/overlay"),
         ("/api/app/saved-settings", "/api/app/saved-settings"),
@@ -2545,4 +2548,19 @@ async fn a_bot_spray_for_a_server_asks() {
     assert_eq!(r["isError"], true);
     assert_eq!(routes::on_a_server("/api/botsprays/set", &json!({})), None);
     assert_eq!(routes::policy("POST", "/api/botsprays/add", &body), routes::Policy::Change);
+}
+
+/// Career game feel: the settings are a plain change, a Hall of Fame round and deleting scrapbook
+/// pictures ask, the report and the pictures are reads, and the game's MOTD page is never an
+/// agent's route
+#[test]
+fn career_game_feel_routes() {
+    let p = |m: &str, path: &str, b: Value| routes::policy(m, path, &b);
+    assert_eq!(p("POST", "/api/career/c1/feel", json!({"set": {"ritual": "off"}, "mute": true})), routes::Policy::Change);
+    assert!(matches!(p("POST", "/api/career/c1/feel", json!({"do": "hof", "night": "w3", "round": 24})), routes::Policy::Ask(q) if q.contains("Hall of Fame") && q.contains("w3")));
+    assert!(matches!(p("POST", "/api/career/c1/feel", json!({"do": "scrapDelete", "night": "w3"})), routes::Policy::Ask(_)));
+    assert!(matches!(p("POST", "/api/career/c1/feel", json!({"do": "other"})), routes::Policy::Ask(_)));
+    assert_eq!(p("GET", "/api/career/c1/report", json!({})), routes::Policy::Read);
+    assert_eq!(p("GET", "/api/career/c1/scrapbook/w3.png", json!({})), routes::Policy::Read);
+    assert!(matches!(p("GET", "/career-report/abc", json!({})), routes::Policy::UserOnly(_)));
 }

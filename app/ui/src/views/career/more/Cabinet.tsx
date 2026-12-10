@@ -388,3 +388,16 @@ export default function Cabinet({ view, setView }: TabProps) {
     </div>
   );
 }
+
+/** One earned look's picture for the after-the-match page (feel/AfterMatch.tsx): the engraved
+ *  rifle, the clutch decal, the MVP medal, a LAN trophy or a cup */
+export function LookPreview({ kind, args, name }: { kind: string; args?: Record<string, unknown>; name: string }) {
+  const art =
+    kind === "gun_engrave" ? <Rifle w={160} text={name} /> : kind === "mvp_trim" ? <Medal w={44} /> : kind === "clutch_decal" ? <Patch text={`1v${Number(args?.vs ?? 3)}`} /> : kind === "lan_gold" || kind === "lan_silver" ? <LanTrophy w={44} metal={kind === "lan_gold" ? "Gold" : "Silver"} label="" /> : kind === "trophy" ? <Cup w={40} /> : <Patch text="NEW" round />;
+  return (
+    <span className="feel-look" aria-hidden="true">
+      <Defs />
+      {art}
+    </span>
+  );
+}

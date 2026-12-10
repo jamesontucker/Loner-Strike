@@ -4,6 +4,7 @@
 // call, other scores, the Locker room), and mode, map and bot count are the league's.
 // The panel only draws: what it shows (OvModel) and what its buttons do (OvActions) come from
 // LiveOverlay.tsx in the overlay window, and from the Career page's Overlay page as a preview.
+import "../career/feel/feel.css";
 import { useState, type ReactNode } from "react";
 import { useT, Trans } from "../../i18n";
 import { Menu } from "../../menu";
@@ -36,7 +37,50 @@ export type OvCareer = {
   /** Locker room: people waiting for an answer */
   waiting: number;
   map: string;
+  /** game feel (career/feel.rs): tonight's HLTV viewers (invented numbers) and their graph */
+  hltv?: { count: number; up: boolean; samples: number[] } | null;
+  /** the coach's goals tonight, with his reason and the plugin's count */
+  goals?: { text: string; why: string; count: number; target: number; done: boolean }[];
 };
+
+/** A small line of the viewer count over the night */
+function Spark({ samples }: { samples: number[] }) {
+  if (samples.length < 2) return null;
+  const max = Math.max(...samples, 1);
+  const pts = samples.map((v, i) => `${((i / (samples.length - 1)) * 100).toFixed(1)},${(20 - (v / max) * 18).toFixed(1)}`).join(" ");
+  return (
+    <svg viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/** HLTV viewers and the coach's goals (the Career tab and the phone) */
+export function FeelBits({ c }: { c: OvCareer }) {
+  const { t } = useT("career");
+  return (
+    <>
+      {c.hltv && (
+        <p className="ov-hltv" data-ov-hltv>
+          <span>{t("gameFeel.overlay.hltv")}</span>
+          <b>{c.hltv.count.toLocaleString()}</b>
+          {c.hltv.up && <span aria-label={t("gameFeel.overlay.rising")}>▲</span>}
+          <Spark samples={c.hltv.samples} />
+        </p>
+      )}
+      {c.goals && c.goals.length > 0 && (
+        <ul className="ov-goals" data-ov-goals>
+          {c.goals.map((g, i) => (
+            <li key={i} className={g.done ? "done" : ""}>
+              <b>{t("gameFeel.overlay.goal", { text: g.text, got: g.count, target: g.target })}{g.done ? " ✓" : ""}</b>
+              <small>{g.why}</small>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
 export type OvModel = {
   online: boolean;
   mode: string;
@@ -204,6 +248,7 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
         <dt>{t(k("you"))}</dt>
         <dd>{career.pos}</dd>
       </dl>
+      <FeelBits c={career} />
       <div className="ovb">
         <button type="button" disabled={!m.online || career.pauses === 0 || a.busy("timeout")} onClick={a.timeout}>
           {spin("timeout", career.pauses === null ? t(k("timeoutPlain")) : career.pauses === 0 ? t(k("timeoutNone")) : t(k("timeout"), { count: career.pauses }))}
@@ -282,6 +327,7 @@ export function PhoneView({ m }: { m: OvModel }) {
               <span><b>{c.them.tag}</b><Crest clan={c.them} size={22} /></span>
             </div>
             <p className="ovc">{t(k("round"), { round: c.round, caller: c.caller || t("overlay2.panel.youCall"), plan: c.plan || t("overlay2.panel.noPlan") })}</p>
+            <FeelBits c={c} />
             <div className="ovb"><button type="button" tabIndex={-1}>{t(k("timeout"))}</button><button type="button" tabIndex={-1}>{t(k("suggest"))}</button></div>
             {c.elsewhere.length > 0 && (
               <ul className="ovl">

@@ -419,6 +419,18 @@ fn addon_state(f: &AddonFiles, id: &str) -> Value {
     json!({"installed": installed, "on": installed && on})
 }
 
+/// Whether the Quake sounds add-on is set up in this game (Career's game feel switches it per
+/// night: on pub nights, and in league matches only when the person asks for it)
+pub fn quake_ready(g: &Game) -> bool {
+    addon_state(&addon_files(g), "quakesounds")["installed"] == json!(true)
+}
+
+/// The Quake sounds add-on for Career settings: set up or not, and the announcer chosen in
+/// Sounds > Quake sounds
+pub fn quake_info(g: &Game) -> Value {
+    json!({"installed": quake_ready(g), "announcer": crate::setup::core::announcer_of(&g.dir)})
+}
+
 /// What the plugin writes when an add-on is switched (write_addons in gamemodes.sma):
 /// the add-ons that are on, and the plugins AMX Mod X loads for them on the next map.
 pub fn write_addons_offline(ini: &str, on_now: &str, id: &str, on: bool) -> Result<(String, String), String> {

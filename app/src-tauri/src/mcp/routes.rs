@@ -205,6 +205,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/kick"),
     ("POST", "/api/career/:id/more"),
     ("GET", "/api/career/:id/site-file/:name"),
+    ("POST", "/api/career/:id/feel"),
+    ("GET", "/api/career/:id/report"),
+    ("GET", "/api/career/:id/scrapbook/:name"),
     ("POST", "/api/career/:id/league"),
     ("POST", "/api/career/:id/role"),
     ("POST", "/api/career/:id/practice"),
@@ -645,6 +648,7 @@ pub const USER_ONLY_LIST: &[&str] = &[
 /// Routes in the source that agents deliberately can't use (mcp_route_coverage allows them):
 /// (method, path, why).
 pub const LEFT_OUT: &[(&str, &str, &str)] = &[
+    ("GET", "/career-report/:token", "the match report page the game's MOTD window opens by a night's token; the same page is GET /api/career/:id/report"),
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
     ("POST", "/api/cards/discord/hook", "sets the person's Discord webhook for share cards, a secret; posting a card there is /api/cards/discord/post (asks)"),
     ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own"),
@@ -743,6 +747,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
     ("/api/career/:id/finale", &["what"]),
+    ("/api/career/:id/feel", &["do", "night", "round", "set", "mute", "quakeLeague"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
@@ -1520,6 +1525,15 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             _ => Policy::Ask("set where a career's reminders are posted on Discord".into()),
         };
     }
+    if route == "/api/career/:id/feel" {
+        // (game feel: the settings are plain; a Hall of Fame entry and deleting pictures ask)
+        return match b("do").and_then(Value::as_str) {
+            None => Policy::Change,
+            Some("hof") => Policy::Ask("put a round of the career in the Hall of Fame (every career on this computer shows it)".into()),
+            Some("scrapDelete") => Policy::Ask("delete a night's scrapbook pictures from the career".into()),
+            Some(_) => Policy::Ask("use the career's game feel settings".into()),
+        };
+    }
     if route == "/api/career/:id/more" {
         // (the Career additions: what spends the fund, deletes or acts on other clans asks)
         return match b("do").and_then(Value::as_str) {
@@ -1941,9 +1955,10 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
-    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files; /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller} (see /world), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}; asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
+    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files, /:id/report {night} a night's match report (HTML, the page the game's MOTD window shows); /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller} (see /world), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}, /feel {set: {feature: off|light|on|null}, mute, quakeLeague} (game feel in matches: features matchinfo, report, highlights, milestones, trophy, ritual, leave, clutch, contracts, hltv, share, lan, quake, salty; the Living world preset sets every row, a switch wins; asking: /feel {do: hof, night, round} a Hall of Fame round, /feel {do: scrapDelete, night}); asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
     ("/api/career/:id/more", "Career extras, one route: {do, ...} answers the whole view plus did. Plain: rest, restInstead {night}, events {freq, off}, world {preset, features}, site {custom}, siteMute {on}, cupSkip {cup}, pickupInvite {player}. Asking: buy {what, who} (from the fund), cupJoin {cup}, poach {player, quiet}, claimThem {clan}, siteDelete {what, index}, siteFile {kind, name, data: base64} (music or a banner picture), siteFileRemove {kind}, skins {made: [{unlock, target, png}]} (earned looks as Skin Studio skins; without made it only deletes the skins of looks that are gone)"),
     ("/api/career/:id/site-file", "a file of the career's clan site (its music or banner picture), by name"),
+    ("/api/career/:id/scrapbook", "a picture of the career's scrapbook (the final scoreboard card or the person's own F5 screenshot of a night, PNG), by name from the view's feel.scrapbook"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
     ("/api/botsprays", "the pictures bots spray on walls (on the game or the server named by target; at most 12 on; from the next map): GET lists them; POST /add {name, image: data URL} (asks when aimed at one of your servers with target: players download it), /set {file, on}, /remove {file} (asks)"),

@@ -17,6 +17,7 @@ import Transfers from "./Transfers";
 import MakePage from "./MakePage";
 import Pickup from "./Pickup";
 import World from "./World";
+import Scrapbook from "../feel/Scrapbook";
 import "./more.css";
 
 export default function MorePage({ page, ...p }: TabProps & { page: MoreTab }) {
@@ -53,5 +54,7 @@ export default function MorePage({ page, ...p }: TabProps & { page: MoreTab }) {
       return <Pickup {...p} />;
     case "m-world":
       return <World {...p} />;
+    case "m-scrapbook":
+      return <Scrapbook {...p} />;
   }
 }

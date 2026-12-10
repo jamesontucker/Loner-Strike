@@ -16,6 +16,8 @@ import { ShareButton } from "../../share/ShareButton";
 import { card } from "../../share/cards";
 import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
+import AfterMatch from "./feel/AfterMatch";
+import type { FeelNight } from "./feel/types";
 
 export default function ResultPage({ view, setView, openTab }: TabProps) {
   return (
@@ -60,6 +62,8 @@ export function Result({ view, setView, openTab }: TabProps) {
   const flavor = !played ? "" : how === "victory" ? t(diff >= 9 ? "week2.result.flavor.rout" : r.overtime ? "week2.result.flavor.overtime" : diff <= 3 ? "week2.result.flavor.close" : "week2.result.flavor.honest") : how === "defeat" ? t(diff >= 9 ? "week2.result.flavor.routLoss" : diff <= 3 ? "week2.result.flavor.closeLoss" : "week2.result.flavor.better", { name: worst ? nameOf(worst) : "" }) : "";
   const round = roundName(c, n);
   // (a LAN this year in the cabinet: a trophy card for it)
+  // (the share card follows the night's game feel setting: Share card, when the night had one)
+  const shareOn = ((n as FeelNight).feel?.features.share ?? "on") !== "off";
   const lanLook = (view.more?.looks.unlocks ?? []).find((l) => (l.kind === "lan_gold" || l.kind === "lan_silver") && !l.gone && l.year === c.year) as { kind: string; args?: Record<string, unknown> } | undefined;
   return (
     <div className="wk-page career-result">
@@ -99,7 +103,7 @@ export function Result({ view, setView, openTab }: TabProps) {
                 <button type="button" className="wk-btn wk-big" onClick={() => openTab("locker")}>{t("result.toLocker")}</button>
               </>
             )}
-            {FLAGS.share && played && (
+            {FLAGS.share && played && shareOn && (
               <ShareButton
                 className="wk-btn wk-big share-btn"
                 card={async () => {
@@ -178,6 +182,7 @@ export function Result({ view, setView, openTab }: TabProps) {
         <Changed view={view} n={n} />
         {played ? <Scoreboard c={c} n={n} /> : <div className="wk-box" />}
       </section>
+      {played && <AfterMatch view={view} setView={setView} openTab={openTab} night={n as FeelNight} />}
       {played && <PlanRecord r={r} />}
       {done.length > 1 && (
         <div className="wk-other-results">

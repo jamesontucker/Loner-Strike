@@ -3564,7 +3564,8 @@
     "m-make": "Make a player",
     "m-pickup": "#pickup",
     "m-world": "Living world and events",
-    "back": "Back"
+    "back": "Back",
+    "m-scrapbook": "Scrapbook"
   },
   "morePeople": {
     "notHere": "This career has no Living world data yet. Play a night and come back.",
@@ -4058,5 +4059,170 @@
     "storyTop": "Top fragger",
     "storyTopText": "{{name}} led the clan in kills.",
     "kills": "{{n}} kills"
+  },
+  "gameFeel": {
+    "settings": {
+      "title": "Game feel in matches",
+      "custom": "Custom",
+      "feature": "Feature",
+      "yours": "Yours",
+      "saving": "Saving...",
+      "levels": {
+        "off": "Off",
+        "light": "Light",
+        "on": "On"
+      },
+      "rows": {
+        "matchinfo": {
+          "name": "Match point, overtime, lo3",
+          "note": "Match info, always on"
+        },
+        "report": {
+          "name": "Match report (MOTD)",
+          "note": "Short in Focused"
+        },
+        "highlights": {
+          "name": "Highlights into Replay"
+        },
+        "milestones": {
+          "name": "Milestone toasts",
+          "note": "Big ones only in Focused"
+        },
+        "trophy": {
+          "name": "Trophy moment",
+          "note": "No crowd in Focused"
+        },
+        "ritual": {
+          "name": "Scoreboard screenshot + scrapbook",
+          "note": "League matches and finals in Standard, every match in Full"
+        },
+        "leave": {
+          "name": "Bots leaving: gg and disconnects"
+        },
+        "clutch": {
+          "name": "Clutch callout + dead chat"
+        },
+        "contracts": {
+          "name": "Coach contracts",
+          "note": "1 goal / 2 goals"
+        },
+        "hltv": {
+          "name": "HLTV viewers on the HUD",
+          "note": "Big matches / every match"
+        },
+        "share": {
+          "name": "Share card"
+        },
+        "lan": {
+          "name": "LAN atmosphere: banners, sprays, crowd"
+        },
+        "quake": {
+          "name": "Quake sounds on pub nights",
+          "note": "Only if the add-on is set up"
+        },
+        "salty": {
+          "name": "Salty bot lines"
+        }
+      },
+      "quakeLeague": "Quake sounds in league matches",
+      "quakeLeagueNote": "Off by default; scrims follow it",
+      "quakeMissing": "The Quake sounds add-on isn't set up in this game (Sounds > Quake sounds).",
+      "announcer": "Announcer: {{name}}, the pack chosen in Sounds > Quake sounds",
+      "always": "Match information is always on",
+      "pick": "Your setting for {{name}}",
+      "presetMark": "(preset)",
+      "foot": "Change any switch and the preset shows \"Custom\". Relaxed consequences don't change these.",
+      "mute": "Mute all match sounds from extras",
+      "when": "A night reads these when it starts: nothing changes in the middle of a match."
+    },
+    "announcers": {
+      "classic": "Classic",
+      "alt": "Unreal-style"
+    },
+    "after": {
+      "highlights": "Highlights",
+      "playlist": "Highlights: {{vs}}",
+      "hl": {
+        "ace": "{{who}} ace",
+        "multi": "{{who}} {{n}}k",
+        "clutch": "{{who}} 1v{{n}}",
+        "entry": "{{who}} entry",
+        "defuse": "defuse"
+      },
+      "watchAll_one": "Watch it in Replay",
+      "watchAll_other": "Watch all {{count}} in Replay",
+      "noRecording": "This night wasn't recorded, so Replay can't show it.",
+      "noHighlights": "No multi-kills, clutches or defuses tonight.",
+      "round": "Round {{round}}",
+      "hofText": "A round like this earns a Hall of Fame entry.",
+      "hofAdd": "Add round {{round}} ({{what}})",
+      "hofAsk": "Put round {{round}} in the Hall of Fame? Every career on this computer shows it.",
+      "hofOk": "Add it",
+      "hofDone": "In the Hall of Fame.",
+      "saving": "Saving...",
+      "report": "Match report",
+      "showReport": "Show the match report",
+      "hideReport": "Hide the match report",
+      "milestones": "Milestones and looks",
+      "crossed": "{{who}}: {{kind}} {{marks}}",
+      "toCabinet": "See it in the Trophy cabinet",
+      "goals": "Coach's goals",
+      "goalDone": "Done: {{text}}",
+      "goalMissed": "Missed: {{text}} ({{got}} of {{target}})",
+      "scrapbook": "Scrapbook",
+      "toScrapbook": "Open the scrapbook",
+      "scrapAlt": "The final scoreboard on {{map}}",
+      "scrapSaved": "Saved to your scrapbook from the real final score and stats.",
+      "scrapShots_one": "Plus {{count}} F5 screenshot you took.",
+      "scrapShots_other": "Plus {{count}} F5 screenshots you took.",
+      "reportText": "The 2005-style stats page the game showed in its MOTD window after the scoreboard."
+    },
+    "looks": {
+      "gun_engrave": "Engraved gun",
+      "clutch_decal": "Clutch decal",
+      "mvp_trim": "MVP gold trim",
+      "lan_gold": "LAN champions' star",
+      "lan_silver": "LAN finalists' star",
+      "trophy": "Trophy",
+      "jerseys": "Clan jerseys",
+      "serverPack": "Server skin pack",
+      "other": "New look"
+    },
+    "milestoneKinds": {
+      "kills": "career kills",
+      "w": "{{gun}} kills",
+      "hs": "headshots",
+      "ace": "aces",
+      "clutch": "clutches",
+      "knife": "knife kills"
+    },
+    "scrap": {
+      "title": "Scrapbook",
+      "sub": "The final scoreboard of each night, the way clans took the screenshot for the league admin in 2004.",
+      "empty": "Nothing yet. With the scoreboard screenshot on, each night's final scoreboard lands here.",
+      "alt": "{{us}} vs {{them}} on {{map}}: the final scoreboard",
+      "caption": "{{us}} {{a}} - {{b}} {{them}} · {{map}}",
+      "fromStats": "Saved from the real final score and stats",
+      "shots_one": "Plus {{count}} F5 shot you took yourself",
+      "shots_other": "Plus {{count}} F5 shots you took yourself",
+      "pictures": "Pictures of this night",
+      "thumb": "Picture {{n}}",
+      "save": "Save image",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "deleteAsk": "Delete this night's scrapbook pictures? This can't be undone.",
+      "all": "Every night"
+    },
+    "overlay": {
+      "hltv": "HLTV",
+      "rising": "rising",
+      "goal": "Coach: {{text}} · {{got}}/{{target}}",
+      "sampleGoal": "hold B 3 times",
+      "sampleWhy": "Their first kill came at Bombsite B between 0:40 and 0:55."
+    },
+    "hall": {
+      "title": "Great rounds",
+      "line": "Round {{round}}: {{what}} ({{clan}} {{a}} - {{b}} {{vs}}, {{map}})"
+    }
   }
 }

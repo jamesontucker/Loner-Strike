@@ -307,7 +307,12 @@
     "badMore": "That isn't something the clan can do here.",
     "badSiteItem": "That isn't on your site.",
     "claimNoLoss": "You can only claim against a clan that beat you.",
-    "claimOnce": "One claim a season."
+    "claimOnce": "One claim a season.",
+    "feel": {
+      "bad": "That isn't one of the game feel settings.",
+      "noHof": "That round can't go in the Hall of Fame.",
+      "noNight": "That night isn't in this career."
+    }
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",

@@ -7,6 +7,7 @@ import type { TabProps } from "../tabProps";
 import { clanName } from "../weekKit";
 import { useMoreAct } from "./api";
 import { Busy, Hdr, P } from "./peopleKit";
+import GameFeel from "../feel/GameFeel";
 
 /** events.rs: the features Standard turns on (the rest only Full) */
 const STANDARD = ["site", "hltv", "cups", "burnout"];
@@ -66,6 +67,7 @@ export default function World({ view, setView }: TabProps) {
           ))}
         </div>
       </section>
+      <GameFeel view={view} setView={setView} />
       <div className="mp-g2">
         <section className="mp-box" aria-busy={busy("more:events") || busy("more:siteMute") || undefined}>
           <div className="mp-row" style={{ justifyContent: "space-between" }}>
