@@ -6,6 +6,8 @@ mod admins;
 mod app_api;
 mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
+#[cfg(test)]
+mod devupdates; // the integration harness's app API over a test game (serve_updates_dev)
 mod archive;
 mod caps; // [Caps]
 mod backup;
