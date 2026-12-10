@@ -274,6 +274,11 @@ fn valid_url(s: &str) -> bool {
 
 // ---- files ---------------------------------------------------------------------
 
+/// Whether a game's (or server's) admin list has anyone in it (a new server's next steps).
+pub(crate) fn has_people(data: &Path) -> bool {
+    !load(data).people.is_empty()
+}
+
 fn load(data: &Path) -> Admins {
     let file = data.join("admins.json");
     match std::fs::read_to_string(&file) {

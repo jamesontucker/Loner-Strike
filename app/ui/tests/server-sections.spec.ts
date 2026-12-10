@@ -309,3 +309,33 @@ test("phone: the sections scroll sideways, the tabs wrap, nothing is wider than 
   await shot(page, "server-phone");
   expect(errors).toEqual([]);
 });
+
+test("a new server's Overview: next steps, ticked from what it has, each a link to its tab; gone once all are done", async ({ page }) => {
+  const { errors } = await app(page);
+  await openServer(page, "My first server");
+  const card = page.locator(".next-steps");
+  await expect(card.getByRole("heading", { name: "Next steps for a new server" })).toBeVisible();
+  await expect(card).toContainText("4 of 4 left");
+  await expect(card.getByRole("button")).toHaveText(["Pick its mode →", "Set its map rotation →", "Decide who can join →", "Add an admin →"]);
+  await shot(page, "next-steps");
+  for (const [step, tab, sec] of [["Set its map rotation →", "Rotation & extras", "Game"], ["Decide who can join →", "Who can join", "Overview"], ["Add an admin →", "Admins", "Players"]] as const) {
+    await section(page, "Overview").click();
+    await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+    await card.getByRole("button", { name: step }).click();
+    await expect(tabs(page).locator('[aria-selected="true"]')).toHaveText(tab);
+    await expect(section(page, sec)).toHaveAttribute("aria-current", "true");
+  }
+  // one left: the rest are ticked, not links
+  await openServer(page, "Zombie night");
+  await section(page, "Overview").click();
+  await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+  await expect(card).toContainText("1 of 4 left");
+  await expect(card.getByRole("button")).toHaveText(["Add an admin →"]);
+  await expect(card.locator("li.done")).toHaveCount(3);
+  // all done: no card
+  await openServer(page, "Dust2 only");
+  await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+  await expect(page.locator(".server-title")).toContainText("Dust2 only");
+  await expect(card).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

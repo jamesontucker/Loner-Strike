@@ -53,6 +53,8 @@ const SERVERS = [
   { ...base, id: "s1", name: "Dust2 only", state: "running", uptime: 8040, port: 27016, map: "de_dust2", maxplayers: 16, dir: "/fake/servers/dust2", address: "192.168.1.20:27016", connect: "192.168.1.20:27016", outdated: ["core", "foundation"] },
   { ...base, id: "s2", name: "Zombie night", game: "czero", state: "stopped", uptime: 0, port: 27017, map: "zm_ice_attack", maxplayers: 20, dir: "/fake/servers/zombie", address: "192.168.1.20:27017", connect: "192.168.1.20:27017", visibility: "unlisted", password: "brains" },
   { ...base, id: "s3", name: "Surf EU", state: "running", pending_restart: ["options"], uptime: 260000, port: 27015, map: "surf_ski_2", maxplayers: 24, dir: "/home/ls/surf", host: "203.0.113.7", address: "203.0.113.7:27015", connect: "surf.example.net:27015", public_address: "surf.example.net" },
+  // made a minute ago: nothing set up yet (its Overview shows the next steps)
+  { ...base, id: "s4", name: "My first server", state: "stopped", uptime: 0, port: 27018, map: "de_dust2", maxplayers: 16, dir: "/fake/servers/first", address: "192.168.1.20:27018", connect: "192.168.1.20:27018", visibility: "unlisted" },
   { ...base, id: "sh-0a1b2c3d", name: "Pals' pub", state: "running", uptime: 4000, port: 27015, map: "de_inferno", maxplayers: 12, dir: "", connect: "198.51.100.4:27015", shared: { role: "moderator", reachable: true } },
 ];
 const SERVER_LIVE: Record<string, ReturnType<typeof live>> = {
@@ -270,7 +272,7 @@ export function resetFake() {
 const career = fixture("more-full");
 const careerList = { careers: [{ ...fixture("list").careers[0], id: career.career.id }] };
 
-export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null): unknown {
+export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean } = {}): unknown {
   const srv = target ? SERVERS.find((s) => s.id === target) : null;
   // Career
   if (path === "/api/career") return careerList;
@@ -283,6 +285,8 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
       return { version: "2.0.0", update: null, game: srv ? { id: srv.game, dir: srv.dir, hl: srv.dir, dedicated: true, installed: srv.installed, outdated: srv.outdated, unmanaged: [], unbuilt: [], others: [] } : { id: mutable.game, dir: `/fake/Half-Life/${mutable.game}`, hl: "/fake/Half-Life", dedicated: false, installed: ["core", "foundation", "amxx"], outdated: ["foundation"], unmanaged: [], unbuilt: [], others: [] }, bots: mutable.bots, lastmap: "de_dust2" };
     case "/api/state":
       if (srv) return SERVER_LIVE[srv.id] ?? { online: false, reason: "The server isn't running.", reason_key: "game.offline", game_open: false };
+      // (http://127.0.0.1:5300/?idle: your game isn't hosting, so Quick play shows its start form)
+      if (o.idle) return { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: false };
       return LOCAL;
     case "/api/servers":
       return { servers: SERVERS };
@@ -407,6 +411,14 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     return { applications: [{ id: "ap1", state: "pending", discord_name: "frag_queen", steamid: "STEAM_0:0:88123", linked_on: "Surf EU", availability: "Evenings EU", reason: "Regular here for a year, happy to help keep it clean.", at: 1765300000 }] };
   if (/^\/api\/roles\/server\/[^/]+$/.test(path) && !post) return { claimed: true, official: false, owner_linked: true, owner_code: null, owner_code_expires: null, settings: { applications: true, discord_mods_decide: false, honor_supporters: true } };
   if (/^\/api\/servers\/[^/]+\/modes$/.test(path)) return { modes: MODES, mode: "classic" };
+  // a new server's next steps: My first server has done none, Zombie night still needs an admin
+  const ns = path.match(/^\/api\/servers\/([^/]+)\/next-steps$/);
+  if (ns) {
+    const todo: Record<string, string[]> = { s4: ["mode", "maps", "join", "admin"], s2: ["admin"] };
+    const left = todo[ns[1]] ?? [];
+    const steps = [["mode", "modes"], ["maps", "extras"], ["join", "join"], ["admin", "admins"]].map(([id, tab]) => ({ id, done: !left.includes(id), tab }));
+    return { steps, done: left.length === 0 };
+  }
   if (/^\/api\/servers\/[^/]+\/crashes/.test(path)) return { last24h: 0, total: 0, crashes: [], warnings: [], capture: "", alerts: { discord: false, discordLinked: false, local: true } };
   if (post) return { ok: true };
   return {};
@@ -431,7 +443,9 @@ export function fakeApi(req: IncomingMessage, res: ServerResponse, next: () => v
     } catch {
       body = null;
     }
-    const out = answer(url.pathname, post, body, target === "local" ? null : target);
+    // the page's own address says which fake: ?idle (your game not hosting)
+    const page = new URL(String(req.headers.referer ?? "http://x/"), "http://x");
+    const out = answer(url.pathname, post, body, target === "local" ? null : target, { idle: page.searchParams.has("idle") });
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(out ?? {}));
   });

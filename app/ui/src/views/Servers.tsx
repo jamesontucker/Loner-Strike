@@ -851,6 +851,7 @@ export function ServerPage(props: {
           {tab === "overview" && !role && !s.updating && !s.update_queued && !!s.outdated?.length && (
             <p className="muted small-note"><Trans t={tr} k="servers:serverPage.lonerStrikeUpdatesAreWaiting" components={{ TabLink: <TabLink tab="health">{""}</TabLink> }} /></p>
           )}
+          {tab === "overview" && !role && <NextSteps server={s} onTab={(t) => void pick(t)} />}
           {tab === "overview" && (s.shared && s.maxplayers === undefined ? <Skeleton rows={3} /> : <ServerDetails key={s.shared ? "loaded" : s.id} server={s} maps={maps} onChanged={onChanged} />)}
           {tab === "join" && (
             <Friends data={data} refresh={refresh} server={{ name: s.name, visibility: s.visibility }} settings={<><JoinSettings key={s.id} server={s} onChanged={onChanged} /><OwnCopies key={`own-${s.id}`} server={s} onChanged={onChanged} /></>} />
@@ -914,6 +915,49 @@ export function ServerPage(props: {
         </>
       )}
     </div>
+  );
+}
+
+type NextStep = { id: "mode" | "maps" | "join" | "admin"; done: boolean; tab: Tab };
+/** A new server's next steps (the mockup's Overview card): what a first-time host does after
+ *  making one, each done from what the server really has (GET /api/servers/<id>/next-steps, the
+ *  same for agents), each a link to its tab. Gone once all are done. */
+function NextSteps({ server, onTab }: { server: ServerInfo; onTab: (t: Tab) => void }) {
+  const q = useQuery({
+    queryKey: ["nextSteps", server.id],
+    queryFn: ({ signal }) => getJsonAt<{ steps?: NextStep[]; done?: boolean }>(`/api/servers/${server.id}/next-steps`, server.id, signal),
+    // (back on Overview after doing one: it's ticked off)
+    refetchOnMount: "always",
+    retry: 0,
+    enabled: !server.unreachable,
+  });
+  const steps = q.data?.steps ?? [];
+  if (!steps.length || q.data?.done || steps.every((x) => x.done)) return null;
+  const left = steps.filter((x) => !x.done).length;
+  return (
+    <section className="panel next-steps" aria-label={tr("servers:nextSteps.title")}>
+      <div className="row between">
+        <h3>{tr("servers:nextSteps.title")}</h3>
+        <span className="muted small-note">{tr("servers:nextSteps.left", { count: left, total: steps.length })}</span>
+      </div>
+      <ul className="next-steps-list">
+        {steps.map((x) => (
+          <li key={x.id} className={x.done ? "done" : undefined}>
+            <span className="next-step-mark" aria-hidden="true">{x.done ? "✓" : ""}</span>
+            {x.done ? (
+              <span>
+                {tr(`servers:nextSteps.${x.id}`)} <span className="sr-only">({tr("servers:nextSteps.doneWord")})</span>
+              </span>
+            ) : (
+              <button type="button" className="link" onClick={() => onTab(x.tab)}>
+                {tr(`servers:nextSteps.${x.id}`)} →
+              </button>
+            )}
+            {!x.done && <small className="muted">{tr(`servers:nextSteps.${x.id}Note`)}</small>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

@@ -225,7 +225,7 @@ test("Creature Studio: a type's form, the preview drawn as the game would, the p
   const sounds = page.locator("details.cs-section").filter({ hasText: "Sounds" });
   if (!(await sounds.evaluate((d) => (d as HTMLDetailsElement).open))) await sounds.locator("summary").click();
   await sounds.getByRole("button", { name: "+ Add" }).first().click();
-  await expect(page.getByRole("dialog", { name: /Add a .* sound/ })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: /Add an? .* sound/ })).toBeVisible();
   await page.screenshot({ path: info.outputPath("creatures-spitter-sounds.png") });
   await page.keyboard.press("Escape");
   // a value past the game's limit says so under its control
