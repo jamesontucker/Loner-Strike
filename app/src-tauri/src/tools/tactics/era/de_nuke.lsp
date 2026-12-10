@@ -2416,3 +2416,324 @@ group 1 for=anchor need=1 name=Vesslan: above the ladder
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
+plan t when=pistol often=rarely src=compLexity era=2006 conf=well id=col06-nuke-tpistol1 name=compLexity pistol garage pick
+group 2 name=Tyler Derek: squeaky room, ramp flank
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=40
+stop 240 -775 -416 throw=he
+stop 680 -775 -416
+post 240 -775 -416
+group 2 name=Corey Danny: outside to the garage
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416 do=wait
+stop 600 -1150 -416
+stop 680 -775 -416
+post 600 -1150 -416
+group 1 for=bomb name=Matt: bomb
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416 do=wait
+stop 680 -775 -416
+post 680 -775 -416
+plan t deadline=80 often=rarely src=compLexity era=2006 conf=well id=col06-nuke-dz name=compLexity 4th round DZ
+group 1 job=bait name=tr1p: fakes ramp
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 throw=flash,flash
+stop 350 250 -417 do=hold for=8
+post 350 250 -417
+group 1 name=First spawn: squeaky, garage smoke
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=flash,smoke
+stop 680 -775 -416
+post 600 -1150 -416
+group 3 for=bomb name=Nade the ramp box, walk out the hut
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 throw=he
+stop -120 -600 -416
+stop -250 -950 -416 do=wait
+stop 240 -950 -408
+stop 680 -775 -416
+post 680 -775 -416
+post 850 -850 -416
+post 1060 -950 -88
+plan t deadline=82 often=rarely src=compLexity era=2006 conf=well id=col06-nuke-newsqueeze name=compLexity new squeeze
+group 1 name=First spawn: squeaky, ramp corner
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=flash
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416
+stop 350 250 -417 do=wait throw=flash,flash
+stop 638 200 -561
+stop 525 -250 -641
+stop 650 -900 -768
+post 525 -250 -641
+group 1 name=Tyler: squeaky spam, anti-drop flash
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait throw=he,flash
+stop -120 -600 -416
+stop 150 -300 -416 throw=flash
+stop 350 250 -417
+post 350 250 -417
+group 2 job=entry name=Corey Danny: hut, upper, vents
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait throw=he,he
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+stop 380 -1350 -416
+stop 650 -900 -768
+post 650 -900 -768
+post 1225 -980 -752
+group 1 for=bomb name=Matt: bomb, lower
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait throw=he
+stop 240 -950 -408
+stop 680 -775 -416
+stop 380 -1350 -416
+stop 650 -900 -768
+post 650 -900 -768
+plan t deadline=80 often=rarely src=compLexity era=2006 conf=well id=col06-nuke-antidrop name=compLexity anti-drop spam
+group 1 name=Justin: spam the rafters from staging
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=40
+stop 240 -950 -408
+stop 680 -775 -416
+post 850 -850 -416
+group 1 name=3rd spawn: flash into the rafters
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 600 -1150 -416
+group 3 for=bomb name=Out of the hut and squeaky
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait throw=he
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+plan t when=pistol often=rarely src=compLexity era=2006 conf=well id=col06-nuke-tr1ppistol name=compLexity tr1p pistol
+group 3 for=bomb name=First three: squeaky, vents, rafters
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=flash,flash,he
+stop 680 -775 -416
+stop 380 -1350 -416
+stop 650 -900 -768
+post 650 -900 -768
+post 1225 -980 -752
+group 2 name=Rest: out the hut, follow
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait
+stop 240 -950 -408
+stop 680 -775 -416
+stop 380 -1350 -416
+stop 650 -900 -768
+post 450 -650 -768
+plan t when=pistol often=rarely src=compLexity era=2006 conf=well id=col06-nuke-41out name=compLexity pistol 4-1 outside
+group 1 for=lurk name=Justin: squeaky smoke, flank
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 do=hold until=40 throw=smoke
+stop -250 -950 -416 do=hold
+post -250 -950 -416
+group 4 for=bomb name=Outside together
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=wait
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416
+post 680 -775 -416
+post 600 -1150 -416
+post 1060 -950 -88
+plan t when=pistol often=rarely src=compLexity era=2006 conf=well id=col06-nuke-tpistol3 name=compLexity pistol radio camp
+group 1 name=Matt: radio corner all round
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=hold
+post 150 -300 -416
+group 2 job=bait name=Corey Danny: outside, noise
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=40 throw=smoke,flash,he
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+post 750 -1600 -416
+group 2 move=walk for=bomb name=Justin Tyler: walk, read upper
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=40
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+plan t deadline=78 often=rarely src=compLexity era=2006 conf=well id=col06-nuke-tr1p name=compLexity tr1p strat
+group 1 name=Tyler: smoke the radio entrance
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416 throw=smoke
+stop 150 -300 -416 do=hold until=45
+post 150 -300 -416
+group 4 for=bomb name=Out the door, third has the bomb
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait throw=flash
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+post 850 -850 -416
+post 600 -1150 -416
+plan t deadline=78 often=rarely src=compLexity era=2006 conf=well id=col06-nuke-faketr1p name=compLexity fake tr1p, ramp rush
+group 1 name=Best spawn: squeaky flashes, HE
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=flash,flash,he
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416
+stop 350 250 -417
+stop 638 200 -561
+post 638 200 -561
+group 1 for=lurk name=Tyler: ramp smoke, radio camp
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=hold until=45 throw=smoke
+post 150 -300 -416
+group 1 job=entry name=Leader: first in alone
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=wait throw=flash
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 450 -650 -768
+post 450 -650 -768
+group 2 for=bomb name=Justin and one: door nade, ramp
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 throw=he
+stop -120 -600 -416
+stop 150 -300 -416 do=wait throw=flash
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 650 -900 -768
+post 650 -900 -768
+post 1225 -980 -752
+plan ct often=rarely src=compLexity era=2006 conf=well id=col06-nuke-ctstaging name=compLexity staging rush
+group 2 name=Upper: drop to the floor, flashes
+stop 3200 -500 -352
+stop 1060 -950 -88 throw=flash
+stop 850 -850 -416
+stop 680 -775 -416
+stop 240 -950 -408 do=hold on=contact throw=flash,flash
+post 680 -775 -416
+group 2 for=anchor name=Ramp rush, aluminum stack
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416 do=hold on=contact
+post 350 250 -417
+group 1 name=Worst spawn: watch squeaky
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416
+stop -120 -600 -416 do=hold on=contact
+post 150 -300 -416
+plan ct when=pistol src=compLexity era=2006 conf=well id=col06-nuke-ctpistol name=compLexity pistol vents
+if contact at=650,-900,-768 name=compLexity: lower, flank the ramp
+group 1 for=anchor need=1 name=Danny: above the ladder, kit
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+group 2 name=Corey Tyler: camp the vents
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 380 -1350 -416 do=hold on=contact
+post 380 -1350 -416
+group 1 name=Justin: on the hut, outside
+stop 3200 -500 -352
+stop 1060 -950 -88
+stop 850 -850 -416
+stop 680 -775 -416
+stop 240 -950 -408 do=hold on=contact
+post 240 -950 -408
+group 1 name=Matt: hut
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 do=hold on=contact
+post 680 -775 -416
+plan ct often=never src=compLexity era=2006 conf=well id=col06-nuke-ctpistol-rt name=compLexity: lower, flank the ramp
+group 2 job=flank name=Matt Justin: flank through ramp
+stop 680 -775 -416
+stop 850 -850 -416
+stop 1060 -950 -88
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641 do=wait throw=flash
+stop 650 -900 -768
+post 525 -250 -641
+group 2 name=Corey Tyler: down the vents
+stop 380 -1350 -416 do=wait throw=flash
+stop 650 -900 -768
+post 650 -900 -768
+group 1 name=Danny: retake lower with the kit
+stop 1060 -950 -88
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641 do=wait
+stop 450 -650 -768
+stop 650 -900 -768
+post 450 -650 -768
