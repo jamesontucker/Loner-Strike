@@ -9,7 +9,7 @@ import { BusyButton, useConfirm, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Term } from "./glossary";
 import { Portrait } from "./models";
-import { FilePick, saveFile } from "./parts";
+import { FilePick, saveFile, type Tab } from "./parts";
 import { failed, type Fail, type Memorial, type Moment, type Summary, type View } from "./types";
 import "./rooms.css";
 
@@ -34,7 +34,7 @@ function lastPlayed(at: number, t: T) {
   return fmtDate(d, { month: "long", day: "numeric" });
 }
 
-export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
+export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string, tab?: Tab) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
   const { t } = useT("career");
   const [hall, setHall] = useState<HallEntry[] | null>(null);
   useEffect(() => {
@@ -183,7 +183,7 @@ function UpNext({ s }: { s: Summary }) {
   );
 }
 
-function ContinueCard({ s, view, open, reload, onDeleted, setView }: { s: Summary; view: View | null; open: (id: string) => void; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
+function ContinueCard({ s, view, open, reload, onDeleted, setView }: { s: Summary; view: View | null; open: (id: string, tab?: Tab) => void; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
   const { t } = useT("career");
   return (
     <article className="rooms-box rooms-hero" aria-label={s.clan}>
@@ -202,13 +202,13 @@ function ContinueCard({ s, view, open, reload, onDeleted, setView }: { s: Summar
           <div><dt>{t("rooms.careers.you")}</dt><dd>{roleLine(s, t)}</dd></div>
           <div><dt>{t("rooms.careers.onDisk")}</dt><dd>{diskSize(s.card?.mb ?? 0)}</dd></div>
         </dl>
-        <CareerMore s={s} view={view} current reload={reload} onDeleted={onDeleted} setView={setView} />
+        <CareerMore s={s} view={view} current reload={reload} onDeleted={onDeleted} setView={setView} openSettings={() => open(s.id, "settings")} />
       </div>
     </article>
   );
 }
 
-function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: number; open: (id: string) => void; reload: () => void; onDeleted: (id: string) => void }) {
+function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: number; open: (id: string, tab?: Tab) => void; reload: () => void; onDeleted: (id: string) => void }) {
   const { t } = useT("career");
   const k = s.card;
   const warn = k?.warnings?.[0];
@@ -231,7 +231,7 @@ function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: n
       </dl>
       <div className="rooms-cact">
         <button type="button" className="btn" onClick={() => open(s.id)}>{t("rooms.careers.open")}</button>
-        <CareerMore s={s} reload={reload} onDeleted={onDeleted} />
+        <CareerMore s={s} reload={reload} onDeleted={onDeleted} openSettings={() => open(s.id, "settings")} />
       </div>
     </article>
   );
@@ -239,7 +239,7 @@ function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: n
 
 /** A career's More menu: what the old career header's menu did (export, roster, easing the
  *  consequences, Real time to your own pace, the Hardcore transfer, the world code, delete) */
-export function CareerMore({ s, view, current, reload, onDeleted, setView }: { s: Summary; view?: View | null; current?: boolean; reload: () => void; onDeleted: (id: string) => void; setView?: (v: View) => void }) {
+export function CareerMore({ s, view, current, reload, onDeleted, setView, openSettings }: { s: Summary; view?: View | null; current?: boolean; reload: () => void; onDeleted: (id: string) => void; setView?: (v: View) => void; /** opens this career on its Settings */ openSettings?: () => void }) {
   const { t } = useT("career");
   const ask = useConfirm();
   const toast = useToast();
@@ -250,10 +250,7 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView }: { s
   const level = view?.consequences?.level ?? s.consequences ?? "standard";
   const live = view ? !view.consequences?.dead && !view.consequences?.moved : !s.dead && !s.moved;
   const moved = view ? !!view.consequences?.moved : s.moved;
-  const realtime = view?.clock ? view.clock.pace === "realtime" : s.pace === "realtime";
   const seed = view?.seed ?? s.card?.seed;
-  /** a changed career: this page's view when it's the open one, the list always */
-  const changed = (v: View) => (current && setView ? setView(v) : reload());
   const exportCareer = async () => {
     const r = await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/export`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
     if (failed(r)) return toast(r.error, true);
@@ -265,24 +262,6 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView }: { s
     if (failed(r)) return toast(r.error, true);
     saveFile(`${file || "clan"}.lsroster`, r);
     toast(t("header.exported"));
-  };
-  const ease = async (to: string) => {
-    if (!(await ask(t(level === "hardcore" ? "fate.easeHardcoreAsk" : "fate.easeAsk", { level: t(`fate.levels.${to}.name`) }), { ok: t("fate.easeOk", { level: t(`fate.levels.${to}.name`) }), danger: level === "hardcore" }))) return;
-    await run(`career:fate:${s.id}`, async () => {
-      const r = await postJson<View | Fail>(`/api/career/${id}/consequences`, { level: to }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-      if (failed(r)) return toast(r.error, true);
-      toast(t("fate.eased", { level: t(`fate.levels.${to}.name`) }));
-      changed(r);
-    }, t("night.saving"));
-  };
-  const toOwn = async () => {
-    if (!(await ask(t("clock.toOwnAsk"), { ok: t("clock.toOwn"), danger: true }))) return;
-    await run(`career:pace:${s.id}`, async () => {
-      const r = await postJson<View | Fail>(`/api/career/${id}/pace`, { what: "own" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-      if (failed(r)) return toast(r.error, true);
-      toast(t("clock.toOwnDone"));
-      changed(r);
-    }, t("night.saving"));
   };
   const transfer = async () => {
     if (!(await ask(t("fate.transferAsk"), { ok: t("fate.transferOk"), danger: true }))) return;
@@ -309,8 +288,8 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView }: { s
       ariaLabel={t("rooms.careers.moreOf", { name: s.clan })}
       className="btn rooms-more"
       items={[
-        ...(live ? (["relaxed", "standard"] as const).filter((l) => l !== level && !(level === "relaxed" && l === "standard")).map((l) => ({ label: t("fate.easeTo", { level: t(`fate.levels.${l}.name`) }), on: () => void ease(l), busy: busy(`career:fate:${s.id}`), busyLabel: t("night.saving") })) : []),
-        ...(live && realtime ? [{ label: t("clock.toOwn"), on: () => void toOwn(), busy: busy(`career:pace:${s.id}`), busyLabel: t("night.saving") }] : []),
+        // (consequences, pace and the rest live in the career's own Settings: one place for them)
+        ...(live && openSettings ? [{ label: t("rooms.careers.settings"), on: openSettings }] : []),
         ...(live ? [{ label: t("header.exportRoster"), on: () => void exportRoster() }] : []),
         ...(seed ? [{ label: t("era.copyCode", { code: seed }), on: () => void navigator.clipboard?.writeText(seed).then(() => toast(t("era.copied")), () => toast(seed)) }] : []),
         ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
@@ -323,7 +302,7 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView }: { s
 /** The Hall of Fame and graveyard: every Hardcore clan that died and every career that saw the
  *  era out (era.rs hall), the dead careers still on this computer, the best moments, and one
  *  memorial at a time */
-function Graveyard({ hall, fallen, open }: { hall: HallEntry[]; fallen: Summary[]; open: (id: string) => void }) {
+function Graveyard({ hall, fallen, open }: { hall: HallEntry[]; fallen: Summary[]; open: (id: string, tab?: Tab) => void }) {
   const { t } = useT("career");
   // the dead careers the hall doesn't have yet (an older save)
   const extra: HallEntry[] = fallen

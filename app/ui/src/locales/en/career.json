@@ -366,7 +366,7 @@
     "later": "Later this week",
     "done": "Played",
     "play": "Play",
-    "playIt": "Play it in the game",
+    "playIt": "Play it",
     "starting": "Starting the game…",
     "started": "The game is starting. Join your team and type /ready.",
     "playNote": "You're one of the five. The game starts in Match mode with both clans by name; type /ready when you're in.",
@@ -386,8 +386,8 @@
     "allDone": "That's the season. See how it ended in League.",
     "gameOther": "Switch to {{game}} at the top of the app to play this career.",
     "watch": "Watch",
-    "skip": "Skip: bots play it",
-    "waysNote": "Watch: you spectate in the game and {{bench}} plays for you. Skip: your five play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
+    "skip": "Let bots play",
+    "waysNote": "Watch: you spectate in the game and {{bench}} plays for you. Let bots play: your five play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
     "watchStarted": "The game is starting. You watch; the match starts by itself.",
     "skipStarted": "Your five are playing it on a hidden server.",
     "skipStarting": "Starting the bots…",
@@ -411,14 +411,14 @@
       "forfeit": "Forfeit.",
       "noshow": "No-show: nobody started it in time."
     },
-    "waysNoteNoBench": "Watch: you spectate in the game. Skip: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
+    "waysNoteNoBench": "Watch: you spectate in the game. Let bots play: your bots play it on a hidden server, about {{speed}}x faster than real time, and the result comes in here.",
     "gameStarting": "The game is starting. It can take a minute, longer the first time.",
     "missed": "The game started, but not as tonight's Career night: its setup didn't reach the game. Quit the game, then press Play again here.",
     "decline": "Turn it down",
     "declined": "Scrim turned down.",
     "declinedNote": "You turned this scrim down.",
     "saving": "Saving…",
-    "quickDone": "Skipped. The result is in, from the league report.",
+    "quickDone": "Done. The result is in, from the league report.",
     "tryout": "Tryout night",
     "lan": "World Finals",
     "dryrun": "Dry run"
@@ -568,9 +568,9 @@
     "noRecordingNow": "The recording isn't in the recordings folder anymore.",
     "notRecorded": "There's no recording of this night for Replay.",
     "how": {
-      "skip": "Skipped: your clan's bots played it on a hidden server.",
+      "skip": "Bots played it: your clan's bots on a hidden server.",
       "watch": "Watched: you spectated while your clan's bots played.",
-      "quick": "Skipped with Match simulation set to Quick: the result comes from the league report, no server ran.",
+      "quick": "Bots played it with Match simulation set to Quick: the result comes from the league report, no server ran.",
       "forfeit": "Forfeit: the night was left a second time.",
       "noshow": "No-show: nobody started it within 15 minutes of its time, so the league gave it to the other clan."
     },
@@ -1253,9 +1253,9 @@
     "drillNone": "Nobody's run a plan yet: the first night teaches the book.",
     "drillNote": "None ticked: they run the whole book.",
     "start": {
-      "dryrun": "Start the dry run",
-      "scrim": "Get ready for the scrim",
-      "spar": "Start practice"
+      "dryrun": "Set up and go to the night",
+      "scrim": "Set up and go to the night",
+      "spar": "Set up and go to the night"
     },
     "knows": "Knows it",
     "knowsNote": "How well each player knows each plan, 0 to 100. Higher: on time to the stops, meets up, lands the throws. Grows with dry runs and scrims, fades when a plan sits unused.",
@@ -1374,7 +1374,7 @@
     "sign": "Sign him",
     "settingUp": "Setting it up…",
     "signed": "{{name}} joined the clan.",
-    "nightOn": "Tryout night with {{name}} is on This week: play it, watch it or skip it.",
+    "nightOn": "Tryout night with {{name}} is on This week: play it, watch it or let bots play it.",
     "oneOn": "A tryout night is on This week. Finish it before the next one.",
     "reportLine": "The report says: best at {{best}}, weakest at {{worst}}.",
     "tryoutLine": "Tryout night: {{k}} kills, {{d}} deaths ({{us}} - {{them}}).",
@@ -2215,7 +2215,7 @@
       },
       "coach": {
         "name": "Manager-coach",
-        "text": "You run the clan from the side: your five play, you watch or skip the nights."
+        "text": "You run the clan from the side: your five play, you watch the nights or let bots play them."
       }
     },
     "pos": "Starting position",
@@ -2258,7 +2258,7 @@
     },
     "addSpar": "Put on a practice match",
     "added": "It's the next night.",
-    "onNow": "There's a practice night on: play it, watch it, skip it or call it off first.",
+    "onNow": "There's a practice night on: play it, watch it, let bots play it or call it off first.",
     "callOff": "Call it off",
     "dryRunRules": "{{rounds}} rounds walking your plans, the other side standing still.",
     "sparRules": "{{rounds}} rounds, all played, against {{style}}.",
@@ -2378,19 +2378,19 @@
     "how": {
       "play": "You played",
       "watch": "You watched. Played by bots",
-      "skip": "Skipped. Played by bots",
-      "quick": "Skipped. From the league report",
+      "skip": "Bots played it",
+      "quick": "Bots played it. From the league report",
       "forfeit": "Forfeit: left a second time",
       "noshow": "No-show: nobody started it in time."
     },
     "whyLost": "Why you lost",
     "replay": "Replay",
-    "play": "Play",
-    "skip": "Skip",
+    "play": "Play it",
+    "skip": "Let bots play",
     "rulesScrim": "{{rounds}} rounds",
     "rulesMatch": "First to {{win}} of {{rounds}}",
-    "waysNote": "Play: you're one of the five. Watch: spectate, {{bench}} plays for you. Skip: your bots play it for real on a hidden server, about {{speed}}x speed.",
-    "waysNoteNoBench": "Play: you're one of the five. Watch: spectate. Skip: your bots play it for real on a hidden server, about {{speed}}x speed.",
+    "waysNote": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
+    "waysNoteNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "openMatch": "Open the match",
     "watchLive": "Watch live",
     "and": "{{list}} and {{last}}",
@@ -2450,7 +2450,7 @@
         "locker": "Locker room",
         "lockerOk": "nobody waiting for an answer",
         "game": "Game started",
-        "gameSub": "Play, Watch or Skip",
+        "gameSub": "Play it, Watch or Let bots play",
         "everyone": "Everyone in",
         "everyoneSub": "warmup: type /ready",
         "knife": "Knife round",
@@ -2565,10 +2565,11 @@
       "callsIgnored_one": "Round {{rounds}} was the one you didn't.",
       "callsIgnored_other": "Rounds {{rounds}} were the ones you didn't."
     },
-    "noGame": "Set up the game first. Play, Watch and Skip need Counter-Strike on this computer with Loner-Strike set up on it.",
+    "noGame": "Set up the game first. Play it, Watch and Let bots play need Counter-Strike on this computer with Loner-Strike set up on it.",
     "setUp": "Set up the game",
     "answerFirst": "Answer the Locker room first",
-    "toSeasonEnd": "See the season's end"
+    "toSeasonEnd": "See the season's end",
+    "restPass": "Rest nights pass when you start the next night."
   },
   "overlay2": {
     "title": "The overlay",
@@ -2860,7 +2861,8 @@
       },
       "todayDay": "today, {{time}}",
       "moreOf": "More for {{name}}",
-      "openMemorial": "Open its page"
+      "openMemorial": "Open its page",
+      "settings": "Settings…"
     },
     "newc": {
       "back": "Careers",

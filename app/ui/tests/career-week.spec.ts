@@ -74,9 +74,9 @@ test("the week: seven days, tonight's scrim with its three ways, rest days, the 
   await expect(days.nth(0)).toContainText("Free day");
   await expect(page.locator(".wk-day.rest")).toHaveCount(5);
   const tonight = page.locator(".wk-day.now");
-  await expect(tonight.getByRole("button", { name: "Play", exact: true })).toBeEnabled();
+  await expect(tonight.getByRole("button", { name: "Play it", exact: true })).toBeEnabled();
   await expect(tonight.getByRole("button", { name: "Watch" })).toBeEnabled();
-  await expect(tonight.getByRole("button", { name: "Skip" })).toBeEnabled();
+  await expect(tonight.getByRole("button", { name: "Let bots play" })).toBeEnabled();
   await expect(tonight.getByRole("button", { name: "Turn it down" })).toBeVisible();
   await expect(tonight).toContainText("Ethan007 plays for you");
   await expect(days.nth(6).getByRole("button", { name: "Get ready" })).toBeVisible();
@@ -89,7 +89,7 @@ test("the week: seven days, tonight's scrim with its three ways, rest days, the 
   await expect(page.getByRole("meter", { name: "Scrim reputation" })).toHaveAttribute("aria-valuenow", "72");
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "fresh");
-  await tonight.getByRole("button", { name: "Skip" }).click();
+  await tonight.getByRole("button", { name: "Let bots play" }).click();
   await expect.poll(() => c.posts[0]).toEqual(["/api/career/c-20430-1/skip", { night: "scrim1", resume: false }]);
   expect(errors).toEqual([]);
 });
@@ -209,7 +209,7 @@ test("match night with nothing waiting: Play it in the game", async ({ page }) =
   await open(page, { section: "career", handle: c.handle });
   await page.getByRole("button", { name: "Get ready for Wednesday" }).click();
   await expect(page.locator(".wk-ritn")).toHaveText("Scrim");
-  await page.locator(".wk-golive").getByRole("button", { name: "Play it in the game" }).click();
+  await page.locator(".wk-golive").getByRole("button", { name: "Play it", exact: true }).click();
   await expect.poll(() => c.posts[0]?.[0]).toBe("/api/career/c-20430-1/play");
 });
 

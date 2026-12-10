@@ -192,9 +192,9 @@ export default function Career() {
         list={list}
         current={id}
         view={view}
-        open={(to) => {
+        open={(to, at) => {
           if (to !== id) setId(to);
-          setTab("week");
+          setTab(at ?? "week");
           enter(true);
         }}
         create={() => setCreating(true)}
