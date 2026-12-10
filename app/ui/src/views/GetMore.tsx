@@ -4,7 +4,7 @@ import { useAppInfo, useGameState, useMaps } from "../queries";
 import { useNav, type Section } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
-import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
+import { BusyButton, LoadError, SectionHead, Segmented, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { crossGo } from "../hubs";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
 import { fmtDate, hasText, serverText, tr, useT, fmtFixed } from "../i18n";
@@ -234,11 +234,14 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
         {/* where from: GameBanana here, things made with Loner-Strike in Community (its browser on
             the same kind); Community's header links back here, so the two read as one place */}
         {!server && !only && ON_THIS_COMPUTER && (
-          <div className="chips source-tabs" role="tablist" aria-label={tr("getMore:source")}>
-            <button type="button" className="chip" role="tab" aria-selected="true">{tr("getMore:sourceGameBanana")}</button>
-            <button type="button" className="chip" role="tab" aria-selected="false" title={tr("getMore:sourceCommunityInfo")} onClick={() => useNav.getState().go("tools", `community:browse:${COMMUNITY_KIND[section] ?? "all"}`)}>
-              {tr("getMore:sourceCommunity")}
-            </button>
+          <div className="source-row">
+            <span className="muted">{tr("getMore:source")}</span>
+            <Segmented
+              label={tr("getMore:source")}
+              options={[["gamebanana", tr("getMore:sourceGameBanana")], ["community", <span key="c" title={tr("getMore:sourceCommunityInfo")}>{tr("getMore:sourceCommunity")}</span>]]}
+              current="gamebanana"
+              onPick={(v) => v === "community" && useNav.getState().go("tools", `community:browse:${COMMUNITY_KIND[section] ?? "all"}`)}
+            />
           </div>
         )}
         {server && !only && <SlotsBar />}

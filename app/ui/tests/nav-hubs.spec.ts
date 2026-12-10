@@ -162,6 +162,13 @@ test("a short window with Create unfolded: the hubs below and Settings stay in v
   await shot(page, "hubs-create-short");
 });
 
+test("a single-page hub that's open (Career) takes only its row", async ({ page }) => {
+  await app(page, "career");
+  const c = await hub(page, "Career").boundingBox();
+  const p = await hub(page, "Play").boundingBox();
+  expect(p!.y - (c!.y + c!.height)).toBeLessThan(12);
+});
+
 test("the one-time note for 1.1 users: shown once, gone after Got it", async ({ page }) => {
   // (a 1.1 app left ls.section behind)
   await open(page, { section: "play", movedNote: true, answers: { "/api/career": career } });

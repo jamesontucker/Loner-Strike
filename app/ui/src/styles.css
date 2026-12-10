@@ -2364,7 +2364,7 @@ html.overlay body { background: var(--bg); }
    the list itself still scrolls on a window too short even for that */
 .sidebar .nav > .hubs { display: flex; flex-direction: column; height: 100%; }
 .sidebar .nav > .hubs > * { flex: none; }
-.sidebar .nav > .hubs > .hub.open { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+.sidebar .nav > .hubs > .hub.open:has(> .hub-pages) { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
 .sidebar .hub.open > .hub-head { flex: none; }
 .sidebar .hub.open > .hub-pages { flex: 0 1 auto; min-height: 0; overflow: hidden auto; }
 .sidebar .hub-pages::-webkit-scrollbar { width: 8px; }
@@ -2375,5 +2375,4 @@ html.overlay body { background: var(--bg); }
 .sidebar .hub-pages[data-more="above"] { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
 .sidebar .hub-pages[data-more="both"] { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
 /* Get maps & more: where from (GameBanana here, Community for what's made with Loner-Strike) */
-.source-tabs { margin: 0 0 10px; }
-.source-tabs .chip[aria-selected="true"] { cursor: default; }
+.source-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
