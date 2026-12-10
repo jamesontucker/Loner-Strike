@@ -77,7 +77,6 @@
 .team-hint { margin: 9px 0 0; }
 .team-facts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 8px 0 0; }
 .team-ties { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 2px; }
-.team-swapnote { margin: 8px 0 0; display: flex; gap: 6px; align-items: center; }
 .team-kick { margin-top: 10px; }
 .team-acts { margin-top: 10px; }
 .team-role { margin-top: 18px; }
@@ -127,3 +126,55 @@
 .team-mood { flex-wrap: wrap; justify-content: center; row-gap: 2px; }
 .team-mood > span { white-space: nowrap; }
 .team-pers .team-mood { justify-content: flex-start; }
+
+/* swapping on purpose (Team.tsx): swap mode's bar, who can be picked (lit), who can't (dimmed),
+   the drop's words, the drag's picture, and the two who just moved */
+.team-modebox:empty { display: none; }
+.team-modebar { position: fixed; z-index: 62; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; max-width: calc(100vw - 32px); box-shadow: var(--raised), 0 0 0 2px var(--signal), 0 10px 30px rgba(0, 0, 0, .55); }
+.team-modetext { font-weight: 700; font-size: 16px; display: inline-flex; gap: 8px; align-items: center; }
+.team-modekeys { white-space: nowrap; }
+.team-tab.picking .team-wire, .team-tab.picking .team-wls, .team-stage.moving .team-wire, .team-stage.moving .team-wls { opacity: 0; transition: opacity .2s; }
+.team-wire, .team-wls { transition: opacity .3s; }
+.team-chip { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); z-index: 5; padding: 4px 10px; white-space: nowrap; font: 700 14px/1.2 inherit; color: #1a1d15; background: var(--signal); box-shadow: 0 3px 10px rgba(0, 0, 0, .5); pointer-events: none; }
+/* the stage: a ring at the feet of who can be picked, a stronger one under the drop */
+.team-man::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -8px; height: 18px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.team-man.is-pick::after { opacity: 1; border: 2px dashed var(--signal); }
+.team-man.is-pick:hover::after, .team-man.is-pick:focus-visible::after, .team-man.is-over::after { border-style: solid; background: rgba(217, 207, 141, .22); box-shadow: 0 0 14px rgba(217, 207, 141, .6); }
+.team-man.is-from::after { opacity: 1; border: 2px solid var(--signal); background: rgba(217, 207, 141, .3); }
+.team-man.is-dim { cursor: not-allowed; }
+.team-man.is-dim svg { opacity: .35; }
+.team-man.is-from svg { filter: drop-shadow(0 0 2px var(--signal)) drop-shadow(0 0 9px rgba(217, 207, 141, .7)); }
+.team-plate { transition: opacity .15s; }
+.team-plate.is-dim, .team-lfc-box.is-dim { opacity: .35; }
+.team-lfc-box.is-dim { pointer-events: none; }
+/* the bench: each card with its own Put in lineup… under it */
+.team-slot { display: grid; gap: 4px; align-content: start; }
+.team-pers { position: relative; }
+.team-pers[draggable=true] { cursor: grab; }
+.team-in { justify-self: start; }
+.team-tab.picking .team-in { visibility: hidden; }
+.team-pers.is-pick { box-shadow: var(--raised), inset 0 0 0 2px var(--signal); outline: 1px dashed var(--signal); outline-offset: 3px; }
+.team-pers.is-pick:hover, .team-pers.is-pick:focus-visible, .team-pers.is-over { background: #4e5a46; outline-style: solid; }
+.team-pers.is-from { box-shadow: inset 0 0 0 3px var(--signal); }
+.team-pers.is-dim { opacity: .35; cursor: not-allowed; }
+.team-pers .team-chip { top: -12px; }
+.team-lineup { margin-top: 10px; }
+.team-lineup .btn .spinner { margin-right: 4px; }
+.team-ghost { position: fixed; top: -300px; left: -300px; z-index: 100; display: grid; gap: 1px; padding: 8px 12px; min-width: 120px; color: var(--bone); background: var(--panel-2); box-shadow: 0 0 0 2px var(--signal), 0 8px 20px rgba(0, 0, 0, .5); font: 500 13px/1.25 system-ui, sans-serif; }
+.team-ghost b { font: 800 20px/1 "Big Shoulders Stencil Display", Impact, sans-serif; letter-spacing: .02em; }
+.team-ghost span { color: var(--signal); font-weight: 600; }
+.team-ghost small { color: var(--bone-dim); font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .team-man { transition: left .55s cubic-bezier(.3, .7, .3, 1); }
+  .team-man.moved svg, .team-pers.moved { animation: team-moved 1.2s ease-out; }
+  .team-plate.moved { animation: team-flash 1.4s ease-out; }
+}
+@keyframes team-moved { 0% { opacity: .3; } 30% { opacity: 1; } }
+@keyframes team-flash { 0%, 30% { background: rgba(217, 207, 141, .22); } 100% { background: transparent; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .team-modebar { bottom: calc(76px + env(safe-area-inset-bottom)); left: 16px; right: 16px; transform: none; max-width: none; gap: 10px; padding: 8px 8px 8px 14px; }
+  .team-modetext { flex: 1 1 auto; min-width: 0; font-size: 15px; }
+  .team-modekeys { display: none; }
+  .team-modebar .btn { flex: none; }
+  .team-chip { font-size: 12px; padding: 3px 7px; }
+}
