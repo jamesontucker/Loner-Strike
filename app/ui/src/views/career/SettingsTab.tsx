@@ -1,0 +1,223 @@
+// Career settings (mockup v5 22-settings): this career's recordings (how many full recordings
+// are kept and the size cap), the size of every career on disk, and this career's own settings
+// (Consequences, Pace, Rival skill, the world code). The overlay's settings are app-wide: a link.
+import { useEffect, useState } from "react";
+import { getJson, postJson, useActions } from "../../api";
+import { Trans, useT } from "../../i18n";
+import { BusyButton, useConfirm, useToast } from "../../ui";
+import { diskSize } from "./Careers";
+import { failed, type Fail, type Summary, type View } from "./types";
+import type { TabProps } from "./tabProps";
+import "./rooms.css";
+
+const ALL_KEEP = 200;
+const ALL_CAP = 20000;
+const COLORS = ["var(--signal)", "#f2b09a", "var(--ok)", "var(--ct)", "#8e9682", "#d3b8e0", "#9bd4c0"];
+
+export default function SettingsTab({ view, setView, openTab }: TabProps) {
+  const { t } = useT("career");
+  return (
+    <div className="rooms-settings">
+      <header className="rooms-hdr">
+        <div>
+          <h1>{t("rooms.settings.title")}</h1>
+          <p className="rooms-dim"><Trans t={t} k="rooms.settings.sub" components={{ 0: <button type="button" className="link inline rooms-link" onClick={() => openTab("overlay")} /> }} /></p>
+        </div>
+      </header>
+      <div className="rooms-setg">
+        <div className="rooms-setl">
+          {view.recordings && <Storage view={view} setView={setView} />}
+          <ThisCareer view={view} setView={setView} />
+        </div>
+        <Sizes view={view} />
+      </div>
+    </div>
+  );
+}
+
+/** How much of this career's recordings are kept: the last N matches (finals and big nights
+ *  always), or everything, and a size cap */
+function Storage({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const r = view.recordings!;
+  const [keep, setKeep] = useState(r.keep);
+  const [cap, setCap] = useState(r.cap_mb);
+  useEffect(() => {
+    setKeep(r.keep);
+    setCap(r.cap_mb);
+  }, [r.keep, r.cap_mb]);
+  const all = keep >= ALL_KEEP && cap >= ALL_CAP;
+  const key = `career:recordings:${c.id}`;
+  const save = () =>
+    run(key, async () => {
+      const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/recordings`, { keep, cap_mb: cap }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      toast(t("rooms.settings.saved"));
+    }, t("night.saving"));
+  const lastN = all ? 10 : keep;
+  return (
+    <section className="rooms-box rooms-storage career-recordings">
+      <h2>{t("rooms.settings.storage")}</h2>
+      <p className="rooms-small rooms-dim rooms-storage-text">{t("rooms.settings.storageText")}</p>
+      <div className="rooms-rl">
+        <span className="rooms-dim rooms-small">{t("rooms.settings.keepFor")}</span>
+        <div className="rooms-opts two rooms-k3" role="radiogroup" aria-label={t("rooms.settings.keepFor")}>
+          <button type="button" role="radio" aria-checked={!all} className="rooms-opt" onClick={() => (all ? (setKeep(r.keep >= ALL_KEEP ? 10 : r.keep), setCap(r.cap_mb >= ALL_CAP ? 500 : r.cap_mb)) : undefined)}>
+            <b>{t("rooms.settings.lastN", { n: lastN })}</b>
+            <span>{t("rooms.settings.lastNSub")}</span>
+          </button>
+          <button type="button" role="radio" aria-checked={all} className="rooms-opt" onClick={() => (setKeep(ALL_KEEP), setCap(ALL_CAP))}>
+            <b>{t("rooms.settings.all")}</b>
+            <span>{t("rooms.settings.allSub")}</span>
+          </button>
+        </div>
+        {!all && (
+          <div className="rooms-stp">
+            <span className="rooms-dim rooms-small">{t("rooms.settings.howMany")}</span>
+            <button type="button" aria-label={t("rooms.settings.fewer")} disabled={keep <= 1} onClick={() => setKeep((k) => Math.max(1, k - (k > 5 ? 5 : 1)))}>−</button>
+            <b aria-live="polite">{keep}</b>
+            <button type="button" aria-label={t("rooms.settings.more")} disabled={keep >= ALL_KEEP - 1} onClick={() => setKeep((k) => Math.min(ALL_KEEP - 1, k < 5 ? k + 1 : k + 5))}>+</button>
+          </div>
+        )}
+      </div>
+      <label className="rooms-ck">
+        <input type="checkbox" checked disabled />
+        <span>{t("rooms.settings.finals")}<small>{t("rooms.settings.finalsSub")}</small></span>
+      </label>
+      <div className="rooms-rl">
+        <span className="rooms-small rooms-dim"><Trans t={t} k="rooms.settings.cap" vars={{ size: diskSize(cap) }} components={{ 0: <b className="rooms-sig" /> }} /></span>
+        <input type="range" className="rooms-range" min={50} max={ALL_CAP} step={50} value={cap} aria-label={t("rooms.settings.capLabel")} aria-valuetext={diskSize(cap)} onChange={(e) => setCap(Number(e.target.value))} />
+      </div>
+      <p className="rooms-small rooms-dim">{t("rooms.settings.now", { count: r.count, size: diskSize(r.mb) })}</p>
+      {(keep !== r.keep || cap !== r.cap_mb) && (
+        <div className="rooms-row rooms-save">
+          <BusyButton className="btn primary" busy={busy(key)} label={t("rooms.settings.save")} busyLabel={t("night.saving")} onClick={save} />
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Every career's size on disk and what it keeps */
+function Sizes({ view }: { view: View }) {
+  const { t } = useT("career");
+  const [list, setList] = useState<Summary[] | null>(null);
+  useEffect(() => {
+    getJson<{ careers: Summary[] }>("/api/career").then((r) => setList(Array.isArray(r?.careers) ? r.careers : [])).catch(() => setList([]));
+  }, [view.recordings?.mb, view.recordings?.keep, view.recordings?.cap_mb]);
+  const rows = (list ?? []).map((s) => (s.id === view.career.id && view.recordings ? { ...s, card: { ...(s.card ?? ({} as NonNullable<Summary["card"]>)), mb: view.recordings.mb, keep: view.recordings.keep, cap_mb: view.recordings.cap_mb } } : s));
+  const used = rows.reduce((n, s) => n + (s.card?.mb ?? 0), 0);
+  return (
+    <section className="rooms-box rooms-sizes">
+      <h2>{t("rooms.settings.perCareer")}</h2>
+      <div className="rooms-dbar" role="img" aria-label={t("rooms.settings.used", { used: diskSize(used) })}>
+        {rows.map((s, i) => <i key={s.id} style={{ width: `${used > 0 ? ((s.card?.mb ?? 0) / used) * 100 : 0}%`, background: COLORS[i % COLORS.length] }} />)}
+      </div>
+      <p className="rooms-small rooms-dim rooms-used">{t("rooms.settings.used", { used: diskSize(used) })}</p>
+      <table className="rooms-small rooms-sizes-table">
+        <thead>
+          <tr><th>{t("rooms.settings.career")}</th><th className="n">{t("rooms.settings.onDisk")}</th><th>{t("rooms.settings.keeps")}</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((s, i) => (
+            <tr key={s.id} className={s.id === view.career.id ? "us" : ""}>
+              <td><i className="rooms-sq" style={{ background: COLORS[i % COLORS.length] }} />{s.clan}{s.id === view.career.id && <span className="rooms-dim"> · {t("rooms.settings.thisCareer")}</span>}</td>
+              <td className="n">{diskSize(s.card?.mb ?? 0)}</td>
+              <td>{s.card ? (s.card.keep >= ALL_KEEP && s.card.cap_mb >= ALL_CAP ? t("rooms.settings.all") : t("rooms.settings.keepsLine", { n: s.card.keep, size: diskSize(s.card.cap_mb) })) : ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+/** This career's own settings: easier Consequences, Real time to your own pace, Rival skill, the
+ *  world code */
+function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const ask = useConfirm();
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const id = encodeURIComponent(c.id);
+  const level = view.consequences?.level ?? "standard";
+  const live = !view.consequences?.dead && !view.consequences?.moved;
+  const realtime = view.clock?.pace === "realtime";
+  const easier = live ? (level === "hardcore" ? ["standard", "relaxed"] : level === "standard" ? ["relaxed"] : []) : [];
+  const ease = async (to: string) => {
+    if (!(await ask(t(level === "hardcore" ? "fate.easeHardcoreAsk" : "fate.easeAsk", { level: t(`fate.levels.${to}.name`) }), { ok: t("fate.easeOk", { level: t(`fate.levels.${to}.name`) }), danger: level === "hardcore" }))) return;
+    await run(`career:fate:${c.id}`, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${id}/consequences`, { level: to }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("fate.eased", { level: t(`fate.levels.${to}.name`) }));
+      setView(r);
+    }, t("night.saving"));
+  };
+  const toOwn = async () => {
+    if (!(await ask(t("clock.toOwnAsk"), { ok: t("clock.toOwn"), danger: true }))) return;
+    await run(`career:pace:${c.id}`, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${id}/pace`, { what: "own" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("clock.toOwnDone"));
+      setView(r);
+    }, t("night.saving"));
+  };
+  const rivals = (r: string) =>
+    run(`career:rivals:${c.id}`, async () => {
+      const v = await postJson<View | Fail>(`/api/career/${id}/league`, { rivals: r }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      toast(t("rivals.changed", { name: t(`rivals.${r}.name`) }));
+    }, t("league.saving"));
+  return (
+    <section className="rooms-box rooms-this">
+      <h2>{t("rooms.settings.thisCareer")}</h2>
+      <div className="rooms-this-row">
+        <span className="rooms-lab">{t("rooms.settings.levelTitle")}</span>
+        <div className="rooms-row">
+          <span className={`rooms-bdg ${level}`}>{t(`fate.levels.${level}.name`)}</span>
+          {view.consequences?.badgeLost && <span className="rooms-bdg gone">{t("rooms.careers.badges.wasHardcore")}</span>}
+          {easier.map((l) => <BusyButton key={l} className="btn" busy={busy(`career:fate:${c.id}`)} label={t("rooms.settings.easeTo", { level: t(`fate.levels.${l}.name`) })} busyLabel={t("night.saving")} onClick={() => void ease(l)} />)}
+        </div>
+        <p className="rooms-small rooms-dim">{t(`fate.levels.${level}.text`)} {t("rooms.settings.levelNote")}</p>
+      </div>
+      <div className="rooms-this-row">
+        <span className="rooms-lab">{t("rooms.settings.paceTitle")}</span>
+        <div className="rooms-row">
+          <span className={`rooms-bdg ${realtime ? "realtime" : "own"}`}>{t(`clock.paces.${realtime ? "realtime" : "own"}.name`)}</span>
+          {view.clock?.lost && <span className="rooms-bdg gone">{t("rooms.careers.badges.wasRealtime")}</span>}
+          {realtime && live && <BusyButton className="btn" busy={busy(`career:pace:${c.id}`)} label={t("rooms.settings.toOwn")} busyLabel={t("night.saving")} onClick={() => void toOwn()} />}
+        </div>
+        <p className="rooms-small rooms-dim">{realtime ? t("rooms.settings.toOwnNote") : t("rooms.settings.ownNote")}</p>
+      </div>
+      {c.league && (
+        <div className="rooms-this-row">
+          <span className="rooms-lab">{t("rooms.settings.rivalsTitle")}</span>
+          <div className="rooms-seg" role="radiogroup" aria-label={t("rivals.title")}>
+            {["gentle", "normal", "steep"].map((r) => (
+              <button key={r} type="button" role="radio" aria-checked={(view.rivals ?? "normal") === r} disabled={busy(`career:rivals:${c.id}`)} onClick={() => (view.rivals ?? "normal") !== r && rivals(r)}>
+                {t(`rivals.${r}.name`)}
+                <small>{t(`rooms.newc.rivalsSub.${r}`)}</small>
+              </button>
+            ))}
+          </div>
+          <p className="rooms-small rooms-dim">{busy(`career:rivals:${c.id}`) ? <span role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</span> : t("rivals.later")}</p>
+        </div>
+      )}
+      {view.seed && (
+        <div className="rooms-this-row">
+          <span className="rooms-lab">{t("rooms.settings.worldCode")}</span>
+          <div className="rooms-row">
+            <code className="rooms-code">{view.seed}</code>
+            <button type="button" className="btn" onClick={() => void navigator.clipboard?.writeText(view.seed!).then(() => toast(t("era.copied")), () => toast(view.seed!))}>{t("rooms.settings.copy")}</button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -12,13 +12,20 @@
 //! - Over a game in true fullscreen a window can't show on Windows (the game owns the screen):
 //!   play windowed or borderless, or use the phone page.
 //!
+//! - **What it shows** (views/overlay): a panel with the Game, Bots, Orders and Maps tabs, and a
+//!   Career tab during a Career night (mode, map and bots are the league's then); the whole app is
+//!   a click away in its bar.
+//! - **Settings, the whole app's**: Play starts the game as a borderless window (the screen's
+//!   size), and the menu setting: /overlay or the key opens the Loner-Strike menu in the game
+//!   (gamemodes' lsmenu, for true fullscreen) instead of this window (lsoverlay/menu.on).
+//!
 //!   POST /api/app/overlay   {on?: bool}: opens or closes it (no "on": the other way round)
 
 use crate::panel_api::from_panel;
 use crate::server::Shared;
 use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode};
-use axum::routing::post;
+use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -81,11 +88,46 @@ pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
     Ok(true)
 }
 
+/// gm_extras looks for this one: /overlay opens the Loner-Strike menu in the game instead
+pub const MENU_FILE: &str = "lsoverlay/menu.on";
+
+/// The game's start options for a borderless window (the screen's size when known)
+pub fn borderless_args(size: Option<(u32, u32)>) -> Vec<String> {
+    let mut a = vec!["-window".to_string(), "-noborder".to_string()];
+    if let Some((w, h)) = size.filter(|(w, h)| *w >= 640 && *h >= 480) {
+        a.extend(["-w".into(), w.to_string(), "-h".into(), h.to_string()]);
+    }
+    a
+}
+
+/// The main screen's size in pixels
+pub fn screen_size(app: &tauri::AppHandle) -> Option<(u32, u32)> {
+    let m = app.primary_monitor().ok().flatten()?;
+    Some((m.size().width, m.size().height))
+}
+
+/// The menu setting into the game's data folder (only when it changed)
+fn sync_menu(data: &std::path::Path, on: bool) {
+    let f = data.join(MENU_FILE);
+    if f.exists() == on {
+        return;
+    }
+    if on {
+        if let Some(d) = f.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        let _ = std::fs::write(&f, b"on\n");
+    } else {
+        let _ = std::fs::remove_file(&f);
+    }
+}
+
 /// The game asking for it (say /overlay, or a key bound to ls_overlay), three times a second
 pub fn watch(st: Shared) {
     std::thread::spawn(move || loop {
         std::thread::sleep(std::time::Duration::from_millis(330));
         let Some(g) = st.local_game() else { continue };
+        sync_menu(&g.data, crate::app_api::load_settings().overlay_menu);
         let file = g.data.join(FILE);
         if !file.exists() {
             continue;
@@ -126,13 +168,68 @@ async fn api_overlay(State(st): State<Shared>, headers: HeaderMap, on: Option<ax
     }
 }
 
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct SettingsReq {
+    borderless: Option<bool>,
+    menu: Option<bool>,
+}
+
+fn settings_json(s: &crate::app_api::Settings) -> Value {
+    json!({"borderless": s.overlay_borderless, "menu": s.overlay_menu})
+}
+
+/// The overlay's settings, for the whole app (the Career page's Overlay page shows them)
+///   GET  /api/app/overlay/settings          {borderless, menu}
+///   POST /api/app/overlay/settings          {borderless?, menu?}
+async fn api_settings_get() -> Json<Value> {
+    Json(settings_json(&crate::app_api::load_settings()))
+}
+
+async fn api_settings_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<SettingsReq>) -> (StatusCode, Json<Value>) {
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
+    }
+    let s = crate::app_api::edit_settings(|s| {
+        if let Some(v) = req.borderless {
+            s.overlay_borderless = v;
+        }
+        if let Some(v) = req.menu {
+            s.overlay_menu = v;
+        }
+    });
+    if let Some(g) = st.local_game() {
+        sync_menu(&g.data, s.overlay_menu);
+    }
+    (StatusCode::OK, Json(settings_json(&s)))
+}
+
 pub fn routes() -> Router<Shared> {
-    Router::new().route("/api/app/overlay", post(api_overlay))
+    Router::new()
+        .route("/api/app/overlay", post(api_overlay))
+        .route("/api/app/overlay/settings", get(api_settings_get).post(api_settings_set))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn borderless_start_options() {
+        assert_eq!(borderless_args(None), vec!["-window", "-noborder"]);
+        assert_eq!(borderless_args(Some((2560, 1440))), vec!["-window", "-noborder", "-w", "2560", "-h", "1440"]);
+        assert_eq!(borderless_args(Some((0, 0))), vec!["-window", "-noborder"], "no size: the game's own");
+    }
+
+    #[test]
+    fn the_menu_setting_is_a_file_for_the_game() {
+        let d = std::env::temp_dir().join(format!("ls-ovmenu-{}", std::process::id()));
+        sync_menu(&d, true);
+        assert!(d.join(MENU_FILE).exists());
+        sync_menu(&d, false);
+        assert!(!d.join(MENU_FILE).exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn the_overlay_is_the_app_page_marked() {

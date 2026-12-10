@@ -81,3 +81,25 @@ checked and fixed (7607517a9); fixtures copied back (ee721bf7e, incl. finale/hal
 PC scripts added: `pwall.cmd` (tsc + Playwright only), `rd.ps1 <log> [pattern]` (grep a log).
 1. Mac test build REBUILT at ee721bf7e (14:22 Dec 9), Career plugins + mp-tac1.dll in the Mac game (before: build/career/game-before-20261209-1422).
 2. Translations last (when copy is stable).
+
+## Career UI to the v5 mockups (Dec 9 evening: DONE, merged)
+User decision: Career must match `season-mockup/v5/*.png` exactly; deliberate differences listed in
+`season-mockup/v5-real/DIFFERENCES.md` (with reasons). Final screenshots `v5-real/merged/`, per area `v5-real/<area>/`.
+- Merged into career-120: shell 67230f907, career-ui-clan, -week, -league, -overlay, -rooms, -team (branches + Mac
+  worktrees `~/loner-strike-career-<name>` kept; PC worktrees `F:\ls-career\wt-<name>`). Last green: 392b9186b +
+  this handover: Playwright 202 passed (large + small, all career*.spec.ts), cargo `career` 115 passed, tsc clean.
+- Files: Career.tsx (shell, top bar), one file per tab (Week, Team, LeagueTab, PracticeTab, Scouting, LockerTab, ClanTab,
+  SettingsTab, OverlayTab, Careers, NewCareer, Fund, MatchNight, ResultPage, WhyLost), art.tsx/crestArt.ts (crests),
+  crestFiles.ts (crest PNGs), models.tsx/models3d.ts (Portrait, Lineup3D from the game's player models), glossary.tsx,
+  parts.tsx (what's left of the old sections). Rust: reputation.rs, lineup.rs, clan.rs, kick::preview, api_list card.
+- Plugins changed, compile clean, NOT yet deployed to the Mac test build: gm_people (bar in a name), gm_scrim (models0/1
+  precache + set model), overlay plugin parts (in-game menu /lsmenu, side/timeouts/plan reporting).
+- Tools: `~/loner-strike-sim/careerui/` (BRIEF.md, sync.sh, pwa.ps1, wt.ps1, pwkill.ps1). PC: `pwa.ps1 repo [grep] [project]`.
+- PC tools dev server on 127.0.0.1:8037 (`F:\ls-career\models.cmd`; its exe renamed `...running-tools.exe` so cargo links)
+  serves the user's player models to Playwright (LS_MODEL_API). Left running for the UX audit; stop it after.
+- Waiting on other branches: skins-120 (write_clan_model: switch on clan_models() in night.rs, pass Game into
+  write_files; gate also on career-more's looks::jersey_patch), community-120 (bot spray pool: hand it
+  crests/<id>.png), share-120 (ShareButton/card templates: add share buttons on season end, promotion, LAN, rival
+  result, Hall of Fame, Clan roster, match result, IRC lines), career-more-120 (mount list after the v6 mockup OK;
+  their UI goes in views/career/more/, rest/cup rows as day cards in Week.tsx).
+- Not tried in a real game: overlay orders/timeout/map vote/borderless/in-game menu, tagged bot names on a real night.

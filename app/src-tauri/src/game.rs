@@ -18,8 +18,22 @@ use std::time::{Duration, Instant};
 const ALLOWED: &[&str] = &[
     "gm_mode", "gm_map", "gm_set", "gm_addon", "gm_addonset", "gm_restartmap", "gm_bots", "gm_match",
     "gm_player", "gm_nav", "gm_pause", "gm_team", "gm_preset", "gm_presetsave", "gm_presetdel", "gm_pos",
-    "gm_crash", "gm_do", "gm_announce", "gm_votemode",
+    "gm_crash", "gm_do", "gm_announce", "gm_votemode", "gm_order",
 ];
+
+/// The overlay's orders to your bots (gm_order <userid> <order>): said for you in team chat, as
+/// if typed (gm_botchat_ask), in the words the bots understand (misc:botCommands)
+pub const ORDERS: &[(&str, &str)] = &[("follow", "follow me"), ("hold", "wait here"), ("gob", "go b"), ("goa", "go a"), ("save", "save your gun"), ("awp", "drop me an awp"), ("fallback", "fall back")];
+
+/// The console line for an order from the overlay (None: not a userid, or not an order)
+pub fn order_line(args: &[String]) -> Option<String> {
+    let (uid, key) = (args.first()?, args.get(1)?);
+    if uid.is_empty() || uid.len() > 6 || !uid.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let text = ORDERS.iter().find(|(k, _)| k == key)?.1;
+    Some(format!("gm_botchat_ask {uid} \"{text}\" team"))
+}
 /// (the panel compares the key, game.offline, so keep it when changing the text)
 fn offline() -> crate::i18n::Msg {
     crate::i18n::Msg::new("game.offline", "No game is loaded. Start one from Play.")
@@ -252,6 +266,8 @@ impl Game {
                 return Err(CmdError::Bad("empty message".into()));
             }
             format!("gm_announce \"{text}\"")
+        } else if cmd == "gm_order" {
+            order_line(args).ok_or_else(|| CmdError::Bad("unknown order".into()))?
         } else {
             if !args.iter().all(|a| crate::maps::safe_arg(a)) {
                 return Err(CmdError::Bad("invalid argument".into()));
@@ -486,6 +502,16 @@ pub fn health_check(cz: &Path, repair: bool) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn overlay_orders_are_fixed_lines() {
+        let a = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        assert_eq!(order_line(&a(&["3", "follow"])).as_deref(), Some("gm_botchat_ask 3 \"follow me\" team"));
+        assert_eq!(order_line(&a(&["12", "awp"])).as_deref(), Some("gm_botchat_ask 12 \"drop me an awp\" team"));
+        assert!(order_line(&a(&["3", "quit"])).is_none(), "only the listed orders");
+        assert!(order_line(&a(&["3;quit", "follow"])).is_none(), "a userid is digits");
+        assert!(order_line(&a(&["3"])).is_none());
+    }
 
     #[test]
     fn recent_is_shared() {

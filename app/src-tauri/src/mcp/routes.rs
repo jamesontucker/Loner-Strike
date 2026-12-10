@@ -175,6 +175,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/career"),
     ("POST", "/api/career/new"),
     ("POST", "/api/app/overlay"),
+    ("GET", "/api/app/overlay/settings"),
+    ("POST", "/api/app/overlay/settings"),
     ("GET", "/api/career/world"),
     ("GET", "/api/career/hall"),
     ("GET", "/api/career/:id"),
@@ -1560,6 +1562,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
     "/api/app/overlay",
+    "/api/app/overlay/settings",
     "/api/career/new",
     "/api/career/:id/answer",
     "/api/career/:id/stop",

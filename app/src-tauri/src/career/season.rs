@@ -389,7 +389,7 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
     let f = s.fixtures.get(i)?;
     let (a, b) = (five(c, &f.a), five(c, &f.b));
     let all: Vec<&super::save::Player> = a.iter().chain(b.iter()).copied().collect();
-    let names = |v: &[&super::save::Player]| v.iter().map(|p| night::safe_name(&p.name)).collect::<Vec<_>>().join(",");
+    let names = |v: &[&super::save::Player]| v.iter().map(|p| super::clan::game_name(c, p)).collect::<Vec<_>>().join(",");
     let resume = fixture_resume(f, rounds(s));
     let mut ini = vec![
         "; Written by Loner-Strike for a league match of a Career season.".to_string(),
@@ -412,8 +412,8 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
     let ini = ini.join("\r\n") + "\r\n";
     let data = "addons/amxmodx/data/gamemodes";
     Some(vec![
-        (night::PROFILE.to_string(), night::profile_db(&all)),
-        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
+        (night::PROFILE.to_string(), night::profile_db(c, &all)),
+        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(c, &all)),
         (format!("{data}/{}", night::MATCH_FILE), ini),
     ])
 }
