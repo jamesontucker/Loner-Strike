@@ -9,7 +9,9 @@
 # turned on there, checked against the sha256 written here.
 #
 # Out: app/src-tauri/resources/linux/ls-voice/ls-voice and ls-voice.sha256, and the same for
-# ls-intent in app/src-tauri/resources/linux/ls-intent/
+# ls-intent in app/src-tauri/resources/linux/ls-intent/; and build/linux-vk/ls-intent-vk: the order model on
+# the graphics card (Vulkan), for the app on a Linux desktop (an externalBin there, not a server resource). That one is built on Ubuntu 22.04 (glibc
+# 2.35, as the app's AppImage needs anyway): the Vulkan SDK's shader compiler doesn't run on Debian 11.
 # Needs: Docker (Docker Desktop on a Mac runs the x86_64 image). The release workflow runs
 # this too (.github/workflows/release.yml, job server-agent).
 #
@@ -23,10 +25,11 @@ IMAGE="rust:1.96-bullseye"
 IMAGE_DIGEST="sha256:21d112adb6ab370d39eef8f861f10b42342419b9569e7a05dac15e19eb65a3b4"
 OUT=app/src-tauri/resources/linux/ls-voice
 OUT2=app/src-tauri/resources/linux/ls-intent
+OUT3=build/linux-vk
 
 command -v docker >/dev/null || { echo "Docker is needed: https://docs.docker.com/get-docker/" >&2; exit 1; }
 docker info >/dev/null 2>&1 || { echo "Docker isn't running. Start Docker Desktop and try again." >&2; exit 1; }
-mkdir -p "$OUT" "$OUT2"
+mkdir -p "$OUT" "$OUT2" "$OUT3"
 ref="$IMAGE@$IMAGE_DIGEST"
 
 docker run --rm --platform linux/amd64 \
@@ -61,6 +64,40 @@ docker run --rm --platform linux/amd64 \
     mv -f /out2/ls-intent.new /out2/ls-intent
   "
 
+# ls-intent with Vulkan: Ubuntu 22.04 pinned by digest, rustup 1.29.3 and LunarG's Vulkan SDK
+# 1.4.363.1 (its headers and glslc for ggml's shaders), each checked by sha256; the Vulkan loader is
+# linked from Ubuntu's libvulkan-dev and comes at run time with the card's driver
+VK_IMAGE="ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb"
+docker run --rm --platform linux/amd64 \
+  -v "$PWD/app/intent-agent:/src/app/intent-agent:ro" \
+  -v "$PWD/$OUT3:/out3" \
+  -v loner-strike-vk-cargo:/root/.cargo/registry \
+  -v loner-strike-vk-target:/target \
+  -e CARGO_TARGET_DIR=/target/intent-vk \
+  -e GGML_NATIVE=OFF \
+  -e RUSTFLAGS="-C link-arg=-static-libstdc++ -C link-arg=-static-libgcc --remap-path-prefix=/src=/src" \
+  -w /src/app/intent-agent \
+  "$VK_IMAGE" \
+  sh -euc "
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -qq >/dev/null && apt-get install -y -qq curl ca-certificates xz-utils build-essential cmake clang libclang-dev libvulkan-dev >/dev/null
+    cd /tmp
+    curl -fsSL -o rustup-init https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-unknown-linux-gnu/rustup-init
+    echo 'b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55  rustup-init' | sha256sum -c - >/dev/null
+    chmod +x rustup-init && ./rustup-init -y -q --profile minimal --default-toolchain 1.96.0 >/dev/null
+    curl -fsSL -o vk.tar.xz https://sdk.lunarg.com/sdk/download/1.4.363.1/linux/vulkansdk-linux-x86_64-1.4.363.1.tar.xz
+    echo 'b7867d8ca658563813af666f34b93db87f1b1c7d9d69d97e924c210c7ba33eb8  vk.tar.xz' | sha256sum -c - >/dev/null
+    tar -xJf vk.tar.xz 1.4.363.1/x86_64/bin/glslc 1.4.363.1/x86_64/include
+    export VULKAN_SDK=/tmp/1.4.363.1/x86_64 PATH=/tmp/1.4.363.1/x86_64/bin:/root/.cargo/bin:\$PATH
+    cd /src/app/intent-agent
+    cargo build --release --locked --features vulkan
+    cp /target/intent-vk/release/ls-intent /out3/ls-intent-vk.new
+    chmod 755 /out3/ls-intent-vk.new
+    # (it runs here with only the Vulkan loader: usage, and exit 2)
+    /out3/ls-intent-vk.new >/dev/null 2>&1 || [ \$? -eq 2 ]
+    mv -f /out3/ls-intent-vk.new /out3/ls-intent-vk
+  "
+
 head -c 20 "$OUT/ls-voice" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020101' || { echo "ls-voice isn't a 64-bit Linux program." >&2; exit 1; }
 if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT/ls-voice" | cut -c1-64); else sum=$(shasum -a 256 "$OUT/ls-voice" | cut -c1-64); fi
 printf '%s  ls-voice\n' "$sum" > "$OUT/ls-voice.sha256"
@@ -69,3 +106,7 @@ head -c 20 "$OUT2/ls-intent" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020
 if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT2/ls-intent" | cut -c1-64); else sum=$(shasum -a 256 "$OUT2/ls-intent" | cut -c1-64); fi
 printf '%s  ls-intent\n' "$sum" > "$OUT2/ls-intent.sha256"
 echo "Built $OUT2/ls-intent ($(wc -c < "$OUT2/ls-intent" | tr -d ' ') bytes, sha256 $sum)"
+head -c 20 "$OUT3/ls-intent-vk" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020101' || { echo "ls-intent-vk isn't a 64-bit Linux program." >&2; exit 1; }
+if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT3/ls-intent-vk" | cut -c1-64); else sum=$(shasum -a 256 "$OUT3/ls-intent-vk" | cut -c1-64); fi
+printf '%s  ls-intent-vk\n' "$sum" > "$OUT3/ls-intent-vk.sha256"
+echo "Built $OUT3/ls-intent-vk ($(wc -c < "$OUT3/ls-intent-vk" | tr -d ' ') bytes, sha256 $sum)"

@@ -5,7 +5,7 @@
 //!
 //!   ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>] [--gpu <layers>]
 //!
-//! --gpu: layers put on the graphics card (99: all), only in a build with the vulkan feature; with no
+//! --gpu: layers put on the graphics card (99: all), only in a build with the vulkan or metal feature; with no
 //! card it can use (or a load that fails there) it runs on the processor as without it.
 //!
 //! It listens on 127.0.0.1 only; with no --port it reads stdin (for tests). One line asked:
@@ -146,7 +146,7 @@ fn main() {
     });
     backend.void_logs();
     // (on the graphics card when asked and this build has it; the processor if that doesn't load)
-    let on_card = cfg!(feature = "vulkan") && a.gpu > 0;
+    let on_card = cfg!(any(feature = "vulkan", feature = "metal")) && a.gpu > 0;
     let card_model = on_card.then(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default().with_n_gpu_layers(a.gpu)).ok()).flatten();
     let on_card = card_model.is_some();
     let model = card_model.map(Ok).unwrap_or_else(|| LlamaModel::load_from_file(&backend, &a.model, &LlamaModelParams::default())).unwrap_or_else(|e| {

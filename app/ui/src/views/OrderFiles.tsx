@@ -11,7 +11,7 @@ import { serverText, tr } from "../i18n";
 import { size } from "./SmarterChat";
 
 type Size = { size: string; bytes: number; downloaded: boolean; recommended: boolean; slow: boolean };
-type Status = { current: string; sizes: Size[]; shown: boolean; downloaded: boolean; local: boolean; size: number; percent: number | null; place: "voice" | "ai"; ask: boolean; error?: string };
+type Status = { current: string; sizes: Size[]; shown: boolean; downloaded: boolean; local: boolean; size: number; percent: number | null; place: "voice" | "ai"; ask: boolean; runsOn?: string | null; error?: string };
 
 const KEY = ["orders"];
 const useOrders = () =>
@@ -55,6 +55,7 @@ export function OrderFiles({ at }: { at: "voice" | "ai" }) {
       <div className="row between setting-line">
         <p className="muted small-note">
           {tr(d.local ? "bots:orderFiles.lineLocal" : "bots:orderFiles.line", { size: size(d.size) })} {d.percent != null && tr("bots:orderFiles.downloading", { pct: d.percent })}
+          {d.runsOn && " " + (d.runsOn.startsWith("gpu") ? tr("bots:orderFiles.onCard", { card: d.runsOn.replace(/^gpu:\s*/, "").split(",")[0] }) : tr("bots:orderFiles.onCpu"))}
         </p>
         {d.local || d.percent != null ? null : d.downloaded ? (
           <BusyButton className="btn danger small" busy={busy} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={remove} />
