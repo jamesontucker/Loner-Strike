@@ -104,7 +104,7 @@ export function renamed(plans: Plan[], i: number, name: string): Plan[] {
 
 /** A group's number changed: waits for a group, and who the extra bots join, are by number. */
 export function withoutGroup(p: Plan, gi: number): Plan {
-  const to = (v: string | undefined) => (!v || !/^[1-4]$/.test(v) ? v : Number(v) === gi + 1 ? undefined : Number(v) > gi + 1 ? String(Number(v) - 1) : v);
+  const to = (v: string | undefined) => (!v || !/^[1-5]$/.test(v) ? v : Number(v) === gi + 1 ? undefined : Number(v) > gi + 1 ? String(Number(v) - 1) : v);
   return {
     ...p,
     opts: withOpt(p.opts, "extras", to(p.opts.extras)),
