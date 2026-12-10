@@ -164,6 +164,10 @@ new bool:g_InOt, g_OtRound, g_OtBase[2], g_OtBlock
 new bool:g_RoundOver, bool:g_IgnoreEnd, bool:g_InFreeze, bool:g_AnnounceLive
 // Career game feel (gm_careerfeel): lo3 restarts still to come
 new g_Lo3Left, bool:g_FeelEnd
+// the night's result is written: the next map in this game process isn't a Career night any more
+// (the app's next start, Quick play or any mode, may reuse the running game; +localinfo stays
+// for the whole process, so it's emptied when this map ends)
+new bool:g_LscFinished
 #define TASK_LO3 7985
 new g_StartMoney[16], bool:g_MoneyChanged
 new g_Roster[2][MAX_ROSTER][32], g_RosterN[2]
@@ -284,6 +288,12 @@ public plugin_end()
 {
 	restore_live()
 	restore_money()
+	// a Career night's cvars go back to what they were before it (the next game in this process,
+	// Quick play or any mode, starts as if there had been no Career night)
+	if (g_Lsc)
+		lsc_restore_cvars()
+	if (g_LscFinished)
+		set_localinfo("ls_career", "")
 	// the next mode isn't a match (cvars outlive the plugin)
 	set_cvar_num("gm_scrim_phase", 0)
 	set_cvar_num("gm_scrim_career", 0)
@@ -2088,8 +2098,55 @@ lsc_names(const list[], t)
 	}
 }
 
+// what the night changes, as it was before (lsc_fix_cvars, the end of the match)
+new const LSC_KEEP[][] = { "mp_round_infinite", "bot_stop", "hostname", "bot_quota" }
+new g_LscWas[sizeof LSC_FIX / 2 + sizeof LSC_KEEP][64], bool:g_LscWasSaved
+
+lsc_save_cvars()
+{
+	if (g_LscWasSaved)
+		return
+	g_LscWasSaved = true
+	new n = 0
+	for (new i = 0; i < sizeof LSC_FIX; i += 2)
+	{
+		g_LscWas[n][0] = 0
+		if (get_cvar_pointer(LSC_FIX[i]))
+			get_cvar_string(LSC_FIX[i], g_LscWas[n], charsmax(g_LscWas[]))
+		n++
+	}
+	for (new i = 0; i < sizeof LSC_KEEP; i++)
+	{
+		g_LscWas[n][0] = 0
+		if (get_cvar_pointer(LSC_KEEP[i]))
+			get_cvar_string(LSC_KEEP[i], g_LscWas[n], charsmax(g_LscWas[]))
+		n++
+	}
+}
+
+lsc_restore_cvars()
+{
+	if (!g_LscWasSaved)
+		return
+	new n = 0
+	for (new i = 0; i < sizeof LSC_FIX; i += 2)
+	{
+		if (get_cvar_pointer(LSC_FIX[i]))
+			set_cvar_string(LSC_FIX[i], g_LscWas[n])
+		n++
+	}
+	for (new i = 0; i < sizeof LSC_KEEP; i++)
+	{
+		if (get_cvar_pointer(LSC_KEEP[i]))
+			set_cvar_string(LSC_KEEP[i], g_LscWas[n])
+		n++
+	}
+	g_LscWasSaved = false
+}
+
 lsc_fix_cvars()
 {
+	lsc_save_cvars()
 	for (new i = 0; i < sizeof LSC_FIX; i += 2)
 	{
 		if (!get_cvar_pointer(LSC_FIX[i]))
@@ -2904,6 +2961,7 @@ public task_lsc_leave(taskid)
 public task_lsc_result()
 {
 	lsc_write_result()
+	g_LscFinished = true
 }
 
 // A file the app reads: written whole, then put in place

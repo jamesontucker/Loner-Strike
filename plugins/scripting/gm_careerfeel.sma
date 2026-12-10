@@ -68,7 +68,8 @@
 #define F_QUAKE 10
 #define F_SALTY 11
 #define F_COUNT 12
-new const FEAT_KEY[F_COUNT][] = { "ritual", "report", "leave", "trophy", "hltv", "clutch", "matchinfo", "contracts", "milestones", "lan", "quake", "salty" }
+// (the goodbyes level is "goodbye": leave= lines are the bots' goodbyes themselves)
+new const FEAT_KEY[F_COUNT][] = { "ritual", "report", "goodbye", "trophy", "hltv", "clutch", "matchinfo", "contracts", "milestones", "lan", "quake", "salty" }
 new g_Lv[F_COUNT]            // 0 off, 1 light, 2 on, 3 full (on, with what only the Full preset adds)
 
 new bool:g_On
@@ -491,7 +492,12 @@ bool:read_feel(const want[])
 		copy(val, charsmax(val), line[eq + 1])
 		trim(key)
 		trim(val)
-		if (equal(key, "id"))                copy(id, charsmax(id), val)
+		new feat = -1
+		for (new i = 0; i < F_COUNT; i++)
+			if (equal(key, FEAT_KEY[i]))
+				feat = i
+		if (feat >= 0)                       g_Lv[feat] = level_of(val)
+		else if (equal(key, "id"))           copy(id, charsmax(id), val)
 		else if (equal(key, "night"))        copy(g_Night, charsmax(g_Night), val)
 		else if (equal(key, "final"))        g_Final = str_to_num(val) != 0
 		else if (equal(key, "big"))          g_Big = str_to_num(val) != 0
@@ -571,12 +577,6 @@ bool:read_feel(const want[])
 			g_SitePos[s][0] = str_to_float(fl[1])
 			g_SitePos[s][1] = str_to_float(fl[2])
 			g_SitePos[s][2] = str_to_float(fl[3])
-		}
-		else
-		{
-			for (new i = 0; i < F_COUNT; i++)
-				if (equal(key, FEAT_KEY[i]))
-					g_Lv[i] = level_of(val)
 		}
 	}
 	fclose(f)
@@ -1379,7 +1379,11 @@ public task_bot_say(taskid)
 	new n = taskid - TASK_SAY
 	new id = find_player("k", g_SayBot[n])
 	if (id && is_user_bot(id))
+	{
+		if (g_HudLog)
+			log_amx("[feelhud] say %d %s", id, g_SayText[n])
 		engclient_cmd(id, "say", g_SayText[n])
+	}
 }
 
 // ---- HLTV viewers (moment 5) -----------------------------------------------------------------
@@ -1804,6 +1808,8 @@ public task_quit_now(taskid)
 		if (is_user_connected(i) && is_user_bot(i))
 			left++
 	set_cvar_num("bot_quota", max(0, left - 1))
+	if (g_HudLog)
+		log_amx("[feelhud] quit %s (Quit: %s)", g_LvBot[l], g_LvQuit[l])
 	server_cmd("kick #%d", get_user_userid(id))
 	g_Left++
 	write_result()
@@ -1970,7 +1976,11 @@ public task_dark()
 {
 	new id = the_human()
 	if (!id)
+	{
+		// (nobody to show it to: on with the rest)
+		set_task(0.5, "task_light", TASK_END + 32)
 		return
+	}
 	new t[2 * TXT + 4]
 	formatex(t, charsmax(t), "%L^n%s", LANG_SERVER, equal(g_Night, "lan") ? "CF_TROPHY_WORLD" : "CF_TROPHY_CHAMPS", g_Season)
 	if (g_LogoSpr && g_Has[6])

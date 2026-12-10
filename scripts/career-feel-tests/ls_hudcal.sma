@@ -10,6 +10,7 @@
 #include <amxmisc>
 #include <fakemeta>
 #include <cstrike>
+#include <fun>
 #include <ls_hudplan>
 
 #pragma semicolon 0
@@ -69,6 +70,31 @@ public srv_cal()
 	{
 		for (new i = 0; i < sizeof SRC; i++)
 			server_print("%s", SRC[i])
+	}
+	else if (equal(s, "ents"))
+	{
+		// what gm_careerfeel could have left in the world
+		new n = 0, e = -1, cls[32]
+		while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "ls_feel_trophy")) > 0) n++
+		new k = 0
+		for (new i = MaxClients + 1; i < global_get(glb_maxEntities); i++)
+		{
+			if (!pev_valid(i))
+				continue
+			pev(i, pev_classname, cls, charsmax(cls))
+			if (equal(cls, "ls_feel", 7))
+				k++
+		}
+		new li[48]
+		get_localinfo("ls_career", li, charsmax(li))
+		server_print("[hudcal] ls_feel entities: %d (trophies %d); localinfo ls_career=^"%s^"", k, n, li)
+		for (new p = 1; p <= MaxClients; p++)
+			if (is_user_connected(p))
+			{
+				new name[32]
+				get_user_name(p, name, charsmax(name))
+				server_print("[hudcal] player %s frozen=%d godmode=%d", name, (pev(p, pev_flags) & FL_FROZEN) ? 1 : 0, get_user_godmode(p))
+			}
 	}
 	else if (equal(s, "join") && id)
 	{
