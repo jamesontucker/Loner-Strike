@@ -1673,6 +1673,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/state", "the game being played or the server named by target: map, mode, players, settings"),
     ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode..."),
     ("/api/maps", "the game's maps"),
+    ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render, save, copy; posting to Discord or the share sheet asks)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),
     ("/api/health", "Loner-Strike's setup check in the game"),

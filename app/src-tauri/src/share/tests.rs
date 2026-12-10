@@ -189,7 +189,7 @@ fn bad_input_is_refused_not_drawn() {
     c.images.clear();
     c.data = json!({"name": "</text><image href=\"file:///etc/passwd\"/><text>", "facts": [["<b>", "&amp;"]]});
     let svg = card::sample_svg_for_test(&c);
-    assert!(!svg.contains("file:///"), "escaped");
+    assert!(!svg.contains("<image href=\"file") && svg.contains("&lt;image"), "escaped");
     assert!(card::render(&c).is_ok());
     // colors are #rrggbb only
     c.template = "roster".into();
@@ -214,7 +214,7 @@ fn long_text_is_fitted() {
     let long = "Supercalifragilistic expialidocious clan name that never ends at all";
     let (t, size) = fit(long, F::Stencil, 80.0, 30.0, 400.0);
     assert!(width(&t, F::Stencil, size) <= 400.5, "{t} {size}");
-    assert!(t.ends_with('…'));
+    assert!(t.ends_with("..."), "the Counter-Strike font has no …: {t}");
     let lines = wrap(long, F::Body, 24.0, 200.0, 2);
     assert!(lines.len() == 2 && lines.iter().all(|l| width(l, F::Body, 24.0) <= 200.5), "{lines:?}");
 }

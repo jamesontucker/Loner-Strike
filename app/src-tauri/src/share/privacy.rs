@@ -61,7 +61,9 @@ fn patterns() -> &'static Patterns {
 pub fn clean_text(s: &str, p: &Private) -> (String, usize) {
     let mut out: String = s.chars().filter(|c| !c.is_control() || *c == '\n').collect();
     let mut hidden = 0;
-    for w in p.words.iter().map(|w| w.trim()).filter(|w| w.chars().count() >= 3) {
+    let mut words: Vec<&str> = p.words.iter().map(|w| w.trim()).filter(|w| w.chars().count() >= 3).collect();
+    words.sort_by_key(|w| std::cmp::Reverse(w.chars().count()));
+    for w in words {
         let (o, n) = replace_ci(&out, w, HIDDEN);
         out = o;
         hidden += n;
@@ -74,7 +76,10 @@ pub fn clean_text(s: &str, p: &Private) -> (String, usize) {
         }
     }
     if !p.show_name {
-        for name in p.names.iter().map(|n| n.trim()).filter(|n| n.chars().count() >= 2 && !n.eq_ignore_ascii_case(ME)) {
+        // (the longest first: "SteamViper" before "Viper")
+        let mut names: Vec<&str> = p.names.iter().map(|n| n.trim()).filter(|n| n.chars().count() >= 2 && !n.eq_ignore_ascii_case(ME)).collect();
+        names.sort_by_key(|n| std::cmp::Reverse(n.chars().count()));
+        for name in names {
             let (o, n) = replace_ci(&out, name, ME);
             out = o;
             hidden += n;

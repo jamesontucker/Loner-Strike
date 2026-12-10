@@ -85,6 +85,17 @@ objc2-app-kit = { version = "0.3", features = ["NSResponder", "NSSharingService"
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }
 
+# share cards render in the tests too: the drawing crates optimized even in debug builds (seconds,
+# not minutes, for the snapshot tests)
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.usvg]
+opt-level = 2
+[profile.dev.package.rustybuzz]
+opt-level = 2
+
 [profile.release]
 opt-level = "s"
 lto = true
