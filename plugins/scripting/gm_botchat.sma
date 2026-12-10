@@ -124,6 +124,8 @@ native people_letter(id)
 native people_hobby(id, which, out[], len)
 native people_note(bot, other, const kind[])
 native people_get(id, const key[])
+// gm_botvoice (optional): a bot says a line on the mic instead of typing it (its own voice)
+native botvoice_say(id, const text[], team)
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
@@ -1081,7 +1083,7 @@ public native_filter(const name[], index, trap)
 		g_NoAfkNative = true
 	if (!trap && equal(name, "hb_bot_hacker"))
 		g_NoHackerNative = true
-	if (!trap && (equal(name, "people_", 7) || equal(name, "hb_", 3) || equal(name, "bf_", 3) || equal(name, "pb_", 3)))
+	if (!trap && (equal(name, "people_", 7) || equal(name, "botvoice_", 9) || equal(name, "hb_", 3) || equal(name, "bf_", 3) || equal(name, "pb_", 3)))
 		return PLUGIN_HANDLED
 	// (an older gm_community without the voice filter: voice goes unfiltered there)
 	if (!trap && equal(name, "gm_voice_blocked"))
@@ -4680,7 +4682,9 @@ public task_say(task)
 	// (what it's speaking now: a bot answering it answers in that, when it can)
 	g_SaidLang[id] = g_PendLang[slot]
 	g_SaidLangAt[id] = get_gametime()
-	engclient_cmd(id, team ? "say_team" : "say", text)
+	// (said on the mic instead, when gm_botvoice has its voice say it)
+	if (!LibraryExists("gm_botvoice", LibType_Library) || !botvoice_say(id, text, team))
+		engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
 	g_LastSpoke = id
