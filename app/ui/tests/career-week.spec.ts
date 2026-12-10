@@ -257,3 +257,63 @@ test("Real time: tonight's time on the card, moving it under the strip, the pace
   await shots(page, "realtime");
   expect(errors).toEqual([]);
 });
+
+/** the answer to Play when tonight's map isn't on this computer (career/mod.rs missing_map) */
+const MISSING = { ok: false, error: "Tonight is on de_cpl_mill, which isn't on this computer yet. Get it first, or play tonight on de_train.", missingMap: { map: "de_cpl_mill", night: "scrim1", fetch: true, size: 3683868, instead: "de_train" } };
+
+test("a night on a map that isn't here: it downloads first and the button says how far", async ({ page }) => {
+  const views = VIEWS();
+  const c = career(views, "fresh");
+  let got = false;
+  let polls = 0;
+  const handle = (path: string, post: boolean, body: unknown) => {
+    if (path === "/api/gb/jobs") return { jobs: [{ id: "j1", mod: 83491, file: 317605, section: "maps", state: ++polls > 6 ? ((got = true), "done") : "downloading", got: polls > 6 ? 2018675 : 1009337, size: 2018675, message: "", maps: ["de_cpl_mill"], kept: [] }] };
+    if (path.endsWith("/get-map")) return c.posts.push([path, body]), { ok: true, job: "j1", map: "de_cpl_mill", size: 3683868 };
+    if (path.endsWith("/play") && !got) return c.posts.push([path, body]), MISSING;
+    return c.handle(path, post, body);
+  };
+  const { errors } = await open(page, { section: "career", handle });
+  const tonight = page.locator(".wk-day.now");
+  await tonight.getByRole("button", { name: "Play it", exact: true }).click();
+  await expect(tonight.getByRole("button", { name: /Getting de_cpl_mill… 50%/ })).toBeVisible();
+  await shots(page, "map-getting");
+  await expect(page.getByText("de_cpl_mill is in. Starting the night…")).toBeVisible();
+  await expect.poll(() => c.posts.map((p) => p[0].split("/").pop())).toEqual(["play", "get-map", "play"]);
+  expect(errors).toEqual([]);
+});
+
+test("a night whose map can't be downloaded: asked, it plays on the stock map, and the week says so", async ({ page }) => {
+  const views = VIEWS();
+  const c = career(views, "fresh");
+  let moved = false;
+  const handle = (path: string, post: boolean, body: unknown) => {
+    if (path === "/api/gb/jobs") return { jobs: [{ id: "j1", mod: 83491, file: 317605, section: "maps", state: "error", got: 0, size: 0, message: "couldn't reach GameBanana", maps: [], kept: [] }] };
+    if (path.endsWith("/get-map")) return c.posts.push([path, body]), { ok: true, job: "j1", map: "de_cpl_mill", size: 3683868 };
+    if (path.endsWith("/map-instead")) {
+      c.posts.push([path, body]);
+      moved = true;
+      const v = structuredClone(views.fresh) as { career: { nights: { id: string; map: string; map_was?: string }[] } };
+      Object.assign(v.career.nights.find((n) => n.id === "scrim1")!, { map: "de_train", map_was: "de_cpl_mill" });
+      views.fresh = v as unknown as Record<string, unknown>;
+      return v;
+    }
+    if (path.endsWith("/play") && !moved) return c.posts.push([path, body]), MISSING;
+    if (path.endsWith("/play")) {
+      c.posts.push([path, body]);
+      // (the night stays shown as it was, so the week's line about the map can be checked)
+      return views.fresh;
+    }
+    return c.handle(path, post, body);
+  };
+  const { errors } = await open(page, { section: "career", handle });
+  const tonight = page.locator(".wk-day.now");
+  await tonight.getByRole("button", { name: "Play it", exact: true }).click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("de_cpl_mill isn't on this computer and can't be downloaded right now");
+  await shots(page, "map-instead-ask");
+  await ask.getByRole("button", { name: "Play on de_train" }).click();
+  await expect.poll(() => c.posts.map((p) => p[0].split("/").pop())).toEqual(["play", "get-map", "map-instead", "play"]);
+  await expect(page.getByText("Played on de_train instead of de_cpl_mill: de_cpl_mill couldn't be downloaded.")).toBeVisible();
+  await shots(page, "map-instead-done");
+  expect(errors).toEqual([]);
+});
