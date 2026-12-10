@@ -445,6 +445,10 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         o.how = if n.how.is_empty() { "play".into() } else { n.how.clone() };
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
+        // co-op: each person's calls and drops from the result (coop/mod.rs)
+        if let Some(text) = result.as_deref() {
+            coop::from_result(c, &n, text, &id);
+        }
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
         consequences::keep_before(&save::dir(&c.id), c, &n.id);
         finish_night(c, &n, o);

@@ -306,6 +306,11 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
             super::budget::fit(&cc, p);
         }
     }
+    put(c, &k);
+    if n.how == "coop" {
+        people_after(c, n);
+    }
+    let mut k = get(c);
     // the night's ready check is over
     if k.ready.as_ref().is_some_and(|r| r.night == n.id) {
         k.ready = None;
@@ -348,6 +353,83 @@ pub fn drift(p: &mut Player, l: &Line) {
         }
     }
     p.extra.insert("drift".into(), Value::Object(moved));
+}
+
+/// A co-op night's result, per person (gm_scrim's "people", per-round "yous" and "dropped"): kept
+/// on the night for after_night (calls followed, drops) and the friends' views
+pub fn from_result(c: &mut Career, n: &Night, text: &str, match_id: &str) {
+    if n.how != "coop" {
+        return;
+    }
+    let Ok(v) = serde_json::from_str::<Value>(text.trim()) else { return };
+    if v["id"].as_str() != Some(match_id) {
+        return;
+    }
+    let names: Vec<String> = v["people"].as_array().map(|a| a.iter().take(5).map(|x| x.as_str().unwrap_or("").chars().take(32).collect()).collect()).unwrap_or_default();
+    let all: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id).collect();
+    let ids: Vec<String> = names.iter().enumerate().map(|(i, name)| if i == 0 { "you".to_string() } else { super::clan::who(c, &all, name).map(|p| p.id.clone()).unwrap_or_default() }).collect();
+    let mut calls = vec![(0u32, 0u32); ids.len()];
+    for r in v["log"].as_array().into_iter().flatten() {
+        for (i, y) in r["yous"].as_array().into_iter().flatten().take(ids.len()).enumerate() {
+            match y[0].as_i64() {
+                Some(1) => {
+                    calls[i].0 += 1;
+                    calls[i].1 += 1;
+                }
+                Some(0) => calls[i].0 += 1,
+                _ => {}
+            }
+        }
+    }
+    let people: Vec<Value> = ids.iter().zip(&calls).filter(|(id, _)| !id.is_empty()).map(|(id, (judged, went))| json!({"id": id, "judged": judged, "went": went})).collect();
+    let dropped: Vec<Value> = v["dropped"].as_array().into_iter().flatten().take(20).filter_map(|d| {
+        let who = super::clan::who(c, &all, d[0].as_str()?)?.id.clone();
+        let how = if d[2].as_str() == Some("left") { "left" } else { "timeout" };
+        Some(json!({"id": who, "round": d[1].as_u64().unwrap_or(0).min(99), "how": how}))
+    }).collect();
+    if let Some(nn) = c.night_mut(&n.id) {
+        nn.extra.insert("coop".into(), json!({"people": people, "dropped": dropped}));
+    }
+}
+
+/// After a co-op night: a person who followed the caller's calls (or ignored them) is remembered by
+/// the caller like the host is (role.rs); leaving on purpose twice in a season gets the Locker room's
+/// opinion and a memory, never a forfeit (a crash or a timeout never counts)
+fn people_after(c: &mut Career, n: &Night) {
+    let rec = c.night(&n.id).and_then(|x| x.extra.get("coop").cloned()).unwrap_or(Value::Null);
+    let caller = super::role::caller(c);
+    for p in rec["people"].as_array().into_iter().flatten() {
+        let (id, judged, went) = (p["id"].as_str().unwrap_or(""), p["judged"].as_u64().unwrap_or(0), p["went"].as_u64().unwrap_or(0));
+        if id.is_empty() || id == "you" || caller == "you" || caller.is_empty() || c.player(&caller).is_none() {
+            continue;
+        }
+        let name = c.player(id).map(|x| x.name.clone()).unwrap_or_default();
+        if judged >= 5 && went * 10 >= judged * 7 {
+            super::story::remember(c, &caller, "coop.memories.followed", json!({"name": name, "went": went, "judged": judged}), 1, &n.id);
+        } else if judged >= 3 && judged - went >= 3 {
+            super::story::remember(c, &caller, "coop.memories.ignored", json!({"name": name, "went": went, "judged": judged}), -1, &n.id);
+        }
+    }
+    let season = format!("{}-{}", c.year, c.season);
+    let mut k = get(c);
+    let mut said = false;
+    for d in rec["dropped"].as_array().into_iter().flatten().filter(|d| d["how"] == "left") {
+        let id = d["id"].as_str().unwrap_or("").to_string();
+        let count = {
+            let e = k.attendance.entry(format!("left:{season}:{id}")).or_insert((0, 0));
+            e.0 += 1;
+            e.0
+        };
+        if count >= 2 && !said {
+            said = true;
+            let name = c.player(&id).map(|x| x.name.clone()).unwrap_or_default();
+            if let Some(bot) = c.players.iter().find(|p| p.clan == c.clan.id && !p.bench && !is_human(p)).map(|p| p.id.clone()) {
+                super::story::say(c, "#clan", &bot, "coop.irc.rageQuit", json!({"name": name}), &n.id);
+                super::story::remember(c, &bot, "coop.memories.rageQuit", json!({"name": name}), -1, &n.id);
+            }
+        }
+    }
+    put(c, &k);
 }
 
 // ---- balance: the rival curve and the number of people ----------------------------------

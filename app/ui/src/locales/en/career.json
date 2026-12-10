@@ -4098,10 +4098,14 @@
       "suggestionTaken": "* Captain took {{who}}'s idea: {{text}}",
       "suggestionNot": "* Captain passed on {{who}}'s idea ({{text}}): {{why}}",
       "aim": "did {{minutes}} minutes of aim practice tonight",
-      "pickup": "played a {{minutes}}-minute pickup game in #pickup"
+      "pickup": "played a {{minutes}}-minute pickup game in #pickup",
+      "rageQuit": "{{name}} left mid-match again. twice this season, just saying"
     },
     "memories": {
-      "overruled": "The captain went the other way on {{about}}."
+      "overruled": "The captain went the other way on {{about}}.",
+      "followed": "{{name}} went where I called ({{went}} of {{judged}}).",
+      "ignored": "{{name}} did his own thing on my calls ({{went}} of {{judged}}).",
+      "rageQuit": "{{name}} rage quit on us twice in one season."
     }
   }
 }
