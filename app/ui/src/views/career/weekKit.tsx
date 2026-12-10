@@ -1,0 +1,241 @@
+// The Week tab's shared pieces (mockup v5 06/10/11/12/13): which night a page shows, the night's
+// actions (play, watch, skip, turn down, stop, start over), opening a recording in Replay, and
+// the week's seven days worked out from the real nights.
+import { getJson, postJson, useActions } from "../../api";
+import { fmtDate, gameLanguage, tr, useT } from "../../i18n";
+import { useNav } from "../../store";
+import { useConfirm, useToast } from "../../ui";
+import { failed, type Career as CareerData, type Clock, type Fixture, type Night, type Outcome, type View } from "./types";
+import type { Tab } from "./parts";
+
+// ---- which night a page shows ------------------------------------------------------------
+
+/** A night picked on the week for a page (the result, match night, why you lost). A page reads it
+ *  when it opens; a pick older than a few seconds is stale (the page was opened another way). */
+const PICK = "ls.career.pick";
+export function pick(tab: Tab, night: string) {
+  try {
+    sessionStorage.setItem(PICK, JSON.stringify({ tab, night, at: Date.now() }));
+  } catch {
+    /* private window: the page shows its default night */
+  }
+}
+export function picked(tab: Tab): string | null {
+  try {
+    const p = JSON.parse(sessionStorage.getItem(PICK) ?? "null") as { tab: string; night: string; at: number } | null;
+    return p && p.tab === tab && Date.now() - p.at < 5000 ? p.night : null;
+  } catch {
+    return null;
+  }
+}
+/** Opens a page for a night */
+export const goTo = (openTab: (t: Tab) => void, tab: Tab, night: string) => (pick(tab, night), openTab(tab));
+
+// ---- the night's actions -----------------------------------------------------------------
+
+export function useNightActions(c: CareerData, n: Night | undefined, setView: (v: View) => void) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const ask = useConfirm();
+  const { run, busy } = useActions();
+  const key = `career:start:${c.id}`;
+  const declineKey = `career:decline:${c.id}`;
+  const stopKey = `career:stop:${c.id}`;
+  /** play or watch in the game, or skip (bots on a hidden server); a stopped night goes on or starts over */
+  const start = (how: "play" | "watch" | "skip", resume = false) =>
+    n &&
+    run(key, async () => {
+      const path = how === "skip" ? "skip" : "play";
+      const body = how === "skip" ? { night: n.id, resume } : { night: n.id, how, resume, lang: gameLanguage() };
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/${path}`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      // (Match simulation Quick: a skip is done at once, from the league report)
+      const quick = how === "skip" && r.career.nights.find((x) => x.id === n.id)?.state === "done";
+      toast(quick ? t("night.quickDone") : how === "skip" ? t("night.skipStarted") : how === "watch" ? t("night.watchStarted") : t("night.started"));
+    }, how === "skip" ? t("night.skipStarting") : t("night.starting"));
+  const decline = () =>
+    n &&
+    run(declineKey, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/decline`, { night: n.id }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t("night.declined"));
+    }, t("night.saving"));
+  const stop = () =>
+    run(stopKey, async () => {
+      const r = await postJson<{ ok: boolean; error?: string }>(`/api/career/${encodeURIComponent(c.id)}/stop`).catch(() => ({ ok: false, error: t("errors.unreachable") }));
+      if (failed(r)) toast(r.error, true);
+      else toast(t("night.stopAsked"));
+    }, t("night.stopping"));
+  const startOver = async () => {
+    if (!(await ask(t("night.startOverAsk"), { ok: t("night.startOver") }))) return;
+    await start("play");
+  };
+  return { start, decline, stop, startOver, starting: busy(key), declining: busy(declineKey), stopping: busy(stopKey) };
+}
+
+/** Opens a night's recording in Replay (at a moment, when given) */
+export function useReplay() {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const go = useNav((s) => s.go);
+  const open = (key: string, file: string, at?: number) =>
+    run(`career:replay:${key}`, async () => {
+      const r = await getJson<{ recordings?: { id: string; file: string }[] }>("/api/tools/recordings").catch(() => null);
+      const rid = r?.recordings?.find((x) => x.file === file || x.file.endsWith(`/${file}`) || x.file.endsWith(`\\${file}`))?.id;
+      if (!rid) return toast(t("result.noRecordingNow"), true);
+      go("tools", at === undefined ? `replay:${rid}` : `replay:${rid}@${at.toFixed(1)}`);
+    }, t("result.opening"));
+  return { open, opening: (key: string) => busy(`career:replay:${key}`) };
+}
+
+// ---- words -------------------------------------------------------------------------------
+
+export const scoreOf = (r: Outcome) => ({ us: r.score[0], them: r.score[1] });
+export const outcomeOf = (r: Outcome) => (r.score[0] > r.score[1] ? "won" : r.score[0] < r.score[1] ? "lost" : "tied");
+/** the clan's name (yours or another) */
+export const clanName = (c: CareerData, id: string) => (id === c.clan.id ? c.clan.name : c.others.find((o) => o.id === id)?.name ?? id);
+export const clanOf = (c: CareerData, id: string) => (id === c.clan.id ? c.clan : c.others.find((o) => o.id === id));
+/** "League round 4", "Semifinal", "Final" for a match night; "" for the rest */
+export function roundName(c: CareerData, n: Night) {
+  if (n.kind !== "match") return "";
+  if (n.id === "semi" || n.id === "final") return tr(`career:week2.stage.${n.id}`);
+  const i = c.nights.filter((x) => x.kind === "match" && x.id !== "semi" && x.id !== "final").findIndex((x) => x.id === n.id);
+  return i >= 0 ? tr("career:week2.leagueRound", { n: i + 1 }) : "";
+}
+/** how a done night went: "You played", "Skipped. Played by bots", "Turned down"... */
+export function howLine(n: Night) {
+  if (n.how === "declined") return tr(n.note === "fellThrough" ? "career:clock.fellThrough" : "career:night.declinedNote");
+  const h = n.result?.how || "play";
+  return tr(`career:week2.how.${h}`);
+}
+/** A short rules line for a day card: "12 rounds", "First to 13 of 24" */
+export function rulesShort(n: Night) {
+  return n.playall ? tr("career:week2.rulesScrim", { rounds: n.maxrounds }) : tr("career:week2.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
+}
+/** a time of day in the page's language */
+export const timeOf = (at: number) => fmtDate(at * 1000, { hour: "numeric", minute: "2-digit" });
+export const minuteTime = (minute: number) => fmtDate(new Date(2026, 0, 1, Math.floor(minute / 60), minute % 60), { hour: "numeric", minute: "2-digit" });
+
+// ---- the week's seven days ---------------------------------------------------------------
+
+/** What a day card shows. Kinds beyond a night and rest (a cup night, a LAN day...) render
+ *  with their own title and text, so more can be added without a new card. */
+export type DayItem = { kind: "night"; n: Night } | { kind: "rest"; text?: string } | { kind: "other"; type: string; title: string; text?: string; tone?: "t" | "ct" | "signal" };
+/** the night of a day item, if it is one */
+export const nightOf = (x: DayItem) => (x.kind === "night" ? x.n : null);
+export type Day = { dow: number; date: Date | null; items: DayItem[] };
+
+const DAY = 86400 * 1000;
+/** Monday 00:00 (local) of the week a time is in */
+function mondayOf(ms: number) {
+  const d = new Date(ms);
+  d.setHours(0, 0, 0, 0);
+  const back = (d.getDay() + 6) % 7;
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back);
+}
+/** 0 Monday .. 6 Sunday, from a JS weekday (0 Sunday) */
+export const monFirst = (jsDay: number) => (jsDay + 6) % 7;
+
+/** The in-world Monday of a season's week (spring 2004 week 5 is Mar 15, 2004): each season
+ *  starts on the Monday on or after the 15th of Feb, May, Aug or Nov. */
+export function seasonMonday(season: string, year: number, week: number) {
+  const month = { spring: 1, summer: 4, fall: 7, winter: 10 }[season] ?? 1;
+  const d = new Date(year, month, 15);
+  const first = new Date(year, month, 15 + ((8 - d.getDay()) % 7));
+  return new Date(first.getFullYear(), first.getMonth(), first.getDate() + (week - 1) * 7);
+}
+
+/** The nights in weeks: each match night ends one (the scrims and practice before it are its week) */
+export function weeksOf(nights: Night[]) {
+  const out: Night[][] = [];
+  let cur: Night[] = [];
+  for (const n of nights) {
+    cur.push(n);
+    if (n.kind === "match") (out.push(cur), (cur = []));
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+/** The week on the strip: seven days, Monday first, with their nights; the rest are rest days.
+ *  Real time: the real week of tonight's night (match nights on their days, the scrims before
+ *  them). Your own pace: the in-world week of tonight's night, the match on the last of your
+ *  nights, what comes before it on your other nights, then the free days. */
+export function weekDays(c: CareerData, clock: Clock | undefined): { days: Day[]; tonight: Night | undefined } {
+  const tonight = c.nights.find((n) => n.state !== "done");
+  const days: Day[] = Array.from({ length: 7 }, (_, i) => ({ dow: i, date: null, items: [] }));
+  const put = (i: number, n: Night) => days[Math.max(0, Math.min(6, i))].items.push({ kind: "night", n });
+  const mine = (clock?.days?.length ? clock.days : [0, 3]).map(monFirst).sort((a, b) => a - b);
+  const free = (i: number) => days[i].items.length === 0 && !mine.includes(i);
+  if (clock?.pace === "realtime") {
+    const anchor = (tonight?.at ?? c.nights.slice(c.nights.indexOf(tonight!)).find((n) => n.at)?.at ?? clock.now) * 1000;
+    const mon = mondayOf(anchor).getTime();
+    days.forEach((d, i) => (d.date = new Date(mon + i * DAY + 12 * 3600 * 1000)));
+    const inWeek = (n: Night) => !!n.at && n.at * 1000 >= mon && n.at * 1000 < mon + 7 * DAY;
+    // the match nights on their days, then each one's nights before it (scrims have no time)
+    for (const w of weeksOf(c.nights)) {
+      const m = w.find(inWeek);
+      if (!m) continue;
+      const md = monFirst(new Date(m.at! * 1000).getDay());
+      put(md, m);
+      const before = w.filter((n) => n !== m);
+      let i = md - 1;
+      for (const n of [...before].reverse()) {
+        while (i > 0 && days[i].items.length) i--;
+        put(i, n);
+        i--;
+      }
+    }
+  } else {
+    const week = (tonight ? weeksOf(c.nights).find((w) => w.includes(tonight)) : weeksOf(c.nights).pop()) ?? [];
+    const mon = seasonMonday(c.season || "spring", c.year, c.week || 1);
+    days.forEach((d, i) => (d.date = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i, 12)));
+    const match = week.find((n) => n.kind === "match");
+    const before = week.filter((n) => n !== match);
+    const matchDay = mine[mine.length - 1] ?? 6;
+    if (match) put(matchDay, match);
+    // the nights before it: your other nights first, then the free days, in order
+    const order = mine.filter((d) => d < matchDay).slice(-before.length || 0);
+    for (let d = matchDay - 1; d >= 0 && order.length < before.length; d--) if (!order.includes(d) && free(d)) order.push(d);
+    order.sort((a, b) => a - b);
+    before.forEach((n, i) => put(order[i] ?? Math.max(0, matchDay - before.length + i), n));
+  }
+  for (const d of days) if (!d.items.length) d.items.push({ kind: "rest" });
+  return { days, tonight };
+}
+
+// ---- the league feed ---------------------------------------------------------------------
+
+export type FeedItem = { key: string; when: string; title: string; text: string; tone: "" | "ok" | "bad" };
+/** Results coming in: the league's results (newest first; a result's news line under it) and the
+ *  rest of the league news */
+export function feed(c: CareerData, limit = 6): FeedItem[] {
+  const s = c.league;
+  if (!s) return [];
+  const name = (id: string) => clanName(c, id);
+  const used = new Set<number>();
+  const items: (FeedItem & { week: number; order: number })[] = [];
+  const RESULT = ["news.win", "news.rout", "news.close", "news.upset", "news.draw", "news.rivalWin", "news.rivalLoss"];
+  s.fixtures.forEach((f: Fixture, i) => {
+    if (!f.score) return;
+    const mine = f.a === c.clan.id || f.b === c.clan.id;
+    const usFirst = f.a === c.clan.id;
+    const won = mine ? (usFirst ? f.score[0] > f.score[1] : f.score[1] > f.score[0]) : false;
+    const lost = mine ? (usFirst ? f.score[0] < f.score[1] : f.score[1] < f.score[0]) : false;
+    // the news line written about this result, if any
+    const ni = s.news.findIndex((x, j) => !used.has(j) && x.week === f.week && RESULT.includes(x.key) && ((x.args.w === name(f.a) && x.args.l === name(f.b)) || (x.args.w === name(f.b) && x.args.l === name(f.a)) || (x.args.clan && (x.args.clan === name(f.a) || x.args.clan === name(f.b)))));
+    if (ni >= 0) used.add(ni);
+    const stage = f.stage === "league" ? tr("career:week2.feedWeek", { week: f.week }) : tr(`career:week2.stage.${f.stage === "semi" ? "semi" : "final"}`);
+    const how = mine && f.how === "play" ? tr("career:week2.feedYouPlayed") : tr(`career:league.how.${f.how || "quick"}`);
+    const text = ni >= 0 ? tr(`career:${s.news[ni].key}`, s.news[ni].args as Record<string, string>) : `${f.map}. ${how}.`;
+    items.push({ key: `f${i}`, when: stage, title: `${name(f.a)} ${f.score[0]} : ${f.score[1]} ${name(f.b)}`, text, tone: won ? "ok" : lost ? "bad" : "", week: f.week, order: i + 1000 });
+  });
+  s.news.forEach((x, j) => {
+    if (used.has(j) || RESULT.includes(x.key) || x.key === "news.week") return;
+    items.push({ key: `n${j}`, when: tr("career:week2.feedNews"), title: tr(`career:${x.key}`, x.args as Record<string, string>), text: "", tone: "", week: x.week, order: j });
+  });
+  return items.sort((a, b) => b.week - a.week || b.order - a.order).slice(0, limit);
+}

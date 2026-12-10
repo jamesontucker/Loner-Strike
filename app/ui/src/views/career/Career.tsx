@@ -7,10 +7,13 @@ import { getJson, isAbort, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
 import { LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
 import { failed, type Fail, type Summary, type View } from "./types";
-import { FirstTime, Fund, MemorialPage, Result, Tryouts, RecordingsPanel, type StartOpts, type StartWith, type Tab } from "./parts";
+import { FirstTime, Fund, MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from "./parts";
 import { Crest } from "./art";
 import Careers from "./Careers";
 import Week from "./Week";
+import MatchNightPage from "./MatchNight";
+import ResultPage from "./ResultPage";
+import WhyLost from "./WhyLost";
 import Team from "./Team";
 import LeagueTab from "./LeagueTab";
 import PracticeTab from "./PracticeTab";
@@ -24,7 +27,7 @@ import "./career.css";
 /** the clan's rooms, in the evening's order (UX-REVIEW: Week first) */
 export const TABS: Tab[] = ["week", "team", "league", "practice", "scouting", "locker", "clan"];
 /** pages reached from a tab or the top bar, not in the strip */
-const PAGES: Tab[] = ["result", "settings", "overlay", "tryouts"];
+const PAGES: Tab[] = ["result", "settings", "overlay", "tryouts", "night", "why"];
 
 function saved(key: string, fallback: string) {
   try {
@@ -223,13 +226,9 @@ export default function Career() {
       {shown === "clan" && <ClanTab view={view} setView={setView} openTab={setTab} />}
       {shown === "settings" && <SettingsTab view={view} setView={setView} openTab={setTab} />}
       {shown === "overlay" && <OverlayTab view={view} setView={setView} openTab={setTab} />}
-      {shown === "result" && (
-        <>
-          <button type="button" className="career-back" onClick={() => setTab("week")}>‹ {t("tabs.backWeek")}</button>
-          <Result c={c} fate={fate} setView={setView} openTab={setTab} />
-          {view.recordings && <RecordingsPanel view={view} setView={setView} />}
-        </>
-      )}
+      {shown === "result" && <ResultPage view={view} setView={setView} openTab={setTab} />}
+      {shown === "night" && <MatchNightPage view={view} setView={setView} openTab={setTab} />}
+      {shown === "why" && <WhyLost view={view} setView={setView} openTab={setTab} />}
       {fundOpen && view.money && (
         <Sheet label={t("header.fund")} onClose={() => setFundOpen(false)} className="sheet career-fund-sheet">
           <div className="career-sheet-head">
