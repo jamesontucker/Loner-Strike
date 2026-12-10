@@ -64,7 +64,7 @@ const HANDS_SHOWN: &str = "models/v_ak47.mdl";
 /// A first-person hand texture (gloves, skin, fingers, sleeves; not a gun's forearm).
 pub fn is_hand_texture(name: &str) -> bool {
     let n = name.to_ascii_lowercase();
-    ["glove", "finger", "hand", "sleeve", "wrist", "view_skin"].iter().any(|k| n.contains(k)) && !n.contains("forearm")
+    ["glove", "finger", "hand", "sleeve", "wrist", "view_skin"].iter().any(|k| n.contains(k)) && !n.contains("forearm") && !n.contains("handle")
 }
 
 /// A player model path: models/player/<name>/<name>.mdl.
@@ -1886,7 +1886,7 @@ mod tests {
         b["models"][0]["textures"] = json!([tex("barrel.bmp")]);
         assert!(check_skin(&b).is_err());
         assert!(is_hand_texture("view_glove.bmp") && is_hand_texture("handfinal256.bmp") && is_hand_texture("view_skin.BMP"));
-        assert!(!is_hand_texture("forearm.bmp") && !is_hand_texture("barrel.bmp"));
+        assert!(!is_hand_texture("forearm.bmp") && !is_hand_texture("barrel.bmp") && !is_hand_texture("handle.bmp"));
         assert_eq!(target_label("player:leet"), "Elite Crew");
         // a server's content id stays clear of GameBanana's and fits the plugin's names
         let id = server_mod_id("pink-ak-1234");

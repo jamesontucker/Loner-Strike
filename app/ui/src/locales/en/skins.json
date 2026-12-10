@@ -1,5 +1,5 @@
 {
-  "whatIsIt": "Put your own textures on a weapon: only its look changes, never how it shoots. Skins go into your own game ({{game}}) as model files, like a downloaded skin.",
+  "whatIsIt": "Put your own look on a weapon, a player model or your hands: textures, colors and stickers. Only the look changes, never how anything plays. Skins go into your own game ({{game}}) as model files, like a downloaded skin.",
   "reading": "Reading your weapons…",
   "couldntRead": "Couldn't read the weapons.",
   "yourSkins": "Your skins",
@@ -22,14 +22,15 @@
   "imported": "Added the skin to your skins.",
   "sharingNote": "Share a skin as a .lsskin file, or Publish it to Community. Skins only change your own game: a server shows them to players only if it sends the models (and needs FastDL for that).",
   "preview": "Preview",
-  "weapon": "Weapon",
+  "weapon": "Weapon or model",
   "stockWeapons": "Game weapons",
   "customWeapons": "Weapon Studio",
   "model": "Model",
   "slot": {
     "v": "First person",
     "p": "In hands",
-    "w": "On the ground"
+    "w": "On the ground",
+    "m": "Player model"
   },
   "noModels": "This weapon has no models in your game to change.",
   "couldntOpenModel": "Couldn't open that model.",
@@ -113,5 +114,78 @@
   "openStudio": "Open Skin Studio",
   "shareHelp": "Save it as a .lsskin file to send to someone",
   "publish": "Publish",
-  "publishHelp": "Share it on Community (GameBanana), so anyone with Loner-Strike can get it"
+  "publishHelp": "Share it on Community (GameBanana), so anyone with Loner-Strike can get it",
+  "playerModels": "Player models",
+  "handsGroup": "First person",
+  "handsLabel": "Hands (in every first-person weapon)",
+  "team": {
+    "ct": "{{name}} (CT)",
+    "t": "{{name}} (T)",
+    "vip": "{{name}}"
+  },
+  "earned": "Earned",
+  "stickers": {
+    "title": "Stickers",
+    "help": "Pictures, text and shapes placed on the model like decals. Each one goes onto the surface where you put it, across texture seams, and is baked into the 256-color textures when the skin is applied. Stickers stay editable in the saved skin. Parts of the model that share a texture spot show it too.",
+    "addPicture": "Add picture…",
+    "addText": "Add text",
+    "addShape": "Add shape…",
+    "list": "Stickers on this model",
+    "none": "No stickers yet. Drag a PNG onto the 3D view to place it, or add one here.",
+    "text": "Text",
+    "font": "Font",
+    "color": "Color",
+    "color2": "Second color",
+    "outline": "Outline",
+    "outlineColor": "Outline color",
+    "shapeKind": "Shape",
+    "kind": {
+      "image": "Picture",
+      "text": "Text",
+      "shape": "Shape"
+    },
+    "shape": {
+      "stripe": "Stripe",
+      "stripes": "Racing stripes",
+      "circle": "Ring badge",
+      "star": "Star",
+      "chevron": "Chevrons",
+      "tag": "Tag"
+    },
+    "putOn": "Put it on:",
+    "spot": {
+      "chest": "Chest",
+      "back": "Back",
+      "arm": "Arm",
+      "side": "Side",
+      "other-side": "Other side"
+    },
+    "size": "Size",
+    "angle": "Turn",
+    "opacity": "Opacity",
+    "mirror": "Mirror",
+    "up": "Move up (drawn later, on top)",
+    "down": "Move down (drawn earlier, underneath)",
+    "remove": "Remove sticker",
+    "moveNote": "Drag on the model to move the selected sticker. Drag beside the model to turn the view.",
+    "dragNote": "Drag on the model to move the selected sticker.",
+    "dropNote": "Drop a PNG on the model to add a sticker there.",
+    "dropOnModel": "Drop the picture onto the model to place it.",
+    "noSpot": "Couldn't find that place on this model.",
+    "notHands": "Stickers don't go on the hands. Pick a weapon or a player model.",
+    "couldnt": "Couldn't place the stickers."
+  },
+  "servers": {
+    "button": "Servers",
+    "help": "Put this skin on one of your servers so every player there sees it",
+    "reading": "Reading your servers…",
+    "none": "You have no servers yet. Make one in Servers.",
+    "send": "Send",
+    "remove": "Take off",
+    "sending": "Sending…",
+    "removing": "Taking off…",
+    "sent": "Sent to {{server}}. It loads from the next map.",
+    "removed": "Taken off {{server}} from the next map.",
+    "note": "On a server the skin goes in under its own name. Players download it when they join (and from FastDL when it's set up). A weapon skin is for everyone; a player model is for its team."
+  }
 }

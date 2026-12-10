@@ -34,7 +34,7 @@ pub struct Tri {
 pub const MAX_TRIS: usize = 200_000;
 /// Texel visits allowed per bake: texture area × this, at most `MAX_VISITS` in all.
 const VISITS_X: u64 = 16;
-const MAX_VISITS: u64 = 32 << 20;
+const MAX_VISITS: u64 = 8 << 20;
 /// A sticker's picture is at most this many pixels a side.
 pub const MAX_IMAGE: u32 = 1024;
 

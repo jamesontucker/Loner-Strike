@@ -83,7 +83,7 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
     x.fillRect(0, 0, 300, 200);
     return c.toDataURL("image/png").split(",")[1];
   });
-  await page.locator('.sks-tools input[type="file"]').setInputFiles({ name: "pink.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  await page.locator('.sks-tools input[type="file"][aria-label="Use a picture…"]').setInputFiles({ name: "pink.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
   await expect(page.getByRole("button", { name: "Back to the game's texture" })).toBeVisible();
 
   // same colors on all three models

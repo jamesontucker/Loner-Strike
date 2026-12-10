@@ -39,6 +39,20 @@
 .sks-pink { justify-self: start; background: #ff5fb8; color: #1b0b14; }
 .sks-wide { flex-wrap: wrap; }
 .sks-save input[type="text"] { width: 100%; }
+/* stickers: the list (picture, name, order, remove) and the selected one's settings */
+.sks-layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sks-layers li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 4px; align-items: center; padding: 3px; border-radius: 5px; background: var(--panel-2); }
+.sks-layers li.on { outline: 2px solid var(--accent); }
+.sks-layer-pick { all: unset; cursor: pointer; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; min-width: 0; }
+.sks-layer-pick:focus-visible { outline: 2px solid var(--accent); }
+.sks-layer-pick img { width: 40px; height: 28px; object-fit: contain; background: repeating-conic-gradient(#0003 0 25%, #0000 0 50%) 0 0 / 8px 8px; border-radius: 3px; }
+.sks-layer-pick span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sks-layer-edit { display: grid; gap: 8px; min-width: 0; }
+.sks-layer-edit input[type="text"] { flex: 1; min-width: 120px; }
+.sks-shape-add { max-width: 160px; }
+.sks-servers { list-style: none; margin: 0; padding: 6px 0 0; display: grid; gap: 4px; border-top: 1px solid var(--line); }
+.sks-servers li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.sks-servers li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 1180px) {
   .sks-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* (the list goes under both: a preview stuck to the top would cover it) */

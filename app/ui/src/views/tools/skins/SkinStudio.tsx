@@ -4,6 +4,8 @@
 // app's quantizer), and the tools: a picture, hue / saturation / brightness, a tint ("Make it
 // pink"), fills by part (the model's UV pieces), export / import as PNG. Saved skins are applied
 // to your own game as client-side model files (tools/weaponskins.rs) and shared as .lsskin files.
+// 2.0: stickers (a picture, text or shape placed on the model in 3D and baked into the textures
+// under it: goldsrc/decal.rs), the player models and the first-person hands, and Send to a server.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -16,9 +18,12 @@ import { PreviewBoundary } from "../common/StudioKit";
 import { tr, type Vars } from "../../../i18n";
 import { decodeParts, fitPicture, isPlain, PINK, plainLook, render, type Look } from "./paint";
 import {
-  applySkin, deleteSkin, exportSkin, exportTexture, getSkin, importSkin, listSkins, modelTextures, quantize, revertSkin, saveSkin, skinBundle, skinWeapons,
-  type SavedSkin, type SkinFile, type SkinTexture, type SkinWeapon,
+  applySkin, decals, deleteSkin, exportSkin, exportTexture, getSkin, importSkin, listSkins, modelTextures, quantize, revertSkin, saveSkin, sendSkin, skinBundle, skinServers, skinWeapons, spot,
+  type DecalTexture, type SavedSkin, type SkinFile, type SkinLayer, type SkinTexture, type SkinWeapon,
 } from "./skinsApi";
+import { composite, pictureSticker, shapeSticker, textSticker, type ShapeKey } from "./stickers";
+import { StickersPanel } from "./StickerPanel";
+import type { Pick, SurfaceHit } from "../assets/ModelView";
 import "../creatures/creatures.css";
 import "./skins.css";
 
@@ -26,9 +31,10 @@ const ModelView = lazy(() => import("../assets/ModelView").then((m) => ({ defaul
 const tx = (k: string, v?: Vars) => tr(k, v, "skins");
 const key = (path: string, i: number) => `${path}#${i}`;
 
-type Slot = "v" | "p" | "w";
-/** textures of the hands in first-person models */
-const HANDS = /glove|hand|finger|arm|sleeve|view_skin|wrist/i;
+type Slot = "v" | "p" | "w" | "m";
+const NONE: SkinLayer[] = [];
+/** textures of the hands in first-person models (tools/weaponskins.rs is_hand_texture) */
+const isHand = (n: string) => /glove|finger|hand|sleeve|wrist|view_skin/i.test(n) && !/forearm|handle/i.test(n);
 /** per texture (path#index): its look, and what that look is as the game's 8-bit texture */
 type Edit = { look: Look; png?: string; colors?: number };
 
@@ -56,6 +62,12 @@ export default function SkinStudio() {
   const [partMode, setPartMode] = useState<"tint" | "paint">("tint");
   const [busy, setBusy] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
+  // stickers per model path, the selected one, and what they make of the textures
+  const [layers, setLayers] = useState<Record<string, SkinLayer[]>>({});
+  const [sel, setSel] = useState(-1);
+  const [stuck, setStuck] = useState<{ path: string; urls: Record<number, string>; outlines: (number[][] | null)[] }>({ path: "", urls: {}, outlines: [] });
+  const [servers, setServers] = useState<string | null>(null);
+  const pickRef = useRef<Pick | null>(null);
   useDirty("skins", dirty);
   const file = useRef<HTMLInputElement>(null);
 
@@ -65,17 +77,20 @@ export default function SkinStudio() {
   }, [arg, weapons.data]);
 
   const weapon: SkinWeapon | undefined = weapons.data?.weapons.find((w) => w.id === weaponId);
+  const kind = weapon?.kind ?? "weapon";
   const models = weapon?.models.filter((m) => m.exists) ?? [];
   const model = models.find((m) => m.slot === slot) ?? models[0];
   const info = useModel(model?.path, current);
   const bundle = useQuery({ queryKey: ["skins", "bundle", model?.path, current], queryFn: ({ signal }) => skinBundle(model!.path, current, signal), enabled: !!model, staleTime: 60_000 });
-  const textures = info.data?.textures ?? [];
+  // (the hands skin changes only the hand textures)
+  const textures = useMemo(() => (info.data?.textures ?? []).filter((t) => kind !== "hands" || isHand(t.name)), [info.data, kind]);
+  const mine = (model && layers[model.path]) || NONE;
   const tex: SkinTexture | undefined = textures[Math.min(picked, Math.max(0, textures.length - 1))];
   const parts = useMemo(() => (tex ? decodeParts(tex.islands, tex.width * tex.height) : undefined), [tex]);
   const edit = tex && model ? edits[key(model.path, tex.index)] : undefined;
   const look = edit?.look ?? plainLook();
 
-  useEffect(() => setPicked(0), [model?.path]);
+  useEffect(() => (setPicked(0), setSel(-1)), [model?.path]);
 
   // each changed look becomes the 8-bit texture (a moment after the last change)
   const pending = useRef(0);
@@ -115,7 +130,135 @@ export default function SkinStudio() {
     }
   }, [dither]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const urls = useMemo(() => textures.map((t) => (model && edits[key(model.path, t.index)]?.png) || t.png), [textures, edits, model]);
+  const painted = useMemo(() => textures.map((t) => (model && edits[key(model.path, t.index)]?.png) || t.png), [textures, edits, model]);
+  const urls = useMemo(() => textures.map((t, i) => (model && stuck.path === model.path && stuck.urls[t.index]) || painted[i]), [textures, painted, stuck, model]);
+  // (the view takes one per texture of the model, the hands' others included)
+  const viewUrls = useMemo(() => (info.data?.textures ?? []).map((t) => urls[textures.findIndex((x) => x.index === t.index)] ?? t.png), [info.data, textures, urls]);
+
+  // the stickers on the textures: the app projects them (one ask at a time, the latest wins), the
+  // page lays them over the painted textures at once, then makes those 8-bit a moment later
+  const live = useRef({ path: "", layers: [] as SkinLayer[], painted: [] as string[], textures: [] as SkinTexture[], current, dither });
+  live.current = { path: model?.path ?? "", layers: mine, painted, textures, current, dither };
+  const asking = useRef({ busy: false, again: false, gen: 0 });
+  const quantTimer = useRef<number>();
+  const project = async () => {
+    const a = asking.current;
+    if (a.busy) return void (a.again = true);
+    a.busy = true;
+    try {
+      do {
+        a.again = false;
+        const L = live.current;
+        const gen = ++a.gen;
+        if (!L.path || L.layers.length === 0) {
+          setStuck((s) => (s.path === L.path && !Object.keys(s.urls).length ? s : { path: L.path, urls: {}, outlines: [] }));
+          continue;
+        }
+        const r = await decals({ path: L.path, current: L.current, layers: L.layers });
+        if (r.error) {
+          toast(r.error, true);
+          continue;
+        }
+        const urls: Record<number, string> = {};
+        const list: { t: SkinTexture; parts: DecalTexture[] }[] = [];
+        for (const d of r.textures) {
+          const i = L.textures.findIndex((t) => t.index === d.index);
+          if (i < 0) continue;
+          const t = L.textures[i];
+          urls[t.index] = await composite(L.painted[i], t.width, t.height, [d], t.masked);
+          list.push({ t, parts: [d] });
+        }
+        if (gen !== a.gen) continue;
+        setStuck({ path: L.path, urls, outlines: r.outlines });
+        // what the game will draw: 8-bit, after the last change
+        window.clearTimeout(quantTimer.current);
+        quantTimer.current = window.setTimeout(async () => {
+          const out: Record<number, string> = {};
+          for (const { t } of list) {
+            const q = await quantize({ png: urls[t.index], width: t.width, height: t.height, masked: t.masked, dither: L.dither });
+            if (q.error) return;
+            out[t.index] = q.png;
+          }
+          if (gen === asking.current.gen) setStuck((s) => (s.path === L.path ? { ...s, urls: { ...s.urls, ...out } } : s));
+        }, 260);
+      } while (a.again);
+    } catch (e) {
+      toast(errorText(e, tx("stickers.couldnt")), true);
+    } finally {
+      a.busy = false;
+    }
+  };
+  useEffect(() => {
+    void project();
+  }, [mine, painted, current, dither]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const setMine = (f: (l: SkinLayer[]) => SkinLayer[]) => {
+    if (!model) return;
+    const path = model.path;
+    setDirty(true);
+    setLayers((all) => ({ ...all, [path]: f(all[path] ?? []) }));
+  };
+  const changeLayer = (i: number, patch: Partial<SkinLayer>) => setMine((l) => l.map((x, k) => (k === i ? { ...x, ...patch } : x)));
+  const spots = kind === "player" ? ["chest", "back", "arm"] : kind === "weapon" ? ["side", "other-side"] : [];
+  const bounds = bundle.data?.bounds;
+  const modelSize = bounds ? Math.max(bounds[1][0] - bounds[0][0], bounds[1][1] - bounds[0][1], bounds[1][2] - bounds[0][2], 4) : 30;
+  const maxWidth = Math.round(Math.max(8, modelSize * (kind === "player" ? 0.4 : 0.8)));
+  /** a new sticker: where it was dropped, else the model's first ready-made place */
+  const addLayer = async (pic: { png: string; width: number; height: number }, l: Partial<SkinLayer>, hit?: SurfaceHit | null) => {
+    if (!model) return;
+    let place: { point: [number, number, number]; normal: [number, number, number]; width: number } | null = null;
+    const width = kind === "player" ? 7 : Math.max(1.5, modelSize * 0.2);
+    if (hit) place = { ...hit, width };
+    else if (spots.length) {
+      const s = await spot(model.path, current, spots[0]).catch(() => null);
+      if (s && !("error" in s && s.error)) place = { point: s.point, normal: s.normal, width: s.width || width };
+    }
+    if (!place) return toast(tx("stickers.dropOnModel"), true);
+    const layer: SkinLayer = { kind: "image", name: "", angle: 0, mirror: false, opacity: 1, body: 0, ...l, png: pic.png, point: place.point, normal: place.normal, width: place.width, height: (place.width * pic.height) / pic.width };
+    setMine((all) => [...all, layer]);
+    setSel(mine.length);
+  };
+  const readFile = (f: File) =>
+    new Promise<string>((ok, no) => {
+      const r = new FileReader();
+      r.onload = () => ok(String(r.result));
+      r.onerror = () => no(new Error("unreadable"));
+      r.readAsDataURL(f);
+    });
+  const addPicture = async (f: File, hit?: SurfaceHit | null) => {
+    if (!/^image\/(png|jpeg)$/.test(f.type)) return toast(tx("pngOrJpg"), true);
+    if (kind === "hands") return toast(tx("stickers.notHands"), true);
+    try {
+      const pic = await pictureSticker(await readFile(f));
+      await addLayer(pic, { kind: "image", name: f.name.replace(/\.[a-z]+$/i, "").slice(0, 40) }, hit);
+    } catch {
+      toast(tx("pictureUnreadable"), true);
+    }
+  };
+  const addText = async () => {
+    const text = { text: "LONER", font: "stencil" as const, color: "#ffffff", outline: "#000000" };
+    await addLayer(await textSticker(text), { kind: "text", text });
+  };
+  const addShape = async (shape: ShapeKey) => {
+    const s = { shape, color: PINK, color2: "#ffffff" };
+    await addLayer(shapeSticker(s), { kind: "shape", shape: s, name: tx(`stickers.shape.${shape}`) });
+  };
+  const setText = async (i: number, text: NonNullable<SkinLayer["text"]>) => {
+    changeLayer(i, { text });
+    const pic = await textSticker(text);
+    setMine((l) => l.map((x, k) => (k === i && x.text === text ? { ...x, png: pic.png, height: (x.width * pic.height) / pic.width } : x)));
+  };
+  const setShape = (i: number, shape: NonNullable<SkinLayer["shape"]>) => {
+    const pic = shapeSticker(shape);
+    setMine((l) => l.map((x, k) => (k === i ? { ...x, shape, png: pic.png, height: (x.width * pic.height) / pic.width } : x)));
+  };
+  const toSpot = async (i: number, where: string) => {
+    if (!model) return;
+    const s = await spot(model.path, current, where).catch(() => null);
+    if (!s || ("error" in s && s.error)) return toast(tx("stickers.noSpot"), true);
+    changeLayer(i, { point: s.point, normal: s.normal, angle: 0 });
+  };
+  const outline = model && stuck.path === model.path && sel >= 0 ? stuck.outlines[sel] ?? null : null;
 
   const pickPicture = async (f: File | undefined) => {
     if (!f || !tex) return;
@@ -153,7 +296,7 @@ export default function SkinStudio() {
         for (const t of mi.textures) {
           if (m.path === model.path && t.index === tex.index) continue;
           // (the player's hands and sleeves keep their look: only the gun changes)
-          if (HANDS.test(t.name) && !HANDS.test(tex.name)) continue;
+          if (isHand(t.name) && !isHand(tex.name)) continue;
           const same = t.name.toLowerCase() === tex.name.toLowerCase() && t.width === tex.width && t.height === tex.height;
           const l: Look = { hue: look.hue, saturation: look.saturation, brightness: look.brightness, tint: look.tint, fills: [], picture: same ? look.picture : undefined };
           if (isPlain(l)) continue;
@@ -169,14 +312,18 @@ export default function SkinStudio() {
     }
   };
 
-  const edited = Object.keys(edits).length;
+  // (what this skin changes: the picked weapon's or model's own)
+  const ours = (path: string) => !!weapon?.models.some((m) => m.path === path);
+  const stickerCount = Object.entries(layers).reduce((n, [p, l]) => n + (ours(p) ? l.length : 0), 0);
+  const edited = Object.keys(edits).filter((k) => ours(k.slice(0, k.lastIndexOf("#")))).length + stickerCount;
   const toFile = async (): Promise<SkinFile | null> => {
     const out: SkinFile = { id: skinId, name: name.trim(), weapon: weaponId, dither, models: [] };
     for (const m of weapon?.models ?? []) {
-      if (!m.exists || !Object.keys(edits).some((k) => k.startsWith(`${m.path}#`))) continue;
+      const ml = layers[m.path] ?? [];
+      if (!m.exists || (!Object.keys(edits).some((k) => k.startsWith(`${m.path}#`)) && ml.length === 0)) continue;
       const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current), staleTime: 60_000 });
       const list = mi.textures.filter((t) => edits[key(m.path, t.index)]);
-      if (!list.length) continue;
+      if (!list.length && !ml.length) continue;
       const tex: SkinFile["models"][number]["textures"] = [];
       for (const t of list) {
         const e = edits[key(m.path, t.index)];
@@ -188,7 +335,7 @@ export default function SkinStudio() {
         }
         tex.push({ index: t.index, name: t.name, width: t.width, height: t.height, masked: t.masked, png });
       }
-      out.models.push({ slot: m.slot, path: m.path, textures: tex });
+      out.models.push({ slot: m.slot, path: m.path, textures: tex, layers: ml });
     }
     return out.models.length ? out : null;
   };
@@ -226,14 +373,23 @@ export default function SkinStudio() {
     setDither(f.dither);
     setCurrent(false);
     const next: Record<string, Edit> = {};
-    for (const m of f.models) for (const t of m.textures) next[key(m.path, t.index)] = { look: { ...plainLook(), picture: t.png }, png: t.png };
+    const nextLayers: Record<string, SkinLayer[]> = {};
+    for (const m of f.models) {
+      for (const t of m.textures) next[key(m.path, t.index)] = { look: { ...plainLook(), picture: t.png }, png: t.png };
+      if (m.layers?.length) nextLayers[m.path] = m.layers;
+    }
     setEdits(next);
+    setLayers(nextLayers);
+    setSel(-1);
+    setSlot((f.models[0]?.slot as Slot) ?? "v");
     setDirty(false);
   };
 
   const fresh = async () => {
     if (dirty && !(await ask(tx("dropChanges"), { ok: tx("startOver") }))) return;
     setEdits({});
+    setLayers({});
+    setSel(-1);
     setName("");
     setSkinId(undefined);
     setDirty(false);
@@ -253,10 +409,14 @@ export default function SkinStudio() {
 
   if (weapons.isPending) return <Loading text={tx("reading")} />;
   if (weapons.isError) return <LoadError text={errorText(weapons.error, tx("couldntRead"))} onRetry={() => weapons.refetch()} />;
-  const stock = weapons.data.weapons.filter((w) => !w.custom);
+  const stock = weapons.data.weapons.filter((w) => !w.custom && (w.kind ?? "weapon") === "weapon");
   const custom = weapons.data.weapons.filter((w) => w.custom);
+  const players = weapons.data.weapons.filter((w) => w.kind === "player");
+  const hands = weapons.data.weapons.find((w) => w.kind === "hands");
   const skins = saved.data?.skins ?? [];
-  const label = (id: string) => weapons.data.weapons.find((w) => w.id === id)?.label ?? id.replace(/^custom:/, "");
+  const label = (id: string) => (id === "hands" ? tx("handsLabel") : weapons.data.weapons.find((w) => w.id === id)?.label ?? id.replace(/^(custom|player):/, ""));
+  // a skin a server can take: a game weapon's or a team's player model
+  const sendable = (id: string) => (!id.startsWith("custom:") && id !== "hands" && id !== "player:vip");
 
   return (
     <div className="cs sks tl-page">
@@ -282,6 +442,7 @@ export default function SkinStudio() {
                     <span className="muted">{label(s.weapon)}</span>
                   </span>
                   {s.applied && <span className="cs-tag own">{tx("inGame")}</span>}
+                  {s.earned && <span className="cs-tag" title={s.earned.label ?? ""}>{tx("earned")}</span>}
                 </button>
                 <span className="sks-saved-act">
                   {s.applied ? (
@@ -291,6 +452,9 @@ export default function SkinStudio() {
                   )}
                   <button type="button" className="btn small" disabled={!!busy} onClick={() => void act(`share:${s.id}`, () => exportSkin(s.id), tx("sharedFile"))} title={tx("shareHelp")}>{tx("share")}</button>
                   <button type="button" className="btn small" disabled={!!busy} onClick={() => useNav.getState().go("tools", `community:publish:skin:${s.id}`)} title={tx("publishHelp")}>{tx("publish")}</button>
+                  {sendable(s.weapon) && (
+                    <button type="button" className="btn small" aria-expanded={servers === s.id} onClick={() => setServers(servers === s.id ? null : s.id)} title={tx("servers.help")}>{tx("servers.button")}</button>
+                  )}
                   <button
                     type="button"
                     className="btn small danger"
@@ -302,6 +466,7 @@ export default function SkinStudio() {
                     {tx("delete")}
                   </button>
                 </span>
+                {servers === s.id && <ServerList id={s.id} />}
               </li>
             ))}
           </ul>
@@ -313,7 +478,7 @@ export default function SkinStudio() {
           <div className="sks-pick">
             <label className="cs-ctl">
               <span>{tx("weapon")}</span>
-              <select value={weaponId} onChange={(e) => (setWeaponId(e.target.value), setSlot("v"))} aria-label={tx("weapon")}>
+              <select value={weaponId} onChange={(e) => (setWeaponId(e.target.value), setSlot(e.target.value.startsWith("player:") ? "m" : "v"))} aria-label={tx("weapon")}>
                 <optgroup label={tx("stockWeapons")}>
                   {stock.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}
                 </optgroup>
@@ -322,12 +487,21 @@ export default function SkinStudio() {
                     {custom.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}
                   </optgroup>
                 )}
+                {players.length > 0 && (
+                  <optgroup label={tx("playerModels")}>
+                    {players.map((w) => <option key={w.id} value={w.id}>{tx(`team.${w.team ?? "ct"}`, { name: w.label })}</option>)}
+                  </optgroup>
+                )}
+                {hands && (
+                  <optgroup label={tx("handsGroup")}>
+                    <option value={hands.id}>{tx("handsLabel")}</option>
+                  </optgroup>
+                )}
               </select>
             </label>
             <Segmented
               label={tx("model")}
-              values={models.map((m) => m.slot).join(" ")}
-              labels={models.map((m) => tx(`slot.${m.slot}`)).join("|")}
+              options={models.map((m) => [m.slot, tx(`slot.${m.slot}`)] as const)}
               current={model?.slot ?? "v"}
               onPick={(v) => setSlot(v as Slot)}
             />
@@ -344,12 +518,26 @@ export default function SkinStudio() {
                 ) : (
                   <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                     <PreviewBoundary reset={model.path}>
-                      <ModelView item={{ folder: "", path: model.path }} bundle={bundle.data} skin={0} body={[]} anim={null} playing={false} wire={false} camera="skins" textureUrls={urls} />
+                      <ModelView
+                        item={{ folder: "", path: model.path }}
+                        bundle={bundle.data}
+                        skin={0}
+                        body={[]}
+                        anim={null}
+                        playing={false}
+                        wire={false}
+                        camera="skins"
+                        textureUrls={viewUrls}
+                        pickRef={pickRef}
+                        sticker={sel >= 0 && mine[sel] ? { drag: true, onMove: (h) => changeLayer(sel, { point: h.point, normal: h.normal }) } : undefined}
+                        onDropFile={kind === "hands" ? undefined : (f, hit) => void addPicture(f, hit)}
+                        outline={outline}
+                      />
                     </PreviewBoundary>
                   </Suspense>
                 )}
               </div>
-              <p className="muted small-note">{tx("previewNote", { file: model.path })}</p>
+              <p className="muted small-note">{tx("previewNote", { file: model.path })} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}</p>
               <div className="sks-textures" role="listbox" aria-label={tx("textures")}>
                 {info.isPending && <Loading text={tx("readingTextures")} />}
                 {info.isError && <LoadError text={errorText(info.error, tx("couldntOpenModel"))} onRetry={() => info.refetch()} />}
@@ -431,8 +619,37 @@ export default function SkinStudio() {
                 <p className="muted small-note">{tx("partsNote", { count: look.fills.length })}</p>
               </fieldset>
 
+              {kind !== "hands" && (
+                <StickersPanel
+                  layers={mine}
+                  sel={sel}
+                  onSelect={(i) => setSel(i === sel ? -1 : i)}
+                  onChange={changeLayer}
+                  onText={(i, t) => void setText(i, t)}
+                  onShape={setShape}
+                  onRemove={(i) => (setMine((l) => l.filter((_, k) => k !== i)), setSel(-1))}
+                  onMove={(i, by) => {
+                    setMine((l) => {
+                      const n = [...l];
+                      const j = i + by;
+                      if (j < 0 || j >= n.length) return l;
+                      [n[i], n[j]] = [n[j], n[i]];
+                      return n;
+                    });
+                    setSel(i + by);
+                  }}
+                  onAddPicture={(f) => void addPicture(f)}
+                  onAddText={() => void addText()}
+                  onAddShape={(sh) => void addShape(sh)}
+                  spots={spots}
+                  onSpot={(i, w) => void toSpot(i, w)}
+                  maxWidth={maxWidth}
+                  busy={!!busy}
+                />
+              )}
+
               <div className="row sks-wide">
-                <BusyButton className="btn" busy={busy === "all"} disabled={!!busy || isPlain(look)} label={tx("allModels")} busyLabel={tx("busy.all")} onClick={() => void allModels()} />
+                {kind === "weapon" && <BusyButton className="btn" busy={busy === "all"} disabled={!!busy || isPlain(look)} label={tx("allModels")} busyLabel={tx("busy.all")} onClick={() => void allModels()} />}
                 <button type="button" className="btn" disabled={!edit} onClick={() => setLook(plainLook())}>{tx("resetTexture")}</button>
               </div>
 
@@ -466,5 +683,38 @@ export default function SkinStudio() {
         </section>
       </div>
     </div>
+  );
+}
+
+/** A saved skin's servers: send it to one of yours (players download it when they join), or take it off. */
+function ServerList({ id }: { id: string }) {
+  const toast = useToast();
+  const list = useQuery({ queryKey: ["skins", "servers", id], queryFn: () => skinServers(id) });
+  const [busy, setBusy] = useState<string | null>(null);
+  if (list.isPending) return <Loading text={tx("servers.reading")} />;
+  if (list.isError) return <LoadError text={errorText(list.error)} onRetry={() => list.refetch()} />;
+  const all = list.data.servers ?? [];
+  if (!all.length) return <p className="muted small-note">{tx("servers.none")}</p>;
+  const go = async (server: string, remove: boolean, name: string) => {
+    setBusy(server);
+    try {
+      const r = await sendSkin({ id, server, remove });
+      if (r.error) return toast(r.error, true);
+      toast(r.warning ?? tx(remove ? "servers.removed" : "servers.sent", { server: name }), !!r.warning);
+      void list.refetch();
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <ul className="sks-servers" aria-label={tx("servers.button")}>
+      {all.map((v) => (
+        <li key={v.id}>
+          <span>{v.name}</span>
+          <BusyButton className="btn small" busy={busy === v.id} disabled={!!busy} label={tx(v.on ? "servers.remove" : "servers.send")} busyLabel={tx(v.on ? "servers.removing" : "servers.sending")} onClick={() => void go(v.id, v.on, v.name)} />
+        </li>
+      ))}
+      <li className="muted small-note">{tx("servers.note")}</li>
+    </ul>
   );
 }
