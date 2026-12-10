@@ -160,6 +160,7 @@ new const SETTINGS[][SettingData] =
 	{ "bot_stop",           "Freeze bots",      "0 1",                      "No Yes",                              CAT_BOT,    SC_NONE,   "" },
 	{ "gm_autodiff",        "Auto difficulty",  "0 1",                      "Off|On (bots adapt to how you're doing)", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_regulars",        "Bot names",        "1 0",                      "Regulars & clan tags|Classic CZ names", CAT_BOT, SC_GLOBAL, "" },
+	{ "gm_memory",          "Bots remember you", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_churn",           "Players come & go", "0 1 2",                   "Off|Now and then|Busy server",        CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_habits",       "Bots play in character", "1 0",               "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_tilt",         "Bots tilt & panic", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
