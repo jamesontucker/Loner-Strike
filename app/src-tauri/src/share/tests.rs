@@ -472,12 +472,14 @@ fn webhooks_and_user_names_are_private_words() {
 }
 
 #[test]
-fn an_agent_gets_no_count_of_what_was_hidden() {
-    let user = super::render_answer(b"png", 10, 20, 3, "f.png", false);
+fn an_agent_gets_no_picture_and_no_count_of_what_was_hidden() {
+    let user = super::render_answer(b"png", 10, 20, 3, "f.png", "match", false);
     assert_eq!(user["hidden"], json!(3));
-    let agent = super::render_answer(b"png", 10, 20, 3, "f.png", true);
-    assert!(agent.get("hidden").is_none(), "{agent}");
-    assert_eq!((agent["width"].clone(), agent["file"].clone()), (json!(10), json!("f.png")));
+    assert!(user["png"].as_str().is_some_and(|p| !p.is_empty()));
+    assert_eq!(user["file"], json!("f.png"));
+    let agent = super::render_answer(b"png", 10, 20, 3, "f.png", "match", true);
+    // only that it worked, the template and the size: no picture, file name, text or count
+    assert_eq!(agent, json!({"ok": true, "template": "match", "width": 10, "height": 20}));
     let mut h = axum::http::HeaderMap::new();
     assert!(!super::from_agent(&h));
     h.insert(super::AGENT_HEADER, "1".parse().unwrap());
