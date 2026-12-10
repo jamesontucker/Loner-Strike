@@ -1158,7 +1158,7 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         let n = ready_to_start(&mut c, &req.night, how, req.resume)?;
         n.state = "playing".into();
         let n = n.clone();
-        let match_id = night::write_files(&g.dir, &g.data, &c, &n)?;
+        let match_id = night::write_files(Some(&*g), &g.dir, &g.data, &c, &n)?;
         // each clan's plans (not on a tryout: a 2v2 plays as bots do)
         if n.kind != "tryout" {
             let styled = knows::styled(&c, &n);
@@ -1733,7 +1733,7 @@ async fn api_role(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
 
 /// The Career additions' actions (more.rs `act`): rest, gear and looks, the Living world and
 /// events settings, the clan site, claims, cups, transfers, #pickup
-async fn api_more(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<Value>) -> Reply {
+async fn api_more(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<Value>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
@@ -1743,7 +1743,13 @@ async fn api_more(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let r = match more::act(&mut c, &req, now()) {
+        // (the earned looks as Skin Studio skins: needs the game, so not in more::act)
+        let r = if req["do"] == "skins" {
+            game_for(&st, &c).map(|g| looks::sync_skins(&g, &mut c, req["made"].as_array().map(Vec::as_slice).unwrap_or(&[])))
+        } else {
+            more::act(&mut c, &req, now())
+        };
+        let r = match r {
             Ok(r) => r,
             Err(e) => return err(e),
         };
@@ -2584,13 +2590,13 @@ mod tests {
             n.starts = 1;
             let n = n.clone();
             let d = out.join(id);
-            println!("{id}: {}", night::write_files(&d, &d.join("data"), &c, &n).unwrap());
+            println!("{id}: {}", night::write_files(None, &d, &d.join("data"), &c, &n).unwrap());
             // skipped: the bench in your place, nobody playing
             let mut n = n.clone();
             n.how = "skip".into();
             n.starts = 3;
             let d = out.join(format!("{id}-skip"));
-            println!("{id}-skip: {}", night::write_files(&d, &d.join("data"), &c, &n).unwrap());
+            println!("{id}-skip: {}", night::write_files(None, &d, &d.join("data"), &c, &n).unwrap());
         }
     }
 
@@ -2615,7 +2621,7 @@ mod tests {
         let n = c.night("scrim1").unwrap().clone();
         assert_eq!(n.map, "de_dust2_cz");
         let d = out.join("czscrim");
-        let id = night::write_files(&d, &d.join("data"), &c, &n).unwrap();
+        let id = night::write_files(None, &d, &d.join("data"), &c, &n).unwrap();
         let plans = plan_files(&g, &c, &n.map, "bh", "sr");
         println!("{id} plans {}", plans.len());
         if !plans.is_empty() {
@@ -2641,7 +2647,7 @@ mod tests {
         c.night_mut("w1").unwrap().starts = 4;
         let n = c.night("w1").unwrap().clone();
         let d = out.join("w1plans");
-        let id = night::write_files(&d, &d.join("data"), &c, &n).unwrap();
+        let id = night::write_files(None, &d, &d.join("data"), &c, &n).unwrap();
         let plans = plan_files(&g, &c, &n.map, "bh", "ns");
         assert_eq!(plans.len(), 2, "the map's nav and sites were found");
         let ini = d.join("data").join(night::MATCH_FILE);

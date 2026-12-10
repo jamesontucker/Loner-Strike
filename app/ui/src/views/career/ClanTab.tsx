@@ -13,8 +13,10 @@ import { failed, type Fail, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import wall from "./stage-wall.webp";
 import { LOGO_ON_PLAYERS } from "./features";
+import { useNav } from "../../store";
 import "./clan.css";
 import MoreLinks from "./more/Links";
+import { openMore } from "./more/pages";
 
 /** the ways to wear a tag the tab offers (tryouts.rs TAG_STYLES: the mockup's six) */
 export const WEAR = ["[tag]", "tag|", "-=tag=-", "tag.", "{tag}", "~tag~"];
@@ -35,6 +37,9 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
   const [tag, setTag] = useState(c.clan.tag);
   const [style, setStyle] = useState(c.clan.tagStyle || "[tag]");
   const [onPlayers, setOnPlayers] = useState(!!c.clan.logoOnPlayers);
+  // (the patch goes on only with jerseys: bought in the Trophy cabinet, or free in a Custom world)
+  const looks = view.more?.looks;
+  const jerseys = !!looks && (looks.jerseysFree || looks.unlocks.some((l) => l.id === "jerseys" && !l.gone));
   const [state, setState] = useState<"" | "saving" | "saved">("");
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
 
@@ -175,10 +180,29 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
           <span>
             <b>{t("clan2.onPlayers")}</b>
             <span className="clan2-sm">{t(onPlayers ? "clan2.onPlayersOn" : "clan2.onPlayersOff")}</span>
+            {onPlayers && !jerseys && (
+              <span className="clan2-sm clan2-needs" data-needs="jerseys">
+                {t("clan2.needsJerseys")}{" "}
+                {view.more && (
+                  <button type="button" className="btn small" data-more-link="m-cabinet" onClick={() => openMore(openTab as never, "m-cabinet")}>
+                    {t("clan2.openCabinet")}
+                  </button>
+                )}
+              </span>
+            )}
           </span>
           <Switch on={onPlayers} label={t("clan2.onPlayers")} onChange={(v) => (setOnPlayers(v), save({ logoOnPlayers: v }))} />
         </div>
         )}
+        <div className="clan2-skins" data-skin-studio-link="">
+          <span>
+            <b>{t("clan2.skinStudio")}</b>
+            <span className="clan2-sm">{t("clan2.skinStudioText")}</span>
+          </span>
+          <button type="button" className="btn small" onClick={() => useNav.getState().go("tools", "skins")}>
+            {t("clan2.openSkinStudio")}
+          </button>
+        </div>
         <button type="button" className="clan2-rnd" onClick={() => edit(surprise())}>
           {t("clan2.surprise")}
         </button>

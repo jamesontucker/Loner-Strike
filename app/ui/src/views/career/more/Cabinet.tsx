@@ -2,13 +2,19 @@
 // (looks.rs: LAN trophies, cups and rivalry plaques, earned looks), the Former members shelf
 // (personal awards that left with their players), the unlocks list with progress (an engraving at
 // 500 kills), jerseys and the server pack from the fund (do "buy"), and what rivals show.
-// Art: original CSS/SVG. Skin Studio visuals wait on skins-120 (FLAGS.skinStudio).
-import type { ReactNode } from "react";
+// Art: original CSS/SVG. Earned looks become Skin Studio skins (FLAGS.skinStudio: "Make the
+// skins", earnedSkins.ts), and the cabinet has a share card (FLAGS.share: trophy_cabinet).
+import { useState, type ReactNode } from "react";
 import { useT } from "../../../i18n";
-import { BusyButton, useConfirm } from "../../../ui";
+import { ShareButton } from "../../../share/ShareButton";
+import { card } from "../../../share/cards";
+import { useNav } from "../../../store";
+import { cabinetTrophies, clanRef, crestImages } from "../shareCards";
+import { BusyButton, useConfirm, useToast } from "../../../ui";
 import { Crest } from "../art";
 import type { TabProps } from "../tabProps";
 import { useMoreAct } from "./api";
+import { drawEarned, toDelete, toMake, type SkinPlan } from "./earnedSkins";
 import { FLAGS } from "./flags";
 import { Hdr, P, playerName } from "./peopleKit";
 
@@ -149,7 +155,9 @@ function Fig({ art, title, sub, lock }: { art: ReactNode; title: string; sub?: s
 export default function Cabinet({ view, setView }: TabProps) {
   const { t } = useT("career");
   const ask = useConfirm();
+  const toast = useToast();
   const { act, busy } = useMoreAct(view, setView);
+  const [drawing, setDrawing] = useState(false);
   const c = view.career;
   const m = view.more;
   if (!m) return <section className="mp mp-box mp-off" data-more="Cabinet">{t(P("notHere"))}</section>;
@@ -164,6 +172,41 @@ export default function Cabinet({ view, setView }: TabProps) {
   const has = (id: string) => live.some((l) => l.id === id);
   const jerseys = has("jerseys") || lk.jerseysFree;
   const pack = has("serverPack");
+  // (a trophy's name on the share card)
+  const trophyName = (l: Look) => {
+    switch (l.kind) {
+      case "lan_gold":
+      case "lan_silver":
+        return String(l.args?.name ?? t(P("cab.lanName")));
+      case "mvp_trim":
+        return t(P("cab.mvp"), { name: name(l.who) });
+      case "gun_engrave":
+        return t(P("cab.engraved"), { name: String(l.args?.name ?? name(l.who)), gun: gunName(l.args?.gun) });
+      case "clutch_decal":
+        return t(P("cab.clutch"), { name: name(l.who) });
+      default:
+        return l.args?.kind === "cup" || l.args?.kind === "cupFinal" ? String(l.args?.name ?? "") : `${t(P("cab.milestone"))}: ${String(l.args?.vsName ?? "")}`;
+    }
+  };
+  // the earned looks still to make into Skin Studio skins (or to delete: gone)
+  const plan = (lk.skins ?? []) as SkinPlan[];
+  const pendingSkins = toMake(plan).length + toDelete(plan).length;
+  const makeSkins = async () => {
+    setDrawing(true);
+    let made: Awaited<ReturnType<typeof drawEarned>>;
+    try {
+      made = await drawEarned(plan, c.clan);
+    } catch {
+      setDrawing(false);
+      return toast(t(P("cab.skinsFailed")), true);
+    }
+    setDrawing(false);
+    act({ do: "skins", made }, "more:skins", t(P("cab.making")), (r) => {
+      const d = (r.did ?? {}) as { made?: number; deleted?: number; failed?: { error?: string }[] };
+      if (d.failed?.length) toast(t(P("cab.skinsSome"), { n: d.failed.length, why: String(d.failed[0].error ?? "") }), true);
+      else toast(t(P("cab.skinsDone"), { n: d.made ?? 0 }));
+    });
+  };
   const buy = async (what: "jerseys" | "serverPack", cost: number) => {
     if (!(await ask(t(P(`cab.confirm.${what}`), { cost }), { ok: t(P("gear.buyOk"), { cost }) }))) return;
     act({ do: "buy", what }, `more:buy:${what}`, t(P("buying")));
@@ -197,7 +240,9 @@ export default function Cabinet({ view, setView }: TabProps) {
   return (
     <div className="mp mp-cabinet" data-more="Cabinet">
       <Defs />
-      <Hdr title={t(P("cab.title"))} sub={t(P(FLAGS.skinStudio ? "cab.subSkins" : "cab.sub"))} />
+      <Hdr title={t(P("cab.title"))} sub={t(P(FLAGS.skinStudio ? "cab.subSkins" : "cab.sub"))}>
+        {FLAGS.share && <ShareButton card={async () => card("trophy_cabinet", { clan: clanRef(c.clan), trophies: cabinetTrophies(live, (l) => trophyName(l as Look)), stats: [[t(P("cab.u.earnedCount")), live.length]] }, { images: await crestImages(c.clan) })} />}
+      </Hdr>
       <div className="mp-g2">
         <div className="mp-cab">
           <div className="inner">
@@ -306,6 +351,16 @@ export default function Cabinet({ view, setView }: TabProps) {
                 <li className="lk" data-skin-studio="later">
                   <span className="ic">◌</span>
                   <span><b>{t(P("cab.u.skins"))}</b><small>{t(P("cab.u.skinsText"))}</small></span>
+                </li>
+              )}
+              {FLAGS.skinStudio && (
+                <li data-skin-studio="on">
+                  <span className="ic">◌</span>
+                  <span><b>{t(P("cab.u.skins"))}</b><small>{pendingSkins ? t(P("cab.u.skinsToMake"), { n: pendingSkins }) : t(P("cab.u.skinsMade"))}</small></span>
+                  <span className="mp-row-btns">
+                    {pendingSkins > 0 && <BusyButton className="btn" busy={drawing || busy("more:skins")} label={t(P("cab.makeSkins"))} busyLabel={t(P("cab.making"))} onClick={() => void makeSkins()} />}
+                    <button type="button" className="btn" onClick={() => useNav.getState().go("tools", "skins")}>{t(P("cab.openSkins"))}</button>
+                  </span>
                 </li>
               )}
             </ul>

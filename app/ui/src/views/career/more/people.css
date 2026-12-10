@@ -240,3 +240,6 @@
   .mp-nc .mp-preset { grid-template-columns: minmax(0, 1fr); }
 }
 .mp-inline-crest { display: inline-block; vertical-align: -5px; }
+
+/* the Trophy cabinet's Skin Studio row: Make the skins, Open Skin Studio */
+.mp-row-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }

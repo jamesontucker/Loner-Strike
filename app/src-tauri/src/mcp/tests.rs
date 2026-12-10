@@ -1341,7 +1341,7 @@ fn every_route_has_an_explicit_policy() {
     }
     assert_eq!(routes::policy("POST", "/api/tools/editor/assets/copy", &json!({"to": "project"})), routes::Policy::Change);
     // the Career additions: spending, deleting and acting on other clans asks
-    for d in ["buy", "siteDelete", "cupJoin", "poach", "claimThem", "nonsense"] {
+    for d in ["buy", "siteDelete", "cupJoin", "poach", "claimThem", "skins", "nonsense"] {
         assert!(matches!(routes::policy("POST", "/api/career/x1/more", &json!({"do": d})), routes::Policy::Ask(_)), "{d}");
     }
     for d in ["rest", "restInstead", "world", "site"] {
@@ -1862,7 +1862,7 @@ impl Handlers {
 /// by one: their source has no struct to check against.
 const BY_HAND: &[(&str, &[&str])] = &[
     ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
-    ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data"]),
+    ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
     ("/api/gb/install", &["mod", "file", "section"]),
     ("/api/gb/uninstall", &["mod", "section"]),

@@ -11,6 +11,9 @@ import "./league-more.css";
 import { useMoreAct } from "./api";
 import { kindOf, more, whenText } from "./leagueKit";
 import type { Cup as CupData, CupGame } from "./types-league";
+import { ShareButton } from "../../../share/ShareButton";
+import { card } from "../../../share/cards";
+import { FLAGS } from "./flags";
 
 type Slot = { a: string; b: string; sa?: number; sb?: number; win?: string };
 
@@ -54,6 +57,18 @@ export default function Cup({ view, setView, openTab }: TabProps) {
         </div>
         {showing && (
           <div className="lg-tags">
+            {FLAGS.share && showing.state !== "offer" && (
+              <ShareButton
+                card={() =>
+                  card("cup_bracket", {
+                    cup: showing.name,
+                    sub: placeLine || undefined,
+                    champion: showing.state === "done" && showing.winner ? clanName(c, showing.winner) : undefined,
+                    rounds: bracket(showing).map((round) => round.map((g) => ({ a: g.a ? clanName(c, g.a) : "", b: g.b ? clanName(c, g.b) : "", sa: g.sa, sb: g.sb }))),
+                  })
+                }
+              />
+            )}
             <span className="lg-tag">{showing.state === "offer" ? t("moreLeague.cup.entry", { n: showing.entry }) : t("moreLeague.cup.entryPaid", { n: showing.entry })}</span>
             <span className="lg-tag ok">{t("moreLeague.cup.prizeTag", { n: showing.prize })}</span>
           </div>

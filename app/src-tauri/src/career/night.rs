@@ -253,8 +253,9 @@ pub fn server_title(c: &Career, n: &Night) -> String {
 }
 
 /// Writes tonight's files into the game (`dir` the game folder, `data` its gamemodes data folder)
-/// and clears the last night's result. Returns the match id.
-pub fn write_files(dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<String, String> {
+/// and clears the last night's result. Returns the match id. With the Game (a real night, not a
+/// test), the clans whose logo goes on their players get their patched models (clan_models).
+pub fn write_files(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<String, String> {
     let id = match_id(c, n);
     let [home, away] = lineup(c, n);
     // (someone back for revenge plays his old clan fired up: kick.rs)
@@ -272,45 +273,63 @@ pub fn write_files(dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<Str
     }
     crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all).as_bytes()).map_err(fail)?;
     crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini(c, &all).as_bytes()).map_err(fail)?;
-    // TODO(skins-120): the clans' logos on their player models (clan_models below). To switch
-    // on once skins-120 is merged: give write_files the Game (its callers have it from game_for),
-    // uncomment clan_models, and replace the match_ini line with:
-    //   let ini = match_ini(c, n, &id) + &clan_models(g, c, n, &[dir]).join("\r\n") + "\r\n";
-    // Off until then: logoOnPlayers is saved and the crest PNGs are written.
-    crate::sys::write_atomic(&data.join(MATCH_FILE), match_ini(c, n, &id).as_bytes()).map_err(fail)?;
+    // (the clans' logos on their player models: gm_scrim reads "models<team>=" in plugin_precache)
+    let mut ini = match_ini(c, n, &id);
+    if let Some(g) = g {
+        for l in clan_models(g, c, n, &[dir]) {
+            ini.push_str(&l);
+            ini.push_str("\r\n");
+        }
+    }
+    crate::sys::write_atomic(&data.join(MATCH_FILE), ini.as_bytes()).map_err(fail)?;
     Ok(id)
 }
 
-// ---- the clans' logos on their players (switch on when skins-120 is merged) ----------------
+// ---- the clans' logos on their players (the Skin Studio's patched models) ------------------
 //
-// The Skin Studio's API (app/src-tauri/src/tools/playerskins.rs, skins-120 35d9c65b6):
-//   write_clan_model(g, tag, model, logo_png, spot, game_dirs) -> Result<model name, String>
-//   (nothing written on an error: the clan plays in the stock model), clan_model_name(tag, model)
-//   = "lsc"+tag+model (tag 1-8 of [a-z0-9]), CT_MODELS / T_MODELS (spetsnaz, militia: CZ only).
-// One CT and one T model per clan whose logo goes on its players (clan.rs night_crests: yours
-// when logoOnPlayers is on; TODO(career-more): also gated by looks::jersey_patch(c)), as
+// tools/playerskins.rs write_clan_model(g, tag, model, logo_png, spot, game_dirs) writes
+// models/player/lsc<tag><model>/ into the game (nothing on an error: the clan plays in the stock
+// model). One CT and one T model per clan whose logo goes on its players (clan.rs night_crests:
+// yours when logoOnPlayers is on and your five wear jerseys, looks::jersey_patch), as
 // career_match.ini lines gm_scrim reads in plugin_precache: "models<team>=<ct model>,<t model>".
-//
-// /// career_match.ini's model lines: per clan tonight (team 0 yours, 1 theirs), its CT and T models
-// pub fn clan_models(g: &crate::game::Game, c: &Career, n: &Night, game_dirs: &[&Path]) -> Vec<String> {
-//     use crate::tools::playerskins::{write_clan_model, PatchSpot, CT_MODELS, T_MODELS};
-//     let cz = c.game == "czero";
-//     let stock = |list: &[&'static str], seed: &str| {
-//         let ok: Vec<&str> = list.iter().copied().filter(|m| cz || !matches!(*m, "spetsnaz" | "militia")).collect();
-//         ok[seed.bytes().fold(0usize, |h, b| h.wrapping_mul(31).wrapping_add(b as usize)) % ok.len()]
-//     };
-//     let mut out = Vec::new();
-//     for (t, clan) in [&c.clan.id, &n.vs].into_iter().enumerate() {
-//         let Some((_, tag, png)) = super::clan::night_crests(c, &super::save::dir(&c.id), &[clan]).pop() else { continue };
-//         let Ok(png) = std::fs::read(&png) else { continue };
-//         let tag: String = tag.to_lowercase().chars().filter(|ch| ch.is_ascii_alphanumeric()).take(8).collect();
-//         let ct = write_clan_model(g, &tag, stock(CT_MODELS, clan), &png, PatchSpot::Chest, game_dirs);
-//         let tt = write_clan_model(g, &tag, stock(T_MODELS, clan), &png, PatchSpot::Chest, game_dirs);
-//         // (a side that failed plays the stock model: an empty name)
-//         out.push(format!("models{t}={},{}", ct.unwrap_or_default(), tt.unwrap_or_default()));
-//     }
-//     out
-// }
+// gm_scrim precaches only models that are there and sets them on each spawn by clan and side.
+
+/// career_match.ini's model lines: per clan tonight (team 0 yours, 1 theirs), its CT and T models
+pub fn clan_models(g: &crate::game::Game, c: &Career, n: &Night, game_dirs: &[&Path]) -> Vec<String> {
+    use crate::tools::playerskins::{write_clan_model, PatchSpot};
+    model_lines(c, n, &super::save::dir(&c.id), |tag, model, png| write_clan_model(g, tag, model, png, PatchSpot::Chest, game_dirs))
+}
+
+/// The stock model a clan wears on a side: one of the game's (Condition Zero adds spetsnaz and
+/// militia), the same for a clan every night
+pub fn clan_stock_model(c: &Career, side: &[&'static str], clan: &str) -> &'static str {
+    let cz = c.game == "czero";
+    let ok: Vec<&'static str> = side.iter().copied().filter(|m| cz || !matches!(*m, "spetsnaz" | "militia")).collect();
+    ok[clan.bytes().fold(0usize, |h, b| h.wrapping_mul(31).wrapping_add(b as usize)) % ok.len()]
+}
+
+/// model_lines with the model writer handed in (`write(tag, stock model, crest png)` -> the
+/// patched model's name): a side that failed plays the stock model (an empty name), a clan with
+/// both failed gets no line
+pub fn model_lines(c: &Career, n: &Night, career_dir: &Path, mut write: impl FnMut(&str, &str, &[u8]) -> Result<String, String>) -> Vec<String> {
+    use crate::tools::playerskins::{CT_MODELS, T_MODELS};
+    let mut out = Vec::new();
+    for (t, clan) in [&c.clan.id, &n.vs].into_iter().enumerate() {
+        let Some((_, tag, png)) = super::clan::night_crests(c, career_dir, &[clan.as_str()]).pop() else { continue };
+        let Ok(png) = std::fs::read(&png) else { continue };
+        let tag: String = tag.to_lowercase().chars().filter(|ch| ch.is_ascii_alphanumeric()).take(8).collect();
+        if tag.is_empty() {
+            continue;
+        }
+        let ct = write(&tag, clan_stock_model(c, CT_MODELS, clan), &png).unwrap_or_default();
+        let tt = write(&tag, clan_stock_model(c, T_MODELS, clan), &png).unwrap_or_default();
+        if ct.is_empty() && tt.is_empty() {
+            continue;
+        }
+        out.push(format!("models{t}={ct},{tt}"));
+    }
+    out
+}
 
 /// The night's result from career_result.json's text, when it's this night's and complete.
 /// Names become the players' ids (the person, whoever they played as, is "you").
@@ -582,11 +601,46 @@ mod tests {
         let data = d.join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).unwrap();
         std::fs::write(data.join(RESULT_FILE), "old").unwrap();
-        let id = write_files(&d, &data, &c, n).unwrap();
+        let id = write_files(None, &d, &data, &c, n).unwrap();
         assert_eq!(id, "c_test_w1_0", "only what the command line keeps whole");
         assert!(!data.join(RESULT_FILE).exists(), "last night's result goes");
         assert!(d.join(PROFILE).is_file() && data.join(PEOPLE_FILE).is_file());
         assert!(std::fs::read_to_string(data.join(MATCH_FILE)).unwrap().contains(&format!("bots1={}\r\n", lineup(&c, n)[1].iter().map(|p| super::super::clan::game_name(&c, p)).collect::<Vec<_>>().join(","))));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn clan_models_go_in_the_match_ini() {
+        use crate::tools::playerskins::{CT_MODELS, T_MODELS};
+        let mut c = career();
+        let n = c.night("w1").unwrap().clone();
+        let d = std::env::temp_dir().join(format!("ls-career-models-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(super::super::clan::crest_dir(&d)).unwrap();
+        std::fs::write(super::super::clan::crest_dir(&d).join(format!("{}.png", c.clan.id)), b"crest").unwrap();
+        let named = |tag: &str, m: &str, png: &[u8]| -> Result<String, String> {
+            assert_eq!(png, b"crest");
+            Ok(format!("lsc{tag}{m}"))
+        };
+        // the switch off, or on without jerseys: stock models, no lines
+        assert!(model_lines(&c, &n, &d, named).is_empty());
+        super::super::clan::set(&mut c, &serde_json::json!({"logoOnPlayers": true})).unwrap();
+        assert!(model_lines(&c, &n, &d, named).is_empty(), "the logo on your players needs jerseys");
+        super::super::looks::earn(&mut c, "jerseys", "jersey_patch", "", serde_json::json!({}));
+        let lines = model_lines(&c, &n, &d, named);
+        assert_eq!(lines.len(), 1, "yours only: {lines:?}");
+        let (ct, t) = lines[0].strip_prefix("models0=").unwrap().split_once(',').unwrap();
+        let tag: String = c.clan.tag.to_lowercase().chars().filter(|ch| ch.is_ascii_alphanumeric()).collect();
+        assert!(CT_MODELS.iter().any(|m| ct == format!("lsc{tag}{m}")) && T_MODELS.iter().any(|m| t == format!("lsc{tag}{m}")), "{lines:?}");
+        assert!(!ct.ends_with("spetsnaz") && !t.ends_with("militia"), "Counter-Strike 1.6 has no Condition Zero models");
+        assert_eq!(model_lines(&c, &n, &d, named), lines, "the same models every night");
+        // a side that failed plays the stock model; both failed: no line
+        let half = model_lines(&c, &n, &d, |tag, m, _| if CT_MODELS.contains(&m) { Err("no".into()) } else { Ok(format!("lsc{tag}{m}")) });
+        assert_eq!(half, [format!("models0=,{t}")]);
+        assert!(model_lines(&c, &n, &d, |_, _, _| Err("no".into())).is_empty());
+        // gm_scrim's line format, after the rest of the file
+        let ini = match_ini(&c, &n, "x") + &lines.join("\r\n") + "\r\n";
+        assert!(ini.contains("\r\nbots1=") && ini.ends_with(&format!("\r\nmodels0={ct},{t}\r\n")));
         let _ = std::fs::remove_dir_all(&d);
     }
 

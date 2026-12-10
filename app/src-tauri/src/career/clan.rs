@@ -204,19 +204,18 @@ pub fn who<'a>(c: &Career, known: &[&'a Player], name: &str) -> Option<&'a Playe
 // ---- the hooks for what other branches add ------------------------------------------------
 
 /// The crest pictures a Career night hands on: per clan playing tonight, (clan id, its tag, the
-/// crest PNG), for the clans whose logo goes on their players (yours when logoOnPlayers is on).
+/// crest PNG), for the clans whose logo goes on their players: yours when logoOnPlayers is on
+/// and your five wear jerseys (looks::jersey_patch: bought, or free in a Custom world). night.rs
+/// write_files puts them on the clan's player models (clan_models, the Skin Studio's
+/// write_clan_model) and gm_scrim precaches and sets them ("models0=" in career_match.ini).
 ///
-/// TODO(skins-120): once the Skin Studio's write_clan_model(game, tag, model, logo_png,
-/// PatchSpot, game_dirs) is merged, night.rs write_files calls it for each of these (one model
-/// per clan and side), and gm_scrim precaches and sets the models (a "models0=/models1=" line in
-/// career_match.ini). Not called yet: that commit isn't on this branch.
-///
-/// TODO(community-120): the bot spray pool (commit 0fbba0ec0 "Bot spray pool", not merged here)
-/// takes a picture per bot: a clan's bots get crest_file(dir, clan) for their spray.
+/// (Bot sprays: the bot spray pool, botsprays.rs, is one list for the whole server that every bot
+/// sprays from, with no picture per bot or clan, and a change only takes effect on the next map.
+/// A clan's bots spraying its crest needs a per-bot spray in gm_humanbots first; not wired.)
 pub fn night_crests(c: &Career, career_dir: &Path, clans: &[&str]) -> Vec<(String, String, PathBuf)> {
     clans
         .iter()
-        .filter(|id| **id == c.clan.id && logo_on_players(c))
+        .filter(|id| **id == c.clan.id && logo_on_players(c) && super::looks::jersey_patch(c))
         .filter_map(|id| crest_file(career_dir, id).map(|f| (id.to_string(), c.clan.tag.clone(), f)))
         .collect()
 }
@@ -345,6 +344,8 @@ mod tests {
         assert!(night_crests(&c, &dir, &[&me]).is_empty());
         let mut on = c.clone();
         set(&mut on, &json!({"logoOnPlayers": true})).unwrap();
+        assert!(night_crests(&on, &dir, &[&me]).is_empty(), "and only with jerseys");
+        super::super::looks::earn(&mut on, "jerseys", "jersey_patch", "", json!({}));
         assert_eq!(night_crests(&on, &dir, &[&me, &c.others[0].id]).len(), 1);
         let _ = std::fs::remove_dir_all(&dir);
     }

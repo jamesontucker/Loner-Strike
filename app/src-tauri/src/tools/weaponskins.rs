@@ -526,7 +526,7 @@ pub fn valid_id(id: &str) -> bool {
     !id.is_empty() && id.len() <= 64 && id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_')
 }
 
-pub(super) fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, String> {
+pub(crate) fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, String> {
     if !valid_id(id) {
         return Err("That isn't a saved skin.".into());
     }
@@ -656,12 +656,12 @@ pub fn check_skin(v: &Value) -> Result<Value, String> {
     // made by Career (an earned look): kept as a label
     if let Some(e) = v["earned"].as_object() {
         let txt = |k: &str| -> String { e.get(k).and_then(|x| x.as_str()).unwrap_or("").chars().filter(|c| !c.is_control()).take(80).collect() };
-        out["earned"] = json!({"source": txt("source"), "unlock": txt("unlock"), "label": txt("label")});
+        out["earned"] = json!({"source": txt("source"), "unlock": txt("unlock"), "label": txt("label"), "career": txt("career")});
     }
     Ok(out)
 }
 
-pub(super) fn read_skin(path: &Path) -> Result<Value, String> {
+pub(crate) fn read_skin(path: &Path) -> Result<Value, String> {
     let bytes = goldsrc::read_capped(path, "skin file", MAX_SKIN).map_err(|e| e.to_string())?;
     let v: Value = serde_json::from_slice(&bytes).map_err(|_| "That skin file is damaged.".to_string())?;
     check_skin(&v)

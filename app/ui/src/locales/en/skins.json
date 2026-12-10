@@ -188,5 +188,10 @@
     "sent": "Sent to {{server}}. It loads from the next map.",
     "removed": "Taken off {{server}} from the next map.",
     "note": "On a server the skin goes in under its own name. Players download it when they join (and from FastDL when it's set up). A weapon skin is for everyone; a player model is for its team."
+  },
+  "shareKind": "{{weapon}} skin",
+  "shareFacts": {
+    "textures": "Textures changed",
+    "stickers": "Stickers"
   }
 }

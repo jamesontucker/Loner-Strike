@@ -10,6 +10,10 @@ import "../week.css";
 import "./league-more.css";
 import { ClanLink, nightKind, postText } from "./leagueKit";
 import type { Rival } from "./types-league";
+import { ShareButton } from "../../../share/ShareButton";
+import { card } from "../../../share/cards";
+import { clanRef, crestImages } from "../shareCards";
+import { FLAGS } from "./flags";
 
 /** how a rivalry stands now: "grudge", "derby", "rivals", "friendly", "quiet" */
 export function rivalWord(r: Rival) {
@@ -111,6 +115,27 @@ function Focus({ r, view, openTab, looks }: { r: Rival; view: TabProps["view"]; 
           <b><ClanLink c={c} id={r.clan} openTab={openTab}>{r.name}</ClanLink></b>
         </div>
       </div>
+      {FLAGS.share && (
+        <div className="wk-row lg-mt8" style={{ justifyContent: "center" }}>
+          <ShareButton
+            card={async () => {
+              const last = [...c.nights].reverse().find((n) => n.state === "done" && n.vs === r.clan && n.result?.score);
+              return card(
+                "rivalry",
+                {
+                  title: t(`moreLeague.rivals.word.${rivalWord(r)}`),
+                  clan: clanRef(c.clan),
+                  rival: clanRef(them ?? { name: r.name, tag: "" }),
+                  head_to_head: `${r.w}-${r.l}`,
+                  label: t("moreLeague.rivals.h2h"),
+                  ...(last?.result ? { result: { score_a: last.result.score[0], score_b: last.result.score[1] }, map: last.map } : {}),
+                },
+                { images: await crestImages(c.clan, them) },
+              );
+            }}
+          />
+        </div>
+      )}
       {(label || next || looks?.champion || looks?.jersey || looks?.sponsor) && (
         <div className="wk-row lg-mt8" style={{ justifyContent: "center" }}>
           {(label || next) && (

@@ -407,6 +407,8 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     let mut c: Career = serde_json::from_value(v["career"].clone()).map_err(|_| bad())?;
     c.id = id.into();
     sanitize_clans(&mut c);
+    // (skin ids are this computer's Skin Studio skins: never taken from a file)
+    super::looks::strip_skin_ids(&mut c);
     // (a night that was on when it was saved isn't on here)
     for n in c.nights.iter_mut().filter(|n| n.state == "playing" || n.state == "simulating") {
         n.state = "stopped".into();

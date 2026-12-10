@@ -13,6 +13,10 @@ import type { TabProps } from "../tabProps";
 import { clanName } from "../weekKit";
 import { useMoreAct } from "./api";
 import { absWeek, Hdr, P, Question, seasonWeek } from "./peopleKit";
+import { ShareButton } from "../../../share/ShareButton";
+import { card } from "../../../share/cards";
+import { clanOf, clanRef, crestImages } from "../shareCards";
+import { FLAGS } from "./flags";
 
 type Log = { who?: string; name?: string; from?: string; stayed?: boolean; choice?: number; approach?: string; clan?: string; quiet?: boolean; answer?: string };
 type Offer = { who?: string; name?: string; from?: string; them?: string; fee?: number; pay?: number; week?: number };
@@ -170,15 +174,31 @@ export default function Transfers({ view, setView }: TabProps) {
           <h3 className="mp-mt">{t(P("tx.moves"))}</h3>
           {log.length ? (
             <table className="mp-tbl mp-mt8" data-moves>
-              <thead><tr><th>{t(P("tx.cols.player"))}</th><th>{t(P("tx.cols.from"))}</th><th>{t(P("tx.cols.to"))}</th></tr></thead>
+              <thead><tr><th>{t(P("tx.cols.player"))}</th><th>{t(P("tx.cols.from"))}</th><th>{t(P("tx.cols.to"))}</th>{FLAGS.share && <th><span className="sr-only">{t(P("tx.cols.share"))}</span></th>}</tr></thead>
               <tbody>
-                {log.map((l, i) =>
-                  l.approach ? (
-                    <tr key={i}><td>{l.name}</td><td>{clanName(c, l.clan ?? "")}</td><td className={l.answer === "yes" ? "mp-ok" : "mp-dim"}>{t(P(`tx.moveAnswers.${l.answer ?? "no"}`))}</td></tr>
+                {log.map((l, i) => {
+                  // (a real move: a player who said yes, or your star who left)
+                  const move = l.approach ? (l.answer === "yes" ? { kind: "signed", from: l.clan ?? "", to: c.clan.id } : null) : !l.stayed ? { kind: "poached", from: c.clan.id, to: l.from ?? "" } : null;
+                  const share = FLAGS.share && (
+                    <td>
+                      {move && (
+                        <ShareButton
+                          card={async () => {
+                            const from = clanOf(c, move.from) ?? { id: move.from, name: clanName(c, move.from), tag: "", region: "" };
+                            const to = clanOf(c, move.to) ?? { id: move.to, name: clanName(c, move.to), tag: "", region: "" };
+                            const imgs = await crestImages(from, to);
+                            return card("transfer", { kind: move.kind, player: String(l.name ?? ""), from: clanRef(from), to: clanRef(to) }, { images: imgs });
+                          }}
+                        />
+                      )}
+                    </td>
+                  );
+                  return l.approach ? (
+                    <tr key={i}><td>{l.name}</td><td>{clanName(c, l.clan ?? "")}</td><td className={l.answer === "yes" ? "mp-ok" : "mp-dim"}>{t(P(`tx.moveAnswers.${l.answer ?? "no"}`))}</td>{share}</tr>
                   ) : (
-                    <tr key={i}><td>{l.name}</td><td>{c.clan.name}</td><td className={l.stayed ? "mp-dim" : ""}>{l.stayed ? t(P("tx.stayed"), { clan: clanName(c, l.from ?? "") }) : clanName(c, l.from ?? "")}</td></tr>
-                  ),
-                )}
+                    <tr key={i}><td>{l.name}</td><td>{c.clan.name}</td><td className={l.stayed ? "mp-dim" : ""}>{l.stayed ? t(P("tx.stayed"), { clan: clanName(c, l.from ?? "") }) : clanName(c, l.from ?? "")}</td>{share}</tr>
+                  );
+                })}
               </tbody>
             </table>
           ) : (

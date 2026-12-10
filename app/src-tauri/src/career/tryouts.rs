@@ -457,7 +457,7 @@ mod tests {
         c.night_mut(&id).unwrap().starts = 1;
         let n = c.night(&id).unwrap().clone();
         let d = out.join("tryout");
-        println!("{}", super::super::night::write_files(&d, &d.join("data"), &c, &n).unwrap());
+        println!("{}", super::super::night::write_files(None, &d, &d.join("data"), &c, &n).unwrap());
     }
 
     #[test]
