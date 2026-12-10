@@ -34,6 +34,8 @@ book t gun name=Webster 3/2 fast upper split
 book t pistol name=Webster pistol 1-3-1 fast upper
 book t gun name=Webster upper rush
 book t gun name=mousesports inner tactic
+book t gun name=zEx outside man, split upper
+book t gun name=GX save ramp rush
 book ct order
 book ct pistol name=NoA pistol 3 ramp
 book ct pistol name=CSS pistol
@@ -59,6 +61,8 @@ book ct pistol name=Webster pistol flexible
 book ct gun name=Rival 2 ramp 2 upper outside colt
 book ct gun name=Eco outside squeeze
 book ct gun name=Eco UK lobby flash
+book ct pistol name=zEx pistol: ramp stack, retake upper
+book ct gun name=GG rafters AWP watches outside
 plan t when=pistol often=often src=NoA era=2007 conf=well id=nuke-t1 name=NoA pistol upper
 group 1 job=flank name=Hut flash then heaven
 stop -2600 -900 -414
@@ -2196,3 +2200,221 @@ stop 350 250 -417
 stop 150 -300 -416
 stop -120 -600 -416 do=hold on=contact
 post 150 -300 -416
+plan t often=rarely src=GX era=2003 conf=well id=p4-mp-gx-nuke-t ref=GF-5263 name=GX wait outside for a pick
+group 3 for=bomb name=Mid choke outside upper
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=70
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+post 600 -1150 -416
+group 2 name=Lobby
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=70
+stop 240 -775 -416
+stop 680 -775 -416
+post 680 -775 -416
+plan t when=broke buy=save src=GX era=2003 conf=well id=p4-mp-gx-nuke-save ref=GF-5263 name=GX save ramp rush
+group 5 for=bomb name=Quick ramp rush
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 throw=flash
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 650 -900 -768
+post 650 -900 -768
+post 450 -650 -768
+plan t src=TEC era=2003 conf=well id=p4-mp-tec-nuke-t ref=GF-5266 name=TEC outside, vents to lower
+group 4 for=bomb name=Rush outside, drop down the vents
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 throw=smoke
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 380 -1350 -416
+stop 650 -900 -768
+post 650 -900 -768
+post 1225 -980 -752
+group 1 for=lurk name=Lobby flank
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=50
+post -250 -950 -416
+plan t deadline=85 src=4Kings era=2003 conf=well id=p4-mp-4k-nuke-t ref=GF-5267 name=4K outside, ramp, then upper
+group 2 for=bomb name=Outside first
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=40
+stop 950 -1900 -416
+stop 1100 -1650 -416 do=wait until=60
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416
+post 680 -775 -416
+post 600 -1150 -416
+group 3 name=Hard at ramp, then back up
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 throw=flash,he
+stop 350 250 -417 do=hold until=45
+stop 150 -300 -416
+stop -120 -600 -416
+stop -250 -950 -416 do=wait until=60
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 850 -850 -416
+plan t often=often src=zEx era=2003 conf=well id=p4-mp-zex-nuke-t ref=GF-5269 name=zEx outside man, split upper
+group 1 name=Outside, rushes into the site
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416
+stop 950 -1900 -416
+stop 1100 -1650 -416 do=wait
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416
+post 600 -1150 -416
+group 2 for=bomb name=Hut
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait throw=flash
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+group 2 name=Squeaky
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait throw=flash
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 850 -850 -416
+plan t when=broke buy=save often=rarely src=TEC era=2003 conf=well id=p4-mp-tec-save ref=GF-5266 name=TEC save: stack in spawn
+group 5 gun=save name=Stack in spawn
+stop -2600 -900 -414
+stop -2700 -650 -416 do=hold
+post -2700 -650 -416
+plan ct src=GX era=2003 conf=well id=p4-mp-gx-nuke-ct ref=GF-5263 name=GX ramp hold, AWP outside
+group 1 for=anchor need=1 name=Method: ramp room
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 1 for=awp gun=awp name=Kye: AWP outside
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+group 2 name=Upper
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 do=hold on=contact
+post 600 -1150 -416
+group 1 name=Rafters
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+plan ct src=GG era=2003 conf=well id=p4-mp-gg-nuke-ct ref=GF-5264 name=GG rafters AWP watches outside
+group 2 for=anchor name=Oligan Orgy: ramp room
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 1 for=awp gun=awp name=Sniper: AWP above the ladder
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+group 2 name=Mayers Subaru: upper, hut, door, outside entrance
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 do=hold on=contact
+post 600 -1150 -416
+post 850 -850 -416
+plan ct src=4Kings era=2003 conf=well id=p4-mp-4k-nuke-ct ref=GF-5267 name=4K rafters, ramp, outside joins upper
+group 1 for=anchor name=Mangiacapra: rafters
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact throw=flash
+post 1060 -950 -88
+group 1 name=Harriman: ramp room
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact throw=he
+post 525 -250 -641
+group 1 for=rotator name=Migotti: outside, joins upper
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold until=35 on=contact
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416 do=hold on=contact
+post 600 -1150 -416
+group 2 name=Upper and ramp support
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 do=hold on=contact
+post 680 -775 -416
+plan ct when=pistol src=zEx era=2003 conf=well id=p4-mp-zex-nuke-ct ref=GF-5269 name=zEx pistol: ramp stack, retake upper
+if contact at=680,-775,-416 name=zEx: retake upper
+group 4 name=Stack ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 1 name=Outside spot
+stop 3200 -500 -352
+stop 1700 -1500 -416 do=hold on=contact
+post 750 -1600 -416
+plan ct often=never src=zEx era=2003 conf=well id=p4-mp-zex-nuke-rt ref=GF-5269 name=zEx: retake upper
+group 3 job=flank name=Ramp up through radio and the lobby
+stop 350 250 -417
+stop 150 -300 -416
+stop -120 -600 -416
+stop -250 -950 -416 do=wait throw=flash
+stop 240 -775 -416
+stop 680 -775 -416
+post 680 -775 -416
+group 2 name=Up the ladder
+stop 350 250 -417
+stop 1100 -50 -416
+stop 3200 -500 -352
+stop 1060 -950 -88 do=wait throw=flash
+stop 850 -850 -416
+stop 680 -775 -416
+post 850 -850 -416
+plan ct often=rarely src=Team9 era=2003 conf=well id=p4-mp-t9-nuke-ct ref=GF-5271 name=Team9 four-man ramp rush
+group 4 name=Ramp room rush
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416 throw=flash,he
+stop -120 -600 -416 do=hold until=30 on=contact
+stop 150 -300 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 1 for=anchor need=1 name=Vesslan: above the ladder
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
