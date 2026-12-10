@@ -54,7 +54,7 @@ Expect compile fixes on the first PC build (borrow details in site::push, rest t
   old "cheat" pick removed (accuse.rs replaces it).
 - cups.rs, transfers.rs, pickup.rs written with tests. Roster max 8 (tryouts::MAX 7 besides you, Custom 11, full()/full_msg()).
 - looks.rs: personal awards leave with the player (mine/former/rival.personal), jerseys rule flag
-  (looksRules.jerseysFree, default free only in Custom world: PENDING user confirmation), skin_plan/set_skin for Skin
+  (looksRules.jerseysFree, default free only in Custom world: DECIDED by the user 2026-12-09), skin_plan/set_skin for Skin
   Studio (one skin per stock model for clan patches; adapter to make_skin after skins-120 merges, no cherry-pick).
 - site.rs: MIDI replaced by music {file,title,on,autoplay,volume}; save_file/remove_file/file_path (sniffed bytes,
   fixed names); app-wide mute (`<careers root>/site-music-muted`); view.music.autoplay only with file+option+not muted.
