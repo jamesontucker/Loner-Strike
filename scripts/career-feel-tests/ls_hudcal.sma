@@ -109,6 +109,20 @@ public srv_cal()
 				server_print("[hudcal] player %s frozen=%d godmode=%d", name, (pev(p, pev_flags) & FL_FROZEN) ? 1 : 0, get_user_godmode(p))
 			}
 	}
+	else if (equal(s, "botcsay") || equal(s, "botat2"))
+	{
+		// an admin typing it (a bot with the admin chat flag), the way a person would: client_command sees it
+		for (new p = 1; p <= MaxClients; p++)
+			if (is_user_connected(p) && is_user_bot(p))
+			{
+				set_user_flags(p, read_flags("abcdefghijklmnopqrstu"))
+				if (equal(s, "botcsay"))
+					engclient_cmd(p, "amx_csay", "red", "an admin's center line, typed in the game")
+				else
+					engclient_cmd(p, "say", "@@an admin's @@ line, typed in the game")
+				break
+			}
+	}
 	else if (equal(s, "join") && id)
 	{
 		engclient_cmd(id, "jointeam", "2")

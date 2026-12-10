@@ -25,7 +25,7 @@ WSCALE = 169 / 165          # measured: "Rozkaz: Zostać w celach" = 169 px in g
 LINE = 20                   # measured line step of HUD text (px)
 GLYPH = 15                  # a line's ink height (px)
 STEP = 0.036                # LSR_STEP
-REG = {0: (-1.0, 0.115), 1: (-1.0, 0.205), 2: (-1.0, 0.555), 3: (0.015, 0.235)}
+REG = {0: (-1.0, 0.115), 1: (-1.0, 0.235), 2: (-1.0, 0.555), 3: (0.015, 0.235)}
 NAMES = {0: 'BANNER', 1: 'MATCH', 2: 'TOAST', 3: 'CORNER'}
 
 def tw(s):

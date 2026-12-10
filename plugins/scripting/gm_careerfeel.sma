@@ -234,11 +234,8 @@ public plugin_init()
 		register_message(g_MsgHudTextPro, "msg_hint")
 	if (g_MsgStatusText)
 		register_message(g_MsgStatusText, "msg_status")
-	register_concmd("amx_tsay", "cmd_tsay")
-	register_concmd("amx_csay", "cmd_csay")
-	register_clcmd("say", "cmd_say")
-	register_srvcmd("gm_announce", "cmd_host")
-	register_srvcmd("gm_extraswarn", "cmd_host")
+	// (admin lines: client_command below sees them before adminchat handles them; host lines:
+	// gamemodes and gm_extras call feel_host_line first)
 	set_task(0.1, "task_hud", TASK_HUD, _, _, "b")
 	set_task(1.0, "task_corner", TASK_CORNER, _, _, "b")
 	// pub plugins that would draw over the night (server ads, statsx's death boxes): back with the next map
@@ -908,7 +905,9 @@ public task_corner()
 		{
 			if (!g_Lv[F_CONTRACTS])
 				break
-			n += formatex(text[n], charsmax(text) - n, "%s%L", n ? "^n" : "", LANG_SERVER, g_CtDone[c] ? "CF_CONTRACT_ROW_DONE" : "CF_CONTRACT_ROW", g_CtText[c], min(g_CtCount[c], g_CtTarget[c]), g_CtTarget[c])
+			new row[48]
+			copy(row, 28, g_CtText[c])
+			n += formatex(text[n], charsmax(text) - n, "%s%L", n ? "^n" : "", LANG_SERVER, g_CtDone[c] ? "CF_CONTRACT_ROW_DONE" : "CF_CONTRACT_ROW", row, min(g_CtCount[c], g_CtTarget[c]), g_CtTarget[c])
 		}
 	}
 	new Float:box[4], lines[3][TXT], k = 0, l = 0
@@ -995,6 +994,33 @@ public msg_status(msgid, dest, id)
 {
 	occupy(dest == MSG_ONE || dest == MSG_ONE_UNRELIABLE ? id : 0, LSO_STATUS, LSO_SECS[LSO_STATUS])
 	return PLUGIN_CONTINUE
+}
+
+// every command a person types, before any plugin handles it: an admin's HUD lines
+public client_command(id)
+{
+	if (!g_On || is_user_bot(id))
+		return PLUGIN_CONTINUE
+	new cmd[16]
+	read_argv(0, cmd, charsmax(cmd))
+	if (!(get_user_flags(id) & ADMIN_CHAT))
+		return PLUGIN_CONTINUE
+	if (equali(cmd, "amx_csay"))
+		cmd_csay(id)
+	else if (equali(cmd, "amx_tsay"))
+		cmd_tsay(id)
+	else if (equali(cmd, "say") || equali(cmd, "say_team"))
+		cmd_say(id)
+	return PLUGIN_CONTINUE
+}
+
+// gamemodes (gm_announce) and gm_extras (restart warning, phone link code): a host line at 0.30
+public feel_host_line(a, b, c, d, e, f)
+{
+	if (!g_On)
+		return 0
+	cmd_host()
+	return 1
 }
 
 public cmd_tsay(id)
@@ -1564,11 +1590,38 @@ public feel_round(round, s0, s1, need, ot, maxr)
 	}
 	if (need > 0 && (s0 == need - 1 || s1 == need - 1))
 	{
-		formatex(t, charsmax(t), "%L^n%s %d - %d %s", LANG_SERVER, "CF_MATCH_POINT", g_Clan[0], s0, s1, g_Clan[1])
+		formatex(t, charsmax(t), "%L^n%s", LANG_SERVER, "CF_MATCH_POINT", score_line(s0, s1))
 		queue_text(LSR_MATCH, LSP_HIGH, 0xFF4040, 4.0, 6.0, t, 0xFFB0A0)
 	}
 	write_live()
 	return 1
+}
+
+// "Basement Heroes 15 - 12 Night Shift", or with short names when that's too wide for MATCH
+// (it must stay clear of the kill feed on the right and the corner on the left at 800x600)
+score_line(s0, s1)
+{
+	new out[TXT]
+	formatex(out, charsmax(out), "%s %d - %d %s", g_Clan[0], s0, s1, g_Clan[1])
+	if (lshud_width(out) > 0.34)
+	{
+		new a[8], b[8]
+		initials(g_Clan[0], a, charsmax(a))
+		initials(g_Clan[1], b, charsmax(b))
+		formatex(out, charsmax(out), "%s %d - %d %s", a, s0, s1, b)
+	}
+	return out
+}
+
+initials(const name[], out[], len)
+{
+	new k = 0
+	for (new i = 0; name[i] && k < len; i++)
+		if ((i == 0 || name[i - 1] == ' ') && name[i] != ' ')
+			out[k++] = name[i]
+	out[k] = 0
+	if (k < 2)
+		copy(out, len, name)
 }
 
 // the knife round's winners keep or swap: chat in the league's style

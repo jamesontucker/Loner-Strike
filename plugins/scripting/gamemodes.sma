@@ -33,6 +33,7 @@
 #include <ls_lang>
 #include <ls_motd>
 #include <ls_cmd>
+#include <ls_hudplan>
 
 // (menus and messages build long texts on the stack: longer still in some languages)
 #pragma dynamic 16384
@@ -5627,6 +5628,8 @@ public srv_announce()
 	trim(text)
 	if (!text[0])
 		return PLUGIN_HANDLED
+	// (a Career night's top lines make room first: ls_hudplan.inc)
+	feel_ask("feel_host_line")
 	set_hudmessage(255, 220, 80, -1.0, 0.3, 0, 0.0, 6.0, 0.3, 0.5, -1)
 	show_hudmessage(0, "%s", text)
 	client_print(0, print_chat, "[%L] %s", LANG_PLAYER, "GM_HOST", text)
