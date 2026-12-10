@@ -12,7 +12,7 @@ export type Tab = "tryouts" | "week" | "team" | "league" | "practice" | "scoutin
 
 export type StartWith = NewClan | { roster: string } | { takeover: string };
 export type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
-export type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number; rivals?: string; seed?: string; role?: string; pos?: string; caller?: string };
+export type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number; rivals?: string; seed?: string; role?: string; pos?: string; caller?: string; /** the Living world preset (events.rs) and a Custom world (budget.rs; never Hardcore) */ world?: string; custom_world?: boolean };
 export type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
 export const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
 export const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
@@ -579,15 +579,24 @@ export function saveFile(name: string, data: unknown) {
 export const BUDGET = 340;
 export const SKILLS = ["aim", "reflexes", "nerve", "teamwork", "utility"] as const;
 
+/** A made player's form state and his .lsplayer file (MakePlayer here, and Team > Make a player
+ *  in more/MakePage.tsx). `each`: every skill's starting value. `voice`: a voice pack name ("" none). */
+export type MadePlayer = { name: string; country: string; age: number; pos: string; gun: string; gender: string; bio: string; voice: string; stats: { aim: number; reflexes: number; nerve: number; teamwork: number; utility: number; aggression: number } };
+export function useMakePlayer(each = 68) {
+  const [p, setP] = useState<MadePlayer>({ name: "", country: "us", age: 20, pos: "entry", gun: "ak47", gender: "", bio: "", voice: "", stats: { aim: each, reflexes: each, nerve: each, teamwork: each, utility: each, aggression: 50 } });
+  const used = SKILLS.reduce((n, k) => n + p.stats[k], 0);
+  const setStat = (k: keyof MadePlayer["stats"], v: number) => setP((x) => ({ ...x, stats: { ...x.stats, [k]: v } }));
+  const file = () => ({ format: "lsplayer", version: 1, name: p.name.trim(), country: p.country, age: p.age, pos: p.pos, gun: p.gun, traits: "", bio: p.bio, pitch: 100, stats: p.stats, gender: p.gender, voice: p.voice });
+  const fileName = () => `${p.name.trim().replace(/[^A-Za-z0-9_-]/g, "") || "player"}.lsplayer`;
+  return { p, setP, used, setStat, file, fileName };
+}
+
 /** Make a player from a point budget and save it as a .lsplayer file to share, or bring him into
  *  your tryouts */
 export function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; busy?: boolean }) {
   const { t } = useT("career");
-  const [p, setP] = useState({ name: "", country: "us", age: 20, pos: "entry", gun: "ak47", gender: "", bio: "", stats: { aim: 68, reflexes: 68, nerve: 68, teamwork: 68, utility: 68, aggression: 50 } });
-  const used = SKILLS.reduce((n, k) => n + p.stats[k], 0);
+  const { p, setP, used, setStat, file, fileName } = useMakePlayer();
   const left = BUDGET - used;
-  const setStat = (k: keyof typeof p.stats, v: number) => setP((x) => ({ ...x, stats: { ...x.stats, [k]: v } }));
-  const file = () => ({ format: "lsplayer", version: 1, name: p.name.trim(), country: p.country, age: p.age, pos: p.pos, gun: p.gun, traits: "", bio: p.bio, pitch: 100, stats: p.stats, gender: p.gender });
   const ok = p.name.trim().length >= 2 && left >= 0;
   return (
     <section className="panel career-make">
@@ -613,7 +622,7 @@ export function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; bu
       </div>
       <p className={left < 0 ? "career-warn" : "muted"}>{left < 0 ? t("make.over", { count: -left }) : t("make.left", { count: left })}</p>
       <div className="row">
-        <button className="btn" disabled={!ok} onClick={() => saveFile(`${p.name.trim().replace(/[^A-Za-z0-9_-]/g, "") || "player"}.lsplayer`, file())}>{t("make.save")}</button>
+        <button className="btn" disabled={!ok} onClick={() => saveFile(fileName(), file())}>{t("make.save")}</button>
         {onAdd && <BusyButton className="btn primary" busy={!!busy} label={t(gk("make.add", p.gender))} busyLabel={t("night.saving")} disabled={!ok} onClick={() => onAdd(JSON.stringify(file()))} />}
       </div>
     </section>
