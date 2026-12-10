@@ -130,7 +130,7 @@ export function CoopClan({ id, back }: { id: string; back: () => void }) {
   const v = jv.view;
   const header = (
     <header className="coop-fhead">
-      <button type="button" className="link" onClick={back}>{t("back")}</button>
+      <button type="button" className="link back" onClick={back}>{t("back")}</button>
       <div>
         <h1>{j.clan}</h1>
         <p className="rooms-dim">{v ? t("head.when", { host: j.host, season: tr(`career:seasons.${v.career.season || "spring"}`), year: v.career.year, week: v.career.week }) : t("head.hosted", { host: j.host })}</p>
