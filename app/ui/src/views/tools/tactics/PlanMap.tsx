@@ -15,7 +15,7 @@ import type { Site } from "./plans";
 import { throwsOf, type Group, type Plan, type Throw } from "./tacticsApi";
 const tx = (k: string, v?: Vars) => tr(k, v, "tactics");
 
-export const COLORS = ["#e9c98e", "#a9d3f0", "#c3e08f", "#f2b5a0"];
+export const COLORS = ["#e9c98e", "#a9d3f0", "#c3e08f", "#f2b5a0", "#d4b8f0"];
 /** A stop of the plan, or a spot for after the plant. */
 export type Pick = { group: number; kind: "stops" | "post"; i: number };
 
