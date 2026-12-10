@@ -93,3 +93,19 @@ cabinet, Living world presets, functional site pages).
 
 ## Needs a person in the game (later)
 Rest/tiredness and laptop dips felt in play; derby nights fired up; a cup day end to end; the site and its MP3 player inside the app.
+
+## Share cards (share-120, agent acdd7ba0c99f8c321)
+Component and templates are on share-120 (`4f1d11cc5`, `5792c80ea`, worktree `~/loner-strike-share`). The UI agent has the note on which screen gets which card.
+When exposing data for cards, keep the field names from `app/ui/src/share/cards.ts` (CardData). Real examples are in `app/src-tauri/src/share/samples.json`:
+- rivalry: head_to_head, result
+- trophy_cabinet: trophies[{name, year, kind}]
+- forum: posts[{author, rank, time, text}]
+- news: headlines[{time, tag, title}]
+- verdict: cleared | banned | pending (map accuse.rs: cleared -> cleared, guilty -> banned, open/notProven -> pending)
+- transfer: kind poached | signed | left
+- cup_bracket: rounds[[{a, b, sa, sb}]], champion
+- irc: lines[{time, nick, text, kind}]
+- also roster, looks, story, season, promotion, lan_trophy, hall_of_fame
+Clans go in as {name, tag, colors[3 #rrggbb]}, with an optional images.crest (base64 PNG).
+Privacy (share/privacy.rs) drops fields named ip, steamid, email, password, token, webhook, account, port (and similar) at any depth. Don't use those names for game data (e.g. the server block on the clan site: use "addr"? no, that's dropped too only if it looks like an IP; keep it out of cards).
+Nothing posts automatically. Discord posting goes through the user's own webhook and asks first; for MCP it's Policy::Ask.
