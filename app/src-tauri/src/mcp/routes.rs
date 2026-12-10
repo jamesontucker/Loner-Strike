@@ -211,6 +211,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/finale"),
     ("POST", "/api/career/:id/call"),
     ("POST", "/api/career/:id/why"),
+    ("POST", "/api/career/:id/kick-preview"),
+    ("POST", "/api/career/:id/lineup"),
+    ("POST", "/api/career/:id/clan"),
+    ("POST", "/api/career/:id/crest"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
     ("GET", "/api/botsprays"),
@@ -496,6 +500,25 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/community/publish-weapon/:name"),
     ("POST", "/api/tools/community/publish-weapon/:name"),
     ("POST", "/api/tools/community/remix-weapon"),
+    ("GET", "/api/tools/skins/weapons"),
+    ("GET", "/api/tools/skins/model"),
+    ("GET", "/api/tools/skins/bundle"),
+    ("POST", "/api/tools/skins/quantize"),
+    ("GET", "/api/tools/skins/list"),
+    ("GET", "/api/tools/skins/get"),
+    ("POST", "/api/tools/skins/save"),
+    ("POST", "/api/tools/skins/decals"),
+    ("GET", "/api/tools/skins/spot"),
+    ("GET", "/api/tools/skins/servers"),
+    ("POST", "/api/tools/skins/send"),
+    ("POST", "/api/tools/skins/apply"),
+    ("POST", "/api/tools/skins/revert"),
+    ("POST", "/api/tools/skins/delete"),
+    ("POST", "/api/tools/skins/export"),
+    ("POST", "/api/tools/skins/import"),
+    ("POST", "/api/tools/skins/export-texture"),
+    ("GET", "/api/tools/community/publish-skin/:id"),
+    ("POST", "/api/tools/community/publish-skin/:id"),
     ("GET", "/api/tools/classes"),
     ("POST", "/api/tools/classes/check"),
     ("POST", "/api/tools/classes/save"),
@@ -777,6 +800,14 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/community/publish-mode/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/publish-prefab/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/publish-weapon/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-skin/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/skins/save", &["id", "name", "weapon"]),
+    ("/api/tools/skins/send", &["id", "server", "remove"]),
+    ("/api/tools/skins/apply", &["id"]),
+    ("/api/tools/skins/revert", &["id", "weapon"]),
+    ("/api/tools/skins/delete", &["id"]),
+    ("/api/botsprays/remove", &["file"]),
+    ("/api/career/:id/crest", &["clan"]),
     ("/api/tools/community/register", &["url", "file"]),
     ("/api/tools/community/remix-map", &["model", "id"]),
     ("/api/tools/community/report", &["model", "id", "reason", "note"]),
@@ -886,6 +917,12 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/community/publish-mode/:id", &["screenshots"], "pictures"),
     ("/api/tools/community/publish-prefab/:id", &["screenshots"], "pictures"),
     ("/api/tools/community/publish-weapon/:name", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/community/publish-skin/:id", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/skins/save", &["models", "dither", "created", "game", "earned"], "the skin's textures and stickers (pictures) and its settings: the question names the skin and what it's for"),
+    ("/api/tools/skins/apply", &["weapon"], "applying reads only the skin's id"),
+    ("/api/tools/skins/delete", &["weapon"], "deleting reads only the skin's id"),
+    ("/api/botsprays/remove", &["on"], "removing reads only the spray's file"),
+    ("/api/career/:id/crest", &["png"], "the crest picture's bytes (a 512 x 512 PNG the Clan tab draws)"),
     ("/api/tools/editor/prefabs/save", &["brushes", "entities", "thumb"], "what's in the prefab, and its picture"),
     ("/api/tools/weapons/one", &["weapon"], "the weapon's settings (it asks only to remove one)"),
     ("/api/tools/classes/one", &["class"], "the class's settings (it asks only to remove one)"),
@@ -1204,6 +1241,20 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/tools/weapons/save" {
         return Policy::Ask("save the whole list of custom weapons (any weapon left out of it is removed)".into());
     }
+    // Skin Studio: what goes into the game or onto a server asks; a new saved skin is a change,
+    // saving over one asks (it's put back into the game when it's on there)
+    if route == "/api/tools/skins/save" && given("id") {
+        return Policy::Ask(format!("save over the skin {} (if it's on in your game, the game's model files change too)", prompt::shown(b("name").and_then(Value::as_str).unwrap_or("?"), 60)));
+    }
+    if route == "/api/tools/skins/send" {
+        return Policy::Ask(if on("remove") { "take a skin off one of your servers".into() } else { "send a skin to one of your servers (players download it when they join)".into() });
+    }
+    if route == "/api/tools/skins/apply" {
+        return Policy::Ask("apply a skin to your game (its model files are changed; the originals are kept)".into());
+    }
+    if route == "/api/tools/skins/revert" {
+        return Policy::Ask("put a weapon's or model's own look back in your game (takes a skin off)".into());
+    }
     // Class Studio: the same (sending classes to servers asks, like weapons: the reviewed list below)
     if route == "/api/tools/classes/one" && on("remove") {
         return Policy::Ask(format!("remove the class {}", prompt::shown(b("name").and_then(Value::as_str).unwrap_or("?"), 60)));
@@ -1305,6 +1356,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/community/publish-mode/:id", "build a package of this game mode for publishing"),
         ("/api/tools/community/publish-prefab/:id", "build a package of this prefab for publishing"),
         ("/api/tools/community/publish-weapon/:name", "build a package of this custom weapon (with its logic and files) for publishing"),
+        ("/api/tools/community/publish-skin/:id", "build a package of this skin for publishing"),
         ("/api/tools/community/publish-class/:name", "build a package of this player class (with its custom weapons and files) for publishing"),
         ("/api/gb/install", "download and install something from GameBanana"),
         ("/api/smartchat/download", "download a chat model (large)"),
@@ -1660,6 +1712,16 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/why",
     "/api/career/:id/import",
     "/api/career/import",
+    "/api/career/:id/kick-preview",
+    "/api/career/:id/lineup",
+    "/api/career/:id/clan",
+    "/api/career/:id/crest",
+    "/api/tools/skins/quantize",
+    "/api/tools/skins/save",
+    "/api/tools/skins/decals",
+    "/api/tools/skins/export",
+    "/api/tools/skins/import",
+    "/api/tools/skins/export-texture",
     // share cards: a picture made (and filtered for privacy; no count of what was hidden for an
     // agent) or saved where the person picks; nothing leaves the computer (copying asks, above)
     "/api/cards/render",
@@ -1901,6 +1963,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/roles", "Loner-Strike community roles: server claim, moderator applications, invites (each change asks)"),
     ("/api/tools", "Tools: maps, viewer data, editor, nav fixer, doctor, map simulator, replay, studios, compile, radar, demos, community, people, config"),
     ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game, send them to servers (asks)"),
+    ("/api/tools/skins", "Skin Studio: saved skins for weapons, player models and hands (list, get, model textures, sticker places), save a new one, apply to your game, revert, send to a server, delete (those ask)"),
     ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), give one in the running game, send to servers (asks)"),
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),

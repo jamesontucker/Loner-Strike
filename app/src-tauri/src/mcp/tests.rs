@@ -1861,6 +1861,7 @@ impl Handlers {
 /// What the handlers that read their JSON by hand (or are made by a macro) take, gone through one
 /// by one: their source has no struct to check against.
 const BY_HAND: &[(&str, &[&str])] = &[
+    ("/api/tools/skins/save", &["id", "name", "weapon", "models", "dither", "created", "game", "earned"]),
     ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
