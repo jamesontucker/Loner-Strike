@@ -26,10 +26,11 @@ export default function FragAmp({ view, cu }: { view: View; cu: SiteCustom }) {
   const file = cu.music.file;
   const url = file ? siteFileUrl(view.career.id, file) : null;
   const [vol, setVol] = useState(cu.music.volume);
-  const [lofi, setLofi] = useState(cu.music.lofi ?? true);
+  // (lo-fi and mono are set in the customizer: the site shows no settings)
+  const lofi = cu.music.lofi ?? true;
+  const mono = cu.music.mono ?? true;
   useEffect(() => setVol(cu.music.volume), [cu.music.volume]);
-  useEffect(() => setLofi(cu.music.lofi ?? true), [cu.music.lofi]);
-  const pl = useSitePlayer(url && !muted ? url : null, vol, lofi);
+  const pl = useSitePlayer(url && !muted ? url : null, vol, lofi, mono);
   const stop = pl.stop;
   // autoplay once per visit, when allowed, quiet and fading in
   const tried = useRef(false);
@@ -45,7 +46,8 @@ export default function FragAmp({ view, cu }: { view: View; cu: SiteCustom }) {
   const can = !!url && !muted && !busyGame;
   const title = cu.music.title || file || "";
   const scroll = `${title} *** ${lofi ? t("moreSite.amp.lofiTag") : t("moreSite.amp.cleanTag")} *** `;
-  const note = !file ? t("moreSite.amp.noFile") : muted ? t("moreSite.amp.muted") : busyGame ? t("moreSite.amp.gameOn") : pl.state === "blocked" ? t("moreSite.amp.blocked") : site.music.autoplay ? t("moreSite.amp.autoNote") : t("moreSite.amp.note");
+  // (the site's own status line, in the 2004 voice; how it works is explained in the customizer)
+  const note = !file ? t("moreSite.amp.noFile") : muted ? t("moreSite.amp.muted") : busyGame ? t("moreSite.amp.gameOn") : pl.state === "blocked" ? t("moreSite.amp.blocked") : t("moreSite.amp.note", { tag: view.career.clan.tag });
   return (
     <div className="ms-amp" data-state={pl.state} data-graph={pl.graph || undefined} data-autoplay={site.music.autoplay ? "1" : undefined}>
       <div className="ttl">
@@ -64,12 +66,6 @@ export default function FragAmp({ view, cu }: { view: View; cu: SiteCustom }) {
         <button type="button" title={t("moreSite.amp.pause")} aria-label={t("moreSite.amp.pause")} aria-pressed={pl.state === "paused"} disabled={!can} onClick={pl.pause}>❚❚</button>
         <button type="button" title={t("moreSite.amp.stop")} aria-label={t("moreSite.amp.stop")} disabled={!can} onClick={pl.stop}>■</button>
         <input className="vol" type="range" min={0} max={100} value={vol} aria-label={t("moreSite.amp.volume")} disabled={!url || muted} onChange={(e) => setVol(Number(e.target.value))} />
-      </div>
-      <div className="opt">
-        <label title={t("moreSite.custom.lofiSub")}>
-          <input type="checkbox" checked={lofi} disabled={!url || muted} onChange={(e) => setLofi(e.target.checked)} />
-          {t("moreSite.amp.lofi")}
-        </label>
       </div>
       <small>{note}</small>
     </div>

@@ -50,7 +50,7 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
   const busyGame = useGameBusy(view);
   const muted = site?.music.muted ?? false;
   const tryUrl = d.music.file && !muted && !busyGame ? siteFileUrl(view.career.id, d.music.file) : null;
-  const tryIt = useSitePlayer(tryUrl, d.music.volume, d.music.lofi ?? true);
+  const tryIt = useSitePlayer(tryUrl, d.music.volume, d.music.lofi ?? true, d.music.mono ?? true);
   const tryStop = tryIt.stop;
   useEffect(() => {
     if (busyGame) tryStop();
@@ -215,7 +215,7 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
               <span className="name" data-mp3>{d.music.file ? (d.music.title || d.music.file) : t("moreSite.custom.noFile", { mb: maxMb })}</span>
               {d.music.file && (
                 <>
-                  <button type="button" className="btn" disabled={!tryUrl} onClick={() => (tryIt.state === "playing" ? tryIt.stop() : tryIt.play(false))}>{tryIt.state === "playing" ? t("moreSite.custom.stopTry") : t("moreSite.custom.tryIt")}</button>
+                  <button type="button" className="btn" data-try data-graph={tryIt.graph || undefined} disabled={!tryUrl} onClick={() => (tryIt.state === "playing" ? tryIt.stop() : tryIt.play(false))}>{tryIt.state === "playing" ? t("moreSite.custom.stopTry") : t("moreSite.custom.tryIt")}</button>
                   <BusyButton className="btn" busy={busy("more:siteFileRemove:music")} label={t("moreSite.custom.remove")} busyLabel={t("moreSite.custom.removing")} onClick={() => remove("music")} />
                 </>
               )}
@@ -230,6 +230,11 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
               <input type="checkbox" checked={d.music.lofi ?? true} disabled={!radio} onChange={(e) => setMusic({ lofi: e.target.checked })} />
               <b>{t("moreSite.custom.lofi")}</b>
               <small>{t("moreSite.custom.lofiSub")}</small>
+            </label>
+            <label className={`in sub${radio && (d.music.lofi ?? true) ? "" : " off"}`} data-opt="mono">
+              <input type="checkbox" checked={d.music.mono ?? true} disabled={!radio || !(d.music.lofi ?? true)} onChange={(e) => setMusic({ mono: e.target.checked })} />
+              <b>{t("moreSite.custom.mono")}</b>
+              <small>{t("moreSite.custom.monoSub")}</small>
             </label>
             <div className="ms-volrow">
               <span>{t("moreSite.custom.volume")}</span>

@@ -35,7 +35,7 @@ export function normCustom(raw: Partial<SiteCustom> | null | undefined): SiteCus
     slogan: r.slogan ?? "",
     blocks,
     welcome: r.welcome ?? "",
-    music: { file: m.file ?? null, title: m.title ?? null, on: m.on ?? false, autoplay: m.autoplay ?? false, lofi: m.lofi ?? true, volume: m.volume ?? 30 },
+    music: { file: m.file ?? null, title: m.title ?? null, on: m.on ?? false, autoplay: m.autoplay ?? false, lofi: m.lofi ?? true, mono: m.mono ?? true, volume: m.volume ?? 30 },
     logoAvatars: r.logoAvatars ?? true,
     counter: COUNTERS.includes(r.counter ?? "") ? r.counter! : "lcd",
   };

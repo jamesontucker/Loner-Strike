@@ -42,20 +42,23 @@ export class SitePlayer {
   private fx: AudioNode[] = [];
   private worklet: Promise<boolean> | null = null;
   private lofi: boolean;
+  /** mono after the lo-fi chain (the customizer's Mono switch; only with lo-fi on) */
+  private mono: boolean;
   private volume: number;
   private wake: (() => void) | null = null;
   private fadeTimer = 0;
-  /** what the graph runs now ("lofi", "lofi-soft": the fallback, "clean", "" before it's built) */
+  /** what the graph runs now ("lofi", "lofi-soft": the fallback, "+stereo" with Mono off, "clean", "" before it's built) */
   graph = "";
   onChange: () => void = () => {};
 
-  constructor(url: string, volume: number, lofi: boolean) {
+  constructor(url: string, volume: number, lofi: boolean, mono = true) {
     this.el = new Audio();
     this.el.preload = "metadata";
     this.el.loop = true;
     this.el.src = url;
     this.volume = volume;
     this.lofi = lofi;
+    this.mono = mono;
     for (const ev of ["play", "pause", "timeupdate", "ended", "loadedmetadata", "error"]) this.el.addEventListener(ev, () => this.onChange());
   }
 
@@ -103,6 +106,7 @@ export class SitePlayer {
     const { ctx, src, gain } = this;
     if (!ctx || !src || !gain) return;
     const want = this.lofi;
+    const wantMono = this.mono;
     const nodes: AudioNode[] = [];
     let kind = "clean";
     if (want) {
@@ -131,14 +135,16 @@ export class SitePlayer {
         kind = "lofi-soft";
       }
       nodes.push(crush);
-      const mono = ctx.createGain();
-      mono.channelCount = 1;
-      mono.channelCountMode = "explicit";
-      mono.channelInterpretation = "speakers";
-      nodes.push(mono);
+      if (wantMono) {
+        const mono = ctx.createGain();
+        mono.channelCount = 1;
+        mono.channelCountMode = "explicit";
+        mono.channelInterpretation = "speakers";
+        nodes.push(mono);
+      }
     }
-    // (the toggle may have changed while the worklet loaded: the newest wins)
-    if (want !== this.lofi) return;
+    // (the switches may have changed while the worklet loaded: the newest wins)
+    if (want !== this.lofi || wantMono !== this.mono) return;
     src.disconnect();
     this.fx.forEach((n) => n.disconnect());
     let at: AudioNode = src;
@@ -148,7 +154,7 @@ export class SitePlayer {
     }
     at.connect(gain);
     this.fx = nodes;
-    this.graph = kind;
+    this.graph = want && !wantMono ? `${kind}+stereo` : kind;
     this.onChange();
   }
 
@@ -252,6 +258,11 @@ export class SitePlayer {
     this.lofi = on;
     if (this.ctx) void this.wire();
   }
+  setMono(on: boolean) {
+    if (on === this.mono) return;
+    this.mono = on;
+    if (this.ctx && this.lofi) void this.wire();
+  }
 
   destroy() {
     window.clearInterval(this.fadeTimer);
@@ -266,13 +277,13 @@ export class SitePlayer {
 }
 
 /** The player for one file: made when there's a file, gone when the page closes (it stops) */
-export function useSitePlayer(url: string | null, volume: number, lofi: boolean) {
+export function useSitePlayer(url: string | null, volume: number, lofi: boolean, mono = true) {
   const ref = useRef<SitePlayer | null>(null);
   const [, bump] = useState(0);
   const [time, setTime] = useState(0);
   useEffect(() => {
     if (!url) return;
-    const p = new SitePlayer(url, volume, lofi);
+    const p = new SitePlayer(url, volume, lofi, mono);
     ref.current = p;
     p.onChange = () => {
       setTime(Math.floor(p.el.currentTime || 0));
@@ -288,6 +299,7 @@ export function useSitePlayer(url: string | null, volume: number, lofi: boolean)
   }, [url]);
   useEffect(() => ref.current?.setVolume(volume), [volume]);
   useEffect(() => ref.current?.setLofi(lofi), [lofi]);
+  useEffect(() => ref.current?.setMono(mono), [mono]);
   const p = ref.current;
   return {
     player: p,

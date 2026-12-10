@@ -136,7 +136,7 @@ test("clear spam deletes the vandal lines (highest first), with a busy label", a
   expect(c.morePosts().every((b) => b.do !== "siteDelete" || b.what === "shout")).toBe(true);
 });
 
-test("FRAGAMP: plays your file on press through the lo-fi graph, switches it live, autoplay off by default", async ({ page }) => {
+test("FRAGAMP: plays your file on press through the lo-fi graph, autoplay off by default, no notes on the site", async ({ page }) => {
   const c = full();
   const { errors } = await siteWithMusic(page, c);
   const amp = page.locator(".ms-amp");
@@ -146,10 +146,10 @@ test("FRAGAMP: plays your file on press through the lo-fi graph, switches it liv
   await amp.getByRole("button", { name: "Play" }).click();
   await expect(amp).toHaveAttribute("data-state", "playing");
   await expect(amp).toHaveAttribute("data-graph", /^lofi/);
-  await amp.getByLabel("Lo-fi").uncheck();
-  await expect(amp).toHaveAttribute("data-graph", "clean");
-  await amp.getByLabel("Lo-fi").check();
-  await expect(amp).toHaveAttribute("data-graph", /^lofi/);
+  // (the site itself shows no settings and no notes: the status line is the site's own)
+  await expect(amp.getByLabel("Lo-fi")).toHaveCount(0);
+  await expect(amp).toContainText("Now playing on [bH] radio");
+  await expect(amp).not.toContainText("Your own MP3");
   await amp.getByRole("button", { name: "Stop" }).click();
   await expect(amp).toHaveAttribute("data-state", "stopped");
   expect(errors).toEqual([]);
@@ -176,7 +176,7 @@ test("FRAGAMP: no autoplay during a night; the app-wide mute disables it", async
   const amp = page.locator(".ms-amp");
   await page.waitForTimeout(700);
   await expect(amp).toHaveAttribute("data-state", "stopped");
-  await expect(amp).toContainText("Quiet while a night is on");
+  await expect(amp).toContainText("Off air while we play.");
   await expect(amp.getByRole("button", { name: "Play" })).toBeDisabled();
   const muted = full((v) => (v.more.site.music.muted = true));
   await openMore(page, muted, "m-site");
@@ -223,10 +223,29 @@ test("the customizer: theme, colors, blocks, radio options; save sends the whole
   await cz.getByRole("button", { name: "Save" }).click();
   await expect.poll(() => c.morePosts().find((b) => b.do === "site")?.custom?.theme).toBe("plasma");
   const sent = c.morePosts().find((b) => b.do === "site").custom;
-  expect(sent.music).toMatchObject({ lofi: false, autoplay: false, on: true, volume: 30, file: "music.mp3" });
+  expect(sent.music).toMatchObject({ lofi: false, mono: true, autoplay: false, on: true, volume: 30, file: "music.mp3" });
   expect(Object.keys(sent).sort()).toEqual(["blocks", "colors", "counter", "fromLogo", "image", "logoAvatars", "music", "poses", "slogan", "theme", "title", "welcome"]);
   expect(sent.blocks).toHaveLength(7);
   expect(errors).toEqual([]);
+});
+
+test("the customizer: Try it plays through the lo-fi graph, Lo-fi and Mono switch it live, Mono is saved", async ({ page }) => {
+  const c = full();
+  await openMore(page, c, "m-custom");
+  await page.route("**/site-file/**", (route) => route.fulfill({ status: 200, contentType: "audio/wav", body: tone() }));
+  const cz = page.locator('[data-more="SiteCustomizer"]');
+  const tryIt = cz.locator("[data-try]");
+  await tryIt.click();
+  await expect(tryIt).toHaveAttribute("data-graph", /^lofi[^+]*$/);
+  await cz.locator('[data-opt="mono"] input').uncheck();
+  await expect(tryIt).toHaveAttribute("data-graph", /\+stereo$/);
+  await cz.locator('[data-opt="lofi"] input').uncheck();
+  await expect(tryIt).toHaveAttribute("data-graph", "clean");
+  await expect(cz.locator('[data-opt="mono"] input')).toBeDisabled();
+  await cz.locator('[data-opt="lofi"] input').check();
+  await expect(tryIt).toHaveAttribute("data-graph", /\+stereo$/);
+  await cz.getByRole("button", { name: "Save" }).click();
+  await expect.poll(() => c.morePosts().find((b) => b.do === "site")?.custom?.music?.mono).toBe(false);
 });
 
 test("the customizer: upload and remove your MP3 (busy while it goes), a banner picture", async ({ page }) => {

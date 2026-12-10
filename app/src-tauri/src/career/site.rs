@@ -142,12 +142,13 @@ pub fn set_custom(c: &mut Career, v: &Value) -> Result<(), String> {
     m.insert("blocks".into(), json!(blocks));
     m.insert("welcome".into(), json!(clean(v["welcome"].as_str().unwrap_or(""), 600)));
     // (the MP3 player: the file only comes from the upload; never plays unless asked; "lofi": the
-    // page's live 2004 web radio effect, on by default, the file is never re-encoded)
+    // page's live 2004 web radio effect, on by default, the file is never re-encoded; "mono": its
+    // one-channel part, on by default, a switch of its own)
     let old = c.extra.get("site").and_then(|s| s.get("custom")).and_then(|x| x.get("music")).cloned().unwrap_or(json!({}));
     let mu = &v["music"];
     m.insert(
         "music".into(),
-        json!({"file": old["file"].clone(), "title": old["title"].clone(), "on": mu["on"].as_bool().unwrap_or(false), "autoplay": mu["autoplay"].as_bool().unwrap_or(false), "lofi": mu["lofi"].as_bool().unwrap_or(true), "volume": mu["volume"].as_u64().unwrap_or(30).min(100)}),
+        json!({"file": old["file"].clone(), "title": old["title"].clone(), "on": mu["on"].as_bool().unwrap_or(false), "autoplay": mu["autoplay"].as_bool().unwrap_or(false), "lofi": mu["lofi"].as_bool().unwrap_or(true), "mono": mu["mono"].as_bool().unwrap_or(true), "volume": mu["volume"].as_u64().unwrap_or(30).min(100)}),
     );
     if let Some(img) = c.extra.get("site").and_then(|s| s.get("custom")).and_then(|x| x.get("image")).cloned().filter(|_| !m.contains_key("image")) {
         m.insert("image".into(), img);
@@ -294,7 +295,8 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
     let won = us > them;
     let by = super::story::voice(c, "celery", "lead");
     let star = o.teams[0].iter().filter(|l| !l.id.is_empty()).max_by_key(|l| l.k).map(|l| l.name.clone()).unwrap_or_default();
-    let viewers = n.extra.get("viewers").and_then(|v| v.as_u64()).unwrap_or(0);
+    // (rep::after_night keeps the crowd on the career's copy of the night, not on `n`)
+    let viewers = c.night(&n.id).unwrap_or(n).extra.get("viewers").and_then(|v| v.as_u64()).unwrap_or(0);
     // (no "thanks to the 0 who watched": the HLTV line only when someone did)
     let key = if won && viewers > 0 { "more.site.post.won" } else if won { "more.site.post.wonQuiet" } else if us < them { "more.site.post.lost" } else { "more.site.post.tied" };
     post(c, &by, key, json!({"us": us, "them": them, "vs": vs, "map": o.map, "star": star, "viewers": viewers}));
@@ -370,6 +372,9 @@ mod tests {
         assert_eq!(view(&c)["custom"]["music"]["file"], json!("music.mp3"));
         assert_eq!(view(&c)["custom"]["music"]["autoplay"], json!(false), "autoplay off by default");
         assert_eq!(view(&c)["custom"]["music"]["lofi"], json!(true), "the 2004 web radio effect on by default");
+        assert_eq!(view(&c)["custom"]["music"]["mono"], json!(true), "mono with it, by default");
+        set_custom(&mut c, &json!({"music": {"on": true, "mono": false}})).unwrap();
+        assert_eq!(view(&c)["custom"]["music"]["mono"], json!(false));
         assert!(file_path(&dir, "music.mp3").is_some() && file_path(&dir, "../career.json").is_none());
         remove_file(&mut c, &dir, "music").unwrap();
         assert!(file_path(&dir, "music.mp3").is_none());

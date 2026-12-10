@@ -379,6 +379,11 @@ mod tests {
         let v = view(&c);
         assert!(v["rest"]["players"].as_array().is_some_and(|a| !a.is_empty()));
         assert!(v["site"]["posts"].as_array().is_some_and(|a| !a.is_empty()), "the site wrote about the matches");
+        // a won match with a crowd thanks its viewers (the crowd is on the career's night, set just before)
+        let crowd_win = c.nights.iter().any(|n| n.kind == "match" && n.extra.get("viewers").and_then(|v| v.as_u64()).unwrap_or(0) > 0 && n.result.as_ref().is_some_and(|r| r.score[0] > r.score[1]));
+        if crowd_win {
+            assert!(v["site"]["posts"].as_array().unwrap().iter().any(|p| p["key"] == json!("more.site.post.won") && p["args"]["viewers"].as_u64().unwrap_or(0) > 0));
+        }
     }
 
     #[test]

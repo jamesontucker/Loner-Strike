@@ -5,7 +5,7 @@ import type { When } from "./types";
 export type SiteLine = { key: string; args: Record<string, unknown>; by?: string; when?: When };
 /** a shoutbox line (site.rs shout): `who` is a player id (a rival's, for a vandal) */
 export type SiteShout = { key: string; args: Record<string, unknown>; who?: string; vandal?: boolean; when?: When };
-export type SiteMusic = { file: string | null; title: string | null; on: boolean; autoplay: boolean; lofi?: boolean; volume: number };
+export type SiteMusic = { file: string | null; title: string | null; on: boolean; autoplay: boolean; lofi?: boolean; mono?: boolean; volume: number };
 export type SiteBlock = { id: string; on: boolean };
 export type SiteCustom = { theme: string; fromLogo: boolean; colors: string[]; poses: string[]; image?: string; title: string; slogan: string; blocks: SiteBlock[]; welcome: string; music: SiteMusic; logoAvatars: boolean; counter: string };
 export type RivalLooks = { jersey?: boolean; sponsor?: string | null; champion?: boolean; personal?: unknown[] };
