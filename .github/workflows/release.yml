@@ -293,9 +293,36 @@ jobs:
           # ~0.4 s. Set here they're used as given; llama-cpp-sys gets /O2 by itself.)
           ( cd app/voice-agent && CMAKE_C_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" cargo build --release --locked && cp target/release/ls-voice.exe ../src-tauri/binaries/ls-voice-x86_64-pc-windows-msvc.exe )
           ( cd app/intent-agent && cargo build --release --locked && cp target/release/ls-intent.exe ../src-tauri/binaries/ls-intent-x86_64-pc-windows-msvc.exe )
-          # the order model on the graphics card: a second build with Vulkan (the app picks it where Vulkan's
-          # loader, vulkan-1.dll, comes with the card's driver, and falls back to the one above)
-          ( cd app/intent-agent && CARGO_TARGET_DIR=target-vk cargo build --release --locked --features vulkan && cp target-vk/release/ls-intent.exe ../src-tauri/binaries/ls-intent-vk-x86_64-pc-windows-msvc.exe )
+
+      # The order model on the graphics card: a second ls-intent with Vulkan (the app picks it where Vulkan's
+      # loader, vulkan-1.dll, comes with the card's driver, and falls back to the processor one). Built with
+      # CMake's Ninja generator inside the MSVC environment: with Visual Studio's, MSBuild runs the steps of
+      # ggml's vulkan-shaders-gen ExternalProject in parallel and out of order (CMP0147's BuildInParallel;
+      # "not a CMake build directory", "cannot find the batch label specified - VCEnd") on a clean build.
+      # Its target directory is short: the nested vulkan-shaders-gen build passes Windows' 250-character
+      # limit for an object file's path under app\intent-agent\target-vk
+      - name: Build ls-intent with Vulkan (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          GGML_NATIVE: "OFF"
+          LLAMA_STATIC_CRT: "1"
+          CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded"
+          RUSTFLAGS: "-C target-feature=+crt-static"
+          CMAKE_GENERATOR: "Ninja"
+        run: |
+          $tools = "$env:RUNNER_TEMP\ninja"; New-Item -ItemType Directory -Force $tools | Out-Null
+          Invoke-WebRequest -UseBasicParsing https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip -OutFile "$tools\ninja-win.zip"
+          if ((Get-FileHash "$tools\ninja-win.zip" -Algorithm SHA256).Hash.ToLower() -ne "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65") { throw "ninja-win.zip sha256" }
+          Expand-Archive "$tools\ninja-win.zip" $tools -Force
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && set" | ForEach-Object { if ($_ -match "^([^=]+)=(.*)$") { Set-Item -Path "env:$($matches[1])" -Value $matches[2] } }
+          $env:PATH = "$tools;" + $env:PATH
+          Set-Location app/intent-agent
+          $env:CARGO_TARGET_DIR = "$env:RUNNER_TEMP\ivk"
+          cargo build --release --locked --features vulkan
+          if ($LASTEXITCODE -ne 0) { throw "ls-intent with Vulkan didn't build" }
+          Copy-Item "$env:RUNNER_TEMP\ivk\release\ls-intent.exe" ..\src-tauri\binaries\ls-intent-vk-x86_64-pc-windows-msvc.exe
 
       - name: Check ls-voice and ls-intent need no Visual C++ runtime (Windows)
         if: matrix.platform == 'windows-latest'
