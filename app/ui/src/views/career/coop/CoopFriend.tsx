@@ -169,6 +169,7 @@ export function CoopClan({ id, back }: { id: string; back: () => void }) {
         <>
           {v.me.player && <PlayerCard p={v.me.player} results={v.results} />}
           {v.me.made && <MakePlayer v={v} act={act} busy={b} edit />}
+          {v.me.officer && <Officer v={v} act={act} busy={b} />}
           <Stage2Friend v={v} act={act} busy={b} />
           <div className="rooms-row"><BusyButton busy={b("leave")} label={t("leave.btn")} busyLabel={t("saving")} onClick={leave} /></div>
         </>
@@ -377,6 +378,27 @@ function Stage2Friend({ v, act, busy }: { v: FriendView; act: Act; busy: (k: str
         <label className="coop-field small">{off.kind === "aim" ? t("s2f.hits") : t("s2f.kills")}<input type="number" min={0} value={off.a} onChange={(e) => setOff({ ...off, a: Number(e.target.value) })} /></label>
         {off.kind === "pickup" && <label className="coop-field small">{t("s2f.deaths")}<input type="number" min={0} value={off.b} onChange={(e) => setOff({ ...off, b: Number(e.target.value) })} /></label>}
         <BusyButton busy={busy("off")} label={t("s2f.sendOff")} busyLabel={t("saving")} disabled={v.offnights.left <= 0 || off.minutes < 10} onClick={() => act("off", { do: "offnight", kind: off.kind, minutes: off.minutes, numbers: off.kind === "aim" ? [off.a] : [off.a, off.b] }, t("saving"))} />
+      </div>
+    </section>
+  );
+}
+
+/** Stage 2: an officer may start the ready check and swap two of the clan while the captain is away */
+function Officer({ v, act, busy }: { v: FriendView; act: Act; busy: (k: string) => boolean }) {
+  const { t } = useT("coop");
+  const [a, setA] = useState("");
+  const [b, setB] = useState("");
+  const five = v.roster.filter((p) => !p.bench);
+  const bench = v.roster.filter((p) => p.bench);
+  return (
+    <section className="rooms-box coop-box" data-coop-officer>
+      <span className="rooms-kicker">{t("officer.kicker")}</span>
+      <p className="rooms-small rooms-dim">{t("officer.sub", { host: v.host })}</p>
+      {v.next && !v.ready && <BusyButton className="btn" busy={busy("oready")} label={t("tonight.startReady")} busyLabel={t("saving")} onClick={() => act("oready", { do: "officer", "do2": "ready-start", night: v.next!.id }, t("saving"))} />}
+      <div className="rooms-row coop-wrap">
+        <select value={a} onChange={(e) => setA(e.target.value)} aria-label={t("officer.in5")}><option value="">{t("officer.in5")}</option>{five.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+        <select value={b} onChange={(e) => setB(e.target.value)} aria-label={t("officer.other")}><option value="">{t("officer.other")}</option>{[...five, ...bench].filter((p) => p.id !== a).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+        <BusyButton busy={busy("oswap")} label={t("officer.swap")} busyLabel={t("saving")} disabled={!a || !b} onClick={() => act("oswap", { do: "officer", "do2": "lineup", a, b }, t("saving"))} />
       </div>
     </section>
   );

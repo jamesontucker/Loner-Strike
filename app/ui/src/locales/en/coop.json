@@ -20,7 +20,13 @@
   "joinedWhen": "joined {{when}}",
   "makingPlayer": "(makes a player on joining)",
   "bench": "bench",
-  "officer": "Officer",
+  "officer": {
+    "kicker": "Officer",
+    "sub": "While {{host}} is away you may start the ready check and set the five. {{host}}'s app still has to be on.",
+    "in5": "One of the five",
+    "other": "Swap with",
+    "swap": "Swap"
+  },
   "online": "Online",
   "seen": "seen {{when}}",
   "app": "app {{version}}",

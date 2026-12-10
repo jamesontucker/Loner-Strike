@@ -1278,7 +1278,9 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             if !m.officer {
                 return Err(crate::i18n::Msg::new("coop.notOfficer", "Only an officer can do that.").en());
             }
-            match s("do").as_str() {
+            // (the friend's app sends its own "do" as the route: what the officer does is "do2")
+            let sub = if b["do2"].is_string() { s("do2") } else { s("do") };
+            match sub.as_str() {
                 "ready-start" => {
                     let night = s("night");
                     their_change(m, |c| start_ready(c, &night))?;
