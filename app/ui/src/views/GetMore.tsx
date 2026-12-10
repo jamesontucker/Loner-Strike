@@ -514,12 +514,18 @@ export function MyContent({ kinds, title, note, empty }: { kinds: string[]; titl
 export function MySkins() {
   const { t } = useT("getMore");
   return (
+    <div className="stack">
+      <div className="banner row">
+        <span>{tr("skins:makeOwnHint")}</span>
+        <button className="btn" onClick={() => useNav.getState().go("tools", "skins")}>{tr("skins:openStudio")}</button>
+      </div>
     <MyContent
       kinds={["skins", "players", "sprays", "sprites", "gui"]}
       title={t("skinsModels")}
       note={t("skins.note")}
       empty={t("skins.none")}
     />
+    </div>
   );
 }
 

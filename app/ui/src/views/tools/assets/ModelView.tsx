@@ -36,6 +36,8 @@ type Props = {
   shell?: { color: [number, number, number]; amount: number } | null;
   /** Weapon Studio: a new number plays the animation from its start again (test-fire shots) */
   restart?: number;
+  /** Skin Studio: pictures drawn instead of the model's own textures (per texture index) */
+  textureUrls?: (string | undefined)[];
 };
 
 const BACKGROUND = raw(0x3a4136);
@@ -153,7 +155,7 @@ function Fit({ bundle, scale, cam, home, onTurn }: { bundle: ModelBundle; scale:
   );
 }
 
-function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart }: Props) {
+function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart, textureUrls }: Props) {
   const invalidate = useThree((s) => s.invalidate);
   // the vertex data we move when animating (copies; the bundle stays as it came)
   const geometry = useMemo(() => modelGeometry(bundle), [bundle]);
@@ -166,9 +168,9 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
     const list = modelTextures(item, bundle, () => {
       setArrived((a) => ({ of: list, n: a.of === list ? a.n + 1 : 1 }));
       invalidate();
-    });
+    }, textureUrls);
     return list;
-  }, [bundle, item, invalidate]);
+  }, [bundle, item, invalidate, textureUrls]);
   const ready = textures.length === 0 || (arrived.of === textures && arrived.n >= textures.length);
   useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
 

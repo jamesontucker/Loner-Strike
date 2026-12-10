@@ -79,6 +79,10 @@
       "label": "Weapon Studio",
       "blurb": "Make weapons, items and power-ups, and try them on a 3D range."
     },
+    "skins": {
+      "label": "Skin Studio",
+      "blurb": "Put your own textures on any weapon: a picture, a new color or pink, seen live in 3D."
+    },
     "classes": {
       "label": "Class Studio",
       "blurb": "Make your own kinds of player, like a Scout or a Tank, for any game mode."
