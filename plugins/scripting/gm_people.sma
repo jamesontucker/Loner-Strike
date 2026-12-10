@@ -196,7 +196,8 @@ public plugin_init()
 		if (nvault_lookup(g_Vault, "#mclr", val, charsmax(val), ts))
 			g_ClearAll = str_to_num(val)
 	}
-	apply_forget()
+	// (what the app asked to forget, and memories.txt without it)
+	write_memories()
 }
 
 public plugin_end()
@@ -1908,6 +1909,7 @@ person_traits(id, out[], len)
 public ev_round_end()
 {
 	write_last_game()
+	write_memories()
 }
 
 // A player's line: name|archetype|traits|kills|deaths|rel|fam|bot|friend (rel and fam: what
@@ -2459,7 +2461,15 @@ public cmd_memory_add()
 	read_argv(2, kind, charsmax(kind))
 	read_argv(3, det, charsmax(det))
 	read_argv(4, ago, charsmax(ago))
-	new you = lsf_you(), bot = find_player("bg", arg), k = mom_kind_index(kind)
+	new you = lsf_you(), bot, k = mom_kind_index(kind)
+	for (new i = 1; i <= MaxClients && !bot; i++)
+	{
+		new n[32]
+		if (is_user_connected(i))
+			get_user_name(i, n, charsmax(n))
+		if (n[0] && equali(n, arg))
+			bot = i
+	}
 	if (!you || !bot || k == MK_NONE)
 	{
 		server_print("gm_memory_add <bot> <clutch|trade|knife|tk|knifed|rude> [detail] [days ago] (you: %d, bot: %d)", you, bot)
@@ -2586,11 +2596,12 @@ apply_forget()
 write_memories()
 {
 	new you = lsf_you()
-	if (!you || mem_bot(you))
-		return
 	apply_forget()
+	// (no "you" here now, as at a map change: the file as it was, less what's been forgotten)
+	new bool:here_you = you && !mem_bot(you)
 	new path[160], tmp[168], who[40]
-	memory_name(you, who, charsmax(who))
+	if (here_you)
+		memory_name(you, who, charsmax(who))
 	get_datadir(path, charsmax(path))
 	add(path, charsmax(path), "/gamemodes/memories.txt")
 	formatex(tmp, charsmax(tmp), "%s.part", path)
@@ -2601,10 +2612,35 @@ write_memories()
 		TrieDestroy(here)
 		return
 	}
+	new line[400], na[32]
+	if (!here_you)
+	{
+		// whose file it is
+		new old = fopen(path, "rt")
+		if (old)
+		{
+			while (fgets(old, line, charsmax(line)))
+			{
+				trim(line)
+				if (equal(line, "you=", 4))
+				{
+					copy(who, charsmax(who), line[4])
+					break
+				}
+			}
+			fclose(old)
+		}
+		if (!who[0])
+		{
+			fclose(f)
+			delete_file(tmp)
+			TrieDestroy(here)
+			return
+		}
+	}
 	fprintf(f, "; Written by Loner-Strike (gm_people): what bots remember about you. The app reads it; don't edit.^n")
 	fprintf(f, "you=%s^n[bots]^n; bot|nickname|kind:map:first:last:strength:detail:until,...^n", who)
-	new line[400], na[32]
-	for (new a = 1; a <= MaxClients; a++)
+	for (new a = 1; a <= MaxClients && here_you; a++)
 	{
 		if (!is_user_connected(a) || !mem_bot(a) || !moments(a, you))
 			continue

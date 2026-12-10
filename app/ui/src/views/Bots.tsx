@@ -40,7 +40,7 @@ const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] =
 
 /** Your own game's settings for how bots respond, on its AI & voice tab (a server has them in the
  *  sections above, with the rest). */
-const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard"];
+const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard", "gm_memory"];
 
 /** The Bots page: the game's bots live, or with no game the next game's bot settings. Your own
  *  game's has an AI & voice tab beside them (a server's page has its own).
