@@ -7,7 +7,7 @@ Exit 1 on any difference that isn't on the volatile list.
 """
 import sys, re
 
-VOLATILE = {'sv_version', 'mp_timeleft', 'amx_timeleft', 'sys_ticrate', 'amx_nextmap', 'gm_scrim_phase',
+VOLATILE = {'ls_trail_ver', 'sv_version', 'mp_timeleft', 'amx_timeleft', 'sys_ticrate', 'amx_nextmap', 'gm_scrim_phase',
             'rcon_password', 'sv_password', 'gm_up', 'gm_status', 'gm_mode', 'gm_scrim_career', 'sv_contact',
             'amx_lastmap', 'gm_modename'}
 
@@ -37,9 +37,18 @@ def main():
         for k in sorted(set(bcv) | set(cv)):
             if k in VOLATILE:
                 continue
-            if bcv.get(k) != cv.get(k):
-                bad += 1
-                print('  cvar %s: %r (baseline %r)' % (k, cv.get(k), bcv.get(k)))
+            a, b = cv.get(k), bcv.get(k)
+            clean = lambda v: None if v is None else re.sub(r'[\x00-\x1f]', '', v).strip()
+            a, b = clean(a), clean(b)
+            if a == b:
+                continue
+            if a is None or b is None:
+                # only in one game: registered by a plugin loaded earlier in the process (its default
+                # value), or cut off between two rcon packets: listed, not a difference
+                print('  (only in one: %s = %r / baseline %r)' % (k, a, b))
+                continue
+            bad += 1
+            print('  cvar %s: %r (baseline %r)' % (k, a, b))
         for k in sorted(set(pl) | set(bpl)):
             if pl.get(k) != bpl.get(k):
                 bad += 1

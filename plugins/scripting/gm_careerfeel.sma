@@ -1758,6 +1758,7 @@ public task_leave_start()
 		// gm_scrim's own goodbyes (it left them to us tonight)
 		if (callfunc_begin("feel_leave_plain", "gm_scrim.amxx") == 1)
 			callfunc_end()
+		set_task(45.0, "task_night_done", TASK_END + 50)
 		return
 	}
 	new Float:t = 0.4
@@ -1781,6 +1782,18 @@ public task_leave_start()
 		set_task(q, "task_quit", TASK_LEAVE + l)
 		q += random_float(2.5, 4.5)
 	}
+	set_task(q + 3.0, "task_night_done", TASK_END + 50)
+}
+
+// the goodbyes are over: the night's things leave the map (the trophy, banners, sprays, the crowd)
+public task_night_done()
+{
+	undo_all()
+	for (new p = 1; p < MAXP; p++)
+		if (is_user_connected(p) && !is_user_bot(p))
+			ClearSyncHud(p, g_SyncCorner)
+	if (g_HudLog)
+		log_amx("[feelhud] night done: entities removed, loops stopped")
 }
 
 public task_quit(taskid)
