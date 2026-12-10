@@ -337,7 +337,8 @@ pub fn from_text(text: &str) -> Option<Career> {
     }
     let mut v = v;
     v.as_object_mut()?.remove("sum");
-    let c: Career = serde_json::from_value(v).ok()?;
+    let mut c: Career = serde_json::from_value(v).ok()?;
+    sanitize_clans(&mut c);
     (c.version >= 1 && valid_id(&c.id)).then_some(c)
 }
 
@@ -405,6 +406,7 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     }
     let mut c: Career = serde_json::from_value(v["career"].clone()).map_err(|_| bad())?;
     c.id = id.into();
+    sanitize_clans(&mut c);
     // (a night that was on when it was saved isn't on here)
     for n in c.nights.iter_mut().filter(|n| n.state == "playing" || n.state == "simulating") {
         n.state = "stopped".into();
@@ -425,6 +427,14 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
         s.running = None;
     }
     Ok((c, v["journal"].as_array().cloned().unwrap_or_default()))
+}
+
+/// Every clan's look cleaned (clan.rs sanitize): on loading a career file and on importing one
+pub fn sanitize_clans(c: &mut Career) {
+    super::clan::sanitize(&mut c.clan);
+    for o in c.others.iter_mut() {
+        super::clan::sanitize(o);
+    }
 }
 
 pub fn list_in(root: &Path) -> Vec<Career> {

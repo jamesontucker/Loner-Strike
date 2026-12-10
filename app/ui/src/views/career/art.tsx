@@ -55,12 +55,27 @@ export function clanLogo(clan: { id?: string; name: string; colors?: string[]; l
   return asLogo(clan.logo) ?? logoFor(clan.name || clan.id || "?", clan.colors);
 }
 
+/** A logo that's safe to put in markup: a whole, valid one (#rrggbb colors, indexes in range),
+ *  else the stand-in crest. Every string-built crest goes through it (an imported career, roster
+ *  or shared file could carry anything). */
+export function safeLogo(L: unknown): Logo {
+  return asLogo(L) ?? logoFor("?");
+}
+
+/** text for SVG/HTML markup: escaped, no control characters */
+export const escMarkup = (s: string) => String(s ?? "").replace(/[\u0000-\u001f\u007f]/g, "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
+
+/** an id for markup (clip paths, filters): letters and digits only */
+export const safeId = (s: string) => String(s ?? "").replace(/[^a-zA-Z0-9]/g, "") || "c";
+
 /** The inner SVG markup of a crest (also for a picture file: the spray and the jersey patch). */
-export function crestSvg(L: Logo, tag: string, clip: string): string {
+export function crestSvg(raw: Logo, tag: string, clipRaw: string): string {
+  const L = safeLogo(raw);
+  const clip = safeId(clipRaw);
   const sh = SHP[L.sh] ?? SHP[0];
   const sy = SYM[L.sym] ?? SYM[0];
-  const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
-  const t = tag.slice(0, 4);
+  const esc = escMarkup;
+  const t = [...String(tag ?? "").replace(/[\u0000-\u001f\u007f]/g, "")].slice(0, 4).join("");
   const sym =
     sy[0] === "letters"
       ? `<text x="50" y="${t.length > 2 ? 61 : 64}" text-anchor="middle" font-family="Big Shoulders Stencil Display,Impact,sans-serif" font-weight="800" font-size="${[46, 46, 42, 32, 26][t.length] ?? 26}"${t.length > 3 ? ' textLength="58"' : ""} fill="${L.c3}">${esc(t)}</text>`
@@ -97,6 +112,6 @@ export function Crest({ clan, logo, tag, size = 46, className = "", title }: { c
   const L = logo ?? (clan ? clanLogo(clan) : logoFor("?"));
   const t = tag ?? clan?.tag ?? tagOf(clan?.name ?? "");
   return (
-    <svg className={`career-crest ${className}`} viewBox="0 0 100 100" width={size} height={size} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true} dangerouslySetInnerHTML={{ __html: (title ? `<title>${title.replace(/[&<>]/g, "")}</title>` : "") + crestSvg(L, t, clip) }} />
+    <svg className={`career-crest ${className}`} viewBox="0 0 100 100" width={size} height={size} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true} dangerouslySetInnerHTML={{ __html: (title ? `<title>${escMarkup(title)}</title>` : "") + crestSvg(L, t, clip) }} />
   );
 }
