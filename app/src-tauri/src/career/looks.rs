@@ -272,6 +272,36 @@ pub fn skins_to_delete(c: &Career) -> Vec<(String, String, String)> {
     out
 }
 
+/// Whether a saved skin (its .lsskin JSON) is the one this career made for this unlock: Career's
+/// mark, this career's id and the unlock's
+pub fn made_by(saved: &Value, career: &str, unlock: &str) -> bool {
+    let e = &saved["earned"];
+    e["source"] == json!("career") && e["career"] == json!(career) && e["unlock"] == json!(unlock) && !career.is_empty() && !unlock.is_empty()
+}
+
+/// Forgets an unlock's skin id on a target ("" target: the older single "skin")
+fn clear_skin(c: &mut Career, unlock: &str, target: &str) {
+    if target.is_empty() {
+        if let Some(a) = c.extra.get_mut("looks").and_then(|v| v.as_array_mut()) {
+            for l in a.iter_mut().filter(|l| l["id"] == json!(unlock)) {
+                l["skin"] = json!("");
+            }
+        }
+    } else {
+        set_skin(c, unlock, target, "");
+    }
+}
+
+/// Skin ids are this computer's own: a career file brought in carries none (save::import)
+pub fn strip_skin_ids(c: &mut Career) {
+    if let Some(a) = c.extra.get_mut("looks").and_then(|v| v.as_array_mut()) {
+        for l in a.iter_mut().filter_map(|l| l.as_object_mut()) {
+            l.remove("skin");
+            l.remove("skins");
+        }
+    }
+}
+
 /// The Skin Studio adapter (the Trophy cabinet's "Make the skins"): each skin_plan entry with no
 /// skin yet gets one made from the sticker picture the page drew for it (`made`: [{unlock,
 /// target, png}], png base64 or a data URL), and skins of looks that are gone are deleted.
@@ -280,8 +310,19 @@ pub fn sync_skins(g: &crate::game::Game, c: &mut Career, made: &[Value]) -> Valu
     use base64::Engine;
     use crate::tools::playerskins::{delete_skin, make_skin, Spot, StickerSpec};
     let (mut done, mut deleted, mut failed) = (0, 0, Vec::new());
+    let read = |id: &str| crate::tools::weaponskins::skin_path(g, id).ok().and_then(|p| crate::tools::weaponskins::read_skin(&p).ok());
     for (unlock, target, skin) in skins_to_delete(c) {
-        // (already gone from Skin Studio: deleted there by hand)
+        // (only a skin this career made for this unlock: never one of the player's own, or another
+        // career's, whatever ids a career file carries)
+        let Some(saved) = read(&skin) else {
+            // (already gone from Skin Studio, deleted there by hand: the id is forgotten)
+            clear_skin(c, &unlock, &target);
+            continue;
+        };
+        if !made_by(&saved, &c.id, &unlock) {
+            clear_skin(c, &unlock, &target);
+            continue;
+        }
         match delete_skin(g, &skin) {
             Ok(()) => deleted += 1,
             Err(e) if crate::tools::weaponskins::skin_path(g, &skin).map(|p| p.exists()).unwrap_or(false) => {
@@ -290,15 +331,7 @@ pub fn sync_skins(g: &crate::game::Game, c: &mut Career, made: &[Value]) -> Valu
             }
             Err(_) => {}
         }
-        if target.is_empty() {
-            if let Some(a) = c.extra.get_mut("looks").and_then(|v| v.as_array_mut()) {
-                for l in a.iter_mut().filter(|l| l["id"] == json!(unlock)) {
-                    l["skin"] = json!("");
-                }
-            }
-        } else {
-            set_skin(c, &unlock, &target, "");
-        }
+        clear_skin(c, &unlock, &target);
     }
     let plan = skin_plan(c);
     for m in made.iter().take(64) {
@@ -376,6 +409,29 @@ mod tests {
             a.iter_mut().find(|l| l["id"] == "sp1").unwrap()["skin"] = json!("old");
         }
         assert_eq!(skins_to_delete(&c), [("sp1".to_string(), String::new(), "old".to_string())]);
+    }
+
+    #[test]
+    fn a_career_file_never_deletes_skins_it_didnt_make() {
+        // a hostile career file: a gone look pointing at the player's own skin and another career's
+        let mut c = crate::career::new_career("looks-hostile", "cstrike", 1);
+        earn(&mut c, "sp1", "sponsor_patch", "", json!({"who": "x"}));
+        set_skin(&mut c, "sp1", "player:sas", "my-own-skin");
+        set_skin(&mut c, "sp1", "player:gign", "other-career-skin");
+        set_skin(&mut c, "sp1", "player:gsg9", "ours");
+        lose(&mut c, "sp1");
+        let own = json!({"name": "Mine", "weapon": "player:sas"});
+        let other = json!({"earned": {"source": "career", "career": "someone-else", "unlock": "sp1"}});
+        let ours = json!({"earned": {"source": "career", "career": c.id, "unlock": "sp1"}});
+        assert!(!made_by(&own, &c.id, "sp1") && !made_by(&other, &c.id, "sp1"));
+        assert!(made_by(&ours, &c.id, "sp1") && !made_by(&ours, &c.id, "sp2"));
+        let deletable: Vec<String> = skins_to_delete(&c).into_iter().filter(|(u, _, s)| made_by(match s.as_str() { "my-own-skin" => &own, "other-career-skin" => &other, _ => &ours }, &c.id, u)).map(|(_, _, s)| s).collect();
+        assert_eq!(deletable, ["ours"], "only the one this career made");
+        // brought in through a career file: no skin ids at all
+        let text = serde_json::to_string(&json!({"format": "lscareer", "version": 1, "career": c})).unwrap();
+        let (got, _) = crate::career::save::import(&text, "imported1").unwrap();
+        assert!(list(&got).iter().all(|l| l.get("skin").is_none() && l.get("skins").is_none()), "{:?}", list(&got));
+        assert!(skins_to_delete(&got).is_empty());
     }
 
     #[test]
