@@ -30,6 +30,8 @@ book t gun name=NiP save 4-1 alley
 book t gun name=3D 2-1-2
 book t gun name=wNv save
 book t gun name=SK save full alley
+book t gun name=4K 2-1-2 outer plants
+book t gun name=zEx inner hard
 book ct mix
 book ct pistol name=CSS pistol 2 out 3 in
 book ct pistol name=VP pistol 3 A 1 link 1 B
@@ -52,6 +54,7 @@ book ct gun name=wNv eco all inner
 book ct pistol name=fnatic 1-4 pistol
 book ct gun name=wNv 3-2
 book ct gun name=3D deagle save outer stack
+book ct gun name=Team9 alley, two lower inner
 plan t when=pistol often=often src=CSS era=all conf=well id=train-t1 name=Pistol fake inside, out ladder
 group 2 for=bomb name=Bomb mid
 stop -1760 1568 -224
@@ -2078,3 +2081,160 @@ stop 1600 -250 -224
 stop 1300 -160 -224
 stop 1050 -100 -224 do=hold on=contact
 post 1300 -160 -224
+plan t when=pistol src=GG era=2003 conf=well id=p4-mp-gg-train-t ref=GF-5264 name=GG pistol inner to the ladder
+group 4 for=bomb name=Rush inner, push to the ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 throw=flash
+stop 260 -1280 -360
+stop 1300 -925 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224
+stop -450 -275 -224
+post 260 -1280 -360
+post 900 -1300 -360
+group 1 name=Holds outer
+stop -1700 1350 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=hold
+stop 1000 450 -224
+post 1000 450 -224
+plan t src=GG era=2003 conf=well id=p4-mp-gg-train-t2 ref=GF-5264 name=GG mid ladder fake, alley rush
+group 1 job=bait name=Mid: fakes up the ladder
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=hold for=6 throw=flash
+stop 700 100 -224
+post 700 100 -224
+group 4 for=bomb name=Alley rush
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224
+stop 1000 450 -224 throw=flash
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+plan t often=often src=4Kings era=2003 conf=well id=p4-mp-4k-train-t ref=GF-5267 name=4K 2-1-2 outer plants
+group 1 name=Mangiacapra: mid
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait until=45 throw=flash
+stop 700 100 -224
+post 700 100 -224
+group 2 for=bomb name=Alley
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=45 throw=smoke
+stop 1000 450 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+group 1 name=Ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait until=45
+stop -450 -275 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+group 1 for=lurk name=Migotti: flank from inner
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=hold until=65
+post -898 -598 -80
+plan t src=zEx era=2003 conf=well id=p4-mp-zex-train-t ref=GF-5269 name=zEx inner hard
+group 3 for=bomb name=Low ramp
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 throw=flash,smoke
+stop 260 -1280 -360
+post 260 -1280 -360
+post 900 -1300 -360
+group 2 name=Top
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -900 -1300 -144
+stop 200 -1750 -106 throw=flash
+stop 260 -1280 -360
+post 200 -1750 -106
+plan t src=zEx era=2003 conf=well id=p4-mp-zex-train-t2 ref=GF-5269 name=zEx mid rush
+group 5 for=bomb name=Mid rush
+stop -1700 1350 -224
+stop -300 720 -224 throw=smoke
+stop 250 250 -224 throw=flash,flash
+stop 700 100 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+post 700 100 -224
+post 1300 -160 -224
+plan t when=pistol often=rarely src=zEx era=2003 conf=well id=p4-mp-zex-train-p ref=GF-5269 name=zEx pistol late rush
+group 1 name=Stays in spawn
+stop -1760 1568 -224
+stop -1700 1350 -224 do=hold
+post -1700 1350 -224
+group 4 for=bomb name=Hold, rush near the end
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=hold until=75
+stop 1000 450 -224 throw=flash
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+plan t when=broke buy=save often=rarely src=TEC era=2003 conf=well id=p4-mp-tec-save ref=GF-5266 name=TEC save: stack in spawn
+group 5 gun=save name=Stack in spawn
+stop -1760 1568 -224
+stop -1700 1350 -224 do=hold
+post -1700 1350 -224
+plan ct src=GX era=2003 conf=well id=p4-mp-gx-train-ct ref=GF-5263 name=GX stacked outer
+group 4 name=Outer stack
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+post 1300 -160 -224
+group 1 for=anchor need=1 name=Inner alone
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+plan ct src=zEx era=2003 conf=well id=p4-mp-zex-train-ct ref=GF-5269 name=zEx mid swing, passive
+group 2 for=rotator name=Sunman Volcano: mid swing spots
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224 do=hold on=contact
+post 900 -600 -224
+group 1 name=Alley
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+group 2 for=anchor name=Inner
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+plan ct src=Team9 era=2003 conf=well id=p4-mp-t9-train-ct ref=GF-5271 name=Team9 alley, two lower inner
+group 1 name=XeqtR: alley
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+group 2 for=anchor name=Vesslan Quick: lower inner
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+group 2 for=rotator name=Outer, fast rotations
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224 do=hold on=contact
+post 900 -600 -224
