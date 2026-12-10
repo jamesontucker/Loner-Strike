@@ -46,7 +46,8 @@ fn power(p: &Player) -> u32 {
 /// Your star: your best player (not you)
 pub fn star(c: &Career) -> Option<String> {
     let me = &c.clan.id;
-    c.players.iter().filter(|p| &p.clan == me).max_by_key(|p| power(p)).map(|p| p.id.clone())
+    // (poaching never targets a person's player: co-op)
+    c.players.iter().filter(|p| &p.clan == me && !super::coop::is_human(p)).max_by_key(|p| power(p)).map(|p| p.id.clone())
 }
 
 pub fn unhappy(p: &Player) -> bool {

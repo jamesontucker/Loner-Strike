@@ -45,7 +45,8 @@ pub fn maybe(c: &mut Career, night: &str) -> Option<(String, String)> {
     }
     let me = c.clan.id.clone();
     let w = super::events::abs_week(c);
-    let mut ours: Vec<&Player> = c.players.iter().filter(|p| p.clan == me && p.extra.get("away").is_none_or(|_| away_of(p).is_some_and(|a| a.2 < w))).collect();
+    // (people have real lives already: real life is for bots only, co-op)
+    let mut ours: Vec<&Player> = c.players.iter().filter(|p| p.clan == me && !super::coop::is_human(p) && p.extra.get("away").is_none_or(|_| away_of(p).is_some_and(|a| a.2 < w))).collect();
     if ours.is_empty() {
         return None;
     }

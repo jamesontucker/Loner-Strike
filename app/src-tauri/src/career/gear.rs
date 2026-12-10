@@ -119,7 +119,8 @@ pub fn maybe_break(c: &mut Career, night: &str) -> Option<(String, bool)> {
         return None;
     }
     let me = c.clan.id.clone();
-    let starters: Vec<String> = c.players.iter().filter(|p| p.clan == me && !p.bench).map(|p| p.id.clone()).collect();
+    // (a person's PC never breaks in the story: co-op)
+    let starters: Vec<String> = c.players.iter().filter(|p| p.clan == me && !p.bench && !super::coop::is_human(p)).map(|p| p.id.clone()).collect();
     let who = starters.into_iter().find(|id| {
         let pct = if old_pc(c, id) { BREAK_PCT * 3 } else { BREAK_PCT / 2 };
         super::events::happens(c, "gear", &format!("pc/{id}"), pct / 2)
