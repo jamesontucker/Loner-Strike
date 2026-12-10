@@ -1316,7 +1316,7 @@ stop 900 -450 112
 stop 1400 -420 272 do=hold until=65
 stop 1800 -400 272
 post 1800 -400 272
-plan t deadline=80 src=GotFrag Midway era=2004 conf=common id=p5-inf-fake ref=GF-5621 name=Fake banana, hard halls
+plan t deadline=80 src=GotFrag-Midway era=2004 conf=common id=p5-inf-fake ref=GF-5621 name=Fake banana, hard halls
 group 2 job=bait name=Banana pressure, stay alive
 stop -1450 300 -63
 stop 150 700 96
