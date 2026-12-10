@@ -202,7 +202,7 @@ fn now() -> u64 {
     crate::sys::now() as u64
 }
 
-fn random_hex(bytes: usize) -> String {
+pub(crate) fn random_hex(bytes: usize) -> String {
     let mut b = vec![0u8; bytes];
     rand::thread_rng().fill_bytes(&mut b);
     hex(&b)
@@ -212,7 +212,7 @@ fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
 }
 
-fn sha(s: &str) -> String {
+pub(crate) fn sha(s: &str) -> String {
     hex(&Sha256::digest(s.as_bytes()))
 }
 
@@ -222,7 +222,44 @@ pub fn port() -> u16 {
 
 /// Whether anything is shared (people or open invites): the listener runs then.
 fn in_use(s: &Store) -> bool {
-    !s.members.is_empty() || s.invites.iter().any(|i| i.expires > now())
+    !s.members.is_empty() || s.invites.iter().any(|i| i.expires > now()) || crate::career::coop::link::in_use()
+}
+
+#[cfg(test)]
+thread_local! {
+    static TEST_ADDRESSES: std::cell::RefCell<Option<Vec<String>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Tests: where friends reach this computer, without the settings file
+#[cfg(test)]
+pub(crate) fn test_share_addresses(a: Vec<String>) {
+    TEST_ADDRESSES.with(|x| *x.borrow_mut() = Some(a));
+}
+
+/// Co-op Career (career/coop/link.rs): the addresses and port invites carry, the same list as
+/// shared control's (one listener, one way to reach this computer)
+pub(crate) fn share_addresses() -> (Vec<String>, u16) {
+    #[cfg(test)]
+    if let Some(a) = TEST_ADDRESSES.with(|x| x.borrow().clone()) {
+        return (a, DEFAULT_PORT);
+    }
+    let s = load();
+    (s.addresses.clone(), s.port.unwrap_or(DEFAULT_PORT))
+}
+
+/// Co-op Career: sets where friends reach this computer (the same checks as an invite's)
+pub(crate) fn set_share_addresses(addresses: Vec<String>) -> Result<Vec<String>, String> {
+    let a: Vec<String> = addresses.into_iter().map(|x| x.trim().to_string()).filter(|x| !x.is_empty() && x.len() <= 253).take(8).collect();
+    if a.iter().any(|x| x.starts_with("https://") || x.contains('/') || x.contains('@') || x.matches(':').count() > 1 || x.starts_with('[')) {
+        return Err(crate::i18n::Msg::new("coop.addressKind", "Use an IPv4 address or a host name, with a port if it isn't the usual one (a tunnel's TCP address works too).").en());
+    }
+    if a.iter().any(|x| !x.chars().all(|c| c.is_ascii_alphanumeric() || ".-:".contains(c))) {
+        return Err(crate::i18n::Msg::new("coop.addressKind", "Use an IPv4 address or a host name, with a port if it isn't the usual one (a tunnel's TCP address works too).").en());
+    }
+    edit(|s| {
+        s.addresses = a.clone();
+        Ok(a)
+    })
 }
 
 // ---- invites ---------------------------------------------------------------------
@@ -370,7 +407,7 @@ pub fn forget_server(id: &str) {
 }
 
 /// Nothing shared any more: the listener stops and the router's forwarding is taken away.
-fn quiet_if_unused() {
+pub(crate) fn quiet_if_unused() {
     // can't tell right now: left as it is
     if read_store().map_or(true, |s| in_use(&s)) {
         return;
@@ -583,7 +620,7 @@ static TRIES: Mutex<Option<HashMap<std::net::IpAddr, (u32, u64)>>> = Mutex::new(
 const TRIES_MAX: u32 = 10;
 const TRIES_WINDOW: u64 = 600;
 
-fn too_many_tries(ip: std::net::IpAddr) -> bool {
+pub(crate) fn too_many_tries(ip: std::net::IpAddr) -> bool {
     let mut t = TRIES.lock().unwrap_or_else(|e| e.into_inner());
     let t = t.get_or_insert_with(HashMap::new);
     t.retain(|_, (_, start)| now() <= *start + TRIES_WINDOW);
@@ -605,6 +642,11 @@ fn refuse(status: StatusCode, why: &str) -> Response {
 pub async fn guard(State(st): State<Shared>, req: Request, next: Next) -> Response {
     let (mut parts, body) = req.into_parts();
     let path = parts.uri.path().to_string();
+    // co-op Career is its own scope: its own keys and paths (career/coop/link.rs), never these rules
+    if path.starts_with("/api/coop/") {
+        let _ = &st;
+        return crate::career::coop::link::guard(parts, body, next).await;
+    }
     let peer = parts.extensions.get::<Peer>().map(|p| p.0.ip());
     if parts.method == Method::POST && path == "/api/control/redeem" {
         // (through a tunnel every try comes from this computer: the invite's secret is the guard)
@@ -1453,6 +1495,8 @@ pub fn share_routes() -> Router<Shared> {
         // the same paths the app window uses for its own servers (those are computer-only)
         .route("/api/servers/:id/console/send", post(api_helper_console))
         .route("/api/servers/:id/console/hints", post(api_helper_hints))
+        // co-op Career's clanmates (career/coop/link.rs guards these)
+        .merge(crate::career::coop::share_routes())
 }
 
 // ---- the listener ------------------------------------------------------------------------

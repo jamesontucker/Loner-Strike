@@ -212,6 +212,15 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/call"),
     ("POST", "/api/career/:id/why"),
     ("POST", "/api/career/:id/friends"),
+    // co-op Career (career/coop/): the host's panel, and the friend's own side
+    ("GET", "/api/career/:id/coop"),
+    ("POST", "/api/career/:id/coop"),
+    ("GET", "/api/coop/joined"),
+    ("POST", "/api/coop/joined/accept"),
+    ("GET", "/api/coop/joined/:id"),
+    ("POST", "/api/coop/joined/:id/act"),
+    ("POST", "/api/coop/joined/:id/play"),
+    ("POST", "/api/coop/joined/:id/leave"),
     ("GET", "/api/botfriends"),
     ("POST", "/api/botfriends/add"),
     ("POST", "/api/botfriends/update"),
@@ -752,6 +761,10 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/consequences", &["level"]),
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
+    ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind"]),
+    ("/api/coop/joined/accept", &["peek", "name"]),
+    ("/api/coop/joined/:id/act", &["do", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes"]),
+    ("/api/coop/joined/:id/play", &["restart"]),
     ("/api/career/:id/finale", &["what"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
@@ -1520,6 +1533,48 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route == "/api/career/:id/delete" {
         return Policy::Ask("delete a career and everything saved in it".into());
+    }
+    // co-op Career: friend management goes outward (to other people's apps): asked; settings are changes
+    if route == "/api/career/:id/coop" {
+        return match b("do").and_then(Value::as_str) {
+            Some("on") if on("on") => Policy::Ask("turn co-op on for this career (friends can join it with invites from this computer)".into()),
+            Some("on") => Policy::Ask("turn co-op off for this career (every friend loses access; their players stay as bots)".into()),
+            Some("invite") => Policy::Ask("make a co-op invite to this career for a friend (whoever gets it can join the clan once, within a day)".into()),
+            Some("cancel-invite") => Policy::Ask("cancel an unused co-op invite".into()),
+            Some("remove") => Policy::Ask("remove a friend from this co-op career (their access ends at once)".into()),
+            Some("reach" | "open-ports") => Policy::Ask("change where friends reach this computer for co-op (and open ports on the router)".into()),
+            Some("ready-start") => Policy::Ask("start the ready check for the career's next night (friends get a notification)".into()),
+            Some("start-night") => Policy::Ask("start the career's co-op night on the hidden server and join it with the game".into()),
+            Some("start-up") => Policy::Ask("move the co-op career one division up before its first league match".into()),
+            Some("vote-open") => Policy::Ask("open a vote for the co-op clan's friends".into()),
+            Some("answer-suggestion") => Policy::Ask("answer a friend's suggestion (they see the answer)".into()),
+            Some("settings") if on("binding") => Policy::Ask("make the co-op clan's plan-pick votes binding".into()),
+            Some("settings" | "officer" | "ready-wait" | "ready-cancel" | "vote-close" | "check") => Policy::Change,
+            _ => Policy::Ask("use the career's Co-op panel".into()),
+        };
+    }
+    if route == "/api/coop/joined/accept" {
+        return if on("peek") { Policy::Change } else { Policy::Ask("join a friend's co-op Career clan with their invite (your name and SteamID go to their app)".into()) };
+    }
+    if route == "/api/coop/joined/:id/act" {
+        return Policy::Ask(match b("do").and_then(Value::as_str) {
+            Some("ready") => "answer a co-op ready check for you (the host and your clan see it)",
+            Some("say") => "send a chat line in your co-op clan's #clan for you",
+            Some("player") => "make or change your player in a friend's co-op career",
+            Some("vote") => "vote in your co-op clan for you",
+            Some("suggest") => "send a suggestion to your co-op clan's captain for you",
+            Some("available") => "tell your co-op clan whether you can make a night",
+            Some("offnight") => "send an off-night summary to your co-op clan",
+            Some("crashed") => "tell your co-op clan your game crashed",
+            _ => "act in a friend's co-op career for you",
+        }
+        .into());
+    }
+    if route == "/api/coop/joined/:id/play" {
+        return Policy::Ask("start the game and join tonight's co-op night".into());
+    }
+    if route == "/api/coop/joined/:id/leave" {
+        return Policy::Ask("leave a friend's co-op Career clan (your player stays with them as a bot)".into());
     }
     if route == "/api/career/:id/recordings" {
         return Policy::Ask("change how many of a career's recordings are kept (older ones past it are deleted)".into());

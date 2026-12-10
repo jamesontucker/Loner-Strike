@@ -1,0 +1,267 @@
+use super::*;
+use crate::career::save::{Career, Night, Stats};
+use axum::body::Body;
+use axum::http::Request;
+
+fn career(id: &str) -> Career {
+    let mut c = crate::career::new_career(id, "cstrike", 1);
+    set_on(&mut c, true).unwrap();
+    c
+}
+
+fn kev(c: &mut Career, mate: &str) -> String {
+    let m = link::test_mate(mate, &c.id, "Kev", "STEAM_0:1:4242");
+    let r = MakeReq { name: "Kev".into(), country: "fi".into(), age: 19, pos: "entry".into(), gun: "ak47".into(), bio: "<b>hi</b>".into(), gender: String::new(), stats: Stats { aim: 95, reflexes: 95, nerve: 95, teamwork: 95, aggression: 50, utility: 95 } };
+    make_player(c, &m, &r).unwrap()
+}
+
+#[test]
+fn a_friends_player_is_fitted_and_has_no_voice() {
+    let mut c = career("c-coop-make");
+    let pid = kev(&mut c, "m1");
+    let p = c.player(&pid).unwrap();
+    let total = p.stats.aim as u32 + p.stats.reflexes as u32 + p.stats.nerve as u32 + p.stats.teamwork as u32 + p.stats.utility as u32;
+    assert!(total <= crate::career::budget::cap(&c), "{total}");
+    assert_eq!(human_of(p), Some("m1"));
+    assert!(p.extra.get("voice").is_none());
+    assert_eq!(p.clan, c.clan.id);
+    // made again: the look and position change, the points don't
+    let m = link::test_mate("m1", &c.id, "Kev", "");
+    let r = MakeReq { name: "Kevin".into(), pos: "awp".into(), gun: "awp".into(), stats: Stats { aim: 20, reflexes: 20, nerve: 20, teamwork: 20, aggression: 0, utility: 20 }, ..Default::default() };
+    let before = c.player(&pid).unwrap().stats.clone();
+    assert_eq!(make_player(&mut c, &m, &r).unwrap(), pid);
+    let p = c.player(&pid).unwrap();
+    assert_eq!((p.name.as_str(), p.pos.as_str()), ("Kevin", "awp"));
+    assert_eq!(p.stats, before);
+}
+
+#[test]
+fn co_op_roster_cap_is_ten() {
+    let mut c = crate::career::new_career("c-coop-cap", "cstrike", 1);
+    assert_eq!(crate::career::tryouts::max(&c) + 1, 8, "solo stays at 8");
+    set_on(&mut c, true).unwrap();
+    assert_eq!(crate::career::tryouts::max(&c) + 1, 10);
+}
+
+#[test]
+fn tonights_people_need_the_five_ready_and_a_steamid() {
+    crate::control::test_share_addresses(vec!["203.0.113.40".into()]);
+    let mut c = career("c-coop-people");
+    let (m, _) = link::test_add(&c.id, "Kev", "STEAM_0:1:4242", "");
+    let pid = kev(&mut c, &m.id);
+    // into the five
+    c.player_mut(&pid).unwrap().bench = false;
+    let n = Night { id: "w1".into(), kind: "match".into(), vs: c.others[0].id.clone(), map: "de_dust2".into(), maxrounds: 30, how: "coop".into(), state: "next".into(), ..Default::default() };
+    assert!(people(&c, &n).is_empty(), "no ready check yet");
+    let mut k = get(&c);
+    k.ready = Some(Ready { night: "w1".into(), answers: [(m.id.clone(), "ready".to_string())].into_iter().collect(), ..Default::default() });
+    put(&mut c, &k);
+    let ppl = people(&c, &n);
+    assert_eq!(ppl.len(), 1);
+    assert_eq!(ppl[0].2, "STEAM_0:1:4242");
+    let ini = crate::career::night::match_ini(&c, &n, "x");
+    let name = crate::career::clan::game_name(&c, c.player(&pid).unwrap());
+    assert!(ini.contains(&format!("humans=STEAM_0:1:4242|{name}|entry\r\n")), "{ini}");
+    let bots0 = ini.lines().find(|l| l.starts_with("bots0=")).unwrap();
+    assert!(!bots0.contains(&name), "a person isn't a bot tonight: {bots0}");
+    assert!(ini.contains("botping=0\r\n") && ini.contains("spectators=0\r\n"));
+    // a solo night: no co-op lines, the friend's player plays as a bot
+    let solo = Night { how: "play".into(), ..n.clone() };
+    let ini = crate::career::night::match_ini(&c, &solo, "x");
+    assert!(!ini.contains("humans=") && ini.lines().find(|l| l.starts_with("bots0=")).unwrap().contains(&name));
+    // the person's forced name comes back as their player, the host as "you"
+    let res = format!(r#"{{"id":"x","complete":1,"score":[16,10],"rounds":26,"teams":[{{"players":[{{"name":"{name}","bot":0,"k":20,"d":10,"rounds":26}},{{"name":"Gizmo","bot":0,"k":15,"d":12,"rounds":26}}]}},{{"players":[]}}],"log":[]}}"#);
+    let o = crate::career::night::parse_result(&res, "x", &c, &n).unwrap();
+    assert_eq!(o.teams[0].iter().map(|l| l.id.as_str()).collect::<Vec<_>>(), [pid.as_str(), "you"]);
+}
+
+#[test]
+fn the_friends_view_carries_nothing_private() {
+    let mut c = career("c-coop-view");
+    let (m, key) = link::test_add(&c.id, "Kev", "STEAM_0:1:7", "");
+    kev(&mut c, &m.id);
+    c.fund = 777;
+    let v = friend_view(&c, &m);
+    let t = v.to_string();
+    for no in [key.as_str(), "\"fund\"", "ledger", "seed", "STEAM_0:1:7", "\"key\""] {
+        assert!(!t.contains(no), "{no} in the friend's view");
+    }
+    assert_eq!(v["me"]["made"], true);
+    // only their own card has stats and memories
+    let full: Vec<&Value> = v["roster"].as_array().unwrap().iter().filter(|p| p.get("stats").is_some()).collect();
+    assert_eq!(full.len(), 1);
+    assert_eq!(full[0]["human"], true);
+    assert_eq!(full[0]["mark"], "+");
+}
+
+#[test]
+fn chat_lines_are_text_and_rate_limited() {
+    assert_eq!(plain("<script>x</script>\u{0007}", 200).contains('\u{0007}'), false);
+    let id = format!("m-rate-{}", crate::control::random_hex(3));
+    let n = (0..20).filter(|_| may_say(&id)).count();
+    assert_eq!(n, SAY_PER_MINUTE);
+}
+
+#[test]
+fn points_drift_a_little_toward_real_play() {
+    let mut c = career("c-coop-drift");
+    let pid = kev(&mut c, "m9");
+    let before = c.player(&pid).unwrap().stats.clone();
+    let l = Line { id: pid.clone(), rounds: 24, k: 30, d: 10, hs: 20, dmg: 24 * 110, ok: 8, od: 2, clutch: 2, ..Default::default() };
+    drift(c.player_mut(&pid).unwrap(), &l);
+    let p = c.player(&pid).unwrap();
+    for (a, b) in [(before.aim, p.stats.aim), (before.nerve, p.stats.nerve), (before.aggression, p.stats.aggression)] {
+        assert!((a as i32 - b as i32).abs() <= 1, "{a} -> {b}");
+    }
+    assert!(p.stats.aim >= before.aim);
+    // after a night: never past the cap
+    let n = Night { id: "w1".into(), kind: "match".into(), how: "coop".into(), ..Default::default() };
+    let o = Outcome { teams: [vec![l.clone()], vec![]], score: [16, 3], ..Default::default() };
+    for _ in 0..40 {
+        after_night(&mut c, &n, &o);
+    }
+    let p = c.player(&pid).unwrap();
+    let total = p.stats.aim as u32 + p.stats.reflexes as u32 + p.stats.nerve as u32 + p.stats.teamwork as u32 + p.stats.utility as u32;
+    assert!(total <= crate::career::budget::cap(&c));
+    assert_eq!(get(&c).measured[&pid].nights.len(), 6);
+}
+
+#[test]
+fn balance_moves_between_seasons_only_and_counts_people() {
+    let mut c = career("c-coop-bal");
+    assert_eq!(curve_shift(&c), 0);
+    for i in 0..3 {
+        kev(&mut c, &format!("mb{i}"));
+        // (names differ)
+        let last = c.players.last_mut().unwrap();
+        last.name = format!("Kev{i}");
+    }
+    let id = c.players.last().unwrap().id.clone();
+    let mut k = get(&c);
+    k.measured.insert(id, Measured { nights: vec![80.0; 6] });
+    put(&mut c, &k);
+    assert_eq!(curve_shift(&c), 0, "nothing changes within a season");
+    season_shift(&mut c, 58.0);
+    let s = curve_shift(&c);
+    assert!(s > 0 && s <= 12, "{s}");
+    assert!(growth_bonus(&c) <= 10);
+    // turned off: no shift
+    let mut k = get(&c);
+    k.balance = false;
+    put(&mut c, &k);
+    assert_eq!(curve_shift(&c), 0);
+}
+
+#[test]
+fn binding_votes_only_bind_plan_picks() {
+    let mut c = career("c-coop-vote");
+    let vid = open_vote(&mut c, "plan", "w1", "T opening on de_dust2", vec!["Long".into(), "Mid".into()]).unwrap();
+    assert!(open_vote(&mut c, "money", "w1", "x", vec!["a".into(), "b".into()]).is_err(), "never money");
+    let mut k = get(&c);
+    k.binding = true;
+    k.votes.iter_mut().find(|v| v.id == vid).unwrap().picks.insert("m1".into(), 1);
+    put(&mut c, &k);
+    close_vote(&mut c, &vid, Some(0)).unwrap();
+    assert_eq!(get(&c).votes.iter().find(|v| v.id == vid).unwrap().picked, Some(1), "binding: the people's pick stands");
+    let vid = open_vote(&mut c, "veto", "w2", "LAN veto", vec!["nuke".into(), "train".into()]).unwrap();
+    let mut k = get(&c);
+    k.votes.iter_mut().find(|v| v.id == vid).unwrap().picks.insert("m1".into(), 1);
+    put(&mut c, &k);
+    close_vote(&mut c, &vid, Some(0)).unwrap();
+    assert_eq!(get(&c).votes.iter().find(|v| v.id == vid).unwrap().picked, Some(0), "the veto is the captain's");
+}
+
+#[test]
+fn offnights_are_capped_a_week() {
+    let mut c = career("c-coop-off");
+    let m = link::test_mate("mo", &c.id, "Kev", "");
+    kev(&mut c, "mo");
+    assert!(apply_offnight(&mut c, &m, "aim", 5, vec![]).is_err(), "ten minutes at least");
+    for _ in 0..OFFNIGHTS_PER_WEEK {
+        apply_offnight(&mut c, &m, "pickup", 40, vec![20, 15]).unwrap();
+    }
+    assert!(apply_offnight(&mut c, &m, "aim", 40, vec![]).is_err());
+}
+
+#[test]
+fn turning_co_op_off_keeps_their_players_as_bots() {
+    let mut c = career("c-coop-off2");
+    let (m, key) = link::test_add(&c.id, "Kev", "", "");
+    let pid = kev(&mut c, &m.id);
+    set_on(&mut c, false).unwrap();
+    assert!(link::test_mate_for(&key).is_none(), "access gone at once");
+    let p = c.player(&pid).unwrap();
+    assert!(!is_human(p) && p.clan == c.clan.id);
+}
+
+#[test]
+fn mvp_can_be_a_person() {
+    let o = Outcome { score: [16, 10], teams: [vec![Line { id: "coop-m1".into(), k: 30, d: 5, rounds: 26, ..Default::default() }, Line { id: "leek".into(), k: 10, d: 18, rounds: 26, ..Default::default() }], vec![]], ..Default::default() };
+    assert_eq!(mvp(&o).as_deref(), Some("coop-m1"));
+}
+
+// ---- the link on the sharing listener, end to end ------------------------------------------
+
+fn state() -> crate::server::Shared {
+    use std::sync::{Arc, Mutex, OnceLock, RwLock};
+    Arc::new(crate::server::AppState { current: RwLock::new(None), hosts: RwLock::new(vec![]), lan_hosts: RwLock::new(vec![]), token: RwLock::new("testtoken0123456789".into()), app: OnceLock::new(), phone: Mutex::new(crate::app_api::Phone::default()) })
+}
+
+fn req(method: &str, uri: &str, key: Option<&str>, version: &str, body: &str) -> Request<Body> {
+    let mut b = Request::builder().method(method).uri(uri).header("content-type", "application/json").header("x-ls-version", version);
+    if let Some(k) = key {
+        b = b.header("authorization", format!("Bearer {k}"));
+    }
+    b.body(Body::from(body.to_string())).unwrap()
+}
+
+async fn send(st: &crate::server::Shared, r: Request<Body>) -> (u16, Value) {
+    use tower::ServiceExt;
+    let res = crate::server::router(st.clone(), crate::server::Listener::Share).oneshot(r).await.unwrap();
+    let s = res.status().as_u16();
+    let b = axum::body::to_bytes(res.into_body(), 1 << 22).await.unwrap();
+    (s, serde_json::from_slice(&b).unwrap_or(json!({})))
+}
+
+#[tokio::test]
+async fn the_link_lets_a_clanmate_do_only_what_co_op_allows() {
+    let st = state();
+    let v = crate::control::VERSION;
+    let c = career("c-coop-e2e");
+    crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
+    let secret = link::test_invite(&c.id);
+    // a wrong invite, then the right one (works once)
+    let (_, r) = send(&st, req("POST", "/api/coop/redeem", None, v, &json!({"invite": "0".repeat(32), "name": "Kev", "version": v}).to_string())).await;
+    assert!(r["error"].is_string());
+    let (s, r) = send(&st, req("POST", "/api/coop/redeem", None, v, &json!({"invite": secret, "name": "Kev", "steam": "STEAM_0:0:99", "version": v}).to_string())).await;
+    assert_eq!(s, 200, "{r}");
+    let key = r["key"].as_str().unwrap().to_string();
+    let (_, r) = send(&st, req("POST", "/api/coop/redeem", None, v, &json!({"invite": secret, "name": "Kev", "version": v}).to_string())).await;
+    assert!(r["error"].is_string(), "once");
+    // the view
+    let (s, r) = send(&st, req("GET", "/api/coop/friend/view", Some(&key), v, "")).await;
+    assert_eq!(s, 200, "{r}");
+    assert_eq!(r["career"]["id"], c.id.as_str());
+    // their player
+    let (s, r) = send(&st, req("POST", "/api/coop/friend/player", Some(&key), v, r#"{"name":"Kev","pos":"lurk","gun":"m4a1","age":20,"stats":{"aim":70,"reflexes":70,"nerve":60,"teamwork":60,"utility":60,"aggression":50}}"#)).await;
+    assert_eq!((s, r["ok"].as_bool()), (200, Some(true)), "{r}");
+    // a chat line
+    let (_, r) = send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, r#"{"text":"gl hf"}"#)).await;
+    assert_eq!(r["ok"], true, "{r}");
+    // nothing else: the career's own routes, servers, other careers' paths, query strings
+    for (m, p) in [("GET", format!("/api/career/{}", c.id)), ("POST", format!("/api/career/{}/coop", c.id)), ("GET", "/api/servers".into()), ("POST", "/api/coop/joined/accept".into()), ("GET", "/api/coop/friend/view?career=other".into()), ("POST", "/api/control/redeem".into()), ("GET", "/api/coop/friend/nothing".into())] {
+        let (s, r) = send(&st, req(m, &p, Some(&key), v, "{}")).await;
+        assert!(s == 401 || s == 403, "{m} {p}: {s} {r}");
+    }
+    // another version, no key, a wrong key
+    assert_eq!(send(&st, req("GET", "/api/coop/friend/view", Some(&key), "1.9.0", "")).await.0, 426);
+    assert_eq!(send(&st, req("GET", "/api/coop/friend/view", None, v, "")).await.0, 401);
+    assert_eq!(send(&st, req("GET", "/api/coop/friend/view", Some(&"a".repeat(64)), v, "")).await.0, 401);
+    // not JSON, too big
+    assert_eq!(send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, "text=hi")).await.0, 400);
+    assert_eq!(send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, &format!(r#"{{"text":"{}"}}"#, "x".repeat(70_000)))).await.0, 413);
+    // removed: the key stops at once
+    let mid = link::mates(&c.id)[0].id.clone();
+    link::remove(&mid).unwrap();
+    assert_eq!(send(&st, req("GET", "/api/coop/friend/view", Some(&key), v, "")).await.0, 401);
+}

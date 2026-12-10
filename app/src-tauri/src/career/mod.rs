@@ -39,6 +39,7 @@ pub mod site;
 pub mod kick;
 pub mod knows;
 pub mod consequences;
+pub mod coop;
 pub mod curve;
 pub mod era;
 pub mod friends;
@@ -104,6 +105,11 @@ fn player(seed: &world::Seed, clan: &str) -> Player {
 
 fn clan(seed: &world::ClanSeed) -> Clan {
     Clan { id: seed.id.into(), name: seed.name.into(), tag: seed.tag.into(), region: seed.region.into(), ..Default::default() }
+}
+
+/// Whether the league plays on the quick model (Match simulation Quick: no server ever runs)
+fn league_quick(c: &Career) -> bool {
+    c.league.as_ref().is_some_and(|s| s.level == "quick")
 }
 
 /// A map for the career's game: Condition Zero has its own versions of the classics
@@ -768,6 +774,8 @@ fn ticker(st: Shared) {
     if STARTED.set(()).is_err() {
         return;
     }
+    // co-op: the clans this app joined as a friend (ready checks, reminders)
+    coop::friend::start_poller(&st);
     std::thread::spawn(move || loop {
         std::thread::sleep(std::time::Duration::from_secs(60));
         for c in save::list_in(&save::root()) {
@@ -820,8 +828,9 @@ async fn blocking<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> 
 
 /// The Hall of Fame: legacies and fallen Hardcore clans of every career on this computer
 async fn api_hall() -> Reply {
-    let all = blocking(|| era::hall(&save::root())).await;
-    ok(json!({"hall": all}))
+    let (all, coop) = blocking(|| coop::hall_split(era::hall(&save::root()), &save::root())).await;
+    // (co-op is its own category: a clan of people is never ranked against a solo career)
+    ok(json!({"hall": all, "coop": coop}))
 }
 
 #[derive(Deserialize, Default)]
@@ -2190,6 +2199,8 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
 }
 
 fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
+    // co-op: people's measured levels, attendance and their points' drift (coop/mod.rs)
+    coop::after_night(c, n, &o);
     if n.kind == "lan" || n.kind == cups::KIND {
         // a World Finals game: the Locker room and people as after a match; the LAN goes on
         story::after_night(c, n, &o);
@@ -2468,7 +2479,11 @@ async fn api_delete(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
             return err(crate::i18n::Msg::new("career.notFound", "That career isn't on this computer.").en());
         }
         match std::fs::remove_dir_all(save::dir(&id)) {
-            Ok(()) => ok(json!({"ok": true})),
+            Ok(()) => {
+                // nobody keeps co-op access to a career that's gone
+                coop::link::forget_career(&id);
+                ok(json!({"ok": true}))
+            }
             Err(e) => err(crate::i18n::Msg::new("career.couldntDelete", "Couldn't delete the career ({{reason}}).").arg("reason", &e).en()),
         }
     })
@@ -2518,6 +2533,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/clan", post(api_clan))
         .route("/api/career/:id/crest", post(api_crest))
         .route("/api/career/:id/friends", post(api_friends))
+        // co-op Career: the host's panel and the friend's own side (coop/)
+        .merge(coop::routes())
 }
 
 #[derive(Deserialize)]

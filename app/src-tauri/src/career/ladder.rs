@@ -194,6 +194,9 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     }
     c.week = 1;
     super::consequences::new_season(c);
+    // co-op: the rival curve counts people, set between seasons only (coop/mod.rs)
+    let (lo, hi) = level(&div);
+    super::coop::season_shift(c, (lo + hi) as f32 / 2.0);
     // the division and its clans; a clan brought in from a roster takes the weakest one's place
     let mut others = clans_for(c, &next);
     let joining: Vec<String> = c.extra.get("joining").and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default();
