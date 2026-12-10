@@ -148,7 +148,7 @@ button.ms-b88 { cursor: pointer; }
 
 /* roster cards, tables */
 .ms-page { padding: 10px; display: grid; gap: 10px; }
-.ms-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ms-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; }
 .ms-card { background: rgba(20, 22, 25, .92); border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px #000, 0 0 0 3px #2c2f34, 0 0 0 4px #000; text-align: center; margin: 4px; }
 .ms-card .pic { height: 150px; background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c2) 40%, transparent), transparent 70%) #0b0c0e; display: grid; place-items: end center; overflow: hidden; }
 .ms-card .pic img { height: 190px; width: auto; margin-bottom: -40px; filter: drop-shadow(0 0 6px #000); }
@@ -170,7 +170,6 @@ button.ms-b88 { cursor: pointer; }
 /* narrower: the left column moves under the right one; a phone: one column */
 @container (max-width: 1100px) {
   .ms-cols { grid-template-columns: minmax(0, 1fr) 180px; grid-template-areas: "c r" "c l"; }
-  .ms-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @container (max-width: 700px) {
   .ms-web { padding: 14px 4px 14px; }
@@ -216,12 +215,12 @@ button.ms-b88 { cursor: pointer; }
 .ms-sw button[aria-pressed="true"] { outline: 2px solid var(--signal); outline-offset: 1px; }
 .ms-sw button em { position: absolute; right: 1px; bottom: 0; font: 700 10px var(--text); font-style: normal; color: #000; text-shadow: 0 0 2px #fff; }
 .ms-sw button:disabled { cursor: default; opacity: 1; }
-.ms-poses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.ms-poses { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
 .ms-poses button { padding: 2px; height: 84px; display: grid; place-items: end center; overflow: hidden; background: var(--deep); position: relative; }
 .ms-poses button img { display: block; height: 150px; width: auto; max-width: none; margin-bottom: -62px; }
 .ms-poses button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--signal); }
 .ms-poses button small { position: absolute; left: 0; right: 0; bottom: 0; font-size: 11px; background: rgba(0, 0, 0, .55); color: var(--bone); padding: 1px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ms-poses .up { place-items: center; font-size: 12px; color: var(--bone-dim); text-align: center; }
+.ms-poses .up { white-space: normal; line-height: 1.2; place-items: center; font-size: 12px; color: var(--bone-dim); text-align: center; }
 .ms-poses .up img { height: 100%; width: 100%; object-fit: cover; margin: 0; }
 .ms-poses .up .spinner { margin: 0 auto 4px; }
 .ms-f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -257,7 +256,7 @@ button.ms-b88 { cursor: pointer; }
   .ms-cz { grid-template-columns: minmax(0, 1fr); }
 }
 @container (max-width: 700px) {
-  .ms-poses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ms-poses { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ms-thm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ms-f2 { grid-template-columns: minmax(0, 1fr); }
   .ms-hdr h1 { font-size: 28px; }

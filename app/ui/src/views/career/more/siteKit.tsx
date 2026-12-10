@@ -71,34 +71,35 @@ export function themeStyle(cu: SiteCustom, clan: Clan): CSSProperties {
 // ---- the players' pictures, full length (siteFigure3d.ts, loaded on first use) ----------------------
 
 const figures = new Map<string, Promise<string | null>>();
-function figureOf(model: string, game: string, gun: string, w: number, h: number) {
+/** (one picture per person, drawn once at banner size: smaller places scale it down) */
+function figureOf(model: string, game: string, gun: string) {
   const px = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-  const key = `${model}|${game}|${gun}|${w}x${h}@${px}`;
+  const key = `${model}|${game}|${gun}@${px}`;
   let p = figures.get(key);
   if (!p) {
-    p = import("./siteFigure3d").then((m) => m.renderFigure(model, game, gun, Math.round(w * px), Math.round(h * px))).catch(() => null);
+    p = import("./siteFigure3d").then((m) => m.renderFigure(model, game, gun, Math.round(180 * px), Math.round(250 * px))).catch(() => null);
     figures.set(key, p);
   }
   return p;
 }
 
 /** a person's whole model as a picture URL (null until drawn, or where 3D can't draw) */
-export function useFigure(id: string, game: string, gun: string, w = 180, h = 250) {
+export function useFigure(id: string, game: string, gun: string) {
   const model = modelOf(id, game);
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
     setUrl(null);
-    void figureOf(model, game, gun || "ak47", w, h).then((u) => live && setUrl(u));
+    void figureOf(model, game, gun || "ak47").then((u) => live && setUrl(u));
     return () => {
       live = false;
     };
-  }, [model, game, gun, w, h]);
+  }, [model, game, gun]);
   return url;
 }
 
-export function Figure({ id, game, gun, className = "", style, w, h }: { id: string; game: string; gun: string; className?: string; style?: CSSProperties; w?: number; h?: number }) {
-  const url = useFigure(id, game, gun, w, h);
+export function Figure({ id, game, gun, className = "", style }: { id: string; game: string; gun: string; className?: string; style?: CSSProperties; w?: number; h?: number }) {
+  const url = useFigure(id, game, gun);
   return url ? <img className={className} style={style} src={url} alt="" draggable={false} data-figure={id} /> : null;
 }
 

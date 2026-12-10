@@ -340,7 +340,7 @@ export function Post({ view, openTab, post, t, welcome }: Pick<TabProps, "view" 
     <article className="ms-post" data-post={welcome ? "welcome" : kind}>
       <h4>{title}</h4>
       <div className="meta">
-        {t("moreSite.post.postedBy")} <a>{by}</a> {t("moreSite.post.on", { date: longDate(whenDate(post.when, c, view.clock)), cat: t(welcome ? "moreSite.post.catNews" : "moreSite.post.catMatches") })}
+        {t("moreSite.post.postedBy")} <a>{by}</a> {t("moreSite.post.on", { date: longDate(n ? nightDate(c, n, view.clock) : whenDate(post.when, c, view.clock)), cat: t(welcome ? "moreSite.post.catNews" : "moreSite.post.catMatches") })}
       </div>
       <div className="bd">
         {star && (

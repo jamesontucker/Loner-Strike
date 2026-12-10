@@ -31,7 +31,7 @@ export function renderFigure(model: string, game: string, gun: string, w: number
       const mid = fig.feet + fig.height / 2;
       const fov = 26;
       const cam = new THREE.PerspectiveCamera(fov, w / h, 1, 2000);
-      const dist = (fig.height * 0.56) / Math.tan(((fov / 2) * Math.PI) / 180);
+      const dist = (fig.height * 0.6) / Math.tan(((fov / 2) * Math.PI) / 180);
       cam.position.set(6, mid + 6, dist);
       cam.lookAt(new THREE.Vector3(0, mid - 1, 0));
       renderer.render(scene, cam);

@@ -9,7 +9,7 @@ import { Crest, hash } from "../art";
 import type { TabProps } from "../tabProps";
 import type { Career as CareerData, Clan, View } from "../types";
 import { clanName } from "../weekKit";
-import { gunName, SiteNav, type SubPage, type T } from "./ClanSite";
+import { gunName, type SubPage, type T } from "./ClanSite";
 import { moreArg, openMore } from "./pages";
 import { Banner, Blk, Bolts, Counter, Figure, longDate, nightDate, shortDate, slugOf, weekDate } from "./siteKit";
 import { Portrait } from "../models";

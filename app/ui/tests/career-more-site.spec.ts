@@ -109,7 +109,6 @@ test("the site's nav: roster cards, matches to the result, demos to Replay, foru
   await expect(site.locator("tr[data-night]")).toHaveCount(9);
   await site.locator('tr[data-night="w2"] button').click();
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "result");
-  await page.goBack().catch(() => undefined);
   // join us: Scouting (no tryouts open); forums: the league forum
   await openMore(page, c, "m-site");
   await page.locator('[data-nav="join"]').click();
