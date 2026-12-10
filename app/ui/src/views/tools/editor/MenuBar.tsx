@@ -122,8 +122,9 @@ export function MenuBar() {
           <button type="button" className="btn small" disabled={!!fileBusy} data-cmd="file.save" title={tr("editor:menuBar.saveTheProject")} onClick={() => void useEditor.getState().file("save")}>
             {tr("editor:menuBar.save")}
           </button>
+          {/* (2.0: the editor's Test in Play, the one way to play in every studio; the header's is left out) */}
           <button type="button" className="btn small primary" data-cmd="map.playtest" title={tr("editor:menuBar.compileItPut")} onClick={() => playtestNow()}>
-            {tr("editor:menuBar.playtest")}
+            {tr("nav:crossLink.testInPlay")}
           </button>
           <button type="button" className="btn small" data-cmd="map.publish" title={tr("editor:menuBar.makeAPackageToShare")} onClick={() => void publishMap()}>
             {tr("editor:menuBar.publish")}

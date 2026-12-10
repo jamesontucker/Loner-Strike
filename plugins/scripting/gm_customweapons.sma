@@ -197,6 +197,10 @@ new bool:g_hasHud[MAX_W];
 new bool:g_offer[MAX_W], g_price[MAX_W], g_offerTeam[MAX_W], g_give[MAX_W];
 new bool:g_hinted[33], bool:g_dry[33];
 new g_modeId[32];
+/* a stock weapon to hand the first human at their next spawn (lsw_give weapon_ak47: Skin Studio's
+   Test in Play asks while the game is still starting, before anyone has spawned) */
+new g_stockGive[32];
+#define TASK_STOCKGIVE 9750
 
 /* ---- per player ---- */
 new bool:g_inBase[33];             /* the base's own PrimaryAttack is running: its bullets are dropped */
@@ -313,7 +317,7 @@ public plugin_init()
 	register_clcmd("lsw_use", "cmd_use");
 	register_clcmd("say /use", "cmd_use");
 	register_clcmd("say_team /use", "cmd_use");
-	register_concmd("lsw_give", "cmd_give", ADMIN_CVAR, "<name> [player] - gives a custom weapon");
+	register_concmd("lsw_give", "cmd_give", ADMIN_CVAR, "<name> [player] - gives a custom weapon (or a stock weapon_*, to the first human, now or at their next spawn)");
 	register_concmd("lsw_list", "cmd_list", ADMIN_CVAR, "- the custom weapons and this mode's offer");
 	register_srvcmd("lsw_botbuy", "cmd_botbuy");
 	register_srvcmd("lsw_reload", "cmd_reload");
@@ -3608,6 +3612,9 @@ public ham_spawn_post(id)
 	remove_task(TASK_BOTITEMS + id);
 	if (is_user_bot(id))
 		set_task(random_float(0.8, 1.8), "task_bot_items", TASK_BOTITEMS + id);
+	else if (g_stockGive[0])
+		/* after the mode's own loadout */
+		set_task(0.4, "task_stock_give", TASK_STOCKGIVE + id);
 	else if (!g_hinted[id] && !task_exists(TASK_HINT + id))
 		set_task(4.0, "task_hint", TASK_HINT + id);
 	for (new w = 0; w < g_n; w++)
@@ -3634,6 +3641,43 @@ public task_hint(id)
 			client_print(id, print_chat, "%s", ls_cmd_text(id, "LSW_HINT"));
 			return;
 		}
+}
+
+public task_stock_give(task)
+{
+	new id = task - TASK_STOCKGIVE;
+	if (!g_stockGive[0] || !is_user_alive(id) || is_user_bot(id))
+		return;
+	stock_give(id, g_stockGive);
+	g_stockGive[0] = 0;
+}
+
+/* a stock weapon in the player's hands: the gun in its slot is dropped first (a second rifle
+   wouldn't be picked up), then it's the one held */
+#define STOCK_PRIMARY ((1 << CSW_SCOUT) | (1 << CSW_XM1014) | (1 << CSW_MAC10) | (1 << CSW_AUG) | (1 << CSW_UMP45) | (1 << CSW_SG550) | (1 << CSW_GALIL) | (1 << CSW_FAMAS) | (1 << CSW_AWP) | (1 << CSW_MP5NAVY) | (1 << CSW_M249) | (1 << CSW_M3) | (1 << CSW_M4A1) | (1 << CSW_TMP) | (1 << CSW_G3SG1) | (1 << CSW_SG552) | (1 << CSW_AK47) | (1 << CSW_P90))
+#define STOCK_PISTOL ((1 << CSW_P228) | (1 << CSW_ELITE) | (1 << CSW_FIVESEVEN) | (1 << CSW_USP) | (1 << CSW_GLOCK18) | (1 << CSW_DEAGLE))
+stock stock_give(id, const name[])
+{
+	new wid = get_weaponid(name);
+	if (wid <= 0)
+		return;
+	if (!user_has_weapon(id, wid))
+	{
+		new bits = ((1 << wid) & STOCK_PRIMARY) ? STOCK_PRIMARY : ((1 << wid) & STOCK_PISTOL) ? STOCK_PISTOL : 0;
+		if (bits)
+		{
+			new list[32], n, cls[32];
+			get_user_weapons(id, list, n);
+			for (new i = 0; i < n; i++)
+				if ((1 << list[i]) & bits)
+				{
+					get_weaponname(list[i], cls, charsmax(cls));
+					engclient_cmd(id, "drop", cls);
+				}
+		}
+		give_item(id, name);
+	}
+	engclient_cmd(id, name);
 }
 
 public task_spawn_give(task)
@@ -4283,6 +4327,21 @@ public cmd_give(id, level, cid)
 	read_argv(1, name, charsmax(name));
 	read_argv(2, who, charsmax(who));
 	new w = find_weapon(name);
+	if (w < 0 && equal(name, "weapon_", 7) && get_weaponid(name) > 0)
+	{
+		/* a stock weapon, for the first human (not "#1": a bot can have that userid): now when
+		   they're alive, else at their next spawn */
+		for (new p = 1; p <= MaxClients; p++)
+			if (is_user_alive(p) && !is_user_bot(p) && !is_user_hltv(p))
+			{
+				stock_give(p, name);
+				console_print(id, "[weapons] %s -> %d: now", name, p);
+				return PLUGIN_HANDLED;
+			}
+		copy(g_stockGive, charsmax(g_stockGive), name);
+		console_print(id, "[weapons] %s -> next spawn", name);
+		return PLUGIN_HANDLED;
+	}
 	if (w < 0)
 	{
 		console_print(id, "[weapons] no weapon %s", name);

@@ -25,7 +25,6 @@ button.sk-state { cursor: pointer; }
 button.sk-state:hover { color: var(--bone); text-decoration: underline; }
 .sk-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--bone-faint); }
 .sk-state.on .sk-dot { background: var(--ok); box-shadow: none; }
-.sk-play { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
 .sk-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
 .sk-item > .sk-how { flex: 1 1 180px; min-width: 0; }
 .sk-own { display: flex; gap: 6px; min-width: 0; margin-inline-start: auto; }

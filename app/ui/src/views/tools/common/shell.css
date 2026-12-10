@@ -50,3 +50,6 @@ html[data-tools-focus] .ps-main { height: max(480px, calc(100vh - 100px)); }
   .tools-focus-hint { animation: tools-focus-hint-in .18s ease-out; }
   @keyframes tools-focus-hint-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 }
+.tools-focus-bar-actions { margin-inline-start: auto; display: inline-flex; gap: 8px; }
+.tools-focus-bar-actions + .tools-focus-pill { margin-inline-start: 0; }
+.test-in-play-wrap { display: inline-flex; }

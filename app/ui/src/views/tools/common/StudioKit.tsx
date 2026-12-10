@@ -2,7 +2,7 @@
 // the head over the preview (the name, the modes it's on in, what to do next).
 
 import { Component, type ReactNode } from "react";
-import { BusyButton, Sheet } from "../../../ui";
+import { Sheet } from "../../../ui";
 import "./studiokit.css";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
@@ -122,19 +122,6 @@ export function StudioHead({ name, before, state, action }: { name: string; /** 
       {action && <div className="sk-act">{action}</div>}
     </header>
   );
-}
-
-/** "Play it": whatever is left to do, done (saved, turned on in a mode, the game started). */
-export function PlayIt({ dirty, quiet, busy, working, className = "btn", onClick }: { dirty: boolean; /** something else comes first */ quiet: boolean; /** it's the one at work */ busy: boolean; working: string | null; className?: string; onClick: () => void }) {
-  const label = (
-    <>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M5 3v18l16-9z" />
-      </svg>{" "}
-      {tr(dirty ? "classes:play.saveButton" : "classes:play.button")}
-    </>
-  );
-  return <BusyButton className={`${className} sk-play${quiet ? "" : " primary"}`} busy={busy} disabled={!!working} title={tr(dirty ? "classes:play.savesFirst" : "toolsCommon:kit.playHint")} label={label} busyLabel={working ?? ""} onClick={onClick} />;
 }
 
 /** Mode ids picked from the game's modes, as chips (a "modes" field: empty is every mode). */

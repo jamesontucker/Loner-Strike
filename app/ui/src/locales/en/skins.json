@@ -107,7 +107,8 @@
     "reverting": "Reverting…",
     "saving": "Saving…",
     "opening": "Opening…",
-    "all": "Coloring…"
+    "all": "Coloring…",
+    "play": "Starting…"
   },
   "changeLook": "Change look",
   "changeLookHelp": "Put your own textures on this weapon in Skin Studio",
@@ -193,5 +194,13 @@
   "shareFacts": {
     "textures": "Textures changed",
     "stickers": "Stickers"
+  },
+  "play": {
+    "info": "Puts the skin on and starts the game with the {{weapon}} in your hands",
+    "restartNote": "Your game is open: it restarts so the skin loads with the map.",
+    "restart": "Restart the game",
+    "starting": "Starting the game with your skin on.",
+    "startingWith": "Starting the game: the {{weapon}} is in your hands when you spawn.",
+    "buyIt": "Your skin is on. If the {{weapon}} isn't in your hands, buy one in the game to see it."
   }
 }

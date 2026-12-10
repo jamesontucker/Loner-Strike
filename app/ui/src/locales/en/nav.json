@@ -19,7 +19,7 @@
     "mods": "Mods",
     "skins": "Skins & models",
     "sounds": "Sounds",
-    "more": "Get more (GameBanana)",
+    "more": "Get maps & more",
     "servers": "Servers",
     "tools": "Create",
     "settings": "Settings"
@@ -209,7 +209,7 @@
     "quickPlay": "Quick play"
   },
   "desc": {
-    "career": "Run a CS clan, 2003-2007: its weeks, matches and people.",
+    "career": "Run a CS clan, 2004-2007: its weeks, matches and people.",
     "play": "Start a game: pick a mode, a map and how many bots.",
     "bots": "How many bots play and how well, their talk, and AI Conversation. Who they are is in Bot people.",
     "match": "The round rules: time, money, friendly fire and the like.",
@@ -228,13 +228,13 @@
     "mods": "Parts of Loner-Strike and other mods in your game, and their updates.",
     "skins": "The skins and models you have, and a look at each. Make your own in Skin Studio.",
     "sounds": "The sounds your game plays, and your own.",
-    "more": "Downloads from GameBanana: maps, skins, sounds and more. Things made with Loner-Strike are in Community.",
+    "more": "Get maps, skins and sounds: from GameBanana, or made with Loner-Strike (Community).",
     "settings": "The app: language, updates, the game folder and more.",
     "tools": {
       "overview": "Every tool to make maps, modes, weapons and more, as cards.",
       "skins": "The editor: your own look for weapons, player models and hands. What you have is in Library › Skins & models.",
       "people": "Who the bots are: kinds of people, how they play and talk, and the regulars' names. How many and how hard is in Play › Bots.",
-      "community": "Find and share what's made with Loner-Strike, and try it in a click. Downloads from GameBanana are in Library › Get more."
+      "community": "Find and share what's made with Loner-Strike, and try it in a click. Downloads from GameBanana are in Library › Get maps & more."
     }
   },
   "hint": {
@@ -268,7 +268,7 @@
     "match": "rules round time money friendly fire",
     "moderation": "reports bans kick chat",
     "skins": "models viewer weapons",
-    "more": "gamebanana download",
+    "more": "gamebanana download get more maps",
     "tools_people": "bots names personalities",
     "tools_community": "share publish download",
     "tools_playercfg": "crosshair config keys mouse",
@@ -282,13 +282,22 @@
   "backTo": "Back to {{page}}",
   "crossLink": {
     "testInPlay": "Test in Play",
-    "testInPlayInfo": "Start a game with what you made: Play opens, with a way back here.",
+    "testInPlayInfo": "Start a game with what you made.",
+    "testInPlayNothing": "Open or make something here first: Test in Play starts a game with it.",
+    "testInPlayBusy": "Starting…",
+    "testInPlayNoMap": "Open or make a map first: Test in Play compiles it and starts the game on it.",
+    "testInPlayNoMode": "Open or make a mode first: Test in Play starts a game in it.",
+    "testInPlayNoWeapon": "Pick or make a weapon first: Test in Play starts a game with it.",
+    "testInPlayNoClass": "Pick or make a class first: Test in Play starts a game with it.",
+    "testInPlayNoCreature": "Pick or make a creature first: Test in Play starts a game with it.",
+    "testInPlayNoPlugin": "Open a plugin first: Test in Play puts it in your game.",
+    "testInPlayNoSkin": "Pick a skin or make changes first: Test in Play puts it on and starts a game with that weapon.",
     "editIn": "Edit in {{tool}}",
     "cameFrom": "You came from {{tool}}.",
     "ownMode": "{{mode}} is your own mode from Game Mode Studio.",
     "ownMap": "{{map}} is a map you made in the Map editor.",
     "seeSkins": "See what you have in Skins & models",
-    "seeGetMore": "Downloads from GameBanana: Get more",
+    "seeGetMore": "From GameBanana: Get maps & more",
     "seeBotPeople": "Who the bots are: Bot people",
     "seeBots": "How many and how hard: Bots"
   }

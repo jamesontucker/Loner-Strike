@@ -3,6 +3,7 @@
 // shows the nodes running. The graph is our own JSON (schema.ts); the app does the checks,
 // the Pawn and the compiling (app/src-tauri/src/tools/studio/).
 
+import { useRegisterStudioPlay } from "../../../stores/studioPlay";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import type { ToolProps } from "../registry";
@@ -701,6 +702,17 @@ function Studio({ maps }: ToolProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Test in Play: the toolbar's button (beside the map and bots it plays with) with a mode open;
+  // in the header, off, on the list of modes and for a weapon's logic (it plays in Weapon Studio)
+  useRegisterStudioPlay(
+    "studio",
+    !graph
+      ? { run: () => undefined, reason: tr("nav:crossLink.testInPlayNoMode") }
+      : weaponLogic
+        ? { run: () => undefined, reason: tr("studio:studioPage.weaponLogicRun") }
+        : { run: () => void playtest(), inPage: true },
+  );
+
   if (!graph) {
     // (someone with modes of their own wants them first: a short header, Your modes, then the
     // examples and templates; the intro and the tour's banner are for someone new. While the list
@@ -960,7 +972,7 @@ function Studio({ maps }: ToolProps) {
           </>
         ) : (
           <button type="button" className="btn primary st-playtest" data-testid="studio-playtest" onClick={() => void playtest()} disabled={!!working || errors > 0} title={errors > 0 ? tr("studio:studioPage.fixTheProblemsFirstResults") : tr("studio:studioPage.compileWithTheDebuggerThen")}>
-            {tr("studio:studioPage.playtest")}
+            {tr("nav:crossLink.testInPlay")}
           </button>
         )}
         {narrow && (

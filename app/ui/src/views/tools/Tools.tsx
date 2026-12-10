@@ -77,7 +77,7 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
           <h2>{entry.label}</h2>
           <div className="section-actions">
             {/* (2.0: every studio, the same button in the same place) */}
-            {entry.group === "Studios" && <TestInPlay />}
+            {entry.group === "Studios" && <TestInPlay tool={entry.id} />}
             <ToolHistory tool={entry.id} />
             {docs && <DocsLink to={docs} what={docs === "publishing" ? "publishing" : entry.label} />}
             {TOOL_REFERENCE()[entry.id] && <ReferenceLink page={TOOL_REFERENCE()[entry.id].page} what={TOOL_REFERENCE()[entry.id].what} />}
@@ -88,7 +88,7 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
           {entry.beta && <span className="tag tools-beta">{tx("beta")}</span>} {entry.blurb} <SeeAlso from={`tools:${entry.id}`} />
         </p>
       </div>
-      <FocusPill label={entry.label} />
+      <FocusPill label={entry.label} actions={entry.group === "Studios" ? <TestInPlay tool={entry.id} /> : undefined} />
       <Suspense fallback={<Skeleton rows={4} />}>
         <Page key={`${entry.id}:${n}`} maps={maps} />
       </Suspense>

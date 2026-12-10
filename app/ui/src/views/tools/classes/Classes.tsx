@@ -3,6 +3,7 @@
 // (ClassStage), and its five steps beside it (Editor). "Play it" does whatever is left to do: saves,
 // turns it on in a mode, starts the game or makes you that class in the one that's running.
 
+import { StudioPlayAction } from "../../../stores/studioPlay";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useToolArg } from "../../../stores/tools";
@@ -15,7 +16,7 @@ import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { errorText, post, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
-import { AddToModes, ItemRow, ModesChip, ModesLine, PlayIt } from "../common/StudioKit";
+import { AddToModes, ItemRow, ModesChip, ModesLine } from "../common/StudioKit";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, listsOf, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeLists, type Problem, type Status } from "./classesApi";
@@ -419,8 +420,15 @@ export default function Classes() {
     </p>
   );
 
+  // Test in Play (the header's button, this studio's one way to play): saves what's left, then
+  // tries it in the running game or starts a mode with it (the Play sheet)
+  const playAction = shown
+      ? { run: () => void play(), busy: !!working && sheet !== "play", busyLabel: working ?? undefined, info: tr(dirty ? "classes:play.savesFirst" : "toolsCommon:kit.playHint") }
+      : { run: () => undefined, reason: tr("nav:crossLink.testInPlayNoClass") };
+
   return (
     <div className="cs ws cl tl-page">
+      <StudioPlayAction tool="classes" play={playAction} />
       <DraftBanner<{ game?: string; list?: Class[]; modes?: Record<string, ModeLists> }>
         tool="classes"
         hidden={dirty}
@@ -494,7 +502,6 @@ export default function Classes() {
                   {modeList && <ModesChip className="cl-state" modes={modeList} onIn={onIn} pending={onIn.length > 0 && pending} onClick={() => setSheet("modes")} />}
                   <div className="cl-acts">
                     {modeList && <AddToModes className="btn cl-addto" on={onIn.length > 0} busy={!!working} onClick={() => setSheet("modes")} />}
-                    <PlayIt className="btn" dirty={dirty} quiet={dirty || !onIn.length} busy={!!working && sheet !== "play"} working={working} onClick={play} />
                   </div>
                   <ItemRow name={nameOf(shown)} busy={!!working} full={all.length >= st.limits.maxClasses} onDuplicate={c ? () => add(c) : undefined} onRemove={c ? () => void remove() : undefined}>
                     {modeList && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.pick === "menu") ? "howPick" : "howGiven")} />}

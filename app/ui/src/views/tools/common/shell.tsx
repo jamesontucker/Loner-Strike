@@ -482,13 +482,14 @@ export function FocusButton() {
 
 /** In focus mode: the way back, in a slim bar of its own above the tool (in the page's flow, so
  *  it never sits on a tool's buttons; it used to float in the bottom-right corner over them). */
-export function FocusPill({ label }: { label?: string }): ReactNode {
+export function FocusPill({ label, actions }: { label?: string; /** (a studio's Test in Play: the header is hidden in focus) */ actions?: ReactNode }): ReactNode {
   const focus = useShell((s) => s.focus);
   const tool = useToolPage((s) => s.tool);
   if (!focus || !tool) return null;
   return (
     <div className="tools-focus-bar">
       <span className="tools-focus-bar-name">{label}</span>
+      {actions && <span className="tools-focus-bar-actions">{actions}</span>}
       <button type="button" className="tools-focus-pill" title={tx("showAppAroundTool", { FOCUS_KEY: focusKey() })} onClick={() => toggleFocus(false)}>
         <FocusIcon on />
         {tx("exitFocus")} <kbd>{focusKey()}</kbd>

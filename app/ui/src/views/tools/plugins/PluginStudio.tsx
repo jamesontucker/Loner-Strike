@@ -3,6 +3,7 @@
 // completions and docs from the game's include files, and compile / try it in my game with
 // the problems in plain words and the plugin's live log underneath.
 
+import { StudioPlayAction } from "../../../stores/studioPlay";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePoll } from "../../../api";
@@ -646,6 +647,18 @@ export default function PluginStudio(_: ToolProps) {
         </section>
       </div>
       {!wq.isLoading && wq.error && <p className="ps-note"><Trans t={tx} k="suggestionsAndDocsArenT" vars={{ message: (wq.error as Error).message }} /></p>}
+      {/* Test in Play (the header's button, this studio's one way to play): compiles the open plugin,
+          puts it in your game and restarts the map ("Try it in my game") */}
+      <StudioPlayAction
+        tool="plugins"
+        play={{
+          run: () => void run("try"),
+          reason: !open ? tr("nav:crossLink.testInPlayNoPlugin") : !isSource ? tx("openPluginSmaCompile") : open.readOnly ? tx("fileReadSaveCopy") : !data.compiler ? (data.compilerProblem ?? undefined) : undefined,
+          busy: busy === "try",
+          busyLabel: WORKING().try,
+          info: tx("compilePutGameRestart"),
+        }}
+      />
       <ActionBar
         dirty={!!key && dirty.has(key)}
         working={busy ? WORKING()[busy] : null}
@@ -655,7 +668,6 @@ export default function PluginStudio(_: ToolProps) {
         save={open && !open.readOnly ? { onClick: () => saveNow(), busyLabel: WORKING().save } : null}
         actions={[
           { label: tx("compile"), busyLabel: WORKING().compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkCompilerCtrlEnter", keyVars()) : data.compilerProblem ?? undefined },
-          { label: tx("tryMyGame"), busyLabel: WORKING().try, onClick: () => run("try"), disabled: !isSource || !data.compiler || !!open?.readOnly, title: open?.readOnly ? tx("fileReadSaveCopy") : !data.compiler ? data.compilerProblem ?? undefined : tx("compilePutGameRestart") },
           { label: tx("take"), busyLabel: WORKING().stop, onClick: stop, hidden: !isTrying },
         ]}
         more={moreActions({

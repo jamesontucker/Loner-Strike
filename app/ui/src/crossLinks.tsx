@@ -6,7 +6,8 @@
 import { crossGo, openPage, pageOf, useOrigin } from "./hubs";
 import { tr, useT } from "./i18n";
 import { Icon } from "./icons";
-import { Banner, useConfirm } from "./ui";
+import { Banner, BusyButton, useConfirm } from "./ui";
+import { useStudioPlay } from "./stores/studioPlay";
 
 /** the overlapping pages: from → [to, the link's text key] */
 // (Skins & models has its own banner for Skin Studio, and Get more its "Made with Loner-Strike"
@@ -36,15 +37,31 @@ export function SeeAlso({ from }: { from: string }) {
   );
 }
 
-/** "Test in Play": the same button in the same place in every studio. */
-export function TestInPlay() {
+/** "Test in Play": the same button in the same place in every studio, and each studio's one way
+ *  to play: it runs what the studio registered (stores/studioPlay.ts: the map editor's Playtest,
+ *  Weapon and Class Studio's Play it, Plugin Studio's Try it in my game…), so the game starts with
+ *  what's open. Off, with the reason, while the studio has nothing open to play. */
+export function TestInPlay({ tool }: { tool: string }) {
   const { t } = useT("nav");
-  const ask = useConfirm();
+  const play = useStudioPlay((s) => (s.tool === tool ? s.play : null));
+  const reason = play ? play.reason : t("crossLink.testInPlayNothing");
+  if (play?.inPage) return null;
   return (
-    <button type="button" className="btn small test-in-play" title={t("crossLink.testInPlayInfo")} onClick={() => void crossGo("play", ask)}>
-      <Icon name="play" size={14} />
-      {t("crossLink.testInPlay")}
-    </button>
+    <span className="test-in-play-wrap" title={reason || play?.info || t("crossLink.testInPlayInfo")}>
+      <BusyButton
+        className="btn small test-in-play"
+        busy={!!play?.busy}
+        busyLabel={play?.busyLabel ?? t("crossLink.testInPlayBusy")}
+        disabled={!play || !!reason}
+        onClick={() => play?.run()}
+        label={
+          <>
+            <Icon name="play" size={14} />
+            {t("crossLink.testInPlay")}
+          </>
+        }
+      />
+    </span>
   );
 }
 
