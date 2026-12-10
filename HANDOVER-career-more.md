@@ -135,5 +135,7 @@ Live Web Audio effect (low-pass ~11-16 kHz, light sample-rate crush, optional mo
   more.site.post.wonQuiet (no "thanks to the 0 who watched").
 - Last full Playwright (large, before the career-120 merge): 152 passed, 2 failed (both fixed after). cargo career:: 142 passed.
 - Screenshots per group: ~/loner-strike-bench/season-mockup/v6-real/{site,league,people}/.
-- Open: the UX agent's last career-120 commit (wording: "Let bots play", "Play it", week2.restPass) still to merge; World page
+- Merged career-120 a04a07c70 too (5f89a8f9e). FINAL GREEN: Playwright 157 large + 157 small (all career*.spec.ts), tsc clean,
+  cargo career:: 143, mcp:: 60. PC models dev server stopped after the runs.
+- Open: World page
   forgets a kind you turned off while its feature is off; autoplay in real webviews unverified (needs the app).
