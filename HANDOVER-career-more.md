@@ -113,3 +113,15 @@ Nothing posts automatically. Discord posting goes through the user's own webhook
 
 ## Decision 2026-12-09 (user): site music lo-fi effect
 Live Web Audio effect (low-pass ~11-16 kHz, light sample-rate crush, optional mono) on the user's MP3; no file conversion. Toggle "Lo-fi (2004 web radio)" in the site customizer, ON by default. Build with the site UI.
+
+## UI build (2026-12-09 night, v6 approved)
+- Merged career-120 at 486c051db into career-more-120 (ec2829de6); cargo career:: 140 passed after the merge.
+- Scaffolding d69ad602a + 38a69790b: `views/career/more/` (pages.ts `m-*` pages with parent tabs, MorePage, Links strip per
+  tab gated by Living world features, api.ts useMoreAct, types*.ts, flags.ts share/voicePreview/skinStudio = false),
+  `tests/more-fakes.ts`, `tests/career-more.spec.ts`, fixtures `more-{full,fresh,focused,custom}.json` from the ignored
+  test `career_more_fixtures` (more.rs; PC: `F:\ls-career\more-fx.cmd` via bg.ps1, then scp back). site.rs music `lofi` (default on).
+- Three page agents in worktrees `~/loner-strike-career-more-{site,league,people}` on branches `career-more-ui-{site,league,people}`
+  (PC names more-site/more-league/more-people). Brief: ~/loner-strike-sim/careerui/BRIEF-more.md. Merge each
+  into career-more-120 when done, then full tsc + Playwright + cargo career, screenshots vs v6 PNGs.
+- UX audit agent (career-120) suggestions for v6, kept to the approved mockup except the rest CTA naming the next real night:
+  presets with switches collapsed, Drama folded into the site switch, no "You" bar in tiredness. Listed for the user.
