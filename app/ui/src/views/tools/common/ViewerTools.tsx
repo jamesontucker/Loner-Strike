@@ -27,6 +27,9 @@ const control: {
   shot?: () => Promise<Blob | null>;
 } = {};
 
+/** A picture of the 3D view that's up (for a share card), or null. */
+export const viewShot = (): Promise<Blob | null> => control.shot?.() ?? Promise.resolve(null);
+
 /** Inside the Canvas: lends the camera to the panel. */
 export function ViewerControl() {
   const get = useThree((s) => s.get);

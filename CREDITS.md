@@ -132,7 +132,7 @@ The radio, in the app and on the website, plays the stations' own streams; nothi
 | [Play](https://github.com/google/fonts/tree/main/ofl/play) (titles in the app in languages other than English) | Jonas Hecksher (Playtypes) | SIL Open Font License 1.1 |
 | [Roboto Condensed](https://github.com/googlefonts/RobotoCondensed) (Cyrillic and Greek text in the app) | Christian Robertson (Google) | SIL Open Font License 1.1 |
 
-The website and the app each carry their own copies of the fonts (the app's are in `app/ui/public/fonts`, with the OFL text beside them), so neither contacts Google Fonts and the app looks the same offline.
+The website and the app each carry their own copies of the fonts (the app's are in `app/ui/public/fonts`, with the OFL text beside them), so neither contacts Google Fonts and the app looks the same offline. Share cards are drawn with the same fonts (TTF copies of Barlow and Big Shoulders, the Counter-Strike font and Play, in `app/src-tauri/src/share/fonts` with the OFL texts).
 
 ## Libraries
 The app is built with these, among many smaller ones. Every Rust crate and npm package, with its version, is in `app/src-tauri/Cargo.lock` and `app/ui/package-lock.json`, and each one's license is in its package.
@@ -145,6 +145,9 @@ The app is built with these, among many smaller ones. Every Rust crate and npm p
 | [ssh2](https://crates.io/crates/ssh2), with bundled [libssh2](https://libssh2.org) and [OpenSSL](https://www.openssl.org) | MIT or Apache-2.0; libssh2 BSD-3-Clause; OpenSSL Apache-2.0 |
 | [zip](https://github.com/zip-rs/zip2), [image](https://github.com/image-rs/image), [qrcode](https://github.com/kennytm/qrcode-rust), [igd-next](https://github.com/dariusc93/rust-igd) | MIT, or MIT or Apache-2.0 |
 | [Symphonia](https://github.com/pdeljanov/Symphonia) (reading MP3, Ogg Vorbis and FLAC sounds when they are imported) | MPL-2.0 |
+| [resvg](https://github.com/linebender/resvg) and [ttf-parser](https://github.com/harfbuzz/ttf-parser) (drawing share cards) | Apache-2.0 or MIT |
+| [arboard](https://github.com/1Password/arboard) (copying a share card as a picture) | MIT or Apache-2.0 |
+| [html-to-image](https://github.com/bubkoo/html-to-image) (a picture of a page or panel for a share card) | MIT |
 | [React](https://react.dev) | MIT |
 | [TanStack Query](https://tanstack.com/query) | MIT |
 | [zustand](https://github.com/pmndrs/zustand) | MIT |

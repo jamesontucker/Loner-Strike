@@ -10,6 +10,8 @@ import { ck, failed, OFFLINE, STEAMID, MuteControl, type Data, type Err, type Fi
 import { ShareList } from "./ShareList";
 import { BanList, PlayerHistory } from "./Admins";
 import { takeSub, TabLink } from "./goto";
+import { ShareButton, SharePageButton } from "../share/ShareButton";
+import { card } from "../share/cards";
 import { tr, Trans, serverText, fmtDate, fmtNumber, fmtFixed, fmtPercent } from "../i18n";
 
 type StatRow = {
@@ -274,6 +276,7 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
   const [cached] = useState(() => queryClient.getQueryData<CachedStats>(statsKey()));
   const [s, setS] = useState<Stats | null>(cached?.stats ?? null);
   const [error, setError] = useState("");
+  const statsBox = useRef<HTMLElement>(null);
   const loaded = useRef(!!cached);
   const followUp = useRef(0);
   const [busy, setBusy] = useState(false);
@@ -333,9 +336,10 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
   };
 
   return (
-    <section>
+    <section ref={statsBox}>
       <SectionHead title={tr("moderation:statsTab.statsRanks")} note={tr("moderation:statsTab.everyoneWhoHasPlayedHere")}>
         <BusyButton busy={busy} label={tr("moderation:statsTab.refresh")} busyLabel={tr("moderation:statsTab.refreshing")} onClick={() => load(true)} />
+        {s && s.players.length > 0 && <SharePageButton target={() => statsBox.current} title={tr("moderation:statsTab.statsRanks")} kicker={tr("share:stats.kicker")} />}
       </SectionHead>
       {!s ? (
         error ? <LoadError text={error} onRetry={() => (setError(""), load(true))} /> : <Skeleton rows={5} />
@@ -458,8 +462,26 @@ function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
           <BanButton id={p.auth} name={p.name} />
         </div>
       )}
+      <div className="row">
+        <ShareButton card={() => statsCard(p)} />
+      </div>
     </div>
   );
+}
+
+/** A stats card for one player's row (what the table shows; never their Steam ID). */
+function statsCard(p: StatRow) {
+  return card("stats", {
+    kicker: tr("share:stats.kicker"),
+    title: p.name,
+    you: { kills: p.k, deaths: p.d, kd: p.kd.toFixed(2), hs_pct: Math.round(p.hs_pct) },
+    rows: [
+      { label: tr("share:stats.rank"), value: `#${p.rank}`, hi: p.rank <= 3 },
+      { label: tr("share:stats.accuracy"), value: p.shots ? fmtPercent(p.acc) : "-" },
+      { label: tr("share:stats.damage"), value: fmtNumber(p.dmg) },
+      { label: tr("share:stats.timePlayed"), value: played(p.time) },
+    ],
+  });
 }
 
 // ---- chat log ---------------------------------------------------------------------------
