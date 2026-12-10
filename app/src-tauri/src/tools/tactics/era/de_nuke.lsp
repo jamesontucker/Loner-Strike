@@ -756,7 +756,7 @@ stop -250 -950 -416
 stop 240 -950 -408 do=wait
 stop 680 -775 -416
 post 680 -775 -416
-plan t deadline=75 src=GotFrag CAL era=2004-2005 conf=well id=p4-nuke-cal1 ref=GF-6118 name=CAL upper front
+plan t deadline=75 src=GotFrag-CAL era=2004-2005 conf=well id=p4-nuke-cal1 ref=GF-6118 name=CAL upper front
 group 2 for=bomb name=Hut HE spam
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -789,7 +789,7 @@ stop 1100 -1650 -416
 stop 750 -1600 -416 throw=flash
 stop 600 -1150 -416
 post 750 -1600 -416
-plan t deadline=80 src=GotFrag CAL era=2004-2005 conf=well id=p4-nuke-cal2 name=CAL upper from the rafters
+plan t deadline=80 src=GotFrag-CAL era=2004-2005 conf=well id=p4-nuke-cal2 name=CAL upper from the rafters
 group 1 for=bomb name=Bomb: spam from the hallways
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -827,7 +827,7 @@ stop -250 -950 -416 do=hold until=55
 stop 240 -775 -416
 stop 680 -775 -416
 post 600 -1150 -416
-plan t deadline=75 src=GotFrag CAL era=2004-2005 conf=well id=p4-nuke-cal3 name=CAL lower from outside
+plan t deadline=75 src=GotFrag-CAL era=2004-2005 conf=well id=p4-nuke-cal3 name=CAL lower from outside
 group 4 for=bomb name=Outside to lower
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -1154,7 +1154,7 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact
 post 525 -250 -641
-plan ct src=GotFrag CAL era=2004-2005 conf=well id=p4-nuke-calct ref=GF-6118 name=CAL 1-5 positions
+plan ct src=GotFrag-CAL era=2004-2005 conf=well id=p4-nuke-calct ref=GF-6118 name=CAL 1-5 positions
 group 1 name=#1: ramp room
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -1335,7 +1335,7 @@ stop -1000 -1080 -416
 stop -250 -950 -416 do=hold until=45
 stop -120 -600 -416
 post -250 -950 -416
-plan t deadline=70 src=GotFrag Webster era=2007 conf=common id=p5-nuke-tb32 ref=GF-37928 name=Webster 3/2 fast upper split
+plan t deadline=70 src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tb32 ref=GF-37928 name=Webster 3/2 fast upper split
 group 2 job=entry name=#1 #2 outside: smoke the box, into main
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -1370,7 +1370,7 @@ stop -250 -950 -416 do=wait until=30 throw=flash
 stop 240 -775 -416 throw=flash
 stop 680 -775 -416
 post 680 -775 -416
-plan t deadline=72 src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbfake ref=GF-37928 name=Webster fake upper to ramp
+plan t deadline=72 src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbfake ref=GF-37928 name=Webster fake upper to ramp
 group 1 name=#1: upper opening, then ramp
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -1514,7 +1514,7 @@ stop 638 200 -561
 stop 525 -250 -641
 post 525 -250 -641
 post 450 -650 -768
-plan t when=pistol src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbp ref=GF-37928 name=Webster pistol ramp rush
+plan t when=pistol src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbp ref=GF-37928 name=Webster pistol ramp rush
 group 1 job=entry name=Flasher: deep then close, HE the boxes
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -1656,7 +1656,7 @@ group 1 for=anchor name=Archi: passive rafters
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact throw=smoke,flash
 post 1060 -950 -88
-plan ct often=rarely src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbpass ref=GF-37928 name=Webster passive: concede upper
+plan ct often=rarely src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbpass ref=GF-37928 name=Webster passive: concede upper
 group 1 name=Garage behind the pipe
 stop 3200 -500 -352
 stop 1700 -1500 -416
@@ -1697,7 +1697,7 @@ stop 680 -775 -416 throw=he
 stop 240 -775 -416
 stop -250 -950 -416 do=hold on=contact
 post 240 -950 -408
-plan t when=pistol src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbp-delay ref=GF-37928 name=Webster pistol delayed upper
+plan t when=pistol src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbp-delay ref=GF-37928 name=Webster pistol delayed upper
 group 3 for=bomb name=Out of squeaky after the CT nades
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -1714,7 +1714,7 @@ stop 240 -950 -408 throw=flash
 stop 680 -775 -416
 stop 850 -850 -416
 post 850 -850 -416
-plan t when=pistol src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbp-131 ref=GF-37928 name=Webster pistol 1-3-1 fast upper
+plan t when=pistol src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbp-131 ref=GF-37928 name=Webster pistol 1-3-1 fast upper
 group 3 for=bomb name=Out of the hut for the rafter CT
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -1887,7 +1887,7 @@ stop -250 -950 -416 do=wait until=40
 stop 240 -775 -416 throw=flash
 stop 680 -775 -416
 post 680 -775 -416
-plan t src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbup ref=GF-37928 name=Webster upper rush
+plan t src=GotFrag-Webster era=2007 conf=common id=p5-nuke-tbup ref=GF-37928 name=Webster upper rush
 group 1 job=entry name=#1: smoke squeaky, out the hut
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -2160,7 +2160,7 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact throw=he
 post 525 -250 -641
-plan ct when=pistol src=GotFrag Webster era=2007 conf=common id=p6-nuke-tbpistol ref=GF-37928 name=Webster pistol flexible
+plan ct when=pistol src=GotFrag-Webster era=2007 conf=common id=p6-nuke-tbpistol ref=GF-37928 name=Webster pistol flexible
 group 2 for=anchor name=Ramp: one over, one under
 stop 3200 -500 -352
 stop 1100 -50 -416
