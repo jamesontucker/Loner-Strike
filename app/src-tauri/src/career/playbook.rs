@@ -300,6 +300,19 @@ pub struct Places {
     pub ct: [f32; 3],
     /// (A, its middle), (B, ...)
     pub sites: Vec<(String, [f32; 3])>,
+    /// The CT mid hold where the map's own is known (`known_ctmid`), else worked out on the route
+    pub ctmid: Option<[f32; 3]>,
+}
+
+/// A map's CT mid hold as the era held it, where the route's 72% would land somewhere worse:
+/// dust2's lands on xbox, out in the open; the era's mid player stood behind the mid doors
+/// (A/B by the Tactics agent: T win 70% -> 57.5% over 120 rounds, the holder dying first 51-53% ->
+/// 20-32%)
+pub fn known_ctmid(map: &str) -> Option<[f32; 3]> {
+    match map {
+        "de_dust2" => Some([-450.0, 1700.0, -128.0]),
+        _ => None,
+    }
 }
 
 fn middle(m: &Mark) -> [f32; 3] {
@@ -332,7 +345,7 @@ pub fn places(g: &Graph, nav: &Nav, marks: &[Mark]) -> Option<Places> {
     if sites.len() < 2 {
         return None;
     }
-    Some(Places { t: spot("t", "TSpawn")?, ct: spot("ct", "CTSpawn")?, sites })
+    Some(Places { t: spot("t", "TSpawn")?, ct: spot("ct", "CTSpawn")?, sites, ctmid: None })
 }
 
 // ---- the templates on the map (plans.ts fromTemplate) ------------------------------------------
@@ -389,7 +402,10 @@ pub fn from_template(g: &Graph, at: &Places, tpl_id: &str, site: usize, name: &s
         ("mid", g.snap(mx, my, None)),
         // (the CT side of mid: a CT watching mid from there, not from the middle the T AWPs look
         // down; dust2's mid player held from the CT side of the doors)
-        ("ctmid", { let [cx, cy] = along(&across.pts, across.len * 0.72); g.snap(cx, cy, None) }),
+        ("ctmid", match at.ctmid {
+            Some(p) => g.snap(p[0], p[1], Some(p[2])),
+            None => { let [cx, cy] = along(&across.pts, across.len * 0.72); g.snap(cx, cy, None) }
+        }),
     ]
     .into_iter()
     .collect();
@@ -556,6 +572,106 @@ pub fn era_playbook(g: &Graph, at: &Places, style_name: &str) -> Tactics {
         t.books.push(Book { side: side.into(), order: false, lines: lines.iter().map(|(slot, plan)| BookLine { slot: slot.to_string(), plan: plan.to_string() }).collect() });
     }
     t
+}
+
+// ---- the era books: real team plays from the 1.6 research (tools/tactics/era) -------------------
+
+/// The research books (tools/tactics/era/<map>.lsp, made from the CS 1.6 team-tactics research):
+/// each plan keeps its source team (`src`), the years it was played (`era`), how well it's sourced
+/// (`conf`) and its research row (`id`) as settings the brain leaves alone
+const ERA_BOOKS: &[(&str, &str)] = &[
+    ("de_dust2", include_str!("../tools/tactics/era/de_dust2.lsp")),
+    ("de_inferno", include_str!("../tools/tactics/era/de_inferno.lsp")),
+    ("de_nuke", include_str!("../tools/tactics/era/de_nuke.lsp")),
+    ("de_train", include_str!("../tools/tactics/era/de_train.lsp")),
+    ("de_aztec", include_str!("../tools/tactics/era/de_aztec.lsp")),
+    ("de_cbble", include_str!("../tools/tactics/era/de_cbble.lsp")),
+    ("de_dust", include_str!("../tools/tactics/era/de_dust.lsp")),
+];
+
+/// The sources every style plays (map guides, common knowledge, the era's usual setups)
+const COMMON_SRC: &[&str] = &["CSS", "era", "common", "community", "inferred", "GotFrag", "GameStar", "GSC", "Aztec-RU", "hacks-cs", "FAKE-04"];
+
+/// A style's real teams: the clans of that style play those teams' plays (SEASON-ERA-RESEARCH.md
+/// part 3 styles, matched to the teams the research has books for)
+fn style_teams(style: &str) -> &'static [&'static str] {
+    match style {
+        // fast, all-in hits and early aggression
+        "rush" => &["MiBR", "x3o", "Rival", "Project_kr", "Hacker.GM", "AGaming"],
+        // AWP picks first, then hit the weak side
+        "awp" => &["NoA", "Verge", "EG", "SK", "fnatic"],
+        // slow defaults, map control, late calls
+        "slow" => &["compLexity", "SoA", "VP", "Pentagram", "H2k", "PGS"],
+        // fakes and splits
+        "fakes" => &["3D", "WEW", "mousesports", "mouz", "Bootman"],
+        _ => &[],
+    }
+}
+
+fn era_start(era: &str) -> Option<u32> {
+    era.split(['-', ' ', ',']).next().and_then(|y| y.trim().parse().ok())
+}
+
+/// A clan's era book for this map from the research, if the map has one: a `plain` clan plays the
+/// whole book; the other styles play the common plays plus their own teams'. Plays a team only
+/// came up with later (`era` starting after this year) wait for their year. A book slot left
+/// without a line keeps the full book's lines for it, so no round type goes without a plan.
+pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
+    let text = ERA_BOOKS.iter().find(|(m, _)| *m == map)?.1;
+    let (all, _) = format::parse(text).ok()?;
+    let teams = style_teams(style_name);
+    let src_ok = |p: &Plan| {
+        let src = p.opts.get("src").map(String::as_str).unwrap_or("");
+        style_name == "plain" || teams.is_empty() || COMMON_SRC.contains(&src) || teams.contains(&src)
+    };
+    let year_ok = |p: &Plan| p.opts.get("era").and_then(|e| era_start(e)).map(|y| y <= year).unwrap_or(true);
+    let mut keep: Vec<bool> = all.plans.iter().map(|p| src_ok(p) && year_ok(p)).collect();
+    // (the books' lines pick the plans; a kept plan's follow-ups come along: finish, otherwise,
+    // and the calls in its `if` lines)
+    let book_ok = |keep: &[bool], b: &Book, l: &BookLine| all.plans.iter().zip(keep).any(|(p, k)| *k && p.side == b.side && p.name == l.plan);
+    let mut books: Vec<Book> = vec![];
+    for b in &all.books {
+        let mut lines: Vec<BookLine> = b.lines.iter().filter(|l| l.plan.is_empty() || book_ok(&keep, b, l)).cloned().collect();
+        for l in &b.lines {
+            if !lines.iter().any(|x| x.slot == l.slot) {
+                let mut more: Vec<BookLine> = b.lines.iter().filter(|x| x.slot == l.slot).cloned().collect();
+                for m in &more {
+                    if let Some(i) = all.plans.iter().position(|p| p.side == b.side && p.name == m.plan) {
+                        keep[i] = true;
+                    }
+                }
+                lines.append(&mut more);
+            }
+        }
+        books.push(Book { side: b.side.clone(), order: b.order, lines });
+    }
+    loop {
+        let mut grew = false;
+        for i in 0..all.plans.len() {
+            if !keep[i] {
+                continue;
+            }
+            let p = &all.plans[i];
+            let named: Vec<&str> = p.finish.iter().map(String::as_str).chain(std::iter::once(p.otherwise.as_str())).collect();
+            for (j, q) in all.plans.iter().enumerate() {
+                if !keep[j] && (named.contains(&q.name.as_str()) || p.lines.iter().any(|l| l.ends_with(&format!("name={}", q.name)))) {
+                    keep[j] = true;
+                    grew = true;
+                }
+            }
+        }
+        if !grew {
+            break;
+        }
+    }
+    let plans = all.plans.iter().zip(&keep).filter(|(_, k)| **k).map(|(p, _)| p.clone()).collect();
+    Some(Tactics { plans, books, throws: all.throws, lines: vec![] })
+}
+
+/// A clan's playbook for a Career night: the research book where the map has one, else the
+/// style's template playbook put on the map
+pub fn clan_playbook(map: &str, g: &Graph, at: &Places, style_name: &str, year: u32) -> Tactics {
+    era_book(map, style_name, year).unwrap_or_else(|| era_playbook(g, at, style_name))
 }
 
 /// What someone you kicked told them (kick.rs): a stack on the site your T rounds hit most, in

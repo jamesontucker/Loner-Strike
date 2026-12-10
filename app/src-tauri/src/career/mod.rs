@@ -260,10 +260,11 @@ fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &s
     // (only what's walkable from the spawns: no stop on a box top or a ledge island)
     let Some(first) = playbook::places(&graph, &nav, &marks) else { return vec![] };
     graph.keep_reachable(&[first.t, first.ct]);
-    let Some(at) = playbook::places(&graph, &nav, &marks) else { return vec![] };
+    let Some(mut at) = playbook::places(&graph, &nav, &marks) else { return vec![] };
+    at.ctmid = playbook::known_ctmid(map);
     let book = |clan: &str| -> crate::tools::tactics::format::Tactics {
         let extra = if clan == c.clan.id { c.clan.extra.clone() } else { c.others.iter().find(|o| o.id == clan).map(|o| o.extra.clone()).unwrap_or_default() };
-        let mut era = playbook::era_playbook(&graph, &at, &playbook::style_of(clan, &extra));
+        let mut era = playbook::clan_playbook(map, &graph, &at, &playbook::style_of(clan, &extra), c.year);
         if clan != c.clan.id {
             // (someone you kicked told them where your T rounds go: kick.rs)
             if let Some((site, w)) = kick::knows(c, clan) {
