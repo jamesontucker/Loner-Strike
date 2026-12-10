@@ -11,6 +11,8 @@ import type { Career as CareerData, Clock, Fate, Night, RoleView, View } from ".
 import { clanName, clanOf, feed, goTo, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, type Day, type DayItem } from "./weekKit";
 import "./week.css";
 import MoreLinks from "./more/Links";
+import { kindOf, nightKind } from "./more/leagueKit";
+import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -32,9 +34,10 @@ export default function Week({ view, setView, openTab }: TabProps) {
             {t("header.when", { season: t(`seasons.${c.season || "spring"}`), year: c.year, week: c.week })}. {realtime ? t("week2.paceRealtime") : t("week2.paceOwn")}
           </p>
         </div>
-        {tonight && (
+        {tonight && kindOf(tonight) === "rest" && <RestUpNext view={view} setView={setView} openTab={openTab} tonight={tonight} />}
+        {tonight && kindOf(tonight) !== "rest" && (
           <div className="wk-row wk-upnext">
-            <span className="wk-dim wk-sm">{t("week2.upNext", { day: dayName(tonightDay), kind: t(`night.${tonight.kind}`).toLowerCase() })}</span>
+            <span className="wk-dim wk-sm">{t("week2.upNext", { day: dayName(tonightDay), kind: nightKind(t, tonight).toLowerCase() })}</span>
             <button type="button" className="wk-go" onClick={() => goTo(openTab, "night", tonight.id)}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
           </div>
         )}
@@ -55,6 +58,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
       </ol>
       {!tonight && <p className="wk-dim career-done">{t("night.allDone")}</p>}
       <Rhythm days={days} clock={view.clock} />
+      <RestPanels view={view} />
       {realtime && tonight?.at && tonight.state === "next" && view.clock && (
         <div className="wk-tonight-clock">
           <ClockControls c={c} n={tonight} clock={view.clock} setView={setView} />
@@ -106,9 +110,9 @@ function DayCard({ d, view, tonight, setView, openTab }: { d: Day; view: View; t
   if (first.kind === "night") {
     const isNow = d.items.some((x) => nightOf(x) === tonight);
     return (
-      <li className={`wk-day ${d.items.map((x) => (x.kind === "night" ? x.n.kind : x.kind === "other" ? x.type : x.kind)).join(" ")}${isNow ? " now" : ""}`}>
+      <li className={`wk-day ${d.items.map((x) => (x.kind === "night" ? dayKind(x.n) : x.kind === "other" ? x.type : x.kind)).join(" ")}${isNow ? " now" : ""}`}>
         {head(isNow)}
-        {d.items.map((x, i) => (x.kind === "night" ? <NightBlock key={x.n.id} n={x.n} view={view} isNext={x.n === tonight} setView={setView} openTab={openTab} /> : <OtherBlock key={i} x={x} />))}
+        {d.items.map((x, i) => (x.kind === "night" && kindOf(x.n) === "rest" ? <RestNight key={x.n.id} n={x.n} view={view} setView={setView} isNow={x.n === tonight} /> : x.kind === "night" ? <NightBlock key={x.n.id} n={x.n} view={view} isNext={x.n === tonight} setView={setView} openTab={openTab} /> : <OtherBlock key={i} x={x} />))}
       </li>
     );
   }
@@ -152,8 +156,9 @@ function NightBlock({ n, view, isNext, setView, openTab }: { n: Night; view: Vie
   const round = roundName(c, n);
   const timeText = n.at ? timeOf(n.at) : "";
   return (
-    <div className={`career-night wk-night ${n.state}${isNext ? " next" : ""}`} aria-label={`${t(`night.${n.kind}`)} ${t("night.vs", { clan: vs?.name ?? n.vs })}`}>
-      <span className={`wk-kind ${n.kind}`}>{n.practice ? t(n.kind === "dryrun" ? "night.dryrun" : "week2.practiceMatch") : t(`night.${n.kind}`)}</span>
+    <div className={`career-night wk-night ${n.state}${isNext ? " next" : ""}`} aria-label={`${nightKind(t, n)} ${t("night.vs", { clan: vs?.name ?? n.vs })}`}>
+      <span className={`wk-kind ${n.kind}`}>{n.practice ? t(n.kind === "dryrun" ? "night.dryrun" : "week2.practiceMatch") : nightKind(t, n)}</span>
+      <MoreNightLine n={n} view={view} setView={setView} />
       <div className="wk-dop">
         {vs && <Crest clan={vs} size={40} />}
         <span>
