@@ -289,7 +289,12 @@ pub fn view(c: &Career) -> Value {
     let s = st(c);
     let star = star(c);
     let warned = star.as_ref().and_then(|id| c.player(id)).and_then(|p| p.extra.get("warned").cloned());
+    // (the page's bars: his loyalty, and the pull of the clan that made the offer; he stays after a
+    // talk when loyalty >= pull)
+    let loy = star.as_ref().and_then(|id| c.player(id)).map(|p| loyalty(c, p));
+    let pul = s["offer"]["from"].as_str().map(|f| pull(c, f));
     json!({
+        "loyalty": loy, "pull": pul,
         "on": events::feature(c, "transfers"),
         "locked": locked(c), "lockWeek": LOCK_WEEK,
         "star": star, "warned": warned,
@@ -366,5 +371,17 @@ mod tests {
         assert!(approach(&mut c, &target, true).is_err(), "one a week");
         c.week = LOCK_WEEK + 1;
         assert!(approach(&mut c, &target, false).is_err(), "rosters locked");
+    }
+
+    #[test]
+    fn view_shows_loyalty_and_the_offers_pull() {
+        let mut c = career();
+        let v = view(&c);
+        assert!(v["loyalty"].is_i64(), "the star's loyalty");
+        assert!(v["pull"].is_null(), "no offer, no pull");
+        let from = c.others[0].id.clone();
+        st_mut(&mut c)["offer"] = json!({"who": star(&c), "from": from});
+        let p = view(&c)["pull"].as_i64().unwrap();
+        assert!((1..=7).contains(&p));
     }
 }
