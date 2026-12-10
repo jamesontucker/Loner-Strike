@@ -841,6 +841,220 @@
     "pauseNote": "They run in the background, never while you play. Pause stops the one running; it goes on from its last round later.",
     "pausedNote": "Paused: the table waits for them."
   },
+  "scout2": {
+    "lead": "Numbers are real bot settings. What you’ve seen is exact; the rest is a range from scouting.",
+    "people": "People to scout",
+    "looking": "Looking for a clan",
+    "nobody": "Nobody's looking for a clan right now. Candidates turn up in #findclan at tryouts.",
+    "theirFive": "{{clan}}'s five",
+    "tryoutsOn": "Tryouts: {{count}} signed, {{need}} needed before the first night.",
+    "none": "Nobody to scout yet.",
+    "posAim": "{{pos}}, aim {{aim}}",
+    "status": {
+      "seen": "Seen at tryouts",
+      "report": "Scouted",
+      "unknown": "Not scouted yet",
+      "theirs": "Plays for {{clan}}"
+    },
+    "src": {
+      "seen": "Seen at tryouts. Exact.",
+      "report": "Scouted from a report. Ranges narrow at a tryout night.",
+      "unknown": "Only the #findclan post. Wide ranges.",
+      "theirs": "Plays for {{clan}}. Exact.",
+      "yours": "Your player. Exact."
+    },
+    "yourPos": "Your {{pos}}",
+    "compare": "{{a}} next to {{b}}",
+    "legend": {
+      "known": "known",
+      "range": "scouted range",
+      "needs": "what the role needs"
+    },
+    "needs": "The role needs {{n}}",
+    "posNeeds": "{{pos}} needs {{n}}+",
+    "what": {
+      "aim": "aim error, flicks, bursts",
+      "reflexes": "reaction time",
+      "nerve": "tilt, panic, clutches",
+      "teamwork": "trades, follows the plan",
+      "aggression": "peeks and pushes"
+    },
+    "words": {
+      "aim": {
+        "0": "misses a lot",
+        "1": "hits the body",
+        "2": "taps heads",
+        "3": "flicks well"
+      },
+      "reflexes": {
+        "0": "slow on the trigger",
+        "1": "a bit slow",
+        "2": "quick",
+        "3": "fast first shot"
+      },
+      "nerve": {
+        "0": "tilts early",
+        "1": "tilts by round four",
+        "2": "steady",
+        "3": "calm in 1 v 1s"
+      },
+      "teamwork": {
+        "0": "goes alone",
+        "1": "trades sometimes",
+        "2": "trades when asked",
+        "3": "always trades"
+      },
+      "aggression": {
+        "0": "hides well",
+        "1": "patient",
+        "2": "picks the moments",
+        "3": "always first in"
+      }
+    },
+    "form": "Form",
+    "formNote": "last 3 nights, from the results",
+    "noForm": "no nights yet",
+    "rising": "rising",
+    "cooling": "cooling off",
+    "deciding": "The deciding difference",
+    "aimClose": "Same aim, near enough.",
+    "decidingLine": "{{stat}} {{a}} against {{name}}’s {{b}}.",
+    "invite": "Invite to a tryout night",
+    "report": "Get a scouting report",
+    "habits": "{{clan}}'s habits"
+  },
+  "practice2": {
+    "thursday": "Thursday",
+    "headA": "{{day}} is a",
+    "scrim": "scrim",
+    "scrimTerm": "A practice match against another clan. Nothing on the table, but both sides learn.",
+    "headB": "night.",
+    "step1": "book an opponent below or pick a sparring team,",
+    "step2": "tick the plans to drill,",
+    "step3": "play it or watch.",
+    "headC": "Plans you drill get better in real matches.",
+    "topic": "post: players, region, server, map, skill. no cheaters, no campers, no kevin",
+    "postIn": "Post in {{chan}}",
+    "post1": "[{{tag}}] LF scrim {{day}} 9pm, 5v5 {{map}}, {{division}} skill, our srv. warmup for {{foe}}",
+    "post2": "{{clan}} still up for it? {{map}}, ur srv",
+    "posted": "Posted in #find-a-scrim.",
+    "offers": "Offers for {{day}}",
+    "offerLine": "{{region}}. {{map}}, {{rounds}} rounds.",
+    "dryOn": "Your five walk the plans on {{map}}.",
+    "sameClan": "You play them in week {{week}}. Both sides learn.",
+    "booked": "Booked",
+    "noOffers": "No scrim booked this week.",
+    "setup": "Practice setup",
+    "kinds": {
+      "dryrun": {
+        "name": "Dry run",
+        "text": "Your five walk a plan. No enemy. Learn routes, timings, throws."
+      },
+      "scrim": {
+        "name": "Scrim",
+        "booked": "{{clan}}, {{day}}, {{rounds}} rounds.",
+        "none": "Against a clan from #find-a-scrim."
+      },
+      "spar": {
+        "name": "Sparring team",
+        "text": "A bot clan set to a style you pick."
+      }
+    },
+    "like": "Like {{clan}}",
+    "fromScouting": "from scouting",
+    "map": "Map",
+    "mapNote": "Practice is on the next match's map.",
+    "drill": "Plans to drill",
+    "drillNone": "Nobody's run a plan yet: the first night teaches the book.",
+    "drillNote": "None ticked: they run the whole book.",
+    "start": {
+      "dryrun": "Start the dry run",
+      "scrim": "Get ready for the scrim",
+      "spar": "Start practice"
+    },
+    "knows": "Knows it",
+    "knowsNote": "How well each player knows each plan, 0 to 100. Higher: on time to the stops, meets up, lands the throws. Grows with dry runs and scrims, fades when a plan sits unused.",
+    "knowsLegend": "Green numbers: what the plans you picked should gain this week. Red: fading from no use.",
+    "bench_one": "{{name}} is on the bench and won't gain.",
+    "bench_other": "{{name}} are on the bench and won't gain.",
+    "coachTitle": {
+      "scrim": "Coach, the last scrim",
+      "match": "Coach, the last match",
+      "practice": "Coach, the last practice",
+      "none": "Coach"
+    },
+    "coachWon": "vs {{clan}}, {{map}}, won {{us}} : {{them}}",
+    "coachLost": "vs {{clan}}, {{map}}, lost {{us}} : {{them}}",
+    "coachDrew": "vs {{clan}}, {{map}}, {{us}} : {{them}}",
+    "coachNone": "The coach's notes come after your first night."
+  },
+  "league2": {
+    "nextMatch": "Your next match",
+    "getReady": "Get ready",
+    "whereWeek": "Week {{week}} of {{weeks}} on {{map}}.",
+    "where": {
+      "semi": "The semifinal on {{map}}.",
+      "final": "The final on {{map}}."
+    },
+    "whereLan": "The World Finals, on {{map}}.",
+    "stakes": {
+      "unbeaten": "{{clan}} have not lost all season.",
+      "winless": "{{clan}} haven't won a match yet.",
+      "top": "{{clan}} top the table.",
+      "rival": "{{clan}} are your rival."
+    },
+    "endedTitle": {
+      "champions": "Champions",
+      "final": "Second place",
+      "semi": "Out in the semifinal",
+      "missed": "Missed the playoffs"
+    },
+    "topFour": "Top four of {{n}} go on",
+    "playoffs": "Playoffs",
+    "flyOut": "Finalists fly out",
+    "titleDecided": "Top four play off",
+    "worldFinals": "World Finals",
+    "ballroom": "A ballroom in Rotterdam",
+    "semi": "Semi",
+    "final": "Final",
+    "groups": "Groups",
+    "grandFinal": "Grand final",
+    "cutNote": "Above the dashes goes to the playoffs.",
+    "mapLabel": "World map of the regions, with the way to the World Finals",
+    "regionsLabel": "Regions",
+    "home": "Home",
+    "fromThere": "From here: {{clans}}.",
+    "regions": {
+      "na": {
+        "name": "North America",
+        "note": "Every clan has a Kevin. Some have two."
+      },
+      "sa": {
+        "name": "South America",
+        "note": "Paid by the hour, so every round is a rush."
+      },
+      "eu": {
+        "name": "Western Europe",
+        "note": "Nine languages on one vent server. All of them are swearing."
+      },
+      "ee": {
+        "name": "Eastern Europe",
+        "note": "Cold rooms, warm barrels, one shared copy of the game."
+      },
+      "as": {
+        "name": "Asia",
+        "note": "Nobody has slept since the league started."
+      },
+      "me": {
+        "name": "Africa and Middle East",
+        "note": "Matches start when the power comes back."
+      },
+      "oc": {
+        "name": "Oceania",
+        "note": "Their ping is a phone number. They win anyway."
+      }
+    }
+  },
   "news": {
     "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",
     "rout": "{{w}} ran over {{l}}, {{ws}}-{{ls}}. Somebody check on {{l}}.",

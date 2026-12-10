@@ -240,6 +240,10 @@ fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &s
             out.plans.extend(src.plans.iter().filter(|p| p.side == side).cloned());
             out.books.extend(src.books.iter().filter(|b| b.side == side).cloned());
         }
+        // (a practice night's drilled plans: knows.rs set_drill)
+        if let Some(d) = c.clan.extra.get("drill").and_then(|v| v.as_array()) {
+            playbook::drill(&mut out, &d.iter().filter_map(|x| x.as_str().map(String::from)).collect::<Vec<_>>());
+        }
         out
     };
     let (hb, ab) = (book(home), book(away));
@@ -1483,6 +1487,9 @@ struct PracticeReq {
     /// "dryrun" or "spar"
     what: String,
     style: String,
+    /// the plans to drill (knows.rs set_drill); none: the whole book
+    #[serde(default)]
+    drill: Vec<String>,
 }
 
 /// A practice night (knows.rs): a dry run, or a practice match against a style
@@ -1500,7 +1507,8 @@ async fn api_practice(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req
             Ok(n) => n,
             Err(e) => return err(e),
         };
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "practice", "night": night, "kind": req.what, "style": req.style}));
+        knows::set_drill(&mut c, &night, &req.drill);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "practice", "night": night, "kind": req.what, "style": req.style, "drill": req.drill}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
             Err(e) => err(e),

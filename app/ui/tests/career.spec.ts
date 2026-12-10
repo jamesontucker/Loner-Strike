@@ -776,10 +776,12 @@ test("practice: what they know, a practice match on, the plans on the result", a
   const night = page.locator(".career-night.next").first();
   await expect(night).toContainText("12 rounds, all played, against Your rival.");
   await expect(night.getByRole("button", { name: "Call it off" })).toBeVisible();
+  await tab(page, "Practice").click();
   const table = page.getByRole("table", { name: "How well they know each plan" });
   await expect(table).toBeVisible();
   await expect(table.locator("tbody tr")).not.toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Put on a dry run" })).toBeDisabled();
+  await page.getByRole("radio", { name: /^Dry run/ }).click();
+  await expect(page.getByRole("button", { name: "Start the dry run" })).toBeDisabled();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "practice-week");
   await tab(page, "Last result").click();
@@ -792,13 +794,17 @@ test("practice: what they know, a practice match on, the plans on the result", a
 test("practice: put on a dry run", async ({ page }) => {
   const c = career(VIEWS(), "after-match");
   await open(page, { section: "career", handle: c.handle });
-  await page.getByRole("button", { name: "Put on a dry run" }).click();
+  await tab(page, "Practice").click();
+  await page.getByRole("radio", { name: /^Dry run/ }).click();
+  await page.getByRole("button", { name: "Start the dry run" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/practice", { what: "dryrun", style: "" }]);
-  await page.getByRole("combobox", { name: "They play like" }).selectOption("rush");
-  await page.getByRole("button", { name: "Put on a practice match" }).click();
+  expect(c.posts[0]).toEqual(["/api/career/c-20430-1/practice", { what: "dryrun", style: "", drill: [] }]);
+  await tab(page, "Practice").click();
+  await page.getByRole("radio", { name: /^Sparring team/ }).click();
+  await page.getByRole("radiogroup", { name: "They play like" }).getByRole("radio", { name: "Rushers" }).click();
+  await page.getByRole("button", { name: "Start practice" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
-  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/practice", { what: "spar", style: "rush" }]);
+  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/practice", { what: "spar", style: "rush", drill: [] }]);
 });
 
 test("the era's finale: the legacy, then keep going", async ({ page }) => {
