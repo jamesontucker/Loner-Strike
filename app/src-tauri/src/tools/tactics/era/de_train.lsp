@@ -27,6 +27,9 @@ book t gun name=SK 2-1-2 outside
 book t gun name=mousesports fake outside to inner
 book t gun name=fnatic 4 ivy 1 mid
 book t gun name=NiP save 4-1 alley
+book t gun name=3D 2-1-2
+book t gun name=wNv save
+book t gun name=SK save full alley
 book ct mix
 book ct pistol name=CSS pistol 2 out 3 in
 book ct pistol name=VP pistol 3 A 1 link 1 B
@@ -46,6 +49,9 @@ book ct gun name=SK inner pair, bomb-train AWP
 book ct gun name=fnatic fixed outside
 book ct gun name=wNv spawn 4-1
 book ct gun name=wNv eco all inner
+book ct pistol name=fnatic 1-4 pistol
+book ct gun name=wNv 3-2
+book ct gun name=3D deagle save outer stack
 plan t when=pistol often=often src=CSS era=all conf=well id=train-t1 name=Pistol fake inside, out ladder
 group 2 for=bomb name=Bomb mid
 stop -1760 1568 -224
@@ -1589,3 +1595,486 @@ stop 1300 -925 -324
 stop 260 -1280 -360 do=hold on=contact
 post 1300 -925 -324
 post 900 -1300 -360
+plan t src=NiP era=2006 conf=well id=p5-train-nip311 ref=GF-33563 name=NiP 3 ivy 1 mid 1 white walls
+group 3 for=bomb name=Ivy, methodical
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=50 throw=smoke,flash
+stop 1000 450 -224
+stop 1600 -250 -224
+post 1600 -250 -224
+post 1300 -160 -224
+group 1 name=Mid
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=hold until=50
+stop 700 100 -224
+post 700 100 -224
+group 1 for=lurk name=White walls flank
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=hold until=60
+post -898 -598 -80
+plan t src=Rival era=2004 conf=well id=p5-train-rival-in ref=GF-5861 name=Rival 5 white halls inner
+group 3 for=bomb name=Low ramp, deep oversmoke
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=wait throw=smoke,smoke
+stop 260 -1280 -360
+post 260 -1280 -360
+post 900 -1300 -360
+group 2 name=Top, smokes into the site
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -900 -1300 -144
+stop 200 -1750 -106 do=wait throw=smoke,flash
+stop 260 -1280 -360
+post 200 -1750 -106
+plan t src=EG era=2004 conf=well id=p5-train-eg23 ref=GF-5870 name=EG 2-3 ladder rush
+group 2 name=Mid: smoke Z and the 5 train
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait throw=smoke,flash
+stop 700 100 -224
+post 700 100 -224
+group 3 for=bomb name=Ladder rush, HEs off the ladder train
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait throw=he,he
+stop -450 -275 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+post 1300 -160 -224
+plan t when=broke buy=save src=SK era=2004 conf=well id=p5-train-sksave ref=GF-5914 name=SK save full alley
+group 5 for=bomb name=Alley rush
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224
+stop 1000 450 -224 do=wait throw=flash
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+plan t src=3D era=2005 conf=well id=p5-train-3d212 ref=GF-29834 name=3D 2-1-2
+group 2 for=bomb name=Alley: smoke one side, go the other
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=45 throw=smoke
+stop 1000 450 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+group 1 name=Mid: smokes and flashes to the alley
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait until=45 throw=smoke,flash
+stop 700 100 -224
+post 700 100 -224
+group 2 for=awp name=Ladder pair: smoke the bomb train
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait until=45 throw=smoke
+stop -450 -275 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+plan t src=3D era=2005 conf=well id=p5-train-3d32 ref=GF-29834 name=3D 3-2
+group 3 for=bomb name=Mid
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait throw=smoke,flash
+stop 700 100 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+post 700 100 -224
+group 2 name=Ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait
+stop -450 -275 -224
+stop 1050 -100 -224
+post -450 -275 -224
+plan t src=3D era=2005 conf=well id=p5-train-3d14 ref=GF-29834 name=3D 1-4 ladder
+group 1 name=Mid: smoke the Z hall
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=hold until=40 throw=smoke
+stop 700 100 -224
+post 700 100 -224
+group 4 for=bomb name=Ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait until=40 throw=flash
+stop -450 -275 -224
+stop 1050 -100 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1050 -100 -224
+plan t src=3D era=2005 conf=well id=p5-train-3d221 ref=GF-29834 name=3D 2-2-1
+group 2 name=Alley
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=45 throw=smoke
+stop 1000 450 -224
+stop 1600 -250 -224
+post 1600 -250 -224
+group 2 for=bomb name=Mid
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait until=45 throw=flash
+stop 700 100 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+group 1 name=Ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait until=45
+stop -450 -275 -224
+post -450 -275 -224
+plan t src=WEW era=2005 conf=well id=p5-train-wewfake ref=GF-6171 name=WEW fake inner, alley to outer
+group 3 job=bait name=Distract inner
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=hold until=50 throw=smoke,flash
+post -388 -875 -324
+group 2 for=bomb name=Alley pair into outer
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=50
+stop 1000 450 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+plan t src=WEW era=2005 conf=well id=p5-train-wew41 ref=GF-6171 name=WEW 4-1 ladder room watch
+group 1 for=lurk name=Ladder room: watch the inner rotation
+stop -1700 1350 -224
+stop -625 150 16
+stop -550 -395 16 do=hold
+post -550 -395 16
+group 4 for=bomb name=Outer
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait throw=smoke,flash
+stop 1000 450 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+plan t src=fnatic era=2006 conf=well id=p5-train-fn23 ref=GF-33376 name=fnatic 2 mid 3 inside fake
+group 2 job=bait name=Best mid spawns: rush mid
+stop -1700 1350 -224
+stop -300 720 -224 throw=flash
+stop 250 250 -224 do=hold until=50 throw=flash
+post 250 250 -224
+group 2 for=bomb name=White walls: low ramp smokes and HEs
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 do=wait until=50
+stop -388 -875 -324 throw=smoke,he
+stop 260 -1280 -360
+post 260 -1280 -360
+post 900 -1300 -360
+group 1 name=Flank the top
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -900 -1300 -144 do=wait until=50
+stop 200 -1750 -106
+stop 260 -1280 -360
+post 200 -1750 -106
+plan t when=broke buy=save src=wNv era=2006 conf=well id=p5-train-wnvsave ref=GF-34888 name=wNv save
+group 1 name=Jungle: distract inner, out the ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 do=hold for=5
+stop -550 -395 16
+stop -600 -425 -224
+stop -450 -275 -224
+post -450 -275 -224
+group 1 job=bait name=Sakula: show mid
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=hold until=40
+post 250 250 -224
+group 3 move=walk for=bomb name=Slow alley
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=40
+stop 1000 450 -224
+stop 1600 -250 -224
+post 1600 -250 -224
+post 1300 -160 -224
+plan t src=wNv era=2006 conf=well id=p5-train-wnvae ref=GF-34888 name=wNv anti-eco passive
+group 1 name=Jungle: spots mid
+stop -1700 1350 -224
+stop -300 720 -224 do=hold until=45
+stop 250 250 -224
+post 250 250 -224
+group 1 for=lurk name=mikk: inner flank
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80 do=hold until=60
+post -898 -598 -80
+group 3 move=walk for=bomb name=Slow alley
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=45
+stop 1000 450 -224
+stop 1600 -250 -224
+post 1600 -250 -224
+post 1300 -160 -224
+plan t src=wNv era=2006 conf=well id=p5-train-wnv32 ref=GF-34888 name=wNv fast 3-2
+group 2 for=bomb name=Ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait
+stop -450 -275 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+group 3 name=Mid, waits for the ladder pair
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait throw=smoke,flash
+stop 700 100 -224
+stop 1050 -100 -224
+post 700 100 -224
+post 1300 -160 -224
+plan t src=wNv era=2006 conf=well id=p5-train-wnvpick ref=GF-34888 name=wNv triple mid pick
+group 3 for=bomb name=Triple stack mid, pick the 5 train
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=hold until=45
+stop 700 100 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+post 700 100 -224
+group 1 name=Sakula: alley distract, pinch
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=hold until=45
+stop 1000 450 -224
+stop 1600 -250 -224
+post 1600 -250 -224
+group 1 for=lurk name=tK: watches inner
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 do=hold until=60
+post -898 -598 -80
+plan t src=fnatic era=2006 conf=well id=p6-train-fn3d name=fnatic mid rush outer, then inner
+group 3 name=Mid rush outer
+stop -1700 1350 -224
+stop -300 720 -224 throw=smoke
+stop 250 250 -224 throw=flash
+stop 700 100 -224 do=hold until=45
+stop -450 -275 -224
+stop -600 -425 -224
+stop -550 -395 16
+stop -898 -598 -80
+stop -388 -875 -324
+stop 260 -1280 -360
+post 900 -1300 -360
+group 2 for=bomb name=Inner when its CT pushed up
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 do=hold until=45
+stop -388 -875 -324 do=wait throw=flash
+stop 260 -1280 -360
+post 260 -1280 -360
+plan t src=3D era=2006 conf=well id=p6-train-3djmc name=3D 3 alley 2 leak
+group 3 for=bomb name=Alley
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=wait until=45 throw=smoke
+stop 1000 450 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+group 1 name=Leak out mid
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 do=wait until=45
+stop 700 100 -224
+post 700 100 -224
+group 1 name=Leak out the ladder
+stop -1760 1568 -224
+stop -625 150 16
+stop -550 -395 16
+stop -600 -425 -224 do=wait until=45
+stop -450 -275 -224
+post -450 -275 -224
+plan ct when=pistol src=3D era=2005 conf=well id=p5-train-3dctp ref=GF-29834 name=3D pistol: Z hall pair, solo inner
+group 2 name=Z hall, one falls back inner
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224 do=hold until=20 on=contact
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+group 1 name=shaG: bomb train on the ladder
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1300 -160 -224
+stop 1050 -100 -224 do=hold on=contact
+post 1300 -160 -224
+group 1 name=Dominator: alley
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+group 1 for=anchor name=Method: solo inner top ramp
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360
+stop 200 -1750 -106 do=hold on=contact
+post 1300 -925 -324
+plan ct when=pistol src=mousesports era=2005 conf=well id=p5-train-mouzctp ref=GF-30655 name=mousesports pistol pushes
+group 2 for=anchor name=Push the top of inner, fall back
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360
+stop 200 -1750 -106
+stop -900 -1300 -144 do=hold until=25 on=contact
+stop 200 -1750 -106 do=hold on=contact
+post 1300 -925 -324
+group 2 name=Push the ladder room
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224
+stop -450 -275 -224 do=hold until=30 on=contact
+stop 700 100 -224 do=hold on=contact
+post 900 -600 -224
+group 1 name=Alley right
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+plan ct when=broke buy=save src=wNv era=2006 conf=well id=p5-train-wnveco2 ref=GF-34888 name=wNv eco: scout outside, then inner
+group 3 gun=save name=Scout outside, then inner
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold until=25 on=contact
+stop 1600 -250 -224
+stop 1600 -850 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+group 2 gun=save for=anchor name=Inner
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 900 -1300 -360
+plan ct src=wNv era=2006 conf=well id=p5-train-wnvae-ct ref=GF-34888 name=wNv anti-eco 4-1
+group 1 for=anchor name=mikk: inner
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+group 1 name=Jungle: close on the ladder
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224
+stop -450 -275 -224
+stop -600 -425 -224 do=hold on=contact
+post -450 -275 -224
+group 1 name=Alley
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+group 2 name=Mid crossfire
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224 do=hold on=contact throw=he
+post 900 -600 -224
+plan ct often=rarely src=wNv era=2006 conf=well id=p5-train-wnvstack ref=GF-34888 name=wNv inner stack
+group 3 name=Rotate in
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224 do=hold until=30 on=contact
+stop 1600 -850 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+group 1 for=anchor name=mikk: spots upper
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360
+stop 200 -1750 -106 do=hold on=contact
+post 1300 -925 -324
+group 1 name=Sakula: alone outside
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224 do=hold on=contact
+post 1300 -160 -224
+plan ct src=wNv era=2006 conf=well id=p5-train-wnv32ct ref=GF-34888 name=wNv 3-2
+group 2 for=anchor name=mikk Jungle: inner
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+group 1 name=alex: alley
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
+post 1600 -250 -224
+group 1 name=Sakula: connector
+stop 1750 -1400 -324
+stop 1600 -850 -324 do=hold on=contact
+post 1600 -850 -324
+group 1 name=tK: mid from the back of alley
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1300 -160 -224 do=hold on=contact
+post 1300 -160 -224
+plan ct when=broke buy=save src=3D era=2006 conf=well id=p6-train-3deco name=3D deagle save outer stack
+group 4 gun=save name=Outer stack
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1300 -160 -224 do=hold on=contact
+post 1300 -160 -224
+group 1 gun=save name=Inner
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+plan ct when=pistol src=fnatic era=2006 conf=well id=p5-train-fnctp ref=GF-33376 name=fnatic 1-4 pistol
+group 1 for=anchor need=1 name=cArn: inner alone
+stop 1750 -1400 -324
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact
+post 1300 -925 -324
+group 1 name=f0rest: mid from Z
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224 do=hold on=contact
+post 900 -600 -224
+group 1 name=Archi: near the 6 train
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224
+stop 700 100 -224 do=hold on=contact
+post 700 100 -224
+group 2 name=dsn Tentpole: bomb train, ladder train
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1300 -160 -224
+stop 1050 -100 -224 do=hold on=contact
+post 1300 -160 -224
