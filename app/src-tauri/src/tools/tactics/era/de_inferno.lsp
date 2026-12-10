@@ -23,6 +23,12 @@ book t gun name=x3o apartments site rush
 book t gun name=compLexity banana triple smoke
 book t slump name=Spread
 book t last name=Banana execute
+book t pistol name=Bootman pistol sandwich
+book t pistol name=3D pistol mid fake to B
+book t gun name=compLexity 2-1-2 window to A
+book t gun name=H2k B rush
+book t gun name=H2k default 1-4
+book t gun name=EG 2-1-2 start
 book ct mix
 book ct pistol name=Pistol 2 banana 3 A
 book ct pistol name=Pistol aggressive banana
@@ -38,6 +44,10 @@ book ct gun name=VP default variation
 book ct gun name=VP passive
 book ct gun name=VP eco
 book ct slump name=2 banana 1 apartments 2 mid
+book ct gun name=H2k 3-2 default
+book ct gun name=mousesports smoke mid
+book ct gun name=fnatic A default
+book ct gun name=Eco middle dip squeeze
 plan t when=pistol often=often src=CSS era=all conf=well id=inf-t1 name=Pistol banana
 group 3 move=walk for=bomb name=Banana
 stop -1450 300 -63
@@ -353,8 +363,8 @@ stop -1425 0 -32
 stop 900 570 96
 stop 1400 600 160 do=hold until=35
 post 275 750 50
-plan t when=pistol src=VP era=2007-2008 conf=well id=p4-inf-vp1 ref=PB-VP-inf name=VP pistol mid and carpets
-group 1 name=jOHAN: pit then mid
+plan t when=pistol src=VP era=2006 conf=well id=p4-inf-vp1 ref=PB-VP-inf name=VP pistol mid and carpets
+group 1 name=F_1N: pit then mid
 stop -1450 300 -63
 stop 900 570 96 do=hold until=30
 stop 1400 600 160
@@ -371,7 +381,7 @@ stop 2300 300 160
 post 2300 300 160
 post 2600 -300 102
 post 2035 -250 272
-group 1 name=dMITRI: mid nades
+group 1 name=hooch: mid nades
 stop -1450 300 -63
 stop 900 570 96
 stop 1400 600 160 do=wait until=45 throw=smoke,flash
@@ -379,8 +389,8 @@ stop 1400 300 160 throw=flash
 stop 1800 300 160
 stop 2300 300 160
 post 1400 300 160
-plan t src=VP era=2007-2008 conf=well id=p4-inf-vp2 name=VP anti-eco probe
-group 2 for=bomb name=b0RIS jOHAN: long
+plan t src=VP era=2006 conf=well id=p4-inf-vp2 name=VP anti-eco probe
+group 2 for=bomb name=Snoop F_1N: long
 stop -1425 0 -32
 stop 400 -100 74
 stop 900 -450 112
@@ -390,7 +400,7 @@ stop 2035 -250 272
 stop 2300 300 160
 post 2300 300 160
 post 2035 -250 272
-group 1 name=dMITRI: banana check
+group 1 name=hooch: banana check
 stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96 do=hold until=45
@@ -408,7 +418,7 @@ stop 1400 600 160 do=hold until=50
 stop 1400 300 160
 stop 2300 300 160
 post 2050 900 136
-plan t when=broke buy=save src=VP era=2007-2008 conf=well id=p4-inf-vp3 name=VP eco up long
+plan t when=broke buy=save src=VP era=2006 conf=well id=p4-inf-vp3 name=VP eco up long
 group 3 for=bomb name=Long
 stop -1425 0 -32
 stop 400 -100 74
@@ -426,7 +436,7 @@ stop 1400 600 160
 stop 1400 300 160 do=hold until=50
 stop 1800 300 160
 post 1800 300 160
-group 1 name=Aleksey K.: mid flashes
+group 1 name=LeX: mid flashes
 stop -1450 300 -63
 stop 900 570 96
 stop 1400 600 160 do=wait until=50 throw=flash
@@ -434,10 +444,10 @@ stop 1400 300 160 throw=flash
 stop 1800 300 160
 stop 2300 300 160
 post 2050 900 136
-plan t src=VP era=2007-2008 conf=well id=p4-inf-vp4 name=VP default 3-2
+plan t src=VP era=2006 conf=well id=p4-inf-vp4 name=VP default 3-2
 finish name=VP default: hit A
 finish name=VP default: fake A, B
-group 2 name=jOHAN b0RIS: long
+group 2 name=F_1N Snoop: long
 stop -1425 0 -32
 stop 400 -100 74
 stop 900 -450 112
@@ -451,7 +461,7 @@ stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96
 stop 350 1700 120 do=hold until=45
-plan t often=never src=VP era=2007-2008 conf=well id=p4-inf-vp4a name=VP default: hit A
+plan t often=never src=VP era=2006 conf=well id=p4-inf-vp4a name=VP default: hit A
 group 2 for=bomb name=Long
 stop 1800 -400 272 do=wait throw=flash
 stop 2035 -250 272
@@ -475,7 +485,7 @@ stop 1800 300 160
 stop 2300 300 160
 post 2050 900 136
 post 1800 300 160
-plan t often=never src=VP era=2007-2008 conf=well id=p4-inf-vp4b name=VP default: fake A, B
+plan t often=never src=VP era=2006 conf=well id=p4-inf-vp4b name=VP default: fake A, B
 group 2 name=Fake A, follow
 stop 1800 -400 272 do=wait throw=flash,smoke
 stop 1400 -420 272
@@ -499,8 +509,8 @@ stop 650 2000 128 throw=flash
 stop 450 2750 160
 post 450 2750 160
 post 300 3100 160
-plan t deadline=75 src=VP era=2007-2008 conf=well id=p4-inf-vp5 name=VP fast switch to banana site
-group 1 name=b0RIS: window noise
+plan t deadline=75 src=VP era=2006 conf=well id=p4-inf-vp5 name=VP fast switch to banana site
+group 1 name=Snoop: window noise
 stop -1425 0 -32
 stop 900 570 96
 stop 1400 600 160 do=wait for=5
@@ -759,15 +769,15 @@ stop 2500 1250 160
 stop 2250 1000 160
 stop 2300 300 160 do=hold on=contact
 post 2250 1000 160
-plan ct when=pistol src=VP era=2007-2008 conf=well id=p4-inf-vpct1 name=VP pistol aggressive
-group 1 name=b0RIS: mid, window exit
+plan ct when=pistol src=VP era=2006 conf=well id=p4-inf-vpct1 name=VP pistol aggressive
+group 1 name=Snoop: mid, window exit
 stop 2200 2450 80
 stop 1750 1750 160
 stop 1800 1150 160
 stop 1450 1000 160 do=hold until=25 on=contact
 stop 1400 300 160 do=hold on=contact
 post 1800 300 160
-group 1 name=jOHAN: mid, 7 and 8
+group 1 name=F_1N: mid, 7 and 8
 stop 2200 2450 80
 stop 1750 1750 160
 stop 1800 1150 160 do=hold until=25 on=contact
@@ -784,14 +794,14 @@ stop 2200 2450 80
 stop 2500 1250 160
 stop 2300 300 160 do=hold on=contact
 post 2250 1000 160
-group 2 for=anchor name=dMITRI Aleksey N.: banana
+group 2 for=anchor name=hooch HEL1: banana
 stop 2200 2450 80
 stop 900 3200 160
 stop 450 2750 160
 stop 650 2000 128 do=hold on=contact throw=he
 post 2200 2450 80
 post 900 3200 160
-plan ct src=VP era=2007-2008 conf=well id=p4-inf-vpct2 name=VP anti-eco passive
+plan ct src=VP era=2006 conf=well id=p4-inf-vpct2 name=VP anti-eco passive
 group 2 name=Banana exit nades
 stop 2200 2450 80
 stop 900 3200 160
@@ -806,7 +816,7 @@ stop 2250 1000 160
 stop 2300 300 160 do=hold on=contact
 post 2250 1000 160
 post 2500 1250 160
-plan ct when=broke buy=save src=VP era=2007-2008 conf=well id=p4-inf-vpct3 name=VP eco
+plan ct when=broke buy=save src=VP era=2006 conf=well id=p4-inf-vpct3 name=VP eco
 group 1 name=Top of banana
 stop 2200 2450 80
 stop 900 3200 160
@@ -824,15 +834,15 @@ stop 900 3200 160
 stop 450 2750 160
 stop 600 2450 176 do=hold on=contact
 post 2200 2450 80
-plan ct src=VP era=2007-2008 conf=well id=p4-inf-vpct4 name=VP default fast frags
-group 1 name=Aleksey K.: mid push
+plan ct src=VP era=2006 conf=well id=p4-inf-vpct4 name=VP default fast frags
+group 1 name=LeX: mid push
 stop 2200 2450 80
 stop 1750 1750 160
 stop 1800 1150 160
 stop 1450 1000 160 do=hold until=40 on=contact
 stop 1400 600 160 do=hold on=contact throw=flash
 post 1800 1150 160
-group 2 name=b0RIS jOHAN: zone 8
+group 2 name=Snoop F_1N: zone 8
 stop 2200 2450 80
 stop 2500 1250 160
 stop 2250 1000 160
@@ -840,7 +850,7 @@ stop 1800 300 160 do=hold until=40 on=contact
 stop 1400 300 160 throw=flash
 stop 1400 600 160 do=hold on=contact
 post 1800 300 160
-group 1 name=dMITRI: banana push
+group 1 name=hooch: banana push
 stop 2200 2450 80
 stop 900 3200 160
 stop 450 2750 160
@@ -849,7 +859,7 @@ stop 350 1700 120 do=hold until=30 on=contact throw=flash,smoke
 stop 650 2000 128 do=hold on=contact
 post 2200 2450 80
 post 900 3200 160
-group 1 name=Aleksey N.: banana then A
+group 1 name=HEL1: banana then A
 stop 2200 2450 80
 stop 900 3200 160
 stop 450 2750 160
@@ -862,7 +872,7 @@ stop 2200 2450 80
 stop 2500 1250 160
 stop 2300 300 160 do=hold on=contact
 post 2250 1000 160
-plan ct src=VP era=2007-2008 conf=well id=p4-inf-vpct5 name=VP default variation
+plan ct src=VP era=2006 conf=well id=p4-inf-vpct5 name=VP default variation
 group 2 name=Into 10 with nades
 stop 2200 2450 80
 stop 2500 1250 160
@@ -871,14 +881,14 @@ stop 1800 300 160
 stop 1400 300 160 do=hold until=35 on=contact throw=he
 stop 1800 300 160 do=hold on=contact
 post 1800 300 160
-group 1 name=b0RIS: carpets exit
+group 1 name=Snoop: carpets exit
 stop 2200 2450 80
 stop 2500 1250 160
 stop 2250 1000 160
 stop 2300 300 160
 stop 2035 -250 272 do=hold on=contact
 post 2300 300 160
-group 1 for=anchor name=dMITRI: watch 0
+group 1 for=anchor name=hooch: watch 0
 stop 2200 2450 80
 stop 900 3200 160
 stop 450 2750 160
@@ -886,7 +896,7 @@ stop 650 2000 128
 stop 350 1700 120 do=hold on=contact throw=he,flash
 post 2200 2450 80
 post 900 3200 160
-group 1 name=Aleksey N.: B then back
+group 1 name=HEL1: B then back
 stop 2200 2450 80
 stop 900 3200 160
 stop 450 2750 160
@@ -897,30 +907,671 @@ stop 2200 2450 80
 stop 2500 1250 160
 stop 2250 1000 160 do=hold on=contact
 post 2250 1000 160
-plan ct src=VP era=2007-2008 conf=well id=p4-inf-vpct6 name=VP passive
-group 1 name=b0RIS: left mid
+plan ct src=VP era=2006 conf=well id=p4-inf-vpct6 name=VP passive
+group 1 name=Snoop: left mid
 stop 2200 2450 80
 stop 1750 1750 160
 stop 1800 1150 160 do=hold on=contact
 post 1800 1150 160
-group 1 name=jOHAN: right mid
+group 1 name=F_1N: right mid
 stop 2200 2450 80
 stop 2500 1250 160
 stop 2250 1000 160
 stop 1800 300 160 do=hold on=contact
 post 1800 300 160
-group 1 name=Aleksey K.: carpets
+group 1 name=LeX: carpets
 stop 2200 2450 80
 stop 2500 1250 160
 stop 2250 1000 160
 stop 2300 300 160 do=hold on=contact
 post 2250 1000 160
-group 1 for=anchor name=dMITRI: platform
+group 1 for=anchor name=hooch: platform
 stop 2200 2450 80
 stop 900 3200 160
 stop 450 2750 160 do=hold on=contact
 post 2200 2450 80
-group 1 name=Aleksey N.: sleeve
+group 1 name=HEL1: sleeve
 stop 2200 2450 80
 stop 900 3200 160 do=hold on=contact throw=flash
 post 900 3200 160
+plan t deadline=80 src=Rival era=2004 conf=well id=p5-inf-rival1 ref=GF-5861 name=Rival slow banana
+group 3 move=walk for=bomb name=Banana
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=wait until=50 throw=smoke,smoke
+stop 650 2000 128 throw=flash,flash
+stop 450 2750 160
+stop 300 3100 160
+post 450 2750 160
+post 300 3100 160
+post 900 3200 160
+group 2 move=walk name=Roof flashes
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=wait until=50 throw=flash
+stop 650 2000 128 throw=flash,flash
+stop 600 2450 176
+post 650 2000 128
+post 600 2450 176
+plan t src=EG era=2004 conf=well id=p5-inf-eg ref=GF-5870 name=EG 2-1-2 start
+finish name=EG: mid clump
+finish name=EG: 3-2 right side
+finish name=Banana execute
+group 2 name=Banana spot
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96 do=hold until=45
+group 2 name=Halls spot
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272 do=hold until=45
+group 1 for=awp name=Lari: mid
+stop -1425 0 -32
+stop 900 570 96 do=hold until=45
+plan t often=never src=EG era=2004 conf=well id=p5-inf-eg-mid ref=GF-5870 name=EG: mid clump
+group 5 for=bomb name=Clump of five
+stop 900 570 96
+stop 1400 600 160 do=wait throw=flash
+stop 1450 1000 160 throw=flash
+stop 1300 1225 160
+stop 1800 1150 160
+stop 1750 1750 160 throw=flash
+stop 2500 1250 160
+stop 2300 300 160
+post 2300 300 160
+post 2500 1250 160
+post 2250 1000 160
+plan t often=never src=EG era=2004 conf=well id=p5-inf-eg-32 ref=GF-5870 name=EG: 3-2 right side
+group 3 for=bomb name=Mid flash, right side
+stop 900 570 96
+stop 1400 600 160 do=wait throw=flash,flash
+stop 1400 300 160
+stop 1800 300 160 throw=flash
+stop 2300 300 160
+post 1800 300 160
+post 2300 300 160
+group 2 name=Halls
+stop 1400 -420 272
+stop 1800 -400 272 do=wait
+stop 2035 -250 272 throw=flash
+stop 2300 300 160
+post 2035 -250 272
+post 2600 -300 102
+plan t deadline=78 often=often src=compLexity era=2005 conf=well id=p6-inf-col1 ref=GF-29494 name=compLexity 2-1-2 window to A
+group 2 name=Banana spam, then mid
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96 do=hold until=50
+stop 275 750 50
+stop 900 570 96
+stop 1400 600 160 do=wait until=55 throw=flash
+stop 1400 300 160
+stop 1800 300 160
+stop 2300 300 160
+post 1800 300 160
+post 2050 900 136
+group 1 name=Window job (apartments)
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160 do=hold until=30
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=55
+stop 2035 -250 272
+stop 2600 -300 102
+post 2600 -300 102
+group 2 for=bomb name=Alt mid boost, then halls
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 300 160 do=hold until=30
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=55 throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+plan t when=pistol src=3D era=2005 conf=well id=p5-inf-3dp ref=GF-29834 name=3D pistol mid fake to B
+group 1 job=bait name=Dominator: alt mid to mid pick
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160
+stop 1400 300 160 do=hold until=35
+stop 1400 600 160
+stop 1450 1000 160 do=hold until=55
+post 1450 1000 160
+group 4 move=walk for=bomb name=Walk banana, take B
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=wait until=40 throw=flash,smoke
+stop 650 2000 128
+stop 450 2750 160
+post 450 2750 160
+post 300 3100 160
+post 650 2000 128
+plan t src=mousesports era=2005 conf=well id=p5-inf-mouz-32 ref=GF-30655 name=mousesports fast 3-2
+group 2 name=Halls
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=40
+stop 2035 -250 272 throw=flash
+stop 2600 -300 102
+post 2600 -300 102
+group 3 for=bomb name=Up mid
+stop -1450 300 -63
+stop 900 570 96
+stop 1400 600 160 do=wait until=40 throw=smoke,flash
+stop 1400 300 160 throw=flash
+stop 1800 300 160
+stop 2300 300 160
+post 2300 300 160
+post 1800 300 160
+post 2050 900 136
+plan t deadline=80 often=rarely src=mousesports era=2005 conf=well id=p5-inf-mouz-fake ref=GF-30655 name=mousesports B fake
+group 3 job=bait name=Really try B
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=wait until=45 throw=smoke,flash
+stop 650 2000 128 throw=flash
+stop 450 2750 160
+post 650 2000 128
+post 450 2750 160
+group 2 for=bomb name=A halls with the bomb
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=hold until=62
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+plan t deadline=78 src=fnatic era=2006 conf=well id=p5-inf-fn1 ref=GF-33376 name=fnatic pick-off, no default
+group 1 for=lurk name=cArn: flank on the ladder
+stop -1450 300 -63
+stop 275 750 50 do=hold until=65
+stop 150 1300 96
+post 275 750 50
+group 1 for=awp name=dsn: T side of mid, then up
+stop -1425 0 -32
+stop 900 570 96 do=hold until=45
+stop 1400 600 160 throw=flash
+stop 1450 1000 160
+stop 1300 1225 160
+post 1800 1150 160
+group 1 name=f0rest: window pick, sync flash
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160
+stop 1400 300 160 do=hold until=45 throw=flash
+stop 1800 300 160
+post 1800 300 160
+group 2 for=bomb name=Archi Tentpole: halls, bomb
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=50
+stop 2035 -250 272 throw=flash
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+plan t when=pistol src=fnatic era=2006 conf=well id=p5-inf-fnp ref=GF-33376 name=fnatic pistol slow halls
+group 1 job=bait name=cArn: mid, then slow B fake
+stop -1450 300 -63
+stop 900 570 96 do=hold until=30
+stop 275 750 50
+stop 150 1300 96
+stop 350 1700 120 do=hold until=50 throw=flash
+post 350 1700 120
+group 4 move=walk for=bomb name=Slow halls, rush out
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=52
+stop 2035 -250 272 throw=flash
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+post 2600 -300 102
+plan t deadline=80 src=H2k era=2007 conf=well id=p5-inf-h2k1 ref=GF-37804 name=H2k default 1-4
+group 1 name=XciteD: T ramp box, listens for rotation
+stop -1450 300 -63
+stop 275 750 50 do=hold until=55
+stop 900 570 96
+stop 1400 600 160
+stop 1400 300 160
+stop 1800 300 160
+stop 2300 300 160
+post 1800 300 160
+group 2 name=KK zone: up mid to A left
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 300 160 do=wait until=45
+stop 1400 600 160
+stop 1450 1000 160 throw=flash
+stop 1300 1225 160
+stop 1800 1150 160
+stop 2250 1000 160
+stop 2300 300 160
+post 2250 1000 160
+post 2500 1250 160
+group 2 for=bomb name=MoRf4r whiMp: apartments, bomb
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 300 160 do=wait until=45
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+plan t deadline=75 src=H2k era=2007 conf=well id=p5-inf-h2k2 ref=GF-37804 name=H2k B rush
+group 1 name=Mid watch from the T ramp
+stop -1425 0 -32
+stop 275 750 50 do=hold until=60
+stop 150 1300 96
+stop 650 2000 128
+post 650 2000 128
+group 4 for=bomb name=Banana, fake back, full rush
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=hold until=35
+stop 150 1300 96 do=wait until=48
+stop 350 1700 120
+stop 650 2000 128 throw=flash,flash
+stop 450 2750 160
+post 450 2750 160
+post 300 3100 160
+post 900 3200 160
+plan t when=pistol src=H2k era=2007 conf=well id=p5-inf-h2kp ref=GF-37804 name=H2k pistol window
+group 1 for=bomb name=XciteD: mid peek, bomb
+stop -1450 300 -63
+stop 275 750 50 do=hold until=30
+stop 900 570 96
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+group 3 name=Window boost trio
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 300 160 do=hold until=30
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=40 throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2035 -250 272
+post 2600 -300 102
+group 1 name=KK: apartments with the bomb
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=40
+stop 2035 -250 272
+stop 2300 300 160
+post 1800 300 160
+plan t when=pistol src=Bootman era=2005 conf=common id=p6-inf-sandwich ref=GF-29707 name=Bootman pistol sandwich
+group 3 job=entry for=bomb name=Best spawns: up mid, through CT spawn
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160 throw=flash
+stop 1450 1000 160
+stop 1300 1225 160
+stop 1800 1150 160
+stop 1750 1750 160
+stop 2200 2450 80
+stop 900 3200 160 do=wait throw=flash
+stop 450 2750 160
+post 450 2750 160
+post 900 3200 160
+group 2 name=Banana, silent
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=hold until=30
+stop 650 2000 128 do=wait throw=flash
+stop 450 2750 160
+post 650 2000 128
+post 300 3100 160
+plan t deadline=82 src=SK.swe era=2005 conf=well id=p6-inf-sk-b ref=GF-30719 name=SK.swe B: two smoke waves
+group 2 name=Early smokes
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=hold until=55 throw=smoke
+stop 650 2000 128 throw=smoke,flash,flash
+stop 450 2750 160
+post 900 3200 160
+post 450 2750 160
+group 3 for=bomb name=Delay, re-smoke, flash series
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=wait until=55 throw=smoke
+stop 650 2000 128 throw=flash,flash,flash
+stop 450 2750 160
+stop 300 3100 160
+post 450 2750 160
+post 300 3100 160
+plan t deadline=82 src=3D era=2006 conf=well id=p5-inf-3dcgi ref=GF-33579 name=3D default to B
+group 1 name=Volcano: window room watch
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 300 160 do=hold until=50
+stop 275 750 50
+stop 150 1300 96
+stop 650 2000 128
+post 650 2000 128
+group 1 name=Method: mid from the ladder
+stop -1450 300 -63
+stop 275 750 50 do=hold until=55
+stop 150 1300 96
+stop 350 1700 120
+stop 650 2000 128
+post 600 2450 176
+group 2 for=bomb name=shaG Rambo: banana flank, hit
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=wait until=55 throw=flash,flash
+stop 650 2000 128 throw=smoke,flash
+stop 450 2750 160
+post 450 2750 160
+post 900 3200 160
+group 1 job=flank name=moto: halls watch, prowl
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272 do=hold until=65
+stop 1800 -400 272
+post 1800 -400 272
+plan t deadline=80 src=GotFrag Midway era=2004 conf=common id=p5-inf-fake ref=GF-5621 name=Fake banana, hard halls
+group 2 job=bait name=Banana pressure, stay alive
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=hold until=50 throw=smoke,smoke
+post 350 1700 120
+group 3 for=bomb name=Hard halls rush
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272 do=wait until=58
+stop 1800 -400 272 throw=flash
+stop 2035 -250 272 throw=flash
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+post 2600 -300 102
+plan t deadline=78 src=SK era=2008 conf=well id=p5-inf-skmid ref=GF-43849 name=SK taking mid
+group 1 name=SpawN: lob flash from the T side
+stop -1425 0 -32
+stop 900 570 96 do=wait until=40 throw=flash
+stop 1400 600 160
+stop 1450 1000 160
+stop 1300 1225 160
+post 1300 1225 160
+group 1 job=entry name=Tentpole: T house, smoke the steps
+stop -1450 300 -63
+stop -700 300 0
+stop 900 570 96 do=wait until=40 throw=smoke
+stop 1400 600 160
+stop 1450 1000 160 throw=flash
+stop 1800 1150 160
+post 1800 1150 160
+group 1 name=walle: up mid
+stop -1425 0 -32
+stop 900 570 96 do=wait until=40 throw=flash
+stop 1400 600 160
+stop 1450 1000 160
+stop 1800 1150 160
+stop 2250 1000 160
+post 2250 1000 160
+group 2 for=bomb name=Halls, bomb
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=40
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+plan ct src=Rival era=2004 conf=well id=p5-inf-rivalct ref=GF-5861 name=Rival B pair, A floaters
+group 2 for=anchor name=ph33r medias: B, flash over the wall
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 600 2450 176 do=hold on=contact throw=flash,he
+post 450 2750 160
+group 1 name=hanes: halls from boxes inside A
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160 do=hold on=contact
+post 2300 300 160
+group 1 name=exodus: right mid passive
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160
+stop 1800 300 160 do=hold on=contact
+post 2250 1000 160
+group 1 for=rotator name=masternook: floater
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160 do=hold until=40 on=contact
+stop 2050 900 136 do=hold on=contact
+post 2050 900 136
+plan ct src=EG era=2004 conf=well id=p5-inf-egct ref=GF-5870 name=EG risky A
+group 2 for=anchor name=Bechdholt Stevenson: B crossfire
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 600 2450 176 do=hold on=contact throw=flash
+post 450 2750 160
+group 2 name=Tyndale Kolach: halls, left of A
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160
+stop 2035 -250 272 do=hold on=contact
+post 2300 300 160
+group 1 for=awp name=Lari: alone right side and spawn
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160 do=hold on=contact throw=flash
+post 2500 1250 160
+plan ct src=SK era=2004 conf=well id=p5-inf-skct ref=GF-5914 name=SK spot-and-flash B, right mid
+group 2 for=anchor name=SpawN Heaton: B peek and flash
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 600 2450 176 do=hold on=contact throw=flash
+post 450 2750 160
+group 1 need=1 name=Always right mid
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160
+stop 1800 300 160 do=hold on=contact
+post 2250 1000 160
+group 1 name=Halls: hidden left of the stairs
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160
+stop 2035 -250 272 do=hold on=contact
+post 2300 300 160
+group 1 name=Halls noise, then the corner
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160
+stop 2600 -300 102 do=hold until=30 on=contact
+stop 2300 300 160 do=hold on=contact throw=flash
+post 2300 300 160
+plan ct src=3D era=2005 conf=well id=p5-inf-3dct ref=GF-29834 name=3D gun: B pair, halls crossfire
+group 2 for=anchor name=Method Volcano: B, banana colt push
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 650 2000 128 do=hold until=25 on=contact throw=flash
+stop 450 2750 160 do=hold on=contact
+post 900 3200 160
+group 1 name=shaG: mid, close
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160 do=hold on=contact
+post 1800 1150 160
+group 2 name=Rambo Dominator: halls, push for a pick
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160
+stop 2035 -250 272
+stop 1800 -400 272 do=hold until=30 on=contact throw=he
+stop 2035 -250 272 do=hold on=contact
+post 2300 300 160
+plan ct src=mousesports era=2005 conf=well id=p5-inf-mouzct ref=GF-30655 name=mousesports smoke mid
+group 3 name=Mid smokes, cross left
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160
+stop 1450 1000 160 throw=smoke,smoke,smoke
+stop 1800 1150 160 do=hold on=contact
+post 1800 1150 160
+post 2050 900 136
+group 1 name=Neo: halls from the balcony
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160
+stop 2035 -250 272 do=hold on=contact
+post 2035 -250 272
+group 1 for=rotator name=Papst: spawn side, B backup
+stop 2200 2450 80
+stop 2500 1250 160 do=hold on=contact
+post 900 3200 160
+plan ct src=fnatic era=2006 conf=well id=p5-inf-fnct ref=GF-33376 name=fnatic A default
+group 1 name=dsn: boost, hide in the pit
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160
+stop 2600 -300 102 do=hold on=contact
+post 2300 300 160
+group 1 name=f0rest: on the box
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160
+stop 2050 900 136 do=hold on=contact
+post 2050 900 136
+group 1 name=Archi: halls and right mid
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160
+stop 1800 300 160 do=hold on=contact
+post 1800 300 160
+group 2 for=anchor name=cArn Tentpole: B, flash primed
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 600 2450 176 do=hold on=contact throw=flash
+post 900 3200 160
+plan ct src=H2k era=2007 conf=well id=p5-inf-h2kct ref=GF-37804 name=H2k 3-2 default
+if contact at=2300,300,160 name=H2k: delayed flank through apartments
+group 3 name=KK whiMp zone: A, open mid with nades
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160 do=hold until=20 throw=flash,smoke,he
+stop 2250 1000 160
+stop 2300 300 160 do=hold on=contact
+post 2300 300 160
+post 2250 1000 160
+group 1 for=rotator name=XciteD: banana watch
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 650 2000 128 do=hold on=contact
+post 900 3200 160
+group 1 for=anchor name=MoRf4r: B, HE on call
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160 do=hold on=contact throw=he
+post 450 2750 160
+plan ct often=never src=H2k era=2007 conf=well id=p5-inf-h2krt ref=GF-37804 name=H2k: delayed flank through apartments
+group 3 name=A holds
+stop 2300 300 160 do=hold on=contact throw=flash
+post 2300 300 160
+group 1 name=XciteD: rotates at once
+stop 650 2000 128
+stop 450 2750 160
+stop 900 3200 160
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160 do=hold on=contact
+post 2250 1000 160
+group 1 job=flank name=MoRf4r: banana, mid, apartments
+stop 450 2750 160
+stop 650 2000 128 do=hold for=8
+stop 350 1700 120
+stop 150 1300 96
+stop 275 750 50
+stop 900 570 96
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272
+stop 2035 -250 272
+post 2035 -250 272
+plan ct src=Lunatic-Hai era=2005 conf=well id=p6-inf-lunatic ref=GF-30719 name=Lunatic-Hai aggressive banana
+group 3 name=Banana push, HEs on the tower
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 650 2000 128
+stop 350 1700 120 do=hold until=30 on=contact throw=he,flash
+stop 650 2000 128 do=hold on=contact
+post 450 2750 160
+post 900 3200 160
+group 1 name=cliper: back of banana boxes
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 650 2000 128 do=hold on=contact
+post 450 2750 160
+group 1 for=anchor name=A
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160 do=hold on=contact
+post 2300 300 160
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-inf-ecodip ref=GF-29671 name=Eco middle dip squeeze
+group 2 gun=save name=Best spawns: down mid, HE the dip
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160
+stop 1450 1000 160
+stop 1400 600 160 throw=he
+stop 900 570 96 do=hold on=contact
+post 900 570 96
+group 3 gun=save name=Banana rush, HE the dip
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 650 2000 128
+stop 350 1700 120
+stop 150 1300 96 throw=he
+stop 150 700 96 do=hold on=contact
+post 275 750 50
