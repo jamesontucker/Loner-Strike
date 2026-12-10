@@ -25,7 +25,10 @@
 // console
 //   gm_botvoice_who         which bot has which voice
 //   gm_botvoice_say <bot> <line>   a bot says a line from the pack now (tests)
-//   gm_botvoice_reload      re-reads voices.ini and lines.ini
+//   gm_botvoice_reload      re-reads voices.ini, lines.ini, assigned.ini, retired.ini
+//
+// assigned.ini: each bot's voice for good ("voice<tab>name"; written here, and by the app for friends and
+// Career players from their cards); retired.ini: "old new" for voices a newer pack dropped
 
 #include <amxmodx>
 #include <fakemeta>
@@ -57,6 +60,7 @@ new g_VName[MAX_VOICES][24], g_VSex[MAX_VOICES], g_VAge[MAX_VOICES], g_VLang[MAX
 new g_LName[MAX_LINES][16], g_LCount
 new g_PText[MAX_PHRASES][40], g_PLine[MAX_PHRASES], g_PCount
 new g_Voice[33] = { -1, ... }, bool:g_Mic[33]
+new Trie:g_Store, Trie:g_Retired, Trie:g_Index, g_Used[MAX_VOICES]
 
 new g_pOn, g_pP, g_pMics, g_pReplace, g_pLive, g_pLiveP, g_pLiveWait, g_pLog, g_pDebug, g_pVoice, g_pAllTalk
 new bool:g_Hears[33][33]                     // [listener][talker], as the game last set it
@@ -121,7 +125,7 @@ public cmd_reload()
 		g_Voice[i] = -1
 	for (new i = 1; i <= MaxClients; i++)
 		if (is_user_connected(i) && is_user_bot(i))
-			assign(i)
+			task_assign(i)
 	return PLUGIN_HANDLED
 }
 
@@ -177,7 +181,55 @@ load_pack()
 		}
 		fclose(f)
 	}
-	server_print("[botvoice] %d voices, %d lines (%d ways of saying them)", g_VCount, g_LCount, g_PCount)
+	if (g_Index) TrieDestroy(g_Index)
+	if (g_Store) TrieDestroy(g_Store)
+	if (g_Retired) TrieDestroy(g_Retired)
+	g_Index = TrieCreate(); g_Store = TrieCreate(); g_Retired = TrieCreate()
+	for (new v; v < g_VCount; v++)
+	{
+		TrieSetCell(g_Index, g_VName[v], v)
+		g_Used[v] = 0
+	}
+	new kept, v[24], who[40]
+	formatex(path, charsmax(path), "%s/retired.ini", g_Dir)
+	if ((f = fopen(path, "rt")))
+	{
+		new old[24]
+		while (fgets(f, line, charsmax(line)))
+		{
+			trim(line)
+			if (line[0] && line[0] != ';' && parse(line, old, charsmax(old), v, charsmax(v)) == 2)
+				TrieSetString(g_Retired, old, v)
+		}
+		fclose(f)
+	}
+	formatex(path, charsmax(path), "%s/assigned.ini", g_Dir)
+	if ((f = fopen(path, "rt")))
+	{
+		while (fgets(f, line, charsmax(line)))
+		{
+			replace(line, charsmax(line), "^n", "")
+			replace(line, charsmax(line), "^r", "")
+			new tab = contain(line, "^t")
+			if (tab <= 0 || line[0] == ';')
+				continue
+			copy(who, charsmax(who), line[tab + 1])
+			line[tab] = 0
+			copy(v, charsmax(v), line)
+			if (!who[0])
+				continue
+			new old[24]
+			if (TrieGetString(g_Store, who, old, charsmax(old)) && voice_index(old) >= 0)
+				g_Used[voice_index(old)]--
+			else if (!TrieKeyExists(g_Store, who))
+				kept++
+			TrieSetString(g_Store, who, v)
+			if (voice_index(v) >= 0)
+				g_Used[voice_index(v)]++
+		}
+		fclose(f)
+	}
+	server_print("[botvoice] %d voices, %d lines (%d ways of saying them), %d bots with a voice of their own", g_VCount, g_LCount, g_PCount, kept)
 }
 
 lang_index(const s[])
@@ -253,8 +305,13 @@ public client_infochanged(id)
 
 public task_assign(id)
 {
-	if (is_user_connected(id) && is_user_bot(id))
-		assign(id)
+	if (!is_user_connected(id) || !is_user_bot(id))
+		return
+	assign(id)
+	// a mic or not (the same every time for that name); "silent" bots never talk
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	g_Mic[id] = hash(name, "mic") % 1000 < floatround(get_pcvar_float(g_pMics) * 1000.0) && trait(id, "talk", 2) > 0
 }
 
 trait(id, const key[], def)
@@ -265,15 +322,76 @@ trait(id, const key[], def)
 	return v < 0 ? def : v
 }
 
-// the bot's voice: its sex, its language (where it's from), its age band; the same bot always gets the
-// same voice (by name); two bots on a server never share one
+// the bot's voice, for good: who a bot is comes from its name (gm_people), so its voice is stored by name in
+// data/gm_botvoice/assigned.ini ("voice<tab>name", the last line for a name wins) the first time it's picked,
+// and that's its voice in every game after, whatever voices the pack gains (only new bots get new ones). The
+// app writes the lines for friends and Career players from their cards (.lsplayer "voice"), and reads them back
+// to put the voice on a card. A stored voice the pack no longer has: retired.ini ("old new", from the pack
+// builder: the closest voice by fingerprint) says what replaces it, once; that's stored too.
 assign(id)
 {
 	g_Voice[id] = -1
 	if (!g_VCount)
 		return
-	new name[32], region[4]
+	new name[32], had[24], v[24]
 	get_user_name(id, name, charsmax(name))
+	if (TrieGetString(g_Store, name, had, charsmax(had)))
+	{
+		new i = voice_index(had)
+		// (retired: its replacement, followed along a chain of packs)
+		copy(v, charsmax(v), had)
+		for (new n; i < 0 && n < 8 && TrieGetString(g_Retired, v, v, charsmax(v)); n++)
+			i = voice_index(v)
+		if (i >= 0)
+		{
+			g_Voice[id] = i
+			if (!equal(had, g_VName[i]))
+				store(name, i)
+			return
+		}
+	}
+	new i = pick(id, name)
+	if (i >= 0)
+	{
+		g_Voice[id] = i
+		store(name, i)
+	}
+}
+
+voice_index(const v[])
+{
+	new i
+	return TrieGetCell(g_Index, v, i) ? i : -1
+}
+
+store(const name[], v)
+{
+	new old[24]
+	if (TrieGetString(g_Store, name, old, charsmax(old)))
+	{
+		if (equal(old, g_VName[v]))
+			return
+		new o = voice_index(old)
+		if (o >= 0)
+			g_Used[o]--
+	}
+	TrieSetString(g_Store, name, g_VName[v])
+	g_Used[v]++
+	new path[192]
+	formatex(path, charsmax(path), "%s/assigned.ini", g_Dir)
+	new f = fopen(path, "at")
+	if (f)
+	{
+		fprintf(f, "%s^t%s^n", g_VName[v], name)
+		fclose(f)
+	}
+}
+
+// a new bot's voice: its sex, its language (where it's from), its age band; a voice nobody has yet when there's
+// one (then the least used), never one a bot on the server has now
+pick(id, const name[])
+{
+	new region[4]
 	new sex = trait(id, "woman", 0), age = clamp(trait(id, "age", 2), 0, 3), r = trait(id, "region", 0)
 	copy(region, charsmax(region), REGIONS[clamp(r, 0, sizeof REGIONS - 1)])
 	new lang = L_EN
@@ -289,29 +407,26 @@ assign(id)
 		lang = L_ES
 	else if (equal(region, "it"))
 		lang = L_IT
-	// a mic or not (the same every time for that name); "silent" bots never talk
-	g_Mic[id] = hash(name, "mic") % 1000 < floatround(get_pcvar_float(g_pMics) * 1000.0) && trait(id, "talk", 2) > 0
 	static const SLACK[] = { 0, 8, 0, 10, 40 }
 	for (new pass; pass < sizeof SLACK; pass++)
 	{
-		new want = pass < 2 ? lang : L_EN, best = -1, bh
+		new want = pass < 2 ? lang : L_EN, best = -1, bu, bh
 		for (new v; v < g_VCount; v++)
 		{
 			if (g_VSex[v] != sex || g_VLang[v] != want || g_VAge[v] < AGE_LO[age] - SLACK[pass] || g_VAge[v] > AGE_HI[age] + SLACK[pass] || taken(v, id))
 				continue
 			new h = hash(name, g_VName[v])
-			if (best < 0 || h < bh)
+			if (best < 0 || g_Used[v] < bu || (g_Used[v] == bu && h < bh))
 			{
 				best = v
+				bu = g_Used[v]
 				bh = h
 			}
 		}
 		if (best >= 0)
-		{
-			g_Voice[id] = best
-			return
-		}
+			return best
 	}
+	return -1
 }
 
 bool:taken(v, self)

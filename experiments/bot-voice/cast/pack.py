@@ -33,6 +33,23 @@ open(B+'/tmp/pack.txt','w').write('\n'.join(jobs)+'\n')
 r=subprocess.run([ENC,'--batch',B+'/tmp/pack.txt'],capture_output=True,text=True); bad=[l for l in r.stderr.splitlines() if l.startswith('FAILED')]
 open(f'{OUT}/voices.ini','w',encoding='utf-8').write("; gm_botvoice voices: name sex age language id (invented voices, Qwen3-TTS; see docs)\n"+'\n'.join(rows)+'\n')
 open(f'{OUT}/lines.ini','w',encoding='utf-8').write("; line = what bot chat types for it (lowercase, no punctuation), | between\n"+'\n'.join(f'{k} = {PH[k]}' for k in ids)+'\n')
+# previews (the voice's calm bake line, Ogg) for pickers; retired.ini for voices an older pack had
+import soundfile as sf,torch,numpy as np
+os.makedirs(OUT+'/preview',exist_ok=True)
+for n in kept:
+    if os.path.exists(f'{V2}/lines/{n}/picks.json'):
+        a,sr=sf.read(VO[n]['bake']); sf.write(f'{OUT}/preview/{n}.ogg',a[:int(sr*6)],sr,format='OGG',subtype='VORBIS')
+H=B+'/out/pack_history.json'; hist=json.load(open(H)) if os.path.exists(H) else {}
+FP=torch.load(V2+'/fp.pt'); SP=torch.load(V2+'/space.pt'); now={r.split()[0] for r in rows}
+ret=[]
+for old,meta in hist.items():
+    if old in now: continue
+    mu=SP['MU'][meta['sex']]; c=lambda a,b:float(torch.nn.functional.cosine_similarity(a-mu,b-mu,dim=0))
+    best=max((n for n in now if VO[n]['sex']==meta['sex']),key=lambda n:c(FP[old],FP[n]) if old in FP else -abs(VO[n]['age']-meta['age']))
+    ret.append(f'{old} {best}')
+open(f'{OUT}/retired.ini','w').write('; old new: voices an older pack had, and the closest voice now (by fingerprint)\n'+'\n'.join(ret)+'\n')
+for n in now: hist[n]=dict(sex=VO[n]['sex'],age=VO[n]['age'],lang=VO[n]['lang'])
+json.dump(hist,open(H,'w'))
 size=sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(OUT) for f in fs); nfiles=sum(len(fs) for _,_,fs in os.walk(OUT))
 print('voices',len(rows),'clips',len(jobs)-len(bad),'failed',len(bad),'pack %.1f MB'%(size/2**20),'files',nfiles)
 if bad: print('\n'.join(bad[:20]))
