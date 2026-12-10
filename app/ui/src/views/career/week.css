@@ -355,3 +355,4 @@
 }
 .wk-page .wk-boards { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
 .wk-page .wk-fullboard { display: block; overflow-x: auto; }
+.wk-week > section:not(.wk-hdr):not(.wk-three):not(.career-warnings) { margin-top: 18px; }
