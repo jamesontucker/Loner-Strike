@@ -62,9 +62,9 @@
  *   TOAST   y 0.555, 2 lines, center, DHUD: milestones, contracts done, scrapbook: between the
  *           crosshair (damage numbers 0.44-0.50) and the hints (0.65); the chat starts lower
  *           (0.75 at 800x600)
- *   CORNER  x 0.015 y 0.195, 3 lines, one sync-object channel: HLTV viewers, coach contracts;
+ *   CORNER  x 0.015 y 0.235, 3 lines, one sync-object channel: HLTV viewers, coach contracts;
  *           only while alive (no spectator bars), live, and without a menu open (menus start
- *           at ~0.18 for long ones), under the radar (fixed 135 px)
+ *           at ~0.18 for long ones), under the radar (fixed 135 px: 0.225 of 600)
  *   Pub nights with Quake sounds: MATCH and TOAST move up into BANNER's place (one queue), so
  *   nothing of ours is in miscstats' rows (0.25-0.38, 0.50 left, 0.60, 0.75, 0.85 left).
  * One message per region at a time (DHUD can't be taken back, so the next one waits until the
@@ -93,7 +93,7 @@
 // A region: x (-1.0 centered), y of the first line, line step, lines it holds
 // (literal sizes: an array sized by an enum constant loses its Float tag in amxxpc)
 stock const Float:LSR_X[4] = { -1.0, -1.0, -1.0, 0.015 }
-stock const Float:LSR_Y[4] = { 0.115, 0.205, 0.555, 0.195 }
+stock const Float:LSR_Y[4] = { 0.115, 0.205, 0.555, 0.235 }
 stock const Float:LSR_STEP = 0.036
 stock const LSR_LINES[4] = { 2, 3, 2, 3 }
 

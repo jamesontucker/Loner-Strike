@@ -242,7 +242,7 @@ public plugin_init()
 	pause_pub(0, "imessage.amxx")
 	pause_pub(1, "scrollmsg.amxx")
 	pause_pub(2, "statsx.amxx")
-	g_Hltv = g_HltvBase
+	g_Hltv = g_HltvLast = g_HltvBase
 	new lg[4]
 	get_localinfo("ls_feel_log", lg, charsmax(lg))
 	g_HudLog = lg[0] == '1'
@@ -885,6 +885,13 @@ public task_corner()
 			lines[l][k++] = text[i]
 	}
 	lshud_box(LSR_CORNER, lines, l, box)
+	// (tests: what the corner says, whoever can see it)
+	static last[256]
+	if (g_HudLog && n && !equal(last, text))
+	{
+		copy(last, charsmax(last), text)
+		log_amx("[feelhud] corner p=0 t=%.2f box=%.3f,%.3f,%.3f,%.3f text=%s", get_gametime(), box[0], box[1], box[2], box[3], text)
+	}
 	for (new p = 1; p < MAXP; p++)
 	{
 		if (!is_user_connected(p) || is_user_bot(p))
@@ -2329,7 +2336,7 @@ public srv_test()
 		g_Lv[F_HLTV] = 2
 		g_Lv[F_CONTRACTS] = 2
 		if (!g_HltvBase)
-			g_HltvBase = g_Hltv = 1284
+			g_HltvBase = g_Hltv = g_HltvLast = 1284
 		if (!g_CtN)
 		{
 			g_CtN = 1
@@ -2345,7 +2352,17 @@ public srv_test()
 		queue_text(LSR_TOAST, LSP_NORMAL, 0x99FF99, 3.0, 30.0, "Contract done: B held with two, three times^nSquishy +morale", 0x8FC88F)
 	}
 	if (equal(what, "end"))
+	{
+		// (as gm_scrim's end does: everyone frozen, nobody can be hurt)
+		for (new p = 1; p < MAXP; p++)
+			if (is_user_alive(p))
+			{
+				set_user_godmode(p, 1)
+				set_pev(p, pev_flags, pev(p, pev_flags) | FL_FROZEN)
+			}
+		server_cmd("bot_stop 1")
 		feel_over(str_to_num(arg), 16, 14, 0, 0, 0)
+	}
 	if (equal(what, "state"))
 	{
 		new Float:now = get_gametime()
