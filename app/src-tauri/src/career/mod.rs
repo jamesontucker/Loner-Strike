@@ -251,7 +251,9 @@ fn game_for(st: &Shared, c: &Career) -> Result<std::sync::Arc<crate::game::Game>
 /// (or a league match's first clan), `away` the other. Your clan plays your own Tactics plans for
 /// the map (each side that has none: a plain era book); the others their style's era playbook.
 /// None when the map's nav or bomb sites aren't there (the bots then play as they always do).
-fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str) -> Vec<(String, String)> {
+fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str, kind: &str) -> Vec<(String, String)> {
+    // (pro books for the top divisions and the World Finals, simpler play below: playbook::tier_of)
+    let tier = playbook::tier_of(c.league.as_ref().map(|s| s.division.as_str()).filter(|d| !d.is_empty()).unwrap_or("open"), kind);
     let Some(m) = crate::tools::mapinfo::locate(g, map) else { return vec![] };
     let Some(nav) = m.sibling("nav").and_then(|p| std::fs::read(p).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok()) else { return vec![] };
     let Ok(bsp) = crate::goldsrc::bsp::Bsp::open(&m.bsp, false) else { return vec![] };
@@ -264,7 +266,7 @@ fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &s
     at.ctmid = playbook::known_ctmid(map);
     let book = |clan: &str| -> crate::tools::tactics::format::Tactics {
         let extra = if clan == c.clan.id { c.clan.extra.clone() } else { c.others.iter().find(|o| o.id == clan).map(|o| o.extra.clone()).unwrap_or_default() };
-        let mut era = playbook::clan_playbook(map, &graph, &at, &playbook::style_of(clan, &extra), c.year);
+        let mut era = playbook::clan_playbook(map, &graph, &at, &playbook::style_of(clan, &extra), c.year, tier);
         if clan != c.clan.id {
             // (someone you kicked told them where your T rounds go: kick.rs)
             if let Some((site, w)) = kick::knows(c, clan) {
@@ -538,7 +540,7 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let mid = season::fixture_match_id(c, i, f.tries + 1);
     let Some(mut files) = season::fixture_files(c, i, &mid) else { return false };
     if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
-        with_plans(&mut files, plan_files(&g, c, &f.map, &f.a, &f.b));
+        with_plans(&mut files, plan_files(&g, c, &f.map, &f.a, &f.b, "match"));
     }
     let out = sim_dir(c, &mid);
     let _ = std::fs::remove_dir_all(&out);
@@ -1163,7 +1165,7 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         // each clan's plans (not on a tryout: a 2v2 plays as bots do)
         if n.kind != "tryout" {
             let styled = knows::styled(&c, &n);
-            let plans = plan_files(&g, styled.as_ref().unwrap_or(&c), &n.map, &c.clan.id.clone(), &n.vs);
+            let plans = plan_files(&g, styled.as_ref().unwrap_or(&c), &n.map, &c.clan.id.clone(), &n.vs, &n.kind);
             if !plans.is_empty() {
                 let ini = g.data.join(night::MATCH_FILE);
                 let knows = if plans.iter().any(|(p, _)| p.ends_with(".knows")) { "knows=1\r\n" } else { "" };
@@ -2373,7 +2375,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
             // (a practice match: the sparring clan plays the style asked for)
             let styled = knows::styled(c, &n);
             let cc = styled.as_ref().unwrap_or(c);
-            with_plans(&mut files, plan_files(&g, cc, &n.map, &c.clan.id.clone(), &n.vs));
+            with_plans(&mut files, plan_files(&g, cc, &n.map, &c.clan.id.clone(), &n.vs, &n.kind));
         }
     }
     let out = sim_dir(c, &match_id);
@@ -2617,7 +2619,7 @@ mod tests {
         assert_eq!(n.map, "de_dust2_cz");
         let d = out.join("czscrim");
         let id = night::write_files(&d, &d.join("data"), &c, &n).unwrap();
-        let plans = plan_files(&g, &c, &n.map, "bh", "sr");
+        let plans = plan_files(&g, &c, &n.map, "bh", "sr", &n.kind);
         println!("{id} plans {}", plans.len());
         if !plans.is_empty() {
             let ini = d.join("data").join(night::MATCH_FILE);
@@ -2643,7 +2645,7 @@ mod tests {
         let n = c.night("w1").unwrap().clone();
         let d = out.join("w1plans");
         let id = night::write_files(&d, &d.join("data"), &c, &n).unwrap();
-        let plans = plan_files(&g, &c, &n.map, "bh", "ns");
+        let plans = plan_files(&g, &c, &n.map, "bh", "ns", &n.kind);
         assert_eq!(plans.len(), 2, "the map's nav and sites were found");
         let ini = d.join("data").join(night::MATCH_FILE);
         let text = std::fs::read_to_string(&ini).unwrap() + "plans=1\r\n";

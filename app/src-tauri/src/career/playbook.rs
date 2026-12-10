@@ -629,6 +629,15 @@ fn era_start(era: &str) -> Option<u32> {
 /// came up with later (`era` starting after this year) wait for their year. A book slot left
 /// without a line keeps the full book's lines for it, so no round type goes without a plan.
 pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
+    era_book_at(map, style_name, year, TIER_PRO)
+}
+
+/// The research books are pro play (the CPL/ESL teams, the 2008 league demos): a lower division plays a simpler
+/// version of them (`tier`: 0 Open, 1 Main, 2 Premier, 3 Invite and the World Finals). Open and Main clans
+/// keep the plays that are simple enough for their level - fewer groups, fewer synced waits and calls, no fakes
+/// in Open - with defaults and rushes weighted up, less utility (Open: a flash at most; Main: no smokes) and
+/// looser timing (no waits on a teammate's time); Premier and up play the whole book.
+pub fn era_book_at(map: &str, style_name: &str, year: u32, tier: u8) -> Option<Tactics> {
     let text = ERA_BOOKS.iter().find(|(m, _)| *m == map)?.1;
     let (all, _) = format::parse(text).ok()?;
     let teams = style_teams(style_name);
@@ -637,7 +646,8 @@ pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
         style_name == "plain" || teams.is_empty() || COMMON_SRC.contains(&src) || teams.contains(&src)
     };
     let year_ok = |p: &Plan| p.opts.get("era").and_then(|e| era_start(e)).map(|y| y <= year).unwrap_or(true);
-    let mut keep: Vec<bool> = all.plans.iter().map(|p| src_ok(p) && year_ok(p)).collect();
+    let simple_ok = |p: &Plan| tier >= 2 || complexity(p) <= if tier == 0 { 3 } else { 5 };
+    let mut keep: Vec<bool> = all.plans.iter().map(|p| src_ok(p) && year_ok(p) && simple_ok(p)).collect();
     // (the books' lines pick the plans; a kept plan's follow-ups come along: finish, otherwise,
     // and the calls in its `if` lines)
     let book_ok = |keep: &[bool], b: &Book, l: &BookLine| all.plans.iter().zip(keep).any(|(p, k)| *k && p.side == b.side && p.name == l.plan);
@@ -676,14 +686,63 @@ pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
             break;
         }
     }
-    let plans = all.plans.iter().zip(&keep).filter(|(_, k)| **k).map(|(p, _)| p.clone()).collect();
+    let mut plans: Vec<Plan> = all.plans.iter().zip(&keep).filter(|(_, k)| **k).map(|(p, _)| p.clone()).collect();
+    if tier < 2 {
+        for p in plans.iter_mut() {
+            simplify(p, tier);
+        }
+    }
     Some(Tactics { plans, books, throws: all.throws, lines: vec![] })
 }
 
-/// A clan's playbook for a Career night: the research book where the map has one, else the
-/// style's template playbook put on the map
-pub fn clan_playbook(map: &str, g: &Graph, at: &Places, style_name: &str, year: u32) -> Tactics {
-    era_book(map, style_name, year).unwrap_or_else(|| era_playbook(g, at, style_name))
+pub const TIER_PRO: u8 = 3;
+
+/// A Career night's level: its league division (Open 0, Main 1, Premier 2, Invite 3); the World Finals (`lan`) are 3
+pub fn tier_of(division: &str, kind: &str) -> u8 {
+    if kind == "lan" {
+        return TIER_PRO;
+    }
+    super::ladder::DIVISIONS.iter().position(|d| *d == division).unwrap_or(0) as u8
+}
+
+/// How much a plan asks of a team: its groups, the waits on a set time, the calls it can switch to, a fake
+pub fn complexity(p: &Plan) -> u32 {
+    let waits = p.groups.iter().flat_map(|g| g.stops.iter()).filter(|s| s.opts.contains_key("until")).count() as u32;
+    let calls = (p.finish.len() + p.lines.iter().filter(|l| l.starts_with("if ")).count() + usize::from(!p.otherwise.is_empty())) as u32;
+    let fake = u32::from(p.name.to_lowercase().contains("fake"));
+    p.groups.len() as u32 + (waits + 1) / 2 + calls + 2 * fake
+}
+
+/// A lower division's version of a plan: less utility, looser timing; defaults and rushes come up more often
+pub fn simplify(p: &mut Plan, tier: u8) {
+    for g in p.groups.iter_mut() {
+        for s in g.stops.iter_mut() {
+            if let Some(t) = s.opts.get("throw").cloned() {
+                let keep: Vec<&str> = t.split(',').filter(|k| if tier == 0 { *k == "flash" } else { *k != "smoke" }).collect();
+                if keep.is_empty() {
+                    s.opts.remove("throw");
+                } else {
+                    s.opts.insert("throw".into(), keep.join(","));
+                }
+            }
+            // (no waiting for the others at a meeting point: they go on when they get there)
+            if s.opts.get("do").is_some_and(|d| d == "wait") {
+                s.opts.remove("do");
+                s.opts.remove("until");
+                s.opts.remove("or");
+            }
+        }
+    }
+    let n = p.name.to_lowercase();
+    if p.side == "t" && (n.contains("rush") || n.contains("default")) && p.opts.get("often").is_none_or(|o| o != "never") {
+        p.opts.insert("often".into(), "often".into());
+    }
+}
+
+/// A clan's playbook for a Career night: the research book where the map has one (simpler in the lower
+/// divisions: `tier`), else the style's template playbook put on the map
+pub fn clan_playbook(map: &str, g: &Graph, at: &Places, style_name: &str, year: u32, tier: u8) -> Tactics {
+    era_book_at(map, style_name, year, tier).unwrap_or_else(|| era_playbook(g, at, style_name))
 }
 
 /// What someone you kicked told them (kick.rs): a stack on the site your T rounds hit most, in
@@ -913,6 +972,32 @@ mod tests {
         assert!(early.plans.len() < late.plans.len(), "{} {}", early.plans.len(), late.plans.len());
         assert!(era_book("de_nomap", "plain", 2004).is_none());
         assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
+    }
+
+    #[test]
+    fn lower_divisions_play_simpler_books() {
+        for (map, _) in ERA_BOOKS {
+            let pro = era_book_at(map, "plain", 2008, TIER_PRO).unwrap();
+            let open = era_book_at(map, "plain", 2008, 0).unwrap();
+            let main = era_book_at(map, "plain", 2008, 1).unwrap();
+            assert!(format::problem(&open).is_none() && format::problem(&main).is_none(), "{map}");
+            assert!(open.plans.len() <= main.plans.len() && main.plans.len() <= pro.plans.len(), "{map}");
+            // Open: no smokes or HEs, no waits on the clock; no plan asks more than an Open clan can do
+            for p in &open.plans {
+                assert!(p.groups.iter().flat_map(|g| g.stops.iter()).all(|s| s.opts.get("throw").is_none_or(|t| t == "flash")), "{map} {}", p.name);
+                assert!(p.groups.iter().flat_map(|g| g.stops.iter()).all(|s| s.opts.get("do").is_none_or(|d| d != "wait")), "{map} {}", p.name);
+            }
+            // every slot the pro book has still has a line
+            for b in &open.books {
+                let fb = pro.books.iter().find(|x| x.side == b.side).unwrap();
+                for l in &fb.lines {
+                    assert!(b.lines.iter().any(|x| x.slot == l.slot), "{map} open: slot {}", l.slot);
+                }
+            }
+        }
+        assert_eq!(tier_of("open", "match"), 0);
+        assert_eq!(tier_of("invite", "match"), 3);
+        assert_eq!(tier_of("main", "lan"), 3);
     }
 
 }
