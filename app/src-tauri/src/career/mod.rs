@@ -29,6 +29,7 @@ pub mod curve;
 pub mod era;
 pub mod ladder;
 pub mod league;
+pub mod lineup;
 pub mod money;
 pub mod night;
 pub mod pace;
@@ -1784,6 +1785,59 @@ async fn api_kick(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
 }
 
 #[derive(Deserialize)]
+struct KickPreviewReq {
+    player: String,
+}
+
+/// What kicking him would do, both ways, without doing it (kick.rs preview)
+async fn api_kick_preview(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<KickPreviewReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        match kick::preview(&c, &req.player) {
+            Ok(v) => ok(v),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct LineupReq {
+    a: String,
+    b: String,
+}
+
+/// The Team tab's swap: a starter and the bench, two starters' positions, or yours and one of the five (lineup.rs)
+async fn api_lineup(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<LineupReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if let Err(e) = lineup::swap(&mut c, &req.a, &req.b) {
+            return err(e);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "lineup", "a": req.a, "b": req.b}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
 struct ConsequencesReq {
     level: String,
 }
@@ -2323,6 +2377,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/go-on", post(api_go_on))
         .route("/api/career/:id/pace", post(api_pace))
         .route("/api/career/:id/kick", post(api_kick))
+        .route("/api/career/:id/kick-preview", post(api_kick_preview))
+        .route("/api/career/:id/lineup", post(api_lineup))
         .route("/api/career/:id/league", post(api_league))
         .route("/api/career/:id/role", post(api_role))
         .route("/api/career/:id/practice", post(api_practice))
