@@ -517,7 +517,7 @@ test("Test run: steps with seconds, cancel, the summary, problems tied to nodes,
   await more(page);
   await page.getByTestId("studio-test").click();
   const tab = page.getByTestId("studio-testrun");
-  await expect(tab).toContainText("Starting a hidden server on de_dust2… ");
+  await expect(tab).toContainText("Starting a hidden server on de_dust2 … "); // (the running step: label, then " … N s")
   // (narrow: the running spinner sits in the More menu with the Test run button)
   await more(page);
   await expect(page.getByTestId("studio-testing")).toContainText("Test run…");

@@ -21,7 +21,7 @@ test("a second server on a machine you already have gets its own port", async ({
   );
   await page.route(/\/api\/servers\/remote\/probe$/, async (r) => {
     sent.push(r.request().postDataJSON());
-    await r.fulfill({ json: { ok: true, fingerprint: "SHA256:box", known: true, arch: "x86_64", x86: true, port: 27016, used: [{ port: 27015, by: '"Alone Together"' }] } });
+    await r.fulfill({ json: { ok: true, fingerprint: "SHA256:box", known: true, arch: "x86_64", x86: true, port: 27016, used: [{ port: 27015, by: "Alone Together" }] } });
   });
   await page.route(/\/api\/servers\/remote$/, async (r) => {
     sent.push(r.request().postDataJSON());
@@ -48,7 +48,7 @@ test("a second server on a machine you already have gets its own port", async ({
   await sheet.getByRole("button", { name: "Check the machine" }).click();
   const port = sheet.getByRole("textbox", { name: "Port" });
   await expect(port).toHaveValue("27016");
-  await expect(sheet.getByTestId("new-server-port")).toContainText('Used on this machine: 27015 by "Alone Together".');
+  await expect(sheet.getByTestId("new-server-port")).toContainText("Used on this machine: 27015 by “Alone Together”.");
   await sheet.getByPlaceholder("Like Friday night frags").fill("Battle Royale");
   const dir = process.env.LS_SHOT_DIR;
   if (dir) await sheet.screenshot({ path: `${dir}/new-server-shared-machine-${page.viewportSize()?.width}.png` });
