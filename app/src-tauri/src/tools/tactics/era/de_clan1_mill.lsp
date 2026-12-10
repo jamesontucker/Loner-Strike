@@ -12,6 +12,8 @@ book t gun name=CSS fake A, take B
 book t gun name=compLexity default 2-2-1
 book t gun name=compLexity pick: flash mid, hit A
 book t gun name=compLexity eco
+book t gun name=FAKE-04: blue door fake, B both sides
+book t gun name=SK sewer rush to the squeaky door
 book t last name=CSS fake A, take B
 book t gun name=Demo: kitty to A
 book t gun name=Demo: kitty to A
@@ -29,6 +31,7 @@ book ct gun name=CSS setup C: sewer man
 book ct gun name=compLexity mid push
 book ct gun name=compLexity standard 2-1-2
 book ct gun name=compLexity 2-1-2 kitty push
+book ct gun name=Era-style: eco stack A
 book ct gun name=Demo 3-1-1
 book ct gun name=Demo 3-1-1
 book ct gun name=Demo 3-0-2
@@ -441,7 +444,7 @@ stop 950 1250 -112
 stop 1000 1550 -78 do=hold until=55 on=contact
 stop 750 1900 -25
 post 750 1900 -25
-plan t deadline=90 limit=1 src=FAKE-04 era=2004 conf=common id=p5-mill-fake ref=FAKE-04 name=FAKE-04: blue door fake, B both sides
+plan t deadline=90 limit=1 src=FAKE-04 era=2004 conf=common id=p5-mill-fake ref=FAKE-04 often=rarely name=FAKE-04: blue door fake, B both sides
 group 2 name=Sewer group: blue-door stairs
 stop 170 -350 0
 stop -400 100 0
@@ -484,7 +487,7 @@ stop 1100 2500 208
 stop 1850 2600 208
 post 1850 2600 208
 post 1525 2500 208
-plan t src=SK era=2004 conf=common id=p6-mill ref=TRENDS-04 name=SK sewer rush to the squeaky door
+plan t src=SK era=2004 conf=common id=p6-mill ref=TRENDS-04 often=rarely name=SK sewer rush to the squeaky door
 group 4 for=bomb name=Sewer rush
 stop 170 -350 0
 stop -400 100 0
@@ -734,7 +737,7 @@ stop 1300 2980 59
 stop 1850 2600 208
 stop 1850 2850 208 do=hold on=contact
 post 1850 2600 208
-plan ct when=broke buy=save src=era-style era=all conf=inferred id=mill-era-cteco name=Era-style: eco stack A
+plan ct when=broke buy=save src=era-style era=all conf=inferred id=mill-era-cteco often=rarely name=Era-style: eco stack A
 group 3 gun=save name=Kitty, HEs
 stop 100 3650 48
 stop 100 2800 0
