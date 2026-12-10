@@ -1734,7 +1734,7 @@
       "toWeek": "Your cup night is on the Week",
       "howTitle": "How a cup day works",
       "how": {
-        "0": "Each of your rounds is a night: play it, watch it or skip it like any other.",
+        "0": "Each of your rounds is a night: play it, watch it or let bots play it, like any other.",
         "1": "The other games run with bots while you play.",
         "2": "A cup day is a busy day: every round played makes them tired. The week's match comes after.",
         "3": "Own pace: the day waits for you. Real time: the rounds start at 2, 5 and 8 pm the day before the match."
@@ -1746,7 +1746,7 @@
       "resting": "Resting…",
       "restNow": "Everyone rests. Takes no time.",
       "restLater": "Passes when you start {{day}}.",
-      "restLaterNone": "Passes when you start the next night.",
+      "restLaterNone": "Rest nights pass when you start the next night.",
       "restClock": "A real evening off: it passes on the clock.",
       "rested": "Everyone rested.",
       "restedInstead": "A scrim turned into a rest night.",
