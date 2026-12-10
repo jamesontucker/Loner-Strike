@@ -1162,11 +1162,26 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             if !may_say(&m.id) {
                 return Err(crate::i18n::Msg::new("coop.slowDown", "Slow down a little: a few lines a minute.").en());
             }
-            their_change(m, |c| {
+            let (_, c) = their_change(m, |c| {
                 let pid = player_of(c, &m.id).map(|p| p.id.clone()).ok_or_else(|| crate::i18n::Msg::new("coop.makeFirst", "Make your player first.").en())?;
                 super::talk::say_raw(c, "#clan", &pid, &text, "");
                 Ok(())
             })?;
+            // a bot named in the line answers in his own words when AI Conversation is up (outside
+            // the career's lock: the model takes a moment); otherwise the line just stands
+            if crate::smartchat::ready_for_talk() {
+                let low = text.to_lowercase();
+                let bot = c.players.iter().find(|p| p.clan == c.clan.id && !is_human(p) && p.name.len() >= 3 && low.contains(&p.name.to_lowercase())).map(|p| p.id.clone());
+                if let Some(bot) = bot {
+                    let history: Vec<String> = clan_lines(&c).iter().rev().take(6).rev().map(|l| format!("<{}> {}", l["name"].as_str().unwrap_or(""), l["args"]["text"].as_str().unwrap_or(""))).collect();
+                    if let Some(reply) = super::talk::request(&c, &bot, &text, &history, &[]).and_then(|r| crate::smartchat::reply_now(&r)) {
+                        let _ = their_change(m, |c| {
+                            super::talk::say_raw(c, "#clan", &bot, &reply, "");
+                            Ok(())
+                        });
+                    }
+                }
+            }
             Ok(json!({"ok": true}))
         }
         "available" => {
