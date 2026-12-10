@@ -589,6 +589,18 @@ fn side_of(t: &Tactics, side: &str) -> Tactics {
     }
 }
 
+/// A practice night's drill (knows.rs set_drill): each side's book keeps only the lines that call
+/// a drilled plan (normal-play lines go too); a side with none of them drilled keeps its book
+pub fn drill(t: &mut Tactics, names: &[String]) {
+    for b in t.books.iter_mut() {
+        let kept: Vec<_> = b.lines.iter().filter(|l| !l.plan.is_empty() && names.contains(&l.plan)).cloned().collect();
+        if !kept.is_empty() {
+            b.lines = kept;
+            b.order = false;
+        }
+    }
+}
+
 /// The night's two files: (career_a text: `ours` on T, `theirs` on CT; career_b: the other way)
 pub fn night_files(ours: &Tactics, theirs: &Tactics) -> (String, String) {
     let join = |t: Tactics, ct: Tactics| -> String {
@@ -600,6 +612,28 @@ pub fn night_files(ours: &Tactics, theirs: &Tactics) -> (String, String) {
         format::write(&all)
     };
     (join(side_of(ours, "t"), side_of(theirs, "ct")), join(side_of(theirs, "t"), side_of(ours, "ct")))
+}
+
+#[cfg(test)]
+mod drill_tests {
+    use super::*;
+
+    #[test]
+    fn a_drill_keeps_the_drilled_plans_lines() {
+        let line = |slot: &str, plan: &str| BookLine { slot: slot.into(), plan: plan.into() };
+        let mut t = Tactics {
+            books: vec![
+                Book { side: "t".into(), order: true, lines: vec![line("pistol", "Rush B"), line("gun", "Split A"), line("gun", ""), line("eco", "Rush B")] },
+                Book { side: "ct".into(), order: false, lines: vec![line("gun", "2-1-2"), line("gun", "Stack B")] },
+            ],
+            ..Default::default()
+        };
+        drill(&mut t, &["Rush B".into()]);
+        assert_eq!(t.books[0].lines.iter().map(|l| l.plan.as_str()).collect::<Vec<_>>(), ["Rush B", "Rush B"]);
+        assert!(!t.books[0].order);
+        // (no CT plan drilled: CT plays its book)
+        assert_eq!(t.books[1].lines.len(), 2);
+    }
 }
 
 #[cfg(test)]
