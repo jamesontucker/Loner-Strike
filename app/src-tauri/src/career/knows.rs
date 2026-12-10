@@ -124,7 +124,7 @@ pub fn file_text(c: &Career, home: &[&super::save::Player], away: &[&super::save
         for p in five {
             for plan in plans {
                 let v = if ours && p.clan == c.clan.id { level(p, plan) } else { THEIRS };
-                out.push_str(&format!("{}\t{}\t{}\n", clean(&super::night::safe_name(&p.name)), clean(plan), v));
+                out.push_str(&format!("{}\t{}\t{}\n", clean(&super::clan::game_name(c, p)), clean(plan), v));
             }
         }
     }
@@ -206,9 +206,45 @@ pub fn practice_night(c: &mut Career, what: &str, style: &str) -> Result<String,
     Ok(id)
 }
 
-/// The career as a practice night's files see it: the sparring clan playing the asked style
+/// The most plans a practice night drills
+pub const DRILL_MAX: usize = 8;
+
+/// The plans a practice night drills (the Practice tab's ticks): only those of your book's plans
+/// are called that night, on each side that has one of them (playbook::drill). Names your clan
+/// hasn't got are dropped by the book; empty: the whole book as usual.
+pub fn set_drill(c: &mut Career, night: &str, drill: &[String]) {
+    let mut names: Vec<String> = Vec::new();
+    for d in drill.iter().map(|d| d.trim()).filter(|d| !d.is_empty() && d.len() <= 40) {
+        if !names.iter().any(|x| x == d) && names.len() < DRILL_MAX {
+            names.push(d.to_string());
+        }
+    }
+    if let Some(n) = c.night_mut(night) {
+        if names.is_empty() {
+            n.extra.remove("drill");
+        } else {
+            n.extra.insert("drill".into(), json!(names));
+        }
+    }
+}
+
+/// A night's drilled plans (set_drill)
+pub fn drill_of(n: &Night) -> Vec<String> {
+    n.extra.get("drill").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default()
+}
+
+/// The career as a practice night's files see it: the sparring clan playing the asked style, and
+/// your clan carrying the night's drilled plans (plan_files reads them from the clan's "drill")
 pub fn styled(c: &Career, n: &Night) -> Option<Career> {
-    let style = n.extra.get("style").and_then(|v| v.as_str())?;
+    let drill = drill_of(n);
+    let Some(style) = n.extra.get("style").and_then(|v| v.as_str()) else {
+        if drill.is_empty() {
+            return None;
+        }
+        let mut c2 = c.clone();
+        c2.clan.extra.insert("drill".into(), json!(drill));
+        return Some(c2);
+    };
     let style = if style == "rival" {
         let rival = c.league.as_ref().map(|s| s.rival.clone()).unwrap_or_default();
         let extra = c.others.iter().find(|o| o.id == rival).map(|o| o.extra.clone()).unwrap_or_default();
@@ -219,6 +255,9 @@ pub fn styled(c: &Career, n: &Night) -> Option<Career> {
     let mut c2 = c.clone();
     if let Some(o) = c2.others.iter_mut().find(|o| o.id == n.vs) {
         o.extra.insert("style".into(), json!(style));
+    }
+    if !drill.is_empty() {
+        c2.clan.extra.insert("drill".into(), json!(drill));
     }
     Some(c2)
 }
@@ -247,7 +286,26 @@ pub fn view(c: &Career) -> Value {
     }
     plans.sort();
     let rows: Vec<Value> = c.players.iter().filter(|p| p.clan == me).map(|p| json!({"id": p.id, "name": p.name, "levels": plans.iter().map(|pl| level(p, pl)).collect::<Vec<_>>()})).collect();
-    json!({"plans": plans, "rows": rows, "start": START})
+    json!({"plans": plans, "rows": rows, "start": START, "sides": sides(c)})
+}
+
+/// The side each of your plans was run on ("T" or "CT"), from your nights' rounds
+pub fn sides(c: &Career) -> BTreeMap<String, &'static str> {
+    let mut m = BTreeMap::new();
+    for o in c.nights.iter().filter_map(|n| n.result.as_ref()) {
+        for r in &o.log {
+            let yours = match (r.w, r.side.as_str()) {
+                (0, s) => s,
+                (1, "T") => "CT",
+                (1, _) => "T",
+                _ => continue,
+            };
+            if let Some(p) = your_plan(r) {
+                m.entry(p.to_string()).or_insert(if yours == "T" { "T" } else { "CT" });
+            }
+        }
+    }
+    m
 }
 
 #[cfg(test)]
@@ -312,6 +370,25 @@ mod tests {
         let rec = record(&out());
         let rush = rec.iter().find(|r| r["plan"] == "Rush B").unwrap();
         assert_eq!((rush["rounds"].as_u64(), rush["won"].as_u64(), rush["met"].as_u64(), rush["throws"].as_u64()), (Some(2), Some(2), Some(2), Some(4)));
+    }
+
+    #[test]
+    fn drills_and_sides() {
+        let mut c = super::super::new_career("c-1", "cstrike", 1);
+        let id = practice_night(&mut c, "dryrun", "").unwrap();
+        set_drill(&mut c, &id, &["Rush B".into(), " ".into(), "Rush B".into(), "Split A".into()]);
+        let n = c.night(&id).unwrap().clone();
+        assert_eq!(drill_of(&n), vec!["Rush B".to_string(), "Split A".to_string()]);
+        // a dry run has no style: the drill alone makes the night's career
+        let st = styled(&c, &n).unwrap();
+        assert_eq!(st.clan.extra["drill"], json!(["Rush B", "Split A"]));
+        set_drill(&mut c, &id, &[]);
+        assert!(styled(&c, &c.night(&id).unwrap().clone()).is_none());
+        // the sides: you on T ran Rush B; they won on CT against your Split A (T)
+        c.nights[0].result = Some(out());
+        let s = sides(&c);
+        assert_eq!((s.get("Rush B").copied(), s.get("Split A").copied()), (Some("T"), Some("T")));
+        assert_eq!(s.get("3-1-1 A"), None, "their plans aren't yours");
     }
 
     #[test]

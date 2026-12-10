@@ -93,6 +93,8 @@ struct Running {
     file: PathBuf,
     ready: bool,
     started: Instant,
+    /// the graphics card build, asked to put the model on the card
+    on_card: bool,
 }
 
 #[derive(Default)]
@@ -104,6 +106,10 @@ struct Runner {
     told: HashMap<String, (String, Instant)>,
     /// a download of its own going: which, and the bytes so far
     download: Option<(&'static str, u64)>,
+    /// where it runs, from its "ready" line: "gpu: <card>" or "cpu"
+    runs_on: Option<String>,
+    /// the graphics card build didn't start, or found no card: the processor one until the app restarts
+    no_card: bool,
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -219,14 +225,53 @@ fn wanted() -> bool {
 }
 
 fn start(model: &std::path::Path) -> Option<Running> {
-    let exe = crate::voice::program("ls-intent", "intent-agent")?;
+    // (the graphics card where there is one: the Vulkan build next to the processor one on Windows,
+    // where Vulkan's loader is installed (it comes with the card's driver); on a Mac the one build
+    // has Metal. Either way the processor build takes over when it doesn't work out.)
+    let card = !with_run(|r| r.no_card) && card_here();
+    let vk = (card && !cfg!(target_os = "macos")).then(|| crate::voice::program("ls-intent-vk", "intent-agent")).flatten();
+    let on_card = card && (vk.is_some() || cfg!(target_os = "macos"));
+    let exe = match vk {
+        Some(e) => e,
+        None => crate::voice::program("ls-intent", "intent-agent")?,
+    };
     let port = std::net::TcpListener::bind(("127.0.0.1", 0)).ok()?.local_addr().ok()?.port();
     let mut cmd = crate::sys::command(&exe);
     cmd.arg("--model").arg(model).args(["--port", &port.to_string(), "--threads", "2", "--gate", in_use().map_or(SMALL.gate, |s| s.gate)]);
-    cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
-    let child = cmd.spawn().ok()?;
+    if on_card {
+        cmd.args(["--gpu", "99"]);
+    }
+    cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
+    let mut child = cmd.spawn().ok()?;
     crate::sys::tie_to_app(&child);
-    Some(Running { child, port, file: model.to_path_buf(), ready: false, started: Instant::now() })
+    // its "ready" line says where the model went
+    if let Some(out) = child.stdout.take() {
+        std::thread::spawn(move || {
+            use std::io::BufRead;
+            for l in std::io::BufReader::new(out).lines().map_while(Result::ok) {
+                if let Some(at) = l.find("ready on ") {
+                    let place = l[at..].split_once(" (").map(|(_, w)| w.trim_end_matches(')').to_string()).unwrap_or_else(|| "cpu".into());
+                    with_run(|r| r.runs_on = Some(place));
+                }
+            }
+        });
+    }
+    with_run(|r| r.runs_on = None);
+    Some(Running { child, port, file: model.to_path_buf(), ready: false, started: Instant::now(), on_card })
+}
+
+/// A graphics card the model can use: Vulkan's loader (installed with a card's driver: vulkan-1.dll
+/// on Windows, libvulkan.so.1 on Linux), Metal on a Mac. With the loader but no card (a server, a VM)
+/// the card build says so in its "ready" line and the processor build takes over.
+fn card_here() -> bool {
+    if cfg!(target_os = "macos") {
+        return true;
+    }
+    if cfg!(windows) {
+        let root = std::env::var_os("SystemRoot").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows"));
+        return root.join("System32").join("vulkan-1.dll").is_file();
+    }
+    ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64"].iter().any(|d| std::path::Path::new(d).join("libvulkan.so.1").exists())
 }
 
 /// How long a line waits for it here, once (with the game running): a few different lines, the
@@ -278,6 +323,18 @@ fn tick(st: &Shared) {
             if let Some(x) = r.run.take() {
                 crate::sys::stop_child(x.child, Duration::from_secs(1));
             }
+        }
+        // (the card build that stopped, said it's on the processor after all, or didn't get ready in
+        // 60 s: the processor build at once, and for the rest of this run of the app)
+        let card_out = r.run.as_mut().is_some_and(|x| {
+            x.on_card && (!matches!(x.child.try_wait(), Ok(None)) && !x.ready || r.runs_on.as_deref().is_some_and(|w| !w.starts_with("gpu")) || !x.ready && x.started.elapsed() > Duration::from_secs(60))
+        });
+        if card_out {
+            if let Some(x) = r.run.take() {
+                crate::sys::stop_child(x.child, Duration::from_secs(1));
+            }
+            r.no_card = true;
+            r.runs_on = None;
         }
         if let Some(x) = r.run.as_mut() {
             if !matches!(x.child.try_wait(), Ok(None)) {
@@ -393,6 +450,8 @@ fn status() -> Value {
         "percent": going.map(|(k, n)| SIZES.iter().find(|s| s.key == k).map_or(0, |s| (n * 100 / s.bytes).min(100))),
         // (in the voice section when that's installed, else AI Conversation's)
         "place": if crate::voice::installed() { "voice" } else { "ai" },
+        // (where it runs while it does: "gpu: <card>", or "cpu")
+        "runsOn": with_run(|r| r.run.as_ref().filter(|x| x.ready).and(r.runs_on.clone())),
         "ask": p.offered() && !here && going.is_none() && wanted() && (crate::voice::installed() || crate::smartchat::any_model()) && !load_settings().orders_asked,
     })
 }

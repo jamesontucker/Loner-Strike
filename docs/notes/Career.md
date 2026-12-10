@@ -40,7 +40,7 @@ fund, the World Finals.
   The real game (hl.exe, not a launcher) is watched: the page says it's starting until it's seen,
   playing while it runs, and that it closed only once it's gone; two minutes up with no word from the
   night (career_live.json) means the night didn't take.
-- Skip: `tools/health.rs` `start_career` runs the night on the map simulator's hidden server (one
+- Let bots play (the UI word; "skip" in the code): `tools/health.rs` `start_career` runs the night on the map simulator's hidden server (one
   run at a time with it, never while the game or one of your servers runs: it stops if either
   starts), at `sys_timescale` 3 (Slice 0: 3.00x on Windows and in CrossOver), until the result is
   written; the result, the night so far and the recording (career-<match id>_... in the recordings

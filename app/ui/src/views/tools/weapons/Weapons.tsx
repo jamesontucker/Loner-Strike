@@ -40,6 +40,8 @@ import { SendWeapons } from "./SendWeapons";
 import "../creatures/creatures.css";
 import "./weapons.css";
 import { gameLanguage, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { ShareButton } from "../../../share/ShareButton";
+import { weaponCard } from "../../../share/creations";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 const WeaponPreview = lazy(() => import("./WeaponPreview"));
@@ -520,12 +522,16 @@ export default function Weapons() {
                   action={
                     <>
                       {!part && modes.data?.modes && <AddToModes on={onIn.length > 0} busy={!!working} onClick={() => setChoosing(true)} />}
+                      <button type="button" className="btn" title={tr("skins:changeLookHelp")} onClick={() => useNav.getState().go("tools", `skins:custom:${shown.name}`)}>
+                        {tr("skins:changeLook")}
+                      </button>
                       <PlayIt dirty={dirty} quiet={dirty || (!part && !onIn.length)} busy={!!working && !playing && working !== tx("busy.remixing")} working={working} onClick={() => void play()} />
                     </>
                   }
                 />
                 <ItemRow name={shown.display || shown.name} busy={!!working} onDuplicate={installed ? undefined : () => w && void addFrom(w, true)} onRemove={installed ? undefined : () => void remove()}>
                   {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(byNow)} />}
+                  <ShareButton card={() => weaponCard(shown, document.querySelector(".ws-show"))} />
                 </ItemRow>
               </div>
               <section className="panel ws-show" aria-label={tx("preview")}>

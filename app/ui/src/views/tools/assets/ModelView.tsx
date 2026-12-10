@@ -36,7 +36,22 @@ type Props = {
   shell?: { color: [number, number, number]; amount: number } | null;
   /** Weapon Studio: a new number plays the animation from its start again (test-fire shots) */
   restart?: number;
+  /** Skin Studio: pictures drawn instead of the model's own textures (per texture index) */
+  textureUrls?: (string | undefined)[];
+  /** Skin Studio: finds the model's surface under a point of the page (set while the view is up) */
+  pickRef?: MutableRefObject<Pick | null>;
+  /** Skin Studio: while on, a press on the model drags the selected sticker over its surface
+   *  (the view doesn't turn); a press beside the model still turns it */
+  sticker?: { drag: boolean; onMove: (h: SurfaceHit) => void; onEnd?: () => void };
+  /** Skin Studio: a picture file dropped on the view, with the surface under it */
+  onDropFile?: (f: File, hit: SurfaceHit | null) => void;
+  /** Skin Studio: the selected sticker's corners on the model (model space) */
+  outline?: number[][] | null;
 };
+
+/** A point of the model's surface in model space (GoldSrc axes), with its outward normal. */
+export type SurfaceHit = { point: [number, number, number]; normal: [number, number, number] };
+export type Pick = (clientX: number, clientY: number) => SurfaceHit | null;
 
 const BACKGROUND = raw(0x3a4136);
 
@@ -63,8 +78,45 @@ export function ModelView(p: Props) {
   // (without 3D the view would take the whole page down)
   if (!canDraw()) return <p className="muted cs-preview-wait">{tr("assets:no3d")}</p>;
   if (revive.stopped) return <Stopped onRetry={revive.retry} />;
+  const st = p.sticker;
+  const pick = p.pickRef;
   return (
-    <>
+    <div
+      className="v3d-wrap"
+      style={{ display: "contents" }}
+      onPointerDownCapture={(e) => {
+        // (before the view's own handlers: a press on the model with a sticker selected moves it)
+        if (!st?.drag || !pick?.current || e.button !== 0) return;
+        const hit = pick.current(e.clientX, e.clientY);
+        if (!hit) return;
+        const controls = controlsOf.get(pick);
+        if (controls) controls.enabled = false;
+        st.onMove(hit);
+        const move = (ev: PointerEvent) => {
+          const h = pick.current?.(ev.clientX, ev.clientY);
+          if (h) st.onMove(h);
+        };
+        const up = () => {
+          window.removeEventListener("pointermove", move);
+          window.removeEventListener("pointerup", up);
+          if (controls) controls.enabled = true;
+          st.onEnd?.();
+        };
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", up);
+      }}
+      onDragOver={p.onDropFile ? (e) => e.preventDefault() : undefined}
+      onDrop={
+        p.onDropFile
+          ? (e) => {
+              const f = e.dataTransfer.files?.[0];
+              if (!f) return;
+              e.preventDefault();
+              p.onDropFile?.(f, pick?.current?.(e.clientX, e.clientY) ?? null);
+            }
+          : undefined
+      }
+    >
     <Canvas
       key={revive.round}
       onCreated={({ gl, invalidate }) => void revive.watch(gl.domElement, () => invalidate())}
@@ -84,6 +136,7 @@ export function ModelView(p: Props) {
       <Floor bundle={p.bundle} />
       <group rotation={ROOT_ROTATION} scale={p.scale ?? 1}>
         <ModelMesh {...p} />
+        {p.outline && <Outline corners={p.outline} />}
       </group>
       <Fit bundle={p.bundle} scale={p.scale ?? 1} cam={cam} home={home} onTurn={onTurn} />
     </Canvas>
@@ -92,8 +145,64 @@ export function ModelView(p: Props) {
           {tr("assets:resetView")}
         </button>
       )}
-    </>
+    </div>
   );
+}
+
+/** The view's turning controls, by the pick it belongs to (a sticker drag switches them off). */
+const controlsOf = new WeakMap<object, { enabled: boolean }>();
+
+/** Sets `pickRef` to a function finding the model's surface under a point of the page. */
+function Picker({ pickRef, mesh }: { pickRef: MutableRefObject<Pick | null>; mesh: MutableRefObject<THREE.Mesh | null> }) {
+  const camera = useThree((s) => s.camera);
+  const gl = useThree((s) => s.gl);
+  const controls = useThree((s) => s.controls) as unknown as { enabled: boolean } | null;
+  useEffect(() => {
+    if (controls) controlsOf.set(pickRef, controls);
+  }, [controls, pickRef]);
+  useEffect(() => {
+    const ray = new THREE.Raycaster();
+    pickRef.current = (x, y) => {
+      const m = mesh.current;
+      if (!m) return null;
+      const r = gl.domElement.getBoundingClientRect();
+      if (x < r.left || y < r.top || x > r.right || y > r.bottom) return null;
+      ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), camera);
+      const hit = ray.intersectObject(m, false)[0];
+      if (!hit || !hit.face) return null;
+      const p = m.worldToLocal(hit.point.clone());
+      const n = hit.face.normal.clone();
+      // (towards the camera: a face seen from behind still takes the sticker on its front)
+      const cam = m.worldToLocal(camera.position.clone()).sub(p);
+      if (n.dot(cam) < 0) n.negate();
+      return { point: [p.x, p.y, p.z], normal: [n.x, n.y, n.z] };
+    };
+    return () => {
+      pickRef.current = null;
+    };
+  }, [camera, gl, mesh, pickRef]);
+  return null;
+}
+
+/** The selected sticker's outline, a hair off the surface. */
+function Outline({ corners }: { corners: number[][] }) {
+  const invalidate = useThree((s) => s.invalidate);
+  const line = useMemo(() => {
+    const g = new THREE.BufferGeometry().setFromPoints(corners.map((c) => new THREE.Vector3(c[0], c[1], c[2])));
+    const m = new THREE.LineDashedMaterial({ color: 0xffe14a, dashSize: 0.6, gapSize: 0.4, depthTest: false, transparent: true });
+    const l = new THREE.LineLoop(g, m);
+    l.computeLineDistances();
+    l.renderOrder = 5;
+    return l;
+  }, [corners]);
+  useEffect(() => {
+    invalidate();
+    return () => {
+      line.geometry.dispose();
+      (line.material as THREE.Material).dispose();
+    };
+  }, [line, invalidate]);
+  return <primitive object={line} />;
 }
 
 /** A faint grid under the model's feet (three's y is GoldSrc's z). */
@@ -153,7 +262,8 @@ function Fit({ bundle, scale, cam, home, onTurn }: { bundle: ModelBundle; scale:
   );
 }
 
-function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart }: Props) {
+function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart, textureUrls, pickRef }: Props) {
+  const meshRef = useRef<THREE.Mesh | null>(null);
   const invalidate = useThree((s) => s.invalidate);
   // the vertex data we move when animating (copies; the bundle stays as it came)
   const geometry = useMemo(() => modelGeometry(bundle), [bundle]);
@@ -166,9 +276,9 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
     const list = modelTextures(item, bundle, () => {
       setArrived((a) => ({ of: list, n: a.of === list ? a.n + 1 : 1 }));
       invalidate();
-    });
+    }, textureUrls);
     return list;
-  }, [bundle, item, invalidate]);
+  }, [bundle, item, invalidate, textureUrls]);
   const ready = textures.length === 0 || (arrived.of === textures && arrived.n >= textures.length);
   useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
 
@@ -243,7 +353,8 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
 
   return (
     <>
-      <mesh geometry={geometry} material={materials} frustumCulled={false} visible={ready} />
+      <mesh ref={meshRef} geometry={geometry} material={materials} frustumCulled={false} visible={ready} />
+      {pickRef && <Picker pickRef={pickRef} mesh={meshRef} />}
       {shellMats && <mesh geometry={geometry} material={shellMats} frustumCulled={false} renderOrder={1} visible={ready} />}
     </>
   );

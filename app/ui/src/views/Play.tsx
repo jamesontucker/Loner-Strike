@@ -7,7 +7,7 @@ import { reloadAppInfo, reloadScan, useTarget } from "../queries";
 import { useNav } from "../store";
 import { usePlayDraft, usePlayDrafts } from "../stores/playDraft";
 import type { AppInfo, MapInfo, Mode, Online } from "../types";
-import { afterSheetBack, Banner, BusyButton, Info, OptionsInfo, SectionHead, Sheet, useCommand, useConfirm, useToast } from "../ui";
+import { afterSheetBack, Banner, BusyButton, Info, OptionsInfo, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
 import { BotTalkStatus, openBots } from "./BotTalk";
 import { COLLATOR, MapCard } from "./Maps";
 import { CommunityLink, modeSource, SourceBadge, SourceFilter, useCommunity, useOrigins, type SourceKind } from "./tools/community/chip";
@@ -445,7 +445,14 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
       )}
       {st.mode === "match" && <MatchMode target={targetKey()} />}
       {st.mode && <ModeSettings mode={st.mode} live />}
-      {switching && <SwitchMode mode={switching} current={st.mode} map={st.map} maps={maps} onClose={() => setSwitching(null)} onGo={(map) => { setSwitching(null); if (switching.id === st.mode) { if (map) changeMap(map); } else switchMode(switching, map); }} />}
+      {switching && <SwitchMode mode={switching} current={st.mode} map={st.map} maps={maps} onClose={() => setSwitching(null)} onGo={(map) => {
+        setSwitching(null);
+        // a map picked in the mode's own list plays in that mode: one not named for it (an old
+        // zm_ escape map in Zombie Escape, one from Show all maps) goes explicitly, so the
+        // server's map presets don't switch the mode
+        const m = map && maps.find((x) => x.name.toLowerCase() === map.toLowerCase());
+        if (switching.id === st.mode) { if (map) (m && !fitsMode(st.mode, m, false) && MODE_PREFIX[st.mode] ? switchMode(switching, map) : changeMap(map)); } else switchMode(switching, map);
+      }} />}
       {data.presets.length > 0 && (
         <section>
           <SectionHead title={t("live.presets")} note={t("live.presetsNote")} />
@@ -513,10 +520,10 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
   // sorted once per map list, not on every render (this re-renders with the game's state)
   const have = useMemo(() => maps.filter((m) => !m.hidden).sort((a, b) => COLLATOR.compare(a.name, b.name)), [maps]);
   const query = q.trim().toLowerCase();
-  const forMode = useMemo(() => {
-    const prefixes = (mode && MODE_PREFIX[mode]) || [];
-    return prefixes.length ? have.filter((m) => prefixes.some((p) => m.name.toLowerCase().startsWith(p))) : [];
-  }, [have, mode]);
+  const prefs = useMapPrefs(mode);
+  const hasPrefixes = !!(mode && MODE_PREFIX[mode]);
+  const forMode = useMemo(() => (hasPrefixes ? have.filter((m) => fitsMode(mode, m, prefs.zm)) : []), [have, mode, hasPrefixes, prefs.zm]);
+  const others = useMemo(() => (forMode.length ? have.filter((m) => !fitsMode(mode, m, prefs.zm)) : have), [have, mode, forMode, prefs.zm]);
   // (sort is stable, so matches at the same place stay in name order)
   const found = useMemo(() => (query ? have.filter((m) => m.name.toLowerCase().includes(query)).sort((a, b) => a.name.toLowerCase().indexOf(query) - b.name.toLowerCase().indexOf(query)) : []), [have, query]);
   const groups: [string, MapInfo[]][] = query
@@ -525,7 +532,8 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
         [t("maps.recent"), recent],
         [t("maps.favorites"), favs],
         [modeName ? t("maps.forMode", { mode: modeName }) : t("maps.forThisMode"), forMode],
-        [t("maps.all"), have],
+        // every other map: always for a mode that doesn't pick maps by name (or has none of its own yet)
+        forMode.length ? [prefs.all ? t("maps.otherMaps") : "", prefs.all ? others : []] : [t("maps.all"), have],
       ];
   const shown = groups.map(([label, list]) => [label, list.slice(0, query ? 80 : 200)] as [string, MapInfo[]]).filter(([, l]) => l.length);
   const flat = shown.flatMap(([, l]) => l);
@@ -564,6 +572,7 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
       {open && (
         <div className="map-picker-pop">
           <input className="search" type="search" autoFocus={!TOUCH} placeholder={t("maps.search")} value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} onKeyDown={key} aria-label={t("maps.search")} role="combobox" aria-expanded="true" aria-controls={`${labelledBy}-list`} aria-autocomplete="list" aria-activedescendant={flat[active] ? optId(active) : undefined} />
+          <MapListOptions mode={mode} prefs={prefs} canHide={forMode.length > 0} />
           <div className="map-picker-list" id={`${labelledBy}-list`} role="listbox" aria-label={t("maps.label")}>
             {flat.length === 0 && <p className="muted small-note"><Trans t={t} k="maps.noMatchGetMore" components={{ link: <button type="button" className="link inline" onClick={() => useNav.getState().go("more", "maps")} /> }} /></p>}
             {shown.map(([label, list]) => (
@@ -576,6 +585,7 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
                     <button key={label + m.name} id={optId(i)} type="button" role="option" tabIndex={-1} aria-selected={m.name === value} className={i === active ? "active" : ""} onMouseEnter={() => setActive(i)} onClick={() => choose(m.name)}>
                       {m.name}
                       {m.fav && <span className="muted" aria-label={t("maps.favorite")}> ★</span>}
+                      {mode === "ze" && m.zmEscape && <span className="map-tag">{t("maps.zmEscapeTag")}</span>}
                     </button>
                   );
                 })}
@@ -598,6 +608,68 @@ const MODE_PREFIX: Record<string, string[]> = {
   pistols: ["aim_", "fy_", "pistol"], deagle: ["aim_", "fy_", "deagle"], classic: ["de_", "cs_", "as_"], war3: ["de_", "cs_"], shero: ["de_", "cs_"],
 };
 
+/** Does a map suit the mode by its name? For Zombie Escape also the escape maps from before
+ *  ze_, named zm_ (the app finds them: zm_escape.rs), unless the player turned them off. */
+function fitsMode(mode: string | undefined, m: MapInfo, zm: boolean): boolean {
+  const n = m.name.toLowerCase();
+  if ((MODE_PREFIX[mode ?? ""] ?? []).some((p) => n.startsWith(p))) return true;
+  return mode === "ze" && zm && !!m.zmEscape;
+}
+
+// Per mode: show every map (off by default) and, in Zombie Escape, the old zm_ escape maps
+// (on by default). Kept in this browser only.
+const MAP_PREFS = "ls.mapPrefs";
+type MapPrefs = { all: boolean; zm: boolean; set: (k: "all" | "zm", v: boolean) => void };
+function readMapPrefs(mode?: string): { all?: boolean; zm?: boolean } {
+  try {
+    const v = JSON.parse(localStorage.getItem(MAP_PREFS) || "{}")?.[mode ?? ""];
+    return v && typeof v === "object" ? v : {};
+  } catch {
+    return {};
+  }
+}
+function useMapPrefs(mode?: string): MapPrefs {
+  const [p, setP] = useState(() => readMapPrefs(mode));
+  const [was, setWas] = useState(mode);
+  if (was !== mode) {
+    setWas(mode);
+    setP(readMapPrefs(mode));
+  }
+  const set = (k: "all" | "zm", v: boolean) => {
+    const next = { ...p, [k]: v };
+    setP(next);
+    try {
+      const all = JSON.parse(localStorage.getItem(MAP_PREFS) || "{}") || {};
+      localStorage.setItem(MAP_PREFS, JSON.stringify({ ...all, [mode ?? ""]: next }));
+    } catch {
+      /* private window: just for now */
+    }
+  };
+  return { all: p.all === true, zm: p.zm !== false, set };
+}
+
+/** The map list's switches: every map, and Zombie Escape's old zm_ escape maps. */
+function MapListOptions({ mode, prefs, canHide }: { mode?: string; prefs: MapPrefs; canHide: boolean }) {
+  const { t } = useT("play");
+  if (!canHide && mode !== "ze") return null;
+  return (
+    <div className="map-list-opts">
+      {canHide && (
+        <label className="map-opt">
+          <Switch on={prefs.all} onChange={(v) => prefs.set("all", v)} label={t("maps.showAll")} />
+          <span>{t("maps.showAll")}</span>
+        </label>
+      )}
+      {mode === "ze" && (
+        <label className="map-opt">
+          <Switch on={prefs.zm} onChange={(v) => prefs.set("zm", v)} label={t("maps.includeZm")} />
+          <span>{t("maps.includeZm")}</span>
+        </label>
+      )}
+    </div>
+  );
+}
+
 /** Switching mode, with the map to play it on: the mode's own maps first, or the current one. */
 function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; current: string; map: string; maps: MapInfo[]; onClose: () => void; onGo: (map: string | null) => void }) {
   const { t } = useT("play");
@@ -618,16 +690,19 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
   const have = maps.filter((m) => !m.hidden);
   const byName = new Map(have.map((m) => [m.name.toLowerCase(), m]));
   const prefixes = MODE_PREFIX[mode.id] ?? [];
-  const suggested = listed?.length
-    ? listed.map((n) => byName.get(n.toLowerCase())).filter((m): m is MapInfo => !!m)
-    : have.filter((m) => prefixes.some((p) => m.name.toLowerCase().startsWith(p)));
+  const prefs = useMapPrefs(mode.id);
+  const own = listed?.length ? listed.map((n) => byName.get(n.toLowerCase())).filter((m): m is MapInfo => !!m) : null;
+  // (a mode's own list, and Zombie Escape's old zm_ escape maps too)
+  const suggested = own
+    ? [...own, ...have.filter((m) => mode.id === "ze" && prefs.zm && m.zmEscape && !own.includes(m))]
+    : have.filter((m) => fitsMode(mode.id, m, prefs.zm));
   const query = q.trim().toLowerCase();
   // which maps: the mode's own (when it has any), every map, favorites or recently played;
   // the search narrows whichever is picked
+  // (with none of the mode's own, "all" shows every map; Show all maps adds the rest below the mode's)
   const [show, setShow] = useState<"mode" | "all" | "fav" | "recent" | null>(null);
   const filters: ["mode" | "all" | "fav" | "recent", string][] = [
-    ...(suggested.length ? [["mode", t("maps.forMode", { mode: modeName(mode) })] as ["mode", string]] : []),
-    ["all", tr("common:all")],
+    suggested.length ? ["mode", t("maps.forMode", { mode: modeName(mode) })] : ["all", tr("common:all")],
     ["fav", t("maps.favorites")],
     ["recent", t("maps.recentShort")],
   ];
@@ -637,7 +712,10 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
     : which === "fav" ? have.filter((m) => m.fav)
     : which === "recent" ? have.filter((m) => m.recent >= 0).sort((a, b) => a.recent - b.recent)
     : have;
-  const shown = (query ? pool.filter((m) => m.name.toLowerCase().includes(query) || (m.title ?? "").toLowerCase().includes(query)) : pool).slice(0, 60);
+  const matches = (l: MapInfo[]) => (query ? l.filter((m) => m.name.toLowerCase().includes(query) || (m.title ?? "").toLowerCase().includes(query)) : l);
+  const shown = matches(pool).slice(0, 60);
+  const others = which === "mode" && prefs.all ? matches(have.filter((m) => !suggested.includes(m))).slice(0, 200) : [];
+  const tag = (m: MapInfo) => (mode.id === "ze" && m.zmEscape ? t("maps.zmEscapeTag") : undefined);
   const goTo = (s: "maps" | "more") => {
     onClose();
     // (Get more opens on maps)
@@ -647,7 +725,7 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
     which === "fav" ? <Trans t={t} k="switch.noFavorites" components={{ link: <button type="button" className="link inline" onClick={() => goTo("maps")} /> }} />
     : which === "recent" ? t("switch.noRecent")
     : <Trans t={t} k="switch.noMaps" components={{ link: <button type="button" className="link inline" onClick={() => goTo("more")} /> }} />;
-  const fits = !listed?.length && (!prefixes.length || prefixes.some((p) => map.toLowerCase().startsWith(p)));
+  const fits = !listed?.length && (!prefixes.length || prefixes.some((p) => map.toLowerCase().startsWith(p)) || (mode.id === "ze" && prefs.zm && !!byName.get(map.toLowerCase())?.zmEscape));
   // a map built for one particular mode (a SoccerJam pitch, a zombie or climb map): its goals,
   // traps or course are part of the map and stay whatever mode is loaded
   const madeForOther = Object.entries(MODE_PREFIX).some(
@@ -680,11 +758,26 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
           </div>
           {listed === null && which === "mode" && <p className="muted small-note"><span className="spinner" aria-hidden="true" />{t("switch.finding")}</p>}
           {listed !== null && !suggested.length && which === "all" && !query && <p className="muted small-note">{t("switch.noneForMode")}</p>}
-          {shown.length === 0 && listed !== null && <p className="muted small-note">{query ? t("switch.noMatch", { q: q.trim() }) : emptyNote}</p>}
-          <div className="maps grid switch-maps">
-            {shown.map((m) => (
-              <MapCard key={m.name} map={m} selected={chosen === m.name} onClick={() => setPick(m.name)} />
-            ))}
+          {(which === "mode" || which === "all") && <MapListOptions mode={mode.id} prefs={prefs} canHide={which === "mode"} />}
+          {shown.length === 0 && others.length === 0 && listed !== null && <p className="muted small-note">{query ? t("switch.noMatch", { q: q.trim() }) : emptyNote}</p>}
+          <div className="switch-maps">
+            {shown.length > 0 && (
+              <div className="maps grid">
+                {shown.map((m) => (
+                  <MapCard key={m.name} map={m} tag={tag(m)} selected={chosen === m.name} onClick={() => setPick(m.name)} />
+                ))}
+              </div>
+            )}
+            {others.length > 0 && (
+              <>
+                <h3 className="maps-group">{t("maps.otherMaps")}</h3>
+                <div className="maps grid other-maps">
+                  {others.map((m) => (
+                    <MapCard key={m.name} map={m} selected={chosen === m.name} onClick={() => setPick(m.name)} />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
           <div className="row">
             <button className="btn primary" disabled={same && !chosen} onClick={() => onGo(chosen)}>

@@ -143,7 +143,9 @@
     "slow": "Bots may take a moment to understand you on this PC.",
     "sizeAsk": "{{name}} is a download of {{size}}. It's used as soon as it's here.",
     "removeAsk": "Remove it from this computer? It frees {{size}}. Bots still follow the orders they know.",
-    "ask": "Bots can now understand what you ask however you word it. That needs a download of {{size}}, once for this computer. Get it now?"
+    "ask": "Bots can now understand what you ask however you word it. That needs a download of {{size}}, once for this computer. Get it now?",
+    "onCard": "Running on the graphics card ({{card}}).",
+    "onCpu": "Running on the processor."
   },
   "learningStep": "Bots are learning {{map}}: {{step}}, {{pct}}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.",
   "working": "working",
@@ -193,5 +195,34 @@
     "team": "Team & roster",
     "voting": "Map voting",
     "advanced": "Advanced"
+  },
+  "sprays": {
+    "title": "Spray pool",
+    "note": "The pictures bots spray, each bot its own, like players' sprays. Add your own pictures: each becomes a small sprite the server sends to players with the map's other files (Fast downloads too). Up to {{max}} in use at once. Takes effect on the next map.",
+    "loadFailed": "Couldn't load the bot sprays.",
+    "saveFailed": "Couldn't save that. Try again.",
+    "tooBig": "{{name}} is over 10 MB. Pick a smaller picture.",
+    "added_one": "Added {{count}} spray. Bots use it from the next map.",
+    "added_other": "Added {{count}} sprays. Bots use them from the next map.",
+    "addedOff_one": "Added {{count}} spray. {{max}} are in use already, so turn one off to use it.",
+    "addedOff_other": "Added {{count}} sprays. {{max}} are in use already, so turn some off to use them.",
+    "sample": "Loner-Strike's",
+    "yours": "Yours",
+    "full": "Bots use up to {{max}} sprays at once. Turn one off first.",
+    "turnOn": "Use",
+    "turnOff": "Turn off",
+    "saving": "Saving…",
+    "remove": "Remove",
+    "removing": "Removing…",
+    "add": "Add pictures",
+    "adding": "Adding…",
+    "inUse": "{{count}} of {{max}} in use"
+  },
+  "trail": {
+    "name": "Plan trail",
+    "on": "On",
+    "off": "Off",
+    "saving": "Saving…",
+    "info": "When the bots pick a plan for the round, the way to your part of it shows on the floor for you, with a marker at your spot. In the game, /trail turns it off or on for you."
   }
 }

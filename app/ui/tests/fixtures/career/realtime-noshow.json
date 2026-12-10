@@ -726,7 +726,7 @@
         "vs": "sr"
       },
       {
-        "at": 1796854125,
+        "at": 1796874049,
         "auto": true,
         "how": "",
         "id": "w1",
@@ -1043,7 +1043,7 @@
       }
     ],
     "pace": "realtime",
-    "played": 1796853825,
+    "played": 1796873749,
     "players": [
       {
         "age": 19,
@@ -2148,7 +2148,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 1,
-    "now": 1796853825,
+    "now": 1796873749,
     "openEarly": 900,
     "pace": "realtime",
     "vacationDays": 0,
@@ -2171,6 +2171,7 @@
     "stops": null,
     "warnings": []
   },
+  "crests": [],
   "era": {
     "finale": false,
     "lastYear": 2007,
@@ -2207,6 +2208,7 @@
         "name": "Ethan007"
       }
     ],
+    "sides": {},
     "start": 35
   },
   "ladder": {
@@ -2299,6 +2301,32 @@
     "ru",
     "au"
   ],
+  "reputation": {
+    "level": "noshow",
+    "lines": [
+      {
+        "args": {
+          "n": 0,
+          "of": 1
+        },
+        "good": false,
+        "key": "showed"
+      },
+      {
+        "args": {},
+        "good": true,
+        "key": "noQuit"
+      },
+      {
+        "args": {
+          "count": 1
+        },
+        "good": false,
+        "key": "fellThrough"
+      }
+    ],
+    "score": 0.0
+  },
   "rivals": "normal",
   "role": {
     "caller": "you",
@@ -2407,6 +2435,8 @@
     "tag|",
     "-=tag=-",
     "tag.",
+    "{tag}",
+    "~tag~",
     "(tag)"
   ],
   "takeover": null,

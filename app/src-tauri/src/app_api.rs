@@ -85,6 +85,14 @@ pub struct Settings {
     /// voice commands' language and speech model, for Play voice and servers here (voice.rs)
     #[serde(default)]
     pub voice: crate::voice::Prefs,
+    /// the overlay (overlay.rs): Play starts the game as a borderless window, so the overlay
+    /// window can sit on top of it
+    #[serde(default)]
+    pub overlay_borderless: bool,
+    /// and /overlay or the ls_overlay key in the game opens the Loner-Strike menu in the game
+    /// (for true fullscreen) instead of the window
+    #[serde(default)]
+    pub overlay_menu: bool,
 }
 
 /// A new phone access key.
@@ -1006,6 +1014,10 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     let appid = if g.name == "cstrike" { "10" } else { "80" };
     // the game's console goes to qconsole.log, so a crash can be looked into afterwards
     let mut game_args: Vec<String> = vec!["-condebug".into()];
+    // the overlay's borderless window: the game in a window without a frame at the screen's size
+    if load_settings().overlay_borderless {
+        game_args.extend(crate::overlay::borderless_args(st.app.get().and_then(crate::overlay::screen_size)));
+    }
     if let Some(l) = req.lang.as_deref().filter(|l| (2..=3).contains(&l.len()) && l.bytes().all(|c| c.is_ascii_lowercase())) {
         game_args.extend(["+setinfo".into(), "lang".into(), l.to_string()]);
         // the engine saved the last one in config.cfg, which runs after the command line

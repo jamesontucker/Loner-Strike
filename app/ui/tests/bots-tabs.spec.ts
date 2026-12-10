@@ -111,3 +111,18 @@ test("a phone says voice is at the computer", async ({ page, baseURL }) => {
   await expect(block(page, "Talk to the bots")).toContainText("Do that on the computer running");
   await expect(block(page, "How bots respond")).toBeVisible();
 });
+
+test("the plan trail is on by default, under Bots use tactics, and turns off", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  await open(page, { posts });
+  const orders = block(page, "Orders & teamwork");
+  const names = await orders.locator(".setting .name").allInnerTexts();
+  const plans = names.findIndex((n) => n.includes("Bots use tactics"));
+  expect(plans).toBeGreaterThanOrEqual(0);
+  expect(names[plans + 1]).toContain("Plan trail");
+  const trail = orders.getByRole("group", { name: "Plan trail" });
+  await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
+  await shot(page, "plan-trail");
+  await trail.getByRole("button", { name: "Off" }).click();
+  await expect.poll(() => posts.some(([, body]) => JSON.stringify(body).includes("gm_trail"))).toBe(true);
+});

@@ -7,6 +7,7 @@ import { botsNote, botTarget, type Online, type Setting } from "../types";
 const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"];
 import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from "../ui";
 import { BotCommands } from "./BotCommands";
+import { BotSprays } from "./BotSprays";
 import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
 import { OrderAsk } from "./OrderFiles";
 import { PlayVoice } from "./PlayVoice";
@@ -20,7 +21,7 @@ import { SmarterChat } from "./SmarterChat";
 const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] = [
   { id: "style", cvars: ["bot_difficulty", "gm_autodiff", "gm_botstyle", "gm_mood"] },
   { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard"] },
-  { id: "orders", cvars: ["gm_botchat_obey", "bot_ls_plans", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
+  { id: "orders", cvars: ["gm_botchat_obey", "bot_ls_plans", "gm_trail", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
   { id: "skill", cvars: ["gm_hb_reaction", "gm_hb_aim", "gm_hb_mistakes", "gm_hb_hold", "gm_hb_bhop"] },
   {
     id: "hacks",
@@ -167,7 +168,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
     title: g.id === "mode" ? undefined : g.id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${g.id}`),
     note: g.id === "talking" ? tr("bots:talking.note") : undefined,
     // where AI Conversation and voice are, and how they're set
-    extra: g.id === "talking" ? (own ? <BotTalkStatus lead /> : talkExtra) : undefined,
+    extra: g.id === "talking" ? (own ? <BotTalkStatus lead /> : talkExtra) : g.id === "habits" ? <BotSprays /> : undefined,
     words: own && g.id === "talking" ? [tr("servers:tabs.aiVoice"), tr("bots:smartChat.title"), tr("misc:voice.title"), tr("misc:playVoice.use"), tr("misc:playVoice.ptt"), tr("misc:playVoice.mic"), tr("misc:voiceChoice.model")].join(" ") : undefined,
   }));
   // (on the AI & voice tab; the filter here still finds them)

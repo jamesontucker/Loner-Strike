@@ -50,7 +50,7 @@ function fromArg(arg: string | null): { tab: Tab; map?: string; open?: { model: 
   if (first && (arg === "installed" || arg === "yours" || arg === "publish")) return { tab: "browse" };
   const [a, b] = [arg.split(":")[0], arg.split(":").slice(1).join(":")];
   if (a === "publish") return { tab: "publish", map: b || undefined };
-  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class"].includes(b) ? b : "all" };
+  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class", "skin"].includes(b) ? b : "all" };
   if (a === "yours") return { tab: "yours" };
   if (a === "installed") return { tab: "installed" };
   if ((a === "mod" || a === "spray") && /^\d+$/.test(b)) return { tab: "browse", open: { model: a === "mod" ? "Mod" : "Spray", id: Number(b) } };
@@ -149,7 +149,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
       </p>
       <div className="toolbar cm-toolbar">
         <input className="search" type="search" aria-label={tx("searchCreations")} placeholder={tx("searchNamesAuthorsModes")} value={text} onChange={(e) => setText(e.target.value)} />
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature weapon class" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures"), tx("kindWeapons"), tx("kindClasses")].join("|")} current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature weapon class skin" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures"), tx("kindWeapons"), tx("kindClasses"), tx("kindSkins")].join("|")} current={kind} onPick={setKind} />
         <label className="cm-sort">
           <span className="muted small-note">{tx("sort")}</span>
           <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={tx("sort")}>
@@ -353,7 +353,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
 
 // ---- one creation ----------------------------------------------------------------------------
 
-type Stage = { state: "idle" } | { state: "asking" } | { state: "askingWeapons"; list: WeaponAsk[]; question: string } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; weapons?: string[]; classes?: string[]; message?: string } | { state: "failed"; message: string };
+type Stage = { state: "idle" } | { state: "asking" } | { state: "askingWeapons"; list: WeaponAsk[]; question: string } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; weapons?: string[]; classes?: string[]; skin?: string; message?: string } | { state: "failed"; message: string };
 
 function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack: () => void }) {
   const q = useQuery({ queryKey: ["tools", "community", "item", model, id], queryFn: ({ signal }) => details(model, id, signal), retry: false });
@@ -492,6 +492,13 @@ function Creation({ d }: { d: Details }) {
       setStage({ state: "done", map: null, weapons: r.types ?? [], message: serverText(r, "message") });
       qc.invalidateQueries({ queryKey: ["tools", "community", "library"] });
       qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
+      return;
+    }
+    if (!r.error && r.kind === "skin") {
+      // Skin Studio: a skin goes in with your skins (no install job); you apply it there
+      setStage({ state: "done", map: null, skin: r.skin ?? "", message: serverText(r, "message") });
+      qc.invalidateQueries({ queryKey: ["tools", "community", "library"] });
+      qc.invalidateQueries({ queryKey: ["skins", "list"] });
       return;
     }
     if (!r.error && r.kind === "class") {
@@ -644,6 +651,13 @@ function Creation({ d }: { d: Details }) {
               <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedClasses") : tx("classesAlt")}</p>
               <div className="row">
                 <button className="btn primary" onClick={() => useNav.getState().go("tools", "classes")}>{tx("openClassStudio")}</button>
+              </div>
+            </div>
+          ) : (stage.state === "done" && stage.skin != null) || (d.kind === "skin" && d.installed && stage.state !== "done") ? (
+            <div className="stack-tight" data-testid="cm-skin-done">
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedSkin") : tx("skinAlt")}</p>
+              <div className="row">
+                <button className="btn primary" onClick={() => useNav.getState().go("tools", "skins")}>{tx("openSkinStudio")}</button>
               </div>
             </div>
           ) : stage.state === "done" && stage.prefabs ? (

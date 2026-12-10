@@ -407,6 +407,13 @@
       "2": "Always"
     }
   },
+  "gm_trail": {
+    "name": "Plan trail",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
   "gm_botlang": {
     "name": "Bots' language",
     "options": {
@@ -1429,6 +1436,13 @@
     "options": {
       "0": "Allowed",
       "1": "Off"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "Hostage AI",
+    "options": {
+      "0": "Classic 1.6",
+      "1": "Condition Zero"
     }
   },
   "gg_block_objectives": {

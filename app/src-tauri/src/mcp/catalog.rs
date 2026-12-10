@@ -279,10 +279,15 @@ pub async fn call(ctx: &Ctx, method: Method, path: &str, target: Option<&str>, b
     if post && body.as_ref().is_some_and(super::routes::has_mask) {
         return Err(err("That has a hidden password or key in it (shown as •••• or (hidden)): saving it would lose the real one. Leave that out, or ask the person to change it."));
     }
-    let mut b = Request::builder().method(method).uri(path).header(header::HOST, &ctx.host);
+    // (every request comes the way the app window's do, x-panel included: a GET handler that wants
+    // it, e.g. /api/cards or a career's export, answers an agent too; what an agent may reach at
+    // all is routes::policy's, checked before this)
+    let mut b = Request::builder().method(method).uri(path).header(header::HOST, &ctx.host).header("x-panel", "1");
     if post {
-        b = b.header("x-panel", "1").header(header::CONTENT_TYPE, "application/json");
+        b = b.header(header::CONTENT_TYPE, "application/json");
     }
+    // (an agent's call, for the handlers that answer an agent with less: share/mod.rs from_agent)
+    b = b.header(crate::share::AGENT_HEADER, "1");
     if let Some(t) = target {
         b = b.header("x-target", t);
     }

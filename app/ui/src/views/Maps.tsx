@@ -54,7 +54,7 @@ export function NoPicture({ name }: { name: string }) {
 
 /** A map's card. Memoised: the Maps page has hundreds of them, so the handlers take the
  *  map instead of being made per card, and a card only redraws when its own map changes. */
-export const MapCard = memo(function MapCard({ map, onClick, current, onFav, selected, originalUpdated }: { map: MapInfo; onClick: (map: MapInfo) => void; current?: boolean; onFav?: (map: MapInfo) => void; selected?: boolean; originalUpdated?: boolean }) {
+export const MapCard = memo(function MapCard({ map, onClick, current, onFav, selected, originalUpdated, tag }: { map: MapInfo; onClick: (map: MapInfo) => void; current?: boolean; onFav?: (map: MapInfo) => void; selected?: boolean; originalUpdated?: boolean; tag?: string }) {
   useT("maps"); // (memo: re-render on a language change)
   // the picture can fail while the app is still looking for one: a newer answer in the
   // map list (thumb changes) tries again, with ?v= so the browser doesn't reuse the 404
@@ -70,6 +70,7 @@ export const MapCard = memo(function MapCard({ map, onClick, current, onFav, sel
         {!onFav && map.fav && <span className="fav-star" aria-label={tr("maps:favorite")}>★</span>}
       </div>
       <span className="map-label"><bdi>{map.name}</bdi></span>
+      {tag && <span className="map-sub"><span className="map-tag">{tag}</span></span>}
       {map.other && <span className="map-sub" title={otherNote(map)[1]}>{otherNote(map)[0]}</span>}
       {cm && <span className="map-sub" title={cm.author ? tr("maps:fromCommunityBy", { name: cm.name, author: cm.author }) : tr("maps:fromCommunityName", { name: cm.name })}>{cm.author ? tr("maps:communityBy", { author: cm.author }) : tr("maps:community")}</span>}
       {!cm && mine && <span className="map-sub" title={tr("maps:card.madeByMe")}>{tr("maps:madeByMe")}</span>}

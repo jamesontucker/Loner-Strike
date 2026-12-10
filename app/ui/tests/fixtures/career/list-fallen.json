@@ -2,6 +2,46 @@
   "careers": [
     {
       "badgeLost": false,
+      "card": {
+        "cap_mb": 500,
+        "clans": 8,
+        "keep": 10,
+        "league": {
+          "division": "open",
+          "name": "Dial Tone League"
+        },
+        "mb": 0.0,
+        "next": [
+          {
+            "at": null,
+            "kind": "scrim",
+            "map": "de_inferno",
+            "vs": "Sauna Rush"
+          },
+          {
+            "at": null,
+            "kind": "match",
+            "map": "de_inferno",
+            "vs": "Last Bullet"
+          }
+        ],
+        "place": 8,
+        "region": "us",
+        "rivals": "normal",
+        "role": {
+          "caller": "you",
+          "kind": "player",
+          "pos": "anchor"
+        },
+        "seed": "c-20430-1",
+        "since": {
+          "season": "spring",
+          "year": 2004
+        },
+        "takeover": false,
+        "waiting": 4,
+        "warnings": []
+      },
       "clan": "Basement Heroes",
       "consequences": "standard",
       "dead": null,
@@ -12,7 +52,7 @@
       "name": "Basement Heroes",
       "nights": 2,
       "pace": "own",
-      "played": 1796853825,
+      "played": 1796873749,
       "season": "spring",
       "tag": "bH",
       "week": 2,
@@ -21,6 +61,46 @@
     },
     {
       "badgeLost": false,
+      "card": {
+        "cap_mb": 500,
+        "clans": 8,
+        "keep": 10,
+        "league": {
+          "division": "main",
+          "name": "Dial Tone League Main"
+        },
+        "mb": 0.0,
+        "next": [
+          {
+            "at": null,
+            "kind": "scrim",
+            "map": "de_dust2",
+            "vs": "Sauna Rush"
+          },
+          {
+            "at": null,
+            "kind": "match",
+            "map": "de_dust2",
+            "vs": "Velvet Comets"
+          }
+        ],
+        "place": 1,
+        "region": "us",
+        "rivals": "normal",
+        "role": {
+          "caller": "you",
+          "kind": "player",
+          "pos": "anchor"
+        },
+        "seed": "c-20430-5",
+        "since": {
+          "season": "winter",
+          "year": 2003
+        },
+        "takeover": false,
+        "waiting": 0,
+        "warnings": []
+      },
       "clan": "Basement Heroes",
       "consequences": "hardcore",
       "dead": {
@@ -35,7 +115,7 @@
       "name": "Basement Heroes",
       "nights": 0,
       "pace": "own",
-      "played": 1796853825,
+      "played": 1796873749,
       "season": "summer",
       "tag": "bH",
       "week": 1,

@@ -1,0 +1,539 @@
+/*
+	gm_trail - the plan trail: where to go for your part of your team's plan, drawn on the floor for you
+
+	When the bots' plan for the round is picked (Tactics on, a plan for the map; a Career night: the
+	caller's or the one you picked as captain), you see the way to your part of it: short dashes on the
+	floor in your team's color from where you stand to your spot, a marker at the spot, and a line in
+	chat: "Plan: Split B, you: B apartments". A wait in the plan is said too ("wait here till 1:30").
+	When the plan changes mid-round (the caller's finish, a rotation, the bomb down) the trail follows.
+
+	The way is the bot brain's (ls_plan trail <player> -> ls_plan_trail, cs_bot_ls_plans.cpp TrailAnswer):
+	the nav's shortest way through the stops still ahead, from your feet, asked about once a second.
+	Drawn with temporary entities sent to you alone (nothing on the client is changed), at most
+	TRAIL_DASHES dashes and the marker a second. It's gone once you're at the spot, dead, or the round's
+	gm_trail_until seconds old (a change after that shows it again for a while).
+
+	  gm_trail 1         the trail for people who haven't chosen (the app's Bots page, the overlay)
+	  gm_trail_until 40  seconds into the round it's shown (0: all round)
+	  /trail             on or off for you, kept for you (data/vault/gm_trail.vault)
+	  gm_trail_debug 1   logs each answer, and asks for the first bot of each side as if it were a person
+	                     (a bench check: the brain's answer for a person in its place)
+
+	Whichever switch was touched last counts: gm_trail's last change is kept with its time, and a /trail
+	from before it gives way to it (the app's or the overlay's switch on your own game wins over an old
+	/trail; a /trail after it wins over the switch).
+*/
+
+#include <amxmodx>
+#include <fakemeta>
+#include <nvault>
+#include <ls_cmd>
+#include <ls_lang>
+
+#define PLUGIN  "GM Trail"
+#define VERSION "1.0"
+#define AUTHOR  "Loner-Strike"
+
+#define MAX_POINTS   40
+#define TRAIL_DASHES 18
+#define DASH_EVERY   64.0
+#define DASH_LONG    28.0
+#define TASK_TICK    7300
+
+new g_pOn, g_pUntil, g_pDebug, g_pVer, g_pAnswer
+new g_Vault = INVALID_HANDLE
+new g_Beam
+
+new bool:g_On[33]
+new g_ChoseAt[33]              // when they last said /trail (0: never, or before gm_trail last changed)
+new g_DefaultAt                  // when gm_trail last changed
+new bool:g_DefaultReady
+new g_Pts[33][MAX_POINTS][3]
+new g_NPts[33]
+new g_Spot[33][3]
+new bool:g_Has[33]               // a trail to draw
+new Float:g_AskedAt[33]
+new g_SeenVer[33]
+new g_Said[33][96]               // the plan line last said to them
+new g_SaidWait[33][24]
+new g_State[33][8]
+new Float:g_ShowUntil[33]
+new g_Pending                    // asked, the answer comes with the next frame (a brain without ls_cmd)
+new g_Next = 1                   // round robin
+new Float:g_RoundAt
+new bool:g_Frozen = true
+
+public plugin_init()
+{
+	register_plugin(PLUGIN, VERSION, AUTHOR)
+	ls_register_dictionaries()
+	g_pOn = register_cvar("gm_trail", "1")
+	g_pUntil = register_cvar("gm_trail_until", "40")
+	g_pDebug = register_cvar("gm_trail_debug", "0")
+	register_clcmd("say /trail", "cmd_trail")
+	register_clcmd("say_team /trail", "cmd_trail")
+	register_clcmd("trail", "cmd_trail")
+	register_logevent("ev_round_start", 2, "1=Round_Start")
+	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
+	hook_cvar_change(g_pOn, "on_default")
+	set_task(0.1, "task_tick", TASK_TICK, _, _, "b")
+}
+
+public plugin_precache()
+{
+	g_Beam = precache_model("sprites/laserbeam.spr")
+}
+
+public plugin_cfg()
+{
+	g_pVer = get_cvar_pointer("ls_trail_ver")
+	g_pAnswer = get_cvar_pointer("ls_plan_trail")
+	g_Vault = nvault_open("gm_trail")
+	set_task(5.0, "task_default")
+}
+
+public plugin_end()
+{
+	if (g_Vault != INVALID_HANDLE)
+		nvault_close(g_Vault)
+}
+
+// ---- on or off, per player ----------------------------------------------------------------
+
+// How a player is kept: a person by their Steam ID (or a Reunion VALVE_ ID), else by name
+vault_key(id, out[], len)
+{
+	get_user_authid(id, out, len)
+	if ((equal(out, "STEAM_", 6) && !equal(out, "STEAM_ID_", 9)) || (equal(out, "VALVE_", 6) && !equal(out, "VALVE_ID_", 9)))
+		return
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	formatex(out, len, "h:%s", name)
+}
+
+public client_putinserver(id)
+{
+	clear_trail(id)
+	g_Said[id][0] = 0
+	g_SaidWait[id][0] = 0
+	g_SeenVer[id] = -1
+	g_On[id] = get_pcvar_num(g_pOn) != 0
+	g_ChoseAt[id] = 0
+	if (is_user_bot(id) || g_Vault == INVALID_HANDLE)
+		return
+	new key[48], val[8], ts
+	vault_key(id, key, charsmax(key))
+	// (their own /trail counts when it's newer than the last change of gm_trail)
+	if (nvault_lookup(g_Vault, key, val, charsmax(val), ts) && ts >= g_DefaultAt)
+	{
+		g_On[id] = str_to_num(val) != 0
+		g_ChoseAt[id] = ts
+	}
+}
+
+public client_disconnected(id)
+{
+	clear_trail(id)
+}
+
+public cmd_trail(id)
+{
+	if (!is_user_connected(id) || is_user_bot(id))
+		return PLUGIN_HANDLED
+	g_On[id] = !g_On[id]
+	g_ChoseAt[id] = get_systime()
+	if (g_Vault != INVALID_HANDLE)
+	{
+		new key[48]
+		vault_key(id, key, charsmax(key))
+		nvault_set(g_Vault, key, g_On[id] ? "1" : "0")
+	}
+	client_print(id, print_chat, "%L", id, g_On[id] ? "TRAIL_ON" : "TRAIL_OFF")
+	if (g_On[id])
+	{
+		// (shown again now, for a while, even late in the round)
+		g_Said[id][0] = 0
+		g_SeenVer[id] = -1
+		g_ShowUntil[id] = get_gametime() + 15.0
+	}
+	else
+		clear_trail(id)
+	return PLUGIN_HANDLED
+}
+
+// gm_trail's last change (the app's switch, the overlay's), kept with its time: a /trail from before it
+// gives way, one after it counts. Looked at once the map's configs have run (a restart's cvar is the
+// default for a moment), then on each change.
+public task_default()
+{
+	g_DefaultReady = true
+	check_default()
+}
+
+public on_default(pcvar, const old[], const now[])
+{
+	if (g_DefaultReady)
+		check_default()
+}
+
+check_default()
+{
+	new on = get_pcvar_num(g_pOn) != 0
+	if (g_Vault == INVALID_HANDLE)
+		return
+	new val[8], ts
+	if (nvault_lookup(g_Vault, "_default", val, charsmax(val), ts) && (str_to_num(val) != 0) == bool:on)
+	{
+		g_DefaultAt = ts
+		return
+	}
+	nvault_set(g_Vault, "_default", on ? "1" : "0")
+	g_DefaultAt = get_systime()
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (!is_user_connected(i) || is_user_bot(i) || g_ChoseAt[i] >= g_DefaultAt)
+			continue
+		g_On[i] = bool:on
+		if (!on)
+			clear_trail(i)
+		else
+		{
+			g_SeenVer[i] = -1
+			g_ShowUntil[i] = get_gametime() + 15.0
+		}
+	}
+}
+
+// ---- the round ----------------------------------------------------------------------------
+
+public ev_new_round()
+{
+	g_Frozen = true
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		clear_trail(i)
+		g_Said[i][0] = 0
+		g_SaidWait[i][0] = 0
+		g_ShowUntil[i] = 0.0
+	}
+}
+
+public ev_round_start()
+{
+	g_Frozen = false
+	g_RoundAt = get_gametime()
+}
+
+clear_trail(id)
+{
+	g_Has[id] = false
+	g_NPts[id] = 0
+	g_State[id][0] = 0
+}
+
+// Whether it's shown to them now
+bool:showing(id)
+{
+	if (!g_On[id] || !g_Has[id] || equal(g_State[id], "there"))
+		return false
+	return in_window(id)
+}
+
+// Within the time it's shown: freeze time, the round's first gm_trail_until seconds, a while after a change
+bool:in_window(id)
+{
+	new Float:until = get_pcvar_float(g_pUntil)
+	if (g_Frozen || until <= 0.0)
+		return true
+	new Float:now = get_gametime()
+	return now - g_RoundAt <= until || now <= g_ShowUntil[id]
+}
+
+// ---- asking the brain ---------------------------------------------------------------------
+
+bool:wanted(id)
+{
+	if (!is_user_connected(id) || !is_user_alive(id))
+		return false
+	if (is_user_bot(id))
+		return get_pcvar_num(g_pDebug) != 0 && first_bot_of_team(id)
+	return g_On[id]
+}
+
+bool:first_bot_of_team(id)
+{
+	new team = get_user_team(id)
+	for (new i = 1; i < id; i++)
+		if (is_user_connected(i) && is_user_bot(i) && is_user_alive(i) && get_user_team(i) == team)
+			return false
+	return true
+}
+
+public task_tick()
+{
+	if (!g_pAnswer || !g_pVer)
+		return
+	// (the last question's answer, when it came a frame later)
+	if (g_Pending)
+	{
+		read_answer(g_Pending)
+		g_Pending = 0
+	}
+	new Float:now = get_gametime()
+	new ver = get_pcvar_num(g_pVer)
+	// one question a tick: whoever's due (a second since the last, or something changed)
+	for (new n = 0; n < MaxClients; n++)
+	{
+		new id = g_Next
+		g_Next = g_Next % MaxClients + 1
+		if (!wanted(id))
+		{
+			if (g_Has[id] && !is_user_bot(id))
+				clear_trail(id)
+			continue
+		}
+		// (nothing new for them: asked a second ago, or past the time it's shown - a change still shows)
+		if (g_SeenVer[id] == ver && (now - g_AskedAt[id] < 1.0 || (!is_user_bot(id) && !in_window(id))))
+			continue
+		g_AskedAt[id] = now
+		if (ls_brain_now("ls_plan trail %d%s", id, is_user_bot(id) ? " person" : ""))
+			read_answer(id)
+		else
+			g_Pending = id
+		break
+	}
+	// draw: each one's trail once a second, when its answer came
+}
+
+read_answer(id)
+{
+	static ans[1400]
+	get_pcvar_string(g_pAnswer, ans, charsmax(ans))
+	// "<player> <ver> <state> ..."
+	new part[24], at = argparse(ans, 0, part, charsmax(part))
+	if (at < 0 || str_to_num(part) != id)
+		return
+	at = argparse(ans, at, part, charsmax(part))
+	if (at < 0)
+		return
+	g_SeenVer[id] = str_to_num(part)
+	new st[8]
+	at = argparse(ans, at, st, charsmax(st))
+	if (at < 0)
+		return
+	if (get_pcvar_num(g_pDebug))
+		log_amx("[trail] %s %d: %.160s", is_user_bot(id) ? "bot" : "person", id, ans)
+	if (equal(st, "none"))
+	{
+		clear_trail(id)
+		return
+	}
+	// "<stop>/<stops> <wait> <value>|<plan>|<part>|<place>|<spot>|<points>"
+	new stops[12], wait[4], value[12]
+	at = argparse(ans, at, stops, charsmax(stops))
+	at = at >= 0 ? argparse(ans, at, wait, charsmax(wait)) : -1
+	at = at >= 0 ? argparse(ans, at, value, charsmax(value)) : -1
+	new bar = at >= 0 ? contain(ans[at], "|") : -1
+	if (bar < 0)
+		return
+	new fields[4][96], pos = at + bar + 1
+	for (new f = 0; f < 4; f++)
+	{
+		new len = contain(ans[pos], "|")
+		if (len < 0)
+			return
+		copy(fields[f], min(len, charsmax(fields[])), ans[pos])
+		pos += len + 1
+	}
+	// the points
+	new n, num[12], xyz[3], k
+	new p = pos
+	while (n < MAX_POINTS && (p = argparse(ans, p, num, charsmax(num))) >= 0)
+	{
+		xyz[k++] = str_to_num(num)
+		if (k == 3)
+		{
+			g_Pts[id][n][0] = xyz[0]
+			g_Pts[id][n][1] = xyz[1]
+			g_Pts[id][n][2] = xyz[2]
+			n++
+			k = 0
+		}
+	}
+	g_NPts[id] = n
+	new sp[3][12]
+	parse(fields[3], sp[0], charsmax(sp[]), sp[1], charsmax(sp[]), sp[2], charsmax(sp[]))
+	for (new c = 0; c < 3; c++)
+		g_Spot[id][c] = str_to_num(sp[c])
+	new bool:wasThere = equal(g_State[id], "there") != 0
+	copy(g_State[id], charsmax(g_State[]), st)
+	g_Has[id] = n > 0
+	if (is_user_bot(id))
+		return
+	say_plan(id, fields[0], fields[1], fields[2], st)
+	say_wait(id, st, wait[0], str_to_float(value))
+	if (wasThere && !equal(st, "there"))
+		g_ShowUntil[id] = get_gametime() + 15.0
+	draw(id)
+}
+
+// "BombsiteB" -> "Bombsite B", "LongA" -> "Long A"
+pretty_place(const place[], out[], len)
+{
+	new n
+	for (new i = 0; place[i] && n < len; i++)
+	{
+		new c = place[i]
+		if (i > 0 && n < len - 1 && ((c >= 'A' && c <= 'Z') || ((c >= '0' && c <= '9') && !(place[i - 1] >= '0' && place[i - 1] <= '9'))) && place[i - 1] != ' ')
+			out[n++] = ' '
+		out[n++] = c
+	}
+	out[n] = 0
+}
+
+// The plan's line, said once a plan (and again when the plan or their part changes)
+say_plan(id, const plan[], const part[], const place[], const st[])
+{
+	new where[64]
+	if (part[0])
+		copy(where, charsmax(where), part)
+	else if (place[0] && !equal(place, "-"))
+		pretty_place(place, where, charsmax(where))
+	new key[96]
+	formatex(key, charsmax(key), "%s|%s|%s", plan, where, equal(st, "rotate") ? "r" : "")
+	if (equal(key, g_Said[id]))
+		return
+	new bool:first = g_Said[id][0] == 0
+	copy(g_Said[id], charsmax(g_Said[]), key)
+	g_SaidWait[id][0] = 0
+	if (!first)
+		g_ShowUntil[id] = get_gametime() + 15.0
+	if (!g_On[id])
+		return
+	if (equal(st, "rotate"))
+	{
+		new site[64]
+		pretty_place(place, site, charsmax(site))
+		client_print(id, print_chat, "%L", id, "TRAIL_ROTATE", site[0] ? site : where)
+	}
+	else if (where[0])
+		client_print(id, print_chat, "%L", id, "TRAIL_PLAN", plan, where)
+	else
+		client_print(id, print_chat, "%L", id, "TRAIL_PLAN_ONLY", plan)
+}
+
+// A wait at the stop they're at: said once
+say_wait(id, const st[], wait, Float:value)
+{
+	if (!equal(st, "wait") || wait == '-' || !g_On[id])
+		return
+	new key[24]
+	formatex(key, charsmax(key), "%c%d", wait, wait == 'u' ? floatround(value) : 0)
+	if (equal(key, g_SaidWait[id]))
+		return
+	copy(g_SaidWait[id], charsmax(g_SaidWait[]), key)
+	switch (wait)
+	{
+		case 'u':
+		{
+			// (seconds into the round -> what the round clock shows then)
+			new left = floatround(get_cvar_float("mp_roundtime") * 60.0 - value)
+			if (left < 0)
+				left = 0
+			client_print(id, print_chat, "%L", id, "TRAIL_WAIT_TILL", left / 60, left % 60)
+		}
+		case 's': client_print(id, print_chat, "%L", id, "TRAIL_WAIT_SECS", floatround(value))
+		case 'm': client_print(id, print_chat, "%L", id, "TRAIL_WAIT_TEAM")
+		case 'g': client_print(id, print_chat, "%L", id, "TRAIL_WAIT_GROUP")
+	}
+}
+
+// ---- drawing ------------------------------------------------------------------------------
+
+draw(id)
+{
+	if (!showing(id) || !is_user_alive(id))
+		return
+	new r, g, b
+	if (get_user_team(id) == 1)
+	{
+		r = 255; g = 150; b = 50
+	}
+	else
+	{
+		r = 90; g = 170; b = 255
+	}
+	// dashes along the way: one every DASH_EVERY units, the first a little ahead of their feet,
+	// dimmer further on
+	new Float:along = 0.0, Float:next = 40.0
+	new dashes
+	for (new k = 0; k + 1 < g_NPts[id] && dashes < TRAIL_DASHES; k++)
+	{
+		new Float:a[3], Float:c[3]
+		for (new j = 0; j < 3; j++)
+		{
+			a[j] = float(g_Pts[id][k][j])
+			c[j] = float(g_Pts[id][k + 1][j])
+		}
+		new Float:len = get_distance_f(a, c)
+		if (len < 1.0)
+			continue
+		while (next + DASH_LONG <= along + len && dashes < TRAIL_DASHES)
+		{
+			new Float:t0 = (next - along) / len, Float:t1 = (next + DASH_LONG - along) / len
+			new from[3], to[3]
+			for (new j = 0; j < 3; j++)
+			{
+				from[j] = floatround(a[j] + (c[j] - a[j]) * t0)
+				to[j] = floatround(a[j] + (c[j] - a[j]) * t1)
+			}
+			from[2] += 3
+			to[2] += 3
+			beam(id, from, to, r, g, b, 150 - dashes * 5, 3)
+			dashes++
+			next += DASH_EVERY
+		}
+		along += len
+	}
+	// the spot: a short post and a cross on the floor
+	new base[3], top[3], x0[3], x1[3]
+	base = g_Spot[id]
+	base[2] += 2
+	top = base
+	top[2] += 40
+	beam(id, base, top, r, g, b, 170, 4)
+	x0 = base
+	x1 = base
+	x0[0] -= 14
+	x1[0] += 14
+	beam(id, x0, x1, r, g, b, 170, 4)
+	x0 = base
+	x1 = base
+	x0[1] -= 14
+	x1[1] += 14
+	beam(id, x0, x1, r, g, b, 170, 4)
+}
+
+beam(id, const from[3], const to[3], r, g, b, bright, width)
+{
+	message_begin(MSG_ONE_UNRELIABLE, SVC_TEMPENTITY, _, id)
+	write_byte(TE_BEAMPOINTS)
+	write_coord(from[0])
+	write_coord(from[1])
+	write_coord(from[2])
+	write_coord(to[0])
+	write_coord(to[1])
+	write_coord(to[2])
+	write_short(g_Beam)
+	write_byte(0)        // start frame
+	write_byte(0)        // frame rate
+	write_byte(11)       // life: 1.1 s, till the next one
+	write_byte(width)
+	write_byte(0)        // noise
+	write_byte(r)
+	write_byte(g)
+	write_byte(b)
+	write_byte(bright > 40 ? bright : 40)
+	write_byte(0)        // scroll
+	message_end()
+}

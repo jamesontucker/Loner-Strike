@@ -109,6 +109,10 @@ pub fn add_my_nights(c: &mut Career) {
         let vs = if f.a == me { f.b.clone() } else { f.a.clone() };
         if f.stage == "league" && f.week >= 2 {
             let partner = scrim_partner(c, f.week, &vs);
+            // (a rest night before the week's scrim: passed with a click or by itself, never a wait)
+            if super::events::feature(c, "burnout") && c.night(&format!("r{}", f.week)).is_none() {
+                c.nights.push(super::rest::night_for(f.week));
+            }
             c.nights.push(Night { id: format!("s{}", f.week), kind: "scrim".into(), vs: partner, map: f.map.clone(), maxrounds: 12, playall: true, state: "next".into(), ..Default::default() });
         }
         c.nights.push(Night { id, kind: "match".into(), vs, map: f.map.clone(), maxrounds: rounds(&s), knife: true, overtime: true, state: "next".into(), ..Default::default() });
@@ -385,7 +389,7 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
     let f = s.fixtures.get(i)?;
     let (a, b) = (five(c, &f.a), five(c, &f.b));
     let all: Vec<&super::save::Player> = a.iter().chain(b.iter()).copied().collect();
-    let names = |v: &[&super::save::Player]| v.iter().map(|p| night::safe_name(&p.name)).collect::<Vec<_>>().join(",");
+    let names = |v: &[&super::save::Player]| v.iter().map(|p| super::clan::game_name(c, p)).collect::<Vec<_>>().join(",");
     let resume = fixture_resume(f, rounds(s));
     let mut ini = vec![
         "; Written by Loner-Strike for a league match of a Career season.".to_string(),
@@ -408,8 +412,8 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
     let ini = ini.join("\r\n") + "\r\n";
     let data = "addons/amxmodx/data/gamemodes";
     Some(vec![
-        (night::PROFILE.to_string(), night::profile_db(&all)),
-        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(&all)),
+        (night::PROFILE.to_string(), night::profile_db(c, &all)),
+        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(c, &all)),
         (format!("{data}/{}", night::MATCH_FILE), ini),
     ])
 }
@@ -491,7 +495,8 @@ mod tests {
         assert_eq!(c.nights.iter().filter(|n| n.id.starts_with('w')).count(), 7);
         // a scrim before each league week's match from the second, never against that week's opponent
         let ids: Vec<&str> = c.nights.iter().map(|n| n.id.as_str()).collect();
-        assert_eq!(&ids[..5], ["scrim1", "w1", "s2", "w2", "s3"]);
+        // (a rest night before each week's scrim: Standard has burnout on)
+        assert_eq!(&ids[..6], ["scrim1", "w1", "r2", "s2", "w2", "r3"]);
         for w in 2..=7 {
             let (s, m) = (c.night(&format!("s{w}")).unwrap(), c.night(&format!("w{w}")).unwrap());
             assert!(s.vs != m.vs && s.playall && s.maxrounds == 12 && s.map == m.map, "week {w}");
@@ -532,7 +537,7 @@ mod tests {
         play_mine(&mut c, 16, 14);
         assert_eq!(c.league.as_ref().unwrap().ended, "champions");
         assert!(c.league.as_ref().unwrap().news.iter().any(|n| n.key == "news.champions"));
-        assert!(c.nights.iter().filter(|n| n.state != "done").all(|n| n.kind == "scrim"), "only the scrims never played here");
+        assert!(c.nights.iter().filter(|n| n.state != "done").all(|n| n.kind == "scrim" || n.kind == super::super::rest::KIND), "only the scrims (and their rest nights) never played here");
     }
 
     /// The quick model's calibration: league matches between clans of known strength gaps, as

@@ -175,6 +175,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/career"),
     ("POST", "/api/career/new"),
     ("POST", "/api/app/overlay"),
+    ("GET", "/api/app/overlay/settings"),
+    ("POST", "/api/app/overlay/settings"),
     ("GET", "/api/career/world"),
     ("GET", "/api/career/hall"),
     ("GET", "/api/career/:id"),
@@ -201,6 +203,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/go-on"),
     ("POST", "/api/career/:id/pace"),
     ("POST", "/api/career/:id/kick"),
+    ("POST", "/api/career/:id/more"),
+    ("GET", "/api/career/:id/site-file/:name"),
     ("POST", "/api/career/:id/league"),
     ("POST", "/api/career/:id/role"),
     ("POST", "/api/career/:id/practice"),
@@ -214,8 +218,16 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/botfriends/remove"),
     ("POST", "/api/botfriends/import"),
     ("GET", "/api/botfriends/:id/export"),
+    ("POST", "/api/career/:id/kick-preview"),
+    ("POST", "/api/career/:id/lineup"),
+    ("POST", "/api/career/:id/clan"),
+    ("POST", "/api/career/:id/crest"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
+    ("GET", "/api/botsprays"),
+    ("POST", "/api/botsprays/add"),
+    ("POST", "/api/botsprays/remove"),
+    ("POST", "/api/botsprays/set"),
     ("GET", "/api/servercontent"),
     ("POST", "/api/servercontent/set"),
     ("GET", "/api/servers"),
@@ -495,6 +507,25 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/community/publish-weapon/:name"),
     ("POST", "/api/tools/community/publish-weapon/:name"),
     ("POST", "/api/tools/community/remix-weapon"),
+    ("GET", "/api/tools/skins/weapons"),
+    ("GET", "/api/tools/skins/model"),
+    ("GET", "/api/tools/skins/bundle"),
+    ("POST", "/api/tools/skins/quantize"),
+    ("GET", "/api/tools/skins/list"),
+    ("GET", "/api/tools/skins/get"),
+    ("POST", "/api/tools/skins/save"),
+    ("POST", "/api/tools/skins/decals"),
+    ("GET", "/api/tools/skins/spot"),
+    ("GET", "/api/tools/skins/servers"),
+    ("POST", "/api/tools/skins/send"),
+    ("POST", "/api/tools/skins/apply"),
+    ("POST", "/api/tools/skins/revert"),
+    ("POST", "/api/tools/skins/delete"),
+    ("POST", "/api/tools/skins/export"),
+    ("POST", "/api/tools/skins/import"),
+    ("POST", "/api/tools/skins/export-texture"),
+    ("GET", "/api/tools/community/publish-skin/:id"),
+    ("POST", "/api/tools/community/publish-skin/:id"),
     ("GET", "/api/tools/classes"),
     ("POST", "/api/tools/classes/check"),
     ("POST", "/api/tools/classes/save"),
@@ -544,6 +575,13 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/recordings"),
     ("POST", "/api/tools/recordings/open"),
     ("POST", "/api/tools/screenshot"),
+    // share cards (share/): pictures to post; posting outward asks
+    ("GET", "/api/cards"),
+    ("POST", "/api/cards/render"),
+    ("POST", "/api/cards/save"),
+    ("POST", "/api/cards/copy"),
+    ("POST", "/api/cards/os-share"),
+    ("POST", "/api/cards/discord/post"),
     ("GET", "/api/tools/spray"),
     ("POST", "/api/tools/spray/install"),
     ("POST", "/api/tools/spray/pick"),
@@ -615,7 +653,8 @@ pub const USER_ONLY_LIST: &[&str] = &[
 /// (method, path, why).
 pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
-    ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own (it refuses requests without the panel header)"),
+    ("POST", "/api/cards/discord/hook", "sets the person's Discord webhook for share cards, a secret; posting a card there is /api/cards/discord/post (asks)"),
+    ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own"),
     ("POST", "/api/app/quit-answer", "the person's own answer to whether to quit with unsaved work"),
     ("GET", "/api/tools/drafts/:tool", "the person's unsaved work, kept for recovery by the tool's own page"),
     ("POST", "/api/tools/drafts/:tool", "would overwrite the person's unsaved work kept for recovery"),
@@ -689,6 +728,9 @@ use super::prompt::{self, quoted};
 /// handlers' own structs: a new route that asks needs a line here, and a new field a place here or
 /// in NOT_SHOWN.
 pub const SHOWN: &[(&str, &[&str])] = &[
+    ("/api/cards/discord/post", &["card.template", "card.caption", "message"]),
+    ("/api/cards/os-share", &["card.template", "card.caption"]),
+    ("/api/cards/copy", &["template", "caption"]),
     ("/api/safety/restore", &["id", "seq"]),
     ("/api/safety/undo", &["from", "to"]),
     ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),
@@ -707,6 +749,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/consequences", &["level"]),
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
+    ("/api/career/:id/finale", &["what"]),
+    ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
     ("/api/botfriends/remove", &["id"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
@@ -764,6 +808,14 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/community/publish-mode/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/publish-prefab/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/publish-weapon/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-skin/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/skins/save", &["id", "name", "weapon"]),
+    ("/api/tools/skins/send", &["id", "server", "remove"]),
+    ("/api/tools/skins/apply", &["id"]),
+    ("/api/tools/skins/revert", &["id", "weapon"]),
+    ("/api/tools/skins/delete", &["id"]),
+    ("/api/botsprays/remove", &["file"]),
+    ("/api/career/:id/crest", &["clan"]),
     ("/api/tools/community/register", &["url", "file"]),
     ("/api/tools/community/remix-map", &["model", "id"]),
     ("/api/tools/community/report", &["model", "id", "reason", "note"]),
@@ -834,6 +886,10 @@ pub const SHOWN: &[(&str, &[&str])] = &[
 /// handler reads is here or in SHOWN (the same test).
 #[cfg(test)]
 pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
+    ("/api/career/:id/pace", &["url"], "a Discord webhook address: a secret, never shown"),
+    ("/api/career/:id/more", &["data", "made"], "a picked file's bytes, or the sticker pictures the page drew for earned looks: the question says it's music, a banner picture or the earned looks"),
+    ("/api/cards/os-share", &["x", "y"], "where the sheet opens in the window"),
+    ("/api/cards/copy", &["data", "size", "show_name", "images"], "the card's words are in the question's own words (card_question); its size and the name switch add none; a picture is refused"),
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
     ("/api/career/:id/pace", &["url"], "a Discord webhook address: a secret, so the question says only that reminders go to Discord"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
@@ -870,6 +926,12 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/community/publish-mode/:id", &["screenshots"], "pictures"),
     ("/api/tools/community/publish-prefab/:id", &["screenshots"], "pictures"),
     ("/api/tools/community/publish-weapon/:name", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/community/publish-skin/:id", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/skins/save", &["models", "dither", "created", "game", "earned"], "the skin's textures and stickers (pictures) and its settings: the question names the skin and what it's for"),
+    ("/api/tools/skins/apply", &["weapon"], "applying reads only the skin's id"),
+    ("/api/tools/skins/delete", &["weapon"], "deleting reads only the skin's id"),
+    ("/api/botsprays/remove", &["on"], "removing reads only the spray's file"),
+    ("/api/career/:id/crest", &["png"], "the crest picture's bytes (a 512 x 512 PNG the Clan tab draws)"),
     ("/api/tools/editor/prefabs/save", &["brushes", "entities", "thumb"], "what's in the prefab, and its picture"),
     ("/api/tools/weapons/one", &["weapon"], "the weapon's settings (it asks only to remove one)"),
     ("/api/tools/classes/one", &["class"], "the class's settings (it asks only to remove one)"),
@@ -995,7 +1057,7 @@ pub fn servers_in(path: &str) -> &'static [&'static str] {
 
 /// Routes about the game being played, or the server a request is aimed at.
 pub fn about_the_game(path: &str) -> bool {
-    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/botsprays", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
 }
 
 /// One question that names everything a request would do (None: nothing to ask about).
@@ -1004,6 +1066,46 @@ fn ask_all(asks: &[&str]) -> Option<Policy> {
 }
 
 /// What an agent may do with one request. A question says what it's done to (SHOWN).
+/// The question for sending a share card outward (see decide).
+fn card_question(route: &str, card: &Value) -> Policy {
+    const MAX: usize = 1200;
+    if card_has_pictures(card) {
+        return user_only("A share card with a picture in it is shared from the app's own page, where the person sees it first; agents can send cards made of text only.");
+    }
+    fn texts(v: &Value, out: &mut Vec<String>) {
+        match v {
+            Value::String(s) if !s.trim().is_empty() => out.push(s.trim().to_string()),
+            Value::Number(n) => out.push(n.to_string()),
+            Value::Array(a) => a.iter().for_each(|x| texts(x, out)),
+            Value::Object(o) => o.values().for_each(|x| texts(x, out)),
+            _ => {}
+        }
+    }
+    let mut words = Vec::new();
+    texts(&card["data"], &mut words);
+    let all = words.join(" · ");
+    if all.chars().count() > MAX {
+        return user_only("That share card has more text than a question can show; the person can share it from the app's own page.");
+    }
+    let template = card["template"].as_str().unwrap_or("");
+    let what = match route {
+        "/api/cards/discord/post" => "post a share card (a picture made from this text) to your Discord channel",
+        "/api/cards/copy" => "put a share card (a picture made from this text) on your clipboard",
+        _ => "open the system's share sheet with a share card (a picture made from this text)",
+    };
+    let on_it = if all.is_empty() { String::from("nothing but the template") } else { format!("\"{}\"", prompt::shown(&all, MAX)) };
+    Policy::Ask(format!("{what}: a {} card with {on_it}", prompt::shown(template, 40)))
+}
+
+/// Whether a card carries pictures (anything in `images` but nothing: a wrong-typed value counts).
+fn card_has_pictures(card: &Value) -> bool {
+    match card.get("images") {
+        None | Some(Value::Null) => false,
+        Some(Value::Object(m)) => !m.is_empty(),
+        Some(_) => true,
+    }
+}
+
 pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     match decide(method, path, body) {
         Policy::Ask(what) => Policy::Ask(format!("{what}{}", named(route_for(method, path).unwrap_or(""), body))),
@@ -1049,6 +1151,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route.starts_with("/api/app/phone") || route.starts_with("/api/control/") && method == "POST" || route == "/api/share" && method == "POST" {
         return user_only("Phone access, shared control and sharing links are off limits to agents.");
+    }
+    if route == "/api/cards/discord/hook" {
+        return user_only("The Discord webhook for share cards is the person's own (a secret).");
     }
     if route.ends_with("/rcon-password") || route.ends_with("/rcon-password/show") || route.ends_with("/webstatus/secret") {
         return user_only("Console passwords and website-status secrets are off limits to agents.");
@@ -1145,6 +1250,20 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/tools/weapons/save" {
         return Policy::Ask("save the whole list of custom weapons (any weapon left out of it is removed)".into());
     }
+    // Skin Studio: what goes into the game or onto a server asks; a new saved skin is a change,
+    // saving over one asks (it's put back into the game when it's on there)
+    if route == "/api/tools/skins/save" && given("id") {
+        return Policy::Ask(format!("save over the skin {} (if it's on in your game, the game's model files change too)", prompt::shown(b("name").and_then(Value::as_str).unwrap_or("?"), 60)));
+    }
+    if route == "/api/tools/skins/send" {
+        return Policy::Ask(if on("remove") { "take a skin off one of your servers".into() } else { "send a skin to one of your servers (players download it when they join)".into() });
+    }
+    if route == "/api/tools/skins/apply" {
+        return Policy::Ask("apply a skin to your game (its model files are changed; the originals are kept)".into());
+    }
+    if route == "/api/tools/skins/revert" {
+        return Policy::Ask("put a weapon's or model's own look back in your game (takes a skin off)".into());
+    }
     // Class Studio: the same (sending classes to servers asks, like weapons: the reviewed list below)
     if route == "/api/tools/classes/one" && on("remove") {
         return Policy::Ask(format!("remove the class {}", prompt::shown(b("name").and_then(Value::as_str).unwrap_or("?"), 60)));
@@ -1204,6 +1323,21 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             return p;
         }
     }
+    // a share card going out (Discord, the share sheet): the question shows every word on it; a
+    // card with a picture (a page capture, a 3D view) can't be shown in a question, so those are
+    // shared from the app's own page only
+    if route == "/api/cards/discord/post" || route == "/api/cards/os-share" {
+        return card_question(route, &body["card"]);
+    }
+    // the clipboard: a picture there gets pasted as the person's own, so the question shows
+    // every word too (the body is the card itself)
+    if route == "/api/cards/copy" {
+        return card_question(route, body);
+    }
+    // a preview made from pictures is the app's own page's (what the person sees before sharing)
+    if route == "/api/cards/render" && card_has_pictures(body) {
+        return user_only("A share card with a picture in it is made on the app's own page; agents can make cards of text only.");
+    }
     // outward or public: asked every time
     let outward = [
         ("/api/app/direct", "change how friends connect to your game (direct connect / port forwarding)"),
@@ -1231,6 +1365,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/community/publish-mode/:id", "build a package of this game mode for publishing"),
         ("/api/tools/community/publish-prefab/:id", "build a package of this prefab for publishing"),
         ("/api/tools/community/publish-weapon/:name", "build a package of this custom weapon (with its logic and files) for publishing"),
+        ("/api/tools/community/publish-skin/:id", "build a package of this skin for publishing"),
         ("/api/tools/community/publish-class/:name", "build a package of this player class (with its custom weapons and files) for publishing"),
         ("/api/gb/install", "download and install something from GameBanana"),
         ("/api/smartchat/download", "download a chat model (large)"),
@@ -1398,6 +1533,21 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             _ => Policy::Ask("set where a career's reminders are posted on Discord".into()),
         };
     }
+    if route == "/api/career/:id/more" {
+        // (the Career additions: what spends the fund, deletes or acts on other clans asks)
+        return match b("do").and_then(Value::as_str) {
+            Some("buy") => Policy::Ask("buy gear or looks for the career's clan from its fund".into()),
+            Some("siteDelete") => Policy::Ask("delete a post or shout from the career's clan site".into()),
+            Some("cupJoin") => Policy::Ask("enter the career's clan in a weekend cup (the entry fee comes from the fund)".into()),
+            Some("poach") => Policy::Ask("approach another clan's player for the career's clan (an offer costs from the fund; the clan may find out)".into()),
+            Some("siteFile") => Policy::Ask("put a file into the career's clan site (music or a banner picture)".into()),
+            Some("siteFileRemove") => Policy::Ask("remove the music or banner picture from the career's clan site".into()),
+            Some("claimThem") => Policy::Ask("claim another clan in the career cheats (it backfires if nothing is found)".into()),
+            Some("skins") => Policy::Ask("make the career's earned looks into Skin Studio skins (and delete the skins of looks that are gone)".into()),
+            Some("rest" | "restInstead" | "events" | "world" | "site" | "siteMute" | "cupSkip" | "pickupInvite") => Policy::Change,
+            _ => Policy::Ask("use the career's extras".into()),
+        };
+    }
     if route == "/api/career/:id/kick" {
         return Policy::Ask("kick a player out of the career's clan (he may never come back, or come back against you)".into());
     }
@@ -1438,6 +1588,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             }
             .into(),
         );
+    }
+    if route == "/api/botsprays/remove" {
+        return Policy::Ask("remove one of your bot sprays".into());
     }
     if route == "/api/sounds/pack" && b("action").and_then(Value::as_str) == Some("remove") {
         return Policy::Ask("remove a sound pack".into());
@@ -1553,6 +1706,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
     "/api/app/overlay",
+    "/api/app/overlay/settings",
     "/api/career/new",
     "/api/career/:id/answer",
     "/api/career/:id/stop",
@@ -1575,6 +1729,20 @@ pub const CHANGES: &[&str] = &[
     "/api/botfriends/add",
     "/api/botfriends/update",
     "/api/botfriends/import",
+    "/api/career/:id/kick-preview",
+    "/api/career/:id/lineup",
+    "/api/career/:id/clan",
+    "/api/career/:id/crest",
+    "/api/tools/skins/quantize",
+    "/api/tools/skins/save",
+    "/api/tools/skins/decals",
+    "/api/tools/skins/export",
+    "/api/tools/skins/import",
+    "/api/tools/skins/export-texture",
+    // share cards: a picture made (and filtered for privacy; no count of what was hidden for an
+    // agent) or saved where the person picks; nothing leaves the computer (copying asks, above)
+    "/api/cards/render",
+    "/api/cards/save",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
@@ -1601,6 +1769,8 @@ pub const CHANGES: &[&str] = &[
     "/api/navs/learn/stop",
     "/api/scrim/action",
     "/api/scrim/settings",
+    "/api/botsprays/add",
+    "/api/botsprays/set",
     "/api/servercontent/set",
     "/api/servers/:id",
     "/api/servers/:id/console/hints",
@@ -1769,14 +1939,16 @@ pub fn has_mask(v: &Value) -> bool {
 /// What each part of the app is, for app_routes.
 pub const AREAS: &[(&str, &str)] = &[
     ("/api/state", "the game being played or the server named by target: map, mode, players, settings"),
-    ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode..."),
+    ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode...; gm_set {args: [cvar, value]} sets one of the game's settings live (e.g. gm_trail, the plan trail; settings_list and settings_set are the typed way); changing or restarting the map, changing the mode or starting a mode vote, kicking, banning or slaying, and deleting a preset ask"),
     ("/api/maps", "the game's maps"),
+    ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render answers an agent only that it worked, the template and the size, never the picture; save, copying, posting to Discord or the share sheet show the person the card or ask; pictures in a card are the app page's only). GET lists the templates; a card is {template, size, caption, data, show_name}: /render, /save (a save dialog), /copy (asks), /os-share {card} (asks), /discord/post {card, message} (asks)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),
     ("/api/health", "Loner-Strike's setup check in the game"),
     ("/api/app/launch", "start the game: {map, mode, bots, restart, menu}"),
     ("/api/app/mode-settings", "a mode's saved settings"),
-    ("/api/app/saved-settings", "saved settings for the next start"),
+    ("/api/app/saved-settings", "saved settings for the next start: GET (?mode=) reads them; POST {cvar, value, mode?} saves one (e.g. gm_hostage_ai, gm_trail; settings_list and settings_set are the typed way), /bots, /addon; resetting asks"),
+    ("/api/app/overlay", "the overlay, Loner-Strike's own window over the game: POST {on?} opens or closes it (no on: the other way round); /settings GET or POST {borderless, menu}: Play starts the game borderless, and /overlay in the game opens the in-game menu instead"),
     ("/api/app", "the app: version, game, preferences, storage, LAN addresses"),
     ("/api/admins", "admins, VIPs, kicks and bans"),
     ("/api/lists", "lists shared between servers (bans, admins, maps)"),
@@ -1787,9 +1959,12 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
     ("/api/botfriends", "bot friends: bots kept as friends, invited to Play games (at most 8 of 32), with who was in your last game; add, invite, team, import or export a .lsplayer (removing asks)"),
-    ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), the next night: play or watch it ({night, how, resume}), skip it (bots on a hidden server: {night, resume}), stop that"),
+    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files; /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller} (see /world), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}; asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
+    ("/api/career/:id/more", "Career extras, one route: {do, ...} answers the whole view plus did. Plain: rest, restInstead {night}, events {freq, off}, world {preset, features}, site {custom}, siteMute {on}, cupSkip {cup}, pickupInvite {player}. Asking: buy {what, who} (from the fund), cupJoin {cup}, poach {player, quiet}, claimThem {clan}, siteDelete {what, index}, siteFile {kind, name, data: base64} (music or a banner picture), siteFileRemove {kind}, skins {made: [{unlock, target, png}]} (earned looks as Skin Studio skins; without made it only deletes the skins of looks that are gone)"),
+    ("/api/career/:id/site-file", "a file of the career's clan site (its music or banner picture), by name"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
+    ("/api/botsprays", "the pictures bots spray on walls (on the game or the server named by target; at most 12 on; from the next map): GET lists them; POST /add {name, image: data URL} (asks when aimed at one of your servers with target: players download it), /set {file, on}, /remove {file} (asks)"),
     ("/api/welcome", "the welcome message"),
     ("/api/sounds", "sounds, round music, announcer"),
     ("/api/voice", "voice chat add-on"),
@@ -1809,6 +1984,8 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/roles", "Loner-Strike community roles: server claim, moderator applications, invites (each change asks)"),
     ("/api/tools", "Tools: maps, viewer data, editor, nav fixer, doctor, map simulator, replay, studios, compile, radar, demos, community, people, config"),
     ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game, send them to servers (asks)"),
+    ("/api/tools/skins", "Skin Studio: skins for weapons, player models (player:<name>) and the hands. GET weapons (what can be skinned), model?path= (its textures), bundle, list, get?id=, spot?path=&spot= (a ready sticker place), servers?id=. POST save {name, weapon, dither, models: [{slot, path, textures, layers}]} (stickers are layers: each a PNG with its place; a new skin is a change, saving over one (with id) asks), decals and quantize (previews), export, import and export-texture (the person's save or open dialog). Asking: apply {id} (into your game), revert {id or weapon}, send {id, server, remove} (to one of your servers), delete {id}. Publishing: /api/tools/community/publish-skin/:id"),
+    ("/api/tools/community/publish-skin", "Skin Studio publishing: GET whether a skin is ready to publish; POST builds its package {title, author, summary, member, preview} (asks)"),
     ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), give one in the running game, send to servers (asks)"),
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),
@@ -1821,8 +1998,26 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/tools/demos/clip", "demo to clip: a stretch of a demo as an MP4 or GIF small enough for Discord"),
 ];
 
+/// What a plain change becomes when an agent aims it at one of the person's servers (app_call's
+/// target): what players download from that server asks. Aimed at the game played from Play, it
+/// stays a plain change.
+pub fn on_a_server(route: &str, body: &Value) -> Option<Policy> {
+    match route {
+        "/api/botsprays/add" => {
+            let name = body["name"].as_str().map(|n| format!(" {}", quoted(n))).unwrap_or_default();
+            Some(Policy::Ask(format!("add the bot spray{name} to one of your servers (everyone who joins it downloads the picture)")))
+        }
+        _ => None,
+    }
+}
+
 pub fn area_of(path: &str) -> &'static str {
-    AREAS.iter().filter(|(p, _)| path.starts_with(p)).max_by_key(|(p, _)| p.len()).map(|(_, d)| *d).unwrap_or("")
+    area_key(path).and_then(|k| AREAS.iter().find(|(p, _)| *p == k)).map(|(_, d)| *d).unwrap_or("")
+}
+
+/// The AREAS prefix a route is in (the longest that fits).
+pub fn area_key(path: &str) -> Option<&'static str> {
+    AREAS.iter().filter(|(p, _)| path.starts_with(p)).max_by_key(|(p, _)| p.len()).map(|(p, _)| *p)
 }
 
 #[cfg(test)]

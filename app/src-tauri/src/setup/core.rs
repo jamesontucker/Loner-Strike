@@ -13,11 +13,11 @@ use std::time::Duration;
 pub const CORE_MODES: &[&str] = &["classic", "csdm", "csdm_ffa", "knife", "grenadewar", "fun", "race", "jailbreak", "pistols", "deagle", "awp", "scoutz", "surf", "match", "laststand", "br", "br_duo", "br_squads"];
 /// miscstats.amxx comes with AMX Mod X
 pub const CORE_ADDONS: &[&str] = &["quakesounds"];
-pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes", "gm_lsczp", "gm_tactics"];
+pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes", "gm_lsczp", "gm_tactics", "gm_trail"];
 /// listed in plugins.ini. restmenu is AMX Mod X's own (amx_restrict), which its plugins.ini
 /// ships switched off: the weapon modes (knife, pistols, deagle, awp, scoutz, gm_weapons)
 /// restrict buying with it, so without it they restrict nothing.
-pub const ALWAYS_ON: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_vip", "gm_extras", "gm_community", "gm_botchat", "gm_botping", "restmenu", "gm_content", "gm_botapi", "gm_customweapons", "gm_classes", "gm_tactics"];
+pub const ALWAYS_ON: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_vip", "gm_extras", "gm_community", "gm_botchat", "gm_botping", "restmenu", "gm_content", "gm_botapi", "gm_customweapons", "gm_classes", "gm_tactics", "gm_trail"];
 pub const BINDS: &[&str] = &["bind \"F3\" \"gamemenu\"", "bind \"F4\" \"gamequick\""];
 
 const CROSSOVER_WINE: &str = "/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine";
@@ -566,15 +566,21 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
 
 /// game_init.cfg with bot_enable set to 1, or None if it already is.
 pub fn enable_bots(cfg: &str) -> Option<String> {
-    let re = Regex::new(r#"(?m)^[ \t]*bot_enable[ \t]+"?(\d+)"?[ \t]*\r?$"#).unwrap();
+    set_cfg_cvar(cfg, "bot_enable", "1")
+}
+
+/// A config file with `name` set to `value` (a number), or None if it already is. Added at
+/// the end when the file doesn't set it.
+pub fn set_cfg_cvar(cfg: &str, name: &str, value: &str) -> Option<String> {
+    let re = Regex::new(&format!(r#"(?m)^[ \t]*{}[ \t]+"?(\d+)"?[ \t]*\r?$"#, regex::escape(name))).unwrap();
     match re.captures(cfg) {
-        Some(c) if &c[1] == "1" => None,
+        Some(c) if &c[1] == value => None,
         Some(c) => {
             let m = c.get(0).unwrap();
             let eol = if m.as_str().ends_with('\r') { "\r" } else { "" };
-            Some(format!("{}bot_enable \"1\"{eol}{}", &cfg[..m.start()], &cfg[m.end()..]))
+            Some(format!("{}{name} \"{value}\"{eol}{}", &cfg[..m.start()], &cfg[m.end()..]))
         }
-        None => Some(format!("{}\r\nbot_enable \"1\"\r\n", cfg.trim_end_matches(['\r', '\n']))),
+        None => Some(format!("{}\r\n{name} \"{value}\"\r\n", cfg.trim_end_matches(['\r', '\n']))),
     }
 }
 
@@ -605,6 +611,16 @@ pub fn bot_styles(rec: &mut Record, ctx: &Ctx, game: &str) -> Result<(), String>
     if game == "cstrike" {
         if let Some(cfg) = rec.read("game_init.cfg") {
             if let Some(on) = enable_bots(&cfg) {
+                rec.write("game_init.cfg", &on)?;
+            }
+        }
+    }
+    // ReGameDLL ships hostage_ai_enable 0, which gave Condition Zero CS 1.6's hostages. CZ's
+    // own (they follow, crouch, flee and talk) from the first map on; after that the Game Mode
+    // Menu sets it each map from Rules > Hostage AI (gm_hostage_ai).
+    if game == "czero" {
+        if let Some(cfg) = rec.read("game_init.cfg") {
+            if let Some(on) = set_cfg_cvar(&cfg, "hostage_ai_enable", "1") {
                 rec.write("game_init.cfg", &on)?;
             }
         }

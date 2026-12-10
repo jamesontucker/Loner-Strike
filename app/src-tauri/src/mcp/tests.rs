@@ -20,7 +20,7 @@ fn fake_app(calls: Calls, dirty: bool, people: usize) -> Router {
             if req.headers().get(header::HOST).and_then(|h| h.to_str().ok()) != Some(HOST) {
                 return (StatusCode::FORBIDDEN, "forbidden").into_response();
             }
-            if req.method() == axum::http::Method::POST && req.headers().get("x-panel").is_none() {
+            if req.headers().get("x-panel").is_none() {
                 return (StatusCode::FORBIDDEN, "no x-panel").into_response();
             }
             let (parts, body) = req.into_parts();
@@ -1340,6 +1340,13 @@ fn every_route_has_an_explicit_policy() {
         assert!(matches!(routes::policy("POST", p, &none), routes::Policy::Ask(_)), "{p}");
     }
     assert_eq!(routes::policy("POST", "/api/tools/editor/assets/copy", &json!({"to": "project"})), routes::Policy::Change);
+    // the Career additions: spending, deleting and acting on other clans asks
+    for d in ["buy", "siteDelete", "cupJoin", "poach", "claimThem", "skins", "nonsense"] {
+        assert!(matches!(routes::policy("POST", "/api/career/x1/more", &json!({"do": d})), routes::Policy::Ask(_)), "{d}");
+    }
+    for d in ["rest", "restInstead", "world", "site"] {
+        assert_eq!(routes::policy("POST", "/api/career/x1/more", &json!({"do": d})), routes::Policy::Change, "{d}");
+    }
 }
 
 /// An agent's yes to a mode's risky nodes is the person's question: it names them.
@@ -1872,7 +1879,9 @@ impl Handlers {
 /// What the handlers that read their JSON by hand (or are made by a macro) take, gone through one
 /// by one: their source has no struct to check against.
 const BY_HAND: &[(&str, &[&str])] = &[
+    ("/api/tools/skins/save", &["id", "name", "weapon", "models", "dither", "created", "game", "earned"]),
     ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
+    ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
     ("/api/gb/install", &["mod", "file", "section"]),
     ("/api/gb/uninstall", &["mod", "section"]),
@@ -2238,4 +2247,320 @@ async fn hint_tools_know_every_kind_and_field() {
     let (back, skipped) = hints::parse(&hints::write(&list)).unwrap();
     assert!(skipped.is_empty());
     assert_eq!(serde_json::to_value(&back).unwrap(), given);
+}
+
+/// Every area of app_routes names routes that are there, and the features of 2.0's Career, Skin
+/// Studio, share cards, the overlay, bot sprays and saved settings each have their own words: the
+/// bodies their routes take and which ask, so an agent can act on them from app_routes alone.
+#[test]
+fn areas_cover_their_routes_and_the_new_features_are_described() {
+    for (prefix, words) in routes::AREAS {
+        assert!(!words.trim().is_empty(), "{prefix}");
+        assert!(routes::ROUTES.iter().any(|(_, p)| p.starts_with(prefix)), "the area {prefix} covers no route");
+    }
+    for (p, key) in [
+        ("/api/career", "/api/career"),
+        ("/api/career/:id/clan", "/api/career"),
+        ("/api/career/:id/more", "/api/career/:id/more"),
+        ("/api/career/:id/site-file/:name", "/api/career/:id/site-file"),
+        ("/api/app/overlay", "/api/app/overlay"),
+        ("/api/app/overlay/settings", "/api/app/overlay"),
+        ("/api/app/saved-settings", "/api/app/saved-settings"),
+        ("/api/tools/skins/send", "/api/tools/skins"),
+        ("/api/tools/community/publish-skin/:id", "/api/tools/community/publish-skin"),
+        ("/api/cards/render", "/api/cards"),
+        ("/api/botsprays/add", "/api/botsprays"),
+    ] {
+        assert_eq!(routes::area_key(p), Some(key), "{p}");
+    }
+    // every Career route and every Skin Studio route is named in its area
+    let named = |area: &str, word: &str| area.split(|c: char| !(c.is_alphanumeric() || c == '-' || c == ':')).any(|w| w == word);
+    for (m, p) in routes::ROUTES.iter().filter(|(_, p)| p.starts_with("/api/career/") || p.starts_with("/api/tools/skins/")) {
+        let key = routes::area_key(p).unwrap();
+        if key != "/api/career" && key != "/api/tools/skins" {
+            continue;
+        }
+        let last = p.rsplit('/').next().unwrap();
+        assert!(named(routes::area_of(p), last), "{m} {p}: \"{last}\" isn't in its area");
+    }
+    // each of Career's extras ({do} on /more, career/more.rs act and the skins one in career/mod.rs)
+    // is described, and has a policy of its own (not the catch-all question)
+    let src = include_str!("../career/more.rs");
+    let act = &src[src.find("pub fn act(").unwrap()..];
+    let act = &act[..act.find("\n}\n").unwrap()];
+    let mut dos: Vec<String> = regex::Regex::new(r#"(?m)^\s+"(\w+)" =>"#).unwrap().captures_iter(act).map(|c| c[1].to_string()).collect();
+    assert!(include_str!("../career/mod.rs").contains(r#"req["do"] == "skins""#));
+    dos.push("skins".into());
+    assert!(dos.len() >= 16, "{dos:?}");
+    let more = routes::area_of("/api/career/:id/more");
+    for d in &dos {
+        assert!(named(more, d.as_str()), "{d} isn't in the /more area");
+        let p = routes::policy("POST", "/api/career/x1/more", &json!({"do": d}));
+        assert!(!matches!(&p, routes::Policy::Ask(q) if q.contains("use the career's extras")), "{d}: {p:?}");
+    }
+    // what asks, as the policy says
+    for d in ["buy", "cupJoin", "poach", "claimThem", "siteDelete", "siteFile", "siteFileRemove", "skins"] {
+        assert!(matches!(routes::policy("POST", "/api/career/x1/more", &json!({"do": d})), routes::Policy::Ask(_)), "{d}");
+    }
+    for d in ["rest", "restInstead", "events", "world", "site", "siteMute", "cupSkip", "pickupInvite"] {
+        assert_eq!(routes::policy("POST", "/api/career/x1/more", &json!({"do": d})), routes::Policy::Change, "{d}");
+    }
+    // Skin Studio: what goes into the game, onto a server, deletes or publishes asks; the rest doesn't
+    for (p, b) in [
+        ("/api/tools/skins/apply", json!({"id": "s1"})), ("/api/tools/skins/revert", json!({"weapon": "ak47"})), ("/api/tools/skins/send", json!({"id": "s1", "server": "a"})),
+        ("/api/tools/skins/send", json!({"id": "s1", "server": "a", "remove": true})), ("/api/tools/skins/delete", json!({"id": "s1"})), ("/api/tools/skins/save", json!({"id": "s1", "name": "Gold"})),
+        ("/api/tools/community/publish-skin/s1", json!({})),
+    ] {
+        assert!(matches!(routes::policy("POST", p, &b), routes::Policy::Ask(_)), "{p} {b}");
+    }
+    for p in ["/api/tools/skins/save", "/api/tools/skins/decals", "/api/tools/skins/quantize", "/api/tools/skins/export", "/api/tools/skins/import", "/api/tools/skins/export-texture", "/api/app/overlay", "/api/app/overlay/settings", "/api/botsprays/add", "/api/botsprays/set"] {
+        assert_eq!(routes::policy("POST", p, &json!({"name": "New"})), routes::Policy::Change, "{p}");
+    }
+    assert!(matches!(routes::policy("POST", "/api/botsprays/remove", &json!({"file": "u_1.spr"})), routes::Policy::Ask(_)));
+    // the generic routes say how to reach the settings the pages switch through them
+    for (p, w) in [("/api/cmd", "gm_set"), ("/api/cmd", "gm_trail"), ("/api/app/saved-settings", "gm_hostage_ai"), ("/api/app/saved-settings", "settings_set")] {
+        assert!(routes::area_of(p).contains(w), "{p}: {w}");
+    }
+    assert!(routes::area_of("/api/app/overlay").contains("{on?}") && routes::area_of("/api/app/overlay/settings").contains("borderless"));
+    // and app_routes says each area once, keyed by the routes
+    let v = debug::app_routes("career more");
+    let areas = v["areas"].as_object().unwrap();
+    assert!(v["routes"].as_array().unwrap().iter().all(|r| areas.contains_key(r["area"].as_str().unwrap())), "{v}");
+    assert!(areas["/api/career/:id/more"].as_str().unwrap().contains("cupJoin"));
+}
+
+/// The plan trail and CZ's hostage AI are game settings like any other: agents read them (with
+/// the pages' own notes) and set them saved or live, through the routes the pages use.
+#[tokio::test]
+async fn hostage_ai_and_the_plan_trail_are_settings_agents_read_and_set() {
+    let listed = settings_tools::listed();
+    for c in ["gm_hostage_ai", "gm_trail"] {
+        assert!(listed.iter().any(|l| l == c), "{c}");
+    }
+    let t0 = t(false, true, false, 0);
+    let find = |v: &Value, c: &str| v["settings"].as_array().unwrap().iter().find(|x| x["cvar"] == c).cloned().unwrap_or_else(|| panic!("{c} in {v}"));
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "gm_hostage_ai"})).await)).unwrap();
+    let h = find(&v, "gm_hostage_ai");
+    assert_eq!((h["page"].as_str(), h["scope"].as_str()), (Some("rules"), Some("every mode")));
+    let values: Vec<&str> = h["choices"].as_array().unwrap().iter().filter_map(|c| c["value"].as_str()).collect();
+    assert_eq!(values, ["1", "0"]);
+    assert!(h["note"].as_str().unwrap().contains("next map"), "{h}");
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "gm_trail"})).await)).unwrap();
+    let tr = find(&v, "gm_trail");
+    assert_eq!(tr["page"], "bots");
+    assert!(tr["note"].as_str().unwrap().contains("/trail"), "{tr}");
+    // the whole table comes without the notes (they'd crowd it out)
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({})).await)).unwrap();
+    assert!(v["settings"].as_array().unwrap().iter().all(|x| x.get("note").is_none()));
+    // saved (TrailSwitch with no game running) and live (gm_set, with one)
+    let on = t(true, true, false, 0);
+    let _ = call_tool(&on, "settings_set", json!({"cvar": "gm_hostage_ai", "value": "0", "where": "saved"})).await;
+    let r = call_tool(&on, "settings_set", json!({"cvar": "gm_trail", "value": "0", "where": "live"})).await;
+    assert_eq!(r["isError"], false, "{}", text(&r));
+    let calls = on.calls.lock().unwrap().clone();
+    assert!(calls.iter().any(|c| c.starts_with("POST /api/app/saved-settings ") && c.contains(r#""cvar":"gm_hostage_ai""#) && c.contains(r#""value":"0""#)), "{calls:?}");
+    assert!(calls.iter().any(|c| c.starts_with("POST /api/cmd ") && c.contains(r#"["gm_trail","0"]"#)), "{calls:?}");
+    assert!(on.asked.lock().unwrap().is_empty());
+    // the same two requests TrailSwitch.tsx sends are plain changes for app_call
+    assert_eq!(routes::policy("POST", "/api/app/saved-settings", &json!({"cvar": "gm_trail", "value": "0"})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/cmd", &json!({"cmd": "gm_set", "args": ["gm_trail", "0"]})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/cmd", &json!({"cmd": "gm_set", "args": ["gm_hostage_ai", "1"]})), routes::Policy::Change);
+}
+
+/// An agent's requests come with the app window's header, GETs too: the real share-card routes
+/// (whose GET wants it) answer, and a render answers an agent only {ok, template, width, height}.
+#[tokio::test]
+async fn agents_reach_the_get_routes_that_want_the_app_windows_header() {
+    let ctx = Ctx {
+        app: crate::share::local_routes().with_state(super::e2e_tests::state()),
+        host: HOST.into(),
+        changes: true,
+        confirm: Arc::new(|_| true),
+        log: Arc::new(Log::default()),
+        st: None,
+    };
+    let v = catalog::call(&ctx, axum::http::Method::GET, "/api/cards", None, None).await.unwrap_or_else(|_| panic!("GET /api/cards"));
+    assert!(v["templates"].as_array().is_some_and(|a| a.iter().any(|t| t["id"] == "match")), "{v}");
+    let samples: Value = serde_json::from_str(include_str!("../share/samples.json")).unwrap();
+    let card = samples["match"].clone();
+    assert!(card.get("images").is_none());
+    let r = catalog::call(&ctx, axum::http::Method::POST, "/api/cards/render", None, Some(card)).await.unwrap_or_else(|_| panic!("render"));
+    let mut keys: Vec<&str> = r.as_object().unwrap().keys().map(String::as_str).collect();
+    keys.sort();
+    assert_eq!(keys, ["height", "ok", "template", "width"], "{r}");
+    assert_eq!(r["template"], "match");
+}
+
+/// The app's real reading routes (servers, HLTV, admins, saved settings, community roles) over a
+/// scratch game, as the app window's listener has them (OnComputer set, as its guard does).
+fn real_reads(st: Shared) -> Router {
+    Router::new()
+        .merge(crate::servers::routes())
+        .merge(crate::hltv::routes())
+        .merge(crate::admins::routes())
+        .merge(crate::saved::routes())
+        .merge(crate::roles::routes())
+        .layer(axum::Extension(crate::server::OnComputer))
+        .with_state(st)
+}
+
+/// The list service's stand-in for the roles routes: a claimed server with a webhook in its
+/// settings, and an application with a SteamID and an invite.
+async fn roles_service() -> String {
+    let app = Router::new()
+        .route("/roles/server", get(|| async {
+            Json(json!({"official": false, "owner_linked": false, "address": "203.0.113.9:27015",
+                        "settings": {"applications": true, "discord_webhook": "https://discord.com/api/webhooks/1/seedhook9", "token": "seedtok12"}}))
+        }))
+        .route("/roles/applications", get(|| async {
+            Json(json!({"applications": [{"id": 5, "steamid": "STEAM_0:1:424242", "name": "Applicant", "state": "approved", "invite": "LS1.seedinvite10"}]}))
+        }));
+    let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", l.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(l, app).await.ok() });
+    url
+}
+
+/// Agents send the app window's header on every request now: what they read through the real
+/// handlers still has every secret hidden: join, RCON and HLTV passwords, tokens, webhooks, owner
+/// codes, invites, and the SteamIDs the roles routes hide. (Admins' SteamIDs are shown on purpose:
+/// giving and taking roles names them in the person's question.)
+#[tokio::test(flavor = "multi_thread")]
+async fn agent_reads_through_the_real_routes_hide_every_secret() {
+    let root = scratch("secrets");
+    // the game played from Play: an admin with a password in his note, saved settings with
+    // passwords beside a real setting
+    let hl = root.join("hl");
+    let data = hl.join("cstrike/addons/amxmodx/data/gamemodes");
+    std::fs::create_dir_all(&data).unwrap();
+    std::fs::write(data.join("admins.json"), json!({"people": [{"id": "STEAM_0:1:777", "name": "SeedMod", "role": "admin", "note": "rcon_password \"seedrcon7\""}]}).to_string()).unwrap();
+    std::fs::write(data.join("global.cfg"), "gm_trail 0\nrcon_password \"seedrcon5\"\nsv_password \"seedjoin5\"\n").unwrap();
+    let st = super::e2e_tests::state();
+    *st.current.write().unwrap() = Some(Arc::new(crate::game::Game::with_app_dir(&hl, "cstrike", &root.join("app"))));
+    // one of the person's servers: passwords in its config, friends file, start options and HLTV
+    let id = format!("agentsec{}", std::process::id());
+    let srv = root.join("srv");
+    let sdata = srv.join("cstrike/addons/amxmodx/data/gamemodes");
+    std::fs::create_dir_all(&sdata).unwrap();
+    std::fs::write(srv.join("cstrike/server.cfg"), "hostname \"Sec\"\nrcon_password \"seedrcon3\"\nsv_password \"seedjoin3\"\n").unwrap();
+    std::fs::write(sdata.join("friends.ini"), json!({"password": "seedjoin1", "name": "Sec"}).to_string()).unwrap();
+    let entry = json!({"id": id, "name": "Sec", "game": "cstrike", "port": 27999, "dir": srv, "kind": "windows", "ready": true,
+                       "extra_args": "+sv_password seedjoin2 +rcon_password seedrcon2",
+                       "hltv": {"enabled": true, "port": null, "delay": 30, "max_spectators": 32, "name": "", "password": "seedtv6", "record": false}});
+    let list_file = crate::sys::app_dir().join("servers.json");
+    let before = std::fs::read_to_string(&list_file).ok();
+    let mut list: Vec<Value> = before.as_deref().and_then(|t| serde_json::from_str(t).ok()).unwrap_or_default();
+    list.push(entry);
+    crate::sys::write_atomic(&list_file, serde_json::to_string(&list).unwrap().as_bytes()).unwrap();
+    // claimed on Loner-Strike's list, with an owner code on the card
+    let token = crate::sys::app_dir().join("secrets").join(format!("roles-{id}.token"));
+    std::fs::create_dir_all(token.parent().unwrap()).unwrap();
+    std::fs::write(&token, "lsr1_seedtoken8").unwrap();
+    crate::roles::seed_owner_code(&id, "SEEDOWNER11", u64::MAX / 2);
+    std::env::set_var("LS_ROLES_URL", roles_service().await);
+
+    let t = T {
+        ctx: Ctx { app: real_reads(st), host: HOST.into(), changes: false, confirm: Arc::new(|_| false), log: Arc::new(Log::default()), st: None },
+        calls: Arc::default(),
+        asked: Arc::default(),
+        sessions: rpc::Sessions::default(),
+    };
+    let seeds = ["seedrcon7", "seedrcon5", "seedjoin5", "seedrcon3", "seedjoin3", "seedjoin1", "seedjoin2", "seedrcon2", "seedtv6", "lsr1_seedtoken8", "seedtoken8", "SEEDOWNER11", "seedhook9", "seedtok12", "LS1.seedinvite10", "seedinvite10", "424242"];
+    let mut answers = vec![];
+    for p in [
+        "/api/admins".to_string(), "/api/admins/supporters".into(), "/api/app/saved-settings".into(), "/api/servers".into(),
+        format!("/api/servers/{id}/hltv"), format!("/api/servers/{id}/security"), format!("/api/roles/server/{id}"), format!("/api/roles/server/{id}/applications"),
+    ] {
+        let r = call_tool(&t, "app_call", json!({"method": "GET", "path": p})).await;
+        answers.push((p, r["isError"] == true, text(&r)));
+    }
+    let r = call_tool(&t, "settings_list", json!({"search": "gm_trail", "values": true})).await;
+    answers.push(("settings_list".into(), r["isError"] == true, text(&r)));
+    let _ = std::fs::remove_file(&token);
+    std::env::remove_var("LS_ROLES_URL");
+    match before {
+        Some(b) => crate::sys::write_atomic(&list_file, b.as_bytes()).unwrap(),
+        None => drop(std::fs::remove_file(&list_file)),
+    }
+    for (p, _, a) in &answers {
+        for s in seeds {
+            assert!(!a.contains(s), "{p} shows {s}: {a}");
+        }
+    }
+    // and they did answer (the header got them in), with what was seeded around the secrets
+    let said = |p: &str| answers.iter().find(|(x, _, _)| x == p).map(|(_, e, a)| (*e, a.clone())).unwrap();
+    for p in ["/api/admins", "/api/admins/supporters", "/api/app/saved-settings", "/api/servers", "settings_list"] {
+        let (e, a) = said(p);
+        assert!(!e && !a.contains("forbidden"), "{p}: {a}");
+    }
+    assert!(said("/api/admins").1.contains("SeedMod"));
+    assert!(said("/api/app/saved-settings").1.contains("gm_trail") && said("/api/servers").1.contains(&id));
+    let (e, a) = said(&format!("/api/roles/server/{id}"));
+    assert!(!e && a.contains("\"claimed\":true") && a.contains("owner_code"), "{a}");
+    let (e, a) = said(&format!("/api/roles/server/{id}/applications"));
+    assert!(!e && a.contains("Applicant"), "{a}");
+}
+
+/// The header changes nothing an agent may do: every route through app_call goes, asks or is
+/// refused exactly as routes::policy says (decided before anything is sent), and the requests that
+/// go carry x-panel. A sample of each kind is named too.
+#[tokio::test]
+async fn agent_writes_keep_their_policy_with_the_header() {
+    use routes::Policy;
+    let mut wrong = vec![];
+    for (m, p) in routes::ROUTES {
+        let path = p.split('/').map(|x| if x.starts_with(':') { "x1" } else { x }).collect::<Vec<_>>().join("/");
+        let t0 = t(true, false, false, 0);
+        let pol = routes::policy(m, &path, &json!({}));
+        let r = call_tool(&t0, "app_call", json!({"method": m, "path": path, "body": {}})).await;
+        let reached = t0.calls.lock().unwrap().iter().any(|c| c.starts_with(&format!("{m} {path} ")) || c.starts_with(&format!("{m} {path}?")));
+        let asked = !t0.asked.lock().unwrap().is_empty();
+        let ok = match &pol {
+            Policy::Read | Policy::Change => reached && !asked,
+            // (adding a remote server is refused before the question when its machine isn't confirmed)
+            Policy::Ask(_) => !reached && (asked || r["isError"] == true),
+            Policy::UserOnly(_) => !reached && !asked && r["isError"] == true,
+        };
+        if !ok {
+            wrong.push(format!("{m} {p}: {pol:?}, reached {reached}, asked {asked}: {}", text(&r)));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+    for (p, b) in [
+        ("/api/career/x1/delete", json!({})), ("/api/tools/skins/apply", json!({"id": "s1"})), ("/api/botsprays/remove", json!({"file": "u_1.spr"})),
+        ("/api/cards/copy", json!({"template": "match", "data": {"score": "16-9"}})), ("/api/app/launch", json!({})), ("/api/servers/x1/stop", json!({})),
+    ] {
+        assert!(matches!(routes::policy("POST", p, &b), Policy::Ask(_)), "{p}");
+    }
+    for p in ["/api/career/new", "/api/app/overlay", "/api/botsprays/add", "/api/app/saved-settings", "/api/tools/skins/decals", "/api/cards/render"] {
+        assert!(routes::CHANGES.contains(&p));
+        assert_eq!(routes::policy("POST", p, &json!({})), Policy::Change, "{p}");
+    }
+}
+
+/// A bot spray added to one of the person's servers goes to everyone who joins it: asked, naming
+/// the spray and the server. Added to the game played from Play it stays a plain change.
+#[tokio::test]
+async fn a_bot_spray_for_a_server_asks() {
+    let body = json!({"name": "Smiley", "image": "data:image/png;base64,AA=="});
+    let local = t(true, false, false, 0);
+    let r = call_tool(&local, "app_call", json!({"method": "POST", "path": "/api/botsprays/add", "body": body})).await;
+    assert!(local.asked.lock().unwrap().is_empty(), "{}", text(&r));
+    assert!(local.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/botsprays/add ")));
+    // aimed at a server: asked, and a no stops it
+    let no = t(true, false, false, 0);
+    let r = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/botsprays/add", "body": body, "target": "mine"})).await;
+    assert_eq!(r["isError"], true);
+    let asked = no.asked.lock().unwrap().clone();
+    assert!(asked.len() == 1 && asked[0].contains("bot spray \"Smiley\"") && asked[0].contains("downloads") && asked[0].contains("Mine"), "{asked:?}");
+    assert!(!no.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/botsprays/add")));
+    // a yes sends it there
+    let yes = t(true, true, false, 0);
+    let _ = call_tool(&yes, "app_call", json!({"method": "POST", "path": "/api/botsprays/add", "body": body, "target": "mine"})).await;
+    assert!(yes.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/botsprays/add @mine")));
+    // a server on another machine isn't a target at all; the rest of the sprays' routes are as they were
+    let r = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/botsprays/add", "body": body, "target": "far"})).await;
+    assert_eq!(r["isError"], true);
+    assert_eq!(routes::on_a_server("/api/botsprays/set", &json!({})), None);
+    assert_eq!(routes::policy("POST", "/api/botsprays/add", &body), routes::Policy::Change);
 }

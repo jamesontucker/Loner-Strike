@@ -165,7 +165,7 @@ pub fn to_own(c: &mut Career) -> Result<(), String> {
 
 /// A night that's on the clock (match nights and World Finals games)
 pub fn scheduled_kind(n: &Night) -> bool {
-    n.kind == "match" || n.kind == "lan"
+    n.kind == "match" || n.kind == "lan" || n.kind == super::cups::KIND
 }
 
 pub fn at(n: &Night) -> Option<u64> {
@@ -251,6 +251,14 @@ pub fn due(c: &mut Career, now: u64) -> Option<String> {
                         x.note = "fellThrough".into();
                     }
                     super::story::say(c, "#clan", "*", "irc.scrimFellThrough", json!({"vs": c.clan_name(&n.vs)}), &n.id);
+                    continue;
+                }
+                return None;
+            }
+            // (a rest night passes on the clock: a day after the night before it)
+            k if k == super::rest::KIND => {
+                if super::rest::passes_now(c, &n, now) {
+                    super::rest::pass(c, &n.id);
                     continue;
                 }
                 return None;

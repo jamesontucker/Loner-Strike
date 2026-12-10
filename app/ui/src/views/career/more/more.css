@@ -1,0 +1,4 @@
+/* Shared bits of the Career additions' pages (mockups v6). Each page group has its own file. */
+.more-page { min-height: 120px; }
+.more-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.more-links .btn { font-size: 14px; }

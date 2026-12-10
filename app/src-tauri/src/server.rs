@@ -327,6 +327,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
         .merge(crate::smartchat::linux::routes())
         .merge(crate::webstatus::routes())
         .merge(crate::servercontent::routes())
+        .merge(crate::botsprays::routes())
         .merge(crate::welcome::routes())
         .merge(crate::extras::routes())
         .merge(crate::modevote::routes())
@@ -364,6 +365,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
             .merge(crate::playvoice::routes())
             .merge(crate::control::local_routes())
             .merge(crate::mcp::local_routes())
+            .merge(crate::share::local_routes())
             .merge(crate::safety::routes())
             // a POST that kept a backup says so (X-LS-Undo), for the page's "Undo"
             .layer(middleware::from_fn(crate::safety::mark_saves))

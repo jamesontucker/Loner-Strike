@@ -40,9 +40,14 @@ pub fn lineup<'a>(c: &'a Career, n: &Night) -> [Vec<&'a Player>; 2] {
     if n.kind == "tryout" {
         return super::tryouts::lineup(c, n, you_play(n));
     }
-    let mut home: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect();
+    // (someone away for real life sits out and the bench plays; nobody on the bench: a man short)
+    let here = |p: &&Player| !super::life::away(c, p, &n.kind);
+    let mut home: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).filter(here).collect();
+    let missing = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).count() - home.len();
+    let mut bench = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).filter(here);
+    home.extend(bench.by_ref().take(missing));
     if !you_play(n) {
-        home.extend(c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).take(1));
+        home.extend(bench.take(1));
     }
     [home, c.players.iter().filter(|p| p.clan == n.vs).collect()]
 }
@@ -136,7 +141,7 @@ pub fn guns(gun: &str) -> &'static [&'static str] {
 }
 
 /// BotProfile_Career.db
-pub fn profile_db(players: &[&Player]) -> String {
+pub fn profile_db(c: &Career, players: &[&Player]) -> String {
     let mut out: Vec<String> = [
         "// Written by Loner-Strike for a Career night. Changed every night: don't edit.",
         "",
@@ -154,7 +159,9 @@ pub fn profile_db(players: &[&Player]) -> String {
     for p in players {
         // (as they play tonight: form and morale, people.rs)
         let p = &super::people::tonight(p);
-        out.push(format!("Career {}", safe_name(&p.name)));
+        // (the name as the game shows it, clan tag and all: quoted, as a tag's brackets would
+        // otherwise read as separate words)
+        out.push(format!("Career \"{}\"", super::clan::game_name(c, p)));
         out.push(format!("\tSkill = {}", profile_skill(p)));
         out.push(format!("\tAggression = {}", p.stats.aggression.min(100)));
         out.push(format!("\tTeamwork = {}", p.stats.teamwork.min(100)));
@@ -167,7 +174,7 @@ pub fn profile_db(players: &[&Player]) -> String {
 }
 
 /// people_fixed.ini ([people] for gm_people)
-pub fn people_ini(players: &[&Player]) -> String {
+pub fn people_ini(c: &Career, players: &[&Player]) -> String {
     let mut out = vec!["; Written by Loner-Strike for a Career night (read only on one).".to_string(), "[people]".into()];
     for p in players {
         let p = &super::people::tonight(p);
@@ -180,7 +187,9 @@ pub fn people_ini(players: &[&Player]) -> String {
         let arch = if p.arch.is_empty() { "-" } else { &p.arch };
         out.push(format!(
             "{}|{}|{}{} aim={} reflexes={} aggression={} teamwork={}",
-            safe_name(&p.name),
+            // (the in-game name: gm_people takes the tag off by its own rules, and reads a name
+            // with a bar in it, "bH|Leek", as the fields before the last two)
+            super::clan::game_name(c, p),
             arch,
             traits.join(" "),
             region,
@@ -196,7 +205,7 @@ pub fn people_ini(players: &[&Player]) -> String {
 /// career_match.ini (gm_scrim)
 pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
     let [home, away] = lineup(c, n);
-    let names = |v: &[&Player]| v.iter().map(|p| safe_name(&p.name)).collect::<Vec<_>>().join(",");
+    let names = |v: &[&Player]| v.iter().map(|p| super::clan::game_name(c, p)).collect::<Vec<_>>().join(",");
     let resume = resume_point(n);
     let mut lines = vec![
         "; Written by Loner-Strike for a Career night.".to_string(),
@@ -233,6 +242,7 @@ pub fn server_title(c: &Career, n: &Night) -> String {
         "scrim" => "scrim".to_string(),
         "tryout" => "tryout".to_string(),
         "lan" => "World Finals".to_string(),
+        "cup" => super::cups::title(n),
         _ => match n.id.as_str() {
             "semi" => format!("{league} semifinal"),
             "final" => format!("{league} final"),
@@ -243,12 +253,15 @@ pub fn server_title(c: &Career, n: &Night) -> String {
 }
 
 /// Writes tonight's files into the game (`dir` the game folder, `data` its gamemodes data folder)
-/// and clears the last night's result. Returns the match id.
-pub fn write_files(dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<String, String> {
+/// and clears the last night's result. Returns the match id. With the Game (a real night, not a
+/// test), the clans whose logo goes on their players get their patched models (clan_models).
+pub fn write_files(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<String, String> {
     let id = match_id(c, n);
     let [home, away] = lineup(c, n);
     // (someone back for revenge plays his old clan fired up: kick.rs)
     let fired = super::kick::fired_up(c, n, &home.iter().chain(away.iter()).copied().collect::<Vec<_>>());
+    // (a rivalry night: both sides a little fired up, rivalry.rs)
+    let fired = super::rivalry::fired_up(c, n, fired);
     let all: Vec<&Player> = fired.iter().collect();
     let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
     std::fs::create_dir_all(data).map_err(fail)?;
@@ -258,10 +271,64 @@ pub fn write_files(dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<Str
             _ => {}
         }
     }
-    crate::sys::write_atomic(&dir.join(PROFILE), profile_db(&all).as_bytes()).map_err(fail)?;
-    crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini(&all).as_bytes()).map_err(fail)?;
-    crate::sys::write_atomic(&data.join(MATCH_FILE), match_ini(c, n, &id).as_bytes()).map_err(fail)?;
+    crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all).as_bytes()).map_err(fail)?;
+    crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini(c, &all).as_bytes()).map_err(fail)?;
+    // (the clans' logos on their player models: gm_scrim reads "models<team>=" in plugin_precache)
+    let mut ini = match_ini(c, n, &id);
+    if let Some(g) = g {
+        for l in clan_models(g, c, n, &[dir]) {
+            ini.push_str(&l);
+            ini.push_str("\r\n");
+        }
+    }
+    crate::sys::write_atomic(&data.join(MATCH_FILE), ini.as_bytes()).map_err(fail)?;
     Ok(id)
+}
+
+// ---- the clans' logos on their players (the Skin Studio's patched models) ------------------
+//
+// tools/playerskins.rs write_clan_model(g, tag, model, logo_png, spot, game_dirs) writes
+// models/player/lsc<tag><model>/ into the game (nothing on an error: the clan plays in the stock
+// model). One CT and one T model per clan whose logo goes on its players (clan.rs night_crests:
+// yours when logoOnPlayers is on and your five wear jerseys, looks::jersey_patch), as
+// career_match.ini lines gm_scrim reads in plugin_precache: "models<team>=<ct model>,<t model>".
+// gm_scrim precaches only models that are there and sets them on each spawn by clan and side.
+
+/// career_match.ini's model lines: per clan tonight (team 0 yours, 1 theirs), its CT and T models
+pub fn clan_models(g: &crate::game::Game, c: &Career, n: &Night, game_dirs: &[&Path]) -> Vec<String> {
+    use crate::tools::playerskins::{write_clan_model, PatchSpot};
+    model_lines(c, n, &super::save::dir(&c.id), |tag, model, png| write_clan_model(g, tag, model, png, PatchSpot::Chest, game_dirs))
+}
+
+/// The stock model a clan wears on a side: one of the game's (Condition Zero adds spetsnaz and
+/// militia), the same for a clan every night
+pub fn clan_stock_model(c: &Career, side: &[&'static str], clan: &str) -> &'static str {
+    let cz = c.game == "czero";
+    let ok: Vec<&'static str> = side.iter().copied().filter(|m| cz || !matches!(*m, "spetsnaz" | "militia")).collect();
+    ok[clan.bytes().fold(0usize, |h, b| h.wrapping_mul(31).wrapping_add(b as usize)) % ok.len()]
+}
+
+/// model_lines with the model writer handed in (`write(tag, stock model, crest png)` -> the
+/// patched model's name): a side that failed plays the stock model (an empty name), a clan with
+/// both failed gets no line
+pub fn model_lines(c: &Career, n: &Night, career_dir: &Path, mut write: impl FnMut(&str, &str, &[u8]) -> Result<String, String>) -> Vec<String> {
+    use crate::tools::playerskins::{CT_MODELS, T_MODELS};
+    let mut out = Vec::new();
+    for (t, clan) in [&c.clan.id, &n.vs].into_iter().enumerate() {
+        let Some((_, tag, png)) = super::clan::night_crests(c, career_dir, &[clan.as_str()]).pop() else { continue };
+        let Ok(png) = std::fs::read(&png) else { continue };
+        let tag: String = tag.to_lowercase().chars().filter(|ch| ch.is_ascii_alphanumeric()).take(8).collect();
+        if tag.is_empty() {
+            continue;
+        }
+        let ct = write(&tag, clan_stock_model(c, CT_MODELS, clan), &png).unwrap_or_default();
+        let tt = write(&tag, clan_stock_model(c, T_MODELS, clan), &png).unwrap_or_default();
+        if ct.is_empty() && tt.is_empty() {
+            continue;
+        }
+        out.push(format!("models{t}={ct},{tt}"));
+    }
+    out
 }
 
 /// The night's result from career_result.json's text, when it's this night's and complete.
@@ -302,7 +369,11 @@ fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) ->
         for p in team["players"].as_array().into_iter().flatten() {
             let name: String = p["name"].as_str().unwrap_or("").chars().take(32).collect();
             let bot = num(p, "bot") as u8;
-            let id = known.iter().find(|k| safe_name(&k.name) == name).map(|k| k.id.clone()).unwrap_or_else(|| if t == 0 && bot == 0 { "you".into() } else { String::new() });
+            // (the in-game name carries the clan tag: the player by it, and his own name kept)
+            let (id, name) = match super::clan::who(c, known, &name) {
+                Some(k) => (k.id.clone(), safe_name(&k.name)),
+                None => (if t == 0 && bot == 0 { "you".into() } else { String::new() }, name),
+            };
             out.teams[t].push(Line {
                 name,
                 id,
@@ -345,7 +416,11 @@ fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) ->
     }
     out.calls = [0, 1, 2].map(|i| v["calls"][i].as_u64().unwrap_or(0).min(99) as u32);
     // names to ids: yours and theirs (the person is "you"), else the name as it was
+    let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
     let id_of = |name: &str| -> String {
+        if let Some(p) = super::clan::who(c, &all, name) {
+            return p.id.clone();
+        }
         out.teams.iter().flatten().find(|l| l.name == name).map(|l| if l.id.is_empty() { l.name.clone() } else { l.id.clone() }).unwrap_or_else(|| name.chars().take(32).collect())
     };
     let pos = |k: &Value, i: usize| [k[i].as_f64().unwrap_or(0.0) as i32, k[i + 1].as_f64().unwrap_or(0.0) as i32, k[i + 2].as_f64().unwrap_or(0.0) as i32];
@@ -488,19 +563,23 @@ mod tests {
         assert_eq!(home.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Leek", "Nap", "Celery", "Squishy"]);
         assert_eq!(away.len(), 5);
         let ini = match_ini(&c, n, "c_test_scrim1_1");
-        for line in ["id=c_test_scrim1_1", "kind=scrim", "maxrounds=12", "playall=1", "knife=0", "overtime=0", "side0=CT", "human=0", "team0=Basement Heroes", "team1=Sauna Rush", "bots0=Leek,Nap,Celery,Squishy", "bots1=kiuas,loyly,sisu,vihta,tonttu"] {
+        for line in ["id=c_test_scrim1_1", "kind=scrim", "maxrounds=12", "playall=1", "knife=0", "overtime=0", "side0=CT", "human=0", "team0=Basement Heroes", "team1=Sauna Rush", "bots0=[bH]Leek,[bH]Nap,[bH]Celery,[bH]Squishy"] {
             assert!(ini.contains(&format!("{line}\r\n")), "{line}\n{ini}");
         }
+        // (their five wear their tag the way their clan does)
+        let theirs = away.iter().map(|p| super::super::clan::game_name(&c, p)).collect::<Vec<_>>();
+        assert!(theirs[0].contains(&c.others.iter().find(|o| o.id == n.vs).unwrap().tag) && theirs[0].ends_with("kiuas"), "{theirs:?}");
+        assert!(ini.contains(&format!("bots1={}\r\n", theirs.join(","))), "{ini}");
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
-        let db = profile_db(&all);
+        let db = profile_db(&c, &all);
         assert!(db.contains("\r\nTemplate Career\r\nEnd\r\n"), "{db}");
-        assert!(db.contains("\r\nCareer Nap\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
+        assert!(db.contains("\r\nCareer \"[bH]Nap\"\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
         assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
-        let people = people_ini(&all);
-        assert!(people.contains("\r\nLeek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us aim=78 reflexes=74 aggression=82 teamwork=52\r\n"), "{people}");
-        assert!(people.contains("\r\nCelery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us aim=62"), "{people}");
+        let people = people_ini(&c, &all);
+        assert!(people.contains("\r\n[bH]Leek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us aim=78 reflexes=74 aggression=82 teamwork=52\r\n"), "{people}");
+        assert!(people.contains("\r\n[bH]Celery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us aim=62"), "{people}");
         // a style in the traits wins over the position's
-        assert!(people.contains("\r\nSquishy|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
+        assert!(people.contains("\r\n[bH]Squishy|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
     }
 
     #[test]
@@ -522,11 +601,46 @@ mod tests {
         let data = d.join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).unwrap();
         std::fs::write(data.join(RESULT_FILE), "old").unwrap();
-        let id = write_files(&d, &data, &c, n).unwrap();
+        let id = write_files(None, &d, &data, &c, n).unwrap();
         assert_eq!(id, "c_test_w1_0", "only what the command line keeps whole");
         assert!(!data.join(RESULT_FILE).exists(), "last night's result goes");
         assert!(d.join(PROFILE).is_file() && data.join(PEOPLE_FILE).is_file());
-        assert!(std::fs::read_to_string(data.join(MATCH_FILE)).unwrap().contains("bots1=lawnchair,clamp,Kevin,radiator,soggy\r\n"));
+        assert!(std::fs::read_to_string(data.join(MATCH_FILE)).unwrap().contains(&format!("bots1={}\r\n", lineup(&c, n)[1].iter().map(|p| super::super::clan::game_name(&c, p)).collect::<Vec<_>>().join(","))));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn clan_models_go_in_the_match_ini() {
+        use crate::tools::playerskins::{CT_MODELS, T_MODELS};
+        let mut c = career();
+        let n = c.night("w1").unwrap().clone();
+        let d = std::env::temp_dir().join(format!("ls-career-models-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(super::super::clan::crest_dir(&d)).unwrap();
+        std::fs::write(super::super::clan::crest_dir(&d).join(format!("{}.png", c.clan.id)), b"crest").unwrap();
+        let named = |tag: &str, m: &str, png: &[u8]| -> Result<String, String> {
+            assert_eq!(png, b"crest");
+            Ok(format!("lsc{tag}{m}"))
+        };
+        // the switch off, or on without jerseys: stock models, no lines
+        assert!(model_lines(&c, &n, &d, named).is_empty());
+        super::super::clan::set(&mut c, &serde_json::json!({"logoOnPlayers": true})).unwrap();
+        assert!(model_lines(&c, &n, &d, named).is_empty(), "the logo on your players needs jerseys");
+        super::super::looks::earn(&mut c, "jerseys", "jersey_patch", "", serde_json::json!({}));
+        let lines = model_lines(&c, &n, &d, named);
+        assert_eq!(lines.len(), 1, "yours only: {lines:?}");
+        let (ct, t) = lines[0].strip_prefix("models0=").unwrap().split_once(',').unwrap();
+        let tag: String = c.clan.tag.to_lowercase().chars().filter(|ch| ch.is_ascii_alphanumeric()).collect();
+        assert!(CT_MODELS.iter().any(|m| ct == format!("lsc{tag}{m}")) && T_MODELS.iter().any(|m| t == format!("lsc{tag}{m}")), "{lines:?}");
+        assert!(!ct.ends_with("spetsnaz") && !t.ends_with("militia"), "Counter-Strike 1.6 has no Condition Zero models");
+        assert_eq!(model_lines(&c, &n, &d, named), lines, "the same models every night");
+        // a side that failed plays the stock model; both failed: no line
+        let half = model_lines(&c, &n, &d, |tag, m, _| if CT_MODELS.contains(&m) { Err("no".into()) } else { Ok(format!("lsc{tag}{m}")) });
+        assert_eq!(half, [format!("models0=,{t}")]);
+        assert!(model_lines(&c, &n, &d, |_, _, _| Err("no".into())).is_empty());
+        // gm_scrim's line format, after the rest of the file
+        let ini = match_ini(&c, &n, "x") + &lines.join("\r\n") + "\r\n";
+        assert!(ini.contains("\r\nbots1=") && ini.ends_with(&format!("\r\nmodels0={ct},{t}\r\n")));
         let _ = std::fs::remove_dir_all(&d);
     }
 
@@ -557,6 +671,20 @@ mod tests {
         let part = RESULT.replace("\"complete\":1", "\"complete\":0");
         assert!(parse_so_far(&part, "c_test_w1_0", &c, n).is_some());
         assert!(parse_live(r#"{"id":"y","round":3}"#, "x").is_none());
+        // the names as the game had them tonight, tags on: the same players, their own names kept
+        let mut c = c.clone();
+        super::super::clan::set(&mut c, &serde_json::json!({"tagStyle": "tag|"})).unwrap();
+        let gn = |name: &str| super::super::clan::game_name(&c, c.players.iter().find(|p| p.name == name).unwrap());
+        let (leek, lawn) = (gn("Leek"), gn("lawnchair"));
+        assert_eq!(leek, "bH|Leek");
+        assert_ne!(lawn, "lawnchair");
+        let tagged = RESULT.replace("\"Leek\"", &format!("\"{leek}\"")).replace("\"lawnchair\"", &format!("\"{lawn}\""));
+        let n = c.night("w1").unwrap();
+        let t = parse_result(&tagged, "c_test_w1_0", &c, n).unwrap();
+        assert_eq!(t.teams[0].iter().map(|l| (l.id.as_str(), l.name.as_str())).collect::<Vec<_>>(), [("you", "Player"), ("leek", "Leek")]);
+        assert_eq!((t.teams[1][0].id.as_str(), t.teams[1][0].name.as_str()), ("lawnchair", "lawnchair"));
+        assert_eq!((t.kills[0].by.as_str(), t.kills[0].of.as_str()), ("lawnchair", "leek"));
+        assert_eq!((t.teams[0][1].ok, t.teams[1][0].ok), (r.teams[0][1].ok, r.teams[1][0].ok));
     }
 
     fn round(w: i8, side: &str) -> Round {
@@ -570,7 +698,7 @@ mod tests {
         n.how = "watch".into();
         assert_eq!(lineup(&c, &n)[0].iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Leek", "Nap", "Celery", "Squishy", "Ethan007"]);
         let ini = match_ini(&c, &n, "x");
-        assert!(ini.contains("human=-1\r\n") && ini.contains("bots0=Leek,Nap,Celery,Squishy,Ethan007\r\n"), "{ini}");
+        assert!(ini.contains("human=-1\r\n") && ini.contains("bots0=[bH]Leek,[bH]Nap,[bH]Celery,[bH]Squishy,[bH]Ethan007\r\n"), "{ini}");
         n.how = "skip".into();
         assert!(match_ini(&c, &n, "x").contains("human=-1\r\n"));
         n.how = "play".into();

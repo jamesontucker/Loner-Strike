@@ -319,7 +319,7 @@ public srv_reload()
 	return PLUGIN_HANDLED
 }
 
-// gm_scrim <start|restart|warmup|pause|unpause>: the app's buttons (as an admin)
+// gm_scrim <start|restart|warmup|pause|unpause|timeout>: the app's buttons (as an admin; timeout: the host's team's own)
 public srv_scrim()
 {
 	if (g_Career || g_Phase == PH_NONE)
@@ -334,6 +334,7 @@ public srv_scrim()
 	else if (equal(a, "warmup"))  admin_warmup("@HOST@")
 	else if (equal(a, "pause"))   request_pause(0, -1, "@HOST@")
 	else if (equal(a, "unpause")) do_unpause("@HOST@")
+	else if (equal(a, "timeout")) host_timeout()
 	else                          server_print("[Match] Unknown action.")
 	write_status()
 	return PLUGIN_HANDLED
@@ -1428,6 +1429,33 @@ public cmd_pause(id)
 	return PLUGIN_HANDLED
 }
 
+// The overlay's Timeout (gm_scrim timeout): the host's own team's tactical pause, one of theirs
+// (in a Career night the host's clan; anywhere else as if their captain said /pause)
+host_timeout()
+{
+	new host = 0
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_human(p) && !is_user_hltv(p))
+		{
+			host = p
+			break
+		}
+	if (!host)
+	{
+		server_print("[Match] Nobody to call it.")
+		return
+	}
+	new CsTeams:side = cs_get_user_team(host)
+	if (side != CS_TEAM_T && side != CS_TEAM_CT)
+	{
+		server_print("[Match] Join a team first.")
+		return
+	}
+	new name[32]
+	get_user_name(host, name, charsmax(name))
+	request_pause(host, team_of(side), name)
+}
+
 // team: 0/1 for a captain's tactical pause, -1 for an admin
 request_pause(id, team, const who[])
 {
@@ -1568,6 +1596,8 @@ public fw_spawn_post(id)
 {
 	if (!is_user_alive(id))
 		return
+	if (g_Lsc)
+		lsc_set_model(id)
 	if (g_Phase == PH_WARMUP)
 		cs_set_user_money(id, max(get_cvar_num("mp_maxmoney"), 16000), 0)
 	else if (g_Phase == PH_KNIFE || g_Phase == PH_VOTE)
@@ -1783,6 +1813,86 @@ write_status()
 // ---------------------------------------------------------------------------
 // A Career night (Loner-Strike's Career mode; the top of the file)
 // ---------------------------------------------------------------------------
+
+// ---- a Career clan's logo on its players (the Skin Studio's models) ---------------------------
+// career_match.ini "models0=<ct model>,<t model>" and "models1=...": the app writes them for a
+// clan whose logo goes on its players (Clan tab: logo on your players). Read here, before the
+// rest of the file, as models are precached only now; a model that isn't there, or an empty
+// name, is the game's own. Set on every spawn by the player's clan and side.
+new g_LscModel[2][2][32]
+
+public plugin_precache()
+{
+	new want[48]
+	get_localinfo("ls_career", want, charsmax(want))
+	if (!want[0])
+		return
+	new dir[128], path[192]
+	get_datadir(dir, charsmax(dir))
+	formatex(path, charsmax(path), "%s/gamemodes/career_match.ini", dir)
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new line[256], id[48], bool:ours = false
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		if (equal(line, "id=", 3))
+		{
+			copy(id, charsmax(id), line[3])
+			trim(id)
+			ours = equal(id, want) != 0
+		}
+		else if (equal(line, "models", 6) && (line[6] == '0' || line[6] == '1') && line[7] == '=')
+		{
+			new c = line[6] - '0', ct[32], t[32]
+			strtok(line[8], ct, charsmax(ct), t, charsmax(t), ',')
+			trim(ct)
+			trim(t)
+			copy(g_LscModel[c][0], charsmax(g_LscModel[][]), ct)
+			copy(g_LscModel[c][1], charsmax(g_LscModel[][]), t)
+		}
+	}
+	fclose(f)
+	for (new c = 0; c < 2; c++)
+		for (new s = 0; s < 2; s++)
+		{
+			new m[32]
+			copy(m, charsmax(m), g_LscModel[c][s])
+			g_LscModel[c][s][0] = 0
+			// (another night's file, or a name that isn't a plain model folder: stock)
+			if (!ours || !m[0] || !lsc_model_ok(m))
+				continue
+			formatex(path, charsmax(path), "models/player/%s/%s.mdl", m, m)
+			if (!file_exists(path))
+			{
+				log_amx("[Match] Career night: no %s, the game's own model instead", path)
+				continue
+			}
+			precache_model(path)
+			copy(g_LscModel[c][s], charsmax(g_LscModel[][]), m)
+		}
+}
+
+bool:lsc_model_ok(const m[])
+{
+	for (new i = 0; m[i]; i++)
+		if (!((m[i] >= 'a' && m[i] <= 'z') || (m[i] >= '0' && m[i] <= '9') || m[i] == '_'))
+			return false
+	return true
+}
+
+lsc_set_model(id)
+{
+	new CsTeams:team = cs_get_user_team(id)
+	if (team != CS_TEAM_CT && team != CS_TEAM_T)
+		return
+	new m[32]
+	copy(m, charsmax(m), g_LscModel[lsc_team_of(id)][team == CS_TEAM_CT ? 0 : 1])
+	if (m[0])
+		cs_set_user_model(id, m)
+}
 
 // career_match.ini, when the app started this game for it (+localinfo ls_career <id>):
 //   id=  kind=match|scrim  maxrounds=  playall=0|1  knife=0|1  overtime=0|1  side0=CT|T
@@ -2756,7 +2866,15 @@ lsc_write_json(const name[], bool:complete)
 	new cs[3][8]
 	parse(calls, cs[0], charsmax(cs[]), cs[1], charsmax(cs[]), cs[2], charsmax(cs[]))
 	fprintf(f, "],^"calls^":[%d,%d,%d", str_to_num(cs[0]), str_to_num(cs[1]), str_to_num(cs[2]))
-	fprintf(f, "],^"log^":[")
+	// for the overlay's Career tab: your side now, your clan's timeouts left, your side's plan (the brain's ls_plan_t/ct)
+	new CsTeams:ours = g_LscOf0 == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)
+	new plan[48], pesc[100]
+	new pp = get_cvar_pointer(ours == CS_TEAM_T ? "ls_plan_t" : "ls_plan_ct")
+	if (pp)
+		get_pcvar_string(pp, plan, charsmax(plan))
+	json_escape(plan, pesc, charsmax(pesc))
+	fprintf(f, "],^"side^":^"%s^",^"pauses^":%d,^"plan^":^"%s^"", ours == CS_TEAM_T ? "T" : "CT", g_PausesLeft[g_LscOf0], pesc)
+	fprintf(f, ",^"log^":[")
 	for (new r = 0; r < g_RN; r++)
 	{
 		new who[72]

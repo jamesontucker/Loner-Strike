@@ -573,7 +573,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .chip { border: 0; border-radius: 2px; padding: 4px 10px; font-size: 14px; font-weight: 600; background: var(--panel); color: var(--bone-dim); box-shadow: var(--raised); }
 .chip[aria-pressed="true"], .chip[aria-selected="true"] { color: var(--signal); background: var(--panel-2); }
 .maps.grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-.map-card { display: grid; gap: 2px; }
+.map-card { display: grid; gap: 2px; align-content: start; }
 .map-pic { position: relative; overflow: hidden; }
 .map-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .map-pic.radar img { object-fit: contain; filter: sepia(.4) saturate(.8); opacity: .8; }
@@ -1377,6 +1377,17 @@ a.btn.primary { color: var(--signal-ink); }
 .switch-mode .sheet-body > * { margin: 0; } /* the grid's gap spaces it */
 .switch-maps { max-height: 46vh; overflow: hidden auto; padding: 4px 2px; }
 .switch-maps:empty { display: none; }
+.switch-maps { display: grid; gap: 10px; align-content: start; }
+.maps-group { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--bone-dim); }
+.other-maps { opacity: .85; }
+/* the map list's switches (Show all maps, old zm_ escape maps) */
+.map-list-opts { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.map-opt { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--bone-dim); cursor: pointer; min-width: 0; }
+.map-opt > span { white-space: nowrap; }
+.map-picker-pop .map-list-opts { padding: 2px 4px; gap: 6px 14px; }
+/* "zm_ escape": an old escape map listed in Zombie Escape */
+.map-sub > .map-tag { margin-inline-start: 0; }
+.map-tag { display: inline-block; margin-inline-start: 6px; padding: 0 5px; border-radius: 2px; font-size: 11px; font-weight: 600; line-height: 16px; vertical-align: 1px; color: var(--bone-dim); background: var(--panel-2); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .fav-toggle { transition: none; } }
 
 /* ---- HLTV (views/Hltv.tsx) ------------------------------------------------------- */
@@ -2263,3 +2274,18 @@ html.overlay body { background: var(--bg); }
   font-family: var(--stencil); font-size: 14px; color: var(--bone);
 }
 .overlay-bar .btn { min-height: 0; height: 22px; padding: 0 10px; font-size: 16px; line-height: 1; }
+
+/* Bots > Habits: the bot spray pool (BotSprays.tsx) */
+.bot-sprays { margin-top: 12px; }
+.bot-sprays h4 { margin: 0 0 4px; }
+.bot-spray-grid { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.bot-spray { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; background: var(--panel-2); border: 1px solid var(--line); min-width: 0; }
+.bot-spray.off img, .bot-spray.off .bot-spray-name { opacity: 0.45; }
+.bot-spray img, .bot-spray-none { width: 64px; height: 64px; image-rendering: pixelated; background: repeating-conic-gradient(#5b5a52 0% 25%, #6a695f 0% 50%) 50% / 16px 16px; }
+.bot-spray-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bot-spray-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+/* the plan trail's switch (TrailSwitch.tsx): Career's Your role, and small in the overlay's bar */
+.trail-switch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.trail-switch .name { display: inline-flex; align-items: center; gap: 4px; }
+.trail-switch.compact { margin: 0 0 0 auto; gap: 6px; font-family: var(--text); font-size: 12px; cursor: default; }
+.trail-switch.compact .seg button { min-height: 0; height: 22px; padding: 0 8px; font-size: 12px; }

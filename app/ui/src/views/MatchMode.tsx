@@ -5,6 +5,8 @@ import { useNav } from "../store";
 import { openTab } from "./goto";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { fmtNumber, tr, useT, serverText } from "../i18n";
+import { ShareButton } from "../share/ShareButton";
+import { card } from "../share/cards";
 
 type Settings = {
   max_rounds: number;
@@ -391,6 +393,7 @@ function History({ matches }: { matches: Match[] }) {
                 <span className="muted">
                   {m.overtime ? tr("match:dateOvertime", { date: m.date }) : m.date}
                 </span>
+                <ShareButton card={() => matchCard(m, t)} />
               </div>
               <div className="match-history-teams">
                 <Side team={m.teams[0]} won={m.winner === 1} />
@@ -414,6 +417,18 @@ function teamName(name: string, t: (k: string, o?: Record<string, string | numbe
   const m = /^Team (.+)$/.exec(name);
   if (!m) return name;
   return /^\d+$/.test(m[1]) ? t("teamNumber", { n: Number(m[1]) }) : t("teamCaptain", { name: m[1] });
+}
+
+/** A match result card: the score, the map, both teams and who played (what the history shows). */
+function matchCard(m: Match, t: (k: string, o?: Record<string, string | number>) => string) {
+  return card("match", {
+    kicker: tr("share:match.kicker"),
+    map: m.map,
+    date: m.overtime ? tr("match:dateOvertime", { date: m.date }) : m.date,
+    mode: m.winner === 0 ? tr("share:match.draw") : undefined,
+    teams: m.teams.slice(0, 2).map((x) => ({ name: teamName(x.name, t), score: x.score, players: x.players })),
+    winner: (m.winner === 1 || m.winner === 2 ? m.winner : 0) as 0 | 1 | 2,
+  });
 }
 
 function Side({ team, won }: { team: Team; won: boolean }) {

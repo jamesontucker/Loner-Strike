@@ -1,0 +1,5 @@
+/* Glossary words (glossary.tsx): the mockup's .term */
+.gl-term { position: relative; display: inline; }
+.gl-word, .gl-word:hover, .gl-word:active { display: inline; background: none !important; box-shadow: none !important; border: 0; padding: 0; margin: 0; min-height: 0; font: inherit; color: inherit; text-align: inherit; text-decoration: underline dotted 1.5px; text-underline-offset: 3px; text-decoration-color: var(--signal); cursor: help; }
+.gl-word:hover { color: var(--signal); }
+.gl-pop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; width: max-content; max-width: min(320px, 80vw); padding: 8px 11px; background: var(--side, #353c2f); color: var(--bone); box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(0, 0, 0, .5); font: 500 14px/1.35 var(--text, inherit); text-decoration: none; white-space: normal; }

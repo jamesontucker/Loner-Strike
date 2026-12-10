@@ -1,0 +1,156 @@
+// The overlay window's panel (overlay.rs opens the app's page with ?overlay=1): OverlayPanel wired
+// to the game, with the same commands the Play, Bots and Maps pages and the quick bar send. During a
+// Career night (gm_scrim's lsc) it adds the Career tab from the career being played.
+import { useEffect, useState } from "react";
+import { getJson, postJson, targetKey, useActions } from "../../api";
+import { useGameState, useMaps } from "../../queries";
+import { botTarget, type Online } from "../../types";
+import { BOT_STYLES } from "../../games";
+import { modeName } from "../../gameText";
+import { useCommand, useToast } from "../../ui";
+import { useT, type T } from "../../i18n";
+import { CallBox } from "../career/parts";
+import { failed, type Fail, type Summary, type View } from "../career/types";
+import { OverlayPanel, type OvCareer, type OvModel } from "./OverlayPanel";
+
+/** The career being played tonight, while a Career night is on (asked every few seconds) */
+function useCareerNight(on: boolean) {
+  const [view, setView] = useState<View | null>(null);
+  useEffect(() => {
+    if (!on) return setView(null);
+    let stop = false;
+    const look = async () => {
+      try {
+        const list = await getJson<{ careers: Summary[] } | Fail>("/api/career");
+        if (failed(list) || stop) return;
+        let saved = "";
+        try {
+          saved = localStorage.getItem("ls.career") ?? "";
+        } catch {
+          /* private window */
+        }
+        // the one open in the app first, then the others
+        const ids = [...list.careers.map((c) => c.id)].sort((a, b) => Number(b === saved) - Number(a === saved));
+        for (const id of ids) {
+          const v = await getJson<View | Fail>(`/api/career/${encodeURIComponent(id)}`);
+          if (stop) return;
+          if (!failed(v) && v.career.nights.some((n) => n.state === "playing")) return setView(v);
+        }
+        setView(null);
+      } catch {
+        /* the app is away: try again */
+      }
+    };
+    void look();
+    const timer = setInterval(look, 3000);
+    return () => {
+      stop = true;
+      clearInterval(timer);
+    };
+  }, [on]);
+  return view;
+}
+
+/** What the Career tab shows, from a career's view */
+export function careerModel(v: View, t: T): OvCareer | null {
+  const c = v.career;
+  const n = c.nights.find((x) => x.state === "playing");
+  if (!n) return null;
+  const them = c.others.find((o) => o.id === n.vs) ?? { name: n.vs, tag: n.vs.toUpperCase() };
+  const live = v.live;
+  const caller = v.role?.caller && v.role.caller !== "you" ? c.players.find((p) => p.id === v.role!.caller)?.name ?? "" : "";
+  const name = (id: string) => c.others.find((o) => o.id === id)?.name ?? id;
+  const elsewhere = (c.league?.fixtures ?? [])
+    .filter((f) => f.week === c.week && f.a !== c.clan.id && f.b !== c.clan.id && (f.score || (f.so_far?.length ?? 0) > 0))
+    .map((f) => ({ a: name(f.a), b: name(f.b), score: f.score ?? (f.so_far ?? []).reduce<[number, number]>((s, r) => (r.w === 0 ? [s[0] + 1, s[1]] : r.w === 1 ? [s[0], s[1] + 1] : s), [0, 0]), bots: true }));
+  return {
+    us: c.clan,
+    them,
+    score: live?.score ?? [0, 0],
+    round: (live?.round ?? 0) + 1,
+    half: live?.overtime ? 3 : live?.half ?? 1,
+    side: live?.side,
+    caller,
+    plan: live?.plan?.replace(/^!/, ""),
+    pos: v.role?.pos ? t(`lineup.pos.${v.role.pos}`) : "",
+    pauses: typeof live?.pauses === "number" ? live.pauses : null,
+    elsewhere,
+    waiting: v.waiting,
+    map: n.map,
+  };
+}
+
+export default function LiveOverlay() {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { state, refresh } = useGameState();
+  const online = state?.online ? (state as Online) : null;
+  const maps = useMaps().data ?? [];
+  const run = useCommand(refresh);
+  const { run: once, busy } = useActions();
+  const tk = targetKey();
+  const st = online?.state;
+  const view = useCareerNight(!!st?.lsc);
+  const live = (cvar: string) => online?.settings.find((s) => s.cvar === cvar)?.value;
+  const diff = live("bot_difficulty");
+  const style = live("gm_botstyle");
+  const key = (k: string) => (k === "map" ? `maps:${tk}:change` : `overlay:${tk}:${k}`);
+  const me = online?.players.find((p) => p.host) ?? online?.players.find((p) => p.uid === online.me?.uid);
+
+  const m: OvModel = {
+    online: !!online,
+    mode: st ? modeName(online!.modes.find((x) => x.id === st.mode) ?? { id: st.mode }) : "",
+    modes: (online?.modes ?? []).map((x) => ({ id: x.id, name: modeName(x) })),
+    map: st?.map ?? "",
+    maps: maps.filter((x) => !x.hidden).map((x) => x.name),
+    nextmap: st?.nextmap ?? "",
+    difficulty: diff === undefined ? null : Number(diff),
+    bots: st ? botTarget(st) : 0,
+    maxBots: st ? Math.max(0, st.maxplayers - 1) : 0,
+    style: style ?? null,
+    styles: BOT_STYLES,
+    botList: (online?.players ?? []).filter((p) => p.bot).map((p) => ({ uid: p.uid, name: p.name, kills: p.frags })),
+    career: view && st?.lsc ? careerModel(view, t) : null,
+  };
+  const c = view?.career;
+
+  return (
+    <div className="ovwin">
+      {!online && <p className="ovwin-off">{t("overlay2.panel.noGame")}</p>}
+      <OverlayPanel
+        m={m}
+        a={{
+          busy: (k) => busy(key(k)),
+          mode: (id) => once(key("mode"), () => run("gm_mode", [id]), t("overlay2.saving")),
+          map: (name) => once(key("map"), () => run("gm_map", [name]), t("overlay2.saving")),
+          difficulty: (d) => once(key("diff"), () => run("gm_set", ["bot_difficulty", String(d)]), t("overlay2.saving")),
+          bots: (n) => once(key("bots"), () => run("gm_bots", ["count", String(n)]), t("overlay2.saving")),
+          style: (v) => once(key("style"), () => run("gm_set", ["gm_botstyle", v]), t("overlay2.saving")),
+          kick: (uid, name) =>
+            once(key(`kick:${uid}`), async () => {
+              const r = await postJson<{ ok?: boolean; error?: string }>("/api/admins/kick", { uid, reason: "" }).catch(() => ({ error: t("errors.unreachable") }));
+              if (r.error) toast(r.error, true);
+              else toast(t("overlay2.panel.kicked", { name }));
+              refresh();
+            }, t("overlay2.saving")),
+          order: (o) =>
+            once(key("order"), async () => {
+              if (!me) return toast(t("overlay2.panel.noGame"), true);
+              if (await run("gm_order", [String(me.uid), o], true)) toast(t("overlay2.panel.orderSent", { order: t(`overlay2.panel.orders.${o}`) }));
+            }, t("overlay2.saving")),
+          vote: () =>
+            once(key("vote"), async () => {
+              if (await run("gm_do", ["votemap"], true)) toast(t("overlay2.panel.voteStarted"));
+            }, t("overlay2.saving")),
+          timeout: () =>
+            once(key("timeout"), async () => {
+              const r = await postJson<{ ok?: boolean; error?: string }>("/api/scrim/action", { action: "timeout" }).catch(() => ({ error: t("errors.unreachable") }));
+              if (r.error) toast(r.error, true);
+              else toast(t("overlay2.panel.timeoutCalled"));
+            }, t("overlay2.saving")),
+        }}
+        callBox={view && c ? () => <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} /> : undefined}
+      />
+    </div>
+  );
+}

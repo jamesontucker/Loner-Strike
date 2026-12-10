@@ -23,13 +23,35 @@ pub const TRIAL: &str = "trial";
 pub const OWN: &str = "own";
 /// Players besides you a clan needs before its first night
 pub const NEED: usize = 4;
-/// Players besides you a clan can have (four start, one on the bench)
-pub const MAX: usize = 5;
+/// Players besides you a clan can have: eight members in all (you and four start, three on the
+/// bench; only five play a night, and a bench that rarely plays gets restless: more.rs)
+pub const MAX: usize = 7;
+/// A Custom world career may keep a bigger roster
+pub const MAX_CUSTOM: usize = 11;
+
+/// Players besides you this career's clan can have
+pub fn max(c: &Career) -> usize {
+    if super::budget::custom_world(c) {
+        MAX_CUSTOM
+    } else {
+        MAX
+    }
+}
+
+/// Whether the roster is full (signing, poaching and imports check it)
+pub fn full(c: &Career) -> bool {
+    signed(c) >= max(c)
+}
+
+pub fn full_msg(c: &Career) -> String {
+    crate::i18n::Msg::new("career.rosterFull", "Your roster is full: {{n}} members (five play, the rest on the bench).").arg("n", max(c) + 1).en()
+}
 /// A candidate's fee, when he asks for one
 pub const FEE: i32 = 15;
 
 /// Tag styles of the era (how the tag goes on a name)
-pub const TAG_STYLES: &[&str] = &["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
+/// (the Clan tab offers the first six, as the v5 mockup; "(tag)" stays for clans that have it)
+pub const TAG_STYLES: &[&str] = &["[tag]", "tag|", "-=tag=-", "tag.", "{tag}", "~tag~", "(tag)"];
 /// Home regions to pick from
 pub const REGIONS: &[&str] = &["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
 
@@ -214,7 +236,7 @@ pub fn fill_starters(c: &mut Career) {
 /// fresh people in #findclan, seeded by the season
 pub fn reopen(c: &mut Career) -> bool {
     c.players.retain(|p| p.clan != TRIAL);
-    if signed(c) >= MAX {
+    if full(c) {
         return false;
     }
     let batch = c.extra.get("tryoutBatch").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
@@ -243,8 +265,8 @@ pub fn report(c: &mut Career, who: &str) -> Result<(), String> {
 /// (one who only joins as a starter takes the place of the starter in the coldest form).
 pub fn sign(c: &mut Career, who: &str) -> Result<(), String> {
     let p = c.players.iter().find(|p| p.id == who && p.clan == TRIAL).cloned().ok_or_else(|| crate::i18n::Msg::new("career.noCandidate", "That player isn't trying out anymore.").en())?;
-    if signed(c) >= MAX {
-        return Err(crate::i18n::Msg::new("career.rosterFull", "Your roster is full: four starters and one on the bench.").en());
+    if full(c) {
+        return Err(full_msg(c));
     }
     let me = c.clan.id.clone();
     let cond = p.extra.get("cond").and_then(|v| v.as_str()).unwrap_or("").to_string();
@@ -409,6 +431,17 @@ mod tests {
         assert_eq!(c.players.iter().filter(|p| p.clan == OWN && !p.bench).count(), 4);
         assert!(!c.player("t7").unwrap().bench);
         assert_eq!(c.players.iter().filter(|p| p.clan == OWN && p.bench).count(), 1);
+        // eight members at most (you and seven): fill the bench, then it's full
+        let mut k = 0;
+        while !full(&c) {
+            k += 1;
+            let mut p = c.player("t7").unwrap().clone();
+            p.id = format!("filler{k}");
+            p.name = format!("filler{k}");
+            p.bench = true;
+            c.players.push(p);
+        }
+        assert_eq!(signed(&c), MAX);
         assert!(sign(&mut c, "t6").is_err(), "full");
     }
 
@@ -424,7 +457,7 @@ mod tests {
         c.night_mut(&id).unwrap().starts = 1;
         let n = c.night(&id).unwrap().clone();
         let d = out.join("tryout");
-        println!("{}", super::super::night::write_files(&d, &d.join("data"), &c, &n).unwrap());
+        println!("{}", super::super::night::write_files(None, &d, &d.join("data"), &c, &n).unwrap());
     }
 
     #[test]

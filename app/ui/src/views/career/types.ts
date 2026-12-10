@@ -1,4 +1,5 @@
 // What the app sends for Career (app/src-tauri/src/career/save.rs and mod.rs).
+import type { MoreView } from "./more/types";
 
 export type Stats = { aim: number; reflexes: number; nerve: number; teamwork: number; aggression: number; utility: number };
 export type Memory = { week: number; night: string; key: string; args: Record<string, unknown>; weight: number; count: number };
@@ -34,7 +35,7 @@ export type Player = {
   ringer?: string;
   satOut?: string;
 };
-export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[] };
+export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[]; /** the Clan tab's crest (art.tsx Logo) */ logo?: unknown; /** your clan's logo on your players' models on Career nights (clan.rs) */ logoOnPlayers?: boolean };
 export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };
 export type Round = { w: number; side: string; why: string; clutch: string; vs: number; buy?: [number, number]; you?: [number, string] | null; plans?: string[]; rec?: number[] };
 export type Kill = { round: number; t: number; by: string; of: string; at: [number, number, number]; fell: [number, number, number]; hs: boolean; gun: string };
@@ -65,7 +66,7 @@ export type Career = {
   /** your role (role.rs), as saved */
   role?: { kind?: string; pos?: string; caller?: string };
 };
-export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
+export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number]; /** (newer gm_scrim, for the overlay) your side now, your timeouts left, your side's plan ("!" first: one a person called) */ overtime?: number; side?: string; pauses?: number; plan?: string };
 /** The hidden server playing a skipped night (tools/health.rs progress) */
 export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
 /** Your game while a night is being played in it: the game itself running (hl.exe), seen since the start, seconds since the start */
@@ -84,13 +85,21 @@ export type Fate = { level: "relaxed" | "standard" | "hardcore"; levels: string[
 /** Pace (pace.rs): Real time's nights, counters and vacations */
 export type Clock = { pace: "own" | "realtime"; days: number[]; minute: number; now: number; openEarly: number; grace: number; asked: number; asks: number; vacationDays: number; vacationMax: number; vacations: { from: number; to: number }[]; lost: { season: string; year: number } | null; noShows: number; discord?: boolean };
 export type RoleView = { kind: string; pos: string; caller: string; kinds: string[]; positions: string[] };
-export type View = { career: Career; seed?: string; era?: { finale: boolean; legacy: (Memorial & { clan?: string }) | null; rounds: number; lastYear: number }; knows?: { plans: string[]; rows: { id: string; name: string; levels: number[] }[]; start: number }; styles?: string[]; role?: RoleView; rivals?: string; consequences?: Fate; clock?: Clock; takeover?: { goal: string | null; judged: { season: string; goal: string; met: boolean }[] | null } | null; talk?: boolean; recordings?: { keep: number; cap_mb: number; count: number; mb: number }; worlds?: { qualified: boolean; cost: number; pool: string[]; lan: Lan | null }; money?: Money; scout?: Scout | null; ladder?: { next: string | null; history: HistoryLine[]; divisions: string[] }; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
-export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number; consequences?: string; dead?: { how: string; season: string; year: number } | null; moved?: boolean; badgeLost?: boolean };
+export type View = { career: Career; /** the Career additions (more/types.ts) */ more?: MoreView; /** the clans whose crest picture is saved (clan.rs crests) */ crests?: string[]; seed?: string; era?: { finale: boolean; legacy: (Memorial & { clan?: string }) | null; rounds: number; lastYear: number }; knows?: { plans: string[]; rows: { id: string; name: string; levels: number[] }[]; start: number; /** the side each plan was run on (knows.rs sides) */ sides?: Record<string, "T" | "CT"> }; styles?: string[]; role?: RoleView; rivals?: string; consequences?: Fate; clock?: Clock; takeover?: { goal: string | null; judged: { season: string; goal: string; met: boolean }[] | null } | null; talk?: boolean; recordings?: { keep: number; cap_mb: number; count: number; mb: number }; worlds?: { qualified: boolean; cost: number; pool: string[]; lan: Lan | null }; money?: Money; scout?: Scout | null; ladder?: { next: string | null; history: HistoryLine[]; divisions: string[] }; tryouts?: { need: number; max: number; fee: number; signed: number; ready: boolean; tag: string } | null; table?: Row[] | null; league_sim?: Sim | null; levels?: string[]; you_pos: string; sim?: Sim | null; game?: GameNow | null; speed?: number; waiting: number; next: { id: string; home: string[]; away: string[]; you_play?: boolean } | null; live: Live | null };
+export type Summary = { id: string; name: string; clan: string; tag: string; game: string; year: number; season: string; week: number; played: number; nights: number; wins: number; losses: number; consequences?: string; dead?: { how: string; season: string; year: number } | null; moved?: boolean; badgeLost?: boolean; pace?: string; /** a Custom world (budget.rs): its badge shows everywhere */ custom?: boolean; card?: CareerCard };
+/** The Careers page's card for a career (mod.rs card()) */
+export type CareerCard = { league: { name: string; division: string } | null; place: number | null; clans: number; next: { kind: Night["kind"]; vs: string; map: string; at: number | null }[]; waiting: number; role: { kind: string; pos: string; caller: string }; seed: string; rivals: string; mb: number; keep: number; cap_mb: number; warnings: { key: string; args: Record<string, unknown> }[]; since: { season: string; year: number }; takeover: boolean; region: string };
 export type Fail = { ok: false; error: string };
 export const failed = (r: unknown): r is Fail => !!r && typeof r === "object" && "error" in r && !!(r as Fail).error;
 
 /** How many choices each event has (story.rs choices()) */
-export const CHOICES: Record<string, number> = { scrimStar: 2, scrimWorst: 3, move: 2, poach: 2, afterWin: 2, afterLoss: 3, rivalTaunt: 2, bench: 3, late: 2, cheat: 2, dues: 3, kid: 2, strat: 2, music: 2, tired: 2 };
+export const CHOICES: Record<string, number> = { scrimStar: 2, scrimWorst: 3, move: 2, poach: 2, afterWin: 2, afterLoss: 3, rivalTaunt: 2, bench: 3, late: 2, cheat: 2, dues: 3, kid: 2, strat: 2, music: 2, tired: 2, /* the Career additions' (more.rs; texts under more.events) */ pcBroke: 3, lifeAway: 2, claimDemo: 2, sponsorOffer: 2, poachOffer: 3, pickupFind: 2 };
+/** where a Locker room question's texts live: ours (the Career additions) under more.events */
+/** the Career additions' Locker room questions (more.rs ours): they never block a night */
+export const MORE_EVENTS = ["pcBroke", "lifeAway", "claimDemo", "sponsorOffer", "poachOffer", "pickupFind"];
+export const eventKey = (id: string) => (MORE_EVENTS.includes(id) ? `more.events.${id}` : `events.${id}`);
+/** someone in the Locker room waits for an answer that the night needs (not one of ours, which take their default) */
+export const oldWaiting = (c: Career) => Array.isArray(c.events) && c.events.some((e) => e.answer == null && !MORE_EVENTS.includes(e.id));
 
 /** The five numbers that are real bot settings today (night.rs): utility has no lever yet, so it isn't shown */
 export const STATS = ["aim", "reflexes", "nerve", "teamwork", "aggression"] as const;

@@ -8,6 +8,8 @@ const SETTINGS = [
   set("gm_botchat", "Typed chat", "0 1 2 3", "Off|Now and then|Normal|Chatty", "2"),
   set("gm_botchat_humans", "Bots answer your chat", "1 0", "On Off", "1"),
   set("gm_botchat_obey", "Bots follow orders", "0 1 2 3", "Rarely|Their own way|Mostly|Always", "2"),
+  set("bot_ls_plans", "Bots use tactics", "0 1 2", "Never|Sometimes|Always", "1"),
+  set("gm_trail", "Plan trail", "0 1", "Off|On", "1"),
   set("bot_defer_to_human", "Bots let you lead", "0 1", "Off On", "0"),
   set("gm_voice_heard", "Show what voice heard", "0 1", "Off On", "0"),
   set("gm_clans", "Clans", "0 1", "Off On", "0"),
@@ -32,7 +34,7 @@ export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; voice?: object; ai?: object; phone?: boolean; query?: string };
+export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; phone?: boolean; query?: string; players?: object[]; answers?: Record<string, unknown> };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -45,24 +47,41 @@ export async function open(page: Page, fake: Fake = {}) {
     if (post) fake.posts?.push([path, r.request().postDataJSON()]);
     if (fake.slow?.[path]) await new Promise((done) => setTimeout(done, fake.slow![path]));
     if (fake.failModes && path === "/api/app/start-options") return r.fulfill({ status: 500, body: "no" });
+    // (LS_MODEL_API: the game's own player models from a running tools dev server, `cargo test
+    // serve_tools_dev`, for Career's portraits and lineup in screenshots; without it they 404
+    // and the page draws its stand-ins)
+    if (path.startsWith("/api/tools/assets/model")) {
+      const api = process.env.LS_MODEL_API;
+      if (!api) return r.fulfill({ status: 404, body: "" });
+      const u = new URL(r.request().url());
+      try {
+        const res = await r.fetch({ url: api + u.pathname + u.search });
+        const body = await res.body();
+        return await r.fulfill({ status: res.status(), headers: res.headers(), body });
+      } catch {
+        // (the page or test moved on while the model was on its way)
+        return r.fulfill({ status: 404, body: "" }).catch(() => undefined);
+      }
+    }
     // (a spec's own answers first: Career's)
     const own = fake.handle?.(path, post, post ? r.request().postDataJSON() : null);
     if (own !== undefined) return r.fulfill({ json: own });
     const answer: Record<string, unknown> = {
       "/api/app": { version: "1.2.0", update: null, game: fake.noGame ? null : { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed }, bots: 9, lastmap: "de_dust2" },
-      "/api/state": fake.live ? { ...LIVE, state: { ...LIVE.state, ...(fake.state ?? {}) } } : { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: !!fake.game_open },
+      "/api/state": fake.live ? { ...LIVE, modes: fake.modes ?? MODES, players: fake.players ?? LIVE.players, state: { ...LIVE.state, ...(fake.state ?? {}) } } : { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: !!fake.game_open },
       "/api/setup/scan": { installs: [{ hl: "/fake", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: true, components: ["core"], foreign: false }] }], catalog: [], native_mac: false },
-      "/api/app/start-options": { mode: "classic", modes: MODES.map((m) => ({ ...m, settings: {} })) },
+      "/api/app/start-options": { mode: "classic", modes: (fake.modes ?? MODES).map((m) => ({ ...m, settings: {} })) },
       "/api/maps": fake.maps ?? [],
       "/api/app/launch": { ok: true },
       "/api/modes/csdm/maps": ["de_nuke"],
-      "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
+      "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: fake.modes ?? MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
       "/api/smartchat": fake.ai ?? ai(false),
       "/api/playvoice": fake.voice ?? voice(false),
       "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] },
       "/api/tools/community/library": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
       "/api/tools/community/origins": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
       "/api/servers": { servers: [] },
+      ...fake.answers,
     };
     return r.fulfill({ json: answer[path] ?? {} });
   });

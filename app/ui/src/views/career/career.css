@@ -1,5 +1,5 @@
 /* Career (views/career/Career.tsx): the app's olive panels, the mockup's layout (v5). */
-.career { max-width: 1180px; }
+.career { max-width: 1440px; }
 .career-sub { color: var(--bone-dim); margin: 2px 0 0; }
 .career-big { font-size: 17px; padding: 10px 22px; }
 .career-warn { color: var(--warn); }
@@ -14,15 +14,45 @@
 .career-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .career-head-name { flex: 1; min-width: 200px; }
 .career-head h1 { margin: 0; font-family: var(--stencil); font-size: 34px; line-height: 1.05; }
-.career-crest {
-  display: inline-grid; place-items: center; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 4px;
-  background: #24395c; color: var(--signal); font-weight: 700; font-size: 18px; box-shadow: var(--raised); flex: none;
-}
+.career-crest { display: block; flex: none; }
 .career-fund { display: flex; flex-direction: column; align-items: flex-end; background: var(--panel); box-shadow: var(--raised); padding: 6px 12px; border-radius: 3px; }
 .career-fund span { color: var(--bone-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
 .career-fund b { color: var(--signal); font-size: 20px; }
-.career-tabs { margin-bottom: 18px; }
-.career-tabs .count { margin-left: 6px; background: var(--signal); color: var(--signal-ink); border-radius: 8px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+/* the career's top bar (mockup v5 .top): switcher, rooms, season line, fund, Overlay, Settings */
+.career-top { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 16px; }
+.career-top button { font: 600 15px/1.2 var(--font, inherit); color: var(--bone); background: var(--panel); border: 0; border-radius: 0; box-shadow: var(--raised); padding: 9px 13px; cursor: pointer; text-align: left; }
+.career-top button:hover { background: var(--panel-2, var(--panel)); }
+.career-top button:active { box-shadow: var(--sunken); }
+.career-switch { display: flex; align-items: center; gap: 9px; padding: 5px 13px 5px 8px !important; }
+.career-switch b { display: block; font-size: 15px; line-height: 1.1; }
+.career-switch small { display: block; font-size: 13px; color: var(--bone-dim); font-weight: 500; }
+.career-tabs { display: flex; gap: 3px; }
+.career-tabs button { padding: 9px 16px; font-size: 16px; white-space: nowrap; }
+.career-tabs [aria-selected="true"] { background: var(--deep, #262b20); box-shadow: var(--sunken); color: var(--signal); }
+.career-tabs .count { background: var(--signal); color: var(--signal-ink); padding: 0 6px; margin-left: 7px; font-weight: 700; }
+.career-topstat { flex: 1 0 100%; display: flex; gap: 8px 18px; align-items: center; font-size: 15px; flex-wrap: wrap; justify-content: flex-end; }
+.career-season-line { color: var(--bone-dim); white-space: nowrap; }
+.career-season-line b { color: var(--bone); font-weight: 700; }
+.career-fund-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; padding: 7px 10px; background: var(--deep, #262b20); box-shadow: var(--sunken); }
+button.career-fund-chip { background: var(--deep, #262b20) !important; box-shadow: var(--sunken) !important; }
+.career-fund-chip b { color: var(--signal); }
+.career-fund-chip .q { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--panel); font-size: 11px; color: var(--bone); }
+.career-util { display: flex; gap: 3px; }
+.career-util button { font-size: 14px; }
+.career-util [aria-pressed="true"] { background: var(--deep, #262b20); box-shadow: var(--sunken); color: var(--signal); }
+.career-back { background: none; border: 0; color: var(--bone-dim); cursor: pointer; padding: 0 0 8px; font: inherit; font-size: 15px; }
+.career-back:hover { color: var(--bone); }
+.career-sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.career-fund-sheet { max-width: 900px; }
+@media (max-width: 700px) {
+  .career-tabs { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+  .career-tabs button { min-height: 44px; padding: 8px 6px; font-size: 15px; text-align: center; }
+  .career-topstat { justify-content: flex-start; gap: 8px; }
+  .career-season-line { white-space: normal; flex: 1 0 100%; }
+  .career-util { margin-left: auto; }
+  .career-switch { width: 100%; }
+  .career-util button, .career-fund-chip { min-height: 44px; }
+}
 
 /* the week's nights */
 .career-nights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
@@ -386,3 +416,24 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-why-answer h4 { margin: 0 0 6px; }
 .career-why-answer ul { margin: 0; padding-left: 18px; line-height: 1.55; }
 .career-why-said { font-style: italic; color: var(--bone); }
+.career-season-line .career-badge { margin-left: 8px; }
+/* a person's portrait (models.tsx), wherever it shows: the picture fills the box it's given */
+.career-portrait { display: inline-block; flex: none; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #4a5240, #23281c 75%); }
+.career-portrait img, .career-portrait svg { display: block; width: 100%; height: 100%; }
+/* a Custom world (budget.rs; mockup v6 18): the purple CUSTOM badge, on the top bar and the Careers list */
+.career-badge.custom, .rooms-bdg.custom { background: #5a3d6b; color: #e6d4f2; box-shadow: none; letter-spacing: .03em; }
+
+/* One heading face across Career (UX audit 2): the stencil display, as every tab's own headings.
+   The app-wide SectionHead and the Overlay page used the Counter-Strike logo face. */
+:root { --career-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; }
+.career-league .section-head h2 { font: 800 25px/1 var(--career-head); letter-spacing: .02em; text-transform: none; }
+
+/* Portraits: a soft pulse while drawing, the picture fades in (no grey stand-in figure) */
+.career-portrait[data-state="loading"] { animation: career-pulse 1.4s ease-in-out infinite; }
+.career-portrait[data-state="drawn"] img { animation: career-fade .35s ease-out; }
+@keyframes career-pulse { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+@keyframes career-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .career-portrait[data-state="loading"], .career-portrait[data-state="drawn"] img { animation: none; } }
+/* (on the first-time hero and the League stage the tile itself is see-through: nothing until drawn) */
+.rooms-first-art .career-portrait[data-state="loading"], .lg-stage .career-portrait[data-state="loading"], .rooms-first-art .career-portrait[data-state="none"], .lg-stage .career-portrait[data-state="none"] { background: none; animation: none; }
+.rooms-first-art .career-portrait[data-state="none"] svg, .lg-stage .career-portrait[data-state="none"] svg { display: none; }

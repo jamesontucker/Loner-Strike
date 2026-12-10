@@ -72,8 +72,9 @@ const DAMAGED = () => tr("assets:damagedModel");
 // (a model that isn't there or can't be read: the app's words, else DAMAGED)
 const fetchBin = (path: string, signal?: AbortSignal) => getBytes(path, signal, DAMAGED());
 
-export async function getModel(m: { folder: string; path: string }, signal?: AbortSignal): Promise<ModelBundle> {
-  const { header: h, get } = readLsmb(await fetchBin(`/api/tools/assets/model?${modelQuery(m)}`, signal), DAMAGED());
+/** `url`: another route that sends the same bundle (Skin Studio's base models). */
+export async function getModel(m: { folder: string; path: string }, signal?: AbortSignal, url?: string): Promise<ModelBundle> {
+  const { header: h, get } = readLsmb(await fetchBin(url ?? `/api/tools/assets/model?${modelQuery(m)}`, signal), DAMAGED());
   const f32 = (n: string) => {
     const a = get(n);
     if (!(a instanceof Float32Array)) throw new Error(DAMAGED());

@@ -24,6 +24,8 @@ import { CATEGORY_WORDS, KIND_WORDS, TEMPLATE_WORDS, typeSummary } from "./words
 import { shownAs } from "../../../gameText";
 import "./creatures.css";
 import { serverText, tr, Trans, type Vars } from "../../../i18n";
+import { ShareButton } from "../../../share/ShareButton";
+import { creatureCard } from "../../../share/creations";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const CreaturePreview = lazy(() => import("./CreaturePreview"));
@@ -461,6 +463,7 @@ export default function Creatures() {
           </section>
 
           <aside className="panel cs-side" aria-label={tx("preview")}>
+            {t && !placed && !inst && <div className="row cs-share"><ShareButton card={() => creatureCard(t, document.querySelector(".cs-side"))} /></div>}
             {(placed || inst || t) && previewLook?.model ? (
               <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3dView")}</p>}>
                 {inst ? (

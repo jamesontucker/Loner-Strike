@@ -7,6 +7,8 @@ mod app_api;
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
 mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
+#[cfg(test)]
+mod devupdates; // the integration harness's app API over a test game (serve_updates_dev)
 mod archive;
 mod caps; // [Caps]
 mod backup;
@@ -36,6 +38,7 @@ mod hltv;
 mod i18n; // messages the panel can translate (docs/TRANSLATING.md)
 mod lists;
 mod maps;
+mod zm_escape;
 mod mcp;
 mod mapcopy;
 mod modevote;
@@ -60,12 +63,14 @@ pub mod editor;
 mod tools;
 mod navpack;
 mod servercontent;
+mod botsprays;
 mod servers;
 mod webstatus;
 mod welcome;
 mod setup;
 mod setup_api;
 mod sharing;
+mod share; // share cards: pictures of matches, plays, Career moments and creations to post
 mod smartchat;
 mod saved;
 mod safety;

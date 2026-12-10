@@ -59,6 +59,15 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ls-intent-vk-linux
+          path: |
+            build/linux-vk/ls-intent-vk
+            build/linux-vk/ls-intent-vk.sha256
+          if-no-files-found: error
+          retention-days: 7
+
   build:
     needs: server-agent
     strategy:
@@ -71,9 +80,13 @@ jobs:
             extra_bins: ',"binaries/7zz"'
           - platform: windows-latest
             args: ""
+            # the order model's graphics card build (ls-intent with Vulkan)
+            extra_bins: ',"binaries/ls-intent-vk"'
           # the oldest Ubuntu runner: the AppImage runs on systems at least this new (glibc 2.35)
           - platform: ubuntu-22.04
             args: ""
+            # the order model's graphics card build (ls-intent with Vulkan)
+            extra_bins: ',"binaries/ls-intent-vk"'
     runs-on: ${{ matrix.platform }}
 
     steps:
@@ -139,6 +152,12 @@ jobs:
         with:
           name: ls-voice-linux
           path: app/src-tauri/resources/linux
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: matrix.platform == 'ubuntu-22.04'
+        with:
+          name: ls-intent-vk-linux
+          path: build/linux-vk
 
       - name: Check ls-voice and ls-intent (Linux)
         shell: bash
@@ -206,6 +225,10 @@ jobs:
             cp app/src-tauri/resources/linux/ls-$p/ls-$p "$B/ls-$p-x86_64-unknown-linux-gnu"
             chmod +x "$B/ls-$p-x86_64-unknown-linux-gnu"
           done
+          # (the order model's graphics card build, checked against its sha256)
+          ( cd build/linux-vk && sha256sum -c ls-intent-vk.sha256 )
+          cp build/linux-vk/ls-intent-vk "$B/ls-intent-vk-x86_64-unknown-linux-gnu"
+          chmod +x "$B/ls-intent-vk-x86_64-unknown-linux-gnu"
 
       - name: Get playit's agent (Windows)
         if: matrix.platform == 'windows-latest'
@@ -230,12 +253,30 @@ jobs:
           mkdir -p "$B"
           for p in voice intent; do
             cd "$GITHUB_WORKSPACE/app/$p-agent"
-            cargo build --release --locked --target aarch64-apple-darwin
-            cargo build --release --locked --target x86_64-apple-darwin
+            # (ls-intent puts the order model on a Mac's graphics with Metal: --gpu, the processor if that fails)
+            F=""; [ "$p" = intent ] && F="--features metal"
+            cargo build --release --locked --target aarch64-apple-darwin $F
+            cargo build --release --locked --target x86_64-apple-darwin $F
             cp target/aarch64-apple-darwin/release/ls-$p "$B/ls-$p-aarch64-apple-darwin"
             cp target/x86_64-apple-darwin/release/ls-$p "$B/ls-$p-x86_64-apple-darwin"
             lipo -create "$B/ls-$p-aarch64-apple-darwin" "$B/ls-$p-x86_64-apple-darwin" -output "$B/ls-$p-universal-apple-darwin"
           done
+
+      # LunarG's Vulkan SDK (glslc for ggml's shaders, the loader's import library) for ls-intent's
+      # graphics card build: pinned, its signature checked, installed silently with the default parts
+      - name: Vulkan SDK (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        run: |
+          $v = "1.4.363.1"
+          $exe = "$env:RUNNER_TEMP\vulkansdk.exe"
+          Invoke-WebRequest -UseBasicParsing "https://sdk.lunarg.com/sdk/download/$v/windows/vulkansdk-windows-X64-$v.exe" -OutFile $exe
+          $sig = Get-AuthenticodeSignature $exe
+          if ($sig.Status -ne "Valid" -or $sig.SignerCertificate.Subject -notmatch 'CN="LunarG, Inc\."') { throw "Vulkan SDK installer signature: $($sig.Status) $($sig.SignerCertificate.Subject)" }
+          & $exe --root "C:\VulkanSDK\$v" --accept-licenses --default-answer --confirm-command install | Out-Null
+          if (-not (Test-Path "C:\VulkanSDK\$v\Bin\glslc.exe")) { throw "Vulkan SDK didn't install" }
+          "VULKAN_SDK=C:\VulkanSDK\$v" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "C:\VulkanSDK\$v\Bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       # The C runtime is linked in (crt-static, and llama.cpp's own switch for it), so they run
       # without Microsoft's Visual C++ redistributable; checked below. CMake picks the runtime
@@ -257,12 +298,42 @@ jobs:
           ( cd app/voice-agent && CMAKE_C_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" cargo build --release --locked && cp target/release/ls-voice.exe ../src-tauri/binaries/ls-voice-x86_64-pc-windows-msvc.exe )
           ( cd app/intent-agent && cargo build --release --locked && cp target/release/ls-intent.exe ../src-tauri/binaries/ls-intent-x86_64-pc-windows-msvc.exe )
 
+      # The order model on the graphics card: a second ls-intent with Vulkan (the app picks it where Vulkan's
+      # loader, vulkan-1.dll, comes with the card's driver, and falls back to the processor one). Built with
+      # CMake's Ninja generator inside the MSVC environment: with Visual Studio's, MSBuild runs the steps of
+      # ggml's vulkan-shaders-gen ExternalProject in parallel and out of order (CMP0147's BuildInParallel;
+      # "not a CMake build directory", "cannot find the batch label specified - VCEnd") on a clean build.
+      # Its target directory is short: the nested vulkan-shaders-gen build passes Windows' 250-character
+      # limit for an object file's path under app\intent-agent\target-vk
+      - name: Build ls-intent with Vulkan (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          GGML_NATIVE: "OFF"
+          LLAMA_STATIC_CRT: "1"
+          CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded"
+          RUSTFLAGS: "-C target-feature=+crt-static"
+          CMAKE_GENERATOR: "Ninja"
+        run: |
+          $tools = "$env:RUNNER_TEMP\ninja"; New-Item -ItemType Directory -Force $tools | Out-Null
+          Invoke-WebRequest -UseBasicParsing https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip -OutFile "$tools\ninja-win.zip"
+          if ((Get-FileHash "$tools\ninja-win.zip" -Algorithm SHA256).Hash.ToLower() -ne "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65") { throw "ninja-win.zip sha256" }
+          Expand-Archive "$tools\ninja-win.zip" $tools -Force
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && set" | ForEach-Object { if ($_ -match "^([^=]+)=(.*)$") { Set-Item -Path "env:$($matches[1])" -Value $matches[2] } }
+          $env:PATH = "$tools;" + $env:PATH
+          Set-Location app/intent-agent
+          $env:CARGO_TARGET_DIR = "$env:RUNNER_TEMP\ivk"
+          cargo build --release --locked --features vulkan
+          if ($LASTEXITCODE -ne 0) { throw "ls-intent with Vulkan didn't build" }
+          Copy-Item "$env:RUNNER_TEMP\ivk\release\ls-intent.exe" ..\src-tauri\binaries\ls-intent-vk-x86_64-pc-windows-msvc.exe
+
       - name: Check ls-voice and ls-intent need no Visual C++ runtime (Windows)
         if: matrix.platform == 'windows-latest'
         shell: pwsh
         run: |
           $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
-          foreach ($p in "voice", "intent") {
+          foreach ($p in "voice", "intent", "intent-vk") {
             $deps = & $dumpbin /dependents "app\src-tauri\binaries\ls-$p-x86_64-pc-windows-msvc.exe" | Out-String
             Write-Output $deps
             if ($deps -match "(?i)msvcp|vcruntime|vcomp") { throw "ls-$p needs the Visual C++ runtime" }

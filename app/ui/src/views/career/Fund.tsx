@@ -1,0 +1,90 @@
+// The clan fund dialog (mockup v5 05-fund), opened from the top bar's fund chip: what's in it,
+// the last match week's ledger, what it pays for (the server and Vent, kept or dropped here),
+// and where more comes from.
+import { postJson, useActions } from "../../api";
+import { Trans, useT } from "../../i18n";
+import { useToast } from "../../ui";
+import { Term } from "./glossary";
+import { failed, type View } from "./types";
+import "./rooms.css";
+
+const money = (n: number) => (n < 0 ? `-$${-n}` : `$${n}`);
+
+export default function Fund({ view, setView, onClose }: { view: View; setView: (v: View) => void; onClose?: () => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const m = view.money!;
+  const last = m.ledger[m.ledger.length - 1];
+  const net = last ? last.lines.reduce((n, l) => n + l.amount, 0) : 0;
+  const set = (what: "server" | "vent", on: boolean) =>
+    run(`career:money:${c.id}:${what}`, async () => {
+      const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/money`, { what, on }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+      toast(t(`money.${on ? "kept" : "dropped"}.${what}`));
+    }, t("night.saving"));
+  const line = (key: string, count?: number, who?: string) => t(key, { count: count ?? 0, who: who ? t(`money.sponsors.${who}`) : "" });
+  return (
+    <section className="rooms-fund career-fund-panel" aria-labelledby="rooms-fund-title">
+      <h2 id="rooms-fund-title">{t("rooms.fund.title", { fund: money(c.fund) })}</h2>
+      {onClose && <button type="button" className="rooms-x" autoFocus aria-label={t("rooms.fund.close")} onClick={onClose}>✕</button>}
+      <p>{t("rooms.fund.intro")} {t("money.note", { chip: m.costs.chipIn })}</p>
+
+      <h3>{t("rooms.fund.thisWeek")}</h3>
+      {last ? (
+        <>
+          <table className="rooms-led" aria-label={t("money.lastWeek")}>
+            <tbody>
+              {last.lines.map((l, i) => {
+                const kind = l.amount > 0 ? "in" : l.amount < 0 ? "out" : "owes";
+                return (
+                  <tr key={i} className={l.amount < 0 ? "out" : l.amount > 0 ? "in" : "none"}>
+                    <td><span className={`rooms-lt ${kind}`}>{t(`rooms.fund.${kind}`)}</span></td>
+                    <td>{line(l.key, l.count, l.who)}{l.broke ? ` ${t("money.broke")}` : ""}</td>
+                    <td className="n">{l.amount > 0 ? `+$${l.amount}` : l.amount < 0 ? `−$${-l.amount}` : ""}</td>
+                  </tr>
+                );
+              })}
+              <tr className="tot">
+                <td />
+                <td>{t("rooms.fund.left")}</td>
+                <td className="n">{money(last.fund)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="rooms-small rooms-dim">{net < 0 ? t("rooms.fund.lasts", { count: Math.max(0, Math.floor(c.fund / -net)) }) : t("rooms.fund.grows")}</p>
+        </>
+      ) : (
+        <p className="rooms-small rooms-dim">{t("rooms.fund.noWeek")}</p>
+      )}
+
+      <h3>{t("rooms.fund.paysFor")}</h3>
+      <ul className="rooms-dots rooms-small">
+        {(["server", "vent"] as const).map((what) => (
+          <li key={what} className="rooms-fund-keep">
+            <span>
+              <Trans t={t} k={`rooms.fund.${what}`} vars={{ cost: m.costs[what] }} components={what === "server" ? { 0: <b />, 1: <Term k="scrim" /> } : { 0: <Term k="vent" /> }} />
+            </span>
+            <label className="rooms-keep">
+              <input type="checkbox" checked={m.keep[what]} disabled={busy(`career:money:${c.id}:${what}`)} onChange={(e) => set(what, e.target.checked)} aria-label={t(`money.items.${what}.name`, { cost: m.costs[what] })} />
+              {busy(`career:money:${c.id}:${what}`) ? (
+                <span role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>
+              ) : (
+                <span>{t("rooms.fund.keep")}</span>
+              )}
+            </label>
+          </li>
+        ))}
+        <li><Trans t={t} k="rooms.fund.entry" components={{ 0: <b /> }} /></li>
+        <li><Trans t={t} k="rooms.fund.lan" vars={{ cost: view.worlds?.cost ?? 160 }} components={{ 0: <b /> }} /></li>
+      </ul>
+
+      <h3>{t("rooms.fund.moreFrom")}</h3>
+      <p className="rooms-small">{t("rooms.fund.moreText")}</p>
+      {m.sponsor && <p className="rooms-small"><b>{t(`money.sponsors.${m.sponsor.who}`)}</b> {t("money.sponsorText", { pays: m.sponsor.pays })}</p>}
+      <p className="rooms-small rooms-warn">{t("rooms.fund.zero")}</p>
+    </section>
+  );
+}
