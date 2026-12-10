@@ -181,4 +181,17 @@ mod tests {
             }
         }
     }
+
+    /// (a tool, not a check: LS_ERA_DUMP=<dir> cargo test dump_levels -- --ignored writes every map's three versions)
+    #[test]
+    #[ignore]
+    fn dump_levels() {
+        let Ok(dir) = std::env::var("LS_ERA_DUMP") else { return };
+        for (map, _) in BOOKS {
+            for (suffix, level) in LEVELS {
+                std::fs::write(std::path::Path::new(&dir).join(format!("{map}.{suffix}.lsp")), level_text(map, *level).unwrap()).unwrap();
+            }
+        }
+    }
+
 }
