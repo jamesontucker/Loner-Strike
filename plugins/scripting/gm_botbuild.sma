@@ -3373,19 +3373,24 @@ adapt(Float:held, bool:won)
 	// (each step up the same size as the one down, a clear win either way the bigger: steps of different
 	// sizes settle where they balance, not at half - 0.65 down for a win against 1.15 up for a loss held
 	// aztec at about one win in four)
-	if (won && g_Left >= 3)
+	// (close rounds count too, a small step: a zombie win late in the fight and a builder win with one or
+	// two left changed nothing, and on street the late zombie wins outnumbered the narrow builder ones -
+	// it sat at one builder win in three)
+	new Float:step = won ? (g_Left >= 5 ? 1.4 : g_Left >= 3 ? 1.15 : 1.05) : (held < 90.0 ? 1.4 : held < 180.0 ? 1.15 : 1.05)
+	new tstep = won ? (g_Left >= 5 ? 8 : g_Left >= 3 ? 4 : 1) : (held < 90.0 ? 8 : held < 180.0 ? 4 : 1)
+	if (won)
 	{
 		if (d > 0.6)
-			to = d / floatpower(g_Left >= 5 ? 1.4 : 1.15, g)
+			to = d / floatpower(step, g)
 		else
-			tries = min(tries + max(1, floatround((g_Left >= 5 ? 8.0 : 4.0) * g)), 45)
+			tries = min(tries + max(1, floatround(float(tstep) * g)), 45)
 	}
-	else if (!won && held < 180.0)
+	else
 	{
 		if (tries > 4)
-			tries = max(tries - max(1, floatround((held < 90.0 ? 8.0 : 4.0) * g)), 4)
+			tries = max(tries - max(1, floatround(float(tstep) * g)), 4)
 		else
-			to = d * floatpower(held < 90.0 ? 1.4 : 1.15, g)
+			to = d * floatpower(step, g)
 	}
 	if (tries != was)
 	{
