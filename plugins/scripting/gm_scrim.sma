@@ -53,6 +53,7 @@
 #include <fun>
 #include <fakemeta>
 #include <hamsandwich>
+#include <ls_hudplan>
 
 #define PLUGIN  "Match mode"
 #define VERSION "1.0"
@@ -161,6 +162,9 @@ new bool:g_Ready[33], g_ReadyOrder[33], g_ReadyCount
 new g_Score[2], CsTeams:g_Side0, g_Rounds, g_Half, g_MaxRounds, bool:g_OtOn
 new bool:g_InOt, g_OtRound, g_OtBase[2], g_OtBlock
 new bool:g_RoundOver, bool:g_IgnoreEnd, bool:g_InFreeze, bool:g_AnnounceLive
+// Career game feel (gm_careerfeel): lo3 restarts still to come
+new g_Lo3Left, bool:g_FeelEnd
+#define TASK_LO3 7985
 new g_StartMoney[16], bool:g_MoneyChanged
 new g_Roster[2][MAX_ROSTER][32], g_RosterN[2]
 
@@ -760,6 +764,12 @@ knife_won(CsTeams:side)
 		voters++
 	}
 	msg(0, side == CS_TEAM_CT ? "SC_KNIFE_WON_CT" : "SC_KNIFE_WON_T")
+	if (feel_on())
+	{
+		new text[96]
+		formatex(text, charsmax(text), "%L", LANG_SERVER, side == CS_TEAM_CT ? "SC_HUD_KNIFE_CTS" : "SC_HUD_KNIFE_TS")
+		feel_hud(LSR_MATCH, LSP_HIGH, 0xFFDC50, voters ? 6.0 : 3.0, 2.0, text)
+	}
 	set_task(voters ? 15.0 : 3.0, "task_vote_end", TASK_VOTE)
 }
 
@@ -848,6 +858,12 @@ public task_vote_end()
 	close_vote()
 	new bool:sw = swap > stay
 	msg(0, sw ? "SC_SWITCH" : "SC_STAY")
+	// (the league's line: which clan won it and the side it plays first)
+	if (g_Lsc)
+	{
+		new CsTeams:plays = sw ? (g_VoteSide == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT) : g_VoteSide
+		feel_ask("feel_knife", lsc_side_of(0) == g_VoteSide ? 0 : 1, plays == CS_TEAM_T ? 1 : 2)
+	}
 	go_live(sw)
 }
 
@@ -885,8 +901,36 @@ go_live(bool:swap)
 	if (g_Lsc)
 		lsc_live()
 	g_IgnoreEnd = true
-	server_cmd("sv_restart 1")
 	msg(0, g_OtOn ? "SC_GOING_LIVE_OT" : "SC_GOING_LIVE", g_MaxRounds / 2 + 1, g_MaxRounds / 2)
+	// a Career night with the game feel: live on three restarts, like every league plugin
+	g_Lo3Left = feel_on() ? feel_ask("feel_lo3") : 0
+	if (g_Lo3Left > 1)
+	{
+		feel_ask("feel_lo3_step", 1)
+		server_cmd("sv_restart 1")
+		set_task(2.2, "task_lo3", TASK_LO3)
+		return
+	}
+	g_Lo3Left = 0
+	server_cmd("sv_restart 1")
+}
+
+public task_lo3()
+{
+	if (g_Phase != PH_LIVE || g_Lo3Left <= 1)
+		return
+	g_Lo3Left--
+	g_IgnoreEnd = true
+	feel_ask("feel_lo3_step", 4 - g_Lo3Left)
+	server_cmd("sv_restart 1")
+	if (g_Lo3Left > 1)
+		set_task(2.2, "task_lo3", TASK_LO3)
+}
+
+// a Career night with gm_careerfeel running: our HUD lines go through its queue (ls_hudplan.inc)
+bool:feel_on()
+{
+	return g_Lsc && feel_ask("feel_active") == 1
 }
 
 // Everyone on T goes CT and back, keeping a matching player model
@@ -962,14 +1006,24 @@ public ev_newround()
 			lsc_new_round()
 		// after the round's money is paid out
 		set_task(0.2, "task_bot_buy")
-		if (g_AnnounceLive)
+		if (g_AnnounceLive && g_Lo3Left > 1)
+		{
+			// (a restart of the three: the round that counts comes after the last)
+		}
+		else if (g_AnnounceLive)
 		{
 			g_AnnounceLive = false
-			// (a little higher than the game's own center messages)
-			set_hudmessage(80, 220, 120, -1.0, 0.24, 0, 0.0, 5.0, 0.2, 0.5, -1)
-			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_LIVE")
-			msg(0, "SC_LIVE")
+			g_Lo3Left = 0
+			if (!(feel_on() && feel_ask("feel_live")))
+			{
+				// (a little higher than the game's own center messages)
+				set_hudmessage(80, 220, 120, -1.0, 0.24, 0, 0.0, 5.0, 0.2, 0.5, -1)
+				ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_LIVE")
+				msg(0, "SC_LIVE")
+			}
 		}
+		if (g_Lsc && !g_AnnounceLive)
+			feel_round_now()
 		new line[32]
 		score_line(line, charsmax(line))
 		new round = g_Rounds + 1
@@ -1216,13 +1270,34 @@ public task_ot_start()
 	server_cmd("sv_restart 1")
 }
 
+// gm_careerfeel: a live round starts (your clan's score first, the rounds that win it now)
+feel_round_now()
+{
+	new s0 = lsc_score(0), s1 = lsc_score(1), need, ot = 0
+	if (!g_InOt)
+		need = g_LscAll ? 0 : g_MaxRounds / 2 + 1
+	else
+	{
+		new b0 = g_OtBase[g_LscOf0], b1 = g_OtBase[1 - g_LscOf0]
+		// (first to OT_HALF + 1 in the block: the match point is relative to its start)
+		need = max(b0, b1) + OT_HALF + 1
+		ot = g_OtRound == 0 ? 1 : 2
+	}
+	feel_ask("feel_round", g_Rounds + 1, s0, s1, need, ot, g_MaxRounds)
+}
+
 halftime()
 {
 	new line[32]
 	score_line(line, charsmax(line))
 	msg(0, "SC_HALFTIME", line)
-	set_hudmessage(255, 255, 255, -1.0, 0.3, 0, 0.0, 4.0, 0.2, 0.5, -1)
-	ShowSyncHudMsg(0, g_Hud, "Half-time^n%s", line)
+	new text[64]
+	formatex(text, charsmax(text), "Half-time^n%s", line)
+	if (!(feel_on() && feel_hud(LSR_MATCH, LSP_TOP, 0xFFFFFF, 4.0, 6.0, text)))
+	{
+		set_hudmessage(255, 255, 255, -1.0, 0.3, 0, 0.0, 4.0, 0.2, 0.5, -1)
+		ShowSyncHudMsg(0, g_Hud, "%s", text)
+	}
 	set_task(3.0, "task_halftime", TASK_NEXT)
 	return 0
 }
@@ -1297,11 +1372,18 @@ finish()
 	team_label(0, l0, charsmax(l0))
 	team_label(1, l1, charsmax(l1))
 	new a = g_Score[0], b = g_Score[1]
+	// a Career night with the game feel: it shows the end (ritual, trophy, report, goodbyes)
+	new bool:feel = g_Lsc && feel_on()
+	if (feel)
+		g_FeelEnd = feel_ask("feel_over", a == b ? -1 : ((a > b ? 0 : 1) == g_LscOf0 ? 0 : 1), lsc_score(0), lsc_score(1)) == 1
+	else
+		g_FeelEnd = false
 	set_hudmessage(255, 220, 80, -1.0, 0.28, 0, 0.0, 10.0, 0.2, 0.5, -1)
 	if (a == b)
 	{
 		msg(0, "SC_OVER_DRAW", a, b)
-		ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_DRAW", a, b)
+		if (!g_FeelEnd)
+			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_DRAW", a, b)
 	}
 	else
 	{
@@ -1310,12 +1392,14 @@ finish()
 		if (team_captain(w, cap, charsmax(cap)))
 		{
 			msg(0, "SC_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
-			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
+			if (!g_FeelEnd)
+				ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
 		}
 		else
 		{
 			msg(0, "SC_OVER_WIN_NUMBER", w + 1, max(a, b), min(a, b))
-			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_NUMBER", w + 1, max(a, b), min(a, b))
+			if (!g_FeelEnd)
+				ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_NUMBER", w + 1, max(a, b), min(a, b))
 		}
 	}
 	write_result(l0, l1)
@@ -1691,7 +1775,7 @@ public task_hud()
 				ShowSyncHudMsg(p, g_Hud, "%s", ls_cmd_text(p, "SC_HUD_WARMUP_WAIT", ready_count(), needed(), notready))
 		}
 	}
-	else if (g_Phase == PH_VOTE)
+	else if (g_Phase == PH_VOTE && !feel_on())
 	{
 		set_hudmessage(255, 220, 80, -1.0, 0.2, 0, 0.0, 1.1, 0.0, 0.0, -1)
 		ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, g_VoteSide == CS_TEAM_CT ? "SC_HUD_KNIFE_CTS" : "SC_HUD_KNIFE_TS")
@@ -2027,7 +2111,7 @@ lsc_begin()
 	// Misc Stats' pub announcements (its red "Prepare to FIGHT! Round 1" sat on top of the match's
 	// green "LIVE" at the start, both centered at 0.3; then its multi-kill and round lines) aren't
 	// for a clan match: off for the night (a map change brings it back)
-	if (is_plugin_loaded("miscstats.amxx", true) != -1)
+	if (is_plugin_loaded("miscstats.amxx", true) != -1 && !feel_ask("feel_quake"))
 		pause("ac", "miscstats.amxx")
 	// only the night's players: nobody from the quota
 	server_cmd("bot_kick")
@@ -2741,7 +2825,7 @@ lsc_wrap_up(CsTeams:won)
 			set_user_godmode(p, 1)
 			set_pev(p, pev_flags, pev(p, pev_flags) | FL_FROZEN)
 		}
-		if (!is_user_bot(p))
+		if (!is_user_bot(p) || g_FeelEnd)
 			continue
 		new CsTeams:t = cs_get_user_team(p)
 		new bool:winner = won != CS_TEAM_UNASSIGNED && t == won
@@ -2753,6 +2837,23 @@ lsc_wrap_up(CsTeams:won)
 		new Float:leave = winner ? 18.0 + float(h % 220) / 10.0 : 10.0 + float(h % 150) / 10.0
 		set_task(leave, "task_lsc_leave", TASK_LSC_LEAVE + p)
 	}
+}
+
+// gm_careerfeel had no goodbyes of its own for tonight: ours, as on any Career night
+public feel_leave_plain()
+{
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !is_user_bot(p))
+			continue
+		new bool:winner = g_LscWon != CS_TEAM_UNASSIGNED && cs_get_user_team(p) == g_LscWon
+		new h = lsc_hash(p)
+		if (h % 10 < 8)
+			set_task(1.5 + float(h % 60) / 10.0, "task_lsc_gg", TASK_LSC_GG + p)
+		new Float:leave = winner ? 18.0 + float(h % 220) / 10.0 : 10.0 + float(h % 150) / 10.0
+		set_task(leave, "task_lsc_leave", TASK_LSC_LEAVE + p)
+	}
+	return 1
 }
 
 lsc_hash(p)

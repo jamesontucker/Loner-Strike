@@ -31,8 +31,10 @@ final=0|1                        a final: the trophy if team0 (your clan) wins
 big=0|1                          a big match (derby, grudge, playoff, final, LAN): HLTV light shows
 tag=<league tag for chat>        "[Lonernet] Restart 1 of 3"
 season=<label>                   "Spring 2004"
-you=<the person's in-game name>
-; each feature: off | light | on (the Living world preset and the person's switches, resolved)
+you=<a person's in-game name>     repeated on co-op nights (up to 5); every human is "a person"
+; each feature: off | light | on | full (the Living world preset and the person's switches,
+; resolved; "full" = on plus what only the Full preset adds: clutch tension tick, LAN trophy
+; fireworks and confetti, full banter in leave lines, small milestone marks)
 ritual= report= leave= trophy= hltv= clutch= matchinfo= contracts= milestones= lan= quake= salty=
 mute=0|1                         mute all match sounds from extras
 report_url=<http://127.0.0.1:port/...>   the MOTD page (empty: the text version)
@@ -42,10 +44,11 @@ logo=<path in the game folder>   sprites/lonerstrike/career/logo_<n>.spr (made b
 banner=<spr path>                repeated, LAN only: event and sponsor banners (made by the app)
 spray=<spr path>                 LAN: the clan logo the bots spray (made by the app)
 hltv=<base>,<record>             the viewer model's base for tonight and the league record
-contract=<kind>|<target>|<who>|<text>|<done text>|<reward text>       at most 2
+contract=<kind>|<target>|<who>|<text>|<done text>|<reward text>       at most 2 per person (10)
 milestone=<who>|<kind>|<before>|<mark>|<title>|<sub>                   repeated
 leave=<bot>|<line>|<second line>|<quit message>                        the order they leave in
 dead=<bot>|<during>|<won>|<lost>                                       dead chat in a clutch
+site=<letter>|<x>|<y>|<z>                                              bomb site centers (siteheld)
 ```
 
 - **Contract kinds** (only what the plugin sees for sure): `opening` (your clan's opening kills; who
