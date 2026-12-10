@@ -15,6 +15,12 @@ book t gun name=Eco rush B
 book t gun name=Eco rush long
 book t slump name=Spread
 book t last name=2-3 split A
+book t pistol name=Bootman pistol fake to long A
+book t pistol name=3D pistol cat
+book t gun name=3D 1-3-1
+book t gun name=fnatic spread default
+book t gun name=SK default
+book t gun name=Save fake: fake A, plant B
 book ct mix
 book ct pistol name=CSS pistol 2-2-1
 book ct pistol name=compLexity pistol cat push
@@ -27,6 +33,12 @@ book ct gun name=compLexity default
 book ct gun name=compLexity aggressive mid
 book ct gun name=Eco stack B
 book ct slump name=compLexity default
+book ct pistol name=Rival pistol cat stack
+book ct pistol name=3D pistol 3-2
+book ct gun name=Chinese mid control
+book ct gun name=EG spawn hugging 2-1-2
+book ct gun name=Eco S.W.A.T.
+book ct gun name=Eco 2-3 catwalk
 plan t when=pistol often=often src=CSS era=all conf=well id=d2-t1 name=Pistol long A
 group 3 for=bomb name=Long
 stop -750 -790 127
@@ -594,3 +606,810 @@ post -700 2250 -114
 group 1 name=ssamba holds B
 stop -2050 2700 32 do=hold on=contact
 post -700 2250 -114
+plan t deadline=85 src=Rival era=2004 conf=well id=p5-d2-rival1 ref=GF-5861 name=Rival bait cat
+group 3 for=bomb name=Cat bait
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=hold for=6
+stop -250 450 0 do=wait until=60
+stop 100 1520 0 throw=flash,flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+post 1420 2450 73
+group 2 name=Double doors stack
+stop -750 -790 127
+stop -450 0 0
+stop -250 450 0 throw=smoke,flash
+stop -250 1350 16 do=hold until=60
+stop 100 1520 0
+stop 420 2050 -128
+post 330 1650 24
+post 420 2050 -128
+plan t deadline=80 often=rarely src=Rival era=2004 conf=well id=p5-d2-rival2 ref=GF-5861 name=Rival B tunnels creep
+group 2 name=Door smoke
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=45
+stop -1950 1800 8 throw=smoke
+stop -1100 2300 -24
+post -1100 2300 -24
+post -1450 2050 0
+group 3 for=bomb name=Creep
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=45
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+stop -2050 2700 32
+post -1600 2350 1
+post -2050 2700 32
+post -2016 1943 0
+plan t src=EG era=2004 conf=well id=p5-d2-eg ref=GF-5870 name=EG 2-2 start
+finish name=Verge: take B
+finish name=Verge: no pick, cat
+group 1 for=awp gun=awp name=Lari: AWP mid doors
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=45
+group 2 move=walk name=Kolach Tyndale: walk to B
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=45
+group 2 name=Stevenson Bechdholt: A side
+stop -650 -750 127
+stop -450 0 0 do=hold until=45
+stop -250 450 0
+plan t src=SK era=2004 conf=well id=p5-d2-sk ref=GF-5914 name=SK default
+finish name=SK: long A
+finish name=SK: 1-2-2
+group 1 name=B halls watch
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=45
+group 1 name=Mid spot
+stop -650 -750 127
+stop -450 0 0 do=hold until=45
+group 1 name=Cat watch
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=45
+group 2 name=Long distract
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0 do=hold until=45 throw=flash
+plan t often=never src=SK era=2004 conf=well id=p5-d2-sk-long ref=GF-5914 name=SK: long A
+group 4 for=bomb name=Long
+stop 650 700 0
+stop 800 800 0 do=wait throw=flash
+stop 1400 1550 2 throw=smoke,flash
+stop 1350 2250 2
+stop 1050 2500 96
+post 1420 2450 73
+post 1350 2250 2
+post 1050 2500 96
+post 1350 2850 127
+group 1 name=Cat
+stop -250 450 0
+stop 100 1520 0 do=wait
+stop 420 2050 -128
+stop 1050 2500 96
+post 420 2050 -128
+plan t often=never src=SK era=2004 conf=well id=p5-d2-sk-122 ref=GF-5914 name=SK: 1-2-2
+group 1 job=flank name=B snakes lower halls
+stop -1676 1032 32
+stop -927 1339 -112 do=hold until=75
+post -250 1350 16
+group 2 for=bomb name=Cat, bomb
+stop -250 450 0
+stop 100 1520 0 do=wait throw=he,flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+group 2 name=Long
+stop 650 700 0
+stop 800 800 0 do=wait throw=flash
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 1420 2450 73
+post 1350 2250 2
+plan t deadline=75 src=SK era=2004 conf=well id=p5-d2-sk-b ref=GF-5914 name=SK B all five
+group 3 for=bomb name=B halls
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8 do=wait throw=smoke,flash
+stop -1600 2350 1
+stop -2050 2700 32
+post -1600 2350 1
+post -2050 2700 32
+post -2016 1943 0
+group 2 name=Doors
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16
+stop -400 1665 -128 do=wait throw=flash
+stop -700 2250 -114
+stop -1100 2300 -24
+stop -1600 2350 1
+post -1100 2300 -24
+plan t deadline=80 often=often src=3D era=2005 conf=well id=p5-d2-3d1 ref=GF-29834 name=3D 1-3-1
+group 1 name=B fake, mid doors smoke
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 throw=flash
+stop -927 1339 -112
+stop -250 1350 16 do=hold until=70 throw=smoke
+post -250 1350 16
+group 2 for=bomb name=Cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=wait until=50 throw=flash,flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+group 1 name=Rambo: mid for rotators
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=hold until=75
+stop 420 2050 -128
+post 330 1650 24
+group 1 for=awp gun=awp name=Long dip AWP
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0
+stop 1435 420 -91 do=hold until=75
+post 1435 420 -91
+plan t deadline=80 src=3D era=2005 conf=well id=p5-d2-3d2 ref=GF-29834 name=3D fake B split to B
+group 1 name=B fake
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 throw=flash
+stop -1950 1300 32 do=hold until=40
+stop -1950 1800 8 do=wait
+stop -1600 2350 1
+post -2050 2700 32
+group 2 name=Mid smokes, fake doors split
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16 do=hold until=40 throw=smoke,smoke
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 1800 8 do=wait throw=flash
+stop -1600 2350 1
+post -2016 1943 0
+post -1450 2050 0
+group 2 for=bomb name=B halls, bomb
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=hold until=40
+stop -1950 1800 8 do=wait throw=flash
+stop -1600 2350 1
+stop -2050 2700 32
+post -1600 2350 1
+post -2050 2700 32
+plan t deadline=80 src=3D era=2005 conf=well id=p5-d2-3d4 ref=GF-29834 name=3D long A fake to B
+group 1 for=awp gun=awp name=shaG: long pit for rotators
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 throw=flash
+stop 1435 420 -91 do=hold until=85
+post 1435 420 -91
+group 1 name=Mid doors smoke
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16 do=wait until=50 throw=smoke
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 1800 8
+stop -1600 2350 1
+post -1450 2050 0
+group 3 for=bomb name=B
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=50
+stop -1950 1800 8 throw=smoke,flash
+stop -1600 2350 1
+stop -2050 2700 32
+post -1600 2350 1
+post -2050 2700 32
+post -2016 1943 0
+plan t when=pistol src=3D era=2005 conf=well id=p5-d2-3dp ref=GF-29834 name=3D pistol cat
+group 1 name=Rambo: B fake
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=35
+stop -927 1339 -112
+stop -250 1350 16
+stop 100 1520 0
+stop 420 2050 -128
+post 420 2050 -128
+group 1 name=Dominator: mid spot
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=35
+stop 100 1520 0
+stop 420 2050 -128
+stop 1050 2500 96
+post 1350 2250 2
+group 3 move=walk for=bomb name=Slow cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=wait until=35 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+post 1420 2450 73
+plan t src=fnatic era=2006 conf=well id=p5-d2-fn1 ref=GF-33376 name=fnatic spread default
+finish name=fnatic 5 long
+finish name=fnatic 4 mid, dsn backdoor B
+group 1 name=Archi: long
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0 do=hold until=45
+group 2 name=cArn dsn: B
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=45
+group 2 name=Tentpole f0rest: mid
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=45
+plan t deadline=75 src=fnatic era=2006 conf=well id=p5-d2-fn2 ref=GF-33376 name=fnatic 5 long
+group 1 name=Tentpole: mid watch, joins
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=35
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0
+stop 1400 1550 2
+stop 1350 2250 2
+post 1350 2250 2
+group 1 job=entry name=Archi: flash over the box
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait throw=flash,smoke
+stop 1400 1550 2 throw=flash
+stop 1350 2250 2
+stop 1050 2500 96
+post 1420 2450 73
+group 3 for=bomb name=Long
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait throw=smoke
+stop 1400 1550 2 throw=flash
+stop 1350 2250 2
+stop 1050 2500 96 throw=flash
+post 1050 2500 96
+post 1350 2850 127
+plan t deadline=78 src=fnatic era=2006 conf=well id=p5-d2-fn3 ref=GF-33376 name=fnatic 4 mid, dsn backdoor B
+group 4 for=bomb name=Mid
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16 do=wait until=50 throw=smoke
+stop -400 1665 -128 throw=flash,flash
+stop -700 2250 -114
+stop -1100 2300 -24
+stop -1600 2350 1
+post -1600 2350 1
+post -1100 2300 -24
+group 1 name=dsn: B halls
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=50
+stop -1950 1800 8
+stop -1600 2350 1
+post -2050 2700 32
+plan t when=pistol src=fnatic era=2006 conf=well id=p5-d2-fnp ref=GF-33376 name=fnatic pistol slow long
+group 3 move=walk for=bomb name=Long, rotate to cat
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=hold until=35
+stop 650 700 0
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=wait until=55 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+group 1 name=f0rest: flank
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=40
+stop -927 1339 -112
+stop -250 1350 16
+stop 100 1520 0 do=wait until=55
+stop 420 2050 -128
+post 330 1650 24
+group 1 name=Mid
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=40
+stop 100 1520 0 do=wait until=55
+stop 420 2050 -128
+post 1350 2250 2
+plan t deadline=75 src=WEW era=2005 conf=well id=p5-d2-wew ref=GF-6171 name=WEW 1-2-2 to 4 cat
+group 1 name=Long nades
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait until=45
+stop 1400 1550 2 throw=smoke,flash
+stop 1350 2250 2 throw=flash
+stop 1050 2500 96
+post 1350 2250 2
+group 2 for=bomb name=Mid to cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=wait until=45
+stop 100 1520 0 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+group 2 name=B show to cat
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=wait until=45
+stop -927 1339 -112
+stop -250 1350 16
+stop 100 1520 0 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 330 1650 24
+plan t deadline=75 src=GotFrag Midway era=2004 conf=common id=p5-d2-fake1 ref=GF-5621 name=Fake B, A via cat
+group 2 job=bait name=Sell B
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=40
+stop -1950 1800 8 do=hold for=8 throw=smoke,smoke,flash
+post -1950 1800 8
+group 3 move=walk for=bomb name=Cat sneak
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=wait until=40
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+post 1420 2450 73
+plan t when=broke buy=save src=GotFrag Midway era=2004 conf=common id=p5-d2-fake2 ref=GF-5621 name=Save fake: fake A, plant B
+group 4 job=bait name=Long impact
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait until=35 throw=flash,flash
+stop 1400 1550 2 do=hold for=8
+post 1400 1550 2
+group 1 for=bomb name=B sneak
+stop -650 -750 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8 do=wait until=35
+stop -1600 2350 1
+post -1600 2350 1
+plan t when=pistol src=Bootman era=2005 conf=common id=p6-d2-pistolfake ref=GF-29707 name=Bootman pistol fake to long A
+group 2 job=bait name=B: survive, force a rotate
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1 do=hold for=10
+stop -2050 2700 32
+post -2050 2700 32
+group 1 name=USP flash: mid then cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=30 throw=flash
+stop 100 1520 0
+stop 420 2050 -128
+post 420 2050 -128
+post 330 1650 24
+group 2 for=bomb name=Long creep
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait until=30
+stop 1100 750 0
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 330 1650 24
+post 420 2050 -128
+plan t deadline=78 often=rarely src=JMC era=2005 conf=well id=p6-d2-jmc ref=GF-31050 name=JMC 4 mid to B backdoor
+group 4 for=bomb name=Mid
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 throw=smoke
+stop -250 1350 16 do=wait throw=flash
+stop -400 1665 -128 throw=smoke,flash
+stop -700 2250 -114
+stop -1100 2300 -24
+stop -1600 2350 1
+post -1600 2350 1
+post -1100 2300 -24
+post -2050 2700 32
+group 1 name=B halls
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1800 8 do=wait
+stop -1600 2350 1
+post -2016 1943 0
+plan t src=compLexity era=2006 conf=well id=p6-d2-col name=coL spread default
+finish name=2-3 split A
+finish name=Verge: take B
+group 1 for=awp gun=awp name=fRoD: AWP mid
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=45
+group 2 name=tr1p Sunman: mid doors and cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=hold until=45
+group 1 for=lurk name=Storm: B flank
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=45
+group 1 name=Warden: long flank
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0 do=hold until=45
+plan t often=rarely src=Hacker.GM era=2006 conf=well id=p6-d2-hacker ref=GF-34657 name=Hacker: behind the cat push
+group 3 job=flank for=bomb name=Tunnels squeeze
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=wait until=35
+stop -927 1339 -112 throw=he
+stop -250 1350 16
+stop 100 1520 0 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 420 2050 -128
+post 1050 2500 96
+group 2 name=Long
+stop -650 -750 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=hold until=45
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 1420 2450 73
+post 1350 2250 2
+plan ct when=pistol src=Rival era=2004 conf=well id=p5-d2-rivalct1 ref=GF-5861 name=Rival pistol cat stack
+group 3 name=Cat stack
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact throw=flash
+post 420 2050 -128
+group 2 for=anchor name=B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1 do=hold on=contact
+post -1600 2350 1
+plan ct src=Rival era=2004 conf=well id=p5-d2-rivalct2 ref=GF-5861 name=Rival B pair, cat stack
+group 2 for=anchor name=hanes masternook: B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact throw=he,flash
+post -1600 2350 1
+group 2 name=exodus ph33r: cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact throw=flash
+post 420 2050 -128
+group 1 name=medias: spook long, spot from cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold until=20 throw=he
+stop 420 2050 -128 do=hold on=contact
+post 1050 2500 96
+plan ct src=EG era=2004 conf=well id=p5-d2-egct1 ref=GF-5870 name=EG spawn hugging 2-1-2
+if contact at=1050,2500,96 name=EG: A retake from spawn
+group 2 name=Spawn: watch long
+stop 0 2250 -128
+stop 600 2300 -97 do=hold on=contact
+post 600 2300 -97
+group 1 for=rotator name=Mid
+stop 0 2250 -128
+stop -450 1700 -128 do=hold on=contact
+group 2 for=anchor name=B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1 do=hold on=contact throw=flash
+post -1600 2350 1
+plan ct often=never src=EG era=2004 conf=well id=p5-d2-egrt ref=GF-5870 name=EG: A retake from spawn
+group 3 name=Through spawn, bounced flashes
+stop 0 2250 -128
+stop 600 2300 -97 do=wait throw=flash,flash
+stop 800 2650 96
+stop 1050 2500 96
+post 1050 2500 96
+group 2 name=Down cat
+stop -450 1700 -128
+stop 330 1650 24
+stop 420 2050 -128 do=wait throw=flash
+stop 1050 2500 96
+post 420 2050 -128
+plan ct src=EG era=2004 conf=well id=p5-d2-egct2 ref=GF-5870 name=EG B AWP, 3 cat
+group 1 for=awp gun=awp name=Lari: B platform AWP
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact
+post -1600 2350 1
+group 1 name=Kolach: B doors
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold on=contact throw=he
+post -1600 2350 1
+group 2 name=Cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact throw=flash
+post 420 2050 -128
+group 1 name=Top of cat, long watch
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128 do=hold on=contact throw=flash
+post 1050 2500 96
+plan ct src=SK era=2004 conf=well id=p5-d2-skct1 ref=GF-5914 name=SK B colt, A in the site
+group 1 name=Fisker: flash the tunnels
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -1950 1800 8 do=hold until=20 throw=flash
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact
+post -1600 2350 1
+group 1 name=Potti: window
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1200 2600 133 do=hold on=contact
+post -1600 2350 1
+group 2 name=Cat spot and flash
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128 do=hold on=contact throw=flash
+post 420 2050 -128
+group 1 name=Long from the site
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1050 2500 96
+stop 1350 2250 2 do=hold on=contact
+post 1420 2450 73
+plan ct often=rarely src=SK era=2004 conf=well id=p5-d2-skct2 ref=GF-5914 name=SK Titans
+group 1 for=awp gun=awp name=AWP: cat ramp, nades
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128 do=hold on=contact throw=he,flash
+post 420 2050 -128
+group 1 name=Long push, dip
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2
+stop 1420 1150 2 do=hold on=contact
+post 1350 2250 2
+group 1 name=Long push, back to mid
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold until=25
+stop 0 2250 -128
+stop -450 1700 -128 do=hold on=contact
+post -450 1700 -128
+group 2 for=anchor name=B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1 do=hold on=contact throw=flash
+post -1600 2350 1
+plan ct when=pistol src=3D era=2005 conf=well id=p5-d2-3dct1 ref=GF-29834 name=3D pistol 3-2
+group 1 name=Volcano: cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+group 2 name=Method Rambo: long
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold on=contact
+post 1350 2250 2
+group 1 name=shaG: mid
+stop 0 2250 -128
+stop -450 1700 -128 do=hold on=contact
+post -450 1700 -128
+group 1 for=anchor name=Dominator: B platform
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact
+post -1600 2350 1
+plan ct src=3D era=2005 conf=well id=p5-d2-3dct2 ref=GF-29834 name=3D B pair, solo cat
+group 1 for=awp gun=awp name=shaG: B AWP
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2050 2700 32 do=hold on=contact
+post -1600 2350 1
+group 1 name=Dominator: B, then close mid
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1 do=hold until=30 on=contact
+stop -450 1700 -128 do=hold on=contact
+post -450 1700 -128
+group 1 name=Volcano: solo cat pushed up
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24
+stop 100 1520 0 do=hold until=25 throw=flash
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+group 2 name=Method Rambo: A ramp, cat backup
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2 do=hold on=contact
+post 1050 2500 96
+plan ct src=fnatic era=2006 conf=well id=p5-d2-fnct ref=GF-33376 name=fnatic mid-heavy
+group 1 name=f0rest: cat
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+group 1 name=Archi: long from the ramp
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2 do=hold on=contact
+post 1050 2500 96
+group 2 for=awp name=dsn Tentpole: AWP mid, first rotator
+stop 0 2250 -128
+stop -450 1700 -128
+stop -400 1665 -128 do=hold on=contact
+post -450 1700 -128
+group 1 for=anchor need=1 name=cArn: hidden in B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2050 2700 32 do=hold on=contact
+post -1600 2350 1
+plan ct src=WEW era=2005 conf=well id=p5-d2-wewct ref=GF-6171 name=WEW passive, aggressive cat
+group 1 for=awp gun=awp name=Wilson: B AWP
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2050 2700 32 do=hold on=contact
+post -1600 2350 1
+group 1 name=Jout: B doors
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold on=contact
+post -1600 2350 1
+group 1 gun=awp name=Dias: AWP top of A
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1050 2500 96
+stop 1420 2450 73 do=hold on=contact
+post 1050 2500 96
+group 2 name=Habibi Loh: past the cat stairs
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24
+stop 100 1520 0 do=hold until=25 throw=flash
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+plan ct often=often src=wNv.GM era=2006 conf=well id=p6-d2-china ref=GF-34657 name=Chinese mid control
+group 2 name=Fast cat push
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24
+stop 100 1520 0 do=hold until=30 on=contact throw=flash
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+group 1 need=1 name=Best player: mid doors
+stop 0 2250 -128
+stop -450 1700 -128
+stop -400 1665 -128 do=hold on=contact
+post -450 1700 -128
+group 1 name=Long
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2 do=hold on=contact
+post 1050 2500 96
+group 1 for=anchor name=B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1 do=hold on=contact
+post -1600 2350 1
+plan ct often=rarely src=g3x era=2006 conf=well id=p6-d2-g3x name=g3x long and mid sandwich
+group 3 name=Long push
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold until=30 throw=flash
+stop 800 800 0
+stop 650 700 0 do=hold on=contact
+post 1400 1550 2
+group 2 name=Mid and cat push
+stop 0 2250 -128
+stop -450 1700 -128 do=hold until=35
+stop -400 1665 -128
+stop -250 1350 16
+stop 100 1520 0 do=hold on=contact throw=flash
+post 330 1650 24
+plan ct when=broke buy=save src=Rival era=2005 conf=common id=p6-d2-swat ref=GF-29671 name=Eco S.W.A.T.
+group 4 gun=save name=Cat four, HEs on the peek
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128
+stop 330 1650 24 do=hold until=25 on=contact throw=he
+stop 420 2050 -128 do=hold on=contact
+post 420 2050 -128
+group 1 gun=save name=Booster: long to T spawn, HE into B
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2
+stop 800 800 0
+stop 650 700 0
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 throw=he
+stop -1950 1800 8 do=hold on=contact
+post -1950 1800 8
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-d2-catwalk ref=GF-29671 name=Eco 2-3 catwalk
+group 3 gun=save name=Mid to cat, HEs
+stop 0 2250 -128
+stop -450 1700 -128 throw=smoke
+stop -400 1665 -128
+stop -250 1350 16
+stop 100 1520 0 throw=he
+stop 330 1650 24 do=hold on=contact
+post 420 2050 -128
+group 2 gun=save name=Long rush
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2
+stop 800 800 0
+stop 650 700 0 do=hold on=contact
+post 1400 1550 2
