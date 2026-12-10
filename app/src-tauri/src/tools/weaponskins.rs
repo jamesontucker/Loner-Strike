@@ -764,7 +764,8 @@ fn picture_cached(png: &str) -> Result<std::sync::Arc<goldsrc::decal::Picture>, 
     }
     let p = std::sync::Arc::new(goldsrc::decal::Picture::new(&decode_any_png(png)?));
     let mut c = CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if c.len() >= 24 {
+    // (8-bit pictures with their levels: under 6 MB each, 12 kept)
+    if c.len() >= 12 {
         c.remove(0);
     }
     c.push((key, p.clone()));
@@ -773,7 +774,7 @@ fn picture_cached(png: &str) -> Result<std::sync::Arc<goldsrc::decal::Picture>, 
 
 /// The stickers' overlays on a model, per texture (chrome textures get none: their look comes
 /// from the light, not their UVs).
-pub fn sticker_overlays(m: &mdl::Model, stickers: &[Sticker]) -> Vec<Option<goldsrc::decal::Overlay>> {
+pub fn sticker_overlays(m: &mdl::Model, stickers: &[Sticker]) -> Result<Vec<Option<goldsrc::decal::Overlay>>, String> {
     let sizes: Vec<(u32, u32)> = m.textures.iter().map(|t| (t.width, t.height)).collect();
     let mut out: Vec<Option<goldsrc::decal::Overlay>> = vec![None; sizes.len()];
     // stickers placed on different body numbers (rare): each group on its own triangles, in order
@@ -782,7 +783,7 @@ pub fn sticker_overlays(m: &mdl::Model, stickers: &[Sticker]) -> Vec<Option<gold
     for body in bodies {
         let tris: Vec<goldsrc::decal::Tri> = goldsrc::decal::mesh_tris(m, body).into_iter().filter(|t| m.textures[t.tex].flags & mdl::TEX_CHROME == 0).collect();
         let layers: Vec<goldsrc::decal::Layer> = stickers.iter().filter(|s| s.body == body).map(|s| goldsrc::decal::Layer { picture: &s.picture, place: s.place }).collect();
-        for (k, o) in goldsrc::decal::overlays(&tris, &sizes, &layers).into_iter().enumerate() {
+        for (k, o) in goldsrc::decal::overlays(&tris, &sizes, &layers)?.into_iter().enumerate() {
             let Some(o) = o else { continue };
             match &mut out[k] {
                 None => out[k] = Some(o),
@@ -798,7 +799,7 @@ pub fn sticker_overlays(m: &mdl::Model, stickers: &[Sticker]) -> Vec<Option<gold
             }
         }
     }
-    out
+    Ok(out)
 }
 
 /// One model of a skin made from `base` (the game's original file): its painted textures
@@ -841,7 +842,7 @@ fn build_loaded(l: Loaded, base: &Path, rel: &str, textures: &[&Value], stickers
         look.entry(at).or_insert(decode_png(t["png"].as_str().unwrap_or(""), w, h)?);
     }
     if !stickers.is_empty() {
-        for (k, o) in sticker_overlays(&l.model, stickers).into_iter().enumerate() {
+        for (k, o) in sticker_overlays(&l.model, stickers)?.into_iter().enumerate() {
             let Some(o) = o else { continue };
             let masked = l.model.textures[k].flags & mdl::TEX_MASKED != 0;
             let img = look.entry(k).or_insert_with(|| {
@@ -1577,7 +1578,7 @@ fn decals(g: &crate::game::Game, q: &DecalReq) -> Result<Value, String> {
     }
     let stickers: Vec<Sticker> = q.layers.iter().map(|l| check_layer(l).and_then(|l| sticker_of(&l))).collect::<Result<_, _>>()?;
     let mut tex = Vec::new();
-    for (k, o) in sticker_overlays(&m, &stickers).into_iter().enumerate() {
+    for (k, o) in sticker_overlays(&m, &stickers)?.into_iter().enumerate() {
         let Some(o) = o else { continue };
         let Some((x0, y0, x1, y1)) = o.bbox else { continue };
         let full = o.rgba();
@@ -1907,7 +1908,7 @@ mod tests {
         let pic = png_of(64, 32, [255, 255, 255, 255]);
         let l = json!({"kind": "image", "png": pic, "point": place.point, "normal": place.normal, "width": place.width, "height": place.width / 2.0});
         let st = vec![sticker_of(&check_layer(&l).unwrap()).unwrap()];
-        let ov = sticker_overlays(&m, &st);
+        let ov = sticker_overlays(&m, &st).unwrap();
         assert!(ov.iter().any(|o| o.is_some()), "the sticker landed");
         let mut skipped = Vec::new();
         let out = build_model_bytes(good.clone(), "models/w_ak47.mdl", &[], &st, true, &mut skipped).unwrap().unwrap();

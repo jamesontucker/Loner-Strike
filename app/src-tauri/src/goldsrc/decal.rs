@@ -182,17 +182,18 @@ impl Frame {
 /// A sticker's picture, premultiplied, with smaller copies (each half the last) so a big picture
 /// shrunk onto a few texels doesn't shimmer.
 pub struct Picture {
-    levels: Vec<(u32, u32, Vec<[f32; 4]>)>,
+    /// premultiplied 8-bit RGBA per level (a 1024² picture with its levels is under 6 MB)
+    levels: Vec<(u32, u32, Vec<[u8; 4]>)>,
 }
 
 impl Picture {
     pub fn new(img: &RgbaImage) -> Picture {
         let (w, h) = (img.width().max(1), img.height().max(1));
-        let base: Vec<[f32; 4]> = img
+        let base: Vec<[u8; 4]> = img
             .pixels()
             .map(|p| {
-                let a = p.0[3] as f32 / 255.0;
-                [p.0[0] as f32 / 255.0 * a, p.0[1] as f32 / 255.0 * a, p.0[2] as f32 / 255.0 * a, a]
+                let a = p.0[3] as u32;
+                [((p.0[0] as u32 * a + 127) / 255) as u8, ((p.0[1] as u32 * a + 127) / 255) as u8, ((p.0[2] as u32 * a + 127) / 255) as u8, p.0[3]]
             })
             .collect();
         let mut levels = vec![(w, h, base)];
@@ -202,18 +203,16 @@ impl Picture {
                 break;
             }
             let (nw, nh) = ((pw / 2).max(1), (ph / 2).max(1));
-            let mut next = vec![[0.0f32; 4]; (nw * nh) as usize];
+            let mut next = vec![[0u8; 4]; (nw * nh) as usize];
             for y in 0..nh {
                 for x in 0..nw {
-                    let mut acc = [0.0f32; 4];
-                    let mut n = 0.0;
+                    let mut acc = [0u32; 4];
                     for (dx, dy) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
                         let (sx, sy) = ((x * 2 + dx).min(pw - 1), (y * 2 + dy).min(ph - 1));
                         let s = prev[(sy * pw + sx) as usize];
-                        (0..4).for_each(|c| acc[c] += s[c]);
-                        n += 1.0;
+                        (0..4).for_each(|c| acc[c] += s[c] as u32);
                     }
-                    next[(y * nw + x) as usize] = acc.map(|v| v / n);
+                    next[(y * nw + x) as usize] = acc.map(|v| ((v + 2) / 4) as u8);
                 }
             }
             levels.push((nw, nh, next));
@@ -234,7 +233,7 @@ impl Picture {
         let (fx, fy) = (a * *w as f32 - 0.5, b * *h as f32 - 0.5);
         let (x0, y0) = (fx.floor(), fy.floor());
         let (tx, ty) = (fx - x0, fy - y0);
-        let at = |x: f32, y: f32| px[((y.clamp(0.0, *h as f32 - 1.0)) as u32 * w + (x.clamp(0.0, *w as f32 - 1.0)) as u32) as usize];
+        let at = |x: f32, y: f32| px[((y.clamp(0.0, *h as f32 - 1.0)) as u32 * w + (x.clamp(0.0, *w as f32 - 1.0)) as u32) as usize].map(|v| v as f32 / 255.0);
         let (p00, p10, p01, p11) = (at(x0, y0), at(x0 + 1.0, y0), at(x0, y0 + 1.0), at(x0 + 1.0, y0 + 1.0));
         std::array::from_fn(|c| (p00[c] * (1.0 - tx) + p10[c] * tx) * (1.0 - ty) + (p01[c] * (1.0 - tx) + p11[c] * tx) * ty)
     }
@@ -315,11 +314,18 @@ fn raster(uv: &[[f32; 2]; 3], w: u32, h: u32, budget: &mut u64, mut f: impl FnMu
 
 /// The faces a sticker paints: those turned towards it at least this much (cosine).
 const FACING: f32 = 0.2;
+/// Texels of all the textures one bake may paint (each painted texture takes its overlay and one
+/// working copy, 32 bytes a texel: 4M texels is 128 MB at most). Stock models use well under 2M.
+pub const MAX_OVERLAY_TEXELS: u64 = 4 << 20;
 
 /// The overlays of `layers` on a model's textures (`sizes`: each texture's width and height),
-/// None where nothing landed.
-pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Vec<Option<Overlay>> {
+/// None where nothing landed. Refused when the textures they land on are bigger in all than
+/// `MAX_OVERLAY_TEXELS` (a crafted model can't make a bake take gigabytes).
+pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Result<Vec<Option<Overlay>>, String> {
     let mut out: Vec<Option<Overlay>> = vec![None; sizes.len()];
+    // one working copy per texture, shared by the layers (cleared over what each painted)
+    let mut mine: Vec<Option<Overlay>> = vec![None; sizes.len()];
+    let mut taken: u64 = 0;
     let area: u64 = sizes.iter().map(|(w, h)| *w as u64 * *h as u64).sum();
     let mut budget = (area * VISITS_X).min(MAX_VISITS);
     for layer in layers {
@@ -330,7 +336,6 @@ pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Vec<Opt
         }
         let (pw, ph) = layer.picture.size();
         // this layer alone first (a texel two triangles share takes the stronger), then laid on
-        let mut mine: Vec<Option<Overlay>> = vec![None; sizes.len()];
         for t in tris {
             let Some(&(w, h)) = sizes.get(t.tex) else { continue };
             if dot(t.n, fr.f) < FACING {
@@ -349,7 +354,15 @@ pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Vec<Opt
                 continue;
             }
             let shrink = (px_area / uv_area).sqrt();
-            let ov = mine[t.tex].get_or_insert_with(|| Overlay::new(w, h));
+            if mine[t.tex].is_none() {
+                taken += w as u64 * h as u64;
+                if taken > MAX_OVERLAY_TEXELS {
+                    return Err("The stickers land on more texture than Skin Studio bakes at once (this model's textures are unusually big).".into());
+                }
+                mine[t.tex] = Some(Overlay::new(w, h));
+                out[t.tex] = Some(Overlay::new(w, h));
+            }
+            let Some(ov) = mine[t.tex].as_mut() else { continue };
             raster(&t.uv, w, h, &mut budget, |x, y, bc| {
                 let at = |k: usize| q[0][k] * bc[0] + q[1][k] * bc[1] + q[2][k] * bc[2];
                 let (mut a, b, d) = (at(0), at(1), at(2));
@@ -370,14 +383,14 @@ pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Vec<Opt
                 }
             });
         }
-        for (k, m) in mine.into_iter().enumerate() {
+        for (k, m) in mine.iter_mut().enumerate() {
             let Some(m) = m else { continue };
-            let Some((x0, y0, x1, y1)) = m.bbox else { continue };
-            let o = out[k].get_or_insert_with(|| Overlay::new(m.width, m.height));
+            let Some((x0, y0, x1, y1)) = m.bbox.take() else { continue };
+            let Some(o) = out[k].as_mut() else { continue };
             for y in y0..y1 {
                 for x in x0..x1 {
                     let i = (y * m.width + x) as usize;
-                    let s = m.px[i];
+                    let s = std::mem::replace(&mut m.px[i], [0.0; 4]);
                     if s[3] <= 0.0 {
                         continue;
                     }
@@ -386,6 +399,13 @@ pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Vec<Opt
                     o.grow(x, y);
                 }
             }
+        }
+    }
+    drop(mine);
+    // (textures a triangle reached but nothing painted)
+    for o in out.iter_mut() {
+        if o.as_ref().is_some_and(|o| o.bbox.is_none()) {
+            *o = None;
         }
     }
     // padding into the unused texels round what was painted (texture filtering reads them)
@@ -429,7 +449,7 @@ pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Vec<Opt
             }
         }
     }
-    out
+    Ok(out)
 }
 
 /// Which texels of texture `tex` some triangle uses.
@@ -552,7 +572,7 @@ mod tests {
         let tris = wall();
         let pic = Picture::new(&solid(16, 16, [255, 0, 0, 255]));
         let place = Place { point: [0.0, 0.0, 0.0], normal: [1.0, 0.0, 0.0], angle: 0.0, width: 8.0, height: 8.0, mirror: false, opacity: 1.0 };
-        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]);
+        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]).unwrap();
         let o = ov[0].as_ref().unwrap();
         let a = |x: u32, y: u32| o.px[(y * 64 + x) as usize][3];
         // 8 units wide on a 32-unit, 64-texel wall: 16 texels, centred on the seam (s = 32)
@@ -569,10 +589,10 @@ mod tests {
         let tris = wall();
         let pic = Picture::new(&solid(4, 4, [0, 255, 0, 255]));
         let place = Place { point: [0.0, 0.0, 0.0], normal: [-1.0, 0.0, 0.0], angle: 0.0, width: 8.0, height: 8.0, mirror: false, opacity: 1.0 };
-        assert!(overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }])[0].is_none());
+        assert!(overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]).unwrap()[0].is_none());
         // and a sticker held too far off the surface doesn't reach it
         let far = Place { point: [10.0, 0.0, 0.0], normal: [1.0, 0.0, 0.0], ..place };
-        assert!(overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place: far }])[0].is_none());
+        assert!(overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place: far }]).unwrap()[0].is_none());
     }
 
     /// Left/right, up/down and the mirror come out the right way round.
@@ -588,16 +608,16 @@ mod tests {
         }
         let pic = Picture::new(&img);
         let place = Place { point: [0.0, 0.0, 0.0], normal: [1.0, 0.0, 0.0], angle: 0.0, width: 16.0, height: 16.0, mirror: false, opacity: 1.0 };
-        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]);
+        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]).unwrap();
         let o = ov[0].as_ref().unwrap().rgba();
         // the wall's left (seen from the front) is the texture's left
         assert_eq!(o.get_pixel(20, 32).0, [255, 0, 0, 255]);
         assert_eq!(o.get_pixel(44, 32).0, [0, 0, 255, 255]);
-        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place: Place { mirror: true, ..place } }]);
+        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place: Place { mirror: true, ..place } }]).unwrap();
         let o = ov[0].as_ref().unwrap().rgba();
         assert_eq!(o.get_pixel(20, 32).0, [0, 0, 255, 255]);
         // turned upside down: left and right swap too
-        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place: Place { angle: 180.0, ..place } }]);
+        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place: Place { angle: 180.0, ..place } }]).unwrap();
         assert_eq!(ov[0].as_ref().unwrap().rgba().get_pixel(20, 32).0, [0, 0, 255, 255]);
     }
 
@@ -607,7 +627,7 @@ mod tests {
         let red = Picture::new(&solid(4, 4, [255, 0, 0, 255]));
         let white = Picture::new(&solid(4, 4, [255, 255, 255, 255]));
         let place = Place { point: [0.0, -8.0, 0.0], normal: [1.0, 0.0, 0.0], angle: 0.0, width: 8.0, height: 8.0, mirror: false, opacity: 1.0 };
-        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &red, place }, Layer { picture: &white, place: Place { opacity: 0.5, ..place } }]);
+        let ov = overlays(&tris, &[(64, 64)], &[Layer { picture: &red, place }, Layer { picture: &white, place: Place { opacity: 0.5, ..place } }]).unwrap();
         let o = ov[0].as_ref().unwrap();
         let mut base = solid(64, 64, [0, 0, 0, 255]);
         bake(&mut base, o, false);
@@ -622,7 +642,7 @@ mod tests {
         let tris = wall();
         let pic = Picture::new(&solid(4, 4, [255, 255, 0, 255]));
         let place = Place { point: [0.0, -8.0, 0.0], normal: [1.0, 0.0, 0.0], angle: 0.0, width: 8.0, height: 8.0, mirror: false, opacity: 1.0 };
-        let o = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]).remove(0).unwrap();
+        let o = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]).unwrap().remove(0).unwrap();
         let mut base = solid(64, 64, [10, 10, 10, 255]);
         base.put_pixel(16, 30, image::Rgba([0, 0, 0, 0]));
         bake(&mut base, &o, true);
@@ -637,7 +657,7 @@ mod tests {
         let tris: Vec<Tri> = wall().into_iter().filter(|t| t.uv.iter().all(|u| u[0] <= 32.0)).collect();
         let pic = Picture::new(&solid(4, 4, [255, 0, 0, 255]));
         let place = Place { point: [0.0, 0.0, 0.0], normal: [1.0, 0.0, 0.0], angle: 0.0, width: 8.0, height: 8.0, mirror: false, opacity: 1.0 };
-        let o = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]).remove(0).unwrap();
+        let o = overlays(&tris, &[(64, 64)], &[Layer { picture: &pic, place }]).unwrap().remove(0).unwrap();
         let a = |x: u32, y: u32| o.px[(y * 64 + x) as usize][3];
         assert!(a(31, 32) > 0.99);
         assert!(a(32, 32) > 0.99 && a(33, 32) > 0.99, "padded two texels into the unused side");
@@ -653,7 +673,7 @@ mod tests {
         }
         let pic = Picture::new(&img);
         let place = Place { point: [0.0, 0.0, 0.0], normal: [1.0, 0.0, 0.0], angle: 0.0, width: 8.0, height: 8.0, mirror: false, opacity: 1.0 };
-        let o = overlays(&wall(), &[(64, 64)], &[Layer { picture: &pic, place }]).remove(0).unwrap().rgba();
+        let o = overlays(&wall(), &[(64, 64)], &[Layer { picture: &pic, place }]).unwrap().remove(0).unwrap().rgba();
         for x in 26..38 {
             let v = o.get_pixel(x, 32).0[0] as i32;
             assert!((v - 128).abs() < 20, "texel {x} is {v}");
@@ -671,5 +691,30 @@ mod tests {
         let t = std::time::Instant::now();
         let _ = overlays(&tris, &[(2048, 2048)], &[Layer { picture: &pic, place }]);
         assert!(t.elapsed().as_secs() < 20);
+    }
+
+    /// Many stickers over many big textures: refused before it takes the memory, quickly; and a
+    /// big bake inside the limit keeps one working copy per texture, not one per sticker.
+    #[test]
+    fn many_layers_on_big_textures_stay_bounded() {
+        let p = |y: f32, z: f32| [0.0, y, z];
+        let tri = |tex: usize| Tri { tex, p: [p(-50.0, 50.0), p(-50.0, -50.0), p(50.0, -50.0)], uv: [[0.0, 0.0], [0.0, 2048.0], [2048.0, 2048.0]], n: [1.0, 0.0, 0.0] };
+        let tris: Vec<Tri> = (0..64).map(tri).collect();
+        let sizes = vec![(2048u32, 2048u32); 64];
+        let pic = Picture::new(&solid(64, 64, [255, 0, 0, 255]));
+        let place = Place { point: [0.0, -20.0, -20.0], normal: [1.0, 0.0, 0.0], angle: 0.0, width: 10.0, height: 10.0, mirror: false, opacity: 1.0 };
+        let layers: Vec<Layer> = (0..16).map(|i| Layer { picture: &pic, place: Place { angle: i as f32 * 20.0, ..place } }).collect();
+        let t = std::time::Instant::now();
+        assert!(overlays(&tris, &sizes, &layers).is_err(), "64 textures of 2048² are over the limit");
+        assert!(t.elapsed().as_secs() < 5, "refused quickly ({:?})", t.elapsed());
+        // one 2048² texture (4M texels, the limit): 16 stickers bake
+        let t = std::time::Instant::now();
+        let ov = overlays(&tris[..1], &sizes[..1], &layers).unwrap();
+        assert!(ov[0].is_some());
+        assert!(t.elapsed().as_secs() < 30, "{:?}", t.elapsed());
+        // a picture's levels are 8-bit: a 1024² picture is a few MB
+        let big = Picture::new(&solid(1024, 1024, [1, 2, 3, 255]));
+        let bytes: usize = big.levels.iter().map(|l| l.2.len() * 4).sum();
+        assert!(bytes < 6 << 20, "{bytes}");
     }
 }
