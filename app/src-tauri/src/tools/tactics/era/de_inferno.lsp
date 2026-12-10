@@ -2359,7 +2359,7 @@ stop 2500 1250 160
 stop 2250 1000 160
 stop 1800 300 160 do=hold on=contact
 post 1800 300 160
-group 1 for=rotator name=J.Gilbert: right mid, rotates to the halls
+group 1 for=rotator name=J.Gilbert: right mid, rotates to halls
 stop 2200 2450 80
 stop 2500 1250 160
 stop 2250 1000 160
