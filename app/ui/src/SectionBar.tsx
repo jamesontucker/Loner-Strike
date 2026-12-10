@@ -67,7 +67,8 @@ export function SectionBar({ label, sections, section, tab, onSection, onTab }: 
           );
         })}
       </div>
-      {open && !open.links && open.tabs.length > 0 && (
+      {/* (a section with one tab: the section is the page, no row under it) */}
+      {open && !open.links && open.tabs.length > 1 && (
         <div className="sec-tabs chips" id="sec-tabs" role="tablist" aria-label={open.label} onKeyDown={(e) => arrows(e, '[role="tab"]')}>
           {open.tabs.map((t) => (
             <button

@@ -1091,7 +1091,8 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .yg-card { display: grid; align-content: start; gap: 6px; }
 .yg-card h3 { margin: 0; }
 .yg-card p { margin: 0; }
-.yg-card .row { gap: 14px; flex-wrap: wrap; }
+.yg-card .row { gap: 6px 16px; flex-wrap: wrap; justify-content: flex-start; margin-top: 4px; }
+.your-game .server-top .side-dot { display: inline-block; vertical-align: middle; margin-inline-end: 4px; }
 .yg-lead { margin: 0 0 10px; }
 .yg-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
 .yg-link { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr) auto auto; align-items: center; gap: 4px 14px; width: 100%; padding: 10px 14px; border: 0; border-radius: 2px; background: var(--panel); box-shadow: var(--raised); color: var(--bone); text-align: start; font: inherit; cursor: pointer; }
