@@ -643,7 +643,7 @@ pub fn host_view(c: &Career) -> Value {
     let friends: Vec<Value> = link::mates(&c.id).iter().map(|m| {
         let p = player_of(c, &m.id);
         json!({"id": m.id, "name": m.name, "steam": !m.steam.is_empty(), "player": p.map(|p| card(c, p, true)), "seen": m.seen, "online": m.seen.is_some_and(|s| t <= s + 90), "officer": m.officer, "version": m.version, "added": m.added,
-            "ready": k.ready.as_ref().and_then(|r| r.answers.get(&m.id)), "measured": p.and_then(|p| k.measured.get(&p.id)).map(|x| json!({"level": x.level().map(|l| l.round()), "range": x.range().round(), "nights": x.nights.len()}))})
+            "ready": k.ready.as_ref().and_then(|r| r.answers.get(&m.id)), "avail": k.avail.get(&m.id), "measured": p.and_then(|p| k.measured.get(&p.id)).map(|x| json!({"level": x.level().map(|l| l.round()), "range": x.range().round(), "nights": x.nights.len()}))})
     }).collect();
     let invites: Vec<Value> = link::invites(&c.id).into_iter().map(|(id, exp)| json!({"id": id, "expires": exp})).collect();
     let (addresses, port) = crate::control::share_addresses();

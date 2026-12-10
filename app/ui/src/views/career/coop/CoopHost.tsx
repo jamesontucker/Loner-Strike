@@ -250,6 +250,7 @@ export function CoopTonight({ view, n, openTab }: { view: View; n: Night; setVie
       ) : !r ? (
         <>
           <p className="rooms-small">{t("tonight.startSub", { count: five.length })}</p>
+          {five.some((f) => f.avail?.[n.id]) && <p className="rooms-small" data-coop-avail-host>{five.filter((f) => f.avail?.[n.id]).map((f) => t("tonight.said", { name: f.player?.name ?? f.name, answer: t(`avail.${f.avail![n.id]}`) })).join(" · ")}</p>}
           <BusyButton className="btn primary" busy={busy("ready")} label={t("tonight.startReady")} busyLabel={t("saving")} onClick={() => act("ready", { do: "ready-start", night: n.id }, t("saving"))} />
         </>
       ) : (

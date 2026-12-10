@@ -139,7 +139,8 @@
     "start": "Start the co-op night ({{ready}} of {{count}} ready)",
     "starting": "Starting the night server…",
     "startNote": "The night runs on the hidden server; your game joins it, and so do your friends who answered Ready. Anyone not ready plays as a bot.",
-    "running": "The co-op night is on. Your game joins the night server; friends join from their apps."
+    "running": "The co-op night is on. Your game joins the night server; friends join from their apps.",
+    "said": "{{name}} said: {{answer}}"
   },
   "you": "You",
   "pos": {
