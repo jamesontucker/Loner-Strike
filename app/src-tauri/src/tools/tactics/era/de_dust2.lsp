@@ -8,19 +8,26 @@ book t gun name=compLexity default split
 book t gun name=SoA slow mid to A
 book t gun name=Verge: AWPs pick mid
 book t gun name=compLexity strat long take
-book t gun name=2-3 split A
-book t gun name=mousesports spread to mid and cat
 book t gun name=Eco rush B
 book t gun name=Eco rush long
 book t last name=2-3 split A
 book t pistol name=Bootman pistol fake to long A
 book t pistol name=3D pistol cat
-book t gun name=3D 1-3-1
-book t gun name=fnatic spread default
-book t gun name=SK default
 book t gun name=wNv diversion B to cat
-book t gun name=zEx 3 long rush
 book t gun name=zEx all cat rush
+book t gun name=Demo: mid to cat, A short
+book t gun name=Demo: mid to cat, A short
+book t gun name=Demo: mid to cat, A short
+book t gun name=Demo: B through the tunnels
+book t gun name=Demo: B through the tunnels
+book t gun name=Demo: B through the tunnels
+book t gun name=Demo: long A
+book t gun name=Demo: default, collapse A
+book t gun name=Demo: default, collapse A
+book t gun name=Demo: default, collapse B
+book t gun name=Demo: B rush
+book t gun name=Demo: B show, A short
+book t gun name=Demo: cat show, B
 book ct mix
 book ct pistol name=CSS pistol 2-2-1
 book ct pistol name=compLexity pistol cat push
@@ -34,6 +41,10 @@ book ct pistol name=3D pistol 3-2
 book ct gun name=EG spawn hugging 2-1-2
 book ct gun name=TEC default
 book ct gun name=Team9 conservative, B retake with five
+book ct gun name=Demo 3-0-2
+book ct gun name=Demo 3-0-2
+book ct gun name=Demo 2-1-2
+book ct gun name=3-1-1 A heavy
 plan t when=pistol often=often src=CSS era=all conf=well id=d2-t1 name=Pistol long A
 group 3 for=bomb name=Long
 stop -750 -790 127
@@ -84,12 +95,12 @@ stop 800 800 0 do=hold until=45
 stop 1400 1550 2
 stop 1350 2250 2
 post 1350 2250 2
-plan t deadline=75 src=compLexity era=2005-2007 conf=well id=d2-t3 name=compLexity default split
+plan t deadline=65 src=compLexity era=2005-2007 conf=well id=d2-t3 name=compLexity default split
 group 2 name=Tunnels
 stop -750 -790 127
 stop -1950 450 1
 stop -1676 1032 32
-stop -927 1339 -112 do=wait until=50
+stop -927 1339 -112 do=wait until=40
 stop -250 1350 16 throw=smoke,he
 stop 100 1520 0
 stop 420 2050 -128
@@ -108,16 +119,16 @@ group 1 for=lurk name=Long lurk
 stop -750 -790 127
 stop 450 0 0
 stop 650 700 0
-stop 800 800 0 do=hold until=55
+stop 800 800 0 do=hold until=42
 stop 1400 1550 2
 stop 1350 2250 2
 post 1350 2250 2
-plan t deadline=80 src=SoA era=2008 conf=well id=d2-t4 name=SoA slow mid to A
+plan t deadline=70 src=SoA era=2008 conf=well id=d2-t4 name=SoA slow mid to A
 group 1 name=Long
 stop -750 -790 127
 stop 450 0 0
 stop 650 700 0
-stop 800 800 0 do=hold until=55
+stop 800 800 0 do=hold until=46
 stop 100 1520 0
 stop 420 2050 -128 throw=he
 stop 1050 2500 96
@@ -125,7 +136,7 @@ post 1420 2450 73
 group 2 for=bomb name=Mid
 stop -650 -750 127
 stop -450 0 0
-stop -250 450 0 do=wait until=50
+stop -250 450 0 do=wait until=44
 stop 100 1520 0 do=wait throw=smoke,flash
 stop 420 2050 -128 throw=flash
 stop 1050 2500 96
@@ -193,12 +204,12 @@ group 1 name=Lower B
 stop -1676 1032 32
 stop -927 1339 -112 do=hold until=70
 post -250 1350 16
-plan t deadline=70 src=CSS era=all conf=well id=d2-t6 name=compLexity strat long take
+plan t deadline=65 src=CSS era=all conf=well id=d2-t6 name=compLexity strat long take
 group 1 for=lurk name=B lurk
 stop -750 -790 127
 stop -1950 450 1
 stop -1676 1032 32
-stop -927 1339 -112 do=hold until=65
+stop -927 1339 -112 do=hold until=55
 post -250 1350 16
 group 1 for=awp gun=awp name=Mid AWP
 stop -650 -750 127
@@ -213,7 +224,7 @@ stop -750 -790 127
 stop 450 0 0
 stop 650 700 0
 stop 800 800 0 do=wait
-stop 1435 420 -91 do=hold until=60
+stop 1435 420 -91 do=hold until=50
 post 1435 420 -91
 group 2 for=bomb name=Long
 stop -750 -790 127
@@ -2098,3 +2109,253 @@ stop 0 2250 -128 throw=flash
 stop 600 2300 -97
 stop 1350 2250 2 do=hold on=contact
 post 1050 2500 96
+plan t deadline=65 src=demos-2008 era=all conf=well id=demo-dust2-1 name=Demo: mid to cat, A short
+group 4 for=bomb name=Mid to cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16
+stop 100 1520 0 do=wait until=38 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+post 1420 2450 73
+group 1 name=Lower tunnels to cat
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -927 1339 -112 do=hold until=28
+stop -250 1350 16
+stop 100 1520 0 do=wait
+stop 420 2050 -128
+stop 1050 2500 96
+post 420 2050 -128
+plan t deadline=60 src=demos-2008 era=all conf=well id=demo-dust2-2 name=Demo: B through the tunnels
+group 3 for=bomb name=Tunnels
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=33
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+post -1600 2350 1
+post -2050 2700 32
+post -2016 1943 0
+group 1 name=Second wave
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait
+stop -1950 1800 8
+stop -2016 1943 0
+post -2016 1943 0
+group 1 name=Lower: cut the mid rotation
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=18
+stop -250 1350 16
+stop -927 1339 -112 do=hold until=40
+stop -1676 1032 32
+stop -1950 1300 32
+stop -1950 1800 8
+stop -1600 2350 1
+post -1950 1800 8
+plan t deadline=55 src=demos-2008 era=all conf=well id=demo-dust2-3 name=Demo: long A
+group 4 for=bomb name=Long
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait until=24 throw=flash
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 1420 2450 73
+post 1350 2250 2
+post 1050 2500 96
+group 1 name=Short: hold cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop 100 1520 0 do=hold until=36
+stop 420 2050 -128
+stop 1050 2500 96
+post 420 2050 -128
+plan t deadline=65 src=demos-2008 era=all conf=well id=demo-dust2-4 name=Demo: default, collapse A
+group 2 name=Long
+stop -750 -790 127
+stop 450 0 0
+stop 650 700 0
+stop 800 800 0 do=wait until=38 throw=flash
+stop 1400 1550 2
+stop 1350 2250 2
+stop 1050 2500 96
+post 1420 2450 73
+post 1350 2250 2
+group 2 for=bomb name=Mid
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16
+stop 100 1520 0 do=wait until=38 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 420 2050 -128
+group 1 name=B show, then lower
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=22
+stop -927 1339 -112
+stop -250 1350 16
+stop 100 1520 0 do=wait
+stop 420 2050 -128
+post 420 2050 -128
+plan t deadline=62 src=demos-2008 era=all conf=well id=demo-dust2-5 name=Demo: default, collapse B
+group 2 name=Mid, back through lower
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=18
+stop -250 1350 16
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=36
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+post -2050 2700 32
+post -2016 1943 0
+group 2 for=bomb name=Tunnels
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32 do=hold until=20
+stop -1950 1300 32 do=wait until=36
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+post -1600 2350 1
+post -2050 2700 32
+group 1 name=Lower: cut the mid rotation
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0 do=hold until=25
+stop -250 1350 16
+stop -927 1339 -112 do=hold until=45
+stop -1676 1032 32
+stop -1950 1800 8
+post -1950 1800 8
+plan t deadline=30 src=demos-2008 era=all conf=well id=demo-dust2-6 name=Demo: B rush
+group 5 for=bomb name=Everyone
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait throw=flash
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+post -1600 2350 1
+post -2050 2700 32
+post -2016 1943 0
+post -1950 1800 8
+plan t deadline=68 src=demos-2008 era=all conf=well id=demo-dust2-7 name=Demo: B show, A short
+group 2 job=bait name=B fake, back to cat
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 throw=he
+stop -1950 1800 8 do=hold for=4
+stop -1676 1032 32
+stop -927 1339 -112
+stop -250 1350 16
+stop 100 1520 0 do=wait until=46
+stop 420 2050 -128
+stop 1050 2500 96
+post 420 2050 -128
+group 3 for=bomb name=Mid to cat
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16
+stop 100 1520 0 do=wait until=46 throw=flash
+stop 420 2050 -128
+stop 1050 2500 96
+post 1050 2500 96
+post 1420 2450 73
+post 420 2050 -128
+plan t deadline=66 src=demos-2008 era=all conf=well id=demo-dust2-8 name=Demo: cat show, B
+group 2 job=bait name=Cat show, back through lower
+stop -650 -750 127
+stop -450 0 0
+stop -250 450 0
+stop -250 1350 16 throw=flash
+stop 100 1520 0 do=hold until=24
+stop -250 1350 16
+stop -927 1339 -112
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=42
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+post -2050 2700 32
+group 3 for=bomb name=Tunnels
+stop -750 -790 127
+stop -1950 450 1
+stop -1676 1032 32
+stop -1950 1300 32 do=wait until=42
+stop -1950 1800 8 throw=flash
+stop -1600 2350 1
+post -1600 2350 1
+post -2016 1943 0
+post -2050 2700 32
+plan ct often=often src=demos-2008 era=all conf=well id=demo-dust2-c1 name=Demo 3-0-2
+group 1 name=Long: HE down long
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2
+stop 1420 1150 2 do=hold throw=he
+post 1350 2250 2
+group 1 name=A ramp
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2 do=hold on=contact throw=flash
+post 1050 2500 96
+group 1 name=Short
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128 do=hold on=contact throw=flash
+post 420 2050 -128
+group 1 name=B doors: smoke the tunnel
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold throw=smoke
+post -1100 2300 -24
+group 1 for=anchor name=Back of B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2050 2700 32 do=hold on=contact throw=flash
+post -1600 2350 1
+plan ct src=demos-2008 era=all conf=well id=demo-dust2-c2 name=Demo 2-1-2
+group 1 name=Long corner: HE
+stop 0 2250 -128
+stop 600 2300 -97
+stop 1350 2250 2
+stop 1400 1550 2 do=hold throw=he
+post 1350 2250 2
+group 1 name=Short
+stop 0 2250 -128
+stop 600 2300 -97
+stop 420 2050 -128 do=hold on=contact throw=flash
+post 420 2050 -128
+group 1 for=rotator name=Mid doors
+stop 0 2250 -128
+stop -450 1700 -128 do=hold on=contact
+post -450 1700 -128
+group 1 name=B doors: smoke the tunnel
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold throw=smoke
+post -1100 2300 -24
+group 1 for=anchor name=Back of B
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1600 2350 1
+stop -2050 2700 32 do=hold on=contact throw=flash
+post -1600 2350 1
