@@ -121,7 +121,8 @@ new g_Seq
 new Float:g_RegBusy[4], Float:g_RegBox[4][4]
 new Float:g_OccUntil[MAXP][13]   // [0] everyone, [id] one player
 new Float:g_RegY[4]
-new g_SyncCorner
+new g_SyncCorner, g_SyncTop[2]
+new g_TopReg = -1, g_TopPrio, g_TopLines, Float:g_TopUntil, g_TopRgb[3], g_TopText[3][TXT]
 new g_CornerText[MAXP][256]
 
 // ---- the match ---------------------------------------------------------------------------------
@@ -203,6 +204,8 @@ public plugin_init()
 		return
 	register_dictionary("loner.txt")
 	g_SyncCorner = CreateHudSyncObj()
+	g_SyncTop[0] = CreateHudSyncObj()
+	g_SyncTop[1] = CreateHudSyncObj()
 	for (new r = 0; r < LSR_COUNT; r++)
 		g_RegY[r] = LSR_Y[r]
 	// pub nights with Quake sounds: miscstats keeps its rows, our MATCH lines go up into BANNER
@@ -822,6 +825,8 @@ public task_hud()
 // another region at the same place is showing something now
 bool:shares_place(r, Float:now)
 {
+	if (r == LSR_BANNER && now < g_RegBusy[LSR_MATCH] || r == LSR_MATCH && now < g_RegBusy[LSR_BANNER])
+		return true
 	for (new o = 0; o < LSR_CORNER; o++)
 		if (o != r && g_RegY[o] == g_RegY[r] && now < g_RegBusy[o])
 			return true
@@ -839,8 +844,42 @@ region_box(r, q, Float:box[4])
 	box[3] += dy
 }
 
+// BANNER and MATCH: two channels (the first line, then the rest in its own color), so an admin's
+// center line that comes while one shows can take its place at once (top_yield); TOAST: DHUD (no
+// game or admin text can come over its place)
 show_region(r, q)
 {
+	if (r == LSR_BANNER || r == LSR_MATCH)
+	{
+		new Float:hold = g_QHold[q]
+		for (new k = 0; k < 2; k++)
+		{
+			if (k == 1 && g_QLines[q] < 2)
+				break
+			new rgb = g_QRgb[q][k], text[2 * TXT + 2]
+			if (k == 0)
+				copy(text, charsmax(text), g_QText[q][0])
+			else if (g_QLines[q] > 2)
+				formatex(text, charsmax(text), "%s^n%s", g_QText[q][1], g_QText[q][2])
+			else
+				copy(text, charsmax(text), g_QText[q][1])
+			set_hudmessage((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, LSR_X[r], g_RegY[r] + LSR_STEP * float(k), 0, 0.0, hold, 0.15, 0.35, -1)
+			for (new p = 1; p < MAXP; p++)
+				if (is_user_connected(p) && !is_user_bot(p))
+					ShowSyncHudMsg(p, g_SyncTop[k], "%s", text)
+		}
+		// (kept, to show the rest again after an admin's line)
+		g_TopReg = r
+		g_TopPrio = g_QPrio[q]
+		g_TopLines = g_QLines[q]
+		g_TopUntil = get_gametime() + hold
+		for (new l = 0; l < 3; l++)
+		{
+			g_TopRgb[l] = g_QRgb[q][l]
+			copy(g_TopText[l], TXT - 1, g_QText[q][l])
+		}
+		return
+	}
 	for (new l = 0; l < g_QLines[q]; l++)
 	{
 		new rgb = g_QRgb[q][l]
@@ -964,15 +1003,43 @@ public cmd_tsay(id)
 	return PLUGIN_CONTINUE
 }
 
+// an admin's or the host's center line came while BANNER/MATCH shows: ours goes now (the same
+// frame), and what was left of it comes back when the line is gone
+top_yield()
+{
+	new Float:now = get_gametime()
+	if (g_TopReg < 0 || now >= g_TopUntil)
+		return
+	for (new p = 1; p < MAXP; p++)
+		if (is_user_connected(p) && !is_user_bot(p))
+		{
+			ClearSyncHud(p, g_SyncTop[0])
+			ClearSyncHud(p, g_SyncTop[1])
+		}
+	new Float:left = g_TopUntil - now
+	g_RegBusy[LSR_BANNER] = g_RegBusy[LSR_MATCH] = now
+	if (left > 1.0)
+	{
+		new t[3 * TXT + 3]
+		formatex(t, charsmax(t), "%s%s%s%s%s", g_TopText[0], g_TopLines > 1 ? "^n" : "", g_TopLines > 1 ? g_TopText[1] : "", g_TopLines > 2 ? "^n" : "", g_TopLines > 2 ? g_TopText[2] : "")
+		queue_text(g_TopReg, g_TopPrio, g_TopRgb[0], left, 12.0, t, g_TopRgb[1])
+	}
+	if (g_HudLog)
+		log_amx("[feelhud] yield r=%d t=%.2f left=%.1f", g_TopReg, now, left)
+	g_TopReg = -1
+}
+
 public cmd_csay(id)
 {
 	occupy(0, LSO_CSAY, LSO_SECS[LSO_CSAY])
+	top_yield()
 	return PLUGIN_CONTINUE
 }
 
 public cmd_host()
 {
 	occupy(0, LSO_HOST, LSO_SECS[LSO_HOST])
+	top_yield()
 	return PLUGIN_CONTINUE
 }
 
@@ -983,13 +1050,19 @@ public cmd_say(id)
 	read_argv(1, said, charsmax(said))
 	// gm_extras' phone link code line (0.30, 12 s) after say /link
 	if (equali(said, "/link", 5))
+	{
 		occupy(id, LSO_HOST, 13.0)
+		top_yield()
+	}
 	if (said[0] != '@' || !(get_user_flags(id) & ADMIN_CHAT))
 		return PLUGIN_CONTINUE
 	new n = said[1] == '@' ? (said[2] == '@' ? 3 : 2) : 1
 	occupy(0, n == 1 ? LSO_TSAY : (n == 2 ? LSO_AT2 : LSO_AT3), LSO_SECS[LSO_TSAY])
 	if (n == 2)
+	{
 		occupy(0, LSO_CSAY, LSO_SECS[LSO_CSAY])
+		top_yield()
+	}
 	return PLUGIN_CONTINUE
 }
 

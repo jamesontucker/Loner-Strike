@@ -46,6 +46,10 @@ def region_rects(r, lines, W, H):
     x, y = REG[r]
     if r == 3:   # the corner is one HUD message: lines LINE apart
         return lines_rects(x, y, lines, W, H)
+    if r in (0, 1):   # two channel messages: the first line, then the rest from y + STEP (LINE apart)
+        out = lines_rects(x, y, lines[:1], W, H)
+        out += lines_rects(x, y + STEP, [l for l in lines[1:]], W, H)
+        return out
     return lines_rects(x, y, lines, W, H, step_px=STEP * H)
 
 def static_occupants(W, H):
@@ -79,6 +83,13 @@ def parse(paths):
             m = re.search(r'\[feelhud\] show r=(\d) t=([\d.]+) until=([\d.]+) box=\S+ text=(.*)$', l)
             if m:
                 shows.append(dict(r=int(m[1]), t=float(m[2]), u=float(m[3]), lines=m[4].rstrip('\r\n').split('|')))
+                continue
+            m = re.search(r'\[feelhud\] yield r=(\d) t=([\d.]+)', l)
+            if m:
+                for s in reversed(shows):
+                    if s['r'] == int(m[1]):
+                        s['u'] = min(s['u'], float(m[2]))
+                        break
                 continue
             m = re.search(r'\[feelhud\] occupied o=(\d+) p=(\d+) t=([\d.]+) until=([\d.]+)', l)
             if m:
@@ -114,7 +125,7 @@ def check(shows, occs, corners, res, outdir=None):
                     print('%dx%d OVERLAP %s "%s" x kill feed' % (W, H, NAMES[s['r']], s['lines'][0]))
             # what it waits for: never active when it starts
             for o in occs:
-                if o['o'] in (0, 1, 2, 3, 4) or not (o['t'] <= s['t'] < o['u']):
+                if o['o'] in (0, 1, 2, 3, 4) or not (o['t'] < s['u'] and s['t'] < o['u']):
                     continue
                 bx = OCC_BOX[o['o']]
                 b = (bx[0] * W, bx[1] * H, bx[2] * W, bx[3] * H)

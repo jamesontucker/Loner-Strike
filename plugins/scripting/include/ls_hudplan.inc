@@ -48,16 +48,22 @@
  * The engine has 4 HUD text channels per player (TE_TEXTMESSAGE); director (DHUD) messages
  * don't use them. On a Career night:
  *   channel (sync object) : gm_scrim's warmup list (before live) / our CORNER (live only)
+ *   channels (2 sync objects): our BANNER/MATCH line (one at a time): its first line, and the
+ *                           rest in its second color. An admin's center line (amx_csay, say @@)
+ *                           or a host line makes it go in the same frame; the rest comes back
+ *                           after (top_yield in gm_careerfeel)
  *   channel (sync objects): gamemodes' damage numbers (when on: up to 2, 1 s each)
  *   channel (auto)        : adminchat, gm_extras and gamemodes' host lines (rare)
- *   DHUD                  : BANNER, MATCH, TOAST (ours; at most 5 lines at a time, of 8)
+ *   DHUD                  : TOAST (ours; no game or admin text can come over its place)
+ *   With gamemodes' damage numbers on (off by default), 5 can want a channel at once: the engine
+ *   then reuses the oldest, which can end one of our lines early; it never draws two on one spot.
  * The CORNER is redrawn every second, so if an auto-channel line ever takes its channel it
  * comes back by itself.
  *
  * ---- Regions, priorities, queue -------------------------------------------------------------
  *   (y of the first line; lines LSR_STEP = 0.036 apart; boxes checked at 800x600 to 1920x1080)
- *   BANNER  y 0.115, 2 lines, center, DHUD: clutch callout, trophy, ritual (under the spectator bar)
- *   MATCH   y 0.205, 3 lines, center, DHUD: lo3/LIVE, match point, overtime, half-time,
+ *   BANNER  y 0.115, 2 lines, center, 2 channels: clutch callout, trophy, ritual (under the spectator bar)
+ *   MATCH   y 0.205, 3 lines, center, 2 channels (after BANNER's, one queue): lo3/LIVE, match point, overtime, half-time,
  *           match over (gm_scrim): ends above the game's center print (0.35)
  *   TOAST   y 0.555, 2 lines, center, DHUD: milestones, contracts done, scrapbook: between the
  *           crosshair (damage numbers 0.44-0.50) and the hints (0.65); the chat starts lower

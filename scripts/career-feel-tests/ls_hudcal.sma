@@ -35,6 +35,19 @@ region(r, const l0[], const l1[], const l2[], c0, c1)
 		if (!t[l][0])
 			continue
 		new rgb = l ? c1 : c0
+		if (r == LSR_BANNER || r == LSR_MATCH)
+		{
+			// (as gm_careerfeel: the first line, then the rest in one message from y + STEP)
+			if (l == 2)
+				continue
+			new Float:y = LSR_Y[r] + (l ? LSR_STEP : 0.0)
+			set_hudmessage((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, LSR_X[r], y, 0, 0.0, 6.0, 0.15, 0.35, -1)
+			if (l == 1 && t[2][0])
+				show_hudmessage(0, "%s^n%s", t[1], t[2])
+			else
+				show_hudmessage(0, "%s", t[l])
+			continue
+		}
 		set_dhudmessage((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, LSR_X[r], LSR_Y[r] + LSR_STEP * float(l), 0, 0.0, 6.0, 0.15, 0.35)
 		show_dhudmessage(0, "%s", t[l])
 	}
