@@ -287,7 +287,14 @@ function career(view: string, posts: [string, unknown][] = []) {
   };
 }
 
+// (inside the career, not its list; the Team tab draws a 3D stage: WebGL in headless Chromium)
+async function inCareer(page: Page) {
+  test.setTimeout(60_000);
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
+}
+
 test("Career: friends come to tryouts as known recruits", async ({ page }) => {
+  await inCareer(page);
   const f = friends();
   const c = career("own-tryouts");
   await open(page, { section: "career", handle: (p, post, b) => f.handle(p, post, b) ?? c.handle(p, post, b) });
@@ -307,7 +314,9 @@ test("Career: friends come to tryouts as known recruits", async ({ page }) => {
 test("Career: a friend as a ringer for the next night", async ({ page }) => {
   const f = friends();
   const c = career("fresh");
+  await inCareer(page);
   await open(page, { section: "career", handle: (p, post, b) => f.handle(p, post, b) ?? c.handle(p, post, b) });
+  await page.locator(".career-tabs").getByRole("tab", { name: "Team" }).click();
   const ringer = page.getByRole("region", { name: "Ringer" });
   await expect(ringer).toContainText("A bot friend stands in for the next night only");
   await ringer.getByRole("combobox", { name: "Friend", exact: true }).selectOption("f2");
@@ -316,7 +325,7 @@ test("Career: a friend as a ringer for the next night", async ({ page }) => {
   await ringer.getByRole("button", { name: "Bring a ringer" }).click();
   await expect.poll(() => c.posts.at(-1)).toEqual([expect.stringMatching(/\/friends$/), { what: "ringer", friend: "f2", sitout: "leek" }]);
   await expect(ringer).toContainText("Mira is your ringer for the next night. Leek sits it out.");
-  await expect(page.locator(".career-player h4", { hasText: "Mira" }).locator(".bf-mark")).toHaveText("Ringer");
+  await expect(page.locator(".team-plate", { hasText: "Mira" }).locator(".bf-mark")).toHaveText("Ringer");
   await shot(page, "career-ringer-set");
   await ringer.getByRole("button", { name: "Send home" }).click();
   await expect.poll(() => c.posts.at(-1)).toEqual([expect.stringMatching(/\/friends$/), { what: "unring" }]);

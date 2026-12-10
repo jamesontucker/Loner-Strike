@@ -5,7 +5,7 @@
 // five moved to Scouting.
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type ReactElement } from "react";
 import { postJson, useActions } from "../../api";
-import { hasText, useT } from "../../i18n";
+import { hasText, tr, useT } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
 import { clanLogo, Crest, tagOf } from "./art";
 import { CT_MODELS, Lineup3D, modelOf, Portrait, T_MODELS } from "./models";
@@ -13,6 +13,7 @@ import { formWord, gk, memoryText, RolePanel } from "./parts";
 import type { TabProps } from "./tabProps";
 import { failed, STATS, type Career, type Fail, type Player, type View } from "./types";
 import { Ringer } from "./CareerFriends";
+import "../botfriends/botfriends.css";
 import type { Heads, StagePerson } from "./Lineup3D";
 import "./team.css";
 import MoreLinks from "./more/Links";
@@ -305,7 +306,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
       <section className="team-plates" aria-label={t("lineup.title")}>
         {five.map((id) => (
           <div key={id} className="team-plate">
-            <b>{nameOf(id)}</b>
+            <b>{nameOf(id)}{by(id)?.ringer && <> <span className="bf-mark">{tr("botfriends:career.ringerTitle")}</span></>}</b>
             <span className="r">{t(`lineup.pos.${posOf(id)}`)}</span>
             <p>{line(id)}</p>
             <Mood v={by(id)?.feel ?? 0} you={id === YOU} />
