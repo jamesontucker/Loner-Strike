@@ -41,4 +41,8 @@
 .career-reminders .reminder-when { flex: none; font-size: 13px; }
 .career-reminders .reminder-list { list-style: none; margin: 0; padding: 0; }
 .career-reminders .reminder-list li + li { border-top: 1px solid var(--bevel-lo); }
-.rooms-keep { margin-top: 10px; }
+.notify-rt-keep { margin-top: 10px; }
+/* the tray switch outside Settings' lists (Career › Settings, the Real time setup): the text wraps beside it */
+.notify-keep { display: flex; align-items: center; gap: 16px; flex-wrap: nowrap; }
+.notify-keep > div:first-child { flex: 1; min-width: 0; }
+.notify-keep > .switch { flex: none; }

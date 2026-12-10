@@ -56,7 +56,7 @@ export function KeepRunning({ info, compact }: { info: NotifyInfo | undefined; c
   const { t } = useT("settings");
   const { set, busy } = useNotifySet();
   const word = trayWord(info?.platform);
-  const off = info && !info.trayAvailable;
+  const off = info?.trayAvailable === false;
   return (
     <div className={`row between setting-line toggle notify-keep${compact ? " compact" : ""}`}>
       <div>

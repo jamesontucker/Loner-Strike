@@ -437,7 +437,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
 function RealTimeKeep() {
   const info = useNotify().data;
   return (
-    <div className="rooms-keep">
+    <div className="notify-rt-keep">
       <KeepRunning info={info} compact />
     </div>
   );
