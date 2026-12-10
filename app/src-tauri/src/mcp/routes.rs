@@ -541,6 +541,13 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/recordings"),
     ("POST", "/api/tools/recordings/open"),
     ("POST", "/api/tools/screenshot"),
+    // share cards (share/): pictures to post; posting outward asks
+    ("GET", "/api/cards"),
+    ("POST", "/api/cards/render"),
+    ("POST", "/api/cards/save"),
+    ("POST", "/api/cards/copy"),
+    ("POST", "/api/cards/os-share"),
+    ("POST", "/api/cards/discord/post"),
     ("GET", "/api/tools/spray"),
     ("POST", "/api/tools/spray/install"),
     ("POST", "/api/tools/spray/pick"),
@@ -612,6 +619,7 @@ pub const USER_ONLY_LIST: &[&str] = &[
 /// (method, path, why).
 pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
+    ("POST", "/api/cards/discord/hook", "sets the person's Discord webhook for share cards, a secret; posting a card there is /api/cards/discord/post (asks)"),
     ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own (it refuses requests without the panel header)"),
     ("POST", "/api/app/quit-answer", "the person's own answer to whether to quit with unsaved work"),
     ("GET", "/api/tools/drafts/:tool", "the person's unsaved work, kept for recovery by the tool's own page"),
@@ -686,6 +694,8 @@ use super::prompt::{self, quoted};
 /// handlers' own structs: a new route that asks needs a line here, and a new field a place here or
 /// in NOT_SHOWN.
 pub const SHOWN: &[(&str, &[&str])] = &[
+    ("/api/cards/discord/post", &["card.template", "card.caption", "message"]),
+    ("/api/cards/os-share", &["card.template", "card.caption"]),
     ("/api/safety/restore", &["id", "seq"]),
     ("/api/safety/undo", &["from", "to"]),
     ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),
@@ -834,6 +844,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
 pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/career/:id/pace", &["url"], "a Discord webhook address: a secret, never shown"),
     ("/api/career/:id/more", &["data"], "a picked file's bytes: the question says it's music or a banner picture"),
+    ("/api/cards/os-share", &["x", "y"], "where the sheet opens in the window"),
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
     ("/api/admins/person", &["id", "name", "role", "was"], "in the question's own words"),
@@ -1003,6 +1014,34 @@ fn ask_all(asks: &[&str]) -> Option<Policy> {
 }
 
 /// What an agent may do with one request. A question says what it's done to (SHOWN).
+/// The question for sending a share card outward (see decide).
+fn card_question(route: &str, body: &Value) -> Policy {
+    const MAX: usize = 1200;
+    let card = &body["card"];
+    if card.get("images").and_then(Value::as_object).is_some_and(|m| !m.is_empty()) {
+        return user_only("A share card with a picture in it is shared from the app's own page, where the person sees it first; agents can send cards made of text only.");
+    }
+    fn texts(v: &Value, out: &mut Vec<String>) {
+        match v {
+            Value::String(s) if !s.trim().is_empty() => out.push(s.trim().to_string()),
+            Value::Number(n) => out.push(n.to_string()),
+            Value::Array(a) => a.iter().for_each(|x| texts(x, out)),
+            Value::Object(o) => o.values().for_each(|x| texts(x, out)),
+            _ => {}
+        }
+    }
+    let mut words = Vec::new();
+    texts(&card["data"], &mut words);
+    let all = words.join(" · ");
+    if all.chars().count() > MAX {
+        return user_only("That share card has more text than a question can show; the person can share it from the app's own page.");
+    }
+    let template = card["template"].as_str().unwrap_or("");
+    let what = if route.ends_with("/post") { "post a share card (a picture made from this text) to your Discord channel" } else { "open the system's share sheet with a share card (a picture made from this text)" };
+    let on_it = if all.is_empty() { String::from("nothing but the template") } else { format!("\"{}\"", prompt::shown(&all, MAX)) };
+    Policy::Ask(format!("{what}: a {} card with {on_it}", prompt::shown(template, 40)))
+}
+
 pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     match decide(method, path, body) {
         Policy::Ask(what) => Policy::Ask(format!("{what}{}", named(route_for(method, path).unwrap_or(""), body))),
@@ -1048,6 +1087,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route.starts_with("/api/app/phone") || route.starts_with("/api/control/") && method == "POST" || route == "/api/share" && method == "POST" {
         return user_only("Phone access, shared control and sharing links are off limits to agents.");
+    }
+    if route == "/api/cards/discord/hook" {
+        return user_only("The Discord webhook for share cards is the person's own (a secret).");
     }
     if route.ends_with("/rcon-password") || route.ends_with("/rcon-password/show") || route.ends_with("/webstatus/secret") {
         return user_only("Console passwords and website-status secrets are off limits to agents.");
@@ -1202,6 +1244,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         if let Some(p) = ask_all(&asks) {
             return p;
         }
+    }
+    // a share card going out (Discord, the share sheet): the question shows every word on it; a
+    // card with a picture (a page capture, a 3D view) can't be shown in a question, so those are
+    // shared from the app's own page only
+    if route == "/api/cards/discord/post" || route == "/api/cards/os-share" {
+        return card_question(route, body);
     }
     // outward or public: asked every time
     let outward = [
@@ -1581,6 +1629,11 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/why",
     "/api/career/:id/import",
     "/api/career/import",
+    // share cards: a picture made (and filtered for privacy), saved where the person picks, or
+    // on the clipboard; nothing leaves the computer
+    "/api/cards/render",
+    "/api/cards/save",
+    "/api/cards/copy",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
@@ -1777,6 +1830,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/state", "the game being played or the server named by target: map, mode, players, settings"),
     ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode..."),
     ("/api/maps", "the game's maps"),
+    ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render, save, copy; posting to Discord or the share sheet asks)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),
     ("/api/health", "Loner-Strike's setup check in the game"),

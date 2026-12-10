@@ -16,7 +16,9 @@ import type { MeshBundle } from "./viewer/bundle";
 import { fmtVec } from "./viewer/coords";
 import { canDraw3d, Scene, SceneBoundary } from "./viewer/Scene";
 import { useModelMeshes } from "./viewer/World";
-import { ViewerControl, ViewerTools } from "./common/ViewerTools";
+import { ViewerControl, ViewerTools, viewShot } from "./common/ViewerTools";
+import { ShareButton } from "../../share/ShareButton";
+import { replayCard } from "../../share/highlights";
 import { matches, searchWords } from "./common/search";
 import { fmtList, tr, Trans, type Vars } from "../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "tools");
@@ -120,6 +122,7 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
         <span className="map-title">{replay ? replay.title : map}</span>
         {replay?.note ? <span className="muted small-note">{replay.note}</span> : null}
         <button className="btn small" onClick={() => (replay ? replay.onBack() : openMap(null))}>{replay ? tx("otherRecording") : tx("otherMap")}</button>
+        {replay && <ShareButton card={async () => replayCard(replay.data, map, await viewShot())} />}
         <span className="push" />
         <Segmented values="orbit fly top" labels={[tx("cameraOrbit"), tx("cameraFly"), tx("cameraTop")].join("|")} current={camera} onPick={(v) => setCamera(v as CameraMode)} label={tx("camera")} />
       </div>

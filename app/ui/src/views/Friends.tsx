@@ -7,6 +7,8 @@ import { BusyButton, Info, LoadError, SectionHead, Skeleton, useCommand, useConf
 import { TabLink } from "./goto";
 import { capName, NameLeft } from "../serverName";
 import { serverText, hasText, tr, Trans, type Vars } from "../i18n";
+import { ShareButton } from "../share/ShareButton";
+import { card } from "../share/cards";
 
 const F = (k: string, v?: Vars) => tr(`friends:${k}`, v);
 
@@ -89,6 +91,13 @@ function loadMethod(): Method {
 }
 
 /** Your own game: how it differs from a dedicated server, and a way to make one. */
+/** "My squad": the people (not bots) in the game now, with the map; the player marked. */
+function squadCard(d: Online) {
+  const map = d.state?.map ? tr("share:squad.onMap", { map: d.state.map }) : tr("share:squad.inGame");
+  const members = d.players.filter((p) => !p.bot).map((p) => ({ name: p.name, status: p.uid === d.me?.uid ? tr("share:squad.me") : map, you: p.uid === d.me?.uid }));
+  return card("squad", { kicker: tr("share:squad.kicker"), title: tr("share:squad.title"), members, sub: d.state?.map ? tr("share:squad.onMap", { map: d.state.map }) : undefined });
+}
+
 function OwnGameNote() {
   return (
     <div className="panel">
@@ -398,7 +407,9 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
 
   return (
     <div className="stack">
-      <SectionHead docs="friends" title={title} note={server ? F("noteServer", { name: server.name }) : F("note")} />
+      <SectionHead docs="friends" title={title} note={server ? F("noteServer", { name: server.name }) : F("note")}>
+        {data && data.players.some((p) => !p.bot) && <ShareButton label={tr("share:squad.share")} card={() => squadCard(data)} />}
+      </SectionHead>
       {!server && <OwnGameNote />}
       {lanOnly && method !== "lan" && (
         <div className="banner"><div>{F("lanOnly")}</div></div>

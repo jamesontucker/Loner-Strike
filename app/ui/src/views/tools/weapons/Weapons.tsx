@@ -40,6 +40,8 @@ import { SendWeapons } from "./SendWeapons";
 import "../creatures/creatures.css";
 import "./weapons.css";
 import { gameLanguage, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { ShareButton } from "../../../share/ShareButton";
+import { weaponCard } from "../../../share/creations";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 const WeaponPreview = lazy(() => import("./WeaponPreview"));
@@ -529,6 +531,7 @@ export default function Weapons() {
                 />
                 <ItemRow name={shown.display || shown.name} busy={!!working} onDuplicate={installed ? undefined : () => w && void addFrom(w, true)} onRemove={installed ? undefined : () => void remove()}>
                   {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(byNow)} />}
+                  <ShareButton card={() => weaponCard(shown, document.querySelector(".ws-show"))} />
                 </ItemRow>
               </div>
               <section className="panel ws-show" aria-label={tx("preview")}>

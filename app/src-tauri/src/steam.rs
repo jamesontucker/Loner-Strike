@@ -702,6 +702,23 @@ pub fn own_steamid(hl: Option<&Path>) -> Option<String> {
     roots.into_iter().find_map(|r| std::fs::read_to_string(r.join("config").join("loginusers.vdf")).ok().and_then(|t| steamid_in(&t)))
 }
 
+/// The Steam sign-in names (AccountName) in this computer's loginusers.vdf files: private, so
+/// share cards hide them wherever they appear (share/privacy.rs).
+pub fn account_names() -> Vec<String> {
+    let mut out: Vec<String> = steam_roots_here()
+        .into_iter()
+        .filter_map(|r| std::fs::read_to_string(r.join("config").join("loginusers.vdf")).ok())
+        .flat_map(|t| account_names_in(&t))
+        .collect();
+    out.sort();
+    out.dedup();
+    out
+}
+
+pub(crate) fn account_names_in(vdf: &str) -> Vec<String> {
+    vdf.lines().filter_map(|l| l.trim().strip_prefix("\"AccountName\"").map(|r| r.trim().trim_matches('"').to_string())).filter(|n| !n.is_empty()).collect()
+}
+
 fn steam_roots_here() -> Vec<PathBuf> {
     #[cfg(target_os = "linux")]
     {
