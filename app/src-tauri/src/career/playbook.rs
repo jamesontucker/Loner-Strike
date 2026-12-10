@@ -873,4 +873,34 @@ mod tests {
         assert_eq!(style_of("ns", &Default::default()), "awp");
         assert_eq!(style_of("own", &Default::default()), "plain");
     }
+    #[test]
+    fn the_research_books_by_style_and_year() {
+        for (map, _) in ERA_BOOKS {
+            let full = era_book(map, "plain", 2012).unwrap();
+            for style in STYLES {
+                for year in [2004, 2006, 2008] {
+                    let t = era_book(map, style, year).unwrap();
+                    assert!(format::problem(&t).is_none(), "{map} {style} {year}: {:?}", format::problem(&t));
+                    for b in &t.books {
+                        for l in b.lines.iter().filter(|l| !l.plan.is_empty()) {
+                            assert!(t.plans.iter().any(|p| p.side == b.side && p.name == l.plan), "{map} {style} {year}: {}", l.plan);
+                        }
+                        // every slot the full book has still has a line
+                        let fb = full.books.iter().find(|x| x.side == b.side).unwrap();
+                        for l in &fb.lines {
+                            assert!(b.lines.iter().any(|x| x.slot == l.slot), "{map} {style} {year}: slot {}", l.slot);
+                        }
+                    }
+                    assert!(t.plans.len() <= full.plans.len());
+                }
+            }
+        }
+        // a 2004 clan plays fewer of the train plays than a 2008 one (Virtus.pro's 2007 book waits)
+        let early = era_book("de_train", "slow", 2004).unwrap();
+        let late = era_book("de_train", "slow", 2008).unwrap();
+        assert!(early.plans.len() < late.plans.len(), "{} {}", early.plans.len(), late.plans.len());
+        assert!(era_book("de_nomap", "plain", 2004).is_none());
+        assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
+    }
+
 }
