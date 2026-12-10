@@ -469,7 +469,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
       <section className="team-plates" aria-label={t("lineup.title")}>
         {five.map((id) => (
           <div key={id} className={`team-plate${picking && id !== picking.from && !isTarget(id) ? " is-dim" : ""}${moved.includes(id) ? " moved" : ""}`}>
-            <b>{nameOf(id)}{by(id)?.ringer && <> <span className="bf-mark">{tr("botfriends:career.ringerTitle")}</span></>}</b>
+            <b>{nameOf(id)}{by(id)?.ringer && <> <span className="bf-mark">{tr("botfriends:career.ringerTitle")}</span></>}{(by(id) as { coop?: string } | undefined)?.coop && <> <span className="bf-mark" data-coop-person>{tr("coop:person")}</span></>}</b>
             <span className="r">{t(`lineup.pos.${posOf(id)}`)}</span>
             <p>{line(id)}</p>
             <Mood v={by(id)?.feel ?? 0} you={id === YOU} />
