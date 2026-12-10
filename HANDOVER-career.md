@@ -81,3 +81,21 @@ checked and fixed (7607517a9); fixtures copied back (ee721bf7e, incl. finale/hal
 PC scripts added: `pwall.cmd` (tsc + Playwright only), `rd.ps1 <log> [pattern]` (grep a log).
 1. Mac test build REBUILT at ee721bf7e (14:22 Dec 9), Career plugins + mp-tac1.dll in the Mac game (before: build/career/game-before-20261209-1422).
 2. Translations last (when copy is stable).
+
+## Career UI to the v5 mockups (started Dec 9 evening)
+User decision: Career must match `season-mockup/v5/*.png` exactly; keep a list of deliberate differences with reasons.
+- Shell committed at `67230f907`: Careers start page (localStorage ls.career.inside), top bar (switcher, 7 tabs Week/Team/
+  League/Practice/Scouting/Locker room/Clan, season line, Clan fund chip -> Fund sheet, Overlay, Settings), one file per
+  tab (Week.tsx, Team.tsx, LeagueTab.tsx, PracticeTab.tsx, Scouting.tsx, LockerTab.tsx, ClanTab.tsx, SettingsTab.tsx,
+  OverlayTab.tsx, Careers.tsx), old sections in parts.tsx, crests in art.tsx/crestArt.ts (ported from the mockup's logo()),
+  models.tsx API stub (Portrait, modelOf).
+- Six screen agents, each on its own branch + worktree `~/loner-strike-career-<name>` (career-ui-week, -team, -clan,
+  -league, -rooms, -overlay), brief `~/loner-strike-sim/careerui/BRIEF.md`; PC worktrees `F:\ls-career\wt-<name>`,
+  `pwa.ps1 <name> [grep] [project]` (2 slots, below normal), `sync.sh <worktree> <name>`, shots in `F:\ls-career\shots-<name>`.
+  Merge each branch into career-120 when it reports.
+- PC tools dev server on 127.0.0.1:8037 (`F:\ls-career\models.cmd`, read-only model routes over the user's HL folder):
+  tests route /api/tools/assets/model* there when LS_MODEL_API is set. Stop it when the UI work is done.
+- Interfaces agreed: Skin Studio agent (skins-120) gives `tools/playerskins.rs` write_clan_model(); Career stores crest
+  PNGs at `<save dir>/crests/<clan id>.png` (512, transparent), night.rs calls it per clan when logoOnPlayers is on,
+  gm_scrim precaches + cs_set_user_model. Career-more agent (career-more-120) puts its UI in `views/career/more/` and
+  sends mount points; locale keys under "more". Bot spray pool is on community-120 (not merged).
