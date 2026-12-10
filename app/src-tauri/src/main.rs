@@ -64,6 +64,7 @@ mod welcome;
 mod setup;
 mod setup_api;
 mod sharing;
+mod share; // share cards: pictures of matches, plays, Career moments and creations to post
 mod smartchat;
 mod saved;
 mod safety;

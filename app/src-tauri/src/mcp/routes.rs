@@ -502,6 +502,13 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/recordings"),
     ("POST", "/api/tools/recordings/open"),
     ("POST", "/api/tools/screenshot"),
+    // share cards (share/): pictures to post; posting outward asks
+    ("GET", "/api/cards"),
+    ("POST", "/api/cards/render"),
+    ("POST", "/api/cards/save"),
+    ("POST", "/api/cards/copy"),
+    ("POST", "/api/cards/os-share"),
+    ("POST", "/api/cards/discord/post"),
     ("GET", "/api/tools/spray"),
     ("POST", "/api/tools/spray/install"),
     ("POST", "/api/tools/spray/pick"),
@@ -573,6 +580,7 @@ pub const USER_ONLY_LIST: &[&str] = &[
 /// (method, path, why).
 pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
+    ("POST", "/api/cards/discord/hook", "sets the person's Discord webhook for share cards, a secret; posting a card there is /api/cards/discord/post (asks)"),
     ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own (it refuses requests without the panel header)"),
     ("POST", "/api/app/quit-answer", "the person's own answer to whether to quit with unsaved work"),
     ("GET", "/api/tools/drafts/:tool", "the person's unsaved work, kept for recovery by the tool's own page"),
@@ -647,6 +655,8 @@ use super::prompt::{self, quoted};
 /// handlers' own structs: a new route that asks needs a line here, and a new field a place here or
 /// in NOT_SHOWN.
 pub const SHOWN: &[(&str, &[&str])] = &[
+    ("/api/cards/discord/post", &["card.template", "card.caption", "message"]),
+    ("/api/cards/os-share", &["card.template", "card.caption"]),
     ("/api/safety/restore", &["id", "seq"]),
     ("/api/safety/undo", &["from", "to"]),
     ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),
@@ -784,6 +794,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
 /// handler reads is here or in SHOWN (the same test).
 #[cfg(test)]
 pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
+    ("/api/cards/os-share", &["x", "y"], "where the sheet opens in the window"),
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
     ("/api/admins/person", &["id", "name", "role", "was"], "in the question's own words"),
@@ -999,6 +1010,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route.starts_with("/api/app/phone") || route.starts_with("/api/control/") && method == "POST" || route == "/api/share" && method == "POST" {
         return user_only("Phone access, shared control and sharing links are off limits to agents.");
     }
+    if route == "/api/cards/discord/hook" {
+        return user_only("The Discord webhook for share cards is the person's own (a secret).");
+    }
     if route.ends_with("/rcon-password") || route.ends_with("/rcon-password/show") || route.ends_with("/webstatus/secret") {
         return user_only("Console passwords and website-status secrets are off limits to agents.");
     }
@@ -1160,6 +1174,8 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/app/open-folder", "open a folder on your computer"),
         ("/api/servers/:id/webstatus", "change the server's public website status / Discord posting"),
         ("/api/servers/:id/crashes/alerts", "post (or stop posting) this server's crashes to its Discord channel"),
+        ("/api/cards/discord/post", "post a share card (a picture) and a message to your Discord channel"),
+        ("/api/cards/os-share", "open the system's share sheet with a share card (a picture)"),
         ("/api/tools/community/register", "register a creation on the community list (public)"),
         ("/api/roles/server/:id/claim", "claim this server on Loner-Strike's list for community roles (public)"),
         ("/api/roles/server/:id/settings", "change who can apply to moderate this server, who decides, and whether supporters get VIP"),
@@ -1456,6 +1472,11 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    // share cards: a picture made (and filtered for privacy), saved where the person picks, or
+    // on the clipboard; nothing leaves the computer
+    "/api/cards/render",
+    "/api/cards/save",
+    "/api/cards/copy",
     "/api/admins/settings",
     "/api/admins/unban",
     "/api/app/prefs",
