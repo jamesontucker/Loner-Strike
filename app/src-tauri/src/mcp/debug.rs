@@ -645,6 +645,12 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
         None | Some("") | Some("game") | Some("local") => None,
         Some(_) => Some(own_server(ctx, &json!({"server": a["target"]})).await?),
     };
+    // aimed at one of the person's servers, what players download from it asks (routes::on_a_server)
+    let upgraded = match (&policy, &target) {
+        (Policy::Change, Some(_)) => routes::route_for(&method, path).and_then(|r| routes::on_a_server(r, &body)),
+        _ => None,
+    };
+    let policy = upgraded.unwrap_or(policy);
     // a server on another machine: only one whose fingerprint the person has confirmed in the app
     let mut confirmed = None;
     if method == "POST" && path == "/api/servers/remote" {

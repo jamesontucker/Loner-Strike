@@ -1946,7 +1946,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/career/:id/site-file", "a file of the career's clan site (its music or banner picture), by name"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
-    ("/api/botsprays", "the pictures bots spray on walls (on the game or the server named by target; at most 12 on; from the next map): GET lists them; POST /add {name, image: data URL}, /set {file, on}, /remove {file} (asks)"),
+    ("/api/botsprays", "the pictures bots spray on walls (on the game or the server named by target; at most 12 on; from the next map): GET lists them; POST /add {name, image: data URL} (asks when aimed at one of your servers with target: players download it), /set {file, on}, /remove {file} (asks)"),
     ("/api/welcome", "the welcome message"),
     ("/api/sounds", "sounds, round music, announcer"),
     ("/api/voice", "voice chat add-on"),
@@ -1979,6 +1979,19 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/tools/balance", "the mode balance tester: bots play a mode several times at each skill; reports say which side wins too often"),
     ("/api/tools/demos/clip", "demo to clip: a stretch of a demo as an MP4 or GIF small enough for Discord"),
 ];
+
+/// What a plain change becomes when an agent aims it at one of the person's servers (app_call's
+/// target): what players download from that server asks. Aimed at the game played from Play, it
+/// stays a plain change.
+pub fn on_a_server(route: &str, body: &Value) -> Option<Policy> {
+    match route {
+        "/api/botsprays/add" => {
+            let name = body["name"].as_str().map(|n| format!(" {}", quoted(n))).unwrap_or_default();
+            Some(Policy::Ask(format!("add the bot spray{name} to one of your servers (everyone who joins it downloads the picture)")))
+        }
+        _ => None,
+    }
+}
 
 pub fn area_of(path: &str) -> &'static str {
     area_key(path).and_then(|k| AREAS.iter().find(|(p, _)| *p == k)).map(|(_, d)| *d).unwrap_or("")
