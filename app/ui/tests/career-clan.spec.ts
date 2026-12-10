@@ -64,10 +64,10 @@ test("the Clan tab: the wall, the editor, the pictures", async ({ page }) => {
   await expect(tab.getByRole("group", { name: "Main color" }).getByRole("button", { name: "#24395c" })).toHaveAttribute("aria-pressed", "true");
   // the scoreboard: you and your four, tagged the way you wear it
   await expect(tab.locator(".clan2-board > div:not(.clan2-h) > span:first-child")).toHaveText(["[bH]You", "[bH]Leek", "[bH]Nap", "[bH]Celery", "[bH]Squishy"]);
-  // (a scoreboard at the start of a match: no made-up scores; no roadmap box; the logo switch waits for skins-120)
+  // (a scoreboard at the start of a match: no made-up scores; no roadmap box; the logo switch is there, off)
   await expect(tab.locator(".clan2-board > div:not(.clan2-h) > span:last-child")).toHaveText(["0", "0", "0", "0", "0"]);
   await expect(tab).not.toContainText("Logo editor");
-  await expect(tab.getByRole("switch", { name: "Logo on your players" })).toHaveCount(0);
+  await expect(tab.getByRole("switch", { name: "Logo on your players" })).toHaveAttribute("aria-checked", "false");
   await expect(tab.getByRole("group", { name: "How you wear the tag" }).getByRole("button")).toHaveText(["[bH]Leek", "bH|Leek", "-=bH=-Leek", "bH.Leek", "{bH}Leek", "~bH~Leek"]);
   // every clan's crest picture is written once (none were there)
   await expect.poll(() => crestPosts(c).length).toBe(1 + fixture("fresh").career.others.length);

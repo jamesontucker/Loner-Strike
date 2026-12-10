@@ -246,7 +246,12 @@ test("Trophy cabinet: shelves, former members, unlocks with progress, buying jer
   await expect(page.locator('[data-shelf="cups"] figure')).toHaveCount(3);
   await expect(page.locator('[data-shelf="former"]')).toContainText("Took it with him to Night Shift");
   await expect(page.locator('[data-progress="nap"]')).toContainText("412 / 500");
-  await expect(page.locator('[data-skin-studio="later"]')).toContainText("Not available yet.");
+  await expect(page.locator('[data-skin-studio="later"]')).toHaveCount(0);
+  const skins = page.locator('[data-skin-studio="on"]');
+  await expect(skins.getByRole("button", { name: "Open Skin Studio" })).toBeVisible();
+  // (Make the skins only while an earned look still needs its skin)
+  const pending = (c.view.more.looks.skins ?? []).filter((s: any) => (!s.gone && !s.skin) || (s.gone && s.skin)).length;
+  await expect(skins.getByRole("button", { name: "Make the skins" })).toHaveCount(pending ? 1 : 0);
   await expect(page.locator('[data-rival="ns"]')).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "cabinet");
