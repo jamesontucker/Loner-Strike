@@ -27,12 +27,313 @@
       "state": "skipped"
     },
     "cupLast": 322,
-    "events": {
-      "features": {},
-      "freq": "lots",
-      "off": [],
-      "world": "full"
-    },
+    "events": [
+      {
+        "answer": 0,
+        "args": {
+          "d": 10,
+          "k": 10,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "id": "scrimStar",
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 11,
+          "k": 1,
+          "star": "Leek",
+          "starId": "leek"
+        },
+        "chan": "ethan",
+        "id": "scrimWorst",
+        "night": "scrim1",
+        "who": "ethan"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "squishy",
+        "id": "move",
+        "night": "scrim1",
+        "who": "squishy"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "vs": "Night Shift"
+        },
+        "chan": "leek",
+        "id": "poach",
+        "night": "scrim1",
+        "who": "leek"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "blamed": "Ethan007",
+          "blamedId": "ethan",
+          "g": "m",
+          "od": 0,
+          "them": 13,
+          "us": 7
+        },
+        "chan": "#clan",
+        "id": "afterLoss",
+        "night": "w1",
+        "who": "leek"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "k": 21,
+          "result": "won",
+          "them": 13,
+          "us": 7
+        },
+        "chan": "#find-a-scrim",
+        "id": "rivalTaunt",
+        "night": "w1",
+        "who": "lawnchair"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "name": "Celery"
+        },
+        "chan": "celery",
+        "id": "late",
+        "night": "w1",
+        "who": "celery"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "name": "Ethan007"
+        },
+        "chan": "ethan",
+        "id": "bench",
+        "night": "w1",
+        "who": "ethan"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 5,
+          "k": 15,
+          "vs": "Sauna Rush"
+        },
+        "chan": "#clan",
+        "id": "scrimStar",
+        "night": "s2",
+        "who": "nap"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 7,
+          "k": 7,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "celery",
+        "id": "scrimWorst",
+        "night": "s2",
+        "who": "celery"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "blamed": "Celery",
+          "blamedId": "celery",
+          "g": "m",
+          "od": 0,
+          "them": 13,
+          "us": 8
+        },
+        "chan": "#clan",
+        "id": "afterLoss",
+        "night": "w2",
+        "who": "leek"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "k": 19,
+          "result": "won",
+          "them": 13,
+          "us": 8
+        },
+        "chan": "#find-a-scrim",
+        "id": "rivalTaunt",
+        "night": "w2",
+        "who": "casing"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "fund": 90
+        },
+        "chan": "#clan",
+        "id": "dues",
+        "night": "w2",
+        "who": "ethan"
+      },
+      {
+        "answer": 0,
+        "args": {},
+        "chan": "squishy",
+        "id": "strat",
+        "night": "w2",
+        "who": "squishy"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 8,
+          "k": 10,
+          "vs": "Dial-Up Heroes"
+        },
+        "chan": "#clan",
+        "id": "scrimStar",
+        "night": "s3",
+        "who": "nap"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 10,
+          "k": 5,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "leek",
+        "id": "scrimWorst",
+        "night": "s3",
+        "who": "leek"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "them": 8,
+          "us": 13,
+          "vs": "Pixel Reapers"
+        },
+        "chan": "#clan",
+        "id": "afterWin",
+        "night": "w3",
+        "who": "celery"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "k": 18,
+          "result": "lost",
+          "them": 8,
+          "us": 13
+        },
+        "chan": "#find-a-scrim",
+        "id": "rivalTaunt",
+        "night": "w3",
+        "who": "scythe"
+      },
+      {
+        "answer": 0,
+        "args": {},
+        "chan": "#clan",
+        "id": "kid",
+        "night": "w3",
+        "who": "celery"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 5,
+          "k": 17,
+          "vs": "Pixel Reapers"
+        },
+        "chan": "#clan",
+        "id": "scrimStar",
+        "night": "s4",
+        "who": "nap"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "d": 10,
+          "k": 5,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "celery",
+        "id": "scrimWorst",
+        "night": "s4",
+        "who": "celery"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "them": 9,
+          "us": 13,
+          "vs": "Ctrl Alt Defeat"
+        },
+        "chan": "#clan",
+        "id": "afterWin",
+        "night": "w4",
+        "who": "celery"
+      },
+      {
+        "answer": 0,
+        "args": {
+          "k": 19,
+          "result": "lost",
+          "them": 9,
+          "us": 13
+        },
+        "chan": "#find-a-scrim",
+        "id": "rivalTaunt",
+        "night": "w4",
+        "who": "escape"
+      },
+      {
+        "answer": 0,
+        "args": {},
+        "chan": "#clan",
+        "id": "music",
+        "night": "w4",
+        "who": "leek"
+      },
+      {
+        "answer": null,
+        "args": {
+          "d": 5,
+          "k": 13,
+          "vs": "Ctrl Alt Defeat"
+        },
+        "chan": "#clan",
+        "id": "scrimStar",
+        "night": "s5",
+        "who": "nap"
+      },
+      {
+        "answer": null,
+        "args": {
+          "d": 8,
+          "k": 6,
+          "star": "Nap",
+          "starId": "nap"
+        },
+        "chan": "ethan",
+        "id": "scrimWorst",
+        "night": "s5",
+        "who": "ethan"
+      }
+    ],
     "fate": {
       "broke": 0,
       "weeks": 4
@@ -576,6 +877,12 @@
         "week": 5
       }
     ],
+    "living": {
+      "features": {},
+      "freq": "lots",
+      "off": [],
+      "world": "full"
+    },
     "messages": [
       {
         "args": {},
@@ -2735,7 +3042,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "vs": "sr"
@@ -3250,7 +3557,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "viewers": 120,
@@ -3678,7 +3985,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "vs": "sr"
@@ -4207,7 +4514,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "viewers": 120,
@@ -4635,7 +4942,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "vs": "duh"
@@ -5164,7 +5471,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "viewers": 120,
@@ -5592,7 +5899,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "vs": "pr"
@@ -6135,7 +6442,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "viewers": 120,
@@ -6563,7 +6870,7 @@
         },
         "seen": false,
         "so_far": null,
-        "started": 1796872873,
+        "started": 1796875602,
         "starts": 1,
         "state": "done",
         "vs": "cad"
@@ -6752,7 +7059,7 @@
         "nap"
       ]
     },
-    "played": 1796872873,
+    "played": 1796875602,
     "players": [
       {
         "age": 19,
@@ -9030,7 +9337,7 @@
             "vs": "Pixel Reapers"
           },
           "by": "celery",
-          "key": "more.site.post.won",
+          "key": "more.site.post.wonQuiet",
           "when": {
             "season": "spring",
             "week": 4,
@@ -9047,7 +9354,7 @@
             "vs": "Ctrl Alt Defeat"
           },
           "by": "celery",
-          "key": "more.site.post.won",
+          "key": "more.site.post.wonQuiet",
           "when": {
             "season": "spring",
             "week": 5,
@@ -9072,7 +9379,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796872873,
+    "now": 1796875602,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -9761,7 +10068,7 @@
             "vs": "Pixel Reapers"
           },
           "by": "celery",
-          "key": "more.site.post.won",
+          "key": "more.site.post.wonQuiet",
           "when": {
             "season": "spring",
             "week": 4,
@@ -9778,7 +10085,7 @@
             "vs": "Ctrl Alt Defeat"
           },
           "by": "celery",
-          "key": "more.site.post.won",
+          "key": "more.site.post.wonQuiet",
           "when": {
             "season": "spring",
             "week": 5,
@@ -9922,8 +10229,10 @@
       "lockWeek": 6,
       "locked": false,
       "log": null,
+      "loyalty": 13,
       "offer": null,
       "on": true,
+      "pull": null,
       "star": "nap",
       "warned": null
     },

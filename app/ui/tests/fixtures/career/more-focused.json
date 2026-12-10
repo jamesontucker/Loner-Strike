@@ -8,10 +8,7 @@
     },
     "consequences": "standard",
     "created": 1765000000,
-    "events": {
-      "features": {},
-      "world": "focused"
-    },
+    "events": [],
     "fund": 60,
     "game": "cstrike",
     "id": "c-20430-m3",
@@ -431,6 +428,10 @@
       "rival": "ns",
       "rivals": [],
       "running": null
+    },
+    "living": {
+      "features": {},
+      "world": "focused"
     },
     "messages": [
       {
@@ -2084,7 +2085,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796872873,
+    "now": 1796875602,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -2610,8 +2611,10 @@
       "lockWeek": 6,
       "locked": false,
       "log": null,
+      "loyalty": 1,
       "offer": null,
       "on": false,
+      "pull": null,
       "star": "nap",
       "warned": null
     },
