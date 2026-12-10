@@ -79,7 +79,7 @@ windows = { version = "0.62", features = ["ApplicationModel_DataTransfer", "Foun
 # share/native.rs: the macOS share sheet for a card (the objc2 crates tauri uses)
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", features = ["NSArray", "NSGeometry", "NSString", "NSURL"] }
-objc2-app-kit = { version = "0.3", features = ["NSResponder", "NSSharingServicePicker", "NSView"] }
+objc2-app-kit = { version = "0.3", features = ["NSResponder", "NSSharingService", "NSView"] }
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }

@@ -67,7 +67,7 @@ mod mac {
         let url = NSURL::fileURLWithPath(&NSString::from_str(path));
         let item: Retained<AnyObject> = url.into();
         let items = NSArray::from_retained_slice(&[item]);
-        let picker = unsafe { NSSharingServicePicker::initWithItems(mtm.alloc(), &items) };
+        let picker = unsafe { NSSharingServicePicker::initWithItems(NSSharingServicePicker::alloc(), &items) };
         let b = view.bounds();
         let vy = if view.isFlipped() { y } else { b.size.height - y };
         let rect = NSRect::new(NSPoint::new(x.clamp(0.0, b.size.width), vy.clamp(0.0, b.size.height)), NSSize::new(1.0, 1.0));
