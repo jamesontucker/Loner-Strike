@@ -130,7 +130,7 @@ test.describe("the host", () => {
 
 /** The friend's app: the clans they play in, one clan's view through the host's app */
 function friendApp() {
-  const state = { joined: [] as Body[], online: true, made: false, ready: null as Body | null, server: false, said: [] as string[] };
+  const state = { joined: [] as Body[], online: true, made: false, ready: null as Body | null, server: false, said: [] as string[], officer: false };
   const card = { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady", mark: "+", stats: { aim: 58, reflexes: 55, nerve: 50, teamwork: 52, aggression: 70, utility: 45 }, morale: 0, bio: null, drift: { aim: 1 }, memories: [] };
   const roster = () => [
     { id: "leek", name: "Leek", game_name: "[bH]Leek", pos: "support", gun: "m4a1", age: 22, region: "us", bench: false, human: false, form: "steady", mark: "" },
@@ -141,7 +141,7 @@ function friendApp() {
   const view = () => ({
     career: { id: "c-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", year: 2004, season: "spring", week: 6, consequences: "standard", pace: "own" },
     host: "Gizmo",
-    me: { id: "m1", name: "Kev", officer: false, made: state.made, player: state.made ? card : null },
+    me: { id: "m1", name: "Kev", officer: state.officer, made: state.made, player: state.made ? card : null },
     roster: roster(), people: state.made ? 2 : 1,
     next: { id: "w6", kind: "match", vs: "Night Shift", map: "de_dust2", at: null, state: "next", how: "", in_five: state.made },
     table: { name: "Dial Tone League", division: "open", rows: [{ clan: "Night Shift", ours: false, played: 5, won: 4, lost: 1, drawn: 0, diff: 30 }, { clan: "Basement Heroes", ours: true, played: 5, won: 3, lost: 2, drawn: 0, diff: 12 }] },
@@ -257,6 +257,26 @@ test.describe("the friend", () => {
     await expect(clan.locator("[data-coop-stage2f]")).toContainText("T opening on de_dust2");
     expect(await noSideScroll(page)).toBe(true);
     expect(errors).toEqual([]);
+  });
+
+  test("an officer starts the ready check and swaps two of the clan; votes on a plan pick", async ({ page }) => {
+    const f = friendApp();
+    f.state.joined = [{ id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
+    f.state.made = true;
+    f.state.officer = true;
+    await open(page, { section: "career", handle: f.handle });
+    await page.locator("[data-coop-joined]").getByRole("button", { name: "Open" }).click();
+    const clan = page.locator("[data-coop-friend]");
+    await clan.getByRole("button", { name: "My player" }).click();
+    const off = clan.locator("[data-coop-officer]");
+    await off.getByRole("button", { name: "Start the ready check" }).click();
+    await expect.poll(() => f.posts.find(([, b]) => b.do === "officer")?.[1]).toMatchObject({ do2: "ready-start", night: "w6" });
+    await off.getByLabel("One of the five").selectOption("nap");
+    await off.getByLabel("Swap with").selectOption("ethan");
+    await off.getByRole("button", { name: "Swap" }).click();
+    await expect.poll(() => f.posts.filter(([, b]) => b.do === "officer").pop()?.[1]).toMatchObject({ do2: "lineup", a: "nap", b: "ethan" });
+    await clan.locator("[data-coop-stage2f] [data-vote=v1]").getByRole("button", { name: "Mid (0)" }).click();
+    await expect.poll(() => f.posts.find(([, b]) => b.do === "vote")?.[1]).toMatchObject({ vote: "v1", pick: 1 });
   });
 
   test("host offline: the next night's time and their own card, nothing else", async ({ page }) => {
