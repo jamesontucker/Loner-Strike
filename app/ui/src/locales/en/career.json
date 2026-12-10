@@ -1427,7 +1427,359 @@
     "fall": "Fall",
     "winter": "Winter"
   },
-  "moreLeague": {},
+  "moreLeague": {
+    "when": {
+      "thisWeek": "This week",
+      "lastWeek": "Last week",
+      "week": "Week {{week}}",
+      "long": "{{season}} {{year}}, week {{week}}"
+    },
+    "forum": {
+      "title": "League forum and news",
+      "sub": "The league's forum and the scene's news site, written from what really happened. Read them for fun; you never have to post.",
+      "forums": "Open League Forums",
+      "division": "{{division}} Division",
+      "general": "General",
+      "state": "New posts",
+      "thread": "Thread / Thread starter",
+      "replies": "Replies",
+      "views": "Views",
+      "lastPost": "Last post",
+      "by": "by",
+      "admin": "admin_Grumpf",
+      "anon": "a little bird",
+      "none": "No threads yet. They start when something happens in the league: a cheating claim, a transfer rumor.",
+      "foot": "Powered by vBoard 3.0.1 · Users online: {{online}} ({{members}} members, {{guests}} guests)",
+      "titles": {
+        "claim": "[{{tag}}] are cheaters",
+        "rumor": "Rumor: {{name}} to {{them}}?",
+        "yours": "{{them}} cheat?",
+        "other": "General talk"
+      }
+    },
+    "news": {
+      "none": "No headlines yet. Your results, upsets, transfers, cups and claims show up here.",
+      "comments": "Comments",
+      "sub": {
+        "derby": "A rivalry night. The forum won't talk about anything else for a week.",
+        "result": "League night on {{map}}.",
+        "claim": "Admins review it within a week.",
+        "verdict_cleared": "The admins watched the demo. Case closed.",
+        "verdict_notProven": "Nothing found. The thread is closed.",
+        "verdict_guilty": "Banned for the rest of the season.",
+        "cup": "Eight clans, one day, one winner.",
+        "transfer": "The scene's transfer talk, confirmed."
+      }
+    },
+    "thread": {
+      "title": "Thread: \"{{title}}\"",
+      "sub": {
+        "claim": "Forum drama from the claim after your win. Nobody has to post: the admins have the last word.",
+        "rumor": "Transfer talk. Half the forum knows someone who knows someone.",
+        "yours": "Your claim against them, and what the admins said.",
+        "other": "From the league forum."
+      },
+      "admin": "League admin",
+      "guest": "Guest",
+      "joined": "Joined: {{when}}",
+      "posts": "Posts: {{n}}",
+      "goneTitle": "Thread gone",
+      "gone": "The forum keeps the last ten threads. This one has dropped off.",
+      "back": "Back to the forum"
+    },
+    "rivals": {
+      "title": "Rivals",
+      "sub": "Rivalries grow from what happens: close losses, upsets, knockouts, players who switched sides, forum wars. They cool down when you stop meeting.",
+      "noneTitle": "No rivals yet",
+      "none": "Rivalries grow by themselves: a close loss, an upset, a knockout, a player who switches sides, a cheating claim. Play your season and they'll show up here.",
+      "meter": "Rivalry",
+      "scale": {
+        "friendly": "Friendly",
+        "rivals": "Rivals",
+        "heated": "Heated",
+        "badBlood": "Bad blood"
+      },
+      "tag": {
+        "derby": "DERBY",
+        "grudge": "GRUDGE",
+        "next": "Next"
+      },
+      "how": "How it got here",
+      "met_one": "Met once: {{w}} won, {{l}} lost",
+      "met_other": "Met {{count}} times: {{w}} won, {{l}} lost",
+      "cools": "Cools a little every week you don't meet",
+      "moments": "Memorable moments",
+      "noMoments": "Nothing memorable yet. Close games and rivalry nights become moments.",
+      "derbyTitle": "On a derby night",
+      "derby": {
+        "0": "Both sides play fired up: a small nerve and aggression lift, for them too.",
+        "1": "A bigger HLTV crowd, a fragwire headline and forum talk.",
+        "2": "Trash talk in #find-a-scrim the night before.",
+        "3": "Milestones become memories and trophies: first win over them, a 5-match streak."
+      },
+      "listTitle": "Your rivals",
+      "clan": "Clan",
+      "h2h": "Head to head",
+      "now": "Now",
+      "word": {
+        "grudge": "Grudge",
+        "derby": "Derby",
+        "rivals": "Rivals",
+        "friendly": "Friendly: scrim partners",
+        "quiet": "Quiet"
+      },
+      "listNote": "{{max}} active at most. When one cools right down, it can turn friendly: they answer your scrim posts first.",
+      "looks": {
+        "champion": "Champions",
+        "jersey": "In jerseys",
+        "sponsor": "Sponsored"
+      }
+    },
+    "claim": {
+      "title": "Cheating claim: {{name}}",
+      "sub": "{{by}} say {{name}} cheated in your {{us}} : {{them}} win against them. League admins review it within a week.",
+      "subNoScore": "{{by}} say {{name}} cheated in your win against them. League admins review it within a week.",
+      "underReview": "Under review",
+      "verdict": {
+        "cleared": "Cleared",
+        "notProven": "Not proven",
+        "guilty": "Guilty"
+      },
+      "steps": "The case",
+      "step": {
+        "claim": "Claim",
+        "claimText": "{{when}}. {{who}} on the forum, then a formal request.",
+        "answer": "Your answer",
+        "answerText": "Send the demo, or don't. Answer before the next night; if you don't, the demo goes by itself.",
+        "answerNoDemo": "There's no recording of that night, so there's nothing to send.",
+        "sent": "You sent the demo.",
+        "notSent": "No demo sent.",
+        "review": "Admin review",
+        "reviewText": "Two admins look at it. They decide the next match week.",
+        "verdict": "Verdict",
+        "verdictText": "Cleared, not proven, or guilty. Posted on the forum and fragwire."
+      },
+      "verdictText": {
+        "cleared": "{{name}} is clean. The accuser got a warning.",
+        "notProven": "Nothing found against {{name}}. People took your side.",
+        "guilty": "{{name}} is banned for the rest of the season."
+      },
+      "demoTitle": "Send the admins a demo",
+      "demoText": "Career recorded the night. The admins watch it from {{name}}'s view.",
+      "noDemo": "Career didn't record that night, so there's no demo to send. Without one the verdict is \"not proven\", and people still take your side.",
+      "demoName": "{{us}} vs {{them}}, {{map}}, full match",
+      "demoInfo": "{{rounds}} rounds, recorded on your server",
+      "bestProof": "Best proof",
+      "sentTag": "Sent",
+      "send": "Send the demo",
+      "sending": "Sending…",
+      "dontSend": "Don't send anything",
+      "waitSent": "The demo is with the admins. Nothing else to do.",
+      "waitNotSent": "No demo sent. The admins decide without one.",
+      "nobodyCheats": "{{name}} is a bot like everyone in your clan: nobody in Career cheats. What the admins decide depends on the proof you give and on your reputation.",
+      "pm": "private message",
+      "locker": "Locker room",
+      "toThread": "Read the forum thread",
+      "canTitle": "What can happen",
+      "can": {
+        "cleared": "With a demo. The claim backfires: {{by}} get a warning, and you gain reputation.",
+        "notProven": "No demo sent. A false claim still helps you: people take your side.",
+        "guilty": "Only if a custom player is far above the league with no proof sent. A ban for that player."
+      },
+      "delta": {
+        "cleared": "If cleared: +8 reputation. Sponsors and scrim partners notice.",
+        "notProven": "If not proven: +1. People take your side.",
+        "yours": "Claiming another clan cheats: −6 when the admins find nothing."
+      },
+      "earlier": "Earlier cases",
+      "when": "When",
+      "who": "Who",
+      "result": "Result",
+      "pastWho": "{{name}}, by {{by}}",
+      "pastRes": {
+        "cleared": "Cleared (demo)",
+        "notProven": "Not proven",
+        "guilty": "Guilty"
+      },
+      "youAccused": "You accused {{them}}",
+      "backfired": "Backfired, −6",
+      "noEarlier": "No earlier cases.",
+      "noneTitle": "Cheating claims",
+      "noneSub": "Nobody is accusing your clan of anything.",
+      "none": "No claims against {{clan}}. They're rare: after a huge night, the clan you beat may say your star cheats. If it happens, it shows up here and in the Locker room, and the answer is one click.",
+      "them": {
+        "title": "Claim they cheat",
+        "text": "Only against a clan that beat you, once a season. Nobody in Career cheats, so the admins always find nothing: it backfires.",
+        "button": "Claim they cheat",
+        "busy": "Posting…",
+        "ask": "Claim that {{name}} cheat? Nobody in Career cheats, so the admins will find nothing: you lose 6 reputation, the rivalry heats up, and the whole forum reads it.",
+        "ok": "Post the claim",
+        "used": "You've used this season's claim.",
+        "nobody": "No clan has beaten you this season."
+      }
+    },
+    "rep": {
+      "title": "Reputation",
+      "word": {
+        "shady": "Shady",
+        "unknown": "Unknown",
+        "respected": "Respected",
+        "famous": "Famous"
+      }
+    },
+    "hltv": {
+      "title": "{{day}}: {{clan}}",
+      "titleNone": "HLTV viewers",
+      "sub": "About {{n}} expected on the league's HLTV.",
+      "subNone": "Match, cup and LAN nights get a crowd on the league's HLTV. Nothing is coming up right now.",
+      "versus": "vs",
+      "noNext": "No match, cup or LAN night coming up.",
+      "expected": "expected on HLTV",
+      "lastCrowd": "watched your last night",
+      "lastTime": "{{n}} last time",
+      "record": "{{division}} record: {{n}}",
+      "note": "The crowd grows when there's a feud, when the table is on the line, with your reputation, and when it's close.",
+      "whyTitle": "Why so many",
+      "whyNone": "Once a night is coming up, its crowd shows here part by part.",
+      "why": {
+        "base": "The usual {{division}} crowd",
+        "derby": "Derby with {{clan}}",
+        "grudge": "Grudge: bad blood with {{clan}}",
+        "topTwo": "Top two in {{division}} meet",
+        "claim": "The cheating claim thread",
+        "rep": "Your reputation, {{word}}",
+        "final": "A final",
+        "close": "A close game"
+      },
+      "after": "After the match",
+      "bigTitle": "Big crowds build reputation",
+      "big": "Over {{n}} viewers: +3 reputation win or lose, +5 with a win.",
+      "sponsorTitle": "Sponsor interest",
+      "avg": "Your crowds this season:",
+      "avgN": "avg {{n}}",
+      "avgNone": "No crowd average yet this season.",
+      "sponsorText": "A sponsor usually starts in Main; draw crowds like this and one comes to you in {{division}}.",
+      "realSponsor": "Your sponsor pays you every match week (Clan tab).",
+      "localName": "A local sponsor",
+      "localWants": "${{pays}} a week and their patch on your jerseys. Wants: {{n}}+ viewers average.",
+      "localHas": "Pays ${{pays}} a week; their patch is on your jerseys.",
+      "sponsors": {
+        "pixelCorner": "Pixel Corner LAN cafe",
+        "byteBarn": "Byte Barn computers",
+        "cornerCafe": "Corner Cafe"
+      },
+      "dayTitle": "On the day card",
+      "expectedLine": "HLTV: about {{n}} expected",
+      "crowdsTitle": "Crowds so far",
+      "match": "Match",
+      "viewers": "Viewers",
+      "vs": "vs {{clan}}",
+      "next": "(next)",
+      "about": "about {{n}}",
+      "crowdsNone": "No crowds yet this season.",
+      "sparkLabel": "Crowds over {{count}} nights, from {{from}} to {{to}}"
+    },
+    "cup": {
+      "title": "Weekend cups",
+      "sub": "One day, eight clans, single elimination, first to 13. Outside the league: prize money and reputation, nothing for the table.",
+      "subNone": "One-day cups outside the league: prize money, reputation and a trophy. Nothing for the table.",
+      "entry": "Entry ${{n}}",
+      "entryPaid": "Entry ${{n}} paid",
+      "prizeTag": "Prize ${{n}} + a trophy",
+      "prizeBig": "${{n}} + trophy",
+      "prizeNote": "Winner: +6 reputation, a trophy in the cabinet. Runner-up: ${{runner}}.",
+      "offerText": "Eight clans, three rounds, one day. Join for ${{entry}} from the clan fund (you have ${{fund}}); each of your rounds is a night on the Week. The winner takes ${{prize}}, the runner-up ${{runner}}. Or let it go: nothing happens.",
+      "join": "Sign up, ${{n}}",
+      "joining": "Signing up…",
+      "skip": "Let it go",
+      "noFund": "The clan fund can't pay the ${{n}} entry (it has ${{fund}}).",
+      "none": "No cup on right now. One is offered every {{every}} weeks or so: it shows up here and in #clan.",
+      "off": "Weekend cups are off for this career (Settings, Living world and events).",
+      "round": {
+        "1": "Quarterfinals",
+        "2": "Semifinals",
+        "3": "Final"
+      },
+      "roundShort": {
+        "1": "Cup quarterfinal",
+        "2": "Cup semifinal",
+        "3": "Cup final"
+      },
+      "roundAt": "{{round}}, {{time}}",
+      "winnerOf": {
+        "2": "Winner quarterfinal {{n}}",
+        "3": "Winner semi {{n}}"
+      },
+      "bots": "Played by bots",
+      "live": "Live",
+      "yourNight": "Your night: on the Week",
+      "place": {
+        "won": "You won the {{name}}!",
+        "final": "You lost the final. {{winner}} won it.",
+        "semi": "Out in the semifinal. {{winner}} won it.",
+        "quarter": "Out in the first round. {{winner}} won it."
+      },
+      "placeShort": {
+        "won": "Won",
+        "final": "Final",
+        "semi": "Semifinal",
+        "quarter": "Quarterfinal"
+      },
+      "yoursTitle": "Your cups",
+      "noHistory": "No cups played yet.",
+      "every": "A new cup is offered every {{every}} weeks or so. Cups won: {{wins}}.",
+      "toWeek": "Your cup night is on the Week",
+      "howTitle": "How a cup day works",
+      "how": {
+        "0": "Each of your rounds is a night: play it, watch it or skip it like any other.",
+        "1": "The other games run with bots while you play.",
+        "2": "A cup day is a busy day: every round played makes them tired. The week's match comes after.",
+        "3": "Own pace: the day waits for you. Real time: the rounds start at 2, 5 and 8 pm the day before the match."
+      }
+    },
+    "week": {
+      "restNight": "Rest night",
+      "rest": "Rest",
+      "resting": "Resting…",
+      "restNow": "Everyone rests. Takes no time.",
+      "restLater": "Passes when you start {{day}}.",
+      "restLaterNone": "Passes when you start the next night.",
+      "restClock": "A real evening off: it passes on the clock.",
+      "rested": "Everyone rested.",
+      "restedInstead": "A scrim turned into a rest night.",
+      "restOn": "Rest and go on to {{day}}",
+      "restInstead": "Rest instead",
+      "wornOut_one": "{{names}} is worn out",
+      "wornOut_other": "{{names}} are worn out",
+      "realtimeNote": "Real time: the week runs on the clock, so a rest night is a real evening off."
+    },
+    "tired": {
+      "title": "How tired they are",
+      "meter": "How tired {{name}} is",
+      "you": "Fresh. You don't get tired in Career; your clanmates do.",
+      "worn": "Worn out. Plays a little worse until a rest night fixes most of it.",
+      "wornDay": "Worn out. Plays a little worse until {{day}}'s rest night fixes most of it.",
+      "tired": "A bit tired. Barely shows.",
+      "fine": "Fine.",
+      "fresh": "Fresh.",
+      "makesTitle": "What makes them tired",
+      "makes": {
+        "0": "A scrim: a lot. A match night: some. A practice night or a #pickup game: a little.",
+        "1": "A weekend cup day counts as a match for every round played.",
+        "2": "Gear (a good monitor) slows it down."
+      },
+      "restTitle": "What a rest night does",
+      "rest": {
+        "0": "Everyone loses about a third of their tiredness.",
+        "1": "Own pace: it never waits. Click Rest, or start the next night and it passes by itself.",
+        "1rt": "Real time: it passes on the clock, a day after the night before it.",
+        "2": "Skipping a scrim to rest is fine when someone is worn out: nobody grumbles."
+      },
+      "chatTitle": "In {{chan}}",
+      "chatNone": "Quiet in the channel.",
+      "chatNote": "Just chatter: nothing to answer."
+    }
+  },
   "ladder": {
     "divisions": {
       "open": "Open",

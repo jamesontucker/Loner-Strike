@@ -140,7 +140,8 @@ export default function Career() {
   const lastDone = useRef<number | null>(null);
   useEffect(() => {
     if (!view) return;
-    const done = view.career.nights.filter((n) => n.state === "done").length;
+    // (a rest night passing isn't a result: more/WeekMore.tsx)
+    const done = view.career.nights.filter((n) => n.state === "done" && (n.kind as string) !== "rest").length;
     if (lastDone.current !== null && done > lastDone.current) setTab("result");
     lastDone.current = done;
   }, [view]);
