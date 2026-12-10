@@ -36,7 +36,6 @@ const SIGNAL: &str = "#d9cf8d";
 const INK: &str = "#26240f";
 const T_COL: &str = "#e9c98e";
 const CT_COL: &str = "#b8d0e5";
-const OK_COL: &str = "#c3d49b";
 const RED: &str = "#c2452d";
 const GOLD: &str = "#e2b84f";
 
