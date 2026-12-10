@@ -61,7 +61,7 @@ export type Career = {
   /** your role (role.rs), as saved */
   role?: { kind?: string; pos?: string; caller?: string };
 };
-export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number] };
+export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number]; /** (newer gm_scrim, for the overlay) your side now, your timeouts left, your side's plan ("!" first: one a person called) */ overtime?: number; side?: string; pauses?: number; plan?: string };
 /** The hidden server playing a skipped night (tools/health.rs progress) */
 export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
 /** Your game while a night is being played in it: the game itself running (hl.exe), seen since the start, seconds since the start */

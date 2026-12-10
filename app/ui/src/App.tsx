@@ -46,6 +46,8 @@ const MySkins = lazyPage(() => import("./views/GetMore").then((m) => ({ default:
 const Tools = lazyPage(() => import("./views/tools/Tools"));
 // 2.0.0: Career (run a clan; its nights are real matches)
 const Career = lazyPage(() => import("./views/career/Career"));
+// the overlay window's panel (views/overlay)
+const LiveOverlay = lazyPage(() => import("./views/overlay/LiveOverlay"));
 
 // Your own game's pages, grouped like a server's tabs (Game, People), then the rest.
 // ⌘1-⌘9 follow this order.
@@ -86,13 +88,37 @@ applyScale(savedScale());
 export const OVERLAY = new URLSearchParams(location.search).has("overlay");
 if (OVERLAY) document.documentElement.classList.add("overlay");
 
+/** The overlay window shows its panel, or the whole app (compact) when asked */
+function savedFull() {
+  try {
+    return localStorage.getItem("ls.overlay.full") === "1";
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  const [full, setFullState] = useState(savedFull);
+  const setFull = (v: boolean) => {
+    try {
+      localStorage.setItem("ls.overlay.full", v ? "1" : "");
+    } catch {
+      /* private window */
+    }
+    setFullState(v);
+  };
   return (
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <ConfirmProvider>
-          {OVERLAY && <OverlayBar />}
-          <Shell />
+          {OVERLAY && <OverlayBar full={full} setFull={setFull} />}
+          {OVERLAY && !full ? (
+            <Suspense fallback={null}>
+              <LiveOverlay />
+            </Suspense>
+          ) : (
+            <Shell />
+          )}
           {/* 1.2: unsaved work in a tool is asked about before the app quits */}
           {ON_THIS_COMPUTER && <QuitGuard />}
           {/* one radio for the whole app, setup included: what's playing carries on from
@@ -104,15 +130,20 @@ export default function App() {
   );
 }
 
-/** The overlay's own bar: drag it, close it */
-function OverlayBar() {
+/** The overlay's own bar: drag it, the panel or the whole app, close it */
+function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) => void }) {
   const { t } = useT("nav");
   return (
     <div className="overlay-bar" data-tauri-drag-region>
       <span data-tauri-drag-region>{t("overlay.title")}</span>
-      <button type="button" className="btn" aria-label={t("overlay.close")} onClick={() => void postJson("/api/app/overlay", { on: false }).catch(() => {})}>
-        ×
-      </button>
+      <span className="overlay-bar-btns">
+        <button type="button" className="btn" title={t("overlay.viewInfo")} onClick={() => setFull(!full)}>
+          {full ? t("overlay.panel") : t("overlay.fullApp")}
+        </button>
+        <button type="button" className="btn" aria-label={t("overlay.close")} onClick={() => void postJson("/api/app/overlay", { on: false }).catch(() => {})}>
+          ×
+        </button>
+      </span>
     </div>
   );
 }

@@ -852,8 +852,11 @@ test("in the overlay window: its own bar, the compact app, Career's next night",
   await open(page, { section: "career", handle: (p, post, b) => (p === "/api/app/overlay" ? { ok: true, open: false } : c.handle(p, post, b)), posts, query: "overlay=1" });
   const bar = page.locator(".overlay-bar");
   await expect(bar).toBeVisible();
-  await expect(page.getByRole("button", { name: "Overlay", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Basement Heroes", level: 1 })).toBeVisible();
+  // (the overlay's panel first: career-overlay.spec.ts; the whole app is a click away)
+  await bar.getByRole("button", { name: "Full app" }).click();
+  // (no top bar button to open it: the Career page's own Overlay page button stays)
+  await expect(page.locator("button.qb").filter({ hasText: /^Overlay$/ })).toHaveCount(0);
+  await expect(page.locator(".career-switch")).toContainText("Basement Heroes");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "overlay");
   await bar.getByRole("button", { name: "Close the overlay" }).click();
