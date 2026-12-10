@@ -7,9 +7,14 @@ book t lost name=Force B
 book t gun name=Default A
 book t gun name=Strong A halls
 book t gun name=Fake A to B
+book t gun name=B rush
 book t gun name=Slow B
+book t gun name=Fake B to A
+book t gun name=Spread
 book t gun name=Eco rush A halls
 book t last name=Default A
+book t gun name=GB split: mid into the connector
+book t gun name=Fake mid, B after a pick
 book t gun name=Demo: B through the halls
 book t gun name=Demo: B through the halls
 book t gun name=Demo: B through the halls
@@ -18,6 +23,12 @@ book t gun name=Demo: A through mid and the halls
 book t gun name=Demo: A through mid and the halls
 book t gun name=Demo: mid show, B
 book t gun name=Demo: default, collapse A
+book t gun name=x6 4-1 A halls
+book t gun name=compLexity cbble default
+book t gun name=compLexity cbble fake default
+book t gun name=compLexity anti hall stack
+book t gun name=compLexity anti middle stack
+book t gun name=compLexity storm
 book ct mix
 book ct pistol name=Pistol 3 B 2 A halls
 book ct pistol name=Pistol 2 B 2 connector 1 tower
@@ -181,7 +192,7 @@ stop -2031 1749 0
 stop -3105 192 0
 stop -2850 -400 0
 post -2850 -400 0
-plan t src=CSS era=all conf=well id=cbble-t7 name=Spread
+plan t src=CSS era=all conf=well id=cbble-t7 often=rarely name=Spread
 finish name=Strong A halls
 finish name=Slow B
 group 2 name=A halls
@@ -381,7 +392,7 @@ stop -1391 -1051 -64
 stop -600 -1000 -128
 stop 1070 -1040 -128 do=hold on=contact throw=he
 post -600 -1000 -128
-plan t deadline=80 src=GB era=2005 conf=well id=p6-cb-gb-split ref=GF-29255 name=GB split: mid into the connector
+plan t deadline=80 src=GB era=2005 conf=well id=p6-cb-gb-split ref=GF-29255 often=rarely name=GB split: mid into the connector
 group 1 name=B halls hold
 stop 464 2256 -256
 stop -300 1500 0
@@ -410,7 +421,7 @@ stop 1070 -1040 -128
 stop 1200 -1300 -128
 post 1070 -1040 -128
 post 1200 -1300 -128
-plan t deadline=78 src=x6tence era=2005 conf=well id=p6-cb-fakemid ref=GF-29255 name=Fake mid, B after a pick
+plan t deadline=78 src=x6tence era=2005 conf=well id=p6-cb-fakemid ref=GF-29255 often=rarely name=Fake mid, B after a pick
 group 2 job=bait name=Mid show
 stop 300 2100 30
 stop -1500 2150 -89
