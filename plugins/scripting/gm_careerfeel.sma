@@ -48,6 +48,11 @@
 #define TASK_TICK    8400
 #define TASK_FX      8401
 #define TASK_LIVE    8402
+// a queued line can start the next step of a moment when it actually shows
+#define TAG_NONE    0
+#define TAG_RITUAL  1
+#define TAG_TROPHY  2
+#define TAG_DARK    3
 
 // ---- tonight's settings (career_feel.ini) -----------------------------------------------------
 #define F_RITUAL 0
@@ -85,6 +90,9 @@ new g_MsN, g_MsWho[MAXM][32], g_MsKind[MAXM][16], g_MsBefore[MAXM], g_MsMark[MAX
 
 #define MAXL 12
 new g_LvN, g_LvBot[MAXL][32], g_LvLine1[MAXL][TXT], g_LvLine2[MAXL][TXT], g_LvQuit[MAXL][64]
+// (leave= is the bot's line when his clan won, leave_lost= when it lost; same order)
+new g_LlN, g_LlBot[MAXL][32], g_LlLine1[MAXL][TXT], g_LlLine2[MAXL][TXT]
+new g_Won = -1
 new g_DdN, g_DdBot[MAXL][32], g_DdDuring[MAXL][TXT], g_DdWon[MAXL][TXT], g_DdLost[MAXL][TXT]
 
 #define MAXS 4
@@ -106,6 +114,7 @@ new g_LogoSpr, g_BannerSpr[6], g_SpraySpr
 
 // ---- the HUD queue (ls_hudplan.inc) ---------------------------------------------------------
 #define MAXQ 24
+new g_QTag[MAXQ]   // what starts when it shows (TAG_*)
 new g_QN, g_QReg[MAXQ], g_QPrio[MAXQ], g_QRgb[MAXQ][3], Float:g_QHold[MAXQ], Float:g_QDead[MAXQ], g_QText[MAXQ][3][TXT], g_QLines[MAXQ], g_QSeq[MAXQ]
 new g_Seq
 new Float:g_RegBusy[4], Float:g_RegBox[4][4]
@@ -131,6 +140,8 @@ new bool:g_Crowd, bool:g_Tick, bool:g_Dark
 new g_MsgTextMsg, g_MsgHudTextPro, g_MsgStatusText, g_MsgScreenFade
 new bool:g_Paused[4]
 new g_FxLeft, Float:g_FxSpot[3], g_DarkStep
+new g_EndStep, bool:g_EndTrophy, bool:g_CountdownOn
+new bool:g_HudLog   // +localinfo ls_feel_log 1 (tests): every line shown, with its box, in the AMXX log
 
 public plugin_precache()
 {
@@ -195,7 +206,11 @@ public plugin_init()
 		g_RegY[r] = LSR_Y[r]
 	// pub nights with Quake sounds: miscstats keeps its rows, our MATCH lines go up into BANNER
 	if (g_Lv[F_QUAKE])
+	{
+		// (and the toasts too: miscstats' spectator line sits at 0.60)
 		g_RegY[LSR_MATCH] = LSR_Y[LSR_BANNER]
+		g_RegY[LSR_TOAST] = LSR_Y[LSR_BANNER]
+	}
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_logevent("ev_roundstart", 2, "1=Round_Start")
 	register_logevent("ev_roundend", 2, "1=Round_End")
@@ -219,7 +234,7 @@ public plugin_init()
 	register_concmd("amx_csay", "cmd_csay")
 	register_clcmd("say", "cmd_say")
 	register_srvcmd("gm_announce", "cmd_host")
-	register_srvcmd("gm_restart_warn", "cmd_host")
+	register_srvcmd("gm_extraswarn", "cmd_host")
 	set_task(0.1, "task_hud", TASK_HUD, _, _, "b")
 	set_task(1.0, "task_corner", TASK_CORNER, _, _, "b")
 	// pub plugins that would draw over the night (server ads, statsx's death boxes): back with the next map
@@ -227,6 +242,9 @@ public plugin_init()
 	pause_pub(1, "scrollmsg.amxx")
 	pause_pub(2, "statsx.amxx")
 	g_Hltv = g_HltvBase
+	new lg[4]
+	get_localinfo("ls_feel_log", lg, charsmax(lg))
+	g_HudLog = lg[0] == '1'
 	server_print("[Career feel] night %s (%s): on", g_Id, g_Night)
 }
 
@@ -490,7 +508,7 @@ bool:read_feel(const want[])
 			if (safe_path(val, g_Banner[g_BannerN], charsmax(g_Banner[])))
 				g_BannerN++
 		}
-		else if (equal(key, "hltv"))
+		else if (equal(key, "viewers"))
 		{
 			new a[12], b[12]
 			strtok(val, a, charsmax(a), b, charsmax(b), ',')
@@ -527,6 +545,14 @@ bool:read_feel(const want[])
 			copy(g_LvLine1[l], charsmax(g_LvLine1[]), fl[1])
 			copy(g_LvLine2[l], charsmax(g_LvLine2[]), fl[2])
 			copy(g_LvQuit[l], charsmax(g_LvQuit[]), fl[3])
+		}
+		else if (equal(key, "leave_lost") && g_LlN < MAXL)
+		{
+			split_fields(val, fl, 4)
+			new l = g_LlN++
+			copy(g_LlBot[l], charsmax(g_LlBot[]), fl[0])
+			copy(g_LlLine1[l], charsmax(g_LlLine1[]), fl[1])
+			copy(g_LlLine2[l], charsmax(g_LlLine2[]), fl[2])
 		}
 		else if (equal(key, "dead") && g_DdN < MAXL)
 		{
@@ -647,6 +673,8 @@ bool:is_who(id, const who[])
 occupy(id, o, Float:secs)
 {
 	new Float:until = get_gametime() + secs
+	if (g_HudLog)
+		log_amx("[feelhud] occupied o=%d p=%d t=%.2f until=%.2f", o, id, get_gametime(), until)
 	if (until > g_OccUntil[id][o])
 		g_OccUntil[id][o] = until
 }
@@ -660,7 +688,7 @@ public feel_hud_ext(region, prio, rgb, Float:hold, Float:wait, const text[])
 	return 1
 }
 
-queue_text(region, prio, rgb, Float:hold, Float:wait, const text[], rgb2 = -1)
+queue_text(region, prio, rgb, Float:hold, Float:wait, const text[], rgb2 = -1, tag = TAG_NONE)
 {
 	if (g_QN >= MAXQ)
 	{
@@ -679,6 +707,7 @@ queue_text(region, prio, rgb, Float:hold, Float:wait, const text[], rgb2 = -1)
 	g_QHold[q] = hold
 	g_QDead[q] = get_gametime() + wait
 	g_QSeq[q] = ++g_Seq
+	g_QTag[q] = tag
 	g_QRgb[q][0] = rgb
 	g_QRgb[q][1] = rgb2 < 0 ? rgb : rgb2
 	g_QRgb[q][2] = rgb2 < 0 ? rgb : rgb2
@@ -713,6 +742,7 @@ q_remove(q)
 		g_QHold[i] = g_QHold[i + 1]
 		g_QDead[i] = g_QDead[i + 1]
 		g_QSeq[i] = g_QSeq[i + 1]
+		g_QTag[i] = g_QTag[i + 1]
 		g_QLines[i] = g_QLines[i + 1]
 		for (new l = 0; l < 3; l++)
 		{
@@ -759,8 +789,8 @@ public task_hud()
 	{
 		if (now < g_RegBusy[r])
 			continue
-		// MATCH shares BANNER's place on Quake nights: one at a time there
-		if (g_RegY[LSR_MATCH] == g_RegY[LSR_BANNER] && (r == LSR_MATCH && now < g_RegBusy[LSR_BANNER] || r == LSR_BANNER && now < g_RegBusy[LSR_MATCH]))
+		// MATCH and TOAST share BANNER's place on Quake nights: one at a time there
+		if (shares_place(r, now))
 			continue
 		// the best waiting one for this region
 		new best = -1
@@ -774,10 +804,28 @@ public task_hud()
 		if (!box_free(box))
 			continue
 		show_region(r, best)
+		if (g_HudLog)
+			log_amx("[feelhud] show r=%d t=%.2f until=%.2f box=%.3f,%.3f,%.3f,%.3f text=%s|%s|%s", r, now, now + g_QHold[best] + 0.5, box[0], box[1], box[2], box[3], g_QText[best][0], g_QLines[best] > 1 ? g_QText[best][1] : "", g_QLines[best] > 2 ? g_QText[best][2] : "")
 		g_RegBox[r] = box
 		g_RegBusy[r] = now + 0.15 + g_QHold[best] + 0.35 + 0.15
+		new tag = g_QTag[best]
 		q_remove(best)
+		if (tag == TAG_RITUAL)
+			ritual_countdown()
+		else if (tag == TAG_TROPHY)
+			set_task(equal(g_Night, "lan") ? 7.0 : 5.5, "task_dark", TASK_END + 30)
+		else if (tag == TAG_DARK)
+			set_task(4.8, "task_light", TASK_END + 32)
 	}
+}
+
+// another region at the same place is showing something now
+bool:shares_place(r, Float:now)
+{
+	for (new o = 0; o < LSR_CORNER; o++)
+		if (o != r && g_RegY[o] == g_RegY[r] && now < g_RegBusy[o])
+			return true
+	return false
 }
 
 region_box(r, q, Float:box[4])
@@ -849,6 +897,8 @@ public task_corner()
 			g_CornerText[p][0] = 0
 			continue
 		}
+		if (g_HudLog && !equal(g_CornerText[p], text))
+			log_amx("[feelhud] corner p=%d t=%.2f box=%.3f,%.3f,%.3f,%.3f text=%s", p, get_gametime(), box[0], box[1], box[2], box[3], text)
 		set_hudmessage(170, 170, 170, LSR_X[LSR_CORNER], LSR_Y[LSR_CORNER], 0, 0.0, 1.25, 0.0, 0.1, -1)
 		ShowSyncHudMsg(p, g_SyncCorner, "%s", text)
 		copy(g_CornerText[p], charsmax(g_CornerText[]), text)
@@ -924,6 +974,9 @@ public cmd_say(id)
 {
 	new said[8]
 	read_argv(1, said, charsmax(said))
+	// gm_extras' phone link code line (0.30, 12 s) after say /link
+	if (equali(said, "/link", 5))
+		occupy(id, LSO_HOST, 13.0)
 	if (said[0] != '@' || !(get_user_flags(id) & ADMIN_CHAT))
 		return PLUGIN_CONTINUE
 	new n = said[1] == '@' ? (said[2] == '@' ? 3 : 2) : 1
@@ -1464,38 +1517,73 @@ public feel_over(won, s0, s1, d, e, f)
 	if (!g_On || g_Over)
 		return 0
 	g_Over = true
+	g_Won = won
 	g_Score[0] = s0
 	g_Score[1] = s1
 	remove_task(TASK_HLTV)
 	end_clutch(false, false)
 	stop_tick()
-	new Float:t = 0.5
-	if (g_Final && won == 0 && g_Lv[F_TROPHY])
-	{
-		set_task(t, "task_trophy", TASK_END)
-		t += equal(g_Night, "lan") ? 11.0 : 9.0
-	}
-	if (ritual_tonight())
-	{
-		set_task(t, "task_ritual", TASK_END + 1)
-		t += 6.5
-	}
-	else
-	{
-		// the plain line gm_scrim would have shown
-		new line[TXT]
-		over_line(won, line, charsmax(line))
-		queue_text(LSR_MATCH, LSP_TOP, 0xFFDC50, 6.0, 10.0, line)
-		t += 2.0
-	}
-	if (g_Lv[F_REPORT])
-	{
-		set_task(t, "task_report", TASK_END + 2)
-		t += 1.0
-	}
-	set_task(t + 1.5, "task_leave_start", TASK_END + 3)
+	// one step after another: trophy, ritual (or the plain line), report, goodbyes
+	g_EndStep = 0
+	g_EndTrophy = g_Final && won == 0 && g_Lv[F_TROPHY]
+	set_task(0.5, "end_next", TASK_END + 40)
 	write_result()
 	return 1
+}
+
+// the next step of the end of the match
+public end_next()
+{
+	remove_task(TASK_END + 41)
+	for (;;)
+	{
+		g_EndStep++
+		if (g_EndStep == 1 && g_EndTrophy)
+		{
+			task_trophy()
+			// (task_light goes on to the next step)
+			set_task(25.0, "end_next", TASK_END + 41)
+			return
+		}
+		if (g_EndStep == 2)
+		{
+			if (ritual_tonight())
+			{
+				g_CountdownOn = false
+				task_ritual()
+				set_task(13.0, "task_ritual_force", TASK_END + 42)
+				set_task(25.0, "end_next", TASK_END + 41)
+			}
+			else
+			{
+				new line[TXT]
+				over_line(g_Won, line, charsmax(line))
+				queue_text(LSR_MATCH, LSP_TOP, 0xFFDC50, 6.0, 10.0, line)
+				set_task(2.0, "end_next", TASK_END + 41)
+			}
+			return
+		}
+		if (g_EndStep == 3 && g_Lv[F_REPORT])
+		{
+			task_report()
+			set_task(1.5, "end_next", TASK_END + 41)
+			return
+		}
+		if (g_EndStep == 4)
+		{
+			task_leave_start()
+			return
+		}
+		if (g_EndStep > 4)
+			return
+	}
+}
+
+// the ritual's line never got its turn: the countdown goes on without it
+public task_ritual_force()
+{
+	if (!g_CountdownOn)
+		ritual_countdown()
 }
 
 bool:ritual_tonight()
@@ -1517,7 +1605,16 @@ public task_ritual()
 	new line[TXT], t[2 * TXT + 4]
 	over_line(g_Score[0] > g_Score[1] ? 0 : (g_Score[0] < g_Score[1] ? 1 : -1), line, charsmax(line))
 	formatex(t, charsmax(t), "%s^n%L", line, LANG_SERVER, "CF_RITUAL_FREEZE")
-	queue_text(LSR_BANNER, LSP_TOP, 0xFFD23C, 3.4, 4.0, t)
+	// (everyone is frozen: it may wait for the last kills to leave the corner)
+	queue_text(LSR_BANNER, LSP_TOP, 0xFFD23C, 3.4, 12.0, t, -1, TAG_RITUAL)
+}
+
+ritual_countdown()
+{
+	if (g_CountdownOn)
+		return
+	g_CountdownOn = true
+	remove_task(TASK_END + 42)
 	for (new p = 1; p < MAXP; p++)
 		if (is_user_connected(p) && !is_user_bot(p))
 			client_cmd(p, "+showscores")
@@ -1566,6 +1663,7 @@ public task_ritual_done()
 		if (is_user_connected(p) && !is_user_bot(p))
 			client_cmd(p, "-showscores")
 	write_result()
+	set_task(1.0, "end_next", TASK_END + 41)
 }
 
 // 2. the match report: the app's page, or a short text version
@@ -1633,6 +1731,21 @@ motd_text(id)
 	write_result()
 }
 
+// a leave entry's line (1 or 2) for how his clan did tonight
+leave_line(l, which, out[], len)
+{
+	copy(out, len, which == 1 ? g_LvLine1[l] : g_LvLine2[l])
+	new id = by_name(g_LvBot[l])
+	if (!id || g_Won < 0 || clan_of(id) == g_Won)
+		return
+	for (new k = 0; k < g_LlN; k++)
+		if (equal(g_LlBot[k], g_LvBot[l]))
+		{
+			copy(out, len, which == 1 ? g_LlLine1[k] : g_LlLine2[k])
+			return
+		}
+}
+
 // 3. the gg wave, then one by one, IRC style
 public task_leave_start()
 {
@@ -1649,9 +1762,11 @@ public task_leave_start()
 		new id = by_name(g_LvBot[l])
 		if (!id || !is_user_bot(id))
 			continue
-		if (g_LvLine1[l][0])
+		new line[TXT]
+		leave_line(l, 1, line, charsmax(line))
+		if (line[0])
 		{
-			bot_say_later(id, g_LvLine1[l], t)
+			bot_say_later(id, line, t)
 			t += random_float(0.5, 1.3)
 		}
 	}
@@ -1670,8 +1785,10 @@ public task_quit(taskid)
 	new id = by_name(g_LvBot[l])
 	if (!id || !is_user_bot(id))
 		return
-	if (g_LvLine2[l][0] && g_Lv[F_LEAVE] >= 2)
-		engclient_cmd(id, "say", g_LvLine2[l])
+	new line[TXT]
+	leave_line(l, 2, line, charsmax(line))
+	if (line[0] && g_Lv[F_LEAVE] >= 2)
+		engclient_cmd(id, "say", line)
 	set_task(0.9, "task_quit_now", TASK_LEAVE + 50 + l)
 }
 
@@ -1731,7 +1848,7 @@ public task_trophy()
 	gather_winners(spot, ang)
 	new t[2 * TXT + 4]
 	formatex(t, charsmax(t), "%s^n%s", g_TrophyTitle[0] ? g_TrophyTitle : g_Clan[0], g_TrophySub)
-	queue_text(LSR_BANNER, LSP_TOP, 0xFFCC33, 5.5, 6.0, t, 0xD8B860)
+	queue_text(LSR_BANNER, LSP_TOP, 0xFFCC33, 5.5, 12.0, t, 0xD8B860, TAG_TROPHY)
 	new bool:lan = equal(g_Night, "lan") ? true : false
 	if (g_Lv[F_TROPHY] >= 2 && !g_Mute)
 	{
@@ -1747,7 +1864,6 @@ public task_trophy()
 		g_FxSpot = spot
 		set_task(0.3, "task_fireworks", TASK_FX)
 	}
-	set_task(lan ? 7.0 : 5.5, "task_dark", TASK_END + 30)
 }
 
 public task_fireworks()
@@ -1900,8 +2016,9 @@ public task_dark()
 	g_Dark = true
 	g_DarkStep = 0
 	set_task(0.12, "task_dark_step", TASK_END + 31, _, _, "a", 6)
-	queue_text(LSR_BANNER, LSP_TOP, 0xFFCC33, 3.5, 4.0, t, 0xD8B860)
-	set_task(4.8, "task_light", TASK_END + 32)
+	queue_text(LSR_BANNER, LSP_TOP, 0xFFCC33, 3.5, 6.0, t, 0xD8B860, TAG_DARK)
+	// (in case the title never shows: the light comes back anyway)
+	set_task(12.0, "task_light", TASK_END + 33)
 }
 
 public task_dark_step()
@@ -1919,6 +2036,10 @@ public task_light()
 			engfunc(EngFunc_SetView, p, p)
 	if (g_LogoEnt && pev_valid(g_LogoEnt))
 		set_pev(g_LogoEnt, pev_effects, pev(g_LogoEnt, pev_effects) | EF_NODRAW)
+	remove_task(TASK_END + 33)
+	remove_task(TASK_END + 32)
+	if (g_Over && g_EndStep == 1)
+		set_task(1.0, "end_next", TASK_END + 41)
 }
 
 // ---- LAN atmosphere (moment 10) -------------------------------------------------------------

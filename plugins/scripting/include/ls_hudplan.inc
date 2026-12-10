@@ -86,8 +86,8 @@
 // A region: x (-1.0 centered), y of the first line, line step, lines it holds
 // (literal sizes: an array sized by an enum constant loses its Float tag in amxxpc)
 stock const Float:LSR_X[4] = { -1.0, -1.0, -1.0, 0.015 }
-stock const Float:LSR_Y[4] = { 0.115, 0.205, 0.665, 0.240 }
-stock const Float:LSR_STEP = 0.032
+stock const Float:LSR_Y[4] = { 0.115, 0.205, 0.555, 0.195 }
+stock const Float:LSR_STEP = 0.036
 stock const LSR_LINES[4] = { 2, 3, 2, 3 }
 
 // Other HUD users as boxes {x0, y0, x1, y1} (screen fractions), measured (see the header)
@@ -106,23 +106,26 @@ stock const LSR_LINES[4] = { 2, 3, 2, 3 }
 #define LSO_MISCROUND 12  // miscstats at round start
 #define LSO_COUNT 13
 stock const Float:LSO_BOX[13][4] = {
-	{ 0.10, 0.300, 0.90, 0.420 },  // center print (2 lines)
-	{ 0.10, 0.570, 0.90, 0.650 },  // hints
-	{ 0.25, 0.560, 0.75, 0.600 },  // status text
-	{ 0.62, 0.000, 1.00, 0.230 },  // kill feed
-	{ 0.00, 0.280, 0.46, 0.760 },  // menus
-	{ 0.04, 0.630, 0.80, 0.760 },  // tsay
-	{ 0.10, 0.180, 0.90, 0.305 },  // csay
-	{ 0.10, 0.280, 0.90, 0.405 },  // @@
-	{ 0.10, 0.780, 0.90, 0.905 },  // @@@
-	{ 0.10, 0.295, 0.90, 0.370 },  // host lines
-	{ 0.10, 0.175, 0.90, 0.300 },  // welcome (3 lines)
-	{ 0.04, 0.245, 0.96, 0.540 },  // miscstats kill rows
-	{ 0.10, 0.295, 0.90, 0.330 }   // miscstats round row
+	{ 0.10, 0.330, 0.90, 0.480 },  // center print: the engine draws it from 0.35 (up to 4 lines)
+	{ 0.10, 0.640, 0.90, 0.780 },  // hints: titles.txt $position -1 0.65 (up to 3 lines)
+	{ 0.20, 0.700, 0.80, 0.920 },  // status text (aim): bottom middle
+	{ 0.55, 0.000, 1.00, 0.250 },  // kill feed: right, 5 lines
+	{ 0.00, 0.150, 0.50, 0.850 },  // menus: left, centered up and down (radio, AMXX, vote)
+	{ 0.04, 0.630, 0.85, 0.760 },  // tsay rows 3-6
+	{ 0.10, 0.180, 0.90, 0.320 },  // csay rows 3-6
+	{ 0.10, 0.280, 0.90, 0.420 },  // @@ rows 3-6
+	{ 0.10, 0.780, 0.90, 0.920 },  // @@@ rows 3-6
+	{ 0.10, 0.290, 0.90, 0.380 },  // host lines at 0.30 (2 lines)
+	{ 0.10, 0.170, 0.90, 0.300 },  // welcome at 0.18 (3 lines)
+	{ 0.04, 0.240, 0.96, 0.560 },  // miscstats after a kill: 0.25-0.38 centered, 0.50 left
+	{ 0.10, 0.290, 0.90, 0.340 }   // miscstats round row 0.30
 }
 stock const Float:LSO_SECS[13] = { 3.5, 6.5, 1.6, 6.5, 0.0, 7.3, 7.3, 7.3, 7.3, 8.8, 7.0, 6.8, 6.8 }
 
-// A line's width as a screen fraction (the HUD font at 1024x768, measured; caps are wider)
+// The HUD font is a fixed ~13 px face (measured on a real client: 20 px a line, ~7.4 px a character
+// on average), so in screen fractions it's biggest at the smallest resolution the plan is made for,
+// 800x600: a line is 0.033 of the height (LSR_STEP leaves a little air) and these widths are 800 px ones.
+// A line's width as a screen fraction (caps are wider)
 stock Float:lshud_width(const text[])
 {
 	new Float:w = 0.0
