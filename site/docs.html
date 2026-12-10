@@ -2258,25 +2258,28 @@ public on_spawn(id)
   </ul>
   <p id="server-name" data-keywords="server name hostname length language">A server's name can be in any language, up to 63 characters. Letters outside plain English take more room, so the name field counts down what's left.</p>
   <p><b>Add one you already run</b> brings in an existing server. <b>Bots play on an empty server</b> (Overview) keeps a few bots on so it looks alive in the list.</p>
-  <h2 id="server-tabs">A server's tabs</h2>
+  <h2 id="server-tabs" data-keywords="sections overview game players library advanced tabs">A server's sections and tabs</h2>
+  <p>A server's page has five sections across the top: <b>Overview</b>, <b>Game</b>, <b>Players</b>, <b>Library</b> and <b>Advanced</b>. The open section's tabs are below them, and a section reopens on the tab you last had open there. A count on a section or tab means something needs a look, like player reports waiting.</p>
   <div class="table">
   <table>
-    <thead><tr><th>Tab</th><th>What's in it</th></tr></thead>
+    <thead><tr><th>Section</th><th>Tab</th><th>What's in it</th></tr></thead>
     <tbody>
-      <tr><td><b>Overview</b></td><td>Status, main settings, console</td></tr>
-      <tr><td><b>Who can join</b></td><td>Visibility, password, address, the server list</td></tr>
+      <tr><td rowspan="3"><b>Overview</b></td><td><b>Overview</b></td><td>Status, main settings, console</td></tr>
       <tr><td><b>Health</b></td><td><a href="#maintenance">Updates, security, backups, daily restart, repair, crashes</a></td></tr>
+      <tr><td><b>Who can join</b></td><td>Visibility, password, address, the server list</td></tr>
+      <tr><td rowspan="4"><b>Game</b></td><td><b>Modes</b></td><td>The mode and its own settings</td></tr>
       <tr><td><b>Rotation &amp; extras</b></td><td><a href="#rotation">Rotation, adverts, kicks, votes</a></td></tr>
-      <tr><td><b>Spectators &amp; demos</b></td><td><a href="#hltv">HLTV</a></td></tr>
-      <tr><td><b>Website, downloads &amp; Discord</b></td><td><a href="#website-status">Site, Discord, fast downloads</a> (Linux)</td></tr>
-      <tr><td><b>Modes</b>, <b>Bots</b>, <b>Rules</b>, <b>Effects</b>, <b>Add-ons</b></td><td>As for your game</td></tr>
+      <tr><td><b>Rules</b>, <b>Bots</b>, <b>Effects</b>, <b>Add-ons</b></td><td>As for your game</td></tr>
       <tr><td><b>AI &amp; voice</b></td><td><a href="#ai-conversation">AI Conversation</a> and <a href="#voice">voice commands</a></td></tr>
-      <tr><td><b>Players</b>, <b>Moderation</b>, <b>Stats</b>, <b>Admins</b>, <b>Welcome page</b></td><td><a href="#running-a-server">Its people</a></td></tr>
+      <tr><td><b>Players</b></td><td><b>Players</b>, <b>Moderation</b>, <b>Admins</b>, <b>Stats</b>, <b>Welcome page</b></td><td><a href="#running-a-server">Its people</a></td></tr>
+      <tr><td><b>Library</b></td><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get maps &amp; more</b>, <b>Community content</b></td><td>Its content; changes go up as you make them</td></tr>
+      <tr><td rowspan="3"><b>Advanced</b></td><td><b>Spectators &amp; demos</b></td><td><a href="#hltv">HLTV</a></td></tr>
       <tr><td><b>Shared control</b></td><td><a href="#shared-control">Helpers</a></td></tr>
-      <tr><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get more</b></td><td>Its content; changes go up as you make them</td></tr>
+      <tr><td><b>Website, downloads &amp; Discord</b></td><td><a href="#website-status">Site, Discord, fast downloads</a> (Linux)</td></tr>
     </tbody>
   </table>
   </div>
+  <p id="your-game-page" data-keywords="your game moderation stats admins welcome host">Your own game is the first row of <b>Host</b>'s list, <b>Your game</b>. Its page has the same bar: <b>Players</b> holds its Moderation, Admins, Stats and Welcome page, and <b>Game</b> and <b>Library</b> link to the Play and Library pages your game uses.</p>
   <h2 id="tick-rate" data-keywords="sys_ticrate tickrate hit registration fps">Tick rate</h2>
   <p>Game updates per second, bots included, on <b>Overview</b> › <b>Advanced</b> (from the next start): <b>300</b> (default) suits most, <b>500</b> if there's CPU to spare, <b>1000</b> mostly costs CPU, <b>100</b> for a slow machine. Players get at most 101 updates a second either way. <code>+sys_ticrate</code> in <b>Extra start options</b>, or <code>sys_ticrate</code> in server.cfg, overrides the pick.</p>
   <h2 id="maintenance">Health and repairs</h2>

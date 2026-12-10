@@ -24,6 +24,7 @@ import { QuickBar } from "./views/QuickBar";
 import { Sounds } from "./views/Sounds";
 import { FUN_NOTE, MatchButtons, RULES_NOTE, SavedSettingsPage, SettingsPage } from "./views/Settings";
 import { Welcome } from "./views/Welcome";
+import { isYourGamePage, YourGame } from "./views/YourGame";
 import { WhatsNew } from "./views/WhatsNew";
 import { anySetUp, Setup } from "./views/Setup";
 // 2.0: the sidebar's hubs (hubs.ts), Jump to (⌘K) and the cross-links' Back to
@@ -507,6 +508,7 @@ function Shell() {
       onOverview={() => goPage("servers")}
       onNew={() => void openPage("servers", ask).then((ok) => ok && go("servers", "new"))}
       onOpen={(id) => goPage(`servers@${id}`)}
+      yourGame={{ hosting: !!localOnline, pill: pill("moderation"), onOpen: () => goPage("yourgame") }}
     />
   );
   // what the folded hubs say (hubStatus below)
@@ -613,12 +615,23 @@ function Shell() {
                 ) : (
                   <Servers scan={scan} list={servers} loadError={serversQ.isError && !servers} onOpen={enterServer} onChanged={refreshServers} />
                 ))}
-              {section === "admins" && <Admins data={online} installed={app?.game?.installed} />}
-              {section === "welcome" && <Welcome target="local" />}
+              {isYourGamePage(section) && (
+                <YourGame
+                  section={section}
+                  online={online}
+                  gameName={myGameName}
+                  reports={reports}
+                  modsOutdated={localApp?.game?.outdated?.length ?? 0}
+                  players={online ? <Players data={online} refresh={refresh} /> : null}
+                >
+                  {section === "admins" && <Admins data={online} installed={app?.game?.installed} />}
+                  {section === "welcome" && <Welcome target="local" />}
+                  {section === "moderation" && <Community target="local" part="moderation" />}
+                  {section === "stats" && <Community target="local" part="stats" />}
+                </YourGame>
+              )}
               {section === "sounds" && <Sounds target="local" />}
               {section === "extras" && <ServerExtras target="local" />}
-              {section === "moderation" && <Community target="local" part="moderation" />}
-              {section === "stats" && <Community target="local" part="stats" />}
               {section === "more" && <GetMore onInstalled={refreshMaps} />}
               {section === "skins" && <MySkins />}
               {section === "tools" && <Tools maps={allMaps} />}
@@ -774,7 +787,7 @@ const SERVERS_FOLD = "ls.serversOpen";
  * server unfolds it), then Overview (the list page), each server (straight to its page)
  * and New server.
  */
-function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen, bare }: { servers: ServerInfo[]; section: Section; openId: string | null; pill: React.ReactNode; onOverview: () => void; onNew: () => void; onOpen: (id: string) => void; /** 2.0: inside the Host hub, no header of its own */ bare?: boolean }) {
+function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen, bare, yourGame }: { servers: ServerInfo[]; section: Section; openId: string | null; pill: React.ReactNode; onOverview: () => void; onNew: () => void; onOpen: (id: string) => void; /** 2.0: inside the Host hub, no header of its own */ bare?: boolean; /** 2.0: your game, the list's first row (its own page, with the same sections as a server's) */ yourGame?: { hosting: boolean; pill: React.ReactNode; onOpen: () => void } }) {
   const { t } = useT("nav");
   const [folded, setFolded] = useState(() => {
     try {
@@ -828,6 +841,15 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen,
             <span className="side-server-name">{t("servers.all")}</span>
             {bare && pill}
           </button>
+          {yourGame && (
+            <button className="side-server your-game-row" aria-current={!openId && isYourGamePage(section) ? "page" : undefined} title={`${t("where.yourGame")} · ${yourGame.hosting ? t("serverState.running") : t("yourGamePage.hostsWhenYouPlay")}`} onClick={yourGame.onOpen}>
+              <span className={`side-dot ${yourGame.hosting ? "on" : ""}`} aria-hidden="true" />
+              <span className="side-server-name">{t("where.yourGame")}</span>
+              {!yourGame.hosting && <span className="side-server-note" aria-hidden="true">{t("yourGamePage.hostsWhenYouPlay")}</span>}
+              <span className="sr-only">, {yourGame.hosting ? t("serverState.running") : t("yourGamePage.hostsWhenYouPlay")}</span>
+              {yourGame.pill}
+            </button>
+          )}
           {shown.map((s) => (
             <button key={s.id} className="side-server" aria-current={here && openId === s.id ? "page" : undefined} title={`${s.name} · ${say(s)}`} onClick={() => onOpen(s.id)}>
               <span className={`side-dot ${dot(s)}`} aria-hidden="true" />

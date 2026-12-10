@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { DocsLink } from "./DocsLink";
 import { create } from "zustand";
-import { getJson, ON_COMPUTER_ONLY, ON_THIS_COMPUTER, postJson, useActions, useOnce, usePoll } from "../api";
+import { getJson, getJsonAt, ON_COMPUTER_ONLY, ON_THIS_COMPUTER, postJson, useActions, useOnce, usePoll } from "../api";
 import { ownMaps, reloadServers } from "../queries";
 import { useDirty, useDirtyStore, useNav } from "../store";
 import { restartPending, serverAddress, serverHost, type AppInfo, type MapInfo, type Online, type ServerInfo, type ServerList } from "../types";
@@ -31,6 +32,8 @@ import { Welcome } from "./Welcome";
 import { CrashBadge, CrashPanel } from "./CrashPanel"; // MCP: crash tracking
 import "./servers.css";
 import { capName, NameLeft } from "../serverName";
+import { noteTab, resolveTab, SECTION_IDS, SECTION_TABS, sectionLabel, sectionOf, sectionStart, sectionWhy, TABS, type ServerSectionId, type ServerTab } from "../serverSections";
+import { SectionBar } from "../SectionBar";
 import { englishText, tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName, shownAs } from "../gameText";
 
@@ -404,44 +407,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
   );
 }
 
-type Tab =
-  | "overview" | "join" | "health" | "extras" | "hltv" | "webstatus"
-  | "modes" | "bots" | "ai" | "match" | "fun" | "addons"
-  | "players" | "moderation" | "stats" | "admins" | "welcome" | "share"
-  | "mods" | "maps" | "skins" | "sounds" | "more" | "creations";
-/** remote: only for servers on a Linux machine. Server comes first: a server's page opens on its Overview. */
-const TABS = (): { id: Tab; label: string; group: string; live?: boolean; remote?: boolean }[] => ([
-  { id: "overview", label: tr("servers:tabs.overview"), group: tr("servers:tabs.server") },
-  { id: "join", label: tr("servers:tabs.whoCanJoin"), group: tr("servers:tabs.server") },
-  { id: "health", label: tr("servers:tabs.health"), group: tr("servers:tabs.server") },
-  { id: "extras", label: tr("servers:tabs.rotationExtras"), group: tr("servers:tabs.server") },
-  { id: "hltv", label: tr("servers:tabs.spectatorsDemos"), group: tr("servers:tabs.server") },
-  { id: "webstatus", label: tr("servers:tabs.websiteDownloadsDiscord"), group: tr("servers:tabs.server"), remote: true },
-  { id: "modes", label: tr("servers:tabs.modes"), group: tr("servers:tabs.game"), live: true },
-  { id: "bots", label: tr("servers:tabs.bots"), group: tr("servers:tabs.game"), live: true },
-  // AI Conversation and bot voice commands, both set up here (each has its own block)
-  { id: "ai", label: tr("servers:tabs.aiVoice"), group: tr("servers:tabs.game") },
-  { id: "match", label: tr("servers:tabs.rules"), group: tr("servers:tabs.game"), live: true },
-  { id: "fun", label: tr("servers:tabs.fun"), group: tr("servers:tabs.game"), live: true },
-  { id: "addons", label: tr("servers:tabs.addOns"), group: tr("servers:tabs.game"), live: true },
-  { id: "players", label: tr("servers:tabs.players"), group: tr("servers:tabs.people"), live: true },
-  { id: "moderation", label: tr("servers:tabs.moderation"), group: tr("servers:tabs.people") },
-  { id: "stats", label: tr("servers:tabs.stats"), group: tr("servers:tabs.people") },
-  { id: "admins", label: tr("servers:tabs.admins"), group: tr("servers:tabs.people") },
-  { id: "welcome", label: tr("servers:tabs.welcomePage"), group: tr("servers:tabs.people") },
-  { id: "share", label: tr("servers:tabs.sharedControl"), group: tr("servers:tabs.people") },
-  // (the same order as your own game's My library)
-  { id: "maps", label: tr("servers:tabs.maps"), group: tr("servers:tabs.library") },
-  { id: "mods", label: tr("servers:tabs.mods"), group: tr("servers:tabs.library") },
-  { id: "skins", label: tr("servers:tabs.skinsModels"), group: tr("servers:tabs.library") },
-  { id: "sounds", label: tr("servers:tabs.sounds"), group: tr("servers:tabs.library") },
-  { id: "more", label: tr("servers:tabs.getMore"), group: tr("servers:tabs.library") },
-  { id: "creations", label: tr("servers:tabs.communityContent"), group: tr("servers:tabs.library") }, // (community: maps and Studio modes from Tools > Community)
-]);
-const TAB_GROUPS = () => [...new Set(TABS().map((t) => t.group))];
-/** Older names for a tab, as other pages may still ask for it (openServerTab). */
-const OLD_TAB: Record<string, Tab> = { community: "moderation", friends: "join", voice: "ai", chatty: "ai", aiConversation: "ai" };
-
+type Tab = ServerTab;
 /** The tabs a server shared with you opens, by your role there (the owner's app decides
  *  what actually goes through; these are the pages that role uses). Mods need setup on
  *  the owner's side, so they aren't here yet. The rest show dimmed. */
@@ -468,46 +434,6 @@ function firstTab(s: ServerInfo): Tab {
   if (lastTab && tabsFor(s).includes(lastTab)) return lastTab;
   if (s.shared?.role === "moderator") return s.state === "running" ? "players" : "moderation";
   return "overview";
-}
-
-/** The tab strip; on a phone it scrolls sideways, with faded edges where more tabs are. */
-function TabStrip({ label, tab, shown, allowed, onPick }: { label: string; tab: Tab; shown: Tab[]; allowed: Tab[]; onPick: (t: Tab) => void }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ left: false, right: false });
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const fit = () => setEdges({ left: el.scrollLeft > 2, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
-    fit();
-    el.addEventListener("scroll", fit, { passive: true });
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => {
-      el.removeEventListener("scroll", fit);
-      ro.disconnect();
-    };
-  }, []);
-  return (
-    <div ref={box} className={`server-tabs${edges.left ? " more-left" : ""}${edges.right ? " more-right" : ""}`} role="tablist" aria-label={label}>
-      {TAB_GROUPS().filter((g) => TABS().some((t) => t.group === g && shown.includes(t.id))).map((g) => (
-        <div key={g} className="tab-group">
-          <span className="tab-group-name">{g}</span>
-          <div className="chips">
-            {TABS().filter((t) => t.group === g && shown.includes(t.id)).map((t) =>
-              allowed.includes(t.id) ? (
-                <button key={t.id} role="tab" className="chip" aria-selected={tab === t.id} onClick={() => onPick(t.id)}>{t.label}</button>
-              ) : (
-                // not your role's: still there, dimmed, and opening it says whose it is
-                <button key={t.id} role="tab" className="chip locked" aria-selected={tab === t.id} aria-disabled="true" title={lockedFor(t.id)} onClick={() => onPick(t.id)}>
-                  {t.label}<span className="chip-lock">{lockedFor(t.id)}</span>
-                </button>
-              ),
-            )}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
 }
 
 type RunningJob = { title: string; done: string; retry?: () => void };
@@ -597,6 +523,7 @@ export function ServerPage(props: {
   const [tab, setTabRaw] = useState<Tab>(() => firstTab(props.server));
   const setTab = (t: Tab) => {
     lastTab = t;
+    noteTab(t);
     setTabRaw(t);
   };
   // the map browser, opened from the Maps tab
@@ -628,13 +555,45 @@ export function ServerPage(props: {
   useEffect(() => {
     if (!focus?.startsWith("tab:")) return;
     useNav.getState().clearFocus();
-    const name = focus.slice(4);
-    const t = (OLD_TAB[name] ?? name) as Tab;
-    if (shown.includes(t)) void pick(t);
+    // (a tab's id, an older name for one, or a section's name: its tab you had open, else its first)
+    const t = resolveTab(focus.slice(4), shown, allowed);
+    if (t) void pick(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
   const back = async () => {
     if (await leaveOk()) onBack();
+  };
+  // what needs a look, on its tab and its section: reports waiting (Moderation), Loner-Strike
+  // updates waiting (Health)
+  const reportsOn = allowed.includes("moderation") && !off && !(s.shared && !s.shared.reachable);
+  const reportsQ = useQuery({
+    queryKey: ["reports", s.id],
+    queryFn: ({ signal }) => getJsonAt<{ reports?: { done: boolean }[] }>("/api/community/reports", s.id, signal).then((r) => (r.reports ?? []).filter((x) => !x.done).length),
+    enabled: reportsOn,
+    refetchInterval: 60_000,
+    retry: 0,
+  });
+  // (handled on the Moderation tab: the count follows when you leave it)
+  const wasTab = useRef(tab);
+  useEffect(() => {
+    if (wasTab.current === "moderation" && tab !== "moderation" && reportsOn) void reportsQ.refetch();
+    wasTab.current = tab;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab]);
+  const updatesWaiting = !role && !s.updating && !s.update_queued ? (s.outdated?.length ?? 0) : 0;
+  const attn: Partial<Record<Tab, { n: number; why: string }>> = {
+    moderation: { n: reportsOn ? (reportsQ.data ?? 0) : 0, why: tr("servers:sections.attn.reports", { count: reportsQ.data ?? 0 }) },
+    health: { n: updatesWaiting, why: tr("servers:sections.attn.updates", { count: updatesWaiting }) },
+  };
+  const bar = SECTION_IDS.map((id) => ({
+    id,
+    label: sectionLabel(id),
+    why: sectionWhy(id),
+    tabs: SECTION_TABS[id].filter((t) => shown.includes(t)).map((t) => ({ id: t, label: TABS().find((x) => x.id === t)!.label, locked: allowed.includes(t) ? undefined : lockedFor(t), attn: attn[t] })),
+  })).filter((x) => x.tabs.length > 0);
+  const pickSection = (id: string) => {
+    const t = sectionStart(id as ServerSectionId, shown, allowed);
+    if (t) void pick(t);
   };
 
   // new start options wait for a restart: until the uptime starts again, or it stops
@@ -794,7 +753,7 @@ export function ServerPage(props: {
             <DocsLink to="server-tabs" what={tr("servers:serverPage.yourServer")} small={false} />
           </div>
         </div>
-        <TabStrip label={tr("servers:sectionsOf", { name: s.name })} tab={tab} shown={shown} allowed={allowed} onPick={pick} />
+        <SectionBar label={tr("servers:sectionsOf", { name: s.name })} sections={bar} section={sectionOf(tab)} tab={tab} onSection={pickSection} onTab={(t) => void pick(t as Tab)} />
       </div>
       {!role && s.state === "setting-up" && (
         <div className="banner" role="status">
@@ -887,7 +846,8 @@ export function ServerPage(props: {
               )}
             </div>
           ) : (
-          <>
+          // (a tab that fails leaves the page and its bar, so the other tabs are still a click away)
+          <PageBoundary key={tab}>
           {tab === "overview" && !role && !s.updating && !s.update_queued && !!s.outdated?.length && (
             <p className="muted small-note"><Trans t={tr} k="servers:serverPage.lonerStrikeUpdatesAreWaiting" components={{ TabLink: <TabLink tab="health">{""}</TabLink> }} /></p>
           )}
@@ -949,7 +909,7 @@ export function ServerPage(props: {
           {tab === "share" && !role && <RolesCard server={s} />}
           {tab === "share" && (!role || role === "admin") && <Applications server={s} />}
           {tab === "share" && (!role || role === "admin") && <LinkHelp compact />}
-          </>
+          </PageBoundary>
           )}
         </>
       )}

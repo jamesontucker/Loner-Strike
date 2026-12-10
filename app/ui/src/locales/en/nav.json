@@ -22,7 +22,8 @@
     "more": "Get maps & more",
     "servers": "Servers",
     "tools": "Create",
-    "settings": "Settings"
+    "settings": "Settings",
+    "yourgame": "Your game"
   },
   "group": {
     "game": "Game",
@@ -235,7 +236,8 @@
       "skins": "The editor: your own look for weapons, player models and hands. What you have is in Library › Skins & models.",
       "people": "Who the bots are: kinds of people, how they play and talk, and the regulars' names. How many and how hard is in Play › Bots.",
       "community": "Find and share what's made with Loner-Strike, and try it in a click. Downloads from GameBanana are in Library › Get maps & more."
-    }
+    },
+    "yourgame": "Your own game when it hosts: who's on, moderation, admins, stats and the welcome page, with links to its game and library pages."
   },
   "hint": {
     "career": "Week {{week}} · {{clan}}",
@@ -272,7 +274,9 @@
     "tools_people": "bots names personalities",
     "tools_community": "share publish download",
     "tools_playercfg": "crosshair config keys mouse",
-    "settings": "preferences options language"
+    "settings": "preferences options language",
+    "yourgame": "my game own local host people",
+    "ofYourGame": "{{page}} (your game)"
   },
   "moved": {
     "title": "The menu moved",
@@ -300,5 +304,28 @@
     "seeGetMore": "From GameBanana: Get maps & more",
     "seeBotPeople": "Who the bots are: Bot people",
     "seeBots": "How many and how hard: Bots"
+  },
+  "yourGamePage": {
+    "sections": "Your game's sections",
+    "hostsWhenYouPlay": "hosts when you play",
+    "hosting_one": "Hosting {{map}} · {{mode}} · {{count}} of {{max}} playing",
+    "hosting_other": "Hosting {{map}} · {{mode}} · {{count}} of {{max}} playing",
+    "notHosting": "Not hosting · it hosts when you play",
+    "hostingTitle": "Hosting now",
+    "notHostingTitle": "Not hosting",
+    "notHostingNote": "Your game hosts a map while you play it. Start one in Quick play: these pages work on it then.",
+    "startGame": "Start a game",
+    "openPlay": "Open Quick play",
+    "whosOn_one": "Who's on ({{count}} player)",
+    "whosOn_other": "Who's on ({{count}} players)",
+    "allGood": "Nothing waiting: no player reports, no updates.",
+    "whoCanJoin": "Friends join over the internet with Direct, playit.gg or a virtual LAN.",
+    "peopleTitle": "People",
+    "peopleNote": "Moderation, Admins, Stats and Welcome page for your game are in its Players section.",
+    "gameWhy": "What's played and how: the Play pages your game uses",
+    "libraryWhy": "What's in your game: the Library hub's pages",
+    "gameLead": "Your game uses the Play pages: each opens with a way back here.",
+    "libraryLead": "What's in your game is in the Library hub: each opens with a way back here.",
+    "playersIdle": "Nobody's in your game: it isn't hosting a map. Start a game and who's on shows here."
   }
 }

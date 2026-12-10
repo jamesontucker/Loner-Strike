@@ -1,0 +1,140 @@
+// The overlay's settings, the whole app's (the UX audit's M6, mockup b): their one home is
+// Settings › Overlay. Career › Overlay keeps a line with their values and a link here; the phone
+// page's switch is Settings › Phone's (the same one), linked from here.
+
+import { useQuery } from "@tanstack/react-query";
+import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
+import { crossGo } from "../../hubs";
+import { queryClient } from "../../queries";
+import { useNav } from "../../store";
+import type { PhoneInfo } from "../../types";
+import { tr, useT } from "../../i18n";
+import { BusyButton, SectionHead, Switch, useConfirm, useToast } from "../../ui";
+import type { Summary as CareerSummary } from "../career/types";
+
+type OvSettings = { borderless: boolean; menu: boolean };
+// (the same keys as Settings › Phone and Career's pages, so every place shows the same values)
+export const OVS = ["overlaySettings"];
+const PHONE = ["appPhone"];
+
+/** The overlay's settings and the phone page, with their setters (busy keys "overlay:set:<what>"). */
+export function useOverlaySettings() {
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const ovs = useQuery({ queryKey: OVS, queryFn: ({ signal }) => getJsonAt<OvSettings>("/api/app/overlay/settings", null, signal), enabled: ON_THIS_COMPUTER });
+  const phone = useQuery({ queryKey: PHONE, queryFn: ({ signal }) => getJsonAt<PhoneInfo>("/api/app/phone", null, signal), staleTime: 300000, enabled: ON_THIS_COMPUTER });
+  const saving = tr("career:overlay2.saving");
+  const set = (what: keyof OvSettings, on: boolean) =>
+    run(`overlay:set:${what}`, async () => {
+      const r = await postJson<OvSettings & { error?: string }>("/api/app/overlay/settings", { [what]: on }).catch(() => ({ error: tr("career:errors.unreachable") }) as { error: string });
+      if ("error" in r && r.error) return toast(r.error, true);
+      queryClient.setQueryData(OVS, r);
+    }, saving);
+  const openKey = "overlay:open";
+  const open = () =>
+    run(openKey, async () => {
+      const r = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", { on: true }).catch(() => ({ ok: false, error: tr("career:errors.unreachable") }));
+      if (!r.ok) toast(r.error || tr("career:errors.unreachable"), true);
+    }, tr("career:overlay2.opening"));
+  return { ovs: ovs.data, phone: phone.data, set, busy, open, opening: busy(openKey) };
+}
+
+/** Opens Settings on its Overlay section (or Phone), with a Back to pill to where you were. */
+export function openSettingsAt(part: "overlay" | "phone", ask: ReturnType<typeof useConfirm> | null, from?: { key: string; label: string }) {
+  const nav = useNav.getState();
+  if (nav.section === "settings") return nav.go("settings", part);
+  void crossGo("settings", ask, from).then((ok) => ok && useNav.getState().go("settings", part));
+}
+
+/** "Open the overlay", busy while it opens. */
+export function OpenOverlayButton({ className = "btn" }: { className?: string }) {
+  const { t } = useT("career");
+  const o = useOverlaySettings();
+  if (!ON_THIS_COMPUTER) return null;
+  return <BusyButton className={className} busy={o.opening} label={t("overlay2.open")} busyLabel={t("overlay2.opening")} onClick={o.open} />;
+}
+
+/** Settings › Overlay: the two switches, the phone page (Settings › Phone's switch) and what it
+ *  looks like (Career › Overlay). */
+export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
+  const { t } = useT("settings");
+  const ask = useConfirm();
+  const o = useOverlaySettings();
+  const careers = useQuery({
+    queryKey: ["careers-side", null],
+    queryFn: ({ signal }) => getJsonAt<{ careers?: CareerSummary[] }>("/api/career", null, signal),
+    retry: 0,
+  });
+  const hasCareer = (careers.data?.careers?.length ?? 0) > 0;
+  const sw = (what: keyof OvSettings, label: string, note: string) => {
+    const saving = o.busy(`overlay:set:${what}`);
+    return (
+      <div className="row between setting-line toggle">
+        <div>
+          <b>{label}</b>
+          <p className="muted" aria-live="polite">{saving ? <><span className="spinner" aria-hidden="true" /> {tr("career:overlay2.saving")}</> : note}</p>
+        </div>
+        <Switch on={!!o.ovs?.[what]} label={label} disabled={!ON_THIS_COMPUTER || !o.ovs || saving} onChange={(v) => o.set(what, v)} />
+      </div>
+    );
+  };
+  const openCareerOverlay = () => {
+    // (Career opens inside a career, on its Overlay tab: the one you had open, else your first)
+    try {
+      if (!localStorage.getItem("ls.career")) localStorage.setItem("ls.career", careers.data?.careers?.[0]?.id ?? "");
+      localStorage.setItem("ls.career.inside", "1");
+      localStorage.setItem("ls.career.tab", "overlay");
+    } catch {
+      // storage off: Career's own start page
+    }
+    void crossGo("career", ask, { key: "settings", label: tr("nav:section.settings") }).then((ok) => ok && useNav.getState().go("career", "tab:overlay"));
+  };
+  return (
+    <>
+      <SectionHead title={t("overlay.title")} note={t("overlay.note")}>
+        <OpenOverlayButton />
+      </SectionHead>
+      <div className="panel settings-list overlay-settings">
+        {ON_THIS_COMPUTER ? (
+          <>
+            {sw("borderless", tr("career:overlay2.borderless"), tr("career:overlay2.borderlessSub"))}
+            {sw("menu", tr("career:overlay2.menuKey"), tr("career:overlay2.menuKeySub"))}
+          </>
+        ) : (
+          <p className="muted">{t("overlay.onComputer")}</p>
+        )}
+        <div className="row between setting-line">
+          <div>
+            <b>{tr("career:overlay2.phonePage")}</b>
+            <p className="muted">{t("overlay.phoneNote", { state: o.phone?.enabled ? t("overlay.on") : t("overlay.off") })}</p>
+          </div>
+          <button type="button" className="link" onClick={onPhone}>{t("overlay.phoneLink")}</button>
+        </div>
+        {hasCareer && (
+          <div className="row between setting-line">
+            <div>
+              <b>{t("overlay.looks")}</b>
+              <p className="muted">{t("overlay.looksNote")}</p>
+            </div>
+            <button type="button" className="link" onClick={openCareerOverlay}>{t("overlay.looksLink")}</button>
+          </div>
+        )}
+        <p className="muted small-note">{t("overlay.moved")}</p>
+      </div>
+    </>
+  );
+}
+
+/** Career › Overlay's line: the values, and where they're changed. */
+export function OverlaySettingsLine() {
+  const { t } = useT("career");
+  const ask = useConfirm();
+  const o = useOverlaySettings();
+  const v = (on: boolean | undefined) => (on === undefined ? "…" : on ? t("overlay2.on") : t("overlay2.off"));
+  return (
+    <div className="ovsetline">
+      <p className="ovsetvals">{t("overlay2.values", { borderless: v(o.ovs?.borderless), menu: v(o.ovs?.menu), phone: v(o.phone?.enabled) })}</p>
+      <button type="button" className="link" onClick={() => openSettingsAt("overlay", ask, { key: "career", label: tr("nav:section.career") })}>{t("overlay2.change")}</button>
+    </div>
+  );
+}

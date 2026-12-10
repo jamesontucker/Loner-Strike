@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTools } from "../../../stores/tools";
 import { afterSheetBack, Sheet, useConfirm } from "../../../ui";
 import { openPage, type PageDef } from "../../../hubs";
-import { pageNote, pagesNamed } from "../../../HubNav";
+import { jumpLabel, pageNote, pagesNamed } from "../../../HubNav";
 import { commands, frame, menuName, selectIds, type Command, type Menu } from "./commands";
 import { setLayout } from "./panes";
 import { useP5 } from "./p5store";
@@ -111,7 +111,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
               <li key={`p:${it.p.key}`} data-i={i} role="option" aria-selected={i === at}>
                 <button type="button" className={i === at ? "on" : undefined} onPointerMove={() => setAt(i)} onClick={() => go(it)}>
                   <span className="ed-palette-label">
-                    {it.p.label()}
+                    {jumpLabel(it.p)}
                     <span className="muted small-note"> · {it.p.desc()}</span>
                   </span>
                   <span className="ed-palette-side">

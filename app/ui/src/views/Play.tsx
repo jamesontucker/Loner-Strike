@@ -321,6 +321,12 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             <div className="seg" role="group" aria-label={t("field.bots")}>
               {[...new Set([0, 5, 9, 15, botCount])].sort((a, b) => a - b).map((n) => <button key={n} aria-pressed={botCount === n} onClick={() => setBots(n)}>{n === 0 ? t("field.noBots") : n}</button>)}
             </div>
+            {/* (the same count as Bots, its one home: saved in the same place) */}
+            {targetKey() === "local" && (
+              <small className="same-as">
+                <Trans t={t} k="field.botsSame" components={{ bots: <button type="button" className="link inline" onClick={() => openBots("bots")} /> }} />
+              </small>
+            )}
           </div>
           {/* (with no bots, or the modes still loading, these keep their places, greyed) */}
           {withMode && (

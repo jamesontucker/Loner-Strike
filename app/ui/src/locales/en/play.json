@@ -71,7 +71,8 @@
       "hard": "Hard",
       "expert": "Expert"
     },
-    "style": "Bot style"
+    "style": "Bot style",
+    "botsSame": "Same as <bots>Bots</bots> · changes apply when you start a game"
   },
   "rules": {
     "line": "Rules: {{time}}, {{fire}}",

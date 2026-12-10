@@ -2696,7 +2696,9 @@
       "fullApp": "Full app",
       "panelView": "Overlay",
       "kicked": "Kicked {{name}} from this game.",
-      "nothingNew": "nothing new"
+      "nothingNew": "nothing new",
+      "sameAsBots": "same as Bots",
+      "changesNow": "Changes now, in this game."
     },
     "menuLines": {
       "title": "Loner-Strike",
@@ -2736,7 +2738,11 @@
       "locker": "Locker room"
     },
     "chatPlay": "[bot] Fudge: going B, follow me",
-    "chatCareer": "{{name}}: you hold mid doors"
+    "chatCareer": "{{name}}: you hold mid doors",
+    "on": "on",
+    "off": "off",
+    "values": "Borderless window {{borderless}} · menu key {{menu}} · phone page {{phone}}",
+    "change": "Change in Settings › Overlay →"
   },
   "glossary": {
     "scrim": {

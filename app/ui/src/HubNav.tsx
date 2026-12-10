@@ -8,6 +8,7 @@ import { ALL_PAGES, hubOf, HUBS, hubTarget, jumpKey, openPage, pageOf, pageWords
 import { Trans, tr, useT } from "./i18n";
 import { Icon } from "./icons";
 import { useServers } from "./queries";
+import { sectionLabel, sectionOf, TABS } from "./serverSections";
 import { useNav } from "./store";
 import { afterSheetBack, Sheet, useConfirm } from "./ui";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
@@ -143,6 +144,8 @@ function HubPages({ hub, current, servers, pagePill, greyed, onGo, sheet }: { hu
   useEffect(() => setPeek(null), [current]);
   const item = (p: PageDef) => {
     if (p.key === "servers") return <div key="servers">{servers}</div>;
+    // (your game's page and its tabs: the "Your game" row in that list)
+    if (p.inYourGame) return null;
     const grey = greyed(p);
     return (
       <button key={p.key} className={`nav-item hub-page${grey ? " needs-game" : ""}`} aria-current={current === p.key ? "page" : undefined} title={grey ? `${p.desc()} · ${t("needsHostedGame")}` : p.desc()} onClick={() => onGo(p.key)}>
@@ -243,6 +246,9 @@ export function pagesNamed(q: string): PageDef[] {
   const starts = (p: PageDef) => Number(!p.label().toLowerCase().startsWith(ql));
   return [...ALL_PAGES, SETTINGS_PAGE].filter((p) => p.label().toLowerCase().includes(ql)).sort((a, b) => starts(a) - starts(b));
 }
+/** A page's name in a list: your game's people pages say whose they are ("Moderation (your game)"),
+ *  as a server's page has the same names. */
+export const jumpLabel = (p: PageDef) => (p.inYourGame && p.key !== "yourgame" ? tr("nav:jump.ofYourGame", { page: p.label() }) : p.label());
 /** "Create · Map editor" style note for a page in a list */
 export const pageNote = (p: PageDef) => {
   const h = HUBS.find((x) => x.pages.includes(p));
@@ -267,14 +273,19 @@ function JumpSheet({ onClose, label }: { onClose: () => void; label: string }) {
   const here = useCurrentPage();
   const items: JumpItem[] = useMemo(() => {
     const go = (key: string) => () => void openPage(key, ask);
-    const pages = matchPages(q, { all: true }).filter((p) => p.key !== here).map((p): JumpItem => ({ id: p.key, label: p.label(), note: p.desc(), side: pageNote(p), run: go(p.key) }));
+    const pages = matchPages(q, { all: true }).filter((p) => p.key !== here).map((p): JumpItem => ({ id: p.key, label: jumpLabel(p), note: p.desc(), side: pageNote(p), run: go(p.key) }));
     const w = words(q);
+    // the open server's tabs ("Moderation · Players · Dust2 only"), by name, section or server
+    const open = servers.find((s) => s.id === useNav.getState().server);
+    const tabs: JumpItem[] = open && w.length
+      ? TABS().filter((x) => w.every((y) => `${x.label} ${sectionLabel(sectionOf(x.id))} ${open.name}`.toLowerCase().includes(y))).slice(0, 8).map((x) => ({ id: `tab:${x.id}`, label: x.label, note: `${sectionLabel(sectionOf(x.id))} · ${open.name}`, side: t("jump.server"), run: go(`servers@${open.id}:${x.id}`) }))
+      : [];
     const srv = servers.filter((s) => w.length > 0 && w.every((x) => `${s.name} ${tr("nav:hub.host")} server`.toLowerCase().includes(x))).slice(0, 6).map((s): JumpItem => ({ id: `srv:${s.id}`, label: s.name, note: s.shared ? t("servers.sharedWithYou") : t("jump.server"), side: t("hub.host"), run: go(`servers@${s.id}`) }));
     const acts: JumpItem[] = [];
     if (ON_THIS_COMPUTER) acts.push({ id: "act:new-server", label: t("servers.new"), note: t("jump.newServerNote"), side: t("hub.host"), run: () => void openPage("servers", ask).then((ok) => ok && useNav.getState().go("servers", "new")) });
     acts.push({ id: "act:updates", label: t("jump.updates"), note: t("jump.updatesNote"), side: t("group.app"), run: () => window.dispatchEvent(new CustomEvent("ls-menu", { detail: "updates" })) });
     const actsShown = w.length ? acts.filter((a) => w.every((x) => `${a.label} ${a.note}`.toLowerCase().includes(x))) : [];
-    return [...pages, ...srv, ...actsShown];
+    return [...pages, ...tabs, ...srv, ...actsShown];
   }, [q, servers, here, ask, t]);
   useEffect(() => setAt(0), [q]);
   useEffect(() => {

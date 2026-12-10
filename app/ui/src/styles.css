@@ -171,6 +171,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .side-dot.on { background: var(--ok); box-shadow: none; }
 .side-dot.warn { background: var(--warn); box-shadow: none; }
 .side-div { margin: 4px 4px 0; padding: 6px 4px 2px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--bone-faint); letter-spacing: .04em; text-transform: uppercase; }
+/* your game, the Host list's first row: "Your game · hosts when you play" */
+.your-game-row .side-server-name { flex: 0 1 auto; }
+.side-server-note { flex: 1; min-width: 0; font-size: 11px; font-weight: 500; color: var(--bone-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-server-note::before { content: "· "; }
 .side-role { flex: none; font-size: 11px; font-weight: 700; padding: 0 5px; border-radius: 2px; background: var(--panel); }
 
 /* ---- shared control (ShareControl.tsx): roles, people, invites, activity ---------------- */
@@ -647,6 +651,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .field { display: grid; gap: 5px; margin-bottom: 12px; }
 .field > span { font-weight: 600; }
 .field small { color: var(--bone-faint); font-size: 14px; }
+.field small.same-as { font-size: 13px; margin-top: -2px; }
 .field .search { max-width: none; }
 .address { font: 400 34px/1 var(--stencil); letter-spacing: .02em; margin: 10px 0 8px; word-break: break-all; }
 .address.small { font-size: 22px; }
@@ -1002,7 +1007,6 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .server-top { display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--bevel-lo); }
 .link.back { margin: 0; padding: 0; justify-self: start; }
 .server-title { font-size: 28px; }
-.server-tabs { margin-top: 4px; }
 .live.inline { display: inline-flex; font-size: inherit; }
 
 /* short windows: tighter still, so the sidebar never needs to scroll */
@@ -1064,13 +1068,41 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .ghost-label { display: block; height: 12px; width: 60%; border-radius: 2px; background: var(--panel); }
 @media (prefers-reduced-motion: reduce) { .skeleton-row, .map-card.ghost .map-pic { animation: none; } }
 
-/* ---- server page tabs: grouped; a sideways strip on phones ------------------------ */
-.server-tabs { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 4px; }
-.tab-group { display: grid; gap: 4px; }
-.tab-group-name { font-size: 12px; font-weight: 700; color: var(--bone-faint); }
-/* a group too wide for the page (a shared server's dimmed tabs say whose they are) wraps inside itself */
-.tab-group { min-width: 0; }
-.tab-group .chips { flex-wrap: wrap; }
+/* ---- a server's page: sections across the top, the open section's tabs below ------- */
+.sec-wrap { display: grid; gap: 10px; margin-top: 4px; min-width: 0; }
+.sec-bar { display: inline-flex; justify-self: start; max-width: 100%; gap: 2px; padding: 3px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; overflow-x: auto; scrollbar-width: none; }
+.sec-bar::-webkit-scrollbar { display: none; }
+.sec-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 2px; padding: 7px 16px; background: transparent; color: var(--bone-dim); font: 700 16px/1.2 var(--text); white-space: nowrap; cursor: pointer; }
+.sec-btn:hover { color: var(--bone); }
+.sec-btn[aria-current="true"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
+.sec-btn.locked { opacity: .6; }
+.sec-count { font-size: 12px; font-weight: 600; color: var(--bone-faint); font-variant-numeric: tabular-nums; }
+.sec-btn[aria-current="true"] .sec-count { color: var(--signal); opacity: .75; }
+.sec-btn .attn, .sec-tabs .attn { margin-inline-start: 0; }
+.sec-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.sec-tabs .chip { display: inline-flex; align-items: center; gap: 6px; }
+.sec-tabs .chip .chip-lock { margin-inline-start: 0; }
+/* Settings' "On this page" row */
+.settings-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.settings-jump .chip { display: inline-flex; align-items: center; gap: 6px; }
+.chip-new { padding: 0 5px; border-radius: 2px; background: var(--signal); color: var(--signal-ink); font-size: 11px; font-weight: 700; line-height: 16px; }
+/* your game's page (YourGame.tsx): Overview's cards; Game's and Library's links to their pages */
+.yg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.yg-card { display: grid; align-content: start; gap: 6px; }
+.yg-card h3 { margin: 0; }
+.yg-card p { margin: 0; }
+.yg-card .row { gap: 14px; flex-wrap: wrap; }
+.yg-lead { margin: 0 0 10px; }
+.yg-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
+.yg-link { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr) auto auto; align-items: center; gap: 4px 14px; width: 100%; padding: 10px 14px; border: 0; border-radius: 2px; background: var(--panel); box-shadow: var(--raised); color: var(--bone); text-align: start; font: inherit; cursor: pointer; }
+.yg-link:hover { background: var(--panel-2); }
+.yg-link:hover .yg-go { color: var(--signal); }
+.yg-link .attn { margin-inline-start: 0; }
+.yg-go { grid-column: -2; color: var(--bone-faint); font-weight: 700; }
+@media (max-width: 760px) {
+  .yg-link { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .yg-link .muted { grid-column: 1 / -1; grid-row: 2; }
+}
 /* a shared server's tab that isn't your role's: still there, dimmed, with whose it is */
 .chip.locked { opacity: .55; }
 .chip.locked[aria-selected="true"] { opacity: .8; }
@@ -1081,12 +1113,9 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .home-hint { margin-bottom: 16px; }
 
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
-  /* (a thin visible bar, so the strip reads as one you can swipe) */
-  .server-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--signal) transparent; }
-  .tab-group { flex: none; }
-  .tab-group .chips { flex-wrap: nowrap; }
-  .server-tabs::-webkit-scrollbar { height: 3px; }
-  .server-tabs::-webkit-scrollbar-thumb { background: var(--signal); border-radius: 2px; }
+  /* the sections scroll sideways (faded edges say there are more); the tabs wrap under them */
+  .sec-bar { justify-self: stretch; }
+  .sec-btn { padding: 8px 14px; min-height: 44px; }
   /* 44px touch targets, and 16px text so phones don't zoom into fields */
   .btn, .chip, .seg button, .method, .nav-item { min-height: 44px; }
   /* a link styled as a button: its label centered in the taller box, like a real button's */
@@ -1727,9 +1756,9 @@ code.secret { padding: 5px 8px; background: var(--line); box-shadow: var(--sunke
 .waiting .spinner { vertical-align: -1px; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   /* faded edges where more tabs are off screen */
-  .server-tabs.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-  .server-tabs.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
-  .server-tabs.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+  .sec-bar.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+  .sec-bar.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
+  .sec-bar.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 }
 
 /* ---- attention counts in the sidebar: something in that section needs a look ---- */
@@ -1792,7 +1821,7 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
   .strip > .working-phone { flex-basis: 100%; margin: 0; padding: 2px 0 0; max-width: none; background: none; box-shadow: none; }
   /* long titles and buttons wrap instead of running off the screen */
   h2, .btn, .chip { white-space: normal; overflow-wrap: anywhere; }
-  .server-tabs .chip, .admin-tabs .chip, .rule-tabs .chip { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
+  .sec-tabs .chip, .sec-btn, .admin-tabs .chip, .rule-tabs .chip { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
   .launch { text-align: center; }
   .map-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* the keyboard is up: the tab bar would sit on top of it */

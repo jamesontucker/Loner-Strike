@@ -31,6 +31,9 @@ export type PageDef = {
   group?: string;
   /** works on a game that's going (greyed until one is) */
   live?: boolean;
+  /** not a row of its own in the sidebar: a tab of your game's page (Jump to, the Go menu and
+   *  links still open it); the sidebar's Host list has the "Your game" row (ServersNav) */
+  inYourGame?: boolean;
 };
 export type HubDef = { id: HubId; icon: string; label: () => string; pages: PageDef[]; groups: { id: string; label: () => string }[]; /** only the current group stays open (Create) */ foldGroups?: boolean };
 
@@ -78,14 +81,17 @@ export const HUBS: HubDef[] = [
     id: "host",
     icon: "server",
     label: () => tr("nav:hub.host"),
-    groups: [{ id: "yourGame", label: () => tr("nav:group.yourGame") }],
+    groups: [],
     pages: [
-      // (the sidebar lists your servers here: ServersNav)
+      // (the sidebar lists your game and your servers here: ServersNav)
       sec("servers", "server", { label: () => tr("nav:servers.all") }),
-      sec("moderation", "moderation", { group: "yourGame" }),
-      sec("stats", "stats", { group: "yourGame" }),
-      sec("admins", "admins", { group: "yourGame" }),
-      sec("welcome", "welcome", { group: "yourGame" }),
+      // your game's page: the first row of that list, with the same sections as a server's page;
+      // its people pages are tabs in its Players section (their ids unchanged from 2.0's nav)
+      sec("yourgame", "play", { inYourGame: true }),
+      sec("moderation", "moderation", { inYourGame: true }),
+      sec("stats", "stats", { inYourGame: true }),
+      sec("admins", "admins", { inYourGame: true }),
+      sec("welcome", "welcome", { inYourGame: true }),
     ],
   },
   {
@@ -186,10 +192,18 @@ export async function openPage(key: string, ask: Ask | null, o: { from?: Origin 
   if (ask && !(await confirmLeave(ask))) return false;
   const nav = useNav.getState();
   useOrigin.getState().set(o.from ?? null);
-  const [base, server] = key.split("@");
-  if (server) {
+  const [base, at] = key.split("@");
+  // "servers@<id>" opens that server, "servers@<id>:<tab>" a tab (or a section) of its page
+  if (at) {
+    const [server, tab] = at.split(":");
     if (nav.section !== "servers") nav.go("servers");
     nav.openServer(server);
+    if (tab) useNav.getState().openServerTab(tab as Section);
+    return true;
+  }
+  // "yourgame:<section>" opens your game's page on that section (Overview, Game, Players, Library)
+  if (base.startsWith("yourgame:")) {
+    nav.go("yourgame", `tab:${base.slice(9)}`);
     return true;
   }
   if (base.startsWith("tools:")) {
