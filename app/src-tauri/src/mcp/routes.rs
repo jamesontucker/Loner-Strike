@@ -702,6 +702,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/consequences", &["level"]),
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
+    ("/api/career/:id/finale", &["what"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
@@ -829,6 +830,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
 /// handler reads is here or in SHOWN (the same test).
 #[cfg(test)]
 pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
+    ("/api/career/:id/pace", &["url"], "a Discord webhook address: a secret, never shown"),
+    ("/api/career/:id/more", &["data"], "a picked file's bytes: the question says it's music or a banner picture"),
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
     ("/api/admins/person", &["id", "name", "role", "was"], "in the question's own words"),

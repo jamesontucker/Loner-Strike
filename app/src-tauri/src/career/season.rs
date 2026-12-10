@@ -537,7 +537,7 @@ mod tests {
         play_mine(&mut c, 16, 14);
         assert_eq!(c.league.as_ref().unwrap().ended, "champions");
         assert!(c.league.as_ref().unwrap().news.iter().any(|n| n.key == "news.champions"));
-        assert!(c.nights.iter().filter(|n| n.state != "done").all(|n| n.kind == "scrim"), "only the scrims never played here");
+        assert!(c.nights.iter().filter(|n| n.state != "done").all(|n| n.kind == "scrim" || n.kind == super::super::rest::KIND), "only the scrims (and their rest nights) never played here");
     }
 
     /// The quick model's calibration: league matches between clans of known strength gaps, as

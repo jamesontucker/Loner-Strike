@@ -69,7 +69,8 @@ Expect compile fixes on the first PC build (borrow details in site::push, rest t
   (autoplay option, mute switch, Former members shelf, roster 7/8 tag, Custom world line); PNGs 01/03/13/16/18 re-shot.
 
 ## Still to do
-1. Get the cargo career tests green (see the last more-ct.log), then mcp::routes tests.
+1. DONE: green at the commit after de9d5e3e9: career:: 122 passed, mcp:: 60 passed (fixed two old mcp SHOWN gaps:
+   pace `url` -> NOT_SHOWN, finale `what` -> SHOWN). sync.sh now sets COPYFILE_DISABLE=1 (macOS `._*.rs` files broke an mcp test).
 2. Voice: `botvoice::pin(dir, name, id)` before a Career night once voice-120 merges; voice preview list in the UI.
 3. Skin Studio adapter after skins-120 merges into test-120 (make_skin per skin_plan entry with no skin; delete gone).
 4. Bench nights on Ubuntu: a cup day with the runner; burnout/laptop dips on bots.
