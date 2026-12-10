@@ -15,7 +15,7 @@
 # Needs: Docker (Docker Desktop on a Mac runs the x86_64 image). The release workflow runs
 # this too (.github/workflows/release.yml, job server-agent).
 #
-# Usage: ./scripts/build-voice-agent.sh
+# Usage: ./scripts/build-voice-agent.sh   (JOBS=<n> to build with fewer cores, on a shared machine)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -31,6 +31,8 @@ command -v docker >/dev/null || { echo "Docker is needed: https://docs.docker.co
 docker info >/dev/null 2>&1 || { echo "Docker isn't running. Start Docker Desktop and try again." >&2; exit 1; }
 mkdir -p "$OUT" "$OUT2" "$OUT3"
 ref="$IMAGE@$IMAGE_DIGEST"
+JOBENV=()
+[ -n "${JOBS:-}" ] && JOBENV=(-e "CARGO_BUILD_JOBS=$JOBS" -e "NUM_JOBS=$JOBS" -e "CMAKE_BUILD_PARALLEL_LEVEL=$JOBS")
 
 docker run --rm --platform linux/amd64 \
   -v "$PWD/app/voice-agent:/src/app/voice-agent:ro" \
@@ -40,6 +42,7 @@ docker run --rm --platform linux/amd64 \
   -v loner-strike-voice-cargo:/usr/local/cargo/registry \
   -v loner-strike-voice-target:/target \
   -e CARGO_TARGET_DIR=/target \
+  ${JOBENV[@]+"${JOBENV[@]}"} \
   -e GGML_NATIVE=OFF \
   -e RUSTFLAGS="-C link-arg=-static-libstdc++ -C link-arg=-static-libgcc --remap-path-prefix=/src=/src --remap-path-prefix=/usr/local/cargo=/cargo" \
   -w /src/app/voice-agent \
@@ -74,6 +77,7 @@ docker run --rm --platform linux/amd64 \
   -v loner-strike-vk-cargo:/root/.cargo/registry \
   -v loner-strike-vk-target:/target \
   -e CARGO_TARGET_DIR=/target/intent-vk \
+  ${JOBENV[@]+"${JOBENV[@]}"} \
   -e GGML_NATIVE=OFF \
   -e RUSTFLAGS="-C link-arg=-static-libstdc++ -C link-arg=-static-libgcc --remap-path-prefix=/src=/src" \
   -w /src/app/intent-agent \
@@ -87,8 +91,8 @@ docker run --rm --platform linux/amd64 \
     chmod +x rustup-init && ./rustup-init -y -q --profile minimal --default-toolchain 1.96.0 >/dev/null
     curl -fsSL -o vk.tar.xz https://sdk.lunarg.com/sdk/download/1.4.363.1/linux/vulkansdk-linux-x86_64-1.4.363.1.tar.xz
     echo 'b7867d8ca658563813af666f34b93db87f1b1c7d9d69d97e924c210c7ba33eb8  vk.tar.xz' | sha256sum -c - >/dev/null
-    tar -xJf vk.tar.xz 1.4.363.1/x86_64/bin/glslc 1.4.363.1/x86_64/include
-    export VULKAN_SDK=/tmp/1.4.363.1/x86_64 PATH=/tmp/1.4.363.1/x86_64/bin:/root/.cargo/bin:\$PATH
+    tar -xJf vk.tar.xz 1.4.363.1/x86_64/bin/glslc 1.4.363.1/x86_64/include 1.4.363.1/x86_64/share/cmake/SPIRV-Headers
+    export VULKAN_SDK=/tmp/1.4.363.1/x86_64 CMAKE_PREFIX_PATH=/tmp/1.4.363.1/x86_64 PATH=/tmp/1.4.363.1/x86_64/bin:/root/.cargo/bin:\$PATH
     cd /src/app/intent-agent
     cargo build --release --locked --features vulkan
     cp /target/intent-vk/release/ls-intent /out3/ls-intent-vk.new
