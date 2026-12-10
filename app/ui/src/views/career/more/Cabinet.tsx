@@ -180,7 +180,8 @@ export default function Cabinet({ view, setView }: TabProps) {
   const mvps = of("mvp_trim");
   const sponsors = of("sponsor_patch");
   const former = lk.former as Look[];
-  const progress = [...lk.progress].sort((a, b) => b.kills - a.kills).slice(0, 2);
+  // (a gun already engraved isn't "0 / 500" again)
+  const progress = [...lk.progress].filter((p) => !engr.some((l) => l.who === p.who && (l.args?.gun ?? p.gun) === p.gun)).sort((a, b) => b.kills - a.kills).slice(0, 2);
   const rivals = [...m.rivalry.rivals].sort((a, b) => b.heat - a.heat).slice(0, 2);
   const rivalLine = (clan: string) => {
     const r = (lk.rivals.find((x) => x.clan === clan)?.looks ?? {}) as RivalLooks;
