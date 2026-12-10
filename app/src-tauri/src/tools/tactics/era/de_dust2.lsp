@@ -26,7 +26,7 @@ book ct gun name=2-1-2 strong B
 book ct gun name=compLexity default
 book ct gun name=compLexity aggressive mid
 book ct gun name=Eco stack B
-book ct slump name=2-1-2 strong B
+book ct slump name=compLexity default
 plan t when=pistol often=often src=CSS era=all conf=well id=d2-t1 name=Pistol long A
 group 3 for=bomb name=Long
 stop -750 -790 127
@@ -422,10 +422,16 @@ post 1350 2250 2
 group 1 for=rotator need=1 name=Mid
 stop 0 2250 -128
 stop -450 1700 -128 do=hold on=contact
-group 2 for=anchor name=B
+group 1 for=anchor name=B tunnels
 stop 0 2250 -128
 stop -700 2250 -114
-stop -1600 2350 1 do=hold on=contact throw=flash
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact throw=flash
+post -1600 2350 1
+group 1 for=anchor name=B doors
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold on=contact throw=flash
 post -1600 2350 1
 plan ct often=often src=CSS era=all conf=well id=d2-ct-212 name=2-1-2 strong B
 group 1 name=Long
@@ -442,10 +448,16 @@ post 1050 2500 96
 group 1 for=rotator need=1 name=Mid
 stop 0 2250 -128
 stop -450 1700 -128 do=hold on=contact
-group 2 for=anchor name=B
+group 1 for=anchor name=B tunnels
 stop 0 2250 -128
 stop -700 2250 -114
-stop -1600 2350 1 do=hold on=contact throw=smoke
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact throw=smoke
+post -1600 2350 1
+group 1 for=anchor name=B doors
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold on=contact throw=flash
 post -1600 2350 1
 plan ct src=compLexity era=2005-2007 conf=well id=d2-ct-col name=compLexity default
 group 1 name=Long
@@ -467,10 +479,16 @@ stop 0 2250 -128
 stop 600 2300 -97
 stop 330 1650 24 do=hold on=contact throw=flash
 post 420 2050 -128
-group 2 for=anchor name=B
+group 1 for=anchor name=B tunnels
 stop 0 2250 -128
 stop -700 2250 -114
-stop -1600 2350 1 do=hold on=contact throw=flash
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact throw=flash
+post -1600 2350 1
+group 1 for=anchor name=B doors
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold on=contact throw=flash
 post -1600 2350 1
 plan ct src=compLexity era=2005-2007 conf=well id=d2-ct-col-antieco name=compLexity anti-eco 1-2-2
 group 1 name=Long
@@ -484,10 +502,16 @@ stop 0 2250 -128
 stop -450 1700 -128 do=hold until=20 throw=he
 stop 330 1650 24 do=hold on=contact
 post 420 2050 -128
-group 2 for=anchor name=B
+group 1 for=anchor name=B tunnels
 stop 0 2250 -128
 stop -700 2250 -114
-stop -1600 2350 1 do=hold on=contact throw=he
+stop -1600 2350 1
+stop -2016 1943 0 do=hold on=contact throw=he
+post -1600 2350 1
+group 1 for=anchor name=B doors
+stop 0 2250 -128
+stop -700 2250 -114
+stop -1100 2300 -24 do=hold on=contact throw=flash
 post -1600 2350 1
 plan ct often=rarely src=compLexity era=2005-2007 conf=well id=d2-ct-colmid name=compLexity aggressive mid
 group 2 name=Tunnels push
