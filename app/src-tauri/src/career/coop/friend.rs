@@ -198,6 +198,9 @@ pub fn view(id: &str) -> Result<Value, String> {
     let j = get_joined(id).ok_or_else(|| crate::i18n::Msg::new("coop.notJoined", "That co-op clan isn't in your list any more.").en())?;
     match call(&j, "GET", "/api/coop/friend/view", None) {
         Ok(v) if v.get("error").is_none() => {
+            if v["hall"].is_object() {
+                keep_hall(&j, &v["hall"]);
+            }
             let cache = Cache { next: v["next"].clone(), card: v["me"]["player"].clone(), as_of: now() };
             if cache != j.cache {
                 let _ = edit(|all| {
@@ -303,19 +306,29 @@ fn keep_after(j: &Joined, v: &Value) -> Value {
         }
     }
     if v["hall"].is_object() {
-        let mut h = hall();
-        let mut copy = v["hall"].clone();
-        copy["played_in"] = json!(true);
-        copy["host_name"] = json!(j.host);
-        h.retain(|x| x["career"] != copy["career"] || x["host_name"] != copy["host_name"]);
-        h.push(copy);
-        // (the oldest go first)
-        let extra = h.len().saturating_sub(200);
-        h.drain(..extra);
-        let _ = crate::sys::write_private(&hall_path(), serde_json::to_string(&h).unwrap_or_default().as_bytes());
+        keep_hall(j, &v["hall"]);
         kept["hall"] = json!(true);
     }
     kept
+}
+
+/// The host's Hall of Fame entry for this clan, kept here as "played in" (a newer one replaces it)
+fn keep_hall(j: &Joined, entry: &Value) {
+    static HALL: Mutex<()> = Mutex::new(());
+    let _g = HALL.lock().unwrap_or_else(|e| e.into_inner());
+    let mut h = hall();
+    let mut copy = entry.clone();
+    copy["played_in"] = json!(true);
+    copy["host_name"] = json!(j.host);
+    if h.iter().any(|x| *x == copy) {
+        return;
+    }
+    h.retain(|x| x["career"] != copy["career"] || x["host_name"] != copy["host_name"]);
+    h.push(copy);
+    // (the oldest go first)
+    let extra = h.len().saturating_sub(200);
+    h.drain(..extra);
+    let _ = crate::sys::write_private(&hall_path(), serde_json::to_string(&h).unwrap_or_default().as_bytes());
 }
 
 // ---- the background check: ready checks and reminders ----------------------------------------

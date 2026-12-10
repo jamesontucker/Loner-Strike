@@ -605,6 +605,8 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
         "suggestions": suggestions,
         "offnights": {"left": OFFNIGHTS_PER_WEEK.saturating_sub(week_offnights)},
         "version": crate::control::VERSION,
+        // (the era ended: each friend's app keeps its own copy of the Hall of Fame entry, "played in")
+        "hall": c.extra.get("legacy").filter(|l| !l.is_null()).map(|_| hall_copy(c)),
     })
 }
 
@@ -1078,6 +1080,11 @@ pub fn make_player(c: &mut Career, m: &Mate, r: &MakeReq) -> Result<String, Stri
         match made.extra.get("bio") {
             Some(b) => p.extra.insert("bio".into(), b.clone()),
             None => p.extra.remove("bio"),
+        };
+        // (the look: man, woman, or the career's mix)
+        match made.extra.get("g") {
+            Some(g) => p.extra.insert("g".into(), g.clone()),
+            None => p.extra.remove("g"),
         };
         return Ok(pid);
     }

@@ -312,7 +312,7 @@ export function PlayerCard({ p, results }: { p: Card; results?: FriendView["resu
 function MakePlayer({ v, act, busy, edit }: { v: FriendView; act: Act; busy: (k: string) => boolean; edit?: boolean }) {
   const { t } = useT("coop");
   const p = v.me.player;
-  const [f, setF] = useState({ name: p?.name ?? v.me.name, country: p?.region ?? "us", age: p?.age ?? 20, pos: p?.pos ?? "entry", gun: p?.gun ?? "ak47", bio: p?.bio ?? "" });
+  const [f, setF] = useState({ name: p?.name ?? v.me.name, country: p?.region ?? "us", age: p?.age ?? 20, pos: p?.pos ?? "entry", gun: p?.gun ?? "ak47", bio: p?.bio ?? "", gender: "" });
   const [s, setS] = useState({ aim: 55, reflexes: 52, nerve: 50, teamwork: 52, utility: 51, aggression: 50 });
   const total = s.aim + s.reflexes + s.nerve + s.teamwork + s.utility;
   const left = v.budget.cap - total;
@@ -327,6 +327,7 @@ function MakePlayer({ v, act, busy, edit }: { v: FriendView; act: Act; busy: (k:
         <label className="coop-field small">{t("make.country")}<input value={f.country} maxLength={4} onChange={(e) => setF({ ...f, country: e.target.value })} /></label>
         <label className="coop-field small">{t("make.age")}<input type="number" min={13} max={60} value={f.age} onChange={(e) => setF({ ...f, age: Number(e.target.value) })} /></label>
         <label className="coop-field small">{t("make.pos")}<select value={f.pos} onChange={(e) => setF({ ...f, pos: e.target.value })}>{v.budget.positions.map((x) => <option key={x} value={x}>{t(`pos.${x}`)}</option>)}</select></label>
+        <label className="coop-field small">{t("make.look")}<select value={f.gender} onChange={(e) => setF({ ...f, gender: e.target.value })}><option value="">{t("make.lookAny")}</option><option value="m">{t("make.lookM")}</option><option value="f">{t("make.lookF")}</option></select></label>
         <label className="coop-field small">{t("make.gun")}<select value={f.gun} onChange={(e) => setF({ ...f, gun: e.target.value })}>{v.budget.guns.map((x) => <option key={x} value={x}>{x.toUpperCase()}</option>)}</select></label>
       </div>
       <label className="coop-field">{t("make.bio")}<input value={f.bio} maxLength={240} onChange={(e) => setF({ ...f, bio: e.target.value })} /></label>
