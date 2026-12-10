@@ -393,10 +393,15 @@ async fn api_quantize(h: HeaderMap, Json(q): Json<QuantReq>) -> Response {
 // ---- saved skins ------------------------------------------------------------------------------
 
 fn store(g: &crate::game::Game) -> PathBuf {
-    crate::localdata::join(&g.app, "weaponskins")
+    store_dir(&g.app)
 }
 
-fn valid_id(id: &str) -> bool {
+/// Where the skins are kept (backups take them from here: creations.rs).
+pub fn store_dir(app: &Path) -> PathBuf {
+    crate::localdata::join(app, "weaponskins")
+}
+
+pub fn valid_id(id: &str) -> bool {
     !id.is_empty() && id.len() <= 64 && id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_')
 }
 

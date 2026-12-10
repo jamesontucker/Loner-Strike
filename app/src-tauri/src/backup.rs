@@ -74,7 +74,7 @@ pub const PARTS: &[(&str, &str)] = &[
     ("bans", "Bans"),
     ("rotation", "Map rotation"),
     ("plugins", "Your own plugins"),
-    (crate::creations::PART, "Custom weapons, classes and creatures"),
+    (crate::creations::PART, "Custom weapons, classes, creatures and skins"),
     ("content", "Custom content and maps"),
     ("mods", "Mods"),
 ];
@@ -3719,7 +3719,7 @@ mod tests {
             }
             assert!(made.iter().all(|i| i.part == PART));
             let app = root.join("app");
-            let dirs = Dirs { graphs: app.join("g"), snippets: app.join("s"), library: app.join("l"), community: app.join("c"), plugins: app.join("p") };
+            let dirs = Dirs { graphs: app.join("g"), snippets: app.join("s"), library: app.join("l"), community: app.join("c"), plugins: app.join("p"), skins: app.join("k") };
             let none = HashSet::new();
             let d = restore_made(&Place { gdir: &to, dirs: &dirs, own_game, builds_here: false, setups: &none, plugins: &none, build: &|_| Ok(()) }, prefix, &made, &mut r);
             assert!(d.failed.is_empty() && d.notes.is_empty() && d.refused == 0, "{d:?}");

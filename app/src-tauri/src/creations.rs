@@ -51,6 +51,8 @@ pub enum What {
     Values,
     /// what was installed from Community (studio/community/<key>.json)
     Community,
+    /// Skin Studio's saved skins (studio/skins/<id>.lsskin)
+    Skin,
     /// the Studio modes that were installed (studio/modes.json)
     Modes,
     Logic,
@@ -96,6 +98,7 @@ pub fn what(path: &str) -> Option<What> {
             "library" => (What::Library, ".lib.json"),
             "plugins" => return crate::tools::plugins::safe_file(file).then_some(What::Plugin),
             "community" => return file.strip_suffix(".json").and_then(communitylib::parse_key).map(|_| What::Community),
+            "skins" => return file.strip_suffix(".lsskin").is_some_and(crate::tools::weaponskins::valid_id).then_some(What::Skin),
             _ => return None,
         };
         return file.strip_suffix(ext).is_some_and(graph::valid_mode_id).then_some(w);
@@ -112,11 +115,13 @@ pub struct Dirs {
     pub community: PathBuf,
     /// Plugin Studio's My plugins
     pub plugins: PathBuf,
+    /// Skin Studio's saved skins
+    pub skins: PathBuf,
 }
 
 impl Dirs {
     pub fn here() -> Dirs {
-        Dirs { graphs: studio::graphs_dir(), snippets: studio::snippets_dir(), library: studio::library_dir(), community: communitylib::lib_dir(), plugins: crate::sys::app_dir().join("plugin-studio").join("my-plugins") }
+        Dirs { graphs: studio::graphs_dir(), snippets: studio::snippets_dir(), library: studio::library_dir(), community: communitylib::lib_dir(), plugins: crate::sys::app_dir().join("plugin-studio").join("my-plugins"), skins: crate::tools::weaponskins::store_dir(&crate::sys::app_dir()) }
     }
 }
 
@@ -220,6 +225,15 @@ pub fn studio_files(gdir: &Path, own_game: bool, dirs: &Dirs) -> Studio {
             let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
             if let Some(b) = read_small(&p).filter(|b| crate::tools::plugins::safe_file(&name) && b.len() <= MAX_SOURCE) {
                 out.files.push((format!("studio/plugins/{name}"), b));
+            }
+        }
+        // Skin Studio's skins (the app's, not a game folder's: they go with the player's own game)
+        let mut skins: Vec<PathBuf> = std::fs::read_dir(&dirs.skins).into_iter().flatten().flatten().map(|e| e.path()).collect();
+        skins.sort();
+        for p in skins {
+            let Some(id) = p.file_name().and_then(|n| n.to_str()).and_then(|n| n.strip_suffix(".lsskin")).filter(|id| crate::tools::weaponskins::valid_id(id)).map(str::to_string) else { continue };
+            if let Some(b) = read_small(&p) {
+                out.files.push((format!("studio/skins/{id}.lsskin"), b));
             }
         }
         for (dir, name, ext) in [(&dirs.snippets, "snippets", ".snippet.json"), (&dirs.library, "library", ".lib.json")] {
@@ -405,6 +419,22 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
                 modes = serde_json::from_slice::<Vec<String>>(&bytes).map_err(|e| e.to_string())?.into_iter().filter(|m| graph::valid_mode_id(m)).take(128).collect();
                 Ok(())
             }
+            // Skin Studio: a skin, checked like a skin file you open; one here already is kept
+            What::Skin if !to.own_game => Ok(()),
+            What::Skin => {
+                let v: Value = serde_json::from_slice(&bytes).map_err(|_| Msg::new("backup.notSkin", "it isn't a skin file").en())?;
+                let tidy = crate::tools::weaponskins::check_skin(&v)?;
+                let name = path.rsplit('/').next().unwrap_or(path);
+                let dest = to.dirs.skins.join(name);
+                if dest.exists() {
+                    let mine = std::fs::read(&dest).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok());
+                    if mine.as_ref() != Some(&tidy) {
+                        done.notes.push(Msg::new("backup.skinYoursKept", "The skin {{name}} is different in Skin Studio here, so yours was kept.").arg("name", tidy["name"].as_str().unwrap_or(name)).en());
+                    }
+                    return Ok(());
+                }
+                std::fs::create_dir_all(&to.dirs.skins).and_then(|_| crate::sys::write_atomic(&dest, serde_json::to_string(&tidy).unwrap_or_default().as_bytes())).map_err(|e| e.to_string())
+            }
             // (the player's game's: a server has no notes of its own)
             What::Community if !to.own_game => Ok(()),
             What::Community => restore_note(to, path, &game, &bytes, &graphs),
@@ -431,7 +461,7 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
             }
         });
         match r {
-            Ok(()) => done.restored += usize::from(!matches!(w, What::Logic | What::Modes) && !(w == What::Community && !to.own_game)),
+            Ok(()) => done.restored += usize::from(!matches!(w, What::Logic | What::Modes) && !(matches!(w, What::Community | What::Skin) && !to.own_game)),
             Err(why) => done.failed.push(format!("{path} ({why})")),
         }
     }
@@ -681,7 +711,7 @@ mod tests {
     }
 
     fn dirs(root: &Path) -> Dirs {
-        Dirs { graphs: root.join("graphs"), snippets: root.join("snippets"), library: root.join("library"), community: root.join("community"), plugins: root.join("plugins") }
+        Dirs { graphs: root.join("graphs"), snippets: root.join("snippets"), library: root.join("library"), community: root.join("community"), plugins: root.join("plugins"), skins: root.join("skins") }
     }
 
     /// Restores files given as text.
@@ -697,6 +727,45 @@ mod tests {
             }
             Ok(body)
         })
+    }
+
+    #[test]
+    fn skins_go_in_backups_and_come_back() {
+        let root = temp("skins");
+        let (gdir, d) = (root.join("cstrike"), dirs(&root.join("app")));
+        std::fs::create_dir_all(&gdir).unwrap();
+        // a tiny skin file (one 2×2 texture)
+        let png = format!("data:image/png;base64,{}", base64::Engine::encode(&base64::engine::general_purpose::STANDARD, crate::goldsrc::png(2, 2, &[255, 95, 184, 255].repeat(4), true).unwrap()));
+        let skin = json!({"format": "loner-strike-skin", "version": 1, "name": "Pink AK", "weapon": "ak47", "dither": true, "created": 5, "game": "cstrike",
+            "models": [{"slot": "v", "path": "models/v_ak47.mdl", "textures": [{"index": 0, "name": "wood.bmp", "width": 2, "height": 2, "masked": false, "png": png}]}]});
+        put(&d.skins, "pink-ak-1.lsskin", &skin.to_string());
+        put(&d.skins, "../evil.lsskin", "{}");
+        // backed up with the player's own game, not a server's
+        let s = studio_files(&gdir, true, &d);
+        let files: Vec<&str> = s.files.iter().map(|(p, _)| p.as_str()).filter(|p| p.starts_with("studio/skins/")).collect();
+        assert_eq!(files, vec!["studio/skins/pink-ak-1.lsskin"]);
+        assert_eq!(what("studio/skins/pink-ak-1.lsskin"), Some(What::Skin));
+        for bad in ["studio/skins/../x.lsskin", "studio/skins/x.mdl", "studio/skins/a b.lsskin"] {
+            assert_eq!(what(bad), None, "{bad}");
+        }
+        assert!(!studio_files(&gdir, false, &d).files.iter().any(|(p, _)| p.starts_with("studio/skins/")));
+        // restored onto a computer without it: back in Skin Studio, checked like an opened file
+        let (gdir2, d2) = (root.join("b/cstrike"), dirs(&root.join("b/app")));
+        std::fs::create_dir_all(&gdir2).unwrap();
+        let body = skin.to_string();
+        let done = run(&gdir2, &d2, &[], &[("studio/skins/pink-ak-1.lsskin", body.as_str())], &|_| Ok(()));
+        assert!(done.failed.is_empty(), "{:?}", done.failed);
+        let back: Value = serde_json::from_slice(&std::fs::read(d2.skins.join("pink-ak-1.lsskin")).unwrap()).unwrap();
+        assert_eq!(back["name"], "Pink AK");
+        // a damaged or hostile one fails and writes nothing; one here already is kept
+        let bad = skin.to_string().replace("models/v_ak47.mdl", "../../hl.exe");
+        let done = run(&gdir2, &d2, &[], &[("studio/skins/other-1.lsskin", bad.as_str())], &|_| Ok(()));
+        assert_eq!(done.failed.len(), 1);
+        assert!(!d2.skins.join("other-1.lsskin").exists());
+        let changed = skin.to_string().replace("Pink AK", "Blue AK");
+        let done = run(&gdir2, &d2, &[], &[("studio/skins/pink-ak-1.lsskin", changed.as_str())], &|_| Ok(()));
+        assert!(done.notes.iter().any(|n| n.contains("yours was kept")), "{:?}", done.notes);
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

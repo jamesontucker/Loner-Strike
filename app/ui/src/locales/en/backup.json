@@ -5,7 +5,7 @@
     "bans": "Banned players and IPs, and mutes",
     "rotation": "The map cycle, each mode's rotation and favorite maps",
     "plugins": "Plugins you added yourself on the Mods page",
-    "creations": "Weapons, classes, creatures and waves from the studios, with the models and sounds they use, Game Mode Studio's graphs and mode settings, and Plugin Studio's source",
+    "creations": "Weapons, classes, creatures and waves from the studios, with the models and sounds they use, Game Mode Studio's graphs and mode settings, Plugin Studio's source, and Skin Studio's skins",
     "content": "Maps, models and sounds you added, round music and skins, and the GameBanana downloads. For your game, maps you copied in yourself are only told apart from Valve's when a server here has Valve's files to compare with",
     "mods": "The modes and add-ons installed"
   },
