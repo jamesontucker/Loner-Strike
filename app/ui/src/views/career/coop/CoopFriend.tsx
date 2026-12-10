@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getJson, postJson, useActions, ON_THIS_COMPUTER } from "../../../api";
 import { fmtDate, tr, useT } from "../../../i18n";
 import { BusyButton, useConfirm, useToast } from "../../../ui";
+import { useNav } from "../../../store";
 import { Portrait } from "../models";
 import type { Card, FriendView, Joined, JoinedView } from "./types";
 import "./coop.css";
@@ -25,6 +26,13 @@ export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
   const toast = useToast();
   const load = useCallback(() => getJson<{ joined: Joined[] }>("/api/coop/joined").then((r) => setList(r?.joined ?? [])).catch(() => setList([])), []);
   useEffect(() => void load(), [load]);
+  // a notification's click ("coop:<joined id>", go("career", ...)) opens that clan
+  const focus = useNav((st) => st.focus);
+  useEffect(() => {
+    if (!focus?.startsWith("coop:")) return;
+    useNav.getState().clearFocus();
+    openClan(focus.slice(5));
+  }, [focus, openClan]);
   // the Hall of Fame's Co-op clans tab: this computer's co-op careers and the clans played in as a friend
   const [hall, setHall] = useState<HallCoop[]>([]);
   useEffect(() => void getJson<{ coop?: HallCoop[] }>("/api/career/hall").then((r) => setHall(Array.isArray(r?.coop) ? r.coop : [])).catch(() => {}), []);
