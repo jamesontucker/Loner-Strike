@@ -7,7 +7,9 @@ import { getJson, isAbort, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
 import { LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
 import { failed, type Fail, type Summary, type View } from "./types";
-import { FirstTime, Fund, MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from "./parts";
+import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from "./parts";
+import NewCareer from "./NewCareer";
+import Fund from "./Fund";
 import { Crest } from "./art";
 import Careers from "./Careers";
 import Week from "./Week";
@@ -172,9 +174,10 @@ export default function Career() {
       </div>
     );
   }
-  if (!list.length || creating) return <FirstTime start={start} importCareer={importCareer} busy={busy("career:new")} cancel={list.length ? () => setCreating(false) : undefined} fallen={list.filter((s) => s.dead)} open={(id) => (setCreating(false), enter(true), setId(id))} />;
-  /** the start page: your careers, Continue, New career, the Hall of Fame and the graveyard */
-  if (!inside || !id) {
+  if (creating) return <NewCareer start={start} importCareer={importCareer} busy={busy("career:new")} cancel={() => setCreating(false)} />;
+  /** the start page: your careers, Continue, New career, the Hall of Fame and the graveyard (the
+   *  first-time page when there's none yet) */
+  if (!inside || !id || !list.some((s) => s.id === id)) {
     return (
       <Careers
         list={list}
@@ -186,6 +189,8 @@ export default function Career() {
           enter(true);
         }}
         create={() => setCreating(true)}
+        quick={() => start(undefined, { consequences: "standard", pace: "own", women: 10, rivals: "normal", role: "player", pos: "anchor", caller: "bot" })}
+        starting={busy("career:new")}
         importCareer={importCareer}
         importing={busy("career:new")}
         reload={() => void loadList()}
@@ -231,11 +236,7 @@ export default function Career() {
       {shown === "why" && <WhyLost view={view} setView={setView} openTab={setTab} />}
       {fundOpen && view.money && (
         <Sheet label={t("header.fund")} onClose={() => setFundOpen(false)} className="sheet career-fund-sheet">
-          <div className="career-sheet-head">
-            <h2>{t("header.fund")}</h2>
-            <button type="button" className="btn" autoFocus onClick={() => setFundOpen(false)}>{t("header.close")}</button>
-          </div>
-          <Fund view={view} setView={setView} />
+          <Fund view={view} setView={setView} onClose={() => setFundOpen(false)} />
         </Sheet>
       )}
       {waiting > 0 && shown !== "locker" && <span hidden data-waiting={waiting} />}

@@ -106,12 +106,11 @@ const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopp
 test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  await expect(page.getByRole("heading", { name: "Career", level: 1 })).toBeVisible();
-  await expect(page.locator(".career-first .career-sub")).toHaveText("Run a CS clan, 2003-2007");
+  await expect(page.getByRole("heading", { name: "Run a 2004 Counter-Strike clan", level: 1 })).toBeVisible();
   await expect(page.locator("aside").getByRole("button", { name: /Career/ })).toContainText("Run a CS clan, 2003-2007");
   await shot(page, "first");
-  await page.getByRole("button", { name: "Start a career" }).click();
-  await expect(page.getByRole("heading", { name: "Basement Heroes", level: 1 })).toBeVisible();
+  await page.getByRole("button", { name: /Quick start/ }).click();
+  await expect(page.locator(".career-switch b")).toHaveText("Basement Heroes");
   expect(c.posts.map(([p]) => p)).toEqual(["/api/career/new"]);
   // the two nights, the scrim first with Play; tonight's five with their numbers
   const nights = page.locator(".career-night");
@@ -319,14 +318,17 @@ test("a scrim can be turned down", async ({ page }) => {
 test("your own clan: make it, then tryouts", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
+  await page.getByRole("button", { name: "Start your first career" }).click();
+  await page.getByRole("button", { name: /Build your own/ }).click();
   await shot(page, "first-choice");
   const form = page.locator(".career-own");
-  await expect(form.getByRole("button", { name: "Make the clan" })).toBeDisabled();
+  const begin = page.locator(".rooms-ncr").getByRole("button", { name: "Start career" });
+  await expect(begin).toBeDisabled();
   await form.getByLabel("Clan name").fill("Midnight Mice");
   await form.getByLabel("Tag", { exact: true }).fill("MM");
   await form.getByLabel("Tag style").selectOption("tag|");
   await form.getByLabel("Home region").selectOption("fi");
-  await form.getByRole("button", { name: "Make the clan" }).click();
+  await begin.click();
   const made = c.posts.find(([p]) => p === "/api/career/new");
   expect(made?.[1]).toMatchObject({ kind: "own", name: "Midnight Mice", tag: "MM", style: "tag|", region: "fi" });
   // tryouts first: nobody signed, eight candidates with ranges
@@ -441,14 +443,14 @@ test("answering in a private message keeps it open; the reply arrives after a ty
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "Locker room").click();
   await page.locator(".career-irc-chans").getByRole("button", { name: /^Leek/ }).click();
-  await expect(page.locator(".career-irc-topic")).toHaveText("Leek");
+  await expect(page.locator(".career-irc-topic b")).toHaveText("Leek");
   const lastClock = await page.locator(".career-irc-time").last().textContent();
   await page.locator(".career-irc-choice").first().click();
-  await expect(page.locator(".career-fund b")).toHaveText(`$${before - 20}`);
+  await expect(page.locator(".career-fund-chip b")).toHaveText(`$${before - 20}`);
   // not instant: nothing yet; the view stays with Leek
   await expect(page.locator(".career-irc-log")).not.toContainText("ok but i want number 69");
   await page.clock.runFor(12_000);
-  await expect(page.locator(".career-irc-topic")).toHaveText("Leek");
+  await expect(page.locator(".career-irc-topic b")).toHaveText("Leek");
   await expect(page.locator(".career-irc-log")).toContainText("ok but i want number 69");
   // the clock moved on
   const newClock = await page.locator(".career-irc-time").last().textContent();
@@ -463,7 +465,7 @@ test("answering in the clan channel keeps it open; a reply elsewhere gets its ma
   await page.locator(".career-irc-chans").getByRole("button", { name: /^#basement-heroes/ }).click();
   await page.locator(".career-irc-choice").first().click();
   await page.clock.runFor(60_000);
-  await expect(page.locator(".career-irc-topic")).toHaveText("#basement-heroes");
+  await expect(page.locator(".career-irc-topic b")).toHaveText("#basement-heroes");
 });
 
 test("the round boxes have a legend and each round its story", async ({ page }) => {
@@ -479,6 +481,7 @@ test("the round boxes have a legend and each round its story", async ({ page }) 
 test("Consequences: picked at the start, Hardcore warned about", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
+  await page.getByRole("button", { name: "Start your first career" }).click();
   const levels = page.getByRole("radiogroup", { name: "Consequences" });
   await expect(levels.getByRole("radio")).toHaveText([/^Relaxed/, /^Standard/, /^Hardcore/]);
   await expect(levels.getByRole("radio", { name: /^Standard/ })).toHaveAttribute("aria-checked", "true");
@@ -486,9 +489,9 @@ test("Consequences: picked at the start, Hardcore warned about", async ({ page }
   await expect(page.getByText("Hardcore can't be turned on later.")).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "fate-first");
-  await page.getByRole("button", { name: "Start a career" }).click();
+  await page.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore", pace: "own", women: 10, rivals: "normal" }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "hardcore", pace: "own", women: 10, rivals: "normal", role: "player", pos: "anchor", caller: "bot" }]);
 });
 
 test("Relaxed: a lost night can be replayed, and a stopped night start over", async ({ page }) => {
@@ -529,7 +532,8 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await expect(page.locator(".career-night").first()).toContainText("If it stops again, it's a forfeit.");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "fate-hardcore");
-  await page.getByRole("button", { name: "Careers" }).click();
+  await page.getByRole("button", { name: /Switch career/ }).click();
+  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
   await expect(page.getByRole("menuitem", { name: "Export this career" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Make it Standard" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
@@ -537,12 +541,13 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await page.getByRole("alertdialog").getByRole("button", { name: "Make the transfer file" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0][0]).toBe("/api/career/c-20430-1/transfer");
-  await page.getByRole("button", { name: "Careers" }).click();
+  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
   await page.getByRole("menuitem", { name: "Make it Standard" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("The Hardcore badge goes for good");
   await page.getByRole("alertdialog").getByRole("button", { name: "Make it Standard" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
+  await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.locator(".career-badge").first()).toHaveText(/^Standard/);
   await expect(page.locator(".career-badge.lost")).toHaveText("Was Hardcore");
 });
@@ -569,17 +574,17 @@ test("the Graveyard on the first page", async ({ page }) => {
   const c = career(VIEWS(), "fresh");
   c.useList("list-fallen");
   await open(page, { section: "career", handle: c.handle });
-  await page.getByRole("button", { name: "Careers" }).click();
-  await page.getByRole("menuitem", { name: "Start another career" }).click();
+  await page.getByRole("button", { name: /Switch career/ }).click();
   const yard = page.locator(".career-graveyard");
-  await expect(yard).toContainText("Graveyard");
-  await expect(yard.locator(".career-grave")).toHaveText([/Basement Heroes.*the roster walked out/]);
+  await expect(yard).toContainText("graveyard");
+  await expect(yard.locator(".career-grave").filter({ hasText: /the roster walked out/ })).toHaveCount(1);
   await shot(page, "fate-graveyard");
 });
 
 test("Real time: picked at the start with your nights and time", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
+  await page.getByRole("button", { name: "Start your first career" }).click();
   const pace = page.getByRole("radiogroup", { name: "Pace" });
   await pace.getByRole("radio", { name: /^Real time/ }).click();
   const nights = page.getByRole("group", { name: "Match nights" });
@@ -590,9 +595,9 @@ test("Real time: picked at the start with your nights and time", async ({ page }
   await page.getByLabel("At", { exact: true }).fill("20:00");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "clock-first");
-  await page.getByRole("button", { name: "Start a career" }).click();
+  await page.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "realtime", nights: [0, 3, 5], minute: 1200, women: 10, rivals: "normal" }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "realtime", nights: [0, 3, 5], minute: 1200, women: 10, rivals: "normal", role: "player", pos: "anchor", caller: "bot" }]);
 });
 
 test("Real time: a match night days away is closed; the scrim any time; the panel", async ({ page }) => {
@@ -634,8 +639,8 @@ test("Real time: open minutes before, the bots at the time, asking to move it, o
   expect(c.posts[1][1]).toMatchObject({ what: "reschedule", night: "w1", at: expect.any(Number) });
   await expect(page.getByText("They said no.")).toBeVisible();
   await shot(page, "clock-open");
-  await page.getByRole("button", { name: "Careers" }).click();
-  await page.getByRole("menuitem", { name: "Switch to your own pace" }).click();
+  await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Switch to your own pace" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Switch to your own pace" }).click();
   await expect.poll(() => c.posts.length).toBe(3);
   expect(c.posts[2]).toEqual(["/api/career/c-20430-6/pace", { what: "own" }]);
@@ -684,17 +689,18 @@ test("kicking a clan member from the Locker room: how he finds out, then he's ba
 test("take over a clan: the league's clans with what they expect, then Night Shift is yours", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
+  await page.getByRole("button", { name: "Start your first career" }).click();
   const cards = page.locator(".career-take");
-  await expect(cards).toHaveCount(7);
-  const ns = cards.filter({ hasText: "Night Shift" });
-  await expect(ns).toContainText("Expectations:");
-  await expect(ns).toContainText("Best players:");
+  await expect(cards).toHaveCount(8);
+  await cards.filter({ hasText: "Night Shift" }).click();
+  await expect(page.locator(".rooms-tdet")).toContainText("Expectations:");
+  await expect(page.locator(".rooms-tdet .rooms-stars li")).not.toHaveCount(0);
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "takeover-pick");
-  await ns.getByRole("button", { name: "Take over Night Shift" }).click();
+  await page.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own", women: 10, rivals: "normal" }]);
-  await expect(page.getByRole("heading", { name: "Night Shift", level: 1 })).toBeVisible();
+  expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own", women: 10, rivals: "normal", role: "player", pos: "anchor", caller: "bot" }]);
+  await expect(page.locator(".career-switch b")).toHaveText("Night Shift");
   await tab(page, "League").click();
   await expect(page.locator(".career-expect")).toContainText("This season the clan expects:");
   await tab(page, "Locker room").click();
@@ -705,14 +711,15 @@ test("take over a clan: the league's clans with what they expect, then Night Shi
 test("the Men to Women slider goes with the new career", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
+  await page.getByRole("button", { name: "Start your first career" }).click();
   const slider = page.getByRole("slider", { name: "Men to women" });
   await expect(page.locator(".career-slider output")).toHaveText("10% women, 90% men");
   await slider.fill("50");
   await expect(page.locator(".career-slider output")).toHaveText("50% women, 50% men");
   await shot(page, "people-slider");
-  await page.getByRole("button", { name: "Start a career" }).click();
+  await page.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "own", women: 50, rivals: "normal" }]);
+  expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "own", women: 50, rivals: "normal", role: "player", pos: "anchor", caller: "bot" }]);
 });
 
 test("the league's matches can be paused and resumed", async ({ page }) => {
@@ -732,10 +739,11 @@ test("the league's matches can be paused and resumed", async ({ page }) => {
 test("Rival skill: picked at the start, changed later in League", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
+  await page.getByRole("button", { name: "Start your first career" }).click();
   const pick = page.getByRole("radiogroup", { name: "Rival skill" });
   await expect(pick.getByRole("radio", { name: /^Normal/ })).toHaveAttribute("aria-checked", "true");
   await pick.getByRole("radio", { name: /^Steep/ }).click();
-  await page.getByRole("button", { name: "Start a career" }).click();
+  await page.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0][1]).toMatchObject({ rivals: "steep" });
   c.set("league");
@@ -826,12 +834,15 @@ test("the era's finale: the legacy, then keep going", async ({ page }) => {
 test("the Hall of Fame and world codes on the first page", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
-  const hall = page.locator(".career-hall");
-  await expect(hall.locator(".career-hall-entry")).toHaveCount(2);
+  const hall = page.locator(".career-graveyard");
+  await expect(hall.locator(".career-grave")).toHaveCount(2);
+  await hall.locator(".career-grave.legacy").click();
   await expect(hall).toContainText("saw the era out in 2007");
-  await page.getByRole("textbox", { name: "World code (optional)" }).fill("c-20430-1");
   await shot(page, "era-hall");
-  await page.getByRole("button", { name: "Start a career" }).click();
+  await page.getByRole("button", { name: "Start your first career" }).click();
+  await page.getByText("World seed").click();
+  await page.getByRole("textbox", { name: "World code (optional)" }).fill("c-20430-1");
+  await page.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0][1]).toMatchObject({ seed: "c-20430-1" });
 });
