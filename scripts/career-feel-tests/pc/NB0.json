@@ -1,0 +1,1 @@
+{"map": "de_dust2", "plugins": ["gm_careerfeel", "gm_scrim", "ls_hudcal"], "global_plugins": ["ls_hudcal.amxx"], "dump": 1, "label": "NB0", "mode": "classic", "profile": 0, "secs": 60, "steps": [[45, "amx_plugins"], [45, "cvarlist"], [45, "hudcal ents"], [45, "status"], [45, "bot_profile_db"]], "cvars": ["bot_quota 6"]}

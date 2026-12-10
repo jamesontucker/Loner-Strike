@@ -2063,6 +2063,8 @@ public task_lan_dress()
 	{
 		g_Dressed = true
 		place_banners()
+		if (g_HudLog)
+			log_amx("[feelhud] lan banners=%d crowd=%d", g_EntN, g_Lv[F_LAN] >= 2 && g_Has[3] && !g_Mute)
 		if (g_Lv[F_LAN] >= 2 && g_Has[3] && !g_Mute)
 		{
 			engfunc(EngFunc_EmitAmbientSound, 0, Float:{0.0, 0.0, 0.0}, SND_CROWD, 0.32, ATTN_NONE, 0, PITCH_NORM)
@@ -2173,6 +2175,8 @@ public task_spray()
 			continue
 		end[2] -= 30.0
 		put_flat_sprite(end, n, g_Spray, 0.35)
+		if (g_HudLog)
+			log_amx("[feelhud] spray by %d", p)
 		if (g_Has[7])
 			emit_sound(p, CHAN_ITEM, SND_SPRAY, 0.8, ATTN_NORM, 0, PITCH_NORM)
 		return
