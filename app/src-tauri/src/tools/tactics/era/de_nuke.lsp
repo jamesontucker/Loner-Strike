@@ -29,7 +29,7 @@ book ct gun name=NoA eco 3 upper 2 radio
 book ct gun name=NoA ramp stack
 book ct slump name=NoA 1-3-1
 plan t when=pistol often=often src=NoA era=2007 conf=well id=nuke-t1 name=NoA pistol upper
-group 1 job=flank name=Hut flash then outside
+group 1 job=flank name=Hut flash then heaven
 stop -2600 -900 -414
 stop -1000 -1080 -416
 stop -250 -950 -416
@@ -38,7 +38,8 @@ stop 680 -775 -416
 stop 600 -1150 -416
 stop 750 -1600 -416
 stop 1100 -1650 -416
-post 1100 -1650 -416
+stop 1060 -950 -88
+post 1060 -950 -88
 group 2 for=bomb name=Squeaky
 stop -2600 -900 -414
 stop -1000 -1080 -416
@@ -224,10 +225,12 @@ stop -450 -1700 -416
 stop 300 -2100 -416 do=hold until=40
 stop 950 -1900 -416
 post 1100 -1650 -416
-group 2 for=bomb name=Lobby
+group 2 for=bomb name=Lobby roof
 stop -2700 -650 -416
 stop -1000 -1080 -416
-stop -250 -950 -416 do=hold until=55
+stop -250 -950 -416
+stop -200 -900 -176 do=hold until=55
+stop -250 -950 -416
 stop 240 -950 -408 throw=flash
 stop 680 -775 -416
 post 680 -775 -416
@@ -288,21 +291,22 @@ stop 600 -1150 -416
 post 850 -850 -416
 post 600 -1150 -416
 plan t deadline=72 src=CSS era=all conf=well id=nuke-t9 name=Squeaky execute to lower
-group 3 for=bomb name=Squeaky
+group 2 for=bomb name=Squeaky
 stop -2600 -900 -414
 stop -1000 -1080 -416
 stop -250 -950 -416
 stop 240 -775 -416 do=wait until=50 throw=flash
-stop -250 -950 -416
-stop -120 -600 -416
-stop 150 -300 -416
-stop 350 250 -417
-stop 638 200 -561
-stop 525 -250 -641
-stop 450 -650 -768
+stop 680 -775 -416
+stop 380 -1350 -416
 stop 650 -900 -768
 post 1225 -980 -752
 post 450 -650 -768
+group 1 name=Roof flashes
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -200 -900 -176 do=wait until=50 throw=flash,flash
+post -200 -900 -176
 group 1 name=Garage smoke
 stop -2700 -650 -416
 stop -1000 -1080 -416
@@ -449,11 +453,7 @@ stop 350 250 -417 do=hold on=contact
 post 525 -250 -641
 group 1 name=Heaven
 stop 3200 -500 -352
-stop 1700 -1500 -416
-stop 1100 -1650 -416
-stop 750 -1600 -416
-stop 600 -1150 -416
-stop 850 -850 -416 do=hold on=contact
+stop 1060 -950 -88 do=hold on=contact
 post 850 -850 -416
 group 1 name=Outside
 stop 3200 -500 -352
@@ -527,11 +527,7 @@ stop 750 -1600 -416 do=hold on=contact throw=he
 post 750 -1600 -416
 group 1 name=Heaven
 stop 3200 -500 -352
-stop 1700 -1500 -416
-stop 1100 -1650 -416
-stop 750 -1600 -416
-stop 600 -1150 -416
-stop 850 -850 -416 do=hold on=contact throw=he
+stop 1060 -950 -88 do=hold on=contact throw=he
 post 850 -850 -416
 group 2 name=Ramp
 stop 3200 -500 -352
@@ -546,11 +542,7 @@ stop 1100 -1650 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Heaven
 stop 3200 -500 -352
-stop 1700 -1500 -416
-stop 1100 -1650 -416
-stop 750 -1600 -416
-stop 600 -1150 -416
-stop 850 -850 -416 do=hold on=contact
+stop 1060 -950 -88 do=hold on=contact
 post 850 -850 -416
 group 1 for=anchor name=Boxes facing hut
 stop 3200 -500 -352
@@ -558,7 +550,7 @@ stop 1700 -1500 -416
 stop 1100 -1650 -416
 stop 750 -1600 -416
 stop 600 -1150 -416 do=hold on=contact
-post 600 -1150 -416
+post 380 -1350 -416
 group 2 name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -577,11 +569,7 @@ stop 1700 -1500 -416 do=hold on=contact
 post 1700 -1500 -416
 group 1 for=anchor name=Heaven
 stop 3200 -500 -352
-stop 1700 -1500 -416
-stop 1100 -1650 -416
-stop 750 -1600 -416
-stop 600 -1150 -416
-stop 850 -850 -416 do=hold on=contact
+stop 1060 -950 -88 do=hold on=contact
 post 850 -850 -416
 group 2 name=Ramp aggressive
 stop 3200 -500 -352
@@ -603,14 +591,17 @@ stop 1100 -1650 -416
 stop 750 -1600 -416
 stop 600 -1150 -416 do=hold on=contact
 post 600 -1150 -416
-group 2 for=anchor name=Heaven
+group 1 name=Heaven
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 850 -850 -416
+group 1 for=anchor name=A floor
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
 stop 750 -1600 -416
 stop 600 -1150 -416
 stop 850 -850 -416 do=hold on=contact
-post 850 -850 -416
 post 680 -775 -416
 group 1 name=Ramp press
 stop 3200 -500 -352
