@@ -1610,7 +1610,7 @@ stop 680 -775 -416
 post 680 -775 -416
 plan ct src=SK era=2005 conf=common id=p5-nuke-tbagg ref=GF-37928 name=Webster aggressive (SK)
 if contact at=240,-950,-408 name=Ramp trio flanks through the lobby
-group 1 for=anchor name=#1 floor: smoke the hut corner, hut boxes
+group 1 for=anchor name=#1 floor: smoke hut corner, hut boxes
 stop 3200 -500 -352
 stop 1060 -950 -88 throw=smoke
 stop 850 -850 -416
@@ -1679,7 +1679,7 @@ stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact
 post 525 -250 -641
 plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecomid ref=GF-29671 name=Eco middle squeeze
-group 3 gun=save name=Best spawns: ramp room into the lobby, HEs
+group 3 gun=save name=Best spawns: ramp room to lobby, HEs
 stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417
@@ -1989,7 +1989,7 @@ stop 150 -300 -416
 stop -120 -600 -416 do=hold on=contact
 post 150 -300 -416
 plan ct src=Rival era=2004 conf=well id=p5-nuke-rivalct ref=GF-5861 name=Rival 2 ramp 2 upper outside colt
-group 2 for=anchor name=masternook hanes: ramp, flashes behind the box
+group 2 for=anchor name=masternook hanes: ramp, flash the box
 stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact throw=flash
@@ -1998,7 +1998,7 @@ group 1 name=exodus: rafters, spot the shed
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
-group 1 name=medias: rafters, flash, drop to the boxes
+group 1 name=medias: rafters, flash, drop to boxes
 stop 3200 -500 -352
 stop 1060 -950 -88 throw=flash
 stop 850 -850 -416
@@ -2056,7 +2056,7 @@ stop 1100 -1650 -416
 stop 750 -1600 -416
 stop 600 -1150 -416 do=hold on=contact throw=flash
 post 600 -1150 -416
-group 2 name=Blizzard: above the ladder, outside garage
+group 2 name=Blizzard: above the ladder, garage
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
@@ -2166,7 +2166,7 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact throw=he
 post 525 -250 -641
-group 2 name=Top of the ladder: squeaky and the hut door
+group 2 name=Top of the ladder: squeaky, hut door
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
@@ -2340,7 +2340,7 @@ group 1 for=awp gun=awp name=Sniper: AWP above the ladder
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
-group 2 name=Mayers Subaru: upper, hut, door, outside entrance
+group 2 name=Mayers Subaru: upper, hut and doors
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
