@@ -337,3 +337,24 @@ async fn coop_host_serve() {
         }
     }
 }
+
+#[test]
+fn each_persons_calls_and_drops_come_from_the_result() {
+    let mut c = career("c-coop-res");
+    let pid = kev(&mut c, "mr");
+    let name = crate::career::clan::game_name(&c, c.player(&pid).unwrap());
+    let n = Night { id: "w1".into(), kind: "match".into(), how: "coop".into(), state: "simulating".into(), ..Default::default() };
+    c.nights.push(n.clone());
+    let res = json!({"id": "m1", "people": ["Gizmo", name], "log": [{"yous": [[1, "A"], [1, "B"]]}, {"yous": [[0, "A"], [1, "Long"]]}, {"yous": [[-2, ""], [0, "Mid"]]}], "dropped": [[name, 5, "left"], [name, 9, "timeout"]]}).to_string();
+    from_result(&mut c, &n, &res, "m1");
+    let rec = c.night("w1").unwrap().extra["coop"].clone();
+    assert_eq!(rec["people"][1], json!({"id": pid, "judged": 3, "went": 2}));
+    assert_eq!(rec["people"][0]["id"], "you");
+    assert_eq!(rec["dropped"].as_array().unwrap().len(), 2);
+    assert_eq!(rec["dropped"][1]["how"], "timeout");
+    // a result for another start of the night is ignored
+    let mut c2 = c.clone();
+    c2.night_mut("w1").unwrap().extra.remove("coop");
+    from_result(&mut c2, &n, &res, "other");
+    assert!(c2.night("w1").unwrap().extra.get("coop").is_none());
+}
