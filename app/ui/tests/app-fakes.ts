@@ -8,6 +8,8 @@ const SETTINGS = [
   set("gm_botchat", "Typed chat", "0 1 2 3", "Off|Now and then|Normal|Chatty", "2"),
   set("gm_botchat_humans", "Bots answer your chat", "1 0", "On Off", "1"),
   set("gm_botchat_obey", "Bots follow orders", "0 1 2 3", "Rarely|Their own way|Mostly|Always", "2"),
+  set("bot_ls_plans", "Bots use tactics", "0 1 2", "Never|Sometimes|Always", "1"),
+  set("gm_trail", "Plan trail", "0 1", "Off|On", "1"),
   set("bot_defer_to_human", "Bots let you lead", "0 1", "Off On", "0"),
   set("gm_voice_heard", "Show what voice heard", "0 1", "Off On", "0"),
   set("gm_clans", "Clans", "0 1", "Off On", "0"),

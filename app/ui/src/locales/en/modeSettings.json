@@ -407,6 +407,13 @@
       "2": "Always"
     }
   },
+  "gm_trail": {
+    "name": "Plan trail",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
   "gm_botlang": {
     "name": "Bots' language",
     "options": {

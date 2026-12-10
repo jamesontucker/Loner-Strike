@@ -94,6 +94,25 @@ Throws, finishes, ifs and deadlines are for normal rounds.
 `sim <rounds> <t> <ct>`, `simstop`, `savethrow <player> [name]`, `throws`, `delthrow <name>`, `reload`.
 Answers in the cvar `ls_plan_ev`; log lines start `LS_PLAN`. gm_tactics is chat and voice.
 
+## The plan trail (gm_trail)
+When a side's plan is picked, each person on it sees the way to their part drawn on the floor, for them only
+(TE_BEAMPOINTS dashes in the team's color sent MSG_ONE_UNRELIABLE, at most 18 a second, a post and a cross at the
+spot), and a chat line ("Plan: Split B, you: B apartments"; rotations and waits too). Hidden at the spot, dead, or
+past `gm_trail_until` seconds into the round (40); a change after that (a finish, switch, rotation, the bomb down)
+shows it again for 15 s.
+- The brain: `ls_plan trail <player> [person]` -> `ls_plan_trail` "<player> <ver> <state> <stop>/<stops> <wait>
+  <value>|<plan>|<part>|<place>|<spot xyz>|<points xyz...>" (state go/wait/there/rotate or `none <why>`; wait
+  u = till that many seconds into the round, s = seconds left, m = the team meets, g = a group's coming). The way
+  is the nav's shortest from their feet through the stops still ahead (40 points at most, nearest first).
+  `ls_trail_ver` goes up on a pick, switch, finish, drop, rotation, the bomb down and a new round.
+- Whose part: Career's position (`bot_ls_you_kind`, the person's group); otherwise the part a bot short of what it
+  wants (their position's kind first), and no bot moved for it. A bot gets its own part; with `person`, what a
+  person in its place would get (the bench check: `gm_trail_debug 1` asks for the first bot of each side so).
+- On or off: `gm_trail` (the Bots page, Career's Your role, the overlay's bar) and `/trail` per player (nvault
+  `gm_trail`). The newer counts: gm_trail's last change is kept with its time, and a /trail from before it gives way.
+- Log: `LS_PLAN trail team= player= plan= group= part= place= state= stop= wait= points= len=` when what a person
+  is told changes.
+
 ## For the app
 - Ifs: in a plan's `lines` as whole lines (`if died=2 at=1110,2540,96 name=Tunnel rush`); the brain reads up to 8 a plan.
 - A plan's record: `addons/amxmodx/data/gamemodes/plans/<map>.txt`, a line a plan, `<t|ct> <runs> <won> <name>`, the latest first.

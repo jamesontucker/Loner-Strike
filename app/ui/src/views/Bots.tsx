@@ -21,7 +21,7 @@ import { SmarterChat } from "./SmarterChat";
 const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] = [
   { id: "style", cvars: ["bot_difficulty", "gm_autodiff", "gm_botstyle", "gm_mood"] },
   { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard"] },
-  { id: "orders", cvars: ["gm_botchat_obey", "bot_ls_plans", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
+  { id: "orders", cvars: ["gm_botchat_obey", "bot_ls_plans", "gm_trail", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
   { id: "skill", cvars: ["gm_hb_reaction", "gm_hb_aim", "gm_hb_mistakes", "gm_hb_hold", "gm_hb_bhop"] },
   {
     id: "hacks",
