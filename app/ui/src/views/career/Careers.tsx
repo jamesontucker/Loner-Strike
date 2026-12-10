@@ -60,7 +60,7 @@ export default function Careers({ list, current, view, open, create, quick, star
               <li><b>{t("rooms.careers.why3b")}</b> {t("rooms.careers.why3")}</li>
             </ul>
             <div className="rooms-first-go">
-              <button type="button" className="btn primary rooms-xl" onClick={create}>{t("rooms.careers.startFirst")}</button>
+              <button type="button" className="btn primary rooms-xl" disabled={!!starting} onClick={create}>{t("rooms.careers.startFirst")}</button>
               {quick && (
                 <BusyButton className="btn rooms-quick" busy={!!starting} label={<>{t("rooms.careers.quick")}<small>{t("rooms.careers.quickSub")}</small></>} busyLabel={t("first.starting")} onClick={quick} />
               )}

@@ -68,7 +68,9 @@
 .wk-res:hover { text-decoration: underline; text-underline-offset: 4px; }
 .wk-night > .wk-btn, .wk-night > button, .wk-tonight-box .wk-btn.wk-small { justify-self: start; }
 .wk-tonight-box { display: grid; gap: 6px; min-width: 0; }
-.wk-tonight-box .career-play, .wk-tonight-box .career-playing { display: grid; gap: 6px; justify-items: start; }
+.wk-tonight-box .career-play, .wk-tonight-box .career-playing { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; justify-items: start; }
+/* (a long label wraps inside the day card instead of running into the next day) */
+.wk-tonight-box .wk-go:not(.wk-dact .wk-go) { white-space: normal; max-width: 100%; font-size: 16px; padding: 9px 14px; }
 .wk-dact { gap: 3px; flex-wrap: wrap; }
 .wk-dact .wk-btn { padding: 6px 8px; font-size: 14px; }
 .wk-dact .wk-go { font-size: 15px; padding: 6px 9px; }

@@ -3,11 +3,12 @@
 // to drill, how well each player knows each plan (knows.rs), and the coach on the last night.
 import { useEffect, useRef, useState } from "react";
 import { postJson, useActions } from "../../api";
-import { useT } from "../../i18n";
+import { fmtDate, useT } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
 import { clockOf, gk, when } from "./parts";
+import { nightOf, weekDays } from "./weekKit";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Night, type View } from "./types";
 import "./league.css";
@@ -52,7 +53,13 @@ export default function PracticeTab({ view, setView, openTab }: TabProps) {
   const [kind, setKind] = useState<Kind>(booked ? "scrim" : "dryrun");
   const [style, setStyle] = useState(view.styles?.includes("rival") ? "rival" : view.styles?.[0] ?? "plain");
   const [drill, setDrill] = useState<string[]>([]);
-  const day = (n?: Night) => (n && view.clock?.pace === "realtime" && n.starts ? when(n.starts).split(",")[0] : t("practice2.thursday"));
+  // the night's day as the Week tab shows it (own pace: the in-world week's calendar)
+  const days = weekDays(c, view.clock).days;
+  const day = (n?: Night) => {
+    if (n && view.clock?.pace === "realtime" && n.starts) return when(n.starts).split(",")[0];
+    const d = n && days.find((x) => x.items.some((i) => nightOf(i)?.id === n.id));
+    return d?.date ? fmtDate(d.date, { weekday: "long" }) : t("practice2.thursday");
+  };
   const map = nextMatch?.map ?? booked?.map ?? "";
   const key = `career:practice:${c.id}`;
   const start = () => {

@@ -53,7 +53,9 @@
     "ord_ordinal_few": "{{n}}rd",
     "ord_ordinal_other": "{{n}}th",
     "ofIn_one": "of {{count}} in {{division}}",
-    "ofIn_other": "of {{count}} in {{division}}"
+    "ofIn_other": "of {{count}} in {{division}}",
+    "clansIn_one": "{{count}} clan in {{division}}",
+    "clansIn_other": "{{count}} clans in {{division}}"
   },
   "tabs": {
     "label": "Career",
@@ -334,7 +336,7 @@
   "irc": {
     "start": {
       "0": "Now talking in #{{chan}}",
-      "1": "Topic is \"scrim thu vs sauna rush. match sunday vs night shift. BE ON TIME (nap)\"",
+      "1": "Topic is \"scrim this week vs sauna rush. match sunday vs night shift. BE ON TIME (nap)\"",
       "2": "who keeps changing the server password",
       "3": "me. i forgot it so i made a new one",
       "4": "whats the new one",
@@ -1695,7 +1697,7 @@
     "today": "Today: parts",
     "parts": "(symbol, shape, colors)",
     "editor": "Logo editor",
-    "editorText": "Layers, free drawing, text styles, import a picture, a spray preview. Comes later, as polish.",
+    "editorText": "Layers, free drawing, text styles, import a picture, a spray preview. Coming in a later update.",
     "holds": "What it holds",
     "holdsText": "The full logo editor: layers, free drawing, text styles, importing a picture, and a spray preview.",
     "name": "Clan name",
@@ -1955,8 +1957,8 @@
     "windowsOk": "Borderless",
     "windowsText": "window on top; fullscreen uses the menu",
     "mac": "Mac",
-    "macTest": "To test",
-    "macText": "CrossOver windowed should work; fullscreen to check",
+    "macTest": "Beta",
+    "macText": "window on top with CrossOver in windowed mode; fullscreen uses the menu",
     "linux": "Linux",
     "linuxOk": "X11, KDE",
     "linuxText": "on top.",

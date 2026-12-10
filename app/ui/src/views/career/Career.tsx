@@ -261,6 +261,8 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
   // "2nd of 8 in Open": your place in the league table, when there is one
   const table = view.table ?? [];
   const place = table.findIndex((r) => r.clan === c.clan.id);
+  // (before anyone has played, a place would only be the table's order)
+  const started = table.some((r) => r.played > 0);
   const division = c.league?.division || "open";
   const ord = (n: number) => t("header.ord", { count: n, ordinal: true, n });
   return (
@@ -272,7 +274,16 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
           <small>‹ {t("header.switchCareer")}</small>
         </span>
       </button>
-      {!bare && <nav className="career-tabs" role="tablist" aria-label={t("tabs.label")}>
+      {!bare && <nav className="career-tabs" role="tablist" aria-label={t("tabs.label")} onKeyDown={(e) => {
+        // the tabs pattern: arrows, Home and End move between the tabs
+        const i = tabs.indexOf(tab);
+        const to = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+        if (to < 0 || i < 0) return;
+        e.preventDefault();
+        const nav = e.currentTarget;
+        setTab(tabs[to]);
+        requestAnimationFrame(() => nav.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus());
+      }}>
         {tabs.map((id) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
             {t(`tabs.${id}`)}
@@ -286,7 +297,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
           {place >= 0 && (
             <>
               {" · "}
-              <b>{ord(place + 1)}</b> {t("header.ofIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}
+              {started ? <><b>{ord(place + 1)}</b> {t("header.ofIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}</> : t("header.clansIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}
             </>
           )}
           {fate && fate.level !== "standard" && <span className={`career-badge fate-${fate.level}`}>{t(`fate.levels.${fate.level}.name`)}<Info text={t(`fate.levels.${fate.level}.text`)} /></span>}

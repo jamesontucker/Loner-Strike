@@ -120,13 +120,13 @@ test("practice tab: the scrim night, #find-a-scrim, offers, plans to drill, what
   const c = career(v);
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await tab(page, "Practice").click();
-  await expect(page.locator(".pr-hdr")).toContainText("Thursday is a scrim night. 1 book an opponent below or pick a sparring team, 2 tick the plans to drill, 3 play it or watch.");
+  await expect(page.locator(".pr-hdr")).toContainText(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day is a scrim night\. 1 book an opponent below or pick a sparring team, 2 tick the plans to drill, 3 play it or watch\./);
   // #find-a-scrim's log, and a line to post
   const fsc = page.getByRole("region", { name: "#find-a-scrim" });
   await expect(fsc.getByRole("log").locator(".pr-ln")).not.toHaveCount(0);
   // the week's scrim: Sauna Rush, booked
   const offers = page.locator(".pr-offs");
-  await expect(offers).toContainText("Offers for Thursday");
+  await expect(offers).toContainText(/Offers for (Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day/);
   await expect(offers.locator(".pr-off").first()).toContainText("Sauna Rush");
   await expect(offers.locator(".pr-off").first()).toContainText("Booked");
   await expect(offers.locator(".career-crest").first()).toBeVisible();
