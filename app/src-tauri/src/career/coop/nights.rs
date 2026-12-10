@@ -25,6 +25,8 @@ struct Net {
     port: u16,
     mates: Vec<String>,
     steams: Vec<String>,
+    /// friends who said their game crashed tonight (said once)
+    crashed: Vec<String>,
 }
 
 static NET: Mutex<Option<Net>> = Mutex::new(None);
@@ -53,17 +55,27 @@ pub fn join_info(c: &Career, m: &Mate) -> Result<Value, String> {
     Ok(json!({"ok": true, "address": address, "port": n.port, "password": n.password, "game": c.game}))
 }
 
-/// Someone removed (or leaving) mid-night: off the night's list and out of the game
+/// Someone removed (or leaving) mid-night: off the night's list, banned from the night's server and
+/// out of the game, and the night's password changes (friends still in tonight fetch the new one
+/// over the link when they rejoin; the removed one can't any more)
 pub fn revoke(career: &str, steam: &str) {
     let mut g = NET.lock().unwrap_or_else(|e| e.into_inner());
     let Some(n) = g.as_mut().filter(|n| n.career == career) else { return };
-    if steam.is_empty() {
+    // (never the host himself, whatever SteamID a friend's app claimed)
+    let host = crate::steam::own_steamid(None).map(|s| super::link::clean_steam(&s)).unwrap_or_default();
+    if steam.is_empty() || crate::control::common::same_steamid(steam, &host) {
         return;
     }
     n.steams.retain(|s| s != steam);
+    let pw = password();
+    n.password = pw.clone();
     drop(g);
     let steam = steam.to_string();
     std::thread::spawn(move || {
+        let _ = crate::tools::health::career_cmd(&format!("sv_password \"{pw}\""));
+        if crate::control::common::valid_steamid(&steam) {
+            let _ = crate::tools::health::career_cmd(&format!("banid 0 {steam}"));
+        }
         let Ok(status) = crate::tools::health::career_cmd("status") else { return };
         for line in status.lines() {
             // #  2 "Name" 7 STEAM_0:1:123 ...
@@ -78,12 +90,20 @@ pub fn revoke(career: &str, steam: &str) {
 }
 
 /// A friend's app says their game crashed: never a stop for anyone (the night goes on; their slot
-/// is held, then played by a stand-in). Noted in the night's journal.
-pub fn crashed(career: &str, mate: &str) {
-    let night = NET.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|n| n.career == career).map(|n| n.night.clone());
-    if let Some(night) = night {
-        super::super::save::journal(&super::super::save::dir(career), json!({"at": crate::sys::now() as u64, "what": "coop-crash", "night": night, "mate": mate}));
-    }
+/// is held, then played by a stand-in). Noted in the night's journal, once per friend a night.
+/// Whether it's news (false: no co-op night on, or already said).
+pub fn crashed(career: &str, mate: &str) -> bool {
+    let night = {
+        let mut g = NET.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(n) = g.as_mut().filter(|n| n.career == career && n.mates.iter().any(|m| m == mate)) else { return false };
+        if n.crashed.iter().any(|m| m == mate) {
+            return false;
+        }
+        n.crashed.push(mate.to_string());
+        n.night.clone()
+    };
+    super::super::save::journal(&super::super::save::dir(career), json!({"at": crate::sys::now() as u64, "what": "coop-crash", "night": night, "mate": mate}));
+    true
 }
 
 fn password() -> String {
@@ -108,6 +128,10 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
         let k = get(&c);
         if !k.on {
             return Err(crate::i18n::Msg::new("coop.offFirst", "Turn co-op on first.").en());
+        }
+        // (friends coming in through a tunnel here look local: the host is then known by his SteamID only)
+        if !k.game_address.is_empty() && crate::steam::own_steamid(None).map(|s| super::link::clean_steam(&s)).unwrap_or_default().is_empty() {
+            return Err(crate::i18n::Msg::new("coop.needHostSteam", "With a game address set, the night server knows you by your SteamID, and this computer's Steam doesn't say it. Sign in to Steam, or clear the game address.").en());
         }
         if super::super::league_quick(&c) {
             return Err(crate::i18n::Msg::new("coop.needServer", "Co-op nights are played on the hidden server: Match simulation Quick doesn't run one. Set Match simulation to another level first.").en());
@@ -159,7 +183,7 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
         super::super::save::save_to(&super::super::save::dir(&c.id), &c)?;
         (c, match_id, n.map.clone(), k.port, pw, mates, steams)
     };
-    *NET.lock().unwrap_or_else(|e| e.into_inner()) = Some(Net { career: c.id.clone(), night: night.into(), match_id: match_id.clone(), password: pw.clone(), port, mates, steams });
+    *NET.lock().unwrap_or_else(|e| e.into_inner()) = Some(Net { career: c.id.clone(), night: night.into(), match_id: match_id.clone(), password: pw.clone(), port, mates, steams, crashed: vec![] });
     // the host's game joins once the server is up (it can take a minute, or a few the first time)
     let st2 = st.clone();
     let game = c.game.clone();

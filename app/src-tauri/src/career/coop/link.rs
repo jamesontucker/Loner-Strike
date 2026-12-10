@@ -289,7 +289,8 @@ fn mate_for(key: &str) -> Result<Option<Mate>, String> {
 }
 
 fn seen(id: &str, version: &str) {
-    let due = read_store().map_or(false, |s| s.mates.iter().any(|m| m.id == id && (m.seen.map_or(true, |t| now() > t + 60) || m.version != version)));
+    // (at most once a minute, whatever the request says its version is)
+    let due = read_store().map_or(false, |s| s.mates.iter().any(|m| m.id == id && m.seen.map_or(true, |t| now() > t + 60)));
     if due {
         let v: String = version.chars().take(16).collect();
         let _ = update(id, |m| {
@@ -317,6 +318,22 @@ pub const FRIEND_PATHS: &[(&str, &str)] = &[
     ("POST", "/api/coop/friend/offnight"),
     ("POST", "/api/coop/friend/officer"),
 ];
+
+/// Changes a clanmate's app may send a minute (each one loads and saves the career)
+const POSTS_PER_MINUTE: usize = 20;
+
+fn may_post(mate: &str) -> bool {
+    static SENT: Mutex<Option<std::collections::HashMap<String, Vec<u64>>>> = Mutex::new(None);
+    let t = now();
+    let mut g = SENT.lock().unwrap_or_else(|e| e.into_inner());
+    let v = g.get_or_insert_with(std::collections::HashMap::new).entry(mate.to_string()).or_default();
+    v.retain(|x| t < x + 60);
+    if v.len() >= POSTS_PER_MINUTE {
+        return false;
+    }
+    v.push(t);
+    true
+}
 
 fn refuse(status: StatusCode, why: &str) -> Response {
     (status, Json(json!({"error": why}))).into_response()
@@ -348,6 +365,9 @@ pub async fn guard(mut parts: axum::http::request::Parts, body: Body, next: Next
         Ok(Ok(None)) => return refuse(StatusCode::UNAUTHORIZED, "The host took you out of the clan, or this never worked. Ask them for a new invite."),
         _ => return refuse(StatusCode::SERVICE_UNAVAILABLE, "The host's Loner-Strike is busy. Try again in a moment."),
     };
+    if method == "POST" && !may_post(&m.id) {
+        return refuse(StatusCode::TOO_MANY_REQUESTS, "Slow down a little. Try again in a moment.");
+    }
     let theirs = parts.headers.get("x-ls-version").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
     if !crate::control::same_series(&theirs, crate::control::VERSION) {
         return (StatusCode::UPGRADE_REQUIRED, Json(json!({"error": format!("{} has {}, you have {}: update to play together.", "The host", crate::control::VERSION, if theirs.is_empty() { "an older one" } else { theirs.as_str() }), "version": crate::control::VERSION}))).into_response();

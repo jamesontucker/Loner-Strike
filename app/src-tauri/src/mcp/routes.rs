@@ -761,7 +761,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/consequences", &["level"]),
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
-    ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind"]),
+    ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "game_address", "port", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind"]),
     ("/api/coop/joined/accept", &["peek", "name"]),
     ("/api/coop/joined/:id/act", &["do", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes"]),
     ("/api/coop/joined/:id/play", &["restart"]),
@@ -1549,7 +1549,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             Some("vote-open") => Policy::Ask("open a vote for the co-op clan's friends".into()),
             Some("answer-suggestion") => Policy::Ask("answer a friend's suggestion (they see the answer)".into()),
             Some("settings") if on("binding") => Policy::Ask("make the co-op clan's plan-pick votes binding".into()),
-            Some("settings" | "officer" | "ready-wait" | "ready-cancel" | "vote-close" | "check") => Policy::Change,
+            // (where friends' games go, with the night's password, and who may act for the captain)
+            Some("settings") if given("game_address") || given("port") => Policy::Ask("change where friends' games join co-op nights (address or port)".into()),
+            Some("officer") => Policy::Ask("make a friend an officer of the co-op clan (or not): they may start the ready check and set the five".into()),
+            Some("settings" | "ready-wait" | "ready-cancel" | "vote-close" | "check") => Policy::Change,
             _ => Policy::Ask("use the career's Co-op panel".into()),
         };
     }

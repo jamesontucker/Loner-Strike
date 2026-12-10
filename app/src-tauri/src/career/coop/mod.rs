@@ -255,6 +255,8 @@ pub fn ini_lines(c: &Career, n: &Night) -> Vec<String> {
     let host = crate::steam::own_steamid(None).map(|s| link::clean_steam(&s)).unwrap_or_default();
     vec![
         format!("host={host}"),
+        // (friends through a tunnel agent on this computer would all look local: then only the SteamID says who's the host)
+        format!("hostlocal={}", k.game_address.is_empty() as u8),
         format!("humans={}", ppl.iter().map(|(_, name, steam, pos)| format!("{}|{}|{}", clean(steam), clean(name), clean(pos))).collect::<Vec<_>>().join(";")),
         format!("spectators={}", k.spectators as u8),
         format!("botping={}", k.pings as u8),
@@ -1036,6 +1038,10 @@ fn their_change<T>(m: &Mate, f: impl FnOnce(&mut Career) -> Result<T, String>) -
         if !is_on(c) {
             return Err(crate::i18n::Msg::new("coop.off", "The host turned co-op off for this career.").en());
         }
+        // (removed while this request was on its way: nothing of theirs is made or changed)
+        if link::mate(&m.id).is_none() {
+            return Err(crate::i18n::Msg::new("coop.notAMate", "That friend isn't in the clan any more.").en());
+        }
         f(c)
     })
 }
@@ -1129,9 +1135,10 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             their_change(m, |c| {
                 let mut k = get(c);
                 let r = k.ready.as_mut().filter(|r| r.night == night).ok_or_else(|| crate::i18n::Msg::new("coop.noReady", "There's no ready check right now.").en())?;
-                r.answers.insert(m.id.clone(), answer.into());
+                let was = r.answers.insert(m.id.clone(), answer.into());
                 put(c, &k);
-                if answer == "cant" {
+                // (one line when they first say they can't, not one per click)
+                if answer == "cant" && was.as_deref() != Some("cant") {
                     if let Some(p) = player_of(c, &m.id).map(|p| p.id.clone()) {
                         super::story::say(c, "#clan", &p, "coop.irc.cant", json!({}), &night);
                     }
@@ -1181,13 +1188,16 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             nights::join_info(&c, m)
         }
         "crashed" => {
+            // (once per night: nights.rs keeps who said so)
+            if !nights::crashed(&m.career, &m.id) {
+                return Ok(json!({"ok": true}));
+            }
             their_change(m, |c| {
                 if let Some(p) = player_of(c, &m.id).map(|p| p.id.clone()) {
                     super::story::say(c, "#clan", &p, "coop.irc.crashed", json!({}), "");
                 }
                 Ok(())
             })?;
-            nights::crashed(&m.career, &m.id);
             Ok(json!({"ok": true}))
         }
         "leave" => {
@@ -1402,6 +1412,11 @@ async fn api_redeem(Json(req): Json<RedeemReq>) -> Reply {
         return err(crate::i18n::Msg::new("coop.versions", "The host has {{version}}: you both need the same Loner-Strike version (the first two numbers) to play together.").arg("version", &crate::control::VERSION).en());
     }
     blocking(move || {
+        // (a friend can't claim the host's own SteamID: removing them would kick the host)
+        let host = crate::steam::own_steamid(None).map(|s| link::clean_steam(&s)).unwrap_or_default();
+        if !host.is_empty() && crate::control::common::same_steamid(&link::clean_steam(&req.steam), &host) {
+            return err(crate::i18n::Msg::new("coop.hostsSteam", "That's the host's own Steam account: join from your own Steam.").en());
+        }
         let may = |career: &str| -> Result<(), String> {
             let c = super::load(career).map_err(|_| crate::i18n::Msg::new("coop.careerGone", "The host's career isn't there any more.").en())?;
             if !is_on(&c) {

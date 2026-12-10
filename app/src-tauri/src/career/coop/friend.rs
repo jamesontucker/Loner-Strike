@@ -309,7 +309,9 @@ fn keep_after(j: &Joined, v: &Value) -> Value {
         copy["host_name"] = json!(j.host);
         h.retain(|x| x["career"] != copy["career"] || x["host_name"] != copy["host_name"]);
         h.push(copy);
-        h.truncate(200);
+        // (the oldest go first)
+        let extra = h.len().saturating_sub(200);
+        h.drain(..extra);
         let _ = crate::sys::write_private(&hall_path(), serde_json::to_string(&h).unwrap_or_default().as_bytes());
         kept["hall"] = json!(true);
     }

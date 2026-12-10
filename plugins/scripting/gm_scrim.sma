@@ -176,6 +176,9 @@ new bool:g_LscMissed
 #define TASK_LSC_SAY   8400
 enum { PS_ABSENT, PS_HERE, PS_DROPPED, PS_STANDIN }
 new bool:g_LscCoop, bool:g_LscSpecs, g_LscHostAuth[44]
+// hostlocal=1: whoever joins from this computer is the host (the app's own game always does). 0 when
+// friends come in through a tunnel agent on this computer (playit): they'd all look local then
+new bool:g_LscHostLocal = true
 // the people: 0 the host (his own game name once he's here), then the friends in humans= order, then
 // debugpeople's bots
 new g_LscPN, g_LscPName[LSC_PEOPLE][32], g_LscPAuth[LSC_PEOPLE][44], g_LscPPos[LSC_PEOPLE][12], bool:g_LscPBot[LSC_PEOPLE]
@@ -1990,6 +1993,7 @@ bool:lsc_load()
 	g_LscBotN[0] = g_LscBotN[1] = 0
 	g_LscResuming = false
 	g_LscCoop = g_LscSpecs = false
+	g_LscHostLocal = true
 	g_LscHostAuth[0] = 0
 	g_LscPeopleWait = 300
 	copy(g_LscName[0], charsmax(g_LscName[]), "Team 1")
@@ -2028,6 +2032,7 @@ bool:lsc_load()
 		else if (equal(key, "host"))      { copy(g_LscHostAuth, charsmax(g_LscHostAuth), val); g_LscCoop = true; }
 		else if (equal(key, "humans"))    { copy(humans, charsmax(humans), val); g_LscCoop = true; }
 		else if (equal(key, "spectators")) g_LscSpecs = str_to_num(val) != 0
+		else if (equal(key, "hostlocal")) g_LscHostLocal = str_to_num(val) != 0
 		else if (equal(key, "peoplewait")) g_LscPeopleWait = clamp(str_to_num(val), 5, 3600)
 		else if (equal(key, "debugpeople")) copy(debugp, charsmax(debugp), val)
 		else if (equal(key, "resume"))
@@ -2631,7 +2636,7 @@ lsc_identify(id)
 	get_user_ip(id, ip, charsmax(ip), 1)
 	// (a listen server's own player is the host, whatever his ID; so is whoever joins from this
 	// computer: the host's game always does, and his SteamID may not be known)
-	new bool:local = equal(ip, "127.", 4) || equal(ip, "loopback")
+	new bool:local = g_LscHostLocal && (equal(ip, "127.", 4) || equal(ip, "loopback"))
 	if ((!is_dedicated_server() && id == 1) || local)
 		slot = 0
 	else if (real)
@@ -2681,9 +2686,9 @@ public task_lsc_kick(taskid)
 	new id = taskid - TASK_LSC_KICK, ip[24]
 	if (!is_user_connected(id))
 		return
-	// (never anyone on this computer)
+	// (never anyone on this computer, unless friends come in through a tunnel here: hostlocal=0)
 	get_user_ip(id, ip, charsmax(ip), 1)
-	if (equal(ip, "127.", 4) || equal(ip, "loopback"))
+	if (g_LscHostLocal && (equal(ip, "127.", 4) || equal(ip, "loopback")))
 		return
 	if (g_LscRole[id] == LSC_ROLE_SPEC && !g_LscSpecs)
 		server_cmd("kick #%d ^"This is a private clan night.^"", get_user_userid(id))

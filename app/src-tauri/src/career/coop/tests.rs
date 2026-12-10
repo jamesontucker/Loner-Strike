@@ -65,6 +65,14 @@ fn tonights_people_need_the_five_ready_and_a_steamid() {
     let bots0 = ini.lines().find(|l| l.starts_with("bots0=")).unwrap();
     assert!(!bots0.contains(&name), "a person isn't a bot tonight: {bots0}");
     assert!(ini.contains("botping=0\r\n") && ini.contains("spectators=0\r\n"));
+    assert!(ini.contains("hostlocal=1\r\n"), "no game address: the host is whoever joins from this computer");
+    let mut k = get(&c);
+    k.game_address = "147.185.221.10:41234".into();
+    put(&mut c, &k);
+    assert!(crate::career::night::match_ini(&c, &n, "x").contains("hostlocal=0\r\n"), "through a tunnel here, only the SteamID says who's the host");
+    let mut k = get(&c);
+    k.game_address.clear();
+    put(&mut c, &k);
     // a solo night: no co-op lines, the friend's player plays as a bot
     let solo = Night { how: "play".into(), ..n.clone() };
     let ini = crate::career::night::match_ini(&c, &solo, "x");
