@@ -140,3 +140,5 @@ PC processes: only mine, by port (pc\killmine.ps1 / primine.ps1: 27499 ls-intent
 Stash note: my WIP stash 1b866159f is kept as local branch intent-120-wip-20261209-0642 (superseded; the hook blocks
 stash drop, someone may drop it by SHA).
 Bench scripts (Mac side): ~/loner-strike-sim/intent2/bench-scripts (fix S= paths); results rep-*.out in intent2/.
+
+- 2026-12-10 03:10: Windows Vulkan CI fix 5b9eb414b (Ninja + vcvars + short target dir; scripts/build-intent-vk.ps1). Verified from scratch on the PC.
