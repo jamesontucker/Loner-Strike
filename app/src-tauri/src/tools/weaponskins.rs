@@ -203,10 +203,17 @@ fn weapon_paths(g: &crate::game::Game, weapon: &str) -> Option<Vec<String>> {
 
 // ---- UV islands (Fill by part) ----------------------------------------------------------------
 
+/// Texel visits allowed per texture when filling triangles (× its size), and at most this many
+/// overall: a crafted model with many huge triangles can't stall the page. Past the budget,
+/// triangles only mark their corners.
+const FILL_BUDGET_X: u64 = 8;
+const FILL_BUDGET_MAX: u64 = 16 << 20;
+/// Triangles per texture that are filled at all (stock weapons have a few thousand).
+const MAX_FILLED_TRIS: usize = 200_000;
+
 /// For each texture: a label per texel, the connected piece of the model's UV map drawn there
 /// (0 = no triangle). Triangles that share a texture corner are one piece.
 fn islands(m: &mdl::Model) -> Vec<Vec<u16>> {
-    let mut out: Vec<Vec<u16>> = m.textures.iter().map(|t| vec![0u16; (t.width * t.height) as usize]).collect();
     let mut tris: Vec<Vec<[(i32, i32); 3]>> = vec![Vec::new(); m.textures.len()];
     for bp in &m.bodyparts {
         for sm in &bp.models {
@@ -218,60 +225,65 @@ fn islands(m: &mdl::Model) -> Vec<Vec<u16>> {
             }
         }
     }
-    for (ti, list) in tris.iter().enumerate() {
-        let (w, h) = (m.textures[ti].width as i32, m.textures[ti].height as i32);
-        // union-find over triangles, joined by shared corners
-        let mut parent: Vec<usize> = (0..list.len()).collect();
-        fn root(p: &mut [usize], mut i: usize) -> usize {
-            while p[i] != i {
-                p[i] = p[p[i]];
-                i = p[i];
-            }
-            i
+    m.textures.iter().zip(&tris).map(|(t, list)| islands_of(t.width, t.height, list)).collect()
+}
+
+fn islands_of(w: u32, h: u32, list: &[[(i32, i32); 3]]) -> Vec<u16> {
+    let (w, h) = (w as i32, h as i32);
+    let mut px = vec![0u16; (w * h) as usize];
+    // union-find over triangles, joined by shared corners
+    let mut parent: Vec<usize> = (0..list.len()).collect();
+    fn root(p: &mut [usize], mut i: usize) -> usize {
+        while p[i] != i {
+            p[i] = p[p[i]];
+            i = p[i];
         }
-        let mut first: std::collections::HashMap<(i32, i32), usize> = std::collections::HashMap::new();
-        for (i, t) in list.iter().enumerate() {
-            for c in t {
-                if let Some(&j) = first.get(c) {
-                    let (a, b) = (root(&mut parent, i), root(&mut parent, j));
-                    parent[a] = b;
-                } else {
-                    first.insert(*c, i);
-                }
-            }
-        }
-        let mut ids: std::collections::HashMap<usize, u16> = std::collections::HashMap::new();
-        for (i, t) in list.iter().enumerate() {
-            let r = root(&mut parent, i);
-            let n = ids.len();
-            let id = *ids.entry(r).or_insert((n + 1).min(u16::MAX as usize) as u16);
-            let px = &mut out[ti];
-            let mut put = |x: i32, y: i32| {
-                let (x, y) = (x.rem_euclid(w), y.rem_euclid(h));
-                px[(y * w + x) as usize] = id;
-            };
-            // texel centers inside the triangle, and its corners (tiny triangles)
-            let (xs, ys) = (t.map(|c| c.0), t.map(|c| c.1));
-            let (x0, x1) = (*xs.iter().min().unwrap(), *xs.iter().max().unwrap());
-            let (y0, y1) = (*ys.iter().min().unwrap(), *ys.iter().max().unwrap());
-            if (x1 - x0) as i64 * (y1 - y0) as i64 <= 4 * (w as i64) * (h as i64) {
-                let e = |a: (i32, i32), b: (i32, i32), px: f32, py: f32| (b.0 - a.0) as f32 * (py - a.1 as f32) - (b.1 - a.1) as f32 * (px - a.0 as f32);
-                for y in y0..=y1 {
-                    for x in x0..=x1 {
-                        let (cx, cy) = (x as f32 + 0.5, y as f32 + 0.5);
-                        let (d0, d1, d2) = (e(t[0], t[1], cx, cy), e(t[1], t[2], cx, cy), e(t[2], t[0], cx, cy));
-                        if (d0 >= 0.0 && d1 >= 0.0 && d2 >= 0.0) || (d0 <= 0.0 && d1 <= 0.0 && d2 <= 0.0) {
-                            put(x, y);
-                        }
-                    }
-                }
-            }
-            for c in t {
-                put(c.0, c.1);
+        i
+    }
+    let mut first: std::collections::HashMap<(i32, i32), usize> = std::collections::HashMap::new();
+    for (i, t) in list.iter().enumerate() {
+        for c in t {
+            if let Some(&j) = first.get(c) {
+                let (a, b) = (root(&mut parent, i), root(&mut parent, j));
+                parent[a] = b;
+            } else {
+                first.insert(*c, i);
             }
         }
     }
-    out
+    let mut budget = (FILL_BUDGET_X * (w as u64) * (h as u64)).min(FILL_BUDGET_MAX);
+    let mut ids: std::collections::HashMap<usize, u16> = std::collections::HashMap::new();
+    for (i, t) in list.iter().enumerate() {
+        let r = root(&mut parent, i);
+        let n = ids.len();
+        let id = *ids.entry(r).or_insert((n + 1).min(u16::MAX as usize) as u16);
+        let mut put = |x: i32, y: i32| {
+            let (x, y) = (x.rem_euclid(w), y.rem_euclid(h));
+            px[(y * w + x) as usize] = id;
+        };
+        // texel centers inside the triangle (within the budget), and its corners (tiny triangles)
+        let (xs, ys) = (t.map(|c| c.0), t.map(|c| c.1));
+        let (x0, x1) = (*xs.iter().min().unwrap(), *xs.iter().max().unwrap());
+        let (y0, y1) = (*ys.iter().min().unwrap(), *ys.iter().max().unwrap());
+        let area = (x1 - x0 + 1) as u64 * (y1 - y0 + 1) as u64;
+        if i < MAX_FILLED_TRIS && area <= budget {
+            budget -= area;
+            let e = |a: (i32, i32), b: (i32, i32), px: f32, py: f32| (b.0 - a.0) as f32 * (py - a.1 as f32) - (b.1 - a.1) as f32 * (px - a.0 as f32);
+            for y in y0..=y1 {
+                for x in x0..=x1 {
+                    let (cx, cy) = (x as f32 + 0.5, y as f32 + 0.5);
+                    let (d0, d1, d2) = (e(t[0], t[1], cx, cy), e(t[1], t[2], cx, cy), e(t[2], t[0], cx, cy));
+                    if (d0 >= 0.0 && d1 >= 0.0 && d2 >= 0.0) || (d0 <= 0.0 && d1 <= 0.0 && d2 <= 0.0) {
+                        put(x, y);
+                    }
+                }
+            }
+        }
+        for c in t {
+            put(c.0, c.1);
+        }
+    }
+    px
 }
 
 fn data_png(w: u32, h: u32, rgba: &[u8]) -> Result<String, String> {
@@ -888,6 +900,19 @@ mod tests {
             assert_eq!(b.len(), good.len());
             assert!(good.iter().zip(&b).enumerate().all(|(k, (x, y))| x == y || inside(k)), "{f}: only texture bytes change");
         }
+    }
+
+    #[test]
+    fn hostile_uvs_finish_quickly() {
+        // a million triangles, each spanning far past a 2048×2048 texture, all disconnected
+        let list: Vec<[(i32, i32); 3]> = (0..1_000_000).map(|i| [(-30000 + (i % 7), -30000), (30000, -30000 + (i % 11)), (0, 30000 + (i % 13))]).collect();
+        let t = std::time::Instant::now();
+        let px = islands_of(2048, 2048, &list);
+        assert_eq!(px.len(), 2048 * 2048);
+        assert!(t.elapsed() < std::time::Duration::from_secs(20), "took {:?}", t.elapsed());
+        // and a normal one still fills: a triangle over the top-left half of an 8×8 texture
+        let px = islands_of(8, 8, &[[(0, 0), (8, 0), (0, 8)]]);
+        assert!(px.iter().filter(|&&v| v == 1).count() >= 28);
     }
 
     #[test]
