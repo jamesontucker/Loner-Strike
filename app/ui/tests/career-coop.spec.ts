@@ -91,7 +91,8 @@ test.describe("the host", () => {
     // reachable check, then a rule: believable pings back
     await panel.getByRole("button", { name: "Check reachable" }).click();
     await expect(panel.locator(".coop-checks")).toContainText("203.0.113.40: Reachable");
-    await panel.getByLabel(/Show "BOT" on the scoreboard/).uncheck();
+    // (the box follows the saved setting: it changes once the host's app has it)
+    await panel.getByLabel(/Show "BOT" on the scoreboard/).click();
     await expect.poll(() => h.posts.some(([, b]) => b.do === "settings" && b.pings === true)).toBe(true);
     // Kev used it
     h.kevJoins();
@@ -154,8 +155,11 @@ function friendApp() {
     state, posts,
     handle: (path: string, post: boolean, body: unknown) => {
       const b = (body ?? {}) as Body;
-      if (path === "/api/career") return fixture("list");
+      if (path === "/api/career") return fixture("rooms-list");
       if (path === "/api/career/hall") return { hall: [], coop: [] };
+      if (path === "/api/career/world") return fixture("world");
+      // (the friend's own solo career, behind the Careers page)
+      if (path.startsWith("/api/career/")) return fixture("fresh");
       if (!path.startsWith("/api/coop")) return undefined;
       if (post) posts.push([path, b]);
       if (path === "/api/coop/joined") return { joined: state.joined, hall: [] };
