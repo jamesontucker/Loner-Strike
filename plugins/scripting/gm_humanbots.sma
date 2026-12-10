@@ -41,8 +41,9 @@
 	                   shots, an enemy, danger nearby (gm_botfun) or getting hurt bring
 	                   it back at once
 	gm_hb_sprays     1 bots spray now and then, flat on the wall like a player's spray: each
-	                   bot its own picture from the spray pool (sprites/lonerstrike/spray.spr
-	                   and every .spr in sprites/lonerstrike/sprays; data/gamemodes/botsprays.ini,
+	                   bot its own picture from the spray pool (Loner-Strike's logo, sprites/
+	                   lonerstrike/spray.spr, and the host's own u_*.spr in sprites/lonerstrike/
+	                   sprays; data/gamemodes/botsprays.ini,
 	                   written by the app's Bots page, names the ones in use), else one of the
 	                   game's own logos. Like a player: one spray each on the map (a new one
 	                   replaces it), at most one per decalfrequency (30 s). A few tag a wall after a kill
@@ -250,7 +251,7 @@ public plugin_precache()
 }
 
 // The spray pool: the sprites botsprays.ini names (the app's Bots page writes it), or without
-// it Loner-Strike's logo and every sprite in sprites/lonerstrike/sprays. Each one there is
+// it Loner-Strike's logo and the host's own sprites in sprites/lonerstrike/sprays (u_*.spr). Each one there is
 // precached (a model slot each, a few KB to download; Fast downloads serves them)
 load_spray_pool()
 {
@@ -278,7 +279,8 @@ load_spray_pool()
 		{
 			do
 			{
-				if (type == FileType_File && g_PoolCount < MAX_POOL)
+				// (the host's own, as the app names them: u_<id>.spr)
+				if (type == FileType_File && g_PoolCount < MAX_POOL && equal(name, "u_", 2))
 				{
 					formatex(line, charsmax(line), "%s/%s", SPRAY_DIR, name)
 					pool_add(line)

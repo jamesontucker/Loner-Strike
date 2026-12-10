@@ -4,9 +4,9 @@
 //! join), so the server does it: each picture is an oriented sprite (.spr) gm_humanbots lays flat
 //! on the wall, facing out. They live in the server's game folder under
 //! `sprites/lonerstrike/sprays/`, so players download them like any other sprite (Fast downloads
-//! takes everything under sprites/). Loner-Strike's logo (`sprites/lonerstrike/spray.spr`) and a
-//! few of its own sample sprays come with the plugins; the host adds their own pictures here
-//! and each becomes a 64x64 sprite (`u_<id>.spr`).
+//! takes everything under sprites/). Loner-Strike's logo (`sprites/lonerstrike/spray.spr`) comes
+//! with the plugins and is the whole pool at first; the host adds their own pictures here and each
+//! becomes a 64x64 sprite (`u_<id>.spr`).
 //!
 //! `botsprays.ini` in the server's data folder names the ones in use (one path a line; without
 //! the file the plugin uses all of them). Each takes one model slot of the engine's 512, so at
@@ -42,9 +42,6 @@ const MAX_BODY: usize = 16 << 20;
 
 const LIST: &str = "botsprays.ini";
 const NAMES: &str = "botsprays.json";
-
-/// The sample sprays that come with the plugins (file stem, name).
-const SAMPLES: &[(&str, &str)] = &[("ls_crosshair", "Crosshair"), ("ls_gg", "GG"), ("ls_heart", "Heart"), ("ls_skull", "Pixel skull"), ("ls_star", "Star")];
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Item {
@@ -86,19 +83,13 @@ pub fn list_text(on: &[String]) -> String {
     t
 }
 
-/// Every spray the server has, in order: the logo, the samples, then the host's own (oldest first).
+/// Every spray the server has, in order: the logo, then the host's own (oldest first).
 pub fn items(game_dir: &Path, data_dir: &Path, own_names: &serde_json::Map<String, Value>) -> Vec<Item> {
     let listed = std::fs::read_to_string(data_dir.join(LIST)).ok().map(|t| parse_list(&t));
     let is_on = |f: &str| listed.as_ref().map_or(true, |l| l.iter().any(|x| x == f));
     let mut out = Vec::new();
     if game_dir.join(LOGO).is_file() {
         out.push(Item { file: LOGO.into(), name: "Loner-Strike logo".into(), sample: true, on: is_on(LOGO) });
-    }
-    for (stem, name) in SAMPLES {
-        let f = format!("{DIR}/{stem}.spr");
-        if game_dir.join(&f).is_file() {
-            out.push(Item { on: is_on(&f), file: f, name: (*name).into(), sample: true });
-        }
     }
     let mut mine: Vec<(std::time::SystemTime, Item)> = Vec::new();
     if let Ok(rd) = std::fs::read_dir(game_dir.join(DIR)) {
@@ -215,7 +206,7 @@ pub fn set(g: &Game, file: &str, on: bool) -> Result<Value, String> {
 
 pub fn remove(g: &Game, file: &str) -> Result<Value, String> {
     if !own(file) {
-        return Err(crate::i18n::Msg::new("botsprays.onlyOwn", "Only your own sprays can be removed. Turn a sample off instead.").en());
+        return Err(crate::i18n::Msg::new("botsprays.onlyOwn", "Only your own sprays can be removed. Turn the logo off instead.").en());
     }
     let list = items(&g.dir, &g.data, &names(g));
     if !list.iter().any(|i| i.file == file) {
@@ -334,19 +325,20 @@ mod tests {
         let data = game.join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(game.join(DIR)).unwrap();
         std::fs::write(game.join(LOGO), spr::tests::sample(3, 1, false)).unwrap();
+        // (a stray sprite that isn't the host's own isn't listed)
         std::fs::write(game.join(DIR).join("ls_gg.spr"), spr::tests::sample(3, 1, false)).unwrap();
         let none = serde_json::Map::new();
         let all = items(&game, &data, &none);
-        assert_eq!(all.iter().map(|i| (i.file.as_str(), i.on)).collect::<Vec<_>>(), [(LOGO, true), ("sprites/lonerstrike/sprays/ls_gg.spr", true)], "no list: all in use");
-        std::fs::create_dir_all(&data).unwrap();
-        std::fs::write(data.join(LIST), list_text(&["sprites/lonerstrike/sprays/ls_gg.spr".into()])).unwrap();
-        let all = items(&game, &data, &none);
-        assert!(!all[0].on && all[1].on);
+        assert_eq!(all.iter().map(|i| (i.file.as_str(), i.on, i.sample)).collect::<Vec<_>>(), [(LOGO, true, true)], "by default: the logo alone, in use");
         std::fs::write(game.join(DIR).join("u_ab.spr"), b"x").unwrap();
         let mut n = serde_json::Map::new();
         n.insert("sprites/lonerstrike/sprays/u_ab.spr".into(), json!("Mine"));
         let all = items(&game, &data, &n);
-        assert_eq!((all[2].name.as_str(), all[2].sample, all[2].on), ("Mine", false, false));
+        assert_eq!((all[1].name.as_str(), all[1].sample, all[1].on), ("Mine", false, true), "no list: all in use");
+        std::fs::create_dir_all(&data).unwrap();
+        std::fs::write(data.join(LIST), list_text(&["sprites/lonerstrike/sprays/u_ab.spr".into()])).unwrap();
+        let all = items(&game, &data, &n);
+        assert!(!all[0].on && all[1].on);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

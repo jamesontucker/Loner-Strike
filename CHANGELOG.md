@@ -91,7 +91,7 @@ The full list:
 - Bots ride trains and lifts, drive karts, and use a map's teleports.
 - Last Stand: bots hold lanes and fall back together.
 - Bot settings in sections, with an ⓘ that explains each choice.
-- Bot sprays: add your own pictures on the Bots page (Habits & quirks) and bots spray them on walls, each bot its own, like players did. Comes with a few sprays of our own. <!-- confirm after bench -->
+- Bot sprays: add your own pictures on the Bots page (Habits & quirks) and bots spray them on walls, each bot its own, like players did. Until you add some, bots spray the Loner-Strike logo. <!-- confirm after bench -->
 - Condition Zero has its own hostages again: they follow closely, crouch and flee from gunfire, and talk. Rules > Hostage AI switches back to the classic 1.6 hostages. <!-- confirm after bench -->
 
 ### Base Builder
