@@ -108,7 +108,7 @@ test("first time: start a career, then the week", async ({ page }) => {
   const c = career(VIEWS(), "none");
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await expect(page.getByRole("heading", { name: "Run a 2004 Counter-Strike clan", level: 1 })).toBeVisible();
-  await expect(page.locator("aside").getByRole("button", { name: /Career/ })).toContainText("Run a CS clan, 2003-2007");
+  await expect(page.locator("aside").getByRole("button", { name: /Career/ })).toContainText("Run a CS clan, 2004-2007");
   await shot(page, "first");
   await page.getByRole("button", { name: /Quick start/ }).click();
   await expect(page.locator(".career-switch b")).toHaveText("Basement Heroes");
