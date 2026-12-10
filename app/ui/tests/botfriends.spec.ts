@@ -54,16 +54,21 @@ function friends(start: List = LIST(), posts: [string, Record<string, unknown>][
 
 const openPlay = (page: Page, f: ReturnType<typeof friends>) => open(page, { section: "play", maps: MAPS, handle: f.handle });
 
-test("Play: the Friends row ticks who comes, always bring and the team", async ({ page }) => {
+test("Play: the Bot friends row, folded to its count, ticks who comes, always bring and the team", async ({ page }) => {
   const f = friends();
   const { errors } = await openPlay(page, f);
   const row = page.locator(".bf-row");
   await expect(row).toBeVisible();
-  await expect(row.locator(".bf-item")).toHaveCount(4);
+  // (named Bot friends: Play with friends is for real people) folded to "2 of 8 coming · Change"
+  await expect(row.locator("#bf-row-label")).toContainText("Bot friends");
   await expect(row.locator(".bf-count")).toHaveText("2 of 8 coming");
+  await expect(row.locator(".bf-item")).toHaveCount(0);
+  await row.getByRole("button", { name: "Change" }).click();
+  await expect(row.getByRole("button", { name: "Hide" })).toHaveAttribute("aria-expanded", "true");
+  await expect(row.locator(".bf-item")).toHaveCount(4);
   await expect(row.getByRole("checkbox", { name: "Bring Nap" })).toBeChecked();
   await expect(row.getByRole("checkbox", { name: "Bring Kettle" })).not.toBeChecked();
-  await expect(row).toContainText("Friends count toward the bot count: 9 bots means 2 friends and 7 others.");
+  await expect(row).toContainText("Bot friends count toward the bot count: 9 bots means 2 friends and 7 others.");
   await shot(page, "play-row");
   await row.getByRole("checkbox", { name: "Bring Kettle" }).click();
   await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botfriends/update", { id: "f3", invited: true }]);
@@ -86,6 +91,7 @@ test("Play: at most 8 friends come, with a clear note", async ({ page }) => {
   await openPlay(page, f);
   const row = page.locator(".bf-row");
   await expect(row.locator(".bf-count")).toHaveText("8 of 8 coming");
+  await row.getByRole("button", { name: "Change" }).click();
   await expect(row).toContainText("8 friends can come at once.");
   await row.getByRole("checkbox", { name: "Bring Pal9" }).click();
   await expect(row.getByRole("alert")).toHaveText("8 friends can come at once. Uncheck one to bring another.");
@@ -117,6 +123,8 @@ test("Play: who was in your last game, with Add friend", async ({ page }) => {
   await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botfriends/add", { from_last: "Gravel" }]);
   await expect(page.getByText("Gravel is your friend now.")).toBeVisible();
   await expect(last.locator(".bf-last-item").nth(1)).toContainText("Friend");
+  await expect(page.locator(".bf-row .bf-count")).toHaveText("2 of 8 coming");
+  await page.locator(".bf-row").getByRole("button", { name: "Change" }).click();
   await expect(page.locator(".bf-row .bf-item")).toHaveCount(5);
 });
 

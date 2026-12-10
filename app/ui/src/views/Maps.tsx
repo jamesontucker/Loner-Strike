@@ -6,7 +6,8 @@ import { usePlayDrafts } from "../stores/playDraft";
 import type { MapInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
-import { CommunityChip, CommunityLink, communityMap, useCommunity, useOrigins } from "./tools/community/chip";
+import { CommunityChip, communityMap, useCommunity, useOrigins } from "./tools/community/chip";
+import { MenuButton } from "./tools/common/Menu";
 import { CATS, CopyFromGame, CopyToServers } from "./MapCopy";
 import { tr, useT, serverText } from "../i18n";
 import { remixUpdates, type RemixUpdate } from "./tools/editor/compileApi"; // Parity A
@@ -287,7 +288,15 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
               <Info text={TEACH_INFO()} />
             </span>
           )}
-          {getMaps && <button className="btn" onClick={getMaps}>{t("getMaps")}</button>}
+          {/* one Get maps: GameBanana (Get maps & more) or made with Loner-Strike (Community); a server's only from GameBanana */}
+          {getMaps && (currentTarget() || !ON_THIS_COMPUTER ? (
+            <button className="btn" onClick={getMaps}>{t("getMaps")}</button>
+          ) : (
+            <MenuButton label={<>{t("getMaps")} ▾</>} icon={false} items={[
+              { label: t("fromGameBanana"), onClick: getMaps },
+              { label: t("fromCommunity"), onClick: () => go("tools", "community:browse:map") },
+            ]} />
+          ))}
           {ON_THIS_COMPUTER && server && !shared && (
             <button className="btn" onClick={() => setCopyFrom(true)}>{t("copyFromGame")}</button>
           )}
@@ -323,7 +332,6 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
             </select>
           </label>
           {/* (after Sort, so the filters Show and Sort sit together) */}
-          {!currentTarget() && <CommunityLink kind="map" label={t("moreFromCommunity")} />}{/* (community) */}
           <div className="chips" role="group" aria-label={t("mapType")}>
             {CATS().map(([id, label]) => (
               <button key={id} className="chip" aria-pressed={cat === id} onClick={() => setCat(id)}>{label}</button>

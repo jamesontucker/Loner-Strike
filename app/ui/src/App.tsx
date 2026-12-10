@@ -28,7 +28,7 @@ import { WhatsNew } from "./views/WhatsNew";
 import { anySetUp, Setup } from "./views/Setup";
 // 2.0: the sidebar's hubs (hubs.ts), Jump to (⌘K) and the cross-links' Back to
 import { HubNav, JumpPalette, useJump, type HubStatus } from "./HubNav";
-import { HUBS, hubOf, hubTarget, openPage, pageKey, pageOf, useHubLast, useOrigin, type PageDef } from "./hubs";
+import { HUBS, hubOf, hubTarget, openPage, pageKey, pageOf, useCurrentPage, useHubLast, useOrigin, type PageDef } from "./hubs";
 import type { Summary as CareerSummary } from "./views/career/types";
 import { TrailSwitch } from "./views/TrailSwitch";
 import { serverText, tr, Trans, useT, type T } from "./i18n";
@@ -126,12 +126,16 @@ function OverlayButton() {
   const toast = useToast();
   // (inside Career its own top bar has Overlay: the page with the window, the in-game menu, the
   // phone and "Open the overlay"; two buttons with one name doing different things confused people)
+  // (its place is kept there, unseen, so the bar doesn't shift on the way in and out of Career)
   const section = useNav((s) => s.section);
-  if (section === "career") return null;
+  const away = section === "career";
   return (
     <button
       type="button"
       className="qb"
+      style={away ? { visibility: "hidden" } : undefined}
+      aria-hidden={away || undefined}
+      tabIndex={away ? -1 : undefined}
       title={t("overlay.info")}
       onClick={async () => {
         const r: { ok: boolean; open?: boolean; error?: string } = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", {}).catch(() => ({ ok: false, error: t("overlay.failed") }));
@@ -404,7 +408,7 @@ function Shell() {
     const a = attention[id];
     return a && a.n > 0 ? <span className={cls} title={t(`attention.${a.why}`, { n: a.n })} aria-label={t(`attention.${a.why}`, { n: a.n })}>{a.n}</span> : null;
   };
-  const tabbar = tabbarFor(!!servers?.servers.length);
+  const tabbar = TABBAR;
   // 2.0's hubs: each one's last page (a click on the hub reopens it), and Career's line
   const tool = useToolPage((s) => s.tool);
   const hubLast = useHubLast((s) => s.last);
@@ -635,8 +639,8 @@ function Shell() {
             // with a server open, Players is that server's Players tab (the server stays open)
             <button key={id} aria-current={section === id && !moreOpen ? "page" : undefined} onClick={() => (id === "players" && openServer ? openServerTab("players") : nav(id))}>
               <Icon name={n.icon} size={22} />
-              {/* (the Play hub's name: its first page is Quick play) */}
-              <span>{id === "play" ? t("hub.play") : t(`section.${id}`)}</span>
+              {/* (hub names where the tab is the hub: Play's first page is Quick play, Host's is the server list) */}
+              <span>{id === "play" ? t("hub.play") : id === "servers" ? t("hub.host") : id === "career" ? t("hub.career") : t(`section.${id}`)}</span>
               {id === "players" && players > 0 && <i className="tab-count">{players}</i>}
               {pill(id, "tab-count attn-tab")}
             </button>
@@ -899,8 +903,9 @@ function hubStatus({ t, last, localOnline, myPlayers, servers, attention, career
   };
 }
 
-/** The phone's bottom bar: the most used sections, and Servers for people who host. */
-const tabbarFor = (hosting: boolean): Section[] => (hosting ? ["play", "maps", "players", "servers"] : ["play", "maps", "bots", "players"]);
+/** The phone's (and the overlay's) bottom bar: the same four tabs for everyone, named like the
+ *  desktop hubs (Play, Career, Host), so a tab never moves; the rest is under More. */
+const TABBAR: Section[] = ["play", "career", "players", "servers"];
 
 /** What's in progress anywhere in the app, so it's visible from any page. `phone`: the
  *  slim line along the bottom of the top bar on phones (the bar itself has no room for it
@@ -1063,6 +1068,9 @@ function srvUptime(s: number) {
  *  open server with a way back. */
 function Where({ server, game, listing, onBack }: { server: ServerInfo | null; game: string | null; listing?: boolean; onBack: () => void }) {
   const { t } = useT("nav");
+  const hub = hubOf(useCurrentPage());
+  const aboutGame = !hub || hub === "play" || hub === "host";
+  const backShown = useBackPillShown();
   if (server) {
     return (
       <div className="where away">
@@ -1084,6 +1092,9 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
       </div>
     );
   }
+  // "Your game" is for Play and Host pages: Career, Create, Library and Community aren't about it
+  // (the bar stays there only for a Back to pill)
+  if (!aboutGame) return backShown ? <div className="where"><BackPill /></div> : null;
   return (
     <div className="where">
       <Icon name="play" size={16} />
@@ -1096,13 +1107,18 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
 }
 
 /** "‹ Back to Career": a cross-link brought you here (hubs.ts crossGo). */
+function useBackPillShown() {
+  const from = useOrigin((s) => s.from);
+  const section = useNav((s) => s.section);
+  // (Play says "You came from Weapon Studio" with Edit in, in its own banner)
+  return !!from && !!from.label && !(section === "play" && from.key.startsWith("tools:"));
+}
+
 function BackPill() {
   const { t } = useT("nav");
   const from = useOrigin((s) => s.from);
-  const section = useNav((s) => s.section);
   const ask = useConfirm();
-  // (Play says "You came from Weapon Studio" with Edit in, in its own banner)
-  if (!from || !from.label || (section === "play" && from.key.startsWith("tools:"))) return null;
+  if (!useBackPillShown() || !from) return null;
   return (
     <button type="button" className="back-pill" onClick={() => void openPage(from.key, ask)}>
       <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

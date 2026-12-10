@@ -18,6 +18,22 @@ export function FriendsRow({ bots }: { bots: number }) {
   const toast = useToast();
   const { run, busy } = useActions();
   const [warn, setWarn] = useState(false);
+  // folded to "2 of 8 coming · Change" unless opened (remembered here, per computer)
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem("ls.botFriendsOpen") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const fold = (on: boolean) => {
+    setOpen(on);
+    try {
+      localStorage.setItem("ls.botFriendsOpen", on ? "1" : "0");
+    } catch {
+      /* (folded again next time) */
+    }
+  };
   const v = q.data;
   if (!v || !Array.isArray(v.friends)) return null;
   const coming = v.friends.filter((f) => f.invited).length;
@@ -38,11 +54,16 @@ export function FriendsRow({ bots }: { bots: number }) {
         {t("row.label")}
         <Info text={t("row.info")} />
         {v.friends.length > 0 && <span className="muted bf-count">{t("row.count", { count: coming, max: v.maxInvited })}</span>}
+        {v.friends.length > 0 && (
+          <button type="button" className="link inline bf-fold" aria-expanded={open} aria-controls="bf-row-list" onClick={() => fold(!open)}>
+            {open ? t("row.hide") : t("row.change")}
+          </button>
+        )}
       </span>
       {v.friends.length === 0 ? (
         <p className="muted bf-none">{t("row.none")}</p>
-      ) : (
-        <ul className="bf-list">
+      ) : !open ? null : (
+        <ul className="bf-list" id="bf-row-list">
           {v.friends.map((f) => {
             const saving = busy(`botfriends:${f.id}`);
             return (
@@ -64,20 +85,20 @@ export function FriendsRow({ bots }: { bots: number }) {
           })}
         </ul>
       )}
-      {(warn || full) && v.friends.length > v.maxInvited && <p className={warn ? "bf-warn" : "muted bf-small"} role={warn ? "alert" : undefined}>{t("row.max")}</p>}
-      {coming > 0 && (
+      {open && (warn || full) && v.friends.length > v.maxInvited && <p className={warn ? "bf-warn" : "muted bf-small"} role={warn ? "alert" : undefined}>{t("row.max")}</p>}
+      {open && coming > 0 && (
         <p className="muted bf-small">
           {coming > bots ? t("row.countOver", { bots }) : t("row.countNote", { bots, friends: coming, rest: bots - coming })}
         </p>
       )}
-      <button type="button" className="link inline bf-manage" onClick={() => {
+      {(open || v.friends.length === 0) && <button type="button" className="link inline bf-manage" onClick={() => {
         try {
           sessionStorage.setItem("ls.people.tab", "friends");
         } catch {
           /* (the Kinds tab then) */
         }
         useNav.getState().go("tools", "people");
-      }}>{t("row.manage")}</button>
+      }}>{t("row.manage")}</button>}
     </div>
   );
 }

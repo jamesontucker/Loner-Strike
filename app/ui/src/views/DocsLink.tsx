@@ -12,6 +12,7 @@ export const TOOL_DOCS: Record<string, string> = {
   classes: "class-studio",
   creatures: "creature-studio",
   plugins: "plugin-studio",
+  skins: "skin-studio",
   doctor: "map-doctor",
   health: "map-simulator",
   balance: "mode-balance",

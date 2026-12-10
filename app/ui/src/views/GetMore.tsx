@@ -6,7 +6,6 @@ import { usePlayDrafts } from "../stores/playDraft";
 import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
 import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { crossGo } from "../hubs";
-import { CommunityLink } from "./tools/community/chip";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
 import { fmtDate, hasText, serverText, tr, useT, fmtFixed } from "../i18n";
 /** (community) Get more sections → the Community browser's kinds */
@@ -223,7 +222,6 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
       <div>
         <SectionHead docs="get-more" title={title} note={tr("getMore:fromGameBanana", { more: server ? (section === "maps" ? NOTES().maps : SERVER_NOTE()) : NOTES()[section] ?? NOTES().default })}>
           {back && <button className="btn" onClick={back.go}>{back.label}</button>}
-          {!server && <CommunityLink kind={COMMUNITY_KIND[section] ?? "all"} label={tr("getMore:madeWithCommunity")} />}{/* (community) */}
           {ON_THIS_COMPUTER && !isSharedId(targetKey()) && (
             <BusyButton busy={busy(key(`add-file:${section}`))} label={tr("getMore:addFromAFile")} busyLabel={tr("getMore:adding")} onClick={() => run(key(`add-file:${section}`), async () => {
               const r = await addFromFile(section);
@@ -233,6 +231,16 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
             }, tr("getMore:addingFromFile", { what: sectionText(section, "lower", label) }))} />
           )}
         </SectionHead>
+        {/* where from: GameBanana here, things made with Loner-Strike in Community (its browser on
+            the same kind); Community's header links back here, so the two read as one place */}
+        {!server && !only && ON_THIS_COMPUTER && (
+          <div className="chips source-tabs" role="tablist" aria-label={tr("getMore:source")}>
+            <button type="button" className="chip" role="tab" aria-selected="true">{tr("getMore:sourceGameBanana")}</button>
+            <button type="button" className="chip" role="tab" aria-selected="false" title={tr("getMore:sourceCommunityInfo")} onClick={() => useNav.getState().go("tools", `community:browse:${COMMUNITY_KIND[section] ?? "all"}`)}>
+              {tr("getMore:sourceCommunity")}
+            </button>
+          </div>
+        )}
         {server && !only && <SlotsBar />}
         {/* where what's downloaded is: under the heading, so the tabs sit on the search they go with */}
         {!only && !server && (

@@ -893,7 +893,7 @@ test("in the overlay window: its own bar, the compact app, Career's next night",
   // (the overlay's panel first: career-overlay.spec.ts; the whole app is a click away)
   await bar.getByRole("button", { name: "Full app" }).click();
   // (no top bar button to open it: the Career page's own Overlay page button stays)
-  await expect(page.locator("button.qb").filter({ hasText: /^Overlay$/ })).toHaveCount(0);
+  await expect(page.locator("button.qb").filter({ hasText: /^Overlay$/ })).toBeHidden();
   await expect(page.locator(".career-switch")).toContainText("Basement Heroes");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "overlay");

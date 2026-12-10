@@ -71,7 +71,7 @@ test("a click on a hub reopens its last page", async ({ page }) => {
   await side(page).getByRole("button", { name: "Rules" }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("ls.section"))).toBe("match");
   await hub(page, "Library").click();
-  await expect(side(page).getByRole("button", { name: "Maps" })).toHaveAttribute("aria-current", "page");
+  await expect(side(page).getByRole("button", { name: "Maps", exact: true })).toHaveAttribute("aria-current", "page");
   await side(page).getByRole("button", { name: "Sounds" }).click();
   // Play folded says where a click goes, and goes there
   await expect(hub(page, "Play")).toContainText("Rules");
@@ -89,7 +89,7 @@ test("⌘1-⌘6 open the hubs", async ({ page }) => {
   await app(page, "play");
   await page.locator("main").click({ position: { x: 5, y: 5 } });
   await page.keyboard.press(`${MOD}+5`);
-  await expect(side(page).getByRole("button", { name: "Maps" })).toHaveAttribute("aria-current", "page");
+  await expect(side(page).getByRole("button", { name: "Maps", exact: true })).toHaveAttribute("aria-current", "page");
   await page.keyboard.press(`${MOD}+3`);
   await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press(`${MOD}+1`);
@@ -112,10 +112,10 @@ test("Jump to (⌘K): pages by name, hub or other words; Enter goes", async ({ p
   await page.keyboard.press("Enter");
   await expect(dlg).toBeHidden();
   await expect(side(page).getByRole("button", { name: "Rules" })).toHaveAttribute("aria-current", "page");
-  // other words: GameBanana finds Get more; a server by its name
+  // other words: GameBanana finds Get maps & more; a server by its name
   await side(page).locator(".jump-btn").click();
   await dlg.getByRole("combobox").fill("gamebanana");
-  await expect(dlg.getByRole("option").first()).toContainText("Get more");
+  await expect(dlg.getByRole("option").first()).toContainText("Get maps & more");
   await dlg.getByRole("combobox").fill("zombie night");
   await expect(dlg.getByRole("option").first()).toContainText("Zombie night");
   // ⌘K again closes it
@@ -139,6 +139,27 @@ test("Create: only the current group stays open; peek at another", async ({ page
   await expect(page.locator(".tools-card", { hasText: "Spray maker" })).toHaveCount(0);
   await expect(page.locator(".tools-card", { hasText: "Weapon Studio" })).toBeVisible();
   await shot(page, "hubs-create");
+});
+
+test("a short window with Create unfolded: the hubs below and Settings stay in view (Create's pages scroll)", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 680 });
+  await app(page, "play");
+  await hub(page, "Create").click();
+  const fold = side(page).locator(".hub-group-fold");
+  await fold.nth(0).click();
+  await side(page).getByRole("button", { name: "Game Mode Studio" }).click();
+  await side(page).locator(".hub-group-fold", { hasText: "Test & fix" }).click();
+  const settings = await side(page).locator(".nav-pinned").boundingBox();
+  for (const name of ["Library", "Community"]) {
+    const b = await hub(page, name).boundingBox();
+    expect(b!.y + b!.height, `${name} above Settings`).toBeLessThanOrEqual(settings!.y + 1);
+    expect(b!.y).toBeGreaterThan(0);
+  }
+  // the open hub's pages scroll instead (with the page you're on in view)
+  const pages = side(page).locator(".hub.open .hub-pages");
+  expect(await pages.evaluate((n) => n.scrollHeight > n.clientHeight)).toBe(true);
+  await expect(side(page).getByRole("button", { name: "Game Mode Studio" })).toBeInViewport();
+  await shot(page, "hubs-create-short");
 });
 
 test("the one-time note for 1.1 users: shown once, gone after Got it", async ({ page }) => {
@@ -200,8 +221,13 @@ test("phone: the bottom bar stays; More lists the hubs with Jump to on top", asy
   await page.setViewportSize({ width: 440, height: 900 });
   await app(page, "play", { "/api/servers": SERVERS });
   const bar = page.getByRole("navigation", { name: "Sections" });
-  await expect(bar.getByRole("button", { name: "Play", exact: true })).toBeVisible();
-  await expect(bar.getByRole("button", { name: "Servers" })).toBeVisible();
+  // the same four tabs with or without servers, named like the desktop hubs (Host, not Servers), with Career
+  const tabs = ["Play", "Career", "Players", "Host", "More"];
+  await expect(bar.getByRole("button")).toHaveText(tabs.map((x) => new RegExp(`^${x}`)));
+  await bar.getByRole("button", { name: "Career" }).click();
+  await expect(bar.getByRole("button", { name: "Career" })).toHaveAttribute("aria-current", "page");
+  await bar.getByRole("button", { name: "Host" }).click();
+  await expect(bar.getByRole("button", { name: "Host" })).toHaveAttribute("aria-current", "page");
   await bar.getByRole("button", { name: "More" }).click();
   const sheet = page.locator(".more-sheet");
   await expect(sheet.locator(".jump-btn")).toBeVisible();
@@ -209,6 +235,13 @@ test("phone: the bottom bar stays; More lists the hubs with Jump to on top", asy
   await shot(page, "phone-more");
   await sheet.locator(".hub-head", { hasText: "Library" }).click();
   await expect(page.getByRole("heading", { name: "Maps", level: 2 })).toBeVisible();
+});
+
+test("phone: the bottom bar is the same without servers (Bots doesn't swap in)", async ({ page }) => {
+  await page.setViewportSize({ width: 440, height: 900 });
+  await app(page, "play", { "/api/servers": { servers: [] } });
+  const bar = page.getByRole("navigation", { name: "Sections" });
+  await expect(bar.getByRole("button")).toHaveText(["Play", "Career", "Players", "Host", "More"].map((x) => new RegExp(`^${x}`)));
 });
 
 test("⌘K in the map editor is the editor's palette, not Jump to", async ({ page }) => {

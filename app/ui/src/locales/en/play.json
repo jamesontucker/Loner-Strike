@@ -107,7 +107,7 @@
     "forThisMode": "Maps for this mode",
     "search": "Search maps",
     "label": "Maps",
-    "noMatchGetMore": "No map matches. Find more in <link>Get more</link>.",
+    "noMatchGetMore": "No map matches. Find more with <link>Get maps</link>.",
     "favorite": "favorite",
     "recentShort": "Recent",
     "otherMaps": "Other maps",
@@ -118,7 +118,7 @@
   "switch": {
     "noFavorites": "No favorite maps yet. Star maps on the <link>Maps page</link>.",
     "noRecent": "No maps played yet.",
-    "noMaps": "No maps yet. Get some from <link>Get more</link>.",
+    "noMaps": "No maps yet. Get some with <link>Get maps</link>.",
     "label": "Play {{mode}}",
     "same": "You're playing this mode. Pick a map to change to.",
     "pick": "Pick the map to play it on. The mode remembers its own settings.",

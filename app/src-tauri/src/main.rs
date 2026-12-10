@@ -488,7 +488,7 @@ fn mac_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
     let pages: [&[(&str, &str)]; 3] = [
         &[("play", "Quick play"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Effects"), ("addons", "Add-ons"), ("extras", "Rotation & extras"), ("players", "Players"), ("friends", "Play with friends"), ("browser", "Find servers")],
         &[("servers", "Servers"), ("moderation", "Moderation"), ("stats", "Stats"), ("admins", "Admins"), ("welcome", "Welcome page")],
-        &[("maps", "Maps"), ("mods", "Mods"), ("skins", "Skins & models"), ("sounds", "Sounds"), ("more", "Get more (GameBanana)")],
+        &[("maps", "Maps"), ("mods", "Mods"), ("skins", "Skins & models"), ("sounds", "Sounds"), ("more", "Get maps & more")],
     ];
     for group in pages {
         view = view.separator();

@@ -1,11 +1,13 @@
 {
   "title": "Bot friends",
   "row": {
-    "label": "Friends",
-    "info": "Bots you like or made. Tick who comes to this game.",
+    "label": "Bot friends",
+    "change": "Change",
+    "hide": "Hide",
+    "info": "Bots you like or made (real people are in Play with friends). Tick who comes to this game.",
     "none": "No bot friends yet. Add one after a game, or make one on the People page.",
     "count": "{{count}} of {{max}} coming",
-    "countNote": "Friends count toward the bot count: {{bots}} bots means {{friends}} friends and {{rest}} others.",
+    "countNote": "Bot friends count toward the bot count: {{bots}} bots means {{friends}} friends and {{rest}} others.",
     "countOver": "Only {{bots}} bots in this game: the first {{bots}} friends come (always bring first).",
     "max": "8 friends can come at once. Uncheck one to bring another.",
     "invite": "Bring {{name}}",

@@ -382,15 +382,17 @@ export function Breadcrumbs() {
   if (trail.length < 2) return null;
   // (a tool names what's open in it, a class or a weapon, without a page of its own for it: the tool's
   // crumb is then where you are already. Back is the next one up, and that crumb does what Back does.)
-  const back = () => goBack([...trail].reverse().find((c) => c.address && c.address !== here())?.address ?? null, ask);
+  const backTo = [...trail].reverse().find((c) => c.address && c.address !== here())?.address ?? null;
+  const back = () => goBack(backTo, ask);
   return (
     <nav className="tools-crumbs" aria-label={tx("whereTools")}>
-      <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY: backKey() })} aria-label={tx("back")} onClick={back}>
+      {/* (no Back when there's nowhere up the trail to go: a hub's own page, Community › Browse) */}
+      {(backTo || (toolsEntry()?.depth ?? 0) > 0) && <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY: backKey() })} aria-label={tx("back")} onClick={back}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 6l-6 6 6 6" />
         </svg>
         {tx("back")}
-      </button>
+      </button>}
       <ol>
         {trail.map((c, i) => (
           <li key={i}>

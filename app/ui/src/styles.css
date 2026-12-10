@@ -2359,3 +2359,21 @@ html.overlay body { background: var(--bg); }
 .ed-palette-side { display: inline-flex; gap: 8px; align-items: center; flex: none; }
 .ed-palette-empty { padding: 10px; }
 .ed-palette-head { padding: 8px 8px 2px; font-size: 11px; font-weight: 700; color: var(--bone-faint); letter-spacing: .04em; text-transform: uppercase; }
+/* the sidebar's hubs fill the list, and the open hub's pages scroll on their own when they don't
+   fit, so the hubs below it and Settings stay in view on a short window (HubNav ScrollingPages);
+   the list itself still scrolls on a window too short even for that */
+.sidebar .nav > .hubs { display: flex; flex-direction: column; height: 100%; }
+.sidebar .nav > .hubs > * { flex: none; }
+.sidebar .nav > .hubs > .hub.open { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+.sidebar .hub.open > .hub-head { flex: none; }
+.sidebar .hub.open > .hub-pages { flex: 0 1 auto; min-height: 0; overflow: hidden auto; }
+.sidebar .hub-pages::-webkit-scrollbar { width: 8px; }
+.sidebar .hub-pages::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
+.sidebar .hub-pages::-webkit-scrollbar-thumb { background: var(--panel); box-shadow: var(--raised); min-height: 24px; }
+.sidebar .hub-pages::-webkit-scrollbar-button { display: none; }
+.sidebar .hub-pages[data-more="below"] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
+.sidebar .hub-pages[data-more="above"] { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
+.sidebar .hub-pages[data-more="both"] { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
+/* Get maps & more: where from (GameBanana here, Community for what's made with Loner-Strike) */
+.source-tabs { margin: 0 0 10px; }
+.source-tabs .chip[aria-selected="true"] { cursor: default; }
