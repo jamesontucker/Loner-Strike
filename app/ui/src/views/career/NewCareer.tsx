@@ -12,6 +12,7 @@ import { Term } from "./glossary";
 import { Portrait } from "./models";
 import { FilePick, MakePlayer, REGIONS, TAG_STYLES, weekday, type NewClan, type StartOpts, type StartWith, type TakeOption } from "./parts";
 import "./rooms.css";
+import CustomWorld from "./more/CustomWorld";
 
 /** a division's level range for new clans (ladder.rs level) */
 const BASE: Record<string, [number, number]> = { open: [50, 66], main: [58, 70], premier: [64, 76], invite: [70, 82] };
@@ -120,6 +121,9 @@ function Sec({ n, title, children, sub }: { n: number; title: string; children: 
 export default function NewCareer({ start: begin, importCareer, busy, cancel }: { start: (own?: StartWith, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
   const [level, setLevel] = useState("standard");
+  // Living world preset and a Custom world (mockup v6 18; a Custom world is never Hardcore)
+  const [livingWorld, setLivingWorld] = useState("standard");
+  const [customWorld, setCustomWorld] = useState(false);
   const [pace, setPace] = useState("own");
   const [nights, setNights] = useState<number[]>([0, 3]);
   const [time, setTime] = useState("19:30");
@@ -156,6 +160,8 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     role: kind,
     pos,
     caller,
+    ...(livingWorld !== "standard" ? { world: livingWorld } : {}),
+    ...(customWorld ? { custom_world: true } : {}),
   });
   const go = () => {
     if (!ready) return;
@@ -205,15 +211,16 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
           <Sec n={2} title={t("rooms.newc.fate")}>
             <div className="rooms-opts" role="radiogroup" aria-label={t("fate.title")}>
               {["relaxed", "standard", "hardcore"].map((l) => (
-                <button key={l} type="button" role="radio" aria-checked={level === l} className={`rooms-opt ${l}`} disabled={busy} onClick={() => setLevel(l)}>
+                <button key={l} type="button" role="radio" aria-checked={level === l} className={`rooms-opt ${l}`} disabled={busy || (customWorld && l === "hardcore")} onClick={() => setLevel(l)}>
                   <b>{t(`fate.levels.${l}.name`)}</b>
-                  <span>{t(`rooms.newc.fateShort.${l}`)}</span>
+                  <span>{customWorld && l === "hardcore" ? t("morePeople.nc.noHardcore") : t(`rooms.newc.fateShort.${l}`)}</span>
                   {l === "standard" && <span className="rooms-rec">{t("rooms.newc.recommended")}</span>}
                 </button>
               ))}
             </div>
             <p className="rooms-small rooms-dim rooms-note">{t("rooms.newc.fateNote")} {level !== "standard" && t(`fate.levels.${level}.text`)}</p>
             {level === "hardcore" && <p className="career-warn rooms-small">{t("fate.hardcoreWarn")}</p>}
+            <CustomWorld world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={(on) => { setCustomWorld(on); if (on && level === "hardcore") setLevel("standard"); }} busy={busy} />
           </Sec>
 
           <Sec n={3} title={t("rooms.newc.pace")}>
@@ -398,6 +405,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
           </div>
           <div className="rooms-bdgs">
             <span className={`rooms-bdg ${level}`}>{t(`rooms.careers.badges.${level}`)}</span>
+            {customWorld && <span className="mp-badge" data-custom-badge>{t("morePeople.nc.badge")}</span>}
             <span className={`rooms-bdg ${pace === "realtime" ? "realtime" : "own"}`}>{t(`rooms.careers.badges.${pace === "realtime" ? "realtime" : "own"}`)}</span>
             {level === "hardcore" && pace === "realtime" && <span className="rooms-bdg ultimate">{t("rooms.careers.badges.ultimate")}</span>}
           </div>

@@ -11,15 +11,13 @@ import { clockOf, formWord, gk, memoryText, Mood, nickOf, slug } from "./parts";
 import { CHOICES, failed, type Career as CareerData, type Fail, type Message, type Player, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
-import MoreLinks from "./more/Links";
+import { morePagesFor } from "./more/Links";
+import { openMore } from "./more/pages";
 
 export default function LockerTab({ view, setView, openTab }: TabProps) {
-  return (
-    <>
-      <MoreLinks view={view} openTab={openTab} tab="locker" />
-      <Locker c={view.career} setView={setView} talk={!!view.talk} />
-    </>
-  );
+  // (the Career additions' way in here is a channel: #pickup opens its page, when PUGs are on)
+  const pickup = morePagesFor(view, "locker").includes("m-pickup") ? () => openMore(openTab as never, "m-pickup") : undefined;
+  return <Locker c={view.career} setView={setView} talk={!!view.talk} pickup={pickup} />;
 }
 
 /** the mockup's nick colors: one per person, from their id */
@@ -44,7 +42,7 @@ function awayOf(p: Player | undefined, t: (k: string) => string) {
   return hasText(`rooms.locker.away.${p.id}`, "career") ? t(`rooms.locker.away.${p.id}`) : "";
 }
 
-function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => void; talk?: boolean }) {
+function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View) => void; talk?: boolean; pickup?: () => void }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -166,6 +164,9 @@ function Locker({ c, setView, talk }: { c: CareerData; setView: (v: View) => voi
                 unread.includes(ch) && <span className="career-irc-bang" aria-hidden="true">!</span>
               )}
             </button>
+            {i === 1 && pickup && (
+              <button type="button" className="career-irc-chan" data-more-link="m-pickup" onClick={pickup}>#pickup</button>
+            )}
           </div>
         ))}
       </nav>

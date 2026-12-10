@@ -2913,5 +2913,476 @@
     "m-world": "Living world and events",
     "back": "Back"
   },
-  "morePeople": {}
+  "morePeople": {
+    "notHere": "This career has no Living world data yet. Play a night and come back.",
+    "saving": "Saving…",
+    "buying": "Buying…",
+    "fund": "Clan fund",
+    "fundShort": "The clan fund doesn't have that much.",
+    "pm": "private message",
+    "lockerRoom": "Locker room",
+    "questionNote": "Same question as in the Locker room. Left unanswered, it takes its default when the next night starts.",
+    "world": {
+      "title": "Living world and events",
+      "sub": "How much life happens around your clan. Most of it is to read; at most one thing a week asks you for a decision, and most weeks nothing does.",
+      "living": "Living world",
+      "core": "The core is always there: the week, matches, your people and the Locker room, the league, the fund, roles, practice, light rivalries, kicking, consequences, pace, earned looks. Everything below is a bonus you can switch off.",
+      "presets": {
+        "focused": {
+          "name": "Focused",
+          "text": "Core only. Just you, your clan and the league."
+        },
+        "standard": {
+          "name": "Standard",
+          "text": "Light extras: the site, crowds, cups and burnout. Default."
+        },
+        "full": {
+          "name": "Full",
+          "text": "Everything: forum drama, claims, real life, gear, poaching, pickups."
+        }
+      },
+      "features": {
+        "site": "Clan site, forum, news",
+        "hltv": "HLTV viewers",
+        "cups": "Weekend cups",
+        "burnout": "Burnout and rest",
+        "claims": "Cheating claims",
+        "life": "Real life",
+        "gear": "Gear and broken PCs",
+        "transfers": "Poaching and transfers",
+        "pickup": "#pickup games"
+      },
+      "fullTag": "Full",
+      "often": "How often",
+      "freqs": {
+        "few": "Few",
+        "normal": "Normal",
+        "lots": "Lots"
+      },
+      "freqCards": {
+        "few": {
+          "n": "~1 in 4",
+          "text": "weeks with a question, on Few"
+        },
+        "normal": {
+          "n": "~1 in 2",
+          "text": "weeks with a question, on Normal"
+        },
+        "lots": {
+          "n": "~1",
+          "text": "a week at most, on Lots"
+        }
+      },
+      "oftenNote": "Relaxed careers halve it. Bad luck (a broken PC, real life, a claim) never comes twice in a row: after one, there's a quiet stretch of at least {{n}} weeks.",
+      "music": "Site music",
+      "mute": "Mute all site music",
+      "muteText": "For every career and every clan site, over any site's autoplay.",
+      "drama": "Drama",
+      "dramaLine": "Forum threads, guestbook vandals, rival taunts",
+      "dramaText": "Reading only. Comes with the clan site.",
+      "dramaNeedsSite": "Comes with the clan site: switch on \"Clan site, forum, news\" above first.",
+      "dramaNote": "Claims, real life, broken gear and transfer offers follow the switches above (off in Standard). When on, each is rare, said ahead where it can be, and never stacked.",
+      "normal": "A normal week",
+      "normalSub": "{{season}} {{year}}, week {{week}}, {{preset}} and {{freq}}. What happened around the clan, with nothing to click:",
+      "asked_one": "Questions this week: {{count}}. The Locker room only lights up when someone is waiting for you.",
+      "asked_other": "Questions this week: {{count}}. The Locker room only lights up when someone is waiting for you.",
+      "askedNone": "Questions this week: none. The Locker room only lights up when someone is waiting for you.",
+      "week": {
+        "short": {
+          "scrim": "Scrim",
+          "match": "Match",
+          "rest": "Rest",
+          "cup": "Cup",
+          "lan": "LAN"
+        },
+        "kinds": {
+          "scrim": "Scrim",
+          "match": "League match",
+          "cup": "Weekend cup",
+          "lan": "LAN"
+        },
+        "scrim": {
+          "won": "Won the scrim against {{vs}}, {{us}} : {{them}}.",
+          "lost": "Lost the scrim to {{vs}}, {{us}} : {{them}}.",
+          "tied": "Drew the scrim with {{vs}}, {{us}} : {{them}}."
+        },
+        "match": {
+          "won": "Won the match against {{vs}}, {{us}} : {{them}}.",
+          "lost": "Lost the match to {{vs}}, {{us}} : {{them}}.",
+          "tied": "Drew the match with {{vs}}, {{us}} : {{them}}."
+        },
+        "cup": {
+          "won": "Won a cup game against {{vs}}, {{us}} : {{them}}.",
+          "lost": "Lost a cup game to {{vs}}, {{us}} : {{them}}.",
+          "tied": "Drew a cup game with {{vs}}, {{us}} : {{them}}."
+        },
+        "lan": {
+          "won": "Won a LAN game against {{vs}}, {{us}} : {{them}}.",
+          "lost": "Lost a LAN game to {{vs}}, {{us}} : {{them}}.",
+          "tied": "Drew a LAN game with {{vs}}, {{us}} : {{them}}."
+        },
+        "hltv": "{{n}} watched on HLTV.",
+        "rest": "Rest night. Took no time.",
+        "restHow": "Everyone fresher",
+        "noResult": "Played {{vs}}."
+      }
+    },
+    "gear": {
+      "title": "Gear",
+      "sub": "Bought from the clan fund. Gear makes nights more comfortable: a little morale, a little less tiredness. It never adds aim or skill.",
+      "items": {
+        "crt": {
+          "name": "19\" CRT monitor",
+          "text": "Used, 85 Hz. Fewer headaches on long nights: tiredness builds 15% slower.",
+          "a": "a 19\" CRT monitor"
+        },
+        "mouse": {
+          "name": "Optical mouse",
+          "text": "400 dpi, no ball to clean. +1 morale for whoever gets it.",
+          "a": "an optical mouse"
+        },
+        "headset": {
+          "name": "Closed headset",
+          "text": "Hear the steps over the washing machine. +1 morale. Ventrilo is clearer.",
+          "a": "a closed headset"
+        },
+        "spares": {
+          "name": "Spare parts box",
+          "text": "A PSU, RAM and a network card on the shelf. A broken PC gets fixed the same night for free.",
+          "a": "a spare parts box"
+        }
+      },
+      "buy": "Buy",
+      "buyAnother": "Another, ${{cost}}",
+      "buyFor": "Buy for…",
+      "buyForPrice": "Buy for…",
+      "forWho": "Who gets it?",
+      "everyone": "Everyone has one.",
+      "have_one": "{{names}} has one",
+      "have_other": "{{names}} have one",
+      "onShelf_one": "{{count}} box on the shelf",
+      "onShelf_other": "{{count}} boxes on the shelf",
+      "confirm": "Buy {{item}} for the clan? ${{cost}} from the clan fund.",
+      "confirmFor": "Buy {{item}} for {{name}}? ${{cost}} from the clan fund.",
+      "buyOk": "Buy, ${{cost}}",
+      "who": "Who has what",
+      "oldPc": "Old PC",
+      "newPc": "Newer PC",
+      "chips": {
+        "crt": "CRT 19\"",
+        "headset": "headset",
+        "speakers": "speakers",
+        "optical": "optical",
+        "ball": "ball mouse",
+        "oldPsu": "old PSU"
+      },
+      "whoNote": "Old parts break more often, mostly before big nights (it's always before big nights). The spare parts box or the fund fixes them.",
+      "beforeNight": "Before the night",
+      "hints": {
+        "0": "−${{cost}}, {{name}} plays",
+        "1": "{{name}} plays badly tonight",
+        "2": "{{name}} −1 morale"
+      },
+      "broken": "Broken PCs",
+      "nothingBroken": "Nobody's PC is broken right now. When one goes, he messages you before the night and you decide here or in the Locker room.",
+      "sparesLine_one": "{{count}} spare parts box on the shelf: the next broken PC is fixed for free.",
+      "sparesLine_other": "{{count}} spare parts boxes on the shelf: the next broken PCs are fixed for free.",
+      "noSpares": "No spare parts on the shelf.",
+      "repairLine": "A repair from the clan fund costs ${{cost}}.",
+      "oldLine_one": "{{count}} of your players has an old PC.",
+      "oldLine_other": "{{count}} of your players have old PCs."
+    },
+    "tx": {
+      "title": "Transfers",
+      "sub": "Bigger clans want your best; you can go after theirs. Loyalty, money and what they remember decide it.",
+      "roster": "Roster {{n}} / {{max}}: five play, the rest on the bench",
+      "lockTag_one": "Roster lock after week {{week}}: {{count}} week left",
+      "lockTag_other": "Roster lock after week {{week}}: {{count}} weeks left",
+      "lockedTag": "Rosters locked after week {{week}}",
+      "want": "They want {{name}}",
+      "star": "Your star: {{name}}",
+      "noStar": "Your star",
+      "who": "{{pos}}, {{age}}.",
+      "happy": "Happy with you.",
+      "unhappy": "Unhappy.",
+      "offered": "offered him a starting spot.",
+      "loyalty": "Loyalty to you",
+      "loyaltyTip": "How he feels about you, his morale, what he remembers and seasons with you. After a talk he stays when it beats their pull.",
+      "memories": "Memories",
+      "pull": "Their pull",
+      "pullTip": "How much stronger their clan is than yours.",
+      "money": "Money",
+      "moneyTip": "The fund can pay him ${{cost}} to stay (the fund has ${{fund}}).",
+      "weekN": "Week {{week}}",
+      "warned": "Warning: a rumor in #clan that {{name}} is restless.",
+      "maybeOffer": "Still unhappy a week later: an offer can come.",
+      "offerCame": "Still unhappy: the offer comes.",
+      "neverHappy": "A happy player is never poached.",
+      "remembers": "Remembers: {{what}}.",
+      "hints": {
+        "0": "Loyalty test",
+        "1": "−${{cost}}, stays",
+        "2": "Leaves, +${{fee}} fee"
+      },
+      "theirs": "Go after their player",
+      "clan": "Clan",
+      "player": "Player",
+      "theirWho": "{{pos}}, {{age}}. {{clan}}.",
+      "theirUnhappy": "Unhappy where he is.",
+      "theirHappy": "Seems happy where he is.",
+      "cold": "{{clan}} found out about your last approach: they turn down your scrims for now.",
+      "happyThere": "Happy where he is",
+      "rep": "Your reputation",
+      "approach": "Approach him, ${{cost}}",
+      "quiet": "Ask quietly first (free)",
+      "asking": "Asking…",
+      "confirm": "Make {{name}} an offer? ${{cost}} from the clan fund.",
+      "confirmOk": "Offer, ${{cost}}",
+      "off": "Poaching and transfers are off in this career's Living world settings.",
+      "locked": "Rosters are locked after week {{week}}.",
+      "once": "One approach a week: try again next week.",
+      "full": "Your roster is full: {{n}} members (five play, the rest on the bench). Kick someone first.",
+      "answers": {
+        "yes": "{{name}} is interested: he's in Tryouts now as a candidate.",
+        "no": "{{name}} said no.",
+        "foundOut": "{{name}} said no, and {{clan}} found out: no scrims with you for two weeks."
+      },
+      "note": "Asking quietly tells you if he'd listen. If {{clan}} find out you approached him, they turn down your scrims for {{weeks}} weeks.",
+      "moves": "Moves this season",
+      "cols": {
+        "player": "Player",
+        "from": "From",
+        "to": "To"
+      },
+      "moveAnswers": {
+        "yes": "Your Tryouts",
+        "no": "(said no)",
+        "foundOut": "(said no, found out)"
+      },
+      "stayed": "Stayed (offer from {{clan}})",
+      "noMoves": "No moves yet this season."
+    },
+    "pug": {
+      "title": "#pickup",
+      "sub": "Between matches your clanmates join pickup games (PUGs) on Lonernet. A way to find new talent, and for bigger clans to find yours.",
+      "off": "#pickup games are off in this career's Living world settings (Settings, Living world and events).",
+      "back": "Back to the Locker room",
+      "topic": "!add to play · PUGs between match weeks",
+      "empty": "Nobody from your clan has played a PUG yet.",
+      "thisWeek": "This week's PUG",
+      "lastPug": "The last PUG",
+      "weekN": "Week {{week}} · from your clan",
+      "ours": "From your clan",
+      "nobody": "Nobody from your clan has played one yet.",
+      "found": "Found in #pickup",
+      "findText": "{{pos}}, clanless. Stood out in the PUG. Scouting has a report on him already.",
+      "invite": "Invite to tryouts",
+      "inviting": "Inviting…",
+      "noticed": "Noticed",
+      "seen": "Other clans saw {{names}}",
+      "seenText": "Every PUG gets them seen. Bigger clans remember, and it adds to an offer's pull.",
+      "whoPlays": "Who plays PUGs",
+      "count_one": "{{name}}: {{count}} PUG",
+      "count_other": "{{name}}: {{count}} PUGs",
+      "tired": "A PUG makes them a little tired and keeps their aim warm."
+    },
+    "life": {
+      "title": "Real life",
+      "sub": "Exams, jobs, girlfriends, parents and moving house: people miss nights. You hear about it ahead of time and plan around it.",
+      "coming": "Coming up",
+      "cols": {
+        "who": "Who",
+        "what": "What",
+        "when": "When",
+        "misses": "Misses"
+      },
+      "whys": {
+        "exams": "Final exams",
+        "job": "New job, evening shifts",
+        "girlfriend": "A new girlfriend",
+        "parents": "Parents took the PC (grades)",
+        "moving": "Moving house, no internet"
+      },
+      "thisWeek": "This week",
+      "nowUntil": "Now, until week {{week}}",
+      "week": "Week {{week}}",
+      "weeks": "Weeks {{from}} to {{to}}",
+      "missAll": "Everything, match nights too",
+      "missScrims": "Scrims; plays the match nights",
+      "nobody": "Nobody is away. You'll hear about it a week ahead when someone is.",
+      "off": "Real life is off in this career's Living world settings.",
+      "note": "Who's away sits out: with fewer than five, the bench plays; with nobody on the bench, you play four against five.",
+      "hints": {
+        "0": "{{name}} feels better about you",
+        "1": "Plays the matches, −1 morale"
+      },
+      "how": "How it works",
+      "how1": "Rare and short: one or two weeks at most, and never right after other bad luck.",
+      "how2": "Told a week ahead in the Locker room, so you can plan the lineup.",
+      "how3": "You can ask him to make the match nights anyway; he'll miss only the scrims, a little less happy."
+    },
+    "cab": {
+      "title": "Trophy cabinet",
+      "sub": "Everything here is earned by playing: looks only, never stats, never for money.",
+      "subSkins": "Everything here is earned by playing: looks only, never stats, never for money. Earned looks also show up in Skin Studio and in normal Play.",
+      "lan": "LAN",
+      "cups": "Cups and league",
+      "looks": "Earned looks",
+      "former": "Former members",
+      "lanPlate": "LAN CHAMPIONS",
+      "lanPlate2": "LAN FINALISTS",
+      "lanName": "LAN",
+      "champions": "Champions",
+      "finalists": "Finalists",
+      "runnerUp": "Runner-up",
+      "lanGoal": "LAN champions",
+      "lanGoalSub": "Win a LAN to put it here",
+      "cupGoal": "Weekend cup",
+      "cupGoalSub": "Win one to put it here",
+      "inCup": "In the cup now",
+      "milestone": "Rivalry milestone",
+      "plaques": {
+        "firstWin": "FIRST WIN OVER",
+        "streak5": "5 IN A ROW OVER"
+      },
+      "weekN": "week {{week}}",
+      "engraved": "{{name}}'s {{gun}}, engraved",
+      "engravedSub": "{{n}} kills with it",
+      "jersey": "Jersey patch",
+      "jerseyBought": "Bought jerseys, ${{cost}}",
+      "jerseyFree": "Free in a Custom world",
+      "sponsorPatch": "{{who}} patch",
+      "sizes": {
+        "small": "Small, in Open",
+        "medium": "Medium, in Main and Premier",
+        "large": "Large, in Invite"
+      },
+      "clutch": "Clutch decal: {{name}}",
+      "clutchSub": "On his {{gun}}'s side",
+      "mvp": "Season MVP gold trim: {{name}}",
+      "mvpGoal": "Season MVP gold trim",
+      "mvpGoalSub": "Best rating of a season",
+      "pack": "Clan skin pack",
+      "packSub": "On your server",
+      "formerItem": {
+        "gun_engrave": "Engraved {{gun}}: {{name}}",
+        "mvp_trim": "MVP trim: {{name}}",
+        "clutch_decal": "Clutch decal: {{name}}"
+      },
+      "tookIt": "Took it with him to {{clan}}, {{when}}",
+      "leftCareer": "Gone from the scene, award and all",
+      "noFormer": "Nobody has left with an award.",
+      "unlocks": "Unlocks",
+      "worn": "Worn",
+      "gone": "Gone",
+      "earned": "Earned",
+      "onServer": "On your server",
+      "buyFor": "Buy, ${{cost}}",
+      "confirm": {
+        "jerseys": "Buy jerseys with your clan logo for everyone? ${{cost}} from the clan fund.",
+        "serverPack": "Upgrade your server with your clan's skin pack? ${{cost}} from the clan fund."
+      },
+      "sponsors": {
+        "lanCafe": "LAN café",
+        "headsets": "Headset brand",
+        "hardware": "Hardware brand",
+        "pixelCorner": "Pixel Corner",
+        "byteBarn": "Byte Barn",
+        "cornerCafe": "Corner Cafe"
+      },
+      "u": {
+        "jerseys": "Clan logo patch on your five",
+        "jerseysText": "Jerseys bought from the fund. Everyone in your clan wears it.",
+        "jerseysFree": "Free in a Custom world: everyone in your clan wears it.",
+        "sponsorText": "Small in Open, bigger in Main and up. Gone if they leave.",
+        "engraved": "Engraved {{gun}}: {{name}}",
+        "engravedText": "{{n}} kills with his main gun.",
+        "clutchText": "Won a 1v{{vs}} in a league match. On his {{gun}}'s side.",
+        "personal": "Personal awards go with the player",
+        "personalText": "Engravings, MVP trim and clutch decals are his: if he leaves, he wears them at his new clan and a small plate stays on the Former members shelf. Cups, LANs and rivalry plaques stay with the clan.",
+        "pack": "Clan skin pack on your server",
+        "packText": "Server upgrade, ${{cost}}. Everyone who joins your server sees your clan's models.",
+        "skins": "Earned looks in Skin Studio and normal Play",
+        "skinsText": "Not available yet."
+      },
+      "rivals": "Rivals show theirs",
+      "noRivals": "No rivals yet. Play a few nights.",
+      "rival": {
+        "champion": "Open champions star",
+        "sponsor": "a sponsor patch ({{who}})",
+        "jersey": "Jersey patch",
+        "personal": {
+          "gun_engrave": "{{name}}'s engraved {{gun}}",
+          "mvp_trim": "{{name}}'s MVP trim",
+          "clutch_decal": "{{name}}'s clutch decal"
+        },
+        "empty": "Nothing on the shelf yet."
+      }
+    },
+    "make": {
+      "title": "Make a player",
+      "sub": "Budget grows with your career. You set how good he can become; he starts lower and grows with nights played and practice.",
+      "subCustom": "A Custom world: no points cap. Any skills up to 95 each, and he starts at them.",
+      "import": "Import .lsplayer",
+      "save": "Save .lsplayer",
+      "add": "Add to tryouts",
+      "addF": "Add to tryouts",
+      "country": "Country",
+      "style": "Style",
+      "styles": {
+        "calm": "Patient",
+        "balanced": "Balanced",
+        "aggressive": "Aggressive"
+      },
+      "guns": {
+        "ak47": "AK-47",
+        "m4a1": "M4A1",
+        "awp": "AWP",
+        "mp5": "MP5",
+        "galil": "Galil",
+        "famas": "FAMAS",
+        "deagle": "Desert Eagle"
+      },
+      "used": "of {{cap}} points used (his ceiling)",
+      "usedCustom": "points (no cap in a Custom world)",
+      "capTag": "{{div}} division cap: {{cap}}",
+      "capCustom": "Custom world: no cap",
+      "full": "full {{n}}",
+      "maxCustom": "max {{n}}",
+      "note": "The cap rises with promotions, cup wins and LAN results, up to {{full}}. Imported players over the cap are scaled down to it.",
+      "noteCustom": "Any skills up to {{max}} each. Imported .lsplayer and .lsroster files keep their numbers.",
+      "ceilingOf": "{{skill}}: his ceiling",
+      "now": "Now",
+      "ceiling": "Ceiling you set",
+      "grow": "About a season and a half to reach it.",
+      "legendCustom": "He starts at these numbers: nothing to grow into in a Custom world.",
+      "over_one": "{{count}} point over the cap of {{cap}}: lower a skill to add him.",
+      "over_other": "{{count}} points over the cap of {{cap}}: lower a skill to add him.",
+      "needName": "Give him a name (two letters at least) to save or add him.",
+      "fair": "Fair play",
+      "fair1": "An unknown who crushes everyone gets noticed: rivals may accuse him, and admins ask for demos.",
+      "fair2": "Want no limits? Start a Custom world career (marked Custom, out of the Hall of Fame).",
+      "fair1Custom": "This is a Custom world career: no limits, marked Custom, out of the Hall of Fame.",
+      "fair2Custom": "Rivals here play by the same numbers as always; your made players don't."
+    },
+    "nc": {
+      "living": "Living world",
+      "presets": {
+        "focused": "Core only.",
+        "standard": "Light extras. Default.",
+        "full": "Everything."
+      },
+      "livingNote": "Change it any time in Settings, feature by feature.",
+      "custom": "Custom world",
+      "badge": "CUSTOM",
+      "customText": "A sandbox: make players without a points cap, import any roster as is. The career is marked Custom, stays out of the Hall of Fame and the ratings index, and can't be Hardcore.",
+      "noHardcore": "Not with a Custom world.",
+      "withCustom": "With Custom world on",
+      "c1": "Make a player: any skills up to 95 each, no cap.",
+      "c2": "Imported .lsplayer and .lsroster files keep their numbers.",
+      "c3": "A bigger roster than eight, and the logo on your players without buying jerseys.",
+      "c4": "No Hall of Fame entry, no ratings index, no Hardcore.",
+      "c5": "Everything else plays the same: the league, the people, the story."
+    }
+  }
 }
