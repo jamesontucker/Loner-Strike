@@ -94,6 +94,11 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
     },
   };
 }
+// (inside the open career, as after Continue: the Careers start page has its own tests)
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
+});
+
 const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopped", "after-scrim", "answered", "after-match", "league", "own-new", "own-tryouts", "season-end", "next-season", "worlds-invited", "worlds-veto", "relaxed-lost", "hardcore-warn", "dead", "realtime", "realtime-open", "realtime-noshow", "kicked", "takeover", "role", "practice", "finale", "calling"].map((n) => [n, fixture(n)]));
 
 test("first time: start a career, then the week", async ({ page }) => {
@@ -166,7 +171,7 @@ test("after the scrim: the Locker room waits, the answers go back", async ({ pag
   expect(c.posts[0][1]).toEqual({ event: expect.any(Number), choice: 0 });
   // all answered: no choices left anywhere, and the match can be played
   await expect(page.locator(".career-irc-choice")).toHaveCount(0);
-  await tab(page, "This week").click();
+  await tab(page, "Week").click();
   await expect(page.locator(".career-night").nth(1).getByRole("button", { name: "Play it in the game" })).toBeEnabled();
   expect(errors).toEqual([]);
 });
@@ -757,7 +762,7 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   await expect(page.locator(".career-hero")).toContainText(/You went where your caller sent you in \d+ of \d+ rounds/);
   await expect(page.locator(".career-hero")).toContainText("2 suggestions, 1 taken.");
   await expect(page.locator(".career-hero")).toContainText("You overruled him once.");
-  await tab(page, "This week").click();
+  await tab(page, "Week").click();
   await panel.getByRole("radio", { name: /^Manager-coach/ }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/role", { kind: "coach" }]);

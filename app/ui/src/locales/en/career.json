@@ -45,15 +45,30 @@
     "exportRoster": "Export your clan as a roster",
     "exported": "Saved your clan as a roster file.",
     "exportCareer": "Export this career",
-    "exportedCareer": "Saved the career as one file. Recordings stay on this computer."
+    "exportedCareer": "Saved the career as one file. Recordings stay on this computer.",
+    "switchCareer": "Switch career",
+    "close": "Close",
+    "ord_ordinal_one": "{{n}}st",
+    "ord_ordinal_two": "{{n}}nd",
+    "ord_ordinal_few": "{{n}}rd",
+    "ord_ordinal_other": "{{n}}th",
+    "ofIn_one": "of {{count}} in {{division}}",
+    "ofIn_other": "of {{count}} in {{division}}"
   },
   "tabs": {
     "label": "Career",
-    "week": "This week",
+    "week": "Week",
     "locker": "Locker room",
-    "result": "Last result",
+    "result": "Result",
     "league": "League",
-    "tryouts": "Tryouts"
+    "tryouts": "Tryouts",
+    "team": "Team",
+    "practice": "Practice",
+    "scouting": "Scouting",
+    "clan": "Clan",
+    "overlay": "Overlay",
+    "settings": "Settings",
+    "backWeek": "The week"
   },
   "night": {
     "scrim": "Scrim",
@@ -1456,5 +1471,9 @@
     "clutchOurs": "{{who}} won a 1v{{vs}} for us.",
     "ended": "It ended: {{why}}.",
     "notThere": "You weren't where the caller sent you ({{place}})."
+  },
+  "careers": {
+    "continue": "Continue",
+    "open": "Open"
   }
 }

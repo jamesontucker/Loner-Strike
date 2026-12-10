@@ -30,7 +30,7 @@ export type Player = {
   left?: { season: string; year: number; why: string };
   grudge?: { clan: string; site: number | null; season: string; year: number };
 };
-export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[] };
+export type Clan = { id: string; name: string; tag: string; region: string; tagStyle?: string; colors?: string[]; /** the Clan tab's crest (art.tsx Logo) */ logo?: unknown };
 export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };
 export type Round = { w: number; side: string; why: string; clutch: string; vs: number; buy?: [number, number]; you?: [number, string] | null; plans?: string[]; rec?: number[] };
 export type Kill = { round: number; t: number; by: string; of: string; at: [number, number, number]; fell: [number, number, number]; hs: boolean; gun: string };
