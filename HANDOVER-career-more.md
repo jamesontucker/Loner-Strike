@@ -107,5 +107,5 @@ When exposing data for cards, keep the field names from `app/ui/src/share/cards.
 - irc: lines[{time, nick, text, kind}]
 - also roster, looks, story, season, promotion, lan_trophy, hall_of_fame
 Clans go in as {name, tag, colors[3 #rrggbb]}, with an optional images.crest (base64 PNG).
-Privacy (share/privacy.rs) drops fields named ip, steamid, email, password, token, webhook, account, port (and similar) at any depth. Don't use those names for game data (e.g. the server block on the clan site: use "addr"? no, that's dropped too only if it looks like an IP; keep it out of cards).
+Privacy (share/privacy.rs) drops fields named ip, steamid, email, password, token, webhook, account, port (and similar) at any depth. Don't use those names for game data. Keep the clan site's server block out of cards: text that looks like an IP is hidden anyway.
 Nothing posts automatically. Discord posting goes through the user's own webhook and asks first; for MCP it's Policy::Ask.
