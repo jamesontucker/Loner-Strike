@@ -74,7 +74,7 @@ export const postText = (key: string, args: Record<string, unknown>) => tr(`care
 export function ClanLink({ c, id, openTab, children }: { c: CareerData; id: string; openTab: TabProps["openTab"]; children?: ReactNode }) {
   const name = id === c.clan.id ? c.clan.name : c.others.find((o) => o.id === id)?.name ?? id;
   return (
-    <button type="button" className="lgm-clan" data-clan-link={id} onClick={() => openMore(openTab as never, id === c.clan.id ? "m-site" : "m-rivalsite", id === c.clan.id ? "" : id)}>
+    <button type="button" className="lg-clan" data-clan-link={id} onClick={() => openMore(openTab as never, id === c.clan.id ? "m-site" : "m-rivalsite", id === c.clan.id ? "" : id)}>
       {children ?? name}
     </button>
   );

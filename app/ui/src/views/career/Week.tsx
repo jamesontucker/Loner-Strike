@@ -158,7 +158,6 @@ function NightBlock({ n, view, isNext, setView, openTab }: { n: Night; view: Vie
   return (
     <div className={`career-night wk-night ${n.state}${isNext ? " next" : ""}`} aria-label={`${nightKind(t, n)} ${t("night.vs", { clan: vs?.name ?? n.vs })}`}>
       <span className={`wk-kind ${n.kind}`}>{n.practice ? t(n.kind === "dryrun" ? "night.dryrun" : "week2.practiceMatch") : nightKind(t, n)}</span>
-      <MoreNightLine n={n} view={view} setView={setView} />
       <div className="wk-dop">
         {vs && <Crest clan={vs} size={40} />}
         <span>
@@ -166,6 +165,7 @@ function NightBlock({ n, view, isNext, setView, openTab }: { n: Night; view: Vie
           <small className="wk-dim">{timeText ? t("week2.mapAt", { map: n.map, time: timeText }) : n.map}</small>
         </span>
       </div>
+      <MoreNightLine n={n} view={view} setView={setView} />
       {n.state === "done" && r && (
         <>
           <button type="button" className={`wk-res ${outcomeOf(r) === "won" ? "ok" : outcomeOf(r) === "lost" ? "bad" : ""}`} title={t("night.seeResult")} onClick={() => goTo(openTab, "result", n.id)}>

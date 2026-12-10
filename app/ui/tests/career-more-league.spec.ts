@@ -44,6 +44,9 @@ function claim(v: any) {
     hasDemo: true,
     past: [{ who: "leek", name: "Leek", by: "sr", night: "w0", week: 284, sent: true, state: "decided", verdict: "cleared" }],
   };
+  // (the view's career.events can come back as the Living world's events settings: the flattened
+  // career extra "events" shares the name; reported. The questions list is rebuilt here.)
+  if (!Array.isArray(v.career.events)) v.career.events = [];
   v.career.events.push({ id: "claimDemo", who: "celery", chan: "#clan", night: "w4", args: { vs: "Ctrl Alt Defeat", name: "Nap" }, answer: null });
   v.more.open.push({ id: "claimDemo", who: "celery", default: 0, choices: 2 });
   v.career.nights.find((n: any) => n.id === "w4").result.recording = "career-w4.dem";
@@ -182,7 +185,7 @@ test("cup: the bracket with your round on the Week", async ({ page }) => {
   await expect(page.locator('[data-round="2"] .lg-mt2').first()).toContainText("Your night");
   await check(page, "cup", errors);
   await page.locator(".career-tabs").getByRole("tab", { name: "Week" }).click();
-  await expect(page.locator(".wk-day.lg-cup").first()).toContainText("Cup semifinal");
+  await expect(page.locator(`.wk-day.lg-cup:has([aria-label^="Cup semifinal"])`)).toContainText("Sunday Frag Cup");
   await check(page, "cup-week", errors);
 });
 
@@ -219,7 +222,7 @@ test("week: the Rest button on the rest night's card", async ({ page }) => {
 });
 
 test("week: Real time has no Rest button", async ({ page }) => {
-  const c = moreCareer("more-full", (v) => (rest(v), (v.clock.pace = "realtime"), (v.more.rest.clock = true)));
+  const c = moreCareer("more-full", (v) => (rest(v), (v.clock.pace = "realtime"), (v.more.rest.clock = true), (v.career.nights.find((n: any) => n.id === "w6").at = v.clock.now + 2 * 86400)));
   const { errors } = await openMore(page, c, "week");
   await expect(page.locator('[data-rest="r6"]')).toContainText("passes on the clock");
   await expect(page.locator('[data-rest="r6"] button')).toHaveCount(0);
