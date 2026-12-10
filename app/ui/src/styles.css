@@ -2258,3 +2258,13 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .now-mode-what p { margin: 2px 0 0; font-size: 14px; }
 section > .bot-talk.quiet + .section-head { margin-top: 16px; }
 @media (max-width: 640px) { .start-grid, .start-rules-fields { grid-template-columns: minmax(0, 1fr); } .start h1 { font-size: 28px; } }
+
+/* Bots > Habits: the bot spray pool (BotSprays.tsx) */
+.bot-sprays { margin-top: 12px; }
+.bot-sprays h4 { margin: 0 0 4px; }
+.bot-spray-grid { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.bot-spray { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; background: var(--panel-2); border: 1px solid var(--line); min-width: 0; }
+.bot-spray.off img, .bot-spray.off .bot-spray-name { opacity: 0.45; }
+.bot-spray img, .bot-spray-none { width: 64px; height: 64px; image-rendering: pixelated; background: repeating-conic-gradient(#5b5a52 0% 25%, #6a695f 0% 50%) 50% / 16px 16px; }
+.bot-spray-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bot-spray-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }

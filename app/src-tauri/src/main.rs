@@ -58,6 +58,7 @@ pub mod editor;
 mod tools;
 mod navpack;
 mod servercontent;
+mod botsprays;
 mod servers;
 mod webstatus;
 mod welcome;

@@ -327,6 +327,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
         .merge(crate::smartchat::linux::routes())
         .merge(crate::webstatus::routes())
         .merge(crate::servercontent::routes())
+        .merge(crate::botsprays::routes())
         .merge(crate::welcome::routes())
         .merge(crate::extras::routes())
         .merge(crate::modevote::routes())
