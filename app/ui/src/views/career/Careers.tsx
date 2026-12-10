@@ -1,26 +1,410 @@
 // Careers, the start page (mockup v5 01-careers, 02-careers-first-time): Continue the last
-// career, your other careers, New career, import a career file, the Hall of Fame and graveyard.
-import { useT } from "../../i18n";
-import { BusyButton, SectionHead } from "../../ui";
-import { FilePick, HallOfFame } from "./parts";
-import type { Summary, View } from "./types";
+// career, your other careers with Open and More, New career, import a career file, the Hall of
+// Fame and graveyard with a memorial. With no career yet: the first-time hero and Quick start.
+import { useEffect, useState } from "react";
+import { getJson, postJson, useActions } from "../../api";
+import { fmtDate, fmtFixed, Trans, useT, type T } from "../../i18n";
+import { Menu } from "../../menu";
+import { BusyButton, useConfirm, useToast } from "../../ui";
+import { Crest } from "./art";
+import { Term } from "./glossary";
+import { Portrait } from "./models";
+import { FilePick, saveFile } from "./parts";
+import { failed, type Fail, type Memorial, type Moment, type Summary, type View } from "./types";
+import "./rooms.css";
 
-export default function Careers({ list, current, open, create, importCareer, importing }: { list: Summary[]; current: string; view: View | null; open: (id: string) => void; create: () => void; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
+type HallEntry = Memorial & { clan?: string; career?: string };
+
+/** a size on disk: "420 MB", "1.8 GB" */
+export function diskSize(mb: number) {
+  return mb >= 1000 ? `${fmtFixed(mb / 1024, 1)} GB` : `${Math.round(mb)} MB`;
+}
+
+/** "tonight, 9:52 pm", "Sunday, 9:14 pm", "three weeks ago" */
+function lastPlayed(at: number, t: T) {
+  if (!at) return "";
+  const d = new Date(at * 1000);
+  const now = new Date();
+  const time = fmtDate(d, { hour: "numeric", minute: "2-digit" });
+  const days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86400000);
+  if (days <= 0) return t(d.getHours() >= 18 ? "rooms.careers.today" : "rooms.careers.todayDay", { time });
+  if (days === 1) return t("rooms.careers.yesterday", { time });
+  if (days < 7) return t("rooms.careers.daysAgo", { day: fmtDate(d, { weekday: "long" }), time });
+  if (days < 28) return t("rooms.careers.weeksAgo", { count: Math.floor(days / 7) });
+  return fmtDate(d, { month: "long", day: "numeric" });
+}
+
+export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const [hall, setHall] = useState<HallEntry[] | null>(null);
+  useEffect(() => {
+    getJson<{ hall: HallEntry[] }>("/api/career/hall").then((r) => setHall(Array.isArray(r?.hall) ? r.hall : [])).catch(() => setHall([]));
+  }, []);
+  const alive = list.filter((s) => !s.dead);
+  const fallen = list.filter((s) => s.dead);
+  const cur = alive.find((s) => s.id === current) ?? alive[0];
+  const rest = alive.filter((s) => s !== cur);
+  const total = alive.reduce((n, s) => n + (s.card?.mb ?? 0), 0);
+  const graveyard = <Graveyard hall={hall ?? []} fallen={fallen} open={open} />;
+
+  if (!cur) {
+    return (
+      <div className="career rooms-start">
+        <section className="rooms-first">
+          <div>
+            <span className="rooms-kicker">{t("rooms.careers.firstKicker")}</span>
+            <h1>{t("rooms.careers.firstTitle")}</h1>
+            <ul className="rooms-why">
+              <li><b>{t("rooms.careers.why1b")}</b> {t("rooms.careers.why1")}</li>
+              <li><b>{t("rooms.careers.why2b")}</b> <Trans t={t} k="rooms.careers.why2" components={{ 0: <Term k="scrim" /> }} /></li>
+              <li><b>{t("rooms.careers.why3b")}</b> {t("rooms.careers.why3")}</li>
+            </ul>
+            <div className="rooms-first-go">
+              <button type="button" className="btn primary rooms-xl" onClick={create}>{t("rooms.careers.startFirst")}</button>
+              {quick && (
+                <BusyButton className="btn rooms-quick" busy={!!starting} label={<>{t("rooms.careers.quick")}<small>{t("rooms.careers.quickSub")}</small></>} busyLabel={t("first.starting")} onClick={quick} />
+              )}
+            </div>
+            <p className="rooms-dim rooms-small">
+              <Trans t={t} k="rooms.careers.newWords" components={{ 0: <Term k="lo3" />, 1: <Term k="ringer" /> }} />
+            </p>
+          </div>
+          <div className="rooms-first-art" aria-hidden="true">
+            <Portrait id="first-t" name="" game="cstrike" size={220} className="rooms-first-man" />
+            <Portrait id="first-ct" name="" game="cstrike" size={190} className="rooms-first-man two" />
+          </div>
+        </section>
+        <section className="rooms-box rooms-empty">
+          <h3>{t("rooms.careers.noneTitle")}</h3>
+          <p className="rooms-dim rooms-small">
+            <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onText={importCareer} /> }} />
+          </p>
+        </section>
+        {(fallen.length > 0 || (hall?.length ?? 0) > 0) && graveyard}
+      </div>
+    );
+  }
+
+  return (
+    <div className="career rooms-start">
+      <header className="rooms-hdr">
+        <div>
+          <h1>{t("rooms.careers.title")}</h1>
+          <p className="rooms-dim">{t("rooms.careers.sub")}</p>
+        </div>
+        <div className="rooms-row">
+          <FilePick label={t("rooms.careers.import")} accept=".lscareer,.json" disabled={importing} onText={importCareer} />
+          <BusyButton className="btn primary rooms-go" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
+        </div>
+      </header>
+      <ContinueCard s={cur} view={view?.career.id === cur.id ? view : null} open={open} reload={reload} onDeleted={onDeleted} setView={setView} />
+      {rest.length > 0 && (
+        <>
+          <h2 className="rooms-subh">{t("rooms.careers.other")} <span className="rooms-dim">{rest.length}</span></h2>
+          <section className="rooms-cars">
+            {rest.map((s) => <CareerRow key={s.id} s={s} total={total} open={open} reload={reload} onDeleted={onDeleted} />)}
+          </section>
+        </>
+      )}
+      {(fallen.length > 0 || (hall?.length ?? 0) > 0) && graveyard}
+    </div>
+  );
+}
+
+const gameName = (g: string, t: (k: string) => string) => t(`rooms.careers.games.${g === "czero" ? "czero" : "cstrike"}`);
+
+/** Relaxed / Standard / Hardcore, Own pace / Real time, and what was lost */
+function Badges({ s }: { s: Summary }) {
+  const { t } = useT("career");
+  const level = s.consequences ?? "standard";
+  const pace = s.pace === "realtime" ? "realtime" : "own";
+  return (
+    <div className="rooms-bdgs">
+      <span className={`rooms-bdg ${level}`}>{t(`rooms.careers.badges.${level}`)}</span>
+      <span className={`rooms-bdg ${pace}`}>{t(`rooms.careers.badges.${pace}`)}</span>
+      {level === "hardcore" && pace === "realtime" && <span className="rooms-bdg ultimate">{t("rooms.careers.badges.ultimate")}</span>}
+      {s.badgeLost && <span className="rooms-bdg gone">{t("rooms.careers.badges.wasHardcore")}</span>}
+    </div>
+  );
+}
+
+/** "CS 1.6, Dial Tone League (North America), Open league. Spring 2004, week 5." */
+function LeagueLine({ s, long }: { s: Summary; long?: boolean }) {
+  const { t } = useT("career");
+  const k = s.card;
+  const when = t("header.when", { season: t(`seasons.${s.season || "spring"}`), year: s.year, week: s.week });
+  if (!k?.league) return <>{t("rooms.careers.noLeague", { game: gameName(s.game, t), when })}</>;
+  const vars = { game: gameName(s.game, t), league: k.league.name, region: t(`regions.${k.region || "us"}`), division: t(`ladder.divisions.${k.league.division}`), when };
+  if (!long) return <>{t("rooms.careers.leagueLineShort", vars)}{k.takeover ? `. ${t("rooms.careers.tookOver")}` : ""}</>;
+  return <Trans t={t} k="rooms.careers.leagueLine" vars={vars} components={{ 0: <Term k="open" /> }} />;
+}
+
+/** "Captain, Anchor. A bot calls." */
+function roleLine(s: Summary, t: T) {
+  const r = s.card?.role;
+  if (!r) return "";
+  const who = r.caller === "you" ? t("rooms.careers.callsYou") : t("rooms.careers.callsBot", { name: r.caller });
+  return r.kind === "coach" ? `${t("rooms.careers.role.coach")}. ${who}` : `${t("rooms.careers.role.player")}, ${t(`lineup.pos.${r.pos}`)}. ${who}`;
+}
+
+/** "3 won, 1 lost, 2nd" */
+function recordLine(s: Summary, t: T) {
+  const place = s.card?.place;
+  return place ? t("rooms.careers.placeLine", { won: s.wins, lost: s.losses, place: t("header.ord", { count: place, ordinal: true, n: place }) }) : t("rooms.careers.recordLine", { won: s.wins, lost: s.losses });
+}
+
+/** What's up next: the next two nights */
+function UpNext({ s }: { s: Summary }) {
+  const { t } = useT("career");
+  const next = s.card?.next ?? [];
+  const line = (n: NonNullable<Summary["card"]>["next"][number]) => {
+    const d = n.at ? new Date(n.at * 1000) : null;
+    const day = d ? fmtDate(d, { weekday: "long" }) : "";
+    const at = d ? `, ${fmtDate(d, { hour: "numeric", minute: "2-digit" })}` : "";
+    return <Trans t={t} k={`rooms.careers.nightLine.${n.kind}`} vars={{ day, vs: n.vs, at }} components={{ 0: <Term k="scrim" /> }} />;
+  };
+  const label = (n: NonNullable<Summary["card"]>["next"][number], i: number) => (i === 0 ? t("rooms.careers.upNext") : n.at ? fmtDate(new Date(n.at * 1000), { weekday: "long" }) : t("rooms.careers.thenNight"));
+  const waiting = s.card?.waiting ?? 0;
+  return (
+    <ul className="rooms-upn">
+      {next.map((n, i) => (
+        <li key={i}><b>{label(n, i)}</b> <span>{line(n)}</span></li>
+      ))}
+      <li>
+        <b>{t("rooms.careers.lockerRoom")}</b>{" "}
+        {waiting > 0 ? (
+          <span><span className="rooms-cnt" title={t("rooms.careers.waitingTip")}>{waiting}</span> {t("rooms.careers.waiting")}</span>
+        ) : (
+          <span className="rooms-dim">{t("rooms.careers.nobodyWaiting")}</span>
+        )}
+      </li>
+    </ul>
+  );
+}
+
+function ContinueCard({ s, view, open, reload, onDeleted, setView }: { s: Summary; view: View | null; open: (id: string) => void; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
   const { t } = useT("career");
   return (
-    <div className="stack career career-start">
-      <SectionHead title={t("title")} note={t("subtitle")}>
-        <FilePick label={t("first.import")} accept=".lscareer,.json" disabled={importing} onText={importCareer} />
-        <BusyButton className="btn primary" busy={importing} label={t("header.newCareer")} busyLabel={t("first.starting")} onClick={create} />
-      </SectionHead>
-      {list.map((s) => (
-        <article key={s.id} className={`panel career-card${s.id === current ? " current" : ""}`}>
-          <h2>{s.clan}</h2>
-          <p>{t("header.when", { season: t(`seasons.${s.season || "spring"}`), year: s.year, week: s.week })}</p>
-          <button type="button" className={s.id === current ? "btn primary" : "btn"} onClick={() => open(s.id)}>{s.id === current ? t("careers.continue") : t("careers.open")}</button>
-        </article>
-      ))}
-      <HallOfFame />
-    </div>
+    <article className="rooms-box rooms-hero" aria-label={s.clan}>
+      <div className="rooms-hlg"><Crest clan={{ id: s.id, name: s.clan, tag: s.tag }} size={132} /></div>
+      <div className="rooms-hmain">
+        {s.played > 0 && <span className="rooms-kicker">{t("rooms.careers.lastPlayed", { when: lastPlayed(s.played, t) })}</span>}
+        <h2>{s.clan}</h2>
+        <p className="rooms-dim"><LeagueLine s={s} long /></p>
+        <Badges s={s} />
+        <UpNext s={s} />
+      </div>
+      <div className="rooms-hact">
+        <button type="button" className="btn primary rooms-xl" onClick={() => open(s.id)}>{t("rooms.careers.continue")}</button>
+        <dl className="rooms-mini">
+          <div><dt>{t("rooms.careers.record")}</dt><dd>{recordLine(s, t)}</dd></div>
+          <div><dt>{t("rooms.careers.you")}</dt><dd>{roleLine(s, t)}</dd></div>
+          <div><dt>{t("rooms.careers.onDisk")}</dt><dd>{diskSize(s.card?.mb ?? 0)}</dd></div>
+        </dl>
+        <CareerMore s={s} view={view} current reload={reload} onDeleted={onDeleted} setView={setView} />
+      </div>
+    </article>
+  );
+}
+
+function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: number; open: (id: string) => void; reload: () => void; onDeleted: (id: string) => void }) {
+  const { t } = useT("career");
+  const k = s.card;
+  const warn = k?.warnings?.[0];
+  const pct = total > 0 ? Math.round(((k?.mb ?? 0) / total) * 100) : 0;
+  return (
+    <article className="rooms-box rooms-car" aria-label={s.clan}>
+      <div className="rooms-clg"><Crest clan={{ id: s.id, name: s.clan, tag: s.tag }} size={64} /></div>
+      <div className="rooms-cmain">
+        <h3>{s.clan}</h3>
+        <p className="rooms-dim rooms-small"><LeagueLine s={s} /></p>
+        <Badges s={s} />
+        {warn && <p className="rooms-warn rooms-small">{t(`warnings.${warn.key}.title`)} {t(`warnings.${warn.key}.text`, warn.args as Record<string, string | number>)}</p>}
+      </div>
+      <dl className="rooms-cfacts">
+        <div><dt>{t("rooms.careers.season")}</dt><dd>{t(`seasons.${s.season || "spring"}`)} {s.year}{k?.since && <small>{t("rooms.careers.since", { season: t(`seasons.${k.since.season || "spring"}`), year: k.since.year })}</small>}</dd></div>
+        <div><dt>{t("rooms.careers.record")}</dt><dd>{t("rooms.careers.recordLine", { won: s.wins, lost: s.losses })}{k?.place ? <small>{t("header.ord", { count: k.place, ordinal: true, n: k.place })}{k.clans ? ` / ${k.clans}` : ""}</small> : null}</dd></div>
+        <div><dt>{t("rooms.careers.you")}</dt><dd>{roleLine(s, t)}</dd></div>
+        <div><dt>{t("rooms.careers.lastPlayedShort")}</dt><dd>{lastPlayed(s.played, t)}</dd></div>
+        <div><dt>{t("rooms.careers.onDisk")}</dt><dd>{diskSize(k?.mb ?? 0)}<small>{t("rooms.careers.share", { pct })}</small></dd></div>
+      </dl>
+      <div className="rooms-cact">
+        <button type="button" className="btn" onClick={() => open(s.id)}>{t("rooms.careers.open")}</button>
+        <CareerMore s={s} reload={reload} onDeleted={onDeleted} />
+      </div>
+    </article>
+  );
+}
+
+/** A career's More menu: what the old career header's menu did (export, roster, easing the
+ *  consequences, Real time to your own pace, the Hardcore transfer, the world code, delete) */
+export function CareerMore({ s, view, current, reload, onDeleted, setView }: { s: Summary; view?: View | null; current?: boolean; reload: () => void; onDeleted: (id: string) => void; setView?: (v: View) => void }) {
+  const { t } = useT("career");
+  const ask = useConfirm();
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const id = encodeURIComponent(s.id);
+  const file = s.tag.replace(/[^A-Za-z0-9_-]/g, "");
+  // (the open career: what its page has, the freshest)
+  const level = view?.consequences?.level ?? s.consequences ?? "standard";
+  const live = view ? !view.consequences?.dead && !view.consequences?.moved : !s.dead && !s.moved;
+  const moved = view ? !!view.consequences?.moved : s.moved;
+  const realtime = view?.clock ? view.clock.pace === "realtime" : s.pace === "realtime";
+  const seed = view?.seed ?? s.card?.seed;
+  /** a changed career: this page's view when it's the open one, the list always */
+  const changed = (v: View) => (current && setView ? setView(v) : reload());
+  const exportCareer = async () => {
+    const r = await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/export`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+    if (failed(r)) return toast(r.error, true);
+    saveFile(`${file || "career"}-${s.season}${s.year}.lscareer`, r);
+    toast(t("header.exportedCareer"));
+  };
+  const exportRoster = async () => {
+    const r = await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/roster`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+    if (failed(r)) return toast(r.error, true);
+    saveFile(`${file || "clan"}.lsroster`, r);
+    toast(t("header.exported"));
+  };
+  const ease = async (to: string) => {
+    if (!(await ask(t(level === "hardcore" ? "fate.easeHardcoreAsk" : "fate.easeAsk", { level: t(`fate.levels.${to}.name`) }), { ok: t("fate.easeOk", { level: t(`fate.levels.${to}.name`) }), danger: level === "hardcore" }))) return;
+    await run(`career:fate:${s.id}`, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${id}/consequences`, { level: to }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("fate.eased", { level: t(`fate.levels.${to}.name`) }));
+      changed(r);
+    }, t("night.saving"));
+  };
+  const toOwn = async () => {
+    if (!(await ask(t("clock.toOwnAsk"), { ok: t("clock.toOwn"), danger: true }))) return;
+    await run(`career:pace:${s.id}`, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${id}/pace`, { what: "own" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("clock.toOwnDone"));
+      changed(r);
+    }, t("night.saving"));
+  };
+  const transfer = async () => {
+    if (!(await ask(t("fate.transferAsk"), { ok: t("fate.transferOk"), danger: true }))) return;
+    await run(`career:transfer:${s.id}`, async () => {
+      const r = await postJson<{ ok: true; file: unknown } | Fail>(`/api/career/${id}/transfer`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      saveFile(`${file || "career"}-transfer.lscareer`, r.file);
+      toast(t("fate.transferred"));
+      reload();
+    }, t("fate.transferring"));
+  };
+  const remove = async () => {
+    if (!(await ask(t("header.deleteAsk", { name: s.clan }), { ok: t("header.deleteOk"), danger: true }))) return;
+    await run(`career:delete:${s.id}`, async () => {
+      const r = await postJson<{ ok: boolean; error?: string }>(`/api/career/${id}/delete`).catch(() => ({ ok: false, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("header.deleted"));
+      onDeleted(s.id);
+    }, t("header.deleting"));
+  };
+  return (
+    <Menu
+      label={t("rooms.careers.more")}
+      ariaLabel={t("rooms.careers.moreOf", { name: s.clan })}
+      className="btn rooms-more"
+      items={[
+        ...(live ? (["relaxed", "standard"] as const).filter((l) => l !== level && !(level === "relaxed" && l === "standard")).map((l) => ({ label: t("fate.easeTo", { level: t(`fate.levels.${l}.name`) }), on: () => void ease(l), busy: busy(`career:fate:${s.id}`), busyLabel: t("night.saving") })) : []),
+        ...(live && realtime ? [{ label: t("clock.toOwn"), on: () => void toOwn(), busy: busy(`career:pace:${s.id}`), busyLabel: t("night.saving") }] : []),
+        ...(live ? [{ label: t("header.exportRoster"), on: () => void exportRoster() }] : []),
+        ...(seed ? [{ label: t("era.copyCode", { code: seed }), on: () => void navigator.clipboard?.writeText(seed).then(() => toast(t("era.copied")), () => toast(seed)) }] : []),
+        ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
+        { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy(`career:delete:${s.id}`), busyLabel: t("header.deleting") },
+      ]}
+    />
+  );
+}
+
+/** The Hall of Fame and graveyard: every Hardcore clan that died and every career that saw the
+ *  era out (era.rs hall), the dead careers still on this computer, the best moments, and one
+ *  memorial at a time */
+function Graveyard({ hall, fallen, open }: { hall: HallEntry[]; fallen: Summary[]; open: (id: string) => void }) {
+  const { t } = useT("career");
+  // the dead careers the hall doesn't have yet (an older save)
+  const extra: HallEntry[] = fallen
+    .filter((s) => !hall.some((h) => h.career === s.id && h.how !== "finale"))
+    .map((s) => ({ how: s.dead?.how ?? "broke", at: 0, season: s.dead?.season ?? s.season, year: s.dead?.year ?? s.year, division: s.card?.league?.division ?? "open", place: 0, clans: 0, seasons: 1, won: s.wins, lost: s.losses, titles: 0, best: null, players: [], moments: [], fund: 0, clan: s.clan, career: s.id }));
+  const all = [...hall.filter((h) => h.how !== "finale"), ...extra, ...hall.filter((h) => h.how === "finale")];
+  const [pick, setPick] = useState(0);
+  const sel = all[Math.min(pick, all.length - 1)];
+  const moments = hall.flatMap((h) => h.moments.map((m) => ({ m, h }))).slice(0, 5);
+  const moment = (x: Moment) => t(`fate.moments.${x.key}`, { ...x, who: x.who === "you" ? t("lineup.you") : x.who });
+  const ended = (h: HallEntry) => (h.how === "finale" ? t("rooms.careers.sawEra") : t(`fate.how.${h.how}.short`));
+  return (
+    <section className="rooms-grave career-graveyard">
+      <div className="rooms-gl">
+        <h2>{t("rooms.careers.graveTitle")}</h2>
+        <p className="rooms-small rooms-dim">{t("rooms.careers.graveNote")}</p>
+        <ul className="rooms-stones">
+          {all.map((h, i) => (
+            <li key={`${h.career}-${h.how}-${i}`}>
+              <button type="button" className={`rooms-stone career-grave${h.how === "finale" ? " legacy" : ""}`} aria-pressed={sel === h} onClick={() => setPick(i)}>
+                <Crest clan={{ name: h.clan ?? "?" }} size={54} className={h.how === "finale" ? "" : "rooms-gs"} />
+                <span>
+                  <b>{h.clan}</b>
+                  <small>{t("fate.ended", { season: t(`seasons.${h.season || "spring"}`), year: h.year })}</small>
+                  <small className={h.how === "finale" ? "rooms-ok" : "rooms-bad"}>{ended(h)}</small>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {moments.length > 0 && (
+          <>
+            <h3 className="rooms-hof-title">{t("rooms.careers.hofTitle")}</h3>
+            <ol className="rooms-hof rooms-small">
+              {moments.map(({ m, h }, i) => (
+                <li key={i}><span className="rooms-pin">{i + 1}</span><span>{moment(m)}<small className="rooms-dim">{h.clan}, {t(`seasons.${h.season || "spring"}`)} {h.year}</small></span></li>
+              ))}
+            </ol>
+          </>
+        )}
+      </div>
+      {sel && <MemorialCard h={sel} open={fallen.some((s) => s.id === sel.career) ? () => open(sel.career!) : undefined} moment={moment} />}
+    </section>
+  );
+}
+
+function MemorialCard({ h, open, moment }: { h: HallEntry; open?: () => void; moment: (m: Moment) => string }) {
+  const { t } = useT("career");
+  const legacy = h.how === "finale";
+  return (
+    <article className="rooms-box rooms-memo">
+      <div className="rooms-mh">
+        <Crest clan={{ name: h.clan ?? "?" }} size={96} className={legacy ? "" : "rooms-gs"} />
+        <div>
+          <span className="rooms-small rooms-dim">{t(legacy ? "rooms.careers.legacyOf" : "rooms.careers.inMemory")}</span>
+          <h2>{h.clan}</h2>
+          <p>{t("rooms.careers.memLineShort", { season: t(`seasons.${h.season || "spring"}`), year: h.year, won: h.won, lost: h.lost })} {legacy ? t("era.legacyLine", { seasons: h.seasons, won: h.won, lost: h.lost, titles: h.titles, best: h.best ? t("fate.bestLine", { division: t(`ladder.divisions.${h.best.division}`), place: h.best.place }) : "-" }) : t("rooms.careers.badges.hardcore") + "."}</p>
+        </div>
+      </div>
+      <p className="rooms-how"><b>{legacy ? t("rooms.careers.sawEra") + "." : t("rooms.careers.howEnded")}</b> {legacy ? t("era.hallLegacy", { year: h.year }) : t(`fate.how.${h.how}.text`, { clan: h.clan ?? "", place: h.place, clans: h.clans })}</p>
+      <div className="rooms-mcols">
+        <div>
+          <h3>{t("rooms.careers.theFive")}</h3>
+          <ul className="rooms-five">
+            <li><Portrait id="you" name={t("lineup.you")} game="cstrike" size={48} className="rooms-gsb" /><span><b>{t("lineup.you")}</b></span></li>
+            {h.players.slice(0, 5).map((p) => (
+              <li key={p.id}><Portrait id={p.id} name={p.name} game="cstrike" size={48} className="rooms-gsb" /><span><b>{p.name}</b><small>{t(`lineup.pos.${p.pos}`)}</small></span></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>{t("rooms.careers.bestMoments")}</h3>
+          {h.moments.length ? (
+            <ul className="rooms-moments">
+              {h.moments.slice(0, 6).map((m, i) => <li key={i}><span className="rooms-pin">{i + 1}</span><span>{moment(m)}{m.map && <small className="rooms-dim">{m.map}</small>}</span></li>)}
+            </ul>
+          ) : (
+            <p className="rooms-dim rooms-small">{t("rooms.careers.noMoments")}</p>
+          )}
+          {open && <button type="button" className="btn rooms-memo-open" onClick={open}>{t("rooms.careers.openMemorial")}</button>}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -1475,5 +1475,371 @@
   "careers": {
     "continue": "Continue",
     "open": "Open"
+  },
+  "glossary": {
+    "scrim": {
+      "word": "scrim",
+      "text": "Scrim: a practice match against another clan. It doesn't count in the league."
+    },
+    "lo3": {
+      "word": "lo3",
+      "text": "lo3, “live on three”: the server restarts three times, then the match is live."
+    },
+    "ringer": {
+      "word": "ringer",
+      "text": "Ringer: a stand-in borrowed for one night when you're a player short."
+    },
+    "vent": {
+      "word": "Vent",
+      "text": "Vent: Ventrilo, the voice chat clans used in 2004."
+    },
+    "mr15": {
+      "word": "MR15",
+      "text": "MR15: a match is up to 30 rounds, 15 per side. First to 16 wins."
+    },
+    "open": {
+      "word": "Open",
+      "text": "Open is the bottom league. Win your division to go up: Open, Main, Premier, Invite."
+    },
+    "roster": {
+      "word": "roster lock",
+      "text": "Roster lock: after week 6 nobody new can join until the season ends."
+    },
+    "igl": {
+      "word": "In-game leader",
+      "text": "In-game leader (IGL): calls the plan each round and changes it mid-round. Any position can call."
+    },
+    "awp": {
+      "word": "AWP",
+      "text": "The AWP: the big sniper rifle. One shot, one kill, $4,750."
+    }
+  },
+  "rooms": {
+    "careers": {
+      "title": "Career",
+      "sub": "Run a Counter-Strike clan from 2004 to 2007. Pick up where you left off, or start a new career.",
+      "newCareer": "New career",
+      "import": "Import a career file",
+      "lastPlayed": "Last played {{when}}",
+      "leagueLine": "{{game}}, {{league}} ({{region}}), <0>{{division}}</0> league. {{when}}.",
+      "leagueLineShort": "{{game}}, {{league}} ({{region}}), {{division}}",
+      "noLeague": "{{game}}. {{when}}.",
+      "tookOver": "Took over an existing clan",
+      "upNext": "Up next",
+      "nightLine": {
+        "scrim": "{{day}} <0>scrim</0> vs {{vs}}{{at}}",
+        "match": "{{day}} league match vs {{vs}}{{at}}",
+        "tryout": "{{day}} tryout night{{at}}",
+        "lan": "{{day}} LAN vs {{vs}}{{at}}",
+        "dryrun": "{{day}} dry run{{at}}"
+      },
+      "nextNight": "Next",
+      "thenNight": "Then",
+      "lockerRoom": "Locker room",
+      "waiting": "waiting for your answer",
+      "waitingTip": "waiting for your answer",
+      "nobodyWaiting": "nobody waiting",
+      "continue": "Continue",
+      "open": "Open",
+      "record": "Record",
+      "recordLine": "{{won}} won, {{lost}} lost",
+      "placeLine": "{{won}} won, {{lost}} lost, {{place}}",
+      "you": "You",
+      "season": "Season",
+      "since": "since {{season}} {{year}}",
+      "lastPlayedShort": "Last played",
+      "onDisk": "On disk",
+      "share": "{{pct}}% of your recordings",
+      "other": "Your other careers",
+      "more": "More",
+      "role": {
+        "player": "Captain",
+        "coach": "Coach"
+      },
+      "callsYou": "You call.",
+      "callsBot": "{{name}} calls.",
+      "badges": {
+        "relaxed": "Relaxed",
+        "standard": "Standard",
+        "hardcore": "Hardcore",
+        "own": "Own pace",
+        "realtime": "Real time",
+        "ultimate": "The ultimate run",
+        "wasHardcore": "Was Hardcore",
+        "wasRealtime": "Was Real time",
+        "dead": "Fell"
+      },
+      "today": "tonight, {{time}}",
+      "yesterday": "yesterday, {{time}}",
+      "daysAgo": "{{day}}, {{time}}",
+      "weeksAgo_one": "a week ago",
+      "weeksAgo_other": "{{count}} weeks ago",
+      "graveTitle": "Hall of Fame and graveyard",
+      "graveNote": "Hardcore clans that died for good, and careers that saw the era out. Their memorial stays here, with the moments from the real recordings.",
+      "hofTitle": "Hall of Fame, all careers",
+      "inMemory": "In memory of",
+      "legacyOf": "The legacy of",
+      "memLine": "{{league}}, {{from}} to {{to}}. {{won}} won, {{lost}} lost. {{level}}.",
+      "memLineShort": "{{season}} {{year}}. {{won}} won, {{lost}} lost.",
+      "howEnded": "How it ended.",
+      "theFive": "The five",
+      "bestMoments": "Best moments",
+      "noMoments": "No moments saved.",
+      "sawEra": "Saw the era out",
+      "firstKicker": "New in Loner-Strike 2.0",
+      "firstTitle": "Run a 2004 Counter-Strike clan",
+      "why1b": "Real matches.",
+      "why1": "You and four bots against another clan, on a real server, every week. Or watch, or let the bots play it.",
+      "why2b": "Between matches.",
+      "why2": "<0>Scrims</0>, scouting, tryouts, and a coach who watched the recording.",
+      "why3b": "Drama.",
+      "why3": "Your clan chats in the Locker room, and they remember what you said.",
+      "startFirst": "Start your first career",
+      "quick": "Quick start",
+      "quickSub": "recommended settings, Basement Heroes",
+      "newWords": "New to 2004 Counter-Strike? Words with a dotted line explain themselves: tap <0>lo3</0> or <1>ringer</1>.",
+      "noneTitle": "No careers yet",
+      "noneText": "Each career is its own world: its own clans, players and rivalries. You can run several side by side. Got a career file from another computer? <0>Import it</0>.",
+      "menu": {
+        "rename": "Rename"
+      },
+      "games": {
+        "cstrike": "CS 1.6",
+        "czero": "Condition Zero"
+      },
+      "todayDay": "today, {{time}}",
+      "moreOf": "More for {{name}}",
+      "openMemorial": "Open its page"
+    },
+    "newc": {
+      "back": "Careers",
+      "title": "New career",
+      "sub": "Six choices, then you're in. The recommended ones are already picked.",
+      "world": "The world",
+      "worldText": "A fresh world from 2004: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
+      "seed": "World seed",
+      "seedNote": "(to share or replay a world)",
+      "fate": "Consequences",
+      "fateNote": "Can be made easier later, never harder.",
+      "recommended": "Recommended",
+      "fateShort": {
+        "relaxed": "Replay any match, save whenever. Nothing's permanent.",
+        "standard": "Every result counts. Your clan can sink, but never dies.",
+        "hardcore": "One life. Your clan can die for good."
+      },
+      "pace": "Pace",
+      "paceShort": {
+        "own": "Evenings come when you start them.",
+        "realtime": "Match nights on your real calendar."
+      },
+      "matchNights": "Match nights",
+      "at": "At",
+      "nightsOwn": "Your own pace: nothing happens until you start the evening.",
+      "nightsReal": "{{nights}} at {{time}}, your local time. The league schedules around you. <0>Scrims</0> fill the nights between.",
+      "noNights": "no nights yet",
+      "and": " and ",
+      "rivals": "Rival skill",
+      "rivalsSub": {
+        "gentle": "softer at the bottom",
+        "normal": "the league as written",
+        "steep": "they practice"
+      },
+      "rivalsText": "Rivals get better as you climb and as the years go by. This moves the whole range.",
+      "chartAxis": "Rival bots' skill, weakest to best clan in your league, if you go up one league a year",
+      "chartAxisPhone": "Rivals' skill, weakest to best, going up a league a year",
+      "chartLabel": "Rival skill rises from {{lo}} to {{hi}} in Open, 2004 to {{lo2}} to {{hi2}} in Invite, 2007",
+      "rivalsLine": "<0>{{lo}}–{{hi}}</0> in <1>Open</1>, 2004, up to <2>{{lo2}}–{{hi2}}</2> in Invite, 2007 (stock bots on Hard are about 50). Each clan also has its own form and growth.",
+      "players": "Players",
+      "you": "You in the clan",
+      "howPart": "How you take part",
+      "kinds": {
+        "player": {
+          "name": "Captain",
+          "sub": "you play and run the clan"
+        },
+        "coach": {
+          "name": "Coach",
+          "sub": "you run it from the bench"
+        }
+      },
+      "pos": "Starting position",
+      "posNote": "what you do in a round. Change it between matches.",
+      "posFill": "Your bots fill the other four.",
+      "posText": {
+        "entry": {
+          "text": "First through the door. Takes the opening fight so the others can trade.",
+          "sides": "T: first into the site. CT: takes early fights."
+        },
+        "awp": {
+          "text": "Holds the long angle with the <0>AWP</0>. One per team, the same player every round.",
+          "sides": "T: picks one off, then follows. CT: holds the long angle."
+        },
+        "lurk": {
+          "text": "Works the other side of the map alone. Catches the ones who rotate.",
+          "sides": "T: quiet on the far side. CT: plays where they don't look."
+        },
+        "support": {
+          "text": "Throws the flashes and smokes for the entry, then trades his death.",
+          "sides": "T: the plan's throws. CT: flashes for the retake."
+        },
+        "anchor": {
+          "text": "Holds a bombsite alone and buys time till help comes.",
+          "sides": "T: second rifle behind the entry. CT: holds a site alone."
+        }
+      },
+      "igl": "In-game leader",
+      "iglNote": "who calls the plans. Any position can call.",
+      "callers": {
+        "you": {
+          "name": "You",
+          "sub": "you pick plans, they follow"
+        },
+        "youCoach": {
+          "name": "You, from the bench",
+          "sub": "you pick plans, they follow"
+        },
+        "bot": {
+          "name": "A bot teammate",
+          "sub": "the best caller in your five"
+        }
+      },
+      "callerText": {
+        "bot": "The bot calls plans and changes them mid-round, to you too: “you hold mid doors.” You can suggest or overrule; the caller remembers.",
+        "you": "Type or say the call (“lets do split A”); your bots run it.",
+        "coach": "You call in freeze time and at timeouts, like a 2004 coach.",
+        "botOwn": "Your clan has nobody yet: you call until you pick a caller from the players you sign."
+      },
+      "clan": "Your clan",
+      "starts": {
+        "take": {
+          "name": "Take over a clan",
+          "sub": "pick one from the league"
+        },
+        "build": {
+          "name": "Build your own",
+          "sub": "name, tag, logo, tryouts"
+        },
+        "file": {
+          "name": "Bring a roster",
+          "sub": "a .lsroster file someone made"
+        }
+      },
+      "takeNote": "The Dial Tone League, North America. Bad ping, good people, and a server password nobody remembers. Pick a clan.",
+      "premadeTag": "The story clan",
+      "premadeText": "Four regulars, one on the bench, and you. First a scrim against Sauna Rush, then a match night against Night Shift.",
+      "rival": "Rival:",
+      "rivalLine": "{{name}}, the league's unbeaten side.",
+      "aim": "{{pos}}, aim {{aim}}",
+      "clanName": "Clan name",
+      "tag": "Tag",
+      "tagStyle": "Tag style",
+      "region": "Home region",
+      "logo": "Logo",
+      "logoToday": "Today: colors<br/>(field, border, letters)",
+      "logoNext": "Logo editor",
+      "logoNextText": "Shape, pattern, symbol and colors: in the Clan room once the career starts.",
+      "buildNote": "You start in <0>Open</0> with $60 in the clan fund and an empty roster. Tryouts come from #findclan.",
+      "rosterNote": "Someone's clan as your starting clan: its players are signed from the start.",
+      "makeTitle": "Make a player",
+      "summary": "Your new career",
+      "yourClan": "Your clan",
+      "springOf": "Spring 2004",
+      "sumNights": "Match nights",
+      "sumOwn": "when you start them",
+      "sumRivals": "Rivals",
+      "sumRivalsLine": "{{name}}, {{lo}}–{{hi}} rising",
+      "sumYou": "You",
+      "sumCalls": "Calls",
+      "sumFund": "Clan fund",
+      "sumFundLine": "$60 to start",
+      "fundWhat": "What is the clan fund?",
+      "startCareer": "Start career",
+      "realNote": "Real time can switch to your own pace later; its badge is gone for good.",
+      "needName": "Name the clan and give it a tag first.",
+      "pickNights": "Pick one to three nights for Real time.",
+      "rosterPicked": "Roster file ready",
+      "matchTime": "Match time"
+    },
+    "fund": {
+      "title": "Clan fund: {{fund}}",
+      "intro": "The clan's shared money, like a 2004 clan's PayPal jar. Members chip in every week; it pays for the things clans paid for back then.",
+      "thisWeek": "Last match week",
+      "noWeek": "No match week yet. Members chip in after each match night.",
+      "in": "In",
+      "out": "Out",
+      "owes": "Owes",
+      "left": "Left after this week",
+      "lasts_one": "At this rate it lasts about {{count}} more week.",
+      "lasts_other": "At this rate it lasts about {{count}} more weeks.",
+      "grows": "At this rate it grows every week.",
+      "paysFor": "What it pays for",
+      "server": "<0>Your server</0> (${{cost}} a week): home matches and <1>scrims</1> on your own server, low ping. Without it you play on theirs.",
+      "vent": "<0>Vent</0> (${{cost}} a week): without it, calls are typed and teamwork drops a little.",
+      "entry": "<0>League entry</0> from Premier up (a season's fee).",
+      "lan": "<0>LAN trips</0>: the World Finals flight and entry (about ${{cost}}). Can't pay, can't go.",
+      "keep": "Keep it",
+      "moreFrom": "Where more comes from",
+      "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand). Sponsors want results.",
+      "zero": "If it hits $0: no server, no vent. On Hardcore it's one of the warning signs.",
+      "close": "Close"
+    },
+    "locker": {
+      "waitingTip": "waiting for your answer",
+      "awayLabel": "Away message",
+      "away": {
+        "leek": "at the lan cafe. ask for the guy in the cap",
+        "nap": "zzz. wake me for the match",
+        "celery": "making soup. back in 10 (it is never 10)",
+        "squishy": "roommate needs the phone brb forever",
+        "ethan": "the beta was better. away",
+        "sulk": "not now"
+      },
+      "nothing": "Nothing yet. Make a memory",
+      "op": "Op: calls the plans",
+      "voice": "Voice: on the bench",
+      "forms": {
+        "hot": "on fire",
+        "steady": "steady",
+        "cold": "a bit cold"
+      }
+    },
+    "settings": {
+      "title": "Career settings",
+      "sub": "Recordings for this career, and its own settings. The overlay's settings are app-wide, on the <0>Overlay page</0>.",
+      "storage": "Recording storage",
+      "storageText": "Every match keeps its result, kills, plants and plan picks forever: a few hundred KB. Full recordings (everyone's position ten times a second, for Replay and the coach) are the big part.",
+      "keepFor": "Keep full recordings for",
+      "lastN": "The last {{n}} matches",
+      "lastNSub": "yours and the league's",
+      "all": "Everything",
+      "allSub": "watch your disk",
+      "howMany": "How many",
+      "fewer": "Fewer",
+      "more": "More",
+      "finals": "Finals and big matches always kept",
+      "finalsSub": "semifinals, finals, World Finals games",
+      "cap": "Size cap: <0>{{size}}</0>. The oldest goes first; its result, scoreboard and the coach's notes stay.",
+      "capLabel": "Size cap",
+      "now": "This career: {{count}} matches recorded, {{size}}.",
+      "save": "Save",
+      "saved": "Recording settings saved.",
+      "perCareer": "Size per career",
+      "used": "{{used}} on disk across your careers.",
+      "career": "Career",
+      "onDisk": "On disk",
+      "keeps": "Keeps",
+      "keepsLine": "Last {{n}}, up to {{size}}",
+      "thisCareer": "This career",
+      "levelTitle": "Consequences",
+      "levelNote": "Can be made easier, never harder.",
+      "easeTo": "Make it {{level}}",
+      "paceTitle": "Pace",
+      "toOwn": "Switch to your own pace",
+      "toOwnNote": "For good: Real time's badge goes and doesn't come back.",
+      "ownNote": "Your own pace: nights happen when you play them.",
+      "rivalsTitle": "Rival skill",
+      "worldCode": "World code",
+      "copy": "Copy"
+    }
   }
 }

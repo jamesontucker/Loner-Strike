@@ -192,7 +192,29 @@ fn summary(c: &Career) -> Value {
     let done: Vec<&Night> = c.nights.iter().filter(|n| n.state == "done").collect();
     let (w, l) = done.iter().filter(|n| n.kind == "match").filter_map(|n| n.result.as_ref()).fold((0, 0), |(w, l), r| if r.score[0] > r.score[1] { (w + 1, l) } else if r.score[0] < r.score[1] { (w, l + 1) } else { (w, l) });
     json!({"id": c.id, "name": c.name, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week,
-        "consequences": consequences::level(c), "pace": c.pace, "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l})
+        "consequences": consequences::level(c), "pace": c.pace, "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
+        "card": card(c, &crate::localdata::dir("tools/recordings"))})
+}
+
+/// The Careers page's card for a career (mockup v5 01-careers): the league line, your place, what's
+/// up next, the Locker room's waiting answers, your role, the world code, the recordings on disk,
+/// the warnings, and the season it started in
+fn card(c: &Career, recs: &std::path::Path) -> Value {
+    let league = c.league.as_ref().map(|s| json!({"name": s.name, "division": if s.division.is_empty() { "open" } else { s.division.as_str() }}));
+    let (place, clans) = c.league.as_ref().map(|s| {
+        let t = league::standings(&s.clans, &s.fixtures);
+        (t.iter().position(|r| r.clan == c.clan.id).map(|i| i + 1), t.len())
+    }).unwrap_or((None, 0));
+    let next: Vec<Value> = c.nights.iter().filter(|n| n.state != "done").take(2).map(|n| json!({"kind": n.kind, "vs": c.clan_name(&n.vs), "map": n.map, "at": pace::at(n)})).collect();
+    let caller = role::caller(c);
+    let caller_name = if caller == "you" { caller.clone() } else { c.player(&caller).map(|p| p.name.clone()).unwrap_or_default() };
+    let (keep, cap) = recordings::settings(c);
+    let bytes: u64 = recordings::kept(c, recs).iter().map(|x| x.2).sum();
+    let since = ladder::history(c).first().map(|h| json!({"season": h["season"], "year": h["year"]})).unwrap_or_else(|| json!({"season": c.season, "year": c.year}));
+    json!({"league": league, "place": place, "clans": clans, "next": next, "waiting": story::waiting(c),
+        "role": {"kind": role::kind(c), "pos": role::pos(c), "caller": caller_name}, "seed": c.seed(), "rivals": curve::setting(c),
+        "mb": (bytes as f64 / 1048576.0 * 10.0).round() / 10.0, "keep": keep, "cap_mb": cap, "warnings": consequences::warnings(c),
+        "since": since, "takeover": takeover::taken_over(c), "region": c.clan.region})
 }
 
 /// The game's gamemodes data folder and game folder for this career, if it's the game that's set up
@@ -886,6 +908,24 @@ struct NewReq {
     pace: String,
     nights: Vec<u8>,
     minute: Option<u32>,
+    /// You in the clan (role.rs): "player" or "coach", the starting position, and who calls ("you",
+    /// or "bot": the best caller in your clan); empty: the defaults
+    role: String,
+    pos: String,
+    caller: String,
+}
+
+/// The new career's role from the creation form ("bot" calls: your player with the most teamwork
+/// and nerve; with nobody signed yet, you call until you pick one)
+fn start_role(c: &mut Career, kind: &str, pos: &str, caller: &str) -> Result<(), String> {
+    let me = c.clan.id.clone();
+    let bot = c.players.iter().filter(|p| p.clan == me).max_by_key(|p| p.stats.teamwork as u32 + p.stats.nerve as u32).map(|p| p.id.clone());
+    let who = match caller {
+        "bot" => bot,
+        "you" => Some("you".to_string()),
+        _ => None,
+    };
+    role::set(c, Some(kind).filter(|k| !k.is_empty()), Some(pos).filter(|p| !p.is_empty()), who.as_deref())
 }
 
 async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<NewReq>) -> Reply {
@@ -964,6 +1004,9 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             return err(e);
         }
         pace::schedule(&mut c, now(), &pace::offset);
+        if let Err(e) = start_role(&mut c, &req.role, &req.pos, &req.caller) {
+            return err(e);
+        }
         match save::save_to(&save::dir(&id), &c) {
             Ok(()) => {
                 save::journal(&save::dir(&id), json!({"at": now(), "what": "new", "game": game, "consequences": level}));
@@ -2222,6 +2265,41 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_creation_forms_role() {
+        let mut c = new_career("c-role", "cstrike", 1);
+        start_role(&mut c, "", "", "").unwrap();
+        assert_eq!(role::kind(&c), "player");
+        start_role(&mut c, "coach", "awp", "bot").unwrap();
+        assert_eq!(role::kind(&c), "coach");
+        assert_eq!(role::pos(&c), "awp");
+        let caller = role::caller(&c);
+        assert_ne!(caller, "you", "a bot of yours calls");
+        assert_eq!(c.player(&caller).unwrap().clan, c.clan.id);
+        assert!(start_role(&mut c, "boss", "", "").is_err());
+        // your own clan: nobody signed, so you call
+        let mut own = new_own_career("c-own", "cstrike", 1, tryouts::own_clan("Midnight Mice", "MM", "[tag]", "us", &[]).unwrap());
+        start_role(&mut own, "player", "entry", "bot").unwrap();
+        assert_eq!(role::caller(&own), "you");
+    }
+
+    #[test]
+    fn the_careers_page_card() {
+        let c = new_career("c-card", "cstrike", 1);
+        let v = summary(&c);
+        let k = &v["card"];
+        assert_eq!(k["league"]["division"], "open");
+        assert!(k["clans"].as_u64().unwrap() > 1);
+        assert!(k["place"].as_u64().is_some());
+        assert_eq!(k["next"].as_array().unwrap().len(), 2);
+        assert_eq!(k["waiting"], json!(story::waiting(&c)));
+        assert_eq!(k["role"]["kind"], "player");
+        assert_eq!(k["role"]["caller"], "you");
+        assert_eq!(k["seed"], "c-card");
+        assert_eq!(k["mb"], json!(0.0));
+        assert_eq!(k["since"]["year"], json!(c.year));
+    }
 
     #[test]
     fn a_new_career_from_the_premade_world() {
