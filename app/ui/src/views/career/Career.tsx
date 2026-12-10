@@ -304,6 +304,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
             </>
           )}
           {fate && fate.level !== "standard" && <span className={`career-badge fate-${fate.level}`}>{t(`fate.levels.${fate.level}.name`)}<Info text={t(`fate.levels.${fate.level}.text`)} /></span>}
+          {view.more?.budget.custom && <span className="career-badge custom" data-custom-badge>{t("morePeople.nc.badge")}</span>}
           {view.clock?.pace === "realtime" && <span className="career-badge fate-clock">{t("clock.paces.realtime.name")}<Info text={t("clock.paces.realtime.text")} /></span>}
           {view.clock?.lost && <span className="career-badge lost">{t("clock.badgeLost")}</span>}
           {fate?.badgeLost && <span className="career-badge lost" title={t("fate.badgeLostInfo", { season: t(`seasons.${fate.badgeLost.season || "spring"}`), year: fate.badgeLost.year })}>{t(fate.badgeLost.fell ? "fate.badgeFell" : "fate.badgeLost")}</span>}

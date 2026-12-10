@@ -124,6 +124,7 @@ function Badges({ s }: { s: Summary }) {
       <span className={`rooms-bdg ${pace}`}>{t(`rooms.careers.badges.${pace}`)}</span>
       {level === "hardcore" && pace === "realtime" && <span className="rooms-bdg ultimate">{t("rooms.careers.badges.ultimate")}</span>}
       {s.badgeLost && <span className="rooms-bdg gone">{t("rooms.careers.badges.wasHardcore")}</span>}
+      {s.custom && <span className="rooms-bdg custom" data-custom-badge>{t("morePeople.nc.badge")}</span>}
     </div>
   );
 }

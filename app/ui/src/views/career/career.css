@@ -420,3 +420,5 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 /* a person's portrait (models.tsx), wherever it shows: the picture fills the box it's given */
 .career-portrait { display: inline-block; flex: none; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #4a5240, #23281c 75%); }
 .career-portrait img, .career-portrait svg { display: block; width: 100%; height: 100%; }
+/* a Custom world (budget.rs; mockup v6 18): the purple CUSTOM badge, on the top bar and the Careers list */
+.career-badge.custom, .rooms-bdg.custom { background: #5a3d6b; color: #e6d4f2; box-shadow: none; letter-spacing: .03em; }
