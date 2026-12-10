@@ -70,3 +70,4 @@
 .coop-tonight .btn { white-space: normal; text-align: left; max-width: 100%; }
 .coop-ready li { flex-wrap: wrap; gap: 2px 8px; }
 .coop-prompt { box-sizing: border-box; max-width: 100%; }
+.coop-ov { margin: 6px; }

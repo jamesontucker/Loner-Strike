@@ -287,5 +287,9 @@
     "people_other": "{{count}} people",
     "record": "{{w}}-{{l}} in league matches",
     "playedIn": "played in ({{host}}'s career)"
+  },
+  "ov": {
+    "vs": "vs {{vs}}",
+    "score": "Round {{round}} of {{max}}: {{us}} - {{them}}"
   }
 }

@@ -32,7 +32,7 @@ export type FriendView = {
   results: { night: string; kind: string; vs: string; map: string; score: [number, number]; how: string; mine: { k: number; d: number; hs: number; adr: number; mvp: boolean } | null }[];
   clan: { n: number; who: string; name: string; key: string; args: Record<string, unknown> }[];
   ready: { night: string; since: number; wait: number; mine: string | null; answers: { name: string; answer: string }[] } | null;
-  server: { up: boolean; night: string; in: boolean } | null;
+  server: { up: boolean; night: string; in: boolean; live?: { round: number; maxrounds: number; score: [number, number] } | null } | null;
   budget: { cap: number; min: number; max: number; positions: string[]; guns: string[]; full: boolean };
   avail: Record<string, string> | null;
   votes: { id: string; kind: string; night: string; about: string; options: string[]; mine: number | null; count: number[]; bots: { name: string; pick: number }[]; picked: number | null; binding: boolean }[];

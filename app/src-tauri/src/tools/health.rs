@@ -1646,6 +1646,10 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 break Ended::Done;
             }
             if let Some(v) = read("career_live.json") {
+                // (kept next to the result as it goes: the page, the overlay and co-op friends read the score)
+                if std::fs::create_dir_all(&c.out).is_ok() {
+                    let _ = std::fs::write(c.out.join("career_live.json"), v.to_string());
+                }
                 let (r, m) = (v["round"].as_u64().unwrap_or(0), v["maxrounds"].as_u64().unwrap_or(0));
                 update(|run| run.detail = format!("Round {} of {m}: {} - {}", r + 1, v["score"][0], v["score"][1]));
             } else {

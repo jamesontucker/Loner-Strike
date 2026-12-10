@@ -12,6 +12,10 @@ import { useT, type T } from "../../i18n";
 import { CallBox } from "../career/parts";
 import { failed, type Fail, type Summary, type View } from "../career/types";
 import { OverlayPanel, type OvCareer, type OvModel } from "./OverlayPanel";
+import { CoopOverlay } from "../career/coop/CoopOverlay";
+
+/** A night being played now: in your game, or a co-op night on the hidden server (career/coop/nights.rs) */
+const tonight = (n: { state: string; how?: string }) => n.state === "playing" || (n.state === "simulating" && n.how === "coop");
 
 /** The career being played tonight, while a Career night is on (asked every few seconds) */
 function useCareerNight(on: boolean) {
@@ -34,7 +38,7 @@ function useCareerNight(on: boolean) {
         for (const id of ids) {
           const v = await getJson<View | Fail>(`/api/career/${encodeURIComponent(id)}`);
           if (stop) return;
-          if (!failed(v) && v.career.nights.some((n) => n.state === "playing")) return setView(v);
+          if (!failed(v) && v.career.nights.some(tonight)) return setView(v);
         }
         setView(null);
       } catch {
@@ -54,7 +58,7 @@ function useCareerNight(on: boolean) {
 /** What the Career tab shows, from a career's view */
 export function careerModel(v: View, t: T): OvCareer | null {
   const c = v.career;
-  const n = c.nights.find((x) => x.state === "playing");
+  const n = c.nights.find(tonight);
   if (!n) return null;
   const them = c.others.find((o) => o.id === n.vs) ?? { name: n.vs, tag: n.vs.toUpperCase() };
   const live = v.live;
@@ -90,7 +94,9 @@ export default function LiveOverlay() {
   const { run: once, busy } = useActions();
   const tk = targetKey();
   const st = online?.state;
-  const view = useCareerNight(!!st?.lsc);
+  // (a co-op night runs on the hidden server: the game here is only a client of it, so look anyway)
+  const view = useCareerNight(true);
+  const coopNight = !!view?.career.nights.some((n) => n.state === "simulating" && n.how === "coop");
   const live = (cvar: string) => online?.settings.find((s) => s.cvar === cvar)?.value;
   const diff = live("bot_difficulty");
   const style = live("gm_botstyle");
@@ -110,13 +116,14 @@ export default function LiveOverlay() {
     style: style ?? null,
     styles: BOT_STYLES,
     botList: (online?.players ?? []).filter((p) => p.bot).map((p) => ({ uid: p.uid, name: p.name, kills: p.frags })),
-    career: view && st?.lsc ? careerModel(view, t) : null,
+    career: view && (st?.lsc || coopNight) ? careerModel(view, t) : null,
   };
   const c = view?.career;
 
   return (
     <div className="ovwin">
-      {!online && <p className="ovwin-off">{t("overlay2.panel.noGame")}</p>}
+      {!online && !coopNight && <p className="ovwin-off">{t("overlay2.panel.noGame")}</p>}
+      <CoopOverlay />
       <OverlayPanel
         m={m}
         a={{

@@ -492,7 +492,14 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
         let names: BTreeMap<String, String> = link::mates(&c.id).into_iter().map(|x| (x.id.clone(), x.name)).collect();
         json!({"night": r.night, "since": r.since, "wait": k.wait + r.more, "mine": r.answers.get(&m.id), "answers": r.answers.iter().map(|(id, a)| json!({"name": names.get(id).cloned().unwrap_or_default(), "answer": a})).collect::<Vec<_>>()})
     });
-    let server = nights::running(&c.id).map(|n| json!({"up": true, "night": n, "in": nights::tonight_has(&c.id, &m.id)}));
+    let server = nights::running(&c.id).map(|n| {
+        // tonight's score so far, for the friend's page, overlay and phone
+        let live = c.night(&n).and_then(|nn| {
+            let id = super::night::match_id(c, nn);
+            std::fs::read_to_string(super::sim_dir(c, &id).join(super::night::LIVE_FILE)).ok().and_then(|t| super::night::parse_live(&t, &id))
+        });
+        json!({"up": true, "night": n, "in": nights::tonight_has(&c.id, &m.id), "live": live})
+    });
     let votes: Vec<Value> = k.votes.iter().rev().take(6).map(|v| json!({"id": v.id, "kind": v.kind, "night": v.night, "about": v.about, "options": v.options, "mine": v.picks.get(&m.id), "count": count(v), "bots": v.bots.iter().map(|(id, i)| json!({"name": c.player(id).map(|p| p.name.clone()).unwrap_or_default(), "pick": i})).collect::<Vec<_>>(), "picked": v.picked, "binding": k.binding})).collect();
     let suggestions: Vec<Value> = k.suggestions.iter().rev().filter(|s| s.from == m.id).take(8).map(|s| json!(s)).collect();
     let week_offnights = k.offnights.iter().filter(|o| o.from == m.id && o.week == c.week).count();

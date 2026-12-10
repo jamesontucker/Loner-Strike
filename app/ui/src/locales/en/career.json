@@ -1079,6 +1079,7 @@
       "play": "You played it",
       "watch": "You watched it",
       "skip": "Played by bots",
+      "coop": "Played with friends (co-op)",
       "quick": "League report"
     },
     "queued": "Bots will play it on the hidden server",

@@ -185,7 +185,7 @@ function ReadyBanner({ v, act, busy, play, playing }: { v: FriendView; act: Act;
   if (v.server?.up && v.server.in) {
     return (
       <section className="coop-ready-banner on" data-coop-join>
-        <b>{t("ready.serverUp", { vs: n?.vs ?? "" })}</b>
+        <b>{t("ready.serverUp", { vs: n?.vs ?? "" })}{v.server.live ? ` ${t("ov.score", { round: v.server.live.round + 1, max: v.server.live.maxrounds, us: v.server.live.score[0], them: v.server.live.score[1] })}` : ""}</b>
         <BusyButton className="btn primary" busy={playing} label={t("ready.join")} busyLabel={t("play.joining")} disabled={!ON_THIS_COMPUTER} onClick={play} />
       </section>
     );
