@@ -145,7 +145,7 @@ export function CoopClan({ id, back }: { id: string; back: () => void }) {
         {header}
         <section className="rooms-box coop-box">
           <h3>{jv.error ? t("offline.refused") : t("offline.title", { host: j.host })}</h3>
-          <p>{jv.error || jv.why}</p>
+          {jv.error ? <p>{jv.error}</p> : jv.why && !jv.offline ? <p>{jv.why}</p> : null}
           <p className="rooms-dim rooms-small">{t("offline.asOf", { when: c.as_of ? fmtDate(new Date(c.as_of * 1000), { weekday: "long", hour: "numeric", minute: "2-digit" }) : t("never") })}</p>
           {c.next && <p>{t("offline.next", { vs: c.next.vs, map: c.next.map })}{c.next.at ? ` · ${fmtDate(new Date(c.next.at * 1000), { weekday: "long", hour: "numeric", minute: "2-digit" })}` : ""}</p>}
           {c.card && <PlayerCard p={c.card} />}
