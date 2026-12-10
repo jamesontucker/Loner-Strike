@@ -94,7 +94,7 @@ mod tests {
     #[test]
     fn someone_is_away_next_week_and_misses_nights() {
         let mut c = crate::career::new_career("life1", "cstrike", 1);
-        c.extra.insert("events".into(), json!({"freq": "lots", "world": "full"}));
+        c.extra.insert("living".into(), json!({"freq": "lots", "world": "full"}));
         let mut got = None;
         for wk in 1..120 {
             c.week = wk;
@@ -119,7 +119,7 @@ mod tests {
         c.week += 3;
         assert!(!away(&c, &p, "scrim"));
         // turned off: never
-        c.extra.insert("events".into(), json!({"freq": "lots", "off": ["life"]}));
+        c.extra.insert("living".into(), json!({"freq": "lots", "off": ["life"]}));
         for wk in 1..200 {
             c.week = 200 + wk;
             assert!(maybe(&mut c, "m").is_none());

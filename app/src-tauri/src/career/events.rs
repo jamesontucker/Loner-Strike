@@ -8,7 +8,9 @@
 //! - **Bad luck is never stacked**: after a broken PC, a real-life absence or a cheating claim,
 //!   no other bad thing for `COOLDOWN` weeks.
 //!
-//! State: career extra "events" {freq, off: [kinds], asked: week, bad: week}.
+//! State: career extra "living" {freq, off: [kinds], asked: week, bad: week, world, features}
+//! (not "events": that is the career's own list of Locker room questions, save.rs Career.events,
+//! and a flattened extra with the same name would overwrite it in the view and the save).
 
 use super::save::Career;
 use serde_json::{json, Value};
@@ -19,11 +21,11 @@ pub const KINDS: &[&str] = &["drama", "life", "accuse", "gear", "transfer"];
 pub const COOLDOWN: u32 = 3;
 
 fn st(c: &Career) -> Value {
-    c.extra.get("events").cloned().unwrap_or_else(|| json!({}))
+    c.extra.get("living").cloned().unwrap_or_else(|| json!({}))
 }
 
 fn st_mut(c: &mut Career) -> &mut Value {
-    let v = c.extra.entry("events").or_insert_with(|| json!({}));
+    let v = c.extra.entry("living").or_insert_with(|| json!({}));
     if !v.is_object() {
         *v = json!({});
     }
@@ -213,5 +215,24 @@ mod world_tests {
         set_world(&mut c, "focused", &m).unwrap();
         assert!(!feature(&c, "cups") && feature(&c, "gear") && !feature(&c, "evil"));
         assert!(set_world(&mut c, "max", &m).is_err());
+    }
+}
+
+#[cfg(test)]
+mod save_tests {
+    use super::*;
+
+    /// The settings live under their own extra key: the career's "events" (its Locker room
+    /// questions) stay a list in the saved JSON, and the save loads back
+    #[test]
+    fn settings_never_shadow_the_question_list() {
+        let mut c = crate::career::new_career("ev3", "cstrike", 1);
+        set(&mut c, "lots", &["drama".into()]).unwrap();
+        set_world(&mut c, "full", &serde_json::Map::new()).unwrap();
+        let v = serde_json::to_value(&c).unwrap();
+        assert!(v["events"].is_array(), "events is the question list");
+        let back: Career = serde_json::from_value(v).unwrap();
+        assert_eq!(freq(&back), "lots");
+        assert_eq!(preset(&back), "full");
     }
 }

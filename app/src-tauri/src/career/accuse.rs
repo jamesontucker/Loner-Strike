@@ -147,7 +147,7 @@ mod tests {
     #[test]
     fn a_claim_is_answered_with_a_demo_and_cleared() {
         let mut c = crate::career::new_career("acc1", "cstrike", 1);
-        c.extra.insert("events".into(), json!({"freq": "lots", "world": "full"}));
+        c.extra.insert("living".into(), json!({"freq": "lots", "world": "full"}));
         let me = c.clan.id.clone();
         let star = c.players.iter().find(|p| p.clan == me).unwrap().clone();
         let vs = c.others.first().unwrap().id.clone();
