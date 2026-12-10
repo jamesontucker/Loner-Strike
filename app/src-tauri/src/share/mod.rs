@@ -233,14 +233,15 @@ pub fn from_agent(h: &HeaderMap) -> bool {
     h.contains_key(AGENT_HEADER)
 }
 
-/// What render answers. How many things were hidden is for the person's own page only: an
-/// agent could try words one by one and learn from the count which are private here.
-pub fn render_answer(png: &[u8], w: u32, h: u32, hidden: usize, file: &str, agent: bool) -> Value {
-    let mut v = json!({"png": base64::engine::general_purpose::STANDARD.encode(png), "width": w, "height": h, "file": file});
-    if !agent {
-        v["hidden"] = json!(hidden);
+/// What render answers. The picture, its file name and how many things were hidden are for the
+/// person's own page only: an agent could try words one by one and learn from the count, or from
+/// "[hidden]" in the picture, which are private here. An agent gets only that it worked, the
+/// template and the size; to share it goes through the Ask flow, where the person sees the card.
+pub fn render_answer(png: &[u8], w: u32, h: u32, hidden: usize, file: &str, template: &str, agent: bool) -> Value {
+    if agent {
+        return json!({"ok": true, "template": template, "width": w, "height": h});
     }
-    v
+    json!({"png": base64::engine::general_purpose::STANDARD.encode(png), "width": w, "height": h, "file": file, "hidden": hidden})
 }
 
 async fn api_render(h: HeaderMap, Json(req): Json<CardReq>) -> Reply {
@@ -249,8 +250,9 @@ async fn api_render(h: HeaderMap, Json(req): Json<CardReq>) -> Reply {
     }
     let agent = from_agent(&h);
     blocking(move || {
+        let template = req.template.clone();
         let m = make(req)?;
-        Ok(render_answer(&m.png, m.w, m.h, m.hidden, &m.file, agent))
+        Ok(render_answer(&m.png, m.w, m.h, m.hidden, &m.file, &template, agent))
     })
     .await
 }
