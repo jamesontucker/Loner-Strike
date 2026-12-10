@@ -117,9 +117,9 @@ public srv_cal()
 			{
 				set_user_flags(p, read_flags("abcdefghijklmnopqrstu"))
 				if (equal(s, "botcsay"))
-					engclient_cmd(p, "amx_csay", "red", "an admin's center line, typed in the game")
+					amxclient_cmd(p, "amx_csay", "red", "an admin's center line, typed in the game")
 				else
-					engclient_cmd(p, "say", "@@an admin's @@ line, typed in the game")
+					amxclient_cmd(p, "say", "@@an admin's @@ line, typed in the game")
 				break
 			}
 	}
