@@ -10,6 +10,7 @@ book t gun name=CSS fake A, take B (mill)
 book t gun name=compLexity default 2-2-1 (mill)
 book t gun name=ESC: A through mid and right ramp
 book t gun name=compLexity eco (mill)
+book t gun name=TUSCAN-05: fast B over the bridge
 book t slump name=compLexity default 2-2-1 (mill)
 book t last name=CSS fake A, take B (mill)
 book ct mix
@@ -312,6 +313,28 @@ stop -1850 -750 240
 stop -1300 -1050 241
 stop -600 -1050 238
 post -600 -1050 238
+plan t src=TUSCAN-05 era=2005-2012 conf=common id=p5-tuscan ref=TUSCAN-05 name=TUSCAN-05: fast B over the bridge
+group 4 for=bomb name=Stairs, window room, bridge
+stop -114 2345 144
+stop -950 2150 113
+stop -850 1700 66
+stop -900 750 80
+stop -1450 450 107 do=wait throw=flash
+stop -1825 125 211 throw=flash
+stop -1800 -150 239
+stop -1784 -492 240
+post -1784 -492 240
+post -1800 -150 239
+post -1850 -750 240
+group 1 name=Mid-to-B link
+stop -114 2345 144
+stop -950 2150 113
+stop -850 1700 66
+stop -900 750 80
+stop -850 250 143 do=hold until=25
+stop -550 -150 256
+stop -1000 -450 240
+post -1000 -450 240
 plan t src=era-style era=all conf=inferred id=tusc-era-antieco name=Era-style: anti-eco spread
 group 2 for=bomb name=Kitty
 stop 300 2300 192
