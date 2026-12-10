@@ -14,7 +14,9 @@ book t gun name=VP inside fake 1-1-3
 book t gun name=VP default 2-2-1
 book t gun name=VP inside slow B
 book t gun name=VP outside 1-2-2
-book t gun name=fnatic 1-2-2 grenade fake to A
+book t gun name=fnatic 1-2-2 outside split
+book t gun name=Hacker slow inner fake to outside
+book t gun name=EG fast outside split
 book t gun name=Eco rush ivy
 book t slump name=VP default 2-2-1
 book t last name=Default 2-1-2
@@ -29,7 +31,7 @@ book ct gun name=VP default 3-1-1
 book ct gun name=VP default aggressive
 book ct gun name=VP variant 1
 book ct gun name=VP variant 2
-book ct gun name=PGS 4-1
+book ct gun name=Pentagram 4-1 outside
 book ct gun name=VP eco
 book ct slump name=VP default 3-1-1
 plan t when=pistol often=often src=CSS era=all conf=well id=train-t1 name=Pistol fake inside, out ladder
@@ -217,8 +219,8 @@ post -388 -875 -324
 group 1 name=Zone 8
 stop -1760 1568 -224
 stop -625 150 16
-stop -550 -395 16 do=hold
-post -550 -395 16
+stop -898 -598 -80 do=hold
+post -898 -598 -80
 plan t src=VP era=2007 conf=well id=train-t9 name=VP default A
 group 2 for=bomb name=Mid rush
 stop -1760 1568 -224
@@ -239,8 +241,8 @@ post 1300 -160 -224
 group 1 name=Zone 8 flank
 stop -1700 1350 -224
 stop -625 150 16
-stop -550 -395 16 do=hold
-post -550 -395 16
+stop -898 -598 -80 do=hold
+post -898 -598 -80
 plan t deadline=75 src=VP era=2007 conf=well id=train-t10 name=VP inside fake 1-1-3
 group 1 name=Ivy hold
 stop -1760 1568 -224
@@ -357,30 +359,122 @@ stop -1700 1350 -224
 stop -625 150 16 do=hold until=50
 stop -550 -395 16
 post -550 -395 16
-plan t deadline=75 src=fnatic era=2007-2008 conf=well id=train-t14 name=fnatic 1-2-2 grenade fake to A
-group 1 move=walk name=Ivy silent
+plan t deadline=75 src=fnatic era=2007-2008 conf=well id=train-t14 ref=GF-PFP-41440 name=fnatic 1-2-2 outside split
+group 1 move=walk name=DSN: alley
 stop -1760 1568 -224
 stop 200 1550 -224
-stop 1250 900 -224 do=wait until=55
+stop 1250 900 -224 do=wait until=50
 stop 1000 450 -224
-stop 1300 -160 -224
+stop 1600 -250 -224
 post 1600 -250 -224
-group 2 for=bomb name=Mid
+group 1 job=entry name=f0rest: mid entry
 stop -1700 1350 -224
-stop -300 720 -224 do=wait until=45 throw=flash,smoke
-stop 250 250 -224 throw=flash,smoke
-stop 700 100 -224 throw=flash
+stop -300 720 -224 do=wait until=50 throw=flash,flash
+stop 250 250 -224 throw=smoke
+stop -450 -275 -224
 stop 1050 -100 -224
 post 1050 -100 -224
-post 700 100 -224
-group 2 name=Ladder
+group 1 for=bomb name=ins: mid second, Z
+stop -1700 1350 -224
+stop -300 720 -224 do=wait until=50 throw=smoke,flash
+stop 250 250 -224 throw=he
+stop 700 100 -224
+stop 1600 -250 -224
+stop 1300 -160 -224
+post 1300 -160 -224
+post 1600 -250 -224
+group 1 name=Archi: aggressive ladder
+stop -1760 1568 -224
+stop -625 150 16 throw=flash
+stop -550 -395 16
+stop -600 -425 -224 do=wait until=50 throw=smoke
+stop -450 -275 -224
+stop 1050 -100 -224
+post -450 -275 -224
+group 1 for=lurk name=cArn: ladder flank
+stop -1700 1350 -224
+stop -625 150 16
+stop -550 -395 16 do=hold until=60 throw=smoke,flash
+stop -600 -425 -224
+stop -450 -275 -224
+post -550 -395 16
+plan t deadline=88 src=Hacker.GM era=2006 conf=well id=p4-train-hacker ref=GF-PFP-42648 name=Hacker slow inner fake to outside
+group 1 name=BB: ladder room, Z smoke
 stop -1760 1568 -224
 stop -625 150 16
-stop -550 -395 16
-stop -600 -425 -224 do=wait until=50 throw=flash,smoke
-stop -450 -275 -224 throw=flash,smoke
-stop 1300 -160 -224
+stop -550 -395 16 do=hold until=62
+stop -600 -425 -224 throw=smoke
+stop -450 -275 -224
 post -450 -275 -224
+group 1 name=forever: sell lower
+stop -1760 1568 -224
+stop -625 150 16
+stop -898 -598 -80 throw=smoke,flash
+stop -388 -875 -324 do=hold until=62
+stop -898 -598 -80
+stop -550 -395 16
+stop -600 -425 -224
+stop -450 -275 -224
+stop 1050 -100 -224
+post 1050 -100 -224
+group 1 for=bomb name=ZY: bomb outside
+stop -1700 1350 -224
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=wait until=62 throw=smoke,flash
+stop -898 -598 -80
+stop -550 -395 16
+stop -600 -425 -224
+stop -450 -275 -224
+stop 250 250 -224
+stop 700 100 -224 throw=flash,he
+stop 1300 -160 -224
+post 1300 -160 -224
+group 1 for=awp gun=awp name=K1ngZ: AWP
+stop -1700 1350 -224
+stop -300 720 -224 do=hold until=30 throw=smoke
+stop -625 150 16
+stop -898 -598 -80
+stop -388 -875 -324 do=hold until=62
+stop -898 -598 -80
+stop -550 -395 16
+stop -600 -425 -224
+stop -450 -275 -224
+post -450 -275 -224
+group 1 job=bait name=baeseulki: alley fake, mid
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224 do=hold until=50 throw=he,flash
+stop 200 1550 -224
+stop -300 720 -224
+stop 250 250 -224
+stop 700 100 -224
+post 700 100 -224
+plan t src=EG era=2008 conf=well id=p4-train-eg ref=GF-PFP-42982 name=EG fast outside split
+group 2 job=entry name=Nepo- n0thing: ladder
+stop -1760 1568 -224
+stop -625 150 16 throw=flash
+stop -550 -395 16
+stop -600 -425 -224 throw=smoke,smoke,flash
+stop -450 -275 -224 throw=he
+stop 1050 -100 -224
+post 700 100 -224
+post 1050 -100 -224
+group 2 name=chE stENo: mid
+stop -1700 1350 -224
+stop -300 720 -224
+stop 250 250 -224 throw=smoke,smoke,flash
+stop 700 100 -224 throw=flash,he
+stop 1600 -250 -224
+post 250 250 -224
+post 1600 -250 -224
+group 1 for=bomb name=NineSpot: bomb, alley
+stop -1760 1568 -224
+stop 200 1550 -224
+stop 1250 900 -224
+stop 1000 450 -224 do=wait for=3
+stop 1300 -160 -224
+post 1300 -160 -224
 plan t when=broke buy=save src=era era=all conf=well id=eco-t-eco name=Eco rush ivy
 group 5 name=Ivy
 stop -1760 1568 -224
@@ -690,17 +784,38 @@ stop 1750 -1400 -324
 stop 1300 -925 -324
 stop 260 -1280 -360 do=hold on=contact throw=flash
 post 1300 -925 -324
-plan ct src=PGS era=2008 conf=well id=train-ct-pgs name=PGS 4-1
-group 4 name=Open site
+plan ct src=Pentagram era=2008 conf=well id=train-ct-pgs ref=GF-PFP-42240 name=Pentagram 4-1 outside
+group 1 for=awp gun=awp name=LUq: AWP alley
 stop 1750 -1400 -324
 stop 1600 -850 -324
-stop 1300 -160 -224 do=hold on=contact
+stop 1600 -250 -224
+stop 1000 450 -224 do=hold on=contact
 post 1600 -250 -224
-post 1300 -160 -224
-group 1 for=anchor name=Closed site
+group 1 name=TaZ: ladder room, Z flash
 stop 1750 -1400 -324
-stop 1300 -925 -324 do=hold on=contact
-post 1300 -925 -324
+stop 1600 -850 -324 throw=flash
+stop 900 -600 -224
+stop 700 100 -224
+stop -450 -275 -224 do=hold on=contact
+post -450 -275 -224
+group 1 name=Neo: mid
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 900 -600 -224 throw=he
+stop 700 100 -224 do=hold on=contact throw=flash
+post 900 -600 -224
+group 1 name=Loord: outside support
+stop 1750 -1400 -324
+stop 1600 -850 -324
+stop 1600 -250 -224
+stop 1300 -160 -224 do=hold on=contact throw=flash
+post 1600 -250 -224
+group 1 for=anchor need=1 job=alive name=kuben: inner alone
+stop 1750 -1400 -324
+stop 1600 -850 -324 throw=he
+stop 1300 -925 -324
+stop 260 -1280 -360 do=hold on=contact throw=flash
+post 1600 -850 -324
 plan ct src=era era=all conf=well id=eco-ct-antieco name=Anti-eco nade stack
 group 2 name=Ivy HEs
 stop 1750 -1400 -324
