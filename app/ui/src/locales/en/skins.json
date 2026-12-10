@@ -17,6 +17,7 @@
   "applied": "{{name}} is in your game. You'll see it from the next map.",
   "appliedSome": "Applied, except: {{skipped}}",
   "reverted": "The {{weapon}} has its own look again.",
+  "revertedHands": "Your hands have their own look again.",
   "sharedFile": "Saved the skin file. Anyone with Loner-Strike can open it in Skin Studio.",
   "openFile": "Open a skin file",
   "imported": "Added the skin to your skins.",

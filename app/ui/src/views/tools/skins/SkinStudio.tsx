@@ -416,6 +416,7 @@ export default function SkinStudio() {
   const skins = saved.data?.skins ?? [];
   const label = (id: string) => (id === "hands" ? tx("handsLabel") : weapons.data.weapons.find((w) => w.id === id)?.label ?? id.replace(/^(custom|player):/, ""));
   // a skin a server can take: a game weapon's or a team's player model
+  const revertedText = (id: string) => (id === "hands" ? tx("revertedHands") : tx("reverted", { weapon: label(id) }));
   const sendable = (id: string) => (!id.startsWith("custom:") && id !== "hands" && id !== "player:vip");
 
   return (
@@ -446,7 +447,7 @@ export default function SkinStudio() {
                 </button>
                 <span className="sks-saved-act">
                   {s.applied ? (
-                    <BusyButton className="btn small" busy={busy === `revert:${s.id}`} disabled={!!busy} label={tx("revert")} busyLabel={tx("busy.reverting")} onClick={() => void act(`revert:${s.id}`, () => revertSkin({ id: s.id }), tx("reverted", { weapon: label(s.weapon) }))} />
+                    <BusyButton className="btn small" busy={busy === `revert:${s.id}`} disabled={!!busy} label={tx("revert")} busyLabel={tx("busy.reverting")} onClick={() => void act(`revert:${s.id}`, () => revertSkin({ id: s.id }), revertedText(s.weapon))} />
                   ) : (
                     <BusyButton className="btn small" busy={busy === `apply:${s.id}`} disabled={!!busy} label={tx("apply")} busyLabel={tx("busy.applying")} onClick={() => void act(`apply:${s.id}`, () => applySkin(s.id), tx("applied", { name: s.name }))} />
                   )}
@@ -671,7 +672,7 @@ export default function SkinStudio() {
                   <BusyButton className="btn primary" busy={busy === "apply"} disabled={!!busy || edited === 0} label={tx("saveApply")} busyLabel={tx("busy.applying")} onClick={() => void save(true)} />
                   <BusyButton className="btn" busy={busy === "save"} disabled={!!busy || edited === 0} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save(false)} />
                   {weapon && skins.some((s) => s.applied && s.weapon === weapon.id) && (
-                    <BusyButton className="btn" busy={busy === "revert"} disabled={!!busy} label={tx("revertWeapon", { weapon: weapon.label })} busyLabel={tx("busy.reverting")} onClick={() => void act("revert", () => revertSkin({ weapon: weapon.id }), tx("reverted", { weapon: weapon.label }))} />
+                    <BusyButton className="btn" busy={busy === "revert"} disabled={!!busy} label={tx("revertWeapon", { weapon: weapon.label })} busyLabel={tx("busy.reverting")} onClick={() => void act("revert", () => revertSkin({ weapon: weapon.id }), revertedText(weapon.id))} />
                   )}
                 </div>
                 <p className="muted small-note">{tx("changedCount", { count: edited })} {tx("clientOnly")}</p>

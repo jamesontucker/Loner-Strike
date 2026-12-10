@@ -197,5 +197,20 @@ test("Skin Studio player models: a CT with a logo on the vest", async ({ page })
   await expect(page.getByRole("button", { name: "Add text" })).toHaveCount(0);
   await page.waitForTimeout(1500);
   await shots("3-hands");
+
+  // pink gloves on every first-person weapon, merged with a weapon's own skin, then off again
+  const HANDS = `Pink gloves ${Date.now() % 100000}`;
+  await page.getByRole("button", { name: "Make it pink" }).click();
+  await page.waitForTimeout(800);
+  await page.getByRole("textbox", { name: "Name" }).fill(HANDS);
+  await page.getByRole("button", { name: "Save and apply" }).click();
+  await expect(page.getByText(`${HANDS} is in your game.`)).toBeVisible({ timeout: 90_000 });
+  const gloves = page.getByRole("list", { name: "Saved skins" }).locator("li", { hasText: HANDS });
+  await expect(gloves.getByText("In game")).toBeVisible();
+  await gloves.getByRole("button", { name: "Revert" }).click();
+  await expect(page.getByText("Your hands have their own look again.")).toBeVisible({ timeout: 90_000 });
+  await gloves.getByRole("button", { name: "Delete" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
+  await expect(gloves).toHaveCount(0, { timeout: 15_000 });
   expect(problems).toEqual([]);
 });
