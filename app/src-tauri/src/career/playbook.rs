@@ -587,23 +587,35 @@ const ERA_BOOKS: &[(&str, &str)] = &[
     ("de_aztec", include_str!("../tools/tactics/era/de_aztec.lsp")),
     ("de_cbble", include_str!("../tools/tactics/era/de_cbble.lsp")),
     ("de_dust", include_str!("../tools/tactics/era/de_dust.lsp")),
+    ("de_cpl_mill", include_str!("../tools/tactics/era/de_cpl_mill.lsp")),
+    ("de_clan1_mill", include_str!("../tools/tactics/era/de_clan1_mill.lsp")),
+    ("de_cpl_strike", include_str!("../tools/tactics/era/de_cpl_strike.lsp")),
+    ("de_cpl_fire", include_str!("../tools/tactics/era/de_cpl_fire.lsp")),
+    ("de_tuscan", include_str!("../tools/tactics/era/de_tuscan.lsp")),
+    ("de_russka", include_str!("../tools/tactics/era/de_russka.lsp")),
+    ("de_forge", include_str!("../tools/tactics/era/de_forge.lsp")),
+    ("de_contra", include_str!("../tools/tactics/era/de_contra.lsp")),
+    ("de_mirage", include_str!("../tools/tactics/era/de_mirage.lsp")),
+    ("de_prodigy", include_str!("../tools/tactics/era/de_prodigy.lsp")),
+    ("de_piranesi", include_str!("../tools/tactics/era/de_piranesi.lsp")),
 ];
 
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
-const COMMON_SRC: &[&str] = &["CSS", "era", "common", "community", "inferred", "GotFrag", "GameStar", "GSC", "Aztec-RU", "hacks-cs", "FAKE-04"];
+/// (and `era-style`: the maps with no team sources get the era's common shapes, labeled so)
+const COMMON_SRC: &[&str] = &["CSS", "era", "era-style", "common", "community", "inferred", "GotFrag", "GameStar", "GSC", "Aztec-RU", "hacks-cs", "FAKE-04", "FORGE-06", "TUSCAN-05", "CONTRA-C", "UK", "GB"];
 
 /// A style's real teams: the clans of that style play those teams' plays (SEASON-ERA-RESEARCH.md
 /// part 3 styles, matched to the teams the research has books for)
 fn style_teams(style: &str) -> &'static [&'static str] {
     match style {
         // fast, all-in hits and early aggression
-        "rush" => &["MiBR", "x3o", "Rival", "Project_kr", "Hacker.GM", "AGaming"],
+        "rush" => &["MiBR", "x3o", "Rival", "Project_kr", "Hacker.GM", "AGaming", "wNv", "wNv.GM", "g3x"],
         // AWP picks first, then hit the weak side
-        "awp" => &["NoA", "Verge", "EG", "SK", "fnatic"],
+        "awp" => &["NoA", "Verge", "EG", "SK", "SK.swe", "fnatic", "Fnatic", "NiP", "JMC"],
         // slow defaults, map control, late calls
-        "slow" => &["compLexity", "SoA", "VP", "Pentagram", "H2k", "PGS"],
+        "slow" => &["compLexity", "SoA", "VP", "Pentagram", "H2k", "PGS", "Lunatic-Hai", "Forze", "ESC"],
         // fakes and splits
-        "fakes" => &["3D", "WEW", "mousesports", "mouz", "Bootman"],
+        "fakes" => &["3D", "WEW", "mousesports", "mouz", "Bootman", "x6tence", "eoL", "Begrip", "Attax"],
         _ => &[],
     }
 }
