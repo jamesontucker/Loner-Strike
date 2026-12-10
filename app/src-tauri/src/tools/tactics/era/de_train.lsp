@@ -1295,7 +1295,7 @@ stop -300 720 -224 throw=smoke,flash
 stop -625 150 16
 stop -550 -395 16 do=hold
 post -550 -395 16
-plan t deadline=82 src=GotFrag Midway era=2004 conf=common id=p5-train-fake ref=GF-5621 name=Fake outer to inner via low ramp
+plan t deadline=82 src=GotFrag-Midway era=2004 conf=common id=p5-train-fake ref=GF-5621 name=Fake outer to inner via low ramp
 group 2 job=bait name=Alley: smoke and flash outer
 stop -1760 1568 -224
 stop 200 1550 -224
