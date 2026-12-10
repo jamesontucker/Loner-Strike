@@ -1253,7 +1253,7 @@
     "mapNote": "Practice is on the next match's map.",
     "drill": "Plans to drill",
     "drillNone": "Nobody's run a plan yet: the first night teaches the book.",
-    "drillNote": "None ticked: they run the whole book.",
+    "drillNote": "None checked: they run the whole book.",
     "start": {
       "dryrun": "Set up and go to the night",
       "scrim": "Set up and go to the night",
@@ -3273,7 +3273,7 @@
       "noPlans": "You haven't run enough plans yet for him to know them.",
       "ifGone": "If he's gone:",
       "ifGone_f": "If she's gone:",
-      "goneText": "a last away message, the name greyed out in the channel. Some come back years later. Most don't.",
+      "goneText": "a last away message, the name grayed out in the channel. Some come back years later. Most don't.",
       "odds": "Who comes back depends on temper, ego, how you did it and how long they were in.",
       "do": "Kick {{name}}",
       "keep": "Keep him",
