@@ -29,8 +29,9 @@ On a dedicated server there are no friends files, so nothing changes there.
 ## Files (all in `addons/amxmodx/data/gamemodes/` of the game the app plays)
 
 ### botfriends.ini (app writes; on every change to the list and before every Play start)
-(Not `friends.ini`: in that folder it's the server name and join password of Server settings' Friends tab,
-`gamesecrets.rs` FRIENDS. The app never touches it.)
+(Renamed from `friends.ini` by the plugins half, 2026-12-09: `data/gamemodes/friends.ini` is already the server
+name and join password of Server settings' Friends tab (JSON, a secret file: `servers.rs`, `gamesecrets.rs`,
+`gamemodes.sma` migrate_secret). Every plugin reads `botfriends.ini`.)
 ```
 ; Written by Loner-Strike: your bot friends (Play > Friends). Changed by the app: don't edit.
 [people]
@@ -40,6 +41,8 @@ Nap|joker|humor=dry temper=calm style=lurk aim=60 reflexes=55 aggression=40 team
 Nap|1|with|0|bot
 Mira|0|random|0|real
 ```
+- Names never contain `|` (it separates fields): the plugins match a player called `GG | Glacier` to `GG / Glacier`,
+  and write names with `/` in its place everywhere (events, last game).
 - `[people]` lines are gm_people's fixed-people format (name|archetype or -|traits and numbers). gm_people reads the
   `[people]` of this file in every game (not only Career nights), so a friend is the same person everywhere.
 - `[friends]` lists every friend (invited or not): a friend who turns up as a regular is still a friend.
@@ -68,8 +71,15 @@ Skill comes from the card's stats the same way a Career night does it (`career::
 friend is never stronger than a stranger with the same numbers.
 
 ### BotProfile_Friends.db (composed: the app for the first map, gamemodes.amxx for later maps)
+In `addons/amxmodx/data/gamemodes/` like the others; `bot_profile_db` is that relative path
+(`addons/amxmodx/data/gamemodes/BotProfile_Friends.db`).
 `friends_profiles.db` + a blank line + the bot style's file for that mode and map (the file the game would have loaded).
-First line: `// friends + <style file>` so it's only rewritten when the source changes. Used only when botfriends.ini
+First line: `// friends + <style file>`. gamemodes.amxx compares the whole file with what it would write (that line,
+friends_profiles.db, a blank line, the style file) and rewrites it only when something differs, so a new invite with
+the same style is picked up too. Style file = the bot style's file for the next map's mode (botplay.ini's
+`_Solo`/`_Hold` variant), else the roster picked in the menu, else `BotProfile.db`. If the map loaded another file,
+gamemodes.amxx reloads the first map once (as it already does for the bot style), so nobody is brought in from a
+file without the friends' blocks. Used only when botfriends.ini
 has someone invited and the profiles file exists, and never on a Career night (`+localinfo ls_career`).
 It lives in the data folder like the other files: the app starts the map with
 `bot_profile_db "addons/amxmodx/data/gamemodes/BotProfile_Friends.db"` (a path in the game folder). With no bot
@@ -85,7 +95,12 @@ when=<unix seconds>
 ; name|archetype|traits with aim= reflexes= aggression= teamwork=|kills|deaths|rel|fam|bot|friend
 Nap|joker|humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70|12|9|3|4|1|1
 ```
-`rel` and `fam` are what that bot thinks of you (gm_people's numbers). The app shows it as "Who was in your last game"
+`rel` and `fam` are what that bot thinks of you (gm_people's numbers). Everyone but you is listed: people too
+(`bot` 0, archetype `-`, empty traits, rel/fam 0), and players who left during the map (as they were when they left).
+Bots are listed by their own name (no clan tag; a renamed newcomer's real one). The traits are every trait
+(`warmth= ego= temper= talk= humor= age= skill= role= region= style=`), `hobby=` twice, then `aim= reflexes=
+aggression= teamwork=` (a fixed person's own; else aim/reflexes from how good it plays: gm_humanbots' level or the
+skill trait, and aggression/teamwork as the brain is told). Written as a `.part` file and renamed. The app shows it as "Who was in your last game"
 (Play, after a game) with Add friend, and updates the friends' history from it (games together, affinity, kills).
 The app counts a game once: the same map and mode written again within 3 hours with nobody's numbers lower is the
 same game (only the new kills and deaths are added); `when` going back or numbers going down is a new game.
@@ -98,7 +113,9 @@ tilty 50), utility 60, then the usual budget.
 add|Nap|joker|humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70|<unix>
 unfriend|Nap|tk|<unix>
 ```
-- `add`: `/friend <name>` in game (a bot in this game, matched like `/friend nap`); the plugin answers in chat. When
+- Until the app empties the file, every plugin applies it on top of botfriends.ini's `[friends]` (an `add` is a
+  friend already, not invited; an `unfriend` isn't one any more), so a friend made in game counts at once.
+- `add`: same traits as last_game.ini. `/friend <name>` in game (a bot in this game, matched like `/friend nap`); the plugin answers in chat. When
   botfriends.ini already lists 32, the plugin says the list is full and writes nothing.
 - `unfriend`: rare and earned: a friend you keep teamkilling or insulting (affinity to you at -3 or lower, after
   several teamkills or insults in a day). The bot says why in chat once; reason `tk` or `insult`.
@@ -118,3 +135,44 @@ unfriend|Nap|tk|<unix>
   suggestions; never a guarantee.
 - **Affinity** starts high (rel 3 the first time) and moves at a third of the usual speed; good and bad.
 - **Never cheat** outside a Hackers lobby.
+
+## Plugins (what's built, friends-120-pl)
+- `include/ls_friends.inc`: reading botfriends.ini (+ friend_events.txt), matching a player to a friend (name
+  without its clan tag, any case; a `(1)Nap` is someone else), and "you".
+- **You**: cvar `gm_friends_you "<name>"` (registered by gm_people; a bench server stands a bot in for you). Empty:
+  the listen server's host (player 1). A dedicated server with it empty has no "you": no greetings, no affinity
+  change, no last_game.ini.
+- **gamemodes**: BotProfile_Friends.db as above (map start, settings changes, bot style off/on, roster change).
+  Invites at 4.3 s (after the saved bot count is back, before gm_pubserver's few-at-a-time joins at 6 s); on a
+  listen server it waits for the host. Already full: `bot_quota` down first, the adds 1 s later; bots still joining:
+  `bot_quota <full count - n>` then the adds; quota mode `match`: adds, then the count set back. `bot_add_t`/`_ct`
+  when the friend is with/against you and you're on a team (plain team modes), else `bot_add`. Team placement 3.6 s
+  after a round ends (gm_clans is 3.5 s): a dead friend on the wrong side swaps with a dead non-friend bot on the
+  side it wants, or moves when that side is two or more short. Log lines: `Friends: bringing <name> (bot_add_ct)`,
+  `Friends: <name> moved to CT (with you)`, `Friends: wrote BotProfile_Friends.db (friends + <style>)`.
+- **gm_pubserver**: a friend's profile name is kept (no regular name, no tweak); an invited friend's name is never
+  handed to another bot; friends never churn out, are never picked to make room, and are left out of clan sides.
+- **gm_people**: botfriends.ini's `[people]` read in every game (before Career's people_fixed.ini, which wins);
+  first time as a friend: rel 3 (vault `#fr|<name>`); a friend's feelings about you move at a third (remainder
+  carried). `/friend <name>` (say, say_team), `friend <name>` (console), `gm_friend <name>` (server console, as
+  you): only you; chat answers `PPL_FRIEND_*` (loner_en.txt) and the bot says a `[friend_added]` line. Unfriend: a
+  teamkill or an insult/accuse note from you counts (vault `#unf|<name>`, per day); at 3 in a day with rel <= -3.
+  Natives: `people_is_friend(id)`, `people_friend_kind(id)` (0 none, 1 bot, 2 made, 3 real), `people_you()`,
+  `people_friends_you()` (how many friends are in the game). Line condition `friend=1` (this bot is your friend,
+  said to you) / `friend=2` (two friends).
+- **gm_botchat**: sections in `configs/gamemodes/botchat-friends.ini`: `friend_hi` (a friend joins, you're here),
+  `friend_welcome` (you join), `friend_banter` (to you), `friend_pals` (to another friend), `friend_defend` (to
+  whoever trash-talked you), `friend_trade` (team chat as it sticks with you), `friend_added`, `friend_unfriend_tk`,
+  `friend_unfriend_insult`. Friend lines to you: x1.8 chance and x1.5 bid, inside the director's caps; replies to
+  what you type x1.4 with friends in; friends weigh x3 as the one answering you; chat requests to a friend +0.25
+  (`req_odds`). On 30% of rounds (brain, not a match/deathmatch/steered mode) a teammate friend that isn't carrying
+  the bomb, holding an AWP, on an order, in a fight or busy with its role gets the "trade me" order on you.
+- **gm_humanbots**: a friend is never picked as the occasional hacker (and loses it if it was).
+- **gm_tactics**: on "Let's do" with Tactics not on Always, it sets `bot_ls_plan_friends "<odds> <id> ..."` (each
+  friend on your side: odds + 55% of what's left, at most 97) before `ls_plan call`, when the brain has that cvar.
+  **Brain follow-up needed** (not in the plugins): the plan's per-bot roll (`cs_bot_ls_plans.cpp`, `Assign`:
+  `if (s.odds < 100 && RANDOM_LONG(1, 100) > s.odds) continue;`) should use the cvar's odds for a bot listed there.
+  Until then a friend goes along with a plan at the team's odds; chat requests (follow, cover, hold, go b...) already
+  favor friends.
+- Not changed for friends anywhere: aim, reflexes, skill, the profile's numbers (friends play at their own card's
+  level).

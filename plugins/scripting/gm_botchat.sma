@@ -127,6 +127,13 @@ native people_get(id, const key[])
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
+// gm_people (optional): your bot friends (docs/notes/BotFriends.md): a friend bot, its kind,
+// who "you" are, how many friends are in the game
+native people_is_friend(id)
+native people_friend_kind(id)
+native people_you()
+native people_friends_you()
+new bool:g_NoFriends                // (an older gm_people without them: no friends)
 
 // gm_humanbots (optional): the bot is afk; the enemy it has in view (0 none)
 native hb_bot_afk(id)
@@ -323,6 +330,9 @@ new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33
 new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], g_ReqPlace[33][32], bool:g_ReqTeam[33]
 #define TASK_FLASHGO 9760                  // after their flash (+ person)
 #define TASK_DISCO 9800
+#define TASK_FRIENDS 2650000             // friends' banter (one)
+#define TASK_FRIEND_HI 2650100           // a friend's hi as it joins (+ bot)
+#define TASK_FRIEND_SHADOW 2650200       // a friend sticking with you this round (+ bot)
 #define TASK_RED 9801
 #define TASK_GUNOUT 9720                   // its gun kept in its hands (+ bot)
 #define TASK_GIFT 9680                     // the bomb on its way to someone (+ bot)
@@ -909,6 +919,8 @@ public plugin_init()
 	register_clcmd("say_team", "cmd_say_team")
 
 	register_logevent("ev_round_live", 2, "1=Round_Start")
+	// bot friends: now and then one says something to you, or to another friend
+	set_task(20.0, "task_friend_banter", TASK_FRIENDS, _, _, "b")
 
 	get_configsdir(g_CfgDir, charsmax(g_CfgDir))
 	g_Sections = TrieCreate()
@@ -938,6 +950,7 @@ public ev_round_live()
 	start_waiting_requests()
 	rules_round()
 	favors_round()
+	friend_shadow_round()
 }
 
 new Float:g_DefuseAt[33], Float:g_PlantAt[33]
@@ -1043,6 +1056,8 @@ public native_filter(const name[], index, trap)
 		g_NoSprayNative = true
 	if (!trap && equal(name, "people_name"))
 		g_NoPeopleName = true
+	if (!trap && (equal(name, "people_is_friend") || equal(name, "people_you") || equal(name, "people_friends_you")))
+		g_NoFriends = true
 	if (!trap && equal(name, "hb_release"))
 		g_NoReleaseNative = true
 	if (!trap && equal(name, "bf_danger"))
@@ -2484,6 +2499,9 @@ public client_putinserver(id)
 			g_JoinedAt[id] = get_gametime() - 1000.0
 			return
 		}
+		// a friend of yours, and you're here: hi to you, by name
+		if (!task_exists(TASK_FRIEND_HI + id))
+			set_task(random_float(4.0, 9.0), "task_friend_hi", TASK_FRIEND_HI + id)
 		if (random_num(1, 100) <= 30 && greet_slot())
 			want(id, "greet", 0, 0.5, random_float(2.0, 8.0) + 2.0 * float(g_GreetCount))
 		// a clanmate already here says hi to them
@@ -2525,6 +2543,9 @@ public task_clan_hello(id)
 public task_welcome(id)
 {
 	if (!is_user_connected(id))
+		return
+	// you, with friends here: they say hi by name (the first one always tries)
+	if (friend_welcome(id))
 		return
 	// back within half an hour of leaving: "wb"
 	if (g_Vault != INVALID_HANDLE)
@@ -3680,6 +3701,9 @@ want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool
 	new Float:boost = personality() * CHATTY[g_Persona[id]] * g_Chatty[id] * talk_factor(id) * mood_factor(section)
 	if (toxic_section(section))
 		boost = floatmin(boost, 3.0)
+	// a friend of yours says more of what's aimed at you (inside the caps above)
+	if (friend_to_you(id, other))
+		boost *= 1.8
 	if (random_float(0.0, 1.0) > base * level_mult() * boost * phase_factor(id, section)
 		* ((match_like() && !equal(section, "callout", 7)) ? 0.4 : 1.0) * style_chat())
 		return
@@ -3724,6 +3748,9 @@ offer(id, other, const text[], const section[], Float:delay, bool:team)
 	g_OfferDelay[o] = delay
 	// a more specific line, and a chattier bot, bid higher; luck decides the rest
 	g_OfferBid[o] = (1.0 + 0.5 * float(g_PickScore)) * CHATTY[g_Persona[id]] * floatsqroot(floatmax(g_Chatty[id], 0.15)) * random_float(0.5, 1.5)
+	// (a friend's line to you wins the moment more often)
+	if (friend_to_you(id, other))
+		g_OfferBid[o] *= 1.5
 	if (!task_exists(TASK_DIRECTOR))
 		set_task(0.15, "task_director", TASK_DIRECTOR)
 }
@@ -4644,6 +4671,9 @@ public task_say(task)
 	// said to a person who can see it: they may answer, and this bot carries on (a thread)
 	if (other && !is_user_bot(other) && !g_PendQuiet[slot] && (!team || get_user_team(other) == get_user_team(id)))
 		thread_said(other, id, g_PendSec[slot], text)
+	// trash talk at you: a friend of yours has your back
+	if (!team && other)
+		friend_defend(id, other, g_PendSec[slot])
 
 	// no answer asked for: now and then someone answers anyway, like on a real server
 	// (the victim to the killer's gloat, the killer to "wtf", a thanks for "nice shot")
@@ -7198,6 +7228,9 @@ responder(human, prefer, who, bool:team)
 			w *= 0.3
 		if (in_combat(i))
 			w *= 0.15
+		// your friends answer you more than the others do
+		if (friend_to_you(i, human))
+			w *= 3.0
 		list[n] = i
 		weight[n++] = w
 		total += w
@@ -13036,6 +13069,9 @@ Float:req_odds(bot, human, it, bool:named)
 		p = 0.9
 	if (named)
 		p += 0.08
+	// a friend of yours goes along with you more (still its own call: the busy and the cold below)
+	if (friend_to_you(bot, human))
+		p += 0.25
 	if (trait(bot, "warmth", "warm"))
 		p += 0.15
 	else if (trait(bot, "warmth", "cold"))
@@ -18818,6 +18854,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	chance *= 0.6 + 0.4 * personality()
 	// trash talk back is capped like any other (rude bots off), and the lobby's mood counts
 	chance *= floatmin(mood_factor(section), 1.3)
+	// your friends in the game: what you type gets answered more
+	if (friends_here_for(id))
+		chance *= 1.4
 	// (Chatty: a line to a bot by name gets that bot's answer, or a teammate's if it can't be seen;
 	// a line to everyone gets answers)
 	if ((to || group) && lv >= 3)
@@ -24547,4 +24586,155 @@ public cmd_jail()
 		add(out, charsmax(out), fmt(" %d/%d/%d/%d/%d", g_JO[k], g_JPlace[k], g_JFlags[k], g_JWho[k], g_JNot[k]))
 	server_print("[bc] jail ^"%s^"%s secs %d", m, out[0] ? out : " none", g_JSecs)
 	return PLUGIN_HANDLED
+}
+
+// ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
+// Friends (gm_people: botfriends.ini) are friends of "you" (gm_friends_you, else the listen server's
+// host). They say hi to you by name, say more to you and answer you more (inside the director's
+// caps), banter with you and with each other, stick up for you when someone trash-talks you, and
+// on some rounds one on your side sticks with you and trades you ("trade me"). Lines:
+// botchat-friends.ini. A friend made after a real player is personality only, like any line here.
+
+new g_FrHiUser[33]                  // the friend that said hi to you in this slot (its userid)
+
+bool:friends_ok()
+{
+	return g_PeopleLib && !g_NoFriends
+}
+
+you_id()
+{
+	return friends_ok() ? people_you() : 0
+}
+
+bool:friend_bot(id)
+{
+	return friends_ok() && id >= 1 && id <= MaxClients && is_user_connected(id) && is_user_bot(id) && people_is_friend(id) == 1
+}
+
+// A friend of yours, and the other one is you
+bool:friend_to_you(bot, other)
+{
+	return other >= 1 && other != bot && friend_bot(bot) && other == you_id()
+}
+
+// You, with friends in the game
+bool:friends_here_for(id)
+{
+	return friends_ok() && id == you_id() && people_friends_you() > 0
+}
+
+// The friends in the game (not you, not afk)
+friends_list(list[32], skip = 0)
+{
+	new n
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != skip && friend_bot(i) && i != you_id() && !bot_afk(i))
+			list[n++] = i
+	return n
+}
+
+// A friend just joined: hi to you, by name, if you're here
+public task_friend_hi(tid)
+{
+	new bot = tid - TASK_FRIEND_HI, you = you_id()
+	if (!you || bot == you || !friend_bot(bot) || g_FrHiUser[bot] == get_user_userid(bot))
+		return
+	// (once for this bot while it's here)
+	g_FrHiUser[bot] = get_user_userid(bot)
+	want(bot, "friend_hi", you, 1.5, -1.0, 1)
+}
+
+// You joined: the friends here say hi (one surely tries, a second now and then); true when one does
+bool:friend_welcome(id)
+{
+	if (!friends_ok() || id != you_id())
+		return false
+	new list[32], n = friends_list(list)
+	if (!n)
+		return false
+	new k = random(n)
+	want(list[k], "friend_welcome", id, 1.5, -1.0, 1)
+	if (n > 1 && random_num(0, 1))
+	{
+		list[k] = list[--n]
+		want(list[random(n)], "friend_hi", id, 0.8, random_float(4.0, 7.0), 1)
+	}
+	return true
+}
+
+// Trash talk at you: a friend (not the one who said it) has your back, now and then
+friend_defend(speaker, other, const section[])
+{
+	if (!friends_ok() || other != you_id() || !toxic_section(section) || friend_bot(speaker) || random_float(0.0, 1.0) > 0.6)
+		return
+	new list[32], n = friends_list(list, speaker)
+	if (!n)
+		return
+	// (a teammate of yours first)
+	new pick = list[random(n)]
+	for (new k = 0; k < n; k++)
+		if (get_user_team(list[k]) == get_user_team(other) && random_num(0, 1))
+			pick = list[k]
+	want(pick, "friend_defend", speaker, 0.9, random_float(1.5, 3.5))
+}
+
+// Every 20 s: a friend may say something to you, or to another friend (when people talk: the
+// dead, freeze time, the round's end; the caps hold)
+public task_friend_banter()
+{
+	new you = you_id()
+	if (!you || g_Career || match_like())
+		return
+	new list[32], n = friends_list(list)
+	if (!n)
+		return
+	new k = random(n), f = list[k]
+	if (n > 1 && random_num(1, 3) == 1)
+	{
+		list[k] = list[--n]
+		want(f, "friend_pals", list[random(n)], 0.25)
+	}
+	else
+		want(f, "friend_banter", you, 0.25)
+}
+
+// Round start: on some rounds a friend on your side sticks with you and trades you (the brain's
+// shadow, as "trade me"); never the bomb carrier, an AWPer, one already on someone's order, or one
+// whose round has it somewhere else (role_busy); not in a match, deathmatch or a steered mode
+friend_shadow_round()
+{
+	new you = you_id()
+	if (!you || !g_Fork || g_Career || match_like() || dm_like() || g_SteeredMode || teams_off() || !is_user_alive(you))
+		return
+	new t = get_user_team(you)
+	if ((t != 1 && t != 2) || random_num(1, 100) > 30)
+		return
+	new list[32], n = friends_list(list), c[32], nc
+	for (new k = 0; k < n; k++)
+	{
+		new b = list[k]
+		if (is_user_alive(b) && get_user_team(b) == t && !g_ReqAct[b] && !user_has_weapon(b, CSW_C4) && !user_has_weapon(b, CSW_AWP))
+			c[nc++] = b
+	}
+	if (nc)
+	{
+		new b = c[random(nc)]
+		set_task(random_float(1.0, 4.0), "task_friend_shadow", TASK_FRIEND_SHADOW + b)
+	}
+}
+
+public task_friend_shadow(tid)
+{
+	new b = tid - TASK_FRIEND_SHADOW, you = you_id()
+	if (!you || !is_user_alive(b) || !is_user_alive(you) || get_user_team(b) != get_user_team(you) || g_ReqAct[b]
+		|| in_combat(b) || role_busy(b, you) || bot_afk(b))
+		return
+	g_LineSecs = 0.0
+	req_set(b, you, I_TRADE, 0, "", true, false, false, 0)
+	req_do(b, you, I_TRADE, 0)
+	want(b, "friend_trade", you, 0.6, -1.0, 0, true)
+	new name[32]
+	get_user_name(b, name, charsmax(name))
+	log_amx("[botchat] friend %s sticks with you this round", name)
 }

@@ -28,6 +28,10 @@
 
 #define MAX_RECORDS 128
 
+// gm_people (optional): your bot friends (docs/notes/BotFriends.md) and who "you" are
+native people_is_friend(id)
+native people_you()
+
 new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
 // A Career night with a bot caller (the brain's bot_ls_caller): a person's call is a suggestion he
 // may turn down ("suggest ...", "how about ..."), or an overrule that wins ("lets do ...", "plan ...");
@@ -46,6 +50,16 @@ public plugin_init()
 	register_cvar("gm_career_calls", "")
 	register_clcmd("say_team", "cmd_say")
 	set_task(1.0, "task_now", 0, _, _, "b")
+}
+
+public plugin_natives()
+{
+	set_native_filter("native_filter")
+}
+
+public native_filter(const name[], index, trap)
+{
+	return (!trap && equal(name, "people_", 7)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 public plugin_cfg()
@@ -292,7 +306,9 @@ public tactics_said(id, const said[])
 			continue
 		static const ODDS[] = { 35, 65, 92, 100 }
 		new p = get_cvar_pointer("gm_botchat_obey")
-		formatex(cmd, charsmax(cmd), "ls_plan call %s %d %s", side[team], ODDS[p ? clamp(get_pcvar_num(p), 0, 3) : 2], msg[len])
+		new odds = ODDS[p ? clamp(get_pcvar_num(p), 0, 3) : 2]
+		friend_odds(id, team, odds)
+		formatex(cmd, charsmax(cmd), "ls_plan call %s %d %s", side[team], odds, msg[len])
 		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
 			return 0
 		client_print(id, print_chat, "%L", id, equal(res, "next") ? "TAC_NEXT" : "TAC_RUNNING", text)
@@ -444,4 +460,31 @@ record(team, bool:won, const plan[])
 		rename_file(tmp, path, 1)
 	}
 	ArrayDestroy(lines)
+}
+
+// Your bot friends go along with your call more than the others (not when everyone always
+// listens): each friend on your side gets a better chance, never a sure one, and the brain still
+// leaves out one that can't (an order, a stunt, the VIP). The brain reads bot_ls_plan_friends
+// "<odds> <id> <id> ..." with the call (an older brain without it: everyone at the team's odds)
+friend_odds(id, team, odds)
+{
+	new pf = get_cvar_pointer("bot_ls_plan_friends")
+	if (!pf)
+		return
+	new list[128]
+	if (odds < 100 && LibraryExists("gm_people", LibType_Library) && people_you() == id)
+	{
+		new fodds = min(97, odds + (100 - odds) * 55 / 100)
+		formatex(list, charsmax(list), "%d", fodds)
+		new n
+		for (new b = 1; b <= MaxClients; b++)
+			if (is_user_connected(b) && is_user_bot(b) && get_user_team(b) == team && people_is_friend(b) == 1)
+			{
+				add(list, charsmax(list), fmt(" %d", b))
+				n++
+			}
+		if (!n)
+			list[0] = 0
+	}
+	set_pcvar_string(pf, list)
 }

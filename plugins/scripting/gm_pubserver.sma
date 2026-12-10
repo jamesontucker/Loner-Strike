@@ -47,6 +47,7 @@
 #include <amxmisc>
 #include <fakemeta>
 #include <cstrike>
+#include <ls_friends>
 
 // gm_botchat (optional): bots' lines
 native botchat_say(id, const section[], other, Float:chance)
@@ -577,6 +578,9 @@ bool:tag_fits(const name[])
 
 bool:name_in_use(const name[])
 {
+	// (an invited friend's name is theirs: never handed to another bot, so they can join by it)
+	if (invited_friend(name))
+		return true
 	new other[32]
 	for (new i = 1; i <= MaxClients; i++)
 	{
@@ -609,6 +613,9 @@ bool:free_name(name[], len)
 public fw_create_fake_client(const netname[])
 {
 	if (g_Creating || g_Career || !ArraySize(g_Pool))
+		return FMRES_IGNORED
+	// a bot friend (bot_add by name, or the game's pick from the friends' file) keeps its name
+	if (friend_index(netname) >= 0)
 		return FMRES_IGNORED
 
 	new name[32], untweaked[32], bool:found, bool:regular
@@ -731,7 +738,7 @@ public task_churn()
 	new dead[32], alive[32], nd, na
 	for (new i = 1; i <= MaxClients; i++)
 	{
-		if (!is_user_connected(i) || !is_user_bot(i) || is_user_hltv(i))
+		if (!is_user_connected(i) || !is_user_bot(i) || is_user_hltv(i) || is_friend(i))
 			continue
 		if (is_user_alive(i))
 			alive[na++] = i
@@ -1137,8 +1144,9 @@ public task_group_clans()
 		return
 
 	new tags[33][16]
+	// (a bot friend's side is gamemodes.amxx's: with you, against you or as it falls)
 	for (new id = 1; id <= MaxClients; id++)
-		if (is_user_connected(id) && is_user_bot(id))
+		if (is_user_connected(id) && is_user_bot(id) && !is_friend(id))
 			clan_of(id, tags[id], charsmax(tags[]))
 
 	// one swap per round is enough to look natural
@@ -2435,7 +2443,8 @@ pick_leaver(team = 0)
 	new bool:planted = engfunc(EngFunc_FindEntityByString, -1, "model", "models/w_c4.mdl") > 0
 	for (new i = 1; i <= MaxClients; i++)
 	{
-		if (!is_user_connected(i) || !is_user_bot(i) || is_user_hltv(i) || g_Leaving[i])
+		// (never a bot friend)
+		if (!is_user_connected(i) || !is_user_bot(i) || is_user_hltv(i) || g_Leaving[i] || is_friend(i))
 			continue
 		new t = get_user_team(i)
 		// (never, if it can be helped, one the round hangs on: the bomb carrier, a planter or
@@ -2848,4 +2857,50 @@ show_welcome(id)
 		"<tr><td><b>/welcome</b></td><td>%L</td></tr></table><p class=d>%s</p></body></html>",
 		id, "PB_WELCOME_AGAIN", welcome_note(note, charsmax(note)) ? note : fmt("%L", id, "PB_WELCOME_DEFAULT_NOTE"))
 	ls_show_motd(id, html, hostesc[0] ? host : fmt("%L", id, "PB_WELCOME_TITLE"))
+}
+
+// ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
+// A friend (botfriends.ini's [friends]) is never renamed, never the one to leave (come & go,
+// making room for a person) and never put on a side for a clan. Read again every few seconds,
+// as the app changes the list.
+
+new g_FrName[LSF_MAX][32], g_FrInv[LSF_MAX], g_FrTeam[LSF_MAX], g_FrAlways[LSF_MAX], g_FrKind[LSF_MAX], g_FrCount
+new Float:g_FrReadAt = -100.0
+
+friends_fresh()
+{
+	if (get_gametime() - g_FrReadAt < 5.0 && g_FrReadAt > 0.0)
+		return
+	g_FrReadAt = get_gametime()
+	g_FrCount = g_Career ? 0 : lsf_load(g_FrName, g_FrInv, g_FrTeam, g_FrAlways, g_FrKind)
+}
+
+// The friend a name is (its index), or -1
+friend_index(const name[])
+{
+	friends_fresh()
+	if (!g_FrCount || (name[0] == '(' && isdigit(name[1])))
+		return -1
+	new bare[32]
+	lsf_bare(name, bare, charsmax(bare))
+	lsf_clean(bare)
+	for (new i = 0; i < g_FrCount; i++)
+		if (equali(bare, g_FrName[i]))
+			return i
+	return -1
+}
+
+bool:invited_friend(const name[])
+{
+	new i = friend_index(name)
+	return i >= 0 && g_FrInv[i] != 0
+}
+
+bool:is_friend(id)
+{
+	if (!is_user_connected(id) || !is_user_bot(id))
+		return false
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	return friend_index(name) >= 0
 }
