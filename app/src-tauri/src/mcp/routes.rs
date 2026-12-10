@@ -647,7 +647,7 @@ pub const USER_ONLY_LIST: &[&str] = &[
 pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
     ("POST", "/api/cards/discord/hook", "sets the person's Discord webhook for share cards, a secret; posting a card there is /api/cards/discord/post (asks)"),
-    ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own (it refuses requests without the panel header)"),
+    ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own"),
     ("POST", "/api/app/quit-answer", "the person's own answer to whether to quit with unsaved work"),
     ("GET", "/api/tools/drafts/:tool", "the person's unsaved work, kept for recovery by the tool's own page"),
     ("POST", "/api/tools/drafts/:tool", "would overwrite the person's unsaved work kept for recovery"),
@@ -1922,15 +1922,16 @@ pub fn has_mask(v: &Value) -> bool {
 /// What each part of the app is, for app_routes.
 pub const AREAS: &[(&str, &str)] = &[
     ("/api/state", "the game being played or the server named by target: map, mode, players, settings"),
-    ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode..."),
+    ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode...; gm_set {args: [cvar, value]} sets one of the game's settings live (e.g. gm_trail, the plan trail; settings_list and settings_set are the typed way); changing or restarting the map, changing the mode or starting a mode vote, kicking, banning or slaying, and deleting a preset ask"),
     ("/api/maps", "the game's maps"),
-    ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render answers an agent only that it worked, the template and the size, never the picture; save, copying, posting to Discord or the share sheet show the person the card or ask; pictures in a card are the app page's only)"),
+    ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render answers an agent only that it worked, the template and the size, never the picture; save, copying, posting to Discord or the share sheet show the person the card or ask; pictures in a card are the app page's only). GET lists the templates; a card is {template, size, caption, data, show_name}: /render, /save (a save dialog), /copy (asks), /os-share {card} (asks), /discord/post {card, message} (asks)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),
     ("/api/health", "Loner-Strike's setup check in the game"),
     ("/api/app/launch", "start the game: {map, mode, bots, restart, menu}"),
     ("/api/app/mode-settings", "a mode's saved settings"),
-    ("/api/app/saved-settings", "saved settings for the next start"),
+    ("/api/app/saved-settings", "saved settings for the next start: GET (?mode=) reads them; POST {cvar, value, mode?} saves one (e.g. gm_hostage_ai, gm_trail; settings_list and settings_set are the typed way), /bots, /addon; resetting asks"),
+    ("/api/app/overlay", "the overlay, Loner-Strike's own window over the game: POST {on?} opens or closes it (no on: the other way round); /settings GET or POST {borderless, menu}: Play starts the game borderless, and /overlay in the game opens the in-game menu instead"),
     ("/api/app", "the app: version, game, preferences, storage, LAN addresses"),
     ("/api/admins", "admins, VIPs, kicks and bans"),
     ("/api/lists", "lists shared between servers (bans, admins, maps)"),
@@ -1940,10 +1941,12 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
-    ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), the next night: play or watch it ({night, how, resume}), skip it (bots on a hidden server: {night, resume}), stop that"),
+    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files; /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller} (see /world), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}; asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
+    ("/api/career/:id/more", "Career extras, one route: {do, ...} answers the whole view plus did. Plain: rest, restInstead {night}, events {freq, off}, world {preset, features}, site {custom}, siteMute {on}, cupSkip {cup}, pickupInvite {player}. Asking: buy {what, who} (from the fund), cupJoin {cup}, poach {player, quiet}, claimThem {clan}, siteDelete {what, index}, siteFile {kind, name, data: base64} (music or a banner picture), siteFileRemove {kind}, skins {made: [{unlock, target, png}]} (earned looks as Skin Studio skins; without made it only deletes the skins of looks that are gone)"),
+    ("/api/career/:id/site-file", "a file of the career's clan site (its music or banner picture), by name"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
-    ("/api/botsprays", "the pictures bots spray on walls: GET lists them; POST /add {name, image: data URL}, /set {file, on}, /remove {file}"),
+    ("/api/botsprays", "the pictures bots spray on walls (on the game or the server named by target; at most 12 on; from the next map): GET lists them; POST /add {name, image: data URL}, /set {file, on}, /remove {file} (asks)"),
     ("/api/welcome", "the welcome message"),
     ("/api/sounds", "sounds, round music, announcer"),
     ("/api/voice", "voice chat add-on"),
@@ -1963,7 +1966,8 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/roles", "Loner-Strike community roles: server claim, moderator applications, invites (each change asks)"),
     ("/api/tools", "Tools: maps, viewer data, editor, nav fixer, doctor, map simulator, replay, studios, compile, radar, demos, community, people, config"),
     ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game, send them to servers (asks)"),
-    ("/api/tools/skins", "Skin Studio: saved skins for weapons, player models and hands (list, get, model textures, sticker places), save a new one, apply to your game, revert, send to a server, delete (those ask)"),
+    ("/api/tools/skins", "Skin Studio: skins for weapons, player models (player:<name>) and the hands. GET weapons (what can be skinned), model?path= (its textures), bundle, list, get?id=, spot?path=&spot= (a ready sticker place), servers?id=. POST save {name, weapon, dither, models: [{slot, path, textures, layers}]} (stickers are layers: each a PNG with its place; a new skin is a change, saving over one (with id) asks), decals and quantize (previews), export, import and export-texture (the person's save or open dialog). Asking: apply {id} (into your game), revert {id or weapon}, send {id, server, remove} (to one of your servers), delete {id}. Publishing: /api/tools/community/publish-skin/:id"),
+    ("/api/tools/community/publish-skin", "Skin Studio publishing: GET whether a skin is ready to publish; POST builds its package {title, author, summary, member, preview} (asks)"),
     ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), give one in the running game, send to servers (asks)"),
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),
@@ -1977,7 +1981,12 @@ pub const AREAS: &[(&str, &str)] = &[
 ];
 
 pub fn area_of(path: &str) -> &'static str {
-    AREAS.iter().filter(|(p, _)| path.starts_with(p)).max_by_key(|(p, _)| p.len()).map(|(_, d)| *d).unwrap_or("")
+    area_key(path).and_then(|k| AREAS.iter().find(|(p, _)| *p == k)).map(|(_, d)| *d).unwrap_or("")
+}
+
+/// The AREAS prefix a route is in (the longest that fits).
+pub fn area_key(path: &str) -> Option<&'static str> {
+    AREAS.iter().filter(|(p, _)| path.starts_with(p)).max_by_key(|(p, _)| p.len()).map(|(p, _)| *p)
 }
 
 #[cfg(test)]

@@ -318,7 +318,7 @@ fn more_specs() -> Vec<Spec> {
     vec![
         Spec { name: "app_routes", title: "The app's routes", kind: Read,
             schema: || obj(json!({"search": {"type": "string", "description": "Words in the path or what it's for"}}), &[]),
-            description: "Every route of the app agents can use with app_call: method, path, what it's for, and whether it reads, changes, asks the person first or is the person's alone. Anything the app window can do goes through these same routes and rules." },
+            description: "Every route of the app agents can use with app_call: method, path, its area, and whether it reads, changes, asks the person first or is the person's alone; areas says once what each area is for, the bodies its routes take and which ask. Anything the app window can do goes through these same routes and rules (search e.g. career, skins, cards, overlay, botsprays, saved-settings)." },
         Spec { name: "app_call", title: "Use the app", kind: Read,
             schema: || obj(json!({
                 "method": {"type": "string", "enum": ["GET", "POST"]},
@@ -327,7 +327,7 @@ fn more_specs() -> Vec<Spec> {
                 "body": {"type": "object", "description": "The JSON body for a POST, as the app's page sends it"},
                 "target": {"type": "string", "description": "For routes about \"the game\" (/api/state, /api/cmd, ...): one of the person's server ids to aim them at that server instead"},
             }), &["method", "path"]),
-            description: "Calls one of the app's own routes (see app_routes), exactly as the app window does: local play (launch, the web panel's controls via /api/cmd), dedicated servers (make, settings, start/stop, rotation, HLTV, admins), GetMore / GameBanana installs, add-ons, nav learning, sounds, preferences... GET reads (works with changes off); POST needs \"Allow changes\"; deleting, kicking/banning, stopping what people play on, closing the game and anything public ask the person first; the person's own settings (AI agents, updates, setup repair, phone, sharing, passwords) are refused. Secrets are never shown." },
+            description: "Calls one of the app's own routes (see app_routes), exactly as the app window does: local play (launch, the web panel's controls via /api/cmd), dedicated servers (make, settings, start/stop, rotation, HLTV, admins), GetMore / GameBanana installs, add-ons, nav learning, sounds, preferences, Career, Skin Studio, share cards, the overlay, bot sprays... GET reads (works with changes off); POST needs \"Allow changes\"; deleting, kicking/banning, stopping what people play on, closing the game and anything public ask the person first; the person's own settings (AI agents, updates, setup repair, phone, sharing, passwords) are refused. Secrets are never shown." },
         Spec { name: "console_send", title: "Console: run a command", kind: Read,
             schema: || obj(json!({"server": server_prop(), "command": {"type": "string", "description": "One console line, e.g. status, bot_ls_trace, ls_mode status, ls_creature list"}}), &["server", "command"]),
             description: "Runs one console command on the person's game or one of their servers on this computer and returns its answer. With changes off only reads work (status, amxx list, meta list, ls_mode status, ls_creature list, cvarlist <prefix>, or a setting's name to read it); anything else needs \"Allow changes\", and kicking, banning, changing the map, quitting, exec, passwords and commands Loner-Strike doesn't know ask first. Logged." },
@@ -597,7 +597,7 @@ pub fn trace_window(v: &Value, a: &Value) -> Value {
     json!({"map": v["map"], "matches": v["matches"], "tasks": v["tasks"], "bots": bots, "why": notes("why"), "attack": notes("attack"), "seen": notes("seen"), "marks": notes("marks"), "truncated": shown >= n})
 }
 
-fn app_routes(search: &str) -> Value {
+pub(super) fn app_routes(search: &str) -> Value {
     let words: Vec<String> = search.to_lowercase().split_whitespace().map(String::from).collect();
     let list: Vec<Value> = routes::ROUTES
         .iter()
@@ -612,10 +612,12 @@ fn app_routes(search: &str) -> Value {
                 Policy::Ask(_) => "asks the person first",
                 Policy::UserOnly(_) => "the person's alone",
             };
-            json!({"method": m, "path": p, "may": may, "area": routes::area_of(p)})
+            json!({"method": m, "path": p, "may": may, "area": routes::area_key(p)})
         })
         .collect();
-    json!({"routes": list, "userOnly": routes::USER_ONLY_LIST})
+    // (each area's words once, not on every route of it: a long one would crowd out the routes)
+    let areas: serde_json::Map<String, Value> = list.iter().filter_map(|r| r["area"].as_str()).map(|k| (k.to_string(), json!(routes::area_of(k)))).collect();
+    json!({"routes": list, "areas": areas, "userOnly": routes::USER_ONLY_LIST})
 }
 
 async fn app_call(ctx: &Ctx, a: &Value) -> Done {
