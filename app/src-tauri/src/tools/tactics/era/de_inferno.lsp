@@ -9,31 +9,31 @@ book t gun name=Banana execute
 book t gun name=Banana fake to apartments site
 book t gun name=Banana split through mid
 book t gun name=Apartments site execute
-book t gun name=Spread
-book t gun name=GSC carpets default
 book t gun name=GSC carpets and mid
 book t gun name=GSC fast banana
-book t gun name=GSC fast apartments site 2-2-1
 book t gun name=GSC eco stack apartments
 book t gun name=Eco rush banana
 book t gun name=VP eco up long
-book t gun name=VP default 3-2
 book t gun name=VP fast switch to banana site
-book t gun name=x3o apartments site rush
 book t gun name=compLexity banana triple smoke
 book t last name=Banana execute
 book t pistol name=Bootman pistol sandwich
 book t pistol name=3D pistol mid fake to B
-book t gun name=compLexity 2-1-2 window to A
-book t gun name=H2k B rush
 book t gun name=H2k default 1-4
-book t gun name=EG 2-1-2 start
 book t pistol name=mousesports pistol 4 halls
-book t gun name=SK A 1-3-1
 book t gun name=compLexity slow B
 book t gun name=H2k eco rush A left
-book t gun name=GX 1-2-2 to the apartments site
-book t gun name=Team9 mid then halls
+book t gun name=Demo: banana take, B
+book t gun name=Demo: banana take, B
+book t gun name=Demo: banana take, B
+book t gun name=Demo: apartments and mid, A
+book t gun name=Demo: apartments and mid, A
+book t gun name=Demo: apartments and mid, A
+book t gun name=Demo: apartments show, banana
+book t gun name=Demo: apartments show, banana
+book t gun name=Demo: default, collapse banana
+book t gun name=Demo: default, collapse A
+book t gun name=Demo: default, collapse A
 book ct mix
 book ct pistol name=Pistol 2 banana 3 A
 book ct pistol name=Pistol aggressive banana
@@ -44,19 +44,18 @@ book ct gun name=AWP banana 1-1-1-2
 book ct gun name=2 banana 1 apartments 2 mid
 book ct gun name=2 banana 1 site 2 right mid
 book ct gun name=GSC 3-2
-book ct gun name=VP default fast frags
 book ct gun name=VP default variation
 book ct gun name=VP passive
-book ct gun name=VP eco
 book ct gun name=H2k 3-2 default
 book ct gun name=mousesports smoke mid
 book ct gun name=fnatic A default
-book ct gun name=Eco middle dip squeeze
 book ct pistol name=H2k 2-3 pistol
 book ct gun name=SK.swe 3 B 2 A passive
 book ct gun name=Forze double smoke mid
-book ct gun name=Eco 4-1 hall push
 book ct gun name=TEC AWP left mid, 2 right mid
+book ct gun name=Demo 3-0-2
+book ct gun name=Demo 3-0-2
+book ct gun name=Demo 3-1-1
 plan t when=pistol often=often src=CSS era=all conf=well id=inf-t1 name=Pistol banana
 group 3 move=walk for=bomb name=Banana
 stop -1450 300 -63
@@ -80,7 +79,7 @@ stop 900 570 96
 stop 1400 600 160 do=wait throw=smoke,flash
 stop 1400 300 160 do=hold
 post 1400 300 160
-plan t deadline=70 src=CSS era=all conf=well id=inf-t2 name=Banana execute
+plan t deadline=65 src=CSS era=all conf=well id=inf-t2 name=Banana execute
 group 1 for=awp gun=awp name=AWP
 stop -1450 300 -63
 stop 150 700 96
@@ -92,14 +91,14 @@ group 2 for=bomb name=Banana
 stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96
-stop 350 1700 120 do=wait until=55 throw=smoke
+stop 350 1700 120 do=wait until=42 throw=smoke
 stop 650 2000 128 throw=smoke,flash
 stop 450 2750 160
 post 450 2750 160
 post 300 3100 160
 group 1 name=Mid then banana
 stop -1450 300 -63
-stop 900 570 96 do=hold until=45
+stop 900 570 96 do=hold until=38
 stop 275 750 50
 stop 150 1300 96
 stop 650 2000 128
@@ -107,10 +106,10 @@ post 900 3200 160
 group 1 job=bait name=Fake A
 stop -1425 0 -32
 stop 900 570 96
-stop 1400 600 160 do=wait until=50 throw=smoke
+stop 1400 600 160 do=wait until=37 throw=smoke
 stop 1400 300 160 do=hold throw=flash
 post 1400 300 160
-plan t deadline=72 src=CSS era=all conf=well id=inf-t3 name=Banana fake to apartments site
+plan t deadline=68 src=CSS era=all conf=well id=inf-t3 name=Banana fake to apartments site
 group 3 for=bomb name=Banana fake
 stop -1450 300 -63
 stop 150 700 96
@@ -127,7 +126,7 @@ post 1800 300 160
 group 1 name=Mid
 stop -1450 300 -63
 stop 900 570 96
-stop 1400 600 160 do=wait until=52
+stop 1400 600 160 do=wait until=45
 stop 1400 300 160
 stop 1800 300 160
 post 2050 900 136
@@ -136,16 +135,16 @@ stop -1425 0 -32
 stop 400 -100 74
 stop 900 -450 112
 stop 1400 -420 272
-stop 1800 -400 272 do=wait until=55
+stop 1800 -400 272 do=wait until=48
 stop 2035 -250 272 throw=flash
 stop 2300 300 160
 post 2600 -300 102
-plan t deadline=75 src=CSS era=all conf=well id=inf-t4 name=Banana split through mid
+plan t deadline=68 src=CSS era=all conf=well id=inf-t4 name=Banana split through mid
 group 2 for=bomb name=Banana
 stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96
-stop 350 1700 120 do=wait until=55
+stop 350 1700 120 do=wait until=45
 stop 650 2000 128 throw=flash
 stop 450 2750 160
 post 450 2750 160
@@ -158,7 +157,7 @@ stop 1450 1000 160
 stop 1300 1225 160 throw=flash
 stop 1800 1150 160
 stop 1750 1750 160
-stop 2200 2450 80 do=wait until=58
+stop 2200 2450 80 do=wait until=47
 stop 900 3200 160 throw=flash
 stop 450 2750 160
 post 900 3200 160
@@ -168,12 +167,12 @@ stop 400 -100 74
 stop 900 -450 112
 stop 1400 -420 272
 stop 1800 -400 272
-stop 2035 -250 272 do=hold until=60
+stop 2035 -250 272 do=hold until=48
 post 2035 -250 272
-plan t deadline=72 src=CSS era=all conf=well id=inf-t5 name=Apartments site execute
+plan t deadline=66 src=CSS era=all conf=well id=inf-t5 name=Apartments site execute
 group 1 for=lurk name=Flank
 stop -1450 300 -63
-stop 275 750 50 do=hold until=60
+stop 275 750 50 do=hold until=48
 stop 150 1300 96
 post 275 750 50
 group 1 name=Apartments
@@ -181,7 +180,7 @@ stop -1425 0 -32
 stop 400 -100 74
 stop 900 -450 112
 stop 1400 -420 272
-stop 1800 -400 272 do=wait until=50
+stop 1800 -400 272 do=wait until=42
 stop 2035 -250 272 throw=flash
 stop 2600 -300 102
 post 2600 -300 102
@@ -190,7 +189,7 @@ stop -1425 0 -32
 stop 400 -100 74
 stop 900 -450 112
 stop 1400 -420 272
-stop 1800 -400 272 do=wait until=55 throw=smoke
+stop 1800 -400 272 do=wait until=45 throw=smoke
 stop 2035 -250 272 throw=flash
 stop 2300 300 160
 post 2300 300 160
@@ -198,7 +197,7 @@ post 2035 -250 272
 group 1 name=Mid fake
 stop -1450 300 -63
 stop 900 570 96
-stop 1400 600 160 do=wait until=50 throw=smoke,flash
+stop 1400 600 160 do=wait until=42 throw=smoke,flash
 stop 1400 300 160 throw=flash
 stop 1800 300 160
 stop 2300 300 160
@@ -254,13 +253,13 @@ stop 1400 600 160 do=hold until=55
 stop 1400 300 160
 stop 1800 300 160
 post 1800 300 160
-plan t deadline=72 src=GSC era=2007 conf=well id=inf-t7b name=GSC carpets and mid
+plan t deadline=66 src=GSC era=2007 conf=well id=inf-t7b name=GSC carpets and mid
 group 2 for=bomb name=Carpets
 stop -1425 0 -32
 stop 400 -100 74
 stop 900 -450 112
 stop 1400 -420 272
-stop 1800 -400 272 do=wait until=52
+stop 1800 -400 272 do=wait until=44
 stop 2035 -250 272 throw=flash
 stop 2300 300 160
 post 2300 300 160
@@ -268,7 +267,7 @@ post 2600 -300 102
 group 2 name=Mid
 stop -1450 300 -63
 stop 900 570 96
-stop 1400 600 160 do=wait until=52 throw=flash
+stop 1400 600 160 do=wait until=44 throw=flash
 stop 1400 300 160
 stop 1800 300 160 throw=flash
 stop 2300 300 160
@@ -276,7 +275,7 @@ post 1800 300 160
 post 2050 900 136
 group 1 name=Rear
 stop -1450 300 -63
-stop 275 750 50 do=hold until=50
+stop 275 750 50 do=hold until=42
 stop 900 570 96
 stop 1400 600 160
 stop 1400 300 160
@@ -518,7 +517,7 @@ stop 650 2000 128 throw=flash
 stop 450 2750 160
 post 450 2750 160
 post 300 3100 160
-plan t deadline=75 src=VP era=2006 conf=well id=p4-inf-vp5 name=VP fast switch to banana site
+plan t deadline=68 src=VP era=2006 conf=well id=p4-inf-vp5 name=VP fast switch to banana site
 group 1 name=Snoop: window noise
 stop -1425 0 -32
 stop 900 570 96
@@ -533,7 +532,7 @@ group 4 for=bomb name=Banana
 stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96
-stop 350 1700 120 do=wait until=50 throw=smoke,smoke
+stop 350 1700 120 do=wait until=44 throw=smoke,smoke
 stop 650 2000 128 throw=flash,flash
 stop 450 2750 160
 stop 300 3100 160
@@ -581,13 +580,13 @@ stop 1800 -400 272
 stop 2035 -250 272
 stop 2300 300 160 throw=smoke
 post 2300 300 160
-plan t deadline=75 src=compLexity era=2006 conf=well id=p4-inf-col ref=GF-PFP-41616 name=compLexity banana triple smoke
+plan t deadline=66 src=compLexity era=2006 conf=well id=p4-inf-col ref=GF-PFP-41616 name=compLexity banana triple smoke
 group 3 job=entry name=Smoke line
 stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96
 stop 350 1700 120
-stop 650 2000 128 do=wait until=50 throw=smoke,flash
+stop 650 2000 128 do=wait until=42 throw=smoke,flash
 stop 600 2450 176
 stop 300 3100 160
 stop 450 2750 160
@@ -598,7 +597,7 @@ group 1 name=Storm: left
 stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96
-stop 350 1700 120 do=wait until=50
+stop 350 1700 120 do=wait until=42
 stop 650 2000 128 throw=flash,flash,he
 stop 600 2450 176
 stop 450 2750 160
@@ -607,7 +606,7 @@ group 1 for=bomb gun=awp name=fRoD: AWP and bomb
 stop -1450 300 -63
 stop 150 700 96
 stop 150 1300 96
-stop 350 1700 120 do=wait until=50
+stop 350 1700 120 do=wait until=42
 stop 650 2000 128 throw=flash
 stop 600 2450 176
 stop 450 2750 160
@@ -1153,10 +1152,10 @@ stop 2300 300 160
 post 2300 300 160
 post 2035 -250 272
 post 2600 -300 102
-plan t deadline=80 src=H2k era=2007 conf=well id=p5-inf-h2k1 ref=GF-37804 name=H2k default 1-4
+plan t deadline=68 src=H2k era=2007 conf=well id=p5-inf-h2k1 ref=GF-37804 name=H2k default 1-4
 group 1 name=XciteD: T ramp box, listens for rotation
 stop -1450 300 -63
-stop 275 750 50 do=hold until=55
+stop 275 750 50 do=hold until=46
 stop 900 570 96
 stop 1400 600 160
 stop 1400 300 160
@@ -2758,3 +2757,191 @@ post 900 3200 160
 group 1 gun=save name=Peek from CT spawn
 stop 2200 2450 80 do=hold on=contact
 post 2200 2450 80
+plan t deadline=58 src=demos-2008 era=all conf=well id=demo-inferno-1 name=Demo: banana take, B
+group 4 for=bomb name=Banana
+stop -1450 300 -63
+stop -700 300 0
+stop 150 700 96
+stop 150 1300 96 do=wait until=28 throw=he,flash
+stop 350 1700 120
+stop 650 2000 128 throw=flash
+stop 450 2750 160
+post 450 2750 160
+post 600 2450 176
+post 300 3100 160
+group 1 name=Apartments listen, then banana
+stop -1425 0 -32
+stop -700 300 0
+stop 400 -100 74
+stop 900 -450 112 do=hold until=20
+stop 400 -100 74
+stop 275 750 50
+stop 150 1300 96 do=wait
+stop 350 1700 120
+stop 650 2000 128
+stop 450 2750 160
+post 650 2000 128
+plan t deadline=58 src=demos-2008 era=all conf=well id=demo-inferno-2 name=Demo: apartments and mid, A
+group 3 for=bomb name=Apartments
+stop -1450 300 -63
+stop -700 300 0
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272 do=wait until=36 throw=he
+stop 1800 -400 272 throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2600 -300 102
+group 2 name=Mid
+stop -1425 0 -32
+stop -700 300 0
+stop 900 570 96 do=wait until=36 throw=flash
+stop 1400 600 160
+stop 1400 300 160
+stop 1800 300 160
+post 1800 300 160
+post 1400 300 160
+plan t deadline=64 src=demos-2008 era=all conf=well id=demo-inferno-3 name=Demo: apartments show, banana
+group 2 job=bait name=Apartments show, back to banana
+stop -1425 0 -32
+stop -700 300 0
+stop 400 -100 74
+stop 900 -450 112 throw=he
+stop 1400 -420 272 do=hold until=26
+stop 900 -450 112
+stop 400 -100 74
+stop 275 750 50
+stop 150 1300 96 do=wait
+stop 350 1700 120
+stop 650 2000 128
+post 650 2000 128
+group 3 for=bomb name=Banana
+stop -1450 300 -63
+stop -700 300 0
+stop 150 700 96
+stop 150 1300 96 do=wait until=42 throw=flash
+stop 350 1700 120
+stop 650 2000 128 throw=flash
+stop 450 2750 160
+post 450 2750 160
+post 300 3100 160
+post 600 2450 176
+plan t deadline=62 src=demos-2008 era=all conf=well id=demo-inferno-4 name=Demo: default, collapse banana
+group 2 for=bomb name=Banana
+stop -1450 300 -63
+stop -700 300 0
+stop 150 700 96
+stop 150 1300 96 do=wait until=38 throw=flash
+stop 350 1700 120
+stop 650 2000 128 throw=flash
+stop 450 2750 160
+post 450 2750 160
+post 600 2450 176
+group 2 name=Mid, back to banana
+stop -1425 0 -32
+stop -700 300 0
+stop 900 570 96 do=hold until=20
+stop 275 750 50
+stop 150 1300 96 do=wait until=38
+stop 350 1700 120
+stop 650 2000 128
+stop 450 2750 160
+post 300 3100 160
+group 1 name=Apartments, back to banana
+stop -1425 0 -32
+stop -700 300 0
+stop 400 -100 74
+stop 900 -450 112 do=hold until=18
+stop 400 -100 74
+stop 275 750 50
+stop 150 1300 96 do=wait
+stop 350 1700 120
+stop 650 2000 128
+post 650 2000 128
+plan t deadline=66 src=demos-2008 era=all conf=well id=demo-inferno-5 name=Demo: default, collapse A
+group 2 job=bait name=Banana show, then mid
+stop -1450 300 -63
+stop -700 300 0
+stop 150 700 96
+stop 150 1300 96 do=hold until=24
+stop 150 700 96
+stop 900 570 96 do=wait until=46
+stop 1400 600 160
+stop 1400 300 160
+stop 1800 300 160
+post 1800 300 160
+group 2 for=bomb name=Apartments
+stop -1425 0 -32
+stop -700 300 0
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272 do=wait until=46 throw=he
+stop 1800 -400 272 throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2600 -300 102
+group 1 name=Mid
+stop -1425 0 -32
+stop -700 300 0
+stop 900 570 96 do=wait until=46 throw=flash
+stop 1400 600 160
+stop 1400 300 160
+stop 2300 300 160
+post 1400 300 160
+plan ct src=demos-2008 era=all conf=well id=demo-inferno-c1 name=Demo 3-0-2
+group 1 name=Banana top: HE down banana
+stop 2200 2450 80
+stop 600 2450 176
+stop 650 2000 128 do=hold throw=he
+post 650 2000 128
+group 1 for=anchor name=B front
+stop 2200 2450 80
+stop 600 2450 176 do=hold on=contact throw=flash
+post 450 2750 160
+group 1 name=Left mid: smoke T mid
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160 do=hold throw=smoke
+post 1800 1150 160
+group 1 name=A short
+stop 2200 2450 80
+stop 1750 1750 160
+stop 2300 300 160
+stop 1800 300 160 do=hold on=contact
+post 1800 300 160
+group 1 name=Pit: watch balcony
+stop 2200 2450 80
+stop 1750 1750 160
+stop 2300 300 160
+stop 2600 -300 102 do=hold on=contact throw=flash
+post 2300 300 160
+plan ct src=demos-2008 era=all conf=well id=demo-inferno-c2 name=Demo 3-1-1
+group 1 for=anchor name=Banana top: HE down banana
+stop 2200 2450 80
+stop 600 2450 176
+stop 650 2000 128 do=hold throw=he
+post 600 2450 176
+group 1 for=rotator name=Left mid: smoke T mid
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160 do=hold throw=smoke
+post 1800 1150 160
+group 1 name=A short
+stop 2200 2450 80
+stop 1750 1750 160
+stop 2300 300 160
+stop 1800 300 160 do=hold on=contact
+post 1800 300 160
+group 1 name=Pit: watch balcony
+stop 2200 2450 80
+stop 1750 1750 160
+stop 2300 300 160
+stop 2600 -300 102 do=hold on=contact throw=flash
+post 2600 -300 102
+group 1 name=A site
+stop 2200 2450 80
+stop 1750 1750 160
+stop 2300 300 160 do=hold on=contact
+post 2300 300 160
