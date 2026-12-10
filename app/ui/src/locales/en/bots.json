@@ -193,5 +193,27 @@
     "team": "Team & roster",
     "voting": "Map voting",
     "advanced": "Advanced"
+  },
+  "sprays": {
+    "title": "Spray pool",
+    "note": "The pictures bots spray, each bot its own, like players' sprays. Add your own pictures: each becomes a small sprite the server sends to players with the map's other files (Fast downloads too). Up to {{max}} in use at once. Takes effect on the next map.",
+    "loadFailed": "Couldn't load the bot sprays.",
+    "saveFailed": "Couldn't save that. Try again.",
+    "tooBig": "{{name}} is over 10 MB. Pick a smaller picture.",
+    "added_one": "Added {{count}} spray. Bots use it from the next map.",
+    "added_other": "Added {{count}} sprays. Bots use them from the next map.",
+    "addedOff_one": "Added {{count}} spray. {{max}} are in use already, so turn one off to use it.",
+    "addedOff_other": "Added {{count}} sprays. {{max}} are in use already, so turn some off to use them.",
+    "sample": "Loner-Strike's",
+    "yours": "Yours",
+    "full": "Bots use up to {{max}} sprays at once. Turn one off first.",
+    "turnOn": "Use",
+    "turnOff": "Turn off",
+    "saving": "Saving…",
+    "remove": "Remove",
+    "removing": "Removing…",
+    "add": "Add pictures",
+    "adding": "Adding…",
+    "inUse": "{{count}} of {{max}} in use"
   }
 }

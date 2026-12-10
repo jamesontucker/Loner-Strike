@@ -1431,6 +1431,13 @@
       "1": "Off"
     }
   },
+  "gm_hostage_ai": {
+    "name": "Hostage AI",
+    "options": {
+      "0": "Classic 1.6",
+      "1": "Condition Zero"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bomb & hostages",
     "options": {

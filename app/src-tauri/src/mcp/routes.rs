@@ -213,6 +213,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/why"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
+    ("GET", "/api/botsprays"),
+    ("POST", "/api/botsprays/add"),
+    ("POST", "/api/botsprays/remove"),
+    ("POST", "/api/botsprays/set"),
     ("GET", "/api/servercontent"),
     ("POST", "/api/servercontent/set"),
     ("GET", "/api/servers"),
@@ -1005,7 +1009,7 @@ pub fn servers_in(path: &str) -> &'static [&'static str] {
 
 /// Routes about the game being played, or the server a request is aimed at.
 pub fn about_the_game(path: &str) -> bool {
-    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/botsprays", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
 }
 
 /// One question that names everything a request would do (None: nothing to ask about).
@@ -1496,6 +1500,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             .into(),
         );
     }
+    if route == "/api/botsprays/remove" {
+        return Policy::Ask("remove one of your bot sprays".into());
+    }
     if route == "/api/sounds/pack" && b("action").and_then(Value::as_str) == Some("remove") {
         return Policy::Ask("remove a sound pack".into());
     }
@@ -1660,6 +1667,8 @@ pub const CHANGES: &[&str] = &[
     "/api/navs/learn/stop",
     "/api/scrim/action",
     "/api/scrim/settings",
+    "/api/botsprays/add",
+    "/api/botsprays/set",
     "/api/servercontent/set",
     "/api/servers/:id",
     "/api/servers/:id/console/hints",
@@ -1849,6 +1858,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/career", "Career mode: careers, Locker room answers ({event, choice}), the next night: play or watch it ({night, how, resume}), skip it (bots on a hidden server: {night, resume}), stop that"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),
+    ("/api/botsprays", "the pictures bots spray on walls: GET lists them; POST /add {name, image: data URL}, /set {file, on}, /remove {file}"),
     ("/api/welcome", "the welcome message"),
     ("/api/sounds", "sounds, round music, announcer"),
     ("/api/voice", "voice chat add-on"),

@@ -92,7 +92,7 @@ export function usePending() {
 /** The Rules page's tabs: the game's general settings by subject; anything else belongs to
  *  the mode (GunGame's weapon order, Zombie Plague's zombies, ...) and gets its own tab. */
 const RULE_TABS: [string, string, string[]][] = [
-  ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb"]],
+  ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb", "gm_hostage_ai"]],
   ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams"]],
   ["money", "money", ["mp_startmoney", "mp_buytime", "mp_buy_anywhere", "mp_free_armor", "mp_auto_reload_weapons", "mp_weapons_allow_map_placed"]],
   ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome", "amx_language"]],

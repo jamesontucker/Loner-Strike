@@ -287,6 +287,7 @@ new const SETTINGS[][SettingData] =
 	{ "mp_scoreboard_showhealth", "Scoreboard health", "3 0",                       "Shown|Hidden",                        CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_scoreboard_showmoney", "Scoreboard money", "3 0",                       "Shown|Hidden",                        CAT_MATCH,  SC_MODE,   "" },
 	{ "gm_nobomb",          "Bomb planting",    "0 1",                      "Allowed|Off",                         CAT_MATCH,  SC_MODE,   "" },
+	{ "gm_hostage_ai",      "Hostage AI",       "1 0",                      "Condition Zero|Classic 1.6",          CAT_MATCH,  SC_GLOBAL, "" },
 	{ "gg_block_objectives", "Bomb & hostages", "0 1",                      "On|Off",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_c4timer",         "C4 timer",         "25 35 45",                 "25s 35s 45s",                         CAT_MATCH,  SC_MODE,   "" },
 	{ "gmdm_random_spawns", "Spawn points",     "1 0",                      "Random|Team spawns",                  CAT_MATCH,  SC_MODE,   "" },
@@ -510,9 +511,43 @@ public plugin_precache()
 	ls_register_dictionaries()
 	register_forward(FM_PrecacheModel, "fw_precache_model_post", 1)
 	g_BeamSpr = precache_model("sprites/laserbeam.spr")
+	apply_hostage_ai()
 	safe_mode_guard()
 	if (!g_SafeFrom[0])
 		precache_guard()
+}
+
+// Hostage AI (gm_hostage_ai): Condition Zero's hostages (they follow, crouch, flee, talk) or
+// the classic CS 1.6 ones. ReGameDLL ships hostage_ai_enable 0, so Condition Zero got 1.6's
+// hostages; this turns CZ's back on. The game DLL reads it as each hostage precaches, before
+// plugin_init, so it's set here, from the saved choice (global.cfg) as plugin_precache runs
+// before the cvar exists on a server's first map. A change takes effect on the next map
+// (hostages made for one kind don't switch halfway). CS 1.6 without CZ's hostage models stays
+// classic: the game DLL turns it off itself.
+apply_hostage_ai()
+{
+	new p = get_cvar_pointer("hostage_ai_enable")
+	if (!p)
+		return
+	new on = 1, q = get_cvar_pointer("gm_hostage_ai")
+	if (q)
+		on = get_pcvar_num(q)
+	new path[192], line[96], key[32], val[16]
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/global.cfg")
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		while (fgets(f, line, charsmax(line)))
+		{
+			trim(line)
+			parse(line, key, charsmax(key), val, charsmax(val))
+			if (equali(key, "gm_hostage_ai") && val[0])
+				on = str_to_num(val)
+		}
+		fclose(f)
+	}
+	set_pcvar_num(p, on ? 1 : 0)
 }
 
 public plugin_natives()
@@ -580,6 +615,7 @@ public plugin_init()
 	g_pWeapons    = register_cvar("gm_weapons", "0")
 	g_pGGOrder    = register_cvar("gm_gg_order", "0")
 	g_pNoBomb     = register_cvar("gm_nobomb", "0")
+	register_cvar("gm_hostage_ai", "1")
 	g_pImpacts    = register_cvar("gm_impacts", "0")
 	g_pNadeTrail  = register_cvar("gm_nadetrail", "0")
 	g_pZPSpecials = register_cvar("gm_zp_specials", "20")
@@ -4406,6 +4442,10 @@ setting_visible(s, cat)
 	// (its ls_bot)
 	if ((equal(SETTINGS[s][SD_Cvar], "gm_bf_salute") || equal(SETTINGS[s][SD_Cvar], "gm_bf_look") || equal(SETTINGS[s][SD_Cvar], "gm_bf_celebrate")
 		|| equal(SETTINGS[s][SD_Cvar], "gm_botchat_stop")) && !get_cvar_pointer("bot_ls_routes"))
+		return false
+	// Condition Zero's hostages need ReGameDLL (hostage_ai_enable) and CZ's hostage models: in
+	// CS 1.6 only when the game has them (the game DLL goes back to classic hostages without)
+	if (equal(SETTINGS[s][SD_Cvar], "gm_hostage_ai") && (!get_cvar_pointer("hostage_ai_enable") || !file_exists("models/hostageA.mdl", true)))
 		return false
 	// GunGame has its own objectives switch, and deathmatch removes them
 	if (equal(SETTINGS[s][SD_Cvar], "gm_nobomb") && (get_cvar_pointer("gg_block_objectives") || get_cvar_pointer("gmdm_guns")))

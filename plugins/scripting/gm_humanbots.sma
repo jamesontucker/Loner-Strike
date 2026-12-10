@@ -40,9 +40,13 @@
 	                   or Matchmaking on Classic), once it's standing somewhere solid;
 	                   shots, an enemy, danger nearby (gm_botfun) or getting hurt bring
 	                   it back at once
-	gm_hb_sprays     1 bots spray a logo now and then: Loner-Strike's (sprites/lonerstrike/
-	                   spray.spr, flat on the wall like a player's spray), else one of the
-	                   game's own logos. Cleared each round. A few tag a wall after a kill
+	gm_hb_sprays     1 bots spray now and then, flat on the wall like a player's spray: each
+	                   bot its own picture from the spray pool (Loner-Strike's logo, sprites/
+	                   lonerstrike/spray.spr, and the host's own u_*.spr in sprites/lonerstrike/
+	                   sprays; data/gamemodes/botsprays.ini,
+	                   written by the app's Bots page, names the ones in use), else one of the
+	                   game's own logos. Like a player: one spray each on the map (a new one
+	                   replaces it), at most one per decalfrequency (30 s). A few tag a wall after a kill
 	gm_hb_disrespect 0 lets bots be disrespectful: crouch spam over someone they killed
 	gm_hb_radio      1 the odd radio call that fits the moment and the bot (enemy spotted,
 	                   enemy down; in team modes the team's caller says go). Each bot and
@@ -177,8 +181,12 @@ new Float:g_HurtAt[33]                          // when it last took damage
 new Float:g_AfkAt[33], g_AfkHp[33]              // when this round's afk starts; health then
 new g_pHabits, g_pAfk, g_pSprays, g_pRadio, g_pDisrespect
 new const SPRAY_SPRITE[] = "sprites/lonerstrike/spray.spr"
-#define MAX_SPRAYS 16
-new bool:g_LogoSpray, g_Sprays[MAX_SPRAYS], g_SprayNext   // the logo sprays on walls this round
+new const SPRAY_DIR[] = "sprites/lonerstrike/sprays"
+#define MAX_POOL 12                       // sprays in use at once (a model slot each; the app keeps to it)
+#define MAX_SPRAYS 32                     // sprays on the map at once (one a bot)
+new g_Pool[MAX_POOL][64], g_PoolCount     // the spray pool this map
+new bool:g_LogoSpray, g_Sprays[MAX_SPRAYS], g_SprayOwner[MAX_SPRAYS], g_SprayNext   // the sprays on walls
+new Float:g_SprayAt[33]                   // when each bot last sprayed (decalfrequency)
 new g_SprayTries[33]                     // looks for a wall to spray on so far
 new bool:g_Chat                                 // gm_botchat is running
 new bool:g_BotFun                               // gm_botfun is running (bf_danger)
@@ -242,12 +250,76 @@ new g_FwCmdStart, g_FwPreThink, g_FwPostThink, g_FwPostThinkPost, g_FwTraceLine
 
 public plugin_precache()
 {
-	// Loner-Strike's logo, when setup put it there (one model slot, a 5 KB download)
-	if (file_exists(SPRAY_SPRITE))
+	load_spray_pool()
+}
+
+// The spray pool: the sprites botsprays.ini names (the app's Bots page writes it), or without
+// it Loner-Strike's logo and the host's own sprites in sprites/lonerstrike/sprays (u_*.spr). Each one there is
+// precached (a model slot each, a few KB to download; Fast downloads serves them)
+load_spray_pool()
+{
+	g_PoolCount = 0
+	new path[160], line[96]
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/botsprays.ini")
+	new f = fopen(path, "rt")
+	if (f)
 	{
-		precache_model(SPRAY_SPRITE)
-		g_LogoSpray = true
+		while (g_PoolCount < MAX_POOL && fgets(f, line, charsmax(line)))
+		{
+			trim(line)
+			if (line[0] && line[0] != ';' && !(line[0] == '/' && line[1] == '/'))
+				pool_add(line)
+		}
+		fclose(f)
 	}
+	else
+	{
+		pool_add(SPRAY_SPRITE)
+		new name[64], FileType:type
+		new d = open_dir(SPRAY_DIR, name, charsmax(name), type)
+		if (d)
+		{
+			do
+			{
+				// (the host's own, as the app names them: u_<id>.spr)
+				if (type == FileType_File && g_PoolCount < MAX_POOL && equal(name, "u_", 2))
+				{
+					formatex(line, charsmax(line), "%s/%s", SPRAY_DIR, name)
+					pool_add(line)
+				}
+			}
+			while (next_file(d, name, charsmax(name), type))
+			close_dir(d)
+		}
+	}
+	g_LogoSpray = g_PoolCount > 0
+	log_amx("Bot sprays: %d in the pool", g_PoolCount)
+}
+
+// (only a sprite of ours: under sprites/lonerstrike, a .spr, no way out of the folder)
+pool_add(const file[])
+{
+	new n = strlen(file)
+	if (n < 5 || n >= 64 || !equal(file, "sprites/lonerstrike/", 20) || !equali(file[n - 4], ".spr") || contain(file, "..") != -1 || contain(file, "\") != -1)
+		return
+	for (new i = 0; i < g_PoolCount; i++)
+		if (equal(g_Pool[i], file))
+			return
+	if (!file_exists(file))
+		return
+	precache_model(file)
+	copy(g_Pool[g_PoolCount++], charsmax(g_Pool[]), file)
+}
+
+// A bot's own spray, like a player's: the same picture every time (by its name)
+bot_spray(id)
+{
+	new name[32], h = 0
+	get_user_name(id, name, charsmax(name))
+	for (new i = 0; name[i]; i++)
+		h = (h * 31 + name[i]) & 0xFFFFFF
+	return h % g_PoolCount
 }
 
 public plugin_init()
@@ -1210,6 +1282,12 @@ public fw_spawn_post(id)
 
 public client_disconnected(id)
 {
+	// (a spray stays on the wall after its sprayer leaves, as a player's does; the next one in
+	// this slot sprays again at once)
+	g_SprayAt[id] = 0.0
+	for (new i = 0; i < MAX_SPRAYS; i++)
+		if (g_SprayOwner[i] == id)
+			g_SprayOwner[i] = 0
 	// (an occasional hacker kicked or gone: not replaced by another this map)
 	if (g_Occ[id] && g_OccWant > 0)
 		g_OccWant--
@@ -2616,7 +2694,6 @@ Float:wrap(Float:yaw)
 
 public ev_new_round_sprays()
 {
-	clear_sprays()
 	// favourite guns at the start of freeze time, before the bots' own buy (the bot brain
 	// waits half a second or more before it buys): bought with the rest, not handed out after
 	if (style() != STYLE_CLASSIC && !is_match())
@@ -2631,7 +2708,6 @@ public ev_round_start()
 		remove_task(TASK_CELEB + c)
 		g_WipeHops[c] = 0
 	}
-	clear_sprays()
 	g_RoundStartAt = get_gametime()
 	g_BombPlanted = false
 	// last round's afk and held angles are over (in a match too)
@@ -3012,28 +3088,38 @@ bool:spray_fits(id, const Float:at[3], const Float:normal[3])
 // logo or one of the game's own, and the sprayer's hiss. line: now and then a word about it
 bool:spray_at(id, const Float:end[3], const Float:normal[3], bool:line)
 {
+	// one spray per decalfrequency, as the game allows a player (30 seconds)
+	new Float:now = get_gametime(), Float:every = get_cvar_float("decalfrequency")
+	if (every <= 0.0)
+		every = 30.0
+	if (g_SprayAt[id] > 0.0 && now - g_SprayAt[id] < every)
+		return false
+	g_SprayAt[id] = now
 	if (g_Brain)
 		server_cmd("ls_bot %d look %.0f %.0f %.0f 0.6", id, end[0], end[1], end[2])
 	if (g_LogoSpray)
-		spray_logo(end, normal)
+		spray_logo(id, end, normal)
 	else
 		spray_decal(end)
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	log_amx("Bot spray: %s sprayed %s", name, g_LogoSpray ? g_Pool[bot_spray(id)] : "a game logo")
 	emit_sound(id, CHAN_VOICE, "player/sprayer.wav", 1.0, ATTN_NORM, 0, PITCH_NORM)
 	if (line)
 		say_line(id, "spray", 0, 0.08)
 	return true
 }
 
-// The logo, flat on the wall a hair in front of it, like a player's spray. Sixteen at most
-// on the map: a new one takes the place of the oldest
-spray_logo(const Float:at[3], const Float:normal[3])
+// The bot's spray, flat on the wall a hair in front of it, like a player's: its last one goes
+// (one each on the map), and past MAX_SPRAYS a new one takes the place of the oldest
+spray_logo(id, const Float:at[3], const Float:normal[3])
 {
 	new ent = engfunc(EngFunc_CreateNamedEntity, engfunc(EngFunc_AllocString, "info_target"))
 	// (0 is the world: what it returns when the map is out of entities)
 	if (ent <= MaxClients || !pev_valid(ent))
 		return
 	set_pev(ent, pev_classname, "ls_spray")
-	engfunc(EngFunc_SetModel, ent, SPRAY_SPRITE)
+	engfunc(EngFunc_SetModel, ent, g_Pool[bot_spray(id)])
 	new Float:origin[3], Float:angles[3]
 	for (new i = 0; i < 3; i++)
 		origin[i] = at[i] + normal[i] * 0.5
@@ -3051,16 +3137,13 @@ spray_logo(const Float:at[3], const Float:normal[3])
 	set_pev(ent, pev_rendermode, kRenderTransAlpha)
 	set_pev(ent, pev_renderamt, 255.0)
 	set_pev(ent, pev_scale, random_float(0.8, 1.0))
+	for (new i = 0; i < MAX_SPRAYS; i++)
+		if (g_SprayOwner[i] == id)
+			remove_spray(i)
 	remove_spray(g_SprayNext)
 	g_Sprays[g_SprayNext] = ent
+	g_SprayOwner[g_SprayNext] = id
 	g_SprayNext = (g_SprayNext + 1) % MAX_SPRAYS
-}
-
-clear_sprays()
-{
-	for (new i = 0; i < MAX_SPRAYS; i++)
-		remove_spray(i)
-	g_SprayNext = 0
 }
 
 // (only if that entity is still one of ours: an edict number gets used again)
@@ -3068,6 +3151,7 @@ remove_spray(slot)
 {
 	new ent = g_Sprays[slot]
 	g_Sprays[slot] = 0
+	g_SprayOwner[slot] = 0
 	if (!ent || !pev_valid(ent))
 		return
 	new cls[16]
