@@ -23,6 +23,8 @@ import {
 } from "./skinsApi";
 import { composite, pictureSticker, shapeSticker, textSticker, type ShapeKey } from "./stickers";
 import { StickersPanel } from "./StickerPanel";
+import { ShareButton } from "../../../share/ShareButton";
+import { canvasIn, card, type Pair } from "../../../share/cards";
 import type { Pick, SurfaceHit } from "../assets/ModelView";
 import "../creatures/creatures.css";
 import "./skins.css";
@@ -539,6 +541,15 @@ export default function SkinStudio() {
                 )}
               </div>
               <p className="muted small-note">{tx("previewNote", { file: model.path })} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}</p>
+              <div className="row sks-share">
+                <ShareButton
+                  card={() => {
+                    const facts: Pair[] = [[tx("shareFacts.textures"), edited - stickerCount], [tx("shareFacts.stickers"), stickerCount]];
+                    const main = canvasIn(document.querySelector(".sks-view"));
+                    return card("skin", { name: name.trim() || tx("namePlaceholder", { weapon: weapon?.label ?? "" }), kind: tx("shareKind", { weapon: label(weaponId) }), facts }, main ? { images: { main } } : {});
+                  }}
+                />
+              </div>
               <div className="sks-textures" role="listbox" aria-label={tx("textures")}>
                 {info.isPending && <Loading text={tx("readingTextures")} />}
                 {info.isError && <LoadError text={errorText(info.error, tx("couldntOpenModel"))} onRetry={() => info.refetch()} />}

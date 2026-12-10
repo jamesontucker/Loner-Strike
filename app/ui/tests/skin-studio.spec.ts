@@ -116,3 +116,23 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
   await expect(saved).toHaveCount(0, { timeout: 20_000 });
   expect(problems).toEqual([]);
 });
+
+test("Skin Studio: Share makes a skin card with the 3D view's picture", async ({ page }) => {
+  const problems: string[] = [];
+  await open(page, problems);
+  const posted: { template?: string; data?: Record<string, unknown>; images?: Record<string, string> }[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/api/cards/render") && r.method() === "POST") posted.push(r.postDataJSON());
+  });
+  await page.waitForTimeout(800);
+  await page.locator(".sks-share").getByRole("button", { name: "Share a card of this" }).click();
+  await expect.poll(() => posted.length).toBeGreaterThan(0);
+  const c = posted[0];
+  expect(c.template).toBe("skin");
+  expect(String(c.data?.kind)).toContain("skin");
+  expect(c.data?.facts).toHaveLength(2);
+  expect(Object.keys(c.data ?? {}).filter((k) => /^(ip|steamid|email|token|webhook|port)$/i.test(k))).toEqual([]);
+  expect((c.images?.main ?? "").length).toBeGreaterThan(200);
+  await expect(page.locator(".share-sheet")).toBeVisible();
+  expect(problems).toEqual([]);
+});

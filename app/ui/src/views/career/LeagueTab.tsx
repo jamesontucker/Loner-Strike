@@ -15,6 +15,10 @@ import { goTo } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
 import MoreLinks from "./more/Links";
+import { ShareButton } from "../../share/ShareButton";
+import { card } from "../../share/cards";
+import { FLAGS } from "./more/flags";
+import { clanRef, crestImages } from "./shareCards";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -162,6 +166,7 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
         <Crest clan={c.clan} size={112} />
         <b className="lg-ended-title">{t(`league2.endedTitle.${s.ended}`)}</b>
         <p>{t(`league.ended.${s.ended}`, { league: s.name })}</p>
+        {FLAGS.share && <SeasonShare view={view} />}
         {canGo && (
           <>
             <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder!.next!)}`, { division: t(`ladder.divisions.${view.ladder!.next}`) })}</p>
@@ -170,6 +175,58 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
         )}
       </div>
     </section>
+  );
+}
+
+/** The season's share cards: the season (place, record) and its story in three panels */
+function SeasonShare({ view }: { view: View }) {
+  const { t } = useT("career");
+  const c = view.career;
+  const s = c.league!;
+  const table = view.table ?? [];
+  const at = table.findIndex((r) => r.clan === c.clan.id);
+  const row = at >= 0 ? table[at] : undefined;
+  const record = row ? `${row.won}-${row.lost}` : "";
+  const diff = row ? row.rounds_for - row.rounds_against : 0;
+  const season = `${t(`seasons.${String(c.season).toLowerCase()}`)} ${c.year}`;
+  const division = t(`ladder.divisions.${s.division || "open"}`);
+  // the nights of this season: the best win and the top fragger
+  const done = c.nights.filter((n) => n.state === "done" && n.result && n.kind !== "tryout");
+  const best = [...done].filter((n) => n.result!.score[0] > n.result!.score[1]).sort((a, b) => b.result!.score[0] - b.result!.score[1] - (a.result!.score[0] - a.result!.score[1]))[0];
+  const kills = new Map<string, number>();
+  for (const n of done) for (const l of n.result!.teams[0]) kills.set(l.id === "you" ? t("lineup.you") : l.name, (kills.get(l.id === "you" ? t("lineup.you") : l.name) ?? 0) + l.k);
+  const top = [...kills.entries()].sort((a, b) => b[1] - a[1])[0];
+  const vsName = (id: string) => (id === c.clan.id ? c.clan.name : c.others.find((o) => o.id === id)?.name ?? id);
+  const stats: [string, string | number][] = [];
+  if (row) stats.push([t("careerShare.roundDiff"), diff > 0 ? `+${diff}` : String(diff)]);
+  if (top) stats.push([t("careerShare.topFragger"), top[0]]);
+  return (
+    <div className="wk-row lg-mt8" style={{ justifyContent: "center" }}>
+      <ShareButton
+        card={async () =>
+          card("season", { season, clan: clanRef(c.clan), place: at >= 0 ? `#${at + 1}` : t(`league2.endedTitle.${s.ended}`), division, record, stats, highlights: [t(`league.ended.${s.ended}`, { league: s.name })] }, { images: await crestImages(c.clan) })
+        }
+      />
+      <ShareButton
+        label={t("careerShare.story")}
+        card={async () =>
+          card(
+            "story",
+            {
+              season,
+              clan: clanRef(c.clan),
+              sub: division,
+              panels: [
+                { title: t("careerShare.storySeason"), text: t(`league.ended.${s.ended}`, { league: s.name }), stat: record || undefined },
+                ...(best?.result ? [{ title: t("careerShare.storyBest"), text: t("careerShare.storyBestText", { vs: vsName(best.vs), map: best.result.map }), stat: `${best.result.score[0]}-${best.result.score[1]}` }] : []),
+                ...(top ? [{ title: t("careerShare.storyTop"), text: t("careerShare.storyTopText", { name: top[0] }), stat: t("careerShare.kills", { n: top[1] }) }] : []),
+              ],
+            },
+            { size: "story", images: await crestImages(c.clan) },
+          )
+        }
+      />
+    </div>
   );
 }
 

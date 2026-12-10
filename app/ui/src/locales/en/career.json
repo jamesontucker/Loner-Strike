@@ -593,7 +593,9 @@
       "clutch": "a clutch (outlined)",
       "hover": "Point at a round for its story: who opened, the clutch, the money."
     },
-    "lineUnplayed": "{{kind}} against {{clan}} on {{map}}, never played."
+    "lineUnplayed": "{{kind}} against {{clan}} on {{map}}, never played.",
+    "shareMvp": "{{k}} kills, {{d}} deaths",
+    "shareLan": "Share the LAN"
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
@@ -1620,7 +1622,10 @@
         "ok": "Post the claim",
         "used": "You've used this season's claim.",
         "nobody": "No clan has beaten you this season."
-      }
+      },
+      "shareBoard": "LEAGUE ADMIN DESK",
+      "shareCharge": "Cheating claim after a match",
+      "shareDemo": "The demo of the match"
     },
     "rep": {
       "title": "Reputation",
@@ -3800,7 +3805,8 @@
       "cols": {
         "player": "Player",
         "from": "From",
-        "to": "To"
+        "to": "To",
+        "share": "Share"
       },
       "moveAnswers": {
         "yes": "Your Tryouts",
@@ -3951,7 +3957,10 @@
         "pack": "Clan skin pack on your server",
         "packText": "Server upgrade, ${{cost}}. Everyone who joins your server sees your clan's models.",
         "skins": "Earned looks in Skin Studio and normal Play",
-        "skinsText": "Not available yet."
+        "skinsText": "Not available yet.",
+        "skinsToMake": "{{n}} earned looks to make into skins (or take away).",
+        "skinsMade": "Your earned looks are in Skin Studio, marked Earned. Apply them there for normal Play.",
+        "earnedCount": "Earned"
       },
       "rivals": "Rivals show theirs",
       "noRivals": "No rivals yet. Play a few nights.",
@@ -3965,7 +3974,13 @@
           "clutch_decal": "{{name}}'s clutch decal"
         },
         "empty": "Nothing on the shelf yet."
-      }
+      },
+      "makeSkins": "Make the skins",
+      "making": "Making skins…",
+      "openSkins": "Open Skin Studio",
+      "skinsFailed": "Couldn't draw the earned looks.",
+      "skinsDone": "Made {{n}} earned skins. Find them in Skin Studio, marked Earned.",
+      "skinsSome": "{{n}} earned skins couldn't be made: {{why}}"
     },
     "make": {
       "title": "Make a player",
@@ -4032,5 +4047,16 @@
       "c4": "No Hall of Fame entry, no ratings index, no Hardcore.",
       "c5": "Everything else plays the same: the league, the people, the story."
     }
+  },
+  "careerShare": {
+    "roundDiff": "Round diff",
+    "topFragger": "Top fragger",
+    "story": "Share the story",
+    "storySeason": "The season",
+    "storyBest": "The best night",
+    "storyBestText": "Beat {{vs}} on {{map}}.",
+    "storyTop": "Top fragger",
+    "storyTopText": "{{name}} led the clan in kills.",
+    "kills": "{{n}} kills"
   }
 }

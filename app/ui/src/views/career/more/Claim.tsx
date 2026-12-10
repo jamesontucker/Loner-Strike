@@ -17,6 +17,9 @@ import { useMoreAct } from "./api";
 import { absWhen, posterName, postText, whenText } from "./leagueKit";
 import { openMore } from "./pages";
 import type { Claim as ClaimData, ForumThread } from "./types-league";
+import { ShareButton } from "../../../share/ShareButton";
+import { card } from "../../../share/cards";
+import { FLAGS } from "./flags";
 
 export default function Claim({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
@@ -81,6 +84,21 @@ function Case({ claim, view, setView, openTab }: { claim: ClaimData; view: View;
             <span className={`lg-tag ${verdict === "guilty" ? "bad" : verdict === "cleared" ? "ok" : ""}`}>{t(`moreLeague.claim.verdict.${verdict}`)}</span>
           ) : (
             <span className="lg-tag bad">{t("moreLeague.claim.underReview")}</span>
+          )}
+          {FLAGS.share && (
+            <ShareButton
+              card={() =>
+                card("verdict", {
+                  board: t("moreLeague.claim.shareBoard"),
+                  accused: `${claim.name} [${c.clan.tag}]`,
+                  accuser: by,
+                  charge: t("moreLeague.claim.shareCharge"),
+                  evidence: claim.sent ? t("moreLeague.claim.shareDemo") : undefined,
+                  verdict: decided ? verdict : "pending",
+                  note: decided ? t(`moreLeague.claim.verdictText.${verdict}`, { name: claim.name }) : undefined,
+                })
+              }
+            />
           )}
         </div>
       </section>

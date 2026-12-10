@@ -12,6 +12,10 @@ import type { TabProps } from "./tabProps";
 import { failed, rating, type Career as CareerData, type Fail, type Line, type Night, type Note, type Outcome, type View } from "./types";
 import { clanName, clanOf, goTo, outcomeOf, picked, roundName, useReplay } from "./weekKit";
 import "./week.css";
+import { ShareButton } from "../../share/ShareButton";
+import { card } from "../../share/cards";
+import { FLAGS } from "./more/flags";
+import { clanRef, crestImages } from "./shareCards";
 
 export default function ResultPage({ view, setView, openTab }: TabProps) {
   return (
@@ -55,6 +59,8 @@ export function Result({ view, setView, openTab }: TabProps) {
   const worst = [...r.teams[0]].sort((a, b) => rating(a) - rating(b))[0];
   const flavor = !played ? "" : how === "victory" ? t(diff >= 9 ? "week2.result.flavor.rout" : r.overtime ? "week2.result.flavor.overtime" : diff <= 3 ? "week2.result.flavor.close" : "week2.result.flavor.honest") : how === "defeat" ? t(diff >= 9 ? "week2.result.flavor.routLoss" : diff <= 3 ? "week2.result.flavor.closeLoss" : "week2.result.flavor.better", { name: worst ? nameOf(worst) : "" }) : "";
   const round = roundName(c, n);
+  // (a LAN this year in the cabinet: a trophy card for it)
+  const lanLook = (view.more?.looks.unlocks ?? []).find((l) => (l.kind === "lan_gold" || l.kind === "lan_silver") && !l.gone && l.year === c.year) as { kind: string; args?: Record<string, unknown> } | undefined;
   return (
     <div className="wk-page career-result">
       <section className={`wk-stage wk-result career-hero ${how}`}>
@@ -92,6 +98,48 @@ export function Result({ view, setView, openTab }: TabProps) {
                 <button type="button" className="wk-go" onClick={() => openTab("week")}>{t("week2.result.next")}</button>
                 <button type="button" className="wk-btn wk-big" onClick={() => openTab("locker")}>{t("result.toLocker")}</button>
               </>
+            )}
+            {FLAGS.share && played && (
+              <ShareButton
+                className="wk-btn wk-big share-btn"
+                card={async () => {
+                  const me = r.teams[0].find((l) => l.id === "you");
+                  return card(
+                    "match",
+                    {
+                      map: r.map,
+                      mode: round || t(`night.${n.kind}`),
+                      kicker: c.clan.name,
+                      teams: [
+                        { name: c.clan.name, score: us, players: r.teams[0].map(nameOf) },
+                        { name: vsName, score: them, players: r.teams[1].map(nameOf) },
+                      ],
+                      winner: us > them ? 1 : us < them ? 2 : 0,
+                      ...(potm ? { mvp: { name: nameOf(potm), line: t("result.shareMvp", { k: potm.k, d: potm.d }) } } : {}),
+                      ...(me ? { you: { kills: me.k, deaths: me.d } } : {}),
+                    },
+                    { images: await crestImages(c.clan, vs) },
+                  );
+                }}
+              />
+            )}
+            {FLAGS.share && n.kind === "lan" && lanLook && (
+              <ShareButton
+                className="wk-btn wk-big share-btn"
+                label={t("result.shareLan")}
+                card={async () =>
+                  card(
+                    "lan_trophy",
+                    {
+                      event: String(lanLook.args?.name ?? t("morePeople.cab.lanName")),
+                      clan: clanRef(c.clan),
+                      place: t(lanLook.kind === "lan_gold" ? "morePeople.cab.champions" : "morePeople.cab.finalists"),
+                      roster: [t("lineup.you"), ...c.players.filter((p) => p.clan === c.clan.id && !p.bench).map((p) => p.name)].slice(0, 6),
+                    },
+                    { images: await crestImages(c.clan) },
+                  )
+                }
+              />
             )}
             {fate?.replay === n.id && (
               <BusyButton
