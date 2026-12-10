@@ -124,7 +124,7 @@ pub fn file_text(c: &Career, home: &[&super::save::Player], away: &[&super::save
         for p in five {
             for plan in plans {
                 let v = if ours && p.clan == c.clan.id { level(p, plan) } else { THEIRS };
-                out.push_str(&format!("{}\t{}\t{}\n", clean(&super::night::safe_name(&p.name)), clean(plan), v));
+                out.push_str(&format!("{}\t{}\t{}\n", clean(&super::clan::game_name(c, p)), clean(plan), v));
             }
         }
     }

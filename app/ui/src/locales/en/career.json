@@ -1475,5 +1475,33 @@
   "careers": {
     "continue": "Continue",
     "open": "Open"
+  },
+  "clan2": {
+    "title": "Your clan",
+    "today": "Today: parts",
+    "parts": "(symbol, shape, colors)",
+    "editor": "Logo editor",
+    "editorText": "Layers, free drawing, text styles, import a picture, a spray preview. Comes later, as polish.",
+    "holds": "What it holds",
+    "holdsText": "The full logo editor: layers, free drawing, text styles, importing a picture, and a spray preview.",
+    "name": "Clan name",
+    "tag": "Tag",
+    "wear": "How you wear the tag",
+    "sym": "Symbol",
+    "sh": "Shape",
+    "pat": "Pattern",
+    "shape": "Shape {{n}}",
+    "pattern": "Pattern {{n}}",
+    "c1": "Main color",
+    "c2": "Second color",
+    "c3": "Symbol color",
+    "onPlayers": "Logo on your players",
+    "onPlayersOn": "Your five wear the crest on their chests on Career nights.",
+    "onPlayersOff": "Your five play in the game's own models.",
+    "surprise": "Surprise me",
+    "saved": "Saved",
+    "you": "You",
+    "board": "Counter-Terrorists",
+    "score": "Score"
   }
 }

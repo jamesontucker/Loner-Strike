@@ -344,11 +344,32 @@ bool:read_people_file(const path[], bool:peopleOnly)
 	return true
 }
 
-// "name|archetype|trait=value ..." (a later line for the same name replaces it)
+// "name|archetype|trait=value ..." (a later line for the same name replaces it). A name can
+// hold a bar ("bH|Leek": a Career clan's tag worn that way): with more than two bars, the
+// archetype and the traits are the last two fields and the name is all before them
 read_fixed(const line[])
 {
 	new name[32], arch[32], fixed[200]
-	new pos = split_field(line, 0, name, charsmax(name))
+	new bars = 0, pos = 0
+	for (new i = 0; line[i]; i++)
+		if (line[i] == '|')
+			bars++
+	if (bars > 2)
+	{
+		new keep = bars - 2, n = 0, i = 0
+		for (; line[i]; i++)
+		{
+			if (line[i] == '|' && keep-- == 0)
+				break
+			if (n < charsmax(name))
+				name[n++] = line[i]
+		}
+		name[n] = 0
+		trim(name)
+		pos = line[i] ? i + 1 : i
+	}
+	else
+		pos = split_field(line, 0, name, charsmax(name))
 	pos = split_field(line, pos, arch, charsmax(arch))
 	split_field(line, pos, fixed, charsmax(fixed))
 	new bare[32]
