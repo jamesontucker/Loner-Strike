@@ -1098,8 +1098,10 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
 function BackPill() {
   const { t } = useT("nav");
   const from = useOrigin((s) => s.from);
+  const section = useNav((s) => s.section);
   const ask = useConfirm();
-  if (!from || !from.label) return null;
+  // (Play says "You came from Weapon Studio" with Edit in, in its own banner)
+  if (!from || !from.label || (section === "play" && from.key.startsWith("tools:"))) return null;
   return (
     <button type="button" className="back-pill" onClick={() => void openPage(from.key, ask)}>
       <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

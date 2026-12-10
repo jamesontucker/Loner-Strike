@@ -135,18 +135,17 @@ test.describe("QA4-CORE", () => {
     expect(replaced).toEqual([{ hl, game: "cstrike" }]);
   });
 
-  test("UX 12: Tools starts folded and stays open once opened", async ({ page }) => {
+  test("UX 12 (2.0 hubs): Create is one row until you're in it, and opens again where you were", async ({ page }) => {
     await liveGame(page, "de_dust2");
+    await page.addInitScript(() => localStorage.setItem("ls.section", "play"));
     await page.goto("/");
-    await page.evaluate(() => localStorage.removeItem("ls.toolsOpen"));
-    await page.reload();
-    const fold = page.locator(".nav-group-fold");
-    await expect(fold).toHaveAttribute("aria-expanded", "false", { timeout: 20_000 });
-    await expect(page.locator("#side-tools")).toHaveCount(0);
-    await fold.click();
-    await expect(fold).toHaveAttribute("aria-expanded", "true");
-    await page.reload();
-    await expect(page.locator(".nav-group-fold")).toHaveAttribute("aria-expanded", "true", { timeout: 20_000 });
+    const create = page.locator("aside .hub-head", { hasText: "Create" });
+    await expect(create).toHaveAttribute("aria-expanded", "false", { timeout: 20_000 });
+    await expect(page.locator("aside").getByRole("button", { name: "Map editor" })).toHaveCount(0);
+    await create.click();
+    await expect(create).toHaveAttribute("aria-expanded", "true");
+    await page.locator("aside .hub-head", { hasText: "Play" }).click();
+    await expect(create).toHaveAttribute("aria-expanded", "false");
   });
 
   test("UX 3, 4, 5: a small window keeps Map and Latency, folds the quick bar, and the update bar is one line", async ({ page }) => {

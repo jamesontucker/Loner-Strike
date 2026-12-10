@@ -184,12 +184,15 @@ test("Play's banner after Test in Play says where you came from", async ({ page 
   await app(page, "play");
   // (as Test in Play leaves it: the studio is where it came from)
   await page.evaluate(async () => {
-    const m = await import("/src/hubs.ts");
+    // (the module the app loaded: after an edit Vite serves it with a ?t= stamp)
+    const url = performance.getEntriesByType("resource").map((e) => e.name).find((n) => /\/src\/hubs\.ts/.test(n)) ?? "/src/hubs.ts";
+    const m = await import(/* @vite-ignore */ url);
     m.useOrigin.getState().set({ key: "tools:weapons", label: "Weapon Studio" });
   });
   await expect(page.locator(".banner", { hasText: "You came from Weapon Studio." })).toBeVisible();
   await expect(page.getByRole("button", { name: "Edit in Weapon Studio" })).toBeVisible();
-  await expect(page.locator(".back-pill")).toHaveText(/Back to Weapon Studio/);
+  // (one way back, not two: the banner's Edit in)
+  await expect(page.locator(".back-pill")).toHaveCount(0);
   await shot(page, "play-edit-in");
 });
 
@@ -211,12 +214,30 @@ test("phone: the bottom bar stays; More lists the hubs with Jump to on top", asy
 test("⌘K in the map editor is the editor's palette, not Jump to", async ({ page }) => {
   await app(page, "play");
   await page.evaluate(async () => {
-    const tp = await import("/src/stores/toolPage.ts");
-    const st = await import("/src/store.ts");
+    const at = (f: RegExp, d: string) => performance.getEntriesByType("resource").map((e) => e.name).find((n) => f.test(n)) ?? d;
+    const tp = await import(/* @vite-ignore */ at(/\/src\/stores\/toolPage\.ts/, "/src/stores/toolPage.ts"));
+    const st = await import(/* @vite-ignore */ at(/\/src\/store\.ts/, "/src/store.ts"));
     tp.useToolPage.setState({ tool: "editor" });
     st.useNav.setState({ section: "tools" });
   });
   await page.keyboard.press(`${MOD}+k`);
   await page.waitForTimeout(300);
   await expect(page.getByRole("dialog", { name: "Jump to" })).toHaveCount(0);
+});
+
+test("Career → Skin Studio → Back to Career", async ({ page }) => {
+  await app(page, "career");
+  // (as Career's Clan tab "Open Skin Studio" does)
+  await page.evaluate(async () => {
+    const url = performance.getEntriesByType("resource").map((e) => e.name).find((n) => /\/src\/hubs\.ts/.test(n)) ?? "/src/hubs.ts";
+    const m = await import(/* @vite-ignore */ url);
+    await m.crossGo("tools:skins", null, { key: "career", label: "Career · Basement Heroes" });
+  });
+  await expect(side(page).getByRole("button", { name: "Skin Studio" })).toHaveAttribute("aria-current", "page");
+  const back = page.locator(".back-pill");
+  await expect(back).toHaveText(/Back to Career · Basement Heroes/);
+  await shot(page, "back-to-career");
+  await back.click();
+  await expect(hub(page, "Career")).toHaveAttribute("aria-current", "page");
+  await expect(back).toHaveCount(0);
 });

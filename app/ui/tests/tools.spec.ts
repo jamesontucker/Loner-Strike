@@ -68,7 +68,7 @@ test("? shows the keys, and Go to moves the viewer", async ({ page }) => {
 test("the crumbs and Back step out of a map and back to the start", async ({ page }, info) => {
   await page.goto(`/tools-dev.html?open=${encodeURIComponent(`doctor:${MAP}`)}`);
   await settle(page);
-  const crumbs = page.getByRole("navigation", { name: "Where you are in Tools" });
+  const crumbs = page.getByRole("navigation", { name: "Where you are" });
   await expect(crumbs.locator("[aria-current=page]")).toHaveText(MAP);
   await page.screenshot({ path: info.outputPath("crumbs-doctor-map.png") });
   // the tool's name: its start page (the map list), in one click
@@ -78,11 +78,11 @@ test("the crumbs and Back step out of a map and back to the start", async ({ pag
   // Back: the map again (the browser's history, like the mouse's back button)
   await crumbs.getByRole("button", { name: "Back" }).click();
   await expect(crumbs.locator("[aria-current=page]")).toHaveText(MAP);
-  // Forward with Alt+→, then Tools: the overview
+  // Forward with Alt+→, then Create: the overview
   await page.locator("body").click({ position: { x: 5, y: 5 } });
   await page.keyboard.press("Alt+ArrowRight");
   await expect(page.getByText("Pick a map to check", { exact: true })).toBeVisible();
-  await crumbs.getByRole("button", { name: "Tools" }).click();
+  await crumbs.getByRole("button", { name: "Create" }).click();
   await expect(page.locator(".tools-cards").first()).toBeVisible();
   await page.goBack();
   await expect(page.getByText("Pick a map to check", { exact: true })).toBeVisible();

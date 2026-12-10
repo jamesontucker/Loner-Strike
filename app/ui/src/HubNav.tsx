@@ -71,6 +71,7 @@ function Hub({ hub, n, here, open, current, status, servers, pagePill, greyed, o
         aria-expanded={single ? undefined : open}
         aria-controls={single || !open ? undefined : id}
         aria-current={single && here ? "page" : undefined}
+        aria-describedby={!open && !single ? `${id}-opens` : undefined}
         title={`${label} (${jumpKey().replace("K", String(n))})`}
         onClick={onHead}
       >
@@ -88,8 +89,8 @@ function Hub({ hub, n, here, open, current, status, servers, pagePill, greyed, o
           <HubPages hub={hub} current={current} servers={servers} pagePill={pagePill} greyed={greyed} onGo={onGo} sheet={sheet} />
         </div>
       )}
-      {/* (an untitled hint for screen readers: what the folded row opens) */}
-      {!open && !single && <span className="sr-only">{t("hub.opens", { page: pageOf(hubTarget(hub.id).split("@")[0])?.label() ?? "" })}</span>}
+      {/* (for screen readers: what the folded row opens) */}
+      {!open && !single && <span className="sr-only" id={`${id}-opens`}>{t("hub.opens", { page: pageOf(hubTarget(hub.id).split("@")[0])?.label() ?? "" })}</span>}
     </div>
   );
 }

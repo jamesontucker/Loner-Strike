@@ -15,8 +15,9 @@ test("New server: a name of 63 bytes, cut between characters, with n left", asyn
     await r.fulfill({ json: { ...base, version: base.version ?? "1.0.0", game: { id: "cstrike", dir: "/fake/Half-Life/cstrike", hl: "/fake/Half-Life", dedicated: false, installed: ["core", "foundation"], outdated: [], unmanaged: [], unbuilt: [], others: [] } } });
   });
   await page.goto("/");
-  // the sidebar's New server (under the Servers header, which only folds the list)
-  await page.locator(".side-server.add").click({ timeout: 30_000 });
+  // the sidebar's New server (2.0: in the Host hub, under your servers)
+  await page.locator("aside .hub-head", { hasText: "Host" }).click({ timeout: 30_000 });
+  await page.locator(".side-server.add").click();
   const sheet = page.locator(".new-server");
   const name = sheet.getByPlaceholder("Like Friday night frags");
   await expect(name).toBeVisible();
