@@ -106,6 +106,8 @@ native bf_danger(id)
 native people_mood()
 native people_get(id, const key[])
 native people_match(id, other, const key[], const op[], const value[])
+// (a bot friend of yours, docs/notes/BotFriends.md: never the occasional hacker)
+native people_is_friend(id)
 
 #define PLUGIN  "Human bots"
 #define VERSION "1.0"
@@ -2584,7 +2586,8 @@ public task_hackers()
 				continue
 			if (g_Occ[id])
 				have++
-			else
+			// (your bot friends never cheat outside a Hackers lobby)
+			else if (!friend_bot(id))
 				bots[nb++] = id
 		}
 		while (have < g_OccWant && nb)
@@ -2597,7 +2600,7 @@ public task_hackers()
 		}
 	}
 	for (new id = 1; id <= MaxClients; id++)
-		if (g_Occ[id] && (s == STYLE_HACKER || !get_pcvar_num(g_pHackOcc)))
+		if (g_Occ[id] && (s == STYLE_HACKER || !get_pcvar_num(g_pHackOcc) || friend_bot(id)))
 			g_Occ[id] = false
 	for (new id = 1; id <= MaxClients; id++)
 		send_kit(id)
@@ -3509,4 +3512,10 @@ public task_follow()
 		if (get_ent_data_float(id, "CBasePlayer", "m_allowAutoFollowTime") < now + 3.0)
 			set_ent_data_float(id, "CBasePlayer", "m_allowAutoFollowTime", now + 5.0)
 	}
+}
+
+// A bot friend of yours (gm_people): never cheats unless the lobby is Hackers
+bool:friend_bot(id)
+{
+	return g_PeopleLib && is_user_connected(id) && people_is_friend(id) == 1
 }

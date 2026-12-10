@@ -12,6 +12,7 @@ const SETTINGS = [
   set("gm_trail", "Plan trail", "0 1", "Off|On", "1"),
   set("bot_defer_to_human", "Bots let you lead", "0 1", "Off On", "0"),
   set("gm_voice_heard", "Show what voice heard", "0 1", "Off On", "0"),
+  set("gm_memory", "Bots remember you", "1 0", "On Off", "1"),
   set("gm_clans", "Clans", "0 1", "Off On", "0"),
 ];
 export const MODES = ["classic Classic", "csdm Deathmatch", "gungame Gun Game", "hns Hide and Seek", "jailbreak Jailbreak", "surf Surf", "zombie Zombie Plague"].map((m) => ({ id: m.split(" ")[0], name: m.slice(m.indexOf(" ") + 1), desc: "Bomb and hostage maps, the way it's always been.", flags: "", own: false }));

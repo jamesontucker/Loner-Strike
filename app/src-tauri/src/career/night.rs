@@ -128,7 +128,7 @@ pub fn style_for(pos: &str) -> &'static str {
     }
 }
 
-fn guns(gun: &str) -> &'static [&'static str] {
+pub fn guns(gun: &str) -> &'static [&'static str] {
     match gun {
         "awp" => &["awp", "scout", "m4a1", "ak47"],
         "ak47" => &["ak47", "m4a1", "galil", "famas"],

@@ -41,6 +41,7 @@ pub mod knows;
 pub mod consequences;
 pub mod curve;
 pub mod era;
+pub mod friends;
 pub mod ladder;
 pub mod league;
 pub mod lineup;
@@ -2173,6 +2174,7 @@ fn decline(c: &mut Career, night: &str) -> Result<(), String> {
         let vs = c.clan_name(&n.vs);
         story::say(c, "#clan", &id, "irc.scrimDeclined", json!({"vs": vs}), night);
     }
+    friends::tidy(c);
     Ok(())
 }
 
@@ -2183,6 +2185,8 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     finish_night_core(c, n, o);
     // (the Career additions: tiredness, crowds, the site, rivalries, looks, cups, the week's extras)
     more::after_night(c, n, &kept);
+    // (a bot friend who was a ringer tonight goes home: friends.rs)
+    friends::tidy(c);
 }
 
 fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
@@ -2513,6 +2517,54 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/why", post(api_why))
         .route("/api/career/:id/clan", post(api_clan))
         .route("/api/career/:id/crest", post(api_crest))
+        .route("/api/career/:id/friends", post(api_friends))
+}
+
+#[derive(Deserialize)]
+struct FriendsReq {
+    /// "recruit" (to tryouts), "ringer" (for the next night) or "unring" (send the ringer home)
+    what: String,
+    /// the friend's id in your bot friends (botfriends.rs)
+    #[serde(default)]
+    friend: String,
+    /// with "ringer": your starter who sits the night out (not needed when you're short)
+    #[serde(default)]
+    sitout: Option<String>,
+}
+
+/// Your bot friends in this career (friends.rs): first recruits and ringers
+async fn api_friends(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<FriendsReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let card = || {
+            let s = crate::botfriends::load(&crate::botfriends::store_path());
+            s.friends.iter().find(|f| f.id == req.friend).map(|f| f.card.clone()).ok_or_else(|| crate::i18n::Msg::new("botfriends.gone", "That friend isn't in your list anymore.").en())
+        };
+        let done = match req.what.as_str() {
+            "recruit" => card().and_then(|k| friends::recruit(&mut c, &req.friend, &k)),
+            "ringer" => card().and_then(|k| friends::ringer(&mut c, &req.friend, &k, req.sitout.as_deref())),
+            "unring" => Ok(friends::unring(&mut c).to_string()),
+            _ => Err(crate::i18n::Msg::new("career.badFriends", "That isn't something a friend can do here.").en()),
+        };
+        let done = match done {
+            Ok(d) => d,
+            Err(e) => return err(e),
+        };
+        people::assign_genders(&mut c);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "friends", "how": req.what, "friend": req.friend, "done": done}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
 }
 
 #[cfg(test)]

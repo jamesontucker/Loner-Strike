@@ -4,6 +4,8 @@
 
 mod admins;
 mod app_api;
+mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
+mod botmemory; // 2.0.0: what bots remember about you (memory step 1)
 mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
 #[cfg(test)]

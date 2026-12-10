@@ -21,7 +21,7 @@ import { SmarterChat } from "./SmarterChat";
  *  per mode (Jailbreak's guards, War3's items...), else to Advanced. */
 const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] = [
   { id: "style", cvars: ["bot_difficulty", "gm_autodiff", "gm_botstyle", "gm_mood"] },
-  { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard"] },
+  { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard", "gm_memory"] },
   { id: "orders", cvars: ["gm_botchat_obey", "bot_ls_plans", "gm_trail", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
   { id: "skill", cvars: ["gm_hb_reaction", "gm_hb_aim", "gm_hb_mistakes", "gm_hb_hold", "gm_hb_bhop"] },
   {
@@ -41,7 +41,7 @@ const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] =
 
 /** Your own game's settings for how bots respond, on its AI & voice tab (a server has them in the
  *  sections above, with the rest). */
-const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard"];
+const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard", "gm_memory"];
 
 /** The Bots page: the game's bots live, or with no game the next game's bot settings. Your own
  *  game's has an AI & voice tab beside them (a server's page has its own).

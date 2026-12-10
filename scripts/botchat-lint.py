@@ -37,7 +37,7 @@ TRAITS = {
     "style": "rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun",
 }
 HOBBIES = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal".split()
-WORDS = {"phase": "dead freeze live end", "other": "human bot none", "team": "t ct spec",
+WORDS = {"mkind": "clutch trade knife tk knifed rude", "phase": "dead freeze live end", "other": "human bot none", "team": "t ct spec",
          "time": "night morning day evening",
          # the round, for this bot (gm_botchat): its money at the start, or the map's last one
          "round": "pistol eco force full last"}
@@ -48,7 +48,12 @@ NUMERIC = {"minor", "kills", "deaths", "frags", "kd", "alive", "diff", "vs", "vs
            # enemies alive; a clanmate of the other one; usually wins (+1) or loses (-1) vs them
            "enemies", "clanmate", "lop", "lkills", "ldeaths",
            # 1: "Bots can be rude" is on (insults and swearing at people need it)
-           "rude"}
+           "rude",
+           # bot friends: 1 this bot is your friend (said to you), 2 both are your friends
+           "friend",
+           # moments and nicknames (gm_people, memory step 1): how many it remembers of the other
+           # one (good, bad), days since the line's moment, 1: it has a nickname for them
+           "moment", "mgood", "mbad", "mdays", "nick"}
 FREE = {"map", "flag"}  # any value
 # mode=<prefix of a mode id in modes.ini> ("mode=csdm" is both deathmatches)
 MODES = [l.split()[0] for l in open(os.path.join(DIR, "modes.ini"), encoding="latin-1")
@@ -59,7 +64,9 @@ PLACEHOLDERS = {"name", "other", "map", "place", "weapon", "hs", "carrier", "us"
                 # the bot's made-up life (gm_botchat persona())
                 "age", "city", "job",
                 # answers to questions and requests
-                "money", "gun", "hp", "left", "ago", "site", "kills"}
+                "money", "gun", "hp", "left", "ago", "site", "kills",
+                # what it remembers of the other one (gm_botchat fill_memory)
+                "nickname", "moment_map", "moment_kind", "moment_detail", "moment_when", "days"}
 LETTERS = set("ftsjqncokxhzpbiduwrmABCDEFGHLMNOPSTYIJKQRUVWXZ0123aeglvy456789")
 MOODS = set("-+^=")
 # later than the era (about 2008 on), whole words
