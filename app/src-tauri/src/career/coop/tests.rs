@@ -265,3 +265,75 @@ async fn the_link_lets_a_clanmate_do_only_what_co_op_allows() {
     link::remove(&mid).unwrap();
     assert_eq!(send(&st, req("GET", "/api/coop/friend/view", Some(&key), v, "")).await.0, 401);
 }
+
+/// The friend's own app (friend.rs) against the host's real sharing listener, over TLS pinned to the
+/// host's certificate, on this computer: join with an invite, read, act, a forged invite, removal
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_friends_app_joins_over_pinned_tls() {
+    let st = state();
+    let port = crate::control::test_serve(st.clone(), 0).await.unwrap();
+    let c = career("c-coop-tls");
+    crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
+    crate::control::test_share_addresses(vec![format!("127.0.0.1:{port}")]);
+    let (_, text) = link::invite(&c.id, "Basement Heroes", "cstrike", "Gizmo").unwrap();
+    // a forged invite (another certificate's fingerprint) never reaches anything
+    let mut forged = link::decode_invite(&text).unwrap();
+    forged.f = "c".repeat(64);
+    let forged = link::encode_invite(&forged);
+    let r = tokio::task::spawn_blocking(move || friend::accept(&forged, "Kev", "STEAM_0:1:77")).await.unwrap();
+    assert!(r.unwrap_err().contains("isn't the Loner-Strike that made this invite"));
+    // the real one
+    let j = tokio::task::spawn_blocking(move || friend::accept(&text, "Kev", "STEAM_0:1:77")).await.unwrap().unwrap();
+    assert_eq!((j.clan.as_str(), j.host.as_str()), ("Basement Heroes", "Gizmo"));
+    let id = j.id.clone();
+    let v = tokio::task::spawn_blocking(move || friend::view(&id)).await.unwrap().unwrap();
+    assert_eq!(v["online"], true, "{v}");
+    assert_eq!(v["view"]["career"]["id"], c.id.as_str());
+    let id = j.id.clone();
+    let made = tokio::task::spawn_blocking(move || friend::act(&id, "player", &json!({"name": "Kev", "pos": "awp", "gun": "awp", "age": 21, "stats": {"aim": 80, "reflexes": 80, "nerve": 60, "teamwork": 50, "utility": 40, "aggression": 50}}))).await.unwrap();
+    assert!(made.is_ok(), "{made:?}");
+    let id = j.id.clone();
+    assert!(tokio::task::spawn_blocking(move || friend::act(&id, "kick", &json!({}))).await.unwrap().is_err(), "only what a clanmate may do");
+    // the host removes him: the next view says so, nothing more
+    let mid = link::mates(&c.id)[0].id.clone();
+    link::remove(&mid).unwrap();
+    let id = j.id.clone();
+    let v = tokio::task::spawn_blocking(move || friend::view(&id)).await.unwrap().unwrap();
+    assert_eq!(v["online"], false);
+    assert!(v["why"].as_str().unwrap_or("").contains("took you out"), "{v}");
+}
+
+/// The two-machine test's host (ignored: run by hand). Serves a co-op career on 127.0.0.1:27131
+/// for LS_COOP_SERVE_MIN minutes (default 20), the invite written to LS_COOP_INVITE (a file); the
+/// friend's side reaches it through an SSH tunnel from another computer.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn coop_host_serve() {
+    let st = state();
+    let port = crate::control::test_serve(st.clone(), 27131).await.unwrap();
+    let mut c = career("c-coop-twobox");
+    c.clan.name = "Basement Heroes".into();
+    crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
+    crate::control::test_share_addresses(vec![format!("127.0.0.1:{port}")]);
+    let (_, text) = link::invite(&c.id, &c.clan.name, "cstrike", "Gizmo").unwrap();
+    let out = std::env::var("LS_COOP_INVITE").unwrap_or_else(|_| "coop-invite.txt".into());
+    std::fs::write(&out, &text).unwrap();
+    println!("SERVING 127.0.0.1:{port} career {} invite in {out}", c.id);
+    let mins: u64 = std::env::var("LS_COOP_SERVE_MIN").ok().and_then(|m| m.parse().ok()).unwrap_or(20);
+    for i in 0..mins * 6 {
+        tokio::time::sleep(std::time::Duration::from_secs(10)).await;
+        // the ready check opens once the friend has a player, so the friend's side can answer it
+        if i % 3 == 0 {
+            if let Ok(mut c) = crate::career::load(&c.id) {
+                if c.players.iter().any(is_human) && get(&c).ready.is_none() {
+                    let night = c.next_night().map(|n| n.id.clone()).unwrap_or_default();
+                    let _ = start_ready(&mut c, &night);
+                    let _ = crate::career::save::save_to(&crate::career::save::dir(&c.id), &c);
+                    println!("READY CHECK {night}");
+                }
+                let k = get(&c);
+                println!("STATE friends={} ready={:?} lines={}", link::mates(&c.id).len(), k.ready.map(|r| r.answers), c.messages.iter().filter(|m| m.chan == "#clan").count());
+            }
+        }
+    }
+}

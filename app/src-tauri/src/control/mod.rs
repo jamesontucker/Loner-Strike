@@ -1528,6 +1528,22 @@ pub fn refresh_agents(st: &Shared) {
     });
 }
 
+/// Tests and the two-machine co-op test: the sharing listener on 127.0.0.1 at a given port, with
+/// the real guard and TLS (never 0.0.0.0, so no firewall question comes up). Runs until the process ends.
+#[cfg(test)]
+pub(crate) async fn test_serve(st: Shared, port: u16) -> Result<u16, String> {
+    let config = tls::server_config()?;
+    let listener = std::net::TcpListener::bind(("127.0.0.1", port)).map_err(|e| e.to_string())?;
+    let port = listener.local_addr().map_err(|e| e.to_string())?.port();
+    let (_tx, rx) = tokio::sync::oneshot::channel::<()>();
+    let app = crate::server::router(st, crate::server::Listener::Share);
+    tokio::spawn(async move {
+        let _keep = _tx;
+        serve(listener, config, app, rx).await;
+    });
+    Ok(port)
+}
+
 pub fn listen(st: &Shared) {
     if listening().is_some() || !in_use(&load()) {
         return;

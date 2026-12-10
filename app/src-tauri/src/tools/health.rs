@@ -1101,8 +1101,12 @@ fn coop_of(c: Option<&CareerRun>) -> Option<(u16, String)> {
 /// A co-op Career night on the hidden server: bound to every address (not just this computer), not
 /// a LAN server (friends come from the internet), a join password, real time. The host's game joins
 /// it too. Still never listed (-nomaster).
+fn start_coop_password_ok(p: &str) -> bool {
+    p.len() >= 12 && p.len() <= 32 && p.chars().all(|c| c.is_ascii_alphanumeric())
+}
+
 pub(crate) fn start_coop(st: &Shared, map: &str, minutes: u32, career: CareerRun, port: u16, password: String) -> Result<Value, String> {
-    if password.len() < 12 || !password.chars().all(|c| c.is_ascii_alphanumeric()) {
+    if !start_coop_password_ok(&password) {
         return Err(INTERNAL.into());
     }
     *COOP.lock().unwrap_or_else(|e| e.into_inner()) = Some((career.match_id.clone(), port, password));
@@ -2937,6 +2941,19 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
         let a = server_args("cstrike", 27150, "pw", "cs_rats2");
         let s = a.join(" ");
         assert!(s.contains("+ip 127.0.0.1") && s.contains("-nomaster") && s.contains("+sv_lan 1") && s.ends_with("+map cs_rats2 +exec health.cfg"));
+    }
+
+    #[test]
+    fn a_co_op_night_listens_for_friends_but_stays_unlisted() {
+        let a = coop_args(server_args_with("cstrike", 27015, "pw", "de_dust2", &["+localinfo".into(), "ls_career".into(), "x".into()]));
+        let s = a.join(" ");
+        assert!(!s.contains("+ip") && !s.contains("127.0.0.1"), "{s}");
+        assert!(s.contains("+sv_lan 0") && !s.contains("+sv_lan 1") && s.contains("-nomaster") && s.contains("+localinfo ls_career x"), "{s}");
+        // a plain run is untouched, and nothing is set for co-op without a co-op night
+        assert!(coop_of(None).is_none());
+        assert!(server_args("cstrike", 27150, "pw", "cs_rats2").join(" ").contains("+ip 127.0.0.1"));
+        // the password must be one the game takes
+        assert!(start_coop_password_ok("Ab3dEf9hIj2kLm4n") && !start_coop_password_ok("short") && !start_coop_password_ok("has space 12345678"));
     }
 
     #[test]
