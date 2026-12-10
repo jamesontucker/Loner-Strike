@@ -3142,6 +3142,7 @@
     "site": {
       "post": {
         "won": "{{us}} : {{them}} against {{vs}} on {{map}}. {{star}} was on fire. Thanks to the {{viewers}} who watched!",
+        "wonQuiet": "{{us}} : {{them}} against {{vs}} on {{map}}. {{star}} was on fire. GG!",
         "lost": "Lost {{us}} : {{them}} to {{vs}} on {{map}}. We'll be back.",
         "tied": "{{us}} : {{them}} against {{vs}} on {{map}}. A draw, but a good one."
       },

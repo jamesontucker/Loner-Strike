@@ -294,8 +294,10 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
     let won = us > them;
     let by = super::story::voice(c, "celery", "lead");
     let star = o.teams[0].iter().filter(|l| !l.id.is_empty()).max_by_key(|l| l.k).map(|l| l.name.clone()).unwrap_or_default();
-    let key = if won { "more.site.post.won" } else if us < them { "more.site.post.lost" } else { "more.site.post.tied" };
-    post(c, &by, key, json!({"us": us, "them": them, "vs": vs, "map": o.map, "star": star, "viewers": n.extra.get("viewers").cloned().unwrap_or(json!(0))}));
+    let viewers = n.extra.get("viewers").and_then(|v| v.as_u64()).unwrap_or(0);
+    // (no "thanks to the 0 who watched": the HLTV line only when someone did)
+    let key = if won && viewers > 0 { "more.site.post.won" } else if won { "more.site.post.wonQuiet" } else if us < them { "more.site.post.lost" } else { "more.site.post.tied" };
+    post(c, &by, key, json!({"us": us, "them": them, "vs": vs, "map": o.map, "star": star, "viewers": viewers}));
     let lab = super::rivalry::label(c, &n.vs);
     if won && !lab.is_empty() && super::events::on(c, "drama") {
         if let Some(t) = c.players.iter().filter(|p| p.clan == n.vs).max_by_key(|p| p.stats.aggression).map(|p| p.id.clone()) {
