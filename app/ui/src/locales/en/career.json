@@ -1214,7 +1214,7 @@
     "scrimTerm": "A practice match against another clan. Nothing on the table, but both sides learn.",
     "headB": "night.",
     "step1": "book an opponent below or pick a sparring team,",
-    "step2": "tick the plans to drill,",
+    "step2": "for a dry run or a sparring team, tick the plans to drill;",
     "step3": "play it or watch.",
     "headC": "Plans you drill get better in real matches.",
     "topic": "post: players, region, server, map, skill. no cheaters, no campers, no kevin",
@@ -1270,7 +1270,8 @@
     "coachWon": "vs {{clan}}, {{map}}, won {{us}} : {{them}}",
     "coachLost": "vs {{clan}}, {{map}}, lost {{us}} : {{them}}",
     "coachDrew": "vs {{clan}}, {{map}}, {{us}} : {{them}}",
-    "coachNone": "The coach's notes come after your first night."
+    "coachNone": "The coach's notes come after your first night.",
+    "scrimPlans": "A scrim plays your usual plans. To drill the plans you pick, choose a dry run or a sparring team."
   },
   "league2": {
     "nextMatch": "Your next match",
@@ -1337,7 +1338,9 @@
         "name": "Oceania",
         "note": "Their ping is a phone number. They win anyway."
       }
-    }
+    },
+    "simNow": "Match simulation: {{level}}.",
+    "toSettings": "League settings"
   },
   "news": {
     "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",
@@ -2329,12 +2332,6 @@
   },
   "clan2": {
     "title": "Your clan",
-    "today": "Today: parts",
-    "parts": "(symbol, shape, colors)",
-    "editor": "Logo editor",
-    "editorText": "Layers, free drawing, text styles, import a picture, a spray preview. Coming in a later update.",
-    "holds": "What it holds",
-    "holdsText": "The full logo editor: layers, free drawing, text styles, importing a picture, and a spray preview.",
     "name": "Clan name",
     "tag": "Tag",
     "wear": "How you wear the tag",
@@ -2353,7 +2350,8 @@
     "saved": "Saved",
     "you": "You",
     "board": "Counter-Terrorists",
-    "score": "Score"
+    "score": "Score",
+    "crestNote": "Your crest: on the wall, the banner, your sprays and every page."
   },
   "week2": {
     "title": "The week",
@@ -2514,7 +2512,8 @@
         "routLoss": "We do not need to talk about it. We will, though, for hours.",
         "closeLoss": "So close that everyone has a reason and all of them are {{name}}.",
         "better": "They were better. Do not type that."
-      }
+      },
+      "toWeek": "Back to the week"
     },
     "why": {
       "titleLost": "Why you lost, {{us}} : {{them}} against {{clan}}",
@@ -2564,7 +2563,11 @@
       "callsLine_f": "{{name}} called {{judged}} rounds; you followed {{followed}}.",
       "callsIgnored_one": "Round {{rounds}} was the one you didn't.",
       "callsIgnored_other": "Rounds {{rounds}} were the ones you didn't."
-    }
+    },
+    "noGame": "Set up the game first. Play, Watch and Skip need Counter-Strike on this computer with Loner-Strike set up on it.",
+    "setUp": "Set up the game",
+    "answerFirst": "Answer the Locker room first",
+    "toSeasonEnd": "See the season's end"
   },
   "overlay2": {
     "title": "The overlay",
@@ -3086,7 +3089,10 @@
       "ownNote": "Your own pace: nights happen when you play them.",
       "rivalsTitle": "Rival skill",
       "worldCode": "World code",
-      "copy": "Copy"
+      "copy": "Copy",
+      "leagueTitle": "The league",
+      "pauseTitle": "Pause the league",
+      "ended": "ended"
     }
   },
   "team2": {

@@ -34,7 +34,8 @@ function career(start: string, list = "rooms-list") {
     posts,
     handle: (path: string, post: boolean, body: unknown) => {
       if (!path.startsWith("/api/career")) return undefined;
-      if (post) posts.push([path, body]);
+      // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
       if (path === "/api/career") return now === "none" ? { careers: [] } : fixture(list);
       if (path === "/api/career/world") return fixture("world");
       if (path === "/api/career/hall") return fixture("hall");

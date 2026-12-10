@@ -6,22 +6,23 @@ import { useEffect, useId, useRef, useState } from "react";
 import { postJson } from "../../api";
 import { useT } from "../../i18n";
 import { Switch, useToast } from "../../ui";
-import { clanLogo, COLORS, crestSvg, surprise, type Logo } from "./art";
+import { clanLogo, COLORS, crestSvg, escMarkup, safeId, safeLogo, surprise, type Logo } from "./art";
 import { PATN, SHP, SYM } from "./crestArt";
 import { syncCrests, writeCrest } from "./crestFiles";
 import { failed, type Fail, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import wall from "./stage-wall.webp";
+import { LOGO_ON_PLAYERS } from "./features";
 import "./clan.css";
 import MoreLinks from "./more/Links";
 
 /** the ways to wear a tag the tab offers (tryouts.rs TAG_STYLES: the mockup's six) */
 export const WEAR = ["[tag]", "tag|", "-=tag=-", "tag.", "{tag}", "~tag~"];
 export const worn = (style: string, tag: string) => (style || "[tag]").replace("tag", tag);
-const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
-const svg = (L: Logo, tag: string, size: number, clip: string) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}">${crestSvg(L, tag, clip)}</svg>`;
-/** the scoreboard's numbers (a picture of a scoreboard, not a night's) */
-const SCORES = [14, 22, 31, 11, 17];
+const esc = escMarkup;
+// (every crest string is built from a checked logo: crestSvg runs safeLogo, and the wall's own
+// banner, patch, vest and pattern tiles take safeLogo's colors; text is escaped, ids are plain)
+const svg = (L: Logo, tag: string, size: number, clip: string) => `<svg viewBox="0 0 100 100" width="${Math.round(Number(size)) || 0}" height="${Math.round(Number(size)) || 0}">${crestSvg(L, tag, clip)}</svg>`;
 
 type Body = { logo?: Logo; tagStyle?: string; logoOnPlayers?: boolean; name?: string; tag?: string };
 
@@ -125,12 +126,7 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
         <div className="clan2-slot">
           <div className="clan2-now">
             <span dangerouslySetInnerHTML={{ __html: svg(logo, shown, 72, `${id}n`) }} />
-            <span className="clan2-sm">{t("clan2.today")}<br />{t("clan2.parts")}</span>
-          </div>
-          <div className="clan2-next">
-            <b>{t("clan2.editor")}</b>
-            <span className="clan2-sm">{t("clan2.editorText")}</span>
-            <span className="clan2-idea" title={t("clan2.holdsText")}>{t("clan2.holds")}</span>
+            <span className="clan2-sm"><b>{name || c.clan.name}</b><br />{t("clan2.crestNote")}</span>
           </div>
         </div>
         <div className="clan2-idn">
@@ -166,13 +162,14 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
         </div>
         <div>
           <span className="clan2-lab">{t("clan2.pat")}</span>
-          {grid("pat", PATN.length, (i) => t("clan2.pattern", { n: i + 1 }), (i) => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${logo.c1}"/><g fill="${logo.c2}">${PATN[i]}</g></svg>`)}
+          {grid("pat", PATN.length, (i) => t("clan2.pattern", { n: i + 1 }), (i) => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${safeLogo(logo).c1}"/><g fill="${safeLogo(logo).c2}">${PATN[i] ?? ""}</g></svg>`)}
         </div>
         {swatches("c1")}
         {swatches("c2")}
         {swatches("c3")}
         </div>
         <div className="clan2-c">
+        {LOGO_ON_PLAYERS && (
         <div className="clan2-wearlogo">
           <span className="clan2-vest" dangerouslySetInnerHTML={{ __html: vest(logo, shown, onPlayers, id) }} />
           <span>
@@ -181,6 +178,7 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
           </span>
           <Switch on={onPlayers} label={t("clan2.onPlayers")} onChange={(v) => (setOnPlayers(v), save({ logoOnPlayers: v }))} />
         </div>
+        )}
         <button type="button" className="clan2-rnd" onClick={() => edit(surprise())}>
           {t("clan2.surprise")}
         </button>
@@ -202,7 +200,9 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
 }
 
 /** The basement wall: the crest sprayed on it, the banner, the jersey, the scoreboard */
-function Wall({ logo: L, tag, name, style, you, five, board, score, id }: { logo: Logo; tag: string; name: string; style: string; you: string; five: string[]; board: string; score: string; id: string }) {
+function Wall({ logo: raw, tag, name, style, you, five, board, score, id: rawId }: { logo: Logo; tag: string; name: string; style: string; you: string; five: string[]; board: string; score: string; id: string }) {
+  const L = safeLogo(raw);
+  const id = safeId(rawId);
   const T = esc(tag);
   const banner = `<svg viewBox="0 0 200 420"><defs><linearGradient id="${id}fold"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".16" stop-color="#fff" stop-opacity=".13"/><stop offset=".34" stop-color="#000" stop-opacity=".24"/><stop offset=".54" stop-color="#fff" stop-opacity=".13"/><stop offset=".74" stop-color="#000" stop-opacity=".26"/><stop offset=".88" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><clipPath id="${id}bc"><path d="M8 14h184v340l-92 52L8 354Z"/></clipPath></defs><rect x="0" y="6" width="200" height="10" rx="4" fill="#8a7a4e"/><g clip-path="url(#${id}bc)"><rect width="200" height="420" fill="${L.c1}"/><g transform="scale(2 4.2)" fill="${L.c2}">${PATN[L.pat] ?? ""}</g><path d="M8 14h184v340l-92 52L8 354Z" fill="none" stroke="${L.c3}" stroke-width="14"/></g><g transform="translate(32 74)">${svg(L, tag, 136, `${id}b`)}</g><text x="100" y="290" text-anchor="middle" font-family="Big Shoulders Stencil Display,Impact,sans-serif" font-weight="800" font-size="64" fill="${L.c3}">${T}</text><path d="M8 14h184v340l-92 52L8 354Z" fill="url(#${id}fold)"/></svg>`;
   const shirt = "M62 18 18 48 4 120l40 12 6-30v124h140V102l6 30 40-12-14-72-44-30c-8 16-24 24-58 24s-50-8-58-24Z";
@@ -233,7 +233,7 @@ function Wall({ logo: L, tag, name, style, you, five, board, score, id }: { logo
               {worn(style, tag)}
               {n}
             </span>
-            <span>{SCORES[i]}</span>
+            <span>0</span>
           </div>
         ))}
       </div>
@@ -242,7 +242,9 @@ function Wall({ logo: L, tag, name, style, you, five, board, score, id }: { logo
 }
 
 /** The logo on your players: a CT vest with the crest on its chest (or bare when off) */
-function vest(L: Logo, tag: string, on: boolean, id: string) {
+function vest(raw: Logo, tag: string, on: boolean, rawId: string) {
+  const L = safeLogo(raw);
+  const id = safeId(rawId);
   const body = "M30 8h14c2 6 6 9 12 9s10-3 12-9h14l14 14-6 18-8-2v54H24V38l-8 2-6-18Z";
   return `<svg viewBox="0 0 112 104" width="64" height="60"><path d="${body}" fill="#4a5340" stroke="#1d2118" stroke-width="2.5"/><path d="M40 20h32v70H40z" fill="#3d4535"/><path d="M24 52h64M24 66h64" stroke="#2e3428" stroke-width="2"/>${on ? `<g transform="translate(43 26)">${svg(L, tag, 26, `${id}v`)}</g>` : ""}</svg>`;
 }

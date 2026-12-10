@@ -8,10 +8,10 @@ import { useT } from "../../i18n";
 import { BusyButton, Info, SectionHead, useConfirm, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
-import { FilePick, RivalPick } from "./parts";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Fixture, type Memorial, type Night, type Row, type Sim, type View } from "./types";
 import { WORLD } from "./worldmap";
+import { goTo } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
 import MoreLinks from "./more/Links";
@@ -122,10 +122,10 @@ function Stage({ view, openTab, nm }: { view: View; openTab: TabProps["openTab"]
   return (
     <section className="lg-stage" style={{ backgroundImage: `url(${stageArt})` }} aria-label={t("league2.nextMatch")}>
       <div className="lg-men l" aria-hidden="true">
-        {left.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={176} className="lg-man" />)}
+        {left.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={150} className="lg-man" />)}
       </div>
       <div className="lg-men r" aria-hidden="true">
-        {theirs.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={176} className="lg-man" />)}
+        {theirs.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={150} className="lg-man" />)}
       </div>
       <div className="lg-vsbox">
         <div className="lg-vs">
@@ -134,7 +134,8 @@ function Stage({ view, openTab, nm }: { view: View; openTab: TabProps["openTab"]
           <div><Crest clan={nm.clan(n.vs)} size={112} /><b>{them}</b></div>
         </div>
         <p>{where}{stakes ? ` ${stakes}` : ""}</p>
-        <button type="button" className="lg-go" onClick={() => openTab("week")}>{t("league2.getReady")}</button>
+        {/* (Get ready means the same everywhere: the night's page) */}
+        <button type="button" className="lg-go" onClick={() => goTo(openTab, "night", n.id)}>{t("league2.getReady")}</button>
       </div>
     </section>
   );
@@ -279,8 +280,6 @@ function Table({ view, nm }: { view: View; nm: Names }) {
 
 export function League({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
-  const toast = useToast();
-  const { run, busy } = useActions();
   const c = view.career;
   const s = c.league;
   const home = CONTINENT[c.clan.region] ?? "na";
@@ -295,13 +294,6 @@ export function League({ view, setView, openTab }: TabProps) {
   const mine = s.fixtures.find((f) => (f.a === c.clan.id || f.b === c.clan.id) && !f.score);
   const upTo = Math.max(weeks.indexOf(open), mine ? weeks.indexOf(`${mine.stage}:${mine.week}`) : -1);
   const shown = weeks.slice(Math.max(0, weeks.indexOf(open) - 1), upTo + 1).reverse();
-  const setLevel = (level: string) =>
-    run(`career:level:${c.id}`, async () => {
-      const r = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/level`, { level }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-      if (failed(r)) return toast(r.error, true);
-      setView(r);
-      toast(t("league.levelSaved", { level: t(`league.levels.${level}.name`) }));
-    }, t("league.saving"));
   const latest = Math.max(0, ...s.news.map((n) => n.week));
   // the region picked on the map: yours, or another (and who from there you know)
   const there = [...c.others].filter((o) => (CONTINENT[o.region] ?? "") === sel && sel !== home);
@@ -382,61 +374,10 @@ export function League({ view, setView, openTab }: TabProps) {
           <p className="panel muted">{t("league.noNews")}</p>
         )}
       </section>
-      <section>
-        <SectionHead title={t("league.levelTitle")} note={t("league.levelNote")} />
-        <div className="career-levels" role="radiogroup" aria-label={t("league.levelTitle")}>
-          {(view.levels ?? ["quick", "light", "balanced", "full"]).map((l) => (
-            <button key={l} type="button" role="radio" aria-checked={s.level === l} className="panel career-level" disabled={busy(`career:level:${c.id}`)} onClick={() => s.level !== l && setLevel(l)}>
-              <b>{t(`league.levels.${l}.name`)}</b>
-              <span>{t(`league.levels.${l}.text`)}</span>
-            </button>
-          ))}
-        </div>
-        {busy(`career:level:${c.id}`) && (
-          <p className="muted" role="status">
-            <span className="spinner" aria-hidden="true" /> {t("league.saving")}
-          </p>
-        )}
-        <p className="muted">{t("league.levelAlways")}</p>
-        <SectionHead title={t("rivals.title")} note={t("rivals.later")} />
-        <RivalPick
-          value={view.rivals ?? "normal"}
-          disabled={busy(`career:rivals:${c.id}`)}
-          set={(r) => run(`career:rivals:${c.id}`, async () => {
-            const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/league`, { rivals: r }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-            if (failed(v)) return toast(v.error, true);
-            setView(v);
-            toast(t("rivals.changed", { name: t(`rivals.${r}.name`) }));
-          }, t("league.saving"))}
-        />
-        {busy(`career:rivals:${c.id}`) && <p className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</p>}
-        {s.level !== "quick" && (
-          <div className="row career-league-pause">
-            <BusyButton
-              className="btn"
-              busy={busy(`career:league:${c.id}`)}
-              label={s.paused ? t("league.resume") : t("league.pause")}
-              busyLabel={t("league.saving")}
-              onClick={() => run(`career:league:${c.id}`, async () => {
-                const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/league`, { paused: !s.paused }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-                if (failed(v)) return toast(v.error, true);
-                setView(v);
-                toast(s.paused ? t("league.resumed") : t("league.paused"));
-              }, t("league.saving"))}
-            />
-            <span className="muted">{s.paused ? t("league.pausedNote") : t("league.pauseNote")}</span>
-          </div>
-        )}
-      </section>
-      <section>
-        <SectionHead title={t("make.rivalTitle")} note={t("make.rivalNote")} />
-        <FilePick label={t("make.importRival")} accept=".lsroster,.json" disabled={busy(`career:rival:${c.id}`)} onText={(text) => run(`career:rival:${c.id}`, async () => {
-          const r = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/import`, { as: "rival", text }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-          if (failed(r)) return toast(r.error, true);
-          setView(r);
-          toast(t("make.rivalAdded"));
-        }, t("night.saving"))} />
-      </section>
+      <p className="lg-dim lg-small lg-settings-link">
+        {t("league2.simNow", { level: t(`league.levels.${s.level}.name`) })}{s.paused ? ` ${t("league.pausedNote")}` : ""}{" "}
+        <button type="button" className="link inline" onClick={() => openTab("settings")}>{t("league2.toSettings")}</button>
+      </p>
     </div>
   );
 }

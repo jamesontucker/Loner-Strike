@@ -22,7 +22,8 @@ function fakes(viewName: string, posts: [string, unknown][] = []) {
   return {
     posts,
     handle: (path: string, post: boolean, body: unknown) => {
-      if (post) posts.push([path, body]);
+      // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
       if (path === "/api/career") return fixture("list");
       if (path.startsWith("/api/career/")) return path.endsWith("/call") ? { ok: true } : view;
       if (path === "/api/app/overlay/settings") return post ? Object.assign(settings, body) : settings;

@@ -159,6 +159,7 @@ export default function PracticeTab({ view, setView, openTab }: TabProps) {
               {k && k.plans.length > 0 && <span className="lg-small lg-dim">{t("practice2.drillNote")}</span>}
             </div>
           )}
+          {kind === "scrim" && <p className="lg-small lg-dim">{t("practice2.scrimPlans")}</p>}
           {practiceOn && <p className="lg-small career-warn">{t("practice.onNow")}</p>}
           <div className="pr-golive">
             <BusyButton className="lg-go" busy={busy(key)} label={t(`practice2.start.${kind}`)} busyLabel={t("night.saving")} disabled={kind !== "scrim" && !!practiceOn} onClick={start} />

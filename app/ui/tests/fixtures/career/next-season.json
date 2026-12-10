@@ -2436,7 +2436,7 @@
       }
     ],
     "pace": "own",
-    "played": 1796853825,
+    "played": 1796873749,
     "players": [
       {
         "age": 19,
@@ -5190,7 +5190,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1796853825,
+    "now": 1796873749,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -5213,6 +5213,7 @@
     "stops": null,
     "warnings": []
   },
+  "crests": [],
   "era": {
     "finale": false,
     "lastYear": 2007,
@@ -5249,6 +5250,7 @@
         "name": "Ethan007"
       }
     ],
+    "sides": {},
     "start": 35
   },
   "ladder": {
@@ -5549,6 +5551,11 @@
     "ru",
     "au"
   ],
+  "reputation": {
+    "level": "new",
+    "lines": [],
+    "score": 0.5
+  },
   "rivals": "normal",
   "role": {
     "caller": "you",
@@ -5657,6 +5664,8 @@
     "tag|",
     "-=tag=-",
     "tag.",
+    "{tag}",
+    "~tag~",
     "(tag)"
   ],
   "takeover": null,

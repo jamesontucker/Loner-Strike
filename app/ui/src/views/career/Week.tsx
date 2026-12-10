@@ -7,8 +7,8 @@ import { BusyButton } from "../../ui";
 import { Crest } from "./art";
 import { ClockControls, RealTime, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
-import type { Career as CareerData, Clock, Fate, Night, RoleView, View } from "./types";
-import { clanName, clanOf, feed, goTo, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, type Day, type DayItem } from "./weekKit";
+import { oldWaiting, type Career as CareerData, type Clock, type Fate, type Night, type RoleView, type View } from "./types";
+import { clanName, clanOf, feed, goTo, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, NoGameLine, useGameReady, type Day, type DayItem } from "./weekKit";
 import "./week.css";
 import MoreLinks from "./more/Links";
 import { kindOf, nightKind } from "./more/leagueKit";
@@ -38,7 +38,12 @@ export default function Week({ view, setView, openTab }: TabProps) {
         {tonight && kindOf(tonight) !== "rest" && (
           <div className="wk-row wk-upnext">
             <span className="wk-dim wk-sm">{t("week2.upNext", { day: dayName(tonightDay), kind: nightKind(t, tonight).toLowerCase() })}</span>
-            <button type="button" className="wk-go" onClick={() => goTo(openTab, "night", tonight.id)}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
+            {/* (one next step: when people in the Locker room wait for an answer, that comes first; the Career additions' questions never block: they take their default) */}
+            {oldWaiting(c) && tonight.state === "next" ? (
+              <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("week2.answerFirst")}</button>
+            ) : (
+              <button type="button" className="wk-go" onClick={() => goTo(openTab, "night", tonight.id)}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
+            )}
           </div>
         )}
       </section>
@@ -56,7 +61,13 @@ export default function Week({ view, setView, openTab }: TabProps) {
           <DayCard key={d.dow} d={d} view={view} tonight={tonight} setView={setView} openTab={openTab} />
         ))}
       </ol>
-      {!tonight && <p className="wk-dim career-done">{t("night.allDone")}</p>}
+      {!tonight && (
+        // (the season's over: one clear way on, to the League's end of season and Start next season)
+        <div className="wk-row career-done">
+          <p className="wk-dim">{c.league?.ended ? <b>{t(`league2.endedTitle.${c.league.ended}`)}. </b> : null}{t("night.allDone")}</p>
+          {c.league && <button type="button" className="wk-go" onClick={() => openTab("league")}>{t("week2.toSeasonEnd")}</button>}
+        </div>
+      )}
       <Rhythm days={days} clock={view.clock} />
       <RestPanels view={view} />
       {realtime && tonight?.at && tonight.state === "next" && view.clock && (
@@ -215,14 +226,18 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
   const so = n.so_far;
   const soScore = so ? so.log.reduce((s, x) => (x.w === 0 ? [s[0] + 1, s[1]] : x.w === 1 ? [s[0], s[1] + 1] : s), [0, 0]) : null;
   const coachRole = role?.kind === "coach";
+  const gameReady = useGameReady().ready;
   // Real time: a match night opens 15 minutes before its time
   const closed = clock?.pace === "realtime" && !!n.at && clock.now + clock.openEarly < n.at;
   const ways = (resume: boolean) => (
-    <div className="wk-row wk-dact career-ways">
-      {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start("play", resume)} />}
-      <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || a.starting} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
-      <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || a.starting} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
-    </div>
+    <>
+      {!gameReady && <NoGameLine />}
+      <div className="wk-row wk-dact career-ways">
+        {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play", resume)} />}
+        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
+        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
+      </div>
+    </>
   );
   const liveLine = live && live.phase === "live" ? <p className="career-live-score wk-live-score">{t("night.liveScore", { round: live.round + 1, max: live.maxrounds, us: live.score[0], them: live.score[1] })}</p> : null;
   return (
@@ -282,7 +297,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
       )}
       {n.state === "next" && (
         <div className="career-play">
-          {view.waiting > 0 ? (
+          {oldWaiting(view.career) ? (
             <>
               <p className="career-warn wk-sm">{t("night.waitingAnswers", { count: view.waiting })}</p>
               <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("night.toLocker")}</button>

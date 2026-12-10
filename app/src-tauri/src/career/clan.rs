@@ -96,11 +96,43 @@ pub fn set(c: &mut Career, req: &Value) -> Result<(), String> {
 }
 
 /// A crest as the page's art.tsx Logo: { sh, pat, sym, c1, c2, c3 } (indices and #rrggbb)
-fn clean_logo(v: &Value) -> Option<Value> {
+pub(crate) fn clean_logo(v: &Value) -> Option<Value> {
     let n = |k: &str, max: u64| v.get(k)?.as_u64().filter(|&x| x < max);
     let hex = |k: &str| v.get(k)?.as_str().filter(|s| s.len() == 7 && s.starts_with('#') && s[1..].chars().all(|c| c.is_ascii_hexdigit())).map(|s| s.to_lowercase());
     // (the editor's counts: 8 shapes, 8 patterns, 18 symbols; a little room for more)
     Some(json!({"sh": n("sh", 32)?, "pat": n("pat", 32)?, "sym": n("sym", 64)?, "c1": hex("c1")?, "c2": hex("c2")?, "c3": hex("c3")?}))
+}
+
+/// A clan's look as a file brought it (an imported career, a roster, a career folder): a crest
+/// that isn't a whole, clean one is dropped (the page draws one from the name), colors are
+/// #rrggbb only, a tag style must be one of the era's, and the tag and name lose markup and
+/// control characters. The page escapes too; this keeps a hostile file from carrying anything.
+pub fn sanitize(clan: &mut super::save::Clan) {
+    if let Some(l) = clan.extra.get("logo").cloned() {
+        match clean_logo(&l) {
+            Some(ok) => {
+                clan.extra.insert("logo".into(), ok);
+            }
+            None => {
+                clan.extra.remove("logo");
+            }
+        }
+    }
+    if let Some(cols) = clan.extra.get("colors").cloned() {
+        let hex = |s: &str| s.len() == 7 && s.starts_with('#') && s[1..].chars().all(|c| c.is_ascii_hexdigit());
+        let ok: Vec<String> = cols.as_array().map(|a| a.iter().filter_map(|v| v.as_str()).filter(|s| hex(s)).map(|s| s.to_lowercase()).take(3).collect()).unwrap_or_default();
+        if ok.len() == 3 {
+            clan.extra.insert("colors".into(), json!(ok));
+        } else {
+            clan.extra.remove("colors");
+        }
+    }
+    if clan.extra.get("tagStyle").is_some_and(|v| !v.as_str().is_some_and(|s| TAG_STYLES.contains(&s))) {
+        clan.extra.remove("tagStyle");
+    }
+    let clean = |s: &str, max: usize| s.chars().filter(|ch| !ch.is_control() && !matches!(ch, '<' | '>' | '"' | '`')).take(max).collect::<String>();
+    clan.tag = clean(&clan.tag, 8);
+    clan.name = clean(&clan.name, 40);
 }
 
 // ---- tags on the bots' in-game names ---------------------------------------------------------
@@ -191,6 +223,29 @@ pub fn night_crests(c: &Career, career_dir: &Path, clans: &[&str]) -> Vec<(Strin
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn hostile_looks_are_cleaned() {
+        let mut k = super::super::save::Clan { id: "x".into(), name: "Evil<script>alert(1)</script>".into(), tag: "a\"><img src=x onerror=1>".into(), region: "na".into(), ..Default::default() };
+        k.extra.insert("logo".into(), serde_json::json!({"sh": 1, "pat": 2, "sym": 3, "c1": "red\"/><script>", "c2": "#000000", "c3": "#ffffff"}));
+        k.extra.insert("colors".into(), serde_json::json!(["#112233", "url(javascript:x)", "#445566"]));
+        k.extra.insert("tagStyle".into(), serde_json::json!("<b>tag</b>"));
+        super::sanitize(&mut k);
+        assert!(k.extra.get("logo").is_none(), "a crest with a bad color is dropped");
+        assert!(k.extra.get("colors").is_none(), "colors need three clean ones");
+        assert!(k.extra.get("tagStyle").is_none());
+        assert!(!k.name.contains('<') && !k.tag.contains('<') && !k.tag.contains('"'));
+        assert!(k.tag.chars().count() <= 8);
+        let mut ok = super::super::save::Clan { id: "y".into(), name: "Kevin's & Co".into(), tag: "bH".into(), region: "na".into(), ..Default::default() };
+        ok.extra.insert("logo".into(), serde_json::json!({"sh": 1, "pat": 2, "sym": 3, "c1": "#AABBCC", "c2": "#000000", "c3": "#ffffff"}));
+        super::sanitize(&mut ok);
+        assert_eq!(ok.name, "Kevin's & Co");
+        assert_eq!(ok.extra["logo"]["c1"], "#aabbcc");
+        // (an index past the editor's counts)
+        ok.extra.insert("logo".into(), serde_json::json!({"sh": 999, "pat": 2, "sym": 3, "c1": "#aabbcc", "c2": "#000000", "c3": "#ffffff"}));
+        super::sanitize(&mut ok);
+        assert!(ok.extra.get("logo").is_none());
+    }
+
     use super::*;
 
     fn career() -> Career {

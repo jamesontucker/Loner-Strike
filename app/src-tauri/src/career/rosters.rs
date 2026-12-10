@@ -213,6 +213,7 @@ pub fn as_rival(c: &mut Career, r: &RosterFile) -> Result<String, String> {
         super::budget::fit(c, &mut p);
         c.players.push(p);
     }
+    super::clan::sanitize(&mut clan);
     c.others.push(clan);
     let q = c.extra.entry("joining").or_insert_with(|| json!([]));
     if let Some(a) = q.as_array_mut() {

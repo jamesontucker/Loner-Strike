@@ -4,9 +4,33 @@
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, gameLanguage, tr, useT } from "../../i18n";
 import { useNav } from "../../store";
+import { useAppInfo } from "../../queries";
 import { useConfirm, useToast } from "../../ui";
 import { failed, type Career as CareerData, type Clock, type Fixture, type Night, type Outcome, type View } from "./types";
 import type { Tab } from "./parts";
+
+// ---- is the game here to play a night ----------------------------------------------------
+
+/** Whether a night can start here: the game found and Loner-Strike set up on it (the core).
+ *  While the app info loads it counts as ready (no flash of the warning). */
+export function useGameReady() {
+  const { data: app } = useAppInfo();
+  const setSetupOpen = useNav((s) => s.setSetupOpen);
+  const ready = !app || (!!app.game && (app.game.installed ?? []).includes("core"));
+  return { ready, setUp: () => setSetupOpen(true) };
+}
+
+/** The reason up front when a night can't start: no game set up, and the button to set it up */
+export function NoGameLine() {
+  const { t } = useT("career");
+  const { setUp } = useGameReady();
+  return (
+    <div className="wk-nogame" role="note">
+      <p className="career-warn wk-sm">{t("week2.noGame")}</p>
+      <button type="button" className="wk-btn wk-small" onClick={setUp}>{t("week2.setUp")}</button>
+    </div>
+  );
+}
 
 // ---- which night a page shows ------------------------------------------------------------
 

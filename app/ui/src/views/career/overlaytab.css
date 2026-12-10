@@ -103,3 +103,6 @@
   .ovhmsg { font-size: 11px; top: 70%; left: 50%; }
   .ovs { margin-top: 4px; }
 }
+
+/* (the stencil display, as Career's other headings: UX audit 2) */
+.ovpage .ovhdr h2, .ovpage .ovs h2 { font-family: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; text-transform: none; }
