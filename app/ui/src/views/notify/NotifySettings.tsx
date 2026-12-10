@@ -67,7 +67,7 @@ export function KeepRunning({ info, compact }: { info: NotifyInfo | undefined; c
           <p className="muted small-note" role="status"><span className="spinner" aria-hidden="true" /> {tr("settings:careerNotify.saving")}</p>
         )}
       </div>
-      <Switch on={!!info?.settings.tray} label={t(`careerNotify.keep.${word}.title`)} disabled={!info || !!off || busy("notify:tray")} onChange={(v) => set("tray", { tray: v })} />
+      <Switch on={!!info?.settings?.tray} label={t(`careerNotify.keep.${word}.title`)} disabled={!info || !!off || busy("notify:tray")} onChange={(v) => set("tray", { tray: v })} />
     </div>
   );
 }
@@ -82,7 +82,7 @@ export function CareerNotifySettings() {
   const { set, busy, anyBusy } = useNotifySet();
   const { run } = useActions();
   const off = !s?.on;
-  const changed = info?.kinds.some((k) => k.set);
+  const changed = info?.kinds?.some((k) => k.set);
   const askPermission = () =>
     run("notify:permission", async () => {
       const r = await postJson<Answer>("/api/app/notifications/permission", {}).catch((): Answer => ({ error: tr("settings:unreachable") }));
@@ -230,11 +230,11 @@ export function CareerNotifySettings() {
 export function CareerNotifyLine({ realtime }: { realtime: boolean }) {
   const { t } = useT("settings");
   const info = useNotify().data;
-  const on = info?.kinds.filter((k) => k.on).length ?? 0;
+  const on = info?.kinds?.filter((k) => k.on).length ?? 0;
   return (
     <div className="notify-line">
       <p className="rooms-small rooms-dim">
-        {!info ? t("careerNotify.loading") : info.settings.on ? t("careerNotify.summary", { on, all: info.kinds.length }) : t("careerNotify.summaryOff")}{" "}
+        {!info ? t("careerNotify.loading") : info.settings?.on ? t("careerNotify.summary", { on, all: (info.kinds?.length ?? 0) }) : t("careerNotify.summaryOff")}{" "}
         <button type="button" className="link inline" onClick={() => useNav.getState().go("settings", "notifications")}>{t("careerNotify.open")}</button>
       </p>
       {realtime && ON_THIS_COMPUTER && <KeepRunning info={info} compact />}

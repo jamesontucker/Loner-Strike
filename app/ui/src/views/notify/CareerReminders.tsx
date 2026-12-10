@@ -22,8 +22,8 @@ export default function CareerReminders({ career }: { /** only this career's (th
   // (a phone page left open: new ones come in by themselves)
   const info = useNotify(60000).data;
   if (!info) return null;
-  const next = info.next.filter((n) => !career || n.career === career).slice(0, career ? 1 : 2);
-  const recent = info.recent.filter((m) => !career || m.career === career).slice(0, 5);
+  const next = (info.next ?? []).filter((n) => !career || n.career === career).slice(0, career ? 1 : 2);
+  const recent = (info.recent ?? []).filter((m) => !career || m.career === career).slice(0, 5);
   if (!next.length && !recent.length) return null;
   return (
     <section className="panel career-reminders" aria-label={t("reminders.title")}>
@@ -40,7 +40,7 @@ export default function CareerReminders({ career }: { /** only this career's (th
             <li key={m.id}>
               <button type="button" className="reminder" onClick={() => openMoment(m.open)}>
                 <span className="reminder-body">{m.body}</span>
-                <span className="reminder-when muted">{fmtDate(m.at * 1000, { hour: "numeric", minute: "2-digit" })}</span>
+                <span className="reminder-when muted">{fmtDate(m.at * 1000, new Date(m.at * 1000).toDateString() === new Date().toDateString() ? { hour: "numeric", minute: "2-digit" } : { weekday: "short", hour: "numeric", minute: "2-digit" })}</span>
               </button>
             </li>
           ))}
