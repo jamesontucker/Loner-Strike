@@ -12,10 +12,13 @@ book t gun name=CSS fake A, take B
 book t gun name=compLexity default 2-2-1
 book t gun name=compLexity pick: flash mid, hit A
 book t gun name=compLexity eco
+book t gun name=FAKE-04: blue door fake, B both sides
+book t gun name=SK sewer rush to the squeaky door
 book t slump name=compLexity default 2-2-1
 book t last name=CSS fake A, take B
 book ct mix
 book ct pistol name=compLexity pistol left side
+book ct pistol name=Rival pistol triple stack mid
 book ct won name=compLexity anti-eco 2-1-2
 book ct gun name=CSS default
 book ct gun name=CSS setup B: kitty AWP
@@ -434,6 +437,79 @@ stop 950 1250 -112
 stop 1000 1550 -78 do=hold until=55 on=contact
 stop 750 1900 -25
 post 750 1900 -25
+plan t deadline=90 limit=1 src=FAKE-04 era=2004 conf=common id=p5-mill-fake ref=FAKE-04 name=FAKE-04: blue door fake, B both sides
+group 2 name=Sewer group: blue-door stairs
+stop 170 -350 0
+stop -400 100 0
+stop -950 320 -112
+stop -1130 800 -270
+stop -1130 1800 -270
+stop -25 2400 -158
+stop 800 2730 -160
+stop 2300 3020 -160
+stop 2420 2830 -128 do=wait until=60 throw=flash
+stop 1850 2850 208
+stop 1850 2600 208
+post 1850 2850 208
+post 2350 2420 176
+group 1 name=Flank watch, then right group
+stop 450 -350 -1
+stop 1000 0 -96
+stop 650 520 -128
+stop 625 800 -114
+stop 450 1200 -112
+stop 950 1250 -112
+stop 1000 1550 -78 do=hold until=45
+stop 750 1900 -25
+stop 650 2300 0
+stop 650 2600 120
+stop 1100 2500 208
+post 1100 2500 208
+group 2 for=bomb name=Right group: up the stairs, smokes and flashes
+stop 450 -350 -1
+stop 1000 0 -96
+stop 650 520 -128
+stop 625 800 -114
+stop 450 1200 -112 do=hold until=50
+stop 950 1250 -112
+stop 1000 1550 -78
+stop 750 1900 -25 do=wait until=60 throw=smoke
+stop 650 2300 0 throw=flash
+stop 650 2600 120
+stop 1100 2500 208
+stop 1850 2600 208
+post 1850 2600 208
+post 1525 2500 208
+plan t src=SK era=2004 conf=common id=p6-mill ref=TRENDS-04 name=SK sewer rush to the squeaky door
+group 4 for=bomb name=Sewer rush
+stop 170 -350 0
+stop -400 100 0
+stop -950 320 -112
+stop -1130 800 -270
+stop -1130 1800 -270
+stop -25 2400 -158
+stop 800 2730 -160
+stop 2300 3020 -160
+stop 2420 2830 -128 do=wait throw=flash
+stop 1850 2850 208
+stop 1850 2600 208
+post 1850 2600 208
+post 1850 2850 208
+post 2350 2420 176
+post 1525 2500 208
+group 1 name=Spiral
+stop 450 -350 -1
+stop 1000 0 -96
+stop 650 520 -128
+stop 625 800 -114
+stop 450 1200 -112
+stop 950 1250 -112
+stop 1000 1550 -78
+stop 750 1900 -25
+stop 650 2300 0 do=wait
+stop 650 2600 120
+stop 1100 2500 208
+post 1100 2500 208
 plan ct often=often src=CSS era=all conf=well id=mill-ct-css ref=CSS-mill name=CSS default
 group 2 name=Kitty M4s
 stop 100 3650 48
@@ -632,6 +708,28 @@ stop 0 2250 0
 stop -500 2350 0
 stop -1250 2250 0 do=hold on=contact
 post -500 2350 0
+plan ct when=pistol src=Rival era=2004 conf=well id=p5-mill-rival ref=BP-Rival name=Rival pistol triple stack mid
+group 3 for=rotator name=Triple stack, top of the mid ramp
+stop 100 3650 48
+stop 100 2800 0
+stop 0 2250 0 do=hold on=contact throw=flash
+post -500 2350 0
+post -850 2580 0
+post -1250 2250 0
+group 1 for=anchor need=1 name=Left entrance crossfire
+stop 100 3650 48
+stop 800 2980 48
+stop 1300 2980 59
+stop 1850 2600 208
+stop 1525 2500 208 do=hold on=contact
+post 1850 2600 208
+group 1 name=Site man, checks the blue door
+stop 100 3650 48
+stop 800 2980 48
+stop 1300 2980 59
+stop 1850 2600 208
+stop 1850 2850 208 do=hold on=contact
+post 1850 2600 208
 plan ct when=broke buy=save src=era-style era=all conf=inferred id=mill-era-cteco name=Era-style: eco stack A
 group 3 gun=save name=Kitty, HEs
 stop 100 3650 48
