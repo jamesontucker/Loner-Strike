@@ -215,5 +215,12 @@
     "add": "Add pictures",
     "adding": "Adding…",
     "inUse": "{{count}} of {{max}} in use"
+  },
+  "trail": {
+    "name": "Plan trail",
+    "on": "On",
+    "off": "Off",
+    "saving": "Saving…",
+    "info": "When the bots pick a plan for the round, the way to your part of it shows on the floor for you, with a marker at your spot. In the game, /trail turns it off or on for you."
   }
 }

@@ -29,6 +29,7 @@ import { anySetUp, Setup } from "./views/Setup";
 // the list of tools only (each tool's page is its own lazy chunk)
 import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "./views/tools/registry";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
+import { TrailSwitch } from "./views/TrailSwitch";
 import { serverText, tr, Trans, useT } from "./i18n";
 import { modeName } from "./gameText";
 import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
@@ -136,6 +137,7 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
   return (
     <div className="overlay-bar" data-tauri-drag-region>
       <span data-tauri-drag-region>{t("overlay.title")}</span>
+      <TrailSwitch compact />
       <span className="overlay-bar-btns">
         <button type="button" className="btn" title={t("overlay.viewInfo")} onClick={() => setFull(!full)}>
           {full ? t("overlay.panel") : t("overlay.fullApp")}

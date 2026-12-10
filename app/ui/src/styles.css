@@ -2284,3 +2284,8 @@ html.overlay body { background: var(--bg); }
 .bot-spray img, .bot-spray-none { width: 64px; height: 64px; image-rendering: pixelated; background: repeating-conic-gradient(#5b5a52 0% 25%, #6a695f 0% 50%) 50% / 16px 16px; }
 .bot-spray-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .bot-spray-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+/* the plan trail's switch (TrailSwitch.tsx): Career's Your role, and small in the overlay's bar */
+.trail-switch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.trail-switch .name { display: inline-flex; align-items: center; gap: 4px; }
+.trail-switch.compact { margin: 0 0 0 auto; gap: 6px; font-family: var(--text); font-size: 12px; cursor: default; }
+.trail-switch.compact .seg button { min-height: 0; height: 22px; padding: 0 8px; font-size: 12px; }
