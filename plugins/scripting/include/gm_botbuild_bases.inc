@@ -2922,11 +2922,10 @@ sb_replay_frame(id)
 	if (g_SbPN[i] < 2 || (g_RpMiss[id] >= 0 && t >= g_RpMiss[id]) || t >= g_SbPN[i] - 1)
 	{
 		new bool:in = t >= g_SbPN[i] - 1 && sb_in(i, me)
+		dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f%s", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2],
+			get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "")
 		if (get_user_team(id) == USER_HUMAN)
-		{
-			dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2])
 			g_RpFails[id]++
-		}
 		if (in && get_user_team(id) == USER_HUMAN)
 			clear_landing(id)
 		if (in)
