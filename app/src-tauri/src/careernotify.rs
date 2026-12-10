@@ -72,19 +72,33 @@ fn current_preset() -> &'static str {
     save::list_in(&save::root()).first().map(|c| crate::career::events::preset(c)).unwrap_or("standard")
 }
 
+/// The phone page's list, kept beside the settings (it survives a restart)
+fn feed_path() -> PathBuf {
+    crate::sys::app_dir().join("career-notify-recent.json")
+}
+
+fn keep_feed(f: &[Value]) {
+    let _ = crate::sys::write_atomic(&feed_path(), Value::Array(f.to_vec()).to_string().as_bytes());
+}
+
 /// A moment for the phone page's list (and what became of it)
 fn record(m: &Moment, what: &str) {
     let mut f = FEED.lock().unwrap_or_else(|e| e.into_inner());
     f.retain(|x| x["id"] != json!(m.id));
     f.insert(0, json!({"id": m.id, "kind": m.kind, "career": m.career, "title": m.title, "body": m.body, "open": m.open, "at": now(), "state": what}));
     f.truncate(RECENT);
+    keep_feed(&f);
 }
 
 fn mark(ids: &[String], what: &str) {
+    if ids.is_empty() {
+        return;
+    }
     let mut f = FEED.lock().unwrap_or_else(|e| e.into_inner());
     for x in f.iter_mut().filter(|x| x["id"].as_str().is_some_and(|i| ids.iter().any(|id| id == i))) {
         x["state"] = json!(what);
     }
+    keep_feed(&f);
 }
 
 /// A moment from elsewhere (Real time's reminders, career/mod.rs): held like any other, if its
@@ -181,6 +195,9 @@ fn focused(app: &tauri::AppHandle) -> bool {
 
 /// Starts watching (once, with the app)
 pub fn watch(app: tauri::AppHandle) {
+    if let Some(Value::Array(a)) = std::fs::read_to_string(feed_path()).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()) {
+        *FEED.lock().unwrap_or_else(|e| e.into_inner()) = a.into_iter().take(RECENT).collect();
+    }
     {
         use tauri_plugin_notification::NotificationExt;
         let h = app.clone();

@@ -309,7 +309,7 @@
       "sent": "Sent. Look at the corner of your screen."
     },
     "click": {
-      "windows": "Click a notification while it's on screen to open its page. From the Action Center a click only brings Loner-Strike to the front; everything is also in Career's reminders.",
+      "windows": "Click a notification while it's on screen to open its page. Once it has moved to the notification center, a click there doesn't open its page.",
       "mac": "Click a notification, in the banner or in Notification Center, to open its page.",
       "linux": "Click a notification to open its page (on desktops whose notifications take clicks: GNOME, KDE and most others)."
     },
