@@ -47,22 +47,28 @@ test("six hubs: the one you're in unfolds, the others are one row with a line an
   await shot(page, "hubs-play");
 });
 
-test("Host has your servers and your game's people pages; Moderation has its own id now", async ({ page }) => {
+test("Host has your game and your servers; your game's people pages are its Players tabs, Moderation keeps its id", async ({ page }) => {
   await app(page, "play", { "/api/servers": SERVERS });
   await hub(page, "Host").click();
   await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "true");
   const host = side(page).locator(".hub-pages");
   await expect(host.getByRole("button", { name: /Dust2 only/ })).toBeVisible();
-  for (const name of ["Moderation", "Stats", "Admins", "Welcome page"]) await expect(host.getByRole("button", { name })).toBeVisible();
+  // (ux4: "Your game" is the list's first row; its Moderation, Stats, Admins and Welcome page are tabs of its page)
+  await expect(host.locator(".side-server").nth(1)).toContainText("Your game");
+  for (const name of ["Moderation", "Stats", "Admins", "Welcome page"]) await expect(host.getByRole("button", { name, exact: true })).toHaveCount(0);
   await shot(page, "hubs-host");
-  await host.getByRole("button", { name: "Moderation" }).click();
+  await host.locator(".side-server", { hasText: "Your game" }).click();
+  await page.locator(".sec-bar .sec-btn", { hasText: "Players" }).click();
+  await page.locator(".sec-tabs").getByRole("tab", { name: /^Moderation/ }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("ls.section"))).toBe("moderation");
+  await expect(host.locator(".side-server", { hasText: "Your game" })).toHaveAttribute("aria-current", "page");
 });
 
 test("a 1.1 app left on Moderation (id community) opens on Moderation", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.navMoved", "done"));
   await open(page, { section: "community", answers: { "/api/career": career } });
-  await expect(side(page).getByRole("button", { name: "Moderation" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".sec-tabs").getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  await expect(side(page).locator(".side-server", { hasText: "Your game" })).toHaveAttribute("aria-current", "page");
   await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "true");
 });
 

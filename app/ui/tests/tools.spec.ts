@@ -207,7 +207,7 @@ test("Creature Studio: a type's form, the preview drawn as the game would, the p
   await settle(page);
   const list = page.getByRole("listbox", { name: "Creature types" });
   // the zombie's model has no run: the preview says so when Run is played
-  await list.getByRole("option", { name: /Zombie/ }).click();
+  await list.getByRole("option", { name: /^Zombie zombie/ }).click();
   await expect(page.locator(".cs-preview-view canvas")).toBeVisible({ timeout: 15_000 });
   await page.locator(".cs-moves").getByRole("button", { name: "Run" }).click();
   await expect(page.locator(".cs-preview .cs-note")).toContainText(/no run of its own/);

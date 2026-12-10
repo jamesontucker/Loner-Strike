@@ -62,18 +62,17 @@ test("the Overlay page: a normal game, the window on top, the panel's Game tab a
   await panel.getByRole("button", { name: "One bot more" }).click();
   await expect(panel.locator(".ovrow b")).toHaveText("10");
   await panel.getByRole("button", { name: "One bot fewer" }).click();
+  // (bot count's home is Bots: the overlay says it's the same count, and that it changes now)
+  await expect(panel.locator(".ovsame")).toHaveText("same as Bots");
+  await expect(panel).toContainText("Changes now, in this game.");
   // the box: what it does, where it works, the settings (whole app)
   const box = pg.locator(".ovs");
   await expect(box.getByRole("heading", { name: "Window on top" })).toBeVisible();
   await expect(box).toContainText("for the whole app");
-  const menuKey = box.getByRole("button", { name: /menu key in the game/ });
-  await expect(menuKey).toHaveAttribute("aria-pressed", "true");
-  await box.getByRole("button", { name: /Start the game as a borderless window/ }).click();
-  await expect.poll(() => f.posts.find(([p]) => p === "/api/app/overlay/settings")?.[1]).toEqual({ borderless: true });
-  await expect(box.getByRole("button", { name: /Start the game as a borderless window/ })).toHaveAttribute("aria-pressed", "true");
-  await box.getByRole("button", { name: /Phone page/ }).click();
-  await expect.poll(() => f.posts.find(([p]) => p === "/api/app/phone")?.[1]).toEqual({ enabled: true });
-  await box.getByRole("button", { name: /Start the game as a borderless window/ }).click();
+  // (ux4: their home is Settings › Overlay; here, their values and a link there; server-sections.spec.ts
+  // switches them in Settings)
+  await expect(box.locator(".ovsetline")).toContainText("Borderless window off · menu key on · phone page off");
+  await expect(box.getByRole("button", { name: "Change in Settings › Overlay →" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "18-normal");
   // the other tabs

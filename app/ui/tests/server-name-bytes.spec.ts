@@ -24,17 +24,17 @@ test("New server: a name of 63 bytes, cut between characters, with n left", asyn
   // short: no counter
   await name.fill("Friday frags");
   await expect(sheet.locator(".name-left")).toHaveCount(0);
-  // 49 ASCII: 14 left, still no counter; 55: "8 left"
+  // 49 ASCII: 14 left, still no counter; 55: "8 bytes left"
   await name.fill("x".repeat(55));
-  await expect(sheet.locator(".name-left")).toHaveText("8 left");
+  await expect(sheet.locator(".name-left")).toHaveText("8 bytes left");
   // é is 2 bytes: 40 of them (80 bytes) keep 31 (62 bytes), never half of one
   await name.fill("é".repeat(40));
   await expect(name).toHaveValue("é".repeat(31));
-  await expect(sheet.locator(".name-left")).toHaveText("1 left");
+  await expect(sheet.locator(".name-left")).toHaveText("1 byte left");
   // an emoji (4 bytes) that would pass 63 isn't kept; one that ends exactly at 63 is
   await name.fill(`${"a".repeat(60)}🙂`);
   await expect(name).toHaveValue("a".repeat(60));
   await name.fill(`${"a".repeat(59)}🙂`);
   await expect(name).toHaveValue(`${"a".repeat(59)}🙂`);
-  await expect(sheet.locator(".name-left")).toHaveText("0 left");
+  await expect(sheet.locator(".name-left")).toHaveText("0 bytes left");
 });
