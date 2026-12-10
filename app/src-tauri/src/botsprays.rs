@@ -320,6 +320,14 @@ mod tests {
     }
 
     #[test]
+    fn fast_downloads_take_them() {
+        let present = vec![("sprites/lonerstrike/sprays/u_ab.spr".to_string(), 4926u64), (LOGO.to_string(), 4926), ("sprites/lonerstrike/sprays/ls_gg.spr".to_string(), 4926)];
+        let picked = crate::fastdl::select(&present, &Default::default());
+        assert_eq!(picked.len(), 3, "{picked:?}");
+        assert!(crate::fastdl::wanted("sprites/lonerstrike/sprays/u_ab.spr", "czero") && crate::fastdl::wanted("sprites/lonerstrike/sprays/u_ab.spr", "cstrike"));
+    }
+
+    #[test]
     fn add_turn_off_and_remove() {
         let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "botsprays-").unwrap();
         let game = dir.join("cstrike");

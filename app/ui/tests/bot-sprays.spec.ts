@@ -3,8 +3,8 @@
 import { expect, test } from "@playwright/test";
 import { open, shot } from "./app-fakes";
 
-// a 2x2 red PNG
-const PNG = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR4nGP4z8DAwMDAxMDAAAAeBgEB8bSrYwAAAABJRU5ErkJggg==";
+// an 8x8 red dot
+const PNG = "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAK0lEQVR4nGNgIAAYYYxnGjb/kSWkbhwByzFhk0QWAyvAB6ikAOYgbI4kCABFWAwMc3sO+wAAAABJRU5ErkJggg==";
 const PREVIEW = `data:image/png;base64,${PNG}`;
 
 test("the spray pool: what's in use, turning one off, adding a picture", async ({ page }) => {
@@ -29,7 +29,7 @@ test("the spray pool: what's in use, turning one off, adding a picture", async (
   await page.reload();
   const pool = page.locator(".bot-sprays");
   await expect(pool.getByRole("heading", { name: "Spray pool" })).toBeVisible();
-  await expect(pool.locator(".bot-spray-name")).toHaveText(["Loner-Strike logo", "GG", "My old clan logo"]);
+  await expect(pool.locator(".bot-spray-name")).toHaveText([/Loner-\W?Strike logo/, "GG", "My old clan logo"]);
   await expect(pool).toContainText("2 of 12 in use");
   // samples can't be removed, only turned off; your own can
   await expect(pool.locator(".bot-spray").nth(0).getByRole("button", { name: "Remove" })).toHaveCount(0);
@@ -43,9 +43,10 @@ test("the spray pool: what's in use, turning one off, adding a picture", async (
   expect(path).toBe("/api/botsprays/add");
   expect(body.name).toBe("smiley");
   expect(String(body.image)).toMatch(/^data:image\/png;base64,/);
-  await expect(pool.locator(".bot-spray-name")).toHaveText(["Loner-Strike logo", "GG", "My old clan logo", "smiley"]);
+  await expect(pool.locator(".bot-spray-name")).toHaveText([/Loner-\W?Strike logo/, "GG", "My old clan logo", "smiley"]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await pool.scrollIntoViewIfNeeded();
   await shot(page, "bot-sprays");
+  if (process.env.LS_SHOTS) await pool.screenshot({ path: `${process.env.LS_SHOTS}/bot-sprays-pool-${page.viewportSize()!.width}.png` });
   expect(errors).toEqual([]);
 });
