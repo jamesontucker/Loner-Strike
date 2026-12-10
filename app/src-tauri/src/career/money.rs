@@ -52,6 +52,10 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
         c.fund += pay;
         lines.push(json!({"key": "money.sponsor", "amount": pay, "who": who}));
     }
+    // (a local sponsor drawn by your crowds, below Main: rep.rs)
+    if let Some((who, pay)) = super::rep::local_pay(c) {
+        lines.push(json!({"key": "money.sponsor", "amount": pay, "who": who}));
+    }
     for (what, cost) in [("server", SERVER), ("vent", VENT)] {
         let wanted = wants(c, what);
         if wanted && c.fund >= cost {
@@ -96,6 +100,19 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
         }
     }
     lines
+}
+
+/// One spend or income outside the week's money (gear, a cup, a transfer), in the ledger
+pub fn ledger(c: &mut Career, line: Value) {
+    let entry = json!({"week": c.week, "night": "", "lines": [line], "fund": c.fund});
+    let ledger = c.extra.entry("ledger").or_insert_with(|| json!([]));
+    if let Some(a) = ledger.as_array_mut() {
+        a.push(entry);
+        let n = a.len();
+        if n > 12 {
+            a.drain(..n - 12);
+        }
+    }
 }
 
 #[cfg(test)]

@@ -64,8 +64,11 @@ pub fn tonight_stats(p: &Player) -> Stats {
     // form: +-3% on aim at a rating 0.5 away from even; morale: +-1% aim and +-6% nerve a step at the ends
     let f = ((form(p) - 1.0) * 0.06).clamp(-0.03, 0.03);
     let m = p.morale as f32 / 5.0;
-    let aim = (f + 0.01 * m).clamp(-CAP, CAP);
-    let nerve = (0.06 * m).clamp(-CAP, CAP);
+    // (tired or on a borrowed laptop tonight: a small dip on top, rest.rs and gear.rs)
+    let (ta, tn) = super::rest::dip(p);
+    let (la, ln) = super::gear::dip(p);
+    let aim = (f + 0.01 * m).clamp(-CAP, CAP) + ta + la;
+    let nerve = (0.06 * m).clamp(-CAP, CAP) + tn + ln;
     let scale = |v: u8, by: f32| ((v as f32) * (1.0 + by)).round().clamp(1.0, 100.0) as u8;
     s.aim = scale(s.aim, aim);
     s.nerve = scale(s.nerve, nerve);

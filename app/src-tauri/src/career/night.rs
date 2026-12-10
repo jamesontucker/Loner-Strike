@@ -40,9 +40,14 @@ pub fn lineup<'a>(c: &'a Career, n: &Night) -> [Vec<&'a Player>; 2] {
     if n.kind == "tryout" {
         return super::tryouts::lineup(c, n, you_play(n));
     }
-    let mut home: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect();
+    // (someone away for real life sits out and the bench plays; nobody on the bench: a man short)
+    let here = |p: &&Player| !super::life::away(c, p, &n.kind);
+    let mut home: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).filter(here).collect();
+    let missing = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).count() - home.len();
+    let mut bench = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).filter(here);
+    home.extend(bench.by_ref().take(missing));
     if !you_play(n) {
-        home.extend(c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).take(1));
+        home.extend(bench.take(1));
     }
     [home, c.players.iter().filter(|p| p.clan == n.vs).collect()]
 }
@@ -249,6 +254,8 @@ pub fn write_files(dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<Str
     let [home, away] = lineup(c, n);
     // (someone back for revenge plays his old clan fired up: kick.rs)
     let fired = super::kick::fired_up(c, n, &home.iter().chain(away.iter()).copied().collect::<Vec<_>>());
+    // (a rivalry night: both sides a little fired up, rivalry.rs)
+    let fired = super::rivalry::fired_up(c, n, fired);
     let all: Vec<&Player> = fired.iter().collect();
     let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
     std::fs::create_dir_all(data).map_err(fail)?;

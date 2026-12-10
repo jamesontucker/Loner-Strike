@@ -21,6 +21,16 @@
 //!   POST /api/career/:id/delete           removes it
 
 pub mod coach;
+pub mod accuse;
+pub mod budget;
+pub mod events;
+pub mod gear;
+pub mod life;
+pub mod looks;
+pub mod rep;
+pub mod rest;
+pub mod rivalry;
+pub mod site;
 pub mod kick;
 pub mod knows;
 pub mod consequences;
