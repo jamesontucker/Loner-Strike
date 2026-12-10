@@ -1,6 +1,287 @@
 {
   "title": "Career",
-  "moreSite": {},
+  "moreSite": {
+    "title": "Your clan's website",
+    "lead": "Your site writes itself after big nights. Rivals sign the shoutbox, and not always nicely. It's there to read and enjoy; nothing on it needs you.",
+    "customize": "Customize the site",
+    "ieTab": "{{name}} [{{tag}}] :: {{page}}",
+    "ieForum": "{{division}} League Forums",
+    "navLabel": "The site's pages",
+    "nav": {
+      "home": "Home",
+      "forums": "Forums",
+      "roster": "Roster",
+      "matches": "Matches",
+      "demos": "Demos",
+      "sponsors": "Sponsors",
+      "join": "Join us"
+    },
+    "guest": "Welcome, Guest. Please login or register.",
+    "online": "{{date}} · {{count}} members online",
+    "slogan": "[{{tag}}] · EST. {{year}} · {{division}} DIVISION",
+    "block": {
+      "nextMatch": "Next match",
+      "shoutbox": "Shoutbox",
+      "server": "Server status",
+      "poll": "Poll",
+      "sponsors": "Sponsors",
+      "online": "Who's online",
+      "music": "Clan radio",
+      "forum": "Latest forum posts"
+    },
+    "next": {
+      "vs": "vs",
+      "when": "{{date}}, {{time}}",
+      "none": "No match on the calendar.",
+      "hltv": "HLTV info",
+      "label": {
+        "derby": "DERBY",
+        "grudge": "GRUDGE"
+      }
+    },
+    "server": {
+      "online": "ONLINE",
+      "offline": "OFFLINE",
+      "name": "{{tag}} | Public #1",
+      "line": "{{map}} · {{n}}/12 · 100 tick",
+      "unpaid": "The fund doesn't pay for a server right now."
+    },
+    "poll": {
+      "q": "Best map for {{day}}?",
+      "nextTime": "next time",
+      "whatever": "\"whatever, {{name}} picks\"",
+      "vote": "Vote",
+      "voted": "Thanks for voting!"
+    },
+    "who": {
+      "members": "Members:",
+      "guests": "Guests: {{n}}",
+      "most": "Most ever: {{n}}"
+    },
+    "post": {
+      "postedBy": "Posted by",
+      "on": "on {{date}} · {{cat}}",
+      "onPlain": "on {{date}}",
+      "catMatches": "Matches",
+      "catNews": "Clan news",
+      "welcomeTitle": "Welcome to [{{tag}}]",
+      "title": {
+        "won": "{{tag}} {{us}} : {{them}} {{vs}}. What a night!",
+        "lost": "{{tag}} {{us}} : {{them}} {{vs}}",
+        "tied": "{{tag}} {{us}} : {{them}} {{vs}}. A draw."
+      },
+      "result": "Result",
+      "demo": "Demo",
+      "none": "Nothing here yet. Your site writes itself after match nights."
+    },
+    "shout": {
+      "clear": "Clear spam",
+      "clearing": "Clearing…",
+      "none": "Nobody has signed the shoutbox yet."
+    },
+    "forum": {
+      "none": "No threads yet.",
+      "all": "All threads »"
+    },
+    "spons": {
+      "none": "No sponsor yet. Big crowds draw them.",
+      "link": "LINK US",
+      "irc": "LONERNET IRC",
+      "pays": "Pays ${{pays}} a week. Wants results.",
+      "localPays": "A local sponsor: pays ${{pays}} a week.",
+      "fund": "The clan fund",
+      "fundLine": "What the clan has now. Last week:"
+    },
+    "b88": {
+      "lanCafe": "LAN CAFE",
+      "headsets": "HEADSET SHOP",
+      "hardware": "HARDWARE STORE",
+      "pixelCorner": "PIXEL CORNER LAN CAFE",
+      "byteBarn": "BYTE BARN HARDWARE",
+      "cornerCafe": "CORNER CAFE"
+    },
+    "sponsor": {
+      "pixelCorner": "Pixel Corner LAN Cafe",
+      "byteBarn": "Byte Barn Hardware",
+      "cornerCafe": "The Corner Cafe"
+    },
+    "foot": {
+      "youAre": "You are visitor",
+      "since": "since {{year}}",
+      "best": "Best viewed in 1024x768",
+      "powered": "Powered by",
+      "visitors": "Visitors"
+    },
+    "roster": {
+      "leader": "leader",
+      "bench": "bench"
+    },
+    "matches": {
+      "date": "Date",
+      "vs": "Vs",
+      "map": "Map",
+      "score": "Score",
+      "replay": "Replay",
+      "result": "Result",
+      "scrim": "(scrim)",
+      "none": "No played nights yet."
+    },
+    "demos": {
+      "demo": "Demo",
+      "size": "Size",
+      "watch": "Watch",
+      "note": "From Career recordings: Watch opens Replay.",
+      "none": "No Career recordings yet. The nights you play on this computer are recorded."
+    },
+    "amp": {
+      "lofiTag": "LO-FI WEB RADIO",
+      "cleanTag": "HI-FI",
+      "empty": "*** no MP3 ***",
+      "noFile": "Your own MP3: pick one in Customize the site.",
+      "muted": "Site music is muted (Career settings).",
+      "gameOn": "Quiet while a night is on or the game runs.",
+      "blocked": "Press play to start the music.",
+      "autoNote": "Your own MP3. Starts quietly when the site opens.",
+      "note": "Your own MP3. Off until a visitor presses play.",
+      "restart": "Back to the start",
+      "play": "Play",
+      "pause": "Pause",
+      "stop": "Stop",
+      "volume": "Volume",
+      "lofi": "Lo-fi"
+    },
+    "themes": {
+      "camo": "Toxic camo",
+      "chrome": "Blue chrome",
+      "inferno": "Inferno",
+      "plasma": "Plasma",
+      "desert": "Desert ops",
+      "carbon": "Carbon"
+    },
+    "counters": {
+      "lcd": "Green LCD",
+      "odometer": "Odometer",
+      "flames": "Flames",
+      "hidden": "Hidden"
+    },
+    "custom": {
+      "title": "Customize your site",
+      "lead": "A few fun minutes, not a website builder. Saved with this career; rival clans keep their own generated sites.",
+      "back": "Back to the site",
+      "undo": "Undo changes",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Your site is updated.",
+      "theme": "Theme",
+      "colors": "Colors",
+      "fromLogo": "From the clan logo",
+      "customColors": "Custom",
+      "fromLogoHint": "Your logo's colors on the links and titles, over the theme.",
+      "colorsHint": "Pick up to three: 1 the glow, 2 the links, 3 the background.",
+      "art": "Header art",
+      "artSub": "Who poses in the banner (rendered from your five's models), or your own picture.",
+      "upload": "Upload image",
+      "yourImage": "Your banner picture",
+      "removeImage": "Remove the picture",
+      "uploading": "Uploading…",
+      "removing": "Removing…",
+      "imageTooBig": "Pictures up to 2 MB (PNG, JPEG or GIF).",
+      "mp3TooBig": "MP3s up to {{mb}} MB.",
+      "readFailed": "That file couldn't be read.",
+      "siteTitle": "Site title",
+      "slogan": "Slogan",
+      "blocks": "Sidebar blocks",
+      "up": "Move {{name}} up",
+      "down": "Move {{name}} down",
+      "welcome": "Your welcome post",
+      "welcomePh": "Welcome to the home of [{{tag}}]. We scrim most nights, we're nice, and we don't camp. Much.",
+      "radio": "Clan radio",
+      "radioSub": "A Winamp-style player on your site with an MP3 you pick (none ships with the app).",
+      "pick": "Pick an MP3…",
+      "noFile": "No MP3 yet (up to {{mb}} MB)",
+      "tryIt": "Try it",
+      "stopTry": "Stop",
+      "remove": "Remove",
+      "autoplay": "Autoplay when the site opens (like 2004)",
+      "autoplaySub": "Starts quietly with a short fade-in, stops when you leave the site. Never during a match or while the game runs.",
+      "lofi": "Lo-fi (2004 web radio)",
+      "lofiSub": "Plays your MP3 like an old web stream: softer highs, a little crunch, mono. Your file stays as it is.",
+      "volume": "Volume",
+      "mutedNote": "All site music is muted in Career settings.",
+      "avatars": "Clan logo as members' avatars",
+      "avatarsSub": "On the forum and in comments.",
+      "counter": "Hit counter",
+      "preview": "Live preview",
+      "logoNote": "The site always uses your clan logo from the Clan tab: banner, tab icon, 88x31 button, sponsors and trophies. Change the logo and the site follows."
+    },
+    "rival": {
+      "title": "{{name}}'s website",
+      "lead": "Every clan has its own generated site in its own colors. Rivals talk about you on theirs.",
+      "none": "No other clan's site to show.",
+      "ieTab": "{{name}} :: {{motto}}",
+      "motto": {
+        "0": "we never sleep",
+        "1": "frag first, ask later",
+        "2": "est. on dial-up",
+        "3": "no camping (mostly)",
+        "4": "pub stars since 2002",
+        "5": "lan or nothing"
+      },
+      "slogan": "{{motto}} · {{division}} #{{place}}",
+      "record": "{{w}} – {{l}} this season",
+      "h2h": "Head to head",
+      "vs": "vs {{name}}",
+      "score": "{{them}} {{a}} – {{b}} {{tag}}",
+      "last": "Last: {{a}} : {{b}} ({{map}})",
+      "heat": "Rivalry: {{word}}",
+      "heatWord": {
+        "hot": "HOT",
+        "warm": "WARM",
+        "cold": "COLD",
+        "friendly": "FRIENDLY"
+      },
+      "noSponsor": "Looking for a sponsor. Email us!",
+      "membersOnly": "Members only",
+      "design": "Design by {{who}} (don't steal)",
+      "post": {
+        "next": {
+          "title": "{{day}}: {{tag}} are next",
+          "body": "{{tag}} on {{map}}. Nobody here is scared of {{star}}. See you on the server, bring your demos."
+        },
+        "nextLead": {
+          "title": "{{day}}: we finish what we started",
+          "body": "{{tag}} think a couple of wins make them contenders. We're {{a}} – {{b}} against them and we'll do it again on {{map}}. Bring your demos, {{tag}}."
+        },
+        "beat": {
+          "title": "GG {{tag}}. Not.",
+          "body": "{{us}} : {{them}} on {{map}}. {{who}} called it in the warmup. Same time next season?"
+        },
+        "lostTo": {
+          "title": "About last time",
+          "body": "Lost {{them}} : {{us}} to {{tag}} on {{map}}. Happens once. Next time we bring the real lineup."
+        },
+        "record": {
+          "title": "{{w}} – {{l}}!",
+          "body": "{{star}} carried us again. Pub night on Friday, everyone welcome.",
+          "bodySponsor": "{{star}} carried us again. Thanks {{sponsor}} for the new gear."
+        },
+        "hello": {
+          "title": "New site is up",
+          "body": "Welcome to the home of {{name}}. Forums coming soon. Maybe."
+        }
+      },
+      "shout": {
+        "ours": {
+          "0": "see you {{day}}. bring tissues",
+          "1": "{{day}}. our server. no excuses",
+          "2": "nice site. shame about the aim"
+        },
+        "oursQuiet": "nice site. link exchange?",
+        "theirs": "lol @ {{name}}",
+        "neutral": "gl both"
+      }
+    }
+  },
   "subtitle": "Run a CS clan, 2003-2007",
   "first": {
     "title": "Career",
