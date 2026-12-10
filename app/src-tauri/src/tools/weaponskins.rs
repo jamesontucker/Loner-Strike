@@ -1380,7 +1380,7 @@ pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_
     };
     let label = target_label(&weapon);
     let mut readme = format!(
-        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA weapon skin for the {label} in Counter-Strike 1.6 and Condition Zero, made with Loner-Strike's Skin Studio (lonerstrike.com).\r\nIn the app: Tools > Community, Get, then apply it in Skin Studio. Only the look changes, on your own computer.\r\n",
+        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA weapon skin for the {label} in Counter-Strike 1.6 and Condition Zero, made with Loner-Strike's Skin Studio (lonerstrike.com).\r\nIn the app: Community, Get, then apply it in Skin Studio. Only the look changes, on your own computer.\r\n",
         item.summary
     );
     if !needs.is_empty() {
@@ -1442,7 +1442,7 @@ pub fn gamebanana_form(p: &super::community::Package) -> Value {
     let weapon = it.skin.as_ref().map(|s| s.weapon.as_str()).unwrap_or("");
     let label = target_label(&weapon);
     let mut text = format!(
-        "{}\n\nA weapon skin for the {label}, made with Loner-Strike's Skin Studio (lonerstrike.com): open Tools > Community in the app, click Get, then apply it in Skin Studio. Only the look changes, on your own computer: the download is a skin file (pictures for the weapon's textures) that the app turns into the game's model files. No client mod, nothing runs code.\n",
+        "{}\n\nA weapon skin for the {label}, made with Loner-Strike's Skin Studio (lonerstrike.com): open Community in the app, click Get, then apply it in Skin Studio. Only the look changes, on your own computer: the download is a skin file (pictures for the weapon's textures) that the app turns into the game's model files. No client mod, nothing runs code.\n",
         it.summary
     );
     if !it.needs_weapons.is_empty() {

@@ -789,9 +789,9 @@ test.describe("leaving with unsaved edits", () => {
     await atStudioList(page);
   });
 
-  test("the Tools crumb", async ({ page }) => {
+  test("the Create crumb", async ({ page }) => {
     await dirty(page);
-    await page.locator(".tools-crumb").filter({ hasText: /^Tools$/ }).click();
+    await page.locator(".tools-crumb").filter({ hasText: /^Create$/ }).click();
     await leaveAsked(page).getByRole("button", { name: "Leave", exact: true }).click();
     await noQuestion(page);
     await expect(page).toHaveURL(/open=overview/);

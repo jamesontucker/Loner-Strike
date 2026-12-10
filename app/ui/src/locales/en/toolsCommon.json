@@ -446,7 +446,7 @@
   "waypointsHints": "Waypoints to hints",
   "whatRestoringTheVersionFrom": "What restoring the version from {{whenText}} would change. <span>Red lines</span> would go, <span2>green lines</span2> would come back.",
   "goXYZ": "Where to go: x y z, or a link",
-  "whereTools": "Where you are in Tools",
+  "whereTools": "Where you are",
   "wholePicture": "Whole picture",
   "width": "Width",
   "xYZLink": "x y z, or a link",

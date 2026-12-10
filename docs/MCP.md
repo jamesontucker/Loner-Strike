@@ -529,7 +529,7 @@ Any other client: `http://127.0.0.1:<port>/mcp` (Streamable HTTP), with the head
    "What agents did" lists the calls.
 4. **Read-only.** With "Allow changes" off, ask it to add a box in the map editor. The tool should answer
    that changes are off, and the log should say "Not allowed".
-5. **Make a box.** Turn on "Allow changes" and open Tools > Map editor. Ask: "Start a new map and add a
+5. **Make a box.** Turn on "Allow changes" and open Create > Map editor. Ask: "Start a new map and add a
    128-unit crate in the middle". The agent should call `editor_new` and then `editor_add_box`.
    - The editor page shows the new brush when it refreshes. Reopen the tab if it doesn't redraw, or see
      the request in TOOLS-NOTES.

@@ -452,7 +452,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
       <tr><td><b>Game</b></td><td><b>Play</b> (mode, map, bots, presets), <b>Bots</b>, <b>Rules</b> (round time, money, friendly fire), <b>Effects</b> (gravity, unlimited ammo, auto bunnyhop), <b>Add-ons</b>, <b>Rotation &amp; extras</b></td></tr>
       <tr><td><b>People</b></td><td><b>Players</b> (heal, give, kick, ban, swap teams), <b>Moderation</b>, <b>Stats</b>, <b>Admins</b>, <b>Welcome page</b></td></tr>
       <tr><td><b>Online</b></td><td><b>Play with friends</b>, <b>Find servers</b></td></tr>
-      <tr><td><b>My library</b></td><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get more</b></td></tr>
+      <tr><td><b>My library</b></td><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get maps &amp; more</b></td></tr>
       <tr><td><b>Hosting</b></td><td><b>Servers</b></td></tr>
       <tr><td><b>Tools</b></td><td>The <a href="#map-editor">map editor</a>, <a href="#game-mode-studio">Game Mode Studio</a>, every other <a href="#tools">tool</a>, and <a href="#community">Community</a></td></tr>
       <tr><td><b>Settings</b></td><td>Updates, phone access, your game folder, backup and restore, <a href="#mcp">AI agents</a>, help</td></tr>
@@ -582,8 +582,10 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p>A plugin runs on your computer or server, so only install ones from places you trust.</p>
   <h2 id="skins">Skins and models</h2>
   <p><b>Skins &amp; models</b> lists the weapon skins, player models, sprays, effects, HUD and menus you installed, each with <b>Remove</b> (which puts the game's own back). Only you see them. Servers have their own <a href="#server-skins">Skins &amp; models tab</a>.</p>
-  <h2 id="get-more">Get more</h2>
-  <p>GameBanana's 1.6 maps, skins, models and sounds, with each page's terms shown first (<a href="#credits">Credits</a>). <b>Add from a file</b> takes one you already have.</p>
+  <h3 id="skin-studio">Skin Studio</h3>
+  <p>Your own look for a weapon, a player model or the first-person hands: pictures, colors, stickers and paint by part, seen live in 3D the way the game draws it. <b>Save and apply</b> puts it on your game's models from the next map, and <b>Revert</b> puts the game's own back. <b>Test in Play</b> puts it on and starts the game with that weapon in your hands. A server can have your weapon and player skins too (<b>Send to a server</b>), and skins are shared as .lsskin files in <a href="#community">Community</a>.</p>
+  <h2 id="get-more">Get maps &amp; more</h2>
+  <p>GameBanana's 1.6 maps, skins, models and sounds, with each page's terms shown first (<a href="#credits">Credits</a>). <b>Add from a file</b> takes one you already have. Its <b>Made with Loner-Strike</b> tab opens <a href="#community">Community</a> on the same kind, and Maps' <b>Get maps</b> button offers both.</p>
   <h2 id="sounds">Sounds</h2>
   <ul>
     <li><b>Round-end music</b>. <b>Add tracks</b> for your own.</li>
@@ -1074,7 +1076,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </table></div>
   <h2 id="place-hints" data-short="Place a hint">Place a hint</h2>
   <ol>
-    <li>Open <b>Tools › Nav fixer</b> and pick the map. (The bots need to <a href="#teach-bots">know the map</a> first.)</li>
+    <li>Open <b>Create › Nav fixer</b> and pick the map. (The bots need to <a href="#teach-bots">know the map</a> first.)</li>
     <li>Press <span class="kbd">H</span> for <b>Hints</b>.</li>
     <li>Pick a kind, then click the floor.</li>
     <li>For a camp or sniper spot, press <b>Face a spot</b> and click what the bot should watch.</li>
@@ -1144,7 +1146,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </table></div>
   <h2 id="tools-moving">Getting around</h2>
   <ul>
-    <li>Click a part of the top bar (<b>Tools › Nav fixer › de_dust2</b>), or <b>Back</b>, to go back.</li>
+    <li>Click a part of the top bar (<b>Create › Nav fixer › de_dust2</b>), or <b>Back</b>, to go back.</li>
     <li><span class="kbd">?</span> shows the page's keys; <span class="kbd">/</span> jumps to its search box.</li>
     <li><b>Focus</b> (<span class="kbd">Ctrl</span> <span class="kbd">Shift</span> <span class="kbd">Enter</span>, <span class="kbd">Cmd</span> on a Mac) hides everything but the tool.</li>
     <li>A tool opens on the map you last used it on.</li>
@@ -1164,7 +1166,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <figcaption>br_valley in the editor: tools on the left, panels on the right and below.</figcaption>
   </figure>
   <h2 id="editor-start">Start a map</h2>
-  <p>In <b>Tools › Map editor</b>:</p>
+  <p>In <b>Create › Map editor</b>:</p>
   <ul>
     <li><b>New map</b>: an open-sky room with two spawns per team.</li>
     <li><b>Open a project</b> (<code>.lsmap</code>), or pick from <b>Recent</b>.</li>
@@ -1346,7 +1348,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <figcaption>King of the Hill, one of the example modes, open in the Studio.</figcaption>
   </figure>
   <h2 id="studio-start">Start a mode</h2>
-  <p>In <b>Tools › Game Mode Studio</b>, start from a template (<b>Rifle Reward</b>, <b>Last Stand</b>, <b>Battle Royale</b>), one of the five <a href="#studio-examples">example modes</a>, or <b>Blank mode</b>. Name it and it's saved; <b>Your modes</b> lists them.</p>
+  <p>In <b>Create › Game Mode Studio</b>, start from a template (<b>Rifle Reward</b>, <b>Last Stand</b>, <b>Battle Royale</b>), one of the five <a href="#studio-examples">example modes</a>, or <b>Blank mode</b>. Name it and it's saved; <b>Your modes</b> lists them.</p>
   <p>New to the Studio? The first time you open it, it offers a one-minute <b>tour</b> on the Infection example: the canvas, adding nodes, My mode, Details, the three checks, Playtest and Install. <b>Not now</b> or <b>Don't show again</b> skip it, and the <b>?</b> menu next to <b>Find</b> has <b>Take the Studio tour</b> any time.</p>
   <figure class="shot">
     <picture><source srcset="img/1.0/studio-start.webp" type="image/webp"><img src="img/1.0/studio-start.png" alt="Game Mode Studio's start: the five example modes, the templates and Your modes" width="1440" height="900" loading="lazy"></picture>
@@ -1504,7 +1506,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="studio-install">Install and play</h2>
   <p><b>Install</b> builds the plugin and adds the mode to Play and the <span class="kbd">F3</span> menu. <b>More › Remove from the game</b> takes it out, <b>More › Show code</b> shows the plugin, and <b>Open in Plugin Studio</b> carries on in code. To test as you build, use the <a href="#studio-checks">checks</a> and <a href="#studio-debugging">Playtest</a>.</p>
   <h2 id="studio-share">Share a mode</h2>
-  <p>Package it from <b>Tools › Community › Publish › A game mode</b> and upload it to GameBanana (<a href="#publishing">how</a>). Only the graph is shared: each player's app builds the mode, so nothing that runs code travels. Your own models, sprites and sounds go with it wherever the mode names them (node settings, file variables, table cells). A mode that uses a power tool (server or AMX commands, kicking, calling other plugins) shows a badge for each, and players confirm before installing. Others can <b>Remix in Game Mode Studio</b>, which makes a new mode that credits yours.</p>
+  <p>Package it from <b>Community › Publish › A game mode</b> and upload it to GameBanana (<a href="#publishing">how</a>). Only the graph is shared: each player's app builds the mode, so nothing that runs code travels. Your own models, sprites and sounds go with it wherever the mode names them (node settings, file variables, table cells). A mode that uses a power tool (server or AMX commands, kicking, calling other plugins) shows a badge for each, and players confirm before installing. Others can <b>Remix in Game Mode Studio</b>, which makes a new mode that credits yours.</p>
   <p>Before you share: run a <b>Test run</b>, give it a clear description, and list the map markers it needs, so a mapper can make maps for it.</p>
 </section>
 
@@ -1699,7 +1701,7 @@ public on_spawn(id)
   <h2 id="first-weapon" data-short="Your first weapon" data-keywords="first weapon tutorial beginner start five minutes">Your first weapon in 5 minutes</h2>
   <p>A stronger AK-47, from nothing to firing it in the game. You can ignore every setting this doesn't mention.</p>
   <ol>
-    <li><b>Make it.</b> Open <b>Tools › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Then type its name.</li>
+    <li><b>Make it.</b> Open <b>Create › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Then type its name.</li>
     <li><b>Change one thing.</b> On the right, open <b>Damage</b> and move the <b>Damage</b> slider up.</li>
     <li><b>Try it on the range.</b> In the middle, press <b>Fire</b>. The numbers are the damage it did. Nothing here touches your game.</li>
     <li><b>Add it to a mode.</b> Press <b>Add to modes…</b> beside its name, check <b>Classic</b>, then <b>Done</b>. A weapon is <b>off everywhere until you do this</b>.</li>
@@ -1804,7 +1806,7 @@ public on_spawn(id)
   <div class="shot-todo">Screenshot to come: Class Studio, with a class and its abilities</div>
   <h2 id="first-class" data-keywords="first class tutorial beginner start five minutes">Your first class in 5 minutes</h2>
   <ol>
-    <li><b>Make it.</b> Open <b>Tools › Class Studio</b>, press <b>+ New class</b> and pick <b>Scout</b>.</li>
+    <li><b>Make it.</b> Open <b>Create › Class Studio</b>, press <b>+ New class</b> and pick <b>Scout</b>.</li>
     <li><b>Look.</b> Type a name, and pick who they look like.</li>
     <li><b>Stats.</b> Move <b>Speed</b>, then press <b>Race a normal player</b> to see the difference.</li>
     <li><b>Abilities.</b> Press <b>+ Add an ability</b> and pick one, like <b>Freeze</b>. The ▶ beside it shows it in 3D.</li>
@@ -2256,25 +2258,28 @@ public on_spawn(id)
   </ul>
   <p id="server-name" data-keywords="server name hostname length language">A server's name can be in any language, up to 63 characters. Letters outside plain English take more room, so the name field counts down what's left.</p>
   <p><b>Add one you already run</b> brings in an existing server. <b>Bots play on an empty server</b> (Overview) keeps a few bots on so it looks alive in the list.</p>
-  <h2 id="server-tabs">A server's tabs</h2>
+  <h2 id="server-tabs" data-keywords="sections overview game players library advanced tabs">A server's sections and tabs</h2>
+  <p>A server's page has five sections across the top: <b>Overview</b>, <b>Game</b>, <b>Players</b>, <b>Library</b> and <b>Advanced</b>. The open section's tabs are below them, and a section reopens on the tab you last had open there. A count on a section or tab means something needs a look, like player reports waiting.</p>
   <div class="table">
   <table>
-    <thead><tr><th>Tab</th><th>What's in it</th></tr></thead>
+    <thead><tr><th>Section</th><th>Tab</th><th>What's in it</th></tr></thead>
     <tbody>
-      <tr><td><b>Overview</b></td><td>Status, main settings, console</td></tr>
-      <tr><td><b>Who can join</b></td><td>Visibility, password, address, the server list</td></tr>
+      <tr><td rowspan="3"><b>Overview</b></td><td><b>Overview</b></td><td>Status, main settings, console</td></tr>
       <tr><td><b>Health</b></td><td><a href="#maintenance">Updates, security, backups, daily restart, repair, crashes</a></td></tr>
+      <tr><td><b>Who can join</b></td><td>Visibility, password, address, the server list</td></tr>
+      <tr><td rowspan="4"><b>Game</b></td><td><b>Modes</b></td><td>The mode and its own settings</td></tr>
       <tr><td><b>Rotation &amp; extras</b></td><td><a href="#rotation">Rotation, adverts, kicks, votes</a></td></tr>
-      <tr><td><b>Spectators &amp; demos</b></td><td><a href="#hltv">HLTV</a></td></tr>
-      <tr><td><b>Website, downloads &amp; Discord</b></td><td><a href="#website-status">Site, Discord, fast downloads</a> (Linux)</td></tr>
-      <tr><td><b>Modes</b>, <b>Bots</b>, <b>Rules</b>, <b>Effects</b>, <b>Add-ons</b></td><td>As for your game</td></tr>
+      <tr><td><b>Rules</b>, <b>Bots</b>, <b>Effects</b>, <b>Add-ons</b></td><td>As for your game</td></tr>
       <tr><td><b>AI &amp; voice</b></td><td><a href="#ai-conversation">AI Conversation</a> and <a href="#voice">voice commands</a></td></tr>
-      <tr><td><b>Players</b>, <b>Moderation</b>, <b>Stats</b>, <b>Admins</b>, <b>Welcome page</b></td><td><a href="#running-a-server">Its people</a></td></tr>
+      <tr><td><b>Players</b></td><td><b>Players</b>, <b>Moderation</b>, <b>Admins</b>, <b>Stats</b>, <b>Welcome page</b></td><td><a href="#running-a-server">Its people</a></td></tr>
+      <tr><td><b>Library</b></td><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get maps &amp; more</b>, <b>Community content</b></td><td>Its content; changes go up as you make them</td></tr>
+      <tr><td rowspan="3"><b>Advanced</b></td><td><b>Spectators &amp; demos</b></td><td><a href="#hltv">HLTV</a></td></tr>
       <tr><td><b>Shared control</b></td><td><a href="#shared-control">Helpers</a></td></tr>
-      <tr><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get more</b></td><td>Its content; changes go up as you make them</td></tr>
+      <tr><td><b>Website, downloads &amp; Discord</b></td><td><a href="#website-status">Site, Discord, fast downloads</a> (Linux)</td></tr>
     </tbody>
   </table>
   </div>
+  <p id="your-game-page" data-keywords="your game moderation stats admins welcome host">Your own game is the first row of <b>Host</b>'s list, <b>Your game</b>. Its page has the same bar: <b>Players</b> holds its Moderation, Admins, Stats and Welcome page, and <b>Game</b> and <b>Library</b> link to the Play and Library pages your game uses.</p>
   <h2 id="tick-rate" data-keywords="sys_ticrate tickrate hit registration fps">Tick rate</h2>
   <p>Game updates per second, bots included, on <b>Overview</b> › <b>Advanced</b> (from the next start): <b>300</b> (default) suits most, <b>500</b> if there's CPU to spare, <b>1000</b> mostly costs CPU, <b>100</b> for a slow machine. Players get at most 101 updates a second either way. <code>+sys_ticrate</code> in <b>Extra start options</b>, or <code>sys_ticrate</code> in server.cfg, overrides the pick.</p>
   <h2 id="maintenance">Health and repairs</h2>
@@ -2375,7 +2380,7 @@ lsctl logs        the last 100 console lines</code></pre>
 <section class="topic" id="running-a-server" data-group="Servers">
   <p class="crumb">Servers</p>
   <h1>Running a server</h1>
-  <p class="lead">Each server has these as tabs; your own game has them in the sidebar.</p>
+  <p class="lead">Each server has these as tabs; your own game has them in the sidebar's Play and Host.</p>
   <h2 id="admins">Admins and VIPs</h2>
   <p>In <b>Admins</b>, add people by SteamID as admins or VIPs, for good or for some days. <b>What each role gets</b> sets their powers, including which roles show a chat tag ([VIP], [MOD], [ADMIN], [OWNER]); Moderators and up also get a reserved slot. VIP perks (free armor, a defuse kit, extra money) and an optional donate link are under <b>VIP &amp; donations</b>. Admin and ban lists can be shared across your servers.</p>
   <h2 id="moderation">Moderation and stats</h2>
@@ -2452,7 +2457,7 @@ lsctl logs        the last 100 console lines</code></pre>
 <section class="topic" id="community" data-group="Share">
   <p class="crumb">Share</p>
   <h1>Community</h1>
-  <p class="lead">Maps, modes, prefabs, sprays and textures made with Loner-Strike, under <b>Tools › Community</b>. Find one, try it in a click, play it with bots.</p>
+  <p class="lead">Maps, modes, prefabs, sprays and textures made with Loner-Strike, under <b>Community</b>. Find one, try it in a click, play it with bots.</p>
   <figure class="shot">
     <picture><source srcset="img/1.0/community.webp" type="image/webp"><img src="img/1.0/community.png" alt="The Community browser: search and a filter for maps, modes, prefabs, sprays, textures and creatures, with cards for ls_outpost, br_valley, King of the Hill, Infection and Gun Game Lite, each with its badges and how bots play it" width="1440" height="900" loading="lazy"></picture>
   </figure>
@@ -2521,7 +2526,7 @@ lsctl logs        the last 100 console lines</code></pre>
   <h2 id="publish-steps">Publish a map</h2>
   <ol>
     <li>Compile the map into your game (the editor's <b>Publish…</b> brings you here once it has).</li>
-    <li>In <b>Tools › Community</b> › <b>Publish</b>, choose <b>A map</b> and pick it. The app says what's missing.</li>
+    <li>In <b>Community</b> › <b>Publish</b>, choose <b>A map</b> and pick it. The app says what's missing.</li>
     <li>Fill in <b>Name</b>, <b>Made by</b> (your GameBanana name), <b>About it</b>, the modes it's for, and up to 6 screenshots.</li>
     <li>Check <b>Credits for the files it uses</b> (<a href="#credits">below</a>).</li>
     <li><b>Make the package</b>: a <code>.zip</code> with the map, nav and knowledge, a fresh download list, the overview, the files it uses and a <code>README.txt</code> with the credits.</li>

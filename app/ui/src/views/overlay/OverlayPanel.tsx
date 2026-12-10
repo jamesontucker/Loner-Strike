@@ -114,7 +114,7 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
         ))}
       </div>
       <div className="ovrow">
-        <span className="ovl2">{t(k("bots"))}</span>
+        <span className="ovl2" title={t(k("changesNow"))}>{t(k("bots"))} <span className="dim ovsame">{t(k("sameAsBots"))}</span></span>
         <button type="button" className="ovmini" aria-label={t(k("fewer"))} disabled={lock || !m.online || m.bots <= 0 || a.busy("bots")} onClick={() => a.bots(Math.max(0, m.bots - 1))}>−</button>
         <b aria-live="polite">{a.busy("bots") ? <span className="spinner" aria-label={busyLabel} /> : m.bots}</b>
         <button type="button" className="ovmini" aria-label={t(k("more"))} disabled={lock || !m.online || m.bots >= m.maxBots || a.busy("bots")} onClick={() => a.bots(Math.min(m.maxBots, m.bots + 1))}>+</button>
@@ -125,7 +125,7 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
           <Menu className="ovmini" caret={false} label={spin("style", `${m.styles.find(([v]) => v === m.style)?.[1] ?? m.style} ▾`)} items={m.styles.map(([v, l]) => ({ label: l, on: () => a.style(v), pressed: v === m.style }))} />
         )}
       </div>
-      {lock && <p className="ovnote">{t(k("locked"))}</p>}
+      {lock ? <p className="ovnote">{t(k("locked"))}</p> : <p className="ovnote">{t(k("changesNow"))}</p>}
     </>
   );
 

@@ -6,6 +6,7 @@ import { botsNote, botTarget, type Online, type Setting } from "../types";
 /** Keys that move a range input: only these send the new bot count. */
 const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"];
 import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from "../ui";
+import { SeeAlso } from "../crossLinks";
 import { BotCommands } from "./BotCommands";
 import { BotSprays } from "./BotSprays";
 import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
@@ -20,7 +21,7 @@ import { SmarterChat } from "./SmarterChat";
  *  per mode (Jailbreak's guards, War3's items...), else to Advanced. */
 const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] = [
   { id: "style", cvars: ["bot_difficulty", "gm_autodiff", "gm_botstyle", "gm_mood"] },
-  { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard"] },
+  { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard", "gm_memory"] },
   { id: "orders", cvars: ["gm_botchat_obey", "bot_ls_plans", "gm_trail", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
   { id: "skill", cvars: ["gm_hb_reaction", "gm_hb_aim", "gm_hb_mistakes", "gm_hb_hold", "gm_hb_bhop"] },
   {
@@ -40,7 +41,7 @@ const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] =
 
 /** Your own game's settings for how bots respond, on its AI & voice tab (a server has them in the
  *  sections above, with the rest). */
-const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard"];
+const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard", "gm_memory"];
 
 /** The Bots page: the game's bots live, or with no game the next game's bot settings. Your own
  *  game's has an AI & voice tab beside them (a server's page has its own).
@@ -57,7 +58,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
   const tabs: [BotsTab, string][] = [["bots", tr("servers:tabs.bots")], ["ai", tr("servers:tabs.aiVoice")]];
   return (
     <div>
-      <SectionHead docs={tab === "ai" ? "talking-to-bots" : "bot-settings"} title={tr("bots:title")} />
+      <SectionHead docs={tab === "ai" ? "talking-to-bots" : "bot-settings"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
       <div className="chips bots-tabs" role="tablist" aria-label={tr("bots:title")}>
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" className="chip" aria-selected={tab === id} onClick={() => setBotsTab(id)}>

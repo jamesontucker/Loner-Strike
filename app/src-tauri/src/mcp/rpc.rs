@@ -40,7 +40,7 @@ pub const RESOURCE_NOT_FOUND: i64 = -32002;
 pub const INSTRUCTIONS: &str = "Loner-Strike's Tools for Counter-Strike 1.6 / Condition Zero maps (GoldSrc). \
 Maps are named without .bsp (de_dust2). Coordinates are GoldSrc units, Z up. Read tools work any time; \
 tools that change something need \"Allow changes\" in Loner-Strike's Settings, and some ask the person at \
-the computer first. The map editor holds one open document, the same one the person sees in Tools > Map editor.";
+the computer first. The map editor holds one open document, the same one the person sees in Create > Map editor.";
 
 /// What goes back over HTTP.
 #[derive(Debug)]

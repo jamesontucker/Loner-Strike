@@ -12,10 +12,11 @@ import { errorText, useBusy } from "../common/api";
 import { checkPeople, exportPeople, importPeople, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
 import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
 import "./people.css";
+import { PeopleFriends } from "../../botfriends/PeopleFriends";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
-type Tab = "kinds" | "weights" | "never" | "names";
+type Tab = "kinds" | "weights" | "never" | "names" | "friends";
 const NO_EDITS: NameEdits = { renamed: [], removed: [], added: [] };
 const PAGE = 200;
 
@@ -261,7 +262,16 @@ export default function People() {
   const [names, setNames] = useState<string[]>([]);
   const [edits, setEdits] = useState<NameEdits>(NO_EDITS);
   const [forget, setForget] = useState<string[]>([]);
-  const [tab, setTab] = useState<Tab>("kinds");
+  // (Play's "Manage friends" opens the Bot friends tab)
+  const [tab, setTab] = useState<Tab>(() => {
+    try {
+      const want = sessionStorage.getItem("ls.people.tab");
+      sessionStorage.removeItem("ls.people.tab");
+      return want === "friends" ? "friends" : "kinds";
+    } catch {
+      return "kinds";
+    }
+  });
   const [sel, setSel] = useState(0);
   const [q, setQ] = useState("");
   const [nameQ, setNameQ] = useState("");
@@ -407,7 +417,7 @@ export default function People() {
         <Banner action={<BusyButton className="btn" busy={working === tx("loading")} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       <div className="tl-head">
-        <Segmented label={tx("part")} values="kinds weights never names" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabNever"), tx("tabNames")]} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="kinds weights never names friends" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabNever"), tx("tabNames"), tr("botfriends:people.tab")]} current={tab} onPick={(v) => setTab(v as Tab)} />
         <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
       </div>
 
@@ -551,7 +561,9 @@ export default function People() {
         </div>
       )}
 
-      <ActionBar
+      {tab === "friends" && <PeopleFriends archetypes={people.archetypes.map((a) => a.name)} catalog={catalog} />}
+
+      {tab !== "friends" && <ActionBar
         dirty={dirty}
         errors={errors.length}
         working={working}
@@ -568,7 +580,7 @@ export default function People() {
         reset={{ tool: "people", match: ["addons/amxmodx/configs/gamemodes/people.ini", "addons/amxmodx/configs/gamemodes/regular_names.ini"] }}
       >
         {errors.length > 0 && <ProblemList list={errors.slice(0, 5)} />}
-      </ActionBar>
+      </ActionBar>}
     </div>
   );
 }

@@ -3,6 +3,7 @@
 // (Alt ignores it), live checks, undo for every gesture, save/open and .map import/export.
 // The document lives in the app (tools/editor.rs); this page draws it and sends commands.
 
+import { useRegisterStudioPlay } from "../../../stores/studioPlay";
 import { AXES, coordsNote } from "./AxisTriad";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sheetOpen, useConfirm, useToast } from "../../../ui";
@@ -25,7 +26,7 @@ import { useP5 } from "./p5store";
 import { DockArea, DockDropZones, DockFloats, useDockColumns } from "./Dock";
 import { showPanel } from "./dockState";
 import { blenderFly, useNav as useNavPreset } from "./navigation";
-import { importOther } from "./commands";
+import { importOther, playtestNow } from "./commands";
 import { gotoSection } from "./contentApi";
 import * as api from "./editorApi";
 import type { RecentFile, Recovery } from "./editorApi";
@@ -59,6 +60,8 @@ export default function MapEditor(_: ToolProps) {
     if (atStart && startedWith.current !== undefined && doc && doc.docId !== startedWith.current) setAtStart(false);
   }, [atStart, doc]);
   const showing = !!doc && !atStart;
+  // Test in Play: the bar's button (beside Save) with a map open; off in the header without one
+  useRegisterStudioPlay("editor", showing ? { run: playtestNow, inPage: true } : { run: () => undefined, reason: tr("nav:crossLink.testInPlayNoMap") });
   useReportAddress("editor", showing ? `editor:${doc.name.replace(/[^A-Za-z0-9_.-]+/g, "_") || "map"}` : "editor");
   // P4 (P6's request): the open map's name in the breadcrumb, and a check before leaving with unsaved changes
   useToolCrumbs("editor", showing ? [{ label: doc.name }] : null);

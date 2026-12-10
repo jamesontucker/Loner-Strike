@@ -68,7 +68,7 @@ test("? shows the keys, and Go to moves the viewer", async ({ page }) => {
 test("the crumbs and Back step out of a map and back to the start", async ({ page }, info) => {
   await page.goto(`/tools-dev.html?open=${encodeURIComponent(`doctor:${MAP}`)}`);
   await settle(page);
-  const crumbs = page.getByRole("navigation", { name: "Where you are in Tools" });
+  const crumbs = page.getByRole("navigation", { name: "Where you are" });
   await expect(crumbs.locator("[aria-current=page]")).toHaveText(MAP);
   await page.screenshot({ path: info.outputPath("crumbs-doctor-map.png") });
   // the tool's name: its start page (the map list), in one click
@@ -78,11 +78,11 @@ test("the crumbs and Back step out of a map and back to the start", async ({ pag
   // Back: the map again (the browser's history, like the mouse's back button)
   await crumbs.getByRole("button", { name: "Back" }).click();
   await expect(crumbs.locator("[aria-current=page]")).toHaveText(MAP);
-  // Forward with Alt+→, then Tools: the overview
+  // Forward with Alt+→, then Create: the overview
   await page.locator("body").click({ position: { x: 5, y: 5 } });
   await page.keyboard.press("Alt+ArrowRight");
   await expect(page.getByText("Pick a map to check", { exact: true })).toBeVisible();
-  await crumbs.getByRole("button", { name: "Tools" }).click();
+  await crumbs.getByRole("button", { name: "Create" }).click();
   await expect(page.locator(".tools-cards").first()).toBeVisible();
   await page.goBack();
   await expect(page.getByText("Pick a map to check", { exact: true })).toBeVisible();
@@ -207,7 +207,7 @@ test("Creature Studio: a type's form, the preview drawn as the game would, the p
   await settle(page);
   const list = page.getByRole("listbox", { name: "Creature types" });
   // the zombie's model has no run: the preview says so when Run is played
-  await list.getByRole("option", { name: /Zombie/ }).click();
+  await list.getByRole("option", { name: /^Zombie zombie/ }).click();
   await expect(page.locator(".cs-preview-view canvas")).toBeVisible({ timeout: 15_000 });
   await page.locator(".cs-moves").getByRole("button", { name: "Run" }).click();
   await expect(page.locator(".cs-preview .cs-note")).toContainText(/no run of its own/);
@@ -225,7 +225,7 @@ test("Creature Studio: a type's form, the preview drawn as the game would, the p
   const sounds = page.locator("details.cs-section").filter({ hasText: "Sounds" });
   if (!(await sounds.evaluate((d) => (d as HTMLDetailsElement).open))) await sounds.locator("summary").click();
   await sounds.getByRole("button", { name: "+ Add" }).first().click();
-  await expect(page.getByRole("dialog", { name: /Add a .* sound/ })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: /Add an? .* sound/ })).toBeVisible();
   await page.screenshot({ path: info.outputPath("creatures-spitter-sounds.png") });
   await page.keyboard.press("Escape");
   // a value past the game's limit says so under its control

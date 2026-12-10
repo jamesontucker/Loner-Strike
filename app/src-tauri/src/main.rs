@@ -4,6 +4,8 @@
 
 mod admins;
 mod app_api;
+mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
+mod botmemory; // 2.0.0: what bots remember about you (memory step 1)
 mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
 #[cfg(test)]
@@ -476,33 +478,25 @@ fn mac_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
         .item(&MenuItemBuilder::with_id("app:quit", "Quit Loner-Strike").accelerator("CmdOrCtrl+Q").build(app)?)
         .build()?;
     let edit = SubmenuBuilder::new(app, "Edit").undo().redo().separator().cut().copy().paste().select_all().build()?;
-    // ⌘1-⌘9 go to the first nine sections, the same as the keys in the window
-    // (the sidebar's order: Game, then People)
-    let sections = [
-        ("play", "Play"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Effects"), ("addons", "Add-ons"), ("extras", "Rotation & extras"),
-        ("players", "Players"), ("community", "Moderation"), ("stats", "Stats"),
-    ];
+    // 2.0: ⌘1-⌘6 open the six hubs (each on its last page), the same as the keys in the window
+    // (App.tsx, hubs.ts), then every page under its hub
+    let hubs = [("career", "Career"), ("play", "Play"), ("host", "Host"), ("create", "Create"), ("library", "Library"), ("community", "Community")];
     let mut view = SubmenuBuilder::new(app, "Go");
-    for (n, (id, label)) in sections.iter().enumerate() {
-        view = view.item(&MenuItemBuilder::with_id(format!("section:{id}"), *label).accelerator(format!("CmdOrCtrl+{}", n + 1)).build(app)?);
+    for (n, (id, label)) in hubs.iter().enumerate() {
+        view = view.item(&MenuItemBuilder::with_id(format!("hub:{id}"), *label).accelerator(format!("CmdOrCtrl+{}", n + 1)).build(app)?);
     }
-    let view = view
-        .separator()
-        .item(&MenuItemBuilder::with_id("section:admins", "Admins").build(app)?)
-        .item(&MenuItemBuilder::with_id("section:welcome", "Welcome page").build(app)?)
-        .separator()
-        .item(&MenuItemBuilder::with_id("section:friends", "Play with friends").build(app)?)
-        .item(&MenuItemBuilder::with_id("section:browser", "Find servers").build(app)?)
-        .separator()
-        .item(&MenuItemBuilder::with_id("section:maps", "Maps").build(app)?)
-        .item(&MenuItemBuilder::with_id("section:mods", "Mods").build(app)?)
-        .item(&MenuItemBuilder::with_id("section:skins", "Skins & models").build(app)?)
-        .item(&MenuItemBuilder::with_id("section:sounds", "Sounds").build(app)?)
-        .item(&MenuItemBuilder::with_id("section:more", "Get more").build(app)?)
-        .separator()
-        .item(&MenuItemBuilder::with_id("section:servers", "Servers").build(app)?)
-        .item(&MenuItemBuilder::with_id("section:tools", "Tools").build(app)?)
-        .build()?;
+    let pages: [&[(&str, &str)]; 3] = [
+        &[("play", "Quick play"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Effects"), ("addons", "Add-ons"), ("extras", "Rotation & extras"), ("players", "Players"), ("friends", "Play with friends"), ("browser", "Find servers")],
+        &[("servers", "Servers"), ("yourgame", "Your game"), ("moderation", "Moderation"), ("stats", "Stats"), ("admins", "Admins"), ("welcome", "Welcome page")],
+        &[("maps", "Maps"), ("mods", "Mods"), ("skins", "Skins & models"), ("sounds", "Sounds"), ("more", "Get maps & more")],
+    ];
+    for group in pages {
+        view = view.separator();
+        for (id, label) in group {
+            view = view.item(&MenuItemBuilder::with_id(format!("section:{id}"), *label).build(app)?);
+        }
+    }
+    let view = view.build()?;
     let window = SubmenuBuilder::new(app, "Window").minimize().maximize().separator().fullscreen().separator().close_window().build()?;
     let help = SubmenuBuilder::new(app, "Help")
         .item(&MenuItemBuilder::with_id("link:site", "Loner-Strike website").build(app)?)
@@ -541,7 +535,7 @@ fn deep_links(app: &tauri::App) {
     app.deep_link().on_open_url(move |event| nudge(&h, event.urls().iter().map(|u| u.to_string()).collect()));
 }
 
-/// A menu item for the page: it listens for "ls-menu" (section:<id>, updates).
+/// A menu item for the page: it listens for "ls-menu" (hub:<id>, section:<id>, updates).
 fn menu_clicked(app: &tauri::AppHandle, id: &str) {
     use tauri::Manager;
     // the Help menu's links, opened in the browser
@@ -561,7 +555,7 @@ fn menu_clicked(app: &tauri::AppHandle, id: &str) {
         let _ = url;
         return;
     }
-    if !(id == "updates" || id.starts_with("section:")) || !id.chars().all(|c| c.is_ascii_alphanumeric() || c == ':') {
+    if !(id == "updates" || id.starts_with("section:") || id.starts_with("hub:")) || !id.chars().all(|c| c.is_ascii_alphanumeric() || c == ':') {
         return;
     }
     if let Some(w) = app.get_webview_window("main") {

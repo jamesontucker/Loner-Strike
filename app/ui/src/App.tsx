@@ -1,10 +1,10 @@
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { clock, getJsonAt, isSignedOut, ON_THIS_COMPUTER, postJson, postJsonAt, SETUP_ON_COMPUTER, SIGNED_OUT, withTarget, useActions, useActivity } from "./api";
-import { gameShort, gameTitle } from "./games";
+import { gameTitle } from "./games";
 import { Icon } from "./icons";
 import { forgetLive, queryClient, reloadAppInfo, useOpenReports, reloadMaps, reloadScan, reloadServers, useAppInfo, useGameState, useMaps, useScan, useServers } from "./queries";
-import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, leaveOpts, useNav, type Section } from "./store";
+import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, isSection, leaveOpts, useNav, type Section } from "./store";
 import { usePlayDrafts } from "./stores/playDraft";
 import { useToolPage } from "./stores/toolPage";
 import { waitsForRestart, type AppInfo, type GameState, type Online, type ServerInfo } from "./types";
@@ -24,13 +24,15 @@ import { QuickBar } from "./views/QuickBar";
 import { Sounds } from "./views/Sounds";
 import { FUN_NOTE, MatchButtons, RULES_NOTE, SavedSettingsPage, SettingsPage } from "./views/Settings";
 import { Welcome } from "./views/Welcome";
+import { isYourGamePage, YourGame } from "./views/YourGame";
 import { WhatsNew } from "./views/WhatsNew";
 import { anySetUp, Setup } from "./views/Setup";
-// the list of tools only (each tool's page is its own lazy chunk)
-import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "./views/tools/registry";
-import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
+// 2.0: the sidebar's hubs (hubs.ts), Jump to (⌘K) and the cross-links' Back to
+import { HubNav, JumpPalette, useJump, type HubStatus } from "./HubNav";
+import { HUBS, hubOf, hubTarget, openPage, pageKey, pageOf, useCurrentPage, useHubLast, useOrigin, type PageDef } from "./hubs";
+import type { Summary as CareerSummary } from "./views/career/types";
 import { TrailSwitch } from "./views/TrailSwitch";
-import { serverText, tr, Trans, useT } from "./i18n";
+import { serverText, tr, Trans, useT, type T } from "./i18n";
 import { modeName } from "./gameText";
 import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
 
@@ -50,38 +52,7 @@ const Career = lazyPage(() => import("./views/career/Career"));
 // the overlay window's panel (views/overlay)
 const LiveOverlay = lazyPage(() => import("./views/overlay/LiveOverlay"));
 
-// Your own game's pages, grouped like a server's tabs (Game, People), then the rest.
-// ⌘1-⌘9 follow this order.
-// (names: nav.json section.<id>, group.<group>)
-const NAV: { id: Section; icon: string; group?: string; live?: boolean; sub?: string }[] = [
-  // Career is its own place, first: the main starting page (CAREER-PLAN.md, the name)
-  { id: "career", icon: "career", sub: "career:subtitle" },
-  { id: "play", icon: "play", group: "game" },
-  { id: "bots", icon: "bots", live: true },
-  { id: "match", icon: "rules", live: true },
-  { id: "fun", icon: "effects", live: true },
-  { id: "addons", icon: "addons", live: true },
-  { id: "extras", icon: "extras" },
-  { id: "players", icon: "players", live: true, group: "people" },
-  { id: "community", icon: "moderation" },
-  { id: "stats", icon: "stats" },
-  { id: "admins", icon: "admins" },
-  { id: "welcome", icon: "welcome" },
-  { id: "friends", icon: "friends", group: "online" },
-  { id: "browser", icon: "browser" },
-  { id: "maps", icon: "maps", group: "library" },
-  { id: "mods", icon: "mods" },
-  { id: "skins", icon: "skins" },
-  { id: "sounds", icon: "sound" },
-  { id: "more", icon: "more" },
-  { id: "servers", icon: "server", group: "hosting" },
-  // looking inside maps, right after Servers: on the computer only (3D over Wi-Fi on a phone
-  // isn't a goal)
-  // its own group: the sidebar lists every tool under it (ToolsNav)
-  ...(ON_THIS_COMPUTER ? [{ id: "tools" as Section, icon: "tools", group: "tools" }] : []),
-  // (the sidebar keeps it below the list, always in view)
-  { id: "settings", icon: "settings", group: "app" },
-];
+// The sidebar's pages are in hubs.ts (2.0: six hubs; ⌘1-⌘6 open them).
 
 applyScale(savedScale());
 
@@ -156,12 +127,16 @@ function OverlayButton() {
   const toast = useToast();
   // (inside Career its own top bar has Overlay: the page with the window, the in-game menu, the
   // phone and "Open the overlay"; two buttons with one name doing different things confused people)
+  // (its place is kept there, unseen, so the bar doesn't shift on the way in and out of Career)
   const section = useNav((s) => s.section);
-  if (section === "career") return null;
+  const away = section === "career";
   return (
     <button
       type="button"
       className="qb"
+      style={away ? { visibility: "hidden" } : undefined}
+      aria-hidden={away || undefined}
+      tabIndex={away ? -1 : undefined}
       title={t("overlay.info")}
       onClick={async () => {
         const r: { ok: boolean; open?: boolean; error?: string } = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", {}).catch(() => ({ ok: false, error: t("overlay.failed") }));
@@ -292,13 +267,17 @@ function Shell() {
     return () => window.removeEventListener("ls-app-changed", changed);
   }, []);
 
-  // the macOS menu bar: "section:<id>" or "updates"
+  // the macOS menu bar: "hub:<id>", "section:<id>" or "updates"
   useEffect(() => {
     const onMenu = async (e: Event) => {
       const what = (e as CustomEvent<string>).detail;
-      if (what.startsWith("section:")) {
-        const id = what.slice(8) as Section;
-        if (NAV.some((n) => n.id === id)) nav(id);
+      if (what.startsWith("hub:")) {
+        const hub = HUBS.find((h) => h.id === what.slice(4));
+        if (hub) void openPage(hubTarget(hub.id), ask);
+      } else if (what.startsWith("section:")) {
+        // (1.1's id for Moderation)
+        const id = what.slice(8) === "community" ? "moderation" : what.slice(8);
+        if (isSection(id)) void openPage(id === "tools" ? hubTarget("create") : id, ask);
       } else if (what === "updates") {
         await nav("settings", "updates");
         // same key as Settings' Check now button, so it shows there too
@@ -366,7 +345,8 @@ function Shell() {
     }
   }, []);
 
-  // ⌘1-⌘9 switch sections (in sidebar order), ⌘, opens Settings
+  // ⌘1-⌘6 open the hubs (each on its last page), ⌘, opens Settings, ⌘K (Ctrl+K) is Jump to
+  // (in the map editor its own palette has the pages too: the editor's keys take it there)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
@@ -375,10 +355,25 @@ function Shell() {
         nav("settings");
         return;
       }
-      const n = Number(e.key);
-      if (n >= 1 && n <= 9 && NAV[n - 1]) {
+      if (e.key.toLowerCase() === "k" && !e.shiftKey) {
+        if (useJump.getState().open) {
+          e.preventDefault();
+          useJump.getState().set(false);
+          return;
+        }
+        // (only once the editor's workspace is up: its start card has no palette of its own)
+        const editor = useNav.getState().section === "tools" && useToolPage.getState().tool === "editor" && !!document.querySelector(".ed-menubar");
+        if (editor || document.getElementById("root")?.hasAttribute("inert")) return;
         e.preventDefault();
-        nav(NAV[n - 1].id);
+        useJump.getState().set(!useJump.getState().open);
+        return;
+      }
+      if (e.shiftKey) return;
+      const n = Number(e.key);
+      const hub = n >= 1 && n <= 9 ? HUBS[n - 1] : undefined;
+      if (hub) {
+        e.preventDefault();
+        void openPage(hubTarget(hub.id), ask);
       }
     };
     window.addEventListener("keydown", key);
@@ -407,14 +402,30 @@ function Shell() {
       why: "servers",
     },
     mods: { n: localApp?.game?.outdated?.length ?? 0, why: "mods" },
-    community: { n: reports, why: "community" },
+    moderation: { n: reports, why: "community" },
     settings: { n: localApp?.update ? 1 : 0, why: "settings" },
   };
   const pill = (id: Section, cls = "attn") => {
     const a = attention[id];
     return a && a.n > 0 ? <span className={cls} title={t(`attention.${a.why}`, { n: a.n })} aria-label={t(`attention.${a.why}`, { n: a.n })}>{a.n}</span> : null;
   };
-  const tabbar = tabbarFor(!!servers?.servers.length);
+  const tabbar = TABBAR;
+  // 2.0's hubs: each one's last page (a click on the hub reopens it), and Career's line
+  const tool = useToolPage((s) => s.tool);
+  const hubLast = useHubLast((s) => s.last);
+  useEffect(() => {
+    const key = pageKey(section, tool);
+    const hub = hubOf(key);
+    if (hub) useHubLast.getState().note(hub, section === "servers" && openServer ? `servers@${openServer}` : key);
+    // (back where a cross-link came from: its Back to pill has done its job)
+    if (useOrigin.getState().from?.key === key) useOrigin.getState().set(null);
+  }, [section, tool, openServer]);
+  const careersQ = useQuery({
+    queryKey: ["careers-side", null],
+    queryFn: ({ signal }) => getJsonAt<{ careers?: CareerSummary[] }>("/api/career", null, signal),
+    refetchInterval: 60_000,
+    retry: 0,
+  });
 
   // until the app has answered once: one splash, not a flash of "No game found" (later,
   // opening a server whose info isn't cached yet keeps the app on screen)
@@ -466,7 +477,7 @@ function Shell() {
     };
     return <Setup scan={scan!} fromSettings={setupOpen && anySetUp(scan) && !setupIntro} onClose={laterSetup} onDone={done} onRescan={() => reloadScan()} />;
   }
-  const isLive = (id: Section) => !!NAV.find((n) => n.id === id)?.live;
+  const isLive = (id: Section) => !!pageOf(id)?.live;
   // Bots, Rules, Fun and Add-ons also work without a game: they change the next game's settings
   const worksSaved = (id: Section) => ["bots", "match", "fun", "addons"].includes(id) && !!localApp?.game?.installed?.includes("core");
   const needsGame = section !== "servers" && isLive(section) && !online && !worksSaved(section);
@@ -475,26 +486,33 @@ function Shell() {
   const gameName = gameTitle(app?.game?.id);
   // the sidebar's pages are your own game's, even with a server open: greyed by whether
   // YOUR game is hosting one, not the server
-  const navButton = (n: (typeof NAV)[number], cls = "nav-item", sub = false) => (
-    <button
-      key={n.id}
-      className={`${cls}${n.live && !localOnline && !worksSaved(n.id) ? " needs-game" : ""}`}
-      aria-current={section === n.id ? "page" : undefined}
-      title={n.live && !localOnline && !worksSaved(n.id) ? t("needsHostedGame") : undefined}
-      onClick={() => nav(n.id)}
-    >
-      <Icon name={n.icon} />
-      {t(`section.${n.id}`)}
-      {/* the title above doesn't show on touch: the More sheet says it */}
-      {sub && n.live && !localOnline && !worksSaved(n.id) && <small className="nav-sub">{t("needsGame")}</small>}
-      {n.sub && <small className="nav-sub nav-tagline">{tr(n.sub)}</small>}
-      {n.id === "players" && myPlayers > 0 && <span className="count">{myPlayers}</span>}
-      {pill(n.id)}
-    </button>
-  );
-  // your own game's pages (everything above Hosting), and the rest
-  const hostingAt = NAV.findIndex((n) => n.id === "servers");
+  const greyed = (p: PageDef) => !!p.live && !localOnline && !worksSaved(p.section);
+  const pagePill = (key: string) => {
+    const id = key as Section;
+    return (
+      <>
+        {id === "players" && myPlayers > 0 && <span className="count">{myPlayers}</span>}
+        {pill(id)}
+      </>
+    );
+  };
   const myGameName = localApp?.game ? gameTitle(localApp.game.id) : null;
+  const goPage = (key: string) => void openPage(key, ask);
+  const serversNav = (
+    <ServersNav
+      bare
+      servers={servers?.servers ?? []}
+      section={section}
+      openId={openServer}
+      pill={pill("servers")}
+      onOverview={() => goPage("servers")}
+      onNew={() => void openPage("servers", ask).then((ok) => ok && go("servers", "new"))}
+      onOpen={(id) => goPage(`servers@${id}`)}
+      yourGame={{ hosting: !!localOnline, pill: pill("moderation"), onOpen: () => goPage("yourgame") }}
+    />
+  );
+  // what the folded hubs say (hubStatus below)
+  const status = hubStatus({ t, last: hubLast, localOnline, myPlayers, servers: servers?.servers ?? [], attention, careers: careersQ.data?.careers });
 
   return (
     <div className="shell">
@@ -511,49 +529,16 @@ function Shell() {
           </div>
         )}
         <FadingNav>
-          {/* with a server open, these still go to your own game: said, and a little dimmer */}
-          {openServer && (
-            <div className="nav-mine-head" title={myGameName ? t("mine.titleGame", { game: myGameName, server: current?.name ?? t("mine.theServer") }) : t("mine.title", { server: current?.name ?? t("mine.theServer") })}>
-              {t("mine.head")}{myGameName && <span>{gameShort(localApp?.game?.id)}</span>}
-            </div>
-          )}
-          <div className={openServer ? "nav-mine away" : "nav-mine"}>
-            {NAV.slice(0, hostingAt).map((n) => (
-              <div key={n.id}>
-                {n.group && <div className="nav-group">{t(`group.${n.group}`)}</div>}
-                {navButton(n)}
-              </div>
-            ))}
-          </div>
-          {NAV.slice(hostingAt).filter((n) => n.id !== "settings").map((n) => (
-            <div key={n.id}>
-              {n.group && n.id !== "tools" && <div className="nav-group">{t(`group.${n.group}`)}</div>}
-              {n.id === "servers" ? (
-                <ServersNav
-                  servers={servers?.servers ?? []}
-                  section={section}
-                  openId={openServer}
-                  pill={pill("servers")}
-                  onOverview={() => nav("servers")}
-                  onNew={() => nav("servers", "new")}
-                  onOpen={async (id) => {
-                    // the same checks as the other sections, then straight to that server's page
-                    if (document.getElementById("root")?.hasAttribute("inert")) return;
-                    if (!(await confirmLeave(ask))) return;
-                    if (section !== "servers") go("servers");
-                    enterServer(id);
-                  }}
-                />
-              ) : n.id === "tools" ? (
-                <ToolsNav section={section} onOpen={(focus) => nav("tools", focus)} />
-              ) : (
-                navButton(n)
-              )}
-            </div>
-          ))}
+          <HubNav status={status} servers={serversNav} pagePill={pagePill} greyed={greyed} onGo={goPage} />
         </FadingNav>
         {/* Settings stays in view however short the window is */}
-        <div className="nav-pinned">{navButton(NAV.find((n) => n.id === "settings")!)}</div>
+        <div className="nav-pinned">
+          <button className="nav-item" aria-current={section === "settings" ? "page" : undefined} title={tr("nav:desc.settings")} onClick={() => goPage("settings")}>
+            <Icon name="settings" />
+            {t("section.settings")}
+            {pill("settings")}
+          </button>
+        </div>
         <div className="side-foot">
           <div>
             <a href="https://lonerstrike.com" target="_blank" rel="noreferrer">{t("foot.website")}</a>
@@ -630,12 +615,23 @@ function Shell() {
                 ) : (
                   <Servers scan={scan} list={servers} loadError={serversQ.isError && !servers} onOpen={enterServer} onChanged={refreshServers} />
                 ))}
-              {section === "admins" && <Admins data={online} installed={app?.game?.installed} />}
-              {section === "welcome" && <Welcome target="local" />}
+              {isYourGamePage(section) && (
+                <YourGame
+                  section={section}
+                  online={online}
+                  gameName={myGameName}
+                  reports={reports}
+                  modsOutdated={localApp?.game?.outdated?.length ?? 0}
+                  players={online ? <Players data={online} refresh={refresh} /> : null}
+                >
+                  {section === "admins" && <Admins data={online} installed={app?.game?.installed} />}
+                  {section === "welcome" && <Welcome target="local" />}
+                  {section === "moderation" && <Community target="local" part="moderation" />}
+                  {section === "stats" && <Community target="local" part="stats" />}
+                </YourGame>
+              )}
               {section === "sounds" && <Sounds target="local" />}
               {section === "extras" && <ServerExtras target="local" />}
-              {section === "community" && <Community target="local" part="moderation" />}
-              {section === "stats" && <Community target="local" part="stats" />}
               {section === "more" && <GetMore onInstalled={refreshMaps} />}
               {section === "skins" && <MySkins />}
               {section === "tools" && <Tools maps={allMaps} />}
@@ -647,15 +643,17 @@ function Shell() {
         </main>
       </div>
 
-      {/* phones: the most used sections, the rest under More */}
+      <JumpPalette />
+      {/* phones: the most used sections, the rest under More (the hubs) */}
       <nav className="tabbar" aria-label={t("sections")}>
         {tabbar.map((id) => {
-          const n = NAV.find((x) => x.id === id)!;
+          const n = pageOf(id)!;
           return (
             // with a server open, Players is that server's Players tab (the server stays open)
             <button key={id} aria-current={section === id && !moreOpen ? "page" : undefined} onClick={() => (id === "players" && openServer ? openServerTab("players") : nav(id))}>
               <Icon name={n.icon} size={22} />
-              <span>{t(`section.${n.id}`)}</span>
+              {/* (hub names where the tab is the hub: Play's first page is Quick play, Host's is the server list) */}
+              <span>{id === "play" ? t("hub.play") : id === "servers" ? t("hub.host") : id === "career" ? t("hub.career") : t(`section.${id}`)}</span>
               {id === "players" && players > 0 && <i className="tab-count">{players}</i>}
               {pill(id, "tab-count attn-tab")}
             </button>
@@ -666,7 +664,7 @@ function Shell() {
           <span>{t("more.tab")}</span>
           {/* what needs a look in the sections under More, added up */}
           {(() => {
-            const n = NAV.filter((x) => !tabbar.includes(x.id)).reduce((t, x) => t + (attention[x.id]?.n ?? 0), 0);
+            const n = (Object.keys(attention) as Section[]).filter((x) => !tabbar.includes(x)).reduce((t, x) => t + (attention[x]?.n ?? 0), 0);
             return n > 0 ? <i className="tab-count attn-tab" aria-label={t("more.toLookAt", { n })}>{n}</i> : null;
           })()}
         </button>
@@ -674,13 +672,8 @@ function Shell() {
       {moreOpen && (
         <Sheet label={t("more.sheet")} className="more-sheet" bottom keepApp onClose={() => setMoreOpen(false)}>
           {current && <p className="more-mine">{t("more.mine", { server: current.name })}</p>}
-          {NAV.filter((n) => !tabbar.includes(n.id)).map((n, i, list) => (
-            <div key={n.id}>
-              {/* the sidebar's groups, so 13 items aren't one long list */}
-              {(i === 0 || groupOf(n.id) !== groupOf(list[i - 1].id)) && groupOf(n.id) && <div className="nav-group">{t(`group.${groupOf(n.id)}`)}</div>}
-              {navButton(n, "nav-item", true)}
-            </div>
-          ))}
+          {/* the sidebar's hubs, with Jump to on top */}
+          <HubNav sheet status={status} servers={serversNav} pagePill={pagePill} greyed={greyed} onGo={goPage} />
         </Sheet>
       )}
     </div>
@@ -794,7 +787,7 @@ const SERVERS_FOLD = "ls.serversOpen";
  * server unfolds it), then Overview (the list page), each server (straight to its page)
  * and New server.
  */
-function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen }: { servers: ServerInfo[]; section: Section; openId: string | null; pill: React.ReactNode; onOverview: () => void; onNew: () => void; onOpen: (id: string) => void }) {
+function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen, bare, yourGame }: { servers: ServerInfo[]; section: Section; openId: string | null; pill: React.ReactNode; onOverview: () => void; onNew: () => void; onOpen: (id: string) => void; /** 2.0: inside the Host hub, no header of its own */ bare?: boolean; /** 2.0: your game, the list's first row (its own page, with the same sections as a server's) */ yourGame?: { hosting: boolean; pill: React.ReactNode; onOpen: () => void } }) {
   const { t } = useT("nav");
   const [folded, setFolded] = useState(() => {
     try {
@@ -807,7 +800,7 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
   useEffect(() => {
     if (openId) setFolded(false);
   }, [openId]);
-  const open = !folded;
+  const open = bare || !folded;
   const toggle = () => {
     setFolded(open);
     try {
@@ -826,16 +819,18 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
   const say = (s: ServerInfo) => t(`serverState.${s.unreachable ? "unreachable" : s.state === "running" ? "running" : s.state === "setting-up" ? "settingUp" : s.state === "failed" ? "failed" : s.state === "crashed" ? "crashed" : "stopped"}`);
   return (
     <>
-      <button className="nav-item nav-fold" aria-expanded={open} aria-controls="side-servers" onClick={toggle}>
-        <Icon name="server" />
-        {t("section.servers")}
-        {pill}
-        <svg className="fold-caret" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d={open ? "M6 9l6 6 6-6" : "M9 6l6 6-6 6"} />
-        </svg>
-      </button>
+      {!bare && (
+        <button className="nav-item nav-fold" aria-expanded={open} aria-controls="side-servers" onClick={toggle}>
+          <Icon name="server" />
+          {t("section.servers")}
+          {pill}
+          <svg className="fold-caret" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d={open ? "M6 9l6 6 6-6" : "M9 6l6 6-6 6"} />
+          </svg>
+        </button>
+      )}
       {open && (
-        <div className="side-servers" id="side-servers">
+        <div className="side-servers" id={bare ? undefined : "side-servers"}>
           <button className="side-server overview" aria-current={here && !openId ? "page" : undefined} onClick={onOverview}>
             <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="4" y="4" width="7" height="7" />
@@ -844,7 +839,17 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
               <rect x="13" y="13" width="7" height="7" />
             </svg>
             <span className="side-server-name">{t("servers.all")}</span>
+            {bare && pill}
           </button>
+          {yourGame && (
+            <button className="side-server your-game-row" aria-current={!openId && isYourGamePage(section) ? "page" : undefined} title={`${t("where.yourGame")} · ${yourGame.hosting ? t("serverState.running") : t("yourGamePage.hostsWhenYouPlay")}`} onClick={yourGame.onOpen}>
+              <span className={`side-dot ${yourGame.hosting ? "on" : ""}`} aria-hidden="true" />
+              <span className="side-server-name">{t("where.yourGame")}</span>
+              {!yourGame.hosting && <span className="side-server-note" aria-hidden="true">{t("yourGamePage.hostsWhenYouPlay")}</span>}
+              <span className="sr-only">, {yourGame.hosting ? t("serverState.running") : t("yourGamePage.hostsWhenYouPlay")}</span>
+              {yourGame.pill}
+            </button>
+          )}
           {shown.map((s) => (
             <button key={s.id} className="side-server" aria-current={here && openId === s.id ? "page" : undefined} title={`${s.name} · ${say(s)}`} onClick={() => onOpen(s.id)}>
               <span className={`side-dot ${dot(s)}`} aria-hidden="true" />
@@ -880,83 +885,49 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
   );
 }
 
-const TOOLS_FOLD = "ls.toolsOpen";
-
-/**
- * Tools in the sidebar: its own group after Hosting. The group heading
- * folds it; under it Overview (the cards page), then the tools grouped Studios / Test & fix / Map extras / Watch / Customize / Share
- * (views/tools/registry.tsx), each straight to its page. Opening a tool unfolds it.
- */
-function ToolsNav({ section, onOpen }: { section: Section; onOpen: (focus: string) => void }) {
-  const { t } = useT("nav");
-  const tool = useToolPage((s) => s.tool);
-  const here = section === "tools";
-  // folded until it's been opened once (a first run starts with the core sections: QA4-CORE UX 12)
-  const [folded, setFolded] = useState(() => {
-    try {
-      return localStorage.getItem(TOOLS_FOLD) !== "1";
-    } catch {
-      return true;
-    }
-  });
-  useEffect(() => {
-    if (here) setFolded(false);
-  }, [here, tool]);
-  const open = !folded;
-  const toggle = () => {
-    setFolded(open);
-    try {
-      localStorage.setItem(TOOLS_FOLD, open ? "0" : "1");
-    } catch {
-      // storage off: it just isn't remembered
-    }
+/** What each folded hub says under its name, and its pill: Career's week and clan (and who waits
+ *  in the Locker room), Play's game going, Host's servers running, and the page Create or
+ *  Library reopens on. */
+function hubStatus({ t, last, localOnline, myPlayers, servers, attention, careers }: { t: T; last: Partial<Record<string, string>>; localOnline: Online | null; myPlayers: number; servers: ServerInfo[]; attention: Partial<Record<Section, { n: number; why: string }>>; careers?: CareerSummary[] }): HubStatus {
+  const lastLabel = (hub: string, first: string) => {
+    const k = last[hub]?.split("@")[0];
+    return k && k !== first ? pageOf(k)?.label() : undefined;
   };
-  // (community: a count of updates for things installed from Community, told once a session)
-  const updates = useCommunityUpdates();
-  useCommunityUpdateNotice(updates);
-  const item = (focus: string, label: string, icon: string, current: boolean, title?: string) => (
-    <button key={focus} className="nav-item" aria-current={current ? "page" : undefined} title={title} onClick={() => onOpen(focus === "community" && updates ? "community:installed:updates" : focus)}>
-      <Icon name={icon} />
-      {label}
-      {focus === "community" && <CountBadge n={updates} title={t("tools.updatesReady", { count: updates })} />}
-    </button>
-  );
-  return (
-    <>
-      <button className="nav-group nav-group-fold" aria-expanded={open} aria-controls="side-tools" onClick={toggle}>
-        {t("section.tools")}
-        {folded && <CountBadge n={updates} title={t("tools.communityUpdatesReady", { count: updates })} />}
-        <svg className="fold-caret" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d={open ? "M6 9l6 6 6-6" : "M9 6l6 6-6 6"} />
-        </svg>
-      </button>
-      {open && (
-        <div id="side-tools">
-          {item("overview", t("tools.overview"), "tool-overview", here && !tool)}
-          {TOOL_GROUPS.map((g) => (
-            <div key={g} role="group" aria-label={toolGroupLabel(g)}>
-              <div className="nav-subgroup">{toolGroupLabel(g)}</div>
-              {TOOLS.filter((x) => x.group === g).map((x) => item(x.id, x.label, x.icon ?? "tools", here && tool === x.id, x.blurb))}
-            </div>
-          ))}
-        </div>
-      )}
-    </>
-  );
-}
-
-/** The sidebar group a section is listed under ("" for the first, untitled one). */
-function groupOf(id: Section) {
-  let g = "";
-  for (const n of NAV) {
-    if (n.group) g = n.group;
-    if (n.id === id) return g;
+  const count = (n: number, title: string) => (n > 0 ? <span className="attn" title={title} aria-label={title}>{n}</span> : null);
+  // the career you had open (Career keeps it), else the last played
+  let picked: string | null = null;
+  try {
+    picked = localStorage.getItem("ls.career");
+  } catch {
+    // storage off
   }
-  return g;
+  const c = careers?.find((x) => x.id === picked) ?? careers?.[0];
+  const waiting = c?.card?.waiting ?? 0;
+  const own = servers.filter((s) => !s.shared);
+  const running = own.filter((s) => s.state === "running").length;
+  const hostAttn = (attention.servers?.n ?? 0) + (attention.moderation?.n ?? 0);
+  return {
+    career: {
+      hint: c && !c.dead ? t("hint.career", { week: c.week, clan: c.clan || c.name }) : tr("career:subtitle"),
+      pill: count(waiting, t("hint.lockerRoom", { count: waiting })),
+    },
+    play: {
+      hint: localOnline ? t("hint.playing", { map: localOnline.state.map, count: myPlayers }) : lastLabel("play", "play"),
+      dot: localOnline ? "on" : undefined,
+    },
+    host: {
+      hint: own.length ? t("hint.host", { n: running, count: own.length }) : servers.length ? t("hint.hostShared", { count: servers.length }) : t("hint.hostNone"),
+      dot: running > 0 ? "on" : undefined,
+      pill: count(hostAttn, t("hint.hostAttention", { count: hostAttn })),
+    },
+    create: { hint: lastLabel("create", "tools:overview") },
+    library: { hint: lastLabel("library", "maps"), pill: count(attention.mods?.n ?? 0, t("attention.mods", { n: attention.mods?.n ?? 0 })) },
+  };
 }
 
-/** The phone's bottom bar: the most used sections, and Servers for people who host. */
-const tabbarFor = (hosting: boolean): Section[] => (hosting ? ["play", "maps", "players", "servers"] : ["play", "maps", "bots", "players"]);
+/** The phone's (and the overlay's) bottom bar: the same four tabs for everyone, named like the
+ *  desktop hubs (Play, Career, Host), so a tab never moves; the rest is under More. */
+const TABBAR: Section[] = ["play", "career", "players", "servers"];
 
 /** What's in progress anywhere in the app, so it's visible from any page. `phone`: the
  *  slim line along the bottom of the top bar on phones (the bar itself has no room for it
@@ -1119,6 +1090,9 @@ function srvUptime(s: number) {
  *  open server with a way back. */
 function Where({ server, game, listing, onBack }: { server: ServerInfo | null; game: string | null; listing?: boolean; onBack: () => void }) {
   const { t } = useT("nav");
+  const hub = hubOf(useCurrentPage());
+  const aboutGame = !hub || hub === "play" || hub === "host";
+  const backShown = useBackPillShown();
   if (server) {
     return (
       <div className="where away">
@@ -1140,13 +1114,40 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
       </div>
     );
   }
+  // "Your game" is for Play and Host pages: Career, Create, Library and Community aren't about it
+  // (the bar stays there only for a Back to pill)
+  if (!aboutGame) return backShown ? <div className="where"><BackPill /></div> : null;
   return (
     <div className="where">
       <Icon name="play" size={16} />
       <span className="where-text" title={game ? `${t("where.yourGame")} · ${game}` : t("where.yourGame")}>
         {t("where.yourGame")}{game && <> · <b>{game}</b></>}
       </span>
+      <BackPill />
     </div>
+  );
+}
+
+/** "‹ Back to Career": a cross-link brought you here (hubs.ts crossGo). */
+function useBackPillShown() {
+  const from = useOrigin((s) => s.from);
+  const section = useNav((s) => s.section);
+  // (Play says "You came from Weapon Studio" with Edit in, in its own banner)
+  return !!from && !!from.label && !(section === "play" && from.key.startsWith("tools:"));
+}
+
+function BackPill() {
+  const { t } = useT("nav");
+  const from = useOrigin((s) => s.from);
+  const ask = useConfirm();
+  if (!useBackPillShown() || !from) return null;
+  return (
+    <button type="button" className="back-pill" onClick={() => void openPage(from.key, ask)}>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M15 6l-6 6 6 6" />
+      </svg>
+      {t("backTo", { page: from.label })}
+    </button>
   );
 }
 

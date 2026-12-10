@@ -106,7 +106,7 @@ test("Open main menu, and the line's links", async ({ page }) => {
   await expect.poll(launched).toEqual([{ menu: true }]);
   await page.getByRole("button", { name: "Voice: on, hold C" }).click();
   await expect(page.getByRole("tab", { name: "AI & voice" })).toHaveAttribute("aria-selected", "true");
-  await page.locator("aside").getByRole("button", { name: "Play", exact: true }).click();
+  await page.locator("aside").getByRole("button", { name: "Quick play", exact: true }).click();
   await page.locator(".bot-talk").getByRole("button", { name: "Bots", exact: true }).click();
   await expect(page.getByRole("tab", { name: "Bots", exact: true })).toHaveAttribute("aria-selected", "true");
 });

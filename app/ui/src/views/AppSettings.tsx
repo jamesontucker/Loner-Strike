@@ -7,6 +7,7 @@ import { ON_THIS_COMPUTER } from "../api";
 import { gameTitle } from "../games";
 import { queryClient, reloadScan, useServers, waitForSetupJob } from "../queries";
 import { useNav, type Section } from "../store";
+import { OverlaySettingsSection } from "./overlay/OverlaySettings";
 import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
@@ -84,9 +85,11 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const updatesRef = useRef<HTMLElement>(null);
   const gameRef = useRef<HTMLElement>(null);
   const setupRef = useRef<HTMLElement>(null);
+  const overlayRef = useRef<HTMLElement>(null);
+  const phoneRef = useRef<HTMLElement>(null);
   const [lit, setLit] = useState<string | null>(null);
   useEffect(() => {
-    const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : null;
+    const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : focus === "overlay" ? overlayRef : focus === "phone" ? phoneRef : null;
     if (!ref) return;
     useNav.getState().clearFocus();
     ref.current?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -263,11 +266,33 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     </section>
   );
 
+  // (a part of this page: scrolled to and lit up, as from a link elsewhere)
+  const goPart = (part: string) => useNav.getState().go("settings", part);
+  // "On this page": the page is long; each part a click away
+  const parts: [string, string, boolean?][] = [
+    ["updates", t("updates.title")],
+    ["overlay", t("overlay.title"), true],
+    ["phone", t("phone.title")],
+    ["game", t("game.title")],
+    ["setup", t("setup.title")],
+  ];
   return (
     <div className="stack narrow app-settings">
+      <nav className="settings-jump chips" aria-label={t("jump.label")}>
+        {parts.map(([id, label, isNew]) => (
+          <button key={id} type="button" className="chip" onClick={() => goPart(id)}>
+            {label}
+            {isNew && <span className="chip-new">{t("jump.new")}</span>}
+          </button>
+        ))}
+      </nav>
       {updates}
 
-      <section>
+      <section ref={overlayRef} className={litClass("overlay")} id="settings-overlay">
+        <OverlaySettingsSection onPhone={() => goPart("phone")} />
+      </section>
+
+      <section ref={phoneRef} className={litClass("phone")}>
         <SectionHead docs="phone" title={t("phone.title")} note={t("phone.note")} />
         {ON_THIS_COMPUTER ? (
           <div className="panel phone">

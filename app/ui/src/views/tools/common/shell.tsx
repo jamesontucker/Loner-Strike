@@ -20,7 +20,7 @@ import { useToolPage } from "../../../stores/toolPage";
 import { useTools } from "../../../stores/tools";
 import { useConfirm } from "../../../ui";
 import type { Vec3 } from "../viewer/coords";
-import { TOOLS } from "../registry";
+import { CREATE_GROUPS, TOOLS } from "../registry";
 import { currentAddress, lastAddress, parseAddress, subscribeAddress } from "./address";
 import "./shell.css";
 import { tr, useLang, type Vars } from "../../../i18n";
@@ -345,9 +345,10 @@ function useTrail(): Crumb[] {
   const lang = useLang((s) => s.lang);
   return useMemo(() => {
     const entry = TOOLS.find((t) => t.id === tool);
-    if (!entry) return [{ label: tx("tools") }];
+    if (!entry) return [{ label: tr("nav:hub.create") }];
+    // (2.0: Create's tools start at its overview; the Library's and Community's at themselves)
     const trail: Crumb[] = [
-      { label: tx("tools"), address: "overview", title: tx("tool") },
+      ...(CREATE_GROUPS.includes(entry.group) ? [{ label: tr("nav:hub.create"), address: "overview", title: tx("tool") }] : []),
       { label: entry.label, address: tool, title: tx("backStart", { label: entry.label }) },
     ];
     if (reported) trail.push(...reported);
@@ -381,15 +382,17 @@ export function Breadcrumbs() {
   if (trail.length < 2) return null;
   // (a tool names what's open in it, a class or a weapon, without a page of its own for it: the tool's
   // crumb is then where you are already. Back is the next one up, and that crumb does what Back does.)
-  const back = () => goBack([...trail].reverse().find((c) => c.address && c.address !== here())?.address ?? null, ask);
+  const backTo = [...trail].reverse().find((c) => c.address && c.address !== here())?.address ?? null;
+  const back = () => goBack(backTo, ask);
   return (
     <nav className="tools-crumbs" aria-label={tx("whereTools")}>
-      <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY: backKey() })} aria-label={tx("back")} onClick={back}>
+      {/* (no Back when there's nowhere up the trail to go: a hub's own page, Community › Browse) */}
+      {(backTo || (toolsEntry()?.depth ?? 0) > 0) && <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY: backKey() })} aria-label={tx("back")} onClick={back}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 6l-6 6 6 6" />
         </svg>
         {tx("back")}
-      </button>
+      </button>}
       <ol>
         {trail.map((c, i) => (
           <li key={i}>
@@ -481,13 +484,14 @@ export function FocusButton() {
 
 /** In focus mode: the way back, in a slim bar of its own above the tool (in the page's flow, so
  *  it never sits on a tool's buttons; it used to float in the bottom-right corner over them). */
-export function FocusPill({ label }: { label?: string }): ReactNode {
+export function FocusPill({ label, actions }: { label?: string; /** (a studio's Test in Play: the header is hidden in focus) */ actions?: ReactNode }): ReactNode {
   const focus = useShell((s) => s.focus);
   const tool = useToolPage((s) => s.tool);
   if (!focus || !tool) return null;
   return (
     <div className="tools-focus-bar">
       <span className="tools-focus-bar-name">{label}</span>
+      {actions && <span className="tools-focus-bar-actions">{actions}</span>}
       <button type="button" className="tools-focus-pill" title={tx("showAppAroundTool", { FOCUS_KEY: focusKey() })} onClick={() => toggleFocus(false)}>
         <FocusIcon on />
         {tx("exitFocus")} <kbd>{focusKey()}</kbd>

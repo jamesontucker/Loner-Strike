@@ -1,0 +1,341 @@
+// UX pass 4 (ux4-120): a server's page in five sections (serverSections.ts, SectionBar.tsx), your
+// game as the first row of Host's list with its own sectioned page (YourGame.tsx), Settings ›
+// Overlay as the overlay settings' one home, and Bots as bot count's. Every old way in still
+// works: tab ids, older tab names, page ids, "servers@<id>:<tab>", the Go menu, Jump to.
+// The app's own page with the whole fake app behind it (fake-app/fake-api.ts, the same answers
+// `npm run fake:app` gives):   npx playwright test -c tests/bots.config.ts server-sections
+// LS_SHOTS=<folder> also saves pictures.
+import { expect, test, type Page } from "@playwright/test";
+import { answer, resetFake } from "./fake-app/fake-api";
+
+const MOD = process.platform === "darwin" ? "Meta" : "Control";
+type Post = [string, Record<string, unknown> | null];
+
+async function app(page: Page, section = "play", o: { saved?: Record<string, string>; /** your game not hosting */ idle?: boolean } = {}) {
+  resetFake();
+  const errors: string[] = [];
+  const posts: Post[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/thumb/**", (r) => r.fulfill({ status: 404 }));
+  await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
+    const req = r.request();
+    const url = new URL(req.url());
+    const post = req.method() === "POST";
+    const body = post ? (req.postDataJSON() as Record<string, unknown> | null) : null;
+    if (post) posts.push([url.pathname, body]);
+    const target = (await req.headerValue("x-target")) || null;
+    if (o.idle && url.pathname === "/api/state" && (!target || target === "local")) return r.fulfill({ json: { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: false } });
+    return r.fulfill({ json: answer(url.pathname, post, body, target === "local" ? null : target) ?? {} });
+  });
+  await page.addInitScript(([s, saved]) => {
+    if (sessionStorage.getItem("ls-test-init")) return;
+    sessionStorage.setItem("ls-test-init", "1");
+    localStorage.setItem("ls.section", s);
+    localStorage.setItem("ls-seen-version", "2.0.0");
+    localStorage.setItem("ls.navMoved", "done");
+    for (const [k, v] of Object.entries(saved)) localStorage.setItem(k, v);
+  }, [section, o.saved ?? {}] as const);
+  await page.goto("/");
+  await expect(page.locator(".shell")).toBeVisible();
+  return { errors, posts };
+}
+const side = (page: Page) => page.locator("aside");
+const bar = (page: Page) => page.locator(".sec-bar");
+const tabs = (page: Page) => page.locator(".sec-tabs");
+const section = (page: Page, name: string) => bar(page).locator(".sec-btn", { hasText: name });
+/** Goes to a page as the app's own code does (hubs.ts openPage: links, Jump to, the Go menu). */
+const openPage = (page: Page, key: string) => page.evaluate((k) => import("/src/hubs.ts").then((m) => m.openPage(k, null)), key);
+const openServerTab = (page: Page, tab: string) => page.evaluate((t) => import("/src/store.ts").then((m) => m.useNav.getState().openServerTab(t as never)), tab);
+async function openServer(page: Page, name: string) {
+  const host = side(page).locator(".hub-head", { hasText: "Host" });
+  if (!(await side(page).locator(".side-server").first().isVisible().catch(() => false))) await host.click();
+  await side(page).locator(".side-server", { hasText: name }).click();
+  await expect(page.locator(".server-title")).toContainText(name);
+}
+async function shot(page: Page, name: string) {
+  if (!process.env.LS_SHOTS) return;
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${process.env.LS_SHOTS}/ux4-${name}-${page.viewportSize()!.width}.png` });
+}
+
+// every tab of today's page, by section (the "where each tab went" table)
+const PLACED: [string, string[]][] = [
+  ["Overview", ["Overview", "Health", "Who can join"]],
+  ["Game", ["Modes", "Rotation & extras", "Rules", "Bots", "AI & voice", "Effects", "Add-ons"]],
+  ["Players", ["Players", "Moderation", "Admins", "Stats", "Welcome page"]],
+  ["Library", ["Maps", "Mods", "Skins & models", "Sounds", "Get maps & more", "Community content"]],
+  ["Advanced", ["Spectators & demos", "Shared control", "Website, downloads & Discord"]],
+];
+
+test("a server's page: five sections, each with its tabs; all 24 of today's tabs are there and open", async ({ page }) => {
+  const { errors } = await app(page);
+  // (the Linux server has every tab, Website, downloads & Discord included)
+  await openServer(page, "Surf EU");
+  await expect(bar(page).locator(".sec-btn .sec-name")).toHaveText(PLACED.map(([s]) => s));
+  let n = 0;
+  for (const [sec, names] of PLACED) {
+    await section(page, sec).click();
+    await expect(section(page, sec)).toHaveAttribute("aria-current", "true");
+    await expect(tabs(page).getByRole("tab")).toHaveText(names);
+    for (const name of names) {
+      const tab = tabs(page).getByRole("tab", { name, exact: true });
+      await tab.click();
+      await expect(tab).toHaveAttribute("aria-selected", "true");
+      // its own page opened, without a crash
+      await page.waitForTimeout(150);
+      expect(errors, `${sec} › ${name}`).toEqual([]);
+      n++;
+    }
+  }
+  expect(n).toBe(24);
+  expect(errors).toEqual([]);
+});
+
+test("a section reopens on the tab you last had open there; the server page opens where you were", async ({ page }) => {
+  const { errors } = await app(page);
+  await openServer(page, "Dust2 only");
+  await expect(section(page, "Overview")).toHaveAttribute("aria-current", "true");
+  await section(page, "Players").click();
+  await expect(tabs(page).getByRole("tab", { name: "Players", exact: true })).toHaveAttribute("aria-selected", "true");
+  await tabs(page).getByRole("tab", { name: /^Moderation/ }).click();
+  await section(page, "Game").click();
+  await expect(tabs(page).getByRole("tab", { name: "Modes" })).toHaveAttribute("aria-selected", "true");
+  await section(page, "Players").click();
+  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  // another server opens on the same tab, as before
+  await openServer(page, "Zombie night");
+  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  expect(errors).toEqual([]);
+});
+
+test("what needs a look is counted on its tab and its section: reports (Moderation), updates (Health)", async ({ page }) => {
+  await app(page);
+  await openServer(page, "Dust2 only");
+  await expect(section(page, "Players").locator(".attn")).toHaveText("2");
+  await expect(section(page, "Overview").locator(".attn")).toHaveText("2");
+  await expect(tabs(page).getByRole("tab", { name: /^Health/ }).locator(".attn")).toHaveText("2");
+  await section(page, "Players").click();
+  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ }).locator(".attn")).toHaveText("2");
+  await shot(page, "server-players");
+});
+
+test("old ways in: tab ids, older tab names and section names, servers@<id>:<tab>, Jump to", async ({ page }) => {
+  const { errors } = await app(page);
+  await openServer(page, "Dust2 only");
+  const selected = tabs(page).locator('[aria-selected="true"]');
+  // a tab by its id (links on other tabs, the phone's Players button)
+  await openServerTab(page, "welcome");
+  await expect(selected).toHaveText("Welcome page");
+  await expect(section(page, "Players")).toHaveAttribute("aria-current", "true");
+  // older names redirect: community → Moderation, friends → Who can join, voice/chatty → AI & voice
+  for (const [old, now] of [["community", /^Moderation/], ["friends", /^Who can join/], ["voice", /^AI & voice/], ["chatty", /^AI & voice/], ["aiConversation", /^AI & voice/], ["getMore", /^Get maps & more/]] as const) {
+    await openServerTab(page, old);
+    await expect(selected).toHaveText(now);
+  }
+  // a section's name opens its first tab
+  await openServerTab(page, "advanced");
+  await expect(selected).toHaveText("Spectators & demos");
+  // a deep link from anywhere: servers@<id>:<tab>
+  await openPage(page, "play");
+  await expect(page.locator(".server-title")).toHaveCount(0);
+  await openPage(page, "servers@s1:stats");
+  await expect(page.locator(".server-title")).toContainText("Dust2 only");
+  await expect(selected).toHaveText("Stats");
+  await openPage(page, "servers@s2");
+  await expect(page.locator(".server-title")).toContainText("Zombie night");
+  // Jump to finds the open server's tabs
+  await page.keyboard.press(`${MOD}+k`);
+  await page.getByRole("combobox", { name: "Jump to" }).fill("rotation");
+  await page.locator(".jump-palette [role=option]", { hasText: "Rotation & extras" }).filter({ hasText: "Zombie night" }).click();
+  await expect(selected).toHaveText("Rotation & extras");
+  await expect(section(page, "Game")).toHaveAttribute("aria-current", "true");
+  // the strip's "Update waiting" pill still opens Health
+  await openServer(page, "Dust2 only");
+  await page.locator(".strip-pill-btn", { hasText: "Update waiting" }).click();
+  await expect(selected).toHaveText(/^Health/);
+  expect(errors).toEqual([]);
+});
+
+test("a server shared with you: every section shows, tabs not for your role are dimmed and say whose", async ({ page }) => {
+  const { errors } = await app(page);
+  await openServer(page, "Pals' pub");
+  // a moderator starts on Players
+  await expect(section(page, "Players")).toHaveAttribute("aria-current", "true");
+  await expect(tabs(page).getByRole("tab", { name: /^Admins/ })).toHaveAttribute("aria-disabled", "true");
+  await section(page, "Game").click();
+  await expect(section(page, "Game")).toHaveClass(/locked/);
+  await expect(tabs(page).getByRole("tab").first()).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByText("Only the server's owner")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("keyboard: arrows move along the sections and the tabs", async ({ page }) => {
+  await app(page);
+  await openServer(page, "Dust2 only");
+  await section(page, "Overview").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(section(page, "Game")).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(section(page, "Advanced")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(section(page, "Advanced")).toHaveAttribute("aria-current", "true");
+});
+
+test("Your game is the first row of Host's list; its page has Overview, Game, Players and Library", async ({ page }) => {
+  const { errors } = await app(page, "servers");
+  const rows = side(page).locator(".side-server");
+  await expect(rows.nth(0)).toContainText("All servers");
+  await expect(rows.nth(1)).toContainText("Your game");
+  // the four people rows are gone from the sidebar (they're tabs of Your game now)
+  await expect(side(page).getByRole("button", { name: "Moderation" })).toHaveCount(0);
+  await expect(side(page).locator(".nav-subgroup", { hasText: "Your game" })).toHaveCount(0);
+  await rows.nth(1).click();
+  await expect(page.locator(".server-title")).toHaveText("Your game");
+  await expect(rows.nth(1)).toHaveAttribute("aria-current", "page");
+  await expect(bar(page).locator(".sec-name")).toHaveText(["Overview", "Game", "Players", "Library"]);
+  await expect(page.locator(".yg-card").first()).toContainText("Hosting now");
+  await shot(page, "your-game-overview");
+  // Game: links to the Play pages, each with a way back
+  await section(page, "Game").click();
+  await expect(page.locator(".yg-link b")).toHaveText(["Quick play", "Bots", "Rules", "Effects", "Add-ons", "Rotation & extras", "Play with friends"]);
+  await page.locator(".yg-link", { hasText: "Rules" }).click();
+  await expect(page.getByRole("heading", { name: "Rules", level: 2 })).toBeVisible();
+  await page.getByRole("button", { name: "Back to Your game" }).click();
+  await expect(section(page, "Game")).toHaveAttribute("aria-current", "true");
+  // Players: who's on, then the four people pages
+  await section(page, "Players").click();
+  await expect(tabs(page).getByRole("tab")).toHaveText(["Players", /^Moderation/, "Admins", "Stats", "Welcome page"]);
+  await tabs(page).getByRole("tab", { name: /^Moderation/ }).click();
+  await expect(page.locator(".server-title")).toHaveText("Your game");
+  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  await shot(page, "your-game-moderation");
+  // Back goes back a tab (each is its own page, as before)
+  await tabs(page).getByRole("tab", { name: "Stats" }).click();
+  await page.goBack();
+  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  // Library: links, with the mods update count
+  await section(page, "Library").click();
+  await expect(page.locator(".yg-link", { hasText: "Mods" }).locator(".attn")).toHaveText("1");
+  expect(errors).toEqual([]);
+});
+
+test("old page ids open your game's tabs: saved place, the Go menu, Jump to, ⌘3", async ({ page }) => {
+  // an app left on 1.1's Moderation id ("community")
+  const { errors } = await app(page, "community");
+  await expect(page.locator(".server-title")).toHaveText("Your game");
+  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  // the macOS Go menu's items
+  for (const [id, tab] of [["stats", "Stats"], ["admins", "Admins"], ["welcome", "Welcome page"], ["moderation", /^Moderation/]] as const) {
+    await page.evaluate((d) => window.dispatchEvent(new CustomEvent("ls-menu", { detail: `section:${d}` })), id);
+    await expect(tabs(page).getByRole("tab", { name: tab })).toHaveAttribute("aria-selected", "true");
+  }
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("ls-menu", { detail: "section:yourgame" })));
+  await expect(page.locator(".server-title")).toHaveText("Your game");
+  // Jump to: "Moderation (your game)"
+  await openPage(page, "play");
+  await page.keyboard.press(`${MOD}+k`);
+  await page.getByRole("combobox", { name: "Jump to" }).fill("welcome");
+  await page.locator(".jump-palette [role=option]", { hasText: "Welcome page (your game)" }).click();
+  await expect(tabs(page).getByRole("tab", { name: "Welcome page" })).toHaveAttribute("aria-selected", "true");
+  // ⌘3 (Host) reopens it, the hub's last page
+  await openPage(page, "play");
+  await page.keyboard.press(`${MOD}+3`);
+  await expect(tabs(page).getByRole("tab", { name: "Welcome page" })).toHaveAttribute("aria-selected", "true");
+  // yourgame:<section> opens a section
+  await openPage(page, "yourgame:library");
+  await expect(section(page, "Library")).toHaveAttribute("aria-current", "true");
+  expect(errors).toEqual([]);
+});
+
+test("Settings › Overlay is the overlay settings' home; Career › Overlay shows them with a link there", async ({ page }) => {
+  const { errors, posts } = await app(page, "settings");
+  const ov = page.locator("#settings-overlay");
+  await expect(ov.getByRole("heading", { name: "Overlay" })).toBeVisible();
+  const borderless = ov.getByRole("switch", { name: "Start the game as a borderless window" });
+  await expect(borderless).toHaveAttribute("aria-checked", "false");
+  await borderless.click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay/settings")?.[1]).toEqual({ borderless: true });
+  await expect(borderless).toHaveAttribute("aria-checked", "true");
+  await expect(ov.getByRole("switch", { name: "Loner-Strike menu key in the game" })).toHaveAttribute("aria-checked", "true");
+  await expect(ov).toContainText("The overlay on your phone, with the QR code: on");
+  await ov.getByRole("button", { name: "Open the overlay" }).click();
+  await expect.poll(() => posts.some(([p]) => p === "/api/app/overlay")).toBe(true);
+  await shot(page, "settings-overlay");
+  // the phone page's switch is Settings › Phone's
+  await ov.getByRole("button", { name: "Settings › Phone →" }).click();
+  await expect(page.locator(".settings-lit")).toContainText("Use on your phone");
+  // the "On this page" row
+  await page.locator(".settings-jump").getByRole("button", { name: /Overlay/ }).click();
+  await expect(page.locator(".settings-lit")).toContainText("Overlay");
+  // What it looks like → Career › Overlay, which shows the values and links back
+  await ov.getByRole("button", { name: "Career › Overlay →" }).click();
+  const line = page.locator(".ovsetline");
+  await expect(line).toContainText("Borderless window on · menu key on · phone page on");
+  await expect(page.locator(".ovs .ck")).toHaveCount(0);
+  await line.getByRole("button", { name: "Change in Settings › Overlay →" }).click();
+  await expect(page.locator(".settings-lit")).toContainText("Overlay");
+  await expect(page.getByRole("button", { name: "Back to Career" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("bot count: Bots is its home; Quick play and the overlay say they're the same, and when it applies", async ({ page }) => {
+  // (Quick play's start form: your game not hosting)
+  const { errors, posts } = await app(page, "play", { idle: true });
+  const note = page.locator(".same-as");
+  await expect(note).toContainText("Same as Bots");
+  await expect(note).toContainText("changes apply when you start a game");
+  await page.getByRole("group", { name: "Bots" }).getByRole("button", { name: "5", exact: true }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/app/saved-settings/bots")?.[1]).toEqual({ bots: 5 });
+  await note.getByRole("button", { name: "Bots" }).click();
+  await expect(page.getByRole("heading", { name: "Bots", level: 2 })).toBeVisible();
+  // the Bots page has the same count
+  await expect(page.locator("#botCount")).toHaveValue("5");
+  expect(errors).toEqual([]);
+});
+
+test("phone: the sections scroll sideways, the tabs wrap, nothing is wider than the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 440, height: 900 });
+  const { errors } = await app(page);
+  await openPage(page, "servers@s3");
+  await expect(page.locator(".server-title")).toContainText("Surf EU");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const b = await bar(page).boundingBox();
+  expect(b!.width).toBeLessThanOrEqual(440);
+  await section(page, "Advanced").click();
+  await expect(section(page, "Advanced")).toBeInViewport();
+  await section(page, "Library").click();
+  await expect(tabs(page).getByRole("tab")).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await shot(page, "server-phone");
+  expect(errors).toEqual([]);
+});
+
+test("a new server's Overview: next steps, ticked from what it has, each a link to its tab; gone once all are done", async ({ page }) => {
+  const { errors } = await app(page);
+  await openServer(page, "My first server");
+  const card = page.locator(".next-steps");
+  await expect(card.getByRole("heading", { name: "Next steps for a new server" })).toBeVisible();
+  await expect(card).toContainText("4 of 4 left");
+  await expect(card.getByRole("button")).toHaveText(["Pick its mode →", "Set its map rotation →", "Decide who can join →", "Add an admin →"]);
+  await shot(page, "next-steps");
+  for (const [step, tab, sec] of [["Set its map rotation →", "Rotation & extras", "Game"], ["Decide who can join →", "Who can join", "Overview"], ["Add an admin →", "Admins", "Players"]] as const) {
+    await section(page, "Overview").click();
+    await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+    await card.getByRole("button", { name: step }).click();
+    await expect(tabs(page).locator('[aria-selected="true"]')).toHaveText(tab);
+    await expect(section(page, sec)).toHaveAttribute("aria-current", "true");
+  }
+  // one left: the rest are ticked, not links
+  await openServer(page, "Zombie night");
+  await section(page, "Overview").click();
+  await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+  await expect(card).toContainText("1 of 4 left");
+  await expect(card.getByRole("button")).toHaveText(["Add an admin →"]);
+  await expect(card.locator("li.done")).toHaveCount(3);
+  // all done: no card
+  await openServer(page, "Dust2 only");
+  await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+  await expect(page.locator(".server-title")).toContainText("Dust2 only");
+  await expect(card).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

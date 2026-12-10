@@ -1,10 +1,14 @@
 // P5: the command palette (Ctrl+K / Ctrl+Shift+P: every command, with its key, plus the
 // map's entities by name), the keys cheat sheet (?) and the key editor (Hammer-style and
-// TrenchBroom-style key sets, or your own).
+// TrenchBroom-style key sets, or your own). 2.0: ⌘K is the app's Jump to everywhere else; here
+// the editor's commands stay first, and the app's pages come after under "Go to", only once a
+// page's name is being typed (HubNav.tsx pagesNamed).
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTools } from "../../../stores/tools";
-import { Sheet } from "../../../ui";
+import { afterSheetBack, Sheet, useConfirm } from "../../../ui";
+import { openPage, type PageDef } from "../../../hubs";
+import { jumpLabel, pageNote, pagesNamed } from "../../../HubNav";
 import { commands, frame, menuName, selectIds, type Command, type Menu } from "./commands";
 import { setLayout } from "./panes";
 import { useP5 } from "./p5store";
@@ -15,7 +19,7 @@ import { tr } from "../../../i18n";
 
 const MENUS: Menu[] = ["File", "Edit", "Brush", "View", "Select", "Tools", "Map", "Help"];
 
-type Item = { kind: "cmd"; c: Command } | { kind: "ent"; id: number; label: string; note: string };
+type Item = { kind: "cmd"; c: Command } | { kind: "ent"; id: number; label: string; note: string } | { kind: "page"; p: PageDef };
 
 function words(q: string) {
   return q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -46,6 +50,8 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         .map((e): Item => ({ kind: "ent", id: e.id, label: keyOf(e.keys, "targetname") ? tr("editor:iOPanel.entityNamed", { classname: e.classname, name: keyOf(e.keys, "targetname") }) : e.classname, note: tr("editor:commandPalette.entityNumber", { id: e.id }) }));
       out.push(...ents);
     }
+    // the app's pages last ("Go to"), and only for a page's name
+    out.push(...pagesNamed(q).map((p): Item => ({ kind: "page", p })));
     return out;
   }, [q, all, doc]);
   useEffect(() => setAt(0), [q]);
@@ -53,9 +59,13 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
     list.current?.querySelector<HTMLElement>(`[data-i="${at}"]`)?.scrollIntoView({ block: "nearest" });
   }, [at]);
 
+  const ask = useConfirm();
   const go = (it: Item | undefined) => {
     if (!it) return;
-    if (it.kind === "cmd") {
+    if (it.kind === "page") {
+      onClose();
+      void afterSheetBack().then(() => openPage(it.p.key, ask));
+    } else if (it.kind === "cmd") {
       if (it.c.when && !it.c.when()) return;
       onClose();
       void it.c.run();
@@ -95,6 +105,22 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       <ul className="ed-palette-list" ref={list} role="listbox" aria-label={tr("editor:commandPalette.commands")}>
         {items.length === 0 && <li className="muted ed-palette-empty">{tr("editor:commandPalette.nothingMatches", { search: q })}</li>}
         {items.map((it, i) => {
+          if (it.kind === "page") {
+            return [
+              items[i - 1]?.kind !== "page" && <li key="go-to" className="ed-palette-head" role="presentation">{tr("nav:jump.goTo")}</li>,
+              <li key={`p:${it.p.key}`} data-i={i} role="option" aria-selected={i === at}>
+                <button type="button" className={i === at ? "on" : undefined} onPointerMove={() => setAt(i)} onClick={() => go(it)}>
+                  <span className="ed-palette-label">
+                    {jumpLabel(it.p)}
+                    <span className="muted small-note"> · {it.p.desc()}</span>
+                  </span>
+                  <span className="ed-palette-side">
+                    <span className="muted small-note">{pageNote(it.p)}</span>
+                  </span>
+                </button>
+              </li>,
+            ];
+          }
           const off = it.kind === "cmd" && it.c.when ? !it.c.when() : false;
           const k = it.kind === "cmd" ? keysOf(it.c.id)[0] : undefined;
           return (

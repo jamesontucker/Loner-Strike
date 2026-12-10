@@ -2,6 +2,7 @@
 // aliens, wildlife, turrets, bosses), edited with real controls instead of in creatures.ini;
 // the wave mixes modes use; and "apply to game" / "spawn one" on the player's running map.
 
+import { StudioPlayAction } from "../../../stores/studioPlay";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useDirty, useDirtyStore, useNav, useSaveOnQuit } from "../../../store";
@@ -12,7 +13,7 @@ import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { errorText, useBusy } from "../common/api";
+import { errorText, post, useBusy } from "../common/api";
 import { matches, searchWords } from "../common/search";
 import { useReportAddress } from "../common/address";
 import { useLeaveFor, useToolCrumbs, useToolSteps } from "../common/shell";
@@ -23,7 +24,7 @@ import { WavesTab } from "./WavesTab";
 import { CATEGORY_WORDS, KIND_WORDS, TEMPLATE_WORDS, typeSummary } from "./words";
 import { shownAs } from "../../../gameText";
 import "./creatures.css";
-import { serverText, tr, Trans, type Vars } from "../../../i18n";
+import { gameLanguage, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { ShareButton } from "../../../share/ShareButton";
 import { creatureCard } from "../../../share/creations";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
@@ -55,6 +56,8 @@ export default function Creatures() {
   const { working, run } = useBusy();
   const status = useQuery({ queryKey: ["tools", "creatures"], queryFn: ({ signal }) => creatureStatus(signal) });
   const live = useQuery({ queryKey: ["tools", "creatures", "live"], queryFn: ({ signal }) => liveStatus(signal), refetchOnWindowFocus: true, staleTime: 5_000 });
+  // (Test in Play starts a mode or map that uses the open type: the same list as "Used by")
+  const users = useQuery({ queryKey: ["tools", "creatures", "used-by"], queryFn: ({ signal }) => usedBy(signal), staleTime: 30_000 });
   const leaveFor = useLeaveFor();
   const [tab, setTab] = useState<Tab>(useToolArg() === WAVES ? "waves" : "types");
   const [types, setTypes] = useState<Creature[] | null>(null);
@@ -232,20 +235,39 @@ export default function Creatures() {
         reset(r.status);
       }
     });
-  const apply = () =>
+  /** Test in Play (the header's button, this studio's one way to play): with creatures in the
+   *  running game, saves what's left, applies it and puts one in front of you; otherwise starts a
+   *  mode (or map) that uses it, saved first (the game restarts if it's open, after asking). */
+  const playName = t?.name ?? inst?.name ?? placedType?.name ?? "";
+  const playUsers = users.data?.usedBy?.[playName] ?? users.data?.usedBy?.[playName.toLowerCase()] ?? [];
+  const playIn = playUsers.find((u) => u.kind === "mode" || u.kind === "waves") ?? playUsers.find((u) => u.kind === "map");
+  const testInPlay = () =>
     run(tx("applying"), async () => {
       if (dirty) {
-        const r = await saveTypes(types);
+        const r = await saveTypes(types ?? []);
         if (r.error) return toast(serverText(r), true);
         if (r.status) {
           qc.setQueryData(["tools", "creatures"], r.status);
           reset(r.status);
         }
       }
-      const r = await applyLive();
-      if (r.error) toast(serverText(r), true);
-      else toast(r.message ? serverText(r, "message") : tx("applied"));
-      void live.refetch();
+      const now = (await live.refetch()).data;
+      if (now?.creatures) {
+        const r = await applyLive();
+        if (r.error) return toast(serverText(r), true);
+        if (t) {
+          const s2 = await spawnOne(t.name, calm);
+          if (s2.error) return toast(serverText(s2), true);
+          toast(s2.message ? serverText(s2, "message") : tx("spawned"));
+        } else toast(r.message ? serverText(r, "message") : tx("applied"));
+        void live.refetch();
+        return;
+      }
+      if (!playIn) return;
+      if (now?.running && !(await ask(tr("classes:play.restartNote"), { ok: tr("classes:play.restart") }))) return;
+      const r = await post<{ ok?: boolean }>("/api/app/launch", { ...(playIn.kind === "map" ? { map: playIn.id } : { mode: playIn.id }), lang: gameLanguage(), ...(now?.running ? { restart: true } : {}) });
+      if (r.error) return toast(serverText(r), true);
+      toast(tx("playStarting", { name: playIn.name }));
     });
   const spawn = () =>
     run(tx("spawning"), async () => {
@@ -287,8 +309,22 @@ export default function Creatures() {
     requestAnimationFrame(() => ul.querySelector<HTMLButtonElement>(`[data-i="${next}"]`)?.focus());
   };
 
+  const playReason = !playName
+    ? tr("nav:crossLink.testInPlayNoCreature")
+    : errors.length
+      ? serverText(errors[0], "text")
+      : live.data?.creatures
+        ? undefined
+        : playIn
+          ? undefined
+          : users.isPending
+            ? tx("looking")
+            : tx("playNoUser", { name: playName });
+  const playAction = { run: () => void testInPlay(), reason: playReason, busy: working === tx("applying"), busyLabel: tx("applying"), info: live.data?.creatures ? tx("playLive") : playIn ? tx("playIn", { name: playIn.name }) : undefined };
+
   return (
     <div className="cs tl-page">
+      <StudioPlayAction tool="creatures" play={playAction} />
       <DraftBanner<{ game?: string; types?: Creature[] }>
         tool="creatures"
         hidden={dirty}
@@ -518,7 +554,6 @@ export default function Creatures() {
           where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
           save={{ onClick: save }}
           undo={() => reset(st)}
-          actions={[{ label: dirty ? tx("saveApplyGame") : tx("applyGame"), busyLabel: tx("applying"), onClick: apply, disabled: errors.length > 0 || !live.data?.creatures, title: live.data?.creatures ? undefined : liveText }]}
           reset={{ tool: "creatures", match: ["addons/amxmodx/configs/gamemodes/creatures.ini"] }}
         >
           {errors.length > 1 && (

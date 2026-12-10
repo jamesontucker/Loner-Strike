@@ -28,7 +28,9 @@ test("a second server on a machine you already have gets its own port", async ({
     await r.fulfill({ json: { error: "stop here" } });
   });
   await page.goto("/");
-  await page.locator(".side-server.add").click({ timeout: 30_000 });
+  // (2.0: New server is in the Host hub, under your servers)
+  await page.locator("aside .hub-head", { hasText: "Host" }).click({ timeout: 30_000 });
+  await page.locator(".side-server.add").click();
   const sheet = page.locator(".new-server");
   await sheet.getByRole("button", { name: "A Linux server (VPS)" }).click();
 

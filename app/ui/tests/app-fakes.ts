@@ -12,6 +12,7 @@ const SETTINGS = [
   set("gm_trail", "Plan trail", "0 1", "Off|On", "1"),
   set("bot_defer_to_human", "Bots let you lead", "0 1", "Off On", "0"),
   set("gm_voice_heard", "Show what voice heard", "0 1", "Off On", "0"),
+  set("gm_memory", "Bots remember you", "1 0", "On Off", "1"),
   set("gm_clans", "Clans", "0 1", "Off On", "0"),
 ];
 export const MODES = ["classic Classic", "csdm Deathmatch", "gungame Gun Game", "hns Hide and Seek", "jailbreak Jailbreak", "surf Surf", "zombie Zombie Plague"].map((m) => ({ id: m.split(" ")[0], name: m.slice(m.indexOf(" ") + 1), desc: "Bomb and hostage maps, the way it's always been.", flags: "", own: false }));
@@ -34,7 +35,7 @@ export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; phone?: boolean; query?: string; players?: object[]; answers?: Record<string, unknown> };
+export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; phone?: boolean; query?: string; /** 2.0: show the one-time "the menu moved" note (a 1.1 user) */ movedNote?: boolean; players?: object[]; answers?: Record<string, unknown> };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -85,10 +86,11 @@ export async function open(page: Page, fake: Fake = {}) {
     };
     return r.fulfill({ json: answer[path] ?? {} });
   });
-  await page.addInitScript((section) => {
+  await page.addInitScript(([section, moved]) => {
     localStorage.setItem("ls.section", section);
     localStorage.setItem("ls-seen-version", "1.2.0");
-  }, fake.section ?? "bots");
+    if (!moved && !localStorage.getItem("ls.navMoved")) localStorage.setItem("ls.navMoved", "done");
+  }, [fake.section ?? "bots", fake.movedNote ? "1" : ""] as const);
   await page.goto(fake.query ? `/?${fake.query}` : "/");
   if (!fake.section) await expect(page.getByRole("heading", { name: "Bots", exact: true, level: 2 })).toBeVisible();
   return { errors, fake };

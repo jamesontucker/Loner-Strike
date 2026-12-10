@@ -11,7 +11,8 @@ import { useToolPage } from "../../stores/toolPage";
 import type { MapInfo } from "../../types";
 import { Icon } from "../../icons";
 import { lazyPage, SectionHead, Skeleton } from "../../ui";
-import { TOOL_GROUPS, TOOL_GROUP_BLURBS, toolGroupLabel, TOOLS } from "./registry";
+import { CREATE_GROUPS, TOOL_GROUP_BLURBS, toolGroupLabel, TOOLS } from "./registry";
+import { SeeAlso, TestInPlay } from "../../crossLinks";
 import { lastTool, rememberWhereYouAre, useReportedAddress } from "./common/address";
 import { Breadcrumbs, FocusButton, FocusPill, openAddress, useShell, useToolsShell } from "./common/shell";
 import { ToolKeys } from "./common/Shortcuts";
@@ -52,7 +53,7 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
   if (!ON_THIS_COMPUTER)
     return (
       <>
-        <SectionHead title={tx("tools")} />
+        <SectionHead title={tr("nav:hub.create")} />
         <div className="panel">
           <h3>{tx("computer")}</h3>
           <p className="muted measure">{tx("toolsWorkComputerRunning")}</p>
@@ -75,6 +76,8 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
         <div className="section-title">
           <h2>{entry.label}</h2>
           <div className="section-actions">
+            {/* (2.0: every studio, the same button in the same place) */}
+            {entry.group === "Studios" && <TestInPlay tool={entry.id} />}
             <ToolHistory tool={entry.id} />
             {docs && <DocsLink to={docs} what={docs === "publishing" ? "publishing" : entry.label} />}
             {TOOL_REFERENCE()[entry.id] && <ReferenceLink page={TOOL_REFERENCE()[entry.id].page} what={TOOL_REFERENCE()[entry.id].what} />}
@@ -82,10 +85,10 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
           </div>
         </div>
         <p>
-          {entry.beta && <span className="tag tools-beta">{tx("beta")}</span>} {entry.blurb}
+          {entry.beta && <span className="tag tools-beta">{tx("beta")}</span>} {entry.blurb} <SeeAlso from={`tools:${entry.id}`} />
         </p>
       </div>
-      <FocusPill label={entry.label} />
+      <FocusPill label={entry.label} actions={entry.group === "Studios" ? <TestInPlay tool={entry.id} /> : undefined} />
       <Suspense fallback={<Skeleton rows={4} />}>
         <Page key={`${entry.id}:${n}`} maps={maps} />
       </Suspense>
@@ -94,20 +97,20 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
   );
 }
 
-/** Every tool as a card, grouped like the sidebar. */
+/** Create's tools as cards, grouped like the sidebar (the Library's and Community's are in their hubs). */
 function Overview() {
   const go = useNav((s) => s.go);
   return (
     <>
       <SectionHead
-        title={tx("tools")}
+        title={tr("nav:hub.create")}
         note={
           <>
             {tx("makeOwnMapsModes")}
           </>
         }
       />
-      {TOOL_GROUPS.map((g) => (
+      {CREATE_GROUPS.map((g) => (
         <section key={g} className="tools-cards-group">
           <h3 className="tools-cards-head">{toolGroupLabel(g)}</h3>
           <p className="tools-cards-blurb">{TOOL_GROUP_BLURBS[g]}</p>

@@ -127,6 +127,23 @@ native people_get(id, const key[])
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
+// gm_people (optional): your bot friends (docs/notes/BotFriends.md): a friend bot, its kind,
+// who "you" are, how many friends are in the game
+native people_is_friend(id)
+native people_friend_kind(id)
+native people_you()
+native people_friends_you()
+new bool:g_NoFriends                // (an older gm_people without them: no friends)
+// gm_people (optional): moments and nicknames, what a bot remembers of a person from other days
+// (memory step 1): how many, pick the one a line is about, read it, its nickname for them, the
+// strongest two in words for the chat model
+native people_moments(bot, other)
+native people_moment_pick(bot, other, const kind[])
+native people_moment(bot, other, kind[], klen, map[], mlen, &days, &detail)
+native people_nickname(bot, other, out[], len)
+native people_memory_text(bot, other, out[], len)
+new bool:g_NoMoments                // (an older gm_people without them: no moments)
+new g_MemHiMap                      // memory lines said on joining this map (a few at most)
 
 // gm_humanbots (optional): the bot is afk; the enemy it has in view (0 none)
 native hb_bot_afk(id)
@@ -323,6 +340,9 @@ new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33
 new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], g_ReqPlace[33][32], bool:g_ReqTeam[33]
 #define TASK_FLASHGO 9760                  // after their flash (+ person)
 #define TASK_DISCO 9800
+#define TASK_FRIENDS 2650000             // friends' banter (one)
+#define TASK_FRIEND_HI 2650100           // a friend's hi as it joins (+ bot)
+#define TASK_FRIEND_SHADOW 2650200       // a friend sticking with you this round (+ bot)
 #define TASK_RED 9801
 #define TASK_GUNOUT 9720                   // its gun kept in its hands (+ bot)
 #define TASK_GIFT 9680                     // the bomb on its way to someone (+ bot)
@@ -909,6 +929,8 @@ public plugin_init()
 	register_clcmd("say_team", "cmd_say_team")
 
 	register_logevent("ev_round_live", 2, "1=Round_Start")
+	// bot friends: now and then one says something to you, or to another friend
+	set_task(20.0, "task_friend_banter", TASK_FRIENDS, _, _, "b")
 
 	get_configsdir(g_CfgDir, charsmax(g_CfgDir))
 	g_Sections = TrieCreate()
@@ -920,6 +942,7 @@ public plugin_init()
 	places_load()
 	set_task(3.0, "task_places_sites")
 	register_srvcmd("gm_botchat_places", "cmd_places")
+	register_srvcmd("gm_memory_hi", "cmd_memory_hi")
 	load_lines()
 }
 
@@ -938,6 +961,7 @@ public ev_round_live()
 	start_waiting_requests()
 	rules_round()
 	favors_round()
+	friend_shadow_round()
 }
 
 new Float:g_DefuseAt[33], Float:g_PlantAt[33]
@@ -1043,6 +1067,10 @@ public native_filter(const name[], index, trap)
 		g_NoSprayNative = true
 	if (!trap && equal(name, "people_name"))
 		g_NoPeopleName = true
+	if (!trap && (equal(name, "people_is_friend") || equal(name, "people_you") || equal(name, "people_friends_you")))
+		g_NoFriends = true
+	if (!trap && (equal(name, "people_moment", 13) || equal(name, "people_nickname") || equal(name, "people_memory_text")))
+		g_NoMoments = true
 	if (!trap && equal(name, "hb_release"))
 		g_NoReleaseNative = true
 	if (!trap && equal(name, "bf_danger"))
@@ -2484,6 +2512,9 @@ public client_putinserver(id)
 			g_JoinedAt[id] = get_gametime() - 1000.0
 			return
 		}
+		// a friend of yours, and you're here: hi to you, by name
+		if (!task_exists(TASK_FRIEND_HI + id))
+			set_task(random_float(4.0, 9.0), "task_friend_hi", TASK_FRIEND_HI + id)
 		if (random_num(1, 100) <= 30 && greet_slot())
 			want(id, "greet", 0, 0.5, random_float(2.0, 8.0) + 2.0 * float(g_GreetCount))
 		// a clanmate already here says hi to them
@@ -2526,6 +2557,9 @@ public task_welcome(id)
 {
 	if (!is_user_connected(id))
 		return
+	// you, with friends here: they say hi by name (the first one always tries)
+	if (friend_welcome(id))
+		return
 	// back within half an hour of leaving: "wb"
 	if (g_Vault != INVALID_HANDLE)
 	{
@@ -2537,6 +2571,10 @@ public task_welcome(id)
 			return
 		}
 	}
+	// a bot that remembers something with them from another day brings it up now and then
+	// ("you again. inferno 1v3 guy"); a few a map at most
+	if (memory_hi(id, 0.6))
+		return
 	// an old face? the bot that knows them best says hi like it. gm_people's memory (how
 	// many days they've played together, when last) is the one the lines' conditions read,
 	// so it decides when it's there; gm_botmemory is the fallback without gm_people
@@ -3680,6 +3718,9 @@ want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool
 	new Float:boost = personality() * CHATTY[g_Persona[id]] * g_Chatty[id] * talk_factor(id) * mood_factor(section)
 	if (toxic_section(section))
 		boost = floatmin(boost, 3.0)
+	// a friend of yours says more of what's aimed at you (inside the caps above)
+	if (friend_to_you(id, other))
+		boost *= 1.8
 	if (random_float(0.0, 1.0) > base * level_mult() * boost * phase_factor(id, section)
 		* ((match_like() && !equal(section, "callout", 7)) ? 0.4 : 1.0) * style_chat())
 		return
@@ -3724,6 +3765,9 @@ offer(id, other, const text[], const section[], Float:delay, bool:team)
 	g_OfferDelay[o] = delay
 	// a more specific line, and a chattier bot, bid higher; luck decides the rest
 	g_OfferBid[o] = (1.0 + 0.5 * float(g_PickScore)) * CHATTY[g_Persona[id]] * floatsqroot(floatmax(g_Chatty[id], 0.15)) * random_float(0.5, 1.5)
+	// (a friend's line to you wins the moment more often)
+	if (friend_to_you(id, other))
+		g_OfferBid[o] *= 1.5
 	if (!task_exists(TASK_DIRECTOR))
 		set_task(0.15, "task_director", TASK_DIRECTOR)
 }
@@ -4644,6 +4688,9 @@ public task_say(task)
 	// said to a person who can see it: they may answer, and this bot carries on (a thread)
 	if (other && !is_user_bot(other) && !g_PendQuiet[slot] && (!team || get_user_team(other) == get_user_team(id)))
 		thread_said(other, id, g_PendSec[slot], text)
+	// trash talk at you: a friend of yours has your back
+	if (!team && other)
+		friend_defend(id, other, g_PendSec[slot])
 
 	// no answer asked for: now and then someone answers anyway, like on a real server
 	// (the victim to the killer's gloat, the killer to "wtf", a thanks for "nice shot")
@@ -4761,7 +4808,12 @@ fill(id, other, text[], len, const section[] = "")
 		drop_address(text, len)
 	if (contain(text, "{other}") != -1)
 	{
-		if (other && is_user_connected(other))
+		new nk[24]
+		// (a nickname it gave them, now and then: "sup clutch god")
+		if (other && is_user_connected(other) && moments_ok() && mem_person(other) && random_num(1, 100) <= 20
+			&& people_nickname(id, other, nk, charsmax(nk)) == 1)
+			copy(name, charsmax(name), nk)
+		else if (other && is_user_connected(other))
 			short_name(other, name, charsmax(name))
 		else
 			lang_fmt(g_FillLang, "_fmt", "man", name, charsmax(name), "man")
@@ -4782,6 +4834,101 @@ fill(id, other, text[], len, const section[] = "")
 		casual_map(map, name, charsmax(name))
 		replace_string(text, len, "{map}", name)
 	}
+	fill_memory(id, other, text, len)
+}
+
+bool:moments_ok()
+{
+	return g_PeopleLib && !g_NoMoments
+}
+
+// A person for memories: not a bot, or the bot standing in for one on a test bench (gm_memory_bench)
+bool:mem_person(id)
+{
+	if (!is_user_bot(id))
+		return true
+	new bench[32], name[32]
+	get_cvar_string("gm_memory_bench", bench, charsmax(bench))
+	get_user_name(id, name, charsmax(name))
+	return bench[0] && equali(name, bench)
+}
+
+// gm_memory_hi [chance]: as if you just joined, a bot that remembers a moment with you may bring
+// it up (test bench)
+public cmd_memory_hi()
+{
+	new arg[8]
+	read_argv(1, arg, charsmax(arg))
+	new you = you_id()
+	g_MemHiMap = 0
+	server_print("gm_memory_hi: %s", you && memory_hi(you, arg[0] ? str_to_float(arg) : 1.0) ? "a bot brings it up" : "nobody")
+	return PLUGIN_HANDLED
+}
+
+// {nickname} {moment_map} {moment_kind} {moment_detail} {moment_when} {days}: what this bot
+// remembers of `other` (gm_people's moments; the one picked for the line, else the strongest).
+// Lines with them have conditions (moment>=1, nick=1); without memory they fall back to the name,
+// this map and plain words
+fill_memory(id, other, text[], len)
+{
+	if (contain(text, "{nickname}") == -1 && contain(text, "{moment_") == -1 && contain(text, "{days}") == -1)
+		return
+	new nick[24], kind[16], map[32], days, detail, bool:has
+	if (moments_ok() && other >= 1 && other <= MaxClients && is_user_connected(other))
+	{
+		people_nickname(id, other, nick, charsmax(nick))
+		has = people_moment(id, other, kind, charsmax(kind), map, charsmax(map), days, detail) == 1
+	}
+	if (!nick[0])
+	{
+		if (other >= 1 && other <= MaxClients && is_user_connected(other))
+			short_name(other, nick, charsmax(nick))
+		else
+			copy(nick, charsmax(nick), "man")
+	}
+	replace_string(text, len, "{nickname}", nick)
+	new word[32]
+	if (!has)
+		get_mapname(map, charsmax(map))
+	casual_map(map, word, charsmax(word))
+	replace_string(text, len, "{moment_map}", word)
+	static const KINDS[][] = { "clutch", "trade", "knife", "tk", "knifed", "rude" }
+	static const WORDS[][] = { "that clutch", "that trade", "that knife", "that tk", "that knife", "what u said" }
+	copy(word, charsmax(word), "that round")
+	for (new i = 0; i < sizeof KINDS && has; i++)
+		if (equal(kind, KINDS[i]))
+			copy(word, charsmax(word), WORDS[i])
+	replace_string(text, len, "{moment_kind}", word)
+	word[0] = 0
+	if (has && equal(kind, "clutch"))
+		formatex(word, charsmax(word), "1v%d", max(detail, 2))
+	replace_string(text, len, "{moment_detail}", word)
+	copy(word, charsmax(word), !has || days <= 0 ? "earlier" : days == 1 ? "yesterday" : days < 7 ? "the other day" : days < 14 ? "last week" : "a while back")
+	replace_string(text, len, "{moment_when}", word)
+	replace_string(text, len, "{days}", fmt("%d", has ? days : 0))
+	trim(text)
+}
+
+// A bot that remembers a moment with `other` from an earlier day, picked for its line: the
+// strongest one (a friend first); 0 for none
+memory_bot_for(other)
+{
+	if (!moments_ok() || !other || !is_user_connected(other) || !mem_person(other))
+		return 0
+	new best, bestFriend
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (!is_user_connected(b) || !is_user_bot(b) || bot_afk(b) || people_moments(b, other) <= 0
+			|| people_match(b, other, "mdays", ">=", "1") != 1)
+			continue
+		new bool:fr = friend_to_you(b, other)
+		if (!best || (fr && !bestFriend) || (fr == bool:bestFriend && random_num(0, 1)))
+		{
+			best = b
+			bestFriend = fr ? 1 : 0
+		}
+	}
+	return best
 }
 
 // What people call each other: the name without its clan tag, often just the start
@@ -6250,6 +6397,15 @@ fill_persona(bot, text[], len)
 {
 	if (contain(text, "{age}") == -1 && contain(text, "{city}") == -1 && contain(text, "{job}") == -1)
 		return
+	// a friend made after a real player has no made-up life: an age, a city or a job would read as
+	// facts about that person, so it shrugs the question off instead
+	if (fictional_bot(bot))
+	{
+		static const DODGE[][] = { "lol not telling", "why u asking", "doesnt matter, just play", "secret", "here to frag not to chat",
+			"nice try lol", "next question", "ask me after the map" }
+		copy(text, len, DODGE[random(sizeof DODGE)])
+		return
+	}
 	new age, city[24], job[32]
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
 	replace_string(text, len, "{age}", fmt("%d", age))
@@ -7198,6 +7354,9 @@ responder(human, prefer, who, bool:team)
 			w *= 0.3
 		if (in_combat(i))
 			w *= 0.15
+		// your friends answer you more than the others do
+		if (friend_to_you(i, human))
+			w *= 3.0
 		list[n] = i
 		weight[n++] = w
 		total += w
@@ -13036,6 +13195,9 @@ Float:req_odds(bot, human, it, bool:named)
 		p = 0.9
 	if (named)
 		p += 0.08
+	// a friend of yours goes along with you more (still its own call: the busy and the cold below)
+	if (friend_to_you(bot, human))
+		p += 0.25
 	if (trait(bot, "warmth", "warm"))
 		p += 0.15
 	else if (trait(bot, "warmth", "cold"))
@@ -18818,6 +18980,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	chance *= 0.6 + 0.4 * personality()
 	// trash talk back is capped like any other (rude bots off), and the lobby's mood counts
 	chance *= floatmin(mood_factor(section), 1.3)
+	// your friends in the game: what you type gets answered more
+	if (friends_here_for(id))
+		chance *= 1.4
 	// (Chatty: a line to a bot by name gets that bot's answer, or a teammate's if it can't be seen;
 	// a line to everyone gets answers)
 	if ((to || group) && lv >= 3)
@@ -19149,6 +19314,29 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 		json_field(body, charsmax(body), "traits", info)
 	relation_text(bot, human, info, charsmax(info))
 	json_field(body, charsmax(body), "relation", info)
+	// a friend made after a real player: the app tells the model it's a fictional character
+	if (fictional_bot(bot))
+		add(body, charsmax(body), "^"fictional^": true, ")
+	// what it remembers of them from other days, and what it calls them (memory on)
+	if (moments_ok() && mem_person(human))
+	{
+		new mem[200], nk[24]
+		if (people_memory_text(bot, human, mem, charsmax(mem)) == 1)
+		{
+			new parts[2][100]
+			new np = explode_string(mem, "; ", parts, sizeof parts, charsmax(parts[]))
+			add(body, charsmax(body), "^"memory^": [")
+			for (new k = 0; k < np; k++)
+			{
+				add(body, charsmax(body), k ? ", ^"" : "^"")
+				json_add(body, charsmax(body), parts[k])
+				add(body, charsmax(body), "^"")
+			}
+			add(body, charsmax(body), "], ")
+		}
+		if (people_nickname(bot, human, nk, charsmax(nk)) == 1)
+			json_field(body, charsmax(body), "nickname", nk)
+	}
 	// "Bots can be rude" and the lobby's mood: with rude off the model teases at most
 	add(body, charsmax(body), fmt("^"rude^": %s, ", rude_on() ? "true" : "false"))
 	new lm = lobby_mood()
@@ -19650,6 +19838,28 @@ clean_ai(text[])
 // (the system line as trained: "cs 1.6 pub server, 2004. write the next chat line for the named
 // player, in their voice, or <silent>.")
 #define MODEL_PRE "<|im_start|>system^ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>.<|im_end|>^n<|im_start|>user^n"
+// A bot friend made after a real player (botfriends.ini kind real): the model plays a fictional
+// character with that personality only, and is told so, so it never claims anything about the
+// real person (the user's rule, docs/notes/BotFriends.md)
+#define MODEL_PRE_FICTION "<|im_start|>system^ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>. %s is a fictional character with this personality only: never claim anything about the real person the name comes from.<|im_end|>^n<|im_start|>user^n"
+
+bool:fictional_bot(bot)
+{
+	return g_PeopleLib && bot >= 1 && bot <= MaxClients && is_user_connected(bot) && is_user_bot(bot) && people_friend_kind(bot) == 3
+}
+
+// The system line for `bot`'s prompt, added to body (the same for its warm and its asks, so the cache holds)
+model_pre_add(body[], len, bot)
+{
+	if (!fictional_bot(bot))
+	{
+		json_add(body, len, MODEL_PRE)
+		return
+	}
+	new me[32]
+	model_name(bot, me, charsmax(me))
+	json_add(body, len, fmt(MODEL_PRE_FICTION, me))
+}
 #define MODEL_POST "<|im_end|>^n<|im_start|>assistant^n<think>^n^n</think>^n^n"
 
 // How long to wait for the model: the p90 of its recent answer times + 0.5 s, between
@@ -20327,7 +20537,7 @@ bool:model_promise(const text[])
 }
 
 // [memory] with: Kat>you, you>team | you said: "..." | promised: ... | grudge: kRoN (killed you 3x this map) | friend: Tibo
-model_memory_line(bot, const idx[], n, window, out[], len, what = 0)
+model_memory_line(bot, const idx[], n, window, out[], len, what = 0, human = 0)
 {
 	new me[32]
 	model_name(bot, me, charsmax(me))
@@ -20426,6 +20636,16 @@ model_memory_line(bot, const idx[], n, window, out[], len, what = 0)
 		add(out, len, fmt("%sgrudge: %s", parts++ ? " ^xC2;^xB7; " : "", g))
 	if (friend[0])
 		add(out, len, fmt("%sfriend: %s", parts++ ? " ^xC2;^xB7; " : "", friend))
+	// what it remembers of the person it's answering from other days (gm_people's moments: the 2
+	// strongest) and what it calls them; nothing with memory off
+	if (what != 1 && human && moments_ok() && is_user_connected(human) && mem_person(human))
+	{
+		new mem[200], nk[24]
+		if (people_memory_text(bot, human, mem, charsmax(mem)) == 1)
+			add(out, len, fmt("%sremembers: %s", parts++ ? " ^xC2;^xB7; " : "", mem))
+		if (people_nickname(bot, human, nk, charsmax(nk)) == 1)
+			add(out, len, fmt("%scalls them: %s", parts++ ? " ^xC2;^xB7; " : "", nk))
+	}
 	// (fmt 8 leaves an empty [people] / [memory] line out)
 	if (!parts)
 	{
@@ -20552,9 +20772,16 @@ model_card_line(bot, out[], len)
 	formatex(out, len, "[card] %s: %s ^xC2;^xB7; %s ^xC2;^xB7; %s %s ^xC2;^xB7; %s/%s ^xC2;^xB7; %s ^xC2;^xB7; mood %s", me, arch, traits[0] ? traits : "plain", reg,
 		tr[8][0] ? tr[8] : "roamer", h1[0] ? h1 : "cz", h2[0] ? h2 : "music", typ[0] ? typ : "plain", mood)
 	// its made-up life, so "how old r u" / "where u from" get the same answer every time ("26, seattle")
-	new age, city[24], job[32]
-	persona(bot, age, city, charsmax(city), job, charsmax(job))
-	add(out, len, fmt(" ^xC2;^xB7; %d, %s, %s", age, city, job))
+	// (a friend made after a real player: no made-up life, which would read as facts about that
+	// person; the card says it's a fictional character instead)
+	if (fictional_bot(bot))
+		add(out, len, " ^xC2;^xB7; fictional character, personality only")
+	else
+	{
+		new age, city[24], job[32]
+		persona(bot, age, city, charsmax(city), job, charsmax(job))
+		add(out, len, fmt(" ^xC2;^xB7; %d, %s, %s", age, city, job))
+	}
 	// (fmt 9) and the habit that shows when it talks ("blames lag for every death")
 	if (model_fmt() >= 9)
 	{
@@ -20737,7 +20964,7 @@ model_prompt(bot, human, out[], len)
 	model_events_line(bot, human, line, charsmax(line))
 	add(out, len, "^n")
 	add(out, len, line)
-	model_memory_line(bot, idx, n, window, line, charsmax(line))
+	model_memory_line(bot, idx, n, window, line, charsmax(line), 0, human)
 	add(out, len, "^n")
 	add(out, len, line)
 	add(out, len, "^n[chat]")
@@ -20782,7 +21009,7 @@ model_prompt8(bot, human, const me[], const hn[], const idx[HIST], n, window, co
 		add(out, len, "^n")
 		add(out, len, line)
 	}
-	model_memory_line(bot, idx, n, window, line, charsmax(line), 2)
+	model_memory_line(bot, idx, n, window, line, charsmax(line), 2, human)
 	if (line[0])
 	{
 		add(out, len, "^n")
@@ -20825,7 +21052,7 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	// the chat template as the model was trained with it (Qwen3.5, thinking off), written out
 	// so the cached [game] line is the very same tokens (model_warm)
 	body = "{^"prompt^": ^""
-	json_add(body, charsmax(body), MODEL_PRE)
+	model_pre_add(body, charsmax(body), bot)
 	json_add(body, charsmax(body), g_AiPrompt[bot])
 	json_add(body, charsmax(body), MODEL_POST)
 	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
@@ -21873,7 +22100,7 @@ model_warm8()
 		return
 	static body[1400]
 	body = "{^"prompt^": ^""
-	json_add(body, charsmax(body), MODEL_PRE)
+	model_pre_add(body, charsmax(body), bot)
 	json_add(body, charsmax(body), st)
 	add(body, charsmax(body), fmt("^", ^"n_predict^": 0, ^"cache_prompt^": true, ^"id_slot^": %d, ^"response_fields^": [^"content^"]}", (bot - 1) % MODEL_SLOTS))
 	new sock = socket_open(host, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
@@ -24547,4 +24774,176 @@ public cmd_jail()
 		add(out, charsmax(out), fmt(" %d/%d/%d/%d/%d", g_JO[k], g_JPlace[k], g_JFlags[k], g_JWho[k], g_JNot[k]))
 	server_print("[bc] jail ^"%s^"%s secs %d", m, out[0] ? out : " none", g_JSecs)
 	return PLUGIN_HANDLED
+}
+
+// ---- bot friends (docs/notes/BotFriends.md) --------------------------------------------
+// Friends (gm_people: botfriends.ini) are friends of "you" (gm_friends_you, else the listen server's
+// host). They say hi to you by name, say more to you and answer you more (inside the director's
+// caps), banter with you and with each other, stick up for you when someone trash-talks you, and
+// on some rounds one on your side sticks with you and trades you ("trade me"). Lines:
+// botchat-friends.ini. A friend made after a real player is personality only, like any line here.
+
+new g_FrHiUser[33]                  // the friend that said hi to you in this slot (its userid)
+
+bool:friends_ok()
+{
+	return g_PeopleLib && !g_NoFriends
+}
+
+you_id()
+{
+	return friends_ok() ? people_you() : 0
+}
+
+bool:friend_bot(id)
+{
+	return friends_ok() && id >= 1 && id <= MaxClients && is_user_connected(id) && is_user_bot(id) && people_is_friend(id) == 1
+}
+
+// A friend of yours, and the other one is you
+bool:friend_to_you(bot, other)
+{
+	return other >= 1 && other != bot && friend_bot(bot) && other == you_id()
+}
+
+// You, with friends in the game
+bool:friends_here_for(id)
+{
+	return friends_ok() && id == you_id() && people_friends_you() > 0
+}
+
+// The friends in the game (not you, not afk)
+friends_list(list[32], skip = 0)
+{
+	new n
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != skip && friend_bot(i) && i != you_id() && !bot_afk(i))
+			list[n++] = i
+	return n
+}
+
+// Someone joined: a bot that remembers a moment with them may bring it up ([memory_hi]); true when one tries
+bool:memory_hi(id, Float:odds)
+{
+	if (g_MemHiMap >= 3 || g_Career || random_float(0.0, 1.0) > odds)
+		return false
+	new b = memory_bot_for(id)
+	if (!b || people_moment_pick(b, id, "") != 1)
+		return false
+	g_MemHiMap++
+	want(b, "memory_hi", id, 1.2, -1.0, 1)
+	return true
+}
+
+// A friend just joined: hi to you, by name, if you're here
+public task_friend_hi(tid)
+{
+	new bot = tid - TASK_FRIEND_HI, you = you_id()
+	if (!you || bot == you || !friend_bot(bot) || g_FrHiUser[bot] == get_user_userid(bot))
+		return
+	// (once for this bot while it's here)
+	g_FrHiUser[bot] = get_user_userid(bot)
+	want(bot, "friend_hi", you, 1.5, -1.0, 1)
+}
+
+// You joined: the friends here say hi (one surely tries, a second now and then); true when one does
+bool:friend_welcome(id)
+{
+	if (!friends_ok() || id != you_id())
+		return false
+	new list[32], n = friends_list(list)
+	if (!n)
+		return false
+	new k = random(n)
+	// (a friend who remembers a moment with you: half the time it brings that up instead)
+	if (moments_ok() && people_moments(list[k], id) > 0 && people_match(list[k], id, "mdays", ">=", "1") == 1 && random_num(0, 1)
+		&& people_moment_pick(list[k], id, "") == 1)
+		want(list[k], "memory_hi", id, 1.5, -1.0, 1)
+	else
+		want(list[k], "friend_welcome", id, 1.5, -1.0, 1)
+	if (n > 1 && random_num(0, 1))
+	{
+		list[k] = list[--n]
+		want(list[random(n)], "friend_hi", id, 0.8, random_float(4.0, 7.0), 1)
+	}
+	return true
+}
+
+// Trash talk at you: a friend (not the one who said it) has your back, now and then
+friend_defend(speaker, other, const section[])
+{
+	if (!friends_ok() || other != you_id() || !toxic_section(section) || friend_bot(speaker) || random_float(0.0, 1.0) > 0.6)
+		return
+	new list[32], n = friends_list(list, speaker)
+	if (!n)
+		return
+	// (a teammate of yours first)
+	new pick = list[random(n)]
+	for (new k = 0; k < n; k++)
+		if (get_user_team(list[k]) == get_user_team(other) && random_num(0, 1))
+			pick = list[k]
+	want(pick, "friend_defend", speaker, 0.9, random_float(1.5, 3.5))
+}
+
+// Every 20 s: a friend may say something to you, or to another friend (when people talk: the
+// dead, freeze time, the round's end; the caps hold)
+public task_friend_banter()
+{
+	new you = you_id()
+	if (!you || g_Career || match_like())
+		return
+	new list[32], n = friends_list(list)
+	if (!n)
+		return
+	new k = random(n), f = list[k]
+	if (n > 1 && random_num(1, 3) == 1)
+	{
+		list[k] = list[--n]
+		want(f, "friend_pals", list[random(n)], 0.25)
+	}
+	// (a friend that remembers a moment with you brings it up now and then)
+	else if (moments_ok() && people_moments(f, you) > 0 && random_num(1, 3) == 1 && people_moment_pick(f, you, "") == 1)
+		want(f, "memory_banter", you, 0.25)
+	else
+		want(f, "friend_banter", you, 0.25)
+}
+
+// Round start: on some rounds a friend on your side sticks with you and trades you (the brain's
+// shadow, as "trade me"); never the bomb carrier, an AWPer, one already on someone's order, or one
+// whose round has it somewhere else (role_busy); not in a match, deathmatch or a steered mode
+friend_shadow_round()
+{
+	new you = you_id()
+	if (!you || !g_Fork || g_Career || match_like() || dm_like() || g_SteeredMode || teams_off() || !is_user_alive(you))
+		return
+	new t = get_user_team(you)
+	if ((t != 1 && t != 2) || random_num(1, 100) > 30)
+		return
+	new list[32], n = friends_list(list), c[32], nc
+	for (new k = 0; k < n; k++)
+	{
+		new b = list[k]
+		if (is_user_alive(b) && get_user_team(b) == t && !g_ReqAct[b] && !user_has_weapon(b, CSW_C4) && !user_has_weapon(b, CSW_AWP))
+			c[nc++] = b
+	}
+	if (nc)
+	{
+		new b = c[random(nc)]
+		set_task(random_float(1.0, 4.0), "task_friend_shadow", TASK_FRIEND_SHADOW + b)
+	}
+}
+
+public task_friend_shadow(tid)
+{
+	new b = tid - TASK_FRIEND_SHADOW, you = you_id()
+	if (!you || !is_user_alive(b) || !is_user_alive(you) || get_user_team(b) != get_user_team(you) || g_ReqAct[b]
+		|| in_combat(b) || role_busy(b, you) || bot_afk(b))
+		return
+	g_LineSecs = 0.0
+	req_set(b, you, I_TRADE, 0, "", true, false, false, 0)
+	req_do(b, you, I_TRADE, 0)
+	want(b, "friend_trade", you, 0.6, -1.0, 0, true)
+	new name[32]
+	get_user_name(b, name, charsmax(name))
+	log_amx("[botchat] friend %s sticks with you this round", name)
 }

@@ -4,7 +4,7 @@
 // players. Every change saves (career/clan.rs) and writes your crest picture (crestFiles.ts).
 import { useEffect, useId, useRef, useState } from "react";
 import { postJson } from "../../api";
-import { useT } from "../../i18n";
+import { tr, useT } from "../../i18n";
 import { Switch, useToast } from "../../ui";
 import { clanLogo, COLORS, crestSvg, escMarkup, safeId, safeLogo, surprise, type Logo } from "./art";
 import { PATN, SHP, SYM } from "./crestArt";
@@ -13,7 +13,7 @@ import { failed, type Fail, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import wall from "./stage-wall.webp";
 import { LOGO_ON_PLAYERS } from "./features";
-import { useNav } from "../../store";
+import { crossGo } from "../../hubs";
 import "./clan.css";
 import MoreLinks from "./more/Links";
 import { openMore } from "./more/pages";
@@ -199,7 +199,7 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
             <b>{t("clan2.skinStudio")}</b>
             <span className="clan2-sm">{t("clan2.skinStudioText")}</span>
           </span>
-          <button type="button" className="btn small" onClick={() => useNav.getState().go("tools", "skins")}>
+          <button type="button" className="btn small" onClick={() => void crossGo("tools:skins", null, { key: "career", label: `${tr("nav:hub.career")} · ${c.clan.name}` })}>
             {t("clan2.openSkinStudio")}
           </button>
         </div>

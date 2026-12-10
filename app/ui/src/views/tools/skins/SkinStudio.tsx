@@ -8,14 +8,16 @@
 // under it: goldsrc/decal.rs), the player models and the first-person hands, and Send to a server.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { StudioPlayAction } from "../../../stores/studioPlay";
+import { giveInGame, liveStatus as weaponLive } from "../weapons/weaponsApi";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useDirty, useNav } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
-import { errorText } from "../common/api";
+import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
-import { tr, type Vars } from "../../../i18n";
+import { gameLanguage, serverText, tr, type Vars } from "../../../i18n";
 import { decodeParts, fitPicture, isPlain, PINK, plainLook, render, type Look } from "./paint";
 import {
   applySkin, decals, deleteSkin, exportSkin, exportTexture, getSkin, importSkin, listSkins, modelTextures, quantize, revertSkin, saveSkin, sendSkin, skinBundle, skinServers, skinWeapons, spot,
@@ -342,27 +344,69 @@ export default function SkinStudio() {
     return out.models.length ? out : null;
   };
 
-  const save = async (andApply: boolean) => {
-    if (!name.trim()) return toast(tx("nameIt"), true);
-    setBusy(andApply ? "apply" : "save");
+  /** Saves the skin (and puts it on the game's models: `andApply`); true when it's done. */
+  const save = async (andApply: boolean, busyAs: string = andApply ? "apply" : "save"): Promise<boolean> => {
+    if (!name.trim()) return (toast(tx("nameIt"), true), false);
+    setBusy(busyAs);
     try {
       const f = await toFile();
-      if (!f) return toast(tx("nothingChanged"), true);
+      if (!f) return (toast(tx("nothingChanged"), true), false);
       const r = await saveSkin(f);
-      if (r.error || !r.id) return toast(r.error ?? tx("couldntSave"), true);
+      if (r.error || !r.id) return (toast(r.error ?? tx("couldntSave"), true), false);
       setSkinId(r.id);
       setDirty(false);
       if (andApply) {
         const a = await applySkin(r.id);
-        if (a.error) return toast(a.error, true);
+        if (a.error) return (toast(a.error, true), false);
         toast(a.skipped?.length ? tx("appliedSome", { skipped: a.skipped.join("; ") }) : tx("applied", { name: f.name }));
       } else toast(r.reapplied ? tx("savedReapplied", { name: f.name }) : tx("saved", { name: f.name }));
       void qc.invalidateQueries({ queryKey: ["skins", "list"] });
+      return true;
     } catch (e) {
       toast(errorText(e, tx("couldntSave")), true);
+      return false;
     } finally {
       setBusy(null);
     }
+  };
+
+  /** Test in Play (the header's button): puts the skin on (saved first when changed), then starts
+   *  the game on your last mode and map (restarted if it's open: skins load with the map) and puts
+   *  that weapon in your hands when you spawn. A player model or hands skin just starts the game. */
+  const testInPlay = async () => {
+    const w = weapons.data?.weapons.find((x) => x.id === weaponId);
+    if (edited > 0) {
+      if (!(await save(true, "play"))) return;
+    } else if (skinId) {
+      setBusy("play");
+      try {
+        const a = await applySkin(skinId);
+        if (a.error) return toast(a.error, true);
+      } catch (e) {
+        return toast(errorText(e), true);
+      } finally {
+        setBusy(null);
+      }
+    } else return;
+    setBusy("play");
+    try {
+      const now = await weaponLive().catch(() => null);
+      if (now?.running && !(await ask(tx("play.restartNote"), { ok: tx("play.restart") }))) return;
+      const r = await post<{ ok?: boolean }>("/api/app/launch", { lang: gameLanguage(), ...(now?.running ? { restart: true } : {}) });
+      if (r.error) return toast(serverText(r), true);
+    } finally {
+      setBusy(null);
+    }
+    const give = !w || w.kind === "player" || w.kind === "hands" || weaponId === "hands" || weaponId.startsWith("player:") ? "" : w.custom ? weaponId.replace(/^custom:/, "") : `weapon_${weaponId}`;
+    if (!give) return toast(tx("play.starting"));
+    toast(tx("play.startingWith", { weapon: label(weaponId) }));
+    // (the game takes a while to start: asked again until it answers; the weapon waits for your spawn)
+    for (let i = 0; i < 40; i++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      const g = await giveInGame(give).catch(() => null);
+      if (g?.ok) return;
+    }
+    toast(tx("play.buyIt", { weapon: label(weaponId) }));
   };
 
   const open = async (s: SavedSkin) => {
@@ -423,6 +467,16 @@ export default function SkinStudio() {
 
   return (
     <div className="cs sks tl-page">
+      <StudioPlayAction
+        tool="skins"
+        play={{
+          run: () => void testInPlay(),
+          reason: busy && busy !== "play" ? undefined : edited > 0 && !name.trim() ? tx("nameIt") : edited === 0 && !skinId ? tr("nav:crossLink.testInPlayNoSkin") : undefined,
+          busy: busy === "play",
+          busyLabel: tx("busy.play"),
+          info: tx("play.info", { weapon: label(weaponId) }),
+        }}
+      />
       <div className="tl-head cs-head-row">
         <p className="cs-target" role="note">
           {tx("whatIsIt", { game: weapons.data.game === "czero" ? "Condition Zero" : "Counter-Strike 1.6" })}

@@ -2455,7 +2455,7 @@ impl Restore {
         if self.wants("content") && !self.m.maps.is_empty() {
             match &game {
                 Some(g) => queue_downloads(job, g, &self.m.maps),
-                None => job.note("The maps and downloads couldn't be queued. Get them again in Maps and Get more."),
+                None => job.note("The maps and downloads couldn't be queued. Get them again in Maps and Get maps & more."),
             }
         }
         Ok(())
@@ -2582,7 +2582,7 @@ fn queue_downloads(job: &Job, g: &Game, maps: &[MapItem]) {
         }
     }
     if queued > 0 {
-        job.note(&crate::i18n::Msg::plural("backup.mapsDownloadsGamebananaDownloadingAgain", "{{count}} map and download from GameBanana are downloading again in the background (Maps and Get more show them).", "{{count}} maps and downloads from GameBanana are downloading again in the background (Maps and Get more show them).").count(queued).en());
+        job.note(&crate::i18n::Msg::plural("backup.mapsDownloadsGamebananaDownloadingAgain", "{{count}} map and download from GameBanana are downloading again in the background (Maps and Get maps & more show them).", "{{count}} maps and downloads from GameBanana are downloading again in the background (Maps and Get maps & more show them).").count(queued).en());
     }
     if !failed.is_empty() {
         job.note(&crate::i18n::Msg::new("backup.couldntDownloadAgain", "Couldn't download again: {{names}}.").arg("names", &(and_list(&failed))).en());

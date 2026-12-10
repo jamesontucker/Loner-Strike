@@ -275,7 +275,7 @@
     "intro": "Your classes go to your servers with their player models, sounds and the custom weapons they use. A server's own classes are never touched.",
     "looking": "Looking at your servers…",
     "couldntLook": "Couldn't look at your servers.",
-    "noServers": "No servers yet. Make one under Servers.",
+    "noServers": "No servers yet. Make one under Host › New server.",
     "servers": "Servers",
     "uploaded": "(on another computer: uploaded)",
     "send": "Send",

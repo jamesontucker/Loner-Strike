@@ -4,8 +4,8 @@ import { useAppInfo, useGameState, useMaps } from "../queries";
 import { useNav, type Section } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
-import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
-import { CommunityLink } from "./tools/community/chip";
+import { BusyButton, LoadError, SectionHead, Segmented, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
+import { crossGo } from "../hubs";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
 import { fmtDate, hasText, serverText, tr, useT, fmtFixed } from "../i18n";
 /** (community) Get more sections → the Community browser's kinds */
@@ -222,7 +222,6 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
       <div>
         <SectionHead docs="get-more" title={title} note={tr("getMore:fromGameBanana", { more: server ? (section === "maps" ? NOTES().maps : SERVER_NOTE()) : NOTES()[section] ?? NOTES().default })}>
           {back && <button className="btn" onClick={back.go}>{back.label}</button>}
-          {!server && <CommunityLink kind={COMMUNITY_KIND[section] ?? "all"} label={tr("getMore:madeWithCommunity")} />}{/* (community) */}
           {ON_THIS_COMPUTER && !isSharedId(targetKey()) && (
             <BusyButton busy={busy(key(`add-file:${section}`))} label={tr("getMore:addFromAFile")} busyLabel={tr("getMore:adding")} onClick={() => run(key(`add-file:${section}`), async () => {
               const r = await addFromFile(section);
@@ -232,6 +231,19 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
             }, tr("getMore:addingFromFile", { what: sectionText(section, "lower", label) }))} />
           )}
         </SectionHead>
+        {/* where from: GameBanana here, things made with Loner-Strike in Community (its browser on
+            the same kind); Community's header links back here, so the two read as one place */}
+        {!server && !only && ON_THIS_COMPUTER && (
+          <div className="source-row">
+            <span className="muted">{tr("getMore:source")}</span>
+            <Segmented
+              label={tr("getMore:source")}
+              options={[["gamebanana", tr("getMore:sourceGameBanana")], ["community", <span key="c" title={tr("getMore:sourceCommunityInfo")}>{tr("getMore:sourceCommunity")}</span>]]}
+              current="gamebanana"
+              onPick={(v) => v === "community" && useNav.getState().go("tools", `community:browse:${COMMUNITY_KIND[section] ?? "all"}`)}
+            />
+          </div>
+        )}
         {server && !only && <SlotsBar />}
         {/* where what's downloaded is: under the heading, so the tabs sit on the search they go with */}
         {!only && !server && (
@@ -512,6 +524,12 @@ export function MyContent({ kinds, title, note, empty, extra }: { kinds: string[
   );
 }
 
+/** Skin Studio from Skins & models: a cross-link (the studio says Back to Skins & models) */
+function OpenSkinStudio() {
+  const ask = useConfirm();
+  return <button className="btn" onClick={() => void crossGo("tools:skins", ask)}>{tr("skins:openStudio")}</button>;
+}
+
 export function MySkins() {
   const { t } = useT("getMore");
   return (
@@ -523,7 +541,7 @@ export function MySkins() {
       extra={
         <div className="banner row">
           <span>{tr("skins:makeOwnHint")}</span>
-          <button className="btn" onClick={() => useNav.getState().go("tools", "skins")}>{tr("skins:openStudio")}</button>
+          <OpenSkinStudio />
         </div>
       }
     />

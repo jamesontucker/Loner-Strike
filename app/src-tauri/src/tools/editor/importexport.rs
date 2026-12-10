@@ -315,7 +315,7 @@ async fn api_import(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: H
     blocking(move || {
         let (project, game) = project_and_game(&st, &ed)?;
         let Some(project) = project else {
-            return Ok(json!({"needProject": true, "error": crate::i18n::Msg::new("tools.editor.importexport.saveTheProjectFirstImported", "Save the project first: imported files go in its folder. Or put them in the game with Tools › Add your own.").en()}));
+            return Ok(json!({"needProject": true, "error": crate::i18n::Msg::new("tools.editor.importexport.saveTheProjectFirstImported", "Save the project first: imported files go in its folder. Or put them in the game with Create › Textures & models › Add your own.").en()}));
         };
         if req.files.len() > MAX_FILES {
             return Err(crate::i18n::Msg::new("tools.editor.importexport.importMostFilesOnce", "Import at most {{max}} files at once.").arg("max", &MAX_FILES).en());

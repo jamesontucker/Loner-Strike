@@ -1,25 +1,20 @@
 // The overlay page (mockup v5 18-21): how the overlay looks over a normal game and over a Career
 // match, as a window on top, the in-game menu and the phone; and the overlay's settings, which are
-// the whole app's. The panel drawn over the picture is the overlay window's own (OverlayPanel),
+// the whole app's (their home is Settings › Overlay: a line here). The panel drawn over the picture is the overlay window's own (OverlayPanel),
 // with made-up numbers; the picture is a drawing (no game screenshots in the app).
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
-import { queryClient } from "../../queries";
+import { ON_THIS_COMPUTER } from "../../api";
 import { useT, Trans } from "../../i18n";
 import { useToast } from "../../ui";
 import { BOT_STYLES } from "../../games";
 import { modeNameOf } from "../../gameText";
-import type { PhoneInfo } from "../../types";
 import { GameMenu, OverlayPanel, PhoneView, type OvModel } from "../overlay/OverlayPanel";
+import { OverlaySettingsLine, useOverlaySettings } from "../overlay/OverlaySettings";
 import type { TabProps } from "./tabProps";
 import "./overlaytab.css";
 
 type Ctx = "play" | "career";
 type How = "win" | "menu" | "phone";
-type OvSettings = { borderless: boolean; menu: boolean };
-const OVS = ["overlaySettings"];
-const PHONE = ["appPhone"];
 
 /** The game, drawn: a wall, a crate, two players, the HUD (original art, no game files) */
 function GameArt() {
@@ -80,7 +75,6 @@ function GameArt() {
 export default function OverlayTab({ view }: TabProps) {
   const { t } = useT("career");
   const toast = useToast();
-  const { run, busy } = useActions();
   const [ctx, setCtx] = useState<Ctx>("play");
   const [how, setHow] = useState<How>("win");
   // the preview's own numbers (its buttons change them here only)
@@ -155,41 +149,9 @@ export default function OverlayTab({ view }: TabProps) {
     />
   );
 
-  // the overlay's settings, the whole app's
-  const ovs = useQuery({ queryKey: OVS, queryFn: ({ signal }) => getJsonAt<OvSettings>("/api/app/overlay/settings", null, signal), enabled: ON_THIS_COMPUTER });
-  const phone = useQuery({ queryKey: PHONE, queryFn: ({ signal }) => getJsonAt<PhoneInfo>("/api/app/phone", null, signal), staleTime: 300000, enabled: ON_THIS_COMPUTER });
-  const setOv = (what: keyof OvSettings, on: boolean) =>
-    run(`overlay:set:${what}`, async () => {
-      const r = await postJson<OvSettings & { error?: string }>("/api/app/overlay/settings", { [what]: on }).catch(() => ({ error: t("errors.unreachable") }) as { error: string });
-      if ("error" in r && r.error) return toast(r.error, true);
-      queryClient.setQueryData(OVS, r);
-    }, t(k("saving")));
-  const setPhone = (on: boolean) =>
-    run("overlay:set:phone", async () => {
-      const r = await postJson<PhoneInfo>("/api/app/phone", { enabled: on }).catch(() => null);
-      if (!r) return toast(t("errors.unreachable"), true);
-      queryClient.setQueryData(PHONE, r);
-      if (r.error) toast(r.error, true);
-    }, t(k("saving")));
-  const openKey = "overlay:open";
-  const openOverlay = () =>
-    run(openKey, async () => {
-      const r = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", { on: true }).catch(() => ({ ok: false, error: t("errors.unreachable") }));
-      if (!r.ok) toast(r.error || t("errors.unreachable"), true);
-    }, t(k("opening")));
+  // the overlay's settings are the whole app's: their home is Settings › Overlay (a line here)
+  const ov = useOverlaySettings();
 
-  const tog = (id: string, on: boolean | undefined, label: string, sub: string, set: (v: boolean) => void, disabled = false) => {
-    const saving = busy(`overlay:set:${id}`);
-    return (
-      <button type="button" className="ck" aria-pressed={!!on} aria-busy={saving || undefined} disabled={disabled || saving || on === undefined} onClick={() => set(!on)}>
-        <span className="bx" aria-hidden="true">{saving && <span className="spinner" />}</span>
-        <span>
-          {label}
-          <small>{saving ? t(k("saving")) : sub}</small>
-        </span>
-      </button>
-    );
-  };
   const seg = <T extends string>(value: T, set: (v: T) => void, opts: [T, string, string][], label: string) => (
     <div className="ovseg2" role="group" aria-label={label}>
       {opts.map(([v, l, s]) => (
@@ -258,12 +220,10 @@ export default function OverlayTab({ view }: TabProps) {
           </table>
           <p className="ovvac dim">{t(k("vac"))}</p>
           <h3 className="ovseth">{t(k("settings"))} <span className="dim">{t(k("settingsFor"))}</span></h3>
-          {tog("borderless", ovs.data?.borderless, t(k("borderless")), t(k("borderlessSub")), (v) => setOv("borderless", v), !ON_THIS_COMPUTER)}
-          {tog("menu", ovs.data?.menu, t(k("menuKey")), t(k("menuKeySub")), (v) => setOv("menu", v), !ON_THIS_COMPUTER)}
-          {tog("phone", phone.data?.enabled, t(k("phonePage")), t(k("phonePageSub")), setPhone, !ON_THIS_COMPUTER)}
+          <OverlaySettingsLine />
           {ON_THIS_COMPUTER && (
-            <button type="button" className="btn ovopen" disabled={busy(openKey)} aria-busy={busy(openKey) || undefined} onClick={openOverlay}>
-              {busy(openKey) ? <><span className="spinner" aria-hidden="true" /> {t(k("opening"))}</> : t(k("open"))}
+            <button type="button" className="btn ovopen" disabled={ov.opening} aria-busy={ov.opening || undefined} onClick={ov.open}>
+              {ov.opening ? <><span className="spinner" aria-hidden="true" /> {t(k("opening"))}</> : t(k("open"))}
             </button>
           )}
         </aside>

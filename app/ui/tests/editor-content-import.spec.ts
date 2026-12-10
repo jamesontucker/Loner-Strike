@@ -81,7 +81,7 @@ test("files dropped from Finder or Explorer are imported", async ({ page }) => {
 
 test("with no project saved: asks to save it first, or to use Add your own", async ({ page }) => {
   await page.route(/\/api\/tools\/editor\/content\/import/, (r) =>
-    r.fulfill({ json: { needProject: true, error: "Save the project first: imported files go in its folder. Or put them in the game with Tools › Add your own." } }),
+    r.fulfill({ json: { needProject: true, error: "Save the project first: imported files go in its folder. Or put them in the game with Create › Textures & models › Add your own." } }),
   );
   await page.addInitScript(() => localStorage.setItem("ls.editor.tour", JSON.stringify({ offered: true, never: true })));
   await page.goto("/editor-dev.html");
@@ -94,7 +94,7 @@ test("with no project saved: asks to save it first, or to use Add your own", asy
   const box = cb.locator(".p5-cb-import");
   await expect(box).toContainText("Save the project first");
   await expect(box.getByRole("button", { name: "Save the project…" })).toBeVisible();
-  await expect(box.getByRole("button", { name: "Tools › Add your own" })).toBeVisible();
+  await expect(box.getByRole("button", { name: "Textures & models › Add your own" })).toBeVisible();
 });
 
 test("right-click a tile: Show in Finder/Explorer, and Export… with whose work it is", async ({ page }) => {

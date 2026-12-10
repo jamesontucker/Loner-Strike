@@ -4,6 +4,8 @@ import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
 import { BusyButton, Info, SectionHead, useConfirm, useToast } from "../../ui";
 import { failed, STATS, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type View } from "./types";
+import { FriendRecruits } from "./CareerFriends";
+import "../botfriends/botfriends.css";
 import "./career.css";
 import type { MoreTab } from "./more/pages";
 import { TrailSwitch } from "../TrailSwitch";
@@ -97,7 +99,7 @@ export function PlayerCard({ p, you, pos = "anchor", infos, ours }: { p?: Player
   return (
     <div className={`panel career-player${p.bench ? " bench" : ""}`}>
       <div className="career-player-top">
-        <h4>{p.name}</h4>
+        <h4>{p.name}{p.ringer && <> <span className="bf-mark">{tr("botfriends:career.ringerTitle")}</span></>}</h4>
         <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
       </div>
       <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
@@ -209,6 +211,8 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
           </div>
         )}
       </section>
+      {/* (your bot friends first: they're your first recruits) */}
+      <FriendRecruits view={view} setView={setView} />
       <section>
         <SectionHead title={t("tryouts.candidates")} note={t("tryouts.candidatesNote")} />
         {cands.length ? (
@@ -220,7 +224,7 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
               return (
                 <article key={p.id} className="panel career-cand" aria-label={p.name}>
                   <div className="career-player-top">
-                    <h4>{p.name}</h4>
+                    <h4>{p.name}{p.friend && <> <span className="bf-mark">{tr("botfriends:career.mark")}</span></>}</h4>
                     <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
                   </div>
                   <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>

@@ -4473,6 +4473,37 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
 
 /// The modes a server has (from its copy of modes.ini on this computer) and the one it was
 /// last in, for starting it in a mode
+/// A new server's next steps (its Overview's checklist): each one done from what the server
+/// really has. mode: a mode picked (gamemodes/current.txt); maps: its rotation set here (the
+/// game's own list kept aside as mapcycle-original.txt the first time); join: who can join
+/// decided (a password, or a visibility other than the default); admin: someone in its admin
+/// list. The page hides the list once all are done. `tab` is the server page's tab for each.
+async fn api_next_steps(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> (StatusCode, Json<Value>) {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        let am = e.dir.join(&e.game).join("addons/amxmodx");
+        let data = am.join("data/gamemodes");
+        let picked = match game_for(&id, || None) {
+            Some(g) if g.remote.is_some() => crate::remote::game_file(&g, "addons/amxmodx/data/gamemodes/current.txt").ok().flatten().map(|b| crate::rcon::latin1(&b)),
+            _ => std::fs::read_to_string(data.join("current.txt")).ok(),
+        };
+        let mode = picked.is_some_and(|t| !t.trim().is_empty());
+        let maps = data.join("mapcycle-original.txt").exists();
+        let join = !join_password(&e).is_empty() || e.visibility != default_visibility();
+        let admin = crate::admins::has_people(&data);
+        let step = |id: &str, done: bool, tab: &str| json!({"id": id, "done": done, "tab": tab});
+        let steps = vec![step("mode", mode, "modes"), step("maps", maps, "extras"), step("join", join, "join"), step("admin", admin, "admins")];
+        let all_done = steps.iter().all(|s| s["done"] == true);
+        Ok(json!({"steps": steps, "done": all_done}))
+    })
+    .await
+    .unwrap_or_else(|e| Err(e.to_string()));
+    answer(r)
+}
+
 async fn api_modes(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) {
         return forbidden();
@@ -5018,6 +5049,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/servers/:id", post(api_change))
         .route("/api/servers/:id/console", route_get(api_console))
         .route("/api/servers/:id/modes", route_get(api_modes))
+        .route("/api/servers/:id/next-steps", route_get(api_next_steps))
         .route("/api/servers/:id/rcon-password", post(api_set_rcon_password))
         .route("/api/servers/:id/security", route_get(api_security))
         .route("/api/servers/:id/security/fix", post(api_security_fix))

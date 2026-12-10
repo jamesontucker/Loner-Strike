@@ -6,9 +6,11 @@ import { tr } from "./i18n";
 
 export type Section =
   | "career" | "play" | "maps" | "bots" | "match" | "fun" | "players" | "addons" | "friends" | "browser" | "servers"
-  | "admins" | "community" | "stats" | "extras" | "welcome" | "more" | "mods" | "skins" | "sounds" | "tools" | "settings";
+  | "admins" | "moderation" | "stats" | "extras" | "welcome" | "more" | "mods" | "skins" | "sounds" | "tools" | "settings"
+  // 2.0: your own game's page (the first row of Host's servers; Moderation, Stats, Admins and Welcome page are in it)
+  | "yourgame";
 
-const SECTIONS: Section[] = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "community", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings"];
+const SECTIONS: Section[] = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame"];
 
 function saved<T>(key: string, fallback: T, ok: (v: string) => boolean = () => true): T {
   try {
@@ -17,6 +19,12 @@ function saved<T>(key: string, fallback: T, ok: (v: string) => boolean = () => t
   } catch {
     return fallback;
   }
+}
+/** The page the app was left on (2.0: Moderation's id was "community" until the Community hub
+ *  took the name; an app left on it opens on Moderation). */
+function savedSection(): Section {
+  const v = saved<string>("ls.section", "play");
+  return v === "community" ? "moderation" : SECTIONS.includes(v as Section) ? (v as Section) : "play";
 }
 function keep(key: string, v: string) {
   try {
@@ -54,7 +62,7 @@ type Nav = {
 };
 
 export const useNav = create<Nav>((set, get) => ({
-  section: saved<Section>("ls.section", "play", (v) => SECTIONS.includes(v as Section)),
+  section: savedSection(),
   server: null,
   moreOpen: false,
   setupOpen: false,
@@ -117,6 +125,8 @@ function switchTarget(server: string | null) {
 /** A page in the history, for Back: { ls, section, server }. */
 export type PageEntry = { ls: 1; section: Section; server: string | null; sheet?: number };
 export const isPageEntry = (v: unknown): v is PageEntry => !!v && typeof v === "object" && (v as PageEntry).ls === 1 && SECTIONS.includes((v as PageEntry).section);
+/** Every page id (for the Jump to list and the macOS menu's "section:<id>") */
+export const isSection = (v: string): v is Section => SECTIONS.includes(v as Section);
 function pushPage(section: Section, server: string | null) {
   try {
     // leaving from over a sheet (the More menu, a map's sheet): the sheet is going, so its

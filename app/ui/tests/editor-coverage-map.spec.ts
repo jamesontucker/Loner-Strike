@@ -90,7 +90,7 @@ for (const via of ["the bar's Playtest button", "Map > Playtest", "F5", "the Com
     await page.locator(".compile-playtest").getByRole("spinbutton", { name: "Bots" }).fill("6");
     await page.locator(".compile-playtest").getByLabel("Teach bots the map first").check();
     await menu(page, "View", "Panel: Content");
-    if (via === "the bar's Playtest button") await page.locator(".ed-bar-actions").getByRole("button", { name: "Playtest" }).click();
+    if (via === "the bar's Playtest button") await page.locator(".ed-bar-actions").getByRole("button", { name: "Test in Play" }).click();
     else if (via === "Map > Playtest") await menu(page, "Map", "Playtest");
     else if (via === "F5") await key(page, "F5");
     else {

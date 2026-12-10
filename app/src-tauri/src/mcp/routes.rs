@@ -211,6 +211,15 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/finale"),
     ("POST", "/api/career/:id/call"),
     ("POST", "/api/career/:id/why"),
+    ("POST", "/api/career/:id/friends"),
+    ("GET", "/api/botfriends"),
+    ("POST", "/api/botfriends/add"),
+    ("POST", "/api/botfriends/update"),
+    ("POST", "/api/botfriends/remove"),
+    ("POST", "/api/botfriends/import"),
+    ("GET", "/api/botfriends/:id/export"),
+    ("GET", "/api/botmemory"),
+    ("POST", "/api/botmemory/clear"),
     ("POST", "/api/career/:id/kick-preview"),
     ("POST", "/api/career/:id/lineup"),
     ("POST", "/api/career/:id/clan"),
@@ -240,6 +249,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/servers/:id/hltv/:action"),
     ("GET", "/api/servers/:id/hltv/demos/:name"),
     ("GET", "/api/servers/:id/modes"),
+    ("GET", "/api/servers/:id/next-steps"),
     ("POST", "/api/servers/:id/rcon-password"),
     ("POST", "/api/servers/:id/rcon-password/show"),
     ("GET", "/api/servers/:id/security"),
@@ -745,6 +755,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/finale", &["what"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
+    ("/api/botfriends/remove", &["id"]),
+    ("/api/botmemory/clear", &["bot"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
@@ -1494,6 +1506,18 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/skip" {
         return Policy::Ask("play the career's next night with bots on a hidden server".into());
     }
+    // a bot friend's card and your history together go (export it first to keep the card)
+    if route == "/api/botfriends/remove" {
+        return Policy::Ask("remove a bot friend from your list (the history together goes too)".into());
+    }
+    // what bots remember about you goes for good (one bot's, or with no bot everything)
+    if route == "/api/botmemory/clear" {
+        return Policy::Ask(if b("bot").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty()) {
+            "clear what this bot remembers about you (moments and nickname, for good)".into()
+        } else {
+            "clear everything every bot remembers about you (moments and nicknames, for good)".into()
+        });
+    }
     if route == "/api/career/:id/delete" {
         return Policy::Ask("delete a career and everything saved in it".into());
     }
@@ -1712,6 +1736,10 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/why",
     "/api/career/:id/import",
     "/api/career/import",
+    "/api/career/:id/friends",
+    "/api/botfriends/add",
+    "/api/botfriends/update",
+    "/api/botfriends/import",
     "/api/career/:id/kick-preview",
     "/api/career/:id/lineup",
     "/api/career/:id/clan",
@@ -1935,13 +1963,15 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/app", "the app: version, game, preferences, storage, LAN addresses"),
     ("/api/admins", "admins, VIPs, kicks and bans"),
     ("/api/lists", "lists shared between servers (bans, admins, maps)"),
-    ("/api/servers", "dedicated servers: list, make, settings, start/stop, console, HLTV, voice, security, crashes, modes"),
+    ("/api/servers", "dedicated servers: list, make, settings, start/stop, console, HLTV, voice, security, crashes, modes, a new server's next steps (mode, maps, who can join, an admin: each done or not, with its tab)"),
     ("/api/crashes", "crash counts of the player's servers (for badges)"),
     ("/api/extras", "server extras: map rotation, daily restart schedule, settings"),
     ("/api/modevote", "the mode vote"),
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
-    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files; /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller} (see /world), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}; asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
+    ("/api/botfriends", "bot friends: bots kept as friends, invited to Play games (at most 8 of 32), with who was in your last game; add, invite, team, import or export a .lsplayer (removing asks)"),
+    ("/api/botmemory", "what bots remember about you (memory: moments like a clutch together or a teamkill, and nicknames; bad ones fade faster): GET lists it per bot, faded ones left out; POST /clear {bot?} forgets one bot's memories of you, or everything without bot (asks). The switch is the game setting gm_memory (Bots remember you, on by default)"),
+    ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view, /:id/roster and /:id/export the clan and career files; /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world, role, pos, caller} (see /world), /import {text}. On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?}, /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b}, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}, /friends {what: recruit|ringer|unring, friend, sitout} (your bot friends as first recruits or a one-night ringer); asking: /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
     ("/api/career/:id/more", "Career extras, one route: {do, ...} answers the whole view plus did. Plain: rest, restInstead {night}, events {freq, off}, world {preset, features}, site {custom}, siteMute {on}, cupSkip {cup}, pickupInvite {player}. Asking: buy {what, who} (from the fund), cupJoin {cup}, poach {player, quiet}, claimThem {clan}, siteDelete {what, index}, siteFile {kind, name, data: base64} (music or a banner picture), siteFileRemove {kind}, skins {made: [{unlock, target, png}]} (earned looks as Skin Studio skins; without made it only deletes the skins of looks that are gone)"),
     ("/api/career/:id/site-file", "a file of the career's clan site (its music or banner picture), by name"),
     ("/api/community", "chat filter, gags, player reports, stats"),

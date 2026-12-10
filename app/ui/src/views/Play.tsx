@@ -7,6 +7,7 @@ import { reloadAppInfo, reloadScan, useTarget } from "../queries";
 import { useNav } from "../store";
 import { usePlayDraft, usePlayDrafts } from "../stores/playDraft";
 import type { AppInfo, MapInfo, Mode, Online } from "../types";
+import { PlayCrossBanners } from "../crossLinks";
 import { afterSheetBack, Banner, BusyButton, Info, OptionsInfo, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
 import { BotTalkStatus, openBots } from "./BotTalk";
 import { COLLATOR, MapCard } from "./Maps";
@@ -16,6 +17,7 @@ import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
 import { ContinueCareer } from "./career/ContinueCareer";
+import { FriendsRow, LastGamePanel, UnfriendNote } from "./botfriends/PlayFriends";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
@@ -98,6 +100,8 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   const ask = useConfirm();
   const { run, busy } = useActions();
   const tk = targetKey();
+  // (2.0: what you made, picked here, says where to edit it: PlayCrossBanners)
+  const madeHere = useOrigins();
   const key = (what: string) => `play:${tk}:${what}`;
   // after a start is sent, the button keeps saying Starting… until the game comes up
   // (stores/playDraft ends it), the request fails, or LAUNCH_CEILING_MS passes
@@ -255,6 +259,12 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <div className="section-actions"><DocsLink to="playing" what="playing" small={false} /></div>
         </div>
         {targetKey() === "local" && <ContinueCareer />}
+        {targetKey() === "local" && (
+          <PlayCrossBanners
+            ownMode={mode && ["mine", "remix"].includes(madeHere?.modes[mode.id]?.kind ?? "") ? { id: mode.id, name: modeName(mode) } : null}
+            ownMap={madeHere?.maps[map.toLowerCase()]?.kind === "mine" ? map : null}
+          />
+        )}
         {/* (a phone can't restart the game: what to do there) */}
         {gameOpen && !ON_THIS_COMPUTER && <p className="muted">{t("start.openOnComputer", { game })}</p>}
         {stuck && ON_THIS_COMPUTER && (
@@ -262,6 +272,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             {t("start.stuck")}
           </Banner>
         )}
+        {targetKey() === "local" && <UnfriendNote />}
         <div className="start-box start-grid">
           {modes.length > 0 && mode ? (
             <div className="field">
@@ -310,6 +321,12 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             <div className="seg" role="group" aria-label={t("field.bots")}>
               {[...new Set([0, 5, 9, 15, botCount])].sort((a, b) => a - b).map((n) => <button key={n} aria-pressed={botCount === n} onClick={() => setBots(n)}>{n === 0 ? t("field.noBots") : n}</button>)}
             </div>
+            {/* (the same count as Bots, its one home: saved in the same place) */}
+            {targetKey() === "local" && (
+              <small className="same-as">
+                <Trans t={t} k="field.botsSame" components={{ bots: <button type="button" className="link inline" onClick={() => openBots("bots")} /> }} />
+              </small>
+            )}
           </div>
           {/* (with no bots, or the modes still loading, these keep their places, greyed) */}
           {withMode && (
@@ -356,6 +373,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             </div>
           )}
           {mode && <ModeSettings mode={mode.id} />}
+          {targetKey() === "local" && botCount > 0 && <FriendsRow bots={botCount} />}
         </div>
         <BusyButton
           className="btn launch"
@@ -368,6 +386,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <button type="button" className="link inline" disabled={busy(key("open"))} aria-busy={busy(key("open"))} onClick={() => launchMenu()}>{busy(key("open")) ? tr("play:launch.opening", { game }) : t("start.openMainMenu")}</button>
         </PlayLinks>
       </div>
+      {targetKey() === "local" && <LastGamePanel />}
       {(recent.length > 0 || favs.length > 0) && (
         <section className="jump">
           <div className="section-title">

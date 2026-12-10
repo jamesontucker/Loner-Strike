@@ -659,7 +659,7 @@
     "mods": "Mods",
     "skinsModels": "Skins & models",
     "sounds": "Sounds",
-    "getMore": "Get more",
+    "getMore": "Get maps & more",
     "communityContent": "Community content",
     "server": "Server",
     "game": "Game",
@@ -753,5 +753,40 @@
     "claimRefused": "The server turned down your game's claim. Press Join again",
     "claimOtherId": "Another copy of the game claimed this server before. To claim it with this one, remove the old Owner on its Admins page, then press Join again",
     "claimExpired": "Your game didn't claim the server in time. Press Join again"
+  },
+  "sections": {
+    "overview": "Overview",
+    "game": "Game",
+    "players": "Players",
+    "library": "Library",
+    "advanced": "Advanced",
+    "why": {
+      "overview": "Is it up, can people get in",
+      "game": "What's played and how",
+      "players": "Who's on, who runs it, what they did",
+      "library": "What's on the server: the same pages as the Library hub",
+      "advanced": "Set once, rarely changed"
+    },
+    "attn": {
+      "reports_one": "{{count}} report waiting",
+      "reports_other": "{{count}} reports waiting",
+      "updates_one": "{{count}} Loner-Strike update waiting",
+      "updates_other": "{{count}} Loner-Strike updates waiting"
+    },
+    "needsLook": "Needs a look"
+  },
+  "nextSteps": {
+    "title": "Next steps for a new server",
+    "left_one": "{{count}} of {{total}} left",
+    "left_other": "{{count}} of {{total}} left",
+    "doneWord": "done",
+    "mode": "Pick its mode",
+    "modeNote": "Game › Modes, or the mode next to Start the server.",
+    "maps": "Set its map rotation",
+    "mapsNote": "Game › Rotation & extras: the maps it plays, in order.",
+    "join": "Decide who can join",
+    "joinNote": "A password, and whether it's on the server lists.",
+    "admin": "Add an admin",
+    "adminNote": "Players › Admins: who can run commands on it, you first."
   }
 }

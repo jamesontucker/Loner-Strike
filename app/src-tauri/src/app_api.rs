@@ -978,7 +978,7 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         return json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()});
     };
     if g.dedicated {
-        return json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from the Servers tab.").en()});
+        return json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from Host.").en()});
     }
     if let Some(n) = req.bots {
         if let Err(e) = save_bots(&g.dir, n) {
@@ -1029,17 +1029,28 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     // DLL loaded with its old cvars). Emptied, the reload lands on the main menu instead.
     let start_cfg = g.dir.join(START_CFG);
     let mut start: Vec<String> = Vec::new();
+    // bot friends' files before every Play start (botfriends.rs), never on a Career night
+    let career_night = extra.profile.is_some() || extra.args.iter().any(|a| a == "ls_career");
+    if !career_night && (req.menu || map.is_none()) {
+        crate::botfriends::before_play(&g.dir, None);
+    }
     if let (false, Some(m)) = (req.menu, map) {
         // a bot style's personalities are read when the map loads, so they go in first
         // (the plugin only switches them from the next map)
         let style = req.settings.get("gm_botstyle").cloned().or_else(|| effective(&g, &current_mode(&g), "gm_botstyle")).and_then(|s| s.parse::<usize>().ok()).and_then(|i| BOT_STYLE_FILES.get(i)).filter(|f| !f.is_empty() && g.dir.join(f).is_file());
+        // how they play together in this mode on this map (botplay.ini), when that file is there
+        let mode = req.mode.clone().filter(|m| !m.is_empty()).unwrap_or_else(|| current_mode(&g));
+        let style = style.map(|f| flavoured_style_file(&g.dir, f, &mode, &m));
         if let Some(f) = extra.profile.as_deref().filter(|f| g.dir.join(f).is_file()) {
             // (a Career night's own players)
             start.push(format!("bot_profile_db \"{f}\""));
+        } else if let Some(f) = (!career_night).then(|| crate::botfriends::before_play(&g.dir, Some(&style.clone().unwrap_or_else(|| {
+            // (no bot style: the roster picked in the menu, as gamemodes.sma's wanted_profile)
+            effective(&g, &mode, "bot_profile_db").filter(|f| !f.contains("..") && !f.contains("BotProfile_Friends") && f.ends_with(".db") && g.dir.join(f).is_file()).unwrap_or_else(|| "BotProfile.db".into())
+        })))).flatten() {
+            // (invited bot friends: their profiles first, then the style's file; botfriends.rs)
+            start.push(format!("bot_profile_db \"{f}\""));
         } else if let Some(f) = style {
-            // how they play together in this mode on this map (botplay.ini), when that file is there
-            let mode = req.mode.clone().filter(|m| !m.is_empty()).unwrap_or_else(|| current_mode(&g));
-            let f = flavoured_style_file(&g.dir, f, &mode, &m);
             start.push(format!("bot_profile_db \"{f}\""));
         }
         start.push("maxplayers 32".into());

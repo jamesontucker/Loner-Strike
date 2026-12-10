@@ -29,7 +29,7 @@
   "downloaded": "Downloaded",
   "downloadedFirst": "Downloaded first",
   "empty": {
-    "game": "Loner-Strike can't find any maps in your game. Get some from Get more, or add a map file.",
+    "game": "Loner-Strike can't find any maps in your game. Get some with Get maps, or add a map file.",
     "server": "This server has no maps. Get some with Get maps, or check the server's game files."
   },
   "favorite": "Favorite",
@@ -52,11 +52,13 @@
   "mapType": "Map type",
   "maps": "Maps",
   "moreFromCommunity": "More maps from Community",
+  "fromGameBanana": "From GameBanana",
+  "fromCommunity": "Made with Loner-Strike (Community)",
   "noMapsMatch": "No maps match.",
   "noMapsYet": "No maps yet",
   "noOtherMatch": "No other map matches these filters.",
   "nowHidden": "{{name}} is hidden. Find it with Show: Hidden.",
-  "openInTools": "Open in Tools",
+  "openInTools": "Open in Create",
   "origin": {
     "cs16": "From Counter-Strike 1.6. Usually works in Condition Zero",
     "czOnly": "For Condition Zero: Counter-Strike 1.6 can't load it",

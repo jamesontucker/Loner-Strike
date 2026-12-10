@@ -48,6 +48,10 @@ const P: Record<string, string> = {
   fun: '<rect x="5" y="13" width="14" height="8" rx="1"/><path d="M12 13V9.5M10 7.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 5.5l-1.5-2M15 5.5l1.5-2"/>',
   admins: '<path d="M12 3l7 2.8V11c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V5.8z"/><path d="M12 8l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z"/>',
   browser: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M4 10.5h13M10.5 4c2 2 2 11 0 13M10.5 4c-2 2-2 11 0 13M15.5 15.5L21 21"/>',
+  // shelves of books: the Library hub (what you have)
+  library: '<path d="M3.5 4h4v16h-4zM9.5 4h4v16h-4z"/><path d="M15.3 5.3l3.7-1 2.9 14.9-3.7 1z"/>',
+  // a magnifier: Jump to
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M19.5 19.5l-4.6-4.6"/>',
   server: '<rect x="4" y="4" width="16" height="6.5" rx="1"/><rect x="4" y="13.5" width="16" height="6.5" rx="1"/><path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h5M11 16.75h5"/>',
   welcome: '<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 8.5h17M7 12.5h10M7 15.5h6"/>',
   sound: '<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',

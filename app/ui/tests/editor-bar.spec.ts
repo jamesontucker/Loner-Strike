@@ -36,7 +36,7 @@ test("one bar: menus left, Save / Playtest / Publish right, the old row's action
   await expect(page.locator(".editor-bar")).toHaveCount(0);
   const bar = page.getByRole("menubar", { name: "Editor menu" });
   for (const m of ["File", "Edit", "Brush", "View", "Select", "Map", "Tools", "Help"]) await expect(bar.locator(".ed-menu-title", { hasText: new RegExp(`^${m}$`) })).toBeVisible();
-  for (const b of ["Save", "Playtest", "Publish…"]) await expect(bar.getByRole("button", { name: b, exact: true })).toBeVisible();
+  for (const b of ["Save", "Test in Play", "Publish…"]) await expect(bar.getByRole("button", { name: b, exact: true })).toBeVisible();
   await expect(bar.getByRole("group", { name: "View", exact: true })).toBeVisible();
   // everything the old row had
   const file = await menu(page, "File");

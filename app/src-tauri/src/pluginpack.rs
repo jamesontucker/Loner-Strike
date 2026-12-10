@@ -521,7 +521,7 @@ pub fn stage(g: &Game, picked: &Path) -> Result<Stage, String> {
         return Err(if !s.modules.is_empty() {
             Msg::new("pluginpack.onlyModule", "There's no plugin in {{name}} that can be added. It has an AMX Mod X module or Metamod plugin ({{modules}}), and those aren't supported.").arg("name", &s.name).arg("modules", s.modules.join(", ")).en()
         } else {
-            Msg::new("pluginpack.noPlugins", "There's no plugin in {{name}} that can be added. Maps, models and sounds on their own go in with Get more, Add from a file.").arg("name", &s.name).en()
+            Msg::new("pluginpack.noPlugins", "There's no plugin in {{name}} that can be added. Maps, models and sounds on their own go in with Get maps & more, Add from a file.").arg("name", &s.name).en()
         });
     }
     Ok(s)

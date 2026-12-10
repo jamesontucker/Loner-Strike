@@ -3,6 +3,7 @@
 // traits beside it; the Modes tab says which weapons each mode offers, at what price and to whom.
 // "Try in game" puts the weapon in the player's hands on their running map.
 
+import { StudioPlayAction } from "../../../stores/studioPlay";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
@@ -11,7 +12,7 @@ import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, Sheet, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { AddToModes, ItemRow, ModesChip, ModesLine, NewSheet, PlayIt, PreviewBoundary, Starters, StudioHead, type StarterGroup } from "../common/StudioKit";
+import { AddToModes, ItemRow, ModesChip, ModesLine, NewSheet, PreviewBoundary, Starters, StudioHead, type StarterGroup } from "../common/StudioKit";
 import { modeName } from "../../../gameText";
 import { parseBehaviors } from "../range/rules";
 import { STOCK } from "./stock";
@@ -452,8 +453,15 @@ export default function Weapons() {
     </>
   );
 
+  // Test in Play (the header's button, this studio's one way to play): saves what's left, then
+  // gives it to you in the running game or starts a mode with it turned on (the Play sheet)
+  const playAction = shown
+      ? { run: () => void play(), busy: !!working && !playing && working !== tx("busy.remixing"), busyLabel: working ?? undefined, info: tr(dirty ? "classes:play.savesFirst" : "toolsCommon:kit.playHint") }
+      : { run: () => undefined, reason: tr("nav:crossLink.testInPlayNoWeapon") };
+
   return (
     <div className="cs ws tl-page">
+      <StudioPlayAction tool="weapons" play={playAction} />
       <DraftBanner<{ game?: string; list?: Weapon[]; modes?: Record<string, Offer[]> }>
         tool="weapons"
         hidden={dirty}
@@ -525,7 +533,6 @@ export default function Weapons() {
                       <button type="button" className="btn" title={tr("skins:changeLookHelp")} onClick={() => useNav.getState().go("tools", `skins:custom:${shown.name}`)}>
                         {tr("skins:changeLook")}
                       </button>
-                      <PlayIt dirty={dirty} quiet={dirty || (!part && !onIn.length)} busy={!!working && !playing && working !== tx("busy.remixing")} working={working} onClick={() => void play()} />
                     </>
                   }
                 />

@@ -13,6 +13,8 @@ async function open(page: Page, studio: string, o: Parameters<typeof fakeStudios
   return sent;
 }
 const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
+/** 2.0: the studio's one way to play is the header's Test in Play (it saves first) */
+const testInPlay = (page: Page) => page.locator(".tools-head").getByRole("button", { name: "Test in Play" });
 
 test("a first class from an empty studio: name it, put it in a mode of your own, play it", async ({ page }) => {
   const sent = await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
@@ -43,35 +45,35 @@ test("a first class from an empty studio: name it, put it in a mode of your own,
   // Play it: in the mode it's on in
   const launched: unknown[] = [];
   await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
-  await page.getByRole("button", { name: "Play it" }).click();
+  await testInPlay(page).click();
   await expect(page.getByRole("dialog").getByRole("combobox", { name: "Game mode" })).toHaveValue("mymode");
   await page.getByRole("button", { name: "Start the game" }).click();
   await expect.poll(() => launched).toEqual([{ mode: "mymode", lang: "en" }]);
 });
 
-test("Play it saves, turns it on in the mode picked and starts the game, all in one", async ({ page }) => {
+test("Test in Play saves, turns it on in the mode picked and starts the game, all in one", async ({ page }) => {
   const sent = await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
   await page.locator('[data-starter="scout"]').click();
   const launched: unknown[] = [];
   await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
-  await page.getByRole("button", { name: "Save and play" }).click();
+  await testInPlay(page).click();
   await page.getByRole("button", { name: "Start the game" }).click();
   await expect.poll(() => launched).toEqual([{ mode: "classic", lang: "en" }]);
   expect(sent.classes).toHaveLength(1);
   expect(sent.classModes[0]).toMatchObject({ mode: "classic", classes: [{ class: "my_scout", team: "any" }] });
 });
 
-test("Play it: the running game's class at once, or a restart once it's been changed", async ({ page }) => {
+test("Test in Play: the running game's class at once, or a restart once it's been changed", async ({ page }) => {
   await open(page, "classes", { classes: classStatus({ classes: [cls("plain", { display: "Plain" })] }), live: { running: true, plugin: true, classes: ["plain"] } });
   const tried: unknown[] = [], launched: unknown[] = [];
   await page.route("**/api/tools/classes/try", (r) => (tried.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
   await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
-  await page.getByRole("button", { name: "Play it" }).click();
+  await testInPlay(page).click();
   await expect(page.getByText("You're Plain now.")).toBeVisible();
   expect(tried).toEqual([{ name: "plain" }]);
   await tab(page, "Stats");
   await page.getByRole("button", { name: "Tough" }).click();
-  await page.getByRole("button", { name: "Save and play" }).click();
+  await testInPlay(page).click();
   await page.getByRole("button", { name: "Restart the game" }).click();
   await expect.poll(() => launched).toEqual([{ mode: "classic", lang: "en", restart: true }]);
 });
@@ -179,7 +181,7 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(head).not.toContainText("once you save");
   await expect(head).toContainText("On in 2 modes");
-  await expect(head.getByRole("button", { name: "Play it" })).toBeVisible();
+  await expect(testInPlay(page)).toBeEnabled();
   expect(sent.weaponModes).toEqual(expect.arrayContaining([expect.objectContaining({ mode: "classic", offers: [{ weapon: "pump", price: 1200, team: null, give: "buy" }] }), expect.objectContaining({ mode: "mymode", offers: [{ weapon: "pump", price: null, team: null, give: "buy" }] })]));
   expect(graph!.graph.weapons).toEqual([{ weapon: "pump", price: null, team: null, give: "buy" }]);
   // its modes open the same thing; taking it out of one
@@ -204,7 +206,7 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await expect.poll(() => sent.weaponModes[sent.weaponModes.length - 1]).toMatchObject({ mode: "mymode", offers: [{ weapon: "medkit", give: "buy" }] });
 });
 
-test("a weapon's Play it is the class's: saves, turns it on in the mode picked and starts the game", async ({ page }) => {
+test("a weapon's Test in Play is the class's: saves, turns it on in the mode picked and starts the game", async ({ page }) => {
   // (the weapons' list is on the page in a window this wide)
   if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { weapons: weaponStatus({ installed: [] }), live: { running: false } });
@@ -212,7 +214,7 @@ test("a weapon's Play it is the class's: saves, turns it on in the mode picked a
   await page.locator('[data-section="look"]').getByRole("textbox").fill("Boom");
   const launched: unknown[] = [];
   await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
-  await page.getByRole("button", { name: "Save and play" }).click();
+  await testInPlay(page).click();
   const sheet = page.getByRole("dialog", { name: "Play Boom" });
   await expect(sheet).toContainText("This also turns it on in Classic");
   await expect(sheet).toContainText("say /weapons to buy it");
@@ -222,15 +224,15 @@ test("a weapon's Play it is the class's: saves, turns it on in the mode picked a
   expect(sent.weaponModes[0]).toMatchObject({ mode: "classic", offers: [{ weapon: "pump", give: "buy" }] });
 });
 
-test("a weapon's Play it: in your hands at once, or a restart once it's been changed", async ({ page }) => {
+test("a weapon's Test in Play: in your hands at once, or a restart once it's been changed", async ({ page }) => {
   await open(page, "weapons", { live: { running: true, plugin: true, weapons: ["rifle"] } });
   const given: unknown[] = [];
   await page.route("**/api/tools/weapons/give", (r) => (given.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
-  await page.getByRole("button", { name: "Play it" }).click();
+  await testInPlay(page).click();
   await expect(page.getByText("It's in your hands in the game.")).toBeVisible();
   expect(given).toEqual([{ name: "rifle" }]);
   await page.locator('[data-section="look"]').getByRole("textbox").fill("Other");
-  await page.getByRole("button", { name: "Save and play" }).click();
+  await testInPlay(page).click();
   await expect(page.getByRole("button", { name: "Restart the game" })).toBeVisible();
   await page.getByRole("button", { name: "Get it without restarting" }).click();
   await expect.poll(() => given.length).toBe(2);

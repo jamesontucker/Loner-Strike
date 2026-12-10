@@ -327,7 +327,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
         ..Default::default()
     };
     let mut readme = format!(
-        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA custom weapon for Counter-Strike 1.6 and Condition Zero with Loner-Strike (lonerstrike.com): no client mod, players download the files.\r\nIn the app: Tools > Community, Get. Its name is {}: modes offer it by that name.\r\n",
+        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA custom weapon for Counter-Strike 1.6 and Condition Zero with Loner-Strike (lonerstrike.com): no client mod, players download the files.\r\nIn the app: Community, Get. Its name is {}: modes offer it by that name.\r\n",
         item.summary, shared.name
     );
     if let Some(r) = &remix_of {
@@ -424,7 +424,7 @@ pub fn gamebanana_form(p: &Package) -> Value {
     let it = &p.item;
     let name = it.weapons.first().map(|w| w.name.as_str()).unwrap_or("");
     let mut text = format!(
-        "{}\n\nA custom weapon for Loner-Strike (lonerstrike.com): open Tools > Community in the app and click Get. Its name is {name}; modes offer it by that name, and bots buy and use it. No client mod: nothing in the download runs code, it's a weapons.ini section with its model, sounds and sprites.\n",
+        "{}\n\nA custom weapon for Loner-Strike (lonerstrike.com): open Community in the app and click Get. Its name is {name}; modes offer it by that name, and bots buy and use it. No client mod: nothing in the download runs code, it's a weapons.ini section with its model, sounds and sprites.\n",
         it.summary
     );
     if let Some(r) = &it.remix_of {

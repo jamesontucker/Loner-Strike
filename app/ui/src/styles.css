@@ -171,6 +171,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .side-dot.on { background: var(--ok); box-shadow: none; }
 .side-dot.warn { background: var(--warn); box-shadow: none; }
 .side-div { margin: 4px 4px 0; padding: 6px 4px 2px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--bone-faint); letter-spacing: .04em; text-transform: uppercase; }
+/* your game, the Host list's first row: "Your game · hosts when you play" */
+.your-game-row .side-server-name { flex: 0 1 auto; }
+.side-server-note { flex: 1; min-width: 0; font-size: 11px; font-weight: 500; color: var(--bone-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-server-note::before { content: "· "; }
 .side-role { flex: none; font-size: 11px; font-weight: 700; padding: 0 5px; border-radius: 2px; background: var(--panel); }
 
 /* ---- shared control (ShareControl.tsx): roles, people, invites, activity ---------------- */
@@ -647,6 +651,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .field { display: grid; gap: 5px; margin-bottom: 12px; }
 .field > span { font-weight: 600; }
 .field small { color: var(--bone-faint); font-size: 14px; }
+.field small.same-as { font-size: 13px; margin-top: -2px; }
 .field .search { max-width: none; }
 .address { font: 400 34px/1 var(--stencil); letter-spacing: .02em; margin: 10px 0 8px; word-break: break-all; }
 .address.small { font-size: 22px; }
@@ -1002,7 +1007,6 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .server-top { display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--bevel-lo); }
 .link.back { margin: 0; padding: 0; justify-self: start; }
 .server-title { font-size: 28px; }
-.server-tabs { margin-top: 4px; }
 .live.inline { display: inline-flex; font-size: inherit; }
 
 /* short windows: tighter still, so the sidebar never needs to scroll */
@@ -1064,13 +1068,51 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .ghost-label { display: block; height: 12px; width: 60%; border-radius: 2px; background: var(--panel); }
 @media (prefers-reduced-motion: reduce) { .skeleton-row, .map-card.ghost .map-pic { animation: none; } }
 
-/* ---- server page tabs: grouped; a sideways strip on phones ------------------------ */
-.server-tabs { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 4px; }
-.tab-group { display: grid; gap: 4px; }
-.tab-group-name { font-size: 12px; font-weight: 700; color: var(--bone-faint); }
-/* a group too wide for the page (a shared server's dimmed tabs say whose they are) wraps inside itself */
-.tab-group { min-width: 0; }
-.tab-group .chips { flex-wrap: wrap; }
+/* ---- a server's page: sections across the top, the open section's tabs below ------- */
+.sec-wrap { display: grid; gap: 10px; margin-top: 4px; min-width: 0; }
+.sec-bar { display: inline-flex; justify-self: start; max-width: 100%; gap: 2px; padding: 3px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; overflow-x: auto; scrollbar-width: none; }
+.sec-bar::-webkit-scrollbar { display: none; }
+.sec-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 2px; padding: 7px 16px; background: transparent; color: var(--bone-dim); font: 700 16px/1.2 var(--text); white-space: nowrap; cursor: pointer; }
+.sec-btn:hover { color: var(--bone); }
+.sec-btn[aria-current="true"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
+.sec-btn.locked { opacity: .6; }
+.sec-count { font-size: 12px; font-weight: 600; color: var(--bone-faint); font-variant-numeric: tabular-nums; }
+.sec-btn[aria-current="true"] .sec-count { color: var(--signal); opacity: .75; }
+.sec-btn .attn, .sec-tabs .attn { margin-inline-start: 0; }
+.sec-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.sec-tabs .chip { display: inline-flex; align-items: center; gap: 6px; }
+.sec-tabs .chip .chip-lock { margin-inline-start: 0; }
+/* a new server's next steps (Servers.tsx NextSteps) */
+.next-steps h3 { margin: 0; }
+.next-steps-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.next-steps-list li { display: grid; grid-template-columns: 22px auto 1fr; align-items: baseline; gap: 4px 10px; }
+.next-steps-list li small { grid-column: 3; }
+.next-step-mark { width: 16px; height: 16px; display: inline-grid; place-items: center; background: var(--bg); box-shadow: var(--sunken); color: var(--ok); font-weight: 700; font-size: 12px; line-height: 1; }
+.next-steps-list li.done { color: var(--bone-faint); }
+.next-steps-list .link, .yg-card .row > .link { justify-self: start; flex: none; width: auto; margin: 0; padding: 0; text-align: start; }
+@media (max-width: 760px) { .next-steps-list li { grid-template-columns: 22px 1fr; } .next-steps-list li small { grid-column: 2; } }
+/* Settings' "On this page" row */
+.settings-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.settings-jump .chip { display: inline-flex; align-items: center; gap: 6px; }
+.chip-new { padding: 0 5px; border-radius: 2px; background: var(--signal); color: var(--signal-ink); font-size: 11px; font-weight: 700; line-height: 16px; }
+/* your game's page (YourGame.tsx): Overview's cards; Game's and Library's links to their pages */
+.yg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.yg-card { display: grid; align-content: start; gap: 6px; }
+.yg-card h3 { margin: 0; }
+.yg-card p { margin: 0; }
+.yg-card .row { gap: 6px 16px; flex-wrap: wrap; justify-content: flex-start; margin-top: 4px; }
+.your-game .server-top .side-dot { display: inline-block; vertical-align: middle; margin-inline-end: 4px; }
+.yg-lead { margin: 0 0 10px; }
+.yg-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
+.yg-link { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr) auto auto; align-items: center; gap: 4px 14px; width: 100%; padding: 10px 14px; border: 0; border-radius: 2px; background: var(--panel); box-shadow: var(--raised); color: var(--bone); text-align: start; font: inherit; cursor: pointer; }
+.yg-link:hover { background: var(--panel-2); }
+.yg-link:hover .yg-go { color: var(--signal); }
+.yg-link .attn { margin-inline-start: 0; }
+.yg-go { grid-column: -2; color: var(--bone-faint); font-weight: 700; }
+@media (max-width: 760px) {
+  .yg-link { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .yg-link .muted { grid-column: 1 / -1; grid-row: 2; }
+}
 /* a shared server's tab that isn't your role's: still there, dimmed, with whose it is */
 .chip.locked { opacity: .55; }
 .chip.locked[aria-selected="true"] { opacity: .8; }
@@ -1081,12 +1123,9 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .home-hint { margin-bottom: 16px; }
 
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
-  /* (a thin visible bar, so the strip reads as one you can swipe) */
-  .server-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--signal) transparent; }
-  .tab-group { flex: none; }
-  .tab-group .chips { flex-wrap: nowrap; }
-  .server-tabs::-webkit-scrollbar { height: 3px; }
-  .server-tabs::-webkit-scrollbar-thumb { background: var(--signal); border-radius: 2px; }
+  /* the sections scroll sideways (faded edges say there are more); the tabs wrap under them */
+  .sec-bar { justify-self: stretch; }
+  .sec-btn { padding: 8px 14px; min-height: 44px; }
   /* 44px touch targets, and 16px text so phones don't zoom into fields */
   .btn, .chip, .seg button, .method, .nav-item { min-height: 44px; }
   /* a link styled as a button: its label centered in the taller box, like a real button's */
@@ -1633,6 +1672,8 @@ select option, select optgroup { background: var(--panel); color: var(--bone); }
 .probe p { margin: 6px 0 0; }
 /* long commands in the New server sheet wrap instead of widening it on a phone */
 .new-server code { overflow-wrap: anywhere; }
+/* (a short window: Make the server and Cancel stay in view while the form scrolls) */
+.new-server-actions { position: sticky; bottom: 0; z-index: 1; background: var(--panel); padding-block: 10px; margin-bottom: -10px; box-shadow: 0 -10px 12px -10px rgba(0,0,0,.45); }
 
 /* ---- something's happening ---------------------------------------------------------- */
 .spinner { display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -1px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
@@ -1725,9 +1766,9 @@ code.secret { padding: 5px 8px; background: var(--line); box-shadow: var(--sunke
 .waiting .spinner { vertical-align: -1px; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   /* faded edges where more tabs are off screen */
-  .server-tabs.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-  .server-tabs.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
-  .server-tabs.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+  .sec-bar.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+  .sec-bar.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
+  .sec-bar.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 }
 
 /* ---- attention counts in the sidebar: something in that section needs a look ---- */
@@ -1790,7 +1831,7 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
   .strip > .working-phone { flex-basis: 100%; margin: 0; padding: 2px 0 0; max-width: none; background: none; box-shadow: none; }
   /* long titles and buttons wrap instead of running off the screen */
   h2, .btn, .chip { white-space: normal; overflow-wrap: anywhere; }
-  .server-tabs .chip, .admin-tabs .chip, .rule-tabs .chip { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
+  .sec-tabs .chip, .sec-btn, .admin-tabs .chip, .rule-tabs .chip { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
   .launch { text-align: center; }
   .map-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* the keyboard is up: the tab bar would sit on top of it */
@@ -2289,3 +2330,88 @@ html.overlay body { background: var(--bg); }
 .trail-switch .name { display: inline-flex; align-items: center; gap: 4px; }
 .trail-switch.compact { margin: 0 0 0 auto; gap: 6px; font-family: var(--text); font-size: 12px; cursor: default; }
 .trail-switch.compact .seg button { min-height: 0; height: 22px; padding: 0 8px; font-size: 12px; }
+
+/* ---- 2.0: the sidebar's hubs (HubNav.tsx, hubs.ts) ------------------------------------- */
+.jump-btn {
+  display: flex; align-items: center; gap: 8px; width: calc(100% - 8px); margin: 0 4px 8px;
+  padding: 5px 8px; border: 0; border-radius: 2px; background: var(--bg); box-shadow: var(--sunken);
+  color: var(--bone-faint); font: inherit; font-size: 14px; font-weight: 600; text-align: start; cursor: text;
+}
+.jump-btn:hover { color: var(--bone-dim); }
+.jump-btn span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jump-btn kbd, .moved-note kbd, .jump-palette kbd { font: 600 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--bone-dim); background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+.hub { margin-top: 2px; }
+.hub-head {
+  width: 100%; display: flex; align-items: center; gap: 11px; padding: 5px 10px;
+  border: 0; border-radius: 3px; background: transparent; color: var(--bone-dim);
+  font: inherit; font-weight: 700; font-size: 16px; text-align: start;
+}
+.hub-head:hover { background: rgba(233, 227, 207, .06); color: var(--bone); }
+.hub-head > svg:first-child { flex: none; color: var(--bone-faint); }
+.hub.here .hub-head { color: var(--bone); }
+.hub.here .hub-head > svg:first-child { color: var(--signal); }
+.hub-head[aria-current="page"] { background: var(--panel); box-shadow: var(--raised); }
+.hub-text { flex: 1; min-width: 0; display: grid; }
+.hub-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-hint { font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--bone-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-head .fold-caret { flex: none; color: var(--bone-faint); }
+.hub-head .side-dot + .attn, .hub-head .side-dot + .tag { margin-inline-start: 0; }
+.hub-head .attn, .hub-head .tag { margin-inline-start: 0 !important; flex: none; }
+.hub-pages { margin: 2px 0 6px; padding-inline-start: 8px; }
+.nav-item.hub-page { gap: 9px; padding: 3px 10px; font-size: 14px; }
+.nav-item.hub-page svg { flex: none; color: var(--bone-faint); }
+.hub-page-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-pages .nav-subgroup { margin-inline: 10px 8px; }
+.hub-pages .side-servers { margin: 2px 0 4px; }
+.hub-group-fold { display: flex; align-items: center; gap: 6px; width: calc(100% - 18px); padding: 0; border: 0; background: transparent; font: inherit; font-size: 11px; font-weight: 700; color: var(--bone-faint); letter-spacing: .04em; text-transform: uppercase; text-align: start; cursor: pointer; }
+.hub-group-fold:hover { color: var(--bone-dim); }
+.hub-group-fold span { flex: 1; }
+@media (min-width: 761px) and (max-height: 1000px) {
+  .hub-head { padding-top: 3px; padding-bottom: 3px; }
+  .nav-item.hub-page { padding-top: 2px; padding-bottom: 2px; }
+  .jump-btn { margin-bottom: 6px; }
+}
+.moved-note { margin: 0 4px 10px; padding: 8px 10px; border-radius: 2px; background: var(--panel); box-shadow: var(--raised); border-inline-start: 3px solid var(--signal); font-size: 13px; }
+.moved-note b { color: var(--bone); }
+.moved-note p { margin: 4px 0 8px; color: var(--bone-dim); line-height: 1.35; }
+/* the More sheet: the same hubs, bigger for fingers */
+.hubs-sheet .jump-btn { width: 100%; margin: 4px 0 8px; min-height: 44px; font-size: 16px; }
+.hubs-sheet .hub-head { min-height: 48px; font-size: 17px; }
+.hubs-sheet .nav-item.hub-page { min-height: 44px; font-size: 16px; }
+/* Back to …: a cross-link brought you here (the bar under the top bar) */
+.back-pill { flex: none; margin-inline-start: auto; display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 0; border-radius: 10px; background: var(--panel-2); color: var(--signal); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.back-pill:hover { background: var(--panel); }
+/* the cross-link lines under a page's title ("Make your own in Skin Studio") and banners */
+.see-also { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; font-size: 13px; }
+.see-also .link { font-size: 13px; }
+/* Jump to: the map editor's palette look (p5.css), also outside the editor */
+.sheet.ed-palette { width: min(640px, 92vw); padding: 16px 18px; }
+/* Jump to (and the editor's palette) stays put at the top while its list grows and shrinks */
+@media (min-width: 761px) {
+  .sheet-backdrop:has(> .ed-palette) { align-items: start; padding-top: 12vh; }
+}
+.ed-palette-input { width: 100%; font-size: 15px; padding: 8px 10px; }
+.ed-palette-list { list-style: none; margin: 8px 0 4px; padding: 0; max-height: min(56vh, 520px); overflow-y: auto; }
+.ed-palette-list button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; border: 0; background: none; color: var(--bone); padding: 6px 8px; text-align: left; border-radius: 3px; font-size: 14px; }
+.ed-palette-list button.on { background: var(--panel-2); color: var(--signal); }
+.ed-palette-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-palette-side { display: inline-flex; gap: 8px; align-items: center; flex: none; }
+.ed-palette-empty { padding: 10px; }
+.ed-palette-head { padding: 8px 8px 2px; font-size: 11px; font-weight: 700; color: var(--bone-faint); letter-spacing: .04em; text-transform: uppercase; }
+/* the sidebar's hubs fill the list, and the open hub's pages scroll on their own when they don't
+   fit, so the hubs below it and Settings stay in view on a short window (HubNav ScrollingPages);
+   the list itself still scrolls on a window too short even for that */
+.sidebar .nav > .hubs { display: flex; flex-direction: column; height: 100%; }
+.sidebar .nav > .hubs > * { flex: none; }
+.sidebar .nav > .hubs > .hub.open:has(> .hub-pages) { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+.sidebar .hub.open > .hub-head { flex: none; }
+.sidebar .hub.open > .hub-pages { flex: 0 1 auto; min-height: 0; overflow: hidden auto; }
+.sidebar .hub-pages::-webkit-scrollbar { width: 8px; }
+.sidebar .hub-pages::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
+.sidebar .hub-pages::-webkit-scrollbar-thumb { background: var(--panel); box-shadow: var(--raised); min-height: 24px; }
+.sidebar .hub-pages::-webkit-scrollbar-button { display: none; }
+.sidebar .hub-pages[data-more="below"] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
+.sidebar .hub-pages[data-more="above"] { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
+.sidebar .hub-pages[data-more="both"] { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
+/* Get maps & more: where from (GameBanana here, Community for what's made with Loner-Strike) */
+.source-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }

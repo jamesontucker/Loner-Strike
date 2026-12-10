@@ -32,6 +32,14 @@ pub struct ReplyReq {
     pub rude: bool,
     /// the lobby's mood: "toxic", "normal" or "friendly"
     pub lobby: String,
+    /// a bot friend made after a real player: the model plays a fictional character with that
+    /// personality only and never claims anything about the real person (the user's rule)
+    pub fictional: bool,
+    /// what the bot remembers of this person from other days (gm_people's moments, the strongest
+    /// first, at most 2: "clutched a 1v3 with you on inferno, 3 days ago"); empty with memory off
+    pub memory: Vec<String>,
+    /// what the bot calls this person ("" none yet, or memory off)
+    pub nickname: String,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
@@ -65,6 +73,8 @@ impl ReplyReq {
         self.traits = plain(&self.traits, 160);
         self.relation = plain(&self.relation, 24).to_lowercase();
         self.lobby = plain(&self.lobby, 12).to_lowercase();
+        self.memory = self.memory.iter().take(2).map(|l| plain(l, 80)).filter(|l| !l.is_empty()).collect();
+        self.nickname = plain(&self.nickname, 24);
         let n = self.events.len();
         self.events = self.events.split_off(n.saturating_sub(3)).iter().map(|l| plain(l, 80)).filter(|l| !l.is_empty()).collect();
         let mut acts: Vec<String> = Vec::new();
@@ -177,6 +187,15 @@ impl ReplyReq {
         }
         if !self.rude {
             s.push_str(", never insults anyone");
+        }
+        if !self.memory.is_empty() {
+            s.push_str(&format!(", remembers: {}", self.memory.join("; ")));
+        }
+        if !self.nickname.is_empty() {
+            s.push_str(&format!(", calls {} \"{}\"", self.human, self.nickname));
+        }
+        if self.fictional {
+            s.push_str(&format!(", {FICTION}"));
         }
         if let Some(t) = self.topic() {
             s.push_str(&format!(", talking about {t}"));
@@ -339,6 +358,12 @@ Roleplaying Instructions:\n\
 - never explain, never offer help, never say you are an ai\n\
 - only write the line itself";
 
+/// For a bot friend made after a real player: what the model is told about who it plays.
+pub const FICTION: &str = "a fictional character with this personality only, who never claims anything about the real person the name comes from (no age, home, job, team or other facts)";
+
+/// The system prompt's extra rule for such a friend.
+pub const FICTION_RULE: &str = "\n- you play a fictional character named after a real player: personality only, never claim anything about the real person (no age, home, job, team or other facts)";
+
 /// Example turns: the shape every request takes, answered the way a pub player would.
 const EXAMPLES: &[(&str, &str)] = &[
     ("you are Wolf, chill. map de_dust2, score 3-5.\nkRaZy: nice try", "nt"),
@@ -412,7 +437,11 @@ const EXAMPLES_ACT: &[(&str, &str)] = &[
 
 pub fn chat_messages(r: &ReplyReq) -> Vec<Value> {
     let act = !r.actions.is_empty();
-    let mut m = vec![json!({"role": "system", "content": system_prompt(act, r.rude)})];
+    let mut sys = system_prompt(act, r.rude).to_string();
+    if r.fictional {
+        sys.push_str(FICTION_RULE);
+    }
+    let mut m = vec![json!({"role": "system", "content": sys})];
     let examples: &[(&str, &str)] = if act { EXAMPLES_ACT } else { EXAMPLES };
     for (u, a) in examples {
         m.push(json!({"role": "user", "content": u}));
@@ -479,7 +508,13 @@ pub fn trained_prompt(r: &ReplyReq) -> String {
         them = them.trim(),
         msg = r.message,
     );
-    format!("<|im_start|>system\ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>.<|im_end|>\n<|im_start|>user\n{body}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
+    // (a friend made after a real player: told it plays a fictional character, as gm_botchat does)
+    let fiction = if r.fictional {
+        format!(" {} is a fictional character with this personality only: never claim anything about the real person the name comes from.", r.bot)
+    } else {
+        String::new()
+    };
+    format!("<|im_start|>system\ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>.{fiction}<|im_end|>\n<|im_start|>user\n{body}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
 }
 
 /// The chat line and the action in the model's answer. Asked for JSON ({"say", "do"}) it
@@ -847,5 +882,50 @@ mod tests {
         assert_eq!(answer_text(PromptMode::Trained, &json!({"content": "<do:follow> k on u"})).as_deref(), Some("k on u"));
         assert_eq!(answer_text(PromptMode::Trained, &json!({"content": "<silent>"})).as_deref(), Some(""));
         assert_eq!(request_body(PromptMode::Trained, &r).0, "/completion");
+        assert!(!p.contains("fictional"));
+    }
+
+    /// A friend made after a real player: every prompt mode tells the model it's a fictional
+    /// character with that personality only; a plain bot's prompts don't mention it.
+    #[test]
+    fn fictional_friend_is_told_so() {
+        let mk = |fictional: bool| {
+            serde_json::from_value::<ReplyReq>(json!({"bot": "Mira", "human": "Player", "message": "where u from", "relation": "friend", "fictional": fictional}))
+                .unwrap()
+                .tidy()
+        };
+        let (real, plain_bot) = (mk(true), mk(false));
+        assert!(real.who().contains("a fictional character with this personality only"), "{}", real.who());
+        assert!(real.who().contains("never claims anything about the real person"));
+        assert!(continue_prompt(&real).contains("fictional character"));
+        let m = chat_messages(&real);
+        assert!(m[0]["content"].as_str().unwrap().ends_with(FICTION_RULE));
+        assert!(m.last().unwrap()["content"].as_str().unwrap().contains("fictional character"));
+        assert!(trained_prompt(&real).contains("or <silent>. Mira is a fictional character with this personality only: never claim anything about the real person"));
+        // (with actions too)
+        let mut act = real.clone();
+        act.actions = vec!["follow".into()];
+        assert!(chat_messages(&act)[0]["content"].as_str().unwrap().starts_with(SYSTEM_ACT_NICE));
+        assert!(chat_messages(&act)[0]["content"].as_str().unwrap().ends_with(FICTION_RULE));
+        for p in [continue_prompt(&plain_bot), trained_prompt(&plain_bot), chat_messages(&plain_bot).iter().map(|v| v["content"].to_string()).collect()] {
+            assert!(!p.contains("fictional"), "{p}");
+        }
+        // (an old plugin that doesn't send it: not fictional)
+        assert!(!serde_json::from_value::<ReplyReq>(json!({"bot": "x"})).unwrap().fictional);
+    }
+
+    /// Memories and a nickname reach the model's line about who it is; at most 2, cut to size.
+    #[test]
+    fn memory_and_nickname_in_the_prompt() {
+        let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Nap", "human": "Player", "message": "hi",
+            "memory": ["Player clutched a 1v3 with you on inferno, 3 days ago", "Player teamkilled you on dust2, yesterday", "a third"],
+            "nickname": "clutch god"})).unwrap().tidy();
+        assert_eq!(r.memory.len(), 2);
+        let w = r.who();
+        assert!(w.contains("remembers: Player clutched a 1v3 with you on inferno, 3 days ago; Player teamkilled you on dust2, yesterday"), "{w}");
+        assert!(w.contains("calls Player \"clutch god\""), "{w}");
+        assert!(!w.contains("a third"));
+        let none = serde_json::from_value::<ReplyReq>(json!({"bot": "Nap", "human": "Player"})).unwrap().tidy();
+        assert!(!none.who().contains("remembers") && !none.who().contains("calls"));
     }
 }

@@ -14,7 +14,8 @@
     "tidy:studio": "node scripts/tidy-studio-templates.mjs",
     "tauri": "node scripts/tauri.mjs",
     "tools:dev": "node scripts/tools-dev.mjs",
-    "test:tools": "playwright test"
+    "test:tools": "playwright test",
+    "fake:app": "vite --config tests/fake-app/vite.config.ts"
   },
   "dependencies": {
     "@dagrejs/dagre": "1.1.4",

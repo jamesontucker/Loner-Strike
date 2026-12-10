@@ -33,6 +33,23 @@
     "autoNote": "It asks before installing anything.",
     "autoLabel": "Check for updates when Loner-Strike starts"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike over your game: Career, bots, orders and maps without leaving it.",
+    "onComputer": "The overlay's settings are on the computer running Loner-Strike.",
+    "phoneNote": "The overlay on your phone, with the QR code: {{state}}. Its switch is Phone access.",
+    "on": "on",
+    "off": "off",
+    "phoneLink": "Settings › Phone →",
+    "looks": "What it looks like",
+    "looksNote": "A preview of the overlay in a game, and what works where (Windows, Mac, Linux).",
+    "looksLink": "Career › Overlay →",
+    "moved": "These were on Career › Overlay before; that page shows them and links here."
+  },
+  "jump": {
+    "label": "On this page",
+    "new": "new"
+  },
   "phone": {
     "title": "Use on your phone",
     "note": "Control the game from your phone on the same Wi-Fi.",

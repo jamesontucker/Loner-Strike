@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getJson, isAbort, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
+import { useNav } from "../../store";
 import { Info, LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
 import { failed, type Fail, type Summary, type View } from "./types";
 import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from "./parts";
@@ -73,6 +74,17 @@ export default function Career() {
     keep("ls.career.inside", to ? "1" : "");
     setInside(to);
   };
+  // a tab asked for from elsewhere ("tab:overlay": Settings › Overlay's What it looks like), with a career open
+  const focus = useNav((st) => st.focus);
+  useEffect(() => {
+    if (!focus?.startsWith("tab:")) return;
+    useNav.getState().clearFocus();
+    const want = focus.slice(4) as Tab;
+    if (![...TABS, ...PAGES].includes(want)) return;
+    setTab(want);
+    if (id) enter(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus]);
   const [fundOpen, setFundOpen] = useState(false);
   const loading = useRef(false);
 

@@ -676,7 +676,7 @@ export function BusyButton({ busy, label, busyLabel, className = "btn", disabled
 
 /** A page or section's title row: its buttons at the right, and `docs` (a docs.html section id)
  *  adds the Docs button there last, like the tools' headers. */
-export function SectionHead({ title, note, children, docs }: { title: string; note?: ReactNode; children?: ReactNode; docs?: string }) {
+export function SectionHead({ title, note, children, docs, see }: { title: string; note?: ReactNode; children?: ReactNode; docs?: string; /** 2.0: the cross-link to a page that sounds alike (crossLinks.tsx SeeAlso) */ see?: ReactNode }) {
   return (
     <div className="section-head">
       <div className="section-title">
@@ -689,6 +689,7 @@ export function SectionHead({ title, note, children, docs }: { title: string; no
         )}
       </div>
       {note && <p>{note}</p>}
+      {see}
     </div>
   );
 }
