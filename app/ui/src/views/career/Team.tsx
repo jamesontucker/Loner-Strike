@@ -1,9 +1,12 @@
 // The Team tab (mockup v5 07-team, 08-kick): the five standing in front of the clan's wall in
 // 3D with the lines between them, a plate under each, the bench and who's looking for a clan,
-// and the side card: click someone to see them, click another to swap them (or drag one onto
-// another), or kick them. Your role (kind, position, who calls) sits under it. Tonight's other
-// five moved to Scouting.
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type ReactElement } from "react";
+// and the side card. Clicking someone only shows them (arrow keys move between people too);
+// changing the five is always on purpose: drag one onto another (the drop says what happens),
+// or Swap… / Bench… / Put in lineup… on the card, which asks who with (the eligible lit, the
+// rest dimmed, Esc or Cancel to leave). A swap is one /lineup call, so its toast's Undo swaps
+// back. Kicking is on the card too. Your role (kind, position, who calls) sits under it.
+// Tonight's other five moved to Scouting.
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from "react";
 import { postJson, useActions } from "../../api";
 import { hasText, tr, useT } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
@@ -196,39 +199,173 @@ export default function Team({ view, setView, openTab }: TabProps) {
   })();
   const stagePeople: StagePerson[] = five.map((id, i) => ({ id, model: id === YOU ? youModel : modelOf(id, game), gun: id === YOU ? "m4a1" : (by(id)?.gun ?? "ak47"), x: xs[i], front: i === mid }));
 
-  // clicking: pick someone; with someone picked, the next one you click swaps with them
+  // ---- clicking only shows someone; swapping is on purpose: drag and drop, or a swap mode
+  // started from the card (Swap…, Bench…, Put in lineup…) where the next click picks who with.
+  // The same rules as lineup.rs: two of your clan (or you), never two on the bench, and you
+  // only trade positions with one of the five.
+  const lineupKey = `career:lineup:${c.id}`;
+  const saving = busy(lineupKey);
   const swappable = (id: string) => id === YOU || members.some((p) => p.id === id);
-  const swap = (a: string, b: string) =>
-    run(`career:lineup:${c.id}`, async () => {
+  const benchFlag = (id: string) => id !== YOU && !!by(id)?.bench;
+  const canSwap = (a: string, b: string) => a !== b && swappable(a) && swappable(b) && !(benchFlag(a) && benchFlag(b)) && !(a === YOU && benchFlag(b)) && !(b === YOU && benchFlag(a));
+  const [mode, setMode] = useState<{ from: string; only?: "five" | "bench" } | null>(null);
+  const [drag, setDrag] = useState<{ from: string; over: string | null } | null>(null);
+  const [moved, setMoved] = useState<string[]>([]);
+  // (what started swap mode, to give focus back when it's cancelled)
+  const startedBy = useRef<HTMLElement | null>(null);
+  const picking = mode ?? (drag ? { from: drag.from, only: undefined } : null);
+  const targetsOf = (from: string, only?: "five" | "bench") => [...five, ...bench.map((p) => p.id)].filter((id) => canSwap(from, id) && (only === "five" ? five.includes(id) : only === "bench" ? !five.includes(id) : true));
+  const targets = picking ? targetsOf(picking.from, picking.only) : [];
+  const isTarget = (id: string) => targets.includes(id);
+  /** what dropping or picking `to` does, said from `to`'s side */
+  const preview = (from: string, to: string) => (five.includes(from) && five.includes(to) ? t("team2.toSwap", { name: nameOf(to) }) : five.includes(to) ? t("team2.toBench", { name: nameOf(to) }) : t("team2.toIn", { name: nameOf(to) }));
+  const swap = (a: string, b: string, back = false) =>
+    run(lineupKey, async () => {
       const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/lineup`, { a, b }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(v)) return toast(v.error, true);
+      const was = five;
       setView(v);
-      setSel(null);
-      const benched = (id: string) => id !== YOU && !five.includes(id);
-      toast(benched(a) || benched(b) ? t("team2.swappedIn", { in: nameOf(benched(a) ? a : b), out: nameOf(benched(a) ? b : a) }) : t("team2.swapped", { a: nameOf(a), b: nameOf(b) }));
+      setMode(null);
+      setMoved([a, b]);
+      if (back) return toast(t("team2.swappedBack"));
+      const benched = (id: string) => id !== YOU && !was.includes(id);
+      const said = benched(a) || benched(b) ? t("team2.swappedIn", { in: nameOf(benched(a) ? a : b), out: nameOf(benched(a) ? b : a) }) : t("team2.swapped", { a: nameOf(a), b: nameOf(b) });
+      // (one call swapped them, so the same call swaps them back)
+      toast(said, false, { label: t("common:toast.undo"), run: () => void swap(a, b, true) }, 8000);
     }, t("team2.swapping"));
-  const click = (id: string) => {
-    if (busy(`career:lineup:${c.id}`)) return;
-    if (sel === id) return setSel(null);
-    if (sel && swappable(sel) && swappable(id) && !(by(sel)?.bench && by(id)?.bench && !five.includes(sel) && !five.includes(id))) return swap(sel, id);
-    setSel(id);
+  const startSwap = (from: string, only: "five" | "bench" | undefined, e: ReactMouseEvent<HTMLElement>) => {
+    const list = targetsOf(from, only);
+    if (!list.length || saving) return;
+    startedBy.current = e.currentTarget;
+    setDrag(null);
+    setMode({ from, only });
+    // (from the keyboard: straight to the first one to pick)
+    if (e.detail === 0) requestAnimationFrame(() => document.querySelector<HTMLElement>(`.team-tab [data-person="${list[0]}"]`)?.focus());
   };
-  const drag = (id: string) => ({
-    draggable: swappable(id),
+  const cancelSwap = () => {
+    setMode(null);
+    const el = startedBy.current;
+    requestAnimationFrame(() => el?.isConnected && el.focus());
+  };
+  const click = (id: string) => {
+    if (mode) {
+      if (id === mode.from) return cancelSwap();
+      if (saving || !isTarget(id)) return;
+      return void swap(mode.from, id);
+    }
+    setSel(sel === id ? null : id);
+  };
+  // Esc leaves swap mode (the kick dialog has its own)
+  useEffect(() => {
+    if (!mode || kicking) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), cancelSwap());
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [mode, kicking]); // eslint-disable-line react-hooks/exhaustive-deps
+  // (the two who just moved are marked for a moment)
+  useEffect(() => {
+    if (!moved.length) return;
+    const k = setTimeout(() => setMoved([]), 1400);
+    return () => clearTimeout(k);
+  }, [moved]);
+  // arrow keys, Home and End move between the people in a row; outside swap mode they show him
+  const arrows = (e: ReactKeyboardEvent<HTMLElement>) => {
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (step == null && e.key !== "Home" && e.key !== "End") return;
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>("[data-person]")];
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const n = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : clamp(i + step!, 0, items.length - 1);
+    items[n].focus();
+    if (!mode) setSel(items[n].dataset.person!);
+  };
+  const MIME = "text/x-ls-person";
+  /** the picture under the pointer while dragging: who, and their position */
+  const ghost = (e: DragEvent, id: string) => {
+    const g = document.createElement("div");
+    g.className = "team-ghost";
+    const b = document.createElement("b");
+    b.textContent = nameOf(id);
+    const s = document.createElement("span");
+    s.textContent = five.includes(id) ? t(`lineup.pos.${posOf(id)}`) : t("team2.bench");
+    const h = document.createElement("small");
+    h.textContent = t("team2.dragHint");
+    g.append(b, s, h);
+    document.body.append(g);
+    e.dataTransfer.setDragImage(g, 24, 20);
+    setTimeout(() => g.remove(), 0);
+  };
+  const dnd = (id: string) => ({
+    draggable: swappable(id) && !mode && !saving,
     onDragStart: (e: DragEvent) => {
-      e.dataTransfer.setData("text/x-ls-person", id);
+      if (!swappable(id) || mode || saving) return e.preventDefault();
+      e.dataTransfer.setData(MIME, id);
       e.dataTransfer.effectAllowed = "move";
+      ghost(e, id);
+      // (after the drag has started: changing the page inside dragstart can cancel it)
+      setTimeout(() => setDrag({ from: id, over: null }), 0);
     },
-    onDragOver: (e: DragEvent) => swappable(id) && e.dataTransfer.types.includes("text/x-ls-person") && e.preventDefault(),
-    onDrop: (e: DragEvent) => {
-      const from = e.dataTransfer.getData("text/x-ls-person");
+    onDragEnd: () => setDrag(null),
+    onDragOver: (e: DragEvent) => {
+      if (!drag || !isTarget(id)) return;
       e.preventDefault();
-      if (from && from !== id && swappable(from) && swappable(id)) void swap(from, id);
+      e.dataTransfer.dropEffect = "move";
+      if (drag.over !== id) setDrag({ ...drag, over: id });
+    },
+    onDragLeave: (e: DragEvent) => {
+      if (drag?.over === id && !e.currentTarget.contains(e.relatedTarget as Node | null)) setDrag((d) => d && { ...d, over: null });
+    },
+    onDrop: (e: DragEvent) => {
+      e.preventDefault();
+      const from = e.dataTransfer.getData(MIME) || drag?.from;
+      setDrag(null);
+      if (from && canSwap(from, id) && !saving) void swap(from, id);
     },
   });
+  /** a person's button's parts that change while picking: classes, label, and the drop's words */
+  const pickProps = (id: string, label: string) => {
+    if (!picking) return { cls: "", label, chip: null as string | null };
+    if (id === picking.from) return { cls: " is-from", label: mode ? `${label}: ${t("team2.cancelSwap")}` : label, chip: null };
+    if (isTarget(id)) {
+      const chip = preview(picking.from, id);
+      return { cls: ` is-pick${drag?.over === id ? " is-over" : ""}`, label: `${label}: ${chip}`, chip: drag ? (drag.over === id ? chip : null) : hover === id ? chip : null };
+    }
+    return { cls: " is-dim", label: `${label}, ${t("team2.cantPick")}`, chip: null };
+  };
+  /** the card's lineup buttons: Swap… (a starter, or you), Bench… (a starter, straight away when
+   *  only one can come in), Put in lineup… (the bench) */
+  const lineupActs = (id: string) => {
+    if (!swappable(id) || !targetsOf(id).length) return null;
+    const starter = five.includes(id);
+    const subs = starter && id !== YOU ? targetsOf(id, "bench") : [];
+    const busyText = (label: string) => (saving ? <><span className="spinner" aria-hidden="true" /> {t("team2.swapping")}</> : label);
+    const on = (only?: "five" | "bench") => mode?.from === id && mode.only === only;
+    return (
+      <div className="row team-acts team-lineup">
+        {starter ? (
+          <button type="button" className="btn small primary" aria-label={t("team2.swapLabel", { name: nameOf(id) })} aria-pressed={on()} aria-busy={saving || undefined} disabled={saving} onClick={(e) => (on() ? cancelSwap() : startSwap(id, undefined, e))}>
+            {busyText(t("team2.swap"))}
+          </button>
+        ) : (
+          <button type="button" className="btn small primary" aria-label={t("team2.putInLabel", { name: nameOf(id) })} aria-pressed={on("five")} aria-busy={saving || undefined} disabled={saving} onClick={(e) => (on("five") ? cancelSwap() : startSwap(id, "five", e))}>
+            {busyText(t("team2.putIn"))}
+          </button>
+        )}
+        {subs.length === 1 && <BusyButton className="btn small" busy={saving} label={t("team2.benchOne", { name: nameOf(subs[0]) })} busyLabel={t("team2.swapping")} onClick={() => void swap(id, subs[0])} />}
+        {subs.length > 1 && (
+          <button type="button" className="btn small" aria-label={t("team2.benchLabel", { name: nameOf(id) })} aria-pressed={on("bench")} disabled={saving} onClick={(e) => (on("bench") ? cancelSwap() : startSwap(id, "bench", e))}>
+            {t("team2.benchIt")}
+          </button>
+        )}
+      </div>
+    );
+  };
+  const banner = mode ? t(mode.only === "five" ? "team2.pickIn" : mode.only === "bench" ? "team2.pickBench" : "team2.pickSwap", { name: nameOf(mode.from) }) : "";
   // (a new view: whoever was picked may be gone)
   useEffect(() => {
     if (sel && sel !== YOU && !by(sel)) setSel(null);
+    if (mode && mode.from !== YOU && !by(mode.from)) setMode(null);
   }, [c.players]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const avg = (k: keyof Player["stats"]) => {
@@ -242,9 +379,26 @@ export default function Team({ view, setView, openTab }: TabProps) {
   };
 
   return (
-    <div className="team-tab">
+    <div className={`team-tab${picking ? " picking" : ""}`}>
       <MoreLinks view={view} openTab={openTab} tab="team" />
-      <section ref={stageRef} className={`team-stage${drawn ? " drawn" : ""}`} aria-label={t("team2.stage")}>
+      {/* swap mode's bar (and "Swapping…" while any swap saves): fixed, so it's seen from the
+          bench and the card too, and nothing moves under the pointer when it comes */}
+      <div className="team-modebox" role="status" aria-live="polite">
+        {(mode || saving) && (
+          <div className="team-modebar panel">
+            {saving ? (
+              <span className="team-modetext"><span className="spinner" aria-hidden="true" /> {t("team2.swapping")}</span>
+            ) : (
+              <>
+                <span className="team-modetext">{banner}</span>
+                <span className="sm dim team-modekeys">{t("team2.pickKeys")}</span>
+                <button type="button" className="btn small" onClick={cancelSwap}>{t("team2.cancel")}</button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+      <section ref={stageRef} className={`team-stage${drawn ? " drawn" : ""}${moved.length ? " moving" : ""}`} aria-label={t("team2.stage")}>
         {!drawn && (
           <div className="team-wall" aria-hidden="true">
             <div className="team-paint" style={{ color: paint }}>{c.clan.name}</div>
@@ -260,9 +414,10 @@ export default function Team({ view, setView, openTab }: TabProps) {
               logo={logo}
               tag={tag}
               paint={paint}
-              selected={sel}
+              selected={picking ? null : sel}
               hover={hover}
-              picking={!!sel}
+              marked={picking ? [picking.from, ...(drag?.over ? [drag.over] : [])] : []}
+              dimmed={picking ? five.filter((id) => id !== picking.from && !isTarget(id)) : []}
               tall={tall}
               feet={feet}
               onHeads={(h, miss) => {
@@ -273,23 +428,31 @@ export default function Team({ view, setView, openTab }: TabProps) {
             />
           </Suspense>
         )}
-        <div className={`team-men${sel ? " picking" : ""}`}>
-          {five.map((id, i) => (
-            <button
-              key={id}
-              type="button"
-              className={`team-man${sel === id ? " sel" : ""}`}
-              style={{ left: `${xs[i] * 100}%`, bottom: stand(i), height: tall + 4, zIndex: i === mid ? 3 : 2 }}
-              aria-pressed={sel === id}
-              aria-label={`${nameOf(id)}, ${t(`lineup.pos.${posOf(id)}`)}`}
-              onClick={() => click(id)}
-              onMouseEnter={() => setHover(id)}
-              onMouseLeave={() => setHover((h) => (h === id ? null : h))}
-              {...drag(id)}
-            >
-              {(!drawn || missing.includes(id)) && <Silhouette />}
-            </button>
-          ))}
+        <div className="team-men" role="group" aria-label={t("team2.stage")} onKeyDown={arrows}>
+          {five.map((id, i) => {
+            const pk = pickProps(id, `${nameOf(id)}, ${t(`lineup.pos.${posOf(id)}`)}`);
+            return (
+              <button
+                key={id}
+                type="button"
+                data-person={id}
+                className={`team-man${sel === id && !picking ? " sel" : ""}${pk.cls}${moved.includes(id) ? " moved" : ""}`}
+                style={{ left: `${xs[i] * 100}%`, bottom: stand(i), height: tall + 4, zIndex: i === mid ? 3 : 2 }}
+                aria-pressed={sel === id}
+                aria-disabled={pk.cls === " is-dim" || undefined}
+                aria-label={pk.label}
+                onClick={() => click(id)}
+                onMouseEnter={() => setHover(id)}
+                onMouseLeave={() => setHover((h) => (h === id ? null : h))}
+                onFocus={() => setHover(id)}
+                onBlur={() => setHover((h) => (h === id ? null : h))}
+                {...dnd(id)}
+              >
+                {(!drawn || missing.includes(id)) && <Silhouette />}
+                {pk.chip && <span className="team-chip" aria-hidden="true">{pk.chip}</span>}
+              </button>
+            );
+          })}
         </div>
         {box.w > 0 && (
           <Wires
@@ -305,7 +468,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
 
       <section className="team-plates" aria-label={t("lineup.title")}>
         {five.map((id) => (
-          <div key={id} className="team-plate">
+          <div key={id} className={`team-plate${picking && id !== picking.from && !isTarget(id) ? " is-dim" : ""}${moved.includes(id) ? " moved" : ""}`}>
             <b>{nameOf(id)}{by(id)?.ringer && <> <span className="bf-mark">{tr("botfriends:career.ringerTitle")}</span></>}</b>
             <span className="r">{t(`lineup.pos.${posOf(id)}`)}</span>
             <p>{line(id)}</p>
@@ -317,24 +480,49 @@ export default function Team({ view, setView, openTab }: TabProps) {
       <section className="team-under">
         <div className="team-bench">
           <h2>{t("team2.bench")}</h2>
-          <div className="row">
+          <div className="row" role="group" aria-label={t("team2.bench")} onKeyDown={arrows}>
             {bench.length ? (
-              bench.map((p) => (
-                <button key={p.id} type="button" className={`team-pers${sel === p.id ? " sel" : ""}`} aria-pressed={sel === p.id} onClick={() => click(p.id)} {...drag(p.id)}>
-                  <Portrait id={p.id} name={p.name} game={game} size={64} />
-                  <span>
-                    <b>{p.name}</b>
-                    <span className="sm">{t("team2.benchLine", { pos: t(`lineup.pos.${p.pos}`), form: t(`team2.form.${formWord(p)}`) })}</span>
-                    <Mood v={p.feel} />
-                  </span>
-                </button>
-              ))
+              bench.map((p) => {
+                const pk = pickProps(p.id, p.name);
+                const canIn = targetsOf(p.id, "five").length > 0;
+                return (
+                  <div key={p.id} className="team-slot">
+                    <button
+                      type="button"
+                      data-person={p.id}
+                      className={`team-pers${sel === p.id && !picking ? " sel" : ""}${pk.cls}${moved.includes(p.id) ? " moved" : ""}`}
+                      aria-pressed={sel === p.id}
+                      aria-disabled={pk.cls === " is-dim" || undefined}
+                      aria-label={pk.label}
+                      onClick={() => click(p.id)}
+                      onMouseEnter={() => setHover(p.id)}
+                      onMouseLeave={() => setHover((h) => (h === p.id ? null : h))}
+                      onFocus={() => setHover(p.id)}
+                      onBlur={() => setHover((h) => (h === p.id ? null : h))}
+                      {...dnd(p.id)}
+                    >
+                      <Portrait id={p.id} name={p.name} game={game} size={64} />
+                      <span>
+                        <b>{p.name}</b>
+                        <span className="sm">{t("team2.benchLine", { pos: t(`lineup.pos.${p.pos}`), form: t(`team2.form.${formWord(p)}`) })}</span>
+                        <Mood v={p.feel} />
+                      </span>
+                      {pk.chip && <span className="team-chip" aria-hidden="true">{pk.chip}</span>}
+                    </button>
+                    {canIn && (
+                      <button type="button" className="btn small team-in" aria-label={t("team2.putInLabel", { name: p.name })} disabled={!!picking || saving} onClick={(e) => startSwap(p.id, "five", e)}>
+                        {t("team2.putIn")}
+                      </button>
+                    )}
+                  </div>
+                );
+              })
             ) : (
               <p className="muted">{t("team2.benchEmpty")}</p>
             )}
           </div>
         </div>
-        <div className="team-lfc-box">
+        <div className={`team-lfc-box${picking ? " is-dim" : ""}`}>
           <h2>{t("team2.lfc")}</h2>
           {cands.length ? (
             <div className="team-lfc">
@@ -360,7 +548,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
         </div>
         <div className="team-sheet panel" aria-live="polite">
           {sel ? (
-            <Sheet id={sel} view={view} setView={setView} openTab={openTab} ties={ties} nameOf={nameOf} onKick={() => setKicking(sel)} swapping={busy(`career:lineup:${c.id}`)} />
+            <Sheet id={sel} view={view} setView={setView} openTab={openTab} ties={ties} nameOf={nameOf} onKick={() => setKicking(sel)} acts={lineupActs(sel)} />
           ) : (
             <>
               <h2>{c.clan.name}</h2>
@@ -441,24 +629,19 @@ function Wires({ ties, at, w, phone, label, name }: { ties: Tie[]; at: (id: stri
 
 // ---- the side card -----------------------------------------------------------------------------
 
-function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, swapping }: { id: string; view: View; setView: (v: View) => void; openTab: TabProps["openTab"]; ties: Tie[]; nameOf: (id: string) => string; onKick: () => void; swapping: boolean }) {
+function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id: string; view: View; setView: (v: View) => void; openTab: TabProps["openTab"]; ties: Tie[]; nameOf: (id: string) => string; onKick: () => void; acts: ReactNode }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
   const c = view.career;
   const p = c.players.find((x) => x.id === id);
-  const swapNote = swapping ? (
-    <p className="sm sig team-swapnote" role="status"><span className="spinner" aria-hidden="true" /> {t("team2.swapping")}</p>
-  ) : (
-    <p className="sm sig team-swapnote">{t("team2.swapNow")}</p>
-  );
   if (id === YOU) {
     return (
       <>
         <h2>{t("lineup.you")}</h2>
         <p className="sm">{t("team2.youBio", { pos: t(`lineup.pos.${view.you_pos}`).toLowerCase() })}</p>
         <p className="sm dim">{t("lineup.youNote")}</p>
-        {swapNote}
+        {acts}
       </>
     );
   }
@@ -534,7 +717,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, swapping }: {
         </ul>
       )}
       {last && <p className="sm dim">{t("team2.remembers")} {memoryText(last)}</p>}
-      {ours && swapNote}
+      {ours && acts}
       {ours && (
         <button type="button" className="btn danger small team-kick" onClick={onKick}>
           {t("kick.open", { name: p.name })}

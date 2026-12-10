@@ -3136,8 +3136,7 @@
       "starter_f": "Wants to start"
     },
     "teamplay": "Teamplay",
-    "hint": "Click someone to see them, swap them, or kick them. Or drag one onto another.",
-    "swapNow": "Now click who to swap with.",
+    "hint": "Click someone to see them. To change the five, use Swap… on their card or drag one onto another. Arrow keys move between people.",
     "swapping": "Swapping…",
     "swapped": "{{a}} and {{b}} swapped positions.",
     "swappedIn": "{{in}} is in for {{out}}.",
@@ -3285,7 +3284,26 @@
       "do": "Kick {{name}}",
       "keep": "Keep him",
       "keep_f": "Keep her"
-    }
+    },
+    "swap": "Swap…",
+    "swapLabel": "Swap {{name}} with someone",
+    "benchIt": "Bench…",
+    "benchLabel": "Bench {{name}}: pick who comes in",
+    "benchOne": "Bench, {{name}} comes in",
+    "putIn": "Put in lineup…",
+    "putInLabel": "Put {{name}} in the lineup: pick who goes to the bench",
+    "pickSwap": "Pick who to swap {{name}} with",
+    "pickBench": "Pick who comes in for {{name}}",
+    "pickIn": "Pick who {{name}} comes in for",
+    "pickKeys": "Esc to cancel",
+    "cancel": "Cancel",
+    "cancelSwap": "Cancel the swap",
+    "toSwap": "Swap with {{name}}",
+    "toBench": "Bench {{name}}",
+    "toIn": "Put {{name}} in",
+    "cantPick": "can't swap",
+    "swappedBack": "Swapped back.",
+    "dragHint": "Drop on someone to swap"
   },
   "more": {
     "events": {

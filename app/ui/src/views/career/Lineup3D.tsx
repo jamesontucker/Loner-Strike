@@ -4,7 +4,8 @@
 // player's own Half-Life files when they're there (halflife.wad, read through the assets
 // routes at run time; nothing is shipped), else an original procedural wall. The page puts its
 // own buttons over the figures (clicks, focus, labels): this only draws, and says where each
-// head is for the relationship lines.
+// head is for the relationship lines. After a swap the two walk to their new places (one off
+// the bench walks in from the side); the heads are said again once they stand.
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { wadTextureUrl } from "../tools/assets/assetsApi";
@@ -22,7 +23,10 @@ type Props = {
   paint: string;
   selected: string | null;
   hover: string | null;
-  picking: boolean;
+  /** while swapping: who's being swapped and where the drop would land (lit), who can't be
+   *  picked (dimmed) */
+  marked: string[];
+  dimmed: string[];
   /** the figures' height on screen (CSS px) and how far their feet stand above the bottom */
   tall: number;
   feet: number;
@@ -175,7 +179,8 @@ type Ctx = {
   shadows: Map<string, THREE.Mesh>;
   row: THREE.Group;
   shadowTex: THREE.Texture;
-  layout: () => void;
+  /** `from`: where the figures stood before a change, for them to walk from there */
+  layout: (from?: Map<string, THREE.Vector3>) => void;
   relayout: () => void;
   draw: () => void;
 };
@@ -252,17 +257,20 @@ export default function Lineup3D(p: Props) {
       if (gone || !size.w) return;
       const q = latest.current;
       for (const [id, f] of figs) {
-        const sel = q.selected === id;
-        f.glow(sel);
-        f.tint(sel ? 1.08 : q.hover === id ? 1.12 : q.picking ? 0.72 : 1);
+        const lit = q.selected === id || q.marked.includes(id);
+        f.glow(lit);
+        f.tint(q.dimmed.includes(id) ? 0.42 : q.hover === id ? 1.12 : lit ? 1.08 : 1);
       }
       renderer.render(scene, cam);
     };
     // lays the scene out for the stage's size: units per pixel from the figures' height, the
     // camera so the feet stand `feet` px above the bottom, the wall filling the view behind
-    const layout = () => {
+    let walk = 0;
+    const layout = (from?: Map<string, THREE.Vector3>) => {
       const w = host.clientWidth, h = host.clientHeight;
       if (!w || !h || gone) return;
+      cancelAnimationFrame(walk);
+      walk = 0;
       size = { w, h };
       renderer.setSize(w, h, false);
       const q = latest.current;
@@ -281,13 +289,18 @@ export default function Lineup3D(p: Props) {
       floor.position.set(0, 0.02, (D - WALL) / 2);
       spot.position.set(0, camY + visH * 0.9, D * 0.35);
       spot.target.position.set(0, camY * 0.6, -WALL);
+      const moves: { holder: THREE.Object3D; shadow?: THREE.Mesh; a: THREE.Vector3; b: THREE.Vector3 }[] = [];
+      const still = !from || matchMedia("(prefers-reduced-motion: reduce)").matches;
       for (const pp of q.people) {
         const f = figs.get(pp.id);
-        const x = (pp.x - 0.5) * w * upp;
-        const z = pp.front ? 10 : 0;
-        if (f) f.group.parent!.position.set(x, 0, z);
+        const b = new THREE.Vector3((pp.x - 0.5) * w * upp, 0, pp.front ? 10 : 0);
         const s = shadows.get(pp.id);
-        if (s) s.position.set(x, 0.05, z);
+        if (!f) continue;
+        // (someone new comes in from the nearer side, off the edge of the view)
+        const a = still ? b : (from?.get(pp.id) ?? new THREE.Vector3(Math.sign(b.x || 1) * ((w / 2) * upp + 40), 0, b.z));
+        if (a.distanceTo(b) > 0.5) moves.push({ holder: f.group.parent!, shadow: s, a, b });
+        f.group.parent!.position.copy(still ? b : a);
+        s?.position.set(f.group.parent!.position.x, 0.05, f.group.parent!.position.z);
       }
       // crates: two stacked at the left edge and a small one, two at the right, against the wall
       crates.children.forEach((m) => (m as THREE.Mesh).geometry.dispose());
@@ -322,7 +335,25 @@ export default function Lineup3D(p: Props) {
         });
       }
       paint();
-      report();
+      if (!moves.length) return report();
+      // the walk: eased, the one going right passes in front, the one going left behind
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / 560);
+        const e = 1 - Math.pow(1 - k, 3);
+        for (const m of moves) {
+          m.holder.position.lerpVectors(m.a, m.b, e);
+          m.holder.position.z += Math.sin(Math.PI * e) * (m.b.x > m.a.x ? 26 : -22);
+          m.shadow?.position.set(m.holder.position.x, 0.05, m.holder.position.z);
+        }
+        paint();
+        if (k < 1) walk = requestAnimationFrame(step);
+        else {
+          walk = 0;
+          report();
+        }
+      };
+      walk = requestAnimationFrame(step);
     };
     // (the page hears where the heads are once the people and the wall are in)
     let peopleIn = false;
@@ -337,10 +368,10 @@ export default function Lineup3D(p: Props) {
       row,
       shadowTex,
       draw,
-      relayout: layout,
-      layout: () => {
+      relayout: () => layout(),
+      layout: (from) => {
         peopleIn = true;
-        layout();
+        layout(from);
       },
     };
     // the floor and crates from the game's files (or plain ones)
@@ -359,6 +390,7 @@ export default function Lineup3D(p: Props) {
     return () => {
       gone = true;
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(walk);
       ro.disconnect();
       live.current = null;
       figs.forEach((f) => f.dispose());
@@ -385,6 +417,8 @@ export default function Lineup3D(p: Props) {
     const people = latest.current.people;
     void Promise.all(people.map((pp) => makeFigure(pp.model, latest.current.game, pp.gun).catch(() => null))).then((made) => {
       if (gone || live.current !== ctx) return made.forEach((f) => f?.dispose());
+      // (where everyone stood, for the walk to the new places; nothing on the first build)
+      const was = new Map([...ctx.figs].map(([id, f]) => [id, f.group.parent!.position.clone()]));
       ctx.figs.forEach((f) => f.dispose());
       ctx.figs.clear();
       ctx.shadows.forEach((s) => (s.removeFromParent(), s.geometry.dispose(), (s.material as THREE.Material).dispose()));
@@ -406,7 +440,7 @@ export default function Lineup3D(p: Props) {
         ctx.row.add(sh);
         ctx.shadows.set(pp.id, sh);
       });
-      ctx.layout();
+      ctx.layout(was.size ? was : undefined);
     });
     return () => {
       gone = true;
@@ -416,7 +450,7 @@ export default function Lineup3D(p: Props) {
   // selection and hover without a new scene
   useEffect(() => {
     live.current?.draw();
-  }, [p.selected, p.hover, p.picking]);
+  }, [p.selected, p.hover, p.marked.join(","), p.dimmed.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div ref={box} className="team-3d">
