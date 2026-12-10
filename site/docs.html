@@ -1074,7 +1074,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </table></div>
   <h2 id="place-hints" data-short="Place a hint">Place a hint</h2>
   <ol>
-    <li>Open <b>Tools › Nav fixer</b> and pick the map. (The bots need to <a href="#teach-bots">know the map</a> first.)</li>
+    <li>Open <b>Create › Nav fixer</b> and pick the map. (The bots need to <a href="#teach-bots">know the map</a> first.)</li>
     <li>Press <span class="kbd">H</span> for <b>Hints</b>.</li>
     <li>Pick a kind, then click the floor.</li>
     <li>For a camp or sniper spot, press <b>Face a spot</b> and click what the bot should watch.</li>
@@ -1144,7 +1144,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </table></div>
   <h2 id="tools-moving">Getting around</h2>
   <ul>
-    <li>Click a part of the top bar (<b>Tools › Nav fixer › de_dust2</b>), or <b>Back</b>, to go back.</li>
+    <li>Click a part of the top bar (<b>Create › Nav fixer › de_dust2</b>), or <b>Back</b>, to go back.</li>
     <li><span class="kbd">?</span> shows the page's keys; <span class="kbd">/</span> jumps to its search box.</li>
     <li><b>Focus</b> (<span class="kbd">Ctrl</span> <span class="kbd">Shift</span> <span class="kbd">Enter</span>, <span class="kbd">Cmd</span> on a Mac) hides everything but the tool.</li>
     <li>A tool opens on the map you last used it on.</li>
@@ -1164,7 +1164,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <figcaption>br_valley in the editor: tools on the left, panels on the right and below.</figcaption>
   </figure>
   <h2 id="editor-start">Start a map</h2>
-  <p>In <b>Tools › Map editor</b>:</p>
+  <p>In <b>Create › Map editor</b>:</p>
   <ul>
     <li><b>New map</b>: an open-sky room with two spawns per team.</li>
     <li><b>Open a project</b> (<code>.lsmap</code>), or pick from <b>Recent</b>.</li>
@@ -1346,7 +1346,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <figcaption>King of the Hill, one of the example modes, open in the Studio.</figcaption>
   </figure>
   <h2 id="studio-start">Start a mode</h2>
-  <p>In <b>Tools › Game Mode Studio</b>, start from a template (<b>Rifle Reward</b>, <b>Last Stand</b>, <b>Battle Royale</b>), one of the five <a href="#studio-examples">example modes</a>, or <b>Blank mode</b>. Name it and it's saved; <b>Your modes</b> lists them.</p>
+  <p>In <b>Create › Game Mode Studio</b>, start from a template (<b>Rifle Reward</b>, <b>Last Stand</b>, <b>Battle Royale</b>), one of the five <a href="#studio-examples">example modes</a>, or <b>Blank mode</b>. Name it and it's saved; <b>Your modes</b> lists them.</p>
   <p>New to the Studio? The first time you open it, it offers a one-minute <b>tour</b> on the Infection example: the canvas, adding nodes, My mode, Details, the three checks, Playtest and Install. <b>Not now</b> or <b>Don't show again</b> skip it, and the <b>?</b> menu next to <b>Find</b> has <b>Take the Studio tour</b> any time.</p>
   <figure class="shot">
     <picture><source srcset="img/1.0/studio-start.webp" type="image/webp"><img src="img/1.0/studio-start.png" alt="Game Mode Studio's start: the five example modes, the templates and Your modes" width="1440" height="900" loading="lazy"></picture>
@@ -1504,7 +1504,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="studio-install">Install and play</h2>
   <p><b>Install</b> builds the plugin and adds the mode to Play and the <span class="kbd">F3</span> menu. <b>More › Remove from the game</b> takes it out, <b>More › Show code</b> shows the plugin, and <b>Open in Plugin Studio</b> carries on in code. To test as you build, use the <a href="#studio-checks">checks</a> and <a href="#studio-debugging">Playtest</a>.</p>
   <h2 id="studio-share">Share a mode</h2>
-  <p>Package it from <b>Tools › Community › Publish › A game mode</b> and upload it to GameBanana (<a href="#publishing">how</a>). Only the graph is shared: each player's app builds the mode, so nothing that runs code travels. Your own models, sprites and sounds go with it wherever the mode names them (node settings, file variables, table cells). A mode that uses a power tool (server or AMX commands, kicking, calling other plugins) shows a badge for each, and players confirm before installing. Others can <b>Remix in Game Mode Studio</b>, which makes a new mode that credits yours.</p>
+  <p>Package it from <b>Community › Publish › A game mode</b> and upload it to GameBanana (<a href="#publishing">how</a>). Only the graph is shared: each player's app builds the mode, so nothing that runs code travels. Your own models, sprites and sounds go with it wherever the mode names them (node settings, file variables, table cells). A mode that uses a power tool (server or AMX commands, kicking, calling other plugins) shows a badge for each, and players confirm before installing. Others can <b>Remix in Game Mode Studio</b>, which makes a new mode that credits yours.</p>
   <p>Before you share: run a <b>Test run</b>, give it a clear description, and list the map markers it needs, so a mapper can make maps for it.</p>
 </section>
 
@@ -1699,7 +1699,7 @@ public on_spawn(id)
   <h2 id="first-weapon" data-short="Your first weapon" data-keywords="first weapon tutorial beginner start five minutes">Your first weapon in 5 minutes</h2>
   <p>A stronger AK-47, from nothing to firing it in the game. You can ignore every setting this doesn't mention.</p>
   <ol>
-    <li><b>Make it.</b> Open <b>Tools › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Then type its name.</li>
+    <li><b>Make it.</b> Open <b>Create › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Then type its name.</li>
     <li><b>Change one thing.</b> On the right, open <b>Damage</b> and move the <b>Damage</b> slider up.</li>
     <li><b>Try it on the range.</b> In the middle, press <b>Fire</b>. The numbers are the damage it did. Nothing here touches your game.</li>
     <li><b>Add it to a mode.</b> Press <b>Add to modes…</b> beside its name, check <b>Classic</b>, then <b>Done</b>. A weapon is <b>off everywhere until you do this</b>.</li>
@@ -1804,7 +1804,7 @@ public on_spawn(id)
   <div class="shot-todo">Screenshot to come: Class Studio, with a class and its abilities</div>
   <h2 id="first-class" data-keywords="first class tutorial beginner start five minutes">Your first class in 5 minutes</h2>
   <ol>
-    <li><b>Make it.</b> Open <b>Tools › Class Studio</b>, press <b>+ New class</b> and pick <b>Scout</b>.</li>
+    <li><b>Make it.</b> Open <b>Create › Class Studio</b>, press <b>+ New class</b> and pick <b>Scout</b>.</li>
     <li><b>Look.</b> Type a name, and pick who they look like.</li>
     <li><b>Stats.</b> Move <b>Speed</b>, then press <b>Race a normal player</b> to see the difference.</li>
     <li><b>Abilities.</b> Press <b>+ Add an ability</b> and pick one, like <b>Freeze</b>. The ▶ beside it shows it in 3D.</li>
@@ -2375,7 +2375,7 @@ lsctl logs        the last 100 console lines</code></pre>
 <section class="topic" id="running-a-server" data-group="Servers">
   <p class="crumb">Servers</p>
   <h1>Running a server</h1>
-  <p class="lead">Each server has these as tabs; your own game has them in the sidebar.</p>
+  <p class="lead">Each server has these as tabs; your own game has them in the sidebar's Play and Host.</p>
   <h2 id="admins">Admins and VIPs</h2>
   <p>In <b>Admins</b>, add people by SteamID as admins or VIPs, for good or for some days. <b>What each role gets</b> sets their powers, including which roles show a chat tag ([VIP], [MOD], [ADMIN], [OWNER]); Moderators and up also get a reserved slot. VIP perks (free armor, a defuse kit, extra money) and an optional donate link are under <b>VIP &amp; donations</b>. Admin and ban lists can be shared across your servers.</p>
   <h2 id="moderation">Moderation and stats</h2>
@@ -2452,7 +2452,7 @@ lsctl logs        the last 100 console lines</code></pre>
 <section class="topic" id="community" data-group="Share">
   <p class="crumb">Share</p>
   <h1>Community</h1>
-  <p class="lead">Maps, modes, prefabs, sprays and textures made with Loner-Strike, under <b>Tools › Community</b>. Find one, try it in a click, play it with bots.</p>
+  <p class="lead">Maps, modes, prefabs, sprays and textures made with Loner-Strike, under <b>Community</b>. Find one, try it in a click, play it with bots.</p>
   <figure class="shot">
     <picture><source srcset="img/1.0/community.webp" type="image/webp"><img src="img/1.0/community.png" alt="The Community browser: search and a filter for maps, modes, prefabs, sprays, textures and creatures, with cards for ls_outpost, br_valley, King of the Hill, Infection and Gun Game Lite, each with its badges and how bots play it" width="1440" height="900" loading="lazy"></picture>
   </figure>
@@ -2521,7 +2521,7 @@ lsctl logs        the last 100 console lines</code></pre>
   <h2 id="publish-steps">Publish a map</h2>
   <ol>
     <li>Compile the map into your game (the editor's <b>Publish…</b> brings you here once it has).</li>
-    <li>In <b>Tools › Community</b> › <b>Publish</b>, choose <b>A map</b> and pick it. The app says what's missing.</li>
+    <li>In <b>Community</b> › <b>Publish</b>, choose <b>A map</b> and pick it. The app says what's missing.</li>
     <li>Fill in <b>Name</b>, <b>Made by</b> (your GameBanana name), <b>About it</b>, the modes it's for, and up to 6 screenshots.</li>
     <li>Check <b>Credits for the files it uses</b> (<a href="#credits">below</a>).</li>
     <li><b>Make the package</b>: a <code>.zip</code> with the map, nav and knowledge, a fresh download list, the overview, the files it uses and a <code>README.txt</code> with the credits.</li>
