@@ -802,6 +802,261 @@ async fn api_export_texture(State(st): State<Shared>, h: HeaderMap, Json(q): Jso
     .await
 }
 
+// ---- Community: the "skin" kind ---------------------------------------------------------------
+//
+// Package: skins/skin.lsskin (the skin file, the same one Share saves), skins/preview.png|jpg,
+// loner-strike.json, README.txt. Nothing else. Get puts the skin with your skins (checked like a
+// file you open, check_skin); you apply it in Skin Studio. A skin of a shared custom weapon
+// (`custom:gb<id>_<name>`) needs that weapon: Get fetches it first (needs_weapons), like a mode's.
+
+pub const MAX_ZIP: u64 = 24 << 20;
+const PKG_SKIN: &str = "skins/skin.lsskin";
+const PKG_PREVIEW: &str = "skins/preview";
+
+/// A shared skin as the community list shows it (`skin` on an entry).
+#[derive(Debug, Clone, serde::Serialize, Deserialize, Default, PartialEq)]
+#[serde(default)]
+pub struct ItemSkin {
+    pub weapon: String,
+    pub textures: u32,
+    pub models: u32,
+}
+
+#[derive(Deserialize)]
+pub struct SkinPublishReq {
+    #[serde(flatten)]
+    pub publish: super::community::PublishReq,
+    /// the preview picture (PNG or JPEG, base64): Skin Studio's 3D view
+    pub preview: super::community::Shot,
+}
+
+/// The id a skin from Community has among your skins (its Community key).
+pub fn shared_id(key: &str) -> String {
+    let k: String = key.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '-' }).take(56).collect();
+    format!("cm-{k}")
+}
+
+fn tex_count(s: &Value) -> usize {
+    s["models"].as_array().map(|m| m.iter().map(|x| x["textures"].as_array().map_or(0, |t| t.len())).sum()).unwrap_or(0)
+}
+
+/// What publishing this skin would need fixed first.
+fn skin_blockers(s: &Value) -> (Vec<String>, Vec<String>) {
+    let weapon = s["weapon"].as_str().unwrap_or("");
+    let mut blockers = Vec::new();
+    let mut needs = Vec::new();
+    if let Some(n) = weapon.strip_prefix("custom:") {
+        if super::weaponkind::is_shared_name(n) {
+            needs.push(n.to_string());
+        } else {
+            blockers.push(format!("It's a skin of {n}, your own Weapon Studio weapon: others don't have that weapon. Share the weapon in Weapon Studio first, or share skins of game weapons and of weapons from Community."));
+        }
+    }
+    (blockers, needs)
+}
+
+pub fn readiness(g: &crate::game::Game, id: &str) -> Result<Value, String> {
+    let s = read_skin(&skin_path(g, id)?)?;
+    let (blockers, needs) = skin_blockers(&s);
+    let paths: Vec<String> = s["models"].as_array().into_iter().flatten().filter_map(|m| m["path"].as_str().map(str::to_string)).collect();
+    let w = s["weapon"].as_str().unwrap_or("");
+    let label = STOCK.iter().find(|(i, _)| *i == w).map(|(_, l)| l.to_string()).unwrap_or_else(|| w.trim_start_matches("custom:").to_string());
+    Ok(json!({"id": id, "name": s["name"], "weapon": s["weapon"], "label": label, "textures": tex_count(&s), "models": paths, "needs": needs, "blockers": blockers, "member": super::community::known_member()}))
+}
+
+pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_dir: &Path) -> Result<super::community::Package, String> {
+    use super::community::{decode_shot, md5_hex, package_refusal, Item, Kind, Package, SCHEMA};
+    use sha2::Digest;
+    use std::io::Write;
+    let s = read_skin(&skin_path(g, id)?)?;
+    let (blockers, needs) = skin_blockers(&s);
+    if let Some(b) = blockers.first() {
+        return Err(b.clone());
+    }
+    let one = |t: &str, n: usize| t.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(n).collect::<String>();
+    let title = one(&req.publish.title, 80);
+    let author = one(&req.publish.author, 40);
+    if title.is_empty() || author.is_empty() {
+        return Err("Give it a name and say who made it (your GameBanana name).".into());
+    }
+    let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
+    if super::creaturepack::namespace_of(member).is_none() {
+        return Err("Add your GameBanana profile link: Community lists what you share under your GameBanana account.".into());
+    }
+    let (pic, ext) = if req.preview.data.is_empty() { return Err("Add a preview picture (the 3D view).".into()) } else { decode_shot(&req.preview)? };
+    let weapon = s["weapon"].as_str().unwrap_or("").to_string();
+    let now = crate::sys::now() as u64;
+    let item = Item {
+        kind: Kind::Skin,
+        name: title.clone(),
+        author: author.clone(),
+        summary: one(&req.publish.summary, 400),
+        skin: Some(ItemSkin { weapon: weapon.clone(), textures: tex_count(&s) as u32, models: s["models"].as_array().map_or(0, |m| m.len()) as u32 }),
+        needs_weapons: needs.clone(),
+        added: now,
+        updated: now,
+        ..Default::default()
+    };
+    let label = STOCK.iter().find(|(i, _)| *i == weapon).map(|(_, l)| l.to_string()).unwrap_or_else(|| weapon.trim_start_matches("custom:").to_string());
+    let mut readme = format!(
+        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA weapon skin for the {label} in Counter-Strike 1.6 and Condition Zero, made with Loner-Strike's Skin Studio (lonerstrike.com).\r\nIn the app: Tools > Community, Get, then apply it in Skin Studio. Only the look changes, on your own computer.\r\n",
+        item.summary
+    );
+    if !needs.is_empty() {
+        readme.push_str(&format!("\r\nNeeds the custom weapon {} (Weapon Studio, from Community): Get fetches it.\r\n", needs.join(", ")));
+    }
+    let mut file = s.clone();
+    file["name"] = json!(title);
+    file["created"] = json!(0);
+    let manifest = json!({"schema": SCHEMA, "app": env!("CARGO_PKG_VERSION"), "item": item});
+    let entries: Vec<(String, Vec<u8>)> = vec![
+        ("README.txt".into(), readme.into_bytes()),
+        ("loner-strike.json".into(), serde_json::to_vec_pretty(&manifest).unwrap_or_default()),
+        (format!("{PKG_PREVIEW}.{ext}"), pic.clone()),
+        (PKG_SKIN.into(), serde_json::to_vec(&file).unwrap_or_default()),
+    ];
+    let contents: Vec<String> = entries.iter().map(|e| e.0.clone()).collect();
+    if let Some(why) = package_refusal(&item, &contents) {
+        return Err(why);
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    let stem = format!("{}-skin-loner-strike", file_name_for(&title, "x").trim_end_matches(".x").to_ascii_lowercase());
+    let mut buf = std::io::Cursor::new(Vec::new());
+    {
+        let mut z = zip::ZipWriter::new(&mut buf);
+        let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+        for (path, body) in &entries {
+            z.start_file(path.as_str(), opts).map_err(|e| e.to_string())?;
+            z.write_all(body).map_err(|e| e.to_string())?;
+        }
+        z.finish().map_err(|e| e.to_string())?;
+    }
+    let bytes = buf.into_inner();
+    if bytes.len() as u64 > MAX_ZIP {
+        return Err("The skin is too big to share.".into());
+    }
+    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    let shot_dir = out_dir.join(format!("{stem}-screenshots"));
+    let _ = std::fs::remove_dir_all(&shot_dir);
+    std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    let shot = format!("{stem}-1.{ext}");
+    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    let pkg = Package {
+        file: format!("{stem}.zip"),
+        size: bytes.len() as u64,
+        md5: md5_hex(&bytes),
+        sha256: sha2::Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect(),
+        contents,
+        screenshots: vec![shot],
+        item,
+        warnings: vec![],
+    };
+    let _ = std::fs::write(out_dir.join(format!("{stem}.json")), serde_json::to_vec_pretty(&pkg).unwrap_or_default());
+    Ok(pkg)
+}
+
+/// What to type into GameBanana's submit form (weapon skins go among the game's weapon skins).
+pub fn gamebanana_form(p: &super::community::Package) -> Value {
+    let it = &p.item;
+    let weapon = it.skin.as_ref().map(|s| s.weapon.as_str()).unwrap_or("");
+    let label = STOCK.iter().find(|(i, _)| *i == weapon).map(|(_, l)| l.to_string()).unwrap_or_else(|| weapon.trim_start_matches("custom:").to_string());
+    let mut text = format!(
+        "{}\n\nA weapon skin for the {label}, made with Loner-Strike's Skin Studio (lonerstrike.com): open Tools > Community in the app, click Get, then apply it in Skin Studio. Only the look changes, on your own computer: the download is a skin file (pictures for the weapon's textures) that the app turns into the game's model files. No client mod, nothing runs code.\n",
+        it.summary
+    );
+    if !it.needs_weapons.is_empty() {
+        text.push_str(&format!("\n- Needs the custom weapon {} from Community (the app fetches it).", it.needs_weapons.join(", ")));
+    }
+    json!({
+        "submitUrl": "https://gamebanana.com/mods/add", "game": "Counter-Strike 1.6", "category": "Skins > Weapons",
+        "title": it.name, "text": text, "tag": {"title": super::community::TAG_TITLE, "value": super::community::TAG_VALUE}, "file": p.file, "md5": p.md5,
+    })
+}
+
+/// The files a skin package may hold (anything else: refused, nothing kept).
+pub fn package_files_ok(names: &[String]) -> Result<(), String> {
+    for n in names {
+        let low = n.to_ascii_lowercase();
+        let preview = low.strip_prefix("skins/preview.").is_some_and(|e| ["png", "jpg", "jpeg"].contains(&e));
+        if !(low == PKG_SKIN || preview || low == "loner-strike.json" || low == "readme.txt") {
+            return Err(format!("The skin's download has a file a skin doesn't (\"{n}\"), so it wasn't added."));
+        }
+    }
+    if !names.iter().any(|n| n.eq_ignore_ascii_case(PKG_SKIN)) {
+        return Err("The download has no skin in it.".into());
+    }
+    Ok(())
+}
+
+/// Get: the skin goes in with your skins under its Community key (an update replaces it, and a
+/// skin that was on your game is applied again).
+pub fn install_shared(g: &crate::game::Game, src: &Path, mut note: super::communitylib::Installed, item: Option<&super::community::Item>) -> Result<Value, String> {
+    let names: Vec<String> = crate::archive::walk(src).iter().filter_map(|p| p.strip_prefix(src).ok().map(|r| r.to_string_lossy().replace('\\', "/"))).collect();
+    package_files_ok(&names)?;
+    let path = names.iter().find(|n| n.eq_ignore_ascii_case(PKG_SKIN)).map(|n| src.join(n)).ok_or("The download has no skin in it.")?;
+    let mut s = read_skin(&path)?;
+    // the list's entry and the file agree on the weapon
+    if let Some(w) = item.and_then(|i| i.skin.as_ref()).map(|k| k.weapon.as_str()) {
+        if w != s["weapon"].as_str().unwrap_or("") {
+            return Err("The skin in the download is for another weapon than its Community page says, so it wasn't added.".into());
+        }
+    }
+    let id = shared_id(&note.key());
+    if !note.name.is_empty() {
+        s["name"] = json!(clean_name(&note.name).unwrap_or_else(|_| s["name"].as_str().unwrap_or("").to_string()));
+    }
+    s["created"] = json!(crate::sys::now() as i64);
+    s["id"] = json!(id);
+    let r = save(g, s)?;
+    note.installed = crate::sys::now() as u64;
+    note.pending = 0;
+    if let Err(e) = super::communitylib::save(&super::communitylib::lib_dir(), &note) {
+        let _ = std::fs::remove_file(skin_path(g, &id)?);
+        return Err(e);
+    }
+    let msg = if r["reapplied"] == json!(true) { "Updated the skin, and in your game too.".to_string() } else { "Added the skin to Skin Studio. Apply it there to see it in your game.".to_string() };
+    Ok(json!({"ok": true, "kind": "skin", "skin": id, "message": msg}))
+}
+
+/// Remove: off your game if it's on, then out of your skins.
+pub fn uninstall_shared(g: &crate::game::Game, key: &str) -> Result<(), String> {
+    let id = shared_id(key);
+    if applied(g).contains_key(&id) {
+        let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
+        g.store.content.uninstall(&applied_key(g, &id))?;
+    }
+    let p = skin_path(g, &id)?;
+    if p.exists() {
+        std::fs::remove_file(&p).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+fn packages_dir() -> PathBuf {
+    crate::localdata::join(&crate::sys::app_dir().join("tools").join("community"), "packages")
+}
+
+async fn api_publish_ready(State(st): State<Shared>, axum::extract::Path(id): axum::extract::Path<String>) -> Response {
+    match game(&st) {
+        Ok(g) => blocking(move || readiness(&g, &id)).await,
+        Err(e) => fail(e),
+    }
+}
+
+async fn api_publish(State(st): State<Shared>, h: HeaderMap, axum::extract::Path(id): axum::extract::Path<String>, Json(req): Json<SkinPublishReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    match game(&st) {
+        Ok(g) => blocking(move || {
+            let pkg = build_package(&g, &id, &req, &packages_dir())?;
+            Ok(json!({"package": pkg, "form": super::community::publish_form(&pkg, req.publish.member)}))
+        })
+        .await,
+        Err(e) => fail(e),
+    }
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/skins/weapons", get(api_weapons))
@@ -817,6 +1072,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/skins/export", post(api_export))
         .route("/api/tools/skins/import", post(api_import))
         .route("/api/tools/skins/export-texture", post(api_export_texture))
+        .route("/api/tools/community/publish-skin/:id", get(api_publish_ready).post(api_publish).layer(axum::extract::DefaultBodyLimit::max(16 << 20)))
 }
 
 #[cfg(test)]
@@ -913,6 +1169,62 @@ mod tests {
         // and a normal one still fills: a triangle over the top-left half of an 8×8 texture
         let px = islands_of(8, 8, &[[(0, 0), (8, 0), (0, 8)]]);
         assert!(px.iter().filter(|&&v| v == 1).count() >= 28);
+    }
+
+    #[test]
+    fn community_skin_kind() {
+        // the package may only hold the skin, its preview, the manifest and the readme
+        let ok = |v: &[&str]| package_files_ok(&v.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        assert!(ok(&["skins/skin.lsskin", "skins/preview.png", "loner-strike.json", "README.txt"]).is_ok());
+        assert!(ok(&["skins/preview.png"]).is_err(), "no skin");
+        for bad in ["models/v_ak47.mdl", "skins/x.amxx", "skins/other.lsskin", "addons/metamod/x.dll"] {
+            assert!(ok(&["skins/skin.lsskin", bad]).is_err(), "{bad}");
+        }
+        assert_eq!(shared_id("mod-123"), "cm-mod-123");
+        assert!(valid_id(&shared_id("mod/../123")));
+        // a stock weapon's skin needs nothing; a shared weapon's needs it; your own weapon's can't go
+        let s = |w: &str| json!({"weapon": w});
+        assert_eq!(skin_blockers(&s("ak47")), (vec![], vec![]));
+        assert_eq!(skin_blockers(&s("custom:gb7_disc")), (vec![], vec!["gb7_disc".to_string()]));
+        assert_eq!(skin_blockers(&s("custom:disc")).0.len(), 1);
+        // an index entry of the kind reads back with its weapon
+        let it: super::super::community::Item = serde_json::from_value(json!({"kind": "skin", "gb": 5, "name": "Pink AK", "skin": {"weapon": "ak47", "textures": 3, "models": 2}})).unwrap();
+        assert_eq!(it.kind, super::super::community::Kind::Skin);
+        assert_eq!(it.skin.unwrap().weapon, "ak47");
+        assert!(super::super::community::Kind::Skin.can_install());
+    }
+
+    #[test]
+    fn a_skin_package_round_trip() {
+        let root = std::env::temp_dir().join(format!("ls-skinpkg-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("hl/cstrike/models")).unwrap();
+        std::fs::create_dir_all(root.join("app")).unwrap();
+        let g = crate::game::Game::with_app_dir(&root.join("hl"), "cstrike", &root.join("app"));
+        let v = json!({"format": FORMAT, "version": 1, "name": "Pink AK", "weapon": "ak47", "models": [
+            {"slot": "v", "path": "models/v_ak47.mdl", "textures": [{"index": 0, "name": "wood.bmp", "width": 8, "height": 4, "png": png_of(8, 4, [255, 95, 184, 255])}]}]});
+        let id = save(&g, v).unwrap()["id"].as_str().unwrap().to_string();
+        let mut req = SkinPublishReq { publish: Default::default(), preview: super::super::community::Shot { name: "p.png".into(), data: png_of(4, 4, [1, 2, 3, 255]) } };
+        req.publish.title = "Pink AK".into();
+        req.publish.author = "jam".into();
+        req.publish.member = 42;
+        let pkg = build_package(&g, &id, &req, &root.join("out")).unwrap();
+        assert_eq!(pkg.item.kind, super::super::community::Kind::Skin);
+        assert_eq!(pkg.item.skin.as_ref().unwrap().weapon, "ak47");
+        assert!(pkg.item.needs_weapons.is_empty());
+        package_files_ok(&pkg.contents).unwrap();
+        // the zip holds exactly that, and its skin file passes the open check
+        let f = std::fs::File::open(root.join("out").join(&pkg.file)).unwrap();
+        let mut z = zip::ZipArchive::new(f).unwrap();
+        let mut body = String::new();
+        std::io::Read::read_to_string(&mut z.by_name(PKG_SKIN).unwrap(), &mut body).unwrap();
+        let back = check_skin(&serde_json::from_str(&body).unwrap()).unwrap();
+        assert_eq!(back["weapon"], "ak47");
+        // no profile, no name: refused; your own Weapon Studio weapon's skin: refused
+        req.publish.member = 0;
+        req.publish.title = String::new();
+        assert!(build_package(&g, &id, &req, &root.join("out")).is_err());
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

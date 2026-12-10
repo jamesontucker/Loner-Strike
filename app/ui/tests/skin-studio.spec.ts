@@ -11,6 +11,9 @@ async function open(page: Page, problems: string[]) {
     if (m.type() === "error" && !IGNORED.some((r) => r.test(m.text()))) problems.push(`console: ${m.text()}`);
   });
   page.on("pageerror", (e) => problems.push(`crash: ${e.message}`));
+  page.on("response", (r) => {
+    if (r.status() >= 400 && r.status() !== 404) problems.push(`http ${r.status()}: ${r.request().method()} ${r.url().slice(0, 160)}`);
+  });
   await page.goto(`/tools-dev.html?open=skins:ak47`);
   await expect(page.getByRole("listbox", { name: "Textures" }).getByRole("option").first()).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".sks-view canvas")).toBeVisible({ timeout: 30_000 });

@@ -19,6 +19,9 @@ import { get } from "../common/api";
 import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "../registry";
 import { DevLanguageRoot, startDevLanguage } from "./devI18n";
 import Tools from "../Tools";
+import { lazy } from "react";
+// ?page=skins: the app's Skins & models page (its Skin Studio banner), for screenshots
+const MySkins = lazy(() => import("../../GetMore").then((m) => ({ default: m.MySkins })));
 
 const q = new URLSearchParams(location.search);
 
@@ -85,7 +88,7 @@ function Shell() {
         <main className="content" style={width ? { maxWidth: width } : undefined}>
           <PageBoundary>
             <Suspense fallback={<Skeleton rows={4} />}>
-              <Tools maps={maps} />
+              {q.get("page") === "skins" ? <MySkins /> : <Tools maps={maps} />}
             </Suspense>
           </PageBoundary>
         </main>

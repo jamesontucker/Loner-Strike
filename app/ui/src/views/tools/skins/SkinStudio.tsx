@@ -7,7 +7,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { useDirty } from "../../../store";
+import { useDirty, useNav } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
@@ -289,7 +289,8 @@ export default function SkinStudio() {
                   ) : (
                     <BusyButton className="btn small" busy={busy === `apply:${s.id}`} disabled={!!busy} label={tx("apply")} busyLabel={tx("busy.applying")} onClick={() => void act(`apply:${s.id}`, () => applySkin(s.id), tx("applied", { name: s.name }))} />
                   )}
-                  <button type="button" className="btn small" disabled={!!busy} onClick={() => void act(`share:${s.id}`, () => exportSkin(s.id), tx("sharedFile"))}>{tx("share")}</button>
+                  <button type="button" className="btn small" disabled={!!busy} onClick={() => void act(`share:${s.id}`, () => exportSkin(s.id), tx("sharedFile"))} title={tx("shareHelp")}>{tx("share")}</button>
+                  <button type="button" className="btn small" disabled={!!busy} onClick={() => useNav.getState().go("tools", `community:publish:skin:${s.id}`)} title={tx("publishHelp")}>{tx("publish")}</button>
                   <button
                     type="button"
                     className="btn small danger"
@@ -338,7 +339,7 @@ export default function SkinStudio() {
               <div className="sks-view">
                 {bundle.isError ? (
                   <LoadError text={errorText(bundle.error, tx("couldntOpenModel"))} onRetry={() => bundle.refetch()} />
-                ) : !bundle.data ? (
+                ) : !bundle.data || !info.data ? (
                   <p className="muted cs-preview-wait"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>
                 ) : (
                   <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>

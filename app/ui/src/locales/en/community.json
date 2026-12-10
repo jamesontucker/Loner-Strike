@@ -718,5 +718,15 @@
   "classSharedUnder": "Shared under your GameBanana account, with its own files: {{files}}.",
   "classNoOwnFiles": "none (it uses the game's)",
   "nextUploadClasses": "Next: upload it to GameBanana's Skins > Players.",
-  "classInStudio": "In Class Studio"
+  "classInStudio": "In Class Studio",
+  "skinKind": "Weapon skin",
+  "kindSkins": "Skins",
+  "addedSkin": "Added the skin to Skin Studio. Apply it there to see it in your game.",
+  "skinAlt": "This skin is in Skin Studio.",
+  "openSkinStudio": "Open Skin Studio",
+  "readingSkin": "Reading the skin…",
+  "couldntReadSkin": "Couldn't read the skin.",
+  "skinSharedAs": "Shared as a skin file ({{textures}}) for the {{weapon}}: pictures for its textures, nothing that runs code.",
+  "skinNeeds": "Needs {{weapon}} from Community: Get fetches it first.",
+  "nextUploadSkins": "Next: upload it to GameBanana's weapon skins."
 }

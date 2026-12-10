@@ -20,7 +20,7 @@
   "sharedFile": "Saved the skin file. Anyone with Loner-Strike can open it in Skin Studio.",
   "openFile": "Open a skin file",
   "imported": "Added the skin to your skins.",
-  "sharingNote": "Share a skin as a .lsskin file. Skins only change your own game: a server shows them to players only if it sends the models (and needs FastDL for that).",
+  "sharingNote": "Share a skin as a .lsskin file, or Publish it to Community. Skins only change your own game: a server shows them to players only if it sends the models (and needs FastDL for that).",
   "preview": "Preview",
   "weapon": "Weapon",
   "stockWeapons": "Game weapons",
@@ -110,5 +110,8 @@
   "changeLook": "Change look",
   "changeLookHelp": "Put your own textures on this weapon in Skin Studio",
   "makeOwnHint": "Want your own look? Make a skin from any picture or color, pink included.",
-  "openStudio": "Open Skin Studio"
+  "openStudio": "Open Skin Studio",
+  "shareHelp": "Save it as a .lsskin file to send to someone",
+  "publish": "Publish",
+  "publishHelp": "Share it on Community (GameBanana), so anyone with Loner-Strike can get it"
 }
