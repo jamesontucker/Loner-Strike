@@ -33,6 +33,8 @@ book t pistol name=mousesports pistol 4 halls
 book t gun name=SK A 1-3-1
 book t gun name=compLexity slow B
 book t gun name=H2k eco rush A left
+book t gun name=GX 1-2-2 to the apartments site
+book t gun name=Team9 mid then halls
 book ct mix
 book ct pistol name=Pistol 2 banana 3 A
 book ct pistol name=Pistol aggressive banana
@@ -56,6 +58,7 @@ book ct pistol name=H2k 2-3 pistol
 book ct gun name=SK.swe 3 B 2 A passive
 book ct gun name=Forze double smoke mid
 book ct gun name=Eco 4-1 hall push
+book ct gun name=TEC AWP left mid, 2 right mid
 plan t when=pistol often=often src=CSS era=all conf=well id=inf-t1 name=Pistol banana
 group 3 move=walk for=bomb name=Banana
 stop -1450 300 -63
@@ -2128,6 +2131,266 @@ stop 2300 300 160
 stop 2035 -250 272 do=hold on=contact
 post 2035 -250 272
 group 2 for=anchor name=Method moto: B stack, AWP down banana
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 650 2000 128 do=hold on=contact
+post 900 3200 160
+plan t often=often src=GX era=2003 conf=well id=p4-mp-gx-inf-t ref=GF-5263 name=GX 1-2-2 to the apartments site
+group 1 for=awp gun=awp name=AWP: watches banana
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96 do=hold until=60
+post 150 1300 96
+group 2 for=bomb name=Hallway
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=55
+stop 2035 -250 272 throw=flash
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+group 2 move=walk name=Mid, slow
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160 do=wait until=55 throw=flash
+stop 1400 300 160
+stop 1800 300 160
+stop 2300 300 160
+post 1800 300 160
+plan t when=pistol src=GG era=2003 conf=well id=p4-mp-gg-inf-t ref=GF-5264 name=GG pistol apartments noise, banana
+group 4 for=bomb name=Noise in the halls, regroup, banana
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272 do=hold for=6
+stop 900 -450 112
+stop 400 -100 74
+stop 275 750 50
+stop 150 1300 96
+stop 350 1700 120 do=wait throw=flash
+stop 650 2000 128
+stop 450 2750 160
+post 450 2750 160
+post 300 3100 160
+group 1 name=Waits at banana
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=wait
+stop 650 2000 128
+stop 450 2750 160
+post 650 2000 128
+plan t when=broke buy=save often=rarely src=GG era=2003 conf=well id=p4-mp-gg-inf-save ref=GF-5264 name=GG save: sniper nest, hide in B
+group 1 gun=save name=Mid rush to the sniper nest, then B
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160
+stop 1450 1000 160 do=hold until=60
+stop 1300 1225 160
+stop 1800 1150 160
+stop 1750 1750 160
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160 do=hold
+post 450 2750 160
+group 4 gun=save name=Spawn
+stop -1450 300 -63
+stop -700 300 0 do=hold
+post -700 300 0
+plan t deadline=85 src=TEC era=2003 conf=well id=p4-mp-tec-inf-t ref=GF-5266 name=TEC slow, timed rushes
+group 2 job=bait name=Up banana
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96
+stop 350 1700 120 do=hold until=60
+post 350 1700 120
+group 2 for=bomb name=Halls, timed rush
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272 do=wait until=62
+stop 1800 -400 272 throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+group 1 name=Mid, timed rush
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160 do=wait until=62 throw=flash
+stop 1400 300 160
+stop 1800 300 160
+stop 2300 300 160
+post 1800 300 160
+plan t src=zEx era=2003 conf=well id=p4-mp-zex-inf-t ref=GF-5269 name=zEx halls and mid
+finish name=zEx: hit the apartments site
+finish name=zEx: pull out to banana
+group 3 name=Halls, just above the stairs
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=hold until=50
+post 1800 -400 272
+group 2 name=Mid
+stop -1450 300 -63
+stop 900 570 96
+stop 1400 600 160 do=hold until=50
+post 1400 600 160
+plan t often=never src=zEx era=2003 conf=well id=p4-mp-zex-inf-a ref=GF-5269 name=zEx: hit the apartments site
+group 3 for=bomb name=Halls
+stop 1800 -400 272 do=wait throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+group 2 name=Mid
+stop 1400 600 160 do=wait throw=flash
+stop 1400 300 160
+stop 1800 300 160
+stop 2300 300 160
+post 1800 300 160
+plan t often=never src=zEx era=2003 conf=well id=p4-mp-zex-inf-b ref=GF-5269 name=zEx: pull out to banana
+group 3 for=bomb name=Halls back to banana
+stop 1800 -400 272
+stop 1400 -420 272
+stop 900 -450 112
+stop 400 -100 74
+stop 275 750 50
+stop 150 1300 96
+stop 350 1700 120 do=wait throw=flash
+stop 650 2000 128
+stop 450 2750 160
+post 450 2750 160
+post 300 3100 160
+group 2 name=Mid to banana
+stop 1400 600 160
+stop 900 570 96
+stop 275 750 50
+stop 150 1300 96
+stop 350 1700 120 do=wait throw=flash
+stop 650 2000 128
+stop 450 2750 160
+post 650 2000 128
+plan t often=often src=Team9 era=2003 conf=well id=p4-mp-t9-inf-t ref=GF-5271 name=Team9 mid then halls
+group 1 for=lurk name=Vesslan: alone on banana
+stop -1450 300 -63
+stop 150 700 96
+stop 150 1300 96 do=hold until=65
+post 150 1300 96
+group 2 for=bomb name=Mid pair (roof boost: holds alt mid)
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 300 160 do=wait until=50
+stop 1400 600 160 throw=flash
+stop 1400 300 160
+stop 1800 300 160
+stop 2300 300 160
+post 2300 300 160
+post 1800 300 160
+group 2 name=Halls, second
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=hold until=53
+stop 2035 -250 272 throw=flash
+stop 2300 300 160
+post 2035 -250 272
+plan t often=rarely src=hs-play era=2008-2012 conf=inferred id=p3-inf-boost name=Window boost cover
+group 1 for=awp gun=awp name=AWP: watches the blinds
+stop -1425 0 -32
+stop 900 570 96
+stop 1400 600 160 do=hold until=55
+stop 1400 300 160
+post 1400 300 160
+group 1 name=Pit: vs banana and center pushes
+stop -1450 300 -63
+stop 900 570 96 do=hold until=60
+post 900 570 96
+group 1 for=lurk name=Flank watch
+stop -1450 300 -63
+stop 275 750 50 do=hold until=65
+post 275 750 50
+group 2 for=bomb name=Window job (apartments)
+stop -1425 0 -32
+stop 400 -100 74
+stop 900 -450 112
+stop 1400 -420 272
+stop 1800 -400 272 do=wait until=55 throw=flash
+stop 2035 -250 272
+stop 2300 300 160
+post 2300 300 160
+post 2035 -250 272
+plan ct src=GX era=2003 conf=well id=p4-mp-gx-inf-ct ref=GF-5263 name=GX primary heavy, AWP secondary
+group 2 for=anchor name=Aihama Method: apartments site
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160 do=hold on=contact
+post 2300 300 160
+group 1 name=Kye: library
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160 do=hold on=contact
+post 2250 1000 160
+group 1 for=rotator name=Kim: swingman
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160 do=hold on=contact
+post 1800 1150 160
+group 1 for=awp gun=awp name=Maldonado: AWP banana, flanks
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 650 2000 128 do=hold on=contact
+post 900 3200 160
+plan ct src=TEC era=2003 conf=well id=p4-mp-tec-inf-ct ref=GF-5266 name=TEC AWP left mid, 2 right mid
+group 1 for=awp gun=awp name=Stromberg: AWP left mid / sandpit
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160 do=hold on=contact
+post 1800 1150 160
+group 1 name=Mudaly: right mid
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160
+stop 1800 300 160 do=hold on=contact
+post 1800 300 160
+group 1 for=rotator name=J.Gilbert: right mid, rotates to the halls
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2250 1000 160
+stop 1800 300 160 do=hold until=40 on=contact
+stop 2300 300 160
+stop 2035 -250 272 do=hold on=contact
+post 2035 -250 272
+group 2 for=anchor name=Banana site
+stop 2200 2450 80
+stop 900 3200 160
+stop 450 2750 160
+stop 600 2450 176 do=hold on=contact throw=flash
+post 450 2750 160
+plan ct src=Team9 era=2003 conf=well id=p4-mp-t9-inf-ct ref=GF-5271 name=Team9 stop mid, sweep the sandpits
+group 3 name=Stop the mid rush, then sweep
+stop 2200 2450 80
+stop 1750 1750 160
+stop 1800 1150 160
+stop 1450 1000 160 do=hold until=30 on=contact throw=he
+stop 1800 1150 160
+stop 2250 1000 160
+stop 1800 300 160 do=hold on=contact
+post 1800 300 160
+post 2300 300 160
+group 1 name=Halls
+stop 2200 2450 80
+stop 2500 1250 160
+stop 2300 300 160
+stop 2035 -250 272 do=hold on=contact
+post 2300 300 160
+group 1 for=anchor need=1 name=Banana: one man
 stop 2200 2450 80
 stop 900 3200 160
 stop 450 2750 160
