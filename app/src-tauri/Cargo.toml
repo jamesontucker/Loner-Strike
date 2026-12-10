@@ -73,7 +73,8 @@ libc = "0.2"
 winreg = "0.52"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_Storage_FileSystem", "Win32_System_SystemInformation", "Win32_System_Threading"] }
 # share/native.rs: the Windows Share window for a card (the same windows crate tauri uses)
-windows = { version = "0.62", features = ["ApplicationModel_DataTransfer", "Foundation", "Foundation_Collections", "Storage", "Storage_Streams", "Win32_Foundation", "Win32_System_WinRT", "Win32_UI_Shell"] }
+windows-collections = "0.3"
+windows = { version = "0.62", features = ["ApplicationModel_DataTransfer", "Foundation", "Foundation_Collections", "Storage", "Storage_Streams", "Win32_Foundation", "Win32_UI_Shell"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # share/native.rs: the macOS share sheet for a card (the objc2 crates tauri uses)

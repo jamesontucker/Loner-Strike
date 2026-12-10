@@ -83,10 +83,10 @@ pub fn share_sheet(app: &tauri::AppHandle, path: &Path, _x: f64, _y: f64) -> Res
     use tauri::Manager;
     let win = app.get_webview_window("main").ok_or("The Loner-Strike window isn't open.")?;
     let hwnd = win.hwnd().map_err(|e| e.to_string())?.0 as isize;
-    let file = win32::file(path).map_err(|e| format!("Couldn't hand the picture to Windows ({e})."))?;
+    let path = path.to_path_buf();
     let (tx, rx) = std::sync::mpsc::channel();
     app.run_on_main_thread(move || {
-        let _ = tx.send(win32::show(hwnd, file).map_err(|e| format!("The Share window didn't open ({e}).")));
+        let _ = tx.send(win32::file(&path).map_err(|e| format!("Couldn't hand the picture to Windows ({e}).")).and_then(|file| win32::show(hwnd, file).map_err(|e| format!("The Share window didn't open ({e})."))));
     })
     .map_err(|e| e.to_string())?;
     rx.recv_timeout(Duration::from_secs(10)).map_err(|_| "The Share window didn't open.".to_string())?
@@ -96,23 +96,20 @@ pub fn share_sheet(app: &tauri::AppHandle, path: &Path, _x: f64, _y: f64) -> Res
 mod win32 {
     use std::path::Path;
     use std::sync::Mutex;
-    use windows::core::{factory, Interface, Ref, HSTRING};
+    use windows::core::{factory, AgileReference, Interface, Ref, HSTRING};
     use windows::ApplicationModel::DataTransfer::{DataRequestedEventArgs, DataTransferManager};
-    use windows::Foundation::Collections::IIterable;
-    use windows::Foundation::TypedEventHandler;
+        use windows::Foundation::TypedEventHandler;
     use windows::Storage::Streams::RandomAccessStreamReference;
     use windows::Storage::{IStorageItem, StorageFile};
     use windows::Win32::Foundation::HWND;
-    use windows::Win32::System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED};
-    use windows::Win32::UI::Shell::IDataTransferManagerInterop;
+        use windows::Win32::UI::Shell::IDataTransferManagerInterop;
 
     /// the handler registered last (one at a time: each share replaces it)
     static TOKEN: Mutex<Option<i64>> = Mutex::new(None);
 
-    /// The file as Windows' storage item (off the window's thread: it waits on Windows).
+    /// The file as Windows' storage item (a local file: Windows answers at once; its storage
+    /// objects stay on the window's thread, where the Share window wants them).
     pub fn file(path: &Path) -> windows::core::Result<StorageFile> {
-        // (a thread of ours: WinRT needs its apartment; already set is fine)
-        let _ = unsafe { RoInitialize(RO_INIT_MULTITHREADED) };
         StorageFile::GetFileFromPathAsync(&HSTRING::from(path.as_os_str()))?.join()
     }
 
@@ -125,12 +122,15 @@ mod win32 {
         if let Some(t) = token.take() {
             let _ = dtm.RemoveDataRequested(t);
         }
+        // (the handler may be called from another thread: the file goes as an agile reference)
+        let agile = AgileReference::new(&file)?;
         let handler = TypedEventHandler::<DataTransferManager, DataRequestedEventArgs>::new(move |_, args: Ref<DataRequestedEventArgs>| {
             let Some(args) = args.as_ref() else { return Ok(()) };
+            let file: StorageFile = agile.resolve()?;
             let data = args.Request()?.Data()?;
             data.Properties()?.SetTitle(&HSTRING::from("Loner-Strike card"))?;
             let item: IStorageItem = file.cast()?;
-            let items: IIterable<IStorageItem> = vec![item].into();
+            let items: windows_collections::IIterable<IStorageItem> = vec![Some(item)].into();
             data.SetStorageItemsReadOnly(&items)?;
             data.SetBitmap(&RandomAccessStreamReference::CreateFromFile(&file)?)?;
             Ok(())

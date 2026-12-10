@@ -26,7 +26,7 @@ export type CardData = {
   clan_site: { url: string; clan?: ClanRef; title?: string; mode?: "full" | "header" };
   forum: { site?: string; board?: string; thread_title: string; replies?: number | string; views?: number | string; posts: { author: string; rank?: string; time?: string; text: string }[] };
   news: { site?: string; tagline?: string; date?: string; lead?: string; lead_sub?: string; headlines: { title: string; time?: string; tag?: string }[] };
-  verdict: { board?: string; case?: string; accused: string; accuser?: string; charge?: string; evidence?: string; verdict?: "cleared" | "banned" | "pending" | string; note?: string };
+  verdict: { board?: string; case?: string; accused: string; accuser?: string; charge?: string; evidence?: string; verdict?: "cleared" | "banned" | "guilty" | "pending" | "notProven" | string; note?: string };
   transfer: { kind?: "poached" | "signed" | "left" | string; player: string; from: ClanRef; to: ClanRef; fee?: string; quote?: string; stats?: Pair[] };
   cup_bracket: { cup: string; sub?: string; champion?: string; rounds: { a: string; b: string; sa?: number | string; sb?: number | string }[][] };
   story: { season?: string; clan: ClanRef; sub?: string; panels: { title: string; text: string; stat?: string }[] };

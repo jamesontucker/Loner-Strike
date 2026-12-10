@@ -1548,7 +1548,8 @@ fn t_verdict(c: &mut Ctx) {
     let (words, col) = match verdict.to_ascii_lowercase().as_str() {
         "cleared" | "" => ("CLEARED BY ADMINS".to_string(), "#2f7d3a"),
         "banned" => ("BANNED".to_string(), "#b3201a"),
-        "pending" => ("UNDER REVIEW".to_string(), "#9a6b12"),
+        "guilty" => ("GUILTY".to_string(), "#b3201a"),
+        "pending" | "notproven" | "not_proven" => (if verdict.eq_ignore_ascii_case("pending") { "UNDER REVIEW" } else { "NOT PROVEN" }.to_string(), "#9a6b12"),
         _ => (verdict.to_uppercase(), "#b3201a"),
     };
     let sw = (a.w * 0.5).min(560.0 * u);
