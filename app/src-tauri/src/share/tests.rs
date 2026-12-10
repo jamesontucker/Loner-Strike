@@ -250,6 +250,26 @@ fn private_things_are_hidden() {
         ("hook https://discord.com/api/webhooks/123/abcDEF_ghi-jkl", "abcDEF"),
         ("the server password is hunter22 lol", "hunter22"),
         ("signed in as JSMITH_LOGIN", "JSMITH_LOGIN"),
+        // webhooks in every form Discord hands out or people paste
+        ("discord.com/api/v10/webhooks/123456/tokTOK_abc-1", "tokTOK"),
+        ("https://discordapp.com/api/webhooks/123/zzTOKzz", "zzTOKzz"),
+        ("https://ptb.discord.com/api/v9/webhooks/1/ptbTOKEN", "ptbTOKEN"),
+        ("canary.discord.com/api/webhooks/1/canTOK", "canTOK"),
+        // a server's name with its port
+        ("join cs.example.org:27015 tonight", "cs.example.org"),
+        ("ip: my-server.de:27016", "my-server.de"),
+        // key-like link query values
+        ("https://stats.example.com/cb?user=7&token=abc123def", "abc123def"),
+        ("see example.com/x?api_key=K3Y99&page=2", "K3Y99"),
+        ("img.example.net/a.png?sig=f00ba4", "f00ba4"),
+        ("site.org/login?Password=letmein2", "letmein2"),
+        // Steam profiles
+        ("add me steamcommunity.com/id/viper_cs", "viper_cs"),
+        ("https://steamcommunity.com/profiles/76561198056158890/", "76561198056158890"),
+        // home folders name the computer's user
+        ("demo at /Users/jameson/Desktop/x.dem", "jameson"),
+        ("saved to C:\\Users\\Moose\\Documents", "Moose"),
+        ("log /home/ubuntu_lad/loner-strike", "ubuntu_lad"),
     ] {
         let out = clean(input, &p);
         assert!(!out.contains(gone), "{input:?} -> {out:?}");
@@ -271,6 +291,15 @@ fn game_text_stays() {
         "www.badhabits-clan.net",
         "Score: 3-0, map 2 of 3",
         "the password round: everyone knife",
+        // nothing that only looks like an address, a key or a home folder
+        "de_dust2 16:14, cs_office 12:30, de_inferno 3:16",
+        "Team.Liquid vs. Na.Vi: 2:1",
+        "[NiP] Ninjas in Pyjamas and -=TRJ=- clan",
+        "half 2: 15-15 at 45:00",
+        "fragwire.net/news?page=2&sort=new",
+        "the users and the home team",
+        "key round: 1v1 on the token map",
+        "the /home/ page",
     ] {
         assert_eq!(clean(s, &p), s, "{s}");
     }
@@ -398,5 +427,59 @@ fn agents_are_asked_with_every_word_and_never_send_pictures() {
         assert!(matches!(policy("POST", route, &json!({"card": long})), Policy::UserOnly(_)), "{route}");
     }
     assert!(matches!(policy("POST", "/api/cards/discord/hook", &json!({"url": "x"})), Policy::UserOnly(_)));
-    assert_eq!(policy("POST", "/api/cards/render", &json!({"card": card})), Policy::Change);
+    // render: text only for an agent (and no count of what was hidden: an_agent_gets_no_count...)
+    assert_eq!(policy("POST", "/api/cards/render", &card), Policy::Change);
+    let mut pic = card.clone();
+    pic["images"] = json!({"main": "iVBORw0KGgo="});
+    assert!(matches!(policy("POST", "/api/cards/render", &pic), Policy::UserOnly(_)));
+    assert!(matches!(policy("POST", "/api/cards/render", &json!({"template": "x", "images": "junk"})), Policy::UserOnly(_)));
+    // the clipboard: asked with every word, never a picture
+    match policy("POST", "/api/cards/copy", &card) {
+        Policy::Ask(q) => {
+            for w in ["clipboard", "forum", "bH are cheaters", "Moose", "gg no re", "87", "lol"] {
+                assert!(q.contains(w), "{w} not in the question: {q}");
+            }
+        }
+        p => panic!("copy: {p:?}"),
+    }
+    assert!(matches!(policy("POST", "/api/cards/copy", &pic), Policy::UserOnly(_)));
+}
+
+#[test]
+fn field_names_in_any_case_are_checked() {
+    for k in ["serverIp", "rconPassword", "discordWebhook", "apiKey", "authToken", "steamId", "playerSteamId", "hostName", "APIKey", "server-ip", "Server IP", "joinPassword", "webhookUrl", "clientSecret", "accessToken", "masterIps"] {
+        assert!(privacy::is_private_key(k), "{k} got through");
+    }
+    for k in ["tip", "skip", "zip", "description", "keys", "keys_pressed", "keysPressed", "toolTip", "isVIP", "vip", "map", "mapName", "ship", "clip", "trip_count", "score", "kills", "name", "team_name"] {
+        assert!(!privacy::is_private_key(k), "{k} dropped");
+    }
+    let mut v = json!({"map": "de_nuke", "serverIp": "x", "keysPressed": ["W", "A"], "players": [{"name": "Moose", "steamId": "y", "authToken": "z"}]});
+    assert_eq!(privacy::clean(&mut v, &here()), 3);
+    assert_eq!(v, json!({"map": "de_nuke", "keysPressed": ["W", "A"], "players": [{"name": "Moose"}]}));
+}
+
+#[test]
+fn webhooks_and_user_names_are_private_words() {
+    let w = super::hook_words("https://discord.com/api/webhooks/123/abcdefghijklmnopqrstuvwxyz");
+    assert_eq!(w, vec!["https://discord.com/api/webhooks/123/abcdefghijklmnopqrstuvwxyz", "abcdefghijklmnopqrstuvwxyz"]);
+    // the token on its own is hidden too
+    let p = Private { words: w, ..Default::default() };
+    assert_eq!(clean("tok abcdefghijklmnopqrstuvwxyz here", &p), "tok [hidden] here");
+    assert!(super::plain_user_name("jameson"));
+    for n in ["admin", "User", "root", "ab", " "] {
+        assert!(!super::plain_user_name(n), "{n}");
+    }
+}
+
+#[test]
+fn an_agent_gets_no_count_of_what_was_hidden() {
+    let user = super::render_answer(b"png", 10, 20, 3, "f.png", false);
+    assert_eq!(user["hidden"], json!(3));
+    let agent = super::render_answer(b"png", 10, 20, 3, "f.png", true);
+    assert!(agent.get("hidden").is_none(), "{agent}");
+    assert_eq!((agent["width"].clone(), agent["file"].clone()), (json!(10), json!("f.png")));
+    let mut h = axum::http::HeaderMap::new();
+    assert!(!super::from_agent(&h));
+    h.insert(super::AGENT_HEADER, "1".parse().unwrap());
+    assert!(super::from_agent(&h));
 }
