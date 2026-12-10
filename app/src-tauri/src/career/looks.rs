@@ -56,7 +56,45 @@ pub fn lose(c: &mut Career, id: &str) {
 /// Whether your five wear the clan logo patch (jerseys bought); the per-night patch on the
 /// server's models checks this (night.rs, Career UI agent)
 pub fn jersey_patch(c: &Career) -> bool {
-    has(c, "jerseys")
+    has(c, "jerseys") || jerseys_free(c)
+}
+
+/// The rule for the logo on your players (career extra "looksRules".jerseysFree): earned by
+/// buying jerseys in a normal career, free in a Custom world, unless the rule says otherwise
+pub fn jerseys_free(c: &Career) -> bool {
+    c.extra.get("looksRules").and_then(|r| r.get("jerseysFree")).and_then(|v| v.as_bool()).unwrap_or_else(|| super::budget::custom_world(c))
+}
+
+/// Personal awards belong to the player who earned them and leave with him (seen on his new
+/// clan); everything else (cups, LANs, rivalry plaques, jerseys, sponsors) stays with the clan
+pub const PERSONAL: &[&str] = &["gun_engrave", "mvp_trim", "clutch_decal"];
+
+fn personal(l: &Value) -> bool {
+    l["kind"].as_str().is_some_and(|k| PERSONAL.contains(&k))
+}
+
+/// The clan a personal award's owner plays for now ("" when he's gone from the career)
+fn owner_clan(c: &Career, l: &Value) -> String {
+    l["who"].as_str().and_then(|w| c.player(w)).map(|p| p.clan.clone()).unwrap_or_default()
+}
+
+/// Your clan's looks: the clan's own, and personal awards of players still with you
+pub fn mine(c: &Career) -> Vec<Value> {
+    list(c).into_iter().filter(|l| !personal(l) || owner_clan(c, l) == c.clan.id || l["who"] == json!("you")).collect()
+}
+
+/// The trophy cabinet's "former members" shelf: personal awards that left with their players
+pub fn former(c: &Career) -> Vec<Value> {
+    list(c)
+        .into_iter()
+        .filter(|l| personal(l) && l["who"] != json!("you") && owner_clan(c, l) != c.clan.id)
+        .map(|mut l| {
+            let clan = owner_clan(c, &l);
+            l["nowAt"] = json!(clan);
+            l["nowAtName"] = json!(if clan.is_empty() { String::new() } else { c.clan_name(&clan) });
+            l
+        })
+        .collect()
 }
 
 /// Buys jerseys or the server pack from the fund
@@ -151,13 +189,15 @@ pub fn rival(c: &Career, clan: &str) -> Value {
     let div = c.league.as_ref().map(|s| s.division.clone()).unwrap_or_default();
     let seeded = clan.bytes().fold(5u32, |h, b| h.wrapping_mul(31) ^ b as u32) % 2 == 0;
     let sponsor = super::money::sponsor(&div).map(|(w, _)| w);
-    json!({"jersey": seeded || div != "open", "sponsor": sponsor, "champion": c.league.as_ref().and_then(|s| s.extra.get("champion")).and_then(|v| v.as_str()) == Some(clan)})
+    // (personal awards earned with you, on players who play for them now)
+    let personal: Vec<Value> = list(c).into_iter().filter(|l| personal(l) && owner_clan(c, l) == clan).collect();
+    json!({"jersey": seeded || div != "open", "sponsor": sponsor, "champion": c.league.as_ref().and_then(|s| s.extra.get("champion")).and_then(|v| v.as_str()) == Some(clan), "personal": personal})
 }
 
 pub fn view(c: &Career) -> Value {
     let me = &c.clan.id;
     let near: Vec<Value> = c.players.iter().filter(|p| &p.clan == me && !has(c, &format!("engrave_{}_{}", p.id, p.gun))).map(|p| json!({"who": p.id, "gun": p.gun, "kills": kills_with(c, &p.id, &p.gun), "need": ENGRAVE_AT})).collect();
-    json!({"unlocks": list(c), "jerseys": JERSEYS, "serverPack": SERVER_PACK, "progress": near, "rivals": c.others.iter().map(|o| json!({"clan": o.id, "looks": rival(c, &o.id)})).collect::<Vec<_>>()})
+    json!({"unlocks": mine(c), "former": former(c), "jerseysFree": jerseys_free(c), "jerseys": JERSEYS, "serverPack": SERVER_PACK, "progress": near, "rivals": c.others.iter().map(|o| json!({"clan": o.id, "looks": rival(c, &o.id)})).collect::<Vec<_>>()})
 }
 
 #[cfg(test)]
@@ -196,5 +236,23 @@ mod tests {
         }
         sync_sponsor(&mut c);
         assert!(list(&c).iter().filter(|l| l["kind"] == json!("sponsor_patch")).all(|l| l["gone"] == json!(true)));
+        // he leaves: his engraving and decal go with him (the former members' shelf, and on his
+        // new clan); the jerseys stay
+        let other = c.others[0].id.clone();
+        c.player_mut(&p.id).unwrap().clan = other.clone();
+        assert!(!mine(&c).iter().any(|l| l["who"] == json!(p.id)));
+        assert_eq!(former(&c).len(), 2);
+        assert_eq!(rival(&c, &other)["personal"].as_array().unwrap().len(), 2);
+        assert!(mine(&c).iter().any(|l| l["id"] == json!("jerseys")));
+    }
+
+    #[test]
+    fn jerseys_free_only_in_a_custom_world_by_default() {
+        let mut c = crate::career::new_career("looks2", "cstrike", 1);
+        assert!(!jersey_patch(&c));
+        c.extra.insert("customWorld".into(), json!(true));
+        assert!(jersey_patch(&c));
+        c.extra.insert("looksRules".into(), json!({"jerseysFree": false}));
+        assert!(!jersey_patch(&c));
     }
 }

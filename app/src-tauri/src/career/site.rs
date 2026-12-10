@@ -5,7 +5,9 @@
 //!   welcome post, a shoutbox rivals sign (a vandal line after you beat a rival, Drama on), a
 //!   visitor counter that grows with reputation and crowds. **Customizer** (a few fun minutes):
 //!   theme, colors (from the logo or custom), who poses in the banner (or your own picture), title,
-//!   slogan, sidebar blocks and their order, a MIDI joke toggle, the counter style. The clan logo is
+//!   slogan, sidebar blocks and their order, the counter style, and a Winamp-style MP3 player block
+//!   with your own file (none shipped; off by default; "Autoplay when the site opens" is a separate
+//!   option, off by default, and the app-wide "Mute all site music" overrides it). The clan logo is
 //!   always used (banner, tab icon, 88x31 button, avatars when on).
 //! - **Rival sites**: generated from their colors and history, no state.
 //! - **League forum**: threads from what happened (claims, feuds, derbies, cups), replies by name.
@@ -17,7 +19,11 @@ use super::save::{Career, Night, Outcome};
 use serde_json::{json, Map, Value};
 
 pub const THEMES: &[&str] = &["camo", "chrome", "inferno", "plasma", "desert", "carbon"];
-pub const BLOCKS: &[&str] = &["nextMatch", "shoutbox", "server", "poll", "sponsors", "online"];
+pub const BLOCKS: &[&str] = &["nextMatch", "shoutbox", "server", "poll", "sponsors", "online", "music"];
+/// Your own files for the site: an MP3 for the player, a banner picture
+pub const MAX_MP3: u64 = 15 << 20;
+pub const MAX_IMAGE: u64 = 2 << 20;
+const FILES: &[&str] = &["music.mp3", "banner.png", "banner.jpg", "banner.gif"];
 pub const COUNTERS: &[&str] = &["lcd", "odometer", "flames", "hidden"];
 const MAX_POSTS: usize = 20;
 const MAX_SHOUTS: usize = 12;
@@ -130,12 +136,21 @@ pub fn set_custom(c: &mut Career, v: &Value) -> Result<(), String> {
     }
     for id in BLOCKS {
         if !blocks.iter().any(|x| x["id"] == json!(id)) {
-            blocks.push(json!({"id": id, "on": *id != "online"}));
+            blocks.push(json!({"id": id, "on": !matches!(*id, "online" | "music")}));
         }
     }
     m.insert("blocks".into(), json!(blocks));
     m.insert("welcome".into(), json!(clean(v["welcome"].as_str().unwrap_or(""), 600)));
-    m.insert("midi".into(), json!(v["midi"].as_bool().unwrap_or(false)));
+    // (the MP3 player: the file only comes from the upload; never plays unless asked)
+    let old = c.extra.get("site").and_then(|s| s.get("custom")).and_then(|x| x.get("music")).cloned().unwrap_or(json!({}));
+    let mu = &v["music"];
+    m.insert(
+        "music".into(),
+        json!({"file": old["file"].clone(), "title": old["title"].clone(), "on": mu["on"].as_bool().unwrap_or(false), "autoplay": mu["autoplay"].as_bool().unwrap_or(false), "volume": mu["volume"].as_u64().unwrap_or(30).min(100)}),
+    );
+    if let Some(img) = c.extra.get("site").and_then(|s| s.get("custom")).and_then(|x| x.get("image")).cloned().filter(|_| !m.contains_key("image")) {
+        m.insert("image".into(), img);
+    }
     m.insert("logoAvatars".into(), json!(v["logoAvatars"].as_bool().unwrap_or(true)));
     m.insert("counter".into(), json!(v["counter"].as_str().filter(|x| COUNTERS.contains(x)).unwrap_or("lcd")));
     let s = c.extra.entry("site").or_insert_with(|| json!({}));
@@ -144,6 +159,121 @@ pub fn set_custom(c: &mut Career, v: &Value) -> Result<(), String> {
     }
     s["custom"] = Value::Object(m);
     Ok(())
+}
+
+fn custom_mut(c: &mut Career) -> &mut Value {
+    let s = c.extra.entry("site").or_insert_with(|| json!({}));
+    if !s.is_object() {
+        *s = json!({});
+    }
+    if !s["custom"].is_object() {
+        s["custom"] = json!({});
+    }
+    &mut s["custom"]
+}
+
+/// What a file's first bytes say it is: "mp3", "png", "jpg", "gif"
+fn sniff(b: &[u8]) -> Option<&'static str> {
+    match b {
+        [b'I', b'D', b'3', ..] => Some("mp3"),
+        [0xFF, x, ..] if x & 0xE0 == 0xE0 => Some("mp3"),
+        [0x89, b'P', b'N', b'G', ..] => Some("png"),
+        [0xFF, 0xD8, 0xFF, ..] => Some("jpg"),
+        [b'G', b'I', b'F', b'8', ..] => Some("gif"),
+        _ => None,
+    }
+}
+
+/// Saves your own file for the site into the career's folder (`dir`): `kind` "music" (an MP3,
+/// up to 15 MB) or "image" (PNG/JPEG/GIF, up to 2 MB). Checked by its bytes, stored under a fixed
+/// name. Returns the stored name.
+pub fn save_file(c: &mut Career, dir: &std::path::Path, kind: &str, name: &str, bytes: &[u8]) -> Result<String, String> {
+    let bad = || crate::i18n::Msg::new("more.siteFileBad", "That file can't be used here: an MP3 for the music, a PNG, JPEG or GIF picture for the banner.").en();
+    let what = sniff(bytes).ok_or_else(bad)?;
+    let (file, max) = match (kind, what) {
+        ("music", "mp3") => ("music.mp3".to_string(), MAX_MP3),
+        ("image", "png" | "jpg" | "gif") => (format!("banner.{what}"), MAX_IMAGE),
+        _ => return Err(bad()),
+    };
+    if bytes.len() as u64 > max {
+        return Err(crate::i18n::Msg::new("more.siteFileBig", "That file is too big (music up to 15 MB, pictures up to 2 MB).").en());
+    }
+    let d = dir.join("site");
+    std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+    if kind == "image" {
+        for f in FILES.iter().filter(|f| f.starts_with("banner.")) {
+            let _ = std::fs::remove_file(d.join(f));
+        }
+    }
+    std::fs::write(d.join(&file), bytes).map_err(|e| e.to_string())?;
+    let cu = custom_mut(c);
+    if kind == "music" {
+        if !cu["music"].is_object() {
+            cu["music"] = json!({"on": true, "autoplay": false, "volume": 30});
+        }
+        cu["music"]["file"] = json!(file);
+        cu["music"]["title"] = json!(clean(name.rsplit(['/', '\\']).next().unwrap_or(""), 64));
+    } else {
+        cu["image"] = json!(file);
+    }
+    Ok(file)
+}
+
+/// Removes your own music or banner picture
+pub fn remove_file(c: &mut Career, dir: &std::path::Path, kind: &str) -> Result<(), String> {
+    let cu = custom_mut(c);
+    match kind {
+        "music" => {
+            let _ = std::fs::remove_file(dir.join("site").join("music.mp3"));
+            if cu["music"].is_object() {
+                cu["music"]["file"] = Value::Null;
+                cu["music"]["title"] = Value::Null;
+                cu["music"]["autoplay"] = json!(false);
+            }
+        }
+        "image" => {
+            for f in FILES.iter().filter(|f| f.starts_with("banner.")) {
+                let _ = std::fs::remove_file(dir.join("site").join(f));
+            }
+            cu["image"] = json!("");
+        }
+        _ => return Err(crate::i18n::Msg::new("career.badMore", "That isn't something the clan can do here.").en()),
+    }
+    Ok(())
+}
+
+/// A stored site file's path and content type (only the fixed names)
+pub fn file_path(dir: &std::path::Path, name: &str) -> Option<(std::path::PathBuf, &'static str)> {
+    let ctype = match name {
+        "music.mp3" => "audio/mpeg",
+        "banner.png" => "image/png",
+        "banner.jpg" => "image/jpeg",
+        "banner.gif" => "image/gif",
+        _ => return None,
+    };
+    let p = dir.join("site").join(name);
+    p.is_file().then_some((p, ctype))
+}
+
+/// The app-wide "Mute all site music" (Career settings): over every career's autoplay
+fn mute_file() -> std::path::PathBuf {
+    super::save::root().join("site-music-muted")
+}
+
+pub fn muted() -> bool {
+    mute_file().exists()
+}
+
+pub fn set_muted(on: bool) -> Result<(), String> {
+    if on {
+        std::fs::create_dir_all(super::save::root()).map_err(|e| e.to_string())?;
+        std::fs::write(mute_file(), b"1").map_err(|e| e.to_string())
+    } else {
+        match std::fs::remove_file(mute_file()) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+            _ => Ok(()),
+        }
+    }
 }
 
 /// The visitor counter: grows with nights, crowds and reputation
@@ -184,7 +314,11 @@ pub fn rival_site(c: &Career, clan: &str) -> Value {
 
 pub fn view(c: &Career) -> Value {
     let s = c.extra.get("site").cloned().unwrap_or_else(|| json!({}));
-    json!({"posts": s["posts"], "shouts": s["shouts"], "custom": s["custom"], "visits": visits(c), "themes": THEMES, "blocks": BLOCKS, "counters": COUNTERS,
+    let mu = &s["custom"]["music"];
+    // (autoplay only with a file, the option on and the app not muted; the page also never plays
+    // during a night or while the game runs, starts low and fades in)
+    let autoplay = mu["file"].is_string() && mu["autoplay"].as_bool() == Some(true) && !muted();
+    json!({"posts": s["posts"], "shouts": s["shouts"], "custom": s["custom"], "music": {"autoplay": autoplay, "muted": muted(), "maxMb": MAX_MP3 >> 20}, "visits": visits(c), "themes": THEMES, "blocks": BLOCKS, "counters": COUNTERS,
         "forum": c.extra.get("forum").cloned().unwrap_or(json!([])), "news": c.extra.get("news").cloned().unwrap_or(json!([])),
         "rivalSites": c.others.iter().map(|o| rival_site(c, &o.id)).collect::<Vec<_>>()})
 }
@@ -211,7 +345,7 @@ mod tests {
         delete(&mut c, "shout", 0).unwrap();
         assert!(delete(&mut c, "shout", 5).is_err());
         // customizer: junk dropped, blocks completed, texts capped
-        set_custom(&mut c, &json!({"theme": "neon", "colors": ["#1d3466", "red", "#zzzzzz"], "poses": ["you", "ghost"], "title": "x".repeat(80), "blocks": [{"id": "poll", "on": false}, {"id": "evil"}], "counter": "flames", "midi": true, "image": "../../etc"})).unwrap();
+        set_custom(&mut c, &json!({"theme": "neon", "colors": ["#1d3466", "red", "#zzzzzz"], "poses": ["you", "ghost"], "title": "x".repeat(80), "blocks": [{"id": "poll", "on": false}, {"id": "evil"}], "counter": "flames", "music": {"on": true, "autoplay": true, "volume": 400}, "image": "../../etc"})).unwrap();
         let cu = &view(&c)["custom"];
         assert_eq!(cu["theme"], json!("camo"));
         assert_eq!(cu["colors"], json!(["#1d3466"]));
@@ -221,6 +355,21 @@ mod tests {
         assert_eq!(cu["blocks"].as_array().unwrap().len(), BLOCKS.len());
         assert!(cu.get("image").is_none());
         assert_eq!(cu["counter"], json!("flames"));
+        assert_eq!(cu["music"]["volume"], json!(100));
+        assert!(cu["music"]["file"].is_null() && view(&c)["music"]["autoplay"] == json!(false), "no file: nothing plays");
+        // your own MP3: checked by its bytes, stored under a fixed name; the settings keep it
+        let dir = std::env::temp_dir().join(format!("ls-site-test-{}", std::process::id()));
+        assert!(save_file(&mut c, &dir, "music", "a.mp3", b"<html>").is_err());
+        assert!(save_file(&mut c, &dir, "image", "x.png", b"ID3....").is_err(), "an MP3 isn't a banner");
+        assert_eq!(save_file(&mut c, &dir, "music", "C:\\music\\Song.mp3", b"ID3\x03\x00rest").unwrap(), "music.mp3");
+        assert_eq!(view(&c)["custom"]["music"]["title"], json!("Song.mp3"));
+        set_custom(&mut c, &json!({"music": {"on": true}})).unwrap();
+        assert_eq!(view(&c)["custom"]["music"]["file"], json!("music.mp3"));
+        assert_eq!(view(&c)["custom"]["music"]["autoplay"], json!(false), "autoplay off by default");
+        assert!(file_path(&dir, "music.mp3").is_some() && file_path(&dir, "../career.json").is_none());
+        remove_file(&mut c, &dir, "music").unwrap();
+        assert!(file_path(&dir, "music.mp3").is_none());
+        let _ = std::fs::remove_dir_all(&dir);
         assert!(visits(&c) > 300);
     }
 }

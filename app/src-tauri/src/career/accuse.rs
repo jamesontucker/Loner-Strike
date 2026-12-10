@@ -8,7 +8,7 @@
 //! - **Your answer** (one click, default: send the demo when the night was recorded): send the
 //!   demo, or ignore it. Nobody in Career cheats; the review only weighs proof and reputation.
 //! - **Verdict** the next match week: with a demo, cleared (+8 reputation; the accuser warned, the
-//!   rivalry heats); without, "not proven" (-3, the rumor in the forum for a while). Guilty only for
+//!   rivalry heats); without, "not proven" (+1: a false claim still helps you, people take your side). Guilty only for
 //!   a custom player far over the league's level with no demo sent (budget.rs's suspicion).
 //! - **You can claim too** (an action, not an event): against a clan you lost to; with nothing
 //!   found it backfires (-6).
@@ -100,7 +100,7 @@ pub fn after_week(c: &mut Career) {
                 p.extra.insert("banned".into(), json!(true));
             }
         }
-        _ => super::rep::add(c, -3),
+        _ => super::rep::add(c, 1),
     }
     let name = v["name"].as_str().unwrap_or("").to_string();
     super::site::forum(c, &format!("claim{}", v["week"]), "admin", &format!("more.forum.verdict.{verdict}"), json!({"name": name}));

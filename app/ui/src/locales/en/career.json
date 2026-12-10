@@ -1456,5 +1456,272 @@
     "clutchOurs": "{{who}} won a 1v{{vs}} for us.",
     "ended": "It ended: {{why}}.",
     "notThere": "You weren't where the caller sent you ({{place}})."
+  },
+  "more": {
+    "events": {
+      "pcBroke": {
+        "say": [
+          "dude my pc just died. black screen, smells like burnt plastic",
+          "match is tomorrow. what do we do?"
+        ],
+        "choices": [
+          {
+            "label": "Clan fund pays, get a new PSU (${{repair}})",
+            "reply": "legend. running to the shop before it closes"
+          },
+          {
+            "label": "Play on the laptop, do your best",
+            "reply": "ok but don't expect miracles on a touchpad lol"
+          },
+          {
+            "label": "Sit this one out, the bench plays",
+            "reply": "fair. i'll spec and cry"
+          }
+        ]
+      },
+      "lifeAway": {
+        "say": [
+          "it's only for a week or two",
+          "can you plan around me?"
+        ],
+        "choices": [
+          {
+            "label": "Take the time, we'll manage",
+            "reply": "thanks man, owe you one"
+          },
+          {
+            "label": "Can you still make the matches?",
+            "reply": "ugh. ok, matches yes, scrims no"
+          }
+        ]
+      },
+      "claimDemo": {
+        "say": [
+          "{{vs}} are saying {{name}} cheats. there's a thread on the league forum already",
+          "the admins want to review it. send them the demo?"
+        ],
+        "choices": [
+          {
+            "label": "Send the demo, we've got nothing to hide",
+            "reply": "sent. let them watch him tap heads all night"
+          },
+          {
+            "label": "Ignore it, not worth our time",
+            "reply": "fine. haters gonna hate"
+          }
+        ]
+      },
+      "sponsorOffer": {
+        "say": [
+          "guess who emailed us. a local shop saw our hltv numbers",
+          "they'd pay ${{pays}} a match week for their logo on our site. take it?"
+        ],
+        "choices": [
+          {
+            "label": "Take it",
+            "reply": "sweet, replying now. we're sponsored lol"
+          },
+          {
+            "label": "No thanks, not yet",
+            "reply": "your call. their banner was ugly anyway"
+          }
+        ]
+      },
+      "poachOffer": {
+        "say": [
+          "so... {{them}} asked me to join them",
+          "they're bigger. i don't know what to do"
+        ],
+        "choices": [
+          {
+            "label": "Let's talk. What would make you stay?",
+            "reply": "ok. let me think about it"
+          },
+          {
+            "label": "The fund pays you to stay (${{pay}})",
+            "reply": "for real? ok, i'm staying"
+          },
+          {
+            "label": "Go, if that's what you want",
+            "reply": "thanks for everything. gg"
+          }
+        ]
+      },
+      "pickupFind": {
+        "say": [
+          "played a pug last night, some kid called {{name}} destroyed everyone",
+          "plays {{pos}}. want me to invite him to a tryout?"
+        ],
+        "choices": [
+          {
+            "label": "Invite him to Tryouts",
+            "reply": "sent him our irc channel"
+          },
+          {
+            "label": "Pass for now",
+            "reply": "k, his loss"
+          }
+        ]
+      }
+    },
+    "memories": {
+      "pcBroke": [
+        "The fund paid for his new PSU.",
+        "Played a match on a laptop for you.",
+        "Sat out when his PC died."
+      ],
+      "lifeAway": [
+        "You gave him time off for real life.",
+        "You asked him to play the matches anyway."
+      ],
+      "claimDemo": [
+        "You sent the demo when they called him a cheater.",
+        "You ignored the cheating claim against him."
+      ],
+      "sponsorOffer": [
+        "You took the local sponsor.",
+        "You turned the local sponsor down."
+      ],
+      "poachOffer": [
+        "You talked when a bigger clan came for him.",
+        "The fund paid him to stay.",
+        "You let him go."
+      ],
+      "pickupFind": [
+        "You invited the kid he found in #pickup.",
+        "You passed on the kid he found in #pickup."
+      ],
+      "cleared": "Cleared by the admins after the cheating claim.",
+      "gotGear": "The clan bought him new gear ({{item}}).",
+      "rival": {
+        "firstWin": "The first win over {{vsName}}.",
+        "streak5": "Five wins in a row over {{vsName}}."
+      }
+    },
+    "irc": {
+      "derby": [
+        "derby night. {{clan}} are going down",
+        "hope {{clan}} brought tissues",
+        "ez derby incoming. {{clan}} = free frags",
+        "see you on the server {{clan}}. bring your mom"
+      ],
+      "grudge": [
+        "we didn't forget last time, {{clan}}",
+        "{{clan}} got lucky once. not twice",
+        "this one's personal {{clan}}",
+        "{{clan}} better not cry on the forum after this"
+      ],
+      "bought": {
+        "jerseys": "jerseys are here!! logo on the chest, we look like a real clan now",
+        "serverPack": "server's got our skins now. everyone who joins sees us in our colors"
+      },
+      "gear": {
+        "crt": "19 inch CRT!!! my desk is bending but omg",
+        "mouse": "optical mouse, no more ball cleaning. thanks guys",
+        "headset": "new headset, i can hear footsteps through walls now"
+      },
+      "pcBrokeDefault": [
+        "pc died but the fund paid for a new PSU. all good for the match",
+        "pc died, playing on my laptop tonight. pray for me",
+        "pc died, i'll sit this one out"
+      ],
+      "pcFixedSpares": "pc died but the spare parts box saved me. swapped the PSU, all good",
+      "life": {
+        "exams": "heads up: exams coming. my parents will kill me if i fail again",
+        "job": "got a job!! but it's evenings, i'll miss some scrims",
+        "girlfriend": "so i have a girlfriend now. she wants me around some evenings",
+        "parents": "my parents took my pc. grades. don't ask",
+        "moving": "we're moving house next week, no internet for a bit"
+      },
+      "benchRestless": "am i ever playing again or just warming the bench forever",
+      "restInsteadGrumble": "a rest night? we need the practice...",
+      "restInsteadThanks": "good call. everyone's dead tired",
+      "cupOffer": "{{name}} this weekend: 8 clans, one day. ${{entry}} entry, ${{prize}} to the winner. Join it from the Week tab if you like.",
+      "cupJoined": "we're in the {{name}}! bring snacks",
+      "cupDone": {
+        "won": "WE WON THE {{name}}!!! ${{prize}} and a trophy",
+        "final": "lost the {{name}} final but ${{prize}} is ${{prize}}. gg",
+        "semi": "out in the semis of the {{name}}. not bad",
+        "quarter": "out in the first round of the {{name}}. next time"
+      },
+      "engraved": "500 kills with my {{gun}}. they engraved my name on it lol",
+      "clutchDecal": "1v{{vs}}. i'm getting a decal for that one",
+      "poachRumor": "heard {{them}} keep messaging {{name}}. might be nothing",
+      "starStays": "i'm staying. let's win this thing",
+      "starLeft": "{{name}} left for {{them}}. gg i guess",
+      "pug": [
+        "anyone up for a pug? 4 more",
+        "carried a pug with randoms again",
+        "pug was a mess, someone teamflashed all night",
+        "got kicked from a pug for being too good lol"
+      ]
+    },
+    "forum": {
+      "claim": [
+        "{{name}} from [{{tag}}] is obviously walling. watch the demo, he prefires every corner",
+        "lol no. he's just good"
+      ],
+      "rumor": [
+        "Rumor: {{name}} talking to {{them}}?"
+      ],
+      "verdict": {
+        "cleared": "Admin: we reviewed the demo. {{name}} is clean. Thread closed, and the accuser got a warning.",
+        "notProven": "Admin: nothing found against {{name}}. Thread closed.",
+        "guilty": "Admin: {{name}} is banned for the rest of the season.",
+        "backfired": "Admin: we found nothing. [{{tag}}], think before you post next time."
+      },
+      "yourClaim": [
+        "[{{tag}}] here: we think {{them}} cheat. Admins, please look at it."
+      ]
+    },
+    "news": {
+      "claim": "{{by}} accuse [{{tag}}]'s {{name}} of cheating",
+      "verdict": {
+        "cleared": "League clears [{{tag}}]'s {{name}}",
+        "notProven": "No case against [{{tag}}]'s {{name}}",
+        "guilty": "[{{tag}}]'s {{name}} banned"
+      },
+      "cup": "{{winner}} win the {{name}}",
+      "derby": "Derby: {{a}} {{us}} : {{them}} {{b}} on {{map}}",
+      "result": "{{a}} {{us}} : {{them}} {{b}} on {{map}}",
+      "transfer": "{{name}} leaves {{us}} for {{them}}"
+    },
+    "site": {
+      "post": {
+        "won": "{{us}} : {{them}} against {{vs}} on {{map}}. {{star}} was on fire. Thanks to the {{viewers}} who watched!",
+        "lost": "Lost {{us}} : {{them}} to {{vs}} on {{map}}. We'll be back.",
+        "tied": "{{us}} : {{them}} against {{vs}} on {{map}}. A draw, but a good one."
+      },
+      "vandal": [
+        "[{{tag}}] = lucky noobs",
+        "nice site, shame about the aim",
+        "haxx. see you next season [{{tag}}]"
+      ]
+    },
+    "money": {
+      "approach": "Offer to another clan's player",
+      "cupEntry": "{{name}} entry",
+      "cupPrize": "{{name}} prize",
+      "gear": "Gear: {{item}}",
+      "keepStar": "Paid {{who}} to stay",
+      "looks": "Looks: {{item}}",
+      "repair": "PC repair",
+      "transferFee": "Transfer fee for {{who}}"
+    },
+    "rivalry": {
+      "moment": {
+        "won": "Won {{us}} : {{them}} on {{map}} ({{best}} the best)",
+        "lost": "Lost {{us}} : {{them}} on {{map}}"
+      },
+      "why": {
+        "approach": "You went after one of their players",
+        "assigned": "The season's rival",
+        "claim": "They called your player a cheater",
+        "closeLoss": "A close loss",
+        "poached": "They took your player",
+        "poachedTheirs": "You took one of their players",
+        "yourClaim": "You called them cheaters"
+      }
+    }
   }
 }

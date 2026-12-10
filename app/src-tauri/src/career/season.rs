@@ -109,6 +109,10 @@ pub fn add_my_nights(c: &mut Career) {
         let vs = if f.a == me { f.b.clone() } else { f.a.clone() };
         if f.stage == "league" && f.week >= 2 {
             let partner = scrim_partner(c, f.week, &vs);
+            // (a rest night before the week's scrim: passed with a click or by itself, never a wait)
+            if super::events::feature(c, "burnout") && c.night(&format!("r{}", f.week)).is_none() {
+                c.nights.push(super::rest::night_for(f.week));
+            }
             c.nights.push(Night { id: format!("s{}", f.week), kind: "scrim".into(), vs: partner, map: f.map.clone(), maxrounds: 12, playall: true, state: "next".into(), ..Default::default() });
         }
         c.nights.push(Night { id, kind: "match".into(), vs, map: f.map.clone(), maxrounds: rounds(&s), knife: true, overtime: true, state: "next".into(), ..Default::default() });

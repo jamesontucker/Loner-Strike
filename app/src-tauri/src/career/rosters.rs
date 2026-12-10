@@ -36,6 +36,8 @@ pub struct PlayerFile {
     pub stats: Stats,
     /// "f" or "m" ("" : the career's Men <-> Women slider decides)
     pub gender: String,
+    /// a voice pack name when the voice pack is installed ("" none; budget::valid_voice)
+    pub voice: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -101,6 +103,9 @@ pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, Strin
     if f.gender == "f" || f.gender == "m" {
         p.extra.insert("g".into(), json!(f.gender));
     }
+    if super::budget::valid_voice(&f.voice) {
+        p.extra.insert("voice".into(), json!(f.voice));
+    }
     p.extra.insert("custom".into(), json!(true));
     Ok(p)
 }
@@ -120,6 +125,7 @@ pub fn player_file(p: &Player) -> PlayerFile {
         pitch: p.pitch,
         stats: p.stats.clone(),
         gender: super::people::gender(p).into(),
+        voice: p.extra.get("voice").and_then(|v| v.as_str()).unwrap_or("").into(),
     }
 }
 
@@ -177,6 +183,8 @@ pub fn as_candidates(c: &mut Career, r: &RosterFile) -> Result<usize, String> {
         let id = format!("x{}", c.players.iter().filter(|p| p.id.starts_with('x')).count() + 1);
         let mut p = player_from(f, &id, super::tryouts::TRIAL)?;
         p.name = free_name(c, &p.name);
+        // (scaled to the career's cap; those numbers are his potential, he starts lower)
+        super::budget::bring_in(c, &mut p);
         p.extra.insert("line".into(), json!(n as u32 % 8));
         p.extra.insert("cond".into(), json!(""));
         c.players.push(p);
@@ -198,9 +206,11 @@ pub fn as_rival(c: &mut Career, r: &RosterFile) -> Result<String, String> {
     let tag: String = clean_text(&r.clan.tag, 5).chars().filter(|ch| !ch.is_whitespace()).collect();
     let mut clan = Clan { id: id.clone(), name, tag: if tag.is_empty() { format!("I{n}") } else { tag }, region: clean_text(&r.clan.region, 4).to_lowercase(), ..Default::default() };
     clan.extra.insert("imported".into(), json!(true));
-    for (j, f) in r.players.iter().take(5).enumerate() {
+    for (j, f) in r.players.iter().take(7).enumerate() {
         let mut p = player_from(f, &format!("{id}p{}", j + 1), &id)?;
         p.name = free_name(c, &p.name);
+        // (a rival's players fit the cap too; no potential to grow into)
+        super::budget::fit(c, &mut p);
         c.players.push(p);
     }
     c.others.push(clan);
@@ -219,7 +229,7 @@ pub fn as_start(r: &RosterFile) -> Result<(Clan, Vec<Player>), String> {
     }
     let clan = super::tryouts::own_clan(&r.clan.name, &r.clan.tag, "[tag]", &r.clan.region, &r.clan.colors)?;
     let mut out = Vec::new();
-    for (j, f) in r.players.iter().take(5).enumerate() {
+    for (j, f) in r.players.iter().take(super::tryouts::MAX).enumerate() {
         let mut p = player_from(f, &format!("m{}", j + 1), super::tryouts::OWN)?;
         p.bench = j >= 4;
         p.feel = 2;
@@ -233,7 +243,7 @@ mod tests {
     use super::*;
 
     fn pf(name: &str, aim: u8) -> PlayerFile {
-        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new() }
+        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new(), voice: String::new() }
     }
 
     #[test]

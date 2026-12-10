@@ -44,6 +44,13 @@ const KID: &[Choice] = &[c(3, 2, 3), c(1, 0, 1)];
 const STRAT: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
 const MUSIC: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
 const TIRED: &[Choice] = &[c(2, 1, 2), c(0, 0, 0)];
+// the Career additions' questions (more.rs; texts under more.events.<id>)
+const PC_BROKE: &[Choice] = &[c(2, 1, 2), c(0, 0, 0), Choice { sit_out: true, ..c(-1, 0, -1) }];
+const LIFE_AWAY: &[Choice] = &[c(2, 1, 2), c(0, -1, -1)];
+const CLAIM_DEMO: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
+const SPONSOR_OFFER: &[Choice] = &[c(0, 1, 0), c(0, 0, 0)];
+const POACH_OFFER: &[Choice] = &[c(1, 1, 1), c(2, 2, 2), c(-2, -1, -2)];
+const PICKUP_FIND: &[Choice] = &[c(1, 0, 1), c(0, 0, 0)];
 
 
 /// The events of the first slice and their choices (texts: career.json events.<id>)
@@ -64,6 +71,12 @@ pub fn choices(id: &str) -> &'static [Choice] {
         "strat" => STRAT,
         "music" => MUSIC,
         "tired" => TIRED,
+        "pcBroke" => PC_BROKE,
+        "lifeAway" => LIFE_AWAY,
+        "claimDemo" => CLAIM_DEMO,
+        "sponsorOffer" => SPONSOR_OFFER,
+        "poachOffer" => POACH_OFFER,
+        "pickupFind" => PICKUP_FIND,
         _ => &[],
     }
 }
@@ -97,9 +110,19 @@ pub fn say(c: &mut Career, chan: &str, who: &str, key: &str, a: Value, night: &s
     c.messages.push(Message { n, chan: chan.into(), who: who.into(), key: key.into(), args: args(a), night: night.into() });
 }
 
-fn ask(c: &mut Career, id: &str, who: &str, chan: &str, a: Value, night: &str) {
+/// Where an event's texts are: events.<id>, or more.events.<id> for the Career additions'
+pub fn ekey(id: &str) -> String {
+    if super::more::ours(id) {
+        format!("more.events.{id}")
+    } else {
+        format!("events.{id}")
+    }
+}
+
+pub(crate) fn ask(c: &mut Career, id: &str, who: &str, chan: &str, a: Value, night: &str) {
+    let k = ekey(id);
     for i in 0..lines(id) {
-        say(c, chan, who, &format!("events.{id}.say.{i}"), a.clone(), night);
+        say(c, chan, who, &format!("{k}.say.{i}"), a.clone(), night);
     }
     c.events.push(Event { id: id.into(), who: who.into(), chan: chan.into(), night: night.into(), args: args(a), answer: None });
 }
@@ -311,14 +334,7 @@ pub fn deck(c: &mut Career, night: &Night, o: &Outcome) {
             picks.push(("bench", p.id.clone(), json!({"name": p.name})));
         }
     }
-    // a huge night in a win: the other clan cries cheat
-    if won {
-        if let Some(l) = o.teams[0].iter().filter(|l| l.id != "you" && !l.id.is_empty()).find(|l| super::people::rating(l) >= 1.6 && l.k >= 22) {
-            if fresh(c, "cheat", 6) {
-                picks.push(("cheat", l.id.clone(), json!({"name": l.name, "k": l.k, "vs": c.clan_name(&night.vs)})));
-            }
-        }
-    }
+    // (a huge night in a win: cheating claims are accuse.rs now, with their own rules)
     // the server bill, every few weeks
     let vet = voice(c, "ethan", "vet");
     if week >= 3 && fresh(c, "dues", 4) && vet != "*" {
@@ -359,10 +375,12 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
     let nid = e.night.clone();
     c.events[index].answer = Some(choice);
     // your answer and theirs, in the channel or the private message
-    say(c, &e.chan, "you", &format!("events.{}.choices.{choice}.label", e.id), Value::Object(e.args.clone()), &nid);
-    say(c, &e.chan, &e.who, &format!("events.{}.choices.{choice}.reply", e.id), Value::Object(e.args.clone()), &nid);
+    let k = ekey(&e.id);
+    let mk = if super::more::ours(&e.id) { format!("more.memories.{}", e.id) } else { format!("memories.{}", e.id) };
+    say(c, &e.chan, "you", &format!("{k}.choices.{choice}.label"), Value::Object(e.args.clone()), &nid);
+    say(c, &e.chan, &e.who, &format!("{k}.choices.{choice}.reply"), Value::Object(e.args.clone()), &nid);
     nudge(c, &e.who, ch.feel, ch.morale);
-    remember(c, &e.who, &format!("memories.{}.{choice}", e.id), Value::Object(e.args.clone()), ch.weight, &nid);
+    remember(c, &e.who, &format!("{mk}.{choice}"), Value::Object(e.args.clone()), ch.weight, &nid);
     if let Some((role, feel, weight)) = ch.other {
         // someone else in it: a named player, or one the event's values point at
         let other = match role {
@@ -372,7 +390,7 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
         };
         if let Some(o) = other.filter(|o| *o != e.who) {
             nudge(c, &o, feel, if feel < 0 { -1 } else { 0 });
-            remember(c, &o, &format!("memories.{}.other{choice}", e.id), Value::Object(e.args.clone()), weight, &nid);
+            remember(c, &o, &format!("{mk}.other{choice}"), Value::Object(e.args.clone()), weight, &nid);
         }
     }
     c.fund += ch.fund;
@@ -404,6 +422,9 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
             }
             say(c, "#clan", b, "irc.benchIn", json!({}), &nid);
         }
+    }
+    if super::more::ours(&e.id) {
+        super::more::answered(c, &e, choice);
     }
     Ok(())
 }

@@ -165,6 +165,7 @@ pub fn write_legacy(root: &Path, c: &mut Career, at: u64) -> Value {
     l["tag"] = json!(c.clan.tag);
     l["career"] = json!(c.id);
     l["seed"] = json!(c.seed());
+    l["custom"] = json!(super::budget::custom_world(c));
     c.extra.insert("legacy".into(), l.clone());
     add_to_hall(root, &l);
     l
@@ -176,6 +177,10 @@ pub fn hall(root: &Path) -> Vec<Value> {
 }
 
 pub fn add_to_hall(root: &Path, entry: &Value) {
+    // (a Custom world career stays out of the Hall of Fame)
+    if entry["custom"].as_bool() == Some(true) {
+        return;
+    }
     let mut all = hall(root);
     let id = entry["career"].as_str().unwrap_or("").to_string();
     let how = entry["how"].as_str().unwrap_or("").to_string();

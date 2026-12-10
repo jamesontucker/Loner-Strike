@@ -201,6 +201,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/go-on"),
     ("POST", "/api/career/:id/pace"),
     ("POST", "/api/career/:id/kick"),
+    ("POST", "/api/career/:id/more"),
+    ("GET", "/api/career/:id/site-file/:name"),
     ("POST", "/api/career/:id/league"),
     ("POST", "/api/career/:id/role"),
     ("POST", "/api/career/:id/practice"),
@@ -700,6 +702,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/consequences", &["level"]),
     ("/api/career/:id/replay", &["night"]),
     ("/api/career/:id/kick", &["player", "told"]),
+    ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
@@ -1383,6 +1386,20 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             Some("vacation") => Policy::Ask("take a vacation in a Real time career (it spends vacation days and moves the nights in it)".into()),
             Some("own") => Policy::Ask("switch a Real time career to your own pace (the badge goes for good)".into()),
             _ => Policy::Ask("set where a career's reminders are posted on Discord".into()),
+        };
+    }
+    if route == "/api/career/:id/more" {
+        // (the Career additions: what spends the fund, deletes or acts on other clans asks)
+        return match b("do").and_then(Value::as_str) {
+            Some("buy") => Policy::Ask("buy gear or looks for the career's clan from its fund".into()),
+            Some("siteDelete") => Policy::Ask("delete a post or shout from the career's clan site".into()),
+            Some("cupJoin") => Policy::Ask("enter the career's clan in a weekend cup (the entry fee comes from the fund)".into()),
+            Some("poach") => Policy::Ask("approach another clan's player for the career's clan (an offer costs from the fund; the clan may find out)".into()),
+            Some("siteFile") => Policy::Ask("put a file into the career's clan site (music or a banner picture)".into()),
+            Some("siteFileRemove") => Policy::Ask("remove the music or banner picture from the career's clan site".into()),
+            Some("claimThem") => Policy::Ask("claim another clan in the career cheats (it backfires if nothing is found)".into()),
+            Some("rest" | "restInstead" | "events" | "world" | "site" | "siteMute" | "cupSkip" | "pickupInvite") => Policy::Change,
+            _ => Policy::Ask("use the career's extras".into()),
         };
     }
     if route == "/api/career/:id/kick" {

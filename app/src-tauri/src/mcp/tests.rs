@@ -1340,6 +1340,13 @@ fn every_route_has_an_explicit_policy() {
         assert!(matches!(routes::policy("POST", p, &none), routes::Policy::Ask(_)), "{p}");
     }
     assert_eq!(routes::policy("POST", "/api/tools/editor/assets/copy", &json!({"to": "project"})), routes::Policy::Change);
+    // the Career additions: spending, deleting and acting on other clans asks
+    for d in ["buy", "siteDelete", "cupJoin", "poach", "claimThem", "nonsense"] {
+        assert!(matches!(routes::policy("POST", "/api/career/x1/more", &json!({"do": d})), routes::Policy::Ask(_)), "{d}");
+    }
+    for d in ["rest", "restInstead", "world", "site"] {
+        assert_eq!(routes::policy("POST", "/api/career/x1/more", &json!({"do": d})), routes::Policy::Change, "{d}");
+    }
 }
 
 /// An agent's yes to a mode's risky nodes is the person's question: it names them.
