@@ -76,7 +76,7 @@ class SkinKind(unittest.TestCase):
         self.assertEqual(check(skin()), "skin")
         self.assertEqual(check(skin(weapon="custom:gb7_disc")), "skin")
         bad = [
-            b"not json", skin(format="x"), skin(version=2), skin(name=""), skin(weapon="bfg"), skin(models=[]),
+            b"not json", skin(format="x"), skin(version=3), skin(name=""), skin(weapon="bfg"), skin(models=[]),
             skin(models=[{"slot": "v", "path": "../../hl.exe", "textures": [{"width": 8, "height": 4, "png": base64.b64encode(png(8, 4)).decode()}]}]),
             skin(models=[{"slot": "x", "path": "models/v_ak47.mdl", "textures": [{"width": 8, "height": 4, "png": base64.b64encode(png(8, 4)).decode()}]}]),
             skin(models=[{"slot": "v", "path": "models/v_ak47.mdl", "textures": [{"width": 16, "height": 4, "png": base64.b64encode(png(8, 4)).decode()}]}]),
@@ -85,6 +85,25 @@ class SkinKind(unittest.TestCase):
         ]
         for b in bad:
             with self.assertRaises(formats.FormatError, msg=b[:80]):
+                check(b)
+
+    def test_version_2_stickers_and_player_models(self):
+        pic = "data:image/png;base64," + base64.b64encode(png(16, 8)).decode()
+        layer = {"kind": "image", "png": pic, "point": [1, 2, 30], "normal": [1, 0, 0], "width": 6, "height": 3, "angle": 0}
+        self.assertEqual(check(skin(version=2, models=[{"slot": "v", "path": "models/v_ak47.mdl", "textures": [], "layers": [layer]}])), "skin")
+        self.assertEqual(check(skin(version=2, weapon="player:gign", models=[{"slot": "m", "path": "models/player/gign/gign.mdl", "layers": [layer]}])), "skin")
+        self.assertEqual(check(skin(version=2, weapon="hands")), "skin")
+        bad = [
+            skin(version=2, weapon="player:zombie"),
+            skin(version=2, models=[{"slot": "v", "path": "models/v_ak47.mdl", "textures": [], "layers": []}]),
+            skin(version=2, models=[{"slot": "v", "path": "models/v_ak47.mdl", "layers": [dict(layer, point=[1, 2])]}]),
+            skin(version=2, models=[{"slot": "v", "path": "models/v_ak47.mdl", "layers": [dict(layer, width=0)]}]),
+            skin(version=2, models=[{"slot": "v", "path": "models/v_ak47.mdl", "layers": [dict(layer, kind="script")]}]),
+            skin(version=2, models=[{"slot": "v", "path": "models/v_ak47.mdl", "layers": [dict(layer, png="data:image/png;base64," + base64.b64encode(png(2048, 1)).decode())]}]),
+            skin(version=2, models=[{"slot": "v", "path": "models/v_ak47.mdl", "layers": [layer] * 17}]),
+        ]
+        for b in bad:
+            with self.assertRaises(formats.FormatError, msg=b[:120]):
                 check(b)
 
 

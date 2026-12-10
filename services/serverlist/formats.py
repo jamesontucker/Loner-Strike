@@ -782,8 +782,11 @@ def check_bot_text(r, word, limit):
 
 
 # Skin Studio's skin file (the app's tools/weaponskins.rs check_skin, the same rules): JSON naming
-# the weapon, each model's path and its replaced textures as base64 PNGs of the stated size
-SKIN_SLOTS = ("v", "p", "w")
+# the weapon, each model's path and its replaced textures as base64 PNGs of the stated size;
+# version 2 adds stickers ("layers": a PNG of at most 1024 a side and its place) and skins of the
+# stock player models ("player:<name>", slot "m") and the first-person hands ("hands")
+SKIN_SLOTS = ("v", "p", "w", "m")
+SKIN_PLAYERS = ("urban", "gsg9", "sas", "gign", "spetsnaz", "terror", "leet", "arctic", "guerilla", "militia", "vip")
 # the stock weapons a skin may be for (tools/weaponskins.rs STOCK), or a shared custom weapon
 # ("custom:gb<id>_<name>", fetched from Community as the skin's dependency)
 SKIN_STOCK = ("ak47", "m4a1", "galil", "famas", "aug", "sg552", "mp5", "p90", "ump45", "mac10", "tmp", "m249", "m3", "xm1014", "awp", "scout",
@@ -794,22 +797,37 @@ SKIN_WEAPON_NAME = re.compile(r"^gb[1-9][0-9]{0,8}_[a-z0-9_]{1,22}$")
 def skin_weapon_ok(w):
     if not isinstance(w, str):
         return False
-    if w in SKIN_STOCK:
+    if w in SKIN_STOCK or w == "hands" or (w.startswith("player:") and w[7:] in SKIN_PLAYERS):
         return True
     n = w[7:] if w.startswith("custom:") else ""
     return 0 < len(n) <= 24 and SKIN_WEAPON_NAME.match(n) is not None
 _SKIN_MODEL = re.compile(r"^models/(?:[A-Za-z0-9_.-]{1,64}/){0,2}[A-Za-z0-9_.-]{1,60}\.mdl$", re.I)
 
 
-def check_skin(r):
+def _skin_png(png, what):
     import base64
     import binascii
+    _need(isinstance(png, str) and len(png) < 16 << 20, f"a skin {what} has no picture")
+    b64 = png.split(",", 1)[1] if png.startswith("data:image/png;base64,") else png
+    try:
+        raw = base64.b64decode(b64.strip(), validate=True)
+    except (binascii.Error, ValueError):
+        raise FormatError(f"a skin {what}'s picture isn't readable")
+    _need(raw[:8] == b"\x89PNG\r\n\x1a\n" and raw[12:16] == b"IHDR", f"a skin {what} isn't a PNG picture")
+    return struct.unpack(">II", raw[16:24])
+
+
+def _num(v, lo, hi):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and lo <= v <= hi
+
+
+def check_skin(r):
     _need(r.size <= 16 << 20, "the skin file is too big")
     try:
         d = json.loads(r.at(0, r.size).decode("utf-8"))
     except (UnicodeDecodeError, ValueError):
         raise FormatError("the skin file isn't valid JSON")
-    _need(isinstance(d, dict) and d.get("format") == "loner-strike-skin" and d.get("version") == 1, "it isn't a Loner-Strike skin file")
+    _need(isinstance(d, dict) and d.get("format") == "loner-strike-skin" and d.get("version") in (1, 2), "it isn't a Loner-Strike skin file")
     name = d.get("name")
     _need(isinstance(name, str) and 0 < len(name.strip()) <= 40, "the skin has no name")
     w = d.get("weapon")
@@ -822,22 +840,25 @@ def check_skin(r):
         _need(isinstance(m, dict) and m.get("slot") in SKIN_SLOTS, "a skin model is in an unknown place")
         p = m.get("path")
         _need(isinstance(p, str) and _SKIN_MODEL.match(p) is not None and ".." not in p, "a skin names a file that isn't a weapon model")
-        tex = m.get("textures")
-        _need(isinstance(tex, list) and len(tex) > 0, "a skin model changes no texture")
+        tex = m.get("textures", [])
+        layers = m.get("layers", [])
+        _need(isinstance(tex, list) and isinstance(layers, list) and (len(tex) > 0 or len(layers) > 0), "a skin model changes no texture")
+        _need(len(layers) <= 16, "a skin model has too many stickers")
+        for l in layers:
+            tick()
+            _need(isinstance(l, dict) and l.get("kind") in ("image", "text", "shape"), "a skin sticker isn't readable")
+            pw, ph = _skin_png(l.get("png"), "sticker")
+            _need(1 <= pw <= 1024 and 1 <= ph <= 1024, "a skin sticker's picture is too big")
+            for k in ("point", "normal"):
+                v = l.get(k)
+                _need(isinstance(v, list) and len(v) == 3 and all(_num(x, -1e5, 1e5) for x in v), "a skin sticker has no place")
+            _need(_num(l.get("width"), 0.01, 1024) and _num(l.get("height"), 0.01, 1024), "a skin sticker has an impossible size")
         for t in tex:
             n += 1
             _need(n <= 64 and isinstance(t, dict), "the skin has too many textures")
             wd, ht = t.get("width"), t.get("height")
             _need(all(isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 2048 for v in (wd, ht)), "a skin texture has an impossible size")
-            png = t.get("png")
-            _need(isinstance(png, str) and len(png) < 16 << 20, "a skin texture has no picture")
-            b64 = png.split(",", 1)[1] if png.startswith("data:image/png;base64,") else png
-            try:
-                raw = base64.b64decode(b64.strip(), validate=True)
-            except (binascii.Error, ValueError):
-                raise FormatError("a skin texture's picture isn't readable")
-            _need(raw[:8] == b"\x89PNG\r\n\x1a\n" and raw[12:16] == b"IHDR", "a skin texture isn't a PNG picture")
-            pw, ph = struct.unpack(">II", raw[16:24])
+            pw, ph = _skin_png(t.get("png"), "texture")
             _need((pw, ph) == (wd, ht), "a skin texture's picture isn't its size")
     return "skin"
 

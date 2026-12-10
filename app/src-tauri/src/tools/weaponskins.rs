@@ -7,8 +7,15 @@
 //! (mdl::write_texture), so its sequences, bones and attributes stay exactly the game's.
 //!
 //! Skins are kept in <app>/weaponskins/<id>.lsskin, the same JSON file people share
-//! ("loner-strike-skin", version 1: the weapon, each model's path and its replaced textures as
-//! PNGs of 256 colours or fewer). Applying one writes the changed models into the game folder
+//! ("loner-strike-skin": the weapon, each model's path and its replaced textures as PNGs of 256
+//! colours or fewer; version 2 adds each model's stickers, `layers`, kept editable: a picture
+//! and its place on the model, baked into the textures under it when the skin is applied,
+//! goldsrc/decal.rs. Version 1 files read as before).
+//!
+//! 2.0 also: player models (`player:<name>`, models/player/<name>/<name>.mdl, the same editor)
+//! and the first-person hands (`hands`: the hand textures of every view model, which go into
+//! each v_ model, merged with that weapon's own skin when it has one). A skin can go to a server
+//! of yours under its own names (servercontent.rs, gm_content.amxx), so players download it. Applying one writes the changed models into the game folder
 //! the player plays (czero or cstrike) through Get more's installer (content.rs), which backs
 //! up what it replaces and puts it back on Revert. Client-side files only: no code, nothing
 //! injected, the same as any downloaded skin (VAC-safe). A server only uses a skin if its owner
@@ -37,7 +44,52 @@ const FORMAT: &str = "loner-strike-skin";
 const MAX_SKIN: u64 = 16 << 20;
 const MAX_TEXTURES: usize = 64;
 const MAX_NAME: usize = 40;
-const SLOTS: [&str; 3] = ["v", "p", "w"];
+const SLOTS: [&str; 4] = ["v", "p", "w", "m"];
+/// Stickers per model at most, and a sticker's picture at most this big a side.
+const MAX_LAYERS: usize = 16;
+/// The skin file version this app writes (it reads 1 and 2).
+pub const VERSION: i64 = 2;
+
+/// The stock player models: (name, label, team). Condition Zero has two more.
+pub const PLAYERS: &[(&str, &str, &str)] = &[
+    ("urban", "SEAL Team 6", "ct"), ("gsg9", "GSG-9", "ct"), ("sas", "SAS", "ct"), ("gign", "GIGN", "ct"), ("spetsnaz", "Spetsnaz", "ct"),
+    ("terror", "Phoenix Connexion", "t"), ("leet", "Elite Crew", "t"), ("arctic", "Arctic Avengers", "t"), ("guerilla", "Guerilla Warfare", "t"), ("militia", "Midwest Militia", "t"),
+    ("vip", "VIP", "vip"),
+];
+/// The hands skin's own id in the weapon list.
+pub const HANDS: &str = "hands";
+/// The view model the hands are shown on while editing.
+const HANDS_SHOWN: &str = "models/v_ak47.mdl";
+
+/// A first-person hand texture (gloves, skin, fingers, sleeves; not a gun's forearm).
+pub fn is_hand_texture(name: &str) -> bool {
+    let n = name.to_ascii_lowercase();
+    ["glove", "finger", "hand", "sleeve", "wrist", "view_skin"].iter().any(|k| n.contains(k)) && !n.contains("forearm")
+}
+
+/// A player model path: models/player/<name>/<name>.mdl.
+pub fn player_rel(name: &str) -> String {
+    format!("models/player/{name}/{name}.mdl")
+}
+
+/// What a skin is for: a weapon (stock or custom), a player model, or the hands.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Target {
+    Weapon(String),
+    Player(String),
+    Hands,
+}
+
+pub fn target_of(id: &str) -> Option<Target> {
+    if id == HANDS {
+        return Some(Target::Hands);
+    }
+    if let Some(p) = id.strip_prefix("player:") {
+        return PLAYERS.iter().any(|(n, _, _)| *n == p).then(|| Target::Player(p.to_string()));
+    }
+    let ok = STOCK.iter().any(|(w, _)| *w == id) || id.strip_prefix("custom:").is_some_and(super::weapons::valid_name);
+    ok.then(|| Target::Weapon(id.to_string()))
+}
 const SECTION: &str = "weaponskin";
 
 /// Stock weapons with a look to change (Weapon Studio's bases, the knife, grenades and C4).
@@ -107,7 +159,7 @@ fn find_current(g: &crate::game::Game, rel: &str) -> Option<PathBuf> {
 
 /// The game's own model before any download replaced it (the installer's oldest backup), else
 /// the file as it is. `current`: always the file as it is.
-fn base_file(g: &crate::game::Game, rel: &str, current: bool) -> Option<PathBuf> {
+pub(super) fn base_file(g: &crate::game::Game, rel: &str, current: bool) -> Option<PathBuf> {
     if !current {
         let recs = &g.store.content;
         let mut list: Vec<(String, Value)> = recs.for_game(&g.dir).into_iter().collect();
@@ -190,15 +242,59 @@ fn weapons(g: &crate::game::Game) -> Value {
             list.push(json!({"id": format!("custom:{}", w.name), "label": w.name, "custom": true, "base": base, "models": slot_models(g, rels)}));
         }
     }
+    for v in list.iter_mut() {
+        v["kind"] = json!("weapon");
+    }
+    // the player models this game has, and the hands
+    for (name, label, team) in PLAYERS {
+        let rel = player_rel(name);
+        if find_current(g, &rel).is_some() {
+            list.push(json!({"id": format!("player:{name}"), "label": label, "custom": false, "kind": "player", "team": team, "models": [{"slot": "m", "path": rel, "exists": true}]}));
+        }
+    }
+    if find_current(g, HANDS_SHOWN).is_some() {
+        list.push(json!({"id": HANDS, "label": "Hands", "custom": false, "kind": "hands", "models": [{"slot": "v", "path": HANDS_SHOWN, "exists": true}]}));
+    }
     json!({"game": g.name, "weapons": list})
 }
 
 /// The weapon a skin is for, and the model paths it may write (refused otherwise: a shared
 /// skin can't write anything but that weapon's models).
 fn weapon_paths(g: &crate::game::Game, weapon: &str) -> Option<Vec<String>> {
+    if weapon == HANDS {
+        return Some(view_models(g).into_iter().map(|(_, p)| p).collect());
+    }
     let w = weapons(g);
     let found = w["weapons"].as_array()?.iter().find(|x| x["id"] == weapon)?.clone();
     Some(found["models"].as_array()?.iter().filter_map(|m| m["path"].as_str().map(str::to_string)).collect())
+}
+
+/// A weapon's models: (slot, path, in the game).
+#[allow(dead_code)] // (playerskins::make_skin, for Career)
+pub fn weapon_models(g: &crate::game::Game, weapon: &str) -> Option<Vec<(String, String, bool)>> {
+    let w = weapons(g);
+    let found = w["weapons"].as_array()?.iter().find(|x| x["id"] == weapon && x["kind"] == "weapon")?.clone();
+    Some(found["models"].as_array()?.iter().filter_map(|m| Some((m["slot"].as_str()?.to_string(), m["path"].as_str()?.to_string(), m["exists"] == true))).collect())
+}
+
+/// Each weapon's first-person model that's in the game: (weapon id, path), one weapon per file
+/// (a custom weapon on its base's model shares it).
+fn view_models(g: &crate::game::Game) -> Vec<(String, String)> {
+    let w = weapons(g);
+    let mut seen = std::collections::HashSet::new();
+    let mut out = Vec::new();
+    for x in w["weapons"].as_array().into_iter().flatten().filter(|x| x["kind"] == "weapon") {
+        for m in x["models"].as_array().into_iter().flatten() {
+            if m["slot"] == "v" && m["exists"] == true {
+                if let Some(p) = m["path"].as_str() {
+                    if seen.insert(p.to_ascii_lowercase()) {
+                        out.push((x["id"].as_str().unwrap_or("").to_string(), p.to_string()));
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 // ---- UV islands (Fill by part) ----------------------------------------------------------------
@@ -286,9 +382,34 @@ fn islands_of(w: u32, h: u32, list: &[[(i32, i32); 3]]) -> Vec<u16> {
     px
 }
 
-fn data_png(w: u32, h: u32, rgba: &[u8]) -> Result<String, String> {
+pub(super) fn data_png(w: u32, h: u32, rgba: &[u8]) -> Result<String, String> {
     let png = goldsrc::png(w, h, rgba, true).map_err(|e| e.to_string())?;
     Ok(format!("data:image/png;base64,{}", base64::engine::general_purpose::STANDARD.encode(png)))
+}
+
+/// A sticker's picture: a PNG of any size up to 1024 a side.
+pub fn decode_any_png(s: &str) -> Result<image::RgbaImage, String> {
+    let b64 = s.strip_prefix("data:image/png;base64,").unwrap_or(s);
+    if b64.len() > (MAX_SKIN as usize) {
+        return Err("That picture is too big.".into());
+    }
+    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|_| "That picture isn't readable.".to_string())?;
+    png_bytes(&bytes)
+}
+
+/// PNG bytes to RGBA, at most 1024 pixels a side (a sticker).
+pub fn png_bytes(bytes: &[u8]) -> Result<image::RgbaImage, String> {
+    let mut r = image::ImageReader::with_format(std::io::Cursor::new(bytes), image::ImageFormat::Png);
+    let mut lim = image::Limits::default();
+    lim.max_image_width = Some(goldsrc::decal::MAX_IMAGE);
+    lim.max_image_height = Some(goldsrc::decal::MAX_IMAGE);
+    lim.max_alloc = Some(32 << 20);
+    r.limits(lim);
+    let img = r.decode().map_err(|_| "That picture isn't a readable PNG (at most 1024×1024).".to_string())?.to_rgba8();
+    if img.width() == 0 || img.height() == 0 {
+        return Err("That picture is empty.".into());
+    }
+    Ok(img)
 }
 
 fn decode_png(s: &str, w: u32, h: u32) -> Result<image::RgbaImage, String> {
@@ -405,7 +526,7 @@ pub fn valid_id(id: &str) -> bool {
     !id.is_empty() && id.len() <= 64 && id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_')
 }
 
-fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, String> {
+pub(super) fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, String> {
     if !valid_id(id) {
         return Err("That isn't a saved skin.".into());
     }
@@ -420,24 +541,80 @@ fn clean_name(n: &str) -> Result<String, String> {
     Ok(n)
 }
 
-/// A skin file checked: format, version, name, weapon, and each model's path and textures
-/// (PNG data the right size). Returns it tidied (unknown fields dropped).
+/// A sticker's text settings, kept so the text can be changed later (the picture is what's baked).
+const FONTS: &[&str] = &["cs", "stencil", "tech", "block"];
+const SHAPES: &[&str] = &["stripe", "stripes", "circle", "star", "chevron", "tag"];
+
+fn num(v: &Value, lo: f64, hi: f64) -> Option<f64> {
+    v.as_f64().filter(|x| x.is_finite() && *x >= lo && *x <= hi)
+}
+fn vec3_of(v: &Value, lim: f64) -> Option<[f32; 3]> {
+    let a = v.as_array().filter(|a| a.len() == 3)?;
+    Some([num(&a[0], -lim, lim)? as f32, num(&a[1], -lim, lim)? as f32, num(&a[2], -lim, lim)? as f32])
+}
+fn color_of(v: &Value) -> Option<String> {
+    let c = v.as_str()?;
+    (c.len() == 7 && c.starts_with('#') && c[1..].bytes().all(|b| b.is_ascii_hexdigit())).then(|| c.to_ascii_lowercase())
+}
+
+/// A sticker checked and tidied: its picture (any size up to 1024 a side), place, size, turn,
+/// mirror, opacity, and how it was made (picture, text or shape, with those settings).
+pub fn check_layer(l: &Value) -> Result<Value, String> {
+    let bad = || "That skin has a sticker that isn't readable.".to_string();
+    let kind = l["kind"].as_str().filter(|k| ["image", "text", "shape"].contains(k)).ok_or_else(bad)?;
+    let png = l["png"].as_str().ok_or_else(bad)?;
+    decode_any_png(png)?;
+    let point = vec3_of(&l["point"], 1e5).ok_or_else(bad)?;
+    let normal = vec3_of(&l["normal"], 1e3).ok_or_else(bad)?;
+    goldsrc::decal::norm(normal).ok_or_else(bad)?;
+    let width = num(&l["width"], 0.01, 1024.0).ok_or_else(bad)?;
+    let height = num(&l["height"], 0.01, 1024.0).ok_or_else(bad)?;
+    let name: String = l["name"].as_str().unwrap_or("").chars().filter(|c| !c.is_control()).take(MAX_NAME).collect();
+    let mut out = json!({
+        "kind": kind, "name": name, "png": png, "point": point, "normal": normal,
+        "angle": num(&l["angle"], -3600.0, 3600.0).unwrap_or(0.0), "width": width, "height": height,
+        "mirror": l["mirror"].as_bool().unwrap_or(false), "opacity": num(&l["opacity"], 0.0, 1.0).unwrap_or(1.0),
+        "body": l["body"].as_u64().unwrap_or(0).min(4096),
+    });
+    if kind == "text" {
+        let t = &l["text"];
+        let text: String = t["text"].as_str().unwrap_or("").chars().filter(|c| !c.is_control()).take(MAX_NAME).collect();
+        out["text"] = json!({
+            "text": text, "font": t["font"].as_str().filter(|f| FONTS.contains(f)).unwrap_or("cs"),
+            "color": color_of(&t["color"]).unwrap_or_else(|| "#ffffff".into()), "outline": color_of(&t["outline"]),
+        });
+    }
+    if kind == "shape" {
+        let t = &l["shape"];
+        out["shape"] = json!({"shape": t["shape"].as_str().filter(|f| SHAPES.contains(f)).unwrap_or("stripe"), "color": color_of(&t["color"]).unwrap_or_else(|| "#ffffff".into()), "color2": color_of(&t["color2"])});
+    }
+    Ok(out)
+}
+
+/// A skin file checked: format, version (1 or 2), name, what it's for, and each model's path,
+/// textures (PNG data the right size) and stickers. Returns it tidied as version 2 (unknown
+/// fields dropped).
 pub fn check_skin(v: &Value) -> Result<Value, String> {
-    if v["format"] != FORMAT || v["version"].as_i64() != Some(1) {
+    let version = v["version"].as_i64().unwrap_or(0);
+    if v["format"] != FORMAT || !(1..=VERSION).contains(&version) {
         return Err("That isn't a Loner-Strike skin file (or it's from a newer version).".into());
     }
     let name = clean_name(v["name"].as_str().unwrap_or(""))?;
     let weapon = v["weapon"].as_str().unwrap_or("");
-    let weapon_ok = STOCK.iter().any(|(id, _)| *id == weapon) || weapon.strip_prefix("custom:").is_some_and(super::weapons::valid_name);
-    if !weapon_ok {
+    let Some(target) = target_of(weapon) else {
         return Err("That skin is for a weapon Loner-Strike doesn't know.".into());
-    }
+    };
     let mut models = Vec::new();
     let mut n = 0;
     for m in v["models"].as_array().ok_or("That skin has no models.")? {
         let slot = m["slot"].as_str().unwrap_or("");
         let path = m["path"].as_str().and_then(model_rel).ok_or("That skin names a file that isn't a weapon model.")?;
-        if !SLOTS.contains(&slot) {
+        let slot_ok = match &target {
+            Target::Weapon(_) => ["v", "p", "w"].contains(&slot),
+            Target::Player(p) => slot == "m" && path.eq_ignore_ascii_case(&player_rel(p)),
+            Target::Hands => slot == "v",
+        };
+        if !SLOTS.contains(&slot) || !slot_ok {
             return Err("That skin has a model in an unknown place.".into());
         }
         let mut tex = Vec::new();
@@ -453,20 +630,38 @@ pub fn check_skin(v: &Value) -> Result<Value, String> {
             let png = t["png"].as_str().ok_or("That skin has a texture without its picture.")?;
             decode_png(png, w, h)?;
             let tname: String = t["name"].as_str().unwrap_or("").chars().filter(|c| c.is_ascii_graphic()).take(64).collect();
+            if target == Target::Hands && !is_hand_texture(&tname) {
+                return Err("A hands skin can only change hand textures.".into());
+            }
             tex.push(json!({"index": t["index"].as_u64().unwrap_or(0).min(511), "name": tname, "width": w, "height": h, "masked": t["masked"].as_bool().unwrap_or(false), "png": png}));
         }
-        if !tex.is_empty() {
-            models.push(json!({"slot": slot, "path": path, "textures": tex}));
+        let mut layers = Vec::new();
+        if target != Target::Hands {
+            for l in m["layers"].as_array().into_iter().flatten() {
+                if layers.len() >= MAX_LAYERS {
+                    return Err(format!("A model can have at most {MAX_LAYERS} stickers."));
+                }
+                layers.push(check_layer(l)?);
+            }
+        }
+        if !tex.is_empty() || !layers.is_empty() {
+            models.push(json!({"slot": slot, "path": path, "textures": tex, "layers": layers}));
         }
     }
     if models.is_empty() {
         return Err("That skin doesn't change any texture.".into());
     }
-    Ok(json!({"format": FORMAT, "version": 1, "name": name, "weapon": weapon, "game": v["game"].as_str().unwrap_or(""), "dither": v["dither"].as_bool().unwrap_or(true),
-              "created": v["created"].as_i64().unwrap_or(0), "models": models}))
+    let mut out = json!({"format": FORMAT, "version": VERSION, "name": name, "weapon": weapon, "game": v["game"].as_str().unwrap_or(""), "dither": v["dither"].as_bool().unwrap_or(true),
+              "created": v["created"].as_i64().unwrap_or(0), "models": models});
+    // made by Career (an earned look): kept as a label
+    if let Some(e) = v["earned"].as_object() {
+        let txt = |k: &str| -> String { e.get(k).and_then(|x| x.as_str()).unwrap_or("").chars().filter(|c| !c.is_control()).take(80).collect() };
+        out["earned"] = json!({"source": txt("source"), "unlock": txt("unlock"), "label": txt("label")});
+    }
+    Ok(out)
 }
 
-fn read_skin(path: &Path) -> Result<Value, String> {
+pub(super) fn read_skin(path: &Path) -> Result<Value, String> {
     let bytes = goldsrc::read_capped(path, "skin file", MAX_SKIN).map_err(|e| e.to_string())?;
     let v: Value = serde_json::from_slice(&bytes).map_err(|_| "That skin file is damaged.".to_string())?;
     check_skin(&v)
@@ -488,7 +683,10 @@ fn applied(g: &crate::game::Game) -> std::collections::HashMap<String, String> {
 }
 
 fn list(g: &crate::game::Game) -> Value {
-    let on = applied(g);
+    let mut on = applied(g);
+    if let Some(h) = hands_applied(g) {
+        on.insert(h, HANDS.to_string());
+    }
     let mut out: Vec<Value> = std::fs::read_dir(store(g))
         .into_iter()
         .flatten()
@@ -501,9 +699,11 @@ fn list(g: &crate::game::Game) -> Value {
             }
             let s = read_skin(&p).ok()?;
             // a picture for the card: the first texture
-            let thumb = s["models"][0]["textures"][0]["png"].clone();
+            let first = &s["models"][0];
+            let thumb = if first["textures"][0]["png"].is_string() { first["textures"][0]["png"].clone() } else { first["layers"][0]["png"].clone() };
             let count: usize = s["models"].as_array().map(|m| m.iter().map(|x| x["textures"].as_array().map_or(0, |t| t.len())).sum()).unwrap_or(0);
-            Some(json!({"id": id, "name": s["name"], "weapon": s["weapon"], "created": s["created"], "applied": on.contains_key(&id), "textures": count, "thumb": thumb}))
+            let stickers: usize = s["models"].as_array().map(|m| m.iter().map(|x| x["layers"].as_array().map_or(0, |t| t.len())).sum()).unwrap_or(0);
+            Some(json!({"id": id, "name": s["name"], "weapon": s["weapon"], "created": s["created"], "applied": on.contains_key(&id), "textures": count, "stickers": stickers, "thumb": thumb, "earned": s["earned"]}))
         })
         .collect();
     out.sort_by_key(|v| std::cmp::Reverse(v["created"].as_i64().unwrap_or(0)));
@@ -516,13 +716,13 @@ fn new_id(name: &str) -> String {
     format!("{}-{:x}", if slug.is_empty() { "skin" } else { &slug }, (crate::sys::now() * 1000.0) as u64 & 0xffffff_ffff)
 }
 
-fn save(g: &crate::game::Game, mut v: Value) -> Result<Value, String> {
+pub(super) fn save(g: &crate::game::Game, mut v: Value) -> Result<Value, String> {
     let id = match v["id"].as_str() {
         Some(id) if valid_id(id) => id.to_string(),
         _ => new_id(v["name"].as_str().unwrap_or("")),
     };
     v["format"] = json!(FORMAT);
-    v["version"] = json!(1);
+    v["version"] = json!(VERSION);
     v["game"] = json!(g.name);
     if v["created"].as_i64().unwrap_or(0) == 0 {
         v["created"] = json!(crate::sys::now() as i64);
@@ -531,19 +731,186 @@ fn save(g: &crate::game::Game, mut v: Value) -> Result<Value, String> {
     let dir = store(g);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     crate::sys::write_atomic(&skin_path(g, &id)?, serde_json::to_string(&s).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the skin: {e}"))?;
-    let reapplied = if applied(g).contains_key(&id) { apply(g, &id).is_ok() } else { false };
+    let reapplied = if is_applied(g, &id) { apply(g, &id).is_ok() } else { false };
     Ok(json!({"ok": true, "id": id, "reapplied": reapplied}))
 }
 
+/// A sticker ready to bake: its picture and place, and the body number it's placed on.
+pub struct Sticker {
+    pub picture: std::sync::Arc<goldsrc::decal::Picture>,
+    pub place: goldsrc::decal::Place,
+    pub body: u32,
+}
+
+/// A checked sticker (check_layer) made ready to bake.
+pub fn sticker_of(l: &Value) -> Result<Sticker, String> {
+    let png = l["png"].as_str().unwrap_or("");
+    let picture = picture_cached(png)?;
+    let f = |k: &str| l[k].as_f64().unwrap_or(0.0) as f32;
+    let v3 = |k: &str| vec3_of(&l[k], 1e5).unwrap_or([0.0, 0.0, 1.0]);
+    let place = goldsrc::decal::Place { point: v3("point"), normal: v3("normal"), angle: f("angle"), width: f("width"), height: f("height"), mirror: l["mirror"].as_bool().unwrap_or(false), opacity: l["opacity"].as_f64().unwrap_or(1.0) as f32 };
+    Ok(Sticker { picture, place, body: l["body"].as_u64().unwrap_or(0) as u32 })
+}
+
+/// Decoded sticker pictures by their PNG text (the preview sends the same ones while dragging).
+fn picture_cached(png: &str) -> Result<std::sync::Arc<goldsrc::decal::Picture>, String> {
+    use std::hash::{Hash, Hasher};
+    static CACHE: std::sync::Mutex<Vec<(u64, std::sync::Arc<goldsrc::decal::Picture>)>> = std::sync::Mutex::new(Vec::new());
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    png.hash(&mut h);
+    let key = h.finish() ^ png.len() as u64;
+    if let Some((_, p)) = CACHE.lock().unwrap_or_else(|e| e.into_inner()).iter().find(|(k, _)| *k == key) {
+        return Ok(p.clone());
+    }
+    let p = std::sync::Arc::new(goldsrc::decal::Picture::new(&decode_any_png(png)?));
+    let mut c = CACHE.lock().unwrap_or_else(|e| e.into_inner());
+    if c.len() >= 24 {
+        c.remove(0);
+    }
+    c.push((key, p.clone()));
+    Ok(p)
+}
+
+/// The stickers' overlays on a model, per texture (chrome textures get none: their look comes
+/// from the light, not their UVs).
+pub fn sticker_overlays(m: &mdl::Model, stickers: &[Sticker]) -> Vec<Option<goldsrc::decal::Overlay>> {
+    let sizes: Vec<(u32, u32)> = m.textures.iter().map(|t| (t.width, t.height)).collect();
+    let mut out: Vec<Option<goldsrc::decal::Overlay>> = vec![None; sizes.len()];
+    // stickers placed on different body numbers (rare): each group on its own triangles, in order
+    let mut bodies: Vec<u32> = stickers.iter().map(|s| s.body).collect();
+    bodies.dedup();
+    for body in bodies {
+        let tris: Vec<goldsrc::decal::Tri> = goldsrc::decal::mesh_tris(m, body).into_iter().filter(|t| m.textures[t.tex].flags & mdl::TEX_CHROME == 0).collect();
+        let layers: Vec<goldsrc::decal::Layer> = stickers.iter().filter(|s| s.body == body).map(|s| goldsrc::decal::Layer { picture: &s.picture, place: s.place }).collect();
+        for (k, o) in goldsrc::decal::overlays(&tris, &sizes, &layers).into_iter().enumerate() {
+            let Some(o) = o else { continue };
+            match &mut out[k] {
+                None => out[k] = Some(o),
+                Some(prev) => {
+                    for (d, s) in prev.px.iter_mut().zip(&o.px) {
+                        *d = std::array::from_fn(|c| s[c] + d[c] * (1.0 - s[3]));
+                    }
+                    prev.bbox = match (prev.bbox, o.bbox) {
+                        (Some(a), Some(b)) => Some((a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3))),
+                        (a, b) => a.or(b),
+                    };
+                }
+            }
+        }
+    }
+    out
+}
+
+/// One model of a skin made from `base` (the game's original file): its painted textures
+/// (matched by place and name, else by name, always the same size), then its stickers baked
+/// over them, each changed texture through the quantizer and written in place. Returns the
+/// bytes of the file the textures are in (the model, or its T file) and that file's path in
+/// the game, None when nothing changed. `skipped` gets what didn't fit.
+pub fn build_model(base: &Path, rel: &str, textures: &[&Value], stickers: &[Sticker], dither: bool, skipped: &mut Vec<String>) -> Result<Option<(Vec<u8>, String)>, String> {
+    build_loaded(load(base)?, base, rel, textures, stickers, dither, skipped)
+}
+
+/// `build_model` on a model file's bytes whose textures are inside it (stock player models):
+/// the changed file's bytes, None when nothing changed.
+pub fn build_model_bytes(bytes: Vec<u8>, rel: &str, textures: &[&Value], stickers: &[Sticker], dither: bool, skipped: &mut Vec<String>) -> Result<Option<Vec<u8>>, String> {
+    let model = mdl::Model::parse(bytes.clone()).map_err(|e| e.to_string())?;
+    if model.textures.is_empty() {
+        return Err("That model keeps its textures in another file.".into());
+    }
+    let here = PathBuf::from("model.mdl");
+    Ok(build_loaded(Loaded { model, tex_path: here.clone(), tex_bytes: bytes }, &here, rel, textures, stickers, dither, skipped)?.map(|r| r.0))
+}
+
+fn build_loaded(l: Loaded, base: &Path, rel: &str, textures: &[&Value], stickers: &[Sticker], dither: bool, skipped: &mut Vec<String>) -> Result<Option<(Vec<u8>, String)>, String> {
+    let mut bytes = l.tex_bytes.clone();
+    let mut look: std::collections::BTreeMap<usize, image::RgbaImage> = std::collections::BTreeMap::new();
+    for t in textures {
+        let (w, h) = (t["width"].as_u64().unwrap_or(0) as u32, t["height"].as_u64().unwrap_or(0) as u32);
+        let name = t["name"].as_str().unwrap_or("");
+        let idx = t["index"].as_u64().unwrap_or(0) as usize;
+        let fits = |i: usize| l.model.textures.get(i).is_some_and(|x| x.width == w && x.height == h);
+        let at = if fits(idx) && l.model.textures[idx].name.eq_ignore_ascii_case(name) {
+            Some(idx)
+        } else {
+            l.model.textures.iter().position(|x| x.name.eq_ignore_ascii_case(name) && x.width == w && x.height == h)
+        };
+        let Some(at) = at else {
+            skipped.push(format!("{name} in {rel} (your game's model has no texture like it)"));
+            continue;
+        };
+        look.entry(at).or_insert(decode_png(t["png"].as_str().unwrap_or(""), w, h)?);
+    }
+    if !stickers.is_empty() {
+        for (k, o) in sticker_overlays(&l.model, stickers).into_iter().enumerate() {
+            let Some(o) = o else { continue };
+            let masked = l.model.textures[k].flags & mdl::TEX_MASKED != 0;
+            let img = look.entry(k).or_insert_with(|| {
+                let r = mdl::texture_rgba(&l.model.textures[k]);
+                image::RgbaImage::from_raw(r.width, r.height, r.pixels).unwrap_or_default()
+            });
+            goldsrc::decal::bake(img, &o, masked);
+        }
+    }
+    if look.is_empty() {
+        return Ok(None);
+    }
+    for (at, img) in &look {
+        let masked = l.model.textures[*at].flags & mdl::TEX_MASKED != 0;
+        let q = texquant::quantize(img, masked, dither);
+        mdl::write_texture(&mut bytes, *at, &q.pixels, &q.palette).map_err(|e| e.to_string())?;
+    }
+    // the file the textures are in: the model, or its T file beside it
+    let tex_rel = if l.tex_path == base {
+        rel.to_string()
+    } else {
+        let tname = l.tex_path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        match rel.rsplit_once('/') {
+            Some((d, _)) => format!("{d}/{tname}"),
+            None => tname,
+        }
+    };
+    // the result must still be a model the game reads
+    mdl::Model::parse(bytes.clone()).map_err(|e| format!("The changed {tex_rel} didn't read back: {e}"))?;
+    Ok(Some((bytes, tex_rel)))
+}
+
+/// The applied hands skin's textures, for merging into view models (none when it's off).
+fn hands_textures(g: &crate::game::Game) -> Vec<Value> {
+    let Some(id) = hands_applied(g) else { return Vec::new() };
+    let Ok(s) = read_skin(&skin_path(g, &id).unwrap_or_default()) else { return Vec::new() };
+    s["models"].as_array().into_iter().flatten().flat_map(|m| m["textures"].as_array().cloned().unwrap_or_default()).collect()
+}
+
 /// The skin's models made from the game's originals (in a temporary folder), with the textures
-/// that didn't fit said plainly.
-fn build(g: &crate::game::Game, s: &Value, tmp: &Path) -> Result<(Vec<(PathBuf, String)>, Vec<String>), String> {
+/// that didn't fit said plainly. A weapon's view model also gets the applied hands skin's
+/// textures (where the weapon's skin doesn't change them), even when the skin itself has no view
+/// model. A hands skin (`only` = that weapon's view model path) goes on one view model.
+fn build(g: &crate::game::Game, s: &Value, tmp: &Path, only: Option<&str>) -> Result<(Vec<(PathBuf, String)>, Vec<String>), String> {
     let weapon = s["weapon"].as_str().unwrap_or("");
-    let allowed = weapon_paths(g, weapon).ok_or("That skin's weapon isn't in your game (a Weapon Studio weapon that was removed?).")?;
+    let target = target_of(weapon).ok_or("That skin is for a weapon Loner-Strike doesn't know.")?;
+    let allowed: Vec<String> = match &target {
+        Target::Player(p) => vec![player_rel(p)],
+        Target::Hands => only.map(|o| vec![o.to_string()]).unwrap_or_default(),
+        Target::Weapon(_) => weapon_paths(g, weapon).ok_or("That skin's weapon isn't in your game (a Weapon Studio weapon that was removed?).")?,
+    };
     let dither = s["dither"].as_bool().unwrap_or(true);
+    let hands = if matches!(target, Target::Weapon(_)) { hands_textures(g) } else { Vec::new() };
+    let mut models: Vec<Value> = s["models"].as_array().cloned().unwrap_or_default();
+    if let Target::Hands = target {
+        // the hand textures, on this one view model
+        let tex: Vec<Value> = models.iter().flat_map(|m| m["textures"].as_array().cloned().unwrap_or_default()).collect();
+        models = allowed.iter().map(|p| json!({"slot": "v", "path": p, "textures": tex, "layers": []})).collect();
+    } else if !hands.is_empty() {
+        let v = weapon_paths(g, weapon).unwrap_or_default().into_iter().find(|p| p.rsplit('/').next().is_some_and(|f| f.to_ascii_lowercase().starts_with("v_")));
+        if let Some(v) = v {
+            if !models.iter().any(|m| m["slot"] == "v") {
+                models.push(json!({"slot": "v", "path": v, "textures": [], "layers": []}));
+            }
+        }
+    }
     let mut files = Vec::new();
     let mut skipped = Vec::new();
-    for (k, m) in s["models"].as_array().into_iter().flatten().enumerate() {
+    for (k, m) in models.iter().enumerate() {
         let rel = m["path"].as_str().unwrap_or("").to_string();
         if !allowed.iter().any(|a| a.eq_ignore_ascii_case(&rel)) {
             skipped.push(format!("{rel} (not one of this weapon's models)"));
@@ -553,48 +920,20 @@ fn build(g: &crate::game::Game, s: &Value, tmp: &Path) -> Result<(Vec<(PathBuf, 
             skipped.push(format!("{rel} (not in your game)"));
             continue;
         };
-        let l = load(&base)?;
-        let mut bytes = l.tex_bytes.clone();
-        let mut changed = 0;
-        for t in m["textures"].as_array().into_iter().flatten() {
-            let (w, h) = (t["width"].as_u64().unwrap_or(0) as u32, t["height"].as_u64().unwrap_or(0) as u32);
-            let name = t["name"].as_str().unwrap_or("");
-            // the same texture: by its place and name, else by name, and always the same size
-            let idx = t["index"].as_u64().unwrap_or(0) as usize;
-            let fits = |i: usize| l.model.textures.get(i).is_some_and(|x| x.width == w && x.height == h);
-            let at = if fits(idx) && l.model.textures[idx].name.eq_ignore_ascii_case(name) {
-                Some(idx)
-            } else {
-                l.model.textures.iter().position(|x| x.name.eq_ignore_ascii_case(name) && x.width == w && x.height == h)
-            };
-            let Some(at) = at else {
-                skipped.push(format!("{name} in {rel} (your game's model has no texture like it)"));
-                continue;
-            };
-            let masked = l.model.textures[at].flags & mdl::TEX_MASKED != 0;
-            let img = decode_png(t["png"].as_str().unwrap_or(""), w, h)?;
-            let q = texquant::quantize(&img, masked, dither);
-            mdl::write_texture(&mut bytes, at, &q.pixels, &q.palette).map_err(|e| e.to_string())?;
-            changed += 1;
+        let mut textures: Vec<&Value> = m["textures"].as_array().into_iter().flatten().collect();
+        if m["slot"] == "v" && !matches!(target, Target::Hands) {
+            let own: Vec<String> = textures.iter().filter_map(|t| t["name"].as_str().map(str::to_ascii_lowercase)).collect();
+            textures.extend(hands.iter().filter(|t| !own.contains(&t["name"].as_str().unwrap_or("").to_ascii_lowercase())));
         }
-        if changed == 0 {
-            continue;
+        let stickers: Vec<Sticker> = m["layers"].as_array().into_iter().flatten().map(sticker_of).collect::<Result<_, _>>()?;
+        // (a hands texture another view model doesn't have isn't worth a line)
+        let mut quiet = Vec::new();
+        let r = build_model(&base, &rel, &textures, &stickers, dither, if matches!(target, Target::Hands) || m["textures"].as_array().is_none_or(|t| t.is_empty()) { &mut quiet } else { &mut skipped })?;
+        if let Some((bytes, tex_rel)) = r {
+            let out = tmp.join(format!("{k}.mdl"));
+            std::fs::write(&out, &bytes).map_err(|e| e.to_string())?;
+            files.push((out, tex_rel));
         }
-        // the file the textures are in: the model, or its T file beside it
-        let tex_rel = if l.tex_path == base {
-            rel.clone()
-        } else {
-            let tname = l.tex_path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-            match rel.rsplit_once('/') {
-                Some((d, _)) => format!("{d}/{tname}"),
-                None => tname,
-            }
-        };
-        // the result must still be a model the game reads
-        mdl::Model::parse(bytes.clone()).map_err(|e| format!("The changed {tex_rel} didn't read back: {e}"))?;
-        let out = tmp.join(format!("{k}.mdl"));
-        std::fs::write(&out, &bytes).map_err(|e| e.to_string())?;
-        files.push((out, tex_rel));
     }
     Ok((files, skipped))
 }
@@ -610,36 +949,159 @@ fn revert_weapon(g: &crate::game::Game, weapon: &str, except: Option<&str>) -> R
     Ok(n)
 }
 
-fn apply(g: &crate::game::Game, id: &str) -> Result<Value, String> {
-    let s = read_skin(&skin_path(g, id)?)?;
-    let weapon = s["weapon"].as_str().unwrap_or("").to_string();
+/// Installs built files as one record (one skin per weapon: what's on it now comes off first).
+fn install(g: &crate::game::Game, key_id: &str, name: &Value, weapon: &str, skin: &str, files: &[(PathBuf, String)]) -> Result<(), String> {
+    revert_weapon(g, weapon, None)?;
+    let key = applied_key(g, key_id);
+    let (entries, _) = g.store.content.install(&g.dir, &key, files)?;
+    let mut rec = g.store.content.load();
+    let seq = rec.values().filter_map(|r| r["seq"].as_i64()).max().unwrap_or(0) + 1;
+    rec.insert(key.clone(), json!({"section": SECTION, "name": name, "weapon": weapon, "skin": skin, "date": crate::sys::now() as i64, "seq": seq, "game": g.dir.to_string_lossy(), "files": entries}));
+    if let Err(e) = g.store.content.save(&rec) {
+        let _ = g.store.content.uninstall_entry(&g.dir, &rec[&key]);
+        return Err(e.to_string());
+    }
+    Ok(())
+}
+
+fn work_dir(g: &crate::game::Game) -> Result<PathBuf, String> {
     let work = crate::localdata::join(&g.app, "cache").join("weaponskins");
     std::fs::create_dir_all(&work).map_err(|e| e.to_string())?;
-    let tmp = crate::sys::make_temp_dir(&work, "ws-").map_err(|e| e.to_string())?;
+    crate::sys::make_temp_dir(&work, "ws-").map_err(|e| e.to_string())
+}
+
+/// Applies a saved skin to the player's own game (client-side model files).
+pub fn apply(g: &crate::game::Game, id: &str) -> Result<Value, String> {
+    let s = read_skin(&skin_path(g, id)?)?;
+    let weapon = s["weapon"].as_str().unwrap_or("").to_string();
+    if weapon == HANDS {
+        return apply_hands(g, id);
+    }
+    let tmp = work_dir(g)?;
     let r = (|| {
-        let (files, skipped) = build(g, &s, &tmp)?;
+        let (files, skipped) = build(g, &s, &tmp, None)?;
         if files.is_empty() {
             return Err(format!("Nothing of that skin fits your game's models. {}", skipped.join("; ")));
         }
         let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
-        // one skin per weapon: the one on it now comes off first (this one too, to apply it again)
-        revert_weapon(g, &weapon, None)?;
-        let key = applied_key(g, id);
-        let (entries, _) = g.store.content.install(&g.dir, &key, &files)?;
-        let mut rec = g.store.content.load();
-        let seq = rec.values().filter_map(|r| r["seq"].as_i64()).max().unwrap_or(0) + 1;
-        rec.insert(
-            key.clone(),
-            json!({"section": SECTION, "name": s["name"], "weapon": weapon, "skin": id, "date": crate::sys::now() as i64, "seq": seq, "game": g.dir.to_string_lossy(), "files": entries}),
-        );
-        if let Err(e) = g.store.content.save(&rec) {
-            let _ = g.store.content.uninstall_entry(&g.dir, &rec[&key]);
-            return Err(e.to_string());
-        }
+        install(g, id, &s["name"], &weapon, id, &files)?;
         Ok(json!({"ok": true, "files": files.len(), "skipped": skipped}))
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     r
+}
+
+// ---- the hands: on every view model ------------------------------------------------------------
+
+fn hands_file(g: &crate::game::Game) -> PathBuf {
+    store(g).join("hands-applied.json")
+}
+
+/// The hands skin applied to this game, if any.
+pub fn hands_applied(g: &crate::game::Game) -> Option<String> {
+    let v: Value = serde_json::from_slice(&std::fs::read(hands_file(g)).ok()?).ok()?;
+    v[crate::sounds::folder_tag(&g.dir)].as_str().filter(|id| valid_id(id)).map(str::to_string)
+}
+
+fn set_hands_applied(g: &crate::game::Game, id: Option<&str>) -> Result<(), String> {
+    let mut v: Value = std::fs::read(hands_file(g)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_else(|| json!({}));
+    let tag = crate::sounds::folder_tag(&g.dir);
+    match id {
+        Some(id) => v[&tag] = json!(id),
+        None => {
+            if let Some(o) = v.as_object_mut() {
+                o.remove(&tag);
+            }
+        }
+    }
+    std::fs::create_dir_all(store(g)).map_err(|e| e.to_string())?;
+    crate::sys::write_atomic(&hands_file(g), v.to_string().as_bytes()).map_err(|e| e.to_string())
+}
+
+/// The record key of the hands on one weapon's view model (no ':' in the id part).
+fn hands_key_id(hands: &str, weapon: &str) -> String {
+    format!("{hands}@{}", weapon.replace(':', "~"))
+}
+
+/// Puts each view model back in step with the hands: a weapon with its own skin applied gets
+/// that skin again (which merges the hands in), the others the hands alone (or nothing, when
+/// the hands are off).
+fn refresh_view_models(g: &crate::game::Game, only: Option<&str>) -> Result<(usize, Vec<String>), String> {
+    let hands = hands_applied(g);
+    let on = applied(g);
+    let mut n = 0;
+    let mut skipped = Vec::new();
+    for (weapon, path) in view_models(g).into_iter().filter(|(w, _)| only.is_none_or(|o| o == w)) {
+        let own: Vec<String> = on.iter().filter(|(id, w)| **w == weapon && !id.contains('@')).map(|(id, _)| id.clone()).collect();
+        if let Some(own) = own.first() {
+            if let Err(e) = apply(g, own) {
+                skipped.push(format!("{weapon}: {e}"));
+            }
+            n += 1;
+            continue;
+        }
+        let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(hid) = &hands else {
+            revert_weapon(g, &weapon, None)?;
+            continue;
+        };
+        let s = read_skin(&skin_path(g, hid)?)?;
+        let tmp = work_dir(g)?;
+        let r = build(g, &s, &tmp, Some(&path)).and_then(|(files, _)| {
+            if files.is_empty() {
+                // (a view model without these hand textures: left as it is)
+                return Ok(());
+            }
+            n += 1;
+            install(g, &hands_key_id(hid, &weapon), &s["name"], &weapon, hid, &files)
+        });
+        let _ = std::fs::remove_dir_all(&tmp);
+        if let Err(e) = r {
+            skipped.push(format!("{weapon}: {e}"));
+        }
+    }
+    Ok((n, skipped))
+}
+
+fn apply_hands(g: &crate::game::Game, id: &str) -> Result<Value, String> {
+    read_skin(&skin_path(g, id)?)?;
+    set_hands_applied(g, Some(id))?;
+    let (n, skipped) = refresh_view_models(g, None)?;
+    if n == 0 {
+        set_hands_applied(g, None)?;
+        return Err("None of your game's view models has those hand textures.".into());
+    }
+    Ok(json!({"ok": true, "files": n, "skipped": skipped}))
+}
+
+fn revert_hands(g: &crate::game::Game) -> Result<usize, String> {
+    if hands_applied(g).is_none() {
+        return Ok(0);
+    }
+    set_hands_applied(g, None)?;
+    refresh_view_models(g, None)?;
+    Ok(1)
+}
+
+/// Takes one applied skin off (the hands come back on its view model, if they're on).
+pub fn revert(g: &crate::game::Game, id: &str) -> Result<usize, String> {
+    if hands_applied(g).as_deref() == Some(id) {
+        return revert_hands(g);
+    }
+    let Some(weapon) = applied(g).get(id).cloned() else { return Err("That skin isn't on.".into()) };
+    {
+        let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
+        g.store.content.uninstall(&applied_key(g, id))?;
+    }
+    if hands_applied(g).is_some() && target_of(&weapon).is_some_and(|t| matches!(t, Target::Weapon(_))) {
+        refresh_view_models(g, Some(&weapon))?;
+    }
+    Ok(1)
+}
+
+/// Whether a saved skin is on in this game.
+pub fn is_applied(g: &crate::game::Game, id: &str) -> bool {
+    applied(g).contains_key(id) || hands_applied(g).as_deref() == Some(id)
 }
 
 #[derive(Deserialize)]
@@ -699,15 +1161,17 @@ async fn api_revert(State(st): State<Shared>, h: HeaderMap, Json(q): Json<IdReq>
     }
     match game(&st) {
         Ok(g) => blocking(move || {
-            let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
             let n = if !q.id.is_empty() {
-                if !applied(&g).contains_key(&q.id) {
-                    return Err("That skin isn't on.".into());
-                }
-                g.store.content.uninstall(&applied_key(&g, &q.id))?;
-                1
+                revert(&g, &q.id)?
+            } else if q.weapon == HANDS {
+                revert_hands(&g)?
             } else {
-                revert_weapon(&g, &q.weapon, None)?
+                let mine: Vec<String> = applied(&g).into_iter().filter(|(id, w)| *w == q.weapon && !id.contains('@')).map(|(id, _)| id).collect();
+                let mut n = 0;
+                for id in mine {
+                    n += revert(&g, &id)?;
+                }
+                n
             };
             Ok(json!({"ok": true, "reverted": n}))
         })
@@ -723,9 +1187,8 @@ async fn api_delete(State(st): State<Shared>, h: HeaderMap, Json(q): Json<IdReq>
     match game(&st) {
         Ok(g) => blocking(move || {
             let p = skin_path(&g, &q.id)?;
-            if applied(&g).contains_key(&q.id) {
-                let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
-                g.store.content.uninstall(&applied_key(&g, &q.id))?;
+            if is_applied(&g, &q.id) {
+                revert(&g, &q.id)?;
             }
             std::fs::remove_file(&p).map_err(|e| e.to_string())?;
             Ok(json!({"ok": true}))
@@ -841,8 +1304,20 @@ pub fn shared_id(key: &str) -> String {
     format!("cm-{k}")
 }
 
+/// What a skin changes: its textures and stickers (Community shows it as one count).
 fn tex_count(s: &Value) -> usize {
-    s["models"].as_array().map(|m| m.iter().map(|x| x["textures"].as_array().map_or(0, |t| t.len())).sum()).unwrap_or(0)
+    s["models"].as_array().map(|m| m.iter().map(|x| x["textures"].as_array().map_or(0, |t| t.len()) + x["layers"].as_array().map_or(0, |t| t.len())).sum()).unwrap_or(0)
+}
+
+/// A skin target's name for people: the weapon's, the player model's, or "Hands".
+pub fn target_label(w: &str) -> String {
+    if w == HANDS {
+        return "Hands".into();
+    }
+    if let Some(p) = w.strip_prefix("player:") {
+        return PLAYERS.iter().find(|x| x.0 == p).map(|x| x.1.to_string()).unwrap_or_else(|| p.to_string());
+    }
+    STOCK.iter().find(|(i, _)| *i == w).map(|(_, l)| l.to_string()).unwrap_or_else(|| w.trim_start_matches("custom:").to_string())
 }
 
 /// What publishing this skin would need fixed first.
@@ -865,7 +1340,7 @@ pub fn readiness(g: &crate::game::Game, id: &str) -> Result<Value, String> {
     let (blockers, needs) = skin_blockers(&s);
     let paths: Vec<String> = s["models"].as_array().into_iter().flatten().filter_map(|m| m["path"].as_str().map(str::to_string)).collect();
     let w = s["weapon"].as_str().unwrap_or("");
-    let label = STOCK.iter().find(|(i, _)| *i == w).map(|(_, l)| l.to_string()).unwrap_or_else(|| w.trim_start_matches("custom:").to_string());
+    let label = target_label(w);
     Ok(json!({"id": id, "name": s["name"], "weapon": s["weapon"], "label": label, "textures": tex_count(&s), "models": paths, "needs": needs, "blockers": blockers, "member": super::community::known_member()}))
 }
 
@@ -902,7 +1377,7 @@ pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_
         updated: now,
         ..Default::default()
     };
-    let label = STOCK.iter().find(|(i, _)| *i == weapon).map(|(_, l)| l.to_string()).unwrap_or_else(|| weapon.trim_start_matches("custom:").to_string());
+    let label = target_label(&weapon);
     let mut readme = format!(
         "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA weapon skin for the {label} in Counter-Strike 1.6 and Condition Zero, made with Loner-Strike's Skin Studio (lonerstrike.com).\r\nIn the app: Tools > Community, Get, then apply it in Skin Studio. Only the look changes, on your own computer.\r\n",
         item.summary
@@ -964,7 +1439,7 @@ pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_
 pub fn gamebanana_form(p: &super::community::Package) -> Value {
     let it = &p.item;
     let weapon = it.skin.as_ref().map(|s| s.weapon.as_str()).unwrap_or("");
-    let label = STOCK.iter().find(|(i, _)| *i == weapon).map(|(_, l)| l.to_string()).unwrap_or_else(|| weapon.trim_start_matches("custom:").to_string());
+    let label = target_label(&weapon);
     let mut text = format!(
         "{}\n\nA weapon skin for the {label}, made with Loner-Strike's Skin Studio (lonerstrike.com): open Tools > Community in the app, click Get, then apply it in Skin Studio. Only the look changes, on your own computer: the download is a skin file (pictures for the weapon's textures) that the app turns into the game's model files. No client mod, nothing runs code.\n",
         it.summary
@@ -1062,6 +1537,212 @@ async fn api_publish(State(st): State<Shared>, h: HeaderMap, axum::extract::Path
     }
 }
 
+// ---- stickers in the editor ---------------------------------------------------------------------
+
+/// Parsed models the sticker preview works on (it asks many times while a sticker is dragged).
+fn model_cached(path: &Path) -> Result<std::sync::Arc<mdl::Model>, String> {
+    static CACHE: std::sync::Mutex<Vec<(PathBuf, u64, std::time::SystemTime, std::sync::Arc<mdl::Model>)>> = std::sync::Mutex::new(Vec::new());
+    let meta = std::fs::metadata(path).map_err(|e| e.to_string())?;
+    let (len, time) = (meta.len(), meta.modified().unwrap_or(std::time::UNIX_EPOCH));
+    if let Some(m) = CACHE.lock().unwrap_or_else(|e| e.into_inner()).iter().find(|c| c.0 == path && c.1 == len && c.2 == time).map(|c| c.3.clone()) {
+        return Ok(m);
+    }
+    let m = std::sync::Arc::new(load(path)?.model);
+    let mut c = CACHE.lock().unwrap_or_else(|e| e.into_inner());
+    if c.len() >= 4 {
+        c.remove(0);
+    }
+    c.push((path.to_path_buf(), len, time, m.clone()));
+    Ok(m)
+}
+
+#[derive(Deserialize)]
+struct DecalReq {
+    path: String,
+    #[serde(default)]
+    current: bool,
+    #[serde(default)]
+    layers: Vec<Value>,
+}
+
+/// The stickers' overlays on a model's textures, for the editor to lay over its painted
+/// textures: per texture that got any, the painted rectangle as a PNG (straight alpha) and where
+/// it goes; and each sticker's outline on the model.
+fn decals(g: &crate::game::Game, q: &DecalReq) -> Result<Value, String> {
+    let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
+    let path = base_file(g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+    let m = model_cached(&path)?;
+    if q.layers.len() > MAX_LAYERS {
+        return Err(format!("A model can have at most {MAX_LAYERS} stickers."));
+    }
+    let stickers: Vec<Sticker> = q.layers.iter().map(|l| check_layer(l).and_then(|l| sticker_of(&l))).collect::<Result<_, _>>()?;
+    let mut tex = Vec::new();
+    for (k, o) in sticker_overlays(&m, &stickers).into_iter().enumerate() {
+        let Some(o) = o else { continue };
+        let Some((x0, y0, x1, y1)) = o.bbox else { continue };
+        let full = o.rgba();
+        let crop = image::imageops::crop_imm(&full, x0, y0, x1 - x0, y1 - y0).to_image();
+        tex.push(json!({"index": k, "x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0, "png": data_png(crop.width(), crop.height(), crop.as_raw())?}));
+    }
+    let outlines: Vec<Value> = stickers.iter().map(|s| goldsrc::decal::frame(&s.place).map(|f| json!(f.corners())).unwrap_or(Value::Null)).collect();
+    Ok(json!({"textures": tex, "outlines": outlines}))
+}
+
+async fn api_decals(State(st): State<Shared>, h: HeaderMap, Json(q): Json<DecalReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    match game(&st) {
+        Ok(g) => blocking(move || decals(&g, &q)).await,
+        Err(e) => fail(e),
+    }
+}
+
+#[derive(Deserialize)]
+struct SpotQ {
+    path: String,
+    #[serde(default)]
+    current: bool,
+    spot: String,
+}
+
+/// A ready-made place for a sticker (chest, back, arm on a player; either side of a weapon).
+async fn api_spot(State(st): State<Shared>, Query(q): Query<SpotQ>) -> Response {
+    match game(&st) {
+        Ok(g) => blocking(move || {
+            let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
+            let path = base_file(&g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+            let m = model_cached(&path)?;
+            let spot = super::playerskins::Spot::parse(&q.spot).ok_or("Unknown place.")?;
+            let p = super::playerskins::preset(&m, spot).ok_or("Couldn't find that place on this model.")?;
+            Ok(json!({"point": p.point, "normal": p.normal, "width": p.width, "height": p.height, "angle": p.angle}))
+        })
+        .await,
+        Err(e) => fail(e),
+    }
+}
+
+// ---- to a server of yours -----------------------------------------------------------------------
+
+/// The id a skin has in a server's content list (servercontent.rs): out of GameBanana's range,
+/// so its folder name (ls<id>) never meets a download's.
+pub fn server_mod_id(skin: &str) -> i64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in skin.bytes() {
+        h ^= b as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    9_000_000_000 + (h % 900_000_000) as i64
+}
+
+fn server_section(s: &Value) -> Result<&'static str, String> {
+    match target_of(s["weapon"].as_str().unwrap_or("")) {
+        Some(Target::Weapon(w)) if !w.starts_with("custom:") => Ok("skins"),
+        Some(Target::Player(p)) if p != "vip" => Ok("players"),
+        Some(Target::Weapon(_)) => Err("A Weapon Studio weapon's skin goes to a server with the weapon (Send my weapons in Weapon Studio).".into()),
+        Some(Target::Player(_)) => Err("The VIP's model can't go to a server on its own.".into()),
+        _ => Err("Hands go to a server inside each weapon's view model: send a weapon skin.".into()),
+    }
+}
+
+/// Puts a skin on a server of yours (its folder here; a server on another computer gets its copy
+/// here, then the upload): the skin's models under their own names, swapped in by gm_content for
+/// everyone (weapons) or the model's team (player models). Players download them when they join
+/// (and from FastDL when it's set up). `remove`: takes it off again.
+pub fn send_to_server(g: &crate::game::Game, id: &str, game_dir: &Path, remove: bool) -> Result<Value, String> {
+    let s = read_skin(&skin_path(g, id)?)?;
+    let section = server_section(&s)?;
+    let mod_id = server_mod_id(id);
+    let on = crate::servercontent::load(game_dir).iter().any(|i| i["mod"].as_i64() == Some(mod_id) && i["section"] == section);
+    if on {
+        crate::servercontent::remove(game_dir, section, mod_id)?;
+    }
+    if remove {
+        return Ok(json!({"ok": true, "removed": on}));
+    }
+    let tmp = work_dir(g)?;
+    let r = (|| {
+        let (files, skipped) = build(g, &s, &tmp, None)?;
+        // under the game's own file names (the content list names them from those)
+        let named = tmp.join("named");
+        std::fs::create_dir_all(&named).map_err(|e| e.to_string())?;
+        let mut list = Vec::new();
+        for (f, rel) in &files {
+            let n = rel.rsplit('/').next().unwrap_or(rel);
+            let dest = named.join(n.to_ascii_lowercase());
+            std::fs::copy(f, &dest).map_err(|e| e.to_string())?;
+            list.push(dest);
+        }
+        if list.is_empty() {
+            return Err(format!("Nothing of that skin fits your game's models. {}", skipped.join("; ")));
+        }
+        let info = json!({"name": s["name"], "author": "", "url": ""});
+        let placed = crate::servercontent::add(game_dir, section, mod_id, &info, &list)?;
+        if let Some(Target::Player(p)) = target_of(s["weapon"].as_str().unwrap_or("")) {
+            let team = PLAYERS.iter().find(|x| x.0 == p).map(|x| x.2).unwrap_or("all");
+            let mut items = crate::servercontent::load(game_dir);
+            if let Some(it) = items.iter_mut().find(|i| i["mod"].as_i64() == Some(mod_id) && i["section"] == section) {
+                it["who"] = json!(team);
+            }
+            crate::servercontent::save(game_dir, &items)?;
+        }
+        Ok(json!({"ok": true, "files": placed, "skipped": skipped}))
+    })();
+    let _ = std::fs::remove_dir_all(&tmp);
+    r
+}
+
+fn server_targets(g: &crate::game::Game) -> Vec<crate::servers::Entry> {
+    crate::servers::load().into_iter().filter(|e| e.ready && !crate::steam::same_dir(&e.dir.join(&e.game), &g.dir)).collect()
+}
+
+async fn api_servers(State(st): State<Shared>, Query(q): Query<IdReq>) -> Response {
+    match game(&st) {
+        Ok(g) => blocking(move || {
+            let mod_id = server_mod_id(&q.id);
+            let list: Vec<Value> = server_targets(&g)
+                .iter()
+                .map(|e| {
+                    let on = crate::servercontent::load(&e.dir.join(&e.game)).iter().any(|i| i["mod"].as_i64() == Some(mod_id));
+                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "on": on})
+                })
+                .collect();
+            Ok(json!({"servers": list}))
+        })
+        .await,
+        Err(e) => fail(e),
+    }
+}
+
+#[derive(Deserialize)]
+struct SendReq {
+    id: String,
+    server: String,
+    #[serde(default)]
+    remove: bool,
+}
+
+async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(q): Json<SendReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    match game(&st) {
+        Ok(g) => blocking(move || {
+            let e = server_targets(&g).into_iter().find(|e| e.id == q.server).ok_or("That server isn't in your list any more.")?;
+            let mut v = send_to_server(&g, &q.id, &e.dir.join(&e.game), q.remove)?;
+            crate::servers::mark_changed(&e.id);
+            if e.remote.is_some() {
+                if let Err(err) = crate::servers::sync(&e, false) {
+                    v["warning"] = json!(format!("Saved in its copy here, but the upload failed ({err}). It goes up with the next upload."));
+                }
+            }
+            Ok(v)
+        })
+        .await,
+        Err(e) => fail(e),
+    }
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/skins/weapons", get(api_weapons))
@@ -1070,7 +1751,11 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/skins/quantize", post(api_quantize))
         .route("/api/tools/skins/list", get(api_list))
         .route("/api/tools/skins/get", get(api_get))
-        .route("/api/tools/skins/save", post(api_save))
+        .route("/api/tools/skins/save", post(api_save).layer(axum::extract::DefaultBodyLimit::max(MAX_SKIN as usize + (1 << 20))))
+        .route("/api/tools/skins/decals", post(api_decals).layer(axum::extract::DefaultBodyLimit::max(MAX_SKIN as usize + (1 << 20))))
+        .route("/api/tools/skins/spot", get(api_spot))
+        .route("/api/tools/skins/servers", get(api_servers))
+        .route("/api/tools/skins/send", post(api_send))
         .route("/api/tools/skins/apply", post(api_apply))
         .route("/api/tools/skins/revert", post(api_revert))
         .route("/api/tools/skins/delete", post(api_delete))
@@ -1119,6 +1804,118 @@ mod tests {
         let mut b = good;
         b["name"] = json!("   ");
         assert!(check_skin(&b).is_err());
+    }
+
+    fn layer(png: &str) -> Value {
+        json!({"kind": "text", "name": "Tag", "png": png, "point": [10.0, 1.5, 3.0], "normal": [0.0, 1.0, 0.0], "angle": 15.0, "width": 6.0, "height": 2.0,
+               "mirror": true, "opacity": 0.75, "body": 0, "text": {"text": "LONER", "font": "stencil", "color": "#FF5FB8", "outline": "#000000"}, "junk": 1})
+    }
+
+    /// Version 2 keeps stickers (as layers you can edit again), reads version 1 as before, and
+    /// round-trips through the file unchanged.
+    #[test]
+    fn layers_round_trip_in_the_skin_file() {
+        let pic = png_of(32, 16, [255, 255, 255, 255]);
+        let v2 = json!({"format": FORMAT, "version": 2, "name": "Pink AK", "weapon": "ak47", "dither": true, "models": [
+            {"slot": "v", "path": "models/v_ak47.mdl", "textures": [{"index": 0, "name": "skin.bmp", "width": 8, "height": 8, "png": png_of(8, 8, [255, 105, 180, 255])}], "layers": [layer(&pic)]},
+            {"slot": "w", "path": "models/w_ak47.mdl", "layers": [layer(&pic)]}
+        ]});
+        let a = check_skin(&v2).unwrap();
+        assert_eq!(a["version"], 2);
+        let l = &a["models"][0]["layers"][0];
+        assert_eq!(l["text"]["text"], "LONER");
+        assert_eq!(l["text"]["color"], "#ff5fb8");
+        assert_eq!(l["mirror"], true);
+        assert!(l.get("junk").is_none());
+        // a stickers-only model is kept
+        assert_eq!(a["models"][1]["textures"].as_array().unwrap().len(), 0);
+        let text = serde_json::to_string(&a).unwrap();
+        let b = check_skin(&serde_json::from_str(&text).unwrap()).unwrap();
+        assert_eq!(a, b, "round trip");
+        // the sticker bakes as written
+        let st = sticker_of(l).unwrap();
+        assert_eq!(st.place.point, [10.0, 1.5, 3.0]);
+        assert!(st.place.mirror && (st.place.opacity - 0.75).abs() < 1e-6 && (st.place.angle - 15.0).abs() < 1e-6);
+        // version 1 reads, and comes out as version 2 with no stickers
+        let v1 = json!({"format": FORMAT, "version": 1, "name": "Old", "weapon": "ak47", "models": [
+            {"slot": "v", "path": "models/v_ak47.mdl", "textures": [{"index": 0, "name": "skin.bmp", "width": 8, "height": 8, "png": png_of(8, 8, [1, 2, 3, 255])}]}]});
+        let o = check_skin(&v1).unwrap();
+        assert_eq!(o["version"], VERSION);
+        assert_eq!(o["models"][0]["layers"].as_array().unwrap().len(), 0);
+        // newer than this app: refused
+        let mut v3 = v2.clone();
+        v3["version"] = json!(3);
+        assert!(check_skin(&v3).is_err());
+        // bad stickers
+        for (k, bad) in [("point", json!([1, 2])), ("normal", json!([0, 0, 0])), ("width", json!(0)), ("kind", json!("script")), ("png", json!("!!"))] {
+            let mut b = v2.clone();
+            b["models"][1]["layers"][0][k] = bad;
+            assert!(check_skin(&b).is_err(), "{k}");
+        }
+        let mut b = v2.clone();
+        b["models"][1]["layers"] = json!(vec![layer(&pic); MAX_LAYERS + 1]);
+        assert!(check_skin(&b).is_err(), "too many stickers");
+        // a picture bigger than 1024: refused
+        let mut b = v2.clone();
+        b["models"][1]["layers"][0]["png"] = json!(png_of(1100, 4, [0, 0, 0, 255]));
+        assert!(check_skin(&b).is_err());
+    }
+
+    #[test]
+    fn player_and_hands_targets() {
+        assert_eq!(target_of("player:gign"), Some(Target::Player("gign".into())));
+        assert_eq!(target_of("hands"), Some(Target::Hands));
+        assert!(target_of("player:zombie").is_none() && target_of("player:../x").is_none());
+        let pic = png_of(4, 4, [0, 0, 0, 255]);
+        let p = json!({"format": FORMAT, "version": 2, "name": "CT logo", "weapon": "player:gign", "models": [{"slot": "m", "path": "models/player/gign/gign.mdl", "layers": [layer(&pic)]}]});
+        assert!(check_skin(&p).is_ok());
+        // a player skin can't write another file
+        let mut b = p.clone();
+        b["models"][0]["path"] = json!("models/player/sas/sas.mdl");
+        assert!(check_skin(&b).is_err());
+        let mut b = p.clone();
+        b["models"][0]["slot"] = json!("v");
+        assert!(check_skin(&b).is_err());
+        // hands: hand textures only, and no stickers
+        let tex = |n: &str| json!({"index": 0, "name": n, "width": 8, "height": 8, "png": png_of(8, 8, [200, 150, 120, 255])});
+        let h = json!({"format": FORMAT, "version": 2, "name": "Gloves", "weapon": "hands", "models": [{"slot": "v", "path": "models/v_ak47.mdl", "textures": [tex("view_glove.bmp")], "layers": [layer(&pic)]}]});
+        let c = check_skin(&h).unwrap();
+        assert_eq!(c["models"][0]["layers"].as_array().unwrap().len(), 0);
+        let mut b = h.clone();
+        b["models"][0]["textures"] = json!([tex("barrel.bmp")]);
+        assert!(check_skin(&b).is_err());
+        assert!(is_hand_texture("view_glove.bmp") && is_hand_texture("handfinal256.bmp") && is_hand_texture("view_skin.BMP"));
+        assert!(!is_hand_texture("forearm.bmp") && !is_hand_texture("barrel.bmp"));
+        assert_eq!(target_label("player:leet"), "Elite Crew");
+        // a server's content id stays clear of GameBanana's and fits the plugin's names
+        let id = server_mod_id("pink-ak-1234");
+        assert!(id >= 9_000_000_000 && format!("ls{id}").len() <= 31);
+        assert_eq!(id, server_mod_id("pink-ak-1234"));
+        assert_ne!(id, server_mod_id("pink-ak-1235"));
+    }
+
+    /// A sticker baked on the real v_ak47 from the test copy of the game: the textures under it
+    /// change, nothing else in the file, and the result reads back.
+    #[test]
+    #[ignore]
+    fn real_model_takes_a_sticker() {
+        let Ok(hl) = std::env::var("LS_TEST_GAME") else { return };
+        let p = Path::new(&hl).join("cstrike/models/w_ak47.mdl");
+        let good = std::fs::read(&p).unwrap();
+        let m = mdl::Model::parse(good.clone()).unwrap();
+        let place = super::super::playerskins::preset(&m, super::super::playerskins::Spot::WeaponSide).expect("a side");
+        let pic = png_of(64, 32, [255, 255, 255, 255]);
+        let l = json!({"kind": "image", "png": pic, "point": place.point, "normal": place.normal, "width": place.width, "height": place.width / 2.0});
+        let st = vec![sticker_of(&check_layer(&l).unwrap()).unwrap()];
+        let ov = sticker_overlays(&m, &st);
+        assert!(ov.iter().any(|o| o.is_some()), "the sticker landed");
+        let mut skipped = Vec::new();
+        let out = build_model_bytes(good.clone(), "models/w_ak47.mdl", &[], &st, true, &mut skipped).unwrap().unwrap();
+        let slots = mdl::texture_slots(&good).unwrap();
+        let inside = |k: usize| slots.iter().any(|s| k >= s.at && k < s.at + (s.width * s.height) as usize + s.palette_len);
+        assert!(good.iter().zip(&out).enumerate().all(|(k, (x, y))| x == y || inside(k)));
+        assert_ne!(good, out);
+        mdl::Model::parse(out).unwrap();
     }
 
     #[test]
