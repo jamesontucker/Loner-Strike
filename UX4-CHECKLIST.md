@@ -53,6 +53,15 @@ Playwright spec named in brackets (`tests/server-sections.spec.ts` = **SS**, `na
 | Shared control (`share`) | People | Advanced | ✅ SS (opened on Surf EU, all 24) + agent crawl on s1/s2/s3/shared |
 | Website, downloads & Discord (`webstatus`, Linux only) | Server | Advanced | ✅ SS (opened on Surf EU, all 24) + agent crawl on s1/s2/s3/shared |
 
+### New: a new server's next steps (Overview)
+| Function | Where | Check |
+|---|---|---|
+| "Next steps for a new server": Pick its mode, Set its map rotation, Decide who can join, Add an admin | Overview tab, above Settings | ✅ SS (My first server: 4 of 4 left) |
+| Each step done from real state (`GET /api/servers/<id>/next-steps`: current mode file, rotation saved, password or visibility changed, someone in its admin list) | Rust servers.rs | ✅ SS (Zombie night: 1 of 4 left, 3 ticked) + PC build/tests |
+| Each open step links to its tab (Modes, Rotation & extras, Who can join, Admins) | | ✅ SS |
+| Gone once all are done | | ✅ SS (Dust2 only: no card) |
+| MCP: the route is in `ROUTES` (GET, read) and the servers area says what it is | mcp/routes.rs | ✅ PC tests |
+
 ### Ways in
 | Way in | Check |
 |---|---|

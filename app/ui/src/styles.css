@@ -1089,6 +1089,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .next-steps-list li small { grid-column: 3; }
 .next-step-mark { width: 16px; height: 16px; display: inline-grid; place-items: center; background: var(--bg); box-shadow: var(--sunken); color: var(--ok); font-weight: 700; font-size: 12px; line-height: 1; }
 .next-steps-list li.done { color: var(--bone-faint); }
+.next-steps-list .link, .yg-card .row > .link { justify-self: start; flex: none; width: auto; margin: 0; padding: 0; text-align: start; }
 @media (max-width: 760px) { .next-steps-list li { grid-template-columns: 22px 1fr; } .next-steps-list li small { grid-column: 2; } }
 /* Settings' "On this page" row */
 .settings-jump { display: flex; flex-wrap: wrap; gap: 6px; }
