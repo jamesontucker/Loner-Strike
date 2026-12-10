@@ -12,7 +12,6 @@ book t gun name=CSS B rush
 book t gun name=CSS mid vent
 book t gun name=Era-style: default, then fake B
 book t gun name=Era-style: eco flash rush B
-book t slump name=CSS spread
 book t last name=CSS fake A, take B
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
@@ -21,7 +20,6 @@ book ct gun name=CSS A setup
 book ct gun name=CSS B setup: two mid
 book ct gun name=CSS C setup: mid on the B side
 book ct gun name=Era-style: eco stack A
-book ct slump name=CSS A setup
 plan t when=pistol id=p4-russka-t-pistol src=CSS era=2005-2006 conf=well ref=CSS-russka name=CSS pistol 4-1 B
 group 4 for=bomb name=B ramp
 stop 1550 1450 -384

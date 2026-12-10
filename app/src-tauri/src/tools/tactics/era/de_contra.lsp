@@ -12,7 +12,6 @@ book t gun name=Era-style: A split diagonal and tunnel
 book t gun name=CSS B rush, one to the plank
 book t gun name=CSS upper A rush
 book t gun name=Era-style: eco flash rush B
-book t slump name=CSS 2-1-2 spread, bomb left mid
 book t last name=Era-style: fake B, take A
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
@@ -21,7 +20,6 @@ book ct gun name=CSS upper A, lower A, mid, 2 B
 book ct gun name=CONTRA-C: A low and high, B AWP choke
 book ct gun name=Era-style: 3-1-1 A heavy
 book ct gun name=Era-style: eco stack B
-book ct slump name=CSS upper A, lower A, mid, 2 B
 plan t often=often id=contra-plan src=CSS era=2005-2007 conf=well ref=CSS-contra name=CSS 2-1-2 spread, bomb left mid
 finish name=Era-style: default, A at 0:45
 finish name=Era-style: B split west and south

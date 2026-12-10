@@ -7,7 +7,6 @@ book t gun name=Tunnel wait, 3 straight 2 gate
 book t gun name=Flash rush left site
 book t gun name=AWP gallery pick, left ramp
 book t gun name=Eco rush underpass
-book t slump name=Tunnel wait, 3 straight 2 gate
 book t last name=AWP gallery pick, left ramp
 book ct mix
 book ct pistol name=GameStar pistol (deagle sniper spot)

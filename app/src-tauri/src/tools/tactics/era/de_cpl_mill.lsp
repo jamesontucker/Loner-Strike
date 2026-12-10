@@ -14,7 +14,6 @@ book t gun name=compLexity pick: flash mid, hit A
 book t gun name=compLexity eco
 book t gun name=FAKE-04: blue door fake, B both sides
 book t gun name=SK sewer rush to the squeaky door
-book t slump name=compLexity default 2-2-1
 book t last name=CSS fake A, take B
 book ct mix
 book ct pistol name=compLexity pistol left side
@@ -27,7 +26,6 @@ book ct gun name=compLexity mid push
 book ct gun name=compLexity standard 2-1-2
 book ct gun name=compLexity 2-1-2 kitty push
 book ct gun name=Era-style: eco stack A
-book ct slump name=compLexity standard 2-1-2
 plan t when=pistol src=CSS era=all conf=well id=mill-t1 ref=CSS-mill name=CSS pistol A at 0:40
 group 2 for=bomb name=Kitty pair
 stop 170 -350 0

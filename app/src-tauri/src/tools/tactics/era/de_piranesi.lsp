@@ -10,7 +10,6 @@ book t gun name=Era-style: fake B, take A
 book t gun name=Era-style: A split east and mid
 book t gun name=Era-style: spread
 book t gun name=Era-style: eco flash rush A
-book t slump name=Era-style: spread
 book t last name=Era-style: fake B, take A
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
@@ -18,7 +17,6 @@ book ct won name=Era-style: anti-eco nade stack
 book ct gun name=Era-style: default 2-1-2
 book ct gun name=Era-style: 3-1-1 A heavy
 book ct gun name=Era-style: eco stack A
-book ct slump name=Era-style: default 2-1-2
 plan t when=pistol id=pir-era-pistola src=era-style era=all conf=inferred ref=generic-template name=Era-style: pistol A rush
 group 4 for=bomb name=East stairs
 stop 1900 800 256
