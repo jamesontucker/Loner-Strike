@@ -465,7 +465,7 @@ stop 650 2300 0
 stop 650 2600 120
 stop 1100 2500 208
 post 1100 2500 208
-group 2 for=bomb name=Right group: up the stairs, smokes and flashes
+group 2 for=bomb name=Right: stairs, smokes and flashes
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
