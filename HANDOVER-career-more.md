@@ -110,3 +110,6 @@ When exposing data for cards, keep the field names from `app/ui/src/share/cards.
 Clans go in as {name, tag, colors[3 #rrggbb]}, with an optional images.crest (base64 PNG).
 Privacy (share/privacy.rs) drops fields named ip, steamid, email, password, token, webhook, account, port (and similar) at any depth. Don't use those names for game data. Keep the clan site's server block out of cards: text that looks like an IP is hidden anyway.
 Nothing posts automatically. Discord posting goes through the user's own webhook and asks first; for MCP it's Policy::Ask.
+
+## Decision 2026-12-09 (user): site music lo-fi effect
+Live Web Audio effect (low-pass ~11-16 kHz, light sample-rate crush, optional mono) on the user's MP3; no file conversion. Toggle "Lo-fi (2004 web radio)" in the site customizer, ON by default. Build with the site UI.
