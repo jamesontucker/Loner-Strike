@@ -183,6 +183,50 @@ pub fn after_night(c: &mut Career, n: &super::save::Night, o: &super::save::Outc
     }
 }
 
+/// What Skin Studio should make for each unlock (tools/playerskins.rs `make_skin` on skins-120,
+/// once it's merged): the target, the sticker's place and size, what the sticker shows (the clan
+/// crest, a text the UI renders with `textSticker()`, or a trophy mark) and the `earned` label.
+/// Unlocks without a skin yet (`skin` empty) and not gone are the ones still to make; gone ones
+/// with a skin are to delete. Jersey patches on the server's models are the per-night clan patch
+/// (`write_clan_model`), not a saved skin.
+pub fn skin_plan(c: &Career) -> Vec<Value> {
+    let tag = c.clan.tag.clone();
+    let mut out = Vec::new();
+    for l in mine(c) {
+        let id = l["id"].as_str().unwrap_or("").to_string();
+        let who = l["who"].as_str().unwrap_or("").to_string();
+        let name = c.player(&who).map(|p| p.name.clone()).unwrap_or_default();
+        let gun = l["args"]["gun"].as_str().unwrap_or("ak47").to_string();
+        let (target, spot, size, show) = match l["kind"].as_str().unwrap_or("") {
+            "gun_engrave" => (gun.clone(), "side", 1.0, json!({"text": name, "style": "engrave"})),
+            "clutch_decal" => (gun.clone(), "other-side", 0.8, json!({"text": format!("1v{}", l["args"]["vs"].as_u64().unwrap_or(3)), "style": "decal"})),
+            "mvp_trim" => (gun.clone(), "side", 1.0, json!({"text": "MVP", "style": "gold"})),
+            "sponsor_patch" => ("player:clan".to_string(), "arm", if c.league.as_ref().is_some_and(|s| s.division != "open") { 1.0 } else { 0.7 }, json!({"text": l["args"]["who"].clone(), "style": "sponsor"})),
+            "lan_gold" | "lan_silver" => ("player:clan".to_string(), "back", 0.6, json!({"crest": true, "star": l["kind"] == json!("lan_gold") , "style": "star"})),
+            _ => continue,
+        };
+        let label = match l["kind"].as_str().unwrap_or("") {
+            "gun_engrave" => format!("{name}'s engraved {gun}"),
+            "clutch_decal" => format!("{name}'s clutch decal"),
+            "mvp_trim" => format!("{name}, season MVP"),
+            "sponsor_patch" => format!("[{tag}] sponsor patch"),
+            _ => format!("[{tag}] LAN star"),
+        };
+        out.push(json!({"unlock": id, "target": target, "spot": spot, "size": size, "opacity": 1.0, "show": show, "skin": l["skin"].clone(), "gone": l["gone"].clone(),
+            "earned": {"source": "career", "unlock": id, "label": label, "career": c.id}}));
+    }
+    out
+}
+
+/// Skin Studio made the skin for an unlock: its id kept, so it's made once
+pub fn set_skin(c: &mut Career, unlock: &str, skin: &str) {
+    if let Some(a) = c.extra.get_mut("looks").and_then(|v| v.as_array_mut()) {
+        for l in a.iter_mut().filter(|l| l["id"] == json!(unlock)) {
+            l["skin"] = json!(skin);
+        }
+    }
+}
+
 /// What a rival clan shows (generated, no state): a jersey patch from Main up or when seeded, its
 /// division's sponsor, trophies it won with you watching (rivalry moments aside)
 pub fn rival(c: &Career, clan: &str) -> Value {
@@ -197,7 +241,7 @@ pub fn rival(c: &Career, clan: &str) -> Value {
 pub fn view(c: &Career) -> Value {
     let me = &c.clan.id;
     let near: Vec<Value> = c.players.iter().filter(|p| &p.clan == me && !has(c, &format!("engrave_{}_{}", p.id, p.gun))).map(|p| json!({"who": p.id, "gun": p.gun, "kills": kills_with(c, &p.id, &p.gun), "need": ENGRAVE_AT})).collect();
-    json!({"unlocks": mine(c), "former": former(c), "jerseysFree": jerseys_free(c), "jerseys": JERSEYS, "serverPack": SERVER_PACK, "progress": near, "rivals": c.others.iter().map(|o| json!({"clan": o.id, "looks": rival(c, &o.id)})).collect::<Vec<_>>()})
+    json!({"unlocks": mine(c), "former": former(c), "skins": skin_plan(c), "jerseysFree": jerseys_free(c), "jerseys": JERSEYS, "serverPack": SERVER_PACK, "progress": near, "rivals": c.others.iter().map(|o| json!({"clan": o.id, "looks": rival(c, &o.id)})).collect::<Vec<_>>()})
 }
 
 #[cfg(test)]
