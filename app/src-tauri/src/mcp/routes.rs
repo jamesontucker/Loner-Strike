@@ -763,7 +763,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/kick", &["player", "told"]),
     ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "game_address", "port", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind"]),
     ("/api/coop/joined/accept", &["peek", "name"]),
-    ("/api/coop/joined/:id/act", &["do", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes"]),
+    ("/api/coop/joined/:id/act", &["do", "do2", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes"]),
     ("/api/coop/joined/:id/play", &["restart"]),
     ("/api/career/:id/finale", &["what"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on"]),
@@ -1569,6 +1569,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             Some("available") => "tell your co-op clan whether you can make a night",
             Some("offnight") => "send an off-night summary to your co-op clan",
             Some("crashed") => "tell your co-op clan your game crashed",
+            Some("officer") => "act as an officer in your co-op clan for you (start the ready check or swap two of the clan)",
             _ => "act in a friend's co-op career for you",
         }
         .into());
