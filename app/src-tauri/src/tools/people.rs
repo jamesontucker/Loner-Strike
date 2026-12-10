@@ -36,7 +36,7 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
 const NO_GAME: &str = "Set up the game on this computer first.";
-const NOT_SET_UP: &str = "Loner-Strike isn't set up in this game yet, so there are no bot people to edit. Set it up on the Setup page first.";
+const NOT_SET_UP: &str = "Loner-Strike isn't set up in this game yet, so there are no bot people to edit. Set it up in Settings › Setup first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error with the bot people. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const KEEP: usize = 10;
 const MAX_FILE: u64 = 4 << 20;
