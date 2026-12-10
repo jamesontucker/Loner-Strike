@@ -36,7 +36,8 @@ new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
 // A Career night with a bot caller (the brain's bot_ls_caller): a person's call is a suggestion he
 // may turn down ("suggest ...", "how about ..."), or an overrule that wins ("lets do ...", "plan ...");
 // gm_career_trust (0-100, from the app) is how likely he takes a suggestion. Counted for the app in
-// gm_career_calls: "<suggested> <taken> <overruled>"
+// gm_career_calls: "<suggested> <taken> <overruled>" (every person's together). Any person on the
+// caller's side may call (co-op Career has up to five); with more than one there, he answers by name.
 new g_Suggested, g_Taken, g_Overruled
 new g_Done[3]                // the last result of each side's it has written down
 new g_Last[3][48]
@@ -282,19 +283,19 @@ public tactics_said(id, const said[])
 		new trust = tp ? clamp(get_pcvar_num(tp), 0, 100) : 50
 		if (random_num(0, 99) >= trust)
 		{
-			engclient_cmd(caller, "say_team", "nah not this round")
+			caller_says(caller, id, "nah not this round")
 			career_count()
 			return 1
 		}
 		formatex(cmd, charsmax(cmd), "ls_plan call %s 100 %s", side[team], msg[len])
 		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
 		{
-			engclient_cmd(caller, "say_team", "we dont have that one")
+			caller_says(caller, id, "we dont have that one")
 			career_count()
 			return 1
 		}
 		g_Taken++
-		engclient_cmd(caller, "say_team", fmt("ok %s", text))
+		caller_says(caller, id, fmt("ok %s", text))
 		career_count()
 		return 1
 	}
@@ -316,7 +317,7 @@ public tactics_said(id, const said[])
 		if (caller)
 		{
 			g_Overruled++
-			engclient_cmd(caller, "say_team", "fine. your call")
+			caller_says(caller, id, "fine. your call")
 			career_count()
 		}
 		return 1
@@ -343,6 +344,32 @@ career_caller(id)
 			return p
 	}
 	return 0
+}
+
+// The caller answers a person in team chat: by name when more than one person is on the side
+// ("[bH]Kev" -> "kev, fine. your call")
+caller_says(caller, id, const text[])
+{
+	new team = get_user_team(id), people = 0
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_connected(p) && !is_user_bot(p) && !is_user_hltv(p) && get_user_team(p) == team)
+			people++
+	if (people < 2)
+	{
+		engclient_cmd(caller, "say_team", text)
+		return
+	}
+	new name[32], at = 0
+	get_user_name(id, name, charsmax(name))
+	if (name[0] == '[')
+	{
+		new close = contain(name, "]")
+		if (close > 0 && name[close + 1])
+			at = close + 1
+	}
+	strtolower(name[at])
+	trim(name[at])
+	engclient_cmd(caller, "say_team", fmt("%s, %s", name[at], text))
 }
 
 career_count()

@@ -17,6 +17,9 @@
 	(+20-50 ms for two or three seconds), like someone's connection hiccuping.
 	Over 100 is rare; nobody shows more than 135.
 
+	Co-op Career: a Career night whose career_match.ini says botping=0 (the co-op default) keeps
+	the game's own "BOT" for the night, so everyone sees at a glance who's a person.
+
 	Cvars: gm_botping 0/1, gm_botping_min 20, gm_botping_max 95 (the range most
 	base pings come from), gm_botping_spikes 0/1, gm_botping_home us (where the server is:
 	us, eu or a country code from gm_people's regions, ru, br, au; bots from there are the
@@ -30,6 +33,7 @@
 */
 
 #include <amxmodx>
+#include <amxmisc>
 #include <fakemeta>
 
 // gm_botchat (optional): the lagger personality ('l') gets the bad connection
@@ -54,6 +58,7 @@ new g_Shown[33]              // the ping each bot shows right now
 new g_Drift[33]              // slow wander around the base
 new g_Spike[33], g_SpikeLeft[33]
 new bool:g_Cleared[33]       // we took the *bot key off this bot
+new bool:g_NightOff          // a co-op Career night with botping=0: nothing to do tonight
 
 public plugin_init()
 {
@@ -70,6 +75,44 @@ public plugin_init()
 	register_event("TeamInfo", "ev_resend", "a")
 
 	set_task(1.0, "task_tick", TASK_TICK, _, _, "b")
+	g_NightOff = career_says_off()
+}
+
+// On, unless switched off or tonight's Career night says so
+bool:ping_on()
+{
+	return !g_NightOff && get_pcvar_num(g_pOn) != 0
+}
+
+// career_match.ini says botping=0 for the Career night this game was started for (+localinfo
+// ls_career <id>, the same id in the file)
+bool:career_says_off()
+{
+	new want[48]
+	get_localinfo("ls_career", want, charsmax(want))
+	if (!want[0])
+		return false
+	new path[192]
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/career_match.ini")
+	new f = fopen(path, "rt")
+	if (!f)
+		return false
+	new line[256], id[48], bool:off = false
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		if (equal(line, "id=", 3))
+		{
+			copy(id, charsmax(id), line[3])
+			trim(id)
+		}
+		else if (equal(line, "botping=", 8))
+			off = str_to_num(line[8]) == 0
+	}
+	fclose(f)
+	return off && equal(id, want)
 }
 
 public client_putinserver(id)
@@ -96,7 +139,7 @@ public task_key(taskid)
 {
 	new id = taskid - TASK_KEY
 	if (is_user_connected(id) && is_user_bot(id))
-		fix_key(id, get_pcvar_num(g_pOn) != 0)
+		fix_key(id, ping_on())
 }
 
 // Puts the *bot key back when the plugin is turned off, takes it off when it's on
@@ -249,7 +292,7 @@ strip_tag(name[])
 
 public task_tick()
 {
-	new bool:on = get_pcvar_num(g_pOn) != 0
+	new bool:on = ping_on()
 	for (new id = 1; id <= MaxClients; id++)
 	{
 		if (!is_user_connected(id) || !is_user_bot(id))
@@ -282,7 +325,7 @@ public task_tick()
 
 public fw_UpdateClientData(id, sendweapons, cd_handle)
 {
-	if (!get_pcvar_num(g_pOn) || is_user_bot(id))
+	if (!ping_on() || is_user_bot(id))
 		return FMRES_IGNORED
 	// the engine only sends pings while the scoreboard key is held; so do we
 	if (!(pev(id, pev_button) & IN_SCORE) && !(pev(id, pev_oldbuttons) & IN_SCORE))
@@ -293,7 +336,7 @@ public fw_UpdateClientData(id, sendweapons, cd_handle)
 
 public ev_resend()
 {
-	if (!get_pcvar_num(g_pOn))
+	if (!ping_on())
 		return
 	for (new id = 1; id <= MaxClients; id++)
 		if (is_user_connected(id) && !is_user_bot(id) && !is_user_hltv(id)
