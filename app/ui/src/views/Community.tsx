@@ -10,7 +10,7 @@ import { ck, failed, OFFLINE, STEAMID, MuteControl, type Data, type Err, type Fi
 import { ShareList } from "./ShareList";
 import { BanList, PlayerHistory } from "./Admins";
 import { takeSub, TabLink } from "./goto";
-import { ShareButton, SharePageButton } from "../share/ShareButton";
+import { ShareButton } from "../share/ShareButton";
 import { card } from "../share/cards";
 import { tr, Trans, serverText, fmtDate, fmtNumber, fmtFixed, fmtPercent } from "../i18n";
 
@@ -276,7 +276,6 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
   const [cached] = useState(() => queryClient.getQueryData<CachedStats>(statsKey()));
   const [s, setS] = useState<Stats | null>(cached?.stats ?? null);
   const [error, setError] = useState("");
-  const statsBox = useRef<HTMLElement>(null);
   const loaded = useRef(!!cached);
   const followUp = useRef(0);
   const [busy, setBusy] = useState(false);
@@ -336,10 +335,10 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
   };
 
   return (
-    <section ref={statsBox}>
+    <section>
       <SectionHead title={tr("moderation:statsTab.statsRanks")} note={tr("moderation:statsTab.everyoneWhoHasPlayedHere")}>
         <BusyButton busy={busy} label={tr("moderation:statsTab.refresh")} busyLabel={tr("moderation:statsTab.refreshing")} onClick={() => load(true)} />
-        {s && s.players.length > 0 && <SharePageButton target={() => statsBox.current} title={tr("moderation:statsTab.statsRanks")} kicker={tr("share:stats.kicker")} />}
+        {s && s.players.length > 0 && <ShareButton card={() => ranksCard(s)} />}
       </SectionHead>
       {!s ? (
         error ? <LoadError text={error} onRetry={() => (setError(""), load(true))} /> : <Skeleton rows={5} />
@@ -467,6 +466,18 @@ function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
       </div>
     </div>
   );
+}
+
+/** A ranks card: the top of the table (rank, name, kills, K/D; never Steam IDs or the moderation
+ *  controls a picture of the page would show). */
+function ranksCard(s: Stats) {
+  const top = [...s.players].sort((a, b) => a.rank - b.rank).slice(0, 8);
+  return card("stats", {
+    kicker: tr("share:stats.kicker"),
+    title: tr("moderation:statsTab.statsRanks"),
+    stats: [[tr("share:stats.players"), s.players.length], [tr("share:stats.kills"), fmtNumber(s.players.reduce((n, p) => n + p.k, 0))]],
+    rows: top.map((p) => ({ label: `#${p.rank}  ${p.name}`, value: `${fmtNumber(p.k)} · ${p.kd.toFixed(2)} K/D`, hi: p.rank === 1 })),
+  });
 }
 
 /** A stats card for one player's row (what the table shows; never their Steam ID). */

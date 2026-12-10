@@ -40,7 +40,7 @@ export function SharePageButton({ target, title, kicker, full, template = "scree
           throw e;
         }
         const base = template === "clan_site" ? makeCard("clan_site", { url: "", ...(data ?? {}), mode: full ? "full" : "header" } as never) : makeCard("screenshot", { title, kicker, ...(data ?? {}) });
-        return { ...base, images: { main: png }, size: full ? "tall" : undefined };
+        return { ...base, images: { main: png }, size: full ? "tall" : undefined, captured: true };
       }}
     />
   );

@@ -318,6 +318,40 @@ fn a_card_with_secrets_in_it_comes_out_clean() {
 }
 
 #[test]
+fn numbers_are_checked_too() {
+    let mut p = here();
+    p.words.push("424242".into());
+    let mut v = json!({"score": 16, "money": 16000, "id": 76561198056158890u64, "account": 1, "packed": 3232235777u64, "pin": 424242, "kd": 1.5, "players": [{"name": "Moose", "uid": 123456789}]});
+    let n = privacy::clean(&mut v, &p);
+    assert_eq!(v["score"], json!(16));
+    assert_eq!(v["money"], json!(16000));
+    assert_eq!(v["kd"], json!(1.5));
+    assert_eq!(v["id"], json!(privacy::HIDDEN));
+    assert_eq!(v["packed"], json!(privacy::HIDDEN));
+    assert_eq!(v["pin"], json!(privacy::HIDDEN));
+    assert_eq!(v["players"][0]["uid"], json!(privacy::HIDDEN));
+    assert!(v.get("account").is_none());
+    assert_eq!(n, 5);
+}
+
+#[test]
+fn file_names_come_from_the_cleaned_card() {
+    let mut p = here();
+    p.show_name = false;
+    let raw = CardReq { template: "skin".into(), data: json!({"name": "hunter22 Viper skin"}), ..Default::default() };
+    assert!(super::file_name(&raw).contains("hunter22"), "the raw name would leak");
+    let (c, _) = super::cleaned(raw, &p);
+    let f = super::clean_file_name(&c, &p);
+    assert!(!f.contains("hunter22") && !f.to_lowercase().contains("viper"), "{f}");
+    assert!(f.starts_with("loner-strike-skin") && f.ends_with(".png"), "{f}");
+    // a name that's all private still gives a file name
+    let c = CardReq { template: "match".into(), data: json!({"map": "jsmith_login"}), ..Default::default() };
+    let (c, _) = super::cleaned(c, &p);
+    let f = super::clean_file_name(&c, &p);
+    assert!(!f.contains("jsmith"), "{f}");
+}
+
+#[test]
 fn server_passwords_are_read_from_cfgs() {
     let cfg = "hostname \"My LAN\"\nsv_password \"letmein\" // for friends\nrcon_password abc123\n// rcon_password old\nsv_lan 1\n";
     assert_eq!(super::cfg_passwords(cfg), vec!["letmein", "abc123"]);
@@ -340,4 +374,29 @@ fn file_names_are_plain() {
     assert_eq!(super::file_name(&c), "loner-strike-match-de_dust2-b-site.png");
     let c = CardReq { template: "irc".into(), ..Default::default() };
     assert_eq!(super::file_name(&c), "loner-strike-irc.png");
+}
+
+#[test]
+fn agents_are_asked_with_every_word_and_never_send_pictures() {
+    use crate::mcp::routes::{policy, Policy};
+    let card = json!({"template": "forum", "caption": "lol", "data": {"thread_title": "bH are cheaters", "posts": [{"author": "Moose", "text": "gg no re"}], "replies": 87}});
+    for route in ["/api/cards/discord/post", "/api/cards/os-share"] {
+        match policy("POST", route, &json!({"card": card, "message": "look"})) {
+            Policy::Ask(q) => {
+                for w in ["forum", "bH are cheaters", "Moose", "gg no re", "87"] {
+                    assert!(q.contains(w), "{route}: {w} not in the question: {q}");
+                }
+            }
+            p => panic!("{route}: {p:?}"),
+        }
+        // a picture can't be shown in a question: never from an agent
+        let mut with = card.clone();
+        with["images"] = json!({"main": "iVBORw0KGgo="});
+        assert!(matches!(policy("POST", route, &json!({"card": with})), Policy::UserOnly(_)), "{route}");
+        // nor a card too long to read in one
+        let long = json!({"template": "irc", "data": {"lines": (0..200).map(|i| json!({"nick": "x", "text": format!("line {i} with words")})).collect::<Vec<_>>()}});
+        assert!(matches!(policy("POST", route, &json!({"card": long})), Policy::UserOnly(_)), "{route}");
+    }
+    assert!(matches!(policy("POST", "/api/cards/discord/hook", &json!({"url": "x"})), Policy::UserOnly(_)));
+    assert_eq!(policy("POST", "/api/cards/render", &json!({"card": card})), Policy::Change);
 }

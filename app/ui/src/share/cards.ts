@@ -44,7 +44,16 @@ export type Creation = { name: string; kind?: string; author?: string; facts?: P
 export type Template = keyof CardData;
 
 /** A card: a template, its data and pictures (base64 PNG/JPEG: "main", "crest", "crest_b"). */
-export type Card<T extends Template = Template> = { template: T; data: CardData[T] & { kicker?: string }; images?: Record<string, string>; size?: CardSize; caption?: string; show_name?: boolean };
+export type Card<T extends Template = Template> = {
+  template: T;
+  data: CardData[T] & { kicker?: string };
+  images?: Record<string, string>;
+  size?: CardSize;
+  caption?: string;
+  show_name?: boolean;
+  /** the main picture is a capture of the page (SharePageButton): the dialog says it isn't filtered */
+  captured?: boolean;
+};
 export const card = <T extends Template>(template: T, data: CardData[T] & { kicker?: string }, extra: Omit<Partial<Card<T>>, "template" | "data"> = {}): Card<T> => ({ template, data, ...extra });
 
 export type CardsInfo = { templates: { id: string; what: string }[]; name: string | null; discord: boolean; share_sheet: boolean };

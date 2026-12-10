@@ -3,6 +3,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { open as openApp } from "./app-fakes";
 
 const DOT = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 type Posted = [string, Record<string, any>];
@@ -208,4 +209,45 @@ test("every template opens", async ({ page }) => {
     await expect(dialog(page)).toHaveCount(0);
   }
   expect(errors).toEqual([]);
+});
+
+// ---- the app's own pages ----------------------------------------------------------------------
+
+const row = (rank: number, name: string, k: number, auth: string) => ({ pos: rank, rank, name, auth, steam: true, k, d: 100, kd: k / 100, hs: 40, hs_pct: 33, acc: 21, shots: 900, hits: 200, dmg: 9000, tk: 0, time: 7200, body: { head: 40, chest: 90, stomach: 30, arms: 20, legs: 20 }, bomb: { planted: 1, exploded: 0, defused: 1, defusing: 2 } });
+
+test("Stats: the ranks card is made from the table's rows, never a picture with Steam IDs", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const stats = { players: [row(1, "Viper", 812, "STEAM_0:1:111"), row(2, "Moose", 540, "STEAM_0:0:222")], bots_hidden: 0, updated: 0, reset_pending: false, csx: false, rank_by: 1, online: true, has_file: true };
+  const { errors } = await openApp(page, {
+    section: "stats",
+    posts,
+    answers: {
+      "/api/community": { settings: { filter: "off", words: [], chatlog: true, reports: true, stats_bots: false }, gags: [], now: 0, open_reports: 0, plugin: true, dedicated: false },
+      "/api/community/stats": stats,
+      "/api/cards": { templates: [], name: "Viper", discord: false, share_sheet: false },
+      "/api/cards/render": { png: DOT, width: 1200, height: 675, hidden: 0, file: "loner-strike-stats.png" },
+    },
+  });
+  await page.getByRole("button", { name: "Share a card of this" }).first().click();
+  await expect(page.getByRole("dialog").getByRole("img", { name: "Preview of the card" })).toBeVisible();
+  const card = posts.find(([p]) => p === "/api/cards/render")![1] as { template: string; images?: object; data: { rows: { label: string; value: string }[] } };
+  expect(card.template).toBe("stats");
+  expect(card.images).toBeUndefined();
+  expect(card.data.rows.map((r) => r.label)).toEqual(["#1  Viper", "#2  Moose"]);
+  expect(JSON.stringify(card)).not.toContain("STEAM_");
+  await shot(page, "stats-ranks");
+  expect(errors).toEqual([]);
+});
+
+test("a picture of a page says it isn't filtered (no claim about left-out details)", async ({ page }) => {
+  await open(page, { hidden: 3 });
+  await page.getByRole("button", { name: "Share panel" }).click();
+  await expect(dialog(page).getByRole("img", { name: "Preview of the card" })).toBeVisible();
+  await expect(dialog(page)).toContainText("private details in a picture of a page aren't filtered");
+  await expect(dialog(page)).not.toContainText("were left out");
+  await dialog(page).getByRole("button", { name: "Close" }).last().click();
+  // a card made of data says what was left out
+  await openCard(page, "match");
+  await expect(dialog(page)).toContainText("3 private details were left out");
+  await expect(dialog(page)).not.toContainText("aren't filtered");
 });

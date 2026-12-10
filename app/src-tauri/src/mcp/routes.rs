@@ -964,6 +964,34 @@ fn ask_all(asks: &[&str]) -> Option<Policy> {
 }
 
 /// What an agent may do with one request. A question says what it's done to (SHOWN).
+/// The question for sending a share card outward (see decide).
+fn card_question(route: &str, body: &Value) -> Policy {
+    const MAX: usize = 1200;
+    let card = &body["card"];
+    if card.get("images").and_then(Value::as_object).is_some_and(|m| !m.is_empty()) {
+        return user_only("A share card with a picture in it is shared from the app's own page, where the person sees it first; agents can send cards made of text only.");
+    }
+    fn texts(v: &Value, out: &mut Vec<String>) {
+        match v {
+            Value::String(s) if !s.trim().is_empty() => out.push(s.trim().to_string()),
+            Value::Number(n) => out.push(n.to_string()),
+            Value::Array(a) => a.iter().for_each(|x| texts(x, out)),
+            Value::Object(o) => o.values().for_each(|x| texts(x, out)),
+            _ => {}
+        }
+    }
+    let mut words = Vec::new();
+    texts(&card["data"], &mut words);
+    let all = words.join(" · ");
+    if all.chars().count() > MAX {
+        return user_only("That share card has more text than a question can show; the person can share it from the app's own page.");
+    }
+    let template = card["template"].as_str().unwrap_or("");
+    let what = if route.ends_with("/post") { "post a share card (a picture made from this text) to your Discord channel" } else { "open the system's share sheet with a share card (a picture made from this text)" };
+    let on_it = if all.is_empty() { String::from("nothing but the template") } else { format!("\"{}\"", prompt::shown(&all, MAX)) };
+    Policy::Ask(format!("{what}: a {} card with {on_it}", prompt::shown(template, 40)))
+}
+
 pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     match decide(method, path, body) {
         Policy::Ask(what) => Policy::Ask(format!("{what}{}", named(route_for(method, path).unwrap_or(""), body))),
@@ -1167,6 +1195,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             return p;
         }
     }
+    // a share card going out (Discord, the share sheet): the question shows every word on it; a
+    // card with a picture (a page capture, a 3D view) can't be shown in a question, so those are
+    // shared from the app's own page only
+    if route == "/api/cards/discord/post" || route == "/api/cards/os-share" {
+        return card_question(route, body);
+    }
     // outward or public: asked every time
     let outward = [
         ("/api/app/direct", "change how friends connect to your game (direct connect / port forwarding)"),
@@ -1174,8 +1208,6 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/app/open-folder", "open a folder on your computer"),
         ("/api/servers/:id/webstatus", "change the server's public website status / Discord posting"),
         ("/api/servers/:id/crashes/alerts", "post (or stop posting) this server's crashes to its Discord channel"),
-        ("/api/cards/discord/post", "post a share card (a picture) and a message to your Discord channel"),
-        ("/api/cards/os-share", "open the system's share sheet with a share card (a picture)"),
         ("/api/tools/community/register", "register a creation on the community list (public)"),
         ("/api/roles/server/:id/claim", "claim this server on Loner-Strike's list for community roles (public)"),
         ("/api/roles/server/:id/settings", "change who can apply to moderate this server, who decides, and whether supporters get VIP"),

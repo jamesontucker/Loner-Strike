@@ -207,7 +207,7 @@ export function ShareDialog({ make, onClose, title }: { make: () => Card | Promi
             {error && <p className="err-text">{error}</p>}
             <p className="muted small-note share-privacy">
               {S("privacy")}
-              {shown?.hidden ? <> {tr("share:hidden", { count: shown.hidden })}</> : null}
+              {base?.captured ? <> <b className="share-captured">{S("captured")}</b></> : shown?.hidden ? <> {tr("share:hidden", { count: shown.hidden })}</> : null}
             </p>
           </div>
           <div className="share-controls">

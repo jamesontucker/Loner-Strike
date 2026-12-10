@@ -90,6 +90,24 @@ pub fn clean_text(s: &str, p: &Private) -> (String, usize) {
 
 /// Every string in `v` cleaned, private fields dropped; how many things were hidden.
 pub fn clean(v: &mut Value, p: &Private) -> usize {
+    // a number can be a Steam ID (7656119...), an account number, an IP packed into a number or a
+    // password of digits: checked as text, and long ones (nine digits and more: no score, kill
+    // count or price is) hidden outright
+    if let Value::Number(x) = v {
+        let t = x.to_string();
+        let digits = t.chars().take_while(|c| c.is_ascii_digit() || *c == '-').filter(char::is_ascii_digit).count();
+        let (o, mut n) = clean_text(&t, p);
+        let o = if digits >= 9 && n == 0 {
+            n = 1;
+            HIDDEN.to_string()
+        } else {
+            o
+        };
+        if n > 0 {
+            *v = Value::String(o);
+        }
+        return n;
+    }
     match v {
         Value::String(s) => {
             let (o, n) = clean_text(s, p);

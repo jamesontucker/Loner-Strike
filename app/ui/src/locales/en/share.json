@@ -73,7 +73,8 @@
     "accuracy": "Accuracy",
     "damage": "Damage",
     "rank": "Rank on the server",
-    "timePlayed": "Time played"
+    "timePlayed": "Time played",
+    "players": "Players"
   },
   "squad": {
     "title": "My squad",
@@ -103,5 +104,6 @@
     "headshot": "Headshot",
     "health": "Health",
     "speed": "Speed"
-  }
+  },
+  "captured": "This picture shows the page as it looks. Check it before you share: private details in a picture of a page aren't filtered, only the card's own text."
 }

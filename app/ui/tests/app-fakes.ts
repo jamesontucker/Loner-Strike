@@ -32,7 +32,7 @@ export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; state?: object; voice?: object; ai?: object; phone?: boolean };
+export type Fake = { section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; state?: object; voice?: object; ai?: object; phone?: boolean; answers?: Record<string, unknown> };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -60,6 +60,7 @@ export async function open(page: Page, fake: Fake = {}) {
       "/api/tools/community/library": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
       "/api/tools/community/origins": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
       "/api/servers": { servers: [] },
+      ...fake.answers,
     };
     return r.fulfill({ json: answer[path] ?? {} });
   });

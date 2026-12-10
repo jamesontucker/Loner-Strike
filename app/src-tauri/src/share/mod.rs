@@ -112,12 +112,29 @@ pub fn cleaned(mut req: CardReq, p: &privacy::Private) -> (CardReq, usize) {
     (req, hidden)
 }
 
-/// Cleans and renders a card: (png, width, height, hidden).
-fn make(req: CardReq) -> Result<(Vec<u8>, u32, u32, usize), String> {
+/// A card made for sharing: cleaned, rendered, and its file name (from the cleaned card).
+struct Made {
+    png: Vec<u8>,
+    w: u32,
+    h: u32,
+    hidden: usize,
+    file: String,
+}
+
+/// Cleans and renders a card; everything about it that leaves the app comes from the cleaned card.
+fn make(req: CardReq) -> Result<Made, String> {
     let p = private_here(req.show_name.unwrap_or(true));
     let (req, hidden) = cleaned(req, &p);
     let (png, w, h) = card::render(&req)?;
-    Ok((png, w, h, hidden))
+    Ok(Made { png, w, h, hidden, file: clean_file_name(&req, &p) })
+}
+
+/// The file name of a cleaned card, cleaned again (a name goes with the picture to Discord or a
+/// share sheet).
+pub fn clean_file_name(req: &CardReq, p: &privacy::Private) -> String {
+    let (name, _) = privacy::clean_text(&file_name(req), p);
+    let name: String = name.chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.')).collect();
+    if name.len() < 6 || !name.ends_with(".png") { format!("loner-strike-{}.png", req.template.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '_').collect::<String>()) } else { name }
 }
 
 /// A file name for a card: loner-strike-<template>-<what>.png, plain characters only.
@@ -171,9 +188,8 @@ async fn api_render(h: HeaderMap, Json(req): Json<CardReq>) -> Reply {
         return forbidden();
     }
     blocking(move || {
-        let name = file_name(&req);
-        let (png, w, h, hidden) = make(req)?;
-        Ok(json!({"png": base64::engine::general_purpose::STANDARD.encode(&png), "width": w, "height": h, "hidden": hidden, "file": name}))
+        let m = make(req)?;
+        Ok(json!({"png": base64::engine::general_purpose::STANDARD.encode(&m.png), "width": m.w, "height": m.h, "hidden": m.hidden, "file": m.file}))
     })
     .await
 }
@@ -185,8 +201,7 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(req): Json<CardRe
     }
     let Some(app) = st.app.get().cloned() else { return err("Saving pictures needs the Loner-Strike window.") };
     blocking(move || {
-        let name = file_name(&req);
-        let (png, ..) = make(req)?;
+        let Made { png, file: name, .. } = make(req)?;
         let Some(dest) = app.dialog().file().set_title("Save the card").set_file_name(&name).add_filter("PNG picture", &["png"]).blocking_save_file() else {
             return Ok(json!({"cancelled": true}));
         };
@@ -202,7 +217,7 @@ async fn api_copy(h: HeaderMap, Json(req): Json<CardReq>) -> Reply {
         return forbidden();
     }
     blocking(move || {
-        let (png, ..) = make(req)?;
+        let png = make(req)?.png;
         native::copy_png(&png)?;
         Ok(json!({"ok": true, "message": "Copied the picture. Paste it into a post or a chat."}))
     })
@@ -224,8 +239,7 @@ async fn api_os_share(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Os
     }
     let Some(app) = st.app.get().cloned() else { return err("Sharing needs the Loner-Strike window.") };
     blocking(move || {
-        let name = file_name(&req.card);
-        let (png, ..) = make(req.card)?;
+        let Made { png, file: name, .. } = make(req.card)?;
         // the file the sheet hands on: in a folder of its own, replaced each time
         let dir = crate::sys::app_dir().join("share").join("outbox");
         let _ = std::fs::remove_dir_all(&dir);
@@ -278,8 +292,8 @@ async fn api_post(h: HeaderMap, Json(req): Json<PostReq>) -> Reply {
     blocking(move || {
         let Some(url) = hook() else { return Err("Set your Discord webhook first (Share settings, Discord).".into()) };
         let p = private_here(req.card.show_name.unwrap_or(true));
-        let name = file_name(&req.card);
         let (card, _) = cleaned(req.card, &p);
+        let name = clean_file_name(&card, &p);
         let (message, _) = privacy::clean_text(&req.message, &p);
         let message: String = message.chars().take(1900).collect();
         let (png, ..) = card::render(&card)?;
