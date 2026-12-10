@@ -255,6 +255,9 @@ function JumpSheet({ onClose, label }: { onClose: () => void; label: string }) {
         placeholder={t("jump.placeholder")}
         value={q}
         aria-label={label}
+        role="combobox"
+        aria-expanded="true"
+        aria-autocomplete="list"
         aria-controls="jump-list"
         aria-activedescendant={items[at] ? `jump-${at}` : undefined}
         onChange={(e) => setQ(e.target.value)}

@@ -1633,6 +1633,8 @@ select option, select optgroup { background: var(--panel); color: var(--bone); }
 .probe p { margin: 6px 0 0; }
 /* long commands in the New server sheet wrap instead of widening it on a phone */
 .new-server code { overflow-wrap: anywhere; }
+/* (a short window: Make the server and Cancel stay in view while the form scrolls) */
+.new-server-actions { position: sticky; bottom: 0; z-index: 1; background: var(--panel); padding-block: 10px; margin-bottom: -10px; box-shadow: 0 -10px 12px -10px rgba(0,0,0,.45); }
 
 /* ---- something's happening ---------------------------------------------------------- */
 .spinner { display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -1px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
@@ -2345,6 +2347,10 @@ html.overlay body { background: var(--bg); }
 .see-also .link { font-size: 13px; }
 /* Jump to: the map editor's palette look (p5.css), also outside the editor */
 .sheet.ed-palette { width: min(640px, 92vw); padding: 16px 18px; }
+/* Jump to (and the editor's palette) stays put at the top while its list grows and shrinks */
+@media (min-width: 761px) {
+  .sheet-backdrop:has(> .ed-palette) { align-items: start; padding-top: 12vh; }
+}
 .ed-palette-input { width: 100%; font-size: 15px; padding: 8px 10px; }
 .ed-palette-list { list-style: none; margin: 8px 0 4px; padding: 0; max-height: min(56vh, 520px); overflow-y: auto; }
 .ed-palette-list button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; border: 0; background: none; color: var(--bone); padding: 6px 8px; text-align: left; border-radius: 3px; font-size: 14px; }

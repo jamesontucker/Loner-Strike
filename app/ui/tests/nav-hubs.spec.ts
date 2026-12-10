@@ -103,10 +103,10 @@ test("Jump to (⌘K): pages by name, hub or other words; Enter goes", async ({ p
   await page.keyboard.press(`${MOD}+k`);
   const dlg = page.getByRole("dialog", { name: "Jump to" });
   await expect(dlg).toBeVisible();
-  await expect(dlg.getByRole("searchbox")).toBeFocused();
+  await expect(dlg.getByRole("combobox")).toBeFocused();
   // with nothing typed: every page
   await expect(dlg.getByRole("option").first()).toBeVisible();
-  await dlg.getByRole("searchbox").fill("rules");
+  await dlg.getByRole("combobox").fill("rules");
   await expect(dlg.getByRole("option").first()).toContainText("Rules");
   await shot(page, "jump");
   await page.keyboard.press("Enter");
@@ -114,9 +114,9 @@ test("Jump to (⌘K): pages by name, hub or other words; Enter goes", async ({ p
   await expect(side(page).getByRole("button", { name: "Rules" })).toHaveAttribute("aria-current", "page");
   // other words: GameBanana finds Get more; a server by its name
   await side(page).locator(".jump-btn").click();
-  await dlg.getByRole("searchbox").fill("gamebanana");
+  await dlg.getByRole("combobox").fill("gamebanana");
   await expect(dlg.getByRole("option").first()).toContainText("Get more");
-  await dlg.getByRole("searchbox").fill("zombie night");
+  await dlg.getByRole("combobox").fill("zombie night");
   await expect(dlg.getByRole("option").first()).toContainText("Zombie night");
   // ⌘K again closes it
   await page.keyboard.press(`${MOD}+k`);
@@ -220,9 +220,15 @@ test("⌘K in the map editor is the editor's palette, not Jump to", async ({ pag
     tp.useToolPage.setState({ tool: "editor" });
     st.useNav.setState({ section: "tools" });
   });
+  // (the editor's workspace is up: its menu bar is there, and its own palette takes ⌘K)
+  await page.evaluate(() => document.body.insertAdjacentHTML("beforeend", '<div class="ed-menubar" id="fake-menubar"></div>'));
   await page.keyboard.press(`${MOD}+k`);
   await page.waitForTimeout(300);
   await expect(page.getByRole("dialog", { name: "Jump to" })).toHaveCount(0);
+  // on the editor's start card (no map open, so no palette of its own) ⌘K is Jump to, not a dead key
+  await page.evaluate(() => document.getElementById("fake-menubar")?.remove());
+  await page.keyboard.press(`${MOD}+k`);
+  await expect(page.getByRole("dialog", { name: "Jump to" })).toBeVisible();
 });
 
 test("Career → Skin Studio → Back to Career", async ({ page }) => {
@@ -240,4 +246,20 @@ test("Career → Skin Studio → Back to Career", async ({ page }) => {
   await back.click();
   await expect(hub(page, "Career")).toHaveAttribute("aria-current", "page");
   await expect(back).toHaveCount(0);
+});
+
+test("Jump to stays put while its list shrinks; New server's buttons stay in view on a short window", async ({ page }) => {
+  await app(page, "play", { "/api/servers": SERVERS });
+  await page.keyboard.press(`${MOD}+k`);
+  const dlg = page.getByRole("dialog", { name: "Jump to" });
+  await expect(dlg).toBeVisible();
+  const top = (await dlg.boundingBox())!.y;
+  await dlg.getByRole("combobox").fill("sk");
+  await expect(dlg.getByRole("option").first()).toBeVisible();
+  expect(Math.abs((await dlg.boundingBox())!.y - top)).toBeLessThan(2);
+  await page.keyboard.press("Escape");
+  await hub(page, "Host").click();
+  await side(page).getByRole("button", { name: "New server" }).click();
+  const make = page.getByRole("dialog", { name: "New server" }).getByRole("button", { name: "Make the server" });
+  await expect(make).toBeInViewport();
 });

@@ -356,7 +356,8 @@ function Shell() {
           useJump.getState().set(false);
           return;
         }
-        const editor = useNav.getState().section === "tools" && useToolPage.getState().tool === "editor";
+        // (only once the editor's workspace is up: its start card has no palette of its own)
+        const editor = useNav.getState().section === "tools" && useToolPage.getState().tool === "editor" && !!document.querySelector(".ed-menubar");
         if (editor || document.getElementById("root")?.hasAttribute("inert")) return;
         e.preventDefault();
         useJump.getState().set(!useJump.getState().open);
