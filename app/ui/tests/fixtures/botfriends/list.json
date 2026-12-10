@@ -22,7 +22,8 @@
           "utility": 60
         },
         "gender": "",
-        "arch": "joker"
+        "arch": "joker",
+        "voice": ""
       },
       "kind": "bot",
       "invited": true,
@@ -59,7 +60,8 @@
           "utility": 62
         },
         "gender": "f",
-        "arch": "polite_regular"
+        "arch": "polite_regular",
+        "voice": ""
       },
       "kind": "real",
       "invited": true,
@@ -95,7 +97,8 @@
           "aggression": 80,
           "utility": 50
         },
-        "gender": ""
+        "gender": "",
+        "voice": ""
       },
       "kind": "made",
       "invited": false,
@@ -132,7 +135,8 @@
           "utility": 60
         },
         "gender": "",
-        "arch": "salty_vet"
+        "arch": "salty_vet",
+        "voice": ""
       },
       "kind": "bot",
       "invited": false,
