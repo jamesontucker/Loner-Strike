@@ -67,6 +67,7 @@
       "welcomeTitle": "Welcome to [{{tag}}]",
       "title": {
         "won": "{{tag}} {{us}} : {{them}} {{vs}}. What a night!",
+        "wonQuiet": "{{tag}} {{us}} : {{them}} {{vs}}. What a night!",
         "lost": "{{tag}} {{us}} : {{them}} {{vs}}",
         "tied": "{{tag}} {{us}} : {{them}} {{vs}}. A draw."
       },

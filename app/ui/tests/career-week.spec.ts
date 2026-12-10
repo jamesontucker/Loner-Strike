@@ -71,7 +71,7 @@ test("the week: seven days, tonight's scrim with its three ways, rest days, the 
   await expect(days.nth(6)).toContainText("Match night");
   await expect(days.nth(6)).toContainText("Night Shift");
   await expect(days.nth(6)).toContainText("League round 1");
-  await expect(days.nth(0)).toContainText("Rest");
+  await expect(days.nth(0)).toContainText("Free day");
   await expect(page.locator(".wk-day.rest")).toHaveCount(5);
   const tonight = page.locator(".wk-day.now");
   await expect(tonight.getByRole("button", { name: "Play", exact: true })).toBeEnabled();
