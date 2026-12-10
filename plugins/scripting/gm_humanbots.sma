@@ -42,7 +42,7 @@
 	                   it back at once
 	gm_hb_sprays     1 bots spray now and then, flat on the wall like a player's spray: each
 	                   bot its own picture from the spray pool (sprites/lonerstrike/spray.spr
-	                   and sprites/lonerstrike/sprays/*.spr; data/gamemodes/botsprays.ini,
+	                   and every .spr in sprites/lonerstrike/sprays; data/gamemodes/botsprays.ini,
 	                   written by the app's Bots page, names the ones in use), else one of the
 	                   game's own logos. Like a player: one spray each on the map (a new one
 	                   replaces it), at most one per decalfrequency (30 s). A few tag a wall after a kill

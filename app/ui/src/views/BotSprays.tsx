@@ -30,8 +30,9 @@ export function BotSprays() {
     load();
   }, []);
   if (!d) return null;
+  const items = d.items ?? [];
   const max = d.max ?? 12;
-  const on = d.items.filter((s) => s.on).length;
+  const on = items.filter((s) => s.on).length;
 
   const act = async (key: string, run: () => Promise<{ ok?: boolean; error?: string; on?: boolean }>, done?: string) => {
     setBusy(key);
@@ -76,7 +77,7 @@ export function BotSprays() {
       <p className="muted small-note">{tr("bots:sprays.note", { max })}</p>
       {d.error && <p className="err-text small-note">{d.error}</p>}
       <ul className="bot-spray-grid">
-        {d.items.map((s) => (
+        {items.map((s) => (
           <li key={s.file} className={`bot-spray${s.on ? "" : " off"}`}>
             {s.preview ? <img src={s.preview} alt="" width={64} height={64} /> : <span className="bot-spray-none" aria-hidden="true" />}
             <span className="bot-spray-name" title={s.name}>{s.name}</span>
