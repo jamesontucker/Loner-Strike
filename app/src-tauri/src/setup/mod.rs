@@ -111,6 +111,11 @@ pub fn shipped_version(res: &Path, id: &str) -> String {
         tree(&mut h, &res.join("plugins"));
         // (and the fun maps list: a change to it is an update too)
         h.update(std::fs::read(res.join("catalog").join("funmaps.json")).unwrap_or_default());
+        // (and the era playbooks the core puts beside the maps)
+        for (map, text) in crate::tools::tactics::era::BOOKS {
+            h.update(map.as_bytes());
+            h.update(text.as_bytes());
+        }
     } else if let Some(c) = components::load_catalog(res).ok().and_then(|cat| cat.into_iter().find(|c| c["id"] == id)) {
         h.update(c.to_string().as_bytes());
         if let Some(v) = c["vendor"].as_str() {

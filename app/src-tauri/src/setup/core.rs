@@ -561,6 +561,14 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
     for rel in stale {
         rec.release(&rel)?;
     }
+    // the era playbooks beside the maps (tools/tactics/era.rs): the top bot styles play them where the person has no
+    // Tactics of their own; one only rewritten when it changed
+    for (map, text) in crate::tools::tactics::era::BOOKS {
+        let rel = crate::tools::tactics::era::file_name(map);
+        if std::fs::read(rec.full(&rel)?).ok().as_deref() != Some(text.as_bytes()) {
+            rec.write(&rel, text)?;
+        }
+    }
     Ok(())
 }
 
