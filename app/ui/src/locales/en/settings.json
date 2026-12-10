@@ -309,9 +309,9 @@
       "sent": "Sent. Look at the corner of your screen."
     },
     "click": {
-      "windows": "Click a notification while it's on screen to open its page. Once it has moved to the notification center, a click there doesn't open its page.",
+      "windows": "Click a notification to open its page, on screen or later in the notification center.",
       "mac": "Click a notification, in the banner or in Notification Center, to open its page.",
-      "linux": "Click a notification to open its page (on desktops whose notifications take clicks: GNOME, KDE and most others)."
+      "linux": "Click a notification to open its page, also from the notification list while Loner-Strike runs (on desktops whose notifications take clicks: GNOME, KDE and most others)."
     },
     "summary": "Notifications: {{on}} of {{all}} kinds on.",
     "summaryOff": "Notifications are off.",

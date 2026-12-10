@@ -6,11 +6,14 @@
 //!   minutes, for own pace's nudge); a moment not seen before is held in one queue, and what
 //!   the career has when it's first seen is never announced (a new or imported career). The
 //!   seen ids live beside each career (notify-seen.json), never in its file.
-//! - **Clicking**: the notification carries its page (`open`, deeplink.rs's career form); the
-//!   plugin reports the click (`on_action`) where the system does: on Windows while the toast is
-//!   on screen (not from the Action Center), on macOS from the banner or Notification Center, on
-//!   Linux where the notification server offers a default action (GNOME, KDE, most others).
-//!   Elsewhere the click does nothing, and the same moments are in Career's Reminders card.
+//! - **Clicking**: the notification carries its page (`open`, deeplink.rs's career form).
+//!   Windows: our own toast (`wintoast`) launches the page's loner-strike:// link, so a click
+//!   works on screen and later from the notification center (single-instance hands the link to
+//!   the running app; with the app closed, the link starts it on that page). macOS and Linux: the
+//!   plugin reports the click (`on_action`) while the app runs: the banner or Notification Center
+//!   on a Mac; on Linux where the notification server offers a default action (GNOME, KDE, most
+//!   others), from the banner or its list while the app's connection lasts. Elsewhere the click
+//!   does nothing; the phone page's Reminders card has the same moments.
 //! - **Phone**: the same moments (`recent`) and the next nights, for the phone page.
 //!
 //! Routes (MCP: reading is plain, changing is a change):
@@ -170,9 +173,83 @@ fn modified(id: &str) -> Option<SystemTime> {
 static NEXT_ID: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(7000);
 
 fn show(app: &tauri::AppHandle, n: &Notice) {
+    // Windows: our own toast, launching the page's loner-strike:// link when clicked, from the
+    // banner or later from the notification center (the plugin only hears clicks on screen)
+    #[cfg(windows)]
+    if let Some(link) = crate::deeplink::career_link(&n.open, &wintoast::scheme()) {
+        match wintoast::show(&n.title, &n.body, &link) {
+            Ok(()) => return,
+            Err(e) => crate::diagnostics::log_error("career notification", &e),
+        }
+    }
     use tauri_plugin_notification::NotificationExt;
     let id = NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let _ = app.notification().builder().id(id).title(&n.title).body(&n.body).extra("open", &n.open).show();
+}
+
+/// Windows' toasts for Career (careernotify::show): a protocol launch, so a click works from the
+/// notification center too, after the toast left the screen: Windows opens the link, the app's
+/// registered handler starts, and single-instance hands the link to the running app
+/// (main.rs deep_links). Whose toast it is (the AUMID): the installed app's own identity, the
+/// plugin's rule (a build run from a target folder is PowerShell's). A test build never uses the
+/// installed app's identity or link: its own AUMID and scheme (LS_TOAST_AUMID, LS_TOAST_SCHEME
+/// override both), so a click can never start the installed app.
+#[cfg(windows)]
+pub mod wintoast {
+    use windows::core::HSTRING;
+    use windows::Data::Xml::Dom::XmlDocument;
+    use windows::UI::Notifications::{ToastNotification, ToastNotificationManager};
+
+    pub const POWERSHELL: &str = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe";
+    #[cfg(test)]
+    pub const TEST_AUMID: &str = "LonerStrike.NotifyTest";
+    #[cfg(test)]
+    pub const TEST_SCHEME: &str = "loner-strike-notifytest";
+
+    pub fn aumid() -> String {
+        if let Ok(a) = std::env::var("LS_TOAST_AUMID") {
+            return a;
+        }
+        #[cfg(test)]
+        return TEST_AUMID.into();
+        #[allow(unreachable_code)]
+        {
+            let dir = std::env::current_exe().ok().and_then(|e| e.parent().map(|p| p.to_string_lossy().to_ascii_lowercase())).unwrap_or_default();
+            if dir.ends_with("\\target\\debug") || dir.ends_with("\\target\\release") || dir.contains("\\target\\") {
+                return POWERSHELL.into();
+            }
+            "gg.lonerstrike.app".into()
+        }
+    }
+
+    pub fn scheme() -> String {
+        if let Ok(s) = std::env::var("LS_TOAST_SCHEME") {
+            return s;
+        }
+        #[cfg(test)]
+        return TEST_SCHEME.into();
+        #[allow(unreachable_code)]
+        crate::deeplink::SCHEME.into()
+    }
+
+    fn esc(s: &str) -> String {
+        s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\'', "&apos;")
+    }
+
+    /// The toast's XML: title, body, and the link it launches
+    pub fn xml(title: &str, body: &str, link: &str) -> String {
+        format!(r#"<toast launch="{}" activationType="protocol" duration="short"><visual><binding template="ToastGeneric"><text>{}</text><text>{}</text></binding></visual></toast>"#, esc(link), esc(title), esc(body))
+    }
+
+    pub fn show(title: &str, body: &str, link: &str) -> Result<(), String> {
+        let go = || -> windows::core::Result<()> {
+            let doc = XmlDocument::new()?;
+            doc.LoadXml(&HSTRING::from(xml(title, body, link)))?;
+            let toast = ToastNotification::CreateToastNotification(&doc)?;
+            ToastNotificationManager::CreateToastNotifierWithId(&HSTRING::from(aumid()))?.Show(&toast)
+        };
+        go().map_err(|e| e.to_string())
+    }
 }
 
 /// A notification was clicked: its page opens (the window comes back if it was hidden)
@@ -543,6 +620,50 @@ mod tests {
                     });
                 }
                 watch(app.handle().clone());
+                // Windows: the test toasts' own AUMID and link scheme, registered for this run
+                // only (never the installed app's): a click from the notification center opens
+                // the link, whose handler writes it down here, and this hands it on the way
+                // single-instance does in the app (main.rs deep_links)
+                #[cfg(windows)]
+                {
+                    let clicked = dir.join("clicked.txt");
+                    let handler = dir.join("clicked.cmd");
+                    let _ = std::fs::write(&handler, format!("@echo %1>> \"{}\"\r\n", clicked.display()));
+                    let reg = |args: &[&str]| crate::sys::command("reg").args(args).output();
+                    let aumid_key = format!("HKCU\\Software\\Classes\\AppUserModelId\\{}", wintoast::TEST_AUMID);
+                    let _ = reg(&["add", &aumid_key, "/v", "DisplayName", "/d", "Loner-Strike notification test", "/f"]);
+                    let scheme_key = format!("HKCU\\Software\\Classes\\{}", wintoast::TEST_SCHEME);
+                    let _ = reg(&["add", &scheme_key, "/ve", "/d", "URL:Loner-Strike notification test", "/f"]);
+                    let _ = reg(&["add", &scheme_key, "/v", "URL Protocol", "/d", "", "/f"]);
+                    let _ = reg(&["add", &format!("{scheme_key}\\shell\\open\\command"), "/ve", "/d", &format!("\"{}\" \"%1\"", handler.display()), "/f"]);
+                    log2(format!("REGISTERED {} and {}://", wintoast::TEST_AUMID, wintoast::TEST_SCHEME));
+                    let h = app.handle().clone();
+                    let l = log2.clone();
+                    std::thread::spawn(move || {
+                        let mut seen = 0usize;
+                        let mut handed: Option<String> = None;
+                        loop {
+                            std::thread::sleep(Duration::from_millis(500));
+                            let text = std::fs::read_to_string(&clicked).unwrap_or_default();
+                            for line in text.lines().skip(seen).map(|x| x.trim().trim_matches('"').to_string()).filter(|x| !x.is_empty()) {
+                                let link = line.replacen(wintoast::TEST_SCHEME, crate::deeplink::SCHEME, 1);
+                                let ok = crate::deeplink::open(std::slice::from_ref(&link));
+                                l(format!("LINK {line} -> {ok}"));
+                                if ok {
+                                    handed = crate::deeplink::waiting();
+                                    crate::tray::show_main(&h);
+                                    if let Some(w) = h.get_webview_window("main") {
+                                        let _ = w.eval("window.dispatchEvent(new CustomEvent('ls-open'))");
+                                    }
+                                }
+                            }
+                            seen = text.lines().count();
+                            if handed.is_some() && crate::deeplink::waiting().is_none() {
+                                l(format!("PAGE TOOK {}", handed.take().unwrap_or_default()));
+                            }
+                        }
+                    });
+                }
                 let h = app.handle().clone();
                 let l = log2.clone();
                 std::thread::spawn(move || {
@@ -570,6 +691,13 @@ mod tests {
                             }
                         }
                     }
+                    #[cfg(windows)]
+                    {
+                        let reg = |args: &[&str]| crate::sys::command("reg").args(args).output();
+                        let _ = reg(&["delete", &format!("HKCU\\Software\\Classes\\AppUserModelId\\{}", wintoast::TEST_AUMID), "/f"]);
+                        let _ = reg(&["delete", &format!("HKCU\\Software\\Classes\\{}", wintoast::TEST_SCHEME), "/f"]);
+                        l("UNREGISTERED the test AUMID and scheme".into());
+                    }
                     l("END".into());
                     h.exit(0);
                 });
@@ -579,6 +707,18 @@ mod tests {
             .expect("the test window");
         // (a page asking for its link: deeplink.rs's take shows in the log as the app's own)
         app.run(|_, _| {});
+    }
+
+    /// Windows' toast: escaped, launching the page's link; a test build's own AUMID and scheme
+    #[cfg(windows)]
+    #[test]
+    fn windows_toasts_launch_the_page_and_never_the_installed_app_in_tests() {
+        let x = wintoast::xml("A & B: Career", "<Leek> in #clan wants an answer.", "loner-strike-notifytest://career/c-1/locker/~clan");
+        assert!(x.contains(r#"launch="loner-strike-notifytest://career/c-1/locker/~clan""#) && x.contains(r#"activationType="protocol""#));
+        assert!(x.contains("A &amp; B") && x.contains("&lt;Leek&gt;"));
+        assert_eq!(wintoast::aumid(), std::env::var("LS_TOAST_AUMID").unwrap_or_else(|_| wintoast::TEST_AUMID.into()));
+        assert_ne!(wintoast::aumid(), "gg.lonerstrike.app");
+        assert_ne!(wintoast::scheme(), crate::deeplink::SCHEME);
     }
 
     #[test]

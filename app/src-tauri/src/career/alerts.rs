@@ -7,8 +7,8 @@
 //!   time's reminders (30 minutes before a match night and at its time) come from
 //!   `pace::reminder` and go through the same rules.
 //! - **Kinds**, each with its own switch; a kind not switched follows the career's Living world
-//!   preset (`default_on`): Focused only what you must act on, Standard adds the light extras,
-//!   Full everything. Taunts are Full's alone (game-like, not naggy).
+//!   preset (`default_on`): Focused only match nights and messages waiting for an answer;
+//!   Standard (quiet) adds a simulated night finished and the World Finals; Full everything.
 //! - **Controls**: a master switch, quiet hours (held, then sent together after), "only when
 //!   Loner-Strike is in the background" (on by default: what you see in the app never
 //!   notifies), batching (several at once become one: "3 new messages in #basementheroes"),
@@ -23,9 +23,10 @@ use std::collections::BTreeMap;
 
 /// Every kind, in the Settings page's order
 pub const KINDS: &[&str] = &["night", "sim", "message", "scrim", "transfer", "results", "taunt", "cup", "worlds", "milestone"];
-/// The kinds each Living world preset turns on (a kind switched by hand wins)
-const FOCUSED: &[&str] = &["night", "sim", "message", "worlds"];
-const STANDARD: &[&str] = &["night", "sim", "message", "scrim", "transfer", "results", "cup", "worlds", "milestone"];
+/// The kinds each Living world preset turns on (a kind switched by hand wins). Standard stays
+/// quiet (the user's word, 2026-12-10): match nights and what needs you, nothing else unless asked.
+const FOCUSED: &[&str] = &["night", "message"];
+const STANDARD: &[&str] = &["night", "sim", "message", "worlds"];
 
 /// A held moment is dropped after this long (a match night's reminder sooner: at its time)
 pub const KEEP: u64 = 24 * 3600;
@@ -468,14 +469,15 @@ mod tests {
     #[test]
     fn presets_decide_until_a_kind_is_switched() {
         let s = Settings::default();
-        // Focused: only what you have to act on
+        // Focused: match nights and messages waiting for an answer; Standard (quiet) adds a
+        // simulated night finished and the World Finals; Full everything
         for k in KINDS {
-            assert_eq!(wanted(&s, "focused", k), ["night", "sim", "message", "worlds"].contains(k), "focused {k}");
-            assert_eq!(wanted(&s, "standard", k), *k != "taunt", "standard {k}");
+            assert_eq!(wanted(&s, "focused", k), ["night", "message"].contains(k), "focused {k}");
+            assert_eq!(wanted(&s, "standard", k), ["night", "sim", "message", "worlds"].contains(k), "standard {k}");
             assert!(wanted(&s, "full", k), "full {k}");
         }
         // (an older career with no preset reads as Standard)
-        assert!(wanted(&s, "", "cup") && !wanted(&s, "", "taunt"));
+        assert!(wanted(&s, "", "sim") && !wanted(&s, "", "cup") && !wanted(&s, "", "taunt"));
         let mut s2 = s.clone();
         s2.kinds.insert("taunt".into(), true);
         s2.kinds.insert("message".into(), false);

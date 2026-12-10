@@ -10,8 +10,12 @@
 //! (the same window event the macOS menu uses); one that started the app waits here until the
 //! page asks for it once it's loaded (POST /api/app/deep-link from the app's own page, which hands it over once).
 //!
-//! The same slot carries a Career page from a clicked notification (careernotify.rs, `hand`): never
-//! from a link, only from the app itself, checked by `career_address`.
+//! The same slot carries a Career page from a clicked notification (careernotify.rs): in the app
+//! (`hand`), or as the link a Windows toast launches when clicked, also from the notification center:
+//!
+//!   loner-strike://career/<career id>/<page>[/<night id, or a channel with ~ for #>]
+//!
+//! It only ever opens that page (`career_address` checks it), never acts.
 
 use crate::server::Shared;
 use axum::http::HeaderMap;
@@ -42,6 +46,10 @@ pub fn address_of(link: &str) -> Option<String> {
         return None;
     }
     let parts: Vec<&str> = rest.trim_end_matches('/').split('/').collect();
+    // a Career page from a clicked notification (careernotify.rs): loner-strike://career/<id>/<page>[/<arg>]
+    if parts.first().is_some_and(|h| h.eq_ignore_ascii_case("career")) {
+        return career_from_link(&parts[1..]);
+    }
     let [host, model, id] = parts.as_slice() else { return None };
     if !host.eq_ignore_ascii_case("community") {
         return None;
@@ -79,6 +87,34 @@ pub fn open(links: &[String]) -> bool {
 /// `career:<id>:<page>[:<arg>]`, the arg a night's id or a Locker room channel.
 pub const CAREER_PAGES: &[&str] = &["week", "night", "result", "locker", "league", "team", "m-cup", "m-cabinet", "m-transfers"];
 
+/// A Career address as a link a notification launches (Windows' toasts: the system opens it from
+/// the notification center too, and a second start hands it to the running app). A channel's
+/// leading # becomes ~ (a # would be the link's fragment).
+pub fn career_link(address: &str, scheme: &str) -> Option<String> {
+    if !career_address(address) {
+        return None;
+    }
+    let parts: Vec<&str> = address.splitn(4, ':').skip(1).filter(|p| !p.is_empty()).collect();
+    let mut link = format!("{scheme}://career");
+    for p in parts {
+        link.push('/');
+        link.push_str(&p.replacen('#', "~", 1));
+    }
+    Some(link)
+}
+
+/// The Career address of a link's parts after "career" (the reverse of career_link), checked
+fn career_from_link(parts: &[&str]) -> Option<String> {
+    let parts: Vec<String> = parts.iter().map(|p| p.to_ascii_lowercase()).collect();
+    let address = match parts.as_slice() {
+        [] => "career:".to_string(),
+        [id, page] => format!("career:{id}:{page}"),
+        [id, page, arg] => format!("career:{id}:{page}:{}", arg.strip_prefix('~').map(|a| format!("#{a}")).unwrap_or_else(|| arg.clone())),
+        _ => return None,
+    };
+    career_address(&address).then_some(address)
+}
+
 pub fn career_address(a: &str) -> bool {
     if a == "career:" {
         return true;
@@ -95,6 +131,12 @@ pub fn hand(address: &str) {
     if career_address(address) {
         *PENDING.lock().unwrap_or_else(|e| e.into_inner()) = Some(address.to_string());
     }
+}
+
+/// The waiting address, left waiting (careernotify's test window watches the page take it)
+#[cfg(test)]
+pub fn waiting() -> Option<String> {
+    PENDING.lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
 
 /// The waiting link, once (the page asks when it has loaded).
@@ -157,6 +199,17 @@ mod tests {
     fn career_pages_from_notifications() {
         for ok in ["career:", "career:c-1:week", "career:c-1:locker:#clan", "career:c-1:locker:#find-a-scrim", "career:abc:night:w3", "career:abc:m-cup"] {
             assert!(career_address(ok), "{ok}");
+        }
+        // as links (Windows' toasts launch them): there and back, # as ~
+        for a in ["career:", "career:c-1:week", "career:c-1:locker:#clan", "career:c-1:locker:#find-a-scrim", "career:abc:night:w3", "career:c-1:locker:leek"] {
+            let link = career_link(a, SCHEME).unwrap();
+            assert!(!link.contains('#') && link.starts_with("loner-strike://career"), "{link}");
+            assert_eq!(address_of(&link).as_deref(), Some(a), "{link}");
+        }
+        assert_eq!(career_link("career:c-1:locker:#clan", "loner-strike-notifytest").as_deref(), Some("loner-strike-notifytest://career/c-1/locker/~clan"));
+        assert_eq!(career_link("career:c1:settings", SCHEME), None);
+        for bad in ["loner-strike://career/c1/settings", "loner-strike://career/c1/night/w1/x", "loner-strike://career/c1", "loner-strike://career/../week", "loner-strike://career/c1/locker/~a~b%", "loner-strike://career/c1/locker/a.b"] {
+            assert_eq!(address_of(bad), None, "{bad}");
         }
         for bad in ["career", "career:C1:week", "career:c1:settings", "career:c1:locker:a b", "career:c1:night:w3:x", "career:../x:week", "career:c1:night:<script>", "community:mod:5", "career:c1:locker:#clan%20"] {
             assert!(!career_address(bad), "{bad}");

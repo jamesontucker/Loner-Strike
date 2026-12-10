@@ -12,7 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
 
 const KINDS = ["night", "sim", "message", "scrim", "transfer", "results", "taunt", "cup", "worlds", "milestone"];
-const PRESET: Record<string, string[]> = { focused: ["night", "sim", "message", "worlds"], standard: KINDS.filter((k) => k !== "taunt"), full: KINDS };
+const PRESET: Record<string, string[]> = { focused: ["night", "message"], standard: ["night", "sim", "message", "worlds"], full: KINDS };
 
 /** Settings' other parts (the page needs their answers) */
 const OTHER: Record<string, unknown> = {
@@ -84,8 +84,12 @@ test("Settings › Notifications: Career's switches follow the preset, each can 
   const f = notifyFake();
   const { errors } = await open(page, { section: "settings", handle: f.handle, slow: { "/api/app/notifications/test": 600 } });
   await expect(part(page).getByRole("heading", { name: "Career", level: 3 })).toBeVisible();
-  // Standard: everything but the trash talk
-  await expect(sw(page, "Cup invites")).toHaveAttribute("aria-checked", "true");
+  // Standard is quiet: match nights, what needs an answer, a simulated night finished, the World Finals
+  await expect(sw(page, "Match nights")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "Simulated nights finished")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "World Finals qualification")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "Cup invites")).toHaveAttribute("aria-checked", "false");
+  await expect(sw(page, "League results")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "Rival trash talk")).toHaveAttribute("aria-checked", "false");
   await expect(part(page)).toContainText("The defaults follow your career's Living world (Standard)");
   await partShot(page, "notify-settings");
@@ -99,9 +103,10 @@ test("Settings › Notifications: Career's switches follow the preset, each can 
   expect(f.posts.at(-1)).toEqual({ kinds: { taunt: null } });
   await expect(part(page).getByText("changed", { exact: true })).toHaveCount(0);
   await sw(page, "League results").click();
+  await expect(sw(page, "League results")).toHaveAttribute("aria-checked", "true");
   await part(page).getByRole("button", { name: "Back to the defaults" }).click();
   expect(f.posts.at(-1)).toEqual({ resetKinds: true });
-  await expect(sw(page, "League results")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "League results")).toHaveAttribute("aria-checked", "false");
   // quiet hours: the times show once on, and save as minutes after midnight
   await sw(page, "Quiet hours").click();
   expect(f.posts.at(-1)).toEqual({ quietOn: true });
@@ -143,6 +148,8 @@ test("Settings › Notifications at phone width, and Focused's defaults", async 
   await expect(sw(page, "Match nights")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Cup invites")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "Scrim requests")).toHaveAttribute("aria-checked", "false");
+  await expect(sw(page, "Simulated nights finished")).toHaveAttribute("aria-checked", "false");
+  await expect(sw(page, "Locker room messages")).toHaveAttribute("aria-checked", "true");
   await sw(page, "Quiet hours").click();
   await part(page).scrollIntoViewIfNeeded();
   expect(await page.evaluate(() => [...document.querySelectorAll("#settings-career-notify *")].every((e) => e.getBoundingClientRect().right <= window.innerWidth + 1))).toBe(true);
@@ -187,7 +194,7 @@ test("Career › Settings: the notifications line links to Settings, and Real ti
   });
   const f = careerFake("realtime");
   const { errors } = await open(page, { section: "career", handle: f.handle });
-  await expect(page.getByText("Notifications: 9 of 10 kinds on.")).toBeVisible();
+  await expect(page.getByText("Notifications: 4 of 10 kinds on.")).toBeVisible();
   const keep = page.getByRole("switch", { name: "Keep Loner-Strike running in the tray while a Real time career is active" });
   await expect(keep).toHaveAttribute("aria-checked", "false");
   await keep.click();

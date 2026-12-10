@@ -540,10 +540,9 @@ fn deep_links(app: &tauri::App) {
     }
     let nudge = |h: &tauri::AppHandle, links: Vec<String>| {
         if deeplink::open(&links) {
+            // (hidden in the tray: back first; a Career notification's link lands here too)
+            tray::show_main(h);
             if let Some(w) = h.get_webview_window("main") {
-                let _ = w.unminimize();
-                let _ = w.show();
-                let _ = w.set_focus();
                 let _ = w.eval("window.dispatchEvent(new CustomEvent('ls-open'))");
             }
         }
