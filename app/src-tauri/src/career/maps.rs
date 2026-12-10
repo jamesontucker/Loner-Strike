@@ -129,6 +129,38 @@ pub fn prefetch(g: &Game, maps: &[String]) -> Vec<String> {
     missing
 }
 
+/// A map name in the career's game version (mod.rs map_for), from any name it was saved under:
+/// an older version gave Condition Zero names like de_cpl_fire_cz that no game has.
+pub fn proper(game: &str, map: &str) -> String {
+    match map.strip_suffix("_cz") {
+        // (only pool maps Condition Zero has no own version of: de_sienna_cz and the like are real)
+        Some(base) if era(base).is_some() || base == "de_nuke" || base == "de_train" => super::map_for(game, base),
+        _ => map.to_string(),
+    }
+}
+
+/// Puts right the map names of the nights and fixtures still to play (`proper`). Whether any changed.
+pub fn repair_names(c: &mut super::save::Career) -> bool {
+    let game = c.game.clone();
+    let mut changed = false;
+    let mut fix = |m: &mut String| {
+        let p = proper(&game, m);
+        if *m != p && !m.is_empty() {
+            *m = p;
+            changed = true;
+        }
+    };
+    for n in c.nights.iter_mut().filter(|n| n.state != "done") {
+        fix(&mut n.map);
+    }
+    if let Some(s) = c.league.as_mut() {
+        for f in s.fixtures.iter_mut().filter(|f| f.score.is_none()) {
+            fix(&mut f.map);
+        }
+    }
+    changed
+}
+
 /// The maps a career will want soon: its nights not played yet, the league's fixtures still to
 /// play, and this year's pool.
 pub fn wanted(c: &super::save::Career) -> Vec<String> {
@@ -179,6 +211,22 @@ mod tests {
         }
         assert_eq!(instead("czero", "de_tuscan"), "de_inferno_cz");
         assert_eq!(instead("cstrike", "de_forge"), "de_nuke");
+    }
+
+    /// Names an older version made up for Condition Zero (de_cpl_fire_cz) are put right; real
+    /// ones stay
+    #[test]
+    fn made_up_cz_names_are_put_right() {
+        assert_eq!(proper("czero", "de_cpl_fire_cz"), "de_cpl_fire");
+        assert_eq!(proper("czero", "de_nuke_cz"), "de_nuke");
+        assert_eq!(proper("czero", "de_dust2_cz"), "de_dust2_cz");
+        assert_eq!(proper("czero", "de_sienna_cz"), "de_sienna_cz");
+        assert_eq!(proper("cstrike", "de_forge"), "de_forge");
+        let mut c = super::super::new_career("c-names", "czero", 1);
+        c.nights[0].map = "de_tuscan_cz".into();
+        assert!(repair_names(&mut c));
+        assert_eq!(c.nights[0].map, "de_tuscan");
+        assert!(!repair_names(&mut c), "once");
     }
 
     fn bsp(p: &std::path::Path, version: u32) {

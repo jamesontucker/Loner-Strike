@@ -122,7 +122,9 @@ fn clan(seed: &world::ClanSeed) -> Clan {
     Clan { id: seed.id.into(), name: seed.name.into(), tag: seed.tag.into(), region: seed.region.into(), ..Default::default() }
 }
 
-/// A map for the career's game: Condition Zero has its own versions of the classics
+/// A pool map in the game's own version: Condition Zero has its own _cz versions of only these
+/// five (maps.rs); the rest (nuke, train and the era maps) it plays from cstrike/maps. Every
+/// conversion for Condition Zero goes through here (nights, fixtures, the World Finals, scrims).
 fn map_for(game: &str, map: &str) -> String {
     match (game, map) {
         ("czero", "de_dust2" | "de_inferno" | "de_aztec" | "de_cbble" | "de_dust") => format!("{map}_cz"),
@@ -1319,6 +1321,8 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Repl
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        // (a map name an older version made up for Condition Zero, like de_cpl_fire_cz, put right)
+        let renamed = maps::repair_names(&mut c);
         // (the maps the coming nights and this year's pool need, downloading ahead when missing)
         if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
             maps::prefetch(&g, &maps::wanted(&c));
@@ -1327,7 +1331,7 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Repl
         let clocked = consequences::check_open(&c).is_ok() && clock_tick(&st, &mut c);
         let live = bring_in(&st, &mut c);
         let league = tick_season(&st, &mut c);
-        if league || clocked || c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
+        if renamed || league || clocked || c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
             if let Err(e) = save::save_to(&save::dir(&c.id), &c) {
                 return err(e);
             }
