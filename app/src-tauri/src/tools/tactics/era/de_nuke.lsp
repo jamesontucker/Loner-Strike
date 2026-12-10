@@ -31,6 +31,9 @@ book t gun name=CAL lower from outside
 book t slump name=Spread
 book t last name=NoA gun upper doors
 book t gun name=Webster 3/2 fast upper split
+book t pistol name=Webster pistol 1-3-1 fast upper
+book t gun name=Webster upper rush
+book t gun name=mousesports inner tactic
 book ct order
 book ct pistol name=NoA pistol 3 ramp
 book ct pistol name=CSS pistol
@@ -52,6 +55,10 @@ book ct slump name=NoA 1-3-1
 book ct gun name=JMC 1-1-3 ramp stack
 book ct gun name=fnatic 3 upper 2 ramp
 book ct gun name=Eco middle squeeze
+book ct pistol name=Webster pistol flexible
+book ct gun name=Rival 2 ramp 2 upper outside colt
+book ct gun name=Eco outside squeeze
+book ct gun name=Eco UK lobby flash
 plan t when=pistol often=often src=NoA era=2007 conf=well id=nuke-t1 name=NoA pistol upper
 group 1 job=flank name=Hut flash then heaven
 stop -2600 -900 -414
@@ -1686,3 +1693,506 @@ stop 680 -775 -416 throw=he
 stop 240 -775 -416
 stop -250 -950 -416 do=hold on=contact
 post 240 -950 -408
+plan t when=pistol src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbp-delay ref=GF-37928 name=Webster pistol delayed upper
+group 3 for=bomb name=Out of squeaky after the CT nades
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=30
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+post 600 -1150 -416
+group 2 name=Out of the hut
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=30
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+stop 850 -850 -416
+post 850 -850 -416
+plan t when=pistol src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbp-131 ref=GF-37928 name=Webster pistol 1-3-1 fast upper
+group 3 for=bomb name=Out of the hut for the rafter CT
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+post 850 -850 -416
+group 1 name=#4: delayed ramp vs a radio flank
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=hold until=30
+stop 350 250 -417
+post 150 -300 -416
+group 1 name=#5: USP and flash to the nook
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416 throw=flash
+stop 600 -1150 -416
+post 750 -1600 -416
+plan t when=pistol src=3D era=2005 conf=well id=p5-nuke-3dp ref=GF-29834 name=3D pistol fake ramp, upper
+group 1 job=bait name=Fake ramp rush, hold T mid
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 throw=flash
+stop 350 250 -417 do=hold for=4
+stop 150 -300 -416
+stop -120 -600 -416 do=hold until=40
+post -120 -600 -416
+group 2 name=shaG Method: outside rock
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=35
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+post 750 -1600 -416
+group 2 for=bomb name=Hut flashes, take upper
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -950 -408 do=wait until=35 throw=flash,flash
+stop 680 -775 -416
+post 680 -775 -416
+post 850 -850 -416
+plan t src=mousesports era=2005 conf=well id=p5-nuke-mouz ref=GF-30655 name=mousesports inner tactic
+group 1 name=Outside
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=40
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+post 750 -1600 -416
+group 1 name=Hut
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -950 -408 do=hold until=40
+stop 680 -775 -416
+post 850 -850 -416
+group 3 for=bomb name=Flash the door, mass flashes out of it
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=40 throw=flash
+stop 240 -775 -416 throw=flash,flash,flash
+stop 680 -775 -416
+stop 600 -1150 -416
+post 680 -775 -416
+post 600 -1150 -416
+plan t when=pistol src=mousesports era=2005 conf=well id=p5-nuke-mouzp ref=GF-30655 name=mousesports pistol slow ramp
+group 4 move=walk for=bomb name=Slow ramp
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=wait until=35 throw=flash
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 650 -900 -768
+post 650 -900 -768
+post 450 -650 -768
+group 1 for=lurk name=Lobby flank
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=55
+post -250 -950 -416
+plan t src=WEW era=2005 conf=well id=p5-nuke-wew ref=GF-6171 name=WEW 1-3-1 wait then go
+group 3 for=bomb name=Inside: hit upper
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=45 throw=flash
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+post 850 -850 -416
+group 1 name=Dias: rotator watch
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416 do=hold until=60
+post 150 -300 -416
+group 1 name=Habibi: outside flank
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=60
+post 300 -2100 -416
+plan t often=rarely src=JMC era=2006 conf=well id=p5-nuke-jmc-out ref=GF-33550 name=JMC outside slow
+group 1 name=hostile: outer wall
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=hold until=50
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+post 750 -1600 -416
+group 3 for=bomb name=Red rock, outside hut
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=wait until=50 throw=smoke
+stop 950 -1900 -416 throw=flash
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+post 600 -1150 -416
+post 680 -775 -416
+group 1 for=lurk name=Des1re: lobby flank
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=hold until=70
+post -250 -950 -416
+plan t src=fnatic era=2006 conf=well id=p5-nuke-fnae ref=GF-33376 name=fnatic anti-eco: scout ramp
+group 1 name=dsn: scouts ramp
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop -120 -600 -416
+stop 150 -300 -416
+stop 350 250 -417 do=hold until=30
+post 350 250 -417
+group 2 name=cArn Archi: outside
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416 do=wait until=40
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+post 750 -1600 -416
+group 2 for=bomb name=Group, hit upper
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 do=wait until=40
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+plan t src=GotFrag Webster era=2007 conf=common id=p5-nuke-tbup ref=GF-37928 name=Webster upper rush
+group 1 job=entry name=#1: smoke squeaky, out the hut
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=smoke
+stop 240 -950 -408 throw=flash
+stop 680 -775 -416
+post 850 -850 -416
+group 2 name=#2 #3: flash main and the vent, in
+stop -2600 -900 -414
+stop -1000 -1080 -416
+stop -250 -950 -416
+stop 240 -775 -416 throw=flash,flash
+stop 680 -775 -416
+stop 600 -1150 -416
+post 600 -1150 -416
+group 1 for=bomb name=#4 bomb: flash radio, top of ladder
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -250 -950 -416 throw=flash
+stop 240 -775 -416 throw=flash
+stop 680 -775 -416
+post 680 -775 -416
+group 1 name=#5: outside to the nook
+stop -2700 -650 -416
+stop -1000 -1080 -416
+stop -450 -1700 -416
+stop 300 -2100 -416
+stop 950 -1900 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+post 750 -1600 -416
+plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecoout ref=GF-29671 name=Eco outside squeeze
+group 3 gun=save name=Best spawns: outside, HE close outside
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416
+stop 300 -2100 -416 throw=he
+stop -450 -1700 -416 do=hold on=contact
+post 300 -2100 -416
+group 2 gun=save name=Last two: fake the hut-window HEs
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 throw=he
+stop 240 -775 -416 do=hold on=contact
+post 680 -775 -416
+plan ct often=rarely src=JMC era=2006 conf=well id=p5-nuke-jmc4 ref=GF-33550 name=JMC 4 upper
+group 2 name=Ph33r hanes: enter by main
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 do=hold on=contact
+post 600 -1150 -416
+group 1 name=exodus: flash the hut, drop
+stop 3200 -500 -352
+stop 1060 -950 -88 throw=flash
+stop 850 -850 -416
+stop 680 -775 -416 do=hold on=contact
+post 850 -850 -416
+group 1 name=Des1re: spot outside from the rafters
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+group 1 for=anchor need=1 name=hostile: alone on ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact throw=flash
+post 525 -250 -641
+plan ct when=broke buy=save src=Rival era=2004 conf=well id=p5-nuke-rivaleco ref=GF-5861 name=Rival eco deagle rush
+group 3 gun=save name=Via squeaky
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416
+stop 240 -775 -416
+stop -250 -950 -416 do=hold on=contact
+post -250 -950 -416
+group 1 gun=save name=Via the hut
+stop 3200 -500 -352
+stop 1060 -950 -88
+stop 850 -850 -416
+stop 680 -775 -416
+stop 240 -950 -408
+stop -250 -950 -416 do=hold on=contact
+post 240 -950 -408
+group 1 gun=save name=Via ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416
+stop -120 -600 -416 do=hold on=contact
+post 150 -300 -416
+plan ct src=Rival era=2004 conf=well id=p5-nuke-rivalct ref=GF-5861 name=Rival 2 ramp 2 upper outside colt
+group 2 for=anchor name=masternook hanes: ramp, flashes behind the box
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact throw=flash
+post 525 -250 -641
+group 1 name=exodus: rafters, spot the shed
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+group 1 name=medias: rafters, flash, drop to the boxes
+stop 3200 -500 -352
+stop 1060 -950 -88 throw=flash
+stop 850 -850 -416
+stop 600 -1150 -416 do=hold on=contact
+post 600 -1150 -416
+group 1 name=ph33r: outside colt
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416 throw=flash
+stop 950 -1900 -416 do=hold on=contact throw=he
+post 1100 -1650 -416
+plan ct src=3D era=2005 conf=well id=p5-nuke-3dct ref=GF-29834 name=3D ramp anchor, floating outside
+group 2 for=anchor name=Volcano Rambo: ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416 do=hold until=20 on=contact throw=flash
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 1 name=shaG: outside floater
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+group 1 name=Dominator: inside, spam through squeaky
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416 do=hold on=contact throw=flash
+post 600 -1150 -416
+group 1 name=Method: rafters floating
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+plan ct src=mousesports era=2005 conf=well id=p5-nuke-mouzct ref=GF-30655 name=mousesports 1 ramp
+group 1 for=anchor need=1 name=Roman: solo ramp, flanks fast
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 1 name=Gore: top of the hut
+stop 3200 -500 -352
+stop 1060 -950 -88
+stop 850 -850 -416
+stop 680 -775 -416
+stop 240 -950 -408 do=hold on=contact
+post 680 -775 -416
+group 1 name=Papst: floor from outside, flash primed
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416 do=hold on=contact throw=flash
+post 600 -1150 -416
+group 2 name=Blizzard: above the ladder, outside garage
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+plan ct when=pistol src=mousesports era=2005 conf=well id=p5-nuke-mouzctp ref=GF-30655 name=mousesports pistol 2-1-2
+group 2 name=Outside stack
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+group 2 for=anchor name=Ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 1 name=Rafters on the hut
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+plan ct src=WEW era=2005 conf=well id=p5-nuke-wewct ref=GF-6171 name=WEW 2005 2 ramp 2 upper 1 out
+group 1 name=Wilson: ramp boxes peeking radio
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416 do=hold on=contact
+post 350 250 -417
+group 1 for=anchor name=Habibi: left wall, wall spam
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 2 name=Jout Loh: climb, flash the hut first
+stop 3200 -500 -352
+stop 1060 -950 -88 throw=flash
+stop 850 -850 -416
+stop 680 -775 -416 do=hold on=contact
+post 850 -850 -416
+group 1 name=Dias: outside colt
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+plan ct often=rarely src=fnatic era=2006 conf=well id=p5-nuke-fnct-mix ref=GF-33376 name=fnatic mix 3 outside 2 ramp
+group 2 name=Tentpole Archi: red box
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+group 1 name=cArn: catwalk
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416 do=hold on=contact
+post 750 -1600 -416
+group 1 name=f0rest: lower, waits at the vents
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 638 200 -561
+stop 525 -250 -641
+stop 450 -650 -768 do=hold on=contact
+post 450 -650 -768
+group 1 for=anchor name=dsn: ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+plan ct when=pistol src=fnatic era=2006 conf=well id=p5-nuke-fnct-p ref=GF-33376 name=fnatic pistol concede upper
+group 1 name=Archi: spots from the rafters
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+group 2 for=anchor name=dsn f0rest: ramp boxes
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact
+post 525 -250 -641
+group 2 name=Tentpole cArn: outside crossfire
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact
+post 1100 -1650 -416
+plan ct src=JMC era=2006 conf=well id=p5-nuke-jmcae ref=GF-33550 name=JMC anti-eco 1-2-2
+group 1 name=Out
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 950 -1900 -416 do=hold on=contact throw=he
+post 1100 -1650 -416
+group 2 name=Upper
+stop 3200 -500 -352
+stop 1060 -950 -88
+stop 850 -850 -416
+stop 680 -775 -416 do=hold on=contact throw=he
+post 850 -850 -416
+group 2 for=anchor name=Ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact throw=he
+post 525 -250 -641
+plan ct when=pistol src=GotFrag Webster era=2007 conf=common id=p6-nuke-tbpistol ref=GF-37928 name=Webster pistol flexible
+group 2 for=anchor name=Ramp: one over, one under
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417 do=hold on=contact throw=he
+post 525 -250 -641
+group 2 name=Top of the ladder: squeaky and the hut door
+stop 3200 -500 -352
+stop 1060 -950 -88 do=hold on=contact
+post 1060 -950 -88
+group 1 name=Outside from the spawn boxes
+stop 3200 -500 -352
+stop 1700 -1500 -416 do=hold on=contact
+post 750 -1600 -416
+plan ct when=broke buy=save src=UK era=2007 conf=common id=p6-nuke-ukflash ref=GF-37928 name=Eco UK lobby flash
+group 1 gun=save name=#1: two flashes into the lobby
+stop 3200 -500 -352
+stop 1060 -950 -88
+stop 850 -850 -416
+stop 680 -775 -416 throw=flash,flash
+stop 240 -950 -408
+stop -250 -950 -416 do=hold on=contact
+post 240 -950 -408
+group 2 gun=save name=#2 #4: squeaky into the lobby
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416
+stop 240 -775 -416
+stop -250 -950 -416 do=hold on=contact
+post -250 -950 -416
+group 2 gun=save name=#3 #5: the lobby via ramp
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 350 250 -417
+stop 150 -300 -416
+stop -120 -600 -416 do=hold on=contact
+post 150 -300 -416
