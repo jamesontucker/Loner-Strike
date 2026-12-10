@@ -19,6 +19,8 @@ pub mod wad;
 pub mod wadwrite;
 pub mod texquant; // 2.0: Weapon skins (pictures to 8-bit model textures)
 pub mod decal; // 2.0: Skin Studio stickers (pictures projected onto a model)
+#[cfg(test)]
+mod career_assets_tests; // 2.0: the Career trophy model and sounds load with these readers
 
 use std::fmt;
 
