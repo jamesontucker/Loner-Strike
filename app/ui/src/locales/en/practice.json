@@ -107,7 +107,8 @@
       "jump": "Jump"
     },
     "breaksNote": "A grenades drill on this map breaks it for you at the start of every round and after a reset.",
-    "opensNote": "A grenades drill on this map opens it for you at the start of every round and after a reset.",
+    "opensNote": "A grenades drill on this map opens it for you when you go to this lineup, and again every round.",
+    "shutNote": "A grenades drill on this map makes sure it's shut when you go to this lineup (restarting the round if it's open).",
     "lineup": "Lineup",
     "from": "From",
     "you": "You",

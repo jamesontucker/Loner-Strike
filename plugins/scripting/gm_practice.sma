@@ -50,6 +50,13 @@ native bool:ls_marker_get(ent, const key[], out[], len);
 #define MAX_PLANTS   4
 #define MAX_EVLEN    256
 #define MAX_BREAKS   16
+#define MAX_DOORNEEDS 64
+#define MAX_DOORS     8
+/* a door's state this round (doors a lineup needs open or shut) */
+#define DS_UNKNOWN   -1
+#define DS_SHUT       0
+#define DS_OPEN_T     1
+#define DS_OPEN_CT    2
 
 #define TASK_TICK    7740100
 #define TASK_EV      7740200
@@ -268,35 +275,114 @@ public plugin_end()
 public task_setup()
 {
 	load_drill();
+	/* (a fresh map: every door starts shut) */
+	doors_all(DS_SHUT);
 	apply_drill();
 }
 
 /* breakables a lineup needs broken (drill.ini "break <*N|targetname>"): broken by the brain
    (ls_prac break) at drill start, every round start (they come back each round) and after a reset */
 new g_Breaks[MAX_BREAKS][32], g_NBreaks;
-/* and doors one needs open (drill.ini "open <*N|targetname>", e.g. nuke's lobby door): the same times */
-new bool:g_BreakOpen[MAX_BREAKS];
 
 stock run_breaks()
 {
 	for (new i = 0; i < g_NBreaks; i++)
+		ls_brain_now("ls_prac break %s", g_Breaks[i]);
+}
+
+/* doors a lineup needs open (the T way or the CT way) or shut, per lineup: drill.ini
+   "door <lineup id> open <*N|targetname> t|ct" / "door <lineup id> shut <*N|targetname>" (nuke's
+   lobby door: some lineups need it open from T, one from CT, three shut). The door state follows
+   the current lineup: the one the person last went to (lineup_go: .next/.prev, the menu, "lineup
+   <id>"), else the drill's first. Open: ls_prac open now (the brain holds it open the rest of the
+   round). Shut, or open the other way, while it's open: a round restart (the game closes every
+   door at Restart), then the lineup is applied again and the player put back on it. A lineup
+   with no door line keeps the door as it is. */
+new g_DnLu[MAX_DOORNEEDS], g_DnDoor[MAX_DOORNEEDS], g_DnWant[MAX_DOORNEEDS], g_NDn;
+new g_DoorName[MAX_DOORS][32], g_DoorState[MAX_DOORS], g_NDoors;
+new g_DoorRestartFor;	/* the player a round restart was made for (put back on their lineup after it) */
+
+stock door_slot(const what[])
+{
+	for (new i = 0; i < g_NDoors; i++)
+		if (equal(g_DoorName[i], what))
+			return i;
+	if (g_NDoors >= MAX_DOORS)
+		return -1;
+	copy(g_DoorName[g_NDoors], 31, what);
+	/* (a drill switched mid-map: the door may still be held open from before) */
+	g_DoorState[g_NDoors] = DS_UNKNOWN;
+	return g_NDoors++;
+}
+
+stock doors_all(st)
+{
+	for (new i = 0; i < g_NDoors; i++)
+		g_DoorState[i] = st;
+}
+
+/* the doors lineup l wants, for player id: opens what it can now; true when a round restart was
+   started for it (only with may_restart) */
+stock bool:doors_for(id, l, bool:may_restart)
+{
+	if (!g_NDn || l < 0 || l >= g_NLineups)
+		return false;
+	new lid = g_LuId[l], bool:restart;
+	for (new n = 0; n < g_NDn; n++)
 	{
-		if (g_BreakOpen[i])
-			ls_brain_now("ls_prac open %s", g_Breaks[i]);
+		if (g_DnLu[n] != lid)
+			continue;
+		new d = g_DnDoor[n], want = g_DnWant[n], now = g_DoorState[d];
+		if (now == want)
+			continue;
+		if (want != DS_SHUT && now == DS_SHUT)
+		{
+			ls_brain_now("ls_prac open %s %s", g_DoorName[d], want == DS_OPEN_CT ? "ct" : "t");
+			g_DoorState[d] = want;
+		}
 		else
-			ls_brain_now("ls_prac break %s", g_Breaks[i]);
+			restart = true;
 	}
+	if (restart && may_restart)
+	{
+		g_DoorRestartFor = id;
+		server_cmd("sv_restartround 1");
+		return true;
+	}
+	return false;
+}
+
+/* after a round restart (and at drill start): the current lineup's doors again */
+stock doors_now()
+{
+	if (!g_NDn)
+		return;
+	new id = g_DoorRestartFor;
+	g_DoorRestartFor = 0;
+	if (id && is_user_connected(id) && g_Lineup[id] >= 0 && g_Lineup[id] < g_NLineups)
+	{
+		/* the restart was for this lineup: back on its spot, doors as it wants */
+		lineup_go(id, g_Lineup[id]);
+		return;
+	}
+	id = g_Person;
+	if (id && is_user_connected(id))
+		doors_for(id, g_Lineup[id] >= 0 ? g_Lineup[id] : 0, true);
+	else if (g_NLineups)
+		doors_for(0, 0, false);
 }
 
 public task_breaks()
 {
 	run_breaks();
+	doors_now();
 }
 
 stock reset_drill()
 {
 	g_Loaded = 0;
 	g_NBreaks = 0;
+	g_NDn = g_NDoors = 0;
 	copy(g_DrillId, charsmax(g_DrillId), "grenades");
 	g_DrillName[0] = 0;
 	copy(g_DrillMap, charsmax(g_DrillMap), "*");
@@ -453,10 +539,18 @@ load_drill()
 			read_rules(line);
 		else if (equali(w[0], "site"))
 			g_Site = site_of(w[1]);
-		else if ((equali(w[0], "break") || equali(w[0], "open")) && w[1][0] && g_NBreaks < MAX_BREAKS)
-		{
-			g_BreakOpen[g_NBreaks] = equali(w[0], "open") != 0;
+		else if (equali(w[0], "break") && w[1][0] && g_NBreaks < MAX_BREAKS)
 			copy(g_Breaks[g_NBreaks++], 31, w[1]);
+		else if (equali(w[0], "door") && w[3][0] && g_NDn < MAX_DOORNEEDS)
+		{
+			new d = door_slot(w[3]);
+			if (d >= 0)
+			{
+				new n = g_NDn++;
+				g_DnLu[n] = str_to_num(w[1]);
+				g_DnDoor[n] = d;
+				g_DnWant[n] = equali(w[2], "shut") ? DS_SHUT : equali(w[4], "ct") ? DS_OPEN_CT : DS_OPEN_T;
+			}
 		}
 		else if (equali(w[0], "plan"))
 		{
@@ -697,6 +791,7 @@ apply_drill()
 	else
 		log_amx("[practice] this bot brain has no practice commands (bot_ls_practice): rethrow, paths and placed bots are off");
 	run_breaks();
+	doors_now();
 	/* the brain draws grenade paths in practice; gamemodes' own trail would double them */
 	if (get_cvar_pointer("gm_nadetrail"))
 		set_cvar_num("gm_nadetrail", 0);
@@ -1261,8 +1356,10 @@ stock setup_spot_for(id)
 public ev_new_round()
 {
 	g_RoundAt = get_gametime();
-	/* (the map's breakables are put back as the round restarts: break them again just after) */
-	if (g_NBreaks)
+	/* (the map's breakables are put back and its doors closed as the round restarts: break them
+	   again and set the doors just after) */
+	doors_all(DS_SHUT);
+	if (g_NBreaks || g_NDn)
 	{
 		remove_task(TASK_BREAK);
 		set_task(0.2, "task_breaks", TASK_BREAK);
@@ -1368,6 +1465,8 @@ public ev_round_start()
 {
 	g_RoundDone = 0;
 	run_breaks();
+	if (!task_exists(TASK_BREAK))
+		doors_now();
 	/* an execute's dry run: the other side stands still, knives out (Career's dry run) */
 	if (g_KindNow == DK_EXECUTE && g_RuDryRun)
 		for (new b = 1; b <= 32; b++)
@@ -2300,6 +2399,7 @@ stock do_action(id, const what[])
 		{
 			reset_all();
 			run_breaks();
+			doors_for(id, g_Lineup[id], true);
 		}
 		if (g_KindNow == DK_TARGETS)
 			targets_stop(id, false);
@@ -2645,6 +2745,9 @@ stock lineup_goto_id(id, lid)
 stock lineup_go(id, l)
 {
 	g_Lineup[id] = l;
+	/* its doors first (a restart puts the player back here after: doors_now) */
+	if (doors_for(id, l, true))
+		return;
 	if (brain_has() && is_user_alive(id))
 	{
 		ls_brain_now("ls_prac goto %d %d", id, g_LuId[l]);

@@ -229,7 +229,8 @@ function Detail({ l, map }: { l: Lineup; map: string }) {
       </div>
       {l.tag && <span className="prac-tag">{l.tag}</span>}
       {!!l.breaks?.length && <p className="muted small-note prac-breaks">{t("lineups.breaksNote")}</p>}
-      {!!l.opens?.length && <p className="muted small-note prac-breaks">{t("lineups.opensNote")}</p>}
+      {l.doors?.some((d) => d.state === "open") && <p className="muted small-note prac-breaks">{t("lineups.opensNote")}</p>}
+      {l.doors?.some((d) => d.state === "shut") && <p className="muted small-note prac-breaks">{t("lineups.shutNote")}</p>}
       <dl>
         <dt>{t("lineups.stand")}</dt>
         <dd>

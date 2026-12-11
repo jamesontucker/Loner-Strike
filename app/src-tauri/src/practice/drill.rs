@@ -352,16 +352,20 @@ impl Drill {
                 if b.name.is_empty() { String::new() } else { format!(" name=\"{}\"", text(&b.name, 30)) },
             );
         }
-        // grenades: the breakables the map's lineups need broken (gm_practice breaks them at drill
-        // start, every round start and after a reset), whichever lineups this drill cycles
+        let want: Vec<&super::lineups::Lineup> = if self.lineups.is_empty() { lineups.iter().collect() } else { lineups.iter().filter(|l| self.lineups.contains(&l.id)).collect() };
         if self.kind == "grenades" {
-            let breaks = super::lineups::break_targets(lineups).into_iter().map(|b| ("break", b));
-            let opens = super::lineups::open_targets(lineups).into_iter().map(|b| ("open", b));
-            for (verb, b) in breaks.chain(opens).filter(|(_, b)| super::lineups::valid_break(b)).take(16) {
-                o += &format!("{verb} {b}\n");
+            // the breakables the map's lineups need broken (gm_practice breaks them at drill start,
+            // every round start and after a reset), whichever lineups this drill cycles
+            for b in super::lineups::break_targets(lineups).iter().filter(|b| super::lineups::valid_break(b)).take(16) {
+                o += &format!("break {b}\n");
+            }
+            // doors, per lineup, for the lineups it cycles: gm_practice opens or shuts them as you
+            // go to that lineup (nuke's lobby door is open for some, shut for others)
+            for line in super::lineups::door_lines(&want[..want.len().min(160)]).into_iter().take(64) {
+                o += &line;
+                o.push('\n');
             }
         }
-        let want: Vec<&super::lineups::Lineup> = if self.lineups.is_empty() { lineups.iter().collect() } else { lineups.iter().filter(|l| self.lineups.contains(&l.id)).collect() };
         for l in want.iter().take(160) {
             o += &format!(
                 "lineup {} {} {} r={} src={} n={} tip=\"{}\" name=\"{}\"\n",
@@ -528,11 +532,29 @@ mod tests {
         d.kind = "prefire".into();
         assert!(!d.to_ini(&lineups).contains("\nbreak "), "only grenades drills break things");
         assert!(!Drill { kind: "grenades".into(), ..d.clone() }.to_ini(&[lu(1, &[])]).contains("\nbreak "));
-        // doors to open go the same way (nuke's lobby door)
-        let door = super::super::lineups::Lineup { id: 5000, opens: vec!["*60".into()], ..lu(5000, &[]) };
-        let g = Drill { kind: "grenades".into(), ..d.clone() };
-        let ini = g.to_ini(&[door.clone(), lu(5001, &["*29"]), door]);
-        assert!(ini.contains("\nbreak *29\nopen *60\n") && ini.matches("\nopen ").count() == 1, "{ini}");
+    }
+
+    #[test]
+    fn grenades_ini_sets_doors_per_lineup() {
+        use super::super::lineups::{Door, Lineup};
+        let door = |what: &str, state: &str, side: &str| Door { what: what.into(), state: state.into(), side: side.into() };
+        let lu = |id: u32, doors: Vec<Door>| Lineup { id, kind: "smoke".into(), how: "run".into(), doors, ..Default::default() };
+        let lineups = [lu(5000, vec![door("*60", "open", "t")]), lu(5001, vec![door("*60", "open", "ct")]), lu(5002, vec![door("*60", "shut", "")]), lu(5003, vec![])];
+        let mut d = Drill { id: "g".into(), name: "g".into(), kind: "grenades".into(), map: "de_nuke".into(), ..Default::default() };
+        d.check().unwrap();
+        // every lineup cycled: a line each for the ones with a door, no global open
+        let ini = d.to_ini(&lineups);
+        assert!(ini.contains("\ndoor 5000 open *60 t\ndoor 5001 open *60 ct\ndoor 5002 shut *60\n"), "{ini}");
+        assert_eq!(ini.matches("\ndoor ").count(), 3, "{ini}");
+        assert!(!ini.contains("\nopen "), "no global open lines: {ini}");
+        // only the lineups the drill cycles
+        d.lineups = vec![5001, 5003];
+        let ini = d.to_ini(&lineups);
+        assert_eq!(ini.matches("\ndoor ").count(), 1, "{ini}");
+        assert!(ini.contains("\ndoor 5001 open *60 ct\n") && !ini.contains("door 5000") && !ini.contains("door 5002"), "{ini}");
+        // not a grenades drill: no doors
+        d.kind = "prefire".into();
+        assert!(!d.to_ini(&lineups).contains("\ndoor "));
     }
 
     #[test]

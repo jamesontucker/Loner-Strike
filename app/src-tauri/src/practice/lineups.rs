@@ -61,8 +61,21 @@ pub struct Lineup {
     /// breakables the throw needs broken first (`needs=break:<*N|targetname>[;...]`): brush
     /// models (`*12`) or targetnames
     pub breaks: Vec<String>,
-    /// doors the throw needs open first (`needs=open:<*N|targetname>`, e.g. nuke's lobby door)
-    pub opens: Vec<String>,
+    /// doors the throw needs open (the T way or the CT way) or shut (`needs=open:<what>`,
+    /// `open:<what>:ct`, `shut:<what>`; nuke's lobby door): per lineup, set as you go to it
+    pub doors: Vec<Door>,
+}
+
+/// A door one lineup needs in a state: open from the T side or the CT side, or shut
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+#[serde(default)]
+pub struct Door {
+    /// a brush model (`*60`) or a targetname
+    pub what: String,
+    /// open | shut
+    pub state: String,
+    /// open: t (the default) or ct, the spawn side it opens from; shut: ""
+    pub side: String,
 }
 
 /// A breakable a lineup can name: a brush model (`*12`) or a targetname
@@ -96,9 +109,42 @@ pub fn break_targets(lineups: &[Lineup]) -> Vec<String> {
     targets(lineups.iter().flat_map(|l| l.breaks.iter()))
 }
 
-/// The distinct doors a set of lineups needs open, in their order (for drill.ini)
-pub fn open_targets(lineups: &[Lineup]) -> Vec<String> {
-    targets(lineups.iter().flat_map(|l| l.opens.iter()))
+/// `needs=open:*60;open:door2:ct;shut:*61;break:*12` -> the doors (break: and bad names left
+/// out; one entry per door, the first wins)
+pub fn parse_doors(v: &str) -> Vec<Door> {
+    let mut out: Vec<Door> = vec![];
+    for n in v.split(';') {
+        let n = n.trim();
+        let door = if let Some(rest) = n.strip_prefix("open:") {
+            let (what, side) = match rest.rsplit_once(':') {
+                Some((w, s)) if s == "t" || s == "ct" => (w, s),
+                _ => (rest, "t"),
+            };
+            Door { what: what.into(), state: "open".into(), side: side.into() }
+        } else if let Some(what) = n.strip_prefix("shut:") {
+            Door { what: what.into(), state: "shut".into(), side: String::new() }
+        } else {
+            continue;
+        };
+        if valid_break(&door.what) && !out.iter().any(|d| d.what == door.what) {
+            out.push(door);
+        }
+    }
+    out
+}
+
+/// drill.ini's door lines for the lineups a drill cycles: `door <id> open <what> t|ct` or
+/// `door <id> shut <what>` (gm_practice sets the door as you go to that lineup)
+pub fn door_lines(lineups: &[&Lineup]) -> Vec<String> {
+    lineups
+        .iter()
+        .flat_map(|l| {
+            l.doors.iter().filter(|d| valid_break(&d.what)).map(move |d| match d.state.as_str() {
+                "shut" => format!("door {} shut {}", l.id, d.what),
+                _ => format!("door {} open {} {}", l.id, d.what, if d.side == "ct" { "ct" } else { "t" }),
+            })
+        })
+        .collect()
 }
 
 fn targets<'a>(it: impl Iterator<Item = &'a String>) -> Vec<String> {
@@ -163,7 +209,7 @@ fn from_throw(map: &str, t: &format::Throw, source: &str) -> Option<Lineup> {
         record: Record { best: -1, ..Default::default() },
         tag: o.get("tag").map(|x| x.replace('_', " ").chars().filter(|c| !c.is_control()).take(60).collect()).unwrap_or_default(),
         breaks: o.get("needs").map(|x| parse_needs(x)).unwrap_or_default(),
-        opens: o.get("needs").map(|x| parse_needs_of(x, "open:")).unwrap_or_default(),
+        doors: o.get("needs").map(|x| parse_doors(x)).unwrap_or_default(),
     })
 }
 
@@ -336,12 +382,18 @@ mod tests {
         assert!(valid_break("*12") && valid_break("vent_grate-1"));
         assert!(!valid_break("*") && !valid_break("*1a") && !valid_break("a b") && !valid_break("x;y") && !valid_break(""));
         assert_eq!(parse_needs("break:*3; break:*3 ;nav:x"), vec!["*3".to_string()]);
-        assert_eq!(parse_needs_of("open:*60;break:*3;open:bad/x;open:*60", "open:"), vec!["*60".to_string()]);
-        let text = "lsp 1\nthrow id=5000 kind=smoke at=1,2,3 view=0,0 vel=1,2,3 land=4,5,6 how=run tag=needs_the_lobby_door_open needs=open:*60 lib=era name=Lobby smoke\n";
+        let door = |what: &str, state: &str, side: &str| Door { what: what.into(), state: state.into(), side: side.into() };
+        assert_eq!(parse_doors("open:*60;break:*3;open:bad/x;open:*60:ct;shut:x"), vec![door("*60", "open", "t"), door("x", "shut", "")]);
+        assert_eq!(parse_doors("open:*60:ct"), vec![door("*60", "open", "ct")]);
+        assert_eq!(parse_doors("shut:*60;open:*60"), vec![door("*60", "shut", "")]);
+        assert!(parse_doors("open:*60:sideways").is_empty(), "*60:sideways isn't a door name");
+        let text = "lsp 1\nthrow id=5000 kind=smoke at=1,2,3 view=0,0 vel=1,2,3 land=4,5,6 how=run tag=needs_the_lobby_door_open needs=break:*52;open:*60:ct lib=era name=Lobby smoke\n";
         let (t, _) = format::parse(text).unwrap();
         let l = from_throw("de_nuke", &t.throws[0], "era").unwrap();
-        assert_eq!((l.opens.clone(), l.breaks.len()), (vec!["*60".to_string()], 0));
-        assert_eq!(open_targets(&[l.clone(), l]), vec!["*60".to_string()]);
+        assert_eq!(l.doors, vec![door("*60", "open", "ct")]);
+        assert_eq!(l.breaks, vec!["*52".to_string()]);
+        let shut = Lineup { id: 5001, doors: vec![door("*60", "shut", "")], ..Default::default() };
+        assert_eq!(door_lines(&[&l, &shut]), vec!["door 5000 open *60 ct".to_string(), "door 5001 shut *60".to_string()]);
     }
 
     #[test]

@@ -54,8 +54,8 @@ const TRENDS = [
   { week: week - 2, active_minutes: 12, kills: 60, hs_pct: 33, throws: 0, landed_pct: 0, sessions: 1 },
 ];
 
-const lu = (id: number, kind: string, how: string, name: string, from: string, to: string, side: string, source: string, at: number[], land: number[], n = 0, rec = { tries: 0, landed: 0, best: -1 }, used_by: string[] = [], tag = "", breaks: string[] = []) => ({
-  id, map: "de_dust2", kind, how, name, tip: "", at: [...at, 0], view: [-20, 90], land: [...land, 0], r: 48, n, from, to, side, source, exact: true, used_by, record: rec, tag, breaks,
+const lu = (id: number, kind: string, how: string, name: string, from: string, to: string, side: string, source: string, at: number[], land: number[], n = 0, rec = { tries: 0, landed: 0, best: -1 }, used_by: string[] = [], tag = "", breaks: string[] = [], doors: { what: string; state: string; side: string }[] = []) => ({
+  id, map: "de_dust2", kind, how, name, tip: "", at: [...at, 0], view: [-20, 90], land: [...land, 0], r: 48, n, from, to, side, source, exact: true, used_by, record: rec, tag, breaks, doors,
 });
 const LINEUPS = [
   lu(5001, "smoke", "jump", "Mid doors smoke", "T spawn", "mid doors", "t", "era", [-250, -650], [-380, 1700], 560, { tries: 5, landed: 3, best: 18 }),
@@ -68,6 +68,8 @@ const LINEUPS = [
   lu(5008, "flash", "run", "Window pop flash", "Mid", "B window", "t", "era", [-600, 1300], [-1300, 2100], 133, undefined, [], "needs the window broken", ["b_window"]),
   lu(5009, "he", "run", "Long corner HE", "Long doors", "A long corner", "t", "era", [700, 500], [1250, 1400], 402),
   lu(5010, "smoke", "run", "CT smoke from short", "Catwalk", "CT spawn", "t", "era", [200, 1300], [500, 2300], 288),
+  lu(5011, "flash", "run", "Lobby pop flash", "Lobby", "squeaky", "t", "era", [-300, -300], [-100, 300], 91, undefined, [], "needs the lobby door open", [], [{ what: "*60", state: "open", side: "t" }]),
+  lu(5012, "smoke", "stand", "Lobby smoke over the door", "Lobby", "ramp", "t", "era", [-200, -400], [300, 200], 47, undefined, [], "needs the lobby door shut", [], [{ what: "*60", state: "shut", side: "" }]),
   lu(7, "smoke", "jump", "My xbox smoke", "T ramp", "xbox", "t", "mine", [100, 450], [-180, 950], 0, { tries: 6, landed: 4, best: 9 }),
 ];
 
