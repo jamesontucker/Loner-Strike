@@ -1,5 +1,5 @@
 // 2.0's sidebar (hubs.ts, HubNav.tsx): six hubs, the one you're in unfolded, each reopening its
-// last page, ⌘1-⌘6, Jump to (⌘K / Ctrl+K), the one-time "the menu moved" note, cross-links and
+// last page, ⌘1-⌘6, Jump to (⌘K / Ctrl+K), cross-links and
 // the phone's More sheet. The app's own page with every request faked (app-fakes.ts):
 //   npx playwright test -c tests/bots.config.ts nav-hubs
 // LS_SHOTS=<folder> also saves pictures of the sidebar.
@@ -173,32 +173,6 @@ test("a single-page hub that's open (Career) takes only its row", async ({ page 
   const c = await hub(page, "Career").boundingBox();
   const p = await hub(page, "Play").boundingBox();
   expect(p!.y - (c!.y + c!.height)).toBeLessThan(12);
-});
-
-test("the one-time note for 1.1 users: shown once, gone after Got it", async ({ page }) => {
-  // (a 1.1 app left ls.section behind)
-  await open(page, { section: "play", movedNote: true, answers: { "/api/career": career } });
-  const note = side(page).locator(".moved-note");
-  await expect(note).toContainText("The menu moved");
-  await shot(page, "moved-note");
-  await note.getByRole("button", { name: "Got it" }).click();
-  await expect(note).toHaveCount(0);
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Start a game" })).toBeVisible();
-  await expect(note).toHaveCount(0);
-});
-
-test("a first run has no moved note", async ({ page }) => {
-  await page.addInitScript(() => {
-    // (nothing from 1.1: the note is decided before the app writes anything)
-    if (!sessionStorage.getItem("cleared")) {
-      localStorage.clear();
-      sessionStorage.setItem("cleared", "1");
-    }
-  });
-  await page.goto("/");
-  await page.route((u) => u.pathname.startsWith("/api/"), (r) => r.fulfill({ json: {} }));
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("ls.navMoved"))).toBe("done");
 });
 
 test("cross-links: Bots ↔ Bot people, Test in Play, Back to", async ({ page }) => {

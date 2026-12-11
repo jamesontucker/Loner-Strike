@@ -227,33 +227,6 @@ export function crossGo(to: string, ask: Ask | null, from?: Partial<Origin>) {
   return openPage(to, ask, { from: { key: fromKey, label: from?.label ?? pageOf(fromKey.split("@")[0])?.label() ?? "" } });
 }
 
-// ---- the one-time "the menu moved" note (people who used 1.1's long list) ----------------
-
-const MOVED = "ls.navMoved";
-function movedState(): "show" | "done" {
-  try {
-    const v = localStorage.getItem(MOVED);
-    if (v) return v === "show" ? "show" : "done";
-    // a 1.1 app leaves these behind; a first run has none of them
-    const was = ["ls.section", "ls.toolsOpen", "ls.serversOpen"].some((k) => localStorage.getItem(k) !== null);
-    localStorage.setItem(MOVED, was ? "show" : "done");
-    return was ? "show" : "done";
-  } catch {
-    return "done";
-  }
-}
-export const useMovedNote = create<{ show: boolean; done: () => void }>((set) => ({
-  show: movedState() === "show",
-  done: () => {
-    try {
-      localStorage.setItem(MOVED, "done");
-    } catch {
-      // storage off
-    }
-    set({ show: false });
-  },
-}));
-
 // ---- Jump to ------------------------------------------------------------------------------
 
 /** Lowercase words for matching a page: its name, its hub, its one line and a few other words

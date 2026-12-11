@@ -278,11 +278,6 @@
     "yourgame": "my game own local host people",
     "ofYourGame": "{{page}} (your game)"
   },
-  "moved": {
-    "title": "The menu moved",
-    "text": "Pages are now in six groups: Career, Play, Host, Create, Library and Community. Press <kbd>{{key}}</kbd> to jump to any page.",
-    "ok": "Got it"
-  },
   "backTo": "Back to {{page}}",
   "crossLink": {
     "testInPlay": "Test in Play",
