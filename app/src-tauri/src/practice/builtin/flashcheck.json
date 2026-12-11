@@ -31,7 +31,8 @@
   "rules": {
     "score": "landed",
     "humans": "t",
-    "fight": 0
+    "fight": 0,
+    "bots": -1
   },
   "bots": [],
   "spawns": [],

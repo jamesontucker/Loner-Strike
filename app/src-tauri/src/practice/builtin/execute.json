@@ -10,7 +10,8 @@
   },
   "rules": {
     "score": "rounds",
-    "rounds": 0
+    "rounds": 0,
+    "bots": -1
   },
   "bots": [],
   "spawns": [],

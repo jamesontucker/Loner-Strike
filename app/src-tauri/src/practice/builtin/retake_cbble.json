@@ -15,7 +15,8 @@
     "ct": 3,
     "t": 2,
     "pistol_every": 5,
-    "rounds": 0
+    "rounds": 0,
+    "bots": -1
   },
   "bots": [
     {
