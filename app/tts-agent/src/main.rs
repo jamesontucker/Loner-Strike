@@ -20,9 +20,20 @@
 //! answered
 //!     OK <tab> base64 of the .lsv        or        ERR <tab> why
 //! With no --port it reads requests from stdin and answers on stdout (tests). "PING" answers "OK<tab>pong".
+//! "TEST" in place of "SAY" is the same request with up to 30 s to make the line (the app's speed test:
+//! a slow machine's real time, not --wait's cut-off).
+//!
+//! Two small helpers for the app's speed test on a Linux server (botvoice/linux.rs), no model loaded:
+//!   ls-tts --measure <port> <voice>     asks a running ls-tts for the test lines (TEST), and meanwhile
+//!                                       keeps a game-like frame loop (300 a second, a little work each)
+//!                                       to see whether making lines slows a game's frames here:
+//!                                       "@@LINE <ms> ok|err" for each, then "@@MS <median>" and
+//!                                       "@@FRAMES <p99 alone> <p99 while making lines> <mean alone> <mean while>" (ms)
+//!   ls-tts --version                    "ls-tts <version>"
 
 mod lines;
 mod lsv;
+mod probe;
 mod qt;
 
 use std::collections::HashMap;
@@ -127,9 +138,11 @@ impl Speaker {
             return ("OK\tpong".into(), String::new());
         }
         let f: Vec<&str> = asked.splitn(4, '\t').collect();
-        if f.len() < 4 || f[0] != "SAY" {
+        if f.len() < 4 || (f[0] != "SAY" && f[0] != "TEST") {
             return ("ERR\tbad request".into(), "bad request".into());
         }
+        // (the speed test: the line's real time, however long, up to 30 s)
+        let wait = if f[0] == "TEST" { Duration::from_secs(30) } else { wait };
         let Some(v) = self.voices.get(f[1]) else {
             return ("ERR\tno such voice".into(), format!("no voice {}", f[1]));
         };
@@ -207,6 +220,15 @@ fn pick_device(want: &str) -> Option<String> {
 }
 
 fn main() {
+    let raw: Vec<String> = std::env::args().skip(1).collect();
+    if raw.first().map(String::as_str) == Some("--version") {
+        println!("ls-tts {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
+    if raw.first().map(String::as_str) == Some("--measure") {
+        let (Some(port), Some(voice)) = (raw.get(1).and_then(|p| p.parse::<u16>().ok()), raw.get(2)) else { usage("--measure <port> <voice>") };
+        std::process::exit(probe::measure(port, voice));
+    }
     let a = args();
     let voices = load_voices(&a.voices);
     if voices.is_empty() {
@@ -240,9 +262,11 @@ fn main() {
     };
     let sp = Arc::new(Speaker { model, voices, takes: a.takes, busy: Mutex::new(()) });
     // (the first lines load every weight onto the device and build the graphics card's programs for
-    // short, middling and long lines: a card's first real line took 4.9 s without it, then 0.5 s)
+    // short, middling and long lines: a card's first real line took 4.9 s without it, then 0.5 s; the
+    // processor has no programs to build: one short line pages its weights in)
     if let Some(first) = sp.voices.keys().min().cloned() {
-        for l in ["okay.", "they are all rushing b, help me out", "i need to eat something, brb after this round, that guy has been camping all game"] {
+        let warm: &[&str] = if on_card { &["okay.", "they are all rushing b, help me out", "i need to eat something, brb after this round, that guy has been camping all game"] } else { &["okay."] };
+        for l in warm {
             let _ = sp.answer(&format!("SAY\t{first}\tEnglish\t{l}"), Instant::now(), Duration::from_secs(60));
         }
     }
