@@ -104,6 +104,35 @@ pub(crate) enum Sound {
     Pcm16k(Vec<f32>),
 }
 
+/// Whether its server is still there, by the plugin's answers (status.txt fresh), looked at every()
+#[derive(Default)]
+struct ServerWatch {
+    /// looks in a row without an answer
+    unanswered: u32,
+    /// the server answered since it started
+    answered_once: bool,
+}
+
+impl ServerWatch {
+    fn every(&self) -> Duration {
+        Duration::from_secs(if self.unanswered > 0 && self.answered_once { 10 } else { 30 })
+    }
+
+    /// One look: Some(why) once it's time to go.
+    fn look(&mut self, answered: bool) -> Option<&'static str> {
+        if answered {
+            self.unanswered = 0;
+            self.answered_once = true;
+            return None;
+        }
+        self.unanswered += 1;
+        if self.answered_once && self.unanswered >= 2 {
+            return Some("the server is gone (its plugin stopped answering)");
+        }
+        (self.unanswered >= 6).then_some("the server hasn't answered for 3 minutes")
+    }
+}
+
 fn main() {
     let v: Vec<String> = std::env::args().collect();
     match v.get(1).map(String::as_str) {
@@ -138,8 +167,13 @@ fn main() {
 
     let console = game::Game::beside(std::path::Path::new(&a.rcon_password_file));
     let mut told = Instant::now() - Duration::from_secs(3600);
-    // (its server gone for a few minutes, and no app to stop it: a crash, or the server ended by hand)
-    let mut unanswered = 0;
+    // It lives and dies with its server, not with the app: a server kept running when the app quits
+    // keeps its voice. The app stops it with its server; when the app isn't there (closed, crashed) and
+    // the server ends, it goes by itself. Once the server has answered: when the plugin's status.txt is
+    // stale (60 s; it's written every 10 s, so a map change never gets there) twice in a row, 10 s
+    // apart: 70-100 s after the server ends. A server that never answered (still starting, or older
+    // plugins) gets three minutes, as before.
+    let mut watch = ServerWatch::default();
     let mut talking: HashMap<u32, Talk> = HashMap::new();
     // (who has been heard at all: said once each, so the log shows voice is arriving)
     let mut heard_from: HashSet<u32> = HashSet::new();
@@ -147,23 +181,22 @@ fn main() {
     println!("ls-voice: listening on 127.0.0.1:{} for the server on port {}", a.feed, a.rcon_port);
     loop {
         // (the server is told where to send, and again now and then: after a restart it has forgotten)
-        if told.elapsed() > Duration::from_secs(30) {
+        if told.elapsed() > watch.every() {
             // (the plugin's status.txt, fresh, says the server is up and how the feed is set)
             let sent = console.send(&format!("feed {}", a.feed));
             if sent && console.status().is_some() {
-                if unanswered > 0 || console.feed() != Some(a.feed as i64) {
+                if watch.unanswered > 0 || console.feed() != Some(a.feed as i64) {
                     println!("ls-voice: the server answers; voice feed {}", console.feed().map(|f| f.to_string()).unwrap_or_else(|| "not set yet".into()));
                 }
-                unanswered = 0;
+                watch.look(true);
             } else {
-                if unanswered == 0 && sent {
+                if watch.unanswered == 0 && sent {
                     println!("ls-voice: the game isn't answering through its files: the server is starting or stopped, or its \
                               Loner-Strike plugins are older than this (gm_extras with the lsvoice channel). Update the server's files.");
                 }
                 console.sweep();
-                unanswered += 1;
-                if unanswered >= 6 {
-                    println!("ls-voice: the server hasn't answered for 3 minutes; stopping");
+                if let Some(why) = watch.look(false) {
+                    println!("ls-voice: {why}; stopping");
                     std::process::exit(0);
                 }
             }
@@ -451,4 +484,41 @@ fn write_wav(path: &std::path::Path, s: &[i16], rate: u32) -> std::io::Result<()
         f.write_all(&x.to_le_bytes())?;
     }
     f.flush()
+}
+
+#[cfg(test)]
+mod server_watch_tests {
+    use super::ServerWatch;
+    use std::time::Duration;
+
+    #[test]
+    fn a_server_that_answered_and_went_ends_it_within_two_looks() {
+        let mut w = ServerWatch::default();
+        assert_eq!(w.every(), Duration::from_secs(30));
+        assert!(w.look(true).is_none());
+        // (one look without an answer: a stale status.txt, looked at again 10 s later)
+        assert!(w.look(false).is_none());
+        assert_eq!(w.every(), Duration::from_secs(10));
+        assert!(w.look(false).is_some());
+    }
+
+    #[test]
+    fn one_missed_look_then_an_answer_keeps_it() {
+        let mut w = ServerWatch::default();
+        w.look(true);
+        assert!(w.look(false).is_none());
+        assert!(w.look(true).is_none());
+        assert_eq!(w.every(), Duration::from_secs(30));
+        assert!(w.look(false).is_none());
+    }
+
+    #[test]
+    fn a_server_that_never_answered_gets_three_minutes() {
+        let mut w = ServerWatch::default();
+        for _ in 0..5 {
+            assert!(w.look(false).is_none());
+            assert_eq!(w.every(), Duration::from_secs(30));
+        }
+        assert!(w.look(false).is_some());
+    }
 }
