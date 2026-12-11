@@ -51,6 +51,7 @@ export default function PracticeTab({ view, setView, openTab }: TabProps) {
   const booked = scrims[0];
   const practiceOn = upcoming.find((n) => n.practice);
   const [kind, setKind] = useState<Kind>(booked ? "scrim" : "dryrun");
+  const [findOpen, setFindOpen] = useState(false);
   const [style, setStyle] = useState(view.styles?.includes("rival") ? "rival" : view.styles?.[0] ?? "plain");
   const [drill, setDrill] = useState<string[]>([]);
   // the night's day as the Week tab shows it (own pace: the in-world week's calendar)
@@ -95,11 +96,22 @@ export default function PracticeTab({ view, setView, openTab }: TabProps) {
     <div className="stack pr">
       <section className="pr-hdr">
         <h2>{t("practice.title")}</h2>
-        <p className="lg-dim">
-          {t("practice2.headA", { day: day(booked) })} <abbr className="pr-term" title={t("practice2.scrimTerm")}>{t("practice2.scrim")}</abbr> {t("practice2.headB")}{" "}
-          <b>1</b> {t("practice2.step1")} <b>2</b> {t("practice2.step2")} <b>3</b> {t("practice2.step3")} {t("practice2.headC")}
-        </p>
+        {/* (careerux: the steps' rules behind "How it works") */}
+        <details className="pr-how">
+          <summary>{t("practice2.howItWorks")}</summary>
+          <p className="lg-dim">
+            {t("practice2.headA", { day: day(booked) })} <abbr className="pr-term" title={t("practice2.scrimTerm")}>{t("practice2.scrim")}</abbr> {t("practice2.headB")}{" "}
+            <b>1</b> {t("practice2.step1")} <b>2</b> {t("practice2.step2")} <b>3</b> {t("practice2.step3")} {t("practice2.headC")}
+          </p>
+        </details>
       </section>
+      {/* (a scrim already booked: #find-a-scrim is one line; open it to post or look at offers) */}
+      {booked && !findOpen ? (
+        <p className="lg-box pr-booked">
+          <span>{t("practice2.bookedLine", { clan: name(booked.vs), day: day(booked) })}</span>
+          <button type="button" className="link inline" onClick={() => setFindOpen(true)}>{t("practice2.openFind")}</button>
+        </p>
+      ) : (
       <div className="pr-top">
         <FindScrim view={view} setView={setView} booked={booked} map={map} day={day(booked)} />
         <section className="lg-box pr-offs">
@@ -111,6 +123,7 @@ export default function PracticeTab({ view, setView, openTab }: TabProps) {
           {!scrims.length && !practiceOn && <p className="lg-dim">{t("practice2.noOffers")}</p>}
         </section>
       </div>
+      )}
       <div className="pr-under">
         <section className="lg-box pr-setup">
           <h2 className="lg-h2">{t("practice2.setup")}</h2>
@@ -118,7 +131,7 @@ export default function PracticeTab({ view, setView, openTab }: TabProps) {
             {(["dryrun", "scrim", "spar"] as Kind[]).map((x) => (
               <button key={x} type="button" role="radio" aria-checked={kind === x} className="pr-opt" disabled={x === "scrim" && !booked} onClick={() => setKind(x)}>
                 <b>{t(`practice2.kinds.${x}.name`)}</b>
-                <span>{x === "scrim" ? (booked ? t("practice2.kinds.scrim.booked", { clan: name(booked.vs), day: day(booked), rounds: booked.maxrounds }) : t("practice2.kinds.scrim.none")) : t(`practice2.kinds.${x}.text`)}</span>
+                <span>{x === "scrim" ? (booked ? t("practice2.kinds.scrim.booked", { clan: name(booked.vs), day: day(booked), rounds: booked.maxrounds }) : t("practice2.kinds.scrim.noneWhy")) : t(`practice2.kinds.${x}.text`)}</span>
               </button>
             ))}
           </div>

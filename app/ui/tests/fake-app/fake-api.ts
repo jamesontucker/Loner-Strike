@@ -272,6 +272,10 @@ export function resetFake() {
 const career = fixture("more-full");
 // (careerux: the careers list with the half-season career first, the others behind it)
 const careerNew = fixture("fresh");
+// (careerux: the week-1 career gets the guide's step 2, someone waiting in the Locker room, and the
+// Browser: the same Living world data as the other career, with an empty site and forum)
+careerNew.career.events = [{ id: "strat", who: "nap", chan: "#clan", night: "scrim1", args: {}, answer: null }];
+careerNew.waiting = 1;
 // (careerux: a lived-in Browser and League for the preview: the forum's threads, fragwire.net's
 // headlines and the rivalries from career-more-league.spec)
 {
@@ -291,6 +295,11 @@ const careerNew = fixture("fresh");
   set("ns", { heat: 84, active: true, label: "grudge", w: 1, l: 3, streak: -2, why: ["more.rivalry.why.assigned", "more.rivalry.why.closeLoss", "more.rivalry.why.claim"], moments: [{ key: "more.rivalry.moment.won", args: { us: 13, them: 11, map: "de_dust2", best: "Leek" }, year: 2003, season: "fall", week: 3 }] });
   set("cad", { heat: 45, active: true, label: "derby" });
 }
+careerNew.more = structuredClone(career.more);
+careerNew.more.site.posts = [];
+careerNew.more.site.forum = [];
+careerNew.more.site.news = [];
+careerNew.more.cups = { ...careerNew.more.cups, cup: null, history: [], wins: 0 };
 const careerList = (() => {
   const l = fixture("list");
   // the half-season career first (week 5), then the same clan's brand-new career (week 1: the
@@ -319,7 +328,15 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
   if (path.startsWith("/api/career/") && path.endsWith("/coop")) return post ? { ok: true } : coopHost;
   if (path.startsWith("/api/career/")) {
     if (path.includes("/site-file/") || path.includes("/crest")) return { ok: true };
-    if (path.startsWith(`/api/career/${careerNew.career.id}`)) return structuredClone(careerNew);
+    if (path.startsWith(`/api/career/${careerNew.career.id}`)) {
+      // (answering the Locker room: the message is answered, nobody waits)
+      if (post && path.endsWith("/answer")) {
+        const ev = careerNew.career.events[Number((body as { event?: number })?.event ?? 0)];
+        if (ev) ev.answer = Number((body as { choice?: number })?.choice ?? 0);
+        careerNew.waiting = careerNew.career.events.filter((e: { answer: unknown }) => e.answer == null).length;
+      }
+      return structuredClone(careerNew);
+    }
     return structuredClone(career);
   }
   switch (path) {

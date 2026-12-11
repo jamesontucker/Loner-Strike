@@ -27,3 +27,52 @@
 .ls-browser [data-only="news"] .lg-g21 > .lg-web { display: none; }
 .ls-browser-sheet { width: min(1180px, 96vw); max-height: 92vh; overflow: auto; }
 .ls-browser-sheet-head { margin-bottom: 8px; }
+/* the window's _ □ × are a picture of 2004, not buttons */
+@media (max-width: 600px) { .ls-browser .ie-title i { display: none; } }
+/* pages as tall as they are (no dead navy under a short forum) */
+.ls-browser .ie-view { min-height: 0; }
+.ls-browser[data-page="m-site"] .ie-view, .ls-browser[data-page="m-rivalsite"] .ie-view { min-height: 360px; }
+.ls-browser-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+/* careerux review: fragwire.net, HLTV and the admins' page in the 2004 look (not the app's cards) */
+.ls-browser[data-page="m-news"] .ie-view, .ls-browser[data-page="m-hltv"] .ie-view, .ls-browser[data-page="m-claim"] .ie-view {
+  background: #eef0f4; color: #111; font: 12px/1.45 Verdana, Tahoma, sans-serif; padding: 0 0 10px;
+}
+.ls-browser[data-page="m-news"] .ie-view *, .ls-browser[data-page="m-hltv"] .ie-view *, .ls-browser[data-page="m-claim"] .ie-view * { font-family: Verdana, Tahoma, sans-serif !important; letter-spacing: 0 !important; text-shadow: none !important; }
+.ls-browser .web-mast { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; background: #1b1b1b; color: #f4f1e6; padding: 8px 12px; }
+.ls-browser .web-mast b { font: bold 24px Georgia, "Times New Roman", serif !important; }
+.ls-browser .web-mast b i { color: #e67e22; font-style: normal; }
+.ls-browser .web-mast span { font-size: 11px; color: #c9c6bd; }
+.ls-browser .web-mast.hltv { background: linear-gradient(#2b3e5c, #1b2a44); }
+.ls-browser .web-mast.admin { background: linear-gradient(#5c7099, #3d4f73); }
+.ls-browser .web-mast.admin b { font-size: 18px !important; font-family: Verdana, sans-serif !important; }
+.ls-browser .web-ad { margin: 8px 12px; border: 1px solid #b8b29a; background: repeating-linear-gradient(135deg, #fff7d6, #fff7d6 10px, #fbeeb8 10px, #fbeeb8 20px); color: #6b5410; font-size: 11px; font-weight: bold; text-align: center; padding: 8px; }
+.ls-browser[data-page="m-news"] .ie-view .wk-page, .ls-browser[data-page="m-hltv"] .ie-view .wk-page, .ls-browser[data-page="m-claim"] .ie-view .wk-page, .ls-browser[data-page="m-claim"] .ie-view .lgm { background: transparent; padding: 8px 12px; color: #111; }
+.ls-browser[data-page="m-news"] .ie-view .wk-box, .ls-browser[data-page="m-hltv"] .ie-view .wk-box, .ls-browser[data-page="m-claim"] .ie-view .wk-box,
+.ls-browser[data-page="m-news"] .ie-view .lg-box, .ls-browser[data-page="m-hltv"] .ie-view .lg-box, .ls-browser[data-page="m-claim"] .ie-view .lg-box {
+  background: #fff; color: #111; box-shadow: none; border: 1px solid #9aa8c0; border-radius: 0; padding: 0 0 8px;
+}
+.ls-browser[data-page="m-news"] .ie-view h2, .ls-browser[data-page="m-hltv"] .ie-view h2, .ls-browser[data-page="m-claim"] .ie-view h2,
+.ls-browser[data-page="m-hltv"] .ie-view h3, .ls-browser[data-page="m-claim"] .ie-view h3 {
+  background: linear-gradient(#3d5a99, #23386a); color: #fff !important; font-size: 12px !important; font-weight: bold !important; padding: 4px 8px; margin: 0 0 8px; text-transform: none;
+}
+.ls-browser[data-page="m-news"] .ie-view .wk-box > *:not(h2), .ls-browser[data-page="m-hltv"] .ie-view .wk-box > *:not(h2), .ls-browser[data-page="m-claim"] .ie-view .wk-box > *:not(h2) { margin-inline: 8px; }
+.ls-browser[data-page="m-news"] .ie-view .wk-dim, .ls-browser[data-page="m-hltv"] .ie-view .wk-dim, .ls-browser[data-page="m-claim"] .ie-view .wk-dim,
+.ls-browser[data-page="m-news"] .ie-view small, .ls-browser[data-page="m-hltv"] .ie-view small, .ls-browser[data-page="m-claim"] .ie-view small, .ls-browser .ie-view .lg-dim { color: #555 !important; }
+.ls-browser[data-page="m-news"] .ie-view a, .ls-browser[data-page="m-news"] .ie-view button.link, .ls-browser[data-page="m-news"] .ie-view .lg-feed b,
+.ls-browser[data-page="m-news"] .ie-view [class*="lk"] { color: #1a3fa0 !important; text-decoration: underline; }
+.ls-browser[data-page="m-news"] .lg-fw { display: none; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mvs, .ls-browser[data-page="m-hltv"] .ie-view [class*="lg-hl"] { color: #111; }
+/* the window is to read: actions sit above it, in the app */
+.ls-browser[data-page="m-hltv"] .ie-view .wk-btn, .ls-browser[data-page="m-claim"] .ie-view button, .ls-browser[data-page="m-claim"] .ie-view .wk-go { display: none; }
+.ls-browser .ie-forumbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #1d2a4a; color: #e9e2b4; border-bottom: 1px solid #3b4b70; padding: 6px 10px; font: 12px Verdana, sans-serif; }
+.ls-browser .ie-forumbtn { font: bold 11px Verdana, sans-serif; background: #738fbf; color: #fff; border: 1px solid #c4cbd8; padding: 3px 10px; cursor: pointer; }
+/* HLTV inside the window: the match card dark navy with white type, the rest white panels */
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard { background: linear-gradient(#22324f, #16233a) !important; color: #fff !important; box-shadow: none; border: 1px solid #0d1426; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard * { color: #fff; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .lg-sc { color: #ffcc33 !important; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mvs b { font-weight: bold !important; font-size: 20px !important; overflow-wrap: normal; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-tv { background: #0d1426 !important; color: #fff !important; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-note, .ls-browser[data-page="m-hltv"] .ie-view .lg-offer, .ls-browser[data-page="m-hltv"] .ie-view .lg-dayc { background: #f4f6fa !important; color: #111 !important; box-shadow: none !important; border: 1px solid #c4cbd8; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-note *, .ls-browser[data-page="m-hltv"] .ie-view .lg-offer *, .ls-browser[data-page="m-hltv"] .ie-view .lg-dayc * { color: #111 !important; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-sig { color: #b35c00 !important; }
+.ls-browser[data-page="m-news"] .ie-view .lg-feed button, .ls-browser[data-page="m-news"] .ie-view .lg-feed span[class*="lg-"] { color: #1a3fa0 !important; }

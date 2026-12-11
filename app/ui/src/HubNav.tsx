@@ -190,12 +190,24 @@ function CareerMenu({ picked }: { /** (the phone's More sheet: closes after a pi
   const m = useCareerMenu();
   if (!m.inside) return null;
   return (
-    <nav className="career-menu" aria-label={t("menu.label")}>
+    <nav
+      className="career-menu"
+      aria-label={t("menu.label")}
+      onKeyDown={(e) => {
+        // (Up and Down move through the menu's items and pages, like a list)
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        const all = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+        const i = all.indexOf(document.activeElement as HTMLButtonElement);
+        if (i < 0) return;
+        e.preventDefault();
+        all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length]?.focus();
+      }}
+    >
       <button type="button" className="career-menu-who" onClick={() => (m.switchCareer(), picked?.())} title={t("header.switchCareer")}>
         <span className="career-menu-tag" style={{ background: m.clan?.colors?.[0], color: m.clan?.colors?.[2], borderColor: m.clan?.colors?.[1] }}>{m.clan?.tag}</span>
         <span className="career-menu-name">
           <b>{m.clan?.name}</b>
-          <small>{t("menu.yourCareers")} ▾</small>
+          <small>{t("menu.yourCareers")} ›</small>
         </span>
       </button>
       {(m.line || m.fund) && (

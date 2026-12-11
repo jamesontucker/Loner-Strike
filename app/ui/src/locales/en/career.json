@@ -287,7 +287,7 @@
       "line": "{{season}} {{year}}: beat {{l}} {{ws}}-{{ls}}"
     }
   },
-  "subtitle": "Run a CS clan, 2004-2007",
+  "subtitle": "Run a CS clan, 2003-2007",
   "first": {
     "title": "Career",
     "text": "You run a clan around 2004. Its nights are real CS: you and four named bots against another clan's five, on a real map. Between nights the clan talks in the Locker room, and people remember what you said and what happened.",
@@ -526,7 +526,7 @@
     "joined": "Now talking in {{chan}}"
   },
   "result": {
-    "none": "No result yet. Play the next night from This week.",
+    "none": "No result yet. Play the next night from Home.",
     "victory": "Victory",
     "defeat": "Defeat",
     "draw": "Draw",
@@ -569,7 +569,7 @@
     "remembersLine": "{{name}} remembers: {{text}}",
     "nothingChanged": "Nobody took anything from it. Yet.",
     "toLocker": "Open the Locker room",
-    "back": "Back to the week",
+    "back": "Back home",
     "you": "you",
     "coach": "Coach's notes",
     "coachKind": {
@@ -1099,7 +1099,7 @@
       "quick": "League report",
       "coop": "Played with friends (co-op)"
     },
-    "queued": "Bots will play it on the hidden server",
+    "queued": "Catching up: bots play it next",
     "playingNow": "Being played by bots now",
     "waiting": "Waiting for the league",
     "admins": "League admins are looking into this match: {{why}}",
@@ -1125,7 +1125,7 @@
         "text": "Every match is played by bots. For a strong computer: about half an hour of bots in the background per evening."
       }
     },
-    "levelAlways": "Bots never play while you're in the game, and you can pause them from This week.",
+    "levelAlways": "Bots never play while you're in the game, and you can pause them from Home.",
     "levelSaved": "Match simulation: {{level}}.",
     "saving": "Saving…",
     "news": "League news",
@@ -1258,7 +1258,8 @@
       "scrim": {
         "name": "Scrim",
         "booked": "{{clan}}, {{day}}, {{rounds}} rounds.",
-        "none": "Against a clan from #find-a-scrim."
+        "none": "Against a clan from #find-a-scrim.",
+        "noneWhy": "No scrim booked: post in #find-a-scrim above to get one."
       },
       "spar": {
         "name": "Sparring team",
@@ -1292,7 +1293,10 @@
     "coachLost": "vs {{clan}}, {{map}}, lost {{us}} : {{them}}",
     "coachDrew": "vs {{clan}}, {{map}}, {{us}} : {{them}}",
     "coachNone": "The coach's notes come after your first night.",
-    "scrimPlans": "A scrim plays your usual plans. To drill the plans you pick, choose a dry run or a sparring team."
+    "scrimPlans": "A scrim plays your usual plans. To drill the plans you pick, choose a dry run or a sparring team.",
+    "howItWorks": "How it works",
+    "bookedLine": "Booked: {{clan}}, {{day}}.",
+    "openFind": "#find-a-scrim and other offers ›"
   },
   "league2": {
     "nextMatch": "Your next match",
@@ -1328,7 +1332,7 @@
     "cutNote": "Above the dashes goes to the playoffs.",
     "mapLabel": "World map of the regions, with the way to the World Finals",
     "regionsLabel": "Regions",
-    "home": "Home",
+    "home": "Your region",
     "fromThere": "From here: {{clans}}.",
     "regions": {
       "na": {
@@ -1361,7 +1365,7 @@
       }
     },
     "simNow": "Match simulation: {{level}}.",
-    "toSettings": "League settings",
+    "toSettings": "Career settings",
     "past": {
       "title": "League history",
       "line": "{{season}} {{year}}: {{w}} beat {{l}} {{ws}}-{{ls}} in the final",
@@ -1411,8 +1415,8 @@
     "sign": "Sign him",
     "settingUp": "Setting it up…",
     "signed": "{{name}} joined the clan.",
-    "nightOn": "Tryout night with {{name}} is on This week: play it, watch it or let bots play it.",
-    "oneOn": "A tryout night is on This week. Finish it before the next one.",
+    "nightOn": "Tryout night with {{name}} is on Home: play it, watch it or let bots play it.",
+    "oneOn": "A tryout night is on Home. Finish it before the next one.",
     "reportLine": "The report says: best at {{best}}, weakest at {{worst}}.",
     "tryoutLine": "Tryout night: {{k}} kills, {{d}} deaths ({{us}} - {{them}}).",
     "known": {
@@ -1737,7 +1741,7 @@
       "joining": "Signing up…",
       "skip": "Let it go",
       "noFund": "The clan fund can't pay the ${{n}} entry (it has ${{fund}}).",
-      "none": "No cup on right now. One is offered every {{every}} weeks or so: it shows up here and in #clan.",
+      "none": "No cup on right now. One is offered every {{every}} weeks or so: it shows up on Home and in the Locker room.",
       "off": "Weekend cups are off for this career (Settings, Living world and events).",
       "round": {
         "1": "Quarterfinals",
@@ -1756,7 +1760,7 @@
       },
       "bots": "Played by bots",
       "live": "Live",
-      "yourNight": "Your night: on the Week",
+      "yourNight": "Your night: on Home",
       "place": {
         "won": "You won the {{name}}!",
         "final": "You lost the final. {{winner}} won it.",
@@ -1772,7 +1776,7 @@
       "yoursTitle": "Your cups",
       "noHistory": "No cups played yet.",
       "every": "A new cup is offered every {{every}} weeks or so. Cups won: {{wins}}.",
-      "toWeek": "Your cup night is on the Week",
+      "toWeek": "Your cup night is on Home",
       "howTitle": "How a cup day works",
       "how": {
         "0": "Each of your rounds is a night: play it, watch it or let bots play it, like any other.",
@@ -1947,7 +1951,7 @@
     "add_f": "Bring her to tryouts",
     "gender": "Player",
     "genders": {
-      "any": "Let the career's slider decide",
+      "any": "Automatic",
       "m": "Man",
       "f": "Woman"
     }
@@ -2250,11 +2254,11 @@
     "kindLabel": "Your role",
     "kinds": {
       "player": {
-        "name": "Player-captain",
+        "name": "Captain",
         "text": "You run the clan and play as one of the five."
       },
       "coach": {
-        "name": "Manager-coach",
+        "name": "Coach",
         "text": "You run the clan from the side: your five play, you watch the nights or let bots play them."
       }
     },
@@ -2277,7 +2281,10 @@
     },
     "howToCall_f": "{{name}} calls. In game: \"how about rush b\" suggests a plan (she may say no), \"lets do rush b\" overrules her (it wins, and she remembers).",
     "overruledLine_f_one": "You overruled her once.",
-    "overruledLine_f_other": "You overruled her {{count}} times."
+    "overruledLine_f_other": "You overruled her {{count}} times.",
+    "easiest": "The easiest spot for a first career.",
+    "recommendedBot": "Recommended for a first career.",
+    "trailWhy": "Plan trail: your route in the plan shows on the ground in freeze time. Handy while you learn the plans; turn it off once you know them."
   },
   "practice": {
     "title": "Practice",
@@ -2559,7 +2566,7 @@
         "closeLoss": "So close that everyone has a reason and all of them are {{name}}.",
         "better": "They were better. Do not type that."
       },
-      "toWeek": "Back to the week"
+      "toWeek": "Back home"
     },
     "why": {
       "titleLost": "Why you lost, {{us}} : {{them}} against {{clan}}",
@@ -2821,7 +2828,7 @@
   "rooms": {
     "careers": {
       "title": "Career",
-      "sub": "Run a Counter-Strike clan from 2003 to 2007. Pick up where you left off, or start a new career.",
+      "sub": "Run a Counter-Strike clan, 2003-2007. Pick up where you left off, or start a new career.",
       "newCareer": "New career",
       "import": "Import a career file",
       "lastPlayed": "Last played {{when}}",
@@ -2891,7 +2898,7 @@
       "noMoments": "No moments saved.",
       "sawEra": "Saw the era out",
       "firstKicker": "New in Loner-Strike 2.0",
-      "firstTitle": "Run a 2004 Counter-Strike clan",
+      "firstTitle": "Run a Counter-Strike clan, 2003-2007",
       "why1b": "Real matches.",
       "why1": "You and four bots against another clan, on a real server, every week. Or watch, or let the bots play it.",
       "why2b": "Between matches.",
@@ -3575,7 +3582,7 @@
       "benchRestless": "am i ever playing again or just warming the bench forever",
       "restInsteadGrumble": "a rest night? we need the practice...",
       "restInsteadThanks": "good call. everyone's dead tired",
-      "cupOffer": "{{name}} this weekend: 8 clans, one day. ${{entry}} entry, ${{prize}} to the winner. Join it from the Week tab if you like.",
+      "cupOffer": "{{name}} this weekend: 8 clans, one day. ${{entry}} entry, ${{prize}} to the winner. Join it from Home if you like.",
       "cupJoined": "we're in the {{name}}! bring snacks",
       "cupDone": {
         "won": "WE WON THE {{name}}!!! ${{prize}} and a trophy",
@@ -3864,7 +3871,7 @@
           "a": "a spare parts box"
         }
       },
-      "buy": "Buy",
+      "buy": "Buy…",
       "buyAnother": "Another, ${{cost}}",
       "buyFor": "Buy for…",
       "buyForPrice": "Buy for…",
@@ -4484,14 +4491,27 @@
     "cups": "Cups",
     "transfers": "Transfers",
     "make": "Make a player",
-    "life": "Fitness & life",
+    "life": "Real life",
     "pickup": "#pickup",
     "getReady": "Get ready",
     "result": "Result",
     "why": "Why you lost",
     "tryouts": "Tryouts",
     "week": "week {{week}}",
-    "inDiv": "in {{division}}"
+    "inDiv": "in {{division}}",
+    "role": "Your role",
+    "notify": "Notifications",
+    "storage": "Storage",
+    "coop": "Co-op",
+    "advanced": "Advanced",
+    "help": "Help",
+    "friendsSub": "Friends play in your clan as themselves, from their own Loner-Strike. Invite one, see who's in. The co-op night rules are in Career settings › Co-op.",
+    "coopTitle": "Co-op",
+    "coopSub": "How co-op nights run. Friends and invites are in Team › Friends.",
+    "open": "Career menu",
+    "where": "Where you are",
+    "scrapOn": "Turn on the scoreboard screenshot ›",
+    "fundSub": "What comes in each match week, what it pays for, and where more money can come from."
   },
   "browser": {
     "lead": "The 2004 web around your clan: your site, the league forums, fragwire.net and HLTV. Links stay in this window.",
@@ -4510,7 +4530,14 @@
     "done": "Done",
     "internet": "Internet",
     "backToBrowser": "Back to the Browser",
-    "rivalSites": "Rival sites"
+    "rivalSites": "Rival sites",
+    "claimApp": "Answer the claim or file one…",
+    "claimThread": "A cheating claim. The league admins review it within a week.",
+    "sendDemo": "Send a demo to the admins",
+    "fwTag": "news · matches · HLTV · since 2002",
+    "fwAd": "PINGKING HOSTING · 12-slot public servers from $9.95/mo · 100 tick · Dallas, Chicago, Frankfurt",
+    "adminTitle": "League admins",
+    "adminTag": "cheating claims · demo reviews · rulings"
   },
   "home": {
     "nextUp": "Next up · {{day}}",
@@ -4527,6 +4554,10 @@
     "tired_other": "{{names}} are tired and play a bit worse until they rest.",
     "howTired": "How tiredness works",
     "steps": {
+      "team": {
+        "name": "Lineup",
+        "sub": "your five and your spot"
+      },
       "scouting": {
         "name": "Scout them",
         "sub": "their five against yours"
@@ -4539,7 +4570,11 @@
         "name": "Play",
         "sub": "play it, watch, or let bots play"
       }
-    }
+    },
+    "guideStep": "first-week guide, step {{n}}",
+    "answer": "Answer {{name}}",
+    "allResults": "All results ›",
+    "lockerFirst": "After the Locker room."
   },
   "guide": {
     "title": "First week",
@@ -4549,33 +4584,76 @@
       "team": {
         "title": "Meet your clan",
         "text": "Your four, on the stage. Click one to see who they are: they remember what you do.",
-        "go": "Open Team"
+        "go": "Open Team",
+        "here": "These are your four, on the stage. Click a player card to see who they are and how they feel about you. Then Next."
       },
       "locker": {
         "title": "Answer the Locker room",
         "text": "Your clan talks on IRC. When someone waits for you, pick a reply. There's no wrong answer, and they remember it.",
-        "go": "Open the Locker room"
+        "go": "Open the Locker room",
+        "here": "Someone is waiting for you on IRC: pick one of the numbered replies under the chat. There's no wrong answer."
       },
       "ready": {
         "title": "Get ready for your first scrim",
         "text": "A scrim is practice that counts a little, and it's already booked. Look at the plans, then go to Play.",
-        "go": "Get ready"
+        "go": "Get ready",
+        "here": "These are Get ready's steps: scout them, look at the plans, then Play. Each one can be skipped."
       },
       "play": {
         "title": "Play it, watch it, or let bots play",
         "text": "Play it: you're one of the five, in the game. Watch: you spectate. Let bots play: they play it fast on a hidden server, and you get the result.",
-        "go": "Open tonight"
+        "go": "Open tonight",
+        "here": "Pick one: Play it (you're in the game), Watch (you spectate) or Let bots play (fast, on a hidden server)."
       },
       "result": {
         "title": "Read the result",
         "text": "The coach watched the recording: one thing that cost you, one to try, one to keep.",
-        "go": "Open the result"
+        "go": "Open the result",
+        "here": "The coach's notes are from the real recording: one thing that cost you, one to try, one to keep. Then Next."
       },
       "match": {
         "title": "Your first match night",
         "text": "This one counts for the table. Get ready walks you through it: scout their five, pick your plans, play.",
-        "go": "Get ready"
+        "go": "Get ready",
+        "here": "This one counts for the table. Scout their five, pick your plans, play."
       }
+    },
+    "next": "Next ›",
+    "skipAsk": "Skip the first-week guide? You can bring it back in Career settings › Help.",
+    "after": "After step {{n}}"
+  },
+  "help": {
+    "sub": "The first-week guide, and where things are.",
+    "guideText": "Six short steps you do anyway: meet the clan, answer the Locker room, get ready, play, read the result, your first match night.",
+    "guideAgain": "Show the first-week guide again",
+    "guideBack": "The guide is back, on every Career page until your first match night.",
+    "whereTitle": "Where things are",
+    "where": {
+      "week": "the next night, what waits for you, the week.",
+      "locker": "your clan on IRC, #find-a-scrim and #pickup.",
+      "team": "the five, your role, recruiting, transfers, real life, friends in co-op.",
+      "league": "the table, the season, rivals and cups.",
+      "browser": "the 2004 web: your site, the league forums, fragwire.net, HLTV.",
+      "clan": "your crest, the fund, gear, trophies, the scrapbook.",
+      "settings": "how this career plays, Living world, notifications, storage, co-op."
+    }
+  },
+  "choose": {
+    "keepLastTime": "About 2 GB at most; results, scoreboards and coach's notes are always kept",
+    "keepAllTime": "Every full replay, forever: watch your disk",
+    "paceOwn": "Picked at career start: your own pace can't switch to Real time.",
+    "paceRealtime": "Real time can switch to your own pace, once; its badge is gone for good.",
+    "rivals": {
+      "gentle": "Open clans about 47-63: the top stays in reach",
+      "normal": "Open clans about 50-66, rising up the ladder",
+      "steep": "Open clans about 52-68, improving faster"
+    },
+    "rivalsScale": "For scale: the game's own bots on Hard are about 50.",
+    "sim": {
+      "quick": "No CPU: instant. Laptops",
+      "light": "Only your skipped nights use CPU",
+      "balanced": "A few minutes of CPU an evening",
+      "full": "About 30 minutes of CPU an evening: a strong PC"
     }
   }
 }

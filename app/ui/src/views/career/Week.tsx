@@ -16,7 +16,8 @@ import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
 import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
-import { FirstWeek, NeedsYou, readyStart } from "./home";
+import { NeedsYou, readyStart, useGuide, waiter } from "./home";
+import { startReady } from "./nav";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -28,13 +29,15 @@ export default function Week({ view, setView, openTab }: TabProps) {
   const tonightDay = days.find((d) => d.items.some((x) => nightOf(x) === tonight));
   const dayName = (d: Day | undefined) => (d?.date ? fmtDate(d.date, { weekday: "long" }) : "");
   const realtime = view.clock?.pace === "realtime";
+  const guide = useGuide(view);
+  // (free days: narrow date chips, so the week strip is about the nights)
+  const cols = days.map((d) => (d.items[0]?.kind === "night" ? "minmax(0, 1fr)" : "minmax(0, .42fr)")).join(" ");
   return (
     <div className="wk-page wk-week">
       <MoreLinks view={view} openTab={openTab} tab="week" />
       {/* the phone: the computer's notifications for this career, and its next night */}
       {!ON_THIS_COMPUTER && <CareerReminders career={c.id} />}
       {/* Home (careerux): the one next thing first, then what waits for you, then the week */}
-      <FirstWeek view={view} openTab={openTab} />
       <section className="hm-top">
         {tonight && kindOf(tonight) === "rest" && (
           <div className="hm-next wk-box">
@@ -53,12 +56,18 @@ export default function Week({ view, setView, openTab }: TabProps) {
               <b className="hm-what">{t("night.vs", { clan: clanName(c, tonight.vs) })}</b>
               <span className="wk-dim">{tonight.map} · {tonight.kind === "match" ? t("home.matchLine") : t("home.scrimLine")}</span>
             </div>
-            {/* (one next step: when people in the Locker room wait for an answer, that comes first; the Career additions' questions never block: they take their default) */}
-            {oldWaiting(c) && tonight.state === "next" ? (
-              <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("week2.answerFirst")}</button>
+            {/* (one next step: the guide's while it runs; else, when people in the Locker room wait for an answer,
+                that comes first; the Career additions' questions never block: they take their default) */}
+            {guide.cur ? (
+              <span className="hm-go">
+                <button type="button" className="wk-go" onClick={() => (guide.cur!.id === "ready" || guide.cur!.id === "match" ? (startReady(), pick("night", tonight.id), openTab(readyStart(tonight))) : openTab(guide.cur!.page))}>{t(`guide.steps.${guide.cur.id}.go`)}</button>
+                <small className="wk-dim">{t("home.guideStep", { n: guide.at + 1 })}</small>
+              </span>
+            ) : oldWaiting(c) && tonight.state === "next" ? (
+              <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("home.answer", { name: waiter(c) })}</button>
             ) : tonight.state === "next" ? (
               <span className="hm-go">
-                <button type="button" className="wk-go" onClick={() => (pick("night", tonight.id), openTab(readyStart(tonight)))}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
+                <button type="button" className="wk-go" onClick={() => (startReady(), pick("night", tonight.id), openTab(readyStart(tonight)))}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
                 <button type="button" className="link" onClick={() => goTo(openTab, "night", tonight.id)}>{t("home.playNow")}</button>
               </span>
             ) : (
@@ -66,7 +75,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
             )}
           </div>
         )}
-        <NeedsYou view={view} openTab={openTab} />
+        <NeedsYou view={view} openTab={openTab} skipLocker={!guide.cur && !!tonight && oldWaiting(c) && tonight.state === "next"} />
       </section>
       <section className="wk-hdr hm-weekhead">
         <div>
@@ -85,7 +94,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
           ))}
         </section>
       )}
-      <ol className="wk-days" aria-label={t("week2.daysLabel")}>
+      <ol className="wk-days hm-days" style={{ ["--wk-cols" as string]: cols }} aria-label={t("week2.daysLabel")}>
         {days.map((d) => (
           <DayCard key={d.dow} d={d} view={view} tonight={tonight} setView={setView} openTab={openTab} />
         ))}
@@ -107,9 +116,9 @@ export default function Week({ view, setView, openTab }: TabProps) {
       )}
       {/* (careerux: only what has something in it: no empty boxes in week 1) */}
       <section className="wk-three">
-        {feed(c).length > 0 && <ResultsFeed c={c} />}
-        {(c.nights.some((n) => n.state === "simulating") || !!c.league?.running || (c.league?.queue?.length ?? 0) > 0) && <BotsPlaying view={view} openTab={openTab} />}
-        {c.nights.some((n) => n.state === "done" && n.kind === "scrim") && <ReputationBox rep={(view as View & { reputation?: Reputation }).reputation} />}
+        {feed(c).length > 0 && <ResultsFeed c={c} openTab={openTab} />}
+        {(c.nights.some((n) => n.state === "simulating") || !!c.league?.running) && <BotsPlaying view={view} openTab={openTab} />}
+        {/* (scrim reputation: League's page now) */}
       </section>
       {realtime && view.clock && <RealTime c={c} clock={view.clock} setView={setView} />}
     </div>
@@ -333,8 +342,8 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
         <div className="career-play">
           {oldWaiting(view.career) ? (
             <>
-              <p className="career-warn wk-sm">{t("night.waitingAnswers", { count: view.waiting })}</p>
-              <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("night.toLocker")}</button>
+              {/* (careerux: Home's Next up and Needs you say who waits; the tile only marks it) */}
+              <p className="career-warn wk-sm">{t("home.lockerFirst")}</p>
             </>
           ) : (
             <>
@@ -351,9 +360,10 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
 }
 
 /** Results coming in: the league's results and news, newest first */
-function ResultsFeed({ c }: { c: CareerData }) {
+function ResultsFeed({ c, openTab }: { c: CareerData; openTab?: TabProps["openTab"] }) {
   const { t } = useT("career");
-  const items = feed(c);
+  const all = feed(c);
+  const items = all.slice(0, 3);
   return (
     <div className="wk-box">
       <h2>{t("week2.feedTitle")}</h2>
@@ -370,6 +380,7 @@ function ResultsFeed({ c }: { c: CareerData }) {
       ) : (
         <p className="wk-sm wk-dim">{t("week2.feedNone")}</p>
       )}
+      {all.length > items.length && openTab && <button type="button" className="link wk-sm" onClick={() => openTab("league")}>{t("home.allResults")}</button>}
     </div>
   );
 }
@@ -445,7 +456,7 @@ function BotsPlaying({ view, openTab }: { view: View; openTab: TabProps["openTab
 }
 
 /** Scrim reputation (career/reputation.rs): from the season's real scrims */
-function ReputationBox({ rep }: { rep?: Reputation }) {
+export function ReputationBox({ rep }: { rep?: Reputation }) {
   const { t } = useT("career");
   if (!rep) return <div className="wk-box" />;
   const pos = Math.round(Math.max(0, Math.min(1, rep.score)) * 100);

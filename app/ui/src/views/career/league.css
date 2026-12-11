@@ -118,3 +118,5 @@
   .lg-fixtures .career-fixture { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "a score b" "how how how" "note note note" "map map map"; }
   .lg-fixtures .career-fx-how, .lg-fixtures .career-fx-map { text-align: center; }
 }
+/* careerux: phone hit targets */
+@media (max-width: 760px) { .lg-regions button { min-height: 44px; } }

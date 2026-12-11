@@ -12,6 +12,7 @@ import type { TabProps } from "./tabProps";
 import { failed, STATS, type Career as CareerData, type Fail, type Player, type Scout, type View } from "./types";
 import "./league.css";
 import "./scouting.css";
+import { inReady } from "./nav";
 
 type Stat = (typeof STATS)[number];
 /** What each spot needs (the mockup's role needs): a number to reach */
@@ -65,8 +66,13 @@ export default function Scouting({ view, setView, openTab }: TabProps) {
       </section>
       <div className="sc-grid">
         <nav className="lg-box sc-cands" aria-label={t("scout2.people")}>
-          <h3>{t("scout2.looking")}</h3>
-          {cands.length ? cands.map(pick) : <p className="lg-small lg-dim">{t("scout2.nobody")}</p>}
+          {/* (careerux: in Get ready it's about their five; who's looking for a clan is Team › Recruit) */}
+          {cands.length > 0 && !inReady() && (
+            <>
+              <h3>{t("scout2.looking")}</h3>
+              {cands.map(pick)}
+            </>
+          )}
           {theirs.length > 0 && (
             <>
               <h3 className="sc-h3-gap">{t("scout2.theirFive", { clan: foe!.name })}</h3>

@@ -66,19 +66,21 @@ function Storage({ view, setView }: { view: View; setView: (v: View) => void }) 
     }, t("night.saving"));
   const lastN = all ? 10 : keep;
   return (
-    <section className="rooms-box rooms-storage career-recordings">
+    <section className="rooms-box rooms-storage career-recordings" id="cs-storage">
       <h2>{t("rooms.settings.storage")}</h2>
       <p className="rooms-small rooms-dim rooms-storage-text">{t("rooms.settings.storageText")}</p>
       <div className="rooms-rl">
         <span className="rooms-dim rooms-small">{t("rooms.settings.keepFor")}</span>
         <div className="rooms-opts two rooms-k3" role="radiogroup" aria-label={t("rooms.settings.keepFor")}>
           <button type="button" role="radio" aria-checked={!all} className="rooms-opt" onClick={() => (all ? (setKeep(r.keep >= ALL_KEEP ? 10 : r.keep), setCap(r.cap_mb >= ALL_CAP ? 500 : r.cap_mb)) : undefined)}>
-            <b>{t("rooms.settings.lastN", { n: lastN })}</b>
+            <b>{t("rooms.settings.lastN", { n: lastN })} <Rec /></b>
             <span>{t("rooms.settings.lastNSub")}</span>
+            <Chip text={t("choose.keepLastTime")} />
           </button>
           <button type="button" role="radio" aria-checked={all} className="rooms-opt" onClick={() => (setKeep(ALL_KEEP), setCap(ALL_CAP))}>
             <b>{t("rooms.settings.all")}</b>
             <span>{t("rooms.settings.allSub")}</span>
+            <Chip text={t("choose.keepAllTime")} />
           </button>
         </div>
         {!all && (
@@ -211,7 +213,7 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
           {view.clock?.lost && <span className="rooms-bdg gone">{t("rooms.careers.badges.wasRealtime")}</span>}
           {realtime && live && <BusyButton className="btn" busy={busy(`career:pace:${c.id}`)} label={t("rooms.settings.toOwn")} busyLabel={t("night.saving")} onClick={() => void toOwn()} />}
         </div>
-        <p className="rooms-small rooms-dim">{realtime ? t("rooms.settings.toOwnNote") : t("rooms.settings.ownNote")}</p>
+        <p className="rooms-small rooms-dim">{realtime ? t("rooms.settings.toOwnNote") : t("rooms.settings.ownNote")} {t(realtime ? "choose.paceRealtime" : "choose.paceOwn")}</p>
       </div>
       {len && (
         <div className="rooms-this-row rooms-length-row">
@@ -227,7 +229,7 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
       )}
       {/* the whole app's notification settings live in Settings › Notifications: a line and a link
           here, and the tray switch on Real time (the same setting) */}
-      <div className="rooms-this-row">
+      <div className="rooms-this-row" id="cs-notify">
         <span className="rooms-lab">{t("rooms.settings.notifyTitle")}</span>
         <CareerNotifyLine realtime={realtime && live} />
       </div>
@@ -237,12 +239,12 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
           <div className="rooms-seg" role="radiogroup" aria-label={t("rivals.title")}>
             {["gentle", "normal", "steep"].map((r) => (
               <button key={r} type="button" role="radio" aria-checked={(view.rivals ?? "normal") === r} disabled={busy(`career:rivals:${c.id}`)} onClick={() => (view.rivals ?? "normal") !== r && rivals(r)}>
-                {t(`rivals.${r}.name`)}
-                <small>{t(`rooms.newc.rivalsSub.${r}`)}</small>
+                {t(`rivals.${r}.name`)}{r === "normal" && <Rec />}
+                <small>{t(`choose.rivals.${r}`)}</small>
               </button>
             ))}
           </div>
-          <p className="rooms-small rooms-dim">{busy(`career:rivals:${c.id}`) ? <span role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</span> : t("rivals.later")}</p>
+          <p className="rooms-small rooms-dim">{busy(`career:rivals:${c.id}`) ? <span role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</span> : `${t("choose.rivalsScale")} ${t("rivals.later")}`}</p>
         </div>
       )}
       {view.seed && (
@@ -275,7 +277,7 @@ function LeagueSettings({ view, setView }: { view: View; setView: (v: View) => v
       toast(t("league.levelSaved", { level: t(`league.levels.${level}.name`) }));
     }, t("league.saving"));
   return (
-    <section className="rooms-box rooms-league">
+    <section className="rooms-box rooms-league" id="cs-advanced">
       <h2>{t("rooms.settings.leagueTitle")}</h2>
       <div className="rooms-this-row">
         <span className="rooms-lab">{t("league.levelTitle")}</span>
@@ -283,8 +285,9 @@ function LeagueSettings({ view, setView }: { view: View; setView: (v: View) => v
         <div className="career-levels rooms-levels" role="radiogroup" aria-label={t("league.levelTitle")}>
           {(view.levels ?? ["quick", "light", "balanced", "full"]).map((l) => (
             <button key={l} type="button" role="radio" aria-checked={s.level === l} className="panel career-level" disabled={busy(`career:level:${c.id}`)} onClick={() => s.level !== l && setLevel(l)}>
-              <b>{t(`league.levels.${l}.name`)}</b>
+              <b>{t(`league.levels.${l}.name`)}{l === "balanced" && <Rec />}</b>
               <span>{t(`league.levels.${l}.text`)}</span>
+              <Chip text={t(`choose.sim.${l}`)} />
             </button>
           ))}
         </div>
@@ -327,4 +330,14 @@ function LeagueSettings({ view, setView }: { view: View; setView: (v: View) => v
       </div>
     </section>
   );
+}
+
+/** "Recommended", on the option most people should pick (careerux) */
+function Rec() {
+  const { t } = useT("career");
+  return <em className="rooms-rec-tag">{t("rooms.newc.recommended")}</em>;
+}
+/** what an option costs in time or computer (careerux) */
+function Chip({ text }: { text: string }) {
+  return <small className="rooms-time-chip">{text}</small>;
 }

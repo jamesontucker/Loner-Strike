@@ -80,3 +80,9 @@
 .coop-joinrow { align-items: flex-end; }
 .coop-joinrow .coop-field { margin: 0; }
 .coop-joinrow .coop-field input, .coop-joinrow .btn { height: 34px; box-sizing: border-box; }
+.coop-check span { display: grid; gap: 1px; }
+.coop-why { font-size: 12px; color: var(--bone-faint); font-weight: 400; }
+/* careerux: Team › Friends shows the friends and the invite; Career settings › Co-op the night rules */
+.coop-part-friends [data-coop-settings], .coop-part-friends [data-coop-balance], .coop-part-friends [data-coop-stage2] { display: none; }
+.coop-part-rules .coop-table, .coop-part-rules [data-coop-reach], .coop-part-rules [data-coop-invite], .coop-part-rules .coop-remove-note { display: none; }
+.coop-part-rules .coop-table + p { display: none; }

@@ -25,7 +25,8 @@
     "sub": "While {{host}} is away you may start the ready check and set the five. {{host}}'s app still has to be on.",
     "in5": "One of the five",
     "other": "Swap with",
-    "swap": "Swap"
+    "swap": "Swap",
+    "hostSub": "An officer can start the ready check and swap the five while you're away. Your app still has to be on."
   },
   "online": "Online",
   "seen": "seen {{when}}",
@@ -308,5 +309,12 @@
     "none": "No co-op nights with a scrapbook card yet.",
     "alt": "The final scoreboard vs {{vs}} on {{map}}",
     "mine": "you {{k}}-{{d}}, {{adr}} damage a round, rating {{rating}}"
-  }
+  },
+  "setWhy": {
+    "botTag": "On: bots show as BOT. Off (recommended): bots get believable pings, like a 2004 scoreboard.",
+    "balance": "Recommended. More people in the five makes a stronger clan, so new clans in the league come in a bit stronger. Changes only between seasons.",
+    "binding": "Off (recommended): plan votes are advice and you pick. On: the vote decides. Never for money, the roster or kicks.",
+    "spectators": "Lets people who aren't playing watch a co-op night on its server."
+  },
+  "joinLink": "Join a friend's clan ›"
 }

@@ -17,6 +17,8 @@ const enc = encodeURIComponent;
 
 /** The Careers page's section: clans you play in, Join a friend's clan, the co-op Hall of Fame copies */
 export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
+  // (careerux: a link until you want it, unless you already play in a friend's clan)
+  const [want, setWant] = useState(false);
   const { t } = useT("coop");
   const [list, setList] = useState<Joined[] | null>(null);
   const [paste, setPaste] = useState("");
@@ -52,6 +54,13 @@ export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
       await load();
       if (r.joined) openClan(r.joined.id);
     }, t("join.joining"));
+  if (!want && list !== null && list.length === 0) {
+    return (
+      <p className="coop-join-link">
+        <button type="button" className="link" onClick={() => setWant(true)} data-coop-joined>{t("joinLink")}</button>
+      </p>
+    );
+  }
   return (
     <section className="rooms-box coop-box" data-coop-joined>
       <span className="rooms-kicker">{t("joined.kicker")}</span>

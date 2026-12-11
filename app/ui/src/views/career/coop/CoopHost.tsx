@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { copyText, getJson, postJson, useActions, ON_THIS_COMPUTER } from "../../../api";
 import { useT, type T } from "../../../i18n";
-import { BusyButton, useConfirm, useToast } from "../../../ui";
+import { BusyButton, Info, useConfirm, useToast } from "../../../ui";
 import type { Night, View } from "../types";
 import type { TabProps } from "../tabProps";
 import type { HostView, Friend } from "./types";
@@ -93,7 +93,7 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
                   <td><b>{f.name}</b><small>{t("joinedWhen", { when: f.added })}</small></td>
                   <td>{f.player ? <>{f.player.name}<small>{t(`pos.${f.player.pos}`)}{f.player.bench ? ` · ${t("bench")}` : ""}</small></> : <small>{t("makingPlayer")}</small>}</td>
                   <td>
-                    <label className="coop-check"><input type="checkbox" checked={f.officer} onChange={(e) => act(`officer:${f.id}`, { do: "officer", friend: f.id, on: e.target.checked }, t("saving"))} /> {t("officer.kicker")}</label>
+                    <label className="coop-check"><input type="checkbox" checked={f.officer} onChange={(e) => act(`officer:${f.id}`, { do: "officer", friend: f.id, on: e.target.checked }, t("saving"))} /> {t("officer.kicker")} <Info text={t("officer.hostSub")} /></label>
                   </td>
                   <td>{f.online ? <span className="coop-on">{t("online")}</span> : <span className="rooms-dim">{t("seen", { when: ago(f.seen, t) })}</span>}<small>{f.version ? t("app", { version: f.version }) : ""}{!f.steam ? ` · ${t("noSteam")}` : ""}</small></td>
                   <td><BusyButton busy={busy(`remove:${f.id}`)} label={t("remove.btn")} busyLabel={t("saving")} disabled={!ON_THIS_COMPUTER} onClick={() => remove(f)} /></td>
@@ -153,10 +153,10 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
 
           <div className="coop-card" data-coop-settings>
             <div className="k">{t("set.title")}</div>
-            <label className="coop-check"><input type="checkbox" checked={!s.pings} onChange={(e) => act("set", { do: "settings", pings: !e.target.checked }, t("saving"))} /> {t("set.botTag")}</label>
-            <label className="coop-check"><input type="checkbox" checked={s.balance} onChange={(e) => act("set", { do: "settings", balance: e.target.checked }, t("saving"))} /> {t("set.balance")}</label>
-            <label className="coop-check"><input type="checkbox" checked={s.binding} onChange={(e) => act("set", { do: "settings", binding: e.target.checked }, t("saving"))} /> {t("set.binding")}</label>
-            <label className="coop-check"><input type="checkbox" checked={s.spectators} onChange={(e) => act("set", { do: "settings", spectators: e.target.checked }, t("saving"))} /> {t("set.spectators")}</label>
+            <label className="coop-check"><input type="checkbox" checked={!s.pings} onChange={(e) => act("set", { do: "settings", pings: !e.target.checked }, t("saving"))} /> <span><b>{t("set.botTag")}</b><small className="coop-why">{t("setWhy.botTag")}</small></span></label>
+            <label className="coop-check"><input type="checkbox" checked={s.balance} onChange={(e) => act("set", { do: "settings", balance: e.target.checked }, t("saving"))} /> <span><b>{t("set.balance")}</b><small className="coop-why">{t("setWhy.balance")}</small></span></label>
+            <label className="coop-check"><input type="checkbox" checked={s.binding} onChange={(e) => act("set", { do: "settings", binding: e.target.checked }, t("saving"))} /> <span><b>{t("set.binding")}</b><small className="coop-why">{t("setWhy.binding")}</small></span></label>
+            <label className="coop-check"><input type="checkbox" checked={s.spectators} onChange={(e) => act("set", { do: "settings", spectators: e.target.checked }, t("saving"))} /> <span><b>{t("set.spectators")}</b><small className="coop-why">{t("setWhy.spectators")}</small></span></label>
             <div className="rooms-row">
               <label className="coop-field small">{t("set.wait")}<input type="number" min={1} max={30} defaultValue={s.wait} onBlur={(e) => Number(e.target.value) !== s.wait && act("set", { do: "settings", wait: Number(e.target.value) }, t("saving"))} /></label>
               <label className="coop-field small">{t("set.port")}<input type="number" min={1024} max={65535} defaultValue={s.port} onBlur={(e) => Number(e.target.value) !== s.port && act("set", { do: "settings", port: Number(e.target.value) }, t("saving"))} /></label>

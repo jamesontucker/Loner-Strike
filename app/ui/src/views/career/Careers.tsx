@@ -83,14 +83,12 @@ export default function Careers({ list, current, view, open, create, quick, star
             <Portrait id="first-ct" name="" game="cstrike" size={190} className="rooms-first-man two" />
           </div>
         </section>
-        <section className="rooms-box rooms-empty">
-          <h3>{t("rooms.careers.noneTitle")}</h3>
-          <p className="rooms-dim rooms-small">
-            <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onText={importCareer} /> }} />
-          </p>
-        </section>
+        {/* (careerux: a first-timer gets the hero and two small links: import, a friend's clan; no
+            "No careers yet" box and no Hall of Fame before there's a career) */}
+        <p className="rooms-dim rooms-small">
+          <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onText={importCareer} /> }} />
+        </p>
         {joined}
-        {(fallen.length > 0 || (hall?.length ?? 0) > 0 || rounds.length > 0) && graveyard}
       </div>
     );
   }
@@ -104,7 +102,8 @@ export default function Careers({ list, current, view, open, create, quick, star
         </div>
         <div className="rooms-row">
           <FilePick label={t("rooms.careers.import")} accept=".lscareer,.json" disabled={importing} onText={importCareer} />
-          <BusyButton className="btn primary rooms-go" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
+          {/* (Continue is the page's one main button; New career is the second way) */}
+          <BusyButton className="btn rooms-go" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
         </div>
       </header>
       {/* the phone: the computer's Career notifications and the next nights */}

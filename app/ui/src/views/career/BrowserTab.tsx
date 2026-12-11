@@ -54,7 +54,7 @@ export function pushBrowser(page: string, arg: string) {
 /** the page the Browser's window shows now (the career's menu lights it) */
 export const useBrowserPage = () => useHistory((s) => s.list[s.at]?.page ?? "m-site");
 
-export default function BrowserTab({ view, setView, renderPage }: Omit<TabProps, "openTab"> & { renderPage: (t: Tab, openTab: (t: Tab) => void) => ReactNode }) {
+export default function BrowserTab({ view, setView, openTab, renderPage }: TabProps & { renderPage: (t: Tab, openTab: (t: Tab) => void) => ReactNode }) {
   const { t } = useT("career");
   const h = useHistory();
   const e = h.list[h.at] ?? { page: "m-site", arg: "home" };
@@ -67,6 +67,9 @@ export default function BrowserTab({ view, setView, renderPage }: Omit<TabProps,
   const division = t(`ladder.divisions.${c.league?.division || "open"}`);
   const rivalId = e.page === "m-rivalsite" ? defaultRival(view) : "";
   const go = (to: Entry) => h.push(to);
+  const next = c.nights.find((n) => n.state === "next");
+  // (a cheating claim's forum thread: its "Send a demo to the admins")
+  const claimThread = e.page === "m-thread" && e.arg.startsWith("claim");
   // every link on a web page comes through here: web pages stay in the window, the rest is a sheet
   const inWindow = (to: Tab) => {
     const arg = moreArg();
@@ -100,9 +103,12 @@ export default function BrowserTab({ view, setView, renderPage }: Omit<TabProps,
           <h2>{t("tabs.browser")}</h2>
           <p className="wk-dim">{t("browser.lead")}</p>
         </div>
-        {e.page === "m-site" && (
-          <button type="button" className="btn" onClick={() => setSheet("m-custom")}>{t("moreSite.customize")}</button>
-        )}
+        {/* (the app's own buttons for what's on this page sit here, outside the 2004 window) */}
+        <div className="ls-browser-acts">
+          {e.page === "m-site" && <button type="button" className="btn" onClick={() => setSheet("m-custom")}>{t("moreSite.customize")}</button>}
+          {e.page === "m-hltv" && next && <button type="button" className="btn" onClick={() => openTab("night")}>{t("week2.getReady")}</button>}
+          {(e.page === "m-claim" || claimThread) && <button type="button" className="btn" onClick={() => setSheet("m-claim")}>{t("browser.claimApp")}</button>}
+        </div>
       </header>
       <div className="ls-browser" data-page={e.page}>
         <div className="ie-title">
@@ -128,11 +134,41 @@ export default function BrowserTab({ view, setView, renderPage }: Omit<TabProps,
         </div>
         <div className="ie-view" key={`${h.at}:${e.page}:${e.arg}`}>
           {e.page === "m-site" && <ClanSite {...p} siteNav={(sub: string) => (sub === "forums" ? go({ page: "m-forum", arg: "" }) : go({ page: "m-site", arg: sub }))} />}
-          {(e.page === "m-forum" || e.page === "m-news") && <div data-only={e.page === "m-news" ? "news" : "forum"}><Forum {...p} /></div>}
-          {e.page === "m-thread" && <Thread {...p} />}
+          {(e.page === "m-forum" || e.page === "m-news") && (
+            <div data-only={e.page === "m-news" ? "news" : "forum"}>
+              {e.page === "m-news" && (
+                <>
+                  <div className="web-mast"><b>frag<i>wire</i>.net</b><span>{t("browser.fwTag")}</span></div>
+                  <div className="web-ad" aria-hidden="true">{t("browser.fwAd")}</div>
+                </>
+              )}
+              <Forum {...p} />
+            </div>
+          )}
+          {e.page === "m-thread" && (
+            <>
+              {claimThread && (
+                <div className="ie-forumbar">
+                  <span>{t("browser.claimThread")}</span>
+                  <button type="button" className="ie-forumbtn" onClick={() => setSheet("m-claim")}>{t("browser.sendDemo")}</button>
+                </div>
+              )}
+              <Thread {...p} />
+            </>
+          )}
           {e.page === "m-rivalsite" && <RivalSite {...p} />}
-          {e.page === "m-hltv" && <Hltv {...p} />}
-          {e.page === "m-claim" && <Claim {...p} />}
+          {e.page === "m-hltv" && (
+            <>
+              <div className="web-mast hltv"><b>frag<i>wire</i>.net</b><span>HLTV · live viewers · match pages</span></div>
+              <Hltv {...p} />
+            </>
+          )}
+          {e.page === "m-claim" && (
+            <>
+              <div className="web-mast admin"><b>{t("browser.adminTitle")}</b><span>{t("browser.adminTag")}</span></div>
+              <Claim {...p} />
+            </>
+          )}
         </div>
         <div className="ie-status">
           <span>{t("browser.done")}</span>

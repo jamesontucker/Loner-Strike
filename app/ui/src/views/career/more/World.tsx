@@ -79,7 +79,7 @@ export default function World({ view, setView }: TabProps) {
           <div className="mp-seg" role="group" aria-label={t(P("world.often"))}>
             {ev.freqs.map((f) => (
               <button key={f} type="button" className="btn" aria-pressed={ev.freq === f} disabled={busy("more:events")} onClick={() => ev.freq !== f && setEvents(f, ownOff)} data-freq={f}>
-                {t(P(`world.freqs.${f}`))}
+                {t(P(`world.freqs.${f}`))}{f === "normal" && <em className="mp-rec">{t(P("world.recommended"))}</em>}
               </button>
             ))}
           </div>

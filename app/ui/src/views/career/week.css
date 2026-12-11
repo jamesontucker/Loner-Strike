@@ -404,3 +404,34 @@
 /* the career's header (careerux): where you are; the menu is in the sidebar */
 .career-head { display: flex; justify-content: space-between; align-items: center; gap: 6px 16px; flex-wrap: wrap; margin: 0 0 12px; font-size: 14px; color: var(--bone-faint); }
 .career-crumb b { color: var(--bone); }
+
+/* careerux review fixes ------------------------------------------------------------------ */
+/* one main button on Home: the week's tiles get secondary buttons (the Next up card has the one) */
+@media (min-width: 900px) { .hm-days { grid-template-columns: var(--wk-cols) !important; } }
+.hm-days .wk-go { background: var(--panel-2, #4e5b45); color: var(--bone); box-shadow: var(--raised); font-size: 15px; padding: 5px 12px; min-height: 0; }
+.hm-days .wk-day:not(:has(.career-night)) .wk-dim, .hm-days .wk-day:not(:has(.career-night)) p { font-size: 11px; }
+/* Get ready's Play now: the same place on every step, a second way (not the page's main button) */
+.hm-rail .hm-rail-play { background: var(--panel-2, #4e5b45); color: var(--bone); box-shadow: var(--raised); font-size: 15px; }
+/* the guide: its step is the button; Skip is small */
+.hm-guide-skip { font-size: 13px; color: var(--bone-faint) !important; text-decoration: underline; margin-inline-start: auto; }
+.hm-guide-steps .locked button { opacity: .5; cursor: default; }
+.hm-help-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hm-help .wk-box + .wk-box { margin-top: 12px; }
+/* the career's page header: a ☰ for the career menu on a phone, the crumbs as links */
+.career-menu-btn { display: none; }
+.career-crumb .link { color: var(--bone-faint); }
+.career-crumb .link:hover { color: var(--bone); }
+@media (max-width: 760px) {
+  .career-menu-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 700; max-width: 100%; }
+  .career-head { align-items: flex-start; flex-direction: column; gap: 6px; }
+}
+@media (max-width: 1100px) {
+  .hm-needs li { flex-wrap: wrap; }
+}
+/* team names wrap at spaces, never inside a name; smaller on a phone */
+.lg-vs b, .lgm .lg-mvs b, .wk-cl b { overflow-wrap: normal !important; word-break: normal !important; hyphens: none; }
+@media (max-width: 520px) {
+  .lg-vs b, .lgm .lg-mvs b, .wk-cl b { font-size: clamp(16px, 5.4vw, 24px) !important; }
+  /* (the two clans on a phone: crest over name, so a name has the room to wrap at its spaces) */
+  .lgm .lg-mvs > div, .lgm .lg-mvs > div.r { flex-direction: column !important; text-align: center !important; gap: 4px !important; }
+}

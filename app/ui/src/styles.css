@@ -2438,3 +2438,9 @@ html.overlay body { background: var(--bg); }
 .career-menu-sub:hover { color: var(--bone); }
 .career-menu-sub[aria-current="page"] { color: var(--signal); font-weight: 700; }
 .career-menu-sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0, 0, 0, .3); }
+
+/* careerux review: the career block tighter, and only the career menu scrolls when it's long */
+.career-menu-line { padding-bottom: 4px; }
+@media (min-width: 761px) {
+  .career-menu { max-height: calc(100vh - 430px); min-height: 200px; overflow-y: auto; scrollbar-width: thin; }
+}
