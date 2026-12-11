@@ -2,7 +2,8 @@
 //!
 //! - **Rules by year**: MR12 (24 rounds, first to 13) until winter 2004, MR15 (30, first to 16) from
 //!   then on, the way the leagues moved [era].
-//! - **The map pool by year**: aztec and dust leave as nuke and train come in (2005 on).
+//! - **The map pool by year**: the pools the 1.6 research found (`pool`): the CPL maps early,
+//!   CEVO's russka and forge, tuscan from 2006, mirage only 2010-12.
 //! - **Each new year**: veterans may retire (from 30, more likely with age: a farewell line in your
 //!   channel; your clan opens tryouts; another clan signs new talent in their place), and the news
 //!   says what changed.
@@ -38,12 +39,22 @@ pub fn maxrounds_now(c: &Career) -> u32 {
     maxrounds(c.year, &c.season)
 }
 
-/// The weeks' maps that year (eight, one a week and the final's)
+/// The weeks' maps that year (eight, one a week and the final's), from the pools the 1.6 research
+/// found (tactics-research COVERAGE.md pool rows): nuke and train were in every pool from 2003;
+/// the CPL years had cpl_mill, cbble, aztec and cpl_fire (2003-05), cpl_strike and clan1_mill
+/// (2005); CEVO played russka from 2005 and forge from 2006; tuscan from late 2005 and in the
+/// core 2008-11; WEM 2008 brought the old maps back; mirage only 2010-12 (listed for ESWC 2008
+/// but never played, first games at DreamHack Winter 2010)
 pub fn pool(year: u32) -> &'static [&'static str] {
     match year {
-        ..=2004 => &["de_dust2", "de_inferno", "de_aztec", "de_cbble", "de_dust2", "de_inferno", "de_dust", "de_aztec"],
-        2005 => &["de_dust2", "de_inferno", "de_nuke", "de_cbble", "de_dust2", "de_train", "de_inferno", "de_aztec"],
-        _ => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_cbble", "de_dust2", "de_inferno", "de_nuke"],
+        ..=2004 => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_cpl_mill", "de_cbble", "de_aztec", "de_cpl_fire"],
+        2005 => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_cpl_mill", "de_cbble", "de_cpl_strike", "de_russka"],
+        2006 => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_tuscan", "de_cbble", "de_cpl_strike", "de_forge"],
+        2007 => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_tuscan", "de_aztec", "de_forge", "de_dust2"],
+        2008 => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_tuscan", "de_clan1_mill", "de_cpl_fire", "de_cpl_strike"],
+        2009 => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_tuscan", "de_dust2", "de_inferno", "de_nuke"],
+        2010..=2012 => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_tuscan", "de_mirage", "de_dust2", "de_inferno"],
+        _ => &["de_dust2", "de_inferno", "de_nuke", "de_train", "de_tuscan", "de_dust2", "de_inferno", "de_nuke"],
     }
 }
 
@@ -246,13 +257,20 @@ mod tests {
 
     #[test]
     fn the_pool_changes_with_the_years() {
+        for y in 2003..2016 {
+            assert_eq!(pool(y).len(), 8, "{y}");
+            // the four maps every pool had
+            for m in ["de_dust2", "de_inferno", "de_nuke", "de_train"] {
+                assert!(pool(y).contains(&m), "{y} {m}");
+            }
+            assert_eq!(pool(y).contains(&"de_mirage"), (2010..=2012).contains(&y), "{y}: mirage only 2010-12");
+        }
         let (came, went) = pool_change(2005);
-        assert!(came.contains(&"de_nuke") && came.contains(&"de_train"));
-        assert!(went.contains(&"de_dust"));
+        assert!(came.contains(&"de_cpl_strike") && came.contains(&"de_russka"));
+        assert!(went.contains(&"de_aztec") && went.contains(&"de_cpl_fire"));
         let (came, went) = pool_change(2006);
-        assert!(came.is_empty() && went.contains(&"de_aztec"));
-        assert_eq!(pool(2004).len(), 8);
-        assert_eq!(pool(2007).len(), 8);
+        assert!(came.contains(&"de_tuscan") && came.contains(&"de_forge") && went.contains(&"de_cpl_mill"));
+        assert!(!pool(2004).contains(&"de_tuscan"));
     }
 
     #[test]

@@ -1,5 +1,5 @@
 {
- "_note": "The maps every game gets (setup's core-funmaps step): the classics the fun modes are played on and GameBanana's most downloaded maps, each pinned to one file checked to be whole (every model, sprite, sky and wad texture it names in the download or the game, textures inside the map). An entry with \"pick\" takes only its listed maps (and the files they name) out of a map pack. The map presets switch to the matching mode when one loads.",
+ "_note": "The maps every game gets (setup's core-funmaps step): the classics the fun modes are played on and GameBanana's most downloaded maps, each pinned to one file checked to be whole; plus the 1.6 era's competition maps Career's pools use (cpl_mill, clan1_mill, cpl_strike, cpl_fire, forge, contra, russka; textures all inside the .bsp) (every model, sprite, sky and wad texture it names in the download or the game, textures inside the map). An entry with \"pick\" takes only its listed maps (and the files they name) out of a map pack. The map presets switch to the matching mode when one loads.",
  "id": "funmaps",
  "name": "Fun and popular maps",
  "maps": [
@@ -60,6 +60,13 @@
   {"mod": 89652, "file": 320276, "maps": ["jail_healbrake"]},
   {"mod": 90102, "file": 294775, "maps": ["jail_xgames"]},
   {"mod": 90275, "file": 313370, "maps": ["jb_snow"]},
-  {"mod": 90285, "file": 300875, "maps": ["jb_temple"]}
+  {"mod": 90285, "file": 300875, "maps": ["jb_temple"]},
+  {"mod": 83491, "file": 317605, "maps": ["de_cpl_mill"], "pick": true},
+  {"mod": 83420, "file": 310978, "maps": ["de_clan1_mill"]},
+  {"mod": 83493, "file": 318354, "maps": ["de_cpl_strike"], "pick": true},
+  {"mod": 83489, "file": 447685, "maps": ["de_cpl_fire"], "pick": true},
+  {"mod": 84037, "file": 304560, "maps": ["de_forge"]},
+  {"mod": 83477, "file": 311171, "maps": ["de_contra"]},
+  {"mod": 84906, "file": 316613, "maps": ["de_russka"]}
  ]
 }
