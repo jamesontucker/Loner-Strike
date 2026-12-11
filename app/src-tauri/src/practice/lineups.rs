@@ -237,6 +237,23 @@ mod tests {
         assert_eq!(l.view, [-10.5, 90.0]);
     }
 
+    /// Every shipped library file parses whole: no throw is dropped, ids are unique, and a map
+    /// stays inside the brain's 256 lineups.
+    #[test]
+    fn shipped_library_reads_every_throw() {
+        let maps = library_maps();
+        assert!(maps.len() >= 6, "{maps:?}");
+        for map in maps.keys() {
+            let raw = library_text(map).unwrap().lines().filter(|l| l.starts_with("throw ")).count();
+            let got = library(map);
+            assert!(raw > 0, "{map}: no throws");
+            assert_eq!(got.len(), raw, "{map}: a throw didn't read");
+            assert!(got.len() <= 256, "{map}: {} lineups", got.len());
+            let ids: std::collections::BTreeSet<u32> = got.iter().map(|l| l.id).collect();
+            assert_eq!(ids.len(), got.len(), "{map}: repeated ids");
+        }
+    }
+
     #[test]
     fn default_radius_by_kind() {
         let text = "lsp 1\nthrow id=4 kind=he at=1,2,3 view=0,0 vel=1,2,3 land=4,5,6 how=stand name=HE 4\n";
