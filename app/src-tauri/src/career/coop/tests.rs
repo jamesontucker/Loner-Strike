@@ -379,3 +379,119 @@ fn the_host_on_the_nights_server_by_steamid_else_from_this_computer() {
     assert_eq!(nights::host_userid(status, "", false), None, "through a tunnel: never by address");
     assert_eq!(nights::host_userid(status, "STEAM_0:1:4242", false), Some(7));
 }
+
+#[test]
+fn game_feel_counts_each_person() {
+    let mut c = career(&format!("c-coop-feel-{}", crate::control::random_hex(3)));
+    let (m, _) = link::test_add(&c.id, "Kev", "STEAM_0:1:5151", "");
+    let pid = kev(&mut c, &m.id);
+    c.player_mut(&pid).unwrap().bench = false;
+    let n = Night { id: "w1".into(), kind: "match".into(), vs: c.others[0].id.clone(), map: "de_dust2".into(), maxrounds: 30, how: "coop".into(), state: "next".into(), ..Default::default() };
+    let mut k = get(&c);
+    k.ready = Some(Ready { night: "w1".into(), answers: [(m.id.clone(), "ready".to_string())].into_iter().collect(), ..Default::default() });
+    put(&mut c, &k);
+    let t = crate::career::feel::tonight(&c, &n, false, None);
+    let mine: Vec<_> = t.contracts.iter().filter(|x| x.who == pid).collect();
+    let on = t.features.get("contracts").copied().unwrap_or("off");
+    if on != "off" {
+        assert_eq!(mine.len(), 1 + (on == "on") as usize, "{on}");
+        let kinds: Vec<_> = t.contracts.iter().map(|x| x.kind).collect();
+        let mut uniq = kinds.clone();
+        uniq.dedup();
+        assert_eq!(kinds.len(), uniq.len(), "one of each kind: {kinds:?}");
+    }
+}
+
+/// A real co-op night on the hidden dedicated server (ignored: run by hand on a computer with a game
+/// server folder; see tools/health.rs test_coop_run for LS_SIM_SERVER / LS_SIM_HIDDEN / LS_SIM_HL).
+/// A friend listed for tonight who never joins (his stand-in plays his name after peoplewait), the
+/// game feel on, the result and the game feel's result brought in as bring_in does, the scrapbook
+/// card made and handed to the friend (card_for). LS_COOP_SERVE_MIN > 0: then the link is served on
+/// 127.0.0.1:27131 with a new invite in LS_COOP_INVITE, for the friend-protocol stand-in.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn coop_night_real() {
+    let map = std::env::var("LS_SIM_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let mut c = career(&format!("c-coop-real-{}", crate::control::random_hex(3)));
+    c.clan.name = "Basement Heroes".into();
+    let (m, _) = link::test_add(&c.id, "Kev", "STEAM_0:1:777001", "");
+    let pid = kev(&mut c, &m.id);
+    c.player_mut(&pid).unwrap().bench = false;
+    crate::career::feel::set(&mut c, &json!({"set": {"ritual": "on", "report": "on", "leave": "on", "hltv": "on", "clutch": "on", "contracts": "on", "milestones": "on"}})).unwrap();
+    let night = c.nights.iter().find(|n| n.kind == "match").unwrap().id.clone();
+    {
+        let n = c.night_mut(&night).unwrap();
+        n.maxrounds = 6;
+        n.map = map.clone();
+        n.how = "coop".into();
+        n.starts = 1;
+        n.state = "simulating".into();
+    }
+    let mut k = get(&c);
+    k.ready = Some(Ready { night: night.clone(), answers: [(m.id.clone(), "ready".to_string())].into_iter().collect(), ..Default::default() });
+    put(&mut c, &k);
+    let n = c.night(&night).unwrap().clone();
+    let match_id = crate::career::night::match_id(&c, &n);
+    let out = crate::career::sim_dir(&c, &match_id);
+    let _ = std::fs::remove_dir_all(&out);
+    let stage = out.join("stage");
+    let data = stage.join("addons/amxmodx/data/gamemodes");
+    let (_, plan) = crate::career::night::write_night(None, &stage, &data, &c, &n).unwrap();
+    let plan = plan.expect("game feel is on tonight");
+    // (the bench: no one joins, so short waits)
+    let ini = data.join(crate::career::night::MATCH_FILE);
+    let mut text = std::fs::read_to_string(&ini).unwrap();
+    assert!(text.contains("humans=STEAM_0:1:777001|"), "{text}");
+    text.push_str("peoplewait=20\r\nholdsecs=20\r\n");
+    std::fs::write(&ini, text).unwrap();
+    let feel_ini = std::fs::read_to_string(data.join(crate::career::feel::INI)).unwrap();
+    println!("career_feel.ini:\n{feel_ini}");
+    assert!(feel_ini.lines().filter(|l| l.starts_with("you=")).count() >= 2, "the host and Kev");
+    assert!(feel_ini.lines().any(|l| l.starts_with("contract=") && l.contains("[bH]Kev")), "Kev's own contract");
+    let files = nights::stage_files(&stage);
+    let _ = std::fs::remove_dir_all(&stage);
+    c.night_mut(&night).unwrap().extra.insert("feel".into(), plan);
+    crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
+    let port = crate::tools::health::free_port().unwrap();
+    let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files: vec![], timescale: 3.0, out: out.clone() };
+    let plugins = vec![crate::career::feel::PLUGIN.to_string()];
+    let map2 = map.clone();
+    let r = tokio::task::spawn_blocking(move || crate::tools::health::test_coop_run(&map2, run, port, "Coopbench12345".into(), files, plugins)).await.unwrap();
+    println!("run: {r:?}");
+    let result = std::fs::read_to_string(out.join(crate::career::night::RESULT_FILE)).expect("the night's result");
+    let feel_result = std::fs::read_to_string(out.join(crate::career::feel::RESULT)).expect("game feel ran on the hidden server: career_feel_result.json");
+    println!("career_feel_result.json: {feel_result}");
+    // brought in as bring_in does for a co-op night
+    let mut o = crate::career::night::parse_result(&result, &match_id, &c, &n).expect("a complete result");
+    o.how = "coop".into();
+    from_result(&mut c, &n, &result, &match_id);
+    let looks_before = crate::career::feel::look_ids(&c);
+    crate::career::finish_night(&mut c, &n, o);
+    crate::career::feel::after_result(&mut c, &night, Some((out.as_path(), out.as_path())), &match_id, &looks_before, None);
+    after_feel(&mut c, &night);
+    let nn = c.night(&night).unwrap();
+    println!("feelResult: {}", nn.extra.get("feelResult").map(|v| v.to_string()).unwrap_or_default());
+    println!("scrapbook: {:?} coopCard: {:?} rewards: {:?}", nn.extra.get("scrapbook"), nn.extra.get("coopCard"), nn.extra.get("feelRewards"));
+    let card = card_for(&c, &night).expect("Kev's scrapbook card");
+    assert!(card["png"].as_str().unwrap().len() > 1000);
+    let fr: Value = serde_json::from_str(&feel_result).unwrap();
+    assert!(fr["contracts"].as_array().unwrap().iter().any(|x| x["who"].as_str().unwrap_or("").contains("Kev")), "Kev's contract tracked: {fr}");
+    crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
+    if let Ok(dir) = std::env::var("LS_COOP_REAL") {
+        let _ = std::fs::create_dir_all(&dir);
+        let _ = std::fs::write(std::path::Path::new(&dir).join("card.png"), base64::Engine::decode(&base64::engine::general_purpose::STANDARD, card["png"].as_str().unwrap()).unwrap());
+        let _ = std::fs::write(std::path::Path::new(&dir).join("career_feel_result.json"), &feel_result);
+        let _ = std::fs::write(std::path::Path::new(&dir).join("career_result.json"), &result);
+    }
+    // the friend-protocol stand-in from another computer
+    let mins: u64 = std::env::var("LS_COOP_SERVE_MIN").ok().and_then(|m| m.parse().ok()).unwrap_or(0);
+    if mins > 0 {
+        let st = state();
+        let p = crate::control::test_serve(st.clone(), 27131).await.unwrap();
+        crate::control::test_share_addresses(vec![format!("127.0.0.1:{p}")]);
+        let (_, text) = link::invite(&c.id, &c.clan.name, "cstrike", "Gizmo").unwrap();
+        std::fs::write(std::env::var("LS_COOP_INVITE").unwrap_or_else(|_| "coop-invite.txt".into()), &text).unwrap();
+        println!("SERVING 127.0.0.1:{p} night {night}");
+        tokio::time::sleep(std::time::Duration::from_secs(mins * 60)).await;
+    }
+}

@@ -577,11 +577,51 @@ fn tag_line(c: &Career, n: &Night) -> String {
     }
 }
 
-/// The people in the game tonight, by their in-game names (their Steam name with the clan tag).
-/// One person now; a co-op night lists each (up to 5: career::coop, when it's there).
-fn people(c: &Career, _n: &Night) -> Vec<String> {
+/// The people in the game tonight, by their in-game names (their Steam name with the clan tag): the
+/// host first, then on a co-op night each friend playing as themselves (career::coop, up to 5 in all)
+fn people(c: &Career, n: &Night) -> Vec<String> {
     let p = Player { name: crate::steam::player_name().unwrap_or_else(|| "Player".into()), clan: c.clan.id.clone(), ..Default::default() };
-    vec![super::clan::game_name(c, &p)]
+    let mut out = vec![super::clan::game_name(c, &p)];
+    out.extend(super::coop::people(c, n).into_iter().map(|(_, name, _, _)| name));
+    out.truncate(5);
+    out
+}
+
+/// Co-op: one contract per friend playing tonight (two on Full), by their position, each of a kind no
+/// one else has tonight (the plugin and apply_contracts tell them apart by kind)
+fn person_contracts(c: &Career, n: &Night, per: usize, out: &mut Vec<Contract>) {
+    if per == 0 {
+        return;
+    }
+    let rounds = n.maxrounds.max(10);
+    let scale = |full: u32| ((full * rounds) / 30).max(1);
+    for (id, name, _, pos) in super::coop::people(c, n) {
+        let short = c.player(&id).map(|p| p.name.clone()).unwrap_or_default();
+        let prefs: &[&'static str] = match pos.as_str() {
+            "entry" => &["opening", "multi", "hs"],
+            "awp" => &["opening", "hs", "multi"],
+            "support" => &["trade", "flashkill", "plant"],
+            "lurk" => &["multi", "hs", "trade"],
+            _ => &["trade", "defuse", "hs"],
+        };
+        let mut given = 0;
+        for kind in prefs.iter().copied() {
+            if given >= per || out.iter().any(|k| k.kind == kind) {
+                continue;
+            }
+            let (t, text, done) = match kind {
+                "opening" => (scale(5), format!("{short} opens {} rounds", scale(5)), format!("{short} opened {} rounds", scale(5))),
+                "multi" => (scale(3), format!("{short} gets 3+ kills in {} rounds", scale(3)), format!("{short} had {} big rounds", scale(3))),
+                "hs" => (scale(10), format!("{short} lands {} headshot kills", scale(10)), format!("{short} landed {} headshots", scale(10))),
+                "trade" => (scale(4), format!("{short} trades {} deaths", scale(4)), format!("{short} traded {} deaths", scale(4))),
+                "flashkill" => (scale(3), format!("{short} sets up {} kills on flashed enemies", scale(3)), format!("{} kills on flashed enemies", scale(3))),
+                "plant" => (scale(4), format!("{short} plants {} bombs", scale(4)), format!("{short} planted {} bombs", scale(4))),
+                _ => (scale(2), format!("{short} defuses {} bombs", scale(2)), format!("{short} defused {} bombs", scale(2))),
+            };
+            out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text, done, reward: "morale", reward_text: format!("{short} +morale"), from: "coop".into(), why: "Tonight's contract for a friend in the five.".into() });
+            given += 1;
+        }
+    }
 }
 
 /// Everything the app decides for tonight, written into career_feel.ini and kept with the night
@@ -696,11 +736,14 @@ pub fn ini(c: &Career, n: &Night, id: &str, t: &Tonight, sprites: &art::Sprites)
 pub fn tonight(c: &Career, n: &Night, quake_ready: bool, host: Option<&str>) -> Tonight {
     let features = resolve(c, n, quake_ready);
     let ft = |k: &str| features.get(k).copied().unwrap_or("off");
-    let contracts = contracts(c, n, match ft("contracts") {
+    let per = match ft("contracts") {
         "on" => 2,
         "light" => 1,
         _ => 0,
-    });
+    };
+    let mut contracts = contracts(c, n, per);
+    // (co-op: one per friend too, two on Full)
+    person_contracts(c, n, per, &mut contracts);
     let milestones = milestones(c, n, ft("milestones"));
     let token = new_token();
     let report_url = match host.and_then(loopback) {

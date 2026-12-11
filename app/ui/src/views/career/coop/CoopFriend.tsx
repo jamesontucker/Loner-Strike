@@ -89,7 +89,7 @@ export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
   );
 }
 
-const TABS = ["team", "league", "locker", "me"] as const;
+const TABS = ["team", "league", "locker", "scrapbook", "me"] as const;
 type FTab = (typeof TABS)[number];
 
 /** One clan you play in, through the host's app */
@@ -173,6 +173,7 @@ export function CoopClan({ id, back }: { id: string; back: () => void }) {
       {tab === "team" && <TeamView v={v} />}
       {tab === "league" && <LeagueView v={v} />}
       {tab === "locker" && <LockerView v={v} act={act} busy={b} />}
+      {tab === "scrapbook" && <Scrapbook id={id} v={v} />}
       {tab === "me" && (
         <>
           {v.me.player && <PlayerCard p={v.me.player} results={v.results} />}
@@ -407,6 +408,29 @@ function Officer({ v, act, busy }: { v: FriendView; act: Act; busy: (k: string) 
         <select value={a} onChange={(e) => setA(e.target.value)} aria-label={t("officer.in5")}><option value="">{t("officer.in5")}</option>{five.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
         <select value={b} onChange={(e) => setB(e.target.value)} aria-label={t("officer.other")}><option value="">{t("officer.other")}</option>{[...five, ...bench].filter((p) => p.id !== a).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
         <BusyButton busy={busy("oswap")} label={t("officer.swap")} busyLabel={t("saving")} disabled={!a || !b} onClick={() => act("oswap", { do: "officer", "do2": "lineup", a, b }, t("saving"))} />
+      </div>
+    </section>
+  );
+}
+
+/** The co-op nights' scrapbook: the card the host's app drew from the final scoreboard, kept here once
+ *  fetched, and this friend's own numbers from that night */
+function Scrapbook({ id, v }: { id: string; v: FriendView }) {
+  const { t } = useT("coop");
+  const items = v.scrapbook ?? [];
+  if (!items.length) return <section className="rooms-box coop-box" data-coop-scrapbook><p className="rooms-dim">{t("scrap.none")}</p></section>;
+  return (
+    <section className="rooms-box coop-box" data-coop-scrapbook>
+      <div className="coop-scraps">
+        {items.map((s) => (
+          <figure key={s.night} className="coop-scrap" data-scrap={s.night}>
+            <img src={`/api/coop/joined/${enc(id)}/card/${enc(s.night)}`} alt={t("scrap.alt", { vs: s.vs, map: s.map })} loading="lazy" />
+            <figcaption>
+              <b>{t("league.result", { vs: s.vs, map: s.map, us: s.score[0], them: s.score[1] })}</b>
+              {s.mine && <span>{t("scrap.mine", { k: s.mine.k, d: s.mine.d, adr: s.mine.adr, rating: s.mine.rating.toFixed(2) })}{s.mine.mvp ? ` · ${t("mvp")}` : ""}</span>}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );

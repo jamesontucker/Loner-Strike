@@ -240,6 +240,31 @@ pub fn act(id: &str, what: &str, body: &Value) -> Result<Value, String> {
     Ok(v)
 }
 
+/// A co-op night's scrapbook card from the host's app (the PNG), kept here once fetched, so it stays
+/// with the friend (and shows while the host is offline)
+pub fn card(id: &str, night: &str) -> Result<Vec<u8>, String> {
+    use base64::Engine;
+    let ok_night = !night.is_empty() && night.len() <= 40 && night.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-');
+    let j = get_joined(id).filter(|_| ok_night).ok_or_else(|| crate::i18n::Msg::new("coop.notJoined", "That co-op clan isn't in your list any more.").en())?;
+    let dir = crate::localdata::dir("coop-cards").join(&j.id);
+    let file = dir.join(format!("{night}.png"));
+    if let Ok(b) = std::fs::read(&file) {
+        return Ok(b);
+    }
+    let v = call(&j, "POST", "/api/coop/friend/card", Some(&json!({"night": night}))).map_err(|(_, why)| why)?;
+    if let Some(e) = v["error"].as_str() {
+        return Err(e.chars().take(300).collect());
+    }
+    let png = base64::engine::general_purpose::STANDARD.decode(v["png"].as_str().unwrap_or("")).map_err(|_| crate::i18n::Msg::new("coop.strange", "The host's Loner-Strike answered strangely. Try again.").en())?;
+    // (only a PNG is kept and shown)
+    if !png.starts_with(b"\x89PNG\r\n\x1a\n") || png.len() > 3 << 20 {
+        return Err(crate::i18n::Msg::new("coop.strange", "The host's Loner-Strike answered strangely. Try again.").en());
+    }
+    let _ = std::fs::create_dir_all(&dir);
+    let _ = std::fs::write(&file, &png);
+    Ok(png)
+}
+
 /// Tonight's co-op night: where and with what password, then the game joins (the password never
 /// shows anywhere)
 pub fn play(st: &Shared, id: &str, restart: bool) -> Result<Value, String> {
@@ -519,6 +544,17 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
     blocking(move || play(&st, &id, restart).map_or_else(err, ok)).await
 }
 
+async fn api_card(UrlPath((id, night)): UrlPath<(String, String)>, on: On, phone: Phone) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    if !crate::server::owner(&on, &phone) {
+        return forbidden().into_response();
+    }
+    match blocking(move || card(&id, &night)).await {
+        Ok(png) => ([(axum::http::header::CONTENT_TYPE, "image/png"), (axum::http::header::CACHE_CONTROL, "private, max-age=86400")], png).into_response(),
+        Err(e) => (StatusCode::NOT_FOUND, Json(json!({"error": e}))).into_response(),
+    }
+}
+
 async fn api_leave(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: On) -> Reply {
     if !from_panel(&headers) || on.is_none() {
         return forbidden();
@@ -534,6 +570,7 @@ pub fn local_routes() -> Router<Shared> {
         .route("/api/coop/joined/:id/act", post(api_act))
         .route("/api/coop/joined/:id/play", post(api_play))
         .route("/api/coop/joined/:id/leave", post(api_leave))
+        .route("/api/coop/joined/:id/card/:night", get(api_card))
 }
 
 #[cfg(test)]

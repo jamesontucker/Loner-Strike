@@ -151,6 +151,7 @@ function friendApp() {
     budget: { cap: 260, min: 20, max: 95, positions: ["entry", "awp", "support", "lurk", "anchor"], guns: ["ak47", "m4a1", "awp"], full: false },
     avail: null, votes: [{ id: "v1", kind: "plan", night: "w6", about: "T opening on de_dust2", options: ["Long", "Mid"], mine: null, count: [1, 0], bots: [{ name: "Nap", pick: 0 }], picked: null, binding: false }],
     suggestions: [], offnights: { left: 2 }, version: "2.0.0",
+    scrapbook: [{ night: "w5", kind: "match", vs: "Sauna Rush", map: "de_inferno", score: [16, 11], mine: { k: 21, d: 14, hs: 9, adr: 82, clutch: 1, rating: 1.24, mvp: true }, lines: [] }],
   });
   const joined = { id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: { id: "w6", kind: "match", vs: "Night Shift", map: "de_dust2", at: 1765400000, state: "next", how: "", in_five: true }, card, as_of: 1765390000 } };
   const posts: [string, Body][] = [];
@@ -255,6 +256,11 @@ test.describe("the friend", () => {
     await expect(clan.locator("[data-coop-card]")).toContainText("When bots play a night without you");
     await expect(clan.locator("[data-coop-card]")).toContainText("58 ▲");
     await expect(clan.locator("[data-coop-stage2f]")).toContainText("T opening on de_dust2");
+    // the scrapbook: the card from the host's app, with Kev's own numbers
+    await clan.getByRole("button", { name: "Scrapbook" }).click();
+    const scrap = clan.locator("[data-scrap=w5]");
+    await expect(scrap.locator("img")).toHaveAttribute("src", "/api/coop/joined/cj-1/card/w5");
+    await expect(scrap).toContainText("you 21-14, 82 damage a round, rating 1.24 · MVP");
     expect(await noSideScroll(page)).toBe(true);
     expect(errors).toEqual([]);
   });

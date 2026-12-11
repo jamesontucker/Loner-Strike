@@ -195,7 +195,8 @@
     "team": "Team",
     "league": "League",
     "locker": "Locker room",
-    "me": "My player"
+    "me": "My player",
+    "scrapbook": "Scrapbook"
   },
   "person": "Person",
   "bot": "Bot",
@@ -302,5 +303,10 @@
   "ov": {
     "vs": "vs {{vs}}",
     "score": "Round {{round}} of {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "No co-op nights with a scrapbook card yet.",
+    "alt": "The final scoreboard vs {{vs}} on {{map}}",
+    "mine": "you {{k}}-{{d}}, {{adr}} damage a round, rating {{rating}}"
   }
 }

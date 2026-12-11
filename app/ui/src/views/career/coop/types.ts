@@ -38,6 +38,8 @@ export type FriendView = {
   votes: { id: string; kind: string; night: string; about: string; options: string[]; mine: number | null; count: number[]; bots: { name: string; pick: number }[]; picked: number | null; binding: boolean }[];
   suggestions: { id: string; kind: string; text: string; taken: boolean | null; why: string }[];
   offnights: { left: number };
+  /** co-op nights' scrapbook cards (the host's app draws them; fetched over the link) with this friend's own line */
+  scrapbook?: { night: string; kind: string; vs: string; map: string; score: [number, number]; mine: { k: number; d: number; hs: number; adr: number; clutch: number; rating: number; mvp: boolean } | null; lines: unknown[] }[];
   version: string;
 };
 export type Joined = { id: string; clan: string; tag: string; game: string; host: string; added: string; cache: { next: FriendView["next"] | null; card: Card | null; as_of: number } };

@@ -1090,6 +1090,9 @@ const FROM_GAME_NOTE: &str = "There's no server on this computer, so the simulat
 /// Co-op Career (career/coop/nights.rs): the night on the hidden server is for people too: (match id,
 /// the UDP port friends reach it at, its join password). Set while one is being started or runs.
 static COOP: Mutex<Option<(String, u16, String)>> = Mutex::new(None);
+/// A co-op night's other files (game feel sprites, clan models: binary) and the plugins it adds to the
+/// mode's list for this run only (gm_careerfeel): (match id, files, plugins)
+static COOP_EXTRA: Mutex<Option<(String, Vec<(String, Vec<u8>)>, Vec<String>)>> = Mutex::new(None);
 /// Starting a co-op night: the host's game being open doesn't stop it
 static COOP_STARTING: AtomicBool = AtomicBool::new(false);
 /// The running Career night's console on the hidden server (password, port), for co-op's kicks
@@ -1108,10 +1111,15 @@ fn start_coop_password_ok(p: &str) -> bool {
     p.len() >= 12 && p.len() <= 32 && p.chars().all(|c| c.is_ascii_alphanumeric())
 }
 
-pub(crate) fn start_coop(st: &Shared, map: &str, minutes: u32, career: CareerRun, port: u16, password: String) -> Result<Value, String> {
+pub(crate) fn start_coop(st: &Shared, map: &str, minutes: u32, career: CareerRun, port: u16, password: String, files: Vec<(String, Vec<u8>)>, plugins: Vec<String>) -> Result<Value, String> {
     if !start_coop_password_ok(&password) {
         return Err(INTERNAL.into());
     }
+    // (paths inside the game folder only)
+    if files.iter().any(|(rel, _)| rel.contains("..") || rel.starts_with('/') || rel.starts_with('\\') || rel.contains(':')) || plugins.iter().any(|p| !p.ends_with(".amxx") || !p.chars().all(|c| c.is_ascii_alphanumeric() || "_.-".contains(c))) {
+        return Err(INTERNAL.into());
+    }
+    *COOP_EXTRA.lock().unwrap_or_else(|e| e.into_inner()) = Some((career.match_id.clone(), files, plugins));
     *COOP.lock().unwrap_or_else(|e| e.into_inner()) = Some((career.match_id.clone(), port, password));
     COOP_STARTING.store(true, Ordering::SeqCst);
     let r = start_career(st, map, minutes, career);
@@ -1126,6 +1134,48 @@ pub(crate) fn start_coop(st: &Shared, map: &str, minutes: u32, career: CareerRun
 pub(crate) fn coop_match() -> Option<String> {
     let id = COOP.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(id, _, _)| id.clone())?;
     running_now().then_some(id)
+}
+
+#[cfg(test)]
+/// Co-op's real-server test (career/coop/tests.rs coop_night_real): the hidden server from
+/// LS_SIM_SERVER (a server folder, only read) into LS_SIM_HIDDEN, the map from LS_SIM_HL, kept
+/// on 127.0.0.1, with this co-op night's port, password, files and plugins
+pub(crate) fn test_coop_run(map: &str, career: CareerRun, port: u16, password: String, files: Vec<(String, Vec<u8>)>, plugins: Vec<String>) -> Result<Option<String>, String> {
+    let var = |k: &str| std::env::var(k).ok();
+    let hl = PathBuf::from(var("LS_SIM_HL").expect("LS_SIM_HL"));
+    let server = PathBuf::from(var("LS_SIM_SERVER").expect("LS_SIM_SERVER"));
+    let hidden = PathBuf::from(var("LS_SIM_HIDDEN").expect("LS_SIM_HIDDEN"));
+    assert_eq!(hidden.file_name().unwrap(), HIDDEN);
+    COOP_LOCAL_TEST.store(true, Ordering::SeqCst);
+    *COOP.lock().unwrap() = Some((career.match_id.clone(), port, password));
+    *COOP_EXTRA.lock().unwrap() = Some((career.match_id.clone(), files, plugins));
+    let mf = super::mapinfo::locate(&crate::game::Game::new(&hl, "cstrike"), map).expect("the map");
+    let (nav, lsv) = nav_files(&hl, &mf);
+    let kind = if cfg!(windows) { "windows" } else if cfg!(target_os = "macos") { "crossover" } else { "linux" };
+    let p = Plan {
+        asked: Asked { map: map.into(), mode: "match".into(), bots: 0, minutes: 25, skill: None },
+        mode_name: "test".into(),
+        client: crate::steam::Install { hl: hl.clone(), kind: kind.into(), bottle: None, games: vec!["cstrike".into()], dedicated: false },
+        src: Source { id: "coop-test".into(), name: "coop-test".into(), game: "cstrike".into(), dir: Some(server) },
+        res: None,
+        map: mf,
+        nav: nav.expect("the map has no nav"),
+        lsv,
+        hidden: hidden.clone(),
+        id: format!("{}", now_ms()),
+        when: now_ms() / 1000,
+        duel: None,
+        lsp: None,
+        test: None,
+        career: Some(career),
+    };
+    *RUN.lock().unwrap() = Some(Run { kind: "career", phase: "preparing", ..Default::default() });
+    let r = run_career(p);
+    pkill_hidden(&hidden);
+    *COOP.lock().unwrap() = None;
+    *COOP_EXTRA.lock().unwrap() = None;
+    COOP_LOCAL_TEST.store(false, Ordering::SeqCst);
+    r
 }
 
 /// A console command on the running Career night's server (co-op: kicking someone removed)
@@ -1350,9 +1400,22 @@ pub fn server_args_with(game: &str, port: u16, password: &str, map: &str, before
     v
 }
 
+/// Tests on a computer people use: a co-op night's server stays on 127.0.0.1 (no firewall question)
+#[cfg(test)]
+static COOP_LOCAL_TEST: AtomicBool = AtomicBool::new(false);
+
 /// A co-op night's start options: every address instead of this computer only, and not a LAN
 /// server (friends come from the internet); still never listed (-nomaster)
 pub fn coop_args(a: Vec<String>) -> Vec<String> {
+    #[cfg(test)]
+    if COOP_LOCAL_TEST.load(Ordering::SeqCst) {
+        // (+ip 127.0.0.1 kept; not a LAN server, as for real)
+        return a.into_iter().scan(false, |lan, x| {
+            let y = if *lan { "0".to_string() } else { x.clone() };
+            *lan = x == "+sv_lan";
+            Some(y)
+        }).collect();
+    }
     let mut out = Vec::with_capacity(a.len());
     let mut it = a.into_iter().peekable();
     while let Some(x) = it.next() {
@@ -1494,6 +1557,22 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         extra.push_str(&format!("sv_lan 0\nsv_password \"{pw}\"\n"));
     }
     configure(gdir, &p.asked, &password, &extra)?;
+    // co-op: this run's extra plugins (gm_careerfeel) after the mode's own, when the copy has them
+    if let Some(c) = &p.career {
+        let plugins = COOP_EXTRA.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|(id, _, _)| *id == c.match_id).map(|(_, _, pl)| pl.clone()).unwrap_or_default();
+        let am = gdir.join("addons/amxmodx");
+        let list = am.join("configs/plugins-gamemode.ini");
+        let mut text = crate::sys::read_latin1(&list).unwrap_or_default();
+        for pl in plugins.iter().filter(|pl| am.join("plugins").join(pl).is_file()) {
+            if !text.lines().any(|l| l.trim() == pl.as_str()) {
+                if !text.ends_with('\n') && !text.is_empty() {
+                    text.push('\n');
+                }
+                text.push_str(&format!("{pl}\n"));
+            }
+        }
+        write(&list, &text)?;
+    }
     let simrec = gdir.join("addons/amxmodx/data/simrec");
     let _ = std::fs::remove_dir_all(&simrec);
     let logs = [p.hidden.join("qconsole.log"), gdir.join("qconsole.log"), p.hidden.join("health-server.log")];
@@ -1664,9 +1743,13 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 break Ended::Done;
             }
             if let Some(v) = read("career_live.json") {
-                // (kept next to the result as it goes: the page, the overlay and co-op friends read the score)
+                // (kept next to the result as it goes: the page, the overlay and co-op friends read the score,
+                // and the game feel's live numbers: contracts, viewers)
                 if std::fs::create_dir_all(&c.out).is_ok() {
                     let _ = std::fs::write(c.out.join("career_live.json"), v.to_string());
+                    if let Ok(f) = std::fs::read(data.join("career_feel_live.json")) {
+                        let _ = std::fs::write(c.out.join("career_feel_live.json"), f);
+                    }
                 }
                 let (r, m) = (v["round"].as_u64().unwrap_or(0), v["maxrounds"].as_u64().unwrap_or(0));
                 update(|run| run.detail = format!("Round {} of {m}: {} - {}", r + 1, v["score"][0], v["score"][1]));
@@ -1828,8 +1911,18 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
         for (rel, text) in &c.files {
             write(&gdir.join(rel), text)?;
         }
-        for f in ["career_result.json", "career_live.json"] {
+        for f in ["career_result.json", "career_live.json", "career_feel_result.json", "career_feel_live.json"] {
             let _ = std::fs::remove_file(gdir.join("addons/amxmodx/data/gamemodes").join(f));
+        }
+        // co-op: the night's binary files (game feel sprites, clan models)
+        if let Some((_, files, _)) = COOP_EXTRA.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|(id, _, _)| *id == c.match_id) {
+            for (rel, bytes) in files {
+                let to = gdir.join(rel);
+                if let Some(parent) = to.parent() {
+                    std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+                }
+                std::fs::write(&to, bytes).map_err(|e| e.to_string())?;
+            }
         }
     }
     let install = crate::steam::Install { hl: p.hidden.clone(), kind: p.client.kind.clone(), bottle: p.client.bottle.clone(), games: vec![p.src.game.clone()], dedicated: true };
@@ -2095,7 +2188,7 @@ fn run_career(p: Plan) -> Result<Option<String>, String> {
     });
     std::fs::create_dir_all(&c.out).map_err(|e| e.to_string())?;
     let data = gdir.join("addons/amxmodx/data/gamemodes");
-    for f in ["career_result.json", "career_live.json"] {
+    for f in ["career_result.json", "career_live.json", "career_feel_result.json", "career_feel_live.json"] {
         let _ = std::fs::remove_file(c.out.join(f));
         if data.join(f).is_file() {
             std::fs::copy(data.join(f), c.out.join(f)).map_err(|e| e.to_string())?;
@@ -2157,6 +2250,7 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
         pkill_hidden(&hidden);
         // (a co-op night's console and password are gone with it)
         *CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        *COOP_EXTRA.lock().unwrap_or_else(|e| e.into_inner()) = None;
         *COOP.lock().unwrap_or_else(|e| e.into_inner()) = None;
         if temporary {
             if hidden.file_name().is_some_and(|n| n == HIDDEN) && std::env::var_os("LS_KEEP_SIM_SERVER").is_none() {
@@ -2164,10 +2258,12 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
             }
         } else {
             tidy(&hidden, &game);
-            // (the night's files go too: nothing of it stays in the copy)
+            // (the night's files go too: nothing of it stays in the copy, the game feel's included)
             for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json"] {
                 let _ = std::fs::remove_file(hidden.join(&game).join("addons/amxmodx/data/gamemodes").join(f));
             }
+            let gd = hidden.join(&game);
+            crate::career::feel::clear(&gd, &gd.join("addons/amxmodx/data/gamemodes"));
             // (and its plan files, Career's maps/<map>.career_a.lsp and career_b)
             for e in std::fs::read_dir(hidden.join(&game).join("maps")).into_iter().flatten().flatten() {
                 let n = e.file_name().to_string_lossy().to_lowercase();
