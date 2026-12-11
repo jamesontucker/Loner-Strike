@@ -697,7 +697,10 @@ frame_watch(Float:now)
 			frame_reset()
 		return
 	}
-	new Float:ft = Float:global_get(glb_frametime) * 1000.0
+	// (a frame's length: the game's clock moves on by each frame's time)
+	static Float:last
+	new Float:ft = (now - last) * 1000.0
+	last = now
 	if (ft > 0.0 && ft < 1000.0)
 	{
 		g_WinSum += ft
