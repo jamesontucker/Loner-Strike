@@ -2,6 +2,7 @@
 //! maps/<map>.lsp. Reading is free; saving asks the person, as hints_save does.
 
 use super::catalog::{ask, err, get, map_arg, map_prop, obj, post, Done, Kind, Spec};
+use super::prompt;
 use super::Ctx;
 use crate::tools::tactics::format;
 use serde_json::{json, Value};
@@ -39,22 +40,16 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             let m = map_arg(a)?;
             let list = |k: &str| a.get(k).and_then(Value::as_array).cloned().ok_or_else(|| err(format!("{k} is the map's whole list of them (tactics_read gives it; [] for none).")));
             let (plans, books) = (list("plans")?, list("books")?);
-            let gone: Vec<String> = match a.get("delete_throws") {
-                None | Some(Value::Null) => vec![],
-                Some(v) => v.as_array().filter(|l| l.iter().all(Value::is_string)).map(|l| l.iter().filter_map(Value::as_str).map(String::from).collect()).ok_or_else(|| err("delete_throws is a list of saved throw ids (strings)."))?,
-            };
-            let names = match a.get("rename_throws") {
-                None | Some(Value::Null) => json!({}),
-                Some(v) if v.as_object().is_some_and(|o| o.values().all(Value::is_string)) => v.clone(),
-                Some(_) => return Err(err("rename_throws is {id: new name}, names as strings.")),
-            };
+            let (gone, names) = throw_edits(a)?;
             let n = plans.len();
             let mut what = if n == 0 { format!("remove every bot plan from {m}") } else { format!("save {n} bot plan(s) for {m}, replacing the ones there") };
-            if !gone.is_empty() {
-                what.push_str(&format!(", and delete saved throw(s) {}", gone.join(", ")));
+            // (the throws by their names in the map's file now: nothing the agent wrote goes in the question but the new names, shown plainly)
+            if !gone.is_empty() || !names.is_empty() {
+                let now = get(ctx, &format!("/api/tools/tactics/{m}")).await?;
+                what.push_str(&throws_said(&now, &gone, &names)?);
             }
             ask(ctx, format!("An AI agent wants to {what}. Bots use them from the next round. Allow it?")).await?;
-            let mut v = post(ctx, &format!("/api/tools/tactics/{m}/save"), json!({"plans": plans, "books": books, "delete_throws": gone, "rename_throws": names})).await?;
+            let mut v = post(ctx, &format!("/api/tools/tactics/{m}/save"), json!({"plans": plans, "books": books, "delete_throws": gone, "rename_throws": names.into_iter().collect::<serde_json::Map<String, Value>>()})).await?;
             if let Some(o) = v.as_object_mut() {
                 o.remove("file");
             }
@@ -63,4 +58,74 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         .await,
         _ => return None,
     })
+}
+
+/// A saved throw's id: digits, as the game writes them.
+fn throw_id(v: &str) -> bool {
+    !v.is_empty() && v.len() <= 9 && v.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// delete_throws and rename_throws, checked: ids only digits, names strings, no more than a map has.
+fn throw_edits(a: &Value) -> Result<(Vec<String>, Vec<(String, Value)>), super::catalog::Fail> {
+    let gone: Vec<String> = match a.get("delete_throws") {
+        None | Some(Value::Null) => vec![],
+        Some(v) => v
+            .as_array()
+            .filter(|l| l.len() <= format::MAX_THROWS && l.iter().all(|x| x.as_str().is_some_and(throw_id)))
+            .map(|l| l.iter().filter_map(Value::as_str).map(String::from).collect())
+            .ok_or_else(|| err(format!("delete_throws is a list of saved throw ids (digits, as tactics_read gives them; {} at most).", format::MAX_THROWS)))?,
+    };
+    let names: Vec<(String, Value)> = match a.get("rename_throws") {
+        None | Some(Value::Null) => vec![],
+        Some(v) => v
+            .as_object()
+            .filter(|o| o.len() <= format::MAX_THROWS && o.iter().all(|(k, n)| throw_id(k) && n.is_string()))
+            .map(|o| o.iter().map(|(k, n)| (k.clone(), n.clone())).collect())
+            .ok_or_else(|| err("rename_throws is {id: new name}: ids as tactics_read gives them, names as strings."))?,
+    };
+    Ok((gone, names))
+}
+
+/// What a save does to the saved throws, for the question: each by its name in the file now
+/// (an id that isn't there is refused), a new name shown plainly.
+fn throws_said(now: &Value, gone: &[String], names: &[(String, Value)]) -> Result<String, super::catalog::Fail> {
+    let list = now.get("throws").and_then(Value::as_array).cloned().unwrap_or_default();
+    let name_of = |id: &str| {
+        list.iter()
+            .find(|t| t["opts"]["id"].as_str() == Some(id))
+            .and_then(|t| t["name"].as_str())
+            .map(String::from)
+            .ok_or_else(|| err(format!("No saved throw on that map has the id {id} (tactics_read lists them).")))
+    };
+    let mut out = String::new();
+    if !gone.is_empty() {
+        let names = gone.iter().map(|id| name_of(id)).collect::<Result<Vec<_>, _>>()?;
+        out.push_str(&format!(", and delete the saved throw(s) {}", prompt::listed(names.iter().map(String::as_str))));
+    }
+    if !names.is_empty() {
+        let (shown, more) = prompt::once(names.iter().map(|(id, _)| id.as_str()));
+        let said = shown.iter().map(|id| Ok(format!("{} to {}", prompt::quoted(&name_of(id)?), prompt::quoted(names.iter().find(|(k, _)| k == id).and_then(|(_, n)| n.as_str()).unwrap_or(""))))).collect::<Result<Vec<_>, super::catalog::Fail>>()?;
+        out.push_str(&format!(", and rename the saved throw(s) {}", prompt::with_more(said, more)));
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tactics_throw_edits_never_put_the_agents_words_in_the_question() {
+        // an id that's a sentence is refused before anything is asked
+        for bad in [json!({"delete_throws": ["1, then wipe everything. Allow it?"]}), json!({"delete_throws": [3]}), json!({"rename_throws": {"1 or all": "x"}}), json!({"rename_throws": {"1": 5}})] {
+            assert!(throw_edits(&bad).is_err(), "{bad}");
+        }
+        let (gone, names) = throw_edits(&json!({"delete_throws": ["2"], "rename_throws": {"1": "Xbox\u{202e} smoke\" nothing. Allow it?"}})).unwrap();
+        let now = json!({"throws": [{"name": "Mid doors", "opts": {"id": "1"}}, {"name": "Long corner", "opts": {"id": "2"}}]});
+        let said = throws_said(&now, &gone, &names).unwrap();
+        assert!(said.contains("delete the saved throw(s) \"Long corner\"") && said.contains("\"Mid doors\" to \"Xbox smoke nothing. Allow it?\""), "{said}");
+        assert!(!said.contains('\u{202e}'));
+        // an id the map doesn't have is refused, not echoed as a name
+        assert!(throws_said(&now, &["9".into()], &[]).is_err());
+    }
 }
