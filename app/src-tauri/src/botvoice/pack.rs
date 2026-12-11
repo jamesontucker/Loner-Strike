@@ -25,7 +25,13 @@ pub struct PackFile {
 pub const NOT_UPLOADED: &str = "";
 
 /// The pack this version of the app uses (made by experiments/bot-voice/cast/pack.py)
-pub const PACK: PackFile = PackFile { version: "1", url: NOT_UPLOADED, sha256: "0000000000000000000000000000000000000000000000000000000000000000", bytes: 0, voices: 0 };
+pub const PACK: PackFile = PackFile {
+    version: "1",
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-1.zip",
+    sha256: "79c81c372e23a8fe8b46bcff10f8bb7120b80d7e70eb54e8f2d0bc6db1a1d6a2",
+    bytes: 52_994_755,
+    voices: 245,
+};
 
 static RES: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
@@ -231,6 +237,36 @@ mod tests {
             assert!(PACK.url.starts_with("https://dl.lonerstrike.com/") && PACK.url.ends_with(".zip"), "{}", PACK.url);
             assert!(PACK.bytes > 1_000_000 && PACK.voices > 0 && !PACK.sha256.starts_with("00000000"));
         }
+    }
+
+    /// The real pack as built (LS_PACK_ZIP=<gm_botvoice-1.zip>): it unpacks through the app's own
+    /// extractor, its checksum is the pinned one, and every voice has its fingerprint
+    #[test]
+    #[ignore]
+    fn the_built_pack_unpacks() {
+        let Some(zip) = std::env::var_os("LS_PACK_ZIP").map(PathBuf::from) else { return };
+        use sha2::{Digest, Sha256};
+        let bytes = std::fs::read(&zip).unwrap();
+        assert_eq!(bytes.len() as u64, PACK.bytes);
+        let hex: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
+        assert_eq!(hex, PACK.sha256);
+        let d = tmp("built");
+        crate::archive::extract(&zip, &d, 2 * 1024 * 1024 * 1024).unwrap();
+        let pack = d.join("gm_botvoice");
+        let cast = crate::botvoice::cast(&pack);
+        assert_eq!(cast.len() as u32, PACK.voices);
+        for v in &cast {
+            assert_eq!(std::fs::metadata(pack.join(&v.id).join("voice.spk")).unwrap().len(), 8192, "{}", v.id);
+            assert!(std::fs::read_dir(pack.join(&v.id)).unwrap().flatten().filter(|e| e.path().extension().is_some_and(|x| x == "lsv")).count() >= 40, "{}", v.id);
+        }
+        // and it goes into a game
+        let game = tmp("built-game");
+        drop_old_voices(&pack, &in_game(&game));
+        std::fs::create_dir_all(in_game(&game)).unwrap();
+        copy_tree(&pack, &in_game(&game)).unwrap();
+        assert_eq!(crate::botvoice::cast(&in_game(&game)).len(), cast.len());
+        let _ = std::fs::remove_dir_all(&d);
+        let _ = std::fs::remove_dir_all(&game);
     }
 
     #[test]
