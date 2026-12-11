@@ -285,7 +285,7 @@ mod tests {
         n.playall = true;
         let n = n.clone();
         let d = std::path::PathBuf::from(out).join(format!("{game}_{map}"));
-        let id = super::super::night::write_files(&d, &d.join("data"), &c, &n).unwrap();
+        let id = super::super::night::write_files(None, &d, &d.join("data"), &c, &n).unwrap();
         let plans = super::super::plan_files(&g, &c, &n.map, "bh", "sr");
         if !plans.is_empty() {
             let ini = d.join("data").join(super::super::night::MATCH_FILE);
