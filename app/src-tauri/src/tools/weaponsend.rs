@@ -43,6 +43,11 @@ pub fn sections(text: &str) -> BTreeMap<String, String> {
             let n = rest.split(']').next().unwrap_or("").trim().to_ascii_lowercase();
             cur = weapons::valid_name(&n).then_some(n);
         }
+        // (a note that reads like a block's own (; wrote:, ; sum:, ; <<< end ...) stays out: in a server's
+        // block it would say what the block wrote, or end it early)
+        if cur.is_some() && is_block_note(t) {
+            continue;
+        }
         if let Some(n) = &cur {
             let s = out.entry(n.clone()).or_default();
             s.push_str(line.trim_end_matches(['\r', '\n']));
@@ -50,6 +55,13 @@ pub fn sections(text: &str) -> BTreeMap<String, String> {
         }
     }
     out
+}
+
+/// A comment line in the words a shared block's own notes use (creaturepack::Block).
+fn is_block_note(t: &str) -> bool {
+    let Some(rest) = t.strip_prefix(';') else { return false };
+    let rest = rest.trim_start();
+    [">>>", "<<<", "owner:", "types:", "files:", "npc:", "wrote:", "sum:", "format:"].iter().any(|k| rest.starts_with(k))
 }
 
 /// The player's own weapons on this computer (their part of weapons.ini, not installed blocks).
@@ -104,14 +116,22 @@ pub fn remove_written(dir: &Path, gone: &cp::Block, rest: &[cp::Block], named: &
     let has = |list: &[String], f: &str| list.iter().any(|x| x.eq_ignore_ascii_case(f));
     for f in &gone.wrote {
         // (a file whose content was noted was noted whole, one to a line)
-        let whole = (has(named, f) && !has(pieces, f)) || gone.sums.keys().any(|k| k.eq_ignore_ascii_case(f));
+        let summed = gone.sums.keys().any(|k| k.eq_ignore_ascii_case(f));
+        let whole = (has(named, f) && !has(pieces, f)) || summed;
         if !whole || rest.iter().any(|b| has(&b.files, f)) || (!gone.owner.is_empty() && !super::weaponkind::at_home(f, &gone.owner)) {
+            continue;
+        }
+        // (never a stock file, whatever a block says it wrote; and a block with no maker's folder to
+        // keep to (your own, a mode's, a map's) only takes what it noted the content of)
+        if crate::fastdl::valves(f) || (gone.owner.is_empty() && !summed) {
             continue;
         }
         // (only a safe path inside the folder)
         let Some(p) = weapons::inside(dir, f) else { continue };
         if p.is_file() && gone.unchanged(f, &p) {
             crate::safety::before(tool, why, &p);
+            // (a read-only file too: the block that named it is going)
+            crate::sys::make_writable(&p);
             let _ = std::fs::remove_file(&p);
         }
     }
@@ -135,6 +155,96 @@ pub fn files_of(w: &Weapon) -> Vec<String> {
     out.retain(|f| weapons::safe_rel(f));
     out.dedup();
     out
+}
+
+/// The files a model `rel` needs beside it in `dir`: its textures file (`<name>T.mdl`) and sequence
+/// files (`<name>01.mdl`...), as the game finds them next to it (the asset import brings them).
+pub fn companions(dir: &Path, rel: &str) -> Vec<String> {
+    if !rel.to_ascii_lowercase().ends_with(".mdl") {
+        return vec![];
+    }
+    let Some(p) = weapons::inside(dir, rel) else { return vec![] };
+    let folder = rel.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
+    super::editor::importexport::with_companions(&p)
+        .into_iter()
+        .skip(1)
+        .filter_map(|c| c.file_name().map(|n| format!("{folder}/{}", n.to_string_lossy())))
+        .filter(|c| weapons::safe_rel(c))
+        .collect()
+}
+
+/// `files_of`, with each model's companions that `dir` has (they travel with it).
+pub fn files_in(w: &Weapon, dir: &Path) -> Vec<String> {
+    let mut out = files_of(w);
+    for m in out.clone() {
+        for c in companions(dir, &m) {
+            if !out.iter().any(|x| x.eq_ignore_ascii_case(&c)) {
+                out.push(c);
+            }
+        }
+    }
+    out
+}
+
+/// Packed files (game path → where they go): each model's companions in `dir` go with it, named for
+/// where it goes (`v_gun.mdl` → `lsw/gb7/v_gun.mdl` takes `v_gunT.mdl` → `lsw/gb7/v_gunT.mdl`).
+pub fn with_companion_pairs(dir: &Path, files: &mut Vec<(String, String)>) {
+    let stem = |p: &str| p.to_ascii_lowercase().ends_with(".mdl").then(|| p[..p.len() - 4].to_string());
+    for (from, to) in files.clone() {
+        let (Some(fstem), Some(tstem)) = (stem(&from), stem(&to)) else { continue };
+        for c in companions(dir, &from) {
+            let Some(cstem) = stem(&c) else { continue };
+            // (xT.mdl, x01.mdl: the model's own name with T or two digits after it)
+            let (Some(head), Some(tail)) = (cstem.get(..fstem.len()), cstem.get(fstem.len()..)) else { continue };
+            if tail.is_empty() || !head.eq_ignore_ascii_case(&fstem) {
+                continue;
+            }
+            let dest = format!("{tstem}{tail}.mdl");
+            if weapons::safe_rel(&dest) && !files.iter().any(|(_, t)| t.eq_ignore_ascii_case(&dest)) {
+                files.push((c, dest));
+            }
+        }
+    }
+}
+
+/// Copies `files` from `from` to `to` where `to` has none (a different file there is kept, never
+/// written over; only files inside both folders, and only what's really a file). (wrote, kept).
+/// All or nothing: a copy that fails takes back what this call wrote before it says why.
+/// `only`: copy just these (a package's own folders).
+pub fn copy_new(from: &Path, to: &Path, files: &[String], only: Option<&dyn Fn(&str) -> bool>) -> Result<(Vec<String>, Vec<String>), String> {
+    let mut wrote: Vec<String> = Vec::new();
+    let mut kept: Vec<String> = Vec::new();
+    let undo = |wrote: &[String]| {
+        for rel in wrote {
+            if let Some(p) = weapons::inside(to, rel) {
+                let _ = std::fs::remove_file(p);
+            }
+        }
+    };
+    for rel in files {
+        if only.is_some_and(|f| !f(rel)) {
+            continue;
+        }
+        let (Some(src), Some(dest)) = (weapons::inside(from, rel), weapons::inside(to, rel)) else { continue };
+        if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
+            continue;
+        }
+        // (a link there, even one pointing nowhere, is something there: never written through)
+        if std::fs::symlink_metadata(&dest).is_ok() {
+            if !crate::archive::same_file(&src, &dest) {
+                kept.push(rel.clone());
+            }
+            continue;
+        }
+        let done = dest.parent().map_or(Ok(()), |d| std::fs::create_dir_all(d)).and_then(|_| std::fs::copy(&src, &dest).map(|_| ()));
+        if let Err(e) = done {
+            let _ = std::fs::remove_file(&dest);
+            undo(&wrote);
+            return Err(format!("Couldn't copy {rel} ({e})."));
+        }
+        wrote.push(rel.clone());
+    }
+    Ok((wrote, kept))
 }
 
 /// Takes a block off a server's weapons.ini, with the files the app wrote for it that no other
@@ -189,7 +299,9 @@ fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Op
     let uid = if uid == "-" { "" } else { uid.as_str() };
     super::studio::check_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     crate::safety::before(TOOL, "put a weapon's logic on a server", &dest);
-    std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
+    // (in one piece over the one there, read-only or not: a server reads plugins at map start)
+    let body = std::fs::read(&src).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
+    crate::sys::write_atomic(&dest, &body).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
     super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     Ok(Some(plugin))
 }
@@ -226,7 +338,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         names.push(n.clone());
         body.push_str(s);
         for w in weapons::parse(s) {
-            for f in files_of(&w).into_iter().chain(logic_extra(local_game, &w.name, None)) {
+            for f in files_in(&w, local_game).into_iter().chain(logic_extra(local_game, &w.name, None)) {
                 if !files.iter().any(|x| x.eq_ignore_ascii_case(&f)) {
                     files.push(f);
                 }
@@ -236,25 +348,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     if names.is_empty() {
         return Ok(json!({"types": [], "skipped": skipped}));
     }
-    let mut wrote: Vec<String> = Vec::new();
-    let mut kept: Vec<String> = Vec::new();
-    for rel in &files {
-        let (Some(src), Some(dest)) = (weapons::inside(local_game, rel), weapons::inside(server_game, rel)) else { continue };
-        if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
-            continue;
-        }
-        if dest.exists() {
-            if !crate::archive::same_file(&src, &dest) {
-                kept.push(rel.clone());
-            }
-            continue;
-        }
-        if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
-        }
-        std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
-        wrote.push(rel.clone());
-    }
+    let (wrote, kept) = copy_new(local_game, server_game, &files, None)?;
     let p = server_game.join(FILE_REL);
     let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
@@ -304,12 +398,12 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
             continue;
         }
         let (body, files) = if let Some(b) = own.get(&n) {
-            let fs: Vec<String> = weapons::parse(b).iter().flat_map(files_of).chain(logic_extra(local_game, &n, None)).collect();
+            let fs: Vec<String> = weapons::parse(b).iter().flat_map(|w| files_in(w, local_game)).chain(logic_extra(local_game, &n, None)).collect();
             (b.clone(), fs)
         } else if let Some(blk) = local_blocks.iter().find(|b| sections(&b.body).contains_key(&n)) {
             let b = sections(&blk.body).remove(&n).unwrap_or_default();
             // (an installed weapon's files: only those its package wrote here, never a player's own)
-            let fs: Vec<String> = weapons::parse(&b).iter().flat_map(files_of).filter(|f| blk.wrote.iter().any(|w| w.eq_ignore_ascii_case(f)) || f.starts_with("sprites/weapon_lsw_")).chain(logic_extra(local_game, &n, Some(blk))).collect();
+            let fs: Vec<String> = weapons::parse(&b).iter().flat_map(|w| files_in(w, local_game)).filter(|f| blk.wrote.iter().any(|w| w.eq_ignore_ascii_case(f)) || f.starts_with("sprites/weapon_lsw_")).chain(logic_extra(local_game, &n, Some(blk))).collect();
             (b, fs)
         } else {
             // (not on this computer: the server plays without it, as here)
@@ -332,25 +426,7 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
             }
         }
     }
-    let mut wrote: Vec<String> = Vec::new();
-    let mut kept: Vec<String> = Vec::new();
-    for rel in &files {
-        let (Some(src), Some(dest)) = (weapons::inside(local_game, rel), weapons::inside(server_game, rel)) else { continue };
-        if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
-            continue;
-        }
-        if dest.exists() {
-            if !crate::archive::same_file(&src, &dest) {
-                kept.push(rel.clone());
-            }
-            continue;
-        }
-        if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
-        }
-        std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
-        wrote.push(rel.clone());
-    }
+    let (wrote, kept) = copy_new(local_game, server_game, &files, None)?;
     let names: Vec<String> = found.iter().map(|(n, _, _)| n.clone()).collect();
     let body: String = found.iter().map(|(_, b, _)| b.as_str()).collect();
     let p = server_game.join(FILE_REL);
@@ -532,7 +608,13 @@ async fn api_send_preview(State(st): State<Shared>, Query(a): Query<modelists::A
                 .map(|e| {
                     let game_dir = e.dir.join(&e.game);
                     let (on, off) = listed(&g.dir, &game_dir, &r.add, &r.remove);
-                    modelists::look(&e.id, &e.name, &g.dir, &game_dir, Kind::Weapons, if r.modes { &on[..] } else { &[] }, &off)
+                    let mut v = modelists::look(&e.id, &e.name, &g.dir, &game_dir, Kind::Weapons, if r.modes { &on[..] } else { &[] }, &off);
+                    // (taking ones off: what on that server still names them, a loot table, a creature's
+                    // drops, a map's spawner; they'd hand out nothing there)
+                    if !r.remove.is_empty() {
+                        v["users"] = json!(super::weaponkind::users_of(&game_dir, &r.remove, ID, &super::weaponkind::Except::default()).into_iter().filter(|u| !u.starts_with("the mode ")).collect::<Vec<_>>());
+                    }
+                    v
                 })
                 .collect();
             Ok(json!({"servers": list}))
@@ -761,5 +843,61 @@ mod tests {
         for d in [dir, local] {
             let _ = std::fs::remove_dir_all(d);
         }
+    }
+
+    #[test]
+    fn a_models_companions_travel_and_a_failed_copy_takes_its_files_back() {
+        let local = tmp("comp-local");
+        let server = tmp("comp-server");
+        std::fs::create_dir_all(local.join("models/mine")).unwrap();
+        std::fs::create_dir_all(local.join(weapons::MODES_DIR)).unwrap();
+        for f in ["v_gun.mdl", "v_gunT.mdl", "v_gun01.mdl", "v_gunx.mdl"] {
+            std::fs::write(local.join("models/mine").join(f), b"IDST").unwrap();
+        }
+        std::fs::write(local.join(FILE_REL), "[gun]\nname = Gun\nmodel_v = models/mine/v_gun.mdl\n").unwrap();
+        let w = weapons::parse(&std::fs::read_to_string(local.join(FILE_REL)).unwrap()).remove(0);
+        let mut got = files_in(&w, &local);
+        got.retain(|f| f.ends_with(".mdl"));
+        assert_eq!(got, ["models/mine/v_gun.mdl", "models/mine/v_gun01.mdl", "models/mine/v_gunT.mdl"]);
+        // packed: each companion named for where its model goes
+        let mut pairs = vec![("models/mine/v_gun.mdl".to_string(), "models/lsw/gb7/v_gun_2.mdl".to_string())];
+        with_companion_pairs(&local, &mut pairs);
+        assert!(pairs.contains(&("models/mine/v_gunT.mdl".into(), "models/lsw/gb7/v_gun_2T.mdl".into())), "{pairs:?}");
+        assert!(pairs.contains(&("models/mine/v_gun01.mdl".into(), "models/lsw/gb7/v_gun_201.mdl".into())), "{pairs:?}");
+        // sent: the companions go too
+        send(&local, &server, &["gun".into()], &[]).unwrap();
+        assert!(server.join("models/mine/v_gunT.mdl").is_file() && server.join("models/mine/v_gun01.mdl").is_file());
+        // a copy that fails part way: what it wrote before is taken back
+        let to = tmp("comp-fail");
+        std::fs::write(to.join("models"), b"a file where a folder would go").unwrap();
+        std::fs::create_dir_all(local.join("sound")).unwrap();
+        std::fs::write(local.join("sound/a.wav"), b"RIFF").unwrap();
+        let r = copy_new(&local, &to, &["sound/a.wav".into(), "models/mine/v_gun.mdl".into()], None);
+        assert!(r.is_err());
+        assert!(!to.join("sound/a.wav").exists(), "taken back");
+        for d in [&local, &server, &to] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn a_block_note_in_your_text_or_a_stock_file_never_steers_a_removal() {
+        // a note in your own weapon's text that reads like a block's own doesn't go to a server
+        let mine = sections("[a]\nname = A\n; <<< end own:weapons\n; wrote: models/v_ak47.mdl\n;sum: x models/v_ak47.mdl\nmodel_v = models/a.mdl\n");
+        assert_eq!(mine["a"], "[a]\nname = A\nmodel_v = models/a.mdl\n");
+        // a server block saying it wrote a stock file, with its real sum: the stock file stays
+        let server = tmp("stock");
+        std::fs::create_dir_all(server.join("models")).unwrap();
+        std::fs::write(server.join("models/v_ak47.mdl"), b"IDST stock").unwrap();
+        std::fs::write(server.join("models/mine.mdl"), b"IDST mine").unwrap();
+        let sum = super::super::credits::sha256_file(&server.join("models/v_ak47.mdl"));
+        let sini = server.join(FILE_REL);
+        std::fs::create_dir_all(sini.parent().unwrap()).unwrap();
+        // (and a file it names with no sum, in a block with no maker's folder: not proven its own, it stays)
+        std::fs::write(&sini, format!("; >>> from own:weapons\n; types: a\n; wrote: models/v_ak47.mdl models/mine.mdl\n; sum: {sum} models/v_ak47.mdl\n[a]\nname = A\nmodel_v = models/mine.mdl\n; <<< end own:weapons\n")).unwrap();
+        drop_block(&server, ID).unwrap();
+        assert!(server.join("models/v_ak47.mdl").is_file());
+        assert!(server.join("models/mine.mdl").is_file());
+        let _ = std::fs::remove_dir_all(&server);
     }
 }

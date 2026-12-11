@@ -1,6 +1,7 @@
 # Weapons (Weapon Studio)
 
-Status: design note for 1.2.0, branch `weapon-studio` (app) and `ls-weapons` (brain). Not shipped.
+Status: shipped (Tools > Studios > Weapon Studio); graduated for 2.0.0 (§8). Written as the design
+note of 1.2.0 and kept up to date since: the "as built" parts (§7.10, §8) say what's there now.
 
 Weapon Studio makes custom weapons for Counter-Strike 1.6 and Condition Zero without client mods.
 A custom weapon is a stock weapon (its **base**) that the server dresses up: its own models,
@@ -206,9 +207,9 @@ Inventory (P1: in this branch; Later: after review). See §5.1 for each.
 | Battle Royale | loot tables, drops, crates via `ls_give_item` | through `give_thing` + loot.ini names | P1 |
 | Last Stand | shop, bot guns, `ls_give_item` | through `give_thing`; shop rows | P1 |
 | Game Mode Studio modes | give nodes, tables, shop snippet | weapon enum + per-mode weapon list | P1 |
-| Gun Game (third-party) | its own level list (gungame.cfg) | not possible without its code: listed as unsupported | Later |
-| Zombie Plague / ZP Advanced / ZE (third-party) | ZP extra items | a bridge that registers each offered weapon as a ZP extra item | Later |
-| Jailbreak | LR duels, guard weapons (`gm_jail.sma`) | guard loadout pick; LR stays stock | Later |
+| Gun Game (our patched copy) | its own level list (gungame.cfg) | a level takes a custom weapon by name (`api_give_strip`, in its base's place) | P1 |
+| Zombie Plague / ZP Advanced / ZE (third-party) | ZP extra items | `gm_lswzp`: each offered weapon is a ZP extra item for humans, priced in ammo packs | P1 |
+| Jailbreak | LR duels, guard weapons (`gm_jail.sma`) | guards' spawn weapons (`spawn` for ct); a last request duel with each offered gun (players pick it, bots too) | P1 |
 | Knife Arena, Grenade War, Pistols/Deagle/AWP Only, Scoutz | fixed weapon rules | off (these modes' point is the stock weapon) | Later (opt-in) |
 | Fun, Racing, Deathrun, Surf | map weapons | map pickups work (map editor row) | Later |
 | Creature Studio | creature damage, drops | `drops = <item> <percent>` (lsw:<name> too) and `resist = <class> <times>` (§7.10) | P1 |
@@ -216,13 +217,13 @@ Inventory (P1: in this branch; Later: after review). See §5.1 for each.
 | Map editor | `armoury_entity`, `ls_weapon_spawner`, `ls_pickup` | `ls_weapon_spawner item=lsw:<name>` via give_thing; picker lists them; a 2D-view icon says what a spawner hands out | P1 |
 | Bots: use, buy, pick up | brain buy/weapon code | `ls_weapon` defs (§4) | P1 |
 | Bot orders/chat | gm_botchat weapon aliases, brain `buy`/`weaponlock` | "drop me a <weapon>", "buy me a <weapon>", "buy <weapon>" by its name or shown name (§7.10) | P1 (English) |
-| AI Conversation card | smartchat `killer_weapon` | the shown name in the card | Later |
+| AI Conversation card | smartchat `killer_weapon` | the shown name in the card (`api_kill_weapon`) | P1 |
 | Map simulator, balance tester | gm_simrec, balance.rs | sim logs tag custom weapons; the weapon balance test (§7.10) | P1 |
 | Replay viewer, demo-to-clip, HLTV, kill feed | DeathMsg weapon, gm_simrec `K` rows | base icon in feed; log + replay show the custom name | Later |
 | Play, local and Linux dedicated servers | plugin + files | gm_customweapons ships in every install; send to servers | P1 |
 | FastDL | fastdl.rs custom files | models/sounds/sprites of weapons included | P1 |
 | Community browser | kinds | new kind `weapon` (+ list service KINDS) | P1 |
-| MCP server and app API | default-deny route list | list read routes and reviewed saves | Later |
+| MCP server and app API | default-deny route list | read routes, reviewed saves, deletes and sends that ask (`mcp/weapon_tools.rs`) | P1 |
 | i18n | app locales, in-game `loner_*.txt` | new app namespace `weapons`; in-game menu lines; weapon names are user text | P1 (en), Later (44 langs) |
 
 ### 5.1 Notes per area
@@ -320,7 +321,7 @@ weapons.ini keys (projectile): `proj_speed`, `proj_accel`, `proj_gravity`, `proj
 `proj_bounces`, `proj_elastic`, `proj_friction`, `proj_sticky` (none, world, players),
 `proj_pierce`, `proj_life`, `proj_fuse`, `proj_arm`, `proj_homing` (strength), `proj_home_cone`,
 `proj_return` (boomerang), `proj_orbit`, `proj_split` (`<child section> <count> <on: impact|timer|
-expire> [spread deg]`, children are their own `[name.child]` sections, 2 levels deep),
+expire> [spread deg]`, children are other weapons marked `part = 1`, 3 levels deep),
 `proj_remote` (detonate on alt fire / reload), `proj_size`, `proj_model`, `proj_spin`.
 Hitscan: `ricochet` (bounces, max angle), `penetrate` (thin walls, units, damage kept),
 `chain` (targets, range, damage kept), `beam` (held: tick rate, damage or heal per tick),
@@ -329,8 +330,11 @@ Runtime: one projectile entity class with a think loop (no per-projectile tasks)
 (bounce, stick, pierce, split, return, expire, hit player, hit world) fires the weapon's triggers
 with position, normal and target.
 Caps: live projectiles per player (24) and per server (128), children per split (8), entity
-headroom (no spawn when fewer than 64 free edicts), traces per frame (64); over a cap the spawn is
-refused and logged once a second.
+headroom (no spawn when fewer than 64 free edicts), traces per frame (192, enough for the server's
+128), creatures weapons spawn (4 a player, 16 on the server: `lsw_creatures_player`,
+`lsw_creatures_server`); over a cap the spawn is refused and logged once a second ("not made (a
+safety cap)"). A projectile never flies without a model the engine has (a weapon only another's
+`spawn` fires gets the stock rocket).
 
 ### 7.4 Behaviors on triggers (no code)
 Triggers: primary, secondary (attack2), reload key, use, held, timer, and the events above.
@@ -581,3 +585,44 @@ a made-up animation.
 - `precache_note` estimates the game's own precache (230 models, 330 sounds); it can't know the map.
 - The plugin's per-weapon arrays are sized for 32 weapons x 17 triggers x 4 behaviors; memory is
   fine (about 530 KB data) but parsing a long list past 400 characters is cut.
+
+## 8. Graduation (2.0.0)
+
+What the release audit (security, stability, integration, UX) found and what changed:
+
+- **Saving and quitting.** Weapon Studio is in the app's Save / Don't save / Cancel on quit, close
+  and update restart (QuitGuard, `useSaveOnQuit`), keeps a recovery copy while unsaved
+  (`tools/drafts.rs`, Recover / Discard), and writes weapons.ini, the modes' lists and HUD entries
+  atomically (`write_game_text_atomic`: a temporary file renamed over, retries and read-only files on
+  Windows). Logic plugins sent to a server, restored graphs and skin exports are atomic too.
+- **Translatable checks.** Every check, file check and reply message is a `Msg` with a key
+  (`tools.weapons.check.*`, `tools.weapons.file.*`, `tools.weapons.*` in server.json); problems carry
+  `text_key`/`text_args` (file checks `problems_keys`/`problems_args`) and the page shows them in the
+  app's language.
+- **Prediction.** The client's own weapon prediction is off while a custom weapon is in hand, so the
+  base's timing never shows; the old "far from its base's pace" note is gone. What's left, a shot
+  shown a ping late online, is said on the Fire rate field. The buy menu's limit is said where weapons
+  go into modes (the Modes tab, Add to modes, Game Mode Studio's Custom weapons). The kill icon's is
+  on the HUD picture field.
+- **Sharing.** A model's `T` and `01` files travel with it (send, share, bundles, installs, remix).
+  A remix copies its maker's files into `models|sound|sprites/remix/<name>/`, so removing the
+  original never breaks it; used-by also counts your weapons that name a block's files and your Game
+  Mode Studio graphs (modes not installed yet, weapons' logic). Installs and sends are all or nothing
+  (a failed copy takes back what it wrote). A block never removes a stock file, and one without a
+  maker's folder only what it noted the content of. Notes that read like a block's own are kept out
+  of what's sent. Your own weapons can't take a shared weapon's `gb<id>_` name; values longer than the
+  plugin reads (399 characters) are refused. Removing a weapon from a server says what there still
+  names it.
+- **Runtime** (`gm_customweapons`, `ls_fx.inc`): the caps in §7.3; the mode's offered weapons
+  precache first; brush models aren't counted twice against the 512; a model missing its T or 01 file
+  is left out (the stock one is used) instead of ending the map; over-long lines are skipped whole and
+  logged; a charge isn't carried to another weapon; fire sounds that don't load are dropped from the
+  pick; `nan` values clamp; a player taking a slot starts clean; bots set off their remote charges
+  when an enemy is in the blast, and don't fire a gadget's held power; waiting mines look around ten
+  times a second.
+- **Jailbreak.** The last request menu has a duel with each gun the mode offers.
+
+Still needing a person (in-game, with a real client): a custom weapon online shows no base animation
+or sound of its own (prediction off), at Play and on a dedicated server; the Jailbreak custom duel
+from a player's menu; the grapple, charge-up, lifesteal and shield with a human (bots don't hold the
+trigger the way these need).
