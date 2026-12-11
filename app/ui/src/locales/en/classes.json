@@ -77,7 +77,9 @@
     "helmet": "With a helmet",
     "allow": "Only these can be bought or picked up.",
     "forbid": "These can't be bought or picked up.",
-    "modes": "Keeps it out of every other mode. Leave empty for no limit."
+    "modes": "Keeps it out of every other mode. Leave empty for no limit.",
+    "model": "Imported looks are checked for the player's hitboxes and animations.",
+    "lag": "With lag, speed and jump changes show a moment late."
   },
   "model": {
     "clear": "Same as the main look",
@@ -144,7 +146,9 @@
     "moveKeys": "Alt and the arrow keys move it",
     "keyTaken": "Another ability has {{key}}, so this one is on the ability menu.",
     "opensMenu": "{{key}} opens the ability menu, so this one is on it.",
-    "does": "What it does"
+    "does": "What it does",
+    "keysNote": "The game's own keys only. Players' own binds: ls_ability {{n}}.",
+    "lagNote": "With lag, it shows a moment late."
   },
   "abBot": {
     "fight": "In a fight",

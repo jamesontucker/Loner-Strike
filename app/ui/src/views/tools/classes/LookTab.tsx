@@ -89,7 +89,7 @@ export function LookTab({ c, set, p, limits, fresh, readOnly }: TabProps & { /**
         </label>
         <Problems list={p("desc")} />
       </div>
-      <Block title={tx("key.model")} problems={p("model")}>
+      <Block title={tx("key.model")} note={tx("note.model")} problems={p("model")}>
         {!readOnly && (players.length > FIRST || q) && <input className="search cl-find" type="search" placeholder={tx("findLook")} aria-label={tx("findLook")} value={q} onChange={(e) => setQ(e.target.value)} />}
         <div className={`cl-tiles${imp.hot ? " hot" : ""}`} role="radiogroup" aria-label={tx("key.model")} {...imp.dropProps}>
             {!q && tile("", tx("model.teamOwn"), modelPath(c.team === "ct" ? STOCK_CT : STOCK_T))}

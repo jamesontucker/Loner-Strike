@@ -94,7 +94,9 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         }
         .await,
         "class_create" | "class_update" => async {
-            let n = s(a, "name").ok_or_else(|| err("Say the class's name."))?;
+            // (names in files are small letters: the app lowers what it's given)
+            let low = s(a, "name").ok_or_else(|| err("Say the class's name."))?.trim().to_ascii_lowercase();
+            let n = low.as_str();
             let given = match a.get("class") {
                 Some(c) if c.is_object() => c.clone(),
                 None if name == "class_create" => json!({}),
