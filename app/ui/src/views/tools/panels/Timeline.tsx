@@ -90,6 +90,7 @@ export function Timeline({ replay }: { replay: Replay }) {
         </div>
         <input type="range" aria-label={tx("time")} min={replay.start} max={replay.end} step={0.1} value={Math.min(replay.end, Math.max(replay.start, time))} onChange={(e) => setTime(Number(e.target.value))} />
       </div>
+      <PlaylistStrip replay={replay} />
       <p className="small-note muted">{tx("redMarksKillsPink")}</p>
       <h4>{tx("players")}</h4>
       <ul className="tools-links tools-players">
@@ -130,6 +131,52 @@ export function Timeline({ replay }: { replay: Replay }) {
       )}
       <FallList replay={replay} names={name} />
     </section>
+  );
+}
+
+/** A playlist for this recording (Career highlights): its moments as marks and buttons; "Play
+ *  all" plays each moment to its end, then jumps to the next */
+function PlaylistStrip({ replay }: { replay: Replay }) {
+  const list = useTools((s) => s.playlist);
+  const open = useTools((s) => s.replay);
+  const time = useTools((s) => s.time);
+  const playing = useTools((s) => s.playing);
+  const at = useRef(-1);
+  const clips = list && list.id === open ? list.clips : null;
+  useEffect(() => {
+    if (!clips || !playing || at.current < 0) return;
+    const c = clips[at.current];
+    if (c && time >= c.end) {
+      const next = clips[at.current + 1];
+      if (next) {
+        at.current += 1;
+        useTools.getState().setTime(next.t);
+      } else {
+        at.current = -1;
+        useTools.getState().setPlaying(false);
+      }
+    }
+  }, [clips, playing, time]);
+  if (!clips || !clips.length) return null;
+  const span = Math.max(0.1, replay.end - replay.start);
+  const go = (i: number, play: boolean) => {
+    at.current = play ? i : -1;
+    useTools.getState().setTime(clips[i].t);
+    useTools.getState().setPlaying(play);
+  };
+  return (
+    <div className="tools-playlist" aria-label={list!.title}>
+      <h4>{list!.title}</h4>
+      <div className="tools-ticks tools-pl-ticks" aria-hidden="true">
+        {clips.map((c, i) => <i key={i} className="clip" style={{ left: `${((c.t - replay.start) / span) * 100}%` }} />)}
+      </div>
+      <div className="row wrap">
+        <button type="button" className="btn small primary" onClick={() => go(0, true)}>{tx("playAll")}</button>
+        {clips.map((c, i) => (
+          <button key={i} type="button" className={`chip${time >= c.t && time < c.end ? " on" : ""}`} onClick={() => go(i, playing)}>{c.label}</button>
+        ))}
+      </div>
+    </div>
   );
 }
 

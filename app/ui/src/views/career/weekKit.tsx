@@ -1,6 +1,7 @@
 // The Week tab's shared pieces (mockup v5 06/10/11/12/13): which night a page shows, the night's
 // actions (play, watch, skip, turn down, stop, start over), opening a recording in Replay, and
 // the week's seven days worked out from the real nights.
+import { useTools } from "../../stores/tools";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, gameLanguage, tr, useT } from "../../i18n";
 import { useNav } from "../../store";
@@ -112,7 +113,16 @@ export function useReplay() {
       if (!rid) return toast(t("result.noRecordingNow"), true);
       go("tools", at === undefined ? `replay:${rid}` : `replay:${rid}@${at.toFixed(1)}`);
     }, t("result.opening"));
-  return { open, opening: (key: string) => busy(`career:replay:${key}`) };
+  /** a list of moments (Career highlights) as Replay's playlist, opened at the first one */
+  const openList = (key: string, file: string, title: string, clips: { t: number; end: number; label: string }[]) =>
+    run(`career:replay:${key}`, async () => {
+      const r = await getJson<{ recordings?: { id: string; file: string }[] }>("/api/tools/recordings").catch(() => null);
+      const rid = r?.recordings?.find((x) => x.file === file || x.file.endsWith(`/${file}`) || x.file.endsWith(`\\${file}`))?.id;
+      if (!rid || !clips.length) return toast(t("result.noRecordingNow"), true);
+      useTools.getState().setPlaylist({ id: rid, title, clips });
+      go("tools", `replay:${rid}@${clips[0].t.toFixed(1)}`);
+    }, t("result.opening"));
+  return { open, openList, opening: (key: string) => busy(`career:replay:${key}`) };
 }
 
 // ---- words -------------------------------------------------------------------------------

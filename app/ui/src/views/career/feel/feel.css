@@ -1,0 +1,81 @@
+/* Career game feel (feel/*.tsx): the settings table (mockup v7 13), the after-the-match boxes
+   (v7 12), the scrapbook (v7 01) and the Replay highlights strip. The app's olive panels. */
+
+/* ---- settings ---- */
+.feel-set { margin-bottom: 14px; }
+.feel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.feel-head h5 { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--signal); }
+.feel-custom { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 2px; background: var(--signal); color: var(--signal-ink); text-transform: uppercase; letter-spacing: .04em; }
+.feel-busy { margin-left: auto; font-size: 12px; color: var(--bone-dim); display: inline-flex; align-items: center; gap: 6px; }
+.feel-table { width: 100%; border-collapse: separate; border-spacing: 0 3px; font-size: 14px; }
+.feel-table th { text-align: left; font-weight: 600; font-size: 12px; color: var(--bone-dim); padding: 2px 10px; }
+.feel-table th.c, .feel-table td.c { text-align: center; width: 90px; }
+.feel-table th.cur { color: var(--signal); }
+.feel-table td { background: var(--panel-2); padding: 8px 10px; color: var(--bone); vertical-align: middle; }
+.feel-table td.cur { background: color-mix(in srgb, var(--panel-2) 82%, var(--signal) 18%); }
+.feel-table td small { display: block; font-size: 12px; color: var(--bone-dim); margin-top: 1px; }
+.feel-table td.lv-on, .feel-table td.lv-full { color: var(--signal); font-weight: 600; }
+.feel-table td.lv-light { color: var(--khaki); font-weight: 600; }
+.feel-table td.lv-off { color: var(--bone-faint); }
+.feel-table tr.own td:first-child { box-shadow: inset 3px 0 0 var(--signal); }
+.feel-pill { min-width: 56px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 700; border: 0; border-radius: 2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: var(--raised); }
+.feel-pill.on { background: var(--signal); color: var(--signal-ink); }
+.feel-pill.light { background: var(--khaki); color: var(--signal-ink); }
+.feel-pill.off { background: var(--bg); color: var(--bone-dim); box-shadow: var(--sunken); }
+.feel-pill.locked { cursor: default; opacity: .85; }
+.feel-pill:disabled { cursor: progress; }
+.feel-quake { margin-top: 6px; display: grid; gap: 4px; }
+.feel-quake label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.feel-quake label small { display: inline; margin-left: 6px; }
+.feel-ann { font-style: italic; }
+.feel-foot { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.feel-mute { display: inline-flex; align-items: center; gap: 8px; color: var(--bone); }
+
+/* ---- after the match ---- */
+.feel-after { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.feel-after .wk-box { min-width: 0; }
+.feel-after h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--signal); }
+.feel-hl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.feel-hl button { text-align: left; background: var(--bg); color: var(--bone); border: 0; box-shadow: var(--raised); padding: 6px 9px; font: inherit; font-size: 13px; cursor: pointer; border-radius: 2px; }
+.feel-hl button b { color: var(--signal); margin-right: 6px; }
+.feel-hl button:disabled { cursor: default; opacity: .75; }
+.feel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.feel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.feel-list li { background: var(--panel-2); padding: 5px 8px; }
+.feel-list li.done b { color: var(--ok); }
+.feel-list small { display: block; color: var(--bone-dim); }
+.feel-hof { display: flex; gap: 12px; align-items: flex-start; }
+.feel-plaque { flex: none; background: linear-gradient(160deg, #8a5a2a, #5d3a17); color: #f5d38a; padding: 8px 12px; text-align: center; box-shadow: 0 0 0 2px #c99a4d inset; font-size: 12px; }
+.feel-plaque b { display: block; font-size: 20px; font-family: var(--stencil); }
+.feel-report-box { grid-column: 1 / -1; padding: 0; overflow: auto; }
+.feel-report { width: 100%; min-width: 740px; height: 560px; border: 0; background: #0b1220; display: block; }
+.feel-list li.look { display: flex; align-items: center; gap: 10px; }
+.feel-look svg { display: block; }
+.feel-scrap-mini { width: 100%; max-width: 360px; display: block; box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+
+/* ---- the scrapbook ---- */
+.feel-scrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+.feel-polaroid { background: #f4f1e4; padding: 12px 12px 34px; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); transform: rotate(-1.2deg); position: relative; max-width: 640px; }
+.feel-polaroid img { width: 100%; display: block; }
+.feel-polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; color: #2b2a22; font-family: "Comic Sans MS", "Bradley Hand", cursive; font-size: 17px; font-style: italic; }
+.feel-scrap-side h2 { margin: 0 0 4px; }
+.feel-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.feel-thumbs button { padding: 0; border: 0; background: none; cursor: pointer; box-shadow: var(--raised); }
+.feel-thumbs button[aria-pressed="true"] { outline: 2px solid var(--signal); }
+.feel-thumbs img { width: 120px; height: 90px; object-fit: cover; display: block; }
+.feel-empty { padding: 30px; text-align: center; }
+
+/* ---- overlay / phone ---- */
+.ov-hltv { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0 2px; }
+.ov-hltv b { color: var(--signal); }
+.ov-hltv svg { flex: 1; height: 22px; }
+.ov-goals { list-style: none; margin: 4px 0 0; padding: 0; font-size: 12px; display: grid; gap: 3px; }
+.ov-goals li small { display: block; color: var(--bone-dim); font-size: 11px; }
+.ov-goals li.done b { color: var(--ok); }
+
+@media (max-width: 760px) {
+  .feel-after, .feel-scrap { grid-template-columns: 1fr; }
+  .feel-table th.c, .feel-table td.c { width: auto; padding: 6px 4px; }
+  .feel-table { font-size: 13px; }
+  .feel-table th:nth-child(2), .feel-table td:nth-child(2), .feel-table th:nth-child(4), .feel-table td:nth-child(4) { display: none; }
+}

@@ -8,10 +8,24 @@ import { useT, Trans } from "../../i18n";
 import { useToast } from "../../ui";
 import { BOT_STYLES } from "../../games";
 import { modeNameOf } from "../../gameText";
-import { GameMenu, OverlayPanel, PhoneView, type OvModel } from "../overlay/OverlayPanel";
+import { GameMenu, OverlayPanel, PhoneView, type OvCareer, type OvModel } from "../overlay/OverlayPanel";
 import { OverlaySettingsLine, useOverlaySettings } from "../overlay/OverlaySettings";
+import { feelModel } from "../overlay/LiveOverlay";
+import type { T } from "../../i18n";
+import type { View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./overlaytab.css";
+
+/** The preview's game feel: tonight's real numbers when a night is on, else a sample of what the
+ *  career's settings show (HLTV viewers, a coach's goal) */
+function feelPreview(view: View, t: T): Pick<OvCareer, "hltv" | "goals"> {
+  if (view.feel?.tonight?.plan) return feelModel(view, []);
+  const row = (id: string) => view.feel?.rows.find((r) => r.id === id)?.value ?? "off";
+  return {
+    hltv: row("hltv") !== "off" ? { count: 912, up: true, samples: [420, 610, 580, 760, 912] } : null,
+    goals: row("contracts") !== "off" ? [{ text: t("gameFeel.overlay.sampleGoal"), why: t("gameFeel.overlay.sampleWhy"), count: 1, target: 3, done: false }] : [],
+  };
+}
 
 type Ctx = "play" | "career";
 type How = "win" | "menu" | "phone";
@@ -124,6 +138,7 @@ export default function OverlayTab({ view }: TabProps) {
             elsewhere: away.length >= 2 ? [{ a: away[0].name, b: away[1].name, score: [11, 9], bots: true }] : [],
             waiting: view.waiting || 2,
             map: next?.map ?? "de_dust2",
+            ...feelPreview(view, t),
           }
         : null,
   };

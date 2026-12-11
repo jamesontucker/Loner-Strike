@@ -256,6 +256,12 @@ pub fn server_title(c: &Career, n: &Night) -> String {
 /// and clears the last night's result. Returns the match id. With the Game (a real night, not a
 /// test), the clans whose logo goes on their players get their patched models (clan_models).
 pub fn write_files(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<String, String> {
+    write_night(g, dir, data, c, n).map(|(id, _)| id)
+}
+
+/// write_files, and the night's game feel (career_feel.ini, feel.rs): the match id and the game
+/// feel's plan for the night (None: every extra off, no file)
+pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &Career, n: &Night) -> Result<(String, Option<Value>), String> {
     let id = match_id(c, n);
     let [home, away] = lineup(c, n);
     // (someone back for revenge plays his old clan fired up: kick.rs)
@@ -282,7 +288,9 @@ pub fn write_files(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
         }
     }
     crate::sys::write_atomic(&data.join(MATCH_FILE), ini.as_bytes()).map_err(fail)?;
-    Ok(id)
+    // (the game feel extras: career_feel.ini and the night's sprites, or nothing when all are off)
+    let plan = super::feel::write(g, dir, data, c, n, &id)?;
+    Ok((id, plan))
 }
 
 // ---- the clans' logos on their players (the Skin Studio's patched models) ------------------

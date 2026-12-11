@@ -1,0 +1,49 @@
+// Career game feel (career/feel.rs, docs/notes/CareerFeel.md): the settings rows, tonight's plan
+// and live numbers, what came back after a night, the scrapbook.
+import type { Night, View } from "../types";
+
+export type Level = "off" | "light" | "on" | "full";
+export type FeelRow = { id: string; presets: [Level, Level, Level]; light: boolean; value: Level; locked: boolean; own: boolean };
+export type QuakeInfo = { installed: boolean; announcer: string } | null;
+export type Contract = { kind: string; target: number; who: string; text: string; done: string; reward: string; rewardText: string; from: string; why: string };
+export type Milestone = { who: string; kind: string; before: number; mark: number; title: string; sub: string };
+export type Plan = { match: string; features: Record<string, Level>; contracts: Contract[]; milestones: Milestone[]; hltv: { base: number; record: number }; ladder: [number, number]; report: boolean };
+export type LiveFeel = { id: string; round: number; hltv: number; hltv_up: number; contracts: { kind: string; who: string; text: string; count: number; target: number; done: number }[] };
+export type FeelResult = {
+  id: string;
+  complete?: number;
+  ritual?: number;
+  trophy?: number;
+  contracts?: { kind: string; who: string; target: number; count: number; done: number }[];
+  milestones?: { who: string; kind: string; count: number; crossed: number[] }[];
+  clutches?: { round: number; who: string; team: number; vs: number; won: number }[];
+  hltv?: { peak: number; samples: [number, number][] };
+};
+export type Highlight = { round: number; kind: "ace" | "multi" | "clutch" | "entry" | "defuse"; who: string; n: number; at: number | null };
+export type ScrapNight = { night: string; kind: string; vs: string; score: [number, number]; map: string; pictures: string[]; lines: { kind: string; done: string; rewardText: string }[] };
+export type FeelView = {
+  preset: "focused" | "standard" | "full";
+  custom: boolean;
+  rows: FeelRow[];
+  mute: boolean;
+  quakeLeague: boolean;
+  quake: QuakeInfo;
+  hof: boolean;
+  tonight: { plan: Plan | null; result: FeelResult | null; live: LiveFeel | null } | null;
+  scrapbook: ScrapNight[];
+};
+/** what a night keeps of its game feel (flattened night extras) */
+export type FeelNight = Night & {
+  feel?: Plan;
+  feelResult?: FeelResult;
+  feelLooks?: { id: string; kind: string; who: string; args?: Record<string, unknown> }[];
+  feelRewards?: { kind: string; done: string; reward: string; rewardText: string }[];
+  highlights?: Highlight[];
+  hof?: Highlight[];
+  scrapbook?: string[];
+};
+
+export const feelOf = (v: View) => v.feel;
+export const PRESETS = ["focused", "standard", "full"] as const;
+export const scrapUrl = (careerId: string, name: string) => `/api/career/${encodeURIComponent(careerId)}/scrapbook/${encodeURIComponent(name)}`;
+export const reportUrl = (careerId: string, night: string) => `/api/career/${encodeURIComponent(careerId)}/report?night=${encodeURIComponent(night)}`;

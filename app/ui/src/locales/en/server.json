@@ -344,7 +344,12 @@
     "vacationAhead": "A vacation is announced at least two days ahead.",
     "vacationLong": "That's more than the 14 days of vacation a season ({{left}} left).",
     "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",
-    "whoSitsOut": "Pick who sits this night out."
+    "whoSitsOut": "Pick who sits this night out.",
+    "feel": {
+      "bad": "That isn't one of the game feel settings.",
+      "noHof": "That round can't go in the Hall of Fame.",
+      "noNight": "That night isn't in this career."
+    }
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",

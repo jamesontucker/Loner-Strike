@@ -5,7 +5,11 @@ import { useToolPage } from "./toolPage";
 // The Tools page's view state (plan 3.1): which tool and map are open, the layers, the
 // camera, what's picked. Documents (the mesh, entities) live in TanStack Query.
 
+/** A Replay playlist: moments (start, end, label) in one recording, played one after another */
+export type Playlist = { id: string; title: string; clips: { t: number; end: number; label: string }[] };
+
 /** a tool's id in views/tools/registry.tsx; "" is the Tools overview (kept in toolPage.ts) */
+
 export type Tool = string;
 export type CameraMode = "orbit" | "fly" | "top";
 
@@ -58,6 +62,9 @@ type ToolsState = {
   know: KnowMode;
   /** the open recording (Replay) and where it's at */
   replay: string | null;
+  /** a list of moments to watch in a recording (Career highlights): shown while that recording is open */
+  playlist: Playlist | null;
+  setPlaylist: (p: Playlist | null) => void;
   time: number;
   playing: boolean;
   speed: number;
@@ -122,6 +129,8 @@ export const useTools = create<ToolsState>((set, get) => ({
   navColour: "island",
   know: "off",
   replay: null,
+  playlist: null,
+  setPlaylist: (playlist) => set({ playlist }),
   time: 0,
   playing: false,
   speed: 4,

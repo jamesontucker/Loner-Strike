@@ -78,6 +78,10 @@ html:not([lang="en"]) .tools-field:has(> .seg) > .seg { flex: none; max-width: 1
 .tools-ticks i.round { background: var(--bone-faint); height: 10px; }
 .tools-ticks i.kill { background: #ff5a4a; }
 .tools-ticks i.fall { background: #ff4fd8; height: 10px; }
+.tools-playlist { position: relative; margin-top: 8px; }
+.tools-pl-ticks { position: relative; left: 0; right: 0; height: 10px; margin: 4px 7px; }
+.tools-ticks i.clip { background: var(--signal); width: 4px; height: 10px; margin-left: -2px; }
+.tools-playlist .row.wrap { flex-wrap: wrap; gap: 6px; }
 .tools-players li { display: flex; align-items: center; gap: 6px; }
 .tools-follow { padding: 0 6px; font-size: 12px; margin-left: auto; }
 .tools-follow.on { color: var(--signal); }

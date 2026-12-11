@@ -37,15 +37,18 @@ function lastPlayed(at: number, t: T) {
 export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string, tab?: Tab) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
   const { t } = useT("career");
   const [hall, setHall] = useState<HallEntry[] | null>(null);
+  const [rounds, setRounds] = useState<GreatRound[]>([]);
   useEffect(() => {
-    getJson<{ hall: HallEntry[] }>("/api/career/hall").then((r) => setHall(Array.isArray(r?.hall) ? r.hall : [])).catch(() => setHall([]));
+    getJson<{ hall: HallEntry[]; rounds?: GreatRound[] }>("/api/career/hall")
+      .then((r) => (setHall(Array.isArray(r?.hall) ? r.hall : []), setRounds(Array.isArray(r?.rounds) ? r.rounds : [])))
+      .catch(() => setHall([]));
   }, []);
   const alive = list.filter((s) => !s.dead);
   const fallen = list.filter((s) => s.dead);
   const cur = alive.find((s) => s.id === current) ?? alive[0];
   const rest = alive.filter((s) => s !== cur);
   const total = alive.reduce((n, s) => n + (s.card?.mb ?? 0), 0);
-  const graveyard = <Graveyard hall={hall ?? []} fallen={fallen} open={open} />;
+  const graveyard = <Graveyard hall={hall ?? []} fallen={fallen} open={open} rounds={rounds} />;
 
   if (!cur) {
     return (
@@ -80,7 +83,7 @@ export default function Careers({ list, current, view, open, create, quick, star
             <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onText={importCareer} /> }} />
           </p>
         </section>
-        {(fallen.length > 0 || (hall?.length ?? 0) > 0) && graveyard}
+        {(fallen.length > 0 || (hall?.length ?? 0) > 0 || rounds.length > 0) && graveyard}
       </div>
     );
   }
@@ -106,7 +109,7 @@ export default function Careers({ list, current, view, open, create, quick, star
           </section>
         </>
       )}
-      {(fallen.length > 0 || (hall?.length ?? 0) > 0) && graveyard}
+      {(fallen.length > 0 || (hall?.length ?? 0) > 0 || rounds.length > 0) && graveyard}
     </div>
   );
 }
@@ -302,7 +305,10 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
 /** The Hall of Fame and graveyard: every Hardcore clan that died and every career that saw the
  *  era out (era.rs hall), the dead careers still on this computer, the best moments, and one
  *  memorial at a time */
-function Graveyard({ hall, fallen, open }: { hall: HallEntry[]; fallen: Summary[]; open: (id: string, tab?: Tab) => void }) {
+/** A great round in the Hall of Fame (career/feel.rs add_hall_round) */
+type GreatRound = { career: string; night: string; round: number; kind: string; who: string; n: number; clan: string; tag: string; vs: string; score: [number, number]; map: string; season: string; year: number };
+
+function Graveyard({ hall, fallen, open, rounds = [] }: { hall: HallEntry[]; fallen: Summary[]; open: (id: string, tab?: Tab) => void; rounds?: GreatRound[] }) {
   const { t } = useT("career");
   // the dead careers the hall doesn't have yet (an older save)
   const extra: HallEntry[] = fallen
@@ -333,6 +339,16 @@ function Graveyard({ hall, fallen, open }: { hall: HallEntry[]; fallen: Summary[
             </li>
           ))}
         </ul>
+        {rounds.length > 0 && (
+          <>
+            <h3 className="rooms-hof-title">{t("gameFeel.hall.title")}</h3>
+            <ol className="rooms-hof rooms-small" data-great-rounds>
+              {rounds.slice(-6).reverse().map((r, i) => (
+                <li key={`${r.career}-${r.night}-${r.round}`}><span className="rooms-pin">{i + 1}</span><span>{t("gameFeel.hall.line", { round: r.round, what: t(`gameFeel.after.hl.${r.kind}`, { who: r.who === "you" ? t("lineup.you") : r.who, n: r.n }), clan: r.clan, vs: r.vs, a: r.score[0], b: r.score[1], map: r.map })}<small className="rooms-dim">{r.clan}, {t(`seasons.${(r.season || "spring").toLowerCase()}`)} {r.year}</small></span></li>
+              ))}
+            </ol>
+          </>
+        )}
         {moments.length > 0 && (
           <>
             <h3 className="rooms-hof-title">{t("rooms.careers.hofTitle")}</h3>

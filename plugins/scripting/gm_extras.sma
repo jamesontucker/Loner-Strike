@@ -75,6 +75,7 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <geoip>
+#include <ls_hudplan>
 
 // gm_botchat (optional): bots react to a vote in chat (they don't vote; people decide)
 native botchat_say(id, const section[], other, Float:chance)
@@ -1101,6 +1102,7 @@ link_show(id, const code[])
 	ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_YOUR_LINK", code, code)
 	client_print(id, print_console, "%L", id, "EX_LINK_CONSOLE", code, code)
 	set_hudmessage(80, 255, 80, -1.0, 0.3, 0, 0.0, 12.0, 0.2, 0.5, -1)
+	feel_ask("feel_host_line")
 	show_hudmessage(id, "%L", id, "EX_LINK_CODE_IN_THE", code, code)
 }
 
@@ -1817,6 +1819,8 @@ public srv_warn()
 	read_argv(1, arg, charsmax(arg))
 	new minutes = str_to_num(arg)
 	new key[48]
+	// (a Career night's top lines make room first: ls_hudplan.inc)
+	feel_ask("feel_host_line")
 	set_hudmessage(255, 220, 80, -1.0, 0.3, 0, 0.0, 8.0, 0.3, 0.5, -1)
 	for (new p = 1; p <= MaxClients; p++)	// (per person: the count's plural form is per language)
 	{

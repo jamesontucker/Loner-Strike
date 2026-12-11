@@ -5,6 +5,7 @@ export const MORE_PAGES = {
   "m-custom": "clan",
   "m-gear": "clan",
   "m-cabinet": "clan",
+  "m-scrapbook": "clan",
   "m-forum": "league",
   "m-thread": "league",
   "m-rivalsite": "league",

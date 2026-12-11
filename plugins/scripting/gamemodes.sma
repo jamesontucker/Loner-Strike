@@ -34,6 +34,7 @@
 #include <ls_motd>
 #include <ls_cmd>
 #include <ls_friends>
+#include <ls_hudplan>
 
 // (menus and messages build long texts on the stack: longer still in some languages)
 #pragma dynamic 16384
@@ -2610,7 +2611,26 @@ bool:ls_career_on()
 {
 	new career[48]
 	get_localinfo("ls_career", career, charsmax(career))
-	return career[0] && file_exists("BotProfile_Career.db", true)
+	if (!career[0] || !file_exists("BotProfile_Career.db", true))
+		return false
+	// (and the night's file is still there and for this id: the app takes it away before any
+	// other start, and +localinfo lasts for the whole game process)
+	new dir[128], path[192], line[96]
+	get_localinfo("amxx_datadir", dir, charsmax(dir))
+	formatex(path, charsmax(path), "%s/gamemodes/career_match.ini", dir[0] ? dir : "addons/amxmodx/data")
+	new f = fopen(path, "rt")
+	if (!f)
+		return false
+	new bool:ok = false
+	while (!feof(f) && !ok)
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		if (equal(line, "id=", 3) && equal(line[3], career))
+			ok = true
+	}
+	fclose(f)
+	return ok
 }
 
 apply_botstyle_for(mode, const map[], bool:presets)
@@ -5657,6 +5677,8 @@ public srv_announce()
 	trim(text)
 	if (!text[0])
 		return PLUGIN_HANDLED
+	// (a Career night's top lines make room first: ls_hudplan.inc)
+	feel_ask("feel_host_line")
 	set_hudmessage(255, 220, 80, -1.0, 0.3, 0, 0.0, 6.0, 0.3, 0.5, -1)
 	show_hudmessage(0, "%s", text)
 	client_print(0, print_chat, "[%L] %s", LANG_PLAYER, "GM_HOST", text)

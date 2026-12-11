@@ -980,6 +980,10 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     if g.dedicated {
         return json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from Host.").en()});
     }
+    // (not a Career night: the last night's game feel files go, so nothing of it shows up here)
+    if !extra.args.iter().any(|a| a == "ls_career") {
+        crate::career::feel::clear_game(&g);
+    }
     if let Some(n) = req.bots {
         if let Err(e) = save_bots(&g.dir, n) {
             return json!({"error": crate::i18n::Msg::new("saved.couldntSaveTheBotCount", "Couldn't save the bot count ({{reason}}).").arg("reason", &e).en()});

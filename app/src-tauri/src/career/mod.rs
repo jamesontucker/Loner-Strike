@@ -19,6 +19,13 @@
 //!   POST /api/career/:id/skip             {night, resume}: bots play it on a hidden server at 3x
 //!   POST /api/career/:id/stop             stops that (it can go on later from its last round)
 //!   POST /api/career/:id/delete           removes it
+//!   POST /api/career/:id/feel             game feel: {set, mute, quakeLeague} the settings,
+//!                                         {do: hof, night, round} a Hall of Fame round,
+//!                                         {do: scrapDelete, night} a night's scrapbook pictures
+//!   GET  /api/career/:id/report?night=    a night's match report (the MOTD page, as HTML)
+//!   GET  /api/career/:id/scrapbook/:name  a scrapbook picture
+//!   GET  /career-report/:token            the MOTD page for the game (local listener only,
+//!                                         no header: CS 1.6's MOTD browser can't send one)
 
 pub mod clan;
 pub mod coach;
@@ -29,6 +36,7 @@ pub mod more;
 pub mod pickup;
 pub mod transfers;
 pub mod events;
+pub mod feel;
 pub mod gear;
 pub mod life;
 pub mod looks;
@@ -179,9 +187,16 @@ fn fresh_id(root: &std::path::Path) -> String {
 
 /// What the page needs besides the career itself
 fn view(c: &Career, live: Option<Value>) -> Value {
-    let (live, sim, game) = match live {
-        Some(v) if v.get("sim").is_some() || v.get("live").is_some() => (v["live"].clone(), v["sim"].clone(), v["game"].clone()),
-        other => (other.unwrap_or(Value::Null), Value::Null, Value::Null),
+    let (live, sim, game, feel_live) = match live {
+        Some(v) if v.get("sim").is_some() || v.get("live").is_some() => (v["live"].clone(), v["sim"].clone(), v["game"].clone(), v.get("feel").cloned()),
+        other => (other.unwrap_or(Value::Null), Value::Null, Value::Null, None),
+    };
+    // game feel: the settings, tonight's plan and live numbers, the scrapbook
+    let feel_v = {
+        let mut f = feel::view(c, feel::quake().as_ref());
+        f["tonight"] = c.nights.iter().find(|n| n.state == "playing").map(|n| feel::night_view(n, feel_live.clone())).unwrap_or(Value::Null);
+        f["scrapbook"] = json!(feel::scrapbook(c));
+        f
     };
     let next = c.next_night().map(|n| {
         let [home, away] = night::lineup(c, n);
@@ -204,7 +219,9 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}})
+    let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}});
+    out["feel"] = feel_v;
+    out
 }
 
 fn summary(c: &Career) -> Value {
@@ -378,6 +395,19 @@ fn take_recording(g: &crate::game::Game, n: &Night, match_id: &str) -> Option<St
     Some(name)
 }
 
+/// The live rounds' starts in a night's recording: its last rounds, as many as the night had
+fn round_starts(o: &save::Outcome) -> Vec<f32> {
+    o.recording
+        .as_ref()
+        .and_then(|name| std::fs::File::open(crate::localdata::dir("tools/recordings").join(name)).ok())
+        .and_then(|f| crate::tools::replay::parse_recording(std::io::BufReader::new(f)).ok())
+        .map(|r| {
+            let ended: Vec<f32> = r.rounds.iter().filter(|x| x.end.is_some()).map(|x| x.start).collect();
+            ended[ended.len().saturating_sub(o.log.len())..].to_vec()
+        })
+        .unwrap_or_default()
+}
+
 /// The coach's notes for a night: place names from the map's nav (with the usual callouts of a
 /// well-known map, as the callout editor suggests them), and Replay moments when it was recorded
 fn coach_for(st: &Shared, n: &Night, o: &save::Outcome, ours: &[String]) -> Vec<save::Note> {
@@ -391,17 +421,7 @@ fn coach_for(st: &Shared, n: &Night, o: &save::Outcome, ours: &[String]) -> Vec<
         Some(nav)
     });
     let places = |p: [i32; 3]| crate::tools::health::place_at(nav.as_ref(), [p[0] as f32, p[1] as f32, p[2] as f32]);
-    // the live rounds' starts in the recording: its last rounds, as many as the night had
-    let starts: Vec<f32> = o
-        .recording
-        .as_ref()
-        .and_then(|name| std::fs::File::open(crate::localdata::dir("tools/recordings").join(name)).ok())
-        .and_then(|f| crate::tools::replay::parse_recording(std::io::BufReader::new(f)).ok())
-        .map(|r| {
-            let ended: Vec<f32> = r.rounds.iter().filter(|x| x.end.is_some()).map(|x| x.start).collect();
-            ended[ended.len().saturating_sub(o.log.len())..].to_vec()
-        })
-        .unwrap_or_default();
+    let starts = round_starts(o);
     let rec = o.recording.as_deref().filter(|_| starts.len() == o.log.len()).map(|name| (name, starts.as_slice()));
     let _ = n;
     coach::notes(o, ours, &places, rec)
@@ -443,7 +463,13 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
         crash::mark_end(&save::dir(&c.id));
         consequences::keep_before(&save::dir(&c.id), c, &n.id);
+        let looks_before = feel::look_ids(c);
+        let starts = round_starts(&o);
+        let starts = (starts.len() == o.log.len() && !starts.is_empty()).then_some(starts);
         finish_night(c, &n, o);
+        // (game feel: what gm_careerfeel saw, the scrapbook, highlights, rewards; its files go)
+        let g = (n.state == "playing").then(|| game_for(st, c).ok()).flatten();
+        feel::after_result(c, &n.id, g.as_ref().map(|g| (g.dir.as_path(), g.data.as_path())), &id, &looks_before, starts.as_deref());
         return None;
     }
     let live_now = live.as_deref().and_then(|t| night::parse_live(t, &id));
@@ -473,7 +499,8 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         let since = now().saturating_sub(n.started);
         let missed = n.state == "playing" && running && live_now.is_none() && since > 120;
         let game = json!({"running": running, "seen": n.seen || running, "since": since, "missed": missed});
-        return Some(json!({"live": live_now, "sim": sim, "game": game}));
+        let feel_now = (n.state == "playing").then(|| game_for(st, c).ok()).flatten().and_then(|g| feel::live(&g.data, &id));
+        return Some(json!({"live": live_now, "sim": sim, "game": game, "feel": feel_now}));
     }
     // the night so far (with the part before it, when this try went on from a stop)
     let so_far = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n)).filter(|o| !o.log.is_empty()).map(|o| match (&n.so_far, o.resumed_at) {
@@ -837,8 +864,106 @@ async fn blocking<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> 
 
 /// The Hall of Fame: legacies and fallen Hardcore clans of every career on this computer
 async fn api_hall() -> Reply {
-    let all = blocking(|| era::hall(&save::root())).await;
-    ok(json!({"hall": all}))
+    let (all, rounds) = blocking(|| (era::hall(&save::root()), feel::hall_rounds(&save::root()))).await;
+    ok(json!({"hall": all, "rounds": rounds}))
+}
+
+/// Game feel (feel.rs): the settings, a Hall of Fame round, a night's scrapbook pictures removed
+async fn api_feel(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<Value>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let night = req["night"].as_str().unwrap_or("").to_string();
+        let did = match req["do"].as_str() {
+            Some("hof") => feel::add_hall_round(&save::root(), &c, &night, req["round"].as_u64().unwrap_or(0) as u32),
+            Some("scrapDelete") => feel::scrapbook_delete(&mut c, &night).map(|_| json!({})),
+            None => feel::set(&mut c, &req).map(|_| json!({})),
+            Some(_) => Err(crate::i18n::Msg::new("career.feel.bad", "That isn't one of the game feel settings.").en()),
+        };
+        let did = match did {
+            Ok(d) => d,
+            Err(e) => return err(e),
+        };
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "feel", "do": req["do"]}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["did"] = did;
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct ReportQuery {
+    night: String,
+}
+
+fn html_reply(code: StatusCode, page: String) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    (code, [(axum::http::header::CONTENT_TYPE, "text/html; charset=utf-8"), (axum::http::header::CACHE_CONTROL, "no-store")], page).into_response()
+}
+
+const NO_REPORT: &str = "<html><body bgcolor=\"#0b1220\" style=\"color:#c9d3e0;font-family:Verdana,Arial,sans-serif;font-size:12px\">No match report for that night.</body></html>";
+
+/// A night's match report as the game shows it (the app's own Match report button, agents)
+async fn api_report(UrlPath(id): UrlPath<String>, axum::extract::Query(q): axum::extract::Query<ReportQuery>) -> axum::response::Response {
+    let page = blocking(move || load(&id).ok().and_then(|c| {
+        let night = if q.night.is_empty() { c.nights.iter().filter(|n| n.state == "done" && n.result.is_some()).last()?.id.clone() } else { q.night.clone() };
+        feel::report_html(&c, &night, None, "", None)
+    }))
+    .await;
+    match page {
+        Some(p) => html_reply(StatusCode::OK, p),
+        None => html_reply(StatusCode::NOT_FOUND, NO_REPORT.into()),
+    }
+}
+
+/// The match report for the game's MOTD window, by the night's token (career_feel.ini
+/// report_url): GET only, on the app's local listener only, no header needed. Built from the
+/// save once the night is in, else from the files the plugins just wrote.
+async fn api_report_page(State(st): State<Shared>, UrlPath(token): UrlPath<String>) -> axum::response::Response {
+    let page = blocking(move || {
+        let r = feel::report_for(&save::root(), &token)?;
+        let c = load(r["career"].as_str()?).ok()?;
+        let night = r["night"].as_str()?.to_string();
+        let mid = r["match"].as_str().unwrap_or("").to_string();
+        let before = serde_json::from_value::<[u32; 2]>(r["ladder"].clone()).ok();
+        let files = st.game().filter(|g| !g.dedicated && g.remote.is_none()).and_then(|g| {
+            let text = std::fs::read_to_string(g.data.join(night::RESULT_FILE)).ok()?;
+            Some((text, feel::result(&g.data, &mid)))
+        });
+        feel::report_html(&c, &night, files, &mid, before)
+    })
+    .await;
+    match page {
+        Some(p) => html_reply(StatusCode::OK, p),
+        None => html_reply(StatusCode::NOT_FOUND, NO_REPORT.into()),
+    }
+}
+
+/// A scrapbook picture of a career (the card and the person's F5 shots, as PNGs)
+async fn api_scrapbook_file(UrlPath((id, name)): UrlPath<(String, String)>) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let not_found = || (StatusCode::NOT_FOUND, "not found").into_response();
+    if !save::valid_id(&id) || !feel::art::scrap_name_ok(&name) {
+        return not_found();
+    }
+    let path = feel::art::scrapbook_dir(&save::dir(&id)).join(&name);
+    match tokio::task::spawn_blocking(move || crate::caps::read_file(&path, "scrapbook picture", 16 << 20)).await {
+        Ok(Ok(d)) => ([(axum::http::header::CONTENT_TYPE, "image/png"), (axum::http::header::CACHE_CONTROL, "no-store")], d).into_response(),
+        _ => not_found(),
+    }
 }
 
 #[derive(Deserialize, Default)]
@@ -1088,6 +1213,9 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
 async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Reply {
     ticker(st.clone());
     blocking(move || {
+        if let Some(g) = st.game().filter(|g| !g.dedicated && g.remote.is_none()) {
+            feel::set_quake(Some(crate::sounds::quake_info(&g)));
+        }
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = match load(&id) {
             Ok(c) => c,
@@ -1156,8 +1284,10 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         return forbidden();
     }
     let st2 = st.clone();
+    // (the match report's link in the game: this app's own local address)
+    feel::set_host(st.hosts.read().unwrap_or_else(|e| e.into_inner()).iter().find(|h| h.starts_with("127.0.0.1:")).cloned());
     // the files for tonight, and the night marked as started
-    let prepared = blocking(move || -> Result<(Career, String, String), String> {
+    let prepared = blocking(move || -> Result<(Career, String, String, bool), String> {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = load_open(&id)?;
         let g = game_for(&st2, &c)?;
@@ -1176,10 +1306,23 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         let n = ready_to_start(&mut c, &req.night, how, req.resume)?;
         n.state = "playing".into();
         let n = n.clone();
-        let match_id = night::write_files(Some(&*g), &g.dir, &g.data, &c, &n)?;
+        let (match_id, feel_plan) = night::write_night(Some(&*g), &g.dir, &g.data, &c, &n)?;
         // (a crash, a quit or the app going down mid-night is told apart from here: crash.rs)
         crash::mark_start(&save::dir(&c.id), &n.id, &match_id, how, Some(&g.hl), Some(&g.dir));
         crash::watch(&save::dir(&c.id), &g.hl, &match_id);
+        // (game feel: gm_careerfeel for this start only, when it's in the game and has something to do)
+        let feel_on = feel_plan.is_some() && g.dir.join("addons/amxmodx/plugins").join(feel::PLUGIN).is_file();
+        if let Some(nn) = c.night_mut(&n.id) {
+            match feel_plan {
+                Some(p) => {
+                    nn.extra.insert("feel".into(), p);
+                }
+                None => {
+                    nn.extra.remove("feel");
+                }
+            }
+            nn.extra.remove("feelApplied");
+        }
         // each clan's plans (not on a tryout: a 2v2 plays as bots do)
         if n.kind != "tryout" {
             let styled = knows::styled(&c, &n);
@@ -1198,10 +1341,10 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         c.played = now();
         save::save_to(&save::dir(&c.id), &c)?;
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "start", "night": n.id, "match": match_id}));
-        Ok((c, match_id, n.map.clone()))
+        Ok((c, match_id, n.map.clone(), feel_on))
     })
     .await;
-    let (c, match_id, map) = match prepared {
+    let (c, match_id, map, feel_on) = match prepared {
         Ok(v) => v,
         Err(e) => return err(e),
     };
@@ -1209,7 +1352,10 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
     let st3 = st.clone();
     let recorder = blocking(move || recorder_in_game(&st3)).await;
     let req = crate::app_api::LaunchReq { restart: false, map: Some(map), menu: false, bots: None, mode: Some(crate::scrim::MODE.into()), settings: Default::default(), lang: req.lang };
-    let plugins = if recorder { vec!["gm_simrec.amxx".to_string()] } else { vec![] };
+    let mut plugins = if recorder { vec!["gm_simrec.amxx".to_string()] } else { vec![] };
+    if feel_on {
+        plugins.push(feel::PLUGIN.to_string());
+    }
     let extra = crate::app_api::StartExtra { profile: Some(night::PROFILE.into()), args: vec!["+localinfo".into(), "ls_career".into(), match_id], plugins };
     let r = crate::app_api::launch(&st, on.is_some(), req, extra).await;
     if let Some(e) = r.get("error").and_then(|e| e.as_str()) {
@@ -2496,8 +2642,16 @@ async fn api_delete(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     .await
 }
 
+/// The app window's listener only (127.0.0.1): the match report page the game's MOTD opens
+pub fn local_routes() -> Router<Shared> {
+    Router::new().route("/career-report/:token", get(api_report_page))
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
+        .route("/api/career/:id/feel", post(api_feel))
+        .route("/api/career/:id/report", get(api_report))
+        .route("/api/career/:id/scrapbook/:name", get(api_scrapbook_file))
         .route("/api/career", get(api_list))
         .route("/api/career/new", post(api_new))
         .route("/api/career/world", get(api_world))

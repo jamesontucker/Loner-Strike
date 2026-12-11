@@ -1,7 +1,7 @@
 // The overlay window's panel (overlay.rs opens the app's page with ?overlay=1): OverlayPanel wired
 // to the game, with the same commands the Play, Bots and Maps pages and the quick bar send. During a
 // Career night (gm_scrim's lsc) it adds the Career tab from the career being played.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getJson, postJson, targetKey, useActions } from "../../api";
 import { useGameState, useMaps } from "../../queries";
 import { botTarget, type Online } from "../../types";
@@ -51,8 +51,26 @@ function useCareerNight(on: boolean) {
   return view;
 }
 
+/** Tonight's game feel for the Career tab: viewers (when HLTV viewers are on tonight) and the
+ *  coach's goals with his reason and the live count */
+export function feelModel(v: View, samples: number[]): Pick<OvCareer, "hltv" | "goals"> {
+  const f = v.feel?.tonight;
+  const plan = f?.plan;
+  if (!plan) return {};
+  const live = f?.live;
+  const hltvOn = (plan.features.hltv ?? "off") !== "off";
+  const count = live?.hltv ?? plan.hltv.base;
+  return {
+    hltv: hltvOn && count > 0 ? { count, up: !!live?.hltv_up, samples: samples.length ? samples : f?.result?.hltv?.samples?.map((s) => s[1]) ?? [] } : null,
+    goals: plan.contracts.map((g) => {
+      const l = live?.contracts.find((x) => x.kind === g.kind);
+      return { text: g.text, why: g.why, count: l?.count ?? 0, target: g.target, done: l?.done === 1 };
+    }),
+  };
+}
+
 /** What the Career tab shows, from a career's view */
-export function careerModel(v: View, t: T): OvCareer | null {
+export function careerModel(v: View, t: T, samples: number[] = []): OvCareer | null {
   const c = v.career;
   const n = c.nights.find((x) => x.state === "playing");
   if (!n) return null;
@@ -77,7 +95,23 @@ export function careerModel(v: View, t: T): OvCareer | null {
     elsewhere,
     waiting: v.waiting,
     map: n.map,
+    ...feelModel(v, samples),
   };
+}
+
+/** The viewer counts seen tonight (one per round), for the graph */
+function useViewerSamples(view: View | null): number[] {
+  const seen = useRef<{ id: string; round: number; list: number[] }>({ id: "", round: -1, list: [] });
+  const live = view?.feel?.tonight?.live;
+  if (live) {
+    const s = seen.current;
+    if (s.id !== live.id) seen.current = { id: live.id, round: -1, list: [] };
+    if (live.round !== seen.current.round) {
+      seen.current.round = live.round;
+      seen.current.list = [...seen.current.list, live.hltv].slice(-40);
+    }
+  }
+  return seen.current.list;
 }
 
 export default function LiveOverlay() {
@@ -91,6 +125,7 @@ export default function LiveOverlay() {
   const tk = targetKey();
   const st = online?.state;
   const view = useCareerNight(!!st?.lsc);
+  const samples = useViewerSamples(view);
   const live = (cvar: string) => online?.settings.find((s) => s.cvar === cvar)?.value;
   const diff = live("bot_difficulty");
   const style = live("gm_botstyle");
@@ -110,7 +145,7 @@ export default function LiveOverlay() {
     style: style ?? null,
     styles: BOT_STYLES,
     botList: (online?.players ?? []).filter((p) => p.bot).map((p) => ({ uid: p.uid, name: p.name, kills: p.frags })),
-    career: view && st?.lsc ? careerModel(view, t) : null,
+    career: view && st?.lsc ? careerModel(view, t, samples) : null,
   };
   const c = view?.career;
 

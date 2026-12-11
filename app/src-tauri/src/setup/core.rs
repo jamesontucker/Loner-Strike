@@ -13,7 +13,7 @@ use std::time::Duration;
 pub const CORE_MODES: &[&str] = &["classic", "csdm", "csdm_ffa", "knife", "grenadewar", "fun", "race", "jailbreak", "pistols", "deagle", "awp", "scoutz", "surf", "match", "laststand", "br", "br_duo", "br_squads"];
 /// miscstats.amxx comes with AMX Mod X
 pub const CORE_ADDONS: &[&str] = &["quakesounds"];
-pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes", "gm_lsczp", "gm_tactics", "gm_trail"];
+pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes", "gm_lsczp", "gm_tactics", "gm_trail", "gm_careerfeel"];
 /// listed in plugins.ini. restmenu is AMX Mod X's own (amx_restrict), which its plugins.ini
 /// ships switched off: the weapon modes (knife, pistols, deagle, awp, scoutz, gm_weapons)
 /// restrict buying with it, so without it they restrict nothing.
@@ -713,6 +713,8 @@ mod tests {
     #[test]
     fn classes_load_before_mode_plugins() {
         assert!(ALWAYS_ON.contains(&"gm_classes") && OUR_PLUGINS.contains(&"gm_classes") && OUR_PLUGINS.contains(&"gm_lsczp"));
+        // (Career's game feel: compiled with the rest, loaded only for a Career night's start)
+        assert!(OUR_PLUGINS.contains(&"gm_careerfeel") && !ALWAYS_ON.contains(&"gm_careerfeel"));
         assert!(!ALWAYS_ON.contains(&"gm_lsczp"), "only the zombie modes list it");
         let ini = plugins_ini("; AMX Mod X plugins\r\nadmin.amxx\r\n", &[]);
         assert!(ini.contains("\r\ngm_classes.amxx\t\t; Loner-Strike\r\n"));

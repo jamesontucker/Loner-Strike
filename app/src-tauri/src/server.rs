@@ -368,6 +368,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
             .merge(crate::mcp::local_routes())
             .merge(crate::share::local_routes())
             .merge(crate::safety::routes())
+            .merge(crate::career::local_routes())
             // a POST that kept a backup says so (X-LS-Undo), for the page's "Undo"
             .layer(middleware::from_fn(crate::safety::mark_saves))
             .layer(middleware::from_fn(crate::diagnostics::log_errors))

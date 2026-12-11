@@ -229,7 +229,13 @@ pub fn act(c: &mut Career, req: &Value, now: u64) -> Result<Value, String> {
         }
         "world" => {
             let f = req["features"].as_object().cloned().unwrap_or_default();
-            events::set_world(c, &s("preset"), &f).map(|_| json!({}))
+            let was = events::preset(c);
+            let r = events::set_world(c, &s("preset"), &f).map(|_| json!({}));
+            // (a new preset sets every game feel row too: feel.rs)
+            if r.is_ok() && events::preset(c) != was {
+                super::feel::preset_changed(c);
+            }
+            r
         }
         "site" => super::site::set_custom(c, &req["custom"]).map(|_| json!({})),
         "siteFile" => {

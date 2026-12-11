@@ -210,5 +210,6 @@
     "east": "East",
     "south": "South",
     "west": "West"
-  }
+  },
+  "playAll": "Play all"
 }
