@@ -580,6 +580,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
                 let _ = std::fs::remove_file(&s);
                 return Err(format!("{p} didn't compile. Copy diagnostics in Settings has the compiler's output."));
             }
+            let _ = std::fs::create_dir_all(sg.join("addons/amxmodx/plugins"));
             std::fs::copy(&out, sg.join(format!("addons/amxmodx/plugins/{p}.amxx"))).map_err(|e| format!("Couldn't copy {p}.amxx ({e})."))?;
             let _ = std::fs::remove_file(&s);
             let _ = std::fs::remove_file(&out);
