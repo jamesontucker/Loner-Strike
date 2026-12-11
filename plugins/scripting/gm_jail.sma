@@ -171,6 +171,7 @@ new const PLAN_ID[][] = { "none", "gun", "vent", "stab", "run", "secret", "accep
 // who has which part (ls_plan route); a part is its stops in order - go, wait for the group, hold there
 #define TAC_STOPS 12
 new g_RoundSerialJb, g_TacTried[33]
+new Float:g_TacLeft[33]
 new g_TacN[33], g_TacAt[33], g_TacGroup[33], g_TacDo[33][TAC_STOPS], Float:g_Tac[33][TAC_STOPS][3], Float:g_TacSecs[33][TAC_STOPS], Float:g_TacHere[33]
 
 // moves in the games: crouch, stand up, jump
@@ -7560,6 +7561,7 @@ tac_fetch(id)
 	g_TacN[id] = 0
 	g_TacAt[id] = 0
 	g_TacHere[id] = 0.0
+	g_TacLeft[id] = 0.0
 	new p = get_cvar_pointer("ls_plan_route")
 	if (!p || !is_user_bot(id))
 		return 0
@@ -7633,10 +7635,20 @@ tac_step(id, const Float:o[3], Float:now)
 	new k = g_TacAt[id]
 	if (g_TacHere[id] <= 0.0)
 	{
+		if (g_TacLeft[id] <= 0.0)
+			g_TacLeft[id] = now
 		if (get_distance_f(o, g_Tac[id][k]) < 130.0)
 		{
 			g_TacHere[id] = now
 			jlog("tactic_at %d stop %d", id, k)
+		}
+		// (45 s on the way and not there - a stop with no way to it, a door shut: on to the next, else
+		// the plan's prisoners stood about a whole day)
+		else if (now - g_TacLeft[id] > 45.0)
+		{
+			jlog("tactic_skip %d stop %d off %.0f", id, k, get_distance_f(o, g_Tac[id][k]))
+			g_TacHere[id] = now - 1000.0
+			g_TacDo[id][k] = 'g'
 		}
 		else
 		{
@@ -7658,6 +7670,7 @@ tac_step(id, const Float:o[3], Float:now)
 	}
 	g_TacAt[id]++
 	g_TacHere[id] = 0.0
+	g_TacLeft[id] = now
 	if (g_TacAt[id] < g_TacN[id])
 		lsbot_go_to(id, g_Tac[id][g_TacAt[id]], 98, 5.0, 60.0)
 }
