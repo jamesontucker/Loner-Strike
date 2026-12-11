@@ -51,6 +51,7 @@
     "bot_ls_plans": "Whether bots play the plans made for a map in Tactics. Sometimes: some rounds, mixed with normal play. Always: every round that has a plan that fits. What you ask them for still comes first. Maps without plans play as usual",
     "gm_trail": "When the bots pick a plan for the round, the way to your part of it shows on the floor for you, with a marker at your spot and a line in chat. It follows the plan when it changes mid-round. Each player can turn it off or on for themselves with /trail",
     "gm_botchat_deadchat": "In CS the living can't see what the dead say; like old pub servers, this shows dead bots' chat to everyone",
+    "gm_botvoice_talk": "How much of the bots' chat they say on the voice chat instead of typing, in their own voices. Like a pub: about 6 in 10 lines, like 1.6 pubs where most people had a mic. Each bot's mic habit shifts it: some love talking, some rarely do. A line someone it's for couldn't hear, like the other team without all talk, is typed",
     "gm_clans": "Bots with the same clan tag join together and play on the same side",
     "gm_botjoin": "When a map starts, bots join a few at a time instead of all at once",
     "gm_botvotes": "Bots join rock the vote and vote for maps; people's votes still decide",

@@ -32,8 +32,8 @@ const settingName = (s: Pick<Setting, "cvar" | "name">) => (hasText(`modeSetting
 const settingLabels = (s: Setting) =>
   options(s.values, s.labels).map(([, l], i) => (hasText(`modeSettings:${msKey(s.cvar)}.options.${i}`) ? tr(`modeSettings:${msKey(s.cvar)}.options.${i}`) : l)).join("|");
 
-/** Settings the page shows as its own slider instead of in the list (Bots: Personality, Men and women). */
-export const SLIDER_SETTINGS = ["gm_personality", "gm_women"];
+/** Settings the page shows as its own slider instead of in the list (Bots: Personality, Men and women, Talk vs type). */
+export const SLIDER_SETTINGS = ["gm_personality", "gm_women", "gm_botvoice_talk"];
 const listed = (s: Setting) => s.visible && !SLIDER_SETTINGS.includes(s.cvar);
 
 /** The game's scope for a setting saved per mode (0: not saved, 1: every mode, 2: this mode). */

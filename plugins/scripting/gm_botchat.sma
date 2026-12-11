@@ -2784,6 +2784,17 @@ bool:dead_chat_on()
 	return v != 0
 }
 
+// gm_botvoice gave a line back (the channel stayed busy, the live line didn't come): typed after all, as
+// it would have been (callfunc)
+public botvoice_typed(id, const text[], team)
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || !is_user_bot(id))
+		return
+	engclient_cmd(id, team ? "say_team" : "say", text)
+	if (!is_user_alive(id) && dead_chat_on())
+		dead_chat(id, text, team != 0)
+}
+
 // A dead bot's line, shown to the living too (with the game's own *DEAD* tag)
 dead_chat(id, const text[], bool:team)
 {
@@ -4682,8 +4693,10 @@ public task_say(task)
 	// (what it's speaking now: a bot answering it answers in that, when it can)
 	g_SaidLang[id] = g_PendLang[slot]
 	g_SaidLangAt[id] = get_gametime()
-	// (said on the mic instead, when gm_botvoice has its voice say it)
-	if (!LibraryExists("gm_botvoice", LibType_Library) || !botvoice_say(id, text, team))
+	// (said on the mic instead, when gm_botvoice has its voice say it: then it isn't typed, nor shown as
+	// dead chat; a line it can't say after all comes back through botvoice_typed)
+	new bool:voiced = LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(id, text, team)
+	if (!voiced)
 		engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
@@ -4693,7 +4706,7 @@ public task_say(task)
 	// the living don't see the dead talk; like pub servers' dead-chat plugins, show it to them
 	// (automatic: not on a dedicated server, where standard is only the dead; in a game of
 	// your own, yes)
-	if (!is_user_alive(id) && dead_chat_on())
+	if (!voiced && !is_user_alive(id) && dead_chat_on())
 		dead_chat(id, text, team)
 	// said to a person who can see it: they may answer, and this bot carries on (a thread)
 	if (other && !is_user_bot(other) && !g_PendQuiet[slot] && (!team || get_user_team(other) == get_user_team(id)))
@@ -22053,13 +22066,33 @@ public task_model_warm()
 {
 	if (!model_on() || g_WarmState)
 		return
+	// (a new llama-server, or one started again: its slots hold nothing yet, so every start is warmed again)
+	static warmed_url[64], Float:url_at, bool:all_said
+	new url[64]
+	get_pcvar_string(g_pAiModel, url, charsmax(url))
+	if (!equal(url, warmed_url))
+	{
+		copy(warmed_url, charsmax(warmed_url), url)
+		url_at = get_gametime()
+		all_said = false
+		for (new b = 0; b <= MaxClients; b++)
+			g_WarmedFor[b][0] = 0
+		g_WarmedLine[0] = 0
+		g_WarmSlot = 0
+	}
 	// (g_WarmAt is from the last map when the clock is behind it)
 	new Float:now = get_gametime()
 	if (now >= g_WarmAt && now - g_WarmAt < get_pcvar_float(g_pAiWarmGap) - 0.05)
 		return
 	if (model_fmt() >= 8)
 	{
-		model_warm8()
+		// (once every bot's start is in its slot: said once per address, how long that took)
+		new bots = model_warm8()
+		if (bots > 0 && !all_said)
+		{
+			all_said = true
+			log_amx("gm_ai_model: every bot's prompt start is warmed (%d bots, %.1f s after the address)", bots, get_gametime() - url_at)
+		}
 		return
 	}
 	new line[400]
@@ -22098,25 +22131,29 @@ public task_model_warm()
 // a checkpoint there (and the slot in its RAM cache when another bot takes the slot), and each
 // ask then reads only the rest. One bot a second, round robin; again when its start changes (a
 // new grudge, its mood) or an ask found nothing cached (model_parse clears g_WarmedFor)
+// Returns the bots there are when every one is warmed already (0 while one was sent or is still to go)
 model_warm8()
 {
 	static st[400]
-	new bot
+	new bot, bots
 	for (new k = 1; k <= MaxClients && !bot; k++)
 	{
 		new b = (g_WarmNext + k - 1) % MaxClients + 1
-		if (!is_user_connected(b) || !is_user_bot(b) || g_AiState[b])
+		if (!is_user_connected(b) || !is_user_bot(b))
+			continue
+		bots++
+		if (g_AiState[b])
 			continue
 		model_static(b, st, charsmax(st))
 		if (!equal(st, g_WarmedFor[b]))
 			bot = b
 	}
 	if (!bot)
-		return
+		return bots
 	g_WarmNext = bot % MaxClients + 1
 	new host[48], port, err
 	if (!model_target(host, charsmax(host), port))
-		return
+		return 0
 	static body[1400]
 	body = "{^"prompt^": ^""
 	model_pre_add(body, charsmax(body), bot)
@@ -22124,7 +22161,7 @@ model_warm8()
 	add(body, charsmax(body), fmt("^", ^"n_predict^": 0, ^"cache_prompt^": true, ^"id_slot^": %d, ^"response_fields^": [^"content^"]}", (bot - 1) % MODEL_SLOTS))
 	new sock = socket_open(host, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
 	if (sock <= 0)
-		return
+		return 0
 	copy(g_WarmedFor[bot], charsmax(g_WarmedFor[]), st)
 	formatex(g_WarmReq, charsmax(g_WarmReq), "POST /completion HTTP/1.1^r^nHost: %s:%d^r^nContent-Type: application/json^r^nContent-Length: %d^r^nConnection: close^r^n^r^n%s",
 		host, port, strlen(body), body)
@@ -22133,6 +22170,7 @@ model_warm8()
 	g_WarmSent = 0
 	g_WarmAt = get_gametime()
 	set_task(0.1, "task_warm_poll", TASK_WARM, _, _, "b")
+	return 0
 }
 
 public task_warm_poll()
