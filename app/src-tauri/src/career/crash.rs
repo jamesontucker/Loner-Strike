@@ -1159,7 +1159,7 @@ mod tests {
             n.how = "play".into();
             n.maxrounds = 30;
             n.state = "stopped".into();
-            n.so_far = Some(save::Outcome { score: [8, 5], log: vec![Default::default(); 13], ..Default::default() });
+            n.so_far = Some(save::Outcome { score: [8, 5], log: vec![save::Round { w: 0, side: "CT".into(), ..Default::default() }; 13], ..Default::default() });
         }
         let crash = || Evidence { code: Some(0xC000_0005), ..ev() };
         let kill = || Evidence { code: Some(1), ..ev() };
