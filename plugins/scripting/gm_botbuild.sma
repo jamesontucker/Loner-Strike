@@ -2792,6 +2792,15 @@ start_build()
 		set_task(0.3, "task_build", TASK_BUILD)
 	if (g_Plan != 2 && !(g_Plan < 0 && sb_any()))
 		return
+	// (the map's plan for the builders: the bot brain gives it out a moment into the round - the round's
+	// start reaches both at once, and the base used to be picked before there was one. Waited for up to
+	// 2 s when the map has plans)
+	new Float:planAt[3], bool:planned = plan_base(planAt)
+	if (!planned && plan_maybe() && get_gametime() - g_BuildAt < 2.0)
+	{
+		set_task(0.3, "task_build", TASK_BUILD)
+		return
+	}
 	// the base: the best one most rounds, now and then one of the others
 	new order[MAX_CAND]
 	for (new k = 0; k < g_CandN; k++)
@@ -2842,8 +2851,7 @@ start_build()
 	g_ActN = usable ? 1 : 0
 	g_Act[0] = usable ? order[first] : -1
 	// (the map's plan for the builders, if the bot brain gave one out: the base nearest where it says)
-	new Float:planAt[3]
-	if (usable && plan_base(planAt))
+	if (usable && planned)
 	{
 		new Float:bd = 900.0
 		for (new i = 0; i < usable; i++)
@@ -7537,6 +7545,19 @@ team_up(const bots[], nb)
 		}
 	}
 	dbg("builders teamed up:%s", n ? line : " none new")
+}
+
+// The map has Tactics plans and the bots may use them (maps/<map>.lsp, bot_ls_plans not 0): a plan for
+// the builders could still be on its way
+bool:plan_maybe()
+{
+	new p = get_cvar_pointer("bot_ls_plans")
+	if (!p || get_pcvar_num(p) <= 0 || !get_cvar_pointer("ls_plan_route"))
+		return false
+	new map[64], path[96]
+	get_mapname(map, charsmax(map))
+	formatex(path, charsmax(path), "maps/%s.lsp", map)
+	return file_exists(path) != 0
 }
 
 // Where the builders' plan (the map's Tactics, side "builders") puts the base: the last stop of the first
