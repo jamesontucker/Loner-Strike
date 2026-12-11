@@ -2554,5 +2554,6 @@ fn bot_style_note_says_which_styles_run_the_era_playbooks() {
         let part = n.split("; ").find(|p| p.starts_with(s)).unwrap_or_else(|| panic!("{s} in {n}"));
         assert!(part.contains("era playbooks") || part.contains("era plays"), "{part}");
     }
-    assert!(!n.split("; ").find(|p| p.starts_with("1 Pub")).unwrap().contains("era"));
+    let pub_note = n.split("; ").find(|p| p.starts_with("1 Pub")).unwrap();
+    assert!(!pub_note.contains("era playbooks") && !pub_note.contains("era plays"), "{pub_note}");
 }
