@@ -234,7 +234,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     // game feel: the settings, tonight's plan and live numbers, the scrapbook
     let feel_v = {
         let mut f = feel::view(c, feel::quake().as_ref());
-        f["tonight"] = c.nights.iter().find(|n| n.state == "playing").map(|n| feel::night_view(n, feel_live.clone())).unwrap_or(Value::Null);
+        // (a co-op night is "simulating" on the hidden server: its game feel is tonight's too)
+        f["tonight"] = c.nights.iter().find(|n| n.state == "playing" || (n.state == "simulating" && n.how == "coop")).map(|n| feel::night_view(n, feel_live.clone())).unwrap_or(Value::Null);
         f["scrapbook"] = json!(feel::scrapbook(c));
         f
     };
@@ -512,8 +513,17 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         let starts = (starts.len() == o.log.len() && !starts.is_empty()).then_some(starts);
         finish_night(c, &n, o);
         // (game feel: what gm_careerfeel saw, the scrapbook, highlights, rewards; its files go)
-        let g = (n.state == "playing").then(|| game_for(st, c).ok()).flatten();
-        feel::after_result(c, &n.id, g.as_ref().map(|g| (g.dir.as_path(), g.data.as_path())), &id, &looks_before, starts.as_deref());
+        let g = (n.state == "playing" || n.how == "coop").then(|| game_for(st, c).ok()).flatten();
+        if n.how == "coop" {
+            // (co-op: gm_careerfeel ran on the hidden server, its files came back with the result; the
+            // host's own F5 shots are in his game folder)
+            let out = sim_dir(c, &id);
+            let shots = g.as_ref().map(|g| g.dir.clone()).unwrap_or_else(|| out.clone());
+            feel::after_result(c, &n.id, Some((shots.as_path(), out.as_path())), &id, &looks_before, starts.as_deref());
+            coop::after_feel(c, &n.id);
+        } else {
+            feel::after_result(c, &n.id, g.as_ref().map(|g| (g.dir.as_path(), g.data.as_path())), &id, &looks_before, starts.as_deref());
+        }
         return None;
     }
     let live_now = live.as_deref().and_then(|t| night::parse_live(t, &id));
@@ -543,7 +553,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         let since = now().saturating_sub(n.started);
         let missed = n.state == "playing" && running && live_now.is_none() && since > 120;
         let game = json!({"running": running, "seen": n.seen || running, "since": since, "missed": missed});
-        let feel_now = (n.state == "playing").then(|| game_for(st, c).ok()).flatten().and_then(|g| feel::live(&g.data, &id));
+        let feel_now = if n.how == "coop" { feel::live(&sim_dir(c, &id), &id) } else { (n.state == "playing").then(|| game_for(st, c).ok()).flatten().and_then(|g| feel::live(&g.data, &id)) };
         return Some(json!({"live": live_now, "sim": sim, "game": game, "feel": feel_now}));
     }
     // the night so far (with the part before it, when this try went on from a stop)

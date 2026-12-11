@@ -77,6 +77,10 @@ new bool:g_On
 new g_Id[48], g_Data[160]
 new g_Night[16], bool:g_Final, bool:g_Big, g_Tag[32], g_Season[48], bool:g_Mute
 new g_ReportUrl[192], g_TrophyTitle[TXT], g_TrophySub[TXT]
+// co-op nights on the hidden server: the report's link is the host app's own (127.0.0.1), so only
+// the host gets the page (report_for=<his SteamID>, report_local=1: whoever joined from this
+// computer); everyone else gets the text version
+new g_ReportFor[44], bool:g_ReportLocal, bool:g_ReportOnly
 new g_Logo[96], g_Banner[6][96], g_BannerN, g_Spray[96]
 new g_HltvBase, g_HltvRecord
 new g_Clan[2][32]
@@ -507,6 +511,8 @@ bool:read_feel(const want[])
 		else if (equal(key, "season"))       copy(g_Season, charsmax(g_Season), val)
 		else if (equal(key, "mute"))         g_Mute = str_to_num(val) != 0
 		else if (equal(key, "report_url"))   copy(g_ReportUrl, charsmax(g_ReportUrl), val)
+		else if (equal(key, "report_for"))   { copy(g_ReportFor, charsmax(g_ReportFor), val); g_ReportOnly = true; }
+		else if (equal(key, "report_local")) { g_ReportLocal = str_to_num(val) != 0; g_ReportOnly = true; }
 		else if (equal(key, "trophy_title")) copy(g_TrophyTitle, charsmax(g_TrophyTitle), val)
 		else if (equal(key, "trophy_sub"))   copy(g_TrophySub, charsmax(g_TrophySub), val)
 		else if (equal(key, "logo"))         safe_path(val, g_Logo, charsmax(g_Logo))
@@ -1812,11 +1818,33 @@ public task_report()
 	{
 		if (!is_user_connected(id) || is_user_bot(id) || is_user_hltv(id))
 			continue
-		if (g_ReportUrl[0])
+		if (g_ReportUrl[0] && report_link_for(id))
 			query_client_cvar(id, "cl_disablehtmlmotd", "cb_motd")
 		else
 			motd_text(id)
 	}
+}
+
+// Whether this person may open the report's link (always, unless the night says only the host can)
+bool:report_link_for(id)
+{
+	if (!g_ReportOnly)
+		return true
+	if (g_ReportFor[0])
+	{
+		new auth[44]
+		get_user_authid(id, auth, charsmax(auth))
+		if (equali(auth, g_ReportFor))
+			return true
+	}
+	if (g_ReportLocal)
+	{
+		new ip[24]
+		get_user_ip(id, ip, charsmax(ip), 1)
+		if (equal(ip, "127.", 4) || equal(ip, "loopback"))
+			return true
+	}
+	return false
 }
 
 public cb_motd(id, const cvar[], const value[])

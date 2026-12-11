@@ -72,3 +72,7 @@
 .coop-prompt { box-sizing: border-box; max-width: 100%; }
 .coop-ov { margin: 6px; }
 .coop-card-me { max-width: 760px; }
+.coop-scraps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.coop-scrap { margin: 0; background: #20241b; padding: 8px; }
+.coop-scrap img { display: block; width: 100%; height: auto; box-shadow: var(--sunken); }
+.coop-scrap figcaption { display: grid; gap: 2px; margin-top: 6px; font-size: 13px; }

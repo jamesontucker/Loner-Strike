@@ -219,10 +219,11 @@
   },
   "career": {
     "alreadyAnswered": "You already answered that.",
+    "alreadyNormal": "This career's seasons are already normal length.",
     "alreadyOwnPace": "This career is already at your own pace.",
     "answerFirst": "Someone in the Locker room is waiting for an answer first.",
     "askAhead": "Moving a night has to be asked at least three days ahead.",
-    "askedEnough": "You've asked to move three nights this season. The league says play them.",
+    "askedEnoughN": "You've asked to move {{n}} nights this season. The league says play them.",
     "badCall": "That isn't a way to call a plan.",
     "badCaller": "The caller has to be one of your players.",
     "badCareerFile": "That isn't a Loner-Strike career file.",
@@ -232,6 +233,7 @@
     "badFriends": "That isn't something a friend can do here.",
     "badHow": "That isn't a way to play a night.",
     "badImport": "That isn't a way to bring a roster in.",
+    "badLength": "Seasons are normal or short.",
     "badLevel": "That isn't a Match simulation level.",
     "badMoney": "That isn't something the fund pays for.",
     "badMore": "That isn't something the clan can do here.",
@@ -243,6 +245,7 @@
     "badRole": "That isn't a role.",
     "badRosterFile": "That isn't a Loner-Strike player or roster file.",
     "badSiteItem": "That isn't on your site.",
+    "badStartYear": "A career starts in one of the years 2003 to 2007.",
     "badStrike": "That map isn't in the veto.",
     "badStyle": "That isn't a style to practice against.",
     "badTime": "That isn't a time of day.",
@@ -266,6 +269,11 @@
     "dead": "This clan is gone. Its memorial stays in the Graveyard.",
     "dryRunNeedsServer": "A dry run is walked in the game or on the hidden server: Match simulation Quick doesn't run one. Play it or watch it.",
     "feeShort": "{{name}} wants ${{fee}}, and the fund doesn't have it.",
+    "feel": {
+      "bad": "That isn't one of the game feel settings.",
+      "noHof": "That round can't go in the Hall of Fame.",
+      "noNight": "That night isn't in this career."
+    },
     "finaleFirst": "That was the era's last season. See its finale in League first.",
     "friendNoTryouts": "Tryouts aren't open now.",
     "friendSigned": "That friend plays for your clan already.",
@@ -277,7 +285,15 @@
     "hasLook": "Your clan already has that.",
     "lanDecide": "You're going to the World Finals: go, or stay home, first.",
     "lanOn": "Finish the World Finals first.",
+    "lengthBetween": "Seasons can go back to normal length between two seasons: when this one is over.",
+    "lengthOnlyNormal": "Seasons can only go from short to normal, between two seasons.",
     "logoBad": "That crest can't be saved.",
+    "mapGone": "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.",
+    "mapInsteadNote": "Played on {{instead}}: {{map}} couldn't be downloaded.",
+    "mapMissing": "Tonight is on {{map}}, which isn't on this computer yet. Get it first, or play tonight on {{instead}}.",
+    "mapNotFetchable": "{{map}} isn't one Loner-Strike downloads. Repair the game in Mods.",
+    "mapNotStarted": "Couldn't start downloading {{map}}. Try again in a moment.",
+    "mapThere": "{{map}} is on this computer now: play tonight on it.",
     "moveBetween": "Pick a time between your nights before and after it.",
     "moveWithinWeek": "Pick a time from an hour from now to a week after the night's own time.",
     "moved": "This career moved to another computer. It's played there now.",
@@ -313,6 +329,11 @@
     "notYet": "That night isn't on yet: it opens 15 minutes before its time.",
     "notYours": "That player isn't in your clan.",
     "nothingToStop": "No night is being played by bots right now.",
+    "notify": {
+      "test": "This is how Career's notifications look. Click it to open Career.",
+      "title": "{{clan}}: Career",
+      "titleAll": "Loner-Strike Career"
+    },
     "onePractice": "Play the practice night that's on first.",
     "oneRinger": "One ringer a night: send the other one home first.",
     "oneTryout": "Finish the tryout night that's on first.",
@@ -342,61 +363,9 @@
     "tripShort": "The trip costs ${{cost}} and the fund has ${{fund}}.",
     "typeSomething": "Type something first.",
     "vacationAhead": "A vacation is announced at least two days ahead.",
-    "vacationLong": "That's more than the 14 days of vacation a season ({{left}} left).",
-    "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",
-    "whoSitsOut": "Pick who sits this night out.",
-    "feel": {
-      "bad": "That isn't one of the game feel settings.",
-      "noHof": "That round can't go in the Hall of Fame.",
-      "noNight": "That night isn't in this career."
-    },
-    "askedEnoughN": "You've asked to move {{n}} nights this season. The league says play them.",
     "vacationLonger": "That's more than the {{max}} days of vacation a season ({{left}} left).",
-    "alreadyNormal": "This career's seasons are already normal length.",
-    "badLength": "Seasons are normal or short.",
-    "badStartYear": "A career starts in one of the years 2003 to 2007.",
-    "lengthBetween": "Seasons can go back to normal length between two seasons: when this one is over.",
-    "lengthOnlyNormal": "Seasons can only go from short to normal, between two seasons.",
-    "notify": {
-      "title": "{{clan}}: Career",
-      "poach": "Another clan wants {{who}}. Answer in the Locker room.",
-      "poachFrom": "{{from}} wants {{who}}. Answer in the Locker room.",
-      "taunt": "{{who}} is talking trash in {{chan}}.",
-      "message": "{{who}} in {{chan}} wants an answer.",
-      "dm": "{{who}} sent you a private message.",
-      "scrim": "{{vs}} asked for a scrim on {{map}}. Play it, watch it, skip it or turn it down.",
-      "sim": "Your bots finished the night vs {{vs}} on {{map}}: {{us}}-{{them}}.",
-      "result": "{{a}} {{sa}}-{{sb}} {{b}} on {{map}}.",
-      "champions": "Champions! {{clan}} won the {{season}}.",
-      "cup": "You're invited to the {{cup}} this weekend. Join it or let it go.",
-      "worlds": "{{clan}} qualified for the World Finals LAN!",
-      "trophyOf": "a trophy ({{name}})",
-      "trophy": "a trophy",
-      "engrave": "an engraved gun",
-      "clutch": "a clutch decal",
-      "mvp": "the season's MVP trim",
-      "lanGold": "LAN gold",
-      "lanSilver": "LAN silver",
-      "award": "an award",
-      "earned": "Earned: {{what}}. It's in the trophy cabinet.",
-      "earnedBy": "{{who}} earned {{what}}. It's in the trophy cabinet.",
-      "idle": "Your next night is ready: {{vs}} on {{map}}, whenever you are.",
-      "manyMessages": "{{n}} new messages in {{chan}}.",
-      "manyResults": "{{n}} league results came in.",
-      "manySims": "Your bots finished {{n}} nights.",
-      "manyTaunts": "{{n}} rivals are talking trash.",
-      "manyAwards": "{{n}} new trophies and awards.",
-      "many": "{{n}} new things in your career.",
-      "andMore": "And {{n}} more in your career.",
-      "titleAll": "Loner-Strike Career",
-      "test": "This is how Career's notifications look. Click it to open Career."
-    },
-    "mapGone": "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.",
-    "mapInsteadNote": "Played on {{instead}}: {{map}} couldn't be downloaded.",
-    "mapMissing": "Tonight is on {{map}}, which isn't on this computer yet. Get it first, or play tonight on {{instead}}.",
-    "mapNotFetchable": "{{map}} isn't one Loner-Strike downloads. Repair the game in Mods.",
-    "mapNotStarted": "Couldn't start downloading {{map}}. Try again in a moment.",
-    "mapThere": "{{map}} is on this computer now: play tonight on it."
+    "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",
+    "whoSitsOut": "Pick who sits this night out."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",
@@ -551,6 +520,7 @@
     "needHostSteam": "With a game address set, the night server knows you by your SteamID, and this computer's Steam doesn't say it. Sign in to Steam, or clear the game address.",
     "needServer": "Co-op nights are played on the hidden server: Match simulation Quick doesn't run one. Set Match simulation to another level first.",
     "newCertificate": "{{host}}'s Loner-Strike has a new security certificate since you joined (it was set up again, or the address is someone else's now). Ask them for a new invite.",
+    "noCard": "That night has no scrapbook card.",
     "noNight": "There's no co-op night on right now. The host starts it after the ready check.",
     "noReady": "There's no ready check right now.",
     "noSuggestion": "That suggestion was answered or is gone.",
@@ -1002,6 +972,12 @@
     "theHiddenServerDidntStart": "The hidden server didn't start ({{reason}}).",
     "theHiddenServersStartFile": "The hidden server's start file couldn't be written ({{reason}}).",
     "valvesServerForCameWithout": "Valve's server for {{game}} came without bots and your game has none to lend it. Open Mods and click Repair, then try again."
+  },
+  "notify": {
+    "badKind": "That isn't one of Career's notifications.",
+    "badTime": "Quiet hours are a time of day.",
+    "noSettings": "Couldn't open the system's notification settings ({{reason}}).",
+    "noWindow": "Notifications come from the app on this computer."
   },
   "overlay": {
     "couldntOpen": "Couldn't open the overlay ({{reason}}).",
@@ -2780,6 +2756,12 @@
       "shownUndrawn": "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work."
     }
   },
+  "tray": {
+    "next": "Next: {{when}} vs {{vs}} ({{map}})",
+    "none": "No match night on the clock",
+    "open": "Open Loner-Strike",
+    "quit": "Quit Loner-Strike"
+  },
   "updateswap": {
     "couldntChange": "Couldn't change {{file}} ({{reason}}). Close what has it open, then press Update now.",
     "couldntPrepare": "Couldn't prepare the update ({{reason}}), so nothing was changed.",
@@ -2835,17 +2817,5 @@
     "thatWebAddressDoesntLook": "That web address doesn't look right.",
     "unknownStyle": "Unknown style.",
     "writePageFirstPick": "Write the page first, or pick the built-in one."
-  },
-  "notify": {
-    "badKind": "That isn't one of Career's notifications.",
-    "badTime": "Quiet hours are a time of day.",
-    "noWindow": "Notifications come from the app on this computer.",
-    "noSettings": "Couldn't open the system's notification settings ({{reason}})."
-  },
-  "tray": {
-    "next": "Next: {{when}} vs {{vs}} ({{map}})",
-    "none": "No match night on the clock",
-    "open": "Open Loner-Strike",
-    "quit": "Quit Loner-Strike"
   }
 }

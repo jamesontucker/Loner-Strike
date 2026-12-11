@@ -317,6 +317,8 @@ pub const FRIEND_PATHS: &[(&str, &str)] = &[
     ("POST", "/api/coop/friend/suggest"),
     ("POST", "/api/coop/friend/offnight"),
     ("POST", "/api/coop/friend/officer"),
+    // game feel: a night's scrapbook card
+    ("POST", "/api/coop/friend/card"),
 ];
 
 /// Changes a clanmate's app may send a minute (each one loads and saves the career)

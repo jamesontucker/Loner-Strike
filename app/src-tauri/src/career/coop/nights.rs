@@ -136,6 +136,24 @@ pub fn call(c: &Career, line: &str) -> Result<(), String> {
     crate::tools::health::career_cmd(&format!("gm_botchat_ask {uid} \"{words}\" team")).map(|_| ()).map_err(|_| crate::i18n::Msg::new("coop.serverQuiet", "The night's server didn't answer. Try again in a moment.").en())
 }
 
+/// Every file under the night's folder, as (path inside the game folder, bytes)
+pub fn stage_files(stage: &std::path::Path) -> Vec<(String, Vec<u8>)> {
+    fn walk(root: &std::path::Path, d: &std::path::Path, out: &mut Vec<(String, Vec<u8>)>) {
+        for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
+            let p = e.path();
+            if p.is_dir() {
+                walk(root, &p, out);
+            } else if let (Ok(rel), Ok(bytes)) = (p.strip_prefix(root), std::fs::read(&p)) {
+                out.push((rel.components().map(|c| c.as_os_str().to_string_lossy().to_string()).collect::<Vec<_>>().join("/"), bytes));
+            }
+        }
+    }
+    let mut out = Vec::new();
+    walk(stage, stage, &mut out);
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out
+}
+
 fn password() -> String {
     use rand::Rng;
     let mut rng = rand::thread_rng();
@@ -181,28 +199,51 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
         let fired = super::super::kick::fired_up(&c, &n, &home.iter().chain(away.iter()).copied().collect::<Vec<_>>());
         let all: Vec<&Player> = fired.iter().collect();
         let data = "addons/amxmodx/data/gamemodes";
-        let mut files = vec![
-            (super::super::night::PROFILE.to_string(), super::super::night::profile_db(&c, &all)),
-            (format!("{data}/{}", super::super::night::PEOPLE_FILE), super::super::night::people_ini(&c, &all)),
-            (format!("{data}/{}", super::super::night::MATCH_FILE), super::super::night::match_ini(&c, &n, &match_id)),
-        ];
+        let out = super::super::sim_dir(&c, &match_id);
+        let _ = std::fs::remove_dir_all(&out);
+        // tonight's files as for a night in the host's own game (night::write_night: the players, the
+        // match, the clans' models and the game feel's ini and sprites), made in a folder of the night's
+        // own and carried to the hidden server
+        let stage = out.join("stage");
+        let stage_data = stage.join(data);
+        let g = super::super::game_for(st, &c).ok();
+        let (_, feel_plan) = super::super::night::write_night(g.as_deref(), &stage, &stage_data, &c, &n)?;
+        if feel_plan.is_some() {
+            // (the match report's link is the host app's own: the host gets the page, friends the text)
+            let host = crate::steam::own_steamid(None).map(|s| super::link::clean_steam(&s)).unwrap_or_default();
+            let ini = stage_data.join(super::super::feel::INI);
+            let mut text = std::fs::read_to_string(&ini).unwrap_or_default();
+            text.push_str(&format!("report_for={host}\r\nreport_local={}\r\n", k.game_address.is_empty() as u8));
+            crate::sys::write_atomic(&ini, text.as_bytes()).map_err(|e| e.to_string())?;
+        }
+        let bin = stage_files(&stage);
+        let _ = std::fs::remove_dir_all(&stage);
+        let plugins: Vec<String> = feel_plan.as_ref().map(|_| vec![super::super::feel::PLUGIN.to_string()]).unwrap_or_default();
+        let mut files: Vec<(String, String)> = Vec::new();
         if n.kind != "tryout" {
-            if let Ok(g) = super::super::game_for(st, &c) {
+            if let Some(g) = &g {
                 let styled = super::super::knows::styled(&c, &n);
                 let cc = styled.as_ref().unwrap_or(&c);
-                super::super::with_plans(&mut files, super::super::plan_files(&g, cc, &n.map, &c.clan.id.clone(), &n.vs));
+                super::super::with_plans(&mut files, super::super::plan_files(g, cc, &n.map, &c.clan.id.clone(), &n.vs));
             }
         }
         let people = super::people(&c, &n);
         let mates: Vec<String> = c.players.iter().filter(|p| people.iter().any(|(id, ..)| *id == p.id)).filter_map(|p| super::human_of(p).map(String::from)).collect();
         let steams: Vec<String> = people.iter().map(|(_, _, s, _)| s.clone()).collect();
-        let out = super::super::sim_dir(&c, &match_id);
-        let _ = std::fs::remove_dir_all(&out);
         let pw = password();
         let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: 1.0, out };
         super::super::yield_league(&mut c);
-        crate::tools::health::start_coop(st, &n.map, minutes_for(n.maxrounds, n.overtime), run, k.port, pw.clone())?;
+        crate::tools::health::start_coop(st, &n.map, minutes_for(n.maxrounds, n.overtime), run, k.port, pw.clone(), bin, plugins)?;
         if let Some(nn) = c.night_mut(&n.id) {
+            match &feel_plan {
+                Some(p) => {
+                    nn.extra.insert("feel".into(), p.clone());
+                }
+                None => {
+                    nn.extra.remove("feel");
+                }
+            }
+            nn.extra.remove("feelApplied");
             nn.state = "simulating".into();
             nn.how = "coop".into();
             nn.starts = n.starts;

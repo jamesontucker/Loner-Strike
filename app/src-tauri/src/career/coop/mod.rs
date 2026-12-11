@@ -434,6 +434,45 @@ fn people_after(c: &mut Career, n: &Night) {
     put(c, &k);
 }
 
+/// After a co-op night's game feel came back (feel::after_result): the scrapbook card (the first
+/// picture: the final scoreboard the app drew) is the one every friend gets over the link. The host's
+/// own F5 shots stay his.
+pub fn after_feel(c: &mut Career, night: &str) {
+    let Some(n) = c.night_mut(night) else { return };
+    let card = n.extra.get("scrapbook").and_then(|v| v.as_array()).and_then(|a| a.first()).and_then(|v| v.as_str()).filter(|s| s.ends_with(".png")).map(String::from);
+    match card {
+        Some(card) => {
+            n.extra.insert("coopCard".into(), json!(card));
+        }
+        None => {
+            n.extra.remove("coopCard");
+        }
+    }
+}
+
+/// The scrapbook a friend sees: each co-op night's card, with their own line from it
+fn friend_scrapbook(c: &Career, me: Option<&Player>) -> Vec<Value> {
+    c.nights
+        .iter()
+        .rev()
+        .filter(|n| n.extra.get("coopCard").is_some())
+        .take(12)
+        .filter_map(|n| {
+            let o = n.result.as_ref()?;
+            let mine = me.and_then(|p| o.teams[0].iter().find(|l| l.id == p.id)).map(|l| json!({"k": l.k, "d": l.d, "hs": l.hs, "adr": if l.rounds > 0 { l.dmg / l.rounds } else { 0 }, "clutch": l.clutch, "rating": (super::people::rating(l) * 100.0).round() / 100.0, "mvp": o.extra_mvp() == Some(l.id.as_str())}));
+            Some(json!({"night": n.id, "kind": n.kind, "vs": c.clan_name(&n.vs), "map": o.map, "score": o.score, "mine": mine, "lines": n.extra.get("feelRewards").cloned().unwrap_or(json!([]))}))
+        })
+        .collect()
+}
+
+/// A night's scrapbook card for a friend (PNG, base64): only co-op nights' cards, never other pictures
+pub fn card_for(c: &Career, night: &str) -> Result<Value, String> {
+    use base64::Engine;
+    let name = c.night(night).and_then(|n| n.extra.get("coopCard")).and_then(|v| v.as_str()).filter(|n| super::feel::art::scrap_name_ok(n)).ok_or_else(|| crate::i18n::Msg::new("coop.noCard", "That night has no scrapbook card.").en())?;
+    let bytes = std::fs::read(super::feel::art::scrapbook_dir(&super::save::dir(&c.id)).join(name)).map_err(|_| crate::i18n::Msg::new("coop.noCard", "That night has no scrapbook card.").en())?;
+    Ok(json!({"ok": true, "night": night, "png": base64::engine::general_purpose::STANDARD.encode(bytes)}))
+}
+
 // ---- balance: the rival curve and the number of people ----------------------------------
 
 /// The clan's expected strength from its people (attendance-weighted measured levels), and the
@@ -604,6 +643,7 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
         "votes": votes,
         "suggestions": suggestions,
         "offnights": {"left": OFFNIGHTS_PER_WEEK.saturating_sub(week_offnights)},
+        "scrapbook": friend_scrapbook(c, me),
         "version": crate::control::VERSION,
         // (the era ended: each friend's app keeps its own copy of the Hall of Fame entry, "played in")
         "hall": c.extra.get("legacy").filter(|l| !l.is_null()).map(|_| hall_copy(c)),
@@ -1228,6 +1268,10 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             let c = their_career(m)?;
             nights::join_info(&c, m)
         }
+        "card" => {
+            let c = their_career(m)?;
+            card_for(&c, &s("night"))
+        }
         "crashed" => {
             // (once per night: nights.rs keeps who said so)
             if !nights::crashed(&m.career, &m.id) {
@@ -1519,6 +1563,7 @@ friend_post!(api_friend_vote, "vote");
 friend_post!(api_friend_suggest, "suggest");
 friend_post!(api_friend_offnight, "offnight");
 friend_post!(api_friend_officer, "officer");
+friend_post!(api_friend_card, "card");
 
 /// The app window's routes (the host's panel, and the friend's own side: friend.rs)
 pub fn routes() -> Router<Shared> {
@@ -1543,6 +1588,7 @@ pub fn share_routes() -> Router<Shared> {
         .route("/api/coop/friend/suggest", post(api_friend_suggest))
         .route("/api/coop/friend/offnight", post(api_friend_offnight))
         .route("/api/coop/friend/officer", post(api_friend_officer))
+        .route("/api/coop/friend/card", post(api_friend_card))
 }
 
 #[cfg(test)]
