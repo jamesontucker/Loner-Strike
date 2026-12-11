@@ -21,7 +21,11 @@ const STATES: [string, object, string, string | null][] = [
   ["live-downloading", bv(245, { on: true, percent: 12, state: "downloading" }), "On. 245 voices ready.", "On. It starts by itself once the voice model has downloaded."],
   ["live-ready-card", bv(245, { on: true, downloaded: true, state: "ready", ms: 940, runsOn: "gpu: NVIDIA GeForce RTX 2080 Ti, 8100 MB free" }), "On. 245 voices ready.", "Ready on NVIDIA GeForce RTX 2080 Ti. A line takes about 0.9 s."],
   ["live-ready-cpu", bv(245, { on: true, downloaded: true, state: "ready", ms: 2600, device: "cpu", runsOn: "cpu" }), "On. 245 voices ready.", "Ready on the processor. A line takes about 2.6 s."],
-  ["live-slow", bv(245, { on: true, downloaded: true, state: "slow", ms: 5200, runsOn: "cpu" }), "On. 245 voices ready.", "Too slow on this computer (a line took 5.2 s). Bots say pack lines and type the rest."],
+  // (tested before it's on: too slow, the switch stays off, with why and Test again)
+  ["live-slow", bv(245, { on: false, downloaded: true, state: "slow", ms: 5200, usableMs: 3000, runsOn: null }), "On. 245 voices ready.", "This computer made a line in 5.2 s (needs 3 s or less). Live lines can't run well here; bots say pack lines and type the rest."],
+  ["live-testing", bv(245, { on: true, downloaded: true, state: "testing", ms: null }), "On. 245 voices ready.", "Testing this computer…"],
+  // (once on, a busy game pauses live lines: the setting stays on)
+  ["live-paused", bv(245, { on: true, downloaded: true, state: "paused", ms: 900, pausedMs: 21.5, runsOn: "gpu: Radeon RX 6600, 7000 MB free" }), "On. 245 voices ready.", "Paused: the game is busy (frame time 21.5 ms). Bots say pack lines until it calms down."],
   ["live-failed", bv(245, { on: true, downloaded: true, state: "failed", reason: "can't load the model: out of memory" }), "On. 245 voices ready.", "Not working. can't load the model: out of memory Bots say pack lines and type the rest."],
 ];
 for (const [name, b, packSays, liveSays] of STATES) {
@@ -33,10 +37,16 @@ for (const [name, b, packSays, liveSays] of STATES) {
       // (with bot voices off there's no live lines block; a failed pack keeps it, with its own state)
       if ((b as { on: boolean }).on === false) await expect(live).toHaveCount(0);
     } else {
-      await expect(live.locator(".sc-status").first()).toHaveText(liveSays);
+      // (a paused line has its "why" after it)
+      await expect(live.locator(".sc-status").first()).toHaveText(name === "live-paused" ? new RegExp(`^${liveSays.replace(/[().]/g, "\\$&")}`) : liveSays);
     }
     if (name === "live-downloading") await expect(block(page).locator("progress").last()).toHaveAttribute("value", "12");
     if (name === "pack-failed") await expect(block(page).getByRole("button", { name: "Try again" })).toBeVisible();
+    if (name === "live-slow") {
+      await expect(live.getByRole("switch", { name: "Live lines" })).toHaveAttribute("aria-checked", "false");
+      await expect(live.getByRole("button", { name: "Test again" })).toBeVisible();
+    }
+    if (name === "live-paused") await expect(live.getByRole("switch", { name: "Live lines" })).toHaveAttribute("aria-checked", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await picture(page, `bot-voices-${name}`);
     expect(errors).toEqual([]);

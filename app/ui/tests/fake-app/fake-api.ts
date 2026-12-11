@@ -182,6 +182,11 @@ const chatty = (srv: Srv) =>
   linux(srv)
     ? { enabled: true, linux: true, running: true, model: "Qwen 2.5 1.5B", model_size: 1.1e9, credit: "Qwen team", page: "https://huggingface.co/Qwen", slots: 6, setup: null, setup_failed: null }
     : { enabled: srv.id === "s1", linux: false, running: srv.state === "running", model: "Qwen 2.5 1.5B", model_size: 1.1e9, model_id: "qwen2.5-1.5b", choice: { current: "light", tiers: TIERS, cores: 8, ram: 16 }, credit: "Qwen team", page: "https://huggingface.co/Qwen", supported: true, status: { state: srv.id === "s1" ? "ready" : "off", reason: null } };
+// bot voices on a Linux server: the pack on, live lines never tested (a server here: the Bots page's)
+const botvoice = (srv: Srv) =>
+  linux(srv)
+    ? { linux: true, pack: { on: true, voices: 245, bytes: 52994755 }, live: { on: false, state: "off", bytes: 2333984928, device: "auto", usableMs: 3000, pausedMs: null, test: null, page: "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice" }, setup: null, setup_failed: null }
+    : { linux: false };
 const hltv = (srv: Srv) => ({
   available: true,
   settings: { enabled: srv.id === "s1", port: srv.port + 5, delay: 30, max_spectators: 32, name: `${srv.name} TV`, password: "", record: true },
@@ -398,6 +403,7 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     if (tab[2] === "console") return { lines: consoleLines(of) };
     if (tab[2] === "security") return { items: linux(of) ? SECURITY : [] };
     if (tab[2] === "chatty") return chatty(of);
+    if (tab[2] === "botvoice") return botvoice(of);
     if (tab[2] === "voice") return voice(of);
     if (tab[2] === "hltv") return hltv(of);
     if (tab[2] === "webstatus") return webstatus(of);
