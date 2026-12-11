@@ -75,6 +75,17 @@ const getMoreModes = (before?: () => void) => (
   <button className="link" onClick={() => { before?.(); useNav.getState().go("mods"); }}>{tr("play:modes.getMore")}</button>
 );
 
+/** Pick a mode's top right: Get more modes, Docs, and Close (a long list's Cancel is far down) */
+function SheetActions({ close }: { close: () => void }) {
+  return (
+    <>
+      {getMoreModes(close)}
+      <DocsLink to="modes" what={tr("play:modes.pick")} small={false} />
+      <button type="button" className="btn" onClick={close}>{tr("common:close")}</button>
+    </>
+  );
+}
+
 /** The quiet line under Play: how voice and AI Conversation are set, the pages with the rest, and
  *  what else the page has (your own game only). */
 function PlayLinks({ children }: { children?: React.ReactNode }) {
@@ -228,6 +239,11 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   const pick = draft.map && (!maps.length || maps.some((m) => m.name === draft.map && !m.hidden)) ? draft.map : "";
   const map = pick || app?.lastmap || recent[0]?.name || favs[0]?.name || (maps.some((m) => m.name === stock) ? stock : maps[0]?.name) || stock;
   const botCount = draft.bots ?? bots ?? 9;
+  // does the map suit the mode by its name (only for modes that play on maps named for them)?
+  const zmOn = readMapPrefs(mode?.id).zm !== false;
+  const mapInfo = maps.find((m) => m.name === map);
+  const suits = !mode || !MODE_PREFIX[mode.id] || fitsMode(mode.id, mapInfo ?? ({ name: map } as MapInfo), zmOn);
+  const suggest = suits || !mode ? null : ([...recent, ...favs, ...maps].find((m) => !m.hidden && fitsMode(mode.id, m, zmOn))?.name ?? null);
   // what needs a mode shows greyed while the modes load, so the form doesn't jump
   const withMode = !!mode || optsQ.isLoading;
   const noBots = !mode || botCount === 0;
@@ -303,7 +319,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           {pickingMode && (
             <Sheet label={t("modes.pick")} onClose={() => setPickingMode(false)} className="sheet wide switch-mode">
               <div className="sheet-body">
-                <SectionHead docs="modes" title={t("modes.pick")} note={<ModesNote />}>{getMoreModes(() => setPickingMode(false))}</SectionHead>
+                <SectionHead title={t("modes.pick")} note={<ModesNote />}><SheetActions close={() => setPickingMode(false)} /></SectionHead>
                 <ModeCards modes={modes} current={mode?.id} onPick={(id) => { pickMode(id); setPickingMode(false); }} />
                 {targetKey() === "local" && <p className="small-note"><CommunityLink kind="mode" label={t("modes.community")} link before={() => setPickingMode(false)} /></p>}{/* (community) */}
                 <div className="row">
@@ -315,6 +331,17 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <div className="field">
             <span id="start-map">{t("field.map")}</span>
             <MapPicker value={map} maps={maps} mode={mode?.id} modeName={mode ? modeName(mode) : undefined} recent={recent} favs={favs} onPick={(m) => setDraft({ map: m })} labelledBy="start-map" />
+            {/* (a mode that plays on its own maps, Zombie Escape's ze_ or Surf's surf_, picked with a map
+                that isn't one: said, with one of its maps a click away) */}
+            {mode && !suits && (
+              <small className="same-as map-hint" role="status">
+                {suggest ? (
+                  <Trans t={t} k="maps.notForModeTry" vars={{ map, mode: modeName(mode), other: suggest }} components={{ pick: <button type="button" className="link inline" onClick={() => setDraft({ map: suggest })} /> }} />
+                ) : (
+                  <Trans t={t} k="maps.notForModeGet" vars={{ map, mode: modeName(mode) }} components={{ link: <button type="button" className="link inline" onClick={() => useNav.getState().go("more", "maps")} /> }} />
+                )}
+              </small>
+            )}
           </div>
           <div className="field">
             <span>{t("field.bots")}</span>
@@ -386,7 +413,6 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <button type="button" className="link inline" disabled={busy(key("open"))} aria-busy={busy(key("open"))} onClick={() => launchMenu()}>{busy(key("open")) ? tr("play:launch.opening", { game }) : t("start.openMainMenu")}</button>
         </PlayLinks>
       </div>
-      {targetKey() === "local" && <LastGamePanel />}
       {(recent.length > 0 || favs.length > 0) && (
         <section className="jump">
           <div className="section-title">
@@ -400,6 +426,8 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           </div>
         </section>
       )}
+      {/* (after Jump straight in: starting a game comes first, so it stays in view) */}
+      {targetKey() === "local" && <LastGamePanel />}
     </div>
   );
 }
@@ -449,7 +477,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
       {picking && (
         <Sheet label={t("modes.pick")} onClose={() => setPicking(false)} className="sheet wide switch-mode">
           <div className="sheet-body">
-            <SectionHead docs="modes" title={t("modes.pick")} note={<>{t("live.reloads")} <ModesNote /></>}>{getMoreModes(() => setPicking(false))}</SectionHead>
+            <SectionHead title={t("modes.pick")} note={<>{t("live.reloads")} <ModesNote /></>}><SheetActions close={() => setPicking(false)} /></SectionHead>
             <ModeCards live modes={data.modes} current={st.mode} busy={modeBusy} onPick={(id) => { const m = data.modes.find((x) => x.id === id); setPicking(false); if (m) void afterSheetBack().then(() => setSwitching(m)); }} />
             <p className="small-note"><CommunityLink kind="mode" label={t("modes.community")} link before={() => setPicking(false)} /></p>{/* (community) */}
             <div className="row">
@@ -623,6 +651,9 @@ const MODE_PREFIX: Record<string, string[]> = {
   pistols: ["aim_", "fy_", "pistol"], deagle: ["aim_", "fy_", "deagle"], classic: ["de_", "cs_", "as_"], war3: ["de_", "cs_"], shero: ["de_", "cs_"],
 };
 
+/** A whole stock map's name in MODE_PREFIX (not a prefix like "de_"): a map a mode also plays on */
+const STOCK_NAME = /^(de|cs|as)_./;
+
 /** Does a map suit the mode by its name? For Zombie Escape also the escape maps from before
  *  ze_, named zm_ (the app finds them: zm_escape.rs), unless the player turned them off. */
 function fitsMode(mode: string | undefined, m: MapInfo, zm: boolean): boolean {
@@ -743,8 +774,10 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
   const fits = !listed?.length && (!prefixes.length || prefixes.some((p) => map.toLowerCase().startsWith(p)) || (mode.id === "ze" && prefs.zm && !!byName.get(map.toLowerCase())?.zmEscape));
   // a map built for one particular mode (a SoccerJam pitch, a zombie or climb map): its goals,
   // traps or course are part of the map and stay whatever mode is loaded
+  // (a mode's list naming stock maps it also plays on, Battle Royale's and Last Stand's de_dust2,
+  // doesn't make those maps built for it)
   const madeForOther = Object.entries(MODE_PREFIX).some(
-    ([id, ps]) => id !== mode.id && !["classic", "war3", "shero", "pistols", "deagle", "awp", "scoutz", "knife", "grenadewar"].includes(id) && ps.some((p) => map.toLowerCase().startsWith(p)),
+    ([id, ps]) => id !== mode.id && !["classic", "war3", "shero", "pistols", "deagle", "awp", "scoutz", "knife", "grenadewar"].includes(id) && ps.some((p) => !STOCK_NAME.test(p) && map.toLowerCase().startsWith(p)),
   );
   const same = mode.id === current;
   const chosen = pick === "" ? null : pick ?? (same || fits ? null : suggested[0]?.name ?? null);

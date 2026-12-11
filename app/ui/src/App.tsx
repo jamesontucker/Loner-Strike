@@ -584,7 +584,7 @@ function Shell() {
                 (online ? (
                   <PlayLive data={online} maps={maps} refresh={refresh} openMaps={() => go("maps")} />
                 ) : (
-                  <PlayIdle app={app} reason={state.online ? "" : state.reason} gameOpen={gameOpen} maps={maps} openSetup={openSetup} />
+                  <PlayIdle app={app} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} gameOpen={gameOpen} maps={maps} openSetup={openSetup} />
                 ))}
               {section === "career" && <Career />}
               {section === "maps" && <Maps current={online?.state.map} live={!!online} maps={allMaps} loading={mapsQ.isLoading} reload={refreshMaps} refresh={refresh} getMore={() => go("more")} />}
