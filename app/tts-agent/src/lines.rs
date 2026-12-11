@@ -104,6 +104,15 @@ pub fn tighten(x: &[f32]) -> Vec<f32> {
     if spans.is_empty() {
         return Vec::new();
     }
+    // (runs a hop or two apart overlap through the window: one span)
+    let mut merged: Vec<(usize, usize)> = Vec::new();
+    for sp in spans {
+        match merged.last_mut() {
+            Some(last) if sp.0 <= last.1 => last.1 = last.1.max(sp.1),
+            _ => merged.push(sp),
+        }
+    }
+    let spans = merged;
     let mut out = Vec::with_capacity(x.len());
     out.extend_from_slice(&x[spans[0].0..spans[0].1]);
     for w in spans.windows(2) {
@@ -227,6 +236,13 @@ mod tests {
         // 0.5 + 0.2 + 0.5, give or take a frame at each edge
         assert!((1.15..1.45).contains(&secs), "{secs}");
         assert!(tighten(&vec![0.0; SR]).is_empty());
+        // a dip of two hops inside a word repeats nothing: never longer than the clip (the last
+        // partial frame may go)
+        let mut y = tone(150.0, 0.5);
+        y.extend(vec![0.0; 512]);
+        y.extend(tone(150.0, 0.5));
+        let t = tighten(&y);
+        assert!(t.len() <= y.len() && t.len() + 256 > y.len(), "{} {}", t.len(), y.len());
     }
 
     #[test]

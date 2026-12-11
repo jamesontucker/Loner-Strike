@@ -6,14 +6,14 @@
 //! a real person's voice. It listens on 127.0.0.1 only.
 //!
 //!   ls-tts --talker <gguf> --codec <gguf> --voices <pack folder> [--port <n>] [--device auto|cpu|<ggml device>]
-//!          [--takes <n>] [--wait <ms>]
+//!          [--takes <n>] [--wait <ms>] [--parent-stdin]
 //!
 //! --voices: the pack (voices.ini, <voice>/voice.spk: 2048 little-endian floats; <voice>/voice.txt
 //! "hz <pitch>" when the pack has it). --device auto: the first graphics card this build can use, else
 //! the processor; a card that fails to load falls back to the processor. --takes: lines made at once,
 //! the most ordinary kept (2 on a card costs about the same as 1). --wait: how long the game waits for
 //! a line (gm_botvoice_live_wait); a line not done by then is stopped and answered ERR, and one that
-//! couldn't start in time isn't started.
+//! couldn't start in time isn't started. --parent-stdin (the app): it ends when its stdin closes.
 //!
 //! One request per connection, as tts_live.py took them:
 //!     SAY <tab> voice <tab> language <tab> text
@@ -39,6 +39,8 @@ struct Args {
     device: String,
     takes: usize,
     wait: Duration,
+    /// ends when stdin closes (the app keeps it open: a crashed app leaves no model behind)
+    parent_stdin: bool,
 }
 
 fn usage(why: &str) -> ! {
@@ -50,8 +52,12 @@ fn usage(why: &str) -> ! {
 }
 
 fn args() -> Args {
-    let mut a = Args { talker: PathBuf::new(), codec: PathBuf::new(), voices: PathBuf::new(), port: 0, device: "auto".into(), takes: 1, wait: Duration::from_millis(4000) };
-    let v: Vec<String> = std::env::args().skip(1).collect();
+    let mut a = Args { talker: PathBuf::new(), codec: PathBuf::new(), voices: PathBuf::new(), port: 0, device: "auto".into(), takes: 1, wait: Duration::from_millis(4000), parent_stdin: false };
+    let mut v: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(i) = v.iter().position(|x| x == "--parent-stdin") {
+        v.remove(i);
+        a.parent_stdin = true;
+    }
     for p in v.chunks(2) {
         let [k, x] = p else { usage("an option without a value") };
         match k.as_str() {
@@ -258,6 +264,13 @@ fn main() {
         eprintln!("ls-tts: can't listen on {}: {e}", a.port);
         std::process::exit(1);
     });
+    if a.parent_stdin {
+        std::thread::spawn(|| {
+            let mut buf = [0u8; 256];
+            while matches!(std::io::stdin().read(&mut buf), Ok(n) if n > 0) {}
+            std::process::exit(0);
+        });
+    }
     println!("ls-tts: ready on 127.0.0.1:{} ({}), {} voices", a.port, where_, sp.voices.len());
     let _ = std::io::stdout().flush();
     for c in listener.incoming() {

@@ -178,8 +178,10 @@ fn card_here() -> bool {
     ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64"].iter().any(|d| std::path::Path::new(d).join("libvulkan.so.1").exists())
 }
 
-fn start(key: &str) -> Result<Running, String> {
-    let want_card = device() == "auto" && !with_run(|r| r.no_card) && card_here();
+/// Starts ls-tts (`no_card`: the card build didn't work out this run). Called without RUN held: it
+/// spawns, and its reader thread locks RUN.
+fn start(key: &str, no_card: bool) -> Result<Running, String> {
+    let want_card = device() == "auto" && !no_card && card_here();
     // (the Vulkan build next to the processor one on Windows and Linux, where Vulkan's loader comes with
     // the card's driver; on a Mac the one build has Metal)
     let vk = (want_card && !cfg!(target_os = "macos")).then(|| crate::voice::program("ls-tts-vk", "tts-agent")).flatten();
@@ -194,12 +196,14 @@ fn start(key: &str) -> Result<Running, String> {
     cmd.args(["--port", &port.to_string(), "--device", if on_card { "auto" } else { "cpu" }]);
     // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor)
     cmd.args(["--takes", if on_card { "2" } else { "1" }, "--wait", &WAIT_MAX_MS.to_string()]);
+    cmd.arg("--parent-stdin");
     let log = pack::dir().join("ls-tts.log");
     let err = std::fs::File::create(&log).map(Stdio::from).unwrap_or_else(|_| Stdio::null());
-    cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(err);
+    // (stdin stays open while the app runs: ls-tts ends when it closes, so a crashed app leaves no
+    // model holding memory behind)
+    cmd.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(err);
     let mut child = cmd.spawn().map_err(|e| e.to_string())?;
     crate::sys::tie_to_app(&child);
-    with_run(|r| r.runs_on = None);
     if let Some(out) = child.stdout.take() {
         std::thread::spawn(move || {
             use std::io::BufRead;
@@ -289,20 +293,20 @@ fn tick(st: &Shared) {
     // ls-tts while a game is hosted and live lines are wanted
     let want = on && live_wanted() && !hosted.is_empty();
     let key = format!("{}|{}", device(), pack::folder().display());
+    // (decided under the lock; stopping, probing and starting happen after it's released)
+    let mut stop: Vec<Child> = Vec::new();
+    let mut probe: Option<u16> = None;
+    let mut start_now: Option<bool> = None;
     with_run(|r| {
         if !want {
-            if let Some(x) = r.run.take() {
-                crate::sys::stop_child(x.child, Duration::from_secs(1));
-            }
+            stop.extend(r.run.take().map(|x| x.child));
             if hosted.is_empty() {
                 r.failed = None;
             }
             return;
         }
         if r.run.as_ref().is_some_and(|x| x.key != key) {
-            if let Some(x) = r.run.take() {
-                crate::sys::stop_child(x.child, Duration::from_secs(1));
-            }
+            stop.extend(r.run.take().map(|x| x.child));
         }
         // (the card build that stopped, said it's on the processor after all, or wasn't ready in 2 min:
         // the processor build, for the rest of this run of the app)
@@ -310,37 +314,65 @@ fn tick(st: &Shared) {
             x.on_card && (!matches!(x.child.try_wait(), Ok(None)) && !x.ready || r.runs_on.as_deref().is_some_and(|w| !w.starts_with("gpu")) && !cfg!(target_os = "macos") || !x.ready && x.started.elapsed() > Duration::from_secs(120))
         });
         if card_out {
-            if let Some(x) = r.run.take() {
-                crate::sys::stop_child(x.child, Duration::from_secs(1));
-            }
+            stop.extend(r.run.take().map(|x| x.child));
             r.no_card = true;
             r.runs_on = None;
         }
         if let Some(x) = r.run.as_mut() {
             if !matches!(x.child.try_wait(), Ok(None)) {
-                r.run = None;
+                // (it ended by itself: stop_child still unties it from the app)
+                stop.extend(r.run.take().map(|x| x.child));
                 r.failed = Some(last_log_line().unwrap_or_else(|| "it stopped".into()));
             } else if !x.ready {
-                // (it listens once the model is loaded and warmed up)
-                x.ready = r.runs_on.is_some() && std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], x.port).into(), Duration::from_millis(200)).is_ok();
-                if x.ready {
-                    let port = x.port;
-                    std::thread::spawn(move || measure(port));
-                } else if x.started.elapsed() > Duration::from_secs(240) {
-                    if let Some(x) = r.run.take() {
-                        crate::sys::stop_child(x.child, Duration::from_secs(1));
-                    }
+                if x.started.elapsed() > Duration::from_secs(240) {
+                    stop.extend(r.run.take().map(|x| x.child));
                     r.failed = Some("it didn't get ready in 4 minutes".into());
+                } else if r.runs_on.is_some() {
+                    // (it listens once the model is loaded and warmed up, and says so)
+                    probe = Some(x.port);
                 }
             }
         }
         if r.run.is_none() && r.failed.is_none() {
-            match start(&key) {
-                Ok(x) => r.run = Some(x),
-                Err(e) => r.failed = Some(e),
-            }
+            r.runs_on = None;
+            start_now = Some(r.no_card);
         }
     });
+    for c in stop {
+        crate::sys::stop_child(c, Duration::from_secs(1));
+    }
+    if let Some(port) = probe {
+        if std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), Duration::from_millis(200)).is_ok() {
+            let first = with_run(|r| match r.run.as_mut().filter(|x| x.port == port && !x.ready) {
+                Some(x) => {
+                    x.ready = true;
+                    true
+                }
+                None => false,
+            });
+            if first {
+                std::thread::spawn(move || measure(port));
+            }
+        }
+    }
+    if let Some(no_card) = start_now {
+        let started = start(&key, no_card);
+        // (wanted still, and nothing else started one meanwhile: only this thread starts them)
+        let extra = with_run(|r| match started {
+            Ok(x) if r.run.is_none() => {
+                r.run = Some(x);
+                None
+            }
+            Ok(x) => Some(x.child),
+            Err(e) => {
+                r.failed = Some(e);
+                None
+            }
+        });
+        if let Some(c) = extra {
+            crate::sys::stop_child(c, Duration::from_secs(1));
+        }
+    }
     let live = if want { live_addr() } else { String::new() };
     let wait = live_wait();
     // the games: checked every 10 s (a map change may reset the cvars), told when they differ
@@ -374,10 +406,9 @@ fn last_log_line() -> Option<String> {
 /// Downloads the pack (in the background) when bot voices are on and it isn't here: once an hour at
 /// most after one that failed
 fn fetch_pack_in_background() {
-    if with_run(|r| r.downloads.contains_key("pack")) {
+    if !with_run(|r| r.downloads.insert("pack", 0).is_none()) {
         return;
     }
-    with_run(|r| r.downloads.insert("pack", 0));
     std::thread::spawn(|| {
         let r = pack::fetch(&|n| with_run(|r| {
             r.downloads.insert("pack", n);
@@ -398,13 +429,15 @@ fn fetch_pack_in_background() {
 
 /// Downloads the model's two files (in the background), then live lines can start
 fn fetch_model() {
-    if with_run(|r| r.downloads.contains_key("model")) {
+    if !with_run(|r| {
+        let fresh = r.downloads.insert("model", 0).is_none();
+        if fresh {
+            r.errors.remove("model");
+        }
+        fresh
+    }) {
         return;
     }
-    with_run(|r| {
-        r.downloads.insert("model", 0);
-        r.errors.remove("model");
-    });
     std::thread::spawn(|| {
         let mut before = 0u64;
         let mut result = Ok(());
@@ -432,19 +465,34 @@ fn fetch_model() {
     });
 }
 
-fn remove_model() {
-    // (stopped first: Windows can't delete a file in use)
-    if let Some(x) = with_run(|r| r.run.take()) {
-        crate::sys::stop_child(x.child, Duration::from_secs(2));
-    }
-    for f in FILES {
-        let _ = std::fs::remove_file(f.path());
-        let _ = std::fs::remove_file(f.path().with_extension("part"));
-    }
+/// Live lines off, ls-tts stopped (Windows can't delete a file in use), then the files deleted.
+/// A download still going is waited for (up to a minute), so it can't put its file back after.
+fn remove_model() -> Result<(), String> {
     edit_settings(|s| {
         s.bot_voices_live = false;
         s.bot_voices_ms.clear();
     });
+    if let Some(x) = with_run(|r| r.run.take()) {
+        crate::sys::stop_child(x.child, Duration::from_secs(2));
+    }
+    let until = Instant::now() + Duration::from_secs(60);
+    while with_run(|r| r.downloads.contains_key("model")) && Instant::now() < until {
+        std::thread::sleep(Duration::from_millis(250));
+    }
+    let mut failed = Vec::new();
+    for f in FILES {
+        for p in [f.path(), f.path().with_extension("part")] {
+            match std::fs::remove_file(&p) {
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => failed.push(format!("{}: {e}", p.display())),
+                _ => {}
+            }
+        }
+    }
+    if failed.is_empty() {
+        Ok(())
+    } else {
+        Err(format!("Couldn't delete the voice model ({}).", failed.join("; ")))
+    }
 }
 
 /// Every 2 seconds, from app start
@@ -611,8 +659,12 @@ async fn api_remove(headers: HeaderMap, on: Computer, phone: Phone) -> Answer {
     if let Some(no) = refused(&headers, &on, &phone) {
         return no;
     }
-    let _ = tokio::task::spawn_blocking(remove_model).await;
-    (StatusCode::OK, Json(tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}))))
+    let r = tokio::task::spawn_blocking(remove_model).await.unwrap_or_else(|e| Err(e.to_string()));
+    let mut st = tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}));
+    if let Err(e) = r {
+        st["error"] = json!(e);
+    }
+    (StatusCode::OK, Json(st))
 }
 
 pub fn routes() -> Router<Shared> {
