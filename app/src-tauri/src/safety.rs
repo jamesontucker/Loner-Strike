@@ -139,7 +139,10 @@ pub fn line_change(a: &[u8], b: &[u8]) -> Option<(usize, usize)> {
 
 /// A Half-Life folder: where `valve/` (or the dedicated server's program) is.
 fn is_hl_root(p: &Path) -> bool {
-    p.join("valve").is_dir() || p.join("hlds.exe").is_file() || p.join("hlds_run").is_file() || p.join("hl.exe").is_file()
+    // (valve/ with the game beside it or its liblist.gam, not any "valve" folder: Windows paths ignore case, and
+    // Steam's own %LOCALAPPDATA%\Valve made all of AppData\Local, the temp folder included, a "game folder")
+    let valve = p.join("valve").is_dir() && (p.join("valve").join("liblist.gam").is_file() || p.join("cstrike").is_dir() || p.join("czero").is_dir());
+    valve || p.join("hlds.exe").is_file() || p.join("hlds_run").is_file() || p.join("hl.exe").is_file() || p.join("hl_linux").is_file()
 }
 
 /// `p` with every folder that exists made canonical (shortcuts followed), and the parts that
@@ -1003,6 +1006,20 @@ mod tests {
         std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
         let s = Store::with_limits(root.join("app/backups"), keep, cap);
         Fx { root, hl, s }
+    }
+
+    /// A folder with just a "Valve" folder in it (Steam's own %LOCALAPPDATA%\Valve) isn't a game folder:
+    /// it made every path under AppData\Local, the temp folder too, count as inside one
+    #[test]
+    fn a_valve_folder_alone_isnt_a_game() {
+        let f = fx("valvealone", KEEP, CAP);
+        let local = f.root.join("Local");
+        std::fs::create_dir_all(local.join("Valve/Steam")).unwrap();
+        let p = local.join("Temp/x.cfg");
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        assert!(!is_hl_root(&local));
+        assert!(f.s.save("t", "x", &p, b"x").is_err());
+        assert!(is_hl_root(&f.hl), "a real install (valve/ and cstrike/) still is");
     }
 
     #[test]
