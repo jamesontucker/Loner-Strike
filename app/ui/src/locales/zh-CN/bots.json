@@ -82,7 +82,6 @@
     "asking": "询问中…",
     "nothingUsable": "没有可用的回复，所以会用预写的台词。",
     "itWrote": "它写的是：{{text}}",
-    "experimental": "实验性",
     "note": "AI 驱动的对话：机器人像真人玩家一样回话，也能听懂你让它们做什么。",
     "model": "模型",
     "done": "完成",

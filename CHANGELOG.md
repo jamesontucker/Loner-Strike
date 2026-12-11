@@ -12,7 +12,7 @@ Make your own weapons and classes, play six new modes, and talk with your bots. 
 
 - Weapon Studio and Class Studio (beta): make guns, gadgets, power-ups and kinds of player. Add one to a mode, then say /weapons or /class in the game
 - New modes: Jailbreak, Racing, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
-- Talk with your bots: more orders, games like hide and seek, your microphone in Play, and AI Conversation (experimental)
+- Talk with your bots: more orders, games like hide and seek, your microphone in Play, and AI Conversation
 - 45 languages: pick yours in Settings, App
 - Map hints: show bots where to camp, snipe, jump and build
 - Bots build in Base Builder, drive karts, and play Zombie Plague, SoccerJam and Hide and Seek better
@@ -64,9 +64,11 @@ The full list:
 - Bots understand what you ask however you word it, typed or spoken, with bot voice commands or AI Conversation on. <!-- confirm after bench; the model has to be on the mirror -->
 - Bots glance at whoever talks to them.
 
-### AI Conversation (experimental)
+### AI Conversation
 - Bots can write their own replies with Loner-Strike's own model, in your game and on your servers. It runs on your computer or server.
 - Two models: Light (550 MB, English) is fast and fine on most PCs. Full (1.3 GB, eight languages) is better company and needs a strong PC. A tag shows which fits yours.
+- When the model is slow, stops or writes something odd (off topic, rude when bots can't be, or about things from after the 1.6 days, like CS2), bots say a written line. A model that stops starts again by itself.
+- Someone who shares bad news gets a plain, kind line from the bots, never a joke.
 
 ### Voice
 - Talk to your bots with your microphone in Play (Windows and Mac), always on or push to talk. Your voice stays on your computer.

@@ -132,11 +132,7 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
     <SectionHead
       docs="ai-conversation"
       title={tr("bots:smartChat.title")}
-      note={
-        <>
-          <span className="tag">{tr("bots:smartChat.experimental")}</span> {tr("bots:serverChat.note")}
-        </>
-      }
+      note={tr("bots:serverChat.note")}
     />
   );
   if (failed && !st) return <section>{head}<LoadError text={failed} onRetry={load} /></section>;

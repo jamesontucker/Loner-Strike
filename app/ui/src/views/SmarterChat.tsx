@@ -266,7 +266,7 @@ export function SmarterChat() {
   const frame = (body: ReactNode) => (
     <section className="settings-group talk-block" aria-label={tr("bots:smartChat.title")}>
       <h3>
-        {tr("bots:smartChat.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span> <DocsLink to="ai-conversation" what={tr("bots:smartChat.title")} />
+        {tr("bots:smartChat.title")} <DocsLink to="ai-conversation" what={tr("bots:smartChat.title")} />
       </h3>
       <p className="muted small-note">
         {tr("bots:smartChat.note")} <Info text={tr("bots:smartChat.info")} />

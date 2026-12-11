@@ -4646,7 +4646,9 @@ public task_say(task)
 		}
 		fill(id, other, text, charsmax(text), g_PendSec[slot])
 		style_text(id, text)
-		decorate(id, text, charsmax(text))
+		// (someone's really down or had real bad news: no emoticon, laugh or pet word tacked on)
+		if (!solemn_section(g_PendSec[slot]))
+			decorate(id, text, charsmax(text))
 		g_FillLang = 0
 		// killed while typing: it hits enter on what it had ("nice sh")
 		new l = strlen(text)
@@ -6004,6 +6006,12 @@ bool:distress_line(const msg[])
 	return any_in(msg, D, sizeof D)
 }
 
+// Lines answering someone really down or with real bad news: plain words, no model, no decoration
+bool:solemn_section(const section[])
+{
+	return equal(section, "r_distress") || equal(section, "r_irl_grave")
+}
+
 bool:distressed(id)
 {
 	return id > 0 && id <= MaxClients && g_DistressUntil[id] > get_gametime()
@@ -6239,7 +6247,8 @@ public task_group_join(const data[])
 	g_SecondModel = true
 	// now and then it answers the bot before it instead ("same", "lol cali gang"), more so with
 	// the written lines (the model sees the others' lines in the chat anyway)
-	if (prev && is_user_connected(prev) && is_user_bot(prev) && random_float(0.0, 1.0) < (model_on() ? 0.2 : 0.35))
+	// (never after real bad news: "imagine" to the bot before it reads as mocking the person)
+	if (!solemn_section(sec) && prev && is_user_connected(prev) && is_user_bot(prev) && random_float(0.0, 1.0) < (model_on() ? 0.2 : 0.35))
 	{
 		g_BanterDepth[bot] = 1
 		answer(bot, "r_banter", prev, team, 0.0, true)
@@ -7613,7 +7622,7 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (fmt 9: a bot joining in, a heckle or a bot-to-bot line keeps to the written lines while two asks
 	// are already out: on 2 CPU threads every extra ask slows the answer the person is waiting for)
 	new bool:extra_ok = !g_SecondModel || !model_on() || model_fmt() < 9 || model_busy() < 2
-	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !equal(section, "r_distress") && !equal(section, "r_irl_sad") && ai_ask(bot, human, text, section, team, extra, thread))
+	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !solemn_section(section) && !equal(section, "r_irl_sad") && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
@@ -19028,7 +19037,8 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (more)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("+%d", more))
 	// and now and then the first one answers back once the others are in
-	if (more && lv >= 3 && random_float(0.0, 1.0) < 0.3)
+	// (not after real bad news: the banter back reads as laughing it off)
+	if (more && lv >= 3 && !solemn_section(section) && random_float(0.0, 1.0) < 0.3)
 		set_task(at + random_float(3.5, 6.0), "task_banter_join", 0, fmt("%d %d %d", bot, team, g_GroupLine), 24)
 }
 
@@ -20530,6 +20540,9 @@ model_visible(bot, idx[HIST])
 }
 
 new Regex:g_RxPromise
+// things from after the bots' time ("cs2", "discord", "fortnite"): the model's line gives way to the written one
+// (both models were caught claiming to play CS2; the newer-things data never covered game names)
+new Regex:g_RxEra
 bool:model_promise(const text[])
 {
 	new ret
@@ -21830,10 +21843,23 @@ model_promise_yes(bot, const said[], tag[], len)
 
 // The model's line against the bot's made-up life: an age that isn't its own when asked how old;
 // anything sexual-ish from a persona under 18. True (and why): the written line instead
+// A word from after the bots' time (g_RxEra)
+bool:era_word(const text[])
+{
+	new ret
+	return g_Regex && g_RxEra > REGEX_NO_MATCH && regex_match_c(text, g_RxEra, ret) > 0
+}
+
 bool:persona_check(bot, const said[], why[], len)
 {
 	if (!g_Regex)
 		return false
+	// something from after its time ("cs2 is better", "add me on discord"): the written line
+	if (era_word(said))
+	{
+		copy(why, len, "era")
+		return true
+	}
 	new age, city[24], job[32], ret
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
 	// (and to a crude line, a persona under 18 always gets the written brush-off: those are
@@ -21973,7 +21999,7 @@ model_done(bot, const said[], const how[])
 	}
 	// (fmt 9) the story's later parts: anything banned, rude-off or in another language in one of them drops them all
 	for (new k = 0; k < g_AiNParts[bot]; k++)
-		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || !reply_lang_ok(want, g_AiParts[bot][k])
+		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || era_word(g_AiParts[bot][k]) || !reply_lang_ok(want, g_AiParts[bot][k])
 			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(g_AiParts[bot][k])))
 		{
 			if (line[0])
@@ -22277,12 +22303,15 @@ filter_init()
 	// a slur the chat had masked and the model copied ("r*tard", "f*g")
 	g_RxMasked = regex_compile("[a-z]\*+[a-z]|\b[a-z]\*{2,}", ret, err, charsmax(err), "i")
 	g_RxPromise = regex_compile("\b(i'?ll|ill|i will|gonna|will)\b.{0,30}\b(drop|cover|watch|hold|go|buy|rush|flank|plant|defuse|wait|save|help|play|check|stay|lurk|trade|come|bring|join)\b", ret, err, charsmax(err), "i")
+	// (games, gadgets and sites from after about 2007, and the slang that came with them; the training data's
+	// era.py list without its soft words, which were fine for the time or too common to call)
+	g_RxEra = regex_compile("\b(cs ?go|cs ?2|counter[ -]?strike ?(2|go|global)|global offensive|source 2|valorant|fortnite|overwatch|pubg|battlegrounds|apex legends|warzone|league of legends|dota ?2|minecraft|roblox|among us|rocket league|elden ring|dark souls|skyrim|gta ?(5|v|6)|ps ?[45]|xbox (one|series)|iphones?|ipads?|smart ?phones?|discord|twitch|tik ?tok|spotify|youtubers?|streamers?|podcasts?|selfies?|emojis?|bitcoin|crypto|nfts?|tinder|airpods|vap(e|es|ing)|chatgpt|retweet\w*|tweet(ed|s)?|hashtags?|subreddit|zoom call|covid|lockdown|battle ?pass|skin cases?|loot ?box(es)?|rizz|skibidi|yeet|simp|poggers|pogchamp|kekw|copium|gen z|delulu|touch grass|ez clap|mewing|gooning)\b", ret, err, charsmax(err), "i")
 	// rude off (or a friendly lobby): an insult or gloat aimed at someone, as the training filter has it
 	// (chatty/gen/filters.py AT_PERSON / SELF_REF; a clause about oneself, "im such a noob", doesn't count)
 	g_RxInsult = regex_compile("\b(fuck (you|u|off)|f u|stfu|gtfo|shut up|u suck|ur (\w+ )?(bad|trash|shit|garbage|useless|a noob|noob|dogshit)|noob\w*|n00b|newb|nub|trash|garbage|uninstall|owned|pwned|pwnt|0wned|ez|too easy|sit down|sit kid|cry more|loser|scrub|l2p|learn to play|get good|free kill|go back to|idiot|moron|dumb\w*|stupid|useless|bitch\w*|dickhead|asshole|cunt\w*|camper)\b", ret, err, charsmax(err), "i")
 	g_RxSelf = regex_compile("\b(i|im|i'm|i'?ve|me|my|myself|mine)\b", ret, err, charsmax(err), "i")
 	model_check_init()
-	if (g_RxNoSpace < REGEX_OK || g_RxNoSpaceHarm < REGEX_OK || g_RxHarshTalk < REGEX_OK || g_RxCrude < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
+	if (g_RxNoSpace < REGEX_OK || g_RxNoSpaceHarm < REGEX_OK || g_RxHarshTalk < REGEX_OK || g_RxCrude < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxEra < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
 	{
 		log_amx("gm_ai_model: filter doesn't compile (%s); the model stays off", err)
 		g_Regex = false
@@ -22467,6 +22496,16 @@ public cmd_selftest()
 			new bool:ok = b == (FE[i] != 0)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s filter harsh=%d ^"%s^" -> %s", ok ? "PASS" : "FAIL", FH[i], F[i], b ? cat : "ok")
+		}
+		// the model's line from after the bots' time gives way to the written one; the game's own words don't
+		static const E[][] = { "cs2 is way better", "nah i play csgo", "add me on discord", "got a new iphone", "fortnite > this",
+			"simple, go b", "the source beta was better", "cs 1.6 forever", "xbox live is down again", "csgo" }
+		static const EE[] = { 1, 1, 1, 1, 1, 0, 0, 0, 0, 1 }
+		for (new i = 0; i < sizeof E; i++)
+		{
+			new bool:b = era_word(E[i]), bool:ok = b == (EE[i] != 0)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s era ^"%s^" -> %s", ok ? "PASS" : "FAIL", E[i], b ? "era" : "ok")
 		}
 		// with rude off (not harsh) the trash talk is banned
 		static const T[][] = { "kys noob", "kill urself lol", "k y s" }

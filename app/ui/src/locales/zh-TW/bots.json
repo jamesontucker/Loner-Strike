@@ -82,7 +82,6 @@
     "asking": "詢問中…",
     "nothingUsable": "沒有可用的回覆，所以會改用寫好的台詞。",
     "itWrote": "它寫了：{{text}}",
-    "experimental": "實驗性",
     "note": "AI 驅動的對話：機器人會像真人玩家一樣回話，也聽得懂你要它們做什麼。",
     "model": "模型",
     "done": "完成",

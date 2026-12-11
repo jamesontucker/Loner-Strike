@@ -82,7 +82,6 @@
     "asking": "Kysytään…",
     "nothingUsable": "Ei mitään käyttökelpoista, joten käytettäisiin valmista repliikkiä.",
     "itWrote": "Malli kirjoitti: {{text}}",
-    "experimental": "Kokeellinen",
     "note": "Tekoälyllä toimiva keskustelu: botit vastaavat kuin oikeat pelaajat ja ymmärtävät, mitä niiltä pyydät.",
     "model": "Malli",
     "done": "Valmis",

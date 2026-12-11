@@ -345,7 +345,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="new-12-talk">Talk with your bots</h2>
   <ul>
     <li><a href="#orders">Orders</a> with a time on them, teamwork, and games like hide and seek, races and knife fights.</li>
-    <li><a href="#ai-conversation">AI Conversation</a> (experimental): bots talk back like real players.</li>
+    <li><a href="#ai-conversation">AI Conversation</a>: bots talk back like real players.</li>
     <li><a href="#voice-play">Your microphone in Play</a>: say it instead of typing it.</li>
   </ul>
   <h2 id="new-12-languages">45 languages</h2>
@@ -1003,7 +1003,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="ai-conversation" data-group="The bots">
   <p class="crumb">The bots</p>
   <h1>AI Conversation</h1>
-  <p class="lead">Experimental: bots write their own replies, so they talk back like real players. Kills, round wins and other game events still use written lines, and so does a bot whose model is slow or writes something odd.</p>
+  <p class="lead">Bots write their own replies, so they talk back like real players. Kills, round wins and other game events still use written lines, and so does a bot whose model is slow or writes something odd.</p>
   <h2 id="ai-conversation-setup">Turn it on</h2>
   <ol>
     <li>Open the <b>Bots</b> page's <b>AI &amp; voice</b> tab. Under <b>AI Conversation</b>, open <b>Model and download</b> and pick a model. <b>Recommended for this PC</b> marks the one that fits.</li>
@@ -1020,6 +1020,15 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     </tbody>
   </table></div>
   <p>In other languages, bots use their written lines. On a small VPS it can slow the game for everyone.</p>
+  <h2 id="ai-conversation-limits">When the model can't help</h2>
+  <ul>
+    <li><b>Slow or busy:</b> a bot waits a moment, then says a written line. The wait follows how fast the model has been.</li>
+    <li><b>Not running:</b> if the model stops, bots use written lines and the AI &amp; voice tab says why. It starts again by itself a little later.</li>
+    <li><b>Odd lines:</b> anything rude when bots can't be rude, off topic, about things that didn't exist yet in the 1.6 days (like CS2), or in the wrong language gives way to a written line.</li>
+    <li><b>Bad news:</b> someone who sounds really down or shares bad news gets a plain, kind written line, never a joke.</li>
+    <li><b>Memory:</b> a bot sees the last few lines of chat and what it remembers about you, not the whole night.</li>
+    <li><b>Orders:</b> the game decides what a bot does. The model only words the answer.</li>
+  </ul>
   <h2 id="ai-privacy">Privacy</h2>
   <p>It runs on your computer, or on your Linux server's machine. Nothing you say leaves it.</p>
 </section>
