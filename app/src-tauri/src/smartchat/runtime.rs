@@ -132,15 +132,22 @@ pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
     let archive = tmp.join(rt.url.rsplit('/').next().unwrap_or("llama.zip"));
     download(rt.url, rt.sha256, &archive, "llama.cpp", progress)?;
     let dest = runtime_dir();
-    let _ = std::fs::remove_dir_all(&dest);
+    // (unpacked beside it, then renamed into place whole: an app closed part way leaves no half
+    // llama-server that server_exe() would take for a whole one)
+    let part = dir().join(format!("llama.cpp-{}.unpacking", catalog::LLAMA_CPP_TAG));
+    let _ = std::fs::remove_dir_all(&part);
     let unpacked = if rt.url.ends_with(".zip") {
-        crate::setup::fetch::unpack(&archive, &dest).map(|_| ())
+        crate::setup::fetch::unpack(&archive, &part).map(|_| ())
     } else {
-        untar_gz(&archive, &dest)
+        untar_gz(&archive, &part)
     };
     let _ = std::fs::remove_dir_all(&tmp);
-    if let Err(e) = unpacked {
+    let unpacked = unpacked.and_then(|_| {
         let _ = std::fs::remove_dir_all(&dest);
+        std::fs::rename(&part, &dest).map_err(|e| e.to_string())
+    });
+    if let Err(e) = unpacked {
+        let _ = std::fs::remove_dir_all(&part);
         return Err(crate::i18n::Msg::new("smartchat.runtime.couldntUnpackLlamaCpp", "Couldn't unpack llama.cpp ({{reason}}).").arg("reason", &e).en());
     }
     tidy_old();

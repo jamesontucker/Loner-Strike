@@ -136,6 +136,8 @@ pub fn safe_part(p: &str) -> bool {
         && !p.ends_with(' ')
         && !p.ends_with('.')
         && p.chars().all(|c| c.is_ascii_alphanumeric() || " _.-()+!#&',".contains(c))
+        // (and no Windows device name: con.mdl, aux.wav, 2.0 security review)
+        && !crate::setup::record::windows_unsafe(p)
 }
 
 /// Files already in the game, by lower-case file name, for downloads that come as
@@ -560,6 +562,10 @@ mod tests {
         assert!(!safe_part(".."));
         assert!(!safe_part("a\"b"));
         assert!(!safe_part("x;quit"));
+        for dev in ["con.mdl", "AUX.wav", "nul", "com1.spr", "LPT9.wad"] {
+            assert!(!safe_part(dev), "{dev}");
+        }
+        assert!(safe_part("console.mdl") && safe_part("com10.spr"));
     }
 
     #[test]

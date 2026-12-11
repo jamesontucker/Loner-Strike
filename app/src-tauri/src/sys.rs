@@ -407,6 +407,44 @@ pub fn adopt(from: &Path, to: &Path) {
     }
 }
 
+/// Redirects the app's HTTP clients follow (2.0 security review): never from https:// down to
+/// http:// (a download is checked by its hash, but SteamCMD's isn't, and a page's answer would be
+/// readable on the way), never from a public address to this computer or the local network (a
+/// community download's redirect can't make the app ask a LAN device), at most 10.
+pub fn redirect_policy() -> reqwest::redirect::Policy {
+    reqwest::redirect::Policy::custom(|attempt| {
+        let first = attempt.previous().first().cloned();
+        match redirect_refused(first.as_ref(), attempt.url(), attempt.previous().len()) {
+            Some(why) => attempt.error(why),
+            None => attempt.follow(),
+        }
+    })
+}
+
+fn redirect_refused(first: Option<&reqwest::Url>, to: &reqwest::Url, hops: usize) -> Option<&'static str> {
+    if hops >= 10 {
+        return Some("too many redirects");
+    }
+    let first_https = first.map_or(true, |u| u.scheme() == "https");
+    match to.scheme() {
+        "https" => {}
+        "http" if !first_https => {}
+        _ => return Some("redirected away from https"),
+    }
+    let local = |u: &reqwest::Url| {
+        let Some(h) = u.host_str() else { return true };
+        match h.trim_start_matches('[').trim_end_matches(']').parse::<std::net::IpAddr>() {
+            Ok(std::net::IpAddr::V4(ip)) => ip.is_loopback() || ip.is_private() || ip.is_link_local() || ip.is_unspecified() || ip.is_broadcast() || (ip.octets()[0] == 100 && (ip.octets()[1] & 0xc0) == 64),
+            Ok(std::net::IpAddr::V6(ip)) => ip.is_loopback() || ip.is_unspecified() || (ip.segments()[0] & 0xfe00) == 0xfc00 || (ip.segments()[0] & 0xffc0) == 0xfe80 || ip.to_ipv4_mapped().is_some_and(|v4| v4.is_loopback() || v4.is_private()),
+            Err(_) => h.eq_ignore_ascii_case("localhost") || h.to_ascii_lowercase().ends_with(".localhost"),
+        }
+    };
+    if local(to) && !first.is_some_and(local) {
+        return Some("redirected to a local address");
+    }
+    None
+}
+
 /// A blocking HTTPS client. Only use from std threads or spawn_blocking.
 /// For big downloads: hours for the whole download (a slow connection still gets there; a
 /// dropped one is resumed), and keepalives so a dead connection is noticed.
@@ -418,6 +456,7 @@ pub fn http_download() -> &'static reqwest::blocking::Client {
             .connect_timeout(Duration::from_secs(15))
             .tcp_keepalive(Duration::from_secs(30))
             .timeout(Duration::from_secs(3 * 3600))
+            .redirect(redirect_policy())
             .build()
             .expect("https client")
     })
@@ -429,6 +468,7 @@ pub fn http() -> &'static reqwest::blocking::Client {
         let _ = rustls::crypto::ring::default_provider().install_default();
         reqwest::blocking::Client::builder()
             .connect_timeout(Duration::from_secs(15))
+            .redirect(redirect_policy())
             .build()
             .expect("https client")
     })
@@ -930,6 +970,33 @@ pub fn same_game_dir(running: &str, ours: &Path) -> bool {
 #[cfg(test)]
 mod windows_tests {
     use super::*;
+
+    /// 2.0 security review: no redirect down to http://, none from outside to this computer or the LAN
+    #[test]
+    fn redirects_never_downgrade_or_go_local() {
+        let u = |s: &str| reqwest::Url::parse(s).unwrap();
+        let ok = |from: &str, to: &str| redirect_refused(Some(&u(from)), &u(to), 1).is_none();
+        assert!(ok("https://gamebanana.com/dl/1", "https://files.gamebanana.com/x.zip"));
+        assert!(ok("http://fastdl.example.com/cstrike", "http://fastdl.example.com/cstrike/"));
+        assert!(ok("http://fastdl.example.com/cstrike", "https://fastdl.example.com/cstrike/"));
+        for (from, to) in [
+            ("https://gamebanana.com/dl/1", "http://files.gamebanana.com/x.zip"),
+            ("https://gamebanana.com/dl/1", "https://127.0.0.1:8027/api/cmd"),
+            ("https://gamebanana.com/dl/1", "https://192.168.1.1/admin"),
+            ("https://gamebanana.com/dl/1", "https://10.0.0.5/"),
+            ("https://gamebanana.com/dl/1", "https://[::1]/"),
+            ("https://gamebanana.com/dl/1", "https://[fd00::1]/"),
+            ("https://gamebanana.com/dl/1", "https://localhost/"),
+            ("https://gamebanana.com/dl/1", "https://169.254.169.254/latest/meta-data"),
+            ("https://gamebanana.com/dl/1", "file:///etc/passwd"),
+            ("http://fastdl.example.com/", "http://192.168.0.2/"),
+        ] {
+            assert!(!ok(from, to), "{from} -> {to}");
+        }
+        // a local address may go on to itself (llama-server, the app's own)
+        assert!(ok("http://127.0.0.1:8080/health", "http://127.0.0.1:8080/health/"));
+        assert!(redirect_refused(Some(&u("https://a.example.com/")), &u("https://b.example.com/"), 10).is_some(), "at most 10");
+    }
 
     /// QA4-CORE F6: under test every app path (settings.json, the cache, setup's downloads, the
     /// big folders, the window's data, the old panel's folder, servers by default) is in the
