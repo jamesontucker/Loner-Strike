@@ -669,8 +669,33 @@ async fn api_remove(headers: HeaderMap, on: Computer, phone: Phone) -> Answer {
     (StatusCode::OK, Json(st))
 }
 
+/// The voices to pick from (Career's player maker, a friend's card): empty without the pack
+async fn api_voices() -> Json<Value> {
+    let list = tokio::task::spawn_blocking(pack::list).await.unwrap_or_default();
+    Json(json!({
+        "installed": !list.is_empty(),
+        "voices": list.iter().map(|v| json!({"id": v.id, "sex": v.sex, "age": v.age, "language": v.language, "preview": v.preview.is_some()})).collect::<Vec<_>>(),
+    }))
+}
+
+/// One voice's preview line (audio/ogg)
+async fn api_preview(axum::extract::Path(id): axum::extract::Path<String>) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let not_found = || (StatusCode::NOT_FOUND, "not found").into_response();
+    let Some(path) = tokio::task::spawn_blocking(move || pack::preview(&id)).await.ok().flatten() else { return not_found() };
+    let Ok(data) = tokio::task::spawn_blocking(move || crate::caps::read_file(&path, "voice preview", 2 * 1024 * 1024)).await.unwrap_or_else(|e| Err(e.to_string())) else { return not_found() };
+    axum::response::Response::builder()
+        .header(axum::http::header::CONTENT_TYPE, "audio/ogg")
+        .header(axum::http::header::CACHE_CONTROL, "max-age=3600")
+        .header("X-Content-Type-Options", "nosniff")
+        .body(axum::body::Body::from(data))
+        .unwrap_or_else(|_| not_found())
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
+        .route("/api/botvoice/voices", get(api_voices))
+        .route("/api/botvoice/preview/:id", get(api_preview))
         .route("/api/botvoice", get(api_status))
         .route("/api/botvoice/set", post(api_set))
         .route("/api/botvoice/download", post(api_download))

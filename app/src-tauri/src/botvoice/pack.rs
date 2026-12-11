@@ -154,6 +154,23 @@ fn tidy_old(keep: &str) {
     }
 }
 
+/// The voices to pick from (the pack on this computer): id, sex, age, language, a preview or not
+pub fn list() -> Vec<super::Voice> {
+    if !here() {
+        return Vec::new();
+    }
+    super::cast(&folder())
+}
+
+/// A voice's preview (Ogg Vorbis, a calm line in that voice), by its id
+pub fn preview(id: &str) -> Option<PathBuf> {
+    if !super::valid_id(id) || !here() {
+        return None;
+    }
+    let p = folder().join("preview").join(format!("{id}.ogg"));
+    p.is_file().then_some(p)
+}
+
 /// The game's own pack folder
 pub fn in_game(game_dir: &Path) -> PathBuf {
     super::dir(game_dir)

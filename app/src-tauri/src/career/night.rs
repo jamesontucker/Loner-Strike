@@ -141,6 +141,17 @@ pub fn guns(gun: &str) -> &'static [&'static str] {
     }
 }
 
+/// (name in the game, voice) for the players whose card has a voice
+pub fn voice_pins(c: &Career, players: &[&Player]) -> Vec<(String, String)> {
+    players
+        .iter()
+        .filter_map(|p| {
+            let v = p.extra.get("voice").and_then(|v| v.as_str()).filter(|v| super::budget::valid_voice(v))?;
+            Some((super::clan::game_name(c, p), v.to_string()))
+        })
+        .collect()
+}
+
 /// BotProfile_Career.db
 pub fn profile_db(c: &Career, players: &[&Player]) -> String {
     let mut out: Vec<String> = [
@@ -281,6 +292,8 @@ pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
         }
     }
     crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all).as_bytes()).map_err(fail)?;
+    // (each player's voice from his card, by the name the game shows: gm_botvoice reads it at map start)
+    crate::botvoice::pin_all(&crate::botvoice::dir(dir), &voice_pins(c, &all));
     crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini(c, &all).as_bytes()).map_err(fail)?;
     // (the clans' logos on their player models: gm_scrim reads "models<team>=" in plugin_precache)
     let mut ini = match_ini(c, n, &id);
@@ -617,6 +630,36 @@ mod tests {
         assert!(!data.join(RESULT_FILE).exists(), "last night's result goes");
         assert!(d.join(PROFILE).is_file() && data.join(PEOPLE_FILE).is_file());
         assert!(std::fs::read_to_string(data.join(MATCH_FILE)).unwrap().contains(&format!("bots1={}\r\n", lineup(&c, n)[1].iter().map(|p| super::super::clan::game_name(&c, p)).collect::<Vec<_>>().join(","))));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A player whose card has a voice keeps it: pinned by the name the game shows (gm_botvoice's
+    /// assigned.ini); one without a voice isn't pinned (he gets one by his name)
+    #[test]
+    fn card_voices_are_pinned_for_the_night() {
+        let mut c = career();
+        let n = c.night("w1").unwrap().clone();
+        let [home, away] = lineup(&c, &n);
+        let (a, b) = (home[0].id.clone(), away[0].id.clone());
+        for p in c.players.iter_mut() {
+            if p.id == a {
+                p.extra.insert("voice".into(), serde_json::json!("w6364_lite"));
+            } else if p.id == b {
+                p.extra.insert("voice".into(), serde_json::json!("Bad/Voice"));
+            }
+        }
+        let d = std::env::temp_dir().join(format!("ls-career-voices-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let data = d.join("addons/amxmodx/data/gamemodes");
+        std::fs::create_dir_all(&data).unwrap();
+        write_files(None, &d, &data, &c, &n).unwrap();
+        let pins = crate::botvoice::assigned(&crate::botvoice::dir(&d));
+        let pa = c.players.iter().find(|p| p.id == a).unwrap();
+        assert_eq!(pins.get(&super::super::clan::game_name(&c, pa)).map(String::as_str), Some("w6364_lite"));
+        assert_eq!(pins.len(), 1, "{pins:?}");
+        // (the same night again writes nothing new)
+        write_files(None, &d, &data, &c, &n).unwrap();
+        assert_eq!(std::fs::read_to_string(crate::botvoice::dir(&d).join("assigned.ini")).unwrap().lines().count(), 1);
         let _ = std::fs::remove_dir_all(&d);
     }
 

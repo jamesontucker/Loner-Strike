@@ -1469,6 +1469,10 @@ fn routes_new_in_1_2_0() {
     }
     assert!(matches!(policy("POST", "/api/botvoice/remove", &none), Policy::Ask(q) if q.contains("remove the bot voice model")));
     assert!(routes::area_of("/api/botvoice").contains("invented voices"));
+    for p in ["/api/botvoice/voices", "/api/botvoice/preview/m0208"] {
+        assert_eq!(policy("GET", p, &none), Policy::Read, "{p}");
+    }
+    assert!(routes::area_of("/api/botvoice/voices").contains("/voices"));
     // the words agents read
     assert!(routes::area_of("/api/smartchat").contains("AI Conversation"));
     assert!(!routes::area_of("/api/smartchat").contains("smarter"));

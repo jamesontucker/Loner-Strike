@@ -293,6 +293,39 @@ test("Make a player: the cap, now vs ceiling, over the cap blocks, adds to tryou
   expect(errors).toEqual([]);
 });
 
+test("Make a player: with the voice pack, a voice that fits, its sample, and it goes in the file", async ({ page }) => {
+  const c = moreCareer("more-full");
+  const voices = { installed: true, voices: [
+    { id: "m0208", sex: "m", age: 26, language: "English", preview: true },
+    { id: "n28132", sex: "m", age: 52, language: "English", preview: true },
+    { id: "w6364_lite", sex: "f", age: 22, language: "German", preview: true },
+  ] };
+  const careerHandle = c.handle;
+  c.handle = (path, post, body) => (path === "/api/botvoice/voices" ? voices : careerHandle(path, post, body));
+  await page.route("**/api/botvoice/preview/**", (r) => r.fulfill({ status: 200, contentType: "audio/ogg", body: Buffer.from("OggS") }));
+  const { errors } = await openMore(page, c, "m-make");
+  const box = page.locator("[data-voice]");
+  await expect(box).toContainText("Voice");
+  const pick = page.locator('[data-make="voice"]');
+  // (automatic until picked; a man's voices for a man, nearest his age first)
+  await expect(pick).toHaveValue("");
+  const gender = page.locator('select:has(option:text-is("Woman"))');
+  await gender.selectOption("m");
+  await expect(pick.locator("option")).toHaveText(["Automatic", "Man, 26, English · m0208", "Man, 52, English · n28132"]);
+  await gender.selectOption("f");
+  await expect(pick.locator("option")).toHaveText(["Automatic", "Woman, 22, German · w6364_lite"]);
+  await expect(page.locator('[data-make="voice-play"]')).toBeDisabled();
+  await pick.selectOption("w6364_lite");
+  await expect(page.locator('[data-make="voice-play"]')).toBeEnabled();
+  await page.locator('[data-make="name"]').fill("Mira");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "make-voice");
+  await page.getByRole("button", { name: /Add to tryouts/ }).click();
+  await expect.poll(() => c.posts.find(([p]) => p.endsWith("/import"))?.[1]?.as).toBe("candidates");
+  expect(JSON.parse(c.posts.find(([p]) => p.endsWith("/import"))![1].text)).toMatchObject({ name: "Mira", gender: "f", voice: "w6364_lite" });
+  expect(errors).toEqual([]);
+});
+
 test("Make a player: a Custom world has no cap", async ({ page }) => {
   const c = moreCareer("more-custom");
   await openMore(page, c, "m-make");
