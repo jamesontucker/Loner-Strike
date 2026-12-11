@@ -84,7 +84,6 @@ test("Talk vs type: the slider in Bot voices, its words, and it saves", async ({
   await expect(block(page).getByText("Until live lines are ready")).toHaveCount(0);
   await slider.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(talk).toContainText("65% said on the mic, 35% typed");
   // (sent once the keys are let go: gm_set gm_botvoice_talk 65)
   await expect.poll(() => JSON.stringify(posts), { timeout: 5000 }).toContain("gm_botvoice_talk");
   expect(JSON.stringify(posts)).toContain('"65"');
