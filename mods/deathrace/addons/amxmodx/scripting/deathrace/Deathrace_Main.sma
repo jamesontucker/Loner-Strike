@@ -3,7 +3,9 @@
 #include <engine>
 #include <fakemeta>
 #include <hamsandwich>
-#include <colorchat>
+// Loner-Strike: AMX Mod X 1.10 has colored chat built in (colorchat.inc is not needed), and the
+// messages come from a lang file (deathrace.txt)
+#include "deathrace_compat.inc"
 #include <cstrike>
 
 #define PLUGIN "Deathrace"
@@ -14,8 +16,16 @@
 
 new const g_strGamename[] = "Deathrace (v2.3)";
 
+// Loner-Strike: the fake bot (a fake client kept on T so an all-CT round runs, killed to end the
+// round) is the ReGameDLL issue #215 crash and takes a T slot from CZ bots, so it is off, as in our
+// Deathrun Manager. deathrace.cfg runs the rounds with mp_round_infinite "b" instead, and the round
+// ends with ReGameDLL's "endround CT" where the fake bot was killed.
+//#define DR_FAKEBOT
+
 	// Fakebot (Credit: xPaw)
+#if defined DR_FAKEBOT
 new const g_strBotname[] = "Deathrace (v2.3)";
+#endif
 new g_intFakebotid
 
 	// Teamstuff (Credit: ConnorMcLeod)
@@ -86,7 +96,10 @@ public plugin_init()
 	g_arrayForwards[FORWARD_WIN]		= CreateMultiForward("deathrace_win", ET_STOP, FP_CELL, FP_CELL) // deathrace_win(id, type) (type [ 0: Survivor | 1: Map Finish ])
 	
 	// Create: Fakebot
+#if defined DR_FAKEBOT
 	create_fakebot()
+#endif
+	register_dictionary("deathrace.txt")	// Loner-Strike
 }
 public plugin_precache()
 {
@@ -219,7 +232,12 @@ public Message_StatusIcon(const iMsgId, const iMsgDest, const id)
 }
 public Message_DeathMsg(const iMsgId, const iMsgDest, const id) 
 {
+#if defined DR_FAKEBOT
 	return (get_msg_arg_int( 2 ) == g_intFakebotid) ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
+#else
+	// Loner-Strike: no fake bot, so nothing to hide (its id 0 would hide every death by the world)
+	return PLUGIN_CONTINUE;
+#endif
 }
 
 // Public: Event
@@ -231,7 +249,7 @@ public Event_NewRound()
 }
 
 // Public: Client
-public client_disconnect(id)
+public client_disconnected(id)	// Loner-Strike: client_disconnect is deprecated in AMX Mod X 1.10
 {
 	if(g_intFakebotid == id) 
 	{
@@ -243,7 +261,8 @@ public client_disconnect(id)
 // Public: Ham
 public Ham_PlayerKilled_Post(id)
 {
-	if(!is_user_bot(id))
+	// Loner-Strike: CZ bots are runners too (this skipped bots only to skip the fake bot's own death)
+	if(id != g_intFakebotid || !id)
 	{
 		new arrayPlayers[32], intPlayers;
 		get_players(arrayPlayers, intPlayers, "ae", "CT")
@@ -261,10 +280,14 @@ public Ham_PlayerKilled_Post(id)
 				new strName[32];
 				get_user_name(arrayPlayers[0], strName, charsmax(strName))
 				
-				ColorChat(0, GREY, "%s^3 %s^1 was the only survivor left!", PREFIX, strName)
+				client_print_color(0, print_team_grey, "%s %L", PREFIX, LANG_PLAYER, "DEATHRACE_SURVIVOR", strName)	// Loner-Strike: lang file
 			}
 			
+#if defined DR_FAKEBOT
 			fakedamage(g_intFakebotid, "worldspawn", 100.0, DMG_GENERIC);
+#else
+			server_cmd("endround CT");	// Loner-Strike: ReGameDLL ends the round (was: the fake bot killed)
+#endif
 		}
 	}
 }
@@ -356,19 +379,24 @@ public Ham_PressButton_Post(entity, id)
 				new strName[32];
 				get_user_name(id, strName, charsmax(strName));
 				
-				ColorChat(0, GREY, "%s^3 %s^1 finished the deathrace!", PREFIX, strName)
+				client_print_color(0, print_team_grey, "%s %L", PREFIX, LANG_PLAYER, "DEATHRACE_FINISHED", strName)	// Loner-Strike: lang file
 			}
 			
 				// End round
+#if defined DR_FAKEBOT
 			if(is_user_alive(g_intFakebotid))
 			{
 				fakedamage(g_intFakebotid, "worldspawn", 100.0, DMG_GENERIC);
 			}
+#else
+			server_cmd("endround CT");	// Loner-Strike: ReGameDLL ends the round (was: the fake bot killed)
+#endif
 		}
 	}
 }
 
 // Public: Fakebot (By xPaw)
+#if defined DR_FAKEBOT
 public Task_UpdateBot()
 {
 	new id = find_player("i");
@@ -417,3 +445,4 @@ stock create_fakebot()
 	create_entity("info_player_deathmatch")
 	Task_UpdateBot()
 }
+#endif

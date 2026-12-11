@@ -23,6 +23,7 @@ new g_cvarReincarnation;
 public plugin_init() 
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
+	register_dictionary("deathrace.txt")	// Loner-Strike
 	
 	// Register: Cvar
 	g_cvarReincarnation = register_cvar("deathrace_reincarnation_status", "1")
@@ -61,6 +62,9 @@ public deathrace_checkpoint(id, entity, checkpointid, distance)
 // Public: Clcmds
 public Cmd_Checkpoint(id)
 {
+	// Loner-Strike: with the add-on off (deathrace_reincarnation_status 0) its commands are off too
+	if(!get_pcvar_num(g_cvarReincarnation))
+		return;
 	if(is_user_alive(id))
 	{
 		if(pev_valid(g_arrayPlayercheckpoint[id]))
@@ -70,16 +74,19 @@ public Cmd_Checkpoint(id)
 			
 			engfunc(EngFunc_SetOrigin, id, flOrigin);
 			
-			client_print(id, print_center, "* You have been teleported to your checkpoint");
+			client_print(id, print_center, "%L", id, "DEATHRACE_TO_CHECKPOINT");	// Loner-Strike: lang file
 		}
 		else
 		{
-			client_print(id, print_center, "* Could not find a valid checkpoint");
+			client_print(id, print_center, "%L", id, "DEATHRACE_NO_CHECKPOINT");	// Loner-Strike: lang file
 		}
 	}
 }
 public Cmd_Respawn(id)
 {
+	// Loner-Strike: with the add-on off (deathrace_reincarnation_status 0) its commands are off too
+	if(!get_pcvar_num(g_cvarReincarnation))
+		return;
 	if(!is_user_alive(id))
 	{
 		remove_task(id + TASK_Reincarnation);
@@ -91,11 +98,11 @@ public Cmd_Respawn(id)
 		}
 		ExecuteHamB(Ham_CS_RoundRespawn, id);
 		
-		client_print(id, print_center, "* You've been revived back to life");
+		client_print(id, print_center, "%L", id, "DEATHRACE_REVIVED");	// Loner-Strike: lang file
 	}
 	else
 	{
-		client_print(id, print_center, "* You are already alive, If you are stuck, Use the '/checkpoint' command");
+		client_print(id, print_center, "%L", id, "DEATHRACE_ALREADY_ALIVE");	// Loner-Strike: lang file
 	}
 }
 		
@@ -184,12 +191,12 @@ public Task_FinishReincarnation(id)
 				{
 					if(get_checkpoint_origin(id, flOrigin))
 					{
-						client_print(id, print_center, "You were about to get trapped by death crates, you were teleported to your last checkpoint.");
+						client_print(id, print_center, "%L", id, "DEATHRACE_TRAPPED_CHECKPOINT");	// Loner-Strike: lang file
 						intType = 1;
 						
 						goto gotoStuckcheck;
 					}
-					client_print(id, print_center, "You were about to get trapped by death crates!");
+					client_print(id, print_center, "%L", id, "DEATHRACE_TRAPPED");	// Loner-Strike: lang file
 					
 					send_reincarnation_forward(id, 0);
 					goto gotoRemovecorpse;
@@ -206,14 +213,14 @@ public Task_FinishReincarnation(id)
 					&& get_checkpoint_origin(id, flOrigin))
 					{
 						//pev(g_arrayPlayercheckpoint[id], pev_origin, flOrigin)
-						client_print(id, print_center, "You cannot reincarnate here. You have been teleported back to your checkpoint.");
+						client_print(id, print_center, "%L", id, "DEATHRACE_NOT_HERE_CHECKPOINT");	// Loner-Strike: lang file
 						
 						crateClose = true;
 						
 						goto gotoStuckcheck;
 					}
 					
-					client_print(id, print_center, "You cannot reincarnate here. You have been teleported back to your spawn.");
+					client_print(id, print_center, "%L", id, "DEATHRACE_NOT_HERE_SPAWN");	// Loner-Strike: lang file
 					
 					send_reincarnation_forward(id, 0);
 					

@@ -33,6 +33,7 @@ enum _:enumPlayers
 new g_arrayPlayers[33][enumPlayers]
 
 new g_spriteTrail
+new g_cvarSlipstream	// Loner-Strike
 
 public plugin_init() 
 {
@@ -48,6 +49,34 @@ public plugin_init()
 	// Register: Think
 	register_think(CLASS_Slip, "Think_Slipstream");
 	register_touch(CLASS_Slip, "player", "Touch_Slipstream")
+
+	// Loner-Strike: an on/off switch for the server's mode settings (1, the add-on as released), and
+	// bots: they get no StatusValue (it goes to real clients only), so a task finds the runner a bot
+	// is aiming at the same way and runs the same check
+	g_cvarSlipstream = register_cvar("deathrace_slipstream", "1")
+	set_task(TIME_Think, "Task_BotStatusValue", _, _, _, "b")
+}
+
+// Loner-Strike: StatusValue for bots (the player in a bot's crosshair, within MAX_Distance)
+public Task_BotStatusValue()
+{
+	if(!get_pcvar_num(g_cvarSlipstream))
+		return
+	new arrayPlayers[32], intPlayers, id, intTarget, Float:flStart[3], Float:flEnd[3], Float:flView[3]
+	get_players(arrayPlayers, intPlayers, "ad")
+	for(new i = 0; i < intPlayers; i++)
+	{
+		id = arrayPlayers[i]
+		pev(id, pev_origin, flStart)
+		pev(id, pev_view_ofs, flView)
+		xs_vec_add(flStart, flView, flStart)
+		velocity_by_aim(id, floatround(MAX_Distance), flView)
+		xs_vec_add(flStart, flView, flEnd)
+		engfunc(EngFunc_TraceLine, flStart, flEnd, DONT_IGNORE_MONSTERS, id, 0)
+		intTarget = get_tr2(0, TR_pHit)
+		if(1 <= intTarget <= 32 && is_user_alive(intTarget))
+			slipstream_check(id, intTarget)
+	}
 }
 public plugin_precache()
 {
@@ -61,12 +90,17 @@ public Event_NewRound()
 }
 public Event_StatusValue( const id )
 {
+	// Loner-Strike: the add-on's switch; the check itself moved to slipstream_check (bots share it)
+	if(get_pcvar_num(g_cvarSlipstream))
+		slipstream_check(id, read_data(2))
+}
+slipstream_check(id, intTarget)
+{
 	if(is_user_alive(id))
 	{
 		if( !(pev(id, pev_button) & IN_FORWARD) )
 			return
 		
-		new intTarget = read_data(2);
 		
 		if(g_arrayPlayers[intTarget][PLAYER_SLIPSTREAM]
 		|| get_speed(intTarget) < 150

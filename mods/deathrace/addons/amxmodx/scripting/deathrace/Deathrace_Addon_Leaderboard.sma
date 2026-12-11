@@ -4,7 +4,8 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <xs>
-#include <colorchat>
+// Loner-Strike: AMX Mod X 1.10 colored chat, messages from deathrace.txt
+#include "deathrace_compat.inc"
 
 #include <fun>
 
@@ -55,6 +56,7 @@ new bool:g_boolRoundended;
 public plugin_init() 
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
+	register_dictionary("deathrace.txt")	// Loner-Strike
 	
 	// Register: Clcmd
 	register_clcmd("say /cpmaker", "Menu_Checkpointmaker")
@@ -106,7 +108,7 @@ public deathrace_win(id, type)
 		get_user_name(id, strName, charsmax(strName))
 		get_finishtime(floatround(flWintime), strTime, charsmax(strTime));
 			
-		ColorChat(0, GREY, "%s^3 %s^1 finished the deathrace in^3 %s^1.", PREFIX, strName, strTime)
+		client_print_color(0, print_team_grey, "%s %L", PREFIX, LANG_PLAYER, "DEATHRACE_FINISHED_IN", strName, strTime)	// Loner-Strike: lang file
 		
 		new intReturn;
 		ExecuteForward(g_forwardFinishtime, intReturn, id, flWintime);
@@ -292,14 +294,16 @@ public Think_Leaderboard(entity)
 			//new intTime, intLeaderdistance;
 			
 			new arrayPlayers[32], intPlayers;
-			get_players(arrayPlayers, intPlayers, (intReincarnation == 1) ? "ec" : "aec", "CT");
+			get_players(arrayPlayers, intPlayers, (intReincarnation == 1) ? "e" : "ae", "CT");	// Loner-Strike: bots race too (was "c": no bots)
 			
 			new intPosition, intFoundplayer, Float:floatTime[3];
 			
 			for(new j = 0; j < intPlayers; j++)
 			{
-				intLen = formatex(strTemp, charsmax(strTemp), "     - Leaderboard -^n")
+				intLen = formatex(strTemp, charsmax(strTemp), "     - %L -^n", arrayPlayers[j], "DEATHRACE_LEADERBOARD")	// Loner-Strike: lang file
 				intPosition = intFoundplayer = 0;
+				new strDead[24];	// Loner-Strike: "[DEAD]" from the lang file
+				formatex(strDead, charsmax(strDead), "%L", arrayPlayers[j], "DEATHRACE_DEAD");
 				
 				//ArrayGetArray(g_arrayPositions, intPosition, g_arrayPlayers[ arrayPlayers[j] ][PLAYER_ARRAYID]);
 				//intLeaderdistance = arrayInfo[ARRAYINFO_DISTANCE];
@@ -318,7 +322,7 @@ public Think_Leaderboard(entity)
 					
 					if(arrayInfo[ ARRAYINFO_PLAYERID ] == arrayPlayers[j])
 					{
-						intLen += formatex(strTemp[intLen], sizeof(strTemp) - 1 - intLen, "%i.    %s %s^n", i+1, strName, g_arrayPlayers[ arrayInfo[ ARRAYINFO_PLAYERID ] ][PLAYER_ISDEAD] ? "[DEAD]" : "");
+						intLen += formatex(strTemp[intLen], sizeof(strTemp) - 1 - intLen, "%i.    %s %s^n", i+1, strName, g_arrayPlayers[ arrayInfo[ ARRAYINFO_PLAYERID ] ][PLAYER_ISDEAD] ? strDead : "");
 					}
 					else
 					{
@@ -329,7 +333,7 @@ public Think_Leaderboard(entity)
 						
 						floatTime[1] = float( floatround(floatTime[0] / 60.0) );
 						
-						intLen += formatex(strTemp[intLen], sizeof(strTemp) - 1 - intLen, "%i.    %s (%s0%i:%.2f) %s^n", i+1, strName, (floatTime[2] >= 0.0) ? "+" : "-", floatround(floatTime[1]), (floatTime[0] - (60.0 * floatTime[1])), g_arrayPlayers[ arrayInfo[ ARRAYINFO_PLAYERID ] ][PLAYER_ISDEAD] ? "[DEAD]" : "");// * -1.0) )
+						intLen += formatex(strTemp[intLen], sizeof(strTemp) - 1 - intLen, "%i.    %s (%s0%i:%.2f) %s^n", i+1, strName, (floatTime[2] >= 0.0) ? "+" : "-", floatround(floatTime[1]), (floatTime[0] - (60.0 * floatTime[1])), g_arrayPlayers[ arrayInfo[ ARRAYINFO_PLAYERID ] ][PLAYER_ISDEAD] ? strDead : "");// * -1.0) )
 					}
 					
 					
@@ -354,7 +358,7 @@ public Think_Leaderboard(entity)
 		ArrayClear(g_arrayPositions);
 
 		new arrayPlayers[32], intPlayers;
-		get_players(arrayPlayers, intPlayers, (intReincarnation == 1) ? "ec" : "aec", "CT");
+		get_players(arrayPlayers, intPlayers, (intReincarnation == 1) ? "e" : "ae", "CT");	// Loner-Strike: bots race too (was "c": no bots)
 		
 		new arrayInfo[enumArrayinfo];
 		for(new i = 0; i < intPlayers; i++)

@@ -1,7 +1,8 @@
 #include <amxmodx>
 #include <amxmisc>
 #include <fakemeta>
-#include <colorchat>
+// Loner-Strike: AMX Mod X 1.10 colored chat, messages from deathrace.txt
+#include "deathrace_compat.inc"
 #include <fun>
 #include <hamsandwich>
 #include <cstrike>
@@ -68,6 +69,7 @@ new g_arrayCrateactive[33][enumCratelist]
 public plugin_init() 
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
+	register_dictionary("deathrace.txt")	// Loner-Strike
 	
 	// Register: Ham
 	RegisterHam(Ham_Item_PreFrame, "player", "Ham_PlayerResetMaxSpeed_Post", 1)
@@ -264,7 +266,12 @@ stock crate_touch(id, crateid, bool:randomcrate=false)
 			return HAM_IGNORED;
 		}
 	}
-	ColorChat(id, GREY, "%s^1 You pickedup%s^3 %s^1.", PREFIX, randomcrate ? " a random crate and received" : "", g_arrayCrate[crateid][CRATEINFO_NEWNAME]);
+	// Loner-Strike: the message and the crate's name from deathrace.txt (DEATHRACE_CRATE_<name>)
+	new strKey[48], strWhat[64];
+	formatex(strKey, charsmax(strKey), "DEATHRACE_CRATE_%s", g_arrayCrate[crateid][CRATEINFO_NAME]);
+	strtoupper(strKey);
+	formatex(strWhat, charsmax(strWhat), "%L", id, strKey);
+	client_print_color(id, print_team_grey, "%s %L", PREFIX, id, randomcrate ? "DEATHRACE_GOT_RANDOM" : "DEATHRACE_GOT", strWhat);
 	
 	return HAM_IGNORED;
 }
