@@ -10,7 +10,7 @@ import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 type Change = { id: string; name: string; on: string[]; off: string[]; noFit: string[]; unread: boolean };
-type Look = { servers: { id: string; name: string; plan: string; modes: Change[]; error?: string }[]; error?: string };
+type Look = { servers: { id: string; name: string; plan: string; modes: Change[]; error?: string; users?: string[] }[]; error?: string };
 export type Kind = "weapons" | "classes";
 
 const look = (kind: Kind, q: { servers: string[]; add: string[]; remove: string[]; modes: boolean }, signal?: AbortSignal) => get<Look>(`/api/tools/${kind}/send-preview?q=${encodeURIComponent(JSON.stringify(q))}`, signal);
@@ -26,6 +26,8 @@ const lines = (l: Look) =>
           some("on").length ? tx("send.resultOn", { list: some("on").join(", ") }) : "",
           some("off").length ? tx("send.resultOff", { list: some("off").join(", ") }) : "",
           ...s.modes.flatMap((m) => [m.noFit.length ? tx("send.noFit", { list: m.noFit.join(", "), mode: m.name }) : "", m.unread ? tx("send.unread", { mode: m.name }) : ""]),
+          // (taking one off: what there still names it)
+          s.users?.length ? tx("send.stillNamed", { list: s.users.join(", ") }) : "",
         ].filter(Boolean);
         return say.length ? [`${s.name}: ${say.join("; ")}`] : [];
       });

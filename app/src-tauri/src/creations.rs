@@ -265,7 +265,7 @@ pub fn assets(gdir: &Path, studio: &Studio) -> HashSet<String> {
     let game = gdir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let mut v: Vec<String> = Vec::new();
     for w in weapons::every(gdir) {
-        v.extend(weaponsend::files_of(&w));
+        v.extend(weaponsend::files_in(&w, gdir));
     }
     for c in classes::every(gdir) {
         v.extend(classkind::files_of(&c, gdir));

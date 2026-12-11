@@ -6,6 +6,7 @@
 //! Values are kept as the file writes them (`Weapon::more`); an empty value is the game's default
 //! and isn't written.
 
+use crate::i18n::Msg;
 use super::weapons::{fmt_num, Problem};
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -289,7 +290,7 @@ pub fn check(at: &str, more: &std::collections::BTreeMap<String, String>, names:
     let mut out = Vec::new();
     for (key, value) in more {
         let Some(k) = find(key) else {
-            out.push(p(key, format!("{key} isn't a setting the game knows (it's kept, and ignored)."), false));
+            out.push(p(key, Msg::new("tools.weapons.check.unknownKey", "{{key}} isn't a setting the game knows (it's kept, and ignored).").arg("key", key).en(), false));
             continue;
         };
         let v = value.trim();
@@ -300,21 +301,21 @@ pub fn check(at: &str, more: &std::collections::BTreeMap<String, String>, names:
             Kind::Num { min, max, .. } => {
                 let x: f32 = v.parse().unwrap_or(f32::NAN);
                 if !x.is_finite() {
-                    out.push(p(key, "Type a number.".into(), true));
+                    out.push(p(key, Msg::new("tools.weapons.check.number", "Type a number.").en(), true));
                 } else if x < min || x > max {
-                    out.push(p(key, format!("The game keeps this between {} and {}.", fmt_num(min), fmt_num(max)), false));
+                    out.push(p(key, Msg::new("tools.weapons.check.between", "The game keeps this between {{min}} and {{max}}.").arg("min", fmt_num(min)).arg("max", fmt_num(max)).en(), false));
                 }
             }
             Kind::Choice { words } => {
                 if !words.iter().any(|w| w.eq_ignore_ascii_case(v)) {
-                    out.push(p(key, format!("{v} isn't one the game knows ({}).", words.join(", ")), true));
+                    out.push(p(key, Msg::new("tools.weapons.check.unknownChoice", "{{word}} isn't one the game knows ({{words}}).").arg("word", v).arg("words", words.join(", ")).en(), true));
                 }
             }
             Kind::Weapon => {
                 if v == at {
-                    out.push(p(key, "A weapon can't split into itself.".into(), true));
+                    out.push(p(key, Msg::new("tools.weapons.check.splitSelf", "A weapon can't split into itself.").en(), true));
                 } else if !names.contains(&v) {
-                    out.push(p(key, format!("There's no weapon named {v} in this list."), true));
+                    out.push(p(key, Msg::new("tools.weapons.check.noSuchWeapon", "There's no weapon named {{name}} in this list.").arg("name", v).en(), true));
                 }
             }
             Kind::File { dir, ext } => {
@@ -324,24 +325,24 @@ pub fn check(at: &str, more: &std::collections::BTreeMap<String, String>, names:
                     super::weapons::safe_rel(v) && v.to_ascii_lowercase().starts_with(&format!("{dir}/")) && v.to_ascii_lowercase().ends_with(ext) && v.len() < 96
                 };
                 if !ok {
-                    out.push(p(key, format!("This is a file under {dir}/ ending in {ext} (plain names, no spaces)."), true));
+                    out.push(p(key, Msg::new("tools.weapons.check.filePath", "This is a file under {{dir}}/ ending in {{ext}} (plain names, no spaces).").arg("dir", dir).arg("ext", ext).en(), true));
                 }
             }
             Kind::Effects => {
                 let list = entries(v);
                 if list.len() > 4 {
-                    out.push(p(key, "Up to 4 effects an event.".into(), true));
+                    out.push(p(key, Msg::new("tools.weapons.check.fxCount", "Up to 4 effects an event.").en(), true));
                 }
                 for (word, kv) in &list {
                     if !fx_kind(word) {
-                        out.push(p(key, format!("{word} isn't an effect the game knows."), true));
+                        out.push(p(key, Msg::new("tools.weapons.check.fxUnknown", "{{word}} isn't an effect the game knows.").arg("word", word).en(), true));
                         continue;
                     }
                     for (k2, v2) in kv {
                         if !FX_KEYS.contains(&k2.as_str()) && k2 != "colour" {
-                            out.push(p(key, format!("{word}: {k2} isn't one of its settings ({}).", FX_KEYS.join(", ")), false));
+                            out.push(p(key, Msg::new("tools.weapons.check.fxKey", "{{word}}: {{key}} isn't one of its settings ({{keys}}).").arg("word", word).arg("key", k2).arg("keys", FX_KEYS.join(", ")).en(), false));
                         } else if k2 == "sprite" && !sprite_ok(v2) {
-                            out.push(p(key, format!("{word}: a sprite is a file under sprites/ ending in .spr."), true));
+                            out.push(p(key, Msg::new("tools.weapons.check.fxSprite", "{{word}}: a sprite is a file under sprites/ ending in .spr.").arg("word", word).en(), true));
                         }
                     }
                 }
@@ -349,30 +350,30 @@ pub fn check(at: &str, more: &std::collections::BTreeMap<String, String>, names:
             Kind::Behaviors => {
                 let list = entries(v);
                 if list.len() > 4 {
-                    out.push(p(key, "Up to 4 behaviors a trigger.".into(), true));
+                    out.push(p(key, Msg::new("tools.weapons.check.bhCount", "Up to 4 behaviors a trigger.").en(), true));
                 }
                 for (word, kv) in &list {
                     let Some(allowed) = behavior_keys(word) else {
-                        out.push(p(key, format!("{word} isn't a behavior the game knows."), true));
+                        out.push(p(key, Msg::new("tools.weapons.check.bhUnknown", "{{word}} isn't a behavior the game knows.").arg("word", word).en(), true));
                         continue;
                     };
                     for (k2, v2) in kv {
                         if !allowed.contains(&k2.as_str()) {
-                            out.push(p(key, format!("{word}: {k2} isn't one of its settings{}.", if allowed.is_empty() { " (it has none)".to_string() } else { format!(" ({})", allowed.join(", ")) }), false));
+                            out.push(p(key, if allowed.is_empty() { Msg::new("tools.weapons.check.bhKeyNone", "{{word}}: {{key}} isn't one of its settings (it has none).").arg("word", word).arg("key", k2).en() } else { Msg::new("tools.weapons.check.bhKey", "{{word}}: {{key}} isn't one of its settings ({{keys}}).").arg("word", word).arg("key", k2).arg("keys", allowed.join(", ")).en() }, false));
                         } else if (k2 == "proj" || (k2 == "to" && word == "mode")) && !names.contains(&v2.as_str()) {
-                            out.push(p(key, format!("{word}: there's no weapon named {v2} in this list."), true));
+                            out.push(p(key, Msg::new("tools.weapons.check.bhNoWeapon", "{{word}}: there's no weapon named {{name}} in this list.").arg("word", word).arg("name", v2).en(), true));
                         } else if k2 == "to" && word == "teleport" && !["proj", "hit", "aim"].contains(&v2.as_str()) {
-                            out.push(p(key, "teleport: to is proj, hit or aim.".into(), true));
+                            out.push(p(key, Msg::new("tools.weapons.check.teleportTo", "teleport: to is proj, hit or aim.").en(), true));
                         } else if k2 == "type" && !super::weapons::valid_name(v2) && !super::creaturepack::is_shared_name(v2) {
-                            out.push(p(key, "creature: type is a Creature Studio type's name.".into(), true));
+                            out.push(p(key, Msg::new("tools.weapons.check.creatureType", "creature: type is a Creature Studio type's name.").en(), true));
                         } else if k2 == "who" && word == "aura" && !["team", "enemy"].contains(&v2.to_ascii_lowercase().as_str()) {
-                            out.push(p(key, "aura: who is team or enemy.".into(), true));
+                            out.push(p(key, Msg::new("tools.weapons.check.auraWho", "aura: who is team or enemy.").en(), true));
                         }
                     }
                 }
                 if key == "on_use" || key == "on_pickup" {
                     if !items {
-                        out.push(p(key, "Only items use this trigger (set Kind to item).".into(), false));
+                        out.push(p(key, Msg::new("tools.weapons.check.itemTrigger", "Only items use this trigger (set Kind to item).").en(), false));
                     }
                 }
             }
@@ -390,7 +391,7 @@ pub fn schema() -> Value {
         "fxKeys": FX_KEYS,
         "triggers": TRIGGERS,
         "behaviors": BEHAVIORS.iter().map(|(k, keys)| json!({"behavior": k, "keys": keys})).collect::<Vec<_>>(),
-        "caps": {"fxShot": 6, "fxSecond": 60, "fxFrame": 48, "projPlayer": 24, "projServer": 128, "splitChildren": 8, "splitDepth": 3, "edictRoom": 64, "tracesFrame": 64, "perEvent": 4},
+        "caps": {"fxShot": 6, "fxSecond": 60, "fxFrame": 48, "projPlayer": 24, "projServer": 128, "splitChildren": 8, "splitDepth": 3, "edictRoom": 64, "tracesFrame": 192, "creaturesPlayer": 4, "creaturesServer": 16, "perEvent": 4},
     })
 }
 

@@ -355,7 +355,7 @@
     "offers_one": "{{count}} weapon",
     "offers_other": "{{count}} weapons",
     "noWeapons": "Make and save a weapon first.",
-    "how": "Players type /weapons to buy these.",
+    "how": "Players buy these with /weapons: the game's buy menu can't list new weapons.",
     "howFor": "How the mode offers {{name}}",
     "priceFor": "Price of {{name}} in this mode",
     "sideFor": "Who can have {{name}}",
@@ -407,7 +407,8 @@
     "modesLooking": "Looking at the modes…",
     "noFit": "{{list}} won't fit in {{mode}}: its list is full",
     "unread": "couldn't read {{mode}}'s list, so it stays as it is",
-    "failed": "That didn't work. Nothing was changed."
+    "failed": "That didn't work. Nothing was changed.",
+    "stillNamed": "{{list}} still name it there (they'd hand out nothing)"
   },
   "default": "default",
   "none": "None",
@@ -540,7 +541,7 @@
       "detonate": "sets off your waiting projectiles",
       "homing": "the projectile turns toward enemies",
       "shield": "blocks part of the damage from the front; deflect turns projectiles back",
-      "creature": "a Creature Studio type at the spot",
+      "creature": "a Creature Studio type at the spot (4 of yours out at a time, 16 on the server)",
       "charge": "hold fire to charge; the shot is stronger",
       "mode": "swaps to another weapon's settings (same base)",
       "mark": "glows so everyone sees them",
@@ -814,7 +815,7 @@
   "whichModel": "Which model",
   "where": {
     "title": "Which modes have {{name}}?",
-    "intro": "It's only in the modes you check. Players type /weapons to buy it.",
+    "intro": "It's only in the modes you check. Players buy it with /weapons: the game's buy menu can't list new weapons.",
     "saved": "{{name}} is in. It loads with the next map: players type /weapons to buy it.",
     "savedSpawn": "{{name}} is in. It loads with the next map, and players get it each spawn.",
     "savedOff": "{{name}} isn't in any mode now.",
@@ -836,5 +837,6 @@
     "advanced": "Advanced",
     "also": "Also set, in Advanced",
     "changed": "set"
-  }
+  },
+  "predictNote": "Online, a custom weapon's shots show a ping late: players' games can't predict them, so the server plays them. A Play host sees no wait."
 }

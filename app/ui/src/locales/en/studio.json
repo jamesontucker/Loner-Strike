@@ -401,7 +401,7 @@
     "detailsKind": "Details · {{kind}}",
     "weapons": {
       "title": "Custom weapons",
-      "help": "What this mode offers from Weapon Studio: to buy (say /weapons), given at every spawn, or off; an empty price or side keeps the weapon's own.",
+      "help": "What this mode offers from Weapon Studio: to buy (with /weapons: the game's buy menu can't list new weapons), given at every spawn, or off; an empty price or side keeps the weapon's own.",
       "how": "How the mode offers {{name}}",
       "buy": "To buy",
       "spawn": "Every spawn",

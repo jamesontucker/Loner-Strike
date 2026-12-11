@@ -13,7 +13,7 @@ import { ShowSection } from "./detail";
 import { pairNote } from "./pairs";
 import { safeWeapon } from "./safeWeapon";
 import { STOCK } from "./stock";
-import { tr, type Vars } from "../../../i18n";
+import { serverList, serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 export function Num({ value, onChange, min, max, step = 1, unit, label, sliderMax }: { value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; label: string; sliderMax?: number }) {
@@ -33,7 +33,7 @@ function Problems({ list }: { list: Problem[] }) {
     <ul className="cs-problems">
       {list.map((p, i) => (
         <li key={i} className={p.error ? "cs-error" : "cs-warning"}>
-          {p.text}
+          {serverText(p, "text")}
         </li>
       ))}
     </ul>
@@ -66,7 +66,7 @@ export function FileCheck({ path, slot, weapon }: { path: string; slot: string; 
       {r.custom && <span className="ws-badge custom">{tx("file.custom")}</span>}
       {r.problems.length > 0 && (
         <ul className="cs-problems">
-          {r.problems.map((t, i) => (
+          {serverList(r, "problems").map((t, i) => (
             <li key={i} className={r.ok ? "cs-warning" : "cs-error"}>
               {t}
             </li>
@@ -300,7 +300,15 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
         <Field name={tx("key.fire_mode")} note={tx(`note.mode.${w.fire_mode}`)} problems={p("fire_mode")}>
           <Segmented label={tx("key.fire_mode")} values={limits.fireModes.join(" ")} labels={words("mode", limits.fireModes)} current={w.fire_mode} onPick={(v) => set("fire_mode", v)} />
         </Field>
-        <Field name={tx("key.rate")} note={tx("note.rate", { rpm: Math.round(60 / ok.rate) })} problems={p("rate")}>
+        <Field
+          name={
+            <>
+              {tx("key.rate")} <Info text={tx("predictNote")} />
+            </>
+          }
+          note={tx("note.rate", { rpm: Math.round(60 / ok.rate) })}
+          problems={p("rate")}
+        >
           {num("rate", { step: 0.005, unit: tx("seconds"), sliderMax: 2 })}
         </Field>
         {w.fire_mode === "burst" && (
