@@ -2051,6 +2051,16 @@ stock sq_send(p, const Float:to[3], secs)
 }
 
 /* each second in the fight: bots on a route go stop to stop */
+/* a bot's route is over: its last stop's hold goal goes too (it kept the bot on a spot the zone had
+   left behind, or two last players apart for minutes), then it plays on as before */
+stock sq_off(p)
+{
+	g_sqOn[p] = false;
+	new line[48];
+	formatex(line, charsmax(line), "goal_clear %d 0", p);
+	ls_comp_bots_hint(line);
+}
+
 stock sq_tick()
 {
 	if (g_sqPlan < 0 || (g_phase != PH_PLAY && g_phase != PH_DROP))
@@ -2098,7 +2108,7 @@ stock sq_tick()
 			g_sqAt[p] = sq_next(p, g_sqAt[p], to);
 			if (g_sqAt[p] < 0)
 			{
-				g_sqOn[p] = false;
+				sq_off(p);
 				continue;
 			}
 			g_sqHere[p] = 0.0;
@@ -2131,7 +2141,7 @@ stock sq_tick()
 		g_sqAt[p] = sq_next(p, g_sqAt[p] + 1, to);
 		if (g_sqAt[p] < 0)
 		{
-			g_sqOn[p] = false;
+			sq_off(p);
 			continue;
 		}
 		g_sqHere[p] = 0.0;
