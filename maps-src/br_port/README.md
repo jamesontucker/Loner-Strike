@@ -1,0 +1,111 @@
+# br_port (source)
+
+A harbor town on a hill above its port, on a summer evening, built for Battle Royale (br_* maps start in Battle
+Royale through mappresets.ini). Our own layout; textures only from cs_dust.wad, cstrike.wad (CS 1.6) and
+halflife.wad, Half-Life's `dusk` sky, stock ambience sounds (waves, the ship's horn, chimes in the bell tower, wind,
+birds). Nothing to download for players beyond the map itself.
+
+## Hand edit: the edited file is the source (read this first)
+
+v1 is generated; the user hand-edits it in the Loner-Strike map editor (that is also what GameBanana's AI policy
+asks for: disclose that Claude made v1 and what a person changed by hand). **Once the map has been hand-edited, the
+edited file is the source of truth: never run `build_map.py` over it** (it writes `br_port.map` from scratch and
+would wipe every hand edit). There is no headless `.lsmap` export: open Tools > Map editor, Import `br_port.map`,
+then Save (the editor writes `br_port.lsmap`), and keep editing that. After an edit: compile Final in the editor,
+then the nav (`navgen.py`, below) and the overview, as br_valley does.
+
+| File | What |
+|---|---|
+| `build_map.py` | the generator (v1): tables at the top (water, pads, the headland, stepped streets, trenches, hatches, tunnels, places), then the terrain, the sea, the level below, the port, the ship, the towns, cover, mode data, light; the placement validator runs before anything is written |
+| `br_port.map` | its output (Valve 220); Tools > Map editor > Import |
+| `br_port.layers.json` | written by `build_map.py` for `navgen.py --check` and `sightlines.py`: the connectors (every stair, ladder, ramp, walkway, gangway), the ground the layers are measured from, the dry ground, the places below, the supply drops |
+| `preview.png` | the generator's own top-down (heights, water, tunnels in purple, spawns white, crates yellow, floor weapons orange, supply drops blue) |
+| `navgen.py` | the bots' nav from the .bsp in ~40 s (br_valley's, with the water: see below); `--check br_port.layers.json` runs the map's checks on the compiled hulls |
+| `radar_marks.py` | after the Radar maker: a yellow arrow over every stair trench and hatch (the ways down), nothing outside the play square |
+| `sightlines.py` | the share of point pairs 1.5-3k apart that see each other (eye 64, target 48, points every 256 on dry ground) |
+| `../../plugins/game/` | what ships: `maps/br_port.bsp/.nav/.res` (and the `.lsv` once a server has built it), `overviews/br_port.bmp/.txt` |
+
+Rebuild (v1 only, before the hand edit): `python3 build_map.py` (with `LS_WADTEX=<file of "wad name w h" lines>` it
+also checks every texture is in the three WADs), compile in the map editor (Normal, then Final), then
+`python3 navgen.py <game>/cstrike/maps/br_port.bsp <game>/cstrike/maps/br_port.nav --check br_port.layers.json`, load
+the map once so the bots build their knowledge (.lsv), redo the overview (Radar maker; it writes the .res too), then
+`python3 radar_marks.py <game>/cstrike/overviews/br_port.bmp`.
+
+## Size and height
+
+GoldSrc sends every position as +/-4096 (docs/notes/BRmap.md), so the playable square is 7168 x 7168
+(-3584..3584), as br_valley. The sea runs along the south (south of y -1792) and the east (east of x 2304, south of
+the headland); the town climbs north from the quays (z 0) to the lower town (48), two terraces (128, 192), the church
+square (240) and the fort ruins on the north-west hill (304). The water's surface is at -64 and the sea floor at
+-320: the harbor is deep water you swim in, and every quay stands 64 over it, so you can't climb out but by a ladder.
+The level below is at -320 (-384 in the cistern), under the BR plugin's -250 line ("below"). Behind the play edge:
+hills on the west and north, the open sea on the south and east, a clip wall at the edge and fog over it (env_fog).
+
+## Layout (north up)
+
+**The port (z 0, the south).**
+- **The main quay and the cargo ship.** The ship (2688 long, beam 512) lies along the quay's edge, its bow west. Two
+  gangways (stairs along the quay up to a landing, a plank over the gap) onto the main deck (96). Three hatchways
+  (coamings 48 high) look down into the holds (z -288); each hold has a ladder up through a scuttle, and the
+  companionway stair goes down into the third hold. The holds, the engine room and the strongroom (tier 5, two
+  doors off the engine room) are one space below with doorways in the bulkheads. The deck house aft has three decks
+  (stairs inside), the bridge on top (tier 4) and the flying bridge (480, a sniper rifle, a ladder down the back).
+  Two pilot ladders come up the seaward side out of the water.
+- **The container yard (south-west).** Rows of containers 1-3 high (96 each) touching end to end; a ladder up every
+  one that stands higher than the one before it; you drop off the 2-high tops (192), the 3-high ones have their
+  ladder and a drop onto the next.
+- **Two gantry cranes.** Legs on rails along the apron, a machinery deck over the portal at 448 with the cab on it
+  (tier 4 in each), the boom out over the ship to its far side; a switchback stair up the east side and a ladder up
+  the pylon under the north end (two ways down).
+- **Warehouses** along the quay (two floors, a roof with stairs inside and a ladder outside), a skybridge between the
+  two either side of the canal at their roofs (320); their cellars below.
+- **The old dock canal** (256 wide, deep water) between the west and east quays: a steel swing bridge on its pivot
+  pier and a stone footbridge across it, and the walk round its head.
+- **The fishing harbor (south-east):** a basin with two jetties (a boat by each), the fish market's open hall, a net
+  shed; the **breakwater** down the basin's east side and an arm west at its end with a beacon on the tip.
+- Ladders out of the water about every 576 along every quay wall, on the jetties' ends, the mole and the ship
+  (`navgen.py --check` walks the sea floor, so a swimmer who can't reach a ladder is a trap).
+
+**The lower town (z 48).** The market square (stalls under awnings, a fountain), the harbor office (three floors and
+a roof), houses round it (the market's south side open to the port), the customs house (two floors; the vault below), an inn and a house on the east side; the
+rail yard to the west (z 48): three sidings with box cars (a ladder up each) and flat cars with crates, the signal
+box, the line going off west into a boarded tunnel in the hills. A stepped street up to the hill town.
+
+**The hill town.** The first terrace (128): houses of two and three floors with roofs you reach by stairs and come
+down by ladders; the second terrace (192): a row of low houses; the church square (240): the church and its **bell
+tower** (a switchback stair inside up to the belfry at 448 over the square, tier 4 and a sniper rifle, a ladder down
+its north face). Stepped streets between the terraces. **The fort ruins** on the north-west hill (304): broken walls
+(176 at most) round a yard, two gates, the keep (two floors and a roof). **The quarry path** on the north-east hill:
+cut stone blocks, the hoist's platform (two ladders), a shed.
+
+**The headland (east, z 256):** a raised flat with cliffs to the sea, the road up its west side, **the lighthouse**
+(a switchback stair inside up to the gallery at 448 over the headland, tier 4 and a sniper rifle, the lantern room,
+a ladder down its west face) and the keeper's cottage.
+
+**Below (z -320).** The warehouse cellars (west and east, joined round the canal's head), the market's **cistern**
+(columns, a water channel, steps up), the old town's **sewer** (a channel down its middle), the **customs vault**
+(tier 5: one grate-floored way in from the sewer, you hear it; a ladder up its west wall to a crawl and a drop into
+the cistern is its way out, nobody comes in by it), the **storm culvert** from the container yard north under the rail
+yard to the **old reservoir** under the first terrace, the **smugglers' tunnel** from the east cellars to the **sea
+caves** under the lighthouse (their mouth opens into the sea under the water), and the **ship's holds**. Ways down:
+six stair trenches under roofed housings (the container yard, between the west and between the east warehouses, the
+market square, the first terrace, the headland) plus the ship's companionway, and six ladder hatches under kiosks and
+sheds; daylight down every shaft, an EXIT sign at each foot, a band painted in the place's color along the tunnels.
+
+## Mode data (gm_components)
+
+28 respawn points spread over the dry ground (under the plugin's "high" line); `br_drop` landing spots tagged by
+layer: the 28 `surface` ones, one by each stair trench's top and one on the ship's deck by the companionway
+`below`, and `high` ones on the ship's flying bridge, both cranes' booms, the harbor office's roof, the first
+terrace's tall house, the fort's keep and the lighthouse's gallery (each 272+ over the ground beside it and over the
+plugin's line: the crates' median height + 200), each with a gun beside it; 32 game spawns spread; crates and floor
+weapons weighted by risk: tier 3 and SMGs below, tier 5 and rifles only in the customs vault and the ship's strongroom,
+tier 4 at the contested high places (the ship's bridge, the bell tower, the crane cabs, the lighthouse) and the
+customs house, tier 1-2 and pistols/SMGs on the surface; a gun within a 10-second run of every landing spot; 8
+supply drop spots on open, dry ground; the safe zone (radius 5100, at z 1536: the shrinker tests open air over it)
+and br_valley's six-stage shrinker.
+
+## Brush budget
+
+Stair steps are shown and solid to bullets but not to movement (`zhlt_noclip`), with one CLIP ramp over each
+flight; props, railings and the ship's fittings are func_detail; faces under the ground are NULL.

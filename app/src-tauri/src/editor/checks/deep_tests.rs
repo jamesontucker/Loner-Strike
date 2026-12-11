@@ -364,7 +364,7 @@ const KNOWN: &[(&str, &str, usize)] = &[
 #[test]
 fn our_maps_pass() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../maps-src");
-    for name in ["ls_outpost", "br_valley"] {
+    for name in ["ls_outpost", "br_valley", "br_port"] {
         let p = root.join(name).join(format!("{name}.map"));
         let Ok(text) = std::fs::read_to_string(&p) else { continue };
         let d = crate::editor::mapfile::read_map(&text).unwrap();
@@ -423,7 +423,7 @@ fn a_hammer_import_runs_fast() {
 #[ignore]
 fn heavy_view_numbers() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../maps-src");
-    for name in ["ls_outpost", "br_valley"] {
+    for name in ["ls_outpost", "br_valley", "br_port"] {
         let Ok(text) = std::fs::read_to_string(root.join(name).join(format!("{name}.map"))) else { continue };
         let d = crate::editor::mapfile::read_map(&text).unwrap();
         let sc = scan::Scan::new(&d);
