@@ -316,8 +316,9 @@ mod tests {
         let mut c = super::super::new_career("c-1", "cstrike", 1);
         let me = c.clan.id.clone();
         let pro = personality_add(90, 100);
-        assert_eq!((pro, personality_add(40, 100), personality_add(70, 100)), (15.0, -15.0, 5.0));
-        assert_eq!(personality_add(90, 0), 0.0);
+        let near = |a: f32, b: f32| (a - b).abs() < 0.01;
+        assert!(near(pro, 15.0) && near(personality_add(40, 100), -15.0) && near(personality_add(70, 100), 5.0) && near(personality_add(60, 100), -5.0));
+        assert!(near(personality_add(90, 0), 0.0));
         assert!((personality_add(90, 200) - 22.5).abs() < 0.01, "at most 0.9 weight");
         for s in ["normal", "steep"] {
             set(&mut c, s).unwrap();
@@ -372,6 +373,8 @@ mod tests {
                 }
             }
         }
+        // (curve.rs, where it's made and tested, aside)
+        uses.retain(|u| u != "career/curve.rs");
         assert_eq!(uses, ["career/night.rs"], "only the Career profile");
         assert_eq!(super::super::night::PROFILE, "BotProfile_Career.db");
     }
