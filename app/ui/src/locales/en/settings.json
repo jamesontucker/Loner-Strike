@@ -227,5 +227,122 @@
     "away": "Servers on other machines aren't touched and keep running: {{servers}}. To take one down too, delete it in Servers first.",
     "sure": "I understand this can't be undone",
     "cancel": "Cancel"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career moments on this computer's desktop: match nights, messages, offers. Click one to open its page.",
+    "saving": "Saving…",
+    "loading": "Loading notifications…",
+    "master": "Career notifications",
+    "masterNote": "The switch for all of them. Off, Career never pops up.",
+    "what": "What notifies",
+    "whatNote": "The defaults follow your career's Living world ({{preset}}). Switch any of them yourself.",
+    "presets": {
+      "focused": "Focused",
+      "standard": "Standard",
+      "full": "Full"
+    },
+    "reset": "Back to the defaults",
+    "changed": "changed",
+    "kinds": {
+      "night": {
+        "name": "Match nights",
+        "note": "Real time: 30 minutes before a match night, and when it starts."
+      },
+      "sim": {
+        "name": "Simulated nights finished",
+        "note": "When your bots finish a night you skipped, with the score."
+      },
+      "message": {
+        "name": "Locker room messages",
+        "note": "A teammate or the clan channel wants an answer."
+      },
+      "scrim": {
+        "name": "Scrim requests",
+        "note": "A clan asks for this week's scrim."
+      },
+      "transfer": {
+        "name": "Poaching and transfer offers",
+        "note": "Another clan wants one of your players."
+      },
+      "results": {
+        "name": "League results",
+        "note": "The league's other matches, played while you were away."
+      },
+      "taunt": {
+        "name": "Rival trash talk",
+        "note": "A rival talking trash in #find-a-scrim."
+      },
+      "cup": {
+        "name": "Cup invites",
+        "note": "A weekend cup to join or let go."
+      },
+      "worlds": {
+        "name": "World Finals qualification",
+        "note": "Your clan made it to the World Finals LAN."
+      },
+      "milestone": {
+        "name": "Trophies and awards",
+        "note": "A trophy, a title, an engraved gun or a clutch decal."
+      }
+    },
+    "idle": "Own pace: a nudge when your next night waits",
+    "idleNote": "One gentle \"your next night is ready\" after three days without playing. Never more than once a night.",
+    "how": "How they arrive",
+    "background": "Only when Loner-Strike is in the background",
+    "backgroundNote": "What you're already looking at in the app never pops up.",
+    "batch": "Group them",
+    "batchNote": "Several at once arrive as one: \"3 new messages in #basement-heroes\".",
+    "quiet": "Quiet hours",
+    "quietNote": "Nothing pops up in these hours. What came in arrives together afterward.",
+    "from": "From",
+    "to": "To",
+    "inGame": "Never while you're in the game: they wait until you're out of it.",
+    "keep": {
+      "tray": {
+        "title": "Keep Loner-Strike running in the tray while a Real time career is active",
+        "note": "Off unless you turn it on. Closing the window then hides it instead of quitting, so Real time reminders still come. It never starts with your computer and never runs after you quit: the tray icon shows your next night and has Quit."
+      },
+      "menuBar": {
+        "title": "Keep Loner-Strike running in the menu bar while a Real time career is active",
+        "note": "Off unless you turn it on. Closing the window then hides it instead of quitting, so Real time reminders still come. It never starts with your Mac and never runs after you quit: the menu bar icon shows your next night and has Quit."
+      },
+      "unavailable": "This computer can't show a tray icon (it needs the AppIndicator library, libayatana-appindicator3), so closing the window still quits."
+    },
+    "permission": {
+      "askTitle": "macOS will ask first",
+      "ask": "macOS asks once whether Loner-Strike may show notifications.",
+      "allow": "Allow notifications",
+      "asking": "Asking macOS…",
+      "deniedTitle": "macOS is blocking Loner-Strike's notifications",
+      "denied": "Turn them on in System Settings › Notifications › Loner-Strike.",
+      "openSettings": "Open System Settings",
+      "opening": "Opening…"
+    },
+    "test": {
+      "title": "Try one",
+      "send": "Send a test notification",
+      "sending": "Sending…",
+      "sent": "Sent. Look at the corner of your screen."
+    },
+    "click": {
+      "windows": "Click a notification to open its page, on screen or later in the notification center.",
+      "mac": "Click a notification, in the banner or in Notification Center, to open its page.",
+      "linux": "Click a notification to open its page, also from the notification list while Loner-Strike runs (on desktops whose notifications take clicks: GNOME, KDE and most others)."
+    },
+    "summary": "Notifications: {{on}} of {{all}} kinds on.",
+    "summaryOff": "Notifications are off.",
+    "open": "Notification settings"
+  },
+  "reminders": {
+    "title": "Reminders",
+    "upNext": "Up next",
+    "next": "{{kind}} vs {{vs}} on {{map}}",
+    "nextAt": "{{when}}: {{kind}} vs {{vs}} on {{map}}",
+    "kinds": {
+      "match": "Match night",
+      "scrim": "Scrim",
+      "cup": "Cup round"
+    }
   }
 }

@@ -15,6 +15,7 @@ import { serverText, tr, Trans, useT, fmtFixed, gameDraws, isPseudo, LANGUAGES, 
 import { DocsLink } from "./DocsLink";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { askBeforeQuit } from "../QuitGuard"; // 1.2
+import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
@@ -87,9 +88,10 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const setupRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLElement>(null);
   const phoneRef = useRef<HTMLElement>(null);
+  const notifyRef = useRef<HTMLElement>(null);
   const [lit, setLit] = useState<string | null>(null);
   useEffect(() => {
-    const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : focus === "overlay" ? overlayRef : focus === "phone" ? phoneRef : null;
+    const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : focus === "overlay" ? overlayRef : focus === "phone" ? phoneRef : focus === "notifications" ? notifyRef : null;
     if (!ref) return;
     useNav.getState().clearFocus();
     ref.current?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -273,6 +275,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     ["updates", t("updates.title")],
     ["overlay", t("overlay.title"), true],
     ["phone", t("phone.title")],
+    ["notifications", t("notifications.title")],
     ["game", t("game.title")],
     ["setup", t("setup.title")],
   ];
@@ -362,7 +365,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         </div>
       </section>
 
-      <section>
+      <section ref={notifyRef} className={litClass("notifications")} id="settings-notifications">
         <SectionHead docs="notifications" title={t("notifications.title")} note={t("notifications.note")} />
         <div className="panel settings-list">
           <div className="row between setting-line toggle">
@@ -373,6 +376,8 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
             <Switch on={!!prefs?.notify_joins} label={t("notifications.joinsLabel")} disabled={!prefs || busy("app:pref:notify_joins")} onChange={(v) => setPref({ notify_joins: v })} />
           </div>
         </div>
+        {/* Career's (2.0): its own part, so Settings' sections can show it alone */}
+        <CareerNotifySettings />
       </section>
 
       <section ref={gameRef} className={litClass("game")}>

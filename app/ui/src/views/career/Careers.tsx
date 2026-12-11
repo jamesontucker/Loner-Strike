@@ -2,7 +2,7 @@
 // career, your other careers with Open and More, New career, import a career file, the Hall of
 // Fame and graveyard with a memorial. With no career yet: the first-time hero and Quick start.
 import { useEffect, useState } from "react";
-import { getJson, postJson, useActions } from "../../api";
+import { getJson, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
 import { fmtDate, fmtFixed, Trans, useT, type T } from "../../i18n";
 import { Menu } from "../../menu";
 import { BusyButton, useConfirm, useToast } from "../../ui";
@@ -12,6 +12,7 @@ import { Portrait } from "./models";
 import { FilePick, saveFile, type Tab } from "./parts";
 import { failed, type Fail, type Memorial, type Moment, type Summary, type View } from "./types";
 import "./rooms.css";
+import CareerReminders from "../notify/CareerReminders";
 
 type HallEntry = Memorial & { clan?: string; career?: string };
 
@@ -100,6 +101,8 @@ export default function Careers({ list, current, view, open, create, quick, star
           <BusyButton className="btn primary rooms-go" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
         </div>
       </header>
+      {/* the phone: the computer's Career notifications and the next nights */}
+      {!ON_THIS_COMPUTER && <CareerReminders />}
       <ContinueCard s={cur} view={view?.career.id === cur.id ? view : null} open={open} reload={reload} onDeleted={onDeleted} setView={setView} />
       {rest.length > 0 && (
         <>

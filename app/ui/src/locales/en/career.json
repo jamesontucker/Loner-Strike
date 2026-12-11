@@ -3185,7 +3185,8 @@
       "lengthNoteShort": "Picked at the start. Short seasons can turn into normal ones between two seasons, never back.",
       "lengthNoteWait": "Picked at the start. When this season is over, short seasons can turn into normal ones (never back).",
       "lengthNote": "Picked at the start and kept for the whole career.",
-      "wasShort": "Short seasons until {{season}} {{year}}"
+      "wasShort": "Short seasons until {{season}} {{year}}",
+      "notifyTitle": "Notifications"
     }
   },
   "team2": {

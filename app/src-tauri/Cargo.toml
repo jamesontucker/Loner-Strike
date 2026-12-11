@@ -12,7 +12,7 @@ tauri-build = { version = "2", features = [] }
 flate2 = "1"
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-updater = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-process = "2"
@@ -76,13 +76,16 @@ winreg = "0.52"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_Storage_FileSystem", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Time"] }
 # share/native.rs: the Windows Share window for a card (the same windows crate tauri uses)
 windows-collections = "0.3"
-windows = { version = "0.62", features = ["ApplicationModel_DataTransfer", "Foundation", "Foundation_Collections", "Storage", "Storage_Streams", "Win32_Foundation", "Win32_UI_Shell"] }
+windows = { version = "0.62", features = ["ApplicationModel_DataTransfer", "Data_Xml_Dom", "Foundation", "Foundation_Collections", "Storage", "Storage_Streams", "UI_Notifications", "Win32_Foundation", "Win32_UI_Shell"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # share/native.rs: the macOS share sheet for a card (the objc2 crates tauri uses)
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", features = ["NSArray", "NSGeometry", "NSString", "NSURL"] }
 objc2-app-kit = { version = "0.3", features = ["NSResponder", "NSSharingService", "NSView"] }
+# notifyperm.rs: asking macOS for permission to notify (Career notifications)
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "bitflags", "UNUserNotificationCenter", "UNNotificationSettings"] }
+block2 = "0.6"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }

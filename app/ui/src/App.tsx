@@ -248,12 +248,15 @@ function Shell() {
   // P5: loner-strike:// links (the website's Open in Loner-Strike): the app keeps a checked link
   // until the page asks for it, here when the page loads and whenever the app nudges ("ls-open").
   // Only a Community creation's page ("community:mod:<id>"), checked again here; installing
-  // stays behind Try it and its confirm.
+  // stays behind Try it and its confirm. A clicked Career notification hands its page the same
+  // way ("career:<id>:<page>[:<night or channel>]").
   useEffect(() => {
     const take = async () => {
       const r = await postJsonAt<{ open?: string | null }>("/api/app/deep-link", {}, null).catch(() => null);
       const to = r?.open;
       if (typeof to === "string" && /^community:(mod|spray):[1-9][0-9]{0,11}$/.test(to)) useNav.getState().go("tools", to);
+      // 2.0: a Career notification clicked (careernotify.rs): its page (the night, the message, the offer)
+      else if (typeof to === "string" && /^career:([a-z0-9-]{1,40}:[a-z-]{2,20}(:[A-Za-z0-9#_-]{1,40})?)?$/.test(to)) useNav.getState().go("career", to);
     };
     void take();
     window.addEventListener("ls-open", take);

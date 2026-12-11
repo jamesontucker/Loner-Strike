@@ -15,6 +15,8 @@ import { FilePick, MakePlayer, REGIONS, TAG_STYLES, weekday, type NewClan, type 
 import "./rooms.css";
 import CustomWorld from "./more/CustomWorld";
 import { DEFAULT_CHOICES, estimate, estimateLine, hoursText, realLine, type LengthChoices } from "./length";
+import { KeepRunning, useNotify } from "../notify/NotifySettings";
+import { ON_THIS_COMPUTER } from "../../api";
 
 /** a division's level range for new clans (ladder.rs level) */
 const BASE: Record<string, [number, number]> = { open: [50, 66], main: [58, 70], premier: [64, 76], invite: [70, 82] };
@@ -289,6 +291,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                 </div>
                 <p className="rooms-small rooms-dim"><Trans t={t} k="rooms.newc.nightsReal" vars={{ nights: nightList, time: timeLabel(time) }} components={{ 0: <Term k="scrim" /> }} /></p>
                 {!paceOk && <p className="career-warn rooms-small">{t("clock.pickNights")}</p>}
+                {ON_THIS_COMPUTER && <RealTimeKeep />}
               </>
             ) : (
               <p className="rooms-small rooms-dim rooms-note">{t("rooms.newc.nightsOwn")}</p>
@@ -459,6 +462,17 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
         <span className="rooms-small"><b>{name}</b> · {t("rooms.newc.springYear", { year: startYear })} · {t(`fate.levels.${level}.name`)} · {t(`rooms.careers.badges.${pace === "realtime" ? "realtime" : "own"}`)}</span>
         <BusyButton className="btn primary rooms-go" busy={busy} label={t("rooms.newc.startCareer")} busyLabel={t("first.starting")} disabled={!ready} onClick={go} />
       </div>
+    </div>
+  );
+}
+
+/** Real time's setup: keep the app running in the tray so its reminders come with the window
+ *  closed (Settings › Notifications' switch; off unless chosen, never at login) */
+function RealTimeKeep() {
+  const info = useNotify().data;
+  return (
+    <div className="notify-rt-keep">
+      <KeepRunning info={info} compact />
     </div>
   );
 }

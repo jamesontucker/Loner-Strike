@@ -7,6 +7,7 @@ import { Trans, useT } from "../../i18n";
 import { BusyButton, useConfirm, useToast } from "../../ui";
 import { diskSize } from "./Careers";
 import { FilePick } from "./parts";
+import { CareerNotifyLine } from "../notify/NotifySettings";
 import { failed, type Fail, type Summary, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
@@ -223,6 +224,12 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
           <p className="rooms-small rooms-dim">{len.length === "short" ? t(len.toNormal ? "rooms.settings.lengthNoteShort" : "rooms.settings.lengthNoteWait") : t("rooms.settings.lengthNote")}</p>
         </div>
       )}
+      {/* the whole app's notification settings live in Settings › Notifications: a line and a link
+          here, and the tray switch on Real time (the same setting) */}
+      <div className="rooms-this-row">
+        <span className="rooms-lab">{t("rooms.settings.notifyTitle")}</span>
+        <CareerNotifyLine realtime={realtime && live} />
+      </div>
       {c.league && (
         <div className="rooms-this-row">
           <span className="rooms-lab">{t("rooms.settings.rivalsTitle")}</span>

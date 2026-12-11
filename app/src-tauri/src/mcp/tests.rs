@@ -2291,6 +2291,8 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         ("/api/career/:id/feel", "/api/career"),
         ("/api/app/overlay", "/api/app/overlay"),
         ("/api/app/overlay/settings", "/api/app/overlay"),
+        ("/api/app/notifications", "/api/app/notifications"),
+        ("/api/app/notifications/test", "/api/app/notifications"),
         ("/api/app/saved-settings", "/api/app/saved-settings"),
         ("/api/tools/skins/send", "/api/tools/skins"),
         ("/api/tools/community/publish-skin/:id", "/api/tools/community/publish-skin"),
