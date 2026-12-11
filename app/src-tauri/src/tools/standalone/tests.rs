@@ -236,3 +236,51 @@ fn standalone_export_real() {
         }
     }
 }
+
+/// Puts the Studios' examples into a game folder (as the Studios save them) for
+/// `standalone_export_real`: the Plasma launcher weapon (launcher, with its own fire sound), the
+/// Scout class, a creature type made from the built-in runner (its own model), King of the Hill
+/// with German and Russian text, and a small language test mode (lsx_langtest).
+/// `LS_EXPORT_GAME=<game folder> LS_EXPORT_GRAPHS=<graphs> cargo test standalone_fixture -- --ignored`
+#[test]
+#[ignore]
+fn standalone_fixture() {
+    let g = PathBuf::from(std::env::var("LS_EXPORT_GAME").unwrap());
+    let graphs = PathBuf::from(std::env::var("LS_EXPORT_GRAPHS").unwrap());
+    std::fs::create_dir_all(&graphs).unwrap();
+    let mut w = super::super::weapons::templates().into_iter().find(|w| w.name == "launcher").unwrap();
+    w.snd_fire = "lsw/launcher_fire.wav".into();
+    assert!(g.join("sound/lsw/launcher_fire.wav").is_file(), "the fixture's fire sound");
+    put(&g, super::super::weapons::FILE_REL, super::super::weapons::write("", &[w.clone()]).as_bytes());
+    put(&g, "sprites/weapon_lsw_launcher.txt", super::super::weapons::hud_txt(&w, None).as_bytes());
+    let c = super::super::classes::templates().into_iter().find(|c| c.name == "scout").unwrap();
+    put(&g, super::super::classes::FILE_REL, super::super::classes::write("", &[c]).as_bytes());
+    assert!(g.join("models/lsc/runner_x.mdl").is_file(), "the fixture's creature model");
+    put(&g, super::super::creatures::FILE_REL, b"[runner_x]\nbase = runner\nname = Runner X\nmodel = models/lsc/runner_x.mdl\nhp = 80\n");
+    // King of the Hill (the Studio's example), its texts in German and Russian
+    let mut koth: Value = serde_json::from_str(include_str!("../../../../ui/src/views/tools/studio/templates/king-of-the-hill.graph.json")).unwrap();
+    koth["translations"] = json!({
+        "de": {"This map has no hill. Add a Hill marker in the map editor.": "Diese Karte hat keinen Hügel. Setz im Karteneditor einen Hügel-Marker.", "The hill has a new king!": "Der Hügel hat einen neuen König!", "King of the Hill! The round is won.": "König des Hügels! Die Runde ist gewonnen."},
+        "ru": {"This map has no hill. Add a Hill marker in the map editor.": "На этой карте нет холма. Поставь маркер холма в редакторе карт.", "The hill has a new king!": "У холма новый король!"}
+    });
+    put(&graphs, "king_of_the_hill.graph.json", serde_json::to_string_pretty(&koth).unwrap().as_bytes());
+    // the language test: team chat each round, the T line in German and Russian, the CT line only in German
+    let lt = json!({
+        "schema": "loner-strike/graph", "version": 3,
+        "mode": {"id": "lsx_langtest", "name": "Language test", "description": "Team chat in each player's language"},
+        "nodes": [
+            {"id": "e", "type": "event.round_started", "pos": {"x": 0, "y": 0}, "params": {}},
+            {"id": "t", "type": "msg.team_chat", "pos": {"x": 300, "y": 0}, "params": {"team": "t", "text": "Hold the bombsite"}},
+            {"id": "c", "type": "msg.team_chat", "pos": {"x": 600, "y": 0}, "params": {"team": "ct", "text": "Retake the bombsite"}},
+            {"id": "a", "type": "msg.chat", "pos": {"x": 900, "y": 0}, "params": {"text": "Round on"}}
+        ],
+        "edges": [
+            {"id": "w1", "from": {"node": "e", "pin": "then"}, "to": {"node": "t", "pin": "exec"}},
+            {"id": "w2", "from": {"node": "t", "pin": "then"}, "to": {"node": "c", "pin": "exec"}},
+            {"id": "w3", "from": {"node": "c", "pin": "then"}, "to": {"node": "a", "pin": "exec"}}
+        ],
+        "translations": {"de": {"Hold the bombsite": "Haltet den Bombenplatz", "Retake the bombsite": "Holt den Bombenplatz zurück", "Round on": "Runde läuft"}, "ru": {"Hold the bombsite": "Держите точку", "Round on": "Раунд пошёл"}}
+    });
+    put(&graphs, "lsx_langtest.graph.json", serde_json::to_string_pretty(&lt).unwrap().as_bytes());
+    println!("fixture in {} and {}", g.display(), graphs.display());
+}
