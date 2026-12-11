@@ -2948,7 +2948,12 @@ fn left_running(e: &Entry) -> bool {
 pub(crate) fn launch_args(e: &Entry) -> Vec<String> {
     let mut a: Vec<String> = vec!["-console".into(), "-game".into(), e.game.clone(), "-port".into(), e.port.to_string(), "-condebug".into()];
     if e.visibility != "listed" {
-        a.push("-nomaster".into()); // no heartbeats to Steam's server list
+        // no heartbeats to Steam's server list. LAN too: sv_lan 1 alone doesn't keep a server
+        // off it (Steam's library still registers it, name, map and players; seen 2026-12-11
+        // with ISteamApps/GetServersAtAddress). Steam's library then answers no server queries;
+        // our ReHLDS (ls11 on) answers them itself, so the LAN browser, favorites, history and
+        // the status tools still see the server (sv_ls_queries)
+        a.push("-nomaster".into());
     }
     let map = if safe_start_map(&e.map) { e.map.clone() } else { default_map() };
     a.extend([
