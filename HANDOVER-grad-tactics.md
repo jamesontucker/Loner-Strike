@@ -36,6 +36,7 @@ mode-tactics or playbook agents; their changes merge cleanly on top (see "For th
 - 04a9559c6 Rust: versions, safety net, empty-file rule, shared/add counts, Msg everywhere, MCP throw edits + descriptions
 - bfe3fd460 MCP consent question hardening (finding 18)
 - 86a3d7358 Page: findings 6-16, History, site docs paragraph on limits
+- 973b251a8 Duplicate throw ids kept apart; 69dce9953 its compile fix
 - (this file)
 
 ## Tests
@@ -59,3 +60,7 @@ mode-tactics or playbook agents; their changes merge cleanly on top (see "For th
 ## Needs a person (lines for NEEDS-A-PERSON.md)
 - Tactics: on de_dust2, make a plan from "Split", Play plan, Save, then play a round with bots: they run it (and saying its name calls it).
 - Tactics: on de_nuke (no place names), open a plan: stops read "Near A site"/"Unnamed place" and the Callouts link works.
+
+## Results
+- Playwright tactics (tactics.spec.ts + tactics-limits.spec.ts, 3 sizes): 60/60 passed.
+- PC cargo at 69dce9953 (`tactics`, MCP coverage tests, i18n): 21 passed, 0 failed (RESULT 0). The run of d20485439 hadn't compiled (closure lifetime at format.rs:213); 69dce9953 fixes it.
