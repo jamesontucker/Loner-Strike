@@ -239,7 +239,7 @@ async fn send(st: &crate::server::Shared, r: Request<Body>) -> (u16, Value) {
 async fn the_link_lets_a_clanmate_do_only_what_co_op_allows() {
     let st = state();
     let v = crate::control::VERSION;
-    let c = career("c-coop-e2e");
+    let c = career(&format!("c-coop-e2e-{}", crate::control::random_hex(3)));
     crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
     let secret = link::test_invite(&c.id);
     // a wrong invite, then the right one (works once)
@@ -284,7 +284,7 @@ async fn the_link_lets_a_clanmate_do_only_what_co_op_allows() {
 async fn a_friends_app_joins_over_pinned_tls() {
     let st = state();
     let port = crate::control::test_serve(st.clone(), 0).await.unwrap();
-    let c = career("c-coop-tls");
+    let c = career(&format!("c-coop-tls-{}", crate::control::random_hex(3)));
     crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
     crate::control::test_share_addresses(vec![format!("127.0.0.1:{port}")]);
     let (_, text) = link::invite(&c.id, "Basement Heroes", "cstrike", "Gizmo").unwrap();
