@@ -125,7 +125,7 @@ const NOT_OWNER: &str = "not the owner's Loner-Strike";
 
 /// Whether a failed request reached an app whose certificate isn't the one the invite
 /// carried (the owner reinstalled, or the address is someone else's now): not "unreachable"
-fn not_owner(e: &reqwest::Error) -> bool {
+pub(crate) fn not_owner(e: &reqwest::Error) -> bool {
     let mut err: Option<&(dyn std::error::Error + 'static)> = Some(e);
     while let Some(x) = err {
         if x.to_string().contains(NOT_OWNER) {
@@ -171,7 +171,7 @@ fn tunnel_client() -> Result<reqwest::blocking::Client, String> {
 }
 
 /// The base URL and client for one of the owner's addresses.
-fn endpoint(address: &str, port: u16, fingerprint: &str) -> Result<(String, reqwest::blocking::Client), String> {
+pub(crate) fn endpoint(address: &str, port: u16, fingerprint: &str) -> Result<(String, reqwest::blocking::Client), String> {
     // only a host and maybe a port: an invite is pasted text, and anything more (a path, a
     // query, a user@) would send the request somewhere other than the owner's app
     let bare = address.strip_prefix("https://").unwrap_or(address).trim_end_matches('/');

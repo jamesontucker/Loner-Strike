@@ -40,7 +40,7 @@ export type Line = { name: string; id: string; bot: number; k: number; d: number
 export type Round = { w: number; side: string; why: string; clutch: string; vs: number; buy?: [number, number]; you?: [number, string] | null; plans?: string[]; rec?: number[] };
 export type Kill = { round: number; t: number; by: string; of: string; at: [number, number, number]; fell: [number, number, number]; hs: boolean; gun: string };
 export type Note = { kind: "keep" | "cost" | "try"; key: string; args: Record<string, unknown>; rounds: number[]; replay: [string, number] | null };
-export type Outcome = { score: [number, number]; rounds: number; overtime: boolean; map: string; date: string; teams: [Line[], Line[]]; log: Round[]; kills?: Kill[]; how?: "play" | "watch" | "skip" | "quick" | "forfeit" | "noshow" | ""; resumed_at?: number; coach?: Note[]; recording?: string | null; calls?: [number, number, number] };
+export type Outcome = { score: [number, number]; rounds: number; overtime: boolean; map: string; date: string; teams: [Line[], Line[]]; log: Round[]; kills?: Kill[]; how?: "play" | "watch" | "skip" | "quick" | "forfeit" | "noshow" | "coop" | ""; resumed_at?: number; coach?: Note[]; recording?: string | null; calls?: [number, number, number] };
 /** One stop of a night, judged by the app (career/crash.rs): a crash never counts as leaving, an
  *  unknown one gets the benefit of the doubt once a night */
 export type Stop = { at: number; kind: "crash" | "quit" | "unknown"; reason: string; counts: boolean; lenient?: boolean; forfeit?: boolean; from_round: number | null; rounds?: number | null; server?: boolean; text: string; evidence?: Record<string, unknown> };

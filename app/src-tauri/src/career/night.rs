@@ -31,7 +31,8 @@ pub fn match_id(c: &Career, n: &Night) -> String {
 
 /// Whether you're one of the five tonight (Play); watching or skipping, you aren't
 pub fn you_play(n: &Night) -> bool {
-    n.how.is_empty() || n.how == "play"
+    // (a co-op night: the host plays too, unless he's the coach and watches: coop/nights.rs)
+    n.how.is_empty() || n.how == "play" || (n.how == "coop" && n.extra.get("watch").is_none())
 }
 
 /// Tonight's players: your clan's bots (not the bench; you take a place, or when you watch or
@@ -222,11 +223,13 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         format!("hostname={}", server_title(c, n).chars().filter(|ch| !matches!(ch, '"' | ';' | '\\' | '\r' | '\n') && !ch.is_control()).take(60).collect::<String>()),
         format!("team0={}", safe_name(&c.clan.name)),
         format!("team1={}", safe_name(&c.clan_name(&n.vs))),
-        format!("bots0={}", names(&home)),
+        // (co-op: tonight's people aren't bots; their own lines say who they are: coop/mod.rs)
+        format!("bots0={}", names(&super::coop::without_people(c, n, home.clone()))),
         format!("bots1={}", names(&away)),
     ];
     // (your caller, his trust in you, your spot: role.rs)
     lines.extend(super::role::ini_lines(c, n, &home, you_play(n)));
+    lines.extend(super::coop::ini_lines(c, n));
     if let Some((a, b, r, _)) = resume {
         lines.push(format!("resume={a},{b},{r}"));
     }

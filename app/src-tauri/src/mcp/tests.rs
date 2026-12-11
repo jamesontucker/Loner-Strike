@@ -1907,6 +1907,8 @@ const BY_HAND: &[(&str, &[&str])] = &[
     ("/api/career/:id/feel", &["do", "night", "round", "set", "mute", "quakeLeague"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
+    ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "game_address", "port", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind", "wait", "pings", "balance", "spectators"]),
+    ("/api/coop/joined/:id/act", &["do", "do2", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes", "numbers", "country", "age", "pos", "gun", "bio", "gender", "stats"]),
     ("/api/gb/install", &["mod", "file", "section"]),
     ("/api/gb/uninstall", &["mod", "section"]),
     ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),

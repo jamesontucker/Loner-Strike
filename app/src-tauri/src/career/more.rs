@@ -143,7 +143,8 @@ fn restless_bench(c: &mut Career, n: &Night, o: &Outcome) {
     let played: Vec<String> = o.teams[0].iter().map(|l| l.id.clone()).collect();
     let away: Vec<String> = c.players.iter().filter(|p| p.clan == me && super::life::away(c, p, "match")).map(|p| p.id.clone()).collect();
     let mut restless = Vec::new();
-    for p in c.players.iter_mut().filter(|p| p.clan == me) {
+    // (benchwarmer morale is for bots only: co-op)
+    for p in c.players.iter_mut().filter(|p| p.clan == me && !super::coop::is_human(p)) {
         if played.contains(&p.id) || away.contains(&p.id) {
             p.extra.remove("benchRun");
             continue;

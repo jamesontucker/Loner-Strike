@@ -183,7 +183,8 @@ pub fn replay(folder: &Path, c: &Career, night: &str) -> Result<Career, String> 
 pub fn count_stop(c: &mut Career, night: &str, counts: bool) -> bool {
     let hard = hardcore(c);
     let Some(n) = c.night_mut(night) else { return false };
-    if !counts || !(n.how == "play" || n.how == "watch") {
+    // (co-op: the night server dying counts; a friend's or the host's game closing doesn't stop it)
+    if !counts || !(n.how == "play" || n.how == "watch" || n.how == "coop") {
         return false;
     }
     let stops = n.extra.get("stops").and_then(|v| v.as_u64()).unwrap_or(0) + 1;

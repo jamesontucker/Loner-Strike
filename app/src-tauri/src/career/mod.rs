@@ -50,6 +50,7 @@ pub mod site;
 pub mod kick;
 pub mod knows;
 pub mod consequences;
+pub mod coop;
 pub mod crash;
 pub mod curve;
 pub mod era;
@@ -120,6 +121,11 @@ fn player(seed: &world::Seed, clan: &str) -> Player {
 
 fn clan(seed: &world::ClanSeed) -> Clan {
     Clan { id: seed.id.into(), name: seed.name.into(), tag: seed.tag.into(), region: seed.region.into(), ..Default::default() }
+}
+
+/// Whether the league plays on the quick model (Match simulation Quick: no server ever runs)
+fn league_quick(c: &Career) -> bool {
+    c.league.as_ref().is_some_and(|s| s.level == "quick")
 }
 
 /// A pool map in the game's own version: Condition Zero has its own _cz versions of only these
@@ -494,6 +500,10 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         o.how = if n.how.is_empty() { "play".into() } else { n.how.clone() };
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
+        // co-op: each person's calls and drops from the result (coop/mod.rs)
+        if let Some(text) = result.as_deref() {
+            coop::from_result(c, &n, text, &id);
+        }
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
         crash::mark_end(&save::dir(&c.id));
         consequences::keep_before(&save::dir(&c.id), c, &n.id);
@@ -899,6 +909,8 @@ fn ticker(st: Shared) {
     if STARTED.set(()).is_err() {
         return;
     }
+    // co-op: the clans this app joined as a friend (ready checks, reminders)
+    coop::friend::start_poller(&st);
     std::thread::spawn(move || loop {
         std::thread::sleep(std::time::Duration::from_secs(60));
         for c in save::list_in(&save::root()) {
@@ -951,8 +963,14 @@ async fn blocking<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> 
 
 /// The Hall of Fame: legacies and fallen Hardcore clans of every career on this computer
 async fn api_hall() -> Reply {
-    let (all, rounds) = blocking(|| (era::hall(&save::root()), feel::hall_rounds(&save::root()))).await;
-    ok(json!({"hall": all, "rounds": rounds}))
+    let (all, rounds, coop) = blocking(|| {
+        let root = save::root();
+        let (all, coop) = coop::hall_split(era::hall(&root), &root);
+        (all, feel::hall_rounds(&root), coop)
+    })
+    .await;
+    // (co-op is its own category: a clan of people is never ranked against a solo career)
+    ok(json!({"hall": all, "rounds": rounds, "coop": coop}))
 }
 
 /// Game feel (feel.rs): the settings, a Hall of Fame round, a night's scrapbook pictures removed
@@ -2044,13 +2062,21 @@ async fn api_call(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        if !c.nights.iter().any(|n| n.state == "playing" && n.how == "play") {
+        // (co-op: the night is on the hidden server, and the host is one of its players: coop/nights.rs)
+        let coop_night = c.nights.iter().any(|n| n.state == "simulating" && n.how == "coop") && coop::nights::running(&c.id).is_some();
+        if !coop_night && !c.nights.iter().any(|n| n.state == "playing" && n.how == "play") {
             return err(crate::i18n::Msg::new("career.callInGame", "Calls go to your night while you're playing it.").en());
         }
         let line = match role::call_line(&req.how, &req.plan) {
             Ok(l) => l,
             Err(e) => return err(e),
         };
+        if coop_night {
+            return match coop::nights::call(&c, &line) {
+                Ok(()) => ok(json!({"ok": true})),
+                Err(e) => err(e),
+            };
+        }
         let Ok(g) = game_for(&st, &c) else { return err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()) };
         let dir = g.data.join("lsvoice");
         let _ = std::fs::create_dir_all(&dir);
@@ -2240,10 +2266,15 @@ async fn api_kick(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        // (co-op: kicking a friend's player takes the friend out too: coop/mod.rs)
+        let person = c.player(&req.player).and_then(coop::human_of).map(String::from);
         let fate = match kick::kick(&mut c, &req.player, req.told) {
             Ok(f) => f,
             Err(e) => return err(e),
         };
+        if let Some(mate) = person {
+            coop::kicked(&mut c, &mate);
+        }
         c.played = now();
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "kick", "player": req.player, "told": req.told, "fate": fate}));
         match save::save_to(&save::dir(&c.id), &c) {
@@ -2556,6 +2587,8 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
 }
 
 fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
+    // co-op: people's measured levels, attendance and their points' drift (coop/mod.rs)
+    coop::after_night(c, n, &o);
     if n.kind == "lan" || n.kind == cups::KIND {
         // a World Finals game: the Locker room and people as after a match; the LAN goes on
         story::after_night(c, n, &o);
@@ -2599,7 +2632,7 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     }
     story::after_night(c, n, &o);
     // (your caller on how you took his calls: role.rs)
-    if o.how == "play" {
+    if o.how == "play" || o.how == "coop" {
         role::after_night(c, n, &o);
     }
     // (practice: tonight's plans better known; a week's unused ones fade; a scrim partner learns yours)
@@ -2838,7 +2871,11 @@ async fn api_delete(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
             return err(crate::i18n::Msg::new("career.notFound", "That career isn't on this computer.").en());
         }
         match std::fs::remove_dir_all(save::dir(&id)) {
-            Ok(()) => ok(json!({"ok": true})),
+            Ok(()) => {
+                // nobody keeps co-op access to a career that's gone
+                coop::link::forget_career(&id);
+                ok(json!({"ok": true}))
+            }
             Err(e) => err(crate::i18n::Msg::new("career.couldntDelete", "Couldn't delete the career ({{reason}}).").arg("reason", &e).en()),
         }
     })
@@ -2899,6 +2936,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/clan", post(api_clan))
         .route("/api/career/:id/crest", post(api_crest))
         .route("/api/career/:id/friends", post(api_friends))
+        // co-op Career: the host's panel and the friend's own side (coop/)
+        .merge(coop::routes())
 }
 
 #[derive(Deserialize)]

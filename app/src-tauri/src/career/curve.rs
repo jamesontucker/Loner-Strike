@@ -65,7 +65,8 @@ pub fn level(c: &Career, division: &str, base: (u32, u32)) -> (u32, u32) {
         "steep" => (2 + step * 2, 1.5),
         _ => (0, 1.0),
     };
-    let d = shift + (years as f32 * per_year).round() as i32;
+    // (co-op: the shift set between seasons from the people on the roster: coop/mod.rs)
+    let d = shift + (years as f32 * per_year).round() as i32 + super::coop::curve_shift(c);
     let m = |x: u32| (x as i32 + d).clamp(35, 92) as u32;
     (m(base.0), m(base.1))
 }
@@ -80,13 +81,14 @@ fn roll(c: &Career, key: &str) -> u32 {
 
 /// After your match night: the other clans' starters in your league may get a point
 pub fn after_week(c: &mut Career, night: &str) -> usize {
+    // (a short season's weekly chance scaled so a season adds up the same, length.rs; co-op's balance bonus with it)
     let chance = super::length::per_week(
         c,
         match setting(c) {
             "gentle" => 15,
             "steep" => 45,
             _ => 30,
-        },
+        } + super::coop::growth_bonus(c) as i32,
     ) as u32;
     let Some(s) = c.league.as_ref() else { return 0 };
     let clans: Vec<String> = s.clans.iter().filter(|id| **id != c.clan.id).cloned().collect();

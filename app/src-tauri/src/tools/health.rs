@@ -1016,7 +1016,12 @@ fn running_now() -> bool {
 /// Why a check can't run right now: the game or one of the player's servers is running, or
 /// setup is busy. None when it can.
 fn user_busy() -> Option<String> {
-    if crate::sys::game_running() {
+    user_busy_with(false)
+}
+
+/// The same, for a co-op Career night: the host's game joins that server, so it may run
+fn user_busy_with(game_ok: bool) -> Option<String> {
+    if !game_ok && crate::sys::game_running() {
         return Some("Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.".into());
     }
     if let Some(e) = crate::servers::load().into_iter().filter(|e| e.remote.is_none()).find(|e| crate::servers::running(&e.id)) {
@@ -1081,6 +1086,53 @@ struct Source {
 const FROM_GAME: &str = "game";
 /// How the page says it, when there's no server to copy.
 const FROM_GAME_NOTE: &str = "There's no server on this computer, so the simulator makes a hidden temporary one from your game's files and removes it afterward (the first time it downloads Valve's server, about 1 GB).";
+
+/// Co-op Career (career/coop/nights.rs): the night on the hidden server is for people too: (match id,
+/// the UDP port friends reach it at, its join password). Set while one is being started or runs.
+static COOP: Mutex<Option<(String, u16, String)>> = Mutex::new(None);
+/// Starting a co-op night: the host's game being open doesn't stop it
+static COOP_STARTING: AtomicBool = AtomicBool::new(false);
+/// The running Career night's console on the hidden server (password, port), for co-op's kicks
+static CAREER_RCON: Mutex<Option<(String, u16)>> = Mutex::new(None);
+
+/// The co-op settings of a Career run, if it's a co-op night
+fn coop_of(c: Option<&CareerRun>) -> Option<(u16, String)> {
+    let c = c?;
+    COOP.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|(id, _, _)| *id == c.match_id).map(|(_, p, pw)| (*p, pw.clone()))
+}
+
+/// A co-op Career night on the hidden server: bound to every address (not just this computer), not
+/// a LAN server (friends come from the internet), a join password, real time. The host's game joins
+/// it too. Still never listed (-nomaster).
+fn start_coop_password_ok(p: &str) -> bool {
+    p.len() >= 12 && p.len() <= 32 && p.chars().all(|c| c.is_ascii_alphanumeric())
+}
+
+pub(crate) fn start_coop(st: &Shared, map: &str, minutes: u32, career: CareerRun, port: u16, password: String) -> Result<Value, String> {
+    if !start_coop_password_ok(&password) {
+        return Err(INTERNAL.into());
+    }
+    *COOP.lock().unwrap_or_else(|e| e.into_inner()) = Some((career.match_id.clone(), port, password));
+    COOP_STARTING.store(true, Ordering::SeqCst);
+    let r = start_career(st, map, minutes, career);
+    COOP_STARTING.store(false, Ordering::SeqCst);
+    if r.is_err() {
+        *COOP.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
+    r
+}
+
+/// The co-op night being played on the hidden server now, if one is: its match id
+pub(crate) fn coop_match() -> Option<String> {
+    let id = COOP.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(id, _, _)| id.clone())?;
+    running_now().then_some(id)
+}
+
+/// A console command on the running Career night's server (co-op: kicking someone removed)
+pub(crate) fn career_cmd(cmd: &str) -> Result<String, String> {
+    let (pw, port) = CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()).clone().ok_or_else(|| INTERNAL.to_string())?;
+    crate::rcon::Rcon::at(pw, "127.0.0.1", port).send(cmd).map_err(|e| format!("{e:?}"))
+}
 
 /// A Career night bots play on the hidden server (career/mod.rs, skipping a night): its files
 /// in the game folder, the night's id for the plugins, how fast it runs, where what it makes goes
@@ -1298,6 +1350,27 @@ pub fn server_args_with(game: &str, port: u16, password: &str, map: &str, before
     v
 }
 
+/// A co-op night's start options: every address instead of this computer only, and not a LAN
+/// server (friends come from the internet); still never listed (-nomaster)
+pub fn coop_args(a: Vec<String>) -> Vec<String> {
+    let mut out = Vec::with_capacity(a.len());
+    let mut it = a.into_iter().peekable();
+    while let Some(x) = it.next() {
+        if x == "+ip" {
+            it.next();
+            continue;
+        }
+        if x == "+sv_lan" {
+            it.next();
+            out.push(x);
+            out.push("0".into());
+            continue;
+        }
+        out.push(x);
+    }
+    out
+}
+
 /// A Career night's own start options: its id for the plugins and its players' file
 fn career_args(p: &Plan) -> Vec<String> {
     p.career.as_ref().map_or_else(Vec::new, |c| ["+localinfo", "ls_career", &c.match_id, "+bot_profile_db", "BotProfile_Career.db"].iter().map(|s| s.to_string()).collect())
@@ -1414,7 +1487,12 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         (0..20).map(|_| rng.sample(rand::distributions::Alphanumeric) as char).collect()
     };
     // (the weapon balance test: gm_customweapons hands each side its weapon every round)
-    let extra = p.duel.as_ref().map(|d| format!("lsw_balance \"{}\"\n", d.cvar())).unwrap_or_else(|| "lsw_balance \"\"\n".into());
+    let mut extra = p.duel.as_ref().map(|d| format!("lsw_balance \"{}\"\n", d.cvar())).unwrap_or_else(|| "lsw_balance \"\"\n".into());
+    // (co-op: friends join from elsewhere with the night's password; after the LAN lines, so it wins)
+    let coop = coop_of(p.career.as_ref());
+    if let Some((_, pw)) = &coop {
+        extra.push_str(&format!("sv_lan 0\nsv_password \"{pw}\"\n"));
+    }
     configure(gdir, &p.asked, &password, &extra)?;
     let simrec = gdir.join("addons/amxmodx/data/simrec");
     let _ = std::fs::remove_dir_all(&simrec);
@@ -1423,7 +1501,15 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         let _ = std::fs::remove_file(l);
     }
     let _ = std::fs::remove_file(p.hidden.join("lstrace.csv"));
-    let port = free_port()?;
+    let port = match &coop {
+        Some((port, _)) => {
+            if std::net::UdpSocket::bind(("0.0.0.0", *port)).is_err() {
+                return Err(crate::i18n::Msg::new("coop.portBusy", "The co-op night's port ({{port}}) is in use. Stop what uses it, or pick another port in Co-op settings.").arg("port", port).en());
+            }
+            *port
+        }
+        None => free_port()?,
+    };
     let began = now_ms() / 1000;
     let out = std::fs::File::create(&logs[2]).map_err(|e| e.to_string())?;
     update(|r| {
@@ -1431,9 +1517,20 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         r.detail = format!("Starting the hidden server on {}", p.asked.map);
     });
     let game = p.src.game.clone();
-    let mut child = spawn(&p.client, &p.hidden, &server_args_with(&game, port, &password, &p.asked.map, &career_args(p)), out)?;
+    let args = || {
+        let a = server_args_with(&game, port, &password, &p.asked.map, &career_args(p));
+        if coop.is_some() {
+            coop_args(a)
+        } else {
+            a
+        }
+    };
+    let mut child = spawn(&p.client, &p.hidden, &args(), out)?;
     crate::sys::tie_to_app(&child);
     let rcon = crate::rcon::Rcon::at(password.clone(), "127.0.0.1", port);
+    if p.career.is_some() {
+        *CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()) = Some((password.clone(), port));
+    }
     let total = Duration::from_secs(p.test.as_ref().map_or(p.asked.minutes as u64 * 60, plans::Test::longest));
     // (testing plans: how far it is, when it was last looked at and asked for, how often)
     let (mut tested, mut test_look, mut test_sent, mut test_tries) = (plans::Seen::No, Instant::now(), None::<Instant>, 0u32);
@@ -1442,6 +1539,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     let (mut nudges, mut last_nudge, mut last_check) = (0, started, started);
     let (mut retries, mut hang_retries) = (0u32, 0u32);
     let mut started = started;
+    let mut hold_tick = Instant::now();
     // 1.0.1: once up, still answering? (where the console was when it first answered, its last answer)
     let (mut up_at, mut answered) = (0u64, Instant::now());
     // (a retry: the console log gets the mark, the server's own logs start again, a new process)
@@ -1455,7 +1553,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         let mut out = std::fs::OpenOptions::new().append(true).open(&logs[2]).map_err(|e| e.to_string())?;
         use std::io::Write;
         let _ = writeln!(out, "\n{RESTART_MARK}");
-        *child = spawn(&p.client, &p.hidden, &server_args_with(&game, port, &password, &p.asked.map, &career_args(p)), out)?;
+        *child = spawn(&p.client, &p.hidden, &args(), out)?;
         crate::sys::tie_to_app(child);
         Ok(())
     };
@@ -1490,7 +1588,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         }
         if last_check.elapsed() >= Duration::from_secs(10) {
             last_check = Instant::now();
-            if let Some(why) = user_busy() {
+            if let Some(why) = user_busy_with(coop.is_some()) {
                 break Ended::Busy(why);
             }
             // 1.0.1: hung on a map change after it came up (the SDL3.dll line): started again once
@@ -1553,6 +1651,12 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 _ => {}
             }
         }
+        // co-op: gm_scrim's drop hold counts real seconds, and the game's own timers stand still while it's
+        // paused: the app looks in for it every 5 s over rcon (rcon still runs while paused)
+        if coop.is_some() && playing.is_some() && hold_tick.elapsed() >= Duration::from_secs(5) {
+            hold_tick = Instant::now();
+            let _ = rcon.send("gm_scrim holdcheck");
+        }
         if let (Some(c), Some(_)) = (&p.career, playing) {
             let data = gdir.join("addons/amxmodx/data/gamemodes");
             let read = |f: &str| std::fs::read_to_string(data.join(f)).ok().and_then(|t| serde_json::from_str::<Value>(t.trim()).ok()).filter(|v| v["id"] == c.match_id.as_str());
@@ -1560,6 +1664,10 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 break Ended::Done;
             }
             if let Some(v) = read("career_live.json") {
+                // (kept next to the result as it goes: the page, the overlay and co-op friends read the score)
+                if std::fs::create_dir_all(&c.out).is_ok() {
+                    let _ = std::fs::write(c.out.join("career_live.json"), v.to_string());
+                }
                 let (r, m) = (v["round"].as_u64().unwrap_or(0), v["maxrounds"].as_u64().unwrap_or(0));
                 update(|run| run.detail = format!("Round {} of {m}: {} - {}", r + 1, v["score"][0], v["score"][1]));
             } else {
@@ -2047,6 +2155,9 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
         let (hidden, game, temporary) = (p.hidden.clone(), p.src.game.clone(), p.src.dir.is_none());
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_career(p))).unwrap_or_else(|_| Err(INTERNAL.into()));
         pkill_hidden(&hidden);
+        // (a co-op night's console and password are gone with it)
+        *CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        *COOP.lock().unwrap_or_else(|e| e.into_inner()) = None;
         if temporary {
             if hidden.file_name().is_some_and(|n| n == HIDDEN) && std::env::var_os("LS_KEEP_SIM_SERVER").is_none() {
                 let _ = std::fs::remove_dir_all(&hidden);
@@ -2132,7 +2243,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     if client.kind == "crossover" && !Path::new(crate::servers::CROSSOVER_WINE).is_file() {
         return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
-    if let Some(why) = setup_busy().or_else(user_busy) {
+    if let Some(why) = setup_busy().or_else(|| user_busy_with(COOP_STARTING.load(Ordering::SeqCst))) {
         return Err(why);
     }
     let map = super::mapinfo::locate(&game, &req.map).ok_or(super::mapinfo::NO_MAP)?;
@@ -2844,6 +2955,19 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
         let a = server_args("cstrike", 27150, "pw", "cs_rats2");
         let s = a.join(" ");
         assert!(s.contains("+ip 127.0.0.1") && s.contains("-nomaster") && s.contains("+sv_lan 1") && s.ends_with("+map cs_rats2 +exec health.cfg"));
+    }
+
+    #[test]
+    fn a_co_op_night_listens_for_friends_but_stays_unlisted() {
+        let a = coop_args(server_args_with("cstrike", 27015, "pw", "de_dust2", &["+localinfo".into(), "ls_career".into(), "x".into()]));
+        let s = a.join(" ");
+        assert!(!s.contains("+ip") && !s.contains("127.0.0.1"), "{s}");
+        assert!(s.contains("+sv_lan 0") && !s.contains("+sv_lan 1") && s.contains("-nomaster") && s.contains("+localinfo ls_career x"), "{s}");
+        // a plain run is untouched, and nothing is set for co-op without a co-op night
+        assert!(coop_of(None).is_none());
+        assert!(server_args("cstrike", 27150, "pw", "cs_rats2").join(" ").contains("+ip 127.0.0.1"));
+        // the password must be one the game takes
+        assert!(start_coop_password_ok("Ab3dEf9hIj2kLm4n") && !start_coop_password_ok("short") && !start_coop_password_ok("has space 12345678"));
     }
 
     #[test]

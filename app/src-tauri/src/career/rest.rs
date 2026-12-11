@@ -67,7 +67,8 @@ pub fn dip(p: &Player) -> (f32, f32) {
 
 /// Adds tiredness to one player (gear softens it); not for you
 pub fn add(c: &mut Career, id: &str, amount: i64) {
-    if id == "you" {
+    // (burnout is for bots: people get tired for real, co-op)
+    if id == "you" || c.player(id).is_some_and(super::coop::is_human) {
         return;
     }
     let soft = super::gear::softens(c, id);

@@ -33,6 +33,9 @@ pub const MAX_CUSTOM: usize = 11;
 pub fn max(c: &Career) -> usize {
     if super::budget::custom_world(c) {
         MAX_CUSTOM
+    } else if super::coop::is_on(c) {
+        // (co-op: room for 5 people and a full five of bots: coop/mod.rs)
+        super::coop::MAX_COOP
     } else {
         MAX
     }
