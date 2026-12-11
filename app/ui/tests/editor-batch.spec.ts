@@ -1,7 +1,7 @@
 // Map editor, P5's user-feedback batch (2026-11-13): drag and drop from the Content Browser onto
 // surfaces and into Inspect fields, textures dropped on a face, panel ⋯ menus not clipped, sound
 // play/pause, Inspect for brushes (Transform, textures, owner, visgroups) and faces, coordinates
-// (triad, status bar, Help), the bar's name / Beta / Find order, the Budget's lined-up columns,
+// (triad, status bar, Help), the bar's name / Find order (no Beta tag since the editor left beta), the Budget's lined-up columns,
 // and the clip tool's hint. Needs the game set up (the dev server's LS_TEST_GAME). P5 also runs
 // it in WebKit.
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -205,16 +205,15 @@ test("coordinates: triad in the view, colored X Y Z in the status bar, Help expl
   await expect(page.getByRole("dialog", { name: "Coordinates and axes" })).toBeVisible();
 });
 
-test("the bar: map name, then Beta, then a labeled Find a command button", async ({ page }) => {
+test("the bar: map name, no Beta tag, then a labeled Find a command button", async ({ page }) => {
   await page.setViewportSize({ width: 1300, height: 800 });
   await open(page);
   const name = (await page.locator(".ed-bar-name .map-title").boundingBox())!;
-  const beta = (await page.locator(".ed-bar-name .tools-beta").boundingBox())!;
+  await expect(page.locator(".ed-bar-name .tools-beta")).toHaveCount(0);
   const find = page.locator(".ed-menu-find");
   await expect(find).toContainText("Find a command");
   const fb = (await find.boundingBox())!;
-  expect(name.x).toBeLessThan(beta.x);
-  expect(beta.x).toBeLessThan(fb.x);
+  expect(name.x).toBeLessThan(fb.x);
   await find.click();
   await expect(page.getByRole("dialog").or(page.locator(".ed-palette"))).toBeVisible();
 });
