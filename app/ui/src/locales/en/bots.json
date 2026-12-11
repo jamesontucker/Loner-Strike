@@ -252,6 +252,7 @@
     "notBuilt": "This build of Loner-Strike doesn't include the voice model's program.",
     "liveOff": "Off. Bots say pack lines and type the rest.",
     "liveWaiting": "On. It starts when you host a game.",
+    "liveDownloading": "On. It starts by itself once the voice model has downloaded.",
     "liveWaitingPack": "On. It starts once the voice pack is here.",
     "liveStarting": "Starting the voice model…",
     "liveMeasuring": "Checking how fast lines are on this computer…",

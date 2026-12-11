@@ -18,7 +18,7 @@ const STATES: [string, object, string, string | null][] = [
   ["pack-downloading", bv(0, {}, { pack: { here: false, offered: true, voices: 245, bytes: 74e6, percent: 37, error: null } }), "Downloading the voice pack… 37% of 74 MB", "Off. Bots say pack lines and type the rest."],
   ["pack-failed", bv(0, {}, { pack: { here: false, offered: true, voices: 245, bytes: 74e6, percent: null, error: "Couldn't connect." } }), "Couldn't download the voice pack. Couldn't connect. Bots type their chat for now.", null],
   ["off", bv(245, {}, { on: false }), "Off. Bots type their chat.", null],
-  ["live-downloading", bv(245, { on: true, percent: 12 }), "On. 245 voices ready.", null],
+  ["live-downloading", bv(245, { on: true, percent: 12, state: "downloading" }), "On. 245 voices ready.", "On. It starts by itself once the voice model has downloaded."],
   ["live-ready-card", bv(245, { on: true, downloaded: true, state: "ready", ms: 940, runsOn: "gpu: NVIDIA GeForce RTX 2080 Ti, 8100 MB free" }), "On. 245 voices ready.", "Ready on NVIDIA GeForce RTX 2080 Ti. A line takes about 0.9 s."],
   ["live-ready-cpu", bv(245, { on: true, downloaded: true, state: "ready", ms: 2600, device: "cpu", runsOn: "cpu" }), "On. 245 voices ready.", "Ready on the processor. A line takes about 2.6 s."],
   ["live-slow", bv(245, { on: true, downloaded: true, state: "slow", ms: 5200, runsOn: "cpu" }), "On. 245 voices ready.", "Too slow on this computer (a line took 5.2 s). Bots say pack lines and type the rest."],

@@ -11,7 +11,7 @@ import { BusyButton, Info, Switch, useConfirm, useToast } from "../ui";
 import { fmtFixed, serverText, tr } from "../i18n";
 import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
 
-type LiveState = "off" | "waiting-pack" | "waiting" | "starting" | "measuring" | "ready" | "slow" | "failed";
+type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "starting" | "measuring" | "ready" | "slow" | "failed";
 export type BvInfo = {
   on: boolean;
   pack: { here: boolean; offered: boolean; voices: number; bytes: number; percent: number | null; error: string | null };
@@ -65,6 +65,8 @@ function liveLine(d: BvInfo): LiveLine {
       return { text: tr("bots:botVoices.liveStarting"), tone: "", spin: true };
     case "waiting":
       return { text: tr("bots:botVoices.liveWaiting"), tone: "" };
+    case "downloading":
+      return { text: tr("bots:botVoices.liveDownloading"), tone: "", spin: true };
     case "waiting-pack":
       return { text: tr("bots:botVoices.liveWaitingPack"), tone: "" };
     case "failed":

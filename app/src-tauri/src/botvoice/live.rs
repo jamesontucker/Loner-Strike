@@ -535,7 +535,9 @@ fn status() -> Value {
     let (downloads, errors, runs_on, failed, running, measuring) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring));
     let pct = |what: &str, total: u64| downloads.get(what).map(|n| if total > 0 { (n * 100 / total).min(100) } else { 0 });
     let ms = measured();
-    let state = if !s.bot_voices_live || !model_here() {
+    let state = if s.bot_voices_live && !model_here() && downloads.contains_key("model") {
+        "downloading"
+    } else if !s.bot_voices_live || !model_here() {
         "off"
     } else if !pack::here() {
         "waiting-pack"
