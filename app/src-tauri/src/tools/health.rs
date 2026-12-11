@@ -1175,6 +1175,10 @@ pub(crate) fn test_coop_run(map: &str, career: CareerRun, port: u16, password: S
     *COOP.lock().unwrap() = None;
     *COOP_EXTRA.lock().unwrap() = None;
     COOP_LOCAL_TEST.store(false, Ordering::SeqCst);
+    // (as the app's run does after it: nothing of the night stays in the copy)
+    if std::env::var_os("LS_COOP_KEEP_FILES").is_none() {
+        tidy_career(&hidden, "cstrike");
+    }
     r
 }
 
@@ -2135,6 +2139,33 @@ fn build_from_game(p: &Plan) -> Result<(), String> {
     }
 }
 
+/// After a Career night on the hidden copy (a skipped night or a co-op one): tidy, and nothing of
+/// the night stays in the copy: its files, the game feel's (feel::clear), its plan files, and the
+/// run's own gm_careerfeel line in plugins-gamemode.ini (co-op: added for that run only)
+fn tidy_career(hidden: &Path, game: &str) {
+    tidy(hidden, game);
+    let gd = hidden.join(game);
+    let data = gd.join("addons/amxmodx/data/gamemodes");
+    for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json"] {
+        let _ = std::fs::remove_file(data.join(f));
+    }
+    crate::career::feel::clear(&gd, &data);
+    // (and its plan files, Career's maps/<map>.career_a.lsp and career_b)
+    for e in std::fs::read_dir(gd.join("maps")).into_iter().flatten().flatten() {
+        let n = e.file_name().to_string_lossy().to_lowercase();
+        if n.ends_with(".career_a.lsp") || n.ends_with(".career_b.lsp") {
+            let _ = std::fs::remove_file(e.path());
+        }
+    }
+    let list = gd.join("addons/amxmodx/configs/plugins-gamemode.ini");
+    if let Ok(text) = crate::sys::read_latin1(&list) {
+        if text.lines().any(|l| l.trim() == crate::career::feel::PLUGIN) {
+            let kept: String = text.lines().filter(|l| l.trim() != crate::career::feel::PLUGIN).map(|l| format!("{l}\n")).collect();
+            let _ = write(&list, &kept);
+        }
+    }
+}
+
 fn tidy(hidden: &Path, game: &str) {
     let gdir = hidden.join(game);
     let _ = std::fs::remove_dir_all(gdir.join("maps"));
@@ -2257,20 +2288,7 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
                 let _ = std::fs::remove_dir_all(&hidden);
             }
         } else {
-            tidy(&hidden, &game);
-            // (the night's files go too: nothing of it stays in the copy, the game feel's included)
-            for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json"] {
-                let _ = std::fs::remove_file(hidden.join(&game).join("addons/amxmodx/data/gamemodes").join(f));
-            }
-            let gd = hidden.join(&game);
-            crate::career::feel::clear(&gd, &gd.join("addons/amxmodx/data/gamemodes"));
-            // (and its plan files, Career's maps/<map>.career_a.lsp and career_b)
-            for e in std::fs::read_dir(hidden.join(&game).join("maps")).into_iter().flatten().flatten() {
-                let n = e.file_name().to_string_lossy().to_lowercase();
-                if n.ends_with(".career_a.lsp") || n.ends_with(".career_b.lsp") {
-                    let _ = std::fs::remove_file(e.path());
-                }
-            }
+            tidy_career(&hidden, &game);
         }
         update(|run| match r {
             Ok(_) => {

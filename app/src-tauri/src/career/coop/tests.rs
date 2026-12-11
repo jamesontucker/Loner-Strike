@@ -460,6 +460,15 @@ async fn coop_night_real() {
     println!("run: {r:?}");
     let result = std::fs::read_to_string(out.join(crate::career::night::RESULT_FILE)).expect("the night's result");
     let feel_result = std::fs::read_to_string(out.join(crate::career::feel::RESULT)).expect("game feel ran on the hidden server: career_feel_result.json");
+    // nothing of the night stays in the hidden copy (no bleed into the next run on it): its files,
+    // the game feel's, and gm_careerfeel in the run's plugin list
+    let hid = std::path::PathBuf::from(std::env::var("LS_SIM_HIDDEN").unwrap()).join("cstrike");
+    let data = hid.join("addons/amxmodx/data/gamemodes");
+    for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json", "career_feel.ini", crate::career::feel::RESULT] {
+        assert!(!data.join(f).exists(), "{f} left in the hidden copy");
+    }
+    let list = std::fs::read_to_string(hid.join("addons/amxmodx/configs/plugins-gamemode.ini")).unwrap_or_default();
+    assert!(!list.lines().any(|l| l.trim() == crate::career::feel::PLUGIN), "gm_careerfeel left in the copy's plugins-gamemode.ini");
     println!("career_feel_result.json: {feel_result}");
     // brought in as bring_in does for a co-op night
     let mut o = crate::career::night::parse_result(&result, &match_id, &c, &n).expect("a complete result");
