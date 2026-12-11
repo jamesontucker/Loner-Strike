@@ -115,6 +115,10 @@ public Ham_PlayerSpawn_Post(id)
 	{
 		arrayset(g_arrayCrateamount[id], 0, enumCratelist)
 		arrayset(g_arrayCrateactive[id], 0, enumCratelist)
+		// Loner-Strike: last round's timers go too (one ending in this round turned off a godmode, gravity or speed
+		// taken since - the spawn already resets those)
+		for(new i = 0; i < enumCratelist; i++)
+			remove_task(crate_task(id, i))
 	}
 }
 
@@ -288,7 +292,14 @@ stock set_timer(id, crateid, Float:flTime=0.0)
 	{
 		flTime = float(g_arrayCrate[crateid][CRATEINFO_AMOUNT]);
 	}
-	set_task(flTime, "Task_Timer", 15151, arrayTemp, sizeof(arrayTemp))
+	// Loner-Strike: one timer per player and crate kind (they all shared 15151): a second crate of a kind restarts its
+	// time instead of the first one's timer ending the second's effect early
+	remove_task(crate_task(id, crateid))
+	set_task(flTime, "Task_Timer", crate_task(id, crateid), arrayTemp, sizeof(arrayTemp))
+}
+stock crate_task(id, crateid)
+{
+	return 15151 + id * enumCratelist + crateid;
 }
 stock give_weapon(id, weaponid, amount)
 {
