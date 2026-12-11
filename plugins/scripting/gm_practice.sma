@@ -2386,6 +2386,15 @@ stock do_action(id, const what[])
 		targets_start(id, arg);
 	else if (equal(w, "targets_stop") || equal(w, "stop"))
 		targets_stop(id, true);
+	else if (equal(w, "place_bot") || equal(w, "place_spawn") || equal(w, "place_plant"))
+		place_here(id, w[6], arg);
+	else if (equal(w, "place_clear"))
+	{
+		new path[192];
+		formatex(path, charsmax(path), "%s/placed.ini", g_DataDir);
+		delete_file(path);
+		client_print(id, print_chat, "%L", id, "PRAC_PLACED_CLEAR");
+	}
 	else if (equal(w, "menu"))
 		show_menu_main(id);
 	else if (equal(w, "end"))
@@ -2393,6 +2402,32 @@ stock do_action(id, const what[])
 	else
 		return 0;
 	return 1;
+}
+
+/* the practice builder, in game: where you stand and look becomes a bot spot, a spawn or a bomb spot
+   for the drill you're building on the Practice page (data/gamemodes/practice/placed.ini; the page
+   reads it) */
+stock place_here(id, kind, const arg[])
+{
+	if (!is_user_alive(id))
+		return;
+	new Float:o[3], Float:a[3], map[32], path[192];
+	pev(id, pev_origin, o);
+	pev(id, pev_v_angle, a);
+	get_mapname(map, charsmax(map));
+	formatex(path, charsmax(path), "%s/placed.ini", g_DataDir);
+	new f = fopen(path, "at");
+	if (!f)
+		return;
+	new duck = (pev(id, pev_flags) & FL_DUCKING) != 0;
+	switch (kind)
+	{
+		case 'b': fprintf(f, "%s bot %.1f %.1f %.1f %.1f %.1f %s %s^n", map, o[0], o[1], o[2] - (duck ? 18.0 : 36.0), a[1], a[0], duck ? "duck" : "stand", arg[0] ? arg : "ct");
+		case 's': fprintf(f, "%s spawn %.1f %.1f %.1f %.1f %s^n", map, o[0], o[1], o[2] - (duck ? 18.0 : 36.0), a[1], arg[0] ? arg : "t");
+		case 'p': fprintf(f, "%s plant %.1f %.1f %.1f %s^n", map, o[0], o[1], o[2] - (duck ? 18.0 : 36.0), arg[0] ? arg : "a");
+	}
+	fclose(f);
+	client_print(id, print_chat, "%L", id, kind == 'b' ? "PRAC_PLACED_BOT" : kind == 's' ? "PRAC_PLACED_SPAWN" : "PRAC_PLACED_PLANT");
 }
 
 stock say_onoff(id, const key[], on)
@@ -2686,6 +2721,7 @@ stock show_menu_main(id)
 	menu_additem(m, fmt("%L", id, "PRAC_M_NOCLIP", o), "noclip");
 	onoff(id, g_God[id], o, charsmax(o));
 	menu_additem(m, fmt("%L", id, "PRAC_M_GOD", o), "god");
+	menu_additem(m, fmt("%L", id, "PRAC_M_BUILDER"), "#builder");
 	menu_additem(m, fmt("%L", id, "PRAC_M_END"), "end");
 	menu_additem(m, fmt("%L", id, "PRAC_M_GAMEMENU"), "#gamemenu");
 	menu_setprop(m, MPROP_EXITNAME, fmt("%L", id, "PRAC_M_CLOSE"));
@@ -2721,6 +2757,8 @@ public menu_main_h(id, m, item)
 		show_menu_targets(id);
 	else if (equal(info, "#shooting"))
 		show_menu_shooting(id);
+	else if (equal(info, "#builder"))
+		show_menu_builder(id);
 	else
 	{
 		do_action(id, info);
@@ -2797,6 +2835,19 @@ stock show_menu_range(id)
 	menu_display(id, m);
 }
 
+stock show_menu_builder(id)
+{
+	new m = menu_create(fmt("%L", id, "PRAC_M_BUILDER"), "menu_sub_h");
+	menu_additem(m, fmt("%L", id, "PRAC_M_PLACE_BOT", "CT"), "place_bot ct");
+	menu_additem(m, fmt("%L", id, "PRAC_M_PLACE_BOT", "T"), "place_bot t");
+	menu_additem(m, fmt("%L", id, "PRAC_M_PLACE_SPAWN", "T"), "place_spawn t");
+	menu_additem(m, fmt("%L", id, "PRAC_M_PLACE_SPAWN", "CT"), "place_spawn ct");
+	menu_additem(m, fmt("%L", id, "PRAC_M_PLACE_PLANT", "A"), "place_plant a");
+	menu_additem(m, fmt("%L", id, "PRAC_M_PLACE_PLANT", "B"), "place_plant b");
+	menu_additem(m, fmt("%L", id, "PRAC_M_PLACE_CLEAR"), "place_clear");
+	menu_display(id, m);
+}
+
 stock show_menu_shooting(id)
 {
 	new m = menu_create(fmt("%L", id, "PRAC_M_SHOOTING"), "menu_sub_h"), o[16];
@@ -2834,6 +2885,8 @@ public menu_sub_h(id, m, item)
 		show_menu_shooting(id);
 	else if (containi(info, "targets") == 0)
 		return PLUGIN_HANDLED;
+	else if (containi(info, "place_") == 0)
+		show_menu_builder(id);
 	else
 		show_menu_bots(id);
 	return PLUGIN_HANDLED;
@@ -2856,7 +2909,7 @@ public cmd_say(id)
 	strtolower(w);
 	static const WORDS[][] = { "rethrow", "rt", "back", "next", "prev", "save", "clear", "noclip", "god", "reset", "r", "restart",
 		"preview", "trail", "flash", "show", "skip", "menu", "bots", "challenge", "light", "metronome", "tap", "nospread", "range", "level",
-		"targets", "stop", "end" };
+		"targets", "stop", "end", "place_bot", "place_spawn", "place_plant", "place_clear" };
 	for (new i = 0; i < sizeof WORDS; i++)
 		if (equal(w, WORDS[i]))
 		{

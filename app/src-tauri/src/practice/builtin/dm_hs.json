@@ -1,0 +1,37 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {
+    "primary": "ak47",
+    "secondary": "deagle",
+    "flash": 0,
+    "he": 0,
+    "smoke": 0,
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "infnades": false,
+    "knife": true
+  },
+  "rules": {
+    "score": "headshots",
+    "hs_only": true,
+    "bots": 9,
+    "humans": "t"
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "dm_hs",
+  "name": "Headshot deathmatch",
+  "kind": "dm",
+  "description": "Only headshots count"
+}

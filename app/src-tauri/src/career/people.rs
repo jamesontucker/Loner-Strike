@@ -103,6 +103,18 @@ pub fn after_night(c: &mut Career, night_kind: &str, o: &Outcome, asked_to_sit: 
     let me = c.clan.id.clone();
     for (t, team) in o.teams.iter().enumerate() {
         for l in team {
+            if l.id == "you" && t == 0 {
+                // the person's own form (their off-nights from Practice build on it)
+                let r = rating(l);
+                let mut you = c.extra.get("you").cloned().unwrap_or_else(|| serde_json::json!({}));
+                let mut f: Vec<f32> = you["form"].as_array().map(|a| a.iter().filter_map(|x| x.as_f64()).map(|x| x as f32).collect()).unwrap_or_default();
+                f.push((r * 100.0).round() / 100.0);
+                if f.len() > 3 {
+                    f.remove(0);
+                }
+                you["form"] = serde_json::json!(f);
+                c.extra.insert("you".into(), you);
+            }
             if l.id.is_empty() || l.id == "you" {
                 continue;
             }

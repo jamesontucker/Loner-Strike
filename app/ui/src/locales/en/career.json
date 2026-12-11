@@ -4396,6 +4396,7 @@
       "suggestionTaken": "* Captain took {{who}}'s idea: {{text}}",
       "suggestionNot": "* Captain passed on {{who}}'s idea ({{text}}): {{why}}",
       "aim": "did {{minutes}} minutes of aim practice tonight",
+      "utility": "did {{minutes}} minutes of grenade practice tonight",
       "pickup": "played a {{minutes}}-minute pickup game in #pickup",
       "rageQuit": "{{name}} left mid-match again. twice this season, just saying"
     },

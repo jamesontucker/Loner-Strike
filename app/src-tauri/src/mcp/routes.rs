@@ -468,6 +468,24 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/hints/:name"),
     ("POST", "/api/tools/hints/:name/import"),
     ("POST", "/api/tools/hints/:name/save"),
+    ("GET", "/api/practice"),
+    ("GET", "/api/practice/lineups/:map"),
+    ("POST", "/api/practice/lineups/:map/save"),
+    ("POST", "/api/practice/lineups/:map/delete"),
+    ("GET", "/api/practice/drills"),
+    ("POST", "/api/practice/drills/save"),
+    ("GET", "/api/practice/drills/:id"),
+    ("POST", "/api/practice/drills/:id/delete"),
+    ("GET", "/api/practice/routes/:map"),
+    ("POST", "/api/practice/routes/:map"),
+    ("POST", "/api/practice/start"),
+    ("POST", "/api/practice/do"),
+    ("GET", "/api/practice/sessions"),
+    ("GET", "/api/practice/sessions/:id"),
+    ("POST", "/api/practice/offnight"),
+    ("POST", "/api/practice/jumpthrow"),
+    ("GET", "/api/practice/placed"),
+    ("POST", "/api/practice/placed/clear"),
     ("GET", "/api/tools/tactics/:name"),
     ("GET", "/api/tools/tactics/:name/marks"),
     ("GET", "/api/tools/tactics/:name/results"),
@@ -898,6 +916,11 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/hints/:name/import", &["name"]),
     ("/api/tools/hints/:name/save", &[]),
     ("/api/tools/tactics/:name/save", &["delete_throws"]),
+    ("/api/practice/start", &["drill", "map", "lineup"]),
+    ("/api/practice/offnight", &["session", "joined"]),
+    ("/api/practice/jumpthrow", &["key"]),
+    ("/api/practice/lineups/:map/delete", &["id"]),
+    ("/api/practice/drills/:id/delete", &[]),
     ("/api/tools/overview/:name/install", &["format", "res", "style", "roofs", "cut", "orient", "outline", "marks", "background"]),
     ("/api/tools/playercfg/remove", &["game"]),
     ("/api/tools/playercfg/restore", &["game"]),
@@ -1674,6 +1697,24 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/go-on" {
         return Policy::Ask("go on after a Hardcore clan died, as Standard (the badge goes for good)".into());
     }
+    // Play > Practice: starting a drill starts (or switches) the game; an off-night changes a
+    // Career; a jump throw key goes into the game's own config; deleting a drill or a lineup can't
+    // be undone
+    if route == "/api/practice/start" {
+        return Policy::Ask("start the game in a practice drill (or switch the running game to it)".into());
+    }
+    if route == "/api/practice/offnight" {
+        return Policy::Ask("count a practice session as a Career off-night: +0.05 form, or a point of utility for grenade practice (two a week)".into());
+    }
+    if route == "/api/practice/jumpthrow" {
+        return Policy::Ask("add a jump throw key to the game's own config (userconfig.cfg; an empty key takes it out)".into());
+    }
+    if route == "/api/practice/lineups/:map/delete" {
+        return Policy::Ask("delete one of your saved grenade lineups on this map (plans that throw it lose that throw)".into());
+    }
+    if route == "/api/practice/drills/:id/delete" {
+        return Policy::Ask("delete one of your practice drills".into());
+    }
     if route == "/api/app/launch" {
         return if on("restart") { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
     }
@@ -1822,6 +1863,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    // (Practice: your own drills and lineups, and actions in a running practice game)
+    "/api/practice/lineups/:map/save",
+    "/api/practice/drills/save",
+    "/api/practice/routes/:map",
+    "/api/practice/do",
+    "/api/practice/placed/clear",
     "/api/app/overlay",
     "/api/app/overlay/settings",
     // (notification settings: easy to change back; asking macOS shows the system's own question)
@@ -2120,6 +2167,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/fastdl", "fast downloads from Loner-Strike's own mirror: a server's files players may need, prepared and checked (the mirror's owner only)"),
     ("/api/tools/hints", "map hints for the bot brain (maps/<map>.lsh): read, save, import waypoint files (SyPB, YaPB, E-Bot, PODBot)"),
     ("/api/tools/tactics", "plans people make for the bots on a map (maps/<map>.lsp): read, save"),
+    ("/api/practice", "Play > Practice: drills (grenades, aim, targets, deathmatch, prefire, retakes, executes, your own), the grenade lineup library, prefire routes, starting a drill, actions in a running drill, session results with the mistakes list, Career off-nights"),
     ("/api/tools/balance", "the mode balance tester: bots play a mode several times at each skill; reports say which side wins too often"),
     ("/api/tools/demos/clip", "demo to clip: a stretch of a demo as an MP4 or GIF small enough for Discord"),
 ];
