@@ -474,7 +474,7 @@ stock start_play()
 			high++;
 	}
 	log_amx("Battle Royale: fight starts, %d pairs within 100 u, %d more within 350 u; %d of %d armed (%d guns picked up in the loot-up, %d sent for one), %d below ground, %d high, %d on the surface", close, near, armed, alive, g_lootupGuns, g_gunGoals, below, high, alive - below - high);
-	/* (squads: how near other squads start the fight, and how many planned bots are within 1000 of their drop) */
+	/* (squads: how near other squads start the fight, and how many planned bots are within 1000 of their route: a stop of it) */
 	new foes = 0, planned = 0, onDrop = 0;
 	for (new a = 1; a <= MaxClients; a++)
 	{
@@ -490,11 +490,15 @@ stock start_play()
 			planned++;
 			new Float:o[3];
 			pev(a, pev_origin, o);
-			if (get_distance_f(o, g_sqStop[st]) < 1000.0)
-				onDrop++;
+			for (new k = 0; sq_stop(sa, k) >= 0; k++)
+				if (get_distance_f(o, g_sqStop[sq_stop(sa, k)]) < 1000.0)
+				{
+					onDrop++;
+					break;
+				}
 		}
 	}
-	log_message("LS_PLAN squads fight foes_within_1000=%d planned=%d on_drop=%d", foes, planned, onDrop);
+	log_message("LS_PLAN squads fight foes_within_1000=%d planned=%d on_route=%d", foes, planned, onDrop);
 	toast(0, 3.0, "BR_FIGHT_LEFT", ls_squads_alive());
 	/* supply drops spread over the game */
 	g_ndrops = min(get_pcvar_num(g_cDrops), sizeof g_dropAt);
@@ -1142,9 +1146,7 @@ stock loot_goal_on_landing(p)
 	/* (a bot meant for below ground heads straight down: there are guns down there too) */
 	if (!has_gun(p) && !((g_layer[p] == LAYER_BELOW || g_layer[p] == LAYER_HIGH) && g_lootTarget[p]))
 	{
-		/* (a squad on the map's plan loots round its drop: a gun 1600 off took it across the map, and
-		   its route then started from there) */
-		new best = 0, Float:bd = sq_stop(ls_squad_get(p), 0) >= 0 ? 800.0 : 1600.0, Float:o[3];
+		new best = 0, Float:bd = 1600.0, Float:o[3];
 		for (new e = ls_comp_find("ls_weapon_spawner"); e; e = ls_comp_find("ls_weapon_spawner", e))
 		{
 			if (ls_comp_state(e) != 0)
@@ -1972,7 +1974,8 @@ stock sq_landing(id, Float:out[3])
 	if (!get_tr2(0, TR_StartSolid) && frac < 1.0)
 	{
 		get_tr2(0, TR_vecEndPos, out);
-		out[2] += 1.0;
+		/* (a standing player's height: the sky check traces a player's box from there) */
+		out[2] += 36.0;
 	}
 	return 1;
 }
@@ -2044,7 +2047,7 @@ stock sq_send(p, const Float:to[3], secs)
 /* each second in the fight: bots on a route go stop to stop */
 stock sq_tick()
 {
-	if (g_sqPlan < 0 || g_phase != PH_PLAY)
+	if (g_sqPlan < 0 || (g_phase != PH_PLAY && g_phase != PH_DROP))
 		return;
 	new Float:now = get_gametime();
 	for (new p = 1; p <= MaxClients; p++)
@@ -2054,6 +2057,11 @@ stock sq_tick()
 			g_sqOn[p] = false;
 			continue;
 		}
+		/* (the loot-up: once down with a gun, on along the loot route - an unarmed one goes for a gun
+		   first; walking the loot-up away from it, half the squads were 1000+ off their route when the
+		   fight began) */
+		if (g_phase == PH_DROP && !g_sqOn[p] && (ls_dropping(p) || !has_gun(p)))
+			continue;
 		new sq = ls_squad_get(p);
 		if (sq < 1 || sq > 32 || g_sqOf[sq] < 0)
 			continue;

@@ -8546,7 +8546,9 @@ stock w3_to_ground(Float:p[3])
 	if (frac >= 1.0)
 		return;
 	get_tr2(0, TR_vecEndPos, hit);
-	p[2] = hit[2] + 1.0;
+	// (a standing player's height over it, as the map's landing markers are: the sky check traces a
+	// player's box from there, and right on sloping ground that box starts inside the hill)
+	p[2] = hit[2] + 36.0;
 }
 
 stock bool:w3_drop_in(id, const Float:spot[3], Float:height)
