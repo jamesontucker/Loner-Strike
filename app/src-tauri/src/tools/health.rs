@@ -1136,6 +1136,48 @@ pub(crate) fn coop_match() -> Option<String> {
     running_now().then_some(id)
 }
 
+#[cfg(test)]
+/// Co-op's real-server test (career/coop/tests.rs coop_night_real): the hidden server from
+/// LS_SIM_SERVER (a server folder, only read) into LS_SIM_HIDDEN, the map from LS_SIM_HL, kept
+/// on 127.0.0.1, with this co-op night's port, password, files and plugins
+pub(crate) fn test_coop_run(map: &str, career: CareerRun, port: u16, password: String, files: Vec<(String, Vec<u8>)>, plugins: Vec<String>) -> Result<Option<String>, String> {
+    let var = |k: &str| std::env::var(k).ok();
+    let hl = PathBuf::from(var("LS_SIM_HL").expect("LS_SIM_HL"));
+    let server = PathBuf::from(var("LS_SIM_SERVER").expect("LS_SIM_SERVER"));
+    let hidden = PathBuf::from(var("LS_SIM_HIDDEN").expect("LS_SIM_HIDDEN"));
+    assert_eq!(hidden.file_name().unwrap(), HIDDEN);
+    COOP_LOCAL_TEST.store(true, Ordering::SeqCst);
+    *COOP.lock().unwrap() = Some((career.match_id.clone(), port, password));
+    *COOP_EXTRA.lock().unwrap() = Some((career.match_id.clone(), files, plugins));
+    let mf = super::mapinfo::locate(&crate::game::Game::new(&hl, "cstrike"), map).expect("the map");
+    let (nav, lsv) = nav_files(&hl, &mf);
+    let kind = if cfg!(windows) { "windows" } else if cfg!(target_os = "macos") { "crossover" } else { "linux" };
+    let p = Plan {
+        asked: Asked { map: map.into(), mode: "match".into(), bots: 0, minutes: 25, skill: None },
+        mode_name: "test".into(),
+        client: crate::steam::Install { hl: hl.clone(), kind: kind.into(), bottle: None, games: vec!["cstrike".into()], dedicated: false },
+        src: Source { id: "coop-test".into(), name: "coop-test".into(), game: "cstrike".into(), dir: Some(server) },
+        res: None,
+        map: mf,
+        nav: nav.expect("the map has no nav"),
+        lsv,
+        hidden: hidden.clone(),
+        id: format!("{}", now_ms()),
+        when: now_ms() / 1000,
+        duel: None,
+        lsp: None,
+        test: None,
+        career: Some(career),
+    };
+    *RUN.lock().unwrap() = Some(Run { kind: "career", phase: "preparing", ..Default::default() });
+    let r = run_career(p);
+    pkill_hidden(&hidden);
+    *COOP.lock().unwrap() = None;
+    *COOP_EXTRA.lock().unwrap() = None;
+    COOP_LOCAL_TEST.store(false, Ordering::SeqCst);
+    r
+}
+
 /// A console command on the running Career night's server (co-op: kicking someone removed)
 pub(crate) fn career_cmd(cmd: &str) -> Result<String, String> {
     let (pw, port) = CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()).clone().ok_or_else(|| INTERNAL.to_string())?;
@@ -1358,9 +1400,22 @@ pub fn server_args_with(game: &str, port: u16, password: &str, map: &str, before
     v
 }
 
+/// Tests on a computer people use: a co-op night's server stays on 127.0.0.1 (no firewall question)
+#[cfg(test)]
+static COOP_LOCAL_TEST: AtomicBool = AtomicBool::new(false);
+
 /// A co-op night's start options: every address instead of this computer only, and not a LAN
 /// server (friends come from the internet); still never listed (-nomaster)
 pub fn coop_args(a: Vec<String>) -> Vec<String> {
+    #[cfg(test)]
+    if COOP_LOCAL_TEST.load(Ordering::SeqCst) {
+        // (+ip 127.0.0.1 kept; not a LAN server, as for real)
+        return a.into_iter().scan(false, |lan, x| {
+            let y = if *lan { "0".to_string() } else { x.clone() };
+            *lan = x == "+sv_lan";
+            Some(y)
+        }).collect();
+    }
     let mut out = Vec::with_capacity(a.len());
     let mut it = a.into_iter().peekable();
     while let Some(x) = it.next() {
