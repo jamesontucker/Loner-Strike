@@ -3,6 +3,7 @@
 //! kept and written back where it was: `opts` holds every setting, known or not, and `lines` the lines
 //! under a plan or group (or the file) it can't read.
 
+use crate::i18n::Msg;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -153,64 +154,64 @@ fn num_in(o: &Opts, key: &str, lo: f32, hi: f32) -> bool {
 /// Why these can't be saved as they are (None: fine).
 pub fn problem(t: &Tactics) -> Option<String> {
     if t.plans.len() > MAX_PLANS {
-        return Some(format!("A map can have up to {MAX_PLANS} plans."));
+        return Some(Msg::new("tools.tactics.tooManyPlans", "A map can have up to {{max}} plans.").arg("max", MAX_PLANS).en());
     }
     if t.lines.iter().any(|l| bad_line(l)) {
-        return Some("Part of the tactics file can't be saved.".into());
+        return Some(Msg::new("tools.tactics.partCantSave", "Part of the tactics file can't be saved.").en());
     }
     for (i, p) in t.plans.iter().enumerate() {
         if plain(&p.name).is_empty() {
-            return Some("Every plan needs a name.".into());
+            return Some(Msg::new("tools.tactics.planNeedsName", "Every plan needs a name.").en());
         }
         let n = &p.name;
         if bad_name(n) {
-            return Some(format!("\"{n}\" is too long for a plan's name, or has a character it can't use."));
+            return Some(Msg::new("tools.tactics.badPlanName", "\"{{plan}}\" is too long for a plan's name, or has a character it can't use.").arg("plan", n).en());
         }
         if !word(&p.side) || bad_opts(&p.opts) || p.lines.iter().any(|l| bad_line(l)) {
-            return Some(format!("\"{n}\" has a setting that can't be saved."));
+            return Some(Msg::new("tools.tactics.badPlan", "\"{{plan}}\" has a setting that can't be saved.").arg("plan", n).en());
         }
         if t.plans[..i].iter().any(|q| q.side == p.side && plain(&q.name) == plain(n)) {
-            return Some(format!("There are two plans called \"{n}\"."));
+            return Some(Msg::new("tools.tactics.twoPlans", "There are two plans called \"{{plan}}\".").arg("plan", n).en());
         }
         if p.groups.is_empty() || p.groups.len() > MAX_GROUPS {
-            return Some(format!("\"{n}\" needs 1 to {MAX_GROUPS} groups."));
+            return Some(Msg::new("tools.tactics.groupCount", "\"{{plan}}\" needs 1 to {{max}} groups.").arg("plan", n).arg("max", MAX_GROUPS).en());
         }
         if p.finish.len() > MAX_FINISH {
-            return Some(format!("\"{n}\" can have up to {MAX_FINISH} ways to finish."));
+            return Some(Msg::new("tools.tactics.finishCount", "\"{{plan}}\" can have up to {{max}} ways to finish.").arg("plan", n).arg("max", MAX_FINISH).en());
         }
         if p.finish.iter().chain([&p.otherwise]).any(|f| bad_name(f)) {
-            return Some(format!("\"{n}\" has a setting that can't be saved."));
+            return Some(Msg::new("tools.tactics.badPlan", "\"{{plan}}\" has a setting that can't be saved.").arg("plan", n).en());
         }
         if !num_in(&p.opts, "min", 0.0, 32.0) || !num_in(&p.opts, "size", 1.0, 32.0) || !num_in(&p.opts, "deadline", 0.0, 600.0) || !num_in(&p.opts, "limit", 0.0, 99.0) {
-            return Some(format!("\"{n}\" has a number that's out of range."));
+            return Some(Msg::new("tools.tactics.outOfRange", "\"{{plan}}\" has a number that's out of range.").arg("plan", n).en());
         }
         for g in &p.groups {
             if !(1..=16).contains(&g.count) {
-                return Some(format!("A group in \"{n}\" needs 1 to 16 players."));
+                return Some(Msg::new("tools.tactics.groupSize", "A group in \"{{plan}}\" needs 1 to 16 players.").arg("plan", n).en());
             }
             if g.stops.is_empty() || g.stops.len() > MAX_STOPS || g.post.len() > MAX_STOPS {
-                return Some(format!("A group in \"{n}\" needs 1 to {MAX_STOPS} stops."));
+                return Some(Msg::new("tools.tactics.stopCount", "A group in \"{{plan}}\" needs 1 to {{max}} stops.").arg("plan", n).arg("max", MAX_STOPS).en());
             }
             if bad_name(&g.name) || bad_name(&g.who) || bad_opts(&g.opts) || g.lines.iter().any(|l| bad_line(l)) || !num_in(&g.opts, "pri", 1.0, 9.0) {
-                return Some(format!("A group in \"{n}\" has a setting that can't be saved."));
+                return Some(Msg::new("tools.tactics.badGroup", "A group in \"{{plan}}\" has a setting that can't be saved.").arg("plan", n).en());
             }
             for s in g.stops.iter().chain(&g.post) {
                 if s.at.iter().any(|c| !c.is_finite() || c.abs() >= MAX_COORD) {
-                    return Some(format!("A stop in \"{n}\" is outside the map."));
+                    return Some(Msg::new("tools.tactics.stopOutside", "A stop in \"{{plan}}\" is outside the map.").arg("plan", n).en());
                 }
                 if bad_opts(&s.opts) || !num_in(&s.opts, "yaw", -720.0, 720.0) || !num_in(&s.opts, "for", 0.0, 600.0) || !num_in(&s.opts, "until", 0.0, 600.0) {
-                    return Some(format!("A stop in \"{n}\" has a setting that can't be saved."));
+                    return Some(Msg::new("tools.tactics.badStop", "A stop in \"{{plan}}\" has a setting that can't be saved.").arg("plan", n).en());
                 }
             }
         }
     }
     for b in &t.books {
         if !word(&b.side) || b.lines.len() > MAX_BOOK || b.lines.iter().any(|l| !SLOTS.contains(&l.slot.as_str()) || bad_name(&l.plan)) {
-            return Some("The playbook has a line that can't be saved.".into());
+            return Some(Msg::new("tools.tactics.badBook", "The playbook has a line that can't be saved.").en());
         }
     }
     if t.throws.len() > MAX_THROWS || t.throws.iter().any(|x| plain(&x.name).is_empty() || bad_name(&x.name) || bad_opts(&x.opts)) {
-        return Some("A saved throw can't be saved.".into());
+        return Some(Msg::new("tools.tactics.badThrow", "A saved throw can't be saved.").en());
     }
     None
 }
@@ -272,7 +273,7 @@ pub fn parse(text: &str) -> Result<(Tactics, Vec<String>), String> {
     let mut skipped = vec![];
     let mut lines = text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with("//"));
     if lines.next().and_then(|h| h.split_whitespace().next()) != Some("lsp") {
-        return Err("That isn't a Loner-Strike tactics file.".into());
+        return Err(Msg::new("tools.tactics.notTactics", "That isn't a Loner-Strike tactics file.").en());
     }
     // (lines under a plan or group that couldn't be read aren't put under the one before it)
     let (mut in_plan, mut in_group) = (false, false);
@@ -389,6 +390,27 @@ pub fn parse(text: &str) -> Result<(Tactics, Vec<String>), String> {
     Ok((t, skipped))
 }
 
+/// The version a file's first line says (`lsp 2`: made by a newer app); 0 when it says none.
+pub fn version_of(text: &str) -> u32 {
+    let head = text.lines().map(str::trim).find(|l| !l.is_empty() && !l.starts_with("//")).unwrap_or("");
+    let mut w = head.split_whitespace();
+    match (w.next(), w.next()) {
+        (Some("lsp"), Some(v)) => v.parse().unwrap_or(0),
+        _ => 0,
+    }
+}
+
+/// The file's text, written by the newest of this app and the file it came from: a newer app's
+/// lines are kept (`lines`), and so is the version that says how to read them.
+pub fn write_as(t: &Tactics, version: u32) -> String {
+    let text = write(t);
+    if version > VERSION {
+        text.replacen(&format!("lsp {VERSION}\n"), &format!("lsp {version}\n"), 1)
+    } else {
+        text
+    }
+}
+
 /// Saved throws deleted and renamed, by id. Plans name a throw by its id, so they keep using a renamed
 /// one. An id that isn't there any more (deleted in the game meanwhile) is passed over.
 pub fn edit_throws(t: &mut Tactics, delete: &[String], rename: &BTreeMap<String, String>) -> Result<(), String> {
@@ -398,10 +420,10 @@ pub fn edit_throws(t: &mut Tactics, delete: &[String], rename: &BTreeMap<String,
         if let Some(name) = rename.get(&id(x)) {
             let name = name.trim();
             if plain(name).is_empty() {
-                return Err("Every saved throw needs a name.".into());
+                return Err(Msg::new("tools.tactics.throwNeedsName", "Every saved throw needs a name.").en());
             }
             if bad_name(name) {
-                return Err(format!("\"{name}\" is too long for a throw's name, or has a character it can't use."));
+                return Err(Msg::new("tools.tactics.badThrowName", "\"{{name}}\" is too long for a throw's name, or has a character it can't use.").arg("name", name).en());
             }
             x.name = name.to_string();
         }
@@ -409,7 +431,7 @@ pub fn edit_throws(t: &mut Tactics, delete: &[String], rename: &BTreeMap<String,
     // (only one that was just renamed can be in the way)
     for (i, x) in t.throws.iter().enumerate().filter(|(_, x)| rename.contains_key(&id(x))) {
         if t.throws.iter().enumerate().any(|(j, y)| j != i && plain(&y.name) == plain(&x.name)) {
-            return Err(format!("There's already a throw called \"{}\".", x.name));
+            return Err(Msg::new("tools.tactics.sameThrow", "There's already a throw called \"{{name}}\".").arg("name", &x.name).en());
         }
     }
     Ok(())
@@ -479,6 +501,22 @@ mod tests {
         let mut t = good;
         edit_throws(&mut t, &["2".into()], &map(&[("1", "Long")])).unwrap();
         assert_eq!(t.throws.len(), 1);
+    }
+
+    #[test]
+    fn tactics_newer_files_keep_their_version() {
+        let text = "// made elsewhere\nlsp 3\nplan t name=A\ngroup 1\nstop 1 2 3 dance=yes\nweather rain\n";
+        assert_eq!(version_of(text), 3);
+        assert_eq!(version_of("lsp\n"), 0);
+        assert_eq!(version_of(FILE), 1);
+        let (t, skipped) = parse(text).unwrap();
+        assert!(skipped.is_empty());
+        let out = write_as(&t, version_of(text));
+        assert!(out.starts_with("lsp 3\n"), "{out}");
+        assert!(out.contains("dance=yes") && out.contains("\nweather rain\n"), "{out}");
+        assert_eq!(parse(&out).unwrap().0, t);
+        // an older one is written as this app's
+        assert!(write_as(&t, 0).starts_with(&format!("lsp {VERSION}\n")));
     }
 
     #[test]

@@ -25,6 +25,7 @@ use axum::http::{HeaderMap, StatusCode};
 use axum::response::Response;
 use axum::routing::{get, post};
 use axum::Router;
+use crate::i18n::Msg;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -201,29 +202,30 @@ async fn api_shared(State(st): State<Shared>, Path(name): Path<String>) -> Respo
 
 async fn api_shared_add(State(st): State<Shared>, Path(name): Path<String>, h: HeaderMap) -> Response {
     let r = match find_map(&st, &name) {
-        _ if !crate::panel_api::from_panel(&h) => Err(Fail::new(StatusCode::FORBIDDEN, "Only Loner-Strike's own pages can change tactics.")),
+        _ if !crate::panel_api::from_panel(&h) => Err(Fail::new(StatusCode::FORBIDDEN, super::tactics::ONLY_PAGES)),
         Err(f) => Err(f),
         Ok((game, name)) => {
             blocking(move || {
-                let theirs = shared(&game, &name).ok_or_else(|| Fail::new(StatusCode::OK, "This map didn't come with plans that can be added."))?;
-                let from = super::tactics::read_path(&game, &name);
-                // (one's own that can't be read is never saved over)
-                let mut mine = if from.is_file() {
-                    let b = std::fs::read(&from).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't read the tactics file ({e}).")))?;
-                    format::parse(&String::from_utf8_lossy(&b)).map_err(|e| Fail::new(StatusCode::OK, e))?.0
-                } else {
-                    Tactics::default()
-                };
+                let theirs = shared(&game, &name).ok_or_else(|| Fail::new(StatusCode::OK, Msg::new("tools.tactics.noShared", "This map didn't come with plans that can be added.").en()))?;
+                // (one's own that can't be read is never saved over; a newer app's stays its version)
+                let super::tactics::Read { t: mut mine, version, .. } = super::tactics::read_file(&super::tactics::read_path(&game, &name))?;
+                let had = mine.plans.len();
+                let fresh = theirs.plans.iter().filter(|p| !mine.plans.iter().any(|q| same_plan(q, p))).count();
                 add(&mut mine, theirs);
-                let text = format::write(&mine);
-                let why = format::problem(&mine).or_else(|| (text.len() > format::MAX_FILE).then(|| "That's more than a map's tactics file can hold.".to_string()));
+                let text = format::write_as(&mine, version);
+                let why = format::problem(&mine).or_else(|| (text.len() > format::MAX_FILE).then(|| Msg::new("tools.tactics.tooBig", "That's more than a map's tactics file can hold.").en()));
                 if let Some(why) = why {
                     return Err(Fail::new(StatusCode::OK, why));
                 }
                 let to = game.dir.join("maps").join(format!("{name}.lsp"));
-                std::fs::create_dir_all(game.dir.join("maps")).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't make the maps folder ({e}).")))?;
-                crate::sys::write_atomic(&to, text.as_bytes()).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't save the tactics ({e}).")))?;
-                Ok(json!({"ok": true}))
+                if to.is_file() {
+                    crate::safety::before("Tactics", &format!("Added the plans that came with {name}"), &to);
+                }
+                std::fs::create_dir_all(game.dir.join("maps")).map_err(|e| Fail::new(StatusCode::OK, Msg::new("tools.tactics.couldntMakeFolder", "Couldn't make the maps folder ({{reason}}).").arg("reason", e).en()))?;
+                crate::sys::write_atomic(&to, text.as_bytes()).map_err(|e| Fail::new(StatusCode::OK, Msg::new("tools.tactics.couldntSave", "Couldn't save the tactics ({{reason}}).").arg("reason", e).en()))?;
+                // (a map has room for so many: those past it weren't added)
+                let added = mine.plans.len() - had;
+                Ok(json!({"ok": true, "added": added, "full": fresh.saturating_sub(added)}))
             })
             .await
         }
