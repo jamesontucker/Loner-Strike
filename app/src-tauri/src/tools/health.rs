@@ -1915,7 +1915,7 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
         for (rel, text) in &c.files {
             write(&gdir.join(rel), text)?;
         }
-        for f in ["career_result.json", "career_live.json", "career_feel_result.json", "career_feel_live.json"] {
+        for f in ["career_result.json", "career_live.json", "career_feel_result.json", "career_feel_live.json", crate::career::lockermem::RESULT] {
             let _ = std::fs::remove_file(gdir.join("addons/amxmodx/data/gamemodes").join(f));
         }
         // co-op: the night's binary files (game feel sprites, clan models)
@@ -2146,7 +2146,7 @@ fn tidy_career(hidden: &Path, game: &str) {
     tidy(hidden, game);
     let gd = hidden.join(game);
     let data = gd.join("addons/amxmodx/data/gamemodes");
-    for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json"] {
+    for f in ["career_match.ini", "people_fixed.ini", "career_result.json", "career_live.json", crate::career::lockermem::INI, crate::career::lockermem::RESULT] {
         let _ = std::fs::remove_file(data.join(f));
     }
     crate::career::feel::clear(&gd, &data);
@@ -2219,7 +2219,7 @@ fn run_career(p: Plan) -> Result<Option<String>, String> {
     });
     std::fs::create_dir_all(&c.out).map_err(|e| e.to_string())?;
     let data = gdir.join("addons/amxmodx/data/gamemodes");
-    for f in ["career_result.json", "career_live.json", "career_feel_result.json", "career_feel_live.json"] {
+    for f in ["career_result.json", "career_live.json", "career_feel_result.json", "career_feel_live.json", crate::career::lockermem::RESULT] {
         let _ = std::fs::remove_file(c.out.join(f));
         if data.join(f).is_file() {
             std::fs::copy(data.join(f), c.out.join(f)).map_err(|e| e.to_string())?;

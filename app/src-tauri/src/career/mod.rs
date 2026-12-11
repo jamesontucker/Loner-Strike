@@ -49,6 +49,7 @@ pub mod rivalry;
 pub mod site;
 pub mod kick;
 pub mod knows;
+pub mod lockermem; // what was said in the Locker room, remembered in real matches
 pub mod consequences;
 pub mod coop;
 pub mod crash;
@@ -511,6 +512,11 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         let looks_before = feel::look_ids(c);
         let starts = round_starts(&o);
         let starts = (starts.len() == o.log.len() && !starts.is_empty()).then_some(starts);
+        // (what gm_botchat saw of the Locker room's promises tonight: lockermem.rs)
+        let talk = if n.state == "simulating" { read(sim_dir(c, &id).join(lockermem::RESULT)) } else { game_for(st, c).ok().and_then(|g| read(g.data.join(lockermem::RESULT))) };
+        if let (Some(t), Some(nn)) = (talk, c.night_mut(&n.id)) {
+            nn.extra.insert("talkResult".into(), json!(t));
+        }
         finish_night(c, &n, o);
         // (game feel: what gm_careerfeel saw, the scrapbook, highlights, rewards; its files go)
         let g = (n.state == "playing" || n.how == "coop").then(|| game_for(st, c).ok()).flatten();
@@ -1870,18 +1876,27 @@ async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Js
             counted = Some(choice);
         }
         // the reply in their own words, when the model's up (else the written reply stands)
-        if crate::smartchat::ready_for_talk() {
+        let up = crate::smartchat::ready_for_talk();
+        let mut reply = None;
+        if up {
             if let Some(r) = talk::request(&c, &req.to, &req.text, &req.history, &req.memories) {
                 if let Some(text) = crate::smartchat::reply_now(&r) {
                     talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
+                    reply = Some(text);
                 }
             }
         }
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "say", "chan": req.chan, "event": req.event, "counted": counted}));
+        // (a promise, a plan, an ask, an argument...: he remembers it in the game, lockermem.rs;
+        // the local model reads a line the rules can't place, when it's up)
+        let ask = |p: &str| crate::smartchat::complete_now(p, 16);
+        let model: Option<&dyn Fn(&str) -> Option<String>> = if up { Some(&ask) } else { None };
+        let remembered = lockermem::from_typed(&mut c, &req.to, "you", &req.text, reply.as_deref(), model);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "say", "chan": req.chan, "event": req.event, "counted": counted, "remembered": remembered.len()}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => {
                 let mut v = view(&c, None);
                 v["counted"] = json!(counted);
+                v["remembered"] = json!(remembered.len());
                 ok(v)
             }
             Err(e) => err(e),
@@ -2265,6 +2280,71 @@ struct KickReq {
     told: bool,
 }
 
+/// What the bots remember from the Locker room (lockermem.rs), each in plain words: who, about
+/// whom ("you" or a co-op friend's player id), the kind, how it went, until which week
+async fn api_talked(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || match load(&id) {
+        Ok(c) => {
+            let list: Vec<Value> = lockermem::list(&c)
+                .iter()
+                .filter(|t| t.until >= c.week)
+                .map(|t| {
+                    let name = |p: &str| if p == "you" { "you".to_string() } else { c.player(p).map(|x| x.name.clone()).unwrap_or_default() };
+                    json!({"id": t.id, "who": t.who, "whoName": name(&t.who), "person": t.person, "personName": name(&t.person), "kind": t.kind, "act": t.act, "what": t.what, "map": t.map, "state": t.state, "week": t.week, "until": t.until, "src": t.src, "text": lockermem::talk_text(t, &name(&t.person))})
+                })
+                .collect();
+            ok(json!({"ok": true, "week": c.week, "talked": list}))
+        }
+        Err(e) => err(e),
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct TalkedForgetReq {
+    /// one moment (its id); else `who`: everything one bot remembers from the Locker room; neither:
+    /// everything every bot does
+    #[serde(default)]
+    id: Option<u32>,
+    #[serde(default)]
+    who: Option<String>,
+}
+
+/// Forgets what the bots remember from the Locker room (lockermem.rs): one moment, one bot's, or
+/// everything. Works on any career on this computer (privacy isn't a move in the game)
+async fn api_talked_forget(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<TalkedForgetReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let who = req.who.as_deref().filter(|w| !w.trim().is_empty());
+        if let Some(w) = who {
+            if c.player(w).is_none() {
+                return err(crate::i18n::Msg::new("career.noSuchPlayer", "That player isn't in this career.").en());
+            }
+        }
+        let gone = lockermem::forget(&mut c, req.id, who, None);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "talkedForget", "one": req.id.is_some(), "who": who, "gone": gone}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["forgot"] = json!(gone);
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 /// Kicks a clan member (kick.rs): gone, or back for revenge in a league clan
 async fn api_kick(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<KickReq>) -> Reply {
     if !from_panel(&headers) {
@@ -2592,6 +2672,12 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     finish_night_core(c, n, o);
     // (the Career additions: tiredness, crowds, the site, rivalries, looks, cups, the week's extras)
     more::after_night(c, n, &kept);
+    // (what was said in the Locker room: promises kept or broken, plans, asks; lockermem.rs)
+    let judged = c.night(&n.id).and_then(|x| x.extra.get("talkResult")).and_then(|v| v.as_str()).map(|t| lockermem::parse_result(t, &night::match_id(c, n))).unwrap_or_default();
+    lockermem::after_night(c, n, &kept, &judged);
+    if let Some(nn) = c.night_mut(&n.id) {
+        nn.extra.remove("talkResult");
+    }
     // (a bot friend who was a ringer tonight goes home: friends.rs)
     friends::tidy(c);
 }
@@ -2786,7 +2872,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     let data = "addons/amxmodx/data/gamemodes";
     let mut files = vec![
         (night::PROFILE.to_string(), night::profile_db(c, &all)),
-        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(c, &all)),
+        (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini_for(c, Some(&n), &all)),
         (format!("{data}/{}", night::MATCH_FILE), night::match_ini(c, &n, &match_id)),
     ];
     if n.kind != "tryout" {
@@ -2946,6 +3032,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/clan", post(api_clan))
         .route("/api/career/:id/crest", post(api_crest))
         .route("/api/career/:id/friends", post(api_friends))
+        .route("/api/career/:id/talked", get(api_talked))
+        .route("/api/career/:id/talked/forget", post(api_talked_forget))
         // co-op Career: the host's panel and the friend's own side (coop/)
         .merge(coop::routes())
 }

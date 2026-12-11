@@ -228,7 +228,7 @@ pub fn list() -> Vec<Value> {
 
 /// What a friend's app does in the clan: passed to the host's app, which decides
 pub fn act(id: &str, what: &str, body: &Value) -> Result<Value, String> {
-    const MAY: &[&str] = &["player", "ready", "say", "available", "crashed", "vote", "suggest", "offnight", "officer"];
+    const MAY: &[&str] = &["player", "ready", "say", "available", "crashed", "vote", "suggest", "offnight", "officer", "forget"];
     if !MAY.contains(&what) {
         return Err(crate::i18n::Msg::new("coop.badDo", "That isn't something the Co-op panel does.").en());
     }

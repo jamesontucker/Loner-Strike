@@ -35,8 +35,10 @@ pub struct ReplyReq {
     /// a bot friend made after a real player: the model plays a fictional character with that
     /// personality only and never claims anything about the real person (the user's rule)
     pub fictional: bool,
-    /// what the bot remembers of this person from other days (gm_people's moments, the strongest
-    /// first, at most 2: "clutched a 1v3 with you on inferno, 3 days ago"); empty with memory off
+    /// what the bot remembers of this person from other days, at most 3: on a Career night what was
+    /// said in the Locker room first ("Kev promised in irc to hold b"; career/lockermem.rs), then
+    /// gm_people's moments, the strongest first ("clutched a 1v3 with you on inferno, 3 days ago");
+    /// empty with memory off
     pub memory: Vec<String>,
     /// what the bot calls this person ("" none yet, or memory off)
     pub nickname: String,
@@ -73,7 +75,7 @@ impl ReplyReq {
         self.traits = plain(&self.traits, 160);
         self.relation = plain(&self.relation, 24).to_lowercase();
         self.lobby = plain(&self.lobby, 12).to_lowercase();
-        self.memory = self.memory.iter().take(2).map(|l| plain(l, 80)).filter(|l| !l.is_empty()).collect();
+        self.memory = self.memory.iter().take(3).map(|l| plain(l, 100)).filter(|l| !l.is_empty()).collect();
         self.nickname = plain(&self.nickname, 24);
         let n = self.events.len();
         self.events = self.events.split_off(n.saturating_sub(3)).iter().map(|l| plain(l, 80)).filter(|l| !l.is_empty()).collect();
@@ -914,17 +916,17 @@ mod tests {
         assert!(!serde_json::from_value::<ReplyReq>(json!({"bot": "x"})).unwrap().fictional);
     }
 
-    /// Memories and a nickname reach the model's line about who it is; at most 2, cut to size.
+    /// Memories and a nickname reach the model's line about who it is; at most 3, cut to size.
     #[test]
     fn memory_and_nickname_in_the_prompt() {
         let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Nap", "human": "Player", "message": "hi",
-            "memory": ["Player clutched a 1v3 with you on inferno, 3 days ago", "Player teamkilled you on dust2, yesterday", "a third"],
+            "memory": ["Player promised in irc to hold b on inferno", "Player clutched a 1v3 with you on inferno, 3 days ago", "Player teamkilled you on dust2, yesterday", "a fourth"],
             "nickname": "clutch god"})).unwrap().tidy();
-        assert_eq!(r.memory.len(), 2);
+        assert_eq!(r.memory.len(), 3);
         let w = r.who();
-        assert!(w.contains("remembers: Player clutched a 1v3 with you on inferno, 3 days ago; Player teamkilled you on dust2, yesterday"), "{w}");
+        assert!(w.contains("remembers: Player promised in irc to hold b on inferno; Player clutched a 1v3 with you on inferno, 3 days ago; Player teamkilled you on dust2, yesterday"), "{w}");
         assert!(w.contains("calls Player \"clutch god\""), "{w}");
-        assert!(!w.contains("a third"));
+        assert!(!w.contains("a fourth"));
         let none = serde_json::from_value::<ReplyReq>(json!({"bot": "Nap", "human": "Player"})).unwrap().tidy();
         assert!(!none.who().contains("remembers") && !none.who().contains("calls"));
     }

@@ -315,6 +315,7 @@
     "noSuchEvent": "That message isn't there anymore.",
     "noSuchGear": "That isn't in the shop.",
     "noSuchNight": "That night isn't in the career.",
+    "noSuchPlayer": "That player isn't in this career.",
     "noSuchRound": "That round isn't in the night.",
     "noVeto": "There's no map veto waiting.",
     "noWorlds": "There's no LAN on.",

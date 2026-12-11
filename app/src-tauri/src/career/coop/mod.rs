@@ -629,7 +629,9 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
     json!({
         "career": {"id": c.id, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week, "consequences": super::consequences::level(c), "pace": c.pace},
         "host": k.host,
-        "me": {"id": m.id, "name": m.name, "officer": m.officer, "made": me.is_some(), "player": me.map(|p| card(c, p, true))},
+        "me": {"id": m.id, "name": m.name, "officer": m.officer, "made": me.is_some(), "player": me.map(|p| card(c, p, true)),
+               // (what the bots remember from what this friend said in #clan: theirs alone, lockermem.rs)
+               "talked": me.map(|p| super::lockermem::of_person(c, &p.id).iter().map(|t| json!({"id": t.id, "who": c.player(&t.who).map(|x| x.name.clone()).unwrap_or_default(), "kind": t.kind, "state": t.state, "text": super::lockermem::talk_text(t, "you")})).collect::<Vec<_>>()).unwrap_or_default()},
         "roster": roster,
         "people": people_count(c),
         "next": next,
@@ -1227,18 +1229,27 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
                 Ok(())
             })?;
             // a bot named in the line answers in his own words when AI Conversation is up (outside
-            // the career's lock: the model takes a moment); otherwise the line just stands
-            if crate::smartchat::ready_for_talk() {
-                let low = text.to_lowercase();
-                let bot = c.players.iter().find(|p| p.clan == c.clan.id && !is_human(p) && p.name.len() >= 3 && low.contains(&p.name.to_lowercase())).map(|p| p.id.clone());
-                if let Some(bot) = bot {
-                    let history: Vec<String> = clan_lines(&c).iter().rev().take(6).rev().map(|l| format!("<{}> {}", l["name"].as_str().unwrap_or(""), l["args"]["text"].as_str().unwrap_or(""))).collect();
-                    if let Some(reply) = super::talk::request(&c, &bot, &text, &history, &[]).and_then(|r| crate::smartchat::reply_now(&r)) {
-                        let _ = their_change(m, |c| {
-                            super::talk::say_raw(c, "#clan", &bot, &reply, "");
-                            Ok(())
-                        });
-                    }
+            // the career's lock: the model takes a moment); otherwise the line just stands. What
+            // the friend said to him is remembered as theirs (a promise, a plan, an ask...:
+            // lockermem.rs; the model reads a line the rules can't place, when it's up)
+            let low = text.to_lowercase();
+            let bot = c.players.iter().find(|p| p.clan == c.clan.id && !is_human(p) && p.name.len() >= 3 && low.contains(&p.name.to_lowercase())).map(|p| (p.id.clone(), p.name.clone()));
+            if let Some((bot, name)) = bot {
+                let up = crate::smartchat::ready_for_talk();
+                let pid = player_of(&c, &m.id).map(|p| p.id.clone()).unwrap_or_default();
+                let history: Vec<String> = clan_lines(&c).iter().rev().take(6).rev().map(|l| format!("<{}> {}", l["name"].as_str().unwrap_or(""), l["args"]["text"].as_str().unwrap_or(""))).collect();
+                let reply = if up { super::talk::request_for(&c, &bot, &pid, &text, &history, &[]).and_then(|r| crate::smartchat::reply_now(&r)) } else { None };
+                let ask = |p: &str| crate::smartchat::complete_now(p, 16);
+                let model: Option<&dyn Fn(&str) -> Option<String>> = if up { Some(&ask) } else { None };
+                let (found, src) = super::lockermem::read_typed(&name, &text, reply.as_deref(), model);
+                if reply.is_some() || !found.is_empty() {
+                    let _ = their_change(m, |c| {
+                        if let Some(reply) = &reply {
+                            super::talk::say_raw(c, "#clan", &bot, reply, "");
+                        }
+                        super::lockermem::keep_found(c, &bot, &pid, found.clone(), src, reply.as_deref());
+                        Ok(())
+                    });
                 }
             }
             Ok(json!({"ok": true}))
@@ -1271,6 +1282,16 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
         "card" => {
             let c = their_career(m)?;
             card_for(&c, &s("night"))
+        }
+        "forget" => {
+            // what the bots remember from what this friend said in #clan: one moment ("id"), or all
+            // of theirs; never anyone else's (lockermem.rs)
+            let one = b["id"].as_u64().map(|i| i as u32);
+            let (gone, _) = their_change(m, |c| {
+                let pid = player_of(c, &m.id).map(|p| p.id.clone()).ok_or_else(|| crate::i18n::Msg::new("coop.makeFirst", "Make your player first.").en())?;
+                Ok(super::lockermem::forget(c, one, None, Some(&pid)))
+            })?;
+            Ok(json!({"ok": true, "forgot": gone}))
         }
         "crashed" => {
             // (once per night: nights.rs keeps who said so)
@@ -1564,6 +1585,7 @@ friend_post!(api_friend_suggest, "suggest");
 friend_post!(api_friend_offnight, "offnight");
 friend_post!(api_friend_officer, "officer");
 friend_post!(api_friend_card, "card");
+friend_post!(api_friend_forget, "forget");
 
 /// The app window's routes (the host's panel, and the friend's own side: friend.rs)
 pub fn routes() -> Router<Shared> {
@@ -1589,6 +1611,7 @@ pub fn share_routes() -> Router<Shared> {
         .route("/api/coop/friend/offnight", post(api_friend_offnight))
         .route("/api/coop/friend/officer", post(api_friend_officer))
         .route("/api/coop/friend/card", post(api_friend_card))
+        .route("/api/coop/friend/forget", post(api_friend_forget))
 }
 
 #[cfg(test)]

@@ -243,12 +243,40 @@ went (meetings missed, grenades), a clutch, how it ended, and whether you went w
 sent you. Each reason is {key, args} for the page; with AI Conversation up, the coach phrases the
 same facts in his own words (nothing added). Works fully without AI Conversation.
 
+## The Locker room in the game (career/lockermem.rs)
+What was said in the Locker room is remembered in real matches (the user, 2026-12-11). Small and
+structured, in the career save (`talked`), never a transcript: one short line per moment.
+- Kinds: promise (hold a spot, drop a gun, a start, "we win this one", carry, entry, jerseys), plan
+  for a map ("rush b on inferno"), ask (slow down, push, play with the team, fix your game),
+  argument, praise, joke, nickname. Bad ones (arguments, broken promises) fade after 3 weeks, good
+  ones after 6; 6 per bot and person.
+- From: written choices map to moments (`from_choice`, from story::answer, so a typed answer
+  classified to a choice too); with AI Conversation, typed lines are read by precise rules first,
+  the local model only for a line with a cue the rules can't place, its answer checked against the
+  line (`read_typed`, `from_model`).
+- A night: `career_talk.ini` (gm_botchat_locker.inc) has the 3 most relevant per bot and person
+  tonight (open promises, plans and asks for this map first). The model gets them first in what the
+  bot remembers (JSON `memory`, the trained prompt's `remembers:`); written lines
+  (`botchat-locker.ini`) remind in the first rounds (3 a night), call out a hold promise broken twice
+  and praise one kept three rounds. An ask he agreed to changes people_fixed.ini (slow down:
+  aggression -15).
+- The game checks "hold <spot>" (20 s into each CT round) and "drop <gun>" and writes
+  `career_talk_result.txt`; after the night (`after_night` from finish_night) each moment for it is
+  settled (kept/broken, worked/flopped, listened/ignored), he says so in #clan, a promise moves how
+  he feels about you by one, and the Locker room's prompt quotes how it went.
+- Privacy: the Locker room's person panel lists them with a forget per moment and per bot, Settings
+  has Clear all (`GET /:id/talked`, `POST /:id/talked/forget {id?, who?}`, asks over MCP). Co-op:
+  per person (a friend's are keyed by their player id, the game knows them by their game name);
+  friends see and forget only their own (`/api/coop/friend/forget`).
+
 ## The files a night is played from
 In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name>`: Skill = 0.75 aim + 0.25 reflexes,
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
 - `career_match.ini` (gm_scrim): `id kind maxrounds playall knife overtime side0 human team0 team1 bots0 bots1`
 - `people_fixed.ini` (gm_people `[people]`): archetype, traits, temper from nerve (72+ chill, 55 and
   below tilty), playstyle from the position, and `aim= reflexes= aggression= teamwork=`.
+- `career_talk.ini` (gm_botchat): what was said in the Locker room (above); gm_botchat writes
+  `career_talk_result.txt` back.
 
 Every plugin reads them only when `localinfo ls_career` is set and matches, so files left behind by a
 crash change nothing in a normal game:

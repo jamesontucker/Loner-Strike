@@ -1619,6 +1619,31 @@ fn botmemory_routes_follow_the_policy() {
     assert!(matches!(routes::policy("POST", "/api/botmemory/forget-all", &none), routes::Policy::UserOnly(_)));
 }
 
+/// What a career's bots remember from the Locker room (career/lockermem.rs): reading is plain;
+/// forgetting asks, saying one moment, one bot's (by name) or everything; a friend forgetting
+/// their own asks too
+#[test]
+fn career_talked_routes_follow_the_policy() {
+    let none = json!({});
+    assert_eq!(routes::policy("GET", "/api/career/c-1/talked", &none), routes::Policy::Read);
+    match routes::policy("POST", "/api/career/c-1/talked/forget", &json!({"id": 3})) {
+        routes::Policy::Ask(w) => assert!(w.contains("one thing"), "{w}"),
+        other => panic!("forgetting one asks: {other:?}"),
+    }
+    match routes::policy("POST", "/api/career/c-1/talked/forget", &json!({"who": "nap"})) {
+        routes::Policy::Ask(w) => assert!(w.contains("everything nap remembers"), "{w}"),
+        other => panic!("forgetting one bot's asks: {other:?}"),
+    }
+    match routes::policy("POST", "/api/career/c-1/talked/forget", &none) {
+        routes::Policy::Ask(w) => assert!(w.contains("every bot"), "{w}"),
+        other => panic!("forgetting everything asks: {other:?}"),
+    }
+    match routes::policy("POST", "/api/coop/joined/j1/act", &json!({"do": "forget"})) {
+        routes::Policy::Ask(w) => assert!(w.contains("remember from what you said"), "{w}"),
+        other => panic!("a friend forgetting asks: {other:?}"),
+    }
+}
+
 /// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon
 /// is a change, removing one asks, the whole-list save asks (a weapon left out is removed), and
 /// sending to servers and publishing ask; nothing about weapons is let through unlisted.
@@ -1929,7 +1954,7 @@ const BY_HAND: &[(&str, &[&str])] = &[
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
     ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "game_address", "port", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind", "wait", "pings", "balance", "spectators"]),
-    ("/api/coop/joined/:id/act", &["do", "do2", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes", "numbers", "country", "age", "pos", "gun", "bio", "gender", "stats"]),
+    ("/api/coop/joined/:id/act", &["do", "do2", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes", "numbers", "country", "age", "pos", "gun", "bio", "gender", "stats", "id"]),
     ("/api/gb/install", &["mod", "file", "section"]),
     ("/api/gb/uninstall", &["mod", "section"]),
     ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),

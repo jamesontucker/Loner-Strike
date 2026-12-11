@@ -54,6 +54,12 @@ pub fn classify(text: &str, labels: &[String], feels: &[i8]) -> usize {
 /// The prompt for one reply: who they are and how they feel, what they remember (the page sends
 /// those lines as it shows them), the last lines here
 pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: &[String]) -> Option<crate::smartchat::reply::ReplyReq> {
+    request_for(c, who, "you", text, history, memories)
+}
+
+/// request, for one person ("you" the host, or a co-op friend's player id): what was said in the
+/// Locker room before (promises, plans, how they went: lockermem.rs) is theirs alone
+pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[String], memories: &[String]) -> Option<crate::smartchat::reply::ReplyReq> {
     let p = c.player(who)?;
     let feel = match p.feel {
         f if f >= 3 => "likes you a lot",
@@ -84,10 +90,19 @@ pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: 
             events,
             rude: true,
             lobby: "normal".into(),
+            memory: said_before(c, who, person),
             ..Default::default()
         }
         .tidy(),
     )
+}
+
+/// What was said in the Locker room before that he remembers (lockermem.rs): the 2 that matter
+/// most (open promises and plans first, then the strongest, the newest), with how they went
+pub fn said_before(c: &Career, who: &str, person: &str) -> Vec<String> {
+    let mut v: Vec<super::lockermem::Talked> = super::lockermem::list(c).into_iter().filter(|t| t.who == who && t.person == person && t.until >= c.week).collect();
+    v.sort_by_key(|t| (std::cmp::Reverse((t.state.is_empty() && matches!(t.kind.as_str(), "promise" | "plan")) as u8), std::cmp::Reverse(t.weight.unsigned_abs()), std::cmp::Reverse(t.id)));
+    v.iter().take(2).map(|t| super::lockermem::talk_text(t, "you")).collect()
 }
 
 /// Your line in a channel (kept as you typed it: it isn't translated)
@@ -133,6 +148,13 @@ mod tests {
         assert!(r.events.iter().any(|e| e.contains("paused")) && r.events.iter().any(|e| e.contains("likes you")));
         assert_eq!(r.history, ["<Leek> gg"]);
         assert!(request(&c, "nobody", "hi", &[], &[]).is_none());
+        // what was said in the Locker room before, with how it went (lockermem.rs)
+        let mut c = c;
+        super::super::lockermem::from_typed(&mut c, "celery", "you", "ill hold b on inferno", None, None);
+        super::super::lockermem::from_typed(&mut c, "celery", "kev", "ur trash", None, None);
+        let r = request(&c, "celery", "you there?", &[], &[]).unwrap();
+        assert_eq!(r.memory, ["you promised in irc to hold b on inferno"]);
+        assert_eq!(request_for(&c, "celery", "kev", "hi", &[], &[]).unwrap().memory, ["you called him trash in irc"]);
         let (labels, feels) = choices_of("poach", &["a".into(), "b".into(), "c".into()]);
         assert_eq!((labels.len(), feels.len()), (2, 2));
     }
