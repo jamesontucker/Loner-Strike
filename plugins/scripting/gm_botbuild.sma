@@ -7537,6 +7537,8 @@ team_up(const bots[], nb)
 		}
 	}
 	dbg("builders teamed up:%s", n ? line : " none new")
+}
+
 // Where the builders' plan (the map's Tactics, side "builders") puts the base: the last stop of the first
 // builder bot's part (false: no plan this round)
 bool:plan_base(Float:at[3])
