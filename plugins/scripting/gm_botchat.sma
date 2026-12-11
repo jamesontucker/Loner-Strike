@@ -833,6 +833,9 @@ public plugin_init()
 	// another one says its written line instead
 	g_pAiLangs = register_cvar("gm_ai_model_langs", "en")
 	register_srvcmd("gm_botchat_reload", "cmd_reload")
+	// a Career night's Locker room talk (gm_botchat_locker.inc)
+	register_srvcmd("gm_locker_show", "cmd_locker_show")
+	RegisterHam(Ham_Touch, "weaponbox", "fw_lk_box_touch", 1)
 	// Loner-Strike's engine (ReHLDS fork) runs this when a person starts and stops talking
 	register_srvcmd("gm_voice", "cmd_voice")
 	register_srvcmd("gm_botchat_ask", "cmd_ask")
@@ -964,6 +967,7 @@ public ev_round_live()
 	rules_round()
 	favors_round()
 	friend_shadow_round()
+	locker_round_live()
 }
 
 new Float:g_DefuseAt[33], Float:g_PlantAt[33]
@@ -1226,6 +1230,8 @@ public plugin_cfg()
 	g_PeopleLib = bool:LibraryExists("gm_people", LibType_Library)
 	g_BuyMode = !mode[0] || equal(mode, "classic") || equal(mode, "match") || equal(mode, "war3") || equal(mode, "shero")
 	find_spots()
+	// (a Career night: what was said in the Locker room, gm_botchat_locker.inc)
+	locker_load()
 	g_MatchMode = bool:equal(mode, "match")
 	g_GunGame = bool:equal(mode, "gungame", 7)
 	if (g_GunGame)
@@ -4884,9 +4890,13 @@ fill_memory(id, other, text[], len)
 	if (contain(text, "{nickname}") == -1 && contain(text, "{moment_") == -1 && contain(text, "{days}") == -1)
 		return
 	new nick[24], kind[16], map[32], days, detail, bool:has
+	// (a nickname from the Locker room first, on a Career night)
+	if (other >= 1 && other <= MaxClients && is_user_connected(other))
+		locker_nick(id, other, nick, charsmax(nick))
 	if (moments_ok() && other >= 1 && other <= MaxClients && is_user_connected(other))
 	{
-		people_nickname(id, other, nick, charsmax(nick))
+		if (!nick[0])
+			people_nickname(id, other, nick, charsmax(nick))
 		has = people_moment(id, other, kind, charsmax(kind), map, charsmax(map), days, detail) == 1
 	}
 	if (!nick[0])
@@ -5202,6 +5212,7 @@ public ev_newround()
 	for (new i = 0; i <= MaxClients; i++)
 		g_HurtCalled[i] = false
 	g_Freeze = true
+	locker_round()
 	g_GameStamp++
 	g_RoundOver = false
 	g_LastRound = get_gametime()
@@ -19330,24 +19341,28 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	// a friend made after a real player: the app tells the model it's a fictional character
 	if (fictional_bot(bot))
 		add(body, charsmax(body), "^"fictional^": true, ")
-	// what it remembers of them from other days, and what it calls them (memory on)
-	if (moments_ok() && mem_person(human))
+	// what it remembers of them: on a Career night what was said in the Locker room first
+	// (gm_botchat_locker.inc), then other days (memory on); 3 at most, and what it calls them
 	{
-		new mem[200], nk[24]
-		if (people_memory_text(bot, human, mem, charsmax(mem)) == 1)
+		new lines[3][144], nl = locker_memory(bot, human, lines, sizeof lines, charsmax(lines[]))
+		new mem[200], nk[24], parts[2][100], np
+		if (moments_ok() && mem_person(human) && people_memory_text(bot, human, mem, charsmax(mem)) == 1)
+			np = explode_string(mem, "; ", parts, sizeof parts, charsmax(parts[]))
+		if (nl + np > 0)
 		{
-			new parts[2][100]
-			new np = explode_string(mem, "; ", parts, sizeof parts, charsmax(parts[]))
 			add(body, charsmax(body), "^"memory^": [")
-			for (new k = 0; k < np; k++)
+			for (new k = 0; k < nl + np && k < 3; k++)
 			{
 				add(body, charsmax(body), k ? ", ^"" : "^"")
-				json_add(body, charsmax(body), parts[k])
+				json_add(body, charsmax(body), k < nl ? lines[k] : parts[k - nl])
 				add(body, charsmax(body), "^"")
 			}
 			add(body, charsmax(body), "], ")
+			if (nl)
+				log_amx("[botchat] locker: the model's memory for %s has %d line(s) from the Locker room: %s", name, nl, lines[0])
 		}
-		if (people_nickname(bot, human, nk, charsmax(nk)) == 1)
+		locker_nick(bot, human, nk, charsmax(nk))
+		if (nk[0] || (moments_ok() && mem_person(human) && people_nickname(bot, human, nk, charsmax(nk)) == 1))
 			json_field(body, charsmax(body), "nickname", nk)
 	}
 	// "Bots can be rude" and the lobby's mood: with rude off the model teases at most
@@ -20649,14 +20664,32 @@ model_memory_line(bot, const idx[], n, window, out[], len, what = 0, human = 0)
 		add(out, len, fmt("%sgrudge: %s", parts++ ? " ^xC2;^xB7; " : "", g))
 	if (friend[0])
 		add(out, len, fmt("%sfriend: %s", parts++ ? " ^xC2;^xB7; " : "", friend))
-	// what it remembers of the person it's answering from other days (gm_people's moments: the 2
-	// strongest) and what it calls them; nothing with memory off
-	if (what != 1 && human && moments_ok() && is_user_connected(human) && mem_person(human))
+	// what it remembers of the person it's answering: on a Career night what was said in the
+	// Locker room first (gm_botchat_locker.inc), then other days (gm_people's moments: the 2
+	// strongest), 3 at most; and what it calls them. Other days' are left out with memory off
+	if (what != 1 && human && is_user_connected(human))
 	{
-		new mem[200], nk[24]
-		if (people_memory_text(bot, human, mem, charsmax(mem)) == 1)
+		new mem[400], pm[200], nk[24]
+		new nl = locker_memory_text(bot, human, mem, charsmax(mem))
+		new bool:mo = moments_ok() && mem_person(human)
+		if (mo && people_memory_text(bot, human, pm, charsmax(pm)) == 1)
+		{
+			if (nl >= 2)
+			{
+				// (one of other days' at most beside two from the Locker room)
+				new cut = contain(pm, "; ")
+				if (cut != -1)
+					pm[cut] = 0
+			}
+			if (nl < 3)
+				add(mem, charsmax(mem), fmt("%s%s", mem[0] ? "; " : "", pm))
+		}
+		if (mem[0])
 			add(out, len, fmt("%sremembers: %s", parts++ ? " ^xC2;^xB7; " : "", mem))
-		if (people_nickname(bot, human, nk, charsmax(nk)) == 1)
+		if (nl)
+			log_amx("[botchat] locker: the model's [memory] for bot %d has %d line(s) from the Locker room", bot, nl)
+		locker_nick(bot, human, nk, charsmax(nk))
+		if (nk[0] || (mo && people_nickname(bot, human, nk, charsmax(nk)) == 1))
 			add(out, len, fmt("%scalls them: %s", parts++ ? " ^xC2;^xB7; " : "", nk))
 	}
 	// (fmt 8 leaves an empty [people] / [memory] line out)
@@ -24966,3 +24999,6 @@ public task_friend_shadow(tid)
 	get_user_name(b, name, charsmax(name))
 	log_amx("[botchat] friend %s sticks with you this round", name)
 }
+
+// a Career night's Locker room talk: career_talk.ini, its lines, the promises it checks
+#include <gm_botchat_locker>

@@ -68,7 +68,9 @@ PLACEHOLDERS = {"name", "other", "map", "place", "weapon", "hs", "carrier", "us"
                 # answers to questions and requests
                 "money", "gun", "hp", "left", "ago", "site", "kills",
                 # what it remembers of the other one (gm_botchat fill_memory)
-                "nickname", "moment_map", "moment_kind", "moment_detail", "moment_when", "days"}
+                "nickname", "moment_map", "moment_kind", "moment_detail", "moment_when", "days",
+                # a Career night's Locker room talk (gm_botchat_locker.inc lk_fill)
+                "spot", "plan", "said", "ask", "nick"}
 LETTERS = set("ftsjqncokxhzpbiduwrmABCDEFGHLMNOPSTYIJKQRUVWXZ0123aeglvy456789")
 MOODS = set("-+^=")
 # later than the era (about 2008 on), whole words
@@ -80,6 +82,9 @@ ALLOW_EZ_SECTIONS = {"r_ez", "t_ez"}  # answering someone who typed it
 
 def sections_in_code():
     src = open(os.path.join(ROOT, "plugins", "scripting", "gm_botchat.sma"), encoding="latin-1").read()
+    # (and its parts: include/gm_botchat_*.inc)
+    for inc in glob.glob(os.path.join(ROOT, "plugins", "scripting", "include", "gm_botchat_*.inc")):
+        src += open(inc, encoding="latin-1").read()
     found = set(re.findall(r'"([a-z_]+)"', src))
     found |= {m for m in re.findall(r'fmt\("r_%s", tag\)', src)}
     return found
