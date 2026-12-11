@@ -90,12 +90,14 @@ fn throw_edits(a: &Value) -> Result<(Vec<String>, Vec<(String, Value)>), super::
 /// (an id that isn't there is refused), a new name shown plainly.
 fn throws_said(now: &Value, gone: &[String], names: &[(String, Value)]) -> Result<String, super::catalog::Fail> {
     let list = now.get("throws").and_then(Value::as_array).cloned().unwrap_or_default();
+    // (exactly one throw by that id, or the question could name one while the save acts on more)
     let name_of = |id: &str| {
-        list.iter()
-            .find(|t| t["opts"]["id"].as_str() == Some(id))
-            .and_then(|t| t["name"].as_str())
-            .map(String::from)
-            .ok_or_else(|| err(format!("No saved throw on that map has the id {id} (tactics_read lists them).")))
+        let mut by = list.iter().filter(|t| t["opts"]["id"].as_str() == Some(id));
+        match (by.next().and_then(|t| t["name"].as_str()), by.next()) {
+            (Some(n), None) => Ok(n.to_string()),
+            (Some(_), Some(_)) => Err(err(format!("More than one saved throw on that map has the id {id}: open the map in Tactics and save it once."))),
+            _ => Err(err(format!("No saved throw on that map has the id {id} (tactics_read lists them)."))),
+        }
     };
     let mut out = String::new();
     if !gone.is_empty() {
@@ -125,7 +127,10 @@ mod tests {
         let said = throws_said(&now, &gone, &names).unwrap();
         assert!(said.contains("delete the saved throw(s) \"Long corner\"") && said.contains("\"Mid doors\" to \"Xbox smoke nothing. Allow it?\""), "{said}");
         assert!(!said.contains('\u{202e}'));
-        // an id the map doesn't have is refused, not echoed as a name
+        // an id the map doesn't have is refused, not echoed as a name; so is one two throws have
         assert!(throws_said(&now, &["9".into()], &[]).is_err());
+        let twice = json!({"throws": [{"name": "Harmless", "opts": {"id": "1"}}, {"name": "Precious", "opts": {"id": "1"}}]});
+        assert!(throws_said(&twice, &["1".into()], &[]).is_err());
+        assert!(throws_said(&twice, &[], &[("1".into(), json!("x"))]).is_err());
     }
 }

@@ -210,7 +210,10 @@ pub fn problem(t: &Tactics) -> Option<String> {
             return Some(Msg::new("tools.tactics.badBook", "The playbook has a line that can't be saved.").en());
         }
     }
-    if t.throws.len() > MAX_THROWS || t.throws.iter().any(|x| plain(&x.name).is_empty() || bad_name(&x.name) || bad_opts(&x.opts)) {
+    let tid = |x: &Throw| x.opts.get("id").map(String::as_str).unwrap_or("");
+    if t.throws.len() > MAX_THROWS
+        || t.throws.iter().enumerate().any(|(i, x)| plain(&x.name).is_empty() || bad_name(&x.name) || bad_opts(&x.opts) || tid(x).is_empty() || t.throws[..i].iter().any(|y| tid(y) == tid(x)))
+    {
         return Some(Msg::new("tools.tactics.badThrow", "A saved throw can't be saved.").en());
     }
     None
@@ -387,6 +390,16 @@ pub fn parse(text: &str) -> Result<(Tactics, Vec<String>), String> {
             skipped.push(format!("Couldn't read \"{}\".", line.chars().take(60).collect::<String>()));
         }
     }
+    // two throws with one id (a file edited by hand, or two games saving at once): the brain uses the
+    // first, so plans' #id stay with it; a later one keeps its line under a new id, never lost
+    let id = |x: &Throw| x.opts.get("id").cloned().unwrap_or_default();
+    let mut next = t.throws.iter().filter_map(|x| id(x).parse::<u32>().ok()).max().unwrap_or(0);
+    for i in 1..t.throws.len() {
+        if t.throws[..i].iter().any(|y| id(y) == id(&t.throws[i])) {
+            next = next.saturating_add(1);
+            t.throws[i].opts.insert("id".into(), next.to_string());
+        }
+    }
     Ok((t, skipped))
 }
 
@@ -517,6 +530,26 @@ mod tests {
         assert_eq!(parse(&out).unwrap().0, t);
         // an older one is written as this app's
         assert!(write_as(&t, 0).starts_with(&format!("lsp {VERSION}\n")));
+    }
+
+    #[test]
+    fn tactics_throws_with_one_id_are_kept_apart() {
+        let text = "lsp 1\nthrow id=2 kind=smoke name=Mid\nthrow id=2 kind=flash name=Long\nthrow id=1 kind=he name=Pit\nplan t name=A\ngroup 1\nstop 1 2 3 throw=#2\n";
+        let (t, skipped) = parse(text).unwrap();
+        assert!(skipped.is_empty());
+        // the first keeps the id the plan names (as the brain reads it), the other is kept under a new one
+        let ids: Vec<(&str, &str)> = t.throws.iter().map(|x| (x.name.as_str(), x.opts["id"].as_str())).collect();
+        assert_eq!(ids, [("Mid", "2"), ("Long", "3"), ("Pit", "1")]);
+        assert!(problem(&t).is_none());
+        assert_eq!(parse(&write(&t)).unwrap().0, t);
+        // a save can't make two
+        let mut bad = t.clone();
+        bad.throws[1].opts.insert("id".into(), "2".into());
+        assert!(problem(&bad).is_some());
+        // deleting by id takes exactly one
+        let mut one = t;
+        edit_throws(&mut one, &["2".into()], &BTreeMap::new()).unwrap();
+        assert_eq!(one.throws.iter().map(|x| x.name.as_str()).collect::<Vec<_>>(), ["Long", "Pit"]);
     }
 
     #[test]
