@@ -124,6 +124,7 @@ fn a_creature_needs_the_brain_and_spawns_by_command() {
     let (st, p) = stage(&src(&g, &root, &work), "creature", "runner2").unwrap();
     assert!(p.blockers.is_empty(), "{:?}", p.blockers);
     assert!(p.files.contains(&"models/lsc/runner2.mdl".to_string()));
+    assert_eq!(p.title, "Runner");
     let brain = p.needs.iter().find(|n| n.what.contains("ReGameDLL")).unwrap();
     assert_eq!(brain.level, "required");
     assert!(p.merge.contains(&super::super::creatures::FILE_REL.to_string()));
@@ -276,14 +277,19 @@ fn standalone_fixture() {
             {"id": "e", "type": "event.round_started", "pos": {"x": 0, "y": 0}, "params": {}},
             {"id": "t", "type": "msg.team_chat", "pos": {"x": 300, "y": 0}, "params": {"team": "t", "text": "Hold the bombsite"}},
             {"id": "c", "type": "msg.team_chat", "pos": {"x": 600, "y": 0}, "params": {"team": "ct", "text": "Retake the bombsite"}},
-            {"id": "a", "type": "msg.chat", "pos": {"x": 900, "y": 0}, "params": {"text": "Round on"}}
+            {"id": "a", "type": "msg.chat", "pos": {"x": 900, "y": 0}, "params": {"text": "Round on"}},
+            {"id": "f", "type": "flow.for_each_player", "pos": {"x": 1200, "y": 0}, "params": {"which": "all"}},
+            {"id": "k", "type": "player.kick", "pos": {"x": 1500, "y": 0}, "params": {"reason": "Language check"}}
         ],
         "edges": [
             {"id": "w1", "from": {"node": "e", "pin": "then"}, "to": {"node": "t", "pin": "exec"}},
             {"id": "w2", "from": {"node": "t", "pin": "then"}, "to": {"node": "c", "pin": "exec"}},
-            {"id": "w3", "from": {"node": "c", "pin": "then"}, "to": {"node": "a", "pin": "exec"}}
+            {"id": "w3", "from": {"node": "c", "pin": "then"}, "to": {"node": "a", "pin": "exec"}},
+            {"id": "w4", "from": {"node": "a", "pin": "then"}, "to": {"node": "f", "pin": "exec"}},
+            {"id": "w5", "from": {"node": "f", "pin": "each"}, "to": {"node": "k", "pin": "exec"}},
+            {"id": "w6", "from": {"node": "f", "pin": "player"}, "to": {"node": "k", "pin": "player"}}
         ],
-        "translations": {"de": {"Hold the bombsite": "Haltet den Bombenplatz", "Retake the bombsite": "Holt den Bombenplatz zurück", "Round on": "Runde läuft"}, "ru": {"Hold the bombsite": "Держите точку", "Round on": "Раунд пошёл"}}
+        "translations": {"de": {"Hold the bombsite": "Haltet den Bombenplatz", "Retake the bombsite": "Holt den Bombenplatz zurück", "Round on": "Runde läuft", "Language check": "Sprachprüfung"}, "ru": {"Hold the bombsite": "Держите точку", "Round on": "Раунд пошёл", "Language check": "Проверка языка"}}
     });
     put(&graphs, "lsx_langtest.graph.json", serde_json::to_string_pretty(&lt).unwrap().as_bytes());
     println!("fixture in {} and {}", g.display(), graphs.display());

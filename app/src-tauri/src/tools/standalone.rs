@@ -372,7 +372,10 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
             if !own.contains_key(&name) && !installed.contains_key(&name) && !builtin {
                 return Err(fail(Msg::new("tools.export.noCreature", "This game has no creature type of that name.")));
             }
-            plan.title = super::creatures::builtin(&name).map(|c| c.display).filter(|d| !d.is_empty()).unwrap_or_else(|| name.clone());
+            // (what players see: the section's name =, else the built-in's)
+            let ini = std::fs::read(src.game.join(super::creatures::FILE_REL)).map(|b| crate::sys::game_text(&b)).unwrap_or_default();
+            let shown = super::creaturesrv::section_key(&ini, &name, "name");
+            plan.title = shown.or_else(|| super::creatures::builtin(&name).map(|c| c.display)).filter(|d| !d.is_empty()).unwrap_or_else(|| name.clone());
             if !builtin {
                 let r = super::creaturesrv::carry_types(src.game, src.game_name, &sg, &id, &BTreeSet::from([name.clone()]), "a standalone export")?;
                 for t in r["types"].as_array().into_iter().flatten().filter_map(Value::as_str) {
