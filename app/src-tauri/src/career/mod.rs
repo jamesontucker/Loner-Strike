@@ -2997,6 +2997,10 @@ async fn api_friends(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req)
     .await
 }
 
+// Career nights in your own game for real: a server copy as the game, a stand-in person (ignored)
+#[cfg(test)]
+mod localrun;
+
 #[cfg(test)]
 mod tests {
     use super::*;

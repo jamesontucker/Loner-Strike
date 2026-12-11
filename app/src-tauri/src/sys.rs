@@ -793,6 +793,11 @@ pub fn close_game() -> Result<(), String> {
 }
 
 pub fn game_running() -> bool {
+    // (tests that run a server copy as the person's own game: steam.rs TEST_LAUNCH)
+    #[cfg(test)]
+    if crate::steam::TEST_LAUNCH.lock().map(|l| l.is_some()).unwrap_or(false) {
+        return crate::steam::TEST_GAME_UP.load(std::sync::atomic::Ordering::SeqCst);
+    }
     #[cfg(target_os = "macos")]
     {
         // under CrossOver the game shows up as ...\Half-Life\hl.exe (not hlds.exe, the server)
