@@ -284,7 +284,7 @@ bool:locker_say(i, const section[], Float:delay = -1.0)
 	// (tonight's play to a teammate in team chat; the rest, and a rival, out loud)
 	new bt = get_user_team(bot)
 	new bool:team = bt == get_user_team(who) && (equal(section, "locker_promise") || equal(section, "locker_drop") || equal(section, "locker_plan")
-		|| equal(section, "locker_broken") || equal(section, "locker_kept") || equal(section, "locker_drop_kept"))
+		|| equal(section, "locker_broken") || equal(section, "locker_kept") || equal(section, "locker_drop_kept") || equal(section, "locker_ask", 10))
 	queue(bot, who, text, 1, team, delay, section)
 	g_LkSaid[i]++
 	new bn[32], pn[32]
