@@ -183,6 +183,12 @@ fn ping(name: &str) -> u32 {
 /// The scrapbook card: the final TAB scoreboard (title, both teams by side with score and
 /// deaths, latency), 800x600, over `background` (an F5 screenshot) or the game's dark board
 pub fn scoreboard_svg(title: &str, o: &Outcome, you: &str, background: Option<&[u8]>) -> String {
+    scoreboard_svg_with(title, o, you, background, false)
+}
+
+/// The same, and on a co-op night with believable pings off, "BOT" in the latency column for bots
+/// (stand-ins included), as the game's own scoreboard showed it
+pub fn scoreboard_svg_with(title: &str, o: &Outcome, you: &str, background: Option<&[u8]>, bot_tag: bool) -> String {
     let (w, h) = (800, 600);
     let ours = last_side(o);
     let (ct, t) = if ours == "CT" { ((&o.teams[0], o.score[0]), (&o.teams[1], o.score[1])) } else { ((&o.teams[1], o.score[1]), (&o.teams[0], o.score[0])) };
@@ -219,7 +225,7 @@ pub fn scoreboard_svg(title: &str, o: &Outcome, you: &str, background: Option<&[
             s.push_str(&txt(66, y, 13, col, "start", &l.name));
             s.push_str(&txt(560, y, 13, col, "end", &l.k.to_string()));
             s.push_str(&txt(640, y, 13, col, "end", &l.d.to_string()));
-            s.push_str(&txt(730, y, 13, col, "end", &ping(&l.name).to_string()));
+            s.push_str(&txt(730, y, 13, col, "end", &if bot_tag && l.bot != 0 { "BOT".to_string() } else { ping(&l.name).to_string() }));
             y += 19;
         }
         y += 12;
@@ -233,7 +239,9 @@ pub fn scoreboard_svg(title: &str, o: &Outcome, you: &str, background: Option<&[
 pub fn write_scrapbook(career_dir: &Path, c: &Career, n: &Night, o: &Outcome, title: &str, background: Option<&Path>) -> Result<String, String> {
     let bg = background.and_then(|p| std::fs::read(p).ok());
     let o = super::tagged(c, n, o);
-    let svg = scoreboard_svg(title, &o, "", bg.as_deref());
+    // (co-op: the game showed "BOT" for bots unless believable pings were on)
+    let bot_tag = n.how == "coop" && !super::super::coop::get(c).pings;
+    let svg = scoreboard_svg_with(title, &o, "", bg.as_deref(), bot_tag);
     let (png, _, _) = crate::share::card::rasterize(&svg, 800, 600)?;
     let dir = scrapbook_dir(career_dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
