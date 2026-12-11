@@ -40,7 +40,20 @@ impl Game {
         let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
         let name = format!("{stamp}-{}-{n}", std::process::id());
         let tmp = self.dir.join(format!("{name}.tmp"));
-        match std::fs::write(&tmp, format!("{line}\n")).and_then(|_| std::fs::rename(&tmp, self.dir.join(format!("{name}.cmd")))) {
+        // (a new file, never through a link put at its name: this folder is the game's too, and the
+        // unit's ReadWritePaths were resolved when it started)
+        let write = || -> std::io::Result<()> {
+            use std::io::Write;
+            let mut o = std::fs::OpenOptions::new();
+            o.write(true).create_new(true);
+            #[cfg(target_os = "linux")]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                o.custom_flags(0o400000); // O_NOFOLLOW (x86-64)
+            }
+            o.open(&tmp)?.write_all(format!("{line}\n").as_bytes())
+        };
+        match write().and_then(|_| std::fs::rename(&tmp, self.dir.join(format!("{name}.cmd")))) {
             Ok(()) => true,
             Err(e) => {
                 if !self.warned.swap(true, Ordering::SeqCst) {

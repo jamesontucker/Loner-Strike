@@ -38,6 +38,28 @@ mod admins {
     pub use crate::common::valid_playerid;
 }
 
+/// rules.rs words its refusals as the app's message templates (`crate::i18n::Msg`, app/src-tauri/src/
+/// i18n.rs): here they're said in English, as the rest of ls-control's answers. (Without this the
+/// service didn't build since the app's messages became templates.)
+mod i18n {
+    pub struct Msg(String);
+
+    impl Msg {
+        pub fn new(_key: &str, en: &str) -> Msg {
+            Msg(en.to_string())
+        }
+
+        #[allow(dead_code)]
+        pub fn arg(self, name: &str, value: impl std::fmt::Display) -> Msg {
+            Msg(self.0.replace(&format!("{{{{{name}}}}}"), &value.to_string()))
+        }
+
+        pub fn en(self) -> String {
+            self.0
+        }
+    }
+}
+
 mod api;
 mod game;
 mod roles;

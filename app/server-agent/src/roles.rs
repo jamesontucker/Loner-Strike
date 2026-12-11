@@ -188,6 +188,38 @@ pub fn link_request(line: &str, now: u64) -> Option<(String, u32, String)> {
 
 /// The folder the plugin and the relay talk through (nothing goes over RCON, so no console
 /// password lands in the console log).
+/// O_NOFOLLOW (Linux x86-64, where the game and this service run; api.rs's ban lists use it too)
+#[cfg(target_os = "linux")]
+const NOFOLLOW: i32 = 0o400000;
+
+/// Opens a file in a folder the game can write too, never through a link there: the unit's
+/// ReadWritePaths are resolved by systemd when it starts, so a link put in place of a file could
+/// aim a write at whatever that link led to then (2.0 security review).
+fn open_here(path: &std::path::Path, o: &mut std::fs::OpenOptions) -> std::io::Result<std::fs::File> {
+    #[cfg(target_os = "linux")]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        o.custom_flags(NOFOLLOW);
+    }
+    o.open(path)
+}
+
+/// A new file there, whole (what was at that name, a link included, goes first; if something
+/// takes the name again meanwhile, nothing is written)
+fn write_here(path: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let _ = std::fs::remove_file(path);
+    open_here(path, std::fs::OpenOptions::new().write(true).create_new(true))?.write_all(bytes)
+}
+
+/// What a file there has in it (a link: an error, never what it leads to)
+fn read_here(path: &std::path::Path) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    let mut v = Vec::new();
+    open_here(path, std::fs::OpenOptions::new().read(true))?.take(4 << 20).read_to_end(&mut v)?;
+    Ok(v)
+}
+
 pub fn lslink_dir(game_dir: &std::path::Path) -> std::path::PathBuf {
     game_dir.join("addons/amxmodx/data/gamemodes/lslink")
 }
@@ -201,7 +233,7 @@ pub fn deliver(dir: &std::path::Path, pending: &mut Vec<String>) {
     }
     let tmp = dir.join("answers.new.ini");
     let text = pending.join("\n") + "\n";
-    if std::fs::write(&tmp, text).and_then(|_| std::fs::rename(&tmp, dir.join("answers.ini"))).is_ok() {
+    if write_here(&tmp, text.as_bytes()).and_then(|_| std::fs::rename(&tmp, dir.join("answers.ini"))).is_ok() {
         pending.clear();
     }
 }
@@ -311,7 +343,12 @@ fn supporters(paths: &Paths, game_dir: &Path) -> Result<(), String> {
     if !users.parent().is_some_and(|d| d.is_dir()) {
         return Ok(());
     }
-    let old = std::fs::read(&users).map(|b| b.iter().map(|&c| c as char).collect::<String>()).unwrap_or_default();
+    let old = match read_here(&users) {
+        Ok(b) => b.iter().map(|&c| c as char).collect::<String>(),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+        // (a link, or unreadable: left alone)
+        Err(e) => return Err(format!("users.ini: {e}")),
+    };
     let new = with_supporters(&old, &ids);
     if new != old {
         let bytes: Vec<u8> = new.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect();
@@ -319,9 +356,13 @@ fn supporters(paths: &Paths, game_dir: &Path) -> Result<(), String> {
         if std::fs::symlink_metadata(&users).is_ok_and(|m| m.file_type().is_symlink()) {
             return Err("users.ini is a link; left alone".into());
         }
-        std::fs::write(&users, bytes).map_err(|e| format!("users.ini: {e}"))?;
+        {
+            use std::io::Write;
+            // (never through a link, whatever was checked a moment ago)
+            open_here(&users, std::fs::OpenOptions::new().write(true).create(true).truncate(true)).and_then(|mut f| f.write_all(&bytes)).map_err(|e| format!("users.ini: {e}"))?;
+        }
         // gm_extras reloads admins when it sees this (no RCON: it would put the password in the console log)
-        let _ = std::fs::write(lslink_dir(game_dir).join("reload-admins"), b"1\n");
+        let _ = write_here(&lslink_dir(game_dir).join("reload-admins"), b"1\n");
     }
     Ok(())
 }
@@ -403,6 +444,33 @@ pub fn application(paths: &Paths, aid: u64) -> Result<Value, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn files_in_the_games_folders_are_never_written_through_a_link() {
+        let d = std::env::temp_dir().join(format!("ls-roles-nofollow-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("game/addons/amxmodx/configs")).unwrap();
+        std::fs::create_dir_all(lslink_dir(&d.join("game"))).unwrap();
+        std::fs::write(d.join("victim"), "keep\n").unwrap();
+        // users.ini a link: not read through, not written through
+        let users = d.join("game/addons/amxmodx/configs/users.ini");
+        std::os::unix::fs::symlink(d.join("victim"), &users).unwrap();
+        assert!(read_here(&users).is_err());
+        assert!(open_here(&users, std::fs::OpenOptions::new().write(true).truncate(true)).is_err());
+        // a link put at a file's name the service makes: the link goes, the file is made there
+        let link = lslink_dir(&d.join("game")).join("answers.new.ini");
+        std::os::unix::fs::symlink(d.join("victim"), &link).unwrap();
+        write_here(&link, b"1 STEAM_0:1:2 show x\n").unwrap();
+        assert_eq!(std::fs::read_to_string(d.join("victim")).unwrap(), "keep\n");
+        assert!(!std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        let mut pending = vec!["1 STEAM_0:1:2 show y".to_string()];
+        let _ = std::fs::remove_file(&link);
+        std::os::unix::fs::symlink(d.join("victim"), &link).unwrap();
+        deliver(&lslink_dir(&d.join("game")), &mut pending);
+        assert_eq!(std::fs::read_to_string(d.join("victim")).unwrap(), "keep\n");
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn curl_gets_everything_on_stdin_quoted() {
