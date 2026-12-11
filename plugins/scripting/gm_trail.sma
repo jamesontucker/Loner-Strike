@@ -391,14 +391,18 @@ read_answer(id)
 		return
 	}
 	g_PlanSeen = true
-	// "<stop>/<stops> <wait> <value>|<plan>|<part>|<place>|<spot>|<points>"
+	// "<stop>/<stops> <wait> <value>|<plan>|<part>|<place>|<spot>|<points>": the value runs into the
+	// first bar ("0|2-2-1 B|..."), so it's what's before it - argparse would take "0|2-2-1" for the
+	// value, every field after it would be one off and the last bar never found: nothing said, nothing
+	// drawn (what the bench's logged answers never showed)
 	new stops[12], wait[4], value[12]
 	at = argparse(ans, at, stops, charsmax(stops))
 	at = at >= 0 ? argparse(ans, at, wait, charsmax(wait)) : -1
-	at = at >= 0 ? argparse(ans, at, value, charsmax(value)) : -1
 	new bar = at >= 0 ? contain(ans[at], "|") : -1
 	if (bar < 0)
 		return
+	copy(value, min(bar, charsmax(value)), ans[at])
+	trim(value)
 	new fields[4][96], pos = at + bar + 1
 	for (new f = 0; f < 4; f++)
 	{
