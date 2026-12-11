@@ -4,9 +4,31 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { serverText, useT } from "../../i18n";
+import { card as shareCard, type Pair } from "../../share/cards";
+import { ShareButton } from "../../share/ShareButton";
+import { useNav } from "../../store";
 import { BusyButton, useConfirm, useToast } from "../../ui";
-import { blankDrill, clearPlaced, deleteDrill, idFor, KIND_ORDER, loadPlaced, placedToDrill, saveDrill, type Kind, type Overview } from "./practiceApi";
+import { blankDrill, clearPlaced, deleteDrill, idFor, KIND_ORDER, loadPlaced, placedToDrill, saveDrill, type DrillCard, type Kind, type Overview } from "./practiceApi";
 import { ANY, kindLabel, MapSelect, PQ, useStart } from "./shared";
+
+/** The map's picture for a drill's share card (none for any-map drills or a map without one). */
+async function mapPicture(map: string): Promise<string | undefined> {
+  if (map === ANY) return undefined;
+  try {
+    const r = await fetch(`/thumb/${encodeURIComponent(map)}.png`);
+    if (!r.ok) return undefined;
+    const b = await r.blob();
+    const url = await new Promise<string>((ok, bad) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(String(fr.result));
+      fr.onerror = () => bad(fr.error);
+      fr.readAsDataURL(b);
+    });
+    return url.startsWith("data:image/") ? url.slice(url.indexOf(",") + 1) : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export function Build({ overview, maps, map, setMap }: { overview: Overview; maps: string[]; map: string; setMap: (m: string) => void }) {
   const { t } = useT("practice");
@@ -33,6 +55,11 @@ export function Build({ overview, maps, map, setMap }: { overview: Overview; map
     else toast(done);
     void qc.invalidateQueries({ queryKey: PQ });
     return !r.error;
+  };
+  const drillCard = async (d: DrillCard) => {
+    const facts: Pair[] = [[t("build.shareSpots"), d.spots], [t("build.shareSpawns"), d.spawns], [t("build.shareKind"), kindLabel(d.kind)]];
+    const main = await mapPicture(d.map);
+    return shareCard("drill", { name: d.name, kind: `${kindLabel(d.kind)} · ${d.map === ANY ? t("anyMap") : d.map}`, author: d.author || undefined, facts, about: d.description || undefined }, main ? { images: { main } } : {});
   };
   const save = async () => {
     const d = blankDrill(kind, anyMap ? ANY : map);
@@ -110,9 +137,12 @@ export function Build({ overview, maps, map, setMap }: { overview: Overview; map
         ) : (
           <ul className="prac-drills">
             {yours.map((d) => (
-              <li key={d.id}>
+              <li key={d.id} data-testid={d.community ? "prac-community-drill" : undefined}>
                 <div className="prac-drill-top">
-                  <b>{d.name}</b>
+                  <span>
+                    <b>{d.name}</b>
+                    {d.community && <span className="tag prac-from-community" title={t("build.fromCommunityTitle")}>{t("build.fromCommunity", { author: d.author || t("build.someone") })}</span>}
+                  </span>
                   <span className="tag">{d.map === ANY ? t("anyMap") : d.map}</span>
                 </div>
                 <small>
@@ -129,6 +159,18 @@ export function Build({ overview, maps, map, setMap }: { overview: Overview; map
                     busyLabel={overview.running ? t("switching") : t("starting")}
                     onClick={() => void run(d.id, d.id, { map: d.map === ANY ? map : undefined })}
                   />
+                  {d.community ? (
+                    <button type="button" className="btn small" onClick={() => useNav.getState().go("tools", `community:${d.community!.model === "Spray" ? "spray" : "mod"}:${d.community!.id}`)}>
+                      {t("build.communityPage")}
+                    </button>
+                  ) : (
+                    <>
+                      <button type="button" className="btn small" data-testid="prac-publish" onClick={() => useNav.getState().go("tools", `community:publish:drill:${d.id}`)}>
+                        {d.published ? t("build.publishUpdate") : t("build.publish")}
+                      </button>
+                      <ShareButton card={() => drillCard(d)} />
+                    </>
+                  )}
                   <BusyButton
                     className="btn small danger"
                     busy={busy === `rm:${d.id}`}
@@ -136,7 +178,8 @@ export function Build({ overview, maps, map, setMap }: { overview: Overview; map
                     label={t("remove")}
                     busyLabel={t("removing")}
                     onClick={async () => {
-                      if (await ask(t("build.deleteAsk", { name: d.name }), { ok: t("remove"), danger: true })) await reply(`rm:${d.id}`, () => deleteDrill(d.id), t("build.deleted"));
+                      const q = d.community ? t("build.removeCommunityAsk", { name: d.name, author: d.author || t("build.someone") }) : t("build.deleteAsk", { name: d.name });
+                      if (await ask(q, { ok: t("remove"), danger: true })) await reply(`rm:${d.id}`, () => deleteDrill(d.id), d.community ? t("build.removed") : t("build.deleted"));
                     }}
                   />
                 </div>

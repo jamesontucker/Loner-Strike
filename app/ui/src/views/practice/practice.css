@@ -105,3 +105,6 @@
 .prac-ok { color: var(--ok); font-weight: 600; margin-top: 6px; }
 .prac-field > .seg { justify-self: start; }
 .prac .check-row { font-size: 14px; }
+
+/* a drill installed from Community: who shared it, beside its name */
+.prac-from-community { margin-left: 8px; }

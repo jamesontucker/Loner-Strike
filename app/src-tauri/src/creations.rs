@@ -539,6 +539,8 @@ fn restore_note(to: &Place, path: &str, game: &str, bytes: &[u8], graphs: &[(Wha
         Kind::Weapon => block(weapons::FILE_REL),
         Kind::Class => block(classes::FILE_REL),
         Kind::Creature => block(creatures::FILE_REL),
+        // (Practice: drills aren't in backups, so the drill has to be here already)
+        Kind::Drill => crate::tools::drillkind::is_here(key),
         // (Remove takes the mode out: never one that's the player's own)
         Kind::Mode => {
             let g = graphs.iter().find(|(w, g, _)| *w == What::Shared && g.mode.id == it.mode && g.mode.weapon.is_empty()).filter(|_| !to.dirs.graphs.join(format!("{}.graph.json", it.mode)).exists());

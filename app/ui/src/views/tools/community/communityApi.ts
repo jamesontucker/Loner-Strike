@@ -5,7 +5,9 @@ import { fmtDate, fmtList, fmtNumber, hasText, tr, type Vars } from "../../../i1
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
-export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "weapon" | "class" | "skin" | "other";
+export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "weapon" | "class" | "skin" | "drill" | "other";
+/** Practice: a shared drill's kind, the map it's made for ("*" any map) and its spots */
+export type DrillFacts = { kind: string; map: string; spots: number };
 export type Model = "Mod" | "Spray";
 
 export type Trust = {
@@ -75,6 +77,8 @@ export type Entry = {
    *  other game (P5, QA4-G F5) */
   games?: string[];
   otherGame?: boolean;
+  /** Practice: a drill's kind, map and spots */
+  drill?: DrillFacts | null;
 };
 
 export type Browse = {
@@ -101,6 +105,8 @@ export type Item = {
   weapons?: { name: string; model: boolean; sounds: number }[];
   /** Weapon Studio: shared weapons it uses that come from Community on their own */
   needsWeapons?: string[];
+  /** Practice: a drill's kind, map and spots */
+  drill?: DrillFacts;
 };
 
 /** A shared custom weapon a creation uses: whether this game has it and the Community weapon that brings it. */
@@ -180,7 +186,15 @@ export type Form = {
   credits?: { group: string; name: string; role: string; url: string }[];
   /** GameBanana's Authors module: "<name> — <role>", one line per person, the publisher first */
   authors?: string[];
+  /** published before from this computer (same permanent id): an update of that page */
+  update?: { url: string; gb: number; model: Model; name: string } | null;
+  /** an update's changelog for GameBanana's Add Update, Bulk Add: "<change>, <type>" per line */
+  changelog?: string;
 };
+
+/** GameBanana's changelog types (community.rs CHANGE_TYPES) */
+export const CHANGE_TYPES = ["Feature", "Improvement", "Bugfix", "Addition", "Adjustment", "Tweak", "Removal", "Optimization", "Overhaul", "Refactor", "Amendment"] as const;
+export type ChangeLine = { text: string; type: (typeof CHANGE_TYPES)[number] };
 
 /** listed / pending (a moderator looks first) / refused (error says why) / waiting (not sent yet); "sent" from older versions */
 export type MineState = "listed" | "pending" | "refused" | "waiting" | "sent";
@@ -197,7 +211,7 @@ export const details = (model: Model, id: number, signal?: AbortSignal) => get<D
 /** Try it / Get. `withWeapons`: the shared custom weapons it uses that aren't here: true gets them
  *  from Community first, false installs without them, undefined asks (askWeapons). */
 export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[], withWeapons?: boolean) =>
-  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon" | "class" | "skin"; skin?: string; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; logic?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[]; creatures?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
+  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon" | "class" | "skin" | "drill"; skin?: string; drill?: string; missingMap?: string | null; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; logic?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[]; creatures?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
 
 export const readiness = (map: string, signal?: AbortSignal) =>
   get<{ ready: Readiness; suggestedModes: string[]; modeChoices?: { id: string; name: string; uid: string; studio: boolean }[]; tag: string; projects?: SourceProject[]; origin?: MapOrigin }>(`${base}/publish/${encodeURIComponent(map)}`, signal);
@@ -296,7 +310,7 @@ export const setServerContent = (id: string, picks: { maps: string[]; modes: str
     modesNote?: string | null;
   }>(`${base}/server/${encodeURIComponent(id)}`, picks);
 
-export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), weapon: tx("weapon"), class: tx("classKind"), skin: tx("skinKind"), other: tx("other") });
+export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), weapon: tx("weapon"), class: tx("classKind"), skin: tx("skinKind"), drill: tx("drillKind"), other: tx("other") });
 /** Weapon Studio: an installed shared weapon as your own (credited); `to` "" picks a free name. */
 export const remixWeapon = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-weapon", { name, to });
 /** CP-kind: an installed shared creature as your own type (credited); `to` "" picks a free name. */

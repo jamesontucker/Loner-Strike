@@ -22,6 +22,7 @@
   "weapon": {"template": "weapon", "caption": "", "data": {"name": "Tesla Rifle", "kind": "Rifle · Fun mode", "facts": [["Damage", "38"], ["Fire rate", "600/min"], ["Magazine", "25"], ["Special", "Chain shock"]]}},
   "creature": {"template": "creature", "caption": "", "data": {"name": "Hive Mother", "kind": "Boss · Zombie Plague", "facts": [["Health", "12,000"], ["Speed", "180"], ["Waves", "3"]], "about": "Spawns crawlers when hurt; weak to fire."}},
   "map": {"template": "map", "caption": "", "data": {"name": "ls_outpost", "kind": "Defuse map", "facts": [["Bomb sites", "2"], ["Players", "10-20"], ["Size", "Medium"]]}},
+  "drill": {"template": "drill", "caption": "New drill up on Community", "data": {"name": "B hold, my way", "kind": "Prefire · de_dust2", "author": "Me", "facts": [["Bot spots", "7"], ["Spawns", "2"], ["Kind", "Prefire"]], "about": "The spots I lose to on pugs."}},
   "squad": {"template": "squad", "caption": "", "data": {"title": "My squad", "sub": "Friday night crew", "members": [{"name": "Viper", "status": "In game · de_nuke"}, {"name": "Moose", "status": "Online"}, {"name": "Dr. Pain", "status": "Away"}, {"name": "Lefty", "status": "In game · cs_office"}, {"name": "Me", "status": "Hosting", "you": true}]}},
   "screenshot": {"template": "screenshot", "caption": "", "data": {"title": "My server's stats"}}
 }

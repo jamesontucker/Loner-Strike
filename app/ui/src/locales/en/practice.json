@@ -222,6 +222,17 @@
     "savedOk": "Saved \"{{name}}\".",
     "clearPlaced": "Clear placed spots",
     "clearAsk": "Clear every spot placed in the game (all maps)?",
-    "cleared": "Cleared."
+    "cleared": "Cleared.",
+    "fromCommunity": "From Community · by {{author}}",
+    "fromCommunityTitle": "Installed from Community. Remove takes it out again; Community updates it.",
+    "someone": "someone",
+    "communityPage": "Community page",
+    "publish": "Publish",
+    "publishUpdate": "Publish an update",
+    "removeCommunityAsk": "Remove \"{{name}}\" by {{author}}? It goes from your drills and from Community's installed list.",
+    "removed": "Removed.",
+    "shareSpots": "Bot spots",
+    "shareSpawns": "Spawns",
+    "shareKind": "Kind"
   }
 }

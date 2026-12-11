@@ -862,6 +862,64 @@ def check_skin(r):
             _need((pw, ph) == (wd, ht), "a skin texture's picture isn't its size")
     return "skin"
 
+# Practice drills (the app's practice/drill.rs, tools/drillkind.rs check_shared, the same rules):
+# JSON of the keys a drill has and nothing else, at most 256 spots (bot spots, spawns and bomb
+# spots), a known kind and a plain map name ("*" for any map)
+DRILL_KINDS = ("grenades", "aim", "targets", "dm", "prefire", "retake", "execute", "custom")
+DRILL_KEYS = {"schema", "version", "id", "name", "description", "kind", "map", "author", "builtin", "source", "uid", "tools", "loadout",
+              "rules", "bots", "spawns", "plants", "site", "plan", "lineups"}
+DRILL_PARTS = {
+    "loadout": {"primary", "secondary", "flash", "he", "smoke", "armor", "helmet", "money", "infammo", "infnades", "knife"},
+    "rules": {"timer", "score", "goal", "reset", "order", "pick", "respawn", "rounds", "hs_only", "bot_armor", "bot_helmet", "bot_weapon", "bot_skill",
+              "react_ms", "swap", "pistol_every", "bots", "humans", "phase_aim", "phase_dm", "skip_after", "ct", "t", "dmg_bots", "dmg_you", "refill",
+              "challenge", "move", "speed", "fight", "noreload", "row", "dryrun"},
+    "plan": {"name", "side"},
+}
+DRILL_SPOTS = {
+    "bots": {"x", "y", "z", "yaw", "pitch", "stance", "move", "fight", "react_ms", "team", "weapon", "order", "name", "site", "width", "armor", "helmet"},
+    "spawns": {"x", "y", "z", "yaw", "team", "site", "level"},
+    "plants": {"site", "x", "y", "z"},
+}
+DRILL_MAX_SPOTS = 256
+_DRILL_MAP = re.compile(r"^[A-Za-z0-9_.-]{1,31}$")
+
+
+def drill_map_ok(m):
+    return isinstance(m, str) and (m == "*" or (_DRILL_MAP.match(m) is not None and ".." not in m))
+
+
+def check_drill(r):
+    _need(r.size <= 256 << 10, "the drill file is too big")
+    try:
+        d = json.loads(r.at(0, r.size).decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise FormatError("the drill file isn't valid JSON")
+    _need(isinstance(d, dict) and d.get("schema") == "loner-strike/drill", "it isn't a Loner-Strike drill")
+    _need(set(d) <= DRILL_KEYS, "the drill has something a drill doesn't")
+    _need(d.get("kind") in DRILL_KINDS, "the drill is of an unknown kind")
+    _need(drill_map_ok(d.get("map")), "the drill names a map that isn't a map name")
+    name = d.get("name")
+    _need(isinstance(name, str) and 0 < len(name.strip()) <= 200, "the drill has no name")
+    for part, keys in DRILL_PARTS.items():
+        v = d.get(part, {})
+        _need(isinstance(v, dict) and set(v) <= keys, f"the drill's {part} has something a drill doesn't")
+    n = 0
+    for part, keys in DRILL_SPOTS.items():
+        v = d.get(part, [])
+        _need(isinstance(v, list), f"the drill's {part} aren't a list")
+        n += len(v)
+        _need(n <= DRILL_MAX_SPOTS, f"the drill has more than {DRILL_MAX_SPOTS} spots")
+        for s in v:
+            _need(isinstance(s, dict) and set(s) <= keys, f"one of the drill's {part} has something a spot doesn't")
+            for k in ("x", "y", "z"):
+                c = s.get(k, 0)
+                _need(isinstance(c, (int, float)) and not isinstance(c, bool) and abs(c) <= 16384, "a spot of the drill is outside the map")
+    _need(n == 0 or d.get("map") != "*", "a drill for any map has no spots")
+    lu = d.get("lineups", [])
+    _need(isinstance(lu, list) and len(lu) <= 1000 and all(isinstance(x, int) and not isinstance(x, bool) and 0 <= x < 1 << 32 for x in lu), "the drill's lineups aren't lineup numbers")
+    return "drill"
+
+
 CHECKS = {".lsh": lambda r: check_bot_text(r, "lsh", 1 << 20), ".lsp": lambda r: check_bot_text(r, "lsp", 256 << 10), ".bsp": check_bsp, ".wad": check_wad, ".mdl": check_mdl, ".spr": check_spr, ".wav": check_wav,
           ".mp3": check_mp3, ".bmp": check_bmp, ".tga": check_tga, ".png": check_png, ".jpg": check_jpg,
           ".jpeg": check_jpg, ".nav": check_nav, ".lsv": check_lsv, ".res": check_text, ".txt": check_text,
@@ -869,7 +927,9 @@ CHECKS = {".lsh": lambda r: check_bot_text(r, "lsh", 1 << 20), ".lsp": lambda r:
           # P5: a map's editable source (the editor's project is JSON; big maps run to tens of MB)
           ".lsmap": lambda r: check_text(r, as_json=True, limit=64 << 20),
           # Skin Studio
-          ".lsskin": check_skin}
+          ".lsskin": check_skin,
+          # Practice
+          ".lsdrill": check_drill}
 
 
 def check(name, f, size):

@@ -6,7 +6,13 @@ import { getJsonAt, postJsonAt } from "../../api";
 export type Kind = "grenades" | "aim" | "targets" | "dm" | "prefire" | "retake" | "execute" | "custom";
 export const KIND_ORDER: Kind[] = ["grenades", "aim", "targets", "dm", "prefire", "retake", "execute", "custom"];
 
-export type DrillCard = { id: string; name: string; description: string; kind: Kind; map: string; builtin: boolean; source: string; author: string; spots: number; spawns: number };
+export type DrillCard = {
+  id: string; name: string; description: string; kind: Kind; map: string; builtin: boolean; source: string; author: string; spots: number; spawns: number;
+  /** installed from Community: its library key and GameBanana page (Remove uninstalls it) */
+  community?: { key: string; model: "Mod" | "Spray"; id: number; url: string } | null;
+  /** published before (it has a permanent id): publishing again is an update */
+  published?: boolean;
+};
 export type MapCount = { map: string; library: number; drills: number; routes?: number };
 export type HostCareer = { id: string; clan: string; left: number; form: number[]; utility: number };
 export type CareerInfo = { host: HostCareer | null; joined: { id: string; clan: string; host: string }[]; per_week: number; min_active_minutes: number };
@@ -94,6 +100,8 @@ export type Plant = { site: string; x: number; y: number; z: number };
 export type Drill = {
   schema?: string; version?: number; id: string; name: string; description: string; kind: Kind; map: string; author: string; builtin: boolean; source: string;
   tools: string[]; loadout: Loadout; rules: Rules; bots: Bot[]; spawns: Spawn[]; plants: Plant[]; site: string; plan: { name: string; side: string }; lineups: number[];
+  /** its permanent id once published */
+  uid?: string;
 };
 export type Placed = { bots: (Pick<Bot, "x" | "y" | "z" | "yaw" | "pitch" | "stance" | "team"> & { map: string })[]; spawns: (Pick<Spawn, "x" | "y" | "z" | "yaw" | "team"> & { map: string })[]; plants: (Plant & { map: string })[] };
 

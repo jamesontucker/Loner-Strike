@@ -15,7 +15,7 @@ import { getJson } from "../../../api";
 import { useToolArg } from "../../../stores/tools";
 import { useNav } from "../../../store";
 import type { GbJob } from "../../../types";
-import type { BrainNeeds, NeedLink, Needs, WeaponAsk, WeaponNeed } from "./communityApi";
+import type { BrainNeeds, DrillFacts, NeedLink, Needs, WeaponAsk, WeaponNeed } from "./communityApi";
 import { Banner, BusyButton, LoadError, Segmented, useToast } from "../../../ui";
 import { errorText, useBusy } from "../common/api";
 import { useReportAddress } from "../common/address";
@@ -50,7 +50,7 @@ function fromArg(arg: string | null): { tab: Tab; map?: string; open?: { model: 
   if (first && (arg === "installed" || arg === "yours" || arg === "publish")) return { tab: "browse" };
   const [a, b] = [arg.split(":")[0], arg.split(":").slice(1).join(":")];
   if (a === "publish") return { tab: "publish", map: b || undefined };
-  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class", "skin"].includes(b) ? b : "all" };
+  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class", "skin", "drill"].includes(b) ? b : "all" };
   if (a === "yours") return { tab: "yours" };
   if (a === "installed") return { tab: "installed" };
   if ((a === "mod" || a === "spray") && /^\d+$/.test(b)) return { tab: "browse", open: { model: a === "mod" ? "Mod" : "Spray", id: Number(b) } };
@@ -149,7 +149,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
       </p>
       <div className="toolbar cm-toolbar">
         <input className="search" type="search" aria-label={tx("searchCreations")} placeholder={tx("searchNamesAuthorsModes")} value={text} onChange={(e) => setText(e.target.value)} />
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature weapon class skin" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures"), tx("kindWeapons"), tx("kindClasses"), tx("kindSkins")].join("|")} current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature weapon class skin drill" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures"), tx("kindWeapons"), tx("kindClasses"), tx("kindSkins"), tx("kindDrills")].join("|")} current={kind} onPick={setKind} />
         <label className="cm-sort">
           <span className="muted small-note">{tx("sort")}</span>
           <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={tx("sort")}>
@@ -325,6 +325,21 @@ function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust;
   );
 }
 
+/** Practice: "Prefire · de_dust2 · 7 spots" */
+function drillLine(f: DrillFacts) {
+  return [tr(`practice:kind.${f.kind}`), f.map === "*" ? tr("practice:anyMap") : f.map, ...(f.spots ? [tx("drillSpots", { count: f.spots })] : [])].join(" · ");
+}
+
+/** Practice opened on Build a drill (where drills from Community are listed) */
+function openPractice() {
+  try {
+    localStorage.setItem("ls.practice.mode", "build");
+  } catch {
+    /* (private window: Practice opens on its first tab) */
+  }
+  useNav.getState().go("practice");
+}
+
 function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
   return (
     <button className="cm-card" onClick={onOpen} title={e.summary || e.name}>
@@ -344,6 +359,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
           </span>
         )}
         {e.kind === "mode" && e.bots && <span className={`bots-note ${e.bots}`} title={BOT_RATING_INFO}>{BOT_NOTE[e.bots]}</span>}
+        {e.kind === "drill" && e.drill && <span className="muted small-note" data-testid="cm-card-drill">{drillLine(e.drill)}</span>}
         {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ game: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike") }} /></span>}
         <Badges list={e.badges} trust={e.trust} listed={e.listed} />
       </span>
@@ -353,7 +369,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
 
 // ---- one creation ----------------------------------------------------------------------------
 
-type Stage = { state: "idle" } | { state: "asking" } | { state: "askingWeapons"; list: WeaponAsk[]; question: string } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; weapons?: string[]; classes?: string[]; skin?: string; message?: string } | { state: "failed"; message: string };
+type Stage = { state: "idle" } | { state: "asking" } | { state: "askingWeapons"; list: WeaponAsk[]; question: string } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; weapons?: string[]; classes?: string[]; skin?: string; drill?: string; message?: string } | { state: "failed"; message: string };
 
 function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack: () => void }) {
   const q = useQuery({ queryKey: ["tools", "community", "item", model, id], queryFn: ({ signal }) => details(model, id, signal), retry: false });
@@ -501,6 +517,13 @@ function Creation({ d }: { d: Details }) {
       qc.invalidateQueries({ queryKey: ["skins", "list"] });
       return;
     }
+    if (!r.error && r.kind === "drill") {
+      // Practice: a drill goes in with your drills (no install job); you start it in Practice
+      setStage({ state: "done", map: null, drill: r.drill ?? "", message: serverText(r, "message") });
+      qc.invalidateQueries({ queryKey: ["tools", "community", "library"] });
+      qc.invalidateQueries({ queryKey: ["practice"] });
+      return;
+    }
     if (!r.error && r.kind === "class") {
       // Class Studio: a class goes into classes.ini as its own block (no install job)
       setStage({ state: "done", map: null, classes: r.types ?? [], message: serverText(r, "message") });
@@ -561,6 +584,13 @@ function Creation({ d }: { d: Details }) {
         {d.item?.summary && <p className="cm-summary">{d.item.summary}</p>}
         <TrustNote trust={d.trust} listed={!!d.item} />
         {d.item?.map && <BotFacts d={d} />}
+        {d.kind === "drill" && d.item?.drill && (
+          <div className="cm-needs" data-testid="cm-drill-facts">
+            <h4>{tx("drillKind")}</h4>
+            <p className="small-note">{drillLine(d.item.drill)}</p>
+            <p className="muted small-note">{tx("drillGoesWhere")}</p>
+          </div>
+        )}
         {d.needs && <ModeNeeds needs={d.needs} />}
         {((d.needsWeapons?.length ?? 0) > 0 || (d.kind !== "weapon" && (d.item?.weapons?.length ?? 0) > 0)) && <WeaponNeeds list={d.needsWeapons ?? []} brings={d.kind !== "weapon" ? (d.item?.weapons ?? []).map((w) => w.name) : []} />}
         {(d.item?.creatures?.length ?? 0) > 0 && (
@@ -660,6 +690,16 @@ function Creation({ d }: { d: Details }) {
                 <button className="btn primary" onClick={() => useNav.getState().go("tools", "skins")}>{tx("openSkinStudio")}</button>
               </div>
             </div>
+          ) : (stage.state === "done" && stage.drill != null) || (d.kind === "drill" && d.installed && stage.state !== "done") ? (
+            <div className="stack-tight" data-testid="cm-drill-done">
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedDrill") : tx("drillAlt")}</p>
+              <div className="row">
+                <button className="btn primary" onClick={openPractice}>{tx("openPractice")}</button>
+                {missingNeeds.map((m) => (
+                  <button key={`${m.model}:${m.id}`} className="btn" onClick={() => useNav.getState().go("tools", `community:${m.model === "Spray" ? "spray" : "mod"}:${m.id}`)}>{tx("openMapPage", { name: m.name || tx("pageNumber", { id: m.id }) })}</button>
+                ))}
+              </div>
+            </div>
           ) : stage.state === "done" && stage.prefabs ? (
             <div className="stack-tight">
               <p className="cm-ok"><Trans t={tx} k="addedToYourPrefabLibrary" vars={{ join: stage.prefabs.join(", ") }} /></p>
@@ -671,7 +711,7 @@ function Creation({ d }: { d: Details }) {
             <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" || d.kind === "weapon" || d.kind === "class" ? tx("get") : tx("try")}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? (d.kind === "drill" ? tx("justDrill") : tx("justMode")) : d.kind === "creature" || d.kind === "weapon" || d.kind === "class" || d.kind === "drill" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
                 <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>

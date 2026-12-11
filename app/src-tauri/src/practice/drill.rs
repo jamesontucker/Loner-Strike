@@ -167,6 +167,9 @@ pub struct Drill {
     pub builtin: bool,
     /// where its data came from: "era" (2008-09 demos), "book", "mine", "community"
     pub source: String,
+    /// its permanent id once it's published (a UUID; Community's updates match by it), "" before
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub uid: String,
     pub tools: Vec<String>,
     pub loadout: Loadout,
     pub rules: Rules,
@@ -178,6 +181,14 @@ pub struct Drill {
     pub plan: PlanPick,
     /// grenades: lineup ids to cycle ([] = all for the map)
     pub lineups: Vec<u32>,
+}
+
+/// Drills installed from Community are `cm-<key>` (`cm-mod-123`); the builder never makes one
+pub const COMMUNITY_PREFIX: &str = "cm-";
+
+/// The Community key (`mod-123`) of a drill installed from Community, by its id
+pub fn community_key(id: &str) -> Option<&str> {
+    id.strip_prefix(COMMUNITY_PREFIX).filter(|k| crate::tools::communitylib::parse_key(k).is_some())
 }
 
 pub fn drills_dir() -> PathBuf {
@@ -238,6 +249,10 @@ impl Drill {
         }
         self.tools.retain(|t| TOOLS.contains(&t.as_str()));
         self.lineups.truncate(160);
+        self.uid = self.uid.trim().to_ascii_lowercase();
+        if !crate::tools::community::valid_uid(&self.uid) {
+            self.uid.clear();
+        }
         self.schema = SCHEMA.into();
         self.version = 1;
         Ok(())
@@ -367,7 +382,23 @@ pub fn find(id: &str) -> Option<Drill> {
     all().into_iter().find(|d| d.id == id)
 }
 
-pub fn save(mut d: Drill) -> Result<Drill, String> {
+/// Saves one of yours (the builder, routes, agents): never over a drill from Community
+pub fn save(d: Drill) -> Result<Drill, String> {
+    if d.id.starts_with(COMMUNITY_PREFIX) {
+        return Err(crate::i18n::Msg::new("practice.communityId", "Drills from Community keep their own id: save yours under another one.").en());
+    }
+    write(d)
+}
+
+/// Saves a drill installed from Community (tools/drillkind.rs) under its `cm-<key>` id
+pub fn save_shared(d: Drill) -> Result<Drill, String> {
+    if community_key(&d.id).is_none() {
+        return Err(crate::i18n::Msg::new("practice.badId", "A drill's id is letters, digits, - and _ (48 at most).").en());
+    }
+    write(d)
+}
+
+fn write(mut d: Drill) -> Result<Drill, String> {
     d.builtin = false;
     d.check()?;
     if builtins().iter().any(|b| b.id == d.id) {

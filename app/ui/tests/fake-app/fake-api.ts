@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { practice } from "./practice-fakes";
+import { drillCommunity, practice } from "./practice-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "..", "fixtures", "career", `${name}.json`), "utf8"));
@@ -277,6 +277,10 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
   const srv = target ? SERVERS.find((s) => s.id === target) : null;
   // Play > Practice (practice-fakes.ts)
   if (path.startsWith("/api/practice")) return practice(path, post, o);
+  if (path.startsWith("/api/tools/community/")) {
+    const d = drillCommunity(path, post, body);
+    if (d !== undefined) return d;
+  }
   // Career
   if (path === "/api/career") return careerList;
   if (path.startsWith("/api/career/")) {
@@ -387,7 +391,7 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
       return { mode: "ptt", game: true, hosting: true, running: true, ready: true };
     case "/api/tools/community/library":
     case "/api/tools/community/origins":
-      return { maps: {}, modes: {}, prefabs: {}, creatures: {} };
+      return { items: [], maps: {}, modes: {}, prefabs: {}, creatures: {}, pages: {}, updates: 0, waiting: 0 };
     case "/api/admins":
     case "/api/admins/bans":
       return post ? { ok: true } : admins;

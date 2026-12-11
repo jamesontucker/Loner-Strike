@@ -2298,6 +2298,7 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         ("/api/app/saved-settings", "/api/app/saved-settings"),
         ("/api/tools/skins/send", "/api/tools/skins"),
         ("/api/tools/community/publish-skin/:id", "/api/tools/community/publish-skin"),
+        ("/api/tools/community/publish-drill/:id", "/api/tools/community/publish-drill"),
         ("/api/cards/render", "/api/cards"),
         ("/api/botsprays/add", "/api/botsprays"),
     ] {
@@ -2340,6 +2341,8 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         ("/api/tools/skins/apply", json!({"id": "s1"})), ("/api/tools/skins/revert", json!({"weapon": "ak47"})), ("/api/tools/skins/send", json!({"id": "s1", "server": "a"})),
         ("/api/tools/skins/send", json!({"id": "s1", "server": "a", "remove": true})), ("/api/tools/skins/delete", json!({"id": "s1"})), ("/api/tools/skins/save", json!({"id": "s1", "name": "Gold"})),
         ("/api/tools/community/publish-skin/s1", json!({})),
+        ("/api/tools/community/publish-drill/my_b_hold", json!({"title": "B hold", "changelog": [{"text": "More spots", "type": "Feature"}]})),
+        ("/api/practice/drills/cm-mod-5/delete", json!({})),
     ] {
         assert!(matches!(routes::policy("POST", p, &b), routes::Policy::Ask(_)), "{p} {b}");
     }

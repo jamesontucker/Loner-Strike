@@ -22,7 +22,10 @@ const DRILLS = [
   card("retake", "retake", "*", "Retakes", "Every round starts after the plant: Ts in post-plant spots, you and CT bots come from varied spots"),
   card("retake_dust2", "retake", "de_dust2", "Retakes: Dust2", "Retakes with era numbers: where the bomb went down and where Ts sat after", 12, "era"),
   card("execute", "execute", "*", "Executes", "Run one plan with four bots against a sparring side, again and again"),
-  { ...card("my_b_hold", "prefire", "de_dust2", "B hold, my way", "The spots I lose to on pugs", 4, "mine"), builtin: false },
+  { ...card("my_b_hold", "prefire", "de_dust2", "B hold, my way", "The spots I lose to on pugs", 4, "mine"), builtin: false, published: false },
+  { ...card("my_cbble_retakes", "retake", "de_cbble_pro", "Cbble retakes", "B site after the plant, three Ts", 6, "mine"), builtin: false, published: true },
+  // installed from Community (tools/drillkind.rs): cm-<key>, marked with its author
+  { ...card("cm-mod-612345", "prefire", "de_dust2", "Mid to B prefire", "Every angle from mid doors to B window", 9, "community"), builtin: false, author: "frag_queen", community: { key: "mod-612345", model: "Mod", id: 612345, url: "https://gamebanana.com/mods/612345" } },
 ];
 
 const career = { host: { id: "c1", clan: "Basement Heroes", left: 1, form: [0.1, 0.05], utility: 2 }, joined: [], per_week: 2, min_active_minutes: 10 };
@@ -76,4 +79,58 @@ export function practice(path: string, post: boolean, o: { idle?: boolean }): un
   if (path.startsWith("/api/practice/plans/")) return { t: ["compLexity default split", "Fast B"], ct: ["2-1-2 standard"], styles: ["rush", "awp", "slow", "fakes", "plain"] };
   if (path.startsWith("/api/practice/placed")) return { bots: [{ map: "de_dust2", x: 1, y: 2, z: 3, yaw: 90, pitch: 0, stance: "duck", team: "ct" }], spawns: [], plants: [{ map: "de_dust2", x: 4, y: 5, z: 6, site: "b" }] };
   return null;
+}
+
+// ---- Practice drills on Community (tools/drillkind.rs, community.rs) ------------------------------
+
+const drillEntry = (id: number, name: string, author: string, kind: string, map: string, spots: number) => ({
+  model: "Mod", id, key: `mod:${id}`, kind: "drill", name, author, summary: "", category: "Other/Misc", image: null, likes: 12, added: NOW - 3 * DAY, updated: NOW - DAY,
+  listed: true, map: null, modes: [], have: false, badges: [], bots: "", games: [], creatures: 0, drill: { kind, map, spots },
+  trust: { level: "data", id: "drill", label: "Settings only", allowed: true, confirm: null, note: "A practice drill" }, canTry: true, url: `https://gamebanana.com/mods/${id}`,
+});
+const DRILL_ENTRIES = [drillEntry(612345, "Mid to B prefire", "frag_queen", "prefire", "de_dust2", 9), drillEntry(612400, "Cbble B retakes", "Moose", "retake", "de_cbble_pro", 12), drillEntry(612401, "Flash check: any map", "Lefty", "grenades", "*", 0)];
+
+const ready = (id: string) => {
+  const update = id === "my_cbble_retakes";
+  return {
+    id, name: update ? "Cbble retakes" : "B hold, my way", description: update ? "B site after the plant, three Ts" : "The spots I lose to on pugs", kind: update ? "retake" : "prefire",
+    map: update ? "de_cbble_pro" : "de_dust2", author: "", bots: update ? 3 : 4, spawns: update ? 3 : 0, plants: 0, spots: update ? 6 : 4,
+    needsMap: update ? "de_cbble_pro" : null, mapOnCommunity: update, blockers: [], warnings: [], member: 0,
+    update: update ? { url: "https://gamebanana.com/mods/611111", gb: 611111, model: "Mod", name: "Cbble retakes" } : null,
+  };
+};
+
+/** Community's drill routes for the fake app (undefined: not one of them). */
+export function drillCommunity(path: string, post: boolean, body: Record<string, unknown> | null): unknown {
+  const pub = /^\/api\/tools\/community\/publish-drill\/(.+)$/.exec(path);
+  if (pub && !post) return ready(decodeURIComponent(pub[1]));
+  if (pub && post) {
+    const r = ready(decodeURIComponent(pub[1]));
+    const title = String(body?.title ?? r.name);
+    const file = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-drill-loner-strike.zip`;
+    const lines = Array.isArray(body?.changelog) ? (body!.changelog as { text: string; type: string }[]).filter((l) => l.text.trim()).map((l) => `${l.text.replace(/,/g, ";")}, ${l.type}`) : [];
+    return {
+      package: { file, size: 2810, md5: "0".repeat(32), sha256: "0".repeat(64), contents: ["README.txt", "loner-strike.json", "drills/drill.lsdrill"], screenshots: [], warnings: [], item: { kind: "drill", name: title } },
+      form: {
+        submitUrl: "https://gamebanana.com/mods/add", game: "Counter-Strike 1.6", category: "Resources > Other/Misc", title, file, md5: "0".repeat(32),
+        text: `${r.description}\n\nA practice drill for Loner-Strike's Practice page (lonerstrike.com): ...`, tag: { title: "Software Used", value: "LonerStrike" }, authors: [`${String(body?.author ?? "Me")} — Practice drill`],
+        ...(r.update ? { update: r.update, changelog: lines.join("\n") } : {}),
+      },
+    };
+  }
+  if (path === "/api/tools/community/try" && post && Number(body?.id) >= 612345)
+    return { ok: true, kind: "drill", drill: `cm-mod-${Number(body?.id)}`, map: "de_cbble_pro", missingMap: "de_cbble_pro", message: "Added the drill to Practice (Build a drill). It plays on de_cbble_pro, which this game doesn't have yet: get the map too (its Community page, or wherever its maker shares it)." };
+  if (path === "/api/tools/community/browse") return { items: DRILL_ENTRIES, index: "live", gamebanana: "live", indexUpdated: NOW, tag: "LonerStrike" };
+  const item = /^\/api\/tools\/community\/item\/mod\/(\d+)$/i.exec(path);
+  if (item) {
+    const e = DRILL_ENTRIES.find((x) => x.id === Number(item[1])) ?? DRILL_ENTRIES[1];
+    const custom = e.drill.map === "de_cbble_pro";
+    return {
+      model: "Mod", id: e.id, kind: "drill", name: e.name, author: e.author, category: "Other/Misc", text: "Retakes on cbble B: three Ts in post-plant spots.", images: [], files: [{ id: 1, file: "cbble-b-retakes-drill-loner-strike.zip", size: 2900, added: NOW - DAY, md5: "0".repeat(32), clean: true, supported: true }],
+      url: e.url, tagged: true, likes: 12, downloads: 40, trust: e.trust, canTry: true, why: null, have: false, installed: e.id === 612345 ? { key: "mod-612345", file: 1, installed: NOW - DAY, maps: [], mode: "", prefabs: [], update: null } : null,
+      item: { kind: "drill", model: "Mod", gb: e.id, file: 1, md5: "0".repeat(32), name: e.name, author: e.author, summary: "B site after the plant, three Ts in post-plant spots.", games: [], map: null, mode: null, health: null, screenshots: [], tags: [], featured: false, added: e.added, updated: e.updated, status: "listed", drill: e.drill },
+      needs: custom ? { defaultMap: null, maps: [{ name: "de_cbble_pro", have: false, base: false, item: { model: "Mod", id: 600001, name: "Cobble Pro" } }], content: [], brain: { componentsPlugin: false, components: [], creatures: [], modeVer: 0, creatureVer: 0, features: [] } } : null,
+    };
+  }
+  return undefined;
 }

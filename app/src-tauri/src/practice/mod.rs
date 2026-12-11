@@ -119,8 +119,13 @@ async fn api_overview(State(st): State<Shared>) -> Reply {
 }
 
 fn drill_card(d: &Drill) -> Value {
+    // (a drill from Community: its key and page, so the page can link it and Remove uninstalls it)
+    let community = drill::community_key(&d.id).and_then(crate::tools::communitylib::parse_key).map(|(m, gb)| {
+        let key = crate::tools::communitylib::dir_name(m, gb);
+        json!({"key": key, "model": m, "id": gb, "url": crate::tools::communitylib::Installed { model: m, gb, ..Default::default() }.url()})
+    });
     json!({"id": d.id, "name": d.name, "description": d.description, "kind": d.kind, "map": d.map, "builtin": d.builtin, "source": d.source,
-        "author": d.author, "spots": d.bots.len(), "spawns": d.spawns.len()})
+        "author": d.author, "spots": d.bots.len(), "spawns": d.spawns.len(), "community": community, "published": !d.uid.is_empty()})
 }
 
 // ---- lineups ----------------------------------------------------------------------------
@@ -185,11 +190,14 @@ async fn api_drill_save(headers: HeaderMap, Json(d): Json<Drill>) -> Reply {
     answer(work(move || drill::save(d).map(|d| json!({"ok": true, "drill": d}))).await)
 }
 
-async fn api_drill_delete(headers: HeaderMap, Path(id): Path<String>) -> Reply {
+async fn api_drill_delete(State(st): State<Shared>, headers: HeaderMap, Path(id): Path<String>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
-    answer(work(move || drill::delete(&id).map(|()| json!({"ok": true}))).await)
+    let game = st.local_game();
+    // (a drill from Community goes the way it came in, its Community note too; only ever a drill:
+    // tools/drillkind.rs remove)
+    answer(work(move || crate::tools::drillkind::remove(game.as_deref(), &crate::tools::communitylib::lib_dir(), &id)).await)
 }
 
 /// Prefire routes for a map: the prefire drills (shipped from the era demos and books, and yours)

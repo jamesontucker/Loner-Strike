@@ -68,6 +68,7 @@ pub const TEMPLATES: &[(&str, &str)] = &[
     ("weapon", "a Weapon Studio weapon"),
     ("creature", "a creature"),
     ("map", "a map"),
+    ("drill", "a practice drill"),
     ("squad", "my squad (friends)"),
     ("screenshot", "a picture of a page or panel, framed"),
 ];
@@ -179,7 +180,7 @@ pub fn svg(req: &CardReq, imgs: &BTreeMap<String, Img>, w: u32, h: u32) -> Resul
         "story" => t_story(&mut c),
         "irc" => t_irc(&mut c),
         "looks" => t_looks(&mut c),
-        "skin" | "weapon" | "creature" | "map" => t_creation(&mut c, &req.template),
+        "skin" | "weapon" | "creature" | "map" | "drill" => t_creation(&mut c, &req.template),
         "squad" => t_squad(&mut c),
         _ => t_screenshot(&mut c),
     }
@@ -1734,6 +1735,7 @@ fn t_creation(c: &mut Ctx, kind: &str) {
         "skin" => "Skin Studio",
         "weapon" => "Weapon Studio",
         "creature" => "Creature Studio",
+        "drill" => "Practice drill",
         _ => "Map",
     };
     let by = s(d, "author");

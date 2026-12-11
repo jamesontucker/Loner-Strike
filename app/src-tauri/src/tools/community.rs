@@ -137,6 +137,9 @@ pub enum Kind {
     /// Skin Studio: one weapon skin (new textures for a stock or shared weapon's models), kept with
     /// your skins and applied from Skin Studio (tools/weaponskins.rs)
     Skin,
+    /// Practice: one practice drill (spots, loadout and rules), kept with your drills and started
+    /// from Play > Practice (tools/drillkind.rs)
+    Drill,
     #[default]
     #[serde(other)]
     Other,
@@ -154,6 +157,7 @@ impl Kind {
             "weapon" => Kind::Weapon,
             "class" => Kind::Class,
             "skin" => Kind::Skin,
+            "drill" => Kind::Drill,
             _ => return None,
         })
     }
@@ -171,7 +175,7 @@ impl Kind {
     /// Try it works for this kind (prefabs go to the map editor's library, not an installer section).
     pub fn can_install(self) -> bool {
         // (modes: Game Mode Studio graphs, built on this computer by the Studio's compiler)
-        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature || self == Kind::Weapon || self == Kind::Class || self == Kind::Skin
+        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature || self == Kind::Weapon || self == Kind::Class || self == Kind::Skin || self == Kind::Drill
     }
 
     /// Why there's no one-click install for this kind yet.
@@ -613,6 +617,10 @@ pub struct Item {
     /// Skin Studio: the weapon a skin is for and how much it changes
     #[serde(skip_serializing_if = "Option::is_none")]
     pub skin: Option<super::weaponskins::ItemSkin>,
+    /// Practice: what kind of drill it is, the map it's made for ("*" any map; a custom one is
+    /// what it needs) and how many spots it brings
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub drill: Option<super::drillkind::ItemDrill>,
     /// Weapon Studio: shared weapons it uses that come from Community on their own (by name,
     /// `gb<id>_<name>`): Get fetches them, asking first, ≤ 16
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -758,6 +766,9 @@ pub fn parse_index(bytes: &[u8]) -> Result<Index, String> {
         it.creatures = super::creaturepack::clean_item_creatures(std::mem::take(&mut it.creatures));
         clean_item_weapons(it);
         super::classkind::clean_item_classes(it);
+        if !super::drillkind::clean_item(it) {
+            return false;
+        }
         it.logic_capabilities = known_codes(&it.logic_capabilities);
         if let Some(m) = &mut it.mode {
             m.uid = clean_uid(&m.uid);
@@ -956,6 +967,10 @@ pub fn kind_of(model: &str, root: &str, sub: &str) -> Kind {
     } else if r == "skins" || r == "models" {
         // CP-kind: a tagged skin or model page is a shared creature (the list service's rule)
         Kind::Creature
+    } else if r == "resources" && sb == "other/misc" {
+        // Practice: a tagged page among the game's other resources is a shared drill (the list
+        // service's rule; its package's loner-strike.json says so too)
+        Kind::Drill
     } else if sb.contains("amxx") {
         Kind::Mode
     } else {
@@ -1085,6 +1100,9 @@ pub fn trust(kind: Kind, item: Option<&Item>, revoked: bool) -> Trust {
     // (custom weapons' logic graphs a package carries are built into code like a mode's graph:
     // what they do beyond their own game is asked about the same way, whatever the kind)
     let logic: Vec<String> = item.map(|i| i.logic_capabilities.clone()).unwrap_or_default();
+    if kind == Kind::Drill {
+        return t("drill", "data", "Settings only", true, None, "A practice drill: spots, a loadout and rules for the Practice page. Nothing that runs code.");
+    }
     if kind != Kind::Mode {
         let risks = risk_words(&logic);
         if !risks.is_empty() {
@@ -1208,6 +1226,8 @@ pub fn entry(hit: Option<&Hit>, it: Option<&Item>, revoked: bool, have: &HashSet
         "games": it.map(|i| i.games.clone()).unwrap_or_default(),
         // the shared creatures it brings (packed with it)
         "creatures": it.map(|i| i.creatures.len()).unwrap_or(0),
+        // Practice: a drill's kind, map and spots
+        "drill": it.and_then(|i| i.drill.clone()),
         "trust": tr,
         "canTry": tr.allowed && kind.can_install(),
         "url": model.url(id),
@@ -1392,7 +1412,8 @@ async fn api_item(State(st): State<Shared>, UrlPath((model, id)): UrlPath<(Strin
                 "have": it.as_ref().and_then(|i| i.map.as_ref()).is_some_and(|m| have.contains(&m.name.to_ascii_lowercase())),
                 "installed": installed_json(model, id, &idx, &page),
                 // a mode's "Plays on" and "Needs", each with whether you have it and where to get it
-                "needs": it.as_ref().and_then(|i| i.mode.as_ref()).and_then(|m| m.requirements.as_ref()).map(|r| needs_json(r, &idx, &have, &|p: &str| game.as_deref().is_some_and(|g| g.dir.join(p).is_file() || crate::tools::doctor::is_stock(p, &g.name)), game.as_deref().map(|g| super::requirements::brain_here(&g.dir)).as_ref())),
+                // (a drill made for a custom map: that map, the way a mode lists its maps)
+                "needs": it.as_ref().and_then(|i| i.mode.as_ref()).and_then(|m| m.requirements.clone()).or_else(|| it.as_ref().and_then(drill_requirements)).map(|r| needs_json(&r, &idx, &have, &|p: &str| game.as_deref().is_some_and(|g| g.dir.join(p).is_file() || crate::tools::doctor::is_stock(p, &g.name)), game.as_deref().map(|g| super::requirements::brain_here(&g.dir)).as_ref())),
                 // the shared custom weapons it uses: each with whether this game has it and the
                 // Community weapon that brings it (Get asks before fetching them)
                 "needsWeapons": it.as_ref().filter(|i| !i.needs_weapons.is_empty()).map(|i| weapon_needs_json(&i.needs_weapons, &idx, game.as_deref().map(|g| g.dir.as_path()))),
@@ -1400,6 +1421,13 @@ async fn api_item(State(st): State<Shared>, UrlPath((model, id)): UrlPath<(Strin
         })
         .await,
     )
+}
+
+/// A drill's needs as a mode's requirements: the custom map it's made for (none for stock-map and
+/// any-map drills).
+pub fn drill_requirements(it: &Item) -> Option<ModeRequirements> {
+    let m = super::drillkind::needs_map(&it.drill.as_ref().filter(|_| it.kind == Kind::Drill)?.map)?;
+    Some(ModeRequirements { maps: vec![m], ..Default::default() })
 }
 
 /// The shared weapons an entry needs, for its page: [{name, have, item}] (`item`: the Community
@@ -1836,6 +1864,19 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
                 v
             })
         });
+        let _ = std::fs::remove_dir_all(&tmp);
+        return r;
+    }
+    if kind == Kind::Drill {
+        // Practice: a drill goes in with your drills (checked like anything from outside); you start
+        // it from Practice. No job, nothing written into the game here.
+        let file = pick_file(&files, asked, listed)?;
+        let f = files.iter().find(|f| f["id"].as_i64() == Some(file)).cloned().unwrap_or_default();
+        note.file = file;
+        note.md5 = s(&f["md5"]);
+        let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::drillkind::MAX_ZIP, false)?;
+        let have = maps_here(game);
+        let r = super::drillkind::install_shared(&src, note.clone(), it.as_ref(), &|m: &str| have.contains(&m.to_ascii_lowercase()) || crate::maps::ships_with_app(m));
         let _ = std::fs::remove_dir_all(&tmp);
         return r;
     }
@@ -2786,6 +2827,7 @@ pub fn authors_block(it: &Item, own: &str, maker: &dyn Fn(i64) -> Option<String>
         Kind::Weapon => ("Weapon", "weapon"),
         Kind::Class => ("Class", "class"),
         Kind::Skin => ("Weapon skin", "skin"),
+        Kind::Drill => ("Practice drill", "drill"),
         Kind::Spray => ("Spray", "spray"),
         Kind::Texture => ("Textures", "textures"),
         Kind::Other => ("Author", "work"),
@@ -2827,6 +2869,9 @@ pub fn gamebanana_form(p: &Package) -> Value {
     }
     if it.kind == Kind::Skin {
         return super::weaponskins::gamebanana_form(p);
+    }
+    if it.kind == Kind::Drill {
+        return super::drillkind::gamebanana_form(p);
     }
     if it.kind == Kind::Prefab {
         let mut text = format!("{}\n\nA map editor prefab made with Loner-Strike (lonerstrike.com): open Tools > Community in the app and click Try it to add it to your prefab library. prefabs/*.map is a plain Valve 220 .map for any GoldSrc editor.\n", it.summary);
@@ -3407,6 +3452,46 @@ pub fn remember(list: &mut Vec<Mine>, m: Mine) {
     list.retain(|x| !(x.item.model == m.item.model && x.item.gb == m.item.gb));
     list.insert(0, m);
     list.truncate(200);
+}
+
+/// The newest registration from this computer of a creation with this permanent id (one the list
+/// didn't refuse): publishing it again is an update of that GameBanana page.
+pub fn published_uid(uid: &str) -> Option<Mine> {
+    if !valid_uid(uid) {
+        return None;
+    }
+    load_mine(&mine_path()).into_iter().filter(|m| m.item.uid == uid && m.state != "refused").max_by_key(|m| m.when)
+}
+
+/// One line of an update's changelog: what changed and its GameBanana type.
+#[derive(Deserialize, Serialize, Clone, Debug, Default)]
+#[serde(default)]
+pub struct ChangeLine {
+    pub text: String,
+    /// one of CHANGE_TYPES (anything else: Improvement)
+    #[serde(rename = "type")]
+    pub kind: String,
+}
+
+/// The types GameBanana's changelog takes.
+pub const CHANGE_TYPES: &[&str] = &["Addition", "Adjustment", "Amendment", "Bugfix", "Feature", "Improvement", "Optimization", "Overhaul", "Refactor", "Removal", "Tweak"];
+
+/// An update's changelog for GameBanana's Add Update form, Bulk Add: one "<change>, <type>" per
+/// line (a comma in the change would split it, so it becomes a semicolon), at most 30 lines.
+pub fn bulk_changelog(lines: &[ChangeLine]) -> String {
+    lines
+        .iter()
+        .filter_map(|l| {
+            let text: String = l.text.chars().map(|c| if c == ',' { ';' } else if c.is_control() { ' ' } else { c }).collect::<String>().split_whitespace().collect::<Vec<_>>().join(" ").chars().take(200).collect();
+            if text.is_empty() {
+                return None;
+            }
+            let t = CHANGE_TYPES.iter().find(|t| t.eq_ignore_ascii_case(l.kind.trim())).copied().unwrap_or("Improvement");
+            Some(format!("{text}, {t}"))
+        })
+        .take(30)
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 /// What the list said to a registration.
