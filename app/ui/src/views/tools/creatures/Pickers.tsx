@@ -189,10 +189,11 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
   );
 }
 
-export function SoundTable({ snd, onChange, reports }: { snd: string[]; onChange: (snd: string[]) => void; reports?: SoundReport[] }) {
+/** `shown`: how many of the events get a row (a walker's list leaves out the fliers' wings). */
+export function SoundTable({ snd, onChange, reports, shown }: { snd: string[]; onChange: (snd: string[]) => void; reports?: SoundReport[]; shown?: number }) {
   return (
     <div className="cs-fields" role="table" aria-label={tx("sounds")}>
-      {snd.map((v, i) => (
+      {snd.slice(0, shown ?? snd.length).map((v, i) => (
         <SoundRow key={i} i={i} value={v} report={reports?.[i]} onChange={(nv) => onChange(snd.map((x, j) => (j === i ? nv : x)))} />
       ))}
     </div>

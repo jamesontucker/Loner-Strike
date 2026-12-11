@@ -2630,3 +2630,77 @@ fn career_game_feel_routes() {
     assert_eq!(p("GET", "/api/career/c1/scrapbook/w3.png", json!({})), routes::Policy::Read);
     assert!(matches!(p("GET", "/career-report/abc", json!({})), routes::Policy::UserOnly(_)));
 }
+
+/// Fliers through MCP (ls_creature_ver 5): creature_type_save takes the new keys by their file
+/// names (movement, cruise_height, hover_range, roost, flock, projectile, projectile_speed,
+/// projectile_sprite, volley, head_damage, anim_roost, snd_fly), writes them into creatures.ini as
+/// the brain reads them, and creature_type_read gives them back intact; the built-in fliers read
+/// as the brain has them, and a later save of one key keeps the rest.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_flier_saves_and_reads_back_through_the_creature_tools() {
+    use crate::tools::creatures::FILE_REL;
+    let root = scratch("flier");
+    let hl = root.join("hl");
+    std::fs::create_dir_all(hl.join("cstrike")).unwrap();
+    let st = super::e2e_tests::state();
+    *st.current.write().unwrap() = Some(Arc::new(crate::game::Game::with_app_dir(&hl, "cstrike", &root.join("app"))));
+    let t = T {
+        ctx: Ctx { app: crate::tools::creatures::routes().with_state(st), host: HOST.into(), changes: true, confirm: Arc::new(|_| true), log: Arc::new(Log::default()), st: None },
+        calls: Arc::default(),
+        asked: Arc::default(),
+        sessions: rpc::Sessions::default(),
+    };
+    let flier = json!({"name": "qa_flier", "base": "zombie", "movement": "fly", "cruise_height": 256, "hover_range": [200, 500], "roost": true, "flock": "2 4",
+                       "attack": "ranged", "attack_range": 900, "projectile": true, "projectile_speed": 450, "projectile_sprite": "sprites/bigspit.spr", "volley": 3,
+                       "head_damage": 2.5, "anim_roost": "Subtle_fidget", "snd_fly": "boid/boid_idle1.wav"});
+    let r = call_tool(&t, "creature_type_save", json!({"type": flier})).await;
+    assert_eq!(r["isError"], false, "{}", text(&r));
+    let ini = std::fs::read_to_string(hl.join("cstrike").join(FILE_REL)).unwrap();
+    for line in ["[qa_flier]", "base = zombie", "movement = fly", "cruise_height = 256", "hover_range = 200 500", "roost = 1", "flock = 2 4", "attack = ranged", "projectile = 1",
+                 "projectile_speed = 450", "projectile_sprite = sprites/bigspit.spr", "volley = 3", "head_damage = 2.5", "anim_roost = Subtle_fidget", "snd_fly = boid/boid_idle1.wav"] {
+        assert!(ini.lines().any(|l| l == line), "{line}: {ini}");
+    }
+    // only the flier: no other type got a new key written
+    assert_eq!(ini.lines().filter(|l| l.starts_with('[')).count(), 1, "{ini}");
+
+    let read = |name: &'static str| {
+        let t = &t;
+        async move {
+            let r = call_tool(t, "creature_type_read", json!({"name": name})).await;
+            assert_eq!(r["isError"], false, "{}", text(&r));
+            serde_json::from_str::<Value>(&text(&r)).unwrap()
+        }
+    };
+    let v = read("qa_flier").await;
+    assert_eq!((v["movement"].clone(), v["cruise_height"].clone(), v["hover_range"].clone(), v["roost"].clone(), v["flock"].clone()), (json!("fly"), json!(256.0), json!([200.0, 500.0]), json!(true), json!([2, 4])));
+    assert_eq!((v["projectile"].clone(), v["projectile_speed"].clone(), v["projectile_sprite"].clone(), v["volley"].clone(), v["head_damage"].clone()), (json!(true), json!(450.0), json!("sprites/bigspit.spr"), json!(3), json!(2.5)));
+    assert_eq!((v["anim_roost"].clone(), v["snd_fly"].clone(), v["anim"][6].clone(), v["snd"][7].clone()), (json!("Subtle_fidget"), json!("boid/boid_idle1.wav"), json!("Subtle_fidget"), json!("boid/boid_idle1.wav")));
+    assert_eq!(v["snd_idle"], v["snd"][0]);
+    for k in ["movement", "cruise_height", "hover_range", "roost", "flock", "projectile", "projectile_speed", "projectile_sprite", "volley", "head_damage", "anim_roost", "snd_fly"] {
+        assert!(v["set"].as_array().unwrap().iter().any(|x| x == k), "{k} set: {}", v["set"]);
+    }
+    assert!(v["summary"].as_str().unwrap().contains("flies"), "{}", v["summary"]);
+
+    // one key later: the rest stay
+    let r = call_tool(&t, "creature_type_save", json!({"type": {"name": "qa_flier", "cruise_height": 300, "flock": [1, 1]}})).await;
+    assert_eq!(r["isError"], false, "{}", text(&r));
+    let v = read("qa_flier").await;
+    assert_eq!((v["cruise_height"].clone(), v["flock"].clone(), v["hover_range"].clone(), v["anim_roost"].clone()), (json!(300.0), json!([1, 1]), json!([200.0, 500.0]), json!("Subtle_fidget")));
+
+    // the built-in fliers, and the list says who flies
+    let v = read("stukabat").await;
+    assert_eq!((v["movement"].clone(), v["roost"].clone(), v["flock"].clone(), v["builtin"].clone()), (json!("fly"), json!(true), json!([3, 5]), json!(true)));
+    let v = read("controller").await;
+    assert_eq!((v["projectile"].clone(), v["volley"].clone(), v["hover_range"].clone()), (json!(true), json!(3), json!([300.0, 700.0])));
+    let r = call_tool(&t, "creature_types", json!({})).await;
+    let list: Value = serde_json::from_str(&text(&r)).unwrap();
+    let movement = |n: &str| list["types"].as_array().unwrap().iter().find(|x| x["name"] == n).map(|x| x["movement"].clone());
+    assert_eq!((movement("controller"), movement("zombie"), movement("qa_flier")), (Some(json!("fly")), Some(json!("walk")), Some(json!("fly"))));
+
+    // a bad value is refused before anything is written
+    let before = std::fs::read_to_string(hl.join("cstrike").join(FILE_REL)).unwrap();
+    let r = call_tool(&t, "creature_type_save", json!({"type": {"name": "qa_flier", "projectile_sprite": "models/x.mdl"}})).await;
+    assert!(r["isError"] == true || text(&r).contains("Not saved"), "{}", text(&r));
+    assert_eq!(std::fs::read_to_string(hl.join("cstrike").join(FILE_REL)).unwrap(), before);
+    let _ = std::fs::remove_dir_all(&root);
+}

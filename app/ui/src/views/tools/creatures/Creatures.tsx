@@ -17,7 +17,7 @@ import { errorText, post, useBusy } from "../common/api";
 import { matches, searchWords } from "../common/search";
 import { useReportAddress } from "../common/address";
 import { useLeaveFor, useToolCrumbs, useToolSteps } from "../common/shell";
-import { applyLive, checkTypes, creatureStatus, LOOKS, liveStatus, lookModel, saveTypes, spawnOne, usedBy, type TypeUser, type Checked, type Creature, type Placed, type Problem, type Status, type TypeRow } from "./creaturesApi";
+import { applyLive, checkTypes, creatureStatus, LOOKS, liveStatus, lookModel, saveTypes, spawnOne, usedBy, withFlierKeys, type TypeUser, type Checked, type Creature, type Placed, type Problem, type Status, type TypeRow } from "./creaturesApi";
 import { SendToServers } from "./SendToServers";
 import { TypeForm } from "./TypeForm";
 import { WavesTab } from "./WavesTab";
@@ -332,7 +332,7 @@ export default function Creatures() {
           // (another game's list saved here would take this one's place)
           if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
           // (back with its changes unsaved: Save keeps them)
-          if (Array.isArray(d.types) && d.types.length) setTypes(clone(d.types));
+          if (Array.isArray(d.types) && d.types.length) setTypes(clone(d.types).map(withFlierKeys));
         }}
       />
       <div className="tl-head">
@@ -378,6 +378,7 @@ export default function Creatures() {
                         <strong>{x.display || x.name}</strong>
                         <span className="muted">
                           {x.name} · {CATEGORY_WORDS()[x.category] ?? x.category}
+                          {x.movement === "fly" ? ` · ${tx("fly.flies")}` : ""}
                         </span>
                       </span>
                       {err ? <span className="cs-dot err" title={tx("somethingFix")} /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? tx("tagChanged") : tx("built")}</span> : <span className="cs-tag own">{tx("tagYours")}</span>}
@@ -517,6 +518,7 @@ export default function Creatures() {
                       scale={t!.scale * (as === "3" ? LOOKS.tier3.scale : 1)}
                       shellOver={as === "2" ? LOOKS.tier2 : as === "3" ? LOOKS.tier3 : as === "rage" ? LOOKS.enraged : null}
                       animScale={as === "rage" ? t!.enrage_anim : 1}
+                      flies={t!.movement === "fly"}
                     />
                     <Segmented label={tx("show")} values="1 2 3 rage" labels={[tx("tier", { tier: 1 }), tx("tier", { tier: 2 }), tx("tier", { tier: 3 }), t!.enrage_below > 0 ? tx("enraged") : tx("enragedOff")]} current={as} onPick={(v) => setAs(v as typeof as)} />
                   </>

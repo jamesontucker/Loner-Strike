@@ -170,7 +170,7 @@
       "classname": "ls_wave_spawner",
       "min": 1,
       "max": 16,
-      "note": "Where creatures come in, out of sight of the base. Without one, waves start at the T spawn."
+      "note": "Where creatures come in, out of sight of the base (none: the T spawn). Fliers come from ones with air=1 or 96+ units up."
     },
     {
       "classname": "ls_barricade",
@@ -196,7 +196,9 @@
     "runner",
     "brute",
     "spitter",
-    "boss"
+    "boss",
+    "controller",
+    "stukabat"
   ],
   "map": {
     "size": "medium",
@@ -205,5 +207,5 @@
       "max": 16
     }
   },
-  "notes": "One base the CTs defend, two to four ways in. Put gates (barricades) on the ways in: bullets pass the gaps between boards, creatures and players don't. Spawners far enough out that a wave takes 10-20 s to arrive. A nav mesh is needed (the bots and creatures walk it). Every CT spawn should be inside  Upgrades: perk stations, an upgrade bench in the armory, a trap at each gate and 2-3 mystery box spots."
+  "notes": "One base the CTs defend, two to four ways in. Put gates (barricades) on the ways in: bullets pass the gaps between boards, creatures and players don't. Spawners far enough out that a wave takes 10-20 s to arrive. A nav mesh is needed (the bots and creatures walk it). Every CT spawn should be inside the base. Upgrades: perk stations, an upgrade bench in the armory, a trap at each gate and 2-3 mystery box spots. Fliers (controllers, stukabats) come in from spawners up in the air (air=1, or 96+ units over the floor); without one, spitters and runners come instead."
 }

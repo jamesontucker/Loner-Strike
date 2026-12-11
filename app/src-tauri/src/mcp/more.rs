@@ -123,12 +123,12 @@ pub fn specs() -> Vec<Spec> {
             description: "The clip being made (or the last): phase (preparing, downloading ffmpeg, starting the game, seeking, recording, encoding; then done, failed or stopped), frames, the file's name and size when done, and whether ffmpeg is downloaded. Stop one with app_call POST /api/tools/demos/clip/cancel." },
         // Creature Studio
         Spec { name: "creature_types", title: "Creatures: types", kind: Read, schema: none,
-            description: "The creature types the game has from creatures.ini (built-ins and the person's own): name, shown name, category, a one-line summary of how it plays, and problems. Format: resource loner://docs/creatures." },
+            description: "The creature types the game has from creatures.ini (built-ins and the person's own): name, shown name, category, whether it walks or flies (movement), a one-line summary of how it plays, and problems. Built-in fliers: controller (ranged, projectiles) and stukabat (roosts, flocks). Format: resource loner://docs/creatures." },
         Spec { name: "creature_type_read", title: "Creatures: read a type", kind: Read, schema: || obj(json!({"name": creature_name()}), &["name"]),
-            description: "One creature type with every value the game uses (hp, speeds, senses, attack, behaviour, model candidates, sounds...) and which keys the file sets." },
+            description: "One creature type with every value the game uses (hp, speeds, senses, attack, behaviour, model candidates, sounds...) and which keys the file sets (set). The animations and sounds come as the arrays anim (idle, walk, run, attack, flinch, die, roost) and snd (idle, alert, attack, hit, miss, pain, die, fly) and also by their file keys (anim_idle ... anim_roost, snd_idle ... snd_fly). Fliers and projectiles: movement (walk|fly), cruise_height, hover_range [min, max], roost, flock [min, max], projectile, projectile_speed, projectile_sprite, volley, head_damage." },
         Spec { name: "creature_type_save", title: "Creatures: save a type", kind: Change,
-            schema: || obj(json!({"type": {"type": "object", "description": "name (required) and the values to set, keys as creature_type_read gives them; a new name starts from base (a type above, e.g. zombie) or the defaults"}, "remove": {"type": "boolean", "description": "Take this type's section out of the file (a built-in goes back to how the game has it)"}}), &["type"]),
-            description: "Saves one creature type into the game's creatures.ini (checked against the game's limits first; the old file is kept in History). Then creature_apply to use it in the running map." },
+            schema: || obj(json!({"type": {"type": "object", "description": CREATURE_KEYS_HELP}, "remove": {"type": "boolean", "description": "Take this type's section out of the file (a built-in goes back to how the game has it)"}}), &["type"]),
+            description: "Saves one creature type into the game's creatures.ini (checked against the game's limits first; the old file is kept in History). Only the values given change; a type that doesn't set a key keeps its base's. Fliers: movement fly, cruise_height, hover_range, roost, flock; ranged types: projectile, projectile_speed, projectile_sprite, volley. Then creature_apply to use it in the running map." },
         Spec { name: "creature_apply", title: "Creatures: apply to the game", kind: Change,
             schema: || obj(json!({"spawn": creature_name(), "calm": {"type": "boolean", "description": "The spawned one stands still (behaviour idle)"}}), &[]),
             description: "Makes the person's running game read creatures.ini again (ls_creature reload) and, with spawn, puts one of that type in front of them (or at a spawn) to try. Only types loaded with the map can be spawned." },
@@ -136,6 +136,22 @@ pub fn specs() -> Vec<Spec> {
             schema: || obj(json!({"map": map_prop(), "mode": {"type": "string"}}), &["map"]),
             description: "Adds a map's component pack (the person's own, else the shipped one) to the open editor map as one undoable step." },
     ]
+}
+
+/// What creature_type_save's `type` takes.
+const CREATURE_KEYS_HELP: &str = "name (required) and the values to set, keys as creature_type_read gives them; a new name starts from base (a type above, e.g. zombie) or the defaults. \
+Animations and sounds by their file keys (anim_idle, anim_walk, anim_run, anim_attack, anim_flinch, anim_die, anim_roost; snd_idle, snd_alert, snd_attack, snd_hit, snd_miss, snd_pain, snd_die, snd_fly) or as the anim / snd arrays. \
+Fliers: movement \"walk\" or \"fly\"; cruise_height (32-1024, units over the floor, capped by the ceiling); hover_range [min, max] it keeps from its target (0-4096 each; [0, 0] = from its attack_range; a melee flier swoops in instead); roost (true: hangs from a ceiling until it notices someone); flock [min, max] a wave brings together (1-8); anim_roost; snd_fly (wings). \
+Ranged attacks: projectile (true: a visible, slow, dodgeable ball instead of a hit at once), projectile_speed (50-3000 units/s), projectile_sprite (sprites/<name>.spr, \"\" = sprites/xspark4.spr), volley (1-8 shots, 0.2 s apart). head_damage: times damage to the head (0-10; 0 = the model's own, head x3).";
+
+/// A type's animations and sounds by their creatures.ini keys too (anim_idle ..., snd_idle ...).
+fn with_file_keys(mut t: Value) -> Value {
+    for (list, keys) in [("anim", &crate::tools::creatures::ANIMS[..]), ("snd", &crate::tools::creatures::SOUNDS[..])] {
+        for (i, k) in keys.iter().enumerate() {
+            t[*k] = t[list].get(i).cloned().unwrap_or(json!(""));
+        }
+    }
+    t
 }
 
 fn creature_name() -> Value {
@@ -551,14 +567,14 @@ async fn extra(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         "demo_clip_status" => get(ctx, "/api/tools/demos/clip").await,
         "creature_types" => async {
             let v = get(ctx, "/api/tools/creatures").await?;
-            let types: Vec<Value> = v["types"].as_array().into_iter().flatten().map(|t| json!({"name": t["name"], "display": t["display"], "category": t["category"], "builtin": t["builtin"], "inFile": t["inFile"], "summary": t["summary"]})).collect();
+            let types: Vec<Value> = v["types"].as_array().into_iter().flatten().map(|t| json!({"name": t["name"], "display": t["display"], "category": t["category"], "movement": t["movement"], "builtin": t["builtin"], "inFile": t["inFile"], "summary": t["summary"]})).collect();
             Ok(json!({"file": v["file"], "types": types, "problems": v["problems"], "limits": v["limits"]}))
         }
         .await,
         "creature_type_read" => async {
             let n = s(a, "name").ok_or_else(|| err("Say the type's name."))?;
             let v = get(ctx, "/api/tools/creatures").await?;
-            v["types"].as_array().into_iter().flatten().find(|t| t["name"].as_str() == Some(n)).cloned().ok_or_else(|| err(format!("There's no creature type called {n} (creature_types lists them).")))
+            v["types"].as_array().into_iter().flatten().find(|t| t["name"].as_str() == Some(n)).cloned().map(with_file_keys).ok_or_else(|| err(format!("There's no creature type called {n} (creature_types lists them).")))
         }
         .await,
         "creature_type_save" => creature_save(ctx, a).await,
@@ -599,7 +615,8 @@ async fn creature_save(ctx: &Ctx, a: &Value) -> Done {
             Some(t) => t.clone(),
             None => {
                 let base = given["base"].as_str().unwrap_or("");
-                let mut t = types.iter().find(|t| !base.is_empty() && t["name"] == base).cloned().unwrap_or(json!({}));
+                // (no base: the game's defaults for a type the file names, LsTypeDefaults)
+                let mut t = types.iter().find(|t| !base.is_empty() && t["name"] == base).cloned().unwrap_or_else(|| serde_json::to_value(crate::tools::creatures::defaults(&name)).unwrap_or(json!({})));
                 t["name"] = json!(name);
                 t["base"] = json!(base);
                 if t.get("display").is_none() {
@@ -610,8 +627,28 @@ async fn creature_save(ctx: &Ctx, a: &Value) -> Done {
             }
         };
         let mut merged = start;
+        // the lists whole (an older list of 6 anims / 7 sounds leaves the rest as they were), then
+        // single animations and sounds by their file keys (anim_roost, snd_fly...)
+        use crate::tools::creatures::{ANIMS, SOUNDS};
+        for (list, keys) in [("anim", &ANIMS[..]), ("snd", &SOUNDS[..])] {
+            let mut arr: Vec<Value> = merged[list].as_array().cloned().unwrap_or_default();
+            arr.resize(keys.len(), json!(""));
+            if let Some(g) = given[list].as_array() {
+                for (i, x) in g.iter().take(keys.len()).enumerate() {
+                    arr[i] = x.clone();
+                }
+            }
+            for (i, k) in keys.iter().enumerate() {
+                if let Some(x) = given.get(*k) {
+                    arr[i] = if x.is_null() { json!("") } else { x.clone() };
+                }
+            }
+            merged[list] = Value::Array(arr);
+        }
         for (k, val) in given.as_object().into_iter().flatten() {
-            merged[k] = val.clone();
+            if !(k == "anim" || k == "snd" || ANIMS.contains(&k.as_str()) || SOUNDS.contains(&k.as_str())) {
+                merged[k] = val.clone();
+            }
         }
         for t in types.iter_mut().filter(|t| t["name"] == name) {
             *t = merged.clone();

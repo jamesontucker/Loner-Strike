@@ -345,7 +345,7 @@ fn more_specs() -> Vec<Spec> {
         Spec { name: "mode_status", title: "Mode brain status", kind: Read, schema: server_only,
             description: "What the brain was told by the running game mode (ls_mode status): goals, zones, roles, friends and foes, enemy classes." },
         Spec { name: "creatures_list", title: "Creatures", kind: Read, schema: server_only,
-            description: "Creatures alive in the running game (ls_creature list), when the brain has them." },
+            description: "Creatures alive in the running game (ls_creature list), when the brain has them: one line each with its type, health, behaviour and where it is; a flier's line says \" flies\" (controller, stukabat, or any type with movement = fly)." },
         Spec { name: "recording_status", title: "Recorder status", kind: Read, schema: server_only,
             description: "Whether the bot recorder (gm_simrec) is loaded on the game or server and which recordings it has written (they show up in replay_list for the game). Map simulations always record." },
         Spec { name: "recording_set", title: "Recorder on/off", kind: Change,

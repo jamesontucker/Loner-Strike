@@ -40,9 +40,10 @@ export const SOUND_WORDS = () => ([
   { label: tx("misses"), add: tx("addSound.misses"), help: tx("attackMisses") },
   { label: tx("hurt"), add: tx("addSound.hurt"), help: tx("whenHurt") },
   { label: tx("dies"), add: tx("addSound.dies"), help: tx("whenDies") },
+  { label: tx("fly.wings"), add: tx("addSound.wings"), help: tx("fly.wingsHelp") },
 ]);
 
-export const ANIM_WORDS = () => ([tx("idle"), tx("walk"), tx("run"), tx("attack"), tx("flinch"), tx("die")]);
+export const ANIM_WORDS = () => ([tx("idle"), tx("walk"), tx("run"), tx("attack"), tx("flinch"), tx("die"), tx("roost")]);
 
 export function aggressionWords(a: number): string {
   if (a <= 0) return tx("neverStartsFightFights");
@@ -77,6 +78,8 @@ export const TEMPLATE_WORDS = (): Record<string, string> => ({
   assassin: tx("assassinQuickShootsFlanks"),
   soldier: tx("soldierBurstsFireTakes"),
   gonarch: tx("gonarchBossToughHuge"),
+  controller: tx("controllerFliesFiresBalls"),
+  stukabat: tx("stukabatFliesFlocksRoosts"),
 });
 
 // One line in plain words about how a type plays: the same as tools/creatures.rs summary(),
@@ -92,19 +95,25 @@ export function typeSummary(t: Creature): string {
   const thing = hasText(`creatures:summary.what.${whatId}`) ? tx(`summary.what.${whatId}`) : whatId;
   const what = t.friendly ? tx("summary.friendly", { what: thing }) : thing;
   const tough = t.hp >= 1500 ? "boss" : t.hp >= 300 ? "tough" : t.hp <= 60 ? "fragile" : "average";
-  const speed = !t.moves ? "" : tx(`summary.speed.${t.speed >= 280 ? "fast" : t.speed >= 200 ? "quick" : t.speed >= 120 ? "slow" : "verySlow"}`);
+  const flies = t.movement === "fly";
+  const speedId = t.speed >= 280 ? "fast" : t.speed >= 200 ? "quick" : t.speed >= 120 ? "slow" : "verySlow";
+  const speed = !t.moves ? "" : tx(`summary.${flies ? "fly" : "speed"}.${speedId}`);
   const mood = t.friendly ? "friendly" : t.aggression >= 0.8 ? "anyone" : t.aggression > 0 ? "close" : t.flee_hp > 0 || t.attack === "none" ? "never" : "back";
   const attack =
     t.attack === "melee" ? tx("summary.melee", { damage: num(t.damage), rate: rateWords(t.attack_rate) })
+    : t.attack === "ranged" && (t.projectile || t.volley > 1)
+      ? tx(t.projectile ? "summary.rangedProjectile" : "summary.rangedVolley", { damage: num(t.damage), rate: rateWords(t.attack_rate), range: num(t.attack_range), volley: t.volley > 1 ? tx("summary.volley", { count: t.volley }) : "" })
     : t.attack === "ranged" ? tx("summary.ranged", { damage: num(t.damage), rate: rateWords(t.attack_rate), range: num(t.attack_range) })
     : "";
+  // (a flier: roosting and flocks, after where it goes)
+  const air = !flies ? "" : (t.roost ? tx("summary.roosts") : "") + (t.flock[1] > 1 ? tx("summary.flock", { flock: t.flock[0] === t.flock[1] ? String(t.flock[0]) : `${t.flock[0]}-${t.flock[1]}` }) : "");
   const home = ["chase", "guard", "patrol", "wander", "flee"].includes(t.behaviour) ? t.behaviour : "idle";
   return tx("summary.line", {
     who: tx(`summary.who.${tough}`, { what }),
     speed,
     mood: tx(`summary.mood.${mood}`),
     attack,
-    home: tx(`summary.home.${home}`, { radius: num(t.radius) }),
+    home: tx(`summary.home.${home}`, { radius: num(t.radius) }) + air,
     flee: t.flee_hp > 0 && t.aggression > 0 ? tx("summary.flee", { percent: fmtPercent(Math.round(t.flee_hp * 100), 0) }) : "",
     respawn: t.respawn > 0 ? tx("summary.respawn", { seconds: num(t.respawn) }) : "",
   });

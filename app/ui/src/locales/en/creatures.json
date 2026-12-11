@@ -482,7 +482,8 @@
     "neverEnraged": "never enraged",
     "rewards": "${{money}}, {{score}} score",
     "finerPoints": "animations, body size, skin, stand-in tint",
-    "weapons": "{{drops}} drops, {{resists}} resistances"
+    "weapons": "{{drops}} drops, {{resists}} resistances",
+    "healthFlies": "{{hp}} health, flies {{speed}}"
   },
   "addSound": {
     "idle": "Add an idle sound",
@@ -491,7 +492,8 @@
     "hits": "Add a hits sound",
     "misses": "Add a misses sound",
     "hurt": "Add a hurt sound",
-    "dies": "Add a dies sound"
+    "dies": "Add a dies sound",
+    "wings": "Add a wings sound"
   },
   "userMap": "Map",
   "busy": {
@@ -543,7 +545,18 @@
       "idle": "stands still until it notices someone"
     },
     "flee": ", runs when below {{percent}} health",
-    "respawn": ", comes back {{seconds}} s after dying"
+    "respawn": ", comes back {{seconds}} s after dying",
+    "fly": {
+      "fast": ", flies fast",
+      "quick": ", flies quickly",
+      "slow": ", flies slowly",
+      "verySlow": ", flies very slowly"
+    },
+    "rangedProjectile": " (fires slow, dodgeable projectiles for {{damage}} {{rate}} from up to {{range}} units{{volley}})",
+    "rangedVolley": " (shoots for {{damage}} {{rate}} from up to {{range}} units{{volley}})",
+    "volley": ", {{count}} shots a volley",
+    "roosts": ", roosts on ceilings",
+    "flock": ", in flocks of {{flock}}"
   },
   "placed": {
     "barnacleAbout": "Hangs under a ceiling with its tongue down to the floor. A player who walks into the tongue is hauled up and bitten until someone shoots it. It comes back every round.",
@@ -573,5 +586,48 @@
     "cold": "Cold"
   },
   "userWeapon": "Weapon",
-  "draftName": "your creature types"
+  "draftName": "your creature types",
+  "roost": "Roost",
+  "controllerFliesFiresBalls": "Controller: flies, keeps its distance and fires slow energy balls in volleys",
+  "stukabatFliesFlocksRoosts": "Stukabat: a fast, fragile flier that comes in flocks and roosts on ceilings",
+  "fly": {
+    "movement": "Movement",
+    "walk": "Walk",
+    "fly": "Fly",
+    "walkNote": "Walks the nav mesh like a player.",
+    "flyNote": "Flies at its cruise height, over gaps and people's heads. Where a map has no airspace, a mode brings its stand-in instead.",
+    "flies": "flies",
+    "cruiseHeight": "Cruise height",
+    "cruiseNote": "Above the floor, capped by the ceiling",
+    "hoverRange": "Hover range",
+    "hoverNote": "How far it keeps from its target (Auto: from its reach)",
+    "hoverAuto": "Auto",
+    "roost": "Roost",
+    "roostNote": "Hangs from a ceiling until it notices someone",
+    "flock": "Flock",
+    "flockNote": "How many a wave brings together",
+    "custom": "Custom",
+    "from": "{{label}} from",
+    "to": "{{label}} to",
+    "on": "On",
+    "off": "Off",
+    "projectile": "Projectile",
+    "projectileNote": "Visible, slow and dodgeable; spitters can use it too",
+    "projectileOff": "Off (instant)",
+    "projectileSpeed": "Projectile speed",
+    "projectileSpeedNote": "How fast the ball flies: slower is easier to dodge.",
+    "projectileSprite": "Projectile look",
+    "spriteNote": "A Half-Life sprite (most players have it).",
+    "spriteMissing": "Not in your game's folders: its shots hit at once, as with Projectile off.",
+    "volley": "Volley",
+    "volleyNote": "Shots per attack, a fifth of a second apart.",
+    "shots": "shots",
+    "headDamage": "Head damage",
+    "headDamageOwn": "0: the model's own (a head hit does 3×).",
+    "headDamageTimes": "Times the damage a head hit does.",
+    "wings": "Flying",
+    "wingsHelp": "Its wings, now and then while it flies.",
+    "eventsSounds_one": "{{count}} of {{total}} events has sounds",
+    "eventsSounds_other": "{{count}} of {{total}} events have sounds"
+  }
 }

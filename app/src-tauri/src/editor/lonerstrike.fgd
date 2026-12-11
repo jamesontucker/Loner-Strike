@@ -356,6 +356,7 @@
 	prepare(float) : "First wave after" : 30 : "Seconds after the round starts, when it starts by itself."
 	between(float) : "Seconds between waves" : 15 : ""
 	humans(choices) : "Also bring back people" : 0 : "Dead human players come back as enemies too." = [ 0 : "No" 1 : "Yes" ]
+	air(choices) : "Fliers come in here" : 0 : "Last Stand's fliers (controllers, stukabats) come in from spawners up in the air: this one, or any placed 96+ units over the floor. A map with none gets spitters and runners instead." = [ 0 : "No" 1 : "Yes" ]
 ]
 
 @PointClass base(LsName) size(-8 -8 -8, 8 8 8) color(120 200 255) = ls_moving_platform : "Tells bots about a func_train / func_plat (they wait for it and ride it) and reports when it stops and starts."

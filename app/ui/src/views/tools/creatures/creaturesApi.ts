@@ -48,9 +48,9 @@ export type Creature = {
   glow: Vec3;
   fallback_glow: Vec3;
   blood: string;
-  /** idle, walk, run, attack, flinch, die ("" = by activity) */
+  /** idle, walk, run, attack, flinch, die, roost ("" = by activity) */
   anim: string[];
-  /** idle, alert, attack, hit, miss, pain, die: "a.wav b.wav | c.wav" */
+  /** idle, alert, attack, hit, miss, pain, die, fly: "a.wav b.wav | c.wav" */
   snd: string[];
   /** enraged below this part of its health (0 = never) */
   enrage_below: number;
@@ -68,7 +68,48 @@ export type Creature = {
   drops?: string;
   /** damage taken by weapon class, "<class> <times>" pairs (1 = normal, 0 = immune) */
   resist?: string;
+  /** "walk" or "fly" (a flier has its own mover in the brain) */
+  movement: string;
+  /** a flier: how high over the floor it flies (capped by the ceiling) */
+  cruise_height: number;
+  /** a flier that isn't a biter: [min, max] it keeps from its target ([0, 0] = from its reach) */
+  hover_range: [number, number];
+  /** a flier: hangs from a ceiling until it notices someone */
+  roost: boolean;
+  /** a flier: [min, max] a wave brings together */
+  flock: [number, number];
+  /** a ranged attack fires a visible, slow, dodgeable ball instead of hitting at once */
+  projectile: boolean;
+  projectile_speed: number;
+  /** sprites/<name>.spr ("" = sprites/xspark4.spr) */
+  projectile_sprite: string;
+  /** shots per ranged attack, 0.2 s apart */
+  volley: number;
+  /** times damage to the head (0 = the model's own: head ×3) */
+  head_damage: number;
 };
+
+/** A type kept from before fliers (a draft saved by an older version): the new keys as the game's
+ * defaults (LsTypeDefaults: walks, no projectile), and 7 animations / 8 sounds. */
+type FlierKey = "movement" | "cruise_height" | "hover_range" | "roost" | "flock" | "projectile" | "projectile_speed" | "projectile_sprite" | "volley" | "head_damage";
+const FLIER_DEFAULTS: { [K in FlierKey]: Creature[K] } = {
+  movement: "walk",
+  cruise_height: 128,
+  hover_range: [0, 0],
+  roost: false,
+  flock: [1, 1],
+  projectile: false,
+  projectile_speed: 600,
+  projectile_sprite: "",
+  volley: 1,
+  head_damage: 0,
+};
+export const withFlierKeys = (c: Creature): Creature => ({
+  ...FLIER_DEFAULTS,
+  ...c,
+  anim: Array.from({ length: 7 }, (_, i) => c.anim?.[i] ?? ""),
+  snd: Array.from({ length: 8 }, (_, i) => c.snd?.[i] ?? ""),
+});
 
 /** The weapon classes a creature can resist (creatures.rs RESIST_CLASSES). */
 export const RESIST_CLASSES = ["knife", "pistol", "smg", "shotgun", "rifle", "sniper", "mg", "explosive", "fire", "shock", "cold"] as const;
@@ -101,7 +142,9 @@ export type Status = { game: string; server?: boolean; installed?: InstalledType
 export type Candidate = { path: string; found: boolean; folder?: string; kind: "game" | "hl" | "custom" | "missing" | "bad"; note: string };
 export type ModelReport = { candidates: Candidate[]; picked: number | null; standIn: boolean };
 export type SoundReport = { groups: { files: { file: string; found: boolean }[] }[]; used: number | null };
-export type Checked = { problems: Problem[]; summaries: { name: string; summary: string }[]; models?: ModelReport; sounds?: SoundReport[] };
+/** a projectile's sprite: whether the game has it (without it the shots hit at once) */
+export type SpriteReport = { path: string; found: boolean; folder?: string | null };
+export type Checked = { problems: Problem[]; summaries: { name: string; summary: string }[]; models?: ModelReport; sounds?: SoundReport[]; sprite?: SpriteReport };
 
 export type Seq = { index: number; name: string; activity: number; fps: number; frames: number };
 export type Pick = { seq: number | null; how: "name" | "activity" | "player" | "none"; missing: boolean };
@@ -110,7 +153,7 @@ export type ModelLook = { report: ModelReport; model?: { folder: string; path: s
 export type ModelItem = { path: string; folder: string; kind: Candidate["kind"]; note: string; group: string; size: number };
 export type SoundItem = { file: string; folder: string };
 
-export type Live = { running: boolean; creatures?: boolean; message?: string; types?: { name: string; precached: boolean; standIn: boolean }[]; alive?: number };
+export type Live = { running: boolean; creatures?: boolean; message?: string; types?: { name: string; precached: boolean; standIn: boolean; flies?: boolean }[]; alive?: number };
 
 // hunt / flee: null = the set's (or the mode's) setting; flee "never" | "own"
 export type WaveRow = { from: number; to: number | null; mix: [string, number][]; hunt?: boolean | null; flee?: string | null };

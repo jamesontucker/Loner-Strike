@@ -274,6 +274,8 @@ pub fn assets(gdir: &Path, studio: &Studio) -> HashSet<String> {
     for r in creatures::resolve(&creatures::Doc::parse(&text)).into_iter().filter(|r| r.in_file) {
         v.extend(r.t.model.split([' ', '|']).map(String::from));
         v.extend(r.t.snd.iter().flat_map(|s| s.split([' ', '|'])).map(|s| format!("sound/{s}")));
+        // (a projectile's own sprite: projectile_sprite = sprites/....spr)
+        v.extend(Some(r.t.projectile_sprite.clone()).filter(|s| !s.is_empty()));
     }
     for rel in [weapons::FILE_REL, classes::FILE_REL, creatures::FILE_REL] {
         let text = crate::sys::read_game_text(&gdir.join(rel)).unwrap_or_default();
