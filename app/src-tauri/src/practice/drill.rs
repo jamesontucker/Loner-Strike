@@ -352,6 +352,13 @@ impl Drill {
                 if b.name.is_empty() { String::new() } else { format!(" name=\"{}\"", text(&b.name, 30)) },
             );
         }
+        // grenades: the breakables the map's lineups need broken (gm_practice breaks them at drill
+        // start, every round start and after a reset), whichever lineups this drill cycles
+        if self.kind == "grenades" {
+            for b in super::lineups::break_targets(lineups).iter().filter(|b| super::lineups::valid_break(b)).take(16) {
+                o += &format!("break {b}\n");
+            }
+        }
         let want: Vec<&super::lineups::Lineup> = if self.lineups.is_empty() { lineups.iter().collect() } else { lineups.iter().filter(|l| self.lineups.contains(&l.id)).collect() };
         for l in want.iter().take(160) {
             o += &format!(
@@ -505,6 +512,20 @@ mod tests {
         assert!(ini.contains("bot 1.0 2.0 3.0 90.0 0.0 stance=duck move=hold fight=0"));
         assert!(ini.contains(" name=\"pit\"\n"));
         assert!(ini.contains("spawn 5.0 6.0 7.0 0.0 team=t\n"));
+    }
+
+    #[test]
+    fn grenades_ini_breaks_what_the_lineups_need() {
+        let lu = |id: u32, breaks: &[&str]| super::super::lineups::Lineup { id, kind: "smoke".into(), how: "run".into(), breaks: breaks.iter().map(|s| s.to_string()).collect(), ..Default::default() };
+        let lineups = [lu(5001, &["*12"]), lu(5002, &[]), lu(5003, &["*12", "apt_window"])];
+        let mut d = Drill { id: "g".into(), name: "g".into(), kind: "grenades".into(), map: "de_nuke".into(), lineups: vec![5002], ..Default::default() };
+        d.check().unwrap();
+        let ini = d.to_ini(&lineups);
+        assert_eq!(ini.matches("\nbreak ").count(), 2, "{ini}");
+        assert!(ini.contains("\nbreak *12\nbreak apt_window\n"), "{ini}");
+        d.kind = "prefire".into();
+        assert!(!d.to_ini(&lineups).contains("\nbreak "), "only grenades drills break things");
+        assert!(!Drill { kind: "grenades".into(), ..d.clone() }.to_ini(&[lu(1, &[])]).contains("\nbreak "));
     }
 
     #[test]

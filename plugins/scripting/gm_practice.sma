@@ -49,6 +49,7 @@ native bool:ls_marker_get(ent, const key[], out[], len);
 #define MAX_LINEUPS  160
 #define MAX_PLANTS   4
 #define MAX_EVLEN    256
+#define MAX_BREAKS   16
 
 #define TASK_TICK    7740100
 #define TASK_EV      7740200
@@ -58,6 +59,7 @@ native bool:ls_marker_get(ent, const key[], out[], len);
 #define TASK_RESET   7740600
 #define TASK_HUD     7740700
 #define TASK_PHASE   7740800
+#define TASK_BREAK   7740900
 
 /* drill kinds */
 enum { DK_GRENADES = 0, DK_AIM, DK_DM, DK_PREFIRE, DK_RETAKE, DK_EXECUTE, DK_CUSTOM, DK_TARGETS, DK_COUNT };
@@ -269,9 +271,25 @@ public task_setup()
 	apply_drill();
 }
 
+/* breakables a lineup needs broken (drill.ini "break <*N|targetname>"): broken by the brain
+   (ls_prac break) at drill start, every round start (they come back each round) and after a reset */
+new g_Breaks[MAX_BREAKS][32], g_NBreaks;
+
+stock run_breaks()
+{
+	for (new i = 0; i < g_NBreaks; i++)
+		ls_brain_now("ls_prac break %s", g_Breaks[i]);
+}
+
+public task_breaks()
+{
+	run_breaks();
+}
+
 stock reset_drill()
 {
 	g_Loaded = 0;
+	g_NBreaks = 0;
 	copy(g_DrillId, charsmax(g_DrillId), "grenades");
 	g_DrillName[0] = 0;
 	copy(g_DrillMap, charsmax(g_DrillMap), "*");
@@ -428,6 +446,8 @@ load_drill()
 			read_rules(line);
 		else if (equali(w[0], "site"))
 			g_Site = site_of(w[1]);
+		else if (equali(w[0], "break") && w[1][0] && g_NBreaks < MAX_BREAKS)
+			copy(g_Breaks[g_NBreaks++], 31, w[1]);
 		else if (equali(w[0], "plan"))
 		{
 			copy(g_Plan, charsmax(g_Plan), w[1]);
@@ -666,6 +686,7 @@ apply_drill()
 		set_cvar_num("bot_ls_practice", 1);
 	else
 		log_amx("[practice] this bot brain has no practice commands (bot_ls_practice): rethrow, paths and placed bots are off");
+	run_breaks();
 	/* the brain draws grenade paths in practice; gamemodes' own trail would double them */
 	if (get_cvar_pointer("gm_nadetrail"))
 		set_cvar_num("gm_nadetrail", 0);
@@ -1230,6 +1251,12 @@ stock setup_spot_for(id)
 public ev_new_round()
 {
 	g_RoundAt = get_gametime();
+	/* (the map's breakables are put back as the round restarts: break them again just after) */
+	if (g_NBreaks)
+	{
+		remove_task(TASK_BREAK);
+		set_task(0.2, "task_breaks", TASK_BREAK);
+	}
 	if (g_KindNow == DK_RETAKE)
 	{
 		g_RoundNo++;
@@ -1330,6 +1357,7 @@ new Float:g_PlantAt, g_RoundDone;
 public ev_round_start()
 {
 	g_RoundDone = 0;
+	run_breaks();
 	/* an execute's dry run: the other side stands still, knives out (Career's dry run) */
 	if (g_KindNow == DK_EXECUTE && g_RuDryRun)
 		for (new b = 1; b <= 32; b++)
@@ -2259,7 +2287,10 @@ stock do_action(id, const what[])
 		if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
 			server_cmd("sv_restartround 1");
 		else
+		{
 			reset_all();
+			run_breaks();
+		}
 		if (g_KindNow == DK_TARGETS)
 			targets_stop(id, false);
 	}

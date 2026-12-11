@@ -108,3 +108,7 @@
 
 /* a drill installed from Community: who shared it, beside its name */
 .prac-from-community { margin-left: 8px; }
+.prac-chips-label { align-self: center; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--bone-faint); margin-inline-end: 4px; }
+.prac-tag { display: inline-block; margin-inline-start: 8px; padding: 0 7px; border-radius: 8px; font-size: 11.5px; font-weight: 700; line-height: 18px; background: #5a4740; color: var(--danger); vertical-align: 1px; white-space: nowrap; }
+.prac-detail > .prac-tag { margin: 6px 0 0; }
+.prac-breaks { margin: 4px 0 0; }

@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { serverText, useT } from "../../i18n";
 import { BusyButton, Segmented, useAskText, useConfirm, useToast } from "../../ui";
-import { deleteLineup, editLineup, loadLineups, setJumpThrow, type Lineup, type Mistake, type Overview } from "./practiceApi";
+import { deleteLineup, editLineup, loadLineups, setJumpThrow, THROW_GROUPS, throwGroup, type Lineup, type Mistake, type Overview } from "./practiceApi";
 import { ANY, MapSelect, PQ, useStart } from "./shared";
 
 const SOURCES = ["era", "book", "mine", "community"] as const;
@@ -17,9 +17,14 @@ export function Lineups({ overview, maps, map, setMap }: { overview: Overview; m
   const [side, setSide] = useState("");
   const [kind, setKind] = useState("");
   const [source, setSource] = useState("");
+  const [throwBy, setThrowBy] = useState("");
   const [pick, setPick] = useState<number | null>(null);
   const all = q.data?.lineups ?? [];
-  const shown = all.filter((l) => (!side || l.side === side) && (!kind || l.kind === kind) && (!source || l.source === source));
+  // (each filter's counts are over what the other filters leave)
+  const bySide = all.filter((l) => (!side || l.side === side) && (!kind || l.kind === kind));
+  const bySource = bySide.filter((l) => !throwBy || throwGroup(l.how) === throwBy);
+  const byThrow = bySide.filter((l) => !source || l.source === source);
+  const shown = bySource.filter((l) => !source || l.source === source);
   const sel = shown.find((l) => l.id === pick) ?? shown[0];
   const { busy, run } = useStart();
   const nadeDrills = overview.drills.filter((d) => d.kind === "grenades" && (d.map === map || d.map === ANY));
@@ -43,17 +48,30 @@ export function Lineups({ overview, maps, map, setMap }: { overview: Overview; m
         <div className="chips prac-chips" role="group" aria-label={t("lineups.title")}>
           <button type="button" className="chip" aria-pressed={source === ""} onClick={() => setSource("")}>
             {t("lineups.allSources")}
-            <span className="chip-n">{all.length}</span>
+            <span className="chip-n">{bySource.length}</span>
           </button>
           {SOURCES.map((s) => {
-            const n = all.filter((l) => l.source === s).length;
-            return n ? (
+            const n = bySource.filter((l) => l.source === s).length;
+            return n || source === s ? (
               <button key={s} type="button" className="chip" aria-pressed={source === s} onClick={() => setSource(s)}>
                 {t(`source.${s}`)}
                 <span className="chip-n">{n}</span>
               </button>
             ) : null;
           })}
+        </div>
+        <div className="chips prac-chips" role="group" aria-label={t("lineups.throwBy")}>
+          <span className="prac-chips-label">{t("lineups.throwBy")}</span>
+          <button type="button" className="chip" aria-pressed={throwBy === ""} onClick={() => setThrowBy("")}>
+            {t("lineups.all")}
+            <span className="chip-n">{byThrow.length}</span>
+          </button>
+          {THROW_GROUPS.map((g) => (
+            <button key={g} type="button" className="chip" aria-pressed={throwBy === g} onClick={() => setThrowBy(g)}>
+              {t(`lineups.throwGroup.${g}`)}
+              <span className="chip-n">{byThrow.filter((l) => throwGroup(l.how) === g).length}</span>
+            </button>
+          ))}
         </div>
         {q.isLoading ? (
           <p className="empty">…</p>
@@ -76,6 +94,7 @@ export function Lineups({ overview, maps, map, setMap }: { overview: Overview; m
                   <td>
                     <i className={`prac-k ${l.kind}`} aria-hidden="true" />
                     {l.name}
+                    {l.tag && <span className="prac-tag">{l.tag}</span>}
                     <small>
                       {[l.from, l.to].filter(Boolean).join(" → ")} · {howLabel(t, l.how)}
                     </small>
@@ -208,6 +227,8 @@ function Detail({ l, map }: { l: Lineup; map: string }) {
         </h3>
         <span className={`prac-src ${l.source}`}>{t(`source.${l.source}`)}</span>
       </div>
+      {l.tag && <span className="prac-tag">{l.tag}</span>}
+      {!!l.breaks?.length && <p className="muted small-note prac-breaks">{t("lineups.breaksNote")}</p>}
       <dl>
         <dt>{t("lineups.stand")}</dt>
         <dd>

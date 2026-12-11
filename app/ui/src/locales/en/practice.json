@@ -100,6 +100,13 @@
     "flash": "Flash",
     "he": "HE",
     "allSources": "All sources",
+    "throwBy": "Throw",
+    "throwGroup": {
+      "standing": "Standing",
+      "running": "Running",
+      "jump": "Jump"
+    },
+    "breaksNote": "A grenades drill on this map breaks it for you at the start of every round and after a reset.",
     "lineup": "Lineup",
     "from": "From",
     "you": "You",

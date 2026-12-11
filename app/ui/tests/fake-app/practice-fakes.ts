@@ -54,8 +54,8 @@ const TRENDS = [
   { week: week - 2, active_minutes: 12, kills: 60, hs_pct: 33, throws: 0, landed_pct: 0, sessions: 1 },
 ];
 
-const lu = (id: number, kind: string, how: string, name: string, from: string, to: string, side: string, source: string, at: number[], land: number[], n = 0, rec = { tries: 0, landed: 0, best: -1 }, used_by: string[] = []) => ({
-  id, map: "de_dust2", kind, how, name, tip: "", at: [...at, 0], view: [-20, 90], land: [...land, 0], r: 48, n, from, to, side, source, exact: true, used_by, record: rec,
+const lu = (id: number, kind: string, how: string, name: string, from: string, to: string, side: string, source: string, at: number[], land: number[], n = 0, rec = { tries: 0, landed: 0, best: -1 }, used_by: string[] = [], tag = "", breaks: string[] = []) => ({
+  id, map: "de_dust2", kind, how, name, tip: "", at: [...at, 0], view: [-20, 90], land: [...land, 0], r: 48, n, from, to, side, source, exact: true, used_by, record: rec, tag, breaks,
 });
 const LINEUPS = [
   lu(5001, "smoke", "jump", "Mid doors smoke", "T spawn", "mid doors", "t", "era", [-250, -650], [-380, 1700], 560, { tries: 5, landed: 3, best: 18 }),
@@ -64,6 +64,10 @@ const LINEUPS = [
   lu(5004, "he", "run", "Pit car HE to outside long", "A car", "outside long", "ct", "era", [1300, 2350], [800, 800], 1059),
   lu(5005, "smoke", "stand", "Cross smoke for the A push", "Long doors", "CT cross", "t", "book", [1050, 1000], [350, 2150], 0, undefined, ["compLexity long take"]),
   lu(5006, "flash", "stand", "B tunnels pop flash", "Upper tunnel", "B site", "t", "book", [-1700, 1150], [-1750, 2000]),
+  lu(5007, "smoke", "run", "Lower tunnel smoke through the vent", "Lower tunnels", "mid doors", "t", "era", [-900, 1100], [-420, 1650], 214, undefined, [], "needs the vent grate broken", ["*12"]),
+  lu(5008, "flash", "run", "Window pop flash", "Mid", "B window", "t", "era", [-600, 1300], [-1300, 2100], 133, undefined, [], "needs the window broken", ["b_window"]),
+  lu(5009, "he", "run", "Long corner HE", "Long doors", "A long corner", "t", "era", [700, 500], [1250, 1400], 402),
+  lu(5010, "smoke", "run", "CT smoke from short", "Catwalk", "CT spawn", "t", "era", [200, 1300], [500, 2300], 288),
   lu(7, "smoke", "jump", "My xbox smoke", "T ramp", "xbox", "t", "mine", [100, 450], [-180, 950], 0, { tries: 6, landed: 4, best: 9 }),
 ];
 

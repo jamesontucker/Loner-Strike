@@ -56,6 +56,52 @@ pub struct Lineup {
     /// plans in your Tactics file that use it
     pub used_by: Vec<String>,
     pub record: Record,
+    /// a short label shown as a chip ("needs the vent grate broken"; `tag=` with underscores)
+    pub tag: String,
+    /// breakables the throw needs broken first (`needs=break:<*N|targetname>[;...]`): brush
+    /// models (`*12`) or targetnames
+    pub breaks: Vec<String>,
+}
+
+/// A breakable a lineup can name: a brush model (`*12`) or a targetname
+pub fn valid_break(w: &str) -> bool {
+    match w.strip_prefix('*') {
+        Some(n) => !n.is_empty() && n.len() <= 5 && n.chars().all(|c| c.is_ascii_digit()),
+        None => !w.is_empty() && w.len() <= 31 && w.chars().all(|c| c.is_ascii_alphanumeric() || "_-.".contains(c)),
+    }
+}
+
+/// `needs=break:*12;break:vent_b` -> ["*12", "vent_b"] (other needs and bad names are left out)
+pub fn parse_needs(v: &str) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    for n in v.split(';') {
+        if let Some(w) = n.trim().strip_prefix("break:") {
+            if valid_break(w) && !out.iter().any(|x| x == w) {
+                out.push(w.to_string());
+            }
+        }
+    }
+    out
+}
+
+/// The distinct breakables a set of lineups needs broken, in their order (for drill.ini)
+pub fn break_targets(lineups: &[Lineup]) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    for b in lineups.iter().flat_map(|l| l.breaks.iter()) {
+        if !out.contains(b) {
+            out.push(b.clone());
+        }
+    }
+    out
+}
+
+/// The Grenades page's Throw filter: stand and duck are Standing, run is Running, jump is Jump
+pub fn throw_group(how: &str) -> &'static str {
+    match how {
+        "run" => "running",
+        "jump" => "jump",
+        _ => "standing",
+    }
 }
 
 fn vec3(s: Option<&String>) -> Option<[f32; 3]> {
@@ -99,6 +145,8 @@ fn from_throw(map: &str, t: &format::Throw, source: &str) -> Option<Lineup> {
         source: if src.is_empty() { source.into() } else { src },
         used_by: vec![],
         record: Record { best: -1, ..Default::default() },
+        tag: o.get("tag").map(|x| x.replace('_', " ").chars().filter(|c| !c.is_control()).take(60).collect()).unwrap_or_default(),
+        breaks: o.get("needs").map(|x| parse_needs(x)).unwrap_or_default(),
     })
 }
 
@@ -252,6 +300,34 @@ mod tests {
             let ids: std::collections::BTreeSet<u32> = got.iter().map(|l| l.id).collect();
             assert_eq!(ids.len(), got.len(), "{map}: repeated ids");
         }
+    }
+
+    #[test]
+    fn reads_tag_and_breakables() {
+        let text = "lsp 1\nthrow id=5101 kind=smoke at=1,2,3 view=0,0 vel=1,2,3 land=4,5,6 how=run tag=needs_the_vent_grate_broken needs=break:*12;break:vent_b;break:*12;break:bad/name;other:x lib=era name=Vent smoke\nthrow id=5102 kind=flash at=1,2,3 view=0,0 vel=1,2,3 land=4,5,6 how=duck name=Plain\n";
+        let (t, _) = format::parse(text).unwrap();
+        let a = from_throw("de_nuke", &t.throws[0], "era").unwrap();
+        assert_eq!(a.tag, "needs the vent grate broken");
+        assert_eq!(a.breaks, vec!["*12".to_string(), "vent_b".to_string()]);
+        let b = from_throw("de_nuke", &t.throws[1], "era").unwrap();
+        assert!(b.tag.is_empty() && b.breaks.is_empty());
+        assert_eq!(break_targets(&[a.clone(), b, a]), vec!["*12".to_string(), "vent_b".to_string()]);
+    }
+
+    #[test]
+    fn breakable_names() {
+        assert!(valid_break("*12") && valid_break("vent_grate-1"));
+        assert!(!valid_break("*") && !valid_break("*1a") && !valid_break("a b") && !valid_break("x;y") && !valid_break(""));
+        assert_eq!(parse_needs("break:*3; break:*3 ;nav:x"), vec!["*3".to_string()]);
+    }
+
+    #[test]
+    fn throw_filter_groups() {
+        assert_eq!(throw_group("stand"), "standing");
+        assert_eq!(throw_group("duck"), "standing");
+        assert_eq!(throw_group("run"), "running");
+        assert_eq!(throw_group("jump"), "jump");
+        assert_eq!(throw_group(""), "standing");
     }
 
     #[test]

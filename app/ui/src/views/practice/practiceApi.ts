@@ -84,7 +84,15 @@ export type Lineup = {
   exact: boolean;
   used_by: string[];
   record: { tries: number; landed: number; best: number };
+  /** a short label shown as a chip ("needs the vent grate broken") */
+  tag?: string;
+  /** breakables the throw needs broken first (*12 or a targetname); a grenades drill breaks them */
+  breaks?: string[];
 };
+/** The Grenades page's Throw filter (lineups.rs throw_group): stand and duck are Standing */
+export type ThrowGroup = "standing" | "running" | "jump";
+export const THROW_GROUPS: ThrowGroup[] = ["standing", "running", "jump"];
+export const throwGroup = (how: string): ThrowGroup => (how === "run" ? "running" : how === "jump" ? "jump" : "standing");
 export type Lineups = { map: string; lineups: Lineup[]; mistakes: Mistake[] };
 
 export type Loadout = { primary: string; secondary: string; flash: number; he: number; smoke: number; armor: number; helmet: boolean; money: number; infammo: boolean; infnades: boolean; knife: boolean };
