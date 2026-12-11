@@ -1,0 +1,3694 @@
+{
+ "map": "ls_aim_range",
+ "markers": [
+  {
+   "kind": "prac_spawn",
+   "at": [
+    -3584,
+    320,
+    68
+   ],
+   "keys": {
+    "yaw": 180,
+    "level": 1,
+    "name": "Target wall level 1"
+   }
+  },
+  {
+   "kind": "prac_spawn",
+   "at": [
+    -3328,
+    320,
+    132
+   ],
+   "keys": {
+    "yaw": 180,
+    "level": 2,
+    "name": "Target wall level 2"
+   }
+  },
+  {
+   "kind": "prac_spawn",
+   "at": [
+    -3072,
+    320,
+    196
+   ],
+   "keys": {
+    "yaw": 180,
+    "level": 3,
+    "name": "Target wall level 3"
+   }
+  },
+  {
+   "kind": "prac_spawn",
+   "at": [
+    -2816,
+    320,
+    260
+   ],
+   "keys": {
+    "yaw": 180,
+    "level": 4,
+    "name": "Target wall level 4"
+   }
+  },
+  {
+   "kind": "prac_spawn",
+   "at": [
+    -168,
+    488,
+    52
+   ],
+   "keys": {
+    "yaw": 135,
+    "name": "Box NW"
+   }
+  },
+  {
+   "kind": "prac_spawn",
+   "at": [
+    168,
+    488,
+    52
+   ],
+   "keys": {
+    "yaw": 45,
+    "name": "Box NE"
+   }
+  },
+  {
+   "kind": "prac_spawn",
+   "at": [
+    168,
+    152,
+    52
+   ],
+   "keys": {
+    "yaw": 315,
+    "name": "Box SE"
+   }
+  },
+  {
+   "kind": "prac_spawn",
+   "at": [
+    -168,
+    152,
+    52
+   ],
+   "keys": {
+    "yaw": 225,
+    "name": "Box SW"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -386.0,
+    826.0,
+    36
+   ],
+   "keys": {
+    "yaw": 307,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 1,
+    "name": "N ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -128.66666666666669,
+    826.0,
+    36
+   ],
+   "keys": {
+    "yaw": 284,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 2,
+    "name": "N ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    128.66666666666663,
+    826.0,
+    36
+   ],
+   "keys": {
+    "yaw": 256,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 3,
+    "name": "N ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    386.0,
+    826.0,
+    36
+   ],
+   "keys": {
+    "yaw": 233,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 4,
+    "name": "N ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -536.0,
+    976.0,
+    36
+   ],
+   "keys": {
+    "yaw": 309,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 5,
+    "name": "N ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -268.0,
+    976.0,
+    36
+   ],
+   "keys": {
+    "yaw": 292,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 6,
+    "name": "N ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0.0,
+    976.0,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 7,
+    "name": "N ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    268.0,
+    976.0,
+    36
+   ],
+   "keys": {
+    "yaw": 248,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 8,
+    "name": "N ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    536.0,
+    976.0,
+    36
+   ],
+   "keys": {
+    "yaw": 231,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 9,
+    "name": "N ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -786.0,
+    1226.0,
+    84
+   ],
+   "keys": {
+    "yaw": 311,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 10,
+    "name": "N ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -393.0,
+    1226.0,
+    36
+   ],
+   "keys": {
+    "yaw": 293,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 11,
+    "name": "N ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0.0,
+    1226.0,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 12,
+    "name": "N ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    393.0,
+    1226.0,
+    36
+   ],
+   "keys": {
+    "yaw": 247,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 13,
+    "name": "N ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    786.0,
+    1226.0,
+    84
+   ],
+   "keys": {
+    "yaw": 229,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 14,
+    "name": "N ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1036.0,
+    1476.0,
+    36
+   ],
+   "keys": {
+    "yaw": 312,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 15,
+    "name": "N ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -621.6,
+    1476.0,
+    36
+   ],
+   "keys": {
+    "yaw": 298,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 16,
+    "name": "N ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -207.20000000000005,
+    1476.0,
+    36
+   ],
+   "keys": {
+    "yaw": 280,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 17,
+    "name": "N ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    207.20000000000005,
+    1476.0,
+    36
+   ],
+   "keys": {
+    "yaw": 260,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 18,
+    "name": "N ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    621.5999999999999,
+    1476.0,
+    36
+   ],
+   "keys": {
+    "yaw": 242,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 19,
+    "name": "N ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1036.0,
+    1476.0,
+    36
+   ],
+   "keys": {
+    "yaw": 228,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 20,
+    "name": "N ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1436.0,
+    1876.0,
+    36
+   ],
+   "keys": {
+    "yaw": 313,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 21,
+    "name": "N ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -861.6,
+    1920.0,
+    60
+   ],
+   "keys": {
+    "yaw": 298,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 22,
+    "name": "N ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -287.20000000000005,
+    1876.0,
+    36
+   ],
+   "keys": {
+    "yaw": 280,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 23,
+    "name": "N ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    287.20000000000005,
+    1876.0,
+    36
+   ],
+   "keys": {
+    "yaw": 260,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 24,
+    "name": "N ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    861.5999999999999,
+    1920.0,
+    60
+   ],
+   "keys": {
+    "yaw": 242,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 25,
+    "name": "N ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1436.0,
+    1876.0,
+    36
+   ],
+   "keys": {
+    "yaw": 227,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "n",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 26,
+    "name": "N ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    386.0,
+    -186.0,
+    36
+   ],
+   "keys": {
+    "yaw": 127,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 1,
+    "name": "S ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    128.66666666666669,
+    -186.0,
+    36
+   ],
+   "keys": {
+    "yaw": 104,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 2,
+    "name": "S ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -128.66666666666663,
+    -186.0,
+    36
+   ],
+   "keys": {
+    "yaw": 76,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 3,
+    "name": "S ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -386.0,
+    -186.0,
+    36
+   ],
+   "keys": {
+    "yaw": 53,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 4,
+    "name": "S ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    536.0,
+    -336.0,
+    36
+   ],
+   "keys": {
+    "yaw": 129,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 5,
+    "name": "S ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    268.0,
+    -336.0,
+    36
+   ],
+   "keys": {
+    "yaw": 112,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 6,
+    "name": "S ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0.0,
+    -336.0,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 7,
+    "name": "S ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -268.0,
+    -336.0,
+    36
+   ],
+   "keys": {
+    "yaw": 68,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 8,
+    "name": "S ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -536.0,
+    -336.0,
+    36
+   ],
+   "keys": {
+    "yaw": 51,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 9,
+    "name": "S ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    786.0,
+    -586.0,
+    84
+   ],
+   "keys": {
+    "yaw": 131,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 10,
+    "name": "S ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    393.0,
+    -586.0,
+    36
+   ],
+   "keys": {
+    "yaw": 113,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 11,
+    "name": "S ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0.0,
+    -586.0,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 12,
+    "name": "S ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -393.0,
+    -586.0,
+    36
+   ],
+   "keys": {
+    "yaw": 67,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 13,
+    "name": "S ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -786.0,
+    -586.0,
+    84
+   ],
+   "keys": {
+    "yaw": 49,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 14,
+    "name": "S ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1036.0,
+    -836.0,
+    36
+   ],
+   "keys": {
+    "yaw": 132,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 15,
+    "name": "S ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    621.6,
+    -836.0,
+    36
+   ],
+   "keys": {
+    "yaw": 118,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 16,
+    "name": "S ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    207.20000000000005,
+    -836.0,
+    36
+   ],
+   "keys": {
+    "yaw": 100,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 17,
+    "name": "S ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -207.20000000000005,
+    -836.0,
+    36
+   ],
+   "keys": {
+    "yaw": 80,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 18,
+    "name": "S ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -621.5999999999999,
+    -836.0,
+    36
+   ],
+   "keys": {
+    "yaw": 62,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 19,
+    "name": "S ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1036.0,
+    -836.0,
+    36
+   ],
+   "keys": {
+    "yaw": 48,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 20,
+    "name": "S ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1436.0,
+    -1236.0,
+    36
+   ],
+   "keys": {
+    "yaw": 133,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 21,
+    "name": "S ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    861.6,
+    -1280.0,
+    60
+   ],
+   "keys": {
+    "yaw": 118,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 22,
+    "name": "S ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    287.20000000000005,
+    -1236.0,
+    36
+   ],
+   "keys": {
+    "yaw": 100,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 23,
+    "name": "S ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -287.20000000000005,
+    -1236.0,
+    36
+   ],
+   "keys": {
+    "yaw": 80,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 24,
+    "name": "S ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -861.5999999999999,
+    -1280.0,
+    60
+   ],
+   "keys": {
+    "yaw": 62,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 25,
+    "name": "S ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1436.0,
+    -1236.0,
+    36
+   ],
+   "keys": {
+    "yaw": 47,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "s",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 26,
+    "name": "S ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    506.0,
+    706.0,
+    36
+   ],
+   "keys": {
+    "yaw": 217,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 1,
+    "name": "E ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    506.0,
+    448.6666666666667,
+    36
+   ],
+   "keys": {
+    "yaw": 194,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 2,
+    "name": "E ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    506.0,
+    191.33333333333337,
+    36
+   ],
+   "keys": {
+    "yaw": 166,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 3,
+    "name": "E ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    506.0,
+    -66.0,
+    36
+   ],
+   "keys": {
+    "yaw": 143,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 4,
+    "name": "E ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    656.0,
+    856.0,
+    36
+   ],
+   "keys": {
+    "yaw": 219,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 5,
+    "name": "E ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    656.0,
+    588.0,
+    36
+   ],
+   "keys": {
+    "yaw": 202,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 6,
+    "name": "E ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    656.0,
+    320.0,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 7,
+    "name": "E ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    656.0,
+    52.0,
+    36
+   ],
+   "keys": {
+    "yaw": 158,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 8,
+    "name": "E ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    656.0,
+    -216.0,
+    36
+   ],
+   "keys": {
+    "yaw": 141,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 9,
+    "name": "E ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    906.0,
+    1106.0,
+    84
+   ],
+   "keys": {
+    "yaw": 221,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 10,
+    "name": "E ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    906.0,
+    713.0,
+    36
+   ],
+   "keys": {
+    "yaw": 203,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 11,
+    "name": "E ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    906.0,
+    320.0,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 12,
+    "name": "E ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    906.0,
+    -73.0,
+    36
+   ],
+   "keys": {
+    "yaw": 157,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 13,
+    "name": "E ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    906.0,
+    -466.0,
+    84
+   ],
+   "keys": {
+    "yaw": 139,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 14,
+    "name": "E ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1156.0,
+    1356.0,
+    36
+   ],
+   "keys": {
+    "yaw": 222,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 15,
+    "name": "E ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1156.0,
+    941.6,
+    36
+   ],
+   "keys": {
+    "yaw": 208,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 16,
+    "name": "E ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1156.0,
+    527.2,
+    36
+   ],
+   "keys": {
+    "yaw": 190,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 17,
+    "name": "E ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1156.0,
+    112.79999999999995,
+    36
+   ],
+   "keys": {
+    "yaw": 170,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 18,
+    "name": "E ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1156.0,
+    -301.5999999999999,
+    36
+   ],
+   "keys": {
+    "yaw": 152,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 19,
+    "name": "E ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1156.0,
+    -716.0,
+    36
+   ],
+   "keys": {
+    "yaw": 138,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 20,
+    "name": "E ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1556.0,
+    1756.0,
+    36
+   ],
+   "keys": {
+    "yaw": 223,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 21,
+    "name": "E ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1600.0,
+    1181.6,
+    60
+   ],
+   "keys": {
+    "yaw": 208,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 22,
+    "name": "E ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1556.0,
+    607.2,
+    36
+   ],
+   "keys": {
+    "yaw": 190,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 23,
+    "name": "E ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1556.0,
+    32.799999999999955,
+    36
+   ],
+   "keys": {
+    "yaw": 170,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 24,
+    "name": "E ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1600.0,
+    -541.5999999999999,
+    60
+   ],
+   "keys": {
+    "yaw": 152,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 25,
+    "name": "E ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1556.0,
+    -1116.0,
+    36
+   ],
+   "keys": {
+    "yaw": 137,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "e",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 26,
+    "name": "E ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -506.0,
+    -66.0,
+    36
+   ],
+   "keys": {
+    "yaw": 37,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 1,
+    "name": "W ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -506.0,
+    191.33333333333331,
+    36
+   ],
+   "keys": {
+    "yaw": 14,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 2,
+    "name": "W ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -506.0,
+    448.66666666666663,
+    36
+   ],
+   "keys": {
+    "yaw": 346,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 3,
+    "name": "W ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -506.0,
+    706.0,
+    36
+   ],
+   "keys": {
+    "yaw": 323,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 1,
+    "dist": 250,
+    "row": "near",
+    "order": 4,
+    "name": "W ring 1 (250)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -656.0,
+    -216.0,
+    36
+   ],
+   "keys": {
+    "yaw": 39,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 5,
+    "name": "W ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -656.0,
+    52.0,
+    36
+   ],
+   "keys": {
+    "yaw": 22,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 6,
+    "name": "W ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -656.0,
+    320.0,
+    36
+   ],
+   "keys": {
+    "yaw": 0,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 7,
+    "name": "W ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -656.0,
+    588.0,
+    36
+   ],
+   "keys": {
+    "yaw": 338,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 8,
+    "name": "W ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -656.0,
+    856.0,
+    36
+   ],
+   "keys": {
+    "yaw": 321,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 2,
+    "dist": 400,
+    "row": "near",
+    "order": 9,
+    "name": "W ring 2 (400)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -906.0,
+    -466.0,
+    84
+   ],
+   "keys": {
+    "yaw": 41,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 10,
+    "name": "W ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -906.0,
+    -73.0,
+    36
+   ],
+   "keys": {
+    "yaw": 23,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 11,
+    "name": "W ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -906.0,
+    320.0,
+    36
+   ],
+   "keys": {
+    "yaw": 0,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 12,
+    "name": "W ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -906.0,
+    713.0,
+    36
+   ],
+   "keys": {
+    "yaw": 337,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 13,
+    "name": "W ring 3 (650)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -906.0,
+    1106.0,
+    84
+   ],
+   "keys": {
+    "yaw": 319,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 3,
+    "dist": 650,
+    "row": "mid",
+    "order": 14,
+    "name": "W ring 3 (650) crate"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1156.0,
+    -716.0,
+    36
+   ],
+   "keys": {
+    "yaw": 42,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 15,
+    "name": "W ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1156.0,
+    -301.6,
+    36
+   ],
+   "keys": {
+    "yaw": 28,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 16,
+    "name": "W ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1156.0,
+    112.79999999999995,
+    36
+   ],
+   "keys": {
+    "yaw": 10,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 17,
+    "name": "W ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1156.0,
+    527.2,
+    36
+   ],
+   "keys": {
+    "yaw": 350,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 18,
+    "name": "W ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1156.0,
+    941.5999999999999,
+    36
+   ],
+   "keys": {
+    "yaw": 332,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 19,
+    "name": "W ring 4 (900) cover"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1156.0,
+    1356.0,
+    36
+   ],
+   "keys": {
+    "yaw": 318,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 4,
+    "dist": 900,
+    "row": "far",
+    "order": 20,
+    "name": "W ring 4 (900)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1556.0,
+    -1116.0,
+    36
+   ],
+   "keys": {
+    "yaw": 43,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 21,
+    "name": "W ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1600.0,
+    -541.6,
+    60
+   ],
+   "keys": {
+    "yaw": 28,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 22,
+    "name": "W ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1556.0,
+    32.799999999999955,
+    36
+   ],
+   "keys": {
+    "yaw": 10,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 23,
+    "name": "W ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1556.0,
+    607.2,
+    36
+   ],
+   "keys": {
+    "yaw": 350,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 24,
+    "name": "W ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1600.0,
+    1181.6,
+    60
+   ],
+   "keys": {
+    "yaw": 332,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 5,
+    "dist": 1344,
+    "row": "xfar",
+    "order": 25,
+    "name": "W ring 5 (1344) mound"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1556.0,
+    1756.0,
+    36
+   ],
+   "keys": {
+    "yaw": 317,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "w",
+    "ring": 5,
+    "dist": 1300,
+    "row": "xfar",
+    "order": 26,
+    "name": "W ring 5 (1300)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -128,
+    -936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 4,
+    "dist": 1000,
+    "row": "long",
+    "order": 1,
+    "name": "Long 1000 L"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0,
+    -936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 4,
+    "dist": 1000,
+    "row": "long",
+    "order": 2,
+    "name": "Long 1000 C"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    128,
+    -936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 4,
+    "dist": 1000,
+    "row": "long",
+    "order": 3,
+    "name": "Long 1000 R"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -128,
+    -1436,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 1500,
+    "row": "long",
+    "order": 4,
+    "name": "Long 1500 L"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0,
+    -1436,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 1500,
+    "row": "long",
+    "order": 5,
+    "name": "Long 1500 C"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    128,
+    -1436,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 1500,
+    "row": "long",
+    "order": 6,
+    "name": "Long 1500 R"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -128,
+    -1936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 2000,
+    "row": "long",
+    "order": 7,
+    "name": "Long 2000 L"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0,
+    -1936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 2000,
+    "row": "long",
+    "order": 8,
+    "name": "Long 2000 C"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    128,
+    -1936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 2000,
+    "row": "long",
+    "order": 9,
+    "name": "Long 2000 R"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -128,
+    -2936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 3000,
+    "row": "long",
+    "order": 10,
+    "name": "Long 3000 L"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0,
+    -2936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 3000,
+    "row": "long",
+    "order": 11,
+    "name": "Long 3000 C"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    128,
+    -2936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 3000,
+    "row": "long",
+    "order": 12,
+    "name": "Long 3000 R"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -128,
+    -3936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 4000,
+    "row": "long",
+    "order": 13,
+    "name": "Long 4000 L"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    0,
+    -3936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 4000,
+    "row": "long",
+    "order": 14,
+    "name": "Long 4000 C"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    128,
+    -3936,
+    36
+   ],
+   "keys": {
+    "yaw": 90,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "long",
+    "ring": 5,
+    "dist": 4000,
+    "row": "long",
+    "order": 15,
+    "name": "Long 4000 R"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -3764.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 1,
+    "name": "Wood 24 (DGL)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -3660.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 2,
+    "name": "Wood 33 (RIF)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -3556.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 3,
+    "name": "Wood 42 (AWP)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -3452.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 4,
+    "name": "Wood 56 (NO)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -3268.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 5,
+    "name": "Metal 3 (DGL)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -3164.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 6,
+    "name": "Metal 8 (NO)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2980.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 7,
+    "name": "Concrete 5 (DGL)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2876.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 8,
+    "name": "Concrete 10 (AWP)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2772.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 9,
+    "name": "Concrete 16 (NO)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2588.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 10,
+    "name": "Grate 12 (DGL)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2484.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 11,
+    "name": "Grate 16 (RIF)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2380.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 12,
+    "name": "Grate 20 (AWP)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2276.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 13,
+    "name": "Grate 28 (NO)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -2092.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 14,
+    "name": "Vent 12 (DGL)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1988.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 15,
+    "name": "Vent 16 (RIF)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1884.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 16,
+    "name": "Vent 20 (AWP)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1780.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 17,
+    "name": "Vent 28 (NO)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1596.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 18,
+    "name": "Tile 16 (DGL)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1492.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 19,
+    "name": "Tile 21 (RIF)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1388.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 20,
+    "name": "Tile 27 (AWP)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1284.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 21,
+    "name": "Tile 36 (NO)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -1100.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 22,
+    "name": "Glass 24 (DGL)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -996.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 23,
+    "name": "Glass 33 (RIF)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -892.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 24,
+    "name": "Glass 42 (AWP)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    -788.0,
+    2830,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "wall",
+    "ring": 0,
+    "dist": 530,
+    "row": "mid",
+    "order": 25,
+    "name": "Glass 56 (NO)"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    900,
+    2900,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "strafe",
+    "team": "ct",
+    "side": "lane",
+    "ring": 0,
+    "dist": 600,
+    "row": "lane",
+    "width": 384,
+    "order": 1,
+    "name": "Lane 600 near"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1700,
+    2900,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "strafe",
+    "team": "ct",
+    "side": "lane",
+    "ring": 0,
+    "dist": 600,
+    "row": "lane",
+    "width": 384,
+    "order": 2,
+    "name": "Lane 600 near"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    2500,
+    2900,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "strafe",
+    "team": "ct",
+    "side": "lane",
+    "ring": 0,
+    "dist": 600,
+    "row": "lane",
+    "width": 384,
+    "order": 3,
+    "name": "Lane 600 near"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    3300,
+    2900,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "strafe",
+    "team": "ct",
+    "side": "lane",
+    "ring": 0,
+    "dist": 600,
+    "row": "lane",
+    "width": 384,
+    "order": 4,
+    "name": "Lane 600 near"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    1300,
+    3500,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "strafe",
+    "team": "ct",
+    "side": "lane",
+    "ring": 0,
+    "dist": 1200,
+    "row": "lane",
+    "width": 512,
+    "order": 5,
+    "name": "Lane 1200 far"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    2300,
+    3500,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "strafe",
+    "team": "ct",
+    "side": "lane",
+    "ring": 0,
+    "dist": 1200,
+    "row": "lane",
+    "width": 512,
+    "order": 6,
+    "name": "Lane 1200 far"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    3300,
+    3500,
+    36
+   ],
+   "keys": {
+    "yaw": 270,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "strafe",
+    "team": "ct",
+    "side": "lane",
+    "ring": 0,
+    "dist": 1200,
+    "row": "lane",
+    "width": 512,
+    "order": 7,
+    "name": "Lane 1200 far"
+   }
+  },
+  {
+   "kind": "prac_targetwall",
+   "at": [
+    -3903,
+    320,
+    160
+   ],
+   "keys": {
+    "yaw": 0,
+    "width": 456,
+    "height": 216
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    2900,
+    264,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "peek",
+    "ring": 0,
+    "dist": 900,
+    "row": "near",
+    "order": 1,
+    "name": "Peek door 1"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    2900,
+    764,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "hold",
+    "team": "ct",
+    "side": "peek",
+    "ring": 0,
+    "dist": 900,
+    "row": "near",
+    "order": 2,
+    "name": "Peek door 2"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    2456,
+    1290,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "peek",
+    "team": "ct",
+    "side": "peek",
+    "ring": 0,
+    "dist": 456,
+    "row": "near",
+    "width": 96,
+    "order": 3,
+    "name": "Peek corner 1"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    2616,
+    -190,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "peek",
+    "team": "ct",
+    "side": "peek",
+    "ring": 0,
+    "dist": 616,
+    "row": "near",
+    "width": 96,
+    "order": 4,
+    "name": "Peek corner 2"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    3356,
+    1340,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "stand",
+    "move": "peek",
+    "team": "ct",
+    "side": "peek",
+    "ring": 0,
+    "dist": 1356,
+    "row": "near",
+    "width": 96,
+    "order": 5,
+    "name": "Peek corner 3"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    3160,
+    200,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "peek",
+    "ring": 0,
+    "dist": 1160,
+    "row": "near",
+    "order": 6,
+    "name": "Peek crate 1"
+   }
+  },
+  {
+   "kind": "prac_bot",
+   "at": [
+    3160,
+    900,
+    36
+   ],
+   "keys": {
+    "yaw": 180,
+    "pitch": 0,
+    "stance": "duck",
+    "move": "hold",
+    "team": "ct",
+    "side": "peek",
+    "ring": 0,
+    "dist": 1160,
+    "row": "near",
+    "order": 7,
+    "name": "Peek crate 2"
+   }
+  }
+ ],
+ "props": [
+  [
+   -818.0,
+   1194.0,
+   -754.0,
+   1258.0,
+   48
+  ],
+  [
+   754.0,
+   1194.0,
+   818.0,
+   1258.0,
+   48
+  ],
+  [
+   -909.6,
+   1872.0,
+   -813.6,
+   1968.0,
+   24
+  ],
+  [
+   813.5999999999999,
+   1872.0,
+   909.5999999999999,
+   1968.0,
+   24
+  ],
+  [
+   754.0,
+   -618.0,
+   818.0,
+   -554.0,
+   48
+  ],
+  [
+   -818.0,
+   -618.0,
+   -754.0,
+   -554.0,
+   48
+  ],
+  [
+   813.6,
+   -1328.0,
+   909.6,
+   -1232.0,
+   24
+  ],
+  [
+   -909.5999999999999,
+   -1328.0,
+   -813.5999999999999,
+   -1232.0,
+   24
+  ],
+  [
+   874.0,
+   1074.0,
+   938.0,
+   1138.0,
+   48
+  ],
+  [
+   874.0,
+   -498.0,
+   938.0,
+   -434.0,
+   48
+  ],
+  [
+   1552.0,
+   1133.6,
+   1648.0,
+   1229.6,
+   24
+  ],
+  [
+   1552.0,
+   -589.5999999999999,
+   1648.0,
+   -493.5999999999999,
+   24
+  ],
+  [
+   -938.0,
+   -498.0,
+   -874.0,
+   -434.0,
+   48
+  ],
+  [
+   -938.0,
+   1074.0,
+   -874.0,
+   1138.0,
+   48
+  ],
+  [
+   -1648.0,
+   -589.6,
+   -1552.0,
+   -493.6,
+   24
+  ],
+  [
+   -1648.0,
+   1133.6,
+   -1552.0,
+   1229.6,
+   24
+  ]
+ ],
+ "buttons": [
+  "@prac_wall_solid",
+  "armor_helmet",
+  "armor_kevlar",
+  "armor_none",
+  "bots_less",
+  "bots_more",
+  "challenge",
+  "fight",
+  "hs",
+  "level_1",
+  "level_2",
+  "level_3",
+  "level_4",
+  "light",
+  "move_hold",
+  "move_peek",
+  "move_rush",
+  "move_strafe",
+  "range_e_0",
+  "range_e_1",
+  "range_e_2",
+  "range_e_3",
+  "range_e_4",
+  "range_e_5",
+  "range_lane_0",
+  "range_lane_1",
+  "range_long_0",
+  "range_long_1",
+  "range_n_0",
+  "range_n_1",
+  "range_n_2",
+  "range_n_3",
+  "range_n_4",
+  "range_n_5",
+  "range_peek_0",
+  "range_peek_1",
+  "range_s_0",
+  "range_s_1",
+  "range_s_2",
+  "range_s_3",
+  "range_s_4",
+  "range_s_5",
+  "range_w_0",
+  "range_w_1",
+  "range_w_2",
+  "range_w_3",
+  "range_w_4",
+  "range_w_5",
+  "range_wall_0",
+  "range_wall_1",
+  "reset",
+  "respawn_fast",
+  "speed_0",
+  "speed_1",
+  "speed_2",
+  "speed_3",
+  "speed_4",
+  "targets_angles",
+  "targets_burst",
+  "targets_fast",
+  "targets_grid",
+  "targets_intensive",
+  "targets_reflex",
+  "targets_sliding",
+  "targets_stop",
+  "targets_tracking",
+  "weapon_ak47",
+  "weapon_aug",
+  "weapon_awp",
+  "weapon_deagle",
+  "weapon_elite",
+  "weapon_famas",
+  "weapon_fiveseven",
+  "weapon_g3sg1",
+  "weapon_galil",
+  "weapon_glock18",
+  "weapon_m249",
+  "weapon_m3",
+  "weapon_m4a1",
+  "weapon_mac10",
+  "weapon_mp5navy",
+  "weapon_p228",
+  "weapon_p90",
+  "weapon_scout",
+  "weapon_sg550",
+  "weapon_sg552",
+  "weapon_tmp",
+  "weapon_ump45",
+  "weapon_usp",
+  "weapon_xm1014"
+ ],
+ "nav_seeds": [
+  [
+   -786.0,
+   1226.0,
+   84
+  ],
+  [
+   786.0,
+   1226.0,
+   84
+  ],
+  [
+   786.0,
+   -586.0,
+   84
+  ],
+  [
+   -786.0,
+   -586.0,
+   84
+  ],
+  [
+   906.0,
+   1106.0,
+   84
+  ],
+  [
+   906.0,
+   -466.0,
+   84
+  ],
+  [
+   -906.0,
+   -466.0,
+   84
+  ],
+  [
+   -906.0,
+   1106.0,
+   84
+  ]
+ ]
+}
