@@ -62,11 +62,14 @@ pub struct Settings {
     #[serde(default)]
     pub orders_asked: bool,
     /// the order model's size, when it was picked ("small", "big"), and how long a line waits for
-    /// the small one on this computer, as measured (ms)
+    /// the small one on this computer, as measured (ms): by where it ran ("gpu", "cpu") in
+    /// orders_ms_on; orders_ms is the one measurement of builds before that, place unknown
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub orders_size: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub orders_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub orders_ms_on: std::collections::BTreeMap<String, u32>,
     /// bot voices (botvoice/): bots say lines on the game's voice chat in voices of their own (None: on)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bot_voices: Option<bool>,

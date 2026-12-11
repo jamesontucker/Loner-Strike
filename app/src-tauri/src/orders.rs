@@ -10,7 +10,8 @@
 //!
 //! There are two sizes: the small one is quick on any computer, the big one understands more and is
 //! about three times slower. The one for this computer is picked by itself (the big one only where
-//! a line would wait under WAIT_MS for it), and can be changed in the folded model section.
+//! a line would wait under WAIT_MS for it, measured apart on the graphics card and the processor:
+//! where it runs now counts), and can be changed in the folded model section.
 //!
 //! Testing: LONER_STRIKE_ORDERS_MODEL names a local .gguf, so one can be tried before it's uploaded.
 
@@ -128,6 +129,35 @@ fn big_ms(small_ms: Option<u32>) -> Option<u32> {
     small_ms.map(|ms| ms * BIG_TIMES / 10)
 }
 
+/// "gpu" or "cpu" from the ready line's place ("gpu: <card>", "cpu")
+fn place_key(runs_on: &str) -> &'static str {
+    if runs_on.starts_with("gpu") { "gpu" } else { "cpu" }
+}
+
+/// Where it runs now, or would on its next start ("gpu", "cpu"). Takes RUN: never call it under it.
+fn place_now() -> &'static str {
+    let (on, no_card) = with_run(|r| (r.run.as_ref().filter(|x| x.ready).and(r.runs_on.clone()), r.no_card));
+    match on {
+        Some(w) => place_key(&w),
+        None if !no_card && card_here() => "gpu",
+        None => "cpu",
+    }
+}
+
+/// The small one's time for a place: measured there. The one measurement of builds before the
+/// places were kept apart (`old`) may have been on the card, so it never stands for the processor:
+/// a computer measured quick on its card and later on the processor (the card build stopped
+/// working) isn't kept on the big one there (~1.3 s a line, 2.1 s at times, the game waits 1.5 s).
+fn small_ms_on(place: &str, on: &std::collections::BTreeMap<String, u32>, old: Option<u32>) -> Option<u32> {
+    on.get(place).copied().or(if place == "gpu" { old } else { None })
+}
+
+fn small_ms_now() -> Option<u32> {
+    let place = place_now();
+    let s = load_settings();
+    small_ms_on(place, &s.orders_ms_on, s.orders_ms)
+}
+
 /// Whether the big one is for this computer: quick enough as measured; before that, only where
 /// it's known to run on a good graphics chip (Apple's), with memory to spare.
 fn big_fits(small_ms: Option<u32>, apple: bool, ram: u64) -> bool {
@@ -139,19 +169,21 @@ fn big_fits(small_ms: Option<u32>, apple: bool, ram: u64) -> bool {
 
 fn recommended() -> &'static Size {
     let m = crate::smartchat::machine();
-    let fits = big_fits(load_settings().orders_ms, cfg!(all(target_os = "macos", target_arch = "aarch64")), m.ram);
+    let fits = big_fits(small_ms_now(), cfg!(all(target_os = "macos", target_arch = "aarch64")), m.ram);
     if BIG.offered() && fits { &BIG } else { &SMALL }
 }
 
-/// The size picked, or the one for this computer (a size that's here already is kept to: a faster
-/// measurement later doesn't download another by itself).
+/// The size picked, or the one for this computer. A size that's here already is kept to when the big
+/// one would do (a faster measurement later doesn't download another by itself); the big one too slow
+/// where it runs now gives way to the small one (fetched in the background, the big one runs meanwhile).
 fn picked() -> &'static Size {
     let want = load_settings().orders_size;
     let of = |k: &str| SIZES.iter().copied().find(|s| s.key == k && s.offered());
-    want.as_deref().and_then(of).unwrap_or_else(|| {
-        let r = recommended();
-        if r.here() { r } else { SIZES.iter().copied().find(|s| s.here()).unwrap_or(r) }
-    })
+    want.as_deref().and_then(of).unwrap_or_else(|| keep_or(recommended()))
+}
+
+fn keep_or(r: &'static Size) -> &'static Size {
+    if r.here() || r.key == SMALL.key { r } else { SIZES.iter().copied().find(|s| s.here()).unwrap_or(r) }
 }
 
 /// The one to run: the size picked, or the other while that isn't here.
@@ -281,11 +313,22 @@ fn card_here() -> bool {
     ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64"].iter().any(|d| std::path::Path::new(d).join("libvulkan.so.1").exists())
 }
 
-/// How long a line waits for it here, once (with the game running): a few different lines, the
-/// middle one's time. Kept as the small one's, whichever ran.
+/// How long a line waits for it here, once for each place it runs (with the game running): a few
+/// different lines, the middle one's time. Kept as the small one's, whichever ran, by place ("gpu",
+/// "cpu", from its ready line; not yet said: measured another time). Takes RUN once (not under it).
 fn measure(port: u16, small: bool) {
     use std::io::{Read, Write};
-    if load_settings().orders_ms.is_some() {
+    // (the ready line comes as it starts listening: a moment for it)
+    let mut place = None;
+    for _ in 0..20 {
+        place = with_run(|r| r.run.as_ref().filter(|x| x.port == port).and(r.runs_on.clone()));
+        if place.is_some() {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    let Some(place) = place.map(|w| place_key(&w)) else { return };
+    if load_settings().orders_ms_on.contains_key(place) {
         return;
     }
     let lines = ["somebody come over here and help me out", "derek could you throw a flash over long for me", "that was such a lucky shot man", "everyone get some grenades and then let's head to b", "gill where did you run off to"];
@@ -306,7 +349,9 @@ fn measure(port: u16, small: bool) {
     if took.len() == lines.len() {
         let ms = took[took.len() / 2];
         let ms = if small { ms } else { ms * 10 / BIG_TIMES };
-        edit_settings(|s| s.orders_ms = Some(ms.max(1)));
+        edit_settings(|s| {
+            s.orders_ms_on.insert(place.to_string(), ms.max(1));
+        });
     }
 }
 
@@ -454,6 +499,13 @@ pub fn watch(st: Shared) {
             if !here() && wanted() && offered() && fetch_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
                 fetch_tried = Some(std::time::Instant::now());
                 std::thread::spawn(|| fetch_along(&|_| {}));
+            } else if here() && wanted() && fetch_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
+                // (the big one here and too slow where it runs now: the small one, in the background)
+                let p = picked();
+                if p.offered() && !p.here() && with_run(|r| r.download.is_none()) {
+                    fetch_tried = Some(std::time::Instant::now());
+                    download(p);
+                }
             }
             if (here() && wanted()) || with_run(|r| r.run.is_some() || !r.told.is_empty()) {
                 tick(&st);
@@ -483,7 +535,7 @@ fn status() -> Value {
     let (p, here) = (picked(), here());
     let shown = in_use().unwrap_or(p);
     let going = with_run(|r| r.download);
-    let ms = load_settings().orders_ms;
+    let ms = small_ms_now();
     let rec = recommended().key;
     let sizes: Vec<Value> = SIZES
         .iter()
@@ -676,6 +728,30 @@ mod tests {
         // measured: 0.29 s for the small one is just under a second for the big one
         assert!(big_fits(Some(294), false, 8 * gb) && !big_fits(Some(300), false, 64 * gb));
         assert!(!big_fits(Some(400), true, 64 * gb), "slow as measured, whatever it is");
+    }
+
+    /// Measured quick on the card, later on the processor (the card build stopped working): the
+    /// processor's own time counts there, and before it's measured the big one isn't picked there.
+    #[test]
+    fn speed_is_kept_apart_for_card_and_processor() {
+        use std::collections::BTreeMap;
+        let gb = 1024 * 1024 * 1024u64;
+        assert_eq!(place_key("gpu: NVIDIA GeForce RTX 2080 Ti, 9594 MB free"), "gpu");
+        assert_eq!(place_key("cpu"), "cpu");
+        // (the PC of 2026-12-11: the small one 35 ms on the card; 474 ms a line on 2 processor threads)
+        let mut on = BTreeMap::new();
+        on.insert("gpu".to_string(), 35);
+        assert!(big_fits(small_ms_on("gpu", &on, None), false, 32 * gb), "the big one on the card");
+        assert_eq!(small_ms_on("cpu", &on, None), None);
+        assert!(!big_fits(small_ms_on("cpu", &on, None), false, 32 * gb), "not on the processor before it's measured there");
+        on.insert("cpu".to_string(), 474);
+        assert!(!big_fits(small_ms_on("cpu", &on, None), false, 32 * gb), "nor once it is: ~1.6 s a line");
+        assert!(big_fits(small_ms_on("gpu", &on, None), false, 32 * gb), "the card's stays its own");
+        // the one measurement of older builds (place unknown, maybe the card's) never stands for the processor
+        let none = BTreeMap::new();
+        assert_eq!(small_ms_on("cpu", &none, Some(40)), None);
+        assert_eq!(small_ms_on("gpu", &none, Some(40)), Some(40));
+        assert_eq!(small_ms_on("gpu", &on, Some(400)), Some(35), "a place's own measurement first");
     }
 
     #[test]
