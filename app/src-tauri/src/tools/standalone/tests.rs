@@ -51,7 +51,7 @@ fn src<'a>(g: &'a Path, graphs: &'a Path, work: &'a Path) -> Source<'a> {
 
 fn zip_names(p: &Path) -> Vec<String> {
     let mut z = zip::ZipArchive::new(std::fs::File::open(p).unwrap()).unwrap();
-    (0..z.len()).map(|i| z.by_index(i).unwrap().name().to_string()).collect()
+    (0..z.len()).map(|i| z.by_index(i).unwrap().name().unwrap().to_string()).collect()
 }
 
 fn zip_text(p: &Path, name: &str) -> String {
