@@ -125,7 +125,7 @@ pub fn new_year(c: &mut Career) -> Vec<String> {
 }
 
 /// A clan's new signing in a retiree's place: a young player around the clan's level
-fn new_talent(c: &mut Career, clan: &str, old: &str) {
+pub(super) fn new_talent(c: &mut Career, clan: &str, old: &str) {
     let Some(was) = c.player(old).cloned() else { return };
     let year = c.year;
     let r = |k: &str| roll(c, &format!("talent/{year}/{old}/{k}"));

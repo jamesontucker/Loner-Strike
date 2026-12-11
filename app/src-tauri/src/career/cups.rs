@@ -1,7 +1,7 @@
 //! Weekend cups (CAREER-PLAN.md additions, item 8): one-day brackets outside the league, an
 //! optional opportunity for prize money, reputation and a trophy.
 //!
-//! - **Offered** every three weeks or so (Living world "cups" on): one line in #clan, a card on
+//! - **Offered** every three weeks or so (two in a short season; Living world "cups" on): one line in #clan, a card on
 //!   the page. Nothing to answer: join it (an entry fee from the fund) or let it go; an offer
 //!   nobody joined is gone after the next match.
 //! - **The day**: eight clans, three rounds (quarterfinal, semifinal, final), MR12 with overtime.
@@ -54,7 +54,7 @@ pub fn after_week(c: &mut Career) {
         return;
     }
     let last = c.extra.get("cupLast").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
-    if last > 0 && w < last + EVERY {
+    if last > 0 && w < last + super::length::span(c, EVERY) {
         return;
     }
     // (no match left this season: no cup)
@@ -269,7 +269,7 @@ pub fn view(c: &Career) -> Value {
         "cup": cup(c),
         "wins": c.extra.get("cupWins").cloned().unwrap_or(json!(0)),
         "history": c.extra.get("cupHistory").cloned().unwrap_or(json!([])),
-        "entry": ENTRY, "prize": PRIZE, "every": EVERY,
+        "entry": ENTRY, "prize": PRIZE, "every": super::length::span(c, EVERY),
         "on": events::feature(c, "cups"),
     })
 }

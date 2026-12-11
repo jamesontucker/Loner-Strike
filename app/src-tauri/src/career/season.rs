@@ -1,5 +1,6 @@
 //! A season (CAREER-PLAN.md 2.5 and 3, Slice 3): the Dial Tone League's eight clans, seven
-//! round-robin weeks and a positional week 8, then the top four's semifinals and a final. Your
+//! round-robin weeks and a positional week 8, then the top four's semifinals and a final (short
+//! seasons, length.rs: six clans, five weeks and a positional week 6, the same playoffs). Your
 //! nights are your fixtures; the week's other matches are played after yours, by the player's
 //! Match simulation level (plan part 3):
 //! - Quick: none on a server: the quick model for every one (yours you still play, watch or skip)
@@ -69,20 +70,22 @@ fn args(v: Value) -> Map<String, Value> {
     v.as_object().cloned().unwrap_or_default()
 }
 
-/// The season for a new career: the clans, weeks 1-7, and your nights for them
+/// The season for a new career: the clans, the round-robin weeks, and your nights for them
 pub fn start(c: &mut Career, map_for: &dyn Fn(&str) -> String) {
-    let others: Vec<String> = world::LEAGUE.iter().map(|s| s.id.to_string()).collect();
+    let others = super::ladder::clans_for(c, "open");
     start_with(c, others, world::LEAGUE_NAME, "open", world::RIVAL.id, map_for);
 }
 
-/// A season in a division: you and these seven, weeks 1-7 and your nights for them
+/// A season in a division: you and these seven (five in a short season), the round-robin weeks
+/// and your nights for them
 pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &str, rival: &str, map_for: &dyn Fn(&str) -> String) {
     let mut clans = vec![c.clan.id.clone()];
     clans.extend(others);
     let mut fixtures = Vec::new();
+    let weeks = super::length::round_robin_weeks(clans.len()) + 1;
     for (w, games) in league::round_robin(&clans).into_iter().enumerate() {
         let pool = super::era::pool(c.year);
-        let map = map_for(pool[w % pool.len()]);
+        let map = map_for(pool[super::length::map_slot(&c.season, w, weeks) % pool.len()]);
         for (a, b) in games {
             fixtures.push(Fixture { week: w as u32 + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() });
         }
@@ -241,8 +244,8 @@ pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
     advance(c);
 }
 
-/// A week (or stage) all played: the news, then what comes next (week 8 by the table, the
-/// semifinals, the final, the end)
+/// A week (or stage) all played: the news, then what comes next (the positional week by the
+/// table, the semifinals, the final, the end)
 pub fn advance(c: &mut Career) {
     loop {
         let Some(s) = c.league.clone() else { return };
@@ -260,20 +263,22 @@ pub fn advance(c: &mut Career) {
         let s = c.league.clone().expect("the season");
         let table = league::standings(&s.clans, &s.fixtures);
         let me = c.clan.id.clone();
+        // (the season's own round robin: seven weeks for eight clans, five for six, length.rs)
+        let rr = super::length::round_robin_weeks(s.clans.len());
         let made: Vec<Fixture> = match (last.stage.as_str(), last.week) {
-            ("league", 7) => {
+            ("league", w) if w == rr => {
                 let pool = super::era::pool(c.year);
-                let map = map_like(&s.fixtures[0].map, pool[7 % pool.len()]);
-                league::positional(&table).into_iter().map(|(a, b)| Fixture { week: 8, stage: "league".into(), a, b, map: map.clone(), ..Default::default() }).collect()
+                let map = super::map_for(&c.game, pool[super::length::map_slot(&c.season, rr as usize, rr + 1) % pool.len()]);
+                league::positional(&table).into_iter().map(|(a, b)| Fixture { week: rr + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() }).collect()
             }
-            ("league", 8) => {
-                let map = map_like(&last.map, "de_dust2");
-                league::semifinals(&table).into_iter().map(|(a, b)| Fixture { week: 9, stage: "semi".into(), a, b, map: map.clone(), ..Default::default() }).collect()
+            ("league", w) if w == rr + 1 => {
+                let map = super::map_for(&c.game, "de_dust2");
+                league::semifinals(&table).into_iter().map(|(a, b)| Fixture { week: rr + 2, stage: "semi".into(), a, b, map: map.clone(), ..Default::default() }).collect()
             }
             ("semi", _) => {
                 let winners: Vec<String> = s.fixtures.iter().filter(|f| f.stage == "semi").map(league::winner).filter(|w| !w.is_empty()).collect();
                 if winners.len() == 2 {
-                    vec![Fixture { week: 10, stage: "final".into(), a: winners[0].clone(), b: winners[1].clone(), map: map_like(&last.map, "de_inferno"), ..Default::default() }]
+                    vec![Fixture { week: rr + 3, stage: "final".into(), a: winners[0].clone(), b: winners[1].clone(), map: super::map_for(&c.game, "de_inferno"), ..Default::default() }]
                 } else {
                     vec![]
                 }
@@ -326,15 +331,6 @@ fn news_for_played_weeks(c: &mut Career) {
         if done && !written {
             write_news(c, w, &st);
         }
-    }
-}
-
-/// The same game's version of a stock map, like the one given (de_dust2_cz for CZ)
-fn map_like(like: &str, map: &str) -> String {
-    if like.ends_with("_cz") {
-        format!("{map}_cz")
-    } else {
-        map.to_string()
     }
 }
 

@@ -173,6 +173,16 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
       setView(r);
     }, t("night.saving"));
   };
+  const len = view.length;
+  const toNormal = async () => {
+    if (!(await ask(t("rooms.settings.toNormalAsk"), { ok: t("rooms.settings.toNormal") }))) return;
+    await run(`career:length:${c.id}`, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${id}/length`, { length: "normal" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      toast(t("rooms.settings.toNormalDone"));
+      setView(r);
+    }, t("night.saving"));
+  };
   const rivals = (r: string) =>
     run(`career:rivals:${c.id}`, async () => {
       const v = await postJson<View | Fail>(`/api/career/${id}/league`, { rivals: r }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
@@ -201,6 +211,18 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
         </div>
         <p className="rooms-small rooms-dim">{realtime ? t("rooms.settings.toOwnNote") : t("rooms.settings.ownNote")}</p>
       </div>
+      {len && (
+        <div className="rooms-this-row rooms-length-row">
+          <span className="rooms-lab">{t("rooms.settings.lengthTitle")}</span>
+          <div className="rooms-row">
+            <span className="rooms-bdg own">{t("rooms.settings.startedIn", { year: len.startYear })}</span>
+            <span className="rooms-bdg own">{t(`rooms.newc.lengths.${len.length}.season`)}</span>
+            {len.wasShort && <span className="rooms-bdg gone">{t("rooms.settings.wasShort", { season: t(`seasons.${len.wasShort.season}`), year: len.wasShort.year })}</span>}
+            {len.length === "short" && live && len.toNormal && <BusyButton className="btn" busy={busy(`career:length:${c.id}`)} label={t("rooms.settings.toNormal")} busyLabel={t("night.saving")} onClick={() => void toNormal()} />}
+          </div>
+          <p className="rooms-small rooms-dim">{len.length === "short" ? t(len.toNormal ? "rooms.settings.lengthNoteShort" : "rooms.settings.lengthNoteWait") : t("rooms.settings.lengthNote")}</p>
+        </div>
+      )}
       {c.league && (
         <div className="rooms-this-row">
           <span className="rooms-lab">{t("rooms.settings.rivalsTitle")}</span>

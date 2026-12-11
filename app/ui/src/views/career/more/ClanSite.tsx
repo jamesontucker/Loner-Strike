@@ -22,6 +22,7 @@ import { Banner, Blk, Bolts, Counter, Figure, LEFT_BLOCKS, longDate, nightDate, 
 import type { SiteCustom, SiteLine } from "./types-site";
 import type { Rival } from "./types-league";
 import "./site.css";
+import { TitlesBlock } from "../pastKit";
 
 export const SUBPAGES = ["home", "forums", "roster", "matches", "demos", "sponsors", "join"] as const;
 export type SubPage = (typeof SUBPAGES)[number];
@@ -638,7 +639,10 @@ export default function ClanSite({ view, setView, openTab }: TabProps) {
                 <span>{t("moreSite.online", { date: longDate(today), count: onlineMembers(c).length + 1 })}</span>
               </div>
               <div className="ms-cols">
-                <div className="lcol">{left}</div>
+                <div className="lcol">
+                  <TitlesBlock view={view} clan={c.clan.id} />
+                  {left}
+                </div>
                 <div className="ccol">
                   {posts.length === 0 && <div className="ms-empty">{t("moreSite.post.none")}</div>}
                   {posts.map(({ p, welcome }, i) => (

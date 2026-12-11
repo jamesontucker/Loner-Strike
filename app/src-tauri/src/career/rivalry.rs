@@ -205,7 +205,8 @@ pub fn after_week(c: &mut Career, met: &str) {
     let clans: Vec<String> = all(c).keys().cloned().collect();
     for k in clans {
         if k != met {
-            add(c, &k, -COOL, "");
+            // (a short season cools as much over its six weeks as a normal one over eight)
+            add(c, &k, -(super::length::per_week(c, COOL as i32) as i64), "");
         }
     }
 }

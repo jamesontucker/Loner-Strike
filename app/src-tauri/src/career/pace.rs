@@ -15,6 +15,8 @@
 //! - Rescheduling: asked at least three days ahead, three times a season, to a time within a week
 //!   of the old one and before the next night; the other clan may say no (seeded).
 //! - Vacation: up to 14 days a season, announced two days ahead; nights in it move past it.
+//! - Short seasons (length.rs): two match nights fewer a season on the calendar, so two
+//!   reschedules and 11 vacation days a season.
 //! - Reminders: a desktop notification 30 minutes before and at the time, and a Discord webhook
 //!   if you give one (kept beside the career, never in its file: exports don't carry it).
 //! - Real time can be switched to your own pace, never back: the badge goes for good.
@@ -339,8 +341,8 @@ pub fn reschedule(c: &mut Career, night: &str, to: u64, now: u64) -> Result<bool
         return Err(crate::i18n::Msg::new("career.askAhead", "Moving a night has to be asked at least three days ahead.").en());
     }
     let asked = clock(c)["asked"].as_u64().unwrap_or(0);
-    if asked >= ASKS {
-        return Err(crate::i18n::Msg::new("career.askedEnough", "You've asked to move three nights this season. The league says play them.").en());
+    if asked >= super::length::per_season(c, ASKS) {
+        return Err(crate::i18n::Msg::new("career.askedEnoughN", "You've asked to move {{n}} nights this season. The league says play them.").arg("n", asked).en());
     }
     if to < now + 3600 || to > old + 7 * 86400 {
         return Err(crate::i18n::Msg::new("career.moveWithinWeek", "Pick a time from an hour from now to a week after the night's own time.").en());
@@ -376,8 +378,9 @@ pub fn vacation(c: &mut Career, from: u64, to: u64, now: u64, off: &dyn Fn(i64) 
     }
     let days = (to - from).div_ceil(86400);
     let used = clock(c)["vacationDays"].as_u64().unwrap_or(0);
-    if used + days > VACATION_DAYS {
-        return Err(crate::i18n::Msg::new("career.vacationLong", "That's more than the 14 days of vacation a season ({{left}} left).").arg("left", VACATION_DAYS.saturating_sub(used)).en());
+    let max = super::length::per_season(c, VACATION_DAYS);
+    if used + days > max {
+        return Err(crate::i18n::Msg::new("career.vacationLonger", "That's more than the {{max}} days of vacation a season ({{left}} left).").arg("max", max).arg("left", max.saturating_sub(used)).en());
     }
     {
         let cl = clock_mut(c);
@@ -429,8 +432,8 @@ pub fn view(c: &Career, now: u64) -> Value {
         "pace": if realtime(c) { "realtime" } else { "own" },
         "days": days(c), "minute": minute(c), "now": now,
         "openEarly": OPEN_EARLY, "grace": GRACE,
-        "asked": cl["asked"].as_u64().unwrap_or(0), "asks": ASKS,
-        "vacationDays": cl["vacationDays"].as_u64().unwrap_or(0), "vacationMax": VACATION_DAYS,
+        "asked": cl["asked"].as_u64().unwrap_or(0), "asks": super::length::per_season(c, ASKS),
+        "vacationDays": cl["vacationDays"].as_u64().unwrap_or(0), "vacationMax": super::length::per_season(c, VACATION_DAYS),
         "vacations": vacations(c).iter().map(|(f, t)| json!({"from": f, "to": t})).collect::<Vec<_>>(),
         "lost": cl.get("lost").cloned(), "noShows": no_shows(c),
     })

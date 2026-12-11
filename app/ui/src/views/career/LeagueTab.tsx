@@ -15,6 +15,7 @@ import { goTo } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
 import MoreLinks from "./more/Links";
+import { PastChampions } from "./pastKit";
 import { ShareButton } from "../../share/ShareButton";
 import { card } from "../../share/cards";
 import { FLAGS } from "./more/flags";
@@ -416,6 +417,7 @@ export function League({ view, setView, openTab }: TabProps) {
           </ul>
         </section>
       )}
+      <PastChampions view={view} />
       <section>
         <SectionHead title={t("league.news")} />
         {s.news.length ? (

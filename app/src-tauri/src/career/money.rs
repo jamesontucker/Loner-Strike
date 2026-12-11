@@ -8,7 +8,8 @@
 //! - Prize money and entry fees come with the season (ladder.rs); jerseys and dues with the
 //!   Locker room (story.rs).
 //!
-//! Every week's lines are kept (the last 12) for the page.
+//! Every week's lines are kept (the last 12) for the page. In a short season every weekly amount
+//! is raised by 8/6 (length.rs `per_week`), so a season's money in and out adds up the same.
 
 use super::save::Career;
 use serde_json::{json, Value};
@@ -45,10 +46,12 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
     let mut lines = Vec::new();
     let payers = c.players.iter().filter(|p| p.clan == me && p.morale >= 0).count() as i32;
     if payers > 0 {
-        c.fund += payers * CHIP_IN;
-        lines.push(json!({"key": "money.chipIn", "amount": payers * CHIP_IN, "count": payers}));
+        let each = super::length::per_week(c, CHIP_IN);
+        c.fund += payers * each;
+        lines.push(json!({"key": "money.chipIn", "amount": payers * each, "count": payers}));
     }
     if let Some((who, pay)) = sponsor(&div) {
+        let pay = super::length::per_week(c, pay);
         c.fund += pay;
         lines.push(json!({"key": "money.sponsor", "amount": pay, "who": who}));
     }
@@ -57,6 +60,7 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
         lines.push(json!({"key": "money.sponsor", "amount": pay, "who": who}));
     }
     for (what, cost) in [("server", SERVER), ("vent", VENT)] {
+        let cost = super::length::per_week(c, cost);
         let wanted = wants(c, what);
         if wanted && c.fund >= cost {
             c.fund -= cost;

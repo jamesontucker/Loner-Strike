@@ -11,7 +11,10 @@
 //!
 //! API (the panel's Career page):
 //!   GET  /api/career                      every career on this computer
-//!   POST /api/career/new                  starts one (the pre-made clan)
+//!   POST /api/career/new                  starts one (the pre-made clan); start_year 2003-2007 and
+//!                                         length normal|short (length.rs)
+//!   POST /api/career/:id/length           {length: "normal"}: short seasons to normal between
+//!                                         two seasons
 //!   GET  /api/career/:id                  one career; brings in a finished night's result
 //!   POST /api/career/:id/answer           {event, choice}: a Locker room answer
 //!   POST /api/career/:id/play             {night, how: play|watch, resume}: starts the game for
@@ -53,6 +56,8 @@ pub mod era;
 pub mod friends;
 pub mod ladder;
 pub mod league;
+pub mod length;
+pub mod past;
 pub mod lineup;
 pub mod money;
 pub mod night;
@@ -123,8 +128,27 @@ fn map_for(game: &str, map: &str) -> String {
     }
 }
 
-/// A new career from the pre-made world
+/// How a new career starts (length.rs): the year (spring 2003-2007) and short or normal seasons
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Start {
+    pub year: u32,
+    pub short: bool,
+}
+
+impl Default for Start {
+    fn default() -> Self {
+        Start { year: length::DEFAULT_YEAR, short: false }
+    }
+}
+
+/// A new career from the pre-made world (spring 2004, normal seasons)
 pub fn new_career(id: &str, game: &str, at: u64) -> Career {
+    new_career_with(id, game, at, &Start::default())
+}
+
+/// A new career from the pre-made world, starting in `start`'s year with its season length (the
+/// world's past before it is written by past.rs, once the world code is known)
+pub fn new_career_with(id: &str, game: &str, at: u64, start: &Start) -> Career {
     let mut c = Career {
         version: save::VERSION,
         id: id.into(),
@@ -132,7 +156,7 @@ pub fn new_career(id: &str, game: &str, at: u64) -> Career {
         game: game.into(),
         created: at,
         played: at,
-        year: 2004,
+        year: start.year,
         season: "spring".into(),
         week: 1,
         consequences: "standard".into(),
@@ -150,6 +174,8 @@ pub fn new_career(id: &str, game: &str, at: u64) -> Career {
         .iter()
         .map(|n| Night { id: n.id.into(), kind: n.kind.into(), vs: n.vs.into(), map: map_for(game, n.map), maxrounds: n.maxrounds, playall: n.playall, knife: n.knife, overtime: n.overtime, state: "next".into(), ..Default::default() })
         .collect();
+    // (the year and the season length, before the season: its clans, weeks, rules and maps)
+    let _ = length::set(&mut c, start.year, if start.short { "short" } else { "normal" });
     // the season: the league's calendar and your nights in it (week 1: Night Shift)
     season::start(&mut c, &|m| map_for(game, m));
     // (the year's rules for the written nights too: MR12 in spring 2004, era.rs)
@@ -164,7 +190,11 @@ pub fn new_career(id: &str, game: &str, at: u64) -> Career {
 /// A new career with your own clan (Slice 4): nobody but you, eight candidates in #findclan, the
 /// same league and calendar as the pre-made world (your clan in Basement Heroes' place)
 pub fn new_own_career(id: &str, game: &str, at: u64, clan: Clan) -> Career {
-    let mut c = new_career(id, game, at);
+    new_own_career_with(id, game, at, clan, &Start::default())
+}
+
+pub fn new_own_career_with(id: &str, game: &str, at: u64, clan: Clan, start: &Start) -> Career {
+    let mut c = new_career_with(id, game, at, start);
     c.name = clan.name.clone();
     c.clan = clan;
     // (the pre-made clan's players and Locker room go; the league's clans stay)
@@ -219,7 +249,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": money::SERVER, "vent": money::VENT, "chipIn": money::CHIP_IN}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": p})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}});
+    let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
     out["feel"] = feel_v;
     out
 }
@@ -228,7 +258,7 @@ fn summary(c: &Career) -> Value {
     let done: Vec<&Night> = c.nights.iter().filter(|n| n.state == "done").collect();
     let (w, l) = done.iter().filter(|n| n.kind == "match").filter_map(|n| n.result.as_ref()).fold((0, 0), |(w, l), r| if r.score[0] > r.score[1] { (w + 1, l) } else if r.score[0] < r.score[1] { (w, l + 1) } else { (w, l) });
     json!({"id": c.id, "name": c.name, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week,
-        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
+        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
         "card": card(c, &crate::localdata::dir("tools/recordings"))})
 }
 
@@ -670,6 +700,39 @@ fn pace_hook_file() -> &'static str {
 
 #[derive(Deserialize, Default)]
 #[serde(default)]
+struct LengthReq {
+    /// "normal": short seasons to normal ones, between two seasons (never back; length.rs)
+    length: String,
+}
+
+/// The season length: short to normal between two seasons (length.rs)
+async fn api_length(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<LengthReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if req.length != "normal" {
+            return err(crate::i18n::Msg::new("career.lengthOnlyNormal", "Seasons can only go from short to normal, between two seasons.").en());
+        }
+        if let Err(e) = length::to_normal(&mut c) {
+            return err(e);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "length", "to": "normal"}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
 struct PaceReq {
     /// "own" (to your own pace, for good), "auto" {night, on}, "reschedule" {night, at},
     /// "vacation" {from, to}, "discord" {url: "" to remove}
@@ -1010,10 +1073,12 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
                 let root = save::root();
                 let nid = fresh_id(&root);
                 let g = game.unwrap_or_else(|| c.game.clone());
-                let mut n = new_career(&nid, &g, now());
+                // (the same season length; a new career with carry-overs starts in spring 2004)
+                let mut n = new_career_with(&nid, &g, now(), &Start { year: length::DEFAULT_YEAR, short: length::short(&c) });
                 n.extra.insert("women".into(), json!(people::women_share(&c)));
                 n.extra.insert("rivals".into(), json!(curve::setting(&c)));
                 era::carry_over(&mut n, &c);
+                past::write(&mut n);
                 for p in n.players.iter_mut().filter(|p| p.extra.get("veteran").is_none()) {
                     p.extra.remove("g");
                 }
@@ -1037,7 +1102,7 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
 async fn api_world(State(st): State<Shared>) -> Reply {
     let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
     let fresh = new_career("c-world", &game, now());
-    ok(json!({"clans": takeover::options(&fresh)}))
+    ok(json!({"clans": takeover::options(&fresh), "length": length::choices()}))
 }
 
 async fn api_list() -> Reply {
@@ -1078,6 +1143,10 @@ struct NewReq {
     /// the Living world preset to start with (events.rs; empty: Standard)
     #[serde(default)]
     world: String,
+    /// the year it starts in, spring 2003-2007 (length.rs; empty: 2004)
+    start_year: Option<u32>,
+    /// "normal" (8 league weeks, 8 clans) or "short" (6 weeks, 6 clans) (length.rs; empty: normal)
+    length: String,
     /// You in the clan (role.rs): "player" or "coach", the starting position, and who calls ("you",
     /// or "bot": the best caller in your clan); empty: the defaults
     role: String,
@@ -1111,6 +1180,11 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
     if req.custom_world && level == "hardcore" {
         return err(crate::i18n::Msg::new("more.customHardcore", "A Custom world career can't be Hardcore.").en());
     }
+    // (when it starts and how long its seasons are: checked before anything's made)
+    let start = Start { year: req.start_year.unwrap_or(length::DEFAULT_YEAR), short: req.length == "short" };
+    if let Err(e) = length::set(&mut Career::default(), start.year, if req.length.is_empty() { "normal" } else { &req.length }) {
+        return err(e);
+    }
     let own = if req.kind == "own" {
         match tryouts::own_clan(&req.name, &req.tag, &req.style, &req.region, &req.colors) {
             Ok(c) => Some((c, vec![])),
@@ -1130,7 +1204,7 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         let id = fresh_id(&root);
         let c = match own {
             Some((clan, players)) => {
-                let mut c = new_own_career(&id, &game, now(), clan);
+                let mut c = new_own_career_with(&id, &game, now(), clan, &start);
                 // (a roster's players are signed from the start; the candidates stay in #findclan)
                 for mut p in players {
                     if c.players.iter().any(|q| q.name.eq_ignore_ascii_case(&p.name)) {
@@ -1140,7 +1214,7 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
                 }
                 c
             }
-            None => new_career(&id, &game, now()),
+            None => new_career_with(&id, &game, now(), &start),
         };
         let mut c = c;
         if req.kind == "takeover" {
@@ -1183,6 +1257,8 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
                 tryouts::opening(&mut c);
             }
         }
+        // (the world's past before the start year, by the world code: past.rs)
+        past::write(&mut c);
         // (the pre-made world's people got none yet: given now, by the slider)
         for p in c.players.iter_mut() {
             p.extra.remove("g");
@@ -1201,7 +1277,7 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         }
         match save::save_to(&save::dir(&id), &c) {
             Ok(()) => {
-                save::journal(&save::dir(&id), json!({"at": now(), "what": "new", "game": game, "consequences": level}));
+                save::journal(&save::dir(&id), json!({"at": now(), "what": "new", "game": game, "consequences": level, "startYear": start.year, "length": length::length(&c)}));
                 ok(view(&c, None))
             }
             Err(e) => err(e),
@@ -2679,6 +2755,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/transfer", post(api_transfer))
         .route("/api/career/:id/go-on", post(api_go_on))
         .route("/api/career/:id/pace", post(api_pace))
+        .route("/api/career/:id/length", post(api_length))
         .route("/api/career/:id/kick", post(api_kick))
         .route("/api/career/:id/more", post(api_more).layer(axum::extract::DefaultBodyLimit::max(24 << 20)))
         .route("/api/career/:id/site-file/:name", get(api_site_file))

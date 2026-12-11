@@ -349,7 +349,14 @@
       "bad": "That isn't one of the game feel settings.",
       "noHof": "That round can't go in the Hall of Fame.",
       "noNight": "That night isn't in this career."
-    }
+    },
+    "askedEnoughN": "You've asked to move {{n}} nights this season. The league says play them.",
+    "vacationLonger": "That's more than the {{max}} days of vacation a season ({{left}} left).",
+    "alreadyNormal": "This career's seasons are already normal length.",
+    "badLength": "Seasons are normal or short.",
+    "badStartYear": "A career starts in one of the years 2003 to 2007.",
+    "lengthBetween": "Seasons can go back to normal length between two seasons: when this one is over.",
+    "lengthOnlyNormal": "Seasons can only go from short to normal, between two seasons."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",
@@ -865,7 +872,7 @@
     "noSuchTarget": "That player isn't in another clan.",
     "oneApproach": "One approach a week.",
     "restNotPlayed": "A rest night isn't played: pass it with Rest, or start the next night.",
-    "rosterLocked": "Rosters are locked after week 6.",
+    "rosterLocked": "Rosters are locked after week {{week}}.",
     "siteFileBad": "That file can't be used here: an MP3 for the music, a PNG, JPEG or GIF picture for the banner.",
     "siteFileBig": "That file is too big (music up to 15 MB, pictures up to 2 MB).",
     "transfersOff": "Transfers are off in this career's Living world settings."

@@ -15,6 +15,7 @@ import { Banner, Blk, Bolts, Counter, Figure, longDate, nightDate, shortDate, sl
 import { Portrait } from "../models";
 import type { RivalSite as RivalSiteData } from "./types-site";
 import "./site.css";
+import { TitlesBlock } from "../pastKit";
 
 const MOTTOS = 6;
 
@@ -189,6 +190,7 @@ export default function RivalSite({ view, openTab }: TabProps) {
                     {r?.label && <p>{t(`moreSite.next.label.${r.label}`)}</p>}
                     <p style={{ color: heat === "cold" || heat === "friendly" ? undefined : "#ff8a6a", fontWeight: "bold" }}>{t("moreSite.rival.heat", { word: t(`moreSite.rival.heatWord.${heat}`) })}</p>
                   </Blk>
+                  <TitlesBlock view={view} clan={id} />
                   <Blk id="sponsors" title={t("moreSite.block.sponsors")}>
                     {rs.looks?.sponsor ? (
                       <div className="ms-88">

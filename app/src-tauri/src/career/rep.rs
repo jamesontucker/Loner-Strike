@@ -144,7 +144,7 @@ pub fn local_pay(c: &mut Career) -> Option<(String, i32)> {
         return None;
     }
     let s = c.extra.get("localSponsor")?.clone();
-    let pays = s["pays"].as_i64().unwrap_or(LOCAL_PAYS as i64) as i32;
+    let pays = super::length::per_week(c, s["pays"].as_i64().unwrap_or(LOCAL_PAYS as i64) as i32);
     c.fund += pays;
     Some((s["who"].as_str().unwrap_or("").to_string(), pays))
 }

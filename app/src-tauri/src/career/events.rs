@@ -7,6 +7,8 @@
 //!   when you start the next night (more.rs).
 //! - **Bad luck is never stacked**: after a broken PC, a real-life absence or a cheating claim,
 //!   no other bad thing for `COOLDOWN` weeks.
+//! - **Short seasons** (length.rs): each week's chance is raised by 8/6 and the quiet after a bad
+//!   thing is two weeks, so a season has about as much going on as a normal one.
 //!
 //! State: career extra "living" {freq, off: [kinds], asked: week, bad: week, world, features}
 //! (not "events": that is the career's own list of Locker room questions, save.rs Career.events,
@@ -74,7 +76,8 @@ pub fn scale(c: &Career, normal_pct: u32) -> u32 {
         _ => 100,
     };
     let r = if super::consequences::level(c) == "relaxed" { 50 } else { 100 };
-    (normal_pct * f / 100 * r / 100).min(95)
+    let w = super::length::per_week(c, 100) as u32;
+    (normal_pct * f / 100 * r / 100 * w / 100).min(95)
 }
 
 /// A seeded number for this career, week and key (the same save gives the same week)
@@ -111,7 +114,12 @@ pub fn asked(c: &mut Career) {
 
 /// No bad luck in the last `COOLDOWN` weeks
 pub fn bad_ok(c: &Career) -> bool {
-    st(c)["bad"].as_u64().is_none_or(|w| abs_week(c) >= w as u32 + COOLDOWN)
+    st(c)["bad"].as_u64().is_none_or(|w| abs_week(c) >= w as u32 + cooldown(c))
+}
+
+/// The weeks of quiet after a bad thing (two in a short season)
+pub fn cooldown(c: &Career) -> u32 {
+    super::length::span(c, COOLDOWN)
 }
 
 pub fn bad(c: &mut Career) {
@@ -120,7 +128,7 @@ pub fn bad(c: &mut Career) {
 }
 
 pub fn view(c: &Career) -> Value {
-    json!({"freq": freq(c), "off": KINDS.iter().filter(|k| !on(c, k)).collect::<Vec<_>>(), "kinds": KINDS, "freqs": FREQS, "cooldown": COOLDOWN})
+    json!({"freq": freq(c), "off": KINDS.iter().filter(|k| !on(c, k)).collect::<Vec<_>>(), "kinds": KINDS, "freqs": FREQS, "cooldown": cooldown(c)})
 }
 
 /// Living world (user, v6 review): extras behind one setting. Focused = core only, Standard (the
