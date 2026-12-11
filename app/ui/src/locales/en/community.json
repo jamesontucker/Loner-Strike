@@ -258,7 +258,7 @@
   "maps": "Maps",
   "mapsGameModeStudio": "Maps and Game Mode Studio modes you install from Community can be put on your servers from here.",
   "mapsGameModeStudioAlt": "Maps and Game Mode Studio modes you installed from Community that {{name}} carries. Maps are copied over{{uploaded}}, and players joining download them (FastDL, when it's on). Modes are built on this computer first. Uncheck to take one off again.",
-  "mapsGameModesMore": "Maps, game modes and more made with Loner-Strike. Try one and it's installed and ready to play with bots in a click. Only content and Game Mode Studio modes are shared: nothing that runs code.",
+  "mapsGameModesMore": "Try one and it's installed and ready to play with bots in a click. Only content and Game Mode Studio modes are shared: nothing that runs code.",
   "mapsMade": "Maps it's made for",
   "markedPortedAnotherGame": "Marked as ported from another game: allowed on GameBanana only non-profit, with credit.",
   "mb": "{{n}} MB",

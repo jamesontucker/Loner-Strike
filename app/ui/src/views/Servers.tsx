@@ -1976,7 +1976,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
         </p>
         {makeErr && <ErrorWithFix error={makeErr} />}
         <div className="row new-server-actions">
-          <BusyButton className="btn primary" busy={sending} disabled={!!why} label={tr("servers:newServer.makeTheServer")} busyLabel={tr("servers:servers.starting")} onClick={create} />
+          <BusyButton className="btn primary" busy={sending} disabled={!!why} label={tr("servers:newServer.makeTheServer")} busyLabel={tr("servers:newServer.makingTheServer")} onClick={create} />
           <button className="btn" type="button" onClick={close}>{tr("servers:newServer.cancel")}</button>
           {why && <span className="muted small-note">{why}</span>}
         </div>

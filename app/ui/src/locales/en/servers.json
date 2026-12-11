@@ -456,7 +456,8 @@
     "myGame": "My game",
     "startFresh": "Start fresh",
     "portUsedBy": "{{port}} by “{{server}}”",
-    "portUsedByHltv": "{{port}} by HLTV on “{{server}}”"
+    "portUsedByHltv": "{{port}} by HLTV on “{{server}}”",
+    "makingTheServer": "Making the server…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Close without adding the server?",

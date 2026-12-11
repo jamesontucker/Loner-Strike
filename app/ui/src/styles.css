@@ -1697,6 +1697,8 @@ select option, select optgroup { background: var(--panel); color: var(--bone); }
 .where-to-host > summary h2::before { content: "\25B8"; display: inline-block; width: 1em; color: var(--bone-dim); transition: transform .15s; }
 .where-to-host[open] > summary h2::before { transform: rotate(90deg); }
 .where-to-host > section { margin-top: 12px; }
+/* the Linux guide's step headings: a panel's heading (the browser's own h4 margin left a blank band above each) */
+.where-to-host .panel > h4:first-child { margin: 0 0 10px; font-size: 17px; }
 details.advanced { margin: 4px 0 12px; }
 .setting > .bot-commands { grid-column: 1 / -1; margin: 0; }
 .bot-commands dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 8px 0 0; }
