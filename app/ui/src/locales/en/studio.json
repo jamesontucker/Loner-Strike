@@ -1528,7 +1528,7 @@
     "unused_one": "{{count}} translation is for text the mode doesn't have any more.",
     "unused_other": "{{count}} translations are for text the mode doesn't have any more.",
     "dropUnused": "Remove them",
-    "note": "Installing the mode writes its dictionary (data/lang/studio_<mode>.txt). Export for any server takes it along.",
+    "note": "Installing the mode writes these into its in-game dictionary. Export for any server takes it along.",
     "done": "Done",
     "exportSaveFirst": "Save the mode first.",
     "exportButton": "Export…"
