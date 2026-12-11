@@ -211,7 +211,8 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
   `/api/servers/:id/chatty` (read), POST (asks); GET `/api/voice/prefs` (read), POST (asks; the page's own
   `app_lang` is the person's); `/api/voice/install` and `/uninstall` ask with their own words. Play voice:
   GET `/api/playvoice` and `/mics` read; turning it on is the person's (above).
-- **Bot voices** (2.0): GET `/api/botvoice` (read: the voice pack, live lines, where they run and how fast);
+- **Bot voices** (2.0): GET `/api/botvoice` (read: the voice pack, live lines, where they run and how fast),
+  `/api/botvoice/voices` (the voices a card can carry) and `/api/botvoice/preview/:id` (a voice's sample, audio/ogg);
   POST `/set {on, live, device: auto|cpu}` is a plain change unless it turns live lines on without the
   voice model (asks: a 2.3 GB download); `/download {what: pack|model}` and `/remove` ask.
 - **Also listed now** (they were refused): Creature Studio's `names`, `used-by`, `servers` (read),

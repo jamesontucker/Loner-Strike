@@ -96,6 +96,18 @@ pub fn voice_of(dir: &Path, name: &str) -> Option<String> {
     None
 }
 
+/// Pins for several bots at once ((name as the game shows it, voice id)): ones that aren't valid or
+/// are pinned already are skipped; a failure is only logged (the bot then gets a voice by its name)
+pub fn pin_all(dir: &Path, pins: &[(String, String)]) {
+    for (name, voice) in pins {
+        if let Err(e) = pin(dir, name, voice) {
+            if e.kind() != std::io::ErrorKind::InvalidInput {
+                eprintln!("bot voices: couldn't pin {voice} for {name}: {e}");
+            }
+        }
+    }
+}
+
 /// Pin a bot's voice (a friend's or Career player's card): written before the game starts; the plugin reads it
 /// at map start. Nothing is written when it's already that voice.
 pub fn pin(dir: &Path, name: &str, voice: &str) -> std::io::Result<()> {

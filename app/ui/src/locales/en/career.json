@@ -4139,7 +4139,15 @@
       "fair1": "An unknown who crushes everyone gets noticed: rivals may accuse him, and admins ask for demos.",
       "fair2": "Want no limits? Start a Custom world career (marked Custom, out of the Hall of Fame).",
       "fair1Custom": "This is a Custom world career: no limits, marked Custom, out of the Hall of Fame.",
-      "fair2Custom": "Rivals here play by the same numbers as always; your made players don't."
+      "fair2Custom": "Rivals here play by the same numbers as always; your made players don't.",
+      "voice": "Voice",
+      "voiceNote": "The voice this player talks in on the game's voice chat, for good. Automatic: the game picks one that fits the name.",
+      "voiceAuto": "Automatic",
+      "voiceOption": "{{sex}}, {{age}}, {{language}} · {{id}}",
+      "voiceWoman": "Woman",
+      "voiceMan": "Man",
+      "voicePlay": "Play sample",
+      "voiceStop": "Stop"
     },
     "nc": {
       "living": "Living world",

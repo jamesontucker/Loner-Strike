@@ -526,6 +526,15 @@ pub fn profiles_db(s: &Store) -> String {
     out.join("\r\n") + "\r\n"
 }
 
+/// (name in the game, voice) for invited friends whose card has a voice
+pub fn voice_pins(s: &Store) -> Vec<(String, String)> {
+    s.friends
+        .iter()
+        .filter(|f| f.invited && crate::career::budget::valid_voice(&f.card.voice))
+        .filter_map(|f| player_of(&f.card, &f.id, "").ok().map(|p| (night::safe_name(&p.name), f.card.voice.clone())))
+        .collect()
+}
+
 /// BotProfile_Friends.db: the friends' profiles, a blank line, then the style's own file
 pub fn compose(profiles: &str, style_name: &str, style_text: &str) -> String {
     format!("// friends + {style_name}\r\n{}\r\n\r\n{style_text}", profiles.trim_end())
@@ -566,6 +575,8 @@ pub fn before_play(game_dir: &Path, style_file: Option<&str>) -> Option<String> 
     }
     // (a file that can't be written: the game starts as it would without friends)
     write_game_files(&data, &s).ok()?;
+    // (each invited friend's voice from his card, by the name the game shows)
+    crate::botvoice::pin_all(&crate::botvoice::dir(game_dir), &voice_pins(&s));
     let style = style_file?;
     if s.invited() == 0 {
         return None;
@@ -901,6 +912,31 @@ mod tests {
         let t = serde_json::to_string(&plain).unwrap();
         assert!(!t.contains("arch"), "{t}");
         import(&mut other, &t, 2).unwrap();
+    }
+
+    /// Invited friends whose card has a voice keep it (gm_botvoice's assigned.ini, by the name the
+    /// game shows); not invited, no voice or a bad id: no pin
+    #[test]
+    fn invited_friends_keep_their_card_voice() {
+        let mut s = Store::default();
+        let mut c = card("Nap", 60);
+        c.voice = "m0208".into();
+        let a = add(&mut s, &c, "bot", 1).unwrap();
+        let mut c2 = card("Mira", 70);
+        c2.voice = "w6364_lite".into();
+        add(&mut s, &c2, "made", 1).unwrap();
+        let mut c3 = card("Leek", 50);
+        c3.voice = "Not/Valid".into();
+        let l = add(&mut s, &c3, "made", 1).unwrap();
+        for id in [&a, &l] {
+            update(&mut s, id, &Change { invited: Some(true), ..Default::default() }).unwrap();
+        }
+        assert_eq!(voice_pins(&s), vec![("Nap".to_string(), "m0208".to_string())]);
+        let d = std::env::temp_dir().join(format!("ls-friends-voices-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        crate::botvoice::pin_all(&crate::botvoice::dir(&d), &voice_pins(&s));
+        assert_eq!(crate::botvoice::voice_of(&crate::botvoice::dir(&d), "Nap").as_deref(), Some("m0208"));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

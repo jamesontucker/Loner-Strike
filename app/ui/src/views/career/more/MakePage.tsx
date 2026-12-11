@@ -1,14 +1,66 @@
 // Make a player (mockup v6 17, inside Team): the budget cap from the career (budget.rs: the
 // division cap, the full budget; a Custom world has none), the ceiling you set vs where he starts
 // (startShare), over the cap like MakePlayer in ../parts.tsx (shared form: useMakePlayer), the
-// .lsplayer file with its `voice` field. The voice pick waits on voice-120 (FLAGS.voicePreview).
-import { postJson, useActions } from "../../../api";
+// .lsplayer file with its `voice` field, picked in the Voice box (with each voice's sample) when the
+// voice pack is on this computer (FLAGS.voicePreview; /api/botvoice/voices).
+import { useQuery } from "@tanstack/react-query";
+import { useRef, useState } from "react";
+import { getJsonAt, postJson, useActions } from "../../../api";
 import { useT } from "../../../i18n";
 import { BusyButton, useToast } from "../../../ui";
 import { FilePick, REGIONS, saveFile, SKILLS, useMakePlayer } from "../parts";
 import { failed, type View } from "../types";
 import type { TabProps } from "../tabProps";
+import { FLAGS } from "./flags";
 import { Hdr, P } from "./peopleKit";
+
+type Voices = { installed: boolean; voices: { id: string; sex: string; age: number; language: string; preview: boolean }[] };
+
+/** The Voice box: the pack's voices that fit (a woman's for her, a man's for him, any without a
+ *  gender), nearest his age first, each with a sample; "" leaves it to the game (one by his name).
+ *  Nothing without the pack. */
+function VoicePick({ gender, age, value, onPick }: { gender: string; age: number; value: string; onPick: (v: string) => void }) {
+  const { t } = useT("career");
+  const q = useQuery({ queryKey: ["botvoice-voices"], queryFn: ({ signal }) => getJsonAt<Voices>("/api/botvoice/voices", null, signal), staleTime: 60000 });
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [playing, setPlaying] = useState("");
+  const d = q.data;
+  if (!d?.installed) return null;
+  const fit = d.voices.filter((v) => !gender || v.sex === gender).sort((a, b) => Math.abs(a.age - age) - Math.abs(b.age - age) || a.id.localeCompare(b.id));
+  const cur = d.voices.find((v) => v.id === value);
+  const play = (id: string) => {
+    audio.current?.pause();
+    if (playing === id) return setPlaying("");
+    const a = new Audio(`/api/botvoice/preview/${encodeURIComponent(id)}`);
+    a.onended = () => setPlaying("");
+    a.onerror = () => setPlaying("");
+    audio.current = a;
+    setPlaying(id);
+    a.play().catch(() => setPlaying(""));
+  };
+  const label = (v: Voices["voices"][number]) => t(P("make.voiceOption"), { sex: t(P(v.sex === "f" ? "make.voiceWoman" : "make.voiceMan")), age: v.age, language: v.language, id: v.id });
+  return (
+    <section className="mp-box" data-voice>
+      <h2>{t(P("make.voice"))}</h2>
+      <p className="mp-note">{t(P("make.voiceNote"))}</p>
+      <div className="mp-f3 mp-mt8">
+        <label className="mp-fld" style={{ gridColumn: "span 2" }}>
+          <span>{t(P("make.voice"))}</span>
+          <select value={value} onChange={(e) => onPick(e.target.value)} data-make="voice">
+            <option value="">{t(P("make.voiceAuto"))}</option>
+            {value && !fit.some((v) => v.id === value) && cur && <option value={cur.id}>{label(cur)}</option>}
+            {fit.map((v) => (
+              <option key={v.id} value={v.id}>{label(v)}</option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="btn" disabled={!value || !cur?.preview} aria-pressed={playing === value && !!value} onClick={() => play(value)} data-make="voice-play">
+          {playing === value && value ? t(P("make.voiceStop")) : t(P("make.voicePlay"))}
+        </button>
+      </div>
+    </section>
+  );
+}
 
 const MIN = 20;
 const MAX = 95;
@@ -107,7 +159,7 @@ export default function MakePage({ view, setView }: TabProps) {
           {p.name.trim().length < 2 && <p className="mp-note mp-mt8">{t(P("make.needName"))}</p>}
         </section>
         <div>
-          {/* (the Voice box with previews comes with voice-120, only when voice packs are installed: FLAGS.voicePreview) */}
+          {FLAGS.voicePreview && <VoicePick gender={p.gender} age={p.age} value={p.voice} onPick={(v) => setP({ ...p, voice: v })} />}
           <section className="mp-box">
             <h2>{t(P("make.fair"))}</h2>
             <ul className="mp-lst">
