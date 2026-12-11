@@ -8,6 +8,7 @@
         "keep": 10,
         "league": {
           "division": "open",
+          "divisionName": "Division 2",
           "name": "Basement LAN League Division 2"
         },
         "mb": 0.0,
@@ -41,7 +42,7 @@
       "name": "Old Crew",
       "nights": 19,
       "pace": "own",
-      "played": 1796969759,
+      "played": 1796971371,
       "season": "spring",
       "startYear": 2004,
       "tag": "OC",
