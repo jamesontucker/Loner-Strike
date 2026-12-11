@@ -377,7 +377,8 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
             plan.title = g.mode.name.clone();
             let problems = super::studio::graph::validate(&g);
             if super::studio::graph::has_errors(&problems) {
-                plan.blockers.push("The graph has problems. Fix them in Game Mode Studio first.".into());
+                plan.blockers.push(fail(Msg::new("tools.export.graphProblems", "The graph has problems. Fix them in Game Mode Studio first.")));
+                return Ok((st, plan));
             }
             let gen = super::studio::gen::generate_with(&g, false, true);
             let plugin = super::studio::gen::plugin_name(&name);
@@ -650,13 +651,14 @@ fn write_zip(st: &Stage, plan: &Plan, game_name: &str, out_dir: &Path) -> Result
         entries.push((format!("{top}/{folder}/{rel}"), body));
     }
     let res = res_text(plan);
+    let res_name = format!("{}.res", plan.name);
     for (n, text) in [
         ("README.txt", readme(plan, src_game_name)),
         ("install.sh", INSTALL_SH.replace("__GAME__", src_game_name)),
         ("install.ps1", INSTALL_PS1.replace("__GAME__", src_game_name)),
         ("install.bat", INSTALL_BAT.to_string()),
         ("fastdl.txt", plan.fastdl.iter().map(|f| format!("{f}\n")).collect()),
-        (&format!("{}.res", plan.name), res),
+        (res_name.as_str(), res),
         ("loner-strike-export.json", serde_json::to_string_pretty(&json!({"schema": "loner-strike/standalone-export", "version": 1, "app": env!("CARGO_PKG_VERSION"), "game": src_game_name, "plan": plan})).unwrap_or_default()),
     ] {
         // (the scripts and the README in the line ends their systems like)

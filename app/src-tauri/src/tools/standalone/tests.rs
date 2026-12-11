@@ -166,7 +166,7 @@ fn a_mode_with_components_settings_and_translations() {
         "nodes": [
             {"id": "e", "type": "event.round_started", "pos": {"x": 0, "y": 0}, "params": {}},
             {"id": "c", "type": "msg.chat", "pos": {"x": 0, "y": 0}, "params": {"text": "Take the hill!"}},
-            {"id": "p", "type": "comp.create", "pos": {"x": 0, "y": 0}, "params": {"classname": "ls_capture_point"}}
+            {"id": "p", "type": "comp.create", "pos": {"x": 0, "y": 0}, "params": {"kind": "ls_capture_point"}}
         ],
         "edges": [
             {"id": "w1", "from": {"node": "e", "pin": "then"}, "to": {"node": "c", "pin": "exec"}},

@@ -2428,6 +2428,7 @@
       "badKind": "Export a mode, weapon, class or creature.",
       "badName": "That isn't the name of something you made.",
       "gone": "That export isn't there any more.",
+      "graphProblems": "The graph has problems. Fix them in Game Mode Studio first.",
       "noClass": "This game has no class of that name.",
       "noCompiler": "The game has no AMX Mod X compiler. Run setup again (Settings), then export.",
       "noCreature": "This game has no creature type of that name.",
