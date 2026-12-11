@@ -30,6 +30,7 @@
 
 #include <amxmodx>
 #include <fakemeta>
+#include <ls_cmd> // ls_brain_now: ls_light asked without server_exec (the map change crash)
 native people_get(id, const key[]);
 public plugin_natives() {
 	set_native_filter("NativeFilter");
@@ -81,8 +82,10 @@ SpotLight( const Float:fSpot[ 3 ] ) {
 	new pLight = get_cvar_pointer( "ls_light" );
 	if( pLight ) {
 		set_pcvar_num( pLight, -1 );
-		server_cmd( "ls_light %.0f %.0f %.0f", fSpot[ 0 ], fSpot[ 1 ], fSpot[ 2 ] + 8.0 );
-		server_exec( );
+		// (asked now through the brain's ls_cmd channel, never server_exec: the map change crash;
+		// a brain that can't answer now leaves it unknown: lit, and asked again next time)
+		if( !ls_brain_now( "ls_light %.0f %.0f %.0f", fSpot[ 0 ], fSpot[ 1 ], fSpot[ 2 ] + 8.0 ) )
+			return 255;
 		iLight = get_pcvar_num( pLight );
 		if( iLight < 0 )
 			iLight = 255;

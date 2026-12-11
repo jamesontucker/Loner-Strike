@@ -100,6 +100,7 @@
 
 #define LSB_OWN_PLUGIN_NATIVES
 #include <ls_bots>
+#include <ls_cmd> // ls_brain_now: the prisoners' plan asked without server_exec (the map change crash)
 #include <ls_classes>
 #include <ls_jail>
 
@@ -7562,8 +7563,9 @@ tac_fetch(id)
 	new p = get_cvar_pointer("ls_plan_route")
 	if (!p || !is_user_bot(id))
 		return 0
-	server_cmd("ls_plan route %d", id)
-	server_exec()
+	// (asked now through the brain's ls_cmd channel, never server_exec: the map change crash)
+	if (!ls_brain_now("ls_plan route %d", id))
+		return 0
 	new r[1024], w[16]
 	get_pcvar_string(p, r, charsmax(r))
 	new at = argparse(r, 0, w, charsmax(w))

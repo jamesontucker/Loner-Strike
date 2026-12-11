@@ -5169,8 +5169,11 @@ hnsplan_fetch(plr)
 	{
 		return 0;
 	}
-	server_cmd("ls_plan route %d", plr);
-	server_exec();
+	// (asked now through the brain's ls_cmd channel, never server_exec: the map change crash)
+	if( !ls_brain_now("ls_plan route %d", plr) )
+	{
+		return 0;
+	}
 	new sRoute[1024], sWord[16];
 	get_pcvar_string(p, sRoute, charsmax(sRoute));
 	// "<serial> <group> <in it> <slot> x y z do secs ..."
