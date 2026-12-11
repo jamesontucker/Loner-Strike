@@ -90,6 +90,7 @@ new g_sqPlan = -1;				/* this game's plan (-1 none) */
 new g_sqWant[41];				/* a person's call for the next game */
 new g_sqOf[33];					/* the squad's group (by squad number; -1 none) */
 new g_sqPick[33];				/* a person's pick for their squad (group index + 1; 0 none) */
+new g_campStage[33];	/* (the zone stage a camper last picked its spot for) */
 new g_sqAt[33], Float:g_sqHere[33], Float:g_sqSent[33], Float:g_sqLeft[33], bool:g_sqOn[33];
 new Float:g_sqGo[33][3];
 
@@ -413,6 +414,7 @@ stock start_drop()
 	arrayset(g_gunTaken, false, sizeof g_gunTaken);
 	sq_start();
 	arrayset(g_sqAt, 0, sizeof g_sqAt);
+	arrayset(g_campStage, 0, sizeof g_campStage);
 	if (get_pcvar_num(g_cDropIn))
 		for (new p = 1; p <= MaxClients; p++)
 			if (is_user_alive(p))
@@ -1645,8 +1647,12 @@ stock bot_goals()
 	{
 		if (!is_user_alive(p) || !is_user_bot(p) || g_sqOn[p])
 			continue;
-		if (g_trait[p] == TR_CAMPER && newStage && r > 0.0 && stage > 0)
+		/* (a camper picks a spot each stage - also one whose squad plan's route ended mid-stage: it
+		   had none for this stage, stayed at the route's last stop, and a game's last two sat apart
+		   inside the final circle for 12 minutes) */
+		if (g_trait[p] == TR_CAMPER && (newStage || g_campStage[p] != stage) && r > 0.0 && stage > 0)
 		{
+			g_campStage[p] = stage;
 			new Float:a = random_float(0.0, 360.0), Float:d = r * random_float(0.25, 0.65);
 			new Float:o[3];
 			o[0] = c[0] + d * floatcos(a, degrees);
