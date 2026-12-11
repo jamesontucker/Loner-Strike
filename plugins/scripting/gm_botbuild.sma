@@ -3346,7 +3346,7 @@ public bb_spawned(id, first)
 // teams by the time it says the round's over)
 // An even fight between the bots, whatever the map's like: how hard the bot builders hit the bot
 // zombies goes by how the round went (from the mode's own setting each map; nobody else's damage)
-adapt(Float:held, bool:won)
+adapt(bool:won)
 {
 	static pDmg
 	if (!pDmg)
@@ -3373,21 +3373,13 @@ adapt(Float:held, bool:won)
 		g = 1.0
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
 	new tries = get_pcvar_num(g_pZTry), was = tries
-	// (each step up the same size as the one down, a clear win either way the bigger: steps of different
-	// sizes settle where they balance, not at half - 0.65 down for a win against 1.15 up for a loss held
-	// aztec at about one win in four)
-	// (close rounds count too, a small step: a zombie win late in the fight and a builder win with one or
-	// two left changed nothing, and on street the late zombie wins outnumbered the narrow builder ones -
-	// it sat at one builder win in three)
-	new Float:step = won ? (g_Left >= 5 ? 1.4 : g_Left >= 3 ? 1.15 : 1.05) : (held < 90.0 ? 1.4 : held < 180.0 ? 1.15 : 1.05)
-	new tstep = won ? (g_Left >= 5 ? 8 : g_Left >= 3 ? 4 : 1) : (held < 90.0 ? 8 : held < 180.0 ? 4 : 1)
-	// (...but not while the last six are lopsided: then the side is clear, however close each round was.
-	// Inferno's builders won 6 in a row with 1-2 left at the bell, and its tries rose 1 a round)
-	if (g_AdSeen >= 6 && (wins <= 1 || wins >= 5))
-	{
-		step = floatmax(step, 1.15)
-		tstep = max(tstep, 4)
-	}
+	// (every round the same step, up for a zombie win, down for a builder win, however close it was: steps
+	// of different sizes settle where they balance, not at half. 0.65 down for a win against 1.15 up for a
+	// loss held aztec at about one win in four; then steps by how clear the round was held street at one
+	// in three - its builder wins were clear ones, 5+ left, its zombie wins mid-fight or late, and the
+	// big steps down cancelled the small ones up at 8 wins in 24)
+	new Float:step = 1.15
+	new tstep = 4
 	if (won)
 	{
 		if (d > 0.6)
@@ -3530,7 +3522,7 @@ public bb_end_round()
 	new Float:held = g_LeftAt - g_ReleaseAt, pTime = get_cvar_pointer("bb_game_time")
 	new bool:won = held > (pTime ? get_pcvar_float(pTime) : 230.0) - 6.0
 	log_amx("[botbuild] round over %.0f s after the release: %d builders left, the %s won", held, g_Left, won ? "builders" : "zombies")
-	adapt(held, won)
+	adapt(won)
 	g_LeftAt = 0.0
 }
 
