@@ -480,6 +480,9 @@ new g_WarmedFor[33][400], g_WarmNext
 new g_HumanMsg[128]                 // what the person typed, as they typed it
 new g_LineLang                      // the language the line was said in (understand): 0 English
 new g_LastOrder[33][128], Float:g_LastOrderAt[33]
+// (... and whether it's sure: the matching read the whole line itself. An order the model gave, or one read in a line the
+// model was asked about and didn't take, may be one read into talk: "come on" after it isn't that order again)
+new bool:g_LastOrderSure[33]
 // Whether a line is read strictly: the order model is there for what's said oddly, so anything doubtful is
 // left to it. Loose (the default) is for when nobody else will: a line the model isn't asked about, or that
 // it gave no answer to. gm_orders_strict 0 or 1 keeps it one way, for tests
@@ -11922,7 +11925,7 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	// what goes together is one order
 	// ("wait, what?", "hold up, thats illegal": not told to wait)
 	// (and on its own "hold up", "flash!", "come" is only an order to a bot they're talking to)
-	if (n == 1 && clauses == 1 && !ntargets[0] && !crowd[0] && !g_LineLang && (g_LastOrderAt[id] <= 0.0 || get_gametime() - g_LastOrderAt[id] > 8.0) && (read_strict() || !talking_to_bots(id)))
+	if (n == 1 && clauses == 1 && !ntargets[0] && !crowd[0] && !g_LineLang && !weak_follows(id) && (read_strict() || !talking_to_bots(id)))
 	{
 		static const WEAK[][] = { "hold on", "hold up", "hang on", "wait a minute", "wait a sec", "wait a second", "hold up a minute", "hold on a minute", "hold on a second", "hold on a sec", "wait", "wait wait", "hold", "come", "flash", "smoke", "nade" }
 		for (new k = 0; k < sizeof WEAK; k++)
@@ -12304,18 +12307,38 @@ bool:again_said(id, const msg[], bool:team)
 				later_run(id)
 				return true
 			}
-	static const MORE[][] = { "come on", "cmon", "come on guys", "come on man", "again", "do it again", "one more time", "i said do it", "do it", "well" }
-	if (g_LastOrder[id][0] && get_gametime() - g_LastOrderAt[id] < 20.0)
-		for (new i = 0; i < sizeof MORE; i++)
-			if (equal(plain, MORE[i]))
-			{
-				new text[128]
-				copy(text, charsmax(text), g_LastOrder[id])
-				copy(g_HeardMsg, charsmax(g_HeardMsg), text)
-				g_LastOrderAt[id] = get_gametime()
-				return heard_intents(id, text, addressed(text), team, false)
-			}
+	if (g_LastOrder[id][0] && get_gametime() - g_LastOrderAt[id] < 20.0 && again_repeats(plain, g_LastOrderSure[id]))
+	{
+		new text[128]
+		copy(text, charsmax(text), g_LastOrder[id])
+		copy(g_HeardMsg, charsmax(g_HeardMsg), text)
+		g_LastOrderAt[id] = get_gametime()
+		return heard_intents(id, text, addressed(text), team, false)
+	}
 	return false
+}
+
+// Whether a line on its own says the last order again. "again", "do it": always. "come on", "cmon": only after an
+// order the matching read whole itself; after the model's (it may have read an order into talk: "you guys stand
+// around like statues" -> statues, then "come on guys" isn't statues again) the line goes on and is read for itself
+bool:again_repeats(const plain[], bool:sure)
+{
+	static const MORE[][] = { "again", "do it again", "one more time", "i said do it", "do it" }
+	static const LOOSE[][] = { "come on", "cmon", "come on guys", "come on man", "well" }
+	for (new i = 0; i < sizeof MORE; i++)
+		if (equal(plain, MORE[i]))
+			return true
+	if (sure)
+		for (new i = 0; i < sizeof LOOSE; i++)
+			if (equal(plain, LOOSE[i]))
+				return true
+	return false
+}
+
+// Whether a bare "hold on", "come", "flash" can be an order: only just after a sure order of theirs (see g_LastOrderSure)
+bool:weak_follows(id)
+{
+	return g_LastOrderAt[id] > 0.0 && get_gametime() - g_LastOrderAt[id] <= 8.0 && g_LastOrderSure[id]
 }
 
 // Questions and requests in what someone said; true when there were some (then nothing else
@@ -18728,6 +18751,7 @@ bool:orders_take(id, const line[])
 	}
 	copy(g_LastOrder[id], charsmax(g_LastOrder[]), msg)
 	g_LastOrderAt[id] = get_gametime()
+	g_LastOrderSure[id] = false
 	return true
 }
 
@@ -18865,6 +18889,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 			}
 			copy(g_LastOrder[id], charsmax(g_LastOrder[]), now_)
 			g_LastOrderAt[id] = get_gametime()
+			g_LastOrderSure[id] = !g_OrdDone
 			return
 		}
 		copy(g_HeardMsg, charsmax(g_HeardMsg), msg)
@@ -23063,6 +23088,45 @@ public cmd_selftest()
 		set_pcvar_num(g_pObey, ob)
 		ok ? pass++ : fail++
 		server_print("[selftest] %s grudge held at obey 0-2 for a few rounds, not at 3", ok ? "PASS" : "FAIL")
+	}
+	// follow-ups: "again" says any last order again; "come on" only a sure one (the matching's own, not the model's)
+	{
+		static const AG[][] = { "again", "do it again", "one more time", "do it", "come on", "cmon", "come on guys", "well", "come on everyone", "nice" }
+		static const AS[] = { 1, 1, 1, 1, 0, 0, 0, 0, 0, 0 }   // (after the model's order)
+		static const AM[] = { 1, 1, 1, 1, 1, 1, 1, 1, 0, 0 }   // (after a sure one)
+		for (new i = 0; i < sizeof AG; i++)
+		{
+			new bool:ok = again_repeats(AG[i], false) == bool:AS[i] && again_repeats(AG[i], true) == bool:AM[i]
+			ok ? pass++ : fail++
+			server_print("[selftest] %s again ^"%s^" -> model %d, sure %d (want %d %d)", ok ? "PASS" : "FAIL", AG[i], again_repeats(AG[i], false), again_repeats(AG[i], true), AS[i], AM[i])
+		}
+		// a bare "hold on" / "come" just after an order: one only after a sure order, never after the model's
+		new Float:at = g_LastOrderAt[0], bool:sure = g_LastOrderSure[0], st = get_pcvar_num(g_pStrict)
+		set_pcvar_num(g_pStrict, 1)
+		static const WK[][] = { "hold on", "come" }
+		for (new i = 0; i < sizeof WK; i++)
+		{
+			new m[32], list[3], args[3], places[3][32], targets[3][4], nt[3]
+			g_LastOrderAt[0] = get_gametime() - 1.0
+			g_LastOrderSure[0] = false
+			copy(m, charsmax(m), WK[i])
+			normalize(m)
+			new nm = parse_intents(0, m, list, args, places, targets, nt)
+			g_LastOrderSure[0] = true
+			copy(m, charsmax(m), WK[i])
+			normalize(m)
+			new ns = parse_intents(0, m, list, args, places, targets, nt)
+			g_LastOrderAt[0] = 0.0
+			copy(m, charsmax(m), WK[i])
+			normalize(m)
+			new n0 = parse_intents(0, m, list, args, places, targets, nt)
+			new bool:ok = !nm && ns > 0 && !n0 && !weak_follows(0)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s weak ^"%s^" after the model's order %d, after a sure one %d, none %d (want 0 1 0)", ok ? "PASS" : "FAIL", WK[i], nm, ns, n0)
+		}
+		g_LastOrderAt[0] = at
+		g_LastOrderSure[0] = sure
+		set_pcvar_num(g_pStrict, st)
 	}
 	// a time on an order: seconds asked (-1 the rest of the round, -2 till stop, -3 till the plant)
 	{
