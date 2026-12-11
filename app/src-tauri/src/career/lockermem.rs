@@ -712,10 +712,14 @@ pub fn talk_text(t: &Talked, person_name: &str) -> String {
         "flopped" => " (it flopped)",
         _ => "",
     };
-    match t.kind.as_str() {
-        "argument" | "praise" | "joke" if !t.note.is_empty() => crate::smartchat::reply::plain(&format!("{person_name} {} in irc{state}", t.note), 100),
-        _ => game_text(t).replace("{p}", person_name),
-    }
+    // (game_text is as he remembers it, "you" being him: here he's "him")
+    let text = match (t.kind.as_str(), t.act.as_str()) {
+        ("argument" | "praise" | "joke", _) if !t.note.is_empty() => format!("{{p}} {} in irc{state}", format!("{} ", t.note).replace(" your ", " his ").trim_end()),
+        ("nickname", "you") => format!("he calls {{p}} \"{}\"", t.what),
+        ("nickname", _) => format!("{{p}} call him \"{}\" since irc", t.what),
+        _ => format!("{} ", game_text(t)).replace(" you'd ", " he'd ").replace(" you ", " him ").replace("(you said", "(he said").replace("(you didnt", "(he didnt").trim_end().to_string(),
+    };
+    crate::smartchat::reply::plain(&text.replace("{p}", person_name), 100)
 }
 
 /// career_talk.ini: tonight's moments for gm_botchat, or None when there are none. Tab-separated:
@@ -1172,6 +1176,8 @@ mod tests {
         assert!(c.messages.iter().any(|m| m.who == "nap" && m.key == "lockermem.irc.kept.drop"));
         assert_eq!(c.player("nap").unwrap().feel, feel, "one kept, one broken");
         assert_eq!(talk_text(&hold, "you"), "you promised in irc to hold b on inferno (broke it)");
+        assert_eq!(talk_text(&get("drop"), "you"), "you promised in irc to drop him an awp (kept it)");
+        assert_eq!(talk_text(&get("calm"), "you"), "you asked him in irc to stop rushing (he said ok)");
         // the next night: a settled one isn't open anymore
         let text = ini(&c, &n, "m2").unwrap_or_default();
         assert!(!text.lines().any(|l| l.contains("\thold\tb\topen")));
