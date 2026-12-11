@@ -3121,9 +3121,11 @@ mod tests {
         let d = out.join("w1plans");
         let id = night::write_files(None, &d, &d.join("data"), &c, &n).unwrap();
         let plans = plan_files(&g, &c, &n.map, "bh", "ns");
-        assert_eq!(plans.len(), 2, "the map's nav and sites were found");
+        // (both clans' plans, and what a clan knows of the other when it does: as api_play writes them)
+        assert_eq!(plans.iter().filter(|(p, _)| p.ends_with(".lsp")).count(), 2, "the map's nav and sites were found");
+        let knows = if plans.iter().any(|(p, _)| p.ends_with(".knows")) { "knows=1\r\n" } else { "" };
         let ini = d.join("data").join(night::MATCH_FILE);
-        let text = std::fs::read_to_string(&ini).unwrap() + "plans=1\r\n";
+        let text = std::fs::read_to_string(&ini).unwrap() + "plans=1\r\n" + knows;
         std::fs::write(&ini, text).unwrap();
         for (rel, text) in plans {
             let p = d.join(rel);
