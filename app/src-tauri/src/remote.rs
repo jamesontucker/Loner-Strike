@@ -1113,7 +1113,13 @@ for i in 1 2 3 4 5; do
 done
 [ -f "$SRV/hlds_linux" ] && [ -f "$SRV/$G/liblist.gam" ] || fail "Valve's download didn't finish. Try again in a while."
 mkdir -p "$HOME/.steam/sdk32"
-ln -sf "$S/linux32/steamclient.so" "$HOME/.steam/sdk32/steamclient.so"
+# (on a machine with Steam itself, ~/.steam/sdk32 is a link to Steam's own folder: its
+# steamclient.so is left alone, and serves the server too. Only a missing one, or one that's
+# a link this setup made, is linked to SteamCMD's)
+SC="$HOME/.steam/sdk32/steamclient.so"
+if [ ! -e "$SC" ] || case "$(readlink "$SC" 2>/dev/null)" in "$BASE"/*) true ;; *) false ;; esac; then
+  ln -sf "$S/linux32/steamclient.so" "$SC"
+fi
 
 step foundation
 cd "$SRV/$G"; TMP=$(mktemp -d)
