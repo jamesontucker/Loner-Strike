@@ -38,7 +38,7 @@ pub const CATEGORIES: &[(i64, &str)] = &[
     (5474, "All maps"), (5484, "Bomb defusal"), (5493, "Hostage rescue"), (5483, "Deathmatch"),
     (5488, "Zombie"), (5510, "Zombie escape"), (5503, "Gun Game"), (5501, "Surf"), (5521, "Scout"),
     (5486, "AWP"), (5497, "Aim"), (5485, "Fight yard"), (5502, "Knife"), (5507, "Bunny hop"),
-    (5504, "Climb"), (5492, "Deathrun"), (5489, "Jailbreak"), (5491, "Soccer Jam"),
+    (5504, "Climb"), (5492, "Deathrun"), (5517, "Death Race"), (5489, "Jailbreak"), (5491, "Soccer Jam"),
     (5495, "Hide and seek"), (5513, "Vehicles"), (5496, "Fun"), (5506, "Map packs"),
 ];
 

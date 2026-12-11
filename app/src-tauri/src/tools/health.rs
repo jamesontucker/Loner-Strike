@@ -62,8 +62,8 @@ const MAX_UNVISITED: usize = 4000;
 // (as sweepreport.py: modes where few kills are normal, deaths to the world are the game, or
 // bots barely move)
 
-const FEW_KILLS: [&str; 6] = ["kreedz", "soccerjam", "basebuilder", "hns", "deathrun", "jailbreak"];
-const WORLD_DEATHS_OK: [&str; 3] = ["deathrun", "kreedz", "surf"];
+const FEW_KILLS: [&str; 7] = ["kreedz", "soccerjam", "basebuilder", "hns", "deathrun", "deathrace", "jailbreak"];
+const WORLD_DEATHS_OK: [&str; 4] = ["deathrun", "deathrace", "kreedz", "surf"];
 const STILL_OK: [&str; 3] = ["basebuilder", "hns", "kreedz"];
 /// Modes whose own plugin drives the bots (bot_ls_fight 0): no map knowledge by design.
 const NO_FIGHT: [&str; 9] = ["deathrun", "hns", "kreedz", "soccerjam", "surf", "zombie", "zp5", "ze", "race"];

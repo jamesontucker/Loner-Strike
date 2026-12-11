@@ -1510,7 +1510,7 @@ async fn tools_new_in_1_2_0() {
 #[tokio::test]
 async fn settings_tools_follow_the_table() {
     let listed = settings_tools::listed();
-    for c in ["gm_ze_knockback", "gm_jb_ratio", "gm_race_laps", "gm_gg_order", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "amx_language", "ls_heal_slot", "gm_botstyle"] {
+    for c in ["gm_ze_knockback", "gm_jb_ratio", "gm_race_laps", "gm_gg_order", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "amx_language", "ls_heal_slot", "gm_botstyle", "deathrace_touch_breaktype", "deathrace_reincarnation_status", "deathrace_slipstream"] {
         assert!(listed.iter().any(|l| l == c), "{c}");
     }
     assert!(!listed.iter().any(|l| l == "bot_quota"), "the bot count is server_set_bots");
@@ -1521,6 +1521,9 @@ async fn settings_tools_follow_the_table() {
     assert_eq!(s["modes"], json!(["ze"]));
     assert_eq!(s["choices"][0], json!({"value": "1.5", "label": "1.5x"}));
     assert!(s["about"].as_str().unwrap().contains("Only in: ze"));
+    // a community mode's own cvars (Death Race) belong to it alone
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "deathrace_slipstream"})).await)).unwrap();
+    assert_eq!(v["settings"][0]["modes"], json!(["deathrace"]));
     let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "gm_botlang"})).await)).unwrap();
     let lang = v["settings"].as_array().unwrap().iter().find(|x| x["cvar"] == "gm_botlang").unwrap();
     assert!(lang["choices"].as_array().unwrap().len() > 30 && lang["choices"][0]["value"] == "auto");

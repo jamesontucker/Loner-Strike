@@ -52,6 +52,10 @@ public plugin_init()
 public deathrace_win(id, type)
 {
 		// Block survival roundend
+	// Loner-Strike: only while the add-on is on (deathrace_reincarnation_status), or with it off a
+	// last survivor's round never ended
+	if(!get_pcvar_num(g_cvarReincarnation))
+		return 0;
 	return !type ? 2 : 0;
 }
 public deathrace_checkpoint(id, entity, checkpointid, distance)

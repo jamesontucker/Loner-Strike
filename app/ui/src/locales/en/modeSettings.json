@@ -414,13 +414,6 @@
       "2": "Always"
     }
   },
-  "gm_trail": {
-    "name": "Plan trail",
-    "options": {
-      "0": "Off",
-      "1": "On"
-    }
-  },
   "gm_botlang": {
     "name": "Bots' language",
     "options": {
@@ -1115,6 +1108,28 @@
       "2": "60s"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Crates break on",
+    "options": {
+      "0": "Touch (crates)",
+      "1": "Touch (all breakables)",
+      "2": "Shots only"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Respawn where you died",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Slipstream",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Zombie health",
     "options": {
@@ -1448,8 +1463,8 @@
   "gm_hostage_ai": {
     "name": "Hostage AI",
     "options": {
-      "0": "Classic 1.6",
-      "1": "Condition Zero"
+      "0": "Condition Zero",
+      "1": "Classic 1.6"
     }
   },
   "gg_block_objectives": {

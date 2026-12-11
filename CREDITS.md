@@ -37,6 +37,8 @@ Downloaded at setup, one pinned version each.
 | Paintball Elimination 2016 | Sneaky.amxx (Dias), GlobalModders | [GitHub](https://github.com/GlobalModders/CS1.6-AMXX-PaintBall-Elimination-2016-By-Sneaky.amxx) | GPL-3.0 |
 | ProKreedz 2.31 | nucLeaR, p4ddY | [AlliedModders](https://forums.alliedmods.net/showthread.php?t=130417) | Not stated in the source |
 | Deathrun Manager 3.0.3, trigger_hurt fix, Reset Buttons | xPaw, coderiz | AlliedModders, via [MultiModServer](https://github.com/evandrocoan/MultiModServer) | Not stated in the source |
+| Deathrace 2.3 (Main, Crates, Leaderboard, Reincarnation, Slipstream) | Xalus; mod idea by Pukata | [AlliedModders](https://forums.alliedmods.net/showthread.php?t=123633) | Not stated in the source |
+| FrostNades 2.14 (Death Race's frost crates) | Avalanche | AlliedModders, via [MultiModServer](https://github.com/evandrocoan/MultiModServer) | Not stated in the source |
 | Base Builder TURBO | KoRrNiK, with Albertd and R3X (barrier); based on Tirant's Base Builder; napalm grenades after MeRcyLeZZ | [GitHub](https://github.com/KoRrNiK/BaseBuilder-TURBO) | Not stated |
 | SoccerJam 2.07a | OneEyed | [OneAimlessRobot/my_amxx_plugins](https://github.com/OneAimlessRobot/my_amxx_plugins) | Not stated in the source |
 
@@ -82,6 +84,20 @@ Zombie Escape maps pinned for the mode (each CC BY-NC-ND 4.0 on GameBanana, down
 | [ze_jurassicpark4](https://gamebanana.com/mods/98191) | Jairito Mapper; testing and ideas www.DrunkGaming.net. Its dinosaur models aren't credited on the page (third-party, maker unknown) |
 | [ze_safe_base4](https://gamebanana.com/mods/97971) | z0h1r-LK, for the Dark Professional community; map idea Roobal |
 | [ze_mario_tower_lg](https://gamebanana.com/mods/98226) | JaiiRiToO (Jairito Mapper), LG; signature thanks DEAD, gameplay ideas sR. L[!]Mo |
+
+Death Race maps for the mode (GameBanana's "Death Race" category; each page allows "download and install" and asks first for redistribution, so the app downloads them from GameBanana unchanged and Loner-Strike doesn't host them):
+
+| Map | By |
+|---|---|
+| [deathrace_dustrun](https://gamebanana.com/mods/98822) | Nicky (ADVanced^) |
+| [deathrace_xmas](https://gamebanana.com/mods/98840) | PredalieN |
+| [deathrace_brio](https://gamebanana.com/mods/98816) | stproz (StProZ) |
+| [deathrace_abo_b01](https://gamebanana.com/mods/98811) | Joulutarina |
+| [deathrace_calle_pg](https://gamebanana.com/mods/98818) | zeven~ |
+| [deathrace_badday-v1](https://gamebanana.com/mods/98814) | Joulutarina |
+| [deathrace_traumbox_extrem](https://gamebanana.com/mods/98837) | Joulutarina |
+| [deathrace_mpg](https://gamebanana.com/mods/98830) | chaosmedia90 (Anghel Paul, MappingRomania) |
+| [deathrace_simple](https://gamebanana.com/mods/98835) | fR4gn0tiX! |
 
 Career's era maps, core content: setup downloads each one with the fun and popular maps, straight from GameBanana and unchanged, and Career gets one again before a night that needs it. Loner-Strike adds only its own bot navigation for them (the nav pack). Each page carries GameBanana's CC BY-NC-ND 4.0 license, with "download and install" allowed and "redistribute on other sites" marked "ask", so Loner-Strike doesn't host these files. None of the readmes add terms. The map files were checked to be whole: every texture is inside the .bsp, and every model, sprite, sky and sound they name is in the download or the game (sizes and SHA-256 in app/src-tauri/src/career/maps.rs).
 

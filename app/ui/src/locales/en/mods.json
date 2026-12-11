@@ -162,6 +162,7 @@
     "addon-parachute": "Parachute - hold jump while falling (or a key bound to +parachute) to float down; bots open theirs on long falls",
     "addon-roundmusic": "Classic pub-style music for the winning team at round end (drop your own mp3s in sound/roundsound)",
     "mode-basebuilder": "Humans build a base from blocks, then zombies are released",
+    "mode-deathrace": "Death Race: race the deathrace_ maps with a knife, break crates for speed, godmode or a 3-bullet uzi, avoid the death crates, first to the finish button wins (bots race too)",
     "mode-deathrun": "One player triggers the traps, everyone else runs the course (bots press traps too)",
     "mode-gungame": "Gun Game - climb through every weapon by getting kills; first to the knife level wins (free-for-all, teams sharing a level, or two teams where everyone levels alone)",
     "mode-hns": "Hide and Seek: Terrorists hide with grenades, CTs hunt them with knives; teams swap when the seekers win",
