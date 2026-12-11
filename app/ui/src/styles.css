@@ -481,7 +481,7 @@ select, .search {
 :where(input, textarea, select):focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
 :where(input, textarea)[readonly] { color: var(--bone-dim); }
 :where(textarea) { resize: vertical; }
-:where(input[type="time"], input[type="date"], input[type="datetime-local"]) { color-scheme: dark; }
+:where(input[type="time"], input[type="date"], input[type="datetime-local"], input[type="search"], input[type="radio"]) { color-scheme: dark; }
 
 .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
 .seg button { border: 0; background: transparent; color: var(--bone-dim); padding: 5px 11px; font-size: 14px; font-weight: 600; border-radius: 2px; }
@@ -1614,6 +1614,8 @@ button.cm-stat[aria-expanded="true"] { background: var(--panel); }
 .map-picker-list button { display: block; width: 100%; border: 0; background: none; color: var(--bone); text-align: start; padding: 6px 8px; font: 500 14px/1.2 var(--text); border-radius: 2px; cursor: pointer; }
 .map-picker-list button.active { background: var(--panel-2); color: var(--signal); }
 .map-picker-list button[aria-selected="true"] { font-weight: 700; }
+/* (the link in "No map matches. Find more with Get maps." is text, not an option row) */
+.map-picker-list .link.inline { display: inline; width: auto; min-height: 0; padding: 0; font: inherit; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .map-picker-button { min-width: 0; width: 100%; }
   .map-picker-list button { min-height: 40px; font-size: 15px; }
@@ -2280,7 +2282,8 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .start > .section-title { margin-bottom: 14px; }
 .start .launch { margin-bottom: 12px; }
 /* one grid, two columns */
-.start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; align-items: end; max-width: 760px; margin-bottom: 16px; }
+.start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; align-items: start; max-width: 760px; margin-bottom: 16px; }
+.start-grid > .start-rules { align-self: end; }
 .start-grid :is(select, .map-picker-button, .mode-load-error) { width: 100%; min-width: 0; }
 .start-grid .seg { display: flex; flex-wrap: nowrap; min-height: 40px; box-sizing: border-box; }
 .start-grid .seg button { flex: 1 1 auto; padding-inline: 6px; }
