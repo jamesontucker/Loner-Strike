@@ -6,6 +6,10 @@ use axum::http::Request;
 fn career(id: &str) -> Career {
     let mut c = crate::career::new_career(id, "cstrike", 1);
     set_on(&mut c, true).unwrap();
+    // (the host's name comes from this computer's Steam: a fixed one for the tests)
+    let mut k = get(&c);
+    k.host = "Gizmo".into();
+    put(&mut c, &k);
     c
 }
 
