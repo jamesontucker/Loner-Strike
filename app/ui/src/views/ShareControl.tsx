@@ -151,7 +151,8 @@ function describe(a: Activity) {
   if (p === "/api/chatwords") return tr("sharing:describe.changedTheChatCommands");
   if (p === "/api/modevote") return tr("sharing:describe.changedTheModesInThe");
   if (p.startsWith("/api/scrim")) return tr("sharing:describe.changedA5v5Match");
-  return p;
+  // (one with no words for it yet: not its raw API path)
+  return tr("sharing:describe.madeAChange");
 }
 
 /** Asked when an invite has no SteamID */

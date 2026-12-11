@@ -257,7 +257,7 @@ test("Settings › Overlay is the overlay settings' home; Career › Overlay sho
   await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay/settings")?.[1]).toEqual({ borderless: true });
   await expect(borderless).toHaveAttribute("aria-checked", "true");
   await expect(ov.getByRole("switch", { name: "Loner-Strike menu key in the game" })).toHaveAttribute("aria-checked", "true");
-  await expect(ov).toContainText("The overlay on your phone, with the QR code: on");
+  await expect(ov).toContainText("Phone access is on");
   await ov.getByRole("button", { name: "Open the overlay" }).click();
   await expect.poll(() => posts.some(([p]) => p === "/api/app/overlay")).toBe(true);
   await shot(page, "settings-overlay");

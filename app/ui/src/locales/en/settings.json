@@ -37,7 +37,7 @@
     "title": "Overlay",
     "note": "Loner-Strike over your game: Career, bots, orders and maps without leaving it.",
     "onComputer": "The overlay's settings are on the computer running Loner-Strike.",
-    "phoneNote": "The overlay on your phone, with the QR code: {{state}}. Its switch is Phone access.",
+    "phoneNote": "Open the overlay on your phone by scanning the QR code below. Phone access is {{state}}.",
     "on": "on",
     "off": "off",
     "phoneLink": "Settings › Phone →",
@@ -109,7 +109,8 @@
     "choosing": "Choosing…",
     "choosingFolder": "Choosing a folder…",
     "pickInfo": "For a game Loner-Strike didn't find by itself, like one on another drive. Folders you add are listed above; Forget only takes one off the list and deletes nothing.",
-    "added": "Added. Run full setup to set up the game in it."
+    "added": "Added. Run full setup to set up the game in it.",
+    "folders": "Half-Life folders Loner-Strike looks in:"
   },
   "serversDir": {
     "title": "Servers folder",

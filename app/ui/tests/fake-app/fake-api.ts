@@ -240,9 +240,10 @@ const control = (srv: Srv) => ({
   listening: 8030,
   activity: [
     { id: "a1", at: 1765318000, who: "Jinx", member: "m1", role: "admin", path: "/api/community/gag", body: { name: "loudmouth" }, can_undo: true },
-    { id: "a2", at: 1765310000, who: "pocket_aces", member: "m2", role: "moderator", path: "/api/players/kick", body: { name: "afk_alan" } },
+    { id: "a2", at: 1765310000, who: "pocket_aces", member: "m2", role: "moderator", path: "/api/admins/kick", body: { name: "afk_alan" } },
   ],
-  mode: "server",
+  // (only a Linux server's shared control is on the server itself)
+  ...(srv.host ? { mode: "server" } : {}),
   url: srv.host ? "https://surf.example.net/control" : null,
   domain: srv.host ? "surf.example.net" : "",
   tunnel: false,
@@ -323,7 +324,7 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     case "/api/app/servers-folder":
       return { dir: null, default: "/fake/Loner-Strike/servers", mac: true };
     case "/api/mcp":
-      return { enabled: true, changes: false, running: true, port: 8040, url: "http://127.0.0.1:8040/mcp", token: "ls_fake_token_0123456789", error: null, keep: true, port_pref: 8040, port_note: null, setups: [{ client: "claude-code", label: "Claude Code", kind: "http", where: "Terminal", text: "claude mcp add --transport http loner-strike http://127.0.0.1:8040/mcp" }], log: [{ n: 1, at: 1765318000, tool: "servers.list", detail: "4 servers", outcome: "done", note: "" }] };
+      return { enabled: true, changes: false, running: true, port: 8040, url: "http://127.0.0.1:8040/mcp", token: "ls_fake_token_0123456789", error: null, keep: true, port_pref: 8040, port_note: null, setups: [{ client: "claude-code", label: "Claude Code", kind: "stdio", where: "Terminal", text: "claude mcp add loner-strike -- /fake/Loner-Strike/loner-strike --mcp" }, { client: "claude-code", label: "Claude Code", kind: "http", where: "Terminal", text: "claude mcp add --transport http loner-strike http://127.0.0.1:8040/mcp" }], userOnly: ["Your passwords and the server console password", "Deleting servers, backups or your files", "Making a server public or turning on Shared control"], log: [{ n: 1, at: 1765318000, tool: "servers.list", detail: "4 servers", outcome: "done", note: "" }] };
     case "/api/extras":
       return extras(srv);
     case "/api/lists":

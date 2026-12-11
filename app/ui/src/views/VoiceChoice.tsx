@@ -91,6 +91,7 @@ export function VoiceChoice({ choice, onChange, disabled }: { choice?: VoiceChoi
                 <span className="sc-choice-title">
                   <b>{sizeName(s.size)}</b> <span className="muted">{size(s.bytes)}</span>
                 </span>
+                <small>{s.size === "small" ? tv("smallShort") : tv("baseShort")}</small>
                 {s.recommended && <span className="tag ok">{tv("recommended")}</span>}
                 <small className="muted">{s.downloaded ? tv("downloaded") : tv("notDownloaded")}</small>
               </span>

@@ -65,9 +65,11 @@ export function CommunityModes() {
   return (
     <section>
       <div className="section-head">
-        <div className="section-title"><h3>{tx("modesCommunity")}</h3></div>
+        <div className="section-title">
+          <h3>{tx("modesCommunity")}</h3>
+          <div className="section-actions"><CommunityLink kind="mode" label={tx("browseCommunityModes")} /></div>
+        </div>
         <p>{tx("madeOthersGameMode")}</p>
-        <div className="section-actions"><CommunityLink kind="mode" label={tx("browseCommunityModes")} /></div>
       </div>
       {rows.length ? (
         <Rows rows={rows} what={tx("putOneDedicatedServer")} />

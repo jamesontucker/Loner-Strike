@@ -191,8 +191,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .invite-box code { color: var(--signal); font-size: 13px; word-break: break-all; user-select: all; }
 .invite-input { width: 100%; max-width: none; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
 .share-log { display: grid; }
-.share-log-row { display: grid; grid-template-columns: 110px minmax(120px, auto) minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+/* (one width for who did it, so every row's "what" starts in the same place) */
+.share-log-row { display: grid; grid-template-columns: 110px 210px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .share-log-row:first-child { border-top: 0; }
+.share-log-row > :nth-child(2) { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .share-log-row { grid-template-columns: 1fr; gap: 2px; } }
 .count {
   margin-inline-start: auto;
@@ -661,6 +663,8 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 
 /* settings page */
 .qr-row { display: flex; gap: 22px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--bevel-lo); }
+/* the phone's address is typed by hand: the game's capitals-only font showed its key (?k=...) in the wrong case */
+.qr-row .address { font: 500 15px/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; color: var(--bone); }
 .qr { width: 200px; height: 200px; background: #fff; padding: 8px; border-radius: 3px; flex: none; }
 
 .side-foot { color: var(--bone-faint); font-size: 13px; padding: 10px 8px 0; }
@@ -897,6 +901,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .server.selected { border-color: var(--signal); }
 .server h3 { margin: 0; font-size: 18px; }
 .server-head { display: flex; justify-content: space-between; gap: 14px; align-items: start; }
+.server-state { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
 .server-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; }
 .server-details .panel { background: var(--panel-2); }
 .console { margin: 0 0 10px; height: 260px; overflow: auto; background: #23271c; box-shadow: var(--sunken); padding: 10px 12px; font: 12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; color: var(--bone-dim); }
@@ -963,6 +968,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .server-details { grid-template-columns: 1fr; }
   .server-head { flex-direction: column; }
+  .server-state { align-items: flex-start; }
   .sizing th:nth-child(3), .sizing td:nth-child(3) { display: none; }
 }
 
@@ -1196,6 +1202,8 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .setting-line > div:first-child { min-width: 0; }
 .daily-backups .plain-list, .daily-backups > p { margin: 10px 0 0; }
 .folders { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.folders-label { margin: 14px 0 0; }
+.folders-label + .folders { margin-top: 6px; }
 .folders li { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .mono.small, .small { font-size: 13px; word-break: break-all; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
@@ -1767,12 +1775,11 @@ code.secret { padding: 5px 8px; background: var(--line); box-shadow: var(--sunke
 .job-progress .steam-box { margin-bottom: 0; }
 .server-restart-bar { margin: 0; }
 .waiting .spinner { vertical-align: -1px; }
-@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
-  /* faded edges where more tabs are off screen */
-  .sec-bar.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-  .sec-bar.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
-  .sec-bar.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
-}
+/* faded edges where more tabs are off screen: at any width (a narrow window or a long translation
+   cuts the bar too, and a cut-off "Advanced" gave no hint that it scrolls) */
+.sec-bar.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.sec-bar.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
+.sec-bar.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 
 /* ---- attention counts in the sidebar: something in that section needs a look ---- */
 .attn { margin-inline-start: auto; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--signal); color: var(--signal-ink); font: 700 12px/18px var(--text); text-align: center; }
