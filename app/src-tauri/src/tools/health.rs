@@ -1535,6 +1535,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     let (mut nudges, mut last_nudge, mut last_check) = (0, started, started);
     let (mut retries, mut hang_retries) = (0u32, 0u32);
     let mut started = started;
+    let mut hold_tick = Instant::now();
     // 1.0.1: once up, still answering? (where the console was when it first answered, its last answer)
     let (mut up_at, mut answered) = (0u64, Instant::now());
     // (a retry: the console log gets the mark, the server's own logs start again, a new process)
@@ -1642,6 +1643,12 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 }
                 _ => {}
             }
+        }
+        // co-op: gm_scrim's drop hold counts real seconds, and the game's own timers stand still while it's
+        // paused: the app looks in for it every 5 s over rcon (rcon still runs while paused)
+        if coop.is_some() && playing.is_some() && hold_tick.elapsed() >= Duration::from_secs(5) {
+            hold_tick = Instant::now();
+            let _ = rcon.send("gm_scrim holdcheck");
         }
         if let (Some(c), Some(_)) = (&p.career, playing) {
             let data = gdir.join("addons/amxmodx/data/gamemodes");

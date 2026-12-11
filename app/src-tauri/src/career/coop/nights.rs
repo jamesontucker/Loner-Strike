@@ -106,6 +106,36 @@ pub fn crashed(career: &str, mate: &str) -> bool {
     true
 }
 
+/// The host's userid on tonight's server, from its `status`: by his SteamID, else (no tunnel here)
+/// the one player joined from this computer
+pub fn host_userid(status: &str, host_steam: &str, local_ok: bool) -> Option<u32> {
+    let mut local = None;
+    for line in status.lines().filter(|l| l.trim_start().starts_with('#')) {
+        // #  2 "Name" 7 STEAM_0:1:123 0 05:00 30 0 127.0.0.1:27005
+        let Some(rest) = line.rsplit('"').next() else { continue };
+        let f: Vec<&str> = rest.split_whitespace().collect();
+        let (Some(uid), Some(id)) = (f.first().and_then(|u| u.parse::<u32>().ok()), f.get(1)) else { continue };
+        if !host_steam.is_empty() && crate::control::common::same_steamid(id, host_steam) {
+            return Some(uid);
+        }
+        if local_ok && f.last().is_some_and(|a| a.starts_with("127.") || a.starts_with("loopback")) {
+            local = local.or(Some(uid));
+        }
+    }
+    local
+}
+
+/// A plan call from the host's overlay or phone on a co-op night: said for him to his team on the night's
+/// server (gm_botchat_ask, as Play voice does), so his bots and caller take it as his
+pub fn call(c: &Career, line: &str) -> Result<(), String> {
+    let words = line.strip_prefix("ask host ").unwrap_or(line);
+    let words: String = words.chars().filter(|ch| ch.is_alphanumeric() || matches!(ch, ' ' | '-' | ',')).take(80).collect();
+    let status = crate::tools::health::career_cmd("status").map_err(|_| crate::i18n::Msg::new("coop.serverQuiet", "The night's server didn't answer. Try again in a moment.").en())?;
+    let host = crate::steam::own_steamid(None).map(|s| super::link::clean_steam(&s)).unwrap_or_default();
+    let uid = host_userid(&status, &host, get(c).game_address.is_empty()).ok_or_else(|| crate::i18n::Msg::new("coop.notInGame", "You aren't in tonight's game yet: join it first, then call.").en())?;
+    crate::tools::health::career_cmd(&format!("gm_botchat_ask {uid} \"{words}\" team")).map(|_| ()).map_err(|_| crate::i18n::Msg::new("coop.serverQuiet", "The night's server didn't answer. Try again in a moment.").en())
+}
+
 fn password() -> String {
     use rand::Rng;
     let mut rng = rand::thread_rng();

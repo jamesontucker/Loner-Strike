@@ -1691,13 +1691,21 @@ async fn api_call(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        if !c.nights.iter().any(|n| n.state == "playing" && n.how == "play") {
+        // (co-op: the night is on the hidden server, and the host is one of its players: coop/nights.rs)
+        let coop_night = c.nights.iter().any(|n| n.state == "simulating" && n.how == "coop") && coop::nights::running(&c.id).is_some();
+        if !coop_night && !c.nights.iter().any(|n| n.state == "playing" && n.how == "play") {
             return err(crate::i18n::Msg::new("career.callInGame", "Calls go to your night while you're playing it.").en());
         }
         let line = match role::call_line(&req.how, &req.plan) {
             Ok(l) => l,
             Err(e) => return err(e),
         };
+        if coop_night {
+            return match coop::nights::call(&c, &line) {
+                Ok(()) => ok(json!({"ok": true})),
+                Err(e) => err(e),
+            };
+        }
         let Ok(g) = game_for(&st, &c) else { return err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()) };
         let dir = g.data.join("lsvoice");
         let _ = std::fs::create_dir_all(&dir);

@@ -370,3 +370,12 @@ fn each_persons_calls_and_drops_come_from_the_result() {
     from_result(&mut c2, &n, &res, "other");
     assert!(c2.night("w1").unwrap().extra.get("coop").is_none());
 }
+
+#[test]
+fn the_host_on_the_nights_server_by_steamid_else_from_this_computer() {
+    let status = "hostname: x\n#      userid name uniqueid connected ping loss state adr\n#  2 \"[bH]Kev\" 7 STEAM_0:1:4242 05:00 30 0 active 203.0.113.9:27005\n#  3 \"Gizmo\" 8 STEAM_0:0:99 05:00 5 0 active 127.0.0.1:27005\n#  4 \"[bH]Nap\" 9 BOT active\n";
+    assert_eq!(nights::host_userid(status, "STEAM_0:0:99", true), Some(8));
+    assert_eq!(nights::host_userid(status, "", true), Some(8), "no SteamID: the one from this computer");
+    assert_eq!(nights::host_userid(status, "", false), None, "through a tunnel: never by address");
+    assert_eq!(nights::host_userid(status, "STEAM_0:1:4242", false), Some(7));
+}
