@@ -727,7 +727,7 @@ fn readme(plan: &Plan, game: &str) -> String {
         s.push_str(&format!("- {level}: {}. {}{}\r\n", n.what, n.why, n.url.as_ref().map(|u| format!(" ({u})")).unwrap_or_default()));
     }
     s.push_str(&format!(
-        "\r\nINSTALL\r\nStop the server first.\r\n\r\nLinux: copy this folder to the server and run\r\n    ./install.sh /path/to/server/{game}\r\nWindows: double-click install.bat and pick the server's {game} folder, or run\r\n    install.bat \"C:\\path\\to\\server\\{game}\"\r\n\r\nBy hand (either system):\r\n1. Copy everything inside the {game} folder of this export into the server's {game} folder.\r\n2. For each file inside merge\\{game}: if the server doesn't have it, copy it. If it does, open both: add the lines\r\n   from \"; >>> from {}\" to \"; <<< end {}\" at the end of the server's file (replace an older copy of that part),\r\n   and in plugins-lonerstrike.ini add only the lines it doesn't have yet.\r\n3. Start the server. Its console says \"[{}] Everything it needs is here.\" or what's missing (also in addons/amxmodx/logs).\r\n",
+        "\r\nINSTALL\r\nStop the server first.\r\n\r\nLinux: copy this folder to the server and run\r\n    ./install.sh /path/to/server/{game}\r\nWindows: double-click install.bat and pick the server's {game} folder, or run\r\n    install.bat \"C:\\path\\to\\server\\{game}\"\r\n\r\nBy hand (either system):\r\n1. Copy everything inside the {game} folder of this export into the server's {game} folder.\r\n2. For each file inside merge\\{game}: if the server doesn't have it, copy it. If it does, open both: add the lines\r\n   from the one starting \"; >>> from {}\" to \"; <<< end {}\" at the end of the server's file (replace an older copy of that part),\r\n   and in plugins-lonerstrike.ini add only the lines it doesn't have yet.\r\n3. Start the server. Its console says \"[{}] Everything it needs is here.\" or what's missing (also in addons/amxmodx/logs).\r\n",
         block_id(&plan.name),
         block_id(&plan.name),
         helper_name(&plan.name)
@@ -789,12 +789,13 @@ if [ -d "$here/merge/__GAME__" ]; then
       echo "added $f"
       continue
     fi
-    ids=$(sed -n 's/^; >>> from //p' "$f")
+    # (a block starts "; >>> from <id>", maybe with a note after the id, and ends "; <<< end <id>")
+    ids=$(sed -n 's/^; >>> from \([^ ]*\).*/\1/p' "$f")
     if [ -n "$ids" ]; then
       tmp="$target.lsx.tmp"
       cp "$target" "$tmp"
       for id in $ids; do
-        awk -v id="$id" 'BEGIN{s=0} $0=="; >>> from " id {s=1; next} s&&$0=="; <<< end " id {s=0; next} !s' "$tmp" > "$tmp.2" && mv "$tmp.2" "$tmp"
+        awk -v id="$id" 'BEGIN{s=0; p="; >>> from " id} $0==p || index($0, p " ")==1 {s=1; next} s&&$0=="; <<< end " id {s=0; next} !s' "$tmp" > "$tmp.2" && mv "$tmp.2" "$tmp"
       done
       # (a last line without its newline gets one first)
       if [ -s "$tmp" ] && [ "$(tail -c 1 "$tmp" | od -An -c | tr -d ' ')" != '\n' ]; then echo >> "$tmp"; fi
@@ -837,12 +838,12 @@ if (Test-Path $merge) {
     if (-not (Test-Path $target)) { Copy-Item $_.FullName $target; Write-Host "added $rel"; return }
     $new = Get-Content -LiteralPath $_.FullName -Encoding UTF8
     $old = @(Get-Content -LiteralPath $target -Encoding UTF8)
-    $ids = @($new | Where-Object { $_ -like "; >>> from *" } | ForEach-Object { $_.Substring(11) })
+    $ids = @($new | Where-Object { $_ -like "; >>> from *" } | ForEach-Object { ($_.Substring(11) -split " ")[0] })
     if ($ids.Count -gt 0) {
       foreach ($id in $ids) {
         $keep = @(); $skip = $false
         foreach ($l in $old) {
-          if ($l -eq "; >>> from $id") { $skip = $true; continue }
+          if ($l -eq "; >>> from $id" -or $l.StartsWith("; >>> from $id ")) { $skip = $true; continue }
           if ($skip -and $l -eq "; <<< end $id") { $skip = $false; continue }
           if (-not $skip) { $keep += $l }
         }
