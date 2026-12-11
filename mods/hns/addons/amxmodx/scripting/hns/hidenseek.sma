@@ -4944,6 +4944,20 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 	// footsteps nearby, or a hider seen: go and look there first (again when it's moved on)
 	if( g_fHsClueAt[plr] > 0.0 && fNow - g_fHsClueAt[plr] < 3.0 && (g_HsTarget[plr] != -2 || get_distance_f(g_fHsClue[plr], g_fHsGoing[plr]) > 200.0) )
 	{
+		// (a clue up off this floor - a roof, a ledge: gm_botnav's routes don't climb there and the seeker
+		// stood under it; its brain climbs the ladders. On hns_floppytown 3 of 4 hand-offs to a plan stop
+		// were cut short by a chase like that)
+		new Float:fMe[3];
+		pev(plr, pev_origin, fMe);
+		if( g_fHsClue[plr][2] - fMe[2] > 100.0 && ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, g_fHsClue[plr][0], g_fHsClue[plr][1], g_fHsClue[plr][2] + 36.0) )
+		{
+			botnav_stop(plr);
+			g_bPlBrain[plr] = true;
+			g_fPlBrainAt[plr] = fNow;
+			g_HsTarget[plr] = -2;
+			g_fHsGoing[plr] = g_fHsClue[plr];
+			return true;
+		}
 		hnsplan_unbrain(plr);
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
@@ -4984,6 +4998,18 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 
 	new status = botnav_status(plr);
 
+	// (a chase up a ladder its brain walks: till it's there, or 20 s)
+	if( g_HsTarget[plr] == -2 && g_bPlBrain[plr] )
+	{
+		new Float:fMe[3];
+		pev(plr, pev_origin, fMe);
+		if( get_distance_f(fMe, g_fHsGoing[plr]) > 150.0 && fNow - g_fPlBrainAt[plr] < 20.0 )
+		{
+			return true;
+		}
+		hnsplan_unbrain(plr);
+		status = BN_IDLE;
+	}
 	// (back from a chase: it looks round where it lost him first - the spots there count as unlooked-at
 	// again - then on with the plan where it left off)
 	if( g_HsTarget[plr] == -2 && (status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE) )
