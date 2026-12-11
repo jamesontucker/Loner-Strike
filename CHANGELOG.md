@@ -114,6 +114,7 @@ The full list:
 ### Tools
 - Out of beta: the map editor, Game Mode Studio, Creature Studio and Plugin Studio, and Linux and the Steam Deck.
 - Steam Deck and small screens: the window fits the Deck's desktop at any scale and opens maximized, once.
+- Tactics (Map extras): make plans for a map's bots: groups, where they go, wait or hold, what they throw (your own throws saved with /savethrow), and a playbook of which plan for which round. Say a plan's name in a game and your team runs it.
 - Mode balance: bots play a mode several times, and you see which side wins more. It also tests a custom weapon against the game's.
 - Clip for Discord (Demos): a video from part of a demo.
 - The Map simulator's report shows how smoothly the server ran.
