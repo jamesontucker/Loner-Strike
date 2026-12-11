@@ -2059,4 +2059,24 @@ mod tests {
         let v = serde_json::to_value(&p).unwrap();
         assert_eq!((v["text_key"].as_str(), v["text_args"]["max"].as_str()), (Some("tools.weapons.check.between"), Some("5")));
     }
+
+    /// For a bench server (not run by default): the app's own weapons.ini of a few shipped examples,
+    /// as Weapon Studio writes them, at LS_BENCH_WEAPONS or ls-bench-weapons in the temp folder (with
+    /// their HUD entries beside it).
+    #[test]
+    #[ignore]
+    fn write_examples_for_a_bench() {
+        let out = std::env::var("LS_BENCH_WEAPONS").unwrap_or_else(|_| std::env::temp_dir().join("ls-bench-weapons").display().to_string());
+        println!("bench weapons: {out}");
+        let want = ["launcher", "translocator", "grappling_hook", "medkit", "cluster_grenade", "cluster_bomblet", "sticky_mine", "chain_lightning", "rifle"];
+        let list: Vec<Weapon> = templates().into_iter().filter(|w| want.contains(&w.name.as_str())).collect();
+        assert_eq!(list.len(), want.len());
+        assert!(check(&list).iter().all(|p| !p.error), "{:?}", check(&list));
+        let dir = std::path::Path::new(&out);
+        std::fs::create_dir_all(dir.join("sprites")).unwrap();
+        std::fs::write(dir.join("weapons.ini"), format!("{HEAD}\n{}", write("", &list))).unwrap();
+        for w in list.iter().filter(|w| !w.is_item() && !w.is_part()) {
+            std::fs::write(dir.join("sprites").join(format!("weapon_lsw_{}.txt", w.name)), hud_txt(w, None)).unwrap();
+        }
+    }
 }
