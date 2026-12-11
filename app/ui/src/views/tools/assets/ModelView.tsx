@@ -8,10 +8,10 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "rea
 import type { ElementRef } from "react";
 import * as THREE from "three";
 import { ROOT_ROTATION } from "../viewer/coords";
-import { type Animation, type ModelBundle } from "./assetsApi";
+import { modelTextureUrl, type Animation, type ModelBundle } from "./assetsApi";
 import { tr } from "../../../i18n";
 import { Stopped, useRevive } from "./context3d";
-import { canDraw, modelGeometry, modelMaterials, modelTextures, pose, raw } from "./modelMesh";
+import { canDraw, modelGeometry, modelMaterials, pose, raw } from "./modelMesh";
 
 type Props = {
   item: { folder: string; path: string };
@@ -152,6 +152,25 @@ export function ModelView(p: Props) {
 /** The view's turning controls, by the pick it belongs to (a sticker drag switches them off). */
 const controlsOf = new WeakMap<object, { enabled: boolean }>();
 
+/** The view's textures, per model texture: the one on show and the one loading to replace it. */
+type TextureSlot = { url: string; tex: THREE.Texture };
+type TextureSlots = { bundle: ModelBundle | null; shown: (TextureSlot | undefined)[]; pending: (TextureSlot | undefined)[] };
+function disposeSlots(s: TextureSlots) {
+  for (const x of [...s.shown, ...s.pending]) x?.tex.dispose();
+  s.bundle = null;
+  s.shown = [];
+  s.pending = [];
+}
+const loader = new THREE.TextureLoader();
+/** A model texture (GoldSrc's uvs: not flipped, repeating); `done` when it loaded or failed. */
+function loadTexture(url: string, done: () => void) {
+  const t = loader.load(url, done, undefined, done);
+  t.flipY = false;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
+}
+
 /** Sets `pickRef` to a function finding the model's surface under a point of the page. */
 function Picker({ pickRef, mesh }: { pickRef: MutableRefObject<Pick | null>; mesh: MutableRefObject<THREE.Mesh | null> }) {
   const camera = useThree((s) => s.camera);
@@ -269,32 +288,57 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
   const geometry = useMemo(() => modelGeometry(bundle), [bundle]);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
-  // one texture per model texture, loaded once; the model shows once they're all in (not as a
-  // black shape first)
-  const [arrived, setArrived] = useState<{ of: unknown; n: number }>({ of: null, n: 0 });
+  // one texture per model texture, loaded once per picture: the model shows once they're all in
+  // (not as a black shape first). A new picture for a texture (Skin Studio's design changing) is
+  // loaded beside the one on show and swapped in when it's ready, so the model never blinks; a
+  // re-render with the same pictures (the app's status checks re-render every page) loads nothing.
+  // (by the item's path, not the object: callers pass a new one on every render)
+  const urls = useMemo(() => bundle.textures.map((_, i) => textureUrls?.[i] ?? modelTextureUrl(item, i)), [bundle, item.folder, item.path, textureUrls]); // eslint-disable-line react-hooks/exhaustive-deps
+  const slots = useRef<TextureSlots>({ bundle: null, shown: [], pending: [] });
+  const [shownGen, setShownGen] = useState(0);
+  useEffect(() => {
+    const s = slots.current;
+    if (s.bundle !== bundle) {
+      disposeSlots(s);
+      s.bundle = bundle;
+    }
+    urls.forEach((url, i) => {
+      if (s.shown[i]?.url === url || s.pending[i]?.url === url) return;
+      s.pending[i]?.tex.dispose();
+      const tex = loadTexture(url, () => {
+        // (a newer picture for this texture since: this one is dropped)
+        if (s.pending[i]?.tex !== tex) return;
+        s.shown[i]?.tex.dispose();
+        s.shown[i] = { url, tex };
+        s.pending[i] = undefined;
+        setShownGen((n) => n + 1);
+        invalidate();
+      });
+      s.pending[i] = { url, tex };
+    });
+  }, [bundle, urls, invalidate]);
+  useEffect(() => () => disposeSlots(slots.current), []);
   const textures = useMemo(() => {
-    const list = modelTextures(item, bundle, () => {
-      setArrived((a) => ({ of: list, n: a.of === list ? a.n + 1 : 1 }));
-      invalidate();
-    }, textureUrls);
-    return list;
-  }, [bundle, item, invalidate, textureUrls]);
-  const ready = textures.length === 0 || (arrived.of === textures && arrived.n >= textures.length);
-  useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
+    const s = slots.current;
+    return s.bundle === bundle ? bundle.textures.map((_, i) => s.shown[i]?.tex) : [];
+  }, [bundle, shownGen]); // eslint-disable-line react-hooks/exhaustive-deps
+  const ready = bundle.textures.length === 0 || (textures.length === bundle.textures.length && textures.every(Boolean));
 
   // a material per draw: its texture in this skin (sized to the texture skin 0 used, which
   // the uvs were divided by)
-  const materials = useMemo(() => modelMaterials(bundle, textures, skin, wire), [bundle, textures, skin, wire]);
+  const materials = useMemo(() => modelMaterials(bundle, textures as THREE.Texture[], skin, wire), [bundle, textures, skin, wire]);
   useEffect(() => () => materials.forEach((m) => m.dispose()), [materials]);
 
-  // only the chosen model of each body part is drawn
+  // only the chosen model of each body part is drawn (by the choice, not the array: callers
+  // pass a new one on every render)
+  const bodyKey = body.join(",");
   useEffect(() => {
     geometry.clearGroups();
     bundle.draws.forEach((d, i) => {
       if ((body[d.part] ?? 0) === d.model && d.count > 0) geometry.addGroup(d.start, d.count, i);
     });
     invalidate();
-  }, [geometry, bundle, body, invalidate]);
+  }, [geometry, bundle, bodyKey, invalidate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // animation: the bones' matrices for a frame, then every vertex moved with its bone
   const clock = useRef({ t: 0, frame: -1 });

@@ -8,6 +8,7 @@
 .sks-saved li.on { outline: 2px solid var(--accent); }
 .sks-saved-open { all: unset; cursor: pointer; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-width: 0; }
 .sks-saved-open:focus-visible { outline: 2px solid var(--accent); }
+.sks-no-thumb { width: 36px; height: 36px; border-radius: 4px; background: var(--line); }
 .sks-saved-open img { width: 36px; height: 36px; object-fit: cover; image-rendering: pixelated; border-radius: 4px; }
 .sks-saved-open .cs-item-name { display: grid; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sks-saved-act { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -34,9 +35,12 @@
 .sks-group legend { padding: 0 4px; font-weight: 600; }
 .sks-slider { display: grid; grid-template-columns: 90px minmax(0, 1fr) 40px; align-items: center; gap: 8px; }
 .sks-slider output { font-variant-numeric: tabular-nums; text-align: right; }
-.sks-tint { align-items: center; }
-.sks-tint .sks-slider { flex: 1; min-width: 200px; }
-.sks-pink { justify-self: start; background: #ff5fb8; color: #1b0b14; }
+.sks-tint { align-items: center; flex-wrap: wrap; }
+.sks-tint .sks-slider { flex: 1 1 200px; min-width: 0; grid-template-columns: 70px minmax(60px, 1fr) 40px; }
+.sks-swatches { gap: 5px; align-items: center; }
+.sks-swatch { width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+.sks-swatch[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sks-swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sks-wide { flex-wrap: wrap; }
 .sks-save input[type="text"] { width: 100%; }
 /* stickers: the list (picture, name, order, remove) and the selected one's settings */
