@@ -626,7 +626,8 @@ stock lsg_clean(const src[], dst[], len)
 	for (new i = 0; src[i] && j < len; i++)
 	{
 		new c = src[i]
-		if (isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
+		// (bytes of letters past ASCII too: a translated reason is UTF-8, and none of its bytes is a quote or ;)
+		if (c >= 128 || isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
 			dst[j++] = c
 	}
 	dst[j] = 0
@@ -777,7 +778,7 @@ stock lsg_kick(id, const reason[])
 {
 	if (!lsg_ok(id))
 		return
-	new r[61]
+	new r[181]
 	lsg_clean(reason, r, charsmax(r))
 	server_cmd("kick #%d ^"%s^"", get_user_userid(id), r)
 }
