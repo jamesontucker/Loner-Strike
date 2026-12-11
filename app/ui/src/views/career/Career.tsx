@@ -129,6 +129,9 @@ export default function Career() {
   // channel. "career:" alone is just this page.
   const focus = useNav((s) => s.focus);
   useEffect(() => {
+    // a co-op clan's notification ("coop:<joined id>"): the start page, whose co-op list opens it
+    // (CoopJoined takes the focus)
+    if (focus?.startsWith("coop:")) return enter(false);
     if (!focus?.startsWith("career:")) return;
     useNav.getState().clearFocus();
     const [, to, page, ...rest] = focus.split(":");

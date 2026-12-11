@@ -257,6 +257,8 @@ function Shell() {
       if (typeof to === "string" && /^community:(mod|spray):[1-9][0-9]{0,11}$/.test(to)) useNav.getState().go("tools", to);
       // 2.0: a Career notification clicked (careernotify.rs): its page (the night, the message, the offer)
       else if (typeof to === "string" && /^career:([a-z0-9-]{1,40}:[a-z-]{2,20}(:[A-Za-z0-9#_-]{1,40})?)?$/.test(to)) useNav.getState().go("career", to);
+      // a co-op clan's notification (career/coop/friend.rs): the clan this app plays in as a friend
+      else if (typeof to === "string" && /^coop:cj-[a-z0-9-]{1,37}$/.test(to)) useNav.getState().go("career", to);
     };
     void take();
     window.addEventListener("ls-open", take);

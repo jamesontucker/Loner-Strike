@@ -50,6 +50,12 @@ pub fn address_of(link: &str) -> Option<String> {
     if parts.first().is_some_and(|h| h.eq_ignore_ascii_case("career")) {
         return career_from_link(&parts[1..]);
     }
+    // a co-op clan this app plays in as a friend, from a clicked notification: loner-strike://coop/<joined id>
+    if parts.first().is_some_and(|h| h.eq_ignore_ascii_case("coop")) {
+        let [_, id] = parts.as_slice() else { return None };
+        let address = format!("coop:{}", id.to_ascii_lowercase());
+        return coop_address(&address).then_some(address);
+    }
     let [host, model, id] = parts.as_slice() else { return None };
     if !host.eq_ignore_ascii_case("community") {
         return None;
@@ -91,6 +97,9 @@ pub const CAREER_PAGES: &[&str] = &["week", "night", "result", "locker", "league
 /// the notification center too, and a second start hands it to the running app). A channel's
 /// leading # becomes ~ (a # would be the link's fragment).
 pub fn career_link(address: &str, scheme: &str) -> Option<String> {
+    if coop_address(address) {
+        return Some(format!("{scheme}://coop/{}", &address[5..]));
+    }
     if !career_address(address) {
         return None;
     }
@@ -125,10 +134,21 @@ pub fn career_address(a: &str) -> bool {
     crate::career::save::valid_id(id) && CAREER_PAGES.contains(&page) && arg.len() <= 40 && arg.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'#')) && (parts.next().is_none())
 }
 
+/// A co-op clan this app plays in as a friend (career/coop/friend.rs): `coop:<joined id>`, which
+/// the Careers page opens (CoopJoined)
+pub fn coop_address(a: &str) -> bool {
+    a.strip_prefix("coop:").is_some_and(|id| id.starts_with(crate::career::coop::friend::PREFIX) && crate::career::save::valid_id(id))
+}
+
+/// What a clicked notification may open: a Career page or a co-op clan
+pub fn notice_address(a: &str) -> bool {
+    career_address(a) || coop_address(a)
+}
+
 /// A page the app itself asks for (a notification clicked): it waits for the page like a link
 /// (never anything but a checked Career address)
 pub fn hand(address: &str) {
-    if career_address(address) {
+    if notice_address(address) {
         *PENDING.lock().unwrap_or_else(|e| e.into_inner()) = Some(address.to_string());
     }
 }
@@ -213,6 +233,24 @@ mod tests {
         }
         for bad in ["career", "career:C1:week", "career:c1:settings", "career:c1:locker:a b", "career:c1:night:w3:x", "career:../x:week", "career:c1:night:<script>", "community:mod:5", "career:c1:locker:#clan%20"] {
             assert!(!career_address(bad), "{bad}");
+        }
+    }
+
+    /// A co-op clan's notification (career/coop/friend.rs): coop:<joined id>, as a link and back
+    #[test]
+    fn coop_clans_from_notifications() {
+        for ok in ["coop:cj-1a2b3c4d", "coop:cj-x"] {
+            assert!(coop_address(ok) && notice_address(ok), "{ok}");
+            let link = career_link(ok, SCHEME).unwrap();
+            assert_eq!(link, format!("loner-strike://coop/{}", &ok[5..]));
+            assert_eq!(address_of(&link).as_deref(), Some(ok), "{link}");
+        }
+        assert_eq!(address_of("LONER-STRIKE://COOP/CJ-1A2B").as_deref(), Some("coop:cj-1a2b"));
+        for bad in ["coop:", "coop:c-1", "coop:cj-1:week", "coop:cj-1/../x", "coop:CJ 1", "coop:cj-1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1"] {
+            assert!(!coop_address(bad), "{bad}");
+        }
+        for bad in ["loner-strike://coop", "loner-strike://coop/c-1", "loner-strike://coop/cj-1/x", "loner-strike://coop/cj-1?x=1"] {
+            assert_eq!(address_of(bad), None, "{bad}");
         }
     }
 

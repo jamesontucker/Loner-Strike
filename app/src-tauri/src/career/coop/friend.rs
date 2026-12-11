@@ -334,15 +334,17 @@ fn keep_hall(j: &Joined, entry: &Value) {
 // ---- the background check: ready checks and reminders ----------------------------------------
 
 /// What to tell this friend now, from the view (or the cache when the host's offline): a ready check
-/// they haven't answered, and Real time reminders 30 minutes before and at the time. Each once.
-pub fn due_notes(j: &Joined, view: Option<&Value>, t: u64) -> Vec<(String, String)> {
+/// they haven't answered, and Real time reminders 30 minutes before and at the time. Each once:
+/// (key, text, until: dropped when still held after it, careernotify.rs)
+pub fn due_notes(j: &Joined, view: Option<&Value>, t: u64) -> Vec<(String, String, u64)> {
     let mut out = vec![];
     if let Some(v) = view {
         if let Some(r) = v.get("ready").filter(|r| r.is_object()) {
             let night = r["night"].as_str().unwrap_or("");
             let key = format!("ready:{night}");
             if r["mine"].is_null() && v["next"]["in_five"].as_bool().unwrap_or(false) && !j.shown.contains(&key) {
-                out.push((key, crate::i18n::Msg::new("coop.note.ready", "{{clan}}: ready check for tonight vs {{vs}}. Open Loner-Strike to answer.").arg("clan", &j.clan).arg("vs", v["next"]["vs"].as_str().unwrap_or("")).en()));
+                let until = v["next"]["at"].as_u64().map_or(t, |at| at.max(t)) + 15 * 60;
+                out.push((key, crate::i18n::Msg::new("coop.note.ready", "{{clan}}: ready check for tonight vs {{vs}}. Open Loner-Strike to answer.").arg("clan", &j.clan).arg("vs", v["next"]["vs"].as_str().unwrap_or("")).en(), until));
             }
         }
     }
@@ -358,11 +360,26 @@ pub fn due_notes(j: &Joined, view: Option<&Value>, t: u64) -> Vec<(String, Strin
                 } else {
                     crate::i18n::Msg::new("coop.note.now", "{{clan}} plays {{vs}} now.").arg("clan", &j.clan).arg("vs", next["vs"].as_str().unwrap_or("")).en()
                 };
-                out.push((key, text));
+                out.push((key, text, until));
             }
         }
     }
     out
+}
+
+/// A due note as a Career notification moment (careernotify.rs): id coop:<key>, opens the clan
+pub fn note_moment(j: &Joined, key: &str, text: &str, until: u64) -> crate::career::alerts::Moment {
+    crate::career::alerts::Moment {
+        id: format!("coop:{key}"),
+        kind: "night".into(),
+        career: j.id.clone(),
+        group: format!("coop:{}", j.id),
+        label: j.clan.clone(),
+        title: j.clan.clone(),
+        body: text.to_string(),
+        open: format!("coop:{}", j.id),
+        until,
+    }
 }
 
 static POLLING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -384,13 +401,14 @@ pub fn start_poller(st: &Shared) {
             if notes.is_empty() {
                 continue;
             }
-            if let Some(app) = st.app.get() {
-                use tauri_plugin_notification::NotificationExt;
-                for (_, text) in &notes {
-                    let _ = app.notification().builder().title("Loner-Strike").body(text).show();
+            // (through Settings › Notifications like the career's own: kind "night", the Standard
+            // preset; held in the game and in quiet hours; a click opens this clan, coop:<id>)
+            if st.app.get().is_some() {
+                for (key, text, until) in &notes {
+                    crate::careernotify::push(note_moment(&j, key, text, *until), "standard");
                 }
             }
-            let keys: Vec<String> = notes.into_iter().map(|(k, _)| k).collect();
+            let keys: Vec<String> = notes.into_iter().map(|(k, _, _)| k).collect();
             let _ = edit(|all| {
                 if let Some(x) = all.iter_mut().find(|x| x.id == j.id) {
                     x.shown.extend(keys);
@@ -539,6 +557,16 @@ mod tests {
         assert!(due_notes(&joined(), Some(&answered), 1000).is_empty());
         let bench = json!({"ready": {"night": "w3", "mine": null}, "next": {"id": "w3", "in_five": false}});
         assert!(due_notes(&joined(), Some(&bench), 1000).is_empty());
+    }
+
+    #[test]
+    fn a_note_is_a_night_moment_that_opens_the_clan() {
+        let j = joined();
+        let m = note_moment(&j, "remind30:w4", "Basement Heroes plays x in 30 minutes.", 10_000);
+        assert_eq!((m.id.as_str(), m.kind.as_str(), m.career.as_str(), m.open.as_str(), m.until), ("coop:remind30:w4", "night", "cj-1", "coop:cj-1", 10_000));
+        assert!(crate::deeplink::notice_address(&m.open));
+        // (the Standard preset notifies for match nights)
+        assert!(crate::career::alerts::wanted(&crate::career::alerts::Settings::default(), "standard", &m.kind));
     }
 
     #[test]

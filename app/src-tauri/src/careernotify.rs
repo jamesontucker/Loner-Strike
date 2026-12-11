@@ -254,7 +254,7 @@ pub mod wintoast {
 
 /// A notification was clicked: its page opens (the window comes back if it was hidden)
 fn clicked(app: &tauri::AppHandle, open: Option<&str>) {
-    if let Some(address) = open.filter(|a| crate::deeplink::career_address(a)) {
+    if let Some(address) = open.filter(|a| crate::deeplink::notice_address(a)) {
         crate::deeplink::hand(address);
     }
     crate::tray::show_main(app);
