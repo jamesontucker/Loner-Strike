@@ -77,7 +77,7 @@ new g_HbTries[33];
 new Float:g_fHbSpot[33][3];
 new Float:g_fHbSpawnTime[33];
 new Float:g_fHbFledAt[33];
-new g_HbFlees[33];
+new g_HbFlees[33], g_HbRuns[33];
 new Float:g_fHbBad[33][3];
 new Float:g_fHbHiddenAt[33];
 new bool:g_bHbLitChecked[33];
@@ -1737,6 +1737,7 @@ public fwdPlayerSpawn(plr)
 	hnsbot_release(plr);
 	g_fHbSpawnTime[plr] = get_gametime();
 	g_HbFlees[plr] = 0;
+	g_HbRuns[plr] = 0;
 
 	if( !g_bHnsOn )
 	{
@@ -2014,8 +2015,8 @@ public fwdHamTakeDamageBot(victim, inflictor, attacker, Float:fDamage, bits)
 	}
 	new Float:fHere[3];
 	pev(victim, pev_origin, fHere);
-	log_message("HNS_HURT bot=%d team=%d dmg=%.0f hp=%d bits=%d fall=%d at=%.0f %.0f %.0f state=%d brain=%d", victim, _:cs_get_user_team(victim), fDamage, get_user_health(victim), bits,
-		(bits & DMG_FALL) != 0, fHere[0], fHere[1], fHere[2], g_HbState[victim], g_bPlBrain[victim]);
+	log_message("HNS_HURT bot=%d team=%d dmg=%.0f hp=%d bits=%d fall=%d at=%.0f %.0f %.0f state=%d brain=%d nav=%d seek=%d target=%d", victim, _:cs_get_user_team(victim), fDamage, get_user_health(victim), bits,
+		(bits & DMG_FALL) != 0, fHere[0], fHere[1], fHere[2], g_HbState[victim], g_bPlBrain[victim], g_bHbBotNav ? botnav_status(victim) : -1, g_bHsOn[victim], g_HsTarget[victim]);
 	return HAM_IGNORED;
 }
 
@@ -2030,8 +2031,8 @@ public eventDeathMsg()
 		new Float:fNow = get_gametime(), Float:fHere[3];
 		pev(victim, pev_origin, fHere);
 		new Float:fPlan = (g_PlRound[victim] == g_PlRoundNo && g_PlN[victim] > 0) ? get_distance_f(fHere, g_fPl[victim][g_PlN[victim] - 1]) : -1.0;
-		log_message("HNS_HIDER died bot=%d state=%d alive=%.0f hidden=%.0f fled=%d since_fled=%.0f plan_off=%.0f", victim, g_HbState[victim],
-			fNow - g_fHbSpawnTime[victim], g_HbState[victim] == HB_HIDDEN ? fNow - g_fHbHiddenAt[victim] : -1.0, g_HbFlees[victim],
+		log_message("HNS_HIDER died bot=%d state=%d alive=%.0f hidden=%.0f fled=%d ran=%d since_fled=%.0f plan_off=%.0f", victim, g_HbState[victim],
+			fNow - g_fHbSpawnTime[victim], g_HbState[victim] == HB_HIDDEN ? fNow - g_fHbHiddenAt[victim] : -1.0, g_HbFlees[victim], g_HbRuns[victim],
 			g_fHbFledAt[victim] > g_fHbSpawnTime[victim] ? fNow - g_fHbFledAt[victim] : -1.0, fPlan);
 	}
 	
@@ -4384,12 +4385,15 @@ hnsbot_flee(plr, seeker)
 		botnav_path_to(plr, fPick[best], 0);
 		hnsbot_moving(plr);
 		g_HbState[plr] = HB_FLEEING;
+		g_HbRuns[plr]++;
 		return;
 	}
 	
-	// cornered. In the dark keeping still is the best hope; in the light the seeker has it, so
+	// cornered. In the dark keeping still is the best hope - unless the seeker is right on it (a seeker
+	// looking at a hider that close makes him out in the dark too: the bot hiders crouched where they
+	// were found and were stabbed there, 248 of 252 on hns_2k12); in the light the seeker has it. Then
 	// it tries to slip past anyway (the best place there's any route to)
-	if( !(pev(plr, pev_flags) & FL_NOTARGET) )
+	if( !(pev(plr, pev_flags) & FL_NOTARGET) || fGap < 260.0 )
 	{
 		for( new k = 0; k < picks; k++ )
 		{
@@ -4402,6 +4406,7 @@ hnsbot_flee(plr, seeker)
 				botnav_path_to(plr, fPos, 0);
 				hnsbot_moving(plr);
 				g_HbState[plr] = HB_FLEEING;
+				g_HbRuns[plr]++;
 				return;
 			}
 		}
