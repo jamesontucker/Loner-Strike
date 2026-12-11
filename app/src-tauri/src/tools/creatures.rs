@@ -239,7 +239,7 @@ pub struct Creature {
     /// a flier: [min, max] a wave brings together. Also read from "3 5" or "3".
     #[serde(deserialize_with = "pair_i32")]
     pub flock: [i32; 2],
-    /// a ranged attack fires a visible, slow ball (ls_projectile) instead of hitting at once
+    /// a ranged attack fires a visible, slow ball (ls_creature_ball) instead of hitting at once
     pub projectile: bool,
     pub projectile_speed: f32,
     /// `sprites/<name>.spr` ("" = sprites/xspark4.spr)
@@ -1010,11 +1010,8 @@ fn set_key(t: &mut Creature, key: &str, value: &str) {
         }
         "roost" => t.roost = atoi(value) != 0,
         "flock" => {
-            // "3 5" (or "3-5", or one number)
-            let (mut got, mut a, mut b) = scan_ints(value, false, t.flock);
-            if got < 2 {
-                (got, a, b) = scan_ints(value, true, t.flock);
-            }
+            // "3 5" (or "3-5", or one number): with a '-' the brain reads "%d-%d", else "%d %d"
+            let (got, a, mut b) = scan_ints(value, value.contains('-'), t.flock);
             if got == 1 {
                 b = a;
             }
@@ -3637,8 +3634,9 @@ mod tests {
         assert_eq!(one("flock", "4").flock, [4, 4]);
         assert_eq!(one("flock", "9 0").flock, [1, 8]);
         assert_eq!(one("flock", "x").flock, [1, 1]);
-        // ("3-5": sscanf's "%d %d" reads 3 and -5 first, as the brain does)
-        assert_eq!(one("flock", "3-5").flock, [1, 3]);
+        assert_eq!(one("flock", "3-5").flock, [3, 5]);
+        assert_eq!(one("flock", "5-3").flock, [3, 5]);
+        assert_eq!(one("flock", "-2").flock, [1, 1]);
         assert_eq!(one("flock", "3 -").flock, [3, 3]);
         assert_eq!(one("volley", "12").volley, 8);
         assert_eq!(one("volley", "0").volley, 1);
