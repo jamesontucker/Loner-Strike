@@ -628,6 +628,12 @@
     "wings": "Flying",
     "wingsHelp": "Its wings, now and then while it flies.",
     "eventsSounds_one": "{{count}} of {{total}} events has sounds",
-    "eventsSounds_other": "{{count}} of {{total}} events have sounds"
+    "eventsSounds_other": "{{count}} of {{total}} events have sounds",
+    "movesNote": "Flies at its cruise height",
+    "chaseSpeed": "Chase speed",
+    "chaseSpeedNote": "How fast it flies when it chases someone",
+    "chaseSpeedRanged": "How fast it flies when it chases (hovering at range to shoot)",
+    "idleSpeed": "Drifting speed",
+    "idleSpeedNote": "How fast it flies when it has nobody to go for"
   }
 }

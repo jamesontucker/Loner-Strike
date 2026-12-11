@@ -62,7 +62,8 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
   // (attack, flinch, die play once; a roost hangs on)
   const once = move >= 3 && move <= 5;
   // no run of its own: the game plays the walk faster (ResolveAnims)
-  const runIsWalk = move === 2 && look.noRun;
+  // (a flier's wing beat follows its speed: no sped-up walk)
+  const runIsWalk = move === 2 && look.noRun && !flies;
   return (
     <div className="cs-preview">
       <div className="cs-preview-view">
@@ -94,7 +95,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
           const p = look.picks?.[i];
           const none = p?.seq == null;
           return (
-            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("modelNothingGameWould") : i === 2 && look.noRun ? tx("noRunOwnPlays") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
+            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("modelNothingGameWould") : i === 2 && look.noRun && !flies ? tx("noRunOwnPlays") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
               {tx(m)}
             </button>
           );

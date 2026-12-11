@@ -269,16 +269,17 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           <Field name={tx("health")} note={tx("playerHas")} problems={p("hp")}>
             {n("hp", tx("health"), { sliderMax: 5000, step: 5 })}
           </Field>
-          <Field name={tx("moves")} note={t.moves ? tx("walksRuns") : tx("staysPutTurret")} problems={p("moves")}>
+          <Field name={tx("moves")} note={!t.moves ? tx("staysPutTurret") : flies ? tx("fly.movesNote") : tx("walksRuns")} problems={p("moves")}>
             <Switch on={t.moves} onChange={(v) => set("moves", v)} label={tx("moves")} />
           </Field>
           {t.moves && (
             <>
-              <Field name={tx("runningSpeed")} note={look?.noRun ? tx("modelNoRunOwn") : tx("playerKnifeRuns")} problems={p("speed")}>
-                {n("speed", tx("runningSpeed"), { sliderMax: 600, unit: "u/s" })}
+              {/* (a flier: its own speeds in the air, no ground run or walk) */}
+              <Field name={flies ? tx("fly.chaseSpeed") : tx("runningSpeed")} note={flies ? (ranged ? tx("fly.chaseSpeedRanged") : tx("fly.chaseSpeedNote")) : look?.noRun ? tx("modelNoRunOwn") : tx("playerKnifeRuns")} problems={p("speed")}>
+                {n("speed", flies ? tx("fly.chaseSpeed") : tx("runningSpeed"), { sliderMax: 600, unit: "u/s" })}
               </Field>
-              <Field name={tx("walkingSpeed")} note={tx("nobodyGo")} problems={p("walk_speed")}>
-                {n("walk_speed", tx("walkingSpeed"), { sliderMax: 400, unit: "u/s" })}
+              <Field name={flies ? tx("fly.idleSpeed") : tx("walkingSpeed")} note={flies ? tx("fly.idleSpeedNote") : tx("nobodyGo")} problems={p("walk_speed")}>
+                {n("walk_speed", flies ? tx("fly.idleSpeed") : tx("walkingSpeed"), { sliderMax: 400, unit: "u/s" })}
               </Field>
             </>
           )}
