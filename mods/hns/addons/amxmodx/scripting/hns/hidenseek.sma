@@ -111,7 +111,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // a seeker walked to a plan stop up a ladder by its brain (gm_botnav's routes don't get up there: on
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
-new bool:g_bHsNoClimb[33], hns_bot_climb_chase;
+new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
@@ -607,8 +607,8 @@ public plugin_init()
 	hns_bot_hide = register_cvar("hns_bot_hide", "1", 0, 0.0);
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
-	// (the chance a seeker climbs after a hider up a ladder its route can't get to: 0-100)
-	hns_bot_climb_chase = register_cvar("hns_bot_climb_chase", "50", 0, 0.0);
+	// (the chance a seeker is one that climbs after a hider up a ladder its route can't get to, each round: 0-100)
+	hns_bot_climb_chase = register_cvar("hns_bot_climb_chase", "35", 0, 0.0);
 	g_bHbBotNav = bool:LibraryExists("gm_botnav", LibType_Library);
 	g_bHsStealth = bool:LibraryExists("hns_bot_stealth", LibType_Library);
 	for( new i = 0; i < HS_MAX_CAND; i++ )
@@ -4957,11 +4957,13 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 			return true;
 		}
 		hnsplan_unbrain(plr);
-		// (a new chase: about half the time a seeker that can't get up after it finds the way up -
-		// hns_bot_climb_chase, 50 - the rest give it up as before: always climbing, seekers won 64% on
-		// hns_floppytown, never 27%)
-		if( g_HsTarget[plr] != -2 )
+		// (some seekers find the way up after a hider their route can't get to, the rest give it up as
+		// before - hns_bot_climb_chase: the chance a seeker is one of them, drawn each round. Always
+		// climbing, seekers won 64% on hns_floppytown, never 27%; a draw for each chase came to the same
+		// as always, a chase being started again and again)
+		if( g_iHsClimbRound[plr] != g_PlRoundNo )
 		{
+			g_iHsClimbRound[plr] = g_PlRoundNo;
 			g_bHsNoClimb[plr] = random_num(1, 100) > get_pcvar_num(hns_bot_climb_chase);
 		}
 		g_HsTarget[plr] = -2;
