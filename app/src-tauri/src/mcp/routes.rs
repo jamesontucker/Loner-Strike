@@ -296,6 +296,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/share"),
     ("POST", "/api/share"),
     ("GET", "/api/smartchat"),
+    ("GET", "/api/botvoice"),
+    ("POST", "/api/botvoice/download"),
+    ("POST", "/api/botvoice/remove"),
+    ("POST", "/api/botvoice/set"),
     ("POST", "/api/smartchat/download"),
     ("POST", "/api/smartchat/remove"),
     ("POST", "/api/smartchat/set"),
@@ -834,6 +838,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/setup/install", &["components", "games", "hl", "repair"]),
     ("/api/setup/uninstall", &["components", "games", "hl"]),
     ("/api/setup/use-our-brain", &["hl", "game"]),
+    ("/api/botvoice/download", &["what"]),
+    ("/api/botvoice/set", &["on", "live", "device"]),
     ("/api/smartchat/download", &["id", "turn_on", "choose"]),
     ("/api/smartchat/remove", &["id"]),
     ("/api/smartchat/set", &["enabled", "model"]),
@@ -1256,6 +1262,20 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             "uninstall" => "remove the voice chat add-on".to_string(),
             other => format!("{other} the voice chat add-on"),
         });
+    }
+    // bot voices: live lines need the voice model, a big download first (botvoice/live.rs api_set);
+    // downloading the pack or the model, and removing the model, are asked
+    if route == "/api/botvoice/set" && on("live") && !crate::botvoice::live::model_here() {
+        return Policy::Ask(format!("download the bot voice model ({:.1} GB) and turn live bot voice lines on", crate::botvoice::live::model_bytes() as f64 / 1e9));
+    }
+    if route == "/api/botvoice/download" {
+        return Policy::Ask(match b("what").and_then(Value::as_str) {
+            Some("pack") => "download the bot voice pack (the bots' made-ahead lines)".to_string(),
+            _ => format!("download the bot voice model ({:.1} GB) for live bot voice lines", crate::botvoice::live::model_bytes() as f64 / 1e9),
+        });
+    }
+    if route == "/api/botvoice/remove" {
+        return Policy::Ask("remove the bot voice model (live bot voice lines go off; the voice pack stays)".into());
     }
     // a model that isn't here yet is a big download first (smartchat/mod.rs api_set)
     if route == "/api/smartchat/set" {
@@ -1904,6 +1924,7 @@ pub const CHANGES: &[&str] = &[
     "/api/servers/pick-folder",
     "/api/servers/pick-key",
     "/api/servers/select",
+    "/api/botvoice/set",
     "/api/smartchat/set",
     "/api/smartchat/try",
     "/api/smartchat/try/start",
@@ -2097,6 +2118,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/voice/prefs", "voice commands: the language and speech model"),
     ("/api/playvoice", "Play voice: voice commands to the bots from your microphone in a game hosted from Play (turning it on is the person's own)"),
     ("/api/smartchat", "AI Conversation: the bots' own chat model on this computer (Light or Full)"),
+    ("/api/botvoice", "bot voices: bots say chat lines on the game's voice chat in invented voices of their own, for games hosted on this computer. The voice pack (made-ahead lines) downloads by itself while bot voices are on; live lines (opt in) make lines the pack doesn't have with the voice model on this computer, on the graphics card or the processor, only where they're quick enough. GET the status; POST /set {on, live, device: auto|cpu} (turning live on downloads the model first: asks); /download {what: pack|model} and /remove (the model) ask"),
     ("/api/botchat", "bot chat replies"),
     ("/api/gb", "GameBanana: browse, details, install jobs, installed, uninstall"),
     ("/api/mods/plugins", "the person's own AMX Mod X plugins in the game"),

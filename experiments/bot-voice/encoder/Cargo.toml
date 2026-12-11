@@ -1,0 +1,13 @@
+[package]
+name = "lsv-encode"
+version = "0.1.0"
+description = "Test only: a sound clip to the game's voice packets, for ls_voicetest.sma"
+license = "GPL-3.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+# libopus (BSD-3-Clause), through the same crate as ls-voice
+opus = "0.4"

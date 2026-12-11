@@ -31,11 +31,18 @@ export const voice = (have: boolean, o: object = {}) => ({
   choice: { lang: "auto", app_lang: "en", effective: "en", size: "base", cores: 10, sizes: [{ size: "base", bytes: 148e6, downloaded: have, recommended: true, slow: false }, { size: "small", bytes: 488e6, downloaded: false, recommended: false, slow: false }] },
   ...o,
 });
+/** Bot voices (/api/botvoice): the pack here with `voices` voices, live lines off unless `live` says */
+export const bv = (voices = 245, live: object = {}, o: object = {}) => ({
+  on: true, built: true,
+  pack: { here: voices > 0, offered: true, voices, bytes: 74e6, percent: null, error: null },
+  live: { on: false, downloaded: false, local: false, bytes: 2.33e9, percent: null, error: null, device: "auto", runsOn: null, state: "off", reason: null, ms: null, page: "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", ...live },
+  ...o,
+});
 export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; phone?: boolean; query?: string; /** 2.0: show the one-time "the menu moved" note (a 1.1 user) */ movedNote?: boolean; players?: object[]; answers?: Record<string, unknown> };
+export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; bv?: object; phone?: boolean; query?: string; /** 2.0: show the one-time "the menu moved" note (a 1.1 user) */ movedNote?: boolean; players?: object[]; answers?: Record<string, unknown> };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -77,6 +84,7 @@ export async function open(page: Page, fake: Fake = {}) {
       "/api/modes/csdm/maps": ["de_nuke"],
       "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: fake.modes ?? MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
       "/api/smartchat": fake.ai ?? ai(false),
+      "/api/botvoice": fake.bv ?? bv(),
       "/api/playvoice": fake.voice ?? voice(false),
       "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] },
       "/api/tools/community/library": { maps: {}, modes: {}, prefabs: {}, creatures: {} },

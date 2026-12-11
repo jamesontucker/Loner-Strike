@@ -124,6 +124,8 @@ native people_letter(id)
 native people_hobby(id, which, out[], len)
 native people_note(bot, other, const kind[])
 native people_get(id, const key[])
+// gm_botvoice (optional): a bot says a line on the mic instead of typing it (its own voice)
+native botvoice_say(id, const text[], team)
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
@@ -1081,7 +1083,7 @@ public native_filter(const name[], index, trap)
 		g_NoAfkNative = true
 	if (!trap && equal(name, "hb_bot_hacker"))
 		g_NoHackerNative = true
-	if (!trap && (equal(name, "people_", 7) || equal(name, "hb_", 3) || equal(name, "bf_", 3) || equal(name, "pb_", 3)))
+	if (!trap && (equal(name, "people_", 7) || equal(name, "botvoice_", 9) || equal(name, "hb_", 3) || equal(name, "bf_", 3) || equal(name, "pb_", 3)))
 		return PLUGIN_HANDLED
 	// (an older gm_community without the voice filter: voice goes unfiltered there)
 	if (!trap && equal(name, "gm_voice_blocked"))
@@ -4366,6 +4368,12 @@ fact_match(id, other, const k[], const o[], const v[])
 	}
 	else if (equal(k, "minor"))
 		have = persona_minor(id) ? 1.0 : 0.0
+	else if (equal(k, "sex"))
+	{
+		// sex=man / sex=woman: lines only a man or a woman would say ("wife's asleep")
+		num = false
+		copy(str, charsmax(str), bot_is_woman(id) ? "woman" : "man")
+	}
 	else if (equal(k, "other"))
 	{
 		num = false
@@ -4674,7 +4682,9 @@ public task_say(task)
 	// (what it's speaking now: a bot answering it answers in that, when it can)
 	g_SaidLang[id] = g_PendLang[slot]
 	g_SaidLangAt[id] = get_gametime()
-	engclient_cmd(id, team ? "say_team" : "say", text)
+	// (said on the mic instead, when gm_botvoice has its voice say it)
+	if (!LibraryExists("gm_botvoice", LibType_Library) || !botvoice_say(id, text, team))
+		engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
 	g_LastSpoke = id
@@ -19294,7 +19304,10 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	json_field(body, charsmax(body), "bot", name)
 	// the letter for the ones the app knows, else a few words
 	new p = g_Persona[bot]
-	if (contain("ftsjqnockxbiduBDHLOS", fmt("%c", PERSONAS[p])) != -1)
+	// (a woman: said in words, which the app passes on as they are)
+	if (bot_is_woman(bot))
+		json_field(body, charsmax(body), "persona", fmt("a woman, %s", PERSONA_DESC[p]))
+	else if (contain("ftsjqnockxbiduBDHLOS", fmt("%c", PERSONAS[p])) != -1)
 		json_field(body, charsmax(body), "persona", fmt("%c", PERSONAS[p]))
 	else
 		json_field(body, charsmax(body), "persona", PERSONA_DESC[p])
@@ -20685,6 +20698,12 @@ model_trait(bot, const key[], out[], len)
 	}
 }
 
+// A woman (gm_people's people_get "woman", by the Bots page's Men / Women slider); a man without gm_people
+bool:bot_is_woman(bot)
+{
+	return g_PeopleLib && people_get(bot, "woman") == 1
+}
+
 // A number from the name, so the bits of a card that were rolled stay the same
 model_hash(bot)
 {
@@ -20775,12 +20794,12 @@ model_card_line(bot, out[], len)
 	// (a friend made after a real player: no made-up life, which would read as facts about that
 	// person; the card says it's a fictional character instead)
 	if (fictional_bot(bot))
-		add(out, len, " ^xC2;^xB7; fictional character, personality only")
+		add(out, len, fmt(" ^xC2;^xB7; fictional character, personality only%s", bot_is_woman(bot) ? ", woman" : ""))
 	else
 	{
 		new age, city[24], job[32]
 		persona(bot, age, city, charsmax(city), job, charsmax(job))
-		add(out, len, fmt(" ^xC2;^xB7; %d, %s, %s", age, city, job))
+		add(out, len, fmt(" ^xC2;^xB7; %d, %s, %s%s", age, city, job, bot_is_woman(bot) ? ", woman" : ""))
 	}
 	// (fmt 9) and the habit that shows when it talks ("blames lag for every death")
 	if (model_fmt() >= 9)

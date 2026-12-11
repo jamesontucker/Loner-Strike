@@ -1,0 +1,32 @@
+A BOT TALKS ON VOICE CHAT: 3 steps (about 5 minutes). Close the game first.
+
+1. INSTALL. On the Mac, Counter-Strike 1.6, paste in Terminal:
+
+ditto ~/Desktop/loner-voices/in-game-test/files "$HOME/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Program Files (x86)/Steam/steamapps/common/Half-Life/cstrike"
+
+   (Condition Zero: the same line, ending in czero. Don't drag the folder in Finder: "Replace" would
+   delete your addons.)
+   (Windows PC: copy this in-game-test folder to its Desktop, then in Command Prompt:
+   xcopy /E /I /Y "%USERPROFILE%\Desktop\in-game-test\files" "C:\Program Files (x86)\Steam\steamapps\common\Half-Life\cstrike" )
+
+2. PLAY. Start any map with bots from Play, join a team, wait until you're alive. In the console:
+
+ls_say_voice any dad1
+
+   You should HEAR "yeah, my bad, I thought you were still B", and SEE the bot's name with the
+   speaker icon, as when a player talks. Then try:  woman1   dad2   guy1   guy2
+   It also works for one bot by name:  ls_say_voice Colt guy2
+
+3. TELL US which of these it was:
+   a) Voice and icon: it works.
+   b) Icon but no voice: try   ls_say_voice any dad1_r   (the same clip, labeled another way)
+   c) Neither, and the console says "heard by 1" or more: the game ignores it. Try dad1_r too.
+      Also check you hear voice at all:  voice_enable 1
+   d) "no bot anyone here can hear": type   ls_voice_any 1   and try again.
+   e) "Unknown command": the plugin didn't load. Type   amxx plugins   and send what it says.
+
+   If b and c both stay silent, the plan B is that Loner-Strike plays the sound itself (no icon).
+
+TAKE IT OUT (Mac, 1.6):
+
+cd "$HOME/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Program Files (x86)/Steam/steamapps/common/Half-Life/cstrike/addons/amxmodx" && rm -r configs/plugins-voicetest.ini plugins/ls_voicetest.amxx data/ls_voicetest

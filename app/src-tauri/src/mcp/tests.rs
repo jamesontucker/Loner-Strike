@@ -1452,6 +1452,23 @@ fn routes_new_in_1_2_0() {
     }
     assert_eq!(policy("POST", "/api/smartchat/set", &json!({"model": "no-such-model"})), Policy::Change, "the route refuses it itself");
     assert!(matches!(policy("POST", "/api/smartchat/download", &none), Policy::Ask(_)));
+    // bot voices: reading and switching are plain; live lines without the model, any download and
+    // removing the model ask
+    assert_eq!(policy("GET", "/api/botvoice", &none), Policy::Read);
+    for b in [json!({"on": false}), json!({"on": true}), json!({"device": "cpu"}), json!({"live": false})] {
+        assert_eq!(policy("POST", "/api/botvoice/set", &b), Policy::Change, "{b}");
+    }
+    let live = policy("POST", "/api/botvoice/set", &json!({"live": true}));
+    if crate::botvoice::live::model_here() {
+        assert_eq!(live, Policy::Change);
+    } else {
+        assert!(matches!(&live, Policy::Ask(q) if q.contains("download the bot voice model")), "{live:?}");
+    }
+    for what in ["pack", "model"] {
+        assert!(matches!(policy("POST", "/api/botvoice/download", &json!({"what": what})), Policy::Ask(q) if q.contains(what)), "{what}");
+    }
+    assert!(matches!(policy("POST", "/api/botvoice/remove", &none), Policy::Ask(q) if q.contains("remove the bot voice model")));
+    assert!(routes::area_of("/api/botvoice").contains("invented voices"));
     // the words agents read
     assert!(routes::area_of("/api/smartchat").contains("AI Conversation"));
     assert!(!routes::area_of("/api/smartchat").contains("smarter"));

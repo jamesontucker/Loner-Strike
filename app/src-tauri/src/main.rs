@@ -5,6 +5,7 @@
 mod admins;
 mod app_api;
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
+mod botvoice; // 2.0.0: bots talk on the game's voice chat in invented voices (the pack, live lines)
 mod botmemory; // 2.0.0: what bots remember about you (memory step 1)
 mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
@@ -199,6 +200,7 @@ fn main() {
             career::crash::app_started();
             // where the fixed Ham Sandwich is, for putting it back before Play and local starts
             if let Some(res) = tauri::Manager::path(app).resolve("catalog", tauri::path::BaseDirectory::Resource).ok().and_then(|p| p.parent().map(std::path::Path::to_path_buf)) {
+                botvoice::pack::init(res.clone());
                 hamguard::init(res);
             }
             // a clip the app was quit in the middle of making: the game's settings put back
@@ -206,6 +208,8 @@ fn main() {
             // AI Conversation's llama-server: only while it's on and a game is hosted here
             smartchat::watch(state.clone());
             orders::watch(state.clone());
+            // bot voices: the pack into hosted games, and live lines' ls-tts while it's wanted
+            botvoice::live::watch(state.clone());
             // Play voice: the host's microphone, only while it's on and the game hosts a map
             playvoice::watch(state.clone());
             // the overlay, asked for from inside the game (say /overlay, or a key bound to ls_overlay)
@@ -309,6 +313,7 @@ fn main() {
             if let tauri::RunEvent::Exit = event {
                 smartchat::shutdown(&state_at_exit);
                 orders::shutdown(&state_at_exit);
+                botvoice::live::shutdown(&state_at_exit);
                 playvoice::stop_all();
                 // except the ones set to keep running (each server's own setting)
                 servers::stop_on_exit();

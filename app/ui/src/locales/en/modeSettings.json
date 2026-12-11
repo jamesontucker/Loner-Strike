@@ -191,6 +191,16 @@
       "4": "Exaggerated"
     }
   },
+  "gm_women": {
+    "name": "Men and women",
+    "options": {
+      "0": "All men",
+      "1": "Mostly men",
+      "2": "Some women",
+      "3": "Half and half",
+      "4": "All women"
+    }
+  },
   "gm_hb_hold": {
     "name": "Bots hold angles",
     "options": {

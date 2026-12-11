@@ -40,3 +40,7 @@ app/src-tauri/resources/linux/ls-intent/ls-intent.sha256
 app/src-tauri/resources/linux/*/*.gz
 # ls-intent-vk for the Linux app, built by scripts/build-voice-agent.sh
 build/linux-vk/
+# ls-tts and ls-tts-vk for the Linux app, built by scripts/build-tts-agent.sh
+build/linux-tts/
+# ls-tts's own build (qwentts.cpp is fetched into its target folder)
+app/tts-agent/target/

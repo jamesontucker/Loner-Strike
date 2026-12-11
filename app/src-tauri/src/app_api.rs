@@ -67,6 +67,18 @@ pub struct Settings {
     pub orders_size: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub orders_ms: Option<u32>,
+    /// bot voices (botvoice/): bots say lines on the game's voice chat in voices of their own (None: on)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bot_voices: Option<bool>,
+    /// live lines: the voice model on this computer makes lines the voice pack doesn't have
+    #[serde(default)]
+    pub bot_voices_live: bool,
+    /// where the voice model runs: None (the graphics card when there is one) or "cpu"
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bot_voices_device: Option<String>,
+    /// how long a live line took here, as measured (ms), by where it ran ("gpu", "cpu")
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub bot_voices_ms: std::collections::BTreeMap<String, u32>,
     /// AI agents (MCP, mcp/): coding agents may use Tools over 127.0.0.1 with this run's token
     #[serde(default)]
     pub mcp: bool,
@@ -1100,6 +1112,7 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
         let mut failed = Vec::new();
         crate::smartchat::shutdown(&st);
         crate::orders::shutdown(&st);
+        crate::botvoice::live::shutdown(&st);
         if let Some(g) = st.game() {
             g.sharing.stop();
         }

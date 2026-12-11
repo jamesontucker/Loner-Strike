@@ -6,13 +6,15 @@
 ; can install into a folder of their own (D:\Games), and %LOCALAPPDATA%\Loner-Strike also
 ; holds the dedicated servers (Servers\), which an uninstall keeps.
 
-; The helpers that run beside the app (voice commands, playit's agent) keep running when it
+; The helpers that run beside the app (voice commands, bot voices, playit's agent) keep running when it
 ; quits for an update, and a running program can't be replaced: they're stopped first, on
 ; updates and uninstalls alike. (They start again with the server, or when turned on.)
 !macro LS_STOP_HELPERS
   nsExec::Exec 'taskkill /F /T /IM ls-voice.exe'
   Pop $0
   nsExec::Exec 'taskkill /F /T /IM ls-intent.exe'
+  Pop $0
+  nsExec::Exec 'taskkill /F /T /IM ls-tts.exe'
   Pop $0
   nsExec::Exec 'taskkill /F /T /IM playitd.exe'
   Pop $0

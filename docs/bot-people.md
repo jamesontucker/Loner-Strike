@@ -35,6 +35,13 @@ Ten axes, small integers, from a stable seed (the bot's name; a regular keeps th
 | role | 0 regular, 1 drifter, 2 admin-wannabe, 3 clan member, 4 afk-er |
 | hobby | two of: wc3, wow, halo, school, work, cars, music, lan, cz, source, awp, sleep, food, girlfriend, footy, metal |
 
+Plus a man or a woman: not rolled with the rest but from the name's own number against the
+Bots page's Men / Women slider (`gm_women`, the percent who are women, 10 by default), so a bot is
+the same every game and moving the slider only ever makes more of them women. A name that says
+who someone is (people.ini `[names]`: Dave, Queen) keeps that; someone into "girlfriend" is a
+man. Lines only one of them would say carry `sex=man` or `sex=woman`. Her voice follows, and
+AI Conversation is told.
+
 Plus a playstyle (rusher, roamer, lurker, careful, camper, awper, knifer, nader, ninja,
 objective, weirdgun) that gm_humanbots and the bot profiles act on.
 
@@ -65,6 +72,7 @@ conditions are space-separated:
 - `*` anyone; old personality letters (`ts`) still work: "has one of these"
 - `axis=value`, `axis>=n`, `axis<=n` (`ego=2`, `temper>=1`, `age=kid`, `region=br`)
 - `arch=awper`, `style=rusher`, `hobby=wow`
+- `sex=man`, `sex=woman` (lines only one of them would say: "wife's asleep")
 - facts about now: `kd>=1.5`, `deaths>=3` (in a row), `kills>=3`, `phase=dead|freeze|live|end`,
   `alive<=1`, `human` (the other one is a person), `latenight`
 - the relationship with the other one: `rel>=2`, `rel<=-2`, `fam>=3` (sessions together),
@@ -136,6 +144,24 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
   writes `all|<unix>` or `bot|<name>|<unix>`; gm_people forgets everything from before then at map
   start and before writing memories.txt). App routes: `GET /api/botmemory`, `POST
   /api/botmemory/clear {bot?}` (MCP: asks). The "What bots remember" page is step A2.
+
+## Voices (2.0)
+
+- gm_botvoice: every bot gets one voice for good, by its name and who gm_people says it is (a man or a
+  woman, its age, where it's from); no two bots on a server share one (`assigned.ini`, `retired.ini`).
+  Every voice is invented: Qwen3-TTS voice design from a plain written description, blended and baked
+  (experiments/bot-voice/cast), never a copy of a real person.
+- The voice pack (`addons/amxmodx/data/gm_botvoice`): `voices.ini`, `lines.ini`, `<voice>/<line>.lsv` (the
+  made-ahead lines as the game's own voice packets), `<voice>/voice.spk` (the fingerprint), `voice.txt`
+  (its calm pitch), `preview/`. The app downloads it once (botvoice/pack.rs, checked by sha256) and puts
+  it into each game hosted on the computer before its bots talk; `gm_botvoice_reload` re-reads it.
+- A line bot chat would type that the pack has ("nice one", "one B") is said on the mic instead
+  (`gm_botvoice_p`, `gm_botvoice_replace`). One it doesn't have can be made live (opt in, the app's AI &
+  voice tab): ls-tts (app/tts-agent) runs Qwen3-TTS 1.7B CustomVoice on the player's own computer with
+  the bot's fingerprint, a mood from the line's words and the made-ahead lines' quick pace; only chat
+  bot chat already wrote (and filtered). The app measures a line's time once per place (card or
+  processor) and tells the games `gm_botvoice_live` only where it's quick enough
+  (`gm_botvoice_live_wait`, 2.5-4 s); a line not ready in time is typed.
 
 ## Stages
 

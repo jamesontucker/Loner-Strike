@@ -546,6 +546,8 @@ code, pre, .mono, .address, .err-text, .copyable, .load-error p, .console, input
 .slider-row label { font-weight: 700; }
 .slider-row output { font: 400 24px/1 var(--stencil); color: var(--signal); }
 .slider-row.wide-out { grid-template-columns: auto minmax(160px, 320px) 56px 1fr; }
+/* no big number: the words beside it say the value (Men and women: "90% men, 10% women") */
+.slider-row.no-out { grid-template-columns: auto minmax(200px, 360px) 1fr; }
 /* the buttons (or the note saying they need a game) under the slider: a line of their own, not
    squeezed into the label's column */
 .slider-row > .row, .slider-row > p { grid-column: 1 / -1; margin: 0; }
@@ -742,6 +744,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   .slider-row { grid-template-columns: auto 1fr 40px; }
   .slider-row .row { grid-column: 1 / -1; }
   .slider-row.wide-out { grid-template-columns: auto 1fr 56px; }
+  .slider-row.no-out { grid-template-columns: auto 1fr; }
   /* the status beside a slider ("6 of 8 playing") takes its own line: in the first column it widened
      the label column and squeezed the slider to a dot in longer languages (Malay, Kazakh) */
   .slider-row > .muted { grid-column: 1 / -1; }

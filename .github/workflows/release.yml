@@ -68,6 +68,22 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      # ls-tts for the Linux app (bot voices' live lines: Qwen3-TTS through qwentts.cpp), the processor
+      # build and the graphics card one (Vulkan), the same way
+      - name: Build ls-tts (Linux x86_64, in Docker)
+        run: ./scripts/build-tts-agent.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ls-tts-linux
+          path: |
+            build/linux-tts/ls-tts
+            build/linux-tts/ls-tts.sha256
+            build/linux-tts/ls-tts-vk
+            build/linux-tts/ls-tts-vk.sha256
+          if-no-files-found: error
+          retention-days: 7
+
   build:
     needs: server-agent
     strategy:
@@ -80,13 +96,13 @@ jobs:
             extra_bins: ',"binaries/7zz"'
           - platform: windows-latest
             args: ""
-            # the order model's graphics card build (ls-intent with Vulkan)
-            extra_bins: ',"binaries/ls-intent-vk"'
+            # the graphics card builds (Vulkan): the order model's (ls-intent) and bot voices' (ls-tts)
+            extra_bins: ',"binaries/ls-intent-vk","binaries/ls-tts-vk"'
           # the oldest Ubuntu runner: the AppImage runs on systems at least this new (glibc 2.35)
           - platform: ubuntu-22.04
             args: ""
-            # the order model's graphics card build (ls-intent with Vulkan)
-            extra_bins: ',"binaries/ls-intent-vk"'
+            # the graphics card builds (Vulkan): the order model's (ls-intent) and bot voices' (ls-tts)
+            extra_bins: ',"binaries/ls-intent-vk","binaries/ls-tts-vk"'
     runs-on: ${{ matrix.platform }}
 
     steps:
@@ -159,6 +175,12 @@ jobs:
           name: ls-intent-vk-linux
           path: build/linux-vk
 
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: matrix.platform == 'ubuntu-22.04'
+        with:
+          name: ls-tts-linux
+          path: build/linux-tts
+
       - name: Check ls-voice and ls-intent (Linux)
         shell: bash
         run: |
@@ -229,6 +251,12 @@ jobs:
           ( cd build/linux-vk && sha256sum -c ls-intent-vk.sha256 )
           cp build/linux-vk/ls-intent-vk "$B/ls-intent-vk-x86_64-unknown-linux-gnu"
           chmod +x "$B/ls-intent-vk-x86_64-unknown-linux-gnu"
+          # (bot voices' live lines: ls-tts and its graphics card build, checked against their sha256)
+          ( cd build/linux-tts && sha256sum -c ls-tts.sha256 && sha256sum -c ls-tts-vk.sha256 )
+          for p in ls-tts ls-tts-vk; do
+            cp "build/linux-tts/$p" "$B/$p-x86_64-unknown-linux-gnu"
+            chmod +x "$B/$p-x86_64-unknown-linux-gnu"
+          done
 
       - name: Get playit's agent (Windows)
         if: matrix.platform == 'windows-latest'
@@ -244,17 +272,19 @@ jobs:
       # Whisper and Opus are built into it (cmake). GGML_NATIVE=OFF: ggml is built for a fixed
       # baseline (AVX2 on x86), not for whatever CPU the build machine happens to have, which
       # would crash on players' older ones
-      - name: Build ls-voice and ls-intent (Mac)
+      # ls-tts (app/tts-agent): bot voices' live lines (Qwen3-TTS through qwentts.cpp, fetched by git at
+      # pinned commits), with Metal on a Mac like ls-intent
+      - name: Build ls-voice, ls-intent and ls-tts (Mac)
         if: matrix.platform == 'macos-latest'
         env:
           GGML_NATIVE: "OFF"
         run: |
           B="$GITHUB_WORKSPACE/app/src-tauri/binaries"
           mkdir -p "$B"
-          for p in voice intent; do
+          for p in voice intent tts; do
             cd "$GITHUB_WORKSPACE/app/$p-agent"
-            # (ls-intent puts the order model on a Mac's graphics with Metal: --gpu, the processor if that fails)
-            F=""; [ "$p" = intent ] && F="--features metal"
+            # (ls-intent and ls-tts use a Mac's graphics with Metal, the processor if that fails)
+            F=""; [ "$p" != voice ] && F="--features metal"
             cargo build --release --locked --target aarch64-apple-darwin $F
             cargo build --release --locked --target x86_64-apple-darwin $F
             cp target/aarch64-apple-darwin/release/ls-$p "$B/ls-$p-aarch64-apple-darwin"
@@ -297,6 +327,8 @@ jobs:
           # ~0.4 s. Set here they're used as given; llama-cpp-sys gets /O2 by itself.)
           ( cd app/voice-agent && CMAKE_C_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" cargo build --release --locked && cp target/release/ls-voice.exe ../src-tauri/binaries/ls-voice-x86_64-pc-windows-msvc.exe )
           ( cd app/intent-agent && cargo build --release --locked && cp target/release/ls-intent.exe ../src-tauri/binaries/ls-intent-x86_64-pc-windows-msvc.exe )
+          # (bot voices' live lines on the processor; its build.rs gives MSVC /O2 itself)
+          ( cd app/tts-agent && cargo build --release --locked && cp target/release/ls-tts.exe ../src-tauri/binaries/ls-tts-x86_64-pc-windows-msvc.exe )
 
       # The order model on the graphics card: a second ls-intent with Vulkan (the app picks it where Vulkan's
       # loader, vulkan-1.dll, comes with the card's driver, and falls back to the processor one). Built with
@@ -328,12 +360,33 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "ls-intent with Vulkan didn't build" }
           Copy-Item "$env:RUNNER_TEMP\ivk\release\ls-intent.exe" ..\src-tauri\binaries\ls-intent-vk-x86_64-pc-windows-msvc.exe
 
+      # Bot voices' live lines on the graphics card: ls-tts with Vulkan, the same way (Ninja in the MSVC
+      # environment, a short target directory)
+      - name: Build ls-tts with Vulkan (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          GGML_NATIVE: "OFF"
+          CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded"
+          RUSTFLAGS: "-C target-feature=+crt-static"
+          CMAKE_GENERATOR: "Ninja"
+        run: |
+          $tools = "$env:RUNNER_TEMP\ninja"
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && set" | ForEach-Object { if ($_ -match "^([^=]+)=(.*)$") { Set-Item -Path "env:$($matches[1])" -Value $matches[2] } }
+          $env:PATH = "$tools;" + $env:PATH
+          Set-Location app/tts-agent
+          $env:CARGO_TARGET_DIR = "$env:RUNNER_TEMP\tvk"
+          cargo build --release --locked --features vulkan
+          if ($LASTEXITCODE -ne 0) { throw "ls-tts with Vulkan didn't build" }
+          Copy-Item "$env:RUNNER_TEMP\tvk\release\ls-tts.exe" ..\src-tauri\binaries\ls-tts-vk-x86_64-pc-windows-msvc.exe
+
       - name: Check ls-voice and ls-intent need no Visual C++ runtime (Windows)
         if: matrix.platform == 'windows-latest'
         shell: pwsh
         run: |
           $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
-          foreach ($p in "voice", "intent", "intent-vk") {
+          foreach ($p in "voice", "intent", "intent-vk", "tts", "tts-vk") {
             $deps = & $dumpbin /dependents "app\src-tauri\binaries\ls-$p-x86_64-pc-windows-msvc.exe" | Out-String
             Write-Output $deps
             if ($deps -match "(?i)msvcp|vcruntime|vcomp") { throw "ls-$p needs the Visual C++ runtime" }
@@ -382,7 +435,7 @@ jobs:
           tauriScript: npx --yes @tauri-apps/cli@2.12.4
           # playitd goes next to the app's own program (and is signed with it on a Mac)
           args: >-
-            ${{ matrix.args }} --config '{"bundle":{"externalBin":["binaries/playitd","binaries/ls-voice","binaries/ls-intent"${{ matrix.extra_bins }}]}}'
+            ${{ matrix.args }} --config '{"bundle":{"externalBin":["binaries/playitd","binaries/ls-voice","binaries/ls-intent","binaries/ls-tts"${{ matrix.extra_bins }}]}}'
           tagName: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
           releaseName: "Loner-Strike ${{ github.ref_name }}"
           releaseBody: ${{ steps.notes.outputs.body }}
