@@ -195,8 +195,10 @@ aim, reflexes, nerve, teamwork), how new clans are made up the ladder (plus a po
 2004 on Normal, half on Gentle, one and a half on Steep), and weekly growth (after each of your match
 nights every starter of the other clans in your league may gain a point: 15/30/45%). The World
 Finals' six clans are made around 74-86 moved by the setting (Gentle -7, Steep +3, no year term). On
-Gentle, the other clans' bot skill above 82 counts half (profile skill 100 plays as 91), so a rival
-never reaches the full pro end on its profile; yours are left as they are. Changing it changes what
+Gentle, the other clans' bot skill in the brain (the profile plus what gm_people's skill trait adds
+at tonight's gm_personality) above 82 counts half, the profile lowered to match, so no rival plays at
+95+ (the full pro end) personality and all; yours and a trialist are left as they are. Career only
+(BotProfile_Career.db): Quick play's styles (gm_botstyle's profiles) keep their full skill. Changing it changes what
 comes next, never what's done. Kept in career extra "rivalSkill" (it was "rivals", the key rivalry.rs
 uses: older saves are read from there, or from the journal's last League change).
 

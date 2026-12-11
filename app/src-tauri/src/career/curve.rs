@@ -13,8 +13,10 @@
 //!   8/6 in a short season, so a season's growth is the same).
 //! - **At the World Finals**: the six world clans are made around their own level, moved by the
 //!   setting (Gentle -7, Steep +3) but not by the years: the world's best are as good in any year.
-//! - **Gentle's soft top**: on Gentle, a rival's bot skill above 82 counts half (100 plays as 91),
-//!   so a rival never quite reaches the full pro end of the bots. Yours play as they are.
+//! - **Gentle's soft top**: on Gentle, a rival bot's skill in the brain (its profile plus what its
+//!   personality adds) above 82 counts half (100 plays as 91), so no rival reaches the full pro
+//!   end (95). Career nights only (BotProfile_Career.db); yours play as they are, and Quick play's
+//!   styles (gm_botstyle's profiles) never go through it.
 //! - Changing it mid-career changes what comes next, never what's done.
 
 use super::save::Career;
@@ -124,17 +126,52 @@ pub fn worlds_shift(c: &Career) -> i32 {
     }
 }
 
-/// Where Gentle's soft top starts: a bot skill above it counts half. Low in the 82-88 range, as the
-/// bot's personality can add up to 15 more in the brain (gm_people's skill trait at gm_personality 100)
+/// Where Gentle's soft top starts: a bot's skill in the brain (after its personality) above it
+/// counts half, so the very best play at 91, under the full pro end (95, LsHumanPro).
 pub const GENTLE_KNEE: u8 = 82;
 
-/// A bot's skill tonight (night.rs profile_skill) with Gentle's soft top on the other clans: the
-/// part above GENTLE_KNEE halved, so 100 plays as 91. Normal and Steep, and your own clan, as they are.
-pub fn soft_top(c: &Career, clan: &str, skill: u8) -> u8 {
-    if setting(c) != "gentle" || clan == c.clan.id || skill <= GENTLE_KNEE {
+/// The brain's weight for a bot's personality at gm_personality (cs_bot_ls.cpp LsPersonWeight):
+/// 0.6 at 100, at most 0.9
+fn person_weight(personality: u32) -> f32 {
+    let p = personality as f32 / 100.0;
+    (0.6 * p + if p > 1.0 { -0.3 * (p - 1.0) } else { 0.0 }).clamp(0.0, 0.9)
+}
+
+/// What a bot's personality adds to its skill in the brain (cs_bot_ls.cpp LsSkill), in skill
+/// points: gm_people's skill trait, which a Career player gets from the aim in [people]
+/// (gm_people.sma align_skill: newbie under 50, average under 65, good under 78, else pro).
+/// At gm_personality 100: -15, -5, +5, +15.
+pub fn personality_add(aim: u8, personality: u32) -> f32 {
+    let t = match aim {
+        0..=49 => 0.0,
+        50..=64 => 1.0,
+        65..=77 => 2.0,
+        _ => 3.0,
+    };
+    100.0 * 0.5 * person_weight(personality) * (t / 3.0 - 0.5)
+}
+
+/// A bot's profile skill tonight (night.rs profile_skill) with Gentle's soft top on the other
+/// clans: its skill in the brain (the profile plus `add`, its personality: personality_add) above
+/// GENTLE_KNEE counts half, and the profile is lowered to give that. So no rival on Gentle plays
+/// at 95 or more in the brain (the full pro end), personality and all. Career only (night.rs
+/// profile_db, BotProfile_Career.db); Normal and Steep, your own clan and a trialist as they are.
+pub fn soft_top(c: &Career, clan: &str, skill: u8, add: f32) -> u8 {
+    if setting(c) != "gentle" || clan == c.clan.id || clan == super::tryouts::TRIAL {
         return skill;
     }
-    GENTLE_KNEE + (skill - GENTLE_KNEE + 1) / 2
+    let knee = GENTLE_KNEE as f32;
+    let brain = (skill as f32 + add).clamp(0.0, 100.0);
+    if brain <= knee {
+        return skill;
+    }
+    let soft = knee + (brain - knee) / 2.0;
+    ((soft - add).round().clamp(0.0, 100.0) as u8).min(skill)
+}
+
+/// The skill the brain plays a profile at (LsSkill: the profile plus the personality, 0-100)
+pub fn brain_skill(profile: u8, add: f32) -> f32 {
+    (profile as f32 + add).clamp(0.0, 100.0)
 }
 
 fn roll(c: &Career, key: &str) -> u32 {
@@ -278,26 +315,74 @@ mod tests {
     fn gentle_softens_the_very_top_of_the_other_clans() {
         let mut c = super::super::new_career("c-1", "cstrike", 1);
         let me = c.clan.id.clone();
+        let pro = personality_add(90, 100);
+        assert_eq!((pro, personality_add(40, 100), personality_add(70, 100)), (15.0, -15.0, 5.0));
+        assert_eq!(personality_add(90, 0), 0.0);
+        assert!((personality_add(90, 200) - 22.5).abs() < 0.01, "at most 0.9 weight");
         for s in ["normal", "steep"] {
             set(&mut c, s).unwrap();
-            assert_eq!(soft_top(&c, "ns", 100), 100, "{s} as it is");
+            assert_eq!(soft_top(&c, "ns", 100, pro), 100, "{s} as it is");
         }
         set(&mut c, "gentle").unwrap();
-        assert_eq!(soft_top(&c, "ns", 100), 91, "100 plays as 91");
-        assert_eq!(soft_top(&c, "ns", 95), 89);
-        assert_eq!(soft_top(&c, "ns", 83), 83);
-        assert_eq!((soft_top(&c, "ns", GENTLE_KNEE), soft_top(&c, "ns", 60)), (GENTLE_KNEE, 60), "below the knee as it is");
-        assert_eq!(soft_top(&c, &me, 100), 100, "yours play as they are");
-        // (it never goes down as the skill goes up)
-        assert!((0..=100u8).all(|k| k == 0 || soft_top(&c, "ns", k) >= soft_top(&c, "ns", k - 1)));
+        // (no personality: 100 plays as 91; with a pro's +15, the profile drops so it plays at 91 too)
+        assert_eq!(soft_top(&c, "ns", 100, 0.0), 91);
+        assert_eq!(soft_top(&c, "ns", 100, pro), 76);
+        assert!((brain_skill(soft_top(&c, "ns", 100, pro), pro) - 91.0).abs() < 0.01);
+        assert_eq!((soft_top(&c, "ns", 67, pro), soft_top(&c, "ns", 60, 0.0)), (67, 60), "at or below the knee in the brain: as it is");
+        assert_eq!(soft_top(&c, &me, 100, pro), 100, "yours play as they are");
+        assert_eq!(soft_top(&c, super::super::tryouts::TRIAL, 100, pro), 100, "a trialist plays for you");
+        // never above 91.5 in the brain, never raised, and it never goes down as the profile goes up
+        for personality in [0, 50, 100, 150, 200] {
+            for aim in [40u8, 60, 70, 90] {
+                let add = personality_add(aim, personality);
+                for k in 0..=100u8 {
+                    let got = soft_top(&c, "ns", k, add);
+                    assert!(got <= k && brain_skill(got, add) < 92.0, "{personality} {aim} {k}");
+                    assert!(k == 0 || got >= soft_top(&c, "ns", k - 1, add));
+                }
+            }
+        }
+    }
+
+    /// The cap is Career's alone: Quick play's styles (gm_botstyle's BotProfile_<style>.db, made by
+    /// setup/botprofile.rs) keep their full skill on every Rival skill setting, and soft_top is
+    /// only used for BotProfile_Career.db (night.rs profile_db)
+    #[test]
+    fn quick_play_styles_keep_their_full_skill() {
+        use crate::setup::botprofile::{builtin_styles, generate, reshape, Flavour};
+        let top = |style: &str| -> i64 {
+            let st = builtin_styles().into_iter().find(|s| s.name == style).unwrap();
+            reshape(&generate(), &st, Flavour::Team, 1).lines().filter_map(|l| l.trim().strip_prefix("Skill = ").and_then(|v| v.trim().parse().ok())).max().unwrap()
+        };
+        // (Gods at 100, the others up to the roster's Ace, 95: past Gentle's 91 either way)
+        assert_eq!(top("Gods"), 100);
+        for style in ["LockedIn", "Matchmaking", "Hackers", "Veterans", "Pub"] {
+            assert!(top(style) >= 95, "{style}: {}", top(style));
+        }
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let mut uses = Vec::new();
+        let mut dirs = vec![src.clone()];
+        while let Some(d) = dirs.pop() {
+            for e in std::fs::read_dir(&d).unwrap().flatten() {
+                let p = e.path();
+                if p.is_dir() {
+                    dirs.push(p);
+                } else if p.extension().is_some_and(|x| x == "rs") && std::fs::read_to_string(&p).unwrap_or_default().contains("curve::soft_top(") {
+                    uses.push(p.strip_prefix(&src).unwrap().to_string_lossy().replace('\\', "/"));
+                }
+            }
+        }
+        assert_eq!(uses, ["career/night.rs"], "only the Career profile");
+        assert_eq!(super::super::night::PROFILE, "BotProfile_Career.db");
     }
 
     /// Bot skill shares at the pro end (CAREER-PLAN.md 9.4b, tactics-research/YARDSTICK.md): the
     /// other clans of a division (or the World Finals) over many careers. Without `shift`, the old
     /// World Finals: Normal's level whatever the setting. Without `knee`, no soft top.
-    /// Returns (mean, share 85+, share 95+, share 95+ with the bot's personality at gm_personality 100).
-    fn pro_end(setting: &str, at: &str, year: u32, shift: bool, knee: bool, careers: usize) -> (f32, f32, f32, f32) {
-        let (mut n, mut sum, mut top, mut pro, mut pro_p) = (0f32, 0f32, 0f32, 0f32, 0f32);
+    /// Returns (mean profile, share 95+ on the profile, share 85+ in the brain, share 95+ in the
+    /// brain), the brain's skill being the profile plus the personality at `personality`.
+    fn pro_end(setting: &str, at: &str, year: u32, shift: bool, knee: bool, personality: u32, careers: usize) -> (f32, f32, f32, f32) {
+        let (mut n, mut sum, mut pro, mut top_b, mut pro_b) = (0f32, 0f32, 0f32, 0f32, 0f32);
         for i in 0..careers {
             let mut c = super::super::new_career(&format!("c-dist{i}"), "cstrike", 1);
             set(&mut c, if !shift && at == "worlds" { "normal" } else { setting }).unwrap();
@@ -306,47 +391,46 @@ mod tests {
             set(&mut c, setting).unwrap();
             for p in c.players.iter().filter(|p| clans.contains(&p.clan)) {
                 let raw = super::super::night::profile_skill(p);
-                let k = if knee { soft_top(&c, &p.clan, raw) } else { raw } as f32;
-                // (gm_people's skill trait from aim, gm_people.sma align_skill; +-0.15 in the brain's LsSkill)
-                let trait_add = match p.stats.aim {
-                    0..=49 => -15.0,
-                    50..=64 => -5.0,
-                    65..=77 => 5.0,
-                    _ => 15.0,
-                };
+                let add = personality_add(p.stats.aim, personality);
+                let k = if knee { soft_top(&c, &p.clan, raw, add) } else { raw };
+                let b = brain_skill(k, add);
                 n += 1.0;
-                sum += k;
-                top += (k >= 85.0) as u8 as f32;
-                pro += (k >= 95.0) as u8 as f32;
-                pro_p += ((k + trait_add).min(100.0) >= 95.0) as u8 as f32;
+                sum += k as f32;
+                pro += (k >= 95) as u8 as f32;
+                top_b += (b >= 85.0) as u8 as f32;
+                pro_b += (b >= 95.0) as u8 as f32;
             }
         }
-        (sum / n, top / n, pro / n, pro_p / n)
+        (sum / n, pro / n, top_b / n, pro_b / n)
     }
 
     #[test]
     fn the_pro_end_per_setting() {
-        let n = 150;
-        let before = |s: &str, at: &str| pro_end(s, at, 2007, false, false, n);
-        let after = |s: &str, at: &str| pro_end(s, at, 2007, true, true, n);
+        let n = 120;
+        let before = |s: &str, at: &str| pro_end(s, at, 2007, false, false, 100, n);
+        let after = |s: &str, at: &str| pro_end(s, at, 2007, true, true, 100, n);
         // before: Gentle met the World Finals' full pros as Normal does, many more than at its own Invite
         let wn = before("normal", "worlds");
         assert_eq!(before("gentle", "worlds"), wn);
-        assert!(wn.2 > 0.25 && before("gentle", "invite").2 < 0.05, "{wn:?}");
+        assert!(wn.1 > 0.25 && wn.3 > 0.5 && before("gentle", "invite").1 < 0.05, "{wn:?}");
         // the shift alone: Gentle's World Finals about as tough as its Invite
-        let (ws, is) = (pro_end("gentle", "worlds", 2007, true, false, n), before("gentle", "invite"));
-        assert!(ws.0 < wn.0 - 5.0 && (ws.2 - is.2).abs() < 0.04, "{ws:?} {is:?}");
-        // and with the soft top, no rival on Gentle reaches the full pro end on the profile
-        for at in ["premier", "invite", "worlds"] {
-            assert_eq!(after("gentle", at).2, 0.0, "{at}");
-            assert!(after("gentle", at).1 <= before("gentle", at).1, "{at}");
+        let (ws, is) = (pro_end("gentle", "worlds", 2007, true, false, 100, n), before("gentle", "invite"));
+        assert!(ws.0 < wn.0 - 5.0 && (ws.1 - is.1).abs() < 0.04, "{ws:?} {is:?}");
+        // with the soft top: no rival on Gentle at the full pro end in the brain, personality and
+        // all, anywhere and at any personality setting
+        for personality in [0, 100, 200] {
+            for (at, year) in [("premier", 2007), ("invite", 2004), ("invite", 2007), ("worlds", 2007)] {
+                let a = pro_end("gentle", at, year, true, true, personality, n);
+                assert_eq!((a.1, a.3), (0.0, 0.0), "{at} {year} at {personality}");
+            }
         }
+        assert!(after("gentle", "invite").2 < before("gentle", "invite").2);
         // Normal as it was; Steep's World Finals tougher than Normal's
         for at in ["invite", "worlds"] {
             assert_eq!(after("normal", at), before("normal", at), "{at}");
         }
         assert_eq!(after("steep", "invite"), before("steep", "invite"));
-        assert!(after("steep", "worlds").2 > wn.2 + 0.1);
+        assert!(after("steep", "worlds").1 > wn.1 + 0.1);
     }
 
     /// The table for the merge note: cargo test career::curve::tests::pro_end_table -- --ignored --nocapture
@@ -354,13 +438,17 @@ mod tests {
     #[ignore]
     fn pro_end_table() {
         let n = 2000;
-        println!("mean / 85+ / 95+ / 95+ with personality (gm_personality 100)");
+        println!("mean profile / 95+ profile / 85+ in the brain / 95+ in the brain (profile + personality, gm_personality 100)");
         println!("| where | setting | before | World Finals shift only | after (shift + Gentle soft top) |");
         for (at, year) in [("premier", 2007), ("invite", 2004), ("invite", 2007), ("worlds", 2004), ("worlds", 2007)] {
             for s in SETTINGS {
-                let f = |x: (f32, f32, f32, f32)| format!("{:.0} / {:.0}% / {:.1}% / {:.0}%", x.0, x.1 * 100.0, x.2 * 100.0, x.3 * 100.0);
-                println!("| {at} {year} | {s} | {} | {} | {} |", f(pro_end(s, at, year, false, false, n)), f(pro_end(s, at, year, true, false, n)), f(pro_end(s, at, year, true, true, n)));
+                let f = |x: (f32, f32, f32, f32)| format!("{:.0} / {:.1}% / {:.0}% / {:.1}%", x.0, x.1 * 100.0, x.2 * 100.0, x.3 * 100.0);
+                println!("| {at} {year} | {s} | {} | {} | {} |", f(pro_end(s, at, year, false, false, 100, n)), f(pro_end(s, at, year, true, false, 100, n)), f(pro_end(s, at, year, true, true, 100, n)));
             }
+        }
+        for personality in [0, 200] {
+            let a = pro_end("gentle", "worlds", 2007, true, true, personality, n);
+            println!("gentle worlds 2007 at gm_personality {personality}: {:.0} / {:.1}% / {:.0}% / {:.1}%", a.0, a.1 * 100.0, a.2 * 100.0, a.3 * 100.0);
         }
     }
 
