@@ -679,5 +679,9 @@ and overviews/br_port.bmp/.txt.
   tower, both crane cabs, the lighthouse gallery and the customs house. Drop spots: 28 surface, 7 below (the 6 trench
   tops and the ship's deck by the companionway), 7 high (the flying bridge, both booms, the harbor office's roof, the
   first terrace's tall house, the fort's keep, the lighthouse gallery).
+- **Editor Checks** (`our_maps_pass`, now over br_port too, run on the PC): pass; br_port has notes only (1 hidden face,
+  101 off-grid stair sides, 29 texture seams). Its first run found 18 z-fights (the quays' ladders flush on world
+  walls): the ladders now stand 1 off. The overview is the Radar maker's own render (`headless_overview`, ls_lab's
+  test, added here too) plus `radar_marks.py`.
 - **Pending** (the bench was busy with other agents' servers and 4.4 GB free): the .lsv, `bot_nav_analyze`, the 20-bot
   sim; the user's hand edit and play check. Commands in the report / NEEDS-A-PERSON.md.
