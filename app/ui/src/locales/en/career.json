@@ -4413,5 +4413,151 @@
       "ignored": "{{name}} did his own thing on my calls ({{went}} of {{judged}}).",
       "rageQuit": "{{name}} rage quit on us twice in one season."
     }
+  },
+  "lockermem": {
+    "title": "From the Locker room",
+    "kind": {
+      "promise": "Promise",
+      "plan": "Plan",
+      "argument": "Argument",
+      "praise": "Praise",
+      "joke": "Joke",
+      "nickname": "Nickname",
+      "ask": "Ask"
+    },
+    "onMap": "{{text}} on {{map}}",
+    "typed": {
+      "promise": {
+        "hold": "You promised to hold {{what}}",
+        "drop": "You promised to drop them your {{gun}}",
+        "start": "You promised a start next match",
+        "win": "You said the clan wins this one",
+        "carry": "You promised to carry",
+        "entry": "You promised to entry",
+        "jerseys": "You promised jerseys",
+        "other": "You promised: “{{note}}”"
+      },
+      "plan": {
+        "plan": "You agreed on a plan: {{what}}",
+        "other": "You agreed on a plan: {{what}}"
+      },
+      "ask": {
+        "calm": "You asked them to slow down",
+        "push": "You asked them to play more aggressive",
+        "team": "You asked them to play with the team",
+        "better": "You asked them to fix their game",
+        "other": "You asked: “{{note}}”"
+      },
+      "argument": {
+        "other": "You argued: “{{note}}”"
+      },
+      "praise": {
+        "other": "You praised them: “{{note}}”"
+      },
+      "joke": {
+        "other": "You joked: “{{note}}”"
+      },
+      "nickname": {
+        "him": "You call them “{{what}}”",
+        "you": "They call you “{{what}}”",
+        "other": "A nickname: “{{what}}”"
+      }
+    },
+    "choice": {
+      "bench": {
+        "0": "You promised a start next match",
+        "1": "You told them to earn it"
+      },
+      "poach": {
+        "0": "You promised jerseys"
+      },
+      "afterLoss": {
+        "0": "You told them to slow down",
+        "1": "You told them to trade {{blamed}}"
+      },
+      "scrimWorst": {
+        "1": "You told them to fix it before Sunday"
+      },
+      "scrimStar": {
+        "0": "You called their scrim disgusting, the good way"
+      },
+      "rivalTaunt": {
+        "1": "You called their whole team bots"
+      },
+      "cheat": {
+        "0": "You stood by them when {{vs}} yelled cheater",
+        "1": "You asked if they cheat"
+      },
+      "strat": {
+        "0": "You agreed to use their secret spot"
+      },
+      "music": {
+        "0": "You played their warmup CD on vent"
+      },
+      "afterWin": {
+        "0": "You made the kid an honorary member"
+      },
+      "kid": {
+        "0": "You made the kid an honorary member"
+      },
+      "tired": {
+        "0": "You said the clan would win without them"
+      }
+    },
+    "state": {
+      "kept": "kept",
+      "broken": "broken",
+      "worked": "it worked",
+      "flopped": "it flopped",
+      "agreed": "agreed",
+      "refused": "said no",
+      "listened": "listened",
+      "ignored": "didn't listen",
+      "done": "done"
+    },
+    "held": "{{state}}: held it {{held}} of {{of}} rounds",
+    "irc": {
+      "kept": {
+        "hold": "u actually held {{what}}. {{held}} of {{of}} rounds. respect",
+        "drop": "ty for the {{what}} <3",
+        "start": "told u id start. felt good",
+        "win": "u said we win this one. we did",
+        "carry": "ok u carried. fine. FINE",
+        "entry": "nice entries tonight"
+      },
+      "broken": {
+        "hold": "\"ill hold {{what}}\" lol. {{held}} of {{of}} rounds",
+        "drop": "still waiting on that {{what}} btw",
+        "start": "so much for starting me",
+        "win": "\"we win this one\" huh",
+        "carry": "carry where exactly",
+        "entry": "thought u were going in first?"
+      },
+      "worked": {
+        "plan": "{{what}} worked like we said"
+      },
+      "flopped": {
+        "plan": "{{what}} on {{map}}... never again"
+      },
+      "listened": {
+        "ask": "did what u asked. happy?"
+      },
+      "ignored": {
+        "ask": "ok i didnt listen. sue me"
+      }
+    },
+    "remembered": "{{name}} will remember that.",
+    "forgetOne": "Forget this",
+    "forgetBot": "Forget what {{name}} remembers from here",
+    "forgetting": "Forgetting…",
+    "forgot": "Forgotten.",
+    "settingsTitle": "Locker room memory",
+    "settingsText": "Bots remember promises, plans, asks and arguments from the Locker room, bring them up in matches and say how they went. Bad ones fade faster. It all stays on this computer.",
+    "count_one": "{{count}} thing remembered",
+    "count_other": "{{count}} things remembered",
+    "none": "Nothing remembered yet.",
+    "clearAll": "Clear all",
+    "clearAsk": "Clear everything the bots remember from the Locker room? This can't be undone.",
+    "clearOk": "Clear all"
   }
 }

@@ -7,7 +7,7 @@ import { hasText, tr, useT } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
 import { hash } from "./art";
 import { Portrait } from "./models";
-import { clockOf, formWord, gk, memoryText, Mood, nickOf, slug } from "./parts";
+import { clockOf, formWord, gk, memoryText, Mood, nickOf, slug, talkedState, talkedText } from "./parts";
 import { CHOICES, eventKey, failed, type Career as CareerData, type Fail, type Message, type Player, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
@@ -141,11 +141,12 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
       const history = lines.slice(-6).map((m) => `<${nickOf(c, m.who)}> ${tr(`career:${m.key}`, m.args as Record<string, string>)}`);
       const memories = (c.players.find((p) => p.id === to)?.memories ?? []).slice(-4).map(memoryText);
       const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(gk(`${eventKey(here.e.id)}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)) : [];
-      const r = await postJson<(View & { counted?: number | null }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const r = await postJson<(View & { counted?: number | null; remembered?: number }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       setTyped("");
       setView(r);
       if (here && typeof r.counted === "number") toast(t("talk.counted", { choice: labels[r.counted] ?? "" }));
+      else if (r.remembered) toast(t("lockermem.remembered", { name: nickOf(c, to) }));
     }, t("locker.sending"));
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -291,6 +292,7 @@ function Person({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View
       ) : (
         <p className="muted">{t("locker.noMemories")}</p>
       )}
+      <Talked p={p} c={c} setView={setView} />
       {ours && !kicking && (
         <button type="button" className="link inline danger" onClick={() => setKicking(true)}>{t("kick.open", { name: p.name })}</button>
       )}
@@ -309,3 +311,45 @@ function Person({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View
   );
 }
 
+
+
+/** What he remembers from the Locker room (lockermem.rs): promises, plans, asks, arguments...,
+ *  how the game judged them, and the controls to forget one or all of it (nothing leaves the computer) */
+function Talked({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const list = (c.talked ?? []).filter((m) => m.who === p.id && m.until >= c.week).sort((a, b) => b.id - a.id);
+  if (!list.length) return null;
+  const key = `career:talked:${c.id}:${p.id}`;
+  const forget = (body: { id?: number; who?: string }, what: string) =>
+    run(`${key}:${what}`, async () => {
+      const v = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/talked/forget`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      toast(t("lockermem.forgot"));
+    }, t("lockermem.forgetting"));
+  const who = (m: { person: string }) => (m.person === "you" ? "" : c.players.find((x) => x.id === m.person)?.name ?? "");
+  return (
+    <div className="career-talked">
+      <h4>{t("lockermem.title")}</h4>
+      <ol className="career-memories rooms-tl">
+        {list.map((m) => {
+          const state = talkedState(m);
+          const bad = m.weight < 0 || m.kind === "argument" || ["broken", "ignored", "refused", "flopped"].includes(m.state);
+          return (
+            <li key={m.id} className={bad ? "bad" : m.weight > 0 || ["kept", "worked", "listened"].includes(m.state) ? "good" : ""}>
+              <small>{t("locker.week", { week: m.week })} · {t(`lockermem.kind.${m.kind}`)}{who(m) ? ` · ${who(m)}` : ""}</small>
+              {talkedText(m)}
+              {state && <span className="career-talked-state"> ({state})</span>}
+              <button type="button" className="link inline career-talked-x" disabled={busy(`${key}:${m.id}`)} aria-label={t("lockermem.forgetOne")} title={t("lockermem.forgetOne")} onClick={() => forget({ id: m.id }, String(m.id))}>
+                {busy(`${key}:${m.id}`) ? <span className="spinner" /> : "×"}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <BusyButton className="link inline" busy={busy(`${key}:all`)} label={t("lockermem.forgetBot", { name: p.name })} busyLabel={t("lockermem.forgetting")} onClick={() => forget({ who: p.id }, "all")} />
+    </div>
+  );
+}

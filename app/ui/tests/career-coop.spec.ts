@@ -130,7 +130,7 @@ test.describe("the host", () => {
 
 /** The friend's app: the clans they play in, one clan's view through the host's app */
 function friendApp() {
-  const state = { joined: [] as Body[], online: true, made: false, ready: null as Body | null, server: false, said: [] as string[], officer: false };
+  const state = { joined: [] as Body[], online: true, made: false, ready: null as Body | null, server: false, said: [] as string[], officer: false, talked: [] as { id: number; who: string; kind: string; state: string; text: string }[] };
   const card = { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady", mark: "+", stats: { aim: 58, reflexes: 55, nerve: 50, teamwork: 52, aggression: 70, utility: 45 }, morale: 0, bio: null, drift: { aim: 1 }, memories: [] };
   const roster = () => [
     { id: "leek", name: "Leek", game_name: "[bH]Leek", pos: "support", gun: "m4a1", age: 22, region: "us", bench: false, human: false, form: "steady", mark: "" },
@@ -141,7 +141,7 @@ function friendApp() {
   const view = () => ({
     career: { id: "c-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", year: 2004, season: "spring", week: 6, consequences: "standard", pace: "own" },
     host: "Gizmo",
-    me: { id: "m1", name: "Kev", officer: state.officer, made: state.made, player: state.made ? card : null },
+    me: { id: "m1", name: "Kev", officer: state.officer, made: state.made, player: state.made ? card : null, talked: state.talked },
     roster: roster(), people: state.made ? 2 : 1,
     next: { id: "w6", kind: "match", vs: "Night Shift", map: "de_dust2", at: null, state: "next", how: "", in_five: state.made },
     table: { name: "Dial Tone League", division: "open", rows: [{ clan: "Night Shift", ours: false, played: 5, won: 4, lost: 1, drawn: 0, diff: 30 }, { clan: "Basement Heroes", ours: true, played: 5, won: 3, lost: 2, drawn: 0, diff: 12 }] },
@@ -177,6 +177,7 @@ function friendApp() {
         if (b.do === "player") state.made = true;
         if (b.do === "ready") state.ready = { night: "w6", since: 0, wait: 3, mine: b.answer, answers: [{ name: "Kev", answer: b.answer }] };
         if (b.do === "say") state.said.push(String(b.text));
+        if (b.do === "forget") state.talked = state.talked.filter((m) => b.id !== undefined && m.id !== b.id);
         return { ok: true };
       }
       if (path === "/api/coop/joined/cj-1/play") return { ok: true };
@@ -283,6 +284,30 @@ test.describe("the friend", () => {
     await expect.poll(() => f.posts.filter(([, b]) => b.do === "officer").pop()?.[1]).toMatchObject({ do2: "lineup", a: "nap", b: "ethan" });
     await clan.locator("[data-coop-stage2f] [data-vote=v1]").getByRole("button", { name: "Mid (0)" }).click();
     await expect.poll(() => f.posts.find(([, b]) => b.do === "vote")?.[1]).toMatchObject({ vote: "v1", pick: 1 });
+  });
+
+  test("what the bots remember from what Kev said: his own list, forget one, forget all", async ({ page }) => {
+    const f = friendApp();
+    f.state.joined = [{ id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
+    f.state.made = true;
+    f.state.talked = [
+      { id: 4, who: "Nap", kind: "promise", state: "", text: "you promised in irc to hold b on inferno" },
+      { id: 5, who: "Leek", kind: "argument", state: "", text: "you called him trash in irc" },
+    ];
+    await open(page, { section: "career", handle: f.handle });
+    await page.locator("[data-coop-joined]").getByRole("button", { name: "Open" }).click();
+    const clan = page.locator("[data-coop-friend]");
+    await clan.getByRole("button", { name: "My player" }).click();
+    const box = clan.locator("[data-coop-talked]");
+    await expect(box).toContainText("What the bots remember from what you said");
+    await expect(box).toContainText("Nap: you promised in irc to hold b on inferno");
+    await shot(page, "friend-talked");
+    await box.locator(".coop-talked").first().getByRole("button", { name: "Forget" }).click();
+    await expect.poll(() => f.posts.find(([, b]) => b.do === "forget")?.[1]).toEqual({ do: "forget", id: 4 });
+    await expect(box.locator(".coop-talked")).toHaveCount(1, { timeout: 9000 });
+    await box.getByRole("button", { name: "Forget all of it" }).click();
+    await expect.poll(() => f.posts.filter(([, b]) => b.do === "forget").pop()?.[1]).toEqual({ do: "forget" });
+    await expect(box).toHaveCount(0, { timeout: 9000 });
   });
 
   test("host offline: the next night's time and their own card, nothing else", async ({ page }) => {

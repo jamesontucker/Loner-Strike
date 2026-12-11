@@ -180,6 +180,7 @@ export function CoopClan({ id, back }: { id: string; back: () => void }) {
           {v.me.made && <MakePlayer v={v} act={act} busy={b} edit />}
           {v.me.officer && <Officer v={v} act={act} busy={b} />}
           <Stage2Friend v={v} act={act} busy={b} />
+          <FriendTalked v={v} act={act} busy={b} />
           <div className="rooms-row"><BusyButton busy={b("leave")} label={t("leave.btn")} busyLabel={t("saving")} onClick={leave} /></div>
         </>
       )}
@@ -314,6 +315,27 @@ export function PlayerCard({ p, results }: { p: Card; results?: FriendView["resu
           <p className="rooms-small rooms-dim">{t("me.drift")}</p>
         </>
       )}
+    </section>
+  );
+}
+
+/** What the bots remember from what you said in #clan (lockermem.rs): yours alone, on the host's
+ *  computer; forget one or all of it */
+function FriendTalked({ v, act, busy }: { v: FriendView; act: Act; busy: (k: string) => boolean }) {
+  const { t } = useT("coop");
+  const list = v.me.talked ?? [];
+  if (!list.length) return null;
+  return (
+    <section className="rooms-box coop-box" data-coop-talked>
+      <span className="rooms-kicker">{t("talked.kicker")}</span>
+      <p className="rooms-small rooms-dim">{t("talked.text")}</p>
+      {list.map((m) => (
+        <p key={m.id} className="rooms-small coop-talked">
+          <b>{m.who}</b>: {m.text}{" "}
+          <BusyButton className="link inline" busy={busy(`forget:${m.id}`)} label={t("talked.forgetOne")} busyLabel={t("talked.forgetting")} onClick={() => act(`forget:${m.id}`, { do: "forget", id: m.id }, t("talked.forgetting"))} />
+        </p>
+      ))}
+      <BusyButton busy={busy("forget:all")} label={t("talked.forgetAll")} busyLabel={t("talked.forgetting")} onClick={() => act("forget:all", { do: "forget" }, t("talked.forgetting"))} />
     </section>
   );
 }
