@@ -68,6 +68,7 @@ export function StatsTab({ c, set, change, p, limits }: TabProps) {
       <p className="cl-legend">
         <i aria-hidden="true" /> {tx("legend")}
       </p>
+      {(c.speed !== 1 || c.jump !== 1 || c.gravity !== 1) && <p className="cl-note">{tx("note.lag")}</p>}
       <More open={p("gravity", "knockback").length > 0} hint={[same("gravity") ? "" : tx("key.gravity"), same("knockback") ? "" : tx("key.knockback")].filter(Boolean).join(", ") || tx("moreHints.stats")}>
         {times("gravity", pct(c.gravity, "heavier", "floatier"))}
         {times("knockback", pct(c.knockback, "pushedMore", "pushedLess"), 2)}

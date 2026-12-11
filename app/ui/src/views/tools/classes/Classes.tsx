@@ -1,4 +1,4 @@
-// Class Studio (Beta): player classes for gm_classes (docs/CLASSES.md), made like a character in a
+// Class Studio: player classes for gm_classes (docs/CLASSES.md), made like a character in a
 // game (docs/notes/CLASS-STUDIO.md): your classes on the left, the one being made big in the middle
 // (ClassStage), and its five steps beside it (Editor). "Play it" does whatever is left to do: saves,
 // turns it on in a mode, starts the game or makes you that class in the one that's running.
@@ -283,7 +283,7 @@ export default function Classes() {
   /** Saved first if need be, then on. */
   const onceSaved = (next: () => void) =>
     act(tx("busy.saving"), async () => {
-      if (errors.length) return toast(errors[0].text, true), showError();
+      if (errors.length) return toast(serverText(errors[0], "text"), true), showError();
       if (!dirty || (await put(list, true))) next();
     });
 
@@ -360,7 +360,7 @@ export default function Classes() {
   const play = () =>
     act(tx("busy.saving"), async () => {
       if (!shown) return;
-      if (errors.length) return toast(errors[0].text, true), showError();
+      if (errors.length) return toast(serverText(errors[0], "text"), true), showError();
       if (dirty && !(await put(list, true))) return;
       const now = (await live.refetch()).data;
       if (!now?.running) stale.current = false;
@@ -571,7 +571,7 @@ export default function Classes() {
         where={
           errors.length > 0 ? (
             <button type="button" className="link inline" onClick={showError}>
-              {errors[0].text}
+              {serverText(errors[0], "text")}
             </button>
           ) : (
             tx("fileFor", { game: st.game })
