@@ -1122,7 +1122,7 @@ pub struct MakeReq {
 
 /// A friend makes their player (once; afterwards only the look and position change, within limits)
 pub fn make_player(c: &mut Career, m: &Mate, r: &MakeReq) -> Result<String, String> {
-    let f = super::rosters::PlayerFile { format: "lsplayer".into(), version: 1, name: r.name.clone(), country: r.country.clone(), age: r.age, pos: r.pos.clone(), gun: r.gun.clone(), traits: String::new(), bio: plain(&r.bio, 240), pitch: 100, stats: r.stats.clone(), gender: r.gender.clone(), arch: String::new(), voice: String::new() };
+    let f = super::rosters::PlayerFile { format: "lsplayer".into(), version: 1, name: r.name.clone(), country: r.country.clone(), age: r.age, pos: r.pos.clone(), gun: r.gun.clone(), traits: String::new(), bio: plain(&r.bio, 240), pitch: 100, stats: r.stats.clone(), gender: r.gender.clone(), arch: String::new(), voice: String::new(), mic: String::new() };
     let me = c.clan.id.clone();
     if let Some(pid) = player_of(c, &m.id).map(|p| p.id.clone()) {
         // the look and position: name, country, age, position, gun, bio (the points stay)

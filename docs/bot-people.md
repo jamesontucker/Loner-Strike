@@ -155,9 +155,21 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
   made-ahead lines as the game's own voice packets), `<voice>/voice.spk` (the fingerprint), `voice.txt`
   (its calm pitch), `preview/`. The app downloads it once (botvoice/pack.rs, checked by sha256) and puts
   it into each game hosted on the computer before its bots talk; `gm_botvoice_reload` re-reads it.
-- A line bot chat would type that the pack has ("nice one", "one B") is said on the mic instead
-  (`gm_botvoice_p`, `gm_botvoice_replace`). One it doesn't have can be made live (opt in, the app's AI &
-  voice tab): ls-tts (app/tts-agent) runs Qwen3-TTS 1.7B CustomVoice on the player's own computer with
+- **Talk vs type** (`gm_botvoice_talk`, percent, 60 by default; a game setting, so per game and per server):
+  with live lines ready, about that share of the bot chat lines people can hear is said on the mic
+  instead of typed, kept to it as the game goes (a line that couldn't be said makes the next ones a
+  little likelier). With the pack alone, every line the pack has is said and the rest typed. A line
+  that's said isn't also typed. One speaker at a time: a line waits up to 3 s for the one before it
+  (and for the host while he talks to the bots), else it's typed. A line is said only when every
+  person it's for hears the bot (an all-chat line with the other team about and no all talk is typed);
+  with dead bots' chat shown to everyone, a dead bot's voice reaches the living too.
+- **Mic habit** per bot: loves talking, sometimes, rarely ("silent" bots never talk), shifting its
+  share around the level (about x1.6, x1, x0.35). From who it is: how much it talks counts most, then
+  its age (the young talk more), ego, warmth, a clan player, and a little of its name, so it's the same
+  every game (gm_botvoice habit_from; the app's twin is botvoice::mic_habit). A Career player's or bot
+  friend's card may set it; the app writes `mic.ini` (habit<TAB>name) before the night.
+- A line the pack has ("nice one", "one B") is said from the pack. One it doesn't have can be made live
+  (opt in, the app's AI & voice tab): ls-tts (app/tts-agent) runs Qwen3-TTS 1.7B CustomVoice on the player's own computer with
   the bot's fingerprint, a mood from the line's words and the made-ahead lines' quick pace; only chat
   bot chat already wrote (and filtered). The app measures a line's time once per place (card or
   processor) and tells the games `gm_botvoice_live` only where it's quick enough

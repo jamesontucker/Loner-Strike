@@ -51,7 +51,12 @@
     "history": "{{games}} games together, last {{when}}",
     "historyNone": "No games together yet",
     "make": "Make a friend",
-    "full": "Your list is full (32 friends)."
+    "full": "Your list is full (32 friends).",
+    "mic": "Mic:",
+    "mics": { "loves": "loves talking", "sometimes": "sometimes", "rarely": "rarely", "never": "never (types)" },
+    "micAuto": "Automatic ({{habit}})",
+    "micAutoPlain": "Automatic",
+    "micInfo": "How much this friend talks on the voice chat in your games, instead of typing. Talk vs type on the Bots page sets the overall level; a friend who loves the mic talks well above it, a shy one mostly types. Automatic goes by who they are: how chatty, how old, how much of a show-off."
   },
   "make": {
     "title": "Make a friend",

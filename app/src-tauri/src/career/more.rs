@@ -256,6 +256,21 @@ pub fn act(c: &mut Career, req: &Value, now: u64) -> Result<Value, String> {
         "cupSkip" => super::cups::skip(c, &s("cup")).map(|_| json!({})),
         "poach" => super::transfers::approach(c, &s("player"), req["quiet"].as_bool().unwrap_or(true)).map(|v| json!({"answer": v})),
         "pickupInvite" => super::pickup::invite(c, &s("player")).map(|_| json!({})),
+        // a player of your clan's mic habit: "loves", "sometimes", "rarely", or "auto" (worked out from him)
+        "mic" => {
+            let habit = s("habit");
+            if habit != "auto" && !crate::botvoice::HABITS.contains(&habit.as_str()) {
+                return Err(bad());
+            }
+            let clan = c.clan.id.clone();
+            let p = c.players.iter_mut().find(|p| p.id == s("player") && p.clan == clan).ok_or_else(bad)?;
+            if habit == "auto" {
+                p.extra.remove("mic");
+            } else {
+                p.extra.insert("mic".into(), json!(habit));
+            }
+            Ok(json!({"mic": super::night::player_mic(p)}))
+        }
         _ => Err(bad()),
     }
 }

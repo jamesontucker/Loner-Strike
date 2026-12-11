@@ -159,7 +159,9 @@ is no):
   downloaded yet), a speech model (`/api/voice/prefs`), the voice add-on, AI Conversation on a server
   (`/api/servers/:id/chatty`, which can set it up on a Linux server's machine), bot voices' pack or
   voice model (`/api/botvoice/download`, and `/api/botvoice/set` turning live lines on without the model);
-  removing the bot voice model (`/api/botvoice/remove`).
+  removing the bot voice model (`/api/botvoice/remove`). How much bots talk on the mic is the game setting
+  `gm_botvoice_talk` (Talk vs type, through the game settings tools); a Career player's mic habit is
+  `career more {do: "mic", player, habit}` and a bot friend's `botfriends update {id, mic}` (plain changes).
 
 **Never shown:** passwords, RCON passwords, tokens, keys, webhooks, Steam ids, invite codes and QR codes.
 They're removed from every tool's answer (`routes::redact`, test `secrets_never_reach_agents`), and

@@ -262,6 +262,16 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
     let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
     out["feel"] = feel_v;
+    // each player's mic habit as his card shows it (set, or worked out from him: night::player_mic)
+    if let Some(ps) = out["career"]["players"].as_array_mut() {
+        for p in ps.iter_mut() {
+            if let Some(found) = p["id"].as_str().and_then(|id| c.player(id)) {
+                p["micHabit"] = json!(night::player_mic(found));
+                p["micSet"] = json!(found.extra.contains_key("mic"));
+                p["micAuto"] = json!(crate::botvoice::mic_habit(&found.name, &found.traits, Some(found.age)));
+            }
+        }
+    }
     out
 }
 

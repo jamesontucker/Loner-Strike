@@ -1926,7 +1926,7 @@ const BY_HAND: &[(&str, &[&str])] = &[
     ("/api/tools/skins/save", &["id", "name", "weapon", "models", "dither", "created", "game", "earned"]),
     ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
     ("/api/career/:id/feel", &["do", "night", "round", "set", "mute", "quakeLeague"]),
-    ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "data", "made"]),
+    ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "habit", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
     ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "game_address", "port", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind", "wait", "pings", "balance", "spectators"]),
     ("/api/coop/joined/:id/act", &["do", "do2", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes", "numbers", "country", "age", "pos", "gun", "bio", "gender", "stats"]),

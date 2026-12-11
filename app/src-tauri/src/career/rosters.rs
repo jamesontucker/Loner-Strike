@@ -41,6 +41,10 @@ pub struct PlayerFile {
     pub arch: String,
     /// a voice pack name when the voice pack is installed ("" none; budget::valid_voice)
     pub voice: String,
+    /// the mic habit set on the card: "loves", "sometimes" or "rarely" ("" worked out from who he is:
+    /// botvoice::mic_habit)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub mic: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -110,6 +114,9 @@ pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, Strin
     if super::budget::valid_voice(&f.voice) {
         p.extra.insert("voice".into(), json!(f.voice));
     }
+    if crate::botvoice::HABITS.contains(&f.mic.as_str()) {
+        p.extra.insert("mic".into(), json!(f.mic));
+    }
     p.extra.insert("custom".into(), json!(true));
     Ok(p)
 }
@@ -131,6 +138,7 @@ pub fn player_file(p: &Player) -> PlayerFile {
         gender: super::people::gender(p).into(),
         arch: p.arch.clone(),
         voice: p.extra.get("voice").and_then(|v| v.as_str()).unwrap_or("").into(),
+        mic: p.extra.get("mic").and_then(|v| v.as_str()).unwrap_or("").into(),
     }
 }
 
@@ -258,7 +266,7 @@ mod tests {
     use super::*;
 
     fn pf(name: &str, aim: u8) -> PlayerFile {
-        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new(), voice: String::new(), arch: String::new()  }
+        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new(), voice: String::new(), arch: String::new(), mic: String::new() }
     }
 
     #[test]

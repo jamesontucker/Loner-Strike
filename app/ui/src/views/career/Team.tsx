@@ -9,7 +9,7 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from "react";
 import { postJson, useActions } from "../../api";
 import { hasText, tr, useT } from "../../i18n";
-import { BusyButton, useToast } from "../../ui";
+import { BusyButton, Info, useToast } from "../../ui";
 import { clanLogo, Crest, tagOf } from "./art";
 import { CT_MODELS, Lineup3D, modelOf, Portrait, T_MODELS } from "./models";
 import { formWord, gk, memoryText, RolePanel } from "./parts";
@@ -706,7 +706,9 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
         <span>{t("lineup.form")}: <b>{t(`lineup.forms.${formWord(p)}`)}</b></span>
         <span>{t("lineup.feel")}: <b>{t(`lineup.moods.${clamp(p.feel, -5, 5)}`)}</b></span>
         <span>{t("lineup.morale")}: <b>{t(`lineup.moods.${clamp(p.morale, -5, 5)}`)}</b></span>
+        {p.micHabit && !ours && <span>{t("team2.mic")}: <b>{t(`team2.mics.${p.micHabit}`)}</b></span>}
       </p>
+      {p.micHabit && ours && <MicPick view={view} setView={setView} p={p} />}
       {mine.length > 0 && (
         <ul className="sm team-ties">
           {mine.slice(0, 3).map((x) => (
@@ -724,6 +726,45 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
         </button>
       )}
     </>
+  );
+}
+
+/** A player of your clan's mic habit on Career nights: how much he talks on the voice chat around Talk vs
+ *  type. Automatic works it out from who he is; the pick goes on his card (more {do: "mic"}). */
+function MicPick({ view, setView, p }: { view: View; setView: (v: View) => void; p: Player }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const key = `career:mic:${p.id}`;
+  const pick = (habit: string) =>
+    run(key, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${encodeURIComponent(view.career.id)}/more`, { do: "mic", player: p.id, habit }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+    }, t("night.saving"));
+  const value = p.micSet ? p.micHabit : "auto";
+  return (
+    <label className="sm team-mic" data-mic>
+      <span>
+        {t("team2.mic")}
+        <Info text={t("team2.micInfo")} />
+      </span>{" "}
+      <select value={value} disabled={busy(key)} aria-busy={busy(key) || undefined} onChange={(e) => pick(e.target.value)}>
+        <option value="auto">{t("team2.micAuto", { habit: t(`team2.mics.${p.micAuto ?? p.micHabit}`) })}</option>
+        {(["loves", "sometimes", "rarely"] as const).map((h) => (
+          <option key={h} value={h}>
+            {t(`team2.mics.${h}`)}
+          </option>
+        ))}
+      </select>
+      {busy(key) && (
+        <>
+          {" "}
+          <span className="spinner" aria-hidden="true" />
+          {t("night.saving")}
+        </>
+      )}
+    </label>
   );
 }
 

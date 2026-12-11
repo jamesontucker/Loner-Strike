@@ -122,9 +122,137 @@ pub fn pin(dir: &Path, name: &str, voice: &str) -> std::io::Result<()> {
     writeln!(f, "{voice}\t{name}")
 }
 
+// ---- each bot's mic habit ------------------------------------------------------------------------
+// How much a bot talks on the mic around the Talk vs type level (gm_botvoice_talk): "loves" talking,
+// "sometimes", "rarely", or "never" ("silent" bots). gm_botvoice works it out from who the bot is
+// (gm_people's traits and its name); a card's habit (a Career player's, a bot friend's) is written into
+// the game's mic.ini before the night, worked out here the same way unless the player set it.
+
+/// The habits a card may have ("" or "auto": worked out from the card)
+pub const HABITS: [&str; 3] = ["loves", "sometimes", "rarely"];
+
+/// gm_botvoice's name hash (FNV-1a over both strings, 31 bits)
+fn hash(a: &str, b: &str) -> u32 {
+    let mut h: u32 = 0x811C9DC5;
+    for c in a.bytes().chain(b.bytes()) {
+        h = (h ^ c as u32).wrapping_mul(16777619);
+    }
+    h & 0x7FFF_FFFF
+}
+
+/// A card's mic habit from its traits ("talk=chatty age=teen ...", gm_people's words; missing ones
+/// count as the middle) and its name: the same rule as gm_botvoice's habit_from. `age_years`: the card's
+/// age, used when its traits don't say one.
+pub fn mic_habit(name: &str, traits: &str, age_years: Option<u8>) -> &'static str {
+    let get = |k: &str| traits.split_whitespace().find_map(|t| t.strip_prefix(k).and_then(|r| r.strip_prefix('=')));
+    let idx = |k: &str, values: &[&str], def: usize| get(k).and_then(|v| values.iter().position(|x| x.eq_ignore_ascii_case(v))).unwrap_or(def);
+    let talk = idx("talk", &["silent", "quiet", "normal", "chatty", "spammer"], 2);
+    if talk == 0 {
+        return "never";
+    }
+    let age_def = match age_years {
+        Some(a) if a <= 16 => 0,
+        Some(a) if a <= 19 => 1,
+        Some(a) if a >= 40 => 3,
+        _ => 2,
+    };
+    let age = idx("age", &["kid", "teen", "adult", "old"], age_def);
+    let ego = idx("ego", &["humble", "normal", "showoff"], 1);
+    let warmth = idx("warmth", &["cold", "neutral", "warm"], 1);
+    let role = idx("role", &["regular", "drifter", "admin", "clan", "afk"], 0);
+    let humor = idx("humor", &["none", "dry", "goofy", "troll"], 0);
+    const TALK: [i32; 5] = [0, -4, 0, 4, 6];
+    const AGE: [i32; 4] = [2, 2, 0, -2];
+    const EGO: [i32; 3] = [-1, 0, 2];
+    const WARMTH: [i32; 3] = [-2, 0, 1];
+    const ROLE: [i32; 5] = [0, 0, 1, 2, -2];
+    const HUMOR: [i32; 4] = [0, 0, 1, 1];
+    let score = TALK[talk] + AGE[age] + EGO[ego] + WARMTH[warmth] + ROLE[role] + HUMOR[humor] + (hash(name, "mic") % 7) as i32 - 3;
+    if score >= 3 {
+        "loves"
+    } else if score <= -3 {
+        "rarely"
+    } else {
+        "sometimes"
+    }
+}
+
+/// A card's habit: the one set on it (`set`, one of HABITS), else worked out
+pub fn habit_or(set: &str, name: &str, traits: &str, age_years: Option<u8>) -> &'static str {
+    HABITS.iter().find(|h| **h == set).copied().unwrap_or_else(|| mic_habit(name, traits, age_years))
+}
+
+/// mic.ini's habits by name, as the plugin reads it
+pub fn mic_habits(dir: &Path) -> HashMap<String, String> {
+    let mut m = HashMap::new();
+    for l in fs::read_to_string(dir.join("mic.ini")).unwrap_or_default().lines() {
+        if let Some((h, name)) = l.trim_end_matches('\r').split_once('\t') {
+            if HABITS.contains(&h) && !name.is_empty() {
+                m.insert(name.to_string(), h.to_string());
+            }
+        }
+    }
+    m
+}
+
+/// Habits for several bots at once ((name as the game shows it, habit)), into mic.ini: the others kept,
+/// written only when something changed. "never" isn't written (the plugin knows a silent bot itself).
+pub fn mic_all(dir: &Path, habits: &[(String, &str)]) {
+    let mut m = mic_habits(dir);
+    let before = m.clone();
+    for (name, h) in habits {
+        if HABITS.contains(h) && !name.is_empty() && !name.contains(['\t', '\n', '\r']) {
+            m.insert(name.clone(), h.to_string());
+        }
+    }
+    if m == before {
+        return;
+    }
+    let mut names: Vec<&String> = m.keys().collect();
+    names.sort();
+    let text: String = std::iter::once("; Each card's mic habit (loves, sometimes, rarely), written by Loner-Strike: habit<TAB>name\n".to_string())
+        .chain(names.into_iter().map(|n| format!("{}\t{n}\n", m[n])))
+        .collect();
+    if let Err(e) = fs::create_dir_all(dir).and_then(|_| crate::sys::write_atomic(&dir.join("mic.ini"), text.as_bytes())) {
+        eprintln!("bot voices: couldn't write mic habits: {e}");
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mic_habits_follow_who_they_are() {
+        // the plugin's own hash (gm_botvoice hash("ryan", "mic"))
+        assert_eq!(hash("", ""), 0x811C9DC5 & 0x7FFF_FFFF);
+        assert_eq!(mic_habit("anyone", "talk=silent", None), "never");
+        // a chatty teen showoff loves it, a quiet cold old-timer rarely talks, whatever his name
+        for n in ["a", "b", "c", "Leek", "kiuas", "Ethan007"] {
+            assert_eq!(mic_habit(n, "talk=chatty age=teen ego=showoff", None), "loves", "{n}");
+            assert_eq!(mic_habit(n, "talk=quiet warmth=cold age=old", None), "rarely", "{n}");
+        }
+        // stable for a name
+        assert_eq!(mic_habit("Leek", "talk=normal", Some(19)), mic_habit("Leek", "talk=normal", Some(19)));
+        // the card's age counts when its traits don't say: young players talk more
+        let young = (0..200).filter(|i| mic_habit(&format!("p{i}"), "talk=normal", Some(16)) == "loves").count();
+        let old = (0..200).filter(|i| mic_habit(&format!("p{i}"), "talk=normal", Some(45)) == "loves").count();
+        assert!(young > old, "{young} {old}");
+        // one set on the card wins
+        assert_eq!(habit_or("rarely", "x", "talk=spammer", None), "rarely");
+        assert_eq!(habit_or("", "x", "talk=spammer age=teen", None), "loves");
+    }
+
+    #[test]
+    fn mic_ini_keeps_others_and_skips_bad_names() {
+        let d = tmp("mic");
+        mic_all(&d, &[("[bH]Leek".into(), "loves"), ("Nap".into(), "rarely")]);
+        mic_all(&d, &[("Nap".into(), "sometimes"), ("a\tb".into(), "loves"), ("Zed".into(), "never")]);
+        let m = mic_habits(&d);
+        assert_eq!(m.len(), 2);
+        assert_eq!(m["[bH]Leek"], "loves");
+        assert_eq!(m["Nap"], "sometimes");
+    }
 
     fn tmp(tag: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("botvoice-test-{tag}-{}", std::process::id()));

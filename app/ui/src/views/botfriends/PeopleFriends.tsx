@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useActions } from "../../api";
 import { useT } from "../../i18n";
-import { BusyButton, useConfirm, useToast } from "../../ui";
+import { BusyButton, Info, useConfirm, useToast } from "../../ui";
 import { BUDGET, exportCard, failed, fileName, GUNS, POSITIONS, saveFile, SKILLS, useBotFriends, useFriendsPost, when, type BotFriend, type Card } from "./api";
 import { TRAIT_WORDS, word } from "../tools/people/words";
 import "./botfriends.css";
@@ -41,6 +41,11 @@ function FriendCard({ f }: { f: BotFriend }) {
       else toast(t("people.removed", { name: f.card.name }));
     }, t("people.removing"));
   };
+  const setMic = (mic: string) =>
+    run(`botfriends:mic:${f.id}`, async () => {
+      const r = await post("update", { id: f.id, mic });
+      if (failed(r)) toast(r.error, true);
+    }, t("row.saving"));
   const doExport = () =>
     run(`botfriends:export:${f.id}`, async () => {
       const r = await exportCard(f.id);
@@ -58,6 +63,26 @@ function FriendCard({ f }: { f: BotFriend }) {
         {[...SKILLS, "aggression" as const].map((k) => <span key={k}>{t(`stats.${k}`)} <b>{f.card.stats[k]}</b></span>)}
       </div>
       <p className="muted">{h.games ? t("people.history", { games: h.games, when: when(h.last) }) : t("people.historyNone")}</p>
+      {f.micHabit && (
+        <label className="muted bf-mic" data-mic>
+          {t("people.mic")} <Info text={t("people.micInfo")} />{" "}
+          <select value={f.card.mic || "auto"} disabled={busy(`botfriends:mic:${f.id}`)} aria-busy={busy(`botfriends:mic:${f.id}`) || undefined} onChange={(e) => setMic(e.target.value)}>
+            <option value="auto">{f.card.mic ? t("people.micAutoPlain") : t("people.micAuto", { habit: t(`people.mics.${f.micHabit}`) })}</option>
+            {(["loves", "sometimes", "rarely"] as const).map((m) => (
+              <option key={m} value={m}>
+                {t(`people.mics.${m}`)}
+              </option>
+            ))}
+          </select>
+          {busy(`botfriends:mic:${f.id}`) && (
+            <>
+              {" "}
+              <span className="spinner" aria-hidden="true" />
+              {t("row.saving")}
+            </>
+          )}
+        </label>
+      )}
       <div className="row">
         <BusyButton className="btn" busy={busy(`botfriends:export:${f.id}`)} label={t("people.export")} busyLabel={t("row.saving")} onClick={doExport} />
         <BusyButton className="btn danger" busy={busy(`botfriends:remove:${f.id}`)} label={t("people.remove")} busyLabel={t("people.removing")} onClick={remove} />

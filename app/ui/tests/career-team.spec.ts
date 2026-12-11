@@ -329,6 +329,23 @@ test("team: kicking from the card: how you tell him, what happens, then he's gon
   expect(c.posts.filter((p) => p[0].endsWith("/kick")).length).toBe(1);
 });
 
+test("team: a player's mic habit on his card: yours can be set, another clan's only shows", async ({ page }) => {
+  const v = team() as V & { career: { players: Record<string, unknown>[] } };
+  for (const p of v.career.players) Object.assign(p, { micHabit: "sometimes", micAuto: "sometimes", micSet: false });
+  Object.assign(v.career.players.find((p) => p.id === "leek")!, { micHabit: "loves", micAuto: "loves" });
+  const c = career(v);
+  await openTeam(page, c);
+  await page.getByRole("button", { name: "Leek, Entry" }).click();
+  const sheet = page.locator(".team-sheet");
+  const pick = sheet.locator("[data-mic] select");
+  await expect(pick).toHaveValue("auto");
+  await expect(pick.locator("option").first()).toHaveText("Automatic (loves talking)");
+  await pick.selectOption("rarely");
+  await expect.poll(() => c.posts.find((p) => p[0].endsWith("/more"))).toEqual([`/api/career/${ID}/more`, { do: "mic", player: "leek", habit: "rarely" }]);
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "card-mic");
+});
+
 test("team: without the game's models the portraits and stage keep their stand-ins", async ({ page }) => {
   const c = career(team());
   await open(page, { section: "career", handle: c.handle });
