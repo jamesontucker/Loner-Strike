@@ -127,21 +127,26 @@ pub fn pitch(x: &[f32]) -> Option<f32> {
         let f = &x[i..i + WIN + hi];
         let e: f32 = f[..WIN].iter().map(|v| v * v).sum();
         if e / WIN as f32 > 1e-4 {
-            let mut best = (0usize, 0f32);
-            for lag in lo..=hi {
-                let mut c = 0f32;
-                let mut e2 = 0f32;
-                for k in 0..WIN {
-                    c += f[k] * f[k + lag];
-                    e2 += f[k + lag] * f[k + lag];
+            let rs: Vec<f32> = (lo..=hi)
+                .map(|lag| {
+                    let (mut c, mut e2) = (0f32, 0f32);
+                    for k in 0..WIN {
+                        c += f[k] * f[k + lag];
+                        e2 += f[k + lag] * f[k + lag];
+                    }
+                    c / (e * e2).sqrt().max(1e-9)
+                })
+                .collect();
+            let top = rs.iter().cloned().fold(0f32, f32::max);
+            // (the shortest period near the best: its multiples correlate as well, an octave low)
+            if top > 0.6 {
+                if let Some(mut i) = rs.iter().position(|r| *r >= top * 0.9) {
+                    // (then up to that peak's top)
+                    while i + 1 < rs.len() && rs[i + 1] > rs[i] {
+                        i += 1;
+                    }
+                    found.push(SR as f32 / (lo + i) as f32);
                 }
-                let r = c / (e * e2).sqrt().max(1e-9);
-                if r > best.1 {
-                    best = (lag, r);
-                }
-            }
-            if best.1 > 0.6 {
-                found.push(SR as f32 / best.0 as f32);
             }
         }
         i += WIN / 2;

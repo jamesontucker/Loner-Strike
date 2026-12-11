@@ -233,9 +233,12 @@ fn main() {
         "cpu".into()
     };
     let sp = Arc::new(Speaker { model, voices, takes: a.takes, busy: Mutex::new(()) });
-    // (the first line loads every weight onto the device: done before anyone waits for one)
+    // (the first lines load every weight onto the device and build the graphics card's programs for
+    // short, middling and long lines: a card's first real line took 4.9 s without it, then 0.5 s)
     if let Some(first) = sp.voices.keys().min().cloned() {
-        let _ = sp.answer(&format!("SAY\t{first}\tEnglish\tokay."), Instant::now(), Duration::from_secs(60));
+        for l in ["okay.", "they are all rushing b, help me out", "i need to eat something, brb after this round, that guy has been camping all game"] {
+            let _ = sp.answer(&format!("SAY\t{first}\tEnglish\t{l}"), Instant::now(), Duration::from_secs(60));
+        }
     }
     if a.port == 0 {
         let mut out = std::io::stdout().lock();
