@@ -23,15 +23,14 @@ export const TOOL_GROUP_BLURBS: Record<ToolGroup, string> = {
   "Share": "Find what others made with Loner-Strike and share your own.",
 };
 /** blurb: one line on the overview card and under the tool's title; icon: an icons.tsx name for the sidebar;
- *  beta: a Beta tag on its card and in the sidebar (in 1.2 only Class Studio: the others left beta;
- *  kept for tools that start out in beta) */
+ *  beta: a Beta tag on its card and in the sidebar (no tool has one in 1.2; kept for tools that start out in beta) */
 export type ToolEntry = { id: string; label: string; group: ToolGroup; blurb: string; icon?: string; beta?: boolean; load: () => Promise<{ default: ComponentType<ToolProps> }> };
 
 export const TOOLS: ToolEntry[] = [
   { id: "editor", label: "Map editor", group: "Studios", icon: "tool-editor", blurb: "Build your own maps with brushes, like Hammer, in one 3D view.", load: () => import("./editor/MapEditor") },
   { id: "studio", label: "Game Mode Studio", group: "Studios", icon: "tool-studio", blurb: "Make a game mode from nodes and wires, then playtest it with bots and watch it run.", load: () => import("./studio/StudioPage") },
   { id: "weapons", label: "Weapon Studio", group: "Studios", icon: "tool-weapons", blurb: "Make weapons, items and power-ups, and try them on a 3D range.", load: () => import("./weapons/Weapons") },
-  { id: "classes", label: "Class Studio", group: "Studios", icon: "tool-classes", blurb: "Make your own kinds of player, like a Scout or a Tank, for any game mode.", beta: true, load: () => import("./classes/Classes") },
+  { id: "classes", label: "Class Studio", group: "Studios", icon: "tool-classes", blurb: "Make your own kinds of player, like a Scout or a Tank, for any game mode.", load: () => import("./classes/Classes") },
   { id: "creatures", label: "Creature Studio", group: "Studios", icon: "tool-creatures", blurb: "Make the creatures that modes throw at you: zombies, aliens, turrets and bosses, with their waves.", load: () => import("./creatures/Creatures") },
   { id: "plugins", label: "Plugin Studio", group: "Studios", icon: "tool-plugins", blurb: "Write AMX Mod X plugins with suggestions and docs, then try them in your game in a click.", load: () => import("./plugins/PluginStudio") },
   { id: "skins", label: "Skin Studio", group: "Studios", icon: "tool-skins", blurb: "Your own look for weapons, player models and hands: pictures, colors, pink and stickers, seen live in 3D.", load: () => import("./skins/SkinStudio") },

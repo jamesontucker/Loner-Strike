@@ -10,7 +10,7 @@ The app's What's new shows what's above the "---" line and nothing below it: kee
 
 Make your own weapons and classes, play six new modes, and talk with your bots. How-tos for all of it: lonerstrike.com/docs
 
-- Weapon Studio and Class Studio (beta): make guns, gadgets, power-ups and kinds of player. Add one to a mode, then say /weapons or /class in the game
+- Weapon Studio and Class Studio: make guns, gadgets, power-ups and kinds of player. Add one to a mode, then say /weapons or /class in the game
 - New modes: Jailbreak, Racing, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
 - Talk with your bots: more orders, games like hide and seek, your microphone in Play, and AI Conversation
 - 45 languages: pick yours in Settings, App
@@ -34,7 +34,7 @@ The full list:
 - Bots buy custom weapons and use them for what they are.
 - Send them to your servers, or share them in Community.
 
-### Class Studio (beta)
+### Class Studio
 - Make kinds of player: a look, health, speed, jump, starting weapons and up to 16 abilities, like a dash, a jetpack, a shield or a scream. Everything shows in 3D.
 - Abilities go on the game's keys. The rest are on a quick menu: hold E, then a number.
 - A class is off until you add it to a mode. Players pick one from a menu (/class), or the mode hands them out by team or at random.
