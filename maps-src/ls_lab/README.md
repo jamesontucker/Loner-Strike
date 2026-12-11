@@ -1,0 +1,81 @@
+# ls_lab (source)
+
+**Kestrel Annex**: a research lab overrun by its own experiments, at night, built for Last Stand (ls_* maps
+start in Last Stand through mappresets.ini). Our own layout; textures only from cs_dust.wad, cstrike.wad (CS 1.6)
+and halflife.wad, Half-Life's `night` sky, stock ambience sounds. Players download only the map.
+
+| File | What |
+|---|---|
+| `build_map.py` | the generator: the open spaces (`V(...)` volumes) at the top, then the shell, stairs, ladders, props, barricades, entities, light, sound, and the placement validator |
+| `ls_lab.map` | its output (Valve 220); opens in Tools > Map editor (Import) |
+| `preview.png` | the generator's own top-down: ground floor left, upper floor right (CT spawns blue, T spawns red, wave spawners magenta, supply drops cyan, stairs and ladders white, gates yellow) |
+| `navgen.py` | the bots' nav from the .bsp in seconds (see br_valley's README) |
+| `mapcheck.py` | the Last Stand checks on the compiled .bsp and its nav (any Last Stand map) |
+| `../../plugins/game/` | what ships (setup copies this tree into the game): `maps/ls_lab.bsp/.nav/.lsv/.res`, `overviews/ls_lab.bmp/.txt` |
+
+Rebuild: `python3 build_map.py` (it writes nothing if the validator objects), compile (Normal, then Final; the
+map editor's Compile tab or the same SDHLT commands), then
+`python3 navgen.py <bsp> <nav>` and `python3 mapcheck.py <bsp> <nav> --max-areas 6000` (all must pass), load the map
+once so the bots build their knowledge (.lsv) and run `bot_nav_analyze`, and redo the overview (Radar maker; it
+writes the .res too).
+
+**The placement validator** (`build_map.py`; `ALLOW_OVERLAP=1` writes anyway) refuses:
+- overlaps: a detail brush going into the shell, or two details inside each other (a gate's own parts, a flight's
+  steps and its ramp excepted);
+- stairs whose foot or top has no floor or no room to stand; ladders without a step at the foot, starting under 76
+  over the floor, out of reach from the step, or with no floor at the top;
+- floating props (less than half the footprint on something; buried ones show up as overlaps);
+- a light inside a brush; a spawn in a solid, without a floor within 24, or overlapping another;
+- any other point entity inside a brush or off the floor; a texture that isn't in the three WADs.
+
+**How it's built.** Every open space is a box (`VOLUMES`: rooms, doors, gates, yards, the atrium's shaft and light
+well). Everything else in the world box is solid: the generator cuts the world on the volumes' edges and merges the
+solid cells into brushes, each face textured by the room it faces and NULL where it faces nothing. Walls between
+rooms are 32 thick; doors are small volumes through them. Yard walls above 384 (the helipad's above its 48 parapet)
+are SKY, so you see a roofline and open sky, and nothing climbs out. Stair steps don't clip (`zhlt_noclip`); one
+CLIP ramp over each flight is what everyone walks on.
+
+## How it plays
+
+Made for 8-24 players, safe at 32 (32 CT spawns, 32 T spawns, none overlapping). The building is 2304 x 2048; with the
+yards and approaches the map is about 4900 x 3700.
+
+- **The atrium** (the base, `lst_base`): 1024 x 768 open three floors up to a broken skylight (z 448), with an arcade
+  round it under the gallery (1408 x 1120 in all). A sunken seating pit (benches for cover), the reception desk,
+  planters. **Two stairs** (SW, NE) up to the gallery and **one ladder** (east, defenders only: it starts 76 up over a
+  40-high step creatures can't climb).
+- **Ground floor** round it: the **cargo bay** (W, **G1** roll door to the truck yard), the **lobby** (E, **G2** glass
+  front to the parking lot), the **service corridor** (S, **G3** to the service yard and the sewer outfall), the
+  **containment corridor** (N, **G4** blast door from the breached cells). The **armory** (security office, N:
+  counter wall to wall, `lst_shop` behind it, the only buy zone, the upgrade bench), labs A and B (SW), the specimen
+  lab (NW), records and decontamination (NE), the cafeteria (SE).
+- **Upper floor** (z 192): the **gallery** all round the atrium (shoot down into it), the **control room** (N: the
+  last stand, one door and a window wall over the gallery; `lst_hold` spots), offices and the archive (W), the server
+  room (NE: racks for cover), the upper lab (E), maintenance (SW). Two **upper gates**: **G5** the roof door (NE, from
+  the helipad by an outside stair creatures climb) and **G6** the maintenance catwalk (SW, from the boiler hall's
+  platform and stairs).
+- **Outside**: the truck yard (W) with the vehicle hangar off it (512 high) and the boiler hall (SW); the parking lot
+  (E); the helipad (NE, deck at 64); the containment block (N: hall, cell corridor, four breached cells); the service
+  yard (S) and its lane to the sewer outfall.
+- **Six wave spawners**, each out of sight of the base: the cells (N, G4), the truck yard's loading garage (W, G1),
+  the parking garage (E, G2), the sewer outfall (S, G3), the helipad (NE, G5), the boiler hall (SW, G6 by the stairs
+  and G1 by the yard door). Creatures walk stairs and ramps, never ladders.
+- **Supply drops**: two in the truck yard, two on the helipad. Defenders get out and back by ladder: from the
+  offices' balcony down to the truck yard, from the server room's balcony down to the helipad (both start 76 up over
+  a 40 step, like the atrium's).
+- **Fliers later**: the atrium's void and the broken skylight (CLIP at roof level keeps players in; the air under it is
+  open), and the hangar's high ceiling.
+- **Last Stand markers** (`mode=laststand`): five perk stations at lab benches (tough in lab A, hands in lab B,
+  revive in the arcade NE, double tap and light feet on the gallery), the upgrade bench in the armory, three mystery
+  box spots (arcade SW, gallery N, cafeteria), one trap per gate just outside it (looks only: steam vents at G1, G3
+  and G6, laser emitters at G2 and G5, decon sprinkler pipes at G4), eight `lst_hold` spots (control room, gallery,
+  inside G5 and G6).
+- 32 CT spawns: 14 on the atrium floor, 10 on the gallery, 8 in the control room. 32 T spawns (only when Last Stand
+  runs without creatures): 16 in the truck yard, 16 in the cell corridor.
+
+## Hand-edited source
+
+The user hand-edits v1 in the Loner-Strike map editor (Import `ls_lab.map`, then save the editor's own `.lsmap`;
+also what GameBanana's AI policy needs). **From then on the hand-edited file is the source: do not run
+`build_map.py` over it** (it would wipe the edits). After a hand edit: compile, `navgen.py` + `mapcheck.py`, load the
+map once for the .lsv and `bot_nav_analyze`, redo the overview and .res.
