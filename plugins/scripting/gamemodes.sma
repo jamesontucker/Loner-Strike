@@ -3715,9 +3715,23 @@ bool:has_access(id)
 
 public cmd_menu(id)
 {
+	// Practice: F3 opens the drill's menu first (gm_practice), the Game menu is an item in it
+	if (equali(g_ModeId[g_Cur], "practice") && callfunc_begin("prac_menu_open", "gm_practice.amxx") == 1)
+	{
+		callfunc_push_int(id)
+		callfunc_end()
+		return PLUGIN_HANDLED
+	}
 	if (has_access(id))
 		show_main(id)
 	return PLUGIN_HANDLED
+}
+
+// gm_practice's "Game menu" item
+public show_main_public(id)
+{
+	if (has_access(id))
+		show_main(id)
 }
 
 show_main(id)

@@ -31,7 +31,8 @@
     "laststand": "Hold the base against waves of creatures",
     "br": "Loot, outlast the closing zone, be the last one standing",
     "br_duo": "Battle Royale in pairs: knocked down, a partner gets you up",
-    "br_squads": "Battle Royale in squads of four: team up in the lobby"
+    "br_squads": "Battle Royale in squads of four: team up in the lobby",
+    "practice": "Drills: grenades, aim, prefire, retakes, executes"
   },
   "modeNames": {
     "classic": "Classic",
@@ -65,7 +66,8 @@
     "laststand": "Last Stand",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duos",
-    "br_squads": "Battle Royale: Squads"
+    "br_squads": "Battle Royale: Squads",
+    "practice": "Practice"
   },
   "addons": {
     "hook": {
