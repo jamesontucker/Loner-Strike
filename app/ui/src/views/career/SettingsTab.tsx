@@ -12,7 +12,6 @@ import { failed, type Fail, type Summary, type View } from "./types";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
 import MoreLinks from "./more/Links";
-import CoopHost from "./coop/CoopHost";
 
 const ALL_KEEP = 200;
 const ALL_CAP = 20000;
@@ -26,15 +25,15 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
       <header className="rooms-hdr">
         <div>
           <h1>{t("rooms.settings.title")}</h1>
-          <p className="rooms-dim"><Trans t={t} k="rooms.settings.sub" components={{ 0: <button type="button" className="link inline rooms-link" onClick={() => openTab("overlay")} /> }} /></p>
+          <p className="rooms-dim">{t("rooms.settings.subUx")}</p>
         </div>
       </header>
       <div className="rooms-setg">
         <div className="rooms-setl">
-          {view.recordings && <Storage view={view} setView={setView} />}
           <ThisCareer view={view} setView={setView} />
           {view.career.league && <LeagueSettings view={view} setView={setView} />}
-          <CoopHost view={view} setView={setView} openTab={openTab} />
+          {view.recordings && <Storage view={view} setView={setView} />}
+          {/* (co-op's friends and invites: Team › Friends; its night rules are there too) */}
         </div>
         <Sizes view={view} />
       </div>

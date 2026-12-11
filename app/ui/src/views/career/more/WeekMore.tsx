@@ -157,6 +157,8 @@ export function RestPanels({ view }: { view: View }) {
           ))}
         </div>
       </div>
+      <details className="hm-how">
+        <summary>{t("home.howTired")}</summary>
       <div className="lg-g3">
         <div className="wk-box">
           <h2>{t("moreLeague.tired.makesTitle")}</h2>
@@ -184,6 +186,7 @@ export function RestPanels({ view }: { view: View }) {
           <p className="lg-note lg-mt8">{t("moreLeague.tired.chatNote")}</p>
         </div>
       </div>
+      </details>
     </div>
   );
 }

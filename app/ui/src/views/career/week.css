@@ -360,3 +360,47 @@
 .wk-nogame { display: grid; gap: 6px; justify-items: start; }
 .wk-nogame p { margin: 0; }
 .wk-restnote { margin: 4px 0 0; }
+
+/* Home (careerux): the next night up top, the first-week guide, Needs you, Get ready's steps */
+.hm-top { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; margin: 0 0 14px; align-items: stretch; }
+.hm-top > :only-child { grid-column: 1 / -1; }
+.hm-next { display: flex; align-items: center; gap: 16px; border-top: 3px solid var(--signal); flex-wrap: wrap; }
+.hm-next-text { flex: 1; min-width: 200px; display: grid; gap: 2px; }
+.hm-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--bone-faint); }
+.hm-what { font: 800 32px/1.05 var(--head, "Big Shoulders Stencil Display", Impact, sans-serif); letter-spacing: .02em; }
+.hm-go { display: grid; gap: 4px; justify-items: center; }
+.hm-needs h2 { margin: 0 0 6px; }
+.hm-needs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hm-needs li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid rgba(0, 0, 0, .2); }
+.hm-needs li:first-child { border-top: 0; padding-top: 0; }
+.hm-tag { font-style: normal; font-size: 11px; font-weight: 700; background: var(--warn, #e5ca8d); color: var(--signal-ink, #26240f); padding: 0 5px; margin-inline-end: 6px; }
+.hm-weekhead { margin-top: 4px; }
+.hm-guide { display: flex; gap: 14px 22px; flex-wrap: wrap; align-items: center; border-inline-start: 3px solid var(--warn, #e5ca8d); background: rgba(229, 202, 141, .08); padding: 10px 14px; margin-bottom: 12px; }
+.hm-guide-now { flex: 1 1 360px; display: grid; gap: 3px; }
+.hm-guide-now b { font-size: 17px; }
+.hm-guide-now p { margin: 0; color: var(--bone-dim); max-width: 640px; }
+.hm-guide-row { display: flex; gap: 12px; align-items: center; margin-top: 4px; }
+.hm-guide-steps { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.hm-guide-steps button { border: 0; background: var(--side, #353c2f); color: var(--bone-faint); font: inherit; font-size: 12px; padding: 3px 8px; cursor: pointer; }
+.hm-guide-steps .done button { color: var(--ok); text-decoration: line-through; }
+.hm-guide-steps .cur button { background: var(--warn, #e5ca8d); color: var(--signal-ink, #26240f); font-weight: 700; }
+.hm-how { margin-top: 8px; }
+.hm-how > summary { cursor: pointer; color: var(--signal); font-weight: 600; margin-bottom: 8px; }
+.hm-rail { display: flex; gap: 3px; flex-wrap: wrap; margin: 0 0 14px; }
+.hm-rail button { flex: 1 1 180px; border: 0; text-align: start; background: var(--side, #353c2f); box-shadow: var(--sunken); padding: 8px 12px; color: var(--bone-faint); font: inherit; cursor: pointer; display: grid; }
+.hm-rail button b { color: var(--bone-dim); font-size: 15px; }
+.hm-rail button small { font-size: 12px; }
+.hm-rail button[aria-current="step"] { background: var(--panel); box-shadow: var(--raised), inset 0 -3px 0 var(--signal); }
+.hm-rail button[aria-current="step"] b { color: var(--bone); }
+.hm-rail button.done b::before { content: "✓ "; color: var(--ok); }
+.hm-rail .hm-rail-play { flex: 0 0 auto; display: block; background: var(--signal); color: var(--signal-ink, #26240f); font-weight: 700; font-size: 16px; padding: 8px 20px; box-shadow: var(--raised); }
+@media (max-width: 760px) {
+  .hm-top { grid-template-columns: 1fr; }
+  .hm-what { font-size: 26px; }
+  .hm-rail button { flex-basis: 30%; padding: 6px 8px; }
+  .hm-rail button small { display: none; }
+  .hm-rail .hm-rail-play { flex-basis: 100%; }
+}
+/* the career's header (careerux): where you are; the menu is in the sidebar */
+.career-head { display: flex; justify-content: space-between; align-items: center; gap: 6px 16px; flex-wrap: wrap; margin: 0 0 12px; font-size: 14px; color: var(--bone-faint); }
+.career-crumb b { color: var(--bone); }

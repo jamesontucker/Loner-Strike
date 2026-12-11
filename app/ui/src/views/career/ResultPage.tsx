@@ -7,7 +7,7 @@ import { useT } from "../../i18n";
 import { BusyButton, Info, useConfirm, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
-import { gk, memoryText, RecordingsPanel } from "./parts";
+import { gk, memoryText } from "./parts";
 import type { TabProps } from "./tabProps";
 import { failed, rating, type Career as CareerData, type Fail, type Line, type Night, type Note, type Outcome, type View } from "./types";
 import { clanName, clanOf, goTo, outcomeOf, picked, roundName, useReplay } from "./weekKit";
@@ -21,10 +21,12 @@ import AfterMatch from "./feel/AfterMatch";
 import type { FeelNight } from "./feel/types";
 
 export default function ResultPage({ view, setView, openTab }: TabProps) {
+  const { t } = useT("career");
   return (
     <>
       <Result view={view} setView={setView} openTab={openTab} />
-      {view.recordings && <RecordingsPanel view={view} setView={setView} />}
+      {/* (careerux: how many recordings are kept is Career settings › This career's Recording storage; it was here too) */}
+      {view.recordings && <p className="wk-sm wk-dim">{t("result.recordingsWhere")} <button type="button" className="link inline" onClick={() => openTab("settings")}>{t("menu.settings")}</button></p>}
     </>
   );
 }

@@ -560,7 +560,7 @@ export function SiteFoot({ view, cu, t, short }: { view: View; cu: SiteCustom; t
   );
 }
 
-export default function ClanSite({ view, setView, openTab }: TabProps) {
+export default function ClanSite({ view, setView, openTab, siteNav }: TabProps & { /** in the Browser: its sub-pages go through the window's history */ siteNav?: (p: string) => void }) {
   const { t } = useT("career");
   const more = view.more;
   const c = view.career;
@@ -572,6 +572,7 @@ export default function ClanSite({ view, setView, openTab }: TabProps) {
   if (!more) return <section className="panel more-page" data-more="ClanSite" />;
   const site = more.site;
   const go = (p: SubPage) => {
+    if (siteNav && p !== "join") return siteNav(p);
     if (p === "forums") return openMore(openTab as never, "m-forum");
     if (p === "join") return openTab(view.tryouts ? "tryouts" : "scouting");
     setPage(p);

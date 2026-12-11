@@ -270,14 +270,56 @@ export function resetFake() {
   mutable.phone.qr = QR;
 }
 const career = fixture("more-full");
-const careerList = { careers: [{ ...fixture("list").careers[0], id: career.career.id }] };
+// (careerux: the careers list with the half-season career first, the others behind it)
+const careerNew = fixture("fresh");
+// (careerux: a lived-in Browser and League for the preview: the forum's threads, fragwire.net's
+// headlines and the rivalries from career-more-league.spec)
+{
+  const W5 = (2004 - 2000) * 2 * 40 + 5;
+  const when = (week: number) => ({ year: 2004, season: "spring", week });
+  const v = career;
+  v.more.site.forum = [
+    { id: `rumor${W5 - 2}`, title: "more.forum.rumor.0.title", args: { name: "Celery", them: "Night Shift" }, posts: [{ who: "*", key: "more.forum.rumor.0", args: { name: "Celery", them: "Night Shift" }, when: when(3) }] },
+    { id: `claim${W5}`, title: "more.forum.claim.0.title", args: { tag: "bH", name: "Nap" }, posts: [{ who: "escape", key: "more.forum.claim.0", args: { tag: "bH", name: "Nap" }, when: when(5) }, { who: "nap", key: "more.forum.claim.1", args: { tag: "bH", name: "Nap" }, when: when(5) }, { who: "admin", key: "more.forum.verdict.notProven", args: { name: "Nap" }, when: when(5) }] },
+  ];
+  v.more.site.news.push({ key: "more.news.claim", args: { tag: "bH", name: "Nap", by: "Ctrl Alt Defeat" }, when: when(5) }, { key: "more.news.derby", args: { a: "Basement Heroes", b: "Night Shift", us: 11, them: 13, map: "de_nuke" }, when: when(5) });
+  const r = v.more.rivalry.rivals as { clan: string }[];
+  const set = (id: string, o: object) => {
+    const x = r.find((y) => y.clan === id);
+    if (x) Object.assign(x, o);
+  };
+  set("ns", { heat: 84, active: true, label: "grudge", w: 1, l: 3, streak: -2, why: ["more.rivalry.why.assigned", "more.rivalry.why.closeLoss", "more.rivalry.why.claim"], moments: [{ key: "more.rivalry.moment.won", args: { us: 13, them: 11, map: "de_dust2", best: "Leek" }, year: 2003, season: "fall", week: 3 }] });
+  set("cad", { heat: 45, active: true, label: "derby" });
+}
+const careerList = (() => {
+  const l = fixture("list");
+  // the half-season career first (week 5), then the same clan's brand-new career (week 1: the
+  // first-week guide shows there)
+  return { careers: [{ ...l.careers[0], id: career.career.id, week: career.career.week, name: "Basement Heroes" }, { ...l.careers[0], name: "Basement Heroes (new)" }] };
+})();
+/** the host's co-op panel: co-op on, Kev joined and in the five (career-coop.spec's fake host) */
+const coopHost = {
+  on: true, host: "You",
+  settings: { wait: 3, pings: false, balance: true, binding: false, spectators: false, port: 27015, game_address: "" },
+  friends: [{ id: "m1", name: "Kev", steam: true, player: { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady" }, seen: Math.floor(Date.now() / 1000) - 10, online: true, officer: false, version: "2.0.0", added: "2026-12-10 20:00", ready: null, measured: null }],
+  invites: [], max_friends: 4, people: 2, cap: 10,
+  reach: { addresses: ["203.0.113.40"], port: 27030 },
+  ready: null, server: null,
+  balance: { shift: 0, why: null, expected: null, start_up: false, started_up: false },
+  votes: [], suggestions: [], offnights: [], former: [],
+};
 
 export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean } = {}): unknown {
   const srv = target ? SERVERS.find((s) => s.id === target) : null;
   // Career
   if (path === "/api/career") return careerList;
+  if (path === "/api/career/world") return fixture("world");
+  if (path === "/api/career/hall") return fixture("hall");
+  if (path === "/api/coop/joined") return { joined: [], hall: [] };
+  if (path.startsWith("/api/career/") && path.endsWith("/coop")) return post ? { ok: true } : coopHost;
   if (path.startsWith("/api/career/")) {
     if (path.includes("/site-file/") || path.includes("/crest")) return { ok: true };
+    if (path.startsWith(`/api/career/${careerNew.career.id}`)) return structuredClone(careerNew);
     return structuredClone(career);
   }
   switch (path) {
@@ -432,6 +474,21 @@ export function fakeApi(req: IncomingMessage, res: ServerResponse, next: () => v
     return res.end();
   }
   if (!url.pathname.startsWith("/api/")) return next();
+  // (LS_MODEL_API: the game's own player models from a Tools dev server, for Career's portraits and
+  // the 3D team view; without it they 404 and Career draws its stand-ins)
+  if (url.pathname.startsWith("/api/tools/assets/model")) {
+    const api = process.env.LS_MODEL_API;
+    if (!api) {
+      res.statusCode = 404;
+      return res.end();
+    }
+    void fetch(api + url.pathname + url.search).then(async (r) => {
+      res.statusCode = r.status;
+      r.headers.forEach((v, k) => k !== "content-encoding" && k !== "content-length" && res.setHeader(k, v));
+      res.end(Buffer.from(await r.arrayBuffer()));
+    }, () => ((res.statusCode = 404), res.end()));
+    return;
+  }
   const target = (req.headers["x-target"] as string | undefined) || null;
   const post = req.method === "POST";
   let raw = "";

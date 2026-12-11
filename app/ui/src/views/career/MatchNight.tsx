@@ -5,7 +5,8 @@
 import { useEffect, useState } from "react";
 import { ON_THIS_COMPUTER } from "../../api";
 import { tr, useT } from "../../i18n";
-import { BusyButton } from "../../ui";
+import { BusyButton, Sheet } from "../../ui";
+import OverlayTab from "./OverlayTab";
 import { Crest } from "./art";
 import { Portrait } from "./models";
 import { CallBox, gk, rulesLine, until, when } from "./parts";
@@ -47,6 +48,7 @@ function nightLine(c: CareerData, n: Night, t: (k: string, a?: Record<string, st
 // ---- 10: match night ----------------------------------------------------------------------
 
 function MatchNight({ n, view, setView, openTab }: P) {
+  const [looks, setLooks] = useState(false);
   const { t } = useT("career");
   const c = view.career;
   const a = useNightActions(c, n, setView);
@@ -166,7 +168,13 @@ function MatchNight({ n, view, setView, openTab }: P) {
             {n.note && <li><span className="wk-lg">!</span><span className="career-warn">{n.note}</span></li>}
           </ul>
           <div className="wk-row wk-tonight-btns">
-            <button type="button" className="wk-btn" onClick={() => openTab("overlay")}>{t("week2.night.overlay")}</button>
+            <button type="button" className="wk-btn" onClick={() => setLooks(true)}>{t("week2.night.overlay")}</button>
+            {/* (careerux: no Overlay page in Career: what it looks like opens over this page) */}
+            {looks && (
+              <Sheet label={t("week2.night.overlay")} onClose={() => setLooks(false)} className="sheet overlay-looks-sheet">
+                <OverlayTab view={view} setView={setView} openTab={openTab} />
+              </Sheet>
+            )}
             <button type="button" className="wk-btn" onClick={() => openTab("week")}>{t("week2.back")}</button>
           </div>
         </div>

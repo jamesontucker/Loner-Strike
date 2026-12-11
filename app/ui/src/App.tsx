@@ -125,11 +125,8 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
 function OverlayButton() {
   const { t } = useT("nav");
   const toast = useToast();
-  // (inside Career its own top bar has Overlay: the page with the window, the in-game menu, the
-  // phone and "Open the overlay"; two buttons with one name doing different things confused people)
-  // (its place is kept there, unseen, so the bar doesn't shift on the way in and out of Career)
-  const section = useNav((s) => s.section);
-  const away = section === "career";
+  // (careerux: Career has no Overlay page of its own now, so this button shows there too)
+  const away = false as boolean;
   return (
     <button
       type="button"

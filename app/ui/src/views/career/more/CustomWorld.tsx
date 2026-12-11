@@ -3,6 +3,7 @@
 // can't be Hardcore (NewCareer disables it, the server refuses it too).
 import { useT } from "../../../i18n";
 import "./people.css";
+import { PresetText } from "./World";
 
 const PRESETS = ["focused", "standard", "full"];
 
@@ -14,8 +15,7 @@ export default function CustomWorld({ world, setWorld, custom, setCustom, busy }
       <div className="mp-preset" role="radiogroup" aria-label={t("morePeople.nc.living")}>
         {PRESETS.map((p) => (
           <button key={p} type="button" role="radio" aria-checked={world === p} disabled={busy} onClick={() => setWorld(p)} data-world={p}>
-            <b>{t(`morePeople.world.presets.${p}.name`)}</b>
-            <span>{t(`morePeople.nc.presets.${p}`)}</span>
+            <PresetText p={p} />
           </button>
         ))}
       </div>

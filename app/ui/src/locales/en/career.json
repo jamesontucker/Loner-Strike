@@ -357,7 +357,9 @@
     "clan": "Clan",
     "overlay": "Overlay",
     "settings": "Settings",
-    "backWeek": "The week"
+    "backWeek": "The week",
+    "home": "Home",
+    "browser": "Browser"
   },
   "night": {
     "scrim": "Scrim",
@@ -609,7 +611,8 @@
     },
     "lineUnplayed": "{{kind}} against {{clan}} on {{map}}, never played.",
     "shareMvp": "{{k}} kills, {{d}} deaths",
-    "shareLan": "Share the LAN"
+    "shareLan": "Share the LAN",
+    "recordingsWhere": "How many recordings are kept:"
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
@@ -2774,7 +2777,8 @@
     "on": "on",
     "off": "off",
     "values": "Borderless window {{borderless}} · menu key {{menu}} · phone page {{phone}}",
-    "change": "Change in Settings › Overlay →"
+    "change": "Change in Settings › Overlay →",
+    "noCareer": "Start a career to see your next night in the overlay."
   },
   "glossary": {
     "scrim": {
@@ -3197,7 +3201,8 @@
       "lengthNoteWait": "Picked at the start. When this season is over, short seasons can turn into normal ones (never back).",
       "lengthNote": "Picked at the start and kept for the whole career.",
       "wasShort": "Short seasons until {{season}} {{year}}",
-      "notifyTitle": "Notifications"
+      "notifyTitle": "Notifications",
+      "subUx": "How this career plays, then its recordings. Each choice says what it does. The in-game overlay is set up in the app's Settings › Overlay."
     }
   },
   "team2": {
@@ -3791,6 +3796,47 @@
         "rest": "Rest night. Took no time.",
         "restHow": "Everyone fresher",
         "noResult": "Played {{vs}}."
+      },
+      "what": {
+        "focused": {
+          "0": "Just your clan and the league",
+          "1": "The Browser keeps your clan site and the league forums",
+          "2": "No news site, HLTV crowds, cups or tiredness",
+          "3": "In matches: the basics (lo3, match point, a short report)"
+        },
+        "standard": {
+          "0": "Everything in Focused, plus extras that ask little of you",
+          "1": "The Browser adds fragwire.net news",
+          "2": "HLTV crowds on big matches",
+          "3": "A weekend cup about every 3 weeks (optional)",
+          "4": "Tiredness after many scrims; a rest night fixes it",
+          "5": "In matches: the screenshot, gg and trophy moments"
+        },
+        "full": {
+          "0": "Everything in Standard, plus the drama",
+          "1": "Cheating claims after big wins",
+          "2": "Real life: a player misses a night, with warning",
+          "3": "Broken gear and a gear shop",
+          "4": "Poaching and transfers",
+          "5": "#pickup games"
+        }
+      },
+      "time": {
+        "focused": "Time: the least",
+        "standard": "Time: about the same, plus a cup now and then",
+        "full": "Time: a few minutes more a week; at most one decision a week"
+      },
+      "recommended": "Recommended",
+      "featureText": {
+        "site": "Your clan's 2004 website, the league forums and fragwire.net, in the Browser.",
+        "hltv": "A viewer count on big matches. Crowds build reputation and bring sponsors.",
+        "cups": "About every 3 weeks, a one-day cup for prize money. Never required.",
+        "burnout": "Too many scrims tire players and they play a bit worse. A rest night fixes it.",
+        "claims": "After a big game a rival may accuse your star. Admins review it; a false claim backfires.",
+        "life": "Exams, jobs, moving house: a player misses a night, usually with a warning ahead.",
+        "gear": "Buy gear from the fund for small morale boosts. A PC can break before a match.",
+        "transfers": "Bigger clans try to take your star, only after warnings and only if he's unhappy. You can poach too.",
+        "pickup": "Your players join #pickup games between nights. A way to find talent."
       }
     },
     "gear": {
@@ -4298,7 +4344,8 @@
       "presetMark": "(preset)",
       "foot": "Change any switch and the preset shows \"Custom\". Relaxed consequences don't change these.",
       "mute": "Mute all match sounds from extras",
-      "when": "A night reads these when it starts: nothing changes in the middle of a match."
+      "when": "A night reads these when it starts: nothing changes in the middle of a match.",
+      "lightMeans": "Light = the short version: a shorter match report, big milestones only, no crowd at the trophy, one coach goal."
     },
     "announcers": {
       "classic": "Classic",
@@ -4412,6 +4459,123 @@
       "followed": "{{name}} went where I called ({{went}} of {{judged}}).",
       "ignored": "{{name}} did his own thing on my calls ({{went}} of {{judged}}).",
       "rageQuit": "{{name}} rage quit on us twice in one season."
+    }
+  },
+  "menu": {
+    "label": "Career",
+    "yourCareers": "Your careers",
+    "settings": "Career settings",
+    "roster": "Roster",
+    "recruit": "Recruit",
+    "friends": "Friends",
+    "overview": "This season",
+    "thisCareer": "This career",
+    "livingWorld": "Living world",
+    "ourSite": "Our clan site",
+    "forums": "League forums",
+    "hltv": "HLTV",
+    "claim": "Cheating claim",
+    "crest": "Crest & tag",
+    "fund": "Fund",
+    "trophies": "Trophies",
+    "scrapbook": "Scrapbook",
+    "gear": "Gear",
+    "rivals": "Rivals",
+    "cups": "Cups",
+    "transfers": "Transfers",
+    "make": "Make a player",
+    "life": "Fitness & life",
+    "pickup": "#pickup",
+    "getReady": "Get ready",
+    "result": "Result",
+    "why": "Why you lost",
+    "tryouts": "Tryouts",
+    "week": "week {{week}}",
+    "inDiv": "in {{division}}"
+  },
+  "browser": {
+    "lead": "The 2004 web around your clan: your site, the league forums, fragwire.net and HLTV. Links stay in this window.",
+    "titleSite": "{{name}} [{{tag}}] :: {{page}}",
+    "titleNews": "fragwire.net :: news",
+    "titleRival": "{{name}} :: home",
+    "titleHltv": "fragwire.net :: HLTV",
+    "titleClaim": "League admins :: cheating claims",
+    "linkHome": "{{tag}} home",
+    "back": "Back",
+    "forward": "Forward",
+    "refresh": "Refresh",
+    "home": "Home",
+    "address": "Address",
+    "links": "Links",
+    "done": "Done",
+    "internet": "Internet",
+    "backToBrowser": "Back to the Browser",
+    "rivalSites": "Rival sites"
+  },
+  "home": {
+    "nextUp": "Next up · {{day}}",
+    "restNight": "A rest night",
+    "matchLine": "a league match: it counts for the table",
+    "scrimLine": "a scrim: practice that counts a little",
+    "playNow": "Play now",
+    "toTonight": "Open tonight",
+    "needs": "Needs you",
+    "new": "New",
+    "cupOffer": "Weekend cup: {{name}}. A one-day bracket for prize money: ${{entry}} in, ${{prize}} to the winner. Never required.",
+    "look": "Look",
+    "tired_one": "{{names}} is tired and plays a bit worse until he rests.",
+    "tired_other": "{{names}} are tired and play a bit worse until they rest.",
+    "howTired": "How tiredness works",
+    "steps": {
+      "scouting": {
+        "name": "Scout them",
+        "sub": "their five against yours"
+      },
+      "practice": {
+        "name": "Plan & practice",
+        "sub": "plans, dry run, sparring"
+      },
+      "night": {
+        "name": "Play",
+        "sub": "play it, watch, or let bots play"
+      }
+    }
+  },
+  "guide": {
+    "title": "First week",
+    "of": "step {{n}} of {{count}}",
+    "skip": "Skip the guide",
+    "steps": {
+      "team": {
+        "title": "Meet your clan",
+        "text": "Your four, on the stage. Click one to see who they are: they remember what you do.",
+        "go": "Open Team"
+      },
+      "locker": {
+        "title": "Answer the Locker room",
+        "text": "Your clan talks on IRC. When someone waits for you, pick a reply. There's no wrong answer, and they remember it.",
+        "go": "Open the Locker room"
+      },
+      "ready": {
+        "title": "Get ready for your first scrim",
+        "text": "A scrim is practice that counts a little, and it's already booked. Look at the plans, then go to Play.",
+        "go": "Get ready"
+      },
+      "play": {
+        "title": "Play it, watch it, or let bots play",
+        "text": "Play it: you're one of the five, in the game. Watch: you spectate. Let bots play: they play it fast on a hidden server, and you get the result.",
+        "go": "Open tonight"
+      },
+      "result": {
+        "title": "Read the result",
+        "text": "The coach watched the recording: one thing that cost you, one to try, one to keep.",
+        "go": "Open the result"
+      },
+      "match": {
+        "title": "Your first match night",
+        "text": "This one counts for the table. Get ready walks you through it: scout their five, pick your plans, play.",
+        "go": "Get ready"
+      }
     }
   }
 }

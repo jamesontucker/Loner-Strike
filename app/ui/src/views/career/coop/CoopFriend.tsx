@@ -69,7 +69,7 @@ export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
       <div className="coop-join">
         <label className="coop-field">{t("join.paste")}<textarea rows={2} value={paste} placeholder="LSC1.…" onChange={(e) => check(e.target.value)} disabled={!ON_THIS_COMPUTER} /></label>
         {peek && <p className="rooms-small" data-coop-peek>{t("join.peek", { clan: peek.clan, host: peek.host, game: t(`games.${peek.game}`) })}</p>}
-        <div className="rooms-row">
+        <div className="rooms-row coop-joinrow">
           <label className="coop-field small">{t("join.name")}<input value={name} maxLength={24} placeholder={t("join.nameHint")} onChange={(e) => setName(e.target.value)} /></label>
           <BusyButton className="btn primary" busy={busy("coop:join")} label={t("join.btn")} busyLabel={t("join.joining")} disabled={!peek || !ON_THIS_COMPUTER} onClick={join} />
         </div>

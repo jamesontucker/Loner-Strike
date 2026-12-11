@@ -1,0 +1,29 @@
+/* The Browser (careerux, BrowserTab.tsx): the 2004 web in one Internet Explorer window (v6 look) */
+.ls-browser-page { display: grid; gap: 10px; }
+.ls-browser-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px 16px; flex-wrap: wrap; }
+.ls-browser-head h2 { margin: 0; font: 800 34px/1.05 var(--head, "Big Shoulders Stencil Display", Impact, sans-serif); letter-spacing: .02em; }
+.ls-browser-head p { margin: 2px 0 0; }
+.ls-browser { background: #c9c6bd; color: #111; box-shadow: 0 0 0 1px #14180f, 0 10px 26px rgba(0, 0, 0, .45); min-width: 0; }
+.ls-browser .ie-title { display: flex; gap: 8px; align-items: center; padding: 4px 8px; background: linear-gradient(#2a4f9b, #16357a); color: #fff; font: 700 13px Tahoma, Verdana, sans-serif; }
+.ls-browser .ie-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ls-browser .ie-title i { margin-inline-start: auto; font-style: normal; letter-spacing: 4px; }
+.ls-browser .ie-tools, .ls-browser .ie-addr, .ls-browser .ie-links { display: flex; gap: 4px; align-items: center; padding: 3px 8px; font: 12px Tahoma, Verdana, sans-serif; border-bottom: 1px solid #8d8a80; flex-wrap: wrap; }
+.ls-browser .ie-tools button, .ls-browser .ie-links button { border: 1px solid transparent; background: none; color: #111; font: 12px Tahoma, Verdana, sans-serif; padding: 2px 7px; cursor: pointer; border-radius: 0; box-shadow: none; }
+.ls-browser .ie-tools button:hover:not(:disabled), .ls-browser .ie-links button:hover { border-color: #8d8a80; background: #dcd9d0; }
+.ls-browser .ie-tools button:disabled { color: #8d8a80; cursor: default; }
+.ls-browser .ie-links button[aria-current="page"] { border: 1px solid #7a776e; background: #e4e1d8; box-shadow: inset 1px 1px 0 #fff; font-weight: 700; }
+.ls-browser .ie-links b { margin-inline-end: 4px; }
+.ls-browser .ie-addr .url { flex: 1; min-width: 0; background: #fff; box-shadow: inset 1px 1px 0 #7a776e; padding: 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-browser .ie-view { background: #0d1117; color: var(--bone); min-height: 360px; padding: 0; }
+.ls-browser .ie-status { display: flex; justify-content: space-between; padding: 2px 8px; font: 11px Tahoma, sans-serif; color: #333; border-top: 1px solid #8d8a80; }
+/* the pages' own app headers and their old IE strip: the window has them now */
+.ls-browser .ms-hdr, .ls-browser .ms-ie, .ls-browser .wk-hdr { display: none; }
+.ls-browser .ie-view > .ms, .ls-browser .ie-view > div > .wk-page, .ls-browser .ie-view > .wk-page { margin: 0; }
+.ls-browser .ie-view .ms-web { margin: 0; }
+.ls-browser .ie-view .wk-page, .ls-browser .ie-view > div > .wk-page { padding: 12px; background: var(--bg); }
+/* the forum and fragwire.net: one page each */
+.ls-browser [data-only="forum"] .lg-g21, .ls-browser [data-only="news"] .lg-g21 { display: block; }
+.ls-browser [data-only="forum"] .lg-g21 > .wk-box { display: none; }
+.ls-browser [data-only="news"] .lg-g21 > .lg-web { display: none; }
+.ls-browser-sheet { width: min(1180px, 96vw); max-height: 92vh; overflow: auto; }
+.ls-browser-sheet-head { margin-bottom: 8px; }

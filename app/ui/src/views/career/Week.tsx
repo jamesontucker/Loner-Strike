@@ -9,13 +9,14 @@ import { Crest } from "./art";
 import { ClockControls, RealTime, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
 import { oldWaiting, type Career as CareerData, type Clock, type Fate, type Night, type RoleView, type View } from "./types";
-import { clanName, clanOf, feed, goTo, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, NoGameLine, useGameReady, type Day, type DayItem } from "./weekKit";
+import { clanName, clanOf, feed, goTo, pick, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, NoGameLine, useGameReady, type Day, type DayItem } from "./weekKit";
 import "./week.css";
 import MoreLinks from "./more/Links";
 import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
 import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
+import { FirstWeek, NeedsYou, readyStart } from "./home";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -32,25 +33,48 @@ export default function Week({ view, setView, openTab }: TabProps) {
       <MoreLinks view={view} openTab={openTab} tab="week" />
       {/* the phone: the computer's notifications for this career, and its next night */}
       {!ON_THIS_COMPUTER && <CareerReminders career={c.id} />}
-      <section className="wk-hdr">
+      {/* Home (careerux): the one next thing first, then what waits for you, then the week */}
+      <FirstWeek view={view} openTab={openTab} />
+      <section className="hm-top">
+        {tonight && kindOf(tonight) === "rest" && (
+          <div className="hm-next wk-box">
+            <div className="hm-next-text">
+              <span className="hm-lbl">{t("home.nextUp", { day: dayName(tonightDay) })}</span>
+              <b className="hm-what">{t("home.restNight")}</b>
+            </div>
+            <RestUpNext view={view} setView={setView} openTab={openTab} tonight={tonight} />
+          </div>
+        )}
+        {tonight && kindOf(tonight) !== "rest" && (
+          <div className="hm-next wk-box">
+            {clanOf(c, tonight.vs) && <Crest clan={clanOf(c, tonight.vs)!} size={64} />}
+            <div className="hm-next-text">
+              <span className="hm-lbl">{t("home.nextUp", { day: dayName(tonightDay) })} · {nightKind(t, tonight)}</span>
+              <b className="hm-what">{t("night.vs", { clan: clanName(c, tonight.vs) })}</b>
+              <span className="wk-dim">{tonight.map} · {tonight.kind === "match" ? t("home.matchLine") : t("home.scrimLine")}</span>
+            </div>
+            {/* (one next step: when people in the Locker room wait for an answer, that comes first; the Career additions' questions never block: they take their default) */}
+            {oldWaiting(c) && tonight.state === "next" ? (
+              <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("week2.answerFirst")}</button>
+            ) : tonight.state === "next" ? (
+              <span className="hm-go">
+                <button type="button" className="wk-go" onClick={() => (pick("night", tonight.id), openTab(readyStart(tonight)))}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
+                <button type="button" className="link" onClick={() => goTo(openTab, "night", tonight.id)}>{t("home.playNow")}</button>
+              </span>
+            ) : (
+              <button type="button" className="wk-go" onClick={() => goTo(openTab, "night", tonight.id)}>{t("home.toTonight")}</button>
+            )}
+          </div>
+        )}
+        <NeedsYou view={view} openTab={openTab} />
+      </section>
+      <section className="wk-hdr hm-weekhead">
         <div>
           <h2>{t("week2.title")}</h2>
           <p className="wk-dim">
             {t("header.when", { season: t(`seasons.${c.season || "spring"}`), year: c.year, week: c.week })}. {realtime ? t("week2.paceRealtime") : t("week2.paceOwn")}
           </p>
         </div>
-        {tonight && kindOf(tonight) === "rest" && <RestUpNext view={view} setView={setView} openTab={openTab} tonight={tonight} />}
-        {tonight && kindOf(tonight) !== "rest" && (
-          <div className="wk-row wk-upnext">
-            <span className="wk-dim wk-sm">{t("week2.upNext", { day: dayName(tonightDay), kind: nightKind(t, tonight).toLowerCase() })}</span>
-            {/* (one next step: when people in the Locker room wait for an answer, that comes first; the Career additions' questions never block: they take their default) */}
-            {oldWaiting(c) && tonight.state === "next" ? (
-              <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("week2.answerFirst")}</button>
-            ) : (
-              <button type="button" className="wk-go" onClick={() => goTo(openTab, "night", tonight.id)}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
-            )}
-          </div>
-        )}
       </section>
       {warnings.length > 0 && (
         <section className="panel career-warnings" role="status">
@@ -73,19 +97,19 @@ export default function Week({ view, setView, openTab }: TabProps) {
           {c.league && <button type="button" className="wk-go" onClick={() => openTab("league")}>{t("week2.toSeasonEnd")}</button>}
         </div>
       )}
-      <Rhythm days={days} clock={view.clock} />
-      {/* (the first week, own pace: most days are rest nights; say once that they don't wait) */}
-      {!realtime && !c.nights.some((n) => n.state === "done") && <p className="wk-sm wk-dim wk-restnote">{t("week2.restPass")}</p>}
+      {/* (careerux: the rhythm line and the rest-night note are in the week's own "?" now) */}
+      {false && <Rhythm days={days} clock={view.clock} />}
       <RestPanels view={view} />
       {realtime && tonight?.at && tonight.state === "next" && view.clock && (
         <div className="wk-tonight-clock">
           <ClockControls c={c} n={tonight} clock={view.clock} setView={setView} />
         </div>
       )}
+      {/* (careerux: only what has something in it: no empty boxes in week 1) */}
       <section className="wk-three">
-        <ResultsFeed c={c} />
-        <BotsPlaying view={view} openTab={openTab} />
-        <ReputationBox rep={(view as View & { reputation?: Reputation }).reputation} />
+        {feed(c).length > 0 && <ResultsFeed c={c} />}
+        {(c.nights.some((n) => n.state === "simulating") || !!c.league?.running || (c.league?.queue?.length ?? 0) > 0) && <BotsPlaying view={view} openTab={openTab} />}
+        {c.nights.some((n) => n.state === "done" && n.kind === "scrim") && <ReputationBox rep={(view as View & { reputation?: Reputation }).reputation} />}
       </section>
       {realtime && view.clock && <RealTime c={c} clock={view.clock} setView={setView} />}
     </div>

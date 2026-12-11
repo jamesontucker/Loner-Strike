@@ -52,8 +52,7 @@ export default function World({ view, setView }: TabProps) {
         <div className="mp-preset mp-mt8" role="group" aria-label={t(P("world.living"))}>
           {w.presets.map((p) => (
             <button key={p} type="button" aria-pressed={w.preset === p} disabled={worldBusy} onClick={() => w.preset !== p && setPreset(p)} data-preset={p}>
-              <b>{t(P(`world.presets.${p}.name`))}</b>
-              <span>{t(P(`world.presets.${p}.text`))}</span>
+              <PresetText p={p} />
             </button>
           ))}
         </div>
@@ -61,7 +60,10 @@ export default function World({ view, setView }: TabProps) {
           {w.features.map((f) => (
             <label key={f.id} data-feature={f.id}>
               <input type="checkbox" checked={f.on} disabled={worldBusy} onChange={(e) => setFeature(f.id, e.target.checked)} />
-              {t(P(`world.features.${f.id}`))}
+              <span className="mp-ftxt">
+                <b>{t(P(`world.features.${f.id}`))}</b>
+                <span>{t(P(`world.featureText.${f.id}`))}</span>
+              </span>
               {busy(`more:world:${f.id}`) ? <small><Busy on label={saving} /></small> : !STANDARD.includes(f.id) && <small>{t(P("world.fullTag"))}</small>}
             </label>
           ))}
@@ -158,5 +160,27 @@ function NormalWeek({ view }: Pick<TabProps, "view" | "setView">) {
       </ul>
       <p className="mp-note mp-mt8">{asked ? t(P("world.asked"), { count: asked }) : t(P("world.askedNone"))}</p>
     </section>
+  );
+}
+
+/** A Living world preset, explained where you choose it (careerux): what you get, and the time it
+ *  costs. Used here and in New career. */
+const WHAT: Record<string, number> = { focused: 4, standard: 6, full: 6 };
+export function PresetText({ p }: { p: string }) {
+  const { t } = useT("career");
+  const lines = Array.from({ length: WHAT[p] ?? 0 }, (_, i) => t(P(`world.what.${p}.${i}`)));
+  return (
+    <>
+      <b>
+        {t(P(`world.presets.${p}.name`))}
+        {p === "standard" && <em className="mp-rec">{t(P("world.recommended"))}</em>}
+      </b>
+      {lines.length ? (
+        <ul className="mp-what">{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+      ) : (
+        <span>{t(P(`world.presets.${p}.text`))}</span>
+      )}
+      <small className="mp-time">{t(P(`world.time.${p}`))}</small>
+    </>
   );
 }

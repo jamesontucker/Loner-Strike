@@ -9,7 +9,21 @@ import { queryClient } from "../../queries";
 import { useNav } from "../../store";
 import type { PhoneInfo } from "../../types";
 import { tr, useT } from "../../i18n";
-import { BusyButton, SectionHead, Switch, useConfirm, useToast } from "../../ui";
+import { BusyButton, SectionHead, Sheet, Switch, useConfirm, useToast } from "../../ui";
+import { lazy, Suspense, useEffect, useState } from "react";
+import type { View as CareerView } from "../career/types";
+
+const OverlayTab = lazy(() => import("../career/OverlayTab"));
+
+/** What the overlay looks like (the old Career › Overlay page), with your career's night in it */
+function OverlayLooks({ id }: { id: string }) {
+  const [view, setView] = useState<CareerView | null>(null);
+  useEffect(() => {
+    if (id) void getJsonAt<CareerView>(`/api/career/${encodeURIComponent(id)}`, null).then((v) => v && "career" in v && setView(v)).catch(() => undefined);
+  }, [id]);
+  if (!view) return <p className="faint">{tr("career:overlay2.noCareer")}</p>;
+  return <OverlayTab view={view} setView={setView} openTab={() => undefined} />;
+}
 import type { Summary as CareerSummary } from "../career/types";
 
 type OvSettings = { borderless: boolean; menu: boolean };
@@ -58,7 +72,6 @@ export function OpenOverlayButton({ className = "btn" }: { className?: string })
  *  looks like (Career › Overlay). */
 export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
   const { t } = useT("settings");
-  const ask = useConfirm();
   const o = useOverlaySettings();
   const careers = useQuery({
     queryKey: ["careers-side", null],
@@ -78,17 +91,10 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
       </div>
     );
   };
-  const openCareerOverlay = () => {
-    // (Career opens inside a career, on its Overlay tab: the one you had open, else your first)
-    try {
-      if (!localStorage.getItem("ls.career")) localStorage.setItem("ls.career", careers.data?.careers?.[0]?.id ?? "");
-      localStorage.setItem("ls.career.inside", "1");
-      localStorage.setItem("ls.career.tab", "overlay");
-    } catch {
-      // storage off: Career's own start page
-    }
-    void crossGo("career", ask, { key: "settings", label: tr("nav:section.settings") }).then((ok) => ok && useNav.getState().go("career", "tab:overlay"));
-  };
+  // (careerux: Career has no Overlay page now; what it looks like opens here, over Settings)
+  const [looks, setLooks] = useState(false);
+  const openCareerOverlay = () => setLooks(true);
+
   return (
     <>
       <SectionHead title={t("overlay.title")} note={t("overlay.note")}>
@@ -117,6 +123,13 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
               <p className="muted">{t("overlay.looksNote")}</p>
             </div>
             <button type="button" className="link" onClick={openCareerOverlay}>{t("overlay.looksLink")}</button>
+            {looks && (
+              <Sheet label={t("overlay.looksLink")} onClose={() => setLooks(false)} className="sheet overlay-looks-sheet">
+                <Suspense fallback={<p className="faint">…</p>}>
+                  <OverlayLooks id={careers.data?.careers?.[0]?.id ?? ""} />
+                </Suspense>
+              </Sheet>
+            )}
           </div>
         )}
         <p className="muted small-note">{t("overlay.moved")}</p>

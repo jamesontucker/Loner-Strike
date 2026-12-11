@@ -10,6 +10,8 @@ export default mergeConfig(
   { ...base, server: { ...base.server, proxy: {} } },
   defineConfig({
     root: new URL("../..", import.meta.url).pathname,
+    // (LS_VITE_CACHE: a cache of its own, so two dev servers sharing node_modules don't fight)
+    ...(process.env.LS_VITE_CACHE ? { cacheDir: process.env.LS_VITE_CACHE } : {}),
     server: { port, strictPort: true, host: "127.0.0.1" },
     plugins: [{ name: "ls-fake-api", configureServer: (s) => void s.middlewares.use(fakeApi) }],
   }),

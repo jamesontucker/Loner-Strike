@@ -93,7 +93,7 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
                   <td><b>{f.name}</b><small>{t("joinedWhen", { when: f.added })}</small></td>
                   <td>{f.player ? <>{f.player.name}<small>{t(`pos.${f.player.pos}`)}{f.player.bench ? ` · ${t("bench")}` : ""}</small></> : <small>{t("makingPlayer")}</small>}</td>
                   <td>
-                    <label className="coop-check"><input type="checkbox" checked={f.officer} onChange={(e) => act(`officer:${f.id}`, { do: "officer", friend: f.id, on: e.target.checked }, t("saving"))} /> {t("officer")}</label>
+                    <label className="coop-check"><input type="checkbox" checked={f.officer} onChange={(e) => act(`officer:${f.id}`, { do: "officer", friend: f.id, on: e.target.checked }, t("saving"))} /> {t("officer.kicker")}</label>
                   </td>
                   <td>{f.online ? <span className="coop-on">{t("online")}</span> : <span className="rooms-dim">{t("seen", { when: ago(f.seen, t) })}</span>}<small>{f.version ? t("app", { version: f.version }) : ""}{!f.steam ? ` · ${t("noSteam")}` : ""}</small></td>
                   <td><BusyButton busy={busy(`remove:${f.id}`)} label={t("remove.btn")} busyLabel={t("saving")} disabled={!ON_THIS_COMPUTER} onClick={() => remove(f)} /></td>

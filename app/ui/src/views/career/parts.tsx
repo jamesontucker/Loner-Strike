@@ -11,7 +11,7 @@ import type { MoreTab } from "./more/pages";
 import { TrailSwitch } from "../TrailSwitch";
 
 
-export type Tab = "tryouts" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | MoreTab;
+export type Tab = "tryouts" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "fund" | "m-news" | MoreTab;
 
 export type StartWith = NewClan | { roster: string } | { takeover: string };
 export type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
