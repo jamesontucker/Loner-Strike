@@ -162,15 +162,16 @@ new bool:g_LscMissed
 // the night (BotProfile_Career.db has a profile by that name, for a stand-in). Anyone else watches
 // (spectators=1) or is kicked. Warmup waits for the people (peoplewait= seconds, 300; then a friend
 // who isn't there plays as a bot). A person who drops mid-match: the game pauses at the next freeze
-// time for up to 3 minutes; not back by then, a stand-in bot by their name plays on (a friend's; the
+// time for up to 3 minutes (holdsecs=); not back by then, a stand-in bot by their name plays on (a friend's; the
 // host has none), and leaves again when they come back. The brain gives each person their own group
 // (bot_ls_people "<name>/<pos>,...": who's here, the host first; ls_you_<side>_<i> back), the caller
 // tells each of them where by name, and each is judged every round ("people", "yous", "dropped" in
-// the result). debugpeople=<bot>/<pos>,... (bench tests only): bots of bots0 counted as people for
-// the calls and the judging (the brain's bot_ls_people_bots)
+// the result). holdsecs=<n>: the drop hold's wait (180). The app sends "gm_scrim holdcheck" over rcon every
+// 5 s on a co-op night, so the hold ends on time while the game is paused (tasks don't run then; an
+// engine forward is a second way). debugpeople=<bot>/<pos>,... (bench tests only): bots of bots0 counted as people for
+// the calls and the judging (the brain's bot_ls_people_bots); debugdrop=1: kicking one of them is a drop
 #define LSC_PEOPLE    5
 #define LSC_ROLE_SPEC 9
-#define LSC_HOLD_SECS 180
 #define TASK_LSC_KICK  8300
 #define TASK_LSC_NAME  8350
 #define TASK_LSC_SAY   8400
@@ -195,6 +196,9 @@ new g_DropN, g_DropName[LSC_MAXDROP][32], g_DropRound[LSC_MAXDROP], g_DropWhy[LS
 // while the game is paused (tasks don't); and one wanted once another pause is over
 new bool:g_LscHold, g_LscHoldAt, g_LscHoldFwd, g_LscBeatAt, bool:g_LscHoldNext
 new Float:g_LscWarmAt, g_LscPeopleWait = 300, Float:g_LscSayPeopleAt, Float:g_LscSayNext
+// holdsecs=: how long the drop hold waits (180, 10-600); the minutes left last said. debugdrop=1 (bench
+// tests only): a debugpeople bot that's kicked counts as a person who dropped
+new g_LscHoldSecs = 180, g_LscHoldMins, bool:g_LscDebugDrop
 // each round, each person's call (like g_RYou) and where
 new g_RYous[LSC_MAXR][LSC_PEOPLE], g_RYousAt[LSC_MAXR][LSC_PEOPLE][28]
 // (solo: the serial of your call when the round began; a round with no new call has none)
@@ -390,6 +394,17 @@ public srv_scrim()
 	else if (equal(a, "pause"))   request_pause(0, -1, "@HOST@")
 	else if (equal(a, "unpause")) do_unpause("@HOST@")
 	else if (equal(a, "timeout")) host_timeout()
+	else if (equal(a, "holdcheck"))
+	{
+		// (the app, over rcon every few seconds on a co-op night: rcon is still answered while the game is
+		// paused, when tasks don't run, so a drop hold ends on time whatever the engine calls)
+		lsc_hold_check()
+		if (g_LscHold)
+			server_print("[Match] hold: %d waiting, %d s in, game time %.1f", lsc_waiting(), get_systime() - g_LscHoldAt, get_gametime())
+		else
+			server_print("[Match] hold: off, game time %.1f", get_gametime())
+		return PLUGIN_HANDLED
+	}
 	else                          server_print("[Match] Unknown action.")
 	write_status()
 	return PLUGIN_HANDLED
@@ -1996,6 +2011,8 @@ bool:lsc_load()
 	g_LscHostLocal = true
 	g_LscHostAuth[0] = 0
 	g_LscPeopleWait = 300
+	g_LscHoldSecs = 180
+	g_LscDebugDrop = false
 	copy(g_LscName[0], charsmax(g_LscName[]), "Team 1")
 	copy(g_LscName[1], charsmax(g_LscName[]), "Team 2")
 	new line[512], key[16], val[400], humans[400], debugp[200]
@@ -2035,6 +2052,8 @@ bool:lsc_load()
 		else if (equal(key, "hostlocal")) g_LscHostLocal = str_to_num(val) != 0
 		else if (equal(key, "peoplewait")) g_LscPeopleWait = clamp(str_to_num(val), 5, 3600)
 		else if (equal(key, "debugpeople")) copy(debugp, charsmax(debugp), val)
+		else if (equal(key, "holdsecs"))  g_LscHoldSecs = clamp(str_to_num(val), 10, 600)
+		else if (equal(key, "debugdrop")) g_LscDebugDrop = str_to_num(val) != 0
 		else if (equal(key, "resume"))
 		{
 			new a[8], b[8], r[8]
@@ -2552,11 +2571,20 @@ lsc_pid(k)
 		return 0
 	if (g_LscPBot[k])
 	{
+		// (debugdrop: dropped, or its stand-in in, it's away)
+		if (g_LscPState[k] == PS_DROPPED || g_LscPState[k] == PS_STANDIN)
+			return 0
 		new p = lsc_find(g_LscPName[k])
 		return p && is_user_bot(p) ? p : 0
 	}
 	new p = g_LscPId[k]
 	return g_LscPState[k] == PS_HERE && p && is_user_connected(p) ? p : 0
+}
+
+// Person k can drop and be waited for: a person, or a debugpeople bot with debugdrop=1
+bool:lsc_droppable(k)
+{
+	return !g_LscPBot[k] || g_LscDebugDrop
 }
 
 // A real ID (a SteamID, or Reunion's VALVE_ one), not STEAM_ID_LAN / _PENDING / BOT / HLTV
@@ -2691,7 +2719,7 @@ public task_lsc_kick(taskid)
 	if (g_LscHostLocal && (equal(ip, "127.", 4) || equal(ip, "loopback")))
 		return
 	if (g_LscRole[id] == LSC_ROLE_SPEC && !g_LscSpecs)
-		server_cmd("kick #%d ^"This is a private clan night.^"", get_user_userid(id))
+		server_cmd("kick #%d ^"%s^"", get_user_userid(id), ls_t(id, "SC_COOP_KICK"))
 }
 
 // A person is here (or back): their slot, their name, their stand-in out, the hold over if it waited for them
@@ -2714,7 +2742,7 @@ lsc_person_in(id, slot)
 	}
 	server_print("[Match] Co-op Career night: %s is here (person %d)", g_LscPName[slot], slot)
 	if (was == PS_DROPPED || was == PS_STANDIN)
-		msg(0, "%s is back.", g_LscPName[slot])
+		msg(0, "SC_COOP_BACK", g_LscPName[slot])
 	g_LscSayPeopleAt = get_gametime() + 2.0
 	if (was == PS_DROPPED)
 	{
@@ -2741,7 +2769,20 @@ lsc_person_out(id, const why[])
 	g_LscRole[id] = -1
 	remove_task(TASK_LSC_KICK + id)
 	remove_task(TASK_LSC_NAME + id)
-	if (!g_Lsc || !g_LscCoop || slot < 0 || slot >= g_LscPN || g_LscPId[slot] != id)
+	// (debugdrop: a debugpeople bot kicked mid-match drops like a person; the quota goes down with it,
+	// so the game doesn't add another bot in its place)
+	if (g_Lsc && g_LscCoop && g_LscDebugDrop && is_user_bot(id) && g_Phase == PH_LIVE)
+	{
+		new name[32]
+		get_user_name(id, name, charsmax(name))
+		for (new k = 0; k < g_LscPN && slot < 0; k++)
+			if (g_LscPBot[k] && g_LscPState[k] != PS_DROPPED && g_LscPState[k] != PS_STANDIN && equal(name, g_LscPName[k]))
+				slot = k
+		if (slot < 0)
+			return
+		set_cvar_num("bot_quota", max(0, get_cvar_num("bot_quota") - 1))
+	}
+	else if (!g_Lsc || !g_LscCoop || slot < 0 || slot >= g_LscPN || g_LscPId[slot] != id)
 		return
 	g_LscPId[slot] = 0
 	if (g_Phase != PH_KNIFE && g_Phase != PH_VOTE && g_Phase != PH_LIVE)
@@ -2761,7 +2802,7 @@ lsc_person_out(id, const why[])
 		g_DropN++
 	}
 	server_print("[Match] Co-op Career night: %s dropped in round %d (%s: %s)", g_LscPName[slot], g_RN + 1, left ? "left" : "timeout", why)
-	msg(0, "%s dropped. The game waits up to 3 minutes for them at the next freeze time.", g_LscPName[slot])
+	msg(0, "SC_COOP_DROPPED", g_LscPName[slot], g_LscHoldSecs / 60, g_LscHoldSecs % 60)
 	lsc_hold_want()
 }
 
@@ -2770,7 +2811,7 @@ lsc_waiting()
 {
 	new n = 0
 	for (new k = 0; k < g_LscPN; k++)
-		if (!g_LscPBot[k] && g_LscPState[k] == PS_DROPPED && (!g_LscHold || get_systime() - max(g_LscPWaitFrom[k], g_LscHoldAt) < LSC_HOLD_SECS))
+		if (lsc_droppable(k) && g_LscPState[k] == PS_DROPPED && (!g_LscHold || get_systime() - max(g_LscPWaitFrom[k], g_LscHoldAt) < g_LscHoldSecs))
 			n++
 	return n
 }
@@ -2806,14 +2847,16 @@ lsc_hold_on()
 	g_LscHold = true
 	g_LscHoldAt = get_systime()
 	g_LscBeatAt = 0
+	g_LscHoldMins = (g_LscHoldSecs + 59) / 60
 	// (a forward the engine still calls while paused: its updates to each connected person)
 	if (!g_LscHoldFwd)
 		g_LscHoldFwd = register_forward(FM_UpdateClientData, "fw_lsc_hold_beat", 1)
 	new names[160]
 	for (new k = 0; k < g_LscPN; k++)
-		if (!g_LscPBot[k] && g_LscPState[k] == PS_DROPPED)
+		if (lsc_droppable(k) && g_LscPState[k] == PS_DROPPED)
 			format(names, charsmax(names), "%s%s%s", names, names[0] ? ", " : "", g_LscPName[k])
-	msg(0, "Paused: waiting up to 3 minutes for %s to come back.", names)
+	msg(0, "SC_COOP_HOLD", g_LscHoldSecs / 60, g_LscHoldSecs % 60, names)
+	server_print("[Match] Co-op hold on: up to %d s for %s", g_LscHoldSecs, names)
 }
 
 public fw_lsc_hold_beat(id, sendweapons, cd)
@@ -2844,13 +2887,19 @@ lsc_hold_check()
 		return
 	if (lsc_waiting())
 	{
-		// (every minute, how long the wait has left)
-		new waited = get_systime() - g_LscHoldAt
-		if (waited > 0 && waited % 60 == 0 && waited < LSC_HOLD_SECS)
-			msg(0, "Still waiting: %d:%02d left.", (LSC_HOLD_SECS - waited) / 60, (LSC_HOLD_SECS - waited) % 60)
+		// (each time another whole minute has gone: how long the wait has left; checked every second
+		// or every 5, so by the minute, not by the exact second)
+		new left = max(0, g_LscHoldSecs - (get_systime() - g_LscHoldAt))
+		new mins = (left + 59) / 60
+		if (mins < g_LscHoldMins && left > 0)
+		{
+			g_LscHoldMins = mins
+			msg(0, "SC_COOP_WAITING", left / 60, left % 60)
+		}
 		return
 	}
-	msg(0, "Back to the game.")
+	msg(0, "SC_COOP_RESUME")
+	server_print("[Match] Co-op hold over after %d s", get_systime() - g_LscHoldAt)
 	do_unpause("", true)
 }
 
@@ -2869,20 +2918,20 @@ lsc_hold_ended()
 public task_lsc_standins()
 {
 	for (new k = 1; k < g_LscPN; k++)
-		if (!g_LscPBot[k] && g_LscPState[k] == PS_DROPPED)
+		if (lsc_droppable(k) && g_LscPState[k] == PS_DROPPED)
 			lsc_standin_in(k)
 }
 
 // A friend's player plays as a bot (their profile has their name), on your clan's side
 lsc_standin_in(slot)
 {
-	if (slot <= 0 || slot >= g_LscPN || g_LscPBot[slot])
+	if (slot <= 0 || slot >= g_LscPN || !lsc_droppable(slot))
 		return
 	new CsTeams:side = lsc_clan_side()
 	server_cmd("bot_add_%s ^"%s^"", side == CS_TEAM_T ? "t" : "ct", g_LscPName[slot])
 	g_LscPState[slot] = PS_STANDIN
 	server_print("[Match] Co-op Career night: a stand-in plays for %s", g_LscPName[slot])
-	msg(0, "%s plays as a bot until they're back.", g_LscPName[slot])
+	msg(0, "SC_COOP_STANDIN", g_LscPName[slot])
 }
 
 // (bot_kick by name takes one off the quota too, so nobody's added in its place)
@@ -2922,7 +2971,7 @@ lsc_people_missing()
 			n++
 		else if (k > 0)
 		{
-			msg(0, "%s isn't here: their player plays as a bot tonight.", g_LscPName[k])
+			msg(0, "SC_COOP_ABSENT", g_LscPName[k])
 			lsc_standin_in(k)
 		}
 	}
@@ -2932,23 +2981,27 @@ lsc_people_missing()
 // The green line in warmup: who the people are tonight
 lsc_say_people()
 {
-	new line[190]
-	for (new k = 0; k < g_LscPN; k++)
-	{
-		new part[48]
-		if (k == 0 && !g_LscPName[0][0])
-			copy(part, charsmax(part), "the host")
-		else
-			copy(part, charsmax(part), g_LscPName[k])
-		if (g_LscPState[k] == PS_ABSENT && !g_LscPBot[k])
-			add(part, charsmax(part), " (not here yet)")
-		else if (g_LscPState[k] == PS_STANDIN)
-			add(part, charsmax(part), " (a bot tonight)")
-		format(line, charsmax(line), "%s%s%s", line, k ? ", " : "", part)
-	}
 	for (new p = 1; p <= MaxClients; p++)
-		if (is_human(p))
-			client_print_color(p, print_team_default, "^4[Career] Tonight's people: %s. /ready counts people only.", line)
+	{
+		if (!is_human(p))
+			continue
+		// (in each person's own language)
+		new line[190]
+		for (new k = 0; k < g_LscPN; k++)
+		{
+			new part[64]
+			if (k == 0 && !g_LscPName[0][0])
+				copy(part, charsmax(part), ls_t(p, "SC_COOP_THE_HOST"))
+			else
+				copy(part, charsmax(part), g_LscPName[k])
+			if (g_LscPState[k] == PS_ABSENT && !g_LscPBot[k])
+				format(part, charsmax(part), "%s %s", part, ls_t(p, "SC_COOP_NOT_HERE"))
+			else if (g_LscPState[k] == PS_STANDIN)
+				format(part, charsmax(part), "%s %s", part, ls_t(p, "SC_COOP_BOT_TONIGHT"))
+			format(line, charsmax(line), "%s%s%s", line, k ? ", " : "", part)
+		}
+		client_print_color(p, print_team_default, "%L", p, "SC_COOP_PEOPLE", line)
+	}
 }
 
 // Every second after warmup: people on your clan's side, spectators off the teams, the drop hold
