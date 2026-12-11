@@ -47,6 +47,9 @@ use std::time::{Duration, Instant};
 
 /// How long a reply may take inside llama-server (the plugin waits about 5 s in all).
 const GEN_TIMEOUT: Duration = Duration::from_millis(4000);
+/// How long a Locker room reply may take inside llama-server: nobody waits on a round there, and a
+/// cold prompt on a busy computer (the game and a server running) can pass the game's 4 s.
+const TALK_GEN_TIMEOUT: Duration = Duration::from_secs(12);
 /// How long loading a model may take before it counts as not working.
 const LOAD_TIMEOUT: Duration = Duration::from_secs(120);
 /// The Try it sheet keeps the server up while it's open; it says so every 20 s.
@@ -229,6 +232,55 @@ pub(crate) fn reply_now(req: &ReplyReq) -> Option<String> {
         }
     });
     write_reply(&req.clone().tidy()).ok().and_then(|w| w.text)
+}
+
+/// A reply for Career's Locker room in the model's own words, never silence by accident: the
+/// model is kept wanted (as the page's /api/smartchat/try/start does, in case its keep-alive lapsed),
+/// waited for while it's still starting (up to `wait`), asked with a longer time limit than a game's,
+/// and asked once more when the filter drops its line or it stays silent. Err says why there's no
+/// reply (for the log; the Locker room answers with a written line then). Blocking: a worker thread.
+pub(crate) fn talk_reply(req: &ReplyReq, wait: Duration) -> Result<String, String> {
+    if !ready_for_talk() {
+        return Err("AI Conversation is off, or no model is downloaded or can run here".into());
+    }
+    let m = chosen().ok_or("no model is downloaded")?;
+    with_run(|r| {
+        if r.trial.map_or(true, |(t, _)| t.id != m.id) {
+            r.failed.remove(m.id);
+        }
+        r.trial = Some((m, Instant::now()));
+    });
+    // (the watch loop starts it within 2 s and marks it ready once it answers)
+    let started = Instant::now();
+    loop {
+        let (failed, ready) = with_run(|r| {
+            if let Some((_, at)) = r.trial.as_mut() {
+                *at = Instant::now();
+            }
+            (r.failed.get(m.id).cloned(), r.get(m.id).is_some_and(|x| x.ready))
+        });
+        if let Some(why) = failed {
+            return Err(format!("{} didn't start: {why}", m.name));
+        }
+        if ready {
+            break;
+        }
+        if started.elapsed() > wait {
+            return Err(format!("{} was still starting after {} s", m.name, wait.as_secs()));
+        }
+        std::thread::sleep(Duration::from_millis(250));
+    }
+    let req = req.clone().tidy();
+    let mut why = String::new();
+    for _ in 0..2 {
+        match write_reply_in(&req, TALK_GEN_TIMEOUT) {
+            Ok(Written { text: Some(t), .. }) => return Ok(t),
+            Ok(w) => why = format!("the reply was dropped by the filter or empty ({:?})", w.raw.unwrap_or_default()),
+            Err(e) if e == "busy" || e.contains("timed out") || e.contains("timeout") => why = e,
+            Err(e) => return Err(e),
+        }
+    }
+    Err(why)
 }
 
 /// The model your own game uses: the chosen one, if it's downloaded.
@@ -608,6 +660,11 @@ pub struct Written {
 
 /// One reply from the running model (blocking: call from a worker thread).
 fn write_reply(req: &ReplyReq) -> Result<Written, String> {
+    write_reply_in(req, GEN_TIMEOUT)
+}
+
+/// The same, with its own time limit for llama-server.
+fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     let (port, model) = with_run(|r| {
         // (in a game the plugin asks the trained model itself, with the game's own prompt; the
         // Try it sheet still comes here)
@@ -625,16 +682,16 @@ fn write_reply(req: &ReplyReq) -> Result<Written, String> {
         IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
         return Err("busy".into());
     }
-    let res = generate(port, model, req);
+    let res = generate(port, model, req, limit);
     IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
     res
 }
 
 /// Asks llama-server on `port` for one reply and filters it.
-fn generate(port: u16, model: &Model, req: &ReplyReq) -> Result<Written, String> {
+fn generate(port: u16, model: &Model, req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     let started = Instant::now();
     let (path, body) = reply::request_body(model.mode, req);
-    let res = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(GEN_TIMEOUT).json(&body).send();
+    let res = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(limit).json(&body).send();
     let v: Value = res.map_err(|e| e.to_string())?.json().map_err(|e| e.to_string())?;
     let raw = reply::answer_text(model.mode, &v).unwrap_or_default();
     // asked for {"say", "do"} (chat models, with actions offered): the line and the action
@@ -1141,7 +1198,7 @@ mod tests {
                         ..Default::default()
                     }
                     .tidy();
-                    match generate(s.port, m, &r) {
+                    match generate(s.port, m, &r, GEN_TIMEOUT) {
                         Ok(w) => println!("  [{round}] {bot:>13} ({mood:>6}) <- {msg:<32} {:>5} ms  {:?}  {}", w.ms, w.text, w.raw.map(|r| format!("rejected: {r:?}")).unwrap_or_default()),
                         Err(e) => println!("  [{round}] {bot} error {e}"),
                     }
