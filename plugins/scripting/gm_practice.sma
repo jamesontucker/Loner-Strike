@@ -208,13 +208,13 @@ public plugin_init()
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0");
 	register_event("DeathMsg", "ev_death", "a");
 
-	RegisterHam(Ham_Spawn, "player", "ham_spawn_post", 1);
-	RegisterHam(Ham_TraceAttack, "player", "ham_trace_attack");
-	RegisterHam(Ham_TakeDamage, "player", "ham_take_damage_post", 1);
+	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
+	RegisterHamPlayer(Ham_TraceAttack, "ham_trace_attack");
+	RegisterHamPlayer(Ham_TakeDamage, "ham_take_damage_post", 1);
 	register_forward(FM_SetModel, "fw_set_model_post", 1);
 	RegisterHam(Ham_Use, "func_button", "ham_button_use", 1);
 	RegisterHam(Ham_TraceAttack, "info_target", "ham_target_hit");
-	RegisterHam(Ham_TakeDamage, "player", "ham_take_damage_pre");
+	RegisterHamPlayer(Ham_TakeDamage, "ham_take_damage_pre");
 	new const GUNS[][] = { "weapon_p228", "weapon_scout", "weapon_xm1014", "weapon_mac10", "weapon_aug", "weapon_elite",
 		"weapon_fiveseven", "weapon_ump45", "weapon_sg550", "weapon_galil", "weapon_famas", "weapon_usp", "weapon_glock18",
 		"weapon_awp", "weapon_mp5navy", "weapon_m249", "weapon_m3", "weapon_m4a1", "weapon_tmp", "weapon_g3sg1",
