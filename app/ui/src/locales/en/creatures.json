@@ -595,7 +595,7 @@
     "walk": "Walk",
     "fly": "Fly",
     "walkNote": "Walks the nav mesh like a player.",
-    "flyNote": "Flies at its cruise height, over gaps and people's heads. Where a map has no airspace, a mode brings its stand-in instead.",
+    "flyNote": "Flies over gaps and people's heads instead of walking the nav mesh. Where a map has no airspace, a mode brings its stand-in instead.",
     "flies": "flies",
     "cruiseHeight": "Cruise height",
     "cruiseNote": "Above the floor, capped by the ceiling",
