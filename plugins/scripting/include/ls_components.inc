@@ -688,6 +688,12 @@ native ls_wave_cap(n);
 native ls_wave_cap_now();
 /** Tiers (yellow from round 15, red-orange from 20) on or off. */
 native ls_wave_tiers(bool:on);
+/** Flying creatures (controller, stukabat, Studio fliers): 0 off (their stand-ins come), 1 as the round
+    table plans them, 2 earlier (4 rounds sooner). They come in from air spawners (air=1, or a spawner
+    96+ units over the floor); a map without one gets the stand-ins. */
+native ls_wave_fliers(mode);
+/** Air spawners on this map (their count); out = the first one's spot. */
+native ls_wave_airspace(Float:out[3]);
 /** This round's planned count and how many the table has made so far. */
 native ls_wave_planned();
 native ls_wave_spawned();

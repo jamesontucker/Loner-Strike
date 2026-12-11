@@ -13,7 +13,8 @@
  * Settings: lst_waves, lst_difficulty, lst_prepare, lst_break, lst_revive, lst_drops,
  * lst_creatures, lst_defenders, lst_wait_human (1: the stand waits for a person on CT),
  * lst_overrun, lst_last_chance, lst_lives (Nightmare), lst_base_radius (laststand.cfg explains them),
- * lst_buy_anywhere, lst_shop_scale. docs/COMPONENTS.md has the components; docs/CREATURES.md the
+ * lst_buy_anywhere, lst_shop_scale, lst_fliers (Flying creatures: 0 off, 1 the round table, 2 earlier).
+ * docs/COMPONENTS.md has the components; docs/CREATURES.md the
  * creatures.
  */
 
@@ -98,6 +99,7 @@ new Float:g_doubleUntil, Float:g_instaUntil;
 new g_special;	/* this round: 0 normal, 1 boss, 2 a special pack (ls_wave_kind) */
 new g_cAliveMax;
 new g_cTiers;
+new g_cFliers;
 new g_capShown;
 #define ROUND_SOUND "buttons/bell1.wav"
 new g_record;
@@ -181,7 +183,10 @@ public plugin_precache()
 	/* creature types can only spawn mid-map if they were precached as the map loaded */
 	g_hasCreatureDll = get_cvar_pointer("ls_creature_ver") != 0;
 	g_cCreatures = register_cvar("lst_creatures", "1");
+	g_cFliers = register_cvar("lst_fliers", "1");
 	keeper_precache();
+	/* (Flying creatures: before the table's types are listed - off, only their stand-ins load) */
+	ls_wave_fliers(get_pcvar_num(g_cFliers));
 	/* the round table: waves.ini [laststand] if the Creature Studio wrote one, else the built-in */
 	ls_wave_table("laststand", 2, true);
 	if (g_hasCreatureDll && get_pcvar_num(g_cCreatures))
@@ -1140,6 +1145,7 @@ stock start_wave(n)
 	ls_wave_scale(diff_mult(false), diff_mult(true));
 	ls_wave_cap(get_pcvar_num(g_cAliveMax));
 	ls_wave_tiers(get_pcvar_num(g_cTiers) != 0);
+	ls_wave_fliers(get_pcvar_num(g_cFliers));
 	ls_wave_start(n);
 	g_planned = ls_wave_planned();
 	new kind[16];

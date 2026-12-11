@@ -228,7 +228,14 @@ each spawner, one every `rate` s within `radius`. Each enemy: `ls_on_wave_spawn`
 own creature and calls `ls_wave_track`); otherwise a dead player of the spawner's `team` comes back
 there (bots first; people too with `humans=1`). Cleared when all are spawned and dead.
 - Keys: `team` (1), `wave_min` (4), `wave_max` (12), `waves` (10), `rate` (1.5), `radius`, `types`,
-  `auto` (start by itself after `prepare`, next wave `between` s after a clear), `humans`, `target` (on clear).
+  `auto` (start by itself after `prepare`, next wave `between` s after a clear), `humans`, `target` (on clear),
+  `air` (1: an **air spawner**, where fliers come in; a spawner placed 96+ units over the floor is one too).
+- Air spawners (the round table): fliers (`movement = fly` types: the controller, the stukabat) come in only
+  there, never through the ground spawners and the gates; a flocking type (`flock`, the stukabat 3-5) comes as a
+  flock, out of the asking spawner's share. Air spawners don't take a share of the walkers. Put them where the
+  map's air reaches the fight: under a broken skylight, high in a hangar, just inside a wall's CLIP line. A map
+  with none gets each flier's stand-in (the log says so once), and the Last Stand kit check says "no airspace
+  for fliers".
 - Forwards: `ls_on_wave_start(wave)`, `ls_on_wave_spawn(ent, wave, origin[3], types[])` *(handled: you spawned it)*,
   `ls_on_wave_cleared(wave)`.
 - Natives: `ls_wave_start(wave = 0)`, `ls_wave_stop`, `ls_wave_current`, `ls_wave_alive`, `ls_wave_track(ent)`.
@@ -530,7 +537,8 @@ on; each `ls_wave_start(n)` then plans the round and the spawners make the creat
   mode's count scale; 60 % of that in a boss round, 70 % in a pack round. Alive at once: `ls_wave_cap(n)`, or
   16 + 2 per defender (20-96), never over the game DLL's adaptive cap (followed through the round).
 - **Which:** types unlock by round (zombie 1, runner 2, babycrab and spitter 4, brute 5, vortigaunt 8,
-  assassin 9, soldier 10, controller 12, stukabat 14), picked by role (fodder, flankers, ranged, tanks: the
+  assassin 9, soldier 10, controller 12, stukabat 14; the fliers 4 rounds sooner with `ls_wave_fliers(2)`, never
+  with `ls_wave_fliers(0)`: their stand-ins instead; Last Stand's `lst_fliers`), picked by role (fodder, flankers, ranged, tanks: the
   others grow each round) and weight; a type the server lacks gets its stand-in. Walkers start running from
   round 3 (+10 % a round, 72 % at most). A baby garg at round 7, a garg or gonarch every 5 rounds from 10,
   a hound pack or snark swarm every 6, heavies from round 11; tiers 2 and 3 from rounds 15 and 20
@@ -544,6 +552,10 @@ on; each `ls_wave_start(n)` then plans the round and the spawners make the creat
 - **How the creatures act:** by default they hunt the defenders from anywhere (`aggression 1`) and never flee
   (`flee_hp 0`). `ls_wave_creature_ai(hunt, flee)` sets the mode's own (flee 1: the type's flee point). A waves.ini
   section's `hunt = 0` / `flee = own`, or `hunt=0 flee=own` in one wave's line, override it for those waves.
+- **Fliers:** `ls_wave_fliers(mode)` (0 off, 1 the table, 2 earlier); `ls_wave_airspace(Float:out[3])` (air
+  spawners on the map, out = the first). A round that can bring fliers sends the bots `ls_mode airwatch` at the
+  first air spawner (one defender keeps an eye on it). Whether a type flies (and its flock) comes from the brain
+  (`ls_creature info`, ls_creature_ver 5).
 - Natives: `ls_wave_table_off`, `ls_wave_scale(count, hp)`, `ls_wave_cap`, `ls_wave_cap_now`, `ls_wave_planned`,
   `ls_wave_spawned`, `ls_wave_kind(out[], len)` (0 normal, 1 boss, 2 pack), `ls_wave_hp_mult`,
   `ls_wave_type_pay(type[])`, `ls_wave_is_big(type[])`, `ls_wave_types(out[], len, upto)` (for

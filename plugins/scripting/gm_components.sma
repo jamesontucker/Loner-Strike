@@ -187,6 +187,18 @@ new Float:g_floor[MAX_COMP];
 new Float:g_va[MAX_COMP][3];
 new Float:g_vb[MAX_COMP][3];
 new Float:g_r[MAX_COMP];
+/* fliers (the brain's movement = fly types: controller, stukabat, Studio fliers). They come in from
+   air spawners (key air=1, or a spawner 96+ units over the floor), never the gates; a map with none
+   gets each one's stand-in. g_wtFliers: 0 off (the stand-ins always), 1 the round table (controller
+   from 12, stukabat from 14), 2 earlier (from 8 and 10). Set by ls_wave_fliers (Last Stand: lst_fliers) */
+#define WT_FLY_TYPES 48
+#define WT_FLY_EARLIER 4
+new g_wtFliers = 1;
+new g_wtFlyType[WT_FLY_TYPES][32], g_wtFlyIs[WT_FLY_TYPES], g_wtFlyMin[WT_FLY_TYPES], g_wtFlyMax[WT_FLY_TYPES], g_wtFlyN;
+new g_wtAirState[MAX_COMP];		/* 0 not looked at yet, 1 on the ground, 2 in the air */
+new g_wtSpawnSlot = -1;			/* the spawner asking for one (wave_spawn_one) */
+new g_wtAirNext;
+new bool:g_wtNoAirSaid;
 new Float:g_h[MAX_COMP];
 new bool:g_box[MAX_COMP];
 new Float:g_mins[MAX_COMP][3];
@@ -3338,7 +3350,9 @@ stock bool:wave_spawn_one(s)
 	ExecuteForward(g_fwWaveSpawn, ret, g_ent[s], g_wave, arr, types);
 	if (ret >= PLUGIN_HANDLED)
 		return true;
+	g_wtSpawnSlot = s;
 	new wt = wt_spawn(o); /* W1: the round table's creature */
+	g_wtSpawnSlot = -1;
 	if (wt)
 		return wt > 0;
 	/* a dead player of the spawner's team, bots first */
@@ -11095,6 +11109,8 @@ stock up_natives()
 	register_native("ls_wave_scale", "n_wave_scale");
 	register_native("ls_wave_cap", "n_wave_cap");
 	register_native("ls_wave_tiers", "n_wave_tiers");
+	register_native("ls_wave_fliers", "n_wave_fliers");
+	register_native("ls_wave_airspace", "n_wave_airspace");
 	register_native("ls_wave_planned", "n_wave_planned");
 	register_native("ls_wave_spawned", "n_wave_spawned");
 	register_native("ls_wave_kind", "n_wave_kind");
@@ -13931,16 +13947,29 @@ stock wt_plan()
 		total = floatround(float(total) * 0.7);
 	total = max(total, 1);
 	set_pcvar_num(g_cWaveAlive, wt_alive_cap());
-	new nsp = 0;
+	/* (air spawners don't take a share: the ground ones ask for every creature, and a flier among
+	   them is sent up to an air spawner; a map with only air spawners shares among those) */
+	new nsp = 0, nground = 0;
 	for (new s = 0; s < g_nslots; s++)
 		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s])
+		{
 			nsp++;
+			if (!wt_air(s))
+				nground++;
+		}
+	if (nground)
+		nsp = nground;
 	g_wtPlanned = 0;
 	new i = 0;
 	for (new s = 0; s < g_nslots; s++)
 	{
 		if (!g_ent[s] || g_kind[s] != K_WAVE || !g_on[s])
 			continue;
+		if (nground && wt_air(s))
+		{
+			g_aux[s] = 0;
+			continue;
+		}
 		new each = total / max(nsp, 1) + (i < total % max(nsp, 1) ? 1 : 0);
 		if (!g_wtBossDone && i == 0)
 			each++;
@@ -13948,6 +13977,19 @@ stock wt_plan()
 		g_wtPlanned += each;
 		i++;
 	}
+	/* fliers in this wave's table and air to come in by: one defender watches it (the brain's air watch) */
+	new Float:air[3], nair = 0;
+	for (new s = 0; s < g_nslots; s++)
+		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s] && wt_air(s))
+		{
+			if (!nair)
+				vcopy(g_org[s], air);
+			nair++;
+		}
+	if (nair && g_wtFliers && g_wtCreatures && wt_fliers_due(n))
+		hint("airwatch %.0f %.0f %.0f 0", air[0], air[1], air[2]);
+	else
+		hint("airwatch off");
 	log_amx("Wave %d: %d %s against %d defenders (creature health x%.2f, %d%% of the walkers run, %d alive at most%s%s%s)", n, g_wtPlanned, g_wtCreatures ? "creatures" : "zombie bots", wt_defenders(), wt_hp_mult(), floatround(100.0 * wt_fast_share(n)), wt_alive_cap(),
 		g_wtBossDone ? "" : ", boss wave", g_wtSpecial == WX_HOUND ? ", hound pack" : (g_wtSpecial == WX_SNARK ? ", snark swarm" : ""), g_wtHeavyLeft ? ", with heavies" : "");
 }
@@ -14024,14 +14066,57 @@ stock wt_spawn(const Float:origin[3])
 		return 0;
 	new type[32];
 	new bool:boss = wt_pick_type(type, charsmax(type));
-	new Float:o[3];
+	new Float:o[3], Float:ground[3];
 	vcopy(origin, o);
 	o[2] = quiet_floor(origin, 0) + 1.0;
+	vcopy(o, ground);
+	/* a flier: in from an air spawner, a flock of them for a flocking type; Flying creatures off, or
+	   no airspace on this map: its stand-in on the ground instead */
+	new fmin, fmax, flock = 1, air = -1;
+	if (wt_flier(type, fmin, fmax))
+	{
+		air = g_wtFliers ? wt_air_pick() : -1;
+		if (air < 0 || !air_spot_near(air, o))
+		{
+			if (air < 0 && g_wtFliers && !g_wtNoAirSaid)
+			{
+				g_wtNoAirSaid = true;
+				log_amx("Waves: %s has no airspace for fliers (no ls_wave_spawner with air=1 or up in the air): %s and other fliers come as their stand-ins.", g_mapname, type);
+			}
+			air = -1;
+			vcopy(ground, o);
+			new fb[32];
+			wt_type_fallback(type, fb, charsmax(fb));
+			if (fb[0])
+				copy(type, charsmax(type), fb);
+		}
+		else
+		{
+			flock = random_num(fmin, max(fmin, fmax));
+			/* (the flock comes out of the asking spawner's share of the wave) */
+			if (g_wtSpawnSlot >= 0)
+				flock = min(flock, max(g_aux[g_wtSpawnSlot], 1));
+		}
+	}
 	/* walking fodder: early rounds walk, later ones run */
 	new speed = 0;
 	if (equal(type, "zombie") && random_float(0.0, 1.0) >= wt_fast_share(g_wave))
 		speed = 110;
 	new cr = wt_creature(type, o, speed);
+	if (!cr && air >= 0)
+	{
+		/* (a flier this server can't make - no model: its stand-in, on the ground) */
+		air = -1;
+		flock = 1;
+		vcopy(ground, o);
+		new fb[32];
+		wt_type_fallback(type, fb, charsmax(fb));
+		if (fb[0])
+		{
+			copy(type, charsmax(type), fb);
+			cr = wt_creature(type, o, speed);
+		}
+	}
 	if (!cr)
 	{
 		/* a type this server doesn't have: the one it stands in for (twice) */
@@ -14063,6 +14148,28 @@ stock wt_spawn(const Float:origin[3])
 	g_wtFail = 0;
 	if (boss)
 		g_wtBossDone = true;
+	wt_finish(cr, type);
+	/* the rest of a flock, round the same air spawner */
+	new extra = 0;
+	for (new k = 1; k < flock && air >= 0; k++)
+	{
+		new Float:o2[3];
+		if (!air_spot_near(air, o2))
+			break;
+		new more = wt_creature(type, o2, 0);
+		if (!more)
+			break;
+		wt_finish(more, type);
+		extra++;
+	}
+	if (extra && g_wtSpawnSlot >= 0)
+		g_aux[g_wtSpawnSlot] = max(g_aux[g_wtSpawnSlot] - extra, 0);
+	return 1;
+}
+
+/* a wave's creature made: its health for the round, tracked, counted */
+stock wt_finish(cr, const type[])
+{
 	/* health: the table's per type (or the type's own with type_hp 1), by round, team size and
 	   difficulty; the boss and the heavy little of the team-size factor; a special pack less */
 	new Float:base;
@@ -14077,7 +14184,24 @@ stock wt_spawn(const Float:origin[3])
 	set_pev(cr, pev_max_health, hp);
 	wave_track(cr);
 	g_wtSpawned++;
-	return 1;
+}
+
+/* a flier can come this round (the built-in table's from round, or a waves.ini row naming one) */
+stock bool:wt_fliers_due(n)
+{
+	if (g_wtNrows)
+	{
+		new r = wt_row(n), fmin, fmax;
+		for (new m = 0; m < g_wtMixN[r]; m++)
+			if (g_wtMixW[r][m] > 0 && wt_flier(g_wtMixType[r][m], fmin, fmax))
+				return true;
+		if (!g_wtFileRounds)
+			return false;
+	}
+	for (new i = 0; i < sizeof WT_ROSTER; i++)
+		if (wt_roster_from(i) <= n && (equal(WT_ROSTER[i], "controller") || equal(WT_ROSTER[i], "stukabat")))
+			return true;
+	return false;
 }
 
 /* the type for the next one (true = the round's boss) */
@@ -14166,7 +14290,7 @@ stock wt_builtin_type()
 	{
 		new any = 0;
 		for (new i = 0; i < sizeof WT_ROSTER; i++)
-			if (WT_ROSTER_ROLE[i] == r && WT_ROSTER_FROM[i] <= n)
+			if (WT_ROSTER_ROLE[i] == r && wt_roster_from(i) <= n)
 				any = 1;
 		if (!any)
 			continue;
@@ -14191,11 +14315,11 @@ stock wt_builtin_type()
 	}
 	new tw = 0;
 	for (new i = 0; i < sizeof WT_ROSTER; i++)
-		if (WT_ROSTER_ROLE[i] == role && WT_ROSTER_FROM[i] <= n)
+		if (WT_ROSTER_ROLE[i] == role && wt_roster_from(i) <= n)
 			tw += WT_ROSTER_WEIGHT[i];
 	new k = random(max(tw, 1));
 	for (new i = 0; i < sizeof WT_ROSTER; i++)
-		if (WT_ROSTER_ROLE[i] == role && WT_ROSTER_FROM[i] <= n)
+		if (WT_ROSTER_ROLE[i] == role && wt_roster_from(i) <= n)
 		{
 			k -= WT_ROSTER_WEIGHT[i];
 			if (k < 0)
@@ -14440,9 +14564,11 @@ stock wt_types(list[], len, upto)
 	else
 	{
 		for (new i = 0; i < sizeof WT_ROSTER; i++)
-			if (WT_ROSTER_FROM[i] <= min(n, 20))
+			if (wt_roster_from(i) <= min(n, 20))
 			{
-				wt_add_word(list, len, WT_ROSTER[i]);
+				/* (Flying creatures off: only their stand-ins are loaded) */
+				if (!(g_wtFliers == 0 && (equal(WT_ROSTER[i], "controller") || equal(WT_ROSTER[i], "stukabat"))))
+					wt_add_word(list, len, WT_ROSTER[i]);
 				if (WT_ROSTER_FB[i][0])
 					wt_add_word(list, len, WT_ROSTER_FB[i]);
 			}
@@ -14774,6 +14900,131 @@ public n_wave_tiers(plugin, params)
 {
 	g_wtTiers = get_param(1) != 0;
 	return 1;
+}
+
+/* ls_wave_fliers(mode): 0 off (stand-ins), 1 the round table, 2 earlier */
+public n_wave_fliers(plugin, params)
+{
+	g_wtFliers = clamp(get_param(1), 0, 2);
+	return 1;
+}
+
+/* ls_wave_airspace(Float:out[3]): air spawners on this map (their count; out = the first one's spot) */
+public n_wave_airspace(plugin, params)
+{
+	new n = 0, Float:o[3];
+	for (new s = 0; s < g_nslots; s++)
+		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s] && wt_air(s))
+		{
+			if (!n)
+				vcopy(g_org[s], o);
+			n++;
+		}
+	if (n)
+		set_array_f(1, o, 3);
+	return n;
+}
+
+/* a spawner up in the air (air=1, or 96+ units over the floor): fliers come in there */
+stock bool:wt_air(s)
+{
+	if (!g_wtAirState[s])
+	{
+		new Float:o[3];
+		vcopy(g_org[s], o);
+		g_wtAirState[s] = (ki(s, "air", 0) || o[2] - quiet_floor(o, 0) >= 96.0) ? 2 : 1;
+	}
+	return g_wtAirState[s] == 2;
+}
+
+/* the next air spawner that's on (round robin), -1 when the map has none */
+stock wt_air_pick()
+{
+	for (new k = 0; k < g_nslots; k++)
+	{
+		new s = (g_wtAirNext + k) % max(g_nslots, 1);
+		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s] && wt_air(s))
+		{
+			g_wtAirNext = s + 1;
+			return s;
+		}
+	}
+	return -1;
+}
+
+/* a free spot for a flier round an air spawner (its radius, a little up and down) */
+stock bool:air_spot_near(s, Float:out[3])
+{
+	for (new tries = 0; tries < 10; tries++)
+	{
+		new Float:p[3], Float:c[3];
+		new Float:a = random_float(0.0, 360.0), Float:d = tries == 0 ? 0.0 : random_float(0.0, g_r[s]);
+		p[0] = g_org[s][0] + d * floatcos(a, degrees);
+		p[1] = g_org[s][1] + d * floatsin(a, degrees);
+		p[2] = g_org[s][2] + (tries == 0 ? 0.0 : random_float(-32.0, 32.0));
+		vcopy(p, c);
+		c[2] += 24.0;
+		engfunc(EngFunc_TraceHull, c, c, DONT_IGNORE_MONSTERS, HULL_HUMAN, 0, 0);
+		if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid) || !get_tr2(0, TR_InOpen))
+			continue;
+		vcopy(p, out);
+		return true;
+	}
+	return false;
+}
+
+/* does this type fly (and how big its flock is)? The brain's ls_creature info (ls_creature_ver 5),
+   asked once a map per type */
+stock bool:wt_flier(const type[], &fmin, &fmax)
+{
+	for (new i = 0; i < g_wtFlyN; i++)
+		if (equal(g_wtFlyType[i], type))
+		{
+			fmin = g_wtFlyMin[i];
+			fmax = g_wtFlyMax[i];
+			return g_wtFlyIs[i] != 0;
+		}
+	new is = 0, a = 1, b = 1;
+	new p = get_cvar_pointer("ls_creature_ver");
+	if (p && get_pcvar_num(p) >= 5)
+	{
+		if (ls_brain_now("ls_creature info %s", type))
+		{
+			new q[128];
+			get_cvar_string("ls_creature_q", q, charsmax(q));
+			is = contain(q, "fly=1") >= 0;
+			new f = contain(q, "flock=");
+			if (f >= 0)
+			{
+				new nums[16], left[8], right[8];
+				copyc(nums, charsmax(nums), q[f + 6], ' ');
+				strtok2(nums, left, charsmax(left), right, charsmax(right), '-');
+				a = clamp(str_to_num(left), 1, 8);
+				b = clamp(right[0] ? str_to_num(right) : a, a, 8);
+			}
+		}
+	}
+	else if (equal(type, "controller") || equal(type, "stukabat"))
+		is = 1;		/* (an older brain: it hasn't got them; the stand-in comes either way) */
+	if (g_wtFlyN < WT_FLY_TYPES)
+	{
+		copy(g_wtFlyType[g_wtFlyN], 31, type);
+		g_wtFlyIs[g_wtFlyN] = is;
+		g_wtFlyMin[g_wtFlyN] = a;
+		g_wtFlyMax[g_wtFlyN] = b;
+		g_wtFlyN++;
+	}
+	fmin = a;
+	fmax = b;
+	return is != 0;
+}
+
+/* a round table type's first round: fliers earlier with ls_wave_fliers 2 */
+stock wt_roster_from(i)
+{
+	if (g_wtFliers == 2 && (equal(WT_ROSTER[i], "controller") || equal(WT_ROSTER[i], "stukabat")))
+		return max(WT_ROSTER_FROM[i] - WT_FLY_EARLIER, 1);
+	return WT_ROSTER_FROM[i];
 }
 
 public n_wave_planned(plugin, params)
