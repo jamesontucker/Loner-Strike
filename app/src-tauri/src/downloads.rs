@@ -7,6 +7,9 @@
 //! - **Resumable.** What's downloaded so far stays in `<file>.part`; a dropped connection, a pause
 //!   or the app closing carries on from there (an HTTP Range request; a server that won't resume
 //!   starts it over). The checksum is worked out as it goes and checked at the end.
+//! - **Never stuck.** A connection that sends nothing for `STALL` (a stalled server, a network that
+//!   went away without a word) is dropped and the download carries on from what it has, with the same
+//!   tries as a dropped one. There's no limit on the whole: a slow line that keeps sending finishes.
 //! - **Pause.** The panel's Pause (one, or all) closes the connection and waits; Resume reconnects.
 //! - **Disk space.** Before it starts, the space it needs plus `SPARE` has to be free where it goes;
 //!   while it runs, less than what's left plus `SPARE_RUNNING` pauses it. Either way it waits with
@@ -34,6 +37,26 @@ pub const SPARE_RUNNING: u64 = 256 * 1024 * 1024;
 const MAX_BYTES: u64 = 5 * 1024 * 1024 * 1024;
 /// A dropped connection is tried again this many times in a row (a little apart) before it stops.
 const WAITS: [u64; 5] = [2, 5, 10, 20, 40];
+/// No bytes for this long (or no answer to the request): the connection is dropped and tried again from
+/// where it was. (Short in tests.)
+pub const STALL: Duration = Duration::from_secs(if cfg!(test) { 2 } else { 90 });
+
+/// The downloads' client. Its timeout is reqwest's blocking one at the client's level: the most each
+/// wait may take (for the answer, then for each read, which returns whatever has come), so it's a
+/// no-progress limit, not a deadline for the whole file. (A request's own .timeout() would also be a
+/// deadline for the whole body.)
+fn client() -> &'static reqwest::blocking::Client {
+    static CLIENT: std::sync::OnceLock<reqwest::blocking::Client> = std::sync::OnceLock::new();
+    CLIENT.get_or_init(|| {
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        reqwest::blocking::Client::builder()
+            .connect_timeout(Duration::from_secs(15))
+            .tcp_keepalive(Duration::from_secs(30))
+            .timeout(STALL)
+            .build()
+            .expect("https client")
+    })
+}
 /// How often a running download looks at the free space (bytes written between checks).
 const SPACE_EVERY: u64 = 32 * 1024 * 1024;
 
@@ -274,7 +297,8 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
     'connect: loop {
         hold(&id, &dir, total.saturating_sub(have), SPARE_RUNNING);
         set(&id, |i| i.got = have);
-        let mut req = crate::sys::http().get(url).header("User-Agent", "Loner-Strike/0.1").timeout(Duration::from_secs(4 * 3600));
+        // (no request timeout: STALL, the client's, is the limit, client())
+        let mut req = client().get(url).header("User-Agent", "Loner-Strike/0.1");
         if have > 0 {
             req = req.header("Range", format!("bytes={have}-"));
         }
@@ -513,6 +537,93 @@ mod tests {
         let mut h = Sha256::new();
         h.update(&b);
         (b, hex(h))
+    }
+
+    /// A server whose first answer stops sending after `stall_after` bytes and keeps the connection open
+    /// (a stalled server); later ones answer Range in full. Also stalls before answering at all on the
+    /// first request when `stall_after` is 0. Counts the requests.
+    fn serve_stalling(body: Vec<u8>, stall_after: usize) -> (String, Arc<AtomicUsize>) {
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/file.bin", l.local_addr().unwrap());
+        let count = Arc::new(AtomicUsize::new(0));
+        let c = count.clone();
+        std::thread::spawn(move || {
+            for s in l.incoming().flatten() {
+                let n = c.fetch_add(1, Ordering::SeqCst);
+                let body = body.clone();
+                std::thread::spawn(move || {
+                    let mut s = s;
+                    let mut req = [0u8; 4096];
+                    let got = s.read(&mut req).unwrap_or(0);
+                    let req = String::from_utf8_lossy(&req[..got]).to_string();
+                    if n == 0 && stall_after == 0 {
+                        std::thread::sleep(Duration::from_secs(30));
+                        return;
+                    }
+                    let from = req.lines().find_map(|l| l.to_ascii_lowercase().strip_prefix("range: bytes=").map(str::to_string)).and_then(|r| r.trim().trim_end_matches('-').parse::<usize>().ok()).unwrap_or(0);
+                    let part = &body[from.min(body.len())..];
+                    let head = if from > 0 {
+                        format!("HTTP/1.1 206 Partial Content\r\nContent-Length: {}\r\nContent-Range: bytes {}-{}/{}\r\nConnection: close\r\n\r\n", part.len(), from, body.len() - 1, body.len())
+                    } else {
+                        format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", part.len())
+                    };
+                    let _ = s.write_all(head.as_bytes());
+                    if n == 0 {
+                        let _ = s.write_all(&part[..stall_after.min(part.len())]);
+                        let _ = s.flush();
+                        // (nothing more, and the connection stays open)
+                        std::thread::sleep(Duration::from_secs(30));
+                        return;
+                    }
+                    let _ = s.write_all(part);
+                });
+            }
+        });
+        (url, count)
+    }
+
+    #[test]
+    fn a_stalled_connection_is_dropped_and_carries_on() {
+        let (b, sha) = body(2 * 1024 * 1024);
+        let (url, count) = serve_stalling(b.clone(), 700 * 1024 + 3);
+        let dir = scratch("stalled");
+        let dest = dir.join("stalled.gguf");
+        let at = Instant::now();
+        fetch(&url, &sha, &dest, "a test file", &|_| {}).unwrap();
+        let took = at.elapsed();
+        assert_eq!(std::fs::read(&dest).unwrap(), b);
+        assert_eq!(count.load(Ordering::SeqCst), 2, "one try that stalled, then the rest of it");
+        assert!(took >= STALL && took < STALL + Duration::from_secs(8), "dropped after STALL without bytes, not left hanging: {took:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_server_that_never_answers_is_tried_again() {
+        let (b, sha) = body(256 * 1024);
+        let (url, count) = serve_stalling(b.clone(), 0);
+        let dir = scratch("silent");
+        let dest = dir.join("silent.gguf");
+        let at = Instant::now();
+        fetch(&url, &sha, &dest, "a test file", &|_| {}).unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), b);
+        assert_eq!(count.load(Ordering::SeqCst), 2);
+        assert!(at.elapsed() < STALL + Duration::from_secs(8), "{:?}", at.elapsed());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_slow_download_that_keeps_sending_isnt_cut_off() {
+        // (15 ms a piece, longer in all than STALL: only a gap of STALL counts)
+        let (b, sha) = body(16 * 1024 * 1024);
+        let (url, count) = serve(b.clone(), None, true);
+        let dir = scratch("slowsteady");
+        let dest = dir.join("slowsteady.gguf");
+        let at = Instant::now();
+        fetch(&url, &sha, &dest, "a test file", &|_| {}).unwrap();
+        assert!(at.elapsed() > STALL, "the test needs a download longer than STALL: {:?}", at.elapsed());
+        assert_eq!(std::fs::read(&dest).unwrap(), b);
+        assert_eq!(count.load(Ordering::SeqCst), 1, "one connection, never dropped");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
