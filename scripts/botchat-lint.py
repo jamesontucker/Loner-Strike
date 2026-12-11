@@ -70,7 +70,7 @@ PLACEHOLDERS = {"name", "other", "map", "place", "weapon", "hs", "carrier", "us"
                 # what it remembers of the other one (gm_botchat fill_memory)
                 "nickname", "moment_map", "moment_kind", "moment_detail", "moment_when", "days",
                 # a Career night's Locker room talk (gm_botchat_locker.inc lk_fill)
-                "spot", "plan", "said", "ask", "nick"}
+                "spot", "item", "plan", "said", "ask", "nick"}
 LETTERS = set("ftsjqncokxhzpbiduwrmABCDEFGHLMNOPSTYIJKQRUVWXZ0123aeglvy456789")
 MOODS = set("-+^=")
 # later than the era (about 2008 on), whole words

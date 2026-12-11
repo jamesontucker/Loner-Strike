@@ -40,7 +40,7 @@ new bool:g_LkOn, g_LkMatch[48], g_LkBench[32], g_LkN
 new g_LkId[LK_MAX], g_LkBot[LK_MAX][32], g_LkPerson[LK_MAX][32], g_LkKind[LK_MAX][12], g_LkAct[LK_MAX][10]
 new g_LkWhat[LK_MAX][24], g_LkState[LK_MAX][10], g_LkText[LK_MAX][LK_TEXT]
 new g_LkHeld[LK_MAX], g_LkOf[LK_MAX], g_LkDropped[LK_MAX], g_LkSaid[LK_MAX]
-new bool:g_LkReminded[LK_MAX], bool:g_LkCalled[LK_MAX], bool:g_LkPraised[LK_MAX]
+new bool:g_LkReminded[LK_MAX], bool:g_LkCalled[LK_MAX], bool:g_LkPraised[LK_MAX], g_LkFails[LK_MAX]
 new g_LkFriend[5][32], g_LkFriendN, g_LkRounds, g_LkReminders
 // the round the sides last switched (counted as g_LkRounds), and the side then: reminders come in the
 // first rounds of each half
@@ -108,6 +108,7 @@ locker_load()
 		copy(g_LkText[i], charsmax(g_LkText[]), parts[7])
 		g_LkHeld[i] = g_LkOf[i] = g_LkDropped[i] = g_LkSaid[i] = 0
 		g_LkReminded[i] = g_LkCalled[i] = g_LkPraised[i] = false
+		g_LkFails[i] = 0
 	}
 	fclose(f)
 	if (!ours || !g_LkN)
@@ -216,13 +217,14 @@ locker_nick(bot, human, out[], len)
 			copy(out, len, g_LkWhat[i])
 }
 
-// The sections' own slots: {spot} {gun} {plan} {said} {nick} {ask}
+// The sections' own slots: {spot} {item} {plan} {said} {nick} {ask} ({item}, not {gun}: pick_line
+// leaves out a {gun} line when the bot's own gun isn't known)
 lk_fill(i, text[], len)
 {
 	new up[24]
 	copy(up, charsmax(up), g_LkWhat[i])
 	replace_string(text, len, "{spot}", up)
-	replace_string(text, len, "{gun}", up)
+	replace_string(text, len, "{item}", up)
 	replace_string(text, len, "{plan}", up)
 	replace_string(text, len, "{nick}", up)
 	// (the line without its "{p} ... in irc" frame: what was said, short)
@@ -369,11 +371,13 @@ public task_lk_say(tid)
 	new i = tid - TASK_LK_SAY
 	new sec[24]
 	lk_section(i, sec, charsmax(sec))
-	// (not said: he's typing to the model, or gone; it waits for another round)
+	// (not said: he's typing to the model, or gone; it waits for another round, twice at most, so
+	// one that can't be said never holds up the rest)
 	if (!sec[0] || !locker_say(i, sec, 0.8))
 	{
-		g_LkReminded[i] = false
 		g_LkReminders--
+		if (++g_LkFails[i] < 3)
+			g_LkReminded[i] = false
 	}
 }
 
