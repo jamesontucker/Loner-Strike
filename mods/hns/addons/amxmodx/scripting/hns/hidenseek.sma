@@ -4059,6 +4059,11 @@ hnsbot_go_hide(plr)
 		g_HbState[plr] = HB_HIDDEN;
 		return;
 	}
+	// (a hider on its side's plan: how near its part's last stop the spot it picked is)
+	if( g_PlRound[plr] == g_PlRoundNo && g_PlN[plr] > 0 )
+	{
+		log_message("HNS_PLAN hide bot=%d off=%.0f", plr, get_distance_f(fSpot, g_fPl[plr][g_PlN[plr] - 1]));
+	}
 	
 	g_fHbSpot[plr][0] = fSpot[0];
 	g_fHbSpot[plr][1] = fSpot[1];
