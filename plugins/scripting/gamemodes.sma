@@ -1919,6 +1919,13 @@ remember_model_slots()
 			pieces++
 		}
 	}
+	// (the map's brush pieces as the .bsp has them: the engine precaches every one at load, but a
+	// piece whose entity is gone - a broken crate or window - isn't seen above, and counting only
+	// the live ones made a breakable map's mode count swing, e.g. Death Race 182 vs 197 with 15
+	// crates broken, and refuse maps that fit)
+	new mapname[32]
+	get_mapname(mapname, charsmax(mapname))
+	pieces = max(pieces, map_pieces(mapname))
 	new slots = total - pieces
 	if (slots <= 0 || g_Cur < 0 || g_Cur >= g_ModeCount)
 		return
