@@ -1338,7 +1338,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
     .await
 }
 
-async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> Reply {
+async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    // (opening a career moves its clock on, saves it and fetches maps: only for the app's own
+    // pages, never an <img> on a web page, 2.0 security review)
+    if !from_panel(&headers) {
+        return forbidden();
+    }
     ticker(st.clone());
     blocking(move || {
         if let Some(g) = st.game().filter(|g| !g.dedicated && g.remote.is_none()) {
