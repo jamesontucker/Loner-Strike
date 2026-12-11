@@ -31,6 +31,7 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <ls_hudplan>
+#include <ls_lang>
 
 #pragma semicolon 0
 
@@ -202,7 +203,8 @@ public plugin_init()
 	register_srvcmd("feel_test", "srv_test")
 	if (!g_On)
 		return
-	register_dictionary("loner.txt")
+	// (data/lang/loner_<code>.txt, every language the game can draw: ls_lang.inc)
+	ls_register_dictionaries()
 	g_SyncCorner = CreateHudSyncObj()
 	g_SyncTop[0] = CreateHudSyncObj()
 	g_SyncTop[1] = CreateHudSyncObj()
