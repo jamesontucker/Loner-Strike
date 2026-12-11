@@ -192,22 +192,27 @@ enum { OPEN_NO = 0, OPEN_BOT, OPEN_HUMAN, OPEN_MENU, OPEN_AUTO, OPEN_FREEDAY }
 new const OPEN_ID[][] = { "no", "bot_press", "human_press", "menu", "auto", "freeday" }
 
 // last request duels
-enum { D_KNIFE = 0, D_DEAGLE, D_SCOUT, D_SHOTGUN, D_S4S, D_TOSS, D_NOSCOPE, D_HE, D_ROULETTE, D_RACE, D_KINDS }
+// (D_CUSTOM: a custom weapon duel, Weapon Studio: offered only when the mode offers custom weapons)
+enum { D_KNIFE = 0, D_DEAGLE, D_SCOUT, D_SHOTGUN, D_S4S, D_TOSS, D_NOSCOPE, D_HE, D_ROULETTE, D_RACE, D_CUSTOM, D_KINDS }
 #define D_CLASSIC 4	// (gm_jb_lr_types 0: the first four)
 // (what players read: data/lang)
 new const DUEL_KEY[D_KINDS][] = { "JB_DUEL_KNIFE", "JB_DUEL_DEAGLE", "JB_DUEL_SCOUT", "JB_DUEL_SHOTGUN", "JB_DUEL_S4S",
-	"JB_DUEL_TOSS", "JB_DUEL_NOSCOPE", "JB_DUEL_HE", "JB_DUEL_ROULETTE", "JB_DUEL_RACE" }
-new const DUEL_ID[D_KINDS][] = { "knife", "deagle", "scout", "shotgun", "s4s", "guntoss", "noscope", "he", "roulette", "race" }
+	"JB_DUEL_TOSS", "JB_DUEL_NOSCOPE", "JB_DUEL_HE", "JB_DUEL_ROULETTE", "JB_DUEL_RACE", "JB_DUEL_CUSTOM" }
+new const DUEL_ID[D_KINDS][] = { "knife", "deagle", "scout", "shotgun", "s4s", "guntoss", "noscope", "he", "roulette", "race", "custom" }
 new const DUEL_GUN[D_KINDS][] = { "weapon_knife", "weapon_deagle", "weapon_scout", "weapon_m3", "weapon_deagle",
-	"weapon_deagle", "weapon_scout", "weapon_hegrenade", "weapon_deagle", "weapon_knife" }
+	"weapon_deagle", "weapon_scout", "weapon_hegrenade", "weapon_deagle", "weapon_knife", "weapon_knife" }
 new const DUEL_CSW[D_KINDS] = { CSW_KNIFE, CSW_DEAGLE, CSW_SCOUT, CSW_M3, CSW_DEAGLE, CSW_DEAGLE, CSW_SCOUT, CSW_HEGRENADE,
-	CSW_DEAGLE, CSW_KNIFE }
+	CSW_DEAGLE, CSW_KNIFE, CSW_KNIFE }
 // (a bot's pick by temper: chill, even, hothead)
 new const DUEL_WEIGHT[3][D_KINDS] = {
-	{ 8, 10, 10, 4, 20, 13, 14, 5, 7, 9 },
-	{ 15, 12, 8, 6, 14, 10, 10, 9, 8, 8 },
-	{ 28, 10, 5, 10, 7, 5, 7, 13, 12, 3 }
+	{ 8, 10, 10, 4, 20, 13, 14, 5, 7, 9, 10 },
+	{ 15, 12, 8, 6, 14, 10, 10, 9, 8, 8, 12 },
+	{ 28, 10, 5, 10, 7, 5, 7, 13, 12, 3, 12 }
 }
+// the custom weapons a custom duel can be fought with (this mode's offer list, guns only), and the one picked
+#define MAX_LRW 6
+new g_LrW[MAX_LRW][32], g_LrWShown[MAX_LRW][48], g_LrWN
+new g_DuelW[32], g_DuelWShown[48]
 
 new g_pOn, g_pRatio, g_pWardenWait, g_pAutoOpen, g_pFkLimit, g_pFirstFd, g_pRebels, g_pLr, g_pLrMax, g_pLog
 new g_pPersonality, g_pMood, g_pBuyTime, g_pFF, g_pPosts, g_pTestPlan
@@ -2244,7 +2249,45 @@ check_lr()
 
 lr_kinds()
 {
-	return get_pcvar_num(g_pLrTypes) ? D_KINDS : D_CLASSIC
+	return get_pcvar_num(g_pLrTypes) ? D_CUSTOM : D_CLASSIC
+}
+
+// The custom weapons this mode offers that a duel can use (gm_customweapons: guns only, no items or
+// parts): g_LrW, g_LrWN
+lr_custom_list()
+{
+	g_LrWN = 0
+	if (!get_pcvar_num(g_pLrTypes) || callfunc_begin("api_lr_weapons", "gm_customweapons.amxx") != 1)
+		return 0
+	new list[MAX_LRW]
+	callfunc_push_array(list, sizeof list, true)
+	callfunc_push_int(MAX_LRW)
+	new n = clamp(callfunc_end(), 0, MAX_LRW)
+	for (new i = 0; i < n; i++)
+	{
+		new name[32], disp[48], info[5]
+		if (callfunc_begin("api_weapon", "gm_customweapons.amxx") != 1)
+			break
+		callfunc_push_int(list[i])
+		callfunc_push_array(name, sizeof name, true)
+		callfunc_push_array(disp, sizeof disp, true)
+		callfunc_push_array(info, sizeof info, true)
+		if (!callfunc_end() || !name[0])
+			continue
+		copy(g_LrW[g_LrWN], charsmax(g_LrW[]), name)
+		copy(g_LrWShown[g_LrWN], charsmax(g_LrWShown[]), disp[0] ? disp : name)
+		g_LrWN++
+	}
+	return g_LrWN
+}
+
+// The duel's name for a player: the custom weapon's own name, or the duel's in their language
+duel_name(id, kind, out[], len)
+{
+	if (kind == D_CUSTOM)
+		formatex(out, len, "%L", id, "JB_DUEL_CUSTOM_OF", g_DuelWShown)
+	else
+		formatex(out, len, "%L", id, DUEL_KEY[kind])
 }
 
 // A bot's pick, by temper (a hothead the knife, roulette or a grenade; a cool head shot for shot, a
@@ -2253,9 +2296,10 @@ public task_bot_lr(id)
 {
 	if (!obeying(id) || g_DuelOn || !g_Live)
 		return
-	new kinds = lr_kinds(), kind
+	new kinds = lr_kinds(), kind, cw = -1
+	new customs = lr_custom_list()
 	new test = get_pcvar_num(g_pTestLr)
-	if (test >= 1 && test <= D_KINDS)
+	if (test >= 1 && test <= D_KINDS && (test - 1 != D_CUSTOM || customs))
 		kind = test - 1
 	else
 	{
@@ -2270,9 +2314,17 @@ public task_bot_lr(id)
 				wt[k] = 0
 			total += wt[k]
 		}
-		new r = random_num(1, max(total, 1))
-		for (new k = 0; k < kinds; k++)
+		// (a custom weapon duel too, when the mode offers one)
+		if (customs)
 		{
+			wt[D_CUSTOM] = DUEL_WEIGHT[clamp(temper, 0, 2)][D_CUSTOM]
+			total += wt[D_CUSTOM]
+		}
+		new r = random_num(1, max(total, 1))
+		for (new k = 0; k < (customs ? D_KINDS : kinds); k++)
+		{
+			if (k >= kinds && k != D_CUSTOM)
+				continue
 			r -= wt[k]
 			if (r <= 0)
 			{
@@ -2281,7 +2333,9 @@ public task_bot_lr(id)
 			}
 		}
 	}
-	start_duel(id, nearest_guard(id), kind)
+	if (kind == D_CUSTOM)
+		cw = random(customs)
+	start_duel(id, nearest_guard(id), kind, cw)
 }
 
 nearest_guard(id)
@@ -2311,6 +2365,9 @@ lr_menu(id)
 	// (the info is the duel's number: a fitted menu can have blank lines between the items)
 	for (new k = 0; k < lr_kinds(); k++)
 		menu_additem(m, fmt("%L", id, DUEL_KEY[k]), fmt("%d", k))
+	// (a duel with each custom weapon the mode offers: Weapon Studio)
+	for (new c = 0; c < lr_custom_list(); c++)
+		menu_additem(m, fmt("%L", id, "JB_DUEL_CUSTOM_OF", g_LrWShown[c]), fmt("%d", 100 + c))
 	ls_menu_ready(m, id, title, "lr_menu_h")
 	menu_display(id, m)
 }
@@ -2325,7 +2382,14 @@ public lr_menu_h(id, m, pick)
 		item = info[0] ? str_to_num(info) : -1
 	}
 	menu_destroy(m)
-	if (item < 0 || item >= lr_kinds() || !obeying(id) || g_DuelOn || !g_Live)
+	// (100 + n: the nth custom weapon)
+	new cw = -1
+	if (item >= 100)
+	{
+		cw = item - 100
+		item = cw < lr_custom_list() ? D_CUSTOM : -1
+	}
+	if (item < 0 || (item >= lr_kinds() && item != D_CUSTOM) || !obeying(id) || g_DuelOn || !g_Live)
 		return PLUGIN_HANDLED
 	new guards[32], n
 	for (new g = 1; g <= g_MaxPlayers; g++)
@@ -2333,16 +2397,20 @@ public lr_menu_h(id, m, pick)
 			guards[n++] = g
 	if (n == 1)
 	{
-		start_duel(id, guards[0], item)
+		start_duel(id, guards[0], item, cw)
 		return PLUGIN_HANDLED
 	}
-	new title[128], info[8], name[32]
-	formatex(title, charsmax(title), "%L", id, "JB_LR_AGAINST", fmt("%L", id, DUEL_KEY[item]))
+	new title[128], info[16], name[32], what[64]
+	if (item == D_CUSTOM)
+		formatex(what, charsmax(what), "%L", id, "JB_DUEL_CUSTOM_OF", g_LrWShown[cw])
+	else
+		formatex(what, charsmax(what), "%L", id, DUEL_KEY[item])
+	formatex(title, charsmax(title), "%L", id, "JB_LR_AGAINST", what)
 	new g = menu_create(title, "lr_guard_h")
 	for (new i = 0; i < n; i++)
 	{
 		get_user_name(guards[i], name, charsmax(name))
-		formatex(info, charsmax(info), "%d %d", guards[i], item)
+		formatex(info, charsmax(info), "%d %d %d", guards[i], item, cw)
 		menu_additem(g, name, info)
 	}
 	ls_menu_ready(g, id, title, "lr_guard_h")
@@ -2357,20 +2425,34 @@ public lr_guard_h(id, m, item)
 		menu_destroy(m)
 		return PLUGIN_HANDLED
 	}
-	new info[8], a[4], b[4], dummy
+	new info[16], a[4], b[4], c[4], dummy
 	menu_item_getinfo(m, item, dummy, info, charsmax(info), _, _, dummy)
 	menu_destroy(m)
-	parse(info, a, charsmax(a), b, charsmax(b))
-	new g = str_to_num(a)
+	parse(info, a, charsmax(a), b, charsmax(b), c, charsmax(c))
+	new g = str_to_num(a), kind = str_to_num(b), cw = str_to_num(c)
+	// (the custom weapons may have changed while the menu was up)
+	if (kind == D_CUSTOM && !(0 <= cw < lr_custom_list()))
+		return PLUGIN_HANDLED
 	if (obeying(id) && is_user_alive(g) && get_user_team(g) == CT_TEAM && !g_DuelOn && g_Live)
-		start_duel(id, g, str_to_num(b))
+		start_duel(id, g, kind, cw)
 	return PLUGIN_HANDLED
 }
 
-start_duel(p, g, kind)
+start_duel(p, g, kind, cw = -1)
 {
 	if (!p || !g)
 		return
+	// (a custom duel: its weapon, from the list lr_custom_list just read)
+	if (kind == D_CUSTOM)
+	{
+		if (!(0 <= cw < g_LrWN))
+			kind = D_DEAGLE
+		else
+		{
+			copy(g_DuelW, charsmax(g_DuelW), g_LrW[cw])
+			copy(g_DuelWShown, charsmax(g_DuelWShown), g_LrWShown[cw])
+		}
+	}
 	new Float:now = get_gametime()
 	g_DuelOn = true
 	g_Duel[0] = p
@@ -2396,7 +2478,17 @@ start_duel(p, g, kind)
 		// (dodgeball: grenades only - with a knife the bots would never take one out)
 		if (kind != D_HE)
 			give_item(id, "weapon_knife")
-		if (kind != D_KNIFE && kind != D_RACE)
+		if (kind == D_CUSTOM)
+		{
+			// (gm_customweapons hands it out in its slot, with its own clip and reserve)
+			if (callfunc_begin("api_give_strip", "gm_customweapons.amxx") == 1)
+			{
+				callfunc_push_int(id)
+				callfunc_push_str(g_DuelW)
+				callfunc_end()
+			}
+		}
+		else if (kind != D_KNIFE && kind != D_RACE)
 		{
 			give_item(id, DUEL_GUN[kind])
 			if (kind == D_S4S || kind == D_ROULETTE || kind == D_TOSS)
@@ -2463,7 +2555,10 @@ start_duel(p, g, kind)
 	// (a last request is played by the stock rules: both duelists' classes are off till it ends)
 	lsc_suspend(p, 1)
 	lsc_suspend(g, 1)
-	say_all("JB_LR_START", p, g, fmt("#%s#", DUEL_KEY[kind]))
+	if (kind == D_CUSTOM)
+		say_all("JB_LR_START", p, g, g_DuelWShown)
+	else
+		say_all("JB_LR_START", p, g, fmt("#%s#", DUEL_KEY[kind]))
 	ls_happened("jb_on_lr_start", p, g, DUEL_ID[kind])
 	jlog("lr_start %d bot %d vs %d bot %d kind %s", p, is_user_bot(p) != 0, g, is_user_bot(g) != 0, DUEL_ID[kind])
 	switch (kind)
@@ -2882,7 +2977,7 @@ bool:duel_hit_ok(attacker, inflictor)
 		return true
 	switch (g_DuelKind)
 	{
-		case D_KNIFE, D_DEAGLE, D_SCOUT, D_SHOTGUN: return true
+		case D_KNIFE, D_DEAGLE, D_SCOUT, D_SHOTGUN, D_CUSTOM: return true
 		case D_S4S: return inflictor == attacker && get_user_weapon(attacker) == CSW_DEAGLE
 		case D_NOSCOPE: return inflictor == attacker && get_user_weapon(attacker) == CSW_SCOUT
 		case D_HE:
@@ -6085,7 +6180,9 @@ public task_hud()
 			formatex(w, charsmax(w), "%L", p, "JB_HUD_NO_WARDEN")
 		if (g_DuelOn)
 		{
-			ShowSyncHudMsg(p, g_Hud, "%L", p, "JB_HUD_DUEL", g_Day, w, g_Duel[0], g_Duel[1], fmt("%L", p, DUEL_KEY[g_DuelKind]))
+			new dn[64]
+			duel_name(p, g_DuelKind, dn, charsmax(dn))
+			ShowSyncHudMsg(p, g_Hud, "%L", p, "JB_HUD_DUEL", g_Day, w, g_Duel[0], g_Duel[1], dn)
 			continue
 		}
 		formatex(order, charsmax(order), "%L", p, ORDER_KEY[g_Order])
