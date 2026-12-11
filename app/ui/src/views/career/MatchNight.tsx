@@ -193,7 +193,7 @@ function TrailTonight({ careerId, n }: { careerId: string; n: Night }) {
     };
   }, [careerId, n.id, n.map]);
   // (a tryout plays as bots do; nothing to say without the game here)
-  if (!info || (!info.ok && !["nav", "sites", "map"].includes(info.why ?? ""))) return null;
+  if (!info || (!info.ok && !["nav", "sites", "map", "brain"].includes(info.why ?? ""))) return null;
   const list = (v?: string[]) => (v ?? []).slice(0, 2).join(", ");
   return (
     <div className="wk-trail" data-testid="trail-tonight">

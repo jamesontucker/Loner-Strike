@@ -381,6 +381,24 @@ pub(crate) fn plans_check(g: &crate::game::Game, map: &str) -> Result<(), NoPlan
     r
 }
 
+/// Whether the game's bot brain (its ReGameDLL, the server code the game runs) answers gm_trail's
+/// question (`ls_plan trail`, the cvar ls_plan_trail): a brain from before the trail plays the
+/// plans but draws nothing, without a word. Cached by the file's size and time.
+pub(crate) fn brain_has_trail(g: &crate::game::Game) -> bool {
+    use std::collections::HashMap;
+    static SEEN: Mutex<Option<HashMap<String, bool>>> = Mutex::new(None);
+    let mp = g.dir.join(crate::gamebin::MP);
+    let Ok(meta) = std::fs::metadata(&mp) else { return false };
+    let key = format!("{}:{}:{:?}", mp.display(), meta.len(), meta.modified().ok());
+    if let Some(b) = SEEN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|s| s.get(&key)) {
+        return *b;
+    }
+    const NEEDLE: &[u8] = b"ls_plan_trail";
+    let has = std::fs::read(&mp).is_ok_and(|d| d.windows(NEEDLE.len()).any(|w| w == NEEDLE));
+    SEEN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(key, has);
+    has
+}
+
 /// The night's plan files, or why there are none
 pub(crate) fn plan_files_why(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str) -> Result<Vec<(String, String)>, NoPlans> {
     let (graph, at) = plan_places(g, map)?;
@@ -1881,6 +1899,10 @@ fn trail_tonight(g: Option<&crate::game::Game>, c: &Career, n: &Night) -> Value 
         return no("tryout");
     }
     let Some(g) = g else { return no("game") };
+    // (a game whose bot brain can't answer the trail: setup's brain from before it)
+    if !brain_has_trail(g) {
+        return no("brain");
+    }
     if let Err(why) = plans_check(g, &n.map) {
         return no(why.key());
     }
@@ -3241,6 +3263,10 @@ mod tests {
             }
             std::fs::write(maps.join(format!("{map}.nav")), n.write()).unwrap();
         }
+        // (a brain that answers the trail: its cvar's name in the server code)
+        let mp = root.join("hl/cstrike").join(crate::gamebin::MP);
+        std::fs::create_dir_all(mp.parent().unwrap()).unwrap();
+        std::fs::write(&mp, b"MZ...bot_ls_plans...ls_plan_trail...").unwrap();
         crate::game::Game::with_app_dir(&root.join("hl"), "cstrike", &root.join("app"))
     }
 
@@ -3293,6 +3319,9 @@ mod tests {
         assert_eq!(plans_into_game(&g, &c, &tryout).unwrap(), None);
         assert_eq!(trail_tonight(Some(&g), &c, &tryout)["why"], "tryout");
         assert_eq!(trail_tonight(None, &c, &n)["why"], "game");
+        // setup's brain from before the trail (5.30.0.814-ls30): plans, but nothing would draw
+        std::fs::write(g.dir.join(crate::gamebin::MP), b"MZ...bot_ls_plans...older").unwrap();
+        assert_eq!(trail_tonight(Some(&g), &c, &n)["why"], "brain");
         let _ = std::fs::remove_dir_all(&root);
     }
 

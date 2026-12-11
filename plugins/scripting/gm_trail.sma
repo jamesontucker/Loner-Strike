@@ -16,7 +16,8 @@
 
 	A Career night on a map the bots have no plans for (no bot nav yet, no bomb sites they can find):
 	said once in chat, "No tactic trail on this map: bots don't know it yet." (the app's Match night
-	page says it too), instead of nothing.
+	page says it too), instead of nothing; and with a bot brain from before the trail (no
+	ls_plan_trail to ask), "No tactic trail in this game: its bot brain is older than the trail."
 
 	  gm_trail 1         the trail for people who haven't chosen (the app's Bots page, the overlay)
 	  gm_trail_until 0   seconds into the round it's shown at most (0: till you're at your spot)
@@ -246,17 +247,29 @@ public ev_round_start()
 // plan, and none ever on this map: a playbook's "no plan" round or the knife round alone isn't it)
 public task_no_plan_check()
 {
+	// (a bot brain from before the trail: it can't be asked; said at the first live round)
+	if (!g_pAnswer || !g_pVer)
+	{
+		if (!g_NoPlanSaid && career_night())
+			say_no_trail("TRAIL_NO_BRAIN")
+		return
+	}
 	if (g_NoPlanSaid || g_PlanSeen || g_NoPlanRounds < 1 || !g_NoPlanThisRound || !career_night())
 		return
+	say_no_trail("TRAIL_NO_PLANS")
+}
+
+say_no_trail(const key[])
+{
 	for (new i = 1; i <= MaxClients; i++)
 	{
 		if (!is_user_connected(i) || is_user_bot(i) || !g_On[i] || get_user_team(i) < 1 || get_user_team(i) > 2)
 			continue
-		client_print(i, print_chat, "%L", i, "TRAIL_NO_PLANS")
+		client_print(i, print_chat, "%L", i, key)
 		g_NoPlanSaid = true
 	}
 	if (g_NoPlanSaid)
-		log_amx("[trail] no plans on this map for the bots: said so")
+		log_amx("[trail] no trail tonight (%s): said so", key)
 }
 
 bool:career_night()

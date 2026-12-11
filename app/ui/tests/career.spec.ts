@@ -838,6 +838,12 @@ test("match night: tonight's plan and the trail on the ground, or plainly no tra
   await expect(line).toContainText("There's no bot nav for de_cpl_fire yet.");
   await expect(line.getByRole("group", { name: "Plan trail" })).toHaveCount(0);
   await shot(page, "night-no-trail");
+  // a game whose bot brain is from before the trail: said too, not silent
+  trail = { ok: false, why: "brain", map: "de_dust2" };
+  await page.reload();
+  await toNight();
+  await expect(line).toContainText("No tactic trail on this map: bots don't know it yet.");
+  await expect(line).toContainText("Your game's bot brain is older than the trail");
   // a tryout (a 2v2 as bots play it): nothing said
   trail = { ok: false, why: "tryout", map: "de_dust2" };
   await page.reload();

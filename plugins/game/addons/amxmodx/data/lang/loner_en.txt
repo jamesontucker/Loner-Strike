@@ -1769,6 +1769,7 @@ TRAIL_WAIT_GROUP = Wait here till the others go
 TRAIL_ON = Plan trail on. Say /trail to turn it off.
 TRAIL_OFF = Plan trail off. Say /trail to turn it back on.
 TRAIL_NO_PLANS = No tactic trail on this map: bots don't know it yet.
+TRAIL_NO_BRAIN = No tactic trail in this game: its bot brain is older than the trail.
 PPL_FRIEND_USAGE = Say /friend and a bot's name to add it to your friends (Play > Friends).
 PPL_FRIEND_ONLY_YOU = Only the player hosting the game can add bot friends.
 PPL_FRIEND_NONE = No bot called %s is in this game.
