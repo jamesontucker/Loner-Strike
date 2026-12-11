@@ -221,6 +221,10 @@ pub struct Graph {
     /// change): written to <mode>.classes.ini when the mode is installed (none: no classes)
     #[serde(default, skip_serializing_if = "crate::tools::classes::ModeClasses::is_empty")]
     pub classes: crate::tools::classes::ModeClasses,
+    /// its player-facing texts in other languages: AMX Mod X code -> English text -> translation
+    /// (texts.rs; written as the mode's dictionary when it's installed)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub translations: BTreeMap<String, BTreeMap<String, String>>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
@@ -1816,6 +1820,7 @@ pub fn validate(g: &Graph) -> Vec<Problem> {
     p.extend(bot_awareness(g, &View::new(g)));
     p.extend(w1_checks::problems(g, &View::new(g))); // W1
     p.extend(super::limits::problems(g));
+    p.extend(super::texts::problems(g)); // 2.0: translations
     // (a Transform and a separate pin both wired: the separate one wins)
     for n in g.nodes.iter().filter(|n| n.kind == "player.set_transform") {
         let wired = |pin: &str| g.edges.iter().any(|e| e.to.node == n.id && e.to.pin == pin);

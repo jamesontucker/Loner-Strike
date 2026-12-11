@@ -28,6 +28,7 @@ import { ModesTab } from "./ModesTab";
 import { Gallery } from "./parts";
 import { PlaySheet } from "../common/PlaySheet";
 import { SendClasses } from "./SendClasses";
+import { ExportSheet } from "../common/ExportSheet";
 import { StartCards } from "./StartCards";
 import { tabOf, type TabId } from "./tabs";
 import { weaponLabel } from "./WeaponsTab";
@@ -110,7 +111,7 @@ export default function Classes() {
   const [fresh, setFresh] = useState(false);
   const [checked, setChecked] = useState<Checked | null>(null);
   const [checkError, setCheckError] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<"" | "new" | "send" | "play" | "list" | "modes">("");
+  const [sheet, setSheet] = useState<"" | "new" | "send" | "play" | "list" | "modes" | "export">("");
   /** the modes' class lists changed here, by mode: like the classes, they wait for Save */
   const [edits, setEdits] = useState<Record<string, ModeLists>>({});
   /** the mode whose pick menu is on show (the last one it was put in) */
@@ -560,6 +561,7 @@ export default function Classes() {
         </Sheet>
       )}
       {sheet === "send" && <SendClasses own={savedNames} start={c?.name} onClose={() => setSheet("")} />}
+      {sheet === "export" && c && <ExportSheet kind="class" name={c.name} onClose={() => setSheet("")} />}
       {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} how={tx("play.how")} switchLabel={tx("play.switch")} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
       {sheet === "modes" && shown && modeList && modes.data && <ClassModes c={shown} own={!installed} modes={modeList} picks={modes.data.picks} start={inIds} onSave={setModes} onClose={() => setSheet("")} />}
 
@@ -584,6 +586,7 @@ export default function Classes() {
         ]}
         more={[
           { label: dirty ? tx("saveShare") : tr("weapons:share"), hidden: !c || st.server || part === "modes", note: tr("weapons:shareNote"), onClick: () => c && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
+          { label: tr("toolsCommon:export.menu"), hidden: !c || st.server || part === "modes", note: tr("toolsCommon:export.menuNote"), onClick: () => c && onceSaved(() => setSheet("export")) },
         ]}
         reset={{ tool: "classes", match: ["addons/amxmodx/configs/gamemodes/classes.ini"] }}
       />

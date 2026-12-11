@@ -28,6 +28,7 @@ pub mod testrun;
 pub mod tables;
 pub mod history;
 pub mod settings;
+pub mod texts; // 2.0: the mode's text in other languages
 pub mod modes_reload;
 // the bones and attachments of a model, for the Studio's picker (Y)
 pub mod modelpoints;
@@ -83,7 +84,7 @@ const INCLUDES: &[(&str, &str)] = &[
     ("ls_fx.inc", include_str!("../../../../../plugins/scripting/include/ls_fx.inc")),
 ];
 
-fn write_includes(dir: &Path) -> std::io::Result<()> {
+pub(crate) fn write_includes(dir: &Path) -> std::io::Result<()> {
     std::fs::create_dir_all(dir)?;
     for (name, text) in INCLUDES {
         crate::sys::write_atomic(&dir.join(name), text.as_bytes())?;
@@ -92,7 +93,7 @@ fn write_includes(dir: &Path) -> std::io::Result<()> {
 }
 
 /// One compile at a time (they write the same files).
-static COMPILING: Mutex<()> = Mutex::new(());
+pub(crate) static COMPILING: Mutex<()> = Mutex::new(());
 
 pub fn graphs_dir() -> PathBuf {
     crate::sys::app_dir().join("tools").join("studio").join("graphs")
@@ -595,6 +596,19 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     } else if crate::tools::classes::mode_problem(&g.classes).is_none() {
         write(cpath, &graphs_list(&crate::tools::classes::write_mode(id, &g.classes)))?;
     }
+    // (2.0) its texts in other languages: the mode's AMX Mod X dictionary (texts.rs); none, no file
+    if let Some(game) = cfg.parent().and_then(Path::parent).and_then(Path::parent) {
+        let dpath = game.join(texts::dictionary_rel(id));
+        match texts::dictionary(g, id) {
+            Some(d) => {
+                let _ = std::fs::create_dir_all(dpath.parent().unwrap_or(game));
+                write(dpath, &d)?;
+            }
+            None => {
+                let _ = std::fs::remove_file(&dpath);
+            }
+        }
+    }
     write(ini_path, &text)?;
     // the mode's map kit, for the map editor (a kit that can't be kept doesn't stop the install;
     // tests don't write into the app's folder)
@@ -818,7 +832,7 @@ pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     crate::sys::write_atomic(&gm.join("modes.ini"), (kept.join(nl) + nl).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
     let plugin = gen::plugin_name(id);
     // (with its Mode settings: what they are and this server's values for them)
-    for p in [gm.join(format!("{id}.plugins.ini")), gm.join(format!("{id}.cfg")), gm.join(format!("{id}.weapons.ini")), gm.join(format!("{id}.classes.ini")), am.join("plugins").join(format!("{plugin}.amxx")), game_dir.join(settings::manifest_rel(id)), game_dir.join(settings::values_rel(id))] {
+    for p in [gm.join(format!("{id}.plugins.ini")), gm.join(format!("{id}.cfg")), gm.join(format!("{id}.weapons.ini")), gm.join(format!("{id}.classes.ini")), am.join("plugins").join(format!("{plugin}.amxx")), game_dir.join(settings::manifest_rel(id)), game_dir.join(settings::values_rel(id)), game_dir.join(texts::dictionary_rel(id))] {
         if p.is_file() {
             crate::safety::before("Game Mode Studio", "remove a mode", &p);
         }

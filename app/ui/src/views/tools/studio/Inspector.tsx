@@ -14,6 +14,7 @@ import { allVariables, itemTypeOk, nodeTitle, orphanValues, typeLabel } from "./
 import { shownVarName } from "./limits";
 import { TypePicker } from "./TypePicker";
 import { Requirements } from "./Requirements";
+import { ModeExport, ModeTranslations } from "./Translations"; // 2.0
 import { insertItem, newerInLibrary } from "./library";
 import { useConfirm } from "../../../ui";
 import { askDelete } from "./DeleteDialog";
@@ -1070,8 +1071,10 @@ export function Inspector() {
           <ModeSettings />
           <ModeWeapons />
           <ModeClasses />
+          <ModeTranslations />
           <h4 className="st-side-sub">{tr("studio:inspector.requirements")}</h4>
           <Requirements id={graph.mode.id} />
+          <ModeExport />
         </>
       )}
       <p className="st-side-help st-keys">

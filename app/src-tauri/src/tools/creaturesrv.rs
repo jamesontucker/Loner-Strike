@@ -128,7 +128,7 @@ fn collect(local_ini: &str, used: &BTreeSet<String>) -> Vec<(String, String, Vec
 }
 
 /// Model and sound files a section names that aren't the game's own (game paths).
-fn files_of(body: &str, game: &str) -> Vec<String> {
+pub(crate) fn files_of(body: &str, game: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for l in body.lines() {
         let Some((k, v)) = l.split_once('=') else { continue };

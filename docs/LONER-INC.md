@@ -72,7 +72,7 @@ the plugin is loaded by hand without the Game Mode Menu).
 | Players | `ls_alive(id)`, `ls_give_weapon(id, weapon, ammo)`, `ls_strip(id, keep_knife)`, `ls_set_health(id, hp)`, `ls_set_armor(id, armor, helmet)`, `ls_teleport(id, origin, angles, turn)`, `ls_set_team(id, team)`, `ls_count_alive(team)` |
 | Roles | `ls_set_role(id, role)`, `ls_role(id, out, len)`, `ls_is_role(id, role)`, `ls_count_role(role)` |
 | Timers | `ls_after(secs, func, id)`, `ls_every(secs, func, id)`, `ls_stop(id)`, `ls_countdown(secs, text, done)`, `ls_countdown_stop()` |
-| Bots | `ls_is_bot(id)`, `ls_bot_goto(bot, origin)`, `ls_bot_hold(bot, secs)`, `ls_bot_follow(bot, who, secs)`, `ls_bot_look(bot, origin, secs)`, `ls_bot_release(bot)` |
+| Bots | `ls_is_bot(id)`, `ls_bot_brain()` (Loner-Strike's bot brain is running: the orders need it), `ls_bot_goto(bot, origin)`, `ls_bot_hold(bot, secs)`, `ls_bot_follow(bot, who, secs)`, `ls_bot_look(bot, origin, secs)`, `ls_bot_release(bot)` |
 | Mode Kit (future) | `ls_kit_running()`, the `mk_*` natives |
 
 ### HUD slots

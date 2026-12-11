@@ -661,5 +661,36 @@
     "yourClasses": "your player classes",
     "otherGame": "Those changes are for {{game}}. Pick it in Loner-Strike, then come back here to recover them.",
     "writeFailed": "Couldn't keep a recovery copy of your unsaved changes: {{reason}} Save soon so they aren't lost."
+  },
+  "export": {
+    "menu": "Export for any server",
+    "menuNote": "One zip for a plain server with AMX Mod X, no Loner-Strike needed",
+    "title": "Export for any server",
+    "intro": "One zip with its compiled plugins and sources, settings, every file it uses, a FastDL list and install steps for Linux and Windows. It runs on a plain ReHLDS server with AMX Mod X.",
+    "looking": "Working out what it needs…",
+    "blocked": "Can't export yet:",
+    "needsTitle": "What the server needs",
+    "level": {
+      "required": "Needed",
+      "optional": "Optional",
+      "included": "Included"
+    },
+    "where": "Where to get it",
+    "plugins": "Plugins",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "merge": "Added to the server's lists",
+    "mergeNote": "The install script adds its part to these, or copies them when the server has none.",
+    "carries": "Comes with",
+    "languages": "Languages",
+    "more": "{{count}} more",
+    "inside": "Inside: README.txt, install.sh (Linux), install.bat (Windows), fastdl.txt and a .res file.",
+    "export": "Export",
+    "exporting": "Exporting…",
+    "made": "Exported {{file}}",
+    "failed": "Couldn't export it.",
+    "saved": "Saved as",
+    "showFolder": "Show in folder",
+    "close": "Close"
   }
 }

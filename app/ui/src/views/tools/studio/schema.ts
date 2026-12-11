@@ -254,6 +254,10 @@ export const graphSchema = z.object({
     .array(z.object({ weapon: z.string().regex(/^[a-z0-9_]{1,24}$/), price: z.number().int().min(0).max(16000).nullable(), team: z.enum(["any", "t", "ct"]).nullable(), give: z.enum(["buy", "spawn", "off"]) }))
     .max(32)
     .optional(),
+  /** its player-facing texts in other languages: AMX Mod X code -> English -> translation (tools/studio/texts.rs; translatable.ts) */
+  translations: z
+    .record(z.string().regex(/^[a-z]{2}$/), z.record(z.string().max(900), z.string().max(900)))
+    .optional(),
   /** the player classes (Class Studio) it offers and how players get one: <mode>.classes.ini (tools/classes.rs ModeClasses) */
   classes: z
     .object({

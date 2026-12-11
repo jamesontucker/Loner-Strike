@@ -1,0 +1,20 @@
+/* Export for any server (ExportSheet.tsx) */
+.ex-sheet .sheet-body { display: grid; gap: 12px; }
+.ex-sheet h3 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--bone-dim); }
+.ex-needs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ex-need { display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: start; padding: 6px 8px; background: var(--panel-2); border: 1px solid var(--line); }
+.ex-need p { margin: 2px 0 0; }
+.ex-level { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--bone-dim); }
+.ex-need.required .ex-level { color: var(--warn); }
+.ex-need.included .ex-level { color: var(--signal); }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.ex-list { margin: 0; padding-left: 16px; display: grid; gap: 2px; font-size: 13px; }
+.ex-list code { word-break: break-all; }
+.ex-blockers { padding: 8px 10px; border: 1px solid var(--danger); background: var(--panel-2); }
+.ex-blockers ul { margin: 4px 0 0; padding-left: 18px; }
+.ex-error { color: #f0b9a6; font-weight: 600; }
+.ex-notes { margin: 0; padding-left: 18px; font-size: 13px; }
+.ex-done code { word-break: break-all; }
+@media (max-width: 560px) {
+  .ex-need { grid-template-columns: 1fr; gap: 2px; }
+}

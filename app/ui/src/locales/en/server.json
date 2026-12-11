@@ -1642,6 +1642,12 @@
         "tooManyRows": "The data table “{{name}}” has {{count}} rows; the most is {{max}}."
       },
       "textUpTo": "{{label}} can be up to {{max}} letters, digits, spaces or plain punctuation (no * / \\ \" ^).",
+      "texts": {
+        "badLang": "{{code}} isn't a language the game can show.",
+        "tooLong": "A translation is over {{max}} characters.",
+        "tooManyLangs": "At most {{max}} languages.",
+        "tooManyTexts": "At most {{max}} texts per language."
+      },
       "timelineBadId": "A Timeline has a bad or repeated id.",
       "timelineBadTrackId": "The Timeline “{{name}}” has a bad or repeated track id.",
       "timelineLasts": "The Timeline “{{name}}” lasts 0.1 to 600 seconds.",
@@ -2417,6 +2423,18 @@
         "theresAlreadyFileName": "There's already a file with that name.",
         "usePlainNameLetters": "Use a plain name: letters, digits, spaces, - and _ (no slashes)."
       }
+    },
+    "export": {
+      "badKind": "Export a mode, weapon, class or creature.",
+      "badName": "That isn't the name of something you made.",
+      "gone": "That export isn't there any more.",
+      "noClass": "This game has no class of that name.",
+      "noCompiler": "The game has no AMX Mod X compiler. Run setup again (Settings), then export.",
+      "noCreature": "This game has no creature type of that name.",
+      "noMode": "There's no Game Mode Studio mode with that id.",
+      "noWeapon": "This game has no custom weapon of that name.",
+      "notHere": "Exports are made from the game on this computer. Switch to it first.",
+      "weaponLogic": "This graph is a weapon's logic: export its weapon instead."
     },
     "health": {
       "aSimulationIsAlreadyRunning": "A simulation is already running. Wait for it, or stop it first.",

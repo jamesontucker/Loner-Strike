@@ -264,21 +264,21 @@ pub(super) fn action(gen: &Gen, id: &str, n: &Node, def: &'static NodeDef, b: &m
             checked(b, call, "Not set: the entity isn't there, or that property can't change on it (a player's movement or collision, a brush's movement, a scale on a player).", "set");
         }
         "msg.big_hud" => {
-            let text = pawn_str(&safe_text(gen.text(n, def, "text"), 100));
-            let args = text_args(gen, &text, gen.input(id, "value"));
             let c = |k: &str| gen.num(n, def, k).round().clamp(0.0, 255.0) as i64;
             let (fx, fxt, fin) = match gen.choice(n, def, "effect") {
                 "flicker" => (1, "1.0", "0.1"),
                 "type" => (2, "0.5", "0.05"),
                 _ => (0, "0.0", "0.2"),
             };
-            b.line(format!("\tif (lsg_msg_room(\"Big HUD Text\", 1, {}, {}, 160))\n\t{{\n\t\tset_dhudmessage({}, {}, {}, {}, {}, {fx}, {fxt}, {}, {fin}, 0.5)\n\t\tshow_dhudmessage({}, {args})\n\t}}", who(), gen.limit_expr("messages"), c("r"), c("g"), c("b"), num("x"), num("y"), num("seconds"), who()));
+            let tr = gen.say(n, def, "text", 100, "0").1;
+            b.line(format!("\t{}", to_each(&who(), tr, &|p| {
+                let args = text_args(gen, &gen.say(n, def, "text", 100, p).0, gen.input(id, "value"));
+                format!("if (lsg_msg_room(\"Big HUD Text\", 1, {p}, {}, 160))\n\t{{\n\t\tset_dhudmessage({}, {}, {}, {}, {}, {fx}, {fxt}, {}, {fin}, 0.5)\n\t\tshow_dhudmessage({p}, {args})\n\t}}", gen.limit_expr("messages"), c("r"), c("g"), c("b"), num("x"), num("y"), num("seconds"))
+            })));
             ex(b, "shown");
         }
         "msg.color_chat" => {
-            let text = pawn_str(&safe_text(gen.text(n, def, "text"), 120));
             let tag = safe_text(gen.text(n, def, "tag"), 24);
-            let args = text_args(gen, &text, gen.input(id, "value"));
             let (code, sender) = match gen.choice(n, def, "color") {
                 "red" => ("^3", "print_team_red".to_string()),
                 "blue" => ("^3", "print_team_blue".into()),
@@ -287,9 +287,19 @@ pub(super) fn action(gen: &Gen, id: &str, n: &Node, def: &'static NodeDef, b: &m
                 "normal" => ("^1", "print_team_default".into()),
                 _ => ("^3", if wired("of") { format!("lsg_ec_sender({})", inp("of", "player")) } else { "print_team_default".into() }),
             };
-            // (the tag is safe text: no quotes, carets or backslashes; % doubled for the format)
-            let head = if tag.is_empty() { String::new() } else { format!("^4{}^1 ", tag.replace('%', "%%")) };
-            b.line(format!("\tif (lsg_msg_room(\"Colored Chat\", 1, {}, {}, 200))\n\t{{\n\t\tnew lsgM[190]\n\t\tformatex(lsgM, charsmax(lsgM), {args})\n\t\tlsg_ec_clean(lsgM)\n\t\tclient_print_color({}, {sender}, \"{head}{code}%s\", lsgM)\n\t}}", who(), gen.limit_expr("messages"), who()));
+            // (the tag is safe text: no quotes, carets or backslashes; % doubled for the format; a
+            // translated tag goes in as a value, cleaned like the text)
+            let tr = gen.say(n, def, "text", 120, "0").1 || gen.say(n, def, "tag", 24, "0").1;
+            b.line(format!("\t{}", to_each(&who(), tr, &|p| {
+                let args = text_args(gen, &gen.say(n, def, "text", 120, p).0, gen.input(id, "value"));
+                let (head, tag_arg) = match gen.say(n, def, "tag", 24, p) {
+                    _ if tag.is_empty() => (String::new(), String::new()),
+                    (_, true) => ("^4%s^1 ".to_string(), "lsgT, ".to_string()),
+                    _ => (format!("^4{}^1 ", tag.replace('%', "%%")), String::new()),
+                };
+                let tag_line = if tag_arg.is_empty() { String::new() } else { format!("\n\t\tnew lsgT[48]\n\t\tcopy(lsgT, charsmax(lsgT), {})\n\t\tlsg_ec_clean(lsgT)", gen.say(n, def, "tag", 24, p).0) };
+                format!("if (lsg_msg_room(\"Colored Chat\", 1, {p}, {}, 200))\n\t{{\n\t\tnew lsgM[190]\n\t\tformatex(lsgM, charsmax(lsgM), {args})\n\t\tlsg_ec_clean(lsgM){tag_line}\n\t\tclient_print_color({p}, {sender}, \"{head}{code}%s\", {tag_arg}lsgM)\n\t}}", gen.limit_expr("messages"))
+            })));
             ex(b, "said");
         }
         "player.push" => {
@@ -364,7 +374,8 @@ pub(super) fn action(gen: &Gen, id: &str, n: &Node, def: &'static NodeDef, b: &m
         }
         "msg.info_window" => {
             let more = if wired("more") { inp("more", "text") } else { "\"\"".into() };
-            let call = format!("lsg_ec_motd({}, {}, {}, {more})", inp("player", "player"), pawn_str(&safe_text(gen.text(n, def, "title"), 40)), pawn_str(&safe_text(gen.text(n, def, "text"), 900)));
+            let p = inp("player", "player");
+            let call = format!("lsg_ec_motd({p}, {}, {}, {more})", gen.say(n, def, "title", 40, &p).0, gen.say(n, def, "text", 900, &p).0);
             checked(b, call, "Not shown: nobody there, or a bot.", "shown");
         }
         "npc.move_to" | "npc.follow_path" => {
@@ -472,8 +483,47 @@ pub(super) fn blocks(g: &Graph, o: &mut Out) {
         o.line(NPC_RUNTIME);
     }
     if has(g, "game.start_vote") || has(g, "game.vote_count") {
-        o.line(VOTE_RUNTIME);
+        // (a vote with translated text: its title and answers in each player's language as the
+        // menu is shown to them: lsg_ec_vote_tr, in handlers)
+        if vote_translated(g) {
+            o.line(VOTE_RUNTIME.replace("\t\tmenu_display(p, m, 0, floatround(secs))", "\t\tlsg_ec_vote_tr(m, p)\n\t\tmenu_display(p, m, 0, floatround(secs))"));
+        } else {
+            o.line(VOTE_RUNTIME);
+        }
     }
+}
+
+/// The vote settings that are text players read.
+const VOTE_TEXTS: [&str; 9] = ["question", "o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8"];
+
+/// Whether a Start Vote node has text with translations.
+fn vote_translated(g: &Graph) -> bool {
+    let reg = crate::tools::studio::graph::registry();
+    g.nodes.iter().filter(|n| n.kind == "game.start_vote").any(|n| {
+        VOTE_TEXTS.iter().any(|k| {
+            let raw = n.params.get(*k).and_then(Value::as_str).map(str::to_string).or_else(|| reg.get(&n.kind).and_then(|d| d.param(k)).and_then(|p| p.default.as_str().map(str::to_string))).unwrap_or_default();
+            !raw.trim().is_empty() && crate::tools::studio::texts::translated(g, &raw)
+        })
+    })
+}
+
+/// A vote's title and answers for one player, in their language (each vote node, by its number).
+fn vote_tr_block(gen: &Gen, o: &mut Out) {
+    if !vote_translated(super::g_of(gen)) {
+        return;
+    }
+    let mut f = String::from("\n// a vote's text in the player's language, as it's shown to them\nstock lsg_ec_vote_tr(m, p)\n{\n\tswitch (g_lsgEcVoteNode)\n\t{");
+    for (k, id) in vote_nodes(gen).iter().enumerate() {
+        let (n, def) = gen.node(id);
+        let count = gen.num(n, def, "count").round().clamp(2.0, 8.0) as usize;
+        f.push_str(&format!("\n\t\tcase {k}:\n\t\t{{\n\t\t\tmenu_setprop(m, MPROP_TITLE, {})", gen.say(n, def, "question", 60, "p").0));
+        for o in 1..=count {
+            f.push_str(&format!("\n\t\t\tmenu_item_setname(m, {}, {})", o - 1, gen.say(n, def, &format!("o{o}"), 30, "p").0));
+        }
+        f.push_str("\n\t\t}");
+    }
+    f.push_str("\n\t}\n}");
+    o.line(f);
 }
 
 /// Inside plugin_init: the hooks only the nodes in the graph need.
@@ -533,6 +583,7 @@ pub(super) fn handlers(gen: &Gen, o: &mut Out) {
     if !used(g) {
         return;
     }
+    vote_tr_block(gen, o);
     let v = &gen.v;
     let nodes = |k: &str| -> Vec<&str> { gen.live.iter().copied().filter(|id| v.defs[*id].kind == k).collect() };
     let live = |k: &str| !nodes(k).is_empty();
