@@ -13,6 +13,7 @@ import type { TabProps } from "./tabProps";
 import type { Career as CareerData, Night, Player, Round, View } from "./types";
 import { clanName, clanOf, NoGameLine, picked, roundName, useGameReady, useNightActions } from "./weekKit";
 import "./week.css";
+import { StopNote } from "./stops";
 
 export default function MatchNightPage({ view, setView, openTab }: TabProps) {
   const c = view.career;
@@ -302,7 +303,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
               {n.state === "playing" && n.how === "play" && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
               {n.state === "stopped" && (
                 <>
-                  {n.note && <p className="wk-sm wk-dim">{n.note}</p>}
+                  <StopNote n={n} hard={view.consequences?.level === "hardcore"} />
                   <p className="wk-sm wk-dim">{t("night.goOnNote")}</p>
                   <div className="wk-row wk-dact">
                     <BusyButton className="wk-go" busy={a.starting} label={t("night.goOnPlay")} busyLabel={t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start("play", true)} />

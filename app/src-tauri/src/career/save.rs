@@ -465,6 +465,19 @@ mod tests {
         d
     }
 
+    /// A night's kill times (f32, written as their long f64 form) read back exactly, so the checksum
+    /// holds: with the fast float parser 94.30000305175781 came back as 94.3000030517578 and the
+    /// saved career fell back to an older copy (a stopped night stopped again on every look)
+    #[test]
+    fn kill_times_read_back_exactly() {
+        let mut c = sample();
+        let kills: Vec<Kill> = [94.3f32, 26.7, 28.8, 41.4, 56.6, 57.2, 76.7, 125.8, 0.1, 33.333].iter().map(|t| Kill { t: *t, ..Default::default() }).collect();
+        c.nights.push(Night { id: "s1".into(), state: "stopped".into(), so_far: Some(Outcome { kills, ..Default::default() }), ..Default::default() });
+        let text = to_text(&c).unwrap();
+        let back = from_text(&text).expect("the file reads back");
+        assert_eq!(back.nights[0].so_far.as_ref().unwrap().kills[0].t, 94.3f32);
+    }
+
     #[test]
     fn a_career_as_one_file_and_back() {
         let dir = std::env::temp_dir().join(format!("ls-career-export-{}", std::process::id()));

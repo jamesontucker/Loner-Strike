@@ -16,6 +16,7 @@ import { ShareButton } from "../../share/ShareButton";
 import { card } from "../../share/cards";
 import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
+import { StopHistory } from "./stops";
 
 export default function ResultPage({ view, setView, openTab }: TabProps) {
   return (
@@ -82,6 +83,7 @@ export function Result({ view, setView, openTab }: TabProps) {
           )}
           {r.how === "forfeit" && <p className="career-standin">{t("fate.forfeited")}</p>}
           {r.how === "noshow" && <p className="career-standin">{t("result.how.noshow")}</p>}
+          <StopHistory n={n} />
           {callsLine && <p className="career-standin">{callsLine}</p>}
           <div className="wk-row wk-rs-btns">
             {/* (one next step: people waiting in the Locker room come first, as on the Week) */}

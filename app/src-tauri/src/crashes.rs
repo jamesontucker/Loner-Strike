@@ -384,6 +384,17 @@ fn from_log(f: &Found) -> Vec<Value> {
     out
 }
 
+/// The crashes a game folder on this computer has from `since` (unix seconds) on, newest first:
+/// the bot brain's crash log and crash files, which a listen server (the game itself) writes too.
+/// Not the faults at a stop (a debugger, a server being stopped). For Career's crash check
+/// (career/crash.rs).
+pub fn local_since(game: &Path, since: u64) -> Vec<Value> {
+    let raw = read_local(game);
+    let mut out: Vec<Value> = raw.files.iter().filter(|f| f.mtime + 5 >= since).flat_map(crashes_in).filter(|c| c["time"].as_u64().unwrap_or(0) >= since && c["atStop"] != json!(true)).collect();
+    out.sort_by_key(|c| std::cmp::Reverse(c["time"].as_u64().unwrap_or(0)));
+    out
+}
+
 fn crashes_in(f: &Found) -> Vec<Value> {
     if f.rel.ends_with(".json") {
         from_json(f).into_iter().collect()

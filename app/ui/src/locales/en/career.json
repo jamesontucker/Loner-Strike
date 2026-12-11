@@ -1959,7 +1959,7 @@
     "transferred": "Transfer file saved. Import it on the other computer to go on there.",
     "movedTitle": "This career moved",
     "movedText": "Its transfer file was made, so it's played on another computer now. You can delete it here from the menu.",
-    "lastStop": "Hardcore: this night stopped once already. If it stops again, it's a forfeit.",
+    "lastStop": "Hardcore: leaving this night counted once already. If you leave it again, it's a forfeit. A crash never counts.",
     "noStartOver": "Results stick on this level: it goes on from where it stopped.",
     "forfeited": "Forfeit: the night was left a second time, and the league gave it to the other clan.",
     "replay": "Replay this night",
@@ -4082,5 +4082,50 @@
     "storyTop": "Top fragger",
     "storyTopText": "{{name}} led the clan in kills.",
     "kills": "{{n}} kills"
+  },
+  "stop": {
+    "what": {
+      "crash": "The game crashed.",
+      "hang": "The game stopped responding and was closed.",
+      "power": "The computer lost power or restarted unexpectedly.",
+      "quit": "You left the night.",
+      "restart": "The computer restarted during the night.",
+      "engineError": "The game reported an engine error and closed.",
+      "killed": "The game was closed from outside (like Task Manager), with no sign of a crash.",
+      "appCrashed": "Loner-Strike closed unexpectedly during the night, so it couldn't see how the game ended.",
+      "unknown": "The game closed without saying why.",
+      "serverStopped": "The bots' night on the hidden server was stopped.",
+      "serverCrash": "The hidden server crashed.",
+      "serverUnknown": "The hidden server closed without saying why."
+    },
+    "count": {
+      "crash": "This doesn't count as leaving.",
+      "forfeit": "Leaving the same night a second time on Hardcore is a forfeit: the night is lost.",
+      "lenient": "It gets the benefit of the doubt this once tonight: it doesn't count as leaving.",
+      "unknownCounts": "It's the second time tonight with no sign of a crash, so it counts as leaving.",
+      "quitHardcore": "That counts as leaving: leave this night again and it's a forfeit."
+    },
+    "next": {
+      "round": "The night goes on from round {{round}}.",
+      "start": "The night starts again from the beginning."
+    },
+    "history": "Stops",
+    "after": "After round {{round}}",
+    "before": "Before the first round",
+    "short": {
+      "crash": "the game crashed",
+      "hang": "the game froze",
+      "power": "power lost or an unexpected restart",
+      "quit": "you left",
+      "unknown": "closed without a reason",
+      "serverStopped": "stopped",
+      "serverCrash": "the hidden server crashed",
+      "serverUnknown": "the hidden server closed"
+    },
+    "counted": "counted as leaving",
+    "notCounted": "didn't count",
+    "doubt": "didn't count (benefit of the doubt)",
+    "forfeitShort": "forfeit",
+    "evidence": "Why: {{why}}"
   }
 }

@@ -185,6 +185,9 @@ fn main() {
             notify::watch(app.handle().clone(), state.clone());
             // crash alerts to Discord, for servers that asked for them
             crashes::watch();
+            // this run of the app, for Career's crash check (a run that never closed cleanly: the
+            // app crashed, or the computer went down, during a night)
+            career::crash::app_started();
             // where the fixed Ham Sandwich is, for putting it back before Play and local starts
             if let Some(res) = tauri::Manager::path(app).resolve("catalog", tauri::path::BaseDirectory::Resource).ok().and_then(|p| p.parent().map(std::path::Path::to_path_buf)) {
                 hamguard::init(res);
@@ -305,6 +308,8 @@ fn main() {
                 }
                 // shared control's router forwarding too
                 control::shutdown();
+                // (the app closed cleanly: Career's crash check doesn't blame it)
+                career::crash::app_exiting();
             }
         });
 }

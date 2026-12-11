@@ -39,6 +39,7 @@ pub mod site;
 pub mod kick;
 pub mod knows;
 pub mod consequences;
+pub mod crash;
 pub mod curve;
 pub mod era;
 pub mod friends;
@@ -440,6 +441,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "result", "night": n.id, "match": id, "how": o.how, "score": o.score, "rounds": o.rounds}));
+        crash::mark_end(&save::dir(&c.id));
         consequences::keep_before(&save::dir(&c.id), c, &n.id);
         finish_night(c, &n, o);
         return None;
@@ -451,6 +453,12 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     if running && !n.seen {
         if let Some(nn) = c.night_mut(&n.id) {
             nn.seen = true;
+        }
+    }
+    // (how the game ends is watched: the app may have started again mid-night, or missed the start)
+    if running {
+        if let Ok(g) = game_for(st, c) {
+            crash::watch(&save::dir(&c.id), &g.hl, &id);
         }
     }
     // stopped: the hidden server's run ended without a result (stopped, failed, the game
@@ -481,8 +489,17 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     nn.note = why;
     let rounds = nn.so_far.as_ref().map(|o| o.log.len());
     save::journal(&save::dir(&c.id), json!({"at": now(), "what": "stopped", "night": n.id, "match": id, "rounds": rounds}));
-    // Hardcore: leaving the same played night twice is a forfeit (once is a crash)
-    if consequences::count_stop(c, &n.id) {
+    // why it stopped (crash.rs): a crash, leaving, or not known (let go once a night); a crash never
+    // counts as leaving, and on Hardcore leaving the same played night twice is a forfeit
+    let folder = save::dir(&c.id);
+    let evidence = if n.state == "simulating" {
+        crash::gather_server(&folder, sim.as_ref().map(|p| &p["run"]), &id)
+    } else {
+        let g = game_for(st, c).ok();
+        crash::gather(&folder, g.as_ref().map(|g| g.hl.as_path()), g.as_ref().map(|g| g.dir.as_path()), live.as_deref(), &id, n.started)
+    };
+    crash::mark_end(&folder);
+    if crash::judge(c, &n.id, evidence).is_some_and(|s| s.forfeit) {
         let n = c.night(&n.id)?.clone();
         let o = consequences::forfeit(&n);
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "forfeit", "night": n.id, "score": o.score}));
@@ -1160,6 +1177,9 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         n.state = "playing".into();
         let n = n.clone();
         let match_id = night::write_files(Some(&*g), &g.dir, &g.data, &c, &n)?;
+        // (a crash, a quit or the app going down mid-night is told apart from here: crash.rs)
+        crash::mark_start(&save::dir(&c.id), &n.id, &match_id, how, Some(&g.hl), Some(&g.dir));
+        crash::watch(&save::dir(&c.id), &g.hl, &match_id);
         // each clan's plans (not on a tryout: a 2v2 plays as bots do)
         if n.kind != "tryout" {
             let styled = knows::styled(&c, &n);
@@ -2393,6 +2413,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: SPEED, out };
     yield_league(c);
     crate::tools::health::start_career(st, &n.map, minutes, run)?;
+    crash::mark_start(&save::dir(&c.id), &n.id, &match_id, "skip", None, None);
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "simulating".into();
         nn.how = "skip".into();

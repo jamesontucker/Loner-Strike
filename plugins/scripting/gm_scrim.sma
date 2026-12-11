@@ -153,6 +153,11 @@ new const LSC_FIX[][] = { "gm_regulars", "0", "gm_clans", "0", "gm_botjoin", "0"
 	"mp_timelimit", "0", "gm_rtv", "0", "gm_modevote", "0", "gm_modevote_every", "0" }
 // the game was started for a Career night (localinfo) that isn't this one: said in chat
 new bool:g_LscMissed
+// How the night's game ended, for the app's crash check (career/crash.rs), in career_live.json's
+// "end": "" still on (or gone without a word: killed, crashed, the power went), "left" (the person
+// left the server), "shutdown" (the server shut down cleanly: disconnect, quit, the window closed),
+// "fatal" (the engine's Sys_Error, its text in "fatal"). Only once the night has gone live.
+new bool:g_LscLive, g_LscEnd[12], g_LscFatal[160]
 
 new g_Phase = PH_NONE
 new bool:g_Ready[33], g_ReadyOrder[33], g_ReadyCount
@@ -243,6 +248,8 @@ public plugin_init()
 	register_event("TextMsg", "ev_lsc_why", "a", "2&#Target_Bombed", "2&#Bomb_Defused", "2&#Target_Saved", "2&#CTs_Win",
 		"2&#Terrorists_Win", "2&#All_Hostages_Rescued", "2&#Hostages_Not_Rescued", "2&#Round_Draw")
 	register_logevent("ev_lsc_planted", 3, "2=Planted_The_Bomb")
+	// the engine's fatal error (Sys_Error), said to the game DLL before the game closes
+	register_forward(FM_Sys_Error, "fw_lsc_sys_error")
 	register_logevent("ev_lsc_defused", 3, "2=Defused_The_Bomb")
 
 	get_datadir(g_DataDir, charsmax(g_DataDir))
@@ -278,6 +285,14 @@ public plugin_cfg()
 
 public plugin_end()
 {
+	// a night's result still waiting for its moment goes now; else how the night's game ended
+	if (g_Lsc && task_exists(TASK_LSC + 1))
+	{
+		remove_task(TASK_LSC + 1)
+		lsc_write_result()
+	}
+	else
+		lsc_note_end("shutdown")
 	restore_live()
 	restore_money()
 	// the next mode isn't a match (cvars outlive the plugin)
@@ -1582,6 +1597,9 @@ public task_pausable_off()
 
 public client_disconnected(id)
 {
+	// the person leaving a Career night's server (on their own listen server the shutdown follows)
+	if (g_Lsc && !is_user_bot(id))
+		lsc_note_end("left")
 	g_LscJoinTry[id] = 0.0
 	g_Ready[id] = false
 	g_ReadyOrder[id] = 0
@@ -2817,7 +2835,28 @@ lsc_put(const tmp[], const final[])
 // the app shows where it is, and a night that stops can start again from it
 lsc_write_live()
 {
+	g_LscLive = true
 	lsc_write_json("career_live.json", false)
+}
+
+// How the night's game ended (g_LscEnd), written into career_live.json at once: the first word
+// stays ("left" then the shutdown it brings), but a fatal error is always said
+lsc_note_end(const how[])
+{
+	if (!g_Lsc || !g_LscLive || (g_LscEnd[0] && !equal(how, "fatal")))
+		return
+	copy(g_LscEnd, charsmax(g_LscEnd), how)
+	lsc_write_live()
+}
+
+public fw_lsc_sys_error(const text[])
+{
+	if (g_Lsc && g_LscLive)
+	{
+		copy(g_LscFatal, charsmax(g_LscFatal), text)
+		lsc_note_end("fatal")
+	}
+	return FMRES_IGNORED
 }
 
 // career_result.json: the whole night, for the app
@@ -2897,7 +2936,9 @@ lsc_write_json(const name[], bool:complete)
 		fprintf(f, "%s[%d,%.1f,^"%s^",^"%s^",%d,%d,%d,%d,%d,%d,%d,^"%s^"]", n ? "," : "", g_KRound[n], g_KTime[n], kn, vn,
 			g_KPos[n][0], g_KPos[n][1], g_KPos[n][2], g_KPos[n][3], g_KPos[n][4], g_KPos[n][5], g_KHs[n], g_KGun[n])
 	}
-	fprintf(f, "],^"complete^":%d}^n", complete)
+	static fesc[330]
+	json_escape(g_LscFatal, fesc, charsmax(fesc))
+	fprintf(f, "],^"end^":^"%s^",^"fatal^":^"%s^",^"complete^":%d}^n", g_LscEnd, fesc, complete)
 	fclose(f)
 	lsc_put(tmp, final)
 }

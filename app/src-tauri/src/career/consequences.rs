@@ -8,7 +8,8 @@
 //!   - no copy to take anywhere: the career moves to another computer only with a one-way transfer
 //!     file (making it locks the career here; each file has a one-time id, and an id this computer
 //!     has seen is refused);
-//!   - one stop a night is a crash; leaving a played night a second time is a forfeit;
+//!   - leaving a played night a second time is a forfeit; a genuine crash never counts as leaving
+//!     (crash.rs tells crash / quit / unknown apart; unknown is let go once a night);
 //!   - the clan can die, only when earned, with warnings first: last in Open two seasons running,
 //!     broke a whole season with no sponsor, or three of the four who play with you walking out in
 //!     one off-season. Then a memorial (the record, the players, the best moments), and a choice:
@@ -176,12 +177,13 @@ pub fn replay(folder: &Path, c: &Career, night: &str) -> Result<Career, String> 
 
 // ---- Hardcore: leaving a night ---------------------------------------------------------------
 
-/// A played night stopped (the game closed mid-match): counted, and on Hardcore the second stop
-/// of the same night is a forfeit. True when this one is.
-pub fn count_stop(c: &mut Career, night: &str) -> bool {
+/// A played night stopped (the game closed mid-match) and the stop counts as leaving (crash.rs
+/// judged it: a crash never counts): counted, and on Hardcore the second counted stop of the same
+/// night is a forfeit. True when this one is.
+pub fn count_stop(c: &mut Career, night: &str, counts: bool) -> bool {
     let hard = hardcore(c);
     let Some(n) = c.night_mut(night) else { return false };
-    if !(n.how == "play" || n.how == "watch") {
+    if !counts || !(n.how == "play" || n.how == "watch") {
         return false;
     }
     let stops = n.extra.get("stops").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
@@ -547,19 +549,20 @@ mod tests {
         c.nights[0].how = "play".into();
         c.nights[0].maxrounds = 30;
         c.nights[0].so_far = Some(Outcome { score: [9, 3], log: vec![Default::default(); 12], ..Default::default() });
-        assert!(!count_stop(&mut c, &id), "the first is a crash");
-        assert!(count_stop(&mut c, &id), "the second is leaving");
+        assert!(!count_stop(&mut c, &id, false) && !count_stop(&mut c, &id, false), "crashes never count");
+        assert!(!count_stop(&mut c, &id, true), "the first leaving is counted");
+        assert!(count_stop(&mut c, &id, true), "the second is a forfeit");
         let o = forfeit(&c.nights[0]);
         assert_eq!(o.score, [9, 16]);
         assert_eq!(o.how, "forfeit");
         let mut s = career("standard");
         s.nights[0].how = "play".into();
         let id = s.nights[0].id.clone();
-        assert!(!count_stop(&mut s, &id) && !count_stop(&mut s, &id), "Standard never forfeits");
+        assert!(!count_stop(&mut s, &id, true) && !count_stop(&mut s, &id, true), "Standard never forfeits");
         let mut k = career("hardcore");
         k.nights[0].how = "skip".into();
         let id = k.nights[0].id.clone();
-        assert!(!count_stop(&mut k, &id) && !count_stop(&mut k, &id), "a sim stopping isn't leaving");
+        assert!(!count_stop(&mut k, &id, true) && !count_stop(&mut k, &id, true), "a sim stopping isn't leaving");
     }
 
     #[test]
