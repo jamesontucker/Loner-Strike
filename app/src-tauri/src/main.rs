@@ -200,6 +200,7 @@ fn main() {
             career::crash::app_started();
             // where the fixed Ham Sandwich is, for putting it back before Play and local starts
             if let Some(res) = tauri::Manager::path(app).resolve("catalog", tauri::path::BaseDirectory::Resource).ok().and_then(|p| p.parent().map(std::path::Path::to_path_buf)) {
+                botvoice::pack::init(res.clone());
                 hamguard::init(res);
             }
             // a clip the app was quit in the middle of making: the game's settings put back

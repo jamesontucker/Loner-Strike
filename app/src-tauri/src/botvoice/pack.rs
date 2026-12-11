@@ -6,6 +6,8 @@
 //! Every voice in it is invented (Qwen3-TTS voice design, blended and baked): none is a real person's.
 //!
 //! A game's own files stay: assigned.ini (each bot's voice for good) and the plugin's live/ clips.
+//! Where it comes from: a build that carries it (resources/botvoice/gm_botvoice-<version>.zip, the app's own
+//! resources) unpacks that; otherwise it's downloaded from the mirror (PACK.url).
 //! Testing: LONER_STRIKE_VOICE_PACK names a local pack folder (with voices.ini) or .zip.
 
 use std::path::{Path, PathBuf};
@@ -25,6 +27,23 @@ pub const NOT_UPLOADED: &str = "";
 /// The pack this version of the app uses (made by experiments/bot-voice/cast/pack.py)
 pub const PACK: PackFile = PackFile { version: "1", url: NOT_UPLOADED, sha256: "0000000000000000000000000000000000000000000000000000000000000000", bytes: 0, voices: 0 };
 
+static RES: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+
+/// The app's resources folder (main.rs, at start)
+pub fn init(res: PathBuf) {
+    let _ = RES.set(res);
+}
+
+/// The pack this build carries, when it does
+fn bundled() -> Option<PathBuf> {
+    let name = format!("gm_botvoice-{}.zip", PACK.version);
+    let mut places: Vec<PathBuf> = RES.get().map(|r| vec![r.join("botvoice").join(&name)]).unwrap_or_default();
+    if cfg!(debug_assertions) {
+        places.push(crate::setup::repo_root().join("app/src-tauri/resources/botvoice").join(&name));
+    }
+    places.into_iter().find(|p| p.is_file())
+}
+
 /// <app folder>/bot-voices (Local AppData on Windows)
 pub fn dir() -> PathBuf {
     crate::localdata::dir("bot-voices")
@@ -37,11 +56,11 @@ fn local_test() -> Option<PathBuf> {
 
 /// It can be had: on the mirror, or a test build's local pack
 pub fn offered() -> bool {
-    PACK.url != NOT_UPLOADED || local_test().is_some()
+    PACK.url != NOT_UPLOADED || local_test().is_some() || bundled().is_some()
 }
 
 fn version() -> String {
-    if PACK.url == NOT_UPLOADED && local_test().is_some() {
+    if PACK.url == NOT_UPLOADED && bundled().is_none() && local_test().is_some() {
         "test".into()
     } else {
         PACK.version.into()
@@ -78,7 +97,7 @@ pub fn fetch(progress: &dyn Fn(u64)) -> Result<(), String> {
     let ver = version();
     let root = dir();
     std::fs::create_dir_all(&root).map_err(|e| e.to_string())?;
-    let zip = match local_test() {
+    let zip = match bundled().or_else(local_test) {
         Some(p) => p,
         None => {
             if PACK.url == NOT_UPLOADED {
@@ -94,7 +113,8 @@ pub fn fetch(progress: &dyn Fn(u64)) -> Result<(), String> {
     std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
     // (a few hundred MB at most unpacked: the clips are already Opus)
     let result = crate::archive::extract(&zip, &tmp, 2 * 1024 * 1024 * 1024);
-    if local_test().is_none() {
+    // (only a download of its own is deleted: never the app's resource or a test file)
+    if zip.starts_with(&root) {
         let _ = std::fs::remove_file(&zip);
     }
     result?;

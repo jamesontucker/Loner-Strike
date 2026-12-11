@@ -694,6 +694,24 @@ mod tests {
         assert!(model_bytes() < 5 * 1024 * 1024 * 1024, "the download's own cap");
     }
 
+    /// start() is called by tick() with RUN free and must never take it itself: it once locked RUN inside
+    /// tick's own with_run, a deadlock the first time live lines started (review, 2026-12-10)
+    #[test]
+    fn starting_never_takes_the_runner_lock() {
+        let held = RUN.lock().unwrap_or_else(|e| e.into_inner());
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let r = start("test", false);
+            if let Ok(x) = r {
+                crate::sys::stop_child(x.child, Duration::from_secs(1));
+            }
+            let _ = tx.send(());
+        });
+        let done = rx.recv_timeout(Duration::from_secs(20)).is_ok();
+        drop(held);
+        assert!(done, "start() waited for RUN, which its caller may hold");
+    }
+
     #[test]
     fn measurements_are_kept_by_place() {
         assert_eq!(place_key(Some("gpu: NVIDIA GeForce RTX 2080 Ti, 9000 MB free")), "gpu");
