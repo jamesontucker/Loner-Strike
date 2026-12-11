@@ -32,6 +32,8 @@ fn all(c: &Career) -> Map<String, Value> {
 }
 
 fn entry<'a>(c: &'a mut Career, clan: &str) -> &'a mut Value {
+    // (an older save's Rival skill setting kept under this key: moved to its own first, curve.rs)
+    super::curve::keep_old_setting(c);
     let r = c.extra.entry("rivals").or_insert_with(|| json!({}));
     if !r.is_object() {
         *r = json!({});

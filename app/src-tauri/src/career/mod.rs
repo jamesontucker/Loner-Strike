@@ -1128,7 +1128,7 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
                 // (the same season length; a new career with carry-overs starts in spring 2004)
                 let mut n = new_career_with(&nid, &g, now(), &Start { year: length::DEFAULT_YEAR, short: length::short(&c) });
                 n.extra.insert("women".into(), json!(people::women_share(&c)));
-                n.extra.insert("rivals".into(), json!(curve::setting(&c)));
+                let _ = curve::set(&mut n, curve::setting(&c));
                 era::carry_over(&mut n, &c);
                 past::write(&mut n);
                 for p in n.players.iter_mut().filter(|p| p.extra.get("veteran").is_none()) {

@@ -349,10 +349,13 @@ fn copy_path(file: &Path, n: usize) -> PathBuf {
 /// Loads a career: career.json, else the newest good copy (and says which)
 pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     let file = folder.join("career.json");
-    if let Some(c) = std::fs::read_to_string(&file).ok().and_then(|t| from_text(&t)) {
-        return Some((c, None));
+    let found = std::fs::read_to_string(&file).ok().and_then(|t| from_text(&t)).map(|c| (c, None));
+    let (mut c, copy) = found.or_else(|| (1..=COPIES).find_map(|n| std::fs::read_to_string(copy_path(&file, n)).ok().and_then(|t| from_text(&t)).map(|c| (c, Some(n)))))?;
+    // (an older save whose Rival skill setting a rivalry wrote over: from the journal, curve.rs)
+    if c.extra.get(super::curve::KEY).is_none() {
+        super::curve::recover(&mut c, &std::fs::read_to_string(folder.join("journal.jsonl")).unwrap_or_default());
     }
-    (1..=COPIES).find_map(|n| std::fs::read_to_string(copy_path(&file, n)).ok().and_then(|t| from_text(&t)).map(|c| (c, Some(n))))
+    Some((c, copy))
 }
 
 /// Saves a career: the current file moves down the copies (keeping three), then the new one

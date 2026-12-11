@@ -163,7 +163,8 @@ pub fn profile_db(c: &Career, players: &[&Player]) -> String {
         // (the name as the game shows it, clan tag and all: quoted, as a tag's brackets would
         // otherwise read as separate words)
         out.push(format!("Career \"{}\"", super::clan::game_name(c, p)));
-        out.push(format!("\tSkill = {}", profile_skill(p)));
+        // (Gentle's soft top on the other clans' bots: curve.rs)
+        out.push(format!("\tSkill = {}", super::curve::soft_top(c, &p.clan, profile_skill(p))));
         out.push(format!("\tAggression = {}", p.stats.aggression.min(100)));
         out.push(format!("\tTeamwork = {}", p.stats.teamwork.min(100)));
         out.extend(guns(&p.gun).iter().map(|g| format!("\tWeaponPreference = {g}")));
@@ -591,6 +592,32 @@ mod tests {
         assert!(people.contains("\r\n[bH]Celery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us aim=62"), "{people}");
         // a style in the traits wins over the position's
         assert!(people.contains("\r\n[bH]Squishy|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
+    }
+
+    #[test]
+    fn gentle_softens_the_other_clans_top_in_the_profiles() {
+        let mut c = career();
+        // a rival at the very top, and yours (Nap plays at 97)
+        let rival = c.players.iter_mut().find(|p| p.clan != "bh").unwrap();
+        rival.stats.aim = 95;
+        rival.stats.reflexes = 95;
+        let (rid, rclan) = (rival.id.clone(), rival.clan.clone());
+        let skill = |c: &Career, id: &str| {
+            let p = c.players.iter().find(|p| p.id == id).unwrap();
+            let db = profile_db(c, &[p]);
+            // (the last Skill line is the player's, after Default's)
+            let line = &db[db.rfind("\tSkill = ").unwrap() + 9..];
+            line[..line.find('\r').unwrap()].parse::<u8>().unwrap()
+        };
+        let nap = c.players.iter().find(|p| p.name == "Nap").unwrap().id.clone();
+        let (r_normal, n_normal) = (skill(&c, &rid), skill(&c, &nap));
+        assert!(r_normal >= 95 && n_normal == 97, "{r_normal} {n_normal}");
+        super::super::curve::set(&mut c, "steep").unwrap();
+        assert_eq!(skill(&c, &rid), r_normal, "Steep as it is");
+        super::super::curve::set(&mut c, "gentle").unwrap();
+        assert_eq!(skill(&c, &rid), super::super::curve::soft_top(&c, &rclan, r_normal));
+        assert!(skill(&c, &rid) < 95, "under the full pro end");
+        assert_eq!(skill(&c, &nap), 97, "yours as they are");
     }
 
     #[test]
