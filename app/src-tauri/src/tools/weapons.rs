@@ -2054,7 +2054,12 @@ mod tests {
         // a check's words go out with their key, so the page can show them in the app's language
         let p = check(&[Weapon { display: String::new(), ..defaults("blank") }]).into_iter().find(|p| p.field == "display").unwrap();
         let v = serde_json::to_value(&p).unwrap();
-        assert_eq!(v["text_key"], "tools.weapons.check.giveShown");
+        // (keys are found by their English, so a sentence two studios share, like Class Studio's
+        // tools.classes.displayEmpty, may come back under either key: both say the same)
+        let key = v["text_key"].as_str().expect("the check's key goes with it");
+        let catalog: serde_json::Value = serde_json::from_str(include_str!("../../../ui/src/locales/en/server.json")).unwrap();
+        let en = key.split('.').fold(&catalog, |at, k| &at[k]);
+        assert_eq!(en.as_str(), Some("Give it a name players see."), "{key}");
         let p = problem("a", "rate", Msg::new("tools.classes.outOfRange", "The game keeps this between {{min}} and {{max}}.").arg("min", "0.03").arg("max", "5"), false);
         let v = serde_json::to_value(&p).unwrap();
         assert_eq!((v["text_key"].as_str(), v["text_args"]["max"].as_str()), (Some("tools.classes.outOfRange"), Some("5")));
