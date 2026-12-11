@@ -6376,6 +6376,9 @@ persona(bot, &age, city[], clen, job[], jlen)
 		copy(job, jlen, MID[r3 % sizeof MID])
 	else
 		copy(job, jlen, OLD[r3 % sizeof OLD])
+	// a woman: "new mom", "mom of 2" (the training data's womanize() does the same swap)
+	if (bot_is_woman(bot))
+		replace_word(job, jlen, "dad", "mom")
 }
 
 // (fmt 9) A habit that shows when it talks, from its archetype (else from its name), as persona9.py has it
@@ -6410,9 +6413,21 @@ persona_quirk(bot, out[], len)
 		if (equal(arch, QA[i]))
 		{
 			copy(out, len, QQ[i])
+			quirk_sex(bot, out, len)
 			return
 		}
 	copy(out, len, QX[(model_hash(bot) / 13) % sizeof QX])
+	quirk_sex(bot, out, len)
+}
+
+// A woman's habit reads as hers: "loves her cat", "blames herself", "mom sneaking a game in"
+quirk_sex(bot, out[], len)
+{
+	if (!bot_is_woman(bot))
+		return
+	replace_word(out, len, "his", "her")
+	replace_word(out, len, "himself", "herself")
+	replace_word(out, len, "dad", "mom")
 }
 
 bool:persona_minor(bot)
