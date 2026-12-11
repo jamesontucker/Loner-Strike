@@ -1,0 +1,302 @@
+//! ls-tts: a bot chat line the voice pack doesn't have, said in that bot's own voice (gm_botvoice's
+//! live lines, gm_botvoice_live). Qwen3-TTS 1.7B CustomVoice (Apache 2.0) through qwentts.cpp (MIT,
+//! ggml): each voice's baked fingerprint from the pack in place of a built-in speaker, a mood
+//! instruction from the line's words and the made-ahead lines' quick pace, then the game's Opus voice
+//! packets (.lsv). Only the pack's invented voices: it takes no recording of anyone, so it can't copy
+//! a real person's voice. It listens on 127.0.0.1 only.
+//!
+//!   ls-tts --talker <gguf> --codec <gguf> --voices <pack folder> [--port <n>] [--device auto|cpu|<ggml device>]
+//!          [--takes <n>] [--wait <ms>]
+//!
+//! --voices: the pack (voices.ini, <voice>/voice.spk: 2048 little-endian floats; <voice>/voice.txt
+//! "hz <pitch>" when the pack has it). --device auto: the first graphics card this build can use, else
+//! the processor; a card that fails to load falls back to the processor. --takes: lines made at once,
+//! the most ordinary kept (2 on a card costs about the same as 1). --wait: how long the game waits for
+//! a line (gm_botvoice_live_wait); a line not done by then is stopped and answered ERR, and one that
+//! couldn't start in time isn't started.
+//!
+//! One request per connection, as tts_live.py took them:
+//!     SAY <tab> voice <tab> language <tab> text
+//! answered
+//!     OK <tab> base64 of the .lsv        or        ERR <tab> why
+//! With no --port it reads requests from stdin and answers on stdout (tests). "PING" answers "OK<tab>pong".
+
+mod lines;
+mod lsv;
+mod qt;
+
+use std::collections::HashMap;
+use std::io::{BufRead, Read, Write};
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+struct Args {
+    talker: PathBuf,
+    codec: PathBuf,
+    voices: PathBuf,
+    port: u16,
+    device: String,
+    takes: usize,
+    wait: Duration,
+}
+
+fn usage(why: &str) -> ! {
+    if !why.is_empty() {
+        eprintln!("ls-tts: {why}");
+    }
+    eprintln!("ls-tts --talker <gguf> --codec <gguf> --voices <pack folder> [--port <n>] [--device auto|cpu|<name>] [--takes <n>] [--wait <ms>]");
+    std::process::exit(2);
+}
+
+fn args() -> Args {
+    let mut a = Args { talker: PathBuf::new(), codec: PathBuf::new(), voices: PathBuf::new(), port: 0, device: "auto".into(), takes: 1, wait: Duration::from_millis(4000) };
+    let v: Vec<String> = std::env::args().skip(1).collect();
+    for p in v.chunks(2) {
+        let [k, x] = p else { usage("an option without a value") };
+        match k.as_str() {
+            "--talker" => a.talker = x.into(),
+            "--codec" => a.codec = x.into(),
+            "--voices" => a.voices = x.into(),
+            "--port" => a.port = x.parse().unwrap_or_else(|_| usage("--port <n>")),
+            "--device" => a.device = x.clone(),
+            "--takes" => a.takes = x.parse::<usize>().unwrap_or(1).clamp(1, 4),
+            "--wait" => a.wait = Duration::from_millis(x.parse::<u64>().unwrap_or(4000).clamp(500, 30000)),
+            _ => usage(&format!("unknown option {k}")),
+        }
+    }
+    if a.talker.as_os_str().is_empty() || a.codec.as_os_str().is_empty() || a.voices.as_os_str().is_empty() {
+        usage("");
+    }
+    a
+}
+
+struct Voice {
+    id: u32,
+    language: String,
+    fingerprint: Vec<f32>,
+    hz: Option<f32>,
+}
+
+/// The pack's voices that have a fingerprint (voices.ini: name sex age language id)
+fn load_voices(dir: &Path) -> HashMap<String, Voice> {
+    let mut out = HashMap::new();
+    let text = std::fs::read_to_string(dir.join("voices.ini")).unwrap_or_default();
+    for l in text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';') && !l.starts_with('#')) {
+        let f: Vec<&str> = l.split_whitespace().collect();
+        if f.len() < 5 || !f[0].bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_') {
+            continue;
+        }
+        let Ok(id) = f[4].parse::<u32>() else { continue };
+        let Ok(raw) = std::fs::read(dir.join(f[0]).join("voice.spk")) else { continue };
+        if raw.len() != 2048 * 4 {
+            continue;
+        }
+        let fingerprint: Vec<f32> = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect();
+        if !fingerprint.iter().all(|x| x.is_finite()) {
+            continue;
+        }
+        let hz = std::fs::read_to_string(dir.join(f[0]).join("voice.txt"))
+            .ok()
+            .and_then(|t| t.lines().find_map(|l| l.strip_prefix("hz ").and_then(|v| v.trim().parse::<f32>().ok())))
+            .filter(|h| (60.0..400.0).contains(h));
+        out.insert(f[0].to_string(), Voice { id, language: f[3].to_string(), fingerprint, hz });
+    }
+    out
+}
+
+struct Speaker {
+    model: qt::Model,
+    voices: HashMap<String, Voice>,
+    takes: usize,
+    /// one line at a time (the model's batch is its takes)
+    busy: Mutex<()>,
+}
+
+impl Speaker {
+    /// The answer line for one request (without its newline), and a note for the log
+    fn answer(&self, asked: &str, at: Instant, wait: Duration) -> (String, String) {
+        let asked = asked.trim_end_matches(['\r', '\n']);
+        if asked == "PING" {
+            return ("OK\tpong".into(), String::new());
+        }
+        let f: Vec<&str> = asked.splitn(4, '\t').collect();
+        if f.len() < 4 || f[0] != "SAY" {
+            return ("ERR\tbad request".into(), "bad request".into());
+        }
+        let Some(v) = self.voices.get(f[1]) else {
+            return ("ERR\tno such voice".into(), format!("no voice {}", f[1]));
+        };
+        let text = lines::clean(f[3]);
+        if text.is_empty() || !text.chars().any(char::is_alphanumeric) {
+            return ("ERR\tnothing to say".into(), String::new());
+        }
+        let _ = f[2]; // (the game's name for the voice's language: the pack's own voices.ini says it too)
+        let guard = self.busy.lock().unwrap_or_else(|e| e.into_inner());
+        let deadline = at + wait.saturating_sub(Duration::from_millis(150));
+        // (waited for another line: not started when it can't be done in time)
+        if Instant::now() + Duration::from_millis(600) > deadline {
+            drop(guard);
+            return ("ERR\tbusy".into(), format!("{}: busy", f[1]));
+        }
+        let started = Instant::now();
+        let instruct = format!("{}{}", lines::mood(&text), lines::PACE);
+        let lang = lines::language(&text, &v.language);
+        let seed0 = (at.elapsed().as_nanos() as i64 ^ 0x5DEECE66D) & 0x7FFF_FFFF;
+        let stop = move || Instant::now() >= deadline;
+        let takes: Vec<Result<Vec<f32>, String>> = std::thread::scope(|s| {
+            let hs: Vec<_> = (0..self.takes)
+                .map(|k| {
+                    let (text, instruct, stop) = (&text, &instruct, &stop);
+                    s.spawn(move || {
+                        self.model.say(&qt::Ask { text, lang, instruct, fingerprint: &v.fingerprint, seed: seed0 + k as i64 * 7919, max_frames: lines::max_frames(text), stop })
+                    })
+                })
+                .collect();
+            hs.into_iter().map(|h| h.join().unwrap_or_else(|_| Err("crashed".into()))).collect()
+        });
+        drop(guard);
+        let made = started.elapsed();
+        let mut best: Option<(f32, Vec<f32>)> = None;
+        let mut why = String::new();
+        for t in takes {
+            match t {
+                Ok(clip) => {
+                    let clip = lines::tighten(&clip);
+                    match lines::take_score(&clip, &text, v.hz) {
+                        Some(s) if best.as_ref().map_or(true, |b| s < b.0) => best = Some((s, clip)),
+                        Some(_) => {}
+                        None => why = "no usable take".into(),
+                    }
+                }
+                Err(e) => why = e,
+            }
+        }
+        let Some((_, mut clip)) = best else {
+            let why = if why.is_empty() { "no usable take".to_string() } else { why };
+            return (format!("ERR\t{}", why.replace(['\t', '\n', '\r'], " ")), format!("{}: {why} after {} ms", f[1], made.as_millis()));
+        };
+        // (a take that clips is brought under full scale; otherwise as made, like the pack's lines)
+        let peak = clip.iter().fold(0f32, |m, x| m.max(x.abs()));
+        if peak > 0.98 {
+            clip.iter_mut().for_each(|x| *x *= 0.98 / peak);
+        }
+        match lsv::encode(&clip, v.id) {
+            Ok(data) => {
+                let note = format!("{}: {:?} {:.2} s of voice in {} ms ({} in all)", f[1], text, clip.len() as f32 / 24000.0, made.as_millis(), at.elapsed().as_millis());
+                (format!("OK\t{}", lsv::base64(&data)), note)
+            }
+            Err(e) => (format!("ERR\t{e}"), format!("{}: {e}", f[1])),
+        }
+    }
+}
+
+/// The device to load on: a named one, the processor, or the first card this build sees
+fn pick_device(want: &str) -> Option<String> {
+    match want {
+        "cpu" | "CPU" => Some("CPU".into()),
+        "auto" | "" | "gpu" => qt::cards().into_iter().next().map(|c| c.name),
+        named => Some(named.to_string()),
+    }
+}
+
+fn main() {
+    let a = args();
+    let voices = load_voices(&a.voices);
+    if voices.is_empty() {
+        eprintln!("ls-tts: no voices with a fingerprint in {}", a.voices.display());
+        std::process::exit(1);
+    }
+    let device = pick_device(&a.device).unwrap_or_else(|| "CPU".into());
+    let on_card = device != "CPU";
+    let (model, on_card) = match qt::Model::load(&a.talker, &a.codec, Some(&device), a.takes as i32) {
+        Ok(m) => (m, on_card),
+        Err(e) if on_card => {
+            eprintln!("ls-tts: the graphics card didn't take the model ({e}); using the processor");
+            match qt::Model::load(&a.talker, &a.codec, Some("CPU"), a.takes as i32) {
+                Ok(m) => (m, false),
+                Err(e) => {
+                    eprintln!("ls-tts: can't load the model: {e}");
+                    std::process::exit(1);
+                }
+            }
+        }
+        Err(e) => {
+            eprintln!("ls-tts: can't load the model: {e}");
+            std::process::exit(1);
+        }
+    };
+    let where_ = if on_card {
+        let c = qt::cards().into_iter().find(|c| c.name == device);
+        format!("gpu: {}, {} MB free", c.as_ref().map_or(device.clone(), |c| c.description.clone()), c.map_or(0, |c| c.free_mb))
+    } else {
+        "cpu".into()
+    };
+    let sp = Arc::new(Speaker { model, voices, takes: a.takes, busy: Mutex::new(()) });
+    // (the first line loads every weight onto the device: done before anyone waits for one)
+    if let Some(first) = sp.voices.keys().min().cloned() {
+        let _ = sp.answer(&format!("SAY\t{first}\tEnglish\tokay."), Instant::now(), Duration::from_secs(60));
+    }
+    if a.port == 0 {
+        let mut out = std::io::stdout().lock();
+        for l in std::io::stdin().lock().lines() {
+            let Ok(l) = l else { break };
+            let (ans, note) = sp.answer(&l, Instant::now(), a.wait);
+            if !note.is_empty() {
+                eprintln!("ls-tts: {note}");
+            }
+            if writeln!(out, "{ans}").and_then(|_| out.flush()).is_err() {
+                break;
+            }
+        }
+        return;
+    }
+    let listener = std::net::TcpListener::bind(("127.0.0.1", a.port)).unwrap_or_else(|e| {
+        eprintln!("ls-tts: can't listen on {}: {e}", a.port);
+        std::process::exit(1);
+    });
+    println!("ls-tts: ready on 127.0.0.1:{} ({}), {} voices", a.port, where_, sp.voices.len());
+    let _ = std::io::stdout().flush();
+    for c in listener.incoming() {
+        let Ok(mut c) = c else { continue };
+        let sp = sp.clone();
+        let wait = a.wait;
+        std::thread::spawn(move || {
+            let at = Instant::now();
+            let Some(l) = read_asked(&c) else { return };
+            let (ans, note) = sp.answer(&l, at, wait);
+            if !note.is_empty() {
+                eprintln!("ls-tts: {note}");
+            }
+            let _ = c.set_write_timeout(Some(Duration::from_millis(1000)));
+            let _ = c.write_all(format!("{ans}\n").as_bytes());
+        });
+    }
+}
+
+/// The one line asked, however slowly it comes in pieces (the game sends it a bit at a time when its
+/// side is busy): up to 2 s in all, 4 KB at most. None: nothing whole came.
+fn read_asked(c: &std::net::TcpStream) -> Option<String> {
+    let until = Instant::now() + Duration::from_millis(2000);
+    let mut got = Vec::new();
+    let mut buf = [0u8; 1024];
+    loop {
+        let left = until.checked_duration_since(Instant::now())?;
+        c.set_read_timeout(Some(left.max(Duration::from_millis(1)))).ok()?;
+        match (&*c).read(&mut buf) {
+            Ok(0) => return None,
+            Ok(n) => {
+                got.extend_from_slice(&buf[..n]);
+                if let Some(end) = got.iter().position(|b| *b == b'\n') {
+                    got.truncate(end + 1);
+                    return Some(String::from_utf8_lossy(&got).into_owned());
+                }
+                if got.len() > 4096 {
+                    return None;
+                }
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(_) => return None,
+        }
+    }
+}

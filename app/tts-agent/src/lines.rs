@@ -1,0 +1,243 @@
+//! What a line is said like (the made-ahead lines' way: experiments/bot-voice/cast/phase5w.py and
+//! tts_live.py), and which take of it is kept.
+
+/// Every instruction ends like this: the made-ahead lines' pacing ("a bit drawn out" without it)
+pub const PACE: &str = " Quick, casual pace, talking to friends on a headset.";
+
+/// The mood instruction for a chat line, from its words (tts_live.py's mood())
+pub fn mood(text: &str) -> &'static str {
+    let l = text.to_lowercase();
+    let words: Vec<&str> = l.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect();
+    let has = |set: &[&str]| words.iter().any(|w| set.contains(w));
+    let starts = |set: &[&str]| words.iter().any(|w| set.iter().any(|s| w.starts_with(s)));
+    if has(&["lol", "haha", "hahaha", "lmao", "xd"]) {
+        "Amused, a little laugh."
+    } else if has(&["fuck", "shit", "wtf", "ffs", "ugh", "bs"]) || text.matches('!').count() >= 2 {
+        "Frustrated, a short outburst."
+    } else if has(&["nice", "gg", "wp", "ty", "thanks", "good"]) {
+        "Friendly and casual."
+    } else if text.trim_end().ends_with('?') {
+        "Curious, casual question."
+    } else if has(&["rush", "go", "help", "back", "low", "bomb", "plant", "watch", "careful"]) || starts(&["defus"]) {
+        "Alert and quick, calling it out."
+    } else {
+        "Casual and relaxed."
+    }
+}
+
+/// The text as said: control characters out, at most 180 characters (a chat line), trimmed
+pub fn clean(text: &str) -> String {
+    let t: String = text.chars().map(|c| if c.is_control() { ' ' } else { c }).take(180).collect();
+    t.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// The language the model is told: the voice's own when the line is plain ASCII and the voice speaks
+/// English (made-ahead English lines are told "English"), else none ("auto": it hears what the text is;
+/// a German voice saying an English chat line then says it in English, with its own voice)
+pub fn language(text: &str, voice_language: &str) -> Option<&'static str> {
+    if voice_language.eq_ignore_ascii_case("english") && text.is_ascii() {
+        Some("english")
+    } else {
+        None
+    }
+}
+
+/// Vowel groups: about the syllables said (phase5w.py's syl())
+pub fn syllables(text: &str) -> usize {
+    let vowel = |c: char| "aeiouyäöüéèàáíóúãõâêôœ".contains(c);
+    text.to_lowercase()
+        .split(|c: char| !c.is_alphabetic())
+        .filter(|w| !w.is_empty())
+        .map(|w| {
+            let mut n = 0;
+            let mut prev = false;
+            for c in w.chars() {
+                let v = vowel(c);
+                if v && !prev {
+                    n += 1;
+                }
+                prev = v;
+            }
+            n.max(1)
+        })
+        .sum()
+}
+
+/// The most frames a line may take (12.5 a second): about its own length with room to breathe, never
+/// a runaway take (tts_live.py: 1.2 per character, 40 to 240)
+pub fn max_frames(text: &str) -> i32 {
+    ((text.chars().count() as f32 * 1.2) as i32).clamp(40, 240)
+}
+
+const SR: usize = 24000;
+
+/// Silence trimmed at both ends and every pause longer than 0.3 s cut to 0.2 s (vlib.py's tighten:
+/// 40 dB under the loudest part, in 1024-sample frames)
+pub fn tighten(x: &[f32]) -> Vec<f32> {
+    const HOP: usize = 256;
+    const WIN: usize = 1024;
+    if x.len() < WIN {
+        return x.to_vec();
+    }
+    let n = (x.len() - WIN) / HOP + 1;
+    let rms: Vec<f32> = (0..n).map(|i| (x[i * HOP..i * HOP + WIN].iter().map(|v| v * v).sum::<f32>() / WIN as f32).sqrt()).collect();
+    let peak = rms.iter().cloned().fold(0.0f32, f32::max);
+    if peak <= 0.0 {
+        return Vec::new();
+    }
+    let floor = peak * 10f32.powf(-38.0 / 20.0);
+    let loud: Vec<bool> = rms.iter().map(|r| *r >= floor).collect();
+    // runs of loud frames -> sample spans
+    let mut spans: Vec<(usize, usize)> = Vec::new();
+    let mut i = 0;
+    while i < n {
+        if !loud[i] {
+            i += 1;
+            continue;
+        }
+        let s = i;
+        while i < n && loud[i] {
+            i += 1;
+        }
+        spans.push((s * HOP, ((i - 1) * HOP + WIN).min(x.len())));
+    }
+    if spans.is_empty() {
+        return Vec::new();
+    }
+    let mut out = Vec::with_capacity(x.len());
+    out.extend_from_slice(&x[spans[0].0..spans[0].1]);
+    for w in spans.windows(2) {
+        let (a, b) = (w[0], w[1]);
+        let gap = b.0.saturating_sub(a.1);
+        let keep = if gap > SR * 3 / 10 { SR / 5 } else { gap };
+        out.extend_from_slice(&x[a.1..a.1 + keep]);
+        out.extend_from_slice(&x[b.0..b.1]);
+    }
+    out
+}
+
+/// The voice's pitch in a clip: the median of its voiced 40 ms frames (autocorrelation, 70-400 Hz),
+/// None when too little of it is voiced
+pub fn pitch(x: &[f32]) -> Option<f32> {
+    const WIN: usize = 960;
+    let (lo, hi) = (SR / 400, SR / 70);
+    let mut found: Vec<f32> = Vec::new();
+    let mut i = 0;
+    while i + WIN + hi < x.len() {
+        let f = &x[i..i + WIN + hi];
+        let e: f32 = f[..WIN].iter().map(|v| v * v).sum();
+        if e / WIN as f32 > 1e-4 {
+            let mut best = (0usize, 0f32);
+            for lag in lo..=hi {
+                let mut c = 0f32;
+                let mut e2 = 0f32;
+                for k in 0..WIN {
+                    c += f[k] * f[k + lag];
+                    e2 += f[k + lag] * f[k + lag];
+                }
+                let r = c / (e * e2).sqrt().max(1e-9);
+                if r > best.1 {
+                    best = (lag, r);
+                }
+            }
+            if best.1 > 0.6 {
+                found.push(SR as f32 / best.0 as f32);
+            }
+        }
+        i += WIN / 2;
+    }
+    if found.len() < 4 {
+        return None;
+    }
+    found.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    Some(found[found.len() / 2])
+}
+
+/// How far a take is from an ordinary one, lower is better (tts_live.py: goofiness against the voice's
+/// own bake, plus how far its length is from the text's): None for a take that can't be used
+pub fn take_score(clip: &[f32], text: &str, voice_hz: Option<f32>) -> Option<f32> {
+    let d = clip.len() as f32 / SR as f32;
+    let syl = syllables(text).max(1) as f32;
+    // (phase5w.py keeps 0.25-3.2 s for its short lines; a chat line may be longer, never slower than
+    // 2.5 syllables a second, and a few words can't take a breath of ten)
+    if d < 0.25 || d > 1.2 + syl / 2.5 {
+        return None;
+    }
+    let expect = (syl / 5.0).max(0.4);
+    let mut s = (d / expect).ln().abs();
+    if let (Some(v), Some(p)) = (voice_hz, pitch(clip)) {
+        // (a take well above the voice's own pitch is the "goofy" one, goofy.py's test: in semitones,
+        // past 2; a lower one is just calmer)
+        let st = 12.0 * (p / v).log2();
+        s += (st - 2.0).max(0.0) * 0.3;
+    }
+    Some(s)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn moods_follow_the_words() {
+        assert_eq!(mood("lol ok"), "Amused, a little laugh.");
+        assert_eq!(mood("wtf was that"), "Frustrated, a short outburst.");
+        assert_eq!(mood("no way!!"), "Frustrated, a short outburst.");
+        assert_eq!(mood("nice shot man"), "Friendly and casual.");
+        assert_eq!(mood("where did he go?"), "Curious, casual question.");
+        assert_eq!(mood("they are going to rush b"), "Alert and quick, calling it out.");
+        assert_eq!(mood("anyone have a spare awp?"), "Curious, casual question.");
+        assert_eq!(mood("im defusing"), "Alert and quick, calling it out.");
+        assert_eq!(mood("i had dinner at six"), "Casual and relaxed.");
+        // (whole words: "go" isn't in "gonna")
+        assert_eq!(mood("gonna eat"), "Casual and relaxed.");
+    }
+
+    #[test]
+    fn text_and_language() {
+        assert_eq!(clean("  hey\tthere\n you "), "hey there you");
+        assert_eq!(clean(&"a".repeat(300)).len(), 180);
+        assert_eq!(language("one b", "English"), Some("english"));
+        assert_eq!(language("one b", "German"), None);
+        assert_eq!(language("scheiße", "English"), None);
+        assert_eq!(syllables("they are all rushing b"), 7);
+        assert_eq!(syllables("gg"), 1);
+        assert_eq!(max_frames("ok"), 40);
+        assert_eq!(max_frames(&"x".repeat(500)), 240);
+    }
+
+    fn tone(hz: f32, secs: f32) -> Vec<f32> {
+        (0..(SR as f32 * secs) as usize).map(|i| (i as f32 * hz * std::f32::consts::TAU / SR as f32).sin() * 0.3).collect()
+    }
+
+    #[test]
+    fn silence_is_trimmed_and_pauses_shortened() {
+        let mut x = vec![0.0; SR / 2];
+        x.extend(tone(150.0, 0.5));
+        x.extend(vec![0.0; SR]);
+        x.extend(tone(150.0, 0.5));
+        x.extend(vec![0.0; SR / 2]);
+        let t = tighten(&x);
+        let secs = t.len() as f32 / SR as f32;
+        // 0.5 + 0.2 + 0.5, give or take a frame at each edge
+        assert!((1.15..1.45).contains(&secs), "{secs}");
+        assert!(tighten(&vec![0.0; SR]).is_empty());
+    }
+
+    #[test]
+    fn pitch_and_takes() {
+        let p = pitch(&tone(120.0, 1.0)).unwrap();
+        assert!((115.0..125.0).contains(&p), "{p}");
+        assert!(pitch(&vec![0.0; SR]).is_none());
+        // a take as long as the words is better than one far too long; one too short is out
+        let text = "they are all rushing b";
+        let ok = take_score(&tone(120.0, 1.3), text, Some(120.0)).unwrap();
+        let long = take_score(&tone(120.0, 3.5), text, Some(120.0)).unwrap();
+        assert!(ok < long);
+        assert!(take_score(&tone(120.0, 0.1), text, None).is_none());
+        assert!(take_score(&tone(120.0, 9.0), text, None).is_none());
+        // and one well above the voice's pitch is worse than one at it
+        let high = take_score(&tone(200.0, 1.3), text, Some(120.0)).unwrap();
+        assert!(ok < high);
+    }
+}

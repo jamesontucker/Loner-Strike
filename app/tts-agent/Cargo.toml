@@ -1,0 +1,32 @@
+[package]
+name = "ls-tts"
+# (its real version is Loner-Strike's own, like ls-control's)
+version = "1.0.0"
+description = "Loner-Strike's bot voice helper: a bot chat line the voice pack doesn't have, said in that bot's own invented voice (Qwen3-TTS through qwentts.cpp)"
+license = "GPL-3.0"
+edition = "2021"
+publish = false
+build = "build.rs"
+
+# not part of any workspace, and apart from ls-voice and ls-intent: qwentts.cpp carries its own
+# ggml (a fork with the codec's two extra ops), which can't be linked with llama.cpp's or Whisper's
+[workspace]
+
+[dependencies]
+# libopus (BSD-3-Clause), through the same crate as ls-voice
+opus = "0.4"
+
+[build-dependencies]
+cmake = "0.1"
+
+[features]
+# the graphics card through Vulkan; building it needs the Vulkan SDK (glslc, the loader's lib)
+vulkan = []
+# a Mac's graphics: the app's Mac build has it
+metal = []
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1
