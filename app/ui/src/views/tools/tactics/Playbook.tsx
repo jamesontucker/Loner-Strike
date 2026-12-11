@@ -6,9 +6,9 @@ import { plainName, type Book, type Plan, type Side, type Slot } from "./tactics
 const tx = (k: string, v?: Vars) => tr(k, v, "tactics");
 
 const SLOTS: Slot[] = ["pistol", "won", "lost", "gun", "slump", "last"];
-const MAX = 32;
 
-export function Playbook({ side, plans, book, onChange }: { side: Side; /** the side's */ plans: Plan[]; book: Book | undefined; onChange: (b: Book, key?: string) => void }) {
+/** `max`: lines a side's playbook can have (tools/tactics/format.rs MAX_BOOK) */
+export function Playbook({ side, plans, book, max, onChange }: { side: Side; /** the side's */ plans: Plan[]; book: Book | undefined; max: number; onChange: (b: Book, key?: string) => void }) {
   const b: Book = book ?? { side, order: false, lines: [] };
   const put = (slot: Slot, list: string[]) => {
     const others = b.lines.filter((l) => l.slot !== slot);
@@ -50,8 +50,8 @@ export function Playbook({ side, plans, book, onChange }: { side: Side; /** the 
                 </li>
               ))}
             </ol>
-            <button type="button" className="btn small" disabled={b.lines.length >= MAX} onClick={() => put(slot, [...list, plans[list.length % Math.max(1, plans.length)]?.name ?? ""])}>
-              {tx(list.length ? "book.another" : "book.add")}
+            <button type="button" className="btn small" disabled={b.lines.length >= max} onClick={() => put(slot, [...list, plans[list.length % Math.max(1, plans.length)]?.name ?? ""])}>
+              {b.lines.length >= max ? tx("book.full", { count: max }) : tx(list.length ? "book.another" : "book.add")}
             </button>
           </section>
         );

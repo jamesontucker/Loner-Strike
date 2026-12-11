@@ -20,6 +20,7 @@
 .tc-plan.bad strong { color: var(--weak); }
 .tc-plan-groups { display: flex; gap: 2px; }
 .tc-plan-groups i { height: 4px; border-radius: 1px; }
+.tc-plans-note { margin: 2px 2px 0; }
 
 /* over the map */
 .tc-over { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -118,6 +119,7 @@
   .tc-plan > span:not(.tc-plan-groups) { display: none; }
   .tc-plan { max-width: 190px; }
   .tc-plan strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tc-plans-note { flex: none; align-self: center; white-space: nowrap; margin: 0 4px; }
 }
 @media (max-width: 820px) {
   .tc-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 460px auto; }

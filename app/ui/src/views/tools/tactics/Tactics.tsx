@@ -1,4 +1,4 @@
-// Tactics (Beta): plans for a map's bots (docs/notes/Tactics.md). Plans on the left, the map in the
+// Tactics: plans for a map's bots (docs/notes/Tactics.md). Plans on the left, the map in the
 // middle with the open plan's groups on it, the plan's settings on the right; the playbook (which
 // plan when) and the map's saved throws are tabs of their own. Nothing is kept until Save.
 
@@ -25,7 +25,7 @@ import { PlanForm, type Arm } from "./PlanForm";
 import { COLORS, Floor, PlanOverlay, PlayBar, type Pick } from "./PlanMap";
 import { placeWords } from "./places";
 import { Playbook } from "./Playbook";
-import { blankPlan, freeName, fromTemplate, placesOf, problemsOf, stop } from "./plans";
+import { blankPlan, freeName, fromTemplate, placesOf, problemsOf, stop, swapIfNames } from "./plans";
 import { preview } from "./preview";
 import { NavGraph } from "./route";
 import { Throws } from "./Throws";
@@ -67,7 +67,15 @@ function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }
       </div>
     );
   if (!file.data || !nav.data || !marks.data) return <div className="tools-page"><div className="tools-stage co-empty"><Loading text={tx("reading", { map })} /></div></div>;
-  if (!nav.data.areas.length) return <div className="tools-page"><Empty title={tx("noNav")} text={tx("noNavMaps")} /></div>;
+  if (!nav.data.areas.length)
+    return (
+      <div className="tools-page">
+        <div className="tools-bar"><span className="map-title">{map}</span><button type="button" className="btn small" onClick={() => onMap(null)}>{tx("otherMap")}</button></div>
+        <Empty title={tx("noNav")} text={tx("noNavOne")}>
+          <button type="button" className="btn primary" onClick={() => useNav.getState().go("tools", `doctor:${map}`)}>{tx("openDoctor")}</button>
+        </Empty>
+      </div>
+    );
   return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} results={results.data ?? []} shared={shared.data?.plans ?? []} onMap={onMap} />;
 }
 
@@ -134,6 +142,17 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     });
     return placesOf(graph, marks, new Map([...at].map(([k, v]) => [k, [v.p[0] / v.n, v.p[1] / v.n, v.p[2] / v.n] as Vec3])));
   }, [graph, nav, marks]);
+  // the map's own bomb sites and spawns, by its zones (not the nav's names)
+  const landmarks = useMemo(() => {
+    const mid = (m: Mark): Vec3 => [(m.lo[0] + m.hi[0]) / 2, (m.lo[1] + m.hi[1]) / 2, m.lo[2]];
+    const sites = marks.filter((m) => m.kind === "bomb");
+    return [
+      ...sites.map((m, i) => ({ at: mid(m), name: tx("near.site", { site: (m.label ?? "").replace(/^.*\b([A-Z])$/, "$1") || String.fromCharCode(65 + i) }) })),
+      ...marks.filter((m) => m.kind === "t" || m.kind === "ct").map((m) => ({ at: mid(m), name: tx(`near.${m.kind}`) })),
+    ];
+  }, [marks]);
+  /** the nav has no place names at all: stops are named by what's near */
+  const unnamed = !nav.areas.some((a) => a.place && nav.places[a.place - 1]);
   const placeOf = useCallback(
     (p: Vec3) => {
       const i = graph.areaAt(p[0], p[1], p[2]);
@@ -146,9 +165,12 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
           if (a.place && d < best) [best, name] = [d, nav.places[a.place - 1]];
         });
       }
-      return name ? placeWords(name) : tx("somewhere");
+      if (name) return placeWords(name);
+      // (no name near: a bomb site or spawn that is, else none)
+      const near = landmarks.map((l) => ({ ...l, d: Math.hypot(l.at[0] - p[0], l.at[1] - p[1]) })).filter((l) => l.d < 900).sort((a, b) => a.d - b.d)[0];
+      return near ? near.name : tx("somewhere");
     },
-    [graph, nav],
+    [graph, nav, landmarks],
   );
 
   // ---- what's open
@@ -198,7 +220,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     const swap = (n: string) => (plainName(n) === plainName(w.name) ? p.name.trim() : n);
     return {
       ...trimmed,
-      plans: trimmed.plans.map((x) => (x.side === p.side ? { ...x, finish: x.finish.map(swap), otherwise: swap(x.otherwise) } : x)),
+      plans: trimmed.plans.map((x) => (x.side === p.side ? { ...x, finish: x.finish.map(swap), otherwise: swap(x.otherwise), lines: swapIfNames(x.lines, swap) } : x)),
       books: trimmed.books.map((b) => (b.side === p.side ? { ...b, lines: b.lines.map((l) => ({ ...l, plan: swap(l.plan) })) } : b)),
     };
   };
@@ -235,6 +257,8 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     setTab("plans");
   };
   const full = doc.plans.length >= file.limits.plans;
+  /** plans for another mode's sides (seekers, guards...): kept as they are, not edited here */
+  const modePlans = doc.plans.filter((p) => !isSide(p.side)).length;
   const templates = file.templates.filter((t) => t.side === side);
   const create = (id: string) => {
     setMaking(false);
@@ -316,6 +340,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
       if (dirty && !(await put())) return;
       const r = await addShared(map);
       if (r.error) return toast(serverText(r), true);
+      const added = r.added ?? shared.length;
       const now = await loadTactics(map).catch(() => null);
       if (now) {
         setSaved(docOf(now));
@@ -323,7 +348,8 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
         qc.setQueryData(["tools", "tactics", map], now);
       }
       await qc.invalidateQueries({ queryKey: ["tools", "tactics", map, "shared"] });
-      toast(tx("shared.added", { count: shared.length }));
+      if (r.full) toast(tx("shared.full", { count: r.full, max: file.limits.plans }), true);
+      else toast(tx("shared.added", { count: added }));
     });
   const showProblem = (i: number) => {
     const s = doc.plans[i]?.side;
@@ -332,13 +358,8 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
   };
   useSaveOnQuit("tactics", put, () => void discardDraft("tactics"));
   useDraft("tactics", dirty, () => ({ name: map, data: { map, doc } }));
-  const leave = async (to: string | null) => {
-    if (dirty) {
-      if (!(await ask(tr("common:shared.leaveAsk"), { ok: tr("common:shared.leave"), danger: true }))) return;
-      discardDraft("tactics");
-    }
-    onMap(to);
-  };
+  // (Save and leave, Leave, or Stay; leaving forgets the recovery copy)
+  const leave = async (to: string | null) => (await confirmLeave(ask)) && onMap(to);
 
   useEffect(() => {
     const key = (e: globalThis.KeyboardEvent) => {
@@ -366,7 +387,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     return () => window.removeEventListener("keydown", key);
   });
 
-  const go = async (section: "bots" | "maps") => (await confirmLeave(ask)) && useNav.getState().go(section);
+  const go = async (section: "bots" | "maps" | "tools", to?: string) => (await confirmLeave(ask)) && useNav.getState().go(section, to);
   const overlay = (v: Shown) => (plan && pv ? <PlanOverlay v={v} plan={plan} nav={graph} pv={pv} clock={clock} sites={marked} saved={throws} picked={pick} onPick={setPicked} onMove={move} onRemove={removeStop} /> : null);
   const summary = (p: Plan) => p.groups.map((g, i) => `${g.count} ${g.name || tx("groupN", { n: i + 1 })}`).join(", ");
   // (a template for each site: the one thing to choose is which)
@@ -406,22 +427,25 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
         </Banner>
       )}
       {file.skipped.length > 0 && <Banner>{tx("skipped", { count: file.skipped.length })}</Banner>}
+      {file.newer && <Banner>{tx("newer")}</Banner>}
 
       {tab === "throws" ? (
         <Throws map={map} nav={nav} throws={throws} plans={doc.plans} placeOf={placeOf} onRemove={(t, used) => void removeThrow(t, used)} onRename={(t) => void renameThrow(t)} />
       ) : tab === "book" ? (
-        <Playbook side={side} plans={sides.map((x) => x.p)} book={doc.books.find((b) => b.side === side)} onChange={editBook} />
+        <Playbook side={side} plans={sides.map((x) => x.p)} book={doc.books.find((b) => b.side === side)} max={file.limits.book ?? 32} onChange={editBook} />
       ) : (
         <div className="tc-grid">
           <nav className="tc-plans" aria-label={tx("tabs.plans")}>
-            <button type="button" className={`btn${sides.length ? "" : " primary"}`} disabled={full} onClick={() => setMaking(true)}>{tx("newPlanButton")}</button>
+            <button type="button" className={`btn${sides.length ? "" : " primary"}`} disabled={full} title={full ? tx("plansFull", { count: file.limits.plans }) : undefined} onClick={() => setMaking(true)}>{tx("newPlanButton")}</button>
             {sides.map(({ p, i }) => (
               <button key={i} type="button" className={`tc-plan${errors.some((e) => e.plan === i) ? " bad" : ""}`} aria-pressed={i === index} onClick={() => open(i)}>
                 <strong>{p.name.trim() || tx("unnamed")}</strong>
                 <span>{[tx("bots", { count: headCount(p) }), tx(`whenShort.${["pistol", "broke"].includes(p.opts.when) ? p.opts.when : "any"}`)].join(" · ")}</span>
-                <span className="tc-plan-groups" title={summary(p)}>{p.groups.map((g, gi) => <i key={gi} style={{ background: COLORS[gi], flexGrow: g.count }} />)}</span>
+                <span className="tc-plan-groups" title={summary(p)}>{p.groups.map((g, gi) => <i key={gi} style={{ background: COLORS[gi % COLORS.length], flexGrow: g.count }} />)}</span>
               </button>
             ))}
+            {full && <p className="tc-plans-note small-note muted">{tx("plansFull", { count: file.limits.plans })}</p>}
+            {modePlans > 0 && <p className="tc-plans-note small-note muted" title={tx("modePlansInfo")}>{tx("modePlans", { count: modePlans })}</p>}
           </nav>
           <div className="tools-stage">
             <Floor map={map} nav={nav} overlay={overlay} onMap={place} placing={!!armed} />
@@ -439,6 +463,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
               problems={problems.filter((x) => x.plan === index)} picked={pick} arm={armed} result={results.find((r) => r.side === plan.side && plainName(r.plan) === plainName(plan.name))}
               onEdit={(n, key) => (clock.pause(), editPlan(n, key))} onName={rename} onNameDone={nameDone} onPick={setPicked} onArm={setArm}
               onDuplicate={full ? undefined : duplicate} onRemove={() => void remove()}
+              onNames={unnamed ? () => void go("tools", `callouts:${map}`) : undefined}
             />
           )}
         </div>

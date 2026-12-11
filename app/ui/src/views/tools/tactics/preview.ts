@@ -103,7 +103,8 @@ export function preview(plan: Plan, nav: NavGraph, saved: Throw[]): Preview {
         }
       } else if (s.opts.do === "hold") {
         marks.push({ t: o.t, kind: "hold", group: o.gi, stop: k });
-        o.t += secs > 0 ? secs : 15;
+        // (as long as it says, 15 s, or till its time in the round, whichever comes first)
+        o.t = Math.min(o.t + (secs > 0 ? secs : 15), until > 0 ? Math.max(o.t, until) : Infinity);
       }
     }
     o.done = true;
