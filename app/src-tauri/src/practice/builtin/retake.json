@@ -1,0 +1,26 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {},
+  "rules": {
+    "score": "rounds",
+    "ct": 3,
+    "t": 2,
+    "pistol_every": 5,
+    "rounds": 0
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "retake",
+  "name": "Retakes",
+  "kind": "retake",
+  "description": "Every round starts after the plant: Ts in post-plant spots, you and CT bots come from varied spots"
+}

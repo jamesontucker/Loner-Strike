@@ -1,0 +1,28 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {
+    "money": 16000
+  },
+  "rules": {
+    "score": "rounds",
+    "rounds": 0
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {
+    "name": "",
+    "side": "t"
+  },
+  "lineups": [],
+  "id": "execute",
+  "name": "Executes",
+  "kind": "execute",
+  "description": "Run one plan with four bots against a sparring side, again and again (Career's practice match; dry run: the other side stands still)"
+}

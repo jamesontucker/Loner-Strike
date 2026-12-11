@@ -91,6 +91,8 @@ pub struct Rules {
     pub noreload: bool,
     /// aim maps: only one row of the map's bots
     pub row: String,
+    /// executes: a dry run (the other side stands still, as Career's dry run)
+    pub dryrun: bool,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
@@ -260,11 +262,11 @@ impl Drill {
         );
         let r = &self.rules;
         o += &format!(
-            "rules timer={} score={} goal={} reset={} order={} pick={} respawn={:.2} rounds={} hs_only={} bot_armor={} bot_helmet={} bot_weapon={} bot_skill={:.2} react_ms={} swap={} pistol_every={} bots={} humans={} phase_aim={} phase_dm={} skip_after={} ct={} t={} dmg_bots={} dmg_you={} refill={} challenge={} speed={} fight={} noreload={}{}{}\n",
+            "rules timer={} score={} goal={} reset={} order={} pick={} respawn={:.2} rounds={} hs_only={} bot_armor={} bot_helmet={} bot_weapon={} bot_skill={:.2} react_ms={} swap={} pistol_every={} bots={} humans={} phase_aim={} phase_dm={} skip_after={} ct={} t={} dmg_bots={} dmg_you={} refill={} challenge={} speed={} fight={} noreload={} dryrun={}{}{}\n",
             r.timer, or(&word(&r.score), "none"), r.goal, or(&word(&r.reset), "key"), or(&word(&r.order), "all"), r.pick, r.respawn.clamp(0.0, 30.0), r.rounds,
             r.hs_only as u8, r.bot_armor.min(100), r.bot_helmet as u8, word(&r.bot_weapon), r.bot_skill.clamp(0.0, 1.0), r.react_ms.min(3000), r.swap, r.pistol_every, r.bots,
             or(&word(&r.humans), "t"), r.phase_aim, r.phase_dm, if r.skip_after == 0 { 3 } else { r.skip_after }, r.ct.clamp(1, 5).max(1), r.t.clamp(1, 5).max(1),
-            if r.dmg_bots == 0 { 100 } else { r.dmg_bots }, if r.dmg_you == 0 { 100 } else { r.dmg_you }, r.refill as u8, r.challenge, if r.speed == 0 { 180 } else { r.speed }, r.fight, r.noreload as u8,
+            if r.dmg_bots == 0 { 100 } else { r.dmg_bots }, if r.dmg_you == 0 { 100 } else { r.dmg_you }, r.refill as u8, r.challenge, if r.speed == 0 { 180 } else { r.speed }, r.fight, r.noreload as u8, r.dryrun as u8,
             if r.moves.is_empty() { String::new() } else { format!(" move={}", word(&r.moves)) },
             if r.row.is_empty() { String::new() } else { format!(" row={}", word(&r.row)) },
         );

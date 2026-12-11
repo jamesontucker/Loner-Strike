@@ -35,8 +35,15 @@ pub fn specs() -> Vec<Spec> {
                 "drill": {"type": "string", "description": "The drill's id (practice_overview lists them)"},
                 "map": {"type": "string", "description": "The map, for a drill made for any map (map *)"},
                 "lineup": {"type": "integer", "description": "Grenades: the lineup id to start on (practice_lineups)"},
+                "site": {"type": "string", "enum": ["a", "b"], "description": "Prefire and retakes on any map: the bomb site (none: A for prefire, both for retakes)"},
+                "plan": {"type": "string", "description": "Executes: the plan to run (practice_plans lists them)"},
+                "side": {"type": "string", "enum": ["t", "ct"], "description": "Executes: your side"},
+                "style": {"type": "string", "enum": ["rush", "awp", "slow", "fakes", "plain"], "description": "Executes: how the other side plays (a sparring style's era book)"},
+                "dryrun": {"type": "boolean", "description": "Executes: a dry run (the other side stands still)"},
             }), &["drill"]),
             description: "Starts the person's game in a practice drill on a map (or switches a running game to it). Asks the person first. In the game F3 opens the drill's menu." },
+        Spec { name: "practice_plans", title: "Practice: plans an execute can run", kind: Read, schema: || obj(json!({"map": map_prop()}), &["map"]),
+            description: "The plans an execute drill can run on a map, by side (the person's Tactics plans; a side with none: the plain era book), and the sparring styles the other side can play. Needs the map's nav and bomb sites." },
         Spec { name: "practice_do", title: "Practice: act in the running drill", kind: Change,
             schema: || obj(json!({
                 "action": {"type": "string", "description": "rethrow, back, next, prev, lineup (arg: id), save (arg: name), clear, show, preview, trail, flashcheck, noclip, god, reset, skip, weapon (arg: ak47...), bots_more, bots_less, move (arg: hold|strafe|rush|peek), speed (arg: 0-4), pattern, jump, crouch, look, armor (arg: none|kevlar|helmet), hs, fight, respawn_fast, regen, refill, range (arg: n 3), oneside, level (arg: 1-4), light, metronome (arg: bpm), challenge (arg: kills), tap, nospread, pen, reload, dmg_bots (arg: %), dmg_you (arg: %), targets (arg: fast|grid|intensive|reflex|burst|angles|sliding|tracking, or 'amount 50'...), stop, end"},
@@ -66,6 +73,11 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         }
         .await,
         "practice_drills" => get(ctx, "/api/practice/drills").await,
+        "practice_plans" => async {
+            let m = map_arg(a)?;
+            get(ctx, &format!("/api/practice/plans/{m}")).await
+        }
+        .await,
         "practice_placed" => async {
             match a.get("map").and_then(Value::as_str) {
                 Some(m) if crate::practice::drill::valid_map(m) && m != "*" => get(ctx, &format!("/api/practice/placed?map={m}")).await,
@@ -88,9 +100,15 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
                 }
             }
             let lineup = a.get("lineup").and_then(Value::as_u64);
+            let pick = |k: &str, ok: &[&str]| a.get(k).and_then(Value::as_str).filter(|v| ok.contains(v)).map(str::to_string);
+            let site = pick("site", &["a", "b"]);
+            let side = pick("side", &["t", "ct"]);
+            let style = pick("style", &["rush", "awp", "slow", "fakes", "plain"]);
+            let plan: Option<String> = a.get("plan").and_then(Value::as_str).map(|p| p.chars().filter(|c| !c.is_control()).take(40).collect());
+            let dryrun = a.get("dryrun").and_then(Value::as_bool);
             let on = map.as_deref().map(|m| format!(" on {m}")).unwrap_or_default();
             ask(ctx, format!("An AI agent wants to start your game in the practice drill \"{d}\"{on}. Allow it?")).await?;
-            post(ctx, "/api/practice/start", json!({"drill": d, "map": map, "lineup": lineup})).await
+            post(ctx, "/api/practice/start", json!({"drill": d, "map": map, "lineup": lineup, "site": site, "plan": plan, "side": side, "style": style, "dryrun": dryrun})).await
         }
         .await,
         "practice_do" => async {

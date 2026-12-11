@@ -6,6 +6,7 @@
 
 pub mod drill;
 pub mod lineups;
+pub mod mapfill;
 pub mod sessions;
 
 use crate::panel_api::from_panel;
@@ -56,6 +57,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/practice/drills/:id", get(api_drill))
         .route("/api/practice/drills/:id/delete", post(api_drill_delete))
         .route("/api/practice/routes/:map", get(api_routes).post(api_routes_save))
+        .route("/api/practice/plans/:map", get(api_plans))
         .route("/api/practice/start", post(api_start))
         .route("/api/practice/do", post(api_do))
         .route("/api/practice/sessions", get(api_sessions))
@@ -222,6 +224,20 @@ pub(crate) struct StartReq {
     /// grenades: the lineup to start on
     #[serde(default)]
     pub lineup: Option<u32>,
+    /// executes: the plan to run (practice_plans lists them), your side (t or ct), the sparring
+    /// style the other side plays (rush, awp, slow, fakes, plain) and whether it's a dry run (the
+    /// other side stands still)
+    #[serde(default)]
+    pub plan: Option<String>,
+    #[serde(default)]
+    pub side: Option<String>,
+    #[serde(default)]
+    pub style: Option<String>,
+    #[serde(default)]
+    pub dryrun: Option<bool>,
+    /// retakes and prefire on any map: the site (a or b; none: both / A)
+    #[serde(default)]
+    pub site: Option<String>,
 }
 
 /// Writes the drill for the game (and the map's lineup library), then starts or switches the game
@@ -257,8 +273,33 @@ async fn api_start(State(st): State<Shared>, headers: HeaderMap, on: Option<axum
                     lu.insert(0, l);
                 }
             }
+            if let Some(site) = req.site.as_deref().filter(|s| matches!(*s, "a" | "b")) {
+                d.site = site.into();
+            }
+            // any map: spots from the map itself (nav, sites, spawns, line of sight); executes:
+            // the plan file from Career's playbook machinery
+            let needs_map = d.map == "*" || d.kind == "execute";
+            let ctx = if needs_map { mapfill::load(&g, &map) } else { None };
             if d.map == "*" {
+                if let Some(c) = &ctx {
+                    mapfill::fill(&mut d, c);
+                }
+                if matches!(d.kind.as_str(), "prefire" | "retake") && d.bots.is_empty() && d.plants.is_empty() {
+                    return Err(crate::i18n::Msg::new("practice.needsNav", "This drill needs the map's bot navigation and bomb sites. Let the bots learn the map first (Maps page).").en());
+                }
                 d.map = map.clone();
+            }
+            if d.kind == "execute" {
+                let c = ctx.as_ref().ok_or_else(|| crate::i18n::Msg::new("practice.needsNav", "This drill needs the map's bot navigation and bomb sites. Let the bots learn the map first (Maps page).").en())?;
+                let side = req.side.clone().filter(|s| s == "t" || s == "ct").unwrap_or_else(|| if d.plan.side.is_empty() { "t".into() } else { d.plan.side.clone() });
+                let plan: String = req.plan.clone().unwrap_or_else(|| d.plan.name.clone()).chars().filter(|c| !c.is_control()).take(40).collect();
+                let style = req.style.clone().unwrap_or_else(|| "plain".into());
+                let text = mapfill::execute_text(&g, &map, c, &plan, &side, &style);
+                crate::sys::write_atomic(&g.dir.join("maps").join(format!("{map}.practice.lsp")), text.as_bytes()).map_err(|e| e.to_string())?;
+                d.plan = drill::PlanPick { name: crate::tools::tactics::format::plain(&plan).replace(' ', "_"), side };
+                if let Some(dr) = req.dryrun {
+                    d.rules.dryrun = dr;
+                }
             }
             let dir = g.data.join("practice");
             std::fs::create_dir_all(dir.join("sessions")).map_err(|e| e.to_string())?;
@@ -568,4 +609,20 @@ mod tests {
         assert!(v["plants"].as_array().unwrap().is_empty());
         assert_eq!(read_placed(t, None)["plants"][0]["site"], "b");
     }
+}
+
+/// The plans an execute drill can run on a map (your Tactics plans; a side with none: the plain
+/// era book) and the sparring styles
+async fn api_plans(State(st): State<Shared>, Path(map): Path<String>) -> Reply {
+    if !valid_map(&map) {
+        return answer(Err(crate::i18n::Msg::new("practice.badMap", "That isn't a map name.").en()));
+    }
+    let Some(g) = st.local_game() else { return answer(Err(no_game())) };
+    answer(
+        work(move || {
+            let c = mapfill::load(&g, &map).ok_or_else(|| crate::i18n::Msg::new("practice.needsNav", "This drill needs the map's bot navigation and bomb sites. Let the bots learn the map first (Maps page).").en())?;
+            Ok(mapfill::plan_names(&g, &map, &c))
+        })
+        .await,
+    )
 }

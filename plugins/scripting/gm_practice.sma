@@ -104,7 +104,7 @@ new g_LoMoney = 16000, g_LoInfAmmo = 1, g_LoInfNades = 1, g_LoKnife = 1;
 new g_RuTimer, g_RuScore = SC_NONE, g_RuGoal, g_RuReset = RS_KEY, g_RuOrder = OR_ALL, g_RuPick;
 new Float:g_RuRespawn = 0.6, g_RuRounds, g_RuHsOnly, g_RuBotArmor, g_RuBotHelmet, g_RuBotWeapon[24];
 new Float:g_RuBotSkill = 0.5, g_RuReact, g_RuSwap, g_RuPistolEvery, g_RuBots, g_RuHumansTeam = 1;
-new g_RuPhaseAim, g_RuPhaseDm, g_RuSkipAfter = 3;
+new g_RuPhaseAim, g_RuPhaseDm, g_RuSkipAfter = 3, g_RuDryRun;
 new g_Site;					/* retake: 0 random, 1 A, 2 B */
 new g_Plan[48];				/* execute: the plan */
 new g_PlanSide = 1;			/* 1 T, 2 CT */
@@ -282,7 +282,7 @@ stock reset_drill()
 	g_RuTimer = 0; g_RuScore = SC_NONE; g_RuGoal = 0; g_RuReset = RS_KEY; g_RuOrder = OR_ALL; g_RuPick = 0;
 	g_RuRespawn = 0.6; g_RuRounds = 0; g_RuHsOnly = 0; g_RuBotArmor = 0; g_RuBotHelmet = 0; g_RuBotWeapon[0] = 0;
 	g_RuBotSkill = 0.5; g_RuReact = 0; g_RuSwap = 0; g_RuPistolEvery = 0; g_RuBots = -1; g_RuHumansTeam = 1;
-	g_RuPhaseAim = 0; g_RuPhaseDm = 0; g_RuSkipAfter = 3;
+	g_RuPhaseAim = 0; g_RuPhaseDm = 0; g_RuSkipAfter = 3; g_RuDryRun = 0;
 	g_Site = 0; g_Plan[0] = 0; g_PlanSide = 1; g_SpRowWant[0] = 0;
 	g_NSpots = g_NSpawns = g_NPlants = g_NLineups = 0;
 }
@@ -539,6 +539,7 @@ stock read_rules(const line[])
 	g_AimSpeed = clamp(kvi(line, "speed", 180), 50, 250);
 	g_AimFight = kvi(line, "fight", -1);
 	g_NoReload = kvi(line, "noreload", 0) ? 1 : 0;
+	g_RuDryRun = kvi(line, "dryrun", 0) ? 1 : 0;
 	kv(line, "row", g_SpRowWant, charsmax(g_SpRowWant));
 }
 
@@ -710,6 +711,14 @@ apply_drill()
 	route_build();
 	if (g_KindNow == DK_AIM && g_RuPhaseAim && g_RuPhaseDm)
 		set_task(float(g_RuPhaseAim), "task_phase_dm", TASK_PHASE);
+	/* executes: the plan file the app wrote (maps/<map>.practice.lsp: your plans with the drilled one,
+	   the sparring side's book), as a Career night points the brain at its own */
+	if (g_KindNow == DK_EXECUTE && get_cvar_pointer("bot_ls_plans_file"))
+	{
+		set_cvar_num("bot_ls_plans", 1);
+		set_cvar_string("bot_ls_plans_file", "practice");
+		ls_brain_now("ls_plan reload");
+	}
 	if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
 		server_cmd("sv_restart 1");
 	if (get_pcvar_num(g_pDebug))
@@ -1312,6 +1321,16 @@ new Float:g_PlantAt, g_RoundDone;
 public ev_round_start()
 {
 	g_RoundDone = 0;
+	/* an execute's dry run: the other side stands still, knives out (Career's dry run) */
+	if (g_KindNow == DK_EXECUTE && g_RuDryRun)
+		for (new b = 1; b <= 32; b++)
+			if (is_user_alive(b) && is_user_bot(b) && get_user_team(b) != g_PlanSide)
+			{
+				strip_user_weapons(b);
+				give_item(b, "weapon_knife");
+				ls_brain_now("ls_bot %d freeze -1", b);
+				ls_brain_now("ls_bot %d ignore all -1", b);
+			}
 	if (g_KindNow == DK_RETAKE)
 	{
 		new p = plant_spot(g_SiteNow);
