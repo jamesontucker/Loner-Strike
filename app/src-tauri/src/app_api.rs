@@ -1020,7 +1020,7 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     let mut game_args: Vec<String> = vec!["-condebug".into()];
     // the overlay's borderless window: the game in a window without a frame at the screen's size
     if load_settings().overlay_borderless {
-        game_args.extend(crate::overlay::borderless_args(st.app.get().and_then(crate::overlay::screen_size)));
+        game_args.extend(crate::overlay::borderless_args(st.app.get().and_then(|a| crate::overlay::screen_size(a, &g.dir))));
     }
     if let Some(l) = req.lang.as_deref().filter(|l| (2..=3).contains(&l.len()) && l.bytes().all(|c| c.is_ascii_lowercase())) {
         game_args.extend(["+setinfo".into(), "lang".into(), l.to_string()]);

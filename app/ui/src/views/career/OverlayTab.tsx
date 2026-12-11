@@ -228,7 +228,7 @@ export default function OverlayTab({ view }: TabProps) {
           <table className="ovplat">
             <tbody>
               <tr><td>{t(k("windows"))}</td><td><span className="bdg ok2">{t(k("windowsOk"))}</span> {t(k("windowsText"))}</td></tr>
-              <tr><td>{t(k("mac"))}</td><td><span className="bdg tst">{t(k("macTest"))}</span> {t(k("macText"))}</td></tr>
+              <tr><td>{t(k("mac"))}</td><td><span className="bdg ok2">{t(k("macOk"))}</span> {t(k("macText"))}</td></tr>
               <tr><td>{t(k("linux"))}</td><td><span className="bdg ok2">{t(k("linuxOk"))}</span> {t(k("linuxText"))} <span className="bdg tst">{t(k("linuxTest"))}</span> {t(k("linuxText2"))}</td></tr>
               <tr><td>{t(k("everywhere"))}</td><td><span className="bdg ok2">{t(k("everywhereOk"))}</span></td></tr>
             </tbody>
