@@ -2,15 +2,17 @@
 // 1280 x 800 and at the Deck's maximized window (1280 x 720: its 800 less the taskbar and the title
 // bar), and at the Deck's desktop scaled to 125% (1024 x 576). Each page loads without errors, nothing
 // makes the page scroll sideways, the sidebar and the page's title are in view and the sidebar's
-// Settings stays reachable. The app's own page with every request faked (app-fakes.ts):
-//   npx playwright test -c tests/bots.config.ts small-screens
-// or against the whole fake Loner-Strike (tests/fake-app, every page's data): start `npm run fake:app`
-// and run with LS_FAKE_APP=1 and LS_VITE_PORT=5300.
+// Settings stays reachable. Against the whole fake Loner-Strike (tests/fake-app, every page's data):
+//   LS_VITE_PORT=5300 npm run fake:app   then   LS_FAKE_APP=1 LS_VITE_PORT=5300 npx playwright test -c tests/bots.config.ts small-screens
+// Without LS_FAKE_APP it uses app-fakes.ts, which has no data for a few Host pages and Settings: those
+// are skipped then.
 // LS_SHOTS=<folder> also saves a picture of each page at each size.
 import { expect, test, type Page } from "@playwright/test";
 import { open } from "./app-fakes";
 
 const SECTIONS = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame"];
+/** pages app-fakes.ts has no answers for (they need tests/fake-app) */
+const NEEDS_FAKE_APP = ["moderation", "stats", "extras", "welcome", "sounds", "settings"];
 const SIZES = [
   { name: "1280x800", width: 1280, height: 800 },
   { name: "deck", width: 1280, height: 720 },
@@ -44,6 +46,7 @@ for (const size of SIZES) {
     test.use({ viewport: { width: size.width, height: size.height } });
     for (const section of SECTIONS) {
       test(`${section} fits`, async ({ page }) => {
+        test.skip(!process.env.LS_FAKE_APP && NEEDS_FAKE_APP.includes(section), "app-fakes.ts has no data for this page: run with LS_FAKE_APP=1");
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
         await page.addInitScript(() => localStorage.setItem("ls.navMoved", "done"));
