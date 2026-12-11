@@ -137,6 +137,19 @@ a translation never changes what a mode does. Any other text that names a node (
 toolsCommon: quick add, shortcuts, drop hints) uses the title your nodes.json gives it. Category names are in the studio catalog
 (`studio:palette.category.*`).
 
+### A creator's own mode (Game Mode Studio)
+
+A Studio mode's player-facing text (chat, HUD and big HUD text, menus, the info window, votes,
+countdowns, NPC lines, kick reasons) can be written in other languages in the mode's details,
+Translations. The graph keeps them (`translations`: AMX Mod X code -> English -> text,
+tools/studio/texts.rs); installing the mode writes `data/lang/studio_<mode>.txt` (`[en]` plus one
+section per language, keys `LSG_<MODE>_<hash>`), and the plugin formats each translated text with
+`%L` for the player who reads it, so a message to everyone goes to each player in their language.
+Untranslated text, a language a player's game doesn't have, or a server without the file: English.
+Languages: the Server language list's (gamemodes.sma LANG_VALUES), the ones the game can draw. Text
+built at run time (Format Text, variables) isn't translated. Export for any server takes the file
+along. There's no machine suggestion: the app has no local translation tool.
+
 ## Quality: translate meaning, then validate twice
 
 Every language ships as a finished translation: there is no "draft" mark. Quality comes
