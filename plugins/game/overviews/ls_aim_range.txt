@@ -1,0 +1,15 @@
+// overview description file for ls_aim_range.bsp
+// made by Loner-Strike's radar maker
+
+global
+{
+	ZOOM	0.71
+	ORIGIN	0	-16	0
+	ROTATED	0
+}
+
+layer
+{
+	IMAGE	"overviews/ls_aim_range.bmp"
+	HEIGHT	0
+}
