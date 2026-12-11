@@ -1045,8 +1045,9 @@ stock lose_checks(why[], len)
 		if (g_creatures)
 		{
 			new e = -1, type[32];
+			/* (not fliers: they come in over the base - ls_lab's skylight is in it - and can't hold the floor) */
 			while ((e = find_ent_by_class(e, "ls_creature")) > 0 && enemies < 2)
-				if (pev(e, pev_deadflag) == DEAD_NO && pev(e, pev_team) != 1 && in_base(e))
+				if (pev(e, pev_deadflag) == DEAD_NO && pev(e, pev_team) != 1 && pev(e, pev_movetype) != MOVETYPE_FLY && in_base(e))
 				{
 					pev(e, pev_netname, type, charsmax(type));
 					enemies += ls_wave_is_big(type) ? 2 : 1;

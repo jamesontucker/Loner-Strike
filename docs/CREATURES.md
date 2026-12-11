@@ -378,6 +378,9 @@ Coordinated with W2 (TOOLS-NOTES.md, "Agent Y: Creatures"):
   - Wings heard (a flier's `LastNoise` within its reach, under 1.5 s old) make it a target without the view-cone test: the
     bot turns and looks up for it. With nothing in sight, wings heard within 1500 get a look that way (up).
   - Last Stand's HE grenades leave fliers out of the packs they aim at.
+  - A creature's ball (`ls_creature_ball`) coming at it within 0.8 s and 44 units of its line: a sidestep out of the line
+    with the trigger let go (35 % of the time, up to 85 % for the best; once a ball), as a person does when they see one.
+  - Last Stand's overrun rule leaves fliers out (they come in over the base and can't hold its floor).
   - **Air watch** (Last Stand): `ls_mode airwatch <x> <y> <z> [secs]` (gm_components sends the first air spawner when the
     wave can bring fliers, `airwatch off` otherwise; without it the brain uses where the last flier appeared, for 60 s). One
     CT bot (the first to have nothing in sight; another when it dies) looks there half the time while nothing is in sight.
@@ -451,6 +454,42 @@ Sim copies of the playtest server (`~/loner-strike-sim/creatures/`: `ls_crec.amx
   the swing's first frame, where the 0.25 s sample window still holds the run-up; about 3 % are later in the swing.
 - **Walk/run feet vs ground:** about 10–16 % off at the median, before and after. The HL zombie has only a walk (72
   u/s), played at up to 4×.
+
+## 7d. Measured: fliers (2026-12-11)
+
+Bench sims (testbench_ubuntu, Linux HLDS, `~/flysim` with `flyrun.sh`, `gm_lstsim` and `flyan.py` in the agent's
+scratchpad), Last Stand waves 12-16, 8 bots, Normal, 3 runs each on ls_outpost and ls_lab. Neither map has air
+spawners yet: the runs used a test components file (ls_outpost: three air spawners at z 330 just inside the west, east
+and south walls; ls_lab: two under the broken skylight at z 330). Each run jumps to wave 12 with $16000 start money,
+and a stand that falls starts again at the next wave (`lstsim_upto 16`), so every wave 12-16 is played once a run:
+8 bots don't hold waves 12-16 at Normal on either map (they lose to the walkers: fliers did 7-19 % of the damage).
+
+| | ls_outpost (3 runs) | ls_lab (3 runs) | all |
+|---|---|---|---|
+| fliers spawned (controller / stukabat) | 74 (25 / 49) | 64 (21 / 43) | 138 |
+| inside geometry (hull trace at the origin, once a second) | 0 of 2271 | 0 of 1986 | 0 of 4257 |
+| removed stuck (20 s) | 0 (1 escape) | 0 (1 escape) | 0 |
+| engaged within 20 s | 93 % | 97 % | 95 % |
+| killed by bots' guns | 70 % | 48 % | 60 % |
+| ... of those the base didn't take with it when it fell | 95 % | 69 % | 83 % |
+| killed by the bots' airstrike power-ups | 0 | 14 | 14 |
+| flier share of all creature damage | 13 % | 10 % | 11 % |
+| balls hitting a target moving across the line (> 100 u/s) | 12 % | 8 % | 10 % (54 of 526) |
+| balls hitting at all (bots mostly stand to shoot) | 54 % | 48 % | 51 % |
+
+"Swept away" are fliers still alive when the stand fell (the round restart releases them) - the bots' guns resolved 83
+of the 100 fliers that ended in a held fight, the bots' airstrike 14 more, turrets 3. **32 players** (ls_outpost, 31
+bots, `lst_fliers 2`, waves 13-14): 397 edicts at most of 2265, 6 balls in flight at most, none refused, 20 of 21 fliers
+killed by players. **Animations** shown: controller float (hover), forward, backward, left, right, up, down, attack1,
+die1; stukabat Hover, Flying_cycler, Attack_claw, Flinch_small, Death_fall_simple, Land_ceiling, fall_cycler (the drop),
+Subtle_fidget / Preen_fidget / Swing_fidget (hanging; a passive one in ls_lab's hangar).
+**Normal Last Stand unchanged** (ls_outpost waves 1-10, no air spawners, 8 bots, 2 runs each, the base = dr-120 869b3ebc
+brain + test-120 e7df79e26 plugins): base held 8 and 9 waves (fell on 9 and 10), the new build 6 and 10 (fell on 7, held
+all 10); wave times 1-6 base 29-92 s, new 35-70 s. The new build's short run lost three bots to wave 6's hound pack and
+fell in wave 7 (the babygarg); nothing the fliers changed runs in a wave without fliers (the bots' ball sidestep, wing
+looks and air watch wait for a flier or a ball), so with 2 runs a side this is the spread the base shows too.
+The sim tools are kept in `~/loner-strike-sim/fliers/` (flyrun.sh starts the server with `-nomaster`).
+Not measured by sims: how smooth the flight looks in a player's game (NEEDS-A-PERSON).
 
 ## 7c. Half-Life model versions (HL25)
 
