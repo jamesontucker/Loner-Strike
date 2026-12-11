@@ -28,7 +28,6 @@ import SettingsTab from "./SettingsTab";
 import OverlayTab from "./OverlayTab";
 import MorePage from "./more/MorePage";
 import { isMore, parentTab, MORE_PAGES } from "./more/pages";
-import { useNav } from "../../store";
 import { pick } from "./weekKit";
 import "./career.css";
 
@@ -126,8 +125,7 @@ export default function Career() {
   }, [loadList]);
   // a Career notification clicked (App.tsx's deep link, careernotify.rs): "career:<id>:<page>[:<arg>]"
   // opens that career on that page; the arg is the night (Match night, Result) or the Locker room's
-  // channel. "career:" alone is just this page.
-  const focus = useNav((s) => s.focus);
+  // channel. "career:" alone is just this page. (focus: the one above)
   useEffect(() => {
     // a co-op clan's notification ("coop:<joined id>"): the start page, whose co-op list opens it
     // (CoopJoined takes the focus)
