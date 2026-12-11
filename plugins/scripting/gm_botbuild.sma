@@ -3360,17 +3360,19 @@ adapt(bool:won)
 	// (smaller steps the more rounds this map has had: one round says little - street's damage went 2.16,
 	// 1.40, 1.96, 2.26, 1.80, 2.53, 2.91, 1.89 one round to the next, never settling. Full steps for a new
 	// map, a third of them after some 30 rounds)
-	// ...but full steps again while the last six rounds are lopsided (one builder win or none, or five or
-	// more): small steps kept castle and inferno near a builder win in four for visit after visit)
-	g_AdRecent = ((g_AdRecent << 1) | (won ? 1 : 0)) & 63
-	if (g_AdSeen < 6)
+	// ...but bigger again the further the last twelve rounds are from even (a third of a step at six in
+	// twelve, all of it at nine or more, or three or fewer): the lifetime count alone assumed the right
+	// setting never moves, and it does - inferno at eight builder wins in twelve, visit after visit, moved
+	// its hard-door tries by a third of one a round)
+	g_AdRecent = ((g_AdRecent << 1) | (won ? 1 : 0)) & 4095
+	if (g_AdSeen < 12)
 		g_AdSeen++
 	new wins
-	for (new i = 0; i < 6; i++)
+	for (new i = 0; i < g_AdSeen; i++)
 		wins += (g_AdRecent >> i) & 1
 	new Float:g = floatclamp(6.0 / (6.0 + float(g_AdRounds)), 0.3, 1.0)
-	if (g_AdSeen >= 6 && (wins <= 1 || wins >= 5))
-		g = 1.0
+	if (g_AdSeen >= 6)
+		g = floatmax(g, floatclamp(floatabs(float(wins) / float(g_AdSeen) - 0.5) * 4.0, 0.3, 1.0))
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
 	new tries = get_pcvar_num(g_pZTry), was = tries
 	// (every round the same step, up for a zombie win, down for a builder win, however close it was: steps
@@ -3471,8 +3473,8 @@ adapt_load()
 		{
 			new a[12], b[12]
 			parse(line, key, charsmax(key), a, charsmax(a), b, charsmax(b))
-			recent = str_to_num(a) & 63
-			seen = clamp(str_to_num(b), 0, 6)
+			recent = str_to_num(a) & 4095
+			seen = clamp(str_to_num(b), 0, 12)
 		}
 	}
 	fclose(f)
