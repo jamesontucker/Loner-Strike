@@ -15,6 +15,7 @@ import { AppSettings, noteUpdateChecked } from "./views/AppSettings";
 import { Bots } from "./views/Bots";
 import { useVoiceAppLang } from "./views/VoiceChoice";
 import { Radio, RadioButton } from "./views/Radio";
+import { DownloadsButton } from "./views/Downloads";
 import { Friends } from "./views/Friends";
 import { Maps, NoPicture } from "./views/Maps";
 import { Mods } from "./views/Mods";
@@ -1002,6 +1003,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
           {lost ? reason : server || app?.game ? "" : reason}
         </div>
         <div className="strip-actions">
+          {ON_THIS_COMPUTER && !OVERLAY && <DownloadsButton />}
           {ON_THIS_COMPUTER && !OVERLAY && <OverlayButton />}
           {ON_THIS_COMPUTER && !OVERLAY && <RadioButton />}
           <Working />
@@ -1063,6 +1065,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
             <button type="button" className="strip-pill strip-pill-btn" title={t("strip.healthTab")} onClick={() => useNav.getState().openServerTab("health" as Section)}>{t("strip.updateWaiting")}</button>
           ) : null}
         {srv && srv.state === "running" && srv.uptime > 0 && <span className="strip-up" title={srvUptime(srv.uptime)}>{srvUptime(srv.uptime)}</span>}
+        {ON_THIS_COMPUTER && !OVERLAY && <DownloadsButton />}
         {ON_THIS_COMPUTER && !OVERLAY && <OverlayButton />}
         {ON_THIS_COMPUTER && !OVERLAY && <RadioButton />}
         <Working />

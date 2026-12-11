@@ -1,3 +1,4 @@
+import { DownloadsSection } from "./Downloads";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ReleaseNotes } from "./WhatsNew";
 import { useQuery } from "@tanstack/react-query";
@@ -89,9 +90,10 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const overlayRef = useRef<HTMLElement>(null);
   const phoneRef = useRef<HTMLElement>(null);
   const notifyRef = useRef<HTMLElement>(null);
+  const downloadsRef = useRef<HTMLElement>(null);
   const [lit, setLit] = useState<string | null>(null);
   useEffect(() => {
-    const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : focus === "overlay" ? overlayRef : focus === "phone" ? phoneRef : focus === "notifications" ? notifyRef : null;
+    const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : focus === "overlay" ? overlayRef : focus === "phone" ? phoneRef : focus === "notifications" ? notifyRef : focus === "downloads" ? downloadsRef : null;
     if (!ref) return;
     useNav.getState().clearFocus();
     ref.current?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -278,6 +280,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     ["notifications", t("notifications.title")],
     ["game", t("game.title")],
     ["setup", t("setup.title")],
+    ["downloads", tr("downloads:page.title"), true],
   ];
   return (
     <div className="stack narrow app-settings">
@@ -464,6 +467,22 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         </div>
       </section>
 
+      {ON_THIS_COMPUTER && (
+        <section ref={downloadsRef} className={litClass("downloads")} id="settings-downloads">
+          <DownloadsSection
+            kept={
+              <div className="row between setting-line">
+                <div>
+                  <b>{tr("downloads:page.kept")}</b> <Size n={storage?.downloads} />
+                  <p className="muted">{tr("downloads:page.keptNote")}</p>
+                </div>
+                {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:downloads")} disabled={!storage?.downloads} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("downloads")} />}
+              </div>
+            }
+          />
+        </section>
+      )}
+
       <section>
         <SectionHead title={t("backup.title")} note={t("backup.note")} />
         {ON_THIS_COMPUTER ? (
@@ -501,13 +520,6 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         <SectionHead title={t("storage.title")} />
         <div className="panel settings-list">
           {storageQ.isError && !storage && <LoadError text={t("storage.loadFailed")} onRetry={() => storageQ.refetch()} />}
-          <div className="row between setting-line">
-            <div>
-              <b>{t("storage.downloads")}</b> <Size n={storage?.downloads} />
-              <p className="muted">{t("storage.downloadsNote")}</p>
-            </div>
-            {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:downloads")} disabled={!storage?.downloads} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("downloads")} />}
-          </div>
           <div className="row between setting-line">
             <div>
               <b>{t("storage.pictures")}</b> <Size n={storage?.pictures} />

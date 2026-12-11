@@ -221,6 +221,11 @@ fn missing(p: &Prefs) -> Vec<(&'static str, &'static str, &'static str, PathBuf,
     v
 }
 
+/// This speech model is downloaded, whole (features.rs: a size picked in setup's chooser).
+pub fn speech_here(m: &Speech) -> bool {
+    whole(&dir().join(m.file), m.bytes)
+}
+
 /// Installed: the models the current choice needs are here, whole.
 pub fn installed() -> bool {
     missing(&prefs()).is_empty()
@@ -920,24 +925,11 @@ static PROGRESS: Mutex<f64> = Mutex::new(0.0);
 /// (and started, if running) once the install is done
 static TURN_ON: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
-/// One download's progress, as part of the whole (it starts at `from` and is `share` of it)
-struct Download {
-    from: f64,
-    share: f64,
-}
-impl crate::setup::Progress for Download {
-    fn detail(&self, _: &str) {}
-    fn fraction(&self, f: f64) {
-        *PROGRESS.lock().unwrap() = self.from + self.share * f;
-    }
-    fn note(&self, _: &str) {}
-}
-
 /// Starts the install in the background and returns at once (the page follows it in the
 /// status), so a phone whose screen locks part way doesn't report a failure that isn't one.
 /// `turn_on`: a server on this computer switched on when it's done (asked again while it's
 /// installing, it's only added to those).
-fn start_install(turn_on: Option<String>) -> Result<(), String> {
+pub(crate) fn start_install(turn_on: Option<String>) -> Result<(), String> {
     if let Some(why) = cpu_too_old() {
         return Err(why.into());
     }
@@ -958,6 +950,8 @@ fn start_install(turn_on: Option<String>) -> Result<(), String> {
         }
         *busy = Some(Instant::now());
     }
+    // (kept until it's here: started again while the app is open if it doesn't finish, downloads.rs)
+    crate::downloads::want("speech", turn_on.as_slice());
     add(turn_on);
     *INSTALL_ERROR.lock().unwrap() = None;
     *PROGRESS.lock().unwrap() = 0.0;
@@ -965,7 +959,18 @@ fn start_install(turn_on: Option<String>) -> Result<(), String> {
         let r = std::panic::catch_unwind(install).unwrap_or_else(|_| Err(crate::i18n::Msg::new("voice.somethingWentWrongInstalling", "Something went wrong installing it. Try again.").en().into()));
         let ok = r.is_ok();
         *INSTALL_ERROR.lock().unwrap() = r.err();
-        let waiting = std::mem::take(&mut *TURN_ON.lock().unwrap_or_else(|e| e.into_inner()));
+        let mut waiting = std::mem::take(&mut *TURN_ON.lock().unwrap_or_else(|e| e.into_inner()));
+        if ok {
+            // (and what the wanted list says to switch on, from an earlier run)
+            for w in crate::app_api::load_settings().downloads_wanted.iter().filter(|w| w.key == "speech") {
+                waiting.extend(w.turn_on.iter().filter(|t| !waiting.contains(t)).cloned().collect::<Vec<_>>());
+            }
+            crate::downloads::done("speech");
+            // Play voice picked in setup's chooser: on, as push to talk on the game's voice key
+            if waiting.iter().any(|t| t == "play") {
+                crate::playvoice::turn_on_after_download();
+            }
+        }
         // (a new language or model: the servers already hearing switch to it)
         if ok {
             restart_local(&waiting);
@@ -995,14 +1000,9 @@ fn install() -> Result<(), String> {
         let mut from = 0.0;
         for (url, sha, what, to, bytes) in need {
             let share = bytes as f64 / whole;
-            let got = crate::setup::fetch::download(url, Some(sha), what, &Download { from, share })?;
+            // (straight to where it's used: resumable and pausable, in the download icon's panel)
+            crate::smartchat::runtime::download(url, sha, &to, what, &|n| *PROGRESS.lock().unwrap() = from + share * (n as f64 / bytes.max(1) as f64))?;
             from += share;
-            // (moved, not copied: no second copy of a few hundred MB on the disk)
-            if std::fs::rename(&got, &to).is_err() {
-                std::fs::copy(&got, &to).map_err(|err| crate::i18n::Msg::new("voice.couldntSave", "Couldn't save {{what}} ({{reason}}).").arg("what", &what).arg("reason", &err).en())?;
-                let _ = std::fs::remove_file(&got);
-            }
-            let _ = std::fs::remove_file(&got);
         }
         // (the order model comes along: voice works without it)
         crate::orders::fetch_along(&|n| *PROGRESS.lock().unwrap() = from + n as f64 / whole);
@@ -1018,6 +1018,7 @@ pub(crate) fn install_state() -> (bool, f64, Option<String>) {
 
 /// Removes the add-on: voice off on every server (stopped where it runs), the model deleted.
 fn uninstall() -> Result<(), String> {
+    crate::downloads::done("speech");
     // (Play voice too: it holds the model open on Windows)
     crate::playvoice::stop_all();
     // (every server on this computer: a leftover holds the model files open on Windows)

@@ -119,7 +119,7 @@ fn download_json() -> Value {
 /// Downloads `m` (and llama.cpp) in the background; `turn_on` is switched on and `choose`
 /// switched to it when it's done. Asked again while the same model is downloading, it only adds
 /// them to that download.
-fn start_download(m: &'static Model, turn_on: Option<String>, choose: Option<String>) -> Result<(), String> {
+pub(crate) fn start_download(m: &'static Model, turn_on: Option<String>, choose: Option<String>) -> Result<(), String> {
     {
         let mut d = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(x) = d.as_mut().filter(|d| !d.done) {
@@ -134,6 +134,8 @@ fn start_download(m: &'static Model, turn_on: Option<String>, choose: Option<Str
             }
             return Ok(());
         }
+        // (kept until it's here: started again while the app is open if it doesn't finish, downloads.rs)
+        crate::downloads::want(&format!("ai:{}", m.id), turn_on.as_slice());
         let rt = if runtime::server_exe().is_some() { 0 } else { catalog::runtime().map(|r| r.size).unwrap_or(0) };
         *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt + crate::orders::extra_bytes(), done: false, error: None, turn_on: turn_on.into_iter().collect(), choose: choose.into_iter().collect() });
     }
@@ -161,7 +163,13 @@ fn start_download(m: &'static Model, turn_on: Option<String>, choose: Option<Str
         // what waited for it switches to it (its tier), and what was to be switched on is (the
         // watch loop starts it from there)
         if result.is_ok() {
-            let (turn_on, choose) = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| (d.turn_on.clone(), d.choose.clone())).unwrap_or_default();
+            let (mut turn_on, choose) = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| (d.turn_on.clone(), d.choose.clone())).unwrap_or_default();
+            // (and what an earlier run wanted switched on)
+            let key = format!("ai:{}", m.id);
+            for w in crate::app_api::load_settings().downloads_wanted.iter().filter(|w| w.key == key) {
+                turn_on.extend(w.turn_on.iter().filter(|t| !turn_on.contains(t)).cloned().collect::<Vec<_>>());
+            }
+            crate::downloads::done(&key);
             let mut targets: Vec<String> = turn_on.iter().chain(choose.iter()).cloned().collect();
             targets.dedup();
             let tier = Some(m.tier.key().to_string());
@@ -696,9 +704,14 @@ pub(crate) fn models_json() -> Vec<Value> {
 }
 
 async fn api_status() -> Json<Value> {
+    Json(page_json())
+}
+
+/// What the Bots page's AI Conversation block shows (also in Settings › Downloads & features).
+pub(crate) fn page_json() -> Value {
     let s = load_settings();
     let m = play_model_in(&s);
-    Json(json!({
+    json!({
         "enabled": s.smart_chat,
         "servers": local_servers_on(),
         "model": m.id,
@@ -707,7 +720,7 @@ async fn api_status() -> Json<Value> {
         "supported": catalog::runtime().is_some(),
         "download": download_json(),
         "status": status_json(),
-    }))
+    })
 }
 
 fn forbidden() -> (StatusCode, Json<Value>) {
@@ -839,6 +852,7 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         if let Some(x) = running {
             x.server.stop();
         }
+        crate::downloads::done(&format!("ai:{}", m.id));
         let r = std::fs::remove_file(runtime::download_path(m));
         // nothing left to run: llama.cpp goes too
         if MODELS.iter().all(|x| !runtime::has_model(x)) {

@@ -136,6 +136,8 @@ async fn install(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> Re
             crate::updateswap::finish(&e.dir);
         }
         let plan = setup::plan_install(install, &list(&req["games"]), &list(&req["components"]), &res, req["repair"].as_bool() == Some(true))?;
+        // the room it needs where the game is, before anything changes (2.0 onboarding)
+        crate::features::setup_space(&plan.install.hl, plan.need_bytes())?;
         let held = held_server(&plan, &res);
         let store = store_for(target, &plan.install.hl, &plan.games[0], plan.install.dedicated);
         match held {

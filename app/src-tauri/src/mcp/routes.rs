@@ -303,6 +303,13 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/botvoice/remove"),
     ("POST", "/api/botvoice/set"),
     ("POST", "/api/smartchat/download"),
+    // 2.0 onboarding (features.rs): setup's chooser and Settings › Downloads & features, the download icon
+    ("GET", "/api/features"),
+    ("POST", "/api/features/get"),
+    ("POST", "/api/features/prefs"),
+    ("GET", "/api/downloads"),
+    ("POST", "/api/downloads/pause"),
+    ("POST", "/api/downloads/resume"),
     ("POST", "/api/smartchat/remove"),
     ("POST", "/api/smartchat/set"),
     ("POST", "/api/smartchat/try"),
@@ -843,6 +850,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/botvoice/download", &["what"]),
     ("/api/botvoice/set", &["on", "live", "device"]),
     ("/api/smartchat/download", &["id", "turn_on", "choose"]),
+    ("/api/features/get", &["ai", "speech", "voices", "live"]),
     ("/api/smartchat/remove", &["id"]),
     ("/api/smartchat/set", &["enabled", "model"]),
     ("/api/sounds/add", &["pool"]),
@@ -1278,6 +1286,22 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route == "/api/botvoice/remove" {
         return Policy::Ask("remove the bot voice model (live bot voice lines go off; the voice pack stays)".into());
+    }
+    // the AI features picked in one go (features.rs): what it downloads, with its size, is asked
+    if route == "/api/features/get" {
+        let req = crate::features::GetReq {
+            ai: b("ai").and_then(Value::as_str).map(str::to_string),
+            speech: b("speech").and_then(Value::as_str).map(str::to_string),
+            voices: b("voices").and_then(Value::as_bool),
+            live: b("live").and_then(Value::as_bool),
+        };
+        let list = crate::features::plan(&req).unwrap_or_default();
+        let total: u64 = list.iter().map(|(_, n)| n).sum();
+        return Policy::Ask(if list.is_empty() {
+            "switch on the AI features picked (nothing new to download)".to_string()
+        } else {
+            format!("download {} of AI models ({}) and switch them on", crate::downloads::gb(total), list.iter().map(|(w, n)| format!("{w} {}", crate::downloads::gb(*n))).collect::<Vec<_>>().join(", "))
+        });
     }
     // a model that isn't here yet is a big download first (smartchat/mod.rs api_set)
     if route == "/api/smartchat/set" {
@@ -1844,6 +1868,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    // 2.0 onboarding: "turn features on when they finish", and pausing or resuming the downloads going now
+    "/api/features/prefs",
+    "/api/downloads/pause",
+    "/api/downloads/resume",
     "/api/app/overlay",
     "/api/app/overlay/settings",
     // (notification settings: easy to change back; asking macOS shows the system's own question)
@@ -2086,6 +2114,8 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/state", "the game being played or the server named by target: map, mode, players, settings"),
     ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode...; gm_set {args: [cvar, value]} sets one of the game's settings live (e.g. gm_trail, the plan trail; settings_list and settings_set are the typed way); changing or restarting the map, changing the mode or starting a mode vote, kicking, banning or slaying, and deleting a preset ask"),
     ("/api/maps", "the game's maps"),
+    ("/api/features", "the optional AI features for this computer (setup's chooser, Settings › Downloads & features): GET (?hl=<Half-Life folder> adds its free space) says this computer (cores, memory, graphics card), the free space, each feature's sizes and whether each is recommended or slow here (ai, orders, speech, voices with live.fit), what's wanted and the downloads; /get {ai: light|full, speech: base|small, voices, live} downloads what's picked after a space check, each switched on when it's here unless /prefs {auto_on: false} (asks, with the size); a model runs only while a game or a server here needs it"),
+    ("/api/downloads", "the model downloads going now (the download icon's panel): GET [{id, label, got, total, percent, wait: paused | space {need, free, place} | retrying}]; /pause and /resume {id?} (no id: all). Unfinished ones carry on by themselves while the app is open"),
     ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render answers an agent only that it worked, the template and the size, never the picture; save, copying, posting to Discord or the share sheet show the person the card or ask; pictures in a card are the app page's only). GET lists the templates; a card is {template, size, caption, data, show_name}: /render, /save (a save dialog), /copy (asks), /os-share {card} (asks), /discord/post {card, message} (asks)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),

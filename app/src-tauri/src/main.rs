@@ -28,6 +28,8 @@ mod roles; // MCP: community roles, the host's side (claim, /link relay, support
 mod hamguard; // MCP: the fixed Ham Sandwich kept in place before Play and local starts
 mod procmatch; // MCP: a leftover process is ended only if it's still the one the app started
 mod diagnostics;
+mod downloads; // 2.0 onboarding: every model download, resumable and pausable, held while the disk is short
+mod features; // 2.0 onboarding: setup's chooser and Settings › Downloads & features
 mod compat; // W2: format versions across 1.x (docs/notes/Compat.md)
 mod extras;
 mod fastdl; // W2: fast downloads from Loner-Strike's mirror (dl.lonerstrike.com/fastdl/<server>)
@@ -189,6 +191,8 @@ fn main() {
             backup::auto_backup_loop(state.clone());
             // ready-made bot navigation for the maps this computer's game has (navpack.rs)
             navpack::start_loop();
+            // model downloads a feature wants that didn't finish: started again while the app is open (downloads.rs)
+            downloads::watch(features::restart);
             notify::watch(app.handle().clone(), state.clone());
             // Career's notifications, and the tray icon while a Real time career wants it
             careernotify::watch(app.handle().clone());

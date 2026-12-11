@@ -1,6 +1,6 @@
 import { tr } from "../i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { targetKey, useActions } from "../api";
+import { ON_THIS_COMPUTER, targetKey, useActions } from "../api";
 import { botsNote, botTarget, type Online, type Setting } from "../types";
 
 /** Keys that move a range input: only these send the new bot count. */
@@ -13,6 +13,7 @@ import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
 import { BotVoices } from "./BotVoices";
 import { OrderAsk } from "./OrderFiles";
 import { PlayVoice } from "./PlayVoice";
+import { openDownloadsPage } from "./Downloads";
 import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
 
@@ -69,6 +70,11 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
       </div>
       {tab === "ai" ? (
         <div>
+          {ON_THIS_COMPUTER && (
+            <p className="muted small dl-link">
+              <button type="button" className="link" onClick={openDownloadsPage}>{tr("downloads:linkBots")}</button>
+            </p>
+          )}
           <PlayVoice />
           <OrderAsk />
           <SmarterChat />

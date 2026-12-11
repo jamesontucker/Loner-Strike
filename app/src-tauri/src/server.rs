@@ -324,6 +324,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
         .merge(crate::crashes::routes()) // MCP: crash tracking
         .merge(crate::hltv::routes())
         .merge(crate::voice::routes())
+        .merge(crate::features::routes()) // 2.0 onboarding: the chooser, Downloads & features, the download icon
         .merge(crate::smartchat::linux::routes())
         .merge(crate::webstatus::routes())
         .merge(crate::servercontent::routes())
@@ -631,6 +632,7 @@ mod tests {
             .merge(crate::hltv::routes())
             .merge(crate::webstatus::routes())
             .merge(crate::voice::routes())
+        .merge(crate::features::routes()) // 2.0 onboarding: the chooser, Downloads & features, the download icon
             .merge(crate::smartchat::linux::routes())
             .merge(crate::sounds::routes())
             .merge(crate::lists::routes())

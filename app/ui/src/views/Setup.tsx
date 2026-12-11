@@ -5,12 +5,16 @@ import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, gameShort, gameTitle } from "../
 import { Icon } from "../icons";
 import { useSetupJob, waitForSetupJob } from "../queries";
 import { useNav } from "../store";
-import { BusyButton, Info, SteamProgress, useToast } from "../ui";
+import { BusyButton, Info, Sheet, SteamProgress, useToast } from "../ui";
+import { FitTag, machineParts, useFeatures, type Features } from "./Downloads";
+import { size as fmtSize } from "./SmarterChat";
 import logo from "../assets/logo.svg";
 import { openRadio, pinRadio, RadioButton, useRadioOn, useRadioOpen } from "./Radio";
-import { fmtList, serverList, serverText, Trans, useT } from "../i18n";
+import { serverList, serverText, tr, Trans, useT } from "../i18n";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { catalogDesc, catalogName } from "../gameText";
+
+const trSetup = (k: string, v?: Record<string, string | number>) => tr(`setup:${k}`, v);
 
 // ---- what the setup API returns -------------------------------------------------
 export type SetupGame = { id: "cstrike" | "czero"; name: string; installed: boolean; components: string[]; foreign: boolean; unbuilt?: string[] };
@@ -40,7 +44,22 @@ const ratingOf = (c: CatalogItem) => {
 
 export const anySetUp = (scan: Scan | null) => !!scan?.installs.some((i) => i.games.some((g) => g.installed));
 
-type Stage = "welcome" | "games" | "content" | "review" | "install" | "done";
+type Stage = "welcome" | "games" | "content" | "install" | "done";
+
+/** The AI features picked in the chooser (features.rs GetReq). */
+type Picks = { ai: string | null; speech: string | null; voices: boolean; live: boolean };
+/** What the chooser's "Recommended for this computer" picks: each feature in the size for this computer. */
+export function recommendedPicks(f: Features): Picks {
+  const tiers = f.ai.choice?.tiers ?? [];
+  return {
+    ai: f.ai.supported && tiers.length ? (tiers.find((t) => t.recommended) ?? tiers[0]).tier : null,
+    speech: f.speech.supported ? (f.speech.choice.sizes.find((x) => x.recommended) ?? f.speech.choice.sizes[0])?.size ?? null : null,
+    voices: true,
+    live: f.voices.built && f.voices.live.fit === "rec",
+  };
+}
+const JUST_PLAY: Picks = { ai: null, speech: null, voices: true, live: false };
+const GIB = 1073741824;
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
 
@@ -57,6 +76,8 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   // a setup already running (started before a reload, or from Mods): straight to its progress
   const jobQ = useSetupJob();
   const [stage, setStage] = useState<Stage>(() => (jobQ.data?.state === "running" ? "install" : fromSettings ? "games" : "welcome"));
+  // the game step only when there's a choice of Steam installs; otherwise the chooser says what it found
+  const skipGames = !fromSettings && scan.installs.length === 1;
   useEffect(() => {
     if (jobQ.data?.state === "running" && stage !== "install") setStage("install");
     // only the first answer counts: later ones are this setup's own job
@@ -86,12 +107,38 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   const runningQ = useQuery({
     queryKey: ["setupGameOpen"],
     queryFn: ({ signal }) => getJsonAt<{ running: boolean }>("/api/setup/running", null, signal),
-    enabled: stage === "review",
+    enabled: stage === "content",
     refetchInterval: 2000,
   });
-  const gameOpen = stage === "review" && !!runningQ.data?.running;
+  const gameOpen = stage === "content" && !!runningQ.data?.running;
 
   const chosen = preset === "all" ? usable : preset === "basics" ? [] : usable.filter((c) => picked.has(c.id));
+  // the chooser: how much ("Just play", "Recommended for this computer", or picked one by one), the
+  // mode picker's sheet, and the AI features (sizes and how well each runs here, from features.rs)
+  const [how, setHow] = useState<"play" | "rec" | "pick">("rec");
+  const [modesOpen, setModesOpen] = useState(false);
+  const featQ = useFeatures(install?.hl);
+  const feat = featQ.data;
+  const [picks, setPicks] = useState<Picks | null>(null);
+  const [autoOn, setAutoOn] = useState<boolean | null>(null);
+  // (filled once the computer's facts are in: what's recommended for it)
+  useEffect(() => {
+    if (feat && !picks) setPicks(recommendedPicks(feat));
+    if (feat && autoOn === null) setAutoOn(feat.auto_on);
+  }, [feat]);
+  const choose = (h: "play" | "rec") => {
+    setHow(h);
+    setPreset("all");
+    if (feat) setPicks(h === "rec" ? recommendedPicks(feat) : JUST_PLAY);
+  };
+  const pick = (p: Partial<Picks>) => {
+    setHow("pick");
+    setPicks((cur) => ({ ...(cur ?? JUST_PLAY), ...p }));
+  };
+  const aiList = feat && picks ? aiDownloads(feat, picks) : [];
+  const aiBytes = aiList.reduce((n, [, b]) => n + b, 0);
+  const modelsFree = feat?.space.models.free ?? null;
+  const short = aiBytes > 0 && modelsFree != null && modelsFree < aiBytes + GIB;
   // (setup also brings the fun and popular maps the game doesn't have yet: up to 24, from GameBanana)
 
   const { run, busy } = useActions();
@@ -102,6 +149,14 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
       components: chosen.map((c) => c.id),
     }).catch((): { ok?: boolean; job?: string; error?: string } => ({ error: t("startFailed") }));
     if (!r.ok) return toast(serverText(r) || t("startFailed"), true);
+    // the AI features picked: they download while the game is set up, and after (the download icon)
+    if (feat && picks) {
+      type Got = { error?: string };
+      if (autoOn !== null && autoOn !== feat.auto_on) await postJson("/api/features/prefs", { auto_on: autoOn }).catch(() => null);
+      const body = { ...(picks.ai ? { ai: picks.ai } : {}), ...(picks.speech ? { speech: picks.speech } : {}), voices: picks.voices, ...(picks.live ? { live: true } : {}) };
+      const got = await postJson<Got>("/api/features/get", body).catch((): Got => ({ error: t("startFailed") }));
+      if (got.error) toast(t("choose.aiFailed", { reason: serverText(got) }), true);
+    }
     setLost(false);
     // the new job, not the last one's end, before the progress shows
     await jobQ.refetch();
@@ -146,7 +201,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
           )}
         </div>
         <ol className="setup-steps" aria-label={t("stepsLabel")}>
-          {(["games", "content", "review", "install"] as Stage[]).map((s, i) => (
+          {(["games", "content", "install"] as Stage[]).map((s, i) => (
             <li key={s} className={stage === s ? "now" : order(stage) > order(s) ? "done" : ""}>
               <span>{i + 1}</span>
               {t(`steps.${s}`)}
@@ -164,7 +219,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
             <p>{t("welcome.intro")}</p>
             <p className="muted">{t("welcome.closeGame")}</p>
             <div className="row">
-              <button className="btn primary big-btn" onClick={() => setStage("games")}>{t("welcome.start")}</button>
+              <button className="btn primary big-btn" onClick={() => setStage(skipGames ? "content" : "games")}>{t("welcome.start")}</button>
               <button className="btn" onClick={onClose}>{intro ? t("welcome.close") : t("welcome.later")}</button>
             </div>
             <p className="muted later">{t("welcome.laterNote")}</p>
@@ -210,77 +265,145 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
             </div>
             <p className="muted">{t("games.same")}</p>
             {IS_MAC && <p className="muted">{t("games.mac")}</p>}
-            <Nav back={fromSettings ? onClose : () => setStage("welcome")} backLabel={fromSettings ? t("nav.cancel") : t("nav.back")} next={() => setStage("content")} canNext={games.length > 0} />
+            <Nav back={fromSettings ? onClose : () => setStage("welcome")} backLabel={fromSettings ? t("nav.cancel") : t("nav.back")} next={() => setStage("content")} canNext={games.length > 0} skip={fromSettings ? undefined : onClose} />
           </section>
         )}
 
         {stage === "content" && (
-          <section className="setup-pane">
-            <h2>{t("content.title")}</h2>
-            <div className="seg presets-seg" role="group" aria-label={t("content.howMuch")}>
-              <button aria-pressed={preset === "all"} onClick={() => setPreset("all")}>{t("content.everything", { count: usable.length })}</button>
-              <button aria-pressed={preset === "basics"} onClick={() => setPreset("basics")}>{t("content.basicsOnly")}</button>
-              <button aria-pressed={preset === "pick"} onClick={() => setPreset("pick")}>{t("content.pick")}</button>
+          <section className="setup-pane chooser">
+            <h2>{t("choose.title")}</h2>
+            <div className="found">
+              {install?.kind === "crossover" || install?.steam === false
+                ? t("choose.foundOther", { games: games.length > 1 ? t("review.gamesJoin", { first: gameTitle(games[0]), second: gameTitle(games[1]) }) : games.map(gameTitle).join("") })
+                : t("choose.found", { games: games.length > 1 ? t("review.gamesJoin", { first: gameTitle(games[0]), second: gameTitle(games[1]) }) : games.map(gameTitle).join("") })}
+              <button type="button" className="link small" onClick={() => setStage("games")}>{t("choose.change")}</button>
             </div>
-            <p className="muted">{t("content.basicsNote", { basics: t("basics") })}</p>
-            {preset === "pick" && (
-              <div className="row pick-count">
-                <span aria-live="polite">
-                  <Trans t={t} k="content.selected" vars={{ count: chosen.length, total: usable.length }} components={{ b: <b /> }} />
-                </span>
-                <button className="link" onClick={() => setPicked(new Set(usable.map((c) => c.id)))} disabled={chosen.length === usable.length}>{t("content.selectAll")}</button>
-                <button className="link" onClick={() => setPicked(new Set())} disabled={!chosen.length}>{t("content.clear")}</button>
+            <div className="row chooser-how">
+              <div className="seg" role="group" aria-label={t("choose.howMuch")}>
+                <button type="button" aria-pressed={how === "play"} onClick={() => choose("play")}>{t("choose.play")}</button>
+                <button type="button" aria-pressed={how === "rec"} onClick={() => choose("rec")}>{t("choose.rec")}</button>
+                <button type="button" aria-pressed={how === "pick"} onClick={() => setHow("pick")}>{t("choose.pick")}</button>
               </div>
-            )}
-            {preset !== "basics" && (
-              <div className="pick-grid">
-                {usable.map((c) => {
-                  const on = preset === "all" || picked.has(c.id);
-                  return (
-                    <button
-                      key={c.id}
-                      className="pick"
-                      aria-pressed={on}
-                      disabled={preset === "all"}
-                      onClick={() => setPicked((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; })}
-                    >
-                      <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
-                      <span className="pick-name">{catalogName(c)}<small>{c.kind === "addon" ? t("content.addon") : t("content.mode")}</small></span>
-                      {c.description && <span className="pick-desc">{catalogDesc(c)}</span>}
-                      {ratingOf(c) && <span className={`bots-note ${ratingOf(c)}`} title={BOT_RATING_INFO}>{BOT_NOTE[ratingOf(c)!]}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-            <Nav back={() => setStage("games")} next={() => setStage("review")} cancel={cancel} />
-          </section>
-        )}
+              {how !== "pick" && <span className="muted small">{how === "rec" ? t("choose.recNote") : t("choose.playNote")}</span>}
+            </div>
+            <div className="chooser-grid">
+              <div className="chooser-main">
+                {feat && <p className="chooser-hw"><Trans t={t} k="choose.machineGpu" vars={machineParts(feat.machine)} components={{ b: <b /> }} /></p>}
 
-        {stage === "review" && (
-          <section className="setup-pane">
-            <h2>{t("review.title")}</h2>
-            <ul className="review">
-              <li><b>{t("review.game", { count: games.length })}</b> {games.length > 1 ? t("review.gamesJoin", { first: gameTitle(games[0]), second: gameTitle(games[1]) }) : games.map(gameTitle).join("")}</li>
-              <li><b>{t("review.mods")}</b> {t("review.modsText")}</li>
-              <li><b>{t("review.ls")}</b> {t("review.lsText")}</li>
-              <li><b>{t("review.modes")}</b> {chosen.length ? t("review.modesPlus", { list: fmtList(chosen.map(catalogName)) }) : t("review.modesBasics")}</li>
-            </ul>
-            <p className="muted">{t("review.how")}</p>
-            <p className="estimate">
-              {/* (measured: everything took about 7 minutes on a busy Mac, a third of it the maps; they now come 4 at a time) */}
-              {preset === "basics" || !chosen.length
-                ? t("review.sizeBasics")
-                : preset === "all"
-                  ? t("review.sizeAll")
-                  : t("review.sizePick")}
-            </p>
+                <h3 className="group-h">{t("choose.always")}</h3>
+                <div className="ch-card on locked">
+                  <input type="checkbox" checked disabled aria-label={t("choose.basics")} />
+                  <span className="ch-name">{t("choose.basics")}</span>
+                  <span className="ch-size">{t("choose.basicsSize")}</span>
+                  <span className="ch-desc">{t("choose.basicsText", { basics: t("basics") })}</span>
+                </div>
+
+                <h3 className="group-h">{t("choose.modes")}</h3>
+                <div className={`ch-card ch-plain${chosen.length ? " on" : ""}`}>
+                  <span className="ch-name">{preset === "all" ? `${t("choose.modesAll")} (${usable.length})` : preset === "basics" ? t("choose.modesBasics") : t("choose.modesPicked", { count: chosen.length, total: usable.length })}</span>
+                  <span className="ch-desc">{t("choose.modesText")}</span>
+                  <span className="ch-meta"><button type="button" className="link small" onClick={() => setModesOpen(true)}>{t("choose.pickModes")}</button></span>
+                </div>
+
+                {feat && picks && (feat.ai.supported || feat.speech.supported || feat.voices.built) && (
+                  <>
+                    <h3 className="group-h">{t("choose.ai")}<span>{autoOn === false ? t("choose.aiNoteOff") : t("choose.aiNote")}</span></h3>
+                    <AiCards feat={feat} picks={picks} onPick={pick} />
+                  </>
+                )}
+              </div>
+
+              <aside className="panel chooser-sum" aria-label={t("choose.summary")}>
+                <h3>{t("choose.summary")}</h3>
+                <ul className="sum-list">
+                  <li><span>{t("choose.sumBasics")}</span><span>{t("choose.basicsSize")}</span></li>
+                  {chosen.length > 0 && <li><span>{t("choose.sumModes", { count: chosen.length })}</span><span>{preset === "all" ? "~85 MB" : ""}</span></li>}
+                  {aiList.map(([what, b]) => <li key={what}><span>{what}</span><span>{fmtSize(b)}</span></li>)}
+                </ul>
+                <div className="sum-total"><span>{t("choose.total")}</span><span>{aiBytes > 0 ? fmtSize(aiBytes) : t("choose.nothingAi")}</span></div>
+                {feat && modelsFree != null && (
+                  <div className="sum-disk">
+                    <span><Trans t={t} k="choose.free" vars={{ free: fmtSize(modelsFree), place: feat.space.models.place }} components={{ b: <b /> }} /></span>
+                    <progress max={modelsFree} value={Math.min(aiBytes, modelsFree)} className={short ? "short" : ""} aria-label={t("choose.total")} />
+                    {feat.space.game && feat.space.game.free != null && feat.space.game.place !== feat.space.models.place && <span className="muted small">{t("choose.freeGame", { free: fmtSize(feat.space.game.free), place: feat.space.game.place })}</span>}
+                    <span className="muted small">{t("choose.spare")}</span>
+                  </div>
+                )}
+                {short && feat && picks && (
+                  <div className="warnbox" role="alert">
+                    <Trans t={t} k="choose.short" vars={{ need: fmtSize(aiBytes + GIB), free: fmtSize(modelsFree ?? 0), place: feat.space.models.place }} components={{ b: <b /> }} />{" "}
+                    <button type="button" className="link small" onClick={() => { setHow("pick"); setPicks(fitTo(feat, picks, (modelsFree ?? 0) - GIB)); }}>{t("choose.fit")}</button>
+                  </div>
+                )}
+                {feat && (
+                  <label className="ch-check">
+                    <input type="checkbox" checked={autoOn ?? feat.auto_on} onChange={(e) => setAutoOn(e.target.checked)} /> {t("choose.autoOn")}
+                  </label>
+                )}
+                <p className="muted small">{t("choose.time")}</p>
+              </aside>
+            </div>
             {gameOpen && (
               <div className="banner">
                 <div>{t("review.gameOpen")}</div>
               </div>
             )}
-            <Nav back={() => setStage("content")} next={start} nextLabel={t("review.install")} canNext={!gameOpen} busy={busy("setup:install")} busyLabel={t("review.starting")} cancel={cancel} />
+            <Nav
+              back={() => setStage(skipGames ? "welcome" : "games")}
+              next={start}
+              nextLabel={t("review.install")}
+              canNext={!gameOpen && !short}
+              busy={busy("setup:install")}
+              busyLabel={t("review.starting")}
+              cancel={cancel}
+              skip={fromSettings ? undefined : onClose}
+            />
+            {modesOpen && (
+              <Sheet label={t("choose.modes")} onClose={() => setModesOpen(false)} className="sheet wide modes-sheet">
+                <div className="sheet-body">
+                  <h2>{t("choose.modes")}</h2>
+                  <div className="seg presets-seg" role="group" aria-label={t("content.howMuch")}>
+                    <button aria-pressed={preset === "all"} onClick={() => setPreset("all")}>{t("content.everything", { count: usable.length })}</button>
+                    <button aria-pressed={preset === "basics"} onClick={() => setPreset("basics")}>{t("content.basicsOnly")}</button>
+                    <button aria-pressed={preset === "pick"} onClick={() => setPreset("pick")}>{t("content.pick")}</button>
+                  </div>
+                  <p className="muted">{t("content.basicsNote", { basics: t("basics") })}</p>
+                  {preset === "pick" && (
+                    <div className="row pick-count">
+                      <span aria-live="polite">
+                        <Trans t={t} k="content.selected" vars={{ count: chosen.length, total: usable.length }} components={{ b: <b /> }} />
+                      </span>
+                      <button className="link" onClick={() => setPicked(new Set(usable.map((c) => c.id)))} disabled={chosen.length === usable.length}>{t("content.selectAll")}</button>
+                      <button className="link" onClick={() => setPicked(new Set())} disabled={!chosen.length}>{t("content.clear")}</button>
+                    </div>
+                  )}
+                  {preset !== "basics" && (
+                    <div className="pick-grid">
+                      {usable.map((c) => {
+                        const on = preset === "all" || picked.has(c.id);
+                        return (
+                          <button
+                            key={c.id}
+                            className="pick"
+                            aria-pressed={on}
+                            disabled={preset === "all"}
+                            onClick={() => setPicked((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; })}
+                          >
+                            <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
+                            <span className="pick-name">{catalogName(c)}<small>{c.kind === "addon" ? t("content.addon") : t("content.mode")}</small></span>
+                            {c.description && <span className="pick-desc">{catalogDesc(c)}</span>}
+                            {ratingOf(c) && <span className={`bots-note ${ratingOf(c)}`} title={BOT_RATING_INFO}>{BOT_NOTE[ratingOf(c)!]}</span>}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                  <div className="row end">
+                    <button type="button" className="btn primary" onClick={() => { setModesOpen(false); setHow("pick"); }}>{t("choose.modesDone")}</button>
+                  </div>
+                </div>
+              </Sheet>
+            )}
           </section>
         )}
 
@@ -323,7 +446,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                 <p className="err-text">{serverText(job)}</p>
                 <p className="muted"><Trans t={t} k="install.errorHelp" components={{ docs: <a href="https://lonerstrike.com/docs#setup-help" target="_blank" rel="noreferrer" /> }} /></p>
                 <div className="row">
-                  <button className="btn primary" onClick={() => setStage("review")}>{t("install.backToReview")}</button>
+                  <button className="btn primary" onClick={() => setStage("content")}>{t("install.backToReview")}</button>
                   <button className="btn" onClick={onClose}>{t("install.close")}</button>
                 </div>
               </>
@@ -342,6 +465,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
               <li><span className="kbd">{t("done.mapsKey")}</span><span>{t("done.maps")}</span></li>
               <li><span className="kbd">{t("done.makeKey")}</span><span>{t("done.make")}</span></li>
               <li><span className="kbd">{t("done.phoneKey")}</span><span>{t("done.phone")}</span></li>
+              {aiBytes > 0 && <li><span className="kbd">{t("done.ai")}</span><span>{t("done.aiText")}</span></li>}
               {new Set([...games, ...(install?.games.filter((g) => g.installed).map((g) => g.id) ?? [])]).size > 1 && (
                 <li><span className="kbd">{t("done.gamesKey")}</span><span>{t("done.games")}</span></li>
               )}
@@ -386,16 +510,17 @@ export function OtherBrain({ hl, game }: { hl: string; game: string }) {
 }
 
 function order(s: Stage) {
-  return ["welcome", "games", "content", "review", "install", "done"].indexOf(s);
+  return ["welcome", "games", "content", "install", "done"].indexOf(s);
 }
 
-function Nav({ back, backLabel, next, canNext = true, nextLabel, busy = false, busyLabel = "", cancel }: { back: () => void; backLabel?: string; next: () => void; canNext?: boolean; nextLabel?: string; busy?: boolean; busyLabel?: string; cancel?: () => void }) {
+function Nav({ back, backLabel, next, canNext = true, nextLabel, busy = false, busyLabel = "", cancel, skip }: { back: () => void; backLabel?: string; next: () => void; canNext?: boolean; nextLabel?: string; busy?: boolean; busyLabel?: string; cancel?: () => void; /** first run: "Skip for now", one click to the app (nothing installed) */ skip?: () => void }) {
   const { t } = useT("setup");
   return (
     <div className="setup-nav">
       <div className="row">
         <button className="btn" disabled={busy} onClick={back}>{backLabel ?? t("nav.back")}</button>
         {cancel && <button className="btn" disabled={busy} onClick={cancel}>{t("nav.cancel")}</button>}
+        {skip && <button className="btn" disabled={busy} onClick={skip}>{t("choose.skip")}</button>}
       </div>
       <BusyButton className="btn primary" busy={busy} disabled={!canNext} label={nextLabel ?? t("nav.continue")} busyLabel={busyLabel} onClick={next} />
     </div>
@@ -463,6 +588,101 @@ function SetupLanguage() {
     <div className="setup-lang">
       <span aria-hidden="true">{t("language")}</span>
       <LanguagePicker />
+    </div>
+  );
+}
+
+/** What the picks download that isn't here yet: [what, bytes], the order model once. */
+function aiDownloads(f: Features, p: Picks): [string, number][] {
+  const out: [string, number][] = [];
+  const tr2 = (k: string, v?: Record<string, string | number>) => trSetup(k, v);
+  const tier = f.ai.choice?.tiers.find((x) => x.tier === p.ai);
+  if (p.ai && tier && !tier.downloaded) out.push([tr2("choose.sumAi", { tier: tr2(`choose.tier.${tier.tier}`) }), tier.size]);
+  const sp = f.speech.choice.sizes.find((x) => x.size === p.speech);
+  if (p.speech && sp && !sp.downloaded) out.push([tr2("choose.sumSpeech", { size: tr2(`choose.tier.${sp.size}`) }), sp.bytes]);
+  const ord = f.orders.sizes.find((x) => x.size === f.orders.current);
+  if ((p.ai || p.speech) && ord && !f.orders.downloaded) out.push([tr2("choose.sumOrders", { size: tr2(`choose.tier.${ord.size}`) }), ord.bytes]);
+  if (p.voices && f.voices.pack.offered && !f.voices.pack.here && f.voices.pack.bytes > 0) out.push([tr2("choose.sumPack"), f.voices.pack.bytes]);
+  if (p.live && !f.voices.live.downloaded) out.push([tr2("choose.sumLive"), f.voices.live.bytes]);
+  return out;
+}
+
+/** The picks made to fit `budget` bytes: the biggest let go first (live lines, then Full to Light,
+ *  then AI Conversation, Talk to the bots, the voice pack). */
+function fitTo(f: Features, p: Picks, budget: number): Picks {
+  let n = { ...p };
+  const total = () => aiDownloads(f, n).reduce((a, [, b]) => a + b, 0);
+  const steps: ((x: Picks) => Picks)[] = [(x) => ({ ...x, live: false }), (x) => (x.ai === "full" ? { ...x, ai: "light" } : x), (x) => ({ ...x, ai: null }), (x) => ({ ...x, speech: null }), (x) => ({ ...x, voices: false })];
+  for (const s of steps) {
+    if (total() <= budget) break;
+    n = s(n);
+  }
+  return n;
+}
+
+/** The AI features' cards: each a tick, its sizes with how well each runs here, and what it does. */
+function AiCards({ feat, picks, onPick }: { feat: Features; picks: Picks; onPick: (p: Partial<Picks>) => void }) {
+  const { t } = useT("setup");
+  const tiers = feat.ai.choice?.tiers ?? [];
+  const sizes = feat.speech.choice.sizes;
+  const ord = feat.orders.sizes.find((x) => x.size === feat.orders.current);
+  const live = feat.voices.live;
+  const fit = (rec: boolean, slow: boolean) => <FitTag fit={rec ? "rec" : slow ? "slow" : "ok"} />;
+  const done = (here: boolean) => (here ? <span className="tag ok">{t("choose.downloaded")}</span> : null);
+  const ai = tiers.find((x) => x.tier === picks.ai) ?? tiers.find((x) => x.recommended) ?? tiers[0];
+  const sp = sizes.find((x) => x.size === picks.speech) ?? sizes.find((x) => x.recommended) ?? sizes[0];
+  return (
+    <div className="ch-cards">
+      {feat.ai.supported && ai && (
+        <div className={`ch-card${picks.ai ? " on" : ""}`}>
+          <input type="checkbox" checked={!!picks.ai} aria-label={t("choose.conv")} onChange={(e) => onPick({ ai: e.target.checked ? ai.tier : null })} />
+          <span className="ch-name">{t("choose.conv")}</span>
+          <span className="ch-size">{fmtSize(ai.size)}</span>
+          <span className="ch-desc">{t("choose.convText")}</span>
+          {ord && !feat.orders.downloaded && <span className="ch-meta muted">{t("choose.withOrders", { size: fmtSize(ord.bytes), name: t(`choose.tier.${ord.size}`) })}</span>}
+          <div className="ch-tiers" role="radiogroup" aria-label={t("choose.conv")}>
+            {tiers.map((x) => (
+              <label key={x.tier} className={`ch-tier${picks.ai === x.tier ? " on" : ""}`}>
+                <input type="radio" name="ch-ai" value={x.tier} checked={picks.ai === x.tier} onChange={() => onPick({ ai: x.tier })} />
+                <b>{t(`choose.tier.${x.tier}`)}</b> <span className="muted">{fmtSize(x.size)}</span> {done(x.downloaded) ?? fit(x.recommended, x.slow)}
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+      {feat.speech.supported && sp && (
+        <div className={`ch-card${picks.speech ? " on" : ""}`}>
+          <input type="checkbox" checked={!!picks.speech} aria-label={t("choose.talk")} onChange={(e) => onPick({ speech: e.target.checked ? sp.size : null })} />
+          <span className="ch-name">{t("choose.talk")}</span>
+          <span className="ch-size">{fmtSize(sp.bytes)}</span>
+          <span className="ch-desc">{t("choose.talkText")}</span>
+          <span className="ch-meta muted">{t("choose.talkOn")}</span>
+          <div className="ch-tiers" role="radiogroup" aria-label={t("choose.talk")}>
+            {sizes.map((x) => (
+              <label key={x.size} className={`ch-tier${picks.speech === x.size ? " on" : ""}`}>
+                <input type="radio" name="ch-speech" value={x.size} checked={picks.speech === x.size} onChange={() => onPick({ speech: x.size })} />
+                <b>{t(`choose.tier.${x.size}`)}</b> <span className="muted">{fmtSize(x.bytes)}</span> {done(x.downloaded) ?? fit(x.recommended, x.slow)}
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className={`ch-card${picks.voices ? " on" : ""}`}>
+        <input type="checkbox" checked={picks.voices} aria-label={t("choose.voices")} onChange={(e) => onPick(e.target.checked ? { voices: true } : { voices: false, live: false })} />
+        <span className="ch-name">{t("choose.voices")}</span>
+        <span className="ch-size">{feat.voices.pack.bytes > 0 ? fmtSize(feat.voices.pack.bytes) : ""}</span>
+        <span className="ch-desc">{t("choose.voicesText")}</span>
+        {feat.voices.pack.here && <span className="ch-meta">{done(true)}</span>}
+        {feat.voices.built && (
+          <div className="ch-sub">
+            <input type="checkbox" checked={picks.live} disabled={!picks.voices} aria-label={t("choose.live")} onChange={(e) => onPick({ live: e.target.checked })} />
+            <span className="ch-name">{t("choose.live")}</span>
+            <span className="ch-size">{fmtSize(live.bytes)}</span>
+            <span className="ch-desc">{t("choose.liveText")}</span>
+            <span className="ch-meta">{done(live.downloaded) ?? <FitTag fit={live.fit} />} <span className="muted">{tr(`downloads:fitWhy.${live.fit_why}`)}</span></span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

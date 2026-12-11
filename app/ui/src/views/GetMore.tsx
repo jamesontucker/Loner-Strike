@@ -4,6 +4,7 @@ import { useAppInfo, useGameState, useMaps } from "../queries";
 import { useNav, type Section } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
+import { openDownloadsPage } from "./Downloads";
 import { BusyButton, LoadError, SectionHead, Segmented, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { crossGo } from "../hubs";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
@@ -231,6 +232,12 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
             }, tr("getMore:addingFromFile", { what: sectionText(section, "lower", label) }))} />
           )}
         </SectionHead>
+        {/* 2.0 onboarding: the AI models and other downloads live in Settings › Downloads & features */}
+        {!server && ON_THIS_COMPUTER && (
+          <p className="muted small dl-link">
+            <button type="button" className="link" onClick={openDownloadsPage}>{tr("downloads:linkGetMore")}</button>
+          </p>
+        )}
         {/* where from: GameBanana here, things made with Loner-Strike in Community (its browser on
             the same kind); Community's header links back here, so the two read as one place */}
         {!server && !only && ON_THIS_COMPUTER && (
