@@ -1012,6 +1012,41 @@ stock bool:valid_name(const n[])
 	return true;
 }
 
+/* a sound a weapon names: a safe sound/ path that's there, or one of the game's own on a dedicated
+   server, precached (else false) */
+stock bool:sound_ok(const p[])
+{
+	if (!p[0] || containi(p, "..") >= 0)
+		return false;
+	new full[80];
+	formatex(full, charsmax(full), "sound/%s", p);
+	/* a dedicated server has none of the game's own sounds (the players have them, in the game's
+	   own files): one in the game's own folders is taken as one of those */
+	if (!file_exists(full, true) && !(is_dedicated_server() && stock_sound(p)))
+		return false;
+	return lsfx_sound(p) > 0;
+}
+
+stock bool:stock_sound(const p[])
+{
+	static const DIRS[][] = { "agrunt/", "ambience/", "apache/", "aslave/", "barnacle/", "barney/", "boid/", "bullchicken/",
+		"buttons/", "common/", "controller/", "debris/", "doors/", "events/", "fans/", "fvox/", "garg/", "gman/", "gonarch/",
+		"hassault/", "headcrab/", "hgrunt/", "holo/", "hornet/", "hostage/", "houndeye/", "ichy/", "items/", "leech/", "misc/",
+		"nihilanth/", "plats/", "player/", "radio/", "roach/", "scientist/", "squeek/", "tentacle/", "tride/", "turret/",
+		"vox/", "weapons/", "x/", "zombie/" };
+	new n = strlen(p);
+	if (n < 5 || !equali(p[n - 4], ".wav"))
+		return false;
+	/* (straight in one of them: the game has no deeper folders there) */
+	for (new i = 0; i < sizeof DIRS; i++)
+	{
+		new d = strlen(DIRS[i]);
+		if (n > d && equali(p, DIRS[i], d) && contain(p[d], "/") < 0)
+			return true;
+	}
+	return false;
+}
+
 stock bool:precache_file_model(const p[])
 {
 	if (!p[0] || containi(p, "..") >= 0)
@@ -1053,13 +1088,8 @@ stock precache_weapon(w)
 		g_wmodel[w][0] = 0;
 	if (g_itemModel[w][0] && !precache_file_model(g_itemModel[w]))
 		g_itemModel[w][0] = 0;
-	if (g_sndUse[w][0])
-	{
-		new full[80];
-		formatex(full, charsmax(full), "sound/%s", g_sndUse[w]);
-		if (containi(g_sndUse[w], "..") >= 0 || !file_exists(full, true) || !lsfx_sound(g_sndUse[w]))
-			g_sndUse[w][0] = 0;
-	}
+	if (g_sndUse[w][0] && !sound_ok(g_sndUse[w]))
+		g_sndUse[w][0] = 0;
 	/* anything that can fly (its own projectile, a split, a part, another's spawn) has a model the
 	   engine has: its own when it's there, else the stock rocket; nothing else is ever launched with one */
 	if (g_proj[w] != PJ_NONE || g_pSplitName[w][0] || g_part[w] || g_spawned[w])
@@ -1078,22 +1108,15 @@ stock precache_weapon(w)
 	new kept = 0;
 	for (new i = 0; i < g_nSndFire[w]; i++)
 	{
-		new full[80];
-		formatex(full, charsmax(full), "sound/%s", g_sndFire[w][i]);
-		if (containi(g_sndFire[w][i], "..") >= 0 || !file_exists(full, true) || !lsfx_sound(g_sndFire[w][i]))
+		if (!sound_ok(g_sndFire[w][i]))
 			continue;
 		if (kept != i)
 			copy(g_sndFire[w][kept], 63, g_sndFire[w][i]);
 		kept++;
 	}
 	g_nSndFire[w] = kept;
-	if (g_sndReload[w][0])
-	{
-		new full[80];
-		formatex(full, charsmax(full), "sound/%s", g_sndReload[w]);
-		if (containi(g_sndReload[w], "..") >= 0 || !file_exists(full, true) || !lsfx_sound(g_sndReload[w]))
-			g_sndReload[w][0] = 0;
-	}
+	if (g_sndReload[w][0] && !sound_ok(g_sndReload[w]))
+		g_sndReload[w][0] = 0;
 	/* the HUD entry: sprites/weapon_lsw_<name>.txt (the studio writes it) and its sheet */
 	new txt[64];
 	formatex(txt, charsmax(txt), "sprites/weapon_lsw_%s.txt", g_name[w]);
