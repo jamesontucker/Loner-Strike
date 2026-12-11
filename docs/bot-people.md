@@ -145,6 +145,24 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
   start and before writing memories.txt). App routes: `GET /api/botmemory`, `POST
   /api/botmemory/clear {bot?}` (MCP: asks). The "What bots remember" page is step A2.
 
+## Voices (2.0)
+
+- gm_botvoice: every bot gets one voice for good, by its name and who gm_people says it is (a man or a
+  woman, its age, where it's from); no two bots on a server share one (`assigned.ini`, `retired.ini`).
+  Every voice is invented: Qwen3-TTS voice design from a plain written description, blended and baked
+  (experiments/bot-voice/cast), never a copy of a real person.
+- The voice pack (`addons/amxmodx/data/gm_botvoice`): `voices.ini`, `lines.ini`, `<voice>/<line>.lsv` (the
+  made-ahead lines as the game's own voice packets), `<voice>/voice.spk` (the fingerprint), `voice.txt`
+  (its calm pitch), `preview/`. The app downloads it once (botvoice/pack.rs, checked by sha256) and puts
+  it into each game hosted on the computer before its bots talk; `gm_botvoice_reload` re-reads it.
+- A line bot chat would type that the pack has ("nice one", "one B") is said on the mic instead
+  (`gm_botvoice_p`, `gm_botvoice_replace`). One it doesn't have can be made live (opt in, the app's AI &
+  voice tab): ls-tts (app/tts-agent) runs Qwen3-TTS 1.7B CustomVoice on the player's own computer with
+  the bot's fingerprint, a mood from the line's words and the made-ahead lines' quick pace; only chat
+  bot chat already wrote (and filtered). The app measures a line's time once per place (card or
+  processor) and tells the games `gm_botvoice_live` only where it's quick enough
+  (`gm_botvoice_live_wait`, 2.5-4 s); a line not ready in time is typed.
+
 ## Stages
 
 1. Rules over lines and the director, with the existing lines unchanged.

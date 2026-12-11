@@ -33,6 +33,8 @@ for n in kept:
     rows.append(f"{n} {v['sex']} {v['age']} {v['lang']} {ID[n]}")
     # the voice's baked fingerprint (2048 little-endian floats): what ls-tts speaks live lines with
     FPV=FP[n].float().cpu().numpy().astype('<f4').reshape(-1); assert FPV.size==2048; FPV.tofile(f'{OUT}/{n}/voice.spk')
+    # and its calm pitch (goofy.py's median f0 of the bake), which ls-tts holds a live take against
+    if (v.get('feat') or {}).get('hz'): open(f'{OUT}/{n}/voice.txt','w').write(f"hz {v['feat']['hz']:.1f}\n")
 open(B+'/tmp/pack.txt','w').write('\n'.join(jobs)+'\n')
 r=subprocess.run([ENC,'--batch',B+'/tmp/pack.txt'],capture_output=True,text=True); bad=[l for l in r.stderr.splitlines() if l.startswith('FAILED')]
 open(f'{OUT}/voices.ini','w',encoding='utf-8').write("; gm_botvoice voices: name sex age language id (invented voices, Qwen3-TTS; see docs)\n"+'\n'.join(rows)+'\n')

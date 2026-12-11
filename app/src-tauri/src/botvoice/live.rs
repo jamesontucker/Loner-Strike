@@ -1,0 +1,651 @@
+//! Bot voices on this computer: the pack put into the games hosted here, and live lines.
+//!
+//! The pack (pack.rs) comes by itself while bot voices are on (the default): about 0.3 MB a voice,
+//! once. Bots then say lines the pack has on the game's voice chat (gm_botvoice).
+//!
+//! Live lines (opt in, Settings): the voice model, Qwen3-TTS 1.7B CustomVoice by Alibaba Cloud's Qwen
+//! team (Apache 2.0), downloaded into the app's folder: the official checkpoint (revision 0c0e3051)
+//! converted to GGUF by qwentts.cpp's converter, Q8_0, which we checked builds byte for byte from it.
+//! ls-tts (app/tts-agent, shipped with the app) runs it while a game with bot voices is hosted here,
+//! and makes a line the pack doesn't have in that bot's own voice (its fingerprint in the pack), for
+//! chat bot chat already writes (gm_botchat's filters have had it). The graphics card where there is
+//! one (Vulkan; Metal on a Mac), else the processor. How long a line takes is measured once per place
+//! (card or processor); too slow, the games aren't told, and bots keep to pack lines and typed chat.
+//! Not installed, starting, failed or too slow: nothing shows in the game, the line is typed.
+//!
+//! The games are told by cvar: gm_botvoice (on/off), gm_botvoice_live ("127.0.0.1:<port>" or
+//! nothing) and gm_botvoice_live_wait (how long a line may take there, seconds).
+
+use crate::app_api::{edit_settings, load_settings};
+use crate::panel_api::from_panel;
+use crate::server::Shared;
+use axum::http::{HeaderMap, StatusCode};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
+use std::process::{Child, Stdio};
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+
+use super::pack;
+
+/// One of the model's two files, pinned to a revision and checked by sha256
+pub struct ModelFile {
+    pub file: &'static str,
+    pub url: &'static str,
+    pub sha256: &'static str,
+    pub bytes: u64,
+}
+
+/// The talker (the 1.7B language model with its code predictor), Q8_0
+pub const TALKER: ModelFile = ModelFile {
+    file: "qwen-talker-1.7b-customvoice-Q8_0.gguf",
+    url: "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-1.7b-customvoice-Q8_0.gguf",
+    sha256: "cab2cff67a0a557310febe558dc83076b28ed790e491867eb2751759f4cd89fa",
+    bytes: 2_042_834_304,
+};
+/// The 12 Hz speech codec (codes -> sound), Q8_0
+pub const CODEC: ModelFile = ModelFile {
+    file: "qwen-tokenizer-12hz-Q8_0.gguf",
+    url: "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-tokenizer-12hz-Q8_0.gguf",
+    sha256: "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94",
+    bytes: 291_150_624,
+};
+const FILES: [&ModelFile; 2] = [&TALKER, &CODEC];
+pub const MODEL_PAGE: &str = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice";
+
+/// A line the game may wait for at most (gm_botvoice_live_wait's ceiling), and the longest a line may
+/// take here as measured for live lines to be used at all (a short chat line, the middle of a few)
+const WAIT_MAX_MS: u32 = 4000;
+const USABLE_MS: u32 = 3000;
+
+impl ModelFile {
+    fn path(&self) -> PathBuf {
+        model_dir().join(self.file)
+    }
+    fn here(&self) -> bool {
+        std::fs::metadata(self.path()).is_ok_and(|m| m.len() == self.bytes)
+    }
+}
+
+fn model_dir() -> PathBuf {
+    pack::dir().join("model")
+}
+
+/// LONER_STRIKE_TTS_DIR: a folder holding the two files (a test build's, used as they are)
+fn local_dir() -> Option<PathBuf> {
+    std::env::var_os("LONER_STRIKE_TTS_DIR").map(PathBuf::from).filter(|d| FILES.iter().all(|f| d.join(f.file).is_file()))
+}
+
+fn file_path(f: &ModelFile) -> PathBuf {
+    local_dir().map(|d| d.join(f.file)).unwrap_or_else(|| f.path())
+}
+
+/// Both files are here
+pub fn model_here() -> bool {
+    local_dir().is_some() || FILES.iter().all(|f| f.here())
+}
+
+pub fn model_bytes() -> u64 {
+    FILES.iter().map(|f| f.bytes).sum()
+}
+
+/// Bot voices are on (the default)
+pub fn on() -> bool {
+    load_settings().bot_voices.unwrap_or(true)
+}
+
+/// Where the model runs: "auto" (the graphics card when there is one) or "cpu"
+fn device() -> &'static str {
+    if load_settings().bot_voices_device.as_deref() == Some("cpu") {
+        "cpu"
+    } else {
+        "auto"
+    }
+}
+
+struct Running {
+    child: Child,
+    port: u16,
+    /// the card build, asked for the card
+    on_card: bool,
+    ready: bool,
+    started: Instant,
+    /// what it was started with, so a change restarts it
+    key: String,
+}
+
+#[derive(Default)]
+struct Runner {
+    run: Option<Running>,
+    /// it didn't work (tried again with the next game)
+    failed: Option<String>,
+    /// games told, and what and when
+    told: HashMap<String, (String, Instant)>,
+    /// downloads going: "pack" or "model", and the bytes so far
+    downloads: HashMap<&'static str, u64>,
+    /// the last download's error, by what
+    errors: HashMap<&'static str, String>,
+    /// where it runs, from its "ready" line: "gpu: <card>, N MB free" or "cpu"
+    runs_on: Option<String>,
+    /// games the pack is being put into
+    installing: HashSet<String>,
+    /// measuring the line time now
+    measuring: bool,
+    /// the card build didn't start or found no card: the processor one until the app restarts
+    no_card: bool,
+}
+
+static RUN: Mutex<Option<Runner>> = Mutex::new(None);
+
+fn with_run<T>(f: impl FnOnce(&mut Runner) -> T) -> T {
+    f(RUN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Runner::default))
+}
+
+/// The place a measurement is kept under: "gpu" or "cpu"
+fn place_key(runs_on: Option<&str>) -> &'static str {
+    if runs_on.is_some_and(|w| w.starts_with("gpu")) {
+        "gpu"
+    } else {
+        "cpu"
+    }
+}
+
+/// How long a line took where it runs now (ms), once measured
+fn measured() -> Option<u32> {
+    let k = place_key(with_run(|r| r.runs_on.clone()).as_deref());
+    load_settings().bot_voices_ms.get(k).copied()
+}
+
+/// Live lines are wanted here: on, downloaded, and the pack is here
+fn live_wanted() -> bool {
+    let s = load_settings();
+    s.bot_voices.unwrap_or(true) && s.bot_voices_live && model_here() && pack::here()
+}
+
+/// A graphics card the model can use (orders.rs's test: Vulkan's loader, or a Mac)
+fn card_here() -> bool {
+    if cfg!(target_os = "macos") {
+        return true;
+    }
+    if cfg!(windows) {
+        let root = std::env::var_os("SystemRoot").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows"));
+        return root.join("System32").join("vulkan-1.dll").is_file();
+    }
+    ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64"].iter().any(|d| std::path::Path::new(d).join("libvulkan.so.1").exists())
+}
+
+fn start(key: &str) -> Result<Running, String> {
+    let want_card = device() == "auto" && !with_run(|r| r.no_card) && card_here();
+    // (the Vulkan build next to the processor one on Windows and Linux, where Vulkan's loader comes with
+    // the card's driver; on a Mac the one build has Metal)
+    let vk = (want_card && !cfg!(target_os = "macos")).then(|| crate::voice::program("ls-tts-vk", "tts-agent")).flatten();
+    let on_card = want_card && (vk.is_some() || cfg!(target_os = "macos"));
+    let exe = match vk {
+        Some(e) => e,
+        None => crate::voice::program("ls-tts", "tts-agent").ok_or("ls-tts isn't in this build")?,
+    };
+    let port = std::net::TcpListener::bind(("127.0.0.1", 0)).and_then(|l| l.local_addr()).map_err(|e| e.to_string())?.port();
+    let mut cmd = crate::sys::command(&exe);
+    cmd.arg("--talker").arg(file_path(&TALKER)).arg("--codec").arg(file_path(&CODEC)).arg("--voices").arg(pack::folder());
+    cmd.args(["--port", &port.to_string(), "--device", if on_card { "auto" } else { "cpu" }]);
+    // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor)
+    cmd.args(["--takes", if on_card { "2" } else { "1" }, "--wait", &WAIT_MAX_MS.to_string()]);
+    let log = pack::dir().join("ls-tts.log");
+    let err = std::fs::File::create(&log).map(Stdio::from).unwrap_or_else(|_| Stdio::null());
+    cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(err);
+    let mut child = cmd.spawn().map_err(|e| e.to_string())?;
+    crate::sys::tie_to_app(&child);
+    with_run(|r| r.runs_on = None);
+    if let Some(out) = child.stdout.take() {
+        std::thread::spawn(move || {
+            use std::io::BufRead;
+            for l in std::io::BufReader::new(out).lines().map_while(Result::ok) {
+                if let Some(at) = l.find("ready on ") {
+                    let place = l[at..].split_once(" (").and_then(|(_, w)| w.split_once(')')).map(|(w, _)| w.to_string()).unwrap_or_else(|| "cpu".into());
+                    with_run(|r| r.runs_on = Some(place));
+                }
+            }
+        });
+    }
+    Ok(Running { child, port, on_card, ready: false, started: Instant::now(), key: key.to_string() })
+}
+
+/// One line asked of ls-tts: (ok, ms)
+fn ask(port: u16, voice: &str, text: &str, timeout: Duration) -> (bool, u32) {
+    use std::io::{Read, Write};
+    let at = Instant::now();
+    let ok = std::net::TcpStream::connect(("127.0.0.1", port)).and_then(|mut c| {
+        c.set_read_timeout(Some(timeout))?;
+        c.write_all(format!("SAY\t{voice}\tEnglish\t{text}\n").as_bytes())?;
+        let mut s = String::new();
+        c.read_to_string(&mut s)?;
+        Ok(s.starts_with("OK\t"))
+    });
+    (ok.unwrap_or(false), at.elapsed().as_millis() as u32)
+}
+
+/// How long a line takes here, once per place: a few short chat lines in a voice of the pack, the
+/// middle one's time (a line that failed counts as too slow)
+fn measure(port: u16) {
+    let k = place_key(with_run(|r| r.runs_on.clone()).as_deref());
+    if load_settings().bot_voices_ms.contains_key(k) {
+        return;
+    }
+    let Some(voice) = super::cast(&pack::folder()).into_iter().find(|v| v.language == "English").map(|v| v.id) else { return };
+    with_run(|r| r.measuring = true);
+    let lines = ["nice one, that was clean", "anyone got a spare awp", "they are all rushing b, help me out"];
+    let mut took: Vec<u32> = lines.iter().map(|l| ask(port, &voice, l, Duration::from_secs(20))).map(|(ok, ms)| if ok { ms } else { 60_000 }).collect();
+    took.sort_unstable();
+    let ms = took[took.len() / 2];
+    edit_settings(|s| {
+        s.bot_voices_ms.insert(k.to_string(), ms.max(1));
+    });
+    with_run(|r| r.measuring = false);
+}
+
+/// Live lines can go to the games now: running, ready, measured, and quick enough
+fn live_addr() -> String {
+    let ms = measured();
+    with_run(|r| r.run.as_ref().filter(|x| x.ready && !r.measuring).map(|x| x.port))
+        .filter(|_| ms.is_some_and(|m| m <= USABLE_MS))
+        .map(|p| format!("127.0.0.1:{p}"))
+        .unwrap_or_default()
+}
+
+/// The wait the games get: a little over what a line takes here, 2.5 to 4 s
+fn live_wait() -> String {
+    let ms = measured().unwrap_or(WAIT_MAX_MS);
+    format!("{:.1}", (ms as f32 * 1.4 / 1000.0).clamp(2.5, WAIT_MAX_MS as f32 / 1000.0))
+}
+
+/// Starts, checks or stops ls-tts to match what's wanted now, puts the pack into the games, and tells
+/// the games.
+fn tick(st: &Shared) {
+    let hosted = crate::smartchat::hosted(st);
+    let on = on();
+    // the pack into each game hosted here (in the background: thousands of small files), then re-read
+    if on && pack::here() {
+        for (id, g) in &hosted {
+            if pack::installed_in(&g.dir) || with_run(|r| !r.installing.insert(id.clone())) {
+                continue;
+            }
+            let (id, g) = (id.clone(), g.clone());
+            std::thread::spawn(move || {
+                match pack::install_into(&g.dir) {
+                    Ok(true) => {
+                        let _ = g.rcon.send("gm_botvoice_reload");
+                    }
+                    Ok(false) => {}
+                    Err(e) => eprintln!("bot voices: the pack didn't go into {}: {e}", g.dir.display()),
+                }
+                with_run(|r| r.installing.remove(&id));
+            });
+        }
+    }
+    // ls-tts while a game is hosted and live lines are wanted
+    let want = on && live_wanted() && !hosted.is_empty();
+    let key = format!("{}|{}", device(), pack::folder().display());
+    with_run(|r| {
+        if !want {
+            if let Some(x) = r.run.take() {
+                crate::sys::stop_child(x.child, Duration::from_secs(1));
+            }
+            if hosted.is_empty() {
+                r.failed = None;
+            }
+            return;
+        }
+        if r.run.as_ref().is_some_and(|x| x.key != key) {
+            if let Some(x) = r.run.take() {
+                crate::sys::stop_child(x.child, Duration::from_secs(1));
+            }
+        }
+        // (the card build that stopped, said it's on the processor after all, or wasn't ready in 2 min:
+        // the processor build, for the rest of this run of the app)
+        let card_out = r.run.as_mut().is_some_and(|x| {
+            x.on_card && (!matches!(x.child.try_wait(), Ok(None)) && !x.ready || r.runs_on.as_deref().is_some_and(|w| !w.starts_with("gpu")) && !cfg!(target_os = "macos") || !x.ready && x.started.elapsed() > Duration::from_secs(120))
+        });
+        if card_out {
+            if let Some(x) = r.run.take() {
+                crate::sys::stop_child(x.child, Duration::from_secs(1));
+            }
+            r.no_card = true;
+            r.runs_on = None;
+        }
+        if let Some(x) = r.run.as_mut() {
+            if !matches!(x.child.try_wait(), Ok(None)) {
+                r.run = None;
+                r.failed = Some(last_log_line().unwrap_or_else(|| "it stopped".into()));
+            } else if !x.ready {
+                // (it listens once the model is loaded and warmed up)
+                x.ready = r.runs_on.is_some() && std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], x.port).into(), Duration::from_millis(200)).is_ok();
+                if x.ready {
+                    let port = x.port;
+                    std::thread::spawn(move || measure(port));
+                } else if x.started.elapsed() > Duration::from_secs(240) {
+                    if let Some(x) = r.run.take() {
+                        crate::sys::stop_child(x.child, Duration::from_secs(1));
+                    }
+                    r.failed = Some("it didn't get ready in 4 minutes".into());
+                }
+            }
+        }
+        if r.run.is_none() && r.failed.is_none() {
+            match start(&key) {
+                Ok(x) => r.run = Some(x),
+                Err(e) => r.failed = Some(e),
+            }
+        }
+    });
+    let live = if want { live_addr() } else { String::new() };
+    let wait = live_wait();
+    // the games: checked every 10 s (a map change may reset the cvars), told when they differ
+    with_run(|r| r.told.retain(|k, _| hosted.iter().any(|(id, _)| id == k)));
+    for (id, g) in &hosted {
+        let what = format!("{}|{live}|{wait}", on as u8);
+        if with_run(|r| r.told.get(id).is_some_and(|(w, at)| *w == what && at.elapsed() < Duration::from_secs(10))) {
+            continue;
+        }
+        // (an older plugin without them is left alone)
+        let Some(now_on) = crate::smartchat::read_cvar(g, "gm_botvoice") else { continue };
+        if now_on != if on { "1" } else { "0" } {
+            let _ = g.rcon.send(&format!("gm_botvoice {}", on as u8));
+        }
+        if crate::smartchat::read_cvar(g, "gm_botvoice_live").is_some_and(|now| now != live) {
+            if !live.is_empty() {
+                let _ = g.rcon.send(&format!("gm_botvoice_live_wait {wait}"));
+            }
+            let _ = g.rcon.send(&format!("gm_botvoice_live \"{live}\""));
+        }
+        with_run(|r| r.told.insert(id.clone(), (what, Instant::now())));
+    }
+}
+
+/// The last thing ls-tts said about a problem (its log), for the status line
+fn last_log_line() -> Option<String> {
+    let t = std::fs::read_to_string(pack::dir().join("ls-tts.log")).ok()?;
+    t.lines().rev().find(|l| l.contains("can't") || l.contains("no voices")).map(|l| l.trim_start_matches("ls-tts: ").chars().take(160).collect())
+}
+
+/// Downloads the pack (in the background) when bot voices are on and it isn't here: once an hour at
+/// most after one that failed
+fn fetch_pack_in_background() {
+    if with_run(|r| r.downloads.contains_key("pack")) {
+        return;
+    }
+    with_run(|r| r.downloads.insert("pack", 0));
+    std::thread::spawn(|| {
+        let r = pack::fetch(&|n| with_run(|r| {
+            r.downloads.insert("pack", n);
+        }));
+        with_run(|x| {
+            x.downloads.remove("pack");
+            match r {
+                Ok(()) => {
+                    x.errors.remove("pack");
+                }
+                Err(e) => {
+                    x.errors.insert("pack", e);
+                }
+            }
+        });
+    });
+}
+
+/// Downloads the model's two files (in the background), then live lines can start
+fn fetch_model() {
+    if with_run(|r| r.downloads.contains_key("model")) {
+        return;
+    }
+    with_run(|r| {
+        r.downloads.insert("model", 0);
+        r.errors.remove("model");
+    });
+    std::thread::spawn(|| {
+        let mut before = 0u64;
+        let mut result = Ok(());
+        for f in FILES {
+            if f.here() {
+                before += f.bytes;
+                continue;
+            }
+            let base = before;
+            if let Err(e) = crate::smartchat::runtime::download(f.url, f.sha256, &f.path(), "the bot voice model", &|n| with_run(|r| {
+                r.downloads.insert("model", base + n);
+            })) {
+                result = Err(e);
+                break;
+            }
+            before += f.bytes;
+        }
+        with_run(|r| {
+            r.downloads.remove("model");
+            r.failed = None;
+            if let Err(e) = result {
+                r.errors.insert("model", e);
+            }
+        });
+    });
+}
+
+fn remove_model() {
+    // (stopped first: Windows can't delete a file in use)
+    if let Some(x) = with_run(|r| r.run.take()) {
+        crate::sys::stop_child(x.child, Duration::from_secs(2));
+    }
+    for f in FILES {
+        let _ = std::fs::remove_file(f.path());
+        let _ = std::fs::remove_file(f.path().with_extension("part"));
+    }
+    edit_settings(|s| {
+        s.bot_voices_live = false;
+        s.bot_voices_ms.clear();
+    });
+}
+
+/// Every 2 seconds, from app start
+pub fn watch(st: Shared) {
+    std::thread::spawn(move || {
+        let mut pack_tried: Option<Instant> = None;
+        loop {
+            std::thread::sleep(Duration::from_secs(2));
+            let busy = with_run(|r| r.run.is_some() || !r.told.is_empty());
+            let hosting = !crate::smartchat::hosted(&st).is_empty();
+            if on() && hosting && !pack::here() && pack::offered() && pack_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
+                pack_tried = Some(Instant::now());
+                fetch_pack_in_background();
+            }
+            if hosting || busy {
+                tick(&st);
+            }
+        }
+    });
+}
+
+/// When the app quits
+pub fn shutdown(st: &Shared) {
+    let (run, told) = with_run(|r| (r.run.take(), std::mem::take(&mut r.told)));
+    if let Some(x) = run {
+        crate::sys::stop_child(x.child, Duration::from_secs(1));
+    }
+    if !told.is_empty() {
+        for (_, g) in crate::smartchat::hosted(st).into_iter().filter(|(id, _)| told.contains_key(id)) {
+            let _ = g.rcon.send("gm_botvoice_live \"\"");
+        }
+    }
+}
+
+// ---- the AI & voice tab -------------------------------------------------------------------
+
+/// The Bot voices block: the pack, live lines and where they run
+fn status() -> Value {
+    let s = load_settings();
+    let (downloads, errors, runs_on, failed, running, measuring) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring));
+    let pct = |what: &str, total: u64| downloads.get(what).map(|n| if total > 0 { (n * 100 / total).min(100) } else { 0 });
+    let ms = measured();
+    let state = if !s.bot_voices_live || !model_here() {
+        "off"
+    } else if !pack::here() {
+        "waiting-pack"
+    } else if failed.is_some() && running.is_none() {
+        "failed"
+    } else {
+        match running {
+            None => "waiting",
+            Some(false) => "starting",
+            Some(true) if measuring || ms.is_none() => "measuring",
+            Some(true) if ms.is_some_and(|m| m > USABLE_MS) => "slow",
+            Some(true) => "ready",
+        }
+    };
+    json!({
+        "on": s.bot_voices.unwrap_or(true),
+        "pack": {
+            "here": pack::here(),
+            "offered": pack::offered(),
+            "voices": if pack::here() { pack::voices() as u64 } else { pack::PACK.voices as u64 },
+            "bytes": pack::PACK.bytes,
+            "percent": pct("pack", pack::PACK.bytes),
+            "error": errors.get("pack"),
+        },
+        "live": {
+            "on": s.bot_voices_live,
+            "downloaded": model_here(),
+            "local": local_dir().is_some(),
+            "bytes": model_bytes(),
+            "percent": pct("model", model_bytes()),
+            "error": errors.get("model"),
+            "device": device(),
+            // ("gpu: <card>, N MB free" or "cpu", while it runs)
+            "runsOn": runs_on.filter(|_| running == Some(true)),
+            "state": state,
+            "reason": failed,
+            "ms": ms,
+            "page": MODEL_PAGE,
+        },
+        "built": crate::voice::program("ls-tts", "tts-agent").is_some() || crate::voice::program("ls-tts-vk", "tts-agent").is_some(),
+    })
+}
+
+type Answer = (StatusCode, Json<Value>);
+type Computer = Option<axum::Extension<crate::server::OnComputer>>;
+type Phone = Option<axum::Extension<crate::server::OnPhone>>;
+
+fn refused(headers: &HeaderMap, on: &Computer, phone: &Phone) -> Option<Answer> {
+    (!from_panel(headers) || !crate::server::owner(on, phone)).then(|| (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"}))))
+}
+
+async fn api_status() -> Json<Value> {
+    Json(tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({})))
+}
+
+#[derive(Deserialize)]
+struct SetReq {
+    /// bot voices at all (the pack's lines)
+    on: Option<bool>,
+    /// live lines (downloads the model when it isn't here)
+    live: Option<bool>,
+    /// "auto" or "cpu"
+    device: Option<String>,
+}
+
+async fn api_set(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json<SetReq>) -> Answer {
+    if let Some(no) = refused(&headers, &on, &phone) {
+        return no;
+    }
+    if let Some(d) = req.device.as_deref() {
+        if d != "auto" && d != "cpu" {
+            return (StatusCode::BAD_REQUEST, Json(json!({"error": "device is auto or cpu"})));
+        }
+    }
+    edit_settings(|s| {
+        if let Some(v) = req.on {
+            s.bot_voices = Some(v);
+        }
+        if let Some(v) = req.live {
+            s.bot_voices_live = v;
+        }
+        if let Some(d) = &req.device {
+            s.bot_voices_device = (d == "cpu").then(|| "cpu".to_string());
+        }
+    });
+    if req.live == Some(true) && !model_here() {
+        fetch_model();
+    }
+    if req.device.is_some() || req.live.is_some() {
+        with_run(|r| {
+            r.failed = None;
+            if req.device.as_deref() == Some("auto") {
+                r.no_card = false;
+            }
+        });
+    }
+    (StatusCode::OK, Json(tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}))))
+}
+
+#[derive(Deserialize)]
+struct WhatReq {
+    /// "pack" or "model"
+    what: String,
+}
+
+/// Downloads the pack (again, after one that failed) or the model
+async fn api_download(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json<WhatReq>) -> Answer {
+    if let Some(no) = refused(&headers, &on, &phone) {
+        return no;
+    }
+    match req.what.as_str() {
+        "pack" if pack::offered() => fetch_pack_in_background(),
+        "model" => fetch_model(),
+        _ => return (StatusCode::BAD_REQUEST, Json(json!({"error": "what is pack or model"}))),
+    }
+    (StatusCode::OK, Json(tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}))))
+}
+
+/// Deletes the model (live lines go off); the pack stays
+async fn api_remove(headers: HeaderMap, on: Computer, phone: Phone) -> Answer {
+    if let Some(no) = refused(&headers, &on, &phone) {
+        return no;
+    }
+    let _ = tokio::task::spawn_blocking(remove_model).await;
+    (StatusCode::OK, Json(tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}))))
+}
+
+pub fn routes() -> Router<Shared> {
+    Router::new()
+        .route("/api/botvoice", get(api_status))
+        .route("/api/botvoice/set", post(api_set))
+        .route("/api/botvoice/download", post(api_download))
+        .route("/api/botvoice/remove", post(api_remove))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_model_is_pinned() {
+        for f in FILES {
+            assert!(f.sha256.len() == 64 && f.sha256.chars().all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()), "{}", f.file);
+            // (a revision, never a branch: the file can't change under its checksum)
+            let rest = f.url.strip_prefix("https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/").expect("the pinned GGUF repo");
+            let (rev, file) = rest.split_once('/').unwrap();
+            assert!(rev.len() == 40 && rev.chars().all(|c| c.is_ascii_hexdigit()), "{}", f.url);
+            assert_eq!(file, f.file);
+            assert!(f.file.ends_with(".gguf") && f.bytes > 100_000_000);
+        }
+        assert!(TALKER.file.contains("customvoice"), "live lines need the CustomVoice talker");
+        assert!(model_bytes() < 5 * 1024 * 1024 * 1024, "the download's own cap");
+    }
+
+    #[test]
+    fn measurements_are_kept_by_place() {
+        assert_eq!(place_key(Some("gpu: NVIDIA GeForce RTX 2080 Ti, 9000 MB free")), "gpu");
+        assert_eq!(place_key(Some("cpu")), "cpu");
+        assert_eq!(place_key(None), "cpu");
+    }
+}

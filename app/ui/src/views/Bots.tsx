@@ -10,6 +10,7 @@ import { SeeAlso } from "../crossLinks";
 import { BotCommands } from "./BotCommands";
 import { BotSprays } from "./BotSprays";
 import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
+import { BotVoices } from "./BotVoices";
 import { OrderAsk } from "./OrderFiles";
 import { PlayVoice } from "./PlayVoice";
 import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
@@ -71,6 +72,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
           <PlayVoice />
           <OrderAsk />
           <SmarterChat />
+          <BotVoices />
           {data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}
           <BotCommands folded />
         </div>

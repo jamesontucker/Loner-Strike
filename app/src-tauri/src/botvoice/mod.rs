@@ -10,6 +10,9 @@
 //!
 //! A bot's voice never changes when the pack grows: only bots without a line get a new voice.
 
+pub mod live;
+pub mod pack;
+
 use std::collections::HashMap;
 use std::fs;
 use std::io::Write;
