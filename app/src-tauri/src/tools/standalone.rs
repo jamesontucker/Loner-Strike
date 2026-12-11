@@ -478,6 +478,21 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
                 write(&sg.join(super::studio::texts::dictionary_rel(&name)), d.as_bytes())?;
                 plan.languages = g.translations.iter().filter(|(_, m)| m.values().any(|t| !t.trim().is_empty())).map(|(c, _)| c.clone()).collect();
             }
+            // the maps it's made for
+            let marks: Vec<String> = g.markers.iter().filter(|m| m.min > 0).map(|m| m.label.clone()).collect();
+            if !marks.is_empty() {
+                plan.notes.push(format!("It needs these markers in the map: {}. Loner-Strike's map editor places them; maps made for the mode have them.", marks.join(", ")));
+            }
+            let saved = super::requirements::load(src.graphs, &name);
+            let mut maps: Vec<String> = Vec::new();
+            for m in std::iter::once(saved.default_map.clone()).chain(saved.maps.iter().cloned()).filter(|m| !m.is_empty()) {
+                if !maps.contains(&m) {
+                    maps.push(m);
+                }
+            }
+            if !maps.is_empty() {
+                plan.notes.push(format!("Made for the maps {} (not in this export: the server needs them).", maps.join(", ")));
+            }
             // bots
             let mn = super::requirements::mode_needs(&g);
             if mn["modeVer"].as_u64().unwrap_or(0) > 0 {
@@ -727,7 +742,7 @@ fn readme(plan: &Plan, game: &str) -> String {
         s.push_str(&format!("- {level}: {}. {}{}\r\n", n.what, n.why, n.url.as_ref().map(|u| format!(" ({u})")).unwrap_or_default()));
     }
     s.push_str(&format!(
-        "\r\nINSTALL\r\nStop the server first.\r\n\r\nLinux: copy this folder to the server and run\r\n    ./install.sh /path/to/server/{game}\r\nWindows: double-click install.bat and pick the server's {game} folder, or run\r\n    install.bat \"C:\\path\\to\\server\\{game}\"\r\n\r\nBy hand (either system):\r\n1. Copy everything inside the {game} folder of this export into the server's {game} folder.\r\n2. For each file inside merge\\{game}: if the server doesn't have it, copy it. If it does, open both: add the lines\r\n   from the one starting \"; >>> from {}\" to \"; <<< end {}\" at the end of the server's file (replace an older copy of that part),\r\n   and in plugins-lonerstrike.ini add only the lines it doesn't have yet.\r\n3. Start the server. Its console says \"[{}] Everything it needs is here.\" or what's missing (also in addons/amxmodx/logs).\r\n",
+        "\r\nINSTALL\r\nStop the server first.\r\n\r\nLinux: copy this folder to the server and run\r\n    ./install.sh /path/to/server/{game}\r\nWindows: double-click install.bat and pick the server's {game} folder, or run\r\n    install.bat \"C:\\path\\to\\server\\{game}\"\r\n\r\nBy hand (either system):\r\n1. Copy everything inside the {game} folder of this export into the server's {game} folder.\r\n2. For each file inside merge/{game}: if the server doesn't have it, copy it. If it does, open both: add the lines\r\n   from the one starting \"; >>> from {}\" to \"; <<< end {}\" at the end of the server's file (replace an older copy of that part),\r\n   and in plugins-lonerstrike.ini add only the lines it doesn't have yet.\r\n3. Start the server. Its console says \"[{}] Everything it needs is here.\" or what's missing (also in addons/amxmodx/logs).\r\n",
         block_id(&plan.name),
         block_id(&plan.name),
         helper_name(&plan.name)
@@ -737,7 +752,7 @@ fn readme(plan: &Plan, game: &str) -> String {
         "mode" => {
             s.push_str(&format!("The mode runs on every map while its plugins are listed (addons/amxmodx/configs/plugins-lsx-{0}.ini). Its settings are in addons/amxmodx/configs/lsx/{0}.cfg, run as each map starts.\r\nTo stop it, delete plugins-lsx-{0}.ini (cvars it set stay until the server restarts).\r\n", plan.name));
             if !plan.languages.is_empty() {
-                s.push_str(&format!("Its text is in English and {} (addons/amxmodx/data/lang/{}.txt): each player reads it in their game's language (setinfo lang, AMX Mod X's amx_client_languages 1).\r\n", plan.languages.join(", "), super::studio::gen::plugin_name(&plan.name)));
+                s.push_str(&format!("Its text is in English, {} (addons/amxmodx/data/lang/{}.txt): each player reads it in their game's language (setinfo lang, AMX Mod X's amx_client_languages 1).\r\n", plan.languages.iter().map(|c| super::studio::texts::lang_name(c)).collect::<Vec<_>>().join(", "), super::studio::gen::plugin_name(&plan.name)));
             }
         }
         "weapon" => s.push_str(&format!("Players buy it with say /weapons (or the console command lsw_buy {0}). Admins: lsw_give {0} [player], lsw_list.\r\nIts price, side and how it's given are in addons/amxmodx/configs/gamemodes/classic.weapons.ini.\r\n", plan.name)),

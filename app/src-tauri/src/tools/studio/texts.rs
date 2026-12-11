@@ -23,6 +23,18 @@ pub const LANGS: &[&str] = &[
     "tw", "jp", "ko",
 ];
 
+/// A language's English name, by its AMX Mod X code (for a README).
+pub fn lang_name(code: &str) -> &str {
+    match code {
+        "ru" => "Russian", "ua" => "Ukrainian", "pl" => "Polish", "de" => "German", "es" => "Spanish", "bp" => "Portuguese (Brazil)", "tr" => "Turkish", "lv" => "Latvian",
+        "cn" => "Simplified Chinese", "ro" => "Romanian", "bg" => "Bulgarian", "sr" => "Serbian", "hr" => "Croatian", "cz" => "Czech", "sk" => "Slovak", "hu" => "Hungarian",
+        "lt" => "Lithuanian", "fr" => "French", "it" => "Italian", "pt" => "Portuguese (Portugal)", "kz" => "Kazakh", "az" => "Azerbaijani", "uz" => "Uzbek", "vi" => "Vietnamese",
+        "id" => "Indonesian", "mn" => "Mongolian", "gr" => "Greek", "nl" => "Dutch", "sv" => "Swedish", "fi" => "Finnish", "et" => "Estonian", "be" => "Belarusian",
+        "tl" => "Filipino", "ms" => "Malay", "tw" => "Traditional Chinese", "jp" => "Japanese", "ko" => "Korean",
+        other => other,
+    }
+}
+
 /// The node settings that are player-facing text, with the most characters each takes (as
 /// nodes.json has them). Mirrored by the Studio page (translatable.ts; test below).
 pub const TRANSLATABLE: &[(&str, &[(&str, usize)])] = &[
@@ -293,6 +305,11 @@ mod tests {
     }
 
     /// The languages are the Server language list's (gamemodes.sma), without English.
+    #[test]
+    fn every_language_has_a_name() {
+        assert!(LANGS.iter().all(|c| lang_name(c) != *c));
+    }
+
     #[test]
     fn langs_match_the_game_mode_menu() {
         let sma = include_str!("../../../../../plugins/scripting/gamemodes.sma");
