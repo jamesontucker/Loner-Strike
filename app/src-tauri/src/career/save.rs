@@ -478,6 +478,32 @@ mod tests {
         assert_eq!(back.nights[0].so_far.as_ref().unwrap().kills[0].t, 94.3f32);
     }
 
+    /// Careers saved by an older version (the integration's old-career check: a c8 app's careers
+    /// folder) load here from career.json itself, never an older copy, show their whole view, and
+    /// save and read back the same: `LS_OLD_CAREERS=<careers folder> cargo test old_careers_load
+    /// -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn old_careers_load() {
+        let root = PathBuf::from(std::env::var("LS_OLD_CAREERS").expect("LS_OLD_CAREERS"));
+        let mut n = 0;
+        for e in std::fs::read_dir(&root).expect("the careers folder").flatten().filter(|e| e.path().join("career.json").is_file()) {
+            let d = e.path();
+            let (c, copy) = load_from(&d).unwrap_or_else(|| panic!("{}: doesn't load", d.display()));
+            assert_eq!(copy, None, "{}: loaded an older copy, not career.json", d.display());
+            assert!(c.version >= 1 && c.version <= VERSION, "{}: version {}", d.display(), c.version);
+            let v = super::super::view(&c, None);
+            assert_eq!(v["career"]["id"].as_str(), Some(c.id.as_str()));
+            // (what this version added reads as an older save's: spring 2004, normal seasons)
+            assert_eq!((v["length"]["startYear"].as_u64(), v["length"]["length"].as_str()), (Some(2004), Some("normal")), "{}", d.display());
+            let back = from_text(&to_text(&c).unwrap()).expect("reads back");
+            assert_eq!(back, c, "{}: not the same after a save here", d.display());
+            println!("old career {}: {} ({}), week {} {} {}, {} nights done, fund {}", c.id, c.clan.name, c.game, c.week, c.season, c.year, c.nights.iter().filter(|n| n.state == "done").count(), c.fund);
+            n += 1;
+        }
+        assert!(n > 0, "no careers in {}", root.display());
+    }
+
     #[test]
     fn a_career_as_one_file_and_back() {
         let dir = std::env::temp_dir().join(format!("ls-career-export-{}", std::process::id()));
