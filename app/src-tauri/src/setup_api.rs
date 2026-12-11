@@ -371,6 +371,223 @@ mod tests {
         (r, log.into_inner())
     }
 
+    /// A Linux server's machine part with a put-back, as it happened: `keep` Some(kept) or None (fails);
+    /// the part and the final step ok or not; the put-back there ok or not
+    fn machine(keep: Option<bool>, part_ok: bool, final_ok: bool, back_ok: bool) -> (Result<(), String>, Vec<&'static str>) {
+        let log = std::cell::RefCell::new(Vec::new());
+        let say = |w: &'static str| log.borrow_mut().push(w);
+        let r = super::machine_with_put_back(&super::MachineSteps {
+            begin_here: &|| {
+                say("mark here");
+                Ok(())
+            },
+            keep: &|| {
+                say("keep there");
+                keep.ok_or_else(|| "no space".to_string())
+            },
+            part: &|| {
+                say("part");
+                if part_ok { Ok(()) } else { Err("the connection dropped".into()) }
+            },
+            finalize: &|| {
+                say("final");
+                if final_ok { Ok(()) } else { Err("no answer".into()) }
+            },
+            put_back: &|| {
+                say("put back there");
+                if back_ok { Ok(()) } else { Err("no answer".into()) }
+            },
+            end_here: &|| say("end here"),
+            undo_here: &|| {
+                say("put back here");
+                Ok(())
+            },
+        });
+        (r, log.into_inner())
+    }
+
+    /// 2.0: a Linux server's update is whole on its machine and here, or put back on both
+    #[test]
+    fn a_machine_part_goes_in_whole_or_is_put_back_on_both_sides() {
+        let (r, did) = machine(Some(true), true, true, true);
+        assert!(r.is_ok());
+        assert_eq!(did, ["mark here", "keep there", "part", "final", "end here"]);
+        // the part fails: put back there, then here; offered again
+        let (r, did) = machine(Some(true), false, true, true);
+        assert!(r.as_ref().unwrap_err().contains("put back as it was there and here") && r.unwrap_err().contains("the connection dropped"));
+        assert_eq!(did, ["mark here", "keep there", "part", "put back there", "put back here"]);
+        // the final step can't be done (twice): never left to be put back at a later start alone
+        let (r, did) = machine(Some(true), true, false, true);
+        assert!(r.is_err());
+        assert_eq!(did, ["mark here", "keep there", "part", "final", "final", "put back there", "put back here"]);
+        // the machine doesn't answer for the put-back: it puts it back before its next start
+        let (r, did) = machine(Some(true), false, true, false);
+        assert!(r.unwrap_err().contains("before the server starts again"));
+        assert_eq!(did, ["mark here", "keep there", "part", "put back there", "put back here"]);
+        // no copy could be kept: nothing changed there, this copy goes back, no part
+        let (r, did) = machine(None, true, true, true);
+        assert_eq!(r, Err("no space".into()));
+        assert_eq!(did, ["mark here", "keep there", "put back here"]);
+        // a machine without the game's limits: as before 2.0
+        let (r, did) = machine(Some(false), false, true, true);
+        assert_eq!(r, Err("the connection dropped".into()));
+        assert_eq!(did, ["mark here", "keep there", "end here", "part"]);
+    }
+
+    /// On a real machine (a bench, never someone's server): LS_BENCH_HOST, LS_BENCH_USER, LS_BENCH_KEY
+    /// (LS_BENCH_PORT), and a server's folder there at loner-strike/servers/ls-putback-bench (a copy
+    /// of a CS 1.6 server). Its unit is written as the app writes it. Then an update is (1) broken
+    /// part way: put back there and here, the server starts as it was; (2) cut off with the app
+    /// "closed": the unit puts it back at the next start, settling puts this copy back; (3) whole:
+    /// it stays. Each time the machine's files and this copy's are compared.
+    /// `cargo test put_back_on_a_real_machine -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn put_back_on_a_real_machine() {
+        use crate::remote::{self, RemoteInfo};
+        use crate::updateswap as us;
+        let env = |k: &str| std::env::var(k).unwrap_or_default();
+        let mut r = RemoteInfo { host: env("LS_BENCH_HOST"), user: env("LS_BENCH_USER"), key: env("LS_BENCH_KEY").into(), ssh_port: env("LS_BENCH_PORT").parse().unwrap_or(22), host_key: None };
+        let (fingerprint, _, _) = remote::probe(&r).unwrap();
+        r.host_key = Some(fingerprint);
+        let id = "ls-putback-bench";
+        let srv = remote::server_dir(id);
+        let out = |cmd: &str| remote::exec(&r, cmd).unwrap().1.trim().to_string();
+        assert_eq!(out(&format!("[ -x {srv}/hlds_linux ] && echo yes")), "yes", "the bench's server folder");
+        assert!(crate::gamelimits::of(&r).unwrap().is_some(), "this machine runs the app's work with the game's limits");
+        // its unit as the app writes it (unit 12: the put-back before any start)
+        let args: Vec<String> = ["-game", "cstrike", "-port", "27993", "+ip", "127.0.0.1", "+sv_lan", "1", "+maxplayers", "8", "+map", "de_dust2"].iter().map(|s| s.to_string()).collect();
+        let code = remote::exec_script(&r, &remote::service_sh(id, "cstrike", &args, ""), |_| {}).unwrap();
+        assert_eq!(code, 0, "unit written");
+        assert!(remote::service_current(&r, id).unwrap());
+        let answers = || {
+            for _ in 0..20 {
+                std::thread::sleep(std::time::Duration::from_secs(3));
+                let a = out("python3 -IS -c 'import socket\ns=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.settimeout(2)\ntry:\n s.sendto(b\"\\xff\\xff\\xff\\xffTSource Engine Query\\x00\",(\"127.0.0.1\",27993));d=s.recv(4096)\n if d[4:5]==b\"A\": s.sendto(b\"\\xff\\xff\\xff\\xffTSource Engine Query\\x00\"+d[5:9],(\"127.0.0.1\",27993));d=s.recv(4096)\n print(\"UP\" if d[4:5]==b\"I\" else \"NO\")\nexcept Exception: print(\"NO\")'");
+                if a == "UP" {
+                    return true;
+                }
+            }
+            false
+        };
+        // (one an earlier, cut-off run of this left there: put back first, as its unit would)
+        remote::update_put_back(&r, id).unwrap();
+        let _ = remote::systemctl(&r, id, "stop");
+        // the files the update changes, as the machine has them now (this computer's copy)
+        const FILES: &[&str] = &["cstrike/motd.txt", "cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/server.cfg"];
+        const ADDED: &str = "cstrike/addons/amxmodx/configs/ls-putback-added.ini";
+        let local = std::env::temp_dir().join(format!("ls-putback-real-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&local);
+        let mut old = vec![];
+        for f in FILES {
+            let b = remote::read_file_opt(&r, &format!("{srv}/{f}")).unwrap().unwrap_or_default();
+            let p = local.join(f);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(&p, &b).unwrap();
+            old.push(b);
+        }
+        let machine_is = |new: bool| -> bool {
+            FILES.iter().zip(&old).all(|(f, o)| {
+                let now = remote::read_file_opt(&r, &format!("{srv}/{f}")).unwrap().unwrap_or_default();
+                // (an upload writes text files with Linux line ends: compared without CRs)
+                let lf = |b: &[u8]| b.iter().copied().filter(|c| *c != b'\r').collect::<Vec<u8>>();
+                if new { lf(&now) == lf(&[o.as_slice(), b"\n// ls-putback-bench\n"].concat()) } else { now == *o }
+            }) && remote::read_file_opt(&r, &format!("{srv}/{ADDED}")).unwrap().is_some() == new
+        };
+        let local_is = |new: bool| -> bool {
+            FILES.iter().zip(&old).all(|(f, o)| {
+                let now = std::fs::read(local.join(f)).unwrap();
+                if new { now == [o.as_slice(), b"\n// ls-putback-bench\n"].concat() } else { now == *o }
+            }) && local.join(ADDED).exists() == new
+        };
+        // an update prepared here (each file with a line more, one file added) and swapped in here
+        let prepare = || -> Vec<us::Change> {
+            let before = us::stage(&local, "cstrike").unwrap();
+            for (f, o) in FILES.iter().zip(&old) {
+                std::fs::write(local.join(us::STAGE).join(f), [o.as_slice(), b"\n// ls-putback-bench\n"].concat()).unwrap();
+            }
+            std::fs::write(local.join(us::STAGE).join(ADDED), b"added\n").unwrap();
+            let c = us::changes(&local, &before).unwrap();
+            us::begin(&local, false).unwrap();
+            us::swap(&local, &c).unwrap();
+            assert!(local_is(true));
+            c
+        };
+        let send = || remote::upload_dir_with(&r, &local, &srv, &|rel| FILES.contains(&rel.to_string_lossy().replace('\\', "/").as_str()) || rel.to_string_lossy().replace('\\', "/") == ADDED, &|_, _| {}).map(|_| ());
+        let steps = |c: &[us::Change], part: &dyn Fn() -> Result<(), String>| {
+            let paths: Vec<String> = c.iter().map(|c| c.path.clone()).collect();
+            super::machine_with_put_back(&super::MachineSteps {
+                begin_here: &|| us::machine_begin(&local),
+                keep: &|| remote::update_keep(&r, id, "cstrike", &paths, false),
+                part,
+                finalize: &|| remote::update_final(&r, id),
+                put_back: &|| remote::update_put_back(&r, id),
+                end_here: &|| us::machine_end(&local),
+                undo_here: &|| us::machine_undo(&local),
+            })
+        };
+        let _ = remote::systemctl(&r, id, "stop");
+        assert!(machine_is(false));
+
+        // 1. broken part way: the files go up, then a piece through a link out of the server's
+        // folder is refused (the app's own check), so the machine's part fails
+        let c = prepare();
+        out(&format!("rm -rf {srv}/cstrike/ls-putback-out && ln -s /tmp {srv}/cstrike/ls-putback-out"));
+        let broken = steps(&c, &|| {
+            send()?;
+            assert!(machine_is(true), "the new files went up before it broke");
+            std::fs::create_dir_all(local.join("cstrike/ls-putback-out")).unwrap();
+            std::fs::write(local.join("cstrike/ls-putback-out/x.cfg"), b"x").unwrap();
+            let r2 = remote::upload_dir_with(&r, &local.join("cstrike"), &format!("{srv}/cstrike"), &|rel| rel.starts_with("ls-putback-out"), &|_, _| {}).map(|_| ());
+            let _ = std::fs::remove_dir_all(local.join("cstrike/ls-putback-out"));
+            r2
+        });
+        println!("1. broken: {broken:?}");
+        assert!(broken.as_ref().is_err_and(|e| e.contains("put back as it was there and here")), "{broken:?}");
+        assert!(machine_is(false), "1: the machine is as before");
+        assert!(local_is(false), "1: this copy is as before");
+        assert_eq!(out(&format!("ls -A {srv} | grep -c ls-update || true")), "0");
+        us::finish(&local);
+        remote::systemctl(&r, id, "start").unwrap();
+        assert!(answers(), "1: the server comes back up");
+        remote::systemctl(&r, id, "stop").unwrap();
+        out(&format!("rm -f {srv}/cstrike/ls-putback-out"));
+
+        // 2. the app "closes" in the middle of the machine's part (or the machine reboots): the
+        // unit puts it back before the next start, and settling here puts this copy back
+        let c = prepare();
+        let paths: Vec<String> = c.iter().map(|c| c.path.clone()).collect();
+        us::machine_begin(&local).unwrap();
+        assert!(remote::update_keep(&r, id, "cstrike", &paths, false).unwrap());
+        send().unwrap();
+        assert!(machine_is(true));
+        remote::systemctl(&r, id, "start").unwrap();
+        assert!(answers(), "2: the server starts");
+        assert!(machine_is(false), "2: put back by its unit before it started");
+        assert_eq!(us::settle(&local), Ok(Some(false)));
+        assert!(local_is(false), "2: this copy settled back too");
+        us::finish(&local);
+        remote::systemctl(&r, id, "stop").unwrap();
+
+        // 3. whole: it stays, through a restart
+        let c = prepare();
+        let whole = steps(&c, &|| send());
+        assert_eq!(whole, Ok(()));
+        assert!(machine_is(true) && local_is(true));
+        us::finish(&local);
+        remote::systemctl(&r, id, "start").unwrap();
+        assert!(answers(), "3: the server starts updated");
+        assert!(machine_is(true), "3: nothing put back");
+        remote::systemctl(&r, id, "stop").unwrap();
+        // (the bench's files as they were)
+        for (f, o) in FILES.iter().zip(&old) {
+            remote::write_in(&r, &format!("{srv}/{f}"), o).unwrap();
+        }
+        remote::remove_in(&r, &[format!("{srv}/{ADDED}")]).unwrap();
+        let _ = std::fs::remove_dir_all(&local);
+        println!("PUT-BACK PROOF PASSED");
+    }
+
     /// A server that was running runs again after, whether its update went in or not; one that was
     /// stopped stays stopped; and the last Start or Stop pressed meanwhile counts
     #[test]
@@ -824,7 +1041,75 @@ fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &
     // a new bot brain: noted before the copy here changes, so if the machine doesn't follow, the
     // plugins for it aren't sent there and the update is offered again
     if brain { crate::servers::hold_engine_update_for(e, swap)? } else { swap()? }
-    machine_part(res, e, brain)
+    let r = e.remote.as_ref().expect("a Linux server");
+    let paths: Vec<String> = changes.iter().map(|c| c.path.clone()).collect();
+    machine_with_put_back(&MachineSteps {
+        begin_here: &|| updateswap::machine_begin(&e.dir),
+        keep: &|| crate::remote::update_keep(r, &e.id, &e.game, &paths, brain),
+        part: &|| machine_part(res, e, brain),
+        finalize: &|| crate::remote::update_final(r, &e.id),
+        put_back: &|| crate::remote::update_put_back(r, &e.id),
+        end_here: &|| updateswap::machine_end(&e.dir),
+        undo_here: &|| {
+            updateswap::machine_undo(&e.dir)?;
+            crate::servers::forget_uploaded(e, &crate::remote::keep_paths(&e.game, &paths, brain));
+            Ok(())
+        },
+    })
+}
+
+/// A Linux server's machine part, made whole or not at all (remote::UPDATE_KEEP): its machine keeps
+/// a copy of what it changes first, and the copy here is noted as waiting for it; then the part, and
+/// its machine's copy goes (the one step that makes it final). If any of it fails, the machine puts
+/// its copy back (now, or at its next start if it can't be reached) and the copy here is put back
+/// too, so both are as before the update and it's offered again.
+struct MachineSteps<'a> {
+    begin_here: &'a dyn Fn() -> Result<(), String>,
+    /// Ok(false): the machine can't keep one (no limits there): the part goes as before 2.0
+    keep: &'a dyn Fn() -> Result<bool, String>,
+    part: &'a dyn Fn() -> Result<(), String>,
+    finalize: &'a dyn Fn() -> Result<(), String>,
+    put_back: &'a dyn Fn() -> Result<(), String>,
+    end_here: &'a dyn Fn(),
+    undo_here: &'a dyn Fn() -> Result<(), String>,
+}
+
+fn machine_with_put_back(s: &MachineSteps) -> Result<(), String> {
+    (s.begin_here)()?;
+    let kept = match (s.keep)() {
+        Ok(k) => k,
+        Err(why) => {
+            // (nothing changed on the machine: the copy here goes back to it)
+            return Err(match (s.undo_here)() {
+                Ok(()) => why,
+                Err(here) => format!("{why} {here}"),
+            });
+        }
+    };
+    if !kept {
+        (s.end_here)();
+        return (s.part)();
+    }
+    // (made final: tried twice, as an update put back for a dropped connection would be a shame)
+    let done = (s.part)().and_then(|_| (s.finalize)().or_else(|_| (s.finalize)()));
+    match done {
+        Ok(()) => {
+            (s.end_here)();
+            Ok(())
+        }
+        Err(why) => {
+            let there = (s.put_back)();
+            let here = (s.undo_here)();
+            let mut msg = match there {
+                Ok(()) => crate::i18n::Msg::new("setupApi.updatePutBackMachine", "The update didn't go in on the server's machine, so it was put back as it was there and here. It's offered again. {{reason}}").arg("reason", &why).en(),
+                Err(_) => crate::i18n::Msg::new("setupApi.updatePutBackAtStart", "The update didn't go in on the server's machine. It's put back as it was before the server starts again (the machine didn't answer now), and here already. It's offered again. {{reason}}").arg("reason", &why).en(),
+            };
+            if let Err(h) = here {
+                msg = format!("{msg} {h}");
+            }
+            Err(msg)
+        }
+    }
 }
 
 /// A Linux server's update on its machine, as in 1.1: with a new bot brain the machine's own setup

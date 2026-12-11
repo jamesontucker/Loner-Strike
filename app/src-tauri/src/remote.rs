@@ -47,6 +47,89 @@ impl RemoteInfo {
     }
 }
 
+/// A Linux server's update that may be put back (2.0, no root code): before its machine's part,
+/// what it changes there is kept in the server's own folder (`.ls-update/keep.tar`, the paths that
+/// weren't there in `absent`), in the game's sandbox. Until the app makes the update final
+/// (update_final), the game's unit puts it back before any start (PUT_BACK_SH in its
+/// ExecStartPre), so a cut-off update, a closed app or a reboot never starts the server half
+/// updated; the app puts it back at once when the machine's part fails. All of it runs as the game,
+/// in its sandbox: a hacked game could change the kept copy, but nothing it couldn't change anyway.
+/// Answers by exit code (and a fixed word) only.
+pub const UPDATE_KEEP: &str = ".ls-update";
+
+/// Puts a kept update back, in a server's folder (the unit's ExecStartPre and update_put_back):
+/// every kept file as it was, the ones that weren't there removed, then the copy goes. No `$`, `%`
+/// or `'` (it sits in a unit file, quoted). A copy still being made (no keep.tar) goes too: the
+/// machine's part never began.
+pub const PUT_BACK_SH: &str = "if [ -f .ls-update/keep.tar ]; then tar -xpf .ls-update/keep.tar --no-same-owner && { [ ! -s .ls-update/absent ] || xargs -0 rm -rf -- < .ls-update/absent; } && rm -rf .ls-update; else rm -rf .ls-update .ls-update.new; fi";
+
+/// The paths an update keeps: `changes` (the app's own list, relative to the server's folder;
+/// anything absolute or with `..` left out), and with a new bot brain what the machine's own setup
+/// replaces too (the game's addons/, dlls/ and liblist.gam; the engine's files: keep_sh)
+pub fn keep_paths(game: &str, changes: &[String], brain: bool) -> Vec<String> {
+    let mut v: Vec<String> = changes.iter().filter(|p| !p.is_empty() && !p.starts_with('/') && !p.split('/').any(|c| c.is_empty() || c == "." || c == "..")).cloned().collect();
+    if brain {
+        for x in ["addons", "dlls", "liblist.gam"] {
+            v.push(format!("{game}/{x}"));
+        }
+    }
+    v.sort();
+    v.dedup();
+    v
+}
+
+/// The command that keeps them, in the server's folder (run in the game's sandbox: exec_in)
+pub fn keep_sh(id: &str, paths: &[String], brain: bool) -> String {
+    let mut out = format!(
+        "set -e\ncd \"$HOME\"/{dir}\nrm -rf .ls-update.new .ls-update\nmkdir .ls-update.new\n: > .ls-update.new/list\n: > .ls-update.new/absent\nls_keep() {{ if [ -e \"$1\" ] || [ -L \"$1\" ]; then printf '%s\\0' \"$1\" >> .ls-update.new/list; else printf '%s\\0' \"$1\" >> .ls-update.new/absent; fi; }}\n",
+        dir = shell_quote(&server_dir(id))
+    );
+    for p in paths {
+        out.push_str(&format!("ls_keep {}\n", shell_quote(p)));
+    }
+    if brain {
+        // (the engine: every file beside the game folders)
+        out.push_str("find . -maxdepth 1 \\( -type f -o -type l \\) ! -name '.*' -print0 >> .ls-update.new/list\n");
+    }
+    // (a dot now and then: a big addons folder takes a while, and the connection waits for output)
+    // (GNU tar's options before the names: an --exclude after them would be refused)
+    out.push_str("tar -cf .ls-update.new/keep.tar --exclude='*/logs/*' --exclude='*.log' --checkpoint=2000 --checkpoint-action=dot --null -T .ls-update.new/list\nmv .ls-update.new .ls-update\necho\necho LS-KEPT\n");
+    out
+}
+
+/// Keeps what an update changes on its machine (see UPDATE_KEEP). Ok(false): this machine runs the
+/// app's work without the game's limits (an old systemd, no sudo): nothing kept, the update goes on
+/// as before 2.0.
+pub fn update_keep(r: &RemoteInfo, id: &str, game: &str, changes: &[String], brain: bool) -> Result<bool, String> {
+    if crate::gamelimits::of(r)?.is_none() {
+        return Ok(false);
+    }
+    let (code, out) = exec_in(r, &keep_sh(id, &keep_paths(game, changes, brain), brain))?;
+    if code != 0 || !out.contains("LS-KEPT") {
+        let why = out.lines().map(str::trim).filter(|l| !l.is_empty() && !l.chars().all(|c| c == '.')).last().unwrap_or("").to_string();
+        return Err(problem(&out).unwrap_or_else(|| crate::i18n::Msg::new("remote.updateNotKept", "Couldn't keep a copy of what the update changes on the server, so nothing was changed ({{reason}}). Free some space on it, then try again.").arg("reason", &why).en()));
+    }
+    Ok(true)
+}
+
+/// The update went in on its machine: the kept copy goes, so nothing puts it back any more
+pub fn update_final(r: &RemoteInfo, id: &str) -> Result<(), String> {
+    let (code, out) = exec_in(r, &format!("cd \"$HOME\"/{} && rm -rf {UPDATE_KEEP}", shell_quote(&server_dir(id))))?;
+    if code != 0 {
+        return Err(out.trim().to_string());
+    }
+    Ok(())
+}
+
+/// Puts a kept update back now (as the unit would at the next start)
+pub fn update_put_back(r: &RemoteInfo, id: &str) -> Result<(), String> {
+    let (code, out) = exec_in(r, &format!("cd \"$HOME\"/{} && {PUT_BACK_SH}", shell_quote(&server_dir(id))))?;
+    if code != 0 {
+        return Err(out.lines().map(str::trim).find(|l| !l.is_empty()).unwrap_or("").to_string());
+    }
+    Ok(())
+}
+
 /// A server's folder on the machine (relative to the user's home).
 pub fn server_dir(id: &str) -> String {
     format!("loner-strike/servers/{id}")
@@ -1382,6 +1465,9 @@ Environment=LD_LIBRARY_PATH=$SRV
 # put back from the machine's copy before every start, whoever starts it (the app, lsctl, a
 # restart after a crash), if anything replaced it ($$: systemd's own escape for a shell variable)
 ExecStartPre=-/bin/sh -c 'f="$HOME/loner-strike/bin/hamsandwich_fixed_i386.so"; m="$SRV/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so"; if [ -f "\$\$f" ] && [ -f "\$\$m" ] && ! cmp -s "\$\$f" "\$\$m"; then cp "\$\$f" "\$\$m.new" && mv -f "\$\$m.new" "\$\$m"; fi'
+# an update that didn't go in whole is put back first (UPDATE_KEEP, PUT_BACK_SH: in the game's
+# sandbox, in the server's folder only); one that can't be put back keeps the server stopped
+ExecStartPre=/bin/sh -c 'cd $SRV && {put_back}'
 ExecStartPre=-/usr/local/bin/lscrashinfo start $SRV {game} {unit}
 ExecStopPost=-/usr/local/bin/lscrashinfo stop $SRV {game} {unit}
 {list_line}{reunion_line}ExecStart=$SRV/hlds_linux {args}
@@ -1674,6 +1760,7 @@ echo "@@STEP ready"
 "#,
         sandbox = SANDBOX,
         sandbox_paths = SANDBOX_PATHS,
+        put_back = PUT_BACK_SH,
         rev = SERVICE_REV,
         ham_sha = HAM_LINUX_SHA
     )
@@ -1681,7 +1768,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 11";
+pub const SERVICE_REV: &str = "loner-strike unit 12";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -2304,6 +2391,61 @@ mod tests {
 
     /// What goes in a server's unit is the app's own and the machine's names, never read from the
     /// server's folder
+    #[test]
+    fn an_update_kept_on_the_machine_is_put_back_before_any_start() {
+        let svc = service_sh_for("x", "cstrike", &["-game".to_string(), "cstrike".to_string()], "", false);
+        let from = svc.find("sudo tee /etc/systemd/system/lonerstrike-x.service").unwrap();
+        let unit = &svc[from..from + svc[from..].find("\nEOF\n").unwrap()];
+        // before anything else starts, in the unit's own sandbox (no + or ! prefix), and a put-back
+        // that fails stops the start (no -)
+        let line = format!("ExecStartPre=/bin/sh -c 'cd $SRV && {PUT_BACK_SH}'");
+        assert!(unit.contains(&line), "{unit}");
+        assert!(unit.find(&line).unwrap() < unit.find("ExecStartPre=-/usr/local/bin/lscrashinfo").unwrap());
+        assert!(!PUT_BACK_SH.contains(['$', '%', '\'', '`', '"']) && SERVICE_REV == "loner-strike unit 12");
+        // the paths kept: the app's own, never absolute or with ..
+        let p = keep_paths("cstrike", &["cstrike/motd.txt".into(), "/etc/passwd".into(), "cstrike/../../x".into(), "a//b".into(), "swds.dll".into(), "cstrike/motd.txt".into()], false);
+        assert_eq!(p, ["cstrike/motd.txt", "swds.dll"]);
+        let b = keep_paths("czero", &[], true);
+        assert_eq!(b, ["czero/addons", "czero/dlls", "czero/liblist.gam"]);
+        // the command: each path quoted, in the server's folder, whole or not at all (renamed last)
+        let sh = keep_sh("x", &["cstrike/it's $(id).cfg".into()], true);
+        assert!(sh.starts_with("set -e\ncd \"$HOME\"/'loner-strike/servers/x'\n") && sh.contains("ls_keep 'cstrike/it'\\''s $(id).cfg'\n"), "{sh}");
+        assert!(sh.contains("find . -maxdepth 1") && sh.find("-cf .ls-update.new/keep.tar").unwrap() < sh.find("mv .ls-update.new .ls-update").unwrap() && sh.trim_end().ends_with("LS-KEPT"));
+        assert!(!keep_sh("x", &[], false).contains("find ."));
+    }
+
+    /// The put-back itself, in a shell here: kept files back, new ones gone, the copy gone; a copy
+    /// still being made (no keep.tar) just goes
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_put_back_puts_it_back() {
+        let d = std::env::temp_dir().join(format!("ls-putback-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("cstrike/addons")).unwrap();
+        std::fs::write(d.join("cstrike/motd.txt"), "old motd").unwrap();
+        std::fs::write(d.join("cstrike/addons/a.amxx"), "old plugin").unwrap();
+        let home = d.to_string_lossy().to_string();
+        let run = |sh: &str| std::process::Command::new("/bin/bash").arg("-c").arg(sh).env("HOME", &home).output().unwrap();
+        // (the server's folder is $HOME/loner-strike/servers/x: here, a link to d)
+        std::fs::create_dir_all(d.join("loner-strike/servers")).unwrap();
+        std::os::unix::fs::symlink(&d, d.join("loner-strike/servers/x")).unwrap();
+        let o = run(&keep_sh("x", &keep_paths("cstrike", &["cstrike/motd.txt".into(), "cstrike/addons/new.amxx".into(), "cstrike/addons/a.amxx".into()], false), false));
+        assert!(o.status.success() && String::from_utf8_lossy(&o.stdout).contains("LS-KEPT"), "{o:?}");
+        // the update changes, adds, and stops part way
+        std::fs::write(d.join("cstrike/motd.txt"), "new motd").unwrap();
+        std::fs::write(d.join("cstrike/addons/new.amxx"), "new plugin").unwrap();
+        std::fs::write(d.join("cstrike/addons/a.amxx"), "half").unwrap();
+        let o = run(&format!("cd \"$HOME\"/loner-strike/servers/x && {PUT_BACK_SH}"));
+        assert!(o.status.success(), "{o:?}");
+        assert_eq!(std::fs::read_to_string(d.join("cstrike/motd.txt")).unwrap(), "old motd");
+        assert_eq!(std::fs::read_to_string(d.join("cstrike/addons/a.amxx")).unwrap(), "old plugin");
+        assert!(!d.join("cstrike/addons/new.amxx").exists() && !d.join(UPDATE_KEEP).exists());
+        // nothing kept: nothing done (a server never updated starts as it is)
+        let o = run(&format!("cd \"$HOME\"/loner-strike/servers/x && {PUT_BACK_SH}"));
+        assert!(o.status.success() && std::fs::read_to_string(d.join("cstrike/motd.txt")).unwrap() == "old motd");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     fn nothing_from_a_servers_folder_reaches_its_unit() {
         for own in [false, true] {
