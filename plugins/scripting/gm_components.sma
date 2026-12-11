@@ -8530,6 +8530,25 @@ stock bool:w3_spread_spot(Float:out[3])
 }
 
 /* drops a player in over a spot (0 0 0: a spread-out landing spot); false if there's no sky over it */
+/* a spot put onto the ground below or just above it (within 250 up and 500 down; else left as it was) */
+stock w3_to_ground(Float:p[3])
+{
+	new Float:a[3], Float:b[3], Float:hit[3];
+	vcopy(p, a);
+	a[2] += 250.0;
+	vcopy(p, b);
+	b[2] -= 500.0;
+	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_POINT, 0, 0);
+	if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
+		return;
+	new Float:frac;
+	get_tr2(0, TR_flFraction, frac);
+	if (frac >= 1.0)
+		return;
+	get_tr2(0, TR_vecEndPos, hit);
+	p[2] = hit[2] + 1.0;
+}
+
 stock bool:w3_drop_in(id, const Float:spot[3], Float:height)
 {
 	if (!is_user_alive(id))
@@ -8552,6 +8571,9 @@ stock bool:w3_drop_in(id, const Float:spot[3], Float:height)
 			break;
 		land[0] += random_float(-160.0, 160.0);
 		land[1] += random_float(-160.0, 160.0);
+		/* (moved over sloping ground: onto the ground there - the same height was inside a hillside
+		   or in the air, and the sky check below then failed: no drop-in at all) */
+		w3_to_ground(land);
 	}
 	if (g_w3NDrop < sizeof g_w3DropSpots)
 	{

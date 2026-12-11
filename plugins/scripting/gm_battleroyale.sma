@@ -474,7 +474,7 @@ stock start_play()
 			high++;
 	}
 	log_amx("Battle Royale: fight starts, %d pairs within 100 u, %d more within 350 u; %d of %d armed (%d guns picked up in the loot-up, %d sent for one), %d below ground, %d high, %d on the surface", close, near, armed, alive, g_lootupGuns, g_gunGoals, below, high, alive - below - high);
-	/* (squads: how near other squads start the fight, and how far each planned bot is off its drop) */
+	/* (squads: how near other squads start the fight, and how many planned bots are within 1000 of their drop) */
 	new foes = 0, planned = 0, onDrop = 0;
 	for (new a = 1; a <= MaxClients; a++)
 	{
@@ -490,7 +490,7 @@ stock start_play()
 			planned++;
 			new Float:o[3];
 			pev(a, pev_origin, o);
-			if (get_distance_f(o, g_sqStop[st]) < 600.0)
+			if (get_distance_f(o, g_sqStop[st]) < 1000.0)
 				onDrop++;
 		}
 	}
@@ -1142,7 +1142,9 @@ stock loot_goal_on_landing(p)
 	/* (a bot meant for below ground heads straight down: there are guns down there too) */
 	if (!has_gun(p) && !((g_layer[p] == LAYER_BELOW || g_layer[p] == LAYER_HIGH) && g_lootTarget[p]))
 	{
-		new best = 0, Float:bd = 1600.0, Float:o[3];
+		/* (a squad on the map's plan loots round its drop: a gun 1600 off took it across the map, and
+		   its route then started from there) */
+		new best = 0, Float:bd = sq_stop(ls_squad_get(p), 0) >= 0 ? 800.0 : 1600.0, Float:o[3];
 		for (new e = ls_comp_find("ls_weapon_spawner"); e; e = ls_comp_find("ls_weapon_spawner", e))
 		{
 			if (ls_comp_state(e) != 0)
@@ -1237,9 +1239,23 @@ stock landing_spot(id, Float:out[3])
 	new Float:c[3], Float:r, closing;
 	ls_zone_next(0, c, r, closing);
 	g_lootTarget[id] = 0;
-	/* (a squad on the map's plan: its drop) */
+	/* (a squad on the map's plan: its drop - or, with no open sky over it (a roof, a tree, a spot
+	   placed indoors), the open landing spot nearest it: there was no drop-in at all, and the bot
+	   started the game wherever it spawned) */
 	if (is_user_bot(id) && sq_landing(id, out))
+	{
+		if (!open_above(out))
+		{
+			/* (the drop itself, else the open landing spot nearest it) */
+			new Float:o[3], st = sq_stop(ls_squad_get(id), 0);
+			o = g_sqStop[st];
+			if (open_above(o))
+				out = o;
+			else if (!nearest_landing(o, out, -1))
+				out = o;
+		}
 		return 1;
+	}
 	/* bots: a crate on their own layer that few others are headed to (crowding), landing on it
 	   if it's open to the sky, else at the nearest open landing spot to walk from */
 	if (is_user_bot(id) && g_trait[id] != TR_CAMPER && g_layer[id] >= 0)
@@ -1389,13 +1405,24 @@ stock br_drop_in(id)
 		g_dropSpots[g_ndropSpots][1] = land[1];
 		g_ndropSpots++;
 	}
-	ls_drop_in(id, land, get_pcvar_float(g_cDropHeight));
+	if (!ls_drop_in(id, land, get_pcvar_float(g_cDropHeight)) && is_user_bot(id) && sq_stop(ls_squad_get(id), 0) >= 0)
+		log_message("LS_PLAN squads no drop-in bot=%d at %.0f %.0f %.0f (no sky)", id, land[0], land[1], land[2]);
 }
 
 public ls_on_landed(id)
 {
 	if (g_phase == PH_DROP && is_user_alive(id))
+	{
+		/* (a squad on the map's plan: how near its drop it came down) */
+		new st = is_user_bot(id) ? sq_stop(ls_squad_get(id), 0) : -1;
+		if (st >= 0)
+		{
+			new Float:o[3];
+			pev(id, pev_origin, o);
+			log_message("LS_PLAN squads landed bot=%d off=%.0f", id, get_distance_f(o, g_sqStop[st]));
+		}
 		loot_goal_on_landing(id);
+	}
 }
 
 public ham_takedamage(victim, inflictor, attacker, Float:dmg, bits)
@@ -1933,6 +1960,20 @@ stock sq_landing(id, Float:out[3])
 	out[0] = g_sqStop[st][0] + random_float(-150.0, 150.0);
 	out[1] = g_sqStop[st][1] + random_float(-150.0, 150.0);
 	out[2] = g_sqStop[st][2];
+	/* (onto the ground there: the drop's own height 150 off on a slope was inside the hill or in the
+	   air, and the drop-in's sky check failed - the bot then started the game where it spawned) */
+	new Float:a[3], Float:b[3], Float:frac;
+	a = out;
+	a[2] += 250.0;
+	b = out;
+	b[2] -= 500.0;
+	engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0);
+	get_tr2(0, TR_flFraction, frac);
+	if (!get_tr2(0, TR_StartSolid) && frac < 1.0)
+	{
+		get_tr2(0, TR_vecEndPos, out);
+		out[2] += 1.0;
+	}
 	return 1;
 }
 
