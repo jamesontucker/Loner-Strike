@@ -97,9 +97,15 @@ Answers in the cvar `ls_plan_ev`; log lines start `LS_PLAN`. gm_tactics is chat 
 ## The plan trail (gm_trail)
 When a side's plan is picked, each person on it sees the way to their part drawn on the floor, for them only
 (TE_BEAMPOINTS dashes in the team's color sent MSG_ONE_UNRELIABLE, at most 18 a second, a post and a cross at the
-spot), and a chat line ("Plan: Split B, you: B apartments"; rotations and waits too). Hidden at the spot, dead, or
-past `gm_trail_until` seconds into the round (40); a change after that (a finish, switch, rotation, the bomb down)
-shows it again for 15 s.
+spot), and a chat line ("Plan: Split B, you: B apartments"; rotations and waits too). Shown until you get to your
+spot (then hidden till the plan or your part changes: a finish, switch, rotation, the bomb down shows it again till
+you're at the new spot), or you're dead. `gm_trail_until` (0 by default) caps it at that many seconds into the round.
+- Career: the app writes plans for the night when the map has a bot nav the game reads (its maps folders in the
+  game's order: Condition Zero plays nuke and train from cstrike/maps with Valve's navs in czero/maps) and two bomb
+  sites (the bomb zones, else the nav's BombsiteA/B/C names; spawns from spawn points, the nav's names or the buy
+  zones). Without them, the Match night page says "No tactic trail on this map: bots don't know it yet." with why
+  (GET /api/career/:id/trail), the journal keeps `noplans`, and gm_trail says the same line once in the game (a
+  Career night, two rounds with no plan for a person on the trail and none ever on the map).
 - The brain: `ls_plan trail <player> [person]` -> `ls_plan_trail` "<player> <ver> <state> <stop>/<stops> <wait>
   <value>|<plan>|<part>|<place>|<spot xyz>|<points xyz...>" (state go/wait/there/rotate or `none <why>`; wait
   u = till that many seconds into the round, s = seconds left, m = the team meets, g = a group's coming). The way
@@ -108,7 +114,8 @@ shows it again for 15 s.
 - Whose part: Career's position (`bot_ls_you_kind`, the person's group); otherwise the part a bot short of what it
   wants (their position's kind first), and no bot moved for it. A bot gets its own part; with `person`, what a
   person in its place would get (the bench check: `gm_trail_debug 1` asks for the first bot of each side so).
-- On or off: `gm_trail` (the Bots page, Career's Your role, the overlay's bar) and `/trail` per player (nvault
+- On or off: `gm_trail` (the Bots page, Career's Your role and Match night, the overlay's bar) and `/trail` or the
+  console's `trail` (a key: bind t trail) per player (nvault
   `gm_trail`). The newer counts: gm_trail's last change is kept with its time, and a /trail from before it gives way.
 - Log: `LS_PLAN trail team= player= plan= group= part= place= state= stop= wait= points= len=` when what a person
   is told changes.

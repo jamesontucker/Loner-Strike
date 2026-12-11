@@ -360,3 +360,7 @@
 .wk-nogame { display: grid; gap: 6px; justify-items: start; }
 .wk-nogame p { margin: 0; }
 .wk-restnote { margin: 4px 0 0; }
+/* the plan trail tonight (MatchNight.tsx TrailTonight): the line, and the switch under it */
+.wk-trail { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.wk-trail p { margin: 0 0 6px; }
+.wk-trail .trail-switch { margin-top: 4px; }

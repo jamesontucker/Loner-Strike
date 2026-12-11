@@ -805,6 +805,48 @@ test("your role: the plan trail's switch, on by default, saved for the next game
   await expect(panel.getByRole("group", { name: "Plan trail" })).toHaveCount(0);
 });
 
+test("match night: tonight's plan and the trail on the ground, or plainly no trail on a map the bots don't know", async ({ page }) => {
+  const c = career(VIEWS(), "fresh");
+  const asked: string[] = [];
+  let trail: Record<string, unknown> = { ok: true, map: "de_dust2", t: ["Split B", "Rush A", "Mid to B"], ct: ["3-1-1 A", "2-2-1 B"] };
+  const handle = (path: string, post: boolean, body: unknown) => {
+    if (/^\/api\/career\/[^/]+\/trail/.test(path)) return asked.push(path), trail;
+    return c.handle(path, post, body);
+  };
+  const urls: string[] = [];
+  page.on("request", (r) => r.url().includes("/trail") && urls.push(r.url()));
+  await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+  const { errors } = await open(page, { section: "career", handle });
+  const toNight = async () => {
+    await page.locator(".career-tabs").getByRole("tab", { name: "Practice", exact: true }).click();
+    await page.getByRole("button", { name: "Set up and go to the night" }).click();
+    await expect(page.locator(".wk-nightpage")).toBeVisible();
+  };
+  await toNight();
+  const line = page.getByTestId("trail-tonight");
+  await expect(line).toContainText("Tonight's plan: Split B, Rush A on T, 3-1-1 A, 2-2-1 B on CT. Follow the trail on the ground to your part of it.");
+  // its switch is right there, the same setting as Your role's
+  await expect(line.getByRole("group", { name: "Plan trail" }).getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
+  expect(asked[0]).toMatch(/^\/api\/career\/[^/]+\/trail$/);
+  expect(urls.some((u) => /\/trail\?night=[\w-]+/.test(u))).toBe(true);
+  await shot(page, "night-trail");
+  // a map without a bot nav: said plainly, with why, and no switch
+  trail = { ok: false, why: "nav", map: "de_cpl_fire" };
+  await page.reload();
+  await toNight();
+  await expect(line).toContainText("No tactic trail on this map: bots don't know it yet.");
+  await expect(line).toContainText("There's no bot nav for de_cpl_fire yet.");
+  await expect(line.getByRole("group", { name: "Plan trail" })).toHaveCount(0);
+  await shot(page, "night-no-trail");
+  // a tryout (a 2v2 as bots play it): nothing said
+  trail = { ok: false, why: "tryout", map: "de_dust2" };
+  await page.reload();
+  await toNight();
+  await expect(page.locator(".wk-nightpage")).toBeVisible();
+  await expect(line).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("practice: what they know, a practice match on, the plans on the result", async ({ page }) => {
   const c = career(VIEWS(), "practice");
   await open(page, { section: "career", handle: c.handle });

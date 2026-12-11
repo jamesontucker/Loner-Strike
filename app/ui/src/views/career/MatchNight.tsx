@@ -3,7 +3,7 @@
 // this page follows it with what the app gets back: the live score and round, the hidden
 // server's progress, and the rounds as they come in.
 import { useEffect, useState } from "react";
-import { ON_THIS_COMPUTER } from "../../api";
+import { getJson, ON_THIS_COMPUTER } from "../../api";
 import { tr, useT } from "../../i18n";
 import { BusyButton } from "../../ui";
 import { Crest } from "./art";
@@ -14,6 +14,7 @@ import type { Career as CareerData, Night, Player, Round, View } from "./types";
 import { clanName, clanOf, NoGameLine, picked, roundName, useGameReady, useNightActions } from "./weekKit";
 import "./week.css";
 import { StopNote } from "./stops";
+import { TrailSwitch } from "../TrailSwitch";
 
 export default function MatchNightPage({ view, setView, openTab }: TabProps) {
   const c = view.career;
@@ -165,12 +166,46 @@ function MatchNight({ n, view, setView, openTab }: P) {
             {view.waiting > 0 && <li><span className="wk-lg">!</span><span className="career-warn">{t("night.waitingAnswers", { count: view.waiting })}</span></li>}
             {n.note && <li><span className="wk-lg">!</span><span className="career-warn">{n.note}</span></li>}
           </ul>
+          {youPlay && <TrailTonight careerId={c.id} n={n} />}
           <div className="wk-row wk-tonight-btns">
             <button type="button" className="wk-btn" onClick={() => openTab("overlay")}>{t("week2.night.overlay")}</button>
             <button type="button" className="wk-btn" onClick={() => openTab("week")}>{t("week2.back")}</button>
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+/** The plan trail tonight (/api/career/:id/trail): your clan's plans and the trail to your part of
+ *  them, or plainly why there's none on this map; with its switch, the same as Team > Your role's */
+type TrailInfo = { ok: boolean; why?: string; map?: string; t?: string[]; ct?: string[] };
+function TrailTonight({ careerId, n }: { careerId: string; n: Night }) {
+  const { t } = useT("career");
+  const [info, setInfo] = useState<TrailInfo | null>(null);
+  useEffect(() => {
+    let gone = false;
+    getJson<TrailInfo>(`/api/career/${encodeURIComponent(careerId)}/trail?night=${encodeURIComponent(n.id)}`)
+      .then((d) => !gone && setInfo(d))
+      .catch(() => !gone && setInfo(null));
+    return () => {
+      gone = true;
+    };
+  }, [careerId, n.id, n.map]);
+  // (a tryout plays as bots do; nothing to say without the game here)
+  if (!info || (!info.ok && !["nav", "sites", "map"].includes(info.why ?? ""))) return null;
+  const list = (v?: string[]) => (v ?? []).slice(0, 2).join(", ");
+  return (
+    <div className="wk-trail" data-testid="trail-tonight">
+      {info.ok ? (
+        <p className="wk-sm">{info.t?.length && info.ct?.length ? t("week2.night.trailOn", { t: list(info.t), ct: list(info.ct) }) : t("week2.night.trailOnCaller")}</p>
+      ) : (
+        <>
+          <p className="wk-sm career-warn">{t("week2.night.trailNone")}</p>
+          <p className="wk-sm wk-dim">{t(`week2.night.trailWhy.${info.why}`, { map: info.map ?? n.map })}</p>
+        </>
+      )}
+      {info.ok && <TrailSwitch />}
     </div>
   );
 }
