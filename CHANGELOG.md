@@ -25,7 +25,7 @@ Make your own weapons and classes, play six new modes, and talk with your bots. 
 
 The full list:
 
-### Weapon Studio (beta)
+### Weapon Studio
 - Make guns, launchers, gadgets, items and power-ups: copy one of the game's guns or start from a ready-made one, like a plasma launcher, a grappling hook or a medkit.
 - Try it on a 3D test range as you change it, with charts against the game's own guns.
 - Damage, ammo, recoil, accuracy, models, sounds and price, plus the fun part: shots that bounce, stick, home in or split, bullets that ricochet or go through walls, and powers like freeze, teleport and heal.
