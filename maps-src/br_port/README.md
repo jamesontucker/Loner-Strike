@@ -109,6 +109,6 @@ and br_valley's six-stage shrinker.
 
 Stair steps are shown and solid to bullets but not to movement (`zhlt_noclip`), with one CLIP ramp over each
 flight; props, railings and the ship's fittings are func_detail; faces under the ground are NULL.
-v1 (Final, PC): no leak, no warnings, clipnodes 64.2 %, AllocBlock 67.2 % (43/64), worldleaves 51.9 %; nav 3229 areas,
+v1 (Final, PC): no leak, no warnings, clipnodes 64.2 %, AllocBlock 67.2 % (43/64), worldleaves 51.9 %; nav 3231 areas,
 `navgen.py --check` all pass (0 traps with the water, every pocket and place below 2+ ways out); sightlines 13.4 % of
 pairs 1.5-3k apart (4.4 % over 3k). Details in docs/notes/BRmap.md.

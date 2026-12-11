@@ -1624,10 +1624,11 @@ def water_ladder(x, y, face, name, top=QUAY_Z, width=48):
     in the water on the `face` side; returns False if something stands there"""
     f = OUT[face]
     hw = width / 2
+    # (1 off the wall: a ladder flush on a world wall z-fights with it)
     if face in "ns":
-        lb = (x - hw, y - 4 if face == "s" else y, x + hw, y if face == "s" else y + 4)
+        lb = (x - hw, y - 5 if face == "s" else y + 1, x + hw, y - 1 if face == "s" else y + 5)
     else:
-        lb = (x - 4 if face == "w" else x, y - hw, x if face == "w" else x + 4, y + hw)
+        lb = (x - 5 if face == "w" else x + 1, y - hw, x - 1 if face == "w" else x + 5, y + hw)
     # (the room the climber needs in the water and on top, from the ladder's outer face out: not into what it's on)
     if face == "s":
         room_w, room_t = (lb[0] - 8, lb[1] - 48, lb[2] + 8, lb[1]), (lb[0] - 8, lb[3], lb[2] + 8, lb[3] + 48)

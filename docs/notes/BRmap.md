@@ -661,8 +661,8 @@ and overviews/br_port.bmp/.txt.
 - **Compile on the PC** (S:\ls-agents\brport, SDHLT 1.3.1 x64 with the compile routes' commands, `-low -threads 8`,
   below-normal priority; Normal, then Final with VIS -full and RAD -extra, 2.8 min): no leak, no warnings; clipnodes
   21026/32767 (64.2 %), AllocBlock 43/64 (67.2 %), worldleaves 51.9 %, planes 25.2 %, marksurfaces 35.3 %, lightdata
-  2.0 MB, visdata 0.66 MB; 4329 brushes, 681 entities. No light in a brush (the validator); textures all in the 3 WADs.
-- **Nav** (navgen.py): 98 015 samples, **3229 areas**. `--check`: **ALL CHECKS PASS**: 0 traps (water included), 74
+  2.0 MB, visdata 0.66 MB; 4329 brushes, 681 entities (the quays' ladders stand 1 off the wall: flush, the Checks saw them z-fight). No light in a brush (the validator); textures all in the 3 WADs.
+- **Nav** (navgen.py): 98 011 samples, **3231 areas**. `--check`: **ALL CHECKS PASS**: 0 traps (water included), 74
   high/underground pockets each with 2+ ways out, 8 places below each with 2+ ways out (customs vault 2: its grate way
   in and the escape crawl), 68/68 ladders joined, 142 connectors on the walk, 284 ends of ways between levels with 0
   seams and 0 unlinked, drop-in spot to a gun median 506 / worst 1784 units (7.1 s), every crate and gun below within
