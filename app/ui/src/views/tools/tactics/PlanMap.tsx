@@ -134,7 +134,7 @@ export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onP
         </g>
       ))}
       {plan.groups.map((g, gi) => (
-        <g key={gi} style={{ color: COLORS[gi] }}>
+        <g key={gi} style={{ color: COLORS[gi % COLORS.length] }}>
           {g.post.map((_, i) => {
             const pick: Pick = { group: gi, kind: "post", i };
             return (
@@ -172,7 +172,7 @@ function GroupLines({ g, gi, nav, drag }: { g: Group; gi: number; nav: NavGraph;
     const a = drag?.i === k - 1 ? drag.to : g.stops[k - 1].at;
     const b = drag?.i === k ? drag.to : g.stops[k].at;
     const r = nav.route(a, b, undefined, !moving);
-    out.push(<polyline key={k} points={points(r.pts)} className={`tc-line${r.broken ? " broken" : ""}${gi ? " other" : ""}`} stroke={r.broken ? undefined : COLORS[gi]} vectorEffect="non-scaling-stroke" />);
+    out.push(<polyline key={k} points={points(r.pts)} className={`tc-line${r.broken ? " broken" : ""}${gi ? " other" : ""}`} stroke={r.broken ? undefined : COLORS[gi % COLORS.length]} vectorEffect="non-scaling-stroke" />);
   }
   return <>{out}</>;
 }
@@ -202,7 +202,7 @@ function Bots({ v, plan, pv, clock }: { v: Shown; plan: Plan; pv: Preview; clock
   return (
     <g className="tc-bots" aria-hidden="true">
       {plan.groups.flatMap((g, gi) =>
-        pv.legs[gi] ? Array.from({ length: Math.min(16, g.count) }, (_, j) => <circle key={`${gi}-${j}`} transform={at(v, botAt(pv, plan, gi, j, t))} r={r} fill={COLORS[gi]} />) : [],
+        pv.legs[gi] ? Array.from({ length: Math.min(16, g.count) }, (_, j) => <circle key={`${gi}-${j}`} transform={at(v, botAt(pv, plan, gi, j, t))} r={r} fill={COLORS[gi % COLORS.length]} />) : [],
       )}
     </g>
   );

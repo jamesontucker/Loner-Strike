@@ -99,12 +99,20 @@ export function freeName(plans: Plan[], side: string, want: string): string {
 export function renamed(plans: Plan[], i: number, name: string): Plan[] {
   const was = plans[i].name;
   const swap = (n: string) => (plainName(n) === plainName(was) ? name : n);
-  return plans.map((p, j) => (j === i ? { ...p, name } : p.side !== plans[i].side ? p : { ...p, finish: p.finish.map(swap), otherwise: swap(p.otherwise) }));
+  return plans.map((p, j) => (j === i ? { ...p, name } : p.side !== plans[i].side ? p : { ...p, finish: p.finish.map(swap), otherwise: swap(p.otherwise), lines: swapIfNames(p.lines, swap) }));
 }
+
+/** A plan's lines the page doesn't edit that name a plan ("if contact at=.. name=B rush": the rest
+ *  of the round by that one), with `swap` applied to the name. */
+export const swapIfNames = (lines: string[], swap: (n: string) => string) =>
+  lines.map((l) => {
+    const m = /^(if\b.*? name=)(.+)$/.exec(l);
+    return m ? m[1] + swap(m[2].trim()) : l;
+  });
 
 /** A group's number changed: waits for a group, and who the extra bots join, are by number. */
 export function withoutGroup(p: Plan, gi: number): Plan {
-  const to = (v: string | undefined) => (!v || !/^[1-4]$/.test(v) ? v : Number(v) === gi + 1 ? undefined : Number(v) > gi + 1 ? String(Number(v) - 1) : v);
+  const to = (v: string | undefined) => (!v || !/^[1-9]\d*$/.test(v) ? v : Number(v) === gi + 1 ? undefined : Number(v) > gi + 1 ? String(Number(v) - 1) : v);
   return {
     ...p,
     opts: withOpt(p.opts, "extras", to(p.opts.extras)),
