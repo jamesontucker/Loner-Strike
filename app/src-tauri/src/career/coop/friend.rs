@@ -25,6 +25,10 @@ use crate::server::Shared;
 pub const PREFIX: &str = "cj-";
 /// The most a host's app may send back
 const MAX_REPLY: usize = 4 * 1024 * 1024;
+/// The biggest Hall of Fame entry kept from a host's app
+const HALL_ENTRY_MAX: usize = 64 * 1024;
+/// Scrapbook cards kept per clan joined (the oldest go)
+const CARDS_KEPT: usize = 60;
 
 /// What's kept between visits (the host's app closed): the next night's time and their own card
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
@@ -262,7 +266,21 @@ pub fn card(id: &str, night: &str) -> Result<Vec<u8>, String> {
     }
     let _ = std::fs::create_dir_all(&dir);
     let _ = std::fs::write(&file, &png);
+    trim_cards(&dir, CARDS_KEPT);
     Ok(png)
+}
+
+/// At most `keep` cards in a clan's folder, the newest (a host's app names the nights: never a
+/// folder that only grows)
+fn trim_cards(dir: &std::path::Path, keep: usize) {
+    let mut cards: Vec<(std::time::SystemTime, std::path::PathBuf)> = std::fs::read_dir(dir).into_iter().flatten().flatten().filter(|e| e.path().extension().is_some_and(|x| x == "png")).filter_map(|e| Some((e.metadata().ok()?.modified().ok()?, e.path()))).collect();
+    if cards.len() <= keep {
+        return;
+    }
+    cards.sort();
+    for (_, p) in &cards[..cards.len() - keep] {
+        let _ = std::fs::remove_file(p);
+    }
 }
 
 /// Tonight's co-op night: where and with what password, then the game joins (the password never
@@ -345,10 +363,16 @@ fn keep_hall(j: &Joined, entry: &Value) {
     let mut copy = entry.clone();
     copy["played_in"] = json!(true);
     copy["host_name"] = json!(j.host);
+    copy["joined"] = json!(j.id);
+    // (a host's app sends one entry, a few KB: anything far bigger isn't kept, 2.0 security review)
+    if serde_json::to_vec(&copy).map_or(true, |b| b.len() > HALL_ENTRY_MAX) {
+        return;
+    }
     if h.iter().any(|x| *x == copy) {
         return;
     }
-    h.retain(|x| x["career"] != copy["career"] || x["host_name"] != copy["host_name"]);
+    // one entry per clan joined, whatever career id its host's app says
+    h.retain(|x| x["joined"] != copy["joined"] && (x["career"] != copy["career"] || x["host_name"] != copy["host_name"]));
     h.push(copy);
     // (the oldest go first)
     let extra = h.len().saturating_sub(200);
@@ -579,6 +603,35 @@ mod tests {
 
     fn joined() -> Joined {
         Joined { id: "cj-1".into(), clan: "Basement Heroes".into(), host: "Gizmo".into(), ..Default::default() }
+    }
+
+    /// 2.0 security review: a host's app can't grow the friend's files without end
+    #[test]
+    fn a_hosts_app_cant_fill_the_friends_disk() {
+        let j = Joined { id: "cj-hall1".into(), host: "Gizmo".into(), ..Default::default() };
+        // many careers from one host: one entry for the clan
+        for n in 0..30 {
+            keep_hall(&j, &json!({"career": format!("c-hall-{n}"), "clan": "x"}));
+        }
+        let mine: Vec<Value> = hall().into_iter().filter(|x| x["joined"] == "cj-hall1").collect();
+        assert_eq!(mine.len(), 1);
+        assert_eq!(mine[0]["career"], "c-hall-29");
+        // a huge entry isn't kept
+        keep_hall(&j, &json!({"career": "c-big", "clan": "x".repeat(HALL_ENTRY_MAX)}));
+        assert!(!hall().iter().any(|x| x["career"] == "c-big"));
+        // cards: the newest few only
+        let d = std::env::temp_dir().join(format!("ls-coop-cards-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        for n in 0..8 {
+            std::fs::write(d.join(format!("w{n}.png")), b"x").unwrap();
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        trim_cards(&d, 5);
+        let mut left: Vec<String> = std::fs::read_dir(&d).unwrap().flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
+        left.sort();
+        assert_eq!(left, ["w3.png", "w4.png", "w5.png", "w6.png", "w7.png"]);
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

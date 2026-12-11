@@ -1544,6 +1544,20 @@ pub(crate) async fn test_serve(st: Shared, port: u16) -> Result<u16, String> {
     Ok(port)
 }
 
+/// Tests: any router behind the sharing listener's TLS (a malicious owner's or host's app)
+#[cfg(test)]
+pub(crate) async fn test_serve_router(app: Router) -> Result<u16, String> {
+    let config = tls::server_config()?;
+    let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).map_err(|e| e.to_string())?;
+    let port = listener.local_addr().map_err(|e| e.to_string())?.port();
+    let (_tx, rx) = tokio::sync::oneshot::channel::<()>();
+    tokio::spawn(async move {
+        let _keep = _tx;
+        serve(listener, config, app, rx).await;
+    });
+    Ok(port)
+}
+
 pub fn listen(st: &Shared) {
     if listening().is_some() || !in_use(&load()) {
         return;
