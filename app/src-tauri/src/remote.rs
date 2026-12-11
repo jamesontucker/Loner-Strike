@@ -1236,9 +1236,11 @@ pub const FOUNDATION_ENV: &[(&str, &str)] = &[
 ///   and hlds still runs, VAC on). Abstract sockets (no path) stay reachable for the 32-bit game:
 ///   on a server machine only root-only daemons listen there (multipathd, iscsid).
 /// - Signed in as root (uid 0; ROOT_SANDBOX_SH adds it to the units, gamelimits to its commands):
-///   the whole system read-only (ProtectSystem=strict) but the servers' and SteamCMD's folders and
-///   the server's own (another disk included), as a game that is root without capabilities could
-///   still change every file root owns.
+///   the whole system read-only (ProtectSystem=strict) but the servers' and SteamCMD's folders, as a
+///   game that is root without capabilities could still change every file root owns. (Never the
+///   server's own folder as a ReadWritePaths: systemd resolves it when the unit starts, and the game
+///   can swap loner-strike/servers/<id> for a link to /etc or its home. So signed in as root, a
+///   server folder that's a link to another disk is read-only: the whole servers folder can be.)
 ///
 /// Not SystemCallArchitectures=native (hlds_linux is 32-bit) nor MemoryDenyWriteExecute (Metamod
 /// and AMX Mod X patch code in memory). A ReadWritePaths entry is resolved by systemd (a link is
@@ -1264,8 +1266,7 @@ ReadWritePaths=$HOME/loner-strike/servers -$HOME/loner-strike/steamcmd -$HOME/lo
 
 /// The sandbox's extra lines when the machine's account is root (uid 0: a game that is root without
 /// capabilities still owns /etc, /usr/local/bin, root's crontab, /lib...): everything read-only but
-/// SANDBOX's ReadWritePaths (and in a server's units, that server's own folder, wherever a link
-/// puts it). Measured on the bench: the game, its logs and plugin data, and SteamCMD's update run.
+/// SANDBOX's ReadWritePaths. Measured on the bench: the game, its logs and plugin data, and SteamCMD's update run.
 pub const ROOT_SANDBOX: &str = "ProtectSystem=strict";
 
 /// For the unit scripts: `$LS_ROOT_LIMITS` is ROOT_SANDBOX's lines when signed in as root, else
@@ -1388,7 +1389,6 @@ Restart=always
 RestartSec=5
 {sandbox}
 $LS_ROOT_LIMITS
-ReadWritePaths=-$SRV
 
 [Install]
 WantedBy=multi-user.target
@@ -1859,7 +1859,6 @@ Restart=always
 RestartSec=10
 {sandbox}
 $LS_ROOT_LIMITS
-ReadWritePaths=-$SRV
 
 [Install]
 WantedBy={main}.service
@@ -2200,10 +2199,13 @@ mod tests {
         assert!(game.contains("NoNewPrivileges=yes") && game.contains("InaccessiblePaths=$HOME/.ssh") && svc.contains("mkdir -p \"$HOME/.ssh\"") && !game.contains("ProtectSystem"));
         // (2.0) the home folder read-only but for the servers', no local sockets, and signed in as
         // root the system read-only (the same lines in every unit with the game's limits)
-        assert!(game.contains("ReadOnlyPaths=$HOME\nReadWritePaths=$HOME/loner-strike/servers ") && game.contains("RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK") && game.contains("{SANDBOX}\n$LS_ROOT_LIMITS\nReadWritePaths=-$SRV\n".replace("{SANDBOX}", SANDBOX).as_str()));
+        assert!(game.contains("ReadOnlyPaths=$HOME\nReadWritePaths=$HOME/loner-strike/servers ") && game.contains("RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK") && game.contains("{SANDBOX}\n$LS_ROOT_LIMITS\n".replace("{SANDBOX}", SANDBOX).as_str()));
         assert!(SANDBOX_PATHS.ends_with(ROOT_SANDBOX_SH) && ROOT_SANDBOX_SH.ends_with(&format!("LS_ROOT_LIMITS='{ROOT_SANDBOX}'")) && svc.contains(SANDBOX_PATHS));
         let hltv = hltv_sh("x", "cfg", "admin", 27020, true);
-        assert!(hltv.contains(&format!("{SANDBOX}\n$LS_ROOT_LIMITS\nReadWritePaths=-$SRV\n")) && hltv.contains(SANDBOX_PATHS));
+        assert!(hltv.contains(&format!("{SANDBOX}\n$LS_ROOT_LIMITS\n")) && hltv.contains(SANDBOX_PATHS));
+        // never a ReadWritePaths of the server's own folder: systemd resolves it when the unit
+        // starts, and the game can swap loner-strike/servers/<id> for a link (to its home, or /etc)
+        assert!(!svc.contains("ReadWritePaths=-$SRV") && !hltv.contains("ReadWritePaths=-$SRV") && !svc.contains("ReadWritePaths=$SRV"));
         // the local sockets that would run something outside the sandbox, by path (the 32-bit game
         // isn't stopped by RestrictAddressFamilies)
         for sock in ["/run/user", "/run/dbus", "/run/systemd/private", "/run/snapd.socket", "/run/docker.sock"] {
