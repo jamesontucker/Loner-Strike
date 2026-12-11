@@ -973,6 +973,13 @@ sudo -n true 2>/dev/null || fail "The user $(whoami) can't use sudo without a pa
 
 step packages
 command -v apt-get >/dev/null || fail "Only Ubuntu and Debian are supported. Reinstall the machine with Ubuntu 24.04 at your provider."
+# Ubuntu 22.04, Debian 12 or newer (glibc 2.35): what every part of a Loner-Strike server is
+# made for and tested on (the bots' live voice lines need it too). Older ones are past their
+# makers' support
+GLIBC=$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $2}')
+case "$GLIBC" in
+  [0-9]*.[0-9]*) [ "$(printf '%s\n2.35\n' "$GLIBC" | sort -V | head -n1)" = 2.35 ] || fail "This machine's Linux is too old for the server (glibc $GLIBC). It needs Ubuntu 22.04, Debian 12 or newer: reinstall the machine with Ubuntu 24.04 at your provider." ;;
+esac
 # a machine that just booted is often still setting itself up and installing updates:
 # wait for that instead of failing on apt's lock. No questions asked (sudo drops the
 # environment, so it goes through env), and nothing may read this script from stdin.
@@ -1189,8 +1196,8 @@ step ready
 
 /// Linux builds of the foundation, the same versions as setup/foundation.rs's Windows ones.
 pub const FOUNDATION_ENV: &[(&str, &str)] = &[
-    ("MM_URL", crate::setup::foundation::METAMOD_LINUX_SERVER.url),
-    ("MM_SHA", crate::setup::foundation::METAMOD_LINUX_SERVER.sha256),
+    ("MM_URL", crate::setup::foundation::METAMOD_LINUX.url),
+    ("MM_SHA", crate::setup::foundation::METAMOD_LINUX.sha256),
     ("AMXX_URL", crate::setup::foundation::AMXX_BASE_LINUX.url),
     ("AMXX_SHA", crate::setup::foundation::AMXX_BASE_LINUX.sha256),
     ("AMXXCS_URL", crate::setup::foundation::AMXX_CSTRIKE_LINUX.url),

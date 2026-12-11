@@ -7,7 +7,7 @@ You do four things by hand: rent the machine, make an SSH key, open the game por
 ## What you need
 
 - Loner-Strike on Windows, or on a Mac with the game in CrossOver (the app builds the server's plugins on your computer before uploading them).
-- A machine with **Ubuntu or Debian** on an **x86 (AMD or Intel) CPU**. Ubuntu 22.04 or 24.04 is the safest choice.
+- A machine with **Ubuntu 22.04 or newer, or Debian 12 or newer** on an **x86 (AMD or Intel) CPU**. Ubuntu 24.04 or 22.04 is the safest choice. Older systems (Ubuntu 20.04, Debian 11) aren't supported: setup stops and says so.
 - A **public IPv4 address**. IPv6-only machines don't work.
 - About 15 to 30 minutes, most of it waiting for downloads.
 
