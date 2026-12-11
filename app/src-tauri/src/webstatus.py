@@ -5,6 +5,9 @@
 # Listens on 127.0.0.1 only; Caddy or a Cloudflare Tunnel in front gives it HTTPS.
 #   GET /status  {"name", "map", "players", "bots", "max_players", "online": true}
 #                or {"online": false} when the game doesn't answer
+#                ("details": false, with empty ones, when it answers only the engine's ping:
+#                a server engine older than Loner-Strike's ReHLDS ls11 doesn't answer the
+#                server-info query while it's off Steam's list, unlisted and LAN servers)
 #   GET /visit   adds one and answers {"count": n} (only with --counter)
 #   GET /fastdl/<path>  a map, sound, model or sprite players download instead of getting
 #                it from the game (sv_downloadurl), from the game folder (only with --fastdl)
@@ -28,6 +31,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HEADER = b"\xff\xff\xff\xff"
 QUERY = HEADER + b"TSource Engine Query\x00"
+# the engine's own ping (A2A_PING), answered "j" (A2A_ACK)
+PING = HEADER + b"i"
 # how long an answer from the game is reused
 CACHE_SECS = 10
 # visits counted per second at most (all visitors together); more are answered, not counted
@@ -129,6 +134,26 @@ def query(port, timeout=1.5):
     return None
 
 
+def ping(port, timeout=1.5):
+    """Whether the game on this machine answers the engine's own ping. Every server engine does,
+    on or off Steam's list; before Loner-Strike's ReHLDS ls11, a server started with -nomaster
+    (unlisted and LAN servers) answered only that, and never the server-info query."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.settimeout(timeout)
+    try:
+        s.connect(("127.0.0.1", port))
+        s.send(PING)
+        return s.recv(64)[:5] == HEADER + b"j"
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
+# what /status says for a server that answers only the engine's ping (see ping)
+UP_NO_DETAILS = {"name": "", "map": "", "players": 0, "bots": 0, "max_players": 0, "online": True, "details": False}
+
+
 class Status:
     def __init__(self, port):
         self.port = port
@@ -140,7 +165,7 @@ class Status:
         with self.lock:
             now = time.monotonic()
             if self.at is None or now - self.at >= CACHE_SECS:
-                self.value = query(self.port) or {"online": False}
+                self.value = query(self.port) or (dict(UP_NO_DETAILS) if ping(self.port) else {"online": False})
                 self.at = time.monotonic()
             return self.value
 
@@ -250,6 +275,11 @@ def status_message(info, address):
     join = f"`connect {address}`" if address else ""
     if not info.get("online"):
         embed = {"title": "Server offline", "description": "The server isn't answering right now.", "color": 0x6B6B6B}
+    elif info.get("details") is False:
+        # up, but its engine doesn't say who's on (see ping)
+        embed = {"title": "Server online", "description": "The server is up.", "color": 0x4F6B3A}
+        if join:
+            embed["fields"] = [{"name": "Join", "value": join, "inline": True}]
     else:
         people, bots = info["players"] - info["bots"], info["bots"]
         if people:

@@ -84,6 +84,29 @@ class Tests(unittest.TestCase):
         self.assertEqual(sl.plain_list(servers, "czero/"), "// Loner-Strike servers\ngs 5.6.7.8:27015\n")
         self.assertEqual(sl.plain_list(servers, "valve"), "// Loner-Strike servers\n")
 
+    def test_ping(self):
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.bind(("127.0.0.1", 0))
+        s.settimeout(2)
+
+        def answer():
+            try:
+                q, a = s.recvfrom(100)
+                if q == sl.PING:
+                    s.sendto(H + b"j\x00", a)
+            except OSError:
+                pass
+        threading.Thread(target=answer, daemon=True).start()
+        try:
+            self.assertTrue(sl.ping(s.getsockname()))
+        finally:
+            s.close()
+        closed = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        closed.bind(("127.0.0.1", 0))
+        addr = closed.getsockname()
+        closed.close()
+        self.assertFalse(sl.ping(addr, timeout=0.3))
+
     def test_nothing_answering(self):
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.bind(("127.0.0.1", 0))
@@ -250,7 +273,8 @@ class Tests(unittest.TestCase):
     def test_http(self):
         r = sl.Registry(os.path.join(tempfile.mkdtemp(), "list.json"))
         answers = {"8.8.8.8:27015": (sl.parse_info(INFO_BODY), {"ls_list": "1"}), "8.8.4.4:27015": (sl.parse_info(INFO_BODY), {})}
-        srv = ThreadingHTTPServer(("127.0.0.1", 0), sl.make_handler(r, sl.RateLimit(3), lambda a: answers.get(a, (None, None))))
+        pings = {("9.9.9.9", 27015)}
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), sl.make_handler(r, sl.RateLimit(5), lambda a: answers.get(a, (None, None)), pinger=lambda a: a in pings))
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{srv.server_address[1]}"
 
@@ -266,7 +290,10 @@ class Tests(unittest.TestCase):
             self.assertEqual(post({"address": "8.8.8.8"}), (200, {"ok": True, "address": "8.8.8.8:27015"}))
             self.assertIn("isn't set to be listed", post({"address": "8.8.4.4"})[1]["error"])
             self.assertEqual(post({"address": "192.168.0.2"})[0], 400)
-            self.assertEqual(post({"address": "1.1.1.1"})[0], 429, "rate limited after three")
+            # up (the engine's ping) but no A2S: an engine from before ls11, off Steam's list
+            self.assertIn("doesn't answer server queries", post({"address": "9.9.9.9"})[1]["error"])
+            self.assertIn("didn't answer from the internet", post({"address": "1.0.0.1"})[1]["error"])
+            self.assertEqual(post({"address": "1.1.1.1"})[0], 429, "rate limited after five")
             with urllib.request.urlopen(base + "/servers") as res:
                 self.assertEqual(res.headers["Access-Control-Allow-Origin"], "*")
                 body = json.load(res)

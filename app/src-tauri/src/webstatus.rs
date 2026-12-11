@@ -1474,6 +1474,32 @@ assert not [c for c in calls if c[1] == "https://busy"], "people already on when
 assert d2.saved.get("message") == "42"
 assert [f["name"] for f in m.status_message(st.info, "")["embeds"][0]["fields"]] == ["Players"], "no Join without an address"
 assert m.status_message({"online": False}, "x")["embeds"][0]["title"] == "Server offline"
+# a server that answers only the engine's ping (an engine before ReHLDS ls11, off Steam's list): up,
+# without details, never "down" in Discord; one that answers nothing is offline
+import socket, threading
+game = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); game.bind(("127.0.0.1", 0)); game.settimeout(10)
+def answer():
+    try:
+        while True:
+            q, a = game.recvfrom(100)
+            if q == m.PING:
+                game.sendto(m.HEADER + b"j\x00", a)
+    except OSError:
+        pass
+threading.Thread(target=answer, daemon=True).start()
+up = m.Status(game.getsockname()[1]).get()
+assert up == {"name": "", "map": "", "players": 0, "bots": 0, "max_players": 0, "online": True, "details": False}, up
+e = m.status_message(up, "play.example.com")["embeds"][0]
+assert e["title"] == "Server online" and [f["name"] for f in e["fields"]] == ["Join"], e
+calls.clear()
+dd = m.DiscordStatus(st, "", "https://busy", "", os.path.join(tempfile.mkdtemp(), "d.json"), 1, unit="lonerstrike-x")
+m.unit_state = lambda unit: "active"
+for t in range(0, 600, 60):
+    dd.watch_down(up, 20000.0 + t)
+assert not calls, calls
+closed = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); closed.bind(("127.0.0.1", 0)); port = closed.getsockname()[1]; closed.close()
+assert m.Status(port).get() == {"online": False}
+game.close()
 # fast downloads: only what players may download
 assert all(m.downloadable(p) for p in ["maps/de_x.bsp", "maps/de_x.res", "sound/zombie/a b.wav", "models/player/x/x.mdl", "gfx/env/skyup.tga", "custom.wad", "overviews/de_x.txt"])
 assert not any(m.downloadable(p) for p in ["server.cfg", "addons/amxmodx/configs/users.ini", "maps/../server.cfg", "maps/.x.bsp", "dlls/mp.dll", "maps/x.nav", "sub/custom.wad", "", "maps/", "maps//x.bsp", "logs/L1.log", "sound/x.wav;rm"])
