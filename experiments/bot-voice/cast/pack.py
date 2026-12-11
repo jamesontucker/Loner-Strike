@@ -1,5 +1,6 @@
 # pack.py (PC, CPU): the game's voice pack from the made-ahead lines: lsv-encode (Opus 24 kHz 32 kbps) every
-# picked line of every kept voice, voices.ini (name sex age language id), lines.ini (what bot chat types -> line)
+# picked line of every kept voice, voices.ini (name sex age language id), lines.ini (what bot chat types -> line),
+# <voice>/voice.spk (the baked fingerprint, for live lines)
 import os,sys,json,subprocess,shutil; sys.path.insert(0,'F:/ls-tts')
 B='F:/ls-tts'; V2=B+'/out/v2'; TEST=os.environ.get('PACKTEST')=='1'; OUT=B+('/out/packtest/gm_botvoice' if TEST else '/out/pack/gm_botvoice'); ENC=B+'/lsv-encode.exe'
 import importlib.util; sp=importlib.util.spec_from_file_location('lines',B+'/lines.py'); L=importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
@@ -23,12 +24,15 @@ PH={'fuck':"fuck|fk|fck|fuuck|fuuuck|fuck this",'fuck2':"ah fuck|ahh fuck|ah fk|
 ids=[i for i,_,_ in L.ALL]+['n_fuck','n_dude','n_no']; assert set(ids)==set(PH),set(ids)^set(PH)
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT); jobs=[]; rows=[]
+import torch; FP=torch.load(V2+'/fp.pt')
 for n in kept:
     D=f'{V2}/lines/{n}'
     if not os.path.exists(D+'/picks.json'): continue
     os.makedirs(f'{OUT}/{n}',exist_ok=True); v=VO[n]
     for lid in json.load(open(D+'/picks.json',encoding='utf-8'))['picked']: jobs.append(f'{D}/{lid}.wav {OUT}/{n}/{lid}.lsv {ID[n]}')
     rows.append(f"{n} {v['sex']} {v['age']} {v['lang']} {ID[n]}")
+    # the voice's baked fingerprint (2048 little-endian floats): what ls-tts speaks live lines with
+    FPV=FP[n].float().cpu().numpy().astype('<f4').reshape(-1); assert FPV.size==2048; FPV.tofile(f'{OUT}/{n}/voice.spk')
 open(B+'/tmp/pack.txt','w').write('\n'.join(jobs)+'\n')
 r=subprocess.run([ENC,'--batch',B+'/tmp/pack.txt'],capture_output=True,text=True); bad=[l for l in r.stderr.splitlines() if l.startswith('FAILED')]
 open(f'{OUT}/voices.ini','w',encoding='utf-8').write("; gm_botvoice voices: name sex age language id (invented voices, Qwen3-TTS; see docs)\n"+'\n'.join(rows)+'\n')
