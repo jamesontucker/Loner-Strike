@@ -445,7 +445,7 @@ pub fn read_pack(src: &Path, namespace: &str, known: &[String]) -> Result<Option
         }
     }
     if let Some(p) = classes::check(&list, &known).into_iter().find(|p| p.error) {
-        return Err(format!("{}: {}", p.at, p.text));
+        return Err(Msg::new("tools.classes.share.badClass", "{{name}}: {{text}}").arg("name", &p.at).arg("text", &p.text).en());
     }
     // every file it brings is in its sharer's own folders, never the game's or another maker's
     if let Some(f) = list.iter().flat_map(|c| files_of(c, src)).find(|f| !weaponkind::at_home(f, namespace) && src.join(f).exists()) {
@@ -498,6 +498,16 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     if let Some(why) = model_refusal(src, &list) {
         return Err(why);
     }
+    // (the game takes 32 classes: yours, the other packages' and these)
+    {
+        let (user, blocks) = cp::split_blocks(&read_ini(game_dir));
+        let mut all: Vec<String> = classes::parse(&user).into_iter().map(|c| c.name).collect();
+        all.extend(blocks.iter().filter(|b| b.id != id).flat_map(|b| classes::parse(&b.body).into_iter().map(|c| c.name)));
+        let more = list.iter().filter(|c| !all.contains(&c.name)).count();
+        if all.len() + more > classes::MAX_CLASSES {
+            return Err(Msg::new("tools.classes.share.tooMany", "Not installed: with this the game would have more than {{max}} classes ({{have}} now). Remove some first.").arg("max", classes::MAX_CLASSES).arg("have", all.len()).en());
+        }
+    }
     drop_block(game_dir, id)?;
     let (_, others) = cp::split_blocks(&read_ini(game_dir));
     let elsewhere: Vec<String> = others.iter().flat_map(|b| classes::parse(&b.body).into_iter().map(|c| c.name)).collect();
@@ -516,6 +526,15 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     // (only files in its sharer's own folders, like a creature's: read_pack refused any other)
     let mut wrote: Vec<String> = Vec::new();
     let mut kept: Vec<String> = Vec::new();
+    // (what was copied goes again when the install fails before the block is written)
+    let take_back = |wrote: &[String]| {
+        for rel in wrote {
+            if let Some(p) = weapons::inside(game_dir, rel).filter(|p| p.is_file()) {
+                crate::safety::before(TOOL, "take back a file of a class that didn't install", &p);
+                let _ = std::fs::remove_file(&p);
+            }
+        }
+    };
     for rel in files.iter().filter(|f| weaponkind::at_home(f, namespace)) {
         let (Some(from), Some(dest)) = (weapons::inside(src, rel), weapons::inside(game_dir, rel)) else { continue };
         if !from.is_file() || std::fs::symlink_metadata(&from).map(|m| !m.is_file()).unwrap_or(true) {
@@ -527,10 +546,11 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
             }
             continue;
         }
-        if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| Msg::new("tools.classes.share.cantCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en())?;
+        let copied = dest.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|_| std::fs::copy(&from, &dest));
+        if let Err(e) = copied {
+            take_back(&wrote);
+            return Err(Msg::new("tools.classes.share.cantCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en());
         }
-        std::fs::copy(&from, &dest).map_err(|e| Msg::new("tools.classes.share.cantCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en())?;
         wrote.push(rel.clone());
     }
     let names: Vec<String> = list.iter().map(|c| c.name.clone()).collect();
@@ -547,7 +567,10 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     let (_, mut new) = cp::split_blocks(&b);
     new.iter_mut().for_each(|b| b.note_sums(game_dir, &wrote));
     blocks.append(&mut new);
-    write_ini(&p, &cp::join_blocks(&user, &blocks), "Install a shared class")?;
+    if let Err(e) = write_ini(&p, &cp::join_blocks(&user, &blocks), "Install a shared class") {
+        take_back(&wrote);
+        return Err(e);
+    }
     Ok((names, kept))
 }
 
@@ -623,7 +646,11 @@ pub fn drop_block(game_dir: &Path, id: &str) -> Result<(), String> {
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
     let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
     let named: Vec<String> = classes::parse(&gone.body).iter().flat_map(|c| files_of(c, game_dir)).collect();
-    super::weaponsend::remove_written(game_dir, &gone, &rest, &named, &[], TOOL, "remove a shared class's file");
+    // (your own classes count as a block that needs their files: a remix keeps the shared one's
+    // model and sounds, and they stay when the package goes)
+    let own = cp::Block { files: classes::parse(&user).iter().flat_map(|c| files_of(c, game_dir)).collect(), ..Default::default() };
+    let keep: Vec<cp::Block> = rest.iter().cloned().chain(std::iter::once(own)).collect();
+    super::weaponsend::remove_written(game_dir, &gone, &keep, &named, &[], TOOL, "remove a shared class's file");
     write_ini(&p, &cp::join_blocks(&user, &rest), "Remove a shared class")
 }
 
@@ -690,6 +717,19 @@ fn names_in(v: &str) -> Vec<String> {
 /// say `classes`, weapons whose `classes =` names one, creatures that hate `class:<name>`.
 /// `block`: the package going (its own weapons and creatures don't count).
 pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &Except, block: &str) -> Vec<String> {
+    users_in(game_dir, graphs, names, except, block, true)
+}
+
+/// What uses one of your own classes outside the modes' lists (Class Studio's Save takes a removed
+/// class out of those itself, right after): Game Mode Studio graphs, maps, weapons, creatures.
+pub fn own_users_but_modes(game_dir: &Path, names: &[String]) -> Vec<String> {
+    if names.is_empty() {
+        return vec![];
+    }
+    users_in(game_dir, graphs().as_deref(), names, &Except::default(), "", false)
+}
+
+fn users_in(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &Except, block: &str, modes: bool) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     let mut add = |s: String| {
         if !out.contains(&s) {
@@ -698,7 +738,7 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
     };
     let named = |v: &str| names_in(v).iter().any(|n| names.contains(n));
     // modes' lists
-    if let Ok(rd) = std::fs::read_dir(game_dir.join(classes::MODES_DIR)) {
+    if let Some(rd) = std::fs::read_dir(game_dir.join(classes::MODES_DIR)).ok().filter(|_| modes) {
         let mut files: Vec<_> = rd.flatten().collect();
         files.sort_by_key(|e| e.file_name());
         for e in files {
@@ -1064,6 +1104,10 @@ pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) 
     if classes::name_problem(&name).is_some() || taken(&name) {
         return Err(Msg::new("tools.classes.share.nameTaken", "{{name}} can't be used: pick another name.").arg("name", &name).en());
     }
+    let installed: usize = blocks.iter().map(|b| classes::parse(&b.body).len()).sum();
+    if own.len() + installed >= classes::MAX_CLASSES {
+        return Err(Msg::new("tools.classes.share.remixFull", "No room for a copy: the game takes {{max}} classes. Remove one first.").arg("max", classes::MAX_CLASSES).en());
+    }
     let mut copy = c.clone();
     copy.name = name.clone();
     own.push(copy);
@@ -1376,13 +1420,17 @@ mod tests {
         assert!(super::super::communitylib::credits(&lib).contains_key(&credit_key("my_scout")));
         assert_eq!(weaponkind::used_by(&player, "mod-77"), vec!["your class my_scout"]);
         assert!(weaponkind::guard(&player, "mod-77", &Except::default()).unwrap_err().contains("my_scout"));
-        // (taken out again, the class package comes off with its files)
+        // a remix keeps the shared class's model and sound: they stay when the package goes
         let pf = files(&phl);
-        classes::one(&pf, "my_scout", &json!({}), "", true).unwrap();
+        classes::one(&pf, "my_scout", &json!({"weapons": "knife"}), "", false).unwrap();
         assert!(weaponkind::used_by(&player, "mod-77").is_empty());
         uninstall(&player, "mod-77", &none).unwrap();
+        assert!(player.join("models/player/gb42_scoutguy/gb42_scoutguy.mdl").is_file() && player.join("sound/lsc/gb42/whoosh.wav").is_file(), "the remix still uses them");
+        assert!(classes::check(&classes::every(&player), &[]).iter().all(|p| !p.error));
+        // (taken out again, nothing uses the class files: the weapon package comes off with its files)
+        classes::one(&pf, "my_scout", &json!({}), "", true).unwrap();
         super::super::weaponsend::drop_block(&player, "mod-77").unwrap();
-        assert!(!player.join("models/player/gb42_scoutguy/gb42_scoutguy.mdl").exists() && !player.join(&w.model_v).exists());
+        assert!(!player.join(&w.model_v).exists());
         assert!(classes::split(&read_ini(&player)).1.is_empty());
 
         // send to a server: the class with its model and sound, and the weapon it carries
