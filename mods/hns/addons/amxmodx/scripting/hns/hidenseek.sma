@@ -111,6 +111,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // a seeker walked to a plan stop up a ladder by its brain (gm_botnav's routes don't get up there: on
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
+new bool:g_bHsNoClimb[33], hns_bot_climb_chase;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
@@ -606,6 +607,8 @@ public plugin_init()
 	hns_bot_hide = register_cvar("hns_bot_hide", "1", 0, 0.0);
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
+	// (the chance a seeker climbs after a hider up a ladder its route can't get to: 0-100)
+	hns_bot_climb_chase = register_cvar("hns_bot_climb_chase", "50", 0, 0.0);
 	g_bHbBotNav = bool:LibraryExists("gm_botnav", LibType_Library);
 	g_bHsStealth = bool:LibraryExists("hns_bot_stealth", LibType_Library);
 	for( new i = 0; i < HS_MAX_CAND; i++ )
@@ -4954,6 +4957,13 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 			return true;
 		}
 		hnsplan_unbrain(plr);
+		// (a new chase: about half the time a seeker that can't get up after it finds the way up -
+		// hns_bot_climb_chase, 50 - the rest give it up as before: always climbing, seekers won 64% on
+		// hns_floppytown, never 27%)
+		if( g_HsTarget[plr] != -2 )
+		{
+			g_bHsNoClimb[plr] = random_num(1, 100) > get_pcvar_num(hns_bot_climb_chase);
+		}
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
 		botnav_set_speed(plr, 0.0);
@@ -4996,7 +5006,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 	// (a clue up off this floor - a roof, a ledge - that gm_botnav's route doesn't get to: the seeker stood
 	// under it for good. Once that route fails or stalls, its brain climbs the ladders after it - not at
 	// once: straight up every time, seekers won 65% on hns_floppytown, above the 30-50% aimed for)
-	if( g_HsTarget[plr] == -2 && !g_bPlBrain[plr] && (status == BN_FAILED || status == BN_ARRIVED || hnsbot_stuck(plr, fNow)) )
+	if( g_HsTarget[plr] == -2 && !g_bPlBrain[plr] && !g_bHsNoClimb[plr] && (status == BN_FAILED || status == BN_ARRIVED || hnsbot_stuck(plr, fNow)) )
 	{
 		new Float:fMe[3];
 		pev(plr, pev_origin, fMe);
