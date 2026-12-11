@@ -4944,17 +4944,12 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 	// footsteps nearby, or a hider seen: go and look there first (again when it's moved on)
 	if( g_fHsClueAt[plr] > 0.0 && fNow - g_fHsClueAt[plr] < 3.0 && (g_HsTarget[plr] != -2 || get_distance_f(g_fHsClue[plr], g_fHsGoing[plr]) > 200.0) )
 	{
-		// (a clue up off this floor - a roof, a ledge: gm_botnav's routes don't climb there and the seeker
-		// stood under it; its brain climbs the ladders. On hns_floppytown 3 of 4 hand-offs to a plan stop
-		// were cut short by a chase like that)
+		// (already climbing after one with its brain: on after the new clue the same way)
 		new Float:fMe[3];
 		pev(plr, pev_origin, fMe);
-		if( g_fHsClue[plr][2] - fMe[2] > 100.0 && ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, g_fHsClue[plr][0], g_fHsClue[plr][1], g_fHsClue[plr][2] + 36.0) )
+		if( g_bPlBrain[plr] && g_HsTarget[plr] == -2 && g_fHsClue[plr][2] - fMe[2] > 100.0
+			&& ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, g_fHsClue[plr][0], g_fHsClue[plr][1], g_fHsClue[plr][2] + 36.0) )
 		{
-			botnav_stop(plr);
-			g_bPlBrain[plr] = true;
-			g_fPlBrainAt[plr] = fNow;
-			g_HsTarget[plr] = -2;
 			g_fHsGoing[plr] = g_fHsClue[plr];
 			return true;
 		}
@@ -4998,6 +4993,21 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 
 	new status = botnav_status(plr);
 
+	// (a clue up off this floor - a roof, a ledge - that gm_botnav's route doesn't get to: the seeker stood
+	// under it for good. Once that route fails or stalls, its brain climbs the ladders after it - not at
+	// once: straight up every time, seekers won 65% on hns_floppytown, above the 30-50% aimed for)
+	if( g_HsTarget[plr] == -2 && !g_bPlBrain[plr] && (status == BN_FAILED || status == BN_ARRIVED || hnsbot_stuck(plr, fNow)) )
+	{
+		new Float:fMe[3];
+		pev(plr, pev_origin, fMe);
+		if( g_fHsGoing[plr][2] - fMe[2] > 100.0 && get_distance_f(fMe, g_fHsGoing[plr]) > 150.0 && ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, g_fHsGoing[plr][0], g_fHsGoing[plr][1], g_fHsGoing[plr][2] + 36.0) )
+		{
+			botnav_stop(plr);
+			g_bPlBrain[plr] = true;
+			g_fPlBrainAt[plr] = fNow;
+			return true;
+		}
+	}
 	// (a chase up a ladder its brain walks: till it's there, or 20 s)
 	if( g_HsTarget[plr] == -2 && g_bPlBrain[plr] )
 	{
