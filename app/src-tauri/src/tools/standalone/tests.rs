@@ -153,6 +153,10 @@ fn missing_files_and_runtime_stop_it() {
         assert!(stage(&src(&g, &root, &work), "weapon", bad).is_err(), "{bad}");
     }
     assert!(stage(&src(&g, &root, &work), "map", "plasma").is_err());
+    for bad in ["../x.mdl", "/etc/passwd", "C:/x", "a/../../b", "a\\b", "", "a//b"] {
+        assert!(inside(&g, bad).is_none(), "{bad}");
+    }
+    assert!(inside(&g, "addons/amxmodx/plugins/gm_classes.amxx").is_some());
     let _ = std::fs::remove_dir_all(&root);
 }
 

@@ -165,9 +165,25 @@ fn write(p: &Path, bytes: &[u8]) -> Result<(), String> {
     std::fs::write(p, bytes).map_err(|e| format!("Couldn't write {} ({e}).", p.display()))
 }
 
+/// A plain relative game path (`/`, no `..`, no drive or root, printable) joined under `base`, when
+/// what's there resolves inside it (no link out).
+fn inside(base: &Path, rel: &str) -> Option<PathBuf> {
+    let ok = !rel.is_empty() && rel.len() <= 200 && !rel.starts_with('/') && !rel.contains('\\') && !rel.contains(':') && rel.split('/').all(|p| !p.is_empty() && p != "." && p != "..") && rel.chars().all(|c| !c.is_control());
+    if !ok {
+        return None;
+    }
+    let root = std::fs::canonicalize(base).ok()?;
+    let p = base.join(rel);
+    let mut probe = p.clone();
+    while !probe.exists() {
+        probe = probe.parent()?.to_path_buf();
+    }
+    std::fs::canonicalize(&probe).ok()?.starts_with(&root).then_some(p)
+}
+
 /// Copies a game file (a plain file inside the game folder, never a link) into the stage.
 fn copy_rel(src_game: &Path, stage: &Path, rel: &str) -> Result<bool, String> {
-    let (Some(src), Some(dest)) = (super::weapons::inside(src_game, rel), super::weapons::inside(stage, rel)) else { return Ok(false) };
+    let (Some(src), Some(dest)) = (inside(src_game, rel), inside(stage, rel)) else { return Ok(false) };
     if !std::fs::symlink_metadata(&src).is_ok_and(|m| m.is_file()) {
         return Ok(false);
     }
