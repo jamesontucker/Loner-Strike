@@ -37,6 +37,9 @@ pub fn local_root() -> PathBuf {
     #[cfg(test)]
     return crate::sys::app_dir();
     #[allow(unreachable_code)]
+    if let Some(d) = crate::sys::ISOLATED {
+        return PathBuf::from(d).join("local");
+    }
     if cfg!(windows) {
         if let Some(d) = dirs::data_local_dir() {
             return d.join("gg.lonerstrike.app").join("data");
