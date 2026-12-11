@@ -13,6 +13,12 @@
 //! (card or processor); too slow, the games aren't told, and bots keep to pack lines and typed chat.
 //! Not installed, starting, failed or too slow: nothing shows in the game, the line is typed.
 //!
+//! Tested before it's on: switching live lines on starts ls-tts right away (a game hosted or not) and
+//! measures (TEST lines: a slow computer's real time, not the game's cut-off). Too slow, the switch goes
+//! back off with the reason shown ("This computer made a line in 5.2 s …") and Test again. Once on, the
+//! setting never flips by itself: a game that gets busy pauses live lines (gm_botvoice_live_state, the
+//! plugin's frame watch) and the status says so until it's calm again.
+//!
 //! The games are told by cvar: gm_botvoice (on/off), gm_botvoice_live ("127.0.0.1:<port>" or
 //! nothing) and gm_botvoice_live_wait (how long a line may take there, seconds).
 
@@ -59,8 +65,8 @@ pub const MODEL_PAGE: &str = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Cu
 
 /// A line the game may wait for at most (gm_botvoice_live_wait's ceiling), and the longest a line may
 /// take here as measured for live lines to be used at all (a short chat line, the middle of a few)
-const WAIT_MAX_MS: u32 = 4000;
-const USABLE_MS: u32 = 3000;
+pub(crate) const WAIT_MAX_MS: u32 = 4000;
+pub(crate) const USABLE_MS: u32 = 3000;
 
 impl ModelFile {
     fn path(&self) -> PathBuf {
@@ -137,6 +143,8 @@ struct Runner {
     measuring: bool,
     /// the card build didn't start or found no card: the processor one until the app restarts
     no_card: bool,
+    /// hosted games that paused live lines while they're busy: the frame time each said
+    paused: HashMap<String, f32>,
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -158,6 +166,20 @@ fn place_key(runs_on: Option<&str>) -> &'static str {
 fn measured() -> Option<u32> {
     let k = place_key(with_run(|r| r.runs_on.clone()).as_deref());
     load_settings().bot_voices_ms.get(k).copied()
+}
+
+/// Where it would run now, before it says ("gpu" or "cpu")
+fn place_guess() -> &'static str {
+    match with_run(|r| r.runs_on.clone()) {
+        Some(w) => place_key(Some(&w)),
+        None if device() == "auto" && card_here() && !with_run(|r| r.no_card) => "gpu",
+        None => "cpu",
+    }
+}
+
+/// Switched on and not tested yet where it would run: it starts now to be tested, a game hosted or not
+fn untested() -> bool {
+    live_wanted() && !load_settings().bot_voices_ms.contains_key(place_guess())
 }
 
 /// Live lines are wanted here: on, downloaded, and the pack is here
@@ -224,7 +246,8 @@ fn ask(port: u16, voice: &str, text: &str, timeout: Duration) -> (bool, u32) {
     let at = Instant::now();
     let ok = std::net::TcpStream::connect(("127.0.0.1", port)).and_then(|mut c| {
         c.set_read_timeout(Some(timeout))?;
-        c.write_all(format!("SAY\t{voice}\tEnglish\t{text}\n").as_bytes())?;
+        // (TEST: the line's real time, up to 30 s, not the game's cut-off)
+        c.write_all(format!("TEST\t{voice}\tEnglish\t{text}\n").as_bytes())?;
         let mut s = String::new();
         c.read_to_string(&mut s)?;
         Ok(s.starts_with("OK\t"))
@@ -242,11 +265,15 @@ fn measure(port: u16) {
     let Some(voice) = super::cast(&pack::folder()).into_iter().find(|v| v.language == "English").map(|v| v.id) else { return };
     with_run(|r| r.measuring = true);
     let lines = ["nice one, that was clean", "anyone got a spare awp", "they are all rushing b, help me out"];
-    let mut took: Vec<u32> = lines.iter().map(|l| ask(port, &voice, l, Duration::from_secs(20))).map(|(ok, ms)| if ok { ms } else { 60_000 }).collect();
+    let mut took: Vec<u32> = lines.iter().map(|l| ask(port, &voice, l, Duration::from_secs(40))).map(|(ok, ms)| if ok { ms } else { 60_000 }).collect();
     took.sort_unstable();
     let ms = took[took.len() / 2];
+    // (too slow: the switch goes back off, with the reason; it was never on for the games)
     edit_settings(|s| {
         s.bot_voices_ms.insert(k.to_string(), ms.max(1));
+        if ms > USABLE_MS {
+            s.bot_voices_live = false;
+        }
     });
     with_run(|r| r.measuring = false);
 }
@@ -290,8 +317,8 @@ fn tick(st: &Shared) {
             });
         }
     }
-    // ls-tts while a game is hosted and live lines are wanted
-    let want = on && live_wanted() && !hosted.is_empty();
+    // ls-tts while a game is hosted and live lines are wanted, or to be tested once switched on
+    let want = on && live_wanted() && (!hosted.is_empty() || untested() || with_run(|r| r.measuring));
     let key = format!("{}|{}", device(), pack::folder().display());
     // (decided under the lock; stopping, probing and starting happen after it's released)
     let mut stop: Vec<Child> = Vec::new();
@@ -376,7 +403,10 @@ fn tick(st: &Shared) {
     let live = if want { live_addr() } else { String::new() };
     let wait = live_wait();
     // the games: checked every 10 s (a map change may reset the cvars), told when they differ
-    with_run(|r| r.told.retain(|k, _| hosted.iter().any(|(id, _)| id == k)));
+    with_run(|r| {
+        r.told.retain(|k, _| hosted.iter().any(|(id, _)| id == k));
+        r.paused.retain(|k, _| hosted.iter().any(|(id, _)| id == k));
+    });
     for (id, g) in &hosted {
         let what = format!("{}|{live}|{wait}", on as u8);
         if with_run(|r| r.told.get(id).is_some_and(|(w, at)| *w == what && at.elapsed() < Duration::from_secs(10))) {
@@ -384,6 +414,12 @@ fn tick(st: &Shared) {
         }
         // (an older plugin without them is left alone)
         let Some(now_on) = crate::smartchat::read_cvar(g, "gm_botvoice") else { continue };
+        // (the game paused live lines while it's busy: shown, never a reason to turn them off)
+        let paused = if live.is_empty() { None } else { crate::smartchat::read_cvar(g, "gm_botvoice_live_state").as_deref().and_then(super::linux::paused_ms) };
+        with_run(|r| match paused {
+            Some(ms) => r.paused.insert(id.clone(), ms),
+            None => r.paused.remove(id),
+        });
         if now_on != if on { "1" } else { "0" } {
             let _ = g.rcon.send(&format!("gm_botvoice {}", on as u8));
         }
@@ -501,7 +537,7 @@ pub fn watch(st: Shared) {
         let mut pack_tried: Option<Instant> = None;
         loop {
             std::thread::sleep(Duration::from_secs(2));
-            let busy = with_run(|r| r.run.is_some() || !r.told.is_empty());
+            let busy = with_run(|r| r.run.is_some() || !r.told.is_empty()) || on() && untested();
             let hosting = !crate::smartchat::hosted(&st).is_empty();
             if on() && hosting && !pack::here() && pack::offered() && pack_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
                 pack_tried = Some(Instant::now());
@@ -532,11 +568,14 @@ pub fn shutdown(st: &Shared) {
 /// The Bot voices block: the pack, live lines and where they run
 fn status() -> Value {
     let s = load_settings();
-    let (downloads, errors, runs_on, failed, running, measuring) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring));
+    let (downloads, errors, runs_on, failed, running, measuring, paused) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring, r.paused.values().copied().reduce(f32::max)));
     let pct = |what: &str, total: u64| downloads.get(what).map(|n| if total > 0 { (n * 100 / total).min(100) } else { 0 });
-    let ms = measured();
+    let ms = measured().or_else(|| s.bot_voices_ms.get(place_guess()).copied());
     let state = if s.bot_voices_live && !model_here() && downloads.contains_key("model") {
         "downloading"
+    } else if !s.bot_voices_live && model_here() && ms.is_some_and(|m| m > USABLE_MS) {
+        // (the test said too slow: off, and why)
+        "slow"
     } else if !s.bot_voices_live || !model_here() {
         "off"
     } else if !pack::here() {
@@ -545,10 +584,12 @@ fn status() -> Value {
         "failed"
     } else {
         match running {
+            None if ms.is_none() => "testing",
             None => "waiting",
+            Some(_) if measuring || ms.is_none() => "testing",
             Some(false) => "starting",
-            Some(true) if measuring || ms.is_none() => "measuring",
             Some(true) if ms.is_some_and(|m| m > USABLE_MS) => "slow",
+            Some(true) if paused.is_some() => "paused",
             Some(true) => "ready",
         }
     };
@@ -575,6 +616,8 @@ fn status() -> Value {
             "state": state,
             "reason": failed,
             "ms": ms,
+            "usableMs": USABLE_MS,
+            "pausedMs": paused,
             "page": MODEL_PAGE,
         },
         "built": crate::voice::program("ls-tts", "tts-agent").is_some() || crate::voice::program("ls-tts-vk", "tts-agent").is_some(),
@@ -625,6 +668,10 @@ async fn api_set(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json
     });
     if req.live == Some(true) && !model_here() {
         fetch_model();
+    }
+    // switching live lines on is a test first (again, if it was tested before): measured afresh
+    if req.live == Some(true) {
+        edit_settings(|s| s.bot_voices_ms.clear());
     }
     if req.device.is_some() || req.live.is_some() {
         with_run(|r| {

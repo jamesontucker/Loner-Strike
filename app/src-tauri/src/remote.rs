@@ -1716,11 +1716,12 @@ pub fn console(r: &RemoteInfo, id: &str, game: &str) -> Vec<String> {
 pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
     let dir = server_dir(id);
     let units = format!(
-        "{}{}{}{}{}true",
+        "{}{}{}{}{}{}true",
         if for_good { crate::webstatus::remove_sh(id) } else { crate::webstatus::off_sh(id) },
         crate::control::agent::remove_sh(id, for_good),
         crate::voice::remove_sh(id),
         crate::smartchat::linux::remove_sh(id),
+        crate::botvoice::linux::remove_sh(id),
         remove_units_sh(id)
     );
     let (mut code, mut out) = exec(r, &units)?;
@@ -1748,6 +1749,7 @@ fn server_units(id: &str) -> Vec<String> {
         crate::webstatus::tunnel_unit(id),
         crate::voice::unit(id),
         crate::smartchat::linux::unit(id),
+        crate::botvoice::linux::unit(id),
     ]
 }
 

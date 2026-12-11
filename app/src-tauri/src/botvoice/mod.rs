@@ -10,6 +10,7 @@
 //!
 //! A bot's voice never changes when the pack grows: only bots without a line get a new voice.
 
+pub mod linux;
 pub mod live;
 pub mod pack;
 

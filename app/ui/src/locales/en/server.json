@@ -170,6 +170,27 @@
     "onlyOwn": "Only your own sprays can be removed. Turn the logo off instead.",
     "tooMany": "That's {{max}} sprays of your own already. Remove one first."
   },
+  "botvoice": {
+    "linuxBusy": "It's still being set up on the server. Wait for that to finish.",
+    "linuxDidntStart": "The live lines program didn't start. Live lines stay off.",
+    "linuxDidntStartWhy": "The live lines program didn't start ({{reason}}). Live lines stay off.",
+    "linuxMemory": "Live lines need about {{need}} GB of free memory, and this server has {{have}} GB free.",
+    "linuxModelDisk": "Live lines need {{need}} GB on the server's disk for the voice model, and it has {{have}} GB free.",
+    "linuxModelDownloadFailed": "Couldn't download the voice model.",
+    "linuxModelNotWhole": "The voice model didn't download whole.",
+    "linuxNoAvx2": "This server's processor is too old for live lines: they need AVX2.",
+    "linuxNoPack": "The voice pack isn't on the server.",
+    "linuxNoSudo": "The user {{user}} can't use sudo without a password, which live lines need. Give it passwordless sudo, or connect as root.",
+    "linuxOldSystem": "The live lines program can't run on this server: it needs Ubuntu 22.04, Debian 12 or newer.",
+    "linuxOnlyRemote": "That server is on this computer: it uses this computer's bot voices.",
+    "linuxPackDisk": "The voice pack needs {{need}} MB on the server's disk, and it has {{have}} MB free.",
+    "linuxPackDownloadFailed": "Couldn't download the voice pack.",
+    "linuxPackNoVoices": "The voice pack download has no voices.ini.",
+    "linuxPackNotWhole": "The voice pack didn't download whole.",
+    "linuxPackUnpack": "The voice pack couldn't be unpacked.",
+    "linuxServiceStays": "Its service couldn't be removed.",
+    "linuxSetUpFailed": "Couldn't set up bot voices on the server ({{reason}}). Try again."
+  },
   "browser": {
     "couldntReachLonerStrike": "Couldn't reach the Loner-Strike server list.",
     "couldntReachTheLonerStrike": "Couldn't reach the Loner-Strike server list. Check your internet connection.",
