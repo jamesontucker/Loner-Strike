@@ -88,6 +88,8 @@ export type Lineup = {
   tag?: string;
   /** breakables the throw needs broken first (*12 or a targetname); a grenades drill breaks them */
   breaks?: string[];
+  /** doors the throw needs open first (*60 or a targetname); a grenades drill opens them */
+  opens?: string[];
 };
 /** The Grenades page's Throw filter (lineups.rs throw_group): stand and duck are Standing */
 export type ThrowGroup = "standing" | "running" | "jump";

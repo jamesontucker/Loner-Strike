@@ -355,8 +355,10 @@ impl Drill {
         // grenades: the breakables the map's lineups need broken (gm_practice breaks them at drill
         // start, every round start and after a reset), whichever lineups this drill cycles
         if self.kind == "grenades" {
-            for b in super::lineups::break_targets(lineups).iter().filter(|b| super::lineups::valid_break(b)).take(16) {
-                o += &format!("break {b}\n");
+            let breaks = super::lineups::break_targets(lineups).into_iter().map(|b| ("break", b));
+            let opens = super::lineups::open_targets(lineups).into_iter().map(|b| ("open", b));
+            for (verb, b) in breaks.chain(opens).filter(|(_, b)| super::lineups::valid_break(b)).take(16) {
+                o += &format!("{verb} {b}\n");
             }
         }
         let want: Vec<&super::lineups::Lineup> = if self.lineups.is_empty() { lineups.iter().collect() } else { lineups.iter().filter(|l| self.lineups.contains(&l.id)).collect() };
@@ -526,6 +528,11 @@ mod tests {
         d.kind = "prefire".into();
         assert!(!d.to_ini(&lineups).contains("\nbreak "), "only grenades drills break things");
         assert!(!Drill { kind: "grenades".into(), ..d.clone() }.to_ini(&[lu(1, &[])]).contains("\nbreak "));
+        // doors to open go the same way (nuke's lobby door)
+        let door = super::super::lineups::Lineup { id: 5000, opens: vec!["*60".into()], ..lu(5000, &[]) };
+        let g = Drill { kind: "grenades".into(), ..d.clone() };
+        let ini = g.to_ini(&[door.clone(), lu(5001, &["*29"]), door]);
+        assert!(ini.contains("\nbreak *29\nopen *60\n") && ini.matches("\nopen ").count() == 1, "{ini}");
     }
 
     #[test]

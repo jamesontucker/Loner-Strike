@@ -61,6 +61,8 @@ pub struct Lineup {
     /// breakables the throw needs broken first (`needs=break:<*N|targetname>[;...]`): brush
     /// models (`*12`) or targetnames
     pub breaks: Vec<String>,
+    /// doors the throw needs open first (`needs=open:<*N|targetname>`, e.g. nuke's lobby door)
+    pub opens: Vec<String>,
 }
 
 /// A breakable a lineup can name: a brush model (`*12`) or a targetname
@@ -73,9 +75,14 @@ pub fn valid_break(w: &str) -> bool {
 
 /// `needs=break:*12;break:vent_b` -> ["*12", "vent_b"] (other needs and bad names are left out)
 pub fn parse_needs(v: &str) -> Vec<String> {
+    parse_needs_of(v, "break:")
+}
+
+/// `needs=open:*60;break:*12` -> ["*60"] for "open:" (the same names as breakables)
+pub fn parse_needs_of(v: &str, verb: &str) -> Vec<String> {
     let mut out: Vec<String> = vec![];
     for n in v.split(';') {
-        if let Some(w) = n.trim().strip_prefix("break:") {
+        if let Some(w) = n.trim().strip_prefix(verb) {
             if valid_break(w) && !out.iter().any(|x| x == w) {
                 out.push(w.to_string());
             }
@@ -86,8 +93,17 @@ pub fn parse_needs(v: &str) -> Vec<String> {
 
 /// The distinct breakables a set of lineups needs broken, in their order (for drill.ini)
 pub fn break_targets(lineups: &[Lineup]) -> Vec<String> {
+    targets(lineups.iter().flat_map(|l| l.breaks.iter()))
+}
+
+/// The distinct doors a set of lineups needs open, in their order (for drill.ini)
+pub fn open_targets(lineups: &[Lineup]) -> Vec<String> {
+    targets(lineups.iter().flat_map(|l| l.opens.iter()))
+}
+
+fn targets<'a>(it: impl Iterator<Item = &'a String>) -> Vec<String> {
     let mut out: Vec<String> = vec![];
-    for b in lineups.iter().flat_map(|l| l.breaks.iter()) {
+    for b in it {
         if !out.contains(b) {
             out.push(b.clone());
         }
@@ -147,6 +163,7 @@ fn from_throw(map: &str, t: &format::Throw, source: &str) -> Option<Lineup> {
         record: Record { best: -1, ..Default::default() },
         tag: o.get("tag").map(|x| x.replace('_', " ").chars().filter(|c| !c.is_control()).take(60).collect()).unwrap_or_default(),
         breaks: o.get("needs").map(|x| parse_needs(x)).unwrap_or_default(),
+        opens: o.get("needs").map(|x| parse_needs_of(x, "open:")).unwrap_or_default(),
     })
 }
 
@@ -319,6 +336,12 @@ mod tests {
         assert!(valid_break("*12") && valid_break("vent_grate-1"));
         assert!(!valid_break("*") && !valid_break("*1a") && !valid_break("a b") && !valid_break("x;y") && !valid_break(""));
         assert_eq!(parse_needs("break:*3; break:*3 ;nav:x"), vec!["*3".to_string()]);
+        assert_eq!(parse_needs_of("open:*60;break:*3;open:bad/x;open:*60", "open:"), vec!["*60".to_string()]);
+        let text = "lsp 1\nthrow id=5000 kind=smoke at=1,2,3 view=0,0 vel=1,2,3 land=4,5,6 how=run tag=needs_the_lobby_door_open needs=open:*60 lib=era name=Lobby smoke\n";
+        let (t, _) = format::parse(text).unwrap();
+        let l = from_throw("de_nuke", &t.throws[0], "era").unwrap();
+        assert_eq!((l.opens.clone(), l.breaks.len()), (vec!["*60".to_string()], 0));
+        assert_eq!(open_targets(&[l.clone(), l]), vec!["*60".to_string()]);
     }
 
     #[test]

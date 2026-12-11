@@ -274,11 +274,18 @@ public task_setup()
 /* breakables a lineup needs broken (drill.ini "break <*N|targetname>"): broken by the brain
    (ls_prac break) at drill start, every round start (they come back each round) and after a reset */
 new g_Breaks[MAX_BREAKS][32], g_NBreaks;
+/* and doors one needs open (drill.ini "open <*N|targetname>", e.g. nuke's lobby door): the same times */
+new bool:g_BreakOpen[MAX_BREAKS];
 
 stock run_breaks()
 {
 	for (new i = 0; i < g_NBreaks; i++)
-		ls_brain_now("ls_prac break %s", g_Breaks[i]);
+	{
+		if (g_BreakOpen[i])
+			ls_brain_now("ls_prac open %s", g_Breaks[i]);
+		else
+			ls_brain_now("ls_prac break %s", g_Breaks[i]);
+	}
 }
 
 public task_breaks()
@@ -446,8 +453,11 @@ load_drill()
 			read_rules(line);
 		else if (equali(w[0], "site"))
 			g_Site = site_of(w[1]);
-		else if (equali(w[0], "break") && w[1][0] && g_NBreaks < MAX_BREAKS)
+		else if ((equali(w[0], "break") || equali(w[0], "open")) && w[1][0] && g_NBreaks < MAX_BREAKS)
+		{
+			g_BreakOpen[g_NBreaks] = equali(w[0], "open") != 0;
 			copy(g_Breaks[g_NBreaks++], 31, w[1]);
+		}
 		else if (equali(w[0], "plan"))
 		{
 			copy(g_Plan, charsmax(g_Plan), w[1]);
