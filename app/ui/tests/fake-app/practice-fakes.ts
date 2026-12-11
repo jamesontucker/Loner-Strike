@@ -1,0 +1,79 @@
+// Play > Practice for the fake app (fake-api.ts): drills, the de_dust2 lineup library with a
+// record, sessions with mistakes and trends, a Career to count off-nights in. Shapes follow
+// app/src-tauri/src/practice (mod.rs, sessions.rs, lineups.rs).
+
+const DAY = 86400;
+const NOW = 1765400000;
+
+const card = (id: string, kind: string, map: string, name: string, description: string, spots = 0, source = "") => ({ id, name, description, kind, map, builtin: true, source, author: "", spots, spawns: 0 });
+const DRILLS = [
+  card("grenades", "grenades", "*", "Grenades", "Lineups, path preview, instant rethrow, flash check and a bot that shows you"),
+  card("flashcheck", "grenades", "*", "Flash check", "Flash the spots CTs hold near each site; bots say how long they were blind"),
+  card("flashcheck_dust2", "grenades", "de_dust2", "Flash check: Dust2", "Flash the spots era CTs held near each site", 6, "era"),
+  card("aim", "aim", "*", "Aim", "Bots on spots at 1.6 ranges: still, strafing or rushing; taps, bursts and stopped shots scored"),
+  card("aim_100", "aim", "*", "100 kills", "Kill 100 bots as fast as you can (kills a minute, head share, stopped shots)"),
+  card("warmup", "aim", "*", "Warmup: 3 aim, 7 DM", "Three minutes on bots, then seven of deathmatch, as players warm up before a match"),
+  card("targets", "targets", "*", "Targets", "Target wall drills: fast aim, grid, intensive, reflex, burst, angles, sliding, tracking"),
+  card("dm", "dm", "*", "Deathmatch", "Respawns, rifles, bots that hunt"),
+  card("dm_hs", "dm", "*", "Headshot deathmatch", "Only headshots count"),
+  card("prefire_dust2_long", "prefire", "de_dust2", "Prefire: Long A", "Long A: bots where era CTs held (7 of 7 from 3,800 HLTV rounds)", 7, "era"),
+  card("prefire_dust2_short", "prefire", "de_dust2", "Prefire: Short A", "Catwalk to A: the spots era CTs held", 5, "era"),
+  card("prefire_dust2_tunnels", "prefire", "de_dust2", "Prefire: B tunnels", "Upper tunnels into B: car, back plat, window", 6, "era"),
+  card("retake", "retake", "*", "Retakes", "Every round starts after the plant: Ts in post-plant spots, you and CT bots come from varied spots"),
+  card("retake_dust2", "retake", "de_dust2", "Retakes: Dust2", "Retakes with era numbers: where the bomb went down and where Ts sat after", 12, "era"),
+  card("execute", "execute", "*", "Executes", "Run one plan with four bots against a sparring side, again and again"),
+  { ...card("my_b_hold", "prefire", "de_dust2", "B hold, my way", "The spots I lose to on pugs", 4, "mine"), builtin: false },
+];
+
+const career = { host: { id: "c1", clan: "Basement Heroes", left: 1, form: [0.1, 0.05], utility: 2 }, joined: [], per_week: 2, min_active_minutes: 10 };
+
+const summary = (id: string, drill: string, kind: string, ago: number, active: number, o: Record<string, unknown> = {}) => ({
+  id, drill, name: null, kind, map: "de_dust2", player: "Jinx", started: NOW - ago, ended: NOW - ago + active * 60 + 300, final: true,
+  minutes: active + 5, active_minutes: active, offnight_ok: active >= 10, throws: 0, landed: 0, kills: 0, hs_pct: 0, hit_pct: 0, stopped_pct: 0,
+  taps: 0, bursts: 0, score: 0, wallbangs: 0, rounds: 0, won: 0, lost: 0, steps: 0, react_ms: null, ttd_ms: null, best_run_ms: null, counted: null, ...o,
+});
+const SESSIONS = [
+  summary("1765390000-jinx", "grenades", "grenades", DAY, 24, { throws: 31, landed: 22 }),
+  summary("1765300000-jinx", "warmup", "aim", 2 * DAY, 12, { kills: 212, hs_pct: 41, hit_pct: 34, stopped_pct: 71, react_ms: 380, kpm: 17, counted: { career: "c1", kind: "aim", at: NOW - 2 * DAY } }),
+  summary("1765200000-jinx", "prefire_dust2_long", "prefire", 3 * DAY, 9, { kills: 27, hs_pct: 78, react_ms: 310, best_run_ms: 7400, steps: 9 }),
+  summary("1765100000-jinx", "retake_dust2", "retake", 6 * DAY, 18, { rounds: 6, won: 4, lost: 2, kills: 11 }),
+];
+const MISTAKES = [
+  { type: "lineup", map: "de_dust2", id: 5003, tries: 6, landed: 2 },
+  { type: "spot", map: "de_dust2", drill: "prefire_dust2_long", name: "pit", deaths: 3, best_ms: 640 },
+  { type: "retake_time", lost: 2, median_secs_left: 14 },
+  { type: "moving_shots", pct: 29, shots: 610 },
+];
+const week = Math.floor((NOW / DAY + 3) / 7);
+const TRENDS = [
+  { week, active_minutes: 45, kills: 239, hs_pct: 45, throws: 31, landed_pct: 71, sessions: 3 },
+  { week: week - 1, active_minutes: 28, kills: 120, hs_pct: 38, throws: 12, landed_pct: 58, sessions: 2 },
+  { week: week - 2, active_minutes: 12, kills: 60, hs_pct: 33, throws: 0, landed_pct: 0, sessions: 1 },
+];
+
+const lu = (id: number, kind: string, how: string, name: string, from: string, to: string, side: string, source: string, at: number[], land: number[], n = 0, rec = { tries: 0, landed: 0, best: -1 }, used_by: string[] = []) => ({
+  id, map: "de_dust2", kind, how, name, tip: "", at: [...at, 0], view: [-20, 90], land: [...land, 0], r: 48, n, from, to, side, source, exact: true, used_by, record: rec,
+});
+const LINEUPS = [
+  lu(5001, "smoke", "jump", "Mid doors smoke", "T spawn", "mid doors", "t", "era", [-250, -650], [-380, 1700], 560, { tries: 5, landed: 3, best: 18 }),
+  lu(5002, "flash", "stand", "Top mid flash over CT mid", "Top mid", "CT mid", "t", "era", [-300, 800], [200, 2000], 772),
+  lu(5003, "flash", "stand", "Long doors pop flash", "T long", "long doors", "t", "era", [600, 300], [1000, 900], 520, { tries: 6, landed: 2, best: 41 }),
+  lu(5004, "he", "run", "Pit car HE to outside long", "A car", "outside long", "ct", "era", [1300, 2350], [800, 800], 1059),
+  lu(5005, "smoke", "stand", "Cross smoke for the A push", "Long doors", "CT cross", "t", "book", [1050, 1000], [350, 2150], 0, undefined, ["compLexity long take"]),
+  lu(5006, "flash", "stand", "B tunnels pop flash", "Upper tunnel", "B site", "t", "book", [-1700, 1150], [-1750, 2000]),
+  lu(7, "smoke", "jump", "My xbox smoke", "T ramp", "xbox", "t", "mine", [100, 450], [-180, 950], 0, { tries: 6, landed: 4, best: 9 }),
+];
+
+export function practice(path: string, post: boolean, o: { idle?: boolean }): unknown {
+  if (post) {
+    if (path === "/api/practice/start") return { ok: true, live: !o.idle, map: "de_dust2" };
+    if (path === "/api/practice/do") return { ok: true, reply: ["prac_do ok"] };
+    return { ok: true };
+  }
+  if (path === "/api/practice") return { kinds: ["grenades", "aim", "targets", "dm", "prefire", "retake", "execute", "custom"], drills: DRILLS, maps: [{ map: "de_dust2", library: 6, drills: 6, routes: 4 }, { map: "de_inferno", library: 5, drills: 5 }], last: SESSIONS[0], running: !o.idle, career };
+  if (path.startsWith("/api/practice/lineups/")) return { map: "de_dust2", lineups: path.endsWith("de_dust2") ? LINEUPS : [], mistakes: MISTAKES.filter((m) => m.type === "lineup") };
+  if (path === "/api/practice/sessions") return { sessions: SESSIONS, mistakes: MISTAKES, trends: TRENDS, career };
+  if (path.startsWith("/api/practice/plans/")) return { t: ["compLexity default split", "Fast B"], ct: ["2-1-2 standard"], styles: ["rush", "awp", "slow", "fakes", "plain"] };
+  if (path.startsWith("/api/practice/placed")) return { bots: [{ map: "de_dust2", x: 1, y: 2, z: 3, yaw: 90, pitch: 0, stance: "duck", team: "ct" }], spawns: [], plants: [{ map: "de_dust2", x: 4, y: 5, z: 6, site: "b" }] };
+  return null;
+}

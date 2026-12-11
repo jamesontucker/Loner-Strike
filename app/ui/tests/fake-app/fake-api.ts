@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { practice } from "./practice-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "..", "fixtures", "career", `${name}.json`), "utf8"));
@@ -274,6 +275,8 @@ const careerList = { careers: [{ ...fixture("list").careers[0], id: career.caree
 
 export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean } = {}): unknown {
   const srv = target ? SERVERS.find((s) => s.id === target) : null;
+  // Play > Practice (practice-fakes.ts)
+  if (path.startsWith("/api/practice")) return practice(path, post, o);
   // Career
   if (path === "/api/career") return careerList;
   if (path.startsWith("/api/career/")) {

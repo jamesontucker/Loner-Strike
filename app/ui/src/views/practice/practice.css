@@ -1,0 +1,107 @@
+/* Play > Practice (practice-plan/practice-mockup.html) */
+.prac-last { margin: 4px 0 0; color: var(--bone-dim); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.prac-live { display: grid; gap: 8px; margin: 12px 0 0; border-inline-start: 3px solid var(--signal); }
+.prac-live-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.prac-live p { margin: 0; }
+
+.prac-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 14px 0 4px; }
+.prac-mode { border: 0; text-align: start; background: var(--panel); box-shadow: var(--raised); border-radius: 3px; padding: 9px 11px 10px; display: grid; gap: 2px; color: var(--bone-dim); align-content: start; }
+.prac-mode b { font-size: 15px; color: var(--bone); }
+.prac-mode span { font-size: 12.5px; line-height: 1.25; color: var(--bone-faint); }
+.prac-mode em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--signal); margin-top: 2px; }
+.prac-mode:hover b { color: var(--signal); }
+.prac-mode[aria-pressed="true"] { background: var(--panel-2); box-shadow: inset 0 0 0 2px var(--signal), var(--raised); }
+
+.prac-pane { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; margin-top: 12px; align-items: start; }
+@media (max-width: 980px) { .prac-pane { grid-template-columns: minmax(0, 1fr); } }
+.prac-stack { display: grid; gap: 12px; align-content: start; }
+.prac-stack > .panel, .prac-pane > .panel { min-width: 0; }
+.prac-field { margin-bottom: 10px; }
+.prac-field > span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--bone-faint); }
+.prac-field select, .prac-field .search { max-width: 320px; }
+.prac-filters { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: end; }
+.prac-chips { margin: 2px 0 10px; }
+.prac-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.prac-desc { margin: 0 0 12px; }
+.prac-inline { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 14px; }
+.prac-inline .search { width: 150px; }
+.prac-linkish { border: 0; background: none; padding: 0; color: var(--signal); font-weight: 600; cursor: pointer; }
+.prac-linkish:hover { text-decoration: underline; }
+
+/* drill lists */
+.prac-drills { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.prac-drills li { background: var(--side); box-shadow: var(--sunken); border-radius: 3px; padding: 8px 10px; display: grid; gap: 2px; }
+.prac-drills li[role="option"] { cursor: pointer; }
+.prac-drills li[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--signal); background: rgba(217, 207, 141, .08); }
+.prac-drills li:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.prac-drills small { color: var(--bone-faint); font-size: 13px; }
+.prac-drills .prac-actions { margin-top: 6px; }
+.prac-drill-top { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.prac-drill-top h3 { margin: 0; }
+.prac-kind { font-weight: 600; }
+
+/* where a thing came from */
+.prac-src { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 8px; white-space: nowrap; background: var(--bg); color: var(--bone-dim); }
+.prac-src.era { background: #5a5130; color: var(--signal); }
+.prac-src.book { background: #3f4e5a; color: #b8d0e5; }
+.prac-src.mine { background: #4b5a3e; color: var(--ok); }
+.prac-src.community, .prac-src.comm { background: #5a4740; color: var(--danger); }
+
+/* the lineup table */
+.prac-lu { width: 100%; border-collapse: collapse; font-size: 14px; }
+.prac-lu td, .prac-lu th { padding: 6px 8px; border-bottom: 1px solid var(--bevel-lo); text-align: start; vertical-align: top; }
+.prac-lu th { font-size: 11px; color: var(--bone-faint); text-transform: uppercase; letter-spacing: .04em; }
+.prac-lu tbody tr { cursor: pointer; }
+.prac-lu tbody tr:hover td { background: rgba(217, 207, 141, .05); }
+.prac-lu tr.on td { background: rgba(217, 207, 141, .12); }
+.prac-lu tr:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.prac-lu small { display: block; color: var(--bone-faint); font-size: 12px; margin-top: 2px; }
+.prac-lu .prac-rec { white-space: nowrap; font-size: 13px; }
+.prac-k { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; background: var(--bone-faint); }
+.prac-k.smoke { background: #c3cbd2; }
+.prac-k.flash { background: #f6f3d2; }
+.prac-k.he { background: #f0a24e; }
+.prac-missed { margin-top: 10px; font-size: 14px; }
+.prac-missed ul { margin: 4px 0 0; padding-inline-start: 18px; }
+
+/* the lineups from above */
+.prac-map { margin: 0; padding: 8px; background: var(--side); box-shadow: var(--sunken); }
+.prac-map svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.prac-map figcaption { margin-top: 4px; }
+.prac-throw { cursor: pointer; }
+.prac-throw line { stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .55; }
+.prac-throw circle { fill: currentColor; }
+.prac-throw circle.land { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.prac-throw.smoke { color: #c3cbd2; }
+.prac-throw.flash { color: #f6f3d2; }
+.prac-throw.he { color: #f0a24e; }
+.prac-throw.on line { stroke-width: 2.2; opacity: 1; stroke-dasharray: none; }
+.prac-throw.on circle.land { stroke-width: 2.5; }
+
+.prac-detail dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; margin: 10px 0 0; font-size: 14px; }
+.prac-detail dt { color: var(--bone-faint); font-weight: 600; }
+.prac-detail dd { margin: 0; }
+.prac-jump p { margin: 4px 0 0; }
+
+/* numbers */
+.prac-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 8px; }
+.prac-stat div { background: var(--side); box-shadow: var(--sunken); border-radius: 3px; padding: 6px 10px; }
+.prac-stat b { display: block; font-size: 19px; color: var(--bone); font-variant-numeric: tabular-nums; }
+.prac-stat span { font-size: 12px; color: var(--bone-faint); }
+.prac-career { border-inline-start: 3px solid var(--ok); background: rgba(195, 212, 155, .08); padding: 8px 12px; font-size: 14px; margin: 0; }
+
+/* review */
+.prac-mistakes { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; font-size: 14px; }
+.prac-mistakes li > span { margin-inline-end: 8px; }
+.prac-trends { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.prac-trends th, .prac-trends td { padding: 4px 6px; border-bottom: 1px solid var(--bevel-lo); text-align: end; white-space: nowrap; }
+.prac-trends th:first-child, .prac-trends td:first-child { text-align: start; }
+.prac-trends th { font-size: 11px; color: var(--bone-faint); text-transform: uppercase; letter-spacing: .03em; }
+.prac-bar { display: inline-block; height: 8px; background: var(--signal); opacity: .7; border-radius: 1px; margin-inline-end: 6px; vertical-align: 0; }
+.prac-sessions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.prac-session { background: var(--side); box-shadow: var(--sunken); border-radius: 3px; padding: 9px 11px; display: grid; gap: 2px; }
+.prac-session .prac-stat div { background: var(--panel); box-shadow: var(--raised); }
+.prac-session .prac-actions { margin-top: 8px; }
+.prac-ok { color: var(--ok); font-weight: 600; margin-top: 6px; }
+.prac-field > .seg { justify-self: start; }
+.prac .check-row { font-size: 14px; }

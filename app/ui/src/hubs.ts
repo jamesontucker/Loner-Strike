@@ -67,6 +67,7 @@ export const HUBS: HubDef[] = [
     groups: [{ id: "online", label: () => tr("nav:group.online") }],
     pages: [
       sec("play", "play", { label: () => tr("nav:page.quickPlay") }),
+      sec("practice", "csdm"),
       sec("bots", "bots", { live: true }),
       sec("match", "rules", { live: true }),
       sec("fun", "effects", { live: true }),
