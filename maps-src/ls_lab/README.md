@@ -44,8 +44,9 @@ yards and approaches the map is about 4900 x 3700.
   round it under the gallery (1408 x 1120 in all). A sunken seating pit (benches for cover), the reception desk,
   planters. **Two stairs** (SW, NE) up to the gallery and **one ladder** (east, defenders only: it starts 76 up over a
   40-high step creatures can't climb).
-- **Ground floor** round it: the **cargo bay** (W, **G1** roll door to the truck yard), the **lobby** (E, **G2** glass
-  front to the parking lot), the **service corridor** (S, **G3** to the service yard and the sewer outfall), the
+- **Ground floor** round it: the **cargo bay** (W, **G1** roll door to the truck yard) and the **lobby** (E, **G2** glass
+  front to the parking lot), each with a blast baffle across its middle (cover at the gate; no straight line from the
+  atrium out to the yard, which keeps the yards out of the atrium's VIS), the **service corridor** (S, **G3** to the service yard and the sewer outfall), the
   **containment corridor** (N, **G4** blast door from the breached cells). The **armory** (security office, N:
   counter wall to wall, `lst_shop` behind it, the only buy zone, the upgrade bench), labs A and B (SW), the specimen
   lab (NW), records and decontamination (NE), the cafeteria (SE).

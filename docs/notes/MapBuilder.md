@@ -81,3 +81,28 @@ The Last Stand kit (plugins/game/kits/laststand.kit.json) has new markers; pleas
 - `ls_marker kind=lst_box`: 2-3 spots for the mystery box (it moves between them).
 All need `mode=laststand`. My test pack (scratchpad, not committed) used: perks at (-200 200), (200 200), (-200 -100),
 (200 -100), (0 300); bench (300 330); traps (-630 0), (630 0), (0 -570); boxes (-150 -250), (150 -250); all z 4.
+
+## 2026-12-10 — ls_lab v1 (Kestrel Annex), the second Last Stand map
+Design: ~/loner-strike-bench/parked-content/PLAN.md section 3 (approved). Source maps-src/ls_lab (build_map.py →
+ls_lab.map, README.md has the layout); ships as plugins/game/maps/ls_lab.bsp/.nav/.res and overviews/ls_lab.bmp/.txt.
+- **Generator**: every open space is a box (rooms, 32-thick walls between them, doors, the six gate openings, yards,
+  the atrium's shaft and light well); the rest of the world box is solid, cut on the volumes' edges and merged into
+  803 world brushes, each face textured by the room it faces (NULL where it faces nothing; yard walls SKY above the
+  roofline). 310 detail brushes (stairs: noclip steps + a CLIP ramp; ladders as on ls_outpost; balconies, railings,
+  props, flush light panels). The placement validator refuses overlaps, stairs/ladders that don't meet floors,
+  floating/buried props, lights in brushes, spawns in solids, entities in brushes or off the floor, unknown textures.
+- **Compiled on the PC** (SDHLT 1.3.1 x64, the compile routes' commands with -low -threads 4, below-normal priority,
+  Normal then Final, in a build slot): no leak, no warnings. Clipnodes 4784/32767 (14.6 %), AllocBlock 10/64
+  (15.6 %), planes 3.6 %, worldfaces 7.8 %.
+- **Nav**: navgen.py, 324 areas. **mapcheck.py: all pass** (32 + 32 spawns OK, 324 of 324 areas reachable, 0 traps,
+  4 raised pockets each with 2+ ways out, 3 of 3 ladders joined, 34 items and markers on the walk, each of the 6
+  spawners reaches a gate, none reaches a CT spawn or the base with the barricades up).
+- **r_speeds estimate** (from the BSP: world faces in PVS leaves inside a 90-degree view, facing the camera; the
+  engine draws about that many): from the gallery over the atrium, worst of 2,160 views 881, median 344, 90 % under 690. The
+  cargo bay's and lobby's blast baffles keep the truck yard and the parking lot out of the atrium's VIS.
+- **Editor Checks** (`our_maps_pass`, now over ls_lab too): pass; only notes (12 texture seams where the gallery's
+  scale-2 floor meets scale-1 door floors, 172 hidden faces that could be NULL).
+- **Overview**: rendered headless with the Radar maker's own code (new ignored test `headless_overview` in
+  tools/overview.rs: LS_OVERVIEW_BSP / LS_OVERVIEW_WADS / LS_OVERVIEW_OUT). .res lists only the overview.
+- **Pending (need a server run on the bench, which was busy):** the .lsv (the brain builds it on first load anyway),
+  `bot_nav_analyze` (hiding/approach spots), the bench sims (8 bots waves 1-10 x3, 24 bots), the user's hand edit.

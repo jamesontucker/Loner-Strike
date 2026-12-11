@@ -1,0 +1,15 @@
+// overview description file for ls_lab.bsp
+// made by Loner-Strike's radar maker
+
+global
+{
+	ZOOM	1.54
+	ORIGIN	0	-80	-32
+	ROTATED	1
+}
+
+layer
+{
+	IMAGE	"overviews/ls_lab.bmp"
+	HEIGHT	-32
+}
