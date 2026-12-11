@@ -303,7 +303,7 @@ pub fn check(at: &str, more: &std::collections::BTreeMap<String, String>, names:
                 if !x.is_finite() {
                     out.push(p(key, Msg::new("tools.weapons.check.number", "Type a number.").en(), true));
                 } else if x < min || x > max {
-                    out.push(p(key, Msg::new("tools.weapons.check.between", "The game keeps this between {{min}} and {{max}}.").arg("min", fmt_num(min)).arg("max", fmt_num(max)).en(), false));
+                    out.push(p(key, Msg::new("tools.classes.outOfRange", "The game keeps this between {{min}} and {{max}}.").arg("min", fmt_num(min)).arg("max", fmt_num(max)).en(), false));
                 }
             }
             Kind::Choice { words } => {

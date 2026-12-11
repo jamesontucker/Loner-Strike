@@ -2757,7 +2757,6 @@
       "check": {
         "auraWho": "aura: who is team or enemy.",
         "baseUnknown": "{{base}} isn't a stock weapon.",
-        "between": "The game keeps this between {{min}} and {{max}}.",
         "bhCount": "Up to 4 behaviors a trigger.",
         "bhKey": "{{word}}: {{key}} isn't one of its settings ({{keys}}).",
         "bhKeyNone": "{{word}}: {{key}} isn't one of its settings (it has none).",

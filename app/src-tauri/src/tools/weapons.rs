@@ -850,7 +850,7 @@ pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
             if !x.is_finite() {
                 out.push(problem(at, k, Msg::new("tools.weapons.check.number", "Type a number."), true));
             } else if x < *lo || x > *hi {
-                out.push(problem(at, k, Msg::new("tools.weapons.check.between", "The game keeps this between {{min}} and {{max}}.").arg("min", fmt_num(*lo)).arg("max", fmt_num(*hi)), false));
+                out.push(problem(at, k, Msg::new("tools.classes.outOfRange", "The game keeps this between {{min}} and {{max}}.").arg("min", fmt_num(*lo)).arg("max", fmt_num(*hi)), false));
             }
         }
         for k in ["class", "fire_mode", "spread", "projectile", "effect", "team"] {
@@ -2055,9 +2055,9 @@ mod tests {
         let p = check(&[Weapon { display: String::new(), ..defaults("blank") }]).into_iter().find(|p| p.field == "display").unwrap();
         let v = serde_json::to_value(&p).unwrap();
         assert_eq!(v["text_key"], "tools.weapons.check.giveShown");
-        let p = problem("a", "rate", Msg::new("tools.weapons.check.between", "The game keeps this between {{min}} and {{max}}.").arg("min", "0.03").arg("max", "5"), false);
+        let p = problem("a", "rate", Msg::new("tools.classes.outOfRange", "The game keeps this between {{min}} and {{max}}.").arg("min", "0.03").arg("max", "5"), false);
         let v = serde_json::to_value(&p).unwrap();
-        assert_eq!((v["text_key"].as_str(), v["text_args"]["max"].as_str()), (Some("tools.weapons.check.between"), Some("5")));
+        assert_eq!((v["text_key"].as_str(), v["text_args"]["max"].as_str()), (Some("tools.classes.outOfRange"), Some("5")));
     }
 
     /// For a bench server (not run by default): the app's own weapons.ini of a few shipped examples,
