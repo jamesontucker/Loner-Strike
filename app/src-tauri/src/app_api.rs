@@ -52,7 +52,7 @@ pub struct Settings {
     /// where new dedicated servers go (None: Loner-Strike/Servers in the usual place)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub servers_dir: Option<String>,
-    /// AI Conversation (experimental): a local model writes bots' replies (smartchat/)
+    /// AI Conversation: a local model writes bots' replies (smartchat/)
     #[serde(default)]
     pub smart_chat: bool,
     /// the AI Conversation model to use (catalog id)

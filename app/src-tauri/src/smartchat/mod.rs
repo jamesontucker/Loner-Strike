@@ -1,4 +1,4 @@
-//! AI Conversation (experimental): a small model on this computer writes bots' replies when
+//! AI Conversation: a small model on this computer writes bots' replies when
 //! the player talks to them, and short back-and-forths between bots. Game events keep
 //! their written lines (gm_botchat.sma, botchat.ini).
 //!

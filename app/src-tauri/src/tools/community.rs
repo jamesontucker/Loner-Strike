@@ -1,4 +1,4 @@
-//! Community creations (Tools, Beta): find, try and publish maps, game modes, prefabs, sprays
+//! Community creations (Tools): find, try and publish maps, game modes, prefabs, sprays
 //! and textures made with Loner-Strike. The full design is in docs/COMMUNITY.md.
 //!
 //! Files live on GameBanana (the app already browses it and installs from it safely). A

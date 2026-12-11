@@ -1,4 +1,4 @@
-// AI Conversation (experimental): a small model on this computer writes bots' replies.
+// AI Conversation: a small model on this computer writes bots' replies.
 // One block, the same everywhere it's switched on: your own game (the Bots page's AI & voice
 // tab, here) and each server's (ServerChatty.tsx). The block holds the switch, the Light/Full choice (with
 // the one recommended for this PC), the model (with its download and progress right there), the

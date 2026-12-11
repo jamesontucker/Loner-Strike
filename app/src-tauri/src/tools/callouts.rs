@@ -1,4 +1,4 @@
-//! The callout editor (Tools, Beta): names places on a map's bot nav ("Catwalk", "Apartments"),
+//! The callout editor (Tools): names places on a map's bot nav ("Catwalk", "Apartments"),
 //! the names bots say on the radio and that bot chat and voice commands understand
 //! (gm_botchat turns "UpperTunnel" into "upper tunnel", knows "cat" and "apps", and so on).
 //!

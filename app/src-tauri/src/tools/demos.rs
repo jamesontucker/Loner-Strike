@@ -1,4 +1,4 @@
-//! The demo manager (Tools > Watch, Beta): the player's demos (`record` in the game, and the
+//! The demo manager (Tools > Watch): the player's demos (`record` in the game, and the
 //! HLTV recordings of the servers on this computer), what's in them, rename, delete, play.
 //!
 //! - `GET  /api/tools/demos`                    every demo: where, name, size, date, map, length

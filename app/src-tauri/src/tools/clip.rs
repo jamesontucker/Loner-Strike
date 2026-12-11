@@ -1,4 +1,4 @@
-//! Demo to clip (Tools > Demos, Beta): a stretch of a demo (the last 30 seconds, or a range up
+//! Demo to clip (Tools > Demos): a stretch of a demo (the last 30 seconds, or a range up
 //! to a minute) as a video or GIF small enough for Discord.
 //!
 //! Nothing here draws the game itself: the game does. The app writes a copy of the demo
