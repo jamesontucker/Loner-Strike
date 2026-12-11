@@ -3,6 +3,7 @@
 // picture, mood, away message and what they remember.
 import { useEffect, useRef, useState } from "react";
 import { postJson, useActions } from "../../api";
+import { useAiKeepAlive } from "../../aiKeepAlive";
 import { hasText, tr, useT } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
 import { hash } from "./art";
@@ -121,17 +122,9 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
       setView(r);
     }, t("locker.sending"));
   const sending = busy(`career:answer:${c.id}`) || busy(`career:say:${c.id}`);
-  // AI Conversation: keep the model up while the Locker room is open
-  useEffect(() => {
-    if (!talk) return;
-    const keep = () => void postJson("/api/smartchat/try/start", {}).catch(() => undefined);
-    keep();
-    const timer = window.setInterval(keep, 20_000);
-    return () => {
-      window.clearInterval(timer);
-      void postJson("/api/smartchat/try/stop", {}).catch(() => undefined);
-    };
-  }, [talk]);
+  // AI Conversation: keep the model up while the Locker room is open (not for long in a minimized or
+  // hidden window: aiKeepAlive.ts)
+  useAiKeepAlive(!!talk);
   const [typed, setTyped] = useState("");
   const to = here?.e.who ?? (chan.startsWith("#") ? shown?.id : chan);
   const say = () =>

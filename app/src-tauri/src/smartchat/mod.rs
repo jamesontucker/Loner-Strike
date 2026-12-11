@@ -49,8 +49,14 @@ use std::time::{Duration, Instant};
 const GEN_TIMEOUT: Duration = Duration::from_millis(4000);
 /// How long loading a model may take before it counts as not working.
 const LOAD_TIMEOUT: Duration = Duration::from_secs(120);
-/// The Try it sheet keeps the server up while it's open; it says so every 20 s.
+/// The Try it sheet (and Career's Locker room) keeps the server up while it's open; it says so every
+/// 20 s. Left (closed, another page) it's stopped at once; a page that just went (the window closed or
+/// reloaded) ends it this long after its last word.
 const TRIAL_KEEPALIVE: Duration = Duration::from_secs(60);
+/// The app's window minimized or hidden this long, and the page not used for as long: its keep-alives
+/// no longer keep the server up (the page stops it itself after two minutes hidden, aiKeepAlive.ts;
+/// this is for a window the page can't tell is hidden). Shown again, the next one starts it again.
+const TRIAL_HIDDEN_LIMIT: Duration = Duration::from_secs(180);
 
 /// One llama-server: a model in use somewhere (your game or a server can each pick Light or
 /// Full, so up to one per model runs).
@@ -67,6 +73,11 @@ struct Runner {
     failed: std::collections::HashMap<String, String>,
     /// the Try it sheet: its model and when it last said it's still open
     trial: Option<(&'static Model, Instant)>,
+    /// when it was last really used: opened or shown again (a start that isn't a keep-alive), or a
+    /// message (None: only kept alive since)
+    trial_used: Option<Instant>,
+    /// since when the app's window has been minimized or hidden (None: shown, or not known)
+    hidden_since: Option<Instant>,
     /// what gm_ai_url was last seen or set to in each game, and when it was checked
     cvar: std::collections::HashMap<String, (String, Instant)>,
     /// whether a game was being hosted at the last check
@@ -226,6 +237,7 @@ pub(crate) fn reply_now(req: &ReplyReq) -> Option<String> {
     with_run(|r| {
         if let Some((_, at)) = r.trial.as_mut() {
             *at = Instant::now();
+            r.trial_used = Some(Instant::now());
         }
     });
     write_reply(&req.clone().tidy()).ok().and_then(|w| w.text)
@@ -300,6 +312,35 @@ fn app_addr(st: &Shared) -> Option<String> {
     st.hosts.read().unwrap().iter().find(|h| h.starts_with("127.0.0.1:")).cloned()
 }
 
+/// Whether the app's window is shown (not minimized or hidden); None when there's no window to ask
+/// (tests, or before it's made).
+fn window_shown(st: &Shared) -> Option<bool> {
+    use tauri::Manager;
+    let w = st.app.get()?.get_webview_window("main")?;
+    Some(w.is_visible().ok()? && !w.is_minimized().ok()?)
+}
+
+/// Notes whether the window is shown now; how long it has been minimized or hidden (None: shown).
+/// Asked outside RUN: the window answers from the main thread.
+fn note_window(st: &Shared) -> Option<Duration> {
+    let shown = window_shown(st);
+    with_run(|r| {
+        if shown == Some(false) {
+            Some(r.hidden_since.get_or_insert_with(Instant::now).elapsed())
+        } else {
+            r.hidden_since = None;
+            None
+        }
+    })
+}
+
+/// The Try it sheet's (or Locker room's) server is no longer wanted: nothing heard from the page for
+/// TRIAL_KEEPALIVE, or the window minimized or hidden for TRIAL_HIDDEN_LIMIT and the page not used
+/// for as long.
+fn trial_over(since_ping: Duration, since_use: Option<Duration>, hidden_for: Option<Duration>) -> bool {
+    since_ping > TRIAL_KEEPALIVE || hidden_for.is_some_and(|h| h > TRIAL_HIDDEN_LIMIT) && since_use.is_none_or(|u| u > TRIAL_HIDDEN_LIMIT)
+}
+
 /// Starts, checks or stops the llama-servers to match what's wanted now (one per model in use),
 /// and tells the games. Called every couple of seconds and right after a change.
 pub fn tick(st: &Shared) {
@@ -310,9 +351,11 @@ pub fn tick(st: &Shared) {
     let off: Hosted = all.iter().filter(|(_, _, on, _)| !on).map(|(id, g, _, m)| (id.clone(), g.clone(), *m)).collect();
     let games: Hosted = all.into_iter().filter(|(_, _, on, _)| *on).map(|(id, g, _, m)| (id, g, m)).collect();
     let exe = runtime::server_exe();
+    let hidden = note_window(st);
     with_run(|r| {
-        if r.trial.is_some_and(|(_, at)| at.elapsed() > TRIAL_KEEPALIVE) {
+        if r.trial.is_some_and(|(_, at)| trial_over(at.elapsed(), r.trial_used.map(|u| u.elapsed()), hidden)) {
             r.trial = None;
+            r.trial_used = None;
         }
         // a new game is a new try for a model that didn't work last time
         if !games.is_empty() != r.game_on {
@@ -833,6 +876,7 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         let running = with_run(|r| {
             if r.trial.is_some_and(|(t, _)| t.id == m.id) {
                 r.trial = None;
+                r.trial_used = None;
             }
             r.running.iter().position(|x| x.server.model.id == m.id).map(|i| r.running.remove(i))
         });
@@ -871,6 +915,10 @@ const SAMPLES: &[(&str, &str, &str)] = &[("Gordon", "s", "tilted"), ("xX_Sn1p3r_
 #[derive(Deserialize)]
 struct TryStart {
     model: Option<String>,
+    /// a keep-alive (every 20 s from an open page), not an opening: refused while the window has been
+    /// minimized or hidden for TRIAL_HIDDEN_LIMIT
+    #[serde(default)]
+    keep: bool,
 }
 
 /// Opens (or keeps open) the Try it sheet's server.
@@ -880,12 +928,23 @@ async fn api_try_start(State(st): State<Shared>, headers: HeaderMap, on: Option<
     }
     let m = req.model.as_deref().and_then(catalog::model).filter(|m| m.offered() && runtime::has_model(m)).or_else(chosen);
     let Some(m) = m else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.downloadAModelFirst", "Download a model first.").en()}))) };
+    let hidden = {
+        let st = st.clone();
+        tokio::task::spawn_blocking(move || note_window(&st)).await.ok().flatten()
+    };
+    // (a keep-alive from a page in a window minimized or hidden too long: the server isn't kept for it)
+    if req.keep && hidden.is_some_and(|h| h > TRIAL_HIDDEN_LIMIT) {
+        return (StatusCode::OK, Json(json!({"ok": true, "paused": true, "status": status_json()})));
+    }
     let changed = with_run(|r| {
         let changed = r.trial.map_or(true, |(t, _)| t.id != m.id);
         if changed {
             r.failed.remove(m.id);
         }
         r.trial = Some((m, Instant::now()));
+        if !req.keep {
+            r.trial_used = Some(Instant::now());
+        }
         changed
     });
     if changed {
@@ -898,7 +957,10 @@ async fn api_try_stop(State(st): State<Shared>, headers: HeaderMap, on: Option<a
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    with_run(|r| r.trial = None);
+    with_run(|r| {
+        r.trial = None;
+        r.trial_used = None;
+    });
     let _ = tokio::task::spawn_blocking(move || tick(&st)).await;
     (StatusCode::OK, Json(json!({"ok": true})))
 }
@@ -918,6 +980,7 @@ async fn api_try(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
     with_run(|r| {
         if let Some((_, at)) = r.trial.as_mut() {
             *at = Instant::now();
+            r.trial_used = Some(Instant::now());
         }
     });
     let message = reply::plain(&req.message, 160);
@@ -983,6 +1046,24 @@ pub fn owner_routes() -> Router<Shared> {
 #[cfg(test)]
 mod sync_tests {
     use super::*;
+
+    #[test]
+    fn the_try_it_server_ends_when_left_or_hidden_too_long() {
+        let s = Duration::from_secs;
+        // an open page says so every 20 s: kept
+        assert!(!trial_over(s(20), Some(s(20)), None));
+        // the page went without a word (closed window, reload): 60 s after its last one
+        assert!(!trial_over(s(59), None, None));
+        assert!(trial_over(s(61), None, None));
+        // shown, never used, kept alive for an hour: still wanted (the Locker room left open)
+        assert!(!trial_over(s(20), Some(s(3600)), None));
+        // minimized or hidden: kept for the limit, then not, however often it's kept alive
+        assert!(!trial_over(s(20), Some(s(3600)), Some(s(170))));
+        assert!(trial_over(s(20), Some(s(3600)), Some(s(181))));
+        assert!(trial_over(s(20), None, Some(s(181))));
+        // ...unless it was used in that time (an agent trying it while the window is minimized)
+        assert!(!trial_over(s(20), Some(s(30)), Some(s(600))));
+    }
 
     #[test]
     fn model_cvars_only_sent_when_they_differ() {

@@ -10,6 +10,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, OptionsInfo, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
+import { useAiKeepAlive } from "../aiKeepAlive";
 import { DocsLink } from "./DocsLink";
 import { OrderFiles } from "./OrderFiles";
 
@@ -352,31 +353,16 @@ export function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) 
   const [asking, setAsking] = useState(false);
   const field = useRef<HTMLInputElement>(null);
 
-  // the server runs while the sheet is open (said again every 20 s), and stops when it closes
-  useEffect(() => {
-    let live = true;
-    const start = () =>
-      postJson<{ error?: string }>("/api/smartchat/try/start", { model })
-        .then((r) => {
-          if (r.error && live) toast(serverText(r), true);
-          reload();
-        })
-        .catch(() => null);
-    start();
-    const t = window.setInterval(start, 20000);
-    return () => {
-      live = false;
-      clearInterval(t);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model]);
-  useEffect(
-    () => () => {
-      postJson("/api/smartchat/try/stop", {})
-        .catch(() => null)
-        .then(reload);
+  // the server runs while the sheet is open (said again every 20 s), and stops when it closes (or after
+  // two minutes with the window minimized or hidden: aiKeepAlive.ts)
+  useAiKeepAlive(
+    true,
+    model,
+    (r) => {
+      if (r.error) toast(serverText(r), true);
+      reload();
     },
-    [],
+    reload,
   );
 
   const s = info.status;
