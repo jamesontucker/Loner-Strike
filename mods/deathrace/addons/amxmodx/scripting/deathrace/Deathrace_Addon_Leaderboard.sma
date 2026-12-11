@@ -69,7 +69,8 @@ public plugin_init()
 	
 	// Register: Ham
 	RegisterHam(Ham_Weapon_PrimaryAttack, "weapon_knife", "Ham_Knife_PrimaryAttack_Post", 1)
-	RegisterHam(Ham_Spawn, "player", "Ham_PlayerSpawn_Post", 1)
+	// Loner-Strike: RegisterHamPlayer - RegisterHam on "player" never fires for CZ bots (their own class)
+	RegisterHamPlayer(Ham_Spawn, "Ham_PlayerSpawn_Post", 1)
 	
 	// Register: Logevent
 	register_logevent("Logevent_Roundend", 2, "1=Round_End");

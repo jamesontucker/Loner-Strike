@@ -40,7 +40,8 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	
 	// Register: Ham
-	RegisterHam(Ham_Spawn, "player", "Ham_PlayerSpawn_Post", 1)
+	// Loner-Strike: RegisterHamPlayer - RegisterHam on "player" never fires for CZ bots (their own class)
+	RegisterHamPlayer(Ham_Spawn, "Ham_PlayerSpawn_Post", 1)
 	
 	// Register: Event
 	register_event("HLTV", "Event_NewRound", "a", "1=0", "2=0");

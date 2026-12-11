@@ -74,11 +74,12 @@ public plugin_init()
 	// Register: Ham
 	RegisterHam(Ham_Touch, "func_breakable", "Ham_TouchCrate_Pre", 0);
 	RegisterHam(Ham_TakeDamage, "func_breakable", "Ham_DamageCrate_Pre", 0)
-	RegisterHam(Ham_TakeDamage, "player", "Ham_DamagePlayer_Pre", 0)
+	// Loner-Strike: RegisterHamPlayer - RegisterHam on "player" never fires for CZ bots (their own class)
+	RegisterHamPlayer(Ham_TakeDamage, "Ham_DamagePlayer_Pre", 0)
 	
 	RegisterHam(Ham_Use, "func_button", "Ham_PressButton_Post", 1);
-	RegisterHam(Ham_Spawn, "player", "Ham_PlayerSpawn_Post", 1);
-	RegisterHam(Ham_Killed, "player", "Ham_PlayerKilled_Post", 1);
+	RegisterHamPlayer(Ham_Spawn, "Ham_PlayerSpawn_Post", 1);
+	RegisterHamPlayer(Ham_Killed, "Ham_PlayerKilled_Post", 1);
 	
 	// Register: Message
 	register_message(get_user_msgid("TextMsg"), "Message_TextMsg");
@@ -333,7 +334,10 @@ public Ham_DamageCrate_Pre(entity, inflictor, attacker, Float:damage, bits)
 	if(pev_valid(entity)
 	&& is_user_alive(attacker)
 	&& !g_boolRoundended
-	&& (get_user_weapon(attacker) == CSW_KNIFE || bits & DMG_CRUSH) 
+	// Loner-Strike: the knife only when it's the knife's own hit (inflictor is the player): an HE grenade's
+	// blast that breaks a crate while its thrower holds the knife gave the thrower that crate - a death crate
+	// across the room killed them
+	&& ((get_user_weapon(attacker) == CSW_KNIFE && inflictor == attacker) || bits & DMG_CRUSH) 
 	&& g_arrayPlayers[attacker][PLAYER_ENT_BLOCK] != entity)
 	{	
 		if( (pev(entity, pev_health) - damage) <= 0.0 )

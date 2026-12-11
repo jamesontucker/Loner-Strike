@@ -126,9 +126,11 @@ public plugin_init()
 	register_event("TextMsg", "event_round_restart", "a", "2=#Game_Commencing", "2=#Game_will_restart_in");
 	register_event("HLTV", "event_new_round", "a", "1=0", "2=0");
 
-	RegisterHam(Ham_Spawn,"player","ham_player_spawn",1);
-	RegisterHam(Ham_Killed,"player","ham_player_killed",1);
-	RegisterHam(Ham_Player_ResetMaxSpeed,"player","ham_player_resetmaxspeed",1);
+	// Loner-Strike: RegisterHamPlayer - RegisterHam on "player" never fires for CZ bots (their own class)
+	RegisterHamPlayer(Ham_Spawn, "ham_player_spawn",1);
+	RegisterHamPlayer(Ham_Killed, "ham_player_killed",1);
+	RegisterHamPlayer(Ham_Player_ResetMaxSpeed, "ham_player_resetmaxspeed",1);
+	czBotHams = 1; // Loner-Strike: RegisterHamPlayer covers CZ bots, so czbot_hook_ham must not register them twice
 	RegisterHam(Ham_Think,"grenade","ham_grenade_think",0);
 	RegisterHam(Ham_Use, "player_weaponstrip", "ham_player_weaponstrip_use", 1);
 	

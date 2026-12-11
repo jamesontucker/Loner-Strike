@@ -72,8 +72,9 @@ public plugin_init()
 	register_dictionary("deathrace.txt")	// Loner-Strike
 	
 	// Register: Ham
-	RegisterHam(Ham_Item_PreFrame, "player", "Ham_PlayerResetMaxSpeed_Post", 1)
-	RegisterHam(Ham_Spawn, "player", "Ham_PlayerSpawn_Post", 1)
+	// Loner-Strike: RegisterHamPlayer - RegisterHam on "player" never fires for CZ bots (their own class)
+	RegisterHamPlayer(Ham_Item_PreFrame, "Ham_PlayerResetMaxSpeed_Post", 1)
+	RegisterHamPlayer(Ham_Spawn, "Ham_PlayerSpawn_Post", 1)
 	
 	// Install: Crates
 	g_trieCrates = TrieCreate()
