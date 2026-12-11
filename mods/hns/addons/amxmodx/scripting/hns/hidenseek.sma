@@ -113,7 +113,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
 new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase;
-new hns_bot_debug;
+new hns_bot_debug, hns_bot_plan_climb;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
@@ -501,6 +501,10 @@ public plugin_init()
 	RegisterHam(Ham_Spawn, "player", "fwdHamPlayerSpawnPost", 1, true);
 	RegisterHam(Ham_TakeDamage, "player", "fwdHamTakeDamageBot", 0, true);
 	hns_bot_debug = register_cvar("hns_bot_debug", "0", 0, 0.0);
+	// (1: a seeker its route can't take up to a plan stop on a roof is walked there by its brain. Off: on
+	// hns_floppytown that cost seekers more falls to their death than the roofs' sweep won - seekers won 39%
+	// of 64 rounds with the plan against 51% of 63 without, 4.0 falls a round against 2.5)
+	hns_bot_plan_climb = register_cvar("hns_bot_plan_climb", "0", 0, 0.0);
 	
 	register_event("TextMsg", "eventRestartAttempt", g_sA, "2&#Game_w");
 	register_clcmd("fullupdate", "cmdFullupdate", -1, g_sBlank);
@@ -5403,7 +5407,7 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 		{
 			// (a stop up off this floor that gm_botnav's route doesn't get to: the brain climbs to it)
 			if( g_HsTarget[plr] == -3 && (status == BN_FAILED || hnsbot_stuck(plr, fNow)) && fTo[2] - fMe[2] > 100.0 && !g_bPlBrain[plr]
-				&& ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, fTo[0], fTo[1], fTo[2] + 36.0) )
+				&& get_pcvar_num(hns_bot_plan_climb) && ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, fTo[0], fTo[1], fTo[2] + 36.0) )
 			{
 				botnav_stop(plr);
 				g_bPlBrain[plr] = true;
