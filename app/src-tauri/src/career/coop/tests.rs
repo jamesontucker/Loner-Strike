@@ -379,3 +379,25 @@ fn the_host_on_the_nights_server_by_steamid_else_from_this_computer() {
     assert_eq!(nights::host_userid(status, "", false), None, "through a tunnel: never by address");
     assert_eq!(nights::host_userid(status, "STEAM_0:1:4242", false), Some(7));
 }
+
+#[test]
+fn game_feel_counts_each_person() {
+    let mut c = career(&format!("c-coop-feel-{}", crate::control::random_hex(3)));
+    let (m, _) = link::test_add(&c.id, "Kev", "STEAM_0:1:5151", "");
+    let pid = kev(&mut c, &m.id);
+    c.player_mut(&pid).unwrap().bench = false;
+    let n = Night { id: "w1".into(), kind: "match".into(), vs: c.others[0].id.clone(), map: "de_dust2".into(), maxrounds: 30, how: "coop".into(), state: "next".into(), ..Default::default() };
+    let mut k = get(&c);
+    k.ready = Some(Ready { night: "w1".into(), answers: [(m.id.clone(), "ready".to_string())].into_iter().collect(), ..Default::default() });
+    put(&mut c, &k);
+    let t = crate::career::feel::tonight(&c, &n, false, None);
+    let mine: Vec<_> = t.contracts.iter().filter(|x| x.who == pid).collect();
+    let on = t.features.get("contracts").copied().unwrap_or("off");
+    if on != "off" {
+        assert_eq!(mine.len(), 1 + (on == "on") as usize, "{on}");
+        let kinds: Vec<_> = t.contracts.iter().map(|x| x.kind).collect();
+        let mut uniq = kinds.clone();
+        uniq.dedup();
+        assert_eq!(kinds.len(), uniq.len(), "one of each kind: {kinds:?}");
+    }
+}
