@@ -18,7 +18,7 @@ export function FriendsRow({ bots }: { bots: number }) {
   const toast = useToast();
   const { run, busy } = useActions();
   const [warn, setWarn] = useState(false);
-  // folded to "2 of 8 coming · Change" unless opened (remembered here, per computer)
+  // folded to "2 coming (up to 8) · Change" unless opened (remembered here, per computer)
   const [open, setOpen] = useState(() => {
     try {
       return localStorage.getItem("ls.botFriendsOpen") === "1";
