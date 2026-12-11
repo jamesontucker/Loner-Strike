@@ -39,7 +39,9 @@ pub struct Loadout {
     pub knife: bool,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+/// A missing key is its Default below: `bots` and `fight` are -1 ("the drill's own count", "the
+/// spot's own"), never 0, which would mean no bots and bots that never shoot.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(default)]
 pub struct Rules {
     /// seconds (0 none)
@@ -92,6 +94,46 @@ pub struct Rules {
     pub row: String,
     /// executes: a dry run (the other side stands still, as Career's dry run)
     pub dryrun: bool,
+}
+
+impl Default for Rules {
+    fn default() -> Self {
+        Rules {
+            timer: 0,
+            score: String::new(),
+            goal: 0,
+            reset: String::new(),
+            order: String::new(),
+            pick: 0,
+            respawn: 0.0,
+            rounds: 0,
+            hs_only: false,
+            bot_armor: 0,
+            bot_helmet: false,
+            bot_weapon: String::new(),
+            bot_skill: 0.0,
+            react_ms: 0,
+            swap: 0,
+            pistol_every: 0,
+            bots: -1,
+            humans: String::new(),
+            phase_aim: 0,
+            phase_dm: 0,
+            skip_after: 0,
+            ct: 0,
+            t: 0,
+            dmg_bots: 0,
+            dmg_you: 0,
+            refill: false,
+            challenge: 0,
+            moves: String::new(),
+            speed: 0,
+            fight: -1,
+            noreload: false,
+            row: String::new(),
+            dryrun: false,
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
@@ -425,6 +467,15 @@ pub fn delete(id: &str) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_drill_without_bots_or_fight_keeps_its_own() {
+        let d: Drill = serde_json::from_str(r#"{"id":"x","name":"x","kind":"retake","map":"de_dust2","rules":{"timer":0}}"#).unwrap();
+        assert_eq!((d.rules.bots, d.rules.fight), (-1, -1));
+        assert_eq!((Rules::default().bots, Rules::default().fight), (-1, -1));
+        let d: Drill = serde_json::from_str(r#"{"id":"x","name":"x","kind":"retake","map":"de_dust2"}"#).unwrap();
+        assert_eq!((d.rules.bots, d.rules.fight), (-1, -1));
+    }
 
     #[test]
     fn builtins_are_valid_and_unique() {
