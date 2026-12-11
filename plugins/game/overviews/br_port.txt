@@ -1,0 +1,15 @@
+// overview description file for br_port.bsp
+// made by Loner-Strike's radar maker
+
+global
+{
+	ZOOM	0.77
+	ORIGIN	0	-64	-400
+	ROTATED	1
+}
+
+layer
+{
+	IMAGE	"overviews/br_port.bmp"
+	HEIGHT	-400
+}
