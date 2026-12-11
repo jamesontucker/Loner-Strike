@@ -224,14 +224,22 @@ fn wanted() -> bool {
     load_settings().smart_chat || crate::playvoice::is_on() || crate::servers::load().iter().any(|e| e.remote.is_none() && (e.chatty.enabled || e.voice.enabled))
 }
 
-fn start(model: &std::path::Path) -> Option<Running> {
+/// Starts ls-intent on the model. Never takes RUN (the caller holds no lock and stores what comes
+/// back; `no_card` read under it): the first start used to read no_card and clear runs_on here
+/// while tick() held RUN, and the watch thread waited on itself for good (std's Mutex isn't
+/// re-entrant): no orders model, a stuck AI & voice tab and a stuck quit.
+fn start(model: &std::path::Path, no_card: bool) -> Option<Running> {
     // (the graphics card where there is one: the Vulkan build next to the processor one on Windows,
     // where Vulkan's loader is installed (it comes with the card's driver); on a Mac the one build
     // has Metal. Either way the processor build takes over when it doesn't work out.)
-    let card = !with_run(|r| r.no_card) && card_here();
+    #[cfg(test)]
+    let stub = tests::STUB_EXE.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    #[cfg(not(test))]
+    let stub: Option<PathBuf> = None;
+    let card = stub.is_none() && !no_card && card_here();
     let vk = (card && !cfg!(target_os = "macos")).then(|| crate::voice::program("ls-intent-vk", "intent-agent")).flatten();
     let on_card = card && (vk.is_some() || cfg!(target_os = "macos"));
-    let exe = match vk {
+    let exe = match stub.or(vk) {
         Some(e) => e,
         None => crate::voice::program("ls-intent", "intent-agent")?,
     };
@@ -256,7 +264,6 @@ fn start(model: &std::path::Path) -> Option<Running> {
             }
         });
     }
-    with_run(|r| r.runs_on = None);
     Some(Running { child, port, file: model.to_path_buf(), ready: false, started: Instant::now(), on_card })
 }
 
@@ -303,25 +310,28 @@ fn measure(port: u16, small: bool) {
     }
 }
 
-/// Starts, checks or stops it to match what's wanted now, and tells the games.
-fn tick(st: &Shared) {
-    let hosted = crate::smartchat::hosted(st);
-    let games = games(st);
-    let file = model().filter(|_| !games.is_empty());
-    let addr = with_run(|r| {
-        let Some(file) = file else {
+/// Starts, checks or stops it to match what's wanted (`file`: the model to run, None: nothing wants
+/// it; `no_games`: none at all), in three steps so RUN is never held while something slow or
+/// something that takes RUN runs: what to do is decided under the lock, the stops, the port check
+/// and the start happen after it's let go, and what came of them is stored under it again. The
+/// address games are told (empty until it listens).
+fn keep_running(file: Option<PathBuf>, no_games: bool, start: impl FnOnce(&std::path::Path, bool) -> Option<Running>) -> String {
+    let mut stops: Vec<Child> = Vec::new();
+    // 1. decide: what stops, and the port to look at
+    let (go_on, probe) = with_run(|r| {
+        let Some(file) = &file else {
             if let Some(x) = r.run.take() {
-                crate::sys::stop_child(x.child, Duration::from_secs(1));
+                stops.push(x.child);
             }
-            if games.is_empty() {
+            if no_games {
                 r.failed = false;
             }
-            return String::new();
+            return (false, None);
         };
         // (the other size was picked)
-        if r.run.as_ref().is_some_and(|x| x.file != file) {
+        if r.run.as_ref().is_some_and(|x| x.file != *file) {
             if let Some(x) = r.run.take() {
-                crate::sys::stop_child(x.child, Duration::from_secs(1));
+                stops.push(x.child);
             }
         }
         // (the card build that stopped, said it's on the processor after all, or didn't get ready in
@@ -331,36 +341,78 @@ fn tick(st: &Shared) {
         });
         if card_out {
             if let Some(x) = r.run.take() {
-                crate::sys::stop_child(x.child, Duration::from_secs(1));
+                stops.push(x.child);
             }
             r.no_card = true;
             r.runs_on = None;
         }
+        let mut probe = None;
         if let Some(x) = r.run.as_mut() {
             if !matches!(x.child.try_wait(), Ok(None)) {
                 r.run = None;
                 r.failed = true;
             } else if !x.ready {
-                // (it listens once the model's loaded)
-                x.ready = std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], x.port).into(), Duration::from_millis(200)).is_ok();
-                if x.ready {
-                    let (port, small) = (x.port, x.file == SMALL.path());
+                probe = Some((x.port, x.started));
+            }
+        }
+        (true, probe)
+    });
+    for c in stops.drain(..) {
+        crate::sys::stop_child(c, Duration::from_secs(1));
+    }
+    let Some(file) = file.filter(|_| go_on) else { return String::new() };
+    // 2. (it listens once the model's loaded)
+    let listens = probe.map(|(port, _)| std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), Duration::from_millis(200)).is_ok());
+    // 3. what the look found (the same run still), and whether to start one
+    let start_with = with_run(|r| {
+        if let (Some((port, started)), Some(ok)) = (probe, listens) {
+            if let Some(x) = r.run.as_mut().filter(|x| x.port == port && x.started == started) {
+                x.ready = ok;
+                if ok {
+                    let small = x.file == SMALL.path();
                     std::thread::spawn(move || measure(port, small));
-                }
-                if !x.ready && x.started.elapsed() > Duration::from_secs(90) {
+                } else if started.elapsed() > Duration::from_secs(90) {
                     if let Some(x) = r.run.take() {
-                        crate::sys::stop_child(x.child, Duration::from_secs(1));
+                        stops.push(x.child);
                     }
                     r.failed = true;
                 }
             }
         }
-        if r.run.is_none() && !r.failed {
-            r.run = start(&file);
-            r.failed = r.run.is_none();
+        let want = r.run.is_none() && !r.failed;
+        if want {
+            // (its reader sets it from the new one's "ready" line)
+            r.runs_on = None;
         }
-        r.run.as_ref().filter(|x| x.ready).map(|x| format!("127.0.0.1:{}", x.port)).unwrap_or_default()
+        want.then_some(r.no_card)
     });
+    for c in stops.drain(..) {
+        crate::sys::stop_child(c, Duration::from_secs(1));
+    }
+    // 4. a start, outside the lock; kept unless another got in first (then this one goes)
+    if let Some(no_card) = start_with {
+        let new = start(&file, no_card);
+        let extra = with_run(|r| {
+            if r.run.is_some() {
+                return new;
+            }
+            r.failed = new.is_none();
+            r.run = new;
+            None
+        });
+        if let Some(x) = extra {
+            crate::sys::stop_child(x.child, Duration::from_secs(1));
+        }
+    }
+    with_run(|r| r.run.as_ref().filter(|x| x.ready).map(|x| format!("127.0.0.1:{}", x.port)).unwrap_or_default())
+}
+
+/// Starts, checks or stops it to match what's wanted now, and tells the games.
+fn tick(st: &Shared) {
+    let hosted = crate::smartchat::hosted(st);
+    let games = games(st);
+    let file = model().filter(|_| !games.is_empty());
+    let addr = keep_running(file, games.is_empty(), start);
     // the games: asked every 10 s (a map change may reset it), told when it differs
     with_run(|r| r.told.retain(|k, _| hosted.iter().any(|(id, _)| id == k)));
     for (id, g) in &hosted {
@@ -547,6 +599,73 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A stand-in for ls-intent (start() runs it instead of looking for the real one)
+    pub(super) static STUB_EXE: Mutex<Option<PathBuf>> = Mutex::new(None);
+
+    /// The order model's first start deadlocked the watch thread (2026-12-10): tick() held RUN and
+    /// start() took it again. Now a start runs with RUN free: through the real start() and a stub
+    /// ls-intent, with a start that takes RUN itself first (it would wait for good if called under
+    /// the lock), on a thread the test gives 20 s. Then: it runs, it's ready once its port
+    /// listens, the games get its address, and it stops when nothing wants it.
+    #[test]
+    fn a_start_never_waits_on_its_own_lock() {
+        let d = std::env::temp_dir().join(format!("ls-orders-lock-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let model = d.join("stub-model.gguf");
+        std::fs::write(&model, b"GGUF stub").unwrap();
+        // (stays up 8 s, listens on nothing: the test listens on its port in its place)
+        let stub = if cfg!(windows) {
+            let p = d.join("ls-intent-stub.cmd");
+            std::fs::write(&p, "@ping -n 9 127.0.0.1 >nul\r\n").unwrap();
+            p
+        } else {
+            let p = d.join("ls-intent-stub");
+            std::fs::write(&p, "#!/bin/sh\nsleep 8\n").unwrap();
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+            }
+            p
+        };
+        *STUB_EXE.lock().unwrap() = Some(stub);
+        with_run(|r| *r = Runner::default());
+        let tick_once = |file: Option<PathBuf>, no_games: bool| {
+            let (tx, rx) = std::sync::mpsc::channel();
+            std::thread::spawn(move || {
+                let addr = keep_running(file, no_games, |m, no_card| {
+                    // (as the old start() did: under the lock this never returns)
+                    let _ = with_run(|r| r.no_card);
+                    start(m, no_card)
+                });
+                let _ = tx.send(addr);
+            });
+            rx.recv_timeout(Duration::from_secs(20)).expect("a tick finishes: RUN isn't taken twice")
+        };
+        assert_eq!(tick_once(Some(model.clone()), false), "", "started, not listening yet");
+        let port = with_run(|r| {
+            assert!(!r.failed && r.runs_on.is_none());
+            let x = r.run.as_mut().expect("it runs");
+            assert!(matches!(x.child.try_wait(), Ok(None)), "the stub is up");
+            assert!(!x.on_card, "the stub is never the card build");
+            x.port
+        });
+        // the AI & voice tab's look at it isn't kept waiting
+        assert!(!with_run(|r| r.failed));
+        assert_eq!(tick_once(Some(model.clone()), false), "", "still nothing on its port");
+        // its port listens: ready, and the games are told where
+        let l = std::net::TcpListener::bind(("127.0.0.1", port)).unwrap();
+        assert_eq!(tick_once(Some(model.clone()), false), format!("127.0.0.1:{port}"));
+        assert!(with_run(|r| r.run.as_ref().is_some_and(|x| x.ready)));
+        drop(l);
+        // nothing wants it: stopped (outside the lock), and a fresh try next time
+        assert_eq!(tick_once(None, true), "");
+        assert!(with_run(|r| r.run.is_none() && !r.failed));
+        *STUB_EXE.lock().unwrap() = None;
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn the_big_one_only_where_its_quick() {
