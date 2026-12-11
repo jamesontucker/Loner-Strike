@@ -1103,7 +1103,10 @@ load_mesh(step, t0)
 				}
 				g_AdjFirst[g_AN] = n
 			}
-			for (; g_MeshAt < g_AN && ms_since(t0) < PLAN_MS; g_MeshAt++)
+			// (the first area always, the same tick: g_Deg is the write cursors now, and with the tick's
+			// time used up before the loop the part above ran again next tick on them - their sum went
+			// over MAX_ADJ: "no bot navigation ... mesh step 1, mesh there" on a busy server)
+			for (; g_MeshAt < g_AN && (g_MeshAt == 0 || ms_since(t0) < PLAN_MS); g_MeshAt++)
 			{
 				new a = g_MeshAt
 				new exits = botnav_area(a, c) >> 8
