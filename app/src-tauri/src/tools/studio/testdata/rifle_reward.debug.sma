@@ -1291,8 +1291,9 @@ stock lsg_clean(const src[], dst[], len)
 	for (new i = 0; src[i] && j < len; i++)
 	{
 		new c = src[i]
-		// (bytes of letters past ASCII too: a translated reason is UTF-8, and none of its bytes is a quote or ;)
-		if (c >= 128 || isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
+		// (bytes of letters past ASCII too, which AMX Mod X holds as negative cells: a translated
+		// reason is UTF-8, and none of its bytes is a quote or ;)
+		if (c < 0 || c > 127 || isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
 			dst[j++] = c
 	}
 	dst[j] = 0
