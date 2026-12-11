@@ -3207,12 +3207,12 @@ pub(crate) fn remote_starting(id: &str) -> bool {
 }
 
 pub fn start(id: &str) -> Result<(), String> {
-    start_as(id, false)
+    start_as(id, false).inspect(|_| crate::hostwatch::starting(id))
 }
 
 /// start, by the updater once a server's updates are in (or put back)
 pub(crate) fn start_after_update(id: &str) -> Result<(), String> {
-    start_as(id, true)
+    start_as(id, true).inspect(|_| crate::hostwatch::starting(id))
 }
 
 fn start_as(id: &str, by_update: bool) -> Result<(), String> {

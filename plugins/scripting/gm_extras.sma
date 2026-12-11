@@ -828,7 +828,9 @@ public task_lslink_files()
 // ls-voice (the bots' voice helper) writes one file per request, "<number>.cmd": "feed <port>"
 // (where the engine sends players' voice), "ask <userid> <words>" (a line the bots answer), "heard
 // <userid> <words>" or "miss <userid>" (shown to that player alone), or "state <starting|ready|
-// missing|stopped>" (how voice is doing; the app writes the last two). Only these, checked here; every 10 s this plugin writes status.txt (the map, then the bots' names)
+// missing|stopped>" (how voice is doing; the app writes the last two), or "talk host <1|0>" (Play voice hears the
+// host talking, or not). Only these, checked here; this plugin writes status.txt (the map, then the bots' names)
+// as soon as the folder is there on a new map, then every 10 s
 // for it. The folder only exists when voice is on.
 
 public task_lsvoice()
@@ -837,6 +839,13 @@ public task_lsvoice()
 	formatex(dir, charsmax(dir), "%s/lsvoice", g_DataDir)
 	if (!dir_exists(dir))
 		return
+	// (status.txt at once on a new map, not 10 s in: ls-voice keeps what it hears until the game answers)
+	static bool:status_written
+	if (!status_written)
+	{
+		status_written = true
+		voice_status(dir)
+	}
 	new file[64], FileType:type, line[256], path[240]
 	new h = open_dir(dir, file, charsmax(file), type)
 	if (!h)
@@ -890,6 +899,14 @@ voice_request(line[])
 	{
 		copy(g_VoiceState, charsmax(g_VoiceState), rest)
 		g_VoiceStateAt = get_gametime()
+	}
+	// "talk host 1|0" (Play voice hearing the host talk, always on): bots wait for him to finish
+	else if (equal(word, "talk"))
+	{
+		new who[8], on[4]
+		strtok2(rest, who, charsmax(who), on, charsmax(on), ' ', TRIM_FULL)
+		if (equal(who, "host") && !is_dedicated_server())
+			host_talks(str_to_num(on) != 0)
 	}
 	else if (equal(word, "ask"))
 	{
@@ -1030,6 +1047,7 @@ public cmd_ls_ptt(id)
 	read_argv(1, arg, charsmax(arg))
 	if (str_to_num(arg))
 		voice_talked(id)
+	host_talks(str_to_num(arg) != 0)
 	formatex(path, charsmax(path), "%s/ptt.txt", dir)
 	formatex(tmp, charsmax(tmp), "%s/ptt.txt.new", dir)
 	new f = fopen(tmp, "wt")
@@ -1041,6 +1059,16 @@ public cmd_ls_ptt(id)
 		delete_file(path)
 	rename_file(tmp, path, 1)
 	return PLUGIN_HANDLED
+}
+
+// The host is talking to the bots or has stopped: gm_botvoice's bots wait for him (one voice at a time)
+host_talks(bool:on)
+{
+	if (callfunc_begin("on_host_talk", "gm_botvoice.amxx") == 1)
+	{
+		callfunc_push_int(on ? 1 : 0)
+		callfunc_end()
+	}
 }
 
 voice_status(const dir[])

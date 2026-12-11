@@ -49,6 +49,9 @@ use std::time::{Duration, Instant};
 const GEN_TIMEOUT: Duration = Duration::from_millis(4000);
 /// How long loading a model may take before it counts as not working.
 const LOAD_TIMEOUT: Duration = Duration::from_secs(120);
+/// Seconds between the plugin's prompt warm-ups (gm_ai_model_warm_gap) for a llama-server on this
+/// computer: each waits for the one before anyway, so this is back to back
+const WARM_GAP: &str = "0.25";
 /// The Try it sheet keeps the server up while it's open; it says so every 20 s.
 const TRIAL_KEEPALIVE: Duration = Duration::from_secs(60);
 
@@ -262,17 +265,18 @@ fn wanted_anywhere(play: bool) -> bool {
     play || !local_servers_on().is_empty()
 }
 
-/// Games on this computer hosting a map, whether each has AI Conversation on, and the model it
-/// picked: the player's own game (`play`, the Bots page's switch) and dedicated servers running
+/// Games on this computer hosting a map (or being started, or briefly not answering: hostwatch.rs),
+/// whether each has AI Conversation on, and the model it picked: the player's own game (`play`, the Bots page's switch) and dedicated servers running
 /// here (each its own switch and pick). Never a server on another machine (127.0.0.1 there is
 /// that machine).
 fn hosting(st: &Shared, s: &crate::app_api::Settings) -> Vec<(String, std::sync::Arc<crate::game::Game>, bool, &'static Model)> {
     let mut out = Vec::new();
-    if let Some(g) = st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && g.state()["online"] == true) {
+    // (hosting from the start of the game, and through blips: hostwatch.rs)
+    if let Some(g) = st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && crate::hostwatch::hosting("local", g)) {
         out.push(("local".to_string(), g, s.smart_chat, play_model_in(s)));
     }
     for e in crate::servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && crate::servers::running(&e.id)) {
-        if let Some(g) = crate::servers::game_for(&e.id, || None).filter(|g| g.remote.is_none() && g.state()["online"] == true) {
+        if let Some(g) = crate::servers::game_for(&e.id, || None).filter(|g| g.remote.is_none() && crate::hostwatch::hosting(&e.id, g)) {
             let m = server_model(&e, s);
             out.push((e.id.clone(), g, e.chatty.enabled, m));
         }
@@ -343,6 +347,11 @@ pub fn tick(st: &Shared) {
             } else if !x.ready {
                 if x.server.healthy() {
                     x.ready = true;
+                    crate::hostwatch::mark("llama-server ready (model loaded)");
+                    // (one tiny ask first, while the map may still be loading: the weights are read in
+                    // and its buffers made now, not on the first bot's reply)
+                    let port = x.server.port;
+                    std::thread::spawn(move || runtime::warm(port));
                 } else if x.started.elapsed() > LOAD_TIMEOUT {
                     r.failed.insert(x.server.model.id.into(), "The model took too long to load.".into());
                     gone.push(i);
@@ -360,7 +369,10 @@ pub fn tick(st: &Shared) {
             }
             let slots = runtime::trained_slots(bot_count(games.iter().filter(|(_, _, x)| x.id == m.id)));
             match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|e| runtime::Server::start(e, m, slots)) {
-                Ok(server) => r.running.push(Running { server, started: Instant::now(), ready: false }),
+                Ok(server) => {
+                    crate::hostwatch::mark(&format!("llama-server started ({})", m.id));
+                    r.running.push(Running { server, started: Instant::now(), ready: false })
+                }
                 Err(e) => {
                     r.failed.insert(m.id.into(), e);
                 }
@@ -388,11 +400,21 @@ fn bot_count<'a>(games: impl Iterator<Item = &'a (String, std::sync::Arc<crate::
     games
         .filter_map(|(_, g, _)| {
             let s = &g.state()["state"];
-            let n = s["bots"].as_u64().unwrap_or(0).max(s["quota"].as_u64().unwrap_or(0));
+            let mut n = s["bots"].as_u64().unwrap_or(0).max(s["quota"].as_u64().unwrap_or(0));
+            // (a game still loading its map: the bot count it's starting with, from its saved settings)
+            if n == 0 {
+                n = saved_quota(&g.data).unwrap_or(0);
+            }
             (n > 0).then_some(n as usize)
         })
         .max()
         .unwrap_or(10)
+}
+
+/// bot_quota as the game's saved settings have it (data/gamemodes/global.cfg: `bot_quota "10"`)
+fn saved_quota(data: &std::path::Path) -> Option<u64> {
+    let t = crate::sys::read_latin1(&data.join("global.cfg")).ok()?;
+    t.lines().find_map(|l| l.trim().strip_prefix("bot_quota ").map(|v| v.trim().trim_matches('"').to_string())).and_then(|v| v.parse().ok())
 }
 
 /// What the plugin is told for the trained model: its address, slots, prompt layout and order gate.
@@ -434,6 +456,10 @@ pub(crate) fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
 /// gm_ai_url / gm_ai_model in the game, as wanted_cvars says. Asked every 10 s (a map change
 /// or a plugin reload may reset them) or when they should change.
 fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, m: Option<&'static Model>) {
+    // (a game still loading its map, or not answering for a moment, is told once it answers)
+    if !crate::hostwatch::answering(g) {
+        return;
+    }
     let (url, want) = wanted_cvars(st, m);
     let key = format!("{url}|{}|{}|{}|{}|{}", want.addr, want.slots, want.fmt, want.order_p, want.langs);
     let fresh = with_run(|r| r.cvar.get(id).is_some_and(|(v, at)| *v == key && at.elapsed() < Duration::from_secs(10)));
@@ -456,6 +482,15 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, m: Option<&'static Mo
                     [read_cvar(g, "gm_ai_model_fmt"), read_cvar(g, "gm_ai_model_slots"), read_cvar(g, "gm_ai_model_order_p"), read_cvar(g, "gm_ai_model_langs")]
                 };
                 let [fmt, slots, order_p, langs] = have;
+                // (a llama-server on this computer warms each bot's prompt start back to back, not one a
+                // second: every bot's slot is ready within seconds of the address, not a minute later)
+                // (LS_HOSTWATCH_OLD: the old way, for the timeline test)
+                if !want.addr.is_empty() && now != want.addr && !(cfg!(debug_assertions) && std::env::var_os("LS_HOSTWATCH_OLD").is_some()) {
+                    let _ = g.rcon.send(&format!("gm_ai_model_warm_gap {WARM_GAP}"));
+                }
+                if !want.addr.is_empty() && now != want.addr {
+                    crate::hostwatch::mark("AI Conversation's address told to the game");
+                }
                 for cmd in model_commands(&now, fmt.as_deref(), slots.as_deref(), order_p.as_deref(), langs.as_deref(), &want) {
                     let _ = g.rcon.send(&cmd);
                 }
@@ -515,7 +550,9 @@ fn told_by_us(r: &Runner, id: &str) -> bool {
 pub fn watch(st: Shared) {
     std::thread::spawn(drop_unlisted_models);
     std::thread::spawn(move || loop {
-        std::thread::sleep(Duration::from_secs(2));
+        // (every half second while a model is loading, so the game hears of it as soon as it's ready)
+        let loading = with_run(|r| r.running.iter().any(|x| !x.ready));
+        std::thread::sleep(Duration::from_millis(if loading { 500 } else { 2000 }));
         let idle = with_run(|r| r.running.is_empty() && r.trial.is_none() && r.cvar.is_empty() && r.model_set.is_empty()) && !wanted_anywhere(load_settings().smart_chat);
         if !idle {
             tick(&st);
@@ -1008,6 +1045,16 @@ mod sync_tests {
         // turned off: only the address is cleared
         assert_eq!(model_commands(m, Some("8"), Some("11"), Some("0.7"), Some("en"), &ModelCvars::default()), vec!["gm_ai_model \"\"".to_string()]);
         assert!(model_commands("", None, None, None, None, &ModelCvars::default()).is_empty());
+    }
+
+    #[test]
+    fn a_loading_games_bots_come_from_its_saved_settings() {
+        let d = std::env::temp_dir().join(format!("ls-quota-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        assert_eq!(saved_quota(&d), None);
+        std::fs::write(d.join("global.cfg"), "bot_quota_mode \"normal\"\nbot_quota \"14\"\n").unwrap();
+        assert_eq!(saved_quota(&d), Some(14));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]
