@@ -225,11 +225,14 @@ fn main() {
             // a small screen (the Steam Deck's 1280 x 800, its taskbar and the title bar take
             // the rest): the window opens maximized, which the desktop fits between its panels
             let mut small = false;
+            // the smallest the window may be: never more than the screen (a Deck's desktop scaled
+            // to 125% is 1024 x 640 points, under the usual 820 x 600 once its taskbar is counted)
+            let (mut min_w, mut min_h) = (820.0, 600.0);
             if let Ok(Some(m)) = app.primary_monitor() {
-                let size = m.size().to_logical::<f64>(m.scale_factor());
-                w = f64::min(w, size.width - 40.0);
-                h = f64::min(h, size.height - 60.0);
-                small = size.height < 900.0;
+                let screen = m.size().to_logical::<f64>(m.scale_factor());
+                let work = m.work_area().size.to_logical::<f64>(m.scale_factor());
+                (w, h, small) = window_size((screen.width, screen.height), (work.width, work.height));
+                (min_w, min_h) = (f64::min(min_w, w), f64::min(min_h, h));
             }
             // P5: the map editor's "Open in its own window" panels: window.open("") from the
             // app's page gets a real window sharing the page (so it can draw the panel into it);
@@ -262,7 +265,7 @@ fn main() {
                 // and the Studio paste .map text and nodes from other programs)
                 .enable_clipboard_access()
                 .inner_size(w, h)
-                .min_inner_size(820.0, 600.0) // the sidebar scrolls when it doesn't fit
+                .min_inner_size(min_w, min_h) // the sidebar scrolls when it doesn't fit
                 .center()
                 // 1.0.3: made hidden, in the app's own color, and shown once the page is up. Shown
                 // at once, the window was resized (last size, then fit_on_screen) while WebView2
@@ -277,9 +280,10 @@ fn main() {
                     if p.event() == tauri::webview::PageLoadEvent::Finished {
                         PAGE_LOADED.store(true, std::sync::atomic::Ordering::SeqCst);
                         let _ = w.show();
-                        // (a small screen: maximized once it's shown; the Deck's desktop ignores
+                        // (a small screen: maximized once it's shown, the first time only (a page
+                        // reload doesn't undo the person's own size); the Deck's desktop ignores
                         // maximizing a window that's still hidden)
-                        if small {
+                        if small && !MAXIMIZED.swap(true, std::sync::atomic::Ordering::SeqCst) {
                             let _ = w.maximize();
                         }
                         let _ = w.set_focus();
@@ -287,7 +291,7 @@ fn main() {
                 })
                 .build()?;
             fit_on_screen(&window);
-            show_when_loaded(window, start_url);
+            show_when_loaded(window, start_url, small);
             Ok(())
         })
         .build(context())
@@ -330,6 +334,22 @@ fn context() -> tauri::Context<tauri::Wry> {
 
 /// The main window's page has finished loading at least once.
 static PAGE_LOADED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// The main window was maximized once for a small screen (main's setup)
+static MAXIMIZED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// The main window's first size, in points, from the screen's and its work area's (the screen
+/// without panels, docks and menu bars): 1320 x 980 at most, never bigger than the screen
+/// with some room around it, nor than the work area less a title bar; and whether it's a
+/// small screen (under 900 points tall, like the Steam Deck's 1280 x 800), which opens it maximized.
+fn window_size(screen: (f64, f64), work: (f64, f64)) -> (f64, f64, bool) {
+    let mut w = f64::min(1320.0, screen.0 - 40.0);
+    let mut h = f64::min(980.0, screen.1 - 60.0);
+    if work.0 >= 320.0 && work.1 >= 240.0 {
+        w = f64::min(w, work.0);
+        h = f64::min(h, work.1 - 30.0);
+    }
+    (w.max(320.0), h.max(240.0), screen.1 < 900.0)
+}
 
 pub fn page_loaded() -> bool {
     PAGE_LOADED.load(std::sync::atomic::Ordering::SeqCst)
@@ -338,12 +358,16 @@ pub fn page_loaded() -> bool {
 /// The window shows when its page has loaded (on_page_load), else after 2 s anyway (a dark window
 /// beats none: people start the app again); a page still not loaded after 8 s is reloaded, once
 /// (a WebView2 start that hung, or security software holding it up: Microsoft's WebView2 notes).
-fn show_when_loaded(window: tauri::WebviewWindow, url: tauri::Url) {
+fn show_when_loaded(window: tauri::WebviewWindow, url: tauri::Url, small: bool) {
     use std::sync::atomic::Ordering;
     std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_secs(2));
         if !PAGE_LOADED.load(Ordering::SeqCst) {
             let _ = window.show();
+            // (shown early on a small screen: maximized here, as the page's own show would)
+            if small && !MAXIMIZED.swap(true, Ordering::SeqCst) {
+                let _ = window.maximize();
+            }
             let _ = window.set_focus();
         }
         std::thread::sleep(std::time::Duration::from_secs(6));
@@ -578,5 +602,24 @@ fn menu_clicked(app: &tauri::AppHandle, id: &str) {
     }
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.eval(&format!("window.dispatchEvent(new CustomEvent('ls-menu', {{ detail: '{id}' }}))"));
+    }
+}
+
+#[cfg(test)]
+mod window_tests {
+    use super::window_size;
+
+    #[test]
+    fn the_first_window_fits_small_screens() {
+        // a big monitor: the usual size, not maximized
+        assert_eq!(window_size((2560.0, 1440.0), (2560.0, 1400.0)), (1320.0, 980.0, false));
+        // the Steam Deck's desktop at 100% (KDE's taskbar 44 high): fits, and opens maximized
+        let (w, h, small) = window_size((1280.0, 800.0), (1280.0, 756.0));
+        assert!(w <= 1280.0 && h <= 756.0 - 30.0 && small, "{w} x {h}");
+        // the Deck at 125%: 1024 x 640 points, under the usual 820 x 600 minimum once the taskbar counts
+        let (w, h, small) = window_size((1024.0, 640.0), (1024.0, 604.0));
+        assert!(w <= 1024.0 && h <= 574.0 && small, "{w} x {h}");
+        // no work area known: the screen less some room
+        assert_eq!(window_size((1366.0, 768.0), (0.0, 0.0)), (1320.0, 708.0, true));
     }
 }
