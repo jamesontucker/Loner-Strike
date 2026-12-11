@@ -102,6 +102,12 @@ new g_pick, g_whenRound, g_changeNow, bool:g_modeFile;
 new g_cls[33] = { -1, ... }, g_next[33] = { -1, ... };
 new Float:g_ready[33][LSC_SLOTS], g_used[33][LSC_SLOTS], Float:g_lastUse[33][LSC_SLOTS], Float:g_lastAny[33];
 new Float:g_spawnAt[33], bool:g_lowFired[33], Float:g_timerNext[33];
+/* (an ability used this life: a change of class waits for the next spawn, so it can't ready them again) */
+new bool:g_usedLife[33];
+/* (the run speed the fastest class needs: sv_maxspeed is kept at least this high) */
+new g_raiseSpeed;
+/* (the class was given by the mode or a command, lsc_set / Set Class: a bot keeps it, like a person) */
+new bool:g_setBy[33];
 new bool:g_useHeld[33], Float:g_useAt[33], bool:g_useDone[33];
 new bool:g_wasGround[33], Float:g_kbVel[33][3];
 new g_hudText[33][384], Float:g_hudAgain[33], Float:g_hudNext[33];
@@ -284,7 +290,31 @@ stock bool:sound_ok(const p[])
 		return false;
 	new full[80];
 	formatex(full, charsmax(full), "sound/%s", p);
-	return bool:file_exists(full, true);
+	if (file_exists(full, true))
+		return true;
+	/* a dedicated server has none of the game's own sounds (the players have them, in the game's
+	   own files): one in the game's own folders is taken as one of those */
+	return is_dedicated_server() && stock_sound(p);
+}
+
+stock bool:stock_sound(const p[])
+{
+	static const DIRS[][] = { "agrunt/", "ambience/", "apache/", "aslave/", "barnacle/", "barney/", "boid/", "bullchicken/",
+		"buttons/", "common/", "controller/", "debris/", "doors/", "events/", "fans/", "fvox/", "garg/", "gman/", "gonarch/",
+		"hassault/", "headcrab/", "hgrunt/", "holo/", "hornet/", "hostage/", "houndeye/", "ichy/", "items/", "leech/", "misc/",
+		"nihilanth/", "plats/", "player/", "radio/", "roach/", "scientist/", "squeek/", "tentacle/", "tride/", "turret/",
+		"vox/", "weapons/", "x/", "zombie/" };
+	new n = strlen(p);
+	if (n < 5 || !equali(p[n - 4], ".wav"))
+		return false;
+	/* (straight in one of them: the game has no deeper folders there) */
+	for (new i = 0; i < sizeof DIRS; i++)
+	{
+		new d = strlen(DIRS[i]);
+		if (n > d && equali(p, DIRS[i], d) && contain(p[d], "/") < 0)
+			return true;
+	}
+	return false;
 }
 
 stock set_key(c, const key[], const value[])
@@ -651,8 +681,9 @@ stock precache_classes()
 			}
 			/* (a model's separate textures) */
 			formatex(p, charsmax(p), "models/player/%s/%sT.mdl", g_cModel[c][k], g_cModel[c][k]);
-			if (file_exists(p, true))
-				lsfx_model(p);
+			/* (without them, players couldn't load the model: the team's own is used) */
+			if (file_exists(p, true) && !lsfx_model(p))
+				g_cModel[c][k][0] = 0;
 		}
 		for (new s = 0; s < LSC_SLOTS; s++)
 			if (g_abSnd[ABI(c, s)][0] && !lsfx_sound(g_abSnd[ABI(c, s)]))
@@ -661,9 +692,26 @@ stock precache_classes()
 			g_cSndPick[c][0] = 0;
 		raise = max(raise, floatround(260.0 * g_cSpeed[c] * 1.4));
 	}
-	/* (the server's cap on run speed: raised when a class runs faster; never lowered) */
-	if (raise > get_cvar_num("sv_maxspeed"))
-		set_cvar_num("sv_maxspeed", raise);
+	/* (the server's cap on run speed: raised when a class runs faster; never lowered. server.cfg
+	   and the mode's own config run after this, so a lower value set there is raised again) */
+	g_raiseSpeed = raise;
+	raise_maxspeed();
+}
+
+stock raise_maxspeed()
+{
+	if (g_raiseSpeed > get_cvar_num("sv_maxspeed"))
+		set_cvar_num("sv_maxspeed", g_raiseSpeed);
+}
+
+public maxspeed_changed(pcvar, const old[], const now[])
+{
+	if (g_raiseSpeed > str_to_num(now))
+	{
+		if (debug_on())
+			log_amx("[classes] sv_maxspeed %s raised to %d: a class runs that fast", now, g_raiseSpeed);
+		raise_maxspeed();
+	}
 }
 
 stock in_list(const list[], const word[])
@@ -771,6 +819,8 @@ public plugin_init()
 	register_cvar("lsc_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY);
 	lsab_init();
 	g_hudSync = CreateHudSyncObj();
+	if (g_raiseSpeed)
+		hook_cvar_change(get_cvar_pointer("sv_maxspeed"), "maxspeed_changed");
 
 	/* (no classes: nothing to hook) */
 	if (g_n)
@@ -873,6 +923,9 @@ stock decide(id)
 {
 	if (is_user_bot(id) && g_pick == PICK_MENU)
 	{
+		if (g_setBy[id] && 0 <= g_next[id] < g_n && fits(id, g_next[id]))
+			return g_next[id];
+		g_setBy[id] = false;
 		/* a bot keeps its pick, sometimes thinks again (when = spawn) */
 		if (g_next[id] < 0 || !can_pick(id, g_next[id]) || (!g_whenRound && random_num(1, 100) <= 15))
 			g_next[id] = bot_choose(id);
@@ -920,6 +973,7 @@ public ham_spawn_post(id)
 		return HAM_IGNORED;
 	lsab_reset(id);
 	g_spawnAt[id] = get_gametime();
+	g_usedLife[id] = false;
 	g_lowFired[id] = false;
 	g_susp[id] = false;
 	remove_task(TASK_APPLY + id);
@@ -997,6 +1051,9 @@ stock clear_class(id)
 	g_susp[id] = false;
 	if (is_user_connected(id))
 	{
+		/* (its passives and what it was doing end with it: a double jump, an aura...) */
+		lsab_reset(id);
+		ClearSyncHud(id, g_hudSync);
 		/* (only a model the class set; Zombie Plague's gravity stays as ZP set it) */
 		if (g_modelSet[id])
 			cs_reset_user_model(id);
@@ -1405,6 +1462,9 @@ public ham_touch_box(box, id)
 			new dot = contain(word, ".");
 			if (dot > 0)
 				word[dot] = 0;
+			/* (armor on the floor isn't a weapon: any class takes it) */
+			if (equal(word, "kevlar") || equal(word, "assault") || equal(word, "thighpack"))
+				return HAM_IGNORED;
 			new n[32];
 			formatex(n, charsmax(n), "weapon_%s", word);
 			new csw = get_weaponid(n);
@@ -1808,6 +1868,7 @@ stock do_ability(id, c, s, bool:passive, bool:quiet)
 	{
 		g_ready[id][s] = now + g_abCd[i];
 		g_used[id][s]++;
+		g_usedLife[id] = true;
 		g_lastUse[id][s] = now;
 		g_lastAny[id] = now;
 	}
@@ -1926,8 +1987,8 @@ public fm_cmdstart(id, uc, seed)
 			res = FMRES_HANDLED;
 		}
 	}
-	/* jump in the air */
-	if ((buttons & IN_JUMP) && !(last & IN_JUMP) && !(pev(id, pev_flags) & FL_ONGROUND) && pev(id, pev_movetype) == MOVETYPE_WALK)
+	/* jump in the air (not swimming or on a ladder: a jump there is a swim up or a let go) */
+	if ((buttons & IN_JUMP) && !(last & IN_JUMP) && !(pev(id, pev_flags) & FL_ONGROUND) && pev(id, pev_movetype) == MOVETYPE_WALK && pev(id, pev_waterlevel) < 2)
 	{
 		/* (quiet when it can't: jumping in the air is common, a refusal each time would nag) */
 		new s = slot_on(id, LSC_KEY_JUMP_AIR);
@@ -2189,7 +2250,7 @@ stock class_line(id, c, out[], len)
 		shown++;
 		new k[24];
 		key_label(id, g_abOn[i], k, charsmax(k));
-		n += formatex(out[n], len - n, "%s%s (%s)", s ? ", " : " | ", g_abName[i], k);
+		n += formatex(out[n], len - n, "%s%s (%s)", shown > 1 ? ", " : " | ", g_abName[i], k);
 	}
 	if (more)
 		n += formatex(out[n], len - n, ", +%d", more);
@@ -2247,20 +2308,22 @@ stock show_class_menu(id)
 	}
 	new title[64];
 	formatex(title, charsmax(title), "%L", id, "LSC_MENU_TITLE");
-	new menu = menu_create(title, "menu_handler");
+	new menu = menu_create(title, "menu_handler"), longest = 0;
 	for (new k = 0; k < n; k++)
 	{
 		new c = list[k], item[220], line[160], info[8];
 		class_line(id, c, line, charsmax(line));
 		if (g_cDesc[c][0])
-			formatex(item, charsmax(item), "%s%s \d- %s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", g_cDesc[c], line);
+			longest = max(longest, formatex(item, charsmax(item), "%s%s \d- %s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", g_cDesc[c], line));
 		else
-			formatex(item, charsmax(item), "%s%s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", line);
+			longest = max(longest, formatex(item, charsmax(item), "%s%s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", line));
 		/* (s: picked at a class changer, applies now) */
 		formatex(info, charsmax(info), "%d%s", c, g_menuStation[id] ? "s" : "");
 		menu_additem(menu, item, info, 0, g_menuCb);
 	}
-	menu_setprop(menu, MPROP_PERPAGE, 5);
+	/* (the game shows 512 bytes of a menu: as many of the longest as fit beside the title and
+	   Back / More / Exit, up to 5 a page) */
+	menu_setprop(menu, MPROP_PERPAGE, clamp((512 - 120 - strlen(title)) / (longest + 8), 1, 5));
 	menu_display(id, menu, 0);
 }
 
@@ -2296,6 +2359,7 @@ public menu_handler(id, menu, item)
 		return PLUGIN_HANDLED;
 	}
 	g_next[id] = c;
+	g_setBy[id] = false;
 	/* a class changer: now, with no more health than they had (it isn't a heal) */
 	if (station && is_user_alive(id))
 	{
@@ -2310,10 +2374,18 @@ public menu_handler(id, menu, item)
 		return PLUGIN_HANDLED;
 	}
 	/* now: their first pick this life, or change = now, within 10 s of spawning */
-	if (is_user_alive(id) && (g_cls[id] < 0 || g_changeNow) && get_gametime() - g_spawnAt[id] <= 10.0)
+	if (is_user_alive(id) && (g_cls[id] < 0 || (g_changeNow && !g_usedLife[id])) && get_gametime() - g_spawnAt[id] <= 10.0)
 	{
+		/* (the damage taken stays taken: switching back and forth isn't a heal) */
 		if (g_cls[id] != c)
+		{
+			new Float:most;
+			pev(id, pev_max_health, most);
+			new lost = g_cls[id] >= 0 ? floatround(most) - get_user_health(id) : 0;
 			apply_class(id, c);
+			if (lost > 0)
+				set_user_health(id, max(get_user_health(id) - lost, 1));
+		}
 		client_print(id, print_center, "%L", id, "LSC_NOW", g_cDisp[c]);
 	}
 	else
@@ -2324,8 +2396,8 @@ public menu_handler(id, menu, item)
 /* ======================================================================================== */
 /* ---- the HUD line, bots, timers: every frame ---- */
 
-/* three abilities or fewer, each on a key: one line with each one's state. More: lines of at most 68
-   bytes (AMX Mod X breaks a HUD line at 69), "ready" unsaid, and one entry for the menu's */
+/* three abilities or fewer, each on a key: each one's state, "ready" said. More: "ready" unsaid, and
+   one entry for the menu's. Lines of at most 68 bytes either way (AMX Mod X breaks a HUD line at 69) */
 stock hud_line(id, out[], len, &lines)
 {
 	new c = g_cls[id], n = 0, width = 0;
@@ -2369,7 +2441,8 @@ stock hud_line(id, out[], len, &lines)
 			if (g_abUses[i] && !out_of)
 				m += formatex(one[m], charsmax(one) - m, " (%d)", g_abUses[i] - g_used[id][s]);
 		}
-		if (many && width && width + 4 + m > 68)
+		/* (any line past 68 bytes breaks: three long names too) */
+		if (width && width + 4 + m > 68)
 		{
 			n += formatex(out[n], len - n, "^n%s", one);
 			width = m;
@@ -2725,6 +2798,7 @@ stock set_class(p, const name[])
 	if (c < 0)
 		return 0;
 	g_next[p] = c;
+	g_setBy[p] = true;
 	if (is_user_alive(p))
 		apply_class(p, c);
 	return 1;
@@ -2774,10 +2848,18 @@ public cmd_list(id, level, cid)
 	console_print(id, "[classes] mode %s: pick %s, when %s, change %s, %d offered", g_modeId, PICK_WORDS[g_pick], g_whenRound ? "round" : "spawn", g_changeNow ? "now" : "next", g_nOffer);
 	for (new c = 0; c < g_n; c++)
 	{
-		new abl[96], n = 0;
+		new abl[160], n = 0, more = 0;
 		for (new s = 0; s < LSC_SLOTS; s++)
 			if (g_abN[ABI(c, s)])
-				n += formatex(abl[n], charsmax(abl) - n, " %s/%s/%.1fs", g_abName[ABI(c, s)], LSC_KEY_WORDS[g_abKey[ABI(c, s)]], g_abCd[ABI(c, s)]);
+			{
+				/* (three here; all of them with lsc_list <class>) */
+				if (s >= 3 && n)
+					more++;
+				else
+					n += formatex(abl[n], charsmax(abl) - n, " %s/%s/%.1fs", g_abName[ABI(c, s)], LSC_KEY_WORDS[g_abKey[ABI(c, s)]], g_abCd[ABI(c, s)]);
+			}
+		if (more)
+			formatex(abl[n], charsmax(abl) - n, " +%d more", more);
 		console_print(id, "  %s (%s)%s hp %d speed %.2f grav %.2f jump %.2f kb %.2f%s", g_cName[c], g_cDisp[c], g_offer[c] ? " [offered]" : "",
 			g_cHealth[c], g_cSpeed[c], g_cGrav[c], g_cJump[c], g_cKnock[c], abl);
 	}
@@ -2812,6 +2894,8 @@ public client_disconnected(id)
 			server_cmd("ls_creature class %d", id);
 	}
 	g_next[id] = -1;
+	g_setBy[id] = false;
+	g_usedLife[id] = false;
 	g_amUntil[id] = 0.0;
 	clear_slots(id);
 	g_lastAny[id] = 0.0;
@@ -2951,6 +3035,14 @@ public api_suspend(id, on)
 	if (!g_lite[id])
 		set_pev(id, pev_gravity, g_susp[id] ? 1.0 : g_cGrav[g_cls[id]]);
 	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	/* (back: the passives the suspend ended are on again, as at spawn) */
+	if (!g_susp[id])
+	{
+		new c = g_cls[id];
+		for (new s = 0; s < g_cLast[c] && g_cls[id] == c; s++)
+			if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == LSC_KEY_PASSIVE)
+				run_ability(id, s, true);
+	}
 	if (debug_on())
 		log_amx("[classes] %d (%s) %s", id, g_cName[g_cls[id]], g_susp[id] ? "suspended" : "back");
 	return 1;

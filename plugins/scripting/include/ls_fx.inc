@@ -173,7 +173,8 @@ stock lsfx_model(const p[])
 		return 0;
 	}
 	new i = precache_model(p);
-	if (i >= 510 - LSFX_MODEL_ROOM - lsfx_map_models())
+	/* (the number counts the map's own models already: they come first) */
+	if (i >= 510 - LSFX_MODEL_ROOM)
 		g_lsfxModelsFull = true;
 	return i;
 }
