@@ -156,6 +156,7 @@ new g_MaxPlayers, g_pGravity
 new g_LadA[MAX_LADLINKS], g_LadB[MAX_LADLINKS], Float:g_LadCost[MAX_LADLINKS], g_LadN
 new bool:g_OnLad[MAX_AREAS]
 new Float:g_LadX[MAX_LADLINKS], Float:g_LadY[MAX_LADLINKS]   // the ladder's middle, for a route that climbs it
+new g_pDebug
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 new bool:g_UseLad                                  // (astar: this search may climb)
 
@@ -166,6 +167,7 @@ public plugin_init()
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("botnav_info", "cmd_info")
+	g_pDebug = register_cvar("botnav_debug", "0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
@@ -1563,6 +1565,13 @@ public task_tick()
 
 		g_ProgressAt[id] = now
 		g_Best[id] = d
+		// (botnav_debug 1: where a route that climbs stalls)
+		if (g_WpLad[id] >= 0 && g_pDebug && get_pcvar_num(g_pDebug))
+		{
+			new lad = g_WpLad[id], b = g_Path[id][w < n ? w : n - 1]
+			log_amx("Bot navigation: %d stalled on its way up/down ladder %d (%.0f %.0f): %.0f off its middle, feet %.0f, the far floor %.0f, on it %d, stuck %d",
+				id, lad, g_LadX[lad], g_LadY[lad], d, org[2] - 36.0, area_z(b, g_ACx[b], g_ACy[b]), pev(id, pev_movetype) == MOVETYPE_FLY, g_Stuck[id] + 1)
+		}
 		switch (++g_Stuck[id])
 		{
 			case 1, 3:

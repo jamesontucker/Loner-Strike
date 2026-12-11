@@ -108,6 +108,9 @@ new Float:g_fHsGoing[33][3];
 new g_PlN[33], g_PlAt[33], g_PlGroup[33], g_PlRound[33];
 new Float:g_fPl[33][PL_STOPS][3], g_PlDo[33][PL_STOPS], Float:g_fPlSecs[33][PL_STOPS], Float:g_fPlHere[33];
 new g_PlRoundNo, Float:g_fPlOutAt;
+// a seeker walked to a plan stop up a ladder by its brain (gm_botnav's routes don't get up there: on
+// hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
+new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
@@ -4557,6 +4560,7 @@ hnsseek_unlook(const Float:fAround[3], Float:fRange)
 
 hnsseek_release(plr)
 {
+	hnsplan_unbrain(plr);
 	if( g_bHsOn[plr] && g_bHbBotNav )
 	{
 		botnav_stop(plr);
@@ -4940,6 +4944,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 	// footsteps nearby, or a hider seen: go and look there first (again when it's moved on)
 	if( g_fHsClueAt[plr] > 0.0 && fNow - g_fHsClueAt[plr] < 3.0 && (g_HsTarget[plr] != -2 || get_distance_f(g_fHsClue[plr], g_fHsGoing[plr]) > 200.0) )
 	{
+		hnsplan_unbrain(plr);
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
 		botnav_set_speed(plr, 0.0);
@@ -5161,6 +5166,7 @@ hnsplan_fetch(plr)
 		return g_PlN[plr];
 	}
 	g_PlRound[plr] = g_PlRoundNo;
+	hnsplan_unbrain(plr);
 	g_PlN[plr] = 0;
 	g_PlAt[plr] = 0;
 	g_fPlHere[plr] = 0.0;
@@ -5242,6 +5248,16 @@ bool:hnsplan_others_coming(plr)
 	return false;
 }
 
+// Its brain's walk to a plan stop over (reached, given up, a chase, a new round)
+hnsplan_unbrain(plr)
+{
+	if( g_bPlBrain[plr] )
+	{
+		g_bPlBrain[plr] = false;
+		ls_brain_now("ls_bot %d release", plr);
+	}
+}
+
 // A seeker on its plan: true while the plan has it doing something (the clue chase still comes first)
 bool:hnsplan_seek(plr, Float:fNow, status)
 {
@@ -5258,8 +5274,22 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 	// on the way to the stop
 	if( g_fPlHere[plr] <= 0.0 )
 	{
+		if( g_bPlBrain[plr] && fDist >= 140.0 )
+		{
+			// (the brain walks it there; 30 s and not there: the next one)
+			if( fNow - g_fPlBrainAt[plr] < 30.0 )
+			{
+				return true;
+			}
+			log_message("HNS_PLAN skip bot=%d stop=%d why=brain off=%.0f dz=%.0f", plr, at, fDist, fTo[2] - fMe[2]);
+			hnsplan_unbrain(plr);
+			g_PlAt[plr]++;
+			g_HsTarget[plr] = -1;
+			return g_PlAt[plr] < g_PlN[plr];
+		}
 		if( fDist < 140.0 )
 		{
+			hnsplan_unbrain(plr);
 			log_message("HNS_PLAN at bot=%d stop=%d", plr, at);
 			g_fPlHere[plr] = fNow;
 			if( g_PlDo[plr][at] != 'g' )
@@ -5270,9 +5300,21 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 		}
 		if( g_HsTarget[plr] != -3 || status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE || hnsbot_stuck(plr, fNow) )
 		{
+			// (a stop up off this floor that gm_botnav's route doesn't get to: the brain climbs to it)
+			if( g_HsTarget[plr] == -3 && (status == BN_FAILED || hnsbot_stuck(plr, fNow)) && fTo[2] - fMe[2] > 100.0 && !g_bPlBrain[plr]
+				&& ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, fTo[0], fTo[1], fTo[2] + 36.0) )
+			{
+				botnav_stop(plr);
+				g_bPlBrain[plr] = true;
+				g_fPlBrainAt[plr] = fNow;
+				g_HsTries[plr] = 0;
+				log_message("HNS_PLAN brain bot=%d stop=%d off=%.0f dz=%.0f", plr, at, fDist, fTo[2] - fMe[2]);
+				return true;
+			}
 			if( g_HsTarget[plr] == -3 && (status == BN_FAILED || hnsbot_stuck(plr, fNow)) && ++g_HsTries[plr] > 3 )
 			{
 				// (no way there: the next one)
+				log_message("HNS_PLAN skip bot=%d stop=%d why=%s off=%.0f dz=%.0f", plr, at, status == BN_FAILED ? "no way" : "stuck", fDist, fTo[2] - fMe[2]);
 				g_HsTries[plr] = 0;
 				g_PlAt[plr]++;
 				return g_PlAt[plr] < g_PlN[plr];
