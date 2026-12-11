@@ -1424,38 +1424,57 @@ sudo chmod 755 /usr/local/bin/lsrcon
 sudo tee /usr/local/bin/lswatchdog >/dev/null <<'LSWATCH'
 #!/usr/bin/python3 -IS
 # lswatchdog <port> <unit> [address]: ends the game if it stops answering for 90 s, so systemd
-# starts it again (Restart=always). Any answer counts; a map change takes far less. The
-# address is the one the game listens on when it's set to one (+ip), else 127.0.0.1.
+# starts it again (Restart=always). Each knock asks two ways and any answer counts: the engine's
+# own ping (A2A_PING, which the game's main loop answers whatever its settings) and the server-info
+# query (A2S_INFO). That query alone isn't enough: Steam's part of the server answers it only while
+# it talks to Steam's server list, so a server started with -nomaster (every one not listed in
+# Steam's browser) never answers it, and 1.0 to 1.1 ended those every few minutes. A challenge
+# (S2C_CHALLENGE) is an answer too. A map change takes far less than 90 s. The address is the one
+# the game listens on when it's set to one (+ip), else 127.0.0.1.
 import os, signal, socket, subprocess, sys, time
-port, unit = int(sys.argv[1]), sys.argv[2]
-host = sys.argv[3] if len(sys.argv) > 3 else "127.0.0.1"
+P = b"\xff\xff\xff\xff"
+KNOCKS = (P + b"i", P + b"TSource Engine Query\x00")
 GRACE, LIMIT, EVERY = 120, 90, 15
-def answers():
+def answers(host, port, wait=2.0):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    s.settimeout(2)
     try:
-        s.sendto(b"\xff\xff\xff\xffTSource Engine Query\x00", (host, port))
-        return len(s.recv(1400)) > 4
+        s.connect((host, port))
+        for k in KNOCKS:
+            s.send(k)
+        end = time.monotonic() + wait
+        while True:
+            left = end - time.monotonic()
+            if left <= 0:
+                return False
+            s.settimeout(left)
+            d = s.recv(1400)
+            if d[:4] == P and len(d) > 4:
+                return True
     except OSError:
         return False
     finally:
         s.close()
-time.sleep(GRACE)
-last = time.time()
-while True:
-    if answers():
-        last = time.time()
-    elif time.time() - last > LIMIT:
-        pid = subprocess.run(["systemctl", "show", "-p", "MainPID", "--value", unit], capture_output=True, text=True).stdout.strip()
-        if pid.isdigit() and int(pid) > 0:
-            print(f"{{unit}} hasn't answered for {{LIMIT}} s: ending it so it starts again", flush=True)
-            try:
-                os.kill(int(pid), signal.SIGKILL)
-            except OSError:
-                pass
-        time.sleep(GRACE)
-        last = time.time()
-    time.sleep(EVERY)
+def end(unit):
+    pid = subprocess.run(["systemctl", "show", "-p", "MainPID", "--value", unit], capture_output=True, text=True).stdout.strip()
+    if pid.isdigit() and int(pid) > 0:
+        print(f"{{unit}} hasn't answered for {{LIMIT}} s: ending it so it starts again", flush=True)
+        try:
+            os.kill(int(pid), signal.SIGKILL)
+        except OSError:
+            pass
+def watch(port, unit, host, grace=GRACE, limit=LIMIT, every=EVERY, ask=answers, stop=end):
+    time.sleep(grace)
+    last = time.monotonic()
+    while True:
+        if ask(host, port):
+            last = time.monotonic()
+        elif time.monotonic() - last > limit:
+            stop(unit)
+            time.sleep(grace)
+            last = time.monotonic()
+        time.sleep(every)
+if __name__ == "__main__":
+    watch(int(sys.argv[1]), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "127.0.0.1")
 LSWATCH
 sudo chmod 755 /usr/local/bin/lswatchdog
 sudo tee /usr/local/bin/lscrashinfo >/dev/null <<'LSCRASH'
@@ -1636,6 +1655,8 @@ WantedBy={unit}.service
 EOF
 sudo systemctl daemon-reload
 sudo systemctl enable {unit} {unit}-watchdog >/dev/null 2>&1
+# (a watchdog already running goes on with the script it started with: started again on this one)
+sudo systemctl try-restart {unit}-watchdog >/dev/null 2>&1 || true
 echo "@@STEP ready"
 "#,
         sandbox = SANDBOX,
@@ -1647,7 +1668,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 10";
+pub const SERVICE_REV: &str = "loner-strike unit 11";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -2174,6 +2195,87 @@ mod tests {
         assert_eq!(watch_address(&a(&["+ip", "not;an ip"])), "127.0.0.1");
         let svc = service_sh("x", "cstrike", &a(&["-game", "cstrike", "-port", "27016", "+ip", "10.0.0.5"]), "");
         assert!(svc.contains("ExecStart=/usr/local/bin/lswatchdog 27016 lonerstrike-x 10.0.0.5\n"));
+    }
+
+    /// The watchdog itself (Python, where there's one), against stand-in servers on this computer:
+    /// a healthy server is never ended, whichever way it answers. One started with -nomaster
+    /// answers the engine's ping but never the server-info query (Steam's part answers that only
+    /// while it talks to Steam's server list: seen on Ubuntu 22.04 with ReHLDS and Valve's engine
+    /// alike), and 1.0 to 1.1's watchdog, which asked only that, ended it every 3.5 minutes.
+    #[test]
+    fn watchdog_never_ends_a_healthy_server() {
+        let py = if cfg!(windows) { "python" } else { "python3" };
+        if !std::process::Command::new(py).arg("--version").output().is_ok_and(|o| o.status.success()) {
+            eprintln!("no {py} here: skipping the watchdog's own checks");
+            return;
+        }
+        let svc = service_sh("x", "cstrike", &["-game".into(), "cstrike".into(), "-port".into(), "27016".into(), "-nomaster".into()], "");
+        let body = svc.split_once("<<'LSWATCH'\n").unwrap().1.split_once("\nLSWATCH\n").unwrap().0;
+        assert!(svc.contains("sudo systemctl try-restart lonerstrike-x-watchdog"), "a running watchdog picks up the new script");
+        let dir = std::env::temp_dir().join(format!("ls-lswatchdog-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("lswatchdog.py");
+        std::fs::write(&file, format!("{body}\n")).unwrap();
+        let test = r#"
+import importlib.util, socket, sys, threading, time
+spec = importlib.util.spec_from_file_location("lswatchdog", sys.argv[1])
+w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+P = b"\xff\xff\xff\xff"
+INFO = P + b"TSource Engine Query\x00"
+def serve(reply):
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.bind(("127.0.0.1", 0))
+    def run():
+        while True:
+            try:
+                d, a = s.recvfrom(1400)
+            except OSError:
+                continue
+            r = reply(d)
+            if r:
+                s.sendto(r, a)
+    threading.Thread(target=run, daemon=True).start()
+    return s.getsockname()[1]
+# -nomaster (every server not listed in Steam's browser): the engine's ping only
+nomaster = serve(lambda d: P + b"j\x00" if d in (P + b"i", P + b"ping\x00") else None)
+listed = serve(lambda d: P + b"I\x30name\x00de_dust2\x00" if d == INFO else (P + b"j\x00" if d == P + b"i" else None))
+info_only = serve(lambda d: P + b"I\x30name\x00" if d == INFO else None)
+# Valve's newer query: a challenge first (S2C_CHALLENGE), only the info for a query that carries it
+challenge = serve(lambda d: P + b"A\x01\x02\x03\x04" if d == INFO else (P + b"I\x30name\x00" if d == INFO + b"\x01\x02\x03\x04" else None))
+frozen = serve(lambda d: None)
+gone = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); gone.bind(("127.0.0.1", 0)); closed = gone.getsockname()[1]; gone.close()
+for port in (nomaster, listed, info_only, challenge):
+    assert w.answers("127.0.0.1", port), port
+for port in (frozen, closed):
+    assert not w.answers("127.0.0.1", port, wait=0.3), port
+# its loop: a healthy server for many times the limit is never ended; a frozen one is
+class Done(Exception):
+    pass
+def run(port, knocks):
+    ended, n = [], [0]
+    def ask(h, p):
+        n[0] += 1
+        if n[0] > knocks:
+            raise Done
+        return w.answers(h, p, wait=0.2)
+    def stop(unit):
+        ended.append(unit)
+        raise Done
+    try:
+        w.watch(port, "lonerstrike-x", "127.0.0.1", grace=0, limit=0.3, every=0.05, ask=ask, stop=stop)
+    except Done:
+        pass
+    return ended
+for port in (nomaster, listed, challenge):
+    assert run(port, 30) == [], port
+assert run(frozen, 60) == ["lonerstrike-x"]
+print("ok")
+"#;
+        let t = dir.join("check.py");
+        std::fs::write(&t, test).unwrap();
+        let out = std::process::Command::new(py).arg(&t).arg(&file).output().unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
+        assert!(out.status.success() && String::from_utf8_lossy(&out.stdout).contains("ok"), "{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
     }
 
     /// The machine checks reunion.cfg before a start only with the setting on: any other server's
