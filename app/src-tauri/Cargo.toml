@@ -23,7 +23,9 @@ tauri-plugin-deep-link = "2"
 axum = "0.7"
 tokio = { version = "1", features = ["net", "rt-multi-thread", "macros"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+# float_roundtrip: a float read back from a career file is the one written (the career's checksum is
+# over its numbers; the fast parser was one bit off on kill times like 94.30000305175781)
+serde_json = { version = "1", features = ["float_roundtrip"] }
 rand = "0.8"
 dirs = "5"
 igd-next = "0.18"
