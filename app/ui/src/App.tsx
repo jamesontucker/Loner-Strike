@@ -35,6 +35,7 @@ import { TrailSwitch } from "./views/TrailSwitch";
 import { serverText, tr, Trans, useT, type T } from "./i18n";
 import { modeName } from "./gameText";
 import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
+import { domKey, keyLabel, OVS, useOverlaySettings } from "./views/overlay/OverlaySettings";
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -102,22 +103,62 @@ export default function App() {
   );
 }
 
-/** The overlay's own bar: drag it, the panel or the whole app, close it */
+/** Back to the game: the overlay hides and the game gets the focus (and the mouse) back (overlay.rs) */
+const backToGame = () => void postJson("/api/app/overlay", { on: false }).catch(() => {});
+
+/** The overlay's own bar: drag it (and its corner sizes it), the panel or the whole app, Back to game.
+ *  Its key (F9 unless changed) closes it here too: the game doesn't hear keys while this has the focus. */
 function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) => void }) {
   const { t } = useT("nav");
+  const o = useOverlaySettings();
+  const key = o.ovs?.key_on ? o.ovs.key : null;
+  useEffect(() => {
+    if (!key) return;
+    const down = (e: KeyboardEvent) => {
+      if (e.key !== domKey(key) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      backToGame();
+    };
+    window.addEventListener("keydown", down);
+    return () => window.removeEventListener("keydown", down);
+  }, [key]);
+  // (true fullscreen: told once, ~1 s after opening when the game minimized; checked while it's untold)
+  useEffect(() => {
+    if (!o.ovs || o.ovs.told_fullscreen) return;
+    const timer = window.setInterval(() => void queryClient.invalidateQueries({ queryKey: OVS }), 2000);
+    return () => window.clearInterval(timer);
+  }, [o.ovs?.told_fullscreen, !!o.ovs]);
+  const resize = () => {
+    const ipc = (window as unknown as { __TAURI_INTERNALS__?: { invoke: (cmd: string, args: object) => Promise<unknown> } }).__TAURI_INTERNALS__;
+    void ipc?.invoke("plugin:window|start_resize_dragging", { label: "overlay", value: "SouthEast" }).catch(() => {});
+  };
   return (
-    <div className="overlay-bar" data-tauri-drag-region>
-      <span data-tauri-drag-region>{t("overlay.title")}</span>
-      <TrailSwitch compact />
-      <span className="overlay-bar-btns">
-        <button type="button" className="btn" title={t("overlay.viewInfo")} onClick={() => setFull(!full)}>
-          {full ? t("overlay.panel") : t("overlay.fullApp")}
-        </button>
-        <button type="button" className="btn" aria-label={t("overlay.close")} onClick={() => void postJson("/api/app/overlay", { on: false }).catch(() => {})}>
-          ×
-        </button>
-      </span>
-    </div>
+    <>
+      <div className="overlay-bar" data-tauri-drag-region>
+        <span data-tauri-drag-region>{t("overlay.title")}</span>
+        <TrailSwitch compact />
+        <span className="overlay-bar-btns">
+          <button type="button" className="btn" title={t("overlay.viewInfo")} onClick={() => setFull(!full)}>
+            {full ? t("overlay.panel") : t("overlay.fullApp")}
+          </button>
+          <button type="button" className="btn overlay-back" title={t("overlay.close")} onClick={backToGame}>
+            {t("overlay.back")}
+            {key && <kbd>{keyLabel(key)}</kbd>}
+          </button>
+        </span>
+      </div>
+      {o.ovs?.fullscreen && !o.ovs.told_fullscreen && (
+        <div className="overlay-fullscreen" role="alert">
+          <b>{t("overlay.fullscreenTitle")}</b>
+          <p>{t("overlay.fullscreenText")}</p>
+          <div className="row">
+            <BusyButton className="btn" busy={o.busy("overlay:set:fs")} label={t("overlay.fullscreenFix")} busyLabel={tr("career:overlay2.saving")} onClick={() => o.save("fs", { borderless: true, told_fullscreen: true })} />
+            <button type="button" className="btn" disabled={o.busy("overlay:set:fs")} onClick={() => o.save("fs", { told_fullscreen: true })}>{t("overlay.fullscreenOk")}</button>
+          </div>
+        </div>
+      )}
+      <button type="button" className="overlay-grip" aria-label={t("overlay.resize")} title={t("overlay.resize")} onMouseDown={resize} />
+    </>
   );
 }
 

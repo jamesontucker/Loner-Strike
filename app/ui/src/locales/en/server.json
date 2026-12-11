@@ -313,6 +313,7 @@
     "noSuchChoice": "That isn't one of the answers.",
     "noSuchClan": "That clan isn't in the league.",
     "noSuchEvent": "That message isn't there anymore.",
+    "noSuchPerson": "They aren't in this career anymore.",
     "noSuchGear": "That isn't in the shop.",
     "noSuchNight": "That night isn't in the career.",
     "noSuchRound": "That round isn't in the night.",
@@ -981,6 +982,8 @@
   },
   "overlay": {
     "couldntOpen": "Couldn't open the overlay ({{reason}}).",
+    "couldntSaveKey": "Couldn't save the overlay key in userconfig.cfg ({{reason}}).",
+    "keyNotOne": "Pick one of the keys in the list (F1-F12, Insert, Delete, Home, End, Page Up, Page Down or Pause).",
     "noWindow": "The overlay opens from the app's window."
   },
   "panelApi": {

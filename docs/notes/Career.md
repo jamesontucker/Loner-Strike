@@ -230,9 +230,13 @@ comes from its seed; a new career can start from another's code (GET /api/career
 overlay.rs (crate root), App.tsx (?overlay=1), gm_extras; POST /api/app/overlay {on?}. Our own
 frameless always-on-top window (never anything in the game process) with the compact app (Play,
 Bots, Career), at the screen's right edge, on every desktop (over CrossOver on a Mac). Opened from
-the top bar, or from in the game: say /overlay, or bind a key to `ls_overlay` (gm_extras writes
-data/gamemodes/lsoverlay/toggle.cmd, polled three times a second). Windows true fullscreen hides
-it: windowed/borderless, or the phone page. Calls during your night from the phone or the overlay
+the top bar, or from in the game: the overlay key (F9 unless changed in Settings › Overlay; the app
+binds it in its own block of userconfig.cfg, never over a key the player uses), say /overlay, or any
+key bound to `ls_overlay` (gm_extras writes data/gamemodes/lsoverlay/toggle.cmd, polled three times
+a second). Opening takes the focus (the game lets go of the mouse) and puts the mouse on it; the key
+again or Back to game hides it and gives the game the focus back. Dragged by its bar, sized by its
+corner, and it opens where it was. Windows true fullscreen hides it (the game minimizes): the overlay
+says so once, with "Start the game borderless"; or the phone page. Calls during your night from the phone or the overlay
 (CareerCalls): POST /:id/call {how: suggest|call, plan} goes to the game through the host's voice
 channel as if said in chat.
 

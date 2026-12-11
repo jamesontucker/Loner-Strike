@@ -105,6 +105,10 @@ pub struct Settings {
     /// (for true fullscreen) instead of the window
     #[serde(default)]
     pub overlay_menu: bool,
+    /// the overlay's key the app binds in the game (on by default), where it was, and the
+    /// true-fullscreen note (overlay.rs)
+    #[serde(default)]
+    pub overlay: crate::overlay::Prefs,
 }
 
 /// A new phone access key.
@@ -1025,8 +1029,9 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
             return json!({"error": crate::i18n::Msg::new("appApi.couldntSwitchTheMode", "Couldn't switch the mode ({{reason}}).").arg("reason", &e).en()});
         }
     }
-    // Play voice's push-to-talk key, in userconfig.cfg for this start
+    // Play voice's push-to-talk key and the overlay key, in userconfig.cfg for this start
     crate::playvoice::before_play(&g.dir);
+    crate::overlay::before_play(&g.dir, load_settings().overlay_borderless);
     let appid = if g.name == "cstrike" { "10" } else { "80" };
     // the game's console goes to qconsole.log, so a crash can be looked into afterwards
     let mut game_args: Vec<String> = vec!["-condebug".into()];

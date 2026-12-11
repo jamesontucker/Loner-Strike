@@ -17,10 +17,11 @@ const pageFits = (page: Page) => page.evaluate(() => [...document.querySelectorA
 /** Career's answers (a list and one view), the overlay's settings, the phone page, game commands */
 function fakes(viewName: string, posts: [string, unknown][] = []) {
   const view = fixture(viewName);
-  const settings = { borderless: false, menu: true };
+  const settings = { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false };
   let phone = { enabled: false };
   return {
     posts,
+    settings,
     handle: (path: string, post: boolean, body: unknown) => {
       // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
       if (post && !path.endsWith("/crest")) posts.push([path, body]);
@@ -197,6 +198,34 @@ test("the overlay window over a normal game: the panel, its commands go to the g
   await expect(page.locator(".ovwin")).toHaveCount(0);
   await page.locator(".overlay-bar").getByRole("button", { name: "Panel" }).click();
   await expect(page.locator(".ovwin")).toBeVisible();
+});
+
+test("the overlay window: its key and Back to game go back to the game; a true-fullscreen game is told once", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const f = fakes("fresh");
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", live: true, maps: MAPS, players: [ME, ...BOTS], handle: f.handle, posts, query: "overlay=1" });
+  const bar = page.locator(".overlay-bar");
+  const back = bar.getByRole("button", { name: "Back to game" });
+  await expect(back).toBeVisible();
+  // (one line at the overlay's own width: nothing wraps or runs out)
+  expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 34)).toBe(true);
+  const closes = () => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { on?: boolean }).on === false).length;
+  await back.click();
+  await expect.poll(closes).toBe(1);
+  // the overlay key (F9) closes it too, while the overlay has the keyboard; other keys don't
+  await page.keyboard.press("F8");
+  await page.keyboard.press("F9");
+  await expect.poll(closes).toBe(2);
+  // a game in true fullscreen: said once, with the fix
+  f.settings.fullscreen = true;
+  await page.reload();
+  const note = page.locator(".overlay-fullscreen");
+  await expect(note).toContainText("Your game is in true fullscreen");
+  await shot(page, "window-fullscreen");
+  await note.getByRole("button", { name: "Start the game borderless" }).click();
+  await expect.poll(() => posts.find(([p, b]) => p === "/api/app/overlay/settings" && (b as { told_fullscreen?: boolean }).told_fullscreen)?.[1]).toEqual({ borderless: true, told_fullscreen: true });
+  await expect(note).toHaveCount(0);
 });
 
 test("the overlay window over a Career night: the Career tab first, the league's locks, a timeout", async ({ page }) => {
