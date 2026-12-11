@@ -799,6 +799,7 @@ public plugin_cfg()
 	new path[192]
 	formatex(path, charsmax(path), "%s/friends.cfg", g_DataDir)
 	apply_cfg_now(path)
+	career_clean(0)
 	set_pcvar_num(g_pBotPlay, botplay_for(g_Cur, map))
 	apply_ls_cvars()
 	set_task(1.0, "task_apply")
@@ -955,7 +956,7 @@ public task_reapply_saved()
 {
 	if (g_Career)
 		return
-	new path[192]
+	new path[192], quota = get_cvar_num("bot_quota")
 	formatex(path, charsmax(path), "%s/gamemodes/%s.cfg", g_CfgDir, g_ModeId[g_Cur])
 	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/global.cfg", g_DataDir)
@@ -965,6 +966,7 @@ public task_reapply_saved()
 	// server name and password from the panel's Friends tab
 	formatex(path, charsmax(path), "%s/friends.cfg", g_DataDir)
 	apply_cfg_now(path)
+	career_clean(quota)
 	keep_learn_guard()
 	apply_panel_rcon()
 	apply_gg_order(false)
@@ -1344,7 +1346,7 @@ apply_cfg_now(const path[])
 // base.cfg -> <mode>.cfg -> saved global settings -> saved mode settings -> add-on settings
 apply_all(bool:restart)
 {
-	new path[192]
+	new path[192], quota = get_cvar_num("bot_quota")
 	formatex(path, charsmax(path), "%s/gamemodes/base.cfg", g_CfgDir)
 	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/gamemodes/%s.cfg", g_CfgDir, g_ModeId[g_Cur])
@@ -1362,6 +1364,7 @@ apply_all(bool:restart)
 		formatex(path, charsmax(path), "%s/addon_%s.cfg", g_DataDir, g_AddonId[a])
 		apply_cfg_now(path)
 	}
+	career_clean(quota)
 	keep_learn_guard()
 
 	apply_weapons()
@@ -2609,6 +2612,26 @@ apply_botstyle()
 		return
 	}
 	apply_botstyle_for(g_Cur, map, true)
+}
+
+// A Career night starts clean whatever was played before it in this game: the saved choices of
+// Quick play / Play (global.cfg, mode_match.cfg: a bot count, which side bots or people join,
+// team limits, the bot style, occasional hackers) don't come into it. gm_scrim adds the night's
+// own players by name and keeps the bot count; a reapply keeps what it was (quota: the count
+// before the reapply) once gm_scrim has started (gm_scrim_phase), 0 before that. The same values
+// as the hidden server's (tools/health.rs configure: bot style as the plugin's default, Pub).
+new const CAREER_CLEAN[][] = { "bot_join_team", "any", "humans_join_team", "any", "mp_limitteams", "0",
+	"mp_autoteambalance", "0", "bot_quota_mode", "normal", "bot_join_after_player", "0", "bot_auto_vacate", "0",
+	"gm_botstyle", "1", "gm_hack_occasional", "0" }
+career_clean(quota)
+{
+	if (g_Career || !ls_career_on())
+		return
+	for (new i = 0; i < sizeof CAREER_CLEAN; i += 2)
+		if (get_cvar_pointer(CAREER_CLEAN[i]))
+			set_cvar_string(CAREER_CLEAN[i], CAREER_CLEAN[i + 1])
+	new phase = get_cvar_pointer("gm_scrim_phase") ? get_cvar_num("gm_scrim_phase") : 0
+	set_cvar_num("bot_quota", phase ? quota : 0)
 }
 
 // A Career match from the app: +localinfo ls_career <match id> on the command line, and its

@@ -1544,11 +1544,18 @@ public feel_lo3(a, b, c, d, e, f)
 	return g_On && g_Lv[F_MATCHINFO] ? 3 : 0
 }
 
+// each of the three restarts, said big as it happens: LIVE ON 3, LIVE ON 2, LIVE ON 1, then
+// feel_live's LIVE! LIVE! LIVE! (only a chat line before, the restarts looked like the game
+// misbehaving)
 public feel_lo3_step(n, b, c, d, e, f)
 {
 	if (!g_On)
 		return 0
-	tag_chat("%L", LANG_SERVER, "CF_RESTART_N", n, 3)
+	new left = clamp(4 - n, 1, 3)
+	new t[TXT]
+	formatex(t, charsmax(t), "%L", LANG_SERVER, "CF_LO3_HUD", left)
+	queue_text(LSR_MATCH, LSP_TOP, 0x33FF33, 2.0, 2.0, t)
+	tag_chat("%L", LANG_SERVER, "CF_LO3_CHAT", left, n, 3)
 	return 1
 }
 
