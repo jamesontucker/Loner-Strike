@@ -30,7 +30,7 @@ Audit, then fixes, for dropping Weapon Studio's Beta label. Base e7df79e26. Loca
   - `studio-weapon-nodes.spec.ts` (large): the first node's title (`n1` "On Custom Weapon Bought") never appeared within 20 s (`expect(locator).toContainText` / element not found, line 40). The spec fakes all routes and runs on Vite alone. This branch only changed one help line in studio.json there. Not investigated further.
   - `weapons-cross-studio.spec.ts:163`, "map editor: weapon and item spawners show what they hand out in the 2D views": `locator.click` timed out at 30 s. Vite logged repeated `connect ECONNREFUSED 127.0.0.1:8027`. vite.config.ts proxies to the app's own server (port 8027, or `LS_API`, see docs/TOOLS-DEV.md), and the map editor makes calls that the spec's `**/api/**` fakes don't cover. Run it with the app running, or with `npm run tools:dev` and `LS_API` set; Vite alone isn't enough. Likely cause, not confirmed.
 - **cargo on the PC runner** (filter `weapon`): first run (23f6d6331) 117 passed, 2 failed (the key and fixture findings above). After the fixes (dc1b23123): **75 run, 72 passed, 0 failed, 3 ignored**, including `the_ui_fixture_is_the_schema` and `graduation_checks_your_names_long_values_and_say_them_by_key`.
-- **cargo `i18n`** (after removing a key): queued on the PC runner. Result below when it reports.
+- **cargo `i18n`** (after removing a key, at dc1b23123): 4 passed, 0 failed.
 - **Plugins**: gm_customweapons and gm_jail compile clean (no warnings) with the bench's Linux amxxpc 1.10.0.5487.
 
 ## Bench (testbench_ubuntu, ~/grad-weapons, port 27361, +ip 127.0.0.1, sv_lan 1)
@@ -56,7 +56,7 @@ Audit, then fixes, for dropping Weapon Studio's Beta label. Base e7df79e26. Loca
     One run while other agents compiled on the bench (load 5.5) dipped to 13 FPS. The repeat at normal load didn't, so that was the host, not the plugin.
   - hlds averaged 28.6% of a core (max 38.5%) over 4 minutes and 192 weapon swaps.
   - AMXX timing warnings were rare, single-call spikes (5–13 ms; about 22 in 4 minutes under heavy host load, 1 in 70 s at normal load). No errors, no crash.
-- Server stopped. The folder (~/grad-weapons) is still there; the old weapons.ini and offer lists are saved in ~/grad-weapons/old.
+- Server stopped and ~/grad-weapons deleted (2026-12-10). The coordinator rechecks the merged plugins from ~/grad-main, since both branches changed ls_fx.inc.
 
 ## For the coordinator
 
