@@ -535,7 +535,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await expect(warn).toContainText("The fund is empty.");
   await expect(warn).toContainText("3 match weeks in the red");
   await expect(warn).toContainText("Someone wants out.");
-  await expect(page.locator(".career-night").first()).toContainText("If it stops again, it's a forfeit.");
+  await expect(page.locator(".career-night").first()).toContainText("If you leave it again, it's a forfeit. A crash never counts.");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "fate-hardcore");
   await page.getByRole("button", { name: /Switch career/ }).click();
