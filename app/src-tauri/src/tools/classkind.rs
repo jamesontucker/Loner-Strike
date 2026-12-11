@@ -648,7 +648,8 @@ pub fn drop_block(game_dir: &Path, id: &str) -> Result<(), String> {
     let named: Vec<String> = classes::parse(&gone.body).iter().flat_map(|c| files_of(c, game_dir)).collect();
     // (your own classes count as a block that needs their files: a remix keeps the shared one's
     // model and sounds, and they stay when the package goes)
-    let own = cp::Block { files: classes::parse(&user).iter().flat_map(|c| files_of(c, game_dir)).collect(), ..Default::default() };
+    let mut own = cp::Block::default();
+    own.files = classes::parse(&user).iter().flat_map(|c| files_of(c, game_dir)).collect();
     let keep: Vec<cp::Block> = rest.iter().cloned().chain(std::iter::once(own)).collect();
     super::weaponsend::remove_written(game_dir, &gone, &keep, &named, &[], TOOL, "remove a shared class's file");
     write_ini(&p, &cp::join_blocks(&user, &rest), "Remove a shared class")
