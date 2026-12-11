@@ -52,6 +52,9 @@ type Built = {
   bones: { name: string; parent: number }[];
   /** per texture, its triangles' texel corners (for the parts map) */
   tris: [number, number][][][];
+  sequences?: { name: string; fps: number; frames: number; loop: boolean; activity: number; group: number }[];
+  /** a real model's frames: (sequence, frame) -> per bone x y z qx qy qz qw */
+  frames?: (seq: number) => { fps: number; frames: number; loop: boolean; data: Float32Array } | null;
 };
 
 function lsmb(b: Built): Buffer {
@@ -74,7 +77,7 @@ function lsmb(b: Built): Buffer {
     off += buf.length;
   }
   const header = (base: number) => ({
-    name: b.name, draws: b.draws, skins: b.skins, bones: b.bones, sequences: [], bodyparts: [{ name: "body", base: 1, models: [{ name: "m", triangles: n / 3 }] }],
+    name: b.name, draws: b.draws, skins: b.skins, bones: b.bones, sequences: b.sequences ?? [], bodyparts: [{ name: "body", base: 1, models: [{ name: "m", triangles: n / 3 }] }],
     textures: b.textures.map((t) => ({ name: t.name, width: t.width, height: t.height, flags: t.flags, masked: t.masked, additive: false, chrome: false, fullbright: false })),
     bounds: [lo, hi], sections: sections.map((s) => ({ ...s, offset: s.offset + base })),
   });
@@ -183,6 +186,13 @@ function made(): Built {
 
 // ---- a real model (LS_TEST_GAME, screenshots only) ------------------------------------------------
 
+function angleQuat(ang: number[]): [number, number, number, number] {
+  const [sr, cr] = [Math.sin(ang[0] / 2), Math.cos(ang[0] / 2)];
+  const [sp, cp] = [Math.sin(ang[1] / 2), Math.cos(ang[1] / 2)];
+  const [sy, cy] = [Math.sin(ang[2] / 2), Math.cos(ang[2] / 2)];
+  return [sr * cp * cy - cr * sp * sy, cr * sp * cy + sr * cp * sy, cr * cp * sy - sr * sp * cy, cr * cp * cy + sr * sp * sy];
+}
+
 function quatMatrix(pos: number[], ang: number[]): number[] {
   const [sr, cr] = [Math.sin(ang[0] / 2), Math.cos(ang[0] / 2)];
   const [sp, cp] = [Math.sin(ang[1] / 2), Math.cos(ang[1] / 2)];
@@ -238,6 +248,42 @@ function real(file: string): Built {
   const skins: number[][] = [];
   for (let f = 0; f < numfam; f++) skins.push(Array.from({ length: numskinref }, (_, r) => d.readInt16LE(skinindex + (f * numskinref + r) * 2)));
   const b: Built = { name: str(8, 64), textures, pos: [], nrm: [], uv: [], bone: [], local: [], draws: [], skins, bones, tris: textures.map(() => []) };
+  // sequences (176 bytes each) and their frames from the file's own animation (sequence group 0)
+  const [numseq, seqindex] = [i32(164), i32(168)];
+  const seqAt = (q: number) => seqindex + q * 176;
+  b.sequences = Array.from({ length: numseq }, (_, q) => {
+    const o = seqAt(q);
+    return { name: str(o, 32), fps: f32(o + 32), frames: i32(o + 56), loop: !!(i32(o + 36) & 1), activity: i32(o + 40), group: i32(o + 156) };
+  });
+  b.frames = (q) => {
+    const sq = b.sequences![q];
+    if (!sq || sq.group !== 0) return null;
+    const animindex = i32(seqAt(q) + 124);
+    const data = new Float32Array(sq.frames * numbones * 7);
+    for (let f = 0; f < sq.frames; f++)
+      for (let bi = 0; bi < numbones; bi++) {
+        const bo = boneindex + bi * 112;
+        const ao = animindex + bi * 12;
+        const v = Array.from({ length: 6 }, (_, j) => {
+          let val = f32(bo + 64 + j * 4);
+          const off = d.readUInt16LE(ao + j * 2);
+          if (off) {
+            let p = ao + off, k = f;
+            // (run-length coded: valid values, then total frames the run covers)
+            while (d[p + 1] <= k) {
+              k -= d[p + 1];
+              p += (d[p] + 1) * 2;
+              if (d[p + 1] === 0) break;
+            }
+            const raw = d[p] > k ? d.readInt16LE(p + (k + 1) * 2) : d.readInt16LE(p + d[p] * 2);
+            val += raw * f32(bo + 88 + j * 4);
+          }
+          return val;
+        });
+        data.set([v[0], v[1], v[2], ...angleQuat(v.slice(3))], (f * numbones + bi) * 7);
+      }
+    return { fps: sq.fps, frames: sq.frames, loop: sq.loop, data };
+  };
   for (let p = 0; p < numbody; p++) {
     const bo = bodyindex + p * 76;
     const modelindex = i32(bo + 72);
@@ -317,8 +363,54 @@ export function modelTextures(path: string) {
 }
 export const modelBundle = (path: string) => lsmb(model(path));
 
+/** How far a point is from the model's surface in its own pose (model units). */
+export function offSurface(path: string, p: [number, number, number]): number {
+  const m = model(path);
+  const v = (i: number) => [m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2]];
+  const sub = (a: number[], b: number[]) => a.map((x, k) => x - b[k]);
+  const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let best = Infinity;
+  for (let t = 0; t + 2 < m.pos.length / 3; t += 3) {
+    // (closest point on the triangle, by sampling its barycentric grid: plenty for a test)
+    const [a, b, c] = [v(t), v(t + 1), v(t + 2)];
+    const ab = sub(b, a), ac = sub(c, a);
+    for (let i = 0; i <= 12; i++)
+      for (let j = 0; i + j <= 12; j++) {
+        const q = a.map((x, k) => x + (ab[k] * i) / 12 + (ac[k] * j) / 12);
+        const d = sub(p, q);
+        best = Math.min(best, Math.sqrt(dot(d, d)));
+      }
+  }
+  return best;
+}
+
+/** A sequence's frames as the app's anim route sends them (LSMB: header + "frames" f32). */
+export function modelAnim(path: string, seq: number): Buffer | null {
+  const m = model(path);
+  const a = m.frames?.(seq);
+  if (!a) return null;
+  const body = Buffer.from(a.data.buffer, a.data.byteOffset, a.data.byteLength);
+  const head = (base: number) => JSON.stringify({ kind: "animation", sequence: seq, fps: a.fps, frames: a.frames, bones: m.bones.length, loop: a.loop, sections: [{ name: "frames", offset: base, length: body.length, type: "f32" }] });
+  let base = 0;
+  let json = "";
+  for (let i = 0; i < 3; i++) {
+    json = head(base);
+    base = 12 + json.length + ((4 - ((12 + json.length) % 4)) % 4);
+  }
+  json = head(base).padEnd(base - 12, " ");
+  const h = Buffer.alloc(12);
+  h.write("LSMB", 0);
+  h.writeUInt32LE(1, 4);
+  h.writeUInt32LE(json.length, 8);
+  return Buffer.concat([h, Buffer.from(json), body]);
+}
+
 /** Answers for a page (Playwright's route): JSON, bytes, or undefined for "not a skins route". */
 export function skinsAnswer(path: string, search: URLSearchParams, body: Record<string, unknown> | null, saved: Record<string, unknown>[]): { json?: unknown; bytes?: Buffer } | undefined {
+  if (path === "/api/tools/assets/model/anim") {
+    const a = modelAnim(search.get("path") ?? "", Number(search.get("seq") ?? 0));
+    return a ? { bytes: a } : { json: { error: "no such sequence" } };
+  }
   if (!path.startsWith("/api/tools/skins/")) return undefined;
   const what = path.slice("/api/tools/skins/".length);
   switch (what) {

@@ -36,6 +36,13 @@
   "noModels": "This weapon has no models in your game to change.",
   "couldntOpenModel": "Couldn't open that model.",
   "loading3d": "Opening the model…",
+  "view": {
+    "label": "View",
+    "game": "In game (first person)",
+    "360": "360 view",
+    "gameNote": "As in the game: the same camera, field of view, idle pose and right hand. The game mirrors first-person models, so text reads backwards there: tick Mirror on a text sticker.",
+    "360Note": "Drag to turn, right-drag to move, scroll to zoom."
+  },
   "previewNote": "{{file}}, as the game will draw it (256 colors per texture).",
   "textures": "Textures",
   "readingTextures": "Reading the textures…",

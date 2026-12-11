@@ -6,7 +6,7 @@
 // the pictures (else a small made-up rifle).
 import { expect, test, type Page } from "@playwright/test";
 import { open, shot } from "./app-fakes";
-import { skinsAnswer } from "./skin-fakes";
+import { offSurface, skinsAnswer } from "./skin-fakes";
 
 type Win = { __texLoads: number };
 
@@ -119,6 +119,49 @@ test("Skin Studio: another weapon starts a new skin (never saves over the open o
   await expect(page.getByPlaceholder(/GIGN/)).toHaveValue("Navy GIGN");
 });
 
+test("Skin Studio: In game (first person) and 360 views", async ({ page }) => {
+  await openStudio(page);
+  const views = page.getByRole("group", { name: "View" });
+  // a view model opens as in the game: the window's shape and the crosshair
+  await expect(views.getByRole("button", { name: "In game (first person)" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".sks-view.sks-fp .sks-crosshair")).toBeVisible();
+  await expect(page.locator(".sks-view canvas")).toBeVisible();
+  const box = await page.locator(".sks-view").boundingBox();
+  expect(Math.abs(box!.width / box!.height - 16 / 9)).toBeLessThan(0.03);
+  // 360: turn round it, no crosshair
+  await views.getByRole("button", { name: "360 view" }).click();
+  await expect(page.locator(".sks-crosshair")).toHaveCount(0);
+  await expect(page.getByText("Drag to turn, right-drag to move, scroll to zoom.")).toBeVisible();
+  // other models only turn round (and the choice stays for the session)
+  await page.getByRole("group", { name: "Model" }).getByRole("button", { name: "On the ground" }).click();
+  await expect(views).toHaveCount(0);
+  await expect(page.locator(".sks-view canvas")).toBeVisible();
+  await page.getByRole("group", { name: "Model" }).getByRole("button", { name: "First person" }).click();
+  await expect(views.getByRole("button", { name: "360 view" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Skin Studio: a sticker dragged in the In game view lands on the model's own surface", async ({ page }) => {
+  const { posts } = await openStudio(page);
+  await page.getByRole("button", { name: "Add text" }).click();
+  await expect(page.getByRole("textbox", { name: "Text" })).toBeVisible();
+  // drag over the gun in the mirrored, posed first-person view (the lower right of the view)
+  await page.locator(".sks-view").scrollIntoViewIfNeeded();
+  const box = (await page.locator(".sks-view canvas").boundingBox())!;
+  const hits: [number, number, number][] = [];
+  for (const [fx, fy] of [[0.72, 0.8], [0.8, 0.75], [0.62, 0.9], [0.4, 0.9]]) {
+    const before = posts.filter(([p]) => p === "/api/tools/skins/decals").length;
+    await page.mouse.move(box.x + box.width * fx, box.y + box.height * fy);
+    await page.mouse.down();
+    await page.mouse.up();
+    const sent = await expect.poll(() => posts.filter(([p]) => p === "/api/tools/skins/decals").length, { timeout: 3000 }).toBeGreaterThan(before).then(() => true, () => false);
+    if (!sent) continue;
+    const last = posts.filter(([p]) => p === "/api/tools/skins/decals").at(-1)![1] as { path: string; layers: { point: [number, number, number] }[] };
+    hits.push(last.layers.at(-1)!.point);
+    expect(offSurface(last.path, last.layers.at(-1)!.point), "on the model as made, not where the posed view shows it").toBeLessThan(0.6);
+  }
+  expect(hits.length, "some drags landed on the gun").toBeGreaterThan(0);
+});
+
 // The first-time walkthrough in pictures (LS_SHOTS only): open, pick, design, stickers, save, the
 // saved skin's actions, a player model and the hands.
 test("Skin Studio walkthrough pictures", async ({ page }) => {
@@ -127,6 +170,20 @@ test("Skin Studio walkthrough pictures", async ({ page }) => {
   await openStudio(page);
   await page.waitForTimeout(1200);
   await shot(page, "walk-1-open");
+  const view = (n: string) => page.locator(".sks-view").screenshot({ path: `${process.env.LS_SHOTS}/${n}-${page.viewportSize()!.width}.png` });
+  await view("view-fp");
+  // the two views: as in the game (first person), and 360 (any side, any model)
+  await page.getByRole("group", { name: "View" }).getByRole("button", { name: "360 view" }).click();
+  await page.waitForTimeout(800);
+  await shot(page, "walk-1b-360");
+  await view("view-360-v");
+  await page.getByRole("group", { name: "Model" }).getByRole("button", { name: "On the ground" }).click();
+  await page.waitForTimeout(1200);
+  await shot(page, "walk-1c-ground-360");
+  await view("view-360-w");
+  await page.getByRole("group", { name: "Model" }).getByRole("button", { name: "First person" }).click();
+  await page.getByRole("group", { name: "View" }).getByRole("button", { name: "In game (first person)" }).click();
+  await page.waitForTimeout(1200);
   await page.locator(".sks-big").click({ position: { x: 30, y: 20 } });
   await page.getByRole("button", { name: "Desert tan" }).click();
   await page.waitForTimeout(800);

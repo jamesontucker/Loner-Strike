@@ -10,6 +10,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { StudioPlayAction } from "../../../stores/studioPlay";
 import { giveInGame, liveStatus as weaponLive } from "../weapons/weaponsApi";
+import { getAnimation, type Animation, type ModelBundle } from "../assets/assetsApi";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useDirty, useNav } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
@@ -46,6 +47,23 @@ type Edit = { look: Look; png?: string; colors?: number };
  *  page never reads them again on its own: a new answer would set the 3D view up again. */
 const KEEP = { staleTime: Infinity, refetchOnWindowFocus: false } as const;
 const NO_BODY: number[] = [];
+
+/** The sequence a model stands in: its idle (view models: idle, idle1; players: idle1), else the first. */
+const idleSequence = (b: ModelBundle) => (b.sequences.length ? Math.max(0, b.sequences.findIndex((s) => /idle/i.test(s.name))) : -1);
+/** The idle's frames (the model's file in the game: its folder, else cstrike's, which Condition Zero
+ *  reads); only used when its bones are the model's (a downloaded model may have others). */
+async function idleAnim(path: string, game: string, b: ModelBundle, signal?: AbortSignal): Promise<Animation | null> {
+  const seq = idleSequence(b);
+  if (seq < 0) return null;
+  for (const folder of [...new Set([game, "cstrike"])]) {
+    const a = await getAnimation({ folder, path }, seq, signal).catch(() => null);
+    if (a) return a.bones === b.bones.length && a.frames > 0 ? a : null;
+  }
+  return null;
+}
+type View3d = "game" | "360";
+/** the preview's camera this session (In game for first-person models, else 360) */
+let lastView: View3d = "game";
 
 function useModel(path: string | undefined, current: boolean) {
   return useQuery({ queryKey: ["skins", "model", path, current], queryFn: () => modelTextures(path!, current), enabled: !!path, ...KEEP });
@@ -93,6 +111,15 @@ export default function SkinStudio() {
   const info = useModel(model?.path, current);
   const viewItem = useMemo(() => (model ? { folder: "", path: model.path } : null), [model?.path]); // eslint-disable-line react-hooks/exhaustive-deps
   const bundle = useQuery({ queryKey: ["skins", "bundle", model?.path, current], queryFn: ({ signal }) => skinBundle(model!.path, current, signal), enabled: !!model, ...KEEP });
+  // a view model as you hold it in the game (its idle's first frame), not in the pose it was built
+  // in; player and world models keep theirs (a player's idle is only its legs' half)
+  const game = weapons.data?.game ?? "cstrike";
+  const idle = useQuery({ queryKey: ["skins", "idle", model?.path, current, game], queryFn: ({ signal }) => idleAnim(model!.path, game, bundle.data!, signal), enabled: model?.slot === "v" && !!bundle.data, retry: false, ...KEEP });
+  const pose = model?.slot === "v" && idle.data && bundle.data && idle.data.bones === bundle.data.bones.length ? idle.data : null;
+  // In game: the game's own first-person camera (view models); 360: turn round any model
+  const [view3d, setView3dState] = useState<View3d>(lastView);
+  const setView3d = (v: View3d) => setView3dState((lastView = v));
+  const firstPerson = model?.slot === "v" && view3d === "game";
   // (the hands skin changes only the hand textures)
   const textures = useMemo(() => (info.data?.textures ?? []).filter((t) => kind !== "hands" || isHand(t.name)), [info.data, kind]);
   const mine = (model && layers[model.path]) || NONE;
@@ -597,7 +624,14 @@ export default function SkinStudio() {
             <p className="muted">{tx("noModels")}</p>
           ) : (
             <>
-              <div className="sks-view">
+              {model.slot === "v" && (
+                <div className="row sks-viewpick">
+                  <Segmented label={tx("view.label")} values="game 360" labels={[tx("view.game"), tx("view.360")].join("|")} current={view3d} onPick={(v) => setView3d(v as View3d)} />
+                  <span className="muted small-note">{tx(firstPerson ? "view.gameNote" : "view.360Note")}</span>
+                </div>
+              )}
+              {model.slot !== "v" && <p className="muted small-note sks-viewpick">{tx("view.360Note")}</p>}
+              <div className={firstPerson ? "sks-view sks-fp" : "sks-view"}>
                 {bundle.isError ? (
                   <LoadError text={errorText(bundle.error, tx("couldntOpenModel"))} onRetry={() => bundle.refetch()} />
                 ) : !bundle.data || !info.data ? (
@@ -610,10 +644,12 @@ export default function SkinStudio() {
                         bundle={bundle.data}
                         skin={0}
                         body={NO_BODY}
-                        anim={null}
+                        anim={pose}
                         playing={false}
                         wire={false}
                         camera="skins"
+                        view={firstPerson ? "firstperson" : "orbit"}
+                        framePose
                         textureUrls={viewUrls}
                         pickRef={pickRef}
                         sticker={sel >= 0 && mine[sel] ? { drag: true, onMove: (h) => changeLayer(sel, { point: h.point, normal: h.normal }) } : undefined}
@@ -623,6 +659,7 @@ export default function SkinStudio() {
                     </PreviewBoundary>
                   </Suspense>
                 )}
+                {firstPerson && bundle.data && <span className="sks-crosshair" aria-hidden="true" />}
               </div>
               <p className="muted small-note">{tx("previewNote", { file: model.path })} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}</p>
               <div className="row sks-share">
