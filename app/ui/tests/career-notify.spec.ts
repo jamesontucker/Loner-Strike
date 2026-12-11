@@ -12,7 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
 
 const KINDS = ["night", "sim", "message", "scrim", "transfer", "results", "taunt", "cup", "worlds", "milestone"];
-const PRESET: Record<string, string[]> = { focused: ["night", "message"], standard: ["night", "sim", "message", "worlds"], full: KINDS };
+const PRESET: Record<string, string[]> = { focused: ["night", "message"], standard: ["night", "sim", "message", "transfer", "worlds"], full: KINDS };
 
 /** Settings' other parts (the page needs their answers) */
 const OTHER: Record<string, unknown> = {
@@ -88,6 +88,7 @@ test("Settings › Notifications: Career's switches follow the preset, each can 
   await expect(sw(page, "Match nights")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Simulated nights finished")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "World Finals qualification")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "Poaching and transfer offers")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Cup invites")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "League results")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "Rival trash talk")).toHaveAttribute("aria-checked", "false");
@@ -194,7 +195,7 @@ test("Career › Settings: the notifications line links to Settings, and Real ti
   });
   const f = careerFake("realtime");
   const { errors } = await open(page, { section: "career", handle: f.handle });
-  await expect(page.getByText("Notifications: 4 of 10 kinds on.")).toBeVisible();
+  await expect(page.getByText("Notifications: 5 of 10 kinds on.")).toBeVisible();
   const keep = page.getByRole("switch", { name: "Keep Loner-Strike running in the tray while a Real time career is active" });
   await expect(keep).toHaveAttribute("aria-checked", "false");
   await keep.click();
