@@ -61,13 +61,6 @@
    ]
   },
   {
-   "mod": 98816,
-   "file": 293390,
-   "maps": [
-    "deathrace_brio"
-   ]
-  },
-  {
    "mod": 98811,
    "file": 295693,
    "maps": [
@@ -111,5 +104,5 @@
   }
  ],
  "dirs": [],
- "credits": "Deathrace 2.3 by Xalus, mod idea by Pukata (https://forums.alliedmods.net/showthread.php?t=123633): Main 2.3, Crates 1.2, add-ons Leaderboard 1.0, Reincarnation 1.2 and Slipstream 1.0, with Leaderboard checkpoints for six maps; GPL. FrostNades 2.14 by Avalanche (AlliedModders), from https://github.com/evandrocoan/MultiModServer (commit 5073cacd70da48a52953e8f9d9a39ec2d5fadd62), GPL. Maps from GameBanana, downloaded from there and credited to their authors: deathrace_dustrun by Nicky (ADVanced^), deathrace_xmas by PredalieN, deathrace_brio by stproz, deathrace_abo_b01, deathrace_badday-v1 and deathrace_traumbox_extrem by Joulutarina, deathrace_calle_pg by zeven~, deathrace_mpg by chaosmedia90 (Anghel Paul), deathrace_simple by fR4gn0tiX!. Loner-Strike: fake bot removed (ReGameDLL crash) with ReGameDLL ending the rounds, CZ bots count as runners and on the Leaderboard, Slipstream for bots and an on/off cvar, Reincarnation's commands follow its switch, AMX Mod X 1.10 colored chat, messages in a language file; the bot brain races it (bot_ls_deathrace)."
+ "credits": "Deathrace 2.3 by Xalus, mod idea by Pukata (https://forums.alliedmods.net/showthread.php?t=123633): Main 2.3, Crates 1.2, add-ons Leaderboard 1.0, Reincarnation 1.2 and Slipstream 1.0, with Leaderboard checkpoints for six maps; GPL. FrostNades 2.14 by Avalanche (AlliedModders), from https://github.com/evandrocoan/MultiModServer (commit 5073cacd70da48a52953e8f9d9a39ec2d5fadd62), GPL. Maps from GameBanana, downloaded from there and credited to their authors: deathrace_dustrun by Nicky (ADVanced^), deathrace_xmas by PredalieN, deathrace_abo_b01, deathrace_badday-v1 and deathrace_traumbox_extrem by Joulutarina, deathrace_calle_pg by zeven~, deathrace_mpg by chaosmedia90 (Anghel Paul), deathrace_simple by fR4gn0tiX!. Loner-Strike: fake bot removed (ReGameDLL crash) with ReGameDLL ending the rounds, CZ bots count as runners and on the Leaderboard, Slipstream for bots and an on/off cvar, Reincarnation's commands follow its switch, AMX Mod X 1.10 colored chat, messages in a language file; the bot brain races it (bot_ls_deathrace)."
 }

@@ -91,7 +91,6 @@ Death Race maps for the mode (GameBanana's "Death Race" category; each page allo
 |---|---|
 | [deathrace_dustrun](https://gamebanana.com/mods/98822) | Nicky (ADVanced^) |
 | [deathrace_xmas](https://gamebanana.com/mods/98840) | PredalieN |
-| [deathrace_brio](https://gamebanana.com/mods/98816) | stproz (StProZ) |
 | [deathrace_abo_b01](https://gamebanana.com/mods/98811) | Joulutarina |
 | [deathrace_calle_pg](https://gamebanana.com/mods/98818) | zeven~ |
 | [deathrace_badday-v1](https://gamebanana.com/mods/98814) | Joulutarina |
