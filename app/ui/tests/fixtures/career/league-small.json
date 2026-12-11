@@ -1,0 +1,1215 @@
+{
+  "choices": {
+    "defaultStrength": 60,
+    "divisions": [
+      "open",
+      "main",
+      "premier",
+      "invite"
+    ],
+    "five": 5,
+    "guns": [
+      "ak47",
+      "m4a1",
+      "awp",
+      "mp5",
+      "galil",
+      "famas",
+      "deagle"
+    ],
+    "lengths": [
+      "normal",
+      "short"
+    ],
+    "maxBytes": 1572864,
+    "maxClans": 160,
+    "maxMaps": 16,
+    "maxPlayers": 12,
+    "maxTier": 40,
+    "maxTiers": 4,
+    "minTier": 2,
+    "positions": [
+      "entry",
+      "awp",
+      "support",
+      "lurk",
+      "anchor"
+    ],
+    "regions": [
+      "us",
+      "uk",
+      "de",
+      "se",
+      "fi",
+      "pl",
+      "fr",
+      "nl",
+      "dk",
+      "br",
+      "ru",
+      "au"
+    ],
+    "stat": [
+      20,
+      95
+    ],
+    "strength": [
+      30,
+      92
+    ],
+    "styles": [
+      "rush",
+      "awp",
+      "slow",
+      "fakes",
+      "plain"
+    ],
+    "traits": [
+      {
+        "key": "warmth",
+        "values": [
+          "cold",
+          "neutral",
+          "warm"
+        ]
+      },
+      {
+        "key": "ego",
+        "values": [
+          "humble",
+          "normal",
+          "showoff"
+        ]
+      },
+      {
+        "key": "talk",
+        "values": [
+          "silent",
+          "quiet",
+          "normal",
+          "chatty",
+          "spammer"
+        ]
+      },
+      {
+        "key": "humor",
+        "values": [
+          "none",
+          "dry",
+          "goofy",
+          "troll"
+        ]
+      },
+      {
+        "key": "style",
+        "values": [
+          "rusher",
+          "roamer",
+          "lurker",
+          "careful",
+          "camper",
+          "awper",
+          "knifer",
+          "nader",
+          "ninja",
+          "objective",
+          "weirdgun"
+        ]
+      }
+    ],
+    "weeks": {
+      "normal": 8,
+      "short": 6
+    }
+  },
+  "league": {
+    "clans": [
+      {
+        "colors": [],
+        "key": "c1",
+        "name": "Quiet Lanterns",
+        "players": [
+          {
+            "age": 31,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "dvst",
+            "pitch": 91,
+            "pos": "entry",
+            "stats": {
+              "aggression": 70,
+              "aim": 60,
+              "nerve": 66,
+              "reflexes": 66,
+              "teamwork": 61,
+              "utility": 56
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 28,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "awp",
+            "name": "V0rtex",
+            "pitch": 105,
+            "pos": "awp",
+            "stats": {
+              "aggression": 42,
+              "aim": 59,
+              "nerve": 59,
+              "reflexes": 57,
+              "teamwork": 61,
+              "utility": 59
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 25,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "t0ad",
+            "pitch": 102,
+            "pos": "support",
+            "stats": {
+              "aggression": 31,
+              "aim": 56,
+              "nerve": 61,
+              "reflexes": 59,
+              "teamwork": 64,
+              "utility": 65
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 22,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "Qu1ll",
+            "pitch": 93,
+            "pos": "lurk",
+            "stats": {
+              "aggression": 49,
+              "aim": 57,
+              "nerve": 57,
+              "reflexes": 62,
+              "teamwork": 56,
+              "utility": 56
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 24,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "snipz",
+            "pitch": 86,
+            "pos": "anchor",
+            "stats": {
+              "aggression": 31,
+              "aim": 60,
+              "nerve": 62,
+              "reflexes": 56,
+              "teamwork": 62,
+              "utility": 63
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          }
+        ],
+        "region": "us",
+        "strength": 61,
+        "style": "rush",
+        "tag": "QL"
+      },
+      {
+        "colors": [],
+        "key": "c2",
+        "name": "Silent Bandits",
+        "players": [
+          {
+            "age": 26,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "Br1ck",
+            "pitch": 106,
+            "pos": "entry",
+            "stats": {
+              "aggression": 35,
+              "aim": 61,
+              "nerve": 62,
+              "reflexes": 62,
+              "teamwork": 57,
+              "utility": 62
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 22,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "awp",
+            "name": "j0lt",
+            "pitch": 88,
+            "pos": "awp",
+            "stats": {
+              "aggression": 69,
+              "aim": 64,
+              "nerve": 57,
+              "reflexes": 61,
+              "teamwork": 61,
+              "utility": 56
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 29,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "Emb3r",
+            "pitch": 96,
+            "pos": "support",
+            "stats": {
+              "aggression": 54,
+              "aim": 60,
+              "nerve": 57,
+              "reflexes": 59,
+              "teamwork": 58,
+              "utility": 60
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 26,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "n4cho",
+            "pitch": 93,
+            "pos": "lurk",
+            "stats": {
+              "aggression": 77,
+              "aim": 61,
+              "nerve": 57,
+              "reflexes": 64,
+              "teamwork": 59,
+              "utility": 57
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 29,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "C1pher",
+            "pitch": 90,
+            "pos": "anchor",
+            "stats": {
+              "aggression": 71,
+              "aim": 65,
+              "nerve": 59,
+              "reflexes": 65,
+              "teamwork": 62,
+              "utility": 62
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          }
+        ],
+        "region": "us",
+        "strength": 60,
+        "style": "awp",
+        "tag": "SB"
+      },
+      {
+        "colors": [],
+        "key": "c3",
+        "name": "Crooked Toasters",
+        "players": [
+          {
+            "age": 27,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "w1sp",
+            "pitch": 101,
+            "pos": "entry",
+            "stats": {
+              "aggression": 44,
+              "aim": 60,
+              "nerve": 56,
+              "reflexes": 55,
+              "teamwork": 58,
+              "utility": 57
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 29,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "awp",
+            "name": "G4uge",
+            "pitch": 89,
+            "pos": "awp",
+            "stats": {
+              "aggression": 60,
+              "aim": 62,
+              "nerve": 55,
+              "reflexes": 65,
+              "teamwork": 56,
+              "utility": 57
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 19,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "P3bble",
+            "pitch": 107,
+            "pos": "support",
+            "stats": {
+              "aggression": 56,
+              "aim": 60,
+              "nerve": 60,
+              "reflexes": 60,
+              "teamwork": 61,
+              "utility": 59
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 16,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "R00k",
+            "pitch": 105,
+            "pos": "lurk",
+            "stats": {
+              "aggression": 30,
+              "aim": 55,
+              "nerve": 58,
+              "reflexes": 57,
+              "teamwork": 60,
+              "utility": 65
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 17,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "fuz3",
+            "pitch": 114,
+            "pos": "anchor",
+            "stats": {
+              "aggression": 56,
+              "aim": 63,
+              "nerve": 63,
+              "reflexes": 60,
+              "teamwork": 60,
+              "utility": 55
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          }
+        ],
+        "region": "us",
+        "strength": 60,
+        "style": "slow",
+        "tag": "CT"
+      },
+      {
+        "colors": [],
+        "key": "c4",
+        "name": "Loud Kings",
+        "players": [
+          {
+            "age": 22,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "Bl1nk",
+            "pitch": 96,
+            "pos": "entry",
+            "stats": {
+              "aggression": 75,
+              "aim": 66,
+              "nerve": 72,
+              "reflexes": 71,
+              "teamwork": 66,
+              "utility": 64
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 25,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "awp",
+            "name": "m4rble",
+            "pitch": 101,
+            "pos": "awp",
+            "stats": {
+              "aggression": 66,
+              "aim": 74,
+              "nerve": 71,
+              "reflexes": 66,
+              "teamwork": 68,
+              "utility": 72
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 28,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "St4tic",
+            "pitch": 96,
+            "pos": "support",
+            "stats": {
+              "aggression": 42,
+              "aim": 63,
+              "nerve": 70,
+              "reflexes": 69,
+              "teamwork": 63,
+              "utility": 69
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 31,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "h3x",
+            "pitch": 112,
+            "pos": "lurk",
+            "stats": {
+              "aggression": 34,
+              "aim": 68,
+              "nerve": 64,
+              "reflexes": 63,
+              "teamwork": 62,
+              "utility": 64
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 17,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "Pyl0n",
+            "pitch": 98,
+            "pos": "anchor",
+            "stats": {
+              "aggression": 37,
+              "aim": 65,
+              "nerve": 71,
+              "reflexes": 71,
+              "teamwork": 70,
+              "utility": 69
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          }
+        ],
+        "region": "us",
+        "strength": 67,
+        "style": "fakes",
+        "tag": "LK"
+      },
+      {
+        "colors": [],
+        "key": "c5",
+        "name": "Rusty Sharks",
+        "players": [
+          {
+            "age": 22,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "crumbz",
+            "pitch": 92,
+            "pos": "entry",
+            "stats": {
+              "aggression": 75,
+              "aim": 66,
+              "nerve": 70,
+              "reflexes": 67,
+              "teamwork": 65,
+              "utility": 69
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 21,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "awp",
+            "name": "R1vet",
+            "pitch": 101,
+            "pos": "awp",
+            "stats": {
+              "aggression": 40,
+              "aim": 69,
+              "nerve": 67,
+              "reflexes": 65,
+              "teamwork": 67,
+              "utility": 60
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 24,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "gvst",
+            "pitch": 91,
+            "pos": "support",
+            "stats": {
+              "aggression": 59,
+              "aim": 69,
+              "nerve": 70,
+              "reflexes": 65,
+              "teamwork": 70,
+              "utility": 67
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 18,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "T3mpo",
+            "pitch": 92,
+            "pos": "lurk",
+            "stats": {
+              "aggression": 46,
+              "aim": 68,
+              "nerve": 63,
+              "reflexes": 69,
+              "teamwork": 70,
+              "utility": 65
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 17,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "l0af",
+            "pitch": 92,
+            "pos": "anchor",
+            "stats": {
+              "aggression": 43,
+              "aim": 62,
+              "nerve": 62,
+              "reflexes": 64,
+              "teamwork": 60,
+              "utility": 70
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          }
+        ],
+        "region": "us",
+        "strength": 65,
+        "style": "plain",
+        "tag": "RS"
+      },
+      {
+        "colors": [],
+        "key": "c6",
+        "name": "Lazy Hammers",
+        "players": [
+          {
+            "age": 18,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "M4ntis",
+            "pitch": 85,
+            "pos": "entry",
+            "stats": {
+              "aggression": 54,
+              "aim": 68,
+              "nerve": 63,
+              "reflexes": 58,
+              "teamwork": 62,
+              "utility": 66
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 21,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "awp",
+            "name": "dr1ft",
+            "pitch": 109,
+            "pos": "awp",
+            "stats": {
+              "aggression": 46,
+              "aim": 66,
+              "nerve": 58,
+              "reflexes": 64,
+              "teamwork": 58,
+              "utility": 65
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 22,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "S0cket",
+            "pitch": 102,
+            "pos": "support",
+            "stats": {
+              "aggression": 77,
+              "aim": 64,
+              "nerve": 61,
+              "reflexes": 64,
+              "teamwork": 64,
+              "utility": 65
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 18,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "b0lt",
+            "pitch": 87,
+            "pos": "lurk",
+            "stats": {
+              "aggression": 31,
+              "aim": 68,
+              "nerve": 60,
+              "reflexes": 61,
+              "teamwork": 59,
+              "utility": 67
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 26,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "L4rch",
+            "pitch": 94,
+            "pos": "anchor",
+            "stats": {
+              "aggression": 64,
+              "aim": 64,
+              "nerve": 60,
+              "reflexes": 66,
+              "teamwork": 61,
+              "utility": 64
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          }
+        ],
+        "region": "us",
+        "strength": 63,
+        "style": "rush",
+        "tag": "LH"
+      },
+      {
+        "colors": [],
+        "key": "c7",
+        "name": "Spare Mice",
+        "players": [
+          {
+            "age": 24,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "p1p",
+            "pitch": 104,
+            "pos": "entry",
+            "stats": {
+              "aggression": 47,
+              "aim": 66,
+              "nerve": 62,
+              "reflexes": 68,
+              "teamwork": 63,
+              "utility": 67
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 24,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "awp",
+            "name": "H4zard",
+            "pitch": 101,
+            "pos": "awp",
+            "stats": {
+              "aggression": 52,
+              "aim": 69,
+              "nerve": 65,
+              "reflexes": 62,
+              "teamwork": 68,
+              "utility": 70
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 30,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "1nk",
+            "pitch": 96,
+            "pos": "support",
+            "stats": {
+              "aggression": 35,
+              "aim": 64,
+              "nerve": 63,
+              "reflexes": 62,
+              "teamwork": 63,
+              "utility": 67
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 17,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "ak47",
+            "name": "F4ble",
+            "pitch": 96,
+            "pos": "lurk",
+            "stats": {
+              "aggression": 44,
+              "aim": 67,
+              "nerve": 72,
+              "reflexes": 66,
+              "teamwork": 67,
+              "utility": 68
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          },
+          {
+            "age": 16,
+            "bio": "",
+            "country": "us",
+            "format": "lsplayer",
+            "gender": "",
+            "gun": "m4a1",
+            "name": "z4p2",
+            "pitch": 88,
+            "pos": "anchor",
+            "stats": {
+              "aggression": 47,
+              "aim": 63,
+              "nerve": 63,
+              "reflexes": 70,
+              "teamwork": 66,
+              "utility": 62
+            },
+            "traits": "",
+            "version": 1,
+            "voice": ""
+          }
+        ],
+        "region": "us",
+        "strength": 67,
+        "style": "awp",
+        "tag": "SM"
+      }
+    ],
+    "format": "lsleague",
+    "length": "normal",
+    "maps": [],
+    "name": "My League",
+    "start": 0,
+    "tiers": [
+      {
+        "clans": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7"
+        ],
+        "name": "Division 1"
+      }
+    ],
+    "version": 1
+  },
+  "options": [
+    {
+      "colors": [],
+      "goal": "win",
+      "id": "c4",
+      "logo": null,
+      "name": "Loud Kings",
+      "premade": false,
+      "rank": 1,
+      "region": "us",
+      "stars": [
+        {
+          "age": 25,
+          "aim": 74,
+          "id": "c4-m4rble",
+          "name": "m4rble",
+          "pos": "awp"
+        },
+        {
+          "age": 31,
+          "aim": 68,
+          "id": "c4-h3x",
+          "name": "h3x",
+          "pos": "lurk"
+        }
+      ],
+      "strength": 67.4000015258789,
+      "style": "fakes",
+      "tag": "LK",
+      "tier": 0,
+      "tierName": "Division 1"
+    },
+    {
+      "colors": [],
+      "goal": "playoffs",
+      "id": "c5",
+      "logo": null,
+      "name": "Rusty Sharks",
+      "premade": false,
+      "rank": 2,
+      "region": "us",
+      "stars": [
+        {
+          "age": 21,
+          "aim": 69,
+          "id": "c5-R1vet",
+          "name": "R1vet",
+          "pos": "awp"
+        },
+        {
+          "age": 24,
+          "aim": 69,
+          "id": "c5-gvst",
+          "name": "gvst",
+          "pos": "support"
+        }
+      ],
+      "strength": 66.5,
+      "style": "plain",
+      "tag": "RS",
+      "tier": 0,
+      "tierName": "Division 1"
+    },
+    {
+      "colors": [],
+      "goal": "playoffs",
+      "id": "c7",
+      "logo": null,
+      "name": "Spare Mice",
+      "premade": false,
+      "rank": 3,
+      "region": "us",
+      "stars": [
+        {
+          "age": 24,
+          "aim": 69,
+          "id": "c7-H4zard",
+          "name": "H4zard",
+          "pos": "awp"
+        },
+        {
+          "age": 17,
+          "aim": 67,
+          "id": "c7-F4ble",
+          "name": "F4ble",
+          "pos": "lurk"
+        }
+      ],
+      "strength": 65.5999984741211,
+      "style": "awp",
+      "tag": "SM",
+      "tier": 0,
+      "tierName": "Division 1"
+    },
+    {
+      "colors": [],
+      "goal": "playoffs",
+      "id": "c6",
+      "logo": null,
+      "name": "Lazy Hammers",
+      "premade": false,
+      "rank": 4,
+      "region": "us",
+      "stars": [
+        {
+          "age": 18,
+          "aim": 68,
+          "id": "c6-M4ntis",
+          "name": "M4ntis",
+          "pos": "entry"
+        },
+        {
+          "age": 18,
+          "aim": 68,
+          "id": "c6-b0lt",
+          "name": "b0lt",
+          "pos": "lurk"
+        }
+      ],
+      "strength": 63.400001525878906,
+      "style": "rush",
+      "tag": "LH",
+      "tier": 0,
+      "tierName": "Division 1"
+    },
+    {
+      "colors": [],
+      "goal": "playoffs",
+      "id": "c2",
+      "logo": null,
+      "name": "Silent Bandits",
+      "premade": false,
+      "rank": 5,
+      "region": "us",
+      "stars": [
+        {
+          "age": 29,
+          "aim": 65,
+          "id": "c2-C1pher",
+          "name": "C1pher",
+          "pos": "anchor"
+        },
+        {
+          "age": 22,
+          "aim": 64,
+          "id": "c2-j0lt",
+          "name": "j0lt",
+          "pos": "awp"
+        }
+      ],
+      "strength": 61.099998474121094,
+      "style": "awp",
+      "tag": "SB",
+      "tier": 0,
+      "tierName": "Division 1"
+    },
+    {
+      "colors": [],
+      "goal": "surprise",
+      "id": "c1",
+      "logo": null,
+      "name": "Quiet Lanterns",
+      "premade": false,
+      "rank": 6,
+      "region": "us",
+      "stars": [
+        {
+          "age": 31,
+          "aim": 60,
+          "id": "c1-dvst",
+          "name": "dvst",
+          "pos": "entry"
+        },
+        {
+          "age": 24,
+          "aim": 60,
+          "id": "c1-snipz",
+          "name": "snipz",
+          "pos": "anchor"
+        }
+      ],
+      "strength": 59.599998474121094,
+      "style": "rush",
+      "tag": "QL",
+      "tier": 0,
+      "tierName": "Division 1"
+    },
+    {
+      "colors": [],
+      "goal": "notLast",
+      "id": "c3",
+      "logo": null,
+      "name": "Crooked Toasters",
+      "premade": false,
+      "rank": 7,
+      "region": "us",
+      "stars": [
+        {
+          "age": 17,
+          "aim": 63,
+          "id": "c3-fuz3",
+          "name": "fuz3",
+          "pos": "anchor"
+        },
+        {
+          "age": 29,
+          "aim": 62,
+          "id": "c3-G4uge",
+          "name": "G4uge",
+          "pos": "awp"
+        }
+      ],
+      "strength": 59.400001525878906,
+      "style": "slow",
+      "tag": "CT",
+      "tier": 0,
+      "tierName": "Division 1"
+    }
+  ]
+}

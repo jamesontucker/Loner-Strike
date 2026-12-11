@@ -9,6 +9,7 @@ import { FilePick, REGIONS, saveFile, SKILLS, useMakePlayer } from "../parts";
 import { failed, type View } from "../types";
 import type { TabProps } from "../tabProps";
 import { Hdr, P } from "./peopleKit";
+import { divName } from "../league/names";
 
 const MIN = 20;
 const MAX = 95;
@@ -66,7 +67,7 @@ export default function MakePage({ view, setView }: TabProps) {
           </div>
           <div className="mp-budget mp-mt" data-budget>
             <span><b className={over > 0 ? "over" : ""}>{used}</b> <span className="mp-dim">{custom ? t(P("make.usedCustom")) : t(P("make.used"), { cap: b.cap })}</span></span>
-            <span className="mp-tag">{custom ? t(P("make.capCustom")) : t(P("make.capTag"), { div: t(`ladder.divisions.${div}`), cap: b.cap })}</span>
+            <span className="mp-tag">{custom ? t(P("make.capCustom")) : t(P("make.capTag"), { div: divName(t, c, div), cap: b.cap })}</span>
           </div>
           <div className="mp-cap" aria-hidden="true">
             <i className={over > 0 ? "over" : ""} style={{ width: at(used) }} />
@@ -75,7 +76,7 @@ export default function MakePage({ view, setView }: TabProps) {
           </div>
           <div className="mp-capl" aria-hidden="true">
             <span>0</span>
-            {!custom && b.cap < b.full && <span className="mid" style={{ left: at(b.cap) }}>{t(`ladder.divisions.${div}`)} {b.cap}</span>}
+            {!custom && b.cap < b.full && <span className="mid" style={{ left: at(b.cap) }}>{divName(t, c, div)} {b.cap}</span>}
             <span className="end">{custom ? t(P("make.maxCustom"), { n: MAX * 5 }) : t(P("make.full"), { n: b.full })}</span>
           </div>
           <p className="mp-note mp-mt8">{custom ? t(P("make.noteCustom"), { max: MAX }) : t(P("make.note"), { full: b.full })}</p>

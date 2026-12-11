@@ -13,6 +13,7 @@ import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Night, type View } from "./types";
 import "./league.css";
 import "./practice.css";
+import { divName } from "./league/names";
 
 /** What a round of practice teaches (knows.rs): a dry run 6, a scrim 5; plans not run that week fade 2 */
 const RATE = { dryrun: 6, spar: 5 } as const;
@@ -254,7 +255,7 @@ function FindScrim({ view, setView, booked, map, day }: { view: View; setView: (
   const nick = (who: string) => (who === "you" ? `[${c.clan.tag}]${t("locker.you")}` : c.players.find((p) => p.id === who)?.name ?? who);
   const nextMatch = c.nights.find((n) => n.state !== "done" && n.kind === "match");
   const foe = nextMatch ? (c.others.find((o) => o.id === nextMatch.vs)?.name ?? "").toLowerCase() : "";
-  const division = t(`ladder.divisions.${c.league?.division || "open"}`).toLowerCase();
+  const division = divName(t, c, c.league?.division).toLowerCase();
   const posts = [
     t("practice2.post1", { tag: c.clan.tag, day: day.toLowerCase(), map, division, foe: foe || "sunday" }),
     ...(booked ? [t("practice2.post2", { clan: (c.others.find((o) => o.id === booked.vs)?.name ?? "").toLowerCase(), map: booked.map })] : []),

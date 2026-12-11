@@ -1,0 +1,53 @@
+{
+  "careers": [
+    {
+      "badgeLost": false,
+      "card": {
+        "cap_mb": 500,
+        "clans": 6,
+        "keep": 10,
+        "league": {
+          "division": "open",
+          "name": "Basement LAN League Division 2"
+        },
+        "mb": 0.0,
+        "next": [],
+        "place": 2,
+        "region": "us",
+        "rivals": "normal",
+        "role": {
+          "caller": "you",
+          "kind": "player",
+          "pos": "anchor"
+        },
+        "seed": "c-20430-lg",
+        "since": {
+          "season": "spring",
+          "year": 2004
+        },
+        "takeover": false,
+        "waiting": 0,
+        "warnings": []
+      },
+      "clan": "Old Crew",
+      "consequences": "standard",
+      "custom": true,
+      "dead": null,
+      "game": "cstrike",
+      "id": "c-20430-lg",
+      "length": "normal",
+      "losses": 2,
+      "moved": false,
+      "name": "Old Crew",
+      "nights": 19,
+      "pace": "own",
+      "played": 1796969759,
+      "season": "spring",
+      "startYear": 2004,
+      "tag": "OC",
+      "week": 9,
+      "wins": 6,
+      "year": 2004
+    }
+  ]
+}

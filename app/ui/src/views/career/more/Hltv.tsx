@@ -11,6 +11,7 @@ import "./league-more.css";
 import { RepMeter } from "./Claim";
 import { featureOn } from "./Links";
 import { kindOf, more, nightKind, num } from "./leagueKit";
+import { divName } from "../league/names";
 
 /** "HLTV: about 1,000 expected" on the next big night's day card (Week) */
 export function HltvLine({ n, view }: { n: Night; view: View }) {
@@ -42,7 +43,7 @@ export default function Hltv({ view, openTab }: TabProps) {
   const done = c.nights.filter((x) => x.state === "done" && (more(x).viewers ?? 0) > 0);
   const last = done[done.length - 1];
   const record = Math.max(0, ...done.map((x) => more(x).viewers ?? 0));
-  const division = t(`ladder.divisions.${c.league?.division || "open"}`);
+  const division = divName(t, c, c.league?.division);
   const { days } = weekDays(c, view.clock);
   const day = night ? days.find((d) => d.items.some((x) => x.kind === "night" && x.n.id === night.id)) : undefined;
   const dayName = day?.date ? fmtDate(day.date, { weekday: "long" }) : "";

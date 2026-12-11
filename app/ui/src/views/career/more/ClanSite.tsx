@@ -23,6 +23,7 @@ import type { SiteCustom, SiteLine } from "./types-site";
 import type { Rival } from "./types-league";
 import "./site.css";
 import { TitlesBlock } from "../pastKit";
+import { divName } from "../league/names";
 
 export const SUBPAGES = ["home", "forums", "roster", "matches", "demos", "sponsors", "join"] as const;
 export type SubPage = (typeof SUBPAGES)[number];
@@ -47,7 +48,7 @@ export function siteTitle(c: CareerData, cu: SiteCustom) {
 export function siteSlogan(view: View, cu: SiteCustom, t: T) {
   const c = view.career;
   const since = view.ladder?.history?.[0]?.year ?? c.year;
-  const div = t(`ladder.divisions.${c.league?.division || "open"}`);
+  const div = divName(t, c, c.league?.division);
   return cu.slogan || t("moreSite.slogan", { tag: c.clan.tag, year: since, division: div });
 }
 export const bannerImage = (view: View, cu: SiteCustom) => (cu.image ? `/api/career/${encodeURIComponent(view.career.id)}/site-file/${encodeURIComponent(cu.image)}?v=${view.more?.site.visits ?? 0}` : undefined);
@@ -578,7 +579,7 @@ export default function ClanSite({ view, setView, openTab }: TabProps) {
   };
   const poses = posesOf(c, cu);
   const title = siteTitle(c, cu);
-  const div = t(`ladder.divisions.${c.league?.division || "open"}`);
+  const div = divName(t, c, c.league?.division);
   const today = weekDate(c.season, c.year, c.week, view.clock, 6);
   const posts: { p: SiteLine; welcome?: boolean }[] = [...(site.posts ?? [])].reverse().map((p) => ({ p }));
   if (cu.welcome) posts.unshift({ p: { key: cu.welcome, args: {}, by: "you", when: { season: c.season, week: c.week, year: c.year } }, welcome: true });

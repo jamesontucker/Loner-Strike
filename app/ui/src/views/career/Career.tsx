@@ -30,6 +30,7 @@ import MorePage from "./more/MorePage";
 import { isMore, parentTab, MORE_PAGES } from "./more/pages";
 import { pick } from "./weekKit";
 import "./career.css";
+import { divName } from "./league/names";
 
 /** the clan's rooms, in the evening's order (UX-REVIEW: Week first) */
 export const TABS: Tab[] = ["week", "team", "league", "practice", "scouting", "locker", "clan"];
@@ -333,7 +334,7 @@ function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: 
           {place >= 0 && (
             <>
               {" · "}
-              {started ? <><b>{ord(place + 1)}</b> {t("header.ofIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}</> : t("header.clansIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}
+              {started ? <><b>{ord(place + 1)}</b> {t("header.ofIn", { count: table.length, division: divName(t, c, division) })}</> : t("header.clansIn", { count: table.length, division: divName(t, c, division) })}
             </>
           )}
           {fate && fate.level !== "standard" && <span className={`career-badge fate-${fate.level}`}>{t(`fate.levels.${fate.level}.name`)}<Info text={t(`fate.levels.${fate.level}.text`)} /></span>}
