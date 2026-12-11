@@ -2482,4 +2482,65 @@ mod tests {
         assert_eq!(moved.abilities[0].fx, "sprite sprite=x/sprites/mine/a.spr");
         assert_eq!(moved.abilities[1].behaviors, "spawn proj=gb5_bomb");
     }
+
+    /// Bench files for a real server (graduation check): the app's own writer output for the four
+    /// starting classes, a class with all 16 abilities (the menu past the keys, slow, explode, wall
+    /// climb on hold E) and one that blows up when it dies, plus classic's list. Written to
+    /// `<temp>/grad-classes-bench`; run by hand: `cargo test bench_files -- --ignored`.
+    #[test]
+    #[ignore]
+    fn bench_files() {
+        let out = std::env::temp_dir().join("grad-classes-bench");
+        let _ = std::fs::remove_dir_all(&out);
+        let f = files(&out);
+        std::fs::create_dir_all(f.dir.join(MODES_DIR)).unwrap();
+        let mut all = templates();
+        let mut big = defaults("brawler");
+        big.display = "Brawler".into();
+        big.desc = "Sixteen abilities: three on keys, the rest in the hold-E menu.".into();
+        let kinds = [
+            ("dash force=600 up=100", "Dash", "flashlight", "move"),
+            ("scream radius=400 time=3 factor=0.3", "Scream", "nightvision", "fight"),
+            ("slow time=3 factor=0.4", "Chill", "spray", "fight"),
+            ("wall_climb speed=200 time=5", "Climb", "menu", "move"),
+            ("freeze time=1.5", "Freeze", "menu", "fight"),
+            ("heal amount=20 who=self", "Patch", "menu", "heal"),
+            ("shield time=3 block=0.5", "Shield", "menu", "fight"),
+            ("speed factor=1.4 time=4 who=self", "Sprint", "menu", "move"),
+            ("explode radius=200 damage=40", "Blast", "menu", "fight"),
+            ("knockback force=500 up=150", "Shove", "menu", "fight"),
+            ("mark time=5", "Mark", "menu", "fight"),
+            ("armor amount=25 max=100 who=self", "Plates", "menu", "never"),
+            ("ammo amount=1 who=self", "Reload", "menu", "never"),
+            ("invisible time=3 alpha=40 who=self", "Fade", "menu", "escape"),
+            ("burn dps=4 time=3", "Ignite", "menu", "fight"),
+            ("gravity value=0.5 time=4 who=self", "Float", "menu", "move"),
+        ];
+        for (i, (b, n, k, bot)) in kinds.iter().enumerate() {
+            let s = i + 1;
+            big.set(&format!("ability{s}"), b);
+            big.set(&format!("ability{s}_name"), n);
+            big.set(&format!("ability{s}_key"), k);
+            big.set(&format!("ability{s}_cd"), "4");
+            big.set(&format!("ability{s}_bot"), bot);
+        }
+        big.set("menu_key", "use_hold");
+        big.set("weapons", "knife ak47");
+        big.set("bot", "assault");
+        all.push(big.settled());
+        let mut bomb = defaults("bomber");
+        bomb.display = "Bomber".into();
+        bomb.desc = "Goes off when it dies.".into();
+        bomb.set("health", "80");
+        bomb.set("weapons", "knife p90");
+        bomb.set("on_death", "explode radius=250 damage=80");
+        bomb.set("bot", "assault");
+        all.push(bomb.settled());
+        let problems = check(&all, &[]);
+        assert!(problems.iter().all(|p| !p.error), "{problems:?}");
+        save(&f, &SaveReq { classes: all.clone() }).unwrap();
+        let offer = all.iter().map(|c| ClassOffer { class: c.name.clone(), team: "any".into() }).collect();
+        save_mode(&f, &ModeReq { mode: "classic".into(), classes: ModeClasses { classes: offer, ..Default::default() }, reset: false }).unwrap();
+        println!("bench files in {}", f.dir.display());
+    }
 }
