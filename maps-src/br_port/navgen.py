@@ -24,6 +24,11 @@ every place a drop-in can land on is walked from too; a place you can't walk (or
 samples more than 100 over / under the ground) needs at least two ways out to somewhere else;
 every ladder joins at the bottom and the top; every connector's ends are on the nav; every
 supply drop has ground beside it (bots open crates from within 80). Exit code 1 if any fails.
+
+br_port (copied from br_valley's): the water isn't in the collision hulls, so the walk goes along the sea floor; a
+drop-in over the harbor lands there, and a swimmer's ways out are the ladders up the quays (each a func_ladder from the
+sea floor to the quay's top), so the trap check covers the water too. W2's two br_valley river-bed spots are left out
+of the seam check. NAVDBG=x0,y0,z0,x1,y1,z1 prints the samples in that box with their links and walk distances.
 """
 import json
 import math

@@ -636,3 +636,48 @@ over non-clipping steps, CLIP boxes round non-clipping foliage, nav under 6000 a
 - (later the same day) The current br_valley.map has 6 spawns stuck in solid: T at -2560 -2432 36 inside the tank
   prop (func_detail -2688..-2432, -2496..-2400, 0..112), CT at 256 1792 122 with its feet in the terrain (top 128), and
   T 2048 1664 190, T -2560 0 565, CT 3072 2176 164, T 2816 -2432 100. The Checks panel's "Move it to free space" fixes each.
+
+## 2026-12-11 — br_port v1 (the second BR map; branch brport-120)
+Design: ~/loner-strike-bench/parked-content/PLAN.md section 5 (approved, no must-haves) and the mockup's sketch.
+Source maps-src/br_port (README.md has the layout and the hand-edit rule); ships as plugins/game/maps/br_port.bsp/.nav/.res
+and overviews/br_port.bmp/.txt.
+- **Generator** (`build_map.py`, ~3400 lines): br_valley's writer, registry, validator, stairs/ladders/buildings, light
+  and mode-data code copied (br_valley is hand-edited now: its generator is never run). New: a sea (water -64, floor
+  -320, the quays at 0) along the south and east, the canal and the fishing basin; quay walls found from the cells with
+  ladders out every ~576; the cargo ship (holds, engine room, strongroom, deck house with the bridge, gangways, pilot
+  ladders); two gantry cranes (machinery deck at 448, cab, boom over the ship, stair + ladder); containers that touch
+  end to end with a ladder up each step; warehouses with cellars; a stepped-street cell type; the headland (a raised
+  flat with a ramp) and the lighthouse; the bell tower. `house()` puts a building's stairs on the east wall when its
+  only door is on the west (a west flight stood in front of the door: two of v1's first traps). Roof ladders now use
+  the whole roof (all pieces round the stair hole), step off on the roof (not into the hole) and cut the parapet.
+- **The BR plugin's layers are by height** (gm_battleroyale: below = a crate under z -250; high = over the median of the
+  other crates + 200; br_valley's "272" is its 72 median + 200). The generator checks both: the level below is at -320
+  (-384 in the cistern), every `high` br_drop is 272+ over the ground beside it and over the line (median 200: line
+  400), and the respawn points stay under the line. The town's terraces were lowered (48/128/192/240) for that and for
+  the sightlines.
+- **Water in navgen**: the water isn't in the clip hulls, so the walk follows the sea floor and the drop-in landings
+  over the harbor land there; each quay ladder is a func_ladder from the sea floor to the quay's top, so the trap check
+  covers swimmers (0 traps).
+- **Compile on the PC** (S:\ls-agents\brport, SDHLT 1.3.1 x64 with the compile routes' commands, `-low -threads 8`,
+  below-normal priority; Normal, then Final with VIS -full and RAD -extra, 2.8 min): no leak, no warnings; clipnodes
+  21026/32767 (64.2 %), AllocBlock 43/64 (67.2 %), worldleaves 51.9 %, planes 25.2 %, marksurfaces 35.3 %, lightdata
+  2.0 MB, visdata 0.66 MB; 4329 brushes, 681 entities. No light in a brush (the validator); textures all in the 3 WADs.
+- **Nav** (navgen.py): 98 015 samples, **3229 areas**. `--check`: **ALL CHECKS PASS**: 0 traps (water included), 74
+  high/underground pockets each with 2+ ways out, 8 places below each with 2+ ways out (customs vault 2: its grate way
+  in and the escape crawl), 68/68 ladders joined, 142 connectors on the walk, 284 ends of ways between levels with 0
+  seams and 0 unlinked, drop-in spot to a gun median 506 / worst 1784 units (7.1 s), every crate and gun below within
+  13.1 s of a stair trench (7 trenches incl. the ship's companionway), 8/8 supply drops openable.
+- **Walkable**: below 19.1 M, surface 32.7 M, high 9.4 M sq units (11 344 of 15 080 high samples walkable from the
+  respawn points); 61.3 M in all, 1.19x the flat footprint (a quarter of the square is sea).
+- **Sightlines** (`sightlines.py`: exact rays through every visible brush, eye 64, target 48, points every 256 on the
+  open dry ground): **13.4 % of pairs 1.5-3k apart, 4.4 % over 3k**. The same script gives br_valley v6 14.2 %
+  (the reviewer's raylos: 14.4 %). v1's first layout was 7.5 % (points indoors counted) / 10.3 % (open ground):
+  fewer rocks and trees on the hills, every other port clutter stack, two box cars made flat cars, one container row
+  and two low houses out, the market's south side open to the port.
+- **Loot**: below 13 crates (tier avg 3.3) and 11 guns; surface 36 crates (1.6) and 27 guns; high 21 crates (3.1)
+  and 16 guns. Tier 5 only in the customs vault and the ship's strongroom; tier 4 at the ship's bridge, the bell
+  tower, both crane cabs, the lighthouse gallery and the customs house. Drop spots: 28 surface, 7 below (the 6 trench
+  tops and the ship's deck by the companionway), 7 high (the flying bridge, both booms, the harbor office's roof, the
+  first terrace's tall house, the fort's keep, the lighthouse gallery).
+- **Pending** (the bench was busy with other agents' servers and 4.4 GB free): the .lsv, `bot_nav_analyze`, the 20-bot
+  sim; the user's hand edit and play check. Commands in the report / NEEDS-A-PERSON.md.
