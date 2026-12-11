@@ -2309,7 +2309,8 @@ mod tests {
             let from = svc.find("sudo tee /etc/systemd/system/lonerstrike-x.service").unwrap();
             let unit = &svc[from..from + svc[from..].find("\nEOF\n").unwrap()];
             // (all the shell fills in there)
-            let filled = unit.replace("\\$", "").replace("$SRV", "").replace("$HOME", "").replace("$(whoami)", "");
+            // (and $LS_ROOT_LIMITS: the app's own ROOT_SANDBOX lines, set by SANDBOX_PATHS from `id -u`)
+            let filled = unit.replace("\\$", "").replace("$SRV", "").replace("$HOME", "").replace("$(whoami)", "").replace("$LS_ROOT_LIMITS", "");
             let body: String = filled.lines().filter(|l| !l.starts_with('#')).collect::<Vec<_>>().join("\n");
             assert!(!body.contains('$') && !body.contains('`'), "{body}");
             assert!(svc.contains("SRV=\"$HOME/loner-strike/servers/x\"\n") && !svc.contains("readlink -f"));
