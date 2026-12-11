@@ -1182,6 +1182,43 @@ pub(crate) fn test_coop_run(map: &str, career: CareerRun, port: u16, password: S
     r
 }
 
+#[cfg(test)]
+/// A Career night on the hidden server for a test (career/custom_tests.rs custom_league_night_real):
+/// as the app's Skip runs one (run_career), the server from LS_SIM_SERVER (only read) copied into
+/// LS_SIM_HIDDEN, the map and its nav from LS_SIM_HL, kept on 127.0.0.1; the copy tidied after
+pub(crate) fn test_career_run(map: &str, career: CareerRun) -> Result<Option<String>, String> {
+    let var = |k: &str| std::env::var(k).ok();
+    let hl = PathBuf::from(var("LS_SIM_HL").expect("LS_SIM_HL"));
+    let server = PathBuf::from(var("LS_SIM_SERVER").expect("LS_SIM_SERVER"));
+    let hidden = PathBuf::from(var("LS_SIM_HIDDEN").expect("LS_SIM_HIDDEN"));
+    assert_eq!(hidden.file_name().unwrap(), HIDDEN);
+    let mf = super::mapinfo::locate(&crate::game::Game::new(&hl, "cstrike"), map).expect("the map");
+    let (nav, lsv) = nav_files(&hl, &mf);
+    let kind = if cfg!(windows) { "windows" } else if cfg!(target_os = "macos") { "crossover" } else { "linux" };
+    let p = Plan {
+        asked: Asked { map: map.into(), mode: "match".into(), bots: 0, minutes: 25, skill: None },
+        mode_name: "test".into(),
+        client: crate::steam::Install { hl: hl.clone(), kind: kind.into(), bottle: None, games: vec!["cstrike".into()], dedicated: false },
+        src: Source { id: "career-test".into(), name: "career-test".into(), game: "cstrike".into(), dir: Some(server) },
+        res: None,
+        map: mf,
+        nav: nav.expect("the map has no nav"),
+        lsv,
+        hidden: hidden.clone(),
+        id: format!("{}", now_ms()),
+        when: now_ms() / 1000,
+        duel: None,
+        lsp: None,
+        test: None,
+        career: Some(career),
+    };
+    *RUN.lock().unwrap() = Some(Run { kind: "career", phase: "preparing", ..Default::default() });
+    let r = run_career(p);
+    pkill_hidden(&hidden);
+    tidy_career(&hidden, "cstrike");
+    r
+}
+
 /// A console command on the running Career night's server (co-op: kicking someone removed)
 pub(crate) fn career_cmd(cmd: &str) -> Result<String, String> {
     let (pw, port) = CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()).clone().ok_or_else(|| INTERNAL.to_string())?;

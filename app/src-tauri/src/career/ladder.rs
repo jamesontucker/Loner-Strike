@@ -41,6 +41,11 @@ pub fn entry(division: &str) -> i32 {
     }
 }
 
+/// The league's name in a division of this career (a custom league's own: custom.rs)
+pub fn league_name_in(c: &Career, division: &str) -> String {
+    super::custom::tier_name(c, division).unwrap_or_else(|| league_name(division))
+}
+
 /// The league's name in a division
 pub fn league_name(division: &str) -> String {
     match division {
@@ -53,24 +58,57 @@ pub fn league_name(division: &str) -> String {
 }
 
 fn roll(c: &Career, key: &str) -> u32 {
+    roll_in(c.seed(), key)
+}
+
+/// The same roll from a seed alone (a league file's made players: custom.rs)
+pub fn roll_in(seed: &str, key: &str) -> u32 {
     let mut h: u32 = 2166136261;
-    for b in c.seed().bytes().chain(key.bytes()) {
+    for b in seed.bytes().chain(key.bytes()) {
         h = (h ^ b as u32).wrapping_mul(16777619);
     }
     (h ^ (h >> 15)).wrapping_mul(2246822519) >> 3
 }
 
-const ADJ: &[&str] = &["Midnight", "Static", "Broken", "Lucky", "Silent", "Rusty", "Neon", "Cold", "Paper", "Iron", "Velvet", "Crooked", "Lazy", "Atomic", "Plastic", "Hollow", "Second", "Quiet", "Loud", "Spare"];
-const NOUN: &[&str] = &["Fridges", "Ravens", "Bandits", "Monks", "Pixels", "Toasters", "Wolves", "Sockets", "Kings", "Ghosts", "Cowboys", "Sharks", "Owls", "Pilots", "Hammers", "Comets", "Couches", "Mice", "Antennas", "Lanterns"];
-const HANDLES: &[&str] = &[
+/// A made player of a clan at `clan_level`: each skill around it (the AWPer's aim a bit higher),
+/// the gun by position, age 16-31; seeded by `seed` and his id
+pub fn made_player(seed: &str, pid: &str, clan: &str, pos: &str, clan_level: u32, name: &str, region: &str) -> Player {
+    let r = |key: &str| roll_in(seed, &format!("{pid}/{key}"));
+    let around = |key: &str, bonus: u32| (clan_level + r(key) % 11 + bonus).saturating_sub(5).clamp(30, 92) as u8;
+    Player {
+        id: pid.into(),
+        name: name.into(),
+        clan: clan.into(),
+        pos: pos.to_string(),
+        stats: Stats { aim: around("aim", if pos == "awp" { 3 } else { 0 }), reflexes: around("ref", 0), nerve: around("ner", 0), teamwork: around("team", 0), aggression: (30 + r("agg") % 50) as u8, utility: around("util", 0) },
+        gun: match pos {
+            "awp" => "awp",
+            "support" | "anchor" => "m4a1",
+            _ => "ak47",
+        }
+        .into(),
+        age: (16 + r("age") % 16) as u8,
+        region: region.into(),
+        pitch: (85 + r("pitch") % 30) as u8,
+        ..Default::default()
+    }
+}
+
+pub const ADJ: &[&str] = &["Midnight", "Static", "Broken", "Lucky", "Silent", "Rusty", "Neon", "Cold", "Paper", "Iron", "Velvet", "Crooked", "Lazy", "Atomic", "Plastic", "Hollow", "Second", "Quiet", "Loud", "Spare"];
+pub const NOUN: &[&str] = &["Fridges", "Ravens", "Bandits", "Monks", "Pixels", "Toasters", "Wolves", "Sockets", "Kings", "Ghosts", "Cowboys", "Sharks", "Owls", "Pilots", "Hammers", "Comets", "Couches", "Mice", "Antennas", "Lanterns"];
+pub const HANDLES: &[&str] = &[
     "z4p", "M0rtar", "f1zz", "Br33ze", "k3ttle", "R0ck", "dvst", "V0rtex", "t0ad", "Qu1ll", "snipz", "Br1ck", "j0lt", "Emb3r", "n4cho", "C1pher", "w1sp", "G4uge", "P3bble", "R00k",
     "fuz3", "Bl1nk", "m4rble", "St4tic", "h3x", "Pyl0n", "crumbz", "R1vet", "gvst", "T3mpo", "l0af", "M4ntis", "dr1ft", "S0cket", "b0lt", "L4rch", "p1p", "H4zard", "1nk", "F4ble",
 ];
-const POS: &[&str] = &["entry", "awp", "support", "lurk", "anchor"];
+pub const POS: &[&str] = &["entry", "awp", "support", "lurk", "anchor"];
 
 /// A division's other clans (seven, or five in a short season: length.rs): the ones made before,
 /// else new ones (with their players)
 pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
+    // (a custom league: its tier's clans as the player made them, custom.rs)
+    if let Some(ids) = super::custom::tier_clans(c, division) {
+        return ids;
+    }
     let need = super::length::division_size(c) - 1;
     if division == "open" {
         // (a clan you took over is you: Basement Heroes plays in its place, takeover.rs)
@@ -101,8 +139,12 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
         i += 1;
     }
     let styles = ["rush", "awp", "slow", "fakes", "plain"];
-    let taken: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
-    let mut handles = HANDLES.iter().filter(|h| !taken.contains(&h.to_lowercase())).cycle().skip(roll(c, division) as usize % HANDLES.len());
+    // (the handles nobody has, in turn from a seeded start; one taken by then, or every one taken
+    // after a few divisions, gets a number: never two players with one name, never "anon")
+    let mut taken: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
+    let free: Vec<&str> = HANDLES.iter().copied().filter(|h| !taken.contains(&h.to_lowercase())).collect();
+    let pool: Vec<&str> = if free.is_empty() { HANDLES.to_vec() } else { free };
+    let mut hx = roll(c, division) as usize % HANDLES.len();
     let mut ids = have;
     for (i, name) in names.iter().enumerate().skip(made_before) {
         let id = format!("{}{}", &division[..1], i + 1);
@@ -113,27 +155,16 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
         clan.extra.insert("style".into(), json!(styles[roll(c, &format!("{id}/style")) as usize % styles.len()]));
         for (j, pos) in POS.iter().enumerate() {
             let pid = format!("{id}p{}", j + 1);
-            let r = |key: &str| roll(c, &format!("{pid}/{key}"));
-            let around = |key: &str, bonus: u32| (clan_level + r(key) % 11 + bonus).saturating_sub(5).clamp(30, 92) as u8;
-            let handle = handles.next().copied().unwrap_or("anon");
-            let name = if c.players.iter().any(|p| p.name.eq_ignore_ascii_case(handle)) { format!("{handle}{}", j + 1) } else { handle.to_string() };
-            let p = Player {
-                id: pid.clone(),
-                name,
-                clan: id.clone(),
-                pos: pos.to_string(),
-                stats: Stats { aim: around("aim", if *pos == "awp" { 3 } else { 0 }), reflexes: around("ref", 0), nerve: around("ner", 0), teamwork: around("team", 0), aggression: (30 + r("agg") % 50) as u8, utility: around("util", 0) },
-                gun: match *pos {
-                    "awp" => "awp",
-                    "support" | "anchor" => "m4a1",
-                    _ => "ak47",
-                }
-                .into(),
-                age: (16 + r("age") % 16) as u8,
-                region: c.clan.region.clone(),
-                pitch: (85 + r("pitch") % 30) as u8,
-                ..Default::default()
-            };
+            let handle = pool[hx % pool.len()];
+            hx += 1;
+            let mut name = handle.to_string();
+            let mut n = 2;
+            while taken.contains(&name.to_lowercase()) {
+                name = format!("{handle}{n}");
+                n += 1;
+            }
+            taken.push(name.to_lowercase());
+            let p = made_player(c.seed(), &pid, &id, pos, clan_level, &name, &c.clan.region);
             c.players.push(p);
         }
         c.others.push(clan);
@@ -166,7 +197,12 @@ pub fn next_division(c: &Career) -> String {
     let Some(s) = &c.league else { return "open".into() };
     let div = if s.division.is_empty() { "open" } else { s.division.as_str() };
     let i = DIVISIONS.iter().position(|d| *d == div).unwrap_or(0);
-    if s.ended == "champions" && i + 1 < DIVISIONS.len() {
+    // (a custom league has its own count of tiers: custom.rs)
+    let top = super::custom::tier_count(c).unwrap_or(DIVISIONS.len()).min(DIVISIONS.len());
+    if i >= top {
+        return DIVISIONS[top - 1].into();
+    }
+    if s.ended == "champions" && i + 1 < top {
         return DIVISIONS[i + 1].into();
     }
     let table = league::standings(&s.clans, &s.fixtures);
@@ -233,11 +269,13 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         }
         if let Some(weakest) = others.iter().min_by_key(|o| (super::quick::strength(&season::five(c, o)) * 10.0) as i64).cloned() {
             others.retain(|o| *o != weakest);
-            others.push(id);
+            others.push(id.clone());
+            // (a custom league keeps it: the tier lists it from now on, custom.rs)
+            super::custom::join_tier(c, &next, &id, &weakest);
         }
     }
     c.extra.remove("joining");
-    let rival = if next == "open" && world::RIVAL.id != c.clan.id {
+    let rival = if next == "open" && world::RIVAL.id != c.clan.id && !super::custom::on(c) {
         world::RIVAL.id.to_string()
     } else {
         // (the strongest of them)
@@ -246,8 +284,10 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     // a fresh calendar: the preseason scrim, then the season's weeks
     c.nights.clear();
     let scrim = &world::NIGHTS[0];
-    c.nights.push(super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim.vs.into(), map: map_for(scrim.map), maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
-    season::start_with(c, others, &league_name(&next), &next, &rival, map_for);
+    let scrim_map = super::custom::maps(c).map(|m| m[0].clone()).unwrap_or_else(|| scrim.map.to_string());
+    c.nights.push(super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim.vs.into(), map: map_for(&scrim_map), maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
+    let next_name = league_name_in(c, &next);
+    season::start_with(c, others, &next_name, &next, &rival, map_for);
     c.fund -= entry(&next);
     let key = match DIVISIONS.iter().position(|d| *d == next).cmp(&DIVISIONS.iter().position(|d| *d == div.as_str())) {
         std::cmp::Ordering::Greater => "news.promoted",
@@ -256,7 +296,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     };
     let name = c.clan.name.clone();
     if let Some(s) = c.league.as_mut() {
-        s.news.push(super::season::News { week: 0, key: key.into(), args: json!({"clan": name, "league": league_name(&next), "prize": won, "entry": entry(&next)}).as_object().cloned().unwrap_or_default() });
+        s.news.push(super::season::News { week: 0, key: key.into(), args: json!({"clan": name, "league": next_name, "prize": won, "entry": entry(&next)}).as_object().cloned().unwrap_or_default() });
     }
     Ok(())
 }

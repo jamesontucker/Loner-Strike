@@ -82,10 +82,17 @@ pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &st
     let mut clans = vec![c.clan.id.clone()];
     clans.extend(others);
     let mut fixtures = Vec::new();
-    let weeks = super::length::round_robin_weeks(clans.len()) + 1;
-    for (w, games) in league::round_robin(&clans).into_iter().enumerate() {
-        let pool = super::era::pool(c.year);
-        let map = map_for(pool[super::length::map_slot(&c.season, w, weeks) % pool.len()]);
+    // (a custom league's tier bigger than the season: the round robin's first weeks, every clan
+    // the same count; custom.rs)
+    let mut rr_weeks = league::round_robin(&clans);
+    if let Some(cap) = super::custom::rr_cap(c) {
+        rr_weeks.truncate(cap as usize);
+    }
+    let rr = rr_weeks.len() as u32;
+    let weeks = rr + 1;
+    let pool = super::era::pool_of(c);
+    for (w, games) in rr_weeks.into_iter().enumerate() {
+        let map = map_for(&pool[super::length::map_slot(&c.season, w, weeks) % pool.len()]);
         for (a, b) in games {
             fixtures.push(Fixture { week: w as u32 + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() });
         }
@@ -94,6 +101,7 @@ pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &st
     let mut season = Season { name: name.into(), clans, fixtures, level, rival: rival.into(), division: division.into(), ..Default::default() };
     // (the year's rules: MR12 or MR15, era.rs)
     season.extra.insert("maxrounds".into(), json!(super::era::maxrounds(c.year, &c.season)));
+    season.extra.insert("rr".into(), json!(rr));
     c.league = Some(season);
     add_my_nights(c);
 }
@@ -120,6 +128,12 @@ pub fn add_my_nights(c: &mut Career) {
         }
         c.nights.push(Night { id, kind: "match".into(), vs, map: f.map.clone(), maxrounds: rounds(&s), knife: true, overtime: true, state: "next".into(), ..Default::default() });
     }
+}
+
+/// A season's round-robin weeks (a custom league's may be fewer than its clans need; an older
+/// save: the whole round robin)
+pub fn rr(s: &Season) -> u32 {
+    s.extra.get("rr").and_then(|v| v.as_u64()).map(|v| v as u32).unwrap_or_else(|| super::length::round_robin_weeks(s.clans.len()))
 }
 
 /// A season's match length: its year's rules (an older save: MR15)
@@ -206,8 +220,14 @@ pub fn play_week(c: &mut Career, week: u32, stage: &str) {
     let Some(s) = c.league.clone() else { return };
     let mut queue = s.queue.clone();
     let mut quick_done = Vec::new();
+    // (an odd count's bye: a league week you sit out is played with the week before it, or the
+    // first one with the week after it)
+    let me = c.clan.id.clone();
+    let mine = |w: u32| s.fixtures.iter().any(|f| f.stage == "league" && f.week == w && (f.a == me || f.b == me));
+    let upto = if stage == "league" { s.fixtures.iter().filter(|f| f.stage == "league" && f.week > week).map(|f| f.week).filter(|&w| mine(w)).min().map_or(rr(&s), |w| w - 1) } else { week };
+    let with = |w: u32| w == week || (stage == "league" && w <= upto.max(week) && !mine(w));
     for (i, f) in s.fixtures.iter().enumerate() {
-        if f.week != week || f.stage != stage || f.score.is_some() || f.a == c.clan.id || f.b == c.clan.id || queue.contains(&i) || s.running.as_ref().is_some_and(|r| r.0 == i) {
+        if !with(f.week) || f.stage != stage || f.score.is_some() || f.a == c.clan.id || f.b == c.clan.id || queue.contains(&i) || s.running.as_ref().is_some_and(|r| r.0 == i) {
             continue;
         }
         if real(&s.level, &s, f, next.as_deref()) {
@@ -264,21 +284,31 @@ pub fn advance(c: &mut Career) {
         let table = league::standings(&s.clans, &s.fixtures);
         let me = c.clan.id.clone();
         // (the season's own round robin: seven weeks for eight clans, five for six, length.rs)
-        let rr = super::length::round_robin_weeks(s.clans.len());
+        let rr = rr(&s);
+        // (the playoffs' maps: dust2 and inferno, or a custom pool's first two: custom.rs)
+        let pool = super::era::pool_of(c);
+        let custom_pool = super::custom::maps(c);
+        let (semi_map, final_map) = match &custom_pool {
+            Some(m) => (m[0].clone(), m[1 % m.len()].clone()),
+            None => ("de_dust2".to_string(), "de_inferno".to_string()),
+        };
         let made: Vec<Fixture> = match (last.stage.as_str(), last.week) {
             ("league", w) if w == rr => {
-                let pool = super::era::pool(c.year);
-                let map = super::map_for(&c.game, pool[super::length::map_slot(&c.season, rr as usize, rr + 1) % pool.len()]);
+                let map = super::map_for(&c.game, &pool[super::length::map_slot(&c.season, rr as usize, rr + 1) % pool.len()]);
                 league::positional(&table).into_iter().map(|(a, b)| Fixture { week: rr + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() }).collect()
             }
+            // (three clans: no semifinals, the top two play the final)
+            ("league", w) if w == rr + 1 && table.len() < 4 && table.len() >= 2 => {
+                vec![Fixture { week: rr + 2, stage: "final".into(), a: table[0].clan.clone(), b: table[1].clan.clone(), map: super::map_for(&c.game, &final_map), ..Default::default() }]
+            }
             ("league", w) if w == rr + 1 => {
-                let map = super::map_for(&c.game, "de_dust2");
+                let map = super::map_for(&c.game, &semi_map);
                 league::semifinals(&table).into_iter().map(|(a, b)| Fixture { week: rr + 2, stage: "semi".into(), a, b, map: map.clone(), ..Default::default() }).collect()
             }
             ("semi", _) => {
                 let winners: Vec<String> = s.fixtures.iter().filter(|f| f.stage == "semi").map(league::winner).filter(|w| !w.is_empty()).collect();
                 if winners.len() == 2 {
-                    vec![Fixture { week: rr + 3, stage: "final".into(), a: winners[0].clone(), b: winners[1].clone(), map: super::map_for(&c.game, "de_inferno"), ..Default::default() }]
+                    vec![Fixture { week: rr + 3, stage: "final".into(), a: winners[0].clone(), b: winners[1].clone(), map: super::map_for(&c.game, &final_map), ..Default::default() }]
                 } else {
                     vec![]
                 }

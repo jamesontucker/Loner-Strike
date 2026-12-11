@@ -41,6 +41,12 @@ pub struct PlayerFile {
     pub arch: String,
     /// a voice pack name when the voice pack is installed ("" none; budget::valid_voice)
     pub voice: String,
+    /// the person's real name, besides the handle (league files: custom.rs; "" none)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub real: String,
+    /// his key in a league file (custom.rs: an edit keeps his history by it; "" none)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub key: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -68,6 +74,12 @@ fn clean_text(s: &str, max: usize) -> String {
 /// A player from a file, made fair: the name cleaned, the stats in range and within the budget
 /// (over it, every skill is cut by the same share), the rest kept to what the game knows
 pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, String> {
+    player_from_as(f, id, clan, true)
+}
+
+/// The same, with the points budget (`capped`) or without it (a Custom world's league files keep
+/// their numbers: custom.rs)
+pub fn player_from_as(f: &PlayerFile, id: &str, clan: &str, capped: bool) -> Result<Player, String> {
     let name = clean_text(&f.name, 24);
     if name.chars().count() < 2 {
         return Err(crate::i18n::Msg::new("career.playerName", "A player needs a name (two letters at least).").en());
@@ -78,7 +90,7 @@ pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, Strin
     }
     s.aggression = s.aggression.clamp(0, 100);
     let total = s.aim as u32 + s.reflexes as u32 + s.nerve as u32 + s.teamwork as u32 + s.utility as u32;
-    if total > BUDGET {
+    if capped && total > BUDGET {
         let k = BUDGET as f32 / total as f32;
         for v in [&mut s.aim, &mut s.reflexes, &mut s.nerve, &mut s.teamwork, &mut s.utility] {
             *v = ((*v as f32 * k).floor() as u8).max(MIN_STAT);
@@ -131,6 +143,8 @@ pub fn player_file(p: &Player) -> PlayerFile {
         gender: super::people::gender(p).into(),
         arch: p.arch.clone(),
         voice: p.extra.get("voice").and_then(|v| v.as_str()).unwrap_or("").into(),
+        real: String::new(),
+        key: String::new(),
     }
 }
 
@@ -220,8 +234,12 @@ pub fn as_rival(c: &mut Career, r: &RosterFile) -> Result<String, String> {
     let tag: String = clean_text(&r.clan.tag, 5).chars().filter(|ch| !ch.is_whitespace()).collect();
     let mut clan = Clan { id: id.clone(), name, tag: if tag.is_empty() { format!("I{n}") } else { tag }, region: clean_text(&r.clan.region, 4).to_lowercase(), ..Default::default() };
     clan.extra.insert("imported".into(), json!(true));
+    if super::custom::on(c) {
+        clan.extra.insert("key".into(), json!(id));
+    }
     for (j, f) in r.players.iter().take(7).enumerate() {
-        let mut p = player_from(f, &format!("{id}p{}", j + 1), &id)?;
+        // (a Custom world keeps the file's numbers: no points budget)
+        let mut p = player_from_as(f, &format!("{id}p{}", j + 1), &id, !super::budget::custom_world(c))?;
         p.name = free_name(c, &p.name);
         // (a rival's players fit the cap too; no potential to grow into)
         super::budget::fit(c, &mut p);
@@ -258,7 +276,7 @@ mod tests {
     use super::*;
 
     fn pf(name: &str, aim: u8) -> PlayerFile {
-        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new(), voice: String::new(), arch: String::new()  }
+        PlayerFile { format: "lsplayer".into(), version: 1, name: name.into(), country: "se".into(), age: 20, pos: "awp".into(), gun: "awp".into(), traits: "humor=dry <script>".into(), bio: "the Swede with the deagle".into(), pitch: 0, stats: Stats { aim, reflexes: 80, nerve: 70, teamwork: 60, aggression: 50, utility: 60 }, gender: String::new(), voice: String::new(), arch: String::new(), ..Default::default() }
     }
 
     #[test]

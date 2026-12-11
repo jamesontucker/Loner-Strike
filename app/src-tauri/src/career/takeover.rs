@@ -173,7 +173,7 @@ pub fn judge(c: &mut Career) {
 }
 
 /// The first lines: the new captain, the wary star, the goal
-fn opening(c: &mut Career, star: Option<&str>) {
+pub(super) fn opening(c: &mut Career, star: Option<&str>) {
     let clan = c.clan.name.clone();
     super::story::say(c, "#clan", "*", "takeover.irc.joined", json!({"clan": clan}), "");
     if let Some(s) = star {

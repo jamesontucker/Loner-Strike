@@ -168,7 +168,7 @@ pub fn wanted(c: &super::save::Career) -> Vec<String> {
     if let Some(s) = c.league.as_ref() {
         v.extend(s.fixtures.iter().filter(|f| f.score.is_none()).map(|f| f.map.clone()));
     }
-    v.extend(super::era::pool(c.year).iter().map(|m| super::map_for(&c.game, m)));
+    v.extend(super::era::pool_of(c).iter().map(|m| super::map_for(&c.game, m)));
     v.sort();
     v.dedup();
     v.retain(|m| !m.is_empty());
