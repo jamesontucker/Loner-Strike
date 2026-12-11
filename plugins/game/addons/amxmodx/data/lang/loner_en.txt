@@ -1833,6 +1833,7 @@ PRAC_M_RANGE_SIDE = Side %s range: %d of 5
 PRAC_M_RANGE_LANE = Moving lane: %s
 PRAC_M_RANGE_LONG = Long lane: %s
 PRAC_M_RANGE_WALL = Wallbang area: %s
+PRAC_M_RANGE_PEEK = Peek area: %s
 PRAC_M_ONESIDE = One side only: %s
 PRAC_M_LIGHT = Light (%d)
 PRAC_M_METRO = Metronome: %d bpm

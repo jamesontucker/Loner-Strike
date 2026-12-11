@@ -44,7 +44,7 @@
 native ls_marker_find(const kind[], start = 0);
 native bool:ls_marker_get(ent, const key[], out[], len);
 
-#define MAX_SPOTS    64
+#define MAX_SPOTS    256
 #define MAX_SPAWNS   32
 #define MAX_LINEUPS  160
 #define MAX_PLANTS   4
@@ -113,7 +113,7 @@ new g_RuCt = 3, g_RuT = 2;	/* retake: people + bots on each side */
 new g_AimMove = -1, g_AimSpeed = 180, g_AimPattern, g_AimJump, g_AimCrouch, g_AimLook;	/* -1: the spot's own */
 new g_AimArmor = -1, g_AimFight = -1, g_AimRegen, g_DmgBots = 100, g_DmgYou = 100, g_RefillHp, g_RefillAmmo;
 new g_Light, g_Metro, g_ChallengeN, g_ChallengeAt, g_ChallengeKills, g_Tap, g_NoSpread, g_PenInfo, g_NoReload;
-new g_SideRange[8] = { 5, 5, 5, 5, 5, 5, 5, 5 };	/* per side: rings shown (0 closed); lane/long/wall: 0 off, 5 on */
+new g_SideRange[9] = { 5, 5, 5, 5, 5, 5, 5, 5, 5 };	/* per side: rings shown (0 closed); lane/long/wall: 0 off, 5 on */
 new g_AimOneSide;										/* "90 degrees": only this side (0 all) */
 new const SPEEDS[] = { 100, 140, 180, 230, 250 };
 new const LOOK_WORD[][] = { "static", "player", "away" };			/* aim: one row of the map's bots (row=near|mid|far|lane|...) */
@@ -124,10 +124,10 @@ new Float:g_SpO[MAX_SPOTS][3], Float:g_SpYaw[MAX_SPOTS], Float:g_SpPitch[MAX_SPO
 new g_SpDuck[MAX_SPOTS], g_SpMove[MAX_SPOTS], g_SpFight[MAX_SPOTS], g_SpReact[MAX_SPOTS], g_SpTeam[MAX_SPOTS];
 new g_SpWeapon[MAX_SPOTS][24], g_SpOrder[MAX_SPOTS], g_SpName[MAX_SPOTS][32], g_SpSite[MAX_SPOTS], g_SpWidth[MAX_SPOTS];
 new g_SpArmor[MAX_SPOTS], g_SpHelmet[MAX_SPOTS];
-new g_SpSide[MAX_SPOTS], g_SpRing[MAX_SPOTS];	/* aim map: side 0 any, 1-4 n/e/s/w, 5 lane, 6 long, 7 wall; ring 1-5 */
+new g_SpSide[MAX_SPOTS], g_SpRing[MAX_SPOTS];	/* aim map: side 0 any, 1-4 n/e/s/w, 5 lane, 6 long, 7 wall, 8 peek; ring 1-5 */
 /* spawns */
 new g_NSpawns;
-new Float:g_SwO[MAX_SPAWNS][3], Float:g_SwYaw[MAX_SPAWNS], g_SwTeam[MAX_SPAWNS], g_SwSite[MAX_SPAWNS];
+new Float:g_SwO[MAX_SPAWNS][3], Float:g_SwYaw[MAX_SPAWNS], g_SwTeam[MAX_SPAWNS], g_SwSite[MAX_SPAWNS], g_SwLevel[MAX_SPAWNS];
 /* retake plant spots */
 new g_NPlants;
 new Float:g_PlO[MAX_PLANTS][3], g_PlSite[MAX_PLANTS];
@@ -442,6 +442,7 @@ load_drill()
 			new v[16];
 			g_SwTeam[n] = kv(line, "team", v, charsmax(v)) ? team_of(v) : 0;
 			g_SwSite[n] = kv(line, "site", v, charsmax(v)) ? site_of(v) : 0;
+			g_SwLevel[n] = kvi(line, "level", 0);
 		}
 		else if (equali(w[0], "plant") && g_NPlants < MAX_PLANTS)
 		{
@@ -569,7 +570,7 @@ stock read_spot(const line[], const w[][])
 
 stock side_of(const w[])
 {
-	new const SIDES[][] = { "", "n", "e", "s", "w", "lane", "long", "wall" };
+	new const SIDES[][] = { "", "n", "e", "s", "w", "lane", "long", "wall", "peek" };
 	for (new k = 1; k < sizeof SIDES; k++)
 		if (equali(w, SIDES[k]))
 			return k;
@@ -626,6 +627,7 @@ stock read_map_markers()
 			g_SwYaw[n] = ls_marker_get(e, "yaw", v, charsmax(v)) ? str_to_float(v) : 0.0;
 			g_SwTeam[n] = ls_marker_get(e, "team", v, charsmax(v)) ? team_of(v) : 0;
 			g_SwSite[n] = ls_marker_get(e, "site", v, charsmax(v)) ? site_of(v) : 0;
+			g_SwLevel[n] = ls_marker_get(e, "level", v, charsmax(v)) ? str_to_num(v) : 0;
 		}
 	}
 	if (!g_NPlants)
@@ -931,7 +933,7 @@ stock pick_spawn(team, site)
 {
 	new list[MAX_SPAWNS], n;
 	for (new s = 0; s < g_NSpawns; s++)
-		if ((!g_SwTeam[s] || g_SwTeam[s] == team) && (!site || !g_SwSite[s] || g_SwSite[s] == site))
+		if (!g_SwLevel[s] && (!g_SwTeam[s] || g_SwTeam[s] == team) && (!site || !g_SwSite[s] || g_SwSite[s] == site))
 			list[n++] = s;
 	if (!n)
 		return -1;
@@ -2378,6 +2380,8 @@ stock do_action(id, const what[])
 		g_DmgBots = clamp(str_to_num(arg), 10, 1000);
 	else if (equal(w, "dmg_you"))
 		g_DmgYou = clamp(str_to_num(arg), 0, 1000);
+	else if (equal(w, "targets") && equal(arg, "stop"))
+		targets_stop(id, true);
 	else if (equal(w, "targets"))
 		targets_start(id, arg);
 	else if (equal(w, "targets_stop") || equal(w, "stop"))
@@ -2451,12 +2455,11 @@ stock ham_strip_weapon(id, const name[])
 stock goto_level(id, level)
 {
 	for (new s = 0; s < g_NSpawns; s++)
-		if (g_SwSite[s] == level || (level && s == level - 1 && !g_SwSite[s]))
+		if (level && g_SwLevel[s] == level)
 		{
 			teleport(id, g_SwO[s], g_SwYaw[s], 0.0);
 			return;
 		}
-	/* prac_spawn level= is kept in site (one number per spawn) */
 }
 
 public metro_start()
@@ -2786,6 +2789,8 @@ stock show_menu_range(id)
 	menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_LONG", o), fmt("range long %d", g_SideRange[6] ? 0 : 5));
 	onoff(id, g_SideRange[7] > 0, o, charsmax(o));
 	menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_WALL", o), fmt("range wall %d", g_SideRange[7] ? 0 : 5));
+	onoff(id, g_SideRange[8] > 0, o, charsmax(o));
+	menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_PEEK", o), fmt("range peek %d", g_SideRange[8] ? 0 : 5));
 	menu_additem(m, fmt("%L", id, "PRAC_M_ONESIDE", g_AimOneSide ? SN[g_AimOneSide] : "-"), "oneside");
 	menu_additem(m, fmt("%L", id, "PRAC_M_LIGHT", g_Light), "light");
 	menu_additem(m, fmt("%L", id, "PRAC_M_METRO", g_Metro), fmt("metronome %d", g_Metro >= 180 ? 0 : g_Metro + 30));
