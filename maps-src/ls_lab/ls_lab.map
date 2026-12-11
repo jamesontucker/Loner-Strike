@@ -11135,54 +11135,102 @@
 }
 // entity 113
 {
+"classname" "ls_wave_spawner"
+"origin" "-250 -150 330"
+"name" "Skylight west"
+"team" "t"
+"air" "1"
+"radius" "120"
+"rate" "1.2"
+}
+// entity 114
+{
+"classname" "ls_wave_spawner"
+"origin" "250 180 330"
+"name" "Skylight east"
+"team" "t"
+"air" "1"
+"radius" "120"
+"rate" "1.2"
+}
+// entity 115
+{
+"classname" "ls_creature"
+"origin" "-1760 680 400"
+"type" "stukabat"
+"behaviour" "idle"
+}
+// entity 116
+{
+"classname" "ls_creature"
+"origin" "-1440 760 400"
+"type" "stukabat"
+"behaviour" "idle"
+}
+// entity 117
+{
+"classname" "ls_creature"
+"origin" "-1680 1120 400"
+"type" "stukabat"
+"behaviour" "idle"
+}
+// entity 118
+{
+"classname" "ls_creature"
+"origin" "-1400 1088 400"
+"type" "stukabat"
+"behaviour" "idle"
+}
+// entity 119
+{
 "classname" "ls_supply_drop"
 "origin" "-1536 320 8"
 "table" "drop"
 "fall_secs" "12"
 }
-// entity 114
+// entity 120
 {
 "classname" "ls_supply_drop"
 "origin" "-1600 64 8"
 "table" "drop"
 "fall_secs" "12"
 }
-// entity 115
+// entity 121
 {
 "classname" "ls_supply_drop"
 "origin" "1600 640 72"
 "table" "drop"
 "fall_secs" "12"
 }
-// entity 116
+// entity 122
 {
 "classname" "ls_supply_drop"
 "origin" "1728 864 72"
 "table" "drop"
 "fall_secs" "12"
 }
-// entity 117
+// entity 123
 {
 "classname" "ls_loot_container"
 "origin" "-1024 -96 8"
 "table" "default"
 "tier" "2"
 }
-// entity 118
+// entity 124
 {
 "classname" "ls_loot_container"
 "origin" "0 880 200"
 "table" "gear"
 "tier" "2"
 }
-// entity 119
+// entity 125
 {
 "classname" "ls_loot_container"
 "origin" "-1440 960 8"
 "table" "default"
 "tier" "3"
 }
-// entity 120
+// entity 126
 {
 "classname" "ls_weapon_spawner"
 "origin" "-288 160 8"
@@ -11190,7 +11238,7 @@
 "tier" "2"
 "respawn_secs" "30"
 }
-// entity 121
+// entity 127
 {
 "classname" "ls_weapon_spawner"
 "origin" "-320 480 200"
@@ -11198,7 +11246,7 @@
 "tier" "3"
 "respawn_secs" "60"
 }
-// entity 122
+// entity 128
 {
 "classname" "ls_weapon_spawner"
 "origin" "-928 0 200"
@@ -11206,7 +11254,7 @@
 "tier" "3"
 "respawn_secs" "60"
 }
-// entity 123
+// entity 129
 {
 "classname" "ls_damage_zone"
 "origin" "0 16 0"
@@ -11217,7 +11265,7 @@
 "dmg" "0"
 "size" "1408 1120 256"
 }
-// entity 124
+// entity 130
 {
 "classname" "ls_marker"
 "origin" "-1000 -616 4"
@@ -11225,7 +11273,7 @@
 "perk" "tough"
 "mode" "laststand"
 }
-// entity 125
+// entity 131
 {
 "classname" "ls_marker"
 "origin" "-496 -776 4"
@@ -11233,7 +11281,7 @@
 "perk" "hands"
 "mode" "laststand"
 }
-// entity 126
+// entity 132
 {
 "classname" "ls_marker"
 "origin" "-600 -160 196"
@@ -11241,7 +11289,7 @@
 "perk" "doubletap"
 "mode" "laststand"
 }
-// entity 127
+// entity 133
 {
 "classname" "ls_marker"
 "origin" "600 504 4"
@@ -11249,7 +11297,7 @@
 "perk" "revive"
 "mode" "laststand"
 }
-// entity 128
+// entity 134
 {
 "classname" "ls_marker"
 "origin" "-160 -440 196"
@@ -11257,35 +11305,35 @@
 "perk" "feet"
 "mode" "laststand"
 }
-// entity 129
+// entity 135
 {
 "classname" "ls_marker"
 "origin" "328 728 4"
 "kind" "lst_bench"
 "mode" "laststand"
 }
-// entity 130
+// entity 136
 {
 "classname" "ls_marker"
 "origin" "-608 -448 4"
 "kind" "lst_box"
 "mode" "laststand"
 }
-// entity 131
+// entity 137
 {
 "classname" "ls_marker"
 "origin" "-224 480 196"
 "kind" "lst_box"
 "mode" "laststand"
 }
-// entity 132
+// entity 138
 {
 "classname" "ls_marker"
 "origin" "928 -640 4"
 "kind" "lst_box"
 "mode" "laststand"
 }
-// entity 133
+// entity 139
 {
 "classname" "ls_marker"
 "origin" "-1264 0 4"
@@ -11293,7 +11341,7 @@
 "size" "192 192 96"
 "mode" "laststand"
 }
-// entity 134
+// entity 140
 {
 "classname" "ls_marker"
 "origin" "1264 0 4"
@@ -11301,7 +11349,7 @@
 "size" "192 192 96"
 "mode" "laststand"
 }
-// entity 135
+// entity 141
 {
 "classname" "ls_marker"
 "origin" "0 -1136 4"
@@ -11309,7 +11357,7 @@
 "size" "192 192 96"
 "mode" "laststand"
 }
-// entity 136
+// entity 142
 {
 "classname" "ls_marker"
 "origin" "-560 1136 4"
@@ -11317,7 +11365,7 @@
 "size" "192 192 96"
 "mode" "laststand"
 }
-// entity 137
+// entity 143
 {
 "classname" "ls_marker"
 "origin" "1248 896 196"
@@ -11325,7 +11373,7 @@
 "size" "160 192 96"
 "mode" "laststand"
 }
-// entity 138
+// entity 144
 {
 "classname" "ls_marker"
 "origin" "-1280 -832 196"
@@ -11333,63 +11381,63 @@
 "size" "192 160 96"
 "mode" "laststand"
 }
-// entity 139
+// entity 145
 {
 "classname" "ls_marker"
 "origin" "-192 720 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 140
+// entity 146
 {
 "classname" "ls_marker"
 "origin" "192 720 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 141
+// entity 147
 {
 "classname" "ls_marker"
 "origin" "-608 -128 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 142
+// entity 148
 {
 "classname" "ls_marker"
 "origin" "608 -128 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 143
+// entity 149
 {
 "classname" "ls_marker"
 "origin" "0 -480 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 144
+// entity 150
 {
 "classname" "ls_marker"
 "origin" "-480 480 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 145
+// entity 151
 {
 "classname" "ls_marker"
 "origin" "928 896 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 146
+// entity 152
 {
 "classname" "ls_marker"
 "origin" "-928 -640 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
-// entity 147
+// entity 153
 {
 "classname" "light_environment"
 "origin" "0 0 608"
@@ -11398,721 +11446,721 @@
 "_light" "110 130 190 70"
 "_diffuse_light" "40 50 90 25"
 }
-// entity 148
+// entity 154
 {
 "classname" "light"
 "origin" "-560 -400 152"
 "_light" "255 226 186 150"
 }
-// entity 149
+// entity 155
 {
 "classname" "light"
 "origin" "-560 -128 152"
 "_light" "255 226 186 150"
 }
-// entity 150
+// entity 156
 {
 "classname" "light"
 "origin" "-560 160 152"
 "_light" "255 226 186 150"
 }
-// entity 151
+// entity 157
 {
 "classname" "light"
 "origin" "-560 432 152"
 "_light" "255 226 186 150"
 }
-// entity 152
+// entity 158
 {
 "classname" "light"
 "origin" "-280 -400 152"
 "_light" "255 226 186 150"
 }
-// entity 153
+// entity 159
 {
 "classname" "light"
 "origin" "-280 432 152"
 "_light" "255 226 186 150"
 }
-// entity 154
+// entity 160
 {
 "classname" "light"
 "origin" "0 -400 152"
 "_light" "255 226 186 150"
 }
-// entity 155
+// entity 161
 {
 "classname" "light"
 "origin" "0 432 152"
 "_light" "255 226 186 150"
 }
-// entity 156
+// entity 162
 {
 "classname" "light"
 "origin" "280 -400 152"
 "_light" "255 226 186 150"
 }
-// entity 157
+// entity 163
 {
 "classname" "light"
 "origin" "280 432 152"
 "_light" "255 226 186 150"
 }
-// entity 158
+// entity 164
 {
 "classname" "light"
 "origin" "560 -400 152"
 "_light" "255 226 186 150"
 }
-// entity 159
+// entity 165
 {
 "classname" "light"
 "origin" "560 -128 152"
 "_light" "255 226 186 150"
 }
-// entity 160
+// entity 166
 {
 "classname" "light"
 "origin" "560 160 152"
 "_light" "255 226 186 150"
 }
-// entity 161
+// entity 167
 {
 "classname" "light"
 "origin" "560 432 152"
 "_light" "255 226 186 150"
 }
-// entity 162
+// entity 168
 {
 "classname" "light"
 "origin" "-1032 -128 152"
 "_light" "255 170 80 140"
 }
-// entity 163
+// entity 169
 {
 "classname" "light"
 "origin" "-1032 128 152"
 "_light" "255 170 80 140"
 }
-// entity 164
+// entity 170
 {
 "classname" "light"
 "origin" "-824 -128 152"
 "_light" "255 170 80 140"
 }
-// entity 165
+// entity 171
 {
 "classname" "light"
 "origin" "-824 128 152"
 "_light" "255 170 80 140"
 }
-// entity 166
+// entity 172
 {
 "classname" "light"
 "origin" "-928 464 152"
 "_light" "170 255 190 120"
 "style" "10"
 }
-// entity 167
+// entity 173
 {
 "classname" "light"
 "origin" "-928 816 152"
 "_light" "170 255 190 120"
 }
-// entity 168
+// entity 174
 {
 "classname" "light"
 "origin" "-928 -816 152"
 "_light" "170 255 190 120"
 }
-// entity 169
+// entity 175
 {
 "classname" "light"
 "origin" "-928 -464 152"
 "_light" "170 255 190 120"
 }
-// entity 170
+// entity 176
 {
 "classname" "light"
 "origin" "-568 -784 152"
 "_light" "170 255 190 120"
 "style" "10"
 }
-// entity 171
+// entity 177
 {
 "classname" "light"
 "origin" "-296 -784 152"
 "_light" "170 255 190 120"
 }
-// entity 172
+// entity 178
 {
 "classname" "light"
 "origin" "0 -888 152"
 "_light" "255 226 186 110"
 "style" "10"
 }
-// entity 173
+// entity 179
 {
 "classname" "light"
 "origin" "0 -680 152"
 "_light" "255 226 186 110"
 }
-// entity 174
+// entity 180
 {
 "classname" "light"
 "origin" "296 -784 152"
 "_light" "255 226 186 120"
 }
-// entity 175
+// entity 181
 {
 "classname" "light"
 "origin" "568 -784 152"
 "_light" "255 226 186 120"
 }
-// entity 176
+// entity 182
 {
 "classname" "light"
 "origin" "928 -816 152"
 "_light" "255 226 186 120"
 }
-// entity 177
+// entity 183
 {
 "classname" "light"
 "origin" "928 -464 152"
 "_light" "255 226 186 120"
 }
-// entity 178
+// entity 184
 {
 "classname" "light"
 "origin" "1032 -128 152"
 "_light" "200 220 255 130"
 }
-// entity 179
+// entity 185
 {
 "classname" "light"
 "origin" "1032 128 152"
 "_light" "200 220 255 130"
 }
-// entity 180
+// entity 186
 {
 "classname" "light"
 "origin" "824 -128 152"
 "_light" "200 220 255 130"
 }
-// entity 181
+// entity 187
 {
 "classname" "light"
 "origin" "824 128 152"
 "_light" "200 220 255 130"
 }
-// entity 182
+// entity 188
 {
 "classname" "light"
 "origin" "928 464 152"
 "_light" "255 226 186 110"
 }
-// entity 183
+// entity 189
 {
 "classname" "light"
 "origin" "928 816 152"
 "_light" "255 226 186 110"
 }
-// entity 184
+// entity 190
 {
 "classname" "light"
 "origin" "-560 704 152"
 "_light" "255 60 40 140"
 }
-// entity 185
+// entity 191
 {
 "classname" "light"
 "origin" "-560 896 152"
 "_light" "255 60 40 140"
 }
-// entity 186
+// entity 192
 {
 "classname" "light"
 "origin" "-256 768 152"
 "_light" "255 244 220 200"
 }
-// entity 187
+// entity 193
 {
 "classname" "light"
 "origin" "0 768 152"
 "_light" "255 244 220 200"
 }
-// entity 188
+// entity 194
 {
 "classname" "light"
 "origin" "256 768 152"
 "_light" "255 244 220 200"
 }
-// entity 189
+// entity 195
 {
 "classname" "light"
 "origin" "560 704 152"
 "_light" "120 160 255 120"
 }
-// entity 190
+// entity 196
 {
 "classname" "light"
 "origin" "560 896 152"
 "_light" "120 160 255 120"
 }
-// entity 191
+// entity 197
 {
 "classname" "light"
 "origin" "-528 -400 328"
 "_light" "255 226 186 130"
 }
-// entity 192
+// entity 198
 {
 "classname" "light"
 "origin" "-528 432 328"
 "_light" "255 226 186 130"
 }
-// entity 193
+// entity 199
 {
 "classname" "light"
 "origin" "-176 -400 328"
 "_light" "255 226 186 130"
 }
-// entity 194
+// entity 200
 {
 "classname" "light"
 "origin" "-176 432 328"
 "_light" "255 226 186 130"
 }
-// entity 195
+// entity 201
 {
 "classname" "light"
 "origin" "176 -400 328"
 "_light" "255 226 186 130"
 }
-// entity 196
+// entity 202
 {
 "classname" "light"
 "origin" "176 432 328"
 "_light" "255 226 186 130"
 }
-// entity 197
+// entity 203
 {
 "classname" "light"
 "origin" "528 -400 328"
 "_light" "255 226 186 130"
 }
-// entity 198
+// entity 204
 {
 "classname" "light"
 "origin" "528 432 328"
 "_light" "255 226 186 130"
 }
-// entity 199
+// entity 205
 {
 "classname" "light"
 "origin" "-256 768 328"
 "_light" "200 220 255 120"
 }
-// entity 200
+// entity 206
 {
 "classname" "light"
 "origin" "0 768 328"
 "_light" "200 220 255 120"
 }
-// entity 201
+// entity 207
 {
 "classname" "light"
 "origin" "256 768 328"
 "_light" "200 220 255 120"
 }
-// entity 202
+// entity 208
 {
 "classname" "light"
 "origin" "-928 -56 328"
 "_light" "255 226 186 110"
 }
-// entity 203
+// entity 209
 {
 "classname" "light"
 "origin" "-928 280 328"
 "_light" "255 226 186 110"
 }
-// entity 204
+// entity 210
 {
 "classname" "light"
 "origin" "-928 608 328"
 "_light" "255 226 186 100"
 "style" "10"
 }
-// entity 205
+// entity 211
 {
 "classname" "light"
 "origin" "-928 864 328"
 "_light" "255 226 186 100"
 }
-// entity 206
+// entity 212
 {
 "classname" "light"
 "origin" "-928 -872 328"
 "_light" "255 170 80 110"
 "style" "10"
 }
-// entity 207
+// entity 213
 {
 "classname" "light"
 "origin" "-928 -624 328"
 "_light" "255 170 80 110"
 }
-// entity 208
+// entity 214
 {
 "classname" "light"
 "origin" "-928 -376 328"
 "_light" "255 170 80 110"
 "style" "10"
 }
-// entity 209
+// entity 215
 {
 "classname" "light"
 "origin" "928 -408 328"
 "_light" "170 255 190 110"
 }
-// entity 210
+// entity 216
 {
 "classname" "light"
 "origin" "928 -144 328"
 "_light" "170 255 190 110"
 }
-// entity 211
+// entity 217
 {
 "classname" "light"
 "origin" "928 120 328"
 "_light" "170 255 190 110"
 }
-// entity 212
+// entity 218
 {
 "classname" "light"
 "origin" "832 408 328"
 "_light" "120 160 255 130"
 }
-// entity 213
+// entity 219
 {
 "classname" "light"
 "origin" "832 640 328"
 "_light" "120 160 255 130"
 }
-// entity 214
+// entity 220
 {
 "classname" "light"
 "origin" "832 872 328"
 "_light" "120 160 255 130"
 }
-// entity 215
+// entity 221
 {
 "classname" "light"
 "origin" "1024 408 328"
 "_light" "120 160 255 130"
 }
-// entity 216
+// entity 222
 {
 "classname" "light"
 "origin" "1024 640 328"
 "_light" "120 160 255 130"
 }
-// entity 217
+// entity 223
 {
 "classname" "light"
 "origin" "1024 872 328"
 "_light" "120 160 255 130"
 }
-// entity 218
+// entity 224
 {
 "classname" "light"
 "origin" "-2304 -832 168"
 "_light" "255 170 80 70"
 }
-// entity 219
+// entity 225
 {
 "classname" "light"
 "origin" "-2304 -576 168"
 "_light" "255 170 80 70"
 }
-// entity 220
+// entity 226
 {
 "classname" "light"
 "origin" "-1760 712 488"
 "_light" "200 220 255 140"
 }
-// entity 221
+// entity 227
 {
 "classname" "light"
 "origin" "-1760 1048 488"
 "_light" "200 220 255 140"
 }
-// entity 222
+// entity 228
 {
 "classname" "light"
 "origin" "-1440 712 488"
 "_light" "200 220 255 140"
 }
-// entity 223
+// entity 229
 {
 "classname" "light"
 "origin" "-1440 1048 488"
 "_light" "200 220 255 140"
 }
-// entity 224
+// entity 230
 {
 "classname" "light"
 "origin" "-1848 -1240 424"
 "_light" "255 170 80 130"
 }
-// entity 225
+// entity 231
 {
 "classname" "light"
 "origin" "-1848 -904 424"
 "_light" "255 170 80 130"
 }
-// entity 226
+// entity 232
 {
 "classname" "light"
 "origin" "-1568 -1240 424"
 "_light" "255 170 80 130"
 }
-// entity 227
+// entity 233
 {
 "classname" "light"
 "origin" "-1568 -904 424"
 "_light" "255 170 80 130"
 }
-// entity 228
+// entity 234
 {
 "classname" "light"
 "origin" "-1288 -1240 424"
 "_light" "255 170 80 130"
 }
-// entity 229
+// entity 235
 {
 "classname" "light"
 "origin" "-1288 -904 424"
 "_light" "255 170 80 130"
 }
-// entity 230
+// entity 236
 {
 "classname" "light"
 "origin" "2304 -1104 168"
 "_light" "255 170 80 70"
 }
-// entity 231
+// entity 237
 {
 "classname" "light"
 "origin" "2304 -880 168"
 "_light" "255 170 80 70"
 }
-// entity 232
+// entity 238
 {
 "classname" "light"
 "origin" "-656 1168 168"
 "_light" "255 60 40 120"
 }
-// entity 233
+// entity 239
 {
 "classname" "light"
 "origin" "-464 1168 168"
 "_light" "255 60 40 120"
 }
-// entity 234
+// entity 240
 {
 "classname" "light"
 "origin" "-1160 1408 168"
 "_light" "255 60 40 110"
 "style" "10"
 }
-// entity 235
+// entity 241
 {
 "classname" "light"
 "origin" "-864 1408 168"
 "_light" "255 60 40 110"
 }
-// entity 236
+// entity 242
 {
 "classname" "light"
 "origin" "-560 1408 168"
 "_light" "255 60 40 110"
 "style" "10"
 }
-// entity 237
+// entity 243
 {
 "classname" "light"
 "origin" "-264 1408 168"
 "_light" "255 60 40 110"
 }
-// entity 238
+// entity 244
 {
 "classname" "light"
 "origin" "-1184 1648 136"
 "_light" "170 255 190 80"
 "style" "10"
 }
-// entity 239
+// entity 245
 {
 "classname" "light"
 "origin" "-928 1648 136"
 "_light" "170 255 190 80"
 "style" "10"
 }
-// entity 240
+// entity 246
 {
 "classname" "light"
 "origin" "-384 1648 136"
 "_light" "170 255 190 80"
 "style" "10"
 }
-// entity 241
+// entity 247
 {
 "classname" "light"
 "origin" "-128 1648 136"
 "_light" "170 255 190 80"
 "style" "10"
 }
-// entity 242
+// entity 248
 {
 "classname" "light"
 "origin" "-960 -1824 152"
 "_light" "170 255 190 70"
 }
-// entity 243
+// entity 249
 {
 "classname" "light"
 "origin" "-960 -1632 152"
 "_light" "170 255 190 70"
 }
-// entity 244
+// entity 250
 {
 "classname" "light"
 "origin" "-496 0 420"
 "_light" "255 226 186 140"
 }
-// entity 245
+// entity 251
 {
 "classname" "light"
 "origin" "496 -160 420"
 "_light" "255 226 186 140"
 }
-// entity 246
+// entity 252
 {
 "classname" "light"
 "origin" "0 -336 420"
 "_light" "255 226 186 140"
 }
-// entity 247
+// entity 253
 {
 "classname" "light"
 "origin" "0 368 420"
 "_light" "255 226 186 140"
 }
-// entity 248
+// entity 254
 {
 "classname" "light"
 "origin" "0 16 300"
 "_light" "180 200 255 90"
 }
-// entity 249
+// entity 255
 {
 "classname" "light"
 "origin" "-1472 -160 208"
 "_light" "255 190 120 200"
 }
-// entity 250
+// entity 256
 {
 "classname" "light"
 "origin" "-1472 448 208"
 "_light" "255 190 120 200"
 }
-// entity 251
+// entity 257
 {
 "classname" "light"
 "origin" "-1568 -1200 208"
 "_light" "255 190 120 200"
 }
-// entity 252
+// entity 258
 {
 "classname" "light"
 "origin" "1536 -160 208"
 "_light" "255 190 120 200"
 }
-// entity 253
+// entity 259
 {
 "classname" "light"
 "origin" "1888 -704 208"
 "_light" "255 190 120 200"
 }
-// entity 254
+// entity 260
 {
 "classname" "light"
 "origin" "32 -1280 208"
 "_light" "255 190 120 200"
 }
-// entity 255
+// entity 261
 {
 "classname" "light"
 "origin" "-672 -1408 208"
 "_light" "255 190 120 200"
 }
-// entity 256
+// entity 262
 {
 "classname" "light"
 "origin" "1888 704 272"
 "_light" "220 230 255 240"
 }
-// entity 257
+// entity 263
 {
 "classname" "light"
 "origin" "-2272 -320 208"
 "_light" "255 190 120 200"
 }
-// entity 258
+// entity 264
 {
 "classname" "light"
 "origin" "2208 -640 208"
 "_light" "255 190 120 200"
 }
-// entity 259
+// entity 265
 {
 "classname" "light"
 "origin" "-1184 1600 120"
 "_light" "170 255 190 60"
 }
-// entity 260
+// entity 266
 {
 "classname" "light"
 "origin" "-960 -1700 140"
 "_light" "170 255 190 60"
 }
-// entity 261
+// entity 267
 {
 "classname" "light"
 "origin" "2304 -1000 160"
 "_light" "255 170 80 60"
 }
-// entity 262
+// entity 268
 {
 "classname" "light"
 "origin" "-2304 -700 160"
 "_light" "255 170 80 60"
 }
-// entity 263
+// entity 269
 {
 "classname" "light"
 "origin" "-1700 -1300 380"
 "_light" "255 170 80 90"
 }
-// entity 264
+// entity 270
 {
 "classname" "light"
 "origin" "-1600 900 460"
 "_light" "200 220 255 100"
 }
-// entity 265
+// entity 271
 {
 "classname" "ambient_generic"
 "origin" "0 16 240"
@@ -12121,7 +12169,7 @@
 "spawnflags" "1"
 "pitch" "100"
 }
-// entity 266
+// entity 272
 {
 "classname" "ambient_generic"
 "origin" "0 760 280"
@@ -12130,7 +12178,7 @@
 "spawnflags" "2"
 "pitch" "100"
 }
-// entity 267
+// entity 273
 {
 "classname" "ambient_generic"
 "origin" "928 640 280"
@@ -12139,7 +12187,7 @@
 "spawnflags" "4"
 "pitch" "100"
 }
-// entity 268
+// entity 274
 {
 "classname" "ambient_generic"
 "origin" "-560 1200 96"
@@ -12148,7 +12196,7 @@
 "spawnflags" "4"
 "pitch" "90"
 }
-// entity 269
+// entity 275
 {
 "classname" "ambient_generic"
 "origin" "-1600 -1100 120"
@@ -12157,7 +12205,7 @@
 "spawnflags" "4"
 "pitch" "100"
 }
-// entity 270
+// entity 276
 {
 "classname" "ambient_generic"
 "origin" "-960 -1760 96"
@@ -12166,7 +12214,7 @@
 "spawnflags" "4"
 "pitch" "100"
 }
-// entity 271
+// entity 277
 {
 "classname" "ambient_generic"
 "origin" "-1536 0 160"
@@ -12175,7 +12223,7 @@
 "spawnflags" "8"
 "pitch" "95"
 }
-// entity 272
+// entity 278
 {
 "classname" "ambient_generic"
 "origin" "1536 0 160"

@@ -106,3 +106,21 @@ ls_lab.map, README.md has the layout); ships as plugins/game/maps/ls_lab.bsp/.na
   tools/overview.rs: LS_OVERVIEW_BSP / LS_OVERVIEW_WADS / LS_OVERVIEW_OUT). .res lists only the overview.
 - **Pending (need a server run on the bench, which was busy):** the .lsv (the brain builds it on first load anyway),
   `bot_nav_analyze` (hiding/approach spots), the bench sims (8 bots waves 1-10 x3, 24 bots), the user's hand edit.
+
+### 2026-12-11 — ls_lab: air spawners and roosting stukabats (fliers, brain ls-flyers / app flyers-120)
+- `build_map.py`: two `ls_wave_spawner` `team=t air=1 radius=120 rate=1.2` under the skylight at (-250, -150, 330) and
+  (250, 180, 330); four `ls_creature type=stukabat behaviour=idle` in the hangar's roof (z 400). Validator: an air
+  spawner's spread must be open air and 96+ over the floor; a roosting creature needs a 48 cube of room, 96+ up and a
+  real ceiling (not sky or CLIP). Each check was tested against a bad placement.
+- `mapcheck.py`: air spawners (air=1, or 96+ over the floor, as gm_components reads them) are fliers only: checked for
+  open air, left out of the walking-route and leak checks (ls_lab's are over the base on purpose).
+- Recompiled on the PC (Normal + Final): no leak, no warnings; clipnodes 4730/32767 (14.4 %), AllocBlock 10/64
+  (15.6 %), planes 3.6 %, worldfaces 7.8 %. Nav 324 areas. mapcheck: all pass (8 spawners: 6 ground each reaching all
+  6 gates with no route past them, 2 air in open air 329 over the floor). Overview unchanged (no geometry change).
+- Not run on the bench (three other servers on it). From the fliers agent's ls_lab logs (~/flysim/out on the bench):
+  no base lost before wave 12; no wave-2 overrun loss found. Losses are #LST_WHY_NOBODY# at waves 12-16, two
+  #LST_WHY_OVERRUN# (labC, waves 14 and 16). Overrun needs no standing defender within 350 of the lst_base box, which
+  on ls_lab is almost the whole building. But gates fall early: in a wave 1 of 34 creatures G3, G5 and G4 broke 25-27 s
+  in and 6-11 creatures were inside by 30 s. Walking distance to the first gate: Helipad 584 (G5), Containment cells
+  794 (G4), Boiler hall 984 (G6), Sewer outfall 1273 (G3), Truck yard 1632 (G1), Parking lot 1850 (G2). The helipad
+  and cell spawners are well under the plan's 10-20 s; moving them further out is a design change for the user.

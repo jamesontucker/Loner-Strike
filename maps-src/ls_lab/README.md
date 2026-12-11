@@ -26,6 +26,8 @@ writes the .res too).
   over the floor, out of reach from the step, or with no floor at the top;
 - floating props (less than half the footprint on something; buried ones show up as overlaps);
 - a light inside a brush; a spawn in a solid, without a floor within 24, or overlapping another;
+- an air spawner whose spread (radius, 32 up and down, a standing hull) runs into a brush, or under 96 over the floor;
+  a roosting creature without room round it (48 cube), under 96 up, or with no real ceiling over it (sky, CLIP);
 - any other point entity inside a brush or off the floor; a texture that isn't in the three WADs.
 
 **How it's built.** Every open space is a box (`VOLUMES`: rooms, doors, gates, yards, the atrium's shaft and light
@@ -64,8 +66,10 @@ yards and approaches the map is about 4900 x 3700.
 - **Supply drops**: two in the truck yard, two on the helipad. Defenders get out and back by ladder: from the
   offices' balcony down to the truck yard, from the server room's balcony down to the helipad (both start 76 up over
   a 40 step, like the atrium's).
-- **Fliers later**: the atrium's void and the broken skylight (CLIP at roof level keeps players in; the air under it is
-  open), and the hangar's high ceiling.
+- **Fliers**: two **air spawners** under the broken skylight (`air=1`, radius 120, z 330 in the atrium's void: fliers
+  drop in over the base; walkers never come from them, and Last Stand's overrun leaves fliers out). CLIP at roof level
+  keeps players in; the air under it is open. Four **stukabats** roost in the hangar's roof (`ls_creature`
+  `behaviour=idle`, z 400 under the 512 ceiling) and drop on whoever comes in.
 - **Last Stand markers** (`mode=laststand`): five perk stations at lab benches (tough in lab A, hands in lab B,
   revive in the arcade NE, double tap and light feet on the gallery), the upgrade bench in the armory, three mystery
   box spots (arcade SW, gallery N, cafeteria), one trap per gate just outside it (looks only: steam vents at G1, G3

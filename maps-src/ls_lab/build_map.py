@@ -798,6 +798,15 @@ SPAWNERS = [("Containment cells", -1184, 1680, 0), ("Truck yard", -2304, -832, 0
             ("Sewer outfall", -960, -1792, 0), ("Helipad", 1696, 960, PAD_Z), ("Boiler hall", -1888, -1328, 0)]
 for name, x, y, fz in SPAWNERS:
     point("ls_wave_spawner", x, y, fz + 8, name=name, **wave)
+# air spawners (fliers only: the walkers all come from the ground ones above): under the broken skylight,
+# in the atrium's void, so fliers drop in over the base; each one's spread (radius, 32 up and down) is open air
+AIR_SPAWNERS = [("Skylight west", -250, -150, 330), ("Skylight east", 250, 180, 330)]
+for name, x, y, z in AIR_SPAWNERS:
+    point("ls_wave_spawner", x, y, z, name=name, team="t", air=1, radius=120, rate=1.2)
+# stukabats roosting in the hangar's roof (they hang under it until someone comes in)
+ROOST = [(-1760, 680, 400), (-1440, 760, 400), (-1680, 1120, 400), (-1400, 1088, 400)]
+for x, y, z in ROOST:
+    point("ls_creature", x, y, z, type="stukabat", behaviour="idle")
 # supply drops: the helipad (up the stairs past G5's landing: risk for reward) and the truck yard
 DROPS = [(-1536, 320, 0), (-1600, 64, 0), (1600, 640, PAD_Z), (1728, 864, PAD_Z)]
 for x, y, fz in DROPS:
@@ -1038,8 +1047,67 @@ for i, (c, o) in enumerate(spawns):
     for c2, o2 in spawns[i + 1:]:
         if abs(o[0] - o2[0]) < 33 and abs(o[1] - o2[1]) < 33 and abs(o[2] - o2[2]) < 73:
             err("SPAWN %s at %d %d overlaps %s at %d %d" % (c, o[0], o[1], c2, o2[0], o2[1]))
-# 6. every other point entity in open space (markers, spawners, drops, crates, sounds)
+# 6. things in the air: an air spawner's whole spread (radius, 32 up and down, a standing hull on top) is open
+#    and 96+ over the floor; a roosting creature has room (48 cube) under a real ceiling (not sky), 96+ up
+
+
+def box_open(bb):
+    """no shell or solid detail brush in this box"""
+    if box_hits_fill(bb):
+        return False
+    return not any(overlap(bb, b.bounds) for b in solid_detail)
+
+
+def floor_under(x, y, z):
+    for d in range(1, 1000, 4):
+        if solid(x, y, z - d):
+            return z - d
+    return None
+
+
+def ceiling_over(x, y, z):
+    for d in range(1, 1000, 4):
+        c = cell_at(x, y, z + d)
+        if c is None:
+            return None, "sky"
+        if fill_solid(x, y, z + d):
+            v = vol_at(x, y, z + d - 4)
+            return z + d, (STYLES[v.style][2] if v else "?")
+        hit = [b for b in HASH.get((int(x // HS), int(y // HS)), ()) if b.bounds[0] < x < b.bounds[3] and b.bounds[1] < y < b.bounds[4]
+               and b.bounds[2] < z + d < b.bounds[5]]
+        if hit:
+            return z + d, hit[0].faces[0][3]
+    return None, "none"
+
+
+IN_AIR = set()
 for e in ents:
+    k, c = e.keys, e.keys["classname"]
+    if "origin" not in k:
+        continue
+    x, y, z = (float(v) for v in k["origin"].split())
+    if c == "ls_wave_spawner" and k.get("air") == "1":
+        IN_AIR.add(id(e))
+        r = float(k.get("radius", 96))
+        if not box_open((x - r - 16, y - r - 16, z - 32 - 12, x + r + 16, y + r + 16, z + 32 + 60)):
+            err("AIR SPAWNER %s at %d %d %d: its spread (radius %d, 32 up and down) runs into a brush" % (k.get("name"), x, y, z, r))
+        f = floor_under(x, y, z)
+        if f is None or z - f < 96:
+            err("AIR SPAWNER %s at %d %d %d: under 96 over the floor" % (k.get("name"), x, y, z))
+    elif c == "ls_creature":
+        IN_AIR.add(id(e))
+        if not box_open((x - 24, y - 24, z - 24, x + 24, y + 24, z + 24)):
+            err("CREATURE %s at %d %d %d: no room (48 cube) round it" % (k.get("type"), x, y, z))
+        f = floor_under(x, y, z)
+        top, tex = ceiling_over(x, y, z)
+        if f is None or z - f < 96:
+            err("CREATURE %s at %d %d %d: under 96 over the floor" % (k.get("type"), x, y, z))
+        if top is None or tex in ("SKY", "CLIP"):
+            err("CREATURE %s at %d %d %d: no ceiling to roost under (%s)" % (k.get("type"), x, y, z, tex))
+# 7. every other point entity in open space (markers, spawners, drops, crates, sounds)
+for e in ents:
+    if id(e) in IN_AIR:
+        continue
     if "origin" in e.keys and e.keys["classname"] not in ("light", "light_environment", "info_player_start", "info_player_deathmatch"):
         x, y, z = (float(v) for v in e.keys["origin"].split())
         if any(solid(x + dx, y + dy, z) for dx in (-1, 1) for dy in (-1, 1)) or vol_at(x, y, z) is None:
@@ -1047,7 +1115,7 @@ for e in ents:
         if e.keys["classname"] != "ambient_generic" and e.keys.get("targetname") != "lst_shop" and e.keys["classname"] != "ls_damage_zone":
             if not any(solid(x, y, z - d) for d in (1, 4, 8, 12, 16)):
                 err("ENTITY %s at %d %d %d: not on a floor" % (e.keys["classname"], x, y, z))
-# 7. textures: every one in the three WADs (when they're on this computer)
+# 8. textures: every one in the three WADs (when they're on this computer)
 WAD_DIRS = [d for d in os.environ.get("LS_WAD_DIRS", "").split(os.pathsep) if d] + [
     os.path.expanduser("~/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Loner-Strike Servers/.base/valve"),
     os.path.expanduser("~/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Loner-Strike Servers/.base/cstrike")]
