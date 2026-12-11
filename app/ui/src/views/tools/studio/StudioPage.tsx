@@ -34,7 +34,7 @@ import { VersionHistory } from "./VersionHistory";
 import { usePanels } from "./panels";
 import { DeleteDialogHost } from "./DeleteDialog";
 import { TableEditorHost } from "./TableEditor";
-import { StudioTour, TourOffer, startStudioTour } from "./Tour";
+import { StudioTour, TourOffer, startStudioTour, useStudioTour } from "./Tour";
 import { YourGraphs } from "./YourModes";
 import { applyLayout, autoLayout } from "./layout";
 import { nativeMenuOk } from "./ContextMenu";
@@ -712,6 +712,8 @@ function Studio({ maps }: ToolProps) {
         ? { run: () => undefined, reason: tr("studio:studioPage.weaponLogicRun") }
         : { run: () => void playtest(), inPage: true },
   );
+  // the tour's offer (first visits) has its own Take the tour: the intro's shows once it's gone
+  const tourOffered = useStudioTour((t) => t.offered || t.never);
 
   if (!graph) {
     // (someone with modes of their own wants them first: a short header, Your modes, then the
@@ -731,7 +733,12 @@ function Studio({ maps }: ToolProps) {
         />
         <h3 className="st-start-head">{tr("studio:studioPage.yourModes")}</h3>
         {listError ? (
-          <p className="st-bad-text">{listError}</p>
+          <p className="st-bad-text">
+            {listError}{" "}
+            <button type="button" className="btn small" onClick={() => void refreshList()}>
+              {tr("common:retry")}
+            </button>
+          </p>
         ) : !list ? (
           <Loading text={tr("studio:studioPage.readingYourModes")} />
         ) : list.length === 0 ? (
@@ -761,9 +768,12 @@ function Studio({ maps }: ToolProps) {
               <button type="button" className="btn primary" onClick={() => void newGraph()}>
                 {tr("studio:studioPage.blankMode")}
               </button>
-              <button type="button" className="btn" onClick={() => void tour()}>
-                {tr("studio:studioPage.takeTheTour")}
-              </button>
+              {/* (while the tour's offer shows below, its own Take the tour is the one) */}
+              {tourOffered && (
+                <button type="button" className="btn" onClick={() => void tour()}>
+                  {tr("studio:studioPage.takeTheTour")}
+                </button>
+              )}
             </Empty>
             <TourOffer onStart={() => void tour()} />
           </>

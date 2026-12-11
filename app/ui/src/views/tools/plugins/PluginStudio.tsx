@@ -688,9 +688,12 @@ export default function PluginStudio(_: ToolProps) {
         <div className="ps-share row">
           <BusyButton className="btn small" busy={io === "export"} disabled={!open || !!io} label={tx("export")} busyLabel={tx("exporting")} onClick={() => void exportNow()} />
           <BusyButton className="btn small" busy={io === "import"} disabled={!!io} label={tx("import")} busyLabel={tx("importing")} onClick={() => void importNow()} />
-        <p className="ps-share-note muted">
-          <Trans t={tx} k="communityShareNote" vars={{ show: SHOW_IN() }} components={{ studio: <button type="button" className="link inline" onClick={() => go("tools", "studio")} /> }} />
-        </p>
+        {/* (how to share the open plugin: its "Show in…" is in More, which a file brings) */}
+        {open && (
+          <p className="ps-share-note muted">
+            <Trans t={tx} k="communityShareNote" vars={{ show: SHOW_IN() }} components={{ studio: <button type="button" className="link inline" onClick={() => go("tools", "studio")} /> }} />
+          </p>
+        )}
         </div>
       </ActionBar>
       {history && (

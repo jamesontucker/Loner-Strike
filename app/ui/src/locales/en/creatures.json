@@ -61,7 +61,7 @@
   "botsWeighBossRanged": "Bots weigh a boss or ranged alien above a zombie",
   "bruteToughSlowHits": "Brute: tough, slow, hits hard",
   "builtNameStays": "Built in: the name stays",
-  "changesCountAfterApply": "Changes count after Apply to game or a map change. Nothing is sent to other people's games or servers.",
+  "changesCountAfterApply": "Saved changes count from the next map change; Test in Play applies them right away. Nothing is sent to other people's games or servers.",
   "checkingGame": "Checking your game…",
   "close": "Close",
   "comesBack": "Comes back",

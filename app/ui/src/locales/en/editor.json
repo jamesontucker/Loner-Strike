@@ -1053,7 +1053,7 @@
     "statsAutosaved": "{{brushes}} · {{entities}} · autosaved {{time}}",
     "copied": "Copied {{what}}. Paste into this map or another.",
     "brushesAndEntities": "{{brushes}} and {{entities}}",
-    "buildCounterStrikeMaps": "Build Counter-Strike maps with brushes, like Hammer, in one 3D view. Draw boxes, push and pull their faces, place spawns and lights, paint textures. Your map is checked as you go. Save it as a project, or export a .map for any GoldSrc compiler.",
+    "buildCounterStrikeMaps": "Draw boxes, push and pull their faces, place spawns and lights, paint textures. Your map is checked as you go. Save it as a project, or export a .map for any GoldSrc compiler.",
     "recover": "Recover it",
     "aNewMapStarts": "A new map starts as an open-sky room with two spawns for each team.",
     "dragOnEmptySpace": "Drag on empty space to box-pick. Right-drag to pan, scroll to zoom.",
