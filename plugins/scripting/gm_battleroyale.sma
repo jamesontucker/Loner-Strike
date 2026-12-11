@@ -474,6 +474,27 @@ stock start_play()
 			high++;
 	}
 	log_amx("Battle Royale: fight starts, %d pairs within 100 u, %d more within 350 u; %d of %d armed (%d guns picked up in the loot-up, %d sent for one), %d below ground, %d high, %d on the surface", close, near, armed, alive, g_lootupGuns, g_gunGoals, below, high, alive - below - high);
+	/* (squads: how near other squads start the fight, and how far each planned bot is off its drop) */
+	new foes = 0, planned = 0, onDrop = 0;
+	for (new a = 1; a <= MaxClients; a++)
+	{
+		if (!is_user_alive(a))
+			continue;
+		new sa = ls_squad_get(a);
+		for (new b = a + 1; b <= MaxClients; b++)
+			if (is_user_alive(b) && (sa < 1 || ls_squad_get(b) != sa) && entity_range(a, b) < 1000.0)
+				foes++;
+		new st = is_user_bot(a) ? sq_stop(sa, 0) : -1;
+		if (st >= 0)
+		{
+			planned++;
+			new Float:o[3];
+			pev(a, pev_origin, o);
+			if (get_distance_f(o, g_sqStop[st]) < 600.0)
+				onDrop++;
+		}
+	}
+	log_message("LS_PLAN squads fight foes_within_1000=%d planned=%d on_drop=%d", foes, planned, onDrop);
 	toast(0, 3.0, "BR_FIGHT_LEFT", ls_squads_alive());
 	/* supply drops spread over the game */
 	g_ndrops = min(get_pcvar_num(g_cDrops), sizeof g_dropAt);
@@ -1642,7 +1663,8 @@ stock bot_goals()
 
 
 /* =========================================================================
- * Squads plans (the map's Tactics plans, side "squads": maps/<map>.lsp)
+ * Squads plans (the map's Tactics plans, side "squads" - or a T or CT plan with a Battle Royale
+ * mode in its modes=, as the Tactics editor makes them: maps/<map>.lsp)
  *
  * A plan's groups are drops: where a squad lands (the first stop), its loot route and its
  * rotations (the stops after). Each squad with bots takes a different group, picked by who its
@@ -1707,12 +1729,17 @@ stock sq_load()
 			new side[16], tail[256];
 			strtok2(rest, side, charsmax(side), tail, charsmax(tail), ' ', 1);
 			copy(rest, charsmax(rest), tail);
-			if (!equali(side, "squads") || g_sqPlans >= SQ_PLANS)
+			if (g_sqPlans >= SQ_PLANS)
 				continue;
 			/* (for a Battle Royale mode, or no modes said) */
 			new padded[260];
 			formatex(padded, charsmax(padded), " %s", rest);
-			if (sq_value(padded, "modes", val, charsmax(val)) && val[0] && containi(val, "br") < 0)
+			new bool:brModes = sq_value(padded, "modes", val, charsmax(val)) && val[0] && containi(val, "br") >= 0;
+			if (sq_value(padded, "modes", val, charsmax(val)) && val[0] && !brModes)
+				continue;
+			/* (side "squads"; or a T or CT plan made in the Tactics editor with a Battle Royale mode
+			   ticked - the editor's sides are T and CT, and Battle Royale's teams don't matter) */
+			if (!equali(side, "squads") && !(brModes && (equali(side, "t") || equali(side, "ct"))))
 				continue;
 			in = true;
 			sq_value(padded, "name", g_sqPlanName[g_sqPlans], 40);
@@ -2026,10 +2053,16 @@ stock sq_tick()
 		if (g_sqHere[p] <= 0.0)
 		{
 			if (get_distance_f(me, g_sqGo[p]) < 220.0)
+			{
 				g_sqHere[p] = now;
+				log_message("LS_PLAN squads at bot=%d squad=%d stop=%d after=%.0f", p, sq, g_sqAt[p], now - g_sqLeft[p]);
+			}
 			/* (a minute and not there: on to the next) */
 			else if (now - g_sqLeft[p] > 60.0)
+			{
 				g_sqHere[p] = now - 100.0;
+				log_message("LS_PLAN squads gave up bot=%d squad=%d stop=%d (%.0f off)", p, sq, g_sqAt[p], get_distance_f(me, g_sqGo[p]));
+			}
 			else
 			{
 				if (now - g_sqSent[p] > 20.0)
