@@ -1226,12 +1226,19 @@ pub const FOUNDATION_ENV: &[(&str, &str)] = &[
 ///   tries its logs). So no login file (.pam_environment, .curlrc that the app's own curl would
 ///   read, a .vimrc...) and no folder above a protected one can be changed or renamed (in 1.2 the
 ///   protected folders' parents could be: `mv ~/loner-strike ~/x` and a new ~/loner-strike/bin).
-/// - No local sockets (AF_UNIX): the user's own systemd and D-Bus at /run/user/<uid> would run a
-///   command outside the sandbox (`systemd-run --user`, while the app or the owner is signed in),
-///   and signed in as root, systemd's and the system bus's would run anything as root.
-/// - Signed in as root (ROOT_SANDBOX_SH adds it to the units, gamelimits to its commands): the
-///   system's folders read-only too, as a game that is root without capabilities could still
-///   change every file root owns.
+/// - No local sockets: the user's own systemd and D-Bus at /run/user/<uid> would run a command
+///   outside the sandbox (`systemd-run --user`, while the app or the owner is signed in), and signed
+///   in as root, systemd's private socket, the system bus, snapd's or docker's would run anything as
+///   root. RestrictAddressFamilies stops 64-bit programs (bash, curl, python), but not the 32-bit
+///   game: systemd can't filter i386's socket() and socketcall(), and the game's glibc uses
+///   socketcall, so blocking that would cut its networking too. So those sockets are made
+///   inaccessible by path as well (bench, 2.0: a 32-bit program gets "Permission denied" on each,
+///   and hlds still runs, VAC on). Abstract sockets (no path) stay reachable for the 32-bit game:
+///   on a server machine only root-only daemons listen there (multipathd, iscsid).
+/// - Signed in as root (uid 0; ROOT_SANDBOX_SH adds it to the units, gamelimits to its commands):
+///   the whole system read-only (ProtectSystem=strict) but the servers' and SteamCMD's folders and
+///   the server's own (another disk included), as a game that is root without capabilities could
+///   still change every file root owns.
 ///
 /// Not SystemCallArchitectures=native (hlds_linux is 32-bit) nor MemoryDenyWriteExecute (Metamod
 /// and AMX Mod X patch code in memory). A ReadWritePaths entry is resolved by systemd (a link is
@@ -1251,21 +1258,20 @@ RestrictRealtime=yes
 LockPersonality=yes
 RestrictNamespaces=yes
 RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK
-InaccessiblePaths=$HOME/.ssh
+InaccessiblePaths=$HOME/.ssh -/run/user -/run/dbus -/run/systemd/private -/run/systemd/userdb -/run/systemd/io.system.ManagedOOM -/run/snapd.socket -/run/snapd-snap.socket -/run/docker.sock -/run/containerd -/run/podman -/run/udev/control -/var/snap/lxd/common/lxd/unix.socket -/var/lib/lxd/unix.socket
 ReadOnlyPaths=$HOME
 ReadWritePaths=$HOME/loner-strike/servers -$HOME/loner-strike/steamcmd -$HOME/loner-strike/steam";
 
-/// The sandbox's extra lines when the machine's account is root (a game that is root without
-/// capabilities still owns /etc, /usr/local/bin, root's crontab...): what's outside the home folder
-/// is read-only but for other disks (/mnt, /media, where an owner may keep a server).
-pub const ROOT_SANDBOX: &str = "ProtectSystem=full
-ReadOnlyPaths=-/var -/run -/srv -/opt";
+/// The sandbox's extra lines when the machine's account is root (uid 0: a game that is root without
+/// capabilities still owns /etc, /usr/local/bin, root's crontab, /lib...): everything read-only but
+/// SANDBOX's ReadWritePaths (and in a server's units, that server's own folder, wherever a link
+/// puts it). Measured on the bench: the game, its logs and plugin data, and SteamCMD's update run.
+pub const ROOT_SANDBOX: &str = "ProtectSystem=strict";
 
 /// For the unit scripts: `$LS_ROOT_LIMITS` is ROOT_SANDBOX's lines when signed in as root, else
 /// empty (put on its own line in a unit, right after SANDBOX)
 pub const ROOT_SANDBOX_SH: &str = r#"LS_ROOT_LIMITS=""
-[ "$(id -u)" != 0 ] || LS_ROOT_LIMITS='ProtectSystem=full
-ReadOnlyPaths=-/var -/run -/srv -/opt'"#;
+[ "$(id -u)" != 0 ] || LS_ROOT_LIMITS='ProtectSystem=strict'"#;
 
 /// Makes every path the sandbox needs before its unit is written: the servers' folder (written),
 /// and the old protected places (an empty .bash_profile would stop bash reading .profile, so it's
@@ -1283,8 +1289,7 @@ fi
 for f in .bashrc .profile .bash_login .bash_logout .bash_aliases .zshrc .zprofile .zshenv; do [ -e "$HOME/$f" ] || : > "$HOME/$f"; done
 umask 022
 LS_ROOT_LIMITS=""
-[ "$(id -u)" != 0 ] || LS_ROOT_LIMITS='ProtectSystem=full
-ReadOnlyPaths=-/var -/run -/srv -/opt'"#;
+[ "$(id -u)" != 0 ] || LS_ROOT_LIMITS='ProtectSystem=strict'"#;
 
 /// Where the watchdog asks a server whether it's answering: the address it listens on (the
 /// last +ip, as the game runs its + commands in order) when that's one address, else 127.0.0.1.
@@ -1383,6 +1388,7 @@ Restart=always
 RestartSec=5
 {sandbox}
 $LS_ROOT_LIMITS
+ReadWritePaths=-$SRV
 
 [Install]
 WantedBy=multi-user.target
@@ -1853,6 +1859,7 @@ Restart=always
 RestartSec=10
 {sandbox}
 $LS_ROOT_LIMITS
+ReadWritePaths=-$SRV
 
 [Install]
 WantedBy={main}.service
@@ -2193,15 +2200,21 @@ mod tests {
         assert!(game.contains("NoNewPrivileges=yes") && game.contains("InaccessiblePaths=$HOME/.ssh") && svc.contains("mkdir -p \"$HOME/.ssh\"") && !game.contains("ProtectSystem"));
         // (2.0) the home folder read-only but for the servers', no local sockets, and signed in as
         // root the system read-only (the same lines in every unit with the game's limits)
-        assert!(game.contains("ReadOnlyPaths=$HOME\nReadWritePaths=$HOME/loner-strike/servers ") && game.contains("RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK") && game.contains("{SANDBOX}\n$LS_ROOT_LIMITS\n".replace("{SANDBOX}", SANDBOX).as_str()));
+        assert!(game.contains("ReadOnlyPaths=$HOME\nReadWritePaths=$HOME/loner-strike/servers ") && game.contains("RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK") && game.contains("{SANDBOX}\n$LS_ROOT_LIMITS\nReadWritePaths=-$SRV\n".replace("{SANDBOX}", SANDBOX).as_str()));
         assert!(SANDBOX_PATHS.ends_with(ROOT_SANDBOX_SH) && ROOT_SANDBOX_SH.ends_with(&format!("LS_ROOT_LIMITS='{ROOT_SANDBOX}'")) && svc.contains(SANDBOX_PATHS));
         let hltv = hltv_sh("x", "cfg", "admin", 27020, true);
-        assert!(hltv.contains(&format!("{SANDBOX}\n$LS_ROOT_LIMITS\n")) && hltv.contains(SANDBOX_PATHS));
+        assert!(hltv.contains(&format!("{SANDBOX}\n$LS_ROOT_LIMITS\nReadWritePaths=-$SRV\n")) && hltv.contains(SANDBOX_PATHS));
+        // the local sockets that would run something outside the sandbox, by path (the 32-bit game
+        // isn't stopped by RestrictAddressFamilies)
+        for sock in ["/run/user", "/run/dbus", "/run/systemd/private", "/run/snapd.socket", "/run/docker.sock"] {
+            assert!(SANDBOX.lines().any(|l| l.starts_with("InaccessiblePaths=") && l.split_whitespace().any(|p| p.trim_start_matches("InaccessiblePaths=") == format!("-{sock}"))), "{sock}");
+        }
+        assert_eq!(ROOT_SANDBOX, "ProtectSystem=strict");
         // the setup part in the sandbox writes nothing in the home folder outside the servers' and
         // SteamCMD's; the machine's part makes the link to Steam's client and those folders
         let (m, srv) = (setup_machine_sh(), setup_server_sh("x", "cstrike"));
         assert!(!srv.contains("$HOME/.steam") && m.contains("ln -sf \"$S/linux32/steamclient.so\" \"$HOME/.steam/sdk32/steamclient.so\"") && m.contains("mkdir -p \"$HOME/loner-strike/servers\" \"$HOME/.steam/sdk32\""));
-        assert!(m.contains("\"$ROOT_LIMITS\" | sudo tee /etc/systemd/system/lonerstrike-logs.service") && setup_env("x", "cstrike").contains("LIMITS_ROOT='ProtectSystem=full"));
+        assert!(m.contains("\"$ROOT_LIMITS\" | sudo tee /etc/systemd/system/lonerstrike-logs.service") && setup_env("x", "cstrike").contains("LIMITS_ROOT='ProtectSystem=strict'"));
     }
 
     /// The watchdog knocks where the game listens: a set +ip (the last one), else this machine
