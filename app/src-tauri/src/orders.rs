@@ -249,9 +249,10 @@ fn start(model: &std::path::Path, no_card: bool) -> Option<Running> {
     if on_card {
         cmd.args(["--gpu", "99"]);
     }
-    cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
-    let mut child = cmd.spawn().ok()?;
-    crate::sys::tie_to_app(&child);
+    // (it ends when its stdin closes: the app keeps it open, so a crashed app leaves no model behind)
+    cmd.arg("--parent-stdin");
+    cmd.stdout(Stdio::piped()).stderr(Stdio::null());
+    let mut child = crate::sys::spawn_tied(cmd).ok()?;
     // its "ready" line says where the model went
     if let Some(out) = child.stdout.take() {
         std::thread::spawn(move || {

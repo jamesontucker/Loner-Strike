@@ -313,22 +313,22 @@ impl Server {
         let port = free_port().ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.couldntFindFreePort", "Couldn't find a free port on this computer.").en())?;
         let (t, tb) = threads(m, cores());
         let slots = if m.mode == catalog::PromptMode::Trained { slots.clamp(1, 12) } else { 2 };
-        let mut cmd = crate::sys::command(exe);
+        // (under the guard on a Mac and Linux, the job object on Windows: it ends with the app, a crash
+        // included, sys::spawn_tied)
+        let mut cmd = crate::sys::guarded_command(exe);
         cmd.args(["-m"])
             .arg(model_path(m))
             .args(["--host", "127.0.0.1", "--port", &port.to_string()]);
         cmd.args(server_args(m.mode, slots, t, tb));
         cmd.args(["--no-webui", "--reasoning", "off", "--offline", "--no-slots"])
             .current_dir(exe.parent().unwrap_or(Path::new(".")))
-            .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
         // for measuring: LONER_STRIKE_AI_NGL=0 runs it on the CPU only, like a PC without a GPU build
         if let Ok(n) = std::env::var("LONER_STRIKE_AI_NGL") {
             cmd.args(["-ngl", &n]);
         }
-        let mut child = cmd.spawn().map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntStartLlamaServer", "Couldn't start llama-server ({{reason}}).").arg("reason", &e).en())?;
-        crate::sys::tie_to_app(&child);
+        let mut child = crate::sys::spawn_tied(cmd).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntStartLlamaServer", "Couldn't start llama-server ({{reason}}).").arg("reason", &e).en())?;
         let log = Arc::new(Mutex::new(VecDeque::new()));
         for pipe in [child.stdout.take().map(|p| Box::new(p) as Box<dyn Read + Send>), child.stderr.take().map(|p| Box::new(p) as Box<dyn Read + Send>)].into_iter().flatten() {
             let log = log.clone();
