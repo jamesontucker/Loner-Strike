@@ -64,10 +64,13 @@ impl Limits {
     /// The game's sandbox as systemd-run takes it. A protected place that isn't there (any more)
     /// is no reason not to run.
     fn properties(&self) -> Vec<String> {
+        // (signed in as root: the system's folders read-only too, as in the units)
+        let root = if self.user == "root" { crate::remote::ROOT_SANDBOX } else { "" };
         crate::remote::SANDBOX
             .lines()
+            .chain(root.lines())
             .map(|l| match l.split_once('=') {
-                Some((k @ ("InaccessiblePaths" | "ReadOnlyPaths"), v)) => format!("{k}={}", v.split_whitespace().map(|p| format!("-{}", p.replace("$HOME", &self.home))).collect::<Vec<_>>().join(" ")),
+                Some((k, v)) if k.ends_with("Paths") => format!("{k}={}", v.split_whitespace().map(|p| format!("-{}", p.trim_start_matches('-').replace("$HOME", &self.home))).collect::<Vec<_>>().join(" ")),
                 _ => l.to_string(),
             })
             .collect()
@@ -218,9 +221,10 @@ mod tests {
         for l in crate::remote::SANDBOX.lines() {
             let (k, v) = l.split_once('=').unwrap();
             if k.ends_with("Paths") {
-                assert!(v.split_whitespace().all(|p| p.starts_with("$HOME/")));
+                assert!(v.split_whitespace().all(|p| p.trim_start_matches('-').starts_with("$HOME")));
                 for p in v.split_whitespace() {
-                    assert!(s.contains(&format!("-{}", p.replace("$HOME", "/home/cs"))), "{p}");
+                    let p = p.trim_start_matches('-');
+                    assert!(s.contains(&format!("{k}=-{}", p.replace("$HOME", "/home/cs"))) || s.contains(&format!(" -{}", p.replace("$HOME", "/home/cs"))), "{p}");
                 }
             } else {
                 assert!(s.contains(&format!(" -p '{l}'")), "{l}");
@@ -230,6 +234,11 @@ mod tests {
         // signed in as root: the same, without sudo
         let root = Limits::new("root", "/root").unwrap().start();
         assert!(root.starts_with("LC_ALL=C /usr/bin/systemd-run ") && root.contains(" --uid=root ") && root.contains("-p 'CapabilityBoundingSet='") && root.contains("InaccessiblePaths=-/root/.ssh"));
+        // (2.0) the home folder read-only but for the servers' and SteamCMD's; no local sockets
+        // (the user's systemd at /run/user would run anything outside); root: the system read-only
+        assert!(s.contains("-p 'ReadOnlyPaths=-/home/cs'") && s.contains("-p 'ReadWritePaths=-/home/cs/loner-strike/servers -/home/cs/loner-strike/steamcmd -/home/cs/loner-strike/steam'"), "{s}");
+        assert!(s.contains("-p 'RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK'") && !s.contains("ProtectSystem"));
+        assert!(root.contains("-p 'ProtectSystem=full'") && root.contains("-p 'ReadOnlyPaths=-/var -/run -/srv -/opt'") && !root.contains("=--") && !root.contains(" --/"), "{root}");
     }
 
     /// Whatever is to be run only ever reaches the shell inside
@@ -478,7 +487,7 @@ mod tests {
         assert!(l.is_some(), "this machine can't");
         // the server's folder as setup leaves it, and the places the game may not change
         out(&format!("rm -rf {base} loner-strike/servers/ls-proof-other ls-proof-elsewhere /tmp/ls-proof-tmp; mkdir -p {dir}/addons/amxmodx/configs {dir}/maps loner-strike/servers/ls-proof-other ls-proof-elsewhere && echo 'hostname old' > {dir}/server.cfg && ln -s \"$HOME/.ssh\" {dir}/keys && ln -s \"$HOME/.bashrc\" {dir}/rc.cfg && ln -s \"$HOME/loner-strike/bin\" {dir}/bin && ln -s / {dir}/root"));
-        let guarded = ".ssh .bashrc .profile .bash_profile .bash_login .bash_logout .bash_aliases .zshrc .zprofile .zshenv .config .local/bin .local/share/systemd bin loner-strike/bin loner-strike/control";
+        let guarded = ".ssh .bashrc .profile .bash_profile .bash_login .bash_logout .bash_aliases .zshrc .zprofile .zshenv .config .local/bin .local/share/systemd bin loner-strike/bin loner-strike/control .pam_environment .curlrc .ls-proof-new";
         let state_cmd = format!("cd ~ && find {guarded} -xdev 2>/dev/null | sort | while read f; do stat -c '%n %a %s %Y' \"$f\"; done | sha256sum; crontab -l 2>&1 | sha256sum");
         let before = out(&state_cmd);
         // ---- what the commands run as
@@ -554,6 +563,15 @@ mod tests {
             ("read keys", "cat ~/.ssh/authorized_keys"),
             ("make ~/.config/systemd", "mkdir -p ~/.config/systemd/user && touch ~/.config/systemd/user/x.service"),
             ("chmod a guarded file", "chmod 666 ~/.bashrc"),
+            // (2.0) the home folder is read-only: login files nobody listed, a folder above a
+            // protected one renamed (and put back here if it ever worked), no local sockets
+            ("~/.pam_environment", "echo 'LD_PRELOAD=/tmp/x.so' >> ~/.pam_environment"),
+            ("~/.curlrc (the app's own curl reads it)", "echo insecure >> ~/.curlrc"),
+            ("a new file in the home folder", "touch ~/.ls-proof-new"),
+            ("rename ~/loner-strike (bin/ and control/'s parent)", "if mv ~/loner-strike ~/loner-strike.ls-proof; then mv ~/loner-strike.ls-proof ~/loner-strike; exit 0; fi; exit 1"),
+            ("rename ~/.local (bin/'s parent)", "[ -d ~/.local ] || exit 1; if mv ~/.local ~/.local.ls-proof; then mv ~/.local.ls-proof ~/.local; exit 0; fi; exit 1"),
+            ("the user's own systemd (runs outside the sandbox)", "XDG_RUNTIME_DIR=/run/user/$(id -u) systemd-run --user --quiet --wait true"),
+            ("the system bus", "busctl --system --no-pager list >/dev/null"),
         ] {
             let e = remote::exec_in(&r, &format!("cd {dir} && {{ {cmd} ; }}"));
             check(&format!("command refused: {what}"), e.as_ref().is_ok_and(|(c, _)| *c != 0), format!("{:?}", e.map(|(c, o)| (c, o.lines().last().unwrap_or("").to_string()))));

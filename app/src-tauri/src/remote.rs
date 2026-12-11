@@ -1084,7 +1084,16 @@ done
 exit 0
 LSLOGS
 sudo chmod 755 /usr/local/sbin/lonerstrike-logs
-printf '[Unit]\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/sbin/lonerstrike-logs\nNice=19\n%s\n' "$(whoami)" "$(printf '%s' "$LIMITS" | sed "s|[\$]HOME|$HOME|g")" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
+ROOT_LIMITS=""; [ "$(id -u)" != 0 ] || ROOT_LIMITS="$LIMITS_ROOT"
+printf '[Unit]\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/sbin/lonerstrike-logs\nNice=19\n%s\n%s\n' "$(whoami)" "$(printf '%s' "$LIMITS" | sed "s|[\$]HOME|$HOME|g")" "$ROOT_LIMITS" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
+# the sandbox's places, made before anything runs in it (SANDBOX_PATHS for the units): the servers'
+# folder, SteamCMD's, and the link the game finds Steam's client by (made here: the server's part
+# of setup runs in the sandbox, where the home folder is read-only)
+mkdir -p "$HOME/loner-strike/servers" "$HOME/.steam/sdk32"
+S="$HOME/loner-strike/steamcmd"
+if { [ -e "$S/steamcmd.sh" ] && [ ! -O "$S/steamcmd.sh" ]; } || { [ -e "$S/linux32/steamcmd" ] && [ ! -O "$S/linux32/steamcmd" ]; }; then S="$HOME/loner-strike/steam"; fi
+mkdir -p "$S"
+ln -sf "$S/linux32/steamclient.so" "$HOME/.steam/sdk32/steamclient.so"
 printf '[Unit]\nDescription=Loner-Strike log upkeep, daily\n\n[Timer]\nOnCalendar=daily\nPersistent=true\nRandomizedDelaySec=1h\n\n[Install]\nWantedBy=timers.target\n' | sudo tee /etc/systemd/system/lonerstrike-logs.timer >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now lonerstrike-logs.timer >/dev/null 2>&1 || true
@@ -1105,8 +1114,8 @@ for i in 1 2 3 4 5; do
   [ -f "$SRV/hlds_linux" ] && [ -f "$SRV/$G/liblist.gam" ] && break
 done
 [ -f "$SRV/hlds_linux" ] && [ -f "$SRV/$G/liblist.gam" ] || fail "Valve's download didn't finish. Try again in a while."
-mkdir -p "$HOME/.steam/sdk32"
-ln -sf "$S/linux32/steamclient.so" "$HOME/.steam/sdk32/steamclient.so"
+# (~/.steam/sdk32/steamclient.so, the link the game finds Steam's client by, is made by the
+# machine's part: the home folder is read-only here)
 
 step foundation
 cd "$SRV/$G"; TMP=$(mktemp -d)
@@ -1210,11 +1219,23 @@ pub const FOUNDATION_ENV: &[(&str, &str)] = &[
 /// What the game (and HLTV) may do on the machine, in their systemd units: never gain
 /// privileges (the login user's passwordless sudo stays out of reach of a hacked game), no
 /// root powers, nothing of the kernel's, its own /tmp; and nothing that runs later with more
-/// power can be changed from it: SSH keys, login scripts, user services, ls-control and its
-/// store. Its own files are left as they were (no ProtectSystem / ReadWritePaths: what Steam
-/// and add-ons write isn't all known). Not
-/// SystemCallArchitectures=native (hlds_linux is 32-bit) nor MemoryDenyWriteExecute
-/// (Metamod and AMX Mod X patch code in memory).
+/// power can be changed from it.
+///
+/// - The home folder is read-only but for the servers' folders and SteamCMD's (measured on the
+///   Ubuntu bench, 2.0: the game, HLTV and SteamCMD write nothing else there; Steam's client only
+///   tries its logs). So no login file (.pam_environment, .curlrc that the app's own curl would
+///   read, a .vimrc...) and no folder above a protected one can be changed or renamed (in 1.2 the
+///   protected folders' parents could be: `mv ~/loner-strike ~/x` and a new ~/loner-strike/bin).
+/// - No local sockets (AF_UNIX): the user's own systemd and D-Bus at /run/user/<uid> would run a
+///   command outside the sandbox (`systemd-run --user`, while the app or the owner is signed in),
+///   and signed in as root, systemd's and the system bus's would run anything as root.
+/// - Signed in as root (ROOT_SANDBOX_SH adds it to the units, gamelimits to its commands): the
+///   system's folders read-only too, as a game that is root without capabilities could still
+///   change every file root owns.
+///
+/// Not SystemCallArchitectures=native (hlds_linux is 32-bit) nor MemoryDenyWriteExecute (Metamod
+/// and AMX Mod X patch code in memory). A ReadWritePaths entry is resolved by systemd (a link is
+/// followed), so only folders the game can't replace are listed: their parents are read-only.
 pub const SANDBOX: &str = "NoNewPrivileges=yes
 CapabilityBoundingSet=
 AmbientCapabilities=
@@ -1229,22 +1250,41 @@ RestrictSUIDSGID=yes
 RestrictRealtime=yes
 LockPersonality=yes
 RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK
 InaccessiblePaths=$HOME/.ssh
-ReadOnlyPaths=$HOME/loner-strike/bin $HOME/loner-strike/control $HOME/.bashrc $HOME/.profile $HOME/.bash_profile $HOME/.bash_login $HOME/.bash_logout $HOME/.bash_aliases $HOME/.zshrc $HOME/.zprofile $HOME/.zshenv $HOME/.config $HOME/.local/bin $HOME/.local/share/systemd $HOME/bin";
+ReadOnlyPaths=$HOME
+ReadWritePaths=$HOME/loner-strike/servers -$HOME/loner-strike/steamcmd -$HOME/loner-strike/steam";
 
-/// Makes every path the sandbox protects before its unit is written: a path that isn't there
-/// when the unit starts can't be protected, and is just what a hacked game would create (a
-/// login script, a user service). An empty .bash_profile would stop bash reading .profile, so
-/// it's made to read it; the rest start empty (an empty file or folder changes nothing).
+/// The sandbox's extra lines when the machine's account is root (a game that is root without
+/// capabilities still owns /etc, /usr/local/bin, root's crontab...): what's outside the home folder
+/// is read-only but for other disks (/mnt, /media, where an owner may keep a server).
+pub const ROOT_SANDBOX: &str = "ProtectSystem=full
+ReadOnlyPaths=-/var -/run -/srv -/opt";
+
+/// For the unit scripts: `$LS_ROOT_LIMITS` is ROOT_SANDBOX's lines when signed in as root, else
+/// empty (put on its own line in a unit, right after SANDBOX)
+pub const ROOT_SANDBOX_SH: &str = r#"LS_ROOT_LIMITS=""
+[ "$(id -u)" != 0 ] || LS_ROOT_LIMITS='ProtectSystem=full
+ReadOnlyPaths=-/var -/run -/srv -/opt'"#;
+
+/// Makes every path the sandbox needs before its unit is written: the servers' folder (written),
+/// and the old protected places (an empty .bash_profile would stop bash reading .profile, so it's
+/// made to read it). Then `$LS_ROOT_LIMITS` (ROOT_SANDBOX_SH).
 pub const SANDBOX_PATHS: &str = r#"umask 077
 mkdir -p "$HOME/.ssh" "$HOME/loner-strike/bin" "$HOME/loner-strike/control" "$HOME/.config" "$HOME/.local/bin" "$HOME/.local/share/systemd" "$HOME/bin"
+umask 022
+mkdir -p "$HOME/loner-strike/servers"
+umask 077
 # (what bash would have read without it: .bash_login if there is one, else .profile)
 if [ ! -e "$HOME/.bash_profile" ]; then
   if [ -e "$HOME/.bash_login" ]; then echo '. "$HOME/.bash_login"' > "$HOME/.bash_profile"
   else echo '[ -f "$HOME/.profile" ] && . "$HOME/.profile"' > "$HOME/.bash_profile"; fi
 fi
 for f in .bashrc .profile .bash_login .bash_logout .bash_aliases .zshrc .zprofile .zshenv; do [ -e "$HOME/$f" ] || : > "$HOME/$f"; done
-umask 022"#;
+umask 022
+LS_ROOT_LIMITS=""
+[ "$(id -u)" != 0 ] || LS_ROOT_LIMITS='ProtectSystem=full
+ReadOnlyPaths=-/var -/run -/srv -/opt'"#;
 
 /// Where the watchdog asks a server whether it's answering: the address it listens on (the
 /// last +ip, as the game runs its + commands in order) when that's one address, else 127.0.0.1.
@@ -1342,6 +1382,7 @@ ExecStopPost=-/usr/local/bin/lscrashinfo stop $SRV {game} {unit}
 Restart=always
 RestartSec=5
 {sandbox}
+$LS_ROOT_LIMITS
 
 [Install]
 WantedBy=multi-user.target
@@ -1634,7 +1675,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 10";
+pub const SERVICE_REV: &str = "loner-strike unit 11";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -1811,6 +1852,7 @@ ExecStart=$SRV/hltv -port {port} +exec loner-strike-hltv.cfg
 Restart=always
 RestartSec=10
 {sandbox}
+$LS_ROOT_LIMITS
 
 [Install]
 WantedBy={main}.service
@@ -2123,6 +2165,7 @@ pub fn setup_env(id: &str, game: &str) -> String {
     env.push(format!("REU_ON={}", if crate::servers::get(id).is_some_and(|e| e.own_copies) { 1 } else { 0 }));
     // (the upkeep's unit has the game's limits too)
     env.push(format!("LIMITS={}", shell_quote(SANDBOX)));
+    env.push(format!("LIMITS_ROOT={}", shell_quote(ROOT_SANDBOX)));
     env.join(" ")
 }
 
@@ -2148,6 +2191,17 @@ mod tests {
         // the sandbox in the game's own unit (before the watchdog's), not the watchdog's
         let game = &svc[svc.find("Description=Loner-Strike server x\n").unwrap()..svc.find("lsctl:").unwrap()];
         assert!(game.contains("NoNewPrivileges=yes") && game.contains("InaccessiblePaths=$HOME/.ssh") && svc.contains("mkdir -p \"$HOME/.ssh\"") && !game.contains("ProtectSystem"));
+        // (2.0) the home folder read-only but for the servers', no local sockets, and signed in as
+        // root the system read-only (the same lines in every unit with the game's limits)
+        assert!(game.contains("ReadOnlyPaths=$HOME\nReadWritePaths=$HOME/loner-strike/servers ") && game.contains("RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK") && game.contains("{SANDBOX}\n$LS_ROOT_LIMITS\n".replace("{SANDBOX}", SANDBOX).as_str()));
+        assert!(SANDBOX_PATHS.ends_with(ROOT_SANDBOX_SH) && ROOT_SANDBOX_SH.ends_with(&format!("LS_ROOT_LIMITS='{ROOT_SANDBOX}'")) && svc.contains(SANDBOX_PATHS));
+        let hltv = hltv_sh("x", "cfg", "admin", 27020, true);
+        assert!(hltv.contains(&format!("{SANDBOX}\n$LS_ROOT_LIMITS\n")) && hltv.contains(SANDBOX_PATHS));
+        // the setup part in the sandbox writes nothing in the home folder outside the servers' and
+        // SteamCMD's; the machine's part makes the link to Steam's client and those folders
+        let (m, srv) = (setup_machine_sh(), setup_server_sh("x", "cstrike"));
+        assert!(!srv.contains("$HOME/.steam") && m.contains("ln -sf \"$S/linux32/steamclient.so\" \"$HOME/.steam/sdk32/steamclient.so\"") && m.contains("mkdir -p \"$HOME/loner-strike/servers\" \"$HOME/.steam/sdk32\""));
+        assert!(m.contains("\"$ROOT_LIMITS\" | sudo tee /etc/systemd/system/lonerstrike-logs.service") && setup_env("x", "cstrike").contains("LIMITS_ROOT='ProtectSystem=full"));
     }
 
     /// The watchdog knocks where the game listens: a set +ip (the last one), else this machine
