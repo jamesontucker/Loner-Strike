@@ -156,6 +156,7 @@ new g_BotSpot[33] = { -1, ... };		/* the spot a bot holds */
 new g_SpotBot[MAX_SPOTS];				/* the bot on a spot (0 none) */
 new Float:g_SpotSeen[MAX_SPOTS];		/* when the person first saw it (0 not yet) */
 new Float:g_SpotUp[MAX_SPOTS];			/* when it went up */
+new Float:g_SwUp[MAX_SPAWNS];			/* when someone last started there */
 new g_Step, g_Route[MAX_SPOTS], g_RouteN, g_RouteDeathsRow, g_RouteRuns;
 new Float:g_RouteStart, bool:g_RouteGo, Float:g_RouteBest;
 new g_Person;							/* the person the drill is run for (the first human) */
@@ -949,7 +950,15 @@ stock pick_spawn(team, site)
 	/* prefire: the first one is the route's start */
 	if (g_KindNow == DK_PREFIRE)
 		return list[0];
-	return list[random(n)];
+	/* the others: a spawn nobody started on this round (two on one spot start stuck together),
+	   any of them once every one is taken */
+	new free[MAX_SPAWNS], f;
+	for (new i = 0; i < n; i++)
+		if (!(g_SwUp[list[i]] > g_RoundAt && g_RoundAt > 0.0))
+			free[f++] = list[i];
+	new s = f ? free[random(f)] : list[random(n)];
+	g_SwUp[s] = get_gametime();
+	return s;
 }
 
 stock teleport(id, const Float:o[3], Float:yaw, Float:pitch)
