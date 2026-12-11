@@ -850,6 +850,7 @@ public plugin_init()
 	register_clcmd("say", "cmd_say");
 	register_clcmd("say_team", "cmd_say");
 	register_concmd("lsc_set", "cmd_set", ADMIN_CVAR, "<#id|name> <class|none> - sets a player's class now");
+	register_concmd("lsc_pick", "cmd_pick", ADMIN_CVAR, "<#id|name> <class> - picks a class for a player as the menu would (team and limit kept)");
 	register_concmd("lsc_use", "cmd_use", ADMIN_CVAR, "<#id|name> <1-16> - uses a player's ability");
 	register_concmd("lsc_list", "cmd_list", ADMIN_CVAR, "[class] - the classes (or one class's abilities), this mode's offer and who has which");
 	register_concmd("lsc_reload", "cmd_reload", ADMIN_CVAR, "- reads this mode's classes file again");
@@ -894,17 +895,24 @@ stock bool:fits(id, c)
 	return true;
 }
 
-stock taken(id, c)
+/* how many others on id's team have class c: those who hold it, and (unless held only) those who picked
+   it for their next spawn, so two picks for one place can't both go through before anyone spawns */
+stock taken(id, c, bool:heldOnly = false)
 {
 	new team = get_user_team(id), n = 0;
 	for (new p = 1; p <= MaxClients; p++)
-		if (p != id && is_user_connected(p) && g_cls[p] == c && get_user_team(p) == team)
+		if (p != id && is_user_connected(p) && get_user_team(p) == team && (g_cls[p] == c || (!heldOnly && g_next[p] == c)))
 			n++;
 	return n;
 }
 
 stock bool:full(id, c)
 	return g_cLimit[c] > 0 && taken(id, c) >= g_cLimit[c];
+
+/* at a spawn: the class's places taken by those who hold it now (a pick made on the other team, or
+   before a limit changed, is checked again here) */
+stock bool:full_now(id, c)
+	return g_cLimit[c] > 0 && taken(id, c, true) >= g_cLimit[c];
 
 stock bool:can_pick(id, c)
 	return 0 <= c < g_n && g_offer[c] && fits(id, c) && !full(id, c);
@@ -958,9 +966,17 @@ stock decide(id)
 			return g_next[id];
 		}
 	}
-	/* the menu: the player's pick, when it still fits */
+	/* the menu: the player's pick, when it still fits and still has a place */
 	if (0 <= g_next[id] < g_n && (fits(id, g_next[id]) || !g_offer[g_next[id]]))
+	{
+		if (g_cls[id] != g_next[id] && full_now(id, g_next[id]))
+		{
+			client_print(id, print_center, "%L", id, "LSC_FULL", g_cDisp[g_next[id]], g_cLimit[g_next[id]]);
+			g_next[id] = -1;
+			return -1;
+		}
 		return g_next[id];
+	}
 	return -1;
 }
 
@@ -2346,17 +2362,26 @@ public menu_handler(id, menu, item)
 	menu_item_getinfo(menu, item, acc, info, charsmax(info), _, _, cb);
 	menu_destroy(menu);
 	new c = str_to_num(info), bool:station = contain(info, "s") > 0;
-	if (!(0 <= c < g_n) || zp_owned(id))
-		return PLUGIN_HANDLED;
+	if (0 <= c < g_n)
+		pick_class(id, c, station);
+	return PLUGIN_HANDLED;
+}
+
+/* a player's own pick (the menu, or lsc_pick): refused when the class is for the other team or has no
+   place left, counting the places others picked for their next spawn. 1 picked, 0 refused */
+stock pick_class(id, c, bool:station)
+{
+	if (zp_owned(id))
+		return 0;
 	if (!fits(id, c))
 	{
 		client_print(id, print_center, "%L", id, "LSC_OTHER_TEAM", g_cDisp[c]);
-		return PLUGIN_HANDLED;
+		return 0;
 	}
 	if (full(id, c) && g_cls[id] != c)
 	{
 		client_print(id, print_center, "%L", id, "LSC_FULL", g_cDisp[c], g_cLimit[c]);
-		return PLUGIN_HANDLED;
+		return 0;
 	}
 	g_next[id] = c;
 	g_setBy[id] = false;
@@ -2371,7 +2396,7 @@ public menu_handler(id, menu, item)
 				set_user_health(id, max(hp, 1));
 		}
 		client_print(id, print_center, "%L", id, "LSC_NOW", g_cDisp[c]);
-		return PLUGIN_HANDLED;
+		return 1;
 	}
 	/* now: their first pick this life, or change = now, within 10 s of spawning */
 	if (is_user_alive(id) && (g_cls[id] < 0 || (g_changeNow && !g_usedLife[id])) && get_gametime() - g_spawnAt[id] <= 10.0)
@@ -2390,7 +2415,7 @@ public menu_handler(id, menu, item)
 	}
 	else
 		client_print(id, print_center, "%L", id, "LSC_PICKED", g_cDisp[c]);
-	return PLUGIN_HANDLED;
+	return 1;
 }
 
 /* ======================================================================================== */
@@ -2781,6 +2806,22 @@ public cmd_set(id, level, cid)
 	new r = set_class(p, b);
 	console_print(id, "[classes] %d -> %s: %s", p, b, r ? "done" : "no such class");
 	log_amx("[classes] lsc_set %d %s: %s", p, b, r ? "done" : "no such class");
+	return PLUGIN_HANDLED;
+}
+
+public cmd_pick(id, level, cid)
+{
+	if (!cmd_access(id, level, cid, 3))
+		return PLUGIN_HANDLED;
+	new a[32], b[32];
+	read_argv(1, a, charsmax(a));
+	read_argv(2, b, charsmax(b));
+	new p = target_of(id, a), c = find_class(b);
+	if (!p)
+		return PLUGIN_HANDLED;
+	new r = c >= 0 && pick_class(p, c, false);
+	console_print(id, "[classes] pick %d -> %s: %s", p, b, c < 0 ? "no such class" : (r ? "picked" : "refused"));
+	log_amx("[classes] lsc_pick %d %s: %s", p, b, c < 0 ? "no such class" : (r ? "picked" : "refused"));
 	return PLUGIN_HANDLED;
 }
 

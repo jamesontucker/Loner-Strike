@@ -97,7 +97,7 @@ on_low_health = heal hps=10 time=3 who=self
 low_health  = 30                 ; the low_health threshold
 timer       = 10                 ; on_timer period
 fx_spawn    = teleport           ; fx_<trigger> effect lists, as weapons.ini
-limit       = 0                  ; at most this many players of a side with it (0 = no limit)
+limit       = 0                  ; at most this many players of a side with it (0 = no limit); a pick for the next spawn holds a place
 bot         = scout              ; bot taste: assault support sniper scout tank stealth
 modes       =                    ; mode ids it's offered in ("" = every mode that takes classes)
 snd_pick    =                    ; played to the player when chosen
@@ -178,8 +178,8 @@ A new plugin, `gm_classes.sma`, natives and forwards in `include/ls_classes.inc`
 - Forwards (callfunc API, no native dependency, like gm_customweapons): `lsc_on_chosen(id, c)`,
   `lsc_on_ability(id, c, slot)`; public functions `api_count`, `api_class(i, name[], disp[])`,
   `api_get(id)`, `api_set(id, name[])`, `api_use(id, slot)`, `api_offered(i)`.
-- Commands for tests and bots: `lsc_set <#id|name> <class>`, `lsc_use <#id|name> <slot>`,
-  `lsc_list`, `lsc_reload`.
+- Commands for tests and bots: `lsc_set <#id|name> <class>` (forced, no limit), `lsc_pick <#id|name> <class>`
+  (as the menu: team and limit kept), `lsc_use <#id|name> <slot>`, `lsc_list`, `lsc_reload`.
 
 ## 4. Bots
 
