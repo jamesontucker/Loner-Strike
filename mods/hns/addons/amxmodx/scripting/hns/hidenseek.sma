@@ -77,6 +77,7 @@ new g_HbTries[33];
 new Float:g_fHbSpot[33][3];
 new Float:g_fHbSpawnTime[33];
 new Float:g_fHbFledAt[33];
+new g_HbFlees[33];
 new Float:g_fHbBad[33][3];
 new Float:g_fHbHiddenAt[33];
 new bool:g_bHbLitChecked[33];
@@ -112,6 +113,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
 new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase;
+new hns_bot_debug;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
@@ -497,6 +499,8 @@ public plugin_init()
 	
 	// CZ bot patch: bots never get ResetHUD, so run the spawn setup for them from Ham_Spawn
 	RegisterHam(Ham_Spawn, "player", "fwdHamPlayerSpawnPost", 1, true);
+	RegisterHam(Ham_TakeDamage, "player", "fwdHamTakeDamageBot", 0, true);
+	hns_bot_debug = register_cvar("hns_bot_debug", "0", 0, 0.0);
 	
 	register_event("TextMsg", "eventRestartAttempt", g_sA, "2&#Game_w");
 	register_clcmd("fullupdate", "cmdFullupdate", -1, g_sBlank);
@@ -1348,6 +1352,18 @@ public fwdTouch(booster, plr)
 		return FMRES_IGNORED;
 	}
 	
+	// Loner-Strike: two bots of a team on top of each other aren't boosting - they crowd at a ladder or a
+	// hiding spot. The one on top steps off instead of both being slapped (25 a second) for it
+	if( is_user_bot(booster) && is_user_bot(plr) )
+	{
+		new Float:vVel[3], Float:fA = random_float(0.0, 360.0);
+		pev(plr, pev_velocity, vVel);
+		vVel[0] = floatcos(fA, degrees) * 160.0;
+		vVel[1] = floatsin(fA, degrees) * 160.0;
+		set_pev(plr, pev_velocity, vVel);
+		return FMRES_IGNORED;
+	}
+	
 	switch( get_pcvar_num(hns_noboosting_punish) )
 	{
 		case 3:
@@ -1720,6 +1736,7 @@ public fwdPlayerSpawn(plr)
 	g_bAlive[plr] = true;
 	hnsbot_release(plr);
 	g_fHbSpawnTime[plr] = get_gametime();
+	g_HbFlees[plr] = 0;
 
 	if( !g_bHnsOn )
 	{
@@ -1988,10 +2005,35 @@ public TaskRespawn(plr)
 	dllfunc(DLLFunc_Think, plr);
 }
 
+// (hns_bot_debug 1: what hurts bots other than a knife - a fall, the anti-boost slap, the map - and from where)
+public fwdHamTakeDamageBot(victim, inflictor, attacker, Float:fDamage, bits)
+{
+	if( !get_pcvar_num(hns_bot_debug) || !(1 <= victim <= g_MaxPlayers) || !is_user_bot(victim) || (attacker >= 1 && attacker <= g_MaxPlayers && attacker != victim) )
+	{
+		return HAM_IGNORED;
+	}
+	new Float:fHere[3];
+	pev(victim, pev_origin, fHere);
+	log_message("HNS_HURT bot=%d team=%d dmg=%.0f hp=%d bits=%d fall=%d at=%.0f %.0f %.0f state=%d brain=%d", victim, _:cs_get_user_team(victim), fDamage, get_user_health(victim), bits,
+		(bits & DMG_FALL) != 0, fHere[0], fHere[1], fHere[2], g_HbState[victim], g_bPlBrain[victim]);
+	return HAM_IGNORED;
+}
+
 public eventDeathMsg()
 {
 	new victim = read_data(2);
 	g_bAlive[victim] = false;
+	// (hns_bot_debug 1: a bot hider's end - hidden or on the run, how long hidden, how often it ran, how
+	// near its part of the plan it hid)
+	if( get_pcvar_num(hns_bot_debug) && victim >= 1 && victim <= g_MaxPlayers && is_user_bot(victim) && cs_get_user_team(victim) == HNS_TEAM_HIDER )
+	{
+		new Float:fNow = get_gametime(), Float:fHere[3];
+		pev(victim, pev_origin, fHere);
+		new Float:fPlan = (g_PlRound[victim] == g_PlRoundNo && g_PlN[victim] > 0) ? get_distance_f(fHere, g_fPl[victim][g_PlN[victim] - 1]) : -1.0;
+		log_message("HNS_HIDER died bot=%d state=%d alive=%.0f hidden=%.0f fled=%d since_fled=%.0f plan_off=%.0f", victim, g_HbState[victim],
+			fNow - g_fHbSpawnTime[victim], g_HbState[victim] == HB_HIDDEN ? fNow - g_fHbHiddenAt[victim] : -1.0, g_HbFlees[victim],
+			g_fHbFledAt[victim] > g_fHbSpawnTime[victim] ? fNow - g_fHbFledAt[victim] : -1.0, fPlan);
+	}
 	
 	if( g_bWarmup && get_pcvar_num(hns_warmup_respawn) )
 	{
@@ -4243,6 +4285,7 @@ hnsbot_flee(plr, seeker)
 	pev(plr, pev_origin, fMe);
 	pev(seeker, pev_origin, fThem);
 	g_fHbFledAt[plr] = get_gametime();
+	g_HbFlees[plr]++;
 	
 	new Float:fGap = get_distance_f(fMe, fThem);
 	new bool:bSpots;
