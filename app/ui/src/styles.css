@@ -897,6 +897,7 @@ fieldset.plain { display: contents; border: 0; margin: 0; padding: 0; min-width:
 .dl-icon.warn .dl-badge { background: var(--warn); }
 .dl-panel { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; width: 360px; max-width: calc(100vw - 32px); z-index: 50; background: var(--panel-2); box-shadow: var(--raised), 0 10px 30px rgba(0, 0, 0, .4); border-radius: 3px; padding: 12px 14px; display: grid; gap: 6px; }
 .dl-panel h3 { margin: 0; font-size: 16px; }
+.dl-panel, .dl-panel p { word-break: normal; overflow-wrap: break-word; }
 .dl-panel-acts { gap: 10px; }
 .dl-reason { margin: 0; border-inline-start: 3px solid var(--warn); background: rgba(229, 202, 141, .1); padding: 6px 9px; font-size: 13px; }
 .dl-list { list-style: none; margin: 0; padding: 0; }

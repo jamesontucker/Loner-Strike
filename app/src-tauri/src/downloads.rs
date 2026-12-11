@@ -20,7 +20,7 @@ use crate::app_api::{edit_settings, load_settings};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::BTreeMap;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -64,11 +64,11 @@ pub struct Item {
 struct Registry {
     items: Vec<Item>,
     /// paused from the panel (by id), or all of them
-    paused: HashSet<String>,
+    paused: Vec<String>,
     all_paused: bool,
 }
 
-static REG: Mutex<Registry> = Mutex::new(Registry { items: Vec::new(), paused: HashSet::new(), all_paused: false });
+static REG: Mutex<Registry> = Mutex::new(Registry { items: Vec::new(), paused: Vec::new(), all_paused: false });
 
 fn with<T>(f: impl FnOnce(&mut Registry) -> T) -> T {
     f(&mut REG.lock().unwrap_or_else(|e| e.into_inner()))
@@ -83,7 +83,7 @@ fn set(id: &str, f: impl FnOnce(&mut Item)) {
 }
 
 fn paused(id: &str) -> bool {
-    with(|r| r.all_paused || r.paused.contains(id))
+    with(|r| r.all_paused || r.paused.iter().any(|p| p == id))
 }
 
 /// Takes the item off the list when the download ends, however it ends.
@@ -93,7 +93,7 @@ impl Drop for Listed {
         let id = self.0.clone();
         with(|r| {
             r.items.retain(|i| i.id != id);
-            r.paused.remove(&id);
+            r.paused.retain(|p| *p != id);
             if r.items.is_empty() {
                 r.all_paused = false;
             }
@@ -110,7 +110,9 @@ pub fn list() -> Vec<Item> {
 pub fn pause(id: Option<&str>) {
     with(|r| match id {
         Some(id) => {
-            r.paused.insert(id.to_string());
+            if !r.paused.iter().any(|p| p == id) {
+                r.paused.push(id.to_string());
+            }
         }
         None => r.all_paused = true,
     });
@@ -120,7 +122,7 @@ pub fn pause(id: Option<&str>) {
 pub fn resume(id: Option<&str>) {
     with(|r| match id {
         Some(id) => {
-            r.paused.remove(id);
+            r.paused.retain(|p| p != id);
         }
         None => {
             r.all_paused = false;
@@ -475,7 +477,7 @@ mod tests {
                     let mut req = [0u8; 4096];
                     let got = s.read(&mut req).unwrap_or(0);
                     let req = String::from_utf8_lossy(&req[..got]).to_string();
-                    let from = req.lines().find_map(|l| l.strip_prefix("Range: bytes=")).and_then(|r| r.trim_end_matches('-').parse::<usize>().ok()).unwrap_or(0);
+                    let from = req.lines().find_map(|l| l.to_ascii_lowercase().strip_prefix("range: bytes=").map(str::to_string)).and_then(|r| r.trim().trim_end_matches('-').parse::<usize>().ok()).unwrap_or(0);
                     let part = &body[from.min(body.len())..];
                     let head = if from > 0 {
                         format!("HTTP/1.1 206 Partial Content\r\nContent-Length: {}\r\nContent-Range: bytes {}-{}/{}\r\nConnection: close\r\n\r\n", part.len(), from, body.len() - 1, body.len())
@@ -498,6 +500,14 @@ mod tests {
         (url, count)
     }
 
+    /// A fresh folder for one test (under the system's temp folder)
+    pub(crate) fn scratch(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("ls-downloads-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
     fn body(n: usize) -> (Vec<u8>, String) {
         let b: Vec<u8> = (0..n).map(|i| (i * 7 % 251) as u8).collect();
         let mut h = Sha256::new();
@@ -509,8 +519,8 @@ mod tests {
     fn a_dropped_connection_carries_on_from_where_it_was() {
         let (b, sha) = body(3 * 1024 * 1024);
         let (url, count) = serve(b.clone(), Some(1024 * 1024 + 17), false);
-        let dir = tempfile::tempdir().unwrap();
-        let dest = dir.path().join("dropped.gguf");
+        let dir = scratch("dropped");
+        let dest = dir.join("dropped.gguf");
         fetch(&url, &sha, &dest, "a test file", &|_| {}).unwrap();
         assert_eq!(std::fs::read(&dest).unwrap(), b);
         assert_eq!(count.load(Ordering::SeqCst), 2, "one try that dropped, then the rest of it");
@@ -522,8 +532,8 @@ mod tests {
     fn what_an_earlier_run_left_is_kept_and_finished() {
         let (b, sha) = body(2 * 1024 * 1024 + 5);
         let (url, _) = serve(b.clone(), None, false);
-        let dir = tempfile::tempdir().unwrap();
-        let dest = dir.path().join("left.gguf");
+        let dir = scratch("left");
+        let dest = dir.join("left.gguf");
         std::fs::write(dest.with_extension("gguf.part"), &b[..700_000]).unwrap();
         let first = std::sync::Mutex::new(None);
         fetch(&url, &sha, &dest, "a test file", &|n| {
@@ -538,8 +548,8 @@ mod tests {
     fn a_file_that_isnt_the_one_expected_isnt_kept() {
         let (b, _) = body(300_000);
         let (url, _) = serve(b, None, false);
-        let dir = tempfile::tempdir().unwrap();
-        let dest = dir.path().join("wrong.gguf");
+        let dir = scratch("wrong");
+        let dest = dir.join("wrong.gguf");
         let e = fetch(&url, &"0".repeat(64), &dest, "a test file", &|_| {}).unwrap_err();
         assert!(e.contains("isn't the file"), "{e}");
         assert!(!dest.exists() && !dest.with_extension("gguf.part").exists());
@@ -549,8 +559,8 @@ mod tests {
     fn pause_holds_it_and_resume_finishes_it() {
         let (b, sha) = body(4 * 1024 * 1024);
         let (url, _) = serve(b.clone(), None, true);
-        let dir = tempfile::tempdir().unwrap();
-        let dest = dir.path().join("paused.gguf");
+        let dir = scratch("paused");
+        let dest = dir.join("paused.gguf");
         let d2 = dest.clone();
         let t = std::thread::spawn(move || fetch(&url, &sha, &d2, "a test file", &|_| {}));
         // (going)
@@ -576,10 +586,10 @@ mod tests {
 
     #[test]
     fn the_space_check_says_what_it_needs() {
-        let dir = tempfile::tempdir().unwrap();
-        let free = crate::backup::free_space(dir.path()).unwrap();
-        assert!(short_of_space(dir.path(), 1, 0).is_none());
-        let w = short_of_space(dir.path(), free + 1, SPARE).unwrap();
+        let dir = scratch("space");
+        let free = crate::backup::free_space(&dir).unwrap();
+        assert!(short_of_space(&dir, 1, 0).is_none());
+        let w = short_of_space(&dir, free + 1, SPARE).unwrap();
         assert!(matches!(&w, Wait::Space { need, .. } if *need == free + 1 + SPARE));
         assert!(space_text(&w).starts_with("Low on space: this needs "), "{}", space_text(&w));
         assert_eq!(gb(2_334_000_000), "2.3 GB");

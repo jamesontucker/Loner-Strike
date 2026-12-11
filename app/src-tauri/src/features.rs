@@ -94,7 +94,7 @@ fn read_gpu() -> Option<Gpu> {
 fn read_gpu() -> Option<Gpu> {
     // NVIDIA: its own tool; AMD: the driver's memory count (no name there: the card's PCI name)
     let out = std::process::Command::new("nvidia-smi").args(["--query-gpu=name,memory.total", "--format=csv,noheader,nounits"]).output();
-    if let Ok(o) = out.filter(|o| o.status.success()) {
+    if let Some(o) = out.ok().filter(|o| o.status.success()) {
         let t = String::from_utf8_lossy(&o.stdout);
         if let Some((name, mib)) = t.lines().next().and_then(|l| l.rsplit_once(',')) {
             return Some(Gpu { name: name.trim().to_string(), vram: mib.trim().parse::<u64>().unwrap_or(0) * 1024 * 1024, apple: false });
@@ -259,7 +259,7 @@ pub fn plan(req: &GetReq) -> Result<Vec<(&'static str, u64)>, String> {
 
 /// Downloads what was picked, in the background, after the space check; each turns on when it's
 /// here unless the person said not to.
-pub fn get(req: &GetReq) -> Result<(), String> {
+pub fn get_picked(req: &GetReq) -> Result<(), String> {
     let need: u64 = plan(req)?.iter().map(|(_, b)| b).sum();
     if need > 0 {
         if let Some(w) = downloads::short_of_space(&models_dir(), need, downloads::SPARE) {
@@ -326,7 +326,7 @@ async fn api_get(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json
     if let Some(no) = refused(&headers, &on, &phone) {
         return no;
     }
-    let r = tokio::task::spawn_blocking(move || get(&req).map(|_| page(None))).await.unwrap_or_else(|e| Err(e.to_string()));
+    let r = tokio::task::spawn_blocking(move || get_picked(&req).map(|_| page(None))).await.unwrap_or_else(|e| Err(e.to_string()));
     match r {
         Ok(v) => (StatusCode::OK, Json(v)),
         Err(e) => (StatusCode::OK, Json(json!({"error": e}))),
@@ -481,9 +481,9 @@ mod tests {
 
     #[test]
     fn setup_says_how_much_space_it_needs() {
-        let dir = tempfile::tempdir().unwrap();
-        assert!(setup_space(dir.path(), 1).is_ok());
-        let e = setup_space(dir.path(), u64::MAX / 4).unwrap_err();
+        let dir = std::env::temp_dir();
+        assert!(setup_space(&dir, 1).is_ok());
+        let e = setup_space(&dir, u64::MAX / 4).unwrap_err();
         assert!(e.starts_with("Setup needs about ") && e.contains("Free some space"), "{e}");
     }
 

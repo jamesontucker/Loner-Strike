@@ -123,7 +123,13 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   const [autoOn, setAutoOn] = useState<boolean | null>(null);
   // (filled once the computer's facts are in: what's recommended for it)
   useEffect(() => {
-    if (feat && !picks) setPicks(recommendedPicks(feat));
+    // (run again from Settings: nothing new picked, bot voices as they are; the first time, what's recommended)
+    if (feat && !picks) {
+      if (fromSettings) {
+        setPicks({ ...JUST_PLAY, voices: feat.voices.on });
+        setHow("pick");
+      } else setPicks(recommendedPicks(feat));
+    }
     if (feat && autoOn === null) setAutoOn(feat.auto_on);
   }, [feat]);
   const choose = (h: "play" | "rec") => {

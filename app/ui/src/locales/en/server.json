@@ -630,6 +630,10 @@
       "waveWeightRange": "Waves {{from}}-{{to}}: weights go up to 1000."
     }
   },
+  "downloads": {
+    "couldntDownload": "Couldn't download {{what}} ({{reason}}). It tries again by itself while Loner-Strike is open.",
+    "lowOnSpace": "Low on space: this needs {{need}} free on {{place}}, there's {{free}}. Free some space and it carries on by itself."
+  },
   "editor": {
     "bulk": {
       "aGroupCantGoInside": "A group can't go inside itself.",
@@ -862,6 +866,9 @@
     "onlyLonerStrikesOwnServers": "Only Loner-Strike's own servers use its mirror.",
     "theServersGameFolderIsnt": "The server's game folder isn't on that machine.",
     "unknownServer": "Unknown server."
+  },
+  "features": {
+    "setupNeedsSpace": "Setup needs about {{need}} free on {{place}} for the game's files, and there's {{free}}. Free some space, then try again."
   },
   "game": {
     "offline": "No game is loaded. Start one from Play.",
@@ -2773,7 +2780,6 @@
     "appsCopyVoiceProgram": "The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.",
     "couldntDeleteTheModelsStop": "Couldn't delete the models ({{reason}}). Stop any server using voice and try again.",
     "couldntMakeFolderModels": "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.",
-    "couldntSave": "Couldn't save {{what}} ({{reason}}).",
     "installBotVoiceCommandsFirst": "Install bot voice commands first, from this tab.",
     "itsBeingInstalledAlready": "It's being installed already.",
     "portComputerUseAnother": "Port {{port}} on this computer is in use by another program, so voice couldn't start.",

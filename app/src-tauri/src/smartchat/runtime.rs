@@ -2,9 +2,8 @@
 //! sha256), unpacking the server, and running it on 127.0.0.1 with a random free port.
 
 use super::catalog::{self, Model};
-use sha2::{Digest, Sha256};
 use std::collections::VecDeque;
-use std::io::{BufRead, Read, Write};
+use std::io::{BufRead, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Stdio};
 use std::sync::{Arc, Mutex};
