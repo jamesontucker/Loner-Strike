@@ -14,7 +14,6 @@ use std::collections::BTreeMap;
 
 #[derive(RustEmbed)]
 #[folder = "src/tools/tactics/lineups/"]
-#[include = "*.lsp"]
 struct Library;
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]

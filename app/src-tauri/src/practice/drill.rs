@@ -21,7 +21,6 @@ pub const MAX_SPAWNS: usize = 32;
 /// The drills that ship (built-in modes and per-map routes, retakes and executes)
 #[derive(RustEmbed)]
 #[folder = "src/practice/builtin/"]
-#[include = "*.json"]
 struct Builtin;
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
@@ -322,6 +321,7 @@ pub fn default_tools(kind: &str) -> &'static [&'static str] {
 /// Every built-in drill (they can't be changed; "copy" makes one of your own)
 pub fn builtins() -> Vec<Drill> {
     let mut v: Vec<Drill> = Builtin::iter()
+        .filter(|f| f.ends_with(".json"))
         .filter_map(|f| Builtin::get(&f).and_then(|d| serde_json::from_slice::<Drill>(&d.data).ok()))
         .map(|mut d| {
             d.builtin = true;
