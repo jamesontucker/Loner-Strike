@@ -170,7 +170,8 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
     cvars: own ? g.cvars.filter((c) => !RESPOND.includes(c)) : g.cvars,
     // (the mode's own section is headed by the mode's name)
     title: g.id === "mode" ? undefined : g.id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${g.id}`),
-    note: g.id === "talking" ? tr("bots:talking.note") : undefined,
+    // (in a game, difficulty's note sits with it, not at the top of the page)
+    note: g.id === "talking" ? tr("bots:talking.note") : g.id === "style" && !saved ? tr("bots:note") : undefined,
     // where AI Conversation and voice are, and how they're set
     extra: g.id === "talking" ? (own ? <BotTalkStatus lead /> : talkExtra) : g.id === "habits" ? <BotSprays /> : undefined,
     words: own && g.id === "talking" ? [tr("servers:tabs.aiVoice"), tr("bots:smartChat.title"), tr("misc:voice.title"), tr("misc:playVoice.use"), tr("misc:playVoice.ptt"), tr("misc:playVoice.mic"), tr("misc:voiceChoice.model")].join(" ") : undefined,
@@ -180,7 +181,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
 
   return (
     <div className="stack">
-    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved} groups={sections} headed={own}>
+    <SettingsPage docs="bot-settings" title={tr("bots:title")} note="" data={data} cat={1} refresh={refresh} pickMode saved={saved} groups={sections} headed={own}>
       {!saved && !st.nav && !learning && !learnSent && (
         <Banner action={<BusyButton className="btn primary" busy={busy(key("learn"))} label={tr("bots:learn")} busyLabel={tr("bots:starting")} onClick={learn} />}>
           {tr("bots:unknownMap", { map: st.map })}

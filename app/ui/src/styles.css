@@ -1853,8 +1853,9 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
   .qb { min-height: 44px; }
   .qstep .qb { min-width: 44px; }
   .btn.step { min-width: 44px; }
-  /* the quick bar: one row that scrolls sideways; its menus sit over the page */
-  .quick-inner { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; }
+  /* the quick bar wraps onto a second row (scrolling sideways hid its last buttons off the
+     edge, with nothing saying there were more); its menus sit over the page */
+  .quick-inner { flex-wrap: wrap; overflow: visible; }
   .qmenu-list { position: fixed; }
 }
 
@@ -1886,7 +1887,11 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .bot-talk { display: flex; flex-wrap: wrap; gap: 2px 16px; min-height: 1.4em; margin: 10px 0 0; }
 .bot-talk.loading { visibility: hidden; }
 .bot-talk.quiet { font-size: 14px; color: var(--bone-faint); gap: 2px 0; margin: 0; align-items: baseline; font-variant-numeric: tabular-nums; }
-.bot-talk.quiet > * + *::before { content: "·"; display: inline-block; width: 1.4em; text-align: center; text-decoration: none; color: var(--bone-faint); }
+/* every item has its dot before it; the line starts 1.4em early and that strip is clipped, so the
+   dot before the first item of each line (a wrapped second line too) never shows */
+.bot-talk.quiet { margin-inline-start: -1.4em; clip-path: inset(-6px -6px -6px 1.4em); }
+[dir="rtl"] .bot-talk.quiet { clip-path: inset(-6px 1.4em -6px -6px); }
+.bot-talk.quiet > *::before { content: "·"; display: inline-block; width: 1.4em; text-align: center; text-decoration: none; color: var(--bone-faint); }
 .bot-talk.quiet .link { color: var(--bone-dim); text-decoration-color: var(--bone-faint); text-underline-offset: 3px; font-weight: 500; }
 .bot-talk.quiet .link:hover { color: var(--signal); }
 .bot-talk.quiet .link.err { color: var(--weak); }
