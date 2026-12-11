@@ -1876,7 +1876,7 @@ stock lsg_bot_style(id)
 // a follow with a personality influence (0-100: 50 as usual; W2's ls_mode_ver 2)
 stock lsg_bot_follow(bot, who, secs, influence)
 {
-	if (ls_is_bot(bot) && is_user_connected(who))
+	if (ls_is_bot(bot) && is_user_connected(who) && ls_bot_brain())
 		server_cmd("ls_bot %d follow %d %d %d", bot, who, secs, influence)
 }
 
