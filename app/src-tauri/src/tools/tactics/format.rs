@@ -210,7 +210,9 @@ pub fn problem(t: &Tactics) -> Option<String> {
             return Some(Msg::new("tools.tactics.badBook", "The playbook has a line that can't be saved.").en());
         }
     }
-    let tid = |x: &Throw| x.opts.get("id").map(String::as_str).unwrap_or("");
+    fn tid(x: &Throw) -> &str {
+        x.opts.get("id").map(String::as_str).unwrap_or("")
+    }
     if t.throws.len() > MAX_THROWS
         || t.throws.iter().enumerate().any(|(i, x)| plain(&x.name).is_empty() || bad_name(&x.name) || bad_opts(&x.opts) || tid(x).is_empty() || t.throws[..i].iter().any(|y| tid(y) == tid(x)))
     {
