@@ -408,6 +408,21 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - Gates on d1dfea026 + 7659c4259: full cargo gn10e.cmd (gn5.log, tn5*.log); fake suites pw10f.cmd (Bots/Career/...); person gate
   person10d.cmd both (LS_LOCAL_VOICE=1, brain-cut10f, this cut's plugins: dust2 nights person-nights5.log, co-op person-coop5.log,
   then de_inferno nights with Quick play Locked In person-inferno.log; person-d.log).
+- Results on d1dfea026 + 7659c4259: **cargo 1952 passed + the 5 known failed**, MCP coverage / questions / night files pass (gn10e);
+  **fake suites 720 passed, 40 skipped, 0 failed** (pw10f: Bots, Career, ...). Person gate person10d: **void** - every game the
+  test started (Quick play 04:26:16, the inferno Quick play 04:35:46) logged `UDP_OpenSocket: port: 27150 bind: WSAEADDRINUSE`:
+  something else held 27150, the stand-in joined that one, the test's own server logged nothing (0 picks, the co-op night had no
+  result). Nothing holds 27150 now; rerun as person10e.cmd with the port's owner logged before each part (port.ps1).
+- **crashfix-120 9e7614ce** (LsWatchdogStop at GameShutdown: vectored handler removed, previous unhandled-exception filter back, the
+  watchdog thread ended and holding a DLL reference it drops with FreeLibraryAndExitThread; Linux: previous signal handlers back,
+  the thread joined) merged clean as **ls-120cut10 4a7110f4**. **Windows brain-cut10g.dll 489D8746C3CF** (rgn10g.cmd), **Linux
+  cs.so 6bdf05effa21** (5.30.0.814-ls120c10g, compiled clean first time, make rc 0).
+  - Quit test, Linux (bench, own copy ~/int120-c10q of ~/int120/srv; 8 bots on de_dust2, 127.0.0.1, -nomaster, sv_lan 1, quit by
+    rcon after 45 s): the copy's own cs.so (ls120, a3a896b72749) 3/3 and **cut10g 3/3: exit 0, no kernel segfault lines** (the one
+    "crash" line in each log is "Using breakpad crash handler").
+  - Quit test, Windows (quit10.ps1, own copy S:\ls-agents\integration\quitsrv of coopsrc, port 27199): first two tries void (the
+    copy's configs set their own rcon password, then lsrcon.cfg is rewritten at start: the quit never arrived, servers killed);
+    now it reads the server's current password from lsrcon.cfg (never printed). cut10f vs cut10g, 3 runs each: quit10.log.
 - Package and scripts (NOT installed; the coordinator asks the user):
   - F:\ls-dev\inst-c10: src = git -c core.autocrlf=true archive of d19cbb5cf + the files changed up to eeaa7e245 (SOURCE.txt), built by
     F:\ls-dev\c10\inst21.cmd (copy of inst20: ls-tts resources dir, sidecars from F:\ls-dev\c10), exe 69D4207526D3. **Needs one
