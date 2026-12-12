@@ -236,3 +236,21 @@ Bench scripts (Mac side): ~/loner-strike-sim/intent2/bench-scripts (fix S= paths
   ~/loner-strike-sim/intent2/bench-scripts/fair18.sh <label> <S:\ls-agents\orders\runX\q4.gguf> vk live3 3, then live4 and live2 (1 each).
   Ship small run 7 only if it beats run 6 at 0 false; big only if it passes (then BIG sha/size/gate on ordersbig-120
   and an upload script like ~/loner-strike-sim/voices-upload/gm_botvoice-20261210/upload.sh; no upload).
+
+## Update 2026-12-11 20:15: coordinator's narrower rule in; small run 7 trained, fails; run18 training
+- guard18.py (coordinator 17:35): the app's ls-tts / ls-tts-vk now yield like ls-intent / llama-server (only while the
+  Steam-path hl.exe runs) plus whenever it's making lines: a connection on its port, > 2 s of its processor time or
+  > 2% of the card (PDH "GPU Engine" by pid) in the last minute. Commit charge, gpu-want, STOP unchanged. Tested on
+  stand-ins (dwm on the card, a busy process); in use it paused run 7 once at step 837 ("5% of the card") and resumed.
+  super18.py: card-in-use limit from LS_MAXCARD (was 3000 MB fixed).
+- Small run 7 (S:\ls-agents\orders\run7s, chain18 17:38-19:13): best step 4000, dev-select7 252 (297 right, 15 false).
+  q4.gguf 396,704,608 B sha256 863f3588a7dac8b8cb9ce799686891f8127d18601d54befb3f3ad18ffba746df.
+  Gate from dev (gate7.py, most right - 20 x false): 0.50 (414 right, 4 false; its false stay 2-4 at every gate up to
+  0.96: sure sarcasm like "Derek, flash me again" 0.98, "don't you dare shoot me" 0.96).
+  Bar, processor build (the card trains run18), plugin ob: run 7 @0.50: 134/1, 131/1, 131/1 (model's false each) -> FAILS.
+  Run 6 @0.8 same setup: 131/0 x3. live4 (779 natural non-orders): run 7 6 false (model's 2). live2: run 7 330 right,
+  10 false (model's 6). Run 7 does not beat run 6 at 0 false: NOT shipped; run 6 stays SMALL.
+- run18 (chain18b.ps1, started 19:15): LS_MB 2 (same 32-line steps; MB 4 needs ~6.2 GB and the app's hosted helpers hold
+  ~5 GB of the card), LS_MAXCARD 5400. ~3.9 s/step, 4949 steps: done around 01:00-01:30 incl. dev checks, then gguf.
+  Then: gask.ps1 S:\ls-agents\orders\run18 run18 -> gate7.py, bar x3 + live4 + live2 (fair18.sh, Vulkan once the card is free).
+- Note: re18.ps1's match (chain18\.ps1|super18\.py) also stops chain18b's super18 (refuses while training runs).

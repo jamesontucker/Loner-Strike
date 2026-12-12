@@ -259,10 +259,10 @@ def main():
             c.spawned = True
             if spawned_at is None:
                 spawned_at = now
-                # (as the game does on joining: voice on, nobody muted; the server sends a bot's voice
-                # only to players listening: gm_botvoice's heard-by)
-                c.cmd('vmodenable 1')
-                c.cmd('vban 0 0 0 0')
+                # (as the game does once it's in: voice on, nobody muted; the server sends a bot's voice
+                # only to players listening, gm_botvoice's heard-by. A few seconds in: a command sent with
+                # spawn comes before the client is active and doesn't reach the game)
+                script = sorted(script + [(3.0, 'vmodenable 1'), (3.1, 'vban 0 0 0 0')], key=lambda x: x[0])
             say('spawned')
         if not c.spawned and c.spawncount is None and now - c.new_at > 8:
             # (no answer to "new": the server was between maps; ask again)
