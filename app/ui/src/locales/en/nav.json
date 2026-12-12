@@ -138,6 +138,7 @@
   },
   "strip": {
     "cantReach": "Can't reach it",
+    "noGame": "No game found on this computer",
     "notHosting": "Not hosting",
     "notRunning": "Not running",
     "players_one": "{{n}}/{{max}} player",

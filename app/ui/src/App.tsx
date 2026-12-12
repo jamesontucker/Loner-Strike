@@ -599,7 +599,7 @@ function Shell() {
       </aside>
 
       <div className="main">
-        <Strip data={online} reconnecting={reconnecting} lost={lost} reason={state && !state.online ? state.reason : ""} app={app} server={current?.name} srv={current} gameOpen={gameOpen} />
+        <Strip data={online} reconnecting={reconnecting} lost={lost} reason={state && !state.online ? (app && !app.game && !current && state.reason_key === "game.offline" ? t("strip.noGame") : serverText(state, "reason")) : ""} app={app} server={current?.name} srv={current} gameOpen={gameOpen} />
         <Where server={current} game={myGameName} listing={section === "servers" && !current} onBack={() => void backToMyGame()} />
         {online && <QuickBar data={online} maps={maps} refresh={refresh} reloadMaps={refreshMaps} />}
         <main className="content">
@@ -625,7 +625,7 @@ function Shell() {
                 (online ? (
                   <PlayLive data={online} maps={maps} refresh={refresh} openMaps={() => go("maps")} />
                 ) : (
-                  <PlayIdle app={app} reason={state.online ? "" : state.reason} gameOpen={gameOpen} maps={maps} openSetup={openSetup} />
+                  <PlayIdle app={app} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} gameOpen={gameOpen} maps={maps} openSetup={openSetup} />
                 ))}
               {section === "career" && <Career />}
               {section === "practice" && <Practice />}

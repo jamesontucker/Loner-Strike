@@ -481,7 +481,7 @@ select, .search {
 :where(input, textarea, select):focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
 :where(input, textarea)[readonly] { color: var(--bone-dim); }
 :where(textarea) { resize: vertical; }
-:where(input[type="time"], input[type="date"], input[type="datetime-local"]) { color-scheme: dark; }
+:where(input[type="time"], input[type="date"], input[type="datetime-local"], input[type="search"], input[type="radio"]) { color-scheme: dark; }
 
 .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
 .seg button { border: 0; background: transparent; color: var(--bone-dim); padding: 5px 11px; font-size: 14px; font-weight: 600; border-radius: 2px; }
@@ -1691,6 +1691,8 @@ button.cm-stat[aria-expanded="true"] { background: var(--panel); }
 .map-picker-list button { display: block; width: 100%; border: 0; background: none; color: var(--bone); text-align: start; padding: 6px 8px; font: 500 14px/1.2 var(--text); border-radius: 2px; cursor: pointer; }
 .map-picker-list button.active { background: var(--panel-2); color: var(--signal); }
 .map-picker-list button[aria-selected="true"] { font-weight: 700; }
+/* (the link in "No map matches. Find more with Get maps." is text, not an option row) */
+.map-picker-list .link.inline { display: inline; width: auto; min-height: 0; padding: 0; font: inherit; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .map-picker-button { min-width: 0; width: 100%; }
   .map-picker-list button { min-height: 40px; font-size: 15px; }
@@ -1928,8 +1930,9 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
   .qb { min-height: 44px; }
   .qstep .qb { min-width: 44px; }
   .btn.step { min-width: 44px; }
-  /* the quick bar: one row that scrolls sideways; its menus sit over the page */
-  .quick-inner { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; }
+  /* the quick bar wraps onto a second row (scrolling sideways hid its last buttons off the
+     edge, with nothing saying there were more); its menus sit over the page */
+  .quick-inner { flex-wrap: wrap; overflow: visible; }
   .qmenu-list { position: fixed; }
 }
 
@@ -1961,7 +1964,11 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .bot-talk { display: flex; flex-wrap: wrap; gap: 2px 16px; min-height: 1.4em; margin: 10px 0 0; }
 .bot-talk.loading { visibility: hidden; }
 .bot-talk.quiet { font-size: 14px; color: var(--bone-faint); gap: 2px 0; margin: 0; align-items: baseline; font-variant-numeric: tabular-nums; }
-.bot-talk.quiet > * + *::before { content: "·"; display: inline-block; width: 1.4em; text-align: center; text-decoration: none; color: var(--bone-faint); }
+/* every item has its dot before it; the line starts 1.4em early and that strip is clipped, so the
+   dot before the first item of each line (a wrapped second line too) never shows */
+.bot-talk.quiet { margin-inline-start: -1.4em; clip-path: inset(-6px -6px -6px 1.4em); }
+[dir="rtl"] .bot-talk.quiet { clip-path: inset(-6px 1.4em -6px -6px); }
+.bot-talk.quiet > *::before { content: "·"; display: inline-block; width: 1.4em; text-align: center; text-decoration: none; color: var(--bone-faint); }
 .bot-talk.quiet .link { color: var(--bone-dim); text-decoration-color: var(--bone-faint); text-underline-offset: 3px; font-weight: 500; }
 .bot-talk.quiet .link:hover { color: var(--signal); }
 .bot-talk.quiet .link.err { color: var(--weak); }
@@ -2357,7 +2364,8 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .start > .section-title { margin-bottom: 14px; }
 .start .launch { margin-bottom: 12px; }
 /* one grid, two columns */
-.start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; align-items: end; max-width: 760px; margin-bottom: 16px; }
+.start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; align-items: start; max-width: 760px; margin-bottom: 16px; }
+.start-grid > .start-rules { align-self: end; }
 .start-grid :is(select, .map-picker-button, .mode-load-error) { width: 100%; min-width: 0; }
 .start-grid .seg { display: flex; flex-wrap: nowrap; min-height: 40px; box-sizing: border-box; }
 .start-grid .seg button { flex: 1 1 auto; padding-inline: 6px; }

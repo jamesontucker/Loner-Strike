@@ -114,7 +114,9 @@
     "otherMaps": "Other maps",
     "showAll": "Show all maps",
     "includeZm": "Include old zm_ escape maps",
-    "zmEscapeTag": "zm_ escape"
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "{{map}} isn't made for {{mode}}, so it may not play well. Try <pick>{{other}}</pick>.",
+    "notForModeGet": "{{map}} isn't made for {{mode}}, so it may not play well. <link>Get maps</link> made for it."
   },
   "switch": {
     "noFavorites": "No favorite maps yet. Star maps on the <link>Maps page</link>.",
