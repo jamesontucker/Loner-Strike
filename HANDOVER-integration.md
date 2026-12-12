@@ -209,6 +209,21 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - bases-120 2ccebe96a (14 commits incl. ee98df985's BBS_* lines in every language) merged clean as **3d61e65b1**. Plugins 36/37,
   install-built plugins gate 146: 100 clean / 46 warn / 0 fail (mode-basebuilder's 5 build). mod-files-check: the 3 known
   basebuilder sqlFile.inl problems (from test-120, per the coordinator). An inferno-only follow-up will come.
+- skinfix-120 04c2559e3 (Skin Studio's approved layout, AUDIT.md 1c) merged clean as **25f8fc0ce** (UI + specs only). Its two
+  backend specs against the real Rust backend (F:\ls-dev\c10\skinspec.cmd: spec10.ps1 -exe2, a copy of target-gn's current test
+  exe in F:\ls-dev\c10\skinexe, serve_tools_dev over hlcopy, Edge, 1440x900): first 3/4, the recolor -> apply -> revert -> delete
+  test failing twice in the spec, not the app; fixed on cut10-120:
+  - 26f0879dc + 1f35c080f: `saved.getByText("In game")` was a substring match, and the new main button "Put in game" has the
+    words, so after Take out the count stayed 1. The mark is the end of the skin's muted line ("AK-47 · In game"):
+    getByText(/\u00b7 In game$/).
+  - d418d1a3e: opening a skin (Edit) closes Your skins at the end of open(); skinsList read aria-expanded before that and didn't
+    reopen it, so the menu opened in a drawer about to close. The spec waits for aria-expanded="false" first.
+  **skin-studio + skin-stickers: 4/4.** (For the skinfix agent: both fixes are in the spec only.)
+- serverhdr-120 ce1f2239d (server page header) merged clean as **2b354bda6**. files-update.spec (not run by its agent) +
+  server-sections + skin-studio-fake on the fake suites' setup (pw.c10hdr.config.ts, port 5251, LS_API closed, Edge, 1440 and
+  1024): **42 passed, 4 skipped, 0 failed.** The Vite port trap (specs reusing a server on 5247): every c10 gate config starts its
+  own Vite on its own port with --strictPort and reuseExistingServer: false, so a taken port fails the run instead of testing
+  another tree. Coming: pickers-120, studioprop-120.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
