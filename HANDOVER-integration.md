@@ -465,6 +465,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     **Result: cut10f 3/3 and cut10g 3/3 exit 0x00000000, no Application-log crash events (1000/1001/1005).** The old brain
     doesn't crash here either: the user's crash needs Steam's SteamAPI_Shutdown exception in hl.exe (a client), which a dedicated
     server doesn't do, so this shows cut10g quits clean, not the fix itself (that's the investigation agent's debugger proof).
+- **pickers-120 d3e5cf2d2 (the last app piece) merged clean as a95f3a799** (mode picker search + Recently played; compact Bot style panel
+  by difficulty, skill meters, keyboard). BOT_STYLE_SKILL covers all 11 styles; useBotFriends() callers fine with the optional flag;
+  play-pickers.spec.ts added to pw.c10fake. Gates: tsc + the full fake suites (pw12.cmd -> tsc12.log, pwf.log PWALLEND).
+- **Final package (inst-c10) rebuild:** inst-c10\src synced from eeaa7e245 to a95f3a799 (192 changed files, none deleted or renamed;
+  spot-checked by CRLF hash: nights.rs, Play.tsx, gamemodes.sma match), SOURCE.txt updated. Sidecars: only app\voice-agent changed
+  since the last package (voicefix: game.rs, main.rs, mic.rs) -> ls-voice rebuilt (side11.cmd; the old one kept as
+  F:\ls-dev\c10\ls-voice-c10a.exe, A703E0C7EE22); ls-intent / ls-intent-vk / ls-tts / ls-tts-vk unchanged. inst21.cmd starts only
+  when that build ends with VOICEREL 0. Brain: brain-cut10h 818497F11600 (install-c10.ps1).
 - Package and scripts (NOT installed; the coordinator asks the user):
   - F:\ls-dev\inst-c10: src = git -c core.autocrlf=true archive of d19cbb5cf + the files changed up to eeaa7e245 (SOURCE.txt), built by
     F:\ls-dev\c10\inst21.cmd (copy of inst20: ls-tts resources dir, sidecars from F:\ls-dev\c10), exe 69D4207526D3. **Needs one
