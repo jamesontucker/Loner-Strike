@@ -852,8 +852,10 @@ for x, y, fz, size in TRAPS:
 # the spots defenders hold between fall-backs (gm_laststand: each goes to the nearest gate): the gallery's four
 # corners, its west / east / south strips over the cargo bay, lobby and service doors, the control room's door and
 # two inside it at the window wall; the server room (G5) and maintenance (G6) behind the upper gates
-HOLDS = [(-608, -448, UP), (608, -448, UP), (-608, 480, UP), (608, 480, UP), (-608, 0, UP), (608, 0, UP), (0, -448, UP),
-         (0, 480, UP), (-192, 720, UP), (192, 720, UP), (928, 896, UP), (-928, -640, UP)]
+# (the gallery's spots stand 20 inside the railing: from further back a standing player can't see the atrium floor
+# over its 40; the east one is off the ladder's top)
+HOLDS = [(-540, -380, UP), (540, -380, UP), (-540, 412, UP), (540, 412, UP), (-540, 0, UP), (540, -128, UP), (0, -380, UP),
+         (0, 412, UP), (-192, 720, UP), (192, 720, UP), (928, 896, UP), (-928, -640, UP)]
 for x, y, fz in HOLDS:
     point("ls_marker", x, y, fz + 4, kind="lst_hold", **LS)
 

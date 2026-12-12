@@ -11402,56 +11402,56 @@
 // entity 145
 {
 "classname" "ls_marker"
-"origin" "-608 -448 196"
+"origin" "-540 -380 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
 // entity 146
 {
 "classname" "ls_marker"
-"origin" "608 -448 196"
+"origin" "540 -380 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
 // entity 147
 {
 "classname" "ls_marker"
-"origin" "-608 480 196"
+"origin" "-540 412 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
 // entity 148
 {
 "classname" "ls_marker"
-"origin" "608 480 196"
+"origin" "540 412 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
 // entity 149
 {
 "classname" "ls_marker"
-"origin" "-608 0 196"
+"origin" "-540 0 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
 // entity 150
 {
 "classname" "ls_marker"
-"origin" "608 0 196"
+"origin" "540 -128 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
 // entity 151
 {
 "classname" "ls_marker"
-"origin" "0 -448 196"
+"origin" "0 -380 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }
 // entity 152
 {
 "classname" "ls_marker"
-"origin" "0 480 196"
+"origin" "0 412 196"
 "kind" "lst_hold"
 "mode" "laststand"
 }

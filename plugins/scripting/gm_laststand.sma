@@ -136,6 +136,9 @@ new g_lives;
 new Float:g_hold[MAX_HOLD][3];
 new g_holdGate[MAX_HOLD];             /* which gate (index into g_gates), -1 none */
 new bool:g_holdHigh[MAX_HOLD];
+new bool:g_holdMarked[MAX_HOLD];       /* from the map (ls_marker kind=lst_hold) */
+new bool:g_holdSees[MAX_HOLD];         /* raised, from the map, and it sees down into the base */
+new bool:g_keep[33];                   /* fall-back: this bot stays on its raised spot and shoots down */
 new g_nhold;
 new g_gates[16];
 new g_ngates;
@@ -435,6 +438,8 @@ public round_setup()
 	g_fallBacks = 0;
 	g_fallUntil = 0.0;
 	g_fallNext = 0.0;
+	for (new p = 1; p <= MaxClients; p++)
+		g_keep[p] = false;
 	g_botRifles = 0;
 	clear_powerups();
 	for (new p = 1; p <= MaxClients; p++)
@@ -605,6 +610,8 @@ stock add_hold(const Float:p[3], gate, bool:high)
 	g_hold[g_nhold] = p;
 	g_holdGate[g_nhold] = gate;
 	g_holdHigh[g_nhold] = high;
+	g_holdMarked[g_nhold] = false;
+	g_holdSees[g_nhold] = false;
 	g_nhold++;
 }
 
@@ -636,7 +643,10 @@ stock build_holds()
 		new Float:o[3];
 		pev(m, pev_origin, o);
 		o[2] = floor_under(o);
+		new before = g_nhold;
 		add_hold(o, nearest_gate(o), o[2] >= g_groundZ + 48.0);
+		if (g_nhold > before)
+			g_holdMarked[before] = true;
 		marked++;
 	}
 	for (new g = 0; g < g_ngates; g++)
@@ -678,10 +688,40 @@ stock build_holds()
 			}
 	}
 	g_holdBuilt = true;
-	new high = 0;
+	/* the map's raised spots that see down into the base: someone up there keeps shooting during a fall-back */
+	new Float:mid[3];
+	base_middle(mid);
 	for (new i = 0; i < g_nhold; i++)
+	{
+		if (!g_holdMarked[i] || !g_holdHigh[i])
+			continue;
+		new Float:eye[3];
+		eye = g_hold[i];
+		eye[2] += 56.0;		/* a standing player's eyes */
+		for (new k = 0; k < 5 && !g_holdSees[i]; k++)
+		{
+			new Float:t[3];
+			t = mid;
+			t[0] += k == 1 ? 256.0 : k == 2 ? -256.0 : 0.0;
+			t[1] += k == 3 ? 256.0 : k == 4 ? -256.0 : 0.0;
+			t[2] = floor_under(t) + 48.0;	/* a creature's chest */
+			engfunc(EngFunc_TraceLine, eye, t, IGNORE_MONSTERS, 0, 0);
+			new Float:frac;
+			get_tr2(0, TR_flFraction, frac);
+			if (frac >= 1.0)
+				g_holdSees[i] = true;
+		}
+	}
+	new high = 0, sees = 0;
+	for (new i = 0; i < g_nhold; i++)
+	{
 		if (g_holdHigh[i])
 			high++;
+		if (g_holdSees[i])
+			sees++;
+	}
+	if (sees)
+		log_amx("Last Stand: %d of the map's raised hold spots see into the base (their holders stay up in a fall-back)", sees);
 	log_amx("Last Stand: %d hold spots (%d raised%s) at %d gates", g_nhold, high, marked ? ", from the map" : "", g_ngates);
 }
 
@@ -790,8 +830,12 @@ stock weigh_defenders(bool:force = false)
 	for (new g = 0; g < g_ngates; g++)
 		threat[g] = gate_threat(g);
 	new inside = creatures_inside();
+	if (inside < 3 && now >= g_fallUntil)
+		for (new p = 1; p <= MaxClients; p++)
+			g_keep[p] = false;
 	/* overrun (three or more inside): no one-by-one hunting, everyone falls back to the middle
-	   together and holds there, back to back, until it's cleared */
+	   together and holds there, back to back, until it's cleared (but for the few on the map's
+	   raised spots over the base: see fall_back) */
 	if (inside >= 3 || now < g_fallUntil)
 	{
 		if (inside >= 3 && now >= g_fallNext)
@@ -815,7 +859,7 @@ stock weigh_defenders(bool:force = false)
 		if (g_repairing[p])
 			continue;
 		/* a creature inside: about half the holders let go and hunt it, the rest stay up */
-		if (inside > 0 && (g_stepLike[p] < 1.05 || inside >= 3))
+		if (inside > 0 && (g_stepLike[p] < 1.05 || inside >= 3) && !g_keep[p])
 		{
 			if (g_holdPick[p] >= 0)
 			{
@@ -942,10 +986,32 @@ stock fall_back(inside)
 				spot = mid;
 		}
 	}
+	/* a bot holding one of the map's raised spots (lst_hold) that sees down into the base stays there and
+	   keeps shooting, as people play it; at least half the defenders standing still fall back to the floor.
+	   (A map without lst_hold markers: everyone falls back, as before.) */
+	new standing = 0, kept = 0;
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		g_keep[p] = false;
+		if (is_user_alive(p) && !is_down(p) && cs_get_user_team(p) == CS_TEAM_CT)
+			standing++;
+	}
+	for (new p = 1; p <= MaxClients && kept < standing / 2; p++)
+	{
+		new k = g_holdPick[p];
+		if (k < 0 || k >= g_nhold || !g_holdSees[k] || !is_user_alive(p) || !is_user_bot(p) || is_down(p)
+			|| cs_get_user_team(p) != CS_TEAM_CT || g_repairing[p])
+			continue;
+		pev(p, pev_origin, o);
+		if (get_distance_f(o, g_hold[k]) > 128.0)
+			continue;
+		g_keep[p] = true;
+		kept++;
+	}
 	new line[112];
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (!is_user_alive(p) || !is_user_bot(p) || cs_get_user_team(p) != CS_TEAM_CT || g_repairing[p])
+		if (!is_user_alive(p) || !is_user_bot(p) || cs_get_user_team(p) != CS_TEAM_CT || g_repairing[p] || g_keep[p])
 			continue;
 		formatex(line, charsmax(line), "goal_clear %d capture", p);
 		ls_comp_bots_hint(line);
@@ -955,6 +1021,8 @@ stock fall_back(inside)
 	}
 	g_fallBacks++;
 	log_amx("Last Stand: overrun (%d inside), the bots fall back to the middle together", inside);
+	if (kept)
+		log_amx("Last Stand: %d stay on raised spots over the base", kept);
 	toast(0, 3.0, false, "LST_OVERRUN_FALL_BACK_TO");
 }
 
