@@ -213,6 +213,9 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
   if (!ON_THIS_COMPUTER) return null;
   if (q.isError && !d) return <LoadError text={td("page.loadFailed")} onRetry={() => q.refetch()} />;
   if (!d) return <div className="panel"><span className="spinner" aria-hidden="true" /> {tr("common:loading")}</div>;
+  // (an answer without the parts, an error's, shows this section's own load error: before, the
+  // whole Settings page went blank, "This page didn't load")
+  if (!d.ai || !d.speech?.choice || !d.orders?.sizes || !d.voices) return <LoadError text={td("page.loadFailed")} onRetry={() => q.refetch()} />;
 
   const state = (here: boolean, pct: number | null | undefined, extra?: string) =>
     pct != null ? <span className="tag">{td("page.downloading", { pct })}</span> : here ? <span className="tag ok">{td("page.downloaded")}</span> : <span className="tag dim">{extra ?? td("page.notDownloaded")}</span>;

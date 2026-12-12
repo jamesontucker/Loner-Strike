@@ -6,12 +6,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { careerTab, open, shot as picture } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
 const shot = (page: Page, name: string) => picture(page, `lockermem-${name}`);
-const tab = (page: Page, name: string | RegExp) => page.locator(".career-tabs").getByRole("tab", { name });
 const fits = (page: Page, sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().right <= window.innerWidth + 1 && e.scrollWidth <= e.clientWidth + 1);
 
 type Talked = Record<string, unknown> & { id: number; who: string };
@@ -63,7 +62,7 @@ test.beforeEach(async ({ page }) => {
 test("the Locker room: what each bot remembers from it, how it went, and forgetting it", async ({ page }) => {
   const c = career();
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  await tab(page, /Locker room/).click();
+  await careerTab(page, "Locker room");
   const nicks = page.locator(".career-irc-nick");
   await nicks.filter({ hasText: "Nap" }).click();
   const box = page.locator(".career-talked");
@@ -104,7 +103,7 @@ test("the Locker room: what each bot remembers from it, how it went, and forgett
 test("typing in the Locker room: a remembered line says so", async ({ page }) => {
   const c = career();
   await open(page, { section: "career", handle: c.handle });
-  await tab(page, /Locker room/).click();
+  await careerTab(page, "Locker room");
   await page.locator(".career-irc-nick").filter({ hasText: "Celery" }).click();
   // (a private message to her: no event waiting there)
   const input = page.locator(".career-irc-type input");
@@ -117,7 +116,7 @@ test("typing in the Locker room: a remembered line says so", async ({ page }) =>
 test("Settings: how much the bots remember from the Locker room, and Clear all", async ({ page }) => {
   const c = career();
   await open(page, { section: "career", handle: c.handle });
-  await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
+  await careerTab(page, "Career settings");
   const box = page.locator(".career-lockermem");
   await expect(box.locator("h2")).toHaveText("Locker room memory");
   await expect(box).toContainText("6 things remembered");
