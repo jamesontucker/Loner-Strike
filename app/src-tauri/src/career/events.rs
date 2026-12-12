@@ -155,6 +155,10 @@ pub fn feature(c: &Career, f: &str) -> bool {
     if let Some(v) = st(c)["features"].get(f).and_then(|v| v.as_bool()) {
         return v;
     }
+    // (a save from before news split off the site: its own "site" switch off covered the news too)
+    if f == "news" && st(c)["features"].get("site").and_then(|v| v.as_bool()) == Some(false) {
+        return false;
+    }
     match preset(c) {
         "focused" => FOCUSED.contains(&f),
         "full" => true,
@@ -194,6 +198,11 @@ mod tests {
         set_world(&mut c, "lively", &serde_json::Map::new()).unwrap();
         assert_eq!(preset(&c), "standard", "Lively is saved as standard");
         assert!(feature(&c, "news"));
+        // an older save with the site switched off by hand: no news either
+        let mut off = serde_json::Map::new();
+        off.insert("site".into(), json!(false));
+        set_world(&mut c, "standard", &off).unwrap();
+        assert!(!feature(&c, "site") && !feature(&c, "news") && !on(&c, "drama"));
     }
 
     #[test]
