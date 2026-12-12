@@ -135,7 +135,7 @@
   "finish": "Ends with",
   "finishInfo": "The plan is only the start of the round. At the end of it, the bots pick one of these by what they've seen.",
   "modes": "Game modes",
-  "modesInfo": "None picked: any normal mode.",
+  "modesInfo": "None picked: any normal mode. In a mode that plays its own way, T and CT are its sides: Hide and Seek hiders (T) and seekers (CT), Jailbreak prisoners (T) and guards (CT), Base Builder builders (CT, the last stop is where they build), Last Stand defenders (CT), Zombie Plague humans (CT). Battle Royale: either side; each group is one squad's drop, then its loot route.",
   "addGroup": "Add a group",
   "groupsFull": "{{count}} groups at most",
   "groupName": "Group name",

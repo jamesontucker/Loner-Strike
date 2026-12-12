@@ -83,6 +83,8 @@ new g_role[33], Float:g_leap[33], bool:g_avoid[33], g_navoid
 new g_last
 new Float:g_buyAt[33], Float:g_triedAt[33][6], bool:g_madness[33], Float:g_peak[33], bool:g_clip[33]
 new g_clipItem = -2	// the server's unlimited clip item (-1 none, -2 not looked up yet)
+#define AMMO_KEEP 2		// packs a human keeps for ammo (ZP refills a bot's ammo for a pack when it runs low)
+new Trie:g_costs		// ZP 4.3's item prices, read from zombieplague.ini (5.0 says them itself)
 
 // (the extra-item guns a holdout wants: a hundred-round machine gun or an auto-sniper - a rifle
 // from the spawn menu runs dry with a zombie on top of it)
@@ -355,6 +357,50 @@ packs(id)
 	return g_zp == ZP_50 ? zp_ammopacks_get(id) : zp_get_user_ammo_packs(id)
 }
 
+// An item's price in packs (-1 not known). ZP 4.3 has no native for it: its zombieplague.ini lists the weapons
+// and grenades (NAMES = ... / COSTS = ...), and the hard coded ones by name
+item_cost(item, const name[])
+{
+	if (g_zp == ZP_50)
+		return item >= 0 ? zp_items_get_cost(item) : -1
+	if (!g_costs)
+	{
+		g_costs = TrieCreate()
+		new path[128], line[512], names[512]
+		get_localinfo("amxx_configsdir", path, charsmax(path))
+		add(path, charsmax(path), "/zombieplague.ini")
+		new f = fopen(path, "rt")
+		while (f && !feof(f))
+		{
+			fgets(f, line, charsmax(line))
+			trim(line)
+			if (equal(line, "NAMES", 5))
+				copy(names, charsmax(names), line[contain(line, "=") + 1])
+			else if (equal(line, "COSTS", 5) && names[0])
+			{
+				new costs[256], n[64], c[16]
+				copy(costs, charsmax(costs), line[contain(line, "=") + 1])
+				while (names[0] && costs[0])
+				{
+					strtok(names, n, charsmax(n), names, charsmax(names), ',')
+					strtok(costs, c, charsmax(c), costs, charsmax(costs), ',')
+					trim(n)
+					trim(c)
+					if (n[0])
+						TrieSetCell(g_costs, n, str_to_num(c))
+				}
+				names[0] = 0
+			}
+			else if (contain(line, "ZOMBIE MADNESS") == 0)
+				TrieSetCell(g_costs, ITEM_MADNESS, str_to_num(line[contain(line, "=") + 1]))
+		}
+		if (f)
+			fclose(f)
+	}
+	new cost
+	return TrieGetCell(g_costs, name, cost) ? cost : -1
+}
+
 // Bought through ZP (its price, its limits, its own checks); true if it took the packs
 bool:buy_item(id, slot, item, const name[])
 {
@@ -362,6 +408,14 @@ bool:buy_item(id, slot, item, const name[])
 	g_triedAt[id][slot] = get_gametime()
 	if (item < 0)
 		return false
+	// (a human keeps a couple of packs for ammo - a gun run dry with a zombie on it was what killed most
+	// of them; an unlimited clip needs none)
+	if (slot != BUY_CLIP && slot != BUY_MADNESS)
+	{
+		new cost = item_cost(item, name)
+		if (cost < 0 || now_packs - cost < AMMO_KEEP)
+			return false
+	}
 	if (g_zp == ZP_50)
 	{
 		if (zp_items_get_cost(item) > now_packs)

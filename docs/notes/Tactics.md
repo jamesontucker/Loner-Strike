@@ -47,6 +47,13 @@ Everything in brackets is optional; a plan from the mockup needs only `when`, `o
 | | on | `contact`: the throw is kept for the first sign of them (at a hold) |
 | | yaw | which way to look holding it (worked out when left out) |
 
+Groups set off so they reach their first plain `wait` together: the one with the shorter walk leaves later (up to 20 s). A group holding a stop takes a crossfire: spots within 450 of the stop that see the way in, partners 200-400 apart,
+onto it from angles 30+ degrees apart and in each other's sight; the first there picks its spot together with one
+for its partner and keeps that for the next of its group; a holder for another group counts as a partner when the
+spot sees where he looks (the stop itself for the first when the stop has a `yaw`). Log: `LS_PLAN crossfire`.
+A stop a bot gets no nearer to in 15 s is given up by that bot that round (`skip ... (gave up on it)`); only one the
+nav has no way to, from where it stands or from its side's spawn, is passed over for the rest of the map.
+
 Timing the preview should match: a throw goes on arrival (1-2 s, standing), except a flash or HE at a plain
 `wait`, which goes when everyone's ready; a hold that isn't the last stop is 15 s unless `for` says; a meeting gives
 up after the furthest one's walk plus 5 s (6-30 s); no wait on the last stop.
@@ -61,12 +68,87 @@ fights, revives and errands come first.
 
 | `modes=` | side (its own word or `ct`) | stops that mean something | state |
 |---|---|---|---|
-| `laststand` | `defenders` | go, wait, hold | in the brain, not tested yet |
-| `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | in the brain, not tested yet |
-| `hns` | `seekers` | go, wait, hold | in the brain, not tested yet |
-| others | | | no plans: ZE, Zombie Plague, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
+| `laststand` | `defenders` | go, wait, hold | works: posts reached, as many waves held as without (two runs) |
+| `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | guards reach their posts, a minute or two in; whether it hurts the mode isn't known yet |
+| `jailbreak` | `prisoners` (or `t`) | a breakout: go, `wait` (for the group, 20 s at most), `hold` (`for`); the part done, they're rebels like any other. gm_jail moves them | works (2026-12-11, jail_rehab, 14 bots, PC): an "armory break" plan, 2 groups - 87% of the parts reached a stop (268 of 308); prisoners won 9 of 28 rounds (32% +- 9) against 6 of 55 (11% +- 4) without a plan, guards killed 2.25 a round against 1.13. A stop with no way to it is left after 45 s (a plan to the guards' armory: 2.7 guards killed a round with that, 1.7 without) |
+| `basebuilder` | `builders` (or `ct`) | the last stop of the first builder's part is where the base goes (the nearest of the bases found, within 900). gm_botbuild waits up to 2 s into the build for the plan | works (2026-12-11, bb_aztec, 10 bots, gm_botbuild_adapt 0, bb_bot_damage 2.5): the plan's base was built in all 35 rounds; builders won 20 of 35 (57% +- 8) against 17 of 35 (49% +- 8) without a plan - both in the 40-60% band. The plan's base was walled shut less often (6 of 35 against 29 of 36: its spot has more openings) |
+| `hns` | `seekers`, `hiders` | seekers: `go` sweeps the hiding spots within 700 of the stop, `hold` blocks there (`for`, or `until` = seconds after the seekers are let out), `wait` waits for its group (pairs). Hiders: hide round their part's last stop, and run along their part's stops when found | works (a plan layer: the brain picks and assigns, ls_plan route; hidenseek.sma moves the bots). 2026-12-11 round 3, after gm_botnav's ladders (bots go up and down them) and the hiders' and seekers' fixes, PC, 10 bots, 40-minute arms side by side, 2 each: hns_floppytown no plan seekers 48% +- 6 (66 rounds), hiders' plan ("Spread roofs") 39% +- 6 (61) - helps the hiders, seekers' plan ("Two up top": 2 seekers up onto the south roofs) 73% +- 5 (75) - helps the seekers, more than the 30-50% aimed at; hns_2k12 no plan 34% +- 6 (58), hiders' plan ("Spread out") 23% +- 6 (56), seekers' plan ("Sweep") 74% +- 5 (68). Falls to death 0.10-0.19 a round in every arm (2.30 before). A plan's seekers climb for its stops whatever hns_bot_climb_chase draws - that is most of a seekers' plan's edge. Plan hiders hide within 700 of their part's last stop 54-68% of the time |
+| `br_squads`, `br_duo`, `br` | `squads` (or `t`/`ct`, as the Tactics editor makes them) | each group is a drop: the first stop is where its squad lands, the rest its loot route and rotations (`hold` for= seconds, 20 if not said; a `go` stop: 4 s there). gm_battleroyale reads it, not the brain | each squad with bots takes a different group (better players pick first; hunters the drop nearest the middle or `for=entry`, campers the edge or `for=anchor`/`lurk`, looters `for=support`/`any`); a stop outside the zone's next circle is swapped for the nearest of the plan's stops inside. "let's do <group>" (or /drop <group>) picks a person's squad's drop, "let's do <plan>" the next game's plan. bot_ls_plans 0 never, 1 six games in ten, 2 every game. Up to 16 groups (the brain's 4 is for its own sides). 2026-12-11, br_valley, 16 bots in 4 squads, 21 games with a plan against 37 without: 327 of 348 planned bots landed within 400 of their drop, 306 stops reached against 215 given up; armed at the fight's start 51% +- 3 against 47% +- 2, players out in the first 90 s 8.8 a game against 8.9, zone deaths 37% against 39%, games a median 174 s against 204 s; no game stalls (two did before the camper and hold-goal fixes) |
+| others | | | no plans: ZE, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball |
 
 Throws, finishes, ifs and deadlines are for normal rounds.
+
+### Hide and Seek bots (hidenseek.sma, hns_bot_stealth, gm_botnav; plan or not)
+Seekers: a hider in sight within 780 is the brain's fight (no re-route off him); one running off is chased at a run,
+a little ahead of him, never backed away from (knife against knife or a runner: no retreat). A seeker that sees a
+runner calls him: the nearest two others not on a hider cut him off ahead of where he runs. Where it lost him it looks
+round first (those spots count as unlooked-at again). It picks spots where hiders go (far from the seekers' start,
+within a hide time's walk of the hiders'), walks the last 250 and looks at the spot; spots in front of it and in sight
+within 300 count as looked at (a dark one only once a seeker looking at it would have made out someone crouched
+there: hns_stealth_look, the stealth plugin's own rule), and it glances at the nearest unlooked one it can see
+(botnav_look). Without a plan the seekers split the hiding spots between them (k-means, a part each) and look
+through their own part first. Two or more after one runner: the nearest stays on him, the others go round to
+where he's running. Hiders hear a seeker round a corner (under 200) only when it runs. Stealth: a seeker looking
+a hider's way (35 degrees) within hns_bot_stealth_look (600; crouched three quarters) may make him out, likelier
+the nearer and straighter. `HNS_SEEK looked at N of M hiding spots` each round.
+The chase itself is the brain's even though HNS runs with bot_ls_fight 0 (LsKnifeChase: a seeker after a runner
+at a run and a little ahead, never backing off a hider, out of sight to where he was last seen - no wall-hack -
+then done there, gm_botnav looks round); it stabs once a stab reaches (46) and crouches to one crouched by it.
+Light: the engine gives a bot light level 0 (only a client reports its own), so every still bot hider was "in
+the dark" in a lit yard. Roofs (the blocker on hns_floppytown): the hiders spawn on a roof (z 852) and its learned
+.nav is a ground mesh plus rooftop islands - the spawn roof is 5 areas joined to nothing; the map has about 35
+func_ladders, but only 2-5 have nav areas at both ends. So hider bots hide on the spawn roof (103 of the 120 alive at
+round end, tip, 38 rounds), seekers see them from below (261 sightings of a hider above, 44 killed; on the level 87 of
+97) and only get up when the brain happens to climb a ladder off-mesh. gm_botnav now routes over ladders (BN_LADDERS,
+a ladder top without an area joined to the nearest one up there within 240), and HNS bots use it - 5 ladders, 14
+area pairs instead of 2 and 3, but no change in the result (0 of 38 no plan, 4 of 40 with the plan; hiders still 98%
+up). What was missing was the roofs' ladders in gm_botnav: its ladder rule traced to the ladder's middle, which is often
+inside the wall the ladder is on, and threw out 25 of 34. Fixed (a line that stops at the wall right at the ladder
+counts), and a new nav for the map (navpack/hns-20261209: the ZE hole-merge flood with ladders, 22 areas merged into the
+holes, 92 walk/jump/drop links the learner missed added by navdrops.py, .lsv relearned): 29 ladders join 51 area pairs.
+Seekers then won 6 of 40 (2.15 hiders killed a round) on the bench, 13 of 43 and 9 of 41 (plan) on the PC - 28 of 124
+(23%) against 2 of 38 on the old nav. hns_2k12 had the same trouble (no ladder linked,
+hiders' spawn joined to 2 areas): its merged nav (99 areas, 137 links) joins 400 of 441 areas with its ladders. There the seekers
+win anyway: 69 of 72 on the old nav, 68 of 72 on the new one (hiders die 43 s in, a median 470 from their spawn) - its
+hiders are the weak side, the opposite of floppytown. Keeping hiders up high out of
+the fight hand-off was tried and reverted (0 of 38, 0.76 killed a round against 2 and 1.4). Crouched hiders: the path step stood the seeker up every frame, so its crouch never lasted
+and the stab went over a hider crouched in a corner (30% of those stabs landed; four seekers missed one for 14 s) -
+the crouch is set again after the step. The brain now sets each bot's light level from the map's lightmaps after each move
+(cs_bot_ls_light.cpp; style 0 at the letter zp_lighting / hns_lights set), and `ls_light x y z` answers for a spot
+(the cvar ls_light) - the stealth plugin uses that for hiding spots.
+Round 3 (2026-12-11, HANDOVER-modeplans.md section 8): gm_botnav climbs ladders both ways (onto a roof's ladder
+from just behind it, kept to the wall as it drops; off the top onto the roof; nothing asked of a bot mid-climb till
+it's off), a roof-edge guard on climbing routes, and the brain keeps HNS bots off roof edges in a chase (LsHnsNoFall).
+With every seeker climbing, seekers won 90%+ on floppytown; hiders now run over ladders, further, clear of all
+seekers, flat out, keeping a run that works, keep to high ground and ignore seekers below them that aren't climbing,
+slip off to searched ground before a seeker gets there (hns_bot_sneak), throw a flashbang back when spotted
+(hns_bot_flash), hide in inside corners too (hns_bot_corners); in the light a crouched still hider can be missed far
+off (hns_bot_stealth_lit 1200); a quarter of the seekers go up ladders each round (hns_bot_climb_chase 25), the rest
+keep to their level unless their plan sends them up.
+
+### Zombie Plague humans on dust2 (cs_bot_ls_zombie.cpp, 2.0 work)
+2026-12-09, 6e111924's two parts split (PC, 53 rounds each on ice_attack3): without the first-zombie focus fire humans won
+74%, with it 57% (the tip's earlier run 65%, before 6e111924 44-49%); dust2 5% (2 of 39) and 6% (2 of 33), zombies killed
+0.69 and 1.30 a round. The focus fire isn't what raised ice - the reachable first holdout is - so it stays. Dust2 against
+ice (same brain, traces): holdouts fall 4.9 times a round against 1.6-2.0, each held a median 14 s against 22 s, and a
+dust2 fall is mostly two zombies on two humans (59 of 201; ice: an empty holdout, 47 of 84). Its best holdouts (CT
+spawn, the T spawn corners, A) last a median 23-42 s; plans that camped the humans at fixed spots did no better (1 of 69,
+3 of 51). The map has no camp a group of four can hold against two zombies coming from more than one side: the evidence points to the
+map more than the holdout pick (not proven by a camp built for it).
+
+Humans win 0-11% there (ice_attack3 / deko2: 44-49%). Found: at the first turn (13 s in, zp_delay 10) half the
+humans are still on their way, a median 440-500 from their holdout; the first zombie dies in about 26 of 42 rounds,
+but only after it has infected someone; a group's holdout falls about 5 times a round and the moves are where the
+"far from the holdout" infections come from. Tried, each 50-90 rounds on the PC: a fallen holdout's next one close by
+and not past the zombies (kept: 8 of 72 won), holdouts in reach of each other and the last of a group staying unless
+another is within 900 (kept: 2 of 55), only holdouts reachable before the turn (reverted: 1 of 91, less damage).
+Plans with spawn camps or CT-side camps did no better (1 of 69, 3 of 51). bot_ls_trace logs each holdout pick
+(`LS_ZP base ... why=start|none yet|fell`) and each lone human sent on (`LS_ZP lone`).
+Then (6e111924): the round's first holdout reachable on foot before the turn by every member (`LS_ZP reach`), and for
+8 s after the turn everyone who sees a first zombie shoots it. At the turn the humans were a median 300 from the holdout
+(was 440-500), 36% still moving (45%), 62% of those near the first zombie fired in 6 s (50%), it died in 49 of 79
+rounds - and humans still won 2 of 83 on dust2. On ice_attack3 they won 88 of 135 (65%; 44-49% before): above the 40-50%
+band now.
 
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
@@ -82,6 +164,69 @@ Throws, finishes, ifs and deadlines are for normal rounds.
   moves one that's fighting, hurt, trading, blind or under an order; 3 s after, it's back on the plan. The
   k-th `wait` of every group is one meeting; timeout by how far the last one is. A T's last leg into a site is
   handed to the existing execute (entry, trade, hold the site). Throws use LsPlanThrow / LsNadeStart.
+- **Trades** (plan bots): a teammate on the plan dies; the ones within 1100 that are free put their crosshair where
+  the killer has to come into their sight (along his way to them; on him if they see the spot). The bold peek him from
+  a spot a short run away (450; the careful 180) that sees where he is, not along the line he shot along; the ones
+  peeking the same man leave together (the nearer waits up to 1 s). The rest hold the corner. A crossfire partner in a
+  hold looks at the corner the one its partner is fighting comes round, and a moment later (0.35-1.25 s by skill),
+  still out of its sight, peeks him too. Log: `LS_PLAN trade ... peek|hold|sees`, `LS_PLAN swing`.
+- **Trades without a plan** (`bot_ls_trade 1`, cs_bot_ls_team.cpp LsTradeReact): a teammate down within earshot
+  (900, same level) to someone it can't see - the bold and good swing a short way (260) to see where the shots came
+  from after a person's reaction (0.1-0.75 s by skill; two after the same man go together), an average one peeks a
+  step (160) or flashes first, careful/camper/AWPer styles hold the angle (as before), a newer one now and then
+  freezes or backs off. Never where he is, only where he was heard. Log: `LS_TRADE bot= for= dist= skill= <what>`.
+- **Pairs** (`bot_ls_pairs 1`, cs_bot_ls_team.cpp LsPairTick; no plan on that side): trades were rare because at most
+  deaths no teammate was within earshot (dust2: 3% of deaths traded; within 300 of a teammate 31-41% were). At the
+  start of a round (0.5 s after freeze time) each side's bots that play together pair up: a roll on 60% + 30%
+  teamwork + 20% skill, lurkers, ninjas, the bomb, a team's AWPer and anyone on an order or plan left out (not the
+  loner rule: a pub roster's teamwork is mostly under 0.35, and nobody paired). The best entry score leads; the partner
+  is the best team player near him, never a rusher, knifer or camper (they go first or hold their angle); up to half
+  the side. The partner follows (stock follow, 180-500 behind, no "bored" stop); when the entry keeps still 1.5 s it
+  takes a crossfire spot by him (200-450 off, same level, seeing him and where he looks, 25 degrees off his line, not
+  in front of him) and goes on with him when he moves. An entry with its partner 900+ behind waits 1-2 s (three times
+  a round, first 50 s). Over at the plant, the push into the site (the execute's own trader), an order, a plan, the
+  bomb. The partner's trade: peek chance +0.35, and a careful one peeks too. Log: `LS_PAIR team= lead= mate=`,
+  `LS_PAIR cross`, `LS_PAIR end`, `LS_TRADE ... (pair)`.
+  Measured (dust2, `none|none`, each server's roster played with pairs on and off, swapped; diag3.py): partner 180-500
+  behind, 117 rounds a side: T deaths traded 4% -> 8%, CT 8% -> 7%, T won 58% -> 63%; partner 130-320 behind, 79
+  rounds: T 6% -> 9%, CT 6% -> 9%, T won 52% -> 54% (round balance within noise both times). Short of 20-35%: at a lead's
+  death the partner was a median 480 behind (the reason for the closer gap), and a roster heavy in campers and careful
+  players pairs less and holds instead of trading (pr3: 47 "hold (style)" in 40 rounds).
+  Keeping up (0b71897c: back on its heels past 350, runs past 280, leaves a noise once 350 off): the partner's median
+  distance at its entry's death went from 480 to 309 (inferno, 27 deaths), but only 5 of those 27 were traded. Same-roster
+  A/B with it: dust2 (78 rounds) T deaths traded 9% -> 4%, CT 3% -> 9%, T won 80% -> 53%; inferno (79) CT 4% -> 7%, T 9% ->
+  7%, T won 60% -> 46%; Pistols, Deagle, AWP (20 rounds each) ran clean, trades 2-13% both ways. Within noise; the
+  distance is fixed, what's left is what the partner does in the second after (the swing, the peek, holding).
+- **Reading a hit** (CT plans): per site over the last 4 s, Ts seen (the carrier 2), heard running near a CT (half
+  each, 2 at most), their flash/smoke/HE going off there (0.75). Two seen or 2.5 in all: everyone not told to stay goes
+  but one per other site; the hit site's own, two or more down on numbers, fall back out of its sight toward their
+  spawn to take it back with the help. Log: `LS_PLAN hit team=CT site= seen= score= ts=`, out `falling back`.
+- **Stacking for the retake** (CT plans, 2.0): a site read as hit, the CTs rotating to it and its own (once three Ts,
+  or two more than them, are on it) meet just out of its sight on the way in from their spawn (the first area 500+
+  from its middle the site can't see) and go in together when all are there, or three, or 12 s on; a flash goes into
+  the way in first (two at most). One at a time from wherever they were, each was the next to die. After the plant
+  the usual retake. Log: `LS_PLAN stack`, `stack go ... there= of= after=`.
+- **Stops the nav can't reach** (2.0): a stop on a box top or a ledge the mesh has no way onto is held from the nearest
+  reachable spot (250 off at most, `LS_PLAN moved`); a stop with truly no way bans only its own nav area. Before, dust2's
+  T stop on an A box (1207,2514,160) banned every stop within 120 - the CT A holds - and 3-2 B left A empty.
+- **Routes** (2.0): a plan bot's way to its next stop, a rotation, a trade peek and a crossfire swing take the route
+  they ask for (`LsMoveToRoute`). The stock MoveTo state takes the safest route (round where teammates died) whatever
+  it's asked: 12 of 80 CT plan paths on dust2 went round through mid and the tunnels (spawn to B by A: 8215 units
+  against 2449); none of 175 after. `bot_ls_trace` logs each way (`LS_PLAN way ... len= shortest= places=`).
+- **Jobs passed on** (need=1): not into the spot its one died at under 30 s ago (`LS_PLAN not passed`): the mid
+  holder fell early and the B holder sent after him fell too.
+- **Measured** (2026-12-09, dust2, both sides on plans, Career's fixed roster of ten named bots - gm_regulars/clans/
+  botjoin/churn and autoteambalance off over rcon, the roster checked each block, teams swapped each 15 rounds; random
+  rosters swung 6-14 T wins a block and hid everything). Career's choke books, T won: bench (Linux, 60 rounds each)
+  88% with the old brain, 70% with the fixes above (stops, routes, jobs passed on, peek routes: branch tac-fixes), 62%
+  and 70% with the stack added (two versions); PC 71% (90 rounds) and 60% (90), the stack 80% (60). The fixes are a
+  clear gain on both; the stack isn't proven (rotators get caught crossing mid doors on their way; most stacks go with
+  none there). T book against no CT plan (bench, 60 each): 82% old brain, 70% with the fixes - their routes and peeks
+  change no-plan play too; whether that's the T side weaker or the CTs' trades better isn't split yet. With the old
+  brain the CT books were worth nothing (88% with them against 82% without). At a CT death (trace and a BSP line check
+  of the killer): no CT within 900 in 39-55%, CTs near but none with sight of him 14-33%, one with sight 12-46% -
+  mostly already fighting another T; 2-7% of CT deaths traded: they lose to numbers while spread out. The mid hold at
+  xbox (-238,905, in both book sets) is dead by 35 s in about 70% of the rounds it's used.
 - **Dropped**: under half alive, bomb planted, bomb lost (T), under 35 s (T), "forget the plan". One bot leaves it
   when ordered, rotating, or following someone.
 - **Saved throws**: the brain notes every throw (place, view, speed, where it went off). A bot walks to the
@@ -121,6 +266,7 @@ you're at the new spot), or you're dead. `gm_trail_until` (0 by default) caps it
   is told changes.
 
 ## For the app
+- `ls_plan route <player>` (for a mode's own plugin): ls_plan_route "<serial> <group> <in it> <slot> x y z do secs ..." (do g/w/h; secs: for=, or -until=), or "<serial> none".
 - Ifs: in a plan's `lines` as whole lines (`if died=2 at=1110,2540,96 name=Tunnel rush`); the brain reads up to 8 a plan.
 - A plan's record: `addons/amxmodx/data/gamemodes/plans/<map>.txt`, a line a plan, `<t|ct> <runs> <won> <name>`, the latest first.
 - GET `/api/tools/tactics/<map>`: `{file, exists, version, plans, books, throws, skipped, limits, templates}`.

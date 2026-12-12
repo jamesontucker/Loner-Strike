@@ -17,11 +17,15 @@
 
 	Natives (declare them in the plugin that uses them):
 	  botnav_has_mesh()                          1 when the map has a mesh
-	  botnav_path_to(id, Float:target[3], flags) send a bot there (BN_PERSIST = 1: never give up)
+	  botnav_path_to(id, Float:target[3], flags) send a bot there (BN_PERSIST = 1: never give up;
+	                                             BN_LADDERS = 2: up and down the map's ladders too;
+	                                             BN_HURRY = 4: a run from someone - round crouch-only
+	                                             stretches where it can; BN_LADDOWN = 8: ladders down only)
 	  botnav_stop(id)                            hand the bot back to its brain
 	  botnav_hold(id, duck)                      keep the bot still (crouched)
 	  botnav_status(id)                          0 idle 1 routing 2 moving 3 arrived 4 failed 5 holding
 	  botnav_set_fight(id, Float:radius)         let it fight enemies seen within radius (0 = never)
+	  botnav_look(id, Float:pos[3], Float:secs)  look at a place while moving, for a while
 	  botnav_set_speed(id, Float:speed)          move no faster than this (0 = full speed; 130 or
 	                                             less is a walk: no footsteps anyone hears)
 	  botnav_hiding_spot_count()
@@ -42,7 +46,8 @@
 	  botnav_wall(area, on)                      routes go round this area while there's another way (walled
 	                                             up by players: a Base Builder base); area -1: all of them
 	  botnav_farthest(slot, Float:out[3])        area farthest from the flood origin
-	  botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts)
+	  botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts, ladders = 0)
+	                                             (ladders: 1 up and down ladders, +2 a run from someone)
 	                                             a walking route for anything (NPCs): up to maxpts
 	                                             points (x y z each), the last one the goal; 0 when
 	                                             there's no mesh or no way. Also callable with
@@ -52,7 +57,17 @@
 	cost, not a wall: a route that can't go round still can), a bot jumps from the edge when
 	its route crosses one, and they're never a farthest area or a reachable one for a flood.
 
-	Server command: botnav_info - mesh size and what each bot is doing.
+	Ladders (BN_LADDERS): a route goes up and down the map's ladders. On one the bot is moved by its
+	command (forward, square to the ladder: facing it going up, facing out going down); off a roof's edge
+	onto a ladder flush with it, it steps out from just behind the ladder and keeps to the wall as it drops
+	(a ladder is a unit thick: a step past it is a fall). What a mode asks while a bot climbs waits till it's
+	off the ladder on its feet, and its brain isn't handed a fight mid-climb. These routes keep off drops
+	over 400 (and dear over 260) and the bot doesn't step off an edge with nothing within 250 below.
+
+	Server commands: botnav_info - mesh size and what each bot is doing; botnav_send <player #> <x> <y>
+	<z> [flags] - send one bot somewhere (a test). botnav_debug 1 logs routes that climb, ladders taken and
+	given up, bots handed to their brain, and every fall that hurts (from where, what was driving the bot);
+	2 also every frame by a ladder.
 */
 
 #include <amxmodx>
@@ -85,6 +100,9 @@
 #define BN_HOLD    5
 
 #define BN_PERSIST 1
+#define BN_LADDERS 2
+#define BN_HURRY   4                  // a run from someone: crouch-only stretches (a third of the speed) cost 4x
+#define BN_LADDOWN 8                  // with BN_LADDERS: down ladders only, never up (a bot that's to get back down)
 
 #define TICK       0.1
 #define TASK_TICK  48120
@@ -140,6 +158,7 @@ new Float:g_JumpUntil[33], Float:g_NextJump[33], Float:g_WaitUntil[33]
 new Float:g_FightRadius[33], bool:g_Released[33], Float:g_ReleaseUntil[33]
 new bool:g_HoldDuck[33]
 new Float:g_SpeedCap[33]                      // botnav_set_speed (0: full speed)
+new Float:g_LookAt[33][3], Float:g_LookUntil[33]   // botnav_look: eyes on a place while it moves
 new g_OffTicks[33]
 new Float:g_Aim[33][3], g_AimW[33]             // look-ahead: a later waypoint in straight reach
 
@@ -148,9 +167,37 @@ new g_MaxPlayers, g_pGravity
 // The map's ladders: the areas at a ladder's foot joined to those at its top (both ways), for floods
 // that ask for them - a control room up a ladder (the .nav file keeps no ladder links: the brain
 // builds them from func_ladder at load)
+// (a drop taller than this hurts a lot (the game's fall damage starts at ~210 units, ~25 at 280, ~50 at 400 and kills
+// at ~650): routes and floods that may climb ladders (Hide and Seek, Jailbreak) don't take it - they have the ladder
+// down. Between 260 and that they cost 25 units of walk a unit of drop on such a route: seekers on hns_2k12 took a
+// 290-320 drop again and again for a short cut, 35-40 each, and died of it; a hider running from one still can)
+#define DEADLY_DROP 400.0
+#define SORE_DROP 260.0
 #define MAX_LADLINKS 512
 new g_LadA[MAX_LADLINKS], g_LadB[MAX_LADLINKS], Float:g_LadCost[MAX_LADLINKS], g_LadN
 new bool:g_OnLad[MAX_AREAS]
+new Float:g_LadX[MAX_LADLINKS], Float:g_LadY[MAX_LADLINKS]   // the ladder's middle, for a route that climbs it
+new Float:g_LadNX[MAX_LADLINKS], Float:g_LadNY[MAX_LADLINKS] // the way out from the wall it's on, level
+new Float:g_LadTop[MAX_LADLINKS], Float:g_LadBot[MAX_LADLINKS]   // the top and foot of the ladder itself
+new g_LadEnt[MAX_LADLINKS]
+new Float:g_LadTopZ[MAX_LADLINKS], Float:g_LadFootZ[MAX_LADLINKS]   // the floor beside its top (behind its wall) and at its foot (-9999: none found)
+new Float:g_LadNearAt[33], Float:g_LadZ[33], Float:g_LadZAt[33]   // (when the bot got to the ladder of its route, and its climb's progress)
+// (what a mode asked of a bot while it was on a ladder of its route: done once it's off it, on its feet -
+// a new route or a stop mid-climb let go of the ladder, and the bot fell. 1 route, 2 stop, 3 hold, 4 hold crouched)
+new g_NextCmd[33], Float:g_NextGoal[33][3], g_NextFlags[33]
+new bool:g_Mounting[33]                           // (stepping off a roof's edge onto the ladder below it)
+new g_StrayLad[33]                                // (on a ladder its route doesn't take: which)
+new g_LadFail[MAX_LADLINKS]                                  // bots that didn't make it up/down it, this map
+new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
+new g_pDebug
+new bool:g_WasFly[33]
+// (botnav_debug: every fall that hurts, with what was driving the bot - for the fall counts of an A/B)
+new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
+new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
+new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
+new bool:g_UseLad                                  // (astar: this search may climb)
+new bool:g_Hurry                                   // (astar: this search is a run from someone: BN_HURRY)
+new bool:g_DownOnly                                // (astar: ladders down only: BN_LADDOWN)
 
 public plugin_init()
 {
@@ -159,7 +206,9 @@ public plugin_init()
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("botnav_info", "cmd_info")
+	g_pDebug = register_cvar("botnav_debug", "0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
+	register_srvcmd("botnav_send", "cmd_send")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
 }
@@ -195,6 +244,7 @@ public plugin_natives()
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
 	register_native("botnav_wall", "n_wall")
+	register_native("botnav_look", "n_look")
 }
 
 // A mesh made by the bots learning the map only exists after they finished
@@ -216,6 +266,7 @@ public client_disconnected(id)
 reset_bot(id)
 {
 	g_State[id] = BN_IDLE
+	g_NextCmd[id] = 0
 	g_Released[id] = false
 	g_FightRadius[id] = 0.0
 	g_HoldDuck[id] = false
@@ -430,6 +481,13 @@ load_mesh()
 // ===========================================================================
 
 // Height of an area's floor at (x, y) (CNavArea::GetZ)
+// How far down from a to b where they meet (each floor at the point nearest the other's middle): a roof's
+// edge to the street is the roof's height, whatever the middles of two big areas say
+Float:drop_between(a, b)
+{
+	return area_z(a, g_ACx[b], g_ACy[b]) - area_z(b, g_ACx[a], g_ACy[a])
+}
+
 Float:area_z(a, Float:x, Float:y)
 {
 	new Float:dx = g_AX1[a] - g_AX0[a]
@@ -692,6 +750,24 @@ portal(a, b, const Float:from[3], Float:out[3])
 	out[2] = area_z(b, out[0], out[1])
 }
 
+// Nothing to stand on within 250 below the spot 24 units ahead of the bot in that direction (a roof's edge)
+bool:ledge_ahead(id, const Float:org[3], Float:vx, Float:vy)
+{
+	new Float:l = floatsqroot(vx * vx + vy * vy)
+	if (l < 1.0)
+		return false
+	new Float:a[3], Float:b[3], Float:frac
+	a[0] = org[0] + vx / l * 24.0
+	a[1] = org[1] + vy / l * 24.0
+	a[2] = org[2]
+	b[0] = a[0]
+	b[1] = a[1]
+	b[2] = org[2] - 36.0 - 250.0
+	engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, id, 0)
+	get_tr2(0, TR_flFraction, frac)
+	return frac >= 1.0
+}
+
 Float:dist2d(const Float:a[3], const Float:b[3])
 {
 	new Float:dx = a[0] - b[0], Float:dy = a[1] - b[1]
@@ -768,7 +844,7 @@ Float:edge_cost(a, b)
 {
 	new Float:c = center_dist(a, b)
 	if (g_AFlags[b] & NAV_CROUCH)
-		c *= 1.5
+		c *= g_Hurry ? 4.0 : 1.5
 	if (g_AFlags[b] & NAV_JUMP)
 		c += 50.0
 	if (g_ACz[b] - g_ACz[a] > STEP_HEIGHT)
@@ -778,6 +854,8 @@ Float:edge_cost(a, b)
 	new Float:drop = g_ACz[a] - g_ACz[b]
 	if (drop > 210.0)
 		c += (drop - 210.0) * 8.0
+	if (g_UseLad && drop > SORE_DROP)
+		c += (drop - SORE_DROP) * (g_Hurry ? 8.0 : 25.0)
 	if (drop > 500.0)
 		c += DEADLY_COST
 	if (g_Deadly[b])
@@ -858,6 +936,10 @@ astar(s, g, &bool:reached)
 			new b = g_Conn[c]
 			if (b < 0 || g_DoneAt[b] == g_Search)
 				continue
+			// (a drop that would hurt badly or kill: a roof edge down to the street. On hns_floppytown bots
+			// took them - over a seeker a round fell to its death, and hiders as often)
+			if (g_UseLad && drop_between(a, b) > DEADLY_DROP)
+				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_ConnFail[c] >= BROKEN_FAILS)
 				cost += BROKEN_COST              // bots couldn't get across here
@@ -868,8 +950,104 @@ astar(s, g, &bool:reached)
 			g_Parent[b] = a
 			heap_push(b, cost + center_dist(b, g))
 		}
+		// (a route that may climb: up or down the ladders beside this area)
+		if (!g_UseLad || !g_OnLad[a])
+			continue
+		for (new l = 0; l < g_LadN; l++)
+		{
+			new b = g_LadA[l] == a ? g_LadB[l] : (g_LadB[l] == a ? g_LadA[l] : -1)
+			if (b < 0 || g_DoneAt[b] == g_Search)
+				continue
+			if (g_DownOnly && b == g_LadB[l])
+				continue                         // (up it: not this route)
+			new Float:cost = g_Cost[a] + g_LadCost[l]
+			if (g_LadFail[l] >= BROKEN_FAILS)
+				cost += BROKEN_COST              // bots couldn't get up or down it
+			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
+				continue
+			g_SeenAt[b] = g_Search
+			g_Cost[b] = cost
+			g_Parent[b] = a
+			heap_push(b, cost + center_dist(b, g))
+		}
 	}
 	return best
+}
+
+// The ladder link between two areas of a route (-1: they're joined on foot)
+ladder_between(a, b)
+{
+	for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+		if (g_Conn[c] == b)
+			return -1
+	for (new l = 0; l < g_LadN; l++)
+		if ((g_LadA[l] == a && g_LadB[l] == b) || (g_LadA[l] == b && g_LadB[l] == a))
+			return l
+	return -1
+}
+
+// Which way a ladder faces along its thin axis (1 / -1: + / -), from the wall it's on - solid a few units to
+// one side of it near its top and halfway up, open to the other. 0: can't tell
+Float:ladder_out(const Float:mn[3], const Float:mx[3], bool:thinX)
+{
+	new Float:lx = (mn[0] + mx[0]) * 0.5, Float:ly = (mn[1] + mx[1]) * 0.5
+	new votes
+	for (new k = 0; k < 2; k++)
+	{
+		new Float:z = k ? (mn[2] + mx[2]) * 0.5 : mx[2] - 20.0
+		new Float:p[3], Float:q[3]
+		p[0] = q[0] = lx
+		p[1] = q[1] = ly
+		p[2] = q[2] = z
+		if (thinX)
+		{
+			p[0] = mx[0] + 4.0
+			q[0] = mn[0] - 4.0
+		}
+		else
+		{
+			p[1] = mx[1] + 4.0
+			q[1] = mn[1] - 4.0
+		}
+		new bool:plusSolid = engfunc(EngFunc_PointContents, p) == CONTENTS_SOLID
+		new bool:minusSolid = engfunc(EngFunc_PointContents, q) == CONTENTS_SOLID
+		if (plusSolid != minusSolid)
+			votes += plusSolid ? -1 : 1
+	}
+	return votes > 0 ? 1.0 : (votes < 0 ? -1.0 : 0.0)
+}
+
+// The floors a climber steps off onto: at its top, just behind its wall (a roof's edge the ladder is flush
+// with); at its foot, just out from it. Area middles are no good for it - a roof's area can be 200 off and
+// higher or lower than the roof by the ladder (bots stopped climbing short of the top and fell back down)
+ladder_floors(l)
+{
+	new Float:p[3], Float:q[3], Float:frac, Float:end[3]
+	p[0] = g_LadX[l] - g_LadNX[l] * 20.0
+	p[1] = g_LadY[l] - g_LadNY[l] * 20.0
+	p[2] = g_LadTop[l] + 72.0
+	q = p
+	q[2] = g_LadTop[l] - 120.0
+	engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
+	get_tr2(0, TR_flFraction, frac)
+	get_tr2(0, TR_vecEndPos, end)
+	g_LadTopZ[l] = (frac < 1.0 && frac > 0.0) ? end[2] : -9999.0
+	p[0] = g_LadX[l] + g_LadNX[l] * 24.0
+	p[1] = g_LadY[l] + g_LadNY[l] * 24.0
+	p[2] = g_LadBot[l] + 48.0
+	q = p
+	q[2] = g_LadBot[l] - 200.0
+	engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
+	get_tr2(0, TR_flFraction, frac)
+	get_tr2(0, TR_vecEndPos, end)
+	g_LadFootZ[l] = (frac < 1.0 && frac > 0.0) ? end[2] : -9999.0
+}
+
+// The floor a route's ladder takes the bot to: the one by the ladder at that end, else the area's own
+Float:ladder_floor(lad, b)
+{
+	new Float:z = ladder_up(lad, area_z(b, g_ACx[b], g_ACy[b])) ? g_LadTopZ[lad] : g_LadFootZ[lad]
+	return z > -9000.0 ? z : area_z(b, g_ACx[b], g_ACy[b])
 }
 
 // Each func_ladder: the areas beside it (within 40 units, a clear line to it) whose floor is at its
@@ -888,27 +1066,35 @@ link_ladders()
 		new Float:lx = (mn[0] + mx[0]) * 0.5, Float:ly = (mn[1] + mx[1]) * 0.5
 		new foot[8], nf, top[8], nt
 		new Float:fzv[8]
+		// (the floor at a ladder's top often has no area of its own on a map's learned mesh - a roof edge the
+		// bots never walked: then the nearest area up there in a straight line from the top, up to 240 off.
+		// hns_floppytown: the hiders' spawn roof, 170 from its ladder, was cut off from everyone else)
+		for (new pass = 0; pass < 2 && (pass == 0 || nt == 0); pass++)
 		for (new a = 0; a < g_Areas; a++)
 		{
 			new Float:dx = floatmax(0.0, floatmax(g_AX0[a] - mx[0], mn[0] - g_AX1[a]))
 			new Float:dy = floatmax(0.0, floatmax(g_AY0[a] - mx[1], mn[1] - g_AY1[a]))
-			if (dx > 40.0 || dy > 40.0)
+			new Float:reach = pass ? 240.0 : 40.0
+			if (dx > reach || dy > reach)
 				continue
 			new Float:p[3], Float:q[3]
 			p[0] = floatclamp(lx, g_AX0[a], g_AX1[a])
 			p[1] = floatclamp(ly, g_AY0[a], g_AY1[a])
 			p[2] = area_z(a, p[0], p[1])
-			new bool:isFoot = p[2] > mn[2] - 48.0 && p[2] < mn[2] + 40.0
+			new bool:isFoot = !pass && p[2] > mn[2] - 48.0 && p[2] < mn[2] + 40.0
 			new bool:isTop = p[2] > mx[2] - 48.0 && p[2] < mx[2] + 40.0
 			if (!isFoot && !isTop)
 				continue
 			// (on the ladder's side of the wall it's on)
 			p[2] += 36.0
 			q[0] = lx; q[1] = ly; q[2] = floatclamp(p[2], mn[2] + 8.0, mx[2] - 8.0)
-			new Float:frac
+			new Float:frac, Float:hit[3]
 			engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
 			get_tr2(0, TR_flFraction, frac)
-			if (frac < 1.0)
+			get_tr2(0, TR_vecEndPos, hit)
+			// (the ladder's middle is often in the wall it's on - a line that stops at the wall right at the
+			// ladder reached it: on hns_floppytown this rule threw out 25 of its 34 ladders)
+			if (frac < 1.0 && (floatmax(0.0, floatmax(mn[0] - hit[0], hit[0] - mx[0])) > 20.0 || floatmax(0.0, floatmax(mn[1] - hit[1], hit[1] - mx[1])) > 20.0))
 				continue
 			if (isFoot && nf < sizeof foot)
 			{
@@ -927,6 +1113,21 @@ link_ladders()
 				g_LadA[g_LadN] = foot[i]
 				g_LadB[g_LadN] = top[j]
 				g_LadCost[g_LadN] = (mx[2] - mn[2]) * 1.5 + 50.0
+				g_LadX[g_LadN] = lx
+				g_LadY[g_LadN] = ly
+				// (its thin side faces out from the wall it's on: away from the solid side, or where that can't be
+				// told, to the side its foot's floor is on)
+				new bool:thinX = mx[0] - mn[0] < mx[1] - mn[1]
+				new Float:out = ladder_out(mn, mx, thinX)
+				if (out == 0.0)
+					out = (thinX ? g_ACx[foot[i]] >= lx : g_ACy[foot[i]] >= ly) ? 1.0 : -1.0
+				g_LadNX[g_LadN] = thinX ? out : 0.0
+				g_LadNY[g_LadN] = thinX ? 0.0 : out
+				g_LadTop[g_LadN] = mx[2]
+				g_LadBot[g_LadN] = mn[2]
+				g_LadEnt[g_LadN] = ent
+				ladder_floors(g_LadN)
+				g_LadFail[g_LadN] = 0
 				g_OnLad[foot[i]] = true
 				g_OnLad[top[j]] = true
 				g_LadN++
@@ -963,6 +1164,8 @@ flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 		{
 			new b = g_Conn[c]
 			if (b < 0 || g_DoneAt[b] == g_Search)
+				continue
+			if (ladders && drop_between(a, b) > DEADLY_DROP)
 				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
@@ -1013,7 +1216,13 @@ compute_path(id)
 	}
 
 	new bool:reached
+	g_UseLad = (g_Flags[id] & BN_LADDERS) != 0 && g_LadN > 0
+	g_Hurry = (g_Flags[id] & BN_HURRY) != 0
+	g_DownOnly = (g_Flags[id] & BN_LADDOWN) != 0
 	new last = astar(s, g, reached)
+	g_UseLad = false
+	g_Hurry = false
+	g_DownOnly = false
 	if (!reached && last == s && s != g)
 	{
 		fail(id)
@@ -1029,6 +1238,16 @@ compute_path(id)
 	g_PathLen[id] = len
 	g_Truncated[id] = n > MAX_PATH
 	g_Partial[id] = !reached
+	// (botnav_debug 1: each route that may climb - where to, whether it gets there, how many ladders on it)
+	if ((g_Flags[id] & BN_LADDERS) && g_pDebug && get_pcvar_num(g_pDebug))
+	{
+		new lads
+		for (new i = 1; i < len; i++)
+			if (ladder_between(g_Path[id][i - 1], g_Path[id][i]) >= 0)
+				lads++
+		log_amx("Bot navigation: %d route from area %d (z %.0f) to %d (z %.0f, goal z %.0f): %s, %d areas, %d ladders, ends at area %d (z %.0f)",
+			id, s, g_ACz[s], g, g_ACz[g], g_Goal[id][2], reached ? "reaches it" : "PARTIAL", len, lads, last, g_ACz[last])
+	}
 	g_State[id] = BN_MOVING
 	g_AimW[id] = 0
 	g_OffTicks[id] = 0
@@ -1055,6 +1274,11 @@ set_waypoint(id, w, const Float:org[3])
 	g_WpJump[id] = false
 	g_WpDuck[id] = false
 	g_WpJumpV[id] = 270.0
+	g_WpLad[id] = -1
+	g_WpAt[id] = get_gametime()
+	g_LadNearAt[id] = 0.0
+	g_LadZAt[id] = 0.0
+	g_Mounting[id] = false
 	if (w >= n)
 	{
 		new last = g_Path[id][n - 1]
@@ -1072,6 +1296,38 @@ set_waypoint(id, w, const Float:org[3])
 	{
 		new a = g_Path[id][w - 1], b = g_Path[id][w]
 		portal(a, b, org, g_Wp[id])
+		new lad = (g_Flags[id] & BN_LADDERS) ? ladder_between(a, b) : -1
+		if (lad >= 0)
+		{
+			// up or down a ladder: to its middle, then the climb (fw_postthink). Going down, to just behind its
+			// top on the roof (a ladder in a notch of a roof's edge: the line to its middle crossed the notch, and
+			// bots walked into it - 22 of 43 falls to death on hns_floppytown, all at one ladder); onto it from there
+			g_WpLad[id] = lad
+			g_Wp[id][0] = g_LadX[lad]
+			g_Wp[id][1] = g_LadY[lad]
+			g_Wp[id][2] = area_z(a, g_ACx[a], g_ACy[a])
+			if (!ladder_up(lad, area_z(b, g_ACx[b], g_ACy[b])) && g_LadTopZ[lad] > -9000.0)
+			{
+				g_Wp[id][0] = g_LadX[lad] - g_LadNX[lad] * 20.0
+				g_Wp[id][1] = g_LadY[lad] - g_LadNY[lad] * 20.0
+				g_Wp[id][2] = g_LadTopZ[lad]
+			}
+			else if (ladder_up(lad, area_z(b, g_ACx[b], g_ACy[b])))
+			{
+				// (going up: square in front of its middle first - from off to one side the bot pressed into the
+				// wall beside a ladder in a recess and stood there)
+				g_Wp[id][0] = g_LadX[lad] + g_LadNX[lad] * 24.0
+				g_Wp[id][1] = g_LadY[lad] + g_LadNY[lad] * 24.0
+			}
+			if (g_AimW[id] <= w)
+			{
+				g_AimW[id] = w
+				g_Aim[id] = g_Wp[id]
+			}
+			g_Best[id] = 999999.0
+			g_ProgressAt[id] = get_gametime()
+			return
+		}
 		new Float:dz = g_Wp[id][2] - area_z(a, g_Wp[id][0], g_Wp[id][1])
 		if (g_Deadly[b] && !g_Deadly[a])
 		{
@@ -1105,7 +1361,7 @@ set_waypoint(id, w, const Float:org[3])
 look_ahead(id, const Float:org[3])
 {
 	new n = g_PathLen[id], w = g_W[id]
-	if (w >= n || g_WpJump[id] || g_WpDuck[id])
+	if (w >= n || g_WpJump[id] || g_WpDuck[id] || g_WpLad[id] >= 0)
 		return
 	new Float:pt[3], Float:bestPt[3], best = w
 	new last = w + 5 < n ? w + 5 : n
@@ -1167,8 +1423,172 @@ bool:on_route(id, const Float:org[3], const Float:pt[3], from, to)
 // Driving: every frame, after the bot's own movement
 // ===========================================================================
 
+// A route's ladder leads up when the floor it's going to is in its upper half
+bool:ladder_up(lad, Float:floorB)
+{
+	return floorB > (g_LadTop[lad] + g_LadBot[lad]) * 0.5
+}
+
+// (botnav_debug 2: a bot by a ladder of its route, every frame - and which face of the ladder the game's
+// ladder movement goes by: a point trace from the bot to the ladder's middle, as PM_LadderMove does)
+ladder_frame_log(id, lad, const Float:o[3], const Float:vel[3], bool:fly, bool:ground, Float:floorB)
+{
+	new Float:c[3], Float:n[3], Float:frac, Float:mn[3], Float:mx[3]
+	pev(g_LadEnt[lad], pev_absmin, mn)
+	pev(g_LadEnt[lad], pev_absmax, mx)
+	c[0] = (mn[0] + mx[0]) * 0.5
+	c[1] = (mn[1] + mx[1]) * 0.5
+	c[2] = (mn[2] + mx[2]) * 0.5
+	new tr = create_tr2()
+	engfunc(EngFunc_TraceModel, o, c, HULL_POINT, g_LadEnt[lad], tr)
+	get_tr2(tr, TR_flFraction, frac)
+	get_tr2(tr, TR_vecPlaneNormal, n)
+	free_tr2(tr)
+	new Float:a[3]
+	pev(id, pev_v_angle, a)
+	log_amx("Bot navigation: %d frame by ladder %d (top %.0f, out %.0f %.0f): at %.1f %.1f %.1f vel %.0f %.0f %.0f fly %d ground %d to floor %.0f, view %.0f %.0f, trace %.2f normal %.1f %.1f %.1f",
+		id, lad, g_LadTop[lad], g_LadNX[lad], g_LadNY[lad], o[0], o[1], o[2], vel[0], vel[1], vel[2], fly, ground, floorB, a[0], a[1], frac, n[0], n[1], n[2])
+}
+
+// Getting onto a ladder from above, its top level with the floor it's at (a roof's edge, the ladder on the wall
+// under it). A ladder is a unit thick against its wall, and a player is on it only while their box touches it:
+// stepping off the edge they're on it for the first unit out and no further - at a walk, or at an angle, a bot
+// was past it before it began to drop, and fell (most of the falls to death once routes went down ladders on
+// hns_floppytown). So: to a spot just in from the edge square behind its middle, slowly out over the edge, and
+// once its feet are off the roof back against the wall while it drops - the ladder catches it there, as it
+// does a player who walks off backwards hugging the wall. true: it steered the bot
+bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
+{
+	if (pev(id, pev_movetype) == MOVETYPE_FLY)
+		return false
+	new Float:nx = g_LadNX[lad], Float:ny = g_LadNY[lad]
+	new Float:rx = o[0] - g_LadX[lad], Float:ry = o[1] - g_LadY[lad]
+	new Float:along = rx * nx + ry * ny                  // out from the wall (over the drop: > 0)
+	new Float:side = ry * nx - rx * ny                   // along the wall, off its middle
+	new Float:feet = o[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+	if (feet < g_LadTop[lad] - 80.0)
+		return false                                     // well below its top: not mounting it from above
+	new Float:sv = floatclamp(-side * 8.0, -90.0, 90.0)  // (back to its middle along the wall)
+	if (!(pev(id, pev_flags) & FL_ONGROUND))
+	{
+		if (along < -40.0 || along > 48.0 || floatabs(side) > 40.0)
+			return false
+		// off the edge: back to the wall, over the ladder
+		vel[0] = -nx * 80.0 - ny * sv
+		vel[1] = -ny * 80.0 + nx * sv
+		set_pev(id, pev_velocity, vel)
+		g_ProgressAt[id] = get_gametime()
+		return true
+	}
+	// (the route's steering, round any notch in the roof's edge, brings it to just behind the ladder's middle -
+	// its waypoint; from within 24 of that: lined up square behind it, then slowly out over the edge)
+	if (!g_Mounting[id] && (floatabs(side) > 24.0 || along < -44.0 || along > 4.0))
+		return false
+	g_Mounting[id] = true
+	if (floatabs(side) > 24.0 || along < -60.0)
+	{
+		g_Mounting[id] = false                           // (pushed off the line: back to the waypoint)
+		return false
+	}
+	new Float:ov
+	if (floatabs(side) <= 4.0 && along >= -26.0)
+		ov = 40.0                                        // lined up: slowly out over the edge
+	else
+		ov = floatclamp((-20.0 - along) * 5.0, -150.0, 150.0)   // to 20 in from the edge, behind its middle
+	if (floatabs(side) > 4.0)
+		sv = floatclamp(-side * 5.0, -150.0, 150.0)
+	vel[0] = nx * ov - ny * sv
+	vel[1] = ny * ov + nx * sv
+	set_pev(id, pev_velocity, vel)
+	g_ProgressAt[id] = get_gametime()
+	return true
+}
+
+// A ladder of its route the bot isn't getting up or down: at it 5 s and never on it, on it with no height
+// gained (or lost, going down) in 2.5 s, or 25 s since it set off for it
+bool:ladder_stalled(id, const Float:org[3], Float:now)
+{
+	new lad = g_WpLad[id]
+	if (pev(id, pev_movetype) == MOVETYPE_FLY)
+	{
+		if (g_LadZAt[id] <= 0.0 || floatabs(org[2] - g_LadZ[id]) > 24.0)
+		{
+			g_LadZ[id] = org[2]
+			g_LadZAt[id] = now
+		}
+		return now - g_LadZAt[id] > 2.5
+	}
+	g_LadZAt[id] = 0.0
+	if (g_LadNearAt[id] <= 0.0 && dist2d(org, g_Wp[id]) < 64.0)
+		g_LadNearAt[id] = now
+	if (g_LadNearAt[id] > 0.0 && now - g_LadNearAt[id] > 5.0)
+		return true
+	return now - g_WpAt[id] > 25.0 + (g_LadCost[lad] - 50.0) / 1.5 / 100.0
+}
+
+// (botnav_debug: a fall that hurts - from where, to where, what was driving the bot. Landing more than 200
+// below where it last stood; a ladder on the way down doesn't count)
+fall_watch(id)
+{
+	new Float:o[3]
+	pev(id, pev_origin, o)
+	if (!is_user_alive(id))
+	{
+		// (killed by the landing: the damage comes in the same frame)
+		if (g_FallAir[id] && g_FallFrom[id][2] - o[2] > 200.0 && dist2d(g_FallFrom[id], o) < 600.0)
+			log_amx("Bot navigation: FALL %d (team %d) %.0f down from %.0f %.0f %.0f to %.0f %.0f %.0f: botnav %d%s, ladder waypoint %d, ladder before %d, DEAD",
+				id, get_user_team(id), g_FallFrom[id][2] - o[2], g_FallFrom[id][0], g_FallFrom[id][1], g_FallFrom[id][2],
+				o[0], o[1], o[2], g_FallSt[id], g_FallRel[id] ? " released to its brain" : "", g_FallWpLad[id], g_FallLad[id])
+		g_FallAir[id] = false
+		return
+	}
+	new mt = pev(id, pev_movetype)
+	if (mt == MOVETYPE_FLY)
+	{
+		g_FallLad[id] = true
+		g_FallFrom[id] = o
+		g_FallSt[id] = g_State[id]
+		g_FallRel[id] = g_Released[id]
+		g_FallWpLad[id] = g_WpLad[id]
+		g_FlyNow[id] = true
+		return
+	}
+	if (g_FlyNow[id])
+	{
+		// (off a ladder: how - what it was doing, the last command)
+		g_FlyNow[id] = false
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		log_amx("Bot navigation: %d left a ladder at %.0f %.0f %.0f vel %.0f %.0f %.0f ground %d: botnav %d%s, ladder waypoint %d (top %.0f foot %.0f), cmd buttons %d fwd %.0f side %.0f view %.0f %.0f",
+			id, o[0], o[1], o[2], v[0], v[1], v[2], (pev(id, pev_flags) & FL_ONGROUND) != 0, g_State[id], g_Released[id] ? " released" : "", g_WpLad[id],
+			g_WpLad[id] >= 0 ? g_LadTop[g_WpLad[id]] : 0.0, g_WpLad[id] >= 0 ? g_LadBot[g_WpLad[id]] : 0.0, g_CmdBtn[id], g_CmdFwd[id], g_CmdSide[id], g_CmdAng[id][0], g_CmdAng[id][1])
+	}
+	if (pev(id, pev_flags) & FL_ONGROUND)
+	{
+		// (a long way sideways too: put back at its spawn by a new round, not a fall)
+		if (g_FallAir[id] && g_FallFrom[id][2] - o[2] > 200.0 && dist2d(g_FallFrom[id], o) < 600.0)
+		{
+			new name[32]
+			get_user_name(id, name, charsmax(name))
+			log_amx("Bot navigation: FALL %d (%s, team %d%s) %.0f down from %.0f %.0f %.0f to %.0f %.0f %.0f: botnav %d%s, ladder waypoint %d, ladder before %d, hp %d",
+				id, name, get_user_team(id), is_user_bot(id) ? "" : ", a person", g_FallFrom[id][2] - o[2], g_FallFrom[id][0], g_FallFrom[id][1], g_FallFrom[id][2],
+				o[0], o[1], o[2], g_FallSt[id], g_FallRel[id] ? " released to its brain" : "", g_FallWpLad[id], g_FallLad[id], get_user_health(id))
+		}
+		g_FallAir[id] = false
+		g_FallLad[id] = false
+		g_FallFrom[id] = o
+		g_FallSt[id] = g_State[id]
+		g_FallRel[id] = g_Released[id]
+		g_FallWpLad[id] = g_WpLad[id]
+		return
+	}
+	g_FallAir[id] = true
+}
+
 public fw_postthink(id)
 {
+	if (g_pDebug && get_pcvar_num(g_pDebug))
+		fall_watch(id)
 	new st = g_State[id]
 	if (st != BN_MOVING && st != BN_HOLD)
 		return FMRES_IGNORED
@@ -1187,6 +1607,64 @@ public fw_postthink(id)
 		return FMRES_IGNORED
 	}
 
+	// a route's ladder: up or down it to the floor of the area at its other end, then off onto that area. On it the
+	// command moves the bot (fw_cmdstart); here, getting on at its top, and off at its top
+	if (!g_Released[id] && g_WpLad[id] >= 0 && g_W[id] < g_PathLen[id])
+	{
+		new lad = g_WpLad[id], b = g_Path[id][g_W[id]]
+		new Float:o[3]
+		pev(id, pev_origin, o)
+		new bool:fly = pev(id, pev_movetype) == MOVETYPE_FLY, bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
+		new Float:floorB = ladder_floor(lad, b), Float:feet = o[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+		new bool:up = ladder_up(lad, area_z(b, g_ACx[b], g_ACy[b]))
+		if (g_pDebug && get_pcvar_num(g_pDebug) >= 2)
+			ladder_frame_log(id, lad, o, vel, fly, ground, floorB)
+		if (g_WasFly[id] && !fly && !ground && g_pDebug && get_pcvar_num(g_pDebug))
+			log_amx("Bot navigation: %d off ladder %d at feet %.0f, the far floor %.0f, %.0f off its middle", id, lad, feet, floorB,
+				floatsqroot((g_LadX[lad] - o[0]) * (g_LadX[lad] - o[0]) + (g_LadY[lad] - o[1]) * (g_LadY[lad] - o[1])))
+		g_WasFly[id] = fly
+		// (standing on the floor at its other end - in that area, or level with it by the ladder (a top whose area
+		// is some way off): on along the route. Not while still in the air: a bot off the top of a ladder moved on
+		// to its next crossing in mid-air, drifted back off the edge and fell the whole way)
+		if (ground && (in_area(b, o) || (floatabs(feet - floorB) < 40.0 && dist2d(o, g_Wp[id]) < 120.0)))
+		{
+			if (g_pDebug && get_pcvar_num(g_pDebug))
+				log_amx("Bot navigation: %d took ladder %d (%.0f %.0f) %s to the floor at %.0f", id, lad, g_LadX[lad], g_LadY[lad], up ? "up" : "down", feet)
+			set_waypoint(id, g_W[id] + 1, o)
+			return FMRES_IGNORED
+		}
+		if (fly)
+		{
+			g_ProgressAt[id] = get_gametime()
+			return FMRES_IGNORED                     // on it: the command climbs (fw_cmdstart)
+		}
+		new Float:nx = g_LadNX[lad], Float:ny = g_LadNY[lad]
+		new Float:rx = o[0] - g_LadX[lad], Float:ry = o[1] - g_LadY[lad]
+		new Float:along = rx * nx + ry * ny, Float:side = ry * nx - rx * ny
+		// just off its top going up, in the air: on over the edge onto the floor up there (the ladder pushed it up
+		// past the edge, nothing carries it forward)
+		if (up && !ground && feet > floorB - 40.0 && along > -40.0 && along < 60.0 && floatabs(side) < 48.0)
+		{
+			vel[0] = -nx * 200.0
+			vel[1] = -ny * 200.0
+			set_pev(id, pev_velocity, vel)
+			g_ProgressAt[id] = get_gametime()
+			return FMRES_IGNORED
+		}
+		// at its top going down: onto it from the roof above
+		if (!up && mount_down(id, lad, o, vel))
+			return FMRES_IGNORED
+		// at its foot going up, in front of its middle: straight in, onto it
+		if (up && ground && along > -8.0 && along < 40.0 && floatabs(side) < 14.0 && feet < g_LadBot[lad] + 60.0)
+		{
+			new Float:sv = floatclamp(-side * 8.0, -100.0, 100.0)
+			vel[0] = -nx * 150.0 - ny * sv
+			vel[1] = -ny * 150.0 + nx * sv
+			set_pev(id, pev_velocity, vel)
+			g_ProgressAt[id] = get_gametime()
+			return FMRES_IGNORED
+		}
+	}
 	if (g_Released[id] || pev(id, pev_movetype) == MOVETYPE_FLY)
 		return FMRES_IGNORED                         // fighting, or on a ladder: the brain drives
 	new Float:speed
@@ -1218,7 +1696,7 @@ public fw_postthink(id)
 				break
 			}
 		}
-		if (g_W[id] == w && dist2d(org, g_Wp[id]) < 16.0)
+		if (g_W[id] == w && g_WpLad[id] < 0 && dist2d(org, g_Wp[id]) < 16.0)
 		{
 			set_waypoint(id, w + 1, org)
 			g_Stuck[id] = 0
@@ -1276,12 +1754,37 @@ public fw_postthink(id)
 		wy = -diry * 180.0
 	}
 
+	// (routes that may climb - roofs and ledges, Hide and Seek and Jailbreak: no stepping off an edge with
+	// nothing within 250 below - a sidestep or a hop to get unstuck, or a step past a roof's edge, dropped bots
+	// to their death; several a round on hns_floppytown once they got up on the roofs. On the way to a ladder
+	// down from a roof too - the line to it cut over the roof's edge, and hiders fell 250 a round; the last bit,
+	// onto the ladder itself, is mount_down's)
+	// (and no jump there either: a hop up onto a sloped lip at a platform's edge took seekers on hns_2k12 straight over
+	// it, 550 down - 15 of 23 falls to death in a seekers' plan arm, all at one edge)
+	new bool:guarded
+	if ((g_Flags[id] & BN_LADDERS) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]])
+		&& ledge_ahead(id, org, wx, wy))
+	{
+		guarded = true
+		new Float:wl = floatsqroot(wx * wx + wy * wy)
+		// (along the edge toward the aim, if that's floor; else stop)
+		wx = 0.0
+		wy = 0.0
+		g_StrafeUntil[id] = 0.0
+		g_BackUntil[id] = 0.0
+		g_ForceJump[id] = false
+		g_RunJump[id] = false
+		if (wl > 1.0 && !ledge_ahead(id, org, dirx * want, 0.0))
+			wx = dirx * want * 0.6
+		else if (wl > 1.0 && !ledge_ahead(id, org, 0.0, diry * want))
+			wy = diry * want * 0.6
+	}
 	if (pev(id, pev_flags) & FL_ONGROUND)
 	{
 		vel[0] = wx
 		vel[1] = wy
 		new bool:runup = g_RunJump[id] && now >= g_BackUntil[id] && len < 56.0
-		if (now >= g_NextJump[id] && now >= g_BackUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
+		if (!guarded && now >= g_NextJump[id] && now >= g_BackUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
 		{
 			vel[2] = runup ? 345.0 : (g_ForceJump[id] ? 270.0 : g_WpJumpV[id])
 			g_ForceJump[id] = false
@@ -1303,13 +1806,22 @@ public fw_postthink(id)
 	}
 	set_pev(id, pev_velocity, vel)
 
-	// turn the view toward where we run, a few degrees per frame
+	// turn the view toward where we run, a few degrees per frame (or toward the place it was told to
+	// look at, a little quicker: checking a corner as it goes)
 	new Float:va[3]
 	pev(id, pev_v_angle, va)
-	new Float:diff = floatatan2(dy, dx, degrees) - va[1]
+	new Float:wantYaw = floatatan2(dy, dx, degrees), Float:turn = 6.0
+	if (get_gametime() < g_LookUntil[id])
+	{
+		new Float:eye[3]
+		pev(id, pev_origin, eye)
+		wantYaw = floatatan2(g_LookAt[id][1] - eye[1], g_LookAt[id][0] - eye[0], degrees)
+		turn = 9.0
+	}
+	new Float:diff = wantYaw - va[1]
 	while (diff > 180.0) diff -= 360.0
 	while (diff < -180.0) diff += 360.0
-	va[1] += floatclamp(diff, -6.0, 6.0)
+	va[1] += floatclamp(diff, -turn, turn)
 	set_pev(id, pev_v_angle, va)
 	return FMRES_IGNORED
 }
@@ -1323,6 +1835,66 @@ public fw_cmdstart(id, uc, seed)
 		new buttons = get_uc(uc, UC_Buttons) & ~IN_JUMP     // keep still means no hopping either
 		set_uc(uc, UC_Buttons, g_HoldDuck[id] ? (buttons | IN_DUCK) : buttons)
 	}
+	else if (g_State[id] == BN_MOVING && !g_Released[id] && g_WpLad[id] >= 0 && g_W[id] < g_PathLen[id] && is_user_alive(id))
+	{
+		// a route's ladder. What moves a player on a ladder is the command - the game redoes the speed from the
+		// buttons every frame, so the velocity the steering set did nothing there: climbing routes were re-planned
+		// at the foot over and over. Pushing into a ladder climbs it, pushing away from it goes down it, and a
+		// jump throws a player off. So: square to the ladder (its wall's normal, not toward some area's middle -
+		// a ladder is 32 wide), forward held, up facing the wall, down facing out
+		new lad = g_WpLad[id], b = g_Path[id][g_W[id]]
+		new Float:o[3]
+		pev(id, pev_origin, o)
+		new Float:floorB = ladder_floor(lad, b), Float:feet = o[2] - 36.0
+		new bool:onLad = pev(id, pev_movetype) == MOVETYPE_FLY, bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
+		new Float:tx = g_LadX[lad] - o[0], Float:ty = g_LadY[lad] - o[1]
+		new bool:up = ladder_up(lad, area_z(b, g_ACx[b], g_ACy[b]))
+		new Float:outYaw = floatatan2(g_LadNY[lad], g_LadNX[lad], degrees), Float:inYaw = floatatan2(-g_LadNY[lad], -g_LadNX[lad], degrees)
+		// (just off its top going up, in the air: still forward, over the edge)
+		new bool:overTop = up && !onLad && !ground && feet > floorB - 40.0
+		if (onLad || overTop || floatsqroot(tx * tx + ty * ty) < 64.0)
+		{
+			new Float:ang[3], Float:fwd = 250.0
+			if (up)
+			{
+				// into it: the last bit level, onto the floor up there; below that looking up
+				ang[1] = inYaw
+				ang[0] = (onLad && feet < floorB - 20.0) || (!onLad && !overTop) ? -60.0 : 0.0
+			}
+			else
+			{
+				// facing out, looking down: forward is down it. Off it at the foot the same way - pushing away
+				// from a ladder with the floor under you steps you off it
+				ang[1] = outYaw
+				ang[0] = 30.0
+				// (not on it yet, at its top: no keys - the steering (mount_down) steps it off the edge onto it,
+				// and forward held in the air carried a bot out past it)
+				if (!onLad)
+					fwd = 0.0
+			}
+			set_uc(uc, UC_ViewAngles, ang)
+			set_uc(uc, UC_ForwardMove, fwd)
+			set_uc(uc, UC_SideMove, 0.0)
+			set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK))
+			set_pev(id, pev_v_angle, ang)
+			set_pev(id, pev_angles, ang)
+		}
+	}
+	else if (g_State[id] == BN_MOVING && !g_Released[id] && is_user_alive(id) && pev(id, pev_movetype) == MOVETYPE_FLY && (g_StrayLad[id] = ladder_at_bot(id)) >= 0)
+	{
+		// on a ladder its route doesn't take (brushed against on its way past): down it and off, facing out -
+		// the bot's own keys there strafed it off halfway up, and it fell
+		new lad = g_StrayLad[id]
+		new Float:ang[3]
+		ang[1] = floatatan2(g_LadNY[lad], g_LadNX[lad], degrees)
+		ang[0] = 30.0
+		set_uc(uc, UC_ViewAngles, ang)
+		set_uc(uc, UC_ForwardMove, 250.0)
+		set_uc(uc, UC_SideMove, 0.0)
+		set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK))
+		set_pev(id, pev_v_angle, ang)
+		set_pev(id, pev_angles, ang)
+	}
 	else if (g_State[id] == BN_MOVING && !g_Released[id])
 	{
 		// crouch areas, and crouch-jumps: in the air after one of our jumps the bot ducks,
@@ -1331,6 +1903,13 @@ public fw_cmdstart(id, uc, seed)
 		new bool:airjump = now < g_JumpUntil[id] && (now > g_TakeOff[id] + 0.05 || !(pev(id, pev_flags) & FL_ONGROUND))
 		if (g_WpDuck[id] || airjump)
 			set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
+	}
+	if (g_pDebug && get_pcvar_num(g_pDebug))
+	{
+		g_CmdBtn[id] = get_uc(uc, UC_Buttons)
+		get_uc(uc, UC_ForwardMove, g_CmdFwd[id])
+		get_uc(uc, UC_SideMove, g_CmdSide[id])
+		get_uc(uc, UC_ViewAngles, g_CmdAng[id])
 	}
 	return FMRES_IGNORED
 }
@@ -1371,7 +1950,33 @@ public task_tick()
 		if (!is_user_alive(id))
 		{
 			g_State[id] = BN_IDLE
+			g_NextCmd[id] = 0
 			continue
+		}
+		// (asked while it climbed: now it's off the ladder and on its feet)
+		if (g_NextCmd[id] && pev(id, pev_movetype) != MOVETYPE_FLY && (pev(id, pev_flags) & FL_ONGROUND))
+		{
+			new cmd = g_NextCmd[id]
+			g_NextCmd[id] = 0
+			g_Released[id] = false
+			if (cmd == 1)
+			{
+				g_Goal[id] = g_NextGoal[id]
+				g_Flags[id] = g_NextFlags[id]
+				g_State[id] = st = BN_PENDING
+				g_WaitUntil[id] = 0.0
+				g_Stuck[id] = 0
+			}
+			else if (cmd == 2)
+			{
+				g_State[id] = BN_IDLE
+				continue
+			}
+			else
+			{
+				g_State[id] = st = BN_HOLD
+				g_HoldDuck[id] = cmd == 4
+			}
 		}
 		if (st == BN_PENDING)
 		{
@@ -1387,8 +1992,12 @@ public task_tick()
 
 		if (g_FightRadius[id] > 0.0)
 		{
-			if (enemy_in_sight(id, g_FightRadius[id]))
+			// (not on a ladder of its route, nor stepping onto one: its brain took the bot mid-climb and it fell -
+			// the climb is finished first)
+			if (enemy_in_sight(id, g_FightRadius[id]) && !(g_WpLad[id] >= 0 && (pev(id, pev_movetype) == MOVETYPE_FLY || g_LadNearAt[id] > 0.0)))
 			{
+				if (!g_Released[id] && g_pDebug && get_pcvar_num(g_pDebug))
+					log_amx("Bot navigation: %d handed to its brain: an enemy in sight", id)
 				g_Released[id] = true
 				g_ReleaseUntil[id] = now + 2.0
 			}
@@ -1415,7 +2024,10 @@ public task_tick()
 		// current crossing for 0.6 s
 		new w = g_W[id], n = g_PathLen[id]
 		new here = g_Path[id][w - 1], next = g_Path[id][w < n ? w : n - 1]
-		if ((pev(id, pev_flags) & FL_ONGROUND) && !in_area(here, org) && !in_area(next, org))
+		// (at a ladder of its route the bot is often in neither area - the ladder's foot is beside the first,
+		// its top far above: that's not off the route)
+		if ((pev(id, pev_flags) & FL_ONGROUND) && !in_area(here, org) && !in_area(next, org)
+			&& !(g_WpLad[id] >= 0 && dist2d(org, g_Wp[id]) < 160.0))
 		{
 			if (++g_OffTicks[id] >= 6)
 			{
@@ -1428,6 +2040,21 @@ public task_tick()
 		else
 			g_OffTicks[id] = 0
 
+		// (a ladder it's been at for far longer than a climb takes - hanging at the top, or never on it: that
+		// ladder counts against it, for every bot, and a new route)
+		if (g_WpLad[id] >= 0 && ladder_stalled(id, org, now))
+		{
+			new lad = g_WpLad[id]
+			if (++g_LadFail[lad] == BROKEN_FAILS)
+				log_amx("Bot navigation: bots can't get up or down the ladder at %.0f %.0f - going round it", g_LadX[lad], g_LadY[lad])
+			if (g_pDebug && get_pcvar_num(g_pDebug))
+				log_amx("Bot navigation: %d gave up on ladder %d (%.0f %.0f): feet %.0f, %.0f off its middle, on it %d", id, lad, g_LadX[lad], g_LadY[lad],
+					org[2] - 36.0, dist2d(org, g_Wp[id]), pev(id, pev_movetype) == MOVETYPE_FLY)
+			g_Stuck[id] = 0
+			g_State[id] = BN_PENDING
+			g_WaitUntil[id] = 0.0
+			continue
+		}
 		look_ahead(id, org)
 		new Float:d = dist2d(org, g_Wp[id])
 		if (d < g_Best[id] - 8.0)
@@ -1441,6 +2068,13 @@ public task_tick()
 
 		g_ProgressAt[id] = now
 		g_Best[id] = d
+		// (botnav_debug 1: where a route that climbs stalls)
+		if (g_WpLad[id] >= 0 && g_pDebug && get_pcvar_num(g_pDebug))
+		{
+			new lad = g_WpLad[id], b = g_Path[id][w < n ? w : n - 1]
+			log_amx("Bot navigation: %d stalled on its way up/down ladder %d (%.0f %.0f): %.0f off its middle, feet %.0f, the far floor %.0f, on it %d, stuck %d",
+				id, lad, g_LadX[lad], g_LadY[lad], d, org[2] - 36.0, area_z(b, g_ACx[b], g_ACy[b]), pev(id, pev_movetype) == MOVETYPE_FLY, g_Stuck[id] + 1)
+		}
 		switch (++g_Stuck[id])
 		{
 			case 1, 3:
@@ -1529,6 +2163,14 @@ public n_path_to(plugin, params)
 	new id = get_param(1)
 	if (!g_Loaded || !valid_bot(id))
 		return 0
+	if (mid_climb(id))
+	{
+		get_array_f(2, g_NextGoal[id], 3)
+		g_NextFlags[id] = params >= 3 ? get_param(3) : 0
+		g_NextCmd[id] = 1
+		return 1
+	}
+	g_NextCmd[id] = 0
 	get_array_f(2, g_Goal[id], 3)
 	g_Flags[id] = params >= 3 ? get_param(3) : 0
 	g_State[id] = BN_PENDING
@@ -1548,7 +2190,7 @@ public n_route(plugin, params)
 	new Float:a[3], Float:b[3], Float:out[64 * 3]
 	get_array_f(1, a, 3)
 	get_array_f(2, b, 3)
-	new n = route(a, b, out, clamp(get_param(4), 1, 64))
+	new n = route(a, b, out, clamp(get_param(4), 1, 64), params >= 5 && (get_param(5) & 1) != 0, params >= 5 && (get_param(5) & 2) != 0)
 	if (n)
 		set_array_f(3, out, n * 3)
 	return n
@@ -1557,7 +2199,7 @@ public n_route(plugin, params)
 public botnav_route_cf(Float:a[3], Float:b[3], Float:out[], maxpts)
 	return route(a, b, out, clamp(maxpts, 1, 64))
 
-route(const Float:a[3], const Float:b[3], Float:out[], maxp)
+route(const Float:a[3], const Float:b[3], Float:out[], maxp, bool:ladders = false, bool:hurry = false)
 {
 	if (!g_Loaded)
 		return 0
@@ -1570,7 +2212,11 @@ route(const Float:a[3], const Float:b[3], Float:out[], maxp)
 	if (s < 0 || g < 0)
 		return 0
 	new bool:reached
+	g_UseLad = ladders && g_LadN > 0
+	g_Hurry = hurry
 	new last = astar(s, g, reached)
+	g_UseLad = false
+	g_Hurry = false
 	if (!reached)
 		return 0
 	new n
@@ -1582,6 +2228,18 @@ route(const Float:a[3], const Float:b[3], Float:out[], maxp)
 	cur = a
 	for (new i = n - 1; i > 0 && m < 256; i--)
 	{
+		new lad = ladders ? ladder_between(g_Tmp[i], g_Tmp[i - 1]) : -1
+		if (lad >= 0 && m < 255)
+		{
+			// (up or down a ladder: its foot and its top)
+			cr[m][0] = cr[m + 1][0] = g_LadX[lad]
+			cr[m][1] = cr[m + 1][1] = g_LadY[lad]
+			cr[m][2] = area_z(g_Tmp[i], g_LadX[lad], g_LadY[lad])
+			cr[m + 1][2] = area_z(g_Tmp[i - 1], g_LadX[lad], g_LadY[lad])
+			m += 2
+			cur = cr[m - 1]
+			continue
+		}
 		portal(g_Tmp[i], g_Tmp[i - 1], cur, cr[m])
 		cur = cr[m]
 		m++
@@ -1632,10 +2290,51 @@ public n_stop(plugin, params)
 	new id = get_param(1)
 	if (1 <= id <= 32)
 	{
+		if (mid_climb(id))
+		{
+			g_NextCmd[id] = 2
+			return 1
+		}
+		g_NextCmd[id] = 0
 		g_State[id] = BN_IDLE
 		g_Released[id] = false
 	}
 	return 1
+}
+
+// On a ladder of its route, climbing - or just off its top in the air, or stepping off a roof's edge onto it:
+// what a mode asks now waits till it's on its feet off the ladder (a bot re-routed just off a ladder's top lost
+// the push over the edge and fell back down the outside)
+bool:mid_climb(id)
+{
+	if (g_State[id] != BN_MOVING || g_WpLad[id] < 0 || g_W[id] >= g_PathLen[id] || !is_user_alive(id))
+		return false
+	return pev(id, pev_movetype) == MOVETYPE_FLY || !(pev(id, pev_flags) & FL_ONGROUND) || g_Mounting[id]
+}
+
+ladder_at_bot(id)
+{
+	new Float:o[3]
+	pev(id, pev_origin, o)
+	return ladder_at(o)
+}
+
+// The ladder link whose ladder the bot is on (its middle within 48 sideways): -1 none
+ladder_at(const Float:o[3])
+{
+	new best = -1, Float:bestD = 48.0
+	for (new l = 0; l < g_LadN; l++)
+	{
+		if (o[2] < g_LadBot[l] - 40.0 || o[2] > g_LadTop[l] + 80.0)
+			continue
+		new Float:dx = o[0] - g_LadX[l], Float:dy = o[1] - g_LadY[l], Float:d = floatsqroot(dx * dx + dy * dy)
+		if (d < bestD)
+		{
+			bestD = d
+			best = l
+		}
+	}
+	return best
 }
 
 public n_hold(plugin, params)
@@ -1643,6 +2342,12 @@ public n_hold(plugin, params)
 	new id = get_param(1)
 	if (!valid_bot(id))
 		return 0
+	if (mid_climb(id))
+	{
+		g_NextCmd[id] = (params >= 2 ? get_param(2) != 0 : true) ? 4 : 3
+		return 1
+	}
+	g_NextCmd[id] = 0
 	g_State[id] = BN_HOLD
 	g_HoldDuck[id] = params >= 2 ? get_param(2) != 0 : true
 	return 1
@@ -1652,6 +2357,18 @@ public n_status(plugin, params)
 {
 	new id = get_param(1)
 	return (1 <= id <= 32) ? g_State[id] : BN_IDLE
+}
+
+// botnav_look(id, Float:pos[3], Float:secs): its eyes on a place for a while as it moves (0 s: on its way again)
+public n_look(plugin, params)
+{
+	new id = get_param(1)
+	if (1 <= id <= 32)
+	{
+		get_array_f(2, g_LookAt[id], 3)
+		g_LookUntil[id] = get_gametime() + get_param_f(3)
+	}
+	return 1
 }
 
 public n_set_speed(plugin, params)
@@ -1827,6 +2544,34 @@ public cmd_info()
 		server_print("  %-20s %-8s waypoint %d/%d stuck %d%s%s", name, NAMES[g_State[id]], g_W[id], g_PathLen[id],
 			g_Stuck[id], g_Released[id] ? " (fighting)" : "", g_Partial[id] ? " (partial route)" : "")
 	}
+	return PLUGIN_HANDLED
+}
+
+// botnav_send <player #> <x> <y> <z> [flags, 2 = ladders]: a test - sends one bot somewhere, as a mode would
+// (botnav_debug 1 logs its route and each ladder on it, 2 every frame by a ladder too)
+public cmd_send()
+{
+	new arg[16], Float:to[3]
+	read_argv(1, arg, charsmax(arg))
+	new id = str_to_num(arg)
+	for (new i = 0; i < 3; i++)
+	{
+		read_argv(2 + i, arg, charsmax(arg))
+		to[i] = str_to_float(arg)
+	}
+	read_argv(5, arg, charsmax(arg))
+	if (!g_Loaded || !valid_bot(id) || !is_user_alive(id))
+	{
+		log_amx("botnav_send: %d isn't a living bot, or no mesh", id)
+		return PLUGIN_HANDLED
+	}
+	g_Goal[id] = to
+	g_Flags[id] = arg[0] ? str_to_num(arg) : BN_LADDERS
+	g_State[id] = BN_PENDING
+	g_WaitUntil[id] = 0.0
+	g_Released[id] = false
+	g_Stuck[id] = 0
+	log_amx("botnav_send %d to %.0f %.0f %.0f flags %d", id, to[0], to[1], to[2], g_Flags[id])
 	return PLUGIN_HANDLED
 }
 
