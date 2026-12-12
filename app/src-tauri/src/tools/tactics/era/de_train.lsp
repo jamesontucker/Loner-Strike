@@ -72,7 +72,6 @@ book ct gun name=wNv 3-2
 book ct gun name=3D deagle save outer stack
 book ct gun name=Team9 alley, two lower inner
 book ct gun name=Demo 3-0-2
-book ct gun name=Demo 3-0-2
 book ct gun name=Demo 3-1-1
 plan t when=pistol often=often src=CSS era=all conf=well id=train-t1 name=Pistol fake inside, out ladder
 group 2 for=bomb name=Bomb mid
@@ -651,7 +650,7 @@ stop 1750 -1400 -324
 stop 1600 -850 -324
 stop 1300 -160 -224 do=hold on=contact
 post 1300 -160 -224
-plan ct src=CSS era=all conf=well id=train-ct-cssC name=CSS setup C
+plan ct src=CSS era=all conf=well id=train-ct-cssC often=rarely name=CSS setup C
 group 2 for=anchor name=B
 stop 1750 -1400 -324
 stop 1300 -925 -324
@@ -737,7 +736,7 @@ stop 1300 -925 -324
 stop 260 -1280 -360
 stop 200 -1750 -106 do=hold on=contact
 post 1300 -925 -324
-plan ct src=VP era=2007 conf=well id=train-ct-vpv1 name=VP variant 1
+plan ct src=VP era=2007 conf=well id=train-ct-vpv1 often=rarely name=VP variant 1
 group 1 name=Mid aggressive
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -768,7 +767,7 @@ stop 1750 -1400 -324
 stop 1600 -850 -324
 stop 1600 -250 -224 do=hold on=contact
 post 1300 -160 -224
-plan ct src=VP era=2007 conf=well id=train-ct-vpv2 name=VP variant 2
+plan ct src=VP era=2007 conf=well id=train-ct-vpv2 often=rarely name=VP variant 2
 group 1 name=Heaven
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -824,7 +823,7 @@ stop 1750 -1400 -324
 stop 1300 -925 -324
 stop 260 -1280 -360 do=hold on=contact throw=flash
 post 1300 -925 -324
-plan ct src=Pentagram era=2008 conf=well id=train-ct-pgs ref=GF-PFP-42240 name=Pentagram 4-1 outside
+plan ct src=Pentagram era=2008 conf=well id=train-ct-pgs ref=GF-PFP-42240 often=often name=Pentagram 4-1 outside
 group 1 for=awp gun=awp name=LUq: AWP alley
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -1407,7 +1406,7 @@ stop 1600 -850 -324
 stop 1600 -250 -224
 stop 1000 450 -224 do=hold on=contact
 post 1600 -250 -224
-plan ct src=SK era=2004 conf=well id=p5-train-skct ref=GF-5914 name=SK inner pair, bomb-train AWP
+plan ct src=SK era=2004 conf=well id=p5-train-skct ref=GF-5914 often=often name=SK inner pair, bomb-train AWP
 group 2 for=anchor name=Ahl Fisker: Z spot, back to the low ramp
 stop 1750 -1400 -324
 stop 1600 -850 -324 do=hold until=15 on=contact
@@ -1581,7 +1580,7 @@ stop 1300 -925 -324
 stop 260 -1280 -360
 stop 200 -1750 -106 do=hold on=contact
 post 1300 -925 -324
-plan ct src=wNv era=2006 conf=well id=p5-train-wnvct ref=GF-34888 name=wNv spawn 4-1
+plan ct src=wNv era=2006 conf=well id=p5-train-wnvct ref=GF-34888 often=often name=wNv spawn 4-1
 group 2 name=Best spawns: connector to the ladder
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -2239,7 +2238,7 @@ stop 1750 -1400 -324
 stop 1300 -925 -324
 stop 260 -1280 -360 do=hold on=contact
 post 1300 -925 -324
-plan ct src=Team9 era=2003 conf=well id=p4-mp-t9-train-ct ref=GF-5271 name=Team9 alley, two lower inner
+plan ct src=Team9 era=2003 conf=well id=p4-mp-t9-train-ct ref=GF-5271 often=often name=Team9 alley, two lower inner
 group 1 name=XeqtR: alley
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -2654,7 +2653,7 @@ stop 260 -1280 -360
 post 260 -1280 -360
 post 200 -1750 -106
 post -900 -1300 -144
-plan ct src=demos-2008 era=all conf=well id=demo-train-c1 name=Demo 3-0-2
+plan ct src=demos-2008 era=all conf=well id=demo-train-c1 often=rarely name=Demo 3-0-2
 group 1 name=Ivy exit
 stop 1750 -1400 -324
 stop 1600 -850 -324
@@ -2681,7 +2680,7 @@ stop 1750 -1400 -324
 stop 1300 -925 -324
 stop 200 -1750 -106 do=hold on=contact throw=flash
 post 200 -1750 -106
-plan ct src=demos-2008 era=all conf=well id=demo-train-c2 name=Demo 3-1-1
+plan ct src=demos-2008 era=all conf=well id=demo-train-c2 often=often name=Demo 3-1-1
 group 1 name=Ivy exit
 stop 1750 -1400 -324
 stop 1600 -850 -324
