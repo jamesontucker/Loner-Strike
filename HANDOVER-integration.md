@@ -425,7 +425,17 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   before voicefix). Lines like "[NS]clamp (mic sometimes) says 'mid lit' (pack heslow, 0.7 s), heard by 8", "'planted a'
   (pack planting)", "'wtf move dude' (pack what)": chat lines matched onto pack phrases (the near matches).
   **Co-op PASS with the plans fix (7659c4259):** 2-7, TEAMCHECK PASS, LO3 1/2/3, trail 3512, **picks 23 / bookPicks 23** (0 before:
-  the trail said noplan), **voices 8**. Inferno: person-inferno2.log.
+  the trail said noplan), **voices 8**. **de_inferno PASS** (person-inferno2.log): Quick play Locked In wrote inferno's era file and
+  picked from it (picks 1 / bookPicks 1, "mousesports pistol 4 halls"); scrim 5-6, TEAMCHECK PASS, LO3, trail 3239, picks 36 /
+  bookPicks 36, voices 10; match 0-7, TEAMCHECK PASS, LO3, trail 2499, picks 19 / bookPicks 19, voices 14.
+- **Final ZE comparison (ordfinal, ze_jurassicpark4, rotation held, gm_ze with humans out):**
+  - cut9, 20 rounds: **7 escapes / 13 zombie wins**; humans out at the end of the escapes 2, 7, 2, 1, 1, 2, 1: **1 round of 20 with
+    3+ humans out**; 237 suicides (the end's trigger_hurt), frames max 136 ms, 2 over 100 ms.
+  - cut10f, 9 clean rounds (07:21-08:55): **6 escapes / 3 zombie wins**; humans out 3, 6, 1, 2, 1, 1: **2 rounds of 9 with 3+ out**.
+  - **Mix-up:** the queued BR/HNS runner's waiter timed out (5.5 h) while ordfinal still ran and started it anyway: a second harness
+    switched the server to BR squads at 08:54:57. Both stopped; nothing after 08:54:57 counted. My waiters now only start on the
+    previous task's end, never on a time-out. Remainder: ordrest.cmd (ls-c10rest): ZE 11 more rounds on the final brain cut10h (its
+    ZE code is cut10f's) -> ord-ze-rest.log, then mbbr + hnsfin -> ord-mbbr.log (RESTEND).
 - **THE FINAL c10 BRAIN: ls-120cut10 7dc42f1f** = 4a7110f4 (crashfix) + **hnsledge-c10 c59b2041** (from ls-modeplans 6dd1b4dd, HNS
   only: the ledge guard refused walls, held roof-ladder descents, disagreed with the path on 40+ drops, read ladder feet as drops;
   HNS agent: stuck 117 -> 51 a run, kills 12, seeker falls 0.17 a round, seekers 45% on 2k12 / 58% floppytown with the books; it
