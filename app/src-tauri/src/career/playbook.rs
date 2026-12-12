@@ -603,7 +603,7 @@ const ERA_BOOKS: &[(&str, &str)] = &[
 /// The maps whose research books are proven not to make bots worse (A/B, each side's book against plain bots, 120
 /// rounds: tactics-research HANDOVER-playbook.md). The other maps' clans play the style's template playbook (what
 /// Career did before the research books) until their book passes; a map joins this list when it does.
-pub const PROVEN: &[&str] = &["de_dust2"];
+pub const PROVEN: &[&str] = &["de_dust2", "de_inferno"];
 
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
 /// (and `era-style`: the maps with no team sources get the era's common shapes, labeled so)
