@@ -123,7 +123,18 @@ pub fn hosting(id: &str, g: &Game) -> bool {
         // (the old way, for measuring: hosting only while it answers)
         return decide(id, online, || false) && online;
     }
-    decide(id, online, || if id == "local" { st["game_open"] == true } else { crate::servers::running(id) })
+    decide(id, online, || if id == "local" { st["game_open"] == true || test_open() } else { crate::servers::running(id) })
+}
+
+/// (the timeline test: its hidden server stands in for the game's program, which game_open looks for)
+#[cfg(test)]
+pub static TEST_OPEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+fn test_open() -> bool {
+    #[cfg(test)]
+    return TEST_OPEN.load(std::sync::atomic::Ordering::SeqCst);
+    #[allow(unreachable_code)]
+    false
 }
 
 /// The game answers now (rcon will be heard): the helpers tell it their addresses only then
@@ -265,6 +276,8 @@ mod timeline_dev {
         crate::botvoice::live::watch(st.clone());
         crate::playvoice::watch(st.clone());
         std::thread::sleep(Duration::from_secs(3));
+        // (while hlds runs it's "the game's program": a map change or a slow poll is a blip, as in the game)
+        super::TEST_OPEN.store(true, std::sync::atomic::Ordering::SeqCst);
         // "Host game": as app_api::launch, the start first, then the game
         let wall0 = std::time::SystemTime::now();
         super::starting("local");
@@ -300,6 +313,7 @@ mod timeline_dev {
             }
         }
         let tl = super::timeline();
+        super::TEST_OPEN.store(false, std::sync::atomic::Ordering::SeqCst);
         let _ = child.kill();
         let _ = child.wait();
         crate::smartchat::shutdown(&st);
