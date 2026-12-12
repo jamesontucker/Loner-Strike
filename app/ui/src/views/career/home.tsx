@@ -31,8 +31,9 @@ export function markSeen(career: string, tab: string) {
   }
 }
 
-/** Get ready's first step for a night: Scout them for a match, Plan & practice for the rest */
-export const readyStart = (n: Night): Tab => (n.kind === "match" || n.kind === "lan" ? "scouting" : "practice");
+/** Get ready's first step: tonight's lineup (careerux: a real step, then Scout them, Plan & practice, Play) */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const readyStart = (_n: Night): Tab => "lineup";
 
 const DONE = "ls.career.guide.done";
 const write = (key: string, v: string[]) => {
@@ -105,9 +106,9 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
   return (
     <section className="hm-guide" aria-label={t("guide.title")} data-guide-step={cur.id}>
       <div className="hm-guide-now">
-        <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })}</span>
-        <b>{t(`guide.steps.${cur.id}.title`)}</b>
-        <p>{here ? t(`guide.steps.${cur.id}.here`) : t(`guide.steps.${cur.id}.text`)}</p>
+        <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })} · {t(`guide.steps.${cur.id}.title`)}</span>
+        {/* (careerux: a clanmate walks you through it, in the clan's own voice) */}
+        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(`guide.steps.${cur.id}.here`, { name: waiter(view.career) || mate(view) }) : t(`guide.steps.${cur.id}.text`)}</p>
         <div className="hm-guide-row">
           {/* (Home: the Next up card carries the step's button, so the page has one) */}
           {here ? (
@@ -158,6 +159,16 @@ export function Help({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
 }
 
 /** What waits for you this week, at most a few lines, each with its one button. Nothing: no box. */
+/** the clanmate who walks you through your first week: the bot caller, else the clan's most
+ *  team-minded player */
+export function mate(view: View) {
+  const c = view.career;
+  const mine = c.players.filter((p) => p.clan === c.clan.id && p.id !== "you");
+  const caller = mine.find((p) => p.id === view.role?.caller);
+  const best = [...mine].sort((a, b) => b.stats.teamwork - a.stats.teamwork)[0];
+  return (caller ?? best)?.name ?? "";
+}
+
 /** who waits in the Locker room first ("Answer Ethan007") */
 export function waiter(c: View["career"]) {
   const e = (c.events ?? []).find((x) => x.answer == null);

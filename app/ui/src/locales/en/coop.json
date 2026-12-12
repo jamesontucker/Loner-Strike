@@ -79,7 +79,10 @@
     "reachable": "Reachable",
     "notReachable": "not reachable from here (a router may not loop back: ask a friend to try)",
     "none": "Add an address first.",
-    "ports": "Ports: co-op link TCP {{link}}, the night's game UDP {{game}}."
+    "ports": "Ports: co-op link TCP {{link}}, the night's game UDP {{game}}.",
+    "allGood": "Friends can reach you at {{address}}.",
+    "details": "Network details",
+    "help": "They can't reach you yet: how to fix it"
   },
   "set": {
     "title": "Co-op nights",
@@ -172,8 +175,8 @@
   "join": {
     "paste": "Join a friend's clan: paste their invite",
     "peek": "{{clan}}, {{host}}'s career ({{game}}).",
-    "name": "Your name for them",
-    "nameHint": "your Steam name",
+    "name": "Your name in their clan",
+    "nameHint": "from your Steam name",
     "btn": "Join the clan",
     "joining": "Joining…",
     "done": "You're in {{clan}}. Make your player next.",

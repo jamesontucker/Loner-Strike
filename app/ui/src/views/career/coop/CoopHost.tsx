@@ -56,6 +56,15 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
   const [invite, setInvite] = useState<string | null>(null);
   const [addr, setAddr] = useState<string | null>(null);
   const [checks, setChecks] = useState<{ address: string; ok: boolean }[] | null>(null);
+  // (careerux: with co-op on, the app checks first whether friends can reach this computer; the
+  // network help shows only when they can't)
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    if (!v?.on || checked || !ON_THIS_COMPUTER) return;
+    setChecked(true);
+    act("check", { do: "check" }, t("reach.checking"), (r) => setChecks((r.results as { address: string; ok: boolean }[]) ?? []));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v?.on]);
   if (!v) return <section className="rooms-box coop-box" data-coop-host><h3>{t("title")}</h3><p className="rooms-dim"><span className="spinner" aria-hidden="true" /> {t("loading")}</p></section>;
 
   const remove = async (f: Friend) => {
@@ -72,6 +81,7 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
   const message = (code: string) => t("inviteMessage", { clan: view.career.clan.name, code });
   const s = v.settings;
   const seats = v.max_friends - v.friends.length - v.invites.length;
+  const reachable = !!checks && checks.length > 0 && checks.every((c) => c.ok);
 
   return (
     <section className="rooms-box coop-box" data-coop-host>
@@ -81,7 +91,12 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
           <h3>{v.on ? t("friendsCount", { count: v.friends.length, seats: Math.max(0, seats) }) : t("title")}</h3>
           <p className="rooms-dim rooms-small">{t("sub")}</p>
         </div>
-        <BusyButton className={v.on ? "btn" : "btn primary"} busy={busy("on")} label={v.on ? t("turnOff") : t("turnOn")} busyLabel={t("saving")} disabled={!ON_THIS_COMPUTER} onClick={() => turn(!v.on)} />
+        {/* (careerux: inviting a friend turns co-op on; Turn co-op off once it's on) */}
+        {v.on ? (
+          <BusyButton className="btn" busy={busy("on")} label={t("turnOff")} busyLabel={t("saving")} disabled={!ON_THIS_COMPUTER} onClick={() => turn(false)} />
+        ) : (
+          <BusyButton className="btn primary" busy={busy("invite")} label={t("invite.title")} busyLabel={t("invite.making")} disabled={!ON_THIS_COMPUTER} onClick={() => act("invite", { do: "invite" }, t("invite.making"), (r) => setInvite(String(r.invite ?? "")))} />
+        )}
       </div>
       {v.on && (
         <>
@@ -114,6 +129,10 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
           <div className="coop-grid">
             <div className="coop-card" data-coop-reach>
               <div className="k">{t("reach.title")}</div>
+              {busy("check") && !checks && <p className="rooms-small"><span className="spinner" aria-hidden="true" /> {t("reach.checking")}</p>}
+              {reachable && <p className="coop-on rooms-small" data-coop-reachable>✓ {t("reach.allGood", { address: checks!.filter((c) => c.ok).map((c) => c.address).join(", ") })}</p>}
+              <details className="coop-reach-help" open={!!checks && !reachable}>
+              <summary>{reachable ? t("reach.details") : t("reach.help")}</summary>
               <p className="rooms-small rooms-dim">{t("reach.sub")}</p>
               <label className="coop-field">{t("reach.addresses")}
                 <input value={addr ?? v.reach.addresses.join(", ")} placeholder="203.0.113.40, myname.ddns.net" onChange={(e) => setAddr(e.target.value)} />
@@ -130,6 +149,7 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
                 </ul>
               )}
               <p className="rooms-small rooms-dim">{t("reach.ports", { link: v.reach.port, game: s.port })}</p>
+              </details>
             </div>
             <div className="coop-card" data-coop-invite>
               <div className="k">{t("invite.title")}</div>

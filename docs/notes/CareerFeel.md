@@ -67,7 +67,7 @@ site=<letter>|<x>|<y>|<z>                                              bomb site
   two: `leave=` for when his clan won, `leave_lost=` for when it lost (same order, same quit
   message). The plugin types the one that fits the result (a plugin that reads only `leave=` still
   works: it types the win line).
-- **Ritual under Standard** is league, playoff, final, LAN and cup nights; the app writes
+- **Ritual under Lively** (the Standard preset, renamed on screen) is league, playoff, final, LAN and cup nights; the app writes
   `ritual=off` for scrims, tryouts and pubs unless the preset is Full or the person switched it on.
 - `report_url` is `http://127.0.0.1:<port>/career-report/<token>` (GET only, the app's local
   listener, no header needed; the token is 32 random letters and digits, the last 40 kept).

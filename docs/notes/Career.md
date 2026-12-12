@@ -62,7 +62,7 @@ fund, the World Finals.
 - `season.rs`: the calendar (your nights are `w1`..`w8`, `semi`, `final`), your score into it, the
   week's other matches by the Match simulation level (Quick and Light: the quick model; Balanced,
   the default: your rival's and next opponent's played by bots on the hidden server, one at a time;
-  Full: all of them), the next stage when a week is done, the news from the results, how the season
+  Every match (saved id "full"): all of them), the next stage when a week is done, the news from the results, how the season
   ended. Real league matches: `human=-1`, match id `<career>_f<fixture>_<try>`; they never run while
   you play or a night of yours is on the hidden server (skipping one stops the league match; it
   starts over later). A match that fails three times waits with a note (never guessed).
@@ -198,7 +198,7 @@ changes what comes next, never what's done.
 
 ## Your role (plan 9.3)
 role.rs, brain (bot_ls_caller, bot_ls_you_kind), gm_scrim and gm_tactics; POST /:id/role {kind, pos,
-caller}. Three separate things: running the clan (Player-captain, or Manager-coach: your five are
+caller}. Three separate things: running the clan (Captain, or Coach: your five are
 bots and you watch or skip), your starting position (entry, AWPer, lurker, support, anchor: the brain
 gives you a group of that kind in each plan), and who calls (you, or one of your four). A bot caller
 picks how plans finish, tells you your spot each round in team chat and calls rotations on CT. In
@@ -301,3 +301,12 @@ scoreboards, what it changed). Career is first in the sidebar; Play has "Continu
 - A night on a hidden server: `LS_CAREER_OUT=<dir> cargo test career_bench_files -- --ignored` writes
   the files; start Match mode with `+localinfo ls_career c-bench-<night>-1` and them in place. With
   no person there it's 4 of yours against their 5.
+
+## Living world (careerux names)
+events.rs. On screen the presets are **Focused / Lively / Full**; the saved ids stay `focused`,
+`standard` and `full` (set_world also takes `lively` and saves `standard`), so old saves read as before.
+Features: `site` is your clan site and the league forums, on at every level, Focused too (the Browser
+always has them); `news` is fragwire.net and the forum's drama threads (Lively and Full); then hltv,
+cups, burnout (Lively and Full) and claims, life, gear, transfers, pickup (Full). A switch per feature
+overrides the preset. New career's request takes `world` and, from careerux, `level` (Match
+simulation: quick, light, balanced, full, shown as "Every match").

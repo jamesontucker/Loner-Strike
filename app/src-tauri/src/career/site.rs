@@ -308,7 +308,10 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
         }
     }
     let me = c.clan.name.clone();
-    news(c, if lab.is_empty() { "more.news.result" } else { "more.news.derby" }, json!({"a": me, "b": vs, "us": us, "them": them, "map": o.map}));
+    // (fragwire.net: from Lively up; the clan site's own post above is there at every level)
+    if super::events::feature(c, "news") {
+        news(c, if lab.is_empty() { "more.news.result" } else { "more.news.derby" }, json!({"a": me, "b": vs, "us": us, "them": them, "map": o.map}));
+    }
 }
 
 /// A rival's generated site: theme from its id, its rivalry with you, its looks

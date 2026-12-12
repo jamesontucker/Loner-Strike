@@ -92,7 +92,7 @@ export default function BrowserTab({ view, setView, openTab, renderPage }: TabPr
   const links: { label: string; to: Entry }[] = [
     { label: t("browser.linkHome", { tag: c.clan.tag }), to: { page: "m-site", arg: "home" } },
     { label: t("moreSite.ieForum", { division }), to: { page: "m-forum", arg: "" } },
-    { label: "fragwire.net", to: { page: "m-news", arg: "" } },
+    ...(view.more?.world.features.find((f) => f.id === "news")?.on ? [{ label: "fragwire.net", to: { page: "m-news" as Page, arg: "" } }] : []),
     ...(view.more?.world.features.find((f) => f.id === "hltv")?.on ? [{ label: "HLTV", to: { page: "m-hltv" as Page, arg: "" } }] : []),
     ...((view.more?.site.rivalSites?.length ?? 0) > 0 ? [{ label: t("browser.rivalSites"), to: { page: "m-rivalsite" as Page, arg: "" } }] : []),
   ];

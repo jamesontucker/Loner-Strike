@@ -10,11 +10,11 @@ import { parentTab } from "./more/pages";
 /** the pages that live inside the Browser's window (BrowserTab.tsx) */
 export const WEB_PAGES = ["m-site", "m-forum", "m-news", "m-thread", "m-rivalsite", "m-hltv", "m-claim"];
 /** Get ready's steps: the five, the scouting, the plans and practice, the night */
-export const READY: Tab[] = ["team", "scouting", "practice", "night"];
+export const READY: Tab[] = ["lineup", "scouting", "practice", "night"];
 
 /** the menu item a page sits under */
 export function menuParent(t: string): Tab {
-  if (t === "practice" || t === "scouting" || t === "night" || t === "result" || t === "why") return "week";
+  if (t === "lineup" || t === "practice" || t === "scouting" || t === "night" || t === "result" || t === "why") return "week";
   if (t === "tryouts" || t === "coop") return "team";
   if (t === "fund") return "clan";
   if (t === "coop-rules" || t === "help") return "settings";
@@ -55,7 +55,7 @@ export function buildMenu(view: View, t: T): MenuItem[] {
       subs: [
         sub("m-site", t("menu.ourSite")),
         sub("m-forum", t("menu.forums")),
-        ...(on("site") ? [sub("m-news", "fragwire.net")] : []),
+        ...(on("news") ? [sub("m-news", "fragwire.net")] : []),
         ...(on("hltv") ? [sub("m-hltv", t("menu.hltv"))] : []),
         ...((view.more?.site.rivalSites?.length ?? 0) > 0 ? [sub("m-rivalsite", t("browser.rivalSites"))] : []),
       ],

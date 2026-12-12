@@ -116,7 +116,7 @@ pub fn after_week(c: &mut Career) -> Option<(String, Value)> {
             }
             let them = c.clan_name(&from);
             super::story::say(c, "#clan", "*", "more.irc.poachRumor", json!({"name": p.name, "them": them}), "");
-            if events::feature(c, "site") {
+            if events::on(c, "drama") {
                 super::site::forum(c, &format!("rumor{w}"), "*", "more.forum.rumor.0", json!({"name": p.name, "them": them}));
             }
             None
@@ -183,7 +183,7 @@ pub fn answered(c: &mut Career, who: &str, choice: usize) {
     super::rivalry::add(c, &from, 15, "more.rivalry.why.poached");
     let them = c.clan_name(&from);
     super::story::say(c, "#clan", "*", "more.irc.starLeft", json!({"name": p.name, "them": them}), "");
-    if events::feature(c, "site") {
+    if events::feature(c, "news") {
         super::site::news(c, "more.news.transfer", json!({"name": p.name, "them": them, "us": c.clan.name}));
     }
 }

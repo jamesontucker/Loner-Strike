@@ -1121,7 +1121,7 @@
         "text": "Your rival's and your next opponent's matches are played by bots on a hidden server, one at a time. The rest come from the league report."
       },
       "full": {
-        "name": "Full",
+        "name": "Every match",
         "text": "Every match is played by bots. For a strong computer: about half an hour of bots in the background per evening."
       }
     },
@@ -3114,7 +3114,33 @@
       "needName": "Name the clan and give it a tag first.",
       "pickNights": "Pick one to three nights for Real time.",
       "rosterPicked": "Roster file ready",
-      "matchTime": "Match time"
+      "matchTime": "Match time",
+      "more": "More options",
+      "simLevel": "Match simulation: the league's other matches",
+      "quick": {
+        "title": "Quick start",
+        "first": "Best for your first career",
+        "sub": "Everything's picked for you. Change anything you like, or just start.",
+        "clan": "Clan",
+        "clanStory": "the story clan: four players, a basement, big plans",
+        "you": "You",
+        "results": "Results",
+        "pace": "Pace",
+        "world": "Living world",
+        "rivals": "Rival skill",
+        "more": "Season",
+        "change": "Change",
+        "yourself": "Set it up yourself",
+        "steps": "New career steps",
+        "step": {
+          "clan": "Your clan",
+          "you": "You",
+          "plays": "How it plays",
+          "more": "More options"
+        },
+        "back": "Back",
+        "next": "Next"
+      }
     },
     "fund": {
       "title": "Clan fund: {{fund}}",
@@ -3711,8 +3737,8 @@
           "text": "Core only. Just you, your clan and the league."
         },
         "standard": {
-          "name": "Standard",
-          "text": "Light extras: the site, crowds, cups and burnout. Default."
+          "name": "Lively",
+          "text": "Light extras: the site, crowds, cups and burnout. Recommended."
         },
         "full": {
           "name": "Full",
@@ -3720,7 +3746,7 @@
         }
       },
       "features": {
-        "site": "Clan site, forum, news",
+        "site": "Clan site and forums",
         "hltv": "HLTV viewers",
         "cups": "Weekend cups",
         "burnout": "Burnout and rest",
@@ -3728,7 +3754,8 @@
         "life": "Real life",
         "gear": "Gear and broken PCs",
         "transfers": "Poaching and transfers",
-        "pickup": "#pickup games"
+        "pickup": "#pickup games",
+        "news": "fragwire.net and forum drama"
       },
       "fullTag": "Full",
       "often": "How often",
@@ -3757,9 +3784,9 @@
       "muteText": "For every career and every clan site, over any site's autoplay.",
       "drama": "Drama",
       "dramaLine": "Forum threads, guestbook vandals, rival taunts",
-      "dramaText": "Reading only. Comes with the clan site.",
-      "dramaNeedsSite": "Comes with the clan site: switch on \"Clan site, forum, news\" above first.",
-      "dramaNote": "Claims, real life, broken gear and transfer offers follow the switches above (off in Standard). When on, each is rare, said ahead where it can be, and never stacked.",
+      "dramaText": "Reading only. Comes with fragwire.net and forum drama.",
+      "dramaNeedsSite": "Comes with fragwire.net and forum drama: switch it on above first.",
+      "dramaNote": "Claims, real life, broken gear and transfer offers follow the switches above (off in Lively). When on, each is rare, said ahead where it can be, and never stacked.",
       "normal": "A normal week",
       "normalSub": "{{season}} {{year}}, week {{week}}, {{preset}} and {{freq}}. What happened around the clan, with nothing to click:",
       "asked_one": "Questions this week: {{count}}. The Locker room only lights up when someone is waiting for you.",
@@ -3820,7 +3847,7 @@
           "5": "In matches: the screenshot, gg and trophy moments"
         },
         "full": {
-          "0": "Everything in Standard, plus the drama",
+          "0": "Everything in Lively, plus the drama",
           "1": "Cheating claims after big wins",
           "2": "Real life: a player misses a night, with warning",
           "3": "Broken gear and a gear shop",
@@ -3835,7 +3862,7 @@
       },
       "recommended": "Recommended",
       "featureText": {
-        "site": "Your clan's website, the league forums and fragwire.net, in the Browser.",
+        "site": "Your clan's website and the league forums, in the Browser. On at every level.",
         "hltv": "A viewer count on big matches. Crowds build reputation and bring sponsors.",
         "cups": "About every 3 weeks, a one-day cup for prize money. Never required.",
         "burnout": "Too many scrims tire players and they play a bit worse. A rest night fixes it.",
@@ -3843,8 +3870,10 @@
         "life": "Exams, jobs, moving house: a player misses a night, usually with a warning ahead.",
         "gear": "Buy gear from the fund for small morale boosts. A PC can break before a match.",
         "transfers": "Bigger clans try to take your star, only after warnings and only if he's unhappy. You can poach too.",
-        "pickup": "Your players join #pickup games between nights. A way to find talent."
-      }
+        "pickup": "Your players join #pickup games between nights. A way to find talent.",
+        "news": "The league's news site and the forum's drama threads, in the Browser. Off in Focused."
+      },
+      "customizeExtras": "Customize match extras: what you see in the game"
     },
     "gear": {
       "title": "Gear",
@@ -4312,7 +4341,7 @@
         },
         "ritual": {
           "name": "Scoreboard screenshot + scrapbook",
-          "note": "League matches and finals in Standard, every match in Full"
+          "note": "League matches and finals in Lively, every match in Full"
         },
         "leave": {
           "name": "Bots leaving: gg and disconnects"
@@ -4569,6 +4598,10 @@
       "night": {
         "name": "Play",
         "sub": "play it, watch, or let bots play"
+      },
+      "lineup": {
+        "name": "Lineup",
+        "sub": "tonight's five and your spot"
       }
     },
     "guideStep": "first-week guide, step {{n}}",
@@ -4583,39 +4616,39 @@
     "steps": {
       "team": {
         "title": "Meet your clan",
-        "text": "Your four, on the stage. Click one to see who they are: they remember what you do.",
+        "text": "these are the guys. go meet them, they remember everything you do",
         "go": "Open Team",
-        "here": "These are your four, on the stage. Click a player card to see who they are and how they feel about you. Then Next."
+        "here": "that's us. click a card to see who's who and what they think of you. hit Next when you're done"
       },
       "locker": {
         "title": "Answer the Locker room",
-        "text": "Your clan talks on IRC. When someone waits for you, pick a reply. There's no wrong answer, and they remember it.",
+        "text": "someone's waiting on you in the locker room. go say something",
         "go": "Open the Locker room",
-        "here": "Someone is waiting for you on IRC: pick one of the numbered replies under the chat. There's no wrong answer."
+        "here": "{{name}} is waiting on you. pick one of the numbered replies under the chat. no wrong answer"
       },
       "ready": {
         "title": "Get ready for your first scrim",
-        "text": "A scrim is practice that counts a little, and it's already booked. Look at the plans, then go to Play.",
+        "text": "scrim tonight, it's already booked. get ready and we play",
         "go": "Get ready",
-        "here": "These are Get ready's steps: scout them, look at the plans, then Play. Each one can be skipped."
+        "here": "these are the steps: lineup, scout them, plans, then play. skip whatever you want"
       },
       "play": {
         "title": "Play it, watch it, or let bots play",
-        "text": "Play it: you're one of the five, in the game. Watch: you spectate. Let bots play: they play it fast on a hidden server, and you get the result.",
+        "text": "ok, time to play. or watch, or let the bots do it. your call",
         "go": "Open tonight",
-        "here": "Pick one: Play it (you're in the game), Watch (you spectate) or Let bots play (fast, on a hidden server)."
+        "here": "Play it = you're in the game. Watch = you spectate. Let bots play = it goes fast and you just get the result"
       },
       "result": {
         "title": "Read the result",
-        "text": "The coach watched the recording: one thing that cost you, one to try, one to keep.",
+        "text": "done. go read what the coach says",
         "go": "Open the result",
-        "here": "The coach's notes are from the real recording: one thing that cost you, one to try, one to keep. Then Next."
+        "here": "coach watched the recording. one thing that cost us, one to try, one to keep. hit Next when you've read it"
       },
       "match": {
         "title": "Your first match night",
-        "text": "This one counts for the table. Get ready walks you through it: scout their five, pick your plans, play.",
+        "text": "sunday counts for the table. get ready for match night",
         "go": "Get ready",
-        "here": "This one counts for the table. Scout their five, pick your plans, play."
+        "here": "this one counts. scout their five, pick the plans, then play"
       }
     },
     "next": "Next ›",
@@ -4655,5 +4688,12 @@
       "balanced": "A few minutes of CPU an evening",
       "full": "About 30 minutes of CPU an evening: a strong PC"
     }
+  },
+  "lineupStep": {
+    "title": "Tonight's lineup",
+    "sub": "Click one player, then another, to swap them. Your spot and who calls are below.",
+    "picking": "Now click who {{name}} swaps with. Click {{name}} again to cancel.",
+    "five": "Playing tonight",
+    "more": "The 3D view, contracts and everyone's details are on"
   }
 }

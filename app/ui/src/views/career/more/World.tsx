@@ -10,10 +10,11 @@ import { Busy, Hdr, P } from "./peopleKit";
 import GameFeel from "../feel/GameFeel";
 
 /** events.rs: the features Standard turns on (the rest only Full) */
-const STANDARD = ["site", "hltv", "cups", "burnout"];
+const STANDARD = ["site", "news", "hltv", "cups", "burnout"];
 /** the feature an event kind needs (events.rs `on`) */
-const KIND_FEATURE: Record<string, string> = { drama: "site", accuse: "claims", transfer: "transfers", life: "life", gear: "gear" };
-const presetOn = (preset: string, f: string) => (preset === "full" ? true : preset === "focused" ? false : STANDARD.includes(f));
+const KIND_FEATURE: Record<string, string> = { drama: "news", accuse: "claims", transfer: "transfers", life: "life", gear: "gear" };
+// (careerux: Focused keeps the clan site and forums: the Browser is there at every level)
+const presetOn = (preset: string, f: string) => (preset === "full" ? true : preset === "focused" ? f === "site" : STANDARD.includes(f));
 
 export default function World({ view, setView }: TabProps) {
   const { t } = useT("career");
@@ -39,7 +40,7 @@ export default function World({ view, setView }: TabProps) {
   const setEvents = (freq: string, off: string[]) => act({ do: "events", freq, off }, "more:events", saving);
   const worldBusy = busy("more:world") || w.features.some((x) => busy(`more:world:${x.id}`));
   const muted = !!m.site?.music?.muted;
-  const dramaOn = on("site") && !ev.off.includes("drama");
+  const dramaOn = on("news") && !ev.off.includes("drama");
   return (
     <div className="mp mp-world" data-more="World">
       <Hdr title={t(P("world.title"))} sub={t(P("world.sub"))} />
@@ -69,7 +70,11 @@ export default function World({ view, setView }: TabProps) {
           ))}
         </div>
       </section>
-      <GameFeel view={view} setView={setView} />
+      {/* (careerux: the match extras table is the preset's detail: behind Customize) */}
+      <details className="mp-box mp-customize" style={{ marginBottom: 14 }}>
+        <summary>{t(P("world.customizeExtras"))}</summary>
+        <GameFeel view={view} setView={setView} />
+      </details>
       <div className="mp-g2">
         <section className="mp-box" aria-busy={busy("more:events") || busy("more:siteMute") || undefined}>
           <div className="mp-row" style={{ justifyContent: "space-between" }}>
@@ -99,10 +104,10 @@ export default function World({ view, setView }: TabProps) {
           </div>
           <h2 className="mp-mt">{t(P("world.drama"))}</h2>
           <div className="mp-tgl mp-mt8">
-            <label data-toggle="drama" className={on("site") ? "" : "off"}>
-              <input type="checkbox" checked={dramaOn} disabled={!on("site") || busy("more:events")} onChange={(e) => setEvents(ev.freq, e.target.checked ? ownOff.filter((k) => k !== "drama") : [...ownOff, "drama"])} />
+            <label data-toggle="drama" className={on("news") ? "" : "off"}>
+              <input type="checkbox" checked={dramaOn} disabled={!on("news") || busy("more:events")} onChange={(e) => setEvents(ev.freq, e.target.checked ? ownOff.filter((k) => k !== "drama") : [...ownOff, "drama"])} />
               <b>{t(P("world.dramaLine"))}</b>
-              <small>{on("site") ? t(P("world.dramaText")) : t(P("world.dramaNeedsSite"))}</small>
+              <small>{on("news") ? t(P("world.dramaText")) : t(P("world.dramaNeedsSite"))}</small>
             </label>
           </div>
           <p className="mp-note mp-mt8">{t(P("world.dramaNote"))}</p>

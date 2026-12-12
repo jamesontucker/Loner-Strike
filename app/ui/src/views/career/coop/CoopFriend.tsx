@@ -24,6 +24,11 @@ export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
   const [paste, setPaste] = useState("");
   const [peek, setPeek] = useState<{ clan: string; host: string; game: string } | null>(null);
   const [name, setName] = useState("");
+  // (careerux: your name in their clan comes from Steam (or the name set in your game) when there is one)
+  useEffect(() => {
+    if (!ON_THIS_COMPUTER) return;
+    getJson<{ name?: string | null }>("/api/control/whoami").then((r) => r?.name && setName((n) => n || String(r.name))).catch(() => undefined);
+  }, []);
   const { run, busy } = useActions();
   const toast = useToast();
   const load = useCallback(() => getJson<{ joined: Joined[] }>("/api/coop/joined").then((r) => setList(r?.joined ?? [])).catch(() => setList([])), []);

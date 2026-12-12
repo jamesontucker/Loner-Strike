@@ -19,6 +19,7 @@ import MatchNightPage from "./MatchNight";
 import ResultPage from "./ResultPage";
 import WhyLost from "./WhyLost";
 import Team from "./Team";
+import LineupStep from "./LineupStep";
 import LeagueTab from "./LeagueTab";
 import PracticeTab from "./PracticeTab";
 import Scouting from "./Scouting";
@@ -39,7 +40,7 @@ import "./career.css";
 /** the career's menu (careerux): one list in the app's sidebar, Home first (the old Week) */
 export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan", "settings"];
 /** pages reached from the menu's items or from a page (Practice and Scouting: Get ready's steps) */
-const PAGES: Tab[] = ["result", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
+const PAGES: Tab[] = ["result", "lineup", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
 
 function saved(key: string, fallback: string) {
   try {
@@ -82,7 +83,7 @@ export default function Career() {
     if (WEB_PAGES.includes(v)) pushBrowser(v, moreArg());
     if (id) markSeen(id, v);
     // (a night's steps: Get ready runs until you go elsewhere from the menu)
-    if (READY.includes(v) && v !== "team" && !inReady()) startReady();
+    if (READY.includes(v) && !inReady()) startReady();
     keep("ls.career.tab", v);
     setTabState(v);
     setAnchor(a);
@@ -314,7 +315,7 @@ export default function Career() {
   const c = view.career;
   const waiting = view.waiting;
   const fate = view.consequences;
-  const readyStep = READY.includes(tab) && (tab !== "team" || inReady()) ? READY.indexOf(tab) : -1;
+  const readyStep = READY.includes(tab) ? READY.indexOf(tab) : -1;
   if (readyStep >= 0) markReady(tab);
   const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} go={go} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
@@ -334,6 +335,7 @@ export default function Career() {
       {shown === "week" && <Week view={view} setView={setView} openTab={setTab} />}
       {shown === "team" && <Team view={view} setView={setView} openTab={setTab} />}
       {shown === "league" && <LeagueTab view={view} setView={setView} openTab={setTab} />}
+      {shown === "lineup" && <LineupStep view={view} setView={setView} openTab={setTab} />}
       {shown === "practice" && <PracticeTab view={view} setView={setView} openTab={setTab} />}
       {shown === "scouting" && <Scouting view={view} setView={setView} openTab={setTab} />}
       {shown === "locker" && <LockerTab view={view} setView={setView} openTab={setTab} />}
@@ -388,6 +390,8 @@ function pageFor(p: Tab, props: TabProps) {
       return <Scouting {...props} />;
     case "team":
       return <Team {...props} />;
+    case "lineup":
+      return <LineupStep {...props} />;
     case "league":
       return <LeagueTab {...props} />;
     case "night":

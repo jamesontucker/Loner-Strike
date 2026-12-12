@@ -1,6 +1,6 @@
 //! Your role (CAREER-PLAN.md 9.3): three separate things.
 //!
-//! 1. **Running the clan**: always you. Player-captain (you play) or Manager-coach (you don't: your
+//! 1. **Running the clan**: always you. Captain (you play) or Coach (you don't: your
 //!    five are bots, the bench in your place, and you watch or skip the nights).
 //! 2. **Your starting position**: entry, AWPer, lurker, support or anchor; it can change between
 //!    nights. The brain gives you a group of that kind in each plan (bot_ls_you_kind) and fills the
@@ -27,7 +27,7 @@ fn get(c: &Career) -> Value {
     c.extra.get("role").cloned().unwrap_or_else(|| json!({}))
 }
 
-/// "player" (Player-captain) or "coach" (Manager-coach)
+/// "player" (Captain) or "coach" (Coach)
 pub fn kind(c: &Career) -> String {
     get(c)["kind"].as_str().filter(|k| KINDS.contains(k)).unwrap_or("player").to_string()
 }
