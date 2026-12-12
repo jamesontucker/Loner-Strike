@@ -142,3 +142,97 @@ stash drop, someone may drop it by SHA).
 Bench scripts (Mac side): ~/loner-strike-sim/intent2/bench-scripts (fix S= paths); results rep-*.out in intent2/.
 
 - 2026-12-10 03:10: Windows Vulkan CI fix 5b9eb414b (Ninja + vcvars + short target dir; scripts/build-intent-vk.ps1). Verified from scratch on the PC.
+
+## Update 2026-12-11 05:10: run17 started under a stricter guard, waiting on the app
+- chain5g replaced by F:\ls-train2\pc\chain5h.ps1 (started with go5h.ps1 at 01:03; STOP5C deleted, GO_RUN17 written).
+  super17.py (40 h limit) runs F:\ls-train2\train_win17.py. Output S:\ls-agents\orders\run17 (log.txt, later q4.gguf
+  from gguf17.ps1). Seed 21, LS_MB 4, train6, dev-select6.
+- guard17.py, checked every second: the user's game (hl.exe from Steam or on the desktop), the app's ls-tts / ls-tts-vk /
+  ls-intent / ls-intent-vk / llama-server (a loner-strike.exe parent or desktop session), commit charge > 67 GB
+  (start < 64), F:\gpu-want < 2 h old, STOP. On a hit the trainer saves and exits 75 within seconds, mid-dev-check too
+  (the step is saved first and its check reruns on resume). F:\gpu-lock is held only while training. Smoke-tested
+  with 0.6B (yield mid-train, yield mid-dev, resume, finish).
+- 01:03-05:10: never started. The installed app (c8, then c9 from 01:21: F:\ls-dev\inst-c9) hosts a game nonstop and
+  keeps ls-intent-vk + llama-server running the whole time. Needs a decision (see the report): keep waiting, or yield
+  to those two only while a person plays.
+- Bench: ~/int120/gm_botchat-t120.amxx built from test-120 (not swapped in yet); botchat-friends/memory.ini copied.
+  Bench has 4.4 GB free (run.sh guard: 5 GB).
+
+## Update 2026-12-11 13:00: run17 (big) trained, FAILS the bar; why; next run
+- Guard choice B (coordinator): ls-tts always; the app's ls-intent / llama-server only while hl.exe runs. Supervisor
+  restarted 05:05, trained 05:07-07:42 with no pauses (1.84 s/step, 6.2 GB on the card). Training dev-select6:
+  4763 274 (298 right, 8 false); run 6 was 235 (286 / 17).
+- Files: S:\ls-agents\orders\run17\q4.gguf 1,107,408,736 B sha256 e2ccbd6bf9f0237b0e70488ebb073b66300a02dca13fca40c350ad0108cbd5ab
+  (q8/f16/merged/lora-* there too). NOT copied to F:\ls-orders; BIG in orders.rs stays zero (not offered).
+- Bench servers (~/int120/run.sh, ~/ord120/run.sh) start with -nomaster (coordinator 2026-12-11: sv_lan alone still lists them on Steam), +sv_lan 1 and 127.0.0.1 kept.
+- Bench plugin now test-120 (cfcf35ba4-era) gm_botchat (~/int120/gm_botchat-t120.amxx; old one gm_botchat-prev1211.amxx);
+  run.sh disk guard lowered to 2 GB (bench is at ~3 GB free from other agents). Mac script: scratchpad o17/fair17.sh.
+- Blind2 (bar: >= 124 right, 0 false, x3), same plugin, PC idle GPU:
+    big  Vulkan: 125/2, 125/2, 128/0    big  CPU: 126/2, 126/1, 126/1   (all falses are the model's own)
+    small run 6 Vulkan: 130/0 x3 (reference; matches 9 Dec)
+- Dev in the game (live2.json, Vulkan): big 315 right / 10 false (model's 4); small 294 / 7 (model's 3).
+  Score right - 3 x false: big 285, small 273. Natural non-orders (live4) not run: the user started playing.
+- Offline (score.py, all dev/test sets, Vulkan): gate 0.8 big 902/1290 right, 5 made up; small 792/1290, 11 made up.
+  Big at 0.9: 839 / 2. Big is far better at other languages (phrases 60-86% vs 47-76%).
+- WHY it fails in the game: a false model order changes game state, and the matcher then reads more lines as orders
+  without asking the model (dev: "You guys stand around like statues all game anyway." -> "everyone, play statues"
+  0.92, then "come on!" / "come on guys" read as play by the matcher). Root cause in the data: fun/game words almost
+  only appear in real orders in train6: lines with the word that are none: statue 6%, nade party 0%, sing 2%,
+  spin 11%, conga 13%, teabag 15%, chase 15%, hide 15%, moonwalk 21% (classic words rush/follow/knife ~45-50%).
+  The 1.7B learns that shortcut harder than the 0.6B.
+- NEXT RUN (proposal, not started): gen7.py like gen6 (fresh lines, any match with blind2/live4/dev-select dropped):
+  hard negatives for every fun word under ~30% none (complaints/comparisons "like statues", past/narration, about
+  the enemy, reactions, rules questions, quoting) to ~40% none, plus contrast positives; dev-select7 = dev-select6 +
+  fresh natural non-orders of this kind (so checkpoint choice sees them). Train run18 (1.7B, same settings) and a
+  small run 7 on the same data. Pick the big gate on dev data (offline: big@0.9 beats small@0.8 on right and false),
+  set BIG.gate to it, then blind2 x3 + live4 + live2.
+- Speed (PC 2080 Ti, 13:00, other agents' jobs on the CPU; gputest.py, ls-intent builds of 9 Dec = c9's):
+    CPU 2 threads, 200 eval lines: small 474 ms median / 790 p95; big 1270 / 2111 (2.7x)
+    CPU, the app's 5 measurement lines: small 292 ms; big 644 ms (2.2x; BIG_TIMES 34 = 3.4x is on the safe side)
+    Vulkan --gpu 99, 600 lines: small 35 / 73 ms, VRAM +573 MB; big 40 / 80 ms, VRAM +1253 MB. Big CPU vs Vulkan: same order line 198/200.
+  For when a big model passes: the app's estimate is fine on the card; on a busy CPU the measurement lines are
+  shorter than real ones (big real median 1.27 s > WAIT_MS). Also orders_ms is kept once, whatever place measured it:
+  measured on the card, then the card build fails (processor fallback), big would still be picked and run ~1.3 s
+  median / 2.1 s p95 against the game's 1.5 s wait. Fix then: keep the measurement per place (card/cpu), or pick big
+  only while runs_on is a gpu.
+- Run17 files kept on S:\ls-agents\orders\run17 (~8.5 GB, S: has ~900 GB free). PC scripts: pc\guard17.py, super17.py,
+  chain5h.ps1, go5h.ps1, gguf17.ps1, speed17.ps1, off17.ps1, lock17.ps1, F:\ls-train2\train_win17.py; eval outputs
+  F:\ls-train2\eval\o17-*.tsv, s17-*.tsv. No branch made (ordersbig-120 not needed); nothing committed, pushed or uploaded.
+
+## Update 2026-12-11 13:45: follow-up fix, gen7 data, run18 + small run 7 queued, speed fix (in progress)
+- Branch ordersbig-120 (off test-120 cfcf35ba4; sparse worktree /Users/jameson/loner-strike-ordersbig: plugins/scripting +
+  app/src-tauri/src only; local, nothing pushed):
+  - 3e8fd6066 gm_botchat: "come on"/"cmon"/"come on guys"/"come on man"/"well" repeat the last order only when the
+    matcher read that order whole itself (g_LastOrderSure); after the model's order (or a matcher order in a line the
+    model was asked about and didn't take) they go on as their own line. "again"/"do it"/"one more time" repeat any
+    order. Same rule for a bare "hold on"/"come"/"flash" within 8 s of an order (weak_follows). Selftest 1047/0.
+    Bar, run 6 Vulkan, bench plugin gm_botchat-ob.amxx: 129/0, 129/0, 128/0 (model's false 0) -> still passes.
+  - 4c8c204dc orders.rs: speed kept per place (settings orders_ms_on {"gpu","cpu"} from the ready line), big picked by
+    the time where it runs now; old orders_ms counts for gpu only; big too slow where it runs -> small (fetched in the
+    background, big meanwhile). Test speed_is_kept_apart_for_card_and_processor. PC cargo test: S:\ls-agents\orders\ct.ps1.
+- Data: ~/loner-strike-sim/intent2/gen7.py -> F:\ls-train2\hn7.jsonl (2964 unique: 2460 none in 8 kinds + 504 contrast
+  orders; 0 test lines matched), train7.jsonl = train6 + hn7 x2 (158,368). dev-select7.json = dev-select6 + 96 fresh
+  (76 none). Gate tool: intent2/gate7.py (dev-select7 + dev-natural only; pick = most right - 5 x false).
+- PC: chain18.ps1 (go18.ps1 / re18.ps1) -> run18 (1.7B, seed 21, MB 4) then run7s (0.6B, seed 14, MB 8), both on
+  train7, LS_DEV dev-select7, outputs S:\ls-agents\orders\run18 / run7s. super18/train_win18/guard18 = run17's with
+  lock owner "order-model agent, run18/run7". guard18 now counts only the Steam-path hl.exe as the user's game
+  (careerfix's test client S:\ls-agents\careerfix\hl\hl.exe on the desktop had stalled it). Still yields to the app's
+  ls-tts always; the installed app (inst-c9) keeps ls-tts-vk up while it hosts, so training waits on it.
+  STOP: F:\ls-train2\STOP18 (between runs) or <run>\STOP.
+
+## Update 2026-12-11 17:35: state at hand-back
+- Done: follow-up fix 3e8fd6066 (bar with run 6: 129/0, 129/0, 128/0, Vulkan, bench plugin gm_botchat-ob.amxx left in
+  ~/int120/srv); speed fix 4c8c204dc (PC cargo test, S:\ls-agents\orders\repo: the 5 orders:: tests pass, incl.
+  a_start_never_waits_on_its_own_lock; no new warnings). Both on ordersbig-120, local only.
+- NOT trained: run18 and run7s never started 13:17-17:35. The installed app (F:\ls-dev\inst-c9) keeps ls-tts-vk up
+  while it hosts (restarted with each map: 13:20, 17:19, 17:25) and the rule is "always yield to the app's ls-tts".
+  chain18 is still waiting (super18, 30 h limit from 13:34; stops itself; STOP: S:\ls-agents\orders\run18\STOP or
+  F:\ls-train2\STOP18; restart after a guard change with F:\ls-train2\pc\re18.ps1). Needs a decision: yield to ls-tts
+  only while the user's game (Steam hl.exe) runs, like ls-intent/llama-server, or pause the app's hosting/bot voices.
+  Edit WHILE_PLAYING/VOICE in F:\ls-train2\pc\guard18.py, then re18.ps1.
+- Gate rule fixed in advance (intent2/gate7.py, dev-select7 + dev-natural only): most right - 20 x false. Run 6 for
+  reference: pick 0.85 (336 right, 0 false); at its shipped 0.8: 354 / 2. Ask a model: F:\ls-train2\pc\gask.ps1 <run dir>
+  <tag> -> F:\ls-train2\eval\g7-<tag>.tsv, then gate7.py <that file>. Bar for each new run: GATE=<pick>
+  ~/loner-strike-sim/intent2/bench-scripts/fair18.sh <label> <S:\ls-agents\orders\runX\q4.gguf> vk live3 3, then live4 and live2 (1 each).
+  Ship small run 7 only if it beats run 6 at 0 false; big only if it passes (then BIG sha/size/gate on ordersbig-120
+  and an upload script like ~/loner-strike-sim/voices-upload/gm_botvoice-20261210/upload.sh; no upload).

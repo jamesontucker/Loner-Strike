@@ -651,7 +651,7 @@ fn custom_league_night_real() {
         sm.queue = vec![i];
     }
     let mid = cr::season::fixture_match_id(&c, i, 1);
-    let mut files = cr::season::fixture_files(&c, i, &mid).unwrap();
+    let mut files = cr::season::fixture_files(&c, i, &mid, 100).unwrap();
     let fx = c.league.as_ref().unwrap().fixtures[i].clone();
     cr::with_plans(&mut files, cr::plan_files(&g, &c, &fx.map, &fx.a, &fx.b));
     let out2 = std::env::temp_dir().join(format!("ls-lgreal-{mid}"));
