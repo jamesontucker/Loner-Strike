@@ -1,0 +1,534 @@
+# Integration handover (test-120 / bot brain), updated 2026-12-10 20:00
+
+Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
+Version shipping as 2.0.0 (do not rename branches/builds yet).
+
+## CUT c10 (integration agent, 2026-12-11 ~17:00-): BUILDING, NOT INSTALLED (status lines below are filled in as gates finish)
+- Branch **cut10-120** in ~/loner-strike-120 (checked out there; test-120 still = cfcf35ba4 until the cut is approved).
+  Merges, in order (all `--no-ff`, conflicts resolved as the branch handovers said):
+  1. trailfix-120 (whole), 2. careerteams-120 (clean), 3. careerfix-120 (routes.rs /api/career text: both),
+  4. lockermem-120: careerfix split the AI reply out of /say into /reply, lockermem read the reply in /say. Now /say keeps the
+     line's moments with no reply (from_typed + the model for lines the rules can't place) and /reply's AI answer settles them:
+     new `lockermem::after_reply` (an ask he turns down -> refused; a joke he laughed at -> kept), test
+     the_reply_after_say_settles_an_ask_and_a_joke; talk.rs/smartchat both sides' functions; LockerTab both (remembered toast + askReply).
+  5. careerux-120: routes both, career/coop/settings.json by key, coop.css/week.css both blocks, OverlaySettings careerfix's key
+     setting AND careerux's InSettings; Locker room memory got anchor cs-memory + a Career settings menu entry (menu.memory).
+  6. career-league-120: as careerux's notes (NewReq level+league, StartOpts both, LeaguePick next to Custom world in step 4,
+     LeaguePage early return, Quick start Clan row names the league); the menu line and BrowserTab use divName.
+  7. rivalskill-120: profile_db(c, players, personality) with voices' voice_pins and lockermem's people_ini_for/Locker ini;
+     custom_tests.rs (league) fixed for profile_db and fixture_files' new personality arg.
+  8. practice-120: OUR_PLUGINS gm_botvoice + gm_practice. 9. graduate-120 (+ cherry-pick grad-voice-persona 68ae64485 as
+     6d18e9a1a, reviewed: whole-word dad->mom, his/himself->her/herself only for women). 10. studio-export-120 (tools/mod.rs both
+     routes, CHANGES both). 11. sec-120 (clean). 12. linuxhost-fix2-120 (incl. linuxhost-fix): sec-120 moved ~/.steam/sdk32 to
+     the machine's part (home read-only in the sandbox), so linuxhost-fix's "keep Steam's own steamclient.so" rule now lives
+     there; **SERVICE_REV unit 13** (sec 12, linuxhost 11) and sec's assertion updated. 13. linuxvoice-120:
+     gamelimits::test_limits passes a uid (sec's Limits::new). 14. onboarding, sidecars (useAiKeepAlive with careerfix's draft;
+     talk_reply marks the trial used), sidecars-voice, sidecars-dl, skinfix (app-fakes handle gets the query), walk-play,
+     walk-host (AppSettings Downloads + Backup/Storage/Help ids; fake-app vite fileURLToPath + LS_VITE_CACHE), walk-studio,
+     ordersbig.
+  After the merges: 4902e8f50 liveOff copy (c10 note), 1042672ae server.json regenerated, 5affdb183 the co-op person gate,
+  80511dcce/ba64db4b1 compile + MCP LEFT_OUT fixes, 9ff7ff50e weapons spec (graduate's open item), 43d85c947 Settings
+  Downloads guard, d19cbb5cf specs follow careerux.
+- Coordinator add (~20:40): modeplans-120 eff372785 merged as 642e3045a (59 commits from e7df79e26: mode plans for Hide and Seek,
+  Jailbreak, Base Builder, Battle Royale squads; gm_botnav ladders, BN_HURRY / BN_LADDOWN, botnav_route's fifth parameter;
+  hns_bot_climb_chase 25). One conflict, mcp/tactics_tools.rs tactics_read: graduate's text + modeplans' which-side-in-each-mode
+  sentence. One more balancing commit is still to come from the HNS agent. Brain: cherry-pick 8aa217cf (LsHnsNoFall, the HNS
+  ledge guard) -> **ls-120cut10 = 4ac863f2**, Windows F:\ls-dev\brain-cut10b.dll **A5CAF1C64A1C** (rgn10b.cmd), Linux ~/int120-c10b/build/regamedll/cs.so
+  **9de1cfb0240d** (5.30.0.814-ls120c10b, make rc 0). install-c10.ps1 now carries brain-cut10b.
+  The ZE comparison below ran on b40d2662 (brain-cut10.dll): the cherry-pick touches only ls_plan_mode hns.
+- "The menu moved" card: careerfix 11caab4d6 removed it (component, hook, nav.json text, styles, tests); no other locale had it.
+- Mojibake scan over all 598 changed files: 0 new.
+- Brain **ls-120cut10 = b40d2662** (~/regamedll-ls120inst) = ls-120cut9 e68adb15 + ls-modeplans 1a333b3b (it carries tac-doctrine with
+  cut9 merged in: eab06366) + yard-human 181167bf (conflicts in cs_bot_ls.cpp, _moves.cpp, _weapon.cpp, states/hide.cpp resolved exactly
+  as ze-base10 did) + dr-120 869b3ebc (clean) + allinone-ze a0eed7ab (contains allinone-fix 261f80c7) + ls-practice 3d88e518 (build
+  lists both cs_bot_ls_human.cpp and cs_bot_ls_prac.cpp; ExecuteCommand air/swim drives + LsPracDrive; P::Flights clock first + popped).
+  career-trail 1b83a0ff was already in cut9. ls-modeplans' newer 8aa217cf (HNS no-fall) NOT taken (brief said 1a333b3b).
+  Windows F:\ls-dev\brain-cut10.dll sha **28745D6EA51B** (rgn10.cmd in rg120n3, 0 errors); Linux ~/int120-c10b/build/regamedll/cs.so on
+  testbench_ubuntu (sha 91b0a43a4129, version 5.30.0.814-ls120c10, user-space toolchain ~/tc, bld.sh).
+- Gates on the app (cut10-120):
+  - cargo full suite (gn10.cmd, slot): **1939 passed, 5 failed = the 5 known** (pyrandom x2, wad_list_tricks, wads_beside_the_project,
+    export_carries_own_includes), 83 ignored. mcp_route_coverage failed once on lockermem's POST /api/coop/friend/forget (never run by
+    lockermem: it's ignored) -> LEFT_OUT like the other friend routes, then passes; every_question_shows..., areas_cover...,
+    what_agents_may_do... pass. career_plan_files/career_bench_files ok. New test the_reply_after_say_settles_an_ask_and_a_joke passes.
+  - tsc 0. Plugins 36/37 clean (gungame's known deprecation warning; gm_practice new), check-no-server-exec OK, botchat-lint 0 errors
+    (133 warnings, same as c9), US English check 0.
+  - Playwright fake suites (pw.c10fake: bots.config list + share + plugins-share-io + onboarding, Edge, LS_API http://127.0.0.1:9,
+    1440 + 1024): 687 passed / 19 failed / 38 skipped. The 19 were specs written before careerux (lockermem, league editor, the
+    match-night trail: ported to the menu navigation, d19cbb5cf) and Settings going blank in the fakes (no /api/features): the
+    Downloads section now shows its own load error (43d85c947). Rerun of those 5 spec files: **148/148**.
+    graduate's 2 weapons specs: studio-weapon-nodes fixed (the canvas draws only nodes in view: __studioAll), weapons-cross-studio:163
+    passes with LS_API at a closed port (it only failed when Vite proxied to 8027): 14/14.
+  - Old careers and settings (F:\ls-dev\c10\old10.ps1): c9's own test binary (built from a copy of inst-c9\src on S:) made 3 careers
+    (one Hardcore/steep, one Real time/Full world) and played 12 nights each on Quick, then changed overlay + notification settings;
+    c10's binary read a copy: every career the same (week, fund, nights, players, messages), 6 more nights each saved and read back;
+    overlay/prefs/phone settings identical (c10 adds the overlay key fields), notifications identical but the preset, which follows the
+    most recently played career (c10 played the Full one last): by design.
+  - Linux (testbench_ubuntu): the app's own scripts (print_linux_scripts: run-machine, run-server, service; unit 13, -nomaster +sv_lan 1
+    +ip 127.0.0.1): set up in 2 min, Metamod-P 1.21p109 + AMXX 1.10 + ReGameDLL load on Ubuntu 22.04 (the glibc fix), up 8.5 min with
+    NRestarts 0 (the watchdog's 210 s kill is gone: the engine answers A2A_PING, not A2S_INFO, and the watchdog takes the ping); then
+    the c10 cs.so on it: "ReGameDLL version: 5.30.0.814-ls120c10", up 40+ min, 0 restarts. Removed after (units + folder).
+    sec's put_back_on_a_real_machine on c10 code: **PASSED** (broken part way, cut off, whole) with a temporary key (removed from the
+    bench and the PC after) on a copy of ~/ord120/srv (the app-made server doesn't answer A2S, which the test uses to see it's up).
+  - Playwright main (tools) suite (pw.c10main: every spec but the fake/walk/site/coverage/local-key ones, Edge, 1440 + 1024, against
+    serve_tools_dev from the c10 test binary over F:\ls-dev\hlcopy on 8050; F:\ls-dev\c10\main10b.ps1). It first stopped at load:
+    tools-focus / editor-budget built paths from a file URL's pathname (/F:/... on Windows) -> 92eaa50ba. Failures were checked against
+    a **c9 baseline** (c9's own test binary's serve_tools_dev on 8053 + c9's UI from S:\ls-agents\integration\c9src, c9's specs,
+    base9.ps1): failing on c9 too, so not this cut's: asset-import (hlcopy has another agent's qa_crawler type), creatures-qa4,
+    editor-compile-101 x2, editor-content, editor-facesheet, editor-ux, navfix-fly, p10 fonts, qa4-t2-fixes, skin-studio-links (its
+    "Pink Rifle" lives in F:\ls-dev\skins-game), sound-import, sprite-maker, studio-cap-perf x3, studio-contrast, studio-final-perf,
+    studio-types. Not ours: zz-tactics-real.spec.ts (untracked, another agent's file in the PC tree), editor-checks-webkit (WebKit
+    only). From this cut and fixed: qa4-core F4 (onboarding's one-page chooser) and studio-tasks:157 (graduate's buy line) ->
+    97ca73430, 17/17 rerun. classes-studio:432 failed only under the full run's load (90 s limit): alone 54 s, passes.
+    At 1024 (small) also: editor-content:41 and studio-3d:73/105, which fail on c9 at 1024 too (spec10.ps1 -which c9).
+  - Editor coverage (pw.c10cov, 306 tests): 281 passed / 5 failed / 20 skipped; c10 changed no editor file. Two were real bugs from
+    before c10, fixed in 5540487ab: Paste on Windows landed on the original (the clipboard gives CRLF back, so the editor's own copy
+    read as foreign text: no grid-step offset), and the box picking option showed "Touching: {{what}}" (the i18n pass gave the live
+    line the option's key). Plus coverage cases for the Hint tool and Hints panel and "Check all shown". Rerun: below.
+  - local-key.spec (sec-120's window key, serve_with_local_key on 8051, Edge): 3/3.
+  - Editor coverage rerun after 5540487ab (cov10.ps1, its own dev server on 8052): 286 passed / 2 failed / 20 skipped; the 2 (Alt+1
+    layout key, Outline panel) had passed in the first run and pass alone: editor-coverage-keys + -panels 117/117 (spec10.ps1).
+  - **Full fake suite again on 642e3045a (after all fixes + modeplans; pw10f.cmd, LS_API=http://127.0.0.1:9, Edge): 706 passed,
+    0 failed, 38 skipped (16.8 min).**
+  - Walkthroughs (pw.c10walk, walk-*.spec, LS_API closed, Edge): 75/75. Website (pw.c10site, site-*.spec, Edge only): 24/24.
+  - Visual (F:\ls-dev\c10\shots, c10-shots.spec.ts against the whole fake app, 1440 / 1024 / 1280x800): Career Home, Locker room,
+    Team, Career settings (Locker room memory entry), Practice, Settings, the server page (Linux AI & voice), Skin Studio: looked at,
+    no page wider than the window; Settings was blank in the fake app (the /api/features fake gap) -> 43d85c947.
+  - Person gate (careerteams' scripts/career-night-tests on the app's own path; copies under S:\ls-agents\integration: game and
+    coopsrc = F:\ls-coop\srv + c10 plugins (amxx120) + plugins/game + configs/gamemodes + brain-cut10, gm_botvoice in plugins.ini as
+    c10's setup writes it, the real voice pack gm_botvoice-1.zip (sha = pack.rs pin); F:\ls-dev\c10\person10.cmd / nights10.cmd):
+    - local_nights_real **PASS** (2385 s): Quick play (classic, 15 bots, style 9) saved bot_quota 15 / gm_botstyle 9; scrim1 (person on T
+      1 s in): lineup ok CT Basement Heroes = Tester + 4, T Sauna Rush 5, 4-7, night done, TEAMCHECK PASS, LIVE ON 3 restarts 1/2/3
+      logged; match w1 (knife, vote, live): lineup ok, 2-7, done, TEAMCHECK PASS, LIVE ON 3 1/2/3, trail 1 line. Voices 0 in that run:
+      the copy had no gm_botvoice in plugins.ini yet (fixed, rerun below).
+    - local_coop_real (new, 5affdb183 + fixes): coop::nights::start -> the hidden server from coopsrc (127.0.0.1, sv_lan 1, -nomaster,
+      a join password), the host's join through servers::launch_join -> the test launcher: host stand-in from 127.0.0.1, friend
+      "[bH]Kev" from 127.0.0.2 with the password. First full run: Tester moved T -> CT, LIVE ON 3 1/2/3, trail 4979 lines, 10-6, night
+      done, but TEAMCHECK FAIL: the test had made Kev a sixth starter (CT 6 v T 5) and teamcheck didn't know co-op friends. Fixed
+      (0ebc2e5dd: Kev takes a bot's place; teamcheck takes "host,friend", counts humans=, fails sides of different sizes); the same
+      night's logs then pass the new teamcheck. Rerun: see below.
+    - local_coop_real rerun (0ebc2e5dd, real voice pack): **PASS** (702 s): night w1 done 0-7, TEAMCHECK PASS (Tester and [bH]Kev on
+      their clan's side, sides 5 v 5), LIVE ON 3 1/2/3, trail 2260 lines, no AMX run time errors. Voices 0: the hidden server loaded the
+      pack ("245 voices, 50 lines (231 ways of saying them), 10 bots with a voice of their own") but a bot speaks only to players the
+      engine says are listening, and the stand-in never turned voice on: standin.py now sends vmodenable 1 / vban 0 0 0 0 after
+      spawning as the game does (eeaa7e245); the nights rerun's match uses it.
+    - Reruns with the real pack (nights10.cmd / coop2.cmd, target-pg's test exe run directly): local_nights_real PASS again (scrim 3-8,
+      match 5-6, TEAMCHECK PASS both, LO3 1/2/3, trail 3266 / 3154 lines); local_coop_real PASS twice more (0-7, TEAMCHECK PASS, LO3,
+      trail 2453). Voices 0 every time. Facts: the pack loads on both servers ("245 voices, 50 lines (231 ways of saying them), 10 bots
+      with a voice of their own"); bots chat (34 lines in one co-op night, typed: "hit him", "idk where they were", "how do u even
+      aim"); none is one of the pack's 50 phrases, and gm_botvoice only voices a bot chat line the pack has (or a live line, off here).
+      Even with gm_botvoice_debug 1 (bots count as listeners) no line was said. So no voice line could be shown on a Career night
+      here; worth a person's listen (NEEDS-A-PERSON) or a question to the voices agent whether Career chat should hit the pack more.
+      (A port clash cost one nights rerun: two runs at once both took 27150. Runs one at a time since.)
+- cargo again after the modeplans merge (gn10b.cmd, its own target S:\ls-agents\integration\target-gn): **1939 passed, 5 known
+  failed**, MCP coverage / questions / night files pass. Plugins 36/37 clean, tsc 0.
+- Mode regression (harness ord.mjs on F:\ls-dev\tsrv\zz-upd via the c10 test app; prep updated core to c10's; BR.old = brain-cut9,
+  BR.new = brain-cut10; new steps regc10 / zec10, backup ord.mjs.bak-c10; surf_ski_2 + nav copied from the Mac's local-fella server
+  folder into zz-upd, the PC had no surf map). One run each, 16 bots, alive true everywhere, error logs none:
+  | mode / map | cut9 (old) | cut10 (new) |
+  |---|---|---|
+  | classic de_dust2 300 s | kills 34, rounds 3, stuck 0 | kills 26, rounds 2, stuck 0 |
+  | surf surf_ski_2 240 s | kills 52, stuck 155/2879 | kills 56, stuck 0/2621 |
+  | zp5 zm_ice_attack3 270 s | kills 17, rounds 3 | kills 7, rounds 2 |
+  | hns hns_floppytown 240 s | kills 3, stuck 313/3743, suicides 2 | kills 0, stuck 658/3902, suicides 1 |
+  | race he_kart-race 240 s | stuck 1937/4153, 0 rounds | stuck 883/4139, 1 round |
+  | br br_valley 300 s | stuck 701/5016 | stuck 1111/5016 |
+  | laststand ls_outpost 300 s | stuck 757/5121 | stuck 724/5121 |
+  | deathrun deathrun_temple 240 s | stuck 926/1538, suicides 9 | stuck 420/1673, suicides 14 |
+  | fun fun_allinone 270 s | kills 32, **suicides 31** | kills 36, **suicides 1** (allinone hurt zones) |
+  | scoutz scoutzknivez 240 s | kills 66, rounds 6 | kills 56, rounds 5, stuck 23 |
+  Watch: HNS (stuck doubled, 0 kills) and BR (stuck +58%) on single runs; ls-modeplans' newer HNS no-fall 8aa217cf was not in that brain
+  (it is in cut10b now). Repeats on brain-cut10b: c10rep, after the ZE run (ord-c10c-rep.log).
+- **ZE Jurassic, 10 rounds each (zec10, ze_jurassicpark4, 16 bots, gm_ze_debug 1): cut9 6 escapes / 4 zombie wins; cut10b 1 escape /
+  9 zombie wins (7 "all humans infected", 2 time ran out). REGRESSION: c10's brain must not ship as it is.** cut10b also had frame
+  stalls (max 4199 ms, 28 frames >100 ms vs 2) and rounds ran long (12950 bot-seconds vs 5433); humans died 22 vs 61 (fewer reach the
+  end's trigger_hurt). "Humans out" stays "?" (ze-grad's gm_ze, not in c10, counts them).
+  - First try was void: a won escape ends the map and zz-upd's ZE rotation (configs/gamemodes/maps/ze.txt) moved on to
+    ze_glacial_facility after two rounds. Now ord10c.cmd / ordbis.cmd hold ze.txt to Jurassic and put it back (F:\ls-dev\c10\ze.txt.bak).
+  - Human polish (yard-human's LsHumanMode) is off in ZE by its own gate; ZE doesn't call LsSteer (dr-120's pathfind change).
+  - Coordinator: ze-grad was already bisecting tac-doctrine for this gap and now also profiles the cut10b frame stalls (likely
+    the real cause). Results of this two-brain bisect are written below as they come; the owning agent fixes, integration rebuilds.
+  - Bisect queued (rgbis.cmd builds brain-bis-cf2a3c76 = cut9+modeplans+yard-human and brain-bis-44598b8b = +dr-120; ordbis.cmd
+    runs zec10 with BR_OLD/BR_NEW, which ord.mjs now reads from the environment; backup ord.mjs.bak-c10c). Not yet split:
+    9786bb28 allinone-ze (mapio hurt zones, LsSteer) and b40d2662 ls-practice.
+- **Install on hold (coordinator, 2026-12-11 evening): the user waits for the voice fix.** Two more pieces join c10 before the final
+  rebuild: voicefix-120 (AI/voice warm-up, Career voices: common chat mapped to pack phrases and/or a new pack version, the "talk vs
+  type" slider, per-bot mic habits; a new pack upload needs the user's OK, the coordinator handles it) and the HNS agent's last
+  modeplans-120 balancing commit. When both land: merge, rerun cargo + MCP, the Bots/Career Playwright specs, the person gate
+  (needs spoken lines on a Career night: voices > 0), rebuild inst-c10, report. Still no install without the coordinator's go.
+- Package and scripts (NOT installed; the coordinator asks the user):
+  - F:\ls-dev\inst-c10: src = git -c core.autocrlf=true archive of d19cbb5cf + the files changed up to eeaa7e245 (SOURCE.txt), built by
+    F:\ls-dev\c10\inst21.cmd (copy of inst20: ls-tts resources dir, sidecars from F:\ls-dev\c10), exe 69D4207526D3. **Needs one
+    more rebuild** for the modeplans merge (642e3045a+) and the HNS agent's last balancing commit: sync the changed files into
+    inst-c10\src (git diff -z --name-only <SOURCE commit> HEAD | xargs -0 git -c core.autocrlf=true archive HEAD -- | ssh ... tar -x;
+    zsh doesn't word-split a $list: the first try archived nothing) and run inst21.cmd through mk10.ps1.
+  - Sidecars rebuilt from c10's sources (sidecars-120 changed them: ls-intent --parent-stdin, ls-voice's server watch, ls-tts TEST
+    lines/--measure): F:\ls-dev\c10\ls-intent.exe 2290B73EB817 (tests 1/1), ls-intent-vk.exe 26C7E9C5C34E, ls-voice.exe
+    A703E0C7EE22 (tests 34/34) (side10.cmd), ls-tts.exe 2B8DC2AF1CF5 (tests 10/10) and ls-tts-vk.exe 1F124C7CD493 (tts10.ps1, in
+    S:\ls-agents\integration\tts-agent with qwentts copied from the voices agent's checkout). c9's copies in F:\ls-dev untouched.
+  - F:\ls-dev\install-c10.ps1 (made from install-c9: backup -> backup-c10.txt, app + tester + Play, brain-cut10b A5CAF1C64A1C,
+    -OldBrain keeps cut9 055B89FBEB4A, added-c10.txt, devexe-c10 -> devexe1205; checks ls-tts too). **sec-120's window key**: the c10
+    app answers only its own window, so every API call after the swap goes through F:\ls-dev\c10\appapi.mjs (CDP on the launcher's
+    debugging port 9222: the call runs as the page's own fetch; body via LS_APPAPI_BODY because PowerShell 5.1 strips quotes in
+    arguments). Proven with bridge10.ps1 against serve_with_local_key + a headless Edge: plain request 403, GET and POST through the
+    bridge 200. `install-c10.ps1 -Check`: "ready: tester running=True outdated=[]".
+  - F:\ls-dev\rollback-c10.ps1 -> cfcf35ba4 + brain 055B89FBEB4A (c9), needs inst-c9 and backup-c10.txt (-DryRun: "not installed
+    yet" until c10 is in); rollback-c9.ps1 -DryRun still OK. F:\ls-dev\devexe-c10.cmd (inst-c10, same AI/orders env as c9).
+
+## Installed on the PC now: c9 (2026-12-11 01:21, test-120 cfcf35ba4, brain 055B89FBEB4A; rollback F:\ls-dev\rollback-c9.ps1 -> c8, backup backup-before-c9-20261211-012106). See "CUT c9" below.
+## Installed on the PC now: c8 (2026-12-10 16:28, see "INSTALLED 2026-12-10 c8" below). Before it: c7 (2026-12-10 04:36), cf3a (2026-12-09 20:27). The block below is the cut BEFORE those (d35f, 2026-12-08 22:18)
+- App + plugins: test-120 **f2d07e1e8** (package F:\ls-dev\inst-d35f, launcher F:\ls-dev\devexe-d35f.cmd,
+  copied to F:\ls-dev\devexe1205.cmd which scheduled task `ls-dev-1205` starts).
+- Brain: **a68ee887** (branch ls-120cut5 in ~/regamedll-ls120inst; snipers), mp.dll sha256 starts **7D91F54CCAB8** (F:\ls-dev\brain-cut5.dll),
+  in Play (C:\Program Files (x86)\Steam\...\cstrike\dlls\mp.dll) and tester (%LOCALAPPDATA%\Loner-Strike\Servers\tester\cstrike\dlls).
+- Launcher env: LONER_STRIKE_AI_FULL_DIR=F:\ls-ai-full-banter1\loner-chatty-full-banter1.gguf (AI Conversation Full v1,
+  sha256 f48f3267...87ab0e), LONER_STRIKE_ORDERS_MODEL=F:\ls-orders\loner-orders-small-1-Q4_K_M.gguf (run 3),
+  LONER_STRIKE_NAVPACK_SKIP=ze_jurassicpark4,ze_dustwood_lb,ze_armyescape_b10_v2.
+- Maps (Play + tester only): Jurassic nav 37421DF97A/lsv CCA645C167, Dustwood nav 8c7476c4/lsv b566de06 + bsp,
+  Army Escape nav 50e2408d/lsv bd35bb45 + its files (never decals.wad).
+- Bot-voice test (Play only): addons/amxmodx/{configs/plugins-voicetest.ini, plugins/ls_voicetest.amxx, data/ls_voicetest/*.lsv}
+  (27 clips: round 1 + round 2). Not in the app's record; the app never touches it.
+
+## Rollback chain (each restores the one before; game closed, tester stopped; -DryRun to check)
+| script | goes back to | backup |
+|---|---|---|
+| F:\ls-dev\rollback-c9.ps1 (-DryRun OK 01:2x) | 84be29dd6 + brain B7B039723D29 (cut8), c8 launcher (needs inst-c8) | backup-before-c9-20261211-012106 |
+| F:\ls-dev\rollback-c8.ps1 | a2f6f54a5 + brain 82BC59607213 (cut7b), c7 launcher (needs inst-c7) | backup-before-c8-20261210-162346 |
+| F:\ls-dev\rollback-c7.ps1 | cf3ad86a6 + brain E8BB23673553 (cut6), cf3a launcher | backup-before-c7-20261210-043446 |
+| F:\ls-dev\rollback-cf3a.ps1 | f2d07e1e8 + brain 7D91F54CCAB8 (a68ee887), Full v1 / Light 11 launcher | backup-before-cf3a-20261209-202346 |
+| F:\ls-dev\rollback-d35f.ps1 | e25d63f83 + brain 6774F54C7122 (fb74c58e) | backup-before-d35f-20261208-221645 |
+| rollback-e25d.ps1 | e85a9c145 + brain 0F5ECCD7A34A (35bf0045), old Full AI path | backup-before-e25d-20261208-203043 |
+| rollback-e85a.ps1 | e9883fa87 + brain 25F0D75E2174 (a7de5ab6); removes voice test 2 clips | backup-before-e85a-20261208-141427 |
+| rollback-9406.ps1 | 6329a1a99 + brain 4304932FA08A | backup-before-9406-20261208-104324 |
+| rollback-6329.ps1 | b69226db2 + brain 2d79465 (504422E473EF); removes new maps + voice test 1 | backup-before-6329-20261208-042629 |
+Backup paths are in F:\ls-dev\backup-<cut>.txt. Packages inst-6329, inst-9406, inst-e85a, inst-e25d, inst-d35f stay on F:.
+NEVER recursively delete inst-*/wt-* folders: their app\ui\node_modules are junctions into C:\Users\jameson\Loner-Strike.
+
+
+## CUT c9 (integration agent, 2026-12-10 ~18:00-20:00): BUILT, NOT INSTALLED (the coordinator gets the user's OK for the time)
+- test-120 **65acbc9f7** (fast-forwarded from 5cbea0bba after every gate passed; branch cut9-120 = the same). Bot voices are to come
+  into c9 later (coordinator, voices agent): then re-gate and rebuild the package/scripts with mk9.py.
+  Merges, in order (conflicts and how they went):
+  1. career-crash-120 (96eed7fc6, 0b4641691 float_roundtrip, 6fcb4a3e4): merge 735dffdae. routes.rs /api/career text = HEAD's (lineup,
+     friends) + the stoplog. Regression test kill_times_read_back_exactly is in (save.rs, through from_text = the checksum).
+  2. career-feel-120 578b5db8d: merge 6ddc75b2f. mod.rs api_play: write_night (feel plan) AND crash::mark_start/watch; gamemodes.sma
+     both includes (ls_friends, ls_hudplan); routes.rs /api/career + /:id/report and /feel; OverlayTab: ux4's OverlaySettings + feel's
+     feelPreview (PhoneInfo import dropped: unused since ux4); ResultPage both imports; loner_en.txt both blocks (PPL_FRIEND_*, CF_*);
+     career.json/server.json deep-merged by key (scratchpad c9/jmerge.py; team2.swapNow stays deleted as test-120 had it).
+  3. career-length-120 (0616f650f, e06d0d355): merge cc0144051. view(): length's per_week costs + length/past AND feel's out["feel"];
+     types.ts View has length/past/feel; routes.rs start_year/length + /length; season.rs map_like -> super::map_for(&c.game, ..) (3 places).
+  4. career-notify-120 9d16cea74: merge 15bdf6e11. AppSettings: ux4's overlay/phone refs + notifyRef/focus "notifications" + an
+     "On this page" chip; NewCareer/SettingsTab/Week both sides; locales by key.
+  5. core-maps-120: ONLY 045cc5a8e 903add568 15d1a056d f3fe05a2d (cherry-picked -x: 786cf4a5f 7a3c4b696 9cf6f255d e160c7454). The branch
+     sits on career-playbook (era books, 5-group/128-plan Tactics limits that need tac-doctrine's brain, gm_scrim_last, 1:45 round time)
+     which is held, so the map part of career-playbook came as one commit 442da6eca: era.rs year pools (f01c0b4ee) + funmaps.json era
+     entries (b4640e49d). Nights on era maps use the generic era_playbook until the books land. Conflicts: routes.rs policies (both),
+     types.ts Night map_was + stoplog, season.rs kept length's round-robin weeks.
+  6. coop-120 86c62f584: merge f6997b907. consequences.rs `!counts || !(play|watch|coop)`; curve.rs per_week(base + coop bonus);
+     mod.rs mods + league_quick + map_for doc; /hall returns hall + rounds (feel) + coop; health.rs coop port + began; Careers.tsx rounds
+     + CoopClan/CoopJoined; LiveOverlay coopNight + samples; gm_scrim client_disconnected: lsc_person_out first, "left" noted only on
+     solo nights (on a co-op night a friend dropping must not become the night's end word: it counts as leaving).
+  After the merges: 182f8bbe6 co-op notifications through careernotify::push (kind night, ids coop:ready|remind30|remind0:<night>,
+  Standard, until night time/+15 min; deeplink coop_address/notice_address, loner-strike://coop/<id>, App.tsx, Career.tsx), f33f663a3
+  Career.tsx one useNav/focus, f7c99a475 maps.rs write_files(None,..), get-map/map-instead + co-op MCP areas, career_plan_files bench
+  test (.knows), old_careers_load (ignored), a4a22a9fd career.spec.ts follows career-crash's Hardcore line, 65acbc9f7 gm_careerfeel
+  registers loner_<code>.txt via ls_register_dictionaries (it asked for a missing loner.txt; error line every map).
+- ORDER MODEL LOCK FIX (coordinator, after the gates): orders-lock-120 26537d800 off 65acbc9f7, merged as 71180ac88 (test-120 =
+  cut9-120). orders.rs tick() held RUN (std Mutex) while start() took it again (no_card; runs_on), so ls-intent's first start
+  deadlocked the watch thread, /api/orders and quit (in c8 too). keep_running(): decide under RUN, stop_child/connect_timeout/start
+  after letting it go, store the result under RUN (a run that got in first wins; a start's own runs_on cleared by the caller);
+  start(model, no_card) never locks. Test a_start_never_waits_on_its_own_lock (real start() + stub ls-intent .cmd/sh, a start that takes
+  RUN first, 20 s per tick, ready when its port listens, stopped when unwanted). Audit of the other runners: playvoice (Whisper for
+  Play), voice.rs (server Whisper), smartchat (llama-server), hltv: no re-entrant locking. Not changed, noted: smartchat tick() and
+  hltv's start hold their lock across llama-server health checks (800 ms) / stops (2 s) / spawns, a stall for other callers, not a
+  deadlock. ls-tts is the voices agent's. Gates on 71180ac88: cargo 1798 pass / 5 known, MCP 3/3, Playwright AI areas (bots-tabs,
+  play-page, server-sections) 66/66; package rebuilt (inst20, SOURCE.txt sha 43ff58d0...), exe 3C03A5FC6150 (was D69AA878B263), scripts regenerated by mk9.py, -Check ready.
+- CO-OP GAME FEEL (coordinator): coop-120 c2c8e7f15 (d26c1dd97 per-person feel/contracts, 7c4d67cb2 game feel on the hidden server +
+  card to friends + friend text report, 97bf402f0 coop_night_real, c2c8e7f15 BOT latency on the card) merged clean as 88f931cb5;
+  1fcf53d26 the co-op friend MCP area names /:id/card/:night; e7df79e26 tidy_career(): one after-run cleanup of the hidden copy for
+  the app's run and the co-op real-server test (the test skipped it and left career_*.ini/feel files and gm_careerfeel in
+  plugins-gamemode.ini), now also removes the run's gm_careerfeel line; coop_night_real asserts the copy is clean.
+  Gates on e7df79e26: cargo 1799 / 5 known, MCP 3/3, tsc 0, plugins 34/35; Playwright career*.spec (incl. career-coop) 358/358;
+  coop_night_real on my server copy F:\ls-dev\c9\coopsrv (of F:\ls-coop\srv + c9 plugins/overlay + cut9 mp.dll), hidden
+  F:\ls-dev\c9\coophid: pass, result + feel result + card.png, nothing of the night left (coopleft.ps1). Co-op no-bleed
+  (nbwin.py: classic on the pristine copy without panel_rcon.ini vs the hidden copy after the night, de_dust2 lent): no
+  gm_careerfeel, gm_scrim_career 0, Career cvars equal; the only differences are the hidden copy's match-run setup (gm_scrim +
+  gm_simrec listed, gm_scrim warmup cvars) that configure() rewrites before every run. Solo no-bleed rerun (bench NB0b/NB1b/NB3b):
+  0 real differences (3 "godmode=1" flags = bots killed 3-6 s before the dump, NB3b being a fresh server proves the artifact);
+  hudsim 0 overlaps on NB1b and H1b; no dictionary error. Career night rerun (bench, new night files): 13-10, complete, feel ok, no errors. Package rebuilt from e7df79e26 (SOURCE.txt sha e872301f...), exe FDA37030B6EC, mk9.py rerun, -Check ready.
+- BOT VOICES (coordinator, 2026-12-11): voice-120 0c8b8872c merged clean (3fa5a7240), c77abd3b7 scripts/build-tts-agent.sh made
+  executable (release.yml runs ./scripts/build-tts-agent.sh; it was 100644 -> permission denied on the Linux job), voice-pick-120
+  b3f75b8e8 merged clean (28eb07595), cfcf35ba4 safety net fix: is_hl_root counted any folder with a "valve" one, and Windows ignores
+  case, so Steam's %LOCALAPPDATA%\Valve made AppData\Local (TEMP too) a "game folder": the store let saves through anywhere there, and
+  the voices agent's 2 extra failures (only_inside_game_folders, hooks_keep_into_the_app_store) were exactly that: they fail with
+  TEMP=C:\Users\Jameson\AppData\Local\Temp and pass with TEMP on F: on the same binary (safex.ps1), and pass in both after the fix
+  (valve/ needs cstrike/, czero/ or liblist.gam beside it; test a_valve_folder_alone_isnt_a_game). Our runs set TMP=F:\ls-dev\tmp.
+  Gates on cfcf35ba4: cargo 1811 / 5 known, MCP 3/3, tsc 0, plugins 35/36 (gm_botvoice in), Playwright fake suite 532/532 (bot-voices
+  added to pw.c9fake; the first run had 2 server-sections fails from syncing mid-run, clean on rerun), old_careers_load + c9 API 10
+  nights each OK, no-bleed with gm_botvoice on + the pack (bench NB0v/NB1v/NB3v: 0 real, 3 godmode flags = bots killed 1-2 s before
+  the dump), hudsim 0 on NB1v/H1v, Career night with VOICEPACK (cn9.py) 5-13 complete, gm_botvoice running, 245 voices loaded, no errors.
+  Pack zip on dl.lonerstrike.com sha256 79c81c37... = the pin in pack.rs (checked on the bench). release.yml parses (yaml) and looks
+  complete (Linux artifact + sha check, Mac metal lipo, Windows CPU + Vulkan steps, dumpbin, externalBin/extra_bins, hooks.nsh stops
+  ls-tts.exe); not run in CI. ls-tts in the package: inst-c9\src\app\tts-agent\target\release\ls-tts.exe (CPU) and ls-tts-vk.exe
+  (Vulkan) = the voices agent's S:\ls-agents\voices\tc|tv builds, whose 7 tts-agent sources are byte-equal (CR-stripped) to cfcf35ba4;
+  copied to F:\ls-dev\ls-tts*.exe, inst20 copies them (mk9.py). Package exe E6EAADBB3B7A.
+  INSTALL (user pre-approved): 01:21 install-c9.ps1 via task ls-c9i (no hl.exe from Steam running), exit 0; checked after: running app
+  F:\ls-dev\inst-c9\...\loner-strike.exe = E6EAADBB3B7A (file version 1.1.0), mp.dll 055B89FBEB4A in tester and Play, tester plugins
+  updated 01:22 with outdated=[], gm_botvoice in both plugins.ini, live TTS model NOT downloaded (the user does that tomorrow from
+  Bots > AI & voice); the voice pack downloads by itself on the first hosted game. rollback-c9.ps1 -DryRun OK.
+  NOTE for the next run: the fake Playwright suite reached the installed app through Vite's /api proxy (3 harmless "career isn't on this
+  computer" crest POSTs in the user's errors.log at 01:03-01:09); pw9*.cmd now set LS_API=http://127.0.0.1:9.
+- Brain **ls-120cut9 = e68adb15** (fast-forward of ls-120cut8 43064d19 by coop-brain) in ~/regamedll-ls120inst. F:\ls-dev\brain-cut9.dll
+  sha 055B89FBEB4A (rgn9.cmd in F:\ls-dev\rg120n3). Linux: ~/coop-brain/rgd/build/regamedll/cs.so on testbench_ubuntu (381 sources = e68adb15),
+  copied to ~/c9night/cs-cut9.so.
+- Not in c9: co-op per-person scrapbook card (co-op nights run without game feel at all: no career_feel.ini/gm_careerfeel on the hidden
+  server; needs the co-op + feel owners), bot voices (coordinator: to be added when the voices agent is ready).
+- Scripts: Mac scratchpad c9/ (gn9/gt9/c8b/rgn9/pw9f/cn9.py/bplug.sh/oldc8.ps1/mk9.py), PC F:\ls-dev\c9\*, bench ~/c9night, ~/feel.
+- Gates (all on 65acbc9f7 or a4a22a9fd + only the .sma fix):
+  - cargo (gn9.cmd, slot): 1797 pass, only the 5 known (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes);
+    the cut's own tests 73 ok (crash, co-op incl. a_co_op_night, feel, length, maps, careernotify, deeplink). MCP: mcp_route_coverage,
+    every_question_shows_what_its_route_acts_on, areas_cover_their_routes..., what_agents_may_do_with_each_route all pass (the last two
+    failed on coop-120 itself: no area for /api/coop/joined, "coop" not named; core-maps never named get-map/map-instead: fixed here).
+    NOTE: `cargo test -- --include-ignored mcp::` hangs in serve_mcp_for_try (a server test): name the ignored ones instead.
+  - tsc 0. Plugins (amxxlf2): 34/35 clean (gungame deprecation as before) + check-no-server-exec OK; Linux amxxpc on the bench 34/34.
+  - Playwright fake suite (pw.c9fake.config.ts, Edge, both sizes): 506 + 2 = 508/508 (career.spec Hardcore line fixed and rerun).
+    Main/skin suite not rerun: no tool or skin spec/source changed since c8.
+  - Career night (bench, ~/c9night/cn9.py: cut9 cs.so, every c9 plugin + lang + feel assets, night files from this cut's
+    career_plan_files): w1 MR12 with both plans + knows + career_feel.ini: 16-19 after overtime, 35 rounds, 240 kills, result complete,
+    feel result written, server alive, no AMXX/engine errors (only the loner.txt line, fixed after), server restored.
+  - Co-op: two-machine link test (PC coop_host_serve via scheduled task + Mac coop_friend.py over an SSH tunnel) 21/21 PASS.
+    ssh-started processes on the PC die with the session: long runs go through mk8.ps1 tasks.
+  - Crash: crash.rs tests in the suite (no headless script on the branch; real client checks stay in NEEDS-A-PERSON).
+  - HUD no-bleed (bench ~/feel, repo runner feelrun_linux.py + NB/H/E scenarios; NB0csdm/NB0match made from NB0): after a full night,
+    gm_mode classic/csdm/match vs fresh baselines: 0 real differences (one flag: a bot killed 11 s before the classic dump reads
+    takedamage DAMAGE_NO = "godmode=1"; ls_hudcal lists dead players too); killed mid-night + fresh classic with leftover files 0.
+    hudsim.py (Mac, needs PIL: run without -I) 0 overlaps on NB1, H1, H2, H3, H4 (H4.json's label is "H3": rerun as H4/H3a), E1.
+  - Notifications: alerts.rs presets_decide_until_a_kind_is_switched pins Standard = night, sim, message, transfer, worlds; co-op
+    moments are kind night (a_note_is_a_night_moment_that_opens_the_clan).
+  - Old careers (scratchpad c9/oldc8.ps1): c8's own test binary (built from inst-c8's sources on S:, since removed) ran
+    serve_updates_dev and made 3 careers, quick-skipping nights. c8 itself kept failing its own checksum and fell back to the older
+    copy each time (the bug 0b4641691 fixes, seen live). c9: old_careers_load ok (all 3 from career.json, not a copy, 2004/normal,
+    same after a save), c9's API shows them, then 10 nights each, every one still done after a fresh read.
+    The c8-written app folder stays in F:\ls-dev\c9\oldc8\app8 for reruns.
+- Package F:\ls-dev\inst-c9 (src = git -c core.autocrlf=true archive of a4a22a9fd streamed from the Mac, sha256 51c7bf48d11db673...,
+  + gm_careerfeel.sma of 65acbc9f7; SOURCE.txt), built by F:\ls-dev\c9\inst20.cmd (takes a build slot; NEVER set RC before cargo:
+  cargo build scripts read RC as the resource compiler), resources by res8.ps1. exe D69AA878B263.
+  Scripts F:\ls-dev\install-c9.ps1 (backup -> backup-c9.txt, app + tester + Play + brain-cut9.dll 055B89FBEB4A, devexe-c9 -> devexe1205),
+  rollback-c9.ps1 (-> 84be29dd6 + B7B039723D29, needs inst-c8), devexe-c9.cmd (inst-c9, same AI/orders env as c8). Both parse; install-c9.ps1
+  -Check: "ready: tester running=True outdated=[]"; rollback-c8.ps1 -DryRun still OK. Install: mk8.ps1 task, game closed (not done).
+- PC leftovers of mine: F:\ls-dev\c9\ (logs, scripts, oldc8, coop, night), tasks ls-c9/ls-c9b/ls-c9c/ls-c9o/ls-c9p (Ready, idle).
+  Bench: ~/c9night (srv is a symlink to ~/c7night/srv, restored), ~/feel (its own server copy, 537 MB).
+
+## INSTALLED 2026-12-10 16:28: cut c8 (rollback: F:\ls-dev\rollback-c8.ps1 -> c7; backup backup-before-c8-20261210-162346)
+- Verified after install: app F:\ls-dev\inst-c8\target\debug\loner-strike.exe running (exe 3A2C79F640CB, launcher devexe-c8 = 84be29dd6),
+  tester + Play core e9e32b208abe56c1, outdated=[] both, mp.dll B7B039723D29 in tester and Play, botchat-friends/-memory.ini present,
+  tester gm_botchat_selftest visible lines 49 PASS / 0 FAIL (rcon reply truncated as before). rollback-c8.ps1 -DryRun OK.
+- Install went in two passes: install-c8.ps1 (16:23, made the backup) left the plugins at c7 because inst19's first version copied the
+  resource folders (plugins/mods/catalog beside the debug exe, which the app reads as its bundled files) from inst-c7; install-c8b.ps1
+  (16:26) = the same minus the backup, after res8.ps1 laid the resources out from inst-c8's own sources. inst19.cmd now calls res8.ps1.
+  LESSON for the next cut: the debug app's bundled files are target\debug\{plugins,mods,catalog,windows,linux,7zip}; check tester
+  outdated=[core] right after the new app starts.
+- Test tree F:\ls-dev\wt-120lf = test-120 5cbea0bba (synced from a2f6f54a5, every file checked with hash-object). ord.mjs BR old=cut7b new=cut8
+  (backup ord.mjs.bak-c8). Leftovers of mine: F:\ls-dev\c8-appdir, c8-appdir2 (dev-server app dirs, small).
+
+## CUT c8 notes (integration agent, 2026-12-10 ~14:00-16:30)
+- test-120 **5cbea0bba** (package 84be29dd6 + 2 spec fixes) = 02907f9d8 + ux4-120 0f9f8f16b (merge 09d9bcc17; contains ux3/ux2/nav-120 + friends-120: hubs, Jump to, UX 2-4,
+  server sections, settings cleanup, next-steps card, creature test fix; the stray `app/ui/F:\ls-nav\appdir\kits/...` file was already
+  removed in ux4 by d410a1fe4, none left) + team-swap-120 657d631bc/20bb854f5 (merge 7a3e06710; conflicts: mcp/routes.rs /api/career keeps
+  the swap's /lineup text AND friends' /friends; Team.tsx plates keep swap's dim/moved classes AND the Ringer mark) + intent-120 49f62db49
+  (merge f8b6a02d5; 0100d3540/e2346fa95/5b9eb414b were already in) + 84be29dd6 (MCP tests read source with CRLF->LF: fixes
+  every_question_shows_what_its_route_acts_on and areas_cover_their_routes_and_the_new_features_are_described on autocrlf=true checkouts).
+  Already in, checked with merge-base: sandbox ef3f0775c(e9f1b4b1a)/8f680fc05/8136c0b63, banter 5e265f533, mapchg a40265bd5.
+- Brain ls-120cut8 **43064d19** (regamedll-ls120inst) = ls-120cut7b 19dd37f9 + friends-cut7b 3f27a031 + tac-cut2 a3d874f3 (cad0c28b already in).
+  F:\ls-dev\brain-cut8.dll B7B039723D29 (rg120n3, rgn13.cmd). NOT tac-doctrine/playbook/yard-human/allinone.
+- Scripts: Mac scratchpad integ/c8 (mk8.py <hash> <brain> -> out/install-c8, rollback-c8 (-> c7), devexe-c8), PC F:\ls-dev\c8\*.
+  guardq8.ps1/gord8.ps1 = guardq2/gord that count only hl.exe from the Steam library (another agent's F:\ls-feelp client stopped the queue).
+  inst19.cmd builds the package in target-120lf (F: too full for a 15 GB copy of inst-c7\target) and copies exe/pdb + resource dirs.
+  PC build slots: F:\ls-buildslots\slot1|slot2 (mkdir, name inside, remove after) for every cargo run.
+- Gates: plugins 33/34 clean (known gungame deprecation warning) + check-no-server-exec OK; tsc 0; cargo 1718 pass / only the 5 known
+  (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes); mcp_route_coverage, every_question...,
+  areas_cover... pass; the same 3 on a CRLF checkout (crlf8.ps1: all 314 .rs to CRLF, recompiled, pass, restored byte-identical);
+  fake suite (pw.c8fake = bots.config + share specs, Edge) 460/460; harness prep+self: selftest 1035/0; stress 12/12 into
+  ze_jurassicpark4, 0 crashes, no error logs (brain b7b039723d29); modes2 19/19 OK, bad 0, no error logs (first try stopped at 18/18 by
+  another agent's F:\ls-dev\hlcrash hl.exe); main suite (pw.c8main: skin-* + the cut's changed tool specs, tools dev server 8048 on skins-game) 198/214:
+  2 stale spec strings fixed in 5cbea0bba (pre-existing since before c7), the other 14 were the test game (skins-game has no maps/creatures): pw8x reran
+  the 4 specs on F:\ls-dev\hlcopy (as the UX agent did): 126 passed, 2 skipped (opt-in LS_TOOLS_WRITE), 0 failed.
+  US English check (app/ui, site, plugins, mods) 0 hits; Rust-side hits identical to c7 (identifiers/format keys).
+- Package F:\ls-dev\inst-c8 = git archive of 84be29dd6 (sha256 08ef9a62db952708...; 5cbea0bba only changes two specs), built by
+  inst19.cmd, exe 3A2C79F640CB. install-c8.ps1 -Check passes.
+- Shared scripts patched for the coordinator: guardq/guardq2/gord/gord-rf and every install-*/rollback-* count only hl.exe from the
+  Steam library (originals in F:\ls-dev\c8\oldbak). NOTE: from a plain scheduled task (mk.ps1) an elevated process's path reads
+  empty, so the guard counts it as the user (safe but stops jobs when an agent's ssh-started client runs); my tasks use
+  F:\ls-dev\c8\mk8.ps1 (RunLevel Highest), which reads every path.
+
+## INSTALLED 2026-12-10 04:36: cut c7 (rollback: F:\ls-dev\rollback-c7.ps1 -> cf3a; backup backup-before-c7-20261210-043446)
+- App+plugins: test-120 a2f6f54a5 (package F:\ls-dev\inst-c7 via inst18.cmd, launcher devexe-c7.cmd copied to devexe1205.cmd).
+  test-120 HEAD is now 02907f9d8 = a2f6f54a5 + intent-120 5b9eb414b (Windows Vulkan CI fix: Ninja in MSVC env, short target dir;
+  scripts/build-intent-vk.ps1) - CI/handover only, not in the package.
+- ls-intent-vk.exe in the package = order agent's F:\ls-train2\t-vk build (identical sources to test-120).
+- Brain ls-120cut7b 19dd37f9 = cut7 8b122a11 + ride fix (kicked kart driver crash), F:\ls-dev\brain-cut7b.dll 82BC59607213,
+  in tester + Play (verified by hash after install). cut7 alone: brain-cut7.dll F6A487870ECA.
+- Checks: cargo 1700/5 known (+ignored MCP coverage passes); tsc 0; plugins clean; no-server-exec OK; Playwright 374/374 non-skin
+  + skin specs 14/14 (dev server 8048); Career bench night 16-13 clean; CZ hostage OK; harness on cut7: selftest 1035/0, orders,
+  mateq, stress 0 crashes, modes2 16/19 (race BADs = pre-existing ride crash, also on cut6 in bbrace), regcut2/bb/plansmem/bbrace
+  clean; on cut7b: ride-fix agent's rf run (modes2 19/19, bb/race x4 12/12, ZE 3/3) + my stress 32/32 0 crashes + modes2 0 bad.
+  Tactics verdict OK (clean bench: T win 80->73%, CT traded 2->6%). Installed tester: plugins updated 04:36, mp.dll 82BC59607213,
+  tester+Play outdated=[]; gm_botchat_selftest via console shows PASS lines (rcon reply truncated, summary not visible; same
+  gm_botchat source as the harness 1035/0).
+- Known/open: he_kart-race ride crash fixed only in cut7b brain; fun_allinone suicides higher on new brain in regcut2 (29 vs 17).
+  Vulkan CI fix merged but not yet exercised in CI.
+
+## CUT7 notes (history) (integration agent, 2026-12-09 ~23:00)
+- test-120 now 11d5fdb76 = cf3ad86a6 + career-more 05bacc546, skins 78022a8e1, share 83fb99eb5, community a4ba54599, trail 07ca71c24,
+  trail-career 2c7b867af (2cb6bc4dc re-applied by hand: TrailSwitch in career/parts.tsx RolePanel + overlay bar), intent-vk 23eda41f1,
+  cut7-switches 11d5fdb76 (LOGO_ON_PLAYERS, FLAGS.skinStudio/share on, Clan->Skin Studio link, skins delete fix 5a614972b).
+  Pending: cut7-sharefix (worktree ~/loner-strike-120sf; share privacy gaps from the security review).
+- Brain ls-120cut7 8b122a11 (regamedll-ls120inst) = cut6 + tac-cut (resolutions = trial-cut6-tac 78da099d) + trail 7cce7df5 +
+  career-trail 1b83a0ff + ZE 80add236; F:\ls-dev\brain-cut7.dll F6A487870ECA. Tactics A/B verdict (cut6 vs merge, no plans) pending (~17:40 their time).
+- PC: F: was full (69 MB); deleted old targets + inst-c3e4/c7f5/pc/f0c5/8412/ef3f/ac11 (approved). KEEP inst-2aff (rollback-6329 uses it).
+  html-to-image 1.11.13 added to C:\Users\jameson\Loner-Strike\app\ui\node_modules (sha512 checked).
+- Scripts (scratchpad copies in .../scratchpad/integ): F:\ls-dev\ist.ps1 (status), bcp.ps1 <name> (copy brain), c7amxx/c7tsc/givk.cmd,
+  pw7.cmd + wt-120lf\app\ui\pw.cut7.config.ts (Play+career*+skin-*+share+sprays), c7h-<step>.cmd (logs ordlog-c7), ord.mjs BR old=cut6 new=cut7
+  (backup ord.mjs.bak-c7). ls-intent-vk: givk.cmd -> F:\ls-dev\ls-intent-vk.exe (copy into inst\src\app\intent-agent\target\release\ls-intent-vk.exe).
+- Done: plugins clean, no-server-exec OK, tsc 0, intent OK. To do: givk, gn3, pw7, harness, Career night, CZ hostage, package+scripts.
+- CHECK LIST ADDITION (user, 2026-12-09): every check run includes the ignored MCP coverage test (gn3.cmd runs
+  `cargo test -- --ignored mcp_route_coverage`) and an MCP parity check for new features: every UI action has a route (or LEFT_OUT
+  with why), each route has an agent-usable description, AREAS/catalog list them sensibly. cut7: parity agent on branch cut7-mcp
+  (worktree ~/loner-strike-120mcp). Merged so far after switches: cut7-sharefix (agent render = {ok,template,width,height} only),
+  a6fef2233 (23 routes' MCP policy). test-120 68bbd3bde.
+- 23:20 state: test-120 a2f6f54a5 (+ cut7-mcp 91fb2a6bd/fad04e2c2, Career spec fixes a85429c82, serve_updates_dev committed as
+  app/src-tauri/src/devupdates.rs: it was an uncommitted edit in wt-120lf and my sync wiped it -> harness "APP NOT UP").
+  Results so far: Career bench night clean (16-13, ~/c7night on testbench_ubuntu), CZ hostage OK (F:\ls-dev\czc7, czc7-sum.txt),
+  pw7 368/386 (12 skin specs need dev server -> sk7.cmd/sk7.ps1 on port 8048 with LS_API; 6 Career fixed by a85429c82),
+  gn3 at 11d5fdb76: only 5 known + 2 MCP (fixed since). Queue q-c7c: givk, gn3b (tn-c7b.log), sk7, pw7; then rerun harness c7h-*.
+  Package/install scripts: scratchpad/integ/mkscripts.py <tag> <hash> (from cf3a ones in scratchpad/integ/pc) -> out/.
+- 00:45 (12-10): cargo 1700/5 known (tn-c7b.log, coverage passes); pw7 374/374 non-skin; sk7 skin specs 14/14; harness h1:
+  selftest 1035/0, orders+mateq ran, no error logs; stress 32/32 0 crashes; modes2 16/19 OK, 3 BAD around he_kart-race:
+  first-chance crash 00:14:56 in FreeVehicle (cs_bot_ls_ride.cpp:1553, stale mover ent) - ride.cpp unchanged cut6->cut7, same map
+  crashed Dec 8 too, ef3f modes2 had a race BAD too => pre-existing, not new (tell ZE/ride owner). Tactics: tac-cut OK on PC light/knife;
+  bench no-plan merge arm being re-run (first ran on incomplete cmake build without light.cpp) - verdict PENDING.
+  ls-intent-vk for this cut = order agent's F:\ls-train2\t-vk build (sources identical) -> F:\ls-dev\ls-intent-vk.exe.
+  release.yml vk step: serialized env edited locally (uncommitted) pending givk2 (clean CI-like build, F:\livk2).
+  User approved overnight install ONLY if every check passes incl. Tactics verdict; else report.
+- 02:50 (12-10): harness all clean (regcut2 alive all, bb won/no errors, plansmem ok, bbrace new 0 bad vs old 2 bad).
+  Tactics corrected verdict OK (T 80->73%, CT traded 2->6%). Ride-fix run (rf-run.cmd, ord-rf.log, brain-ridefix EBFE288A1041,
+  branch ride-fix 19dd37f9 in ~/regamedll-ridefix) from 02:46; then inst18.cmd builds F:\ls-dev\inst-c7 (test-120 a2f6f54a5,
+  q-inst.log, inst18.log INST18END). Scripts install-c7/rollback-c7 (-> cf3a)/devexe-c7 generated + uploaded (not parse-checked yet: pp2.ps1).
+  CI vk fix NOT found (serialized env didn't help; "VCEnd batch label" error) - release.yml untouched; suggested order agent owns it.
+- givk (Vulkan) fails on a first build: the vulkan-shaders-gen ExternalProject steps race (install before configure); re-run in the same F:\livk.
+
+## NEXT CUT (big) - brief from the coordinator 2026-12-09 ~21:00
+Base: test-120 cf3ad86a6 (installed) + brain ls-120cut6 8b62cfbd. Merge in a testable order, checks per step, tell the coordinator conflicts.
+App/plugins (pre-checked with git merge-tree against cf3ad86a6):
+- career-more-120 664f42562 (contains career-120 + UX audit; a4bb0247d in it): 220 commits, CONFLICTS only in app/ui/tests/app-fakes.ts and
+  app/ui/tests/bots.config.ts (zelist's play-maps additions vs Career's: keep both; bots.config testMatch = union).
+- skins-120 cfded4bf3 (10, clean), share-120 4db34f062 (8, clean; has security fix 6c17a60de), community-120 0fbba0ec0 (6, clean: CZ hostage AI,
+  sprays logo-only), trail-120 ae044f005 (3, clean). Career uses trail-career-120 (fb9d734ee, 161 ahead, same 2 test-file conflicts): reconcile
+  with trail-120 after career-more is in.
+- intent-120 0100d3540 + e2346fa95 (Vulkan packaging: Windows ships ls-intent-vk; build it with --features vulkan (needs Vulkan SDK on the PC),
+  copy the exe into the package like ls-intent (inst*.cmd), check the AI & voice tab).
+- Then switch on what waited for merges: Career LOGO_ON_PLAYERS flag, share buttons in Career/Skin Studio, Skin Studio link from Clan;
+  voice preview stays OFF until voice-120.
+- HOLD bases-120's 7 newer balance commits (815e75efd..) until the Base Builder agent says in band.
+Brain (regamedll-ls120inst, new branch from ls-120cut6): tac-cut whole (~/regamedll-ls120plans tac-cut = ls-120plans 6e111924 + 368f9343 2a405bdf
+  76bb59b9 c956ec9e 5cc5067f; see ~/loner-strike-plans120/HANDOVER-tactics.md; WAIT for the Tactics agent's cut6-vs-merge no-plan A/B verdict),
+  career-plans (Career brain: calls/knows/dryrun/CT fixes; ~/regamedll-career), the trail brain branch, ZE 80add236 (default-off pieces).
+  NOT deathrun ls-120move, NOT friends.
+Checks: the full suite as for cf3a (plugins, check-no-server-exec, gn3 Rust, gi, tsc, Playwright Play suite via Edge (pw.play.config.ts; add the
+  Career/Skin/share/sprays specs to a config the same way), harness prep+self+orders+mateq in one gord run, stress, modes2, regcut2, bb, plansmem,
+  bbrace), plus a Career night on the bench, a CZ hostage check, and the security bits (crest validation, share privacy).
+  Mojibake scan after every merge: for f in $(git diff --name-only cf3ad86a6 HEAD) compare counts of "Ã[^ ]|Â" (banter 958fc5a13 broke this once).
+Workflow reminders: memory-gated queue F:\ls-dev\guardq.ps1 / guardq2.ps1 (start <67 GB, stop >71); sync with ~/loner-strike-120/synclf2.sh <base>
+  (verify with git hash-object --no-filters on the PC); package: git -c core.autocrlf=true archive HEAD -> F:\ls-dev\inst-<x>\full.tar + instN.cmd
+  (copy of inst17.cmd; robocopy the previous inst's target); scripts install/rollback/devexe-<x> from the cf3a ones (rollback-<x> goes back to cf3a,
+  backup-cf3a.txt chain); parse-check with pp2.ps1; no install without the coordinator's ask. No Mac jobs while the user plays CS on the Mac.
+
+## INSTALLED 2026-12-09 20:27: cut cf3a (rollback: F:\ls-dev\rollback-cf3a.ps1, backup backup-before-cf3a-20261209-202346)
+- test-120 **cf3ad86a6** = f2d07e1e8 + intent 619ad1cd1, 460048457, 3ed09582d + launchfix 618e93f95 + bases e8083494c + sandbox e9f1b4b1a
+  (voice.rs: orders cfg writes inside @IN/@OUT, confirmed by the sandbox agent) + banter 958fc5a13 and its UTF-8 repair 5e265f533
+  (958fc5a13 had re-encoded gm_botchat's 184 non-ASCII lines) + zelist 9b8052b08 + ze_nuke removal (cherry-pick 8808eeec7 of pc-120 53f3c165d; pc-120's ef0bf31c5 NOT in).
+- Brain ls-120cut6 **8b62cfbd** (regamedll-ls120inst) = a68ee887 + ls-120pt 9c73d6cd + f5bfcc5c; F:\ls-dev\brain-cut6.dll E8BB23673553.
+  Tactics tac-cut does NOT cherry-pick onto it (needs ls-120plans 6e111924): next cut brings tac-cut whole.
+- Package F:\ls-dev\inst-cf3a (inst17.cmd), launcher devexe-cf3a.cmd (Full v4 F:\ls-ai-full4, Light v4 F:\ls-ai-light4, orders run 6),
+  install-cf3a.ps1 (-Check passes) / rollback-cf3a.ps1 (back to f2d07e1e8 + 7D91F54CCAB8, v1/Light 11 launcher).
+- Mac sync script: ~/loner-strike-120/synclf2.sh <base> (rewritten). Queue runner on the PC: guardq.ps1 / guardq2.ps1 (memory-gated 67/71, retries;
+  guardq2 also kills the harness's hlds/test app). Harness steps as o-<step>.cmd; logs F:\ls-dev\ordlog-ef3f, ordlog-cf3a. New harness step: bbrace.
+- Playwright on the PC: no Playwright browsers; use Edge (pw.play.config.ts in wt-120lf\app\ui, pw.cmd).
+- Note: "self" must run in the same gord invocation as prep (alone it gets no answer).
+
+## In progress (old)
+Nothing. The snipers cut (d35f) is installed. Next agent: wait for the coordinator's next merge list.
+On hold for the next cut: intent-120 5cd90cce2 ("an order the model is sure of is never swallowed"). It conflicts with
+test-120 f2d07e1e8 only in gm_botchat.sma cmd_selftest (banter's mate_lines/mate_about tests vs intent's ORD_CANT test,
+added at the same spot): keep both blocks. Held by the coordinator (1 false order with the model in 2 of 3 runs; AI
+Conversation agent saw "follow who lol" and "cant atm" on small talk). The order agent once quoted a24acd355, a hash that
+doesn't exist: check hashes with `git cat-file -t` before merging. Next cut list (from the coordinator, when ready): launch fix,
+Linux sandbox, Tactics pairs, ZE ride fix, deathrun, Base Builder, the order fix once it holds 0 false.
+Note: fun_allinone still time was a bit higher on the sniper brain (12-19% vs 7-9%); told the coordinator.
+
+## How things are built (Mac edits only; heavy work on the PC, ssh host `jameson_pc`, -o ConnectTimeout=10)
+Scripts: the Mac scratchpad copy was cleared on 2026-12-08; the working copies are on the PC in F:\ls-dev (ord.mjs, gord.ps1, stopord.ps1,
+  install-*/rollback-*/devexe-*, inst*.cmd, rgn*.cmd, gn3.cmd, g5.cmd, amxxlf2.ps1, tsc.ps1, q2.ps1, snapu.ps1, fin.ps1, vts.ps1, pl.ps1, sym.ps1).
+  synclf2.sh (Mac) is gone with the scratchpad: it tar-copied `git diff --name-only <base> HEAD` (and deletions) into F:\ls-dev\wt-120lf.
+- Sync test-120 to the PC test tree: `bash $S/synclf2.sh <base-commit>` (changed files since base -> F:\ls-dev\wt-120lf).
+  After a tar sync touch .rs files (cargo uses mtimes).
+- Plugins: `F:\ls-dev\amxxlf2.ps1` (all), `amxxm.ps1` (BB/shero mods). UI types: `tsc.ps1`.
+- Rust tests: gn3.cmd (CARGO_TARGET_DIR target-120lf, -j 2; 5 old failures are known: pyrandom x2, wad_list_tricks,
+  wads_beside_the_project, export_carries_own_includes). mcp_route_coverage must pass.
+  Do not run cargo while the throwaway app (target-120lf exe) runs: LNK1104.
+- Helpers: ls-intent/ls-voice release builds via g5.cmd (target-intent-rel / target-voice-rel, /O2 flags for voice).
+- Brain: `git bundle create $S/rgn3.bundle <branch> ^2d79465`, a rgnN.cmd (copy of rgn7.cmd with branch+commit),
+  builds in F:\ls-dev\rg120n3 (checkout -f), MSBuild CL_MPCount=2. Copy mp.dll/pdb to F:\ls-dev\brain-<name>.dll.
+- Package: `git -c core.autocrlf=true archive --format=tar HEAD` -> F:\ls-dev\inst-<x>\full.tar, instN.cmd (copy of inst10.cmd:
+  extract, copy ls-voice/ls-intent, robocopy previous inst target, vite build, cargo build -j 2).
+- Install: install-<x>.ps1 / rollback-<x>.ps1 / devexe-<x>.cmd made from the previous cut's (python replacements);
+  check with F:\ls-dev\pp.ps1 (parser), `install-<x>.ps1 -Check`, then run via `mk.ps1 ls-instf "...install-<x>.ps1 > log"`.
+  The installer stops if hl.exe runs, backs up, swaps the app, updates tester+Play (second pass if needed), copies brain,
+  maps (only missing files) and voice test (only missing files, listed in added-<x>.txt).
+- Every long job runs through `guard.ps1` (below normal; stops if hl.exe starts) via scheduled tasks `ls-gn`, `ls-upd`, `ls-e2e`.
+- Commit memory: check `systeminfo | findstr "In Use"` (limit ~72 GB); compile with -j2 above ~55-65 GB.
+
+## Throwaway server and test harness
+- Server F:\ls-dev\tsrv\zz-upd (port 27050, 127.0.0.1), test app from target-120lf (`serve_updates_dev`, API 127.0.0.1:8038),
+  game copy F:\ls-dev\hlcopy. Driver F:\ls-dev\ord.mjs (the PC copy is the source now), run with
+  `mk.ps1 ls-upd "...gord.ps1 -steps \"step1 step2\""`, log F:\ls-dev\ord.log (ends ORDEND; "ORDEND INGAME" = the user opened the game).
+  Stop with stopord.ps1. BR.old/BR.new at the top of ord.mjs name the brains compared.
+- Steps: prep (update + zz plugins), self (selftest), stress (32 map changes into ze_jurassicpark4; BRAIN default in ord.mjs),
+  modes2 (19 mode changes: bots fight, race/deathrun state right), reg/reghot/regcut* (mode regressions), bb (Base Builder 4 maps),
+  plansmem (Tactics), session2 (orders from F:\ls-dev\tmp\sess2.tsv), orders (order model on/off), banter / banterfull (small talk),
+  mateq (teammate questions), notread (chat sections not read), tl (Translocator), onepass (update order), oldbuild.
+- AMXX crashes: ls_crash.log in the server's cstrike; symbolize with sym.ps1 (llvm-symbolizer + the brain's pdb).
+
+## Open items / known
+- AMXX map-change crashes: fixed by mapchg-120 (no server_exec). Racing stuck mode: fixed (modes reset at map start).
+- Dustwood: bots still 40% of the time with no round end in 5 min (ZE agent). Scoutz bots stuck ~10%. Deathrun still ~45%.
+- New plugins + an older brain: ls_cmd falls back to the queue (answers needed at once get none) - ship them together.
+- A local tag `pre-snipers` on test-120 (harmless; deletion was blocked by the safety hook).
+- AI & voice tab doesn't name Full's local file (only the order model says "local test file"); banter 3c901b3fa adds it.
+
+## Rules followed
+Never touch live servers; never print/log passwords, rcon, tokens or keys; don't read ssh config/keys. The app API only on the PC.
+No pushes, no merge to main, no uploads, plain commit messages without Co-Authored-By. Don't edit other agents' worktrees.
+Never bare `git stash`. One heavy job at a time, below normal, F: only, keep C: above 8 GB. If hl.exe runs, touch nothing and wait.
+Condition Zero: leave alone. No recursive deletes in home folders; back up before overwriting. Poll in the foreground (<178 s),
+no detached waiting loops. Report at milestones, briefly, plain text. User-facing text in US English.
+
+## Note for c10 (coordinator, 2026-12-10 ~23:50): ZE harness fix
+- F:\ls-dev\ord.mjs patched by the ZE agent (backup ord.mjs.bak-zeg): ZE steps now wait for ZE_ROUNDS (default 3) gm_ze round ends (cap max(step secs, 600 s/round)) and print a `zeSum` line (rounds, escapes + humans out, zombie wins, infections, map deaths). New step `zecheck`. Proven: `ZE rounds 2 escaped 1 ... infected 27 humans died 6`, no errors.
+- Old ZE "kills 0, roundend 0" lines were never a fault (ZE logs infections; rounds run up to 9 min). ZE steps now take ~7 min/round (~21 min at default).
+- "humans out" prints only with the new gm_ze (ze-grad-120 a3f2c776c).
+- Brain ze-grad d782c45d (swim up when out of air) is in the SHARED swim drive: all-mode regression needed when it lands in c10.
+
+## Note from the yardstick agent (2026-12-10 ~23:45): yard-human for c10
+- yard-human **f94d29b6** (PC F:\ls-yard\mp-h13.dll): bot_ls_human default 255, now **classic competitive play only**
+  (LsHumanMode; off in ZE/ZP, deathrun, HNS, surf/kz, race/Death Race, rides, soccer, Fun, jail, BR/Last Stand/CSDM/Gun
+  Game/Jailbreak via bot_deathmatch, free-for-all, Base Builder / knife arena via ls_mode, the gm_weapons one-gun modes,
+  paintball via gm_nobomb). Not detectable by the brain: Superhero (shero) and War3 on de_ maps keep the texture (classic
+  rounds with powers). Please include mp-h13 as BR.new in the mode regression (reg / regcut / modes2 + the ZE zecheck)
+  for c10; the deathrun agent's queue too. Expectation: every non-classic mode = the bot_ls_human 0 path.
+- Note (coordinator, 2026-12-11 ~02:40): the graduate agent accidentally deleted the bench's ~/c7night/srv/lstrace.csv (~122 MB brain trace; ~/c9night/srv is a symlink to it) after the c9 night had finished; cn9.py doesn't read it. Also ~/c7night/srv/valve/dlls/hl.dylib + director.dylib became separate copies (same content). Rebuild the trace by rerunning the night if ever needed.
+- c10 queue note (coordinator, 2026-12-11 ~03:00): graduate-120 done (handover ~/loner-strike-graduate/HANDOVER-graduate.md, e0463b970): all Beta/Experimental labels gone except ZE (ze-grad-120). Open for c10: 2 weapons Playwright specs failing before and after (find + fix root cause, don't skip); grad-voice-persona 68ae64485 waited for voice-120, which is now in test-120, so review/merge it in c10.
+- c10 user request (2026-12-11): remove the "The menu moved" card entirely (user: not needed). Remove its component/usage, locale keys, any MCP/route bits and tests.
+- c10 copy fix (user confused 2026-12-11): bots.json botVoices.liveOff "Off. Bots say pack lines and type the rest." reads like live voices don't exist. Make the off state say how to get them, e.g. "Off. Turn on to download the voice model ({{size}}) and hear bots say anything. Until then they say pack lines and type the rest." Check the other live* states read clearly too.
+- c10 note (coordinator, 2026-12-11): brain must take allinone-ze (a0eed7ab) TOGETHER with allinone-fix, never allinone-fix alone (Dustwood regression: 1 escape vs 5). ZE Jurassic gap on cut9+tac-doctrine+yard-human vs cut9 being bisected by the ZE agent; don't ship c10 brain until resolved.
+- NEW GATE for c10+ (coordinator, 2026-12-11): careerteams-120 adds scripts/career-night-tests/standin.py, a protocol-48 stand-in PERSON client (server sees a real player). Every cut must run a real-person Career night on the local app path (api_play / app_api::launch with the test launcher): scrim + match + co-op (two stand-ins), checking team composition, /ready live-on-3, result back in career, HUD/voice lines. Hidden-server-only tests are no longer enough.
+- c10 (coordinator, 2026-12-11): trailfix-120 (755976441, 6b8322b2e, 6b71e9886, 69c8be475). gm_trail parser bug hits ALL branches with gm_trail incl. normal Play: cherry-pick 69c8be475. Brain: the published ls30 has NO trail support and setup reinstalls it over trail-capable cuts; c10 brain release must include career-trail and foundation.rs pin bump (release needs user OK). Conflict expected with careerteams-120 in career/mod.rs play handler (plans_into_game).
