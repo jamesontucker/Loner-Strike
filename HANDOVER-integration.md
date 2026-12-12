@@ -165,6 +165,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - Bisect queued (rgbis.cmd builds brain-bis-cf2a3c76 = cut9+modeplans+yard-human and brain-bis-44598b8b = +dr-120; ordbis.cmd
     runs zec10 with BR_OLD/BR_NEW, which ord.mjs now reads from the environment; backup ord.mjs.bak-c10c). Not yet split:
     9786bb28 allinone-ze (mapio hurt zones, LsSteer) and b40d2662 ls-practice.
+  - Bisect STOPPED 12-12 00:15 before its first round ended (coordinator: ze-grad found the stall, dr-120's LsDrLinkJump edge
+    search in LsDrPathTick for ZE humans, bot_ls_drtest 4096 removes it; the deathrun agent fixes it on dr-120). ze.txt back to
+    the full rotation. **When the dr-120 fix lands: merge it into ls-120cut10, rebuild Windows + Linux, rerun zec10 vs cut9.**
+- HNS stuck question (coordinator 12-12): hns_floppytown, cut9 / cut10b / cut10b + bot_ls_drtest 4096 (sent before gm_mode and
+  after), two runs each: ord.mjs step hnsdr (BR.newdr, extraK; backup ord.mjs.bak-c10d), F:\ls-dev\c10\ordhns.cmd ->
+  ord-hnsdr.log. Results below.
+  - Found on the way: **zz-upd's hidenseek.amxx was from 12-08**: every HNS run in this cut (regc10, c10rep) used it, not
+    modeplans' plugin. The gate amxxlf2.ps1 compiles plugins\ + gungame + gm_simrec only, never mods\hns (the app builds mod
+    plugins on the player's machine). Now F:\ls-dev\c10\amxxmods.ps1 compiles mods\**\scripting\*.sma into F:\ls-dev\amxx120m:
+    hidenseek.sma at 757125cb9 compiles (2 warnings, both already in eff372785: CsTeams / CsInternalModel redefined); 14 of 141
+    clean overall, the rest need includes that aren't in the repo (superheromod, amx_settings_api, fvault, ColorChat...: the
+    app's mode install brings them), so that's not a gate yet. hnsdr runs with amxx120m's hidenseek.amxx (old one:
+    F:\ls-dev\c10\hidenseek.amxx.bak; the new one stays in zz-upd).
   - **Frame stalls found (ze-grad agent, 2026-12-11 ~23:50 PC): dr-120's deathrun edge-jump search, `LsDrLinkJump`, run
     for ZE humans. Owner: the deathrun agent (dr-120).** ls_perf spike log on ze_jurassicpark4:
     - cut10b (A5CAF1C64A1C) frames of 2.5-4.2 s, all in UpdatePathMovement -> LsDrPathTick; cut9's worst 118 ms.
