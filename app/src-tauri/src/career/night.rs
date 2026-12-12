@@ -187,9 +187,21 @@ pub fn profile_db(c: &Career, players: &[&Player]) -> String {
 
 /// people_fixed.ini ([people] for gm_people)
 pub fn people_ini(c: &Career, players: &[&Player]) -> String {
+    people_ini_for(c, None, players)
+}
+
+/// people_ini for one of your nights: an ask a player agreed to in the Locker room ("stop
+/// rushing") changes how he plays it (lockermem.rs nudge)
+pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> String {
     let mut out = vec!["; Written by Loner-Strike for a Career night (read only on one).".to_string(), "[people]".into()];
     for p in players {
-        let p = &super::people::tonight(p);
+        let mut p = super::people::tonight(p);
+        if let Some(n) = n {
+            let (a, t) = super::lockermem::nudge(c, n, &p.id);
+            p.stats.aggression = (p.stats.aggression as i32 + a).clamp(0, 100) as u8;
+            p.stats.teamwork = (p.stats.teamwork as i32 + t).clamp(0, 100) as u8;
+        }
+        let p = &p;
         let mut traits: Vec<String> = p.traits.split_whitespace().filter(|t| !t.starts_with("temper=") && !t.starts_with("style=")).map(String::from).collect();
         traits.push(format!("temper={}", temper(p.stats.nerve)));
         // (a style in the traits wins over the position's: a lurker who's an anchor tonight)
@@ -285,7 +297,7 @@ pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
     let all: Vec<&Player> = fired.iter().collect();
     let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
     std::fs::create_dir_all(data).map_err(fail)?;
-    for f in [RESULT_FILE, LIVE_FILE] {
+    for f in [RESULT_FILE, LIVE_FILE, super::lockermem::RESULT] {
         match std::fs::remove_file(data.join(f)) {
             Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(fail(e)),
             _ => {}
@@ -294,7 +306,15 @@ pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
     crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all).as_bytes()).map_err(fail)?;
     // (each player's voice from his card, by the name the game shows: gm_botvoice reads it at map start)
     crate::botvoice::pin_all(&crate::botvoice::dir(dir), &voice_pins(c, &all));
-    crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini(c, &all).as_bytes()).map_err(fail)?;
+    crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini_for(c, Some(n), &all).as_bytes()).map_err(fail)?;
+    // (what was said in the Locker room, for the bots tonight: lockermem.rs; none, no file)
+    match super::lockermem::ini(c, n, &id) {
+        Some(text) => crate::sys::write_atomic(&data.join(super::lockermem::INI), text.as_bytes()).map_err(fail)?,
+        None => match std::fs::remove_file(data.join(super::lockermem::INI)) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(fail(e)),
+            _ => {}
+        },
+    }
     // (the clans' logos on their player models: gm_scrim reads "models<team>=" in plugin_precache)
     let mut ini = match_ini(c, n, &id);
     if let Some(g) = g {

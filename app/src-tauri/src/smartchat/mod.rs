@@ -283,6 +283,33 @@ pub(crate) fn talk_reply(req: &ReplyReq, wait: Duration) -> Result<String, Strin
     Err(why)
 }
 
+/// One short line from the model the Career Locker room keeps up, for a prompt that isn't a chat
+/// reply (career/lockermem.rs reads what you typed for a promise or a plan with it): greedy, one
+/// line, `n` tokens at most. None when it isn't ready, is busy or too slow.
+pub(crate) fn complete_now(prompt: &str, n: u32) -> Option<String> {
+    let (port, model) = with_run(|r| {
+        let x = match r.trial {
+            Some((t, _)) => r.get(t.id),
+            None => r.running.iter().find(|x| x.server.model.mode != catalog::PromptMode::Trained),
+        };
+        x.filter(|x| x.ready).map(|x| (x.server.port, x.server.model))
+    })?;
+    if IN_FLIGHT.fetch_add(1, Ordering::SeqCst) >= 4 {
+        IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
+        return None;
+    }
+    let (path, body) = if model.mode == catalog::PromptMode::Chat {
+        ("/v1/chat/completions", json!({"messages": [{"role": "user", "content": prompt}], "max_tokens": n, "temperature": 0.0, "stop": ["\n"], "chat_template_kwargs": {"enable_thinking": false}}))
+    } else {
+        ("/completion", json!({"prompt": prompt, "n_predict": n, "temperature": 0.0, "stop": ["\n"], "cache_prompt": true}))
+    };
+    let res = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(GEN_TIMEOUT).json(&body).send();
+    IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
+    let v: Value = res.ok()?.json().ok()?;
+    let text = if model.mode == catalog::PromptMode::Chat { v["choices"][0]["message"]["content"].as_str() } else { v["content"].as_str() };
+    text.map(|t| reply::plain(t, 120)).filter(|t| !t.is_empty())
+}
+
 /// The model your own game uses: the chosen one, if it's downloaded.
 pub(crate) fn chosen() -> Option<&'static Model> {
     Some(picked_model()).filter(|m| runtime::has_model(m))

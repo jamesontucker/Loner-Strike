@@ -33,6 +33,7 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
         <div className="rooms-setl">
           {view.recordings && <Storage view={view} setView={setView} />}
           <ThisCareer view={view} setView={setView} />
+          <LockerMemory view={view} setView={setView} />
           {view.career.league && <LeagueSettings view={view} setView={setView} />}
           <CoopHost view={view} setView={setView} openTab={openTab} />
         </div>
@@ -105,6 +106,36 @@ function Storage({ view, setView }: { view: View; setView: (v: View) => void }) 
           <BusyButton className="btn primary" busy={busy(key)} label={t("rooms.settings.save")} busyLabel={t("night.saving")} onClick={save} />
         </div>
       )}
+    </section>
+  );
+}
+
+/** What the bots remember from the Locker room (lockermem.rs): how much, and clearing it all (each
+ *  bot's list, with a forget per moment, is in the Locker room) */
+function LockerMemory({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const ask = useConfirm();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const count = (c.talked ?? []).filter((m) => m.until >= c.week).length;
+  const key = `career:talked:${c.id}:clear`;
+  const clear = () =>
+    run(key, async () => {
+      if (!(await ask(t("lockermem.clearAsk"), { ok: t("lockermem.clearOk"), danger: true }))) return;
+      const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/talked/forget`, {}).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(v)) return toast(v.error, true);
+      setView(v);
+      toast(t("lockermem.forgot"));
+    }, t("lockermem.forgetting"));
+  return (
+    <section className="rooms-box career-lockermem">
+      <h2>{t("lockermem.settingsTitle")}</h2>
+      <p className="rooms-small rooms-dim">{t("lockermem.settingsText")}</p>
+      <div className="rooms-row">
+        <span className="rooms-small">{count ? t("lockermem.count", { count }) : t("lockermem.none")}</span>
+        {count > 0 && <BusyButton className="btn danger" busy={busy(key)} label={t("lockermem.clearAll")} busyLabel={t("lockermem.forgetting")} onClick={clear} />}
+      </div>
     </section>
   );
 }

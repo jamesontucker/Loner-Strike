@@ -308,5 +308,12 @@
     "none": "No co-op nights with a scrapbook card yet.",
     "alt": "The final scoreboard vs {{vs}} on {{map}}",
     "mine": "you {{k}}-{{d}}, {{adr}} damage a round, rating {{rating}}"
+  },
+  "talked": {
+    "kicker": "What the bots remember from what you said",
+    "text": "Promises, plans, asks and arguments from #clan. The bots bring them up in matches. They're yours alone and stay on the host's computer.",
+    "forgetOne": "Forget",
+    "forgetAll": "Forget all of it",
+    "forgetting": "Forgetting…"
   }
 }

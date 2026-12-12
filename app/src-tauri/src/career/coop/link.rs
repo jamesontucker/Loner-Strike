@@ -319,6 +319,8 @@ pub const FRIEND_PATHS: &[(&str, &str)] = &[
     ("POST", "/api/coop/friend/officer"),
     // game feel: a night's scrapbook card
     ("POST", "/api/coop/friend/card"),
+    // what the bots remember from what this friend said (theirs alone: career/lockermem.rs)
+    ("POST", "/api/coop/friend/forget"),
 ];
 
 /// Changes a clanmate's app may send a minute (each one loads and saves the career)

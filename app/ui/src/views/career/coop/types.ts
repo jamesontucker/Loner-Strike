@@ -24,7 +24,7 @@ export type HostView = {
 export type FriendView = {
   career: { id: string; clan: string; tag: string; game: string; year: number; season: string; week: number; consequences: string; pace: string };
   host: string;
-  me: { id: string; name: string; officer: boolean; made: boolean; player: Card | null };
+  me: { id: string; name: string; officer: boolean; made: boolean; player: Card | null; /** what the bots remember from what you said in #clan (theirs alone: lockermem.rs) */ talked?: { id: number; who: string; kind: string; state: string; text: string }[] };
   roster: Card[];
   people: number;
   next: { id: string; kind: string; vs: string; map: string; at: number | null; state: string; how: string; in_five: boolean } | null;

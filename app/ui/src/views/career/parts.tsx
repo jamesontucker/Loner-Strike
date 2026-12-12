@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
 import { BusyButton, Info, SectionHead, useConfirm, useToast } from "../../ui";
-import { failed, STATS, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type View } from "./types";
+import { failed, STATS, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type Talked, type View } from "./types";
 import { FriendRecruits } from "./CareerFriends";
 import "../botfriends/botfriends.css";
 import "./career.css";
@@ -165,6 +165,29 @@ export function nickOf(c: CareerData, who: string) {
 export function memoryText(m: { key: string; args: Record<string, unknown>; count: number }) {
   const text = tr(`career:${m.key}`, m.args as Record<string, string>);
   return m.count > 1 ? tr("career:locker.times", { text, count: m.count }) : text;
+}
+
+/** the guns a promise can name (lockermem.rs GUNS), as people write them */
+const GUN_NAMES: Record<string, string> = { awp: "AWP", ak47: "AK-47", m4a1: "M4A1", deagle: "Deagle", scout: "Scout", mp5: "MP5", famas: "FAMAS", galil: "Galil" };
+
+/** What a bot remembers from the Locker room (lockermem.rs), in the reader's language: a written
+ *  choice by its key, something typed by its kind and what it's about */
+export function talkedText(m: Talked) {
+  const map = m.map.replace(/^[a-z]+_/, "");
+  const args: Record<string, string> = { ...(m.args as Record<string, string>), what: m.what.length <= 2 ? m.what.toUpperCase() : m.what, gun: GUN_NAMES[m.what] ?? m.what, note: m.note, map };
+  if (m.key) return tr(`career:${m.key}`, args);
+  const key = hasText(`lockermem.typed.${m.kind}.${m.act}`, "career") ? `lockermem.typed.${m.kind}.${m.act}` : `lockermem.typed.${m.kind}.other`;
+  const text = tr(`career:${key}`, args);
+  return map && (m.kind === "promise" || m.kind === "plan") ? tr("career:lockermem.onMap", { text, map }) : text;
+}
+
+/** How it went, when the game judged it ("Kept: held it 3 of 4 rounds") */
+export function talkedState(m: Talked) {
+  if (!m.state || !hasText(`lockermem.state.${m.state}`, "career")) return "";
+  const s = tr(`career:lockermem.state.${m.state}`);
+  const o = m.outcome ?? {};
+  if (typeof o.held === "number" && typeof o.of === "number") return tr("career:lockermem.held", { state: s, held: o.held, of: o.of });
+  return s;
 }
 
 // ---- Tryouts -----------------------------------------------------------------------------

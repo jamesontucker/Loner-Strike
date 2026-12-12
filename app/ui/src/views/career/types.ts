@@ -3,6 +3,9 @@ import type { MoreView } from "./more/types";
 
 export type Stats = { aim: number; reflexes: number; nerve: number; teamwork: number; aggression: number; utility: number };
 export type Memory = { week: number; night: string; key: string; args: Record<string, unknown>; weight: number; count: number };
+/** What a bot remembers from the Locker room (lockermem.rs Talked): what was said, by whom ("you" or a co-op
+ *  friend's player id), what the game judged after the night and until which week it's remembered */
+export type Talked = { id: number; who: string; person: string; kind: "promise" | "plan" | "argument" | "praise" | "joke" | "nickname" | "ask"; act: string; what: string; map: string; note: string; key: string; args: Record<string, unknown>; week: number; weight: number; state: string; outcome: Record<string, unknown>; until: number; src: string; nights: number };
 export type Player = {
   id: string;
   name: string;
@@ -68,6 +71,8 @@ export type Career = {
   league?: Season | null;
   /** your role (role.rs), as saved */
   role?: { kind?: string; pos?: string; caller?: string };
+  /** what the bots remember from the Locker room (lockermem.rs) */
+  talked?: Talked[];
 };
 export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number]; /** (newer gm_scrim, for the overlay) your side now, your timeouts left, your side's plan ("!" first: one a person called) */ overtime?: number; side?: string; pauses?: number; plan?: string };
 /** The hidden server playing a skipped night (tools/health.rs progress) */

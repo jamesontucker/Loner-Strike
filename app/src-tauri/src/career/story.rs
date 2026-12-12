@@ -426,6 +426,8 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
     if super::more::ours(&e.id) {
         super::more::answered(c, &e, choice);
     }
+    // (a promise, a plan, an ask, an argument...: the bots remember it in the game, lockermem.rs)
+    super::lockermem::from_choice(c, &e, choice);
     Ok(())
 }
 

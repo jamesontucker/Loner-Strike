@@ -133,6 +133,12 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-memories li.good { border-left-color: var(--ok); }
 .career-memories li.bad { border-left-color: var(--weak); }
 .career-memories li .muted { font-size: 12px; }
+/* what he remembers from the Locker room (lockermem.rs): how it went, and a forget per moment */
+.career-talked .career-memories li { position: relative; padding-right: 26px; }
+.career-talked-state { color: var(--bone-dim); font-size: 12px; }
+.career-talked .career-talked-x { position: absolute; right: 0; top: 0; min-width: 22px; min-height: 22px; color: var(--bone-dim); font-size: 18px; line-height: 1; text-decoration: none; }
+.career-talked .career-talked-x:hover { color: var(--danger); }
+.career-talked > .link { margin-top: 6px; font-size: 12px; }
 
 /* result */
 .career-hero { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end; padding: 24px; }
