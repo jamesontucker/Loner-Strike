@@ -3,7 +3,10 @@
 //! fine-tune of Qwen3 0.6B: ~/loner-strike-sim/intent2) run with llama.cpp, kept loaded. The game asks
 //! it only for lines its own phrase matching doesn't fully understand.
 //!
-//!   ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>] [--gpu <layers>]
+//!   ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>] [--gpu <layers>] [--parent-stdin]
+//!
+//! --parent-stdin (the app, with --port): it ends when its stdin closes. The app keeps it open and never
+//! writes to it; the system closes it when the app ends, a crash included, so no model is left loaded.
 //!
 //! --gpu: layers put on the graphics card (99: all), only in a build with the vulkan or metal feature; with no
 //! card it can use (or a load that fails there) it runs on the processor as without it.
@@ -38,19 +41,25 @@ struct Args {
     threads: i32,
     gate: f32,
     gpu: u32,
+    parent_stdin: bool,
 }
 
 fn usage(why: &str) -> ! {
     if !why.is_empty() {
         eprintln!("ls-intent: {why}");
     }
-    eprintln!("ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>] [--gpu <layers>]");
+    eprintln!("ls-intent --model <gguf> [--port <n>] [--threads <n>] [--gate <0..1>] [--gpu <layers>] [--parent-stdin]");
     std::process::exit(2);
 }
 
 fn args() -> Args {
-    let mut a = Args { model: String::new(), port: 0, threads: 2, gate: 0.8, gpu: 0 };
-    let v: Vec<String> = std::env::args().skip(1).collect();
+    let mut a = Args { model: String::new(), port: 0, threads: 2, gate: 0.8, gpu: 0, parent_stdin: false };
+    let mut v: Vec<String> = std::env::args().skip(1).collect();
+    // (the one option without a value)
+    if let Some(i) = v.iter().position(|x| x == "--parent-stdin") {
+        v.remove(i);
+        a.parent_stdin = true;
+    }
     for p in v.chunks(2) {
         let [k, x] = p else { usage("an option without a value") };
         match k.as_str() {
@@ -138,8 +147,22 @@ impl Asker<'_> {
     }
 }
 
+/// Ends the program once stdin closes (the app is gone), from the start: loading the model takes a
+/// while, and a model loaded for nobody would stay until it's done.
+fn end_with_stdin() {
+    std::thread::spawn(|| {
+        let mut buf = [0u8; 256];
+        while matches!(std::io::stdin().read(&mut buf), Ok(n) if n > 0) {}
+        std::process::exit(0);
+    });
+}
+
 fn main() {
     let a = args();
+    // (with no --port stdin is the questions: tests)
+    if a.parent_stdin && a.port != 0 {
+        end_with_stdin();
+    }
     let mut backend = LlamaBackend::init().unwrap_or_else(|e| {
         eprintln!("ls-intent: {e}");
         std::process::exit(1);

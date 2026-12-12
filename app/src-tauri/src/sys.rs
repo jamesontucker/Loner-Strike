@@ -836,6 +836,59 @@ pub fn tie_to_app(child: &Child) {
     }
 }
 
+/// The AI programs (llama-server, ls-intent, ls-tts, Play's ls-voice) end with the app on every
+/// system, a crash or kill -9 included, so a model is only loaded while it's used. The app keeps each
+/// one's stdin open and never writes to it: the system closes it when the app ends, however it ends.
+/// - Our own programs watch their stdin (`--parent-stdin`, or Play's ls-voice --mic) and quit when it
+///   closes.
+/// - A program that doesn't (llama-server) runs under GUARD on a Mac and Linux.
+/// - Windows: also tie_to_app's job object, which kills its members when the app's handle closes.
+///
+/// (Linux's PR_SET_PDEATHSIG isn't used: it fires when the *thread* that started the program ends, and
+/// starts happen on tokio's blocking threads, which end after 10 s idle: the model would be killed
+/// while it's in use.)
+///
+/// Spawns `cmd` with its stdin as that pipe and ties it to the app. The returned Child holds the pipe:
+/// keep it (not its stdin taken) until the program is stopped (stop_child).
+pub fn spawn_tied(mut cmd: Command) -> std::io::Result<Child> {
+    cmd.stdin(Stdio::piped());
+    let child = cmd.spawn()?;
+    tie_to_app(&child);
+    Ok(child)
+}
+
+/// The guard (POSIX sh) a program that doesn't watch its stdin runs under: `sh -c GUARD ls-guard
+/// <program> <args>…`. The program gets /dev/null as its stdin and the guard's stdout and stderr;
+/// a watcher (the shell's own `read`, no extra program) waits on the app's pipe and, once it closes,
+/// ends the program (SIGTERM, then SIGKILL after 3 s). SIGTERM to the guard (stop_child) is passed on
+/// and the guard waits for the program; if the guard itself is killed, the watcher is still there and
+/// ends the program once stop_child drops the pipe. The guard exits with the program's status.
+#[cfg(unix)]
+pub const GUARD: &str = r#"exec 3<&0 0</dev/null
+"$@" 3<&- &
+p=$!
+trap 'kill -TERM $p 2>/dev/null' TERM INT HUP
+( while read -r _ <&3; do :; done; kill -TERM $p 2>/dev/null || exit 0; for i in 1 2 3 4 5 6; do sleep 0.5; kill -0 $p 2>/dev/null || exit 0; done; kill -KILL $p 2>/dev/null ) &
+w=$!
+exec 3<&-
+while :; do wait $p; r=$?; kill -0 $p 2>/dev/null || break; done
+kill $w 2>/dev/null
+exit $r"#;
+
+/// A Command for a program that doesn't end by itself when the app does (llama-server): under GUARD on
+/// a Mac and Linux, as it is on Windows (tie_to_app's job object). Spawn it with spawn_tied; its
+/// arguments, environment and folder are set on the returned Command as usual.
+pub fn guarded_command(program: impl AsRef<std::ffi::OsStr>) -> Command {
+    #[cfg(unix)]
+    {
+        let mut c = Command::new("/bin/sh");
+        c.args(["-c", GUARD, "ls-guard"]).arg(program);
+        c
+    }
+    #[cfg(not(unix))]
+    command(program)
+}
+
 pub fn untie(child_id: u32) {
     CHILDREN.lock().unwrap().retain(|&p| p != child_id);
 }
@@ -906,11 +959,99 @@ pub fn make_temp_dir(parent: &Path, prefix: &str) -> std::io::Result<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    use std::process::Stdio;
+
     #[test]
     fn stamp_shape() {
         let s = super::stamp();
         assert_eq!(s.len(), 15);
         assert!(s.starts_with("20"));
+    }
+
+    fn pid_alive(pid: u32) -> bool {
+        #[cfg(unix)]
+        {
+            // (a zombie isn't running: ps says Z)
+            let st = std::process::Command::new("ps").args(["-o", "stat=", "-p", &pid.to_string()]).output().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).unwrap_or_default();
+            !st.is_empty() && !st.starts_with('Z')
+        }
+        #[cfg(windows)]
+        {
+            let mut c = super::command("tasklist");
+            c.args(["/FI", &format!("PID eq {pid}"), "/FO", "CSV", "/NH"]);
+            super::run_output(c, std::time::Duration::from_secs(5)).is_some_and(|(_, out, _)| out.contains(&format!("\"{pid}\"")))
+        }
+    }
+
+    /// Not a test on its own: the "app" the next test starts and kills. It starts a long-running
+    /// program the way llama-server is started (guarded_command + spawn_tied), writes the program's pid
+    /// and waits to be killed.
+    #[test]
+    #[ignore]
+    fn fake_app_with_a_sidecar() {
+        let Ok(out) = std::env::var("LS_FAKE_APP_OUT") else { return };
+        let out = std::path::PathBuf::from(out);
+        #[cfg(unix)]
+        let (cmd, pid_from_file) = {
+            // (exec keeps the shell's pid: the pid written is the sleeping program's)
+            let mut c = super::guarded_command("/bin/sh");
+            c.args(["-c", &format!("echo $$ > '{}'; exec sleep 120", out.with_extension("prog").display())]);
+            (c, true)
+        };
+        #[cfg(windows)]
+        let (cmd, pid_from_file) = {
+            let mut c = super::guarded_command("ping");
+            c.args(["-n", "120", "127.0.0.1"]);
+            c.stdout(Stdio::null());
+            (c, false)
+        };
+        let child = super::spawn_tied(cmd).unwrap();
+        if !pid_from_file {
+            std::fs::write(out.with_extension("prog"), child.id().to_string()).unwrap();
+        }
+        std::fs::write(&out, child.id().to_string()).unwrap();
+        std::thread::sleep(std::time::Duration::from_secs(120));
+        drop(child);
+    }
+
+    /// The app killed outright (kill -9; TerminateProcess on Windows, as Task Manager does): the program
+    /// it started (llama-server's way) is gone within a few seconds.
+    #[test]
+    fn a_tied_program_ends_when_the_app_is_killed() {
+        use std::time::{Duration, Instant};
+        let d = std::env::temp_dir().join(format!("ls-tied-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&d);
+        let out = d.join("fake-app.txt");
+        let _ = std::fs::remove_file(&out);
+        let _ = std::fs::remove_file(out.with_extension("prog"));
+        let mut app = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "sys::tests::fake_app_with_a_sidecar", "--ignored", "--nocapture", "--test-threads=1"])
+            .env("LS_FAKE_APP_OUT", &out)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap();
+        let start = Instant::now();
+        let prog = loop {
+            if let Some(p) = std::fs::read_to_string(out.with_extension("prog")).ok().and_then(|s| s.trim().parse::<u32>().ok()).filter(|_| out.exists()) {
+                break p;
+            }
+            assert!(start.elapsed() < Duration::from_secs(30), "the fake app didn't start its program");
+            std::thread::sleep(Duration::from_millis(50));
+        };
+        std::thread::sleep(Duration::from_millis(300));
+        assert!(pid_alive(prog), "the program runs while the app does");
+        app.kill().unwrap();
+        let _ = app.wait();
+        let killed = Instant::now();
+        while pid_alive(prog) && killed.elapsed() < Duration::from_secs(10) {
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        let took = killed.elapsed();
+        let _ = std::fs::remove_dir_all(&d);
+        assert!(!pid_alive(prog), "the program outlived the app");
+        assert!(took < Duration::from_secs(5), "it took {took:?}");
     }
 }
 

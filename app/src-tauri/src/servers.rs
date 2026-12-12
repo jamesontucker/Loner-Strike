@@ -3637,12 +3637,22 @@ fn watch() {
                     list.push(Instant::now());
                     list.len()
                 });
-                if recent > MAX_RESTARTS {
+                let restarted = if recent > MAX_RESTARTS {
                     with_runs(|r| r.errors.insert(id.clone(), "The server keeps crashing, so it was left off. Check its console. If it started after a mod or plugin change, remove that, or use Repair in the Mods tab.".into()));
+                    false
                 } else if let Err(e) = start(&id) {
                     // a restore stopped it on purpose: nothing to report on its card
                     if e != crate::backup::RESTORING_SERVER {
                         with_runs(|r| r.errors.insert(id.clone(), e));
+                    }
+                    false
+                } else {
+                    true
+                };
+                // (left off: its voice goes with it now, not a minute or two later by itself)
+                if !restarted {
+                    if let Some(e) = get(&id) {
+                        crate::voice::stop(&e);
                     }
                 }
             }

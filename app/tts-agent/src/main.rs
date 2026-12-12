@@ -235,6 +235,15 @@ fn main() {
         eprintln!("ls-tts: no voices with a fingerprint in {}", a.voices.display());
         std::process::exit(1);
     }
+    // (watched from the start: loading the model and warming it up takes a while, and a model loaded
+    // for an app that's gone would stay until then)
+    if a.parent_stdin && a.port != 0 {
+        std::thread::spawn(|| {
+            let mut buf = [0u8; 256];
+            while matches!(std::io::stdin().read(&mut buf), Ok(n) if n > 0) {}
+            std::process::exit(0);
+        });
+    }
     let device = pick_device(&a.device).unwrap_or_else(|| "CPU".into());
     let on_card = device != "CPU";
     let (model, on_card) = match qt::Model::load(&a.talker, &a.codec, Some(&device), a.takes as i32) {
@@ -288,13 +297,6 @@ fn main() {
         eprintln!("ls-tts: can't listen on {}: {e}", a.port);
         std::process::exit(1);
     });
-    if a.parent_stdin {
-        std::thread::spawn(|| {
-            let mut buf = [0u8; 256];
-            while matches!(std::io::stdin().read(&mut buf), Ok(n) if n > 0) {}
-            std::process::exit(0);
-        });
-    }
     println!("ls-tts: ready on 127.0.0.1:{} ({}), {} voices", a.port, where_, sp.voices.len());
     let _ = std::io::stdout().flush();
     for c in listener.incoming() {

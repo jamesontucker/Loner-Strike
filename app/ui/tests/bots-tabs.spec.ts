@@ -126,3 +126,60 @@ test("the plan trail is on by default, under Bots use tactics, and turns off", a
   await trail.getByRole("button", { name: "Off" }).click();
   await expect.poll(() => posts.some(([, body]) => JSON.stringify(body).includes("gm_trail"))).toBe(true);
 });
+
+// AI Conversation outside a game (aiKeepAlive.ts): the Try it sheet keeps the model up while it's
+// open (a start, then a keep-alive every 20 s), stops it as soon as it's closed, and stops it after
+// two minutes in a minimized or hidden window, starting it again when the window shows.
+
+const tryCalls = (posts: [string, Record<string, unknown>][], from = 0) => posts.slice(from).filter(([p]) => p.startsWith("/api/smartchat/try/"));
+const hideWindow = (page: Page, hidden: boolean) =>
+  page.evaluate((h) => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (h ? "hidden" : "visible") });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, hidden);
+
+test("Try it: kept up while open, stopped when closed and after two minutes hidden", async ({ page }) => {
+  await page.clock.install();
+  const posts: [string, Record<string, unknown>][] = [];
+  await open(page, { ai: ai(true, AI_ON("waiting")), posts });
+  await page.locator(".bots-tabs").getByRole("tab", { name: "AI & voice" }).click();
+  await page.getByRole("button", { name: "Try it" }).first().click();
+  // opened: a start (not a keep-alive), then a keep-alive every 20 s (React's development mode mounts it
+  // twice: start, stop, start)
+  await expect.poll(() => tryCalls(posts).at(-1)).toEqual(["/api/smartchat/try/start", { model: "full" }]);
+  let at = posts.length;
+  await page.clock.runFor(41_000);
+  await expect.poll(() => tryCalls(posts, at).length).toBe(2);
+  expect(tryCalls(posts, at)).toEqual([
+    ["/api/smartchat/try/start", { model: "full", keep: true }],
+    ["/api/smartchat/try/start", { model: "full", keep: true }],
+  ]);
+  // minimized: still kept for a while (a quick look elsewhere doesn't reload the model)...
+  at = posts.length;
+  await hideWindow(page, true);
+  await page.clock.runFor(100_000);
+  expect(tryCalls(posts, at).every(([p]) => p === "/api/smartchat/try/start")).toBe(true);
+  // ...then stopped after two minutes, and no more keep-alives while it stays hidden
+  await page.clock.runFor(25_000);
+  await expect.poll(() => tryCalls(posts, at).filter(([p]) => p === "/api/smartchat/try/stop").length).toBe(1);
+  at = posts.length;
+  await page.clock.runFor(120_000);
+  expect(tryCalls(posts, at)).toEqual([]);
+  // shown again: started again at once
+  await hideWindow(page, false);
+  await expect.poll(() => tryCalls(posts, at)).toEqual([["/api/smartchat/try/start", { model: "full" }]]);
+  // hidden for a moment only: nothing stops
+  at = posts.length;
+  await hideWindow(page, true);
+  await page.clock.runFor(30_000);
+  await hideWindow(page, false);
+  await page.clock.runFor(120_000);
+  expect(tryCalls(posts, at).some(([p]) => p === "/api/smartchat/try/stop")).toBe(false);
+  // closed: stopped at once, and nothing after
+  at = posts.length;
+  await page.keyboard.press("Escape");
+  await expect.poll(() => tryCalls(posts, at)).toEqual([["/api/smartchat/try/stop", {}]]);
+  at = posts.length;
+  await page.clock.runFor(60_000);
+  expect(tryCalls(posts, at)).toEqual([]);
+});
