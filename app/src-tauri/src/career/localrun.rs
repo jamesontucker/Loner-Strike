@@ -157,9 +157,9 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     // the era books beside the maps, as setup's core-configs step writes them in every game (setup/core.rs)
     {
         let g = st.game().unwrap();
-        for m in crate::tools::tactics::era::PROVEN {
+        for (m, _, _) in crate::tools::tactics::era::PROVEN {
             for (suffix, level) in crate::tools::tactics::era::LEVELS {
-                let Some(text) = crate::tools::tactics::era::level_text(m, *level) else { continue };
+                let Some(text) = crate::tools::tactics::era::proven_text(m, *level) else { continue };
                 let p = g.dir.join(crate::tools::tactics::era::file_name_for(m, suffix));
                 if std::fs::read(&p).ok().as_deref() != Some(text.as_bytes()) {
                     std::fs::write(&p, text).unwrap();
@@ -190,7 +190,7 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     let names = era_names(map);
     let book = picks.iter().filter(|(_, p)| names.contains(p)).count();
     println!("QPBOOK style={style} file={suffix} picks={} bookPicks={book} first={:?}", picks.len(), picks.iter().take(3).collect::<Vec<_>>());
-    if !suffix.is_empty() && crate::tools::tactics::era::PROVEN.contains(&map) {
+    if !suffix.is_empty() && crate::tools::tactics::era::PROVEN.iter().any(|(m, _, _)| *m == map) {
         assert!(g.dir.join(crate::tools::tactics::era::file_name_for(map, suffix)).is_file(), "the {suffix} book beside {map}");
         assert!(book > 0, "Quick play style {style}: no plan of {map}'s era book was picked ({} picks)", picks.len());
     }
@@ -310,7 +310,7 @@ fn night_lines(out: &Path, label: &str) -> Value {
     for (t, p) in picks.iter().take(4) {
         println!("  pick {t} \"{p}\"{}", if names.contains(p) { " (era book)" } else { "" });
     }
-    if super::playbook::PROVEN.contains(&map.as_str()) {
+    if super::playbook::PROVEN.iter().any(|(m, _, _)| *m == map.as_str()) {
         assert!(book > 0, "{label}: no plan of {map}'s era book was picked ({} picks: {:?})", picks.len(), picks.iter().take(4).collect::<Vec<_>>());
     }
     v
