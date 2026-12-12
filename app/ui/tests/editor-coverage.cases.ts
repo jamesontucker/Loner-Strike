@@ -429,7 +429,7 @@ export const CASES: Case[] = [
   { id: "view.style.bytype", menu: "View", label: "Draw brushes by entity type", check: async (p) => poll(() => p.getByRole("combobox", { name: /How pane 1 draws/ }).inputValue()).toBe("bytype") },
   { id: "view.style.missing", menu: "View", label: "Show missing textures", check: async (p) => poll(() => p.getByRole("combobox", { name: /How pane 1 draws/ }).inputValue()).toBe("missing") },
   { id: "view.paneMode", menu: "View", label: "Next drawing style for the active pane", check: async (p) => poll(() => p.getByRole("combobox", { name: /How pane 1 draws/ }).inputValue()).toBe("flat") },
-  ...[["content", "Content"], ["inspect", "Inspect"], ["outline", "Outline"], ["textures", "Textures"], ["library", "Gameplay"], ["budget", "Budget"], ["io", "I/O"], ["checks", "Checks"], ["compile", "Compile"], ["project", "Project"], ["history", "History"]].map(([id, title]): Case => ({
+  ...[["content", "Content"], ["inspect", "Inspect"], ["outline", "Outline"], ["textures", "Textures"], ["library", "Gameplay"], ["budget", "Budget"], ["io", "I/O"], ["checks", "Checks"], ["compile", "Compile"], ["project", "Project"], ["history", "History"], ["hints", "Hints"]].map(([id, title]): Case => ({
     id: `panel.${id}`, menu: "View", label: `Panel: ${title}`, check: async (p) => tabShown(p, title),
   })),
   ...([["default", "Default (Unreal-like)"], ["hammer", "Hammer"], ["unreal", "Unreal-like"], ["tabs", "All on the right"]] as const).map(([id, label]): Case => ({
@@ -450,7 +450,7 @@ export const CASES: Case[] = [
   { id: "view.io", menu: "View", label: "I/O: what triggers what", check: async (p) => tabShown(p, "I/O") },
 
   // ---- Tools -----------------------------------------------------------------------------
-  ...["select", "move", "rotate", "scale", "vertex", "box", "shape", "clip", "entity", "texture", "measure"].map((t): Case => ({
+  ...["select", "move", "rotate", "scale", "vertex", "box", "shape", "clip", "entity", "texture", "measure", "hint"].map((t): Case => ({
     id: `tool.${t}`, menu: "Tools", label: `${t[0].toUpperCase() + t.slice(1)} tool`,
     setup: async (p) => p.evaluate((t) => (window as any).__lsEditor.getState().set({ tool: t === "select" ? "box" : "select" }), t), // eslint-disable-line @typescript-eslint/no-explicit-any
     check: async (p) => {

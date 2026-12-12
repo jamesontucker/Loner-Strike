@@ -391,8 +391,10 @@ export async function paste() {
   }
   if (!text || !text.includes("{")) text = s.clip;
   if (!text) return s.notify(tr("editor:mapEditor.copySomeBrushesOrEntities"), true);
+  // (Windows' clipboard gives the copy back with CRLF line ends: still the editor's own copy)
+  const lf = (t: string | null) => (t ?? "").replace(/\r\n/g, "\n");
   // pasted back into the map it came from: one grid step over, so it isn't hidden in the original
-  const off = text === s.clip && s.sel.brushes.length + s.sel.entities.length > 0 ? [s.grid, s.grid, 0] : [0, 0, 0];
+  const off = lf(text) === lf(s.clip) && s.sel.brushes.length + s.sel.entities.length > 0 ? [s.grid, s.grid, 0] : [0, 0, 0];
   const r = await s.cmd({ op: "paste", text, offset: off });
   if (r.created) {
     const owned = new Set(r.created.entities);

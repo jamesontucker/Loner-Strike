@@ -256,7 +256,7 @@ test("Entity report: find, class filter, tick all, Pick, Delete, double-click go
     const opts = await d.getByRole("combobox", { name: "Class" }).locator("option").allTextContents();
     await d.getByRole("combobox", { name: "Class" }).selectOption({ label: opts.find((o) => o.startsWith("info_player_start"))! });
   });
-  await d.getByRole("checkbox", { name: "Tick all shown" }).check();
+  await d.getByRole("checkbox", { name: "Check all shown" }).check();
   await d.getByRole("button", { name: /^Pick( \d+)?$/ }).click();
   await expect.poll(async () => (await sel(page)).entities.length).toBe(3);
   // (Pick closes it)

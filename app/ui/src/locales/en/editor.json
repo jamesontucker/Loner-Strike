@@ -1075,6 +1075,7 @@
     "box": "Box",
     "auto": "Auto",
     "fullyInside": "Fully inside",
+    "touchingOption": "Touching",
     "touching": "Touching: {{what}}",
     "onlyWhatYouCanSee": "Only what you can see",
     "boxAnywhereIn3d": "Box anywhere in 3D",

@@ -389,7 +389,7 @@ export function MarqueeOptions({ texture }: { texture?: boolean }) {
         <select value={m.mode} onChange={(e) => m.set({ mode: e.target.value as MarqueeMode })}>
           <option value="auto" title={tr("editor:marquee.dragRightOnlyWhatsFully")}>{tr("editor:marquee.auto")}</option>
           <option value="inside">{tr("editor:marquee.fullyInside")}</option>
-          <option value="touching">{tr("editor:marquee.touching")}</option>
+          <option value="touching">{tr("editor:marquee.touchingOption")}</option>
         </select>
       </label>
       <label className="editor-check" title={tr("editor:marquee.inThe3dViewLeave")}>
