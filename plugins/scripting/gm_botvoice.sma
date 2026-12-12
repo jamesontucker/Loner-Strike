@@ -655,10 +655,15 @@ bool:hears(id, bot)
 		return true
 	if (is_dedicated_server() ? engfunc(EngFunc_GetClientListening, id, bot) != 0 : g_Hears[id][bot])
 		return true
+	// the dead hear their team, as in CS (the game's own matrix leaves out a dead player who hasn't gone to
+	// spectating yet, and every player until the client has said it takes voice)
+	new bool:alltalk = g_pAllTalk && get_pcvar_num(g_pAllTalk) != 0
+	if (!is_user_alive(id) && is_user_alive(bot) && (alltalk || get_user_team(id) == get_user_team(bot)))
+		return true
 	// dead bots' chat shown to everyone (gm_botchat_deadchat): its voice reaches the living too, as its
 	// typed line would (teammates; everyone with all talk)
 	if (!is_user_alive(bot) && is_user_alive(id) && dead_chat_on())
-		return (g_pAllTalk && get_pcvar_num(g_pAllTalk)) || get_user_team(id) == get_user_team(bot)
+		return alltalk || get_user_team(id) == get_user_team(bot)
 	return false
 }
 
