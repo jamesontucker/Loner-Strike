@@ -248,6 +248,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   mode books and the release of one no longer shipped; modebooks::is_book_file matches only .mode.lsp, so era files are never
   released); setup/mod.rs core hash -> era::BOOKS chained with modebooks::BOOKS; mcp/tests.rs -> both tests. The two share
   bot_ls_plans_fallback on different maps (era: de_, mode: hns/jail/bb/br). The coordinator may drop one floppytown book.
+  Gates after it: plugins 36/37, install-built plugins 146 (100/46/0), tsc 0, **cargo 1945 passed + the 5 known failed**, MCP
+  coverage / questions / night files pass (gn10d.cmd). Mode books on the throwaway server: ordmb.cmd (step mbook) after the ZE run.
 - cargo after bases + both era-book merges (gn10c.cmd, target-gn): **1943 passed, the 5 known failed**, MCP coverage / questions /
   night files pass. tsc 0. Plugins 36/37.
 - Person gate b (person10b.cmd): Quick play on Locked In: era files written, **QPBOOK style=5 file=era picks=1 bookPicks=1**
