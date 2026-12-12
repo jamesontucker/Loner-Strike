@@ -309,6 +309,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     then c10c rows (HNS x2, deathrun temple, surf, scoutz, classic dust2), then ZE Jurassic 20 rounds each with humans out ->
     ord-final-rows.log, ord-final-ze.log (FINALEND). Person gate on it: person10c.cmd both (copies get cut10f) -> person-c.log,
     person-nights4.log, person-coop4.log.
+  - **Mode books on cut10f (step mbook):** hns_floppytown **picks 2, bookPicks 2** (T "Spread roofs", CT "Two up top"); the held
+    counter works (stuck 0 of 2839 bot-seconds, held 417). br_valley: no picks and no game at all (0 kills, 0 round ends): plain
+    "br" is solo (br.cfg br_squad 1; the book is a squads plan) and br.cfg puts br_wait_human 1 back at load, so the setting sent
+    after load left the game waiting. Again as BR squads: step mbbr (gm_mode br_squads br_valley, then br_wait_human 0, bot_ls_plans 2,
+    sv_restartround 1; counts gm_battleroyale's "LS_PLAN squads plan=" lines against the book) via ordbr.cmd after ordfinal ->
+    ord-mbbr.log (MBBREND).
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
