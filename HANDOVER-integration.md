@@ -174,7 +174,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   | | cut9 | cut10b | cut10b + bot_ls_drtest 4096 |
   |---|---|---|---|
   | run 1 | 140 (8), kills 13 | 295 (15), kills 11 | 270 (15), kills 11 |
-  | run 2 | 247 (12), kills 9 | 311 (18), kills 19 | (see ord-hnsdr.log) |
+  | run 2 | 247 (12), kills 9 | 311 (18), kills 19 | 267 (15), kills 20 |
   **Not the deathrun edge search: drtest 4096 leaves the gap (about 1.3-2x).** With the current plugin kills are 9-19 on every
   brain (0-1 with the 12-08 plugin). Next suspects: modeplans' gm_botnav ladders / HNS ledge guard, yard-human's ungated moves
   edits - for the HNS agent.
