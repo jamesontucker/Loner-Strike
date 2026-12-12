@@ -413,6 +413,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   test started (Quick play 04:26:16, the inferno Quick play 04:35:46) logged `UDP_OpenSocket: port: 27150 bind: WSAEADDRINUSE`:
   something else held 27150, the stand-in joined that one, the test's own server logged nothing (0 picks, the co-op night had no
   result). Nothing holds 27150 now; rerun as person10e.cmd with the port's owner logged before each part (port.ps1).
+- **Person gate on cut10g + voicefix (person10e, LS_LOCAL_VOICE=1; 27150 free at each start): nights PASS** - Quick play Locked In
+  picks 2 / bookPicks 2 ("Project_kr pistol mid-heavy", "Project_kr: squeeze B"); scrim 2-9, TEAMCHECK PASS, LO3 1/2/3, trail 3043,
+  picks 34 / bookPicks 34, **voices 13**; match 0-7, TEAMCHECK PASS, LO3, trail 2112, picks 19 / bookPicks 19, **voices 12** (0-2
+  before voicefix). Lines like "[NS]clamp (mic sometimes) says 'mid lit' (pack heslow, 0.7 s), heard by 8", "'planted a'
+  (pack planting)", "'wtf move dude' (pack what)": chat lines matched onto pack phrases (the near matches). Co-op and inferno:
+  person-coop6.log, person-inferno2.log.
 - **crashfix-120 9e7614ce** (LsWatchdogStop at GameShutdown: vectored handler removed, previous unhandled-exception filter back, the
   watchdog thread ended and holding a DLL reference it drops with FreeLibraryAndExitThread; Linux: previous signal handlers back,
   the thread joined) merged clean as **ls-120cut10 4a7110f4**. **Windows brain-cut10g.dll 489D8746C3CF** (rgn10g.cmd), **Linux
