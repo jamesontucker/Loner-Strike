@@ -233,7 +233,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - cargo after bases + both era-book merges (gn10c.cmd, target-gn): **1943 passed, the 5 known failed**, MCP coverage / questions /
   night files pass. tsc 0. Plugins 36/37.
 - Person gate b (person10b.cmd): Quick play on Locked In: era files written, **QPBOOK style=5 file=era picks=1 bookPicks=1**
-  ("Bootman pistol fake to long A", a dust2 era-book plan). Nights: see person-nights3.log.
+  ("Bootman pistol fake to long A", a dust2 era-book plan). **Nights on de_dust2 (brain-cut10c, this cut's plugins): LOCAL NIGHTS
+  PASS** - scrim 4-7, TEAMCHECK PASS, LO3 1/2/3, trail 3247, **picks 32, bookPicks 32**; match 1-7, TEAMCHECK PASS, LO3 1/2/3,
+  trail 2399, **picks 21, bookPicks 21** (every pick a plan of the era book: "2-3 split A", "compLexity anti-eco 1-2-2", "Pistol
+  long A", "CSS pistol 2-2-1"...). Voices 0 / **1**: the first spoken pack line on a Career night ("[NS]radiator says 'oneb'
+  (pack, 0.5 s), heard by 8"); still only a pack phrase that bot chat happened to say - voicefix-120 is what makes Career talk.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
