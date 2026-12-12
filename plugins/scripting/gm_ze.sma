@@ -67,6 +67,10 @@ new g_sentBack, g_sentBots, bool:g_oneTeam
 new g_train[64], Float:g_trainSpeed[64], g_trains
 new bool:g_saved[33]
 new g_pRescue, g_pRescueMaps, bool:g_rescue, Float:g_endAt[3], Float:g_pressAt[3], Float:g_pressTime = -999.0
+// (what set each entity off, followed down the map's chain: where the person stood who pressed the button or walked into
+// the trigger it started from, and when - for the end's "whoever set it off")
+#define CHAIN_MAX 2048
+new Float:g_chainAt[CHAIN_MAX][3], Float:g_chainTime[CHAIN_MAX]
 
 // ZP cvars ze.cfg changes that ZP's own config doesn't set: back to ZP's defaults when the mode
 // ends, so the next Zombie Plague mode plays as it always did
@@ -91,6 +95,9 @@ public native_filter(const name[], index, trap)
 {
 	return trap ? PLUGIN_CONTINUE : PLUGIN_HANDLED
 }
+
+// the links a map's end is set off through (a press or a trigger walked into starts it; these pass it on)
+new const CHAIN_CLASSES[][] = { "func_button", "func_rot_button", "button_target", "multi_manager", "trigger_relay", "trigger_once", "trigger_multiple" }
 
 public plugin_init()
 {
@@ -118,6 +125,8 @@ public plugin_init()
 	RegisterHam(Ham_Use, "func_rot_button", "fw_button_use_post", 1)
 	RegisterHam(Ham_Touch, "trigger_once", "fw_trigger_touch_post", 1)
 	RegisterHam(Ham_Touch, "trigger_multiple", "fw_trigger_touch_post", 1)
+	for (new i = 0; i < sizeof CHAIN_CLASSES; i++)
+		RegisterHam(Ham_Use, CHAIN_CLASSES[i], "fw_chain_use_pre", 0)
 	g_hud = CreateHudSyncObj()
 	g_oneTeam = engfunc(EngFunc_FindEntityByString, -1, "classname", "info_player_deathmatch") <= 0
 		|| engfunc(EngFunc_FindEntityByString, -1, "classname", "info_player_start") <= 0
@@ -409,7 +418,8 @@ public zp_fw_items_select_pre(id, itemid, ignorecost)
 }
 
 // the map's end: a kill-everyone trigger_hurt switched on
-public fw_hurt_use_post(ent, caller, activator, use_type, Float:value)
+// (Ham hands Use's own order on: who set it off first, then what passed it on)
+public fw_hurt_use_post(ent, activator, caller, use_type, Float:value)
 {
 	if (!pev_valid(ent) || g_escape || !g_started)
 		return
@@ -424,18 +434,36 @@ public fw_hurt_use_post(ent, caller, activator, use_type, Float:value)
 	g_rescue = false
 	if (rescue_map() && get_pcvar_float(g_pRescue) > 0.0)
 	{
-		// (whoever set it off: the activator the map's chain passed along, else the last press or trigger walked
-		// into - a minute or two before, the end's countdown)
-		if (is_user_connected(activator))
+		// (whoever set it off: where the press or the trigger walked into stood that the map's chain started from -
+		// the presser may have moved on or been taken since; else the person the chain passed along, where they are;
+		// else what passed it on, or the link that names this end as its target (a delayed one comes in a stand-in);
+		// else the last press or trigger walked into - a minute or two before, the end's countdown. ze_glacial_facility_dp's
+		// end came round the last trigger a straggler walked into, 1300 units off, and saved one)
+		if (chain_from(caller, g_endAt))
+			g_rescue = true
+		else if (activator >= 1 && activator <= MaxClients && is_user_alive(activator) && !zp_core_is_zombie(activator))
 		{
 			g_rescue = true
 			pev(activator, pev_origin, g_endAt)
 		}
+		else if (chain_from(activator, g_endAt) || chain_naming(name, g_endAt))
+			g_rescue = true
 		else if (get_gametime() - g_pressTime < 150.0)
 		{
 			g_rescue = true
 			g_endAt = g_pressAt
 		}
+	}
+	if (g_rescue && get_pcvar_num(g_pDebug))
+	{
+		new who[32] = "-"
+		if (activator >= 1 && activator <= MaxClients && is_user_connected(activator))
+			get_user_name(activator, who, charsmax(who))
+		new cc[32], cn[32]
+		if (pev_valid(caller)) { pev(caller, pev_classname, cc, charsmax(cc)); pev(caller, pev_targetname, cn, charsmax(cn)); }
+		dbg("ze: rescue center %.0f %.0f %.0f (set off by %d %s, passed on by %d %s %s, chain from %s, last press/trigger %.0f s ago at %.0f %.0f %.0f)", g_endAt[0], g_endAt[1], g_endAt[2],
+			activator, who, caller, cc, cn, caller > 0 && caller < CHAIN_MAX && g_chainTime[caller] >= g_roundStart ? "its start" : "elsewhere",
+			get_gametime() - g_pressTime, g_pressAt[0], g_pressAt[1], g_pressAt[2])
 	}
 	new saved = 0
 	if (g_rescue)
@@ -517,6 +545,52 @@ public fw_trigger_touch_post(ent, toucher)
 	g_pressTime = get_gametime()
 }
 
+// (an entity of the chain set off this round: where its start was pressed)
+bool:chain_from(ent, Float:at[3])
+{
+	if (ent <= 0 || ent >= CHAIN_MAX || g_chainTime[ent] < g_roundStart || g_chainTime[ent] <= 0.0)
+		return false
+	at = g_chainAt[ent]
+	return true
+}
+
+// (the chain link used most lately this round that names this as its target - a delayed use comes in a stand-in
+// "DelayedUse" that carries no person when a relay set it off)
+bool:chain_naming(const name[], Float:at[3])
+{
+	if (!name[0])
+		return false
+	new best = 0, e = -1
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "target", name)) > 0)
+		if (e < CHAIN_MAX && g_chainTime[e] >= g_roundStart && g_chainTime[e] > 0.0 && (!best || g_chainTime[e] > g_chainTime[best]))
+			best = e
+	return best ? chain_from(best, at) : false
+}
+
+// each link used: where it was set off from - the start of what passed it on, else the person (alive, a human)
+// who pressed or walked in, else the start of who it was passed for. Before the link runs: a button that fires at
+// once passes it on inside its own use (ze_glacial_facility_dp's end button, then the chain was lost)
+public fw_chain_use_pre(ent, activator, caller, use_type, Float:value)
+{
+	if (ent <= 0 || ent >= CHAIN_MAX)
+		return
+	new Float:at[3]
+	if (chain_from(caller, at)) {}
+	else if (activator >= 1 && activator <= MaxClients && is_user_alive(activator) && !zp_core_is_zombie(activator))
+		pev(activator, pev_origin, at)
+	else if (!chain_from(activator, at))
+		return
+	g_chainAt[ent] = at
+	g_chainTime[ent] = get_gametime()
+	if (get_pcvar_num(g_pDebug) > 1)
+	{
+		new c[32], n[32]
+		pev(ent, pev_classname, c, charsmax(c))
+		pev(ent, pev_targetname, n, charsmax(n))
+		dbg("ze: chain %d %s %s used (by %d, passed on by %d) from %.0f %.0f %.0f", ent, c, n, activator, caller, at[0], at[1], at[2])
+	}
+}
+
 /* ---- who won ---- */
 
 public task_check()
@@ -553,7 +627,16 @@ end_round(const side[], const why[])
 		return
 	g_ended = true
 	ze_over(side, why)
-	dbg("ze: round over, %s win (%s)", side[0] == 'T' ? "zombies" : "humans", why)
+	new out = 0, total = 0
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_connected(id) || (get_user_team(id) != 1 && get_user_team(id) != 2))
+			continue
+		total++
+		if (is_user_alive(id) && !zp_core_is_zombie(id))
+			out++
+	}
+	dbg("ze: round over, %s win (%s), %d of %d players human at the end, %.0f s in", side[0] == 'T' ? "zombies" : "humans", why, out, total, get_gametime() - g_roundStart)
 	server_cmd("endround %s", side)
 }
 
