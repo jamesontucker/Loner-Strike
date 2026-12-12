@@ -604,8 +604,9 @@ const ERA_BOOKS: &[(&str, &str)] = &[
 /// rounds: tactics-research HANDOVER-playbook.md). The other maps' clans play the style's template playbook (what
 /// Career did before the research books) until their book passes; a map joins this list when it does.
 /// (map, T book proven, CT book proven); an unproven side plays the style's template playbook. de_nuke and de_train
-/// T books pass (68/59% vs 66/57% plain) and their CT books don't (73/65%); de_cbble passes both (68% T, 59% CT vs 66%)
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, false)];
+/// T books pass (68/59% vs 66/57% plain); train's re-weighted CT book passes (63% vs 72%), nuke's doesn't (77% vs
+/// 69%); de_cbble passes both (68% T, 59% CT vs 66%)
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, true)];
 
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
 /// (and `era-style`: the maps with no team sources get the era's common shapes, labeled so)
