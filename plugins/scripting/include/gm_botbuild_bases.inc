@@ -3607,10 +3607,15 @@ bool:hd_way(s)
 	new Float:out[3], Float:in[3], Float:f
 	g_SbPN[i] = 0
 	new Float:face = g_SbSz[i][0][al] + (g_HdLid[s] ? 12.0 : 0.0)
-	// (the floor it's jumped from)
-	if (!hd_floor(-(face + 24.0), out) || !hd_floor(64.0, in))
+	// (the floor it's jumped from - the map's: looked for with the blocks off. With them on, the look down
+	// from over the opening's height began inside the lid or the inner layer, and inferno's second camp
+	// lost its hard door at prep 12 builds in 16: "no floor at it")
+	blocks_off()
+	new bool:fo = hd_floor(-(face + 24.0), out), bool:fi = hd_floor(64.0, in)
+	blocks_on()
+	if (!fo || !fi)
 	{
-		dbg("hard door, slot %d: no floor at it", s)
+		dbg("hard door, slot %d: no floor at it (%s)", s, !fo ? "before it" : "behind it")
 		return false
 	}
 	new Float:z = out[2], Float:at = -(face + 70.0), Float:over = -(face + 18.0), Float:top = g_SbAt[i][0][2] + g_SbSz[i][0][2] * 0.5
