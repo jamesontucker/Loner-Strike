@@ -253,7 +253,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   branch (the era books came in since its trial): setup/core.rs core-configs -> both blocks (era books for PROVEN, then the
   mode books and the release of one no longer shipped; modebooks::is_book_file matches only .mode.lsp, so era files are never
   released); setup/mod.rs core hash -> era::BOOKS chained with modebooks::BOOKS; mcp/tests.rs -> both tests. The two share
-  bot_ls_plans_fallback on different maps (era: de_, mode: hns/jail/bb/br). The coordinator may drop one floppytown book.
+  bot_ls_plans_fallback on different maps (era: de_, mode: hns/jail/bb/br). Floppytown pair check passed (seekers 44% +- 6
+  with both books, band 30-55%): both ship; its notes 720a4a0dd (Tactics.md only) merged as 7fa2b5cef.
   Gates after it: plugins 36/37, install-built plugins 146 (100/46/0), tsc 0, **cargo 1945 passed + the 5 known failed**, MCP
   coverage / questions / night files pass (gn10d.cmd). Mode books on the throwaway server: ordmb.cmd (step mbook) after the ZE run.
 - cargo after bases + both era-book merges (gn10c.cmd, target-gn): **1943 passed, the 5 known failed**, MCP coverage / questions /
