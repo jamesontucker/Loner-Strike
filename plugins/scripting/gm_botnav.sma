@@ -20,7 +20,7 @@
 	  botnav_path_to(id, Float:target[3], flags) send a bot there (BN_PERSIST = 1: never give up;
 	                                             BN_LADDERS = 2: up and down the map's ladders too;
 	                                             BN_HURRY = 4: a run from someone - round crouch-only
-	                                             stretches where it can)
+	                                             stretches where it can; BN_LADDOWN = 8: ladders down only)
 	  botnav_stop(id)                            hand the bot back to its brain
 	  botnav_hold(id, duck)                      keep the bot still (crouched)
 	  botnav_status(id)                          0 idle 1 routing 2 moving 3 arrived 4 failed 5 holding
@@ -102,6 +102,7 @@
 #define BN_PERSIST 1
 #define BN_LADDERS 2
 #define BN_HURRY   4                  // a run from someone: crouch-only stretches (a third of the speed) cost 4x
+#define BN_LADDOWN 8                  // with BN_LADDERS: down ladders only, never up (a bot that's to get back down)
 
 #define TICK       0.1
 #define TASK_TICK  48120
@@ -196,6 +197,7 @@ new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 new bool:g_UseLad                                  // (astar: this search may climb)
 new bool:g_Hurry                                   // (astar: this search is a run from someone: BN_HURRY)
+new bool:g_DownOnly                                // (astar: ladders down only: BN_LADDOWN)
 
 public plugin_init()
 {
@@ -956,6 +958,8 @@ astar(s, g, &bool:reached)
 			new b = g_LadA[l] == a ? g_LadB[l] : (g_LadB[l] == a ? g_LadA[l] : -1)
 			if (b < 0 || g_DoneAt[b] == g_Search)
 				continue
+			if (g_DownOnly && b == g_LadB[l])
+				continue                         // (up it: not this route)
 			new Float:cost = g_Cost[a] + g_LadCost[l]
 			if (g_LadFail[l] >= BROKEN_FAILS)
 				cost += BROKEN_COST              // bots couldn't get up or down it
@@ -1214,9 +1218,11 @@ compute_path(id)
 	new bool:reached
 	g_UseLad = (g_Flags[id] & BN_LADDERS) != 0 && g_LadN > 0
 	g_Hurry = (g_Flags[id] & BN_HURRY) != 0
+	g_DownOnly = (g_Flags[id] & BN_LADDOWN) != 0
 	new last = astar(s, g, reached)
 	g_UseLad = false
 	g_Hurry = false
+	g_DownOnly = false
 	if (!reached && last == s && s != g)
 	{
 		fail(id)
