@@ -13,8 +13,9 @@
 /// unproven side's plans and book left out (that side plays as plain bots do). A side joins when its A/B passes.
 /// de_dust2 T 72% vs 54% plain, CT 52% vs 54%; de_inferno T 61% vs 55%, CT 59% vs 55% (noise); de_cbble T 68% vs
 /// 66%, CT 59% vs 66%; de_nuke T 68% vs 66% (CT 73%, re-weighted 77% vs 69%: no); de_train T 59% vs 57%, CT
-/// re-weighted 63% vs 72% (first book 65% vs 57%: no) - 2026-12-10..12
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, true)];
+/// re-weighted 63% vs 72% (first book 65% vs 57%: no); de_aztec CT 48% vs 73% (T 50%: no); de_tuscan T 75% vs 70%
+/// (CT 78%: no) - 2026-12-10..12
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, true), ("de_aztec", false, true), ("de_tuscan", true, false)];
 
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
@@ -184,7 +185,7 @@ mod tests {
         // a map with one proven side: the file has that side only, and it's a good file
         let nuke = format::parse(&proven_text("de_nuke", PRO).unwrap()).unwrap().0;
         assert!(format::problem(&nuke).is_none() && nuke.plans.iter().all(|p| p.side == "t") && nuke.books.iter().all(|b| b.side == "t"));
-        assert!(proven_text("de_aztec", PRO).is_none());
+        assert!(proven_text("de_dust", PRO).is_none());
         for (map, text) in BOOKS {
             let (t, _) = crate::tools::tactics::format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
             assert!(crate::tools::tactics::format::problem(&t).is_none(), "{map}: {:?}", crate::tools::tactics::format::problem(&t));
