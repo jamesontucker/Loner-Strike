@@ -79,9 +79,9 @@ export function liveLine(st: SbvStatus): LiveLine {
     case "slow":
     case "frames":
     case "failed":
-      return { text: t ? testReason(t, l.usableMs) : tr("bots:serverVoices.off"), tone: "warn" };
+      return { text: t ? testReason(t, l.usableMs) : tr("bots:serverVoices.off", { size: size(l.bytes) }), tone: "warn" };
     default:
-      return { text: tr("bots:serverVoices.off"), tone: "" };
+      return { text: tr("bots:serverVoices.off", { size: size(l.bytes) }), tone: "" };
   }
 }
 

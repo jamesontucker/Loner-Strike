@@ -77,7 +77,8 @@ function liveLine(d: BvInfo): LiveLine {
     case "failed":
       return { text: tr("bots:botVoices.liveFailed", { reason: l.reason ?? "" }), tone: "err" };
     default:
-      return { text: tr("bots:botVoices.liveOff"), tone: "" };
+      // (off: what turning it on gets you, and the download it takes)
+      return { text: l.downloaded ? tr("bots:botVoices.liveOffHere") : tr("bots:botVoices.liveOff", { size: size(l.bytes) }), tone: "" };
   }
 }
 

@@ -14,10 +14,12 @@ async function openTab(page: Page, fake: Fake) {
 }
 
 const STATES: [string, object, string, string | null][] = [
-  ["pack-ready", bv(), "On. 245 voices ready.", "Off. Bots say pack lines and type the rest."],
-  ["pack-downloading", bv(0, {}, { pack: { here: false, offered: true, voices: 245, bytes: 74e6, percent: 37, error: null } }), "Downloading the voice pack… 37% of 74 MB", "Off. Bots say pack lines and type the rest."],
+  ["pack-ready", bv(), "On. 245 voices ready.", "Off. Turn on to download the voice model (2.3 GB) and hear bots say anything. Until then they say pack lines and type the rest."],
+  ["pack-downloading", bv(0, {}, { pack: { here: false, offered: true, voices: 245, bytes: 74e6, percent: 37, error: null } }), "Downloading the voice pack… 37% of 74 MB", "Off. Turn on to download the voice model (2.3 GB) and hear bots say anything. Until then they say pack lines and type the rest."],
   ["pack-failed", bv(0, {}, { pack: { here: false, offered: true, voices: 245, bytes: 74e6, percent: null, error: "Couldn't connect." } }), "Couldn't download the voice pack. Couldn't connect. Bots type their chat for now.", null],
   ["off", bv(245, {}, { on: false }), "Off. Bots type their chat.", null],
+  // (live lines off: what turning them on gets you; with the model already here, no download is named)
+  ["live-off-here", bv(245, { downloaded: true }), "On. 245 voices ready.", "Off. Turn on to hear bots say anything in their own voices (the voice model is already here). Until then they say pack lines and type the rest."],
   ["live-downloading", bv(245, { on: true, percent: 12, state: "downloading" }), "On. 245 voices ready.", "On. It starts by itself once the voice model has downloaded."],
   ["live-ready-card", bv(245, { on: true, downloaded: true, state: "ready", ms: 940, runsOn: "gpu: NVIDIA GeForce RTX 2080 Ti, 8100 MB free" }), "On. 245 voices ready.", "Ready on NVIDIA GeForce RTX 2080 Ti. A line takes about 0.9 s."],
   ["live-ready-cpu", bv(245, { on: true, downloaded: true, state: "ready", ms: 2600, device: "cpu", runsOn: "cpu" }), "On. 245 voices ready.", "Ready on the processor. A line takes about 2.6 s."],

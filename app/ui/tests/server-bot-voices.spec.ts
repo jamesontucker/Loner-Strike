@@ -68,7 +68,7 @@ async function shot(page: Page, name: string, top = false) {
 
 const STATES: [string, Body, string, boolean, boolean][] = [
   // name, answer, live status, switch on, Test again shown
-  ["never-tested", st(), "Off. Bots say pack lines and type the rest.", false, false],
+  ["never-tested", st(), "Off. Turn on to test this server for live lines (it downloads the voice model, 2.3 GB) and hear bots say anything. Until then they say pack lines and type the rest.", false, false],
   ["testing", st({ state: "testing" }, { setup: { pack: true, live: true, step: "model", percent: 37, update: false } }), "Testing this server…", true, false],
   ["too-slow", st({ state: "slow", test: slowTest }), "This server made a line in 9.2 s (needs 3 s or less). Live lines can't run well here; bots use pack lines.", false, true],
   ["frames", st({ state: "frames", test: { ...slowTest, verdict: "frames", ms: 2100, framesAlone: 3.4, framesWhile: 11.8 } }), "Making lines here slowed the server's frames (3.4 ms to 11.8 ms). Live lines can't run well here; bots use pack lines.", false, true],
