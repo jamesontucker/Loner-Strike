@@ -484,6 +484,25 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/hints/:name"),
     ("POST", "/api/tools/hints/:name/import"),
     ("POST", "/api/tools/hints/:name/save"),
+    ("GET", "/api/practice"),
+    ("GET", "/api/practice/lineups/:map"),
+    ("POST", "/api/practice/lineups/:map/save"),
+    ("POST", "/api/practice/lineups/:map/delete"),
+    ("GET", "/api/practice/drills"),
+    ("POST", "/api/practice/drills/save"),
+    ("GET", "/api/practice/drills/:id"),
+    ("POST", "/api/practice/drills/:id/delete"),
+    ("GET", "/api/practice/routes/:map"),
+    ("POST", "/api/practice/routes/:map"),
+    ("GET", "/api/practice/plans/:map"),
+    ("POST", "/api/practice/start"),
+    ("POST", "/api/practice/do"),
+    ("GET", "/api/practice/sessions"),
+    ("GET", "/api/practice/sessions/:id"),
+    ("POST", "/api/practice/offnight"),
+    ("POST", "/api/practice/jumpthrow"),
+    ("GET", "/api/practice/placed"),
+    ("POST", "/api/practice/placed/clear"),
     ("GET", "/api/tools/tactics/:name"),
     ("GET", "/api/tools/tactics/:name/marks"),
     ("GET", "/api/tools/tactics/:name/results"),
@@ -566,6 +585,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/skins/export-texture"),
     ("GET", "/api/tools/community/publish-skin/:id"),
     ("POST", "/api/tools/community/publish-skin/:id"),
+    ("GET", "/api/tools/community/publish-drill/:id"),
+    ("POST", "/api/tools/community/publish-drill/:id"),
     ("GET", "/api/tools/classes"),
     ("POST", "/api/tools/classes/check"),
     ("POST", "/api/tools/classes/save"),
@@ -877,6 +898,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/community/publish-prefab/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/publish-weapon/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/publish-skin/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-drill/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics", "changelog"]),
     ("/api/tools/skins/save", &["id", "name", "weapon"]),
     ("/api/tools/skins/send", &["id", "server", "remove"]),
     ("/api/tools/skins/apply", &["id"]),
@@ -917,6 +939,11 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/hints/:name/import", &["name"]),
     ("/api/tools/hints/:name/save", &[]),
     ("/api/tools/tactics/:name/save", &["delete_throws"]),
+    ("/api/practice/start", &["drill", "map", "lineup", "plan", "side", "style", "dryrun", "site"]),
+    ("/api/practice/offnight", &["session", "joined"]),
+    ("/api/practice/jumpthrow", &["key"]),
+    ("/api/practice/lineups/:map/delete", &["id"]),
+    ("/api/practice/drills/:id/delete", &[]),
     ("/api/tools/overview/:name/install", &["format", "res", "style", "roofs", "cut", "orient", "outline", "marks", "background"]),
     ("/api/tools/playercfg/remove", &["game"]),
     ("/api/tools/playercfg/restore", &["game"]),
@@ -994,6 +1021,7 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/community/publish-prefab/:id", &["screenshots"], "pictures"),
     ("/api/tools/community/publish-weapon/:name", &["screenshots", "preview"], "pictures"),
     ("/api/tools/community/publish-skin/:id", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/community/publish-drill/:id", &["screenshots"], "pictures"),
     ("/api/tools/skins/save", &["models", "dither", "created", "game", "earned"], "the skin's textures and stickers (pictures) and its settings: the question names the skin and what it's for"),
     ("/api/tools/skins/apply", &["weapon"], "applying reads only the skin's id"),
     ("/api/tools/skins/delete", &["weapon"], "deleting reads only the skin's id"),
@@ -1447,6 +1475,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/community/publish-prefab/:id", "build a package of this prefab for publishing"),
         ("/api/tools/community/publish-weapon/:name", "build a package of this custom weapon (with its logic and files) for publishing"),
         ("/api/tools/community/publish-skin/:id", "build a package of this skin for publishing"),
+        ("/api/tools/community/publish-drill/:id", "build a package of this practice drill for publishing"),
         ("/api/tools/community/publish-class/:name", "build a package of this player class (with its custom weapons and files) for publishing"),
         ("/api/gb/install", "download and install something from GameBanana"),
         ("/api/smartchat/download", "download a chat model (large)"),
@@ -1719,6 +1748,29 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/career/:id/go-on" {
         return Policy::Ask("go on after a Hardcore clan died, as Standard (the badge goes for good)".into());
     }
+    // Play > Practice: starting a drill starts (or switches) the game; an off-night changes a
+    // Career; a jump throw key goes into the game's own config; deleting a drill or a lineup can't
+    // be undone
+    if route == "/api/practice/start" {
+        return Policy::Ask("start the game in a practice drill (or switch the running game to it)".into());
+    }
+    if route == "/api/practice/offnight" {
+        return Policy::Ask("count a practice session as a Career off-night: +0.05 form, or a point of utility for grenade practice (two a week)".into());
+    }
+    if route == "/api/practice/jumpthrow" {
+        return Policy::Ask("add a jump throw key to the game's own config (userconfig.cfg; an empty key takes it out)".into());
+    }
+    if route == "/api/practice/lineups/:map/delete" {
+        return Policy::Ask("delete one of your saved grenade lineups on this map (plans that throw it lose that throw)".into());
+    }
+    if route == "/api/practice/drills/:id/delete" {
+        // (the drill named from the library or the drill itself, never from what the agent sent; an
+        // id naming another kind of Community creation is refused)
+        return match crate::tools::drillkind::delete_question(parts.get(4).copied().unwrap_or("")) {
+            Ok(q) => Policy::Ask(q),
+            Err(e) => Policy::UserOnly(e),
+        };
+    }
     if route == "/api/app/launch" {
         return if on("restart") { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
     }
@@ -1867,6 +1919,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    // (Practice: your own drills and lineups, and actions in a running practice game)
+    "/api/practice/lineups/:map/save",
+    "/api/practice/drills/save",
+    "/api/practice/routes/:map",
+    "/api/practice/do",
+    "/api/practice/placed/clear",
     "/api/app/overlay",
     "/api/app/overlay/settings",
     // (notification settings: easy to change back; asking macOS shows the system's own question)
@@ -2164,6 +2222,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game, send them to servers (asks)"),
     ("/api/tools/skins", "Skin Studio: skins for weapons, player models (player:<name>) and the hands. GET weapons (what can be skinned), model?path= (its textures), bundle, list, get?id=, spot?path=&spot= (a ready sticker place), servers?id=. POST save {name, weapon, dither, models: [{slot, path, textures, layers}]} (stickers are layers: each a PNG with its place; a new skin is a change, saving over one (with id) asks), decals and quantize (previews), export, import and export-texture (the person's save or open dialog). Asking: apply {id} (into your game), revert {id or weapon}, send {id, server, remove} (to one of your servers), delete {id}. Publishing: /api/tools/community/publish-skin/:id"),
     ("/api/tools/community/publish-skin", "Skin Studio publishing: GET whether a skin is ready to publish; POST builds its package {title, author, summary, member, preview} (asks)"),
+    ("/api/tools/community/publish-drill", "Practice drill publishing (one of the person's own drills, by id: /api/practice/drills): GET whether it's ready (blockers, the custom map it needs, and update: the GameBanana page it went to before); POST builds its package {title, author, summary, screenshots, changelog: [{text, type}] for an update's Bulk Add} (asks). The form says what to paste on GameBanana (Resources > Other/Misc); then /api/tools/community/register"),
     ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), give one in the running game, send to servers (asks)"),
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),
@@ -2172,6 +2231,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/fastdl", "fast downloads from Loner-Strike's own mirror: a server's files players may need, prepared and checked (the mirror's owner only)"),
     ("/api/tools/hints", "map hints for the bot brain (maps/<map>.lsh): read, save, import waypoint files (SyPB, YaPB, E-Bot, PODBot)"),
     ("/api/tools/tactics", "plans people make for the bots on a map (maps/<map>.lsp): read, save"),
+    ("/api/practice", "Play > Practice: drills (grenades, aim, targets, deathmatch, prefire, retakes, executes, your own, and ones from Community: id cm-<key>, author and community {key, url} on each; deleting one removes it like Community's uninstall; an id naming any other Community creation is refused), the grenade lineup library, prefire routes, starting a drill, actions in a running drill, session results with the mistakes list, Career off-nights"),
     ("/api/tools/balance", "the mode balance tester: bots play a mode several times at each skill; reports say which side wins too often"),
     ("/api/tools/demos/clip", "demo to clip: a stretch of a demo as an MP4 or GIF small enough for Discord"),
 ];

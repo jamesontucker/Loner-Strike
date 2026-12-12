@@ -1,0 +1,41 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {
+    "primary": "ak47",
+    "secondary": "deagle",
+    "flash": 0,
+    "he": 0,
+    "smoke": 0,
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "infnades": false,
+    "knife": true
+  },
+  "rules": {
+    "score": "habits",
+    "respawn": 0.5,
+    "humans": "t",
+    "bot_weapon": "knife",
+    "fight": 0,
+    "phase_aim": 180,
+    "phase_dm": 420,
+    "bots": -1
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "warmup",
+  "name": "Warmup: 3 aim, 7 DM",
+  "kind": "aim",
+  "description": "Three minutes on bots, then seven of deathmatch, as players warm up before a match"
+}

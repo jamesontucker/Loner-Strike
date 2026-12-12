@@ -36,6 +36,7 @@ export type CardData = {
   weapon: Creation;
   creature: Creation;
   map: Creation;
+  drill: Creation;
   squad: { title?: string; sub?: string; members: ({ name: string; status?: string; you?: boolean } | string)[]; stats?: Pair[] };
   screenshot: { title?: string; kicker?: string };
 };

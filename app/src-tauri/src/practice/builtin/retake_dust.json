@@ -1,0 +1,172 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "id": "retake_dust",
+  "name": "Retakes: Dust",
+  "description": "Retakes: the bomb on each site's target, Ts on the era book's post-plant spots, CTs from the nav ways in (no demo data for this map)",
+  "kind": "retake",
+  "map": "de_dust",
+  "author": "Loner-Strike",
+  "source": "era",
+  "tools": [],
+  "loadout": {},
+  "rules": {
+    "score": "rounds",
+    "ct": 3,
+    "t": 2,
+    "pistol_every": 5,
+    "rounds": 0,
+    "bots": -1
+  },
+  "bots": [
+    {
+      "x": 1950.0,
+      "y": 600.0,
+      "z": 36.0,
+      "yaw": 178.2,
+      "pitch": 0.2,
+      "stance": "stand",
+      "move": "hold",
+      "fight": true,
+      "react_ms": 0,
+      "team": "t",
+      "weapon": "",
+      "order": 1,
+      "name": "A site post",
+      "site": "a",
+      "width": 64,
+      "armor": -1,
+      "helmet": -1
+    },
+    {
+      "x": 1500.0,
+      "y": 1050.0,
+      "z": 36.0,
+      "yaw": -128.2,
+      "pitch": 0.5,
+      "stance": "stand",
+      "move": "hold",
+      "fight": true,
+      "react_ms": 0,
+      "team": "t",
+      "weapon": "",
+      "order": 2,
+      "name": "Gate post",
+      "site": "a",
+      "width": 64,
+      "armor": -1,
+      "helmet": -1
+    },
+    {
+      "x": 350.0,
+      "y": -1650.0,
+      "z": 100.0,
+      "yaw": 98.2,
+      "pitch": 2.8,
+      "stance": "stand",
+      "move": "hold",
+      "fight": true,
+      "react_ms": 0,
+      "team": "t",
+      "weapon": "",
+      "order": 3,
+      "name": "B site post",
+      "site": "b",
+      "width": 64,
+      "armor": -1,
+      "helmet": -1
+    },
+    {
+      "x": 650.0,
+      "y": -1200.0,
+      "z": 100.7,
+      "yaw": 163.7,
+      "pitch": 4.4,
+      "stance": "stand",
+      "move": "hold",
+      "fight": true,
+      "react_ms": 0,
+      "team": "t",
+      "weapon": "",
+      "order": 4,
+      "name": "B ramp post",
+      "site": "b",
+      "width": 64,
+      "armor": -1,
+      "helmet": -1
+    }
+  ],
+  "spawns": [
+    {
+      "x": 275.0,
+      "y": 608.3,
+      "z": 36.0,
+      "yaw": -0.0,
+      "team": "ct",
+      "site": "a",
+      "level": 0
+    },
+    {
+      "x": 560.0,
+      "y": 620.0,
+      "z": 36.0,
+      "yaw": -0.5,
+      "team": "ct",
+      "site": "a",
+      "level": 0
+    },
+    {
+      "x": 716.7,
+      "y": 687.5,
+      "z": 36.0,
+      "yaw": -3.7,
+      "team": "ct",
+      "site": "a",
+      "level": 0
+    },
+    {
+      "x": 166.7,
+      "y": -87.5,
+      "z": 36.0,
+      "yaw": -83.3,
+      "team": "ct",
+      "site": "b",
+      "level": 0
+    },
+    {
+      "x": 128.1,
+      "y": 64.1,
+      "z": 36.0,
+      "yaw": -82.6,
+      "team": "ct",
+      "site": "b",
+      "level": 0
+    },
+    {
+      "x": 147.5,
+      "y": -378.3,
+      "z": 38.1,
+      "yaw": -80.9,
+      "team": "ct",
+      "site": "b",
+      "level": 0
+    }
+  ],
+  "plants": [
+    {
+      "site": "a",
+      "x": 1952.0,
+      "y": 608.0,
+      "z": 8.0
+    },
+    {
+      "site": "b",
+      "x": 352.0,
+      "y": -1656.0,
+      "z": 72.0
+    }
+  ],
+  "site": "",
+  "plan": {},
+  "lineups": []
+}

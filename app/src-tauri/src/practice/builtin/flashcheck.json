@@ -1,0 +1,47 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [
+    "rethrow",
+    "back",
+    "lineups",
+    "preview",
+    "trail",
+    "flashcheck",
+    "noclip",
+    "god",
+    "clear",
+    "save",
+    "show"
+  ],
+  "loadout": {
+    "flash": 2,
+    "he": 0,
+    "smoke": 0,
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "infnades": true,
+    "knife": true
+  },
+  "rules": {
+    "score": "landed",
+    "humans": "t",
+    "fight": 0,
+    "bots": -1
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "flashcheck",
+  "name": "Flash check",
+  "kind": "grenades",
+  "description": "Flash the spots CTs hold near each site; bots say how long they were blind"
+}

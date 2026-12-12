@@ -134,10 +134,25 @@ pub struct OffNight {
     /// "aim" | "pickup"
     pub kind: String,
     pub minutes: u32,
-    /// pickup: kills, deaths; aim: hits share (0-100)
+    /// pickup: kills, deaths; aim: hits share (0-100), kills, head share; utility (grenade
+    /// practice): throws, landed share
     pub numbers: Vec<u32>,
+    /// the season-proof week (events::abs_week; entries from before it used the season's week)
     pub week: u32,
     pub at: u64,
+    /// the Practice session it came from ("" a friend's own word for it)
+    #[serde(default)]
+    pub session: String,
+}
+
+/// The kinds of off-night: aim practice and pickups (co-op stage 2), and grenade practice
+/// (Practice > Grenades), which nudges utility
+pub const OFFNIGHT_KINDS: &[&str] = &["aim", "pickup", "utility"];
+
+/// Off-nights left this week for someone ("you" is the host)
+pub fn offnights_left(c: &Career, who: &str) -> usize {
+    let week = super::events::abs_week(c);
+    OFFNIGHTS_PER_WEEK.saturating_sub(get(c).offnights.iter().filter(|o| o.from == who && o.week == week).count())
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -626,7 +641,7 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
     });
     let votes: Vec<Value> = k.votes.iter().rev().take(6).map(|v| json!({"id": v.id, "kind": v.kind, "night": v.night, "about": v.about, "options": v.options, "mine": v.picks.get(&m.id), "count": count(v), "bots": v.bots.iter().map(|(id, i)| json!({"name": c.player(id).map(|p| p.name.clone()).unwrap_or_default(), "pick": i})).collect::<Vec<_>>(), "picked": v.picked, "binding": k.binding})).collect();
     let suggestions: Vec<Value> = k.suggestions.iter().rev().filter(|s| s.from == m.id).take(8).map(|s| json!(s)).collect();
-    let week_offnights = k.offnights.iter().filter(|o| o.from == m.id && o.week == c.week).count();
+    let week_offnights = OFFNIGHTS_PER_WEEK - offnights_left(c, &m.id);
     json!({
         "career": {"id": c.id, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week, "consequences": super::consequences::level(c), "pace": c.pace},
         "host": k.host,
@@ -726,7 +741,7 @@ fn forbidden() -> Reply {
 }
 
 /// One change to a career under the career lock, saved after
-fn change<T>(id: &str, f: impl FnOnce(&mut Career) -> Result<T, String>) -> Result<(T, Career), String> {
+pub(crate) fn change<T>(id: &str, f: impl FnOnce(&mut Career) -> Result<T, String>) -> Result<(T, Career), String> {
     let _l = super::LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let mut c = super::load_open(id)?;
     let out = f(&mut c)?;
@@ -1367,8 +1382,8 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
         }
         "offnight" => {
             let kind = s("kind");
-            if !["aim", "pickup"].contains(&kind.as_str()) {
-                return Err(crate::i18n::Msg::new("coop.badOffnight", "Aim practice or a pickup game.").en());
+            if !OFFNIGHT_KINDS.contains(&kind.as_str()) {
+                return Err(crate::i18n::Msg::new("coop.badOffnight", "Aim practice, grenade practice or a pickup game.").en());
             }
             let minutes = b["minutes"].as_u64().unwrap_or(0).min(600) as u32;
             let numbers: Vec<u32> = b["numbers"].as_array().map(|a| a.iter().take(3).map(|x| x.as_u64().unwrap_or(0).min(999) as u32).collect()).unwrap_or_default();
@@ -1401,33 +1416,79 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
 
 /// Stage 2: a friend's off-night counts like solo practice and pickups: a small nudge, capped a week
 pub fn apply_offnight(c: &mut Career, m: &Mate, kind: &str, minutes: u32, numbers: Vec<u32>) -> Result<(), String> {
+    record_offnight(c, &m.id, kind, minutes, numbers, "")?;
+    if let Some(pid) = player_of(c, &m.id).map(|p| p.id.clone()) {
+        let p = c.player_mut(&pid).expect("their player");
+        // (aim practice: a bit of form; grenade practice: a point of utility; a pickup: a little morale)
+        match kind {
+            "aim" => p.extra.insert("form".into(), json!(form_plus(p.extra.get("form")))),
+            "utility" => {
+                let cap = p.extra.get("potential").and_then(|x| x["utility"].as_u64()).unwrap_or(99).clamp(1, 99) as u8;
+                p.stats.utility = (p.stats.utility + 1).min(cap.max(p.stats.utility));
+                None
+            }
+            _ => {
+                p.morale = (p.morale + 1).clamp(-5, 5);
+                None
+            }
+        };
+        super::story::say(c, "#clan", &pid, &format!("coop.irc.{kind}"), json!({"minutes": minutes}), "");
+    }
+    Ok(())
+}
+
+/// +0.05 on the latest form rating (a first rating of 1.0 when there's none yet), at most 2.5
+fn form_plus(old: Option<&Value>) -> Vec<f64> {
+    let mut f: Vec<f64> = old.and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_f64()).collect()).unwrap_or_default();
+    if f.is_empty() {
+        f.push(1.0);
+    }
+    if let Some(last) = f.last_mut() {
+        *last = ((*last + 0.05) * 100.0).round() / 100.0;
+        *last = last.min(2.5);
+    }
+    f
+}
+
+/// The week's cap, the ten minutes, the list: shared by friends' and the host's off-nights
+fn record_offnight(c: &mut Career, who: &str, kind: &str, minutes: u32, numbers: Vec<u32>, session: &str) -> Result<(), String> {
+    if !OFFNIGHT_KINDS.contains(&kind) {
+        return Err(crate::i18n::Msg::new("coop.badOffnight", "Aim practice, grenade practice or a pickup game.").en());
+    }
     let mut k = get(c);
-    let week = c.week;
-    if k.offnights.iter().filter(|o| o.from == m.id && o.week == week).count() >= OFFNIGHTS_PER_WEEK {
+    let week = super::events::abs_week(c);
+    if k.offnights.iter().filter(|o| o.from == who && o.week == week).count() >= OFFNIGHTS_PER_WEEK {
         return Err(crate::i18n::Msg::new("coop.offnightCap", "That's enough off-nights for this week. Rest counts too.").en());
     }
     if minutes < 10 {
         return Err(crate::i18n::Msg::new("coop.offnightShort", "An off-night counts from ten minutes.").en());
     }
-    k.offnights.push(OffNight { from: m.id.clone(), kind: kind.into(), minutes, numbers, week, at: crate::sys::now() as u64 });
+    if !session.is_empty() && k.offnights.iter().any(|o| o.session == session) {
+        return Err(crate::i18n::Msg::new("coop.offnightTwice", "That session already counted.").en());
+    }
+    k.offnights.push(OffNight { from: who.into(), kind: kind.into(), minutes, numbers: numbers.into_iter().take(3).map(|x| x.min(999)).collect(), week, at: crate::sys::now() as u64, session: session.into() });
     if k.offnights.len() > 80 {
         k.offnights.remove(0);
     }
     put(c, &k);
-    if let Some(pid) = player_of(c, &m.id).map(|p| p.id.clone()) {
-        let p = c.player_mut(&pid).expect("their player");
-        // (aim practice: a point of form; a pickup: a little morale)
-        if kind == "aim" {
-            let mut f: Vec<f64> = p.extra.get("form").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_f64()).collect()).unwrap_or_default();
-            if let Some(last) = f.last_mut() {
-                *last = (*last + 0.05).min(2.5);
-            }
-            p.extra.insert("form".into(), json!(f));
-        } else {
-            p.morale = (p.morale + 1).clamp(-5, 5);
-        }
-        super::story::say(c, "#clan", &pid, if kind == "aim" { "coop.irc.aim" } else { "coop.irc.pickup" }, json!({"minutes": minutes}), "");
+    Ok(())
+}
+
+/// The host's own off-night (Practice > a session of 10+ active minutes): the same rule as a
+/// friend's, on the person's own record (`c.extra["you"]`: form from their nights, utility)
+pub fn apply_own_offnight(c: &mut Career, kind: &str, minutes: u32, numbers: Vec<u32>, session: &str) -> Result<(), String> {
+    if kind == "pickup" {
+        return Err(crate::i18n::Msg::new("coop.badOffnight", "Aim practice, grenade practice or a pickup game.").en());
     }
+    record_offnight(c, "you", kind, minutes, numbers, session)?;
+    let mut you = c.extra.get("you").cloned().unwrap_or_else(|| json!({}));
+    if kind == "aim" {
+        you["form"] = json!(form_plus(you.get("form")));
+    } else {
+        you["utility"] = json!(you["utility"].as_u64().unwrap_or(0) + 1);
+    }
+    c.extra.insert("you".into(), you);
+    super::story::say(c, "#clan", "you", &format!("coop.irc.{kind}"), json!({"minutes": minutes}), "");
     Ok(())
 }
 

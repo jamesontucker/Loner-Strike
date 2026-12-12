@@ -1,0 +1,40 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {
+    "primary": "ak47",
+    "secondary": "deagle",
+    "flash": 0,
+    "he": 0,
+    "smoke": 0,
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "infnades": false,
+    "knife": true
+  },
+  "rules": {
+    "score": "habits",
+    "reset": "key",
+    "respawn": 0.6,
+    "humans": "t",
+    "bot_weapon": "knife",
+    "fight": 0,
+    "bots": -1
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "aim",
+  "name": "Aim",
+  "kind": "aim",
+  "description": "Bots on spots at 1.6 ranges: still, strafing or rushing; taps, bursts and stopped shots scored"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {
+    "primary": "ak47",
+    "secondary": "deagle",
+    "flash": 1,
+    "he": 0,
+    "smoke": 0,
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "knife": true
+  },
+  "rules": {
+    "score": "time",
+    "reset": "clear",
+    "order": "all",
+    "react_ms": 450,
+    "skip_after": 3,
+    "humans": "t",
+    "bot_weapon": "m4a1"
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "b",
+  "plan": {},
+  "lineups": [],
+  "id": "prefire_b",
+  "name": "Prefire: T spawn to B",
+  "kind": "prefire",
+  "description": "Bots hold the cover spots on the way to B (from the map's nav); time, reaction and heads"
+}

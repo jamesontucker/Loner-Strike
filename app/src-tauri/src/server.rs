@@ -315,6 +315,7 @@ pub enum Listener {
 pub fn router(state: Shared, listener: Listener) -> Router {
     crate::lists::init(&state);
     let routes = Router::new()
+        .merge(crate::practice::routes())
         .merge(crate::panel_api::routes())
         .merge(crate::app_api::routes())
         .merge(crate::lists::routes())

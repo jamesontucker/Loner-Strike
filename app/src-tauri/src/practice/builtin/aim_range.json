@@ -1,0 +1,39 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "ls_aim_range",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {
+    "primary": "ak47",
+    "secondary": "deagle",
+    "flash": 0,
+    "he": 0,
+    "smoke": 0,
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "infnades": false,
+    "knife": true
+  },
+  "rules": {
+    "score": "habits",
+    "respawn": 0.6,
+    "humans": "t",
+    "bot_weapon": "knife",
+    "fight": 0,
+    "bots": -1
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "aim_range",
+  "name": "Aim range",
+  "kind": "aim",
+  "description": "Our aim map: rings at 1.6 distances, a moving lane, wallbang panels, a long lane and a target wall"
+}

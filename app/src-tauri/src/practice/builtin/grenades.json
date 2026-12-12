@@ -1,0 +1,48 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [
+    "rethrow",
+    "back",
+    "lineups",
+    "preview",
+    "trail",
+    "noclip",
+    "god",
+    "clear",
+    "save",
+    "show"
+  ],
+  "loadout": {
+    "primary": "",
+    "secondary": "",
+    "flash": 2,
+    "he": 1,
+    "smoke": 1,
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "infnades": true,
+    "knife": true
+  },
+  "rules": {
+    "score": "landed",
+    "reset": "key",
+    "humans": "t",
+    "bots": -1
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "grenades",
+  "name": "Grenades",
+  "kind": "grenades",
+  "description": "Lineups, path preview, instant rethrow, flash check and a bot that shows you"
+}

@@ -53,6 +53,7 @@ pub mod playerskins; // 2.0: Skin Studio stickers' ready-made places, clan patch
 pub mod classes; // Class Studio (docs/CLASSES.md): classes.ini, per-mode lists, model check
 pub mod classviz;
 pub mod classkind; // Community's class kind
+pub mod drillkind; // Community's drill kind (Practice drills)
 pub mod modelists; // what "Send my weapons/classes to…" does to a server's mode lists
 pub mod classsend; // "Send my classes to…"
 pub mod creaturepack;
@@ -371,6 +372,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(classes::routes())
         .merge(classsend::routes())
         .merge(classkind::routes())
+        .merge(drillkind::routes())
 }
 
 /// Builds everything the viewer needs for one map file, uncached (tests and the real-map

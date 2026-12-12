@@ -1,0 +1,1 @@
+Built-in drills (JSON, embedded by drill.rs). The per-map ones with "source": "era" (prefire_<map>_<route>, retake_<map>, flashcheck_<map>) are generated from the 2008-09 demo study and the era books by ~/loner-strike-bench/tactics-research/tools/practice_drills.py (extract on the PC, then build + verify); rebuild them with it rather than editing by hand.

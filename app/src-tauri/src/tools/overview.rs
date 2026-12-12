@@ -1592,4 +1592,49 @@ mod look {
             println!("{name}: nav {} floors {} heights {:?} cut {} ({:?})", s.has_nav, s.polys.len(), s.zrange, s.cut_default, t.elapsed());
         }
     }
+
+    /// The overview a map Loner-Strike ships carries (plugins/game/overviews), made offline the
+    /// way the install route makes it (default options: game style, the nav's floors, 8-bit BMP)
+    /// from the shipped .bsp and .nav and the stock WADs of a Half-Life folder (read only), with
+    /// its .res from the map doctor's file checks. Nothing in a game install is touched:
+    ///   LS_HL=<Half-Life folder> LS_OUT=<empty folder> [LS_MAP=ls_aim_range] cargo test --lib ship_overview -- --ignored
+    /// writes <LS_OUT>/cstrike/overviews/<map>.bmp, .txt (and a .png to look at) and
+    /// <LS_OUT>/cstrike/maps/<map>.res; copy the .bmp, .txt and .res into plugins/game.
+    #[test]
+    #[ignore]
+    fn ship_overview() {
+        use super::super::doctor::{file_checks, is_stock, res_text, res_wanted, Found};
+        let (Ok(hl), Ok(out)) = (std::env::var("LS_HL"), std::env::var("LS_OUT")) else { panic!("set LS_HL and LS_OUT") };
+        let (hl, out) = (PathBuf::from(hl), PathBuf::from(out));
+        let map = std::env::var("LS_MAP").unwrap_or_else(|_| "ls_aim_range".into());
+        let shipped = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/game/maps");
+        let bsp_path = shipped.join(format!("{map}.bsp"));
+        let size = std::fs::metadata(&bsp_path).unwrap().len();
+        let bsp = Bsp::open(&bsp_path, true).unwrap();
+        let ent_text = bsp.entities.clone();
+        let ents = entities::parse(&ent_text);
+        let wads = wad::WadSet::open(&Finder::default(), &wad::search_dirs(&hl, false), &entities::wad_list(&ents));
+        assert!(wads.missing().is_empty(), "WADs not in {}: {:?}", hl.display(), wads.missing());
+        let nav = nav::Nav::parse(&std::fs::read(shipped.join(format!("{map}.nav"))).unwrap()).unwrap();
+        assert!(nav.bsp_size == 0 || nav.bsp_size as u64 == size, "the nav is for another build of the map");
+        let s = Scene::build(bsp, &wads, Some(&nav));
+        let o = Options::default();
+        let fr = s.frame(&o);
+        let rgb = render(&s, &fr, &o);
+        let ov = out.join("cstrike/overviews");
+        let maps = out.join("cstrike/maps");
+        std::fs::create_dir_all(&ov).unwrap();
+        std::fs::create_dir_all(&maps).unwrap();
+        std::fs::write(ov.join(format!("{map}.bmp")), bmp8(WIDTH, HEIGHT, &rgb)).unwrap();
+        std::fs::write(ov.join(format!("{map}.txt")), write_txt(&map, &fr, &format!("overviews/{map}.bmp"))).unwrap();
+        std::fs::write(ov.join(format!("{map}.png")), to_png(&rgb).map_err(|f| f.msg).unwrap()).unwrap();
+        // the .res: what the map names that isn't stock, plus the overview (found in LS_OUT); the
+        // stock files aren't copied there, so anything not found has to be stock
+        let checks = file_checks(&Finder::default(), &out, "cstrike", &map, &ent_text);
+        let unknown: Vec<&str> = checks.iter().filter(|c| matches!(c.found, Found::Missing) && !is_stock(&c.rel, "cstrike")).map(|c| c.rel.as_str()).collect();
+        assert!(unknown.is_empty(), "files the map names that aren't stock: {unknown:?}");
+        let wanted = res_wanted(&checks);
+        std::fs::write(maps.join(format!("{map}.res")), res_text(&map, &wanted, &[])).unwrap();
+        println!("{map}: zoom {} origin {:?} rotated {} height {}; floors {}; res {:?}", fr.zoom, fr.origin, fr.rotated, fr.height, s.polys.len(), wanted);
+    }
 }

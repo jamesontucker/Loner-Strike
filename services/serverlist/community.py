@@ -54,10 +54,12 @@ TAG_ALSO = "Loner-Strike"
 GB_HOST = "gamebanana.com"
 GB_API = f"https://{GB_HOST}/apiv11"
 USER_AGENT = "LonerStrike/1.0 (community server; +https://lonerstrike.com)"
-KINDS = ("map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class", "skin")
+KINDS = ("map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class", "skin", "drill")
 MODELS = {"mod": "Mod", "mods": "Mod", "spray": "Spray", "sprays": "Spray"}
 # GameBanana's CS 1.6 categories (COMMUNITY.md section 1)
 CAT_MAPS, CAT_PREFABS, CAT_TEXTURES, CAT_AMXX = 5474, 451, 681, 3521
+# Resources > Other/Misc: Practice drills
+CAT_OTHER_RESOURCES = 3518
 SHOT_HOSTS = ("images.gamebanana.com", "dl.lonerstrike.com")
 DISCORD_HOST = "discord.com"
 
@@ -143,6 +145,7 @@ _MODE_ID = re.compile(r"^[A-Za-z0-9_]{1,32}$")
 # custom creatures a map, mode, prefab or creature package carries: the rules live in formats.py
 # (the checker child reads the fragment itself)
 from formats import skin_weapon_ok  # noqa: E402 (Skin Studio: the weapon a skin is for)
+from formats import DRILL_KINDS, DRILL_MAX_SPOTS, drill_map_ok  # noqa: E402 (Practice drills)
 from formats import BUILTIN_CREATURES, CREATURES_FILE, CREATURES_TYPES, creature_name_ok, creatures_ini_problem, creatures_ini_sections, creatures_ini_types, namespace_is  # noqa: E402,F401
 
 
@@ -489,6 +492,15 @@ def clean_item(raw):
             _bad("needsWeapons")
     elif sk is not None:
         _bad("skin")
+
+    # Practice: what kind of drill, the map it's made for ("*" any map) and how many spots
+    dr = _obj(raw, "drill")
+    if kind == "drill":
+        if dr is None or dr.get("kind") not in DRILL_KINDS or not drill_map_ok(dr.get("map")):
+            _bad("drill")
+        it["drill"] = {"kind": dr["kind"], "map": dr["map"].lower(), "spots": _int(dr, "spots", 0, DRILL_MAX_SPOTS)}
+    elif dr is not None:
+        _bad("drill")
 
     m = _obj(raw, "map")
     if kind == "map" and m is None:
@@ -1014,6 +1026,9 @@ def allowed_path(kind, p):
     if p == CREATURES_FILE:
         # (a weapon or class brings the creature types its behaviors spawn)
         return kind in ("map", "mode", "prefab", "creature", "weapon", "class")
+    if kind == "drill":
+        # Practice: one drill file (checked by formats.check_drill); nothing else
+        return p == "drills/drill.lsdrill"
     if kind == "skin":
         # Skin Studio: one skin file (pictures for a weapon's textures, checked by formats.check_skin)
         # and a preview picture; nothing else
@@ -1178,6 +1193,9 @@ def page_kind(page, model):
         return "texture"
     if CAT_AMXX in ids or "amxx" in sub:
         return "mode"
+    # a Loner-Strike practice drill (a tagged page among the game's other resources)
+    if CAT_OTHER_RESOURCES in ids or (root == "resources" and sub == "other/misc"):
+        return "drill"
     # a Loner-Strike player class (a tagged page among the game's player skins; Class Studio
     # publishes to Skins > Players)
     if root in ("skins", "models") and "player" in sub:
@@ -1230,7 +1248,7 @@ def page_facts(page, model):
     kind = page_kind(page, model)
     if not kind:
         raise Reject(422, "The page isn't in a category the list takes: Maps, Prefabs, Textures, Resources > AMXX Plugins & Mods "
-                          "(Game Mode Studio modes), Skins (creatures) or Sprays.")
+                          "(Game Mode Studio modes), Resources > Other/Misc (Practice drills), Skins (creatures) or Sprays.")
     title = one_line(str(page.get("_sName") or ""), 80)
     if not title:
         raise Reject(422, "The page has no name.")
@@ -1275,7 +1293,7 @@ def build_item(model, gb, facts, sizes, manifest):
     kind, f = facts["kind"], facts["file"]
     if manifest is not None:
         it = package_item(manifest, kind)
-    elif kind in ("map", "mode", "prefab", "creature", "weapon", "class", "skin"):
+    elif kind in ("map", "mode", "prefab", "creature", "weapon", "class", "skin", "drill"):
         raise Reject(422, "The package has no loner-strike.json. Make it with the app's Publish and upload that zip unchanged.")
     else:
         it = {"kind": kind, "summary": "", "games": ["cstrike"], "tags": []}
@@ -1304,6 +1322,8 @@ def build_item(model, gb, facts, sizes, manifest):
             raise Reject(422, "The package's classes aren't named for the GameBanana member who uploaded it. Make it again with Publish, with your own profile link.")
     if kind == "skin" and not any(p.replace("\\", "/").lower() == "skins/skin.lsskin" for p in sizes):
         raise Reject(422, "The package lists a skin but doesn't include it. Make it again with Publish.")
+    if kind == "drill" and not any(p.replace("\\", "/").lower() == "drills/drill.lsdrill" for p in sizes):
+        raise Reject(422, "The package lists a drill but doesn't include it. Make it again with Publish.")
     if kind == "class" and not any(p.replace("\\", "/").lower() == "classes/classes.ini" for p in sizes):
         raise Reject(422, "The package lists a class but doesn't include it. Make it again with Publish.")
     it.pop("health", None)
@@ -1421,7 +1441,7 @@ def gb_link(model, gb):
 # Discord link buttons take http(s) only, so not the app's loner-strike:// link: the docs say how
 # to open Community and install from it
 INSTALL_LINK = "https://lonerstrike.com/docs.html#community-try"
-KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature", "weapon": "Weapon", "class": "Class", "skin": "Weapon skin"}
+KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature", "weapon": "Weapon", "class": "Class", "skin": "Weapon skin", "drill": "Practice drill"}
 
 
 def public_card(item, update):
@@ -2095,7 +2115,7 @@ def index_item(row):
     if it.get("source"):
         out["source"] = True
     # what it brings and needs (Creature, Weapon and Class Studio): the app finds other makers' items by these
-    for k in ("creatures", "weapons", "needsWeapons", "classes", "needsClasses", "logicCapabilities", "skin"):
+    for k in ("creatures", "weapons", "needsWeapons", "classes", "needsClasses", "logicCapabilities", "skin", "drill"):
         if it.get(k):
             out[k] = it[k]
     out.update(screenshots=list(it.get("screenshots") or [])[:MAX_SHOTS], tags=list(it.get("tags") or []),

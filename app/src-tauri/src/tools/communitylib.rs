@@ -466,6 +466,12 @@ fn remove_files_as(game: Option<&crate::game::Game>, it: &Installed, updating: b
                 }
             }
         }
+        // Practice: the drill it put with your drills (an update writes the new one over it; Go back
+        // and a failed update put the kept one back: keep_previous)
+        Kind::Drill => {
+            super::drillkind::uninstall_shared(&it.key())?;
+            removed.push(super::drillkind::shared_id(&it.key()));
+        }
         // Skin Studio: the skin it put with your skins (taken off your game first if it's on)
         Kind::Skin => {
             if let Some(g) = game {
@@ -1108,6 +1114,9 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
             }
         }
     }
+    if it.kind == Kind::Drill {
+        super::drillkind::keep(&it.key(), &pd)?;
+    }
     if it.kind == Kind::Mode && !it.mode.is_empty() {
         let g = dir.join(it.key()).join(format!("{}.graph.json", it.mode));
         if g.is_file() {
@@ -1168,6 +1177,9 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
         for m in &prev.maps {
             g.store.record_copy(&prev.gb.to_string(), &info, m, &copied, &[]).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntNoteTheEarlierVersion", "Couldn't note the earlier version ({{reason}}).").arg("reason", &e).en())?;
         }
+    }
+    if prev.kind == Kind::Drill {
+        super::drillkind::restore_kept(key, &pd)?;
     }
     if prev.kind == Kind::Prefab && pd.join("prefabs").is_dir() {
         let lib = super::editor::prefabs::lib_dir(&crate::sys::app_dir().join("editor"));

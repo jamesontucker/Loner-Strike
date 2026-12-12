@@ -25,7 +25,7 @@ import { drawCover } from "./coverCard"; // MCP: the automatic cover card
 import { BOT_NOTE, BOT_RATING_INFO } from "../../../games";
 import {
   modeReadiness, publish, publishMode, readiness, register, reveal, sizeText, studioGraphs,
-  type AssetCredit, type Form, type MapOrigin, type MineState, type Package, type Readiness, type Shot, type SourceProject,
+  CHANGE_TYPES, type AssetCredit, type ChangeLine, type DrillFacts, type Form, type MapOrigin, type MineState, type Package, type Readiness, type Shot, type SourceProject,
 } from "./communityApi";
 import { fmtDate, serverList, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
@@ -43,6 +43,8 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
   // Weapon Studio: a weapon, handed over by its Share button ("community:publish:weapon:<name>")
   // Class Studio: a class, handed over by its Share button ("community:publish:class:<name>")
   if (map?.startsWith("class:")) return <PublishClass name={map.slice(6)} onBack={() => useNav.getState().go("tools", "classes")} onDone={onDone} />;
+  // Practice: a drill, handed over by Build a drill's Publish ("community:publish:drill:<id>")
+  if (map?.startsWith("drill:")) return <PublishDrill key={map} id={map.slice(6)} onBack={openPracticeBuild} onDone={onDone} />;
   // Skin Studio: a skin, handed over by its Publish button ("community:publish:skin:<id>")
   if (map?.startsWith("skin:")) return <PublishSkin id={map.slice(5)} onBack={() => useNav.getState().go("tools", "skins")} onDone={onDone} />;
   if (map?.startsWith("weapon:")) return <PublishWeapon name={map.slice(7)} onBack={() => useNav.getState().go("tools", "weapons")} onDone={onDone} />;
@@ -1067,6 +1069,20 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
         {serverList(pkg, "warnings").map((w) => <p key={w} className="cm-line warn">{w}</p>)}
         <div className="row"><button className="btn" onClick={show}>{tx("showFolderAlt")}</button></div>
       </Step>
+      {form.update ? (
+        <Step n={2} title={tx("updateGamebanana")} note={tx("signFirst")}>
+          <ol className="cm-checklist" aria-label={tx("gettingCommunity")} data-testid="cm-update-steps">
+            <li><Trans t={tx} k="updateFileStep" vars={{ file: form.file }} components={{ b: <b /> }} /></li>
+            <li><Trans t={tx} k="updateChangelogStep" components={{ b: <b /> }} /></li>
+            <li><Trans t={tx} k="waitForGamebananaSFile" components={{ b: <b /> }} /></li>
+          </ol>
+          <div className="row"><a className="btn primary" href={form.update.url} target="_blank" rel="noreferrer">{tx("openYourPage", { name: form.update.name || form.title })}</a></div>
+          <div className="cm-copies">
+            {form.changelog ? <CopyRow label={tx("changelogBulkAdd")} value={form.changelog} long /> : <p className="muted small-note">{tx("noChangelogLines")}</p>}
+            <CopyRow label={tx("description")} value={form.text} long />
+          </div>
+        </Step>
+      ) : (
       <Step n={2} title={tx("uploadGamebanana")} note={tx("signFirst")}>
         <ol className="cm-checklist" aria-label={tx("gettingCommunity")}>
           <li><Trans t={tx} k="uploadStep" vars={{ file: form.file, game: form.game, category: form.category }} components={{ b: <b /> }} /></li>
@@ -1083,8 +1099,9 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
         </div>
         <p className="muted small-note">{tx("gamebananasTechnicalTabUnderAlt")} <code>{form.tag.value}</code> {tx("titleCanStayEmpty")}</p>
       </Step>
-      <Step n={3} title={tx("addCommunity")} note={tx("pastePagesLinkOnce")}>
-        <RegisterForm file={pkg.file} onDone={onDone} />
+      )}
+      <Step n={3} title={tx("addCommunity")} note={form.update ? tx("updateRegisterAgain") : tx("pastePagesLinkOnce")}>
+        <RegisterForm file={pkg.file} onDone={onDone} initialUrl={form.update?.url} />
       </Step>
     </>
   );
@@ -1094,8 +1111,8 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
  *  their fixes. Also on its own above Publish ("Already uploaded?", `file` empty): for a page made
  *  on another computer or a map that comes with Loner-Strike; the app checks the page and the
  *  Loner-Strike list checks its file. */
-function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
-  const [url, setUrl] = useState("");
+function RegisterForm({ file, onDone, initialUrl }: { file: string; onDone: () => void; initialUrl?: string }) {
+  const [url, setUrl] = useState(initialUrl ?? "");
   // (terms: registering is where the right to share matters most, so it's a required tick)
   const [agree, setAgree] = useState(false);
   const { working, run } = useBusy();
@@ -1236,6 +1253,140 @@ function PublishSkin({ id, onBack, onDone }: { id: string; onBack: () => void; o
       </Step>
       <Action note={blocked ? tx("fixWhatsAboveFirst") : !title.trim() || !author.trim() ? tx("giveNameSayMade") : !(r.member || memberFrom(memberText)) ? tx("addGamebananaProfile") : !picture ? tx("takePicture") : tx("nextUploadSkins")}>
         <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || !title.trim() || !author.trim() || !picture || !(r.member || memberFrom(memberText))} onClick={build} />
+      </Action>
+    </div>
+  );
+}
+
+// ---- a practice drill (Practice > Build a drill) ----------------------------------------------------
+
+type DrillReady = {
+  id: string; name: string; description: string; kind: string; map: string; author: string; bots: number; spawns: number; plants: number; spots: number;
+  needsMap: string | null; mapOnCommunity: boolean; blockers: string[]; warnings: string[]; member?: number;
+  /** published before from this computer: this is an update of that page */
+  update: { url: string; gb: number; name: string } | null;
+  error?: string;
+};
+
+/** Practice opened on Build a drill (the drill's Back) */
+function openPracticeBuild() {
+  try {
+    localStorage.setItem("ls.practice.mode", "build");
+  } catch {
+    /* (private window: Practice opens on its first tab) */
+  }
+  useNav.getState().go("practice");
+}
+
+/** PNG or JPEG files picked for screenshots, read as data URLs (what doesn't fit is said). */
+async function readShots(files: FileList | null, room: number, toast: (m: string, bad?: boolean) => void): Promise<Shot[]> {
+  if (!files) return [];
+  const read: Shot[] = [];
+  for (const f of Array.from(files).slice(0, Math.max(0, room))) {
+    if (!/^image\/(png|jpeg)$/.test(f.type)) {
+      toast(tx("isntPngJpegPicture", { name: f.name }), true);
+      continue;
+    }
+    if (f.size > MAX_SHOT) {
+      toast(tx("over8Mb", { name: f.name }), true);
+      continue;
+    }
+    const data = await new Promise<string>((ok, bad) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(String(fr.result));
+      fr.onerror = () => bad(fr.error);
+      fr.readAsDataURL(f);
+    }).catch(() => "");
+    if (data) read.push({ name: f.name, data });
+  }
+  if (files.length > room) toast(tx("mostScreenshots", { MAX_SHOTS }), true);
+  return read;
+}
+
+/** One of your practice drills as a drill file; an update of one published before gets its
+ *  changelog for GameBanana's Bulk Add. */
+function PublishDrill({ id, onBack, onDone }: { id: string; onBack: () => void; onDone: () => void }) {
+  const toast = useToast();
+  const q = useQuery({ queryKey: ["tools", "community", "ready-drill", id], queryFn: () => getJson<DrillReady>(`/api/tools/community/publish-drill/${encodeURIComponent(id)}`), retry: false });
+  const [title, setTitle] = useState("");
+  const [summary, setSummary] = useState("");
+  const [author, setAuthor, remember] = useAuthor();
+  const [shots, setShots] = useState<Shot[]>([]);
+  const [changes, setChanges] = useState<ChangeLine[]>([{ text: "", type: "Improvement" }]);
+  const [done, setDone] = useState<{ pkg: Package; form: Form } | null>(null);
+  const { working, run } = useBusy();
+  useEffect(() => {
+    if (q.data?.name) setTitle((v) => v || q.data.update?.name || q.data.name);
+    if (q.data?.description) setSummary((v) => v || q.data.description);
+  }, [q.data?.name, q.data?.description, q.data?.update?.name]);
+  const head = <Head title={q.data?.name || id} kind={tx("drillKind")} onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("readingDrill")} /></div>;
+  if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ? serverText(q.data) : errorText(q.error, tx("couldntReadDrill"))} onRetry={() => q.refetch()} /></div>;
+  if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
+  const r = q.data;
+  const facts: DrillFacts = { kind: r.kind, map: r.map, spots: r.spots };
+  const where = facts.map === "*" ? tr("practice:anyMap") : facts.map;
+  const lines = changes.filter((c) => c.text.trim());
+  const build = () =>
+    run(tx("packing"), async () => {
+      remember();
+      const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-drill/${encodeURIComponent(id)}`, { title, summary, author, modes: [], screenshots: shots, member: r.member ?? 0, changelog: r.update ? lines : [] });
+      if (res.error) return toast(serverText(res), true);
+      setDone({ pkg: res.package, form: res.form });
+    });
+  const blocked = r.blockers.length > 0;
+  const setLine = (i: number, c: Partial<ChangeLine>) => setChanges((all) => all.map((x, j) => (j === i ? { ...x, ...c } : x)));
+  return (
+    <div className="cm-pub" data-testid="cm-pub-drill">
+      {head}
+      <Step n={1} title={tx("checks")}>
+        <Checks rows={[
+          { state: "ok", title: tx("drillKind"), why: tx("drillSharedAs", { kind: tr(`practice:kind.${r.kind}`), map: where, count: r.spots }) },
+          r.needsMap
+            ? { state: r.mapOnCommunity ? "ok" : "warn", title: tx("drillMap"), why: r.mapOnCommunity ? tx("drillNeedsMapListed", { map: r.needsMap }) : serverList(r, "warnings")[0] ?? tx("drillNeedsMapMissing", { map: r.needsMap }) }
+            : { state: "ok", title: tx("drillMap"), why: facts.map === "*" ? tx("drillAnyMap") : tx("drillStockMap", { map: facts.map }) },
+          ...(r.update ? [{ state: "tip" as const, title: tx("drillUpdate"), why: tx("drillUpdateOf", { name: r.update.name }) }] : []),
+          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+        ]} />
+      </Step>
+      <Step n={2} title={tx("details")}>
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutThing")} />
+      </Step>
+      <Step n={3} title={tx("screenshots")} note={tx("drillScreenshotsNote")}>
+        <div className="cm-shots">
+          {shots.map((s, i) => (
+            <figure key={i}>
+              <img src={s.data} alt={s.name} />
+              <button type="button" className="btn small" onClick={() => setShots(shots.filter((_, j) => j !== i))} aria-label={tx("removeAlt", { name: s.name })}>{tx("remove")}</button>
+            </figure>
+          ))}
+          {shots.length < MAX_SHOTS && (
+            <label className="btn cm-add">
+              {tx("addPictures")}
+              <input type="file" accept="image/png,image/jpeg" multiple hidden onChange={(e) => { const f = e.target.files; e.target.value = ""; void readShots(f, MAX_SHOTS - shots.length, toast).then((more) => setShots((x) => [...x, ...more])); }} />
+            </label>
+          )}
+        </div>
+      </Step>
+      {r.update && (
+        <Step n={4} title={tx("changelog")} note={tx("changelogNote")}>
+          <ul className="cm-changelog" data-testid="cm-changelog">
+            {changes.map((c, i) => (
+              <li key={i} className="row">
+                <input className="search" value={c.text} maxLength={200} placeholder={tx("changelogPlaceholder")} aria-label={tx("changelogLine", { n: i + 1 })} onChange={(e) => setLine(i, { text: e.target.value })} />
+                <select value={c.type} aria-label={tx("changelogType")} onChange={(e) => setLine(i, { type: e.target.value as ChangeLine["type"] })}>
+                  {CHANGE_TYPES.map((t) => <option key={t} value={t}>{tx(`changeType.${t}`)}</option>)}
+                </select>
+                {changes.length > 1 && <button type="button" className="btn small" onClick={() => setChanges((all) => all.filter((_, j) => j !== i))} aria-label={tx("removeAlt", { name: c.text || String(i + 1) })}>{tx("remove")}</button>}
+              </li>
+            ))}
+          </ul>
+          {changes.length < 30 && <button type="button" className="btn small" onClick={() => setChanges((all) => [...all, { text: "", type: "Improvement" }])}>{tx("addChangelogLine")}</button>}
+          <p className="muted small-note">{tx("changelogCommas")}</p>
+        </Step>
+      )}
+      <Action note={blocked ? tx("fixWhatsAboveFirst") : !title.trim() || !author.trim() ? tx("giveNameSayMade") : r.update ? (lines.length ? tx("nextUpdateDrill") : tx("sayWhatChanged")) : tx("nextUploadDrills")}>
+        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || !title.trim() || !author.trim() || (!!r.update && !lines.length)} onClick={build} />
       </Action>
     </div>
   );

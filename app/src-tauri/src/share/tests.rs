@@ -54,7 +54,7 @@ fn cases() -> Vec<(String, CardReq)> {
     let mut out = Vec::new();
     for (name, mut c) in samples() {
         match c.template.as_str() {
-            "highlight" | "looks" | "skin" | "weapon" | "creature" | "map" => {
+            "highlight" | "looks" | "skin" | "weapon" | "creature" | "map" | "drill" => {
                 c.images.insert("main".into(), picture(640, 480, name.len() as u32));
             }
             "clan_site" => {

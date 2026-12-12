@@ -1,0 +1,32 @@
+{
+  "schema": "loner-strike/drill",
+  "version": 1,
+  "map": "*",
+  "author": "Loner-Strike",
+  "source": "",
+  "tools": [],
+  "loadout": {
+    "primary": "",
+    "secondary": "deagle",
+    "armor": 100,
+    "helmet": true,
+    "money": 16000,
+    "infammo": true,
+    "knife": true
+  },
+  "rules": {
+    "score": "habits",
+    "bots": 9,
+    "humans": "t"
+  },
+  "bots": [],
+  "spawns": [],
+  "plants": [],
+  "site": "",
+  "plan": {},
+  "lineups": [],
+  "id": "dm_pistols",
+  "name": "Pistol deathmatch",
+  "kind": "dm",
+  "description": "Pistols only, respawns"
+}
