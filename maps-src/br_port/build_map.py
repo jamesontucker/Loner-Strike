@@ -37,6 +37,7 @@ import zlib
 NAME = "br_port"
 WADS = ["cs_dust.wad", "cstrike.wad", "halflife.wad"]
 CELL = 256
+PARAPET = 56                # (roof parapets: over a standing jump, under a standing player's eye; br_valley's were 40)
 N = 30                      # cells per side (0 and 29 are the backdrop ring)
 X0 = -CELL * N // 2         # -3840
 PLAY = 3584                 # playable half-size
@@ -972,7 +973,7 @@ for rk, (w, tex, line) in enumerate(ROADLINES):
 
 # ---------------------------------------------------------------------------------------
 # the sea: deep water over the sea floor (the slab's floor in the water's cells, below); the ship's hull keeps it out
-SHIP_X0, SHIP_X1, SHIP_Y0, SHIP_Y1 = -2816, -128, -2368, -1856      # (the bow's point at the west end)
+SHIP_X0, SHIP_X1, SHIP_Y0, SHIP_Y1 = -2816, -128, -2304, -1792      # (her side against the quay: no gap of water to fall into)      # (the bow's point at the west end)
 SHIP_DECK = 96
 group("sea")
 _wx = sorted({cx(i) for i in range(N + 1)} | {SHIP_X0, SHIP_X1})
@@ -1450,11 +1451,11 @@ def _building(x0, y0, x1, y1, z, floors, fh, wt, tex, inner, roof, doors, window
     if roof_access:
         gaps = {"n": [], "s": [], "e": [], "w": []}
         for (side, c, w) in roof_gaps:
-            gaps[side].append((c, w, top, top + 40))
-        wall(x0, y0, x1, y0 + 8, top, top + 40, tex, gaps["s"], "x")
-        wall(x0, y1 - 8, x1, y1, top, top + 40, tex, gaps["n"], "x")
-        wall(x0, y0 + 8, x0 + 8, y1 - 8, top, top + 40, tex, gaps["w"], "y")
-        wall(x1 - 8, y0 + 8, x1, y1 - 8, top, top + 40, tex, gaps["e"], "y")
+            gaps[side].append((c, w, top, top + PARAPET))
+        wall(x0, y0, x1, y0 + 8, top, top + PARAPET, tex, gaps["s"], "x")
+        wall(x0, y1 - 8, x1, y1, top, top + PARAPET, tex, gaps["n"], "x")
+        wall(x0, y0 + 8, x0 + 8, y1 - 8, top, top + PARAPET, tex, gaps["w"], "y")
+        wall(x1 - 8, y0 + 8, x1, y1 - 8, top, top + PARAPET, tex, gaps["e"], "y")
     W(box(x0 + wt, y0 + wt, z, x1 - wt, y1 - wt, z + 4, floor_tex))      # (v6: 4 up, over the road overlays under it)
     # furniture: a table and a crate in the ground floor's free corners (cover inside, and it's lived in)
     flx = flight_x(0) if levels else None
@@ -1559,6 +1560,7 @@ def stair_scaffold(x0, y0, z0, z1, flights, step=20, name="scaffold"):
         D(box(land[0], land[1], zb - 16, land[2], land[3], zb, RAIL, top="CSTRIKE_FE2GTNG"))
     for (px, py) in ((x0 - 8, y0), (x0 + 184, y0), (x0 - 8, y0 + 184 + L), (x0 + 184, y0 + 184 + L)):
         D(box(px, py, min(ground(px, py), ground(px + 8, py + 8)) - 16, px + 8, py + 8, z1, RAIL))
+    D(box(x0 + 92, y0 + 96, z0, x0 + 100, y0 + 96 + L, z1 + 40, RAIL))      # (br_port: the spine between the flights)
     BLOCKED.append((x0 - 32, y0 - 32, x0 + 224, y0 + 224 + L))
     return land
 def slope_deck(xa, xb, ya, yb, za, zb, tex=WOOD, toptex=PLANK, rails=True):
@@ -1682,20 +1684,19 @@ LATER_LADDERS = []   # (the quays' ladders go in after the bridges, the ship's g
 # --- the old dock canal's two crossings: a swing bridge (steel, on a pivot pier) and a stone footbridge
 group("bridge:swing")
 D(box(-288, -1504, -24, 32, -1312, 0, STEEL, top=DECK))
+D(box(-256, -1472, SEA_Z, 0, -1344, -24, CONC))         # (the pivot's stone footing fills the canal: nothing to swim under)
 for (a, b) in ((-1512, -1504), (-1312, -1304)):
     D(box(-288, a, 0, 32, b, 40, RAIL))
-D(prism([(px, py, -24) for (px, py) in regular(-128, -1408, 72, 8, math.pi / 8)], SEA_Z, CONC, CONC))
-D(box(-160, -1440, -56, -96, -1376, -24, STEEL))
 group("bridge:stone")
 D(box(-288, -1056, -24, 32, -928, 0, "SandCCrete", top=PAVE))
 for (a, b) in ((-1064, -1056), (-928, -920)):
     D(box(-288, a, 0, 32, b, 40, "SandCCrete", top="SandTrim"))
-for px in (-200, -56):
-    D(box(px - 24, -1040, SEA_Z, px + 24, -944, -24, "SandCCrete"))
+D(box(-256, -1056, SEA_Z, 0, -928, -24, "SandCCrete"))      # (a causeway under the footbridge)
 
 # --- the cranes: two gantry cranes on rails along the apron, the boom out over the ship (walkable, z 448), the cab
 # on the boom (tier 4), a switchback stair up the east side and a ladder up the pylon under the backreach
 CRANE_LEGS_Y = (-1640, -1288)
+HR = 56          # (railings up high: 56, over a standing jump (the bench sim saw bots jump 40-high ones off a crane and roofs), under the eye
 BOOM_Z = 448
 CRANES = [("A", -2240), ("B", -1280)]
 for (cn, cxx) in CRANES:
@@ -1716,16 +1717,16 @@ for (cn, cxx) in CRANES:
     D(box(cxx - 48, BY0, BOOM_Z - 16, cxx + 48, BY1, BOOM_Z, CRANE, top="CSTRIKE_FE2GTNG"))
     NC(box(cxx - 40, BY0, BOOM_Z - 64, cxx + 40, BY1, BOOM_Z - 16, CRANE))          # (the boom's girder)
     CAB = (cxx - 112, -1600, cxx + 112, -1408)
-    D(box(cxx - 56, BY0, BOOM_Z, cxx - 48, BY1, BOOM_Z + 40, RAIL))
-    D(box(cxx + 48, BY0, BOOM_Z, cxx + 56, BY1, BOOM_Z + 40, RAIL))
-    D(box(cxx - 48, BY0, BOOM_Z, cxx + 48, BY0 + 8, BOOM_Z + 40, RAIL))
+    D(box(cxx - 56, BY0, BOOM_Z, cxx - 48, BY1, BOOM_Z + HR, RAIL))
+    D(box(cxx + 48, BY0, BOOM_Z, cxx + 56, BY1, BOOM_Z + HR, RAIL))
+    D(box(cxx - 48, BY0, BOOM_Z, cxx + 48, BY0 + 8, BOOM_Z + HR, RAIL))
     # the deck's rails: open to the boom (south), the stair's landing (east, its south end) and the ladder (north)
-    D(box(MD[0], MD[1], BOOM_Z, MD[0] + 8, MD[3], BOOM_Z + 40, RAIL))
-    D(box(MD[0] + 8, MD[1], BOOM_Z, cxx - 56, MD[1] + 8, BOOM_Z + 40, RAIL))
-    D(box(cxx + 56, MD[1], BOOM_Z, MD[2] - 96, MD[1] + 8, BOOM_Z + 40, RAIL))
-    D(box(MD[2] - 8, -1584, BOOM_Z, MD[2], MD[3], BOOM_Z + 40, RAIL))
-    D(box(MD[0] + 8, MD[3] - 8, BOOM_Z, cxx - 32, MD[3], BOOM_Z + 40, RAIL))
-    D(box(cxx + 32, MD[3] - 8, BOOM_Z, MD[2] - 8, MD[3], BOOM_Z + 40, RAIL))
+    D(box(MD[0], MD[1], BOOM_Z, MD[0] + 8, MD[3], BOOM_Z + HR, RAIL))
+    D(box(MD[0] + 8, MD[1], BOOM_Z, cxx - 56, MD[1] + 8, BOOM_Z + HR, RAIL))
+    D(box(cxx + 56, MD[1], BOOM_Z, MD[2] - 96, MD[1] + 8, BOOM_Z + HR, RAIL))
+    D(box(MD[2] - 8, -1584, BOOM_Z, MD[2], MD[3], BOOM_Z + HR, RAIL))
+    D(box(MD[0] + 8, MD[3] - 8, BOOM_Z, cxx - 32, MD[3], BOOM_Z + HR, RAIL))
+    D(box(cxx + 32, MD[3] - 8, BOOM_Z, MD[2] - 8, MD[3], BOOM_Z + HR, RAIL))
     # the cab: a house on the boom, doors north and south where the boom runs through
     wall(CAB[0], CAB[1], CAB[2], CAB[1] + 16, BOOM_Z, BOOM_Z + 128, CRANE, [(cxx, 96, BOOM_Z, BOOM_Z + 104)], "x")
     wall(CAB[0], CAB[3] - 16, CAB[2], CAB[3], BOOM_Z, BOOM_Z + 128, CRANE, [(cxx, 96, BOOM_Z, BOOM_Z + 104)], "x")
@@ -1768,17 +1769,19 @@ ENGINE = (-544, -160)
 BULKHEADS = [-1792, -1152, -576]
 GANGWAYS = [(-1952, -1664), (-896, -608)]       # (stairs x0..x1 on the quay; the landing and the plank east of x1)
 PILOTS = [-1984, -1088]
-# the bow: a solid block to the deck, a railing round its edge
-D(prism([(SHIP_X0, SYC, SHIP_DECK), (SXB, SHIP_Y0, SHIP_DECK), (SXB, SHIP_Y1, SHIP_DECK)], SEA_Z, HULL, HULL, scale=2))
-for (pa, pb) in (((SHIP_X0, SYC), (SXB, SHIP_Y0)), ((SHIP_X0, SYC), (SXB, SHIP_Y1))):
-    dx_, dy_ = pb[0] - pa[0], pb[1] - pa[1]
-    L_ = math.hypot(dx_, dy_)
-    nx_, ny_ = -dy_ / L_ * 8, dx_ / L_ * 8
-    if ny_ * (SYC - pa[1]) + nx_ * (0) < 0 or (pb[1] > SYC and ny_ > 0):
-        nx_, ny_ = -nx_, -ny_
-    q = [(pa[0] + dx_ * 0.05, pa[1] + dy_ * 0.05), (pb[0], pb[1]), (pb[0] + nx_, pb[1] + ny_), (pa[0] + dx_ * 0.05 + nx_, pa[1] + dy_ * 0.05 + ny_)]
-    D(prism([(px, py, SHIP_DECK + 40) for (px, py) in hull(q)], SHIP_DECK, RAIL, RAIL))
-D(prism([(SHIP_X0, SYC, SHIP_DECK + 40), (SHIP_X0 + 128, SYC - 75, SHIP_DECK + 40), (SHIP_X0 + 128, SYC + 75, SHIP_DECK + 40)], SHIP_DECK, HULL, HULL))
+# the bow: a solid block to the deck, square on the quay side (a sharp wedge of water against the quay wall made the
+# compiler's hulls ambiguous) and raked on the seaward side, a bulwark round its edge
+BOW = [(SXB, SHIP_Y0), (SHIP_X0, SYC + 64), (SHIP_X0, SHIP_Y1), (SXB, SHIP_Y1)]
+D(prism([(px, py, SHIP_DECK) for (px, py) in BOW], SEA_Z, HULL, HULL, scale=2))
+_dx, _dy = SHIP_X0 - SXB, SYC + 64 - SHIP_Y0
+_L = math.hypot(_dx, _dy)
+_nx, _ny = _dy / _L * 16, -_dx / _L * 16          # (inward, toward the deck)
+if _ny < 0:
+    _nx, _ny = -_nx, -_ny
+D(prism([(px, py, SHIP_DECK + 40) for (px, py) in hull([(SXB, SHIP_Y0), (SHIP_X0, SYC + 64), (SHIP_X0 + _nx, SYC + 64 + _ny), (SXB + _nx, SHIP_Y0 + _ny)])],
+        SHIP_DECK, HULL, HULL))
+D(box(SHIP_X0, SYC + 64, SHIP_DECK, SHIP_X0 + 16, SHIP_Y1 - 32, SHIP_DECK + 40, HULL))
+D(box(SHIP_X0, SHIP_Y1 - 32, SHIP_DECK, SXB, SHIP_Y1, SHIP_DECK + 40, HULL))
 # the hull: bottom, sides (bulwarks 40 over the deck but where the gangways and pilot ladders come in), the stern
 W(box(SXB, SHIP_Y0, SEA_Z, SHIP_X1, SHIP_Y1, HOLD_Z, HULL, top=DECK, scale=2))
 W(box(SXB, SHIP_Y0, HOLD_Z, SHIP_X1, SHIP_Y0 + 32, SHIP_DECK, HULL, scale=2))
@@ -1872,15 +1875,9 @@ point("ambient_generic", -1400, -2400, 200, message="ambience/rd_shipshorn.wav",
 # --- the fishing harbor: two jetties into the basin, a boat by each, the fish market's open hall, net sheds
 group("fishing")
 for (jx0, jx1) in ((1600, 1696), (1920, 2016)):
-    D(box(jx0, -1664, -16, jx1, -1280, 0, WOOD, top=PLANK))
-    for (px, py) in ((jx0, -1664), (jx1 - 16, -1664), (jx0, -1472), (jx1 - 16, -1472)):
-        D(box(px, py, SEA_Z, px + 16, py + 16, -16, WOOD))
+    D(box(jx0, -1664, SEA_Z, jx1, -1280, 0, CONC, top=PLANK))       # (solid to the sea floor: nothing to swim under)
     LATER_LADDERS.append(((jx0 + jx1) / 2, -1664, "s", "jetty ladder %d" % jx0, 0))
     connector("walkway", "jetty %d" % jx0, ((jx0 + jx1) / 2, -1262, 0), (0, 1), ((jx0 + jx1) / 2, -1640, 0), (0, -1))
-for (bx0_, by0_) in ((1700, -1632), (2020, -1632)):
-    bt = [(bx0_ + 64, by0_), (bx0_ + 128, by0_ + 64), (bx0_ + 128, by0_ + 288), (bx0_, by0_ + 288), (bx0_, by0_ + 64)]
-    D(prism([(px, py, -16) for (px, py) in bt], -112, "OUT_WD", "OUT_WD"))
-    P(box(bx0_ + 24, by0_ + 200, -16, bx0_ + 104, by0_ + 272, 72, "OUT_WALL3A", top=WOOD))
 BLOCKED.append((1560, -1700, 2180, -1260))
 # the fish market: an open hall on posts (roof 176: a drop you walk away from)
 FM = (1536, -1152, 2048, -864)
@@ -1903,8 +1900,9 @@ MOLE = (2176, -2944, 2304, -1280)
 ARM = (1408, -2944, 2176, -2816)
 D(box(MOLE[0], MOLE[1], SEA_Z, MOLE[2], MOLE[3], 0, CONC, top=PAVE, scale=2))
 D(box(ARM[0], ARM[1], SEA_Z, ARM[2], ARM[3], 0, CONC, top=PAVE, scale=2))
-D(box(MOLE[2] - 32, MOLE[1], 0, MOLE[2], MOLE[3] - 64, 48, CONC))               # (a parapet on the sea side)
-D(box(ARM[0] + 128, ARM[1], 0, ARM[2], ARM[1] + 32, 48, CONC))
+# (a parapet on the sea side, gaps where the ladders come up)
+wall(MOLE[2] - 32, MOLE[1], MOLE[2], MOLE[3] - 64, 0, 48, CONC, [(y_, 96, 0, 48) for y_ in (-1800, -2300, -2800)], "y")
+wall(ARM[0] + 128, ARM[1], ARM[2], ARM[1] + 32, 0, 48, CONC, [(x_, 96, 0, 48) for x_ in (1600, 1950)], "x")
 P(box(ARM[0], ARM[1], 0, ARM[0] + 96, ARM[3], 160, "OUT_WALL6", top=CONC))
 D(frustum([(ARM[0], ARM[1]), (ARM[0] + 96, ARM[1]), (ARM[0] + 96, ARM[3]), (ARM[0], ARM[3])], 160, 288, 0.0, "OUT_WALL6"))      # (a pointed cap)
 lampb = Ent("func_illusionary")
@@ -1912,7 +1910,11 @@ lampb.brushes.append(box(ARM[0] + 96, ARM[1] + 48, 120, ARM[0] + 104, ARM[1] + 8
 ents.append(lampb)
 point("light", ARM[0] + 140, ARM[1] + 64, 136, _light="255 80 60 120")
 connector("walkway", "breakwater", ((MOLE[0] + MOLE[2]) / 2, MOLE[3] + 18, 0), (0, 1), ((MOLE[0] + MOLE[2]) / 2, -2700, 0), (0, -1))
-LATER_LADDERS += [(MOLE[0], -2300, "w", "mole ladder w", 0), (MOLE[2], -1312, "e", "mole ladder e", 0), (1792, ARM[3], "n", "arm ladder", 0)]
+LATER_LADDERS += [(MOLE[0], y_, "w", "mole ladder w %d" % y_, 0) for y_ in (-1600, -2100, -2600)] + \
+                 [(MOLE[2], y_, "e", "mole ladder e %d" % y_, 0) for y_ in (-1312, -1800, -2300, -2800)] + \
+                 [(x_, ARM[3], "n", "arm ladder n %d" % x_, 0) for x_ in (1650, 2050)] + \
+                 [(x_, ARM[1], "s", "arm ladder s %d" % x_, 0) for x_ in (1600, 1950)] + \
+                 [(-256, -848, "e", "canal ladder w", 0), (0, -848, "w", "canal ladder e", 0)]
 LOOT.append((ARM[0] + 200, (ARM[1] + ARM[3]) / 2, 8, 2, "default"))
 WEAP.append((MOLE[0] + 64, -2400, 8, "snipers", 2))
 point("ambient_generic", 2240, -2900, 64, message="ambience/rd_waves.wav", health=5, spawnflags=4, pitch=100)
@@ -2102,9 +2104,9 @@ D(box(TW[0] - 16, TW[1] - 16, BZ + 144, TW[2] + 16, TW[3] + 16, BZ + 160, "OUT_W
 D(frustum([(TW[0] - 16, TW[1] - 16), (TW[2] + 16, TW[1] - 16), (TW[2] + 16, TW[3] + 16), (TW[0] - 16, TW[3] + 16)], BZ + 160, BZ + 420, 0.0, "OUT_ROOF2B"))
 for (a, b, c, d, along) in ((TW[0] + 32, TW[1], TW[2] - 32, TW[1] + 8, "x"), (TW[0], TW[1] + 32, TW[0] + 8, TW[3] - 32, "y"),
                             (TW[2] - 8, TW[1] + 32, TW[2], TW[3] - 32, "y")):
-    D(box(a, b, BZ, c, d, BZ + 40, "OUT_WALL6"))
-D(box(TW[0] + 32, TW[3] - 8, BZ, -840, TW[3], BZ + 40, "OUT_WALL6"))         # (the north parapet, a gap at the ladder)
-D(box(-792, TW[3] - 8, BZ, TW[2] - 32, TW[3], BZ + 40, "OUT_WALL6"))
+    D(box(a, b, BZ, c, d, BZ + HR, "OUT_WALL6"))
+D(box(TW[0] + 32, TW[3] - 8, BZ, -840, TW[3], BZ + HR, "OUT_WALL6"))         # (the north parapet, a gap at the ladder)
+D(box(-792, TW[3] - 8, BZ, TW[2] - 32, TW[3], BZ + HR, "OUT_WALL6"))
 ladder(-840, TW[3], -792, TW[3] + 4, Z, BZ + 24, "n", top_z=BZ, name="bell tower ladder")
 bell = Ent("func_illusionary")
 bell.brushes.append(frustum([(px, py) for (px, py) in regular(-816, 2880, 40, 8, math.pi / 8)], BZ + 64, BZ + 136, 0.45, "CSTRIKE_ME2DRST"))
@@ -2190,7 +2192,7 @@ plate(LH[0] - 32, LH[1] - 32, LH[2] + 32, LH[3] + 32, GZ - 16, GZ, [(lx0 + 96, l
       "OUT_WALL6", top=STEEL, put=D)
 for (a, b, c, d) in ((LH[0] - 32, LH[1] - 32, LH[2] + 32, LH[1] - 24), (LH[0] - 32, LH[3] + 24, LH[2] + 32, LH[3] + 32),
                      (LH[2] + 24, LH[1] - 24, LH[2] + 32, LH[3] + 24), (LH[0] - 32, LH[1] - 24, LH[0] - 24, 600), (LH[0] - 32, 712, LH[0] - 24, LH[3] + 24)):
-    D(box(a, b, GZ, c, d, GZ + 40, RAIL))
+    D(box(a, b, GZ, c, d, GZ + HR, RAIL))
 ladder(LH[0] - 36, 632, LH[0] - 32, 680, Z, GZ + 24, "w", top_z=GZ, name="lighthouse ladder")
 LC = (3024, 712, 3152, 840)          # the lantern room (glass) and its cap
 D(box(LC[0], LC[1], GZ, LC[2], LC[3], GZ + 16, "OUT_WALL6"))
@@ -2515,12 +2517,12 @@ def roof_under(x, y, z):
 
 
 def cut_parapet(grp, side, ex, c, top, w=64):
-    """take a w-wide gap out of a roof's parapet (40 high on its edge) where a ladder comes up"""
+    """take a w-wide gap out of a roof's parapet (PARAPET high on its edge) where a ladder comes up"""
     for b in list(world.brushes):
         if getattr(b, "group", None) != grp:
             continue
         bx0, by0, bz0, bx1, by1, bz1 = b.bounds
-        if abs(bz0 - top) > 1 or abs(bz1 - top - 40) > 1:
+        if abs(bz0 - top) > 1 or abs(bz1 - top - PARAPET) > 1:
             continue
         if side in "ns":
             if min(abs(by0 - ex), abs(by1 - ex)) > 1 or not (bx0 < c + w / 2 and bx1 > c - w / 2):
@@ -2962,7 +2964,7 @@ for (x, y) in DROPS:
 # height, so it sits above every roof and tower), covering the whole play area
 point("ls_safe_zone", 0, 0, 1536, radius=5100, damage=1, targetname="brzone")
 point("ls_zone_shrinker", 0, 0, 1536, zone="brzone", start_delay=-1, random_center=1,
-      stages="3400:60:50:1 2200:50:45:2 1300:45:40:4 700:40:30:6 300:30:25:10 0:25:25:15")
+      stages="3400:75:55:1 2200:65:50:2 1300:55:45:4 700:45:35:6 300:35:30:10 0:30:30:15")
 # one buy zone, out of reach high over the backdrop (a map without any gets one round every spawn point)
 bz = Ent("func_buyzone", team=0)
 bz.brushes.append(box(3680, 3680, 3360, 3744, 3744, 3424, "AAATRIGGER"))
