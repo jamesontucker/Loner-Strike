@@ -395,6 +395,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   type" slider, per-bot mic habits; a new pack upload needs the user's OK, the coordinator handles it) and the HNS agent's last
   modeplans-120 balancing commit. When both land: merge, rerun cargo + MCP, the Bots/Career Playwright specs, the person gate
   (needs spoken lines on a Career night: voices > 0), rebuild inst-c10, report. Still no install without the coordinator's go.
+- **voicefix (coordinator 12-12): voicefix-gate f6a79d34f** (voicefix-120 ed79ac6b4 on cut10 642e3045a, merged by the voice agent
+  with 12 conflicts; notes ~/loner-strike-sim/MERGE-voicefix-c10.md) merged onto cut10-120 clean as **15b475540**. Checked: every
+  PlayerFile literal on cut10 since 642e3045a uses ..Default::default() (the new `mic` field), nothing sets the four removed cvars
+  (gm_botvoice_p, gm_botvoice_mics, gm_botvoice_replace, gm_botvoice_live_p). Plugins 36/37, install-built 146 (100/46/0), tsc 0.
+- de_inferno proven: qp-books-120 cf93576d2 (c8c8a347f) and career-playbook c71c17121 (d1dfea026), both clean; both PROVEN lists
+  ["de_dust2", "de_inferno"]. tac-doctrine stays 8399f098.
+- **Co-op nights played without plans (found by the person gate's book check, there since the co-op gate began: every co-op
+  trail line "noplan")** - fixed in **7659c4259**: coop/nights.rs added plans=1 only to the text files' list, but the night's
+  career_match.ini is a staged file (`bin`) written over the text ones on the hidden server, so gm_scrim never pointed the brain
+  at the plan files. Now plans=1 / knows=1 go into the staged match file. (For the co-op / careerteams agent.)
+- Gates on d1dfea026 + 7659c4259: full cargo gn10e.cmd (gn5.log, tn5*.log); fake suites pw10f.cmd (Bots/Career/...); person gate
+  person10d.cmd both (LS_LOCAL_VOICE=1, brain-cut10f, this cut's plugins: dust2 nights person-nights5.log, co-op person-coop5.log,
+  then de_inferno nights with Quick play Locked In person-inferno.log; person-d.log).
 - Package and scripts (NOT installed; the coordinator asks the user):
   - F:\ls-dev\inst-c10: src = git -c core.autocrlf=true archive of d19cbb5cf + the files changed up to eeaa7e245 (SOURCE.txt), built by
     F:\ls-dev\c10\inst21.cmd (copy of inst20: ls-tts resources dir, sidecars from F:\ls-dev\c10), exe 69D4207526D3. **Needs one
