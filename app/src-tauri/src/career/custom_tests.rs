@@ -617,7 +617,7 @@ fn custom_league_night_real() {
         (format!("{data}/{}", cr::night::PEOPLE_FILE), cr::night::people_ini(&c, &all)),
         (format!("{data}/{}", cr::night::MATCH_FILE), cr::night::match_ini(&c, &n, &match_id)),
     ];
-    cr::with_plans(&mut files, cr::plan_files(&g, &c, &n.map, &c.clan.id.clone(), &n.vs));
+    cr::with_plans(&mut files, cr::plan_files(&g, &c, &n.map, &c.clan.id.clone(), &n.vs, &n.kind));
     let ini = &files.iter().find(|(p, _)| p.ends_with(cr::night::MATCH_FILE)).unwrap().1;
     println!("career_match.ini:\n{ini}");
     assert!(ini.contains("Lan Rats") || ini.contains("Dial-Up Demons"), "the league's own clan on the night");
@@ -653,7 +653,7 @@ fn custom_league_night_real() {
     let mid = cr::season::fixture_match_id(&c, i, 1);
     let mut files = cr::season::fixture_files(&c, i, &mid, 100).unwrap();
     let fx = c.league.as_ref().unwrap().fixtures[i].clone();
-    cr::with_plans(&mut files, cr::plan_files(&g, &c, &fx.map, &fx.a, &fx.b));
+    cr::with_plans(&mut files, cr::plan_files(&g, &c, &fx.map, &fx.a, &fx.b, "match"));
     let out2 = std::env::temp_dir().join(format!("ls-lgreal-{mid}"));
     let _ = std::fs::remove_dir_all(&out2);
     let run = crate::tools::health::CareerRun { match_id: mid.clone(), files, timescale: cr::SPEED, out: out2.clone() };

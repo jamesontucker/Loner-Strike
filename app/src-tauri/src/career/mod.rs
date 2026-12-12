@@ -326,8 +326,8 @@ fn game_for(st: &Shared, c: &Career) -> Result<std::sync::Arc<crate::game::Game>
 /// the map (each side that has none: a plain era book); the others their style's era playbook.
 /// None when the map's nav or bomb sites aren't there (the bots then play as they always do, and
 /// there's no plan trail: `plan_files_why` says why, and the Match night page and the game say so).
-fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str) -> Vec<(String, String)> {
-    plan_files_why(g, c, map, home, away).unwrap_or_default()
+fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str, kind: &str) -> Vec<(String, String)> {
+    plan_files_why(g, c, map, home, away, kind).unwrap_or_default()
 }
 
 /// Why a night gets no plan files, so no plan trail either
@@ -414,11 +414,14 @@ pub(crate) fn brain_has_trail(g: &crate::game::Game) -> bool {
 }
 
 /// The night's plan files, or why there are none
-pub(crate) fn plan_files_why(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str) -> Result<Vec<(String, String)>, NoPlans> {
-    let (graph, at) = plan_places(g, map)?;
+pub(crate) fn plan_files_why(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str, kind: &str) -> Result<Vec<(String, String)>, NoPlans> {
+    // (pro books for the top divisions and the World Finals, simpler play below: playbook::tier_of)
+    let tier = playbook::tier_of(c.league.as_ref().map(|s| s.division.as_str()).filter(|d| !d.is_empty()).unwrap_or("open"), kind);
+    let (graph, mut at) = plan_places(g, map)?;
+    at.ctmid = playbook::known_ctmid(map);
     let book = |clan: &str| -> crate::tools::tactics::format::Tactics {
         let extra = if clan == c.clan.id { c.clan.extra.clone() } else { c.others.iter().find(|o| o.id == clan).map(|o| o.extra.clone()).unwrap_or_default() };
-        let mut era = playbook::era_playbook(&graph, &at, &playbook::style_of(clan, &extra));
+        let mut era = playbook::clan_playbook(map, &graph, &at, &playbook::style_of(clan, &extra), c.year, tier);
         if clan != c.clan.id {
             // (someone you kicked told them where your T rounds go: kick.rs)
             if let Some((site, w)) = kick::knows(c, clan) {
@@ -457,7 +460,7 @@ fn plans_into_game(g: &crate::game::Game, c: &Career, n: &Night) -> Result<Optio
         return Ok(None);
     }
     let styled = knows::styled(c, n);
-    let plans = match plan_files_why(g, styled.as_ref().unwrap_or(c), &n.map, &c.clan.id, &n.vs) {
+    let plans = match plan_files_why(g, styled.as_ref().unwrap_or(c), &n.map, &c.clan.id, &n.vs, &n.kind) {
         Ok(p) => p,
         Err(why) => return Ok(Some(why)),
     };
@@ -777,7 +780,7 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let mid = season::fixture_match_id(c, i, f.tries + 1);
     let Some(mut files) = season::fixture_files(c, i, &mid, night::personality(st.game().as_deref())) else { return false };
     if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
-        with_plans(&mut files, plan_files(&g, c, &f.map, &f.a, &f.b));
+        with_plans(&mut files, plan_files(&g, c, &f.map, &f.a, &f.b, "match"));
     }
     let out = sim_dir(c, &mid);
     let _ = std::fs::remove_dir_all(&out);
@@ -2075,7 +2078,7 @@ fn trail_tonight(g: Option<&crate::game::Game>, c: &Career, n: &Night) -> Value 
         return no(why.key());
     }
     let styled = knows::styled(c, n);
-    let files = match plan_files_why(g, styled.as_ref().unwrap_or(c), &n.map, &c.clan.id, &n.vs) {
+    let files = match plan_files_why(g, styled.as_ref().unwrap_or(c), &n.map, &c.clan.id, &n.vs, &n.kind) {
         Ok(f) => f,
         Err(why) => return no(why.key()),
     };
@@ -3268,7 +3271,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
             // (a practice match: the sparring clan plays the style asked for)
             let styled = knows::styled(c, &n);
             let cc = styled.as_ref().unwrap_or(c);
-            with_plans(&mut files, plan_files(&g, cc, &n.map, &c.clan.id.clone(), &n.vs));
+            with_plans(&mut files, plan_files(&g, cc, &n.map, &c.clan.id.clone(), &n.vs, &n.kind));
         }
     }
     let out = sim_dir(c, &match_id);
@@ -3728,7 +3731,7 @@ mod tests {
             let nav = f.as_ref().and_then(|f| game_nav(&g, f).map(|p| p.display().to_string()));
             // (before: only a nav next to the map counted)
             let beside = f.as_ref().is_some_and(|f| f.sibling("nav").is_some());
-            let r = plan_files_why(&g, &c, &map, "bh", "ns").map(|f| f.len());
+            let r = plan_files_why(&g, &c, &map, "bh", "ns", "match").map(|f| f.len());
             println!("TRAILMAP {game} {map}: {:?} nav={nav:?} beside_map={beside}", r.map_err(|w| w.key()));
         }
     }
@@ -3746,7 +3749,7 @@ mod tests {
         assert_eq!(n.map, "de_dust2_cz");
         let d = out.join("czscrim");
         let id = night::write_files(None, &d, &d.join("data"), &c, &n).unwrap();
-        let plans = plan_files(&g, &c, &n.map, "bh", "sr");
+        let plans = plan_files(&g, &c, &n.map, "bh", "sr", &n.kind);
         println!("{id} plans {}", plans.len());
         if !plans.is_empty() {
             let ini = d.join("data").join(night::MATCH_FILE);
@@ -3772,7 +3775,7 @@ mod tests {
         let n = c.night("w1").unwrap().clone();
         let d = out.join("w1plans");
         let id = night::write_files(None, &d, &d.join("data"), &c, &n).unwrap();
-        let plans = plan_files(&g, &c, &n.map, "bh", "ns");
+        let plans = plan_files(&g, &c, &n.map, "bh", "ns", &n.kind);
         // (both clans' plans, and what a clan knows of the other when it does: as api_play writes them)
         assert_eq!(plans.iter().filter(|(p, _)| p.ends_with(".lsp")).count(), 2, "the map's nav and sites were found");
         let knows = if plans.iter().any(|(p, _)| p.ends_with(".knows")) { "knows=1\r\n" } else { "" };

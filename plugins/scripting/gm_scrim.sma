@@ -95,6 +95,9 @@ new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscK
 // (plans=1: the app wrote the night's two plan files, maps/<map>.career_a.lsp with the first clan on T
 // and career_b with it on CT; the brain is pointed at the right one whenever the sides change)
 new bool:g_LscPlans
+// (a Career night's round time in minutes, 0: the server's own; the server's own is put back at the end)
+new Float:g_LscRoundTime
+new Float:g_OldRoundTime = -1.0
 // the server's name tonight ("bH vs SR - scrim"), for the scoreboard; "" keeps the server's own
 new g_LscHost[64]
 // caller=: your clan's in-game leader (a bot's name; "" you call); youpos=: your starting position
@@ -244,7 +247,7 @@ new CsTeams:g_VoteSide, g_Vote[33], g_VoteMenus[33] = { -1, ... }
 enum { BUY_FULL, BUY_ECO, BUY_FORCE }
 #define TASK_BOTMONEY 6301
 #define TASK_CALLBUY  6310
-new g_pBotEco, g_SideBuy[3], g_Held[33], g_Cap[33]
+new g_pBotEco, g_pLast, g_SideBuy[3], g_Held[33], g_Cap[33]
 // each side's buy this round for Loner-Strike's bot brain (gm_scrim_buy_t / _ct: 0 buy, 1 save, 2 force)
 new g_pBuySide[3]
 new g_PausesLeft[2], bool:g_PausePending, g_PauseTeam = -1, bool:g_Paused, g_PausedAt, g_PauseBy[32]
@@ -266,6 +269,9 @@ public plugin_init()
 	g_pKnife     = register_cvar("gm_scrim_knife", "1")
 	g_pBots      = register_cvar("gm_scrim_bots", "1")
 	g_pBotEco    = register_cvar("gm_scrim_boteco", "1")
+	// (1 on a half's last round or a match point: money won't carry over, so the bots buy what they can and the
+	// brain's books take their "last" plans; the brain reads it since the match keeps mp_maxrounds at 0)
+	g_pLast      = register_cvar("gm_scrim_last", "0")
 	g_pBuySide[1] = register_cvar("gm_scrim_buy_t", "0")
 	g_pBuySide[2] = register_cvar("gm_scrim_buy_ct", "0")
 	g_pPlayers   = register_cvar("gm_scrim_players", "10")
@@ -367,6 +373,8 @@ public plugin_end()
 	}
 	else
 		lsc_note_end("shutdown")
+	if (g_OldRoundTime >= 0.0)
+		set_cvar_float("mp_roundtime", g_OldRoundTime)
 	restore_live()
 	restore_money()
 	// a Career night's cvars go back to what they were before it (the next game in this process,
@@ -377,6 +385,7 @@ public plugin_end()
 		set_localinfo("ls_career", "")
 	// the next mode isn't a match (cvars outlive the plugin)
 	set_cvar_num("gm_scrim_phase", 0)
+	set_cvar_num("gm_scrim_last", 0)
 	set_cvar_num("gm_scrim_career", 0)
 }
 
@@ -983,6 +992,13 @@ go_live(bool:swap)
 	set_cvar_num("mp_maxrounds", 0)
 	set_cvar_num("mp_winlimit", 0)
 	set_cvar_num("mp_timelimit", 0)
+	// (the era's round time on a Career night: 1:45)
+	if (g_Lsc && g_LscRoundTime > 0.0)
+	{
+		if (g_OldRoundTime < 0.0)
+			g_OldRoundTime = get_cvar_float("mp_roundtime")
+		set_cvar_float("mp_roundtime", g_LscRoundTime)
+	}
 
 	set_phase(PH_LIVE)
 	// (the round that's on is the warmup's: nothing counts until the restart's first round)
@@ -1175,8 +1191,19 @@ bool:pistol_round()
 	return !g_InOt && (g_Rounds == 0 || g_Rounds == g_MaxRounds / 2)
 }
 
+// The half's last round, or one side a round from the match
+bool:last_round()
+{
+	if (g_Phase != PH_LIVE || g_InOt)
+		return false
+	if (g_Rounds == g_MaxRounds / 2 - 1 || g_Rounds == g_MaxRounds - 1)
+		return true
+	return side_score(CS_TEAM_T) >= g_MaxRounds / 2 || side_score(CS_TEAM_CT) >= g_MaxRounds / 2
+}
+
 public task_bot_buy()
 {
+	set_pcvar_num(g_pLast, last_round() ? 1 : 0)
 	if (g_Phase != PH_LIVE || !get_pcvar_num(g_pBotEco))
 	{
 		set_pcvar_num(g_pBuySide[1], BUY_FULL)
@@ -1214,7 +1241,8 @@ plan_side(t)
 		// one round from losing the match: saving doesn't help, buy what you can
 		new CsTeams:side = t == 1 ? CS_TEAM_T : CS_TEAM_CT
 		new them = side_score(side == CS_TEAM_T ? CS_TEAM_CT : CS_TEAM_T)
-		new last = them >= g_MaxRounds / 2
+		// (the half's last round too: the money doesn't carry into the next half)
+		new last = them >= g_MaxRounds / 2 || last_round()
 		g_SideBuy[t] = (last || (avg >= 2500 && random_num(1, 100) <= 30)) ? BUY_FORCE : BUY_ECO
 	}
 	// (the bot brain reads it when the bots buy: 0.5 s or more into the round, after this)
@@ -2127,6 +2155,7 @@ bool:lsc_load()
 	g_LscKnife = true
 	g_LscOt = true
 	g_LscPlans = false
+	g_LscRoundTime = 0.0
 	g_LscHost[0] = 0
 	g_LscCaller[0] = g_LscYouPos[0] = 0
 	g_LscKnows = false
@@ -2162,6 +2191,7 @@ bool:lsc_load()
 		else if (equal(key, "knife"))     g_LscKnife = str_to_num(val) != 0
 		else if (equal(key, "overtime"))  g_LscOt = str_to_num(val) != 0
 		else if (equal(key, "plans"))     g_LscPlans = str_to_num(val) != 0
+		else if (equal(key, "roundtime")) g_LscRoundTime = floatclamp(str_to_float(val), 0.0, 9.0)
 		else if (equal(key, "hostname"))  copy(g_LscHost, charsmax(g_LscHost), val)
 		else if (equal(key, "caller"))    copy(g_LscCaller, charsmax(g_LscCaller), val)
 		else if (equal(key, "youpos"))    copy(g_LscYouPos, charsmax(g_LscYouPos), val)

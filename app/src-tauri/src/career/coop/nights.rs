@@ -225,7 +225,7 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
             if let Some(g) = &g {
                 let styled = super::super::knows::styled(&c, &n);
                 let cc = styled.as_ref().unwrap_or(&c);
-                super::super::with_plans(&mut files, super::super::plan_files(g, cc, &n.map, &c.clan.id.clone(), &n.vs));
+                super::super::with_plans(&mut files, super::super::plan_files(g, cc, &n.map, &c.clan.id.clone(), &n.vs, &n.kind));
             }
         }
         let people = super::people(&c, &n);
