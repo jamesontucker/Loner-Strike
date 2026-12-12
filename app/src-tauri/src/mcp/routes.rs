@@ -600,6 +600,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/classes/names"),
     ("GET", "/api/tools/classes/servers"),
     ("POST", "/api/tools/classes/send"),
+    // 2.0: Export for any server (tools/standalone.rs)
+    ("GET", "/api/tools/export/plan"),
+    ("POST", "/api/tools/export/standalone"),
+    ("POST", "/api/tools/export/reveal"),
     ("GET", "/api/tools/classes/send-preview"),
     ("GET", "/api/tools/community/publish-class/:name"),
     ("POST", "/api/tools/community/publish-class/:name"),
@@ -910,6 +914,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/community/remix-map", &["model", "id"]),
     ("/api/tools/community/report", &["model", "id", "reason", "note"]),
     ("/api/tools/community/reveal", &["file"]),
+    ("/api/tools/export/reveal", &["file"]),
     ("/api/tools/community/server/:id", &["maps", "modes"]),
     ("/api/tools/community/try", &["model", "id", "file", "confirmed"]),
     ("/api/tools/community/uninstall", &["key"]),
@@ -1567,6 +1572,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/assets/add-file", "add a file to your game"),
         ("/api/tools/assets/texture/save", "save a texture into a texture file (WAD)"),
         ("/api/tools/community/reveal", "open a folder on your computer"),
+        ("/api/tools/export/reveal", "open a folder on your computer"),
         ("/api/tools/demos/rename", "rename a demo file"),
         ("/api/tools/doctor/:name/copy", "copy the map's missing files into your game"),
         ("/api/tools/doctor/:name/res", "write the map's .res file (the files players download)"),
@@ -1925,6 +1931,8 @@ pub const CHANGES: &[&str] = &[
     "/api/practice/routes/:map",
     "/api/practice/do",
     "/api/practice/placed/clear",
+    // (a standalone export: a new zip in the app's own exports folder, from what's saved)
+    "/api/tools/export/standalone",
     "/api/app/overlay",
     "/api/app/overlay/settings",
     // (notification settings: easy to change back; asking macOS shows the system's own question)

@@ -38,6 +38,7 @@ import { remixWeapon } from "../community/communityApi";
 import { ModesTab } from "./ModesTab";
 import { WeaponModes } from "./WeaponModes";
 import { SendWeapons } from "./SendWeapons";
+import { ExportSheet } from "../common/ExportSheet";
 import "../creatures/creatures.css";
 import "./weapons.css";
 import { gameLanguage, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
@@ -79,6 +80,7 @@ export default function Weapons() {
   const [q, setQ] = useState("");
   const [checked, setChecked] = useState<Checked | null>(null);
   const [sending, setSending] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [making, setMaking] = useState(false);
   const [choosing, setChoosing] = useState(false);
   /** the weapons in a sheet (a narrow window) */
@@ -627,6 +629,7 @@ export default function Weapons() {
         </Sheet>
       )}
       {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
+      {exporting && w && <ExportSheet kind="weapon" name={w.name} onClose={() => setExporting(false)} />}
       <ActionBar
         saveKey
         dirty={dirty}
@@ -640,6 +643,7 @@ export default function Weapons() {
         ]}
         more={[
           { label: dirty ? tr("classes:saveShare") : tx("share"), hidden: !w || st.server || tab === "modes", note: tx("shareNote"), onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))) },
+          { label: tr("toolsCommon:export.menu"), hidden: !w || st.server || tab === "modes", note: tr("toolsCommon:export.menuNote"), onClick: () => w && onceSaved(() => setExporting(true)) },
         ]}
         reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}
       />

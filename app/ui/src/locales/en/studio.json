@@ -1509,5 +1509,28 @@
       "color": "Color {{number}}",
       "event": "Event {{number}}"
     }
+  },
+  "translations": {
+    "title": "Translations",
+    "noTexts": "No messages, menus or HUD text yet.",
+    "none_one": "{{count}} text players read. Add languages so each player reads it in their game's language.",
+    "none_other": "{{count}} texts players read. Add languages so each player reads them in their game's language.",
+    "help": "Players read the mode in their game's language. Anything not translated shows in English.",
+    "count": "{{done}} of {{count}}",
+    "open": "Translate…",
+    "intro": "Write the mode's messages, HUD text and menus in other languages. Each player reads them in their game's language; anything left empty shows in English. Text built from values (Format Text, variables) stays as it is.",
+    "language": "Language",
+    "add": "Add a language…",
+    "remove": "Remove {{lang}}",
+    "pickFirst": "Add a language to start.",
+    "english": "English",
+    "in": "{{text}} in {{lang}}",
+    "unused_one": "{{count}} translation is for text the mode doesn't have any more.",
+    "unused_other": "{{count}} translations are for text the mode doesn't have any more.",
+    "dropUnused": "Remove them",
+    "note": "Installing the mode writes these into its in-game dictionary. Export for any server takes it along.",
+    "done": "Done",
+    "exportSaveFirst": "Save the mode first.",
+    "exportButton": "Export…"
   }
 }

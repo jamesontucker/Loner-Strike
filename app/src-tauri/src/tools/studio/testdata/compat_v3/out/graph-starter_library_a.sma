@@ -753,7 +753,9 @@ stock lsg_clean(const src[], dst[], len)
 	for (new i = 0; src[i] && j < len; i++)
 	{
 		new c = src[i]
-		if (isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
+		// (bytes of letters past ASCII too, which AMX Mod X holds as negative cells: a translated
+		// reason is UTF-8, and none of its bytes is a quote or ;)
+		if (c < 0 || c > 127 || isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
 			dst[j++] = c
 	}
 	dst[j] = 0
@@ -904,7 +906,7 @@ stock lsg_kick(id, const reason[])
 {
 	if (!lsg_ok(id))
 		return
-	new r[61]
+	new r[181]
 	lsg_clean(reason, r, charsmax(r))
 	server_cmd("kick #%d ^"%s^"", get_user_userid(id), r)
 }
@@ -1325,7 +1327,7 @@ stock lsg_bot_style(id)
 // a follow with a personality influence (0-100: 50 as usual; W2's ls_mode_ver 2)
 stock lsg_bot_follow(bot, who, secs, influence)
 {
-	if (ls_is_bot(bot) && is_user_connected(who))
+	if (ls_is_bot(bot) && is_user_connected(who) && ls_bot_brain())
 		server_cmd("ls_bot %d follow %d %d %d", bot, who, secs, influence)
 }
 

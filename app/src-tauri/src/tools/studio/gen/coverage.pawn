@@ -153,7 +153,7 @@ stock lsg_ec_sender(p)
 stock lsg_ec_clean(s[])
 {
 	for (new k = 0; s[k]; k++)
-		if (s[k] < ' ')
+		if (s[k] >= 0 && s[k] < ' ')
 			s[k] = ' '
 }
 

@@ -53,6 +53,10 @@ const NO_DRAFT: &str = "That graph isn't open as a draft: open it with studio_dr
 
 // ---- schemas -----------------------------------------------------------------------------
 
+fn export_schema() -> Value {
+    obj(json!({"kind": {"type": "string", "enum": ["mode", "weapon", "class", "creature"]}, "name": {"type": "string", "description": "The mode's id, or the weapon's, class's or creature type's name"}}), &["kind", "name"])
+}
+
 fn id_prop() -> Value {
     json!({"type": "string", "description": "The graph's id (its mode id), e.g. rifle_reward"})
 }
@@ -114,6 +118,10 @@ Pin types and node types: studio_nodes."}}), &["id", "ops"]),
             schema: || obj(json!({"id": id_prop(), "defaultMap": {"type": "string"}, "maps": {"type": "array", "items": {"type": "string"}, "description": "Recommended maps (installed map names)"},
                 "links": {"type": "object", "additionalProperties": {"type": ["object", "null"]}, "description": "content path -> {model: Mod|Spray, id: GameBanana page number, name} (null removes the link)"}}), &["id"]),
             description: "Sets a saved mode's default map, recommended maps and the items that provide its content. Fields left out keep what's there. Returns the same as studio_requirements." },
+        Spec { name: "export_plan", title: "Studios: plan a standalone export", kind: Read, schema: export_schema,
+            description: "What 'Export for any server' would put in the zip for a saved mode, weapon, class or creature, and what a plain ReHLDS/AMX Mod X server needs for it: its plugins (the item's own and Loner-Strike's runtime it bundles), models, sounds and sprites, configs, the shared lists it merges (weapons.ini, classes.ini, creatures.ini...), dictionaries and translations, FastDL files, needs (required, optional or included: e.g. Loner-Strike's ReGameDLL for creatures and bot orders, with where to get it), notes, and blockers (missing files) that stop the export." },
+        Spec { name: "export_standalone", title: "Studios: export for any server", kind: Change, schema: export_schema,
+            description: "Builds the standalone zip of a saved mode, weapon, class or creature in Loner-Strike's exports folder (compiled plugins and sources, configs, every file it uses, merge lists, README with Linux and Windows install steps, install.sh / install.bat, fastdl.txt and a .res). Returns the same as export_plan plus the zip's path. Refused when export_plan has blockers." },
         Spec { name: "studio_snippets", title: "Mode Studio: snippets", kind: Read, schema: none,
             description: "The person's snippets (pieces of graph to drop in): id, name, description, the nodes they hold. Insert one with studio_edit insert_snippet." },
         Spec { name: "studio_library", title: "Mode Studio: My library", kind: Read, schema: none,
@@ -922,6 +930,16 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             let now = get(ctx, &format!("/api/tools/callouts/{m}")).await?;
             ask(ctx, crate::i18n::Msg::plural("mcp.studio_tools.aiAgentWantsWritePlace", "An AI agent wants to write {{count}} place name into {{map}}'s nav (the bots' map). The old nav is kept in History. Allow it?", "An AI agent wants to write {{count}} place names into {{map}}'s nav (the bots' map). The old nav is kept in History. Allow it?").count(changes.len()).arg("map", &m).en()).await?;
             post(ctx, &format!("/api/tools/callouts/{m}"), json!({"stamp": now["stamp"], "changes": changes})).await
+        }
+        .await,
+        "export_plan" | "export_standalone" => async {
+            let kind = s(a, "kind").filter(|k| crate::tools::standalone::KINDS.contains(k)).ok_or_else(|| err("kind is mode, weapon, class or creature."))?;
+            let n = s(a, "name").filter(|n| !n.is_empty() && n.len() <= 40 && n.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_' || c == b'.')).ok_or_else(|| err("Say the item's name (small letters, digits, _)."))?;
+            if name == "export_plan" {
+                get(ctx, &format!("/api/tools/export/plan?kind={kind}&name={n}")).await
+            } else {
+                post(ctx, "/api/tools/export/standalone", json!({"kind": kind, "name": n})).await
+            }
         }
         .await,
         "publish_check" => async {

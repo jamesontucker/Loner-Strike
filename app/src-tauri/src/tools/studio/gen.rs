@@ -583,6 +583,29 @@ impl<'a> Gen<'a> {
         n.params.get(id).and_then(Value::as_str).or_else(|| def.param(id).and_then(|p| p.default.as_str())).unwrap_or("")
     }
 
+    /// A player-facing text setting (texts.rs) for `who`, a player: the English literal as it
+    /// always was, or, when the mode has it in other languages, that player's language (the
+    /// dictionary's line, English when there's none). (the expression, whether it's translated)
+    fn say(&self, n: &'a Node, def: &'static NodeDef, param: &str, max: usize, who: &str) -> (String, bool) {
+        let raw = self.text(n, def, param);
+        let en = pawn_str(&safe_text(raw, max));
+        if raw.trim().is_empty() || !super::texts::translated(self.v.g, raw) {
+            return (en, false);
+        }
+        (format!("lsg_tr({who}, {}, {en})", pawn_str(&super::texts::key(&self.v.g.mode.id, raw))), true)
+    }
+
+    /// `say` for an input that falls back to its own text: what's wired in stays as it is.
+    fn say_in(&self, id: &str, n: &'a Node, def: &'static NodeDef, pin: &str, max: usize, who: &str) -> String {
+        if self.v.data_source(id, pin).is_some() {
+            return self.need(id, pin, "text");
+        }
+        match self.say(n, def, pin, max, who) {
+            (e, true) => e,
+            _ => self.need(id, pin, "text"),
+        }
+    }
+
     /// A literal of a variable's type from a param value.
     fn var_lit(ty: &str, v: Option<&Value>) -> String {
         match ty {
@@ -1186,6 +1209,14 @@ pub fn needs(checked: &Graph) -> Needs {
 /// Turns a checked graph into the plugin's source. The graph must have passed
 /// `graph::validate` without errors; nodes nothing runs are left out.
 pub fn generate(checked: &Graph, debug: bool) -> Generated {
+    generate_with(checked, debug, false)
+}
+
+/// `generate`, for a server without Loner-Strike's Game Mode Menu too (`standalone`: the
+/// standalone export, tools/standalone.rs): the mode then runs its own settings file,
+/// `addons/amxmodx/configs/lsx/<mode>.cfg`, as each map starts (with the Game Mode Menu there,
+/// the menu runs `<mode>.cfg` as always and this file isn't read).
+pub fn generate_with(checked: &Graph, debug: bool, standalone: bool) -> Generated {
     // the extra event graphs fold into the first (events in tab order)
     let flat = super::graph::flatten(checked);
     // Macros are copied in first (their nodes report as the Macro node)
@@ -1456,6 +1487,11 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
     // (Show HUD Text: its texts kept per player and slot, sent as state messages)
     if has("msg.hud") {
         o.line(HUD_HELPERS);
+    }
+    // (2.0: its texts in other languages, texts.rs)
+    let translated = super::texts::texts_in(g).iter().any(|u| super::texts::translated(g, &u.text));
+    if translated {
+        o.line(TR_HELPERS);
     }
     // (Color's helpers: a Color node, a Color pin wired, or a Color variable, field or local)
     let color_types = serde_json::to_string(&(&g.variables, &g.functions, &g.structs, &g.macros)).unwrap_or_default();
@@ -1781,6 +1817,9 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
         // (a weapon's logic: not a mode, it runs in every mode with its weapon)
         o.line(format!("\tregister_plugin({}, \"1.0\", \"Weapon Studio\")", pawn_str(&safe_text(&g.mode.name, 40))));
     }
+    if translated {
+        o.line(format!("\tg_lsgTrOk = register_dictionary({}) != 0", pawn_str(&format!("{}.txt", plugin_name(&g.mode.id)))));
+    }
     if debug {
         o.line("\tlsd_init()");
     }
@@ -1928,8 +1967,12 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
         }
         o.line(format!("{f}\n}}\n"));
     }
+    // (standalone: its own settings file when the Game Mode Menu isn't there to run <mode>.cfg)
+    let own_cfg = if standalone && g.mode.weapon.is_empty() { "\tif (!LibraryExists(\"gm_modes\", LibType_Library))\n\t\tserver_cmd(\"exec addons/amxmodx/configs/lsx/%s.cfg\", LSG_MODE)\n" } else { "" };
     if !settings.is_empty() {
-        o.line("// the host's values for the mode settings, as the map starts\npublic plugin_cfg()\n{\n\tlsg_settings_load()\n\tlsg_settings_apply(true)\n}\n");
+        o.line(format!("// the host's values for the mode settings, as the map starts\npublic plugin_cfg()\n{{\n{own_cfg}\tlsg_settings_load()\n\tlsg_settings_apply(true)\n}}\n"));
+    } else if !own_cfg.is_empty() {
+        o.line(format!("// the mode's settings, as the map starts\npublic plugin_cfg()\n{{\n{own_cfg}}}\n"));
     }
     if new_round {
         o.line("// a new round: timers stop, round variables start again\npublic lsg_new_round()\n{\n\tlsg_stop_timers()");
@@ -2489,7 +2532,9 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         }
         "msg.broadcast" => {
             let who = if v.data_source(id, "player").is_some() { inp("player", "player") } else { "0".into() };
-            b.line(format!("\tls_announce({who}, {}, \"%s\", {})", float_lit(gen.num(n, def, "seconds")), pawn_str(&safe_text(gen.text(n, def, "text"), 100))));
+            let secs = float_lit(gen.num(n, def, "seconds"));
+            let tr = gen.say(n, def, "text", 100, "0").1;
+            b.line(format!("\t{}", to_each(&who, tr, &|p| format!("ls_announce({p}, {secs}, \"%s\", {})", gen.say(n, def, "text", 100, p).0))));
             let e = exit("shown");
             if !e.is_empty() {
                 b.line(e);
@@ -2499,12 +2544,14 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         "msg.hud" => {
             let who = if v.data_source(id, "player").is_some() { inp("player", "player") } else { "0".into() };
             let slot = HUD_SLOTS.iter().position(|s| *s == gen.choice(n, def, "slot")).unwrap_or(1);
-            let text = pawn_str(&safe_text(gen.text(n, def, "text"), 100));
             let secs = float_lit(gen.num(n, def, "seconds"));
-            let args = text_args(gen, &text, gen.input(id, "value"));
+            let tr = gen.say(n, def, "text", 100, "0").1;
             // (a state message: each player's latest text for that slot goes when their bytes have
             // room, never dropped, so a text spam can't overflow anyone and the right text shows)
-            b.line(format!("\tnew lsgH[128]\n\tformatex(lsgH, charsmax(lsgH), {args})\n\tlsg_hud({who}, {slot}, {secs}, lsgH)"));
+            b.line(format!("\t{}", to_each(&who, tr, &|p| {
+                let args = text_args(gen, &gen.say(n, def, "text", 100, p).0, gen.input(id, "value"));
+                format!("new lsgH[128]\n\tformatex(lsgH, charsmax(lsgH), {args})\n\tlsg_hud({p}, {slot}, {secs}, lsgH)")
+            })));
             let e = exit("shown");
             if !e.is_empty() {
                 b.line(e);
@@ -2746,8 +2793,8 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         }
         "msg.chat" => {
             let who = if v.data_source(id, "player").is_some() { inp("player", "player") } else { "0".into() };
-            let text = pawn_str(&safe_text(gen.text(n, def, "text"), 120));
-            b.line(format!("\tls_chat({who}, {})", text_args(gen, &text, gen.input(id, "value"))));
+            let tr = gen.say(n, def, "text", 120, "0").1;
+            b.line(format!("\t{}", to_each(&who, tr, &|p| format!("ls_chat({p}, {})", text_args(gen, &gen.say(n, def, "text", 120, p).0, gen.input(id, "value"))))));
             let e = exit("said");
             if !e.is_empty() {
                 b.line(e);
@@ -2768,7 +2815,10 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             let who = if v.data_source(id, "player").is_some() { inp("player", "player") } else { "0".into() };
             let npc = if v.data_source(id, "npc").is_some() { inp("npc", "entity") } else { "0".into() };
             b.line("\tnew lsgL[192]");
-            check(&mut b, comps, "gm_components isn't running on this server.", &[format!("\tlsg_npc_line(lsgL, charsmax(lsgL), {}, {})\n\t\tls_npc_say({npc}, {who}, lsgL)", inp("speaker", "text"), inp("text", "text")), exit("said")]);
+            // (a speaker or line with translations: everyone gets it in their language)
+            let tr = gen.say_in(id, n, def, "speaker", 31, "0") != inp("speaker", "text") || gen.say_in(id, n, def, "text", 120, "0") != inp("text", "text");
+            let line = |p: &str| format!("lsg_npc_line(lsgL, charsmax(lsgL), {}, {})\n\t\tls_npc_say({npc}, {p}, lsgL)", gen.say_in(id, n, def, "speaker", 31, p), gen.say_in(id, n, def, "text", 120, p));
+            check(&mut b, comps, "gm_components isn't running on this server.", &[format!("\t{}", to_each(&who, tr, &line)), exit("said")]);
             then_line(&mut b, "then");
         }
         "npc.behave" => {
@@ -2876,9 +2926,9 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             // every text may come from a wire (a variable, a table cell): built here, at run time;
             // the replies are joined with | (one inside a reply becomes /), empty ones left out
             b.line("\tnew lsgL[192], lsgR[256], lsgN = 0");
-            let mut body = vec![format!("\tnew lsgC = clamp(floatround({}), 1, 6)\n\t\tlsg_npc_line(lsgL, charsmax(lsgL), {}, {})", inp("count", "number"), inp("speaker", "text"), inp("text", "text"))];
+            let mut body = vec![format!("\tnew lsgC = clamp(floatround({}), 1, 6)\n\t\tlsg_npc_line(lsgL, charsmax(lsgL), {}, {})", inp("count", "number"), gen.say_in(id, n, def, "speaker", 31, &p), gen.say_in(id, n, def, "text", 120, &p))];
             for k in 1..=6 {
-                body.push(format!("\tlsg_npc_rep(lsgR, charsmax(lsgR), {p}, lsgN, lsgC, {k}, {})", inp(&format!("o{k}"), "text")));
+                body.push(format!("\tlsg_npc_rep(lsgR, charsmax(lsgR), {p}, lsgN, lsgC, {k}, {})", gen.say_in(id, n, def, &format!("o{k}"), 40, &p)));
             }
             body.push(format!("\tfor (new k = 0; k < LSG_CTX; k++)\n\t\t\tg_lsgM{i}[{p}][k] = ctx[k]"));
             // (an old question is answered -2 by the native before this one is noted)
@@ -2904,14 +2954,14 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         }
         "msg.menu" => {
             let p = inp("player", "player");
-            let title = pawn_str(&safe_text(gen.text(n, def, "title"), 40));
+            let title = gen.say(n, def, "title", 40, &p).0;
             let opts: Vec<(usize, String)> = (1..=4).filter_map(|k| {
                 let t = safe_text(gen.text(n, def, &format!("o{k}")), 40);
-                (!t.trim().is_empty()).then_some((k, t))
+                (!t.trim().is_empty()).then(|| (k, gen.say(n, def, &format!("o{k}"), 40, &p).0))
             }).collect();
             let mut body = vec![format!("\tfor (new k = 0; k < LSG_CTX; k++)\n\t\t\tg_lsgM{i}[{p}][k] = ctx[k]"), format!("\tnew m = menu_create({title}, \"lsg_mh{i}\")")];
             for (_, t) in &opts {
-                body.push(format!("\tmenu_additem(m, {})", pawn_str(t)));
+                body.push(format!("\tmenu_additem(m, {t})"));
             }
             body.push(format!("\tmenu_display({p}, m)"));
             body.push(exit("shown"));
@@ -3227,13 +3277,16 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
                 "player.set_frags" => format!("lsg_set_frags({}, floatround({}))", p(), inp("n", "number")),
                 "player.set_deaths" => format!("lsg_set_deaths({}, floatround({}))", p(), inp("n", "number")),
                 "player.to_spectators" => format!("lsg_to_spec({})", p()),
-                "player.kick" => format!("lsg_kick({}, {})", p(), pawn_str(&safe_text(gen.text(n, def, "reason"), 60))),
+                "player.kick" => format!("lsg_kick({}, {})", p(), gen.say(n, def, "reason", 60, &p()).0),
                 "player.mute" => format!("lsg_mute({}, {})", p(), num("secs")),
                 "player.gag" => format!("lsg_gag({}, {})", p(), num("secs")),
                 "msg.team_chat" => {
-                    let text = pawn_str(&safe_text(gen.text(n, def, "text"), 100));
-                    let args = text_args(gen, &text, gen.input(id, "value"));
-                    format!("lsg_team_chat({}, {args})", if gen.choice(n, def, "team") == "t" { 1 } else { 2 })
+                    let team = if gen.choice(n, def, "team") == "t" { 1 } else { 2 };
+                    match gen.say(n, def, "text", 100, "lsgP") {
+                        // (translated: each player of the team in their language)
+                        (text, true) => format!("for (new lsgP = 1; lsgP <= MaxClients; lsgP++)\n\t\tif (is_user_connected(lsgP) && get_user_team(lsgP) == {team})\n\t\t\tclient_print(lsgP, print_chat, {})", text_args(gen, &text, gen.input(id, "value"))),
+                        (text, false) => format!("lsg_team_chat({team}, {})", text_args(gen, &text, gen.input(id, "value"))),
+                    }
                 }
                 "msg.notify_admins" => {
                     let text = pawn_str(&safe_text(gen.text(n, def, "text"), 100));
@@ -4147,9 +4200,9 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         }
         "timer.countdown" => {
             let slot = HUD_SLOTS.iter().position(|s| *s == gen.choice(n, def, "slot")).unwrap_or(0);
-            let text = pawn_str(&safe_text(gen.text(n, def, "text"), 60));
+            let tr = gen.say(n, def, "text", 60, "0").1;
             o.blank();
-            o.line(format!("lsg_c{i}_show()\n\tls_hud(0, LsHud:{slot}, 1.2, \"%s %d\", {text}, g_lsgLeft[{i}])"));
+            o.line(format!("lsg_c{i}_show()\n\t{}", to_each("0", tr, &|p| format!("ls_hud({p}, LsHud:{slot}, 1.2, \"%s %d\", {}, g_lsgLeft[{i}])", gen.say(n, def, "text", 60, p).0))));
             o.blank();
             o.line(&cb);
             o.line(format!("\tif (--g_lsgLeft[{i}] > 0)\n\t{{\n\t\tlsg_c{i}_show()\n\t\tset_task(1.0, \"lsg_t{i}\", LSG_TASK + {i}, data, LSG_CTX)\n\t\treturn\n\t}}"));
@@ -4165,6 +4218,15 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         }
         _ => {}
     }
+}
+
+/// A message with translated text to `who` ("0": everyone): one call per player then, each
+/// built by `call` for that player and in their language; otherwise the one call as it was.
+fn to_each(who: &str, translated: bool, call: &dyn Fn(&str) -> String) -> String {
+    if !(translated && who == "0") {
+        return call(who);
+    }
+    format!("for (new lsgP = 1; lsgP <= MaxClients; lsgP++)\n\t{{\n\t\tif (!is_user_connected(lsgP) || is_user_bot(lsgP))\n\t\t\tcontinue\n\t{}\n\t}}", call("lsgP").replace('\n', "\n\t"))
 }
 
 /// The format and arguments for text with an optional Value after it.
@@ -4189,6 +4251,21 @@ fn color_lit(hex: &str) -> String {
     let (r, g, b, a) = super::graph::color_hex(hex).unwrap_or((255, 255, 255, 255));
     ((((a as u32) << 24) | ((r as u32) << 16) | ((g as u32) << 8) | b as u32) as i32).to_string()
 }
+
+/// A translated text for one player (texts.rs): their language's line of the mode's dictionary
+/// (`studio_<mode>.txt`), the English when the server has no such file or line.
+pub const TR_HELPERS: &str = r##"// ---- the mode's texts in each player's language (data/lang/studio_<mode>.txt) ----
+stock bool:g_lsgTrOk
+stock lsg_tr(who, const key[], const en[])
+{
+	new t[1024]
+	if (g_lsgTrOk && who >= 1 && who <= MaxClients && GetLangTransKey(key) != TransKey_Bad)
+		formatex(t, charsmax(t), "%L", who, key)
+	else
+		copy(t, charsmax(t), en)
+	return t
+}
+"##;
 
 /// Show HUD Text's helpers: each player's latest text per HUD slot, sent through the message
 /// budget as state (latest wins, never dropped).
@@ -6576,7 +6653,9 @@ stock lsg_clean(const src[], dst[], len)
 	for (new i = 0; src[i] && j < len; i++)
 	{
 		new c = src[i]
-		if (isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
+		// (bytes of letters past ASCII too, which AMX Mod X holds as negative cells: a translated
+		// reason is UTF-8, and none of its bytes is a quote or ;)
+		if (c < 0 || c > 127 || isalnum(c) || c == ' ' || c == '.' || c == ',' || c == '!' || c == '?' || c == '-' || c == 39 || c == '(' || c == ')')
 			dst[j++] = c
 	}
 	dst[j] = 0
@@ -6727,7 +6806,7 @@ stock lsg_kick(id, const reason[])
 {
 	if (!lsg_ok(id))
 		return
-	new r[61]
+	new r[181]
 	lsg_clean(reason, r, charsmax(r))
 	server_cmd("kick #%d ^"%s^"", get_user_userid(id), r)
 }
@@ -7148,7 +7227,7 @@ stock lsg_bot_style(id)
 // a follow with a personality influence (0-100: 50 as usual; W2's ls_mode_ver 2)
 stock lsg_bot_follow(bot, who, secs, influence)
 {
-	if (ls_is_bot(bot) && is_user_connected(who))
+	if (ls_is_bot(bot) && is_user_connected(who) && ls_bot_brain())
 		server_cmd("ls_bot %d follow %d %d %d", bot, who, secs, influence)
 }
 

@@ -19,6 +19,7 @@ import { useReportAddress } from "../common/address";
 import { useLeaveFor, useToolCrumbs, useToolSteps } from "../common/shell";
 import { applyLive, checkTypes, creatureStatus, LOOKS, liveStatus, lookModel, saveTypes, spawnOne, usedBy, type TypeUser, type Checked, type Creature, type Placed, type Problem, type Status, type TypeRow } from "./creaturesApi";
 import { SendToServers } from "./SendToServers";
+import { ExportSheet } from "../common/ExportSheet";
 import { TypeForm } from "./TypeForm";
 import { WavesTab } from "./WavesTab";
 import { CATEGORY_WORDS, KIND_WORDS, TEMPLATE_WORDS, typeSummary } from "./words";
@@ -69,6 +70,7 @@ export default function Creatures() {
   /** a "Placed by mappers" entry shown instead of a type (its id) */
   const [placedId, setPlacedId] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [exporting, setExporting] = useState(false);
   /** an installed (community) type shown instead, read only (its name) */
   const [instName, setInstName] = useState<string | null>(null);
   /** the preview as tier 1, 2, 3 or enraged */
@@ -424,8 +426,14 @@ export default function Creatures() {
                   {tx("sendServers")}
                 </button>
               )}
+              {t && !st.server && (
+                <button type="button" className="btn small" disabled={dirty || (!isBuiltin(t.name) && !savedNames.includes(t.name))} title={dirty ? tx("saveFirst") : tr("toolsCommon:export.menuNote")} onClick={() => setExporting(true)}>
+                  {tr("toolsCommon:export.menu")}
+                </button>
+              )}
             </div>
             {sending && <SendToServers own={ownNames} start={t?.name} onClose={() => setSending(false)} />}
+            {exporting && t && <ExportSheet kind="creature" name={t.name} onClose={() => setExporting(false)} />}
             <p className="cs-note">
               {tx("typesOfMax", { count: types.length, max: st.limits.maxTypes })} <Info text={tx("gameAlwaysBuiltTypes", { builtinNamesCount: builtinNames.length, maxTypes: st.limits.maxTypes })} />
             </p>

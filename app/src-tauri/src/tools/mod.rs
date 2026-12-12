@@ -63,6 +63,7 @@ pub mod creaturesend; // "Send my creatures to…" (Creature Studio)
 pub mod soundconv; // sounds imported as WAV, MP3, Ogg or FLAC become engine-friendly WAVs
 pub mod assetimport; // the asset pickers' Import into the game, and files from your map projects
 pub mod spritemaker; // T1fix: the Sprite maker (pictures to a .spr)
+pub mod standalone; // 2.0: Export for any server (a mode, weapon, class or creature as one zip)
 #[cfg(test)]
 mod creature_roundtrip; // QA: the shared-creature round trip on real game folders (ignored)
 
@@ -373,6 +374,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(classsend::routes())
         .merge(classkind::routes())
         .merge(drillkind::routes())
+        .merge(standalone::routes())
 }
 
 /// Builds everything the viewer needs for one map file, uncached (tests and the real-map

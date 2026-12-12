@@ -572,11 +572,20 @@ stock bool:ls_is_bot(id)
 }
 
 /**
+ * Is Loner-Strike's bot brain (its ReGameDLL) running? The ls_bot_* orders need it: on a server
+ * with a stock ReGameDLL they do nothing (bots play as usual), with no console noise.
+ */
+stock bool:ls_bot_brain()
+{
+	return get_cvar_pointer("bot_ls_fight") != 0;
+}
+
+/**
  * Sends a bot to a spot. It walks there along the nav and holds.
  */
 stock ls_bot_goto(bot, const Float:origin[3])
 {
-	if (ls_is_bot(bot))
+	if (ls_is_bot(bot) && ls_bot_brain())
 		server_cmd("ls_bot %d goto %.0f %.0f %.0f", bot, origin[0], origin[1], origin[2]);
 }
 
@@ -585,7 +594,7 @@ stock ls_bot_goto(bot, const Float:origin[3])
  */
 stock ls_bot_hold(bot, secs = 20)
 {
-	if (ls_is_bot(bot))
+	if (ls_is_bot(bot) && ls_bot_brain())
 		server_cmd("ls_bot %d hold %d", bot, secs);
 }
 
@@ -594,7 +603,7 @@ stock ls_bot_hold(bot, secs = 20)
  */
 stock ls_bot_follow(bot, who, secs = 30)
 {
-	if (ls_is_bot(bot) && is_user_connected(who))
+	if (ls_is_bot(bot) && is_user_connected(who) && ls_bot_brain())
 		server_cmd("ls_bot %d follow %d %d", bot, who, secs);
 }
 
@@ -603,7 +612,7 @@ stock ls_bot_follow(bot, who, secs = 30)
  */
 stock ls_bot_look(bot, const Float:origin[3], Float:secs = 2.0)
 {
-	if (ls_is_bot(bot))
+	if (ls_is_bot(bot) && ls_bot_brain())
 		server_cmd("ls_bot %d look %.0f %.0f %.0f %.1f", bot, origin[0], origin[1], origin[2], secs);
 }
 
@@ -612,6 +621,6 @@ stock ls_bot_look(bot, const Float:origin[3], Float:secs = 2.0)
  */
 stock ls_bot_release(bot)
 {
-	if (ls_is_bot(bot))
+	if (ls_is_bot(bot) && ls_bot_brain())
 		server_cmd("ls_bot %d release", bot);
 }
