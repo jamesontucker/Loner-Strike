@@ -320,6 +320,23 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     after load left the game waiting. Again as BR squads: step mbbr (gm_mode br_squads br_valley, then br_wait_human 0, bot_ls_plans 2,
     sv_restartround 1; counts gm_battleroyale's "LS_PLAN squads plan=" lines against the book) via ordbr.cmd after ordfinal ->
     ord-mbbr.log (MBBREND).
+  - **Final rows, cut9 vs cut10f** (ordfinal, step c10c; zz_reg with held apart; amxx120 at 7a20a557d incl. the gm_botnav hold
+    fix; hidenseek from amxx120c, before 8921169dc):
+    | mode / map | cut9 (old) | cut10f (new) |
+    |---|---|---|
+    | hns_floppytown run 1 | stuck 0/3142 (held 665), kills 22 | **stuck 749/3308 (held 942), spots 11**, kills 6 |
+    | hns_floppytown run 2 | stuck 0/3215 (held 856), kills 19 | **stuck 145/2804 (held 618), spots 6**, kills 12 |
+    | deathrun_temple | stuck 855/1629, suicides 25 | stuck 210/2046, suicides 12 |
+    | surf_ski_2 | stuck 66/1402, kills 16 | stuck 0/2835, kills 72 |
+    | scoutzknivez | stuck 0, kills 55 | stuck 0, kills 60 |
+    | classic de_dust2 | (ord-final-rows.log) | |
+    **HNS with held hiders apart: cut10f has real stuck time, cut9 none.** All of it seekers (team 2) in Hunt, several high above
+    their goal (at 732 -1574 549 -> goal 720 -1312 -224; -411 -325 165 -> 1100 -700 -224; -39 -1185 -187 -> 710 -1684 513):
+    looks like the HNS ledge guard (8aa217cf LsHnsNoFall) refusing a drop the path means - for the HNS agent
+    (F:\ls-dev\tmp\regz-hns-new.txt has the second run's STUCK lines).
+  - **Person gate on cut10f (person10c both): LOCAL NIGHTS PASS.** QPBOOK style 5: picks 2, bookPicks 2 ("Pistol long A", "Rival
+    pistol cat stack"); scrim 2-10, TEAMCHECK PASS, LO3 1/2/3, trail 3252, picks 32 / bookPicks 32, voices 0; match 7-4, TEAMCHECK
+    PASS, LO3 1/2/3, trail 3384, picks 30 / bookPicks 30, **voices 2**. Co-op: person-coop4.log.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
