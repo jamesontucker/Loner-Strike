@@ -5,6 +5,7 @@
 
 pub mod era;
 pub mod format;
+pub mod modebooks;
 
 use super::{blocking, find_map, json_answer, Done, Fail};
 use crate::server::Shared;

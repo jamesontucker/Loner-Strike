@@ -2688,3 +2688,12 @@ fn bot_style_note_says_which_styles_run_the_era_playbooks() {
     let pub_note = n.split("; ").find(|p| p.starts_with("1 Pub")).unwrap();
     assert!(!pub_note.contains("era playbooks") && !pub_note.contains("era plays"), "{pub_note}");
 }
+
+#[test]
+fn tactics_read_names_every_built_in_mode_book() {
+    let d = crate::mcp::tactics_tools::specs().into_iter().find(|s| s.name == "tactics_read").unwrap().description;
+    assert!(d.contains("built-in mode book"), "{d}");
+    for (map, _) in crate::tools::tactics::modebooks::BOOKS {
+        assert!(d.contains(map), "tactics_read should name {map}'s mode book");
+    }
+}
