@@ -42,7 +42,7 @@ export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; bv?: object; phone?: boolean; query?: string; players?: object[]; answers?: Record<string, unknown> };
+export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown, query: URLSearchParams) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; bv?: object; phone?: boolean; query?: string; players?: object[]; answers?: Record<string, unknown> };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -55,6 +55,10 @@ export async function open(page: Page, fake: Fake = {}) {
     if (post) fake.posts?.push([path, r.request().postDataJSON()]);
     if (fake.slow?.[path]) await new Promise((done) => setTimeout(done, fake.slow![path]));
     if (fake.failModes && path === "/api/app/start-options") return r.fulfill({ status: 500, body: "no" });
+    // (a spec's own answers first: Career's)
+    const own = fake.handle?.(path, post, post ? r.request().postDataJSON() : null, new URL(r.request().url()).searchParams);
+    if (own instanceof Buffer) return r.fulfill({ body: own, contentType: "application/octet-stream" });
+    if (own !== undefined) return r.fulfill({ json: own });
     // (LS_MODEL_API: the game's own player models from a running tools dev server, `cargo test
     // serve_tools_dev`, for Career's portraits and lineup in screenshots; without it they 404
     // and the page draws its stand-ins)
@@ -71,9 +75,6 @@ export async function open(page: Page, fake: Fake = {}) {
         return r.fulfill({ status: 404, body: "" }).catch(() => undefined);
       }
     }
-    // (a spec's own answers first: Career's)
-    const own = fake.handle?.(path, post, post ? r.request().postDataJSON() : null);
-    if (own !== undefined) return r.fulfill({ json: own });
     const answer: Record<string, unknown> = {
       "/api/app": { version: "1.2.0", update: null, game: fake.noGame ? null : { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed }, bots: 9, lastmap: "de_dust2" },
       "/api/state": fake.live ? { ...LIVE, modes: fake.modes ?? MODES, players: fake.players ?? LIVE.players, state: { ...LIVE.state, ...(fake.state ?? {}) } } : { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: !!fake.game_open },

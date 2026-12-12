@@ -18,13 +18,25 @@ export type Look = {
   fills: Fill[];
 };
 
-export const PINK = "#ff5fb8";
+/** Quick tints: the era's usual gun and gear finishes, then a few loud ones. The first is the
+ *  color pickers' starting color. */
+export const TINTS = [
+  ["desert", "#c2a36b"],
+  ["olive", "#6b7a3a"],
+  ["black", "#1d1d1f"],
+  ["arctic", "#e8ecef"],
+  ["gold", "#d4af37"],
+  ["crimson", "#b3202a"],
+  ["navy", "#24395c"],
+  ["pink", "#ff5fb8"],
+] as const;
+export const START_COLOR = TINTS[0][1];
 export const plainLook = (): Look => ({ hue: 0, saturation: 0, brightness: 0, fills: [] });
 export const isPlain = (l: Look | undefined) => !l || (!l.picture && !l.hue && !l.saturation && !l.brightness && !l.tint && l.fills.length === 0);
 
 export function hexRgb(hex: string): [number, number, number] {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-  const n = m ? parseInt(m[1], 16) : 0xff5fb8;
+  const n = m ? parseInt(m[1], 16) : 0x808080;
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 

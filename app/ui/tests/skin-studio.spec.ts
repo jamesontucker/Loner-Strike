@@ -1,4 +1,4 @@
-// Skin Studio (2.0): pick a weapon and model, recolor a texture ("Make it pink"), color a part,
+// Skin Studio (2.0): pick a weapon and model, recolor a texture (the Pink quick tint), color a part,
 // use a picture, save and apply it to the (test) game, revert, then delete. Runs against the dev
 // server's LS_TEST_GAME: use a copy of the game's models, never your own game (applying writes
 // model files there). Screenshots at both window sizes land in test-results/.
@@ -38,10 +38,10 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
   await expect(models.getByText("First person")).toBeVisible();
   await expect(models.getByText("On the ground")).toBeVisible();
 
-  // Make it pink: the texture is marked changed and the preview gets the 8-bit result
+  // the Pink quick tint: the texture is marked changed and the preview gets the 8-bit result
   const big = page.locator(".sks-big img");
   const before = await big.getAttribute("src");
-  await page.getByRole("button", { name: "Make it pink" }).click();
+  await page.getByRole("group", { name: "Quick tint" }).getByRole("button", { name: "Pink" }).click();
   await expect(page.locator(".sks-tex .sks-changed")).toHaveCount(1);
   await expect.poll(async () => (await big.getAttribute("src")) !== before, { timeout: 15_000 }).toBe(true);
   await expect(page.locator(".sks-tex-head")).toContainText(/colors?/, { timeout: 15_000 });

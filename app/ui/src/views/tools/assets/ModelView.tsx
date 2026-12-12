@@ -8,10 +8,10 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "rea
 import type { ElementRef } from "react";
 import * as THREE from "three";
 import { ROOT_ROTATION } from "../viewer/coords";
-import { type Animation, type ModelBundle } from "./assetsApi";
+import { modelTextureUrl, type Animation, type ModelBundle } from "./assetsApi";
 import { tr } from "../../../i18n";
 import { Stopped, useRevive } from "./context3d";
-import { canDraw, modelGeometry, modelMaterials, modelTextures, pose, raw } from "./modelMesh";
+import { canDraw, modelGeometry, modelMaterials, pose, raw, surfaceMap } from "./modelMesh";
 
 type Props = {
   item: { folder: string; path: string };
@@ -24,6 +24,15 @@ type Props = {
   /** remembers the angle and zoom under this name, for as long as the app is open (a view taken
    *  down and put back, another tab, another item) */
   camera?: string;
+  /** "firstperson": the game's own view-model camera (a v_ model as you hold it); else the orbit
+   *  camera that turns round the model */
+  view?: "orbit" | "firstperson";
+  /** frame the model as posed by `anim`'s first frame (Skin Studio's view models), not the
+   *  bundle's box (Weapon Studio plays animations in a frame that stays put) */
+  framePose?: boolean;
+  /** first person: held in the right hand like the game's default (cl_righthand 1 mirrors the
+   *  model, which is made left-handed); false shows it as made (cl_righthand 0) */
+  rightHand?: boolean;
   /** go round again at the end (default: the sequence's own loop flag); off, it plays once
    *  and holds the last frame */
   loop?: boolean;
@@ -75,9 +84,16 @@ export function ModelView(p: Props) {
     setTurned(false);
     setHome((n) => n + 1);
   };
+  // a posed model (an animation's frame) shows its surface elsewhere than the model's own pose, where
+  // stickers are placed: picks and the sticker's outline go through this
+  const map = useMemo(() => surfaceMap(p.bundle, p.anim), [p.bundle, p.anim]);
+  const bounds = useMemo(() => (p.framePose ? map.bounds() : p.bundle.bounds), [map, p.framePose, p.bundle]);
+  const outline = useMemo(() => p.outline?.map((c) => map.toShown(new THREE.Vector3(c[0], c[1], c[2])).toArray()) ?? null, [p.outline, map]);
   // (without 3D the view would take the whole page down)
   if (!canDraw()) return <p className="muted cs-preview-wait">{tr("assets:no3d")}</p>;
   if (revive.stopped) return <Stopped onRetry={revive.retry} />;
+  const fp = p.view === "firstperson";
+  const k = p.scale ?? 1;
   const st = p.sticker;
   const pick = p.pickRef;
   return (
@@ -133,14 +149,15 @@ export function ModelView(p: Props) {
       <ambientLight intensity={1.5} />
       <hemisphereLight args={[0xffffff, 0x9a9a90, 1.4]} />
       <directionalLight position={[0.6, 1, -0.8]} intensity={1.5} />
-      <Floor bundle={p.bundle} />
-      <group rotation={ROOT_ROTATION} scale={p.scale ?? 1}>
-        <ModelMesh {...p} />
-        {p.outline && <Outline corners={p.outline} />}
+      {fp ? null : <Floor bounds={bounds} />}
+      {/* (the game shows view models mirrored for its default right hand, cl_righthand 1) */}
+      <group rotation={ROOT_ROTATION} scale={fp && p.rightHand !== false ? [k, -k, k] : k}>
+        <ModelMesh {...p} map={map} />
+        {outline && <Outline corners={outline} />}
       </group>
-      <Fit bundle={p.bundle} scale={p.scale ?? 1} cam={cam} home={home} onTurn={onTurn} />
+      {fp ? <FirstPerson /> : <Fit bounds={bounds} scale={p.scale ?? 1} cam={cam} home={home} onTurn={onTurn} />}
     </Canvas>
-      {turned && (
+      {turned && !fp && (
         <button type="button" className="btn small v3d-home" onClick={reset}>
           {tr("assets:resetView")}
         </button>
@@ -152,8 +169,27 @@ export function ModelView(p: Props) {
 /** The view's turning controls, by the pick it belongs to (a sticker drag switches them off). */
 const controlsOf = new WeakMap<object, { enabled: boolean }>();
 
+/** The view's textures, per model texture: the one on show and the one loading to replace it. */
+type TextureSlot = { url: string; tex: THREE.Texture };
+type TextureSlots = { bundle: ModelBundle | null; shown: (TextureSlot | undefined)[]; pending: (TextureSlot | undefined)[] };
+function disposeSlots(s: TextureSlots) {
+  for (const x of [...s.shown, ...s.pending]) x?.tex.dispose();
+  s.bundle = null;
+  s.shown = [];
+  s.pending = [];
+}
+const loader = new THREE.TextureLoader();
+/** A model texture (GoldSrc's uvs: not flipped, repeating); `done` when it loaded or failed. */
+function loadTexture(url: string, done: () => void) {
+  const t = loader.load(url, done, undefined, done);
+  t.flipY = false;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
+}
+
 /** Sets `pickRef` to a function finding the model's surface under a point of the page. */
-function Picker({ pickRef, mesh }: { pickRef: MutableRefObject<Pick | null>; mesh: MutableRefObject<THREE.Mesh | null> }) {
+function Picker({ pickRef, mesh, map }: { pickRef: MutableRefObject<Pick | null>; mesh: MutableRefObject<THREE.Mesh | null>; map: SurfaceMap }) {
   const camera = useThree((s) => s.camera);
   const gl = useThree((s) => s.gl);
   const controls = useThree((s) => s.controls) as unknown as { enabled: boolean } | null;
@@ -170,17 +206,19 @@ function Picker({ pickRef, mesh }: { pickRef: MutableRefObject<Pick | null>; mes
       ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), camera);
       const hit = ray.intersectObject(m, false)[0];
       if (!hit || !hit.face) return null;
-      const p = m.worldToLocal(hit.point.clone());
-      const n = hit.face.normal.clone();
+      const shown = m.worldToLocal(hit.point.clone());
       // (towards the camera: a face seen from behind still takes the sticker on its front)
-      const cam = m.worldToLocal(camera.position.clone()).sub(p);
-      if (n.dot(cam) < 0) n.negate();
+      const cam = m.worldToLocal(camera.position.clone()).sub(shown);
+      const back = hit.face.normal.dot(cam) < 0;
+      // (where that is in the model's own pose, the same side out)
+      const { point: p, normal: n } = map.toModel(hit.face.a, hit.face.b, hit.face.c, shown);
+      if (back) n.negate();
       return { point: [p.x, p.y, p.z], normal: [n.x, n.y, n.z] };
     };
     return () => {
       pickRef.current = null;
     };
-  }, [camera, gl, mesh, pickRef]);
+  }, [camera, gl, mesh, pickRef, map]);
   return null;
 }
 
@@ -206,15 +244,45 @@ function Outline({ corners }: { corners: number[][] }) {
 }
 
 /** A faint grid under the model's feet (three's y is GoldSrc's z). */
-function Floor({ bundle }: { bundle: ModelBundle }) {
-  const [lo, hi] = bundle.bounds;
+function Floor({ bounds }: { bounds: ModelBundle["bounds"] }) {
+  const [lo, hi] = bounds;
   const size = Math.max(hi[0] - lo[0], hi[1] - lo[1], 32) * 3;
   return <gridHelper args={[size, 12, raw(0x6a7260), raw(0x4b5345)]} position={[(lo[0] + hi[0]) / 2, lo[2], -(lo[1] + hi[1]) / 2]} />;
 }
 
+/** The game's vertical field of view: GoldSrc's 90 degrees across a 4:3 screen. Half-Life's 2023
+ *  update keeps that height on wider screens and shows more at the sides, so the view model looks
+ *  the same size at any window shape; three's camera takes the vertical angle, so this is it. */
+export const VIEWMODEL_FOV_Y = (2 * Math.atan(Math.tan(Math.PI / 4) * 0.75) * 180) / Math.PI;
+
+/** How far under the eye the game puts the view model's origin. */
+const VIEWMODEL_DROP = 1;
+
+/** The game's view-model camera: a v_ model's origin is (1 unit under) the player's eye, looking
+ *  along its +x with +z up (no bob standing still), at the game's field of view. Nothing turns.
+ *  Checked against the game (1280×720, default settings, AK-47 idle): the outlines line up. */
+function FirstPerson() {
+  const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const invalidate = useThree((s) => s.invalidate);
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
+  useEffect(() => {
+    // (the game draws the view model 1 unit under the eye: HLSDK view.cpp's "view->origin[2] -= 1";
+    // GoldSrc's z is three's y, the root group turns z-up into y-up, and its +x is three's +x)
+    camera.position.set(0, VIEWMODEL_DROP, 0);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(1, VIEWMODEL_DROP, 0);
+    camera.fov = VIEWMODEL_FOV_Y;
+    camera.near = 0.5;
+    camera.far = 4000;
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [camera, aspect, invalidate]);
+  return null;
+}
+
 /** Frames the model: in front of it (GoldSrc models face +x), a little above, or from where the
  *  user turned the view to. */
-function Fit({ bundle, scale, cam, home, onTurn }: { bundle: ModelBundle; scale: number; cam: MutableRefObject<Cam>; home: number; onTurn: () => void }) {
+function Fit({ bounds, scale, cam, home, onTurn }: { bounds: ModelBundle["bounds"]; scale: number; cam: MutableRefObject<Cam>; home: number; onTurn: () => void }) {
   const fit = useRef({ c: new THREE.Vector3(), d: 1 });
   const dragging = useRef(false);
   const ref = useRef<ElementRef<typeof OrbitControls>>(null);
@@ -222,7 +290,7 @@ function Fit({ bundle, scale, cam, home, onTurn }: { bundle: ModelBundle; scale:
   const canvas = useThree((s) => s.gl.domElement);
   const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
   useEffect(() => {
-    const [lo, hi] = bundle.bounds.map((v) => v.map((x) => x * scale)) as typeof bundle.bounds;
+    const [lo, hi] = bounds.map((v) => v.map((x) => x * scale)) as typeof bounds;
     const c = new THREE.Vector3((lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2, -(lo[1] + hi[1]) / 2);
     // (the tall or long side fills most of the view, whatever its shape: a sphere round it left
     // long guns and standing players small)
@@ -233,12 +301,13 @@ function Fit({ bundle, scale, cam, home, onTurn }: { bundle: ModelBundle; scale:
     fit.current = { c, d };
     const target = cam.current.pan.clone().multiplyScalar(d).add(c);
     camera.position.copy(cam.current.dir).multiplyScalar(d).add(target);
+    (camera as THREE.PerspectiveCamera).fov = 45;
     camera.near = Math.max(0.1, d / 200);
     camera.far = d * 50;
     camera.updateProjectionMatrix();
     ref.current?.target.copy(target);
     ref.current?.update();
-  }, [bundle, camera, scale, home]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [bounds, camera, scale, home]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <OrbitControls
       ref={ref}
@@ -262,39 +331,66 @@ function Fit({ bundle, scale, cam, home, onTurn }: { bundle: ModelBundle; scale:
   );
 }
 
-function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart, textureUrls, pickRef }: Props) {
+type SurfaceMap = ReturnType<typeof surfaceMap>;
+
+function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart, textureUrls, pickRef, map }: Props & { map: SurfaceMap }) {
   const meshRef = useRef<THREE.Mesh | null>(null);
   const invalidate = useThree((s) => s.invalidate);
   // the vertex data we move when animating (copies; the bundle stays as it came)
   const geometry = useMemo(() => modelGeometry(bundle), [bundle]);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
-  // one texture per model texture, loaded once; the model shows once they're all in (not as a
-  // black shape first)
-  const [arrived, setArrived] = useState<{ of: unknown; n: number }>({ of: null, n: 0 });
+  // one texture per model texture, loaded once per picture: the model shows once they're all in
+  // (not as a black shape first). A new picture for a texture (Skin Studio's design changing) is
+  // loaded beside the one on show and swapped in when it's ready, so the model never blinks; a
+  // re-render with the same pictures (the app's status checks re-render every page) loads nothing.
+  // (by the item's path, not the object: callers pass a new one on every render)
+  const urls = useMemo(() => bundle.textures.map((_, i) => textureUrls?.[i] ?? modelTextureUrl(item, i)), [bundle, item.folder, item.path, textureUrls]); // eslint-disable-line react-hooks/exhaustive-deps
+  const slots = useRef<TextureSlots>({ bundle: null, shown: [], pending: [] });
+  const [shownGen, setShownGen] = useState(0);
+  useEffect(() => {
+    const s = slots.current;
+    if (s.bundle !== bundle) {
+      disposeSlots(s);
+      s.bundle = bundle;
+    }
+    urls.forEach((url, i) => {
+      if (s.shown[i]?.url === url || s.pending[i]?.url === url) return;
+      s.pending[i]?.tex.dispose();
+      const tex = loadTexture(url, () => {
+        // (a newer picture for this texture since: this one is dropped)
+        if (s.pending[i]?.tex !== tex) return;
+        s.shown[i]?.tex.dispose();
+        s.shown[i] = { url, tex };
+        s.pending[i] = undefined;
+        setShownGen((n) => n + 1);
+        invalidate();
+      });
+      s.pending[i] = { url, tex };
+    });
+  }, [bundle, urls, invalidate]);
+  useEffect(() => () => disposeSlots(slots.current), []);
   const textures = useMemo(() => {
-    const list = modelTextures(item, bundle, () => {
-      setArrived((a) => ({ of: list, n: a.of === list ? a.n + 1 : 1 }));
-      invalidate();
-    }, textureUrls);
-    return list;
-  }, [bundle, item, invalidate, textureUrls]);
-  const ready = textures.length === 0 || (arrived.of === textures && arrived.n >= textures.length);
-  useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
+    const s = slots.current;
+    return s.bundle === bundle ? bundle.textures.map((_, i) => s.shown[i]?.tex) : [];
+  }, [bundle, shownGen]); // eslint-disable-line react-hooks/exhaustive-deps
+  const ready = bundle.textures.length === 0 || (textures.length === bundle.textures.length && textures.every(Boolean));
 
   // a material per draw: its texture in this skin (sized to the texture skin 0 used, which
   // the uvs were divided by)
-  const materials = useMemo(() => modelMaterials(bundle, textures, skin, wire), [bundle, textures, skin, wire]);
+  const materials = useMemo(() => modelMaterials(bundle, textures as THREE.Texture[], skin, wire), [bundle, textures, skin, wire]);
   useEffect(() => () => materials.forEach((m) => m.dispose()), [materials]);
 
-  // only the chosen model of each body part is drawn
+  // only the chosen model of each body part is drawn (by the choice, not the array: callers
+  // pass a new one on every render)
+  const bodyKey = body.join(",");
   useEffect(() => {
     geometry.clearGroups();
     bundle.draws.forEach((d, i) => {
       if ((body[d.part] ?? 0) === d.model && d.count > 0) geometry.addGroup(d.start, d.count, i);
     });
     invalidate();
-  }, [geometry, bundle, body, invalidate]);
+  }, [geometry, bundle, bodyKey, invalidate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // animation: the bones' matrices for a frame, then every vertex moved with its bone
   const clock = useRef({ t: 0, frame: -1 });
@@ -354,7 +450,7 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
   return (
     <>
       <mesh ref={meshRef} geometry={geometry} material={materials} frustumCulled={false} visible={ready} />
-      {pickRef && <Picker pickRef={pickRef} mesh={meshRef} />}
+      {pickRef && <Picker pickRef={pickRef} mesh={meshRef} map={map} />}
       {shellMats && <mesh geometry={geometry} material={shellMats} frustumCulled={false} renderOrder={1} visible={ready} />}
     </>
   );

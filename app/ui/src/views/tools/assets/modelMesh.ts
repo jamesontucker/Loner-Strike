@@ -150,3 +150,63 @@ export function applyBones(g: THREE.BufferGeometry, b: ModelBundle, m: Float32Ar
 export function pose(g: THREE.BufferGeometry, b: ModelBundle, a: Animation, f: number) {
   if (b.bones.length) applyBones(g, b, boneMatrices(b, a, f));
 }
+
+/** Between a posed model's surface (what the view shows, an animation's frame) and the same surface
+ *  in the model's own pose (where Skin Studio's stickers are placed and baked: the bundle's
+ *  positions), by the triangle a point is on and where in it. */
+export function surfaceMap(b: ModelBundle, a: Animation | null, f = 0) {
+  const m = a && b.bones.length ? boneMatrices(b, a, f) : null;
+  const posed = (v: number, out: THREE.Vector3) => {
+    const k = v * 3;
+    if (!m) return out.set(b.positions[k], b.positions[k + 1], b.positions[k + 2]);
+    const o = Math.min(b.bone[v], b.bones.length - 1) * 12;
+    const x = b.local[k], y = b.local[k + 1], z = b.local[k + 2];
+    return out.set(m[o] * x + m[o + 1] * y + m[o + 2] * z + m[o + 3], m[o + 4] * x + m[o + 5] * y + m[o + 6] * z + m[o + 7], m[o + 8] * x + m[o + 9] * y + m[o + 10] * z + m[o + 11]);
+  };
+  const ref = (v: number, out: THREE.Vector3) => out.set(b.positions[v * 3], b.positions[v * 3 + 1], b.positions[v * 3 + 2]);
+  const [A, B, C, P, W, N] = [0, 0, 0, 0, 0, 0].map(() => new THREE.Vector3());
+  const tri = new THREE.Triangle();
+  /** a point on the triangle (vertices i, j, k) from one pose to the other, with that pose's normal */
+  const carry = (i: number, j: number, k: number, p: THREE.Vector3, from: typeof ref, to: typeof ref) => {
+    tri.set(from(i, A), from(j, B), from(k, C));
+    tri.getBarycoord(p, W);
+    tri.set(to(i, A), to(j, B), to(k, C));
+    const point = A.clone().multiplyScalar(W.x).addScaledVector(B, W.y).addScaledVector(C, W.z);
+    tri.getNormal(N);
+    return { point, normal: N.clone() };
+  };
+  return {
+    /** the shown model's box (the bundle's own when it isn't posed) */
+    bounds: (): ModelBundle["bounds"] => {
+      if (!m) return b.bounds;
+      const lo: [number, number, number] = [Infinity, Infinity, Infinity], hi: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+      for (let v = 0; v < b.bone.length; v++) {
+        posed(v, P);
+        lo[0] = Math.min(lo[0], P.x); lo[1] = Math.min(lo[1], P.y); lo[2] = Math.min(lo[2], P.z);
+        hi[0] = Math.max(hi[0], P.x); hi[1] = Math.max(hi[1], P.y); hi[2] = Math.max(hi[2], P.z);
+      }
+      return lo[0] <= hi[0] ? [lo, hi] : b.bounds;
+    },
+    /** a hit on the shown (posed) triangle as the same spot in the model's own pose */
+    toModel: (i: number, j: number, k: number, p: THREE.Vector3) => carry(i, j, k, p, posed, ref),
+    /** a point near the surface in the model's own pose (a sticker's corner) as shown */
+    toShown: (p: THREE.Vector3): THREE.Vector3 => {
+      if (!m) return p.clone();
+      // (the nearest triangle: a model has a few thousand)
+      let best = Infinity, bi = -1;
+      for (let t = 0; t + 2 < b.indices.length; t += 3) {
+        tri.set(ref(b.indices[t], A), ref(b.indices[t + 1], B), ref(b.indices[t + 2], C));
+        tri.closestPointToPoint(p, P);
+        const d = P.distanceToSquared(p);
+        if (d < best) (best = d), (bi = t);
+      }
+      if (bi < 0) return p.clone();
+      tri.set(ref(b.indices[bi], A), ref(b.indices[bi + 1], B), ref(b.indices[bi + 2], C));
+      tri.closestPointToPoint(p, P);
+      const off = p.clone().sub(P);
+      const { point } = carry(b.indices[bi], b.indices[bi + 1], b.indices[bi + 2], P, ref, posed);
+      // (the hair off the surface the outline sits at, kept)
+      return point.add(off);
+    },
+  };
+}

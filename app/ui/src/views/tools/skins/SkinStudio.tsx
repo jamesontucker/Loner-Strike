@@ -1,8 +1,8 @@
 // Skin Studio (2.0): new textures on a weapon's models, its attributes untouched. Pick a stock
 // or Weapon Studio weapon, then each of its models (first person, in hands, on the ground): its
 // textures with thumbnails, a live 3D preview of exactly what the game will draw (8-bit, the
-// app's quantizer), and the tools: a picture, hue / saturation / brightness, a tint ("Make it
-// pink"), fills by part (the model's UV pieces), export / import as PNG. Saved skins are applied
+// app's quantizer), and the tools: a picture, hue / saturation / brightness, a tint (any color,
+// or a quick one), fills by part (the model's UV pieces), export / import as PNG. Saved skins are applied
 // to your own game as client-side model files (tools/weaponskins.rs) and shared as .lsskin files.
 // 2.0: stickers (a picture, text or shape placed on the model in 3D and baked into the textures
 // under it: goldsrc/decal.rs), the player models and the first-person hands, and Send to a server.
@@ -10,6 +10,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { StudioPlayAction } from "../../../stores/studioPlay";
 import { giveInGame, liveStatus as weaponLive } from "../weapons/weaponsApi";
+import { getAnimation, type Animation, type ModelBundle } from "../assets/assetsApi";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useDirty, useNav } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
@@ -18,7 +19,7 @@ import { Loading } from "../common";
 import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
 import { gameLanguage, serverText, tr, type Vars } from "../../../i18n";
-import { decodeParts, fitPicture, isPlain, PINK, plainLook, render, type Look } from "./paint";
+import { decodeParts, fitPicture, isPlain, plainLook, render, START_COLOR, TINTS, type Look } from "./paint";
 import {
   applySkin, decals, deleteSkin, exportSkin, exportTexture, getSkin, importSkin, listSkins, modelTextures, quantize, revertSkin, saveSkin, sendSkin, skinBundle, skinServers, skinWeapons, spot,
   type DecalTexture, type SavedSkin, type SkinFile, type SkinLayer, type SkinTexture, type SkinWeapon,
@@ -42,8 +43,30 @@ const isHand = (n: string) => /glove|finger|hand|sleeve|wrist|view_skin/i.test(n
 /** per texture (path#index): its look, and what that look is as the game's 8-bit texture */
 type Edit = { look: Look; png?: string; colors?: number };
 
+/** A model's files only change when a skin is applied or reverted (those refresh them), so the
+ *  page never reads them again on its own: a new answer would set the 3D view up again. */
+const KEEP = { staleTime: Infinity, refetchOnWindowFocus: false } as const;
+const NO_BODY: number[] = [];
+
+/** The sequence a model stands in: its idle (view models: idle, idle1; players: idle1), else the first. */
+const idleSequence = (b: ModelBundle) => (b.sequences.length ? Math.max(0, b.sequences.findIndex((s) => /idle/i.test(s.name))) : -1);
+/** The idle's frames (the model's file in the game: its folder, else cstrike's, which Condition Zero
+ *  reads); only used when its bones are the model's (a downloaded model may have others). */
+async function idleAnim(path: string, game: string, b: ModelBundle, signal?: AbortSignal): Promise<Animation | null> {
+  const seq = idleSequence(b);
+  if (seq < 0) return null;
+  for (const folder of [...new Set([game, "cstrike"])]) {
+    const a = await getAnimation({ folder, path }, seq, signal).catch(() => null);
+    if (a) return a.bones === b.bones.length && a.frames > 0 ? a : null;
+  }
+  return null;
+}
+type View3d = "game" | "360";
+/** the preview's camera this session (In game for first-person models, else 360) */
+let lastView: View3d = "game";
+
 function useModel(path: string | undefined, current: boolean) {
-  return useQuery({ queryKey: ["skins", "model", path, current], queryFn: () => modelTextures(path!, current), enabled: !!path, staleTime: 60_000 });
+  return useQuery({ queryKey: ["skins", "model", path, current], queryFn: () => modelTextures(path!, current), enabled: !!path, ...KEEP });
 }
 
 export default function SkinStudio() {
@@ -57,12 +80,13 @@ export default function SkinStudio() {
   const [slot, setSlot] = useState<Slot>("v");
   const [current, setCurrent] = useState(false);
   const [edits, setEdits] = useState<Record<string, Edit>>({});
-  const [picked, setPicked] = useState(0);
+  // the picked texture (null: the model's first, a weapon's first that isn't the hands')
+  const [picked, setPicked] = useState<number | null>(null);
   const [name, setName] = useState("");
   const [skinId, setSkinId] = useState<string | undefined>();
   const [dither, setDither] = useState(true);
   const [fit, setFit] = useState<"stretch" | "cover">("stretch");
-  const [partColor, setPartColor] = useState(PINK);
+  const [partColor, setPartColor] = useState<string>(START_COLOR);
   const [partMode, setPartMode] = useState<"tint" | "paint">("tint");
   const [busy, setBusy] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
@@ -85,16 +109,27 @@ export default function SkinStudio() {
   const models = weapon?.models.filter((m) => m.exists) ?? [];
   const model = models.find((m) => m.slot === slot) ?? models[0];
   const info = useModel(model?.path, current);
-  const bundle = useQuery({ queryKey: ["skins", "bundle", model?.path, current], queryFn: ({ signal }) => skinBundle(model!.path, current, signal), enabled: !!model, staleTime: 60_000 });
+  const viewItem = useMemo(() => (model ? { folder: "", path: model.path } : null), [model?.path]); // eslint-disable-line react-hooks/exhaustive-deps
+  const bundle = useQuery({ queryKey: ["skins", "bundle", model?.path, current], queryFn: ({ signal }) => skinBundle(model!.path, current, signal), enabled: !!model, ...KEEP });
+  // a view model as you hold it in the game (its idle's first frame), not in the pose it was built
+  // in; player and world models keep theirs (a player's idle is only its legs' half)
+  const game = weapons.data?.game ?? "cstrike";
+  const idle = useQuery({ queryKey: ["skins", "idle", model?.path, current, game], queryFn: ({ signal }) => idleAnim(model!.path, game, bundle.data!, signal), enabled: model?.slot === "v" && !!bundle.data, retry: false, ...KEEP });
+  const pose = model?.slot === "v" && idle.data && bundle.data && idle.data.bones === bundle.data.bones.length ? idle.data : null;
+  // In game: the game's own first-person camera (view models); 360: turn round any model
+  const [view3d, setView3dState] = useState<View3d>(lastView);
+  const setView3d = (v: View3d) => setView3dState((lastView = v));
+  const firstPerson = model?.slot === "v" && view3d === "game";
   // (the hands skin changes only the hand textures)
   const textures = useMemo(() => (info.data?.textures ?? []).filter((t) => kind !== "hands" || isHand(t.name)), [info.data, kind]);
   const mine = (model && layers[model.path]) || NONE;
-  const tex: SkinTexture | undefined = textures[Math.min(picked, Math.max(0, textures.length - 1))];
+  const first = kind === "weapon" ? Math.max(0, textures.findIndex((t) => !isHand(t.name))) : 0;
+  const tex: SkinTexture | undefined = textures[Math.min(picked ?? first, Math.max(0, textures.length - 1))];
   const parts = useMemo(() => (tex ? decodeParts(tex.islands, tex.width * tex.height) : undefined), [tex]);
   const edit = tex && model ? edits[key(model.path, tex.index)] : undefined;
   const look = edit?.look ?? plainLook();
 
-  useEffect(() => (setPicked(0), setSel(-1)), [model?.path]);
+  useEffect(() => (setPicked(null), setSel(-1)), [model?.path]);
 
   // each changed look becomes the 8-bit texture (a moment after the last change)
   const pending = useRef(0);
@@ -240,11 +275,11 @@ export default function SkinStudio() {
     }
   };
   const addText = async () => {
-    const text = { text: "LONER", font: "stencil" as const, color: "#ffffff", outline: "#000000" };
+    const text = { text: tx("stickers.defaultText"), font: "stencil" as const, color: "#ffffff", outline: "#000000" };
     await addLayer(await textSticker(text), { kind: "text", text });
   };
   const addShape = async (shape: ShapeKey) => {
-    const s = { shape, color: PINK, color2: "#ffffff" };
+    const s = { shape, color: "#ffffff", color2: "#1d1d1f" };
     await addLayer(shapeSticker(s), { kind: "shape", shape: s, name: tx(`stickers.shape.${shape}`) });
   };
   const setText = async (i: number, text: NonNullable<SkinLayer["text"]>) => {
@@ -296,7 +331,7 @@ export default function SkinStudio() {
     setBusy("all");
     try {
       for (const m of models) {
-        const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current), staleTime: 60_000 });
+        const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current), ...KEEP });
         for (const t of mi.textures) {
           if (m.path === model.path && t.index === tex.index) continue;
           // (the player's hands and sleeves keep their look: only the gun changes)
@@ -325,7 +360,7 @@ export default function SkinStudio() {
     for (const m of weapon?.models ?? []) {
       const ml = layers[m.path] ?? [];
       if (!m.exists || (!Object.keys(edits).some((k) => k.startsWith(`${m.path}#`)) && ml.length === 0)) continue;
-      const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current), staleTime: 60_000 });
+      const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current), ...KEEP });
       const list = mi.textures.filter((t) => edits[key(m.path, t.index)]);
       if (!list.length && !ml.length) continue;
       const tex: SkinFile["models"][number]["textures"] = [];
@@ -345,6 +380,10 @@ export default function SkinStudio() {
   };
 
   /** Saves the skin (and puts it on the game's models: `andApply`); true when it's done. */
+  // what's in the game now changed (applied, reverted): "Start from what I have now" reads it
+  // again the next time it's opened (not under the open design)
+  const gameChanged = () => void qc.invalidateQueries({ predicate: (q) => q.queryKey[0] === "skins" && (q.queryKey[1] === "model" || q.queryKey[1] === "bundle") && q.queryKey[3] === true, refetchType: "none" });
+
   const save = async (andApply: boolean, busyAs: string = andApply ? "apply" : "save"): Promise<boolean> => {
     if (!name.trim()) return (toast(tx("nameIt"), true), false);
     setBusy(busyAs);
@@ -357,6 +396,7 @@ export default function SkinStudio() {
       setDirty(false);
       if (andApply) {
         const a = await applySkin(r.id);
+        gameChanged();
         if (a.error) return (toast(a.error, true), false);
         toast(a.skipped?.length ? tx("appliedSome", { skipped: a.skipped.join("; ") }) : tx("applied", { name: f.name }));
       } else toast(r.reapplied ? tx("savedReapplied", { name: f.name }) : tx("saved", { name: f.name }));
@@ -381,6 +421,7 @@ export default function SkinStudio() {
       setBusy("play");
       try {
         const a = await applySkin(skinId);
+        gameChanged();
         if (a.error) return toast(a.error, true);
       } catch (e) {
         return toast(errorText(e), true);
@@ -431,6 +472,21 @@ export default function SkinStudio() {
     setDirty(false);
   };
 
+  /** Another weapon or model: a skin is for one, so this starts a new skin for it (saving the
+   *  open one's id under another weapon would write over that skin). */
+  const pickWeapon = async (id: string) => {
+    if (id === weaponId) return;
+    if (dirty && !(await ask(tx("dropChanges"), { ok: tx("switchWeapon") }))) return;
+    setEdits({});
+    setLayers({});
+    setSel(-1);
+    setName("");
+    setSkinId(undefined);
+    setDirty(false);
+    setWeaponId(id);
+    setSlot(id.startsWith("player:") ? "m" : "v");
+  };
+
   const fresh = async () => {
     if (dirty && !(await ask(tx("dropChanges"), { ok: tx("startOver") }))) return;
     setEdits({});
@@ -448,6 +504,7 @@ export default function SkinStudio() {
       if (r.error) toast(r.error, true);
       else if (!r.cancelled && done) toast(done);
       void qc.invalidateQueries({ queryKey: ["skins", "list"] });
+      gameChanged();
     } finally {
       setBusy(null);
     }
@@ -493,7 +550,7 @@ export default function SkinStudio() {
             {skins.map((s) => (
               <li key={s.id} className={s.id === skinId ? "on" : ""}>
                 <button type="button" className="sks-saved-open" onClick={() => void open(s)} title={tx("openToEdit")}>
-                  {s.thumb && <img src={s.thumb} alt="" />}
+                  {s.thumb ? <img src={s.thumb} alt="" /> : <span className="sks-no-thumb" aria-hidden="true" />}
                   <span className="cs-item-name">
                     {s.name}
                     <span className="muted">{label(s.weapon)}</span>
@@ -535,7 +592,7 @@ export default function SkinStudio() {
           <div className="sks-pick">
             <label className="cs-ctl">
               <span>{tx("weapon")}</span>
-              <select value={weaponId} onChange={(e) => (setWeaponId(e.target.value), setSlot(e.target.value.startsWith("player:") ? "m" : "v"))} aria-label={tx("weapon")}>
+              <select value={weaponId} onChange={(e) => void pickWeapon(e.target.value)} aria-label={tx("weapon")}>
                 <optgroup label={tx("stockWeapons")}>
                   {stock.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}
                 </optgroup>
@@ -567,7 +624,14 @@ export default function SkinStudio() {
             <p className="muted">{tx("noModels")}</p>
           ) : (
             <>
-              <div className="sks-view">
+              {model.slot === "v" && (
+                <div className="row sks-viewpick">
+                  <Segmented label={tx("view.label")} values="game 360" labels={[tx("view.game"), tx("view.360")].join("|")} current={view3d} onPick={(v) => setView3d(v as View3d)} />
+                  <span className="muted small-note">{tx(firstPerson ? "view.gameNote" : "view.360Note")}</span>
+                </div>
+              )}
+              {model.slot !== "v" && <p className="muted small-note sks-viewpick">{tx("view.360Note")}</p>}
+              <div className={firstPerson ? "sks-view sks-fp" : "sks-view"}>
                 {bundle.isError ? (
                   <LoadError text={errorText(bundle.error, tx("couldntOpenModel"))} onRetry={() => bundle.refetch()} />
                 ) : !bundle.data || !info.data ? (
@@ -576,14 +640,16 @@ export default function SkinStudio() {
                   <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                     <PreviewBoundary reset={model.path}>
                       <ModelView
-                        item={{ folder: "", path: model.path }}
+                        item={viewItem!}
                         bundle={bundle.data}
                         skin={0}
-                        body={[]}
-                        anim={null}
+                        body={NO_BODY}
+                        anim={pose}
                         playing={false}
                         wire={false}
                         camera="skins"
+                        view={firstPerson ? "firstperson" : "orbit"}
+                        framePose
                         textureUrls={viewUrls}
                         pickRef={pickRef}
                         sticker={sel >= 0 && mine[sel] ? { drag: true, onMove: (h) => changeLayer(sel, { point: h.point, normal: h.normal }) } : undefined}
@@ -593,6 +659,7 @@ export default function SkinStudio() {
                     </PreviewBoundary>
                   </Suspense>
                 )}
+                {firstPerson && bundle.data && <span className="sks-crosshair" aria-hidden="true" />}
               </div>
               <p className="muted small-note">{tx("previewNote", { file: model.path })} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}</p>
               <div className="row sks-share">
@@ -652,7 +719,21 @@ export default function SkinStudio() {
 
               <fieldset className="sks-group">
                 <legend>{tx("color")}</legend>
-                <button type="button" className="btn sks-pink" onClick={() => setLook({ ...look, tint: { color: PINK, amount: 85 } })}>{tx("makePink")}</button>
+                <div className="row sks-swatches" role="group" aria-label={tx("quickColors")}>
+                  <span className="muted">{tx("quickColors")}</span>
+                  {TINTS.map(([k, c]) => (
+                    <button
+                      key={k}
+                      type="button"
+                      className="sks-swatch"
+                      style={{ background: c }}
+                      aria-label={tx(`quickColor.${k}`)}
+                      title={tx(`quickColor.${k}`)}
+                      aria-pressed={look.tint?.color === c && look.tint.amount > 0}
+                      onClick={() => setLook({ ...look, tint: { color: c, amount: look.tint?.amount || 85 } })}
+                    />
+                  ))}
+                </div>
                 {(["hue", "saturation", "brightness"] as const).map((k) => (
                   <label key={k} className="cs-ctl sks-slider">
                     <span>{tx(k)}</span>
@@ -663,11 +744,11 @@ export default function SkinStudio() {
                 <div className="row sks-tint">
                   <label className="cs-ctl">
                     <span>{tx("tint")}</span>
-                    <input type="color" value={look.tint?.color ?? PINK} onChange={(e) => setLook({ ...look, tint: { color: e.target.value, amount: look.tint?.amount ?? 70 } })} aria-label={tx("tintColor")} />
+                    <input type="color" value={look.tint?.color ?? START_COLOR} onChange={(e) => setLook({ ...look, tint: { color: e.target.value, amount: look.tint?.amount || 70 } })} aria-label={tx("tintColor")} />
                   </label>
                   <label className="cs-ctl sks-slider">
                     <span>{tx("tintAmount")}</span>
-                    <input type="range" min={0} max={100} value={look.tint?.amount ?? 0} onChange={(e) => setLook({ ...look, tint: { color: look.tint?.color ?? PINK, amount: Number(e.target.value) } })} />
+                    <input type="range" min={0} max={100} value={look.tint?.amount ?? 0} onChange={(e) => setLook({ ...look, tint: { color: look.tint?.color ?? START_COLOR, amount: Number(e.target.value) } })} />
                     <output>{look.tint?.amount ?? 0}</output>
                   </label>
                 </div>
@@ -740,7 +821,7 @@ export default function SkinStudio() {
                     <BusyButton className="btn" busy={busy === "revert"} disabled={!!busy} label={tx("revertWeapon", { weapon: weapon.label })} busyLabel={tx("busy.reverting")} onClick={() => void act("revert", () => revertSkin({ weapon: weapon.id }), revertedText(weapon.id))} />
                   )}
                 </div>
-                <p className="muted small-note">{tx("changedCount", { count: edited })} {tx("clientOnly")}</p>
+                <p className="muted small-note">{tx("changedCount", { count: edited - stickerCount })} {stickerCount > 0 && tx("stickersOn", { count: stickerCount })} {tx("clientOnly")}</p>
               </fieldset>
             </>
           ) : (

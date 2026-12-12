@@ -81,7 +81,7 @@ test("Skin Studio stickers: a pink AK with a sticker, saved, opened again, appli
   // the model in hands: pink, then a star sticker on its side
   await page.getByRole("radiogroup", { name: "Model" }).or(page.getByRole("group", { name: "Model" })).getByText("In hands").click();
   await expect(page.getByRole("listbox", { name: "Textures" }).getByRole("option").first()).toBeVisible();
-  await page.getByRole("button", { name: "Make it pink" }).click();
+  await page.getByRole("group", { name: "Quick tint" }).getByRole("button", { name: "Pink" }).click();
   const decalAsks: string[] = [];
   page.on("request", (r) => r.url().includes("/api/tools/skins/decals") && decalAsks.push(r.url()));
   await page.getByRole("combobox", { name: "Add shape…" }).selectOption("star");
@@ -200,7 +200,7 @@ test("Skin Studio player models: a CT with a logo on the vest", async ({ page })
 
   // pink gloves on every first-person weapon, merged with a weapon's own skin, then off again
   const HANDS = `Pink gloves ${Date.now() % 100000}`;
-  await page.getByRole("button", { name: "Make it pink" }).click();
+  await page.getByRole("group", { name: "Quick tint" }).getByRole("button", { name: "Pink" }).click();
   await page.waitForTimeout(800);
   await page.getByRole("textbox", { name: "Name" }).fill(HANDS);
   await page.getByRole("button", { name: "Save and apply" }).click();
