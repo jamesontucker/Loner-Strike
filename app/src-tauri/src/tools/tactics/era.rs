@@ -11,7 +11,8 @@
 /// The maps whose books are proven not to make bots worse (A/B: each side's book against plain bots, 120 rounds,
 /// tactics-research HANDOVER-playbook.md); only these go beside the maps. A map joins when its A/B passes.
 /// de_dust2: T 72% vs 54% plain, CT 52% vs 54% (2026-12-10/11), and the Quick play style A/Bs.
-pub const PROVEN: &[&str] = &["de_dust2"];
+/// de_inferno: T 61% vs 55% plain, CT 59% vs 55% (within noise, 119 rounds each; 2026-12-12)
+pub const PROVEN: &[&str] = &["de_dust2", "de_inferno"];
 
 /// (map, the book)
 pub const BOOKS: &[(&str, &str)] = &[
