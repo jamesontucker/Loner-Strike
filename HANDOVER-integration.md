@@ -142,7 +142,15 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   | fun fun_allinone 270 s | kills 32, **suicides 31** | kills 36, **suicides 1** (allinone hurt zones) |
   | scoutz scoutzknivez 240 s | kills 66, rounds 6 | kills 56, rounds 5, stuck 23 |
   Watch: HNS (stuck doubled, 0 kills) and BR (stuck +58%) on single runs; ls-modeplans' newer HNS no-fall 8aa217cf was not in that brain
-  (it is in cut10b now). Repeats on brain-cut10b: c10rep, after the ZE run (ord-c10c-rep.log).
+  (it is in cut10b now).
+  Repeats, cut9 vs **cut10b**, 2 more runs each (c10rep, F:\ls-dev\c10\ord-c10c-rep.log; HNS with the eff372785 hidenseek.amxx):
+  | | run 1 (cut10) | repeat 1 | repeat 2 |
+  |---|---|---|---|
+  | HNS hns_floppytown, stuck bot-s (old / new) | 313 / 658 | 243 / 966 | 471 / 855 |
+  | HNS stuck spots (old / new) | - | 20 / 42 | 27 / 48 |
+  | BR br_valley, stuck bot-s (old / new) | 701 / 1111 | 1428 / 895 | 667 / 873 |
+  **HNS: stuck 2-4x on the c10 brain every time, also with 8aa217cf** (kills 0-1 on both; suicides 2/0, 0/0) - for the HNS agent.
+  BR: noise (one repeat each way), no clear regression.
 - **ZE Jurassic, 10 rounds each (zec10, ze_jurassicpark4, 16 bots, gm_ze_debug 1): cut9 6 escapes / 4 zombie wins; cut10b 1 escape /
   9 zombie wins (7 "all humans infected", 2 time ran out). REGRESSION: c10's brain must not ship as it is.** cut10b also had frame
   stalls (max 4199 ms, 28 frames >100 ms vs 2) and rounds ran long (12950 bot-seconds vs 5433); humans died 22 vs 61 (fewer reach the
@@ -152,9 +160,28 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - Human polish (yard-human's LsHumanMode) is off in ZE by its own gate; ZE doesn't call LsSteer (dr-120's pathfind change).
   - Coordinator: ze-grad was already bisecting tac-doctrine for this gap and now also profiles the cut10b frame stalls (likely
     the real cause). Results of this two-brain bisect are written below as they come; the owning agent fixes, integration rebuilds.
+  - Bisect brains built (rgbis.log): brain-bis-cf2a3c76 8A6117507EC5, brain-bis-44598b8b F2A297777819 (checked by strings: only
+    44598b8b has dr-120's trace text; both have yard-human + doctrine). Bisect run started 00:13 (ls-c10bz, ord-bis.log).
   - Bisect queued (rgbis.cmd builds brain-bis-cf2a3c76 = cut9+modeplans+yard-human and brain-bis-44598b8b = +dr-120; ordbis.cmd
     runs zec10 with BR_OLD/BR_NEW, which ord.mjs now reads from the environment; backup ord.mjs.bak-c10c). Not yet split:
     9786bb28 allinone-ze (mapio hurt zones, LsSteer) and b40d2662 ls-practice.
+  - **Frame stalls found (ze-grad agent, 2026-12-11 ~23:50 PC): dr-120's deathrun edge-jump search, `LsDrLinkJump`, run
+    for ZE humans. Owner: the deathrun agent (dr-120).** ls_perf spike log on ze_jurassicpark4:
+    - cut10b (A5CAF1C64A1C) frames of 2.5-4.2 s, all in UpdatePathMovement -> LsDrPathTick; cut9's worst 118 ms.
+    - Profiling build (branch `ze-prof` = cut10 + ls_perf sections, not for merge): LsDrPathTick 4184 ms, GapJumpVec 4064,
+      GroundBelow 1655.
+    - The cause: LsDrPathTick calls LsDrLinkJump (cs_bot_ls_deathrun.cpp ~5113). The first time a path uses a gap link, it runs
+      the whole edge search (9 seeds x 2 passes x EdgeJumps, many jump simulations) inside one bot think. It's cached per link,
+      but each new link costs seconds.
+    - Why ZE: LsDrJumps() is true in ZE on navs whose repairs were indexed (`LsZeOn() && s_zeIndexed`).
+    - New since cut9: eada7d85 (+eefc1ebc, 6d2eb8d6).
+    - Confirmed: cut10b with `bot_ls_drtest 4096` (skips it) had 0 frames over 300 ms in the same minutes where the profiling
+      build had 28 (worst 4.5 s).
+    - Fix direction: precompute at nav load or spread under a frame budget, and decide whether ZE should run it at all.
+    - Running: 30 Jurassic rounds of cut10b + `bot_ls_drtest 4096` (F:\ls-ze q10), to show whether the escapes come back too.
+  - ze-grad's tac-doctrine / yard-human bisect (Jurassic, bot_ls_human 0, 20 rounds per arm; rounds with 3+ humans out):
+    cut9 45% +-11, +tac-doctrine 55% +-11, +yard-human 50% +-11, +both 35% +-11 (humans out per round 3.2 / 3.2 / 2.9 / 1.7,
+    +-0.4-0.6). Neither branch causes the cut10b drop; only the two together show a weak, about 2-SE dip.
 - **Install on hold (coordinator, 2026-12-11 evening): the user waits for the voice fix.** Two more pieces join c10 before the final
   rebuild: voicefix-120 (AI/voice warm-up, Career voices: common chat mapped to pack phrases and/or a new pack version, the "talk vs
   type" slider, per-bot mic habits; a new pack upload needs the user's OK, the coordinator handles it) and the HNS agent's last
