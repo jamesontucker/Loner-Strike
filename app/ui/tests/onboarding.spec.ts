@@ -1,0 +1,224 @@
+// 2.0 onboarding with every request faked (onboarding.config.ts): the first-run welcome and its
+// Skip for now, the chooser (what's always installed, the real mode picker, the AI features with
+// how well each runs here, the space check, Install), the download icon and its panel, and
+// Settings › Downloads & features.
+// LS_SHOTS=<folder>: also takes a picture of each screen, at each project's width.
+import { expect, test, type Page } from "@playwright/test";
+import { open, type Fake } from "./app-fakes";
+
+const GB = 1e9;
+const GIB = 1073741824;
+const CATALOG = [
+  { id: "mode-zombie", name: "Zombie Plague", kind: "mode", description: "Zombie Plague 4.3 - humans hold out against an infection", bots: "great" },
+  { id: "mode-gungame", name: "Gun Game", kind: "mode", description: "Climb through every weapon by getting kills", bots: "great" },
+  { id: "mode-war3", name: "Warcraft 3", kind: "mode", description: "Races, skills, items and ultimates; XP is saved", bots: "great" },
+  { id: "mode-hns", name: "Hide and Seek", kind: "mode", description: "Terrorists hide, CTs hunt them with knives", bots: "ok" },
+  { id: "addon-hook", name: "Grappling hook", kind: "addon", description: "Bind a key to +hook and swing around the map" },
+];
+const SCAN = { installs: [{ hl: "/fake/hl", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: false, components: [], foreign: false }, { id: "czero", name: "Condition Zero", installed: false, components: [], foreign: false }] }], catalog: CATALOG, native_mac: false };
+
+type Machine = "pc" | "laptop";
+/** What /api/features answers for a strong PC, or an old laptop with a small disk */
+export function features(m: Machine = "pc", o: { downloads?: object; free?: number } = {}) {
+  const pc = m === "pc";
+  return {
+    machine: { cores: pc ? 16 : 4, ram: (pc ? 32 : 8) * GIB, gpu: pc ? { name: "NVIDIA GeForce RTX 3070", vram: 8 * GIB, apple: false } : null },
+    auto_on: true,
+    space: { models: { free: o.free ?? (pc ? 412 * GB : 2.4 * GB), place: "C:" }, game: { free: pc ? 412 * GB : 2.4 * GB, place: "C:" } },
+    ai: {
+      enabled: false, supported: true, model: "loner-chatty-light-11", download: null,
+      choice: { current: pc ? "full" : "light", tiers: [
+        { tier: "light", model: "loner-chatty-light-11", name: "Loner-Strike Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
+        { tier: "full", model: "loner-chatty-full-12b", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
+      ] },
+    },
+    orders: { shown: true, current: "small", sizes: [{ size: "small", bytes: 397e6, downloaded: false, recommended: true, slow: false }, { size: "big", bytes: 1.282e9, downloaded: false, recommended: false, slow: !pc }], downloaded: false, local: false, size: 397e6, percent: null },
+    speech: { supported: true, installed: false, installing: false, progress: 0, error: null, on: false, choice: { size: pc ? "small" : "base", sizes: [{ size: "base", bytes: 148e6, downloaded: false, recommended: !pc, slow: false }, { size: "small", bytes: 190e6, downloaded: false, recommended: pc, slow: !pc }] } },
+    voices: {
+      on: true, built: true,
+      pack: { here: false, offered: true, voices: 245, bytes: 47e6, percent: null, error: null },
+      live: { on: false, downloaded: false, local: false, bytes: 2.334e9, percent: null, error: null, device: "auto", runsOn: null, state: "off", reason: null, ms: null, page: "", fit: pc ? "rec" : "slow", fit_why: pc ? "card" : "no-card" },
+    },
+    wanted: [],
+    downloads: o.downloads ?? { items: [], percent: null, all_paused: false, wanted: [] },
+  };
+}
+
+const DOWNLOADING = {
+  items: [
+    { id: "loner-chatty-full-12b.gguf", label: "Loner-Strike Conversation Full", got: 900e6, total: 1.323e9, percent: 68, wait: null },
+    { id: "ggml-small-q5_1.bin", label: "the speech model", got: 0, total: 190e6, percent: 0, wait: { kind: "paused" } },
+    { id: "qwen-talker-1.7b-customvoice-Q8_0.gguf", label: "the bot voice model", got: 0, total: 2.04e9, percent: 0, wait: { kind: "space", need: 3.1e9, free: 1.1e9, place: "C:" } },
+  ],
+  percent: 26, all_paused: false, wanted: ["ai:loner-chatty-full-12b", "speech", "live"],
+};
+
+/** What the rest of the Settings page needs answered */
+const SETTINGS_PAGE = { "/api/backup/auto": { on: true, dir: "", servers: [] }, "/api/app/prefs": { game_folders: [], auto_update: true, auto_backups: true } };
+
+/** First run: no game set up yet, so the app opens on setup. */
+async function firstRun(page: Page, o: Partial<Fake> & { feat?: object } = {}) {
+  const posts: [string, Record<string, unknown>][] = o.posts ?? [];
+  const r = await open(page, {
+    section: "play",
+    posts,
+    noCore: true,
+    ...o,
+    answers: {
+      "/api/setup/scan": SCAN,
+      "/api/setup/running": { running: false },
+      "/api/setup/job": { state: "idle", steps: [], progress: 0 },
+      "/api/features": o.feat ?? features(),
+      "/api/downloads": { items: [], percent: null, all_paused: false, wanted: [] },
+      "/api/setup/install": { ok: true, job: "j1" },
+      "/api/features/get": features(),
+      "/api/features/prefs": { ok: true },
+      ...(o.answers ?? {}),
+    },
+  });
+  return { ...r, posts };
+}
+
+async function shot(page: Page, name: string) {
+  if (!process.env.LS_SHOTS) return;
+  const w = page.viewportSize()!;
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: `${process.env.LS_SHOTS}/${name}-${w.width}.png`, fullPage: true });
+}
+const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+test("welcome keeps its words, and Skip for now is one click to the app", async ({ page }) => {
+  const { errors } = await firstRun(page);
+  await expect(page.getByRole("heading", { name: /^Loner-.?Strike$/, level: 1 })).toBeVisible();
+  await expect(page.getByText("Setup adds bots that play like people, 22 classic community modes, Last Stand and Battle Royale. This app also makes maps and game modes. Everything it changes is backed up and can be removed again.")).toBeVisible();
+  await expect(page.locator(".setup-pane").getByText(/\bnew\b/i)).toHaveCount(0);
+  expect(await fits(page)).toBe(true);
+  await shot(page, "onboarding-welcome");
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await expect(page.locator(".setup")).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("ls.setupLater"))).toBe("1");
+  expect(errors).toEqual([]);
+});
+
+test("the chooser: one Steam skips the game step; recommended for this computer, with sizes and tags", async ({ page }) => {
+  const { errors } = await firstRun(page);
+  await page.getByRole("button", { name: "Set it up" }).click();
+  await expect(page.getByRole("heading", { name: "Choose what you want" })).toBeVisible();
+  await expect(page.locator(".chooser .found")).toContainText("Found Counter-Strike 1.6 and Condition Zero in Steam");
+  await expect(page.locator(".chooser-hw")).toHaveText("This computer: 16 threads · 32 GB memory · NVIDIA GeForce RTX 3070 (8 GB)");
+  await expect(page.getByRole("button", { name: "Recommended for this computer" })).toHaveAttribute("aria-pressed", "true");
+  // AI Conversation: Full, recommended here; the speech model Small; live lines recommended (the card)
+  await expect(page.getByRole("radio", { name: /Full/ })).toBeChecked();
+  await expect(page.locator(".ch-tier.on").first()).toContainText("Recommended for this computer");
+  await expect(page.getByRole("checkbox", { name: "Live lines" })).toBeChecked();
+  await expect(page.locator(".ch-sub")).toContainText("Best with a graphics card");
+  // no "what this means", no hosting section, no "only the essentials hold up the app"
+  await expect(page.getByText("What this means")).toHaveCount(0);
+  await expect(page.getByText(/Hosting and studios/)).toHaveCount(0);
+  await expect(page.locator(".sum-total")).toContainText("4.3 GB");
+  expect(await fits(page)).toBe(true);
+  await shot(page, "onboarding-choose");
+  // Just play: no AI models
+  await page.getByRole("button", { name: "Just play" }).click();
+  await expect(page.getByRole("checkbox", { name: "AI Conversation" })).not.toBeChecked();
+  await expect(page.locator(".sum-total")).toContainText("47 MB");
+  expect(errors).toEqual([]);
+});
+
+test("Pick modes… opens the real mode picker", async ({ page }) => {
+  await firstRun(page);
+  await page.getByRole("button", { name: "Set it up" }).click();
+  await page.getByRole("button", { name: "Pick modes…" }).click();
+  const sheet = page.getByRole("dialog", { name: "Game modes and add-ons" });
+  await expect(sheet.getByRole("button", { name: "Everything (5)" })).toHaveAttribute("aria-pressed", "true");
+  await sheet.getByRole("button", { name: "Let me pick" }).click();
+  await sheet.locator(".pick", { hasText: "Warcraft 3" }).click();
+  await sheet.locator(".pick", { hasText: "Gun Game" }).click();
+  await expect(sheet).toContainText("2 of 5 selected");
+  await expect(sheet.locator(".pick", { hasText: "Hide and Seek" })).toContainText("Bots are so-so");
+  await shot(page, "onboarding-modes");
+  await sheet.getByRole("button", { name: "Done" }).click();
+  await expect(page.locator(".ch-card.ch-plain .ch-name")).toHaveText("2 of 5 picked");
+  await expect(page.getByRole("button", { name: "Pick", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("low on space: Install waits, and Untick the biggest makes it fit", async ({ page }) => {
+  await firstRun(page, { feat: features("laptop") });
+  await page.getByRole("button", { name: "Set it up" }).click();
+  await expect(page.locator(".chooser-hw")).toContainText("no graphics card it can use");
+  await expect(page.getByRole("checkbox", { name: "Live lines" })).not.toBeChecked();
+  await expect(page.locator(".ch-sub")).toContainText("Slow on this computer");
+  // (recommended here: Light 547 MB + Base 148 MB + the order model 397 MB + the pack 47 MB, 1.1 GB, and a spare GiB: 2.2 GB of 2.4)
+  await page.getByRole("checkbox", { name: "Live lines" }).check();
+  await expect(page.getByRole("alert")).toContainText("Not enough space.");
+  await expect(page.getByRole("button", { name: "Install" })).toBeDisabled();
+  await shot(page, "onboarding-low-space");
+  await page.getByRole("button", { name: "Uncheck the biggest to fit" }).click();
+  await expect(page.getByRole("checkbox", { name: "Live lines" })).not.toBeChecked();
+  await expect(page.getByRole("button", { name: "Install" })).toBeEnabled();
+});
+
+test("Install sets the game up and asks for the AI features picked", async ({ page }) => {
+  const { posts, errors } = await firstRun(page);
+  await page.getByRole("button", { name: "Set it up" }).click();
+  await page.getByRole("checkbox", { name: "Turn features on when they finish" }).uncheck();
+  await page.getByRole("button", { name: "Install" }).click();
+  await expect.poll(() => posts.map(([p]) => p)).toEqual(expect.arrayContaining(["/api/setup/install", "/api/features/prefs", "/api/features/get"]));
+  expect(posts.find(([p]) => p === "/api/setup/install")![1]).toMatchObject({ hl: "/fake/hl", games: ["cstrike", "czero"], components: CATALOG.map((c) => c.id) });
+  expect(posts.find(([p]) => p === "/api/features/prefs")![1]).toEqual({ auto_on: false });
+  expect(posts.find(([p]) => p === "/api/features/get")![1]).toEqual({ ai: "full", speech: "small", voices: true, live: true });
+  const order = posts.map(([p]) => p).filter((p) => p.startsWith("/api/setup/install") || p.startsWith("/api/features"));
+  expect(order[0]).toBe("/api/setup/install");
+  expect(errors).toEqual([]);
+});
+
+test("the download icon: progress, the panel, Pause, and why one waits", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  await open(page, { section: "play", posts, answers: { "/api/downloads": DOWNLOADING, "/api/downloads/pause": DOWNLOADING, "/api/features": features("pc", { downloads: DOWNLOADING }), ...SETTINGS_PAGE } });
+  const icon = page.getByRole("button", { name: /^Downloads: 3 going, 26%/ });
+  await expect(icon).toBeVisible();
+  await expect(icon.locator(".dl-badge")).toHaveText("3");
+  await icon.click();
+  const panel = page.getByRole("dialog", { name: "Downloads" });
+  await expect(panel).toContainText("Paused: low on space. This needs 3.1 GB free on C:, there's 1.1 GB.");
+  await expect(panel.locator(".dl-item").nth(0)).toContainText("68% of 1.3 GB");
+  await expect(panel.locator(".dl-item").nth(1)).toContainText("Paused");
+  await expect(panel.locator(".dl-item").nth(1).getByRole("button", { name: "Resume" })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, "onboarding-downloads");
+  await panel.locator(".dl-item").nth(0).getByRole("button", { name: "Pause" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/pause")?.[1]).toEqual({ id: "loner-chatty-full-12b.gguf" });
+  await panel.getByRole("button", { name: "Downloads & features" }).click();
+  await expect(page.locator("#settings-downloads")).toBeVisible();
+});
+
+test("no downloads, no icon", async ({ page }) => {
+  await open(page, { section: "play", answers: { "/api/downloads": { items: [], percent: null, all_paused: false, wanted: [] } } });
+  await expect(page.locator(".strip .dl-icon")).toHaveCount(0);
+});
+
+test("Settings › Downloads & features: each model, its size and how it runs here, Remove asks", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const f = features();
+  f.ai.choice.tiers[1].downloaded = true;
+  f.voices.pack.here = true;
+  const { errors } = await open(page, { section: "settings", posts, answers: { "/api/features": f, "/api/app/storage": { downloads: 312e6, pictures: 20e6, folder: "/fake" }, ...SETTINGS_PAGE } });
+  const sec = page.locator("#settings-downloads");
+  await page.waitForTimeout(1500);
+  expect(errors).toEqual([]);
+  await expect(sec.getByRole("heading", { name: "Downloads & features" })).toBeVisible();
+  await expect(sec).toContainText("This computer: 16 threads · 32 GB memory · NVIDIA GeForce RTX 3070 (8 GB)");
+  await expect(sec.locator(".dl-row").first()).toContainText("Downloaded");
+  await expect(sec.locator(".dl-row", { hasText: "Live lines voice model" })).toContainText("Recommended for this computer");
+  await expect(sec).toContainText("Mods and maps kept for reinstalling");
+  expect(await fits(page)).toBe(true);
+  await sec.scrollIntoViewIfNeeded();
+  await shot(page, "onboarding-settings");
+  await sec.locator(".dl-row").first().getByRole("button", { name: "Remove" }).click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toContainText(/Remove Loner-\S*Strike Conversation Full \(1\.3\sGB\) from this computer\?/);
+  await dialog.getByRole("button", { name: "Remove" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/smartchat/remove")?.[1]).toEqual({ id: "loner-chatty-full-12b" });
+  await sec.locator(".dl-row", { hasText: "Live lines voice model" }).getByRole("button", { name: /Download/ }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/features/get")?.[1]).toEqual({ live: true });
+});

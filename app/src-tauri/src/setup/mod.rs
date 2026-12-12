@@ -545,6 +545,17 @@ pub fn plan_install(install: Install, games: &[String], component_ids: &[String]
     Ok(InstallPlan { install, games, components: chosen, catalog, steps })
 }
 
+impl InstallPlan {
+    /// About how much room setup's files take where the game is (2.0 onboarding's space check):
+    /// the mods and Loner-Strike's own for each game, each mode or add-on picked, and the fun and
+    /// popular maps still to download (a download and what it unpacks to, about 25 MB a map).
+    pub fn need_bytes(&self) -> u64 {
+        const MB: u64 = 1024 * 1024;
+        let maps = self.steps.iter().filter(|s| s.id.ends_with("/core-funmaps")).map(|s| ((s.weight - 0.1) / FUNMAP_WEIGHT).round().max(0.0) as u64).sum::<u64>();
+        self.games.len() as u64 * 60 * MB + self.components.len() as u64 * 20 * MB + maps * 25 * MB
+    }
+}
+
 /// A map's share of the install's progress bar (a mode's step is 3, the plugins' 2).
 pub const FUNMAP_WEIGHT: f64 = 1.0;
 

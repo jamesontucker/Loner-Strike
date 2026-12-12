@@ -189,7 +189,7 @@ fn live_wanted() -> bool {
 }
 
 /// A graphics card the model can use (orders.rs's test: Vulkan's loader, or a Mac)
-fn card_here() -> bool {
+pub(crate) fn card_here() -> bool {
     if cfg!(target_os = "macos") {
         return true;
     }
@@ -441,7 +441,7 @@ fn last_log_line() -> Option<String> {
 
 /// Downloads the pack (in the background) when bot voices are on and it isn't here: once an hour at
 /// most after one that failed
-fn fetch_pack_in_background() {
+pub(crate) fn fetch_pack_in_background() {
     if !with_run(|r| r.downloads.insert("pack", 0).is_none()) {
         return;
     }
@@ -464,7 +464,9 @@ fn fetch_pack_in_background() {
 }
 
 /// Downloads the model's two files (in the background), then live lines can start
-fn fetch_model() {
+pub(crate) fn fetch_model() {
+    // (kept until it's here: started again while the app is open if it doesn't finish, downloads.rs)
+    crate::downloads::want("live", &[]);
     if !with_run(|r| {
         let fresh = r.downloads.insert("model", 0).is_none();
         if fresh {
@@ -491,6 +493,9 @@ fn fetch_model() {
             }
             before += f.bytes;
         }
+        if result.is_ok() {
+            crate::downloads::done("live");
+        }
         with_run(|r| {
             r.downloads.remove("model");
             r.failed = None;
@@ -504,6 +509,7 @@ fn fetch_model() {
 /// Live lines off, ls-tts stopped (Windows can't delete a file in use), then the files deleted.
 /// A download still going is waited for (up to a minute), so it can't put its file back after.
 fn remove_model() -> Result<(), String> {
+    crate::downloads::done("live");
     edit_settings(|s| {
         s.bot_voices_live = false;
         s.bot_voices_ms.clear();
@@ -566,7 +572,7 @@ pub fn shutdown(st: &Shared) {
 // ---- the AI & voice tab -------------------------------------------------------------------
 
 /// The Bot voices block: the pack, live lines and where they run
-fn status() -> Value {
+pub(crate) fn status() -> Value {
     let s = load_settings();
     let (downloads, errors, runs_on, failed, running, measuring, paused) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring, r.paused.values().copied().reduce(f32::max)));
     let pct = |what: &str, total: u64| downloads.get(what).map(|n| if total > 0 { (n * 100 / total).min(100) } else { 0 });

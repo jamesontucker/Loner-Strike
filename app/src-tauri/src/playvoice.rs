@@ -260,6 +260,19 @@ pub fn sync_userconfig(dir: &Path) -> Result<Vec<String>, String> {
     Ok(lines)
 }
 
+/// The speech model came down after it was picked in setup's chooser (features.rs): Play voice on,
+/// as push to talk on the game's own voice key, unless it's been set already. The chooser's card
+/// said what it does with the microphone; the key's lines go in the next time Play starts the game
+/// (`before_play`) or the game hosts (`tick`).
+pub(crate) fn turn_on_after_download() {
+    edit(|p| {
+        if p.mode.is_empty() || p.mode == "off" {
+            p.mode = "ptt".into();
+            p.asked = true;
+        }
+    });
+}
+
 /// Before Play starts the game: the key's lines in place for this start.
 pub fn before_play(dir: &Path) {
     if let Err(e) = sync_userconfig(dir) {

@@ -2,9 +2,8 @@
 //! sha256), unpacking the server, and running it on 127.0.0.1 with a random free port.
 
 use super::catalog::{self, Model};
-use sha2::{Digest, Sha256};
 use std::collections::VecDeque;
-use std::io::{BufRead, Read, Write};
+use std::io::{BufRead, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Stdio};
 use std::sync::{Arc, Mutex};
@@ -68,58 +67,10 @@ pub fn tidy_old() {
     }
 }
 
-/// Downloads url to dest, checking sha256 as it goes. `progress(bytes so far)`.
+/// Downloads url to dest, checking sha256 as it goes. `progress(bytes so far)`. Resumable,
+/// pausable and held while the disk is short (downloads.rs): every model download goes through here.
 pub fn download(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u64)) -> Result<(), String> {
-    if let Some(d) = dest.parent() {
-        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntMakeFolderWhy", "Couldn't make the folder for {{what}} ({{reason}}).").arg("what", &what).arg("reason", &e).en())?;
-    }
-    let part = dest.with_extension("part");
-    let fail = |e: String| format!("Couldn't download {what} ({e}). Check your internet connection and try again.");
-    let mut resp = crate::sys::http()
-        .get(url)
-        .header("User-Agent", "Loner-Strike/0.1")
-        .timeout(Duration::from_secs(4 * 3600))
-        .send()
-        .map_err(|e| fail(if e.is_connect() { "couldn't connect".into() } else { e.to_string() }))?;
-    if !resp.status().is_success() {
-        return Err(fail(format!("the server answered {}", resp.status())));
-    }
-    let mut out = std::fs::File::create(&part).map_err(|e| fail(e.to_string()))?;
-    let mut h = Sha256::new();
-    let mut got = 0u64;
-    let mut buf = vec![0u8; 512 * 1024];
-    let result = loop {
-        let n = match resp.read(&mut buf) {
-            Ok(0) => break Ok(()),
-            Ok(n) => n,
-            Err(e) => break Err(fail(e.to_string())),
-        };
-        got += n as u64;
-        if got > 5 * 1024 * 1024 * 1024 {
-            break Err(fail("it's far bigger than expected".into()));
-        }
-        h.update(&buf[..n]);
-        if let Err(e) = out.write_all(&buf[..n]) {
-            break Err(fail(format!("couldn't save it: {e}. Is the disk full?")));
-        }
-        progress(got);
-    };
-    drop(out);
-    let hex: String = h.finalize().iter().map(|b| format!("{b:02x}")).collect();
-    let result = result.and_then(|_| {
-        if hex.eq_ignore_ascii_case(sha) {
-            Ok(())
-        } else {
-            Err(crate::i18n::Msg::new("smartchat.runtime.downloadIsntFileLoner", "The download of {{what}} isn't the file Loner-Strike expects (it changed upstream), so it wasn't kept.").arg("what", &what).en())
-        }
-    });
-    match result {
-        Ok(()) => std::fs::rename(&part, dest).map_err(|e| fail(e.to_string())),
-        Err(e) => {
-            let _ = std::fs::remove_file(&part);
-            Err(e)
-        }
-    }
+    crate::downloads::fetch(url, sha, dest, what, progress)
 }
 
 /// Downloads and unpacks llama-server for this computer, if it isn't there yet.

@@ -180,9 +180,22 @@ pub fn extra_bytes() -> u64 {
 }
 
 fn fetch(s: &Size, progress: &dyn Fn(u64)) {
-    if let Err(e) = crate::smartchat::runtime::download(s.url, s.sha, &s.path(), "the order model", progress) {
-        eprintln!("order model: {e}");
+    // (kept until it's here: started again while the app is open if it doesn't finish, downloads.rs)
+    crate::downloads::want("orders", &[]);
+    match crate::smartchat::runtime::download(s.url, s.sha, &s.path(), "the order model", progress) {
+        Ok(()) => crate::downloads::done("orders"),
+        Err(e) => eprintln!("order model: {e}"),
     }
+}
+
+/// Started again from the wanted list (downloads.rs): the size for this computer, in the background.
+pub(crate) fn resume_download() -> bool {
+    let p = picked();
+    if !p.offered() || here() {
+        return false;
+    }
+    download(p);
+    true
 }
 
 /// Downloads it with voice commands or AI Conversation. Those work without it: a failure is only logged.
@@ -200,6 +213,7 @@ pub fn drop_if_unused() {
 }
 
 fn remove() {
+    crate::downloads::done("orders");
     // (stopped first: Windows can't delete a file in use)
     if let Some(x) = with_run(|r| r.run.take()) {
         crate::sys::stop_child(x.child, Duration::from_secs(2));
@@ -479,7 +493,7 @@ pub fn shutdown(st: &Shared) {
 
 /// One line in the folded model section, and the one question for someone who had voice commands
 /// or AI Conversation before it came with them.
-fn status() -> Value {
+pub(crate) fn status() -> Value {
     let (p, here) = (picked(), here());
     let shown = in_use().unwrap_or(p);
     let going = with_run(|r| r.download);

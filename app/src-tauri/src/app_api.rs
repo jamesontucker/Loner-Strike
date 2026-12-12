@@ -91,6 +91,13 @@ pub struct Settings {
     /// the port AI agents connect to (None: 8029)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mcp_port: Option<u16>,
+    /// downloads a feature wants and that aren't here yet (downloads.rs): started again while the
+    /// app is open until they are
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub downloads_wanted: Vec<crate::downloads::Wanted>,
+    /// features picked in setup's chooser stay off when their download finishes (default: on)
+    #[serde(default)]
+    pub features_stay_off: bool,
     /// Play voice: voice commands to the bots from the host's microphone (playvoice.rs)
     #[serde(default)]
     pub play_voice: crate::playvoice::Prefs,
