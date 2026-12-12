@@ -351,6 +351,15 @@ async fn local_coop_real() {
     let servers = PathBuf::from(env("LS_SERVERS_DIR"));
     let g = crate::game::Game::new(&hl, "cstrike");
     let st = state(&g);
+    // the game copy as one of this app's game folders (Settings' "add a game folder": a game outside
+    // Steam), so servers::client knows it as the computer's game, as Steam's would be
+    let dir = hl.display().to_string();
+    crate::app_api::edit_settings(|s| {
+        if !s.game_folders.contains(&dir) {
+            s.game_folders.push(dir.clone());
+        }
+    });
+    assert!(crate::servers::client(&st).is_some(), "the game copy is this computer's game");
     // the hidden server's source: a server copy registered in this test's own app folder
     let kind = if cfg!(windows) { "windows" } else { "linux" };
     std::fs::write(crate::sys::app_dir().join("servers.json"), json!([{"id": "coopsrc", "name": "co-op source", "game": "cstrike", "port": 27999, "dir": src, "kind": kind, "ready": true}]).to_string()).unwrap();
