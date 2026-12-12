@@ -5963,12 +5963,13 @@ hnsseek_route(plr, bool:bChase = false)
 		g_iHsClimbRound[plr] = g_PlRoundNo;
 		g_bHsNoClimb[plr] = random_num(1, 100) > get_pcvar_num(hns_bot_climb_chase);
 	}
-	// (the plan's stops, and the spots round them, up ladders; a chase off its plan as any other seeker's. Once its
-	// plan has had it climb, down ladders only for the rest of the round (gm_botnav BN_LADDOWN, 8): left up on a roof
-	// with no ladders in its routes, its only way down was the drop - 15 fell to their death in 34 rounds of a
-	// seekers' plan on hns_2k12; with ladders both ways all round, plan seekers won 83-85%. Every other seeker
-	// that doesn't climb this round down ladders only too took the hiders' plan's gain on floppytown away - 65%
-	// against 50% - so those keep to routes with no ladders, as they were)
+	// (a seeker on its side's plan draws the climb as any other: the plan says where to go, not that every seeker
+	// goes up - with plan seekers always climbing to their stops, a seekers' plan won 73-74% against 34-48% without.
+	// One that doesn't climb goes to its plan's stops down ladders only, never up (gm_botnav BN_LADDOWN, 8); a stop up
+	// on a roof is given up "no way" by it. And having been on a plan, down ladders only for the rest of the round:
+	// left up somewhere with no ladders in its routes, its only way down was the drop - 15 fell to their death in 34
+	// rounds of a seekers' plan on hns_2k12. Seekers off a plan that don't climb keep to routes with no ladders: down
+	// ladders for all of them took the hiders' plan's gain on floppytown away, 65% against 50%)
 	if( !g_bHsNoClimb[plr] )
 	{
 		return HS_ROUTE;
@@ -5976,7 +5977,6 @@ hnsseek_route(plr, bool:bChase = false)
 	if( !bChase && g_PlRound[plr] == g_PlRoundNo && g_PlAt[plr] < g_PlN[plr] )
 	{
 		g_iHsUpRound[plr] = g_PlRoundNo;
-		return HS_ROUTE;
 	}
 	return (g_iHsUpRound[plr] == g_PlRoundNo) ? (HS_ROUTE | 8) : 0;
 }
@@ -6143,8 +6143,18 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 				g_PlAt[plr]++;
 				return g_PlAt[plr] < g_PlN[plr];
 			}
+			// (a stop up off its level that it can't walk to, and it isn't one that climbs this round: the next one at
+			// once, not three tries standing under it)
+			new flags = hnsseek_route(plr);
+			if( !(flags == HS_ROUTE) && fTo[2] - fMe[2] > 100.0 && !botnav_route(fMe, fTo, g_fHbRoute, 1) )
+			{
+				log_message("HNS_PLAN skip bot=%d stop=%d why=noclimb off=%.0f dz=%.0f", plr, at, fDist, fTo[2] - fMe[2]);
+				g_HsTries[plr] = 0;
+				g_PlAt[plr]++;
+				return g_PlAt[plr] < g_PlN[plr];
+			}
 			g_HsTarget[plr] = -3;
-			botnav_path_to(plr, fTo, HS_ROUTE);
+			botnav_path_to(plr, fTo, flags);
 			hnsbot_moving(plr);
 		}
 		return true;
