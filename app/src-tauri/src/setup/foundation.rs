@@ -60,18 +60,13 @@ pub const REUNION: Pinned = Pinned {
 pub const METAMOD_DLL: &str = crate::gamebin::METAMOD_LIBLIST;
 
 /// The Linux builds of the same versions (the native Linux game, and Linux servers: remote.rs).
-/// The game's Metamod is the Ubuntu 18.04 build (needs glibc 2.4): Steam runs the game in its
-/// own runtime, where the Ubuntu 24.04 build (needs glibc 2.38) fails to load on any system
-/// older than that (Ubuntu 22.04, Mint 21: "version `GLIBC_2.38' not found").
+/// Metamod is the Ubuntu 18.04 build (needs glibc 2.4) for both: the Ubuntu 24.04 build needs
+/// glibc 2.38, so it fails to load on any system older than that ("version `GLIBC_2.38' not
+/// found"): under Steam's runtime for the game, and on a server machine with Ubuntu 22.04 or
+/// Debian 12, where the server then never started (1.0.0 to 1.1.0 put that build on servers).
 pub const METAMOD_LINUX: Pinned = Pinned {
     url: "https://github.com/Bots-United/metamod-p/releases/download/v1.21p109/metamod-p-v1.21p109-linux_ubuntu1804.tar.xz",
     sha256: "3b77d804cd5687ee18a8535ec02d085e42c9d0da1c12a0683c6aeb25e88d3e1e",
-    what: "Metamod-P",
-};
-/// Linux servers (remote.rs) keep the build they've always had
-pub const METAMOD_LINUX_SERVER: Pinned = Pinned {
-    url: "https://github.com/Bots-United/metamod-p/releases/download/v1.21p109/metamod-p-v1.21p109-linux_ubuntu2404.tar.xz",
-    sha256: "bea62478a9d50023820188bda3893c720e7e7b1b01570292c747c5ef71829365",
     what: "Metamod-P",
 };
 pub const AMXX_BASE_LINUX: Pinned = Pinned {
@@ -489,6 +484,44 @@ mod tests {
         // Valve's was backed up, and is what an uninstall puts back
         assert!(rec.ours("dlls/mp.dll"));
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Linux servers get the same Metamod as the Linux game: the build that loads on glibc older
+    /// than 2.38 (1.0.0 to 1.1.0 put the Ubuntu 24.04 build on servers, and a server on Ubuntu
+    /// 22.04 or Debian 12 never started: "Couldn't get DLL API from ... metamod.so")
+    #[test]
+    fn linux_servers_get_the_older_glibc_metamod() {
+        let env: std::collections::HashMap<_, _> = crate::remote::FOUNDATION_ENV.iter().copied().collect();
+        assert_eq!((env["MM_URL"], env["MM_SHA"]), (METAMOD_LINUX.url, METAMOD_LINUX.sha256));
+        assert!(METAMOD_LINUX.url.ends_with("linux_ubuntu1804.tar.xz"), "{}", METAMOD_LINUX.url);
+        // and setup says so on a machine older than what the server is made for
+        assert!(crate::remote::SETUP_SH.contains("getconf GNU_LIBC_VERSION") && crate::remote::SETUP_SH.contains("Ubuntu 22.04, Debian 12 or newer"));
+    }
+
+    /// The newest glibc symbol version an ELF file asks for ("GLIBC_2.38" → (2, 38))
+    fn newest_glibc(elf: &[u8]) -> (u32, u32) {
+        let mut best = (0, 0);
+        for (i, _) in elf.windows(8).enumerate().filter(|(_, w)| *w == b"GLIBC_2.") {
+            let tail: String = elf[i + 8..].iter().take(6).take_while(|b| b.is_ascii_digit()).map(|b| *b as char).collect();
+            if let Ok(minor) = tail.parse::<u32>() {
+                best = best.max((2, minor));
+            }
+        }
+        best
+    }
+
+    /// The pinned Linux Metamod itself (the mirror first, the SHA-256 checked) needs no glibc newer
+    /// than Ubuntu 22.04's 2.35, the oldest a Linux server is set up on. Network:
+    /// `cargo test -- --ignored pinned_linux_metamod`.
+    #[test]
+    #[ignore]
+    fn pinned_linux_metamod_loads_on_ubuntu_22_04() {
+        assert_eq!(newest_glibc(b"x\0GLIBC_2.4\0GLIBC_2.38\0GLIBC_2.3.4\0"), (2, 38));
+        let file = crate::setup::fetch::download(METAMOD_LINUX.url, Some(METAMOD_LINUX.sha256), METAMOD_LINUX.what, &crate::setup::Quiet).unwrap();
+        let tmp = crate::setup::TempDir::new().unwrap();
+        crate::setup::fetch::unpack(&file, &tmp.0).unwrap();
+        let so = std::fs::read(tmp.0.join("addons/metamod/dlls/metamod.so")).unwrap();
+        assert!(newest_glibc(&so) <= (2, 35), "metamod.so needs glibc {:?}", newest_glibc(&so));
     }
 
     /// The pinned ReHLDS through the app's own download path (the mirror first, the SHA-256

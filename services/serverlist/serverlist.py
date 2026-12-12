@@ -29,6 +29,8 @@ SPLIT = b"\xfe\xff\xff\xff"
 INFO = HEADER + b"TSource Engine Query\x00"
 RULES = HEADER + b"V"
 PLAYERS = HEADER + b"U"
+# the engine's own ping (A2A_PING), answered "j"
+PING = HEADER + b"i"
 # how often every listed server is asked again
 POLL_SECS = 120
 # shown while it answered this recently
@@ -207,6 +209,22 @@ def ask(address, request, parse, timeout=2.0):
     return None
 
 
+def ping(address, timeout=2.0):
+    """Whether a server answers the engine's own ping. Before Loner-Strike's ReHLDS ls11, a server
+    off Steam's list (started with -nomaster: the app's unlisted servers) answered that and no
+    A2S query, so it can't be listed until its server files are updated."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.settimeout(timeout)
+    try:
+        s.connect(address)
+        s.send(PING)
+        return s.recv(64)[:5] == HEADER + b"j"
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
 # ---- addresses ----------------------------------------------------------------------------
 
 def clean_address(text):
@@ -368,7 +386,7 @@ class RateLimit:
             return True
 
 
-def make_handler(registry, limit, asker=check_at, community=None):
+def make_handler(registry, limit, asker=check_at, community=None, pinger=ping):
     class Handler(BaseHTTPRequestHandler):
         server_version = "list"
         sys_version = ""
@@ -457,6 +475,8 @@ def make_handler(registry, limit, asker=check_at, community=None):
             # (the address that answered comes back with the answer: one lookup)
             info, rules, ip = (tuple(asker(listed)) + (None,))[:3]
             if not info:
+                if pinger(found[1]):
+                    return self._send(200, {"ok": False, "error": "The server is up but doesn't answer server queries. Update its server files in Loner-Strike (the server's Maintenance), then try again."})
                 return self._send(200, {"ok": False, "error": "The server didn't answer from the internet. Check it's running and its port is open."})
             if rules is None:
                 return self._send(200, {"ok": False, "error": "The server answered but wouldn't say its settings. Try again in a minute."})
