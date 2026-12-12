@@ -424,7 +424,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   only: the ledge guard refused walls, held roof-ladder descents, disagreed with the path on 40+ drops, read ladder feet as drops;
   HNS agent: stuck 117 -> 51 a run, kills 12, seeker falls 0.17 a round, seekers 45% on 2k12 / 58% floppytown with the books; it
   says there was no real cut9 -> cut10 HNS regression, noise), merged clean. **Windows brain-cut10h.dll 818497F11600** (rgn10h.cmd);
-  Linux 5.30.0.814-ls120c10h building. install-c10.ps1 carries brain-cut10h (-Check: ready). zz-upd's hns.cfg replaced by the
+  **Linux cs.so 95d52a11bfb9** (5.30.0.814-ls120c10h, make rc 0, no errors). install-c10.ps1 carries brain-cut10h (-Check: ready).
+  **Quit check on it: Windows 3/3 exit 0x00000000, no crash events (quit10h.log); Linux 3/3 exit 0, no kernel segfault lines.** zz-upd's hns.cfg replaced by the
   shipped one (had no hns_bot_climb_chase / hns_bot_stealth_lit; old one F:\ls-dev\c10\hns.cfg.zz-upd.bak). Queued after the ZE
   run: ordbr.cmd -> mbbr (BR squads book) + hnsfin (cut9 vs cut10h, floppytown + 2k12, x2) -> ord-mbbr.log. Quit check on cut10h:
   quit10h.log.
