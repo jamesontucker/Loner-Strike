@@ -1371,7 +1371,7 @@ def seg(x0, y0, x1, y1, along, a, b, z0, z1, tex):
 
 def building(x0, y0, x1, y1, z, floors=1, fh=160, wt=16, tex="OUT_WALL1A", inner=None, roof=None,
              doors=(), windows=True, roof_access=False, floor_tex="CSTRIKE_FJ2DOCK", light=True, updoors=(),
-             roof_gaps=(), stairs_east=False):
+             roof_gaps=(), stairs_east=False, step_run=22):
     """updoors: [(floor, side, centre, width)] doorways on upper floors (to bridges); roof_gaps:
     [(side, centre, width)] openings in the roof's parapet (to bridges, ladders, or a drop of at most
     176 to the ground); stairs_east: the first flight along the east wall instead of the west"""
@@ -1379,13 +1379,13 @@ def building(x0, y0, x1, y1, z, floors=1, fh=160, wt=16, tex="OUT_WALL1A", inner
     group("bld:%d,%d" % (x0, y0))
     roof = roof or ("OUT_ROOF2B", "OUT_ROOF3B", "OUT_ROOF1B")[(int(x0) // 64 + int(y0) // 64) % 3]
     top = _building(x0, y0, x1, y1, z, floors, fh, wt, tex, inner, roof, doors, windows, roof_access, floor_tex, light,
-                    updoors, roof_gaps, stairs_east)
+                    updoors, roof_gaps, stairs_east, step_run)
     group(keep)
     return top
 
 
 def _building(x0, y0, x1, y1, z, floors, fh, wt, tex, inner, roof, doors, windows, roof_access, floor_tex, light,
-              updoors, roof_gaps, stairs_east=False):
+              updoors, roof_gaps, stairs_east=False, step_run=22):
     """a box building: doors [(side, offset from the side's middle)] 128 wide; floors joined by
     stairs along the west wall rising north; roof_access puts stairs from the top floor onto
     the roof (parapet 40)"""
@@ -1415,7 +1415,7 @@ def _building(x0, y0, x1, y1, z, floors, fh, wt, tex, inner, roof, doors, window
         wall(x1 - wt, y0 + wt, x1, y1 - wt, fz, fz1, tex, op["e"], "y")
     # floors / roof with a stair hole over each flight; flights switch back: from the ground
     # floor along the west wall rising north, the next along the east wall rising south, ...
-    run = int(fh / 16) * 22
+    run = int(fh / 16) * step_run      # (br_port: step_run, steeper for the ship's deck house: room at the flights' ends)
     sy0 = y0 + wt + 64
     sy1 = sy0 + run
     levels = floors if roof_access else floors - 1
@@ -1851,7 +1851,7 @@ for (x, y) in [(-2350, SYC - 200), (-2050, SYC + 150), (-1700, SYC - 150), (-125
 # the deck house (aft): three decks over the engine room, the bridge on top (z 352), the roof (480); its stairs inside,
 # a ladder down its back (the roof's second way down)
 DH = (-544, SYC - 160, -224, SYC + 160)
-building(DH[0], DH[1], DH[2], DH[3], SHIP_DECK, floors=3, fh=128, tex="OUT_WALL6", doors=[("s", 0)], roof_access=True,
+building(DH[0], DH[1], DH[2], DH[3], SHIP_DECK, floors=3, fh=128, step_run=17, tex="OUT_WALL6", doors=[("s", 0)], roof_access=True,
          roof_gaps=[("e", SYC, 64)], floor_tex="CSTRIKE_FE2SQRS")
 ladder(DH[2], SYC - 24, DH[2] + 4, SYC + 24, SHIP_DECK, SHIP_DECK + 384 + 24, "e", top_z=SHIP_DECK + 384, name="deck house ladder")
 LOOT.append((-300, SYC + 80, SHIP_DECK + 256 + 8, 4, "default"))
