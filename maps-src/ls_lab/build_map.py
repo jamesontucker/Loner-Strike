@@ -173,7 +173,7 @@ V("tgarage", -2432, -960, 0, -2176, -448, 192, "garage", light=(AMBER + " 70", 2
 V("hangar", -1920, 544, 0, -1280, 1216, 512, "hangar", light=(COOL + " 140", 320, 0))
 V("d_hangar", -1856, 512, 0, -1344, 544, 320, "door")
 V("boiler", -1984, -1408, 0, -1152, -736, SKYL, "boiler", light=(AMBER + " 130", 300, 0))
-V("d_boiler", -1728, -736, 0, -1600, -640, 128, "door")
+V("d_boiler", -1824, -736, 0, -1696, -640, 128, "door")
 # east: the parking lot (G2), its lane and garage (spawner E); the helipad (NE, G5)
 V("parking", 1152, -768, 0, 1920, 320, SKY_Z, "park", sky="nse", sky_z=YARD_SKY)
 V("plane", 1920, -768, 0, 2432, -512, SKY_Z, "park", sky="nse", sky_z=YARD_SKY)
@@ -687,6 +687,10 @@ P(box(-1408, 640, 0, -1344, 704, 64, "MltryCrteSd", top="MltryCrteTp"))
 group("boiler")
 D(box(-1408, -928, 0, -1152, -736, UP, CONC, top="C1A1_FLR1", hidden=((1, 0, 0), (0, 1, 0), (0, 0, -1))))
 stairs(-1696, -928, -1408, -800, 0, UP, "e", name="boiler")
+# the boiler casing fills the strip between the stairs and the north wall: it was a dead end under the platform
+# where creatures sent to guard G6 (gm_laststand's idle recall: a spot just outside the gate, on the platform)
+# stopped at the nearest floor they could reach and stood (bench sims, 2026-12-11)
+P(box(-1696, -800, 0, -1408, -736, SKYL, "CRETE4_WALL01", top=METAL, hidden=((0, 1, 0), (0, 0, 1))))
 group("boiler props")
 for bx, by in [(-1920, -1024), (-1920, -880)]:
     P(box(bx, by, 0, bx + 96, by + 96, 224, "C3A2A_TNK1", top=METAL, hidden=((-1, 0, 0),)))
@@ -842,10 +846,10 @@ TRAPS = [(-1264, 0, 0, "192 192 96"), (1264, 0, 0, "192 192 96"), (0, -1136, 0, 
 for x, y, fz, size in TRAPS:
     point("ls_marker", x, y, fz + 4, kind="lst_trap", size=size, **LS)
 # the spots defenders hold between fall-backs (gm_laststand: each goes to the nearest gate): the gallery's four
-# corners, its west / east / south strips over the cargo bay, lobby and service doors, the control room's door; the
-# server room (G5) and maintenance (G6) behind the upper gates
+# corners, its west / east / south strips over the cargo bay, lobby and service doors, the control room's door and
+# two inside it at the window wall; the server room (G5) and maintenance (G6) behind the upper gates
 HOLDS = [(-608, -448, UP), (608, -448, UP), (-608, 480, UP), (608, 480, UP), (-608, 0, UP), (608, 0, UP), (0, -448, UP),
-         (0, 480, UP), (928, 896, UP), (-928, -640, UP)]
+         (0, 480, UP), (-192, 720, UP), (192, 720, UP), (928, 896, UP), (-928, -640, UP)]
 for x, y, fz in HOLDS:
     point("ls_marker", x, y, fz + 4, kind="lst_hold", **LS)
 

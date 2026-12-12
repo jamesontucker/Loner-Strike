@@ -80,9 +80,9 @@ yards and approaches the map is about 4900 x 3700.
 - **Last Stand markers** (`mode=laststand`): five perk stations at lab benches (tough in lab A, hands in lab B,
   revive in the arcade NE, double tap and light feet on the gallery), the upgrade bench in the armory, three mystery
   box spots (arcade SW, gallery N, cafeteria), one trap per gate just outside it (looks only: steam vents at G1, G3
-  and G6, laser emitters at G2 and G5, decon sprinkler pipes at G4), ten `lst_hold` spots (the gallery's four corners, its
-  west / east / south strips over the cargo, lobby and service doors, the control room's door; the server room for
-  G5 and maintenance for G6).
+  and G6, laser emitters at G2 and G5, decon sprinkler pipes at G4), twelve `lst_hold` spots (the gallery's four corners, its
+  west / east / south strips over the cargo, lobby and service doors, the control room's door and two inside it at
+  the window wall; the server room for G5 and maintenance for G6).
 - 32 CT spawns: 14 on the atrium floor, 10 on the gallery, 8 in the control room. 32 T spawns (only when Last Stand
   runs without creatures): 16 in the truck yard, 16 in the cell corridor.
 
