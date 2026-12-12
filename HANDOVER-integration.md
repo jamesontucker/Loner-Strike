@@ -527,7 +527,16 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - F:\ls-dev\rollback-c10.ps1 -> cfcf35ba4 + brain 055B89FBEB4A (c9), needs inst-c9 and backup-c10.txt (-DryRun: "not installed
     yet" until c10 is in); rollback-c9.ps1 -DryRun still OK. F:\ls-dev\devexe-c10.cmd (inst-c10, same AI/orders env as c9).
 
-## Installed on the PC now: c9 (2026-12-11 01:21, test-120 cfcf35ba4, brain 055B89FBEB4A; rollback F:\ls-dev\rollback-c9.ps1 -> c8, backup backup-before-c9-20261211-012106). See "CUT c9" below.
+## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
+- install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
+  app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
+  the game; tester updated (core, mode-hns, mode-zombie) and Play setup done: both outdated=[]; plugins rebuilt in both games at
+  12:19 (gamemodes.sma there carries the gm_botstyle fallback); the ZE navs as before; added files 0. No .gguf in the app's
+  folders (the models stay on F:, read through the launcher's env as in c9).
+- **Rollback:** `powershell -File F:\ls-dev\rollback-c10.ps1` -> c9 (cfcf35ba4, brain 055B89FBEB4A) from that backup; -DryRun:
+  "everything it needs is there; it would remove 0 added files".
+
+## Was installed before: c9 (2026-12-11 01:21, test-120 cfcf35ba4, brain 055B89FBEB4A; rollback F:\ls-dev\rollback-c9.ps1 -> c8, backup backup-before-c9-20261211-012106). See "CUT c9" below.
 ## Installed on the PC now: c8 (2026-12-10 16:28, see "INSTALLED 2026-12-10 c8" below). Before it: c7 (2026-12-10 04:36), cf3a (2026-12-09 20:27). The block below is the cut BEFORE those (d35f, 2026-12-08 22:18)
 - App + plugins: test-120 **f2d07e1e8** (package F:\ls-dev\inst-d35f, launcher F:\ls-dev\devexe-d35f.cmd,
   copied to F:\ls-dev\devexe1205.cmd which scheduled task `ls-dev-1205` starts).
