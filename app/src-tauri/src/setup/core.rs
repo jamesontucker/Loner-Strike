@@ -564,10 +564,10 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
     // the era playbooks beside the maps (tools/tactics/era.rs): the top bot styles play them where the person has no
     // Tactics of their own; one only rewritten when it changed
     // (two levels: pro for Locked In and Gods, Main for Matchmaking and LAN party - gm_humanbots picks)
-    // (only the maps whose books passed their A/B: era::PROVEN)
-    for map in crate::tools::tactics::era::PROVEN {
+    // (only the maps and sides whose books passed their A/B: era::PROVEN)
+    for (map, _, _) in crate::tools::tactics::era::PROVEN {
         for (suffix, level) in crate::tools::tactics::era::LEVELS {
-            let Some(text) = crate::tools::tactics::era::level_text(map, *level) else { continue };
+            let Some(text) = crate::tools::tactics::era::proven_text(map, *level) else { continue };
             let rel = crate::tools::tactics::era::file_name_for(map, suffix);
             if std::fs::read(rec.full(&rel)?).ok().as_deref() != Some(text.as_bytes()) {
                 rec.write(&rel, &text)?;

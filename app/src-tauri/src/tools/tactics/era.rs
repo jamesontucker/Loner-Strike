@@ -8,11 +8,29 @@
 //! Matchmaking and LAN party "era-main"; the Open level is Career's) and the map has no maps/<map>.lsp of the
 //! person's own: their Tactics always win.
 
-/// The maps whose books are proven not to make bots worse (A/B: each side's book against plain bots, 120 rounds,
-/// tactics-research HANDOVER-playbook.md); only these go beside the maps. A map joins when its A/B passes.
-/// de_dust2: T 72% vs 54% plain, CT 52% vs 54% (2026-12-10/11), and the Quick play style A/Bs.
-/// de_inferno: T 61% vs 55% plain, CT 59% vs 55% (within noise, 119 rounds each; 2026-12-12)
-pub const PROVEN: &[&str] = &["de_dust2", "de_inferno"];
+/// The maps and sides whose books are proven not to make bots worse (A/B: each side's book against plain bots, 120
+/// rounds, tactics-research HANDOVER-playbook.md): (map, T book, CT book). Only these go beside the maps, with an
+/// unproven side's plans and book left out (that side plays as plain bots do). A side joins when its A/B passes.
+/// de_dust2 T 72% vs 54% plain, CT 52% vs 54%; de_inferno T 61% vs 55%, CT 59% vs 55% (noise); de_cbble T 68% vs
+/// 66%, CT 59% vs 66%; de_nuke T 68% vs 66% (CT 73%: no); de_train T 59% vs 57% (CT 65%: no) - 2026-12-10..12
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, false)];
+
+/// A book with only the given sides' plans and books
+pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
+    let ok = |side: &str| (side == "t" && keep_t) || (side == "ct" && keep_ct);
+    Tactics { plans: t.plans.iter().filter(|p| ok(&p.side)).cloned().collect(), books: t.books.iter().filter(|b| ok(&b.side)).cloned().collect(), throws: t.throws.clone(), lines: vec![] }
+}
+
+/// The file text for a proven map at a level: only its proven sides (None: no proven side, or no book)
+pub fn proven_text(map: &str, level: u8) -> Option<String> {
+    let &(_, t, ct) = PROVEN.iter().find(|(m, _, _)| *m == map)?;
+    let text = level_text(map, level)?;
+    if t && ct {
+        return Some(text);
+    }
+    let (all, _) = format::parse(&text).ok()?;
+    Some(format::write(&sides_only(&all, t, ct)))
+}
 
 /// (map, the book)
 pub const BOOKS: &[(&str, &str)] = &[
@@ -161,7 +179,11 @@ mod tests {
     #[test]
     fn every_era_book_is_a_good_tactics_file() {
         assert!(BOOKS.len() >= 18);
-        assert!(PROVEN.iter().all(|m| BOOKS.iter().any(|(b, _)| b == m)));
+        assert!(PROVEN.iter().all(|(m, _, _)| BOOKS.iter().any(|(b, _)| b == m)));
+        // a map with one proven side: the file has that side only, and it's a good file
+        let nuke = format::parse(&proven_text("de_nuke", PRO).unwrap()).unwrap().0;
+        assert!(format::problem(&nuke).is_none() && nuke.plans.iter().all(|p| p.side == "t") && nuke.books.iter().all(|b| b.side == "t"));
+        assert!(proven_text("de_aztec", PRO).is_none());
         for (map, text) in BOOKS {
             let (t, _) = crate::tools::tactics::format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
             assert!(crate::tools::tactics::format::problem(&t).is_none(), "{map}: {:?}", crate::tools::tactics::format::problem(&t));
