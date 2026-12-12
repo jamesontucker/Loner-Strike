@@ -1,6 +1,6 @@
 // Quick play's pickers (bots.config.ts): Pick a mode's search box and Recently played row, and
 // the Bot style panel under its field. LS_SHOTS=<folder>: also takes pictures at the sizes Quick
-// play is checked at (1440, 1024x680, 1280x800, 390).
+// play is checked at (1440, 1024x680, 1280x800, 1280x720, 1024x600, 390).
 import { expect, test, type Page } from "@playwright/test";
 import { ai, AI_ON, MAPS, ON, open, voice, type Fake } from "./app-fakes";
 
@@ -98,7 +98,63 @@ test("Bot style: a panel under the field, by keys or a click", async ({ page }) 
   await expect(list).toHaveCount(0);
 });
 
-for (const [w, h] of [[1440, 900], [1024, 680], [1280, 800], [390, 844]] as const) {
+// (the whole panel inside the window and the page's own box, and the picked row in view in it)
+async function fits(page: Page) {
+  const pop = page.locator(".style-pop");
+  await expect(pop).toBeVisible();
+  const r = await pop.evaluate((el) => {
+    const p = el.getBoundingClientRect();
+    const sel = el.querySelector('[aria-selected="true"]')!.getBoundingClientRect();
+    const head = el.querySelector('[aria-selected="true"]')!.closest(".style-group")!.querySelector(".style-group-name")!.getBoundingClientRect();
+    const covered = head.right > sel.left + 1 ? Math.max(p.top, head.bottom) : p.top;
+    const tab = document.querySelector(".tabbar");
+    const tabTop = tab && getComputedStyle(tab).display !== "none" ? tab.getBoundingClientRect().top : innerHeight;
+    return { top: p.top, bottom: p.bottom, right: p.right, w: innerWidth, h: Math.min(innerHeight, tabTop), selTop: sel.top, selBottom: sel.bottom, covered, popBottom: el.getBoundingClientRect().top + el.clientTop + el.clientHeight };
+  });
+  expect(r.top).toBeGreaterThanOrEqual(0);
+  expect(r.bottom).toBeLessThanOrEqual(r.h);
+  expect(r.right).toBeLessThanOrEqual(r.w);
+  expect(r.selTop).toBeGreaterThanOrEqual(r.covered - 1);
+  expect(r.selBottom).toBeLessThanOrEqual(r.popBottom + 1);
+}
+
+test("Bot style on a short window: the panel fits and scrolls, with the picked style in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 600 });
+  await open(page, READY);
+  await page.getByRole("button", { name: "Bot style Pub server" }).click();
+  await fits(page);
+  // (it doesn't all fit: it scrolls inside)
+  expect(await page.locator(".style-pop").evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  // the last one, by keys: still in view
+  await page.keyboard.press("End");
+  await expect(page.getByRole("option", { name: /^Hackers/ })).toHaveClass(/active/);
+  await expect(page.getByRole("option", { name: /^Hackers/ })).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowUp");
+  await shot(page, "style-short-scrolled");
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  // opened again with Hackers picked: Hackers in view
+  await page.getByRole("button", { name: "Bot style Hackers" }).click();
+  await fits(page);
+  // the first one, by keys
+  await page.keyboard.press("Home");
+  await expect(page.getByRole("option", { name: /^Original/ })).toBeInViewport({ ratio: 1 });
+});
+
+for (const [w, h] of [[1440, 900], [1280, 720], [1024, 600], [390, 844]] as const) {
+  test(`Bot style fits at ${w}x${h}`, async ({ page }) => {
+    test.skip(test.info().project.name !== "large", "sizes set here");
+    await page.setViewportSize({ width: w, height: h });
+    await page.addInitScript(() => localStorage.setItem("ls.playDraft", JSON.stringify({ state: { drafts: { cstrike: { mode: "classic", changed: { gm_botstyle: "7" } } }, recentModes: {} }, version: 1 })));
+    await open(page, READY);
+    await page.getByRole("button", { name: /^Bot style/ }).click();
+    await fits(page);
+  });
+}
+
+for (const [w, h] of [[1440, 900], [1024, 680], [1280, 800], [1280, 720], [1024, 600], [390, 844]] as const) {
   test(`pictures at ${w}x${h}`, async ({ page }) => {
     test.skip(!process.env.LS_SHOTS || test.info().project.name !== "large", "pictures only");
     await page.setViewportSize({ width: w, height: h });
@@ -113,6 +169,17 @@ for (const [w, h] of [[1440, 900], [1024, 680], [1280, 800], [390, 844]] as cons
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await page.getByRole("button", { name: /^Bot style/ }).click();
-    await shot(page, "style");
+    await shot(page, `style-${h}`);
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
+    await shot(page, `style-end-${h}`);
+    // scrolled down the page, the field near the top: it opens down
+    if (w > 760) {
+      await page.keyboard.press("Escape");
+      await page.locator(".content").evaluate((el) => el.scrollBy(0, 300));
+      await page.getByRole("button", { name: /^Bot style/ }).click();
+      await shot(page, `style-scrolled-${h}`);
+    }
   });
 }

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson, getJsonAt, ON_THIS_COMPUTER, postJson, SETUP_ON_COMPUTER, targetKey, useActions, useActivity } from "../api";
-import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, BOT_STYLE_NOTE, BOT_STYLE_SKILL, BOT_STYLES, gameTitle } from "../games";
+import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, BOT_STYLE_GROUP, BOT_STYLE_NOTE, BOT_STYLES, gameTitle } from "../games";
 import { Icon } from "../icons";
 import { reloadAppInfo, reloadScan, useAppInfo, useTarget } from "../queries";
 import { useNav } from "../store";
@@ -679,36 +679,92 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
   );
 }
 
-/** A bot style's skill, 1 to 4, as a small meter (what it means is said by its group). */
-const SkillMeter = ({ n }: { n: number }) => (
-  <span className="skill-meter" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i key={i} className={i <= n ? "on" : undefined} />)}</span>
-);
+/** The part of the window the page shows: inside its scrolling box, less what stays on screen
+ *  over it (the phone's top strip and tab bar). */
+function pageBand(el: HTMLElement) {
+  let top = 0;
+  let bottom = window.innerHeight;
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    const y = getComputedStyle(p).overflowY;
+    if (y === "auto" || y === "scroll") {
+      const r = p.getBoundingClientRect();
+      top = Math.max(top, r.top);
+      bottom = Math.min(bottom, r.bottom);
+      break;
+    }
+  }
+  for (const sel of [".strip", ".tabbar"]) {
+    const bar = document.querySelector(sel);
+    if (!bar) continue;
+    const cs = getComputedStyle(bar);
+    if (cs.display === "none" || (cs.position !== "sticky" && cs.position !== "fixed")) continue;
+    const r = bar.getBoundingClientRect();
+    if (r.bottom <= window.innerHeight / 2) top = Math.max(top, r.bottom);
+    else bottom = Math.min(bottom, r.top);
+  }
+  return { top, bottom };
+}
+/** Room kept between the Bot style panel and the edge of the page. */
+const POP_MARGIN = 8;
 
 /** Bot style: a button like Mode and Map that opens a panel under it, as wide as the form, with
- *  every style grouped by how good its players are, each with its skill meter and line. A pick
- *  closes it. Keys: arrows (or Home/End) to move, Enter or Space to pick, Esc to close. The panel
- *  floats over the page, so nothing under the field moves. */
+ *  every style grouped by how good its players are, each with its line. A pick closes it. Keys:
+ *  arrows (or Home/End) to move, Enter or Space to pick, Esc to close. The panel floats over the
+ *  page, so nothing under the field moves; it fits the room below the field (or above, when
+ *  there's clearly more there) and scrolls inside, with the picked style in view. */
 function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string; disabled: boolean; onPick: (v: string) => void; labelledBy: string }) {
   const { t } = useT("play");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  // where the panel goes: lined up with the form (the field is one of its two columns)
-  const [place, setPlace] = useState({ left: 0, width: 0 });
+  // where the panel goes: lined up with the form (the field is one of its two columns), as tall
+  // as the room it opens into
+  const [place, setPlace] = useState<{ left: number; width: number; up: boolean; max: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const groups = ([1, 2, 3, 4] as const).map((n) => [n, BOT_STYLES.filter(([v]) => (BOT_STYLE_SKILL[v] ?? 2) === n)] as const).filter(([, l]) => l.length);
+  const groups = ([1, 2, 3, 4] as const).map((n) => [n, BOT_STYLES.filter(([v]) => (BOT_STYLE_GROUP[v] ?? 2) === n)] as const).filter(([, l]) => l.length);
   const flat = groups.flatMap(([, l]) => l.map(([v]) => v));
   const name = BOT_STYLES.find(([v]) => v === value)?.[1] ?? value;
+  const optId = (v: string) => `${labelledBy}-opt-${v}`;
+  const revealed = useRef(false);
   const fit = () => {
     const me = box.current;
+    const b = button.current?.getBoundingClientRect();
     const form = me?.closest(".start-grid") ?? me?.parentElement;
-    if (!me || !form) return;
+    if (!me || !b || !form) return;
     const f = form.getBoundingClientRect();
-    setPlace({ left: f.left - me.getBoundingClientRect().left, width: f.width });
+    const band = pageBand(me);
+    const below = band.bottom - b.bottom - 4 - POP_MARGIN;
+    const above = b.top - band.top - 4 - POP_MARGIN;
+    // (never past the window's right edge on a narrow window)
+    const width = Math.max(0, Math.min(f.width, window.innerWidth - POP_MARGIN - f.left));
+    // how tall all of it is at that width; it opens upward only with clearly more room there
+    if (pop.current) pop.current.style.width = `${width}px`;
+    const need = pop.current?.scrollHeight ?? Infinity;
+    const up = need > below && above > below + 80;
+    setPlace({ left: f.left - me.getBoundingClientRect().left, width, up, max: Math.max(120, Math.floor(up ? above : below)) });
+  };
+  /** Scroll the panel so a style shows (in the middle, on opening), clear of a group name stuck
+   *  over the rows on a narrow window. */
+  const reveal = (v: string | undefined, middle = false) => {
+    const p = pop.current;
+    const o = v ? document.getElementById(optId(v)) : null;
+    if (!p || !o) return;
+    const pr = p.getBoundingClientRect();
+    const or = o.getBoundingClientRect();
+    const head = o.closest(".style-group")?.querySelector(".style-group-name")?.getBoundingClientRect();
+    const cover = head && head.right > or.left + 1 ? head.height : 0;
+    // (a few pixels to spare, so a row isn't left a fraction of a pixel short)
+    const top = pr.top + p.clientTop + cover + 3;
+    const bottom = pr.top + p.clientTop + p.clientHeight - 3;
+    if (middle) p.scrollTop += or.top + or.height / 2 - (top + bottom) / 2;
+    else if (or.top < top) p.scrollTop -= top - or.top;
+    else if (or.bottom > bottom) p.scrollTop += or.bottom - bottom;
   };
   const show = () => {
-    fit();
+    setPlace(null);
+    revealed.current = false;
     setActive(Math.max(0, flat.indexOf(value)));
     setOpen(true);
   };
@@ -720,17 +776,29 @@ function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string
     onPick(v);
     close(true);
   };
+  // opened: measured before it's painted (hidden till then), then it takes the keys with the
+  // picked style shown
+  useLayoutEffect(() => {
+    if (open && !place) fit();
+    else if (open && place && !revealed.current) {
+      revealed.current = true;
+      list.current?.focus({ preventScroll: true });
+      reveal(value, true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, place]);
   useEffect(() => {
     if (!open) return;
     const away = (e: Event) => !box.current?.contains(e.target as Node) && setOpen(false);
+    // the page scrolling or the window resizing changes the room it has
+    const refit = (e: Event) => !(e.target instanceof Node && pop.current?.contains(e.target)) && fit();
     document.addEventListener("pointerdown", away);
-    window.addEventListener("resize", fit);
-    // the list takes the keys, and the page scrolls so all of it shows (when it fits)
-    list.current?.focus({ preventScroll: true });
-    list.current?.parentElement?.scrollIntoView({ block: "nearest" });
+    window.addEventListener("resize", refit);
+    window.addEventListener("scroll", refit, true);
     return () => {
       document.removeEventListener("pointerdown", away);
-      window.removeEventListener("resize", fit);
+      window.removeEventListener("resize", refit);
+      window.removeEventListener("scroll", refit, true);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -738,11 +806,12 @@ function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string
   useEffect(() => {
     if (disabled) setOpen(false);
   }, [disabled]);
-  useEffect(() => {
-    if (open) list.current?.querySelector(".style-opt.active")?.scrollIntoView({ block: "nearest" });
-  }, [active, open]);
   const key = (e: React.KeyboardEvent) => {
-    const to = (i: number) => setActive(Math.max(0, Math.min(flat.length - 1, i)));
+    const to = (i: number) => {
+      const n = Math.max(0, Math.min(flat.length - 1, i));
+      setActive(n);
+      reveal(flat[n]);
+    };
     if (e.key === "ArrowDown") to(active + 1);
     else if (e.key === "ArrowUp") to(active - 1);
     else if (e.key === "Home") to(0);
@@ -755,7 +824,6 @@ function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string
     } else return;
     e.preventDefault();
   };
-  const optId = (v: string) => `${labelledBy}-opt-${v}`;
   // the mouse marks the one under it only when it moves (the page scrolling the panel under a
   // still mouse would otherwise move the keys' place)
   const hover = (v: string) => (e: React.PointerEvent) => (e.movementX || e.movementY) && setActive(flat.indexOf(v));
@@ -780,11 +848,11 @@ function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string
           }
         }}
       >
-        <span className="style-picker-value"><span id={`${labelledBy}-value`}>{name}</span><SkillMeter n={BOT_STYLE_SKILL[value] ?? 2} /></span>
+        <span className="style-picker-value"><span id={`${labelledBy}-value`}>{name}</span></span>
         <span className="caret" aria-hidden="true">▾</span>
       </button>
       {open && (
-        <div className="style-pop" style={{ left: place.left, width: place.width || undefined }}>
+        <div ref={pop} className={`style-pop${place?.up ? " up" : ""}`} style={place ? { left: place.left, width: place.width || undefined, maxHeight: place.max } : { visibility: "hidden" }}>
           <div ref={list} className="style-list" role="listbox" tabIndex={-1} aria-labelledby={labelledBy} aria-activedescendant={flat[active] ? optId(flat[active]) : undefined} onKeyDown={key}>
             {groups.map(([n, styles]) => (
               <div key={n} className="style-group" role="group" aria-labelledby={`${labelledBy}-group-${n}`}>
@@ -792,7 +860,7 @@ function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string
                 <div className="style-opts">
                   {styles.map(([v, label]) => (
                     <div key={v} id={optId(v)} role="option" aria-selected={v === value} className={`style-opt${flat[active] === v ? " active" : ""}`} onPointerMove={hover(v)} onClick={() => choose(v)}>
-                      <span className="style-opt-name">{label}<SkillMeter n={n} /></span>
+                      <span className="style-opt-name">{label}</span>
                       {BOT_STYLE_NOTE[v] && <span className="style-opt-note">{BOT_STYLE_NOTE[v]}</span>}
                     </div>
                   ))}
