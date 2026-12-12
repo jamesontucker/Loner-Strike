@@ -187,8 +187,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   | surf_ski_2 | stuck 11/2475, kills 77 | stuck 0/2549, kills 64 |
   | scoutzknivez | stuck 0, kills 51, rounds 4 | stuck 0, kills 60, rounds 6 |
   | classic de_dust2 | stuck 0, kills 30 | (ord-c10c-move.log) |
-  So the HNS rise was the dr-120 code after all, in a part bot_ls_drtest 4096 doesn't switch off (d9bd73c1 moved the whole
-  edge search out of the bots' think and made it deathrun-only).
+  **Correction (coordinator, the bisect agent's finding): in HNS 86% of the harness's "stuck" bot-seconds are hiders gm_botnav
+  holds still at their spots on purpose (botnav_status 5), tracking hider survival (r 0.82): one 240 s run swings 60-470 on
+  any brain. So neither the HNS "regression" above nor cut10c's "fix" means anything for HNS.** Harness fix adopted:
+  modeplans' HANDOVER-zz_reg-held.sma (reviewed: held bots skip the stuck count and are reported apart, "(held N)"; still in
+  the bot-seconds total; gm_botnav optional through the native filter, botnav_status only called when it's loaded; compiles
+  clean) -> F:\ls-dev\zz_reg.sma from ordmb.cmd on (old one: F:\ls-dev\c10\zz_reg.sma.bak), compiled into zz-upd there, so the
+  ZE run in progress keeps the plugin it started with. The real gm_botnav hold-creep bug (held hiders creep ~9 u/s and drop off
+  ledges) comes as hnshold-120.
   - Found on the way: **zz-upd's hidenseek.amxx was from 12-08**: every HNS run in this cut (regc10, c10rep) used it, not
     modeplans' plugin. The gate amxxlf2.ps1 compiles plugins\ + gungame + gm_simrec only, never mods\hns (the app builds mod
     plugins on the player's machine). Now F:\ls-dev\c10\amxxmods.ps1 compiles mods\**\scripting\*.sma into F:\ls-dev\amxx120m:
