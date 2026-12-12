@@ -1775,7 +1775,7 @@ HOLDS = [("hold 1", SXB, -1792), ("hold 2", -1760, -1152), ("hold 3", -1120, -57
 ENGINE = (-544, -160)
 BULKHEADS = [-1792, -1152, -576]
 GANGWAYS = [(-1952, -1664), (-896, -608)]       # (stairs x0..x1 on the quay; the landing and the plank east of x1)
-PILOTS = [-1984, -1088]
+PILOTS = [-1984, -1088, -352]          # (the third by the stern: the ledge along the side ends in a flight up to each)
 # the bow: a solid block to the deck, square on the quay side (a sharp wedge of water against the quay wall made the
 # compiler's hulls ambiguous) and raked on the seaward side, a bulwark round its edge
 BOW = [(SXB, SHIP_Y0), (SHIP_X0, SYC + 64), (SHIP_X0, SHIP_Y1), (SXB, SHIP_Y1)]
@@ -2515,8 +2515,17 @@ def ledge_run(a0, a1, e, face, top=QUAY_Z, step_at=None, name="ledge"):
     if os.environ.get("DEBUG_LEDGES"):
         print("  ledge %s: free %s" % (name, free))
     # (keep 48 clear of whatever stops a ledge: the foot of a flight of harbor steps)
-    free = [(p + (0 if p == a0 else 48), q - (0 if q == a1 else 48)) for (p, q) in free]
     run = (top - LEDGE_Z) * 2          # (32 a step of 16)
+    # (only there: elsewhere the ledge runs right up to what stops it, so no notch of open water is left against a
+    # harbor flight's top or the ship's bow; a short pocket gets a flight at its end and a ledge of 72+ before it)
+    def by_foot(pt):        # (a harbor flight's foot near this end of a stretch: keep 48 clear of it)
+        wx, wy = (pt, e + sgn * 24) if along_x else (e + sgn * 24, pt)
+        for (_n, xa, ya, xb, yb, d_, _zf, _o) in WATER_STEPS:
+            fx0, fy0, fx1, fy1 = (xa, ya, xb, ya + 32) if d_ == "n" else (xa, ya, xa + 32, yb)
+            if fx0 - 80 <= wx <= fx1 + 80 and fy0 - 80 <= wy <= fy1 + 80:
+                return True
+        return False
+    free = [(p + (48 if p != a0 and by_foot(p) else 0), q - (48 if q != a1 and by_foot(q) else 0)) for (p, q) in free]
     for (p, q) in free:
         # a flight fills the ledge's width, so it cuts the ledge: each stretch of ledge ends in its own flight (the top at
         # the stretch's end, you step off onto the quay beside it) and nothing is left past the last flight (a ledge you
@@ -2525,13 +2534,20 @@ def ledge_run(a0, a1, e, face, top=QUAY_Z, step_at=None, name="ledge"):
             tops = sorted(t for t in step_at if p + 56 + run <= t <= q)
         else:
             k_ = max(1, int(math.ceil((q - p) / 448.0)))
-            tops = [p + (q - p) * (m + 1) / k_ for m in range(k_)] if (q - p) / k_ >= 56 + run else []
+            tops = [p + (q - p) * (m + 1) / k_ for m in range(k_)] if (q - p) / k_ >= 56 + run else ([q] if q - p >= run + 72 else [])
         start = p
         for t in tops:
-            if t - start < 56 + run:
+            short_ = not (q - p >= 56 + run + 96 or step_at)
+            mid_ = rect(p, q)
+            if short_ and (ci((mid_[0] + mid_[2]) / 2), ci((mid_[1] + mid_[3]) / 2)) in CANAL:
+                continue        # (the canal's short reaches between its crossings: its harbor steps are their way out)
+            if t - start < (run + 72 if short_ else 56 + run):
                 continue
             r2 = rect(t - run, t)
-            if clashes(box(r2[0] + 1, r2[1] + 1, LEDGE_Z + 1, r2[2] - 1, r2[3] - 1, top + 72, "NULL"), grp="ledge-room"):
+            cl_ = clashes(box(r2[0] + 1, r2[1] + 1, LEDGE_Z + 1, r2[2] - 1, r2[3] - 1, top + 72, "NULL"), grp="ledge-room")
+            if cl_:
+                if os.environ.get("DEBUG_LEDGES"):
+                    print("  ledge %s: no flight at %d: %s" % (name, t, [(o.group, [round(v) for v in o.bounds]) for o in cl_][:3]))
                 continue
             r = rect(start, t - run)
             D(box(r[0], r[1], ground((r[0] + r[2]) / 2, (r[1] + r[3]) / 2), r[2], r[3], LEDGE_Z, QWALL, top=CONC_F, scale=2))
@@ -3064,6 +3080,24 @@ for (x, y, z, _l) in picks_drop:
     else:
         WEAP.append((x + 48, y, z + 8, "pistols", 1))
         added_guns += 1
+# fewer floor guns (bench sims, brain on: 14-18 of 20 bots armed when the fight started against br_valley's 4-15, and
+# games a little shorter): up to 12 low-tier guns on the open ground dropped where another gun is within 640, never
+# leaving a drop-in spot without one within the gun_near reach above
+thinned = 0
+for w in sorted([w for w in WEAP if w[4] <= 2 and abs(w[2] - 8 - ground(w[0], w[1])) < 24], key=lambda w: (w[4], w[0], w[1])):
+    if thinned >= 12:
+        break
+    rest = [o for o in WEAP if o is not w]
+    if not any(math.hypot(o[0] - w[0], o[1] - w[1]) < 640 and abs(o[2] - w[2]) < 100 for o in rest):
+        continue
+    keep_ = WEAP
+    WEAP = rest
+    if all(gun_near(x, y, z, GUN_RUN * 0.55, dz=80) for (x, y, z, _l) in picks_drop
+           if any(math.hypot(o[0] - x, o[1] - y) <= GUN_RUN * 0.55 and abs(o[2] - 8 - z) < 80 for o in keep_)):
+        thinned += 1
+    else:
+        WEAP = keep_
+print("floor guns thinned: %d (%d guns left)" % (thinned, len(WEAP)))
 for (x, y, z, tier, table) in LOOT:
     point("ls_loot_container", x, y, z, table=table, tier=tier, items=3 if tier >= 4 else 2)
 for (x, y, z, table, tier) in WEAP:
