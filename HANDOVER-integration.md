@@ -274,6 +274,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   custom, not solo / LsModeActs / HNS / race / ride / soccer / deathrun / ZP / ZE / free-for-all, no bot_deathmatch,
   gm_weapons, gm_nobomb, bot_ls_surf or bot_ls_deathrun. Suggested one-line fix for the playbook agent, in LsDoctrineOn:
   `&& TheCSBots()->GetScenario() == CCSBotManager::SCENARIO_DEFUSE_BOMB && LsHumanMode();` Waiting for the coordinator.
+  **Fixed: tac-doctrine 8399f098** (LsDoctrineMode, a port of LsHumanMode - same tests, kept separate against a duplicate symbol;
+  LsDoctrineOn = bit && bomb scenario && LsDoctrineMode(); "LS_DOCTRINE on|off <map> (switches N)" logged when it changes, so
+  two maps alike in a row log once) with 0e7c247b's default 12221, reviewed and merged as **ls-120cut10 8b865840**. Windows
+  build check: brain-cut10d.dll **B8763B43BD7E** (rgn10d.cmd; not yet the c10 brain: the deathrun agent's ZE gate fix comes
+  first, then rebuild Windows + Linux and rerun the bot rows, ZE Jurassic and classic dust2 first). The playbook agent proves
+  doctrine on/off across classic, CSDM, gungame and match on dust2. Order AI: 3e8fd6066 + 4c8c204dc already in; BIG unfilled.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
@@ -305,7 +311,20 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     - Confirmed: cut10b with `bot_ls_drtest 4096` (skips it) had 0 frames over 300 ms in the same minutes where the profiling
       build had 28 (worst 4.5 s).
     - Fix direction: precompute at nav load or spread under a frame budget, and decide whether ZE should run it at all.
-    - Running: 30 Jurassic rounds of cut10b + `bot_ls_drtest 4096` (F:\ls-ze q10), to show whether the escapes come back too.
+    - Result: cut10b + `bot_ls_drtest 4096`, 30 Jurassic rounds: 0 frames over 300 ms, but 9 escapes and 0/30 rounds with 3+
+      humans out (cut9 45% +-11). The stall isn't the whole regression; it is behavioral too.
+    - Traced cut10b (drtest 4096) vs cut9, 2 rounds each (F:\ls-ze\res\T-c10b-trace, T-cut9-trace), as shares of human trace rows:
+      - Humans alive for half as long: 7624 rows against 14529.
+      - New in ZE: "deathrun: a hole ahead" 1.4% (104 rows, about a minute of human time) and "deathrun: goes for the hole" 5;
+        cut9 has no deathrun reasons. That's LsDrPathTick (cs_bot_ls_deathrun.cpp ~5517): at a drop on the path with no gap jump
+        found, it holds the human at the edge in 0.3 s holds for 8-12 s before "goes for the hole". Jurassic's route has drops a ZE
+        human is meant to take, and each one parks the humans while zombies catch up.
+      - Everything else that rose was a reaction to zombies being closer, all of it already in cut9: "zp: reloading while
+        covered" 5.3% vs 1.3%, "someone running at it" 4.1% vs 0.3%, the pistol 2.5% vs 0.7%, "ze: covering the others" 1.7% vs
+        0.1%.
+      - Rides were hardly reached: "ride: on board" 0.2% vs 2.8%, "ride: to the stop" 0.4% vs 1.9%.
+    - For the deathrun agent: keep dr-120's path-tick holds (holes, floors, doors, teleports) out of ZE; ZE should get cut9's tick.
+      Then I rerun Jurassic, at least 20 rounds against cut9.
   - ze-grad's tac-doctrine / yard-human bisect (Jurassic, bot_ls_human 0, 20 rounds per arm; rounds with 3+ humans out):
     cut9 45% +-11, +tac-doctrine 55% +-11, +yard-human 50% +-11, +both 35% +-11 (humans out per round 3.2 / 3.2 / 2.9 / 1.7,
     +-0.4-0.6). Neither branch causes the cut10b drop; only the two together show a weak, about 2-SE dip.
