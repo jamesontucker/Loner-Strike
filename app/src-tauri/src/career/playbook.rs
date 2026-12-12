@@ -600,6 +600,11 @@ const ERA_BOOKS: &[(&str, &str)] = &[
     ("de_piranesi", include_str!("../tools/tactics/era/de_piranesi.lsp")),
 ];
 
+/// The maps whose research books are proven not to make bots worse (A/B, each side's book against plain bots, 120
+/// rounds: tactics-research HANDOVER-playbook.md). The other maps' clans play the style's template playbook (what
+/// Career did before the research books) until their book passes; a map joins this list when it does.
+pub const PROVEN: &[&str] = &["de_dust2"];
+
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
 /// (and `era-style`: the maps with no team sources get the era's common shapes, labeled so)
 const COMMON_SRC: &[&str] = &["CSS", "era", "era-style", "common", "community", "inferred", "GotFrag", "GameStar", "GSC", "Aztec-RU", "hacks-cs", "FAKE-04", "FORGE-06", "TUSCAN-05", "CONTRA-C", "UK", "GB"];
@@ -638,6 +643,14 @@ pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
 /// in Open - with defaults and rushes weighted up, less utility (Open: a flash at most; Main: no smokes) and
 /// looser timing (no waits on a teammate's time); Premier and up play the whole book.
 pub fn era_book_at(map: &str, style_name: &str, year: u32, tier: u8) -> Option<Tactics> {
+    if !PROVEN.contains(&map) {
+        return None;
+    }
+    era_book_any(map, style_name, year, tier)
+}
+
+/// `era_book_at` for any map with a book, proven or not (the tests check every book; the proven list decides play)
+pub fn era_book_any(map: &str, style_name: &str, year: u32, tier: u8) -> Option<Tactics> {
     let text = ERA_BOOKS.iter().find(|(m, _)| *m == map)?.1;
     let (all, _) = format::parse(text).ok()?;
     let teams = style_teams(style_name);
@@ -951,10 +964,10 @@ mod tests {
     #[test]
     fn the_research_books_by_style_and_year() {
         for (map, _) in ERA_BOOKS {
-            let full = era_book(map, "plain", 2012).unwrap();
+            let full = era_book_any(map, "plain", 2012, TIER_PRO).unwrap();
             for style in STYLES {
                 for year in [2004, 2006, 2008] {
-                    let t = era_book(map, style, year).unwrap();
+                    let t = era_book_any(map, style, year, TIER_PRO).unwrap();
                     assert!(format::problem(&t).is_none(), "{map} {style} {year}: {:?}", format::problem(&t));
                     for b in &t.books {
                         for l in b.lines.iter().filter(|l| !l.plan.is_empty()) {
@@ -971,19 +984,22 @@ mod tests {
             }
         }
         // a 2004 clan plays fewer of the train plays than a 2008 one (Virtus.pro's 2007 book waits)
-        let early = era_book("de_train", "slow", 2004).unwrap();
-        let late = era_book("de_train", "slow", 2008).unwrap();
+        let early = era_book_any("de_train", "slow", 2004, TIER_PRO).unwrap();
+        let late = era_book_any("de_train", "slow", 2008, TIER_PRO).unwrap();
         assert!(early.plans.len() < late.plans.len(), "{} {}", early.plans.len(), late.plans.len());
-        assert!(era_book("de_nomap", "plain", 2004).is_none());
+        assert!(era_book_any("de_nomap", "plain", 2004, TIER_PRO).is_none());
+        // only the proven maps play their books; the others the template playbook
+        assert!(era_book("de_dust2", "plain", 2008).is_some());
+        assert!(PROVEN.iter().all(|m| ERA_BOOKS.iter().any(|(b, _)| b == m)));
         assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
     }
 
     #[test]
     fn lower_divisions_play_simpler_books() {
         for (map, _) in ERA_BOOKS {
-            let pro = era_book_at(map, "plain", 2008, TIER_PRO).unwrap();
-            let open = era_book_at(map, "plain", 2008, 0).unwrap();
-            let main = era_book_at(map, "plain", 2008, 1).unwrap();
+            let pro = era_book_any(map, "plain", 2008, TIER_PRO).unwrap();
+            let open = era_book_any(map, "plain", 2008, 0).unwrap();
+            let main = era_book_any(map, "plain", 2008, 1).unwrap();
             assert!(format::problem(&open).is_none() && format::problem(&main).is_none(), "{map}");
             assert!(open.plans.len() <= main.plans.len() && main.plans.len() <= pro.plans.len(), "{map}");
             // Open: no smokes or HEs, no waits on the clock; no plan asks more than an Open clan can do
