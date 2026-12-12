@@ -12,8 +12,9 @@
 /// rounds, tactics-research HANDOVER-playbook.md): (map, T book, CT book). Only these go beside the maps, with an
 /// unproven side's plans and book left out (that side plays as plain bots do). A side joins when its A/B passes.
 /// de_dust2 T 72% vs 54% plain, CT 52% vs 54%; de_inferno T 61% vs 55%, CT 59% vs 55% (noise); de_cbble T 68% vs
-/// 66%, CT 59% vs 66%; de_nuke T 68% vs 66% (CT 73%: no); de_train T 59% vs 57% (CT 65%: no) - 2026-12-10..12
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, false)];
+/// 66%, CT 59% vs 66%; de_nuke T 68% vs 66% (CT 73%, re-weighted 77% vs 69%: no); de_train T 59% vs 57%, CT
+/// re-weighted 63% vs 72% (first book 65% vs 57%: no) - 2026-12-10..12
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, true)];
 
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
