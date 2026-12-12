@@ -379,6 +379,10 @@ async fn local_coop_real() {
     let mate = coop::link::test_mate(&m.id, &cid, "Kev", steam);
     let r = coop::MakeReq { name: "Kev".into(), country: "fi".into(), age: 19, pos: "entry".into(), gun: "ak47".into(), bio: String::new(), gender: String::new(), stats: save::Stats { aim: 70, reflexes: 70, nerve: 70, teamwork: 70, aggression: 50, utility: 70 } };
     let pid = coop::make_player(&mut c, &mate, &r).unwrap();
+    // into the five in a bot's place, as the host puts a friend in (Team: a starter and the bench swap)
+    let clan = c.clan.id.clone();
+    let out = c.players.iter().find(|p| p.clan == clan && !p.bench && p.id != "you" && p.id != pid).map(|p| p.id.clone()).expect("a starting bot");
+    c.player_mut(&out).unwrap().bench = true;
     c.player_mut(&pid).unwrap().bench = false;
     let friend = clan::game_name(&c, c.player(&pid).unwrap());
     let night_id = up_to(&mut c, "match", &map);
@@ -445,13 +449,13 @@ async fn local_coop_real() {
     println!("coop: night {} state {} score {:?}", n.id, n.state, n.result.as_ref().map(|o| o.score));
     // the teams, for the host and for the friend
     let mut ok = true;
-    for who in [PERSON, friend.as_str()] {
-        let check = Command::new(python()).arg(PathBuf::from(env("LS_STANDIN")).join("teamcheck.py")).arg(out.join(night::MATCH_FILE)).arg(who).arg(&out).output().expect("teamcheck.py");
-        let text = String::from_utf8_lossy(&check.stdout).to_string();
-        std::fs::write(out.join(format!("teamcheck-{}.txt", if who == PERSON { "host" } else { "friend" })), &text).unwrap();
-        println!("teamcheck {who}:\n{text}");
-        ok &= check.status.success();
-    }
+    // (both people: the host and the friend, each on their clan's side; humans= names the friend too)
+    let who = format!("{PERSON},{friend}");
+    let check = Command::new(python()).arg(PathBuf::from(env("LS_STANDIN")).join("teamcheck.py")).arg(out.join(night::MATCH_FILE)).arg(&who).arg(&out).output().expect("teamcheck.py");
+    let text = String::from_utf8_lossy(&check.stdout).to_string();
+    std::fs::write(out.join("teamcheck.txt"), &text).unwrap();
+    println!("teamcheck {who}:\n{text}");
+    ok &= check.status.success();
     let lines = night_lines(&out, "coop");
     let result = std::fs::read_to_string(out.join(night::RESULT_FILE)).unwrap_or_default();
     assert!(!result.is_empty(), "coop: the night has a result");

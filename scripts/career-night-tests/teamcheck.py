@@ -2,7 +2,8 @@
 """teamcheck.py: did a Career night start with the right teams? Run on a night's logs and files after
 it (the bench night runner and the PC local-game test call it).
 
-  teamcheck.py <career_match.ini> <person name or -> <dir with the night's logs and json>
+  teamcheck.py <career_match.ini> <person name(s), comma-separated, or -> <dir with the night's logs and json>
+  (a co-op night: the host and the friends; humans= in the night's file names the friends too)
 
 Checks, each from its own source:
   1. gm_scrim's line in the AMX log (amx_*.log), "lineup at the start (ok)", from the server's player list
@@ -35,8 +36,14 @@ def main():
     m = ini(ini_path)
     clans = [set(x for x in m.get('bots%d' % c, '').split(',') if x) for c in (0, 1)]
     human = int(m.get('human', '-1'))
-    if person != '-' and human in (0, 1):
-        clans[human].add(person)
+    people = [p for p in person.split(',') if p and p != '-']
+    if human in (0, 1):
+        clans[human].update(people)
+        # (a co-op night: humans=<SteamID>|<game name>|<pos>;... play for the person's clan)
+        for h in m.get('humans', '').split(';'):
+            f = h.split('|')
+            if len(f) >= 2 and f[1]:
+                clans[human].add(f[1])
     names = [m.get('team0', 'Team 1'), m.get('team1', 'Team 2')]
     fails = []
 
@@ -60,6 +67,9 @@ def main():
         print('lineup line:', ok, '| CT', ct_clan, ':', ct, '| T', t_clan, ':', t.strip())
         if ok != 'ok':
             fails.append('gm_scrim says the lineup was WRONG')
+        sizes = [len([x for x in lst.split(', ') if x.strip()]) for lst in (ct, t)]
+        if sizes[0] != sizes[1]:
+            fails.append('the sides are not the same size at the start: CT %d, T %d' % tuple(sizes))
         for side, lst in (('CT', ct), ('T', t)):
             cs = {clan_of(x.strip()) for x in lst.split(', ') if x.strip()}
             if len(cs) != 1 or -1 in cs:
@@ -105,8 +115,9 @@ def main():
     print('first half from kills: %s %s, %s %s (%d players seen, %d rounds)' % (names[0], sorted(side_of[0]), names[1], sorted(side_of[1]), len(teams), rounds))
     if len(side_of[0]) != 1 or len(side_of[1]) != 1 or side_of[0] == side_of[1]:
         fails.append('the clans did not play the first half on two different teams')
-    if person != '-' and human in (0, 1) and person in teams and teams[person] != side_of[human]:
-        fails.append('the person played on %s, their clan on %s' % (teams[person], side_of[human]))
+    for who in people:
+        if human in (0, 1) and who in teams and teams[who] != side_of[human]:
+            fails.append('%s played on %s, their clan on %s' % (who, teams[who], side_of[human]))
 
     # 3. the result's lineup
     js = None
