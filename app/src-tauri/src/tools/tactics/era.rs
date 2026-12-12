@@ -8,6 +8,11 @@
 //! Matchmaking and LAN party "era-main"; the Open level is Career's) and the map has no maps/<map>.lsp of the
 //! person's own: their Tactics always win.
 
+/// The maps whose books are proven not to make bots worse (A/B: each side's book against plain bots, 120 rounds,
+/// tactics-research HANDOVER-playbook.md); only these go beside the maps. A map joins when its A/B passes.
+/// de_dust2: T 72% vs 54% plain, CT 52% vs 54% (2026-12-10/11), and the Quick play style A/Bs.
+pub const PROVEN: &[&str] = &["de_dust2"];
+
 /// (map, the book)
 pub const BOOKS: &[(&str, &str)] = &[
     ("de_aztec", include_str!("era/de_aztec.lsp")),
@@ -155,6 +160,7 @@ mod tests {
     #[test]
     fn every_era_book_is_a_good_tactics_file() {
         assert!(BOOKS.len() >= 18);
+        assert!(PROVEN.iter().all(|m| BOOKS.iter().any(|(b, _)| b == m)));
         for (map, text) in BOOKS {
             let (t, _) = crate::tools::tactics::format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
             assert!(crate::tools::tactics::format::problem(&t).is_none(), "{map}: {:?}", crate::tools::tactics::format::problem(&t));
