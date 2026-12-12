@@ -417,8 +417,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   picks 2 / bookPicks 2 ("Project_kr pistol mid-heavy", "Project_kr: squeeze B"); scrim 2-9, TEAMCHECK PASS, LO3 1/2/3, trail 3043,
   picks 34 / bookPicks 34, **voices 13**; match 0-7, TEAMCHECK PASS, LO3, trail 2112, picks 19 / bookPicks 19, **voices 12** (0-2
   before voicefix). Lines like "[NS]clamp (mic sometimes) says 'mid lit' (pack heslow, 0.7 s), heard by 8", "'planted a'
-  (pack planting)", "'wtf move dude' (pack what)": chat lines matched onto pack phrases (the near matches). Co-op and inferno:
-  person-coop6.log, person-inferno2.log.
+  (pack planting)", "'wtf move dude' (pack what)": chat lines matched onto pack phrases (the near matches).
+  **Co-op PASS with the plans fix (7659c4259):** 2-7, TEAMCHECK PASS, LO3 1/2/3, trail 3512, **picks 23 / bookPicks 23** (0 before:
+  the trail said noplan), **voices 8**. Inferno: person-inferno2.log.
 - **crashfix-120 9e7614ce** (LsWatchdogStop at GameShutdown: vectored handler removed, previous unhandled-exception filter back, the
   watchdog thread ended and holding a DLL reference it drops with FreeLibraryAndExitThread; Linux: previous signal handlers back,
   the thread joined) merged clean as **ls-120cut10 4a7110f4**. **Windows brain-cut10g.dll 489D8746C3CF** (rgn10g.cmd), **Linux
