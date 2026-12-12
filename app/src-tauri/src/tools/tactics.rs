@@ -3,6 +3,7 @@
 //! every round's start). No file: the bots play as they always did. The game writes to it too
 //! (/savethrow), so a save reads it again first and keeps the throws that are there.
 
+pub mod era;
 pub mod format;
 
 use super::{blocking, find_map, json_answer, Done, Fail};

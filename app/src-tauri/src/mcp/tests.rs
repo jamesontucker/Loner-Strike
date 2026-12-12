@@ -2677,3 +2677,14 @@ fn career_game_feel_routes() {
     assert_eq!(p("GET", "/api/career/c1/scrapbook/w3.png", json!({})), routes::Policy::Read);
     assert!(matches!(p("GET", "/career-report/abc", json!({})), routes::Policy::UserOnly(_)));
 }
+
+#[test]
+fn bot_style_note_says_which_styles_run_the_era_playbooks() {
+    let n = crate::mcp::settings_tools::note("gm_botstyle").expect("a note for the bot style");
+    for s in ["5 Locked in", "7 Gods", "2 Matchmaking", "9 LAN party"] {
+        let part = n.split("; ").find(|p| p.starts_with(s)).unwrap_or_else(|| panic!("{s} in {n}"));
+        assert!(part.contains("era playbooks") || part.contains("era plays"), "{part}");
+    }
+    let pub_note = n.split("; ").find(|p| p.starts_with("1 Pub")).unwrap();
+    assert!(!pub_note.contains("era playbooks") && !pub_note.contains("era plays"), "{pub_note}");
+}

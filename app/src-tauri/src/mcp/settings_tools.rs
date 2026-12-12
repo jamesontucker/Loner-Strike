@@ -91,6 +91,18 @@ const NOTES_UP_TO: usize = 40;
 pub fn note(cvar: &str) -> Option<String> {
     static NOTES: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
     let v = NOTES.get_or_init(|| serde_json::from_str(include_str!("../../../ui/src/locales/en/rules.json")).unwrap_or_default());
+    if cvar == "gm_botstyle" {
+        // (the Bots page's words for each style: games.json botStyleNote, e.g. which styles run the era playbooks)
+        static STYLES: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+        let g = STYLES.get_or_init(|| serde_json::from_str(include_str!("../../../ui/src/locales/en/games.json")).unwrap_or_default());
+        let (names, notes) = (&g["botStyle"], &g["botStyleNote"]);
+        let mut keys: Vec<&String> = notes.as_object().map(|o| o.keys().collect()).unwrap_or_default();
+        keys.sort_by_key(|k| k.parse::<u32>().unwrap_or(99));
+        let all: Vec<String> = keys.iter().map(|k| format!("{} {}: {}", k, names[k.as_str()].as_str().unwrap_or(""), notes[k.as_str()].as_str().unwrap_or(""))).collect();
+        if !all.is_empty() {
+            return Some(all.join("; "));
+        }
+    }
     ["notes", "info"].iter().find_map(|k| v[k][cvar].as_str()).map(String::from)
 }
 
