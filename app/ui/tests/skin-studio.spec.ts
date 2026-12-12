@@ -112,17 +112,17 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
   await expect(page.getByText(new RegExp(`${NAME} is in your game|Applied, except`))).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".sks-status")).toHaveText("In your game");
   const saved = (await skinsList(page)).getByRole("listitem").filter({ hasText: NAME });
-  await expect(saved.getByText("In game", { exact: true })).toBeVisible();
+  await expect(saved.getByText(/\u00b7 In game$/)).toBeVisible();
   await page.waitForTimeout(400);
   await shots("3-applied");
   await noSideScroll(page);
   await saved.getByRole("button", { name: "Take out" }).click();
   await expect(page.getByText(/has its own look again/)).toBeVisible({ timeout: 20_000 });
-  await expect(saved.getByText("In game", { exact: true })).toHaveCount(0);
+  await expect(saved.getByText(/\u00b7 In game$/)).toHaveCount(0);
 
   // apply it from the list, open it to edit, then delete it
   await saved.getByRole("button", { name: "Put in game" }).click();
-  await expect(saved.getByText("In game", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(saved.getByText(/\u00b7 In game$/)).toBeVisible({ timeout: 20_000 });
   await saved.locator(".sks-saved-open").click();
   await expect(page.getByLabel("Name")).toHaveValue(NAME);
   await skinsList(page);
