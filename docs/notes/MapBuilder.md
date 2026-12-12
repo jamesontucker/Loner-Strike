@@ -150,3 +150,36 @@ ls_lab.map, README.md has the layout); ships as plugins/game/maps/ls_lab.bsp/.na
   from the lowest spot in the atrium, open to the arcade on all sides. That also keeps them off the gallery (11 % of
   shots from up there). Options for the user: put lst_base's origin (the fall-back spot) on open floor or raise the
   pit, give the plugin a map rally point on the gallery, or fewer/narrower ways in for 8 defenders. Not changed.
+
+### 2026-12-12 — ls_lab: map-side fixes for the fall-backs, and two stuck spots
+- **Fall-back spot:** the sunken seating pit is gone. Its floor is now the atrium's, with a ring of four low benches round
+  lst_base's origin (0 16 0). I kept lst_base where it is: its box is centred on the origin and starts 64 under it,
+  so moving the origin (off the pit, or up to the gallery) would either grow the box into the side rooms or drop the
+  atrium floor from it. The overrun box is unchanged.
+- **Hold spots:** 12 lst_hold. Eight are on the gallery: the four corners, the strips over the cargo, lobby and
+  service doors, and the control room's door. Two are inside the control room at the window wall, plus the server
+  room (G5) and maintenance (G6). gm_laststand drops every hold and sends all bots to the middle whenever 3+
+  creatures are inside the base box, so the spots only count between fall-backs.
+- **Two stuck clusters found and fixed** (gatherings that gm_lsmeasure flagged: 15 s still, not attacking, away from
+  gates). gm_laststand's idle recall sends a creature to a spot just outside the nearest gate. For G6 and G5 that spot
+  is up on the platform or landing. The brain walks straight only within 160 u and 40 up; otherwise it stops at the
+  nearest floor it can reach, which was the dead-end strip beside each stair, under the platform or landing. Now:
+  - a full-height boiler casing north of the G6 stairs, and the truck-yard door moved west to keep its mouth clear;
+  - walls on both sides of the helipad stairs.
+  Neither spot shows up again in later runs.
+- **Sims** (same bench setup: ~/lssim, Normal, from wave 1; brain and plugins as before, unchanged since 12-11):
+  | runs | waves held | fall-backs | upper-floor shots | breaches G1-G6 |
+  |---|---|---|---|---|
+  | 8 bots, before (12-11) | 7, 5, 8 | 14, 8, 21 | 11 % | 15/23/19/23/11/8 % |
+  | 8 bots, pit + gallery holds | 5, 8, **10** | 12, 13, 23 | 6 % | 18/19/23/24/11/5 % |
+  | 12 bots, + boiler fix, control-room holds back | 7, **10**, 8 | 16, 16, 15 | 10 % | 9/27/25/29/7/4 % |
+  | 12 bots, final map (+ helipad walls) | **10**, 8 | 21, 27 | 14 % | 13/18/20/23/16/9 % |
+  Every loss was "everyone down", at waves 6-9. With 8 bots, 1 of 3 runs reached wave 10; with 12 bots, 2 of 5
+  (the wave grows with the defenders: 40 alive at most at 12). The upper-floor share stays under 20 %. Frame time
+  p99 was 11-27 ms at 8-12 bots on the shared bench; the 24-bot measurement waits for a quiet bench.
+- **What's left is the plugin's fall-back, not the map:** 12-27 fall-backs a run, each one taking every bot down to
+  the atrium floor. On ls_lab, any breach of G1-G4 puts creatures in the arcade, which is in the base box (it lies
+  under the gallery, which the box has to cover). Options (gm_laststand, not changed here):
+  - fall back to a map rally marker, or to the nearest raised hold spot;
+  - count "inside" only in the open atrium for the fall-back (the overrun rule can keep the whole box);
+  - keep the gallery holders up during a fall-back.

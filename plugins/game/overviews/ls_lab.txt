@@ -4,12 +4,12 @@
 global
 {
 	ZOOM	1.50
-	ORIGIN	0	-32	-32
+	ORIGIN	0	-32	0
 	ROTATED	1
 }
 
 layer
 {
 	IMAGE	"overviews/ls_lab.bmp"
-	HEIGHT	-32
+	HEIGHT	0
 }

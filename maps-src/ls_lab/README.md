@@ -62,7 +62,9 @@ yards and approaches the map is about 4900 x 3700.
   platform and stairs).
 - **Outside**: the truck yard (W) with the vehicle hangar off it (512 high) and the boiler hall (SW); the parking lot
   (E); the helipad (NE, deck at 64); the containment block (N: hall, cell corridor, four breached cells); the service
-  yard (S) and its lane to the sewer outfall.
+  yard (S) and its lane to the sewer outfall. The stairs up to G5's landing and G6's platform have solid walls beside
+  them (no floor next to a stair under the landing): creatures sent to guard those gates stood in such dead ends in
+  the sims.
 - **Six wave spawners**, each out of sight of the base: the collapsed tunnel off the cell corridor (N, G4), the truck
   yard's loading garage (W, G1), the parking garage (E, G2), the sewer outfall (S, G3), the end of the helipad's
   service road (NE, G5), the boiler hall (SW, G6 by the stairs and G1 by the yard door). Creatures walk stairs and
