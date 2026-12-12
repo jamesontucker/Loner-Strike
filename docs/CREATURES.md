@@ -483,6 +483,21 @@ bots, `lst_fliers 2`, waves 13-14): 397 edicts at most of 2265, 6 balls in fligh
 killed by players. **Animations** shown: controller float (hover), forward, backward, left, right, up, down, attack1,
 die1; stukabat Hover, Flying_cycler, Attack_claw, Flinch_small, Death_fall_simple, Land_ceiling, fall_cycler (the drop),
 Subtle_fidget / Preen_fidget / Swing_fidget (hanging; a passive one in ls_lab's hangar).
+**Rerun for the kill bar** (the 8-bot runs lost most waves, and fliers alive when a base falls go with it): 12 bots,
+one step easier (`lst_difficulty 0`, Easy), the same air spawners and re-jumps, 3 runs per map. The stand still
+doesn't hold 12-16 throughout (held: ls_outpost 12/14, 12/13/14, 12/13/15; ls_lab 12/15, 12/15, 12/14): 13 and 16
+fall most often. 8 bots from wave 1 with the whole economy (Easy, ls_outpost) held 1-12 and fell on 13.
+
+| | ls_outpost | ls_lab | all |
+|---|---|---|---|
+| fliers spawned (controller / stukabat) | 101 (38 / 63) | 131 (21 / 110) | 232 |
+| inside geometry / removed stuck | 0 of 3815 / 0 | 0 of 5878 / 0 | 0 / 0 (3 escapes) |
+| engaged within 20 s | 100 % | 100 % | 100 % |
+| killed by bots (of all spawned) | 79 % | 76 % | 77 % |
+| killed by bots (of those not swept away by a falling base) | 91 % | 100 % | 96 % |
+| flier share of creature damage | 16 % | 20 % | 18 % |
+| balls hitting a target moving across (> 100 u/s) | 10 % | 8 % | 9 % (61 of 683) |
+
 **Normal Last Stand unchanged** (ls_outpost waves 1-10, no air spawners, 8 bots, 2 runs each, the base = dr-120 869b3ebc
 brain + test-120 e7df79e26 plugins): base held 8 and 9 waves (fell on 9 and 10), the new build 6 and 10 (fell on 7, held
 all 10); wave times 1-6 base 29-92 s, new 35-70 s. The new build's short run lost three bots to wave 6's hound pack and
