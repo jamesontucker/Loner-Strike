@@ -32,9 +32,9 @@ export let BOT_RATING_INFO = "";
 // Matchmaking on average; Old-timers mostly Veteran level with a few a notch below)
 export let BOT_STYLES: [string, string][] = [];
 
-/** How good each bot style's players are, 1 (easy going) to 4 (very hard), by gm_botstyle value:
- *  Quick play's Bot style list groups by it and draws it as a small meter. */
-export const BOT_STYLE_SKILL: Record<string, 1 | 2 | 3 | 4> = { "0": 1, "4": 1, "1": 2, "8": 2, "9": 2, "2": 3, "10": 3, "3": 3, "5": 4, "7": 4, "6": 4 };
+/** Which of Quick play's Bot style groups each style is in, by how good its players are: 1 Easy
+ *  going, 2 Like a real server, 3 Good players, 4 Very hard (by gm_botstyle value). */
+export const BOT_STYLE_GROUP: Record<string, 1 | 2 | 3 | 4> = { "0": 1, "4": 1, "1": 2, "8": 2, "9": 2, "2": 3, "10": 3, "3": 3, "5": 4, "7": 4, "6": 4 };
 
 /** What each bot style is like, by gm_botstyle value. */
 export let BOT_STYLE_NOTE: Record<string, string> = {};
