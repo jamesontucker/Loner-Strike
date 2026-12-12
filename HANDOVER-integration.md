@@ -223,7 +223,17 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   server-sections + skin-studio-fake on the fake suites' setup (pw.c10hdr.config.ts, port 5251, LS_API closed, Edge, 1440 and
   1024): **42 passed, 4 skipped, 0 failed.** The Vite port trap (specs reusing a server on 5247): every c10 gate config starts its
   own Vite on its own port with --strictPort and reuseExistingServer: false, so a taken port fails the run instead of testing
-  another tree. Coming: pickers-120, studioprop-120.
+  another tree. Coming: pickers-120.
+- studioprop-120 14601c3b5 (147ca4294 + 35af76860 + the spec; UI only) merged clean as **a69183923**. studio-proposals.spec
+  on the walk setup (pw.c10prop.config.ts, port 5252, LS_API closed): **3/3**. The six against the real Rust test server
+  (propspec.cmd -> spec-prop.log; target-gn's current exe): creatures-qa4, creature-send, creature-picker,
+  creature-preview-switch, studio-testinplay, sim-report: **14 passed, 3 skipped (sim-report's: no report in hlcopy), 1 failed:
+  creatures-qa4:68 "Waves start from Last Stand's own lineup" - no "zombie" column header: the same test fails the same way on
+  c9 (pw9b.log) and in c10's first main suite (pwm.log), so it is hlcopy's Last Stand data, not studioprop.**
+- cargo after bases + both era-book merges (gn10c.cmd, target-gn): **1943 passed, the 5 known failed**, MCP coverage / questions /
+  night files pass. tsc 0. Plugins 36/37.
+- Person gate b (person10b.cmd): Quick play on Locked In: era files written, **QPBOOK style=5 file=era picks=1 bookPicks=1**
+  ("Bootman pistol fake to long A", a dust2 era-book plan). Nights: see person-nights3.log.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
