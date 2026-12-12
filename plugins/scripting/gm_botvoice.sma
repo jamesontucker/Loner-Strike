@@ -704,8 +704,8 @@ bool:all_hear(bot, bool:team)
 
 // what happened to each line (gm_botvoice_stats; gm_botvoice_log says each)
 enum { ST_PACK, ST_LIVE, ST_TYPED, ST_BUSY, ST_FAIL, ST_UNHEARD, ST_NOVOICE, ST_COUNT }
-new const WHY[ST_COUNT][] = { "says (pack)", "says (live)", "types (talk vs type)", "types (the channel stayed busy)",
-	"types (the live line didn't come)", "types (not everyone it's for can hear it)", "types (no voice for it: not in the pack, no live lines)" }
+new const WHY[ST_COUNT][] = { "pack", "live", "talk vs type", "the channel stayed busy",
+	"the live line didn't come", "not everyone it's for can hear it", "no voice for it: not in the pack, no live lines" }
 new g_St[ST_COUNT], Float:g_Credit
 
 // lines waiting for the channel (one speaker at a time)
@@ -871,10 +871,10 @@ decided(id, const text[], st)
 	new name[32]
 	get_user_name(id, name, charsmax(name))
 	if (st == ST_PACK || st == ST_LIVE)
-		log_amx("[botvoice] %s (%s, mic %s) %s '%s' (%.1f s), heard by %d", name, g_VName[g_Voice[id]], g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]],
-			WHY[st], text, g_Count[id] * g_Step[id], listeners(id))
+		log_amx("[botvoice] %s (%s, mic %s) says '%s' (%s, %.1f s), heard by %d", name, g_VName[g_Voice[id]], g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]],
+			text, WHY[st], g_Count[id] * g_Step[id], listeners(id))
 	else
-		log_amx("[botvoice] %s (mic %s) %s '%s'", name, g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]], WHY[st], text)
+		log_amx("[botvoice] %s (mic %s) types '%s' (%s)", name, g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]], text, WHY[st])
 }
 
 public cmd_stats()
