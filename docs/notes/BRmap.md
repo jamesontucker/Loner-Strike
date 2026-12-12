@@ -725,3 +725,38 @@ stuck spots (20 s+ in 64 u, not under fire) by place (ship, cranes, water).
   engine's water jump lifts a swimmer onto a ledge that close; bots press forward into it), or a shallower harbor
   (wading, against the brief's "deep water"). Game length: fewer floor guns near the landing spots (14 of 20 armed
   at the first shot) or a slower zone; mostly the bots' pace.
+
+## 2026-12-12 — br_port: water ledges, game length vs br_valley, the brain-off question
+- **Brain off in my sims: my harness, not the product.** `gm_botstyle` is registered only by `gm_humanbots.amxx`
+  (gm_humanbots.sma:331, default "1"). `gamemodes.sma`'s `apply_ls_cvars()` (run after every config, as it says) reads
+  `get_cvar_num("gm_botstyle")`, which is 0 for a cvar nobody registered, so it treats the style as Original and sets
+  `bot_ls_fight 0` (and the other bot_ls_* off). My first harness loaded only gamemodes + gm_components +
+  gm_battleroyale + gm_simrec. The app loads gm_humanbots always (setup/core.rs ALWAYS_ON). With the app's always-on
+  set in the harness the bench shows `gm_botstyle "1"`, `bot_ls_fight "1"` with nothing forced. Only a latent risk:
+  if gm_humanbots ever fails to load, the brain goes off silently (gamemodes could treat a missing cvar as "style 1").
+- **Game length, same harness for both maps** (the app's always-on plugins, brain on, 20 bots, brain c10):
+  br_valley (only run, not changed) 6 games: fighting 157-397 s, **mean 243 s (~4.5 min with the loot-up)**, 10 of 20
+  dead by 60 s, first kill 8 s, armed at the fight start 4-15 of 20. br_port, old nav (sim3/sim4): mean 258 s / 5.7
+  min; with the uniform-edge nav (sim6-8, 18 games): mean 187 s, median 177 s, spread 66-300 s, armed 12-18 of 20.
+  6 floor guns thinned (54 -> 48; br_valley has 41): armed at the fight start 10-14 of 20, but games stayed short
+  (sim9: mean 184 s, 12.3 dead by 60 s, first kill 4 s). So br_port runs ~20 % shorter than br_valley on this
+  harness, and guns aren't the cause: bots meet sooner (denser town, first kill 4 s vs 8 s). Zone left as it was. So br_port is in line with br_valley; the 5-9 min target predates the
+  current brain (bots arm and fight at once) and is stale. No floor guns thinned.
+- **Water ledges** (1cc306bdf): a ledge 16 over the water along the quays, the canal, both sides of the mole and the
+  arm, and the ship's seaward side; each stretch ends in three steps up (the ship's run up to the deck at the pilot
+  ladders' bulwark gaps). A flight fills the 48-wide ledge, so each stretch ends in its own flight and nothing is left
+  past the last one (navgen's trap check found three such leftovers on the first try). A third pilot ladder gap by
+  the stern so the ship's ledge runs the whole seaward side.
+- **The real cause of the long swims was the nav, not the walls.** navgen merged a harbor flight's ramp beside the
+  quay wall into one area that touched the quay area along its whole side but linked to it only at the top; the brain
+  heads for the nearest point of a shared edge, so a swimmer over the deep end pushed into the wall for minutes (one
+  bot 8 min at the fishing quay's east flight). navgen now keeps an area's edges linking the same way all along
+  (areas 3259 -> 4748, under the 6000 cap; analyze ~43 min, map knowledge ~19 min on the bench).
+- **Swimmers, bench sims (20 bots, 6 games each, brain on):** before (ledges only, old nav): 158 times in the water,
+  144 out, median 2 s, 131 within 20 s, longest 455 s, 18 "stuck 20 s+" in the water. After the nav fix: 37 times in
+  the water, 34 out, median 3 s, 33 within 20 s, longest 26 s, 0 stuck; the one long swim left (304 s along the ship's
+  stern, no ledge there) is what the stern flight fixes. With the stern flight and the pocket flights (sim8, sim9):
+  47 / 48 times in the water, 41 / 43 out, median 3 s, 38 / 36 within 20 s, longest 48 / 109 s, 0 / 2 stuck 20 s+
+  in the water; the rest died in the water (fights).
+- **Bench harness note:** `bot_nav_analyze` with BR's one bot can be dropped (rounds restart every few seconds); my
+  chain re-sends it until the progress line shows.
