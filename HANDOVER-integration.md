@@ -472,7 +472,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     server doesn't do, so this shows cut10g quits clean, not the fix itself (that's the investigation agent's debugger proof).
 - **pickers-120 d3e5cf2d2 (the last app piece) merged clean as a95f3a799** (mode picker search + Recently played; compact Bot style panel
   by difficulty, skill meters, keyboard). BOT_STYLE_SKILL covers all 11 styles; useBotFriends() callers fine with the optional flag;
-  play-pickers.spec.ts added to pw.c10fake. Gates: tsc + the full fake suites (pw12.cmd -> tsc12.log, pwf.log PWALLEND).
+  play-pickers.spec.ts added to pw.c10fake. Gates (pw12.cmd): **tsc 0; fake suites 728 passed, 0 failed, 48 skipped** (play-pickers
+  ran); **walkthroughs 75/75; website 24/24.**
 - **Final package (inst-c10) rebuild:** inst-c10\src synced from eeaa7e245 to a95f3a799 (192 changed files, none deleted or renamed;
   spot-checked by CRLF hash: nights.rs, Play.tsx, gamemodes.sma match), SOURCE.txt updated. Sidecars: only app\voice-agent changed
   since the last package (voicefix: game.rs, main.rs, mic.rs) -> ls-voice rebuilt (side11.cmd; the old one kept as
