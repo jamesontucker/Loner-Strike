@@ -60,9 +60,13 @@ yards and approaches the map is about 4900 x 3700.
 - **Outside**: the truck yard (W) with the vehicle hangar off it (512 high) and the boiler hall (SW); the parking lot
   (E); the helipad (NE, deck at 64); the containment block (N: hall, cell corridor, four breached cells); the service
   yard (S) and its lane to the sewer outfall.
-- **Six wave spawners**, each out of sight of the base: the cells (N, G4), the truck yard's loading garage (W, G1),
-  the parking garage (E, G2), the sewer outfall (S, G3), the helipad (NE, G5), the boiler hall (SW, G6 by the stairs
-  and G1 by the yard door). Creatures walk stairs and ramps, never ladders.
+- **Six wave spawners**, each out of sight of the base: the collapsed tunnel off the cell corridor (N, G4), the truck
+  yard's loading garage (W, G1), the parking garage (E, G2), the sewer outfall (S, G3), the end of the helipad's
+  service road (NE, G5), the boiler hall (SW, G6 by the stairs and G1 by the yard door). Creatures walk stairs and
+  ramps, never ladders. Walking to the first gate: 1,000-1,900 from each.
+  **v1 balance choice (yours to change in the hand edit):** the north and helipad spawners were 800 and 580 from G4
+  and G5, and those gates broke first; they now sit at the end of the tunnel and the service road (~1,300 and
+  ~1,400), in line with the others and the plan's 10-20 s approach. Gate health is unchanged.
 - **Supply drops**: two in the truck yard, two on the helipad. Defenders get out and back by ladder: from the
   offices' balcony down to the truck yard, from the server room's balcony down to the helipad (both start 76 up over
   a 40 step, like the atrium's).

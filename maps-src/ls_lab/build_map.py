@@ -182,9 +182,15 @@ V("parking", 1152, -768, 0, 1920, 320, SKY_Z, "park", sky="nse", sky_z=YARD_SKY)
 V("plane", 1920, -768, 0, 2432, -512, SKY_Z, "park", sky="nse", sky_z=YARD_SKY)
 V("pgarage", 2176, -1216, 0, 2432, -768, 192, "garage", light=(AMBER + " 70", 256, 0))
 V("helipad", 1152, 384, PAD_Z, 1920, 1024, SKY_Z, "pad", sky="nse", sky_z=PAD_Z + 48)
+# the helipad's service road north (v1 balance: its spawner sits at the far end, ~1,400 walking to G5, in line
+# with the other spawners' 10-20 s approach; the user can shorten it in the hand edit)
+V("heliroad", 1664, 1024, PAD_Z, 1920, 1856, SKY_Z, "pad", sky="new", sky_z=PAD_Z + 48)
 # north: the containment block (G4): hall, cell corridor, the breached cells (spawner N)
 V("cellhall", -752, 1024, 0, -368, 1312, 192, "cellblk", light=(RED + " 120", 256, 0))
 V("cellrow", -1312, 1312, 0, -112, 1504, 192, "cellblk", light=(RED + " 110", 300, 10))
+# the collapsed service tunnel off the cell corridor's west end (v1 balance: the north spawner is at its far end,
+# ~1,300 walking to G4, not in a cell 800 from it; the user can change it in the hand edit)
+V("celltunnel", -1888, 1344, 0, -1312, 1472, 160, "outfall", light=(GREEN + " 70", 300, 10))
 CELLS = [(-1280, -1088), (-1024, -832), (-480, -288), (-224, -32)]
 for i, (cx0, cx1) in enumerate(CELLS):
     V("cell%d" % i, cx0, 1536, 0, cx1, 1760, 160, "cell", light=(GREEN + " 80", 400, 10))
@@ -704,6 +710,8 @@ rail(1152, 416, 1280, 424, UP)
 rail(1272, 424, 1280, 464, UP)
 rail(1272, 528, 1280, 568, UP)
 group("helipad props")
+P(box(1680, 1312, PAD_Z, 1776, 1504, PAD_Z + 112, "OUT_DMP3A", top="OUT_DMPLID"))      # a van on the service road
+P(box(1840, 1600, PAD_Z, 1904, 1664, PAD_Z + 64, "MltryCrteSd", top="MltryCrteTp"))
 P(box(1536, 512, PAD_Z, 1792, 768, PAD_Z + 2, "LAB1_HELPAD"))
 P(box(1824, 896, PAD_Z, 1888, 960, PAD_Z + 64, "MltryCrteSd", top="MltryCrteTp"))
 # --- north: the cell block; south: the service yard's dumpster, the outfall's grate
@@ -794,8 +802,8 @@ for sx, sy, fz, yaw in T_SPAWNS:
     point("info_player_deathmatch", sx, sy, fz + 36, angles="0 %d 0" % yaw)
 
 wave = dict(team=1, radius=96, rate=1.2)
-SPAWNERS = [("Containment cells", -1184, 1680, 0), ("Truck yard", -2304, -832, 0), ("Parking lot", 2304, -1088, 0),
-            ("Sewer outfall", -960, -1792, 0), ("Helipad", 1696, 960, PAD_Z), ("Boiler hall", -1888, -1328, 0)]
+SPAWNERS = [("Cell tunnel", -1824, 1408, 0), ("Truck yard", -2304, -832, 0), ("Parking lot", 2304, -1088, 0),
+            ("Sewer outfall", -960, -1792, 0), ("Helipad road", 1792, 1776, PAD_Z), ("Boiler hall", -1888, -1328, 0)]
 for name, x, y, fz in SPAWNERS:
     point("ls_wave_spawner", x, y, fz + 8, name=name, **wave)
 # air spawners (fliers only: the walkers all come from the ground ones above): under the broken skylight,
@@ -882,7 +890,7 @@ for px, py in POSTS:
     P(box(px - 8, py - 8, zf, px + 8, py + 8, zf + 224, METAL))
     D(box(px - 24, py - 24, zf + 224, px + 24, py + 24, zf + 232, METAL, bottom="~LIGHT3A"))
     light(px + 32, py, zf + 208, ("255 190 120 200" if zf == 0 else "220 230 255 240"))
-for lx, ly, lz, col in [(-1184, 1600, 120, GREEN + " 60"), (-960, -1700, 140, GREEN + " 60"), (2304, -1000, 160, AMBER + " 60"),
+for lx, ly, lz, col in [(-1184, 1600, 120, GREEN + " 60"), (1792, 1200, PAD_Z + 180, AMBER + " 80"), (1792, 1700, PAD_Z + 160, AMBER + " 60"), (-960, -1700, 140, GREEN + " 60"), (2304, -1000, 160, AMBER + " 60"),
                         (-2304, -700, 160, AMBER + " 60"), (-1700, -1300, 380, AMBER + " 90"), (-1600, 900, 460, COOL + " 100")]:
     light(lx, ly, lz, col)
 
