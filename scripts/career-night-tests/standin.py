@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""standin.py: a stand-in person for Career night tests. A minimal GoldSrc (protocol 48) client
+that joins a LAN server (sv_lan 1, from 127.0.0.1) as a real player, not a bot: the server, the
+game DLL and AMX Mod X see a person (STEAM_ID_LAN), the same as the person at a listen server or a
+friend joining. No game, no window, no Steam: it never draws or moves, it only stays connected and
+sends client commands.
+
+  standin.py <port> <name> [--cmds FILE] [--script "0.5:jointeam 1;0.6:joinclass 5;40:say /ready"]
+             [--secs N] [--host 127.0.0.1]
+
+--script: "<seconds after spawn>:<client command>;..." sent in order. --cmds FILE: every new line
+written to FILE later is sent as a client command too (a test runner drives it). Prints one line
+per event (connected, spawned, sent, gone) and exits when the server drops it, after --secs, or
+when FILE gets a line "quit".
+
+Only for test servers: LAN mode accepts the empty Steam ticket (ReHLDS SV_ConnectClient_internal:
+a failed Steam validation is let in when sv_lan is on). Never point it at a public server.
+"""
+import argparse
+import bz2
+import os
+import socket
+import struct
+import sys
+import time
+
+T2 = bytes([0x05, 0x61, 0x7A, 0xED, 0x1B, 0xCA, 0x0D, 0x9B, 0x4A, 0xF1, 0x64, 0xC7, 0xB5, 0x8E, 0xDF, 0xA0])
+T3 = bytes([0x20, 0x07, 0x13, 0x61, 0x03, 0x45, 0x17, 0x72, 0x0A, 0x2D, 0x48, 0x0C, 0x4A, 0x12, 0xA9, 0xB5])
+M32 = 0xFFFFFFFF
+
+
+def _swap(c):
+    return struct.unpack('<I', struct.pack('>I', c))[0]
+
+
+def _xor_bytes(c, i, table):
+    b = bytearray(struct.pack('<I', c))
+    for j in range(4):
+        b[j] ^= (0xA5 | (j << j) | j | table[(i + j) & 15]) & 0xFF
+    return struct.unpack('<I', bytes(b))[0]
+
+
+def munge(data, seq, table=T2):
+    """COM_Munge2 / COM_Munge3 (common.cpp, the generic version)"""
+    out = bytearray(data)
+    for i in range(len(data) // 4):
+        c = struct.unpack_from('<I', out, i * 4)[0]
+        c ^= (~seq) & M32
+        c = _swap(c)
+        c = _xor_bytes(c, i, table)
+        c ^= seq & M32
+        struct.pack_into('<I', out, i * 4, c)
+    return bytes(out)
+
+
+def unmunge(data, seq, table=T2):
+    """COM_UnMunge2 / COM_UnMunge3"""
+    out = bytearray(data)
+    for i in range(len(data) // 4):
+        c = struct.unpack_from('<I', out, i * 4)[0]
+        c ^= seq & M32
+        c = _xor_bytes(c, i, table)
+        c = _swap(c)
+        c ^= (~seq) & M32
+        struct.pack_into('<I', out, i * 4, c)
+    return bytes(out)
+
+
+def say(*a):
+    print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+class Client:
+    def __init__(self, host, port, name):
+        self.addr = (host, port)
+        self.name = name
+        self.s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.s.settimeout(0.05)
+        self.out_seq = 1
+        self.in_seq = 0
+        self.in_rel = 0
+        self.frags = {}
+        self.spawncount = None
+        self.crc = None
+        self.playernum = None
+        self.spawned = False
+        self.reconnects = 0
+        self.new_at = 0.0
+        self.last_in = time.time()
+
+    def oob(self, text, extra=b''):
+        self.s.sendto(b'\xff\xff\xff\xff' + text.encode('latin-1') + extra, self.addr)
+
+    def oob_reply(self, wait=5.0):
+        end = time.time() + wait
+        while time.time() < end:
+            try:
+                d, a = self.s.recvfrom(65536)
+            except socket.timeout:
+                continue
+            if a[1] == self.addr[1] and d[:4] == b'\xff\xff\xff\xff':
+                return d[4:]
+        return None
+
+    def connect(self):
+        # (the server may still be starting: asked again for up to a minute)
+        r = None
+        for _ in range(30):
+            self.oob('getchallenge steam\n')
+            r = self.oob_reply(2.0)
+            if r:
+                break
+        if not r or not r.startswith(b'A00000000'):
+            raise SystemExit('no challenge: %r' % (r,))
+        chal = r.split()[1].decode()
+        prot = '\\prot\\3\\unique\\-1\\raw\\steam\\cdkey\\' + 'f' * 32
+        info = '\\name\\%s\\model\\gordon\\topcolor\\0\\bottomcolor\\0\\rate\\25000\\cl_updaterate\\60\\cl_lw\\1\\cl_lc\\1\\_vgui_menus\\0\\_ah\\0\\lang\\en' % self.name
+        self.oob('connect 48 %s "%s" "%s"\n' % (chal, prot, info), b'\x00' * 32)
+        # (late answers to the earlier challenge requests are passed over)
+        end = time.time() + 10
+        r = None
+        while time.time() < end:
+            r = self.oob_reply(1.0)
+            if r and not r.startswith(b'A'):
+                break
+        if not r or not r.startswith(b'B'):
+            raise SystemExit('refused: %r' % (r,))
+        say('connected', r.decode('latin-1', 'replace').strip())
+        self.last_in = time.time()
+
+    def send(self, payload=b''):
+        if len(payload) < 8:
+            payload += b'\x01' * (8 - len(payload))  # clc_nop
+        w1 = self.out_seq & 0x3FFFFFFF
+        w2 = (self.in_seq & 0x3FFFFFFF) | (self.in_rel << 31)
+        seq = self.out_seq & 0xFF
+        self.out_seq += 1
+        self.s.sendto(struct.pack('<II', w1, w2) + munge(payload, seq), self.addr)
+
+    def cmd(self, text):
+        # clc_stringcmd (unreliable: a loopback LAN doesn't lose packets)
+        self.send(b'\x03' + text.encode('latin-1') + b'\x00')
+
+    def poll(self):
+        try:
+            d, a = self.s.recvfrom(65536)
+        except socket.timeout:
+            return None
+        if a[1] != self.addr[1]:
+            return None
+        self.last_in = time.time()
+        if d[:4] == b'\xff\xff\xff\xff':
+            say('server says', d[4:].decode('latin-1', 'replace').strip())
+            return 'oob'
+        w1, w2 = struct.unpack_from('<II', d)
+        seq = w1 & 0x3FFFFFFF
+        if seq <= self.in_seq:
+            return None
+        body = unmunge(d[8:], w1 & 0xFF)
+        self.in_seq = seq
+        if w1 >> 31:
+            self.in_rel ^= 1
+            # a map change (gamemodes reloads the map for the night's bot profile, a changelevel):
+            # the server's svc_stufftext "reconnect", obeyed as the game does, "new" again over this
+            # connection. (Found in the raw reliable bytes: this client parses no other messages.)
+            if b'\x09reconnect\n\x00' in body:
+                self.reconnects += 1
+                self.spawncount = None
+                self.frags = {}
+                self.spawned = False
+                say('server asks to reconnect (map change)')
+                self.cmd('new')
+                self.new_at = time.time()
+        pos = 0
+        if w1 & (1 << 30):
+            hdr = []
+            for stream in range(2):
+                if body[pos]:
+                    fid, off, ln = struct.unpack_from('<Ihh', body, pos + 1)
+                    hdr.append((stream, fid, off, ln))
+                    pos += 9
+                else:
+                    pos += 1
+            rest = body[pos:]
+            for stream, fid, off, ln in hdr:
+                if stream == 0:
+                    self.frag(fid, rest[off:off + ln])
+        return 'packet'
+
+    def frag(self, fid, chunk):
+        bid, total = (fid >> 16) & 0xFFFF, fid & 0xFFFF
+        self.frags[bid] = chunk
+        if len(self.frags) < total or self.spawncount is not None:
+            return
+        data = b''.join(self.frags[i] for i in sorted(self.frags))
+        self.frags = {}
+        if data[:4] == b'BZ2\x00':
+            data = bz2.decompress(data[4:])
+        self.serverinfo(data)
+
+    def serverinfo(self, data):
+        i = data.find(b'\x0b\x30\x00\x00\x00')  # svc_serverinfo, protocol 48
+        if i < 0:
+            return
+        spawncount, crc_m = struct.unpack_from('<ii', data, i + 5)
+        maxclients, playernum = data[i + 13 + 16], data[i + 14 + 16]
+        crc = unmunge(struct.pack('<i', crc_m), (-1 - playernum) & 0xFF, T3)
+        self.spawncount, self.playernum = spawncount, playernum
+        # the map's CRC back, as the client's own map check (SV_Spawn_f unmunges it; a wrong one
+        # is dropped 5 s later)
+        sent = struct.unpack('<i', munge(crc, (-1 - spawncount) & 0xFF))[0]
+        self.crc = sent
+        say('serverinfo spawncount', spawncount, 'slot', playernum + 1, 'of', maxclients)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('port', type=int)
+    ap.add_argument('name')
+    ap.add_argument('--host', default='127.0.0.1')
+    ap.add_argument('--cmds')
+    ap.add_argument('--script', default='')
+    ap.add_argument('--secs', type=float, default=3600)
+    a = ap.parse_args()
+    c = Client(a.host, a.port, a.name)
+    c.connect()
+    c.cmd('new')
+    c.new_at = time.time()
+    t0 = time.time()
+    script = []
+    for part in [p for p in a.script.split(';') if p.strip()]:
+        at, text = part.split(':', 1)
+        script.append((float(at), text.strip()))
+    spawned_at = None
+    cmds_pos = 0
+    if a.cmds and os.path.exists(a.cmds):
+        cmds_pos = os.path.getsize(a.cmds)
+    last_send = 0.0
+    while time.time() - t0 < a.secs:
+        c.poll()
+        now = time.time()
+        if now - c.last_in > 15:
+            say('gone: nothing from the server for 15 s')
+            return 2
+        if not c.spawned and c.spawncount is not None:
+            c.cmd('spawn %d %d' % (c.spawncount, c.crc))
+            c.spawned = True
+            if spawned_at is None:
+                spawned_at = now
+            say('spawned')
+        if not c.spawned and c.spawncount is None and now - c.new_at > 8:
+            # (no answer to "new": the server was between maps; ask again)
+            c.cmd('new')
+            c.new_at = now
+        if spawned_at is not None and c.spawned:
+            while script and now - spawned_at >= script[0][0]:
+                text = script.pop(0)[1]
+                c.cmd(text)
+                say('sent', text)
+        if a.cmds and os.path.exists(a.cmds) and os.path.getsize(a.cmds) > cmds_pos:
+            with open(a.cmds, 'rb') as f:
+                f.seek(cmds_pos)
+                new = f.read()
+            cmds_pos += len(new)
+            for line in new.decode('latin-1').splitlines():
+                line = line.strip()
+                if line == 'quit':
+                    c.cmd('disconnect')
+                    say('quit')
+                    return 0
+                if line:
+                    c.cmd(line)
+                    say('sent', line)
+        if now - last_send >= 0.05:
+            c.send()
+            last_send = now
+        if spawned_at is None and now - t0 > 60:
+            say('gone: no serverinfo in 60 s')
+            return 3
+    c.cmd('disconnect')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

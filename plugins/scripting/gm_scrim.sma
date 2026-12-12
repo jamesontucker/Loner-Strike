@@ -161,6 +161,9 @@ new bool:g_LscMissed
 // left the server), "shutdown" (the server shut down cleanly: disconnect, quit, the window closed),
 // "fatal" (the engine's Sys_Error, its text in "fatal"). Only once the night has gone live.
 new bool:g_LscLive, g_LscEnd[12], g_LscFatal[160]
+// the teams as the match started (lsc_lineup_note): 1 each clan on its own side, 0 not, -1 not yet;
+// each side's names (CT, T) as JSON strings
+new g_LscLineupOk = -1, g_LscLineupSide[2][420]
 
 // ---- co-op Career (career_match.ini host=, humans=, spectators=) ---------------------------------
 // Up to five people play on your clan: the host (the person above: human=, youpos=; host=<SteamID>,
@@ -343,6 +346,10 @@ public plugin_cfg()
 		return
 	g_Lsc = lsc_load()
 	set_cvar_num("gm_scrim_career", g_Lsc ? 1 : 0)
+	// a Career night has only its own players: none from a saved bot count (Quick play's) in the
+	// seconds before lsc_begin (gamemodes keeps it at 0 too: career_clean)
+	if (g_Lsc)
+		set_cvar_num("bot_quota", 0)
 	// (not a Career night, or one without plan files: the map's own plans)
 	if (!g_Lsc || !g_LscPlans)
 		lsc_plans()
@@ -992,9 +999,14 @@ go_live(bool:swap)
 	g_PausePending = false
 	g_RosterN[0] = g_RosterN[1] = 0
 	g_AnnounceLive = true
-	// (a Career night: which clan is which match team, a clean sheet, or where it stopped)
+	// (a Career night: each clan on its own side, which clan is which match team, a clean sheet,
+	// or where it stopped)
 	if (g_Lsc)
+	{
+		if (lsc_lineup(true))
+			log_amx("[Match] Career night %s: the teams were mixed going live, put right", g_LscId)
 		lsc_live()
+	}
 	g_IgnoreEnd = true
 	msg(0, g_OtOn ? "SC_GOING_LIVE_OT" : "SC_GOING_LIVE", g_MaxRounds / 2 + 1, g_MaxRounds / 2)
 	// a Career night with the game feel: live on three restarts, like every league plugin
@@ -1109,6 +1121,8 @@ public ev_newround()
 		{
 			g_AnnounceLive = false
 			g_Lo3Left = 0
+			if (g_Lsc)
+				lsc_lineup_note()
 			if (!(feel_on() && feel_ask("feel_live")))
 			{
 				// (a little higher than the game's own center messages)
@@ -2284,6 +2298,8 @@ lsc_fix_cvars()
 lsc_begin()
 {
 	lsc_fix_cvars()
+	g_LscLineupOk = -1
+	g_LscLineupSide[0][0] = g_LscLineupSide[1][0] = 0
 	// the scoreboard's title: tonight's clans and what it is (the server's saved name comes back
 	// with the next normal game: it's set again from friends.cfg)
 	if (g_LscHost[0])
@@ -2328,21 +2344,143 @@ lsc_find(const name[])
 	return 0
 }
 
-// The side clan c plays on now: where its players are, else where it starts
+// The side clan c plays on now. Before the match (warmup) the side the night starts it on: team0
+// on side0, team1 on the other, never where someone happens to stand. (It followed the person: one
+// who joined T before the bots came in put their clan on T, and the other clan, with nobody in yet,
+// on its start side, T as well: both clans on T, 2026-12-11.) From the knife round on, where its
+// players are (the side vote's swap, half-time), else the other side of the other clan's
 CsTeams:lsc_side_of(c)
 {
-	for (new i = 0; i < g_LscBotN[c]; i++)
-	{
-		new p = lsc_find(g_LscBots[c][i])
-		if (p && on_team(p))
-			return cs_get_user_team(p)
-	}
-	if (c == g_LscHuman)
-		for (new p = 1; p <= MaxClients; p++)
-			if (is_human(p) && on_team(p) && (!g_LscCoop || lsc_is_person(p)))
-				return cs_get_user_team(p)
 	new CsTeams:other = g_LscStart0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT
-	return c == 0 ? g_LscStart0 : other
+	new CsTeams:start = c == 0 ? g_LscStart0 : other
+	if (g_Phase == PH_NONE || g_Phase == PH_WARMUP)
+		return start
+	for (new k = 0; k < 2; k++)
+	{
+		new cc = k ? 1 - c : c
+		for (new i = 0; i < g_LscBotN[cc]; i++)
+		{
+			new p = lsc_find(g_LscBots[cc][i])
+			if (p && on_team(p))
+				return k ? lsc_other(cs_get_user_team(p)) : cs_get_user_team(p)
+		}
+		if (cc == g_LscHuman)
+			for (new p = 1; p <= MaxClients; p++)
+				if (is_human(p) && on_team(p) && (!g_LscCoop || lsc_is_person(p)))
+					return k ? lsc_other(cs_get_user_team(p)) : cs_get_user_team(p)
+	}
+	return start
+}
+
+CsTeams:lsc_other(CsTeams:side)
+{
+	return side == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT
+}
+
+// The clan a player of tonight's is in (one of its bots by name, a friend's stand-in, the
+// person or a co-op friend); -1 anyone else (a stranger, a spectator)
+lsc_clan_of(id)
+{
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	for (new c = 0; c < 2; c++)
+		for (new i = 0; i < g_LscBotN[c]; i++)
+			if (equal(g_LscBots[c][i], name))
+				return c
+	if (g_LscHuman < 0)
+		return -1
+	for (new k = 1; k < g_LscPN; k++)
+		if (equal(g_LscPName[k], name))
+			return g_LscHuman
+	if (is_user_bot(id) || is_user_hltv(id) || (g_LscCoop && !lsc_is_person(id)))
+		return -1
+	return g_LscHuman
+}
+
+// A player of tonight's to their clan's side (warmup: back in in a moment)
+lsc_move(id, CsTeams:side)
+{
+	if (is_user_alive(id))
+		user_silentkill(id)
+	cs_set_user_team(id, side)
+	if (g_Phase == PH_WARMUP)
+		queue_respawn(id, 0.5)
+}
+
+// Each clan all on one side and the two on different sides (the person with their clan). fix: anyone
+// on the wrong side goes to their clan's: in warmup the night's start sides, later the side most of
+// the clan is on (after the knife round's vote the swap moved everyone). How many were (are) wrong.
+lsc_lineup(bool:fix)
+{
+	new n[2][2]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !on_team(p))
+			continue
+		new c = lsc_clan_of(p)
+		if (c >= 0)
+			n[c][cs_get_user_team(p) == CS_TEAM_CT ? 0 : 1]++
+	}
+	new CsTeams:want0
+	if (g_Phase == PH_WARMUP || g_Phase == PH_NONE)
+		want0 = g_LscStart0
+	else if (n[0][0] != n[0][1])
+		want0 = n[0][0] > n[0][1] ? CS_TEAM_CT : CS_TEAM_T
+	else if (n[1][0] != n[1][1])
+		want0 = n[1][0] > n[1][1] ? CS_TEAM_T : CS_TEAM_CT
+	else
+		want0 = g_LscStart0
+	new wrong = 0
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !on_team(p))
+			continue
+		new c = lsc_clan_of(p)
+		if (c < 0)
+			continue
+		new CsTeams:want = c == 0 ? want0 : lsc_other(want0)
+		if (cs_get_user_team(p) == want)
+			continue
+		wrong++
+		if (fix)
+		{
+			new name[32]
+			get_user_name(p, name, charsmax(name))
+			log_amx("[Match] Career night %s: %s (%s) was on %s, moved to %s", g_LscId, name, g_LscName[c],
+				cs_get_user_team(p) == CS_TEAM_CT ? "CT" : "T", want == CS_TEAM_CT ? "CT" : "T")
+			lsc_move(p, want)
+		}
+	}
+	return wrong
+}
+
+// The night's teams as the match starts (its first live round), from the server's own player list:
+// the AMX log line and career_live.json's "lineup" (the night tests check them)
+lsc_lineup_note()
+{
+	new names[2][300], json[2][420], cnt[2], clans[2] = { -1, -1 }, bool:mixed
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_hltv(p) || !on_team(p))
+			continue
+		new s = cs_get_user_team(p) == CS_TEAM_CT ? 0 : 1
+		new c = lsc_clan_of(p)
+		if (c < 0 || (clans[s] >= 0 && clans[s] != c))
+			mixed = true
+		if (c >= 0 && clans[s] < 0)
+			clans[s] = c
+		new name[32], esc[72]
+		get_user_name(p, name, charsmax(name))
+		json_escape(name, esc, charsmax(esc))
+		format(names[s], charsmax(names[]), "%s%s%s", names[s], cnt[s] ? ", " : "", name)
+		format(json[s], charsmax(json[]), "%s%s^"%s^"", json[s], cnt[s] ? "," : "", esc)
+		cnt[s]++
+	}
+	g_LscLineupOk = !mixed && cnt[0] && cnt[1] && clans[0] != clans[1] && !lsc_lineup(false) ? 1 : 0
+	copy(g_LscLineupSide[0], charsmax(g_LscLineupSide[]), json[0])
+	copy(g_LscLineupSide[1], charsmax(g_LscLineupSide[]), json[1])
+	log_amx("[Match] Career night %s lineup at the start (%s): CT %s: %s | T %s: %s", g_LscId, g_LscLineupOk ? "ok" : "WRONG",
+		clans[0] >= 0 ? g_LscName[clans[0]] : "?", names[0], clans[1] >= 0 ? g_LscName[clans[1]] : "?", names[1])
 }
 
 // The side your clan is on now (co-op)
@@ -2421,6 +2559,9 @@ public task_lsc_add()
 #define LSC_WAIT 90
 bool:lsc_warmup_tick()
 {
+	// tonight's players on their clan's side (anyone who came in on the other, by whatever: a
+	// person's own pick, a leftover bot_join_team)
+	lsc_lineup(true)
 	new humans = 0, ready = 0
 	new CsTeams:mine = g_LscHuman >= 0 ? lsc_side_of(g_LscHuman) : CS_TEAM_SPECTATOR
 	for (new p = 1; p <= MaxClients; p++)
@@ -3996,6 +4137,8 @@ lsc_write_json(const name[], bool:complete)
 		get_pcvar_string(pp, plan, charsmax(plan))
 	json_escape(plan, pesc, charsmax(pesc))
 	fprintf(f, "],^"side^":^"%s^",^"pauses^":%d,^"plan^":^"%s^"", ours == CS_TEAM_T ? "T" : "CT", g_PausesLeft[g_LscOf0], pesc)
+	// the teams as the match started (lsc_lineup_note; ok -1 not started yet)
+	fprintf(f, ",^"lineup^":{^"ok^":%d,^"ct^":[%s],^"t^":[%s]}", g_LscLineupOk, g_LscLineupSide[0], g_LscLineupSide[1])
 	// co-op: tonight's people (0 the host, then the friends by game name) and who dropped when
 	if (g_LscCoop)
 	{

@@ -341,10 +341,24 @@ pub fn open_steam_url(hl: &Path, url: &str) -> Result<(), String> {
     }
 }
 
+/// Tests only: the game's start goes here instead of Steam, with the same game folder, app id and
+/// options (career/localrun.rs runs a server copy as the person's own game, a stand-in person
+/// joining it). While it's set, sys::game_running answers TEST_GAME_UP.
+#[cfg(test)]
+pub type TestLaunch = Box<dyn Fn(&Path, &str, &[String]) -> Result<(), String> + Send>;
+#[cfg(test)]
+pub static TEST_LAUNCH: std::sync::Mutex<Option<TestLaunch>> = std::sync::Mutex::new(None);
+#[cfg(test)]
+pub static TEST_GAME_UP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
     // on Windows these go through a shell (Steam's URL handler): plain characters only
     if !appid.chars().all(|c| c.is_ascii_digit()) || !args.iter().all(|a| a.chars().all(|c| c.is_ascii_alphanumeric() || "+-_.:/".contains(c))) {
         return Err("Those launch options can't be used.".into());
+    }
+    #[cfg(test)]
+    if let Some(f) = TEST_LAUNCH.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
+        return f(hl, appid, args);
     }
     if crate::backup::restoring_game(hl) {
         return Err(crate::backup::RESTORING_GAME.into());

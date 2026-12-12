@@ -1544,11 +1544,28 @@ public feel_lo3(a, b, c, d, e, f)
 	return g_On && g_Lv[F_MATCHINFO] ? 3 : 0
 }
 
+// each of the three restarts, said big as it happens: LIVE ON 3, LIVE ON 2, LIVE ON 1, then
+// feel_live's LIVE! LIVE! LIVE! (only a chat line before, the restarts looked like the game
+// misbehaving). Held 1.5 s, about the restarts' pace, and waiting up to 9 s for room: the warmup's
+// kill feed keeps the place taken for up to 6 s after its last kill (its box meets ours), and
+// LIVE ON 3 ran out waiting at 6 s (bench, 2026-12-11)
 public feel_lo3_step(n, b, c, d, e, f)
 {
 	if (!g_On)
 		return 0
-	tag_chat("%L", LANG_SERVER, "CF_RESTART_N", n, 3)
+	new left = clamp(4 - n, 1, 3)
+	new t[TXT]
+	formatex(t, charsmax(t), "%L", LANG_SERVER, "CF_LO3_HUD", left)
+	queue_text(LSR_MATCH, LSP_TOP, 0x33FF33, 1.5, 9.0, t)
+	tag_chat("%L", LANG_SERVER, "CF_LO3_CHAT", left, n, 3)
+	if (g_HudLog)
+	{
+		new Float:now = get_gametime()
+		log_amx("[feelhud] lo3 step %d t=%.2f queue %d busy %.2f %.2f %.2f", n, now, g_QN, g_RegBusy[0] - now, g_RegBusy[1] - now, g_RegBusy[2] - now)
+		for (new o = 0; o < LSO_COUNT; o++)
+			if (g_OccUntil[0][o] > now)
+				log_amx("[feelhud] lo3 step %d: occupied %d for %.2f", n, o, g_OccUntil[0][o] - now)
+	}
 	return 1
 }
 
