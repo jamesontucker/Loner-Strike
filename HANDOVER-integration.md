@@ -401,6 +401,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   (gm_botvoice_p, gm_botvoice_mics, gm_botvoice_replace, gm_botvoice_live_p). Plugins 36/37, install-built 146 (100/46/0), tsc 0.
 - de_inferno proven: qp-books-120 cf93576d2 (c8c8a347f) and career-playbook c71c17121 (d1dfea026), both clean; both PROVEN lists
   ["de_dust2", "de_inferno"]. tac-doctrine stays 8399f098.
+- **Era books proven per side (coordinator 12-12):** qp-books-120 8aa2e5b8d (f1cc586a8) and career-playbook 3dd9f2b66 (935bd2670),
+  both clean: PROVEN is now (map, T, CT) - dust2, inferno, cbble both sides; nuke and train T only (Quick play: an unproven side
+  plays plain bots, setup writes era::proven_text; Career: the style's template playbook). The person gate's code followed
+  (eed78e75a: proven_text, find the map in the list). Tests (gtac2.cmd, target-gn): tools::tactics 13 passed, **career:: 254
+  passed**, setup:: 38 passed + the 2 known pyrandom failures, mcp:: 73 passed, MCP route coverage passes. Nuke / train CT
+  retests may add a commit.
 - **Co-op nights played without plans (found by the person gate's book check, there since the co-op gate began: every co-op
   trail line "noplan")** - fixed in **7659c4259**: coop/nights.rs added plans=1 only to the text files' list, but the night's
   career_match.ini is a staged file (`bin`) written over the text ones on the hidden server, so gm_scrim never pointed the brain
