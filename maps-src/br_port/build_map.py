@@ -475,6 +475,8 @@ def sea_cell(i, j):
 
 
 SEA = set((i, j) for i in range(N) for j in range(N) if sea_cell(i, j))
+CANAL = set((14, j) for j in range(8, 12))     # the old dock canal: shallower (floor -144), so steps fit between its crossings
+CANAL_Z = -144
 
 # flat pads under places: (name, x0, y0, x1, y1, z)
 PADS = [
@@ -759,7 +761,7 @@ def ground(x, y):
     i, j = ci(x), ci(y)
     k = KIND.get((i, j))
     if k == "sea":
-        return SEA_Z
+        return CANAL_Z if (i, j) in CANAL else SEA_Z
     if k and k.startswith("mesa:"):
         return int(k[5:])
     i, j = min(max(i, 0), N - 1), min(max(j, 0), N - 1)
@@ -1106,8 +1108,10 @@ for c, name in TRENCH_CELLS.items():
 for (i, j) in HATCHES:
     OPEN_RECTS.append((cx(i) + 80, cx(j) + 80, cx(i) + 176, cx(j) + 176, TUN_Z))
     OPEN_RECTS.append((cx(i), cx(j), cx(i + 1), cx(j + 1), TUN_Z))   # the room at the hatch's foot
-for i0, j0, i1, j1, _k in merge_cells({c: 1 for c in SEA}):          # the water's cells: open from the sea floor up
+for i0, j0, i1, j1, _k in merge_cells({c: 1 for c in SEA if c not in CANAL}):    # the water's cells: open from the sea floor up
     OPEN_RECTS.append((cx(i0), cx(j0), cx(i1), cx(j1), SEA_Z))
+for i0, j0, i1, j1, _k in merge_cells({c: 1 for c in CANAL}):
+    OPEN_RECTS.append((cx(i0), cx(j0), cx(i1), cx(j1), CANAL_Z))
 
 xs = sorted({-E, E} | {r[0] for r in OPEN_RECTS} | {r[2] for r in OPEN_RECTS})
 ys = sorted({-E, E} | {r[1] for r in OPEN_RECTS} | {r[3] for r in OPEN_RECTS})
@@ -1640,13 +1644,14 @@ def water_ladder(x, y, face, name, top=QUAY_Z, width=48):
         room_w, room_t = (lb[2], lb[1] - 8, lb[2] + 48, lb[3] + 8), (lb[0] - 48, lb[1] - 8, lb[0], lb[3] + 8)
     else:
         room_w, room_t = (lb[0] - 48, lb[1] - 8, lb[0], lb[3] + 8), (lb[2], lb[1] - 8, lb[2] + 48, lb[3] + 8)
-    room_w = box(room_w[0], room_w[1], SEA_Z + 8, room_w[2], room_w[3], top - 8, "NULL")
+    zb = ground(x + f[0] * 40, y + f[1] * 40)
+    room_w = box(room_w[0], room_w[1], zb + 8, room_w[2], room_w[3], top - 8, "NULL")
     room_t = box(room_t[0], room_t[1], top + 1, room_t[2], room_t[3], top + 72, "NULL")
     if clashes(room_w, grp="ladder-room") or clashes(room_t, grp="ladder-room"):
         if os.environ.get("DEBUG_LADDERS"):
             print("  ladder %s blocked by %s" % (name, [(o.group, [round(v) for v in o.bounds]) for o in clashes(room_w, grp="ladder-room") + clashes(room_t, grp="ladder-room")][:3]))
         return False
-    ladder(lb[0], lb[1], lb[2], lb[3], SEA_Z, top + 24, face, top_z=top, bottom_z=SEA_Z, name=name)
+    ladder(lb[0], lb[1], lb[2], lb[3], zb, top + 24, face, top_z=top, bottom_z=zb, name=name)
     return True
 
 
@@ -2447,6 +2452,27 @@ WEAP += [(-1200, -900, TUN_Z + 8, "smgs", 3), (900, -1150, TUN_Z + 8, "smgs", 3)
 # the quays' ladders out of the water: the listed ones (the ship's pilot ladders, the jetties, the mole), then every
 # ~576 along each quay wall (shifted a little where something stands there)
 group("quay")
+WATER_STEPS = [("quay west", -3520, -1888, -3008, -1792, "e", SEA_Z, "n"),        # (x0, y0, x1, y1, the way up, the floor,
+               ("quay east", 320, -1888, 832, -1792, "e", SEA_Z, "n"),            #  the way off at the top)
+               ("fishing basin", 1280, -1776, 1376, -1296, "n", SEA_Z, None),
+               ("mole w", 2080, -2640, 2176, -2160, "n", SEA_Z, "e"),
+               ("mole e", 2304, -2780, 2400, -2300, "n", SEA_Z, "w"),
+               ("fishing quay e", 2304, -1232, 2400, -752, "n", SEA_Z, "w"),
+               ("canal s", -256, -1744, -160, -1520, "n", CANAL_Z, "w"),
+               ("canal mid", -256, -1296, -160, -1072, "n", CANAL_Z, "w"),
+               ("canal n", -256, -912, -160, -768, "n", CANAL_Z, None)]
+water_steps = 0
+for (wn, xa, ya, xb, yb, d_, zf, off_) in WATER_STEPS:
+    group("watersteps:" + wn)
+    room = box(xa + 1, ya + 1, zf + 1, xb - 1, yb - 1, QUAY_Z - 1, "NULL")
+    if clashes(room, grp="watersteps-room"):
+        print("  no room for the harbor steps %s: %s" % (wn, [(o.group, [round(v) for v in o.bounds]) for o in clashes(room, grp="watersteps-room")][:3]))
+        continue
+    stairs(xa, ya, xb, yb, zf, QUAY_Z, d_, side=QWALL, top=CONC_F, name="harbor steps " + wn, out_top=off_,
+           out_bottom="e" if wn.startswith("canal") else None)       # (the canal's: off the foot sideways, into the canal)
+    BLOCKED.append((xa - 48, ya - 48, xb + 48, yb + 48))
+    water_steps += 1
+print("harbor steps: %d of %d" % (water_steps, len(WATER_STEPS)))
 quay_ladders, quay_missed = 0, []
 for (x, y, face, name, top) in LATER_LADDERS:
     if water_ladder(x, y, face, name, top=top):
@@ -2470,6 +2496,7 @@ for (x0, y0, x1, y1, face) in RUNS:
         else:
             quay_missed.append((x0, y0, x1, y1, face, k))
 print("quay ladders: %d; not placed: %s" % (quay_ladders, quay_missed))
+
 # bollards along the quays (low cover at the water's edge)
 bollards = 0
 for (x0, y0, x1, y1, face) in RUNS:
@@ -3160,7 +3187,7 @@ def solid_between(x, y, z0, z1):
         return "rock"
     if slab_open(x, y) and z0 < slab_floor(x, y) - 1:
         return "rock"
-    if z0 < SLAB_TOP - 1 and z1 > SLAB_TOP + 1:
+    if z0 < SLAB_TOP - 1 and z1 > SLAB_TOP + 1 and (ci(x), ci(y)) not in SEA:      # (over the water there's no ceiling)
         return "ceiling"
     for b in _brushes_at(x, y):
         if getattr(b, "kind", None) == "foliage" or getattr(b, "noclip", False):
