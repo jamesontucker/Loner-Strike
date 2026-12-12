@@ -217,7 +217,7 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
             text.push_str(&format!("report_for={host}\r\nreport_local={}\r\n", k.game_address.is_empty() as u8));
             crate::sys::write_atomic(&ini, text.as_bytes()).map_err(|e| e.to_string())?;
         }
-        let bin = stage_files(&stage);
+        let mut bin = stage_files(&stage);
         let _ = std::fs::remove_dir_all(&stage);
         let plugins: Vec<String> = feel_plan.as_ref().map(|_| vec![super::super::feel::PLUGIN.to_string()]).unwrap_or_default();
         let mut files: Vec<(String, String)> = Vec::new();
@@ -225,7 +225,20 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
             if let Some(g) = &g {
                 let styled = super::super::knows::styled(&c, &n);
                 let cc = styled.as_ref().unwrap_or(&c);
-                super::super::with_plans(&mut files, super::super::plan_files(g, cc, &n.map, &c.clan.id.clone(), &n.vs, &n.kind));
+                // (the night's match file is a staged one, in `bin`, written over the text files: plans=1 goes in there, else
+                // gm_scrim never points the brain at the plan files and a co-op night plays without plans - the trail said
+                // "noplan" every time)
+                let plans = super::super::plan_files(g, cc, &n.map, &c.clan.id.clone(), &n.vs, &n.kind);
+                if !plans.is_empty() {
+                    let knows = plans.iter().any(|(p, _)| p.ends_with(".knows"));
+                    if let Some((_, bytes)) = bin.iter_mut().find(|(rel, _)| rel.ends_with(super::super::night::MATCH_FILE)) {
+                        bytes.extend_from_slice(b"plans=1\r\n");
+                        if knows {
+                            bytes.extend_from_slice(b"knows=1\r\n");
+                        }
+                    }
+                }
+                super::super::with_plans(&mut files, plans);
             }
         }
         let people = super::people(&c, &n);
