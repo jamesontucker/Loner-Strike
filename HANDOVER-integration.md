@@ -482,6 +482,29 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Built:** ls-voice **71DE3DFBCE66** (tests 34/34); inst21.cmd: UI build 0, cargo "Finished" 4m24s, resources RESOK, INST21END 0 ->
   **F:\ls-dev\inst-c10\target\debug\loner-strike.exe 2F1F5AC21B49** (12-12 10:31) with ls-voice 71DE3DFBCE66, ls-intent
   2290B73EB817, ls-tts 2B8DC2AF1CF5 beside it. `install-c10.ps1 -Check`: "ready: tester running=True outdated=[]".
+- **Final HNS rows (hnsfin, cut9 vs cut10h, shipped hns.cfg, held hiders apart):** floppytown stuck 44 / 21 and 925 / 242, kills 6 / 14
+  and 5 / 12; 2k12 stuck 0 / 13 and 10 / 25, kills 13 / 9 and 22 / 13. No regression. Error logs none.
+
+## c10 FINAL GATE SUMMARY (2026-12-12 ~11:30)
+- App **cut10-120 = test-120** (fast-forwarded locally, nothing pushed); brain **ls-120cut10 7dc42f1f**.
+- **cargo** 1952 passed + the 5 known environment failures (after voicefix); later tactics 13 / career 254 / setup 38 (+2 known) /
+  mcp 73 / MCP route coverage all pass on the per-side books. **tsc 0.** **Plugins** 36/37 (gungame's old warning); **install-built
+  plugins** 146: 100 clean, 46 warn, 0 fail.
+- **Playwright** (LS_API closed, own Vite ports): fake suites 728 passed / 0 failed / 48 skipped; walkthroughs 75/75; website 24/24;
+  Skin Studio real-backend 4/4; studioprop 3/3 + real-backend 14/1 (the 1 = creatures-qa4:68, the same on c9); main suite earlier:
+  only c9-baseline failures.
+- **Person gate** (stand-in on the app's real path): dust2 nights PASS with bots speaking (13 / 12 lines), every pick from the era
+  book; co-op PASS with its plans (23/23) and 8 lines; de_inferno nights PASS (36/36, 19/19, 10 / 14 lines); Quick play Locked In
+  writes and plays the era file.
+- **Brain rows:** ZE Jurassic 20 rounds each - cut9 7 escapes (1 with 3+ out), c10 12 (3 with 3+ out), stalls gone; deathrun, surf,
+  scoutz, classic no regression; HNS no regression; mode books used (HNS floppytown 2/2, BR squads 2/2).
+- **Quit (crashfix):** Windows and Linux 3/3 clean exits on the final brain (a dedicated server can't reproduce the hl.exe crash).
+- **Old saves / settings** load (c9 careers, overlay, prefs, phone). **Linux** app-made server starts and stays up; put-back proven.
+- **Installer ready:** inst-c10 exe 2F1F5AC21B49, brain-cut10h 818497F11600 (Linux cs.so 95d52a11bfb9), ls-voice 71DE3DFBCE66;
+  install-c10.ps1 -Check ready; rollback-c10.ps1 -> c9. **NOT installed: waits for the coordinator's go.**
+- Open for the owners: the c10 brain release still needs the foundation.rs pin bump (user's OK); two PROVEN lists (Career / Quick
+  play) could be one; ZE stays beta (moon, Army Escape).
+
 - Package and scripts (NOT installed; the coordinator asks the user):
   - F:\ls-dev\inst-c10: src = git -c core.autocrlf=true archive of d19cbb5cf + the files changed up to eeaa7e245 (SOURCE.txt), built by
     F:\ls-dev\c10\inst21.cmd (copy of inst20: ls-tts resources dir, sidecars from F:\ls-dev\c10), exe 69D4207526D3. **Needs one
