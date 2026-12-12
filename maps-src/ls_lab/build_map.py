@@ -703,6 +703,10 @@ for cx, cy in [(1344, -640), (1344, -320), (1600, -480), (1600, 128)]:
 group("helipad")
 D(box(1152, 768, PAD_Z, 1344, 1024, UP, CONC, top="C1A1_FLR1", hidden=((-1, 0, 0), (0, 1, 0), (0, 0, -1))))
 stairs(1344, 832, 1536, 960, PAD_Z, UP, "w", name="helipad")
+# walls flanking the stairs (the strips beside them were dead ends under the landing, where creatures sent to guard
+# G5 stopped and stood, as at the boiler hall's stairs: bench sims, 2026-12-12)
+for wy0, wy1 in ((768, 832), (960, 1024)):
+    P(box(1344, wy0, PAD_Z, 1536, wy1, UP + 64, CONC, top=METAL, hidden=() if wy0 == 768 else ((0, 1, 0),)))
 rail(1152, 768, 1344, 776, UP)
 rail(1336, 776, 1344, 832, UP)
 rail(1336, 960, 1344, 1024, UP)
