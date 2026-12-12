@@ -386,7 +386,7 @@ else
 }
 
 /// A Linux program as the app ships it, checked against its sha256 (sha256, bytes).
-fn shipped(res: &std::path::Path, rel: &str) -> Result<(String, Vec<u8>), String> {
+pub(crate) fn shipped(res: &std::path::Path, rel: &str) -> Result<(String, Vec<u8>), String> {
     let mut places = vec![res.join(rel)];
     if cfg!(debug_assertions) {
         places.push(crate::setup::repo_root().join("app/src-tauri/resources").join(rel));
@@ -404,7 +404,7 @@ fn shipped(res: &std::path::Path, rel: &str) -> Result<(String, Vec<u8>), String
 }
 
 /// A program, sent beside the old one, checked there, renamed over it (only when it changed).
-fn send_program(r: &RemoteInfo, bin: &str, sha: &str, bytes: &[u8]) -> Result<(), String> {
+pub(crate) fn send_program(r: &RemoteInfo, bin: &str, sha: &str, bytes: &[u8]) -> Result<(), String> {
     let q = shell_quote(bin);
     let (_, out) = remote::exec(r, &format!("cd \"$HOME\" && mkdir -p loner-strike/bin && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"))?;
     if out.trim() == sha {

@@ -3,8 +3,10 @@
 #
 # Builds ls-tts (app/tts-agent), bot voices' live lines helper (Qwen3-TTS through qwentts.cpp), for the
 # app on a Linux desktop, in Docker: build/linux-tts/ls-tts (the processor build) and ls-tts-vk (the
-# graphics card, Vulkan). Both are externalBins of the Linux app (not server resources: live lines are
-# made on the player's own computer). Built on Ubuntu 22.04 (glibc 2.35, as the app's AppImage needs
+# graphics card, Vulkan). Both are externalBins of the Linux app, and the same two go into every app's
+# resources (app/src-tauri/resources/linux/ls-tts/) for Linux servers: the app sends them over SSH when
+# live lines are turned on there (botvoice/linux.rs; the Vulkan one only to a machine with a card),
+# checked against the sha256 written here. Built on Ubuntu 22.04 (glibc 2.35, as the app's AppImage needs
 # anyway; the Vulkan SDK's shader compiler doesn't run on Debian 11), with the C++ runtime linked in.
 # qwentts.cpp and its ggml are fetched by git at the commits app/tts-agent/build.rs pins.
 # Needs: Docker (Docker Desktop on a Mac runs the x86_64 image). The release workflow runs this too
@@ -64,9 +66,14 @@ docker run --rm --platform linux/amd64 \
     mv -f /out/ls-tts-vk.new /out/ls-tts-vk
   "
 
+RES=app/src-tauri/resources/linux/ls-tts
+mkdir -p "$RES"
 for p in ls-tts ls-tts-vk; do
   head -c 20 "$OUT/$p" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020101' || { echo "$p isn't a 64-bit Linux program." >&2; exit 1; }
   if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT/$p" | cut -c1-64); else sum=$(shasum -a 256 "$OUT/$p" | cut -c1-64); fi
   printf '%s  %s\n' "$sum" "$p" > "$OUT/$p.sha256"
+  # (and for Linux servers: glibc 2.35, so Ubuntu 22.04, Debian 12 or newer; the app says so on older ones)
+  cp "$OUT/$p" "$RES/$p.new" && mv -f "$RES/$p.new" "$RES/$p"
+  cp "$OUT/$p.sha256" "$RES/$p.sha256"
   echo "Built $OUT/$p ($(wc -c < "$OUT/$p" | tr -d ' ') bytes, sha256 $sum)"
 done

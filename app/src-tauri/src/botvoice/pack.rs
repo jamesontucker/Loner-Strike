@@ -40,6 +40,11 @@ pub fn init(res: PathBuf) {
     let _ = RES.set(res);
 }
 
+/// The app's resources folder, once main.rs said
+pub fn res() -> Option<PathBuf> {
+    RES.get().cloned()
+}
+
 /// The pack this build carries, when it does
 fn bundled() -> Option<PathBuf> {
     let name = format!("gm_botvoice-{}.zip", PACK.version);

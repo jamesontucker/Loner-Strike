@@ -159,7 +159,8 @@ is no):
   downloaded yet), a speech model (`/api/voice/prefs`), the voice add-on, AI Conversation on a server
   (`/api/servers/:id/chatty`, which can set it up on a Linux server's machine), bot voices' pack or
   voice model (`/api/botvoice/download`, and `/api/botvoice/set` turning live lines on without the model);
-  removing the bot voice model (`/api/botvoice/remove`).
+  removing the bot voice model (`/api/botvoice/remove`); live bot voice lines on a Linux server
+  (`/api/servers/:id/botvoice` with `live: true`: the voice model downloads onto the server, the size shown).
 
 **Never shown:** passwords, RCON passwords, tokens, keys, webhooks, Steam ids, invite codes and QR codes.
 They're removed from every tool's answer (`routes::redact`, test `secrets_never_reach_agents`), and
@@ -214,7 +215,15 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
 - **Bot voices** (2.0): GET `/api/botvoice` (read: the voice pack, live lines, where they run and how fast),
   `/api/botvoice/voices` (the voices a card can carry) and `/api/botvoice/preview/:id` (a voice's sample, audio/ogg);
   POST `/set {on, live, device: auto|cpu}` is a plain change unless it turns live lines on without the
-  voice model (asks: a 2.3 GB download); `/download {what: pack|model}` and `/remove` ask.
+  voice model (asks: a 2.3 GB download); `/download {what: pack|model}` and `/remove` ask. Switching live
+  lines on is a test first: too slow, they stay off and `live.state` says `slow` with the measured time.
+  Once on, they never turn off by themselves: `live.state` `paused` (with `pausedMs`, the game's frame
+  time) while a game is busy.
+- **Bot voices on a Linux server** (2.0): GET `/api/servers/:id/botvoice` (read: the pack, live lines'
+  `state` (off, testing, ready, stopped, paused, paused-update, slow, frames, failed), the last test's
+  `ms`, frame times and where it ran, and a running setup's step); POST `{pack, live, device: auto|cpu}`
+  is a plain change, except `live: true`, which asks with the model's size: it downloads the voice model
+  onto the person's server and tests it there before it turns on.
 - **Also listed now** (they were refused): Creature Studio's `names`, `used-by`, `servers` (read),
   `send` and `send-modes` (ask: they write to servers), `waves/reset` (asks); `publish-creature` (GET read,
   POST asks), `remix-creature` (change), `remix-updates` (read); `studio/model-points`, `studio/history`

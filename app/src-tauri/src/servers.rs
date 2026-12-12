@@ -121,6 +121,10 @@ const CRASH_WINDOW: Duration = Duration::from_secs(600);
 
 // ---- the list of servers ---------------------------------------------------------
 
+fn is_default_botvoice(b: &crate::botvoice::linux::Settings) -> bool {
+    *b == crate::botvoice::linux::Settings::default()
+}
+
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Entry {
     pub id: String,
@@ -155,6 +159,9 @@ pub struct Entry {
     /// The trained chatty model runs on a Linux server's machine for its bots (smartchat/linux.rs)
     #[serde(default)]
     pub chatty: crate::smartchat::linux::Settings,
+    /// Bot voices on a Linux server's machine: the voice pack and live lines (botvoice/linux.rs)
+    #[serde(default, skip_serializing_if = "is_default_botvoice")]
+    pub botvoice: crate::botvoice::linux::Settings,
     /// a daily restart at a set time (the Schedule tab of Server extras)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub restart: Option<DailyRestart>,
@@ -1315,7 +1322,7 @@ pub fn create(req: NewServer, client: Install, res: PathBuf) -> Result<(String, 
         maxplayers: default_slots(),
         ready: false,
         imported: false,
-        hltv: Default::default(), voice: Default::default(), chatty: Default::default(),
+        hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(),
         restart: None,
         remote: None,
         // kept so Try again can carry on with the same details
@@ -2189,7 +2196,7 @@ pub fn create_remote(req: NewRemote, client: Install, res: PathBuf) -> Result<(S
         maxplayers: default_slots(),
         ready: false,
         imported: false,
-        hltv: Default::default(), voice: Default::default(), chatty: Default::default(),
+        hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(),
         restart: None,
         remote: Some(info.clone()),
         setup_with: Some(SetupWith { template: req.template.clone(), components: req.components.clone(), password: join_pw.clone() }),
@@ -2817,7 +2824,7 @@ pub fn import(dir: &Path) -> Result<Value, String> {
         maxplayers: default_slots(),
         ready: true,
         imported: true,
-        hltv: Default::default(), voice: Default::default(), chatty: Default::default(),
+        hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(),
         restart: None,
         remote: None,
         setup_with: None,
@@ -3316,6 +3323,9 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
         if e.service_stale || !crate::remote::service_current(r, &e.id).unwrap_or(true) {
             write_service(&e)?;
         }
+        // bot voices set up again after an app update (a new pack, ls-tts or model; in the background,
+        // and the owner's live switch stays as it is whatever the new test says)
+        crate::botvoice::linux::after_update(&e.id);
         // (and its HLTV unit, the same way)
         if e.hltv.enabled && !crate::remote::hltv_current(r, &e.id).unwrap_or(true) {
             let _ = crate::hltv::remote_apply(&e, true);
@@ -3716,6 +3726,8 @@ pub(crate) fn view(e: &Entry) -> Value {
            // on another machine the daily restart is done by the app: only while it's open
            "restart_needs_app": e.remote.is_some() && e.restart.as_ref().is_some_and(|r| r.on),
            "service_stale": e.service_stale,
+           // live bot voice lines paused by the game while it's busy (the frame time), as last asked
+           "bot_voice_paused": e.remote.as_ref().filter(|_| e.botvoice.live).and_then(|_| crate::botvoice::linux::paused(&e.id)),
            "auto_update": e.auto_update != Some(false),
            "own_copies": e.own_copies, "owner_claim": claim_view(e), "own_reunion": own_reunion_view(e),
            "installed": installed})
@@ -5565,7 +5577,7 @@ mod tests {
     fn slugs_are_unique() {
         let e = |id: &str| Entry {
             id: id.into(), name: String::new(), game: "cstrike".into(), port: 27015, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
+            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
         };
         assert_eq!(slug("Friday Night Frags!", &[]), "friday-night-frags");
         assert_eq!(slug("Friday Night Frags", &[e("friday-night-frags")]), "friday-night-frags-2");
@@ -5647,7 +5659,7 @@ mod tests {
     fn listing_flags() {
         let mut e = Entry {
             id: "x".into(), name: "x".into(), game: "cstrike".into(), port: 27016, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
+            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
         };
         let a = launch_args(&e).join(" ");
         assert!(a.contains("-nomaster") && a.contains("+sv_lan 1") && a.contains("+maxplayers 32") && a.contains("+map de_dust2") && !a.contains("quit"));

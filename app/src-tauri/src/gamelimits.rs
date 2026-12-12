@@ -95,6 +95,13 @@ impl Limits {
     }
 }
 
+/// Limits for an account, as a machine would answer (tests that print what the app sends a machine;
+/// root is uid 0, anyone else 1000)
+#[cfg(test)]
+pub fn test_limits(user: &str, home: &str) -> Option<Limits> {
+    Limits::new(user, if user == "root" { 0 } else { 1000 }, home)
+}
+
 /// A shell with the limits, for a script on its input
 pub fn shell(l: Option<&Limits>) -> String {
     match l {

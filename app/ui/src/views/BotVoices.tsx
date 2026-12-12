@@ -11,11 +11,11 @@ import { BusyButton, Info, Switch, useConfirm, useToast } from "../ui";
 import { fmtFixed, serverText, tr } from "../i18n";
 import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
 
-type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "starting" | "measuring" | "ready" | "slow" | "failed";
+type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "testing" | "starting" | "measuring" | "ready" | "slow" | "paused" | "failed";
 export type BvInfo = {
   on: boolean;
   pack: { here: boolean; offered: boolean; voices: number; bytes: number; percent: number | null; error: string | null };
-  live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; error: string | null; device: "auto" | "cpu"; runsOn: string | null; state: LiveState; reason: string | null; ms: number | null; page: string };
+  live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; error: string | null; device: "auto" | "cpu"; runsOn: string | null; state: LiveState; reason: string | null; ms: number | null; usableMs?: number; pausedMs?: number | null; page: string };
   built: boolean;
   error?: string;
 };
@@ -29,11 +29,13 @@ export function useBotVoices() {
   return useQuery({
     queryKey: KEY,
     queryFn: ({ signal }) => getJsonAt<BvInfo>("/api/botvoice", null, signal),
-    refetchInterval: (q) => (downloading(q.state.data) || q.state.data?.live.state === "starting" || q.state.data?.live.state === "measuring" ? 1000 : 4000),
+    refetchInterval: (q) => (downloading(q.state.data) || ["starting", "measuring", "testing"].includes(q.state.data?.live.state ?? "") ? 1000 : 4000),
   });
 }
 
-const secs = (ms: number) => fmtFixed(ms / 1000, 1);
+export const secs = (ms: number) => fmtFixed(ms / 1000, 1);
+/** A limit in whole seconds ("3"), else like secs */
+export const needSecs = (ms: number) => (ms % 1000 === 0 ? fmtFixed(ms / 1000, 0) : secs(ms));
 
 /** "NVIDIA GeForce RTX 2080 Ti" from ls-tts's "gpu: NVIDIA GeForce RTX 2080 Ti, 9000 MB free" */
 const cardName = (runsOn: string | null) => (runsOn?.startsWith("gpu: ") ? runsOn.slice(5).split(",")[0] : null);
@@ -49,7 +51,7 @@ function packLine(d: BvInfo): Line {
 }
 
 /** The live lines' status (a slow computer's is a warning, not an error) */
-type LiveLine = { text: string; tone: "" | "ok" | "warn" | "err"; spin?: boolean };
+export type LiveLine = { text: string; tone: "" | "ok" | "warn" | "err"; spin?: boolean };
 
 function liveLine(d: BvInfo): LiveLine {
   const l = d.live;
@@ -58,9 +60,12 @@ function liveLine(d: BvInfo): LiveLine {
     case "ready":
       return { text: card ? tr("bots:botVoices.liveReadyCard", { card, secs: secs(l.ms ?? 0) }) : tr("bots:botVoices.liveReadyCpu", { secs: secs(l.ms ?? 0) }), tone: "ok" };
     case "slow":
-      return { text: tr("bots:botVoices.liveSlow", { secs: secs(l.ms ?? 0) }), tone: "warn" };
+      return { text: tr("bots:botVoices.liveSlow", { secs: secs(l.ms ?? 0), need: needSecs(l.usableMs ?? 3000) }), tone: "warn" };
+    case "paused":
+      return { text: tr("bots:botVoices.livePaused", { ms: fmtFixed(l.pausedMs ?? 0, 1) }), tone: "warn" };
+    case "testing":
     case "measuring":
-      return { text: tr("bots:botVoices.liveMeasuring"), tone: "", spin: true };
+      return { text: tr("bots:botVoices.liveTesting"), tone: "", spin: true };
     case "starting":
       return { text: tr("bots:botVoices.liveStarting"), tone: "", spin: true };
     case "waiting":
@@ -144,7 +149,11 @@ export function BotVoices() {
           <p className={`sc-status ${liveLine(d).tone}`} aria-live="polite">
             {liveLine(d).spin && <span className="spinner" aria-hidden="true" />}
             {liveLine(d).text}
+            {l.state === "paused" && <> <Info text={tr("bots:botVoices.pausedWhy")} /></>}
           </p>
+          {l.state === "slow" && !l.on && (
+            <BusyButton className="btn small" busy={busy("botvoice:live")} label={tr("bots:botVoices.testAgain")} busyLabel={tr("bots:botVoices.testing")} onClick={() => set({ live: true }, "live", tr("bots:botVoices.testing"))} />
+          )}
         </div>
         <Switch on={l.on} label={tr("bots:botVoices.live")} disabled={!d.built || busy("botvoice:live") || going} onChange={turnLive} />
       </div>

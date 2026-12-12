@@ -211,6 +211,7 @@ fn main() {
             orders::watch(state.clone());
             // bot voices: the pack into hosted games, and live lines' ls-tts while it's wanted
             botvoice::live::watch(state.clone());
+            botvoice::linux::watch();
             // Play voice: the host's microphone, only while it's on and the game hosts a map
             playvoice::watch(state.clone());
             // the overlay, asked for from inside the game (say /overlay, or a key bound to ls_overlay)

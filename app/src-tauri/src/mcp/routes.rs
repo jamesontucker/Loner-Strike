@@ -270,6 +270,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/servers/:id/console"),
     ("GET", "/api/servers/:id/chatty"),
     ("POST", "/api/servers/:id/chatty"),
+    ("GET", "/api/servers/:id/botvoice"),
+    ("POST", "/api/servers/:id/botvoice"),
     ("GET", "/api/servers/:id/crashes"),
     ("POST", "/api/servers/:id/crashes/alerts"),
     ("POST", "/api/servers/:id/console/hints"),
@@ -867,6 +869,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/servers/:id/:action", &["mode", "force", "restart"]),
     ("/api/servers/:id/hltv/:action", &["name"]),
     ("/api/servers/:id/chatty", &["enabled", "model"]),
+    ("/api/servers/:id/botvoice", &["pack", "live", "device"]),
     ("/api/servers/:id/crashes/alerts", &["discord"]),
     ("/api/servers/:id/console/send", &[]),
     ("/api/servers/:id/webstatus", &["enabled", "domain", "origins", "counter", "mode", "token", "discord_live", "discord_busy", "fastdl"]),
@@ -1319,6 +1322,15 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             Some("pack") => "download the bot voice pack (the bots' made-ahead lines)".to_string(),
             _ => format!("download the bot voice model ({:.1} GB) for live bot voice lines", crate::botvoice::live::model_bytes() as f64 / 1e9),
         });
+    }
+    // bot voices on a Linux server: the pack and switching off are plain; live lines on is the voice
+    // model (GBs) downloaded onto the person's server and a test there first (botvoice/linux.rs)
+    if route == "/api/servers/:id/botvoice" && on("live") {
+        return Policy::Ask(format!(
+            "download the bot voice model ({:.1} GB) onto this server and test live bot voice lines there (they only turn on if the server makes a line in {:.0} s or less without slowing the game)",
+            (crate::botvoice::live::TALKER.bytes + crate::botvoice::live::CODEC.bytes) as f64 / 1e9,
+            crate::botvoice::live::USABLE_MS as f64 / 1000.0
+        ));
     }
     if route == "/api/botvoice/remove" {
         return Policy::Ask("remove the bot voice model (live bot voice lines go off; the voice pack stays)".into());
@@ -2021,6 +2033,8 @@ pub const CHANGES: &[&str] = &[
     "/api/servers/pick-key",
     "/api/servers/select",
     "/api/botvoice/set",
+    // (a Linux server's voice pack on or off, live lines off, the card or the processor: live lines on asks)
+    "/api/servers/:id/botvoice",
     "/api/smartchat/set",
     "/api/smartchat/try",
     "/api/smartchat/try/start",
@@ -2236,6 +2250,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/mcp", "the AI agents settings (the person's alone)"),
     ("/api/safety", "the safety net: every game file the app changed, its earlier versions, compare, put back, undo"),
     ("/api/servers/:id/chatty", "AI Conversation on one of your servers: on or off, Light or Full (changes ask)"),
+    ("/api/servers/:id/botvoice", "bot voices on one of your Linux servers: the voice pack (the server downloads it) and live lines, made on the server by the voice model. Live lines are tested before they turn on (a line must take 3 s or less without slowing the game; most servers without a graphics card are too slow and they stay off, with the measured reason in live.test). Once on they never turn off by themselves: live.state \"paused\" (live.pausedMs: the frame time) while the server is busy, \"paused-update\" when an app update's re-test failed. Turning live lines on asks (a large download onto the server)"),
     ("/api/fastdl", "fast downloads from Loner-Strike's own mirror: a server's files players may need, prepared and checked (the mirror's owner only)"),
     ("/api/tools/hints", "map hints for the bot brain (maps/<map>.lsh): read, save, import waypoint files (SyPB, YaPB, E-Bot, PODBot)"),
     ("/api/tools/tactics", "Tactics: plans people make for the bots on a map (maps/<map>.lsp). GET :map (plans, playbooks, saved throws, limits, templates), :map/marks (bomb sites and spawns), :map/results (how each plan did in games), :map/shared (plans that came with the map). POST :map/save {plans, books, delete_throws, rename_throws} and :map/shared/add (both ask)"),

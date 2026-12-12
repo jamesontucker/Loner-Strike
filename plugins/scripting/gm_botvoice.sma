@@ -22,6 +22,12 @@
 //   gm_botvoice_live_wait 4 seconds to wait for it (then it's typed after all)
 //   gm_botvoice_log 0       1: every line said goes to the server log
 //   gm_botvoice_debug 0     (benches with no people) bots and HLTV count as listeners
+//   gm_botvoice_live_state  (read only, for the app) "" live lines not set up, "on", or "paused <frame ms>"
+//                           when the server's frames are slow: none are asked for while it's busy (bots use
+//                           pack lines and type the rest), and they come back by themselves once it's calm
+//
+// A Linux server's machine writes data/gamemodes/botvoice.cfg (botvoice/linux.rs): it's run at every map
+// start, so the server keeps what its owner set there (gm_botvoice, gm_botvoice_live, gm_botvoice_live_wait).
 // console
 //   gm_botvoice_who         which bot has which voice
 //   gm_botvoice_say <bot> <line>   a bot says a line from the pack now (tests)
@@ -72,6 +78,14 @@ new g_Buf[MAX_PACKET]
 new g_LiveSock, g_LiveBot, g_LiveUser, bool:g_LiveTeam, bool:g_LiveTyped, g_LiveReq[320], g_LiveSent, g_LiveText[192]
 new g_LiveGot[LIVE_MAX], g_LiveLen, Float:g_LiveAt, Float:g_LiveDownUntil, g_LiveN
 
+// the server's frame times, in 2-second windows: live lines pause while its frames are slow
+#define WINDOW 2.0
+#define CALM_WINDOWS 15     // 30 s of normal frames before live lines come back
+#define PAUSE_MIN 60.0      // and at least a minute after they paused
+new g_pState, g_pTicrate
+new Float:g_WinStart, Float:g_WinSum, g_WinN, Float:g_WinMax, g_WinLive
+new Float:g_Base, bool:g_Paused, Float:g_PausedAt, g_Calm
+
 public plugin_init()
 {
 	register_plugin("LS bot voice", "1.0", "Loner-Strike")
@@ -84,6 +98,8 @@ public plugin_init()
 	g_pLiveWait = register_cvar("gm_botvoice_live_wait", "4")
 	g_pLog = register_cvar("gm_botvoice_log", "0")
 	g_pDebug = register_cvar("gm_botvoice_debug", "0")
+	g_pState = register_cvar("gm_botvoice_live_state", "")
+	g_pTicrate = get_cvar_pointer("sys_ticrate")
 	g_pVoice = get_cvar_pointer("sv_voiceenable")
 	g_pAllTalk = get_cvar_pointer("sv_alltalk")
 	register_srvcmd("gm_botvoice_who", "cmd_who")
@@ -94,6 +110,15 @@ public plugin_init()
 	get_localinfo("amxx_datadir", g_Dir, charsmax(g_Dir))
 	add(g_Dir, charsmax(g_Dir), "/gm_botvoice")
 	load_pack()
+}
+
+public plugin_cfg()
+{
+	new cfg[128]
+	get_localinfo("amxx_datadir", cfg, charsmax(cfg))
+	add(cfg, charsmax(cfg), "/gamemodes/botvoice.cfg")
+	if (file_exists(cfg))
+		server_cmd("exec ^"%s^"", cfg)
 }
 
 public plugin_natives()
@@ -552,7 +577,7 @@ say(id, const text[], bool:team)
 		return replace ? 1 : 0
 	}
 	// not in the pack: the voice model makes it, where it's installed
-	if (n[0] && !g_LiveSock && get_gametime() >= g_LiveDownUntil && random_float(0.0, 1.0) < get_pcvar_float(g_pLiveP) && live_ask(id, text, team, replace))
+	if (n[0] && !g_LiveSock && !g_Paused && get_gametime() >= g_LiveDownUntil && random_float(0.0, 1.0) < get_pcvar_float(g_pLiveP) && live_ask(id, text, team, replace))
 		return replace ? 1 : 0
 	return 0
 }
@@ -612,6 +637,7 @@ public fw_frame()
 {
 	static Float:now, n
 	now = get_gametime()
+	frame_watch(now)
 	for (new bot = 1; bot <= MaxClients; bot++)
 	{
 		n = 0
@@ -653,6 +679,95 @@ bool:packet(bot)
 		return false
 	}
 	return true
+}
+
+// ---- the server's frames: live lines pause while it's busy -----------------------------------------
+// Each 2 s window's mean frame time, apart for windows where a live line was being made. Paused when the
+// server can't keep its own rate even without them (busy), or when making a line slows its frames
+// clearly (on a processor that's shared with the game). Back on after 30 s of normal frames, at least a
+// minute after pausing. The app shows it (gm_botvoice_live_state); players only hear fewer live lines.
+
+frame_watch(Float:now)
+{
+	new addr[8]
+	get_pcvar_string(g_pLive, addr, charsmax(addr))
+	if (!addr[0])
+	{
+		if (g_Paused || g_WinN)
+			frame_reset()
+		return
+	}
+	// (a frame's length: the game's clock moves on by each frame's time)
+	static Float:last
+	new Float:ft = (now - last) * 1000.0
+	last = now
+	if (ft > 0.0 && ft < 1000.0)
+	{
+		g_WinSum += ft
+		g_WinN++
+		if (ft > g_WinMax)
+			g_WinMax = ft
+		if (g_LiveSock)
+			g_WinLive++
+	}
+	if (now - g_WinStart < WINDOW)
+		return
+	if (g_WinN >= 20)
+		window_done(g_WinSum / g_WinN, g_WinLive * 2 > g_WinN, now)
+	g_WinStart = now
+	g_WinSum = g_WinMax = 0.0
+	g_WinN = g_WinLive = 0
+}
+
+frame_reset()
+{
+	g_Paused = false
+	g_Calm = 0
+	g_Base = 0.0
+	g_WinN = g_WinLive = 0
+	g_WinSum = g_WinMax = 0.0
+	set_pcvar_string(g_pState, "")
+}
+
+window_done(Float:mean, bool:live, Float:now)
+{
+	// the frame time the server aims for (sys_ticrate; 300 when it can't be read)
+	new Float:rate = g_pTicrate ? get_pcvar_float(g_pTicrate) : 300.0
+	new Float:aim = 1000.0 / (rate > 10.0 ? rate : 300.0)
+	if (!live)
+	{
+		// (the server's own normal, from windows without a line being made)
+		g_Base = g_Base > 0.0 ? g_Base * 0.8 + mean * 0.2 : mean
+	}
+	// (a listen server runs at the player's own frame rate, not sys_ticrate: only "hurt" counts there)
+	new bool:busy = !live && is_dedicated_server() && mean > floatmax(aim * 2.0, aim + 4.0)
+	new bool:hurt = live && g_Base > 0.0 && mean > floatmax(g_Base * 1.5, g_Base + 1.5)
+	if (busy || hurt)
+	{
+		g_Calm = 0
+		if (!g_Paused)
+		{
+			g_Paused = true
+			g_PausedAt = now
+			new st[24]
+			formatex(st, charsmax(st), "paused %.1f", mean)
+			set_pcvar_string(g_pState, st)
+			log_amx("[botvoice] live lines paused: server busy (frame time %.1f ms%s); bots use pack lines until it calms down", mean, hurt ? " while making a line" : "")
+		}
+		return
+	}
+	if (!g_Paused)
+	{
+		set_pcvar_string(g_pState, "on")
+		return
+	}
+	if (!live && ++g_Calm >= CALM_WINDOWS && now - g_PausedAt >= PAUSE_MIN)
+	{
+		g_Paused = false
+		g_Calm = 0
+		set_pcvar_string(g_pState, "on")
+		log_amx("[botvoice] live lines back on: the server's frames are normal again (%.1f ms)", mean)
+	}
 }
 
 // ---- live lines: tts_live (the voice model) makes the clip ---------------------------------------

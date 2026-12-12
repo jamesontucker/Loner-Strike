@@ -154,6 +154,8 @@ export type ServerInfo = {
   restart_needs_app?: boolean;
   /** on another machine: its service still has the old start options, written before the next start */
   service_stale?: boolean;
+  /** live bot voice lines paused by the game while it's busy: its frame time (ms) */
+  bot_voice_paused?: number | null;
   pending_restart?: boolean | RestartReason[] | Partial<Record<RestartReason, unknown>>;
   listen_ip?: string;
   extra_args?: string;

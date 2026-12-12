@@ -1473,6 +1473,18 @@ fn routes_new_in_1_2_0() {
         assert_eq!(policy("GET", p, &none), Policy::Read, "{p}");
     }
     assert!(routes::area_of("/api/botvoice/voices").contains("/voices"));
+    // bot voices on a Linux server: reading, the pack and switching off are plain; live lines on asks,
+    // with the model's size (a download onto the person's server, then a test there)
+    assert_eq!(policy("GET", "/api/servers/abc/botvoice", &none), Policy::Read);
+    assert_eq!(route_for("POST", "/api/servers/abc/botvoice"), Some("/api/servers/:id/botvoice"));
+    for b in [json!({"pack": true}), json!({"pack": false}), json!({"live": false}), json!({"device": "cpu"}), json!({"pack": true, "live": false})] {
+        assert_eq!(policy("POST", "/api/servers/abc/botvoice", &b), Policy::Change, "{b}");
+    }
+    for b in [json!({"live": true}), json!({"live": true, "device": "auto"}), json!({"pack": true, "live": true})] {
+        assert!(matches!(policy("POST", "/api/servers/abc/botvoice", &b), Policy::Ask(q) if q.contains("2.3 GB") && q.contains("onto this server") && q.contains("3 s")), "{b}");
+    }
+    assert!(routes::area_of("/api/servers/:id/botvoice").contains("tested before they turn on"));
+    assert!(routes::area_of("/api/servers/:id/botvoice").contains("paused"));
     // the words agents read
     assert!(routes::area_of("/api/smartchat").contains("AI Conversation"));
     assert!(!routes::area_of("/api/smartchat").contains("smarter"));
