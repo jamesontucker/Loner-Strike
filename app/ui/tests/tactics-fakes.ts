@@ -98,8 +98,19 @@ function report() {
   };
 }
 
-export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[]; shared?: unknown[] } = {}) {
-  const file = { file: `/game/cstrike/maps/${MAP}.lsp`, exists: true, version: 1, plans: sample as unknown[], books: [] as unknown[], throws: throws as unknown[], skipped: [], limits: { plans: 64, groups: 4, stops: 12, finish: 6, name: 40 }, templates, ...more };
+/** `nav`: "none" a map the bots don't know (no areas), "unnamed" one whose nav has no place names. */
+export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[]; shared?: unknown[]; skipped?: string[]; newer?: boolean; limits?: Record<string, number>; nav?: "none" | "unnamed" } = {}) {
+  const navKind = more.nav;
+  delete more.nav;
+  const limits = { plans: 64, groups: 4, stops: 12, finish: 6, book: 32, name: 40, ...more.limits };
+  delete more.limits;
+  const navOf = () => {
+    const n = REAL ? readNav(REAL) : made();
+    if (navKind === "none") return { places: [], areas: [] };
+    if (navKind === "unnamed") return { places: [], areas: n.areas.map((a) => ({ ...a, place: 0 })) };
+    return n;
+  };
+  const file = { file: `/game/cstrike/maps/${MAP}.lsp`, exists: true, version: 1, plans: sample as unknown[], books: [] as unknown[], throws: throws as unknown[], skipped: [], limits, templates, ...more };
   const sent: Saved[] = [];
   const drafts: Record<string, unknown> = {};
   const other: string[] = [];
@@ -119,15 +130,18 @@ export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?:
       Object.assign(file, { plans: body.plans, books: body.books, throws: (file.throws as { name: string; opts: { id: string } }[]).filter((t) => !body.delete_throws.includes(t.opts.id)).map((t) => ({ ...t, name: body.rename_throws[t.opts.id] ?? t.name })) });
       return r.fulfill({ json: { ...file, saved: true } });
     }
-    if (pathname === `/api/tools/map/${MAP}/nav`) return r.fulfill({ json: { version: 5, matchesMap: true, ladders: [], oneWay: [], danglingLinks: [], attrBits: { crouch: 1, jump: 2, precise: 4, noJump: 8 }, spotFlags: {}, ...(REAL ? readNav(REAL) : made()) } });
+    if (pathname === `/api/tools/map/${MAP}/nav`) return r.fulfill({ json: { version: 5, matchesMap: true, ladders: [], oneWay: [], danglingLinks: [], attrBits: { crouch: 1, jump: 2, precise: 4, noJump: 8 }, spotFlags: {}, ...navOf() } });
     if (pathname === "/api/tools/maps") return r.fulfill({ json: { maps: [{ name: MAP, nav: { version: 5, places: 12 }, source: "stock", cat: "defuse" }] } });
     if (pathname === "/api/tools/health/options") return r.fulfill({ json: { map: MAP, mode: "classic", modes: [{ id: "classic", name: "Classic" }, { id: "comp", name: "Competitive" }], servers: [{ id: "game", name: "your game" }], server: "game" } });
     if (pathname === `/api/tools/tactics/${MAP}/results`) return r.fulfill({ json: { results: [{ side: "t", plan: (sample[0] as { name: string }).name, runs: 9, won: 6 }] } });
     if (pathname === `/api/tools/tactics/${MAP}/shared`) return r.fulfill({ json: { plans: shared, throws: 0 } });
     if (pathname === `/api/tools/tactics/${MAP}/shared/add`) {
-      file.plans = [...file.plans, sample[1]];
+      const room = file.limits.plans - file.plans.length;
+      const add = shared.slice(0, Math.max(0, room)).map((x) => plan((x as { side: string }).side, (x as { name: string }).name, [group("All", 5, [stop(0, -1400), stop(-1100, 1300)])]));
+      file.plans = [...file.plans, ...add];
+      const full = shared.length - add.length;
       shared = [];
-      return r.fulfill({ json: { ok: true } });
+      return r.fulfill({ json: { ok: true, added: add.length, full } });
     }
     if (pathname === `/api/tools/community/publish/${MAP}`) {
       if (post) published.push(r.request().postDataJSON());

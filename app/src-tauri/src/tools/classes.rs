@@ -1,4 +1,4 @@
-//! Class Studio (Tools > Studios, beta): player classes for gm_classes (docs/CLASSES.md). The game's
+//! Class Studio (Tools > Studios): player classes for gm_classes (docs/CLASSES.md). The game's
 //! classes.ini edited with real controls, which classes each mode offers (<mode>.classes.ini),
 //! the player-model check, and "try it" on the player's running game (`lsc_set`).
 //!
@@ -130,10 +130,6 @@ pub const RANGES: &[(&str, f32, f32, bool)] = &[
 pub const ABILITY_RANGES: &[(&str, f32, f32, bool)] = &[("cd", 0.0, 300.0, false), ("uses", 0.0, 100.0, true)];
 /// The shortest cooldown the plugin keeps for an ability on a key (a passive one has none).
 pub const MIN_CD: f32 = 0.5;
-
-fn msg(key: &'static str, en: &'static str) -> String {
-    Msg::new(key, en).en()
-}
 
 /// One ability slot: the behaviors and how they're used.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -905,16 +901,16 @@ fn problem(at: &str, field: &str, text: impl Into<String>, error: bool) -> Probl
 
 pub fn name_problem(n: &str) -> Option<String> {
     if n.is_empty() {
-        return Some(msg("tools.classes.nameEmpty", "Give it a name."));
+        return Some(Msg::new("tools.classes.nameEmpty", "Give it a name.").en());
     }
     if n.len() > MAX_NAME {
         return Some(Msg::new("tools.classes.nameLong", "Keep the name to {{max}} characters.").arg("max", MAX_NAME).en());
     }
     if !n.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_') {
-        return Some(msg("tools.classes.nameChars", "Use small letters, digits and _ only (commands and plugins name it)."));
+        return Some(Msg::new("tools.classes.nameChars", "Use small letters, digits and _ only (commands and plugins name it).").en());
     }
     if ["none", "random", "all", "any"].contains(&n) {
-        return Some(msg("tools.classes.nameReserved", "That word means something else in the class commands: pick another name."));
+        return Some(Msg::new("tools.classes.nameReserved", "That word means something else in the class commands: pick another name.").en());
     }
     None
 }
@@ -924,10 +920,20 @@ fn shown_problem(v: &str, max: usize) -> Option<String> {
     if let Some(t) = weapons::shown_too_long(v, max) {
         return Some(t);
     }
-    if v.contains(REFUSED) || v.chars().any(char::is_control) {
-        return Some(msg("tools.classes.shownChars", "It can't have \" ; % [ ] = | or line breaks."));
+    if v.contains(REFUSED) || v.chars().any(char::is_control) || cut_short(v) {
+        return Some(Msg::new("tools.classes.shownCharsAll", "It can't have \" ; % [ ] = | # // or line breaks.").en());
     }
     None
+}
+
+/// `#` and `//` start a comment in the game's .ini files (gm_classes and the app read a line only
+/// up to them): a value with one would lose the rest.
+pub fn cut_short(v: &str) -> bool {
+    v.contains('#') || v.contains("//")
+}
+
+fn comment_problem(at: &str, field: &str) -> Problem {
+    problem(at, field, Msg::new("tools.classes.commentChars", "# and // start a comment in the game's file: everything after them would be lost.").en(), true)
 }
 
 /// A player model's name (models/player/<m>/<m>.mdl): plain, no spaces, dots or slashes.
@@ -979,13 +985,17 @@ pub fn weapon_word_problem(w: &str, known: &[String], classes_ok: bool) -> Optio
 fn list_problems(at: &str, field: &str, value: &str, fx: bool, weapon_names: &[&str]) -> Vec<Problem> {
     let mut m = BTreeMap::new();
     m.insert(if fx { PROXY_FX } else { PROXY_ON }.to_string(), value.to_string());
-    let mut out: Vec<Problem> = super::weaponlayer::check(at, &m, weapon_names, false).into_iter().map(|mut p| {
-        p.field = field.into();
-        p.text = p.text.replace("a trigger", "a list").replace("an event", "a list");
-        p
-    }).collect();
-    if super::weaponlayer::entries(value).len() > MAX_LIST && !out.iter().any(|p| p.error && p.text.contains("Up to 4")) {
-        out.push(problem(at, field, format!("Up to {MAX_LIST} in a list."), true));
+    // (the shared check counts a weapon's trigger or event: a class's list says it its own way)
+    let mut out: Vec<Problem> = super::weaponlayer::check(at, &m, weapon_names, false)
+        .into_iter()
+        .filter(|p| !p.text.starts_with("Up to 4 "))
+        .map(|mut p| {
+            p.field = field.into();
+            p
+        })
+        .collect();
+    if super::weaponlayer::entries(value).len() > MAX_LIST {
+        out.push(problem(at, field, Msg::new("tools.classes.listCount", "Up to {{max}} in a list.").arg("max", MAX_LIST).en(), true));
     }
     out
 }
@@ -1004,10 +1014,10 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
             out.push(problem(at, "name", t, true));
         }
         if list[..i].iter().any(|x| x.name == c.name) {
-            out.push(problem(at, "name", msg("tools.classes.nameTwice", "Two classes have this name."), true));
+            out.push(problem(at, "name", Msg::new("tools.classes.nameTwice", "Two classes have this name.").en(), true));
         }
         if c.display.trim().is_empty() {
-            out.push(problem(at, "display", msg("tools.classes.displayEmpty", "Give it a name players see."), true));
+            out.push(problem(at, "display", Msg::new("tools.classes.displayEmpty", "Give it a name players see.").en(), true));
         } else if let Some(t) = shown_problem(&c.display, MAX_DISPLAY) {
             out.push(problem(at, "display", t, true));
         }
@@ -1022,12 +1032,12 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
         // every other free text: one line (a value with a line break could start a key)
         for (k, v) in [("model", &c.model), ("model_t", &c.model_t), ("model_ct", &c.model_ct), ("weapons", &c.weapons), ("allow", &c.allow), ("forbid", &c.forbid), ("modes", &c.modes), ("snd_pick", &c.snd_pick)] {
             if v.chars().any(char::is_control) {
-                out.push(problem(at, k, msg("tools.classes.controlChars", "This can't have line breaks, tabs or other control characters."), true));
+                out.push(problem(at, k, Msg::new("tools.classes.controlChars", "This can't have line breaks, tabs or other control characters.").en(), true));
             }
         }
         for (k, v) in [("model", &c.model), ("model_t", &c.model_t), ("model_ct", &c.model_ct)] {
             if !v.is_empty() && player_model_rel(v).is_none() {
-                out.push(problem(at, k, msg("tools.classes.modelName", "A player model is its folder's name under models/player/ (letters, digits, _ and -, 31 at most)."), true));
+                out.push(problem(at, k, Msg::new("tools.classes.modelName", "A player model is its folder's name under models/player/ (letters, digits, _ and -, 31 at most).").en(), true));
             }
         }
         for (k, words, v) in [("team", &TEAMS[..], &c.team), ("side", &SIDES[..], &c.side), ("role", &ROLES[..], &c.role), ("bot", &BOT_TASTES[..], &c.bot)] {
@@ -1038,7 +1048,7 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
         for (k, lo, hi, _) in RANGES {
             let x: f32 = c.get(k).parse().unwrap_or(f32::NAN);
             if !x.is_finite() {
-                out.push(problem(at, k, msg("tools.classes.typeNumber", "Type a number."), true));
+                out.push(problem(at, k, Msg::new("tools.classes.typeNumber", "Type a number.").en(), true));
             } else if x < *lo || x > *hi {
                 out.push(problem(at, k, Msg::new("tools.classes.outOfRange", "The game keeps this between {{min}} and {{max}}.").arg("min", fmt_num(*lo)).arg("max", fmt_num(*hi)).en(), false));
             }
@@ -1060,10 +1070,10 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
             out.push(problem(at, "forbid", Msg::new("tools.classes.givenForbidden", "{{word}} is given at spawn and forbidden: the class drops it.").arg("word", w).en(), false));
         }
         if c.modes.split_whitespace().any(|m| !weapons::mode_ok(m)) {
-            out.push(problem(at, "modes", msg("tools.classes.modeIds", "Mode ids are small letters, digits and _, space between."), true));
+            out.push(problem(at, "modes", Msg::new("tools.classes.modeIds", "Mode ids are small letters, digits and _, space between.").en(), true));
         }
         if !c.snd_pick.is_empty() && !c.snd_pick.split_whitespace().all(super::creatures::safe_sound) {
-            out.push(problem(at, "snd_pick", msg("tools.classes.soundPath", "A sound is a .wav under sound/ (written without sound/)."), true));
+            out.push(problem(at, "snd_pick", Msg::new("tools.classes.soundPath", "A sound is a .wav under sound/ (written without sound/).").en(), true));
         }
         // abilities: each a behavior list on a key (or the ability menu)
         if c.abilities.len() > MAX_ABILITIES {
@@ -1078,7 +1088,7 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
             let f = |p: &str| format!("ability{}{p}", slot + 1);
             out.extend(list_problems(at, &f(""), &a.behaviors, false, &weapon_names));
             if a.name.trim().is_empty() {
-                out.push(problem(at, &f("_name"), msg("tools.classes.abilityName", "Give the ability a name players see."), false));
+                out.push(problem(at, &f("_name"), Msg::new("tools.classes.abilityName", "Give the ability a name players see.").en(), false));
             } else if let Some(t) = shown_problem(&a.name, MAX_DISPLAY) {
                 out.push(problem(at, &f("_name"), t, true));
             }
@@ -1096,25 +1106,30 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
                 out.push(problem(at, &f("_bot"), Msg::new("tools.classes.notAChoice", "{{value}} isn't one the game knows ({{words}}).").arg("value", &a.bot).arg("words", ABILITY_BOTS.join(", ")).en(), true));
             }
             if !a.cd.is_finite() || !a.uses.is_finite() {
-                out.push(problem(at, &f("_cd"), msg("tools.classes.typeNumber", "Type a number."), true));
+                out.push(problem(at, &f("_cd"), Msg::new("tools.classes.typeNumber", "Type a number.").en(), true));
             } else {
                 if !a.passive() && a.cd < MIN_CD {
-                    out.push(problem(at, &f("_cd"), msg("tools.classes.cdShort", "The game waits at least half a second between uses."), false));
+                    out.push(problem(at, &f("_cd"), Msg::new("tools.classes.cdShort", "The game waits at least half a second between uses.").en(), false));
                 }
                 if a.cd > ABILITY_RANGES[0].2 || a.uses > ABILITY_RANGES[1].2 || a.uses < 0.0 || a.cd < 0.0 {
-                    out.push(problem(at, &f("_cd"), msg("tools.classes.abilityRange", "Cooldowns go up to 300 seconds and uses up to 100."), false));
+                    out.push(problem(at, &f("_cd"), Msg::new("tools.classes.abilityRange", "Cooldowns go up to 300 seconds and uses up to 100.").en(), false));
                 }
             }
             if a.snd.split_whitespace().count() > 2 || !a.snd.split_whitespace().all(super::creatures::safe_sound) {
-                out.push(problem(at, &f("_snd"), msg("tools.classes.abilitySound", "Up to two sounds, each a .wav under sound/ (written without sound/)."), true));
+                out.push(problem(at, &f("_snd"), Msg::new("tools.classes.abilitySound", "Up to two sounds, each a .wav under sound/ (written without sound/).").en(), true));
             }
             if !a.fx.is_empty() {
                 out.extend(list_problems(at, &f("_fx"), &a.fx, true, &weapon_names));
             }
             for v in [&a.name, &a.snd, &a.fx, &a.behaviors] {
                 if v.chars().any(char::is_control) {
-                    out.push(problem(at, &f(""), msg("tools.classes.controlChars", "This can't have line breaks, tabs or other control characters."), true));
+                    out.push(problem(at, &f(""), Msg::new("tools.classes.controlChars", "This can't have line breaks, tabs or other control characters.").en(), true));
                     break;
+                }
+            }
+            for (part, v) in [("_snd", &a.snd), ("_fx", &a.fx), ("", &a.behaviors)] {
+                if cut_short(v) {
+                    out.push(comment_problem(at, &f(part)));
                 }
             }
         }
@@ -1126,7 +1141,10 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
                 continue;
             }
             if v.chars().any(char::is_control) {
-                out.push(problem(at, k, msg("tools.classes.controlChars", "This can't have line breaks, tabs or other control characters."), true));
+                out.push(problem(at, k, Msg::new("tools.classes.controlChars", "This can't have line breaks, tabs or other control characters.").en(), true));
+            }
+            if cut_short(v) {
+                out.push(comment_problem(at, k));
             }
             let fx = k.starts_with("fx_");
             if !fx && !v.trim().is_empty() {
@@ -1138,10 +1156,10 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
             out.push(problem(at, "", Msg::new("tools.classes.tooManyTriggers", "Up to {{max}} passive triggers.").arg("max", MAX_TRIGGERS).en(), true));
         }
         if c.triggers.contains_key("on_timer") && c.timer < 1.0 {
-            out.push(problem(at, "timer", msg("tools.classes.timerShort", "The timer runs every second at the fastest."), false));
+            out.push(problem(at, "timer", Msg::new("tools.classes.timerShort", "The timer runs every second at the fastest.").en(), false));
         }
         if c.used_abilities().is_empty() && c.triggers.is_empty() && c.models().is_empty() && (c.health - 100.0).abs() < 0.01 && (c.speed - 1.0).abs() < 0.001 && c.weapons.is_empty() {
-            out.push(problem(at, "", msg("tools.classes.plain", "This class plays like a stock player: give it something of its own."), false));
+            out.push(problem(at, "", Msg::new("tools.classes.plain", "This class plays like a stock player: give it something of its own.").en(), false));
         }
     }
     out
@@ -1154,9 +1172,9 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
 pub fn hitbox_groups(bytes: &[u8]) -> Result<Vec<i32>, String> {
     let i32_at = |at: usize| bytes.get(at..at + 4).map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]]));
     if bytes.get(0..4) != Some(b"IDST".as_slice()) {
-        return Err(msg("tools.classes.notAModel", "It isn't a studio model."));
+        return Err(Msg::new("tools.classes.notAModel", "It isn't a studio model.").en());
     }
-    let damaged = || msg("tools.classes.modelDamaged", "Its hitbox table is damaged.");
+    let damaged = || Msg::new("tools.classes.modelDamaged", "Its hitbox table is damaged.").en();
     let (n, off) = (i32_at(156).ok_or_else(damaged)?, i32_at(160).ok_or_else(damaged)?);
     if n == 0 {
         return Ok(vec![]);
@@ -1208,7 +1226,7 @@ fn find_game_file(f: &Files, rel: &str) -> Option<(PathBuf, &'static str)> {
 /// The model check as data (`/model-check`), with its problems on class `at`, field `field`.
 pub fn model_check(f: &Files, at: &str, field: &str, m: &str) -> Value {
     let Some(rel) = player_model_rel(m) else {
-        return json!({"model": m, "found": false, "problems": [problem(at, field, msg("tools.classes.modelName", "A player model is its folder's name under models/player/ (letters, digits, _ and -, 31 at most)."), true)]});
+        return json!({"model": m, "found": false, "problems": [problem(at, field, Msg::new("tools.classes.modelName", "A player model is its folder's name under models/player/ (letters, digits, _ and -, 31 at most).").en(), true)]});
     };
     let Some((path, from)) = find_game_file(f, &rel) else {
         return json!({"model": m, "path": rel, "found": false, "problems": [problem(at, field, Msg::new("tools.classes.modelMissing", "The game doesn't have {{path}}: players keep their team's own model.").arg("path", &rel).en(), false)]});
@@ -1223,8 +1241,12 @@ pub fn model_check(f: &Files, at: &str, field: &str, m: &str) -> Value {
             }
             if !ms.is_empty() {
                 let shown: Vec<&str> = ms.iter().take(12).map(String::as_str).collect();
-                let more = if ms.len() > 12 { format!(" and {} more", ms.len() - 12) } else { String::new() };
-                problems.push(problem(at, field, Msg::new("tools.classes.modelSequences", "{{path}} doesn't have the animations {{names}}{{more}}: those show the stock pose.").arg("path", &rel).arg("names", shown.join(", ")).arg("more", &more).en(), false));
+                let text = if ms.len() > 12 {
+                    Msg::new("tools.classes.modelSequencesMore", "{{path}} doesn't have the animations {{names}} and {{more}} more: those show the stock pose.").arg("path", &rel).arg("names", shown.join(", ")).arg("more", ms.len() - 12).en()
+                } else {
+                    Msg::new("tools.classes.modelSequencesFew", "{{path}} doesn't have the animations {{names}}: those show the stock pose.").arg("path", &rel).arg("names", shown.join(", ")).en()
+                };
+                problems.push(problem(at, field, text, false));
             }
             json!({"model": m, "path": rel, "found": true, "from": from, "hitGroups": groups, "missingGroups": mg, "sequences": seqs.len(), "missingSequences": ms, "problems": problems})
         }
@@ -1363,7 +1385,7 @@ pub fn write_mode(mode: &str, mc: &ModeClasses) -> String {
 /// What's wrong with a mode's class list, before it's written.
 pub fn mode_problem(mc: &ModeClasses) -> Option<String> {
     if !PICKS.contains(&mc.pick.as_str()) || !WHENS.contains(&mc.when.as_str()) || !CHANGES.contains(&mc.change.as_str()) {
-        return Some(msg("tools.classes.modeWords", "pick is menu, team, random or forced; when is spawn or round; change is next or now."));
+        return Some(Msg::new("tools.classes.modeWords", "pick is menu, team, random or forced; when is spawn or round; change is next or now.").en());
     }
     if mc.classes.len() > MAX_CLASSES {
         return Some(Msg::new("tools.classes.tooMany", "The game takes {{max}} classes: remove some.").arg("max", MAX_CLASSES).en());
@@ -1508,6 +1530,17 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     if let Some((c, _)) = installed.iter().find(|(c, _)| req.classes.iter().any(|x| x.name == c.name)) {
         return Err(Msg::new("tools.classes.communityName", "Not saved: {{name}} is a community class's name. Remix it to change it, or pick another name.").arg("name", &c.name).en());
     }
+    // (gb<id>_ names are the community's: an own one would merge with a package of that name)
+    if let Some(c) = req.classes.iter().find(|c| super::classkind::is_shared_name(&c.name)) {
+        return Err(Msg::new("tools.classes.sharedPrefix", "Not saved: names like {{name}} (gb, a number and _) are for community classes. Pick another name.").arg("name", &c.name).en());
+    }
+    // (a class taken out while a map, a Game Mode Studio mode, a weapon or a creature still names it:
+    // the modes' own lists are saved right after, by the studio)
+    let gone: Vec<String> = split(&old).0.into_iter().map(|c| c.name).filter(|n| !req.classes.iter().any(|c| &c.name == n)).collect();
+    let users = super::classkind::own_users_but_modes(&f.dir, &gone);
+    if !users.is_empty() {
+        return Err(Msg::new("tools.classes.removeUsedMany", "Not saved: {{users}} still use{{s}} {{names}}. Take it out there first, or keep the class.").arg("users", users.join(", ")).arg("s", if users.len() == 1 { "s" } else { "" }).arg("names", gone.join(", ")).en());
+    }
     if req.classes.len() + installed.len() > MAX_CLASSES {
         return Err(Msg::new("tools.classes.overWithCommunity", "Not saved: with the community's classes that's more than the game's {{max}}.").arg("max", MAX_CLASSES).en());
     }
@@ -1602,7 +1635,7 @@ pub struct ModeReq {
 
 pub fn save_mode(f: &Files, r: &ModeReq) -> Result<bool, String> {
     if !weapons::mode_ok(&r.mode) {
-        return Err(msg("tools.classes.notAMode", "That isn't a mode's id."));
+        return Err(Msg::new("tools.classes.notAMode", "That isn't a mode's id.").en());
     }
     let p = mode_file(&f.dir, &r.mode);
     if r.reset || r.classes.is_empty() {
@@ -1636,9 +1669,9 @@ fn reply_text(r: &str) -> String {
 
 fn live_error(e: crate::rcon::RconError) -> String {
     match e {
-        crate::rcon::RconError::Offline => msg("tools.classes.notRunning", "Your game isn't running a map. Start one (Play), then try again."),
-        crate::rcon::RconError::BadPassword => msg("tools.classes.badPassword", "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again."),
-        crate::rcon::RconError::Refused => msg("tools.classes.refused", "That has characters the game's console can't take."),
+        crate::rcon::RconError::Offline => Msg::new("tools.classes.notRunning", "Your game isn't running a map. Start one (Play), then try again.").en(),
+        crate::rcon::RconError::BadPassword => Msg::new("tools.classes.badPassword", "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again.").en(),
+        crate::rcon::RconError::Refused => Msg::new("tools.classes.refused", "That has characters the game's console can't take.").en(),
     }
 }
 
@@ -1649,7 +1682,7 @@ pub fn live(g: &crate::game::Game) -> Value {
         Ok(r) => {
             let r = reply_text(&r);
             if !r.contains("[classes]") {
-                return json!({"running": true, "plugin": false, "message": msg("tools.classes.noPlugin", "The running game doesn't have classes yet: restart the map.")});
+                return json!({"running": true, "plugin": false, "message": Msg::new("tools.classes.noPlugin", "The running game doesn't have classes yet: restart the map.").en()});
             }
             let names: Vec<String> = parse_list(&r);
             json!({"running": true, "plugin": true, "classes": names})
@@ -1671,14 +1704,14 @@ pub fn parse_list(reply: &str) -> Vec<String> {
 /// `lsc_set #1 <name>`: the host (a listen server's first player) becomes that class.
 pub fn try_class(g: &crate::game::Game, name: &str) -> Result<Value, String> {
     if !valid_name(name) {
-        return Err(msg("tools.classes.notAClass", "That isn't a class's name."));
+        return Err(Msg::new("tools.classes.notAClass", "That isn't a class's name.").en());
     }
     let r = reply_text(&g.rcon.send(&format!("lsc_set #1 {name}")).map_err(live_error)?);
     if r.contains("no such class") {
         return Err(Msg::new("tools.classes.notLoaded", "The running map doesn't have {{name}} yet: save, then change map (new classes load with the map).").arg("name", name).en());
     }
     if !r.contains("[classes]") {
-        return Err(msg("tools.classes.noPlugin", "The running game doesn't have classes yet: restart the map."));
+        return Err(Msg::new("tools.classes.noPlugin", "The running game doesn't have classes yet: restart the map.").en());
     }
     Ok(json!({"ok": true, "reply": r, "message": Msg::new("tools.classes.tried", "You're a {{name}} in the game now (from your next spawn if the mode says so).").arg("name", name).en()}))
 }
@@ -1703,7 +1736,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() {
-        return Err(msg("tools.classes.remoteServer", "This server is on another computer: send your classes to it instead."));
+        return Err(Msg::new("tools.classes.remoteServer", "This server is on another computer: send your classes to it instead.").en());
     }
     let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { hl: g.hl.clone(), game: g.name.clone(), dir: g.dir.clone(), label };
@@ -1766,7 +1799,7 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SaveReq>
     };
     blocking(move || {
         let changed = save(&f, &r)?;
-        let message = if changed { msg("tools.classes.saved", "Saved. New classes and models load with the next map.") } else { msg("tools.classes.nothingChanged", "Nothing changed.") };
+        let message = if changed { Msg::new("tools.classes.saved", "Saved. New classes and models load with the next map.").en() } else { Msg::new("tools.classes.nothingChanged", "Nothing changed.").en() };
         Ok(json!({"ok": true, "changed": changed, "message": message, "status": status(&f)?}))
     })
     .await
@@ -1791,7 +1824,7 @@ async fn api_modes_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<Mo
         let changed = save_mode(&f, &r)?;
         // (the running game reads its mode's list again when it's that mode; not running is fine)
         let _ = g.rcon.send("lsc_reload");
-        let message = if changed { msg("tools.classes.modeSaved", "Saved.") } else { msg("tools.classes.nothingChanged", "Nothing changed.") };
+        let message = if changed { Msg::new("tools.classes.modeSaved", "Saved.").en() } else { Msg::new("tools.classes.nothingChanged", "Nothing changed.").en() };
         Ok(json!({"ok": true, "changed": changed, "message": message, "status": modes_status(&f)?}))
     })
     .await
@@ -2132,7 +2165,7 @@ mod tests {
         assert_eq!(back.len(), 1, "{text}");
         assert_eq!(back[0].health, 100.0, "{text}");
         assert!(!text.lines().any(|l| l.trim() == "[evil]"), "{text}");
-        for bad in ["A=B", "A|B", "A]B", "A[B", "A;B", "A\"B", "100%"] {
+        for bad in ["A=B", "A|B", "A]B", "A[B", "A;B", "A\"B", "100%", "Agent #47", "see http://x"] {
             let mut y = defaults("cx");
             y.display = bad.into();
             assert!(check(&[y.clone()], &[]).iter().any(|p| p.field == "display" && p.error), "{bad}");
@@ -2153,6 +2186,37 @@ mod tests {
         let mut y = defaults("cy");
         y.model = "a\tb".into();
         assert!(check(&[y], &[]).iter().any(|p| p.field == "model" && p.error));
+        // (# and // would cut a list short in the game's file)
+        let mut z = defaults("cz");
+        z.set("ability1", "dash force=700 # up=9");
+        z.set("on_spawn", "heal // x");
+        let p = check(&[z], &[]);
+        assert!(p.iter().any(|p| p.field == "ability1" && p.error) && p.iter().any(|p| p.field == "on_spawn" && p.error), "{p:?}");
+    }
+
+    /// Class Studio's Save: a gb<id>_ name is the community's, and a class still named by a map,
+    /// a weapon or a creature can't be taken out (the modes' own lists the studio saves itself).
+    #[test]
+    fn save_refuses_shared_names_and_classes_still_used() {
+        let hl = tmp("save-used");
+        let f = files(&hl);
+        std::fs::create_dir_all(f.dir.join(MODES_DIR)).unwrap();
+        let mut odd = defaults("gb42_mine");
+        odd.display = "Mine".into();
+        odd.set("health", "120");
+        assert!(save(&f, &SaveReq { classes: vec![odd] }).unwrap_err().contains("gb42_mine"));
+        let mut a = defaults("tank");
+        a.set("health", "200");
+        let mut b = defaults("scout");
+        b.set("speed", "1.2");
+        save(&f, &SaveReq { classes: vec![a.clone(), b.clone()] }).unwrap();
+        // a mode's list alone doesn't stop it (the studio saves that list right after)
+        std::fs::write(f.dir.join(MODES_DIR).join("classic.classes.ini"), "pick = menu\nscout any\n").unwrap();
+        std::fs::write(f.dir.join(super::super::creatures::FILE_REL), "[imp]\nbase = zombie\nhates = class:tank\n").unwrap();
+        let e = save(&f, &SaveReq { classes: vec![b.clone()] }).unwrap_err();
+        assert!(e.contains("your creature imp") && e.contains("tank"), "{e}");
+        assert!(save(&f, &SaveReq { classes: vec![a] }).unwrap());
+        let _ = std::fs::remove_dir_all(hl);
     }
 
     #[test]
@@ -2481,5 +2545,66 @@ mod tests {
         let moved = rewrite_lists(&c, &mut |f: &str| format!("x/{f}"), &|n: &str| format!("gb5_{n}"));
         assert_eq!(moved.abilities[0].fx, "sprite sprite=x/sprites/mine/a.spr");
         assert_eq!(moved.abilities[1].behaviors, "spawn proj=gb5_bomb");
+    }
+
+    /// Bench files for a real server (graduation check): the app's own writer output for the four
+    /// starting classes, a class with all 16 abilities (the menu past the keys, slow, explode, wall
+    /// climb on hold E) and one that blows up when it dies, plus classic's list. Written to
+    /// `<temp>/grad-classes-bench`; run by hand: `cargo test bench_files -- --ignored`.
+    #[test]
+    #[ignore]
+    fn bench_files() {
+        let out = std::env::temp_dir().join("grad-classes-bench");
+        let _ = std::fs::remove_dir_all(&out);
+        let f = files(&out);
+        std::fs::create_dir_all(f.dir.join(MODES_DIR)).unwrap();
+        let mut all = templates();
+        let mut big = defaults("brawler");
+        big.display = "Brawler".into();
+        big.desc = "Sixteen abilities: three on keys, the rest in the hold-E menu.".into();
+        let kinds = [
+            ("dash force=600 up=100", "Dash", "flashlight", "move"),
+            ("scream radius=400 time=3 factor=0.3", "Scream", "nightvision", "fight"),
+            ("slow time=3 factor=0.4", "Chill", "spray", "fight"),
+            ("wall_climb speed=200 time=5", "Climb", "menu", "move"),
+            ("freeze time=1.5", "Freeze", "menu", "fight"),
+            ("heal amount=20 who=self", "Patch", "menu", "heal"),
+            ("shield time=3 block=0.5", "Shield", "menu", "fight"),
+            ("speed factor=1.4 time=4 who=self", "Sprint", "menu", "move"),
+            ("explode radius=200 damage=40", "Blast", "menu", "fight"),
+            ("knockback force=500 up=150", "Shove", "menu", "fight"),
+            ("mark time=5", "Mark", "menu", "fight"),
+            ("armor amount=25 max=100 who=self", "Plates", "menu", "never"),
+            ("ammo amount=1 who=self", "Reload", "menu", "never"),
+            ("invisible time=3 alpha=40 who=self", "Fade", "menu", "escape"),
+            ("burn dps=4 time=3", "Ignite", "menu", "fight"),
+            ("gravity value=0.5 time=4 who=self", "Float", "menu", "move"),
+        ];
+        for (i, (b, n, k, bot)) in kinds.iter().enumerate() {
+            let s = i + 1;
+            big.set(&format!("ability{s}"), b);
+            big.set(&format!("ability{s}_name"), n);
+            big.set(&format!("ability{s}_key"), k);
+            big.set(&format!("ability{s}_cd"), "4");
+            big.set(&format!("ability{s}_bot"), bot);
+        }
+        big.set("menu_key", "use_hold");
+        big.set("weapons", "knife ak47");
+        big.set("bot", "assault");
+        all.push(big.settled());
+        let mut bomb = defaults("bomber");
+        bomb.display = "Bomber".into();
+        bomb.desc = "Goes off when it dies.".into();
+        bomb.set("health", "80");
+        bomb.set("weapons", "knife p90");
+        bomb.set("on_death", "explode radius=250 damage=80");
+        bomb.set("bot", "assault");
+        all.push(bomb.settled());
+        let problems = check(&all, &[]);
+        assert!(problems.iter().all(|p| !p.error), "{problems:?}");
+        save(&f, &SaveReq { classes: all.clone() }).unwrap();
+        let offer = all.iter().map(|c| ClassOffer { class: c.name.clone(), team: "any".into() }).collect();
+        save_mode(&f, &ModeReq { mode: "classic".into(), classes: ModeClasses { classes: offer, ..Default::default() }, reset: false }).unwrap();
+        println!("bench files in {}", f.dir.display());
     }
 }

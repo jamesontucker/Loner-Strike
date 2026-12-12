@@ -8,11 +8,24 @@
   "couldntLoad": "Couldn't load the map's plans.",
   "reading": "Reading {{map}}…",
   "noNav": "Bots don't know this map yet",
+  "noNavOne": "Bots need a nav to find their way around a map before they can follow plans on it. The map doctor can make one.",
+  "openDoctor": "Open the map doctor",
   "somewhere": "Unnamed place",
+  "near": {
+    "site": "Near {{site}} site",
+    "t": "Near T spawn",
+    "ct": "Near CT spawn"
+  },
+  "noPlaces": "This map's nav has no place names, so stops are named by what's near.",
+  "addPlaces": "Name places in Callouts",
   "groupN": "Group {{n}}",
   "unnamed": "Unnamed plan",
   "newPlan": "New plan",
   "newPlanButton": "New plan…",
+  "plansFull": "A map can have up to {{count}} plans.",
+  "modePlans_one": "+{{count}} plan for another game mode",
+  "modePlans_other": "+{{count}} plans for other game modes",
+  "modePlansInfo": "Plans for a mode's own sides (like Hide and Seek's seekers) are kept as they are.",
   "everyone": "Everyone",
   "parts": "Part",
   "tabs": {
@@ -25,6 +38,7 @@
   "redo": "Redo",
   "skipped_one": "{{count}} line of this map's plans couldn't be read. Saving leaves it out.",
   "skipped_other": "{{count}} lines of this map's plans couldn't be read. Saving leaves them out.",
+  "newer": "These plans were made with a newer Loner-Strike. Settings this version doesn't know are kept as they are.",
   "bots_one": "{{count}} bot",
   "bots_other": "{{count}} bots",
   "whenShort": {
@@ -68,7 +82,9 @@
     "addMenu_other": "Add the {{count}} plans that came with the map",
     "adding": "Adding…",
     "added_one": "Added. Bots use it from the next round.",
-    "added_other": "Added. Bots use them from the next round."
+    "added_other": "Added. Bots use them from the next round.",
+    "full_one": "{{count}} plan wasn't added: a map can have up to {{max}}.",
+    "full_other": "{{count}} plans weren't added: a map can have up to {{max}}."
   },
   "planSettings": "Plan settings",
   "planName": "Plan name",
@@ -121,12 +137,14 @@
   "modes": "Game modes",
   "modesInfo": "None picked: any normal mode.",
   "addGroup": "Add a group",
+  "groupsFull": "{{count}} groups at most",
   "groupName": "Group name",
   "howMany": "How many in {{group}}",
   "fewer": "Fewer in {{group}}",
   "moreIn": "More in {{group}}",
   "removeGroup": "Remove group",
   "addStop": "Add a stop",
+  "stopsFull": "{{count}} at most",
   "clickMap": "Click the map…",
   "removeStop": "Remove stop {{n}}",
   "doAt": "At {{place}}",
@@ -212,6 +230,8 @@
   },
   "theGroup": "Group",
   "howLong": "How long",
+  "leaveBy": "Leave by",
+  "leaveByInfo": "Time in the round when they move on, even if they'd hold longer.",
   "intoRound": "Time in the round",
   "goEarly": "Go early on",
   "ends": {
@@ -240,7 +260,7 @@
   "problem": {
     "noName": "The plan needs a name with letters or numbers.",
     "sameName": "Another plan for this team has that name.",
-    "noWay": "Bots can't get here from the stop before."
+    "noWay": "Bots can't get here from the stop before. They'll use the nearest spot they can reach, or skip it."
   },
   "playPlan": "Play plan",
   "playAgain": "Play again",
@@ -359,7 +379,8 @@
     "planN": "Plan {{n}}",
     "up": "Move plan {{n}} up",
     "down": "Move plan {{n}} down",
-    "remove": "Take out plan {{n}}"
+    "remove": "Take out plan {{n}}",
+    "full": "{{count}} lines at most"
   },
   "throws": {
     "none": "No saved throws on this map yet.",

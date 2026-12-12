@@ -77,6 +77,8 @@ function Slot({ i, a, c, limits, schema, weapons, problems, open, own, lands, op
   const p = (k: string) => problems.filter((x) => x.field === `ability${i + 1}${k && "_" + k}`);
   const r = (k: string) => limits.abilityRanges.find((x) => x.key === k) ?? { min: 0, max: 300, whole: false };
   const passive = a.key === "passive";
+  // (where the game sets the limits: its own keys; a move the server makes shows late with lag)
+  const limitsNote = [passive || a.key === "menu" ? "" : tx("ab.keysNote", { n: i + 1 }), /\b(dash|double_jump|jetpack|wall_climb|speed)\b/.test(a.behaviors) ? tx("ab.lagNote") : ""].filter(Boolean).join(" ");
   // (always on, and the ability menu, can be shared)
   const menu = lands === "menu";
   const same = passive || a.key === "menu" || limits.menuKeys?.length ? undefined : c.abilities.find((x, j) => j !== i && x.behaviors.trim() && x.key === a.key);
@@ -149,6 +151,7 @@ function Slot({ i, a, c, limits, schema, weapons, problems, open, own, lands, op
               ))}
             </select>
           </label>
+          {limitsNote && <p className="cl-note">{limitsNote}</p>}
           {menu && a.key !== "menu" && <p className="cl-note">{a.key === opens ? tx("ab.opensMenu", { key: keyShort(a.key) }) : tx("ab.keyTaken", { key: keyShort(a.key) })}</p>}
           {same && <p className="cs-warning">{tx("ab.sameKey", { name: nameOf(same) })}</p>}
           <Problems list={p("key")} />

@@ -1012,7 +1012,8 @@ fn file_token(w: &str, model: bool) -> bool {
 
 /// A package id the block markers can carry: letters, digits, - _ : .
 pub fn valid_id(id: &str) -> bool {
-    !id.is_empty() && id.len() <= 64 && id.bytes().all(|c| c.is_ascii_alphanumeric() || b"-_:.".contains(&c))
+    // (starting with a letter or digit: never "." or "..", which a folder named by it would climb out of)
+    !id.is_empty() && id.len() <= 64 && id.as_bytes()[0].is_ascii_alphanumeric() && id.bytes().all(|c| c.is_ascii_alphanumeric() || b"-_:.".contains(&c))
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]

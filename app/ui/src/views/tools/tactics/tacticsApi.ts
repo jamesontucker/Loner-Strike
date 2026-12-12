@@ -30,7 +30,10 @@ export type TacticsFile = {
   books: Book[];
   throws: Throw[];
   skipped: string[];
-  limits: { plans: number; groups: number; stops: number; finish: number; name: number };
+  /** made by a newer Loner-Strike (what this one doesn't know is kept as it is) */
+  newer?: boolean;
+  /** (book: an older app's answer has none) */
+  limits: { plans: number; groups: number; stops: number; finish: number; book?: number; name: number };
   templates: Template[];
 };
 /** A zone or spawn of the map (tools/overview.rs find_marks). */
@@ -46,7 +49,7 @@ export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?:
 /** What came with the map and isn't among your own yet (none when it can't be read). */
 export type SharedPlans = { plans: { side: Side; name: string }[]; throws: number };
 export const loadShared = (map: string) => get<SharedPlans>(`${base(map)}/shared`).then((r) => (Array.isArray(r.plans) ? r : { plans: [], throws: 0 })).catch((): SharedPlans => ({ plans: [], throws: 0 }));
-export const addShared = (map: string) => post<{ ok?: boolean }>(`${base(map)}/shared/add`);
+export const addShared = (map: string) => post<{ ok?: boolean; added?: number; /** left out: the map had no room */ full?: number }>(`${base(map)}/shared/add`);
 /** How the map's plans did in games ([] when there are none yet). */
 export const loadResults = (map: string) => get<{ results: Result[] }>(`${base(map)}/results`).then((r) => r.results ?? []).catch(() => [] as Result[]);
 /** The map's bomb sites and spawns ([] when they can't be read: the page works without). */
@@ -62,7 +65,7 @@ export const plainName = (s: string) =>
 
 /** A name the file takes: no quotes and the like, `max` bytes at most. */
 export function cleanName(s: string, max: number): string {
-  let out = s.replace(/["\;%\x00-\x1f\x7f]/g, "");
+  let out = s.replace(/["\\;%\x00-\x1f\x7f]/g, "");
   while (new TextEncoder().encode(out).length > max) out = [...out].slice(0, -1).join("");
   return out;
 }

@@ -1,4 +1,4 @@
-// AI Conversation (experimental): a small model on this computer writes bots' replies.
+// AI Conversation: a small model on this computer writes bots' replies.
 // One block, the same everywhere it's switched on: your own game (the Bots page's AI & voice
 // tab, here) and each server's (ServerChatty.tsx). The block holds the switch, the Light/Full choice (with
 // the one recommended for this PC), the model (with its download and progress right there), the
@@ -266,7 +266,7 @@ export function SmarterChat() {
   const frame = (body: ReactNode) => (
     <section className="settings-group talk-block" aria-label={tr("bots:smartChat.title")}>
       <h3>
-        {tr("bots:smartChat.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span> <DocsLink to="ai-conversation" what={tr("bots:smartChat.title")} />
+        {tr("bots:smartChat.title")} <DocsLink to="ai-conversation" what={tr("bots:smartChat.title")} />
       </h3>
       <p className="muted small-note">
         {tr("bots:smartChat.note")} <Info text={tr("bots:smartChat.info")} />

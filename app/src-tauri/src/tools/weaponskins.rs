@@ -1217,7 +1217,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(q): Json<IdReq>
             return Ok(json!({"cancelled": true}));
         };
         let dest = dest.into_path().map_err(|e| e.to_string())?;
-        std::fs::write(&dest, serde_json::to_string(&s).unwrap_or_default()).map_err(|e| format!("Couldn't save it: {e}"))?;
+        crate::sys::write_atomic(&dest, serde_json::to_string(&s).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save it: {e}"))?;
         Ok(json!({"ok": true, "file": dest.file_name().map(|n| n.to_string_lossy().to_string())}))
     })
     .await
@@ -1265,7 +1265,7 @@ async fn api_export_texture(State(st): State<Shared>, h: HeaderMap, Json(q): Jso
             return Ok(json!({"cancelled": true}));
         };
         let dest = dest.into_path().map_err(|e| e.to_string())?;
-        std::fs::write(&dest, png).map_err(|e| format!("Couldn't save it: {e}"))?;
+        crate::sys::write_atomic(&dest, &png).map_err(|e| format!("Couldn't save it: {e}"))?;
         Ok(json!({"ok": true, "file": dest.file_name().map(|n| n.to_string_lossy().to_string())}))
     })
     .await

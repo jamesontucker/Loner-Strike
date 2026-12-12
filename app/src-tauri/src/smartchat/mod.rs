@@ -1,4 +1,4 @@
-//! AI Conversation (experimental): a small model on this computer writes bots' replies when
+//! AI Conversation: a small model on this computer writes bots' replies when
 //! the player talks to them, and short back-and-forths between bots. Game events keep
 //! their written lines (gm_botchat.sma, botchat.ini).
 //!
@@ -52,6 +52,9 @@ const GEN_TIMEOUT: Duration = Duration::from_millis(4000);
 const TALK_GEN_TIMEOUT: Duration = Duration::from_secs(12);
 /// How long loading a model may take before it counts as not working.
 const LOAD_TIMEOUT: Duration = Duration::from_secs(120);
+/// How long after a crash a model in use is started again, and how many times a session.
+const CRASH_RETRY: Duration = Duration::from_secs(90);
+const CRASH_RETRIES: u32 = 3;
 /// The Try it sheet keeps the server up while it's open; it says so every 20 s.
 const TRIAL_KEEPALIVE: Duration = Duration::from_secs(60);
 
@@ -66,8 +69,12 @@ struct Running {
 #[derive(Default)]
 struct Runner {
     running: Vec<Running>,
-    /// models that failed to run, and why (not retried until something changes)
+    /// models that failed to run, and why (not retried until something changes, or a crash's retry is due)
     failed: std::collections::HashMap<String, String>,
+    /// models that crashed after they were ready this session: how many times, and when last (a crash
+    /// mid-game is tried again a little later, a few times, instead of leaving written lines all night)
+    /// (and whether that crash's retry is still to come)
+    crashed: std::collections::HashMap<String, (u32, Instant, bool)>,
     /// the Try it sheet: its model and when it last said it's still open
     trial: Option<(&'static Model, Instant)>,
     /// what gm_ai_url was last seen or set to in each game, and when it was checked
@@ -398,6 +405,15 @@ pub fn tick(st: &Shared) {
             r.game_on = !games.is_empty();
             if r.game_on {
                 r.failed.clear();
+                r.crashed.clear();
+            }
+        }
+        // a model that crashed while in use: started again once its retry is due
+        // (once per crash: a retry that fails to load stays failed)
+        for (id, (n, at, pending)) in r.crashed.iter_mut() {
+            if *pending && crash_retry_due(*n, at.elapsed()) {
+                *pending = false;
+                r.failed.remove(id);
             }
         }
         // the models wanted: the Try it sheet's, and each hosting game's (when it's downloaded)
@@ -417,6 +433,10 @@ pub fn tick(st: &Shared) {
         let mut gone = Vec::new();
         for (i, x) in r.running.iter_mut().enumerate() {
             if let Err(why) = x.server.alive() {
+                if x.ready {
+                    let n = r.crashed.get(x.server.model.id).map_or(0, |(n, _, _)| *n);
+                    r.crashed.insert(x.server.model.id.into(), (n + 1, Instant::now(), true));
+                }
                 r.failed.insert(x.server.model.id.into(), why);
                 gone.push(i);
             } else if !x.ready {
@@ -459,6 +479,13 @@ pub fn tick(st: &Shared) {
     for (id, g, m) in &games {
         sync_cvar(st, id, g, Some(m));
     }
+}
+
+/// Whether a model that crashed `n` times while in use (the last `since` ago) is tried again now: after
+/// CRASH_RETRY, up to CRASH_RETRIES times a session (a model that keeps crashing stays on the written lines,
+/// with the reason shown, until the next game).
+fn crash_retry_due(n: u32, since: Duration) -> bool {
+    n >= 1 && n <= CRASH_RETRIES && since >= CRASH_RETRY
 }
 
 /// The bots the trained model's slots are sized for: the most any of these games has or is set
@@ -1092,6 +1119,15 @@ mod sync_tests {
         // turned off: only the address is cleared
         assert_eq!(model_commands(m, Some("8"), Some("11"), Some("0.7"), Some("en"), &ModelCvars::default()), vec!["gm_ai_model \"\"".to_string()]);
         assert!(model_commands("", None, None, None, None, &ModelCvars::default()).is_empty());
+    }
+
+    #[test]
+    fn a_crash_is_retried_a_little_later_a_few_times() {
+        assert!(!crash_retry_due(1, Duration::from_secs(10)));
+        assert!(crash_retry_due(1, CRASH_RETRY));
+        assert!(crash_retry_due(CRASH_RETRIES, CRASH_RETRY * 2));
+        assert!(!crash_retry_due(CRASH_RETRIES + 1, CRASH_RETRY * 10));
+        assert!(!crash_retry_due(0, CRASH_RETRY));
     }
 
     #[test]

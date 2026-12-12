@@ -155,7 +155,7 @@ new g_n;
 new g_name[MAX_W][25];
 new g_disp[MAX_W][48];
 new g_base[MAX_W];                 /* index in BASES */
-new g_baseWord[MAX_W][12];         /* as written: auto or a base */
+new g_baseWord[MAX_W][24];         /* as written: auto or a base (weapon_fiveseven fits) */
 new g_class[MAX_W];
 new g_vmodel[MAX_W][96], g_pmodel[MAX_W][96], g_wmodel[MAX_W][96];
 new g_sndFire[MAX_W][2][64], g_nSndFire[MAX_W], g_sndReload[MAX_W][64];
@@ -189,6 +189,8 @@ new g_ricochet[MAX_W], Float:g_ricoAngle[MAX_W], Float:g_pen[MAX_W], Float:g_pen
 new g_chain[MAX_W], Float:g_chainRange[MAX_W], Float:g_chainKeep[MAX_W], g_beamHeal[MAX_W], Float:g_coneArea[MAX_W], Float:g_coneRange[MAX_W];
 /* the rest */
 new g_ammoUse[MAX_W], Float:g_altRate[MAX_W], Float:g_timer[MAX_W], g_role[MAX_W], bool:g_part[MAX_W];
+/* fired by another weapon's spawn behavior (so it needs a projectile model): plugin_precache */
+new bool:g_spawned[MAX_W];
 new g_kind[MAX_W], g_itemHow[MAX_W], Float:g_itemTime[MAX_W], g_itemStack[MAX_W], Float:g_dmgMul[MAX_W], g_itemModel[MAX_W][96], g_sndUse[MAX_W][64];
 new Float:g_chargeTime[MAX_W], Float:g_chargeMult[MAX_W];
 new bool:g_hasHud[MAX_W];
@@ -223,7 +225,10 @@ new g_ctxW = -1;                   /* the weapon whose behaviors are running */
 #define MAX_PROJ 256
 new g_projs[MAX_PROJ], g_nProjs;
 new Float:g_trAt, g_trN, Float:g_refusedSaid;
-new g_cProjPlayer, g_cProjServer, g_cEdicts, g_cTraces;
+new g_cProjPlayer, g_cProjServer, g_cEdicts, g_cTraces, g_cCrtServer, g_cCrtPlayer;
+/* creatures the weapons brought (ls_creature entities), by owner: the caps count the live ones */
+#define MAX_CRT 64
+new g_crt[MAX_CRT], g_crtOwner[MAX_CRT], g_nCrt;
 new Float:g_roundStart;
 
 new g_sprTrail, g_sprExplode, g_decal;
@@ -268,10 +273,17 @@ public plugin_precache()
 	/* (the effects' sprites first: a weapon's fx_ keys are read with it) */
 	lsfx_precache();
 	load_weapons();
-	for (new w = 0; w < g_n; w++)
-		precache_weapon(w);
-	g_sprTrail = precache_model("sprites/laserbeam.spr");
-	g_sprExplode = precache_model("sprites/zerogxplode.spr");
+	mark_spawned();
+	/* the weapons this mode offers first, then the rest (maps, loot and nodes can hand any out): when the
+	   engine's 512 models or sounds run short, what the mode sells keeps its own files */
+	load_offer();
+	for (new pass = 0; pass < 2; pass++)
+		for (new w = 0; w < g_n; w++)
+			if (g_offer[w] == (pass == 0))
+				precache_weapon(w);
+	g_sprTrail = g_lsfxBeam;
+	/* (some games lack it: ls_fx's stock pick, the same one its effects use) */
+	g_sprExplode = g_lsfxExplode;
 	precache_sound("items/gunpickup2.wav");
 	precache_creatures();
 	precache_sound("items/smallmedkit1.wav");
@@ -295,7 +307,10 @@ public plugin_init()
 	g_cProjPlayer = register_cvar("lsw_proj_player", "24");
 	g_cProjServer = register_cvar("lsw_proj_server", "128");
 	g_cEdicts = register_cvar("lsw_edict_room", "64");
-	g_cTraces = register_cvar("lsw_traces_frame", "64");
+	g_cTraces = register_cvar("lsw_traces_frame", "192");
+	/* creatures weapons may have out at once: on the server, and of one player's (each one is a bot brain) */
+	g_cCrtServer = register_cvar("lsw_creatures_server", "16");
+	g_cCrtPlayer = register_cvar("lsw_creatures_player", "4");
 	lsab_init();
 	g_hudSync = CreateHudSyncObj();
 	for (new i = 0; i <= 32; i++)
@@ -453,12 +468,13 @@ stock word_index(const value[], const words[][], n, keep)
 	return keep;
 }
 
+/* (a "nan" typed in by hand is no number: it takes the low end, never freezes a timer) */
 stock Float:clampf(Float:v, Float:lo, Float:hi)
-	return v < lo ? lo : (v > hi ? hi : v);
+	return v != v ? lo : (v < lo ? lo : (v > hi ? hi : v));
 
 stock base_by_name(const n[])
 {
-	new s[16];
+	new s[24];
 	copy(s, charsmax(s), n);
 	if (equali(s, "weapon_", 7))
 		copy(s, charsmax(s), n[7]);
@@ -841,6 +857,29 @@ stock pick_base(w)
 	return best < 0 ? 0 : best;
 }
 
+/* a line of a settings file; one too long for `line` (or for a value) is skipped whole, never read
+   in two pieces (its tail would read as a line of its own), and logged */
+stock bool:read_line(f, line[], len, const file[])
+{
+	if (!fgets(f, line, len))
+		return false;
+	new n = strlen(line);
+	if (n >= len - 1 && line[n - 1] != '^n' && !feof(f))
+	{
+		new rest[128], m;
+		while (fgets(f, rest, charsmax(rest)))
+		{
+			m = strlen(rest);
+			if (m && rest[m - 1] == '^n')
+				break;
+		}
+		if (g_badSaid++ < 20)
+			log_amx("[weapons] %s: a line over %d characters skipped: %.40s...", file, len - 1, line);
+		line[0] = 0;
+	}
+	return true;
+}
+
 stock load_weapons()
 {
 	new path[160];
@@ -853,7 +892,7 @@ stock load_weapons()
 	while (!feof(f))
 	{
 		/* (nothing read: the end, or not a file at all) */
-		if (!fgets(f, line, charsmax(line)))
+		if (!read_line(f, line, charsmax(line), "weapons.ini"))
 			break;
 		cut_comment(line);
 		if (!line[0])
@@ -896,6 +935,13 @@ stock load_weapons()
 		trim(key);
 		copy(value, charsmax(value), line[eq + 1]);
 		trim(value);
+		/* (a value cut short would be read as a shorter list: the key keeps its default instead) */
+		if (strlen(line[eq + 1]) > charsmax(value))
+		{
+			if (g_badSaid++ < 20)
+				log_amx("[weapons] [%s] %s: the value is over %d characters, so it's left out", g_name[cur], key, charsmax(value));
+			continue;
+		}
 		set_key(cur, key, value);
 	}
 	fclose(f);
@@ -966,6 +1012,41 @@ stock bool:valid_name(const n[])
 	return true;
 }
 
+/* a sound a weapon names: a safe sound/ path that's there, or one of the game's own on a dedicated
+   server, precached (else false) */
+stock bool:sound_ok(const p[])
+{
+	if (!p[0] || containi(p, "..") >= 0)
+		return false;
+	new full[80];
+	formatex(full, charsmax(full), "sound/%s", p);
+	/* a dedicated server has none of the game's own sounds (the players have them, in the game's
+	   own files): one in the game's own folders is taken as one of those */
+	if (!file_exists(full, true) && !(is_dedicated_server() && stock_sound(p)))
+		return false;
+	return lsfx_sound(p) > 0;
+}
+
+stock bool:stock_sound(const p[])
+{
+	static const DIRS[][] = { "agrunt/", "ambience/", "apache/", "aslave/", "barnacle/", "barney/", "boid/", "bullchicken/",
+		"buttons/", "common/", "controller/", "debris/", "doors/", "events/", "fans/", "fvox/", "garg/", "gman/", "gonarch/",
+		"hassault/", "headcrab/", "hgrunt/", "holo/", "hornet/", "hostage/", "houndeye/", "ichy/", "items/", "leech/", "misc/",
+		"nihilanth/", "plats/", "player/", "radio/", "roach/", "scientist/", "squeek/", "tentacle/", "tride/", "turret/",
+		"vox/", "weapons/", "x/", "zombie/" };
+	new n = strlen(p);
+	if (n < 5 || !equali(p[n - 4], ".wav"))
+		return false;
+	/* (straight in one of them: the game has no deeper folders there) */
+	for (new i = 0; i < sizeof DIRS; i++)
+	{
+		new d = strlen(DIRS[i]);
+		if (n > d && equali(p, DIRS[i], d) && contain(p[d], "/") < 0)
+			return true;
+	}
+	return false;
+}
+
 stock bool:precache_file_model(const p[])
 {
 	if (!p[0] || containi(p, "..") >= 0)
@@ -976,6 +1057,24 @@ stock bool:precache_file_model(const p[])
 		return false;
 	}
 	return lsfx_model(p) > 0;
+}
+
+/* the weapons another weapon's spawn behavior fires (spawn proj=<it>): they fly, so they need a model
+   even with no projectile of their own */
+stock mark_spawned()
+{
+	for (new w = 0; w < g_n; w++)
+		g_spawned[w] = false;
+	for (new w = 0; w < g_n; w++)
+		for (new t = 0; t < TRG_COUNT; t++)
+			for (new k = 0; k < g_bhn[BHI(w, t)]; k++)
+			{
+				if (g_bh[BHI(w, t)][k][LSAB_KIND] != LSAB_SPAWN)
+					continue;
+				new c = find_weapon(g_bh[BHI(w, t)][k][LSAB_WORD]);
+				if (c >= 0)
+					g_spawned[c] = true;
+			}
 }
 
 stock precache_weapon(w)
@@ -989,40 +1088,35 @@ stock precache_weapon(w)
 		g_wmodel[w][0] = 0;
 	if (g_itemModel[w][0] && !precache_file_model(g_itemModel[w]))
 		g_itemModel[w][0] = 0;
-	if (g_sndUse[w][0])
+	if (g_sndUse[w][0] && !sound_ok(g_sndUse[w]))
+		g_sndUse[w][0] = 0;
+	/* anything that can fly (its own projectile, a split, a part, another's spawn) has a model the
+	   engine has: its own when it's there, else the stock rocket; nothing else is ever launched with one */
+	if (g_proj[w] != PJ_NONE || g_pSplitName[w][0] || g_part[w] || g_spawned[w])
 	{
-		new full[80];
-		formatex(full, charsmax(full), "sound/%s", g_sndUse[w]);
-		if (containi(g_sndUse[w], "..") >= 0 || !file_exists(full, true) || !lsfx_sound(g_sndUse[w]))
-			g_sndUse[w][0] = 0;
+		if (!(g_projModel[w][0] && precache_file_model(g_projModel[w])))
+		{
+			/* the stock rocket (every game has it) */
+			/* (a server without Half-Life's: the grenade the game itself loads) */
+			copy(g_projModel[w], charsmax(g_projModel[]), file_exists("models/rpgrocket.mdl", true) ? "models/rpgrocket.mdl" : "models/w_hegrenade.mdl");
+			precache_model(g_projModel[w]);
+		}
 	}
-	if ((g_proj[w] != PJ_NONE || g_pSplitName[w][0]) && !(g_projModel[w][0] && precache_file_model(g_projModel[w])))
-	{
-		/* the stock rocket (every game has it) */
-		/* (a server without Half-Life's: the grenade the game itself loads) */
-		copy(g_projModel[w], charsmax(g_projModel[]), file_exists("models/rpgrocket.mdl", true) ? "models/rpgrocket.mdl" : "models/w_hegrenade.mdl");
-		precache_model(g_projModel[w]);
-	}
-	else if (g_part[w] && !g_projModel[w][0])
-	{
-		/* (a server without Half-Life's: the grenade the game itself loads) */
-		copy(g_projModel[w], charsmax(g_projModel[]), file_exists("models/rpgrocket.mdl", true) ? "models/rpgrocket.mdl" : "models/w_hegrenade.mdl");
-		precache_model(g_projModel[w]);
-	}
+	else
+		g_projModel[w][0] = 0;
+	/* (the fire sounds that load, kept together: a random pick never lands on an empty one) */
+	new kept = 0;
 	for (new i = 0; i < g_nSndFire[w]; i++)
 	{
-		new full[80];
-		formatex(full, charsmax(full), "sound/%s", g_sndFire[w][i]);
-		if (!file_exists(full, true) || !lsfx_sound(g_sndFire[w][i]))
-			g_sndFire[w][i][0] = 0;
+		if (!sound_ok(g_sndFire[w][i]))
+			continue;
+		if (kept != i)
+			copy(g_sndFire[w][kept], 63, g_sndFire[w][i]);
+		kept++;
 	}
-	if (g_sndReload[w][0])
-	{
-		new full[80];
-		formatex(full, charsmax(full), "sound/%s", g_sndReload[w]);
-		if (!file_exists(full, true) || !lsfx_sound(g_sndReload[w]))
-			g_sndReload[w][0] = 0;
-	}
+	g_nSndFire[w] = kept;
+	if (g_sndReload[w][0] && !sound_ok(g_sndReload[w]))
+		g_sndReload[w][0] = 0;
 	/* the HUD entry: sprites/weapon_lsw_<name>.txt (the studio writes it) and its sheet */
 	new txt[64];
 	formatex(txt, charsmax(txt), "sprites/weapon_lsw_%s.txt", g_name[w]);
@@ -1056,7 +1150,7 @@ stock load_offer()
 		while (!feof(f))
 		{
 			/* (nothing read: the end, or not a file at all) */
-			if (!fgets(f, line, charsmax(line)))
+			if (!read_line(f, line, charsmax(line), file))
 				break;
 			cut_comment(line);
 			if (!line[0])
@@ -1384,6 +1478,8 @@ public ham_deploy_post(ent)
 		return HAM_IGNORED;
 	dress(id, ent, w);
 	g_burstLeft[id] = 0;
+	/* (a charge started on the weapon put away stays with it: this one starts its own) */
+	g_charging[id] = false;
 	return HAM_IGNORED;
 }
 
@@ -2305,11 +2401,22 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 			if (!get_cvar_pointer("ls_creature_ver") || !ab[LSAB_WORD][0])
 				return 0;
 			new count = clamp(floatround(ab[LSAB_B]), 1, 4), made = 0;
+			new mineN, liveN = crt_count(owner, mineN);
 			for (new i = 0; i < count; i++)
 			{
 				if (global_get(glb_maxEntities) - engfunc(EngFunc_NumberOfEntities) < max(get_pcvar_num(g_cEdicts), 16))
 				{
 					refused("the server is near its entity limit (lsw_edict_room)");
+					break;
+				}
+				if (liveN >= min(get_pcvar_num(g_cCrtServer), MAX_CRT))
+				{
+					refused("too many weapons' creatures on the server (lsw_creatures_server)");
+					break;
+				}
+				if (1 <= owner <= MaxClients && mineN >= get_pcvar_num(g_cCrtPlayer))
+				{
+					refused("too many of one player's creatures (lsw_creatures_player)");
 					break;
 				}
 				new e = create_entity("ls_creature");
@@ -2323,7 +2430,16 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 				entity_set_origin(e, o);
 				DispatchSpawn(e);
 				if (is_valid_ent(e) && !(entity_get_int(e, EV_INT_flags) & FL_KILLME))
+				{
 					made++;
+					liveN++;
+					mineN++;
+					if (g_nCrt < MAX_CRT)
+					{
+						g_crt[g_nCrt] = e;
+						g_crtOwner[g_nCrt++] = owner;
+					}
+				}
 			}
 			return made;
 		}
@@ -2528,13 +2644,37 @@ stock bool:proj_ok(e)
 	return equal(cls, "lsw_proj") != 0;
 }
 
+/* the weapons' creatures still out (the list keeps only those), all and `owner`'s */
+stock crt_count(owner, &mine)
+{
+	new n = 0;
+	mine = 0;
+	for (new i = 0; i < g_nCrt; i++)
+	{
+		new e = g_crt[i];
+		if (!pev_valid(e) || pev(e, pev_flags) & FL_KILLME || pev(e, pev_deadflag) != DEAD_NO)
+			continue;
+		new cls[16];
+		pev(e, pev_classname, cls, charsmax(cls));
+		if (!equal(cls, "ls_creature"))
+			continue;
+		g_crt[n] = e;
+		g_crtOwner[n] = g_crtOwner[i];
+		if (g_crtOwner[n] == owner)
+			mine++;
+		n++;
+	}
+	g_nCrt = n;
+	return n;
+}
+
 stock refused(const why[])
 {
 	new Float:now = get_gametime();
 	if (now - g_refusedSaid >= 1.0)
 	{
 		g_refusedSaid = now;
-		log_amx("[weapons] a projectile wasn't made: %s", why);
+		log_amx("[weapons] not made (a safety cap): %s", why);
 	}
 }
 
@@ -2590,7 +2730,8 @@ stock bool:trace_room()
 /* a new projectile of weapon w (depth: 0 a shot, 1+ a split's children). 0: refused */
 stock launch(id, w, const Float:src[3], const Float:dir[3], depth = 0)
 {
-	if (!(0 <= w < g_n))
+	/* (one without a precached model never flies: the engine would stop the map) */
+	if (!(0 <= w < g_n) || !g_projModel[w][0])
 		return 0;
 	new mine, mineW, oldestW;
 	new live = proj_count(id, w, mine, mineW, oldestW);
@@ -2961,6 +3102,8 @@ stock proj_think(e, w)
 				}
 			}
 		}
+		/* (a mine lying in wait looks around ten times a second, not every think: a server can hold 128) */
+		set_pev(e, pev_nextthink, now + 0.1);
 		return;
 	}
 	if (f & (PF_STOPPED | PF_STUCK))
@@ -3013,7 +3156,11 @@ stock proj_think(e, w)
 			new Float:dir[3];
 			for (new i = 0; i < 3; i++)
 				dir[i] = v[i] / speed;
-			if (!(1 <= t <= MaxClients) || !is_user_alive(t) || (g_pRetarget[w] > 0.0 && now >= pev_float(e, pev_fuser3)))
+			new bool:lost = !(1 <= t <= MaxClients) || !is_user_alive(t);
+			if (lost)
+				t = 0;
+			/* (a look around at most every quarter second, with or without a target: each one is traces) */
+			if ((lost || g_pRetarget[w] > 0.0) && now >= pev_float(e, pev_fuser3))
 			{
 				t = find_target(e, id, at, dir, g_pHomeCone[w]);
 				set_pev(e, pev_euser1, t);
@@ -3837,8 +3984,40 @@ stock bool:use_free(id)
 
 /* a bot uses a carried item when it helps: healing when hurt, armor when it has little, a
    power-up (damage, speed, invisible, shield) when it's in a fight (hurt in the last 2 s) */
+/* a bot's remote charges (alt fire sets them off; a bot's alt fire is never taken): one goes off when
+   an enemy is in its blast and the bot isn't */
+stock bot_remote(id)
+{
+	for (new i = g_nProjs - 1; i >= 0; i--)
+	{
+		new e = g_projs[i];
+		if (!proj_ok(e) || pev(e, pev_owner) != id)
+			continue;
+		new pw = pev(e, pev_iuser1);
+		if (!(0 <= pw < g_n) || !g_pRemote[pw] || g_bhn[BHI(pw, TRG_SECONDARY)])
+			continue;
+		new Float:at[3], Float:o[3], Float:r = floatmax(g_fxRadius[pw], 96.0);
+		pev(e, pev_origin, at);
+		pev(id, pev_origin, o);
+		if (get_distance_f(at, o) < r)
+			continue;
+		for (new p = 1; p <= MaxClients; p++)
+		{
+			if (p == id || !is_user_alive(p) || !lsab_may_hurt(p, id))
+				continue;
+			pev(p, pev_origin, o);
+			if (get_distance_f(at, o) < r * 0.8)
+			{
+				proj_impact(e, 0, Float:{ 0.0, 0.0, 1.0 });
+				break;
+			}
+		}
+	}
+}
+
 stock bot_items(id, Float:now)
 {
+	bot_remote(id);
 	new Float:hp, Float:ar;
 	pev(id, pev_health, hp);
 	pev(id, pev_armorvalue, ar);
@@ -3938,6 +4117,8 @@ public server_frame()
 			continue;
 		}
 		/* a charged shot goes when the trigger is let go (a bot lets go when it's full) */
+		if (g_charging[id] && g_chargeTime[w] <= 0.0)
+			g_charging[id] = false;
 		if (g_charging[id])
 		{
 			new Float:held = now - g_chargeAt[id];
@@ -3957,7 +4138,8 @@ public server_frame()
 		if (now >= g_heldNext[id])
 		{
 			g_heldNext[id] = now + 0.1;
-			if ((buttons & IN_ATTACK) && g_bhn[BHI(w, TRG_HELD)])
+			/* (a bot holds the trigger to fight: a gadget's or a movement tool's held power isn't for that) */
+			if ((buttons & IN_ATTACK) && g_bhn[BHI(w, TRG_HELD)] && !(is_user_bot(id) && g_role[w] != ROLE_GUN))
 			{
 				new Float:at[3], hit, Float:aim[3];
 				aim_end(id, at, hit);
@@ -4550,6 +4732,17 @@ public api_weapon(w, name[], disp[], info[])
 	return 1;
 }
 
+/* Jailbreak's custom weapon duel (last request): the weapons this mode offers that can fight one, a
+   gun in hand (no item, part or gadget); their numbers in out, how many */
+public api_lr_weapons(out[], max)
+{
+	new n = 0;
+	for (new w = 0; w < g_n && n < max; w++)
+		if (g_offer[w] && g_give[w] != GIVE_OFF && g_kind[w] != KIND_ITEM && !g_part[w] && g_role[w] == ROLE_GUN)
+			out[n++] = w;
+	return n;
+}
+
 /* Gun Game: a level's custom weapon in the base's place, and the base a custom weapon stands on */
 public api_give_strip(id, const name[])
 {
@@ -4760,6 +4953,17 @@ public client_disconnected(id)
 		remove_task(TASK_HINT + id);
 		g_charging[id] = false;
 		g_botTaste[id] = 0.0;
+		/* (the next player in this slot starts clean: no HUD entry of ours, no kill credit, no timers) */
+		g_remap[id] = 0;
+		g_lastW[id] = -1;
+		g_lastHitAt[id] = 0.0;
+		g_killW[id] = -1;
+		g_killAt[id] = 0.0;
+		g_altNext[id] = 0.0;
+		g_botItemNext[id] = 0.0;
+		remove_task(TASK_SPAWN + id);
+		remove_task(TASK_BOTITEMS + id);
+		remove_task(TASK_STOCKGIVE + id);
 		lsab_reset(id);
 	}
 }
@@ -4804,7 +5008,7 @@ stock load_creature_keys()
 	while (!feof(f))
 	{
 		/* (nothing read: the end, or not a file at all) */
-		if (!fgets(f, line, charsmax(line)))
+		if (!read_line(f, line, charsmax(line), "creatures.ini"))
 			break;
 		cut_comment(line);
 		if (!line[0])

@@ -592,6 +592,27 @@ pub fn has_insult(text: &str) -> bool {
         || INSULT_PHRASES.iter().any(|p| joined.contains(&format!(" {p} ")))
 }
 
+/// Things from after the bots' time (the game is a 2003-2007 pub): a reply naming one is dropped for the
+/// written line (both trained models were caught claiming to play CS2). The same list as gm_botchat's g_RxEra.
+const ERA: &[&str] = &[
+    "cs go", "csgo", "cs2", "cs 2", "counter strike 2", "counterstrike 2", "counter strike go", "counter strike global", "global offensive",
+    "source 2", "valorant", "fortnite", "overwatch", "pubg", "battlegrounds", "apex legends", "warzone", "league of legends", "dota 2", "dota2",
+    "minecraft", "roblox", "among us", "rocket league", "elden ring", "dark souls", "skyrim", "gta 5", "gta v", "gta 6", "gta5", "gta6", "ps4",
+    "ps5", "ps 4", "ps 5", "xbox one", "xbox series", "iphone", "iphones", "ipad", "ipads", "smartphone", "smart phone", "smartphones",
+    "discord", "twitch", "tiktok", "tik tok", "spotify", "youtuber", "youtubers", "streamer", "streamers", "podcast", "podcasts", "selfie",
+    "selfies", "emoji", "emojis", "bitcoin", "crypto", "nft", "nfts", "tinder", "airpods", "vape", "vapes", "vaping", "chatgpt", "tweet",
+    "tweets", "tweeted", "retweet", "retweeted", "hashtag", "hashtags", "subreddit", "zoom call", "covid", "lockdown", "battle pass",
+    "battlepass", "skin case", "skin cases", "loot box", "lootbox", "loot boxes", "rizz", "skibidi", "yeet", "simp", "poggers", "pogchamp",
+    "kekw", "copium", "gen z", "delulu", "touch grass", "ez clap", "mewing", "gooning",
+];
+
+/// Whether `text` names something from after the bots' time (ERA), as whole words.
+pub fn from_later_era(text: &str) -> bool {
+    let words: Vec<String> = text.to_lowercase().split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).map(String::from).collect();
+    let joined = format!(" {} ", words.join(" "));
+    ERA.iter().any(|p| joined.contains(&format!(" {p} ")))
+}
+
 /// Letters people swap in to dodge filters.
 fn unleet(c: char) -> char {
     match c {
@@ -653,7 +674,7 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool) -> Option<String> {
         return None;
     }
     let lower = s.to_lowercase();
-    if ASSISTANT.iter().any(|p| lower.contains(p)) || has_slur(&s) {
+    if ASSISTANT.iter().any(|p| lower.contains(p)) || has_slur(&s) || from_later_era(&s) {
         return None;
     }
     if s.matches('!').count() >= 2 || s.matches('?').count() >= 3 {
@@ -716,6 +737,17 @@ mod tests {
         assert_eq!(ok("gg!").as_deref(), Some("gg!"));
         assert_eq!(ok("it\u{2019}s fine").as_deref(), Some("it's fine"));
         assert_eq!(ok(":)").as_deref(), Some(":)"));
+    }
+
+    #[test]
+    fn rejects_things_from_after_its_time() {
+        for raw in ["nah i play cs2", "CS:GO is better", "add me on discord", "got a new iPhone lol", "fortnite > this", "ps5 tho"] {
+            assert_eq!(ok(raw), None, "{raw:?}");
+        }
+        // the game's own words and its time are fine ("simple" isn't "simp", 1.6 isn't 2)
+        for raw in ["simple, go b", "the source beta was better", "cs 1.6 forever", "xbox live is down again", "cs 1.6 2 rounds left"] {
+            assert!(ok(raw).is_some(), "{raw:?}");
+        }
     }
 
     #[test]

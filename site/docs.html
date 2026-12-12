@@ -334,7 +334,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p class="crumb">Basics</p>
   <h1>What's new in 1.2</h1>
   <p class="lead">Make your own weapons and classes, play six new modes, talk with your bots, and do it all in 45 languages.</p>
-  <h2 id="new-12-make">Make weapons and classes (beta)</h2>
+  <h2 id="new-12-make">Make weapons and classes</h2>
   <ul>
     <li><a href="#weapon-studio">Weapon Studio</a>: your own guns, launchers, gadgets and power-ups, tried on a 3D range. <a href="#first-weapon">Make your first one in 5 minutes</a>.</li>
     <li><a href="#class-studio">Class Studio</a>: kinds of player with their own look, stats, weapons and up to 16 abilities. <a href="#first-class">Make your first class</a>.</li>
@@ -345,7 +345,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="new-12-talk">Talk with your bots</h2>
   <ul>
     <li><a href="#orders">Orders</a> with a time on them, teamwork, and games like hide and seek, races and knife fights.</li>
-    <li><a href="#ai-conversation">AI Conversation</a> (experimental): bots talk back like real players.</li>
+    <li><a href="#ai-conversation">AI Conversation</a>: bots talk back like real players.</li>
     <li><a href="#voice-play">Your microphone in Play</a>: say it instead of typing it.</li>
   </ul>
   <h2 id="new-12-languages">45 languages</h2>
@@ -1003,7 +1003,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="ai-conversation" data-group="The bots">
   <p class="crumb">The bots</p>
   <h1>AI Conversation</h1>
-  <p class="lead">Experimental: bots write their own replies, so they talk back like real players. Kills, round wins and other game events still use written lines, and so does a bot whose model is slow or writes something odd.</p>
+  <p class="lead">Bots write their own replies, so they talk back like real players. Kills, round wins and other game events still use written lines, and so does a bot whose model is slow or writes something odd.</p>
   <h2 id="ai-conversation-setup">Turn it on</h2>
   <ol>
     <li>Open the <b>Bots</b> page's <b>AI &amp; voice</b> tab. Under <b>AI Conversation</b>, open <b>Model and download</b> and pick a model. <b>Recommended for this PC</b> marks the one that fits.</li>
@@ -1020,6 +1020,15 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     </tbody>
   </table></div>
   <p>In other languages, bots use their written lines. On a small VPS it can slow the game for everyone.</p>
+  <h2 id="ai-conversation-limits">When the model can't help</h2>
+  <ul>
+    <li><b>Slow or busy:</b> a bot waits a moment, then says a written line. The wait follows how fast the model has been.</li>
+    <li><b>Not running:</b> if the model stops, bots use written lines and the AI &amp; voice tab says why. It starts again by itself a little later.</li>
+    <li><b>Odd lines:</b> anything rude when bots can't be rude, off topic, about things that didn't exist yet in the 1.6 days (like CS2), or in the wrong language gives way to a written line.</li>
+    <li><b>Bad news:</b> someone who sounds really down or shares bad news gets a plain, kind written line, never a joke.</li>
+    <li><b>Memory:</b> a bot sees the last few lines of chat and what it remembers about you, not the whole night.</li>
+    <li><b>Orders:</b> the game decides what a bot does. The model only words the answer.</li>
+  </ul>
   <h2 id="ai-privacy">Privacy</h2>
   <p>It runs on your computer, or on your Linux server's machine. Nothing you say leaves it.</p>
 </section>
@@ -1703,7 +1712,6 @@ public on_spawn(id)
   <p class="crumb">Studios</p>
   <h1>Weapon Studio</h1>
   <p class="lead">Make your own guns, launchers, gadgets and power-ups. Start from a ready-made one, change what you like, and play with it. People who join download it like a map.</p>
-  <p>Weapon Studio is in <b>beta</b>: keep a copy of weapons you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
   <!-- SCREENSHOT: weapon-studio (the whole page, a weapon on the Range tab, only "Name and kind" open; 1440 x 900) -->
   <div class="shot-todo">Screenshot to come: Weapon Studio, with a weapon on the test range</div>
   <h2 id="first-weapon" data-short="Your first weapon" data-keywords="first weapon tutorial beginner start five minutes">Your first weapon in 5 minutes</h2>
@@ -1809,7 +1817,6 @@ public on_spawn(id)
   <p class="crumb">Studios</p>
   <h1>Class Studio</h1>
   <p class="lead">Make kinds of player, like a fast Scout or a tough Tank: a look, stats, weapons and abilities. Nobody who joins has to install anything.</p>
-  <p>Class Studio is in <b>beta</b>: keep a copy of classes you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
   <!-- SCREENSHOT: class-studio (a class in 3D, the Abilities tab with two or three abilities; 1440 x 900) -->
   <div class="shot-todo">Screenshot to come: Class Studio, with a class and its abilities</div>
   <h2 id="first-class" data-keywords="first class tutorial beginner start five minutes">Your first class in 5 minutes</h2>
@@ -1998,7 +2005,7 @@ public on_spawn(id)
     <li><b>Test</b>: the <a href="#map-simulator">Map simulator</a> plays a plan for 10 to 40 rounds and shows how often it wins and where it falls apart.</li>
   </ul>
   <p>Plans are kept with the map, so they're in backups and go along when you copy the map to a server. When you publish a map, you can include your plans; plans that came with someone else's map wait until you add them.</p>
-  <p>Tactics is in <b>beta</b>: tell us on <a href="/discord">Discord</a> when something's off.</p>
+  <p>Bots need a map's nav to follow plans on it: the <a href="#map-doctor">Map doctor</a> makes one. A stop they can't reach is moved to the nearest spot they can, or skipped, and the page marks it. Stops are named by the nav's places; on a map without them, name places in <a href="#callouts">Callouts</a>.</p>
 </section>
 
 <section class="topic" id="radar-maker" data-group="Map extras">

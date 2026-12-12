@@ -71,7 +71,7 @@ function More({ children, label, changed }: { children: () => ReactNode; label: 
 const has = (o: Opts, ...keys: string[]) => keys.some((k) => o[k]);
 const opts = (prefix: string, values: string) => values.split(" ").map((v) => [v, tx(`${prefix}.${v}`)] as const);
 
-export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, problems, picked, arm, result, onEdit, onName, onNameDone, onPick, onArm, onDuplicate, onRemove }: {
+export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, problems, picked, arm, result, onEdit, onName, onNameDone, onPick, onArm, onDuplicate, onRemove, onNames }: {
   map: string;
   plan: Plan;
   /** the side's other plans */
@@ -93,6 +93,8 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
   /** none: there can't be more */
   onDuplicate?: () => void;
   onRemove: () => void;
+  /** the map's nav has no place names: where to add them (Callouts) */
+  onNames?: () => void;
 }) {
   const set = (key: string, v: string) => onEdit({ ...plan, opts: withOpt(plan.opts, key, v) }, `plan.${key}`);
   const setGroup = (gi: number, g: Group, key?: string) => onEdit({ ...plan, groups: plan.groups.map((x, j) => (j === gi ? g : x)) }, key && `g${gi}.${key}`);
@@ -107,6 +109,11 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
         </label>
         {bad && <p className="tc-bad small-note" role="alert">{tx(`problem.${bad.kind}`)}</p>}
         <p className="small-note muted">{tx("sayIt")}</p>
+        {onNames && (
+          <p className="small-note muted" data-note="no-places">
+            {tx("noPlaces")} <button type="button" className="link inline" onClick={onNames}>{tx("addPlaces")}</button>
+          </p>
+        )}
         <div className="tc-two">
           <Choice label={tx("useIt")} value={o.when ?? "any"} options={opts("when", "any pistol broke")} onPick={(v) => set("when", v === "any" ? "" : v)} />
           <Choice label={tx("howOften")} value={o.often ?? "normal"} options={opts("often", "rarely normal often never")} onPick={(v) => set("often", v === "normal" ? "" : v)} />
@@ -146,7 +153,9 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
           onRemove={plan.groups.length > 1 ? () => (onPick(null), onArm(null), onEdit(withoutGroup(plan, gi))) : undefined}
         />
       ))}
-      {plan.groups.length < limits.groups && (
+      {plan.groups.length >= limits.groups ? (
+        <button type="button" className="btn tc-add-group" disabled>{tx("groupsFull", { count: limits.groups })}</button>
+      ) : (
         <button
           type="button" className="btn tc-add-group"
           onClick={() => {
@@ -223,7 +232,7 @@ function GroupCard({ g, gi, plan, limits, saved, nav, placeOf, picked, arm, brok
   const arming = (kind: Arm["kind"]) => arm?.kind === kind;
   const place = (kind: Arm["kind"]) => onArm(arming(kind) ? null : { group: gi, kind });
   return (
-    <section className="tools-panel tc-group" style={{ borderLeftColor: COLORS[gi] }} aria-label={name}>
+    <section className="tools-panel tc-group" style={{ borderLeftColor: COLORS[gi % COLORS.length] }} aria-label={name}>
       <header>
         <input className="search" value={g.name} aria-label={tx("groupName")} placeholder={tx("groupN", { n: gi + 1 })} onChange={(e) => onChange({ ...g, name: cleanName(e.target.value, limits.name) }, "name")} onBlur={() => g.name !== g.name.trim() && onChange({ ...g, name: g.name.trim() }, "name")} />
         <span className="tc-count" role="group" aria-label={tx("howMany", { group: name })}>
@@ -245,7 +254,7 @@ function GroupCard({ g, gi, plan, limits, saved, nav, placeOf, picked, arm, brok
       </ol>
       <div className="row">
         <button type="button" className={`btn small${arming("stops") ? " primary" : ""}`} aria-pressed={arming("stops")} disabled={g.stops.length >= limits.stops} onClick={() => place("stops")}>
-          {arming("stops") ? tx("clickMap") : tx("addStop")}
+          {arming("stops") ? tx("clickMap") : g.stops.length >= limits.stops ? tx("stopsFull", { count: limits.stops }) : tx("addStop")}
         </button>
         {onRemove && <button type="button" className="btn small push" onClick={onRemove}>{tx("removeGroup")}</button>}
       </div>
@@ -275,7 +284,7 @@ function GroupCard({ g, gi, plan, limits, saved, nav, placeOf, picked, arm, brok
                 </div>
               ))}
               <button type="button" className={`btn small${arming("post") ? " primary" : ""}`} aria-pressed={arming("post")} disabled={g.post.length >= limits.stops} onClick={() => place("post")}>
-                {arming("post") ? tx("clickMap") : tx("addSpot")}
+                {arming("post") ? tx("clickMap") : g.post.length >= limits.stops ? tx("stopsFull", { count: limits.stops }) : tx("addSpot")}
               </button>
             </fieldset>
           </>
@@ -341,7 +350,8 @@ function StopRow({ s, k, last, name, plan, gi, saved, nav, on, broken, onPick, o
   );
   const until = act !== "wait" ? "" : o.group ? "group" : o.for ? "for" : o.until ? "until" : "all";
   const ends = (o.or ?? "").split(",").filter(Boolean);
-  const tuned = has(o, "for", "until", "group", "or", "on", "yaw") || thrown.length > 1;
+  // (on=contact is about a throw: without one it does nothing)
+  const tuned = has(o, "for", "until", "group", "or", "yaw") || (!!o.on && thrown.length > 0) || thrown.length > 1;
   const floors = nav.floors(s.at[0], s.at[1]);
   const here = floors.reduce((b, f, i) => (Math.abs(f - s.at[2]) < Math.abs(floors[b] - s.at[2]) ? i : b), 0);
   return (
@@ -390,7 +400,12 @@ function StopRow({ s, k, last, name, plan, gi, saved, nav, on, broken, onPick, o
                 {["contact", "kill", "smoke"].map((e) => <Check key={e} checked={ends.includes(e)} label={tx(`ends.${e}`)} onChange={(v) => set("or", (v ? [...ends, e] : ends.filter((x) => x !== e)).join(","))} />)}
               </fieldset>
             )}
-            {act === "hold" && !last && <Num label={tx("howLong")} value={o.for ?? ""} min={1} max={600} placeholder="15" unit={tx("secs")} onChange={(v) => set("for", v)} />}
+            {act === "hold" && !last && (
+              <div className="tc-two">
+                <Num label={tx("howLong")} value={o.for ?? ""} min={1} max={600} placeholder="15" unit={tx("secs")} onChange={(v) => set("for", v)} />
+                <Num label={tx("leaveBy")} info={tx("leaveByInfo")} value={o.until ?? ""} min={1} max={600} placeholder={tx("none")} unit={tx("secs")} onChange={(v) => set("until", v)} />
+              </div>
+            )}
             {act !== "go" && <Choice label={tx("facing")} value={o.yaw ?? ""} options={[["", tx("faces.auto")], ...["90", "45", "0", "315", "270", "225", "180", "135"].map((y) => [y, tx(`faces.${y}`)] as const)]} onPick={(v) => set("yaw", v)} />}
             {floors.length > 1 && (
               <Choice label={tx("floor")} value={String(here)} options={floors.map((_, i) => [String(i), tx(i === 0 ? "floors.low" : i === floors.length - 1 ? "floors.top" : "floors.mid")] as const)} onPick={(v) => onChange({ ...s, at: [s.at[0], s.at[1], floors[Number(v)]] })} />

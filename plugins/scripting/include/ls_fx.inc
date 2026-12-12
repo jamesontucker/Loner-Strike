@@ -137,7 +137,7 @@ stock g_lsfxFor[96] = "an effect";
 stock bool:lsfx_file_good(const p[])
 {
 	new n = strlen(p);
-	if (n < 5)
+	if (n < 5 || n > 120)
 		return false;
 	new size = file_size(p, FSOPT_BYTES_COUNT, true), f = fopen(p, "rb", true);
 	if (!f)
@@ -145,17 +145,41 @@ stock bool:lsfx_file_good(const p[])
 	new id = 0, ver = 0, len = 0;
 	fread(f, id, BLOCK_INT);
 	fread(f, ver, BLOCK_INT);
-	new bool:good;
+	new bool:good, groups = 0, textures = 1;
 	if (equali(p[n - 4], ".mdl"))
 	{
 		/* "IDST", version 10, and no shorter than it says it is */
 		fseek(f, 72, SEEK_SET);
 		fread(f, len, BLOCK_INT);
 		good = id == 0x54534449 && ver == 10 && size >= 244 && 0 < len <= size;
+		/* its sequence groups and textures: more than one group lives in <name>01.mdl..., no textures in
+		   <name>T.mdl, and the game needs those files too */
+		fseek(f, 172, SEEK_SET);
+		fread(f, groups, BLOCK_INT);
+		fseek(f, 180, SEEK_SET);
+		fread(f, textures, BLOCK_INT);
 	}
 	else
 		good = id == 0x50534449 && ver == 2 && size > 44;
 	fclose(f);
+	if (good && equali(p[n - 4], ".mdl"))
+	{
+		new side[128];
+		if (textures == 0)
+		{
+			copy(side, charsmax(side), p);
+			formatex(side[n - 4], charsmax(side) - (n - 4), "T.mdl");
+			if (!file_exists(side, true))
+				good = false;
+		}
+		for (new g = 1; good && g < clamp(groups, 1, 100); g++)
+		{
+			copy(side, charsmax(side), p);
+			formatex(side[n - 4], charsmax(side) - (n - 4), "%02d.mdl", g);
+			if (!file_exists(side, true))
+				good = false;
+		}
+	}
 	return good;
 }
 
@@ -164,7 +188,7 @@ stock lsfx_model(const p[])
 {
 	if (!lsfx_file_good(p))
 	{
-		log_amx("[left out] %s: %s is broken (not a whole model or sprite file), so the stock one is used. Import it again.", g_lsfxFor, p);
+		log_amx("[left out] %s: %s is broken (not a whole model or sprite file, or a model without its T or 01 file beside it), so the stock one is used. Import it again.", g_lsfxFor, p);
 		return 0;
 	}
 	if (g_lsfxModelsFull || lsfx_map_models() >= 510 - LSFX_MODEL_ROOM)
@@ -173,7 +197,8 @@ stock lsfx_model(const p[])
 		return 0;
 	}
 	new i = precache_model(p);
-	if (i >= 510 - LSFX_MODEL_ROOM - lsfx_map_models())
+	/* (its number counts the map's brush models already: they're in the list before any plugin's) */
+	if (i >= 510 - LSFX_MODEL_ROOM)
 		g_lsfxModelsFull = true;
 	return i;
 }

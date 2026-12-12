@@ -191,7 +191,7 @@ test("the sheets fit a phone", async ({ page }) => {
   await see("weapons", () => page.getByRole("button", { name: "+ Add a weapon" }).click());
   await page.locator('[data-tab="abilities"]').click();
   await see("powers", () => page.locator(".cl-slot-empty").click());
-  await see("play", () => page.getByRole("button", { name: /play|Play it/ }).first().click());
+  await see("play", () => page.getByRole("button", { name: "Test in Play" }).first().click());
   await page.locator('[data-tab="where"]').click();
   await page.getByRole("tabpanel").getByText("More", { exact: true }).click();
   // (a mode's whole list is the Modes tab)
@@ -349,4 +349,19 @@ test("an ability built from scratch is My ability, its name ready to be typed", 
   await expect(page.locator(".cl-slot.open")).toContainText("Shove");
   await page.locator(".cl-slot.open").getByRole("combobox", { name: "Power" }).selectOption("freeze");
   await expect(name).toHaveValue("Shove");
+});
+
+test("where the game sets the limits, the tab says so: a look's hitboxes, lag on speed and moves, the game's own keys", async ({ page }) => {
+  await open(page);
+  await expect(page.getByText("Imported looks are checked for the player's hitboxes and animations.")).toBeVisible();
+  await page.locator('[data-tab="stats"]').click();
+  await expect(page.getByText("With lag, speed and jump changes show a moment late.")).toBeVisible();
+  await page.locator('[data-tab="abilities"]').click();
+  await page.locator(".cl-slot-btn").first().click();
+  await expect(page.getByText("The game's own keys only. Players' own binds: ls_ability 1. With lag, it shows a moment late.")).toBeVisible();
+});
+
+test("a check message carrying its translation key reads in English while a language has no words for it", async ({ page }) => {
+  await open(page, [START], { problems: [{ at: "my_scout", field: "display", text: "It can't have \" ; % [ ] = | # // or line breaks.", text_key: "tools.classes.shownCharsAll", text_args: {}, error: true }] });
+  await expect(page.locator(".cs-problems li").first()).toHaveText("It can't have \" ; % [ ] = | # // or line breaks.");
 });

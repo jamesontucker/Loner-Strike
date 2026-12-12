@@ -1,4 +1,4 @@
-//! Nav fixer (Beta): the bot nav fixes we used to do by hand (navpack/navarea.py and
+//! Nav fixer: the bot nav fixes we used to do by hand (navpack/navarea.py and
 //! navlink.py on cs_rats2), as edits the Tools page sends one at a time.
 //!
 //! - `GET  /api/tools/navfix/:name`          open the map's nav for editing (or the open one)

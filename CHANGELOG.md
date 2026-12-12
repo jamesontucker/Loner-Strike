@@ -10,9 +10,9 @@ The app's What's new shows what's above the "---" line and nothing below it: kee
 
 Make your own weapons and classes, play six new modes, and talk with your bots. How-tos for all of it: lonerstrike.com/docs
 
-- Weapon Studio and Class Studio (beta): make guns, gadgets, power-ups and kinds of player. Add one to a mode, then say /weapons or /class in the game
+- Weapon Studio and Class Studio: make guns, gadgets, power-ups and kinds of player. Add one to a mode, then say /weapons or /class in the game
 - New modes: Jailbreak, Racing, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
-- Talk with your bots: more orders, games like hide and seek, your microphone in Play, and AI Conversation (experimental)
+- Talk with your bots: more orders, games like hide and seek, your microphone in Play, and AI Conversation
 - 45 languages: pick yours in Settings, App
 - Map hints: show bots where to camp, snipe, jump and build
 - Bots build in Base Builder, drive karts, and play Zombie Plague, SoccerJam and Hide and Seek better
@@ -25,7 +25,7 @@ Make your own weapons and classes, play six new modes, and talk with your bots. 
 
 The full list:
 
-### Weapon Studio (beta)
+### Weapon Studio
 - Make guns, launchers, gadgets, items and power-ups: copy one of the game's guns or start from a ready-made one, like a plasma launcher, a grappling hook or a medkit.
 - Try it on a 3D test range as you change it, with charts against the game's own guns.
 - Damage, ammo, recoil, accuracy, models, sounds and price, plus the fun part: shots that bounce, stick, home in or split, bullets that ricochet or go through walls, and powers like freeze, teleport and heal.
@@ -34,7 +34,7 @@ The full list:
 - Bots buy custom weapons and use them for what they are.
 - Send them to your servers, or share them in Community.
 
-### Class Studio (beta)
+### Class Studio
 - Make kinds of player: a look, health, speed, jump, starting weapons and up to 16 abilities, like a dash, a jetpack, a shield or a scream. Everything shows in 3D.
 - Abilities go on the game's keys. The rest are on a quick menu: hold E, then a number.
 - A class is off until you add it to a mode. Players pick one from a menu (/class), or the mode hands them out by team or at random.
@@ -64,9 +64,11 @@ The full list:
 - Bots understand what you ask however you word it, typed or spoken, with bot voice commands or AI Conversation on. <!-- confirm after bench; the model has to be on the mirror -->
 - Bots glance at whoever talks to them.
 
-### AI Conversation (experimental)
+### AI Conversation
 - Bots can write their own replies with Loner-Strike's own model, in your game and on your servers. It runs on your computer or server.
 - Two models: Light (550 MB, English) is fast and fine on most PCs. Full (1.3 GB, eight languages) is better company and needs a strong PC. A tag shows which fits yours.
+- When the model is slow, stops or writes something odd (off topic, rude when bots can't be, or about things from after the 1.6 days, like CS2), bots say a written line. A model that stops starts again by itself.
+- Someone who shares bad news gets a plain, kind line from the bots, never a joke.
 
 ### Voice
 - Talk to your bots with your microphone in Play (Windows and Mac), always on or push to talk. Your voice stays on your computer.
@@ -111,6 +113,8 @@ The full list:
 
 ### Tools
 - Out of beta: the map editor, Game Mode Studio, Creature Studio and Plugin Studio, and Linux and the Steam Deck.
+- Steam Deck and small screens: the window fits the Deck's desktop at any scale and opens maximized, once.
+- Tactics (Map extras): make plans for a map's bots: groups, where they go, wait or hold, what they throw (your own throws saved with /savethrow), and a playbook of which plan for which round. Say a plan's name in a game and your team runs it.
 - Mode balance: bots play a mode several times, and you see which side wins more. It also tests a custom weapon against the game's.
 - Clip for Discord (Demos): a video from part of a demo.
 - The Map simulator's report shows how smoothly the server ran.

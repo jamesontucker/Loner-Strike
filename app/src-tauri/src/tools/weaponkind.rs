@@ -216,6 +216,7 @@ pub fn readiness(dir: &Path, lib: &Path, name: &str) -> Result<Value, String> {
             }
         }
     }
+    super::weaponsend::with_companion_pairs(dir, &mut files);
     let missing: Vec<String> = files.iter().filter(|(from, _)| weapons::inside(dir, from).map(|p| !p.is_file()).unwrap_or(true)).map(|(f, _)| f.clone()).collect();
     let blockers: Vec<Value> = missing.iter().map(|f| json!(format!("The game doesn't have {f}: put it back or pick another file."))).collect();
     let credit = super::communitylib::credits(lib).get(&credit_key(&w.name)).cloned();
@@ -345,6 +346,8 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
         (format!("{PREVIEW}.{ext}"), pic.clone()),
         (PACK_INI.into(), section.into_bytes()),
     ];
+    // (a model's textures and sequence files go with it)
+    super::weaponsend::with_companion_pairs(dir, &mut files);
     let mut size: u64 = 0;
     for (from, to) in &files {
         let p = weapons::inside(dir, from).filter(|p| p.is_file()).ok_or_else(|| format!("The game doesn't have {from}."))?;
@@ -491,7 +494,7 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
     }
     // every file it brings is in its sharer's own folders, never the game's or another maker's
     let names: Vec<String> = list.iter().map(|w| w.name.clone()).collect();
-    if let Some(f) = list.iter().flat_map(super::weaponsend::files_of).chain(package_logic_files(src, &names)).find(|f| !at_home(f, namespace) && src.join(f).exists()) {
+    if let Some(f) = list.iter().flat_map(|w| super::weaponsend::files_in(w, src)).chain(package_logic_files(src, &names)).find(|f| !at_home(f, namespace) && src.join(f).exists()) {
         return Err(format!("The download brings {f}, which isn't in its sharer's own folder: it wasn't installed."));
     }
     Ok(Some(list))
@@ -517,7 +520,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     }
     let mut files: Vec<String> = Vec::new();
     for w in &list {
-        for f in super::weaponsend::files_of(w) {
+        for f in super::weaponsend::files_in(w, src) {
             if !files.iter().any(|x| x.eq_ignore_ascii_case(&f)) {
                 files.push(f);
             }
@@ -530,25 +533,8 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
             files.push(f);
         }
     }
-    let mut wrote: Vec<String> = Vec::new();
-    let mut kept: Vec<String> = Vec::new();
-    for rel in files.iter().filter(|f| at_home(f, namespace)) {
-        let (Some(from), Some(dest)) = (weapons::inside(src, rel), weapons::inside(game_dir, rel)) else { continue };
-        if !from.is_file() || std::fs::symlink_metadata(&from).map(|m| !m.is_file()).unwrap_or(true) {
-            continue;
-        }
-        if dest.exists() {
-            if !crate::archive::same_file(&from, &dest) {
-                kept.push(rel.clone());
-            }
-            continue;
-        }
-        if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
-        }
-        std::fs::copy(&from, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
-        wrote.push(rel.clone());
-    }
+    let home = |f: &str| at_home(f, namespace);
+    let (wrote, kept) = super::weaponsend::copy_new(src, game_dir, &files, Some(&home))?;
     let body = weapons::write("", &list);
     let b = format!("; >>> from {id}\n; owner: {namespace}\n; types: {}\n; files: {}\n{}{}; <<< end {id}\n", names.join(" "), files.join(" "), if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let p = game_dir.join(FILE_REL);
@@ -899,6 +885,8 @@ pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Optio
         b.from.push(w.name.clone());
         b.weapons.push(sw);
     }
+    // (a model's textures and sequence files go with it)
+    super::weaponsend::with_companion_pairs(game_dir, &mut b.files);
     // (their logic names the packed weapons as they're shared too)
     let renames = b.renames.clone();
     b.edit_logic(&|v| rewrite_graph(v, &renames));
@@ -1162,7 +1150,27 @@ pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String>
     let (_, blocks) = cp::split_blocks(&read_ini(game_dir));
     let Some(block) = blocks.iter().find(|b| b.id == id) else { return vec![] };
     let mine: Vec<String> = weapons::parse(&block.body).into_iter().map(|w| w.name).collect();
-    users_of(game_dir, &mine, id, except)
+    let mut out = users_of(game_dir, &mine, id, except);
+    let mut add = |s: String| {
+        if !out.contains(&s) {
+            out.push(s);
+        }
+    };
+    // your Game Mode Studio graphs (modes not installed yet, weapons' logic) that offer or name one
+    if let Ok(rd) = std::fs::read_dir(super::studio::graphs_dir()) {
+        let mut graphs: Vec<_> = rd.flatten().map(|e| e.path()).filter(|p| p.to_string_lossy().ends_with(".graph.json")).collect();
+        graphs.sort();
+        for p in graphs {
+            let Some(g) = crate::caps::read_text(&p, "mode graph", 4 << 20).ok().and_then(|t| super::studio::graph::parse(&t).ok()) else { continue };
+            if !except.mode.is_empty() && g.mode.id == except.mode {
+                continue;
+            }
+            if weapons_used(&g).iter().any(|n| mine.contains(n)) {
+                add(if g.mode.weapon.is_empty() { format!("the Game Mode Studio mode {}", g.mode.id) } else { format!("the logic of your weapon {}", g.mode.weapon) });
+            }
+        }
+    }
+    out
 }
 
 /// What else in this game (besides block `id`) uses one of the weapons `mine`: see `used_by_except`.
@@ -1177,8 +1185,11 @@ pub fn users_of(game_dir: &Path, mine: &[String], id: &str, except: &Except) -> 
             out.push(s);
         }
     };
+    // (the files the going block wrote: a weapon of yours that names one would lose it, as a remix
+    // made before remixes took their own copies does)
+    let wrote: Vec<String> = blocks.iter().find(|b| b.id == id).map(|b| b.wrote.clone()).unwrap_or_default();
     for w in weapons::parse(&user) {
-        if super::weaponlayer::needs(&w.more).iter().any(|n| mine.contains(n)) {
+        if super::weaponlayer::needs(&w.more).iter().any(|n| mine.contains(n)) || super::weaponsend::files_of(&w).iter().any(|f| wrote.iter().any(|x| x.eq_ignore_ascii_case(f))) {
             add(format!("your weapon {}", w.name));
         }
     }
@@ -1318,7 +1329,9 @@ pub fn restore_kept(st: Option<&Shared>, game_dir: &Path, lib_key: &Path, id: &s
         let _ = std::fs::create_dir_all(lib_key);
         for g in crate::archive::walk(&keep.join("logic")) {
             if let Some(n) = g.file_name() {
-                let _ = std::fs::copy(&g, lib_key.join(n));
+                if let Ok(body) = std::fs::read(&g) {
+                    let _ = crate::sys::write_atomic(&lib_key.join(n), &body);
+                }
             }
         }
         if let Some(st) = st {
@@ -1331,6 +1344,36 @@ pub fn restore_kept(st: Option<&Shared>, game_dir: &Path, lib_key: &Path, id: &s
 
 /// Copies the installed shared weapon `shared` into your own weapons as `new_name` (or its
 /// name without the namespace, made free), crediting where it came from.
+/// A remix's copy with the files its maker's package brought (in `owner`'s folders) moved under
+/// models|sound|sprites/remix/<name>/, and the files to copy (where they are → where they go).
+fn remix_files(w: &Weapon, owner: &str, name: &str) -> (Weapon, Vec<(String, String)>) {
+    let mut places = Places::default();
+    let mut files: Vec<(String, String)> = Vec::new();
+    let mut take = |rel: &str| -> String {
+        if owner.is_empty() || !at_home(rel, owner) {
+            return rel.to_string();
+        }
+        let to = places.place(rel, "remix", name);
+        if !files.iter().any(|(_, t)| *t == to) {
+            files.push((rel.to_string(), to.clone()));
+        }
+        to
+    };
+    let mut out = w.clone();
+    out.model_v = take(&w.model_v);
+    out.model_p = take(&w.model_p);
+    out.model_w = take(&w.model_w);
+    out.proj_model = take(&w.proj_model);
+    out.hud = take(&w.hud);
+    let snd = |list: &str, take: &mut dyn FnMut(&str) -> String| -> String {
+        list.split_whitespace().map(|s| take(&format!("sound/{s}")).trim_start_matches("sound/").to_string()).collect::<Vec<_>>().join(" ")
+    };
+    out.snd_fire = snd(&w.snd_fire, &mut take);
+    out.snd_reload = snd(&w.snd_reload, &mut take);
+    out.more = super::weaponlayer::rewrite(&w.more, &mut |rel: &str| if weapons::safe_rel(rel) { take(rel) } else { rel.to_string() }, &|n: &str| n.to_string());
+    (out, files)
+}
+
 pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) -> Result<String, String> {
     let shared = shared.trim().to_ascii_lowercase();
     let text = read_ini(game_dir);
@@ -1357,6 +1400,32 @@ pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) 
     }
     let mut copy = w.clone();
     copy.name = name.clone();
+    // its files become yours too (models/remix/<name>/...): removing the shared one takes its own
+    // files, never your copy's
+    let owner = blocks.iter().find(|b| b.id == block).map(|b| b.owner.clone()).unwrap_or_default();
+    let (copy, files) = remix_files(&copy, &owner, &name);
+    let mut pairs = files;
+    super::weaponsend::with_companion_pairs(game_dir, &mut pairs);
+    for (from, to) in &pairs {
+        let (Some(src), Some(dest)) = (weapons::inside(game_dir, from), weapons::inside(game_dir, to)) else { continue };
+        if !src.is_file() {
+            continue;
+        }
+        if std::fs::symlink_metadata(&dest).is_ok() {
+            if crate::archive::same_file(&src, &dest) {
+                continue;
+            }
+            return Err(format!("{to} is there already: remove it or give the copy another name."));
+        }
+        let body = std::fs::read(&src).map_err(|e| format!("Couldn't copy {from} ({e})."))?;
+        crate::sys::write_atomic(&dest, &body).map_err(|e| format!("Couldn't copy {from} ({e})."))?;
+    }
+    // (and its HUD entry, under the copy's name, as Save writes one)
+    if !copy.is_item() && !copy.is_part() {
+        let had = std::fs::read_to_string(game_dir.join("sprites").join(format!("weapon_lsw_{shared}.txt"))).ok();
+        let txt = weapons::hud_txt(&copy, had.as_deref());
+        let _ = crate::sys::write_game_text_atomic(&game_dir.join("sprites").join(format!("weapon_lsw_{name}.txt")), &txt);
+    }
     own.push(copy);
     let new = cp::join_blocks(&format!("{}; Remixed from {shared}\n", weapons::write(&user, &own)), &blocks);
     // its logic graph (from the library) becomes yours too, for your copy
@@ -1499,10 +1568,24 @@ mod tests {
         assert_eq!(remix(&game, &lib, "gb42_plasma", None).unwrap(), "plasma");
         let (own, installed) = weapons::split(&read_ini(&game));
         assert_eq!((own.len(), installed.len()), (1, 1));
+        // (with its own copy of the files, and its own HUD entry)
+        assert_eq!(own[0].model_v, "models/remix/plasma/v_plasma.mdl");
+        assert!(game.join("models/remix/plasma/v_plasma.mdl").is_file());
+        assert!(game.join("sprites/weapon_lsw_plasma.txt").is_file());
         uninstall(&game, "mod-9").unwrap();
         assert!(!game.join("models/lsw/gb42/v_plasma.mdl").exists());
+        assert!(game.join("models/remix/plasma/v_plasma.mdl").is_file(), "the remix keeps its files");
         let (own, installed) = weapons::split(&read_ini(&game));
         assert_eq!((own.len(), installed.len()), (1, 0));
+        // a weapon of yours naming a shared one's files (a remix from before) keeps it installed
+        let (names, _) = install_block(&game, &src, "mod-9", "gb42").unwrap();
+        assert_eq!(names, vec!["gb42_plasma"]);
+        let mut ini = read_ini(&game);
+        ini = ini.replacen("[plasma]", "[old]\nmodel_v = models/lsw/gb42/v_plasma.mdl\n[plasma]", 1);
+        std::fs::write(game.join(FILE_REL), &ini).unwrap();
+        assert!(used_by(&game, "mod-9").iter().any(|u| u == "your weapon old"), "{:?}", used_by(&game, "mod-9"));
+        // ids that would climb out of a folder aren't ids
+        assert!(!cp::valid_id("..") && !cp::valid_id(".") && !cp::valid_id(".x") && cp::valid_id("mod-9") && cp::valid_id("map.de_x"));
         for d in [src, game, lib] {
             let _ = std::fs::remove_dir_all(d);
         }

@@ -1,4 +1,4 @@
-//! Weapon Studio (Tools > Studios, beta): custom weapons for gm_customweapons (docs/WEAPONS.md).
+//! Weapon Studio (Tools > Studios): custom weapons for gm_customweapons (docs/WEAPONS.md).
 //! The game's weapons.ini edited with real controls, which weapons each mode offers
 //! (<mode>.weapons.ini), the HUD entry each weapon needs (sprites/weapon_lsw_<name>.txt), and
 //! "try it" on the player's running game (`lsw_give`).
@@ -10,6 +10,7 @@
 //! section with what differs from the defaults), and community items' marked blocks
 //! (`; >>> from <id>` … `; <<< end <id>`, tools/creaturepack.rs) are kept as they were.
 
+use crate::i18n::Msg;
 use crate::server::Shared;
 use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode};
@@ -30,6 +31,8 @@ pub const MAX_WEAPONS: usize = 32;
 /// the HUD's command weapon_lsw_<name> must fit the client's 32
 pub const MAX_NAME: usize = 24;
 pub const MAX_DISPLAY: usize = 47;
+/// gm_customweapons' value[400]: the longest value it reads (a longer one is left out)
+pub const MAX_VALUE: usize = 399;
 const NO_GAME: &str = "Set up the game on this computer first.";
 const INTERNAL: &str = "Something went wrong on Loner-Strike's side.";
 
@@ -706,7 +709,7 @@ const HEAD: &str = "; weapons.ini: custom weapons for gm_customweapons (docs/WEA
 
 // ---- checking ----------------------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Problem {
     /// the weapon ("" = the whole list)
     pub at: String,
@@ -716,22 +719,35 @@ pub struct Problem {
     pub error: bool,
 }
 
+// (the text's key and values beside it, so the panel shows it in the app's language)
+impl Serialize for Problem {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut m = s.serialize_map(None)?;
+        m.serialize_entry("at", &self.at)?;
+        m.serialize_entry("field", &self.field)?;
+        crate::i18n::put_text(&mut m, "text", &self.text)?;
+        m.serialize_entry("error", &self.error)?;
+        m.end()
+    }
+}
+
 fn problem(at: &str, field: &str, text: impl Into<String>, error: bool) -> Problem {
     Problem { at: at.into(), field: field.into(), text: text.into(), error }
 }
 
 pub fn name_problem(n: &str) -> Option<String> {
     if n.is_empty() {
-        return Some("Give it a name.".into());
+        return Some(Msg::new("tools.weapons.check.giveName", "Give it a name.").en());
     }
     if n.len() > MAX_NAME {
-        return Some(format!("Keep the name to {MAX_NAME} characters (the HUD's weapon_lsw_ name has to fit)."));
+        return Some(Msg::new("tools.weapons.check.nameLength", "Keep the name to {{max}} characters (the HUD's weapon_lsw_ name has to fit).").arg("max", MAX_NAME).en());
     }
     if !n.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_') {
-        return Some("Use small letters, digits and _ only (commands and plugins name it).".into());
+        return Some(Msg::new("tools.weapons.check.nameChars", "Use small letters, digits and _ only (commands and plugins name it).").en());
     }
     if base(n).is_some() {
-        return Some("That's a stock weapon's name: pick another.".into());
+        return Some(Msg::new("tools.weapons.check.nameStock", "That's a stock weapon's name: pick another.").en());
     }
     None
 }
@@ -739,7 +755,6 @@ pub fn name_problem(n: &str) -> Option<String> {
 /// Why a shown name doesn't fit: the game counts bytes, so `max` English letters, but half as many
 /// Cyrillic or a third as many Chinese ones (more would be cut off in the middle of a letter).
 pub fn shown_too_long(v: &str, max: usize) -> Option<String> {
-    use crate::i18n::Msg;
     if v.len() <= max {
         return None;
     }
@@ -775,11 +790,21 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
     check_with(list, &[])
 }
 
+/// `check` for the player's own weapons: also no name the shared ones use (gb<id>_...), which would
+/// merge with an installed one of that name (packages' own weapons are checked with `check_with`).
+pub fn check_own(list: &[Weapon]) -> Vec<Problem> {
+    let mut out = check(list);
+    for w in list.iter().filter(|w| super::weaponkind::is_shared_name(&w.name)) {
+        out.push(problem(&w.name, "name", Msg::new("tools.weapons.check.nameShared", "Names starting with gb and digits are for shared weapons: pick another."), true));
+    }
+    out
+}
+
 /// `check`, for a list whose weapons may also name these (they come on their own).
 pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
     let mut out = Vec::new();
     if list.len() > MAX_WEAPONS {
-        out.push(problem("", "", format!("The game takes {MAX_WEAPONS} custom weapons: remove some."), true));
+        out.push(problem("", "", Msg::new("tools.weapons.check.tooMany", "The game takes {{max}} custom weapons: remove some.").arg("max", MAX_WEAPONS), true));
     }
     for (i, w) in list.iter().enumerate() {
         let at = w.name.as_str();
@@ -787,10 +812,10 @@ pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
             out.push(problem(at, "name", t, true));
         }
         if list[..i].iter().any(|x| x.name == w.name) {
-            out.push(problem(at, "name", "Two weapons have this name.", true));
+            out.push(problem(at, "name", Msg::new("tools.weapons.check.nameTwice", "Two weapons have this name."), true));
         }
         if w.display.trim().is_empty() {
-            out.push(problem(at, "display", "Give it a name players see.", true));
+            out.push(problem(at, "display", Msg::new("tools.weapons.check.giveShown", "Give it a name players see."), true));
         } else if let Some(t) = shown_too_long(&w.display, MAX_DISPLAY) {
             out.push(problem(at, "display", t, true));
         } else if w.display.contains(['"', ';', '%', '[', ']', '=', '|']) || w.display.chars().any(char::is_control) {
@@ -800,70 +825,74 @@ pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
             out.push(problem(at, "display", t, false));
         }
         if w.base != "auto" && base(&w.base).is_none() {
-            out.push(problem(at, "base", format!("{} isn't a stock weapon.", w.base), true));
+            out.push(problem(at, "base", Msg::new("tools.weapons.check.baseUnknown", "{{base}} isn't a stock weapon.").arg("base", &w.base), true));
         }
         for (k, v) in [("model_v", &w.model_v), ("model_p", &w.model_p), ("model_w", &w.model_w), ("proj_model", &w.proj_model)] {
             if !v.is_empty() && !file_ok(v, "models", ".mdl") && !(k == "proj_model" && file_ok(v, "sprites", ".spr")) {
-                out.push(problem(at, k, "A model is a file under models/ ending in .mdl (plain names, no spaces).", true));
+                out.push(problem(at, k, Msg::new("tools.weapons.check.modelPath", "A model is a file under models/ ending in .mdl (plain names, no spaces)."), true));
             }
         }
         if !w.hud.is_empty() && !file_ok(&w.hud, "sprites", ".spr") {
-            out.push(problem(at, "hud", "The HUD picture is a sprite under sprites/ ending in .spr.", true));
+            out.push(problem(at, "hud", Msg::new("tools.weapons.check.hudPath", "The HUD picture is a sprite under sprites/ ending in .spr."), true));
         }
         for (k, v) in [("snd_fire", &w.snd_fire), ("snd_reload", &w.snd_reload)] {
             let n = v.split_whitespace().count();
             if (k == "snd_fire" && n > 2) || (k == "snd_reload" && n > 1) {
-                out.push(problem(at, k, if k == "snd_fire" { "Up to two fire sounds." } else { "One reload sound." }, true));
+                out.push(problem(at, k, if k == "snd_fire" { Msg::new("tools.weapons.check.fireSounds", "Up to two fire sounds.") } else { Msg::new("tools.weapons.check.reloadSound", "One reload sound.") }, true));
             }
             if v.split_whitespace().any(|s| !super::creatures::safe_sound(s)) {
-                out.push(problem(at, k, "A sound is a .wav under sound/ (written without sound/).", true));
+                out.push(problem(at, k, Msg::new("tools.weapons.check.soundPath", "A sound is a .wav under sound/ (written without sound/)."), true));
             }
         }
         for (k, lo, hi, _) in RANGES {
             let v = w.get(k);
             let x: f32 = v.parse().unwrap_or(f32::NAN);
             if !x.is_finite() {
-                out.push(problem(at, k, "Type a number.", true));
+                out.push(problem(at, k, Msg::new("tools.weapons.check.number", "Type a number."), true));
             } else if x < *lo || x > *hi {
-                out.push(problem(at, k, format!("The game keeps this between {} and {}.", fmt_num(*lo), fmt_num(*hi)), false));
+                out.push(problem(at, k, Msg::new("tools.classes.outOfRange", "The game keeps this between {{min}} and {{max}}.").arg("min", fmt_num(*lo)).arg("max", fmt_num(*hi)), false));
             }
         }
         for k in ["class", "fire_mode", "spread", "projectile", "effect", "team"] {
             let v = w.get(k);
             if !choices(k).unwrap().contains(&v.as_str()) {
-                out.push(problem(at, k, format!("{v} isn't one the game knows."), true));
+                out.push(problem(at, k, Msg::new("tools.weapons.check.unknownWord", "{{word}} isn't one the game knows.").arg("word", &v), true));
             }
         }
-        let (b, _) = pick_base(w);
         if w.spread == "pattern" && w.pattern_points().is_empty() {
-            out.push(problem(at, "pattern", "A pattern needs at least one point (\"yaw pitch\", in degrees).", true));
+            out.push(problem(at, "pattern", Msg::new("tools.weapons.check.patternEmpty", "A pattern needs at least one point (\"yaw pitch\", in degrees)."), true));
         }
         if w.effect == "explode" && w.effect_radius < 32.0 {
-            out.push(problem(at, "effect_radius", "An explosion needs a radius (32 or more).", false));
+            out.push(problem(at, "effect_radius", Msg::new("tools.weapons.check.blastRadius", "An explosion needs a radius (32 or more)."), false));
         }
         if w.fire_mode == "auto" && w.rate >= 0.6 {
-            out.push(problem(at, "rate", "That's slow for an automatic: semi or bolt may suit it.", false));
+            out.push(problem(at, "rate", Msg::new("tools.weapons.check.slowAuto", "That's slow for an automatic: semi or bolt may suit it."), false));
         }
-        // the base's own timing far off: the brief mismatch players may notice
-        if (w.rate / b.rate > 3.0 || b.rate / w.rate > 3.0) && w.fire_mode != "burst" {
-            out.push(problem(at, "rate", format!("Far from its base's pace ({}: {} s): players see the shot a moment late online. Set a base closer to it to keep that small.", b.name, fmt_num(b.rate)), false));
-        }
+        // (no note for a pace far from the base's: gm_customweapons turns the client's own weapon prediction
+        // off while a custom weapon is in hand, so the base's timing never shows; what's left, a shot shown
+        // a ping late online, is every custom weapon's, said on the Fire rate field)
         if w.modes.split([' ', ',']).filter(|m| !m.is_empty()).any(|m| !mode_ok(m)) {
-            out.push(problem(at, "modes", "Mode ids are small letters, digits and _, space between.", true));
+            out.push(problem(at, "modes", Msg::new("tools.weapons.check.modeIds", "Mode ids are small letters, digits and _, space between."), true));
+        }
+        // (gm_customweapons reads a value of 399 characters at most: a longer one is left out whole)
+        for k in Weapon::all_keys() {
+            if w.get(k).len() > MAX_VALUE {
+                out.push(problem(at, k, Msg::new("tools.weapons.check.valueLong", "Too long for the game: it reads {{max}} characters of a value.").arg("max", MAX_VALUE), true));
+            }
         }
         // the creative layer: effects, physics, behaviors, items
         let names: Vec<&str> = list.iter().map(|x| x.name.as_str()).chain(others.iter().map(String::as_str)).collect();
         out.extend(super::weaponlayer::check(at, &w.more, &names, w.is_item()));
         if w.more.contains_key("proj_split") && w.projectile == "none" {
-            out.push(problem(at, "proj_split", "Only a projectile splits: pick a projectile first.", false));
+            out.push(problem(at, "proj_split", Msg::new("tools.weapons.check.splitNeedsProjectile", "Only a projectile splits: pick a projectile first."), false));
         }
         if let Some(c) = w.more.get("proj_split").and_then(|c| list.iter().find(|x| &x.name == c)) {
             if !c.is_part() {
-                out.push(problem(at, "proj_split", format!("{} is also a weapon of its own: mark it as a part so it isn't sold or given.", c.name), false));
+                out.push(problem(at, "proj_split", Msg::new("tools.weapons.check.splitNotPart", "{{name}} is also a weapon of its own: mark it as a part so it isn't sold or given.").arg("name", &c.name), false));
             }
         }
         if w.is_item() && w.more.keys().all(|k| k != "on_use" && k != "on_pickup") {
-            out.push(problem(at, "on_pickup", "An item does something when it's picked up or used: add a behavior.", false));
+            out.push(problem(at, "on_pickup", Msg::new("tools.weapons.check.itemDoesNothing", "An item does something when it's picked up or used: add a behavior."), false));
         }
     }
     out
@@ -1063,19 +1092,19 @@ pub fn missing_files(f: &Files, w: &Weapon) -> Vec<Problem> {
     let mut out = Vec::new();
     for (k, v) in [("model_v", &w.model_v), ("model_p", &w.model_p), ("model_w", &w.model_w), ("proj_model", &w.proj_model), ("hud", &w.hud)] {
         if !v.is_empty() && !game_has(f, v) {
-            out.push(problem(&w.name, k, format!("The game doesn't have {v}: the base's own is used."), false));
+            out.push(problem(&w.name, k, Msg::new("tools.weapons.check.missingModel", "The game doesn't have {{file}}: the base's own is used.").arg("file", v), false));
         }
     }
     for (k, v) in [("snd_fire", &w.snd_fire), ("snd_reload", &w.snd_reload)] {
         for s in v.split_whitespace() {
             if !game_has(f, &format!("sound/{s}")) {
-                out.push(problem(&w.name, k, format!("The game doesn't have sound/{s}: it stays quiet."), false));
+                out.push(problem(&w.name, k, Msg::new("tools.weapons.check.missingSound", "The game doesn't have sound/{{file}}: it stays quiet.").arg("file", s), false));
             }
         }
     }
     for rel in super::weaponlayer::files(&w.more) {
         if !game_has(f, &rel) {
-            out.push(problem(&w.name, "", format!("The game doesn't have {rel}: that effect or item uses the stock one."), false));
+            out.push(problem(&w.name, "", Msg::new("tools.weapons.check.missingOther", "The game doesn't have {{file}}: that effect or item uses the stock one.").arg("file", &rel), false));
         }
     }
     out
@@ -1147,19 +1176,19 @@ pub struct SaveReq {
 
 /// Saves the weapons and their HUD entries; Ok(false) when nothing changed.
 pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
-    let errors: Vec<Problem> = check(&req.weapons).into_iter().filter(|p| p.error).collect();
+    let errors: Vec<Problem> = check_own(&req.weapons).into_iter().filter(|p| p.error).collect();
     if let Some(first) = errors.first() {
         let who = if first.at.is_empty() { String::new() } else { format!("{}: ", first.at) };
-        return Err(if errors.len() == 1 { format!("Not saved: {who}{}", first.text) } else { format!("Not saved: {who}{} (and {} more to fix)", first.text, errors.len() - 1) });
+        return Err(if errors.len() == 1 { Msg::new("tools.weapons.notSaved", "Not saved: {{who}}{{text}}").arg("who", &who).arg("text", &first.text).en() } else { Msg::plural("tools.weapons.notSavedMore", "Not saved: {{who}}{{text}} (and {{count}} more to fix)", "Not saved: {{who}}{{text}} (and {{count}} more to fix)").arg("who", &who).arg("text", &first.text).count(errors.len() - 1).en() });
     }
     let old = read_text(&f.ini())?.unwrap_or_default();
     let (user, blocks) = super::creaturepack::split_blocks(&old);
     let (_, installed) = split(&old);
     if let Some((w, _)) = installed.iter().find(|(w, _)| req.weapons.iter().any(|x| x.name == w.name)) {
-        return Err(format!("Not saved: {} is a community weapon's name. Remix it to change it, or pick another name.", w.name));
+        return Err(Msg::new("tools.weapons.communityName", "Not saved: {{name}} is a community weapon's name. Remix it to change it, or pick another name.").arg("name", &w.name).en());
     }
     if req.weapons.len() + installed.len() > MAX_WEAPONS {
-        return Err(format!("Not saved: with the community's weapons that's more than the game's {MAX_WEAPONS}."));
+        return Err(Msg::new("tools.weapons.overWithCommunity", "Not saved: with the community's weapons that's more than the game's {{max}}.").arg("max", MAX_WEAPONS).en());
     }
     let mut new = write(&user, &req.weapons);
     if old.trim().is_empty() && !new.is_empty() {
@@ -1458,7 +1487,7 @@ pub struct OffersReq {
 
 pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
     if !mode_ok(&r.mode) {
-        return Err("That isn't a mode's id.".into());
+        return Err(Msg::new("tools.weapons.badModeId", "That isn't a mode's id.").en());
     }
     let p = f.offers(&r.mode);
     if r.reset {
@@ -1471,7 +1500,7 @@ pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
     }
     for o in &r.offers {
         if !valid_name(&o.weapon) || !GIVES.contains(&o.give.as_str()) || o.team.as_deref().map(|t| !TEAMS.contains(&t)).unwrap_or(false) {
-            return Err(format!("Not saved: {} isn't right.", o.weapon));
+            return Err(Msg::new("tools.weapons.badOffer", "Not saved: {{name}} isn't right.").arg("name", &o.weapon).en());
         }
     }
     let text = write_offers(&r.mode, &r.offers);
@@ -1490,9 +1519,9 @@ fn reply_text(r: &str) -> String {
 
 fn live_error(e: crate::rcon::RconError) -> String {
     match e {
-        crate::rcon::RconError::Offline => "Your game isn't running a map. Start one (Play), then try again.".into(),
-        crate::rcon::RconError::BadPassword => "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again.".into(),
-        crate::rcon::RconError::Refused => "That has characters the game's console can't take.".into(),
+        crate::rcon::RconError::Offline => Msg::new("tools.weapons.liveOffline", "Your game isn't running a map. Start one (Play), then try again.").en(),
+        crate::rcon::RconError::BadPassword => Msg::new("tools.weapons.liveBadPassword", "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again.").en(),
+        crate::rcon::RconError::Refused => Msg::new("tools.weapons.liveRefused", "That has characters the game's console can't take.").en(),
     }
 }
 
@@ -1503,7 +1532,7 @@ pub fn live(g: &crate::game::Game) -> Value {
         Ok(r) => {
             let r = reply_text(&r);
             if !r.contains("[weapons]") {
-                return json!({"running": true, "plugin": false, "message": "The running game doesn't have custom weapons yet: restart the map."});
+                return json!({"running": true, "plugin": false, "message": Msg::new("tools.weapons.liveNoPlugin", "The running game doesn't have custom weapons yet: restart the map.").en()});
             }
             let names: Vec<String> = r.lines().filter_map(|l| {
                 let mut it = l.split_whitespace();
@@ -1518,16 +1547,16 @@ pub fn live(g: &crate::game::Game) -> Value {
 /// `lsw_give <name> <host>`: the weapon in the player's hands (a listen server's host).
 pub fn give(g: &crate::game::Game, name: &str) -> Result<Value, String> {
     if !valid_name(name) {
-        return Err("That isn't a weapon's name.".into());
+        return Err(Msg::new("tools.weapons.badName", "That isn't a weapon's name.").en());
     }
     let r = reply_text(&g.rcon.send(&format!("lsw_give {name} #1")).map_err(live_error)?);
     if r.contains("no weapon") {
-        return Err(format!("The running map doesn't have {name} yet: save, then change map (new weapons load with the map)."));
+        return Err(Msg::new("tools.weapons.liveNotYet", "The running map doesn't have {{name}} yet: save, then change map (new weapons load with the map).").arg("name", name).en());
     }
     if !r.contains("[weapons]") {
-        return Err("The running game doesn't have custom weapons yet: restart the map.".into());
+        return Err(Msg::new("tools.weapons.liveNoPlugin", "The running game doesn't have custom weapons yet: restart the map.").en());
     }
-    Ok(json!({"ok": true, "reply": r, "message": format!("{name} is in your hands in the game.")}))
+    Ok(json!({"ok": true, "reply": r, "message": Msg::new("tools.weapons.given", "{{name}} is in your hands in the game.").arg("name", name).en()}))
 }
 
 // ---- names for other tools (pickers, Game Mode Studio) -------------------------------------------
@@ -1564,7 +1593,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() {
-        return Err("This server is on another computer: send your weapons to it instead.".into());
+        return Err(Msg::new("tools.weapons.remoteServer", "This server is on another computer: send your weapons to it instead.").en());
     }
     let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { hl: g.hl.clone(), game: g.name.clone(), dir: g.dir.clone(), label };
@@ -1590,7 +1619,7 @@ async fn api_check(State(st): State<Shared>, h: HeaderMap, Json(r): Json<CheckRe
     let f = target(&st).ok().map(|(_, f)| f);
     blocking(move || {
         let list: Vec<Weapon> = r.weapons.into_iter().take(MAX_WEAPONS * 2).collect();
-        let mut problems = check(&list);
+        let mut problems = check_own(&list);
         if let Some(f) = &f {
             for w in &list {
                 problems.extend(missing_files(f, w));
@@ -1611,7 +1640,7 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SaveReq>
     };
     blocking(move || {
         let changed = save(&f, &r)?;
-        Ok(json!({"ok": true, "changed": changed, "message": if changed { "Saved. New weapons and models load with the next map." } else { "Nothing changed." }, "status": status(&f)?}))
+        Ok(json!({"ok": true, "changed": changed, "message": if changed { Msg::new("tools.weapons.savedNextMap", "Saved. New weapons and models load with the next map.").en() } else { Msg::new("tools.weapons.nothingChanged", "Nothing changed.").en() }, "status": status(&f)?}))
     })
     .await
 }
@@ -1635,7 +1664,7 @@ async fn api_modes_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<Of
         let changed = save_offers(&f, &r)?;
         // the running game reads its mode's list again (when it's that mode)
         let _ = g.rcon.send("lsw_reload");
-        Ok(json!({"ok": true, "changed": changed, "message": if changed { "Saved." } else { "Nothing changed." }, "status": modes_status(&f)?}))
+        Ok(json!({"ok": true, "changed": changed, "message": if changed { Msg::new("tools.weapons.saved", "Saved.").en() } else { Msg::new("tools.weapons.nothingChanged", "Nothing changed.").en() }, "status": modes_status(&f)?}))
     })
     .await
 }
@@ -1734,7 +1763,7 @@ async fn api_one(State(st): State<Shared>, h: HeaderMap, Json(r): Json<OneReq>) 
         let (mut own, _) = split(&read_text(&f.ini())?.unwrap_or_default());
         if r.remove {
             if !own.iter().any(|w| w.name == name) {
-                return Err(format!("There's no weapon of yours called {name}."));
+                return Err(Msg::new("tools.weapons.noneOfYours", "There's no weapon of yours called {{name}}.").arg("name", &name).en());
             }
             own.retain(|w| w.name != name);
         } else {
@@ -1747,7 +1776,7 @@ async fn api_one(State(st): State<Shared>, h: HeaderMap, Json(r): Json<OneReq>) 
         let changed = save(&f, &SaveReq { weapons: own.clone() })?;
         let problems: Vec<Problem> = check(&own).into_iter().filter(|p| p.at == name).collect();
         let weapon = own.iter().find(|w| w.name == name).map(weapon_json);
-        Ok(json!({"ok": true, "changed": changed, "removed": r.remove, "weapon": weapon, "problems": problems, "message": if r.remove { format!("Removed {name}.") } else { format!("Saved {name}. It loads with the next map.") }}))
+        Ok(json!({"ok": true, "changed": changed, "removed": r.remove, "weapon": weapon, "problems": problems, "message": if r.remove { Msg::new("tools.weapons.removedOne", "Removed {{name}}.").arg("name", &name).en() } else { Msg::new("tools.weapons.savedOne", "Saved {{name}}. It loads with the next map.").arg("name", &name).en() }}))
     })
     .await
 }
@@ -1773,7 +1802,7 @@ async fn api_viz(State(st): State<Shared>, Json(r): Json<VizReq>) -> Response {
         let mut all: Vec<Weapon> = own.clone();
         all.extend(installed.into_iter().map(|(w, _)| w));
         let name = if r.name.is_empty() { r.weapon["name"].as_str().unwrap_or("draft").to_string() } else { r.name.clone() };
-        let w = if r.weapon.is_object() { merged(&all, &name, "", &r.weapon) } else { all.iter().find(|w| w.name == name).cloned().ok_or_else(|| format!("There's no weapon called {name}."))? };
+        let w = if r.weapon.is_object() { merged(&all, &name, "", &r.weapon) } else { all.iter().find(|w| w.name == name).cloned().ok_or_else(|| Msg::new("tools.weapons.noSuch", "There's no weapon called {{name}}.").arg("name", &name).en())? };
         Ok(super::weaponviz::all(&w.settled(), &all, r.pitch.unwrap_or(10.0).clamp(-60.0, 80.0), r.wall.unwrap_or(1500.0).clamp(200.0, 4000.0)))
     })
     .await
@@ -2009,5 +2038,50 @@ mod tests {
         assert!(t.contains("ammo\t\t\t640 640hud7"));
         w.hud.clear();
         assert!(hud_txt(&w, Some(stock)).contains("640hud10"));
+    }
+
+    #[test]
+    fn graduation_checks_your_names_long_values_and_say_them_by_key() {
+        // a name the shared weapons use isn't one of yours to take (it would merge with theirs)
+        let gb = Weapon { display: "X".into(), ..defaults("gb12_x") };
+        assert!(check(&[gb.clone()]).iter().all(|p| p.field != "name"), "a package's own names are fine");
+        assert!(check_own(&[gb]).iter().any(|p| p.field == "name" && p.error));
+        // a value the plugin can't read whole is refused, not cut
+        let mut w = defaults("long");
+        w.display = "Long".into();
+        w.pattern = "1 1, ".repeat(90);
+        assert!(check(&[w]).iter().any(|p| p.field == "pattern" && p.error && p.text.contains("399")));
+        // a check's words go out with their key, so the page can show them in the app's language
+        let p = check(&[Weapon { display: String::new(), ..defaults("blank") }]).into_iter().find(|p| p.field == "display").unwrap();
+        let v = serde_json::to_value(&p).unwrap();
+        // (keys are found by their English, so a sentence two studios share, like Class Studio's
+        // tools.classes.displayEmpty, may come back under either key: both say the same)
+        let key = v["text_key"].as_str().expect("the check's key goes with it");
+        let catalog: serde_json::Value = serde_json::from_str(include_str!("../../../ui/src/locales/en/server.json")).unwrap();
+        let en = key.split('.').fold(&catalog, |at, k| &at[k]);
+        assert_eq!(en.as_str(), Some("Give it a name players see."), "{key}");
+        let p = problem("a", "rate", Msg::new("tools.classes.outOfRange", "The game keeps this between {{min}} and {{max}}.").arg("min", "0.03").arg("max", "5"), false);
+        let v = serde_json::to_value(&p).unwrap();
+        assert_eq!((v["text_key"].as_str(), v["text_args"]["max"].as_str()), (Some("tools.classes.outOfRange"), Some("5")));
+    }
+
+    /// For a bench server (not run by default): the app's own weapons.ini of a few shipped examples,
+    /// as Weapon Studio writes them, at LS_BENCH_WEAPONS or ls-bench-weapons in the temp folder (with
+    /// their HUD entries beside it).
+    #[test]
+    #[ignore]
+    fn write_examples_for_a_bench() {
+        let out = std::env::var("LS_BENCH_WEAPONS").unwrap_or_else(|_| std::env::temp_dir().join("ls-bench-weapons").display().to_string());
+        println!("bench weapons: {out}");
+        let want = ["launcher", "translocator", "grappling_hook", "medkit", "cluster_grenade", "cluster_bomblet", "sticky_mine", "chain_lightning", "rifle"];
+        let list: Vec<Weapon> = templates().into_iter().filter(|w| want.contains(&w.name.as_str())).collect();
+        assert_eq!(list.len(), want.len());
+        assert!(check(&list).iter().all(|p| !p.error), "{:?}", check(&list));
+        let dir = std::path::Path::new(&out);
+        std::fs::create_dir_all(dir.join("sprites")).unwrap();
+        std::fs::write(dir.join("weapons.ini"), format!("{HEAD}\n{}", write("", &list))).unwrap();
+        for w in list.iter().filter(|w| !w.is_item() && !w.is_part()) {
+            std::fs::write(dir.join("sprites").join(format!("weapon_lsw_{}.txt", w.name)), hud_txt(w, None)).unwrap();
+        }
     }
 }

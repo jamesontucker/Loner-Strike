@@ -1,4 +1,4 @@
-//! The map doctor (Tools, Beta): what a map on this computer is missing or has broken, and the
+//! The map doctor (Tools): what a map on this computer is missing or has broken, and the
 //! fixes that are safe to make in one click.
 //!
 //! - `GET  /api/tools/doctor/:name`        the check (JSON, below)

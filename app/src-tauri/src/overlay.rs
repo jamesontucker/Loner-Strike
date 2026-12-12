@@ -501,10 +501,53 @@ pub fn borderless_args(size: Option<(u32, u32)>) -> Vec<String> {
     a
 }
 
-/// The main screen's size in pixels
-pub fn screen_size(app: &tauri::AppHandle) -> Option<(u32, u32)> {
+/// The main screen's size as the game sees it, for its borderless window: pixels on Windows and
+/// Linux. On a Mac the game runs in CrossOver: Wine sees the screen in points (half the pixels on a
+/// Retina screen) unless the bottle is set to high resolution, so a window sized in pixels would be
+/// twice the screen; and a window that covers the whole screen is a full-screen window to Wine, which
+/// lifts it over everything (the overlay too) while the game is in front. So on a Mac the game gets the
+/// screen without the menu bar and the Dock.
+pub fn screen_size(app: &tauri::AppHandle, game_dir: &std::path::Path) -> Option<(u32, u32)> {
     let m = app.primary_monitor().ok().flatten()?;
-    Some((m.size().width, m.size().height))
+    let px = (m.size().width, m.size().height);
+    if !cfg!(target_os = "macos") {
+        return Some(px);
+    }
+    let wa = m.work_area().size;
+    let px = if wa.width >= 640 && wa.height >= 480 && (wa.width, wa.height) != px { (wa.width, wa.height) } else { (px.0, px.1.saturating_sub((40.0 * m.scale_factor()) as u32)) };
+    let retina = bottle_of(game_dir).and_then(|b| std::fs::read(b.join("user.reg")).ok()).is_some_and(|r| retina_mode(&String::from_utf8_lossy(&r)));
+    Some(wine_screen(px, m.scale_factor(), retina))
+}
+
+/// A CrossOver bottle's folder from a path inside its drive_c
+fn bottle_of(p: &std::path::Path) -> Option<std::path::PathBuf> {
+    p.ancestors().find(|a| a.file_name().is_some_and(|n| n == "drive_c")).and_then(|d| d.parent()).map(|b| b.to_path_buf())
+}
+
+/// Whether a bottle's user.reg turns on Wine's high resolution (Retina) mode on a Mac:
+/// [Software\\Wine\\Mac Driver] "RetinaMode"="y"
+fn retina_mode(user_reg: &str) -> bool {
+    let mut in_mac = false;
+    for line in user_reg.lines() {
+        let l = line.trim();
+        if l.starts_with('[') {
+            in_mac = l.to_ascii_lowercase().starts_with("[software\\\\wine\\\\mac driver]");
+        } else if in_mac {
+            if let Some(v) = l.strip_prefix("\"RetinaMode\"=") {
+                let v = v.trim_matches('"').to_ascii_lowercase();
+                return matches!(v.as_str(), "y" | "yes" | "true" | "1");
+            }
+        }
+    }
+    false
+}
+
+/// The screen in the units Wine uses: points, or pixels in high resolution mode
+fn wine_screen(px: (u32, u32), scale: f64, retina: bool) -> (u32, u32) {
+    if retina || scale <= 1.0 {
+        return px;
+    }
+    ((px.0 as f64 / scale).round() as u32, (px.1 as f64 / scale).round() as u32)
 }
 
 /// The menu setting into the game's data folder (only when it changed)
@@ -661,6 +704,23 @@ mod tests {
         assert_eq!(borderless_args(None), vec!["-window", "-noborder"]);
         assert_eq!(borderless_args(Some((2560, 1440))), vec!["-window", "-noborder", "-w", "2560", "-h", "1440"]);
         assert_eq!(borderless_args(Some((0, 0))), vec!["-window", "-noborder"], "no size: the game's own");
+    }
+
+    #[test]
+    fn a_mac_game_window_is_sized_in_wines_units() {
+        // Retina screen, CrossOver's default: points
+        assert_eq!(wine_screen((3024, 1964), 2.0, false), (1512, 982));
+        // high resolution mode on in the bottle: pixels
+        assert_eq!(wine_screen((3024, 1964), 2.0, true), (3024, 1964));
+        assert_eq!(wine_screen((1920, 1080), 1.0, false), (1920, 1080));
+        let reg = "WINE REGISTRY Version 2\n\n[Software\\\\Wine\\\\Mac Driver] 1733900000\n#time=1db\n\"RetinaMode\"=\"y\"\n\n[Software\\\\Wine\\\\X11 Driver] 1\n\"RetinaMode\"=\"n\"\n";
+        assert!(retina_mode(reg));
+        assert!(!retina_mode("[Software\\\\Wine\\\\Mac Driver] 1\n\"RetinaMode\"=\"n\"\n"));
+        assert!(!retina_mode("[Software\\\\Wine\\\\X11 Driver] 1\n\"RetinaMode\"=\"y\"\n"));
+        assert!(!retina_mode(""));
+        let game = std::path::Path::new("/Users/x/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Program Files (x86)/Steam/steamapps/common/Half-Life/cstrike");
+        assert_eq!(bottle_of(game).unwrap(), std::path::Path::new("/Users/x/Library/Application Support/CrossOver/Bottles/Steam"));
+        assert_eq!(bottle_of(std::path::Path::new("/home/x/.steam/Half-Life")), None);
     }
 
     #[test]

@@ -82,7 +82,6 @@
     "asking": "Envoi de la question…",
     "nothingUsable": "Rien d'utilisable, une réplique écrite serait donc utilisée.",
     "itWrote": "Il a écrit : {{text}}",
-    "experimental": "Expérimental",
     "note": "Conversation par IA : les bots répondent comme de vrais joueurs et comprennent ce que tu leur demandes.",
     "model": "Modèle",
     "done": "Terminé",

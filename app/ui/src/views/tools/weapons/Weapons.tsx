@@ -1,4 +1,4 @@
-// Weapon Studio (Beta): custom weapons for gm_customweapons, made with real controls instead of
+// Weapon Studio: custom weapons for gm_customweapons, made with real controls instead of
 // in weapons.ini. The list on the far left, the weapon on show (its model, Test fire) and its
 // traits beside it; the Modes tab says which weapons each mode offers, at what price and to whom.
 // "Try in game" puts the weapon in the player's hands on their running map.
@@ -284,7 +284,7 @@ export default function Weapons() {
   /** Saved first if need be, then on. */
   const onceSaved = (next: () => void) =>
     run(tx("busy.saving"), async () => {
-      if (errors.length) return toast(errors[0].text, true);
+      if (errors.length) return toast(serverText(errors[0], "text"), true);
       if (!dirty || (await put(list, true).catch((e) => (toast(errorText(e), true), false)))) next();
     });
   // an installed (community) weapon copied into your own (credited), then opened
@@ -365,7 +365,7 @@ export default function Weapons() {
   const play = () =>
     run(tx("busy.saving"), async () => {
       if (!it) return;
-      if (errors.length) return toast(errors[0].text, true);
+      if (errors.length) return toast(serverText(errors[0], "text"), true);
       if (dirty && !(await put(list, true).catch((e) => (toast(errorText(e), true), false)))) return;
       const now = (await live.refetch()).data;
       if (!now?.running) stale.current = false;
@@ -632,7 +632,7 @@ export default function Weapons() {
         dirty={dirty}
         errors={errors.length}
         working={working}
-        where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
+        where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${serverText(errors[0], "text")}` : tx("fileFor", { game: st.game })}
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
         actions={[

@@ -51,7 +51,7 @@ export type SafetyFile = {
 /** Which files each tool writes: path ends (see safety.rs path_matches) and/or the tool's name
  *  in the backups. A tool that writes nothing has no entry (and no History button). */
 /** The tool names the backend files changes under (English ids, safety.rs), as the Tools page's tool ids. */
-const TOOL_IDS: Record<string, string> = { "Bot people": "people", "Crosshair & config": "playercfg", "Spray maker": "spray", "Map doctor": "doctor", Callouts: "callouts", "Nav fixer": "navfix", "Radar maker": "radar", "Plugin Studio": "plugins", "Textures & models": "assets", "Map editor": "editor", Demos: "demos", "Creature Studio": "creatures", "Game Mode Studio": "studio" };
+const TOOL_IDS: Record<string, string> = { "Bot people": "people", "Crosshair & config": "playercfg", "Spray maker": "spray", "Map doctor": "doctor", Callouts: "callouts", "Nav fixer": "navfix", "Radar maker": "radar", "Plugin Studio": "plugins", "Textures & models": "assets", "Map editor": "editor", Demos: "demos", "Creature Studio": "creatures", "Game Mode Studio": "studio", Tactics: "tactics" };
 /** a backend tool name in the current language (others as they come) */
 const toolName = (name: string) => (TOOL_IDS[name] ? tr(`tools:registry.${TOOL_IDS[name]}.label`) : name);
 
@@ -72,6 +72,8 @@ export function historyFor(tool: string, arg: string | null): { match: string[];
       return { match: map ? [`maps/${map}.nav`] : [], tools: ["Callouts"] };
     case "navfix":
       return { match: map ? [`maps/${map}.nav`, `maps/${map}.lsv`] : [], tools: ["Nav fixer"] };
+    case "tactics":
+      return { match: map ? [`maps/${map}.lsp`] : [], tools: ["Tactics"] };
     case "radar":
       return { match: map ? [`overviews/${map}.bmp`, `overviews/${map}.tga`, `overviews/${map}.txt`] : [], tools: ["Radar maker"] };
     case "plugins":

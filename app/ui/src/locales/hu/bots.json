@@ -82,7 +82,6 @@
     "asking": "Kérdezés…",
     "nothingUsable": "Nem jött használható válasz, ezért egy megírt sor menne helyette.",
     "itWrote": "Ezt írta: {{text}}",
-    "experimental": "Kísérleti",
     "note": "MI-alapú beszélgetés: a botok úgy válaszolnak, mint az igazi játékosok, és értik, mit kérsz tőlük.",
     "model": "Modell",
     "done": "Kész",

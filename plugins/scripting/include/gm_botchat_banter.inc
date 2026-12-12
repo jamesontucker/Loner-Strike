@@ -50,9 +50,16 @@ bool:banter_section(const msg[], section[], len, bool:early)
 	if (early)
 	{
 		static const SAD[][] = { "broke up", "dumped", "gf left", "girlfriend left", "wife left", "boyfriend left", "feeling down", "feel down", "kinda down",
-			"bad day", "rough day", "shit day", "shitty day", "worst day", "bad night", "rough night", "bad week", "got fired", "lost my job", "im sad",
+			"bad day", "rough day", "shit day", "shitty day", "worst day", "bad night", "rough night", "bad week", "im sad",
 			"feeling sad", "lonely", "stressed", "im sick", "i am sick", "a cold", "the flu", "headache", "hate my job", "hate work", "hate my boss",
-			"hate school", "school sucks", "work sucks", "job sucks", "failed my", "hate mondays", "my dog died", "my cat died", "passed away" }
+			"hate school", "school sucks", "work sucks", "job sucks", "failed my", "hate mondays", "flunked", "didnt pass", "got sick" }
+		// real bad news (a death, a hospital, losing a job, a rejection): plain, kind lines only ([r_irl_grave]), never the
+		// model and never a joke (the model once answered "didnt get into colleges" with "why, they give free money?")
+		static const GRAVE[][] = { "my dog died", "my cat died", "passed away", "got fired", "lost my job", "get into college", "get into any college",
+			"get into colleges", "get into uni", "into university", "got rejected", "rejected me", "didnt get the job", "laid off", "got evicted",
+			"divorce", "divorced", "funeral", "in the hospital", "in hospital", "has cancer", "got cancer", "my mom died", "my dad died", "my grandma died",
+			"my grandpa died", "my grandma passed", "my grandpa passed", "my mom passed", "my dad passed", "lost my mom", "lost my dad",
+			"lost my grandma", "lost my grandpa", "lost my dog", "lost my cat", "had to put my", "car accident", "car crash", "miscarriage" }
 		static const LOVE[][] = { "you married", "got a wife", "your wife", "my wife", "got kids", "have kids", "any kids", "you got kids", "got a girlfriend",
 			"have a girlfriend", "got a gf", "have a gf", "your girlfriend", "you single", "seeing anyone", "my girlfriend", "my gf", "my boyfriend",
 			"my husband", "my kid", "my kids", "my son", "my daughter", "your kids" }
@@ -60,7 +67,7 @@ bool:banter_section(const msg[], section[], len, bool:early)
 		static const CRUDE[][] = { "be my", "nudes", "nude", "sex", "sexy", "horny", "dick", "pussy", "naked", "porn", "cock", "boobs", "tits", "fuck", "inches" }
 		if (any_in(c, CRUDE, sizeof CRUDE))
 			return false
-		copy(section, len, any_in(c, SAD, sizeof SAD) ? "r_irl_sad" : any_in(c, LOVE, sizeof LOVE) ? "r_irl_love" : "")
+		copy(section, len, any_in(c, GRAVE, sizeof GRAVE) ? "r_irl_grave" : any_in(c, SAD, sizeof SAD) ? "r_irl_sad" : any_in(c, LOVE, sizeof LOVE) ? "r_irl_love" : "")
 		return section[0] != 0
 	}
 	static const HOW[][] = { "hows your", "how was your", "you doing alright", "you alright", "doing ok", "doing okay", "you doing good", "how you been", "how have you been", "hows life",

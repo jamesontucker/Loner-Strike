@@ -1,4 +1,4 @@
-//! The Game Mode Studio (Beta), server side: graphs saved as files in the app's data folder,
+//! The Game Mode Studio, server side: graphs saved as files in the app's data folder,
 //! checks, graph → Pawn (gen.rs), compiling with the game's own amxxpc, installing the result
 //! as an ordinary mode of the Game Mode Menu, and the debug link with a Playtest build
 //! (debug.rs). `/api/tools/studio/*`, on the app window's listener only.

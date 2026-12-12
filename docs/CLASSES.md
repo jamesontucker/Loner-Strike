@@ -1,7 +1,7 @@
 # Classes (Class Studio)
 
-Status: design note for 1.2.0, **beta**, branch `class-studio` (app, from `weapon-studio`) and
-`ls-classes` (brain, from `ls-weapons`, only if the brain needs it). Not shipped.
+Status: shipped (2.0.0). Started as the 1.2.0 design note (branches `class-studio`, `ls-classes`); the
+"As built" notes (§8) and the graduation audit (§9) say what changed on the way.
 
 Class Studio makes player **classes**: a player model, stats (health, armor, speed, gravity, jump,
 knockback taken), starting, allowed and forbidden weapons (stock and Weapon Studio's), and up to
@@ -97,7 +97,7 @@ on_low_health = heal hps=10 time=3 who=self
 low_health  = 30                 ; the low_health threshold
 timer       = 10                 ; on_timer period
 fx_spawn    = teleport           ; fx_<trigger> effect lists, as weapons.ini
-limit       = 0                  ; at most this many players of a side with it (0 = no limit)
+limit       = 0                  ; at most this many players of a side with it (0 = no limit); a pick for the next spawn holds a place
 bot         = scout              ; bot taste: assault support sniper scout tank stealth
 modes       =                    ; mode ids it's offered in ("" = every mode that takes classes)
 snd_pick    =                    ; played to the player when chosen
@@ -178,8 +178,8 @@ A new plugin, `gm_classes.sma`, natives and forwards in `include/ls_classes.inc`
 - Forwards (callfunc API, no native dependency, like gm_customweapons): `lsc_on_chosen(id, c)`,
   `lsc_on_ability(id, c, slot)`; public functions `api_count`, `api_class(i, name[], disp[])`,
   `api_get(id)`, `api_set(id, name[])`, `api_use(id, slot)`, `api_offered(i)`.
-- Commands for tests and bots: `lsc_set <#id|name> <class>`, `lsc_use <#id|name> <slot>`,
-  `lsc_list`, `lsc_reload`.
+- Commands for tests and bots: `lsc_set <#id|name> <class>` (forced, no limit), `lsc_pick <#id|name> <class>`
+  (as the menu: team and limit kept), `lsc_use <#id|name> <slot>`, `lsc_list`, `lsc_reload`.
 
 ## 4. Bots
 
@@ -426,7 +426,25 @@ a tank and 520 from a scout went for a scout (`-> tariq_hs`, then `-> Luigi W.`)
   app/ui/tests/weapons-layer.schema.json); review and commit the regenerated file.
 - The 105 Game Mode Studio Playwright specs through `tools-dev` (they need the real backend); then `cargo clippy`.
 
-**Known gaps:** creature `hates = class:` needs a brain with `ls_creature_ver` 4 (branch `ls-classes`, not yet
-merged into the shipped brain; Creature Studio has no picker for it, type it in the file); the real 3D model view in Class Studio wasn't seen
-(models faked in Playwright); hold-E abilities, wall climb and the ability-kill chat line not seen in game; send to
-servers is app-only over MCP (refused, not asked).
+**Known gaps (closed at 2.0.0):** the shipped brain has `ls_creature_ver` 4 and Creature Studio's Enemies picker offers
+"Only class…" / "Everyone except class…"; MCP `class_send` asks (f96c193da). What only a person can judge in game
+(hold-E menu and wall climb by hand, how a slow or a blast looks, the ability-kill chat line) is on the bench's
+NEEDS-A-PERSON list.
+
+## 9. Graduation (2.0.0)
+
+Audited like the map editor and the other studios: unsaved work (Save / Don't save / Cancel on quit, recovery copies)
+and Windows-safe saves were already in; check messages are translatable (every class message a `Msg` template, a
+list's count its own message); `#` and `//` are refused in names and lists (they start a comment in the game's
+files); Save refuses taking out a class a map, a Game Mode Studio mode, a weapon or a creature still names (the
+modes' own lists it saves itself) and `gb<id>_` names (the community's); a remix keeps the shared class's files when
+the package goes; install and remix keep to the 32 classes; a failed install takes back what it copied; MCP
+`class_create` lowers the name like the app. Plugin: the model budget counted the map's own models twice (`ls_fx`),
+a model whose textures can't load is left out whole, the pick menu fits the game's 512 bytes (fewer a page),
+`sv_maxspeed` stays raised after server.cfg runs, a cleared class ends its passives, a suspend's end starts them
+again, switching class within the first 10 s keeps the damage taken and isn't allowed after an ability was used, a
+bot keeps a class the mode gave it, a jump in water isn't a jump in the air, floor armor isn't a weapon, every HUD
+line breaks at 68 bytes, and on a dedicated server (which has none of the game's sounds) a sound in the game's own
+folders is taken as the players'. The Studio says where the engine sets limits: hitboxes and animations of a look,
+the game's own keys (`ls_ability <n>` for players' binds), and that speed, jump and movement abilities are the
+server's (a moment late with lag).

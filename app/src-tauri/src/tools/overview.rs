@@ -1,4 +1,4 @@
-//! The radar (overview) maker (Tools > Map extras, Beta): a top-down picture of a map in the
+//! The radar (overview) maker (Tools > Map extras): a top-down picture of a map in the
 //! format Counter-Strike 1.6 and Condition Zero read for the spectator overview, drawn here
 //! from the map file itself.
 //!

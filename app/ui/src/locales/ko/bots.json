@@ -82,7 +82,6 @@
     "asking": "물어보는 중…",
     "nothingUsable": "쓸 만한 답이 없어서 미리 작성된 대사를 쓰게 돼요.",
     "itWrote": "모델의 답: {{text}}",
-    "experimental": "실험적",
     "note": "AI 기반 대화: 봇이 실제 플레이어처럼 대답하고 부탁을 알아들어요.",
     "model": "모델",
     "done": "완료",

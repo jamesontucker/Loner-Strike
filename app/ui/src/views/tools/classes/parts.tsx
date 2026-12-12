@@ -4,7 +4,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Sheet } from "../../../ui";
 import type { Problem } from "./classesApi";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 export function Problems({ list }: { list: Problem[] }) {
@@ -13,7 +13,7 @@ export function Problems({ list }: { list: Problem[] }) {
     <ul className="cs-problems">
       {list.map((p, i) => (
         <li key={i} className={p.error ? "cs-error" : "cs-warning"}>
-          {p.text}
+          {serverText(p, "text")}
         </li>
       ))}
     </ul>
