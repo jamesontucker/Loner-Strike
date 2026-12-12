@@ -9,6 +9,10 @@ test("custom weapon nodes, Open Class Menu and Bot Say", async ({ page }, info) 
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.addInitScript(() => localStorage.setItem("ls.studio.panels", JSON.stringify({ left: true, right: true, minimap: false })));
+  // (the canvas opens on a readable part of the graph and draws only the nodes in view: the eight
+  // here span 640 units, so the ones below the start view were never in the page. Every node drawn,
+  // as studio-perf.spec.ts's STUDIO_ALL does: this spec checks the nodes, not the start view)
+  await page.addInitScript(() => ((window as unknown as { __studioAll: boolean }).__studioAll = true));
   const at = (id: string, type: string, x: number, y: number, params = {}) => ({ id, type, pos: { x, y }, params });
   const graph = {
     schema: "loner-strike/graph", version: 4, mode: { id: "guns", uid: "8b0f5c1e-1d2a-4b3c-9d4e-5f6a7b8c9d1f", name: "Guns", description: "" },
