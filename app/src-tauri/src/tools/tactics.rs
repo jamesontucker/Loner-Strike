@@ -4,6 +4,7 @@
 //! (/savethrow), so a save reads it again first and keeps the throws that are there.
 
 pub mod format;
+pub mod modebooks;
 
 use super::{blocking, find_map, json_answer, Done, Fail};
 use crate::server::Shared;

@@ -21,6 +21,7 @@
 #include <amxmisc>
 #include <ls_cmd>
 #include <ls_lang>
+#include <ls_plans>
 
 #define PLUGIN  "GM Tactics"
 #define VERSION "1.0"
@@ -40,6 +41,7 @@ new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
 // caller's side may call (co-op Career has up to five); with more than one there, he answers by name.
 new g_Suggested, g_Taken, g_Overruled
 new g_Done[3]                // the last result of each side's it has written down
+new bool:g_ModeBook          // the map has one of the app's mode plan books (maps/<map>.mode.lsp)
 new g_Last[3][48]
 
 public plugin_init()
@@ -79,6 +81,11 @@ public plugin_cfg()
 			get_pcvar_string(g_pDone[t], v, charsmax(v))
 		g_Done[t] = str_to_num(v)
 	}
+	new map[64], book[96]
+	get_mapname(map, charsmax(map))
+	formatex(book, charsmax(book), "maps/%s.%s.lsp", map, LS_MODE_BOOK)
+	g_ModeBook = file_exists(book) != 0
+	mode_books_follow()
 	// (the mode's id: a plan can be for some modes only)
 	new p = get_cvar_pointer("ls_plan_mode")
 	if (!p)
@@ -380,8 +387,28 @@ career_count()
 }
 
 // A team starting a plan: one of its bots says its name, if there's a person to read it
+// The app's mode plan books (maps/<map>.mode.lsp, app tools/tactics/modebooks.rs: Hide and Seek, Jailbreak, Base
+// Builder and Battle Royale plans, each A/B tested): a map with one plays it when the person has no Tactics of their
+// own for it - the brain reads maps/<map>.lsp first, so theirs always win; each plan's modes= keeps it to its mode.
+// Set at the map's start and checked every second: gm_humanbots points the same cvar at the era playbooks on the
+// maps that have those (a bot style change sets it again), and no map has both. Off a mode book's map it's theirs (a
+// "mode" left from the map before is cleared)
+mode_books_follow()
+{
+	new p = get_cvar_pointer("bot_ls_plans_fallback")
+	if (!p)
+		return
+	new v[32]
+	get_pcvar_string(p, v, charsmax(v))
+	if (g_ModeBook && !equal(v, LS_MODE_BOOK))
+		set_pcvar_string(p, LS_MODE_BOOK)
+	else if (!g_ModeBook && equal(v, LS_MODE_BOOK))
+		set_pcvar_string(p, "")
+}
+
 public task_now()
 {
+	mode_books_follow()
 	if (!g_pNowT || !g_pNowCT || !g_pPlans)
 		return
 	for (new t = 1; t <= 2; t++)

@@ -561,6 +561,27 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
     for rel in stale {
         rec.release(&rel)?;
     }
+    // the mode plan books beside the maps (tools/tactics/modebooks.rs): bots in Hide and Seek, Jailbreak, Base Builder
+    // and Battle Royale play them where the person has no Tactics of their own; one only rewritten when it changed,
+    // and one this version no longer ships goes
+    let mut books = BTreeSet::new();
+    for (map, text) in crate::tools::tactics::modebooks::BOOKS {
+        let rel = crate::tools::tactics::modebooks::file_name(map);
+        if std::fs::read(rec.full(&rel)?).ok().as_deref() != Some(text.as_bytes()) {
+            rec.write(&rel, text)?;
+        }
+        books.insert(rel);
+    }
+    let gone: Vec<String> = rec
+        .data
+        .files
+        .iter()
+        .filter(|(rel, info)| crate::tools::tactics::modebooks::is_book_file(rel) && !books.contains(*rel) && info.owners().iter().any(|o| o == "core"))
+        .map(|(rel, _)| rel.clone())
+        .collect();
+    for rel in gone {
+        rec.release(&rel)?;
+    }
     Ok(())
 }
 

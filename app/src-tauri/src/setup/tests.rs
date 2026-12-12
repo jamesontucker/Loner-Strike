@@ -41,6 +41,9 @@ fn core_parts_install_and_undo() {
     let hl = root.join("Half-Life");
     fake_game(&hl, "cstrike");
     fake_game(&hl, "czero");
+    // (a person's own Tactics for a map the app has a mode book for)
+    std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
+    std::fs::write(hl.join("cstrike/maps/hns_2k12.lsp"), "lsp 1\nplan seekers modes=hns name=Mine\ngroup 1\nstop 1 2 3\n").unwrap();
     let before = snapshot(&hl);
     let install = install_at(&hl);
     let res = repo_root();
@@ -73,13 +76,24 @@ fn core_parts_install_and_undo() {
         // CS 1.6 gets Loner-Strike's own bot profile; CZ keeps its own
         let bp = std::fs::read_to_string(dir.join("BotProfile.db")).unwrap();
         assert_eq!(g == "cstrike", bp.starts_with("// BotProfile.db written by Loner-Strike"));
+        // the mode plan books beside the maps (the brain plays one with bot_ls_plans_fallback mode); the person's own
+        // maps/<map>.lsp stays as it was
+        for (map, text) in crate::tools::tactics::modebooks::BOOKS {
+            assert_eq!(std::fs::read_to_string(dir.join(format!("maps/{map}.mode.lsp"))).unwrap(), *text, "{g} {map}");
+        }
+        if g == "cstrike" {
+            assert!(std::fs::read_to_string(dir.join("maps/hns_2k12.lsp")).unwrap().contains("name=Mine"));
+        }
 
         // adding a mode later puts its settings in; removing it takes them out again
         let mut more = modes.clone();
         more.insert("paintball".into());
         rec.begin("core");
+        // (and a mode book an older version wrote that this one no longer ships goes)
+        rec.write("maps/hns_gone.mode.lsp", "lsp 1\n").unwrap();
         core::configs(&mut rec, &ctx, &more, &addons).unwrap();
         assert!(dir.join("addons/amxmodx/configs/gamemodes/paintball.cfg").is_file());
+        assert!(!dir.join("maps/hns_gone.mode.lsp").exists() && dir.join("maps/hns_2k12.mode.lsp").is_file());
         core::configs(&mut rec, &ctx, &modes, &addons).unwrap();
         assert!(!dir.join("addons/amxmodx/configs/gamemodes/paintball.cfg").exists());
         rec.done("core", json!(1)).unwrap();

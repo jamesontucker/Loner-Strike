@@ -2677,3 +2677,12 @@ fn career_game_feel_routes() {
     assert_eq!(p("GET", "/api/career/c1/scrapbook/w3.png", json!({})), routes::Policy::Read);
     assert!(matches!(p("GET", "/career-report/abc", json!({})), routes::Policy::UserOnly(_)));
 }
+
+#[test]
+fn tactics_read_names_every_built_in_mode_book() {
+    let d = crate::mcp::tactics_tools::specs().into_iter().find(|s| s.name == "tactics_read").unwrap().description;
+    assert!(d.contains("built-in mode book"), "{d}");
+    for (map, _) in crate::tools::tactics::modebooks::BOOKS {
+        assert!(d.contains(map), "tactics_read should name {map}'s mode book");
+    }
+}

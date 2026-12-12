@@ -110,6 +110,7 @@
 #include <hamsandwich>
 #include <ls_lang>
 #include <ls_cmd>
+#include <ls_plans>
 
 #pragma dynamic 16384
 
@@ -7547,17 +7548,16 @@ team_up(const bots[], nb)
 	dbg("builders teamed up:%s", n ? line : " none new")
 }
 
-// The map has Tactics plans and the bots may use them (maps/<map>.lsp, bot_ls_plans not 0): a plan for
+// The map has Tactics plans and the bots may use them (maps/<map>.lsp or the app's mode book, bot_ls_plans not 0): a plan for
 // the builders could still be on its way
 bool:plan_maybe()
 {
 	new p = get_cvar_pointer("bot_ls_plans")
 	if (!p || get_pcvar_num(p) <= 0 || !get_cvar_pointer("ls_plan_route"))
 		return false
-	new map[64], path[96]
-	get_mapname(map, charsmax(map))
-	formatex(path, charsmax(path), "maps/%s.lsp", map)
-	return file_exists(path) != 0
+	// (the person's maps/<map>.lsp, else the app's mode book beside the map: ls_plans.inc)
+	new path[128]
+	return ls_plans_file(path, charsmax(path))
 }
 
 // Where the builders' plan (the map's Tactics, side "builders") puts the base: the last stop of the first

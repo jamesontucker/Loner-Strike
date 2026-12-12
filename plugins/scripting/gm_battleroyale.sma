@@ -41,6 +41,7 @@
 #include <fun>
 #define LS_OWN_PLUGIN_NATIVES
 #include <loner>
+#include <ls_plans>
 
 /* gm_people (optional): who a bot is; its playstyle picks its Battle Royale habit */
 native people_get(id, const key[]);
@@ -1699,7 +1700,8 @@ stock bot_goals()
 
 /* =========================================================================
  * Squads plans (the map's Tactics plans, side "squads" - or a T or CT plan with a Battle Royale
- * mode in its modes=, as the Tactics editor makes them: maps/<map>.lsp)
+ * mode in its modes=, as the Tactics editor makes them: maps/<map>.lsp, else the app's mode book for the
+ * map, maps/<map>.mode.lsp)
  *
  * A plan's groups are drops: where a squad lands (the first stop), its loot route and its
  * rotations (the stops after). Each squad with bots takes a different group, picked by who its
@@ -1742,8 +1744,10 @@ stock sq_load()
 	g_sqPlans = 0;
 	g_sqGroups = 0;
 	g_sqStops = 0;
-	new path[96];
-	formatex(path, charsmax(path), "maps/%s.lsp", g_mapname);
+	// (the file the brain plays: the person's maps/<map>.lsp, else the app's mode book beside the map - ls_plans.inc)
+	new path[128];
+	if (!ls_plans_file(path, charsmax(path)))
+		return;
 	new f = fopen(path, "rt");
 	if (!f)
 		return;
