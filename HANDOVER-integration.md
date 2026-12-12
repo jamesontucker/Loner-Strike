@@ -170,7 +170,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     the full rotation. **When the dr-120 fix lands: merge it into ls-120cut10, rebuild Windows + Linux, rerun zec10 vs cut9.**
 - HNS stuck question (coordinator 12-12): hns_floppytown, cut9 / cut10b / cut10b + bot_ls_drtest 4096 (sent before gm_mode and
   after), two runs each: ord.mjs step hnsdr (BR.newdr, extraK; backup ord.mjs.bak-c10d), F:\ls-dev\c10\ordhns.cmd ->
-  ord-hnsdr.log. Results below.
+  ord-hnsdr.log. **Results (757125cb9's hidenseek.amxx, stuck bot-seconds (stuck spots)):**
+  | | cut9 | cut10b | cut10b + bot_ls_drtest 4096 |
+  |---|---|---|---|
+  | run 1 | 140 (8), kills 13 | 295 (15), kills 11 | 270 (15), kills 11 |
+  | run 2 | 247 (12), kills 9 | 311 (18), kills 19 | (see ord-hnsdr.log) |
+  **Not the deathrun edge search: drtest 4096 leaves the gap (about 1.3-2x).** With the current plugin kills are 9-19 on every
+  brain (0-1 with the 12-08 plugin). Next suspects: modeplans' gm_botnav ladders / HNS ledge guard, yard-human's ungated moves
+  edits - for the HNS agent.
   - Found on the way: **zz-upd's hidenseek.amxx was from 12-08**: every HNS run in this cut (regc10, c10rep) used it, not
     modeplans' plugin. The gate amxxlf2.ps1 compiles plugins\ + gungame + gm_simrec only, never mods\hns (the app builds mod
     plugins on the player's machine). Now F:\ls-dev\c10\amxxmods.ps1 compiles mods\**\scripting\*.sma into F:\ls-dev\amxx120m:
@@ -195,6 +202,31 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - **dr-120 55a7ada0 (edge search as a budgeted background job, deathrun only; trace timing) merged into the brain as e088442f**
   (clean). Windows rgn10c.cmd -> brain-cut10c.dll; Linux ~/int120-c10b (5.30.0.814-ls120c10c). To rerun on it: ZE Jurassic vs
   cut9 (10+ rounds, rotation held), the HNS stuck test, regression rows deathrun / surf / scoutz / classic.
+  Built: Windows **brain-cut10c.dll 2E47EE045DB9** (rgn10c.cmd), Linux cs.so **a9df870214d0** (5.30.0.814-ls120c10c, rc 0).
+  install-c10.ps1 now carries brain-cut10c (-Check: ready). Runs on it: F:\ls-dev\c10\ordc10c.cmd (step c10c: HNS x2, deathrun,
+  surf, scoutz, classic, cut9 vs cut10c with this cut's plugins; then zec10 Jurassic 10 rounds, rotation held) ->
+  ord-c10c-move.log, ord-c10c-ze.log.
+- bases-120 2ccebe96a (14 commits incl. ee98df985's BBS_* lines in every language) merged clean as **3d61e65b1**. Plugins 36/37,
+  install-built plugins gate 146: 100 clean / 46 warn / 0 fail (mode-basebuilder's 5 build). mod-files-check: the 3 known
+  basebuilder sqlFile.inl problems (from test-120, per the coordinator). An inferno-only follow-up will come.
+- Era tactics books (coordinator 12-12):
+  - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
+    the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
+    result write, then the round time put back); plans.ts withoutGroup -> cut10's (any group number, not 1-5: raised limits);
+    playbook.rs places -> cut10's spot(..,"T") + ctmid: None; career/mod.rs -> cut10's plan_files_why / plan_places / plans_check
+    structure (the Match night page's "why no plans") with career-playbook's `kind` threaded in: plan_files(.., kind) and
+    plan_files_why(.., kind) compute playbook::tier_of(division, kind) and set at.ctmid = known_ctmid(map); every caller passes
+    &n.kind (fixture / map checks "match", as career-playbook's season.rs does).
+  - qp-books-120 0709875ff merged as **21ec38d1d**: plans.ts again cut10's; mcp/tests.rs both tests kept.
+  - Two PROVEN lists, both ["de_dust2"]: career/playbook.rs (Career) and tools/tactics/era.rs (Quick play / setup). Worth one
+    source later (for the playbook agent).
+  - Brain: tac-doctrine 294e65dc (its tip), e9718bd4, dc32089b, 399e7fea all in ls-120cut10 already: nothing to add.
+  - Person gate grows (86b784e5e, localrun.rs): night_lines counts the brain's `LS_PLAN pick` lines in the game logs and how many
+    name a plan of the map's era book ("picks", "bookPicks"); a PROVEN map's night must have bookPicks > 0. quick_play_first takes
+    LS_LOCAL_QP_STYLE (default 9; the gate runs 5 Locked In), writes the era books beside the maps as setup core-configs does,
+    and requires maps/<map>.era.lsp there and a pick from the book (QPBOOK line). Runner F:\ls-dev\c10\person10b.cmd (copies
+    updated by upd10.ps1: this cut's plugins + overlays + amxx120c's mode plugins + brain-cut10c, no /MIR so the real voice pack
+    and cfg fixes stay) -> person-nights3.log, person-b.log.
   - **Frame stalls found (ze-grad agent, 2026-12-11 ~23:50 PC): dr-120's deathrun edge-jump search, `LsDrLinkJump`, run
     for ZE humans. Owner: the deathrun agent (dr-120).** ls_perf spike log on ze_jurassicpark4:
     - cut10b (A5CAF1C64A1C) frames of 2.5-4.2 s, all in UpdatePathMovement -> LsDrPathTick; cut9's worst 118 ms.
