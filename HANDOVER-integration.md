@@ -287,6 +287,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   built 146 (100/46/0), tsc 0. Windows build check **brain-cut10e.dll E1F357025D35** (rgn10e.cmd: cut10 + doctrine 8399f098 +
   ze-grad-c10). Still to come before the c10 brain: the deathrun agent's ZE gate fix; then Windows + Linux rebuild and the bot
   rows (ZE Jurassic with humans out now counted, classic dust2 first). ZE keeps its beta label (moon, Army Escape).
+  Pending on ze-grad-c10 (NOT merged until the ZE agent confirms its numbers, ~2.5 h, incl. a classic dust2 pairs check):
+  704e139e (unstack skips ZE pass-through pairs), 3bc12458 (ZE water below a hatch counts as a way), b6dce7d4 (LsTeamPlayMode:
+  pairs + hostage holds/rushes classic-only; ZE was read as hostage rounds). They go in with the deathrun ZE gate fix.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
