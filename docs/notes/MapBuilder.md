@@ -221,3 +221,11 @@ ls_lab.map, README.md has the layout); ships as plugins/game/maps/ls_lab.bsp/.na
   creatures honour one. Not changed.
 - Bench: ~/lssim (lsrun.sh with MAP / ARM / ROSTER, gm_lsmeasure logs each creature's type and movetype now,
   labship.py, ladder.py); the server copy is removed after each round.
+
+### 2026-12-12 — ls_lab v1 handed over for the user's hand edit
+Known v1 items, left as they are (the coordinator's call; also in maps-src/ls_lab/README.md and NEEDS-A-PERSON.md):
+- the upper-floor share of defender shots, 9-12 % (aim 20 %);
+- the 12-bot spread: none of 3 to wave 10, against 2 of 3 with 8 bots;
+- the ladder-head drop: creatures that came in through G5 / G6 drop into the atrium through the gap in the gallery's
+  east railing. Not a gate bypass; a rail or a blocker is an option for the edit;
+- the 24-bot frame time, waiting for a quiet bench.

@@ -89,6 +89,16 @@ yards and approaches the map is about 4900 x 3700.
 - 32 CT spawns: 14 on the atrium floor, 10 on the gallery, 8 in the control room. 32 T spawns (only when Last Stand
   runs without creatures): 16 in the truck yard, 16 in the cell corridor.
 
+## Known v1 items (left for the hand edit)
+
+From the bench sims (Last Stand, Normal, waves 1-10; docs/notes/MapBuilder.md has the numbers):
+- **8 bots** reach wave 10 in 2 of 3 runs. **12 bots**: none of 3 (8, 8, 3); waves grow with the defenders.
+- **Upper-floor shots** are 9-12 % of the defenders' (the aim was 20 %). Bots seldom stand at their gallery spots:
+  their own fighting takes them off a hold, and 2-3 are usually outside repairing G5 and G6.
+- **The ladder-head gap** in the gallery's east railing: creatures that came up through G5 / G6 (or the stairs) drop
+  through it, 192 down, into the atrium. Not a way past a gate; a rail or a blocker in the gap stops it if you want.
+- **24-bot frame time** isn't measured yet (the shared bench was busy; it needs a quiet one).
+
 ## Hand-edited source
 
 The user hand-edits v1 in the Loner-Strike map editor (Import `ls_lab.map`, then save the editor's own `.lsmap`;
