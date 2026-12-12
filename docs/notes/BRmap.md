@@ -740,7 +740,9 @@ stuck spots (20 s+ in 64 u, not under fire) by place (ship, cranes, water).
   min; with the uniform-edge nav (sim6-8, 18 games): mean 187 s, median 177 s, spread 66-300 s, armed 12-18 of 20.
   6 floor guns thinned (54 -> 48; br_valley has 41): armed at the fight start 10-14 of 20, but games stayed short
   (sim9: mean 184 s, 12.3 dead by 60 s, first kill 4 s). So br_port runs ~20 % shorter than br_valley on this
-  harness, and guns aren't the cause: bots meet sooner (denser town, first kill 4 s vs 8 s). Zone left as it was. So br_port is in line with br_valley; the 5-9 min target predates the
+  harness, and guns aren't the cause: bots meet sooner (denser town, first kill 4 s vs 8 s). Zone left as it was.
+- **Known item for v1: short games.** The 5-9 min target is stale with this brain: br_valley runs about 4 min on the
+  same harness, br_port about 3. Noted in maps-src/br_port/README.md (Known items). So br_port is in line with br_valley; the 5-9 min target predates the
   current brain (bots arm and fight at once) and is stale. No floor guns thinned.
 - **Water ledges** (1cc306bdf): a ledge 16 over the water along the quays, the canal, both sides of the mole and the
   arm, and the ship's seaward side; each stretch ends in three steps up (the ship's run up to the deck at the pilot

@@ -50,7 +50,7 @@ hills on the west and north, the open sea on the south and east, a clip wall at 
   companionway stair goes down into the third hold. The holds, the engine room and the strongroom (tier 5, two
   doors off the engine room) are one space below with doorways in the bulkheads. The deck house aft has three decks
   (stairs inside), the bridge on top (tier 4) and the flying bridge (480, a sniper rifle, a ladder down the back).
-  Two pilot ladders come up the seaward side out of the water.
+  Three gaps in the bulwark on the seaward side, each at the top of a flight up from the water ledge.
 - **The container yard (south-west).** Rows of containers 1-3 high (96 each) touching end to end; a ladder up every
   one that stands higher than the one before it; you drop off the 2-high tops (192), the 3-high ones have their
   ladder and a drop onto the next.
@@ -63,8 +63,10 @@ hills on the west and north, the open sea on the south and east, a clip wall at 
   pier and a stone footbridge across it, and the walk round its head.
 - **The fishing harbor (south-east):** a basin with two jetties (a boat by each), the fish market's open hall, a net
   shed; the **breakwater** down the basin's east side and an arm west at its end with a beacon on the tip.
-- Ladders out of the water about every 576 along every quay wall, on the jetties' ends, the mole and the ship
-  (`navgen.py --check` walks the sea floor, so a swimmer who can't reach a ladder is a trap).
+- Ways out of the water: a ledge 16 over the surface along the quay walls, the canal, both sides of the breakwater
+  and the ship's seaward side (the engine's water jump lifts a swimmer onto it), each stretch ending in three steps up;
+  nine flights of harbor steps from the sea floor; ladders where no ledge fits (jetty ends, between canal crossings).
+  `navgen.py --check` walks the sea floor, so a swimmer with no way out is a trap.
 
 **The lower town (z 48).** The market square (stalls under awnings, a fountain), the harbor office (three floors and
 a roof), houses round it (the market's south side open to the port), the customs house (two floors; the vault below), an inn and a house on the east side; the
@@ -109,6 +111,16 @@ and br_valley's six-stage shrinker.
 
 Stair steps are shown and solid to bullets but not to movement (`zhlt_noclip`), with one CLIP ramp over each
 flight; props, railings and the ship's fittings are func_detail; faces under the ground are NULL.
-v1 (Final, PC): no leak, no warnings, clipnodes 64.2 %, AllocBlock 67.2 % (43/64), worldleaves 51.9 %; nav 3231 areas,
+v1 (Final, PC): no leak, no warnings, clipnodes 62.9 %, AllocBlock 68.8 % (44/64), worldleaves 54.4 %; nav 4746 areas
+(navgen keeps each area's edges linking the same way all along, so bots don't head for a wall beside a ramp),
 `navgen.py --check` all pass (0 traps with the water, every pocket and place below 2+ ways out); sightlines 13.4 % of
-pairs 1.5-3k apart (4.4 % over 3k). Details in docs/notes/BRmap.md.
+pairs 1.5-3k apart (4.4 % over 3k); the editor's Checks pass. Details in docs/notes/BRmap.md.
+
+## Known items
+
+- **Short games.** Bench sims (20 bots, brain on): fighting lasts about 3 min on average (spread 1-5 min); br_valley
+  on the same setup runs about 4 min. The old 5-9 min target is stale with this brain, which arms and fights at once.
+  br_port runs a little shorter still (bots meet sooner in the denser town; thinning floor guns didn't change it);
+  the zone is br_valley's six stages, left as it is.
+- Swimmers: in the sims about 9 of 10 bots that end up in the water are out within 20 s (median 3 s); the rest
+  mostly die in fights there.
