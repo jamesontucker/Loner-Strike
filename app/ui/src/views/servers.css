@@ -4,3 +4,5 @@
    part stays whole (nowrap, its " ·" after it), and may start a new line after its separator, so
    a narrow window (a phone) wraps it instead of pushing the page wider. */
 .server-top p.muted > span::after { content: "\200b"; white-space: normal; }
+/* the page's update notice sits as close over its header as the app-wide Files bar did */
+.stack > .server-notice + * { margin-top: 0; }

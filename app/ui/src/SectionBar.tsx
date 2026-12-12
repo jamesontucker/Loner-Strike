@@ -1,7 +1,9 @@
 // The bar over a server's page (and your own game's): its sections across the top, the open
-// section's tabs below. The sections are a row of buttons (one is current); the tabs are a
-// tablist. On a phone the sections scroll sideways, with faded edges where more are, and the
-// tabs wrap under them. ← → move between the sections or tabs that have focus.
+// section's one-line purpose under them, then its tabs. A section button shows only what needs
+// a look (the yellow count); how many tabs it has is the tab row itself. The sections are a row
+// of buttons (one is current); the tabs are a tablist. On a phone the sections scroll sideways,
+// with faded edges where more are, and the tabs wrap under them. ← → move between the sections
+// or tabs that have focus.
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
@@ -61,15 +63,16 @@ export function SectionBar({ label, sections, section, tab, onSection, onTab }: 
               onClick={() => onSection(s.id)}
             >
               <span className="sec-name">{s.label}</span>
-              {!s.links && s.tabs.length > 1 && <span className="sec-count" aria-hidden="true">{s.tabs.length}</span>}
               {n > 0 && <span className="attn" title={s.tabs.filter((t) => t.attn?.n).map((t) => t.attn!.why).join(" · ")}>{n}</span>}
             </button>
           );
         })}
       </div>
+      {/* what the open section holds (also each button's tooltip, for the others) */}
+      {open?.why && <p className="sec-why muted" id="sec-why">{open.why}</p>}
       {/* (a section with one tab: the section is the page, no row under it) */}
       {open && !open.links && open.tabs.length > 1 && (
-        <div className="sec-tabs chips" id="sec-tabs" role="tablist" aria-label={open.label} onKeyDown={(e) => arrows(e, '[role="tab"]')}>
+        <div className="sec-tabs chips" id="sec-tabs" role="tablist" aria-label={open.label} aria-describedby={open.why ? "sec-why" : undefined} onKeyDown={(e) => arrows(e, '[role="tab"]')}>
           {open.tabs.map((t) => (
             <button
               key={t.id}
