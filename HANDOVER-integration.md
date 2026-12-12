@@ -199,6 +199,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   only the jump; only HNS holds). hns_floppytown in band with it (seekers 46%, the HNS agent). Plugins 36/37, install-built 146
   (100/46/0), tsc 0. The mode-book run (ordmb.cmd) lays this cut's amxx120 over zz-upd, so its HNS run has it. Coming: a
   mode-book or setting change to lift hns_2k12's seekers (11% now).
+  **hns2k12-120 8921169dc merged clean as 16dc4a4db** (2k12 seekers 11% -> 35% +- 6, floppytown 48-51%, falls <= 0.07: South
+  sweep's climber stops; a seekers' plan's climb= 0-100 read by hidenseek.sma, hns_bot_plan_climb_chase wins when not -1; the book
+  sets climb=40; format.rs range check; modebooks test). Its agent ran no cargo: here (gtac.cmd, target-gn) tools::tactics 13 passed
+  incl. every_mode_book_is_a_good_tactics_file_for_its_mode, every_era_book..., the six format tests; mcp:: 73 passed; MCP route
+  coverage passes. Install-built plugins 146 (100/46/0; hidenseek only its two known redefinitions).
   - Found on the way: **zz-upd's hidenseek.amxx was from 12-08**: every HNS run in this cut (regc10, c10rep) used it, not
     modeplans' plugin. The gate amxxlf2.ps1 compiles plugins\ + gungame + gm_simrec only, never mods\hns (the app builds mod
     plugins on the player's machine). Now F:\ls-dev\c10\amxxmods.ps1 compiles mods\**\scripting\*.sma into F:\ls-dev\amxx120m:
