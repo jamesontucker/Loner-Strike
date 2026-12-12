@@ -6,6 +6,7 @@
   "bots": "Bots",
   "botsPlaying": "Bots are playing",
   "botsDontKnowYet": " (bots don't know it yet)",
+  "noNavBadge": "No bot nav: bots don't know it yet",
   "botsForMinYouCan_one": "{{phase}} · {{count}} bot for {{minutes}} min, {{server}}. You can leave this page; it carries on.",
   "botsForMinYouCan_other": "{{phase}} · {{count}} bots for {{minutes}} min, {{server}}. You can leave this page; it carries on.",
   "botsMin_one": "{{mode}} · {{count}} bot · {{minutes}} min · {{when}}",

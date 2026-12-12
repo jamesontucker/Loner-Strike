@@ -3,13 +3,14 @@
 // where bots went, fought, died and never went, then rounds, sides and the numbers.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNav } from "../../../store";
 import { useTools } from "../../../stores/tools";
 import type { MapInfo } from "../../../types";
 import { BusyButton, Info, LoadError, Segmented, Skeleton, SteamProgress, useToast } from "../../../ui";
 import { Empty, Loading, Row, Rows } from "../common";
-import { matches, searchWords } from "../common/search";
+import { MapCombo } from "../common/MapCombo";
+import { navBadges } from "./mapBadges";
 import type { ToolProps } from "../registry";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs } from "../common/shell";
@@ -152,7 +153,6 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
   const toast = useToast();
   const [map, setMap] = useState<string>(() => (useTools.getState().arg?.startsWith("report:") ? null : useTools.getState().arg) || picks.map || useTools.getState().map || "");
   useReportAddress("health", map ? `health:${map}` : null);
-  const [filter, setFilter] = useState("");
   const [mode, setMode] = useState<string | null>(() => (map === picks.map ? picks.mode : null));
   const [minutes, setMinutes] = useState(picks.minutes);
   const [bots, setBots] = useState(picks.bots);
@@ -170,12 +170,6 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
     Object.assign(picks, { map, mode, minutes, bots, server });
   }, [map, mode, minutes, bots, server]);
 
-  const list = useMemo(() => {
-    const w = searchWords(filter);
-    return maps
-      .filter((m) => !m.hidden && matches(w, m.name, m.title))
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [maps, filter]);
 
   const opts = useQuery({ queryKey: ["tools", "health", "options", map], queryFn: () => healthOptions(map), enabled: !!map });
   const o = opts.data && !opts.data.error ? opts.data : null;
@@ -208,18 +202,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
       </p>
       <Rows>
         <Row name={tx("map")} wide>
-          <input className="search" type="search" placeholder={tx("findMap")} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={tx("findMap")} />
-          <select value={map} onChange={(e) => setMap(e.target.value)} aria-label={tx("map")}>
-              <option value="" disabled>
-                {tx("chooseMap")}
-              </option>
-              {list.map((m) => (
-                <option key={m.name} value={m.name}>
-                  {m.name}
-                  {m.nav ? "" : tx("botsDontKnowYet")}
-                </option>
-              ))}
-          </select>
+          <MapCombo tool="health" maps={maps} value={map} onPick={setMap} label={tx("map")} placeholder={tx("chooseMap")} badges={navBadges} />
         </Row>
         {map && opts.isPending && <Loading className="health-wait" text={tx("readingMap")} />}
         {map && (opts.isError || opts.data?.error) && <LoadError text={opts.data?.error ?? tx("couldntReadMapsDetails")} onRetry={() => opts.refetch()} />}
