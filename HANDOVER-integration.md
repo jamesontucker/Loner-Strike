@@ -500,7 +500,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   scoutz, classic no regression; HNS no regression; mode books used (HNS floppytown 2/2, BR squads 2/2).
 - **Quit (crashfix):** Windows and Linux 3/3 clean exits on the final brain (a dedicated server can't reproduce the hl.exe crash).
 - **Old saves / settings** load (c9 careers, overlay, prefs, phone). **Linux** app-made server starts and stays up; put-back proven.
-- **Installer ready:** inst-c10 exe 2F1F5AC21B49, brain-cut10h 818497F11600 (Linux cs.so 95d52a11bfb9), ls-voice 71DE3DFBCE66;
+- pickers-120 e15774964 (Bot style panel fits short windows, opens upward when roomier, no skill bars, BOT_STYLE_GROUP) merged
+  clean as e6660b91f: tsc 0; play-page, play-maps, nav-hubs, play-pickers 72 passed / 0 failed / 16 skipped (pw.c10pk, port 5253);
+  inst-c10 rebuilt UI-only (inst21: UIEND 0, RESOK, INST21END 0).
+- **Installer ready:** inst-c10 exe **95997071944B** (12-12 12:12; was 2F1F5AC21B49), brain-cut10h 818497F11600 (Linux cs.so 95d52a11bfb9), ls-voice 71DE3DFBCE66;
   install-c10.ps1 -Check ready; rollback-c10.ps1 -> c9. **NOT installed: waits for the coordinator's go.**
 - Open for the owners: the c10 brain release still needs the foundation.rs pin bump (user's OK); two PROVEN lists (Career / Quick
   play) could be one; ZE stays beta (moon, Army Escape).
