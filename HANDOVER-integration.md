@@ -280,6 +280,13 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   build check: brain-cut10d.dll **B8763B43BD7E** (rgn10d.cmd; not yet the c10 brain: the deathrun agent's ZE gate fix comes
   first, then rebuild Windows + Linux and rerun the bot rows, ZE Jurassic and classic dust2 first). The playbook agent proves
   doctrine on/off across classic, CSDM, gungame and match on dust2. Order AI: 3e8fd6066 + 4c8c204dc already in; BIG unfilled.
+- **ZE fixes (coordinator 12-12):** brain **ze-grad-c10 e01e7cc9** (on ls-120cut9: 0994a0d8 swim up when out of air, all modes;
+  e01e7cc9 ZE fence drive, bot_ls_ze_fence 1; 4 files, 55 lines) merged clean as **ls-120cut10 0c3008ec**; ze-grad's
+  d782c45d / 1f5ecb05 / e25f7945 are not in (checked). App **ze-grad-120 a3f2c776c** (gm_ze rescue centered where the map's end
+  chain was set off; the round's end line counts humans out) merged clean as **cut10-120 cb79faec0**. Plugins 36/37, install-
+  built 146 (100/46/0), tsc 0. Windows build check **brain-cut10e.dll E1F357025D35** (rgn10e.cmd: cut10 + doctrine 8399f098 +
+  ze-grad-c10). Still to come before the c10 brain: the deathrun agent's ZE gate fix; then Windows + Linux rebuild and the bot
+  rows (ZE Jurassic with humans out now counted, classic dust2 first). ZE keeps its beta label (moon, Army Escape).
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
