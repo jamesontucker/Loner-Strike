@@ -151,3 +151,16 @@ html[data-tools-focus] .content:has(.tl-actionbar) { padding-bottom: 0; }
 .tl-mb-nopic-name { font: 400 19px/1.05 var(--stencil); color: var(--bone-faint); word-break: break-word; max-width: 100%; }
 .tl-mb-thumb.small .tl-mb-nopic { padding: 2px; }
 .tl-mb-thumb.small .tl-mb-nopic-kind { font-size: 10px; padding: 1px 4px; }
+
+/* ---- one map picker in a form row (MapCombo.tsx): type to narrow, the list under the box ---- */
+.tl-mc { position: relative; flex: 1 1 260px; min-width: 0; max-width: 460px; }
+.tl-row-control.wide > .tl-mc { flex: 1 1 260px; }
+.tl-mc-box.search { width: 100%; max-width: none; }
+.tl-mc-list { position: absolute; z-index: 40; top: calc(100% + 2px); left: 0; right: 0; min-width: min(340px, 86vw); max-height: min(340px, 48vh); overflow: auto; margin: 0; padding: 4px; list-style: none; background: var(--panel); box-shadow: var(--raised), 0 10px 24px rgb(0 0 0 / .35); border-radius: 2px; }
+.tl-mc-group { padding: 8px 8px 3px; font: 700 11px/1.2 var(--text); text-transform: uppercase; letter-spacing: .06em; color: var(--bone-faint); }
+.tl-mc-opt { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; padding: 6px 8px; border-radius: 2px; color: var(--bone); cursor: pointer; }
+.tl-mc-opt.on { background: var(--panel-2); color: var(--signal); }
+.tl-mc-opt.picked .tl-mc-name::before { content: "✓ "; color: var(--signal); }
+.tl-mc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.tl-mc-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-inline-start: auto; }
+.tl-mc-none { padding: 8px; font-size: 14px; }

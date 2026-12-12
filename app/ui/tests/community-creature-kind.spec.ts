@@ -1,4 +1,4 @@
-// Community's creature kind (CP-kind): Share… in Creature Studio opens the creature's Publish page
+// Community's creature kind (CP-kind): Share… (Creature Studio's More) opens the creature's Publish page
 // (checks, details, a picture of it, Make the package, then the upload steps); a creature card
 // says Get, installs it and offers Remix; an installed type in Creature Studio offers Remix….
 // The app's answers are routed here (no GameBanana, no game).
@@ -60,7 +60,9 @@ test("Creature Studio: Share… packs a type with its picture, then the upload s
   await page.route("**/api/tools/assets/**", (r) => r.fulfill({ status: 404, body: "" }));
   await page.goto("/tools-dev.html?open=creatures");
   await page.getByRole("listbox", { name: "Creature types" }).getByRole("option", { name: /qa_runner/ }).click();
-  await page.getByRole("button", { name: "Share…" }).click();
+  // (Share… is in the save bar's More, as in Weapon Studio)
+  await page.locator(".tl-actionbar").getByRole("button", { name: /More/ }).click();
+  await page.getByRole("menuitem", { name: /^Share…/ }).click();
   const pub = page.getByTestId("cm-pub-creature");
   await expect(pub).toContainText("qa_runner (with its model)", { timeout: 30_000 });
   await expect(pub).toContainText("Shared under your GameBanana account");
@@ -134,5 +136,6 @@ test("Creature Studio: an installed type offers Remix…, and the copy opens", a
   await expect(page.locator(".toast", { hasText: "Made crawler" })).toBeVisible();
   await expect(page.getByRole("listbox", { name: "Creature types" }).getByRole("option", { name: /crawler/, selected: true })).toBeVisible();
   // your own types can be shared; the installed one can't
-  await expect(page.getByRole("button", { name: "Share…" })).toBeVisible();
+  await page.locator(".tl-actionbar").getByRole("button", { name: /More/ }).click();
+  await expect(page.getByRole("menuitem", { name: /^Share…/ })).toBeEnabled();
 });

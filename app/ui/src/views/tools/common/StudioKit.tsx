@@ -94,7 +94,17 @@ export const AddToModes = ({ on, busy, className = "btn", onClick }: { on: boole
 export const ModesLine = ({ on, how }: { on: boolean; how: string }) => <p className={`sk-how${on ? "" : " off"}`}>{on ? how : tx("kit.offLine")}</p>;
 
 /** The title's second row: what to know, and what's done to the open one itself (the save bar is for all of them). */
-export function ItemRow({ name, full, busy, onDuplicate, onRemove, children }: { name: string; /** there can't be more of them */ full?: boolean; busy: boolean; /** none: not yours to change */ onDuplicate?: () => void; onRemove?: () => void; children?: ReactNode }) {
+export function ItemRow({ name, full, busy, onDuplicate, onRemove, removeAs, children }: {
+  name: string;
+  /** there can't be more of them */ full?: boolean;
+  busy: boolean;
+  /** none: not yours to change */ onDuplicate?: () => void;
+  onRemove?: () => void;
+  /** Remove's button as something else (Creature Studio's built-in types: "Put back", off while unchanged) */
+  removeAs?: { label: string; danger?: boolean; disabled?: boolean; title?: string };
+  children?: ReactNode;
+}) {
+  const removeLabel = removeAs?.label ?? tr("classes:removeOne", { name });
   return (
     <div className="sk-item">
       {children}
@@ -103,8 +113,8 @@ export function ItemRow({ name, full, busy, onDuplicate, onRemove, children }: {
           <button type="button" className="btn small" aria-label={tr("classes:duplicateOne", { name })} title={tr("classes:duplicateOne", { name })} disabled={busy || full} onClick={onDuplicate}>
             {tr("weapons:duplicate")}
           </button>
-          <button type="button" className="btn small danger" title={tr("classes:removeOne", { name })} disabled={busy} onClick={onRemove}>
-            {tr("classes:removeOne", { name })}
+          <button type="button" className={`btn small${removeAs?.danger === false ? "" : " danger"}`} title={removeAs?.title ?? removeLabel} disabled={busy || !!removeAs?.disabled} onClick={onRemove}>
+            {removeLabel}
           </button>
         </span>
       )}

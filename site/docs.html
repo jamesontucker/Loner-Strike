@@ -1686,7 +1686,7 @@ public on_spawn(id)
   </figure>
   <h2 id="creature-types">Creature types</h2>
   <ol>
-    <li>Pick one of the eight built in (zombie, runner, brute, spitter, hound, turret, boss, headcrab), or <b>New from a template…</b> or <b>Duplicate</b>.</li>
+    <li>Pick one of the eight built in (zombie, runner, brute, spitter, hound, turret, boss, headcrab), or <b>New type…</b> at the top of the list (start from one of the game's types or a blank creature), or <b>Duplicate</b> beside a type's name.</li>
     <li>Change <b>Look</b> (model, size, tint, blood), <b>Health and speed</b>, <b>Senses</b>, <b>Attack</b> (melee or ranged, damage, rate), <b>Behavior</b>, <b>Sounds</b> and <b>Rewards</b>. The preview plays its animations.</li>
     <li><b>Save and apply to game</b>. With the game running, <b>Spawn one in front of me</b> tries it.</li>
   </ol>
@@ -1698,7 +1698,7 @@ public on_spawn(id)
   <h2 id="creatures-how">How creatures work</h2>
   <ul>
     <li><b>What it edits.</b> The Studio changes <code>creatures.ini</code> and <code>waves.ini</code> in the game picked at the top: your Counter-Strike 1.6 or Condition Zero, or a server on this computer. Servers on another computer can't be edited from here.</li>
-    <li><b>When changes apply.</b> After <b>Apply to game</b> (the running map reads your types again) or the next map change. New models and sounds load with the next map.</li>
+    <li><b>When changes apply.</b> Saved changes count from the next map change; <b>Test in Play</b> applies them to the running map right away. New models and sounds load with the next map.</li>
     <li><b>Waves.</b> The Waves tab starts from Last Stand's own lineup. Saving makes this game's Last Stand use your list. <b>Reset to Last Stand's own</b> removes your list, and the mode goes back to its own.</li>
     <li><b>Who gets them.</b> Only games you host from this computer use your creatures. Nothing is sent to other players or to servers elsewhere.</li>
     <li><b>Sharing.</b> A map, mode or prefab you publish carries the custom creatures it uses (and their custom models and sounds); Publish lists them ("Includes: crawler (with its model)"). They're named for your GameBanana account, so they never clash with anyone else's, and people see them as "crawler by you". In Creature Studio, <b>Share…</b> publishes one type on its own; <b>Remix…</b> on someone's type makes your own copy that credits them.</li>

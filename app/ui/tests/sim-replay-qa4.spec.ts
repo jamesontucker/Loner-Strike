@@ -42,7 +42,9 @@ async function mockSim(page: Page) {
 test("the simulator keeps its picks after Stop and after leaving", async ({ page }) => {
   const state = await mockSim(page);
   await page.goto("/tools-dev.html?open=health");
-  await page.getByLabel("Map", { exact: true }).selectOption("de_nuke");
+  // (one map picker: type, Enter picks the first match)
+  await page.getByRole("combobox", { name: "Map" }).fill("de_nuke");
+  await page.getByRole("combobox", { name: "Map" }).press("Enter");
   await page.getByLabel("Game mode").selectOption("dm");
   await page.getByRole("radio", { name: "2 min" }).or(page.locator(".seg button", { hasText: "2 min" })).first().click();
   await page.getByRole("radio", { name: "6", exact: true }).or(page.locator(".seg button", { hasText: /^6$/ })).first().click();
@@ -100,7 +102,9 @@ test("Run the simulation looks disabled until a map is picked", async ({ page })
   const look = () => run.evaluate((b) => { const c = getComputedStyle(b); return `${c.backgroundColor} ${c.backgroundImage} ${c.borderStyle}`; });
   const off = await look();
   expect(off).toContain("dashed");
-  await page.getByLabel("Map", { exact: true }).selectOption("de_dust2");
+  // (one map picker: type, Enter picks the first match)
+  await page.getByRole("combobox", { name: "Map" }).fill("de_dust2");
+  await page.getByRole("combobox", { name: "Map" }).press("Enter");
   await expect(run).toBeEnabled();
   expect(await look()).not.toContain("dashed");
 });

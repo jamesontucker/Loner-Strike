@@ -68,10 +68,7 @@
 .ws-offers th { font-weight: 600; font-size: 0.85em; color: var(--bone-dim); }
 .ws-offers .cs-numbox { width: 78px; }
 
-/* the tabs and the one line about what's being edited, side by side */
-.cs-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
-.cs-head-row .cs-target { margin: 0; flex: 1 1 420px; max-width: none; }
-@media (max-width: 760px) { .cs-head-row .cs-target { flex-basis: 100%; } }
+/* (.cs-head-row, the tabs and the one line beside them, is in creatures.css: all three studios) */
 
 /* the visualizer (WeaponCharts.tsx): hit areas wear the validated categorical palette (blue,
    orange, aqua, yellow), each at least 3:1 on the chart surface #3e4637, with a direct label on every

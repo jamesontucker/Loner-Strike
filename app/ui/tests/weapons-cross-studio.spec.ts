@@ -230,7 +230,8 @@ test("Mode balance: a weapon test pits a custom weapon against stock ones and re
     return json(r, { ok: true, id: "2" });
   });
   await page.goto("/tools-dev.html?open=balance");
-  await page.getByRole("combobox", { name: "Map" }).selectOption("de_dust2");
+  await page.getByRole("combobox", { name: "Map" }).fill("de_dust2");
+  await page.getByRole("combobox", { name: "Map" }).press("Enter");
   await expect(page.getByTestId("bal-mode")).toHaveValue("csdm");
   await page.getByTestId("bal-weapon").selectOption("plasma");
   // no rounds in Deathmatch: the weapon test moves to Classic, and Deathmatch is grayed out

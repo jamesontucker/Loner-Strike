@@ -20,6 +20,7 @@ import { useLeaveFor, useToolCrumbs, useToolSteps } from "../common/shell";
 import { applyLive, checkTypes, creatureStatus, LOOKS, liveStatus, lookModel, saveTypes, spawnOne, usedBy, type TypeUser, type Checked, type Creature, type Placed, type Problem, type Status, type TypeRow } from "./creaturesApi";
 import { SendToServers } from "./SendToServers";
 import { ExportSheet } from "../common/ExportSheet";
+import { ItemRow, NewSheet, type StarterGroup } from "../common/StudioKit";
 import { TypeForm } from "./TypeForm";
 import { WavesTab } from "./WavesTab";
 import { CATEGORY_WORDS, KIND_WORDS, TEMPLATE_WORDS, typeSummary } from "./words";
@@ -71,6 +72,8 @@ export default function Creatures() {
   const [placedId, setPlacedId] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [exporting, setExporting] = useState(false);
+  /** the "Start from…" sheet (New type…) */
+  const [making, setMaking] = useState(false);
   /** an installed (community) type shown instead, read only (its name) */
   const [instName, setInstName] = useState<string | null>(null);
   /** the preview as tier 1, 2, 3 or enraged */
@@ -174,10 +177,11 @@ export default function Creatures() {
     while (types.some((x) => x.name === `${stem}_${n}`)) n++;
     return `${stem}_${n}`;
   };
-  const addFrom = async (template: string) => {
+  /** a new type as a copy of `template` (blank: the plain zombie under a name of its own) */
+  const addFrom = async (template: string, blank = false) => {
     const from = types.find((x) => x.name === template) ?? st.templates.find((x) => x.name === template);
     if (!from) return;
-    const suggested = uniqueName(`my_${template}`);
+    const suggested = uniqueName(blank ? "my_creature" : `my_${template}`);
     const cleanName = (typed: string) =>
       (typed.trim() || suggested)
         .toLowerCase()
@@ -196,12 +200,27 @@ export default function Creatures() {
     if (!clean || types.some((x) => x.name === clean)) return;
     if (typed.trim() && clean !== typed.trim()) toast(tx("namedSmallLettersDigits", { clean }));
     // copies are numbered, so the list doesn't hold look-alikes
-    const shownBase = (from.display || from.name).replace(/ \(copy( \d+)?\)$/, "");
-    let display = tx("copy", { shownBase });
-    for (let n = 2; types.some((x) => x.display === display); n++) display = tx("copyAlt", { shownBase, n });
+    const shownBase = blank ? tx("blankName") : (from.display || from.name).replace(/ \(copy( \d+)?\)$/, "");
+    let display = blank ? shownBase : tx("copy", { shownBase });
+    for (let n = 2; types.some((x) => x.display === display); n++) display = blank ? `${shownBase} ${n}` : tx("copyAlt", { shownBase, n });
     const c: Creature = { ...clone(plain(from)), name: clean, display, base: isBuiltin(from.name) ? from.name : from.base };
     setTypes([...types, c]);
     setSel(types.length);
+  };
+  // "New type…": the game's types to start from, as cards (the same sheet as Weapon and Class Studio)
+  const starters: StarterGroup[] = [{
+    cards: st.templates
+      .map((x) => {
+        // ("Runner: fast, fragile, hunts": the name is the card's title already)
+        const words = (TEMPLATE_WORDS()[x.name] ?? "").replace(/^[^:：]{1,24}[:：]\s*/, "");
+        return { id: x.name, title: x.display || x.name, text: words.charAt(0).toLocaleUpperCase() + words.slice(1) };
+      })
+      .concat(st.templates.length ? [{ id: "\u0000blank", title: tx("blank"), text: tx("blankNote") }] : []),
+  }];
+  const pickStarter = (id: string) => {
+    setMaking(false);
+    if (id === "\u0000blank") void addFrom(st.templates.find((x) => x.name === "zombie")?.name ?? st.templates[0].name, true);
+    else void addFrom(id);
   };
   // CP-kind: an installed type copied into your own (credited), then opened
   const remixInstalled = (name: string) =>
@@ -337,37 +356,25 @@ export default function Creatures() {
           if (Array.isArray(d.types) && d.types.length) setTypes(clone(d.types));
         }}
       />
-      <div className="tl-head">
+      {/* what it edits, in one line beside the tabs (like Weapon and Class Studio); the rest is in How it works */}
+      <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="types waves" labels={[tx("partTypes"), tx("partWaves")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <p className="cs-target" role="note">
+          <Trans t={tx} k={st.server ? "targetServer" : "targetHost"} vars={{ game: st.game }} components={{ b: <strong /> }} />{" "}
+          <a href={`${DOCS_URL}#creatures-how`} target="_blank" rel="noreferrer">
+            {tx("works")}
+          </a>
+        </p>
       </div>
-      <p className="cs-target" role="note">
-        {st.server ? (
-          <Trans t={tx} k="editingCreaturesServer" vars={{ game: st.game }} components={{ b: <strong /> }} />
-        ) : (
-          <Trans t={tx} k="editingCreaturesHost" vars={{ game: st.game }} components={{ b: <strong /> }} />
-        )}{" "}
-        {tx("changesCountAfterApply")}{" "}
-        <a href={`${DOCS_URL}#creatures-how`} target="_blank" rel="noreferrer">
-          {tx("works")}
-        </a>
-      </p>
-
-      <p className="cs-npc-hint muted">
-        <Trans
-          t={tx}
-          k="npcHint"
-          components={{
-            editor: <button type="button" className="link inline" onClick={() => void leaveFor("editor")} />,
-            studio: <button type="button" className="link inline" onClick={() => void leaveFor("studio")} />,
-          }}
-        />
-      </p>
 
       {tab === "waves" && <WavesTab game={st.game} />}
 
       {tab === "types" && (
         <div className="cs-grid">
           <aside className="panel cs-list" aria-label={tx("creatureTypes")}>
+            <button type="button" className="btn cs-new" aria-haspopup="dialog" onClick={() => setMaking(true)}>
+              {tx("newType")}
+            </button>
             <input className="search" type="search" placeholder={tx("searchTypes")} aria-label={tx("searchCreatureTypes")} value={q} onChange={(e) => setQ(e.target.value)} />
             <ul role="listbox" aria-label={tx("creatureTypes")} onKeyDown={listKeys}>
               {filtered.map(({ x, i }) => {
@@ -389,53 +396,22 @@ export default function Creatures() {
               })}
               {filtered.length === 0 && <li className="muted cs-none">{tx("noTypeMatches")}</li>}
             </ul>
-            <select className="cs-new" value="" aria-label={tx("newTemplate")} onChange={(e) => void addFrom(e.target.value)}>
-              <option value="">{tx("newTemplateAlt")}</option>
-              {st.templates.map((x) => (
-                <option key={x.name} value={x.name}>
-                  {TEMPLATE_WORDS()[x.name] ?? x.display}
-                </option>
-              ))}
-            </select>
-            <div className="cs-list-actions">
-              <button type="button" className="btn small" disabled={!t} onClick={() => t && void addFrom(t.name)}>
-                {tx("duplicate")}
-              </button>
-              <button type="button" className={`btn small${t && !isBuiltin(t.name) ? " danger" : ""}`} disabled={!t || (isBuiltin(t.name) && !changedFromShipped(t) && !rowOf(t.name)?.inFile)} title={t && isBuiltin(t.name) && !changedFromShipped(t) && !rowOf(t.name)?.inFile ? tx("cameAppNothingPut") : undefined} onClick={remove}>
-                {t && isBuiltin(t.name) ? tx("putBack") : tx("remove")}
-              </button>
-              {t && !isBuiltin(t.name) && !st.server && (
-                <button
-                  type="button"
-                  className="btn small"
-                  disabled={dirty || !savedNames.includes(t.name)}
-                  title={dirty || !savedNames.includes(t.name) ? tx("saveFirstNote") : tx("shareCommunityPackedUnder")}
-                  onClick={() => useNav.getState().go("tools", `community:publish:creature:${t.name}`)}
-                >
-                  {tx("share")}
-                </button>
-              )}
-              {!st.server && (
-                <button
-                  type="button"
-                  className="btn small"
-                  disabled={dirty || !ownNames.length}
-                  title={dirty ? tx("saveFirst") : !ownNames.length ? tx("makeTypeOwnFirst") : tx("putTypesServersModels")}
-                  onClick={() => setSending(true)}
-                >
-                  {tx("sendServers")}
-                </button>
-              )}
-              {t && !st.server && (
-                <button type="button" className="btn small" disabled={dirty || (!isBuiltin(t.name) && !savedNames.includes(t.name))} title={dirty ? tx("saveFirst") : tr("toolsCommon:export.menuNote")} onClick={() => setExporting(true)}>
-                  {tr("toolsCommon:export.menu")}
-                </button>
-              )}
-            </div>
             {sending && <SendToServers own={ownNames} start={t?.name} onClose={() => setSending(false)} />}
+            {making && <NewSheet title={tr("weapons:newFrom")} groups={starters} onPick={pickStarter} onClose={() => setMaking(false)} />}
             {exporting && t && <ExportSheet kind="creature" name={t.name} onClose={() => setExporting(false)} />}
             <p className="cs-note">
               {tx("typesOfMax", { count: types.length, max: st.limits.maxTypes })} <Info text={tx("gameAlwaysBuiltTypes", { builtinNamesCount: builtinNames.length, maxTypes: st.limits.maxTypes })} />
+            </p>
+            {/* (someone after a character to talk to is in the wrong studio: where to go instead) */}
+            <p className="cs-npc-hint cs-note">
+              <Trans
+                t={tx}
+                k="npcHint"
+                components={{
+                  editor: <button type="button" className="link inline" onClick={() => void leaveFor("editor")} />,
+                  studio: <button type="button" className="link inline" onClick={() => void leaveFor("studio")} />,
+                }}
+              />
             </p>
             {(st.installed?.length ?? 0) > 0 && (
               <div className="cs-placed cs-installed" role="group" aria-label={tx("community")}>
@@ -487,6 +463,15 @@ export default function Creatures() {
             ) : t ? (
               <>
                 <h3>{t.display || t.name}</h3>
+                <ItemRow
+                  name={t.display || t.name}
+                  busy={!!working}
+                  onDuplicate={() => void addFrom(t.name)}
+                  onRemove={() => void remove()}
+                  removeAs={isBuiltin(t.name) ? { label: tx("putBack"), danger: false, disabled: !changedFromShipped(t) && !rowOf(t.name)?.inFile, title: !changedFromShipped(t) && !rowOf(t.name)?.inFile ? tx("cameAppNothingPut") : tx("putBack") } : undefined}
+                >
+                  <ShareButton card={() => creatureCard(t, document.querySelector(".cs-side"))} />
+                </ItemRow>
                 <p className="cs-summary">{typeSummary(t)}</p>
                 <UsedBy name={t.name} />
                 <TypeForm
@@ -507,7 +492,6 @@ export default function Creatures() {
           </section>
 
           <aside className="panel cs-side" aria-label={tx("preview")}>
-            {t && !placed && !inst && <div className="row cs-share"><ShareButton card={() => creatureCard(t, document.querySelector(".cs-side"))} /></div>}
             {(placed || inst || t) && previewLook?.model ? (
               <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3dView")}</p>}>
                 {inst ? (
@@ -562,6 +546,13 @@ export default function Creatures() {
           where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
           save={{ onClick: save }}
           undo={() => reset(st)}
+          actions={[
+            { label: tx("sendServers"), hidden: st.server, disabled: dirty || !ownNames.length, title: dirty ? tx("saveFirst") : !ownNames.length ? tx("makeTypeOwnFirst") : tx("putTypesServersModels"), onClick: () => setSending(true) },
+          ]}
+          more={[
+            { label: tx("share"), hidden: !t || isBuiltin(t.name) || st.server || !!placed || !!inst, disabled: dirty || !t || !savedNames.includes(t.name), title: dirty || !t || !savedNames.includes(t.name) ? tx("saveFirstNote") : undefined, note: tx("shareCommunityPackedUnder"), onClick: () => t && useNav.getState().go("tools", `community:publish:creature:${t.name}`) },
+            { label: tr("toolsCommon:export.menu"), hidden: !t || st.server || !!placed || !!inst, disabled: dirty || !t || (!isBuiltin(t.name) && !savedNames.includes(t.name)), title: dirty ? tx("saveFirst") : undefined, note: tr("toolsCommon:export.menuNote"), onClick: () => setExporting(true) },
+          ]}
           reset={{ tool: "creatures", match: ["addons/amxmodx/configs/gamemodes/creatures.ini"] }}
         >
           {errors.length > 1 && (

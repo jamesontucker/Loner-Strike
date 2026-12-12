@@ -19,10 +19,11 @@ async function open(page: Page, problems: string[]) {
 test("Creature Studio: target line, blank numbers, keyboard list, new-type dialog", async ({ page }) => {
   const problems: string[] = [];
   await open(page, problems);
-  await expect(page.locator(".cs-target")).toContainText(/Editing creatures for .* on this computer/);
+  // what it edits: one line beside the tabs (the rest is in How it works)
+  await expect(page.locator(".cs-head-row .cs-target")).toContainText(/Your creatures for .*, on this computer\. Test in Play applies them\./);
   await expect(page.locator(".cs-target a")).toHaveAttribute("href", /#creatures-how$/);
-  // a talking character or a usable thing is made elsewhere: links to both
-  const hint = page.locator(".cs-npc-hint");
+  // a talking character or a usable thing is made elsewhere: links to both, under the types list
+  const hint = page.locator(".cs-list .cs-npc-hint");
   await expect(hint).toHaveText("Making a talking character or something to use? Place an NPC or interactable in the map editor or the Game Mode Studio.");
   await expect(hint.getByRole("button", { name: "map editor" })).toBeVisible();
   await expect(hint.getByRole("button", { name: "Game Mode Studio" })).toBeVisible();

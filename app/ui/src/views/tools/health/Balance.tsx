@@ -3,11 +3,12 @@
 // the mode leans one way ("CT wins 64% at Normal; looks CT-sided").
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTools } from "../../../stores/tools";
 import { BusyButton, LoadError, Segmented, Skeleton, SteamProgress, useToast } from "../../../ui";
 import { Empty, Loading, Row, Rows } from "../common";
-import { matches, searchWords } from "../common/search";
+import { MapCombo } from "../common/MapCombo";
+import { navBadges } from "./mapBadges";
 import type { ToolProps } from "../registry";
 import { balanceReports, healthOptions, healthProgress, startBalance, stopHealth, type BalanceReport, type Progress, type SkillResult, type WeaponTest } from "./healthApi";
 import { useCustomWeapons } from "../common/WeaponPicker";
@@ -111,7 +112,6 @@ export default function Balance({ maps }: ToolProps) {
 function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; blocked: string | null; onStarted: () => void }) {
   const toast = useToast();
   const [map, setMap] = useState<string>(() => picks.map || useTools.getState().map || "");
-  const [filter, setFilter] = useState("");
   const [mode, setMode] = useState<string | null>(picks.mode);
   const [runs, setRuns] = useState(picks.runs);
   const [minutes, setMinutes] = useState(picks.minutes);
@@ -126,10 +126,6 @@ function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; b
     Object.assign(picks, { map, mode, runs, minutes, bots, skills, weapon, against });
   }, [map, mode, runs, minutes, bots, skills, weapon, against]);
   const flip = (w: string) => setAgainst((v) => (v.includes(w) ? (v.length > 1 ? v.filter((x) => x !== w) : v) : v.length < 4 ? [...v, w] : v));
-  const list = useMemo(() => {
-    const w = searchWords(filter);
-    return maps.filter((m) => !m.hidden && matches(w, m.name, m.title)).sort((a, b) => a.name.localeCompare(b.name));
-  }, [maps, filter]);
   const opts = useQuery({ queryKey: ["tools", "health", "options", map], queryFn: () => healthOptions(map), enabled: !!map });
   const o = opts.data && !opts.data.error ? opts.data : null;
   const pickedMode = (mode && o?.modes.some((m) => m.id === mode) ? mode : null) ?? o?.mode ?? "classic";
@@ -158,18 +154,7 @@ function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; b
       <p className="muted measure">{tx("balIntro")}</p>
       <Rows>
         <Row name={tx("map")} wide>
-          <input className="search" type="search" placeholder={tx("findMap")} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={tx("findMap")} />
-          <select value={map} onChange={(e) => setMap(e.target.value)} aria-label={tx("map")}>
-            <option value="" disabled>
-              {tx("chooseMap")}
-            </option>
-            {list.map((m) => (
-              <option key={m.name} value={m.name}>
-                {m.name}
-                {m.nav ? "" : tx("botsDontKnowYet")}
-              </option>
-            ))}
-          </select>
+          <MapCombo tool="balance" maps={maps} value={map} onPick={setMap} label={tx("map")} placeholder={tx("chooseMap")} badges={navBadges} />
         </Row>
         {map && opts.isPending && <Loading className="health-wait" text={tx("readingMap")} />}
         {map && (opts.isError || opts.data?.error) && <LoadError text={opts.data?.error ?? tx("couldntReadMapsDetails")} onRetry={() => opts.refetch()} />}
