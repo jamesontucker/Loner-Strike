@@ -6,6 +6,18 @@
 import { expect, test, type Page } from "@playwright/test";
 import { deflateSync } from "node:zlib";
 
+/** The saved skins (the top bar's Your skins opens them). */
+async function skinsList(page: Page) {
+  const b = page.getByRole("button", { name: /^Your skins/ });
+  if ((await b.getAttribute("aria-expanded")) !== "true") await b.click();
+  return page.getByRole("list", { name: "Saved skins" });
+}
+/** An action in a saved skin's ⋯ menu. */
+async function skinMenu(page: Page, name: string, item: string | RegExp) {
+  await page.getByRole("button", { name: `More for ${name}` }).click();
+  await page.getByRole("menuitem", { name: item }).click();
+}
+
 const IGNORED = [/status of 404/, /Download the React DevTools/, /GPU stall due to ReadPixels/, /WebGL: too many errors/];
 
 /** A test logo (original: a two-color shield on a see-through background) as PNG bytes. */
@@ -84,6 +96,7 @@ test("Skin Studio stickers: a pink AK with a sticker, saved, opened again, appli
   await page.getByRole("group", { name: "Quick tint" }).getByRole("button", { name: "Pink" }).click();
   const decalAsks: string[] = [];
   page.on("request", (r) => r.url().includes("/api/tools/skins/decals") && decalAsks.push(r.url()));
+  await page.getByRole("tab", { name: /Stickers/ }).click();
   await page.getByRole("combobox", { name: "Add shape…" }).selectOption("star");
   await expect(stickerList(page)).toHaveCount(1);
   await settled(page);
@@ -134,19 +147,22 @@ test("Skin Studio stickers: a pink AK with a sticker, saved, opened again, appli
   await page.getByRole("textbox", { name: "Name" }).fill(NAME);
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText(`Saved ${NAME}.`)).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("button", { name: "New skin" }).click();
-  const saved = page.getByRole("list", { name: "Saved skins" }).locator("li", { hasText: NAME });
+  await page.getByRole("button", { name: /^New skin/ }).click();
+  await page.getByRole("menuitem", { name: /From the game's own look/ }).click();
+  const saved = (await skinsList(page)).locator("li", { hasText: NAME });
   await saved.locator(".sks-saved-open").click();
+  await page.getByRole("tab", { name: /Stickers/ }).click();
   await page.getByRole("radiogroup", { name: "Model" }).or(page.getByRole("group", { name: "Model" })).getByText("In hands").click();
   await expect(stickerList(page)).toHaveCount(3, { timeout: 15_000 });
   await expect(stickerList(page).nth(1)).toContainText("PINK");
 
   // applied to the (test) game, then reverted and deleted
-  await saved.getByRole("button", { name: "Apply" }).click();
+  await skinsList(page);
+  await saved.getByRole("button", { name: "Put in game" }).click();
   await expect(page.getByText(`${NAME} is in your game.`)).toBeVisible({ timeout: 60_000 });
-  await saved.getByRole("button", { name: "Revert" }).click();
+  await saved.getByRole("button", { name: "Take out" }).click();
   await expect(page.getByText("The AK-47 has its own look again.")).toBeVisible({ timeout: 60_000 });
-  await saved.getByRole("button", { name: "Delete" }).click();
+  await skinMenu(page, NAME, "Delete");
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
   await expect(saved).toHaveCount(0, { timeout: 15_000 });
   expect(problems).toEqual([]);
@@ -160,6 +176,7 @@ test("Skin Studio player models: a CT with a logo on the vest", async ({ page })
   await expect(page.getByRole("combobox", { name: "Weapon" })).toHaveValue("player:gign");
 
   // the logo from a file: it goes on the chest
+  await page.getByRole("tab", { name: /Stickers/ }).click();
   await page.locator('input[type="file"][aria-label="Add picture…"]').setInputFiles({ name: "clan-logo.png", mimeType: "image/png", buffer: logoPng() });
   await expect(stickerList(page)).toHaveCount(1);
   await settled(page);
@@ -175,23 +192,23 @@ test("Skin Studio player models: a CT with a logo on the vest", async ({ page })
   await page.getByRole("textbox", { name: "Name" }).fill(NAME);
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText(`Saved ${NAME}.`)).toBeVisible({ timeout: 30_000 });
-  const saved = page.getByRole("list", { name: "Saved skins" }).locator("li", { hasText: NAME });
+  const saved = (await skinsList(page)).locator("li", { hasText: NAME });
 
   // servers: none in the dev setup, said plainly
-  await saved.getByRole("button", { name: "Servers" }).click();
+  await skinMenu(page, NAME, /Send to my server/);
   await expect(saved.getByText(/no servers yet|Send|Take off/)).toBeVisible({ timeout: 15_000 });
 
   // applied to the (test) game and reverted
-  await saved.getByRole("button", { name: "Apply" }).click();
+  await saved.getByRole("button", { name: "Put in game" }).click();
   await expect(page.getByText(`${NAME} is in your game.`)).toBeVisible({ timeout: 60_000 });
-  await saved.getByRole("button", { name: "Revert" }).click();
+  await saved.getByRole("button", { name: "Take out" }).click();
   await expect(page.getByText(/has its own look again/)).toBeVisible({ timeout: 60_000 });
-  await saved.getByRole("button", { name: "Delete" }).click();
+  await skinMenu(page, NAME, "Delete");
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
   await expect(saved).toHaveCount(0, { timeout: 15_000 });
 
   // the hands: only hand textures, no stickers
-  await page.getByRole("combobox", { name: "Weapon" }).selectOption("hands");
+  await page.getByRole("group", { name: "Skin for" }).getByRole("button", { name: "Hands" }).click();
   await expect(page.getByRole("listbox", { name: "Textures" }).getByRole("option").first()).toBeVisible({ timeout: 30_000 });
   for (const t of await page.getByRole("listbox", { name: "Textures" }).getByRole("option").allTextContents()) expect(t).toMatch(/^(?!.*handle).*(glove|finger|hand|skin|sleeve|wrist)/i);
   await expect(page.getByRole("button", { name: "Add text" })).toHaveCount(0);
@@ -203,13 +220,13 @@ test("Skin Studio player models: a CT with a logo on the vest", async ({ page })
   await page.getByRole("group", { name: "Quick tint" }).getByRole("button", { name: "Pink" }).click();
   await page.waitForTimeout(800);
   await page.getByRole("textbox", { name: "Name" }).fill(HANDS);
-  await page.getByRole("button", { name: "Save and apply" }).click();
+  await page.getByRole("button", { name: "Save and put in my game" }).click();
   await expect(page.getByText(`${HANDS} is in your game.`)).toBeVisible({ timeout: 90_000 });
-  const gloves = page.getByRole("list", { name: "Saved skins" }).locator("li", { hasText: HANDS });
+  const gloves = (await skinsList(page)).locator("li", { hasText: HANDS });
   await expect(gloves.getByText("In game")).toBeVisible();
-  await gloves.getByRole("button", { name: "Revert" }).click();
+  await gloves.getByRole("button", { name: "Take out" }).click();
   await expect(page.getByText("Your hands have their own look again.")).toBeVisible({ timeout: 90_000 });
-  await gloves.getByRole("button", { name: "Delete" }).click();
+  await skinMenu(page, HANDS, "Delete");
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
   await expect(gloves).toHaveCount(0, { timeout: 15_000 });
   expect(problems).toEqual([]);

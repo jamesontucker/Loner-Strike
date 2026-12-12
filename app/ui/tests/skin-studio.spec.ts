@@ -4,6 +4,18 @@
 // model files there). Screenshots at both window sizes land in test-results/.
 import { expect, test, type Page } from "@playwright/test";
 
+/** The saved skins (the top bar's Your skins opens them). */
+async function skinsList(page: Page) {
+  const b = page.getByRole("button", { name: /^Your skins/ });
+  if ((await b.getAttribute("aria-expanded")) !== "true") await b.click();
+  return page.getByRole("list", { name: "Saved skins" });
+}
+/** An action in a saved skin's ⋯ menu. */
+async function skinMenu(page: Page, name: string, item: string | RegExp) {
+  await page.getByRole("button", { name: `More for ${name}` }).click();
+  await page.getByRole("menuitem", { name: item }).click();
+}
+
 const IGNORED = [/status of 404/, /Download the React DevTools/, /GPU stall due to ReadPixels/, /WebGL: too many errors/];
 
 async function open(page: Page, problems: string[]) {
@@ -83,11 +95,12 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
     x.fillRect(0, 0, 300, 200);
     return c.toDataURL("image/png").split(",")[1];
   });
+  await page.getByRole("tab", { name: "Picture" }).click();
   await page.locator('.sks-tools input[type="file"][aria-label="Use a picture…"]').setInputFiles({ name: "pink.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
   await expect(page.getByRole("button", { name: "Back to the game's texture" })).toBeVisible();
 
   // same colors on all three models
-  await page.getByRole("button", { name: "Same on all 3 models" }).click();
+  await page.getByRole("button", { name: "Same colors on In hands and On the ground" }).click();
   await expect(page.getByText(/Done: the same colors/)).toBeVisible({ timeout: 30_000 });
   await models.getByText("On the ground").click();
   await expect(page.locator(".sks-tex .sks-changed").first()).toBeVisible({ timeout: 15_000 });
@@ -95,23 +108,25 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
 
   // save and apply to the game, then revert
   await page.getByLabel("Name").fill(NAME);
-  await page.getByRole("button", { name: "Save and apply" }).click();
+  await page.getByRole("button", { name: "Save and put in my game" }).click();
   await expect(page.getByText(new RegExp(`${NAME} is in your game|Applied, except`))).toBeVisible({ timeout: 30_000 });
-  const saved = page.getByRole("list", { name: "Saved skins" }).getByRole("listitem").filter({ hasText: NAME });
+  await expect(page.locator(".sks-status")).toHaveText("In your game");
+  const saved = (await skinsList(page)).getByRole("listitem").filter({ hasText: NAME });
   await expect(saved.getByText("In game")).toBeVisible();
   await page.waitForTimeout(400);
   await shots("3-applied");
   await noSideScroll(page);
-  await saved.getByRole("button", { name: "Revert" }).click();
+  await saved.getByRole("button", { name: "Take out" }).click();
   await expect(page.getByText(/has its own look again/)).toBeVisible({ timeout: 20_000 });
   await expect(saved.getByText("In game")).toHaveCount(0);
 
   // apply it from the list, open it to edit, then delete it
-  await saved.getByRole("button", { name: "Apply" }).click();
+  await saved.getByRole("button", { name: "Put in game" }).click();
   await expect(saved.getByText("In game")).toBeVisible({ timeout: 20_000 });
-  await saved.getByRole("button", { name: new RegExp(NAME) }).click();
+  await saved.locator(".sks-saved-open").click();
   await expect(page.getByLabel("Name")).toHaveValue(NAME);
-  await saved.getByRole("button", { name: "Delete" }).click();
+  await skinsList(page);
+  await skinMenu(page, NAME, "Delete");
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
   await expect(saved).toHaveCount(0, { timeout: 20_000 });
   expect(problems).toEqual([]);

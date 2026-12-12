@@ -83,6 +83,7 @@ test("Skin Studio: no joke or test controls; quick tints are ordinary colors", a
   await expect(page.getByRole("button", { name: "Olive drab" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByLabel("Tint color")).toHaveValue("#6b7a3a");
   // a new text sticker doesn't say the app's name
+  await page.getByRole("tab", { name: /Stickers/ }).click();
   await page.getByRole("button", { name: "Add text" }).click();
   await expect(page.getByRole("textbox", { name: "Text" })).toHaveValue("YOUR TEXT");
   await shot(page, "skins-quick-tint");
@@ -96,12 +97,15 @@ test("Skin Studio: another weapon starts a new skin (never saves over the open o
   await page.getByPlaceholder("My AK-47").fill("Olive AK");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => posts.filter(([p]) => p === "/api/tools/skins/save").length).toBe(1);
+  await expect(page.locator(".sks-status")).toHaveText("Saved");
+  await page.getByRole("button", { name: /^Your skins \(1\)/ }).click();
   await expect(page.getByRole("list", { name: "Saved skins" })).toContainText("Olive AK");
 
   // a player model: a new skin, empty name, nothing changed yet
-  await page.getByRole("combobox", { name: "Weapon or model" }).selectOption("player:gign");
+  await page.getByRole("group", { name: "Skin for" }).getByRole("button", { name: "Player models" }).click();
+  await expect(page.getByRole("combobox", { name: "Weapon or model" })).toHaveValue("player:gign");
   await expect(page.getByPlaceholder(/GIGN/)).toHaveValue("");
-  await expect(page.locator(".sks-save")).toContainText("0 textures changed");
+  await expect(page.locator(".sks-tools")).toContainText("0 textures changed");
   await page.getByRole("button", { name: "Navy" }).click();
   await page.getByPlaceholder(/GIGN/).fill("Navy GIGN");
   await page.getByRole("button", { name: "Save", exact: true }).click();
@@ -112,7 +116,7 @@ test("Skin Studio: another weapon starts a new skin (never saves over the open o
 
   // unsaved changes: switching asks first, and No keeps them
   await page.getByRole("button", { name: "Black" }).click();
-  await page.getByRole("combobox", { name: "Weapon or model" }).selectOption("hands");
+  await page.getByRole("group", { name: "Skin for" }).getByRole("button", { name: "Hands" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("aren't saved");
   await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
   await expect(page.getByRole("combobox", { name: "Weapon or model" })).toHaveValue("player:gign");
@@ -142,6 +146,7 @@ test("Skin Studio: In game (first person) and 360 views", async ({ page }) => {
 
 test("Skin Studio: a sticker dragged in the In game view lands on the model's own surface", async ({ page }) => {
   const { posts } = await openStudio(page);
+  await page.getByRole("tab", { name: /Stickers/ }).click();
   await page.getByRole("button", { name: "Add text" }).click();
   await expect(page.getByRole("textbox", { name: "Text" })).toBeVisible();
   // drag over the gun in the mirrored, posed first-person view (the lower right of the view)
@@ -188,6 +193,10 @@ test("Skin Studio walkthrough pictures", async ({ page }) => {
   await page.getByRole("button", { name: "Desert tan" }).click();
   await page.waitForTimeout(800);
   await shot(page, "walk-2-tint-and-part");
+  await page.getByRole("tab", { name: "Picture" }).click();
+  await page.waitForTimeout(300);
+  await shot(page, "walk-2b-picture-tab");
+  await page.getByRole("tab", { name: /Stickers/ }).click();
   await page.getByRole("button", { name: "Add text" }).click();
   await page.waitForTimeout(800);
   await shot(page, "walk-3-sticker");
@@ -195,13 +204,59 @@ test("Skin Studio walkthrough pictures", async ({ page }) => {
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.waitForTimeout(800);
   await shot(page, "walk-4-saved");
-  await page.getByRole("button", { name: "Servers" }).first().click();
+  await page.getByRole("button", { name: /^Your skins/ }).click();
+  await page.waitForTimeout(300);
+  await shot(page, "walk-4b-your-skins");
+  await page.getByRole("button", { name: "More for Desert AK" }).click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: `${process.env.LS_SHOTS}/walk-4c-skin-menu-${page.viewportSize()!.width}.png` });
+  await page.getByRole("menuitem", { name: /Send to my server/ }).click();
   await page.waitForTimeout(400);
   await shot(page, "walk-5-servers");
-  await page.getByRole("combobox", { name: "Weapon or model" }).selectOption("player:gign");
+  await page.getByRole("group", { name: "Skin for" }).getByRole("button", { name: "Player models" }).click();
   await page.waitForTimeout(1500);
   await shot(page, "walk-6-player");
-  await page.getByRole("combobox", { name: "Weapon or model" }).selectOption("hands");
+  await page.getByRole("group", { name: "Skin for" }).getByRole("button", { name: "Hands" }).click();
   await page.waitForTimeout(1500);
   await shot(page, "walk-7-hands");
+});
+
+// The layout at the window sizes people use (LS_SHOTS only): what fits on the first screen.
+test("Skin Studio layout pictures", async ({ page }) => {
+  test.skip(!process.env.LS_SHOTS || test.info().project.name !== "large", "pictures only");
+  test.setTimeout(120_000);
+  await openStudio(page);
+  // a saved skin, so the list has one
+  await page.getByRole("button", { name: "Desert tan" }).click();
+  await page.getByPlaceholder("My AK-47").fill("Desert AK");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".sks-status")).toHaveText("Saved");
+  await page.getByRole("button", { name: "Olive drab" }).click();
+  const sizes: [string, number, number][] = [["1440", 1440, 900], ["1280", 1280, 720], ["1024", 1024, 680], ["deck", 1280, 800]];
+  for (const [n, w, h] of sizes) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(900);
+    await page.evaluate(() => document.querySelectorAll("*").forEach((e) => e.scrollTop && (e.scrollTop = 0)));
+    await page.screenshot({ path: `${process.env.LS_SHOTS}/lay-${n}-a-open.png` });
+    await page.getByRole("button", { name: /^Your skins/ }).click();
+    await page.waitForTimeout(300);
+    await page.getByRole("button", { name: "More for Desert AK" }).click();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: `${process.env.LS_SHOTS}/lay-${n}-b-skins.png` });
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: /^Your skins/ }).click();
+    await page.getByRole("tab", { name: /Stickers/ }).click();
+    if (n === "1440") await page.getByRole("button", { name: "Add text" }).click();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${process.env.LS_SHOTS}/lay-${n}-c-stickers.png`, fullPage: false });
+    await page.getByRole("tab", { name: "Picture" }).click();
+    await page.getByRole("group", { name: "View" }).getByRole("button", { name: "360 view" }).click();
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${process.env.LS_SHOTS}/lay-${n}-d-picture-360.png` });
+    await page.getByRole("tab", { name: "Color" }).click();
+    await page.getByRole("group", { name: "View" }).getByRole("button", { name: "In game (first person)" }).click();
+    await page.setViewportSize({ width: w, height: 1700 });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${process.env.LS_SHOTS}/lay-${n}-e-tall.png` });
+  }
 });
