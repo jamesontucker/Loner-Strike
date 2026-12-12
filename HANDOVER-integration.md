@@ -36,6 +36,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   ledge guard) -> **ls-120cut10 = 4ac863f2**, Windows F:\ls-dev\brain-cut10b.dll **A5CAF1C64A1C** (rgn10b.cmd), Linux ~/int120-c10b/build/regamedll/cs.so
   **9de1cfb0240d** (5.30.0.814-ls120c10b, make rc 0). install-c10.ps1 now carries brain-cut10b.
   The ZE comparison below ran on b40d2662 (brain-cut10.dll): the cherry-pick touches only ls_plan_mode hns.
+- Coordinator add (late 12-11): modeplans-120 dd28fa6b8 / aa78f8be6 / 3c8c8e269 merged clean as **757125cb9** (plan seekers draw the
+  climb like everyone; hns_bot_plan_climb_chase, default -1 = hns_bot_climb_chase; Tactics notes). Only hidenseek.sma + a note:
+  plugins 36/37 clean; no app file names the new cvar (hns.cfg sets only hns_bot_climb_chase). Brain unchanged (8aa217cf already in
+  cut10b). The c10rep HNS repeats ran with the eff372785 hidenseek.amxx (they check the brain's stuck numbers). A possible follow-up:
+  the hns_2k12 seeker book (plan file only).
 - "The menu moved" card: careerfix 11caab4d6 removed it (component, hook, nav.json text, styles, tests); no other locale had it.
 - Mojibake scan over all 598 changed files: 0 new.
 - Brain **ls-120cut10 = b40d2662** (~/regamedll-ls120inst) = ls-120cut9 e68adb15 + ls-modeplans 1a333b3b (it carries tac-doctrine with
