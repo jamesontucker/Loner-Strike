@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson, getJsonAt, ON_THIS_COMPUTER, postJson, SETUP_ON_COMPUTER, targetKey, useActions, useActivity } from "../api";
-import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, BOT_STYLE_NOTE, BOT_STYLES, gameTitle } from "../games";
+import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, BOT_STYLE_NOTE, BOT_STYLE_SKILL, BOT_STYLES, gameTitle } from "../games";
 import { Icon } from "../icons";
-import { reloadAppInfo, reloadScan, useTarget } from "../queries";
+import { reloadAppInfo, reloadScan, useAppInfo, useTarget } from "../queries";
 import { useNav } from "../store";
-import { usePlayDraft, usePlayDrafts } from "../stores/playDraft";
+import { usePlayDraft, usePlayDrafts, useRecentModes } from "../stores/playDraft";
 import type { AppInfo, MapInfo, Mode, Online } from "../types";
 import { PlayCrossBanners } from "../crossLinks";
-import { afterSheetBack, Banner, BusyButton, Info, OptionsInfo, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
+import { afterSheetBack, Banner, BusyButton, Info, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
 import { BotTalkStatus, openBots } from "./BotTalk";
 import { COLLATOR, MapCard } from "./Maps";
 import { CommunityLink, modeSource, SourceBadge, SourceFilter, useCommunity, useOrigins, type SourceKind } from "./tools/community/chip";
@@ -18,6 +18,7 @@ import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
 import { ContinueCareer } from "./career/ContinueCareer";
 import { FriendsRow, LastGamePanel, UnfriendNote } from "./botfriends/PlayFriends";
+import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
@@ -30,39 +31,79 @@ const LAUNCH_CEILING_MS = 90000;
 const STUCK_MS = 20000;
 
 /** The game modes as cards, each saying how well bots play it: the same before a game (to
- *  pick the one to start in) and in one (to switch). */
-function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string; name: string; desc?: string }[]; current?: string; busy?: string | null; onPick: (id: string) => void; live?: boolean }) {
+ *  pick the one to start in) and in one (to switch). Pick a mode's sheets also get a search
+ *  box (name and description) and the modes played lately first (`recent`, newest first). */
+function ModeCards({ modes, current, busy, onPick, live, search, recent }: { modes: { id: string; name: string; desc?: string }[]; current?: string; busy?: string | null; onPick: (id: string) => void; live?: boolean; search?: boolean; recent?: string[] }) {
   const { t } = useT("play");
   const community = useCommunity(); // (community chip)
   const origins = useOrigins(); // (origin: your own and remixed Studio modes)
   // where each came from (Built-in, Made by you, Community), with a filter on a long list
   const [only, setOnly] = useState<SourceKind | "all">("all");
+  const [q, setQ] = useState("");
+  // the search box takes the keys when the sheet opens (an effect, not autoFocus: the Sheet's own
+  // first-field focus runs after autoFocus and, in React's dev double mount, wins)
+  const find = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!TOUCH) find.current?.focus();
+  }, []);
   const listed = [...modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => ({ m, src: modeSource(m.id, community, origins) }));
-  const shown = listed.filter((x) => only === "all" || x.src.kind === only || x.m.id === current);
+  const long = listed.length > 6;
+  const query = search && long ? q.trim().toLocaleLowerCase() : "";
+  const matches = (m: { id: string; name: string; desc?: string }) => !query || modeName(m).toLocaleLowerCase().includes(query) || (!!m.desc && modeDesc(m).toLocaleLowerCase().includes(query));
+  const shown = listed.filter((x) => (only === "all" || x.src.kind === only || x.m.id === current) && matches(x.m));
+  // (the last few played that are still here, while not searching or showing only some; in a
+  // game, not the one playing now: its card says so in the list)
+  const lately = query || only !== "all" ? [] : (recent ?? []).filter((id) => !(live && id === current)).map((id) => listed.find((x) => x.m.id === id)).filter((x) => !!x).slice(0, RECENT_SHOWN);
   // (where a mode came from only says something when they don't all come from the same place)
   const mixed = new Set(listed.map((x) => x.src.kind)).size > 1;
+  const card = ({ m, src }: (typeof listed)[number]) => {
+    const rating = BOT_RATING[m.id] ?? "great";
+    return (
+      <button key={m.id} className="mode" aria-pressed={current === m.id} disabled={!!busy} aria-busy={busy === m.id} onClick={() => onPick(m.id)}>
+        <span className="mode-icon">
+          <Icon name={m.id} size={26} />
+        </span>
+        {live && current === m.id && <span className="tag mode-now">{t("modes.playingNow")}</span>}
+        <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{modeName(m)}</span>
+        {m.desc && <span className="mode-desc"><bdi>{modeDesc(m)}</bdi></span>}
+        {mixed && <span className="mode-src"><SourceBadge s={src} /></span>}
+        <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>
+      </button>
+    );
+  };
+  const filter = long && <SourceFilter label={t("modes.show")} kinds={listed.map((x) => x.src.kind)} value={only} onChange={setOnly} />;
   return (
     <>
-    {listed.length > 6 && <SourceFilter label={t("modes.show")} kinds={listed.map((x) => x.src.kind)} value={only} onChange={setOnly} />}
-    <div className="modes">
-      {shown.map(({ m, src }) => {
-        const rating = BOT_RATING[m.id] ?? "great";
-        return (
-          <button key={m.id} className="mode" aria-pressed={current === m.id} disabled={!!busy} aria-busy={busy === m.id} onClick={() => onPick(m.id)}>
-            <span className="mode-icon">
-              <Icon name={m.id} size={26} />
-            </span>
-            {live && current === m.id && <span className="tag mode-now">{t("modes.playingNow")}</span>}
-            <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{modeName(m)}</span>
-            {m.desc && <span className="mode-desc"><bdi>{modeDesc(m)}</bdi></span>}
-            {mixed && <span className="mode-src"><SourceBadge s={src} /></span>}
-            <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>
-          </button>
-        );
-      })}
-    </div>
+    {search && long ? (
+      <div className="modes-find">
+        {/* (Enter picks the first one found) */}
+        <input ref={find} className="search" type="search" placeholder={t("modes.search")} aria-label={t("modes.search")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && query && shown[0] && !busy) { e.preventDefault(); onPick(shown[0].m.id); } }} />
+        {filter}
+      </div>
+    ) : filter}
+    {lately.length > 0 && (
+      <section className="modes-lately" aria-labelledby="modes-lately">
+        <h3 id="modes-lately" className="modes-head">{t("modes.recent")}</h3>
+        <div className="modes">{lately.map(card)}</div>
+      </section>
+    )}
+    {lately.length > 0 && <h3 className="modes-head">{t("modes.all")}</h3>}
+    {query && shown.length === 0 && <p className="muted" role="status">{t("modes.noMatch", { q: q.trim() })}</p>}
+    <div className="modes">{shown.map(card)}</div>
     </>
   );
+}
+/** How many modes Recently played shows. */
+const RECENT_SHOWN = 3;
+
+/** Your own game's modes played lately, newest first: the ones the app saw it playing
+ *  (stores/playDraft), then your last game with bots if it isn't among them (written by the
+ *  game before the app kept a list). Nothing for a server. */
+function useLately(game: string, own: boolean): string[] {
+  const kept = useRecentModes(game);
+  const last = useBotFriends(own && !!game).data?.last?.mode;
+  if (!own || !game) return [];
+  return last && !kept.includes(last) ? [...kept, last] : kept;
 }
 
 /** "Each mode remembers its own settings..." with the bot rating's ? kept on the last word */
@@ -142,6 +183,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   // the form, kept per game across pages and restarts
   const [draft, setDraft] = usePlayDraft(gameId);
   const changed = draft.changed;
+  const lately = useLately(gameId, tk === "local");
   const optsQ = useQuery({
     queryKey: ["startOptions", gameId],
     queryFn: () => getJson<StartOptions>("/api/app/start-options"),
@@ -320,7 +362,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             <Sheet label={t("modes.pick")} onClose={() => setPickingMode(false)} className="sheet wide switch-mode">
               <div className="sheet-body">
                 <SectionHead title={t("modes.pick")} note={<ModesNote />}><SheetActions close={() => setPickingMode(false)} /></SectionHead>
-                <ModeCards modes={modes} current={mode?.id} onPick={(id) => { pickMode(id); setPickingMode(false); }} />
+                <ModeCards search recent={lately} modes={modes} current={mode?.id} onPick={(id) => { pickMode(id); setPickingMode(false); }} />
                 {targetKey() === "local" && <p className="small-note"><CommunityLink kind="mode" label={t("modes.community")} link before={() => setPickingMode(false)} /></p>}{/* (community) */}
                 <div className="row">
                   <button className="btn" onClick={() => setPickingMode(false)}>{tr("common:actions.cancel")}</button>
@@ -365,15 +407,10 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             </div>
           )}
           {withMode && (
-            <label className="field">
-              <span>{t("field.style")}</span>
-              <span className="select-with-info">
-                <select value={value("gm_botstyle") ?? DEFAULTS.gm_botstyle} disabled={noBots} onChange={(e) => change("gm_botstyle", e.target.value)}>
-                  {BOT_STYLES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                </select>
-                <OptionsInfo name={t("field.style")} current={value("gm_botstyle") ?? DEFAULTS.gm_botstyle} options={BOT_STYLES.map(([v, l]) => ({ value: v, label: l, note: BOT_STYLE_NOTE[v] }))} />
-              </span>
-            </label>
+            <div className="field">
+              <span id="start-style">{t("field.style")}</span>
+              <BotStylePicker value={value("gm_botstyle") ?? DEFAULTS.gm_botstyle} disabled={noBots} onPick={(v) => change("gm_botstyle", v)} labelledBy="start-style" />
+            </div>
           )}
           {withMode && (
             <button type="button" className={`start-rules${rulesChanged ? " changed" : ""}`} aria-expanded={showRules && !!mode} aria-controls="start-rules" disabled={!mode} onClick={() => setShowRules((o) => !o)}>
@@ -442,6 +479,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
   // your own game: the mode being played, the others a click away (a server's Modes tab lists them)
   const own = targetKey() === "local";
   const [picking, setPicking] = useState(false);
+  const lately = useLately(useAppInfo().data?.game?.id ?? "", own);
   const now = data.modes.find((m) => m.id === st.mode);
   const { run: once } = useActions();
   const tk = targetKey();
@@ -478,7 +516,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
         <Sheet label={t("modes.pick")} onClose={() => setPicking(false)} className="sheet wide switch-mode">
           <div className="sheet-body">
             <SectionHead title={t("modes.pick")} note={<>{t("live.reloads")} <ModesNote /></>}><SheetActions close={() => setPicking(false)} /></SectionHead>
-            <ModeCards live modes={data.modes} current={st.mode} busy={modeBusy} onPick={(id) => { const m = data.modes.find((x) => x.id === id); setPicking(false); if (m) void afterSheetBack().then(() => setSwitching(m)); }} />
+            <ModeCards live search recent={lately} modes={data.modes} current={st.mode} busy={modeBusy} onPick={(id) => { const m = data.modes.find((x) => x.id === id); setPicking(false); if (m) void afterSheetBack().then(() => setSwitching(m)); }} />
             <p className="small-note"><CommunityLink kind="mode" label={t("modes.community")} link before={() => setPicking(false)} /></p>{/* (community) */}
             <div className="row">
               <button className="btn" onClick={() => setPicking(false)}>{tr("common:actions.cancel")}</button>
@@ -632,6 +670,133 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
                     </button>
                   );
                 })}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A bot style's skill, 1 to 4, as a small meter (what it means is said by its group). */
+const SkillMeter = ({ n }: { n: number }) => (
+  <span className="skill-meter" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i key={i} className={i <= n ? "on" : undefined} />)}</span>
+);
+
+/** Bot style: a button like Mode and Map that opens a panel under it, as wide as the form, with
+ *  every style grouped by how good its players are, each with its skill meter and line. A pick
+ *  closes it. Keys: arrows (or Home/End) to move, Enter or Space to pick, Esc to close. The panel
+ *  floats over the page, so nothing under the field moves. */
+function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string; disabled: boolean; onPick: (v: string) => void; labelledBy: string }) {
+  const { t } = useT("play");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  // where the panel goes: lined up with the form (the field is one of its two columns)
+  const [place, setPlace] = useState({ left: 0, width: 0 });
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const groups = ([1, 2, 3, 4] as const).map((n) => [n, BOT_STYLES.filter(([v]) => (BOT_STYLE_SKILL[v] ?? 2) === n)] as const).filter(([, l]) => l.length);
+  const flat = groups.flatMap(([, l]) => l.map(([v]) => v));
+  const name = BOT_STYLES.find(([v]) => v === value)?.[1] ?? value;
+  const fit = () => {
+    const me = box.current;
+    const form = me?.closest(".start-grid") ?? me?.parentElement;
+    if (!me || !form) return;
+    const f = form.getBoundingClientRect();
+    setPlace({ left: f.left - me.getBoundingClientRect().left, width: f.width });
+  };
+  const show = () => {
+    fit();
+    setActive(Math.max(0, flat.indexOf(value)));
+    setOpen(true);
+  };
+  const close = (focus: boolean) => {
+    setOpen(false);
+    if (focus) button.current?.focus();
+  };
+  const choose = (v: string) => {
+    onPick(v);
+    close(true);
+  };
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => !box.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("pointerdown", away);
+    window.addEventListener("resize", fit);
+    // the list takes the keys, and the page scrolls so all of it shows (when it fits)
+    list.current?.focus({ preventScroll: true });
+    list.current?.parentElement?.scrollIntoView({ block: "nearest" });
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      window.removeEventListener("resize", fit);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  // (no bots: nothing to pick)
+  useEffect(() => {
+    if (disabled) setOpen(false);
+  }, [disabled]);
+  useEffect(() => {
+    if (open) list.current?.querySelector(".style-opt.active")?.scrollIntoView({ block: "nearest" });
+  }, [active, open]);
+  const key = (e: React.KeyboardEvent) => {
+    const to = (i: number) => setActive(Math.max(0, Math.min(flat.length - 1, i)));
+    if (e.key === "ArrowDown") to(active + 1);
+    else if (e.key === "ArrowUp") to(active - 1);
+    else if (e.key === "Home") to(0);
+    else if (e.key === "End") to(flat.length - 1);
+    else if (e.key === "Enter" || e.key === " ") {
+      if (flat[active]) choose(flat[active]);
+    } else if (e.key === "Escape") {
+      e.stopPropagation();
+      close(true);
+    } else return;
+    e.preventDefault();
+  };
+  const optId = (v: string) => `${labelledBy}-opt-${v}`;
+  // the mouse marks the one under it only when it moves (the page scrolling the panel under a
+  // still mouse would otherwise move the keys' place)
+  const hover = (v: string) => (e: React.PointerEvent) => (e.movementX || e.movementY) && setActive(flat.indexOf(v));
+  return (
+    <div className="style-picker" ref={box} onBlur={(e) => {
+      // Tab out of it closes it (a click outside is the pointerdown above)
+      if (open && e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) setOpen(false);
+    }}>
+      <button
+        ref={button}
+        type="button"
+        className="map-picker-button style-picker-button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-labelledby={`${labelledBy} ${labelledBy}-value`}
+        disabled={disabled}
+        onClick={() => (open ? close(false) : show())}
+        onKeyDown={(e) => {
+          if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+            e.preventDefault();
+            show();
+          }
+        }}
+      >
+        <span className="style-picker-value"><span id={`${labelledBy}-value`}>{name}</span><SkillMeter n={BOT_STYLE_SKILL[value] ?? 2} /></span>
+        <span className="caret" aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="style-pop" style={{ left: place.left, width: place.width || undefined }}>
+          <div ref={list} className="style-list" role="listbox" tabIndex={-1} aria-labelledby={labelledBy} aria-activedescendant={flat[active] ? optId(flat[active]) : undefined} onKeyDown={key}>
+            {groups.map(([n, styles]) => (
+              <div key={n} className="style-group" role="group" aria-labelledby={`${labelledBy}-group-${n}`}>
+                <div className="style-group-name" id={`${labelledBy}-group-${n}`}>{t(`field.styleGroup.${n}`)}</div>
+                <div className="style-opts">
+                  {styles.map(([v, label]) => (
+                    <div key={v} id={optId(v)} role="option" aria-selected={v === value} className={`style-opt${flat[active] === v ? " active" : ""}`} onPointerMove={hover(v)} onClick={() => choose(v)}>
+                      <span className="style-opt-name">{label}<SkillMeter n={n} /></span>
+                      {BOT_STYLE_NOTE[v] && <span className="style-opt-note">{BOT_STYLE_NOTE[v]}</span>}
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
