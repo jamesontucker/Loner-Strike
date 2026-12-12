@@ -934,7 +934,14 @@ stock weigh_defenders(bool:force = false)
 		new line[112];
 		/* up on the step: a tight hold (the brain's "capture" station keeps it within the radius,
 		   moving between gaps, rather than wandering 400 units off); on the floor: a looser one */
-		formatex(line, charsmax(line), "goal %d %s %.0f %.0f %.0f 0 40 %d %d", p, g_holdHigh[best] ? "capture" : "defend", g_hold[best][0], g_hold[best][1], g_hold[best][2] + 1.0, secs + 5, g_holdHigh[best] ? 110 : 160);
+		/* one of the map's raised spots over the base (a gallery's edge): a post on that very spot - a
+		   capture station picks within 110 units sideways and 250 up or down, which over a gallery is as
+		   often the floor right under it (the brain's post: a defend goal of radius 64 or less stands
+		   on the spot itself; at priority 40, as the other holds, so a revive still comes first) */
+		if (g_holdSees[best])
+			formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 40 %d 48", p, g_hold[best][0], g_hold[best][1], g_hold[best][2] + 1.0, secs + 5);
+		else
+			formatex(line, charsmax(line), "goal %d %s %.0f %.0f %.0f 0 40 %d %d", p, g_holdHigh[best] ? "capture" : "defend", g_hold[best][0], g_hold[best][1], g_hold[best][2] + 1.0, secs + 5, g_holdHigh[best] ? 110 : 160);
 		ls_comp_bots_hint(line);
 	}
 }
