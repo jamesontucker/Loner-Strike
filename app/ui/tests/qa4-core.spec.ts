@@ -116,13 +116,8 @@ test.describe("QA4-CORE", () => {
       await r.fulfill({ json: { ok: true, message: "Counter-Strike 1.6 now has Loner-Strike's bot brain. The old ReGameDLL is backed up." } });
     });
     await page.goto("/");
+    // (2.0 onboarding: the chooser is one page, Set it up then Install; its own spec is onboarding.spec.ts)
     await page.getByRole("button", { name: "Set it up" }).click({ timeout: 20_000 });
-    await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByRole("button", { name: "Only the basics" }).click();
-    // the basics name Last Stand and Battle Royale too; the estimate counts the maps
-    await expect(page.getByText(/The basics are always included: .*Last Stand and Battle Royale/)).toBeVisible();
-    await page.getByRole("button", { name: "Continue" }).click();
-    await expect(page.locator(".estimate")).toHaveText("About 15 MB, plus the popular maps you don't have yet. Usually 2 to 4 minutes.");
     await page.getByRole("button", { name: "Install" }).click();
     const box = page.locator(".other-brain");
     // (the page keeps "Loner-Strike" on one line with a word joiner)

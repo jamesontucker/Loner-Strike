@@ -199,7 +199,7 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await sheet.getByRole("checkbox", { name: /Medkit/ }).check();
   await sheet.getByRole("button", { name: "Done" }).click();
   await expect(page.locator(".ws-offers tr")).toHaveCount(1);
-  await expect(page.getByText("buy these. (once you save)")).toBeVisible();
+  await expect(page.getByText("can't list new weapons. (once you save)")).toBeVisible();
   // what saves first says so
   await expect(page.getByRole("button", { name: "Save and send to servers…" })).toBeVisible();
   await page.getByRole("button", { name: "Save", exact: true }).click();
