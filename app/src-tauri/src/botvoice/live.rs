@@ -256,7 +256,10 @@ fn ask(port: u16, voice: &str, text: &str, timeout: Duration) -> (bool, u32) {
 }
 
 /// How long a line takes here, once per place: a few short chat lines in a voice of the pack, the
-/// middle one's time (a line that failed counts as too slow)
+/// middle one's time (a line that failed counts as too slow). A test that was cut short (the ls-tts it
+/// asked was stopped or restarted: the app quit, live lines or the device changed, the card build gave
+/// way to the processor one, it crashed) records nothing: it isn't a result, and the next start tests
+/// again.
 fn measure(port: u16) {
     let k = place_key(with_run(|r| r.runs_on.clone()).as_deref());
     if load_settings().bot_voices_ms.contains_key(k) {
@@ -264,10 +267,10 @@ fn measure(port: u16) {
     }
     let Some(voice) = super::cast(&pack::folder()).into_iter().find(|v| v.language == "English").map(|v| v.id) else { return };
     with_run(|r| r.measuring = true);
-    let lines = ["nice one, that was clean", "anyone got a spare awp", "they are all rushing b, help me out"];
-    let mut took: Vec<u32> = lines.iter().map(|l| ask(port, &voice, l, Duration::from_secs(40))).map(|(ok, ms)| if ok { ms } else { 60_000 }).collect();
-    took.sort_unstable();
-    let ms = took[took.len() / 2];
+    let Some(ms) = test_lines(|l| ask(port, &voice, l, Duration::from_secs(40)), || still_measuring(port)) else {
+        with_run(|r| r.measuring = false);
+        return;
+    };
     // (too slow: the switch goes back off, with the reason; it was never on for the games)
     edit_settings(|s| {
         s.bot_voices_ms.insert(k.to_string(), ms.max(1));
@@ -276,6 +279,33 @@ fn measure(port: u16) {
         }
     });
     with_run(|r| r.measuring = false);
+}
+
+/// The test lines asked one by one (`ask`: ok and ms), the middle time; a line that failed counts as
+/// too slow (60 s). None when it was cut short: `still` (the same ls-tts, still wanted) said no after a
+/// failed line or at the end.
+fn test_lines(ask: impl Fn(&str) -> (bool, u32), still: impl Fn() -> bool) -> Option<u32> {
+    let lines = ["nice one, that was clean", "anyone got a spare awp", "they are all rushing b, help me out"];
+    let mut took: Vec<u32> = Vec::new();
+    for l in lines {
+        let (ok, ms) = ask(l);
+        // (asked of one that's gone: not a result, and the rest would fail the same way)
+        if !ok && !still() {
+            return None;
+        }
+        took.push(if ok { ms } else { 60_000 });
+    }
+    if !still() {
+        return None;
+    }
+    took.sort_unstable();
+    Some(took[took.len() / 2])
+}
+
+/// The ls-tts on `port` is still the one running, up and ready, and live lines are still wanted: what
+/// it said is a result (else the test was cut short)
+fn still_measuring(port: u16) -> bool {
+    load_settings().bot_voices_live && with_run(|r| r.run.as_mut().is_some_and(|x| x.port == port && x.ready && matches!(x.child.try_wait(), Ok(None))))
 }
 
 /// Live lines can go to the games now: running, ready, measured, and quick enough
@@ -790,6 +820,26 @@ mod tests {
         let done = rx.recv_timeout(Duration::from_secs(20)).is_ok();
         drop(held);
         assert!(done, "start() waited for RUN, which its caller may hold");
+    }
+
+    #[test]
+    fn a_test_cut_short_is_no_result() {
+        use std::cell::Cell;
+        // all lines made: the middle time
+        assert_eq!(test_lines(|_| (true, 1200), || true), Some(1200));
+        // a line that failed while the same ls-tts runs: too slow, as before
+        let n = Cell::new(0);
+        assert_eq!(test_lines(|_| { n.set(n.get() + 1); (n.get() != 2, 2000) }, || true), Some(2000));
+        let n = Cell::new(0);
+        assert_eq!(test_lines(|_| { n.set(n.get() + 1); (n.get() == 1, 2000) }, || true), Some(60_000));
+        // ls-tts stopped part way (hosting ended, the app quit, live lines switched off, the card build
+        // gave way): nothing recorded, not the 60 s a failed line counts as
+        let n = Cell::new(0);
+        let asked = Cell::new(0);
+        assert_eq!(test_lines(|_| { asked.set(asked.get() + 1); n.set(n.get() + 1); (n.get() == 1, 900) }, || n.get() < 2), None);
+        assert_eq!(asked.get(), 2, "no more lines asked of one that's gone");
+        // stopped right after the last line: not kept either (tested again next time)
+        assert_eq!(test_lines(|_| (true, 900), || false), None);
     }
 
     #[test]
