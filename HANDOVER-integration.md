@@ -186,7 +186,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   | deathrun_temple | stuck 603/1801, suicides 57 | stuck 263/1477, suicides 13 |
   | surf_ski_2 | stuck 11/2475, kills 77 | stuck 0/2549, kills 64 |
   | scoutzknivez | stuck 0, kills 51, rounds 4 | stuck 0, kills 60, rounds 6 |
-  | classic de_dust2 | stuck 0, kills 30 | (ord-c10c-move.log) |
+  | classic de_dust2 | stuck 0/3051, kills 30, plants 1 | stuck 11/3042, kills 34, plants 1 |
   **Correction (coordinator, the bisect agent's finding): in HNS 86% of the harness's "stuck" bot-seconds are hiders gm_botnav
   holds still at their spots on purpose (botnav_status 5), tracking hider survival (r 0.82): one 240 s run swings 60-470 on
   any brain. So neither the HNS "regression" above nor cut10c's "fix" means anything for HNS.** Harness fix adopted:
