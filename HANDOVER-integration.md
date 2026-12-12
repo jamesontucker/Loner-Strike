@@ -422,7 +422,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     "crash" line in each log is "Using breakpad crash handler").
   - Quit test, Windows (quit10.ps1, own copy S:\ls-agents\integration\quitsrv of coopsrc, port 27199): first two tries void (the
     copy's configs set their own rcon password, then lsrcon.cfg is rewritten at start: the quit never arrived, servers killed);
-    now it reads the server's current password from lsrcon.cfg (never printed). cut10f vs cut10g, 3 runs each: quit10.log.
+    rcon kept being refused even with the copy's configs holding this run's password (cause not found), so the quit now comes from
+    the server itself: zz_quit.sma (integration only, in quitsrv) runs "quit" 45 s after the map starts - the same command.
+    **Result: cut10f 3/3 and cut10g 3/3 exit 0x00000000, no Application-log crash events (1000/1001/1005).** The old brain
+    doesn't crash here either: the user's crash needs Steam's SteamAPI_Shutdown exception in hl.exe (a client), which a dedicated
+    server doesn't do, so this shows cut10g quits clean, not the fix itself (that's the investigation agent's debugger proof).
 - Package and scripts (NOT installed; the coordinator asks the user):
   - F:\ls-dev\inst-c10: src = git -c core.autocrlf=true archive of d19cbb5cf + the files changed up to eeaa7e245 (SOURCE.txt), built by
     F:\ls-dev\c10\inst21.cmd (copy of inst20: ls-tts resources dir, sidecars from F:\ls-dev\c10), exe 69D4207526D3. **Needs one
