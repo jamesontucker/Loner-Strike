@@ -473,6 +473,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   since the last package (voicefix: game.rs, main.rs, mic.rs) -> ls-voice rebuilt (side11.cmd; the old one kept as
   F:\ls-dev\c10\ls-voice-c10a.exe, A703E0C7EE22); ls-intent / ls-intent-vk / ls-tts / ls-tts-vk unchanged. inst21.cmd starts only
   when that build ends with VOICEREL 0. Brain: brain-cut10h 818497F11600 (install-c10.ps1).
+  **Built:** ls-voice **71DE3DFBCE66** (tests 34/34); inst21.cmd: UI build 0, cargo "Finished" 4m24s, resources RESOK, INST21END 0 ->
+  **F:\ls-dev\inst-c10\target\debug\loner-strike.exe 2F1F5AC21B49** (12-12 10:31) with ls-voice 71DE3DFBCE66, ls-intent
+  2290B73EB817, ls-tts 2B8DC2AF1CF5 beside it. `install-c10.ps1 -Check`: "ready: tester running=True outdated=[]".
 - Package and scripts (NOT installed; the coordinator asks the user):
   - F:\ls-dev\inst-c10: src = git -c core.autocrlf=true archive of d19cbb5cf + the files changed up to eeaa7e245 (SOURCE.txt), built by
     F:\ls-dev\c10\inst21.cmd (copy of inst20: ls-tts resources dir, sidecars from F:\ls-dev\c10), exe 69D4207526D3. **Needs one
