@@ -322,17 +322,36 @@ pub fn places(g: &Graph, nav: &Nav, marks: &[Mark]) -> Option<Places> {
         mean(&pts)
     };
     let all = |kind: &str| -> Vec<[f32; 3]> { marks.iter().filter(|m| m.kind == kind).map(middle).collect() };
-    let spot = |kind: &str, name: &str| mean(&all(kind)).map(on).or_else(|| named(name).map(on));
+    // (a spawn: its spawn points, else the nav's name for it, else that team's buy zone)
+    let buy = |team: &str| mean(&marks.iter().filter(|m| m.kind == "buy" && m.label.as_deref() == Some(team)).map(middle).collect::<Vec<_>>());
+    let spot = |kind: &str, name: &str, team: &str| mean(&all(kind)).map(on).or_else(|| named(name).map(on)).or_else(|| buy(team).map(on));
     let mut sites: Vec<(String, [f32; 3])> = marks.iter().filter(|m| m.kind == "bomb").enumerate().map(|(i, m)| (m.label.clone().unwrap_or_else(|| ((b'A' + i as u8) as char).to_string()), on(middle(m)))).collect();
     // (the names people know, when the nav has them: A is the one called A)
     if let (Some(a), Some(b)) = (named("BombsiteA"), named("BombsiteB")) {
-        let nearest = |p: [f32; 3]| sites.iter().min_by(|x, y| (x.1[0] - p[0]).hypot(x.1[1] - p[1]).total_cmp(&(y.1[0] - p[0]).hypot(y.1[1] - p[1]))).map(|s| s.1);
-        sites = vec![("A".into(), nearest(a).unwrap_or(on(a))), ("B".into(), nearest(b).unwrap_or(on(b)))];
+        // (the zone nearest the name, when there's one near it and the other site hasn't taken it)
+        let flat = |x: [f32; 3], p: [f32; 3]| (x[0] - p[0]).hypot(x[1] - p[1]);
+        let nearest = |p: [f32; 3], not: Option<[f32; 3]>| sites.iter().filter(|s| flat(s.1, p) < 1200.0 && Some(s.1) != not).min_by(|x, y| flat(x.1, p).total_cmp(&flat(y.1, p))).map(|s| s.1);
+        let sa = nearest(a, None).unwrap_or(on(a));
+        let sb = nearest(b, Some(sa)).unwrap_or(on(b));
+        sites = vec![("A".into(), sa), ("B".into(), sb)];
+    }
+    // (a map whose bomb zones don't give two sites: the ones the nav names that aren't one of them
+    // already, A, B and C as the game's place list has them)
+    if sites.len() < 2 {
+        for letter in ["A", "B", "C"] {
+            let Some(p) = named(&format!("Bombsite{letter}")).map(on) else { continue };
+            if sites.iter().all(|s| (s.1[0] - p[0]).hypot(s.1[1] - p[1]) > 600.0) {
+                sites.push((String::new(), p));
+            }
+        }
+        for (i, s) in sites.iter_mut().enumerate() {
+            s.0 = ((b'A' + i as u8) as char).to_string();
+        }
     }
     if sites.len() < 2 {
         return None;
     }
-    Some(Places { t: spot("t", "TSpawn")?, ct: spot("ct", "CTSpawn")?, sites })
+    Some(Places { t: spot("t", "TSpawn", "T")?, ct: spot("ct", "CTSpawn", "CT")?, sites })
 }
 
 // ---- the templates on the map (plans.ts fromTemplate) ------------------------------------------
@@ -714,6 +733,36 @@ mod tests {
         g2.keep_reachable(&[[100.0, 1000.0, 0.0]]);
         let p = g2.snap(1050.0, 950.0, Some(160.0));
         assert!(p[2] == 0.0 && !(p[0] >= 1000.0 && p[0] <= 1100.0 && p[1] >= 900.0 && p[1] <= 1000.0), "{p:?}");
+    }
+
+    /// A map without two bomb zones (or spawn points) still has its places from the nav's names
+    /// and the buy zones, so its night gets plans and the plan trail
+    #[test]
+    fn places_without_bomb_zones_come_from_the_navs_names_and_buy_zones() {
+        let mut n = nav();
+        n.places = vec!["BombsiteA".into(), "BombsiteB".into()];
+        for a in n.areas.iter_mut() {
+            let (x, y) = (a.lo[0], a.lo[1]);
+            a.place = if x >= 2800.0 && y < 400.0 { 1 } else if x >= 2800.0 && y >= 1600.0 { 2 } else { 0 };
+        }
+        let g = Graph::new(&n);
+        let m = |kind: &'static str, lo: [f32; 3], hi: [f32; 3], label: Option<&str>| Mark { kind, lo, hi, label: label.map(String::from) };
+        // no bomb zones and no spawn points: the nav's two sites, the buy zones for the spawns
+        let only_buy = vec![m("buy", [0.0, 800.0, 0.0], [300.0, 1200.0, 0.0], Some("T")), m("buy", [3000.0, 800.0, 0.0], [3199.0, 1200.0, 0.0], Some("CT"))];
+        let at = places(&g, &n, &only_buy).expect("places from the nav and buy zones");
+        assert_eq!(at.sites.iter().map(|s| s.0.as_str()).collect::<Vec<_>>(), ["A", "B"]);
+        assert!(at.sites[0].1[1] < 400.0 && at.sites[1].1[1] >= 1600.0, "{:?}", at.sites);
+        assert!(at.t[0] < 400.0 && at.ct[0] > 2800.0);
+        // one bomb zone: the nav names the other
+        let mut one = marks();
+        one.remove(1);
+        let at = places(&g, &n, &one).expect("one zone and the nav's other site");
+        assert_eq!(at.sites.len(), 2);
+        assert!(at.sites[1].1[1] >= 1600.0, "{:?}", at.sites);
+        // nothing to go on: no places
+        let mut bare = nav();
+        bare.places.clear();
+        assert!(places(&Graph::new(&bare), &bare, &one).is_none());
     }
 
     #[test]

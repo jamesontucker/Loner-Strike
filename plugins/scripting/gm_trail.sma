@@ -10,12 +10,19 @@
 	The way is the bot brain's (ls_plan trail <player> -> ls_plan_trail, cs_bot_ls_plans.cpp TrailAnswer):
 	the nav's shortest way through the stops still ahead, from your feet, asked about once a second.
 	Drawn with temporary entities sent to you alone (nothing on the client is changed), at most
-	TRAIL_DASHES dashes and the marker a second. It's gone once you're at the spot, dead, or the round's
-	gm_trail_until seconds old (a change after that shows it again for a while).
+	TRAIL_DASHES dashes and the marker a second. It shows until you get to your spot (and again when
+	the plan or your part of it changes, till you're there), or you're dead; with gm_trail_until set,
+	also only that many seconds into the round (a change after that shows it again for a while).
+
+	A Career night on a map the bots have no plans for (no bot nav yet, no bomb sites they can find):
+	said once in chat, "No tactic trail on this map: bots don't know it yet." (the app's Match night
+	page says it too), instead of nothing; and with a bot brain from before the trail (no
+	ls_plan_trail to ask), "No tactic trail in this game: its bot brain is older than the trail."
 
 	  gm_trail 1         the trail for people who haven't chosen (the app's Bots page, the overlay)
-	  gm_trail_until 40  seconds into the round it's shown (0: all round)
-	  /trail             on or off for you, kept for you (data/vault/gm_trail.vault)
+	  gm_trail_until 0   seconds into the round it's shown at most (0: till you're at your spot)
+	  /trail             on or off for you, kept for you (data/vault/gm_trail.vault); "trail" in the
+	                     console is the same, for a key (bind t trail)
 	  gm_trail_debug 1   logs each answer, and asks for the first bot of each side as if it were a person
 	                     (a bench check: the brain's answer for a person in its place)
 
@@ -58,6 +65,10 @@ new g_Said[33][96]               // the plan line last said to them
 new g_SaidWait[33][24]
 new g_State[33][8]
 new Float:g_ShowUntil[33]
+new bool:g_Reached[33]           // got to their spot of this plan part (hidden till it changes)
+// a Career night without plans: rounds a person on the trail got no plan, whether any plan was seen
+// on this map, whether it was said
+new g_NoPlanRounds, bool:g_PlanSeen, bool:g_NoPlanSaid, bool:g_NoPlanThisRound
 new g_Pending                    // asked, the answer comes with the next frame (a brain without ls_cmd)
 new g_Next = 1                   // round robin
 new Float:g_RoundAt
@@ -68,7 +79,7 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	ls_register_dictionaries()
 	g_pOn = register_cvar("gm_trail", "1")
-	g_pUntil = register_cvar("gm_trail_until", "40")
+	g_pUntil = register_cvar("gm_trail_until", "0")
 	g_pDebug = register_cvar("gm_trail_debug", "0")
 	register_clcmd("say /trail", "cmd_trail")
 	register_clcmd("say_team /trail", "cmd_trail")
@@ -154,6 +165,7 @@ public cmd_trail(id)
 		// (shown again now, for a while, even late in the round)
 		g_Said[id][0] = 0
 		g_SeenVer[id] = -1
+		g_Reached[id] = false
 		g_ShowUntil[id] = get_gametime() + 15.0
 	}
 	else
@@ -215,13 +227,55 @@ public ev_new_round()
 		g_Said[i][0] = 0
 		g_SaidWait[i][0] = 0
 		g_ShowUntil[i] = 0.0
+		g_Reached[i] = false
 	}
+	// (a round a person on the trail had no plan 3 s in: counted as the next one starts)
+	if (g_NoPlanThisRound)
+		g_NoPlanRounds++
+	g_NoPlanThisRound = false
 }
 
 public ev_round_start()
 {
 	g_Frozen = false
 	g_RoundAt = get_gametime()
+	remove_task(TASK_TICK + 1)
+	set_task(6.0, "task_no_plan_check", TASK_TICK + 1)
+}
+
+// A Career night where the bots have no plans for this map: said once, plainly (two rounds without a
+// plan, and none ever on this map: a playbook's "no plan" round or the knife round alone isn't it)
+public task_no_plan_check()
+{
+	// (a bot brain from before the trail: it can't be asked; said at the first live round)
+	if (!g_pAnswer || !g_pVer)
+	{
+		if (!g_NoPlanSaid && career_night())
+			say_no_trail("TRAIL_NO_BRAIN")
+		return
+	}
+	if (g_NoPlanSaid || g_PlanSeen || g_NoPlanRounds < 1 || !g_NoPlanThisRound || !career_night())
+		return
+	say_no_trail("TRAIL_NO_PLANS")
+}
+
+say_no_trail(const key[])
+{
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (!is_user_connected(i) || is_user_bot(i) || !g_On[i] || get_user_team(i) < 1 || get_user_team(i) > 2)
+			continue
+		client_print(i, print_chat, "%L", i, key)
+		g_NoPlanSaid = true
+	}
+	if (g_NoPlanSaid)
+		log_amx("[trail] no trail tonight (%s): said so", key)
+}
+
+bool:career_night()
+{
+	new p = get_cvar_pointer("gm_scrim_career")
+	return p && get_pcvar_num(p) != 0
 }
 
 clear_trail(id)
@@ -231,10 +285,13 @@ clear_trail(id)
 	g_State[id][0] = 0
 }
 
-// Whether it's shown to them now
+// Whether it's shown to them now: till they're at their spot (and after a change, till they're
+// there again), within gm_trail_until when it's set
 bool:showing(id)
 {
 	if (!g_On[id] || !g_Has[id] || equal(g_State[id], "there"))
+		return false
+	if (g_Reached[id] && get_gametime() > g_ShowUntil[id])
 		return false
 	return in_window(id)
 }
@@ -293,7 +350,7 @@ public task_tick()
 			continue
 		}
 		// (nothing new for them: asked a second ago, or past the time it's shown - a change still shows)
-		if (g_SeenVer[id] == ver && (now - g_AskedAt[id] < 1.0 || (!is_user_bot(id) && !in_window(id))))
+		if (g_SeenVer[id] == ver && (now - g_AskedAt[id] < 1.0 || (!is_user_bot(id) && (!in_window(id) || (g_Reached[id] && now > g_ShowUntil[id])))))
 			continue
 		g_AskedAt[id] = now
 		if (ls_brain_now("ls_plan trail %d%s", id, is_user_bot(id) ? " person" : ""))
@@ -326,16 +383,26 @@ read_answer(id)
 	if (equal(st, "none"))
 	{
 		clear_trail(id)
+		// (a person on the trail, 3 s into a live round, and the side has no plan)
+		new why[12]
+		argparse(ans, at, why, charsmax(why))
+		if (!is_user_bot(id) && equal(why, "noplan") && !g_Frozen && get_gametime() - g_RoundAt >= 3.0)
+			g_NoPlanThisRound = true
 		return
 	}
-	// "<stop>/<stops> <wait> <value>|<plan>|<part>|<place>|<spot>|<points>"
+	g_PlanSeen = true
+	// "<stop>/<stops> <wait> <value>|<plan>|<part>|<place>|<spot>|<points>": the value runs into the
+	// first bar ("0|2-2-1 B|..."), so it's what's before it - argparse would take "0|2-2-1" for the
+	// value, every field after it would be one off and the last bar never found: nothing said, nothing
+	// drawn (what the bench's logged answers never showed)
 	new stops[12], wait[4], value[12]
 	at = argparse(ans, at, stops, charsmax(stops))
 	at = at >= 0 ? argparse(ans, at, wait, charsmax(wait)) : -1
-	at = at >= 0 ? argparse(ans, at, value, charsmax(value)) : -1
 	new bar = at >= 0 ? contain(ans[at], "|") : -1
 	if (bar < 0)
 		return
+	copy(value, min(bar, charsmax(value)), ans[at])
+	trim(value)
 	new fields[4][96], pos = at + bar + 1
 	for (new f = 0; f < 4; f++)
 	{
@@ -365,15 +432,20 @@ read_answer(id)
 	parse(fields[3], sp[0], charsmax(sp[]), sp[1], charsmax(sp[]), sp[2], charsmax(sp[]))
 	for (new c = 0; c < 3; c++)
 		g_Spot[id][c] = str_to_num(sp[c])
-	new bool:wasThere = equal(g_State[id], "there") != 0
 	copy(g_State[id], charsmax(g_State[]), st)
 	g_Has[id] = n > 0
 	if (is_user_bot(id))
 		return
 	say_plan(id, fields[0], fields[1], fields[2], st)
 	say_wait(id, st, wait[0], str_to_float(value))
-	if (wasThere && !equal(st, "there"))
-		g_ShowUntil[id] = get_gametime() + 15.0
+	// (at their spot: hidden from now on, till the plan or their part changes - say_plan)
+	if (equal(st, "there") && !g_Reached[id])
+	{
+		g_Reached[id] = true
+		g_ShowUntil[id] = 0.0
+		if (get_pcvar_num(g_pDebug))
+			log_amx("[trail] person %d at the spot: hidden", id)
+	}
 	draw(id)
 }
 
@@ -406,6 +478,8 @@ say_plan(id, const plan[], const part[], const place[], const st[])
 	new bool:first = g_Said[id][0] == 0
 	copy(g_Said[id], charsmax(g_Said[]), key)
 	g_SaidWait[id][0] = 0
+	// (a new plan or part: shown till they're at the new spot)
+	g_Reached[id] = false
 	if (!first)
 		g_ShowUntil[id] = get_gametime() + 15.0
 	if (!g_On[id])

@@ -310,17 +310,98 @@ fn game_for(st: &Shared, c: &Career) -> Result<std::sync::Arc<crate::game::Game>
 /// The night's two plan files (playbook.rs), as (path in the game folder, text): `home` your clan
 /// (or a league match's first clan), `away` the other. Your clan plays your own Tactics plans for
 /// the map (each side that has none: a plain era book); the others their style's era playbook.
-/// None when the map's nav or bomb sites aren't there (the bots then play as they always do).
+/// None when the map's nav or bomb sites aren't there (the bots then play as they always do, and
+/// there's no plan trail: `plan_files_why` says why, and the Match night page and the game say so).
 fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str) -> Vec<(String, String)> {
-    let Some(m) = crate::tools::mapinfo::locate(g, map) else { return vec![] };
-    let Some(nav) = m.sibling("nav").and_then(|p| std::fs::read(p).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok()) else { return vec![] };
-    let Ok(bsp) = crate::goldsrc::bsp::Bsp::open(&m.bsp, false) else { return vec![] };
+    plan_files_why(g, c, map, home, away).unwrap_or_default()
+}
+
+/// Why a night gets no plan files, so no plan trail either
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) enum NoPlans {
+    /// the map isn't in the game
+    Map,
+    /// no bot nav the game reads (the bots make one the first time: plans come the next night)
+    Nav,
+    /// the nav and the map don't give two bomb sites and both spawns, or they can't be walked to
+    Sites,
+}
+
+impl NoPlans {
+    pub fn key(self) -> &'static str {
+        match self {
+            NoPlans::Map => "map",
+            NoPlans::Nav => "nav",
+            NoPlans::Sites => "sites",
+        }
+    }
+}
+
+/// The map's bot nav as the game finds it: the first maps/<map>.nav along the game's own folders
+/// (Condition Zero's own, its downloads, then 1.6's it falls back to; 1.6 never reads Condition
+/// Zero's). Condition Zero plays nuke and train from cstrike/maps with Valve's navs in czero/maps:
+/// next to the map there's none.
+pub(crate) fn game_nav(g: &crate::game::Game, m: &crate::tools::mapinfo::MapFile) -> Option<std::path::PathBuf> {
+    let f = crate::mapcopy::Finder::default();
+    let game = if g.is_czero() { "czero" } else { "cstrike" };
+    crate::mapcopy::map_folders(game)
+        .into_iter()
+        .filter(|d| g.is_czero() || !d.starts_with("czero"))
+        .find_map(|d| f.find(&g.hl.join(d), &format!("maps/{}.nav", m.name)))
+        .or_else(|| m.sibling("nav"))
+}
+
+/// The map's nav graph (walkable from the spawns) and its places, or why there are none
+fn plan_places(g: &crate::game::Game, map: &str) -> Result<(playbook::Graph, playbook::Places), NoPlans> {
+    let m = crate::tools::mapinfo::locate(g, map).ok_or(NoPlans::Map)?;
+    let nav = game_nav(g, &m).and_then(|p| std::fs::read(p).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok()).ok_or(NoPlans::Nav)?;
+    let bsp = crate::goldsrc::bsp::Bsp::open(&m.bsp, false).map_err(|_| NoPlans::Map)?;
     let marks = crate::tools::overview::find_marks(&bsp, &crate::goldsrc::entities::parse(&bsp.entities));
     let mut graph = playbook::Graph::new(&nav);
     // (only what's walkable from the spawns: no stop on a box top or a ledge island)
-    let Some(first) = playbook::places(&graph, &nav, &marks) else { return vec![] };
+    let first = playbook::places(&graph, &nav, &marks).ok_or(NoPlans::Sites)?;
     graph.keep_reachable(&[first.t, first.ct]);
-    let Some(at) = playbook::places(&graph, &nav, &marks) else { return vec![] };
+    let at = playbook::places(&graph, &nav, &marks).ok_or(NoPlans::Sites)?;
+    Ok((graph, at))
+}
+
+/// Whether a night on this map gets plans (and so the plan trail), cached by the map's and nav's
+/// files: the Match night page asks each time it's shown
+pub(crate) fn plans_check(g: &crate::game::Game, map: &str) -> Result<(), NoPlans> {
+    use std::collections::HashMap;
+    static SEEN: Mutex<Option<HashMap<String, Result<(), NoPlans>>>> = Mutex::new(None);
+    let stamp = |p: Option<std::path::PathBuf>| p.and_then(|p| std::fs::metadata(&p).ok().map(|m| (p, m))).map(|(p, m)| format!("{}:{}:{:?}", p.display(), m.len(), m.modified().ok())).unwrap_or_default();
+    let m = crate::tools::mapinfo::locate(g, map);
+    let key = format!("{}|{map}|{}|{}", g.dir.display(), stamp(m.as_ref().map(|m| m.bsp.clone())), stamp(m.as_ref().and_then(|m| game_nav(g, m))));
+    if let Some(r) = SEEN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|s| s.get(&key)) {
+        return *r;
+    }
+    let r = plan_places(g, map).map(|_| ());
+    SEEN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(key, r);
+    r
+}
+
+/// Whether the game's bot brain (its ReGameDLL, the server code the game runs) answers gm_trail's
+/// question (`ls_plan trail`, the cvar ls_plan_trail): a brain from before the trail plays the
+/// plans but draws nothing, without a word. Cached by the file's size and time.
+pub(crate) fn brain_has_trail(g: &crate::game::Game) -> bool {
+    use std::collections::HashMap;
+    static SEEN: Mutex<Option<HashMap<String, bool>>> = Mutex::new(None);
+    let mp = g.dir.join(crate::gamebin::MP);
+    let Ok(meta) = std::fs::metadata(&mp) else { return false };
+    let key = format!("{}:{}:{:?}", mp.display(), meta.len(), meta.modified().ok());
+    if let Some(b) = SEEN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|s| s.get(&key)) {
+        return *b;
+    }
+    const NEEDLE: &[u8] = b"ls_plan_trail";
+    let has = std::fs::read(&mp).is_ok_and(|d| d.windows(NEEDLE.len()).any(|w| w == NEEDLE));
+    SEEN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(key, has);
+    has
+}
+
+/// The night's plan files, or why there are none
+pub(crate) fn plan_files_why(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &str) -> Result<Vec<(String, String)>, NoPlans> {
+    let (graph, at) = plan_places(g, map)?;
     let book = |clan: &str| -> crate::tools::tactics::format::Tactics {
         let extra = if clan == c.clan.id { c.clan.extra.clone() } else { c.others.iter().find(|o| o.id == clan).map(|o| o.extra.clone()).unwrap_or_default() };
         let mut era = playbook::era_playbook(&graph, &at, &playbook::style_of(clan, &extra));
@@ -350,7 +431,31 @@ fn plan_files(g: &crate::game::Game, c: &Career, map: &str, home: &str, away: &s
     // (how well each player knows each plan: knows.rs)
     let names = |t: &crate::tools::tactics::format::Tactics| t.plans.iter().map(|p| p.name.clone()).collect::<Vec<_>>();
     let knows = knows::file_text(c, &season::five(c, home), &season::five(c, away), &names(&hb), &names(&ab));
-    vec![(format!("maps/{map}.{}.lsp", playbook::FILE_A), a), (format!("maps/{map}.{}.lsp", playbook::FILE_B), b), (format!("maps/{}.knows", knows::FILE), knows)]
+    Ok(vec![(format!("maps/{map}.{}.lsp", playbook::FILE_A), a), (format!("maps/{map}.{}.lsp", playbook::FILE_B), b), (format!("maps/{}.knows", knows::FILE), knows)])
+}
+
+/// A night played in your own game: each clan's plans into the game (not on a tryout: a 2v2 plays
+/// as bots do), the plan files and plans=1 (knows=1) in the match file night::write_night wrote, so
+/// gm_scrim points the brain at them and gm_trail draws the way to your part. Ok(why there are
+/// none), else Ok(None).
+fn plans_into_game(g: &crate::game::Game, c: &Career, n: &Night) -> Result<Option<NoPlans>, String> {
+    if n.kind == "tryout" {
+        return Ok(None);
+    }
+    let styled = knows::styled(c, n);
+    let plans = match plan_files_why(g, styled.as_ref().unwrap_or(c), &n.map, &c.clan.id, &n.vs) {
+        Ok(p) => p,
+        Err(why) => return Ok(Some(why)),
+    };
+    let ini = g.data.join(night::MATCH_FILE);
+    let knows = if plans.iter().any(|(p, _)| p.ends_with(".knows")) { "knows=1\r\n" } else { "" };
+    let text = std::fs::read_to_string(&ini).unwrap_or_default() + "plans=1\r\n" + knows;
+    let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
+    crate::sys::write_atomic(&ini, text.as_bytes()).map_err(fail)?;
+    for (rel, text) in plans {
+        crate::sys::write_atomic(&g.dir.join(rel), text.as_bytes()).map_err(fail)?;
+    }
+    Ok(None)
 }
 
 /// The match file with plans=1 when there are plan files (gm_scrim then switches them)
@@ -1462,20 +1567,10 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             }
             nn.extra.remove("feelApplied");
         }
-        // each clan's plans (not on a tryout: a 2v2 plays as bots do)
-        if n.kind != "tryout" {
-            let styled = knows::styled(&c, &n);
-            let plans = plan_files(&g, styled.as_ref().unwrap_or(&c), &n.map, &c.clan.id.clone(), &n.vs);
-            if !plans.is_empty() {
-                let ini = g.data.join(night::MATCH_FILE);
-                let knows = if plans.iter().any(|(p, _)| p.ends_with(".knows")) { "knows=1\r\n" } else { "" };
-                let text = std::fs::read_to_string(&ini).unwrap_or_default() + "plans=1\r\n" + knows;
-                let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
-                crate::sys::write_atomic(&ini, text.as_bytes()).map_err(fail)?;
-                for (rel, text) in plans {
-                    crate::sys::write_atomic(&g.dir.join(rel), text.as_bytes()).map_err(fail)?;
-                }
-            }
+        // each clan's plans (not on a tryout: a 2v2 plays as bots do). None: no plan trail tonight;
+        // the Match night page said so, the game says so (gm_trail), and the journal keeps why
+        if let Some(why) = plans_into_game(&g, &c, &n)? {
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "noplans", "night": n.id, "map": n.map, "why": why.key()}));
         }
         c.played = now();
         save::save_to(&save::dir(&c.id), &c)?;
@@ -1775,6 +1870,59 @@ async fn api_roster(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
         Err(e) => err(e),
     })
     .await
+}
+
+/// The plan trail tonight (Match night page): whether the night gets plans, and so the trail on
+/// the ground to your part of them, with your clan's plans for each side; else why not ("tryout": a
+/// 2v2 plays as bots do; "game": not this computer's game; or `NoPlans`'s). ?night= (default: the
+/// next one).
+async fn api_trail(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, axum::extract::Query(q): axum::extract::Query<ReportQuery>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let n = if q.night.is_empty() { c.next_night().cloned() } else { c.night(&q.night).cloned() };
+        let Some(n) = n else { return ok(json!({"ok": false, "why": "night"})) };
+        ok(trail_tonight(game_for(&st, &c).ok().as_deref(), &c, &n))
+    })
+    .await
+}
+
+/// What the Match night page says of the plan trail for a night (api_trail)
+fn trail_tonight(g: Option<&crate::game::Game>, c: &Career, n: &Night) -> Value {
+    let no = |why: &str| json!({"ok": false, "why": why, "map": n.map});
+    if n.kind == "tryout" {
+        return no("tryout");
+    }
+    let Some(g) = g else { return no("game") };
+    // (a game whose bot brain can't answer the trail: setup's brain from before it)
+    if !brain_has_trail(g) {
+        return no("brain");
+    }
+    if let Err(why) = plans_check(g, &n.map) {
+        return no(why.key());
+    }
+    let styled = knows::styled(c, n);
+    let files = match plan_files_why(g, styled.as_ref().unwrap_or(c), &n.map, &c.clan.id, &n.vs) {
+        Ok(f) => f,
+        Err(why) => return no(why.key()),
+    };
+    // (yours: the T plans of the first file, where your clan is on T; the CT plans of the second)
+    let names = |file: &str, side: &str| -> Vec<String> {
+        let text = files.iter().find(|(p, _)| p.ends_with(&format!(".{file}.lsp"))).map(|(_, t)| t.as_str()).unwrap_or("");
+        let mut v: Vec<String> = Vec::new();
+        for p in crate::tools::tactics::format::parse(text).map(|(t, _)| t.plans).unwrap_or_default() {
+            if p.side == side && !v.contains(&p.name) {
+                v.push(p.name);
+            }
+        }
+        v
+    };
+    json!({"ok": true, "map": n.map, "t": names(playbook::FILE_A, "t"), "ct": names(playbook::FILE_B, "ct")})
 }
 
 #[derive(Deserialize)]
@@ -2901,6 +3049,7 @@ pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/career/:id/feel", post(api_feel))
         .route("/api/career/:id/report", get(api_report))
+        .route("/api/career/:id/trail", get(api_trail))
         .route("/api/career/:id/scrapbook/:name", get(api_scrapbook_file))
         .route("/api/career", get(api_list))
         .route("/api/career/new", post(api_new))
@@ -3091,6 +3240,137 @@ mod tests {
     /// A Condition Zero night for the bench: `LS_CAREER_OUT=<dir> LS_SIM_HL=<a CZ server folder>
     /// cargo test career_cz_files -- --ignored` writes <dir>/czscrim (the preseason scrim as a
     /// skipped night, on de_dust2_cz, with both clans' plans when the map's nav is there)
+    /// A test game with the repo's ls_outpost as `map` (it has no bomb zones), its nav given the
+    /// names of two bomb sites at its two far ends when `named` (as a nav names them)
+    fn trail_game(root: &std::path::Path, map: &str, nav: Option<bool>) -> crate::game::Game {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/game/maps");
+        let maps = root.join("hl/cstrike/maps");
+        std::fs::create_dir_all(&maps).unwrap();
+        std::fs::write(root.join("hl/cstrike/liblist.gam"), "game \"Counter-Strike\"\n").unwrap();
+        std::fs::copy(src.join("ls_outpost.bsp"), maps.join(format!("{map}.bsp"))).unwrap();
+        if let Some(named) = nav {
+            let mut n = crate::goldsrc::nav::Nav::parse(&std::fs::read(src.join("ls_outpost.nav")).unwrap()).unwrap();
+            if named {
+                // (the areas at the west and east ends: A and B)
+                let xs: Vec<f32> = n.areas.iter().map(|a| (a.lo[0] + a.hi[0]) / 2.0).collect();
+                let (lo, hi) = (xs.iter().cloned().fold(f32::MAX, f32::min), xs.iter().cloned().fold(f32::MIN, f32::max));
+                let span = hi - lo;
+                n.places = vec!["BombsiteA".into(), "BombsiteB".into()];
+                for (a, x) in n.areas.iter_mut().zip(xs) {
+                    a.place = if x < lo + span * 0.12 { 1 } else if x > hi - span * 0.12 { 2 } else { 0 };
+                }
+                n.version = n.version.max(5);
+            }
+            std::fs::write(maps.join(format!("{map}.nav")), n.write()).unwrap();
+        }
+        // (a brain that answers the trail: its cvar's name in the server code)
+        let mp = root.join("hl/cstrike").join(crate::gamebin::MP);
+        std::fs::create_dir_all(mp.parent().unwrap()).unwrap();
+        std::fs::write(&mp, b"MZ...bot_ls_plans...ls_plan_trail...").unwrap();
+        crate::game::Game::with_app_dir(&root.join("hl"), "cstrike", &root.join("app"))
+    }
+
+    /// The plan trail's data reaches the game on a Career night played here: the two plan files
+    /// and plans=1 in the match file (gm_scrim points the brain at them, gm_trail asks it the way);
+    /// on a map the bots have no plans for, nothing is written and the Match night page and the
+    /// journal get why ("No tactic trail on this map: bots don't know it yet.")
+    #[test]
+    fn a_nights_plans_reach_the_game_or_it_says_why_not() {
+        let root = std::env::temp_dir().join(format!("ls-career-trail-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let mut c = new_career("c-trail", "cstrike", 1);
+        let id = c.nights.iter().find(|n| n.kind != "tryout").unwrap().id.clone();
+        // a map with no bomb zones whose nav names its two sites: plans from the nav's names
+        c.night_mut(&id).unwrap().map = "de_trailtest".into();
+        let n = c.night(&id).unwrap().clone();
+        let g = trail_game(&root.join("named"), "de_trailtest", Some(true));
+        let match_id = night::write_files(None, &g.dir, &g.data, &c, &n).unwrap();
+        assert!(!match_id.is_empty());
+        assert_eq!(plans_into_game(&g, &c, &n).unwrap(), None);
+        let ini = std::fs::read_to_string(g.data.join(night::MATCH_FILE)).unwrap();
+        assert!(ini.contains("plans=1\r\n"), "{ini}");
+        for f in [playbook::FILE_A, playbook::FILE_B] {
+            let text = std::fs::read_to_string(g.dir.join(format!("maps/de_trailtest.{f}.lsp"))).unwrap();
+            let (t, _) = crate::tools::tactics::format::parse(&text).unwrap();
+            assert!(t.plans.iter().any(|p| p.side == "t") && t.plans.iter().any(|p| p.side == "ct"), "{f}");
+        }
+        let v = trail_tonight(Some(&g), &c, &n);
+        assert_eq!(v["ok"], true, "{v}");
+        assert!(!v["t"].as_array().unwrap().is_empty() && !v["ct"].as_array().unwrap().is_empty(), "{v}");
+
+        // the same map with a nav that names nothing: no bomb sites to plan for
+        let g2 = trail_game(&root.join("plain"), "de_trailtest", Some(false));
+        night::write_files(None, &g2.dir, &g2.data, &c, &n).unwrap();
+        assert_eq!(plans_into_game(&g2, &c, &n).unwrap(), Some(NoPlans::Sites));
+        assert!(!std::fs::read_to_string(g2.data.join(night::MATCH_FILE)).unwrap().contains("plans=1"));
+        assert!(!g2.dir.join(format!("maps/de_trailtest.{}.lsp", playbook::FILE_A)).exists());
+        assert_eq!(trail_tonight(Some(&g2), &c, &n), json!({"ok": false, "why": "sites", "map": "de_trailtest"}));
+
+        // no nav yet (the bots make one the first time): said so
+        let g3 = trail_game(&root.join("nonav"), "de_trailtest", None);
+        assert_eq!(plans_into_game(&g3, &c, &n).unwrap(), Some(NoPlans::Nav));
+        assert_eq!(trail_tonight(Some(&g3), &c, &n)["why"], "nav");
+        // a map that isn't there; a tryout plays as bots do; no game here
+        let mut gone = n.clone();
+        gone.map = "de_nothere".into();
+        assert_eq!(trail_tonight(Some(&g3), &c, &gone)["why"], "map");
+        let mut tryout = n.clone();
+        tryout.kind = "tryout".into();
+        assert_eq!(plans_into_game(&g, &c, &tryout).unwrap(), None);
+        assert_eq!(trail_tonight(Some(&g), &c, &tryout)["why"], "tryout");
+        assert_eq!(trail_tonight(None, &c, &n)["why"], "game");
+        // setup's brain from before the trail (5.30.0.814-ls30): plans, but nothing would draw
+        std::fs::write(g.dir.join(crate::gamebin::MP), b"MZ...bot_ls_plans...older").unwrap();
+        assert_eq!(trail_tonight(Some(&g), &c, &n)["why"], "brain");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Condition Zero's nuke and train are played from cstrike/maps with Valve's navs in
+    /// czero/maps: the plans find the nav the game reads; 1.6 never reads Condition Zero's
+    #[test]
+    fn the_nav_is_found_where_the_game_reads_it() {
+        let root = std::env::temp_dir().join(format!("ls-career-nav-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let hl = root.join("hl");
+        for d in ["cstrike/maps", "czero/maps"] {
+            std::fs::create_dir_all(hl.join(d)).unwrap();
+        }
+        std::fs::write(hl.join("cstrike/liblist.gam"), "game \"Counter-Strike\"\n").unwrap();
+        std::fs::write(hl.join("czero/liblist.gam"), "game \"Condition Zero\"\n").unwrap();
+        std::fs::write(hl.join("cstrike/maps/de_nuke.bsp"), b"x").unwrap();
+        std::fs::write(hl.join("czero/maps/de_nuke.nav"), b"nav").unwrap();
+        let cz = crate::game::Game::with_app_dir(&hl, "czero", &root.join("app"));
+        let m = crate::tools::mapinfo::locate(&cz, "de_nuke").unwrap();
+        assert_eq!(game_nav(&cz, &m).unwrap(), hl.join("czero/maps/de_nuke.nav"));
+        let cs = crate::game::Game::with_app_dir(&hl, "cstrike", &root.join("app"));
+        let m = crate::tools::mapinfo::locate(&cs, "de_nuke").unwrap();
+        assert_eq!(game_nav(&cs, &m), None, "1.6 doesn't read czero/maps");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Which Career maps get plans (and so the plan trail) in a real game: `LS_SIM_HL=<a Half-Life
+    /// folder> [LS_TEST_MOD=czero] cargo test career_trail_maps -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn career_trail_maps() {
+        let hl = std::path::PathBuf::from(std::env::var("LS_SIM_HL").expect("LS_SIM_HL"));
+        let game = std::env::var("LS_TEST_MOD").unwrap_or_else(|_| "cstrike".into());
+        let g = crate::game::Game::new(&hl, &game);
+        let c = new_career("c-maps", &game, 1);
+        let mut all: Vec<&str> = (2003..=2013).flat_map(|y| era::pool(y).iter().copied()).chain(worlds::POOL.iter().copied()).collect();
+        all.sort();
+        all.dedup();
+        for m in all {
+            let map = map_for(&game, m);
+            let f = crate::tools::mapinfo::locate(&g, &map);
+            let nav = f.as_ref().and_then(|f| game_nav(&g, f).map(|p| p.display().to_string()));
+            // (before: only a nav next to the map counted)
+            let beside = f.as_ref().is_some_and(|f| f.sibling("nav").is_some());
+            let r = plan_files_why(&g, &c, &map, "bh", "ns").map(|f| f.len());
+            println!("TRAILMAP {game} {map}: {:?} nav={nav:?} beside_map={beside}", r.map_err(|w| w.key()));
+        }
+    }
+
     #[test]
     #[ignore]
     fn career_cz_files() {

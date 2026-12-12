@@ -231,7 +231,7 @@
     "on": "On",
     "off": "Off",
     "saving": "Saving…",
-    "info": "When the bots pick a plan for the round, the way to your part of it shows on the floor for you, with a marker at your spot. In the game, /trail turns it off or on for you."
+    "info": "When the bots pick a plan for the round, the way to your part of it shows on the floor for you, with a marker at your spot, until you get there (and again when the plan changes). In the game, say /trail to turn it off or on for you, or bind a key to trail in the console (bind t trail)."
   },
   "botVoices": {
     "title": "Bot voices",

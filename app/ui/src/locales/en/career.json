@@ -2518,6 +2518,15 @@
       "fivePlay": "Tonight's five: {{names}}.",
       "recorded": "Every round is recorded for the coach.",
       "notRecorded": "Tonight isn't recorded for Replay.",
+      "trailOn": "Tonight's plan: {{t}} on T, {{ct}} on CT. Follow the trail on the ground to your part of it.",
+      "trailOnCaller": "Tonight's plan: the caller's pick each round. Follow the trail on the ground to your part of it.",
+      "trailNone": "No tactic trail on this map: bots don't know it yet.",
+      "trailWhy": {
+        "nav": "There's no bot nav for {{map}} yet. The bots make one the first time they play it, and the trail comes with the next night there.",
+        "sites": "The bots can't find {{map}}'s two bomb sites, so they have no plans for it.",
+        "map": "{{map}} isn't in your game yet.",
+        "brain": "Your game's bot brain is older than the trail: the bots play their plans, but it can't show you the way. The next Loner-Strike update brings it."
+      },
       "theirForm_one": "{{clan}} won {{won}} of their last {{count}}.",
       "theirForm_other": "{{clan}} won {{won}} of their last {{count}}.",
       "theyStack": "They go {{site}} on T.",
