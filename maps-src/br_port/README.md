@@ -23,12 +23,13 @@ then the nav (`navgen.py`, below) and the overview, as br_valley does.
 | `navgen.py` | the bots' nav from the .bsp in ~40 s (br_valley's, with the water: see below); `--check br_port.layers.json` runs the map's checks on the compiled hulls |
 | `radar_marks.py` | after the Radar maker: a yellow arrow over every stair trench and hatch (the ways down), nothing outside the play square |
 | `sightlines.py` | the share of point pairs 1.5-3k apart that see each other (eye 64, target 48, points every 256 on dry ground) |
-| `../../plugins/game/` | what ships: `maps/br_port.bsp/.nav/.res` (and the `.lsv` once a server has built it), `overviews/br_port.bmp/.txt` |
+| `../../plugins/game/` | what ships: `maps/br_port.bsp/.nav/.res/.lsv` (the nav analyzed, the map knowledge built on the bench), `overviews/br_port.bmp/.txt` |
 
 Rebuild (v1 only, before the hand edit): `python3 build_map.py` (with `LS_WADTEX=<file of "wad name w h" lines>` it
 also checks every texture is in the three WADs), compile in the map editor (Normal, then Final), then
 `python3 navgen.py <game>/cstrike/maps/br_port.bsp <game>/cstrike/maps/br_port.nav --check br_port.layers.json`, load
-the map once so the bots build their knowledge (.lsv), redo the overview (Radar maker; it writes the .res too), then
+the map with one bot in and run `bot_nav_analyze` (it saves the nav), load it again so the bots build their knowledge
+(.lsv), redo the overview (Radar maker; it writes the .res too), then
 `python3 radar_marks.py <game>/cstrike/overviews/br_port.bmp`.
 
 ## Size and height
