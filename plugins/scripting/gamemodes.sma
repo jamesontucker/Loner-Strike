@@ -2798,7 +2798,17 @@ apply_ls_cvars()
 {
 	if (!cvar_exists("bot_ls_fight") || g_Career)
 		return
-	new st = get_cvar_num("gm_botstyle")
+	// (gm_botstyle is gm_humanbots' own cvar: with that plugin not loaded it isn't there and would read 0, "Original",
+	// switching the brain off without a word - a missing one counts as 1, the brain on, and says so once)
+	static bool:s_NoStyleSaid
+	new st = 1
+	if (get_cvar_pointer("gm_botstyle"))
+		st = get_cvar_num("gm_botstyle")
+	else if (!s_NoStyleSaid)
+	{
+		s_NoStyleSaid = true
+		log_amx("gm_botstyle isn't registered (gm_humanbots not loaded?): the bot brain stays on, as style 1")
+	}
 	new bool:original = st == 0
 	new bool:steered = steered_mode(g_Cur)
 	new bool:off = original || steered
