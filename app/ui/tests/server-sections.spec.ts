@@ -258,6 +258,19 @@ test("Settings › Overlay is the overlay settings' home; Career › Overlay sho
   await expect(borderless).toHaveAttribute("aria-checked", "true");
   await expect(ov.getByRole("switch", { name: "Loner-Strike menu key in the game" })).toHaveAttribute("aria-checked", "true");
   await expect(ov).toContainText("The overlay on your phone, with the QR code: on");
+  // the overlay key: on by default (F9), another key, said plainly; off
+  const key = ov.getByRole("switch", { name: "Overlay key" });
+  await expect(key).toHaveAttribute("aria-checked", "true");
+  await expect(ov.locator(".overlay-key-setting")).toContainText("Press F9 in a game you started from");
+  await ov.getByRole("combobox", { name: "The overlay key" }).selectOption("f8");
+  await expect.poll(() => posts.find(([p, b]) => p === "/api/app/overlay/settings" && b?.key)?.[1]).toEqual({ key: "f8" });
+  await expect(ov.locator(".overlay-key-setting")).toContainText("Press F8");
+  // (the select and the switch side by side)
+  const [sel, sw] = [await ov.getByRole("combobox", { name: "The overlay key" }).boundingBox(), await key.boundingBox()];
+  expect(Math.abs(sel!.y + sel!.height / 2 - (sw!.y + sw!.height / 2))).toBeLessThan(8);
+  await key.click();
+  await expect(key).toHaveAttribute("aria-checked", "false");
+  await expect(ov.locator(".overlay-key-setting")).toContainText("no key is bound for the overlay");
   await ov.getByRole("button", { name: "Open the overlay" }).click();
   await expect.poll(() => posts.some(([p]) => p === "/api/app/overlay")).toBe(true);
   await shot(page, "settings-overlay");

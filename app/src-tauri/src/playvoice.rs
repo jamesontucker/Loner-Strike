@@ -98,11 +98,16 @@ pub fn supported() -> bool {
 
 /// userconfig.cfg's text without our block, and whether it had one.
 pub fn strip_block(text: &str) -> (String, bool) {
+    strip_block_of(text, START, END)
+}
+
+/// The same for any of the app's blocks (`start` and `end` its marker lines; the overlay key has one too).
+pub fn strip_block_of(text: &str, start_line: &str, end_line: &str) -> (String, bool) {
     let lines: Vec<&str> = text.split_inclusive('\n').collect();
-    let start = lines.iter().position(|l| l.trim() == START);
+    let start = lines.iter().position(|l| l.trim() == start_line);
     let Some(s) = start else { return (text.to_string(), false) };
     // (an end cut by hand: the block is taken to run to the file's end)
-    let e = lines[s + 1..].iter().position(|l| l.trim() == END).map(|e| s + 1 + e).unwrap_or(lines.len() - 1);
+    let e = lines[s + 1..].iter().position(|l| l.trim() == end_line).map(|e| s + 1 + e).unwrap_or(lines.len() - 1);
     let mut out: String = lines[..s].concat();
     out.push_str(&lines[e + 1..].concat());
     (out, true)
@@ -110,7 +115,12 @@ pub fn strip_block(text: &str) -> (String, bool) {
 
 /// The text with `block` at its end (none: the block taken out). Line endings follow the file's.
 pub fn with_block(text: &str, block: &[String]) -> String {
-    let (mut out, _) = strip_block(text);
+    with_block_of(text, block, START, END)
+}
+
+/// The same for any of the app's blocks.
+pub fn with_block_of(text: &str, block: &[String], start_line: &str, end_line: &str) -> String {
+    let (mut out, _) = strip_block_of(text, start_line, end_line);
     if block.is_empty() {
         return out;
     }
@@ -118,13 +128,13 @@ pub fn with_block(text: &str, block: &[String]) -> String {
     if !out.is_empty() && !out.ends_with('\n') {
         out.push_str(nl);
     }
-    out.push_str(START);
+    out.push_str(start_line);
     out.push_str(nl);
     for l in block {
         out.push_str(l);
         out.push_str(nl);
     }
-    out.push_str(END);
+    out.push_str(end_line);
     out.push_str(nl);
     out
 }

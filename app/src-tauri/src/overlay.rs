@@ -5,12 +5,32 @@
 //! - **The window**: "overlay", no frame, always on top, off the taskbar, on every desktop (a Mac:
 //!   over CrossOver's window), 440 x 720 at the right edge of the screen. It's the app's own page
 //!   with ?overlay=1 (App.tsx: a slim bar to drag it and close it).
-//! - **Opening it**: the app's Overlay button, or from inside the game: say /overlay, or bind a key
-//!   to `ls_overlay` (gm_extras writes data/gamemodes/lsoverlay/toggle.cmd; looked at three times a
-//!   second here). A key on the computer isn't used: it would take the key from the game, and on a
-//!   Mac it needs Input Monitoring.
-//! - Over a game in true fullscreen a window can't show on Windows (the game owns the screen):
-//!   play windowed or borderless, or use the phone page.
+//! - **Opening it**: the app's Overlay button, or from inside the game: the overlay key (F9 unless
+//!   changed: Settings › Overlay), say /overlay, or any key bound to `ls_overlay` (gm_extras writes
+//!   data/gamemodes/lsoverlay/toggle.cmd; looked at three times a second here). A key on the computer
+//!   isn't used: it would take the key from the game, and on a Mac it needs Input Monitoring.
+//! - **The overlay key**: on by default, the app binds it in the game for you, in its own block of
+//!   userconfig.cfg (the game runs it after config.cfg every start), before every Play start and at
+//!   once in a game that's hosting. Never over a key the player uses: a key bound to something else
+//!   (config.cfg or their own userconfig lines) isn't taken, and the setting says so. Turned off or
+//!   moved, the block unbinds the key until config.cfg no longer has ours (playvoice.rs does the
+//!   same for push to talk).
+//! - **Open = the mouse**: opening takes the focus from the game, so the game lets go of the cursor
+//!   (GoldSrc, SDL2: relative mouse mode only holds while its window has the focus; Windows needs
+//!   tao's force-to-front, a Mac the app activated, CrossOver's window losing key focus). The window
+//!   that had the focus (the game) is remembered.
+//! - **Back to the game**: the key again (the page hears it while it has the focus; the game's own
+//!   key otherwise), or Back to game: the overlay hides (kept, so it opens again at once where it was)
+//!   and the game gets the focus back, so it takes the mouse again (Windows: SetForegroundWindow, and
+//!   restored when it was minimized; a Mac: the game's program activated; Linux: the window manager
+//!   gives it back as the overlay hides).
+//! - **Moved and sized** by its bar (the overlay capability lets the page start a drag) and edges;
+//!   where it was is kept while the app runs and, through the window-state plugin, after.
+//! - Over a game in true fullscreen a window can't show on Windows (the game owns the screen; it
+//!   minimizes when the overlay takes the focus): the overlay says so once, with how to switch to
+//!   borderless (Play starts it borderless; or the game's own video settings). Seen from the game's
+//!   video settings (Windows: HKCU\Software\Valve\Half-Life\Settings ScreenWindowed) or from the
+//!   game minimizing as the overlay opened.
 //!
 //! - **What it shows** (views/overlay): a panel with the Game, Bots, Orders and Maps tabs, and a
 //!   Career tab during a Career night (mode, map and bots are the league's then); the whole app is
@@ -20,6 +40,9 @@
 //!   (gamemodes' lsmenu, for true fullscreen) instead of this window (lsoverlay/menu.on).
 //!
 //!   POST /api/app/overlay   {on?: bool}: opens or closes it (no "on": the other way round)
+//!   GET/POST /api/app/overlay/settings  {borderless, menu, key_on, key, told_fullscreen}; the GET
+//!   also says the keys that can be picked, a key already used in the game (conflict) and whether
+//!   the game looks to be in true fullscreen
 
 use crate::panel_api::from_panel;
 use crate::server::Shared;
@@ -27,9 +50,13 @@ use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode};
 use axum::routing::{get, post};
 use axum::{Json, Router};
-use serde::Deserialize;
+use crate::tools::playercfg;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::sync::OnceLock;
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Mutex, OnceLock};
 use tauri::Manager;
 
 /// The app page's address (main.rs), for the overlay's own copy of it
@@ -48,24 +75,47 @@ pub fn url_for(base: &str) -> String {
     format!("{path}{sep}overlay=1{hash}")
 }
 
+/// Shown now (a hidden one is kept, to open again at once where it was)
 pub fn is_open(app: &tauri::AppHandle) -> bool {
-    app.get_webview_window(LABEL).is_some()
+    app.get_webview_window(LABEL).is_some_and(|w| w.is_visible().unwrap_or(false))
 }
 
-/// Opens it (or brings it forward) or closes it
+/// The window that had the focus when the overlay opened (the game's), to give it back
+static BEFORE: Mutex<Option<focus::Prev>> = Mutex::new(None);
+/// The game minimized as the overlay took the focus: it's in true fullscreen
+static SEEN_FULLSCREEN: AtomicBool = AtomicBool::new(false);
+/// Play started the game borderless this time (so its saved video mode doesn't count)
+pub static STARTED_BORDERLESS: AtomicBool = AtomicBool::new(false);
+
+/// Opens it with the focus (or brings it forward), or hides it and gives the focus back to the game.
+/// On the app's main thread.
 pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
     if let Some(w) = app.get_webview_window(LABEL) {
         if on {
+            let was_shown = w.is_visible().unwrap_or(false);
+            if !was_shown {
+                remember_front();
+            }
             let _ = w.show();
             let _ = w.set_always_on_top(true);
+            let _ = w.set_focus();
+            if !was_shown && from_game() {
+                cursor_onto(&w);
+            }
+            watch_fullscreen();
             return Ok(true);
         }
-        w.close().map_err(|e| e.to_string())?;
+        let had_focus = w.is_focused().unwrap_or(false);
+        save_place(&w);
+        w.hide().map_err(|e| e.to_string())?;
+        give_back(had_focus);
         return Ok(false);
     }
     if !on {
+        give_back(false);
         return Ok(false);
     }
+    remember_front();
     let base = BASE.get().cloned().ok_or("the app's page isn't up yet")?;
     let url = tauri::Url::parse(&url_for(&base)).map_err(|e| e.to_string())?;
     let (w, h) = (440.0, 720.0);
@@ -77,15 +127,366 @@ pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
         .always_on_top(true)
         .skip_taskbar(true)
         .visible_on_all_workspaces(true)
-        .focused(false)
+        .resizable(true)
+        .focused(true)
         .disable_drag_drop_handler();
     // (at the right edge of the screen, a little down from the top)
     if let Ok(Some(m)) = app.primary_monitor() {
         let size = m.size().to_logical::<f64>(m.scale_factor());
         b = b.position((size.width - w - 16.0).max(0.0), 60.0);
     }
-    b.build().map_err(|e| e.to_string())?;
+    let w = b.build().map_err(|e| e.to_string())?;
+    // (where it was last time, when that's still on a screen)
+    if let Some([x, y, pw, ph]) = saved_place(app) {
+        let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
+        let _ = w.set_size(tauri::PhysicalSize::new(pw.max(200) as u32, ph.max(200) as u32));
+    }
+    let _ = w.set_focus();
+    if from_game() {
+        cursor_onto(&w);
+    }
+    watch_fullscreen();
     Ok(true)
+}
+
+/// It was opened over another program (the game), not from the app's own window
+fn from_game() -> bool {
+    BEFORE.lock().unwrap_or_else(|e| e.into_inner()).is_some()
+}
+
+/// Notes the window with the focus now, when it isn't one of ours (the game, as its key opened it)
+fn remember_front() {
+    let f = focus::front();
+    *BEFORE.lock().unwrap_or_else(|e| e.into_inner()) = f;
+}
+
+/// The focus back to the window that had it before the overlay opened (when the overlay had it:
+/// a game that already took it back keeps it)
+fn give_back(had_focus: bool) {
+    let prev = BEFORE.lock().unwrap_or_else(|e| e.into_inner()).take();
+    if let Some(p) = prev.filter(|_| had_focus || focus::ours_in_front()) {
+        focus::back_to(p);
+    }
+}
+
+/// A moment after opening: the game that had the focus minimized, so it's in true fullscreen
+fn watch_fullscreen() {
+    let Some(p) = *BEFORE.lock().unwrap_or_else(|e| e.into_inner()) else { return };
+    std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(900));
+        if focus::minimized(p) {
+            SEEN_FULLSCREEN.store(true, Ordering::SeqCst);
+        }
+    });
+}
+
+/// Giving the focus to another program's window and back (the game's).
+mod focus {
+    #[cfg(windows)]
+    pub type Prev = isize;
+    #[cfg(target_os = "macos")]
+    pub type Prev = i32;
+    #[cfg(not(any(windows, target_os = "macos")))]
+    pub type Prev = ();
+
+    #[cfg(windows)]
+    use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId, IsIconic, IsWindow, SetForegroundWindow, ShowWindow, SW_RESTORE};
+
+    /// Whose window it is
+    #[cfg(windows)]
+    fn pid_of(h: isize) -> u32 {
+        let mut pid = 0u32;
+        unsafe { GetWindowThreadProcessId(h as _, &mut pid) };
+        pid
+    }
+
+    /// The window with the focus, when it's another program's (Windows: the window; a Mac: the program)
+    #[cfg(windows)]
+    pub fn front() -> Option<Prev> {
+        let h = unsafe { GetForegroundWindow() } as isize;
+        (h != 0 && pid_of(h) != std::process::id()).then_some(h)
+    }
+    #[cfg(target_os = "macos")]
+    pub fn front() -> Option<Prev> {
+        use objc2::runtime::AnyObject;
+        use objc2::{class, msg_send};
+        unsafe {
+            let ws: *mut AnyObject = msg_send![class!(NSWorkspace), sharedWorkspace];
+            if ws.is_null() {
+                return None;
+            }
+            let app: *mut AnyObject = msg_send![ws, frontmostApplication];
+            if app.is_null() {
+                return None;
+            }
+            let pid: i32 = msg_send![app, processIdentifier];
+            (pid > 0 && pid as u32 != std::process::id()).then_some(pid)
+        }
+    }
+    #[cfg(not(any(windows, target_os = "macos")))]
+    pub fn front() -> Option<Prev> {
+        None
+    }
+
+    /// One of the app's own windows has the focus (so giving it away is ours to do)
+    #[cfg(windows)]
+    pub fn ours_in_front() -> bool {
+        let h = unsafe { GetForegroundWindow() } as isize;
+        h != 0 && pid_of(h) == std::process::id()
+    }
+    #[cfg(target_os = "macos")]
+    pub fn ours_in_front() -> bool {
+        front().is_none()
+    }
+    #[cfg(not(any(windows, target_os = "macos")))]
+    pub fn ours_in_front() -> bool {
+        false
+    }
+
+    /// The focus to it (restored first when it was minimized)
+    #[cfg(windows)]
+    pub fn back_to(h: Prev) {
+        unsafe {
+            if IsWindow(h as _) == 0 {
+                return;
+            }
+            if IsIconic(h as _) != 0 {
+                ShowWindow(h as _, SW_RESTORE);
+            }
+            SetForegroundWindow(h as _);
+        }
+    }
+    #[cfg(target_os = "macos")]
+    pub fn back_to(pid: Prev) {
+        use objc2::runtime::AnyObject;
+        use objc2::{class, msg_send};
+        unsafe {
+            let app: *mut AnyObject = msg_send![class!(NSRunningApplication), runningApplicationWithProcessIdentifier: pid];
+            if !app.is_null() {
+                // (NSApplicationActivateIgnoringOtherApps: needed before macOS 14, ignored after)
+                let _: bool = msg_send![app, activateWithOptions: 2usize];
+            }
+        }
+    }
+    #[cfg(not(any(windows, target_os = "macos")))]
+    pub fn back_to(_: Prev) {}
+
+    /// Minimized now
+    #[cfg(windows)]
+    pub fn minimized(h: Prev) -> bool {
+        unsafe { IsWindow(h as _) != 0 && IsIconic(h as _) != 0 }
+    }
+    #[cfg(not(windows))]
+    pub fn minimized(_: Prev) -> bool {
+        false
+    }
+}
+
+// ---- the overlay key -------------------------------------------------------------------
+
+pub const KEY_START: &str = "// >>> Loner-Strike: overlay key (start)";
+pub const KEY_END: &str = "// <<< Loner-Strike: overlay key (end)";
+const CMD: &str = "ls_overlay";
+pub const DEFAULT_KEY: &str = "f9";
+/// The keys it can be: ones nobody types with (the overlay's page hears it too, and a letter would
+/// close it while you type in it)
+pub const KEYS: &[&str] = &["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "ins", "del", "home", "end", "pgup", "pgdn", "pause"];
+
+/// The overlay's own settings (the app's settings.json `overlay`): its key, where it was, the note
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+#[serde(default)]
+pub struct Prefs {
+    /// no key bound for it (it's bound by default)
+    pub off: bool,
+    /// the game's name for the key ("f9"); empty: F9
+    pub key: String,
+    /// per game folder: the keys this bound and what they did before ("" nothing)
+    pub bound: BTreeMap<String, BTreeMap<String, String>>,
+    /// the true-fullscreen note was shown (once)
+    pub told_fullscreen: bool,
+    /// where it was last, on screen pixels: x, y, width, height
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub place: Option<[i32; 4]>,
+}
+
+impl Prefs {
+    /// The key: the one picked, F9 otherwise
+    pub fn key(&self) -> String {
+        playercfg::key_name(&self.key).filter(|k| KEYS.contains(&k.as_str())).unwrap_or_else(|| DEFAULT_KEY.into())
+    }
+}
+
+/// Keeps where it is now, for the next time it's made (the window-state plugin leaves it alone:
+/// main.rs; a hidden overlay is only kept while the app runs)
+fn save_place(w: &tauri::WebviewWindow) {
+    if let (Ok(p), Ok(sz)) = (w.outer_position(), w.inner_size()) {
+        if sz.width >= 200 && sz.height >= 200 {
+            let place = [p.x, p.y, sz.width as i32, sz.height as i32];
+            crate::app_api::edit_settings(|s| s.overlay.place = Some(place));
+        }
+    }
+}
+
+/// The saved place, when it's still on one of the screens (a monitor unplugged since: the default)
+fn saved_place(app: &tauri::AppHandle) -> Option<[i32; 4]> {
+    let p = crate::app_api::load_settings().overlay.place?;
+    let on_screen = app.available_monitors().ok()?.iter().any(|m| {
+        let (mp, ms) = (m.position(), m.size());
+        let (cx, cy) = (p[0] + 40, p[1] + 15);
+        cx >= mp.x && cy >= mp.y && cx < mp.x + ms.width as i32 && cy < mp.y + ms.height as i32
+    });
+    on_screen.then_some(p)
+}
+
+/// Opened from the game: the mouse onto the overlay, where it shows (over the game's window the
+/// game keeps it hidden even once it has let go of it). Again a moment later: the game may still
+/// put it back in its middle until it has seen that it lost the focus.
+fn cursor_onto(w: &tauri::WebviewWindow) {
+    let place = |w: &tauri::WebviewWindow| {
+        if let Ok(sz) = w.inner_size() {
+            let _ = w.set_cursor_position(tauri::PhysicalPosition::new(sz.width as i32 / 2, (sz.height as i32 / 5).clamp(60, 160)));
+        }
+    };
+    place(w);
+    let w = w.clone();
+    std::thread::spawn(move || {
+        for ms in [150, 400] {
+            std::thread::sleep(std::time::Duration::from_millis(ms));
+            if !w.is_visible().unwrap_or(false) || !w.is_focused().unwrap_or(false) {
+                return;
+            }
+            // (already on it, maybe moved there by the player: left alone)
+            let inside = match (w.cursor_position(), w.outer_position(), w.outer_size()) {
+                (Ok(c), Ok(p), Ok(sz)) => c.x >= p.x as f64 && c.y >= p.y as f64 && c.x < (p.x + sz.width as i32) as f64 && c.y < (p.y + sz.height as i32) as f64,
+                _ => false,
+            };
+            if !inside {
+                place(&w);
+            }
+        }
+    });
+}
+
+fn key_prefs() -> Prefs {
+    crate::app_api::load_settings().overlay
+}
+
+fn ours(c: &str) -> bool {
+    c.trim().eq_ignore_ascii_case(CMD)
+}
+
+fn quotable(c: &str) -> bool {
+    !c.is_empty() && !c.contains('"') && crate::rcon::wire_safe(c)
+}
+
+/// The block's lines and the keys we've bound that are still remembered, and the command already on
+/// the key when it's the player's (then it isn't taken). `binds`: the game's binds without our block
+/// (config.cfg, then the player's userconfig lines); `cfg_binds`: config.cfg's own (it keeps ours
+/// until the game saves it again).
+pub fn plan_key(key: Option<&str>, binds: &BTreeMap<String, String>, cfg_binds: &BTreeMap<String, String>, bound: &BTreeMap<String, String>) -> (Vec<String>, BTreeMap<String, String>, Option<String>) {
+    // the key is the player's: someone else's command on it
+    let conflict = key.and_then(|k| binds.get(k)).filter(|c| !ours(c) && !c.trim().is_empty()).cloned();
+    let key = key.filter(|_| conflict.is_none());
+    let mut keep = bound.clone();
+    // a key config.cfg no longer has on ours is back to normal: forgotten
+    keep.retain(|k, _| key == Some(k.as_str()) || cfg_binds.get(k).is_some_and(|c| ours(c)));
+    // ours that we don't remember (settings lost): unbound
+    for (k, c) in cfg_binds {
+        if ours(c) && !keep.contains_key(k) && key != Some(k.as_str()) {
+            keep.insert(k.clone(), String::new());
+        }
+    }
+    if let Some(k) = key {
+        keep.entry(k.to_string()).or_default();
+    }
+    let lines = keep
+        .iter()
+        .map(|(k, was)| {
+            if key == Some(k.as_str()) {
+                format!("bind \"{k}\" \"{CMD}\"")
+            } else if quotable(was) && !ours(was) {
+                format!("bind \"{k}\" \"{was}\"")
+            } else {
+                format!("unbind \"{k}\"")
+            }
+        })
+        .collect();
+    (lines, keep, conflict)
+}
+
+/// The game's binds without our block, and config.cfg's own
+fn game_binds(dir: &Path) -> (BTreeMap<String, String>, BTreeMap<String, String>) {
+    let read = |f: &str| crate::sys::read_latin1(&dir.join(f)).unwrap_or_default();
+    let mut cfg = playercfg::Sets::default();
+    cfg.read(&read("config.cfg"));
+    let mut all = cfg.clone();
+    all.read(&crate::playvoice::strip_block_of(&read(playercfg::FILE), KEY_START, KEY_END).0);
+    (all.binds, cfg.binds)
+}
+
+/// The key already used for something else in `dir`'s game (its command), with the settings now
+fn conflict_in(dir: &Path, p: &Prefs) -> Option<String> {
+    if p.off {
+        return None;
+    }
+    let (binds, _) = game_binds(dir);
+    binds.get(&p.key()).filter(|c| !ours(c) && !c.trim().is_empty()).cloned()
+}
+
+/// Brings `dir`'s userconfig.cfg in line with the settings (and remembers the keys it bound). The
+/// block's lines (for a game that's running), and the player's command on the key when it's taken.
+pub fn sync_userconfig(dir: &Path) -> Result<(Vec<String>, Option<String>), String> {
+    let p = key_prefs();
+    let id = dir.to_string_lossy().into_owned();
+    let bound = p.bound.get(&id).cloned().unwrap_or_default();
+    let (binds, cfg_binds) = game_binds(dir);
+    let key = (!p.off).then(|| p.key());
+    let (lines, keep, conflict) = plan_key(key.as_deref(), &binds, &cfg_binds, &bound);
+    let path = dir.join(playercfg::FILE);
+    let old = crate::sys::read_latin1(&path).unwrap_or_default();
+    let new = crate::playvoice::with_block_of(&old, &lines, KEY_START, KEY_END);
+    if new != old && !(old.is_empty() && lines.is_empty()) {
+        crate::safety::before("Overlay", "Changed userconfig.cfg", &path);
+        crate::sys::make_writable(&path);
+        crate::sys::write_latin1_atomic(&path, &new).map_err(|e| crate::i18n::Msg::new("overlay.couldntSaveKey", "Couldn't save the overlay key in userconfig.cfg ({{reason}}).").arg("reason", &e).en())?;
+    }
+    if keep != bound {
+        crate::app_api::edit_settings(|s| {
+            if keep.is_empty() {
+                s.overlay.bound.remove(&id);
+            } else {
+                s.overlay.bound.insert(id.clone(), keep.clone());
+            }
+        });
+    }
+    Ok((lines, conflict))
+}
+
+/// Before Play starts the game: the key's lines in place for this start (and whether it's borderless)
+pub fn before_play(dir: &Path, borderless: bool) {
+    STARTED_BORDERLESS.store(borderless, Ordering::SeqCst);
+    if let Err(e) = sync_userconfig(dir) {
+        crate::diagnostics::log_error("overlay key", &e);
+    }
+}
+
+/// Whether the game looks to be in true fullscreen: it minimized as the overlay opened, or (Windows)
+/// its saved video mode is fullscreen and Play didn't start it borderless
+fn fullscreen() -> bool {
+    if SEEN_FULLSCREEN.load(Ordering::SeqCst) {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        if STARTED_BORDERLESS.load(Ordering::SeqCst) {
+            return false;
+        }
+        let k = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey("Software\\Valve\\Half-Life\\Settings");
+        if let Ok(v) = k.and_then(|k| k.get_value::<u32, _>("ScreenWindowed")) {
+            return v == 0;
+        }
+    }
+    false
 }
 
 /// gm_extras looks for this one: /overlay opens the Loner-Strike menu in the game instead
@@ -134,8 +535,12 @@ pub fn watch(st: Shared) {
         }
         let _ = std::fs::remove_file(&file);
         if let Some(app) = st.app.get() {
-            let open = is_open(app);
-            let _ = set(app, !open);
+            let a2 = app.clone();
+            // (windows are shown and given the focus on the app's main thread)
+            let _ = app.run_on_main_thread(move || {
+                let open = is_open(&a2);
+                let _ = set(&a2, !open);
+            });
         }
     });
 }
@@ -173,35 +578,72 @@ async fn api_overlay(State(st): State<Shared>, headers: HeaderMap, on: Option<ax
 struct SettingsReq {
     borderless: Option<bool>,
     menu: Option<bool>,
+    key_on: Option<bool>,
+    key: Option<String>,
+    told_fullscreen: Option<bool>,
 }
 
-fn settings_json(s: &crate::app_api::Settings) -> Value {
-    json!({"borderless": s.overlay_borderless, "menu": s.overlay_menu})
+fn settings_json(st: &Shared, s: &crate::app_api::Settings) -> Value {
+    let k = &s.overlay;
+    let conflict = st.local_game().filter(|g| !g.dedicated && g.remote.is_none()).and_then(|g| conflict_in(&g.dir, k));
+    json!({"borderless": s.overlay_borderless, "menu": s.overlay_menu, "key_on": !k.off, "key": k.key(), "keys": KEYS, "conflict": conflict,
+           "fullscreen": fullscreen() && !s.overlay_borderless, "told_fullscreen": k.told_fullscreen})
 }
 
 /// The overlay's settings, for the whole app (the Career page's Overlay page shows them)
-///   GET  /api/app/overlay/settings          {borderless, menu}
-///   POST /api/app/overlay/settings          {borderless?, menu?}
-async fn api_settings_get() -> Json<Value> {
-    Json(settings_json(&crate::app_api::load_settings()))
+///   GET  /api/app/overlay/settings   {borderless, menu, key_on, key, keys, conflict, fullscreen, told_fullscreen}
+///   POST /api/app/overlay/settings   {borderless?, menu?, key_on?, key?, told_fullscreen?}
+async fn api_settings_get(State(st): State<Shared>) -> Json<Value> {
+    Json(tokio::task::spawn_blocking(move || settings_json(&st, &crate::app_api::load_settings())).await.unwrap_or_default())
 }
 
 async fn api_settings_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<SettingsReq>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    let s = crate::app_api::edit_settings(|s| {
-        if let Some(v) = req.borderless {
-            s.overlay_borderless = v;
+    if let Some(k) = req.key.as_deref() {
+        if !playercfg::key_name(k).is_some_and(|k| KEYS.contains(&k.as_str())) {
+            return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("overlay.keyNotOne", "Pick one of the keys in the list (F1-F12, Insert, Delete, Home, End, Page Up, Page Down or Pause).").en()})));
         }
-        if let Some(v) = req.menu {
-            s.overlay_menu = v;
-        }
-    });
-    if let Some(g) = st.local_game() {
-        sync_menu(&g.data, s.overlay_menu);
     }
-    (StatusCode::OK, Json(settings_json(&s)))
+    let res = tokio::task::spawn_blocking(move || {
+        let s = crate::app_api::edit_settings(|s| {
+            if let Some(v) = req.borderless {
+                s.overlay_borderless = v;
+            }
+            if let Some(v) = req.menu {
+                s.overlay_menu = v;
+            }
+            if let Some(v) = req.key_on {
+                s.overlay.off = !v;
+            }
+            if let Some(k) = req.key.as_deref().and_then(playercfg::key_name) {
+                s.overlay.key = k;
+            }
+            if let Some(v) = req.told_fullscreen {
+                s.overlay.told_fullscreen = v;
+            }
+        });
+        if let Some(g) = st.local_game().filter(|g| !g.dedicated && g.remote.is_none()) {
+            sync_menu(&g.data, s.overlay_menu);
+            // the key in the game's files now, and in the game if it's hosting
+            if req.key_on.is_some() || req.key.is_some() {
+                let (lines, _) = sync_userconfig(&g.dir)?;
+                if g.state()["online"] == true {
+                    for l in &lines {
+                        let _ = g.rcon.send(l);
+                    }
+                }
+            }
+        }
+        Ok::<Value, String>(settings_json(&st, &crate::app_api::load_settings()))
+    })
+    .await;
+    match res {
+        Ok(Ok(v)) => (StatusCode::OK, Json(v)),
+        Ok(Err(e)) => (StatusCode::OK, Json(json!({"error": e}))),
+        Err(e) => (StatusCode::OK, Json(json!({"error": e.to_string()}))),
+    }
 }
 
 pub fn routes() -> Router<Shared> {
@@ -229,6 +671,64 @@ mod tests {
         sync_menu(&d, false);
         assert!(!d.join(MENU_FILE).exists());
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    fn m(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
+        pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
+    }
+
+    #[test]
+    fn the_key_is_bound_without_taking_the_players_keys() {
+        // a free key: bound, remembered as having had nothing
+        let (lines, keep, conflict) = plan_key(Some("f9"), &m(&[("f5", "snapshot")]), &m(&[("f5", "snapshot")]), &m(&[]));
+        assert_eq!(lines, vec!["bind \"f9\" \"ls_overlay\""]);
+        assert_eq!((keep, conflict), (m(&[("f9", "")]), None));
+        // the player's key: not taken, and said
+        let (lines, keep, conflict) = plan_key(Some("f5"), &m(&[("f5", "snapshot")]), &m(&[("f5", "snapshot")]), &m(&[]));
+        assert!(lines.is_empty() && keep.is_empty());
+        assert_eq!(conflict.as_deref(), Some("snapshot"));
+        // config.cfg saved ours: still ours, not a conflict
+        let (lines, _, conflict) = plan_key(Some("f9"), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "")]));
+        assert_eq!((lines, conflict), (vec!["bind \"f9\" \"ls_overlay\"".to_string()], None));
+        // moved to F8 while config.cfg still has F9 on ours: F9 unbound, F8 bound
+        let (lines, keep, _) = plan_key(Some("f8"), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "")]));
+        assert_eq!(lines, vec!["bind \"f8\" \"ls_overlay\"".to_string(), "unbind \"f9\"".to_string()]);
+        assert_eq!(keep, m(&[("f8", ""), ("f9", "")]));
+        // turned off, config.cfg no longer has ours: nothing left
+        let (lines, keep, _) = plan_key(None, &m(&[]), &m(&[]), &m(&[("f9", "")]));
+        assert!(lines.is_empty() && keep.is_empty());
+        // the player rebound F9 in the game's Options since: theirs wins
+        let (lines, _, conflict) = plan_key(Some("f9"), &m(&[("f9", "screenshot")]), &m(&[("f9", "screenshot")]), &m(&[("f9", "")]));
+        assert!(lines.is_empty());
+        assert_eq!(conflict.as_deref(), Some("screenshot"));
+    }
+
+    #[test]
+    fn userconfig_keeps_the_players_lines_and_the_voice_block() {
+        let d = std::env::temp_dir().join(format!("ls-ovkey-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("config.cfg"), "bind \"F5\" \"snapshot\"\r\nexec userconfig.cfg\r\n").unwrap();
+        let mine = "bind \"q\" \"lastinv\"\r\n// >>> Loner-Strike: Play voice push to talk (start)\r\nalias +ls_talk \"+voicerecord\"\r\n// <<< Loner-Strike: Play voice push to talk (end)\r\n";
+        std::fs::write(d.join("userconfig.cfg"), mine).unwrap();
+        let (lines, conflict) = sync_userconfig(&d).unwrap();
+        assert_eq!((lines, conflict), (vec!["bind \"f9\" \"ls_overlay\"".to_string()], None));
+        let text = std::fs::read_to_string(d.join("userconfig.cfg")).unwrap();
+        assert!(text.starts_with(mine), "the player's lines and the voice block stay as they were: {text}");
+        assert!(text.contains(&format!("{KEY_START}\r\nbind \"f9\" \"ls_overlay\"\r\n{KEY_END}")));
+        // again: the same file (one block, not two)
+        sync_userconfig(&d).unwrap();
+        assert_eq!(std::fs::read_to_string(d.join("userconfig.cfg")).unwrap(), text);
+        assert_eq!(conflict_in(&d, &Prefs::default()), None);
+        assert_eq!(conflict_in(&d, &Prefs { key: "F5".into(), ..Default::default() }).as_deref(), Some("snapshot"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn the_key_is_one_nobody_types_with() {
+        assert_eq!(Prefs::default().key(), "f9");
+        assert_eq!(Prefs { key: "F11".into(), ..Default::default() }.key(), "f11");
+        assert_eq!(Prefs { key: "q".into(), ..Default::default() }.key(), "f9", "a letter would close it while you type in it");
     }
 
     #[test]

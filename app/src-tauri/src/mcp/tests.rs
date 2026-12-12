@@ -2373,6 +2373,13 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         assert!(routes::area_of(p).contains(w), "{p}: {w}");
     }
     assert!(routes::area_of("/api/app/overlay").contains("{on?}") && routes::area_of("/api/app/overlay/settings").contains("borderless"));
+    // the overlay key (2.0 c10): an agent can turn it on or off, move it and read a key that's taken
+    for w in ["key_on", "conflict", "fullscreen", "told_fullscreen"] {
+        assert!(routes::area_of("/api/app/overlay/settings").contains(w), "{w}");
+    }
+    assert!(matches!(routes::policy("POST", "/api/app/overlay/settings", &json!({"key_on": true, "key": "f8"})), routes::Policy::Change));
+    // the Locker room's reply after /say
+    assert!(matches!(routes::policy("POST", "/api/career/c1/reply", &json!({"chan": "#clan", "to": "leek", "text": "yo"})), routes::Policy::Change));
     // and app_routes says each area once, keyed by the routes
     let v = debug::app_routes("career more");
     let areas = v["areas"].as_object().unwrap();

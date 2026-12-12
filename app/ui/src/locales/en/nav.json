@@ -189,12 +189,18 @@
     "title": "Loner-Strike",
     "close": "Close the overlay",
     "button": "Overlay",
-    "info": "Loner-Strike in a small window that stays over the game. In the game: say /overlay, or bind a key to ls_overlay (bind F9 ls_overlay). Play windowed or borderless: over true fullscreen it can't show.",
+    "info": "Loner-Strike in a small window that stays over the game. In the game: press the overlay key (F9 unless you changed it in Settings › Overlay) or say /overlay. Play windowed or borderless: over true fullscreen it can't show.",
     "opened": "The overlay is open. It stays over the game (windowed or borderless).",
     "failed": "Couldn't open the overlay.",
     "fullApp": "Full app",
     "panel": "Panel",
-    "viewInfo": "Switch between the overlay's panel and the whole app"
+    "viewInfo": "Switch between the overlay's panel and the whole app",
+    "back": "Back to game",
+    "resize": "Drag to resize the overlay",
+    "fullscreenTitle": "Your game is in true fullscreen",
+    "fullscreenText": "The overlay can't show over a game in true fullscreen: the game minimizes instead. Play borderless: turn on “Start the game borderless” here and start the game from Play again, or pick a windowed mode in the game's Video options.",
+    "fullscreenFix": "Start the game borderless",
+    "fullscreenOk": "Got it"
   },
   "hub": {
     "career": "Career",
@@ -277,11 +283,6 @@
     "settings": "preferences options language",
     "yourgame": "my game own local host people",
     "ofYourGame": "{{page}} (your game)"
-  },
-  "moved": {
-    "title": "The menu moved",
-    "text": "Pages are now in six groups: Career, Play, Host, Create, Library and Community. Press <kbd>{{key}}</kbd> to jump to any page.",
-    "ok": "Got it"
   },
   "backTo": "Back to {{page}}",
   "crossLink": {

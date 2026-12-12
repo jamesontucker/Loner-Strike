@@ -79,11 +79,21 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/import")) return { ...(views[now] as object), imported: { candidates: 1 } };
       if (path.endsWith("/roster")) return { format: "lsroster", version: 1, clan: { name: "Midnight Mice", tag: "MM" }, players: [] };
       if (path.endsWith("/say")) {
-        const v = structuredClone(views[now]) as { career: { messages: unknown[]; events: { answer: number | null }[] }; counted?: number | null };
+        const v = structuredClone(views[now]) as { career: { messages: unknown[]; events: { answer: number | null }[] }; counted?: number | null; reply?: boolean; talk?: boolean };
         const b = body as { chan: string; text: string; event: number | null };
         v.career.messages.push({ n: 999, chan: b.chan, who: "you", key: "talk.raw", args: { text: b.text }, night: "" });
         if (b.event !== null) v.career.events[b.event].answer = 0;
         v.counted = b.event === null ? null : 0;
+        // (as the app: talk always gets a reply; an event's answer only the model's extra one)
+        v.reply = b.event === null || !!v.talk;
+        return (views[now] = v);
+      }
+      if (path.endsWith("/reply")) {
+        // their reply: the model's words when it's on, else a written line (talk.w.*)
+        const v = structuredClone(views[now]) as { career: { messages: unknown[] }; talk?: boolean; how?: string };
+        const b = body as { chan: string; to: string };
+        v.career.messages.push(v.talk ? { n: 1000, chan: b.chan, who: b.to, key: "talk.raw", args: { text: "lol ya im here" }, night: "" } : { n: 1000, chan: b.chan, who: b.to, key: "talk.w.ask.1", args: {}, night: "" });
+        v.how = v.talk ? "ai" : "written";
         return (views[now] = v);
       }
       if (path.endsWith("/worlds")) return (now = (body as { what: string }).what === "go" ? "worlds-veto" : now), views[now];
@@ -407,15 +417,33 @@ test("with AI Conversation on: type your own answer in the Locker room", async (
   expect(((sent?.[1] as { labels: string[] }).labels ?? []).length).toBeGreaterThan(1);
   await expect(page.getByText(/^Counted as:/)).toBeVisible();
   await expect(page.locator(".career-irc-line.you").last()).toContainText("you're a legend, thanks");
+  // the model's words after the written reply; no hint with it on
+  await expect(page.locator(".career-irc-log")).toContainText("lol ya im here", { timeout: 8000 });
+  await expect(page.locator(".career-irc-hint")).toHaveCount(0);
   await shot(page, "talk");
 });
 
-test("without AI Conversation: no typing, nothing locked or missing", async ({ page }) => {
+test("without AI Conversation: typing still gets an answer, a written one in their style, and a hint", async ({ page }) => {
   const c = career(VIEWS(), "after-scrim");
-  await open(page, { section: "career", handle: c.handle });
+  // (the reply takes a moment: they're shown typing meanwhile)
+  await open(page, { section: "career", handle: c.handle, slow: { "/api/career/c-20430-1/reply": 1500 } });
   await tab(page, "Locker room").click();
-  await expect(page.locator(".career-irc-type")).toHaveCount(0);
-  await expect(page.getByText(/requires|AI Conversation/i)).toHaveCount(0);
+  // #clan: Nap's question waits there; the written choices stay, and you can type too
+  await expect(page.locator(".career-irc-choice").first()).toBeVisible();
+  await page.locator(".career-irc-chans").getByRole("button", { name: "#find-a-scrim" }).click();
+  const input = page.locator(".career-irc-type input");
+  await expect(input).toBeVisible();
+  await expect(page.locator(".career-irc-hint")).toContainText("Turn on AI Conversation");
+  await input.fill("anyone up for a scrim tonight?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".career-irc-line.you").last()).toContainText("anyone up for a scrim tonight?");
+  await expect(page.locator(".career-irc-typing")).toContainText("is typing…");
+  // the written line arrives (career.json talk.w.ask.1), typed their way; then the typing goes
+  await expect(page.locator(".career-irc-log")).toContainText(/ya probably/i, { timeout: 8000 });
+  await expect(page.locator(".career-irc-typing")).toHaveCount(0);
+  const reply = c.posts.find(([p]) => p.endsWith("/reply"));
+  expect(reply?.[1]).toMatchObject({ chan: "#find-a-scrim", text: "anyone up for a scrim tonight?", event: null });
+  await shot(page, "talk-written");
 });
 
 test("make a player on a budget and bring him to tryouts", async ({ page }) => {
@@ -945,7 +973,7 @@ test("in the overlay window: its own bar, the compact app, Career's next night",
   await expect(page.locator(".career-switch")).toContainText("Basement Heroes");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "overlay");
-  await bar.getByRole("button", { name: "Close the overlay" }).click();
+  await bar.getByRole("button", { name: "Back to game" }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay")?.[1]).toEqual({ on: false });
 });
 

@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import { postJson, useActions } from "../../api";
 import { hasText, tr, useT } from "../../i18n";
-import { BusyButton, useToast } from "../../ui";
+import { crossGo } from "../../hubs";
+import { BusyButton, useConfirm, useToast } from "../../ui";
 import { hash } from "./art";
 import { Portrait } from "./models";
 import { clockOf, formWord, gk, memoryText, Mood, nickOf, slug } from "./parts";
@@ -24,6 +25,20 @@ export default function LockerTab({ view, setView, openTab }: TabProps) {
 /** the mockup's nick colors: one per person, from their id */
 const NICK_COLORS = ["#e9c98e", "#a9cbe8", "#c3d49b", "#f2b09a", "#d3b8e0", "#9bd4c0", "#e6dda3"];
 export const nickColor = (who: string) => (who === "you" ? "#fff" : NICK_COLORS[hash(who) % NICK_COLORS.length]);
+
+/** A written reply (talk.w.*, when AI Conversation isn't answering) typed the way this person types:
+ *  some capitalize, some end with a period or trail off, some laugh at the end. Fixed per person
+ *  (from their id), so each one sounds like themselves. */
+export function typed(text: string, who: string) {
+  const h = hash(who);
+  let s = text;
+  if (/^[a-z]/.test(s) && h % 3 === 0) s = s[0].toUpperCase() + s.slice(1);
+  const end = /[a-z0-9]$/i.test(s);
+  if (end && (h >> 2) % 4 === 1) s += ".";
+  else if (end && (h >> 2) % 4 === 2) s += "...";
+  if (end && (h >> 4) % 5 === 0 && s.length < 16 && !/lol|haha/i.test(s)) s += " lol";
+  return s;
+}
 
 /** the channel's topic: the last "Topic is ..." or "topic changed: ..." line in it */
 function topicOf(lines: Message[], chan: string) {
@@ -47,6 +62,7 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
+  const ask = useConfirm();
   const clanChan = `#${slug(c.clan.name)}`;
   const pending = c.events.map((e, i) => ({ e, i })).filter(({ e }) => e.answer === null);
   // channels: the clan's, the scrim finder, then private messages
@@ -132,20 +148,38 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
       void postJson("/api/smartchat/try/stop", {}).catch(() => undefined);
     };
   }, [talk]);
-  const [typed, setTyped] = useState("");
+  const [draft, setDraft] = useState("");
   const to = here?.e.who ?? (chan.startsWith("#") ? shown?.id : chan);
+  // their reply after yours (/reply): "<name> is typing…" until it shows; the model may first need
+  // a few seconds to start, and without it (or when it can't answer) they answer in a written line
+  const [replying, setReplying] = useState<{ chan: string; who: string; until?: number }[]>([]);
+  const askReply = async (body: { chan: string; to: string; text: string; event: number | null; history: string[]; memories: string[] }) => {
+    const mine = { chan: body.chan, who: body.to };
+    setReplying((x) => [...x, mine]);
+    const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/reply`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+    if (failed(r)) {
+      setReplying((x) => x.filter((y) => y !== mine));
+      return toast(r.error, true);
+    }
+    const until = Math.max(0, ...r.career.messages.map((m) => m.n));
+    setReplying((x) => x.map((y) => (y === mine ? { ...y, until } : y)));
+    setView(r);
+  };
+  useEffect(() => setReplying((x) => x.filter((y) => y.until === undefined || y.until > shownUpTo)), [shownUpTo]);
+  const typingHere = replying.find((y) => y.chan === chan && (y.until === undefined || y.until > shownUpTo));
   const say = () =>
     run(`career:say:${c.id}`, async () => {
-      const text = typed.trim();
+      const text = draft.trim();
       if (!text || !to) return;
       const history = lines.slice(-6).map((m) => `<${nickOf(c, m.who)}> ${tr(`career:${m.key}`, m.args as Record<string, string>)}`);
       const memories = (c.players.find((p) => p.id === to)?.memories ?? []).slice(-4).map(memoryText);
       const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(gk(`${eventKey(here.e.id)}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)) : [];
-      const r = await postJson<(View & { counted?: number | null }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const r = await postJson<(View & { counted?: number | null; reply?: boolean }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
-      setTyped("");
+      setDraft("");
       setView(r);
       if (here && typeof r.counted === "number") toast(t("talk.counted", { choice: labels[r.counted] ?? "" }));
+      if (r.reply) void askReply({ chan, to, text, event: here ? here.i : null, history, memories });
     }, t("locker.sending"));
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -178,6 +212,9 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
           {lines.length === 0 && <p className="muted">{t("locker.empty")}</p>}
           {lines.map((m) => <LogLine key={m.n} m={m} c={c} chan={label(chan)} pick={setWho} />)}
           {away && away.chan === chan && <p className="career-irc-line system">* {t("talk.away", { name: nickOf(c, away.who) })}</p>}
+          {typingHere && !(away && away.chan === chan) && (
+            <p className="career-irc-line system career-irc-typing" aria-live="polite"><span className="spinner" aria-hidden="true" /> {t("talk.typing", { name: nickOf(c, typingHere.who) })}</p>
+          )}
         </div>
         {here && (
           <div className="career-irc-answer" aria-busy={sending || undefined}>
@@ -190,11 +227,17 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
             ))}
           </div>
         )}
-        {talk && to && (
+        {to && (
           <form className="career-irc-type" onSubmit={(e) => { e.preventDefault(); say(); }}>
-            <input value={typed} maxLength={200} disabled={sending} onChange={(e) => setTyped(e.target.value)} placeholder={here ? t("talk.orType") : t("talk.sayTo", { name: nickOf(c, to) })} aria-label={here ? t("talk.orType") : t("talk.sayTo", { name: nickOf(c, to) })} />
-            <BusyButton type="submit" className="btn" busy={busy(`career:say:${c.id}`)} label={t("talk.send")} busyLabel={t("locker.sending")} disabled={!typed.trim()} />
+            <input value={draft} maxLength={200} disabled={sending} onChange={(e) => setDraft(e.target.value)} placeholder={here ? t("talk.orType") : t("talk.sayTo", { name: nickOf(c, to) })} aria-label={here ? t("talk.orType") : t("talk.sayTo", { name: nickOf(c, to) })} />
+            <BusyButton type="submit" className="btn" busy={busy(`career:say:${c.id}`)} label={t("talk.send")} busyLabel={t("locker.sending")} disabled={!draft.trim()} />
           </form>
+        )}
+        {to && !talk && (
+          <p className="muted career-irc-hint">
+            {t("talk.aiHint")}{" "}
+            <button type="button" className="link inline" onClick={() => void crossGo("bots", ask, { key: "career", label: tr("nav:section.career") })}>{t("talk.aiHintLink")}</button>
+          </p>
         )}
       </div>
       <aside className="career-irc-side">
@@ -215,7 +258,8 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
 
 function LogLine({ m, c, chan, pick }: { m: Message; c: CareerData; chan: string; pick: (id: string) => void }) {
   const { t } = useT("career");
-  const text = t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
+  const said = t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
+  const text = m.key.startsWith("talk.w.") ? typed(said, m.who) : said;
   if (m.who === "*") {
     return (
       <p className="career-irc-line system">

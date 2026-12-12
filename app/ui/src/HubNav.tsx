@@ -4,8 +4,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { create } from "zustand";
 import { ON_THIS_COMPUTER } from "./api";
-import { ALL_PAGES, hubOf, HUBS, hubTarget, jumpKey, openPage, pageOf, pageWords, SETTINGS_PAGE, useCurrentPage, useMovedNote, type HubDef, type HubId, type PageDef } from "./hubs";
-import { Trans, tr, useT } from "./i18n";
+import { ALL_PAGES, hubOf, HUBS, hubTarget, jumpKey, openPage, pageOf, pageWords, SETTINGS_PAGE, useCurrentPage, type HubDef, type HubId, type PageDef } from "./hubs";
+import { tr, useT } from "./i18n";
 import { Icon } from "./icons";
 import { useServers } from "./queries";
 import { sectionLabel, sectionOf, TABS } from "./serverSections";
@@ -33,7 +33,6 @@ export function HubNav({ status, servers, pagePill, greyed, onGo, sheet }: { sta
   return (
     <div className={sheet ? "hubs hubs-sheet" : "hubs"}>
       <JumpButton />
-      <MovedNote />
       {HUBS.map((h, i) => (
         <Hub key={h.id} hub={h} n={i + 1} here={hereHub === h.id} open={hereHub === h.id && !folded} current={here} status={status[h.id]} servers={servers} pagePill={pagePill} greyed={greyed} sheet={sheet}
           onHead={() => {
@@ -186,22 +185,6 @@ function CommunityPill() {
   const updates = useCommunityUpdates();
   useCommunityUpdateNotice(updates);
   return <CountBadge n={updates} title={t("tools.communityUpdatesReady", { count: updates })} />;
-}
-
-/** The one-time note for people coming from 1.1's long list. */
-function MovedNote() {
-  const { t } = useT("nav");
-  const { show, done } = useMovedNote();
-  if (!show) return null;
-  return (
-    <div className="moved-note" role="note">
-      <b>{t("moved.title")}</b>
-      <p>
-        <Trans t={t} k="moved.text" vars={{ key: jumpKey() }} components={{ kbd: <kbd /> }} />
-      </p>
-      <button type="button" className="btn small" onClick={done}>{t("moved.ok")}</button>
-    </div>
-  );
 }
 
 // ---- Jump to ------------------------------------------------------------------------------

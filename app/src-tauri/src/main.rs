@@ -137,7 +137,7 @@ fn main() {
         .plugin(tauri_plugin_process::init())
         // the window opens where and how big it was last time (but not shown by the plugin: the
         // app shows it once the page is up, see show_when_loaded)
-        .plugin(tauri_plugin_window_state::Builder::default().with_state_flags(tauri_plugin_window_state::StateFlags::all() & !tauri_plugin_window_state::StateFlags::VISIBLE).build())
+        .plugin(tauri_plugin_window_state::Builder::default().with_state_flags(tauri_plugin_window_state::StateFlags::all() & !tauri_plugin_window_state::StateFlags::VISIBLE).with_denylist(&[overlay::LABEL]).build())
         .plugin(tauri_plugin_notification::init())
         .on_menu_event(|app, event| menu_clicked(app, event.id().as_ref()))
         // 1.2: closing the window with unsaved work in a tool asks first (quitguard.rs)

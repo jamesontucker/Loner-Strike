@@ -303,6 +303,8 @@
 .career .career-irc-choice:hover:not(:disabled) { background: #1c2017; }
 .career .career-irc-n { color: var(--signal); }
 .career .career-irc-type { background: var(--side); border: 0; }
+.career .career-irc-hint { background: var(--side); margin: 0; padding: 0 12px 8px; font-size: 12px; }
+.career .career-irc-typing { display: flex; align-items: center; gap: 6px; }
 .career .career-irc-side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3px; min-height: 0; padding: 0; border: 0; max-height: none; overflow: hidden; }
 .career .career-irc-nicks { background: var(--deep); padding: 8px 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; margin: 0; font: 14px var(--mono); }
 .career .career-irc-nick { background: none; box-shadow: none; padding: 4px 8px; font: 14px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 0; color: var(--bone); }

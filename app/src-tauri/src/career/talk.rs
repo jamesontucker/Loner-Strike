@@ -3,6 +3,11 @@
 //! type goes into the channel, and the one you're talking to answers in character from the local
 //! model, given who they are, how they feel about you and what they remember.
 //!
+//! Without the model (AI Conversation off, not downloaded, still starting past the wait, or no good
+//! line from it) you're never left talking to nobody: they answer with a written line picked by how
+//! they feel about you and what you said (`written`, career.json talk.w.*), which the page types in
+//! their own typing style (LockerTab.tsx typed()).
+//!
 //! Fair either way: an answer typed to an event is classified to the nearest written choice by
 //! its tone (warm or cold, or the choice it names), so the consequences are the same ones the
 //! choices have. Talk outside an event changes nothing but the channel.
@@ -90,6 +95,39 @@ pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: 
     )
 }
 
+/// The written replies (career.json talk.w.<kind>.<n>) and how many of each kind there are
+pub const WRITTEN: &[(&str, usize)] = &[("warm", 6), ("cold", 6), ("hurt", 6), ("ask", 6), ("plain", 8), ("fedup", 6)];
+
+/// Which written reply `who` gives to `text`: fed up with you, hurt by a cold line, short with you
+/// when they're annoyed, an answer to a question, warm back, or a plain one; which of its lines by
+/// the words and how many lines there are already (`seed`), so it doesn't repeat itself much
+pub fn written_key(c: &Career, who: &str, text: &str, seed: usize) -> String {
+    let feel = c.player(who).map_or(0, |p| p.feel);
+    let t = tone(text);
+    let kind = if feel <= -3 {
+        "fedup"
+    } else if t < 0 {
+        "hurt"
+    } else if feel <= -1 {
+        "cold"
+    } else if text.trim_end().ends_with('?') {
+        "ask"
+    } else if t > 0 {
+        "warm"
+    } else {
+        "plain"
+    };
+    let n = WRITTEN.iter().find(|(k, _)| *k == kind).map_or(1, |(_, n)| *n);
+    let h = text.bytes().chain(who.bytes()).fold(seed as u32, |h, b| h.wrapping_mul(31).wrapping_add(b as u32));
+    format!("talk.w.{kind}.{}", h as usize % n)
+}
+
+/// Their written reply in the channel
+pub fn written(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) {
+    let k = written_key(c, who, text, c.messages.len());
+    story::say(c, chan, who, &k, json!({}), night);
+}
+
 /// Your line in a channel (kept as you typed it: it isn't translated)
 pub fn say_raw(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) {
     let t = crate::smartchat::reply::plain(text, 200);
@@ -123,6 +161,34 @@ mod tests {
         assert!(tone("thx man, we got this") > 0 && tone("your fault, noob") < 0 && tone("") == 0);
         // "no" inside a word isn't "no"
         assert_eq!(tone("nothing to say"), 0);
+    }
+
+    #[test]
+    fn a_written_reply_fits_the_mood_and_is_never_missing() {
+        let mut c = super::super::new_career("c-talk-w", "cstrike", 1);
+        let who = c.players.iter().find(|p| p.clan == c.clan.id).unwrap().id.clone();
+        let kind = |c: &Career, text: &str| written_key(c, &who, text, 3).split('.').nth(2).unwrap().to_string();
+        c.player_mut(&who).unwrap().feel = 0;
+        assert_eq!(kind(&c, "thanks man, legend"), "warm");
+        assert_eq!(kind(&c, "your fault, noob"), "hurt");
+        assert_eq!(kind(&c, "you on tonight?"), "ask");
+        assert_eq!(kind(&c, "hmm"), "plain");
+        c.player_mut(&who).unwrap().feel = -1;
+        assert_eq!(kind(&c, "you on tonight?"), "cold");
+        c.player_mut(&who).unwrap().feel = -4;
+        assert_eq!(kind(&c, "thanks man"), "fedup");
+        // always one of the lines there are (career.json has talk.w.<kind>.0..n-1)
+        for (k, n) in WRITTEN {
+            for seed in 0..40 {
+                let key = written_key(&c, &who, &format!("{k} {seed}"), seed);
+                let i: usize = key.rsplit('.').next().unwrap().parse().unwrap();
+                assert!(i < *n || !key.contains(k), "{key}");
+            }
+        }
+        let before = c.messages.len();
+        written(&mut c, "#clan", &who, "yo", "");
+        assert_eq!(c.messages.len(), before + 1);
+        assert!(c.messages.last().is_some_and(|m| m.who == who && m.key.starts_with("talk.w.")));
     }
 
     #[test]

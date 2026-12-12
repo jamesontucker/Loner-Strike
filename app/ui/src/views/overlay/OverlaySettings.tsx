@@ -12,7 +12,16 @@ import { tr, useT } from "../../i18n";
 import { BusyButton, SectionHead, Switch, useConfirm, useToast } from "../../ui";
 import type { Summary as CareerSummary } from "../career/types";
 
-type OvSettings = { borderless: boolean; menu: boolean };
+/** overlay.rs settings_json: `conflict` is the player's own command on the key (then it isn't
+ *  bound); `fullscreen`: the game looks to be in true fullscreen, where the overlay can't show */
+export type OvSettings = { borderless: boolean; menu: boolean; key_on: boolean; key: string; keys: string[]; conflict: string | null; fullscreen: boolean; told_fullscreen: boolean };
+type OvSwitch = "borderless" | "menu" | "key_on";
+
+/** The game's key names as the page's keyboard events call them (overlay.rs KEYS) */
+const DOM_KEYS: Record<string, string> = { ins: "Insert", del: "Delete", home: "Home", end: "End", pgup: "PageUp", pgdn: "PageDown", pause: "Pause" };
+export const domKey = (k: string) => DOM_KEYS[k] ?? k.toUpperCase();
+/** How a key is shown: F9, Insert, Page Up… */
+export const keyLabel = (k: string) => ({ pgup: "Page Up", pgdn: "Page Down" })[k] ?? domKey(k);
 // (the same keys as Settings › Phone and Career's pages, so every place shows the same values)
 export const OVS = ["overlaySettings"];
 const PHONE = ["appPhone"];
@@ -24,19 +33,21 @@ export function useOverlaySettings() {
   const ovs = useQuery({ queryKey: OVS, queryFn: ({ signal }) => getJsonAt<OvSettings>("/api/app/overlay/settings", null, signal), enabled: ON_THIS_COMPUTER });
   const phone = useQuery({ queryKey: PHONE, queryFn: ({ signal }) => getJsonAt<PhoneInfo>("/api/app/phone", null, signal), staleTime: 300000, enabled: ON_THIS_COMPUTER });
   const saving = tr("career:overlay2.saving");
-  const set = (what: keyof OvSettings, on: boolean) =>
+  const save = (what: string, body: Record<string, unknown>) =>
     run(`overlay:set:${what}`, async () => {
-      const r = await postJson<OvSettings & { error?: string }>("/api/app/overlay/settings", { [what]: on }).catch(() => ({ error: tr("career:errors.unreachable") }) as { error: string });
+      const r = await postJson<OvSettings & { error?: string }>("/api/app/overlay/settings", body).catch(() => ({ error: tr("career:errors.unreachable") }) as { error: string });
       if ("error" in r && r.error) return toast(r.error, true);
       queryClient.setQueryData(OVS, r);
     }, saving);
+  const set = (what: OvSwitch, on: boolean) => save(what, { [what]: on });
+  const setKey = (key: string) => save("key", { key });
   const openKey = "overlay:open";
   const open = () =>
     run(openKey, async () => {
       const r = await postJson<{ ok: boolean; open?: boolean; error?: string }>("/api/app/overlay", { on: true }).catch(() => ({ ok: false, error: tr("career:errors.unreachable") }));
       if (!r.ok) toast(r.error || tr("career:errors.unreachable"), true);
     }, tr("career:overlay2.opening"));
-  return { ovs: ovs.data, phone: phone.data, set, busy, open, opening: busy(openKey) };
+  return { ovs: ovs.data, phone: phone.data, set, setKey, save, busy, open, opening: busy(openKey) };
 }
 
 /** Opens Settings on its Overlay section (or Phone), with a Back to pill to where you were. */
@@ -66,7 +77,7 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
     retry: 0,
   });
   const hasCareer = (careers.data?.careers?.length ?? 0) > 0;
-  const sw = (what: keyof OvSettings, label: string, note: string) => {
+  const sw = (what: OvSwitch, label: string, note: string) => {
     const saving = o.busy(`overlay:set:${what}`);
     return (
       <div className="row between setting-line toggle">
@@ -97,6 +108,7 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
       <div className="panel settings-list overlay-settings">
         {ON_THIS_COMPUTER ? (
           <>
+            <OverlayKeySetting o={o} />
             {sw("borderless", tr("career:overlay2.borderless"), tr("career:overlay2.borderlessSub"))}
             {sw("menu", tr("career:overlay2.menuKey"), tr("career:overlay2.menuKeySub"))}
           </>
@@ -122,6 +134,31 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
         <p className="muted small-note">{t("overlay.moved")}</p>
       </div>
     </>
+  );
+}
+
+/** The overlay key: on (the app binds it in the game) and which key, with what it does and a key
+ *  the player already uses said plainly. */
+function OverlayKeySetting({ o }: { o: ReturnType<typeof useOverlaySettings> }) {
+  const { t } = useT("settings");
+  const v = o.ovs;
+  const saving = o.busy("overlay:set:key_on") || o.busy("overlay:set:key");
+  const key = keyLabel(v?.key ?? "f9");
+  return (
+    <div className="row between setting-line toggle overlay-key-setting">
+      <div>
+        <b>{t("overlay.key")}</b>
+        <p className="muted" aria-live="polite">
+          {saving ? <><span className="spinner" aria-hidden="true" /> {tr("career:overlay2.saving")}</> : v?.key_on && v.conflict ? <span className="warn-text">{t("overlay.keyTaken", { key, cmd: v.conflict })}</span> : t(v?.key_on === false ? "overlay.keyOff" : "overlay.keyNote", { key })}
+        </p>
+      </div>
+      <div className="row nowrap overlay-key-pick">
+        <select aria-label={t("overlay.keyPick")} value={v?.key ?? "f9"} disabled={!v || saving || !v.key_on} onChange={(e) => o.setKey(e.target.value)}>
+          {(v?.keys ?? ["f9"]).map((k) => <option key={k} value={k}>{keyLabel(k)}</option>)}
+        </select>
+        <Switch on={!!v?.key_on} label={t("overlay.key")} disabled={!v || saving} onChange={(on) => o.set("key_on", on)} />
+      </div>
+    </div>
   );
 }
 

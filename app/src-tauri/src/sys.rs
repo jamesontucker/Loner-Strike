@@ -7,6 +7,12 @@ use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 /// The app's own files (install records, caches, playit key): <config dir>/Loner-Strike.
+/// An agent's visible test build on a computer whose real app is running: everything of its own
+/// under this folder (LS_ISOLATED_APP_DIR when it was built; build it with TAURI_CONFIG giving it its
+/// own identifier too, so its single-instance lock and window data are its own). Never set for a
+/// release.
+pub const ISOLATED: Option<&str> = option_env!("LS_ISOLATED_APP_DIR");
+
 pub fn app_dir() -> PathBuf {
     // test builds (the Tools dev server, agents' test servers, cargo test) never touch the
     // real app's files: everything goes under LS_APP_DIR, or a scratch folder (QA4-CORE F6)
@@ -17,6 +23,9 @@ pub fn app_dir() -> PathBuf {
         return root;
     }
     #[allow(unreachable_code)]
+    if let Some(d) = ISOLATED {
+        return PathBuf::from(d).join("app");
+    }
     dirs::config_dir().unwrap_or_else(std::env::temp_dir).join("Loner-Strike")
 }
 
@@ -56,6 +65,9 @@ fn app_dir_unchecked() -> PathBuf {
     #[cfg(test)]
     return test_root();
     #[allow(unreachable_code)]
+    if let Some(d) = ISOLATED {
+        return PathBuf::from(d).join("app");
+    }
     dirs::config_dir().unwrap_or_else(std::env::temp_dir).join("Loner-Strike")
 }
 
@@ -99,6 +111,9 @@ pub fn cache_root() -> PathBuf {
     #[cfg(test)]
     return test_root().join("system-cache");
     #[allow(unreachable_code)]
+    if let Some(d) = ISOLATED {
+        return PathBuf::from(d).join("cache");
+    }
     let base = dirs::cache_dir().unwrap_or_else(std::env::temp_dir);
     if cfg!(windows) {
         base.join("gg.lonerstrike.app").join("cache")
@@ -112,6 +127,9 @@ pub fn old_panel_dir() -> Option<PathBuf> {
     #[cfg(test)]
     return Some(test_root().join("CZ Control Panel"));
     #[allow(unreachable_code)]
+    if let Some(d) = ISOLATED {
+        return Some(PathBuf::from(d).join("CZ Control Panel"));
+    }
     dirs::home_dir().map(|h| h.join("CZ Control Panel"))
 }
 

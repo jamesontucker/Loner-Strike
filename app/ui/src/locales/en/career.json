@@ -1916,7 +1916,62 @@
     "sayTo": "Say something to {{name}}",
     "send": "Send",
     "counted": "Counted as: {{choice}}",
-    "away": "{{name}} is away"
+    "away": "{{name}} is away",
+    "typing": "{{name}} is typing…",
+    "aiHint": "They answer with written lines. Turn on AI Conversation to have them answer what you actually type.",
+    "aiHintLink": "AI Conversation",
+    "w": {
+      "warm": [
+        "haha thx man",
+        "appreciate it",
+        "ya we got this",
+        "<3",
+        "glad ur here",
+        "same, lets get it tonight"
+      ],
+      "cold": [
+        "k",
+        "if u say so",
+        "whatever",
+        "sure.",
+        "we'll see",
+        "mhm"
+      ],
+      "hurt": [
+        "wow ok",
+        "chill man",
+        "no need for that",
+        "ok noted",
+        "damn ok",
+        "wasnt my fault"
+      ],
+      "ask": [
+        "idk, maybe?",
+        "ya probably",
+        "good question lol",
+        "ask me after the scrim",
+        "not sure tbh",
+        "depends on the others"
+      ],
+      "plain": [
+        "ya",
+        "lol",
+        "true",
+        "word",
+        "same",
+        "ok",
+        "brb getting food",
+        "u on tonight?"
+      ],
+      "fedup": [
+        "not now",
+        "dont talk to me rn",
+        "...",
+        "go away",
+        "talk to the hand",
+        "do i have to answer"
+      ]
+    }
   },
   "make": {
     "title": "Make a player",

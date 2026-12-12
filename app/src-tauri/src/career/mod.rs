@@ -17,6 +17,12 @@
 //!                                         two seasons
 //!   GET  /api/career/:id                  one career; brings in a finished night's result
 //!   POST /api/career/:id/answer           {event, choice}: a Locker room answer
+//!   POST /api/career/:id/say              {chan, to, text, event?, labels}: your typed line (an
+//!                                         event's answer counts as its nearest choice); {reply}
+//!                                         says the page asks /reply next
+//!   POST /api/career/:id/reply            {chan, to, text, event?, history, memories}: their
+//!                                         answer, the model's (waited for while it starts) or a
+//!                                         written one; {how: ai|written|none}
 //!   POST /api/career/:id/play             {night, how: play|watch, resume}: starts the game for
 //!                                         that night (watch: you spectate, the bench plays)
 //!   POST /api/career/:id/skip             {night, resume}: bots play it on a hidden server at 3x
@@ -1990,8 +1996,10 @@ struct SayReq {
     memories: Vec<String>,
 }
 
-/// Typing in the Locker room (talk.rs): your line; an event's answer counts as its nearest written
-/// choice; with AI Conversation on, the reply from the local model
+/// Typing in the Locker room (talk.rs): your line, at once; an event's answer counts as its nearest
+/// written choice (whose written reply comes with it). Their own reply is /reply's (`reply`: the
+/// page asks for it next, showing them typing): the model may need a while, and the career isn't
+/// held meanwhile.
 async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<SayReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
@@ -2017,19 +2025,93 @@ async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Js
             }
             counted = Some(choice);
         }
-        // the reply in their own words, when the model's up (else the written reply stands)
-        if crate::smartchat::ready_for_talk() {
-            if let Some(r) = talk::request(&c, &req.to, &req.text, &req.history, &req.memories) {
-                if let Some(text) = crate::smartchat::reply_now(&r) {
-                    talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
-                }
-            }
-        }
+        // (talk always gets an answer; an event's answer has its written reply, and the model's
+        // words after it when AI Conversation is on)
+        let reply = !req.to.is_empty() && c.player(&req.to).is_some() && (req.event.is_none() || crate::smartchat::ready_for_talk());
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "say", "chan": req.chan, "event": req.event, "counted": counted}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => {
                 let mut v = view(&c, None);
                 v["counted"] = json!(counted);
+                v["reply"] = json!(reply);
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// How long a Locker room reply waits for the model to finish starting (it's started on opening
+/// the Locker room; loading takes a few seconds, longer on a busy or slow computer)
+const TALK_WAIT: std::time::Duration = std::time::Duration::from_secs(40);
+
+#[derive(Deserialize)]
+struct TalkReplyReq {
+    chan: String,
+    to: String,
+    /// what you said
+    text: String,
+    /// the event you answered (its written reply is in already: no written one more)
+    #[serde(default)]
+    event: Option<usize>,
+    #[serde(default)]
+    history: Vec<String>,
+    #[serde(default)]
+    memories: Vec<String>,
+}
+
+/// Their reply to what you said (after /say): the model's own words when AI Conversation is on
+/// (waited for while it starts: the page shows them typing), else, or when it can't answer, a
+/// written line in character (talk.rs `written`; why the model didn't goes in the app's log).
+/// {how: "ai" | "written" | "none"} ("none": an event's answer, whose written reply is there)
+async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<TalkReplyReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        // what to ask, from the career as it is now (not held while the model writes)
+        let (ask, night) = {
+            let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+            let c = match load_open(&id) {
+                Ok(c) => c,
+                Err(e) => return err(e),
+            };
+            if c.player(&req.to).is_none() {
+                return err(crate::i18n::Msg::new("career.noSuchPerson", "They aren't in this career anymore.").en());
+            }
+            let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
+            let ask = crate::smartchat::ready_for_talk().then(|| talk::request(&c, &req.to, &req.text, &req.history, &req.memories)).flatten();
+            (ask, night)
+        };
+        let ai = match &ask {
+            Some(r) => crate::smartchat::talk_reply(r, TALK_WAIT),
+            None => Err(String::new()),
+        };
+        if let (Err(why), true) = (&ai, ask.is_some()) {
+            crate::diagnostics::log_error("career locker room", &format!("AI Conversation gave no reply, so a written one was used: {why}"));
+        }
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let how = match ai {
+            Ok(text) => {
+                talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
+                "ai"
+            }
+            Err(_) if req.event.is_some() => "none",
+            Err(_) => {
+                talk::written(&mut c, &req.chan, &req.to, &req.text, &night);
+                "written"
+            }
+        };
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "reply", "chan": req.chan, "how": how}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["how"] = json!(how);
                 ok(v)
             }
             Err(e) => err(e),
@@ -3070,6 +3152,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/recordings", post(api_recordings))
         .route("/api/career/:id/worlds", post(api_worlds))
         .route("/api/career/:id/say", post(api_say))
+        .route("/api/career/:id/reply", post(api_talk_reply))
         .route("/api/career/:id/roster", get(api_roster))
         .route("/api/career/:id/export", get(api_export))
         .route("/api/career/import", post(api_import_career))
@@ -3153,6 +3236,32 @@ mod localrun;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The Locker room never leaves you talking to nobody: with AI Conversation off (a test build's
+    /// settings), talk outside an event gets reply: true from /say and a written line from /reply
+    #[tokio::test(flavor = "multi_thread")]
+    async fn talk_always_gets_an_answer() {
+        let c = new_career("c-talkreply", "cstrike", 1);
+        save::save_to(&save::dir(&c.id), &c).unwrap();
+        let who = c.players.iter().find(|p| p.clan == c.clan.id).unwrap().id.clone();
+        let mut h = HeaderMap::new();
+        h.insert("x-panel", "1".parse().unwrap());
+        let say = SayReq { chan: "#clan".into(), to: who.clone(), text: "anyone on tonight?".into(), event: None, labels: vec![], history: vec![], memories: vec![] };
+        let (_, Json(v)) = api_say(UrlPath(c.id.clone()), h.clone(), Json(say)).await;
+        assert_eq!(v["reply"], true, "{v}");
+        let ask = TalkReplyReq { chan: "#clan".into(), to: who.clone(), text: "anyone on tonight?".into(), event: None, history: vec![], memories: vec![] };
+        let (_, Json(v)) = api_talk_reply(UrlPath(c.id.clone()), h.clone(), Json(ask)).await;
+        assert_eq!(v["how"], "written", "{v}");
+        let m = v["career"]["messages"].as_array().unwrap();
+        let last = m.last().unwrap();
+        assert_eq!((last["who"].as_str(), last["chan"].as_str()), (Some(who.as_str()), Some("#clan")));
+        assert!(last["key"].as_str().unwrap().starts_with("talk.w."), "{last}");
+        // someone not in the career: said, nothing written
+        let ask = TalkReplyReq { chan: "#clan".into(), to: "nobody".into(), text: "hi".into(), event: None, history: vec![], memories: vec![] };
+        let (_, Json(v)) = api_talk_reply(UrlPath(c.id.clone()), h, Json(ask)).await;
+        assert!(v["error"].is_string(), "{v}");
+        let _ = std::fs::remove_dir_all(save::dir(&c.id));
+    }
 
     #[test]
     fn the_creation_forms_role() {
