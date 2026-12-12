@@ -1,7 +1,9 @@
 //! The mode plan books (tools/tactics/modebooks/<map>.lsp): plans for the modes that play their own way, each one
 //! A/B tested on the PC against no plan (docs/notes/Tactics.md has the numbers):
 //! - hns_floppytown: hiders "Spread roofs" (hiders +9 to +17 points) and seekers "Two up top" (55% against 42%);
-//! - hns_2k12: seekers "South sweep" (stops where the hiders really hide; as good as no plan, the old book was worse);
+//! - hns_2k12: seekers "South sweep" (stops where the hiders hold since gm_botnav's hold fix - the lower floor, the
+//!   hiders' spawn floors, the south upper corridor - and climb=40: hidenseek.sma lets 40% of its seekers go up ladders
+//!   instead of the 25% everyone draws; 41% against 11% with the old book);
 //! - jail_rehab: prisoners "Armory break" (prisoners won 32% against 11%);
 //! - bb_aztec: builders "West base" (the plan's base built in 35 of 35 rounds, builders 57% against 49%);
 //! - br_valley: squads "Spread drops" (squads land on the map's drops and follow their routes; neutral). Its 8 drops
@@ -73,6 +75,10 @@ mod tests {
         let sides = |m: &str| format::parse(BOOKS.iter().find(|b| b.0 == m).unwrap().1).unwrap().0.plans.iter().map(|p| p.side.clone()).collect::<Vec<_>>();
         assert_eq!(sides("hns_floppytown"), ["hiders", "seekers"]);
         assert_eq!(sides("hns_2k12"), ["seekers"]);
+        // (hns_2k12's seekers climb more than the draw: hidenseek.sma reads the plan line's climb= itself; floppytown's keep it)
+        let climb = |m: &str| format::parse(BOOKS.iter().find(|b| b.0 == m).unwrap().1).unwrap().0.plans.iter().filter_map(|p| p.opts.get("climb").cloned()).collect::<Vec<_>>();
+        assert_eq!(climb("hns_2k12"), ["40"]);
+        assert!(climb("hns_floppytown").is_empty());
         assert_eq!(sides("jail_rehab"), ["prisoners"]);
         assert_eq!(sides("bb_aztec"), ["builders"]);
         assert_eq!(sides("br_valley"), ["squads"]);

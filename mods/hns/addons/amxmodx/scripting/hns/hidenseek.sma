@@ -11,6 +11,7 @@
 
 #include <amxmodx>
 #include <ls_cmd> // Loner-Strike: ls_apply_cfg - a .cfg applied without server_exec (the map change crash)
+#include <ls_plans> // Loner-Strike: the Tactics file the brain plays here (a seekers' plan's climb=)
 #include <amxmisc>
 #include <fakemeta>
 #include <fakemeta_util>
@@ -130,6 +131,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
 new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase, g_iHsUpRound[33], hns_bot_plan_climb_chase;
+new g_iHsBookClimb = -1, g_iHsBookClimbRound = -1;
 new hns_bot_debug, hns_bot_plan_climb, hns_bot_sneak, hns_bot_flash, hns_bot_corners;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
@@ -642,7 +644,7 @@ public plugin_init()
 	// (the chance a seeker is one that goes up ladders this round - after a hider, or to search up there: 0-100.
 	// The rest keep to the level they're on, unless their side's plan sends them up)
 	hns_bot_climb_chase = register_cvar("hns_bot_climb_chase", "25", 0, 0.0);
-	// (the same chance for a seeker that has a part of its side's plan this round; -1: hns_bot_climb_chase)
+	// (the same chance for a seeker that has a part of its side's plan this round; -1: its plan's climb= if it has one, else hns_bot_climb_chase)
 	hns_bot_plan_climb_chase = register_cvar("hns_bot_plan_climb_chase", "-1", 0, 0.0);
 	g_bHbBotNav = bool:LibraryExists("gm_botnav", LibType_Library);
 	g_bHsStealth = bool:LibraryExists("hns_bot_stealth", LibType_Library);
@@ -5964,9 +5966,17 @@ hnsseek_route(plr, bool:bChase = false)
 	{
 		g_iHsClimbRound[plr] = g_PlRoundNo;
 		new chance = get_pcvar_num(hns_bot_climb_chase), planChance = get_pcvar_num(hns_bot_plan_climb_chase);
-		if( planChance >= 0 && hnsplan_fetch(plr) > 0 )
+		if( hnsplan_fetch(plr) > 0 )
 		{
-			chance = planChance;
+			// (hns_bot_plan_climb_chase -1: the plan's own climb= if it has one, else the draw everyone has)
+			if( planChance < 0 )
+			{
+				planChance = hnsplan_book_climb();
+			}
+			if( planChance >= 0 )
+			{
+				chance = planChance;
+			}
 		}
 		g_bHsNoClimb[plr] = random_num(1, 100) > chance;
 	}
@@ -5988,6 +5998,67 @@ hnsseek_route(plr, bool:bChase = false)
 	return (g_iHsUpRound[plr] == g_PlRoundNo) ? (HS_ROUTE | 8) : 0;
 }
 
+
+// A seekers' plan's own climb chance: "plan seekers ... climb=40" in the Tactics file the brain plays here (the
+// person's maps/<map>.lsp, else the app's mode book - ls_plans.inc), percent; -1 none. A map's book can say how many of
+// its seekers go up ladders when the map needs it: hns_2k12's hiders hold on its upper floors and its lower floor, which
+// only ladders reach (with the draw everyone has, 25, its seekers won 11-25%; floppytown's book keeps the draw). The
+// brain doesn't read climb= (a plan's settings it doesn't know are kept and skipped). With more than one seekers' plan
+// in the file, the first one's climb= counts. Read once a round
+hnsplan_book_climb()
+{
+	if( g_iHsBookClimbRound == g_PlRoundNo )
+	{
+		return g_iHsBookClimb;
+	}
+	g_iHsBookClimbRound = g_PlRoundNo;
+	g_iHsBookClimb = -1;
+	new sPath[128];
+	if( !ls_plans_file(sPath, charsmax(sPath)) )
+	{
+		return -1;
+	}
+	new f = fopen(sPath, "rt");
+	if( !f )
+	{
+		return -1;
+	}
+	new sLine[512], sWord[64];
+	while( !feof(f) )
+	{
+		fgets(f, sLine, charsmax(sLine));
+		trim(sLine);
+		// (the side as its own word or ct)
+		new at = equal(sLine, "plan seekers ", 13) ? 13 : (equal(sLine, "plan ct ", 8) ? 8 : 0);
+		if( !at )
+		{
+			continue;
+		}
+		// (its settings up to name=, which runs to the line's end)
+		while( (at = argparse(sLine, at, sWord, charsmax(sWord))) >= 0 )
+		{
+			if( equal(sWord, "name=", 5) )
+			{
+				break;
+			}
+			if( equal(sWord, "climb=", 6) && isdigit(sWord[6]) )
+			{
+				g_iHsBookClimb = clamp(str_to_num(sWord[6]), 0, 100);
+				break;
+			}
+		}
+		if( g_iHsBookClimb >= 0 )
+		{
+			break;
+		}
+	}
+	fclose(f);
+	if( get_pcvar_num(hns_bot_debug) && g_iHsBookClimb >= 0 )
+	{
+		log_message("HNS_PLAN climb=%d from %s", g_iHsBookClimb, sPath);
+	}
+	return g_iHsBookClimb;
+}
 
 // The part of the side's plan this bot has (asked once a round; none: g_PlN 0)
 hnsplan_fetch(plr)
