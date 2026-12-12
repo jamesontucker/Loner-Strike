@@ -55,7 +55,7 @@ switch "site off" (from before `news` existed) keeps news and drama off too (eve
 
 ## Gates
 - **cargo, on the PC** (S:\ls-agents\careerux, build slot 1, -j 2, hidden process): `cargo test career`
-  CARGO_CAREER_RESULT; `cargo test mcp` 70 passed, 0 failed.
+  228 passed, 0 failed, 13 ignored (at 765ee28a4); `cargo test mcp` 70 passed, 0 failed (routes.rs unchanged since).
   `career_more_fixtures` and `career_feel_fixtures` (ignored tests) ran too; their output moved maps around (a
   different environment), so instead the 7 fixtures got only the new `news` feature by hand (and Focused's site on).
 - **Playwright** (fake API through page.route, no real app; the fake app on 5310 serves its own answers and proxies
@@ -107,5 +107,5 @@ switch "site off" (from before `news` existed) keeps news and drama off too (eve
   the sheet ("Answer the claim or file one…"), not in the window.
 - The preview's portraits are grey without game models (LS_MODEL_API can pass a tools dev server through).
 - The user plans another polish pass.
-- PC: S:\ls-agents\careerux removed after the runs. A git stash "careerux: PC-regenerated fixtures (not used)" was
-  dropped.
+- PC: S:\ls-agents\careerux removed after the runs. The git stash "careerux: PC-regenerated fixtures (not used)" is
+  still there (the safety hook blocks dropping it): it is safe to drop.
