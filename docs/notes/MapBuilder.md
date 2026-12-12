@@ -124,3 +124,29 @@ ls_lab.map, README.md has the layout); ships as plugins/game/maps/ls_lab.bsp/.na
   in and 6-11 creatures were inside by 30 s. Walking distance to the first gate: Helipad 584 (G5), Containment cells
   794 (G4), Boiler hall 984 (G6), Sewer outfall 1273 (G3), Truck yard 1632 (G1), Parking lot 1850 (G2). The helipad
   and cell spawners are well under the plan's 10-20 s; moving them further out is a design change for the user.
+
+### 2026-12-11 (night) — ls_lab: spawners moved out, nav analyzed, .lsv, first Last Stand sims
+- **v1 balance choice (the coordinator's call, the user can change it in the hand edit):** the north spawner moves from
+  a cell to the end of a collapsed tunnel off the cell corridor's west end, the helipad spawner to the end of a new
+  service road north of the pad. Walking to the first gate: Cell tunnel 1,306 (was 794 to G4), Helipad road 1,422
+  (was 584 to G5); the others: Boiler hall 1,115, Sewer outfall 1,470, Truck yard 1,827, Parking lot 2,063. Gate
+  health unchanged. Recompiled (no leak, no warnings; clipnodes 4848/32767 14.8 %, AllocBlock 10/64), navgen 329
+  areas, mapcheck all pass; overview re-rendered (headless_overview).
+- **Nav analysis** on the bench: `bot_nav_analyze` only runs inside a bot's update (one `bot_add_ct` needed); it saved
+  the nav with hiding and approach spots (136 KB, still 329 areas, mapcheck all pass on it). The brain built its
+  knowledge in 4 s (.lsv 148 KB) and reloads it for the analyzed nav (its key ignores the spots). Both ship.
+- **Sims** (bench ~/lssim: a copy of the fliers server, ls-flyers brain + flyers-120 plugins; `lsrun.sh` with
+  -nomaster, nice 10, Normal, from wave 1, stop at wave 10 held or a fall; gm_lsmeasure.amxx logs defender shots by
+  floor, walking creatures every 5 s and frame times; `labship.py` reads them). Three 8-bot runs and one 24-bot run:
+  | bar | result |
+  |---|---|
+  | waves 1-10 held in 2 of 3 (8 bots) | **no: 0 of 3** (fell on waves 8, 6, 9; all #LST_WHY_NOBODY#) |
+  | each gate 8 %+ of breaches | 8 bots: G1 15, G2 23, G3 19, G4 23, G5 11, G6 8 % (73); with the 24-bot run G6 7 % (106) |
+  | 20 %+ of defender shots from the upper floor | **no: 11 %** (8 bots; 9 % with 24) |
+  | no stuck-creature cluster | yes (13 single spots; the brain sent 7-9 walkers back per run) |
+  | 24 bots to wave 10, frame p99 < 20 ms | held 10; **p99 57 ms** (p50 11, p95 28) on the shared 4-core bench with three other servers, ours at nice 10; the mode cut its alive cap 48 to 12 after wave 1 |
+- **Why the stands fall (likely, not proven):** every wave breaks 3-4 gates and the bots fall back to the base's middle
+  8-21 times a run. On ls_lab the middle (lst_base's origin, 0 16 0) is in the sunken seating pit, so they fight
+  from the lowest spot in the atrium, open to the arcade on all sides. That also keeps them off the gallery (11 % of
+  shots from up there). Options for the user: put lst_base's origin (the fall-back spot) on open floor or raise the
+  pit, give the plugin a map rally point on the gallery, or fewer/narrower ways in for 8 defenders. Not changed.

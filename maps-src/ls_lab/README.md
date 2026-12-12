@@ -16,8 +16,10 @@ and halflife.wad, Half-Life's `night` sky, stock ambience sounds. Players downlo
 Rebuild: `python3 build_map.py` (it writes nothing if the validator objects), compile (Normal, then Final; the
 map editor's Compile tab or the same SDHLT commands), then
 `python3 navgen.py <bsp> <nav>` and `python3 mapcheck.py <bsp> <nav> --max-areas 6000` (all must pass), load the map
-once so the bots build their knowledge (.lsv) and run `bot_nav_analyze`, and redo the overview (Radar maker; it
-writes the .res too).
+once with one bot in the game (`bot_add_ct`: the analysis runs inside a bot's update) and run `bot_nav_analyze`
+(hiding and approach spots; it saves the .nav, same areas), then load it again so the brain builds or reloads its
+knowledge (.lsv, 4 s on this map; its key ignores the spots), run `mapcheck.py` on the saved .nav, and redo the
+overview (Radar maker; it writes the .res too).
 
 **The placement validator** (`build_map.py`; `ALLOW_OVERLAP=1` writes anyway) refuses:
 - overlaps: a detail brush going into the shell, or two details inside each other (a gate's own parts, a flight's
