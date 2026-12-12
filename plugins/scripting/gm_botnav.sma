@@ -1832,8 +1832,14 @@ public fw_cmdstart(id, uc, seed)
 		return FMRES_IGNORED
 	if (g_State[id] == BN_HOLD)
 	{
-		new buttons = get_uc(uc, UC_Buttons) & ~IN_JUMP     // keep still means no hopping either
+		// keep still means still: no hopping, and none of its brain's keys either. The velocity is zeroed after
+		// each move (fw_postthink), but the move itself still took the keys: held Hide and Seek hiders crept
+		// ~10 units a second wherever their brain's own idle path led (and its wiggle when it read itself stuck)
+		new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT)
 		set_uc(uc, UC_Buttons, g_HoldDuck[id] ? (buttons | IN_DUCK) : buttons)
+		set_uc(uc, UC_ForwardMove, 0.0)
+		set_uc(uc, UC_SideMove, 0.0)
+		set_uc(uc, UC_UpMove, 0.0)
 	}
 	else if (g_State[id] == BN_MOVING && !g_Released[id] && g_WpLad[id] >= 0 && g_W[id] < g_PathLen[id] && is_user_alive(id))
 	{
