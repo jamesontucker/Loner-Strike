@@ -195,6 +195,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   clean) -> F:\ls-dev\zz_reg.sma from ordmb.cmd on (old one: F:\ls-dev\c10\zz_reg.sma.bak), compiled into zz-upd there, so the
   ZE run in progress keeps the plugin it started with. The real gm_botnav hold-creep bug (held hiders creep ~9 u/s and drop off
   ledges) comes as hnshold-120.
+  **hnshold-120 d447780f2 merged clean as c6ec60a8a** (gm_botnav: a held bot's movement keys and moves stripped while held, not
+  only the jump; only HNS holds). hns_floppytown in band with it (seekers 46%, the HNS agent). Plugins 36/37, install-built 146
+  (100/46/0), tsc 0. The mode-book run (ordmb.cmd) lays this cut's amxx120 over zz-upd, so its HNS run has it. Coming: a
+  mode-book or setting change to lift hns_2k12's seekers (11% now).
   - Found on the way: **zz-upd's hidenseek.amxx was from 12-08**: every HNS run in this cut (regc10, c10rep) used it, not
     modeplans' plugin. The gate amxxlf2.ps1 compiles plugins\ + gungame + gm_simrec only, never mods\hns (the app builds mod
     plugins on the player's machine). Now F:\ls-dev\c10\amxxmods.ps1 compiles mods\**\scripting\*.sma into F:\ls-dev\amxx120m:
