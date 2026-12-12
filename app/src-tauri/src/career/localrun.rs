@@ -152,7 +152,24 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     let out = out_dir("quickplay");
     install_launcher(out.clone());
     *PSCRIPT.lock().unwrap() = "1:jointeam 1;1.3:joinclass 5".into();
-    let settings = [("gm_botstyle".to_string(), "9".to_string())].into_iter().collect();
+    // (LS_LOCAL_QP_STYLE: gm_botstyle, 9 LAN party by default; 5 Locked In / 7 Gods play the pro era book, 2 / 9 the Main one)
+    let style = std::env::var("LS_LOCAL_QP_STYLE").unwrap_or_else(|_| "9".into());
+    // the era books beside the maps, as setup's core-configs step writes them in every game (setup/core.rs)
+    {
+        let g = st.game().unwrap();
+        for m in crate::tools::tactics::era::PROVEN {
+            for (suffix, level) in crate::tools::tactics::era::LEVELS {
+                let Some(text) = crate::tools::tactics::era::level_text(m, *level) else { continue };
+                let p = g.dir.join(crate::tools::tactics::era::file_name_for(m, suffix));
+                if std::fs::read(&p).ok().as_deref() != Some(text.as_bytes()) {
+                    std::fs::write(&p, text).unwrap();
+                }
+            }
+        }
+        let own = g.dir.join(format!("maps/{map}.lsp"));
+        println!("Quick play style {style}: era files written; own Tactics file {} ({})", own.display(), if own.is_file() { "there: it wins" } else { "none" });
+    }
+    let settings = [("gm_botstyle".to_string(), style.clone())].into_iter().collect();
     let req = crate::app_api::LaunchReq { map: Some(map.into()), mode: Some("classic".into()), bots: Some(15), settings, ..Default::default() };
     let r = crate::app_api::launch(st, true, req, crate::app_api::StartExtra::default()).await;
     assert!(r.get("ok").is_some(), "Quick play start: {r}");
@@ -163,6 +180,20 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     let saved = std::fs::read_to_string(g.data.join("global.cfg")).unwrap_or_default();
     println!("after Quick play, global.cfg: {}", saved.replace('\n', " | "));
     assert!(saved.contains("bot_quota") && saved.contains("gm_botstyle"), "Quick play saved its bot count and style: {saved}");
+    // the style's era book in play: picks of its plans (gm_humanbots sets bot_ls_plans_fallback, the brain reads maps/<map>.<it>.lsp)
+    let suffix = match style.as_str() {
+        "5" | "7" => "era",
+        "2" | "9" => "era-main",
+        _ => "",
+    };
+    let picks = plan_picks(&out);
+    let names = era_names(map);
+    let book = picks.iter().filter(|(_, p)| names.contains(p)).count();
+    println!("QPBOOK style={style} file={suffix} picks={} bookPicks={book} first={:?}", picks.len(), picks.iter().take(3).collect::<Vec<_>>());
+    if !suffix.is_empty() && crate::tools::tactics::era::PROVEN.contains(&map) {
+        assert!(g.dir.join(crate::tools::tactics::era::file_name_for(map, suffix)).is_file(), "the {suffix} book beside {map}");
+        assert!(book > 0, "Quick play style {style}: no plan of {map}'s era book was picked ({} picks)", picks.len());
+    }
 }
 
 /// One night played in "your game": started by api_play, the person in, the result brought in
@@ -221,6 +252,31 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
 /// What the night's AMX logs say beyond the teams: gm_careerfeel's LIVE ON 3 (its three restarts,
 /// logged with ls_feel_log), bot voice lines (gm_botvoice_log) and the plan trail. With the game
 /// feel on tonight (career_feel_result.json written), LIVE ON 3 must have run all three steps.
+/// The plan names in a map's era book (tools/tactics/era/<map>.lsp, every level: the lower ones keep the names)
+fn era_names(map: &str) -> std::collections::HashSet<String> {
+    let text = crate::tools::tactics::era::level_text(map, crate::tools::tactics::era::PRO).unwrap_or_default();
+    text.lines().filter(|l| l.starts_with("plan ")).filter_map(|l| l.split(" name=").nth(1)).map(|n| n.trim().to_string()).collect()
+}
+
+/// The brain's plan picks in the kept game logs (hl_*.log: `LS_PLAN pick team=T plan="..."`), as (team, plan)
+fn plan_picks(out: &Path) -> Vec<(String, String)> {
+    let mut v = vec![];
+    for e in std::fs::read_dir(out).into_iter().flatten().flatten() {
+        let n = e.file_name().to_string_lossy().to_string();
+        if !(n.starts_with("hl_") && n.ends_with(".log")) {
+            continue;
+        }
+        for l in String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).lines() {
+            let Some(r) = l.split("LS_PLAN pick team=").nth(1) else { continue };
+            let team = r.split_whitespace().next().unwrap_or("").to_string();
+            if let Some(name) = r.split("plan=\"").nth(1).and_then(|x| x.split('"').next()) {
+                v.push((team, name.to_string()));
+            }
+        }
+    }
+    v
+}
+
 fn night_lines(out: &Path, label: &str) -> Value {
     let mut amx = String::new();
     for e in std::fs::read_dir(out).into_iter().flatten().flatten() {
@@ -234,7 +290,12 @@ fn night_lines(out: &Path, label: &str) -> Value {
     let trail = amx.lines().filter(|l| l.contains("[trail]")).count();
     let feel = out.join("career_feel_result.json").is_file();
     let errors: Vec<&str> = amx.lines().filter(|l| l.contains("Run time error") || l.contains("[AMXX] Displaying debug trace")).take(5).collect();
-    let v = json!({"feel": feel, "lo3": lo3, "voices": voices, "trail": trail, "errors": errors});
+    // (the brain's picks, and how many are plans of the map's era book: Career's clans play it on a PROVEN map)
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let picks = plan_picks(out);
+    let names = era_names(&map);
+    let book = picks.iter().filter(|(_, p)| names.contains(p)).count();
+    let v = json!({"feel": feel, "lo3": lo3, "voices": voices, "trail": trail, "errors": errors, "picks": picks.len(), "bookPicks": book});
     println!("{label} lines: {v}");
     for l in amx.lines().filter(|l| l.contains(" says '") || l.contains("[trail]")).take(6) {
         println!("  {l}");
@@ -246,6 +307,12 @@ fn night_lines(out: &Path, label: &str) -> Value {
         }
     }
     assert!(errors.is_empty(), "{label}: AMX run time errors: {errors:?}");
+    for (t, p) in picks.iter().take(4) {
+        println!("  pick {t} \"{p}\"{}", if names.contains(p) { " (era book)" } else { "" });
+    }
+    if super::playbook::PROVEN.contains(&map.as_str()) {
+        assert!(book > 0, "{label}: no plan of {map}'s era book was picked ({} picks: {:?})", picks.len(), picks.iter().take(4).collect::<Vec<_>>());
+    }
     v
 }
 
