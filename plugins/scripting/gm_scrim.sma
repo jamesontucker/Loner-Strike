@@ -2950,6 +2950,12 @@ public task_lsc_name(taskid)
 		lsc_force_name(id)
 }
 
+// Whether an address (get_user_ip without the port) is the host's own computer: 127.0.0.1 exactly
+bool:lsc_local_ip(const ip[])
+{
+	return equal(ip, "127.0.0.1") || equal(ip, "loopback")
+}
+
 // Who a joining person is tonight: the host, a listed friend, or someone else (a spectator or kicked)
 lsc_identify(id)
 {
@@ -2964,8 +2970,9 @@ lsc_identify(id)
 	new bool:real = lsc_real_id(auth), slot = -1, ip[24]
 	get_user_ip(id, ip, charsmax(ip), 1)
 	// (a listen server's own player is the host, whatever his ID; so is whoever joins from this
-	// computer: the host's game always does, and his SteamID may not be known)
-	new bool:local = g_LscHostLocal && (equal(ip, "127.", 4) || equal(ip, "loopback"))
+	// computer: the host's game always does, by 127.0.0.1, and his SteamID may not be known. Not any
+	// 127.x: a test's friend stand-in joins from 127.0.0.2, career-night-tests)
+	new bool:local = g_LscHostLocal && lsc_local_ip(ip)
 	if ((!is_dedicated_server() && id == 1) || local)
 		slot = 0
 	else if (real)
@@ -3017,7 +3024,7 @@ public task_lsc_kick(taskid)
 		return
 	// (never anyone on this computer, unless friends come in through a tunnel here: hostlocal=0)
 	get_user_ip(id, ip, charsmax(ip), 1)
-	if (g_LscHostLocal && (equal(ip, "127.", 4) || equal(ip, "loopback")))
+	if (g_LscHostLocal && lsc_local_ip(ip))
 		return
 	if (g_LscRole[id] == LSC_ROLE_SPEC && !g_LscSpecs)
 		server_cmd("kick #%d ^"%s^"", get_user_userid(id), ls_t(id, "SC_COOP_KICK"))

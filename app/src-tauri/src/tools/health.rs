@@ -1442,20 +1442,25 @@ pub fn server_args_with(game: &str, port: u16, password: &str, map: &str, before
 }
 
 /// Tests on a computer people use: a co-op night's server stays on 127.0.0.1 (no firewall question)
+/// and a LAN server (the test-server rule: -nomaster +sv_lan 1 on 127.0.0.1; stand-in people need
+/// sv_lan 1 to get in without Steam), with +localinfo ls_feel_log 1 (game feel's lines in the log)
 #[cfg(test)]
-static COOP_LOCAL_TEST: AtomicBool = AtomicBool::new(false);
+pub(crate) static COOP_LOCAL_TEST: AtomicBool = AtomicBool::new(false);
 
 /// A co-op night's start options: every address instead of this computer only, and not a LAN
 /// server (friends come from the internet); still never listed (-nomaster)
 pub fn coop_args(a: Vec<String>) -> Vec<String> {
     #[cfg(test)]
     if COOP_LOCAL_TEST.load(Ordering::SeqCst) {
-        // (+ip 127.0.0.1 kept; not a LAN server, as for real)
-        return a.into_iter().scan(false, |lan, x| {
-            let y = if *lan { "0".to_string() } else { x.clone() };
-            *lan = x == "+sv_lan";
-            Some(y)
-        }).collect();
+        // (+ip 127.0.0.1 and +sv_lan 1 kept; the game feel's lines logged)
+        let mut out = Vec::with_capacity(a.len() + 3);
+        for x in a {
+            if x == "+map" {
+                out.extend(["+localinfo".to_string(), "ls_feel_log".into(), "1".into()]);
+            }
+            out.push(x);
+        }
+        return out;
     }
     let mut out = Vec::with_capacity(a.len());
     let mut it = a.into_iter().peekable();
@@ -1595,7 +1600,12 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     // (co-op: friends join from elsewhere with the night's password; after the LAN lines, so it wins)
     let coop = coop_of(p.career.as_ref());
     if let Some((_, pw)) = &coop {
-        extra.push_str(&format!("sv_lan 0\nsv_password \"{pw}\"\n"));
+        // (a test on this computer stays a LAN server: coop_args)
+        #[cfg(test)]
+        let lan = COOP_LOCAL_TEST.load(Ordering::SeqCst) as u8;
+        #[cfg(not(test))]
+        let lan = 0;
+        extra.push_str(&format!("sv_lan {lan}\nsv_password \"{pw}\"\n"));
     }
     configure(gdir, &p.asked, &password, &extra)?;
     // co-op: this run's extra plugins (gm_careerfeel) after the mode's own, when the copy has them

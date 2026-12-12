@@ -6,7 +6,10 @@ friend joining. No game, no window, no Steam: it never draws or moves, it only s
 sends client commands.
 
   standin.py <port> <name> [--cmds FILE] [--script "0.5:jointeam 1;0.6:joinclass 5;40:say /ready"]
-             [--secs N] [--host 127.0.0.1]
+             [--secs N] [--host 127.0.0.1] [--bind 127.0.0.2] [--password PW]
+
+--bind: send from that address (a co-op friend on the same computer: gm_scrim takes only 127.0.0.1
+for the host). --password: the server's join password (a co-op night has one).
 
 --script: "<seconds after spawn>:<client command>;..." sent in order. --cmds FILE: every new line
 written to FILE later is sent as a client command too (a test runner drives it). Prints one line
@@ -71,10 +74,15 @@ def say(*a):
 
 
 class Client:
-    def __init__(self, host, port, name):
+    def __init__(self, host, port, name, bind='', password=''):
         self.addr = (host, port)
         self.name = name
+        self.password = password
         self.s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        # (--bind 127.0.0.2: a co-op friend's stand-in on the same computer; the server takes only
+        # 127.0.0.1 for the host's own game)
+        if bind:
+            self.s.bind((bind, 0))
         self.s.settimeout(0.05)
         self.out_seq = 1
         self.in_seq = 0
@@ -115,6 +123,8 @@ class Client:
         chal = r.split()[1].decode()
         prot = '\\prot\\3\\unique\\-1\\raw\\steam\\cdkey\\' + 'f' * 32
         info = '\\name\\%s\\model\\gordon\\topcolor\\0\\bottomcolor\\0\\rate\\25000\\cl_updaterate\\60\\cl_lw\\1\\cl_lc\\1\\_vgui_menus\\0\\_ah\\0\\lang\\en' % self.name
+        if self.password:
+            info += '\\password\\%s' % self.password
         self.oob('connect 48 %s "%s" "%s"\n' % (chal, prot, info), b'\x00' * 32)
         # (late answers to the earlier challenge requests are passed over)
         end = time.time() + 10
@@ -221,8 +231,10 @@ def main():
     ap.add_argument('--cmds')
     ap.add_argument('--script', default='')
     ap.add_argument('--secs', type=float, default=3600)
+    ap.add_argument('--bind', default='', help='the address to send from (127.0.0.2: a co-op friend)')
+    ap.add_argument('--password', default='', help="the server's join password (a co-op night's)")
     a = ap.parse_args()
-    c = Client(a.host, a.port, a.name)
+    c = Client(a.host, a.port, a.name, a.bind, a.password)
     c.connect()
     c.cmd('new')
     c.new_at = time.time()

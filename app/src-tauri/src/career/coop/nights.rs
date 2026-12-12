@@ -107,7 +107,8 @@ pub fn crashed(career: &str, mate: &str) -> bool {
 }
 
 /// The host's userid on tonight's server, from its `status`: by his SteamID, else (no tunnel here)
-/// the one player joined from this computer
+/// the one player joined from this computer (127.0.0.1, the address the host's game joins by; not
+/// any 127.x, so a test's friend from 127.0.0.2 isn't taken for the host, as gm_scrim does)
 pub fn host_userid(status: &str, host_steam: &str, local_ok: bool) -> Option<u32> {
     let mut local = None;
     for line in status.lines().filter(|l| l.trim_start().starts_with('#')) {
@@ -118,7 +119,7 @@ pub fn host_userid(status: &str, host_steam: &str, local_ok: bool) -> Option<u32
         if !host_steam.is_empty() && crate::control::common::same_steamid(id, host_steam) {
             return Some(uid);
         }
-        if local_ok && f.last().is_some_and(|a| a.starts_with("127.") || a.starts_with("loopback")) {
+        if local_ok && f.last().is_some_and(|a| a.starts_with("127.0.0.1:") || a == &"127.0.0.1" || a.starts_with("loopback")) {
             local = local.or(Some(uid));
         }
     }

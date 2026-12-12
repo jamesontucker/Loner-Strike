@@ -16,6 +16,17 @@
 //!   LS_LOCAL_OUT   where each night's logs and files are kept
 //!   LS_LOCAL_MAP   the map (de_dust2);  LS_LOCAL_ROUNDS  each night's rounds (12)
 //!   `cargo test local_nights_real -- --ignored --nocapture`
+//!
+//! A co-op night (local_coop_real) goes the app's own way too: coop::nights::start (the Co-op
+//! panel's Start the night) makes the hidden server from a server copy registered in this test's
+//! own app folder (LS_COOP_SERVER, as the tester is; the copy goes under LS_SERVERS_DIR) and joins
+//! the host's game through servers::launch_join, which reaches the test launcher: the host's
+//! stand-in joins from 127.0.0.1 and a friend's stand-in, by the friend's game name, from
+//! 127.0.0.2 (gm_scrim takes only 127.0.0.1 for the host's own game). The server stays on
+//! 127.0.0.1, a LAN server, never listed (health.rs COOP_LOCAL_TEST).
+//!
+//! Each night's logs are read for LIVE ON 3 (gm_careerfeel's lines, +localinfo ls_feel_log 1),
+//! bot voice lines (gm_botvoice_log 1, set in the copy's amxx.cfg) and the plan trail ([trail]).
 use super::*;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -27,6 +38,8 @@ const PERSON: &str = "Tester";
 struct Run {
     server: Option<Child>,
     person: Option<Child>,
+    /// a co-op friend's stand-in
+    friend: Option<Child>,
     port: u16,
 }
 
@@ -61,7 +74,7 @@ fn install_launcher(out: PathBuf) {
         if !cfg!(windows) {
             cmd.env("LD_LIBRARY_PATH", ".");
         }
-        cmd.args(["-console", "-game", game, "-port", &port.to_string(), "+ip", "127.0.0.1", "-nomaster", "-insecure", "+sv_lan", "1", "+log", "on"]);
+        cmd.args(["-console", "-game", game, "-port", &port.to_string(), "+ip", "127.0.0.1", "-nomaster", "-insecure", "+sv_lan", "1", "+log", "on", "+localinfo", "ls_feel_log", "1"]);
         cmd.args(args);
         println!("game start: {} {}", exe.display(), args.join(" "));
         let server = cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().map_err(|e| format!("the server copy: {e}"))?;
@@ -79,14 +92,14 @@ fn install_launcher(out: PathBuf) {
             .stderr(Stdio::null())
             .spawn()
             .map_err(|e| format!("standin.py: {e}"))?;
-        *RUN.lock().unwrap() = Some(Run { server: Some(server), person: Some(person), port });
+        *RUN.lock().unwrap() = Some(Run { server: Some(server), person: Some(person), friend: None, port });
         Ok(())
     }));
 }
 
 fn stop_all() {
     if let Some(mut r) = RUN.lock().unwrap().take() {
-        for c in [r.person.take(), r.server.take()].into_iter().flatten() {
+        for c in [r.friend.take(), r.person.take(), r.server.take()].into_iter().flatten() {
             let mut c = c;
             let _ = c.kill();
             let _ = c.wait();
@@ -198,10 +211,51 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
     let text = String::from_utf8_lossy(&check.stdout).to_string();
     std::fs::write(out.join("teamcheck.txt"), &text).unwrap();
     println!("{text}");
+    let lines = night_lines(&out, label);
     assert!(finished, "{label}: the night has a result");
     assert_eq!(n.state, "done", "{label}: the result came back into the career");
     assert!(check.status.success(), "{label}: teamcheck failed");
-    json!({"night": n.id, "kind": n.kind, "score": n.result.as_ref().map(|o| o.score)})
+    json!({"night": n.id, "kind": n.kind, "score": n.result.as_ref().map(|o| o.score), "lines": lines})
+}
+
+/// What the night's AMX logs say beyond the teams: gm_careerfeel's LIVE ON 3 (its three restarts,
+/// logged with ls_feel_log), bot voice lines (gm_botvoice_log) and the plan trail. With the game
+/// feel on tonight (career_feel_result.json written), LIVE ON 3 must have run all three steps.
+fn night_lines(out: &Path, label: &str) -> Value {
+    let mut amx = String::new();
+    for e in std::fs::read_dir(out).into_iter().flatten().flatten() {
+        let n = e.file_name().to_string_lossy().to_string();
+        if n.starts_with("amx_") && n.ends_with(".log") {
+            amx.push_str(&String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()));
+        }
+    }
+    let lo3: Vec<u32> = amx.lines().filter_map(|l| l.split("[feelhud] lo3 step ").nth(1)).filter_map(|r| r.split_whitespace().next()?.parse().ok()).collect();
+    let voices = amx.lines().filter(|l| l.contains(" says '")).count();
+    let trail = amx.lines().filter(|l| l.contains("[trail]")).count();
+    let feel = out.join("career_feel_result.json").is_file();
+    let errors: Vec<&str> = amx.lines().filter(|l| l.contains("Run time error") || l.contains("[AMXX] Displaying debug trace")).take(5).collect();
+    let v = json!({"feel": feel, "lo3": lo3, "voices": voices, "trail": trail, "errors": errors});
+    println!("{label} lines: {v}");
+    for l in amx.lines().filter(|l| l.contains(" says '") || l.contains("[trail]")).take(6) {
+        println!("  {l}");
+    }
+    std::fs::write(out.join("lines.json"), v.to_string()).unwrap();
+    if feel {
+        for k in 1..=3 {
+            assert!(lo3.contains(&k), "{label}: LIVE ON 3's restart {k} not seen ({lo3:?})");
+        }
+    }
+    assert!(errors.is_empty(), "{label}: AMX run time errors: {errors:?}");
+    v
+}
+
+/// The test copy's gm_botvoice says each line in the log (amxx.cfg, read at every map start)
+fn voice_log_on(gdir: &Path) {
+    let cfg = gdir.join("addons/amxmodx/configs/amxx.cfg");
+    let text = std::fs::read_to_string(&cfg).unwrap_or_default();
+    if !text.lines().any(|l| l.trim() == "gm_botvoice_log 1") {
+        std::fs::write(&cfg, format!("{text}\ngm_botvoice_log 1\n")).unwrap();
+    }
 }
 
 /// The next night to play: quick-model nights (and rest nights passed) until one of `kind` is next
@@ -244,6 +298,7 @@ async fn local_nights_real() {
     for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE] {
         let _ = std::fs::remove_file(g.data.join(f));
     }
+    voice_log_on(&g.dir);
     quick_play_first(&st, &map).await;
     let cid = format!("c-local-{}", crate::control::random_hex(3));
     let mut c = new_career(&cid, "cstrike", 1);
@@ -256,4 +311,144 @@ async fn local_nights_real() {
     let b = play_night(&st, &cid, &matchn, "match").await;
     *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
     println!("LOCAL NIGHTS PASS {a} {b}");
+}
+
+/// The co-op night's "game": servers::launch_join's start (+password, +connect 127.0.0.1:<port>)
+/// joins the night's hidden server as the host (from 127.0.0.1, on T a second in, then /ready) and
+/// the friend (by his game name, from 127.0.0.2, CT, /ready)
+fn install_coop_launcher(out: PathBuf, friend: String) {
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = Some(Box::new(move |_hl: &Path, _appid: &str, args: &[String]| {
+        stop_all();
+        let after = |k: &str| args.iter().position(|a| a == k).and_then(|i| args.get(i + 1)).cloned();
+        let addr = after("+connect").ok_or("no +connect")?;
+        let pw = after("+password").unwrap_or_default();
+        let port: u16 = addr.rsplit(':').next().and_then(|p| p.parse().ok()).ok_or("no port")?;
+        println!("host's game joins {addr}");
+        let standin = PathBuf::from(env("LS_STANDIN"));
+        let start = |name: &str, bind: &str, script: &str, log: &str| {
+            let mut cmd = Command::new(python());
+            cmd.arg(standin.join("standin.py")).args([&port.to_string(), name, "--script", script, "--secs", "3600", "--password", &pw]);
+            if !bind.is_empty() {
+                cmd.args(["--bind", bind]);
+            }
+            cmd.stdin(Stdio::null()).stdout(std::fs::File::create(out.join(log)).map_err(|e| e.to_string())?).stderr(Stdio::null()).spawn().map_err(|e| format!("standin.py: {e}"))
+        };
+        let person = start(PERSON, "", "1:jointeam 1;1.3:joinclass 5;40:say /ready;50:say /ready", "standin.log")?;
+        std::thread::sleep(Duration::from_secs(2));
+        let friend = start(&friend, "127.0.0.2", "1:jointeam 2;1.3:joinclass 5;42:say /ready;52:say /ready", "friend.log")?;
+        crate::steam::TEST_GAME_UP.store(true, Ordering::SeqCst);
+        *RUN.lock().unwrap() = Some(Run { server: None, person: Some(person), friend: Some(friend), port });
+        Ok(())
+    }));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_coop_real() {
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let src = PathBuf::from(env("LS_COOP_SERVER"));
+    let servers = PathBuf::from(env("LS_SERVERS_DIR"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    // the hidden server's source: a server copy registered in this test's own app folder
+    let kind = if cfg!(windows) { "windows" } else { "linux" };
+    std::fs::write(crate::sys::app_dir().join("servers.json"), json!([{"id": "coopsrc", "name": "co-op source", "game": "cstrike", "port": 27999, "dir": src, "kind": kind, "ready": true}]).to_string()).unwrap();
+    assert!(crate::tools::health::sources("cstrike").iter().any(|e| e.id == "coopsrc"), "the server copy is listed");
+    voice_log_on(&src.join("cstrike"));
+    crate::tools::health::COOP_LOCAL_TEST.store(true, Ordering::SeqCst);
+    // a co-op career: the host, and Kev, a friend in the five, ready tonight
+    let cid = format!("c-coop-local-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, "cstrike", 1);
+    coop::set_on(&mut c, true).unwrap();
+    let mut k = coop::get(&c);
+    k.host = PERSON.into();
+    k.port = crate::tools::health::free_port().unwrap();
+    coop::put(&mut c, &k);
+    let steam = "STEAM_0:1:777001";
+    let (m, _) = coop::link::test_add(&cid, "Kev", steam, "");
+    let mate = coop::link::test_mate(&m.id, &cid, "Kev", steam);
+    let r = coop::MakeReq { name: "Kev".into(), country: "fi".into(), age: 19, pos: "entry".into(), gun: "ak47".into(), bio: String::new(), gender: String::new(), stats: save::Stats { aim: 70, reflexes: 70, nerve: 70, teamwork: 70, aggression: 50, utility: 70 } };
+    let pid = coop::make_player(&mut c, &mate, &r).unwrap();
+    c.player_mut(&pid).unwrap().bench = false;
+    let friend = clan::game_name(&c, c.player(&pid).unwrap());
+    let night_id = up_to(&mut c, "match", &map);
+    let mut k = coop::get(&c);
+    k.ready = Some(coop::Ready { night: night_id.clone(), answers: [(m.id.clone(), "ready".to_string())].into_iter().collect(), ..Default::default() });
+    coop::put(&mut c, &k);
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let out = out_dir("coop");
+    install_coop_launcher(out.clone(), friend.clone());
+    let hidden = servers.join(".health-check").join("cstrike");
+    for d in ["addons/amxmodx/logs", "logs"] {
+        for e in std::fs::read_dir(hidden.join(d)).into_iter().flatten().flatten() {
+            let _ = std::fs::remove_file(e.path());
+        }
+    }
+    // the Co-op panel's Start the night
+    let (st2, cid2, n2) = (st.clone(), cid.clone(), night_id.clone());
+    let v = tokio::task::spawn_blocking(move || coop::nights::start(&st2, &cid2, &n2)).await.unwrap();
+    println!("start-night: {v:?}");
+    let v = v.expect("the co-op night starts");
+    let match_id = v["match"].as_str().unwrap().to_string();
+    // until the hidden run is over (its own minutes; 50 at most)
+    let t0 = Instant::now();
+    loop {
+        tokio::time::sleep(Duration::from_secs(10)).await;
+        let p = crate::tools::health::career_progress();
+        let active = p.as_ref().is_some_and(|p| p["active"].as_bool().unwrap_or(false));
+        if !active && t0.elapsed() > Duration::from_secs(60) {
+            break;
+        }
+        assert!(t0.elapsed() < Duration::from_secs(50 * 60), "the co-op night ran past 50 minutes");
+    }
+    println!("co-op night over after {:?}", t0.elapsed());
+    stop_all();
+    crate::tools::health::COOP_LOCAL_TEST.store(false, Ordering::SeqCst);
+    // the logs (the hidden copy keeps them), the night's files and result
+    for (from, pre) in [(hidden.join("addons/amxmodx/logs"), "amx_"), (hidden.join("logs"), "hl_")] {
+        for e in std::fs::read_dir(&from).into_iter().flatten().flatten() {
+            let n = e.file_name().to_string_lossy().to_string();
+            if n.ends_with(".log") {
+                let _ = std::fs::copy(e.path(), out.join(format!("{pre}{n}")));
+            }
+        }
+    }
+    let c = load_open(&cid).unwrap();
+    let n = c.night(&night_id).unwrap().clone();
+    let sim = sim_dir(&c, &match_id);
+    for f in [night::RESULT_FILE, night::LIVE_FILE, "career_feel_result.json", "console.log"] {
+        let _ = std::fs::copy(sim.join(f), out.join(f));
+    }
+    std::fs::write(out.join(night::MATCH_FILE), night::match_ini(&c, &n, &match_id)).unwrap();
+    // the Career page's bring-in
+    let (cid2, st2) = (cid.clone(), st.clone());
+    let c = blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = load_open(&cid2).unwrap();
+        let live = bring_in(&st2, &mut c);
+        save::save_to(&save::dir(&c.id), &c).unwrap();
+        println!("bring_in: {live:?}");
+        c
+    })
+    .await;
+    let n = c.night(&night_id).unwrap();
+    println!("coop: night {} state {} score {:?}", n.id, n.state, n.result.as_ref().map(|o| o.score));
+    // the teams, for the host and for the friend
+    let mut ok = true;
+    for who in [PERSON, friend.as_str()] {
+        let check = Command::new(python()).arg(PathBuf::from(env("LS_STANDIN")).join("teamcheck.py")).arg(out.join(night::MATCH_FILE)).arg(who).arg(&out).output().expect("teamcheck.py");
+        let text = String::from_utf8_lossy(&check.stdout).to_string();
+        std::fs::write(out.join(format!("teamcheck-{}.txt", if who == PERSON { "host" } else { "friend" })), &text).unwrap();
+        println!("teamcheck {who}:\n{text}");
+        ok &= check.status.success();
+    }
+    let lines = night_lines(&out, "coop");
+    let result = std::fs::read_to_string(out.join(night::RESULT_FILE)).unwrap_or_default();
+    assert!(!result.is_empty(), "coop: the night has a result");
+    assert!(result.contains(&friend) || result.contains("Kev"), "coop: the friend is in the result");
+    assert_eq!(n.state, "done", "coop: the result came back into the career");
+    assert!(ok, "coop: teamcheck failed");
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    println!("LOCAL COOP PASS {}", json!({"night": n.id, "score": n.result.as_ref().map(|o| o.score), "lines": lines}));
 }

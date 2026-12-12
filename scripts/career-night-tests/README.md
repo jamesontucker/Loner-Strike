@@ -28,4 +28,14 @@ LS_LOCAL_GAME=<server copy> LS_STANDIN=<this folder> LS_LOCAL_OUT=<out> \
   cargo test local_nights_real -- --ignored --nocapture
 ```
 
-For co-op with friends, start a second stand-in (it shows up as `STEAM_ID_LAN`), or list it with `debugpeople=`. A friend listed in `humans=` is matched by SteamID, which a stand-in doesn't have.
+For co-op with friends, start a second stand-in (it shows up as `STEAM_ID_LAN`), or list it with `debugpeople=`. A friend listed in `humans=` is matched by SteamID; a stand-in has none, so on a LAN server it's matched by the friend's game name instead. It has to join from another address than the host: gm_scrim takes only 127.0.0.1 as the host's own computer, so start the friend with `--bind 127.0.0.2` (Windows and Linux route all of 127/8 to the loopback; a LAN address can't reach a server bound to 127.0.0.1). A co-op night's server has a join password: `--password`.
+
+```sh
+# the app's co-op path (in a build slot): coop::nights::start makes the hidden server from
+# LS_COOP_SERVER (a server copy, registered in the test's own app folder) under LS_SERVERS_DIR,
+# and the host's join reaches the test launcher: the host's stand-in from 127.0.0.1, Kev's from 127.0.0.2
+LS_LOCAL_GAME=<game copy> LS_COOP_SERVER=<server copy> LS_SERVERS_DIR=<empty folder> LS_APP_DIR=<empty folder> \
+  LS_STANDIN=<this folder> LS_LOCAL_OUT=<out> cargo test local_coop_real -- --ignored --nocapture
+```
+
+Each night's AMX log is also read (`night_lines`): with the game feel on, LIVE ON 3's three restarts must be logged (`+localinfo ls_feel_log 1`), no run time errors; bot voice lines (`gm_botvoice_log 1`) and `[trail]` lines are counted and printed.
