@@ -16,6 +16,7 @@ import { useDirty, useNav } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
+import { MenuButton } from "../common/Menu";
 import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
 import { gameLanguage, serverText, tr, type Vars } from "../../../i18n";
@@ -95,6 +96,11 @@ export default function SkinStudio() {
   const [sel, setSel] = useState(-1);
   const [stuck, setStuck] = useState<{ path: string; urls: Record<number, string>; outlines: (number[][] | null)[] }>({ path: "", urls: {}, outlines: [] });
   const [servers, setServers] = useState<string | null>(null);
+  // the tools' tab, and the saved skins' list (opened from the top bar)
+  const [tab, setTab] = useState<"color" | "picture" | "stickers">("color");
+  const [skinsOpen, setSkinsOpen] = useState(false);
+  // a picture as it was chosen, per texture (Fit fits it again)
+  const sources = useRef<Record<string, string>>({});
   const pickRef = useRef<Pick | null>(null);
   useDirty("skins", dirty);
   const file = useRef<HTMLInputElement>(null);
@@ -131,6 +137,55 @@ export default function SkinStudio() {
 
   useEffect(() => (setPicked(null), setSel(-1)), [model?.path]);
 
+  // Undo / Redo: the design (every texture's look and every model's stickers) before each change;
+  // changes a moment apart (a slider's drag) are one step
+  type Snap = { edits: Record<string, Edit>; layers: Record<string, SkinLayer[]> };
+  const hist = useRef<{ past: Snap[]; future: Snap[]; at: number }>({ past: [], future: [], at: 0 });
+  const [, histTick] = useState(0);
+  const nowSnap = useRef<Snap>({ edits, layers });
+  nowSnap.current = { edits, layers };
+  const remember = () => {
+    const h = hist.current;
+    const t = Date.now();
+    if (t - h.at > 600) {
+      h.past.push(nowSnap.current);
+      if (h.past.length > 100) h.past.shift();
+      h.future = [];
+      histTick((n) => n + 1);
+    }
+    h.at = t;
+  };
+  const travel = (back: boolean) => {
+    const h = hist.current;
+    const to = (back ? h.past : h.future).pop();
+    if (!to) return;
+    (back ? h.future : h.past).push(nowSnap.current);
+    h.at = 0;
+    setEdits(to.edits);
+    setLayers(to.layers);
+    setSel(-1);
+    setDirty(true);
+    histTick((n) => n + 1);
+  };
+  const forget = () => {
+    hist.current = { past: [], future: [], at: 0 };
+    histTick((n) => n + 1);
+  };
+  useEffect(() => {
+    const keys = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const k = e.key.toLowerCase();
+      if (k === "z" || k === "y") {
+        e.preventDefault();
+        travel(k === "z" && !e.shiftKey);
+      }
+    };
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  });
+
   // each changed look becomes the 8-bit texture (a moment after the last change)
   const pending = useRef(0);
   const remake = async (t: SkinTexture, l: Look, k: string) => {
@@ -148,6 +203,7 @@ export default function SkinStudio() {
   const setLook = (l: Look, t = tex, path = model?.path) => {
     if (!t || !path) return;
     const k = key(path, t.index);
+    remember();
     setDirty(true);
     setEdits((e) => {
       if (isPlain(l)) {
@@ -234,6 +290,7 @@ export default function SkinStudio() {
   const setMine = (f: (l: SkinLayer[]) => SkinLayer[]) => {
     if (!model) return;
     const path = model.path;
+    remember();
     setDirty(true);
     setLayers((all) => ({ ...all, [path]: f(all[path] ?? []) }));
   };
@@ -308,18 +365,36 @@ export default function SkinStudio() {
       r.readAsDataURL(f);
     });
     try {
-      setLook({ ...look, picture: await fitPicture(url, tex.width, tex.height, fit) });
+      const fitted = await fitPicture(url, tex.width, tex.height, fit);
+      if (model) sources.current[key(model.path, tex.index)] = url;
+      setLook({ ...look, picture: fitted });
+    } catch {
+      toast(tx("pictureUnreadable"), true);
+    }
+  };
+
+  /** Stretch / Fill and crop: the picture already used is fitted again. */
+  const pickFit = async (f: "stretch" | "cover") => {
+    setFit(f);
+    const src = tex && model ? sources.current[key(model.path, tex.index)] : undefined;
+    if (!tex || !src || !look.picture) return;
+    try {
+      setLook({ ...look, picture: await fitPicture(src, tex.width, tex.height, f) });
     } catch {
       toast(tx("pictureUnreadable"), true);
     }
   };
 
   // Fill by part: the UV piece under the click
-  const partAt = (e: React.MouseEvent<HTMLElement>) => {
-    if (!tex || !parts) return;
+  const partUnder = (e: React.MouseEvent<HTMLElement>) => {
+    if (!tex || !parts) return 0;
     const r = e.currentTarget.getBoundingClientRect();
     const x = Math.floor(((e.clientX - r.left) / r.width) * tex.width), y = Math.floor(((e.clientY - r.top) / r.height) * tex.height);
-    const part = parts[Math.min(tex.height - 1, Math.max(0, y)) * tex.width + Math.min(tex.width - 1, Math.max(0, x))];
+    return parts[Math.min(tex.height - 1, Math.max(0, y)) * tex.width + Math.min(tex.width - 1, Math.max(0, x))];
+  };
+  const [hoverPart, setHoverPart] = useState(0);
+  const partAt = (e: React.MouseEvent<HTMLElement>) => {
+    const part = partUnder(e);
     if (!part) return toast(tx("noPartThere"));
     setLook({ ...look, fills: [...look.fills.filter((f) => f.part !== part), { part, color: partColor, mode: partMode }] });
   };
@@ -328,6 +403,7 @@ export default function SkinStudio() {
   // the textures of the same name and size
   const allModels = async () => {
     if (!tex || !model) return;
+    remember();
     setBusy("all");
     try {
       for (const m of models) {
@@ -470,6 +546,8 @@ export default function SkinStudio() {
     setSel(-1);
     setSlot((f.models[0]?.slot as Slot) ?? "v");
     setDirty(false);
+    forget();
+    setSkinsOpen(false);
   };
 
   /** Another weapon or model: a skin is for one, so this starts a new skin for it (saving the
@@ -485,10 +563,14 @@ export default function SkinStudio() {
     setDirty(false);
     setWeaponId(id);
     setSlot(id.startsWith("player:") ? "m" : "v");
+    forget();
   };
 
-  const fresh = async () => {
+  /** New skin for this weapon or model: from the game's own look, or from what's in the game now. */
+  const fresh = async (fromCurrent = false) => {
     if (dirty && !(await ask(tx("dropChanges"), { ok: tx("startOver") }))) return;
+    setCurrent(fromCurrent);
+    forget();
     setEdits({});
     setLayers({});
     setSel(-1);
@@ -522,6 +604,25 @@ export default function SkinStudio() {
   const revertedText = (id: string) => (id === "hands" ? tx("revertedHands") : tx("reverted", { weapon: label(id) }));
   const sendable = (id: string) => (!id.startsWith("custom:") && id !== "hands" && id !== "player:vip");
 
+  const cat = kind === "player" ? "players" : kind === "hands" ? "hands" : "weapons";
+  const firstOf = { weapons: stock[0]?.id ?? custom[0]?.id, players: players[0]?.id, hands: hands?.id } as Record<string, string | undefined>;
+  const cats = (["weapons", "players", "hands"] as const).filter((c) => firstOf[c]);
+  const open1 = skins.find((s) => s.id === skinId);
+  const status = dirty || (!skinId && edited > 0) ? "unsaved" : open1?.applied ? "inGame" : skinId ? "saved" : "new";
+  const appliedHere = !!weapon && skins.some((s) => s.applied && s.weapon === weapon.id);
+  const handTex = kind === "weapon" && model?.slot === "v" ? textures.filter((t) => isHand(t.name)) : [];
+  const gunTex = textures.filter((t) => !handTex.includes(t));
+  const texButton = (t: SkinTexture) => {
+    const i = textures.indexOf(t);
+    return (
+      <button key={t.index} type="button" role="option" aria-selected={t === tex} className="sks-tex" onClick={() => setPicked(i)} title={`${t.name} (${t.width}×${t.height})`}>
+        <img src={urls[i]} alt="" />
+        <span>{t.name.replace(/\.bmp$/i, "")}</span>
+        {model && edits[key(model.path, t.index)] && <i className="sks-changed" aria-label={tx("changed")} />}
+      </button>
+    );
+  };
+
   return (
     <div className="cs sks tl-page">
       <StudioPlayAction
@@ -534,16 +635,63 @@ export default function SkinStudio() {
           info: tx("play.info", { weapon: label(weaponId) }),
         }}
       />
-      <div className="tl-head cs-head-row">
-        <p className="cs-target" role="note">
-          {tx("whatIsIt", { game: weapons.data.game === "czero" ? "Condition Zero" : "Counter-Strike 1.6" })}
-        </p>
+
+      {/* the top bar: your skins, a new one, what it's for, its name and saving (one row, wraps) */}
+      <div className="panel sks-bar" role="group" aria-label={tx("bar")}>
+        <div className="sks-bar-row">
+          <div className="sks-bar-part">
+            <button type="button" className="btn" aria-expanded={skinsOpen} aria-controls="sks-drawer" onClick={() => setSkinsOpen((o) => !o)}>
+              {tx("yourSkinsCount", { count: skins.length })} <span aria-hidden="true">{skinsOpen ? "▴" : "▾"}</span>
+            </button>
+            <MenuButton
+              label={<>{tx("newSkin")} <span aria-hidden="true">▾</span></>}
+              icon={false}
+              align="start"
+              items={[
+                { label: tx("newFromGame"), note: tx("newFromGameNote"), onClick: () => void fresh(false) },
+                { label: tx("newFromCurrent"), note: tx("fromCurrentHelp"), onClick: () => void fresh(true) },
+              ]}
+            />
+          </div>
+          <div className="sks-bar-part">
+            <span className="sks-bar-label" aria-hidden="true">{tx("skinFor")}</span>
+            <Segmented label={tx("skinFor")} options={cats.map((c) => [c, tx(`cat.${c}`)] as const)} current={cat} onPick={(c) => firstOf[c] && c !== cat && void pickWeapon(firstOf[c]!)} />
+            {cat !== "hands" && (
+              <select value={weaponId} onChange={(e) => void pickWeapon(e.target.value)} aria-label={tx("weapon")}>
+                {cat === "weapons" ? (
+                  <>
+                    <optgroup label={tx("stockWeapons")}>{stock.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}</optgroup>
+                    {custom.length > 0 && <optgroup label={tx("customWeapons")}>{custom.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}</optgroup>}
+                  </>
+                ) : (
+                  players.map((w) => <option key={w.id} value={w.id}>{tx(`team.${w.team ?? "ct"}`, { name: w.label })}</option>)
+                )}
+              </select>
+            )}
+            {cat === "hands" && <span className="muted">{tx("handsLabel")}</span>}
+          </div>
+        </div>
+        <div className="sks-bar-row">
+          <div className="sks-bar-part sks-bar-name">
+            <label className="sks-bar-label" htmlFor="sks-name">{tx("name")}</label>
+            <input id="sks-name" type="text" maxLength={40} value={name} placeholder={tx("namePlaceholder", { weapon: weapon?.label ?? "" })} onChange={(e) => (setName(e.target.value), setDirty(true))} />
+            <span className={`sks-status ${status}`} role="status">{status !== "new" && tx(`status.${status}`)}</span>
+          </div>
+          <div className="sks-bar-part sks-bar-save">
+            {appliedHere && weapon && (
+              <BusyButton className="btn" busy={busy === "revert"} disabled={!!busy} label={tx("takeOutWeapon", { weapon: label(weapon.id) })} busyLabel={tx("busy.reverting")} onClick={() => void act("revert", () => revertSkin({ weapon: weapon.id }), revertedText(weapon.id))} />
+            )}
+            <BusyButton className="btn" busy={busy === "save"} disabled={!!busy || edited === 0} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save(false)} />
+            <BusyButton className="btn primary" busy={busy === "apply"} disabled={!!busy || edited === 0} label={tx("saveApply")} busyLabel={tx("busy.applying")} onClick={() => void save(true)} />
+          </div>
+        </div>
       </div>
-      <div className="sks-grid">
-        <aside className="panel cs-list sks-side" aria-label={tx("yourSkins")}>
-          <div className="sks-side-head">
+
+      {skinsOpen && (
+        <section id="sks-drawer" className="panel sks-drawer" aria-label={tx("yourSkins")}>
+          <div className="sks-drawer-head">
             <h3>{tx("yourSkins")}</h3>
-            <button type="button" className="btn small" onClick={() => void fresh()}>{tx("newSkin")}</button>
+            <BusyButton className="btn small" busy={busy === "import"} disabled={!!busy} label={tx("openFile")} busyLabel={tx("busy.opening")} onClick={() => void act("import", importSkin, tx("imported"))} />
           </div>
           {skins.length === 0 && <p className="muted small-note">{tx("noneYet")}</p>}
           <ul className="sks-saved" aria-label={tx("savedSkins")}>
@@ -553,84 +701,48 @@ export default function SkinStudio() {
                   {s.thumb ? <img src={s.thumb} alt="" /> : <span className="sks-no-thumb" aria-hidden="true" />}
                   <span className="cs-item-name">
                     {s.name}
-                    <span className="muted">{label(s.weapon)}</span>
+                    <span className="muted">
+                      {label(s.weapon)}
+                      {s.applied && <> · {tx("inGame")}</>}
+                    </span>
                   </span>
-                  {s.applied && <span className="cs-tag own">{tx("inGame")}</span>}
                   {s.earned && <span className="cs-tag" title={s.earned.label ?? ""}>{tx("earned")}</span>}
                 </button>
-                <span className="sks-saved-act">
-                  {s.applied ? (
-                    <BusyButton className="btn small" busy={busy === `revert:${s.id}`} disabled={!!busy} label={tx("revert")} busyLabel={tx("busy.reverting")} onClick={() => void act(`revert:${s.id}`, () => revertSkin({ id: s.id }), revertedText(s.weapon))} />
-                  ) : (
-                    <BusyButton className="btn small" busy={busy === `apply:${s.id}`} disabled={!!busy} label={tx("apply")} busyLabel={tx("busy.applying")} onClick={() => void act(`apply:${s.id}`, () => applySkin(s.id), tx("applied", { name: s.name }))} />
-                  )}
-                  <button type="button" className="btn small" disabled={!!busy} onClick={() => void act(`share:${s.id}`, () => exportSkin(s.id), tx("sharedFile"))} title={tx("shareHelp")}>{tx("share")}</button>
-                  <button type="button" className="btn small" disabled={!!busy} onClick={() => useNav.getState().go("tools", `community:publish:skin:${s.id}`)} title={tx("publishHelp")}>{tx("publish")}</button>
-                  {sendable(s.weapon) && (
-                    <button type="button" className="btn small" aria-expanded={servers === s.id} onClick={() => setServers(servers === s.id ? null : s.id)} title={tx("servers.help")}>{tx("servers.button")}</button>
-                  )}
-                  <button
-                    type="button"
-                    className="btn small danger"
-                    disabled={!!busy}
-                    onClick={async () => {
-                      if (await ask(tx("deleteAsk", { name: s.name }), { ok: tx("delete"), danger: true })) void act(`del:${s.id}`, () => deleteSkin(s.id), tx("deleted", { name: s.name }));
-                    }}
-                  >
-                    {tx("delete")}
-                  </button>
-                </span>
+                {s.applied ? (
+                  <BusyButton className="btn small" busy={busy === `revert:${s.id}`} disabled={!!busy} label={tx("takeOut")} busyLabel={tx("busy.reverting")} onClick={() => void act(`revert:${s.id}`, () => revertSkin({ id: s.id }), revertedText(s.weapon))} />
+                ) : (
+                  <BusyButton className="btn small" busy={busy === `apply:${s.id}`} disabled={!!busy} label={tx("putInGame")} busyLabel={tx("busy.applying")} onClick={() => void act(`apply:${s.id}`, () => applySkin(s.id), tx("applied", { name: s.name }))} />
+                )}
+                <MenuButton
+                  label=""
+                  className="btn small"
+                  title={tx("moreFor", { name: s.name })}
+                  items={[
+                    { label: tx("edit"), onClick: () => void open(s) },
+                    { label: tx("saveFile"), note: tx("shareHelp"), disabled: !!busy, onClick: () => void act(`share:${s.id}`, () => exportSkin(s.id), tx("sharedFile")) },
+                    { label: tx("publishTo"), note: tx("publishHelp"), onClick: () => useNav.getState().go("tools", `community:publish:skin:${s.id}`) },
+                    { label: tx("servers.menu"), note: tx("servers.help"), hidden: !sendable(s.weapon), onClick: () => setServers(servers === s.id ? null : s.id) },
+                    { label: tx("delete"), danger: true, separator: true, disabled: !!busy, onClick: async () => void ((await ask(tx("deleteAsk", { name: s.name }), { ok: tx("delete"), danger: true })) && act(`del:${s.id}`, () => deleteSkin(s.id), tx("deleted", { name: s.name }))) },
+                  ]}
+                />
                 {servers === s.id && <ServerList id={s.id} />}
               </li>
             ))}
           </ul>
-          <BusyButton className="btn" busy={busy === "import"} disabled={!!busy} label={tx("openFile")} busyLabel={tx("busy.opening")} onClick={() => void act("import", importSkin, tx("imported"))} />
-          <p className="muted small-note">{tx("sharingNote")}</p>
-        </aside>
+          <p className="muted small-note">{tx("whatIsIt", { game: weapons.data.game === "czero" ? "Condition Zero" : "Counter-Strike 1.6" })} {tx("sharingNote")}</p>
+        </section>
+      )}
 
+      <div className="sks-grid">
         <section className="panel sks-show" aria-label={tx("preview")}>
-          <div className="sks-pick">
-            <label className="cs-ctl">
-              <span>{tx("weapon")}</span>
-              <select value={weaponId} onChange={(e) => void pickWeapon(e.target.value)} aria-label={tx("weapon")}>
-                <optgroup label={tx("stockWeapons")}>
-                  {stock.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}
-                </optgroup>
-                {custom.length > 0 && (
-                  <optgroup label={tx("customWeapons")}>
-                    {custom.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}
-                  </optgroup>
-                )}
-                {players.length > 0 && (
-                  <optgroup label={tx("playerModels")}>
-                    {players.map((w) => <option key={w.id} value={w.id}>{tx(`team.${w.team ?? "ct"}`, { name: w.label })}</option>)}
-                  </optgroup>
-                )}
-                {hands && (
-                  <optgroup label={tx("handsGroup")}>
-                    <option value={hands.id}>{tx("handsLabel")}</option>
-                  </optgroup>
-                )}
-              </select>
-            </label>
-            <Segmented
-              label={tx("model")}
-              options={models.map((m) => [m.slot, tx(`slot.${m.slot}`)] as const)}
-              current={model?.slot ?? "v"}
-              onPick={(v) => setSlot(v as Slot)}
-            />
-          </div>
           {!model ? (
             <p className="muted">{tx("noModels")}</p>
           ) : (
             <>
-              {model.slot === "v" && (
-                <div className="row sks-viewpick">
-                  <Segmented label={tx("view.label")} values="game 360" labels={[tx("view.game"), tx("view.360")].join("|")} current={view3d} onPick={(v) => setView3d(v as View3d)} />
-                  <span className="muted small-note">{tx(firstPerson ? "view.gameNote" : "view.360Note")}</span>
-                </div>
-              )}
-              {model.slot !== "v" && <p className="muted small-note sks-viewpick">{tx("view.360Note")}</p>}
+              <div className="row sks-viewbar">
+                <Segmented label={tx("model")} options={models.map((m) => [m.slot, tx(`slot.${m.slot}`)] as const)} current={model.slot} onPick={(v) => setSlot(v as Slot)} />
+                {model.slot === "v" && <Segmented label={tx("view.label")} values="game 360" labels={[tx("view.game"), tx("view.360")].join("|")} current={view3d} onPick={(v) => setView3d(v as View3d)} />}
+              </div>
               <div className={firstPerson ? "sks-view sks-fp" : "sks-view"}>
                 {bundle.isError ? (
                   <LoadError text={errorText(bundle.error, tx("couldntOpenModel"))} onRetry={() => bundle.refetch()} />
@@ -661,8 +773,18 @@ export default function SkinStudio() {
                 )}
                 {firstPerson && bundle.data && <span className="sks-crosshair" aria-hidden="true" />}
               </div>
-              <p className="muted small-note">{tx("previewNote", { file: model.path })} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}</p>
-              <div className="row sks-share">
+              <p className="muted small-note sks-viewnote">
+                {tx(firstPerson ? "view.gameNote" : "view.360Note")} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}
+                {current && <> {tx("fromCurrentOn")}</>}
+              </p>
+              <div className="row sks-viewbar sks-share">
+                <label className="tl-check">
+                  <input type="checkbox" checked={dither} onChange={(e) => setDither(e.target.checked)} />
+                  {tx("dither")} <Info text={tx("ditherHelp")} />
+                </label>
+                <span className="sks-grow" />
+                <button type="button" className="btn small" disabled={!hist.current.past.length} onClick={() => travel(true)} title={tx("undoKey")}>{tx("undo")}</button>
+                <button type="button" className="btn small" disabled={!hist.current.future.length} onClick={() => travel(false)} title={tx("redoKey")}>{tx("redo")}</button>
                 <ShareButton
                   card={() => {
                     const facts: Pair[] = [[tx("shareFacts.textures"), edited - stickerCount], [tx("shareFacts.stickers"), stickerCount]];
@@ -671,16 +793,19 @@ export default function SkinStudio() {
                   }}
                 />
               </div>
-              <div className="sks-textures" role="listbox" aria-label={tx("textures")}>
+              <div className="sks-texgroups" role="listbox" aria-label={tx("textures")}>
                 {info.isPending && <Loading text={tx("readingTextures")} />}
                 {info.isError && <LoadError text={errorText(info.error, tx("couldntOpenModel"))} onRetry={() => info.refetch()} />}
-                {textures.map((t, i) => (
-                  <button key={t.index} type="button" role="option" aria-selected={t === tex} className="sks-tex" onClick={() => setPicked(i)} title={`${t.name} (${t.width}×${t.height})`}>
-                    <img src={urls[i]} alt="" />
-                    <span>{t.name.replace(/\.bmp$/i, "")}</span>
-                    {edits[key(model.path, t.index)] && <i className="sks-changed" aria-label={tx("changed")} />}
-                  </button>
-                ))}
+                {handTex.length > 0 && <h4 className="sks-texgroup-head">{tx("texGun")}</h4>}
+                <div className="sks-textures">{gunTex.map(texButton)}</div>
+                {handTex.length > 0 && (
+                  <>
+                    <h4 className="sks-texgroup-head">
+                      {tx("texHands")} <span className="muted small-note">{tx("texHandsNote")}</span>
+                    </h4>
+                    <div className="sks-textures">{handTex.map(texButton)}</div>
+                  </>
+                )}
               </div>
             </>
           )}
@@ -697,76 +822,91 @@ export default function SkinStudio() {
                   {edit?.colors != null && <> · {tx("colors", { count: edit.colors })}</>}
                 </span>
               </div>
-              <div className="sks-big-wrap">
-                <button type="button" className="sks-big" onClick={partAt} aria-label={tx("clickPart")} title={tx("clickPart")}>
-                  <img src={urls[textures.indexOf(tex)]} alt={tex.name} style={{ aspectRatio: `${tex.width} / ${tex.height}` }} />
-                </button>
+              <div className="chips sks-tabs" role="tablist" aria-label={tx("tools")}>
+                {(["color", "picture", ...(kind !== "hands" ? ["stickers"] : [])] as const).map((t) => (
+                  <button key={t} type="button" role="tab" className="chip" aria-selected={tab === t || (t === "color" && tab === "stickers" && kind === "hands")} onClick={() => setTab(t as typeof tab)}>
+                    {t === "stickers" ? tx("tab.stickersCount", { count: mine.length }) : tx(`tab.${t}`)}
+                  </button>
+                ))}
               </div>
 
-              <fieldset className="sks-group">
-                <legend>{tx("picture")}</legend>
-                <div className="row">
-                  <button type="button" className="btn" onClick={() => file.current?.click()}>{tx("replacePicture")}</button>
-                  <input ref={file} type="file" accept="image/png,image/jpeg" hidden aria-label={tx("replacePicture")} onChange={(e) => (void pickPicture(e.target.files?.[0]), (e.target.value = ""))} />
-                  <Segmented label={tx("fit")} values="stretch cover" labels={[tx("fitStretch"), tx("fitCover")].join("|")} current={fit} onPick={(v) => setFit(v as typeof fit)} />
-                </div>
-                <div className="row">
-                  <button type="button" className="btn small" onClick={() => void act("export-tex", () => exportTexture({ png: urls[textures.indexOf(tex)], width: tex.width, height: tex.height, name: tex.name }), tx("exported"))}>{tx("exportPng")}</button>
-                  {look.picture && <button type="button" className="btn small" onClick={() => setLook({ ...look, picture: undefined })}>{tx("backToGame")}</button>}
-                </div>
-                <p className="muted small-note">{tx("pictureNote")}</p>
-              </fieldset>
+              {(tab === "color" || (tab === "stickers" && kind === "hands")) && (
+                <>
+                  <fieldset className="sks-group">
+                    <legend>{tx("color")}</legend>
+                    <div className="row sks-swatches" role="group" aria-label={tx("quickColors")}>
+                      <span className="muted">{tx("quickColors")}</span>
+                      {TINTS.map(([k, c]) => (
+                        <button key={k} type="button" className="sks-swatch" style={{ background: c }} aria-label={tx(`quickColor.${k}`)} title={tx(`quickColor.${k}`)} aria-pressed={look.tint?.color === c && look.tint.amount > 0} onClick={() => setLook({ ...look, tint: { color: c, amount: look.tint?.amount || 85 } })} />
+                      ))}
+                    </div>
+                    {(["hue", "saturation", "brightness"] as const).map((k) => (
+                      <label key={k} className="cs-ctl sks-slider">
+                        <span>{tx(k)}</span>
+                        <input type="range" min={k === "hue" ? -180 : -100} max={k === "hue" ? 180 : 100} value={look[k]} onChange={(e) => setLook({ ...look, [k]: Number(e.target.value) })} />
+                        <output>{look[k]}</output>
+                      </label>
+                    ))}
+                    <div className="row sks-tint">
+                      <label className="cs-ctl">
+                        <span>{tx("tint")}</span>
+                        <input type="color" value={look.tint?.color ?? START_COLOR} onChange={(e) => setLook({ ...look, tint: { color: e.target.value, amount: look.tint?.amount || 70 } })} aria-label={tx("tintColor")} />
+                      </label>
+                      <label className="cs-ctl sks-slider">
+                        <span>{tx("tintAmount")}</span>
+                        <input type="range" min={0} max={100} value={look.tint?.amount ?? 0} onChange={(e) => setLook({ ...look, tint: { color: look.tint?.color ?? START_COLOR, amount: Number(e.target.value) } })} />
+                        <output>{look.tint?.amount ?? 0}</output>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <fieldset className="sks-group">
+                    <legend>
+                      {tx("parts")} <Info text={tx("partsHelp")} />
+                    </legend>
+                    <div className="sks-big-wrap">
+                      <button type="button" className="sks-big" style={{ width: `min(100%, ${Math.min(480, Math.round((360 * tex.width) / tex.height))}px)` }} onClick={partAt} onMouseMove={(e) => setHoverPart(partUnder(e))} onMouseLeave={() => setHoverPart(0)} aria-label={tx("clickPart")} title={tx("clickPart")}>
+                        <img src={urls[textures.indexOf(tex)]} alt={tex.name} style={{ aspectRatio: `${tex.width} / ${tex.height}` }} />
+                        <PartGlow parts={parts} width={tex.width} height={tex.height} part={hoverPart} />
+                      </button>
+                    </div>
+                    <div className="row">
+                      <input type="color" value={partColor} onChange={(e) => setPartColor(e.target.value)} aria-label={tx("partColor")} />
+                      <Segmented label={tx("partMode")} values="tint paint" labels={[tx("partTint"), tx("partPaint")].join("|")} current={partMode} onPick={(v) => setPartMode(v as typeof partMode)} />
+                    </div>
+                    {look.fills.length > 0 && (
+                      <ul className="sks-partlist" aria-label={tx("partsColored")}>
+                        {look.fills.map((f, i) => (
+                          <li key={f.part}>
+                            <i style={{ background: f.color }} aria-hidden="true" />
+                            {tx("partN", { n: i + 1 })}
+                            <button type="button" className="btn small" aria-label={tx("partRemove", { n: i + 1 })} title={tx("partRemove", { n: i + 1 })} onClick={() => setLook({ ...look, fills: look.fills.filter((x) => x.part !== f.part) })}>✕</button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <p className="muted small-note">{tx("partsNote", { count: look.fills.length })}</p>
+                  </fieldset>
+                </>
+              )}
 
-              <fieldset className="sks-group">
-                <legend>{tx("color")}</legend>
-                <div className="row sks-swatches" role="group" aria-label={tx("quickColors")}>
-                  <span className="muted">{tx("quickColors")}</span>
-                  {TINTS.map(([k, c]) => (
-                    <button
-                      key={k}
-                      type="button"
-                      className="sks-swatch"
-                      style={{ background: c }}
-                      aria-label={tx(`quickColor.${k}`)}
-                      title={tx(`quickColor.${k}`)}
-                      aria-pressed={look.tint?.color === c && look.tint.amount > 0}
-                      onClick={() => setLook({ ...look, tint: { color: c, amount: look.tint?.amount || 85 } })}
-                    />
-                  ))}
-                </div>
-                {(["hue", "saturation", "brightness"] as const).map((k) => (
-                  <label key={k} className="cs-ctl sks-slider">
-                    <span>{tx(k)}</span>
-                    <input type="range" min={k === "hue" ? -180 : -100} max={k === "hue" ? 180 : 100} value={look[k]} onChange={(e) => setLook({ ...look, [k]: Number(e.target.value) })} />
-                    <output>{look[k]}</output>
-                  </label>
-                ))}
-                <div className="row sks-tint">
-                  <label className="cs-ctl">
-                    <span>{tx("tint")}</span>
-                    <input type="color" value={look.tint?.color ?? START_COLOR} onChange={(e) => setLook({ ...look, tint: { color: e.target.value, amount: look.tint?.amount || 70 } })} aria-label={tx("tintColor")} />
-                  </label>
-                  <label className="cs-ctl sks-slider">
-                    <span>{tx("tintAmount")}</span>
-                    <input type="range" min={0} max={100} value={look.tint?.amount ?? 0} onChange={(e) => setLook({ ...look, tint: { color: look.tint?.color ?? START_COLOR, amount: Number(e.target.value) } })} />
-                    <output>{look.tint?.amount ?? 0}</output>
-                  </label>
-                </div>
-              </fieldset>
+              {tab === "picture" && (
+                <fieldset className="sks-group">
+                  <legend>{tx("picture")}</legend>
+                  <p className="muted small-note sks-tight">{tx("pictureWhat")}</p>
+                  <div className="row">
+                    <Segmented label={tx("fit")} values="stretch cover" labels={[tx("fitStretch"), tx("fitCover")].join("|")} current={fit} onPick={(v) => void pickFit(v as typeof fit)} />
+                    <button type="button" className="btn" onClick={() => file.current?.click()}>{tx("replacePicture")}</button>
+                    <input ref={file} type="file" accept="image/png,image/jpeg" hidden aria-label={tx("replacePicture")} onChange={(e) => (void pickPicture(e.target.files?.[0]), (e.target.value = ""))} />
+                  </div>
+                  <div className="row">
+                    <button type="button" className="btn small" onClick={() => void act("export-tex", () => exportTexture({ png: urls[textures.indexOf(tex)], width: tex.width, height: tex.height, name: tex.name }), tx("exported"))}>{tx("exportPng")}</button>
+                    {look.picture && <button type="button" className="btn small" onClick={() => setLook({ ...look, picture: undefined })}>{tx("backToGame")}</button>}
+                  </div>
+                  <p className="muted small-note">{tx("pictureNote")}</p>
+                </fieldset>
+              )}
 
-              <fieldset className="sks-group">
-                <legend>
-                  {tx("parts")} <Info text={tx("partsHelp")} />
-                </legend>
-                <div className="row">
-                  <input type="color" value={partColor} onChange={(e) => setPartColor(e.target.value)} aria-label={tx("partColor")} />
-                  <Segmented label={tx("partMode")} values="tint paint" labels={[tx("partTint"), tx("partPaint")].join("|")} current={partMode} onPick={(v) => setPartMode(v as typeof partMode)} />
-                  {look.fills.length > 0 && <button type="button" className="btn small" onClick={() => setLook({ ...look, fills: look.fills.slice(0, -1) })}>{tx("undoPart")}</button>}
-                </div>
-                <p className="muted small-note">{tx("partsNote", { count: look.fills.length })}</p>
-              </fieldset>
-
-              {kind !== "hands" && (
+              {tab === "stickers" && kind !== "hands" && (
                 <StickersPanel
                   layers={mine}
                   sel={sel}
@@ -795,34 +935,11 @@ export default function SkinStudio() {
                 />
               )}
 
-              <div className="row sks-wide">
-                {kind === "weapon" && <BusyButton className="btn" busy={busy === "all"} disabled={!!busy || isPlain(look)} label={tx("allModels")} busyLabel={tx("busy.all")} onClick={() => void allModels()} />}
-                <button type="button" className="btn" disabled={!edit} onClick={() => setLook(plainLook())}>{tx("resetTexture")}</button>
+              <div className="row sks-foot">
+                {kind === "weapon" && models.length > 1 && <BusyButton className="btn small" busy={busy === "all"} disabled={!!busy || isPlain(look)} label={tx("allModels")} busyLabel={tx("busy.all")} onClick={() => void allModels()} />}
+                <button type="button" className="btn small" disabled={!edit} onClick={() => setLook(plainLook())}>{tx("resetTexture")}</button>
               </div>
-
-              <fieldset className="sks-group sks-save">
-                <legend>{tx("saveSkin")}</legend>
-                <label className="cs-ctl">
-                  <span>{tx("name")}</span>
-                  <input type="text" maxLength={40} value={name} placeholder={tx("namePlaceholder", { weapon: weapon?.label ?? "" })} onChange={(e) => (setName(e.target.value), setDirty(true))} />
-                </label>
-                <label className="tl-check">
-                  <input type="checkbox" checked={dither} onChange={(e) => setDither(e.target.checked)} />
-                  {tx("dither")} <Info text={tx("ditherHelp")} />
-                </label>
-                <label className="tl-check">
-                  <input type="checkbox" checked={current} onChange={(e) => (setCurrent(e.target.checked), setEdits({}))} disabled={edited > 0} />
-                  {tx("fromCurrent")} <Info text={tx("fromCurrentHelp")} />
-                </label>
-                <div className="row">
-                  <BusyButton className="btn primary" busy={busy === "apply"} disabled={!!busy || edited === 0} label={tx("saveApply")} busyLabel={tx("busy.applying")} onClick={() => void save(true)} />
-                  <BusyButton className="btn" busy={busy === "save"} disabled={!!busy || edited === 0} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save(false)} />
-                  {weapon && skins.some((s) => s.applied && s.weapon === weapon.id) && (
-                    <BusyButton className="btn" busy={busy === "revert"} disabled={!!busy} label={tx("revertWeapon", { weapon: weapon.label })} busyLabel={tx("busy.reverting")} onClick={() => void act("revert", () => revertSkin({ weapon: weapon.id }), revertedText(weapon.id))} />
-                  )}
-                </div>
-                <p className="muted small-note">{tx("changedCount", { count: edited - stickerCount })} {stickerCount > 0 && tx("stickersOn", { count: stickerCount })} {tx("clientOnly")}</p>
-              </fieldset>
+              <p className="muted small-note">{tx("changedCount", { count: edited - stickerCount })} {stickerCount > 0 && tx("stickersOn", { count: stickerCount })} {tx("clientOnly")}</p>
             </>
           ) : (
             <p className="muted">{tx("pickTexture")}</p>
@@ -831,6 +948,23 @@ export default function SkinStudio() {
       </div>
     </div>
   );
+}
+
+/** The part of the texture under the mouse, lit up over the texture (Color by part). */
+function PartGlow({ parts, width, height, part }: { parts?: Uint16Array; width: number; height: number; part: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current;
+    const g = c?.getContext("2d");
+    if (!c || !g) return;
+    c.width = width;
+    c.height = height;
+    if (!parts || !part) return;
+    const img = g.createImageData(width, height);
+    for (let i = 0; i < width * height; i++) if (parts[i] === part) img.data.set([255, 225, 74, 120], i * 4);
+    g.putImageData(img, 0, 0);
+  }, [parts, width, height, part]);
+  return <canvas ref={ref} className="sks-partglow" aria-hidden="true" />;
 }
 
 /** A saved skin's servers: send it to one of yours (players download it when they join), or take it off. */
