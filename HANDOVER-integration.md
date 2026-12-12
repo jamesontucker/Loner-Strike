@@ -420,6 +420,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   (pack planting)", "'wtf move dude' (pack what)": chat lines matched onto pack phrases (the near matches).
   **Co-op PASS with the plans fix (7659c4259):** 2-7, TEAMCHECK PASS, LO3 1/2/3, trail 3512, **picks 23 / bookPicks 23** (0 before:
   the trail said noplan), **voices 8**. Inferno: person-inferno2.log.
+- **THE FINAL c10 BRAIN: ls-120cut10 7dc42f1f** = 4a7110f4 (crashfix) + **hnsledge-c10 c59b2041** (from ls-modeplans 6dd1b4dd, HNS
+  only: the ledge guard refused walls, held roof-ladder descents, disagreed with the path on 40+ drops, read ladder feet as drops;
+  HNS agent: stuck 117 -> 51 a run, kills 12, seeker falls 0.17 a round, seekers 45% on 2k12 / 58% floppytown with the books; it
+  says there was no real cut9 -> cut10 HNS regression, noise), merged clean. **Windows brain-cut10h.dll 818497F11600** (rgn10h.cmd);
+  Linux 5.30.0.814-ls120c10h building. install-c10.ps1 carries brain-cut10h (-Check: ready). zz-upd's hns.cfg replaced by the
+  shipped one (had no hns_bot_climb_chase / hns_bot_stealth_lit; old one F:\ls-dev\c10\hns.cfg.zz-upd.bak). Queued after the ZE
+  run: ordbr.cmd -> mbbr (BR squads book) + hnsfin (cut9 vs cut10h, floppytown + 2k12, x2) -> ord-mbbr.log. Quit check on cut10h:
+  quit10h.log.
 - **crashfix-120 9e7614ce** (LsWatchdogStop at GameShutdown: vectored handler removed, previous unhandled-exception filter back, the
   watchdog thread ended and holding a DLL reference it drops with FreeLibraryAndExitThread; Linux: previous signal handlers back,
   the thread joined) merged clean as **ls-120cut10 4a7110f4**. **Windows brain-cut10g.dll 489D8746C3CF** (rgn10g.cmd), **Linux
