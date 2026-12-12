@@ -129,7 +129,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // a seeker walked to a plan stop up a ladder by its brain (gm_botnav's routes don't get up there: on
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
-new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase, g_iHsUpRound[33];
+new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase, g_iHsUpRound[33], hns_bot_plan_climb_chase;
 new hns_bot_debug, hns_bot_plan_climb, hns_bot_sneak, hns_bot_flash, hns_bot_corners;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
@@ -642,6 +642,8 @@ public plugin_init()
 	// (the chance a seeker is one that goes up ladders this round - after a hider, or to search up there: 0-100.
 	// The rest keep to the level they're on, unless their side's plan sends them up)
 	hns_bot_climb_chase = register_cvar("hns_bot_climb_chase", "25", 0, 0.0);
+	// (the same chance for a seeker that has a part of its side's plan this round; -1: hns_bot_climb_chase)
+	hns_bot_plan_climb_chase = register_cvar("hns_bot_plan_climb_chase", "-1", 0, 0.0);
 	g_bHbBotNav = bool:LibraryExists("gm_botnav", LibType_Library);
 	g_bHsStealth = bool:LibraryExists("hns_bot_stealth", LibType_Library);
 	for( new i = 0; i < HS_MAX_CAND; i++ )
@@ -5961,7 +5963,12 @@ hnsseek_route(plr, bool:bChase = false)
 	if( g_iHsClimbRound[plr] != g_PlRoundNo )
 	{
 		g_iHsClimbRound[plr] = g_PlRoundNo;
-		g_bHsNoClimb[plr] = random_num(1, 100) > get_pcvar_num(hns_bot_climb_chase);
+		new chance = get_pcvar_num(hns_bot_climb_chase), planChance = get_pcvar_num(hns_bot_plan_climb_chase);
+		if( planChance >= 0 && hnsplan_fetch(plr) > 0 )
+		{
+			chance = planChance;
+		}
+		g_bHsNoClimb[plr] = random_num(1, 100) > chance;
 	}
 	// (a seeker on its side's plan draws the climb as any other: the plan says where to go, not that every seeker
 	// goes up - with plan seekers always climbing to their stops, a seekers' plan won 73-74% against 34-48% without.
