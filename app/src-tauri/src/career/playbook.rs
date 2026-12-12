@@ -622,7 +622,9 @@ const ERA_BOOKS: &[(&str, &str)] = &[
 /// The maps whose research books are proven not to make bots worse (A/B, each side's book against plain bots, 120
 /// rounds: tactics-research HANDOVER-playbook.md). The other maps' clans play the style's template playbook (what
 /// Career did before the research books) until their book passes; a map joins this list when it does.
-pub const PROVEN: &[&str] = &["de_dust2", "de_inferno"];
+/// (map, T book proven, CT book proven); an unproven side plays the style's template playbook. de_nuke and de_train
+/// T books pass (68/59% vs 66/57% plain) and their CT books don't (73/65%); de_cbble passes both (68% T, 59% CT vs 66%)
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, false)];
 
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
 /// (and `era-style`: the maps with no team sources get the era's common shapes, labeled so)
@@ -662,10 +664,10 @@ pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
 /// in Open - with defaults and rushes weighted up, less utility (Open: a flash at most; Main: no smokes) and
 /// looser timing (no waits on a teammate's time); Premier and up play the whole book.
 pub fn era_book_at(map: &str, style_name: &str, year: u32, tier: u8) -> Option<Tactics> {
-    if !PROVEN.contains(&map) {
-        return None;
-    }
-    era_book_any(map, style_name, year, tier)
+    let &(_, t, ct) = PROVEN.iter().find(|(m, _, _)| *m == map)?;
+    let all = era_book_any(map, style_name, year, tier)?;
+    let ok = |side: &str| (side == "t" && t) || (side == "ct" && ct);
+    Some(Tactics { plans: all.plans.iter().filter(|p| ok(&p.side)).cloned().collect(), books: all.books.iter().filter(|b| ok(&b.side)).cloned().collect(), throws: all.throws, lines: vec![] })
 }
 
 /// `era_book_at` for any map with a book, proven or not (the tests check every book; the proven list decides play)
@@ -778,7 +780,16 @@ pub fn simplify(p: &mut Plan, tier: u8) {
 /// A clan's playbook for a Career night: the research book where the map has one (simpler in the lower
 /// divisions: `tier`), else the style's template playbook put on the map
 pub fn clan_playbook(map: &str, g: &Graph, at: &Places, style_name: &str, year: u32, tier: u8) -> Tactics {
-    era_book_at(map, style_name, year, tier).unwrap_or_else(|| era_playbook(g, at, style_name))
+    let Some(mut book) = era_book_at(map, style_name, year, tier) else { return era_playbook(g, at, style_name) };
+    // (a side the research book doesn't cover yet: the template playbook's)
+    let tpl = era_playbook(g, at, style_name);
+    for side in ["t", "ct"] {
+        if !book.books.iter().any(|b| b.side == side) {
+            book.plans.extend(tpl.plans.iter().filter(|p| p.side == side).cloned());
+            book.books.extend(tpl.books.iter().filter(|b| b.side == side).cloned());
+        }
+    }
+    book
 }
 
 /// What someone you kicked told them (kick.rs): a stack on the site your T rounds hit most, in
@@ -1039,7 +1050,11 @@ mod tests {
         assert!(era_book_any("de_nomap", "plain", 2004, TIER_PRO).is_none());
         // only the proven maps play their books; the others the template playbook
         assert!(era_book("de_dust2", "plain", 2008).is_some());
-        assert!(PROVEN.iter().all(|m| ERA_BOOKS.iter().any(|(b, _)| b == m)));
+        assert!(PROVEN.iter().all(|(m, _, _)| ERA_BOOKS.iter().any(|(b, _)| b == m)));
+        // one proven side: the research book has that side only (the template fills the other)
+        let nuke = era_book("de_nuke", "plain", 2008).unwrap();
+        assert!(nuke.plans.iter().all(|p| p.side == "t") && nuke.books.iter().all(|b| b.side == "t"));
+        assert!(era_book("de_aztec", "plain", 2008).is_none());
         assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
     }
 
