@@ -325,6 +325,11 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
             std::process::exit(1);
         }
     };
+    // (one short quiet line first: Whisper's first run sets up its buffers, so the host's first line
+    // isn't the slow one)
+    let t0 = Instant::now();
+    let _ = ear.hear(&vec![0.0f32; 16000], &[]);
+    println!("ls-voice: model loaded and warmed up ({} ms warm-up)", t0.elapsed().as_millis());
     if app {
         println!("@ready");
     }

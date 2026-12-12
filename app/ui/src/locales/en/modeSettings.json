@@ -393,6 +393,17 @@
       "1": "Only the dead"
     }
   },
+  "gm_botvoice_talk": {
+    "name": "Talk vs type",
+    "options": {
+      "0": "Always type",
+      "1": "Mostly type",
+      "2": "Some talk",
+      "3": "Like a pub",
+      "4": "Mostly talk",
+      "5": "Always talk"
+    }
+  },
   "gm_botchat_stop": {
     "name": "Bots stop to type",
     "options": {

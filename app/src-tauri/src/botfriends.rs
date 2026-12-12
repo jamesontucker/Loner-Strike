@@ -192,6 +192,8 @@ pub struct Change {
     pub invited: Option<bool>,
     pub always: Option<bool>,
     pub team: Option<String>,
+    /// the mic habit on the card: "loves", "sometimes", "rarely", or "auto" (worked out from the card)
+    pub mic: Option<String>,
 }
 
 pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
@@ -217,7 +219,23 @@ pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
     if let Some(a) = ch.always {
         f.always = a && f.invited;
     }
+    if let Some(m) = &ch.mic {
+        if m != "auto" && !crate::botvoice::HABITS.contains(&m.as_str()) {
+            return Err(crate::i18n::Msg::new("botfriends.badMic", "A mic habit is loves talking, sometimes, rarely, or automatic.").en());
+        }
+        f.card.mic = if m == "auto" { String::new() } else { m.clone() };
+    }
     Ok(())
+}
+
+/// A friend's mic habit as his card shows it: set on it, else worked out from it
+pub fn friend_mic(f: &Friend) -> &'static str {
+    crate::botvoice::habit_or(&f.card.mic, &f.card.name, &f.card.traits, Some(f.card.age))
+}
+
+/// (name in the game, mic habit) for the invited friends, as voice_pins
+pub fn mic_habits(s: &Store) -> Vec<(String, &'static str)> {
+    s.friends.iter().filter(|f| f.invited).filter_map(|f| player_of(&f.card, &f.id, "").ok().map(|p| (night::safe_name(&p.name), friend_mic(f)))).collect()
 }
 
 pub fn remove(s: &mut Store, id: &str) -> Result<Friend, String> {
@@ -577,6 +595,8 @@ pub fn before_play(game_dir: &Path, style_file: Option<&str>) -> Option<String> 
     write_game_files(&data, &s).ok()?;
     // (each invited friend's voice from his card, by the name the game shows)
     crate::botvoice::pin_all(&crate::botvoice::dir(game_dir), &voice_pins(&s));
+    // (and how much each talks on the mic, as his card shows it)
+    crate::botvoice::mic_all(&crate::botvoice::dir(game_dir), &mic_habits(&s));
     let style = style_file?;
     if s.invited() == 0 {
         return None;
@@ -615,8 +635,18 @@ fn view(s: &Store, last: Option<LastGame>, game: bool) -> Value {
         }
         g
     });
+    // (each with his mic habit as his card shows it: set, or worked out from it)
+    let friends: Vec<Value> = s
+        .friends
+        .iter()
+        .map(|f| {
+            let mut v = serde_json::to_value(f).unwrap_or(Value::Null);
+            v["micHabit"] = json!(friend_mic(f));
+            v
+        })
+        .collect();
     json!({
-        "friends": s.friends,
+        "friends": friends,
         "max": MAX_FRIENDS,
         "maxInvited": MAX_INVITED,
         "invited": s.invited(),
@@ -747,6 +777,9 @@ struct UpdateReq {
     /// the unfriend notes read: gone
     #[serde(default)]
     dismiss: Option<bool>,
+    /// the friend's mic habit: loves, sometimes, rarely, auto
+    #[serde(default)]
+    mic: Option<String>,
 }
 
 async fn api_update(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<UpdateReq>) -> Reply {
@@ -759,7 +792,7 @@ async fn api_update(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
                 s.notes.clear();
             }
             if let Some(id) = &req.id {
-                update(s, id, &Change { invited: req.invited, always: req.always, team: req.team.clone() })?;
+                update(s, id, &Change { invited: req.invited, always: req.always, team: req.team.clone(), mic: req.mic.clone() })?;
             }
             Ok(Value::Null)
         })
@@ -846,6 +879,13 @@ mod tests {
         update(&mut s, &ids[8], &Change { invited: Some(false), ..Default::default() }).unwrap();
         assert!(!s.friends.iter().find(|f| f.id == ids[8]).unwrap().always);
         assert!(update(&mut s, &ids[1], &Change { team: Some("enemy".into()), ..Default::default() }).is_err());
+        // a mic habit set on the card, and back to automatic
+        assert!(update(&mut s, &ids[1], &Change { mic: Some("shouty".into()), ..Default::default() }).is_err());
+        update(&mut s, &ids[1], &Change { mic: Some("rarely".into()), ..Default::default() }).unwrap();
+        assert_eq!(friend_mic(&s.friends[1]), "rarely");
+        update(&mut s, &ids[1], &Change { mic: Some("auto".into()), ..Default::default() }).unwrap();
+        assert!(s.friends[1].card.mic.is_empty());
+        assert_eq!(friend_mic(&s.friends[1]), crate::botvoice::mic_habit(&s.friends[1].card.name, &s.friends[1].card.traits, Some(s.friends[1].card.age)));
         update(&mut s, &ids[1], &Change { team: Some("against".into()), ..Default::default() }).unwrap();
         // removed: gone; ids aren't given again
         let gone = remove(&mut s, &ids[3]).unwrap();

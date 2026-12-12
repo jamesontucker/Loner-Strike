@@ -313,6 +313,9 @@ fn apply(l: &mut Live, line: &str) {
             "talk" => l.talking = v == "1",
             "ptt" => l.ptt = v == "1",
             "heard" => {
+                if l.heard.is_empty() {
+                    crate::hostwatch::mark(&format!("ls-voice heard its first line: {v}"));
+                }
                 l.heard.push_back(v.to_string());
                 while l.heard.len() > 6 {
                     l.heard.pop_front();
@@ -395,6 +398,8 @@ struct Runner {
     last: Live,
     /// the game was told voice can't run (once each time hosting starts)
     told: bool,
+    /// the running one's ready was put on the hosting timeline
+    ready_marked: bool,
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -404,9 +409,11 @@ fn with_run<T>(f: impl FnOnce(&mut Runner) -> T) -> T {
     f(g.get_or_insert_with(Runner::default))
 }
 
-/// The game this computer hosts from Play, when it's hosting a map now.
+/// The game this computer hosts from Play, when it's hosting a map now: from its start (Whisper loads
+/// while the map does; what's heard before the game answers waits in ls-voice), and through blips
+/// (hostwatch.rs).
 fn hosting_game(st: &Shared) -> Option<Arc<crate::game::Game>> {
-    st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && g.state()["online"] == true)
+    st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && crate::hostwatch::hosting("local", g))
 }
 
 /// ls-voice's program and what to start it with, for this game and settings.
@@ -462,7 +469,10 @@ pub fn tick(st: &Shared) {
     });
     if let (true, Some(g)) = (started, &game) {
         if let Ok(lines) = sync_userconfig(&g.dir) {
-            push_lines(g, &lines);
+            // (to a game that answers; one still starting runs userconfig.cfg itself)
+            if crate::hostwatch::answering(g) {
+                push_lines(g, &lines);
+            }
         }
     }
     let on = mode != "off" && supported() && crate::voice::installed();
@@ -482,6 +492,10 @@ pub fn tick(st: &Shared) {
                     stop.push(pr);
                 }
             } else if pr.live().ready {
+                if r.failed.is_some() || !r.ready_marked {
+                    crate::hostwatch::mark("ls-voice ready (Whisper loaded and warmed)");
+                    r.ready_marked = true;
+                }
                 r.failed = None;
             }
         }
@@ -511,7 +525,11 @@ pub fn tick(st: &Shared) {
                     stop.push(m);
                 }
                 match Proc::spawn(exe, args, sig.clone()) {
-                    Ok(pr) => r.main = Some(pr),
+                    Ok(pr) => {
+                        crate::hostwatch::mark("ls-voice started (Play voice)");
+                        r.ready_marked = false;
+                        r.main = Some(pr)
+                    }
                     Err(e) => r.failed = Some((sig.clone(), e, Instant::now(), tries + 1)),
                 }
             }

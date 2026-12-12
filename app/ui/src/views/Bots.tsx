@@ -78,7 +78,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
           <PlayVoice />
           <OrderAsk />
           <SmarterChat />
-          <BotVoices />
+          <BotVoices talk={data ? <Talk data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Talk data={d} refresh={refresh} saved={saved} />}</WithSaved>} />
           {data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}
           <BotCommands folded />
         </div>
@@ -97,6 +97,12 @@ function Respond({ data, refresh, saved }: { data: Online; refresh: () => void; 
   return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? SAVED_NOTE : undefined, cvars: RESPOND }]} />;
 }
 
+/** Talk vs type for your own game (or its next game), in the Bot voices block */
+function Talk({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
+  const s = data.settings.find((x) => x.cvar === "gm_botvoice_talk");
+  return s?.visible ? <TalkSlider setting={s} refresh={refresh} nextGame={saved} /> : null;
+}
+
 /** `own`: your own game's, under its tabs. */
 function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Online; refresh: () => void; saved?: Saved; talkExtra?: ReactNode; own?: boolean }) {
   const ask = useConfirm();
@@ -107,6 +113,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
   const st = data.state;
   const personality = data.settings.find((s) => s.cvar === "gm_personality");
   const women = data.settings.find((s) => s.cvar === "gm_women");
+  const talk = data.settings.find((s) => s.cvar === "gm_botvoice_talk");
   // the bot count asked for (not the bots playing, which can lag behind or wait for people)
   const target = botTarget(st);
   const note = botsNote(st);
@@ -179,11 +186,12 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
     // (in a game, difficulty's note sits with it, not at the top of the page)
     note: g.id === "talking" ? tr("bots:talking.note") : g.id === "style" && !saved ? tr("bots:note") : undefined,
     // where AI Conversation and voice are, and how they're set
-    extra: g.id === "talking" ? (own ? <BotTalkStatus lead /> : talkExtra) : g.id === "habits" ? <BotSprays /> : undefined,
+    // (a server's Talk vs type is here; your own game's is with Bot voices on the AI & voice tab)
+    extra: g.id === "talking" ? (own ? <BotTalkStatus lead /> : <>{talk?.visible && <TalkSlider setting={talk} refresh={refresh} nextGame={saved} />}{talkExtra}</>) : g.id === "habits" ? <BotSprays /> : undefined,
     words: own && g.id === "talking" ? [tr("servers:tabs.aiVoice"), tr("bots:smartChat.title"), tr("misc:voice.title"), tr("misc:playVoice.use"), tr("misc:playVoice.ptt"), tr("misc:playVoice.mic"), tr("misc:voiceChoice.model")].join(" ") : undefined,
   }));
   // (on the AI & voice tab; the filter here still finds them)
-  if (own) sections.push({ id: "respond", title: tr("servers:tabs.aiVoice"), cvars: RESPOND, searchOnly: true });
+  if (own) sections.push({ id: "respond", title: tr("servers:tabs.aiVoice"), cvars: [...RESPOND, "gm_botvoice_talk"], searchOnly: true });
 
   return (
     <div className="stack">
@@ -343,6 +351,84 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
           </>
         ) : (
           strength(value)
+        )}
+      </span>
+    </div>
+  );
+}
+
+/** Talk vs type (gm_botvoice_talk): the percent of the bots' chat lines said on the voice chat instead
+ *  of typed. Each bot's mic habit moves around it (gm_botvoice). Saved like Men and women. */
+export function TalkSlider({ setting, refresh, nextGame }: { setting: Setting; refresh: () => void; nextGame?: Saved }) {
+  const run = useCommand(refresh);
+  const { run: act, busy } = useActions();
+  const pending = usePending();
+  const key = `settings:${targetKey()}:${nextGame ? "saved:" : ""}gm_botvoice_talk`;
+  const saved = Math.min(100, Math.max(0, Math.round(Number(pending.value(setting.cvar, setting.value)) || 0)));
+  const [draft, setDraft] = useState<number | null>(null);
+  const value = draft ?? saved;
+  const settle = useRef(0);
+  useEffect(() => () => clearTimeout(settle.current), []);
+  const next = useRef<number | null>(null);
+  const save = (n: number) => {
+    clearTimeout(settle.current);
+    setDraft(null);
+    if (n === (next.current ?? saved)) return;
+    next.current = n;
+    pending.set(setting.cvar, String(n));
+    act(key, async () => {
+      let sent: number | null = null;
+      try {
+        while (next.current !== null && next.current !== sent) {
+          sent = next.current;
+          if (!(await (nextGame ? nextGame.save(setting.cvar, String(sent)) : run("gm_set", [setting.cvar, String(sent)], true)))) {
+            pending.clear(setting.cvar);
+            return;
+          }
+        }
+      } finally {
+        next.current = null;
+      }
+    }, tr("bots:talk.saving"));
+  };
+  const saving = busy(key);
+  const mix = value <= 0 ? tr("bots:talk.never") : value >= 100 ? tr("bots:talk.always") : tr("bots:talk.mix", { talk: value, type: 100 - value });
+  return (
+    <div className="slider-row no-out" data-talk>
+      <label htmlFor="botTalk">
+        {tr("bots:talk.label")}
+        <Info text={tr("bots:talk.info")} />
+      </label>
+      <div className="slider-step">
+        <span className="muted" aria-hidden="true">{tr("bots:talk.type")}</span>
+        <input
+          id="botTalk"
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={value}
+          aria-busy={saving || undefined}
+          aria-valuetext={mix}
+          onChange={(e) => {
+            const n = +e.target.value;
+            setDraft(n);
+            clearTimeout(settle.current);
+            settle.current = window.setTimeout(() => save(n), 700);
+          }}
+          onPointerUp={() => save(value)}
+          onKeyUp={(e) => SLIDER_KEYS.includes(e.key) && save(value)}
+        />
+        <span className="muted" aria-hidden="true">{tr("bots:talk.talk")}</span>
+      </div>
+      <span className="muted" aria-live="polite">
+        {saving ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            {tr("bots:saving")}
+          </>
+        ) : (
+          mix
         )}
       </span>
     </div>

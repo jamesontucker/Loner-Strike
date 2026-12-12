@@ -66,6 +66,7 @@ mod server;
 mod navs;
 mod goldsrc;
 mod hlmodels;
+mod hostwatch; // when a game counts as hosting for the helpers that run with it (from its start; a blip isn't an end)
 pub mod editor;
 mod tools;
 mod navpack;

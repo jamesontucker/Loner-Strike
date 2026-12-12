@@ -272,6 +272,16 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     out["feel"] = feel_v;
     // (a league of your own: whether it can be changed now, custom.rs)
     out["leagueEdit"] = json!(custom::editable(c).is_ok());
+    // each player's mic habit as his card shows it (set, or worked out from him: night::player_mic)
+    if let Some(ps) = out["career"]["players"].as_array_mut() {
+        for p in ps.iter_mut() {
+            if let Some(found) = p["id"].as_str().and_then(|id| c.player(id)) {
+                p["micHabit"] = json!(night::player_mic(found));
+                p["micSet"] = json!(found.extra.contains_key("mic"));
+                p["micAuto"] = json!(crate::botvoice::mic_habit(&found.name, &found.traits, Some(found.age)));
+            }
+        }
+    }
     out
 }
 

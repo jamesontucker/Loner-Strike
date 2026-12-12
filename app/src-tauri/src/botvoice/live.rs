@@ -139,6 +139,8 @@ struct Runner {
     runs_on: Option<String>,
     /// games the pack is being put into
     installing: HashSet<String>,
+    /// games the pack went into while they weren't answering: told to re-read it once they do
+    reload: HashSet<String>,
     /// measuring the line time now
     measuring: bool,
     /// the card build didn't start or found no card: the processor one until the app restarts
@@ -328,23 +330,17 @@ fn live_wait() -> String {
 fn tick(st: &Shared) {
     let hosted = crate::smartchat::hosted(st);
     let on = on();
-    // the pack into each game hosted here (in the background: thousands of small files), then re-read
+    // the pack into each game hosted here, if it isn't in yet (install_ahead puts it in before that)
     if on && pack::here() {
         for (id, g) in &hosted {
-            if pack::installed_in(&g.dir) || with_run(|r| !r.installing.insert(id.clone())) {
-                continue;
-            }
-            let (id, g) = (id.clone(), g.clone());
-            std::thread::spawn(move || {
-                match pack::install_into(&g.dir) {
-                    Ok(true) => {
-                        let _ = g.rcon.send("gm_botvoice_reload");
-                    }
-                    Ok(false) => {}
-                    Err(e) => eprintln!("bot voices: the pack didn't go into {}: {e}", g.dir.display()),
-                }
-                with_run(|r| r.installing.remove(&id));
-            });
+            install(id, g);
+        }
+    }
+    // (put in while the game wasn't answering: re-read now that it is)
+    for (id, g) in &hosted {
+        if with_run(|r| r.reload.contains(id)) && crate::hostwatch::answering(g) {
+            let _ = g.rcon.send("gm_botvoice_reload");
+            with_run(|r| r.reload.remove(id));
         }
     }
     // ls-tts while a game is hosted and live lines are wanted, or to be tested once switched on
@@ -403,6 +399,7 @@ fn tick(st: &Shared) {
             let first = with_run(|r| match r.run.as_mut().filter(|x| x.port == port && !x.ready) {
                 Some(x) => {
                     x.ready = true;
+                    crate::hostwatch::mark("ls-tts ready (the voice model loaded and warmed)");
                     true
                 }
                 None => false,
@@ -417,6 +414,7 @@ fn tick(st: &Shared) {
         // (wanted still, and nothing else started one meanwhile: only this thread starts them)
         let extra = with_run(|r| match started {
             Ok(x) if r.run.is_none() => {
+                crate::hostwatch::mark("ls-tts started");
                 r.run = Some(x);
                 None
             }
@@ -438,6 +436,10 @@ fn tick(st: &Shared) {
         r.paused.retain(|k, _| hosted.iter().any(|(id, _)| id == k));
     });
     for (id, g) in &hosted {
+        // (a game still loading its map is told once it answers: hostwatch.rs)
+        if !crate::hostwatch::answering(g) {
+            continue;
+        }
         let what = format!("{}|{live}|{wait}", on as u8);
         if with_run(|r| r.told.get(id).is_some_and(|(w, at)| *w == what && at.elapsed() < Duration::from_secs(10))) {
             continue;
@@ -457,9 +459,53 @@ fn tick(st: &Shared) {
             if !live.is_empty() {
                 let _ = g.rcon.send(&format!("gm_botvoice_live_wait {wait}"));
             }
+            if !live.is_empty() {
+                crate::hostwatch::mark("live lines' address told to the game");
+            }
             let _ = g.rcon.send(&format!("gm_botvoice_live \"{live}\""));
         }
         with_run(|r| r.told.insert(id.clone(), (what, Instant::now())));
+    }
+}
+
+/// Puts the pack into a game in the background (thousands of small files), unless it's in or going in,
+/// then has the game re-read it (now if it answers, else once it does)
+fn install(id: &str, g: &std::sync::Arc<crate::game::Game>) {
+    if pack::installed_in(&g.dir) || with_run(|r| !r.installing.insert(id.to_string())) {
+        return;
+    }
+    let (id, g) = (id.to_string(), g.clone());
+    std::thread::spawn(move || {
+        let at = Instant::now();
+        match pack::install_into(&g.dir) {
+            Ok(true) => {
+                crate::hostwatch::mark(&format!("the voice pack went into the game ({} ms)", at.elapsed().as_millis()));
+                if crate::hostwatch::answering(&g) {
+                    let _ = g.rcon.send("gm_botvoice_reload");
+                } else {
+                    with_run(|r| r.reload.insert(id.clone()));
+                }
+            }
+            Ok(false) => {}
+            Err(e) => eprintln!("bot voices: the pack didn't go into {}: {e}", g.dir.display()),
+        }
+        with_run(|r| r.installing.remove(&id));
+    });
+}
+
+/// The pack into the player's own game and the servers on this computer ahead of time, not when a game
+/// is hosted: the first night after the pack came would otherwise start with no voices while it goes in
+/// (on the user's PC, 2026-12-11: 75 s with no bot voices at all). Only into games Loner-Strike is set
+/// up in (gm_botvoice is there).
+fn install_ahead(st: &Shared) {
+    let has_plugin = |dir: &std::path::Path| dir.join("addons/amxmodx/plugins/gm_botvoice.amxx").is_file();
+    if let Some(g) = st.local_game().filter(|g| g.remote.is_none() && has_plugin(&g.dir)) {
+        install("local", &g);
+    }
+    for e in crate::servers::load().into_iter().filter(|e| e.ready && e.remote.is_none()) {
+        if let Some(g) = crate::servers::game_for(&e.id, || None).filter(|g| g.remote.is_none() && has_plugin(&g.dir)) {
+            install(&e.id, &g);
+        }
     }
 }
 
@@ -571,13 +617,21 @@ fn remove_model() -> Result<(), String> {
 pub fn watch(st: Shared) {
     std::thread::spawn(move || {
         let mut pack_tried: Option<Instant> = None;
+        let mut ahead_at: Option<Instant> = None;
         loop {
-            std::thread::sleep(Duration::from_secs(2));
+            // (every half second while ls-tts loads, so the games hear of it as soon as it's ready)
+            let loading = with_run(|r| r.run.as_ref().is_some_and(|x| !x.ready));
+            std::thread::sleep(Duration::from_millis(if loading { 500 } else { 2000 }));
             let busy = with_run(|r| r.run.is_some() || !r.told.is_empty()) || on() && untested();
             let hosting = !crate::smartchat::hosted(&st).is_empty();
             if on() && hosting && !pack::here() && pack::offered() && pack_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
                 pack_tried = Some(Instant::now());
                 fetch_pack_in_background();
+            }
+            // (once a minute at most when nothing's hosted: a look at a small file per game)
+            if on() && pack::here() && ahead_at.map_or(true, |t| hosting || t.elapsed() > Duration::from_secs(60)) {
+                ahead_at = Some(Instant::now());
+                install_ahead(&st);
             }
             if hosting || busy {
                 tick(&st);

@@ -3493,7 +3493,16 @@
     "toIn": "Put {{name}} in",
     "cantPick": "can't swap",
     "swappedBack": "Swapped back.",
-    "dragHint": "Drop on someone to swap"
+    "dragHint": "Drop on someone to swap",
+    "mic": "Mic",
+    "mics": {
+      "loves": "loves talking",
+      "sometimes": "sometimes",
+      "rarely": "rarely",
+      "never": "never (types)"
+    },
+    "micAuto": "Automatic ({{habit}})",
+    "micInfo": "How much he talks on the voice chat on Career nights, instead of typing. Talk vs type on the Bots page sets the overall level; someone who loves the mic talks well above it, someone shy mostly types. Automatic goes by who he is: how chatty, how old, how much of a show-off."
   },
   "more": {
     "events": {

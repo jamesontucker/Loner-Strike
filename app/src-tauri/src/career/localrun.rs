@@ -361,6 +361,11 @@ async fn local_nights_real() {
     let g = crate::game::Game::new(&hl, "cstrike");
     assert!(!g.dedicated);
     let st = state(&g);
+    // (LS_LOCAL_VOICE=1: bot voices' loop too, as in the app: the pack put into the copy, live lines when
+    // they're on in LS_APP_DIR's settings)
+    if std::env::var_os("LS_LOCAL_VOICE").is_some() {
+        crate::botvoice::live::watch(st.clone());
+    }
     // (no night's files or results from an earlier run in the copy)
     for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE] {
         let _ = std::fs::remove_file(g.data.join(f));

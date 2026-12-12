@@ -33,6 +33,11 @@ export type Player = {
   /** left your clan (people.rs, kick.rs), or back for revenge in another clan (kick.rs) */
   left?: { season: string; year: number; why: string };
   grudge?: { clan: string; site: number | null; season: string; year: number };
+  /** how much he talks on the voice chat on Career nights (night.rs player_mic): set on his card (micSet) or worked out from him */
+  micHabit?: "loves" | "sometimes" | "rarely" | "never";
+  micSet?: boolean;
+  /** what Automatic works out to for him */
+  micAuto?: "loves" | "sometimes" | "rarely" | "never";
   /** one of your bot friends (career/friends.rs): their id in the list; a ringer's night, and who sat it out */
   friend?: string;
   ringer?: string;

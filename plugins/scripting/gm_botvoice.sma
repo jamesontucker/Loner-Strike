@@ -2,25 +2,38 @@
 //
 // Every bot gets one voice for good (from its name, and from who gm_people says it is: a woman or a
 // man, its age, where it's from), and no two bots on a server share one. When bot chat has a bot say a
-// line the voice pack has ready ("nice one", "one B", "my bad"...), the bot may say it on the mic
-// instead of typing it. Lines the pack doesn't have can be made on the spot by the voice model, where
-// it's installed (tts_live, gm_botvoice_live), else they're typed as always.
+// line, the bot may say it on the mic instead of typing it: from the voice pack when the pack has it
+// ready ("nice one", "one B", "my bad"...), else made on the spot by the voice model where it's
+// installed (tts_live, gm_botvoice_live). A line that's said isn't also typed.
+//
+// Talk vs type (gm_botvoice_talk, percent): with live lines ready, about that share of the bot chat lines
+// people can hear is said on the mic, the rest typed. Kept to that share as the game goes on (a line that
+// couldn't be said, say the channel was busy, makes the next ones a little likelier). With the pack alone
+// (no live lines), every line the pack has is said and the rest typed. Each bot has a mic habit of its
+// own (loves talking, sometimes, rarely) that shifts its share around that level: from who it is
+// (gm_people: how much it talks, its age, its ego, how warm it is, a clan player), the same every game,
+// or from its card (mic.ini, written by the app for Career players and bot friends). "silent" bots never
+// talk. One speaker at a time: a line waits (up to 3 s) for the one before it, and for the host while he
+// talks to the bots (push to talk, or Play voice hearing him), else it's typed after all.
+// Who hears it is the game's own rule (teammates, everyone with sv_alltalk, the dead only the dead), plus:
+// with dead bots' chat shown to everyone (gm_botchat_deadchat), a dead bot's voice reaches the living too.
+// A line is said only when every person it's for can hear it (an all-chat line with enemies about and no
+// all talk is typed).
 //
 // The pack: addons/amxmodx/data/gm_botvoice/
 //   voices.ini            name sex age language id    (one voice a line; sex m/f; id 1-9999)
 //   lines.ini             line = phrase|phrase|...    (as bot chat writes them, lowercase)
+// and configs/gamemodes/botvoice-near.ini (with the plugins, not the pack): more phrases for the pack's lines,
+// the lines bots type most that are close to one (a line that starts with a pack phrase and says at most 3
+// words more uses it too, and filler around a line doesn't count)
 //   <voice>/<line>.lsv    the clips (the game's Opus voice packets, made by lsv-encode)
 //
 // cvars
 //   gm_botvoice 1           on
-//   gm_botvoice_p 0.6       chance a line the pack has is said rather than typed
-//   gm_botvoice_mics 0.7    share of bots with a mic (the rest only type; "silent" bots never talk)
-//   gm_botvoice_replace 1   0: say it and type it too; 1: say it instead of typing when everyone it
-//                           was for can hear it (team lines; all lines with sv_alltalk); 2: always
+//   gm_botvoice_talk 60     talk vs type: percent of bot chat lines said on the mic (0: never)
 //   gm_botvoice_live ""     host:port of tts_live (the voice model) for lines the pack doesn't have
-//   gm_botvoice_live_p 0.3  chance such a line is made and said
 //   gm_botvoice_live_wait 4 seconds to wait for it (then it's typed after all)
-//   gm_botvoice_log 0       1: every line said goes to the server log
+//   gm_botvoice_log 0       1: every line said or typed goes to the server log, with why
 //   gm_botvoice_debug 0     (benches with no people) bots and HLTV count as listeners
 //   gm_botvoice_live_state  (read only, for the app) "" live lines not set up, "on", or "paused <frame ms>"
 //                           when the server's frames are slow: none are asked for while it's busy (bots use
@@ -31,10 +44,12 @@
 // console
 //   gm_botvoice_who         which bot has which voice
 //   gm_botvoice_say <bot> <line>   a bot says a line from the pack now (tests)
-//   gm_botvoice_reload      re-reads voices.ini, lines.ini, assigned.ini, retired.ini
+//   gm_botvoice_reload      re-reads voices.ini, lines.ini, assigned.ini, retired.ini, mic.ini
+//   gm_botvoice_stats [reset]      lines said and typed so far, and why
 //
 // assigned.ini: each bot's voice for good ("voice<tab>name"; written here, and by the app for friends and
-// Career players from their cards); retired.ini: "old new" for voices a newer pack dropped
+// Career players from their cards); retired.ini: "old new" for voices a newer pack dropped; mic.ini:
+// "habit<tab>name" (loves, sometimes, rarely), a card's mic habit (the app writes it)
 
 #include <amxmodx>
 #include <fakemeta>
@@ -44,12 +59,16 @@ native people_get(id, const key[])
 
 #define SVC_VOICEDATA 53
 #define MAX_PACKET 400    // (the engine's message buffer is 512 bytes; overflowing it ends the server)
-#define MAX_TALKERS 2
+#define GAP 0.45          // after one speaker ends, before the next starts
+#define REST 1.5          // a bot's own pause between two lines
+#define QUEUE 6
+#define QUEUE_WAIT 3.0    // a line waits this long for the channel, then it's typed
+#define TASK_QUEUE 7301
 #define LEAD 0.12         // sent this early, so a slow frame doesn't make a gap
 #define PER_FRAME 3       // at most this many packets a frame, when catching up
 #define MAX_VOICES 1024
 #define MAX_LINES 128
-#define MAX_PHRASES 512
+#define MAX_PHRASES 2048
 #define LIVE_MAX 16000    // a live line's answer (base64 of the clip)
 #define TASK_LIVE 7300
 
@@ -64,18 +83,20 @@ new const AGE_HI[] = { 21, 24, 41, 66 }
 new g_Dir[128]
 new g_VName[MAX_VOICES][24], g_VSex[MAX_VOICES], g_VAge[MAX_VOICES], g_VLang[MAX_VOICES], g_VCount
 new g_LName[MAX_LINES][16], g_LCount
-new g_PText[MAX_PHRASES][40], g_PLine[MAX_PHRASES], g_PCount
-new g_Voice[33] = { -1, ... }, bool:g_Mic[33]
-new Trie:g_Store, Trie:g_Retired, Trie:g_Index, g_Used[MAX_VOICES]
+new g_PText[MAX_PHRASES][40], g_PLine[MAX_PHRASES], g_PCount, g_PackPhrases
+new g_Voice[33] = { -1, ... }, g_Habit[33]
+new Trie:g_Store, Trie:g_Retired, Trie:g_Index, Trie:g_MicStore, g_Used[MAX_VOICES]
 
-new g_pOn, g_pP, g_pMics, g_pReplace, g_pLive, g_pLiveP, g_pLiveWait, g_pLog, g_pDebug, g_pVoice, g_pAllTalk
+new g_pOn, g_pTalk, g_pLive, g_pLiveWait, g_pLog, g_pDebug, g_pVoice, g_pAllTalk, g_pDeadChat
 new bool:g_Hears[33][33]                     // [listener][talker], as the game last set it
 new g_File[33], g_Left[33], g_Sent[33], g_Count[33]
 new Float:g_Start[33], Float:g_Step[33], g_Reach[33]
 new g_Buf[MAX_PACKET]
+// the voice channel: free again at (after a clip and a gap), each bot's own rest, the host talking
+new Float:g_ChanFree, Float:g_BotRest[33], bool:g_HostTalk, Float:g_HostTalkAt, Float:g_HostQuietAt
 
 // one live line at a time
-new g_LiveSock, g_LiveBot, g_LiveUser, bool:g_LiveTeam, bool:g_LiveTyped, g_LiveReq[320], g_LiveSent, g_LiveText[192]
+new g_LiveSock, g_LiveBot, g_LiveUser, bool:g_LiveTeam, g_LiveReq[320], g_LiveSent, g_LiveText[192]
 new g_LiveGot[LIVE_MAX], g_LiveLen, Float:g_LiveAt, Float:g_LiveDownUntil, g_LiveN
 
 // the server's frame times, in 2-second windows: live lines pause while its frames are slow
@@ -90,11 +111,8 @@ public plugin_init()
 {
 	register_plugin("LS bot voice", "1.0", "Loner-Strike")
 	g_pOn = register_cvar("gm_botvoice", "1")
-	g_pP = register_cvar("gm_botvoice_p", "0.6")
-	g_pMics = register_cvar("gm_botvoice_mics", "0.7")
-	g_pReplace = register_cvar("gm_botvoice_replace", "1")
+	g_pTalk = register_cvar("gm_botvoice_talk", "60")
 	g_pLive = register_cvar("gm_botvoice_live", "")
-	g_pLiveP = register_cvar("gm_botvoice_live_p", "0.3")
 	g_pLiveWait = register_cvar("gm_botvoice_live_wait", "4")
 	g_pLog = register_cvar("gm_botvoice_log", "0")
 	g_pDebug = register_cvar("gm_botvoice_debug", "0")
@@ -105,6 +123,8 @@ public plugin_init()
 	register_srvcmd("gm_botvoice_who", "cmd_who")
 	register_srvcmd("gm_botvoice_say", "cmd_say")
 	register_srvcmd("gm_botvoice_reload", "cmd_reload")
+	register_srvcmd("gm_botvoice_stats", "cmd_stats")
+	set_task(0.1, "task_queue", TASK_QUEUE, _, _, "b")
 	register_forward(FM_Voice_SetClientListening, "fw_listen", 0)
 	register_forward(FM_StartFrame, "fw_frame", 0)
 	get_localinfo("amxx_datadir", g_Dir, charsmax(g_Dir))
@@ -206,6 +226,8 @@ load_pack()
 		}
 		fclose(f)
 	}
+	g_PackPhrases = g_PCount
+	load_near()
 	if (g_Index) TrieDestroy(g_Index)
 	if (g_Store) TrieDestroy(g_Store)
 	if (g_Retired) TrieDestroy(g_Retired)
@@ -254,7 +276,110 @@ load_pack()
 		}
 		fclose(f)
 	}
-	server_print("[botvoice] %d voices, %d lines (%d ways of saying them), %d bots with a voice of their own", g_VCount, g_LCount, g_PCount, kept)
+	// each card's mic habit (the app writes it for Career players and bot friends): "habit<tab>name"
+	if (g_MicStore) TrieDestroy(g_MicStore)
+	g_MicStore = TrieCreate()
+	formatex(path, charsmax(path), "%s/mic.ini", g_Dir)
+	if ((f = fopen(path, "rt")))
+	{
+		while (fgets(f, line, charsmax(line)))
+		{
+			replace(line, charsmax(line), "^n", "")
+			replace(line, charsmax(line), "^r", "")
+			new tab = contain(line, "^t")
+			if (tab <= 0 || line[0] == ';')
+				continue
+			copy(who, charsmax(who), line[tab + 1])
+			line[tab] = 0
+			new h = habit_index(line)
+			if (who[0] && h >= 0)
+				TrieSetCell(g_MicStore, who, h)
+		}
+		fclose(f)
+	}
+	server_print("[botvoice] %d voices, %d lines (%d ways of saying them, %d more close ones), %d bots with a voice of their own", g_VCount, g_LCount, g_PackPhrases, g_PCount - g_PackPhrases, kept)
+}
+
+// ---- each bot's mic habit ---------------------------------------------------------------------
+// 0 rarely, 1 sometimes, 2 loves talking; -1 never ("silent" bots). From its card (mic.ini) when it has
+// one, else from who it is (gm_people), the same every game: how much it talks counts most, then its age
+// (the young are on the mic more), ego, how warm it is, a clan player (used to comms) or someone half
+// away, a goof; and a little of its own (its name), so two alike aren't always the same. The app works it
+// out the same way for a card (botvoice::mic_habit).
+new const HABIT_NAME[][] = { "rarely", "sometimes", "loves" }
+
+habit_index(const s[])
+{
+	for (new i; i < sizeof HABIT_NAME; i++)
+		if (equali(s, HABIT_NAME[i]))
+			return i
+	return -1
+}
+
+habit_of(id, const name[])
+{
+	new h
+	if (g_MicStore && TrieGetCell(g_MicStore, name, h))
+		return h
+	new talk = trait(id, "talk", 2)
+	if (talk <= 0)
+		return -1
+	return habit_from(talk, trait(id, "age", 2), trait(id, "ego", 1), trait(id, "warmth", 1), trait(id, "role", 0), trait(id, "humor", 0), hash(name, "mic"))
+}
+
+// (kept the same as botvoice::mic_habit in the app)
+habit_from(talk, age, ego, warmth, role, humor, h)
+{
+	static const TALK[] = { 0, -4, 0, 4, 6 }       // silent quiet normal chatty spammer
+	static const AGE[] = { 2, 2, 0, -2 }           // kid teen adult old
+	static const EGO[] = { -1, 0, 2 }              // humble normal showoff
+	static const WARMTH[] = { -2, 0, 1 }           // cold neutral warm
+	static const ROLE[] = { 0, 0, 1, 2, -2 }       // regular drifter admin clan afk
+	static const HUMOR[] = { 0, 0, 1, 1 }          // none dry goofy troll
+	new score = TALK[clamp(talk, 0, 4)] + AGE[clamp(age, 0, 3)] + EGO[clamp(ego, 0, 2)] + WARMTH[clamp(warmth, 0, 2)]
+		+ ROLE[clamp(role, 0, 4)] + HUMOR[clamp(humor, 0, 3)] + h % 7 - 3
+	return score >= 3 ? 2 : score <= -3 ? 0 : 1
+}
+
+// how much more or less than the level this bot talks (rarely about a third, loves about one and a half)
+Float:habit_weight(h)
+{
+	return h >= 2 ? 1.6 : h == 1 ? 1.0 : h == 0 ? 0.35 : 0.0
+}
+
+// configs/gamemodes/botvoice-near.ini: more phrases for lines the pack has (a line it doesn't have is skipped)
+load_near()
+{
+	new path[192], line[1024], f
+	get_localinfo("amxx_configsdir", path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/botvoice-near.ini")
+	if (!(f = fopen(path, "rt")))
+		return
+	new id[16], rest[1000], one[40], tmp[1000]
+	while (g_PCount < MAX_PHRASES && fgets(f, line, charsmax(line)))
+	{
+		trim(line)
+		if (!line[0] || line[0] == ';' || line[0] == '#')
+			continue
+		strtok2(line, id, charsmax(id), rest, charsmax(rest), '=', TRIM_FULL)
+		new l = -1
+		for (new i; i < g_LCount && l < 0; i++)
+			if (equal(g_LName[i], id))
+				l = i
+		if (l < 0)
+			continue
+		while (rest[0] && g_PCount < MAX_PHRASES)
+		{
+			copy(tmp, charsmax(tmp), rest)
+			strtok2(tmp, one, charsmax(one), rest, charsmax(rest), '|', TRIM_FULL)
+			norm(one)
+			if (!one[0])
+				continue
+			copy(g_PText[g_PCount], charsmax(g_PText[]), one)
+			g_PLine[g_PCount++] = l
+		}
+	}
+	fclose(f)
 }
 
 lang_index(const s[])
@@ -304,6 +429,8 @@ public client_putinserver(id)
 {
 	forget(id)
 	g_Voice[id] = -1
+	g_Habit[id] = -1
+	g_BotRest[id] = 0.0
 	if (is_user_bot(id))
 		set_task(1.5, "task_assign", id)    // (gm_people works out who it is first)
 }
@@ -333,10 +460,10 @@ public task_assign(id)
 	if (!is_user_connected(id) || !is_user_bot(id))
 		return
 	assign(id)
-	// a mic or not (the same every time for that name); "silent" bots never talk
+	// its mic habit (the same every time for that name); "silent" bots never talk
 	new name[32]
 	get_user_name(id, name, charsmax(name))
-	g_Mic[id] = hash(name, "mic") % 1000 < floatround(get_pcvar_float(g_pMics) * 1000.0) && trait(id, "talk", 2) > 0
+	g_Habit[id] = habit_of(id, name)
 }
 
 trait(id, const key[], def)
@@ -473,8 +600,8 @@ public cmd_who()
 		if (g_Voice[i] < 0)
 			server_print("[botvoice] %s: no voice", name)
 		else
-			server_print("[botvoice] %s: %s (%s, %d, %s)%s", name, g_VName[g_Voice[i]], g_VSex[g_Voice[i]] ? "woman" : "man",
-				g_VAge[g_Voice[i]], LANG_NAME[g_VLang[g_Voice[i]]], g_Mic[i] ? "" : ", no mic")
+			server_print("[botvoice] %s: %s (%s, %d, %s), mic %s", name, g_VName[g_Voice[i]], g_VSex[g_Voice[i]] ? "woman" : "man",
+				g_VAge[g_Voice[i]], LANG_NAME[g_VLang[g_Voice[i]]], g_Habit[i] < 0 ? "never" : HABIT_NAME[g_Habit[i]])
 	}
 	return PLUGIN_HANDLED
 }
@@ -526,9 +653,28 @@ bool:hears(id, bot)
 		return false
 	if (get_pcvar_num(g_pDebug) && (is_user_hltv(id) || is_user_bot(id)))
 		return true
-	if (is_dedicated_server())
-		return engfunc(EngFunc_GetClientListening, id, bot) != 0
-	return g_Hears[id][bot]
+	if (is_dedicated_server() ? engfunc(EngFunc_GetClientListening, id, bot) != 0 : g_Hears[id][bot])
+		return true
+	// the dead hear their team, as in CS (the game's own matrix leaves out a dead player who hasn't gone to
+	// spectating yet, and every player until the client has said it takes voice)
+	new bool:alltalk = g_pAllTalk && get_pcvar_num(g_pAllTalk) != 0
+	if (!is_user_alive(id) && is_user_alive(bot) && (alltalk || get_user_team(id) == get_user_team(bot)))
+		return true
+	// dead bots' chat shown to everyone (gm_botchat_deadchat): its voice reaches the living too, as its
+	// typed line would (teammates; everyone with all talk)
+	if (!is_user_alive(bot) && is_user_alive(id) && dead_chat_on())
+		return alltalk || get_user_team(id) == get_user_team(bot)
+	return false
+}
+
+bool:dead_chat_on()
+{
+	if (!g_pDeadChat)
+		g_pDeadChat = get_cvar_pointer("gm_botchat_deadchat")
+	if (!g_pDeadChat)
+		return false
+	new v = get_pcvar_num(g_pDeadChat)
+	return v < 0 ? !is_dedicated_server() : v != 0
 }
 
 listeners(bot)
@@ -539,15 +685,36 @@ listeners(bot)
 	return n
 }
 
-talkers()
+// Every person the line is for hears the bot: its team's (a team line) or everyone (an all line). False
+// when nobody it's for is here, or someone it's for can't hear it (then it's typed).
+bool:all_hear(bot, bool:team)
 {
+	if (get_pcvar_num(g_pDebug))
+		return listeners(bot) > 0
 	new n
 	for (new i = 1; i <= MaxClients; i++)
-		n += g_File[i] ? 1 : 0
-	return n
+	{
+		if (i == bot || !is_user_connected(i) || is_user_bot(i) || is_user_hltv(i))
+			continue
+		if (team && get_user_team(i) != get_user_team(bot))
+			continue
+		if (!hears(i, bot))
+			return false
+		n++
+	}
+	return n > 0
 }
 
 // ---- bot chat asks: botvoice_say(id, text[], team) -> 1 when the bot says it (don't type it) ----
+
+// what happened to each line (gm_botvoice_stats; gm_botvoice_log says each)
+enum { ST_PACK, ST_LIVE, ST_TYPED, ST_BUSY, ST_FAIL, ST_UNHEARD, ST_NOVOICE, ST_COUNT }
+new const WHY[ST_COUNT][] = { "pack", "live", "talk vs type", "the channel stayed busy",
+	"the live line didn't come", "not everyone it's for can hear it", "no voice for it: not in the pack, no live lines" }
+new g_St[ST_COUNT], Float:g_Credit
+
+// lines waiting for the channel (one speaker at a time)
+new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], g_QN
 
 public n_say(plugin, params)
 {
@@ -558,55 +725,327 @@ public n_say(plugin, params)
 
 say(id, const text[], bool:team)
 {
-	if (!get_pcvar_num(g_pOn) || !(1 <= id <= MaxClients) || !is_user_connected(id) || !is_user_bot(id) || g_Voice[id] < 0 || !g_Mic[id])
+	if (!get_pcvar_num(g_pOn) || !(1 <= id <= MaxClients) || !is_user_connected(id) || !is_user_bot(id) || g_Voice[id] < 0)
 		return 0
 	if (g_pVoice && !get_pcvar_num(g_pVoice))
-		return 0
-	if (g_File[id] || talkers() >= MAX_TALKERS || g_LiveBot == id || !listeners(id))
 		return 0
 	new n[192]
 	copy(n, charsmax(n), text)
 	norm(n)
-	new bool:replace = get_pcvar_num(g_pReplace) == 2 || (get_pcvar_num(g_pReplace) == 1 && (team || (g_pAllTalk && get_pcvar_num(g_pAllTalk))))
+	if (!n[0])
+		return 0
+	if (!all_hear(id, team))
+	{
+		decided(id, text, ST_UNHEARD)
+		return 0
+	}
+	new bool:live = live_ready(), line = pack_line(n, live)
+	new Float:talk = get_pcvar_float(g_pTalk) / 100.0, Float:w = habit_weight(g_Habit[id])
+	if (line < 0 && !live)
+	{
+		decided(id, text, ST_NOVOICE)
+		return 0
+	}
+	new Float:chance
+	if (talk <= 0.0 || w <= 0.0)
+		chance = 0.0
+	else if (live)
+	{
+		// kept to the level: what's owed grows by the level with each line and drops by one with each line
+		// said, so a line that couldn't be said makes the next ones likelier; the bot's habit shifts it
+		g_Credit = floatmin(g_Credit + talk, 3.0)
+		chance = floatmin(g_Credit * w, 1.0)
+	}
+	else
+		chance = floatmin(w, 1.0)    // the pack alone: every line it has (from a bot that rarely talks, some)
+	if (random_float(0.0, 1.0) >= chance || !queue_add(id, text, team, line))
+	{
+		decided(id, text, ST_TYPED)
+		return 0
+	}
+	return 1
+}
+
+// The pack line for what bot chat typed (normalized): word for word (the pack's phrases, then the near ones),
+// else without the filler around it ("lol", "man", "guys"), else a line that starts with a phrase and says
+// at most 3 words more ("nice one man", "sorry crashed"); a one-word start only from words that carry a
+// line by themselves (nice, sorry, wtf...)
+// (exact_only: live lines are ready, and say the line's own words better than a close pack line)
+pack_line(const n[], bool:exact_only = false)
+{
+	new l = exact_line(n, exact_only)
+	if (l >= 0 || exact_only)
+		return l
+	new t[192]
+	copy(t, charsmax(t), n)
+	strip_filler(t)
+	if (t[0] && !equal(t, n) && (l = exact_line(t)) >= 0)
+		return l
+	return lead_line(t[0] ? t : n)
+}
+
+exact_line(const n[], bool:pack_only = false)
+{
+	for (new p; p < (pack_only ? g_PackPhrases : g_PCount); p++)
+		if (equal(n, g_PText[p]))
+			return g_PLine[p]
+	return -1
+}
+
+new const FILLER_HEAD[][] = { "lol", "haha", "lmao", "xd", "ok", "oh", "ah", "ahh", "man", "dude", "bro", "omg", "well", "so", "uh", "um", "hmm", "guys", "yo" }
+new const FILLER_TAIL[][] = { "lol", "haha", "lmao", "xd", "man", "dude", "bro", "guys", "all", "team", "pls", "plz", "please", "mate", "lads", "boys", "now", "again", "though", "tho", "rn", "p", "d" }
+new const LEAD_ONE[][] = { "nice", "ns", "gg", "ty", "thx", "thanks", "sorry", "sry", "mb", "omg", "wtf", "lol", "haha", "lmao", "ugh", "wait", "omw", "coming", "nt", "cmon", "close", "unlucky", "copy", "roger", "dude", "bro", "noway", "lucky", "help", "backup", "careful", "how", "lit", "hit", "tagged", "eco", "planted" }
+
+bool:one_of(const w[], const list[][], n)
+{
+	for (new i; i < n; i++)
+		if (equal(w, list[i]))
+			return true
+	return false
+}
+
+strip_filler(s[])
+{
+	for (new k; k < 4; k++)
+	{
+		new sp = contain(s, " ")
+		if (sp <= 0)
+			break
+		new w[16]
+		copy(w, min(sp, charsmax(w)), s)
+		if (!one_of(w, FILLER_HEAD, sizeof FILLER_HEAD))
+			break
+		copy(s, 191, s[sp + 1])
+	}
+	for (new k; k < 4; k++)
+	{
+		new len = strlen(s), sp = -1
+		for (new i = len - 1; i > 0 && sp < 0; i--)
+			if (s[i] == ' ')
+				sp = i
+		if (sp <= 0 || !one_of(s[sp + 1], FILLER_TAIL, sizeof FILLER_TAIL))
+			break
+		s[sp] = 0
+	}
+}
+
+words(const s[])
+{
+	if (!s[0])
+		return 0
+	new n = 1
+	for (new i; s[i]; i++)
+		if (s[i] == ' ')
+			n++
+	return n
+}
+
+lead_line(const s[])
+{
+	new best = -1, blen
 	for (new p; p < g_PCount; p++)
 	{
-		if (!equal(n, g_PText[p]))
+		new len = strlen(g_PText[p])
+		if (len <= blen || s[len] != ' ' || !equal(s, g_PText[p], len))
 			continue
-		if (random_float(0.0, 1.0) >= get_pcvar_float(g_pP) || !play_line(id, g_PLine[p]))
-			return 0
-		return replace ? 1 : 0
+		// (at most 3 words after it; a one-word start only from LEAD_ONE)
+		if (words(s[len + 1]) > 3)
+			continue
+		if (contain(g_PText[p], " ") < 0 && !one_of(g_PText[p], LEAD_ONE, sizeof LEAD_ONE))
+			continue
+		best = g_PLine[p]
+		blen = len
 	}
-	// not in the pack: the voice model makes it, where it's installed
-	if (n[0] && !g_LiveSock && !g_Paused && get_gametime() >= g_LiveDownUntil && random_float(0.0, 1.0) < get_pcvar_float(g_pLiveP) && live_ask(id, text, team, replace))
-		return replace ? 1 : 0
-	return 0
+	return best
+}
+
+bool:live_ready()
+{
+	new addr[8]
+	get_pcvar_string(g_pLive, addr, charsmax(addr))
+	return addr[0] && !g_Paused && get_gametime() >= g_LiveDownUntil
+}
+
+decided(id, const text[], st, const what[] = "")
+{
+	g_St[st]++
+	if (st == ST_PACK || st == ST_LIVE)
+		g_Credit = floatmax(g_Credit - 1.0, -1.0)
+	if (!get_pcvar_num(g_pLog))
+		return
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	if (st == ST_PACK || st == ST_LIVE)
+		log_amx("[botvoice] %s (%s, mic %s) says '%s' (%s%s%s, %.1f s), heard by %d", name, g_VName[g_Voice[id]], g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]],
+			text, WHY[st], what[0] ? " " : "", what, g_Count[id] * g_Step[id], listeners(id))
+	else
+		log_amx("[botvoice] %s (mic %s) types '%s' (%s)", name, g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]], text, WHY[st])
+}
+
+public cmd_stats()
+{
+	new arg[8]
+	read_argv(1, arg, charsmax(arg))
+	if (equal(arg, "reset"))
+	{
+		arrayset(g_St, 0, sizeof g_St)
+		g_Credit = 0.0
+		server_print("[botvoice] stats reset")
+		return PLUGIN_HANDLED
+	}
+	new said = g_St[ST_PACK] + g_St[ST_LIVE], typed = g_St[ST_TYPED] + g_St[ST_BUSY] + g_St[ST_FAIL]
+	server_print("[botvoice] stats: said %d (pack %d, live %d), typed %d (by choice %d, channel busy %d, live failed %d): %d%% said; typed as nobody it's for could hear it %d, with no voice for it %d; talk %d%%, live lines %s",
+		said, g_St[ST_PACK], g_St[ST_LIVE], typed, g_St[ST_TYPED], g_St[ST_BUSY], g_St[ST_FAIL], said + typed ? said * 100 / (said + typed) : 0,
+		g_St[ST_UNHEARD], g_St[ST_NOVOICE], get_pcvar_num(g_pTalk), live_ready() ? "ready" : "off")
+	return PLUGIN_HANDLED
+}
+
+// ---- one speaker at a time ------------------------------------------------------------------------
+
+bool:queue_add(id, const text[], bool:team, line)
+{
+	if (g_QN >= QUEUE)
+		return false
+	// (one of its own waiting at a time: a second is typed)
+	for (new i; i < g_QN; i++)
+		if (g_QBot[i] == id)
+			return false
+	g_QBot[g_QN] = id
+	g_QUser[g_QN] = get_user_userid(id)
+	copy(g_QText[g_QN], charsmax(g_QText[]), text)
+	g_QTeam[g_QN] = team
+	g_QLine[g_QN] = line
+	g_QUntil[g_QN] = get_gametime() + QUEUE_WAIT
+	g_QN++
+	queue_run()
+	return true
+}
+
+queue_drop(i)
+{
+	for (new j = i; j < g_QN - 1; j++)
+	{
+		g_QBot[j] = g_QBot[j + 1]
+		g_QUser[j] = g_QUser[j + 1]
+		copy(g_QText[j], charsmax(g_QText[]), g_QText[j + 1])
+		g_QTeam[j] = g_QTeam[j + 1]
+		g_QLine[j] = g_QLine[j + 1]
+		g_QUntil[j] = g_QUntil[j + 1]
+	}
+	g_QN--
+}
+
+// nobody talking: no bot's clip playing or being made, the host not talking to the bots, and a short gap
+// since the last one ended
+bool:channel_free(Float:now)
+{
+	if (g_HostTalk && now - g_HostTalkAt > 20.0)
+		g_HostTalk = false    // (a key that never said it was let go)
+	if (g_LiveSock || g_HostTalk || now < g_ChanFree || now < g_HostQuietAt + GAP)
+		return false
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_File[i])
+			return false
+	return true
+}
+
+public task_queue()
+{
+	if (g_QN)
+		queue_run()
+}
+
+queue_run()
+{
+	new Float:now = get_gametime()
+	for (new i = 0; i < g_QN; i++)
+	{
+		new id = g_QBot[i]
+		if (!is_user_connected(id) || get_user_userid(id) != g_QUser[i])
+		{
+			queue_drop(i--)
+			continue
+		}
+		if (now > g_QUntil[i])
+		{
+			new text[192], bool:team = g_QTeam[i]
+			copy(text, charsmax(text), g_QText[i])
+			queue_drop(i--)
+			typed_back(id, text, team)
+			decided(id, text, ST_BUSY)
+		}
+	}
+	if (!channel_free(now))
+		return
+	for (new i = 0; i < g_QN; i++)
+	{
+		new id = g_QBot[i]
+		if (now < g_BotRest[id])
+			continue
+		new text[192], bool:team = g_QTeam[i], line = g_QLine[i]
+		copy(text, charsmax(text), g_QText[i])
+		queue_drop(i)
+		// (the people it's for may have died or moved meanwhile)
+		if (!all_hear(id, team))
+		{
+			typed_back(id, text, team)
+			decided(id, text, ST_UNHEARD)
+		}
+		else if (line >= 0 && play_line(id, line))
+			decided(id, text, ST_PACK, g_LName[line])
+		else if (!live_ready() || !live_ask(id, text, team))
+		{
+			typed_back(id, text, team)
+			decided(id, text, ST_FAIL)
+		}
+		return
+	}
+}
+
+// A line that ends up typed after all: through bot chat (it shows a dead bot's line to the living too, as
+// when it types), else typed here
+typed_back(id, const text[], bool:team)
+{
+	if (!is_user_connected(id))
+		return
+	new t[192]
+	copy(t, charsmax(t), text)
+	if (callfunc_begin("botvoice_typed", "gm_botchat.amxx") == 1)
+	{
+		callfunc_push_int(id)
+		callfunc_push_str(t, false)
+		callfunc_push_int(team ? 1 : 0)
+		callfunc_end()
+		return
+	}
+	engclient_cmd(id, team ? "say_team" : "say", t)
+}
+
+// The host talks to the bots (gm_extras: Play voice's push-to-talk key, or ls-voice hearing him): bots
+// wait for him to finish
+public on_host_talk(on)
+{
+	g_HostTalk = on != 0
+	if (g_HostTalk)
+		g_HostTalkAt = get_gametime()
+	else
+		g_HostQuietAt = get_gametime()
 }
 
 bool:play_line(bot, line)
 {
 	new path[192]
 	formatex(path, charsmax(path), "%s/%s/%s.lsv", g_Dir, g_VName[g_Voice[bot]], g_LName[line])
-	if (!start(bot, path))
-		return false
-	log_said(bot, g_LName[line], "pack")
-	return true
-}
-
-log_said(bot, const what[], const how[])
-{
-	if (!get_pcvar_num(g_pLog))
-		return
-	new name[32]
-	get_user_name(bot, name, charsmax(name))
-	log_amx("[botvoice] %s (%s) says '%s' (%s, %.1f s), heard by %d", name, g_VName[g_Voice[bot]], what, how, g_Count[bot] * g_Step[bot], listeners(bot))
+	return start(bot, path)
 }
 
 // ---- playing a clip: its packets go out as the bot's own voice ---------------------------------
 
 bool:start(bot, const path[])
 {
-	if (g_File[bot] || talkers() >= MAX_TALKERS)
-		return false
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_File[i])
+			return false
 	new head[4], count, ms
 	new f = fopen(path, "rb")
 	if (!f)
@@ -623,6 +1062,10 @@ bool:start(bot, const path[])
 	g_Reach[bot] = 0
 	g_Start[bot] = get_gametime()
 	g_Step[bot] = ms / 1000.0
+	// (the next speaker after a short gap; this one rests a little longer)
+	new Float:len = count * g_Step[bot]
+	g_ChanFree = g_Start[bot] + len + GAP
+	g_BotRest[bot] = g_Start[bot] + len + REST
 	return true
 }
 
@@ -773,9 +1216,9 @@ window_done(Float:mean, bool:live, Float:now)
 // ---- live lines: tts_live (the voice model) makes the clip ---------------------------------------
 // request: "SAY<tab>voice<tab>language<tab>text<newline>"; answer: "OK<tab>base64 of the .lsv<newline>"
 // or "ERR<tab>why<newline>". Nothing back in time: the line is typed after all, and the model is left
-// alone for half a minute.
+// alone for 10 s.
 
-bool:live_ask(id, const text[], bool:team, bool:replace)
+bool:live_ask(id, const text[], bool:team)
 {
 	new addr[64]
 	get_pcvar_string(g_pLive, addr, charsmax(addr))
@@ -801,7 +1244,6 @@ bool:live_ask(id, const text[], bool:team, bool:replace)
 	g_LiveBot = id
 	g_LiveUser = get_user_userid(id)
 	g_LiveTeam = team
-	g_LiveTyped = !replace
 	g_LiveSent = 0
 	g_LiveLen = 0
 	g_LiveAt = get_gametime()
@@ -820,13 +1262,16 @@ live_close()
 	remove_task(TASK_LIVE)
 }
 
-// gave up on it: typed after all (when it wasn't already)
+// gave up on it: typed after all, and the model left alone for a little while
 live_fail()
 {
 	new id = g_LiveBot
-	if (!g_LiveTyped && id && is_user_connected(id) && get_user_userid(id) == g_LiveUser)
-		engclient_cmd(id, g_LiveTeam ? "say_team" : "say", g_LiveText)
-	g_LiveDownUntil = get_gametime() + 30.0
+	if (id && is_user_connected(id) && get_user_userid(id) == g_LiveUser)
+	{
+		typed_back(id, g_LiveText, g_LiveTeam)
+		decided(id, g_LiveText, ST_FAIL)
+	}
+	g_LiveDownUntil = get_gametime() + 10.0
 	live_close()
 }
 
@@ -925,6 +1370,6 @@ live_heard()
 		live_fail()
 		return
 	}
-	log_said(id, g_LiveText, "live")
+	decided(id, g_LiveText, ST_LIVE)
 	live_close()
 }

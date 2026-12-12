@@ -30,6 +30,10 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
+/// How long a line heard before the game answers is kept for it, and how many
+const HOLD: Duration = Duration::from_secs(20);
+const HOLD_MAX: usize = 4;
+
 pub struct Args {
     pub data: String,
     pub model: String,
@@ -322,6 +326,9 @@ pub fn run(v: &[String]) {
     let mut talking = false;
     let mut warned_silent = false;
     let mut warned_game = Instant::now() - Duration::from_secs(3600);
+    // lines heard before the game answers (the map still loading, or its first status.txt not written
+    // yet): kept a little while and sent once it does, not dropped
+    let mut held: Vec<(Instant, Vec<f32>)> = Vec::new();
     loop {
         let piece = match input.next(rate) {
             Ok(p) => p,
@@ -340,15 +347,28 @@ pub fn run(v: &[String]) {
                 }
             }
         }
+        // (held lines go as soon as the game answers; ones older than HOLD are dropped)
+        if !held.is_empty() && console.status().is_some() {
+            for (at, audio) in held.drain(..) {
+                if at.elapsed() <= HOLD && tx.send(Clip { who: "host".into(), sound: Sound::Pcm16k(audio), key: a.mode == Mode::PushToTalk }).is_err() {
+                    eprintln!("ls-voice: the hearing stopped");
+                    std::process::exit(1);
+                }
+            }
+        }
+        held.retain(|(at, _)| at.elapsed() <= HOLD);
         for f in frames.push(&piece) {
             if let Some(audio) = seg.push(&f, key) {
-                // (said now and then: the game isn't there to hear it, so it's not worth hearing)
                 if console.status().is_none() {
+                    // (said now and then: the game isn't there yet, so the line waits for it)
                     if warned_game.elapsed() > Duration::from_secs(60) {
-                        println!("ls-voice: the game isn't answering through its files (not hosting a map, or its Loner-Strike plugins are older than this)");
+                        println!("ls-voice: the game isn't answering through its files yet (the map still loading, not hosting a map, or its Loner-Strike plugins are older than this): the line waits for it");
                         warned_game = Instant::now();
                     }
                     console.sweep();
+                    if held.len() < HOLD_MAX {
+                        held.push((Instant::now(), audio));
+                    }
                     continue;
                 }
                 if tx.send(Clip { who: "host".into(), sound: Sound::Pcm16k(audio), key: a.mode == Mode::PushToTalk }).is_err() {
@@ -367,6 +387,10 @@ pub fn run(v: &[String]) {
             if seg.talking() != talking {
                 talking = seg.talking();
                 println!("@talk {}", talking as u8);
+                // (always on: the bots wait while the host talks to them; push to talk tells them by its key)
+                if a.mode == Mode::Always && console.status().is_some() {
+                    console.send(&format!("talk host {}", talking as u8));
+                }
             }
         }
         if !warned_silent && a.wav.is_empty() && frames.silent() {

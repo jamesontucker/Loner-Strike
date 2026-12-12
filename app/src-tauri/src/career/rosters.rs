@@ -47,6 +47,10 @@ pub struct PlayerFile {
     /// his key in a league file (custom.rs: an edit keeps his history by it; "" none)
     #[serde(skip_serializing_if = "String::is_empty")]
     pub key: String,
+    /// the mic habit set on the card: "loves", "sometimes" or "rarely" ("" worked out from who he is:
+    /// botvoice::mic_habit)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub mic: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -122,6 +126,9 @@ pub fn player_from_as(f: &PlayerFile, id: &str, clan: &str, capped: bool) -> Res
     if super::budget::valid_voice(&f.voice) {
         p.extra.insert("voice".into(), json!(f.voice));
     }
+    if crate::botvoice::HABITS.contains(&f.mic.as_str()) {
+        p.extra.insert("mic".into(), json!(f.mic));
+    }
     p.extra.insert("custom".into(), json!(true));
     Ok(p)
 }
@@ -145,6 +152,7 @@ pub fn player_file(p: &Player) -> PlayerFile {
         voice: p.extra.get("voice").and_then(|v| v.as_str()).unwrap_or("").into(),
         real: String::new(),
         key: String::new(),
+        mic: p.extra.get("mic").and_then(|v| v.as_str()).unwrap_or("").into(),
     }
 }
 

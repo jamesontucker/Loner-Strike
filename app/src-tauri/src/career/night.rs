@@ -152,6 +152,17 @@ pub fn voice_pins(c: &Career, players: &[&Player]) -> Vec<(String, String)> {
         .collect()
 }
 
+/// (name in the game, mic habit) for every player tonight: the one set on his card, else worked out
+/// from it (botvoice::mic_habit), so the game uses what his card shows
+pub fn mic_habits(c: &Career, players: &[&Player]) -> Vec<(String, &'static str)> {
+    players.iter().map(|p| (super::clan::game_name(c, p), player_mic(p))).collect()
+}
+
+/// A player's mic habit: set on his card (extra "mic"), else from his traits, age and name
+pub fn player_mic(p: &Player) -> &'static str {
+    crate::botvoice::habit_or(p.extra.get("mic").and_then(|v| v.as_str()).unwrap_or(""), &p.name, &p.traits, Some(p.age))
+}
+
 /// gm_personality on a Career night's server (the setting for the match mode, as the Game Mode
 /// Menu applies it; 100, the plugin's own default, when it isn't set or there's no game)
 pub fn personality(g: Option<&crate::game::Game>) -> u32 {
@@ -317,6 +328,8 @@ pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
     crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all, personality(g)).as_bytes()).map_err(fail)?;
     // (each player's voice from his card, by the name the game shows: gm_botvoice reads it at map start)
     crate::botvoice::pin_all(&crate::botvoice::dir(dir), &voice_pins(c, &all));
+    // (and how much each talks on the mic: gm_botvoice's mic.ini)
+    crate::botvoice::mic_all(&crate::botvoice::dir(dir), &mic_habits(c, &all));
     crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini_for(c, Some(n), &all).as_bytes()).map_err(fail)?;
     // (what was said in the Locker room, for the bots tonight: lockermem.rs; none, no file)
     match super::lockermem::ini(c, n, &id) {
@@ -719,6 +732,32 @@ mod tests {
         // (the same night again writes nothing new)
         write_files(None, &d, &data, &c, &n).unwrap();
         assert_eq!(std::fs::read_to_string(crate::botvoice::dir(&d).join("assigned.ini")).unwrap().lines().count(), 1);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn mic_habits_go_in_for_the_night() {
+        let mut c = career();
+        let n = c.night("w1").unwrap().clone();
+        let [home, _] = lineup(&c, &n);
+        let a = home[0].id.clone();
+        for p in c.players.iter_mut().filter(|p| p.id == a) {
+            p.extra.insert("mic".into(), serde_json::json!("rarely"));
+        }
+        let d = std::env::temp_dir().join(format!("ls-career-mics-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let data = d.join("addons/amxmodx/data/gamemodes");
+        std::fs::create_dir_all(&data).unwrap();
+        write_files(None, &d, &data, &c, &n).unwrap();
+        let m = crate::botvoice::mic_habits(&crate::botvoice::dir(&d));
+        let pa = c.players.iter().find(|p| p.id == a).unwrap();
+        // the one set on his card; every other player tonight what his card works out to ("silent" ones aren't written)
+        assert_eq!(m.get(&super::super::clan::game_name(&c, pa)).map(String::as_str), Some("rarely"));
+        let [home, away] = lineup(&c, &n);
+        for p in home.iter().chain(away.iter()) {
+            let want = player_mic(p);
+            assert_eq!(m.get(&super::super::clan::game_name(&c, p)).map(String::as_str), (want != "never").then_some(want), "{}", p.name);
+        }
         let _ = std::fs::remove_dir_all(&d);
     }
 

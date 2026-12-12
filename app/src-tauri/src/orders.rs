@@ -429,6 +429,7 @@ fn keep_running(file: Option<PathBuf>, no_games: bool, start: impl FnOnce(&std::
             if let Some(x) = r.run.as_mut().filter(|x| x.port == port && x.started == started) {
                 x.ready = ok;
                 if ok {
+                    crate::hostwatch::mark("ls-intent ready (the order model)");
                     let small = x.file == SMALL.path();
                     std::thread::spawn(move || measure(port, small));
                 } else if started.elapsed() > Duration::from_secs(90) {
@@ -457,6 +458,9 @@ fn keep_running(file: Option<PathBuf>, no_games: bool, start: impl FnOnce(&std::
                 return new;
             }
             r.failed = new.is_none();
+            if new.is_some() {
+                crate::hostwatch::mark("ls-intent started");
+            }
             r.run = new;
             None
         });
@@ -476,6 +480,10 @@ fn tick(st: &Shared) {
     // the games: asked every 10 s (a map change may reset it), told when it differs
     with_run(|r| r.told.retain(|k, _| hosted.iter().any(|(id, _)| id == k)));
     for (id, g) in &hosted {
+        // (a game still loading its map is told once it answers: hostwatch.rs)
+        if !crate::hostwatch::answering(g) {
+            continue;
+        }
         // (one with both switched off is told there's nothing to ask)
         let addr = if games.iter().any(|(x, _)| x == id) { addr.clone() } else { String::new() };
         let known = with_run(|r| r.told.get(id).cloned());
@@ -489,6 +497,9 @@ fn tick(st: &Shared) {
             if let Some(s) = in_use().filter(|_| !addr.is_empty()) {
                 let _ = g.rcon.send(&format!("gm_orders_veto {}", s.veto));
                 let _ = g.rcon.send(&format!("gm_orders_wait {}", s.wait));
+            }
+            if !addr.is_empty() {
+                crate::hostwatch::mark("the order model's address told to the game");
             }
             let _ = g.rcon.send(&format!("gm_orders_model \"{addr}\""));
         }
@@ -510,7 +521,9 @@ pub fn watch(st: Shared) {
         // model came: fetched once in the background, tried again an hour later if that failed)
         let mut fetch_tried: Option<std::time::Instant> = None;
         loop {
-            std::thread::sleep(Duration::from_secs(2));
+            // (every half second while the model loads, so the games hear of it as soon as it's ready)
+            let loading = with_run(|r| r.run.as_ref().is_some_and(|x| !x.ready));
+            std::thread::sleep(Duration::from_millis(if loading { 500 } else { 2000 }));
             if !here() && wanted() && offered() && fetch_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
                 fetch_tried = Some(std::time::Instant::now());
                 std::thread::spawn(|| fetch_along(&|_| {}));

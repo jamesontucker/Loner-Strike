@@ -14,6 +14,7 @@ const SETTINGS = [
   set("gm_voice_heard", "Show what voice heard", "0 1", "Off On", "0"),
   set("gm_memory", "Bots remember you", "1 0", "On Off", "1"),
   set("gm_clans", "Clans", "0 1", "Off On", "0"),
+  set("gm_botvoice_talk", "Talk vs type", "0 25 40 60 80 100", "Always type|Mostly type|Some talk|Like a pub|Mostly talk|Always talk", "60"),
 ];
 export const MODES = ["classic Classic", "csdm Deathmatch", "gungame Gun Game", "hns Hide and Seek", "jailbreak Jailbreak", "surf Surf", "zombie Zombie Plague"].map((m) => ({ id: m.split(" ")[0], name: m.slice(m.indexOf(" ") + 1), desc: "Bomb and hostage maps, the way it's always been.", flags: "", own: false }));
 export const MAPS = ["de_dust2", "de_inferno", "de_nuke", "cs_office", "de_aztec"].map((name, i) => ({ name, cat: name.split("_")[0], nav: true, thumb: null, by: "", source: "stock", fav: i < 2, hidden: false, recent: i }));

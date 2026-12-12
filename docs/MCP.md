@@ -161,6 +161,8 @@ is no):
   voice model (`/api/botvoice/download`, and `/api/botvoice/set` turning live lines on without the model);
   removing the bot voice model (`/api/botvoice/remove`); live bot voice lines on a Linux server
   (`/api/servers/:id/botvoice` with `live: true`: the voice model downloads onto the server, the size shown).
+  How much bots talk on the mic is the game setting `gm_botvoice_talk` (Talk vs type, through the game settings tools); a Career player's mic habit is
+  `career more {do: "mic", player, habit}` and a bot friend's `botfriends update {id, mic}` (plain changes).
 
 **Never shown:** passwords, RCON passwords, tokens, keys, webhooks, Steam ids, invite codes and QR codes.
 They're removed from every tool's answer (`routes::redact`, test `secrets_never_reach_agents`), and
