@@ -2473,6 +2473,87 @@ for (wn, xa, ya, xb, yb, d_, zf, off_) in WATER_STEPS:
     BLOCKED.append((xa - 48, ya - 48, xb + 48, yb + 48))
     water_steps += 1
 print("harbor steps: %d of %d" % (water_steps, len(WATER_STEPS)))
+group("quay")
+# ledges along the walls in the water, 16 over its surface (the engine's water jump lifts a swimmer onto a ledge that
+# close when he swims into it; the bench sims saw bots float for minutes beside ladders and over the steps' deep end),
+# with three steps up to the quay every ~400 (or the ship's deck through a bulwark gap). Where a step or a bridge is in
+# the way, the ledge stops there
+LEDGE_Z = WATER_Z + 16
+LEDGE_W = 48
+ledge_n = ledge_steps = 0
+
+
+def ledge_run(a0, a1, e, face, top=QUAY_Z, step_at=None, name="ledge"):
+    """a ledge along a wall: the wall's line is x = e (faces e/w) or y = e (faces n/s), from a0 to a1 along it; the water
+    on the `face` side. step_at: where the steps go (else every ~400)"""
+    global ledge_n, ledge_steps
+    keep = GROUP
+    group("ledge:" + name)
+    along_x = face in "ns"
+    sgn = {"s": -1, "n": 1, "w": -1, "e": 1}[face]
+    w0, w1 = sorted((e, e + sgn * LEDGE_W))
+
+    def rect(p, q):
+        return (p, w0, q, w1) if along_x else (w0, p, w1, q)
+    # free stretches (a test box from the floor to head height over the ledge)
+    free, k, a = [], a0, None
+    while k < a1:
+        r = rect(k, min(k + 32, a1))
+        mid = ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
+        floor = ground(*mid)
+        ok = (ci(mid[0]), ci(mid[1])) in SEA and not clashes(box(r[0] + 1, r[1] + 1, floor + 1, r[2] - 1, r[3] - 1, LEDGE_Z + 72, "NULL"), grp="ledge-room")
+        if ok and a is None:
+            a = k
+        if not ok and a is not None:
+            free.append((a, k))
+            a = None
+        k += 32
+    if a is not None:
+        free.append((a, a1))
+    if os.environ.get("DEBUG_LEDGES"):
+        print("  ledge %s: free %s" % (name, free))
+    # (keep 48 clear of whatever stops a ledge: the foot of a flight of harbor steps)
+    free = [(p + (0 if p == a0 else 48), q - (0 if q == a1 else 48)) for (p, q) in free]
+    run = (top - LEDGE_Z) * 2          # (32 a step of 16)
+    for (p, q) in free:
+        # a flight fills the ledge's width, so it cuts the ledge: each stretch of ledge ends in its own flight (the top at
+        # the stretch's end, you step off onto the quay beside it) and nothing is left past the last flight (a ledge you
+        # can't leave is a trap). Fixed flight tops (step_at: gaps in a parapet or a bulwark), else stretches of <= 448
+        if step_at:
+            tops = sorted(t for t in step_at if p + 56 + run <= t <= q)
+        else:
+            k_ = max(1, int(math.ceil((q - p) / 448.0)))
+            tops = [p + (q - p) * (m + 1) / k_ for m in range(k_)] if (q - p) / k_ >= 56 + run else []
+        start = p
+        for t in tops:
+            if t - start < 56 + run:
+                continue
+            r2 = rect(t - run, t)
+            if clashes(box(r2[0] + 1, r2[1] + 1, LEDGE_Z + 1, r2[2] - 1, r2[3] - 1, top + 72, "NULL"), grp="ledge-room"):
+                continue
+            r = rect(start, t - run)
+            D(box(r[0], r[1], ground((r[0] + r[2]) / 2, (r[1] + r[3]) / 2), r[2], r[3], LEDGE_Z, QWALL, top=CONC_F, scale=2))
+            ledge_n += 1
+            stairs(r2[0], r2[1], r2[2], r2[3], LEDGE_Z, top, "e" if along_x else "n", side=QWALL, top=CONC_F,
+                   name="ledge steps %s %d" % (name, t), out_top={"s": "n", "n": "s", "w": "e", "e": "w"}[face])
+            D(box(r2[0], r2[1], ground((r2[0] + r2[2]) / 2, (r2[1] + r2[3]) / 2), r2[2], r2[3], LEDGE_Z - 8, QWALL, top=CONC_F, scale=2))  # (its footing)
+            ledge_steps += 1
+            start = t
+    group(keep)
+
+
+for (x0, y0, x1, y1, face) in RUNS:
+    if face in "ns":
+        ledge_run(x0, x1, y0, face, name="quay %d,%d" % (x0, y0))
+    else:
+        ledge_run(y0, y1, x0, face, name="quay %d,%d" % (x0, y0))
+ledge_run(MOLE[1], MOLE[3], MOLE[0], "w", name="mole w")
+ledge_run(MOLE[1], MOLE[3] - 64, MOLE[2], "e", step_at=[-1800 + 48, -2300 + 48, -2800 + 48], name="mole e")
+ledge_run(ARM[0], ARM[2], ARM[3], "n", name="arm n")
+ledge_run(ARM[0] + 96, ARM[2], ARM[1], "s", step_at=[1600 + 48, 1950 + 48], name="arm s")
+ledge_run(SXB, SHIP_X1, SHIP_Y0, "s", top=SHIP_DECK, step_at=[c + 48 for c in PILOTS], name="ship")
+print("ledges: %d pieces, %d flights of steps up from them" % (ledge_n, ledge_steps))
+
 quay_ladders, quay_missed = 0, []
 for (x, y, face, name, top) in LATER_LADDERS:
     if water_ladder(x, y, face, name, top=top):

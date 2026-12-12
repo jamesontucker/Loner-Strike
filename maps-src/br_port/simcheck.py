@@ -130,6 +130,23 @@ for b, rows in S.items():
                 stuck_at[w].append((round(x0), round(y0), round(z0), round(rows[j][0] - t0)))
         i = j + 1
 
+# swimmers: each time a living bot is in the water (over the sea, feet 16+ under its surface) until he's out of it
+# (or dies, or the recording jumps): how long it took him
+swims = []          # (seconds, got out, x, y)
+for b, rows in S.items():
+    inside = None
+    for (t, x, y, z, hp, g) in rows:
+        r, c = cell(x, y)
+        wet = hp > 0 and not dry[r][c] and z < WATER_Z - 16
+        if wet and inside is None:
+            inside = (t, x, y)
+        elif inside is not None and (not wet or t - prev_t > 1.0):
+            swims.append((prev_t - inside[0], hp > 0 and not wet and t - prev_t <= 1.0, round(inside[1]), round(inside[2])))
+            inside = None
+            if wet:
+                inside = (t, x, y)
+        prev_t = t
+
 done = [x for x in games if x["won"] is not None]
 print("games: %d started, %d complete" % (len(games), len(done)))
 for k, x in enumerate(games):
@@ -147,3 +164,9 @@ for w, lst in stuck_at.items():
         print("  %s: %s" % (w, lst[:12]))
 el = collections.Counter((round(x / 256), round(y / 256)) for (x, y, z, s) in stuck_at.get("elsewhere", []))
 print("  elsewhere, the most (cell of 256 -> count): %s" % el.most_common(8))
+out_ = sorted(d for d, ok, x, y in swims if ok)
+print("in the water: %d times; got out %d (median %.0f s, %d within 20 s, longest %.0f s); died or still in at the end %d"
+      % (len(swims), len(out_), out_[len(out_) // 2] if out_ else 0, sum(1 for d in out_ if d <= 20), out_[-1] if out_ else 0,
+         sum(1 for d, ok, x, y in swims if not ok)))
+for d, ok, x, y in sorted(swims, reverse=True)[:8]:
+    print("  %4.0f s from %d %d (%s)" % (d, x, y, "out" if ok else "died / still in"))
