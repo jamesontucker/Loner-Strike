@@ -129,7 +129,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // a seeker walked to a plan stop up a ladder by its brain (gm_botnav's routes don't get up there: on
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
-new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase;
+new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase, g_iHsUpRound[33];
 new hns_bot_debug, hns_bot_plan_climb, hns_bot_sneak, hns_bot_flash, hns_bot_corners;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
@@ -5963,15 +5963,22 @@ hnsseek_route(plr, bool:bChase = false)
 		g_iHsClimbRound[plr] = g_PlRoundNo;
 		g_bHsNoClimb[plr] = random_num(1, 100) > get_pcvar_num(hns_bot_climb_chase);
 	}
-	// (the plan's stops, and the spots round them, up ladders; a chase off its plan as any other seeker's. The rest
-	// go down ladders, never up (gm_botnav BN_LADDOWN, 8): one left up on a roof - its plan's, or its brain's chase
-	// took it there - had only the drop to get down with no ladders in its routes, and 15 fell to their death in 34
-	// rounds of a seekers' plan on hns_2k12; with ladders both ways all round, plan seekers won 83-85%)
-	if( !g_bHsNoClimb[plr] || (!bChase && g_PlRound[plr] == g_PlRoundNo && g_PlAt[plr] < g_PlN[plr]) )
+	// (the plan's stops, and the spots round them, up ladders; a chase off its plan as any other seeker's. Once its
+	// plan has had it climb, down ladders only for the rest of the round (gm_botnav BN_LADDOWN, 8): left up on a roof
+	// with no ladders in its routes, its only way down was the drop - 15 fell to their death in 34 rounds of a
+	// seekers' plan on hns_2k12; with ladders both ways all round, plan seekers won 83-85%. Every other seeker
+	// that doesn't climb this round down ladders only too took the hiders' plan's gain on floppytown away - 65%
+	// against 50% - so those keep to routes with no ladders, as they were)
+	if( !g_bHsNoClimb[plr] )
 	{
 		return HS_ROUTE;
 	}
-	return HS_ROUTE | 8;
+	if( !bChase && g_PlRound[plr] == g_PlRoundNo && g_PlAt[plr] < g_PlN[plr] )
+	{
+		g_iHsUpRound[plr] = g_PlRoundNo;
+		return HS_ROUTE;
+	}
+	return (g_iHsUpRound[plr] == g_PlRoundNo) ? (HS_ROUTE | 8) : 0;
 }
 
 
