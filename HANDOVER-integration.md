@@ -178,6 +178,23 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     clean overall, the rest need includes that aren't in the repo (superheromod, amx_settings_api, fvault, ColorChat...: the
     app's mode install brings them), so that's not a gate yet. hnsdr runs with amxx120m's hidenseek.amxx (old one:
     F:\ls-dev\c10\hidenseek.amxx.bak; the new one stays in zz-upd).
+  - **New gate (coordinator 12-12): every plugin a mode/addon install builds**, F:\ls-dev\c10\amxxcat.ps1 (run via qc.cmd ->
+    amxxcat.log, outputs F:\ls-dev\amxx120c). The list modlist.tsv is made from catalog/parts/*.json "compile" (146 entries, 16
+    parts): src + the entry's own include folder (shero_include, zp5_include, basebuilder_include, kreedz_include, war3ft,
+    dice_include) - all vendored under mods/, nothing to download - plus what an install gives every build: the game's
+    scripting\include, every vendor's scripting\include, the repo's plugins\scripting\include. Two parts are fetched, not
+    vendored: addon-dice (codeload DICE 7a99a9fe) and addon-parachute (gamebanana dl/3154): fetched once into the gate folder
+    F:\ls-dev\c10\gateroot, every file's pinned sha256 checked (all ok), Loner-Strike's mods/*-patches applied with patch -p1
+    (all clean). (Earlier amxxmods.ps1 compiled every .sma loose and 127 "failed" only for includes: superseded.)
+    **Result at 757125cb9: 146 entries, 100 clean, 46 warn, 0 fail.** Warnings: deprecated client_disconnect (most of zp5, shero
+    heroes, deathrun, gungame, kreedz, parachute), superheromodnvault strbreak, hidenseek CsTeams/CsInternalModel and soccerjam
+    MAX_NAME_LENGTH redefinitions, soccerjam is_amd64_server, war3ft loose indentation, gore/paintball unused symbol, kreedz
+    unreachable code. No real compile errors in any shipped mode.
+- hns_2k12 seeker book (modeplans-120 f612805c5: docs/notes/books/hns_2k12.lsp + a Tactics line) merged as 92d0c1214. Coming:
+  modebooks-120 (off cut10-120: the app ships the proven HNS / Jailbreak / Base Builder / BR books as fallback files; today none).
+- **dr-120 55a7ada0 (edge search as a budgeted background job, deathrun only; trace timing) merged into the brain as e088442f**
+  (clean). Windows rgn10c.cmd -> brain-cut10c.dll; Linux ~/int120-c10b (5.30.0.814-ls120c10c). To rerun on it: ZE Jurassic vs
+  cut9 (10+ rounds, rotation held), the HNS stuck test, regression rows deathrun / surf / scoutz / classic.
   - **Frame stalls found (ze-grad agent, 2026-12-11 ~23:50 PC): dr-120's deathrun edge-jump search, `LsDrLinkJump`, run
     for ZE humans. Owner: the deathrun agent (dr-120).** ls_perf spike log on ze_jurassicpark4:
     - cut10b (A5CAF1C64A1C) frames of 2.5-4.2 s, all in UpdatePathMovement -> LsDrPathTick; cut9's worst 118 ms.
