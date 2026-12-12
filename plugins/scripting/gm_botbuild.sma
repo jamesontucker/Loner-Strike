@@ -3082,6 +3082,27 @@ bot_role(id)
 }
 
 // A base for this round, in slot g_S: its openings fitted, its door, its wall plan
+// Whether the floor is level across opening o of base k (slot g_S) at its middle, as a hard door needs it
+// (each side's floor looked for from that side's own height: the base's floor can be well under the
+// opening's)
+bool:op_level(k, o)
+{
+	new Float:mid = (g_OpA0[k][o] + g_OpA1[k][o]) * 0.5, Float:p[3], Float:q[3], Float:f, Float:z[2]
+	for (new side = 0; side < 2; side++)
+	{
+		op_point(o, mid, side ? 48.0 : -76.0, p)
+		p[2] = (side ? g_Center[k][2] : g_OpZ[k][o]) + 48.0
+		vec_copy(p, q)
+		q[2] -= 160.0
+		engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HEAD, 0, 0)
+		get_tr2(0, TR_flFraction, f)
+		if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid) || f >= 1.0)
+			return false
+		z[side] = p[2] - 160.0 * f
+	}
+	return floatabs(z[0] - z[1]) <= 24.0
+}
+
 start_slot()
 {
 	new k = g_Act[g_S]
@@ -3100,11 +3121,22 @@ start_slot()
 	}
 	g_BreachUntil[g_S] = 0.0
 	g_FrostAt[g_S] = 0.0
-	// the door: the walled opening nearest the builders' spawn keeps a gap a player wide
+	// the door: the walled opening nearest the builders' spawn keeps a gap a player wide - one with the
+	// floor level across it first, where a hard door can go (inferno's second camp had its door at a step
+	// down into the base, never got a hard door, and held round after round with the balance at its ends)
 	g_DoorOp[g_S] = -1
+	// (the blocks are off for this already: start_build)
+	new bool:lvl[MAX_OPEN], bool:bestLvl
 	for (new o = 0; o < g_OpN[k]; o++)
-		if (g_OpWall[k][o] && (g_DoorOp[g_S] < 0 || g_OpOutD[k][o] < g_OpOutD[k][g_DoorOp[g_S]]))
+		lvl[o] = g_OpWall[k][o] && op_level(k, o)
+	for (new o = 0; o < g_OpN[k]; o++)
+		if (g_OpWall[k][o] && (g_DoorOp[g_S] < 0 || (lvl[o] && !bestLvl) || (lvl[o] == bestLvl && g_OpOutD[k][o] < g_OpOutD[k][g_DoorOp[g_S]])))
+		{
 			g_DoorOp[g_S] = o
+			bestLvl = lvl[o]
+		}
+	if (g_DoorOp[g_S] >= 0)
+		dbg("base %d: its door in opening %d (%s)", k, g_DoorOp[g_S], bestLvl ? "level, a hard door can go" : "no level opening: no hard door")
 	for (new o = 0; o < g_OpN[k]; o++)
 	{
 		g_Cells[g_S][o] = g_OpWall[k][o] ? min(CELLS, floatround((g_OpA1[k][o] - g_OpA0[k][o]) / CELL, floatround_ceil)) : 0
