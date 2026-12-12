@@ -178,6 +178,17 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Not the deathrun edge search: drtest 4096 leaves the gap (about 1.3-2x).** With the current plugin kills are 9-19 on every
   brain (0-1 with the 12-08 plugin). Next suspects: modeplans' gm_botnav ladders / HNS ledge guard, yard-human's ungated moves
   edits - for the HNS agent.
+- **On brain-cut10c (dr-120 55a7ada0) the HNS gap is gone** (ordc10c.cmd step c10c, 757125cb9's hidenseek.amxx, this cut's plugins):
+  | mode / map | cut9 (old) | cut10c (new) |
+  |---|---|---|
+  | hns_floppytown run 1 | stuck 162/3350, spots 13, kills 18 | stuck 166/2868, spots 8, kills 11 |
+  | hns_floppytown run 2 | stuck 207/2931, spots 13, kills 10 | stuck 136/3041, spots 9, kills 15 |
+  | deathrun_temple | stuck 603/1801, suicides 57 | stuck 263/1477, suicides 13 |
+  | surf_ski_2 | stuck 11/2475, kills 77 | stuck 0/2549, kills 64 |
+  | scoutzknivez | stuck 0, kills 51, rounds 4 | stuck 0, kills 60, rounds 6 |
+  | classic de_dust2 | stuck 0, kills 30 | (ord-c10c-move.log) |
+  So the HNS rise was the dr-120 code after all, in a part bot_ls_drtest 4096 doesn't switch off (d9bd73c1 moved the whole
+  edge search out of the bots' think and made it deathrun-only).
   - Found on the way: **zz-upd's hidenseek.amxx was from 12-08**: every HNS run in this cut (regc10, c10rep) used it, not
     modeplans' plugin. The gate amxxlf2.ps1 compiles plugins\ + gungame + gm_simrec only, never mods\hns (the app builds mod
     plugins on the player's machine). Now F:\ls-dev\c10\amxxmods.ps1 compiles mods\**\scripting\*.sma into F:\ls-dev\amxx120m:
