@@ -36,7 +36,8 @@
         "affinity": 4,
         "kills": 96,
         "deaths": 71
-      }
+      },
+      "micHabit": "loves"
     },
     {
       "id": "f2",
@@ -74,7 +75,8 @@
         "affinity": 3,
         "kills": 20,
         "deaths": 18
-      }
+      },
+      "micHabit": "sometimes"
     },
     {
       "id": "f3",
@@ -111,7 +113,8 @@
         "affinity": 0,
         "kills": 0,
         "deaths": 0
-      }
+      },
+      "micHabit": "rarely"
     },
     {
       "id": "f4",
@@ -149,7 +152,8 @@
         "affinity": 2,
         "kills": 40,
         "deaths": 33
-      }
+      },
+      "micHabit": "loves"
     }
   ],
   "max": 32,

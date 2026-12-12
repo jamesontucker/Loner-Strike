@@ -82,8 +82,9 @@ function liveLine(d: BvInfo): LiveLine {
   }
 }
 
-/** Your own computer's bot voices, on the Bots page's AI & voice tab. */
-export function BotVoices() {
+/** Your own computer's bot voices, on the Bots page's AI & voice tab. `talk`: the Talk vs type slider
+ *  (your game's setting, Bots.tsx), under the pack's switch. */
+export function BotVoices({ talk }: { talk?: ReactNode } = {}) {
   const toast = useToast();
   const ask = useConfirm();
   const { run: act, busy } = useActions();
@@ -211,7 +212,19 @@ export function BotVoices() {
           </div>
         ) : null
       }
-      footer={live || null}
+      footer={
+        d.on && (talk || live) ? (
+          <>
+            {talk && (
+              <div className="bv-talk">
+                {talk}
+                {l.state !== "ready" && <p className="muted small-note">{tr("bots:talk.packOnly")}</p>}
+              </div>
+            )}
+            {live}
+          </>
+        ) : null
+      }
     />
   );
 }

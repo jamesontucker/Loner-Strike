@@ -220,25 +220,69 @@ fn drop_old_voices(src: &Path, dest: &Path) {
     }
 }
 
+/// The pack's files into the game: each voice's folder by one of a few threads (thousands of small
+/// files: one at a time took over a minute on Windows, where every new file is scanned). A file goes in
+/// as a hard link to the app's copy where the two are on one drive (nothing written, nothing to scan),
+/// else as a copy. Unchanged files are left alone (same size and not older).
 fn copy_tree(src: &Path, dest: &Path) -> Result<(), String> {
+    let mut dirs: Vec<(PathBuf, PathBuf)> = Vec::new();
+    let mut files: Vec<(PathBuf, PathBuf)> = Vec::new();
+    list_files(src, dest, &mut dirs, &mut files)?;
+    for (_, to) in &dirs {
+        std::fs::create_dir_all(to).map_err(|e| e.to_string())?;
+    }
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let err: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+    std::thread::scope(|sc| {
+        for _ in 0..COPY_THREADS {
+            sc.spawn(|| loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let Some((from, to)) = files.get(i) else { break };
+                if let Err(e) = put(from, to) {
+                    err.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert(e);
+                    break;
+                }
+            });
+        }
+    });
+    match err.into_inner().unwrap_or_else(|e| e.into_inner()) {
+        Some(e) => Err(e),
+        None => Ok(()),
+    }
+}
+
+const COPY_THREADS: usize = 6;
+
+/// Every folder and file of the pack, with where each goes (the game's own files skipped)
+fn list_files(src: &Path, dest: &Path, dirs: &mut Vec<(PathBuf, PathBuf)>, files: &mut Vec<(PathBuf, PathBuf)>) -> Result<(), String> {
     for e in std::fs::read_dir(src).map_err(|e| e.to_string())?.flatten() {
         let n = e.file_name().to_string_lossy().to_string();
         let (from, to) = (e.path(), dest.join(&n));
         if from.is_dir() {
-            std::fs::create_dir_all(&to).map_err(|e| e.to_string())?;
-            copy_tree(&from, &to)?;
-        } else if n != "assigned.ini" && n != "complete" && n != "pack.txt" {
-            // (unchanged files aren't written again: same size and not older)
-            let same = match (from.metadata(), to.metadata()) {
-                (Ok(a), Ok(b)) => a.len() == b.len() && b.modified().ok() >= a.modified().ok(),
-                _ => false,
-            };
-            if !same {
-                std::fs::copy(&from, &to).map_err(|e| format!("{}: {e}", to.display()))?;
-            }
+            dirs.push((from.clone(), to.clone()));
+            list_files(&from, &to, dirs, files)?;
+        } else if n != "assigned.ini" && n != "mic.ini" && n != "complete" && n != "pack.txt" {
+            files.push((from, to));
         }
     }
     Ok(())
+}
+
+/// One file in: left alone when unchanged, else a hard link (a copy where that can't be). The old
+/// file goes first, so a link is never written through into the app's own copy.
+fn put(from: &Path, to: &Path) -> Result<(), String> {
+    let same = match (from.metadata(), to.metadata()) {
+        (Ok(a), Ok(b)) => a.len() == b.len() && b.modified().ok() >= a.modified().ok(),
+        _ => false,
+    };
+    if same {
+        return Ok(());
+    }
+    let _ = std::fs::remove_file(to);
+    if std::fs::hard_link(from, to).is_ok() {
+        return Ok(());
+    }
+    std::fs::copy(from, to).map(|_| ()).map_err(|e| format!("{}: {e}", to.display()))
 }
 
 #[cfg(test)]
@@ -312,5 +356,29 @@ mod tests {
         assert_eq!(std::fs::read_to_string(dest.join("assigned.ini")).unwrap(), "dad\tBrownie\n");
         let _ = std::fs::remove_dir_all(&src);
         let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn a_newer_pack_never_writes_into_the_old_copy() {
+        // (files go in as hard links where they can: a newer pack's file replaces the link, never writes
+        // through it into the older pack's own copy)
+        let (old, new, game) = (tmp("old"), tmp("new"), tmp("game2"));
+        for (d, text) in [(&old, "a"), (&new, "bb")] {
+            std::fs::create_dir_all(d.join("dad")).unwrap();
+            std::fs::write(d.join("dad").join("nice.lsv"), text).unwrap();
+        }
+        let dest = in_game(&game);
+        std::fs::create_dir_all(&dest).unwrap();
+        copy_tree(&old, &dest).unwrap();
+        assert_eq!(std::fs::read_to_string(dest.join("dad").join("nice.lsv")).unwrap(), "a");
+        copy_tree(&new, &dest).unwrap();
+        assert_eq!(std::fs::read_to_string(dest.join("dad").join("nice.lsv")).unwrap(), "bb");
+        assert_eq!(std::fs::read_to_string(old.join("dad").join("nice.lsv")).unwrap(), "a");
+        // (again: unchanged, left alone)
+        copy_tree(&new, &dest).unwrap();
+        assert_eq!(std::fs::read_to_string(dest.join("dad").join("nice.lsv")).unwrap(), "bb");
+        for d in [old, new, game] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 }

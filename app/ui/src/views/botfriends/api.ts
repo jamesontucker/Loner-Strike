@@ -5,10 +5,11 @@ import { getJson, postJson } from "../../api";
 import { fmtDate, tr } from "../../i18n";
 
 export type Stats = { aim: number; reflexes: number; nerve: number; teamwork: number; aggression: number; utility: number };
-export type Card = { format: string; version: number; name: string; country: string; age: number; pos: string; gun: string; traits: string; bio: string; pitch: number; stats: Stats; gender: string; arch?: string };
+export type Card = { format: string; version: number; name: string; country: string; age: number; pos: string; gun: string; traits: string; bio: string; pitch: number; stats: Stats; gender: string; arch?: string; /** the mic habit set on the card ("" or missing: automatic) */ mic?: string };
+export type MicHabit = "loves" | "sometimes" | "rarely" | "never";
 export type Kind = "bot" | "made" | "real";
 export type Team = "with" | "against" | "random";
-export type BotFriend = { id: string; card: Card; kind: Kind; invited: boolean; always: boolean; team: Team; added: number; history: { games: number; last: number; affinity: number; kills: number; deaths: number } };
+export type BotFriend = { id: string; card: Card; kind: Kind; invited: boolean; always: boolean; team: Team; added: number; history: { games: number; last: number; affinity: number; kills: number; deaths: number }; /** how much he talks on the voice chat: set on the card, or worked out from it */ micHabit?: MicHabit };
 export type LastPlayer = { name: string; arch: string; traits: string; kills: number; deaths: number; rel: number; fam: number; bot: boolean; friend: boolean };
 export type LastGame = { map: string; mode: string; when: number; players: LastPlayer[] };
 export type Unfriend = { name: string; reason: "tk" | "insult"; at: number };

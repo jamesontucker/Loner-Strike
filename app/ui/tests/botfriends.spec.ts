@@ -227,6 +227,20 @@ test("People: the friends list, remove, export and import", async ({ page }) => 
   expect(errors).toEqual([]);
 });
 
+test("People: each friend's mic habit shows and can be set", async ({ page }) => {
+  const f = friends();
+  const errors = await openPeople(page, f);
+  const card = page.locator(".bf-card").nth(0);
+  const pick = card.locator("[data-mic] select");
+  // (automatic: what it works out to, from the card)
+  await expect(pick).toHaveValue("auto");
+  await expect(pick.locator("option").first()).toHaveText("Automatic (loves talking)");
+  await pick.selectOption("rarely");
+  await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botfriends/update", { id: "f1", mic: "rarely" }]);
+  expect(await noSideScroll(page)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
 test("People: make a friend on a budget, after a real player", async ({ page }) => {
   const f = friends();
   await openPeople(page, f);

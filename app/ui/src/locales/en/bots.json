@@ -55,6 +55,17 @@
     "saving": "Saving men and women…",
     "info": "How many of the bots are women. Each bot is a man or a woman by its name, the same in every game, and its voice and how it talks follow. Moving this toward Women makes more of the bots women; it never swaps who is who. A name that says who someone is (Queen, Dave) keeps that."
   },
+  "talk": {
+    "label": "Talk vs type",
+    "type": "Type",
+    "talk": "Talk",
+    "mix": "{{talk}}% said on the mic, {{type}}% typed",
+    "never": "Bots type everything",
+    "always": "Bots say everything they can on the mic",
+    "saving": "Saving talk vs type…",
+    "info": "How much of the bots' chat they say on the voice chat instead of typing. 60% is like a 1.6 pub: most people had a mic and used it, and plenty still typed. Each bot has a mic habit of its own (some love talking, some rarely do), so who talks moves around this. A line is typed when someone it's for couldn't hear it, like the other team without all talk.",
+    "packOnly": "Until live lines are ready, bots say only the voice pack's lines (about 1 in 10 of their chat) and type the rest."
+  },
   "respond": {
     "title": "How bots respond"
   },
@@ -235,7 +246,7 @@
   "botVoices": {
     "title": "Bot voices",
     "note": "Bots say some of their chat lines on the game's voice chat, each in a voice of its own.",
-    "info": "Every voice is invented: made with Qwen3-TTS from a written description, never copied from a real person. Each bot keeps its voice for good. Bots say lines from the voice pack, which comes by itself the first time you host a game (about 0.3 MB a voice). With live lines on, a voice model on this computer also makes lines the pack doesn't have, from the chat the bot would have typed. A line that isn't ready in time is typed instead. Nothing leaves your computer.",
+    "info": "Every voice is invented: made with Qwen3-TTS from a written description, never copied from a real person. Each bot keeps its voice for good. Bots say lines from the voice pack, which comes by itself the first time you host a game (about 0.3 MB a voice). With live lines on, a voice model on this computer also makes lines the pack doesn't have, from the chat the bot would have typed. How much they talk instead of typing is Talk vs type. A line that isn't ready in time is typed instead. Nothing leaves your computer.",
     "use": "Bots talk on the mic",
     "off": "Off. Bots type their chat.",
     "ready_one": "On. {{count}} voice ready.",

@@ -343,6 +343,17 @@ impl Server {
     }
 }
 
+/// One tiny completion, nothing kept: a freshly loaded model reads its weights in and makes its buffers
+/// here instead of on the first real ask (slot 0's cache is replaced by the plugin's own warm-up after).
+pub fn warm(port: u16) {
+    let _ = crate::sys::http()
+        .post(format!("http://127.0.0.1:{port}/completion"))
+        .header("Content-Type", "application/json")
+        .body(serde_json::json!({"prompt": "<|im_start|>user\nhi<|im_end|>\n", "n_predict": 1, "cache_prompt": false}).to_string())
+        .timeout(Duration::from_secs(20))
+        .send();
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

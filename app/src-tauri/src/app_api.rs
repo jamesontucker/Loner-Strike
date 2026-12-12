@@ -1104,6 +1104,10 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         let dir = g.dir.clone();
         tokio::task::spawn_blocking(move || crate::hamguard::before_start(&dir, "Play")).await.ok().flatten()
     };
+    // (a map hosted: the helpers it uses start now, while the game loads it: hostwatch.rs)
+    if !start.is_empty() {
+        crate::hostwatch::starting("local");
+    }
     match crate::steam::launch(&g.hl, appid, &game_args) {
         Ok(()) => json!({"ok": true, "note": restored}),
         Err(e) => json!({"error": e}),
