@@ -303,7 +303,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   (LsDrDeadlySpot/drtest externs + LsZePass); the unstack reads right (ZE: still by velocity as cut9, pass-through pairs skipped).
   Contains tac-doctrine 8399f098 (12221, classic-only), dr-120 55a7ada0 + 7e004d53, ze-grad-c10 0994a0d8 e01e7cc9 704e139e 3bc12458
   b6dce7d4, 8aa217cf (as 4ac863f2, LsHnsNoFall checked). **Windows brain-cut10f.dll DB97057DB7B6** (rgn10f.cmd); Linux
-  ~/int120-c10b 5.30.0.814-ls120c10f building. install-c10.ps1 carries brain-cut10f (-Check: ready).
+  ~/int120-c10b/build/regamedll/cs.so **533afe754d1a** (5.30.0.814-ls120c10f, make rc 0). install-c10.ps1 carries brain-cut10f (-Check: ready).
   - The cut9 vs cut10c ZE run was stopped as superseded (cut9 5 escapes in 12 rounds by then; old gm_ze, no humans-out count).
   - Final runs: F:\ls-dev\c10\ordfinal.cmd (ls-c10fin): zz_reg held counter compiled in, this cut's plugins, BR_NEW cut10f: mbook,
     then c10c rows (HNS x2, deathrun temple, surf, scoutz, classic dust2), then ZE Jurassic 20 rounds each with humans out ->
