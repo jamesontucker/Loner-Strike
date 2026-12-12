@@ -129,7 +129,7 @@ new g_PlRoundNo, Float:g_fPlOutAt;
 // a seeker walked to a plan stop up a ladder by its brain (gm_botnav's routes don't get up there: on
 // hns_floppytown every roof stop was given up, "stuck", 900-1000 units below it)
 new bool:g_bPlBrain[33], Float:g_fPlBrainAt[33];
-new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase, g_iHsUpRound[33];
+new bool:g_bHsNoClimb[33], g_iHsClimbRound[33], hns_bot_climb_chase, g_iHsUpRound[33], hns_bot_plan_climb_chase;
 new hns_bot_debug, hns_bot_plan_climb, hns_bot_sneak, hns_bot_flash, hns_bot_corners;
 new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
@@ -642,6 +642,8 @@ public plugin_init()
 	// (the chance a seeker is one that goes up ladders this round - after a hider, or to search up there: 0-100.
 	// The rest keep to the level they're on, unless their side's plan sends them up)
 	hns_bot_climb_chase = register_cvar("hns_bot_climb_chase", "25", 0, 0.0);
+	// (the same chance for a seeker that has a part of its side's plan this round; -1: hns_bot_climb_chase)
+	hns_bot_plan_climb_chase = register_cvar("hns_bot_plan_climb_chase", "-1", 0, 0.0);
 	g_bHbBotNav = bool:LibraryExists("gm_botnav", LibType_Library);
 	g_bHsStealth = bool:LibraryExists("hns_bot_stealth", LibType_Library);
 	for( new i = 0; i < HS_MAX_CAND; i++ )
@@ -5961,14 +5963,20 @@ hnsseek_route(plr, bool:bChase = false)
 	if( g_iHsClimbRound[plr] != g_PlRoundNo )
 	{
 		g_iHsClimbRound[plr] = g_PlRoundNo;
-		g_bHsNoClimb[plr] = random_num(1, 100) > get_pcvar_num(hns_bot_climb_chase);
+		new chance = get_pcvar_num(hns_bot_climb_chase), planChance = get_pcvar_num(hns_bot_plan_climb_chase);
+		if( planChance >= 0 && hnsplan_fetch(plr) > 0 )
+		{
+			chance = planChance;
+		}
+		g_bHsNoClimb[plr] = random_num(1, 100) > chance;
 	}
-	// (the plan's stops, and the spots round them, up ladders; a chase off its plan as any other seeker's. Once its
-	// plan has had it climb, down ladders only for the rest of the round (gm_botnav BN_LADDOWN, 8): left up on a roof
-	// with no ladders in its routes, its only way down was the drop - 15 fell to their death in 34 rounds of a
-	// seekers' plan on hns_2k12; with ladders both ways all round, plan seekers won 83-85%. Every other seeker
-	// that doesn't climb this round down ladders only too took the hiders' plan's gain on floppytown away - 65%
-	// against 50% - so those keep to routes with no ladders, as they were)
+	// (a seeker on its side's plan draws the climb as any other: the plan says where to go, not that every seeker
+	// goes up - with plan seekers always climbing to their stops, a seekers' plan won 73-74% against 34-48% without.
+	// One that doesn't climb goes to its plan's stops down ladders only, never up (gm_botnav BN_LADDOWN, 8); a stop up
+	// on a roof is given up "no way" by it. And having been on a plan, down ladders only for the rest of the round:
+	// left up somewhere with no ladders in its routes, its only way down was the drop - 15 fell to their death in 34
+	// rounds of a seekers' plan on hns_2k12. Seekers off a plan that don't climb keep to routes with no ladders: down
+	// ladders for all of them took the hiders' plan's gain on floppytown away, 65% against 50%)
 	if( !g_bHsNoClimb[plr] )
 	{
 		return HS_ROUTE;
@@ -5976,7 +5984,6 @@ hnsseek_route(plr, bool:bChase = false)
 	if( !bChase && g_PlRound[plr] == g_PlRoundNo && g_PlAt[plr] < g_PlN[plr] )
 	{
 		g_iHsUpRound[plr] = g_PlRoundNo;
-		return HS_ROUTE;
 	}
 	return (g_iHsUpRound[plr] == g_PlRoundNo) ? (HS_ROUTE | 8) : 0;
 }
@@ -6143,8 +6150,18 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 				g_PlAt[plr]++;
 				return g_PlAt[plr] < g_PlN[plr];
 			}
+			// (a stop up off its level that it can't walk to, and it isn't one that climbs this round: the next one at
+			// once, not three tries standing under it)
+			new flags = hnsseek_route(plr);
+			if( !(flags == HS_ROUTE) && fTo[2] - fMe[2] > 100.0 && !botnav_route(fMe, fTo, g_fHbRoute, 1) )
+			{
+				log_message("HNS_PLAN skip bot=%d stop=%d why=noclimb off=%.0f dz=%.0f", plr, at, fDist, fTo[2] - fMe[2]);
+				g_HsTries[plr] = 0;
+				g_PlAt[plr]++;
+				return g_PlAt[plr] < g_PlN[plr];
+			}
 			g_HsTarget[plr] = -3;
-			botnav_path_to(plr, fTo, HS_ROUTE);
+			botnav_path_to(plr, fTo, flags);
 			hnsbot_moving(plr);
 		}
 		return true;
