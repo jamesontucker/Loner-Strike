@@ -182,7 +182,7 @@ pub fn problem(t: &Tactics) -> Option<String> {
         if p.finish.iter().chain([&p.otherwise]).any(|f| bad_name(f)) {
             return Some(Msg::new("tools.tactics.badPlan", "\"{{plan}}\" has a setting that can't be saved.").arg("plan", n).en());
         }
-        if !num_in(&p.opts, "min", 0.0, 32.0) || !num_in(&p.opts, "size", 1.0, 32.0) || !num_in(&p.opts, "deadline", 0.0, 600.0) || !num_in(&p.opts, "limit", 0.0, 99.0) {
+        if !num_in(&p.opts, "min", 0.0, 32.0) || !num_in(&p.opts, "size", 1.0, 32.0) || !num_in(&p.opts, "deadline", 0.0, 600.0) || !num_in(&p.opts, "limit", 0.0, 99.0) || !num_in(&p.opts, "climb", 0.0, 100.0) {
             return Some(Msg::new("tools.tactics.outOfRange", "\"{{plan}}\" has a number that's out of range.").arg("plan", n).en());
         }
         for g in &p.groups {
