@@ -126,7 +126,7 @@
 #define MAX_BLK    400
 #define MAX_CAND   11                                  // (Base spots: up to SBK, 8; then two saved bases; the last, a person's base the bots help with)
 #define HELPK      10
-#define MAX_AUTO   5                                   // (the bots' own picks)
+#define MAX_AUTO   8                                   // (the bots' own picks: up to SBK. More than the camps use - the supply count comes after the search, and inferno's five best were mostly places with no blocks near: one camp)
 #define MAX_SPOT   16
 #define SPOT_TRIES 4
 #define POCKET_GOOD 12.0
@@ -219,6 +219,7 @@ new g_SeedAt, g_SeedStep
 new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt, Float:g_TripR[512], Float:g_TripH[512]   // (the blocks within SUPPLY_WALK of each place; each block's area)
 #define SUPPLY_WALK 700.0
 new Float:g_OutUntil[33]                                  // (step_aside: sent out of a block's place, till then)
+new g_AdRounds, g_AdSig, g_AdRecent, g_AdSeen                                  // (adapt's memory: rounds this map has had, its files' signature)
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
@@ -1103,7 +1104,10 @@ load_mesh(step, t0)
 				}
 				g_AdjFirst[g_AN] = n
 			}
-			for (; g_MeshAt < g_AN && ms_since(t0) < PLAN_MS; g_MeshAt++)
+			// (the first area always, the same tick: g_Deg is the write cursors now, and with the tick's
+			// time used up before the loop the part above ran again next tick on them - their sum went
+			// over MAX_ADJ: "no bot navigation ... mesh step 1, mesh there" on a busy server)
+			for (; g_MeshAt < g_AN && (g_MeshAt == 0 || ms_since(t0) < PLAN_MS); g_MeshAt++)
 			{
 				new a = g_MeshAt
 				new exits = botnav_area(a, c) >> 8
@@ -3367,7 +3371,7 @@ public bb_spawned(id, first)
 // teams by the time it says the round's over)
 // An even fight between the bots, whatever the map's like: how hard the bot builders hit the bot
 // zombies goes by how the round went (from the mode's own setting each map; nobody else's damage)
-adapt(Float:held, bool:won)
+adapt(bool:won)
 {
 	static pDmg
 	if (!pDmg)
@@ -3378,21 +3382,44 @@ adapt(Float:held, bool:won)
 	// hard doors' tries up only once it's as low as it goes. The zombies win too easily: the tries down
 	// first, the damage up only once they're as low as they go (castle kept tries at 12 while it lost
 	// round after round - they only came down with the damage under 1.5)
+	// (smaller steps the more rounds this map has had: one round says little - street's damage went 2.16,
+	// 1.40, 1.96, 2.26, 1.80, 2.53, 2.91, 1.89 one round to the next, never settling. Full steps for a new
+	// map, a third of them after some 30 rounds)
+	// ...but bigger again the further the last twelve rounds are from even (a third of a step at six in
+	// twelve, all of it at nine or more, or three or fewer): the lifetime count alone assumed the right
+	// setting never moves, and it does - inferno at eight builder wins in twelve, visit after visit, moved
+	// its hard-door tries by a third of one a round)
+	g_AdRecent = ((g_AdRecent << 1) | (won ? 1 : 0)) & 4095
+	if (g_AdSeen < 12)
+		g_AdSeen++
+	new wins
+	for (new i = 0; i < g_AdSeen; i++)
+		wins += (g_AdRecent >> i) & 1
+	new Float:g = floatclamp(6.0 / (6.0 + float(g_AdRounds)), 0.3, 1.0)
+	if (g_AdSeen >= 6)
+		g = floatmax(g, floatclamp(floatabs(float(wins) / float(g_AdSeen) - 0.5) * 4.0, 0.3, 1.0))
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
 	new tries = get_pcvar_num(g_pZTry), was = tries
-	if (won && g_Left >= 3)
+	// (every round the same step, up for a zombie win, down for a builder win, however close it was: steps
+	// of different sizes settle where they balance, not at half. 0.65 down for a win against 1.15 up for a
+	// loss held aztec at about one win in four; then steps by how clear the round was held street at one
+	// in three - its builder wins were clear ones, 5+ left, its zombie wins mid-fight or late, and the
+	// big steps down cancelled the small ones up at 8 wins in 24)
+	new Float:step = 1.15
+	new tstep = 4
+	if (won)
 	{
 		if (d > 0.6)
-			to = d * (g_Left >= 5 ? 0.65 : 0.8)
+			to = d / floatpower(step, g)
 		else
-			tries = min(tries + (g_Left >= 5 ? 12 : 8), 45)
+			tries = min(tries + max(1, floatround(float(tstep) * g)), 45)
 	}
-	else if (!won && held < 180.0)
+	else
 	{
 		if (tries > 4)
-			tries = max(tries - (held < 90.0 ? 8 : 4), 4)
+			tries = max(tries - max(1, floatround(float(tstep) * g)), 4)
 		else
-			to = d * (held < 90.0 ? 1.4 : 1.15)
+			to = d * floatpower(step, g)
 	}
 	if (tries != was)
 	{
@@ -3414,7 +3441,6 @@ adapt(Float:held, bool:won)
 // A map comes back where it left off; with the start value the same for every map, five rounds didn't
 // settle it (castle and inferno want it lower, aztec and street higher). Kept only while the map's base
 // data is the same (its file, mesh, Base spots or saved bases changed: started over)
-new g_AdRounds, g_AdSig
 
 adapt_sig()
 {
@@ -3439,11 +3465,11 @@ adapt_path(out[], len)
 
 adapt_load()
 {
-	g_AdRounds = 0
+	g_AdRounds = g_AdRecent = g_AdSeen = 0
 	g_AdSig = adapt_sig()
 	if (!g_SbMap[0] || !get_pcvar_num(g_pAdapt) || g_Plan != 2)
 		return
-	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds
+	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds, recent, seen
 	adapt_path(path, charsmax(path))
 	new f = fopen(path, "rt")
 	if (!f)
@@ -3468,6 +3494,13 @@ adapt_load()
 			tries = str_to_num(val)
 		else if (equal(key, "rounds"))
 			rounds = str_to_num(val)
+		else if (equal(key, "recent"))
+		{
+			new a[12], b[12]
+			parse(line, key, charsmax(key), a, charsmax(a), b, charsmax(b))
+			recent = str_to_num(a) & 4095
+			seen = clamp(str_to_num(b), 0, 12)
+		}
 	}
 	fclose(f)
 	if (!head || sig != g_AdSig || dmg < 0.0)
@@ -3476,6 +3509,8 @@ adapt_load()
 		return
 	}
 	g_AdRounds = rounds
+	g_AdRecent = recent
+	g_AdSeen = seen
 	new pDmg = get_cvar_pointer("bb_bot_damage")
 	if (pDmg)
 		set_pcvar_float(pDmg, floatclamp(dmg, 0.6, 6.0))
@@ -3501,8 +3536,8 @@ adapt_save(Float:dmg, tries)
 	if (!f)
 		return
 	g_AdRounds++
-	fprintf(f, "lsbots 1^n// Loner-Strike: what the Base Builder bots learned on %s (gm_botbuild)^nbases %d^ndamage %.3f^ntries %d^nrounds %d^n",
-		g_SbMap, g_AdSig, dmg, tries, g_AdRounds)
+	fprintf(f, "lsbots 1^n// Loner-Strike: what the Base Builder bots learned on %s (gm_botbuild)^nbases %d^ndamage %.3f^ntries %d^nrounds %d^nrecent %d %d^n",
+		g_SbMap, g_AdSig, dmg, tries, g_AdRounds, g_AdRecent, g_AdSeen)
 	fclose(f)
 }
 
@@ -3514,7 +3549,7 @@ public bb_end_round()
 	new Float:held = g_LeftAt - g_ReleaseAt, pTime = get_cvar_pointer("bb_game_time")
 	new bool:won = held > (pTime ? get_pcvar_float(pTime) : 230.0) - 6.0
 	log_amx("[botbuild] round over %.0f s after the release: %d builders left, the %s won", held, g_Left, won ? "builders" : "zombies")
-	adapt(held, won)
+	adapt(won)
 	g_LeftAt = 0.0
 }
 
@@ -4233,7 +4268,9 @@ fetch_tick(id, Float:now)
 	}
 	if (st == BN_FAILED || now > g_TUntil[id] || st == BN_ARRIVED)
 	{
-		dbg("%d: block %d out of reach", id, ent)
+		dbg("%d: block %d out of reach (%s, %.0f away, %.0f up, fetch spot %.0f from it, %.0f s in)", id, ent,
+			st == BN_FAILED ? "no way" : st == BN_ARRIVED ? "there, not seen" : now > g_TUntil[id] ? "time up" : "?",
+			d, c[2] - me[2], get_distance_f(g_BFetch[b], c), now - g_TAt[id])
 		g_Stat[ST_REACH]++
 		give_up(id, true)
 	}
@@ -5610,6 +5647,29 @@ enum { C_BUILDER, C_HEALER, C_ELECTRIC, C_SCIENTIST, C_HUNTER, C_SHOOTER, C_BULL
 // don't go out after the zombies), the medic in the middle, the rest behind the other openings
 // (held ones and gaps first); while zombies are in, the rest fall back away from them. A class
 // for the job
+// A spot in base k (slot g_S) a step inside its hard door: moved straight back from the door, out of a
+// knife's reach through the slot over the sill (96-128 in, or as far as the base goes)
+hd_clear(k, Float:spot[3])
+{
+	new o = g_DoorOp[g_S], ax = g_OpAxis[k][o]
+	new Float:along = ax == 0 ? spot[0] : spot[1]
+	new Float:across = (ax == 0 ? spot[1] : spot[0]) - g_OpLine[k][o]
+	across *= float(g_OpIn[k][o])
+	if (across >= 72.0 || floatabs(along - door_mid()) > 64.0)
+		return
+	new Float:p[3]
+	for (new Float:a = random_float(96.0, 128.0); a >= 48.0; a -= 16.0)
+	{
+		op_point(o, along, a, p)
+		if (base_has(k, p))
+		{
+			spot[0] = p[0]
+			spot[1] = p[1]
+			return
+		}
+	}
+}
+
 public task_defend(id)
 {
 	if (!human_bot(id) || !g_ActN || !g_Brain)
@@ -5629,7 +5689,9 @@ public task_defend(id)
 		// has to go past)
 		// (behind the door's second wall when that's up)
 		new bool:deep = g_InnerOf[g_S][o] >= 0 && g_Sealed[g_S][g_InnerOf[g_S][o]]
-		op_point(o, door_mid() + random_float(-14.0, 14.0), deep ? random_float(90.0, 120.0) : random_float(48.0, 84.0), spot)
+		// (back from a hard door, out of a knife's reach through the slot over its sill: on street
+		// and aztec the holders were knifed from outside before any zombie got in)
+		op_point(o, door_mid() + random_float(-14.0, 14.0), deep ? random_float(90.0, 120.0) : hd_built(g_S) ? random_float(96.0, 128.0) : random_float(48.0, 84.0), spot)
 		prio = 95
 		radius = 40.0
 		// (how exactly it holds: the better and the regulars stand their ground, a newbie or
@@ -5698,6 +5760,10 @@ public task_defend(id)
 		radius = 24.0
 		infl = 0
 	}
+	// (nobody within a knife's reach of a hard door's slot, not only its holders: on castle zombies outside
+	// knifed builders whose firing spot was a step inside the door)
+	if (g_DoorOp[g_S] >= 0 && hd_built(g_S))
+		hd_clear(k, spot)
 	vec_copy(spot, g_Post[id])
 	// (into a plot by its door: walked there first, the brain takes over inside)
 	if (walk_in_time(id) && !in_base(id))
