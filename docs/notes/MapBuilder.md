@@ -183,3 +183,41 @@ ls_lab.map, README.md has the layout); ships as plugins/game/maps/ls_lab.bsp/.na
   - fall back to a map rally marker, or to the nearest raised hold spot;
   - count "inside" only in the open atrium for the fall-back (the overrun rule can keep the whole box);
   - keep the gallery holders up during a fall-back.
+
+### 2026-12-12 (morning) — Last Stand: holders over the base stay up in a fall-back (gm_laststand, on lslab-120)
+- **The change** (gm_laststand.sma, only for maps with lst_hold markers; ls_outpost and the five stock-map packs have
+  none, so they take the old path):
+  - Each of the map's raised hold spots is checked once: does it see down into the base (a trace from a standing
+    player's eyes, 56 up, to chest height at the base's middle or at points 256 round it)?
+  - A hold on such a spot is a post on the spot itself (defend, radius 48, priority 40). A capture station picks within
+    110 sideways and 250 up or down, which over the gallery was the floor under it as often as the gallery
+    (`lst_holds` showed holders standing under their spots).
+  - In a fall-back, bots on such a spot (within 128) stay there and keep shooting, at most half the standing
+    defenders; between fall-backs they don't let go to hunt while 3+ are inside. The overrun box is unchanged.
+- **ls_lab:** the gallery hold spots move to 20 inside the railing. From 88 back, a standing player can't see the
+  atrium floor over the 40-high railing, and only 3 of 12 spots passed the check; now 8 of 12 do (the gallery's).
+- **Sims** (same bench setup; both plugin arms built from flyers-120's source, B with the change):
+  | runs | waves held | fall-backs (with someone kept up) | upper-floor shots | breaches G1-G6 |
+  |---|---|---|---|---|
+  | ls_lab 8 bots | 8, **10, 10** (2 of 3) | 25 (3), 30 (2), 24 (4) | 9 % | 15/18/25/21/11/10 % |
+  | ls_lab 12 bots | 8, 8, 3 | 27 (4), 23 (6), 14 (1) | 12 % | 8/21/24/25/14/8 % |
+  The two 12-bot losses on wave 9 were by overrun, but they were wipes in all but name: nearly every defender was down,
+  and the last ones standing were outside at the gates. Stuck creatures: none in a cluster.
+- **ls_outpost A/B** (8 bots, the same eight profiles each run via named `bot_add_ct`, A and B alternating):
+  | arm | waves held | fall-backs | downs / deaths | breaches E/S/W |
+  |---|---|---|---|---|
+  | A (as before) | 10, 10, 10 | 14, 11, 9 | 36/27, 31/14, 29/9 | 21/16/24 |
+  | B (the change) | 10, 10, 10 | 16, 15, 10 | 32/18, 27/17, 30/14 | 15/20/21 |
+  Nobody was ever kept up on ls_outpost (no markers): the same code path, and the numbers are within run-to-run noise.
+- **Still under 20 % upper-floor shots** on ls_lab. Bots are rarely on their spot when a fall-back comes (9 of 79
+  kept someone up): the brain's own fighting takes them off a priority-40 hold, and 2-3 of them are usually outside,
+  repairing G5 and G6 from the landing and the platform. Making the hold stronger (priority 90+) would put it above
+  revives (75), so I didn't.
+- **The gallery-east ladder top:** creatures don't climb the ladder (the creature path cost forbids ladders, and the
+  engine's ladder is players' only). They walk the gallery (in through G5 / G6, or up the atrium stairs) to the gap in
+  the railing at the ladder's head and drop 192 to the atrium floor: navgen links drops up to 200 one way, so the nav
+  has a drop there. Logged with types: zombies, runners, a hound, spitters, 0-6 a run. Options: navgen's drop limit
+  under 192 on ls_lab (bots then walk the stairs down too), or a short monsterclip-style blocker if the brain's
+  creatures honour one. Not changed.
+- Bench: ~/lssim (lsrun.sh with MAP / ARM / ROSTER, gm_lsmeasure logs each creature's type and movetype now,
+  labship.py, ladder.py); the server copy is removed after each round.

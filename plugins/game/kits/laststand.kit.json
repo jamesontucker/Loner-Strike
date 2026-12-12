@@ -48,7 +48,7 @@
     {
       "id": "lst_hold",
       "label": "Defender spot",
-      "description": "A raised spot bots like to hold (a firing step, a walkway). Without any, raised floor behind each gate is found by itself.",
+      "description": "A raised spot bots like to hold (a firing step, a walkway). Put it at the edge, where a standing player sees down into the base: bots holding it stay up and keep shooting when the others fall back (at most half of them). Without any, raised floor behind each gate is found by itself.",
       "type": "point",
       "required": {
         "min": 0,
