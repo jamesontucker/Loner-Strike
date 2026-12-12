@@ -42,7 +42,6 @@ GATE_W, GATE_H = 128, 96
 # looks: wall / floor / ceiling textures and lightmap scale per kind of space
 STYLES = {
     "atrium":  ("C1A1_W1", "C2A4_FLR1", "FIFTIES_CEIL01", 2),
-    "pit":     ("LAB1_W8A2", "FIFTIES_FLR01", "FIFTIES_CEIL01", 1),
     "gallery": ("C1A1_W1", "C1A1_FLR1", "FIFTIES_CEIL01", 2),
     "door":    ("LAB1_W8A2", "C1A1_FLR1", "LAB1_W8A2", 1),
     "gate":    ("LAB1_TRIM1", "C1A1_FLR1", "LAB1_W8A2", 1),
@@ -97,8 +96,6 @@ WARM, COOL, GREEN, RED, BLUE, AMBER = "255 226 186", "200 220 255", "170 255 190
 # gallery; the void over its middle goes up through the roof to the broken skylight.
 V("void", -512, -352, 0, 512, 384, SKYL, "atrium", inside=True)
 V("arcade", -704, -544, 0, 704, 576, SLAB, "atrium", light=(WARM + " 150", 300, 0), inside=True)
-V("pit_ring", -160, -64, -16, 160, 160, 0, "pit", inside=True)
-V("pit", -128, -32, -32, 128, 128, -16, "pit", inside=True)
 V("well", -512, -352, SKYL, 512, 384, SKY_Z, "well", sky="nsew", sky_z=SKYL)
 # the cargo bay and the lobby each have a blast baffle across the middle (32 thick, -160..160): no straight
 # line from the atrium through the gate to the yard (cover at the gate, and VIS keeps the yards out)
@@ -601,9 +598,11 @@ D(box(-512, 8, SKYL - 16, -256 - 8, 24, SKYL, METAL))
 D(box(256 + 8, 8, SKYL - 16, 512, 24, SKYL, METAL))
 D(box(-512, -352, SKYL, 512, 384, SKYL + 16, "CLIP"), "clip")
 # the seating pit: benches round its floor (cover)
-group("pit")
-for by in (16, 72):          # (islands: the pit's edges stay free, its steps all round)
-    P(box(-64, by, -32, 64, by + 16, -8, "FIFTIES_DSK1", top="FIFTIES_DSK1"))
+# the seating ring in the middle of the atrium floor: low benches round open floor. (It was a sunken pit; Last
+# Stand's fall-back spot is lst_base's origin, 0 16 0, so the bots fell back into the lowest spot in the atrium.)
+group("seating")
+for bx0, by0, bx1, by1 in [(-48, -112, 48, -96), (-48, 128, 48, 144), (-136, -32, -120, 64), (120, -32, 136, 64)]:
+    P(box(bx0, by0, 0, bx1, by1, 24, "FIFTIES_DSK1", top="FIFTIES_DSK1"))
 # reception desk (by the lobby door), planters on the atrium's corners
 group("atrium props")
 P(box(256, -224, 0, 384, -192, 44, "FIFTIES_DSK1", top="C1A1_FLR1"))
@@ -842,8 +841,11 @@ TRAPS = [(-1264, 0, 0, "192 192 96"), (1264, 0, 0, "192 192 96"), (0, -1136, 0, 
          (1248, 896, UP, "160 192 96"), (-1280, -832, UP, "192 160 96")]
 for x, y, fz, size in TRAPS:
     point("ls_marker", x, y, fz + 4, kind="lst_trap", size=size, **LS)
-HOLDS = [(-192, 720, UP), (192, 720, UP), (-608, -128, UP), (608, -128, UP), (0, -480, UP), (-480, 480, UP), (928, 896, UP),
-         (-928, -640, UP)]
+# the spots defenders hold between fall-backs (gm_laststand: each goes to the nearest gate): the gallery's four
+# corners, its west / east / south strips over the cargo bay, lobby and service doors, the control room's door; the
+# server room (G5) and maintenance (G6) behind the upper gates
+HOLDS = [(-608, -448, UP), (608, -448, UP), (-608, 480, UP), (608, 480, UP), (-608, 0, UP), (608, 0, UP), (0, -448, UP),
+         (0, 480, UP), (928, 896, UP), (-928, -640, UP)]
 for x, y, fz in HOLDS:
     point("ls_marker", x, y, fz + 4, kind="lst_hold", **LS)
 

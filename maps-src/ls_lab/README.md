@@ -45,8 +45,9 @@ Made for 8-24 players, safe at 32 (32 CT spawns, 32 T spawns, none overlapping).
 yards and approaches the map is about 4900 x 3700.
 
 - **The atrium** (the base, `lst_base`): 1024 x 768 open three floors up to a broken skylight (z 448), with an arcade
-  round it under the gallery (1408 x 1120 in all). A sunken seating pit (benches for cover), the reception desk,
-  planters. **Two stairs** (SW, NE) up to the gallery and **one ladder** (east, defenders only: it starts 76 up over a
+  round it under the gallery (1408 x 1120 in all). A seating ring of low benches in the middle (cover round the
+  fall-back spot: Last Stand's bots fall back to lst_base's origin, 0 16 0; it was a sunken pit, which put them in the
+  lowest spot in the atrium), the reception desk, planters. **Two stairs** (SW, NE) up to the gallery and **one ladder** (east, defenders only: it starts 76 up over a
   40-high step creatures can't climb).
 - **Ground floor** round it: the **cargo bay** (W, **G1** roll door to the truck yard) and the **lobby** (E, **G2** glass
   front to the parking lot), each with a blast baffle across its middle (cover at the gate; no straight line from the
@@ -79,8 +80,9 @@ yards and approaches the map is about 4900 x 3700.
 - **Last Stand markers** (`mode=laststand`): five perk stations at lab benches (tough in lab A, hands in lab B,
   revive in the arcade NE, double tap and light feet on the gallery), the upgrade bench in the armory, three mystery
   box spots (arcade SW, gallery N, cafeteria), one trap per gate just outside it (looks only: steam vents at G1, G3
-  and G6, laser emitters at G2 and G5, decon sprinkler pipes at G4), eight `lst_hold` spots (control room, gallery,
-  inside G5 and G6).
+  and G6, laser emitters at G2 and G5, decon sprinkler pipes at G4), ten `lst_hold` spots (the gallery's four corners, its
+  west / east / south strips over the cargo, lobby and service doors, the control room's door; the server room for
+  G5 and maintenance for G6).
 - 32 CT spawns: 14 on the atrium floor, 10 on the gallery, 8 in the control room. 32 T spawns (only when Last Stand
   runs without creatures): 16 in the truck yard, 16 in the cell corridor.
 
