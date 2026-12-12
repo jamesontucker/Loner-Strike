@@ -1752,11 +1752,13 @@ for (cn, cxx) in CRANES:
     ladder(cxx - 24, MD[3], cxx + 24, MD[3] + 4, 0, BOOM_Z + 24, "n", top_z=BOOM_Z, name="crane %s ladder" % cn)
     point("light", cxx, BY0 + 64, BOOM_Z - 96, _light="255 120 90 60")         # (the red lamp under the boom's tip)
     BLOCKED.append((cxx - 240, CRANE_LEGS_Y[0] - 48, sx0 + 216, CRANE_LEGS_Y[1] + 48))
+RAIL_STRIPS = []
 for ly in CRANE_LEGS_Y:          # the crane rails along the apron (flush strips, nothing to trip on; one entity a 768 piece)
     for (a, b) in ((-3392, -1600), (-1536, -296), (40, 1216)):
         for k in range(int(math.ceil((b - a) / 768.0))):
             p0, p1 = a + k * 768, min(b, a + (k + 1) * 768)
             rail = Ent("func_illusionary")
+            RAIL_STRIPS.append((p0, ly - 36, p1, ly + 36))
             rail.brushes.append(box(p0, ly - 36, 0.5, p1, ly - 28, 2, STEEL))
             rail.brushes.append(box(p0, ly + 28, 0.5, p1, ly + 36, 2, STEEL))
             ents.append(rail)
@@ -2587,7 +2589,7 @@ for (x0, y0, x1, y1, face) in RUNS:
         t = (k * 384 + 192) / L
         px, py = x0 + (x1 - x0) * t - f[0] * 40, y0 + (y1 - y0) * t - f[1] * 40
         b_ = box(px - 12, py - 12, 0, px + 12, py + 12, 28, STEEL, top="CSTRIKE_ME2DRST")
-        if any(a - 24 <= px <= c + 24 and b - 24 <= py <= d + 24 for (a, b, c, d) in BLOCKED) or clashes(b_):
+        if any(a - 24 <= px <= c + 24 and b - 24 <= py <= d + 24 for (a, b, c, d) in BLOCKED + RAIL_STRIPS) or clashes(b_):
             continue
         P(b_)
         bollards += 1
