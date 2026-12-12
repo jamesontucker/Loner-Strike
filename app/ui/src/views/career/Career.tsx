@@ -36,6 +36,7 @@ import { buildMenu, crumbs, endReady, inReady, markReady, menuParent, READY, sta
 import { useNav as useAppNav } from "../../store";
 import { pick } from "./weekKit";
 import "./career.css";
+import { divName } from "./league/names";
 
 /** the career's menu (careerux): one list in the app's sidebar, Home first (the old Week) */
 export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan", "settings"];
@@ -419,7 +420,7 @@ function CareerMenuSync({ view, tab, anchor, go, switchCareer, openFund }: { vie
   const table = view.table ?? [];
   const place = table.findIndex((r) => r.clan === c.clan.id);
   const started = table.some((r) => r.played > 0);
-  const division = t(`ladder.divisions.${c.league?.division || "open"}`);
+  const division = divName(t, c, c.league?.division);
   const fund = c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`;
   const line = `${t(`seasons.${c.season || "spring"}`)} ${c.year} · ${t("menu.week", { week: c.week })}${place >= 0 && started ? ` · ${t("header.ord", { count: place + 1, ordinal: true, n: place + 1 })}` : ` · ${division}`}`;
   const items = buildMenu(view, t);

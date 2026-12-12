@@ -14,6 +14,7 @@ import { Portrait } from "./models";
 import { FilePick, MakePlayer, REGIONS, TAG_STYLES, weekday, type NewClan, type StartOpts, type StartWith, type TakeOption } from "./parts";
 import "./rooms.css";
 import CustomWorld from "./more/CustomWorld";
+import { LeaguePage, LeaguePick, type LeagueState } from "./league/LeaguePick";
 import { DEFAULT_CHOICES, estimate, estimateLine, hoursText, realLine, type LengthChoices } from "./length";
 import { KeepRunning, useNotify } from "../notify/NotifySettings";
 import { ON_THIS_COMPUTER } from "../../api";
@@ -134,6 +135,9 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   // Living world preset and a Custom world (mockup v6 18; a Custom world is never Hardcore)
   const [livingWorld, setLivingWorld] = useState("standard");
   const [customWorld, setCustomWorld] = useState(false);
+  // a league of your own (league/LeaguePick.tsx; a Custom world only), and its editor page open
+  const [ownLeague, setOwnLeague] = useState<LeagueState>(null);
+  const [editing, setEditing] = useState(false);
   const [pace, setPace] = useState("own");
   const [nights, setNights] = useState<number[]>([0, 3]);
   const [time, setTime] = useState("19:30");
@@ -165,10 +169,12 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
   const canMake = own.name.trim().length >= 2 && own.tag.trim().length > 0;
-  // the clans to take over: the story clan first (the pre-made world), then the league's
-  const clans = world ? [...world.filter((o) => o.premade), ...world.filter((o) => !o.premade)] : [];
+  // the clans to take over: the story clan first (the pre-made world), then the league's; a league
+  // of your own: its clans, tier by tier from the top
+  const league = customWorld ? ownLeague : null;
+  const clans = league ? [...league.options].sort((a, b) => b.tier - a.tier || a.rank - b.rank) : world ? [...world.filter((o) => o.premade), ...world.filter((o) => !o.premade)] : [];
   const sel = clans.find((o) => o.id === pick) ?? clans[0];
-  const ready = paceOk && (mode === "take" ? !!world : mode === "build" ? canMake : !!roster);
+  const ready = paceOk && (mode === "take" ? (league ? !!sel : !!world) : mode === "build" ? canMake : !!roster);
   const opts = (): StartOpts => ({
     consequences: level,
     pace,
@@ -181,6 +187,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     caller,
     ...(livingWorld !== "standard" ? { world: livingWorld } : {}),
     ...(customWorld ? { custom_world: true } : {}),
+    ...(league ? { league: league.league } : {}),
     ...(startYear !== choices.default ? { start_year: startYear } : {}),
     ...(length !== "normal" ? { length } : {}),
     ...(sim !== "balanced" ? { level: sim } : {}),
@@ -244,6 +251,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               </label>
             </details>
             <CustomWorld only="custom" world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={(on) => { setCustomWorld(on); if (on && level === "hardcore") setLevel("standard"); }} busy={busy} />
+            {customWorld && <LeaguePick value={ownLeague} set={(v) => (setOwnLeague(v), setPick(""))} open={() => setEditing(true)} busy={busy} />}
           </Sec>
   );
   const secFate = (n: number) => (
@@ -345,7 +353,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             <Seg className="rooms-big2" label={t("rooms.newc.clan")} value={mode} set={setMode} options={(["take", "build", "file"] as const).map((k) => ({ v: k, name: t(`rooms.newc.starts.${k}.name`), sub: t(`rooms.newc.starts.${k}.sub`) }))} />
             {mode === "take" && (
               <>
-                <p className="rooms-small rooms-dim rooms-take-note">{t("rooms.newc.takeNote")}</p>
+                <p className="rooms-small rooms-dim rooms-take-note">{league ? t("leagueEditor.takeNote") : t("rooms.newc.takeNote")}</p>
                 {!world ? <Skeleton rows={3} /> : (
                   <div className="rooms-tko">
                     <ul className="rooms-tlist" role="radiogroup" aria-label={t("rooms.newc.starts.take.name")}>
@@ -353,7 +361,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                         <li key={o.id}>
                           <button type="button" role="radio" aria-checked={sel?.id === o.id} className={`career-take goal-${o.goal}`} onClick={() => setPick(o.id)}>
                             <Crest clan={o} size={32} />
-                            <span><b>{o.name}</b><small className="rooms-dim">{o.premade ? t("rooms.newc.premadeTag") : t(`takeover.goals.${o.goal}.label`).replace(/\.$/, "")}</small></span>
+                            <span><b>{o.name}</b><small className="rooms-dim">{o.premade ? t("rooms.newc.premadeTag") : t(`takeover.goals.${o.goal}.label`).replace(/\.$/, "")}{"tierName" in o && ` · ${(o as { tierName: string }).tierName}`}</small></span>
                             <em>{t("header.ord", { count: o.rank, ordinal: true, n: o.rank })}</em>
                           </button>
                         </li>
@@ -418,7 +426,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                     </div>
                   </div>
                 </div>
-                <p className="rooms-small rooms-dim rooms-bn-note"><Trans t={t} k="rooms.newc.buildNote" components={{ 0: <Term k="open" /> }} /></p>
+                <p className="rooms-small rooms-dim rooms-bn-note">{league ? t("leagueEditor.buildNote", { tier: league.league.tiers[league.league.start]?.name ?? "" }) : <Trans t={t} k="rooms.newc.buildNote" components={{ 0: <Term k="open" /> }} />}</p>
                 <button type="submit" hidden />
               </form>
             )}
@@ -460,7 +468,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     <section className="rooms-box nc-quick" data-quick-start>
       <h2>{t("rooms.newc.quick.title")} <em className="rooms-rec-tag">{t("rooms.newc.quick.first")}</em></h2>
       <ul className="nc-q">
-        {row("clan", <><b>{name}</b> {mode === "take" && sel?.premade && <span className="nc-q-sub">{t("rooms.newc.quick.clanStory")}</span>}</>, 1)}
+        {row("clan", <><b>{name}</b> {mode === "take" && sel?.premade && <span className="nc-q-sub">{t("rooms.newc.quick.clanStory")}</span>}{league && <span className="nc-q-sub" data-league-name>{league.league.name}</span>}</>, 1)}
         {row("you", <>{youLine} · {callsLine}</>, 2)}
         {row("results", <><b>{t(`fate.levels.${level}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.fateShort.${level}`)}</span></>, 3)}
         {row("pace", <><b>{t(`clock.paces.${pace}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.paceShort.${pace}`)}</span></>, 3)}
@@ -474,6 +482,8 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
       </div>
     </section>
   );
+  if (editing && league) return <LeaguePage value={league} done={(v) => (setOwnLeague(v), setEditing(false))} cancel={() => setEditing(false)} />;
+
   return (
     <div className="career rooms-new career-first">
       <header className="rooms-hdr">
@@ -511,6 +521,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
           <div className="rooms-bdgs">
             <span className={`rooms-bdg ${level}`}>{t(`rooms.careers.badges.${level}`)}</span>
             {customWorld && <span className="mp-badge" data-custom-badge>{t("morePeople.nc.badge")}</span>}
+            {league && <span className="rooms-bdg own" data-league-badge>{league.league.name}</span>}
             <span className={`rooms-bdg ${pace === "realtime" ? "realtime" : "own"}`}>{t(`rooms.careers.badges.${pace === "realtime" ? "realtime" : "own"}`)}</span>
             {level === "hardcore" && pace === "realtime" && <span className="rooms-bdg ultimate">{t("rooms.careers.badges.ultimate")}</span>}
           </div>

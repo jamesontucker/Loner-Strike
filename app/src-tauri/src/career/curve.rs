@@ -45,7 +45,8 @@ pub fn at_start(c: &mut Career) {
         "steep" => 4,
         _ => 0,
     };
-    if d == 0 {
+    // (a custom league's clans keep the numbers the player gave them, custom.rs)
+    if d == 0 || super::custom::on(c) {
         return;
     }
     let me = c.clan.id.clone();

@@ -547,7 +547,8 @@ pub fn growth_bonus(c: &Career) -> u32 {
 /// "Start one division up" (3+ people): only before the first league match of the first season
 pub fn may_start_up(c: &Career) -> bool {
     let k = get(c);
-    k.on && !k.started_up && people_count(c) >= 3 && c.league.as_ref().is_some_and(|s| (s.division.is_empty() || s.division == "open") && s.fixtures.iter().all(|f| f.score.is_none())) && super::ladder::history(c).is_empty() && !c.nights.iter().any(|n| n.state == "done" && n.kind == "match")
+    // (a custom league of one tier has no division up: custom.rs)
+    k.on && !k.started_up && people_count(c) >= 3 && super::custom::tier_count(c).is_none_or(|t| t >= 2) && c.league.as_ref().is_some_and(|s| (s.division.is_empty() || s.division == "open") && s.fixtures.iter().all(|f| f.score.is_none())) && super::ladder::history(c).is_empty() && !c.nights.iter().any(|n| n.state == "done" && n.kind == "match")
 }
 
 // ---- the friend's view --------------------------------------------------------------------
@@ -997,7 +998,7 @@ pub fn start_up(c: &mut Career) -> Result<(), String> {
     let ids: Vec<String> = s.fixtures.iter().map(super::season::night_id).collect();
     c.nights.retain(|n| n.state == "done" || !(ids.contains(&n.id) || (n.id.starts_with('s') || n.id.starts_with('r')) && n.kind != "tryout" && n.id[1..].parse::<u32>().is_ok()));
     let others = super::ladder::clans_for(c, "main");
-    let name = super::ladder::league_name("main");
+    let name = super::ladder::league_name_in(c, "main");
     let rival = others.first().cloned().unwrap_or_default();
     let game = c.game.clone();
     super::season::start_with(c, others, &name, "main", &rival, &|m| super::map_for(&game, m));
@@ -1125,7 +1126,7 @@ pub struct MakeReq {
 
 /// A friend makes their player (once; afterwards only the look and position change, within limits)
 pub fn make_player(c: &mut Career, m: &Mate, r: &MakeReq) -> Result<String, String> {
-    let f = super::rosters::PlayerFile { format: "lsplayer".into(), version: 1, name: r.name.clone(), country: r.country.clone(), age: r.age, pos: r.pos.clone(), gun: r.gun.clone(), traits: String::new(), bio: plain(&r.bio, 240), pitch: 100, stats: r.stats.clone(), gender: r.gender.clone(), arch: String::new(), voice: String::new() };
+    let f = super::rosters::PlayerFile { format: "lsplayer".into(), version: 1, name: r.name.clone(), country: r.country.clone(), age: r.age, pos: r.pos.clone(), gun: r.gun.clone(), traits: String::new(), bio: plain(&r.bio, 240), pitch: 100, stats: r.stats.clone(), gender: r.gender.clone(), arch: String::new(), voice: String::new(), ..Default::default() };
     let me = c.clan.id.clone();
     if let Some(pid) = player_of(c, &m.id).map(|p| p.id.clone()) {
         // the look and position: name, country, age, position, gun, bio (the points stay)

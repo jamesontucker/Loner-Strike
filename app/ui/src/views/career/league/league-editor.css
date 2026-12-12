@@ -1,0 +1,78 @@
+/* The league editor (league/LeagueEditor.tsx; mockup season-mockup/league-editor): the rooms look
+   (rooms.css: panels, sunken fields, the stencil headings). */
+.lge { --deep: #262b20; display: grid; grid-template-columns: minmax(300px, .9fr) minmax(0, 1.6fr); gap: 14px; align-items: start; }
+.lge h2, .lge h3, .lge p, .lge ul { margin: 0; padding: 0; }
+.lge ul { list-style: none; }
+.lge-l, .lge-r { display: grid; gap: 14px; min-width: 0; }
+.lge-box h2 { font: 800 24px/1 var(--rooms-head); letter-spacing: .02em; margin-bottom: 10px; overflow-wrap: anywhere; }
+.lge-box h3 { font: 700 16px var(--text); margin: 14px 0 6px; }
+.lge-box > .rooms-lab { margin: 12px 0 4px; }
+.lge-box > p { margin-top: 6px; }
+.lge-f { display: block; min-width: 0; }
+.lge-f .rooms-lab { font-size: 13px; font-weight: 600; color: var(--bone-dim); margin-bottom: 3px; }
+.lge input:not([type="range"]), .lge select { font: 600 15px var(--text); color: var(--bone); background: var(--deep); border: 0; border-radius: 0; box-shadow: var(--sunken); padding: 7px 9px; width: 100%; min-width: 0; }
+.lge input[type="range"] { accent-color: var(--signal); min-width: 0; }
+.lge-row2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; margin-top: 6px; }
+.lge-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.lge-chips { display: flex; flex-wrap: wrap; gap: 4px; max-height: 190px; overflow: auto; padding: 2px; }
+.lge-chip { font: 600 13px var(--text); color: var(--bone); background: var(--panel-2, #4e5b45); border: 0; box-shadow: var(--raised); padding: 4px 8px; cursor: pointer; }
+.lge-chip[aria-pressed="true"] { background: var(--deep); color: var(--signal); box-shadow: var(--sunken); }
+.lge-chip.nonav { opacity: .75; font-style: italic; }
+.lge-chip.missing { color: var(--bad2, #f2b09a); }
+.lge-tier { background: var(--side, #353c2f); box-shadow: var(--sunken); margin-top: 8px; padding: 8px; }
+.lge-tier header { display: flex; gap: 8px; align-items: center; }
+.lge-tier header input { flex: 1; font-weight: 700; }
+.lge-tier.loose header { justify-content: space-between; }
+.lge-n { font-size: 13px; color: var(--bone-dim); white-space: nowrap; }
+.lge-list { display: grid; gap: 3px; margin-top: 6px; max-height: 340px; overflow: auto; }
+.lge-cl { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: 600 15px var(--text); color: var(--bone); background: var(--panel); border: 0; box-shadow: var(--raised); padding: 5px 7px; cursor: pointer; }
+.lge-cl:hover { background: var(--panel-2, #4e5b45); }
+.lge-cl[aria-current="true"] { outline: 2px solid var(--signal); outline-offset: -2px; }
+.lge-cl.you { background: var(--deep); }
+.lge-cl b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lge-cl em { font-style: normal; font-weight: 500; color: var(--signal); }
+.lge-s { font-size: 13px; color: var(--bone-dim); white-space: nowrap; }
+.lge-add { margin-top: 6px; display: inline-block; }
+.lge-start { margin-top: 12px; max-width: 260px; }
+.lge-head { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; }
+.lge-crest { display: grid; justify-items: center; gap: 4px; }
+.lge-str { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.lge-str .rooms-lab { font-size: 13px; color: var(--bone-dim); }
+.lge-str input { flex: 1 1 140px; }
+.lge-str b { font: 800 26px/1 var(--rooms-head); color: var(--signal); min-width: 2ch; }
+.lge-remove { margin-top: 8px; display: inline-block; color: var(--bad2, #f2b09a); }
+.lge-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lge-tbl th { text-align: left; font-size: 12px; color: var(--bone-dim); font-weight: 600; border-bottom: 1px solid var(--line); padding: 4px; }
+.lge-tbl td { padding: 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.lge-tbl tr[aria-current="true"] td { background: var(--deep); }
+.lge-tbl tr.bench td { opacity: .85; }
+.lge-bar { display: inline-block; vertical-align: middle; width: 64px; height: 6px; background: var(--deep); box-shadow: var(--sunken); }
+.lge-bar i { display: block; height: 100%; background: var(--signal); }
+.lge-acts { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.lge-pl { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; margin-top: 10px; background: var(--side, #353c2f); box-shadow: var(--sunken); padding: 12px; }
+.lge-sk { display: grid; grid-template-columns: 86px minmax(0, 1fr) 30px; gap: 8px; align-items: center; font-size: 14px; margin: 3px 0; }
+.lge-sk b { text-align: right; font-variant-numeric: tabular-nums; }
+.lge-foot { display: grid; gap: 6px; }
+.lge-io { display: flex; gap: 6px; flex-wrap: wrap; }
+.lge-io .btn { border-radius: 0; }
+@media (max-width: 1300px) {
+  .lge-pl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 980px) {
+  .lge { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .lge-row3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lge-head { grid-template-columns: minmax(0, 1fr); }
+  .lge-tbl th:nth-child(2), .lge-tbl td:nth-child(2), .lge-tbl th:nth-child(5), .lge-tbl td:nth-child(5) { display: none; }
+}
+/* the League tab's box (CareerLeague.tsx OwnLeague) and the new-career pick (LeaguePick.tsx) */
+.lgo header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.lgo header b { font: 800 20px/1 var(--rooms-head); letter-spacing: .02em; }
+.lgo p { margin: 0 0 8px; }
+.lgo .btn { border-radius: 0; }
+.lgp { margin-top: 14px; display: grid; gap: 8px; }
+.lgp h3 { font: 700 16px var(--text); }
+.lgp-sum { background: var(--deep, #262b20); box-shadow: var(--sunken); padding: 10px 12px; display: grid; gap: 6px; }
+.lgp-sum .btn { border-radius: 0; }
+.lge-page { padding-bottom: 24px; }

@@ -22,6 +22,8 @@ import { ShareButton } from "../../share/ShareButton";
 import { card } from "../../share/cards";
 import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
+import { divName } from "./league/names";
+import { CareerLeagueEditor, OwnLeague } from "./league/CareerLeague";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -172,7 +174,7 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
         {FLAGS.share && <SeasonShare view={view} />}
         {canGo && (
           <>
-            <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder!.next!)}`, { division: t(`ladder.divisions.${view.ladder!.next}`) })}</p>
+            <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder!.next!)}`, { division: divName(t, c, view.ladder!.next!) })}</p>
             <BusyButton className="lg-go" busy={busy(`career:next:${c.id}`)} label={t("ladder.start")} busyLabel={t("ladder.starting")} onClick={nextSeason} />
           </>
         )}
@@ -192,7 +194,7 @@ function SeasonShare({ view }: { view: View }) {
   const record = row ? `${row.won}-${row.lost}` : "";
   const diff = row ? row.rounds_for - row.rounds_against : 0;
   const season = `${t(`seasons.${String(c.season).toLowerCase()}`)} ${c.year}`;
-  const division = t(`ladder.divisions.${s.division || "open"}`);
+  const division = divName(t, c, s.division);
   // the nights of this season: the best win and the top fragger
   const done = c.nights.filter((n) => n.state === "done" && n.result && n.kind !== "tryout");
   const best = [...done].filter((n) => n.result!.score[0] > n.result!.score[1]).sort((a, b) => b.result!.score[0] - b.result!.score[1] - (a.result!.score[0] - a.result!.score[1]))[0];
@@ -344,6 +346,9 @@ export function League({ view, setView, openTab }: TabProps) {
   const s = c.league;
   const home = CONTINENT[c.clan.region] ?? "na";
   const [sel, setSel] = useState(home);
+  // (a Custom world's league editor, between seasons: custom.rs)
+  const [editing, setEditing] = useState(false);
+  if (editing) return <CareerLeagueEditor view={view} setView={setView} close={() => setEditing(false)} />;
   if (!s) return <p className="panel muted">{t("league.none")}</p>;
   const nm = names(c);
   const weeks = [...new Set(s.fixtures.map((f) => `${f.stage}:${f.week}`))];
@@ -375,6 +380,7 @@ export function League({ view, setView, openTab }: TabProps) {
         <Road view={view} nm={nm} />
       </div>
       {view.worlds && (view.worlds.qualified || (view.worlds.lan && !view.worlds.lan.w.stayed)) && <WorldFinals view={view} setView={setView} name={nm.name} tag={nm.tag} />}
+      {c.customWorld && <OwnLeague view={view} open={() => setEditing(true)} />}
       <div className="lg-two">
         <section className="lg-box lg-mapbox">
           <div className="lg-world-wrap">

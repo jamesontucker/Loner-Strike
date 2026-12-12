@@ -8,12 +8,13 @@ import "./league-more.css";
 import { ClanLink, hash, Linked, newsText, num, posterClan, posterName, threadKind, threadTitle, whenText } from "./leagueKit";
 import { openMore } from "./pages";
 import type { ForumThread, NewsItem } from "./types-league";
+import { divName } from "../league/names";
 
 /** the forum's division line: "Open Division" */
 export function useDivision(view: TabProps["view"]) {
   const { t } = useT("career");
   const div = view.career.league?.division || "open";
-  return t("moreLeague.forum.division", { division: t(`ladder.divisions.${div}`) });
+  return t("moreLeague.forum.division", { division: divName(t, view.career, div) });
 }
 
 export default function Forum({ view, openTab }: TabProps) {

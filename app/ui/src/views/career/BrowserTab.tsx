@@ -19,6 +19,7 @@ import Hltv from "./more/Hltv";
 import Claim from "./more/Claim";
 import { slugOf } from "./more/siteKit";
 import { moreArg } from "./more/pages";
+import { divName } from "./league/names";
 import "./browser.css";
 
 /** the pages that live inside the Browser (m-news: fragwire.net, Forum's news half) */
@@ -64,7 +65,7 @@ export default function BrowserTab({ view, setView, openTab, renderPage }: TabPr
   const c = view.career;
   const slug = slugOf(c.clan.name);
   const league = slugOf(c.league?.name || "dialtone league");
-  const division = t(`ladder.divisions.${c.league?.division || "open"}`);
+  const division = divName(t, c, c.league?.division);
   const rivalId = e.page === "m-rivalsite" ? defaultRival(view) : "";
   const go = (to: Entry) => h.push(to);
   const next = c.nights.find((n) => n.state === "next");

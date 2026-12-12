@@ -84,8 +84,8 @@ pub fn round_robin_weeks(clans: usize) -> u32 {
 /// The league weeks of the season running now (its round robin and the positional week), else
 /// of the next one by the setting
 pub fn season_weeks(c: &Career) -> u32 {
-    match c.league.as_ref().filter(|s| s.clans.len() >= 4) {
-        Some(s) => round_robin_weeks(s.clans.len()) + 1,
+    match c.league.as_ref().filter(|s| s.clans.len() >= 3) {
+        Some(s) => super::season::rr(s) + 1,
         None => weeks_for(short(c)),
     }
 }

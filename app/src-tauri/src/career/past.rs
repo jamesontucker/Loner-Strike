@@ -128,7 +128,8 @@ fn turn_year(c: &mut Career, year: u32) -> Vec<(String, String, String)> {
 /// The world's past before the career's start (once, at the start; after the world code is set,
 /// before the Rival skill shift)
 pub fn write(c: &mut Career) {
-    if c.extra.get("past").is_some() {
+    // (a custom league starts with no past: its people as the player made them, custom.rs)
+    if c.extra.get("past").is_some() || super::custom::on(c) {
         return;
     }
     let start = super::length::start_year(c);

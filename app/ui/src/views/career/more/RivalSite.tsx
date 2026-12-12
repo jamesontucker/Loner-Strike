@@ -16,6 +16,7 @@ import { Portrait } from "../models";
 import type { RivalSite as RivalSiteData } from "./types-site";
 import "./site.css";
 import { TitlesBlock } from "../pastKit";
+import { divName } from "../league/names";
 
 const MOTTOS = 6;
 
@@ -140,7 +141,7 @@ export default function RivalSite({ view, openTab }: TabProps) {
   const rv = view.more.rivalry;
   const heat = r?.friendly ? "friendly" : (r?.heat ?? 0) >= rv.grudgeAt ? "hot" : (r?.heat ?? 0) >= rv.activeAt ? "warm" : "cold";
   const motto = t(`moreSite.rival.motto.${hash(id) % MOTTOS}`);
-  const div = t(`ladder.divisions.${c.league?.division || "open"}`);
+  const div = divName(t, c, c.league?.division);
   const designer = [...theirs].sort((a, b) => b.stats.aggression - a.stats.aggression)[0]?.name ?? clan.tag;
   const visits = 300 + (hash(`v${id}`) % 9000) + rec.w * 137 + (rs.rivalry ?? 0) * 40;
   const today = weekDate(c.season, c.year, c.week, view.clock, 6);

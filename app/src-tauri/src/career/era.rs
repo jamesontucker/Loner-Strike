@@ -58,6 +58,11 @@ pub fn pool(year: u32) -> &'static [&'static str] {
     }
 }
 
+/// The season's maps for a career: a custom league's own pool (custom.rs), else the year's
+pub fn pool_of(c: &Career) -> Vec<String> {
+    super::custom::maps(c).unwrap_or_else(|| pool(c.year).iter().map(|m| m.to_string()).collect())
+}
+
 /// The maps that came in and went out at the turn into `year`
 pub fn pool_change(year: u32) -> (Vec<&'static str>, Vec<&'static str>) {
     let (old, new) = (pool(year.saturating_sub(1)), pool(year));
@@ -117,7 +122,7 @@ pub fn new_year(c: &mut Career) -> Vec<String> {
         super::tryouts::reopen(c);
     }
     // the news: the rules and the maps
-    let (came, went) = pool_change(year);
+    let (came, went) = if super::custom::maps(c).is_some() { (vec![], vec![]) } else { pool_change(year) };
     let mut items = Vec::new();
     if year == 2005 && !came.is_empty() {
         items.push(("news.mapsChanged", json!({"came": came.join(", "), "went": went.join(", "), "year": year})));

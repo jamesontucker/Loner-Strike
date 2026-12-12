@@ -148,7 +148,7 @@ function LeagueLine({ s, long }: { s: Summary; long?: boolean }) {
   const k = s.card;
   const when = t("header.when", { season: t(`seasons.${s.season || "spring"}`), year: s.year, week: s.week });
   if (!k?.league) return <>{t("rooms.careers.noLeague", { game: gameName(s.game, t), when })}</>;
-  const vars = { game: gameName(s.game, t), league: k.league.name, region: t(`regions.${k.region || "us"}`), division: t(`ladder.divisions.${k.league.division}`), when };
+  const vars = { game: gameName(s.game, t), league: k.league.name, region: t(`regions.${k.region || "us"}`), division: k.league.divisionName || t(`ladder.divisions.${k.league.division}`), when };
   if (!long) return <>{t("rooms.careers.leagueLineShort", vars)}{k.takeover ? `. ${t("rooms.careers.tookOver")}` : ""}</>;
   return <Trans t={t} k="rooms.careers.leagueLine" vars={vars} components={{ 0: <Term k="open" /> }} />;
 }

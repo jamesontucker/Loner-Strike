@@ -60,6 +60,7 @@ pub mod consequences;
 pub mod coop;
 pub mod crash;
 pub mod curve;
+pub mod custom;
 pub mod era;
 pub mod friends;
 pub mod ladder;
@@ -269,6 +270,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
     let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
     out["feel"] = feel_v;
+    // (a league of your own: whether it can be changed now, custom.rs)
+    out["leagueEdit"] = json!(custom::editable(c).is_ok());
     out
 }
 
@@ -284,7 +287,11 @@ fn summary(c: &Career) -> Value {
 /// up next, the Locker room's waiting answers, your role, the world code, the recordings on disk,
 /// the warnings, and the season it started in
 fn card(c: &Career, recs: &std::path::Path) -> Value {
-    let league = c.league.as_ref().map(|s| json!({"name": s.name, "division": if s.division.is_empty() { "open" } else { s.division.as_str() }}));
+    let league = c.league.as_ref().map(|s| {
+        let div = if s.division.is_empty() { "open" } else { s.division.as_str() };
+        // (a league of your own names its tiers: custom.rs)
+        json!({"name": s.name, "division": div, "divisionName": custom::tier_label(c, div)})
+    });
     let (place, clans) = c.league.as_ref().map(|s| {
         let t = league::standings(&s.clans, &s.fixtures);
         (t.iter().position(|r| r.clan == c.clan.id).map(|i| i + 1), t.len())
@@ -1274,6 +1281,112 @@ async fn api_world(State(st): State<Shared>) -> Reply {
     ok(json!({"clans": takeover::options(&fresh), "length": length::choices()}))
 }
 
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct TemplateQuery {
+    /// "dialtone" (the pre-made world's four tiers) or "small" (one tier of made-up clans)
+    kind: String,
+}
+
+/// A league to start the editor from (custom.rs): invented clans and people only
+async fn api_league_template(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<TemplateQuery>) -> Reply {
+    let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
+    blocking(move || {
+        let seed = format!("lt-{}", now() / 60);
+        let f = if q.kind == "small" { custom::template_small(&seed) } else { custom::template_dialtone(&seed, &game) };
+        let options = custom::options(&f);
+        ok(json!({"league": f, "choices": custom::choices(), "options": options}))
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct LeagueCheckReq {
+    /// the .lsleague file's text, or the editor's object
+    league: Value,
+    /// clans of fewer than five filled up to five at their strength
+    fill: bool,
+    /// a clan's players moved to its strength: the clan's key and the strength
+    strength: Option<(String, u8)>,
+}
+
+/// A league file checked (custom.rs check): the file made fair, notes on what was fixed, the clans
+/// a new career could take over; refused with why. Nothing is saved.
+async fn api_league_check(Json(req): Json<LeagueCheckReq>) -> Reply {
+    blocking(move || {
+        let f = match custom::from_request(&req.league).and_then(|f| custom::check(&f)) {
+            Ok((f, notes)) => (f, notes),
+            Err(e) => return err(e),
+        };
+        let (mut f, notes) = f;
+        if let Some((key, s)) = &req.strength {
+            if let Some(e) = f.clans.iter_mut().chain(f.sparring.iter_mut()).find(|e| &e.key == key) {
+                custom::set_strength(e, *s);
+            }
+        }
+        if req.fill {
+            custom::fill(&mut f, &format!("lf-{}", now() / 60));
+        }
+        let options = custom::options(&f);
+        ok(json!({"league": f, "notes": notes, "options": options}))
+    })
+    .await
+}
+
+/// A career's league as a file (custom.rs export): to share, or to change between seasons
+async fn api_league_file(UrlPath(id): UrlPath<String>) -> Reply {
+    blocking(move || {
+        let c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let editable = custom::editable(&c);
+        ok(json!({"league": custom::export(&c), "custom": custom::on(&c), "editable": editable.is_ok(), "why": editable.err(), "myKey": custom::my_key(&c), "choices": custom::choices()}))
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct LeagueEditReq {
+    /// the league as the editor left it (custom.rs LeagueFile), or a file's text
+    league: Value,
+}
+
+/// The league changed between seasons (custom.rs apply_edit; a Custom world only)
+async fn api_league_edit(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<LeagueEditReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let f = match custom::from_request(&req.league) {
+            Ok(f) => f,
+            Err(e) => return err(e),
+        };
+        let g = c.game.clone();
+        let notes = match custom::apply_edit(&mut c, &f, &|m| map_for(&g, m)) {
+            Ok(n) => n,
+            Err(e) => return err(e),
+        };
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "name": custom::tier_name(&c, "open"), "tiers": custom::tiers(&c).len(), "clans": custom::tiers(&c).iter().map(|t| t.1.len()).sum::<usize>()}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["notes"] = json!(notes);
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 async fn api_list() -> Reply {
     let list = blocking(|| save::list_in(&save::root())).await;
     ok(json!({"careers": list.iter().map(summary).collect::<Vec<_>>()}))
@@ -1309,6 +1422,10 @@ struct NewReq {
     /// a Custom world (budget.rs): no limits, marked Custom, out of the Hall of Fame, never Hardcore
     #[serde(default)]
     custom_world: bool,
+    /// a league of your own (custom.rs; a Custom world only): the .lsleague file's text or the
+    /// editor's object. With kind "takeover", `clan` is one of its clans' keys.
+    #[serde(default)]
+    league: Value,
     /// the Living world preset to start with (events.rs; empty: Standard, shown as Lively)
     #[serde(default)]
     world: String,
@@ -1357,6 +1474,21 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
     if let Err(e) = length::set(&mut Career::default(), start.year, if req.length.is_empty() { "normal" } else { &req.length }) {
         return err(e);
     }
+    // (a league of your own: checked before anything's made; never with the pre-made story clan)
+    let league = if req.league.is_null() {
+        None
+    } else {
+        if !req.custom_world {
+            return err(crate::i18n::Msg::new("career.league.customOnly", "A league of your own is for a Custom world career.").en());
+        }
+        if !matches!(req.kind.as_str(), "own" | "roster" | "takeover") {
+            return err(crate::i18n::Msg::new("career.league.pickClan", "With a league of your own, build your clan, bring a roster or take over one of its clans.").en());
+        }
+        match custom::from_request(&req.league).and_then(|f| custom::check(&f)) {
+            Ok((f, _)) => Some(f),
+            Err(e) => return err(e),
+        }
+    };
     let own = if req.kind == "own" {
         match tryouts::own_clan(&req.name, &req.tag, &req.style, &req.region, &req.colors) {
             Ok(c) => Some((c, vec![])),
@@ -1389,7 +1521,7 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             None => new_career_with(&id, &game, now(), &start),
         };
         let mut c = c;
-        if req.kind == "takeover" {
+        if req.kind == "takeover" && league.is_none() {
             let g2 = game.clone();
             if let Err(e) = takeover::take_over(&mut c, &req.clan, &|m| map_for(&g2, m)) {
                 return err(e);
@@ -1399,6 +1531,13 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         c.consequences = level.clone();
         if req.custom_world {
             c.extra.insert("customWorld".into(), json!(true));
+        }
+        if let Some(f) = &league {
+            let g2 = game.clone();
+            let take = (req.kind == "takeover").then_some(req.clan.as_str());
+            if let Err(e) = custom::apply_new(&mut c, f, take, &|m| map_for(&g2, m)) {
+                return err(e);
+            }
         }
         if !req.world.is_empty() {
             if let Err(e) = events::set_world(&mut c, &req.world, &serde_json::Map::new()) {
@@ -2990,7 +3129,9 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     }
     c.played = now();
     if n.kind == "match" {
-        c.week += 1;
+        // (the week after this one; a bye week before it is skipped: custom.rs's odd counts)
+        let w = n.id.strip_prefix('w').and_then(|x| x.parse::<u32>().ok()).unwrap_or(0);
+        c.week = (c.week + 1).max(w + 1);
     }
     let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
     let changes = people::after_night(c, &n.kind, &o, &asked);
@@ -3232,7 +3373,10 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/trail", get(api_trail))
         .route("/api/career/:id/scrapbook/:name", get(api_scrapbook_file))
         .route("/api/career", get(api_list))
-        .route("/api/career/new", post(api_new))
+        .route("/api/career/new", post(api_new).layer(axum::extract::DefaultBodyLimit::max(4 << 20)))
+        .route("/api/career/league-template", get(api_league_template))
+        .route("/api/career/league-check", post(api_league_check).layer(axum::extract::DefaultBodyLimit::max(4 << 20)))
+        .route("/api/career/:id/league-file", get(api_league_file).post(api_league_edit).layer(axum::extract::DefaultBodyLimit::max(4 << 20)))
         .route("/api/career/world", get(api_world))
         .route("/api/career/hall", get(api_hall))
         .route("/api/career/:id", get(api_get))
