@@ -5622,6 +5622,29 @@ enum { C_BUILDER, C_HEALER, C_ELECTRIC, C_SCIENTIST, C_HUNTER, C_SHOOTER, C_BULL
 // don't go out after the zombies), the medic in the middle, the rest behind the other openings
 // (held ones and gaps first); while zombies are in, the rest fall back away from them. A class
 // for the job
+// A spot in base k (slot g_S) a step inside its hard door: moved straight back from the door, out of a
+// knife's reach through the slot over the sill (96-128 in, or as far as the base goes)
+hd_clear(k, Float:spot[3])
+{
+	new o = g_DoorOp[g_S], ax = g_OpAxis[k][o]
+	new Float:along = ax == 0 ? spot[0] : spot[1]
+	new Float:across = (ax == 0 ? spot[1] : spot[0]) - g_OpLine[k][o]
+	across *= float(g_OpIn[k][o])
+	if (across >= 72.0 || floatabs(along - door_mid()) > 64.0)
+		return
+	new Float:p[3]
+	for (new Float:a = random_float(96.0, 128.0); a >= 48.0; a -= 16.0)
+	{
+		op_point(o, along, a, p)
+		if (base_has(k, p))
+		{
+			spot[0] = p[0]
+			spot[1] = p[1]
+			return
+		}
+	}
+}
+
 public task_defend(id)
 {
 	if (!human_bot(id) || !g_ActN || !g_Brain)
@@ -5712,6 +5735,10 @@ public task_defend(id)
 		radius = 24.0
 		infl = 0
 	}
+	// (nobody within a knife's reach of a hard door's slot, not only its holders: on castle zombies outside
+	// knifed builders whose firing spot was a step inside the door)
+	if (g_DoorOp[g_S] >= 0 && hd_built(g_S))
+		hd_clear(k, spot)
 	vec_copy(spot, g_Post[id])
 	// (into a plot by its door: walked there first, the brain takes over inside)
 	if (walk_in_time(id) && !in_base(id))
