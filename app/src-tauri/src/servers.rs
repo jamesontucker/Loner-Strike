@@ -1697,6 +1697,30 @@ fn plan_sync(mode: Send, saved: Option<&Manifest>, now: &Manifest) -> (std::coll
 
 /// Writes the record of what was uploaded, unless it's what's there already (most
 /// rounds nothing changed). Whether it wrote.
+/// An update put back on a Linux server's machine and in the copy here (setup_api put_in): what
+/// it changed leaves the upload record, so the next sync checks each of those again and the machine
+/// ends up as this copy, whatever of it went up before the update stopped. `paths` are relative to
+/// the server's folder (the game's own are in the record).
+pub fn forget_uploaded(e: &Entry, paths: &[String]) {
+    forget_in(&manifest_path(e), &e.game, paths);
+}
+
+fn forget_in(mp: &Path, game: &str, paths: &[String]) {
+    let Some(mut m) = std::fs::read_to_string(mp).ok().and_then(|t| serde_json::from_str::<Manifest>(&t).ok()) else { return };
+    let prefix = format!("{game}/");
+    let before = m.len();
+    for p in paths {
+        if let Some(rel) = p.strip_prefix(&prefix) {
+            // (a folder: everything in it)
+            let folder = format!("{rel}/");
+            m.retain(|k, _| k != rel && !k.starts_with(&folder));
+        }
+    }
+    if m.len() != before {
+        let _ = sys::write_atomic(mp, serde_json::to_string(&m).unwrap_or_default().as_bytes());
+    }
+}
+
 fn save_manifest(path: &Path, saved: Option<&Manifest>, now: &Manifest) -> bool {
     if saved == Some(now) {
         return false;
@@ -5265,6 +5289,21 @@ mod restart_tests {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// 2.0: an update put back on a Linux server's machine leaves the upload record for what it
+    /// changed (files and folders), so the next sync checks those again; the rest stays
+    #[test]
+    fn a_put_back_update_leaves_the_upload_record() {
+        let d = std::env::temp_dir().join(format!("ls-forget-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&d);
+        let mp = d.join(".uploaded.json");
+        let m: Manifest = [("motd.txt", (1, 1)), ("addons/a/x.amxx", (2, 2)), ("addons/b.ini", (3, 3)), ("maps/de_x.bsp", (4, 4)), ("addonsx/y", (5, 5))].iter().map(|(k, v)| (k.to_string(), *v)).collect();
+        std::fs::write(&mp, serde_json::to_string(&m).unwrap()).unwrap();
+        forget_in(&mp, "cstrike", &["cstrike/motd.txt".into(), "cstrike/addons".into(), "swds.dll".into(), "czero/maps/de_x.bsp".into()]);
+        let left: Manifest = serde_json::from_str(&std::fs::read_to_string(&mp).unwrap()).unwrap();
+        assert_eq!(left.keys().collect::<Vec<_>>(), ["addonsx/y", "maps/de_x.bsp"]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     /// P5 (QA4-F F7): a whole fake server download (the files base_problem checks, 1000 in valve, 3 maps).
     fn fake_base(dir: &Path, game: &str) {

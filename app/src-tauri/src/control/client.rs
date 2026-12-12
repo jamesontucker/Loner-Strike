@@ -149,10 +149,14 @@ fn client(fingerprint: &str) -> Result<reqwest::blocking::Client, String> {
         .dangerous()
         .with_custom_certificate_verifier(Arc::new(Pinned { fingerprint: fingerprint.to_string(), provider }))
         .with_no_client_auth();
+    // (never a redirect: the owner's or co-op host's app is the only end this may reach, and a
+    // redirect would leave the pinned certificate behind for any address, this computer's own
+    // app included, with the request's method and body: 2.0 security review)
     let c = reqwest::blocking::Client::builder()
         .tls_backend_preconfigured(config)
         .connect_timeout(Duration::from_secs(6))
         .timeout(Duration::from_secs(60))
+        .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(|e| e.to_string())?;
     CLIENTS.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(fingerprint.to_string(), c.clone());
@@ -166,7 +170,7 @@ fn tunnel_client() -> Result<reqwest::blocking::Client, String> {
     }
     // (the same TLS setup as the app's other HTTPS client)
     crate::sys::http();
-    let c = reqwest::blocking::Client::builder().connect_timeout(Duration::from_secs(6)).timeout(Duration::from_secs(60)).build().map_err(|e| e.to_string())?;
+    let c = reqwest::blocking::Client::builder().connect_timeout(Duration::from_secs(6)).timeout(Duration::from_secs(60)).redirect(reqwest::redirect::Policy::none()).build().map_err(|e| e.to_string())?;
     Ok(C.get_or_init(|| c).clone())
 }
 
@@ -417,6 +421,35 @@ pub fn list() -> Vec<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// 2.0 security review: an owner's or co-op host's app that answers with a redirect can't send
+    /// this app's request (its method and body) anywhere else, this computer's own app included
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_hosts_redirect_is_never_followed() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static HITS: AtomicUsize = AtomicUsize::new(0);
+        let victim = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let vport = victim.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            let app = axum::Router::new().fallback(|| async {
+                HITS.fetch_add(1, Ordering::SeqCst);
+                "hit"
+            });
+            axum::serve(victim, app).await.ok();
+        });
+        let evil = axum::Router::new().fallback(move || async move { axum::response::Redirect::temporary(&format!("http://127.0.0.1:{vport}/api/cmd")) });
+        let port = crate::control::test_serve_router(evil).await.unwrap();
+        let fp = crate::control::tls::fingerprint().unwrap();
+        let status = tokio::task::spawn_blocking(move || {
+            let (base, c) = endpoint("127.0.0.1", port, &fp).unwrap();
+            c.post(format!("{base}/api/coop/friend/say")).json(&serde_json::json!({"text": "hi"})).send().map(|r| r.status().as_u16())
+        })
+        .await
+        .unwrap();
+        assert_eq!(status.ok(), Some(307));
+        tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+        assert_eq!(HITS.load(Ordering::SeqCst), 0, "the redirect was followed");
+    }
 
     #[test]
     fn addresses() {

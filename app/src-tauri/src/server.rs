@@ -69,12 +69,61 @@ impl AppState {
     }
 }
 
+/// The app window's key for this run (2.0 security review). The Host check stops web pages, but any
+/// program on this computer, another account's included, can reach 127.0.0.1. The window opens
+/// SIGNIN with the key, which keeps it as a cookie (HttpOnly, SameSite=Strict, as the phone's), and
+/// every /api/ request on this listener needs it, but for the game's own (POST /api/botchat/reply,
+/// JSON only) and the app's own requests made in-process (MCP: InProcess). Not set (tests, or the
+/// window on a dev server, LONER_UI_URL): not asked.
+static LOCAL_KEY: OnceLock<String> = OnceLock::new();
+
+/// Where the window starts: `SIGNIN?k=<key>` keeps the key and goes on to the app's page
+pub const SIGNIN: &str = "/ls-signin";
+const LOCAL_COOKIE: &str = "ls_local";
+
+pub fn set_local_key(key: String) {
+    let _ = LOCAL_KEY.set(key);
+}
+
+/// Set on a request the app makes to its own routes in-process (never by anything from outside)
+#[derive(Clone, Copy)]
+pub struct InProcess;
+
+fn same_secret(a: &str, b: &str) -> bool {
+    a.len() == b.len() && a.bytes().zip(b.bytes()).fold(0u8, |d, (x, y)| d | (x ^ y)) == 0
+}
+
+/// Whether a request on the local listener may go on, by the run's key (None: it may)
+fn local_key_refusal(req: &Request, key: &str) -> Option<Response> {
+    let path = req.uri().path();
+    if path == SIGNIN {
+        let given = req.uri().query().unwrap_or("").split('&').find_map(|p| p.strip_prefix("k=")).unwrap_or("");
+        if !same_secret(given, key) {
+            return Some((StatusCode::FORBIDDEN, "forbidden").into_response());
+        }
+        let cookie = format!("{LOCAL_COOKIE}={key}; Path=/; HttpOnly; SameSite=Strict");
+        return Some((StatusCode::SEE_OTHER, [(header::LOCATION, "/".to_string()), (header::SET_COOKIE, cookie), (header::CACHE_CONTROL, "no-store".to_string())]).into_response());
+    }
+    let needs = path.starts_with("/api/") && !(path == "/api/botchat/reply" && req.method() == axum::http::Method::POST);
+    if !needs || req.extensions().get::<InProcess>().is_some() {
+        return None;
+    }
+    let has = req.headers().get_all(header::COOKIE).iter().filter_map(|c| c.to_str().ok()).flat_map(|c| c.split(';')).filter_map(|p| p.trim().strip_prefix(LOCAL_COOKIE).and_then(|r| r.strip_prefix('='))).any(|v| same_secret(v, key));
+    (!has).then(|| (StatusCode::FORBIDDEN, axum::Json(serde_json::json!({"error": "forbidden"}))).into_response())
+}
+
 /// The app window's listener (127.0.0.1): only requests addressed to our own local
-/// host names get in (a web page can point its own domain at 127.0.0.1).
+/// host names get in (a web page can point its own domain at 127.0.0.1), and with this run's
+/// key (LOCAL_KEY).
 async fn guard_local(State(st): State<Shared>, mut req: Request, next: Next) -> Response {
     let host = host_of(&req);
     if !st.hosts.read().unwrap().contains(&host) {
         return (StatusCode::FORBIDDEN, "forbidden").into_response();
+    }
+    if let Some(key) = LOCAL_KEY.get().filter(|k| !k.is_empty()) {
+        if let Some(no) = local_key_refusal(&req, key) {
+            return no;
+        }
     }
     // handlers shared with the phone listener can tell the app window apart
     req.extensions_mut().insert(OnComputer);
@@ -183,6 +232,11 @@ async fn with_target(req: Request, next: Next) -> Response {
             if !crate::control::client::about_the_server(p) {
                 return next.run(req).await;
             }
+            // (a change goes to the owner's app as yours only from the app's own pages: a web page
+            // can send a plain POST here, but never the X-Panel header, 2.0 security review)
+            if req.method() != axum::http::Method::GET && !crate::panel_api::from_panel(req.headers()) {
+                return (StatusCode::FORBIDDEN, axum::Json(serde_json::json!({"error": "forbidden"}))).into_response();
+            }
             let (parts, body) = req.into_parts();
             let pq = parts.uri.path_and_query().map(|x| x.as_str().to_string()).unwrap_or_default();
             return crate::control::client::forward(id, parts.method, pq, parts.headers, body).await;
@@ -245,6 +299,15 @@ async fn with_target(req: Request, next: Next) -> Response {
 /// Text files go gzipped to a browser that takes it (a phone on Wi-Fi gets the bundle
 /// at a fraction of its size).
 async fn ui(uri: Uri, headers: axum::http::HeaderMap) -> Response {
+    let mut res = ui_file(uri, headers).await;
+    // (the app's page is never shown inside another page: a web page can't put it in a frame and
+    // have the person click its buttons, 2.0 security review)
+    res.headers_mut().insert(header::X_FRAME_OPTIONS, axum::http::HeaderValue::from_static("DENY"));
+    res.headers_mut().insert(header::CONTENT_SECURITY_POLICY, axum::http::HeaderValue::from_static("frame-ancestors 'none'; object-src 'none'; base-uri 'self'"));
+    res
+}
+
+async fn ui_file(uri: Uri, headers: axum::http::HeaderMap) -> Response {
     let path = uri.path().trim_start_matches('/');
     let file = if path.is_empty() { "index.html" } else { path };
     let (file, f) = match Ui::get(file) {
@@ -269,11 +332,13 @@ async fn ui(uri: Uri, headers: axum::http::HeaderMap) -> Response {
         .is_some_and(|v| v.split(',').any(|e| e.split(';').next().unwrap_or("").trim().eq_ignore_ascii_case("gzip")));
     let vary = (header::VARY, "accept-encoding".to_string());
     if gzip_ok && compressible(&mime) {
-        if let Some(gz) = gzipped(file, &f.data) {
-            return ([(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, cache.to_string()), (header::CONTENT_ENCODING, "gzip".to_string()), vary], gz).into_response();
+        match gzipped(file, &f.data) {
+            Some(gz) => ([(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, cache.to_string()), (header::CONTENT_ENCODING, "gzip".to_string()), vary], gz).into_response(),
+            None => ([(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, cache.to_string()), vary], f.data).into_response(),
         }
+    } else {
+        ([(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, cache.to_string()), vary], f.data).into_response()
     }
-    ([(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, cache.to_string()), vary], f.data).into_response()
 }
 
 /// Text worth compressing (pictures and fonts already are).
@@ -457,6 +522,75 @@ mod tests {
 
     fn get(host: &str, uri: &str) -> Request {
         Request::builder().uri(uri).header("host", host).body(axum::body::Body::empty()).unwrap()
+    }
+
+    /// For a browser check of the window's key (app/ui/tests/local-key.spec.ts): the app's local
+    /// listener, its pages and routes, with LS_KEY as this run's key on 127.0.0.1:LS_KEY_PORT (8047).
+    /// `LS_KEY=<32 hex> cargo test serve_with_local_key -- --ignored --nocapture`
+    #[tokio::test(flavor = "multi_thread")]
+    #[ignore]
+    async fn serve_with_local_key() {
+        let key = std::env::var("LS_KEY").expect("LS_KEY");
+        let port: u16 = std::env::var("LS_KEY_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(8047);
+        set_local_key(key);
+        let st = state();
+        *st.hosts.write().unwrap() = vec![format!("127.0.0.1:{port}"), format!("localhost:{port}")];
+        let l = tokio::net::TcpListener::bind(("127.0.0.1", port)).await.unwrap();
+        println!("local listener with a key on http://127.0.0.1:{port}");
+        axum::serve(l, router(st, Listener::Local)).await.unwrap();
+    }
+
+    /// 2.0 security review: the app's page can't be put in another page's frame (clickjacking)
+    #[tokio::test]
+    async fn the_page_is_never_framed() {
+        use tower::ServiceExt;
+        let req = Request::builder().uri("/").header("host", "127.0.0.1:8027").body(axum::body::Body::empty()).unwrap();
+        let res = router(state(), Listener::Local).oneshot(req).await.unwrap();
+        assert_eq!(res.headers().get(header::X_FRAME_OPTIONS).unwrap(), "DENY");
+        assert!(res.headers().get(header::CONTENT_SECURITY_POLICY).unwrap().to_str().unwrap().contains("frame-ancestors 'none'"));
+    }
+
+    /// 2.0 security review: another program or account on this computer reaches 127.0.0.1 too; the
+    /// window's key for the run (a cookie the sign-in address sets) is needed for every /api/
+    #[test]
+    fn the_local_api_needs_this_runs_key() {
+        let key = "0123456789abcdef0123456789abcdef";
+        let req = |m: &str, path: &str, cookie: Option<&str>| {
+            let mut b = Request::builder().method(m).uri(path).header("host", "127.0.0.1:8027").header("x-panel", "1");
+            if let Some(c) = cookie {
+                b = b.header("cookie", c);
+            }
+            b.body(axum::body::Body::empty()).unwrap()
+        };
+        let refused = |r: &Request| local_key_refusal(r, key).map(|res| res.status());
+        // without it, or with a wrong one: no API
+        for c in [None, Some("ls_local=wrong"), Some("ls_local=0123456789abcdef0123456789abcdeX"), Some("ls_token=0123456789abcdef0123456789abcdef"), Some("x_ls_local=0123456789abcdef0123456789abcdef")] {
+            assert_eq!(refused(&req("GET", "/api/mcp", c)), Some(StatusCode::FORBIDDEN), "{c:?}");
+            assert_eq!(refused(&req("POST", "/api/cmd", c)), Some(StatusCode::FORBIDDEN), "{c:?}");
+        }
+        // with it
+        assert_eq!(refused(&req("GET", "/api/mcp", Some(&format!("a=b; ls_local={key}")))), None);
+        assert_eq!(refused(&req("POST", "/api/cmd", Some(&format!("ls_local={key}")))), None);
+        // the page itself and the game's own reply route need none
+        assert_eq!(refused(&req("GET", "/", None)), None);
+        assert_eq!(refused(&req("GET", "/assets/index.js", None)), None);
+        assert_eq!(refused(&req("POST", "/api/botchat/reply", None)), None);
+        assert_eq!(refused(&req("GET", "/api/botchat/reply", None)), Some(StatusCode::FORBIDDEN));
+        // the app's own in-process requests (MCP)
+        let mut inproc = req("POST", "/api/cmd", None);
+        inproc.extensions_mut().insert(InProcess);
+        assert_eq!(refused(&inproc), None);
+        // signing in: the right key sets the cookie and goes to the page; a wrong one gets nothing
+        let ok = local_key_refusal(&req("GET", &format!("{SIGNIN}?k={key}&retry=1"), None), key).unwrap();
+        assert_eq!(ok.status(), StatusCode::SEE_OTHER);
+        let set = ok.headers().get(header::SET_COOKIE).unwrap().to_str().unwrap();
+        assert!(set.starts_with(&format!("ls_local={key};")) && set.contains("HttpOnly") && set.contains("SameSite=Strict"), "{set}");
+        assert_eq!(ok.headers().get(header::LOCATION).unwrap(), "/");
+        for bad in [format!("{SIGNIN}?k=nope"), SIGNIN.to_string(), format!("{SIGNIN}?k={key}x")] {
+            let r = local_key_refusal(&req("GET", &bad, None), key).unwrap();
+            assert_eq!(r.status(), StatusCode::FORBIDDEN, "{bad}");
+            assert!(r.headers().get(header::SET_COOKIE).is_none());
+        }
     }
 
     #[test]

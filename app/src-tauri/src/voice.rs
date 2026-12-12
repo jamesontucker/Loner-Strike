@@ -54,12 +54,12 @@ pub struct Speech {
 }
 
 const SPEECH: &[Speech] = &[
-    Speech { size: "base", english: true, file: "ggml-base.en.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin", sha: "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002", bytes: 147_964_211 },
-    Speech { size: "base", english: false, file: "ggml-base.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin", sha: "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe", bytes: 147_951_465 },
+    Speech { size: "base", english: true, file: "ggml-base.en.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en.bin", sha: "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002", bytes: 147_964_211 },
+    Speech { size: "base", english: false, file: "ggml-base.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin", sha: "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe", bytes: 147_951_465 },
     // (Small is the multilingual model quantized to 5 bits for every language: as accurate as the
     // full 488 MB one in our tests, English included, as fast, and 190 MB; notes/VOICE-LANGUAGES.md)
-    Speech { size: "small", english: true, file: "ggml-small-q5_1.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin", sha: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb", bytes: 190_085_487 },
-    Speech { size: "small", english: false, file: "ggml-small-q5_1.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin", sha: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb", bytes: 190_085_487 },
+    Speech { size: "small", english: true, file: "ggml-small-q5_1.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin", sha: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb", bytes: 190_085_487 },
+    Speech { size: "small", english: false, file: "ggml-small-q5_1.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin", sha: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb", bytes: 190_085_487 },
 ];
 
 /// The model for a language (Whisper's code) and size.
@@ -1251,6 +1251,19 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// 2.0 security review: each speech model comes from one fixed commit of whisper.cpp's repo (its
+    /// sha256 decides anyway; a moved "main" would only stop the download)
+    #[test]
+    fn speech_models_are_pinned_to_a_commit() {
+        for m in SPEECH {
+            let rest = m.url.strip_prefix("https://huggingface.co/ggerganov/whisper.cpp/resolve/").unwrap();
+            let (rev, file) = rest.split_once('/').unwrap();
+            assert!(rev.len() == 40 && rev.bytes().all(|b| b.is_ascii_hexdigit()), "{}", m.url);
+            assert_eq!(file, m.file);
+            assert!(m.sha.len() == 64);
+        }
+    }
 
     fn server(id: &str, port: u16) -> Entry {
         serde_json::from_value(json!({"id": id, "name": format!("Server {id}"), "game": "cstrike", "port": port, "dir": "/tmp/x", "kind": "crossover", "ready": true}))

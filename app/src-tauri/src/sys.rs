@@ -425,6 +425,138 @@ pub fn adopt(from: &Path, to: &Path) {
     }
 }
 
+/// An address on this computer or the local network: loopback, private, link-local, CGNAT
+/// (100.64/10), 0.0.0.0/8, broadcast, multicast. IPv6 forms of an IPv4 address (mapped ::ffff:,
+/// compatible ::a.b.c.d, NAT64 64:ff9b::/96) are judged as that IPv4 address (2.0 security review).
+pub fn local_ip(ip: std::net::IpAddr) -> bool {
+    match ip {
+        std::net::IpAddr::V4(v4) => local_v4(v4),
+        std::net::IpAddr::V6(v6) => {
+            let s = v6.segments();
+            let embedded = if s[..5] == [0, 0, 0, 0, 0] && (s[5] == 0xffff || (s[5] == 0 && (s[6] != 0 || s[7] > 1))) {
+                // ::ffff:a.b.c.d (mapped) and ::a.b.c.d (compatible; :: and ::1 are IPv6's own)
+                Some(std::net::Ipv4Addr::new((s[6] >> 8) as u8, s[6] as u8, (s[7] >> 8) as u8, s[7] as u8))
+            } else if s[..6] == [0x64, 0xff9b, 0, 0, 0, 0] {
+                // NAT64's well-known prefix
+                Some(std::net::Ipv4Addr::new((s[6] >> 8) as u8, s[6] as u8, (s[7] >> 8) as u8, s[7] as u8))
+            } else {
+                None
+            };
+            if let Some(v4) = embedded {
+                return local_v4(v4);
+            }
+            v6.is_loopback() || v6.is_unspecified() || v6.is_multicast()
+                // unique local fc00::/7, link-local fe80::/10, the old site-local fec0::/10, NAT64's local-use 64:ff9b:1::/48
+                || (s[0] & 0xfe00) == 0xfc00 || (s[0] & 0xffc0) == 0xfe80 || (s[0] & 0xffc0) == 0xfec0 || (s[0] == 0x64 && s[1] == 0xff9b && s[2] == 1)
+        }
+    }
+}
+
+fn local_v4(ip: std::net::Ipv4Addr) -> bool {
+    let o = ip.octets();
+    o[0] == 0 || ip.is_loopback() || ip.is_private() || ip.is_link_local() || ip.is_broadcast() || ip.is_multicast() || (o[0] == 100 && (o[1] & 0xc0) == 64)
+}
+
+/// A URL's host is this computer or the local network by its own text: an address (local_ip) or
+/// localhost. A name is judged by what it resolves to, when it's connected to (RedirectDns).
+fn local_host(u: &reqwest::Url) -> bool {
+    let Some(h) = u.host_str() else { return true };
+    match h.trim_start_matches('[').trim_end_matches(']').parse::<std::net::IpAddr>() {
+        Ok(ip) => local_ip(ip),
+        Err(_) => h.eq_ignore_ascii_case("localhost") || h.to_ascii_lowercase().ends_with(".localhost"),
+    }
+}
+
+/// Host names a request from a public address was just redirected to (lower case, when): for a
+/// short while, their local addresses are dropped when connecting (RedirectDns), so a name that
+/// resolves to this computer or the LAN (127.0.0.1.nip.io, DNS rebinding) leads nowhere.
+static REDIRECTED_TO: Mutex<Option<std::collections::HashMap<String, Instant>>> = Mutex::new(None);
+const REDIRECT_HOLD: Duration = Duration::from_secs(120);
+
+fn hold_redirect_target(host: &str) {
+    let mut g = REDIRECTED_TO.lock().unwrap_or_else(|e| e.into_inner());
+    let m = g.get_or_insert_with(Default::default);
+    m.retain(|_, at| at.elapsed() < REDIRECT_HOLD);
+    m.insert(host.to_ascii_lowercase(), Instant::now());
+}
+
+fn redirect_target(host: &str) -> bool {
+    REDIRECTED_TO.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(&host.to_ascii_lowercase())).is_some_and(|at| at.elapsed() < REDIRECT_HOLD)
+}
+
+/// The app's HTTP clients' name lookups: a name a public address redirected to (REDIRECTED_TO)
+/// connects only to public addresses, whatever its DNS says by then. The rule is on the address
+/// connected to, not on the name's text.
+struct RedirectDns;
+
+impl reqwest::dns::Resolve for RedirectDns {
+    fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
+        let host = name.as_str().to_ascii_lowercase();
+        Box::pin(async move {
+            let all: Vec<std::net::SocketAddr> = tokio::net::lookup_host((host.as_str(), 0)).await?.collect();
+            let held = redirect_target(&host);
+            let keep = public_only(all, held);
+            if keep.is_empty() {
+                return Err(format!("{host} leads only to this computer or the local network").into());
+            }
+            Ok(Box::new(keep.into_iter()) as reqwest::dns::Addrs)
+        })
+    }
+}
+
+fn public_only(all: Vec<std::net::SocketAddr>, held: bool) -> Vec<std::net::SocketAddr> {
+    if held {
+        all.into_iter().filter(|a| !local_ip(a.ip())).collect()
+    } else {
+        all
+    }
+}
+
+/// Redirects the app's HTTP clients follow (2.0 security review): never from https:// down to
+/// http:// (a download is checked by its hash, but SteamCMD's isn't, and a page's answer would be
+/// readable on the way), never from a public address to this computer or the local network (by
+/// the address, or by the addresses the name has when it's connected to: RedirectDns), at most 10.
+pub fn redirect_policy() -> reqwest::redirect::Policy {
+    reqwest::redirect::Policy::custom(|attempt| {
+        let first = attempt.previous().first().cloned();
+        match redirect_refused(first.as_ref(), attempt.url(), attempt.previous().len()) {
+            Some(why) => attempt.error(why),
+            None => {
+                if let Some(h) = redirect_hold(first.as_ref(), attempt.url()) {
+                    hold_redirect_target(&h);
+                }
+                attempt.follow()
+            }
+        }
+    })
+}
+
+fn redirect_refused(first: Option<&reqwest::Url>, to: &reqwest::Url, hops: usize) -> Option<&'static str> {
+    if hops >= 10 {
+        return Some("too many redirects");
+    }
+    let first_https = first.map_or(true, |u| u.scheme() == "https");
+    match to.scheme() {
+        "https" => {}
+        "http" if !first_https => {}
+        _ => return Some("redirected away from https"),
+    }
+    if local_host(to) && !first.is_some_and(local_host) {
+        return Some("redirected to a local address");
+    }
+    None
+}
+
+/// The name whose local addresses are dropped for this redirect: another host's name, from a
+/// request that started at a public one
+fn redirect_hold(first: Option<&reqwest::Url>, to: &reqwest::Url) -> Option<String> {
+    let host = to.host_str()?;
+    if host.trim_start_matches('[').trim_end_matches(']').parse::<std::net::IpAddr>().is_ok() || first.is_some_and(local_host) {
+        return None;
+    }
+    (first.and_then(|f| f.host_str()).map(str::to_ascii_lowercase).as_deref() != Some(&host.to_ascii_lowercase())).then(|| host.to_ascii_lowercase())
+}
+
 /// A blocking HTTPS client. Only use from std threads or spawn_blocking.
 /// For big downloads: hours for the whole download (a slow connection still gets there; a
 /// dropped one is resumed), and keepalives so a dead connection is noticed.
@@ -436,6 +568,8 @@ pub fn http_download() -> &'static reqwest::blocking::Client {
             .connect_timeout(Duration::from_secs(15))
             .tcp_keepalive(Duration::from_secs(30))
             .timeout(Duration::from_secs(3 * 3600))
+            .redirect(redirect_policy())
+            .dns_resolver(std::sync::Arc::new(RedirectDns))
             .build()
             .expect("https client")
     })
@@ -447,6 +581,8 @@ pub fn http() -> &'static reqwest::blocking::Client {
         let _ = rustls::crypto::ring::default_provider().install_default();
         reqwest::blocking::Client::builder()
             .connect_timeout(Duration::from_secs(15))
+            .redirect(redirect_policy())
+            .dns_resolver(std::sync::Arc::new(RedirectDns))
             .build()
             .expect("https client")
     })
@@ -953,6 +1089,80 @@ pub fn same_game_dir(running: &str, ours: &Path) -> bool {
 #[cfg(test)]
 mod windows_tests {
     use super::*;
+
+    /// 2.0 security review: no redirect down to http://, none from outside to this computer or the LAN
+    #[test]
+    fn redirects_never_downgrade_or_go_local() {
+        let u = |s: &str| reqwest::Url::parse(s).unwrap();
+        let ok = |from: &str, to: &str| redirect_refused(Some(&u(from)), &u(to), 1).is_none();
+        assert!(ok("https://gamebanana.com/dl/1", "https://files.gamebanana.com/x.zip"));
+        assert!(ok("http://fastdl.example.com/cstrike", "http://fastdl.example.com/cstrike/"));
+        assert!(ok("http://fastdl.example.com/cstrike", "https://fastdl.example.com/cstrike/"));
+        for (from, to) in [
+            ("https://gamebanana.com/dl/1", "http://files.gamebanana.com/x.zip"),
+            ("https://gamebanana.com/dl/1", "https://127.0.0.1:8027/api/cmd"),
+            ("https://gamebanana.com/dl/1", "https://192.168.1.1/admin"),
+            ("https://gamebanana.com/dl/1", "https://10.0.0.5/"),
+            ("https://gamebanana.com/dl/1", "https://0.1.2.3/"),
+            ("https://gamebanana.com/dl/1", "https://100.64.0.1/"),
+            ("https://gamebanana.com/dl/1", "https://[::1]/"),
+            ("https://gamebanana.com/dl/1", "https://[fd00::1]/"),
+            ("https://gamebanana.com/dl/1", "https://[::ffff:127.0.0.1]/"),
+            ("https://gamebanana.com/dl/1", "https://[::ffff:100.64.0.1]/"),
+            ("https://gamebanana.com/dl/1", "https://[64:ff9b::a00:1]/"),
+            ("https://gamebanana.com/dl/1", "https://localhost/"),
+            ("https://gamebanana.com/dl/1", "https://169.254.169.254/latest/meta-data"),
+            ("https://gamebanana.com/dl/1", "file:///etc/passwd"),
+            ("http://fastdl.example.com/", "http://192.168.0.2/"),
+        ] {
+            assert!(!ok(from, to), "{from} -> {to}");
+        }
+        // a local address may go on to itself (llama-server, the app's own)
+        assert!(ok("http://127.0.0.1:8080/health", "http://127.0.0.1:8080/health/"));
+        assert!(redirect_refused(Some(&u("https://a.example.com/")), &u("https://b.example.com/"), 10).is_some(), "at most 10");
+        // a name another public host redirects to is held: its local addresses are dropped when
+        // connecting (127.0.0.1.nip.io, DNS rebinding); the same host, an address, or a request
+        // that started locally isn't
+        assert_eq!(redirect_hold(Some(&u("https://gamebanana.com/dl/1")), &u("https://127.0.0.1.nip.io/x")).as_deref(), Some("127.0.0.1.nip.io"));
+        assert_eq!(redirect_hold(Some(&u("https://gamebanana.com/dl/1")), &u("https://GameBanana.com/dl/2")), None);
+        assert_eq!(redirect_hold(Some(&u("https://gamebanana.com/dl/1")), &u("https://93.184.216.34/")), None);
+        assert_eq!(redirect_hold(Some(&u("http://192.168.1.5/fastdl")), &u("http://nas.lan/fastdl")), None);
+    }
+
+    /// 2.0 security review: one IPv4 rule for every form of an address
+    #[test]
+    fn local_addresses_in_every_form() {
+        let ip = |s: &str| s.parse::<std::net::IpAddr>().unwrap();
+        for l in [
+            "127.0.0.1", "127.9.9.9", "10.1.2.3", "172.16.0.1", "192.168.1.1", "169.254.169.254", "0.0.0.0", "0.1.2.3", "100.64.0.1", "100.127.255.255", "255.255.255.255", "224.0.0.1",
+            "::1", "::", "fe80::1", "fc00::1", "fd12::3", "fec0::1", "ff02::1",
+            "::ffff:127.0.0.1", "::ffff:10.0.0.1", "::ffff:100.64.0.1", "::ffff:0.0.0.0", "::ffff:169.254.1.1",
+            "::127.0.0.1", "::10.0.0.1", "64:ff9b::7f00:1", "64:ff9b::a00:1", "64:ff9b::6440:1", "64:ff9b:1::1",
+        ] {
+            assert!(local_ip(ip(l)), "{l}");
+        }
+        for p in ["8.8.8.8", "1.1.1.1", "100.128.0.1", "93.184.216.34", "2606:4700::1111", "::ffff:8.8.8.8", "64:ff9b::808:808", "::8.8.8.8"] {
+            assert!(!local_ip(ip(p)), "{p}");
+        }
+    }
+
+    /// 2.0 security review: the rule holds on the address connected to. A held name (one a public
+    /// host redirected to) that resolves to this computer leads nowhere; the same name not held
+    /// resolves as usual.
+    #[test]
+    fn a_held_name_never_connects_locally() {
+        use reqwest::dns::Resolve;
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let resolve = |name: &str| rt.block_on(RedirectDns.resolve(name.parse().unwrap())).map(|a| a.collect::<Vec<_>>());
+        let before = resolve("localhost").expect("localhost resolves");
+        assert!(before.iter().all(|a| a.ip().is_loopback()));
+        hold_redirect_target("LocalHost");
+        assert!(resolve("localhost").is_err(), "held: only local addresses, so none");
+        let mixed = vec!["127.0.0.1:0".parse().unwrap(), "[::ffff:10.0.0.1]:0".parse().unwrap(), "93.184.216.34:0".parse().unwrap()];
+        assert_eq!(public_only(mixed.clone(), true), vec!["93.184.216.34:0".parse::<std::net::SocketAddr>().unwrap()]);
+        assert_eq!(public_only(mixed.clone(), false), mixed);
+        REDIRECTED_TO.lock().unwrap().as_mut().unwrap().remove("localhost");
+    }
 
     /// QA4-CORE F6: under test every app path (settings.json, the cache, setup's downloads, the
     /// big folders, the window's data, the old panel's folder, servers by default) is in the

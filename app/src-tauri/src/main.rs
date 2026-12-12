@@ -220,10 +220,18 @@ fn main() {
             #[cfg(target_os = "macos")]
             app.set_menu(mac_menu(app.handle())?)?;
             // LONER_UI_URL points the window at the React dev server while working on the UI
-            let url: tauri::Url = std::env::var("LONER_UI_URL")
-                .unwrap_or_else(|_| format!("http://127.0.0.1:{port}/"))
-                .parse()
-                .unwrap();
+            let dev_ui = std::env::var("LONER_UI_URL").ok();
+            let url: tauri::Url = dev_ui.clone().unwrap_or_else(|| format!("http://127.0.0.1:{port}/")).parse().unwrap();
+            // (2.0) this run's key for the local listener: the window starts at the sign-in address,
+            // which keeps it as a cookie and goes on to the page (server.rs LOCAL_KEY). A dev UI on
+            // another port isn't asked for one.
+            let window_url: tauri::Url = if dev_ui.is_none() {
+                let key = control::random_hex(16);
+                server::set_local_key(key.clone());
+                format!("http://127.0.0.1:{port}{}?k={key}", server::SIGNIN).parse().unwrap()
+            } else {
+                url.clone()
+            };
             // a little roomier than before, but never taller or wider than the screen
             // (a 13" laptop is about 900 points tall, menu bar and Dock included)
             let (mut w, mut h) = (1320.0, 980.0);
@@ -245,9 +253,9 @@ fn main() {
             // /api/app/open-url to the browser).
             let handle = app.handle().clone();
             let next_panel = std::sync::atomic::AtomicU32::new(1);
-            let start_url = url.clone();
+            let start_url = window_url.clone();
             let _ = overlay::BASE.set(url.to_string());
-            let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
+            let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(window_url))
                 .on_new_window(move |url, features| {
                     if url.as_str() != "about:blank" {
                         return tauri::webview::NewWindowResponse::Deny;

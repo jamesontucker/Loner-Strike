@@ -292,6 +292,8 @@ pub async fn call(ctx: &Ctx, method: Method, path: &str, target: Option<&str>, b
     if let Some(t) = target {
         b = b.header("x-target", t);
     }
+    // (made here, in-process: past the window's key, server.rs LOCAL_KEY; policy decided above)
+    b = b.extension(crate::server::InProcess);
     let req = b
         .body(match body {
             Some(v) => Body::from(v.to_string()),

@@ -471,14 +471,47 @@ fn put_back(dir: &Path, files: &[Change]) -> Result<(), String> {
 
 /// An update that didn't finish is settled: what it changed is put back. Some: whether the server
 /// is to run (then `finish`); None: there's none. An Err: not yet (the server mustn't start).
+/// A Linux server's swap whose machine part didn't finish (`machine_begin` without `machine_end`:
+/// the app closed, the power went) is put back here too, as its machine puts its own part back.
 pub fn settle(dir: &Path) -> Result<Option<bool>, String> {
     let Some(j) = read(dir)? else { return Ok(None) };
     match j.state {
         State::Stopping => set_state(dir, State::Start)?,
         State::Swap => put_back(dir, &j.files)?,
+        State::Start if machine_pending(dir) => machine_undo(dir)?,
         State::Start => {}
     }
     Ok(Some(wanted(dir)))
+}
+
+fn machine_mark(dir: &Path) -> PathBuf {
+    dir.join(WORK).join("machine")
+}
+
+/// A Linux server: its machine's part of a swapped update begins (its machine keeps a copy first,
+/// remote::update_keep). Until machine_end, the swap here isn't final either.
+pub fn machine_begin(dir: &Path) -> Result<(), String> {
+    put_bytes(&machine_mark(dir), b"1").map_err(|e| e.to_string())
+}
+
+/// Whether a machine part began and didn't end
+pub fn machine_pending(dir: &Path) -> bool {
+    machine_mark(dir).is_file()
+}
+
+/// The machine's part went in: the swap here stays
+pub fn machine_end(dir: &Path) {
+    let _ = remove(&machine_mark(dir));
+}
+
+/// The machine's part didn't go in (and was put back there, or will be at its next start): the swap
+/// here is put back too, so this copy is the machine's again. Files sent meanwhile are written back
+/// as they were, newly (the upload record sees them as changed, so the next sync checks them).
+pub fn machine_undo(dir: &Path) -> Result<(), String> {
+    let files = read(dir)?.map(|j| j.files).unwrap_or_default();
+    put_back(dir, &files)?;
+    machine_end(dir);
+    Ok(())
 }
 
 /// A copy an update was being prepared in goes (it didn't get further, or the app closed). Nothing
@@ -575,6 +608,35 @@ mod tests {
         assert_eq!(settle(&d), Ok(None));
         assert!(is(&d, NEW) && !d.join(STAGE).exists() && !d.join(WORK).exists());
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// 2.0: a Linux server's copy here, swapped, while its machine's part runs. The app closes (or
+    /// the part fails): settling puts this copy back too, as the machine puts its own back. Made
+    /// final (machine_end): the swap stays.
+    #[test]
+    fn a_machine_part_that_didnt_finish_puts_this_copy_back() {
+        for how in ["closed", "failed", "final"] {
+            let d = server(&format!("machine-{how}"));
+            let c = prepare(&d);
+            begin(&d, true).unwrap();
+            swap(&d, &c).unwrap();
+            machine_begin(&d).unwrap();
+            assert!(is(&d, NEW) && machine_pending(&d));
+            match how {
+                // (the app closed: the next settle finds the mark)
+                "closed" => assert_eq!(settle(&d), Ok(Some(true))),
+                "failed" => machine_undo(&d).unwrap(),
+                _ => {
+                    machine_end(&d);
+                    assert_eq!(settle(&d), Ok(Some(true)));
+                }
+            }
+            assert!(!machine_pending(&d), "{how}");
+            assert!(is(&d, if how == "final" { NEW } else { OLD }), "{how}");
+            finish(&d);
+            assert!(is(&d, if how == "final" { NEW } else { OLD }) && !d.join(WORK).exists(), "{how}");
+            let _ = std::fs::remove_dir_all(&d);
+        }
     }
 
     /// The power goes before every single thing an update does, and again during putting it back:

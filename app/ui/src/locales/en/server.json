@@ -1232,7 +1232,8 @@
     "sshDidntStart": "SSH didn't start ({{reason}}).",
     "thatsAPuttyKeyPpk": "That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.",
     "theConnectionToKeptStalling": "The connection to {{host}} kept stalling while sending files ({{reason}}). The route between your internet and the server may be having trouble: try again later.",
-    "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}})."
+    "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}}).",
+    "updateNotKept": "Couldn't keep a copy of what the update changes on the server, so nothing was changed ({{reason}}). Free some space on it, then try again."
   },
   "roles": {
     "applicationIsntServerAny": "That application isn't for this server any more.",
@@ -1445,7 +1446,9 @@
     "stopServerFirstTry": "Stop the server first, then try again.",
     "thatGameFolderWasntFound": "That game folder wasn't found any more. Scan again.",
     "updateEdited": "{{file}} was changed while the update was being prepared, so it didn't go in and nothing else was changed. It's tried again by itself, or press Update now.",
-    "updatePutBack": "The update didn't go in, so the server was put back as it was. {{reason}}"
+    "updatePutBack": "The update didn't go in, so the server was put back as it was. {{reason}}",
+    "updatePutBackAtStart": "The update didn't go in on the server's machine. It's put back as it was before the server starts again (the machine didn't answer now), and here already. It's offered again. {{reason}}",
+    "updatePutBackMachine": "The update didn't go in on the server's machine, so it was put back as it was there and here. It's offered again. {{reason}}"
   },
   "sharing": {
     "setUpPlayitGg": "Set up playit.gg first.",
