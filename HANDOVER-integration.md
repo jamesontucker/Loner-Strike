@@ -527,6 +527,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - F:\ls-dev\rollback-c10.ps1 -> cfcf35ba4 + brain 055B89FBEB4A (c9), needs inst-c9 and backup-c10.txt (-DryRun: "not installed
     yet" until c10 is in); rollback-c9.ps1 -DryRun still OK. F:\ls-dev\devexe-c10.cmd (inst-c10, same AI/orders env as c9).
 
+## Queued for c11 (no c11 cut yet; post-c10 items, nothing merged)
+- **Base Builder (wrapped): bases-120 97de4d3bb^..d25f53f93, 36 commits** - new since c10's merge of 2ccebe96a: 732439b33 (a base's
+  door goes in a walled opening, floor level across it), fd11d3898 (a hard door's way over looks for the floors before and behind it),
+  d25f53f93 (that way over falls back on floors the plan found further out and in). Covers gm_botbuild.sma, gm_botbuild_bases.inc,
+  gm_botnav.sma, basebuilder.sma (bb_bot_team), BBS_* lines in all 44 languages (i18n-check passes). **Look at in c11:**
+  mod-files-check's 3 TURBObasebuilder/sqlFile.inl problems (SQLite: "no such column: x" twice, a syntax error near `ipLogin`) -
+  the same on test-120, so they came with that merge; the inferno-only follow-up was due too.
+- Death Race.
+- ls_lab and br_port second passes.
+- Voice pack v2 pin.
+- The playbook rebalances (the remaining era maps' book tests: nuke CT, aztec, tuscan, ...).
+- Order AI run20, if it passes.
+
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
   app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
