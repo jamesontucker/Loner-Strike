@@ -61,7 +61,7 @@ export const SECTION_TABS: Record<ServerSectionId, ServerTab[]> = {
 };
 export const SECTION_IDS = Object.keys(SECTION_TABS) as ServerSectionId[];
 export const sectionLabel = (id: ServerSectionId) => tr(`servers:sections.${id}`);
-/** One line on what a section holds (the section button's tooltip). */
+/** One line on what a section holds (shown under the bar for the open one; each button's tooltip). */
 export const sectionWhy = (id: ServerSectionId) => tr(`servers:sections.why.${id}`);
 export const tabLabel = (id: ServerTab) => TABS().find((t) => t.id === id)?.label ?? id;
 export const isServerTab = (v: string): v is ServerTab => Object.values(SECTION_TABS).some((ts) => ts.includes(v as ServerTab));

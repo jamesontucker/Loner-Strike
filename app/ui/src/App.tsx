@@ -599,7 +599,7 @@ function Shell() {
       </aside>
 
       <div className="main">
-        <Strip data={online} reconnecting={reconnecting} lost={lost} reason={state && !state.online ? (app && !app.game && !current && state.reason_key === "game.offline" ? t("strip.noGame") : serverText(state, "reason")) : ""} app={app} server={current?.name} srv={current} gameOpen={gameOpen} />
+        <Strip data={online} reconnecting={reconnecting} lost={lost} reason={state && !state.online ? (app && !app.game && !current && state.reason_key === "game.offline" ? t("strip.noGame") : serverText(state, "reason")) : ""} app={app} server={current?.name} srv={current} srvPage={section === "servers"} gameOpen={gameOpen} />
         <Where server={current} game={myGameName} listing={section === "servers" && !current} onBack={() => void backToMyGame()} />
         {online && <QuickBar data={online} maps={maps} refresh={refresh} reloadMaps={refreshMaps} />}
         <main className="content">
@@ -608,8 +608,9 @@ function Shell() {
           <HomeScreenHint />
           <WhatsNew version={app?.version} />
           <AppUpdateBar app={localApp} barHidden={section === "settings"} />
-          {/* (not on the servers list: it's about your servers, which show their own updates) */}
-          {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} withOthers={!openServer && section !== "servers"} />}
+          {/* (not on the servers list: it's about your servers, which show their own updates; on a
+              server's page its own notice has its Loner-Strike parts, this bar only its own mods) */}
+          {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} serverPage={section === "servers" && !!current} withOthers={!openServer && section !== "servers"} />}
           {state === null ? (
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
@@ -1033,7 +1034,7 @@ export function StripThumb({ map }: { map: string }) {
   );
 }
 
-function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }: { data: Online | null; reconnecting: boolean; lost: boolean; reason: string; app: AppInfo | null; server?: string; srv?: ServerInfo | null; gameOpen: boolean }) {
+function Strip({ data, reconnecting, lost, reason, app, server, srv, srvPage, gameOpen }: { data: Online | null; reconnecting: boolean; lost: boolean; reason: string; app: AppInfo | null; server?: string; srv?: ServerInfo | null; /** its page is open (it says its own updates) */ srvPage?: boolean; gameOpen: boolean }) {
   const { t } = useT("nav");
   if (!data) {
     return (
@@ -1100,9 +1101,10 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
         <span className="score-n ct">{shortCount(ctScore)}</span>
       </div>
       <div className="strip-actions">
-        {/* a server: how long it's been up, and its updates (to the Health tab) */}
+        {/* a server: how long it's been up, and its updates (to the Health tab; its own page has
+            the notice for updates waiting, so not twice there) */}
         {srv && !srv.shared && srv.updating ? <span className="strip-pill">{t("strip.updating")}</span>
-          : srv && !srv.shared && (srv.outdated?.length ?? 0) > 0 ? (
+          : srv && !srv.shared && !srvPage && (srv.outdated?.length ?? 0) > 0 ? (
             <button type="button" className="strip-pill strip-pill-btn" title={t("strip.healthTab")} onClick={() => useNav.getState().openServerTab("health" as Section)}>{t("strip.updateWaiting")}</button>
           ) : null}
         {srv && srv.state === "running" && srv.uptime > 0 && <span className="strip-up" title={srvUptime(srv.uptime)}>{srvUptime(srv.uptime)}</span>}

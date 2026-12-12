@@ -149,10 +149,55 @@ test("old ways in: tab ids, older tab names and section names, servers@<id>:<tab
   await page.locator(".jump-palette [role=option]", { hasText: "Rotation & extras" }).filter({ hasText: "Zombie night" }).click();
   await expect(selected).toHaveText("Rotation & extras");
   await expect(section(page, "Game")).toHaveAttribute("aria-current", "true");
-  // the strip's "Update waiting" pill still opens Health
+  // its updates: one notice at the top (What's in them opens Health), not the strip too
   await openServer(page, "Dust2 only");
-  await page.locator(".strip-pill-btn", { hasText: "Update waiting" }).click();
+  await expect(page.locator(".strip-pill-btn")).toHaveCount(0);
+  await page.locator(".server-notice").getByRole("button", { name: "What's in them" }).click();
+  await page.getByRole("button", { name: "Open Health" }).click();
   await expect(selected).toHaveText(/^Health/);
+  expect(errors).toEqual([]);
+});
+
+test("the header says each thing once: one update notice, the needs-a-look count only, the section's purpose under the bar", async ({ page }) => {
+  const { errors, posts } = await app(page);
+  await openServer(page, "Dust2 only");
+  // one notice about this server's updates: not the app-wide Files bar, the strip's pill or a line on Overview
+  const notice = page.locator(".server-notice");
+  await expect(notice).toHaveCount(1);
+  await expect(notice).toContainText("Updates waiting for this server (plugins, bot brain).");
+  await expect(page.locator(".files-bar:not(.server-notice)")).toHaveCount(0);
+  await expect(page.locator(".strip-pill-btn")).toHaveCount(0);
+  await expect(page.getByText("Loner-Strike updates are waiting for this server")).toHaveCount(0);
+  // What's in them: the parts by name, Update now there too
+  await notice.getByRole("button", { name: "What's in them" }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toContainText(/Strike.s own plugins/);
+  await expect(sheet).toContainText("The bot brain (ReGameDLL)");
+  await sheet.getByRole("button", { name: "Close" }).click();
+  // Update now: this server's apply-updates
+  await notice.getByRole("button", { name: "Update now" }).click();
+  await expect.poll(() => posts.some(([p]) => p === "/api/servers/s1/apply-updates")).toBe(true);
+  // on Health its Updates block says it, so the notice steps aside
+  await section(page, "Overview").click();
+  await tabs(page).getByRole("tab", { name: /^Health/ }).click();
+  await expect(notice).toHaveCount(0);
+  await expect(page.locator(".update-note")).toBeVisible();
+  // sections: no grey tab count, only what needs a look; the open one's purpose under the bar
+  await expect(bar(page).locator(".sec-count")).toHaveCount(0);
+  await expect(section(page, "Overview").locator(".attn")).toHaveText("2");
+  await expect(page.locator(".sec-why")).toHaveText("Is it up, can people get in");
+  await expect(tabs(page)).toHaveAttribute("aria-describedby", "sec-why");
+  await section(page, "Game").click();
+  await expect(page.locator(".sec-why")).toHaveText("What's played and how");
+  // × hides it until something new is waiting
+  await section(page, "Overview").click();
+  await tabs(page).getByRole("tab", { name: "Overview" }).click();
+  await expect(notice).toHaveCount(1);
+  await notice.getByRole("button", { name: "Hide until new updates" }).click();
+  await expect(notice).toHaveCount(0);
+  // a server without updates: no notice; the Linux one too
+  await openServer(page, "Surf EU");
+  await expect(notice).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

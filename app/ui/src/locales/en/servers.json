@@ -18,6 +18,16 @@
   "stateTag": {
     "cantReach": "Can't reach"
   },
+  "serverUpdates": {
+    "waiting": "Updates waiting for this server ({{what}}).",
+    "whatsInThem": "What's in them",
+    "hide": "Hide until new updates",
+    "title": "Updates waiting for {{name}}",
+    "madeHere": "Made here on your computer, then uploaded to the server if it's on another machine. Its settings, admins and maps stay.",
+    "settingsOnHealth": "Health has the setting for that.",
+    "openHealth": "Open Health",
+    "close": "Close"
+  },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Updates waiting their turn: another server's are going in now.",
     "updatesWaiting": "Updates waiting: {{what}}. ",

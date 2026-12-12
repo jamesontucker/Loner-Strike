@@ -30,7 +30,7 @@ function dismissedSig() {
 /** After an app update: the parts of Loner-Strike whose files changed, in the picked game and
  *  (Parity A) the other game set up in the same Half-Life folder, or in one server. One bar for
  *  all of them; Update all does each game in turn. Settings, admins and maps stay. */
-export function FilesUpdate({ app, scan, gameOpen, reloadApp, server, withOthers }: { app: AppInfo | null; scan: Scan | null; gameOpen: boolean; reloadApp: () => void; server?: string; withOthers?: boolean }) {
+export function FilesUpdate({ app, scan, gameOpen, reloadApp, server, serverPage, withOthers }: { app: AppInfo | null; scan: Scan | null; gameOpen: boolean; reloadApp: () => void; server?: string; /** the server's page is open: its own notice has the Loner-Strike parts (apply-updates), this only its own mods */ serverPage?: boolean; withOthers?: boolean }) {
   const toast = useToast();
   // the update in progress: the game now, and the ones after it
   const [current, setCurrent] = useState<{ g: Behind; ids: string[]; i: number; n: number; names: string[] } | null>(null);
@@ -45,7 +45,7 @@ export function FilesUpdate({ app, scan, gameOpen, reloadApp, server, withOthers
   const a = app?.game;
   const games: Behind[] = [];
   if (a) {
-    const g = { id: a.id, hl: a.hl, dedicated: !!a.dedicated, outdated: a.outdated ?? [], theirs: a.unmanaged ?? [] };
+    const g = { id: a.id, hl: a.hl, dedicated: !!a.dedicated, outdated: serverPage ? [] : a.outdated ?? [], theirs: a.unmanaged ?? [] };
     if (g.outdated.length || g.theirs.length) games.push(g);
     if (withOthers && !a.dedicated)
       for (const o of a.others ?? []) if (o.outdated.length) games.push({ id: o.id, hl: o.hl, dedicated: false, outdated: o.outdated, theirs: [] });

@@ -1162,8 +1162,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .sec-btn:hover { color: var(--bone); }
 .sec-btn[aria-current="true"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
 .sec-btn.locked { opacity: .6; }
-.sec-count { font-size: 12px; font-weight: 600; color: var(--bone-faint); font-variant-numeric: tabular-nums; }
-.sec-btn[aria-current="true"] .sec-count { color: var(--signal); opacity: .75; }
+.sec-why { margin: -2px 0 0; font-size: 14px; }
 .sec-btn .attn, .sec-tabs .attn { margin-inline-start: 0; }
 .sec-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .sec-tabs .chip { display: inline-flex; align-items: center; gap: 6px; }

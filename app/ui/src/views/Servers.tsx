@@ -143,24 +143,89 @@ function StateTag({ s, inline }: { s: ServerInfo; inline?: boolean }) {
   );
 }
 
+/** A server's Loner-Strike parts waiting, in short: "plugins, bot brain". */
+const updateWhat = (s: ServerInfo) => {
+  const names = (s.outdated ?? []).map((p) => (p === "core" ? tr("servers:updateNote.part.core") : p === "foundation" ? tr("servers:updateNote.botBrain") : tr("servers:updateNote.part.mods")));
+  return [...new Set(names)].join(tr("common:listSep"));
+};
+/** When they'll go in (by themselves, or not), and what waits for them. */
+function UpdateWhen({ s }: { s: ServerInfo }) {
+  return (
+    <>
+      {s.auto_update === false ? tr("servers:updateNote.automaticUpdatesAreOffFor") : s.auto_update_stopped ? tr("servers:updateNote.theyDidntGoInBy") : tr("servers:updateNote.theyGoInByThemselves")}
+      {s.uploads_held && tr("servers:updateNote.uploadsOtherThanItsSettings")}
+      {s.update_error && <span className="err-text" role="status"> {serverText(s.update_error)}</span>}
+    </>
+  );
+}
+/** Updates waiting that can go in now (not while it's set up, or setup failed). */
+const updatesReady = (s: ServerInfo) => !s.updating && !s.update_queued && !!s.outdated?.length && s.state !== "setting-up" && s.state !== "failed";
+
 /** Loner-Strike's updates for a server: going in now, or waiting (what, and when they'll go in). */
 function UpdateNote({ s, busy, onUpdate }: { s: ServerInfo; busy: boolean; onUpdate: () => void }) {
   if (s.updating) return <UpdateProgress restarts={s.restarts_after} phase={s.update_phase} job={s.update_job} />;
   if (s.update_queued) return <p className="muted small-note" role="status">{tr("servers:updateNote.updatesWaitingTheirTurnAnother")}</p>;
-  const parts = s.outdated ?? [];
-  if (!parts.length || s.state === "setting-up" || s.state === "failed") return null;
-  const names = parts.map((p) => (p === "core" ? tr("servers:updateNote.part.core") : p === "foundation" ? tr("servers:updateNote.botBrain") : tr("servers:updateNote.part.mods")));
-  const what = [...new Set(names)].join(tr("common:listSep"));
+  if (!updatesReady(s)) return null;
   return (
     <div className="row between update-note">
       <span className="muted small-note">
-        {tr("servers:updateNote.updatesWaiting", { what })}
-        {s.auto_update === false ? tr("servers:updateNote.automaticUpdatesAreOffFor") : s.auto_update_stopped ? tr("servers:updateNote.theyDidntGoInBy") : tr("servers:updateNote.theyGoInByThemselves")}
-        {s.uploads_held && tr("servers:updateNote.uploadsOtherThanItsSettings")}
-        {s.update_error && <span className="err-text" role="status"> {serverText(s.update_error)}</span>}
+        {tr("servers:updateNote.updatesWaiting", { what: updateWhat(s) })}
+        <UpdateWhen s={s} />
       </span>
       <BusyButton className="btn small" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:servers.updating")} onClick={onUpdate} />
     </div>
+  );
+}
+
+const hiddenKey = (id: string) => `ls.server-updates.dismissed:${id}`;
+function hiddenSig(id: string) {
+  try { return localStorage.getItem(hiddenKey(id)); } catch { return null; }
+}
+/** The server page's one update notice, at its top: going in now, waiting its turn, or waiting
+ *  (what, when, What's in them, Update now). Not on Health, which has the full Updates block. */
+function ServerUpdates({ s, scan, busy, onUpdate, onHealth }: { s: ServerInfo; scan: Scan | null; busy: boolean; onUpdate: () => void; onHealth: () => void }) {
+  const [open, setOpen] = useState(false);
+  // × hides it until something new is waiting (Health's yellow count stays)
+  const sig = [...(s.outdated ?? [])].sort().join(",");
+  const [hidden, setHidden] = useState(() => hiddenSig(s.id));
+  if (s.updating) return <div className="banner server-notice" role="status"><UpdateProgress restarts={s.restarts_after} phase={s.update_phase} job={s.update_job} /></div>;
+  if (s.update_queued) return <div className="banner server-notice" role="status"><div>{tr("servers:serverPage.itsLonerStrikeUpdatesAre")}</div></div>;
+  if (!updatesReady(s) || hidden === sig) return null;
+  const hide = () => {
+    try { localStorage.setItem(hiddenKey(s.id), sig); } catch { /* hidden for this visit only */ }
+    setHidden(sig);
+  };
+  const name = (id: string) => (id === "core" ? tr("misc:files.core") : id === "foundation" ? tr("misc:files.foundation") : scan?.catalog.find((c) => c.id === id)?.name ?? id);
+  return (
+    <>
+      <div className="files-bar server-notice" role="status">
+        <span>
+          {tr("servers:serverUpdates.waiting", { what: updateWhat(s) })} <span className="muted"><UpdateWhen s={s} /></span>
+        </span>
+        <span className="files-bar-actions">
+          <button type="button" className="btn small" onClick={() => setOpen(true)}>{tr("servers:serverUpdates.whatsInThem")}</button>
+          <BusyButton className="btn small primary" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:servers.updating")} onClick={onUpdate} />
+          <button type="button" className="files-bar-close" aria-label={tr("servers:serverUpdates.hide")} title={tr("servers:serverUpdates.hide")} onClick={hide}>×</button>
+        </span>
+      </div>
+      {open && (
+        <Sheet label={tr("servers:serverUpdates.title", { name: s.name })} onClose={() => setOpen(false)} className="sheet files-sheet">
+          <div className="sheet-body">
+            <h2>{tr("servers:serverUpdates.title", { name: s.name })}</h2>
+            <p className="muted small-note">{tr("servers:serverUpdates.madeHere")}</p>
+            <ul className="files-update-list">
+              {(s.outdated ?? []).map((id) => <li key={id}>{name(id)}</li>)}
+            </ul>
+            <p className="muted small-note"><UpdateWhen s={s} /> {tr("servers:serverUpdates.settingsOnHealth")}</p>
+            <div className="row">
+              <BusyButton className="btn primary" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:servers.updating")} onClick={() => { setOpen(false); onUpdate(); }} />
+              <button type="button" className="btn" onClick={() => { setOpen(false); onHealth(); }}>{tr("servers:serverUpdates.openHealth")}</button>
+              <button type="button" className="btn" onClick={() => setOpen(false)}>{tr("servers:serverUpdates.close")}</button>
+            </div>
+          </div>
+        </Sheet>
+      )}
+    </>
   );
 }
 
@@ -623,6 +688,8 @@ export function ServerPage(props: {
   }, [s.id, running]);
   // same keys as the server list, so a spinner follows the server, not the page
   const busy = (action: string) => busyKey(`${s.id}:${action}`);
+  // its Loner-Strike updates, now (the notice at the top)
+  const applyUpdates = useApplyUpdates(onChanged);
   const humans = data?.state.humans ?? 0;
   const act = async (action: string) => {
     if (action === "delete") {
@@ -718,6 +785,9 @@ export function ServerPage(props: {
   }
   return (
     <div className="stack">
+      {/* its one update notice (the app-wide Files bar and the top bar leave it to this; Health
+          has the full Updates block instead) */}
+      {!role && tab !== "health" && <ServerUpdates s={s} scan={scan} busy={busy("apply-updates")} onUpdate={() => applyUpdates(s)} onHealth={() => void pick("health")} />}
       <div className="server-top">
         <button className="link back" onClick={back}>{tr("servers:serverPage.allServers")}</button>
         <div className="row between">
@@ -770,8 +840,6 @@ export function ServerPage(props: {
           <div>{tr("servers:serverPage.itsPlayingClassicNowPicking", { safemode: data.state.safemode })}</div>
         </div>
       )}
-      {!role && s.updating && <div className="banner" role="status"><UpdateProgress restarts={s.restarts_after} phase={s.update_phase} job={s.update_job} /></div>}
-      {!role && !s.updating && s.update_queued && <div className="banner" role="status"><div>{tr("servers:serverPage.itsLonerStrikeUpdatesAre")}</div></div>}
       {role && (
         <div className="banner" role="status">
           <div>
@@ -853,9 +921,6 @@ export function ServerPage(props: {
           ) : (
           // (a tab that fails leaves the page and its bar, so the other tabs are still a click away)
           <PageBoundary key={tab}>
-          {tab === "overview" && !role && !s.updating && !s.update_queued && !!s.outdated?.length && (
-            <p className="muted small-note"><Trans t={tr} k="servers:serverPage.lonerStrikeUpdatesAreWaiting" components={{ TabLink: <TabLink tab="health">{""}</TabLink> }} /></p>
-          )}
           {tab === "overview" && !role && <NextSteps server={s} onTab={(t) => void pick(t)} />}
           {tab === "overview" && (s.shared && s.maxplayers === undefined ? <Skeleton rows={3} /> : <ServerDetails key={s.shared ? "loaded" : s.id} server={s} maps={maps} onChanged={onChanged} />)}
           {tab === "join" && (
