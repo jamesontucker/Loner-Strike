@@ -741,6 +741,7 @@ pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/coop/friend/offnight", "co-op Career: only on the sharing listener, for a friend's Loner-Strike with its own key (career/coop/link.rs guard); never the app window's"),
     ("POST", "/api/coop/friend/card", "co-op Career: only on the sharing listener, for a friend's Loner-Strike with its own key (career/coop/link.rs guard); never the app window's"),
     ("POST", "/api/coop/friend/officer", "co-op Career: only on the sharing listener, for a friend's Loner-Strike with its own key (career/coop/link.rs guard); never the app window's"),
+    ("POST", "/api/coop/friend/forget", "co-op Career: only on the sharing listener, for a friend's Loner-Strike with its own key (career/coop/link.rs guard); never the app window's"),
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
     ("POST", "/api/cards/discord/hook", "sets the person's Discord webhook for share cards, a secret; posting a card there is /api/cards/discord/post (asks)"),
     ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own"),
