@@ -4,7 +4,8 @@
 //! - hns_2k12: seekers "South sweep" (stops where the hiders really hide; as good as no plan, the old book was worse);
 //! - jail_rehab: prisoners "Armory break" (prisoners won 32% against 11%);
 //! - bb_aztec: builders "West base" (the plan's base built in 35 of 35 rounds, builders 57% against 49%);
-//! - br_valley: squads "Spread drops" (squads land on the map's drops and follow their routes; neutral).
+//! - br_valley: squads "Spread drops" (squads land on the map's drops and follow their routes; neutral). Its 8 drops
+//!   are more groups than the Tactics editor makes: gm_battleroyale reads squads plans itself (16 groups at most).
 //!
 //! Setup (core-configs) writes each one beside the maps as maps/<map>.mode.lsp, in the core's hash, so it comes with
 //! updates like the era playbooks. The brain plays it where bot_ls_plans_fallback is "mode" (gm_tactics sets that on a
@@ -46,6 +47,14 @@ mod tests {
             assert!(text.is_ascii(), "{map}");
             let (t, skipped) = format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
             assert!(skipped.is_empty(), "{map}: {skipped:?}");
+            // (the groups as the brain takes them, 5 at most - "Spread roofs" has five; Battle Royale's squads plans
+            // have a group a drop, which gm_battleroyale reads itself, 16 at most; the rest is checked as the Tactics
+            // editor would, up to its own groups)
+            let mut t = t;
+            for p in t.plans.iter_mut() {
+                assert!(p.groups.len() <= if map.starts_with("br_") { 16 } else { 5 }, "{map} {}", p.name);
+                p.groups.truncate(format::MAX_GROUPS);
+            }
             assert!(format::problem(&t).is_none(), "{map}: {:?}", format::problem(&t));
             assert!(!t.plans.is_empty(), "{map}");
             // (a plan without modes= would also play in classic rounds on the map)
