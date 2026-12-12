@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open } from "./app-fakes";
+import { open, careerMenuItem, newCareerStep } from "./app-fakes";
 import { moreCareer as fakeCareer, noSideScroll, openMore, phone, shot } from "./more-fakes";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -46,7 +46,7 @@ test("Living world: presets, switches, how often, site music and drama save; a r
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-world");
   await expect(page.getByRole("heading", { name: "Living world and events" })).toBeVisible();
   await expect(page.locator('[data-preset="full"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("[data-feature]")).toHaveCount(9);
+  await expect(page.locator("[data-feature]")).toHaveCount(10);
   await expect(page.locator('[data-feature="claims"] small')).toHaveText("Full");
   await expect(page.locator("[data-normal-week] li").first()).toBeVisible();
   await expect(page.locator("[data-normal-week]")).toContainText("week 4");
@@ -179,7 +179,7 @@ test("#pickup: this week's PUG, a find to invite, who got noticed; reachable fro
   const { errors } = await openMore(page, c, "locker");
   await page.locator('[data-more-link="m-pickup"]').click();
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-pickup");
-  await expect(page.locator(".career-tabs").getByRole("tab", { name: /Locker room/ })).toHaveAttribute("aria-selected", "true");
+  await expect(careerMenuItem(page, "Locker room")).toHaveAttribute("data-open", "true");
   const lines = page.locator(".mp-pug .career-irc-line");
   expect(await lines.count()).toBeGreaterThanOrEqual(2);
   await expect(lines.last()).toContainText("<Leek>");
@@ -353,9 +353,13 @@ test("New career: Living world preset and Custom world (never Hardcore) go with 
     },
   });
   await page.getByRole("button", { name: "New career" }).click();
+  // (careerux: Consequences and Living world in How it plays, Custom world in More options)
+  await newCareerStep(page, "How it plays");
   const fate = page.getByRole("radiogroup", { name: "Consequences" });
   await fate.getByRole("radio", { name: /^Hardcore/ }).click();
+  await newCareerStep(page, "More options");
   await page.locator("[data-custom-toggle]").click();
+  await newCareerStep(page, "How it plays");
   await expect(fate.getByRole("radio", { name: /^Hardcore/ })).toBeDisabled();
   await expect(fate.getByRole("radio", { name: /^Hardcore/ })).toContainText("Not with a Custom world.");
   await expect(fate.getByRole("radio", { name: /^Standard/ })).toHaveAttribute("aria-checked", "true");

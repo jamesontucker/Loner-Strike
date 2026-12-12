@@ -395,3 +395,21 @@
 .rooms-estimate b { color: var(--signal); font-weight: 700; }
 .rooms-estimate span { color: var(--bone); }
 .rooms-length-row .rooms-row { flex-wrap: wrap; }
+/* careerux: every choice with its Recommended tag and what it costs */
+.rooms-rec-tag { font-style: normal; font-size: 11px; font-weight: 700; background: var(--ok); color: #1e2615; padding: 0 6px; margin-inline-start: 8px; vertical-align: 2px; text-transform: uppercase; letter-spacing: .04em; font-family: var(--text, inherit); }
+.rooms-time-chip { display: inline-block; justify-self: start; margin-top: 4px; font-size: 12px; color: var(--bone-faint); border: 1px dashed rgba(201, 207, 193, .4); padding: 0 6px; font-weight: 400; }
+/* New career › Quick start and the 4 steps (careerux) */
+.nc-quick { max-width: 860px; }
+.nc-q { list-style: none; margin: 12px 0 16px; padding: 0; display: grid; gap: 0; }
+.nc-q li { display: grid; grid-template-columns: 130px 1fr auto; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line, rgba(255,255,255,.08)); }
+.nc-q-val { min-width: 0; overflow-wrap: anywhere; }
+.nc-steps { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 12px; }
+.nc-steps button:not(.link) { font: inherit; background: none; border: 0; color: var(--muted, #a9b3a0); padding: 6px 2px; cursor: pointer; border-bottom: 2px solid transparent; min-height: 36px; }
+.nc-steps button[aria-current="step"] { color: var(--bone); border-bottom-color: var(--signal); font-weight: 700; }
+.nc-nav { margin-top: 12px; }
+@media (max-width: 600px) { .nc-q li { grid-template-columns: 1fr auto; } .nc-q li .rooms-lab { grid-column: 1 / -1; } }
+.nc-q-sub { color: var(--bone-dim); }
+.nc-quick h2 .rooms-rec-tag { font-size: 11px; }
+.nc-quick .rooms-row { align-items: center; gap: 12px; }
+.nc-quick .rooms-start-btn { width: auto; min-width: 260px; }
+@media (max-width: 600px) { .nc-quick .rooms-start-btn { width: 100%; } }

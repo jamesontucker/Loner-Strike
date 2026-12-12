@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerTab } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -53,7 +53,9 @@ function host() {
         posts.push([path, b]);
         switch (b.do) {
           case "on": hv.on = !!b.on; view.career.coop.on = hv.on; hv.cap = hv.on ? 10 : 8; return { ok: true };
-          case "invite": hv.invites.push({ id: "i1", expires: Math.floor(Date.now() / 1000) + 86000 }); return { ok: true, id: "i1", invite: INVITE };
+          // (careerux: an invite turns co-op on, as coop/mod.rs does)
+          case "invite": if (!hv.on) ((hv.on = true), (view.career.coop.on = true), (hv.cap = 10));
+            hv.invites.push({ id: "i1", expires: Math.floor(Date.now() / 1000) + 86000 }); return { ok: true, id: "i1", invite: INVITE };
           case "cancel-invite": hv.invites = []; return { ok: true };
           case "settings": Object.assign(hv.settings, b); return { ok: true };
           case "check": return { ok: true, results: [{ address: "203.0.113.40", ok: true }] };
@@ -78,27 +80,32 @@ test.describe("the host", () => {
     await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
   });
 
-  test("turns co-op on, makes one invite per friend, sees him join, sets the night's rules", async ({ page }) => {
+  test("Invite a friend turns co-op on, the app checks it's reachable, he joins, the night's rules", async ({ page }) => {
     const h = host();
     const { errors } = await open(page, { section: "career", handle: h.handle });
-    await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
+    await careerTab(page, "Team");
+    await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Friends" }).click();
     const panel = page.locator("[data-coop-host]");
     await expect(panel).toContainText("Friends play on your clan as themselves");
-    await panel.getByRole("button", { name: "Turn co-op on" }).click();
+    await panel.getByRole("button", { name: "Invite a friend" }).click();
     await expect(panel.getByRole("button", { name: "Turn co-op off" })).toBeVisible();
     await expect(panel).toContainText("Roster cap with co-op: 10");
-    await panel.getByRole("button", { name: "Make an invite" }).click();
     await expect(panel.locator("[data-coop-code]")).toContainText("LSC1.");
     await expect(panel.locator("[data-coop-friends]")).toContainText("Invite not used");
     await shot(page, "host-invite");
-    // reachable check, then a rule: believable pings back
-    await panel.getByRole("button", { name: "Check reachable" }).click();
-    await expect(panel.locator(".coop-checks")).toContainText("203.0.113.40: Reachable");
+    // (with co-op on the app checks by itself: reachable, so the network help stays folded)
+    await expect(panel.locator("[data-coop-reachable]")).toContainText("Friends can reach you at 203.0.113.40");
+    expect(h.posts.filter(([, b]) => b.do === "on")).toHaveLength(0);
+    // the night's rules are in Career settings › Co-op (careerux)
+    await careerTab(page, "Career settings");
+    await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Co-op" }).click();
     // (the box follows the saved setting: it changes once the host's app has it)
     await panel.getByLabel(/Show "BOT" on the scoreboard/).click();
     await expect.poll(() => h.posts.some(([, b]) => b.do === "settings" && b.pings === true)).toBe(true);
-    // Kev used it
+    // Kev used it (Team › Friends)
     h.kevJoins();
+    await careerTab(page, "Team");
+    await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Friends" }).click();
     await expect(panel.locator("[data-friend=m1]")).toContainText("Online", { timeout: 8000 });
     await expect(panel.locator("[data-friend=m1]")).toContainText("Entry");
     await shot(page, "host-friends");
@@ -198,7 +205,7 @@ test.describe("stage 2", () => {
     h.kevJoins();
     h.hv.suggestions = [{ id: "s1", from: "m1", name: "Kev", kind: "sign", text: "sign the awper from #pickup", taken: null, why: "", at: 0, week: 6 }];
     await open(page, { section: "career", handle: h.handle });
-    await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
+    await careerTab(page, "coop-rules");
     const s2 = page.locator("[data-coop-stage2]");
     await s2.getByLabel("Vote on").fill("T opening on de_dust2");
     await s2.getByLabel(/Choices/).fill("Long, Mid");
@@ -220,8 +227,11 @@ test.describe("the friend", () => {
     test.setTimeout(40_000);
     const f = friendApp();
     const { errors } = await open(page, { section: "career", handle: f.handle });
-    const box = page.locator("[data-coop-joined]");
+    // (careerux: with no clan joined yet it's one link, "Join a friend's clan ›")
+    await page.locator("button[data-coop-joined]").click();
+    const box = page.locator("section[data-coop-joined]");
     await expect(box).toContainText("Clans you play in");
+    // (your name in their clan comes from Steam where there is one)
     await box.getByLabel(/paste their invite/).fill(INVITE);
     await expect(box.locator("[data-coop-peek]")).toContainText("Basement Heroes, Gizmo's career");
     await box.getByRole("button", { name: "Join the clan" }).click();

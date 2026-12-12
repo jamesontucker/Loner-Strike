@@ -15,7 +15,7 @@ import "./feel.css";
 
 const K = (s: string) => `gameFeel.scrap.${s}`;
 
-export default function Scrapbook({ view, setView }: TabProps) {
+export default function Scrapbook({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
   const toast = useToast();
   const ask = useConfirm();
@@ -30,7 +30,11 @@ export default function Scrapbook({ view, setView }: TabProps) {
     return (
       <div className="mp" data-feel-scrapbook>
         <Hdr title={t(K("title"))} sub={t(K("sub"))} />
-        <section className="mp-box feel-empty mp-dim">{t(K("empty"))}</section>
+        <section className="mp-box feel-empty mp-dim">
+          {t(K("empty"))}{" "}
+          {/* (careerux: the empty scrapbook says how to fill it) */}
+          {openTab && <button type="button" className="link inline" onClick={() => openTab("m-world")}>{t("menu.scrapOn")}</button>}
+        </section>
       </div>
     );
   }

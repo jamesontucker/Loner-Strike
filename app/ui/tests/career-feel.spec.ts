@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerMenuItem } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const file = (name: string) => readFileSync(join(here, "fixtures", "career", name));
@@ -71,9 +71,12 @@ test("settings: the Living world preset sets every row, a switch makes it Custom
   const c = feelCareer("feel-settings");
   const { errors } = await openOn(page, c, "m-world");
   const box = page.locator("[data-feel-settings]");
+  // (careerux: the table is the preset's detail, behind Customize)
+  await expect(box).toBeHidden();
+  await page.getByText("Customize match extras").click();
   await expect(box).toBeVisible();
   await expect(box.locator("tbody tr")).toHaveCount(14);
-  await expect(box.locator("thead th.cur")).toHaveText("Standard");
+  await expect(box.locator("thead th.cur")).toHaveText("Lively");
   await expect(box.locator("[data-feel-custom]")).toHaveText("Custom");
   await expect(box.locator('[data-feel-row="matchinfo"] .feel-pill')).toHaveText("On");
   await expect(box.locator('[data-feel-row="salty"] .feel-pill')).toHaveText("On");
@@ -97,6 +100,7 @@ test("settings on a phone: the table fits", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const c = feelCareer("feel-settings");
   await openOn(page, c, "m-world");
+  await page.getByText("Customize match extras").click();
   await expect(page.locator("[data-feel-settings]")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await shot(page, "settings-phone");
@@ -138,7 +142,7 @@ test("the scrapbook: the final scoreboard card", async ({ page }) => {
   const book = page.locator("[data-feel-scrapbook]");
   await expect(book.locator(".feel-polaroid img")).toBeVisible();
   await expect(book.locator(".feel-polaroid figcaption")).toContainText("16 - 14");
-  await expect(page.locator(".career-tabs").getByRole("tab", { name: "Clan" })).toHaveAttribute("aria-selected", "true");
+  await expect(careerMenuItem(page, "Clan")).toHaveAttribute("data-open", "true");
   await shot(page, "scrapbook");
   expect(errors).toEqual([]);
 });
@@ -154,9 +158,11 @@ test("the overlay window over a Career night: HLTV viewers and the coach's goals
   await shot(page, "overlay");
 });
 
-test("the Overlay page's phone preview shows the viewers and a goal", async ({ page }) => {
+test("the overlay preview's phone shows the viewers and a goal", async ({ page }) => {
   const c = feelCareer("feel-after");
-  await openOn(page, c, "overlay");
+  // (careerux: no Overlay page in Career; the Match night page opens the preview)
+  await openOn(page, c, "night");
+  await page.getByRole("button", { name: "How it looks over the game" }).click();
   const pg = page.locator(".ovpage");
   await pg.getByRole("button", { name: /A Career match/ }).click();
   await pg.getByRole("button", { name: /Phone/ }).first().click();

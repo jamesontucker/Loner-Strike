@@ -522,7 +522,8 @@ export default function Team({ view, setView, openTab }: TabProps) {
             )}
           </div>
         </div>
-        <div className={`team-lfc-box${picking ? " is-dim" : ""}`}>
+        {/* (careerux: nobody looking, no box: an empty block says nothing) */}
+        {cands.length > 0 && <div className={`team-lfc-box${picking ? " is-dim" : ""}`}>
           <h2>{t("team2.lfc")}</h2>
           {cands.length ? (
             <div className="team-lfc">
@@ -545,7 +546,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
           ) : (
             <p className="muted">{t("team2.lfcEmpty")}</p>
           )}
-        </div>
+        </div>}
         <div className="team-sheet panel" aria-live="polite">
           {sel ? (
             <Sheet id={sel} view={view} setView={setView} openTab={openTab} ties={ties} nameOf={nameOf} onKick={() => setKicking(sel)} acts={lineupActs(sel)} />
@@ -563,7 +564,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
       {view.next && <Ringer view={view} setView={setView} />}
 
       {view.role && (
-        <div className="team-role">
+        <div className="team-role" id="cs-role">
           <RolePanel view={view} setView={setView} />
         </div>
       )}

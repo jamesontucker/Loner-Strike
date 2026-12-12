@@ -52,7 +52,7 @@
 .lg-q { width: 34px; height: 34px; border: 2px dashed #66705c; display: grid; place-items: center; color: #a5ae99; font-weight: 700; }
 
 /* the map and the table */
-.lg-two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; }
+.lg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 14px; }
 .lg-world-wrap { position: relative; }
 .lg-world { display: block; width: 100%; height: auto; max-height: 282px; }
 .lg-world path[data-reg] { fill: #69745d; cursor: pointer; transition: fill .12s; }
@@ -85,6 +85,10 @@
 @container (max-width: 1100px) {
   .lg-men .lg-man:nth-child(2) { display: none; }
   .lg-stage:not(.lg-ended) .lg-vsbox { width: min(640px, calc(100% - 2 * (150px + 3%) - 16px)); }
+}
+/* (careerux: the v5 League look holds down to a 1280 window with the sidebar: the map beside the
+   table, the season, playoffs and World Finals in one row; they stack only when it's narrow) */
+@container (max-width: 880px) {
   .lg-two { grid-template-columns: minmax(0, 1fr); }
   .lg-road { grid-template-columns: 1fr; }
 }
@@ -114,3 +118,5 @@
   .lg-fixtures .career-fixture { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "a score b" "how how how" "note note note" "map map map"; }
   .lg-fixtures .career-fx-how, .lg-fixtures .career-fx-map { text-align: center; }
 }
+/* careerux: phone hit targets */
+@media (max-width: 760px) { .lg-regions button { min-height: 44px; } }

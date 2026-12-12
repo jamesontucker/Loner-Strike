@@ -95,7 +95,7 @@ export default function GameFeel({ view, setView }: Pick<TabProps, "view" | "set
           <Switch on={f.mute} label={t(K("mute"))} disabled={busy("feel:mute")} onChange={(on) => save("mute", { mute: on })} />
         </label>
       </p>
-      <p className="mp-note">{t(K("when"))}</p>
+      <p className="mp-note">{t(K("lightMeans"))} {t(K("when"))}</p>
     </section>
   );
 }

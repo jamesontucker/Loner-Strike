@@ -8,10 +8,10 @@ import { useT } from "../../i18n";
 import { useNav } from "../../store";
 import { Info, LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
 import { failed, type Fail, type Summary, type View } from "./types";
+import type { TabProps } from "./tabProps";
 import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from "./parts";
 import NewCareer from "./NewCareer";
 import Fund from "./Fund";
-import { Crest } from "./art";
 import { syncCrests } from "./crestFiles";
 import Careers from "./Careers";
 import Week from "./Week";
@@ -19,22 +19,28 @@ import MatchNightPage from "./MatchNight";
 import ResultPage from "./ResultPage";
 import WhyLost from "./WhyLost";
 import Team from "./Team";
+import LineupStep from "./LineupStep";
 import LeagueTab from "./LeagueTab";
 import PracticeTab from "./PracticeTab";
 import Scouting from "./Scouting";
 import LockerTab from "./LockerTab";
 import ClanTab from "./ClanTab";
 import SettingsTab from "./SettingsTab";
-import OverlayTab from "./OverlayTab";
 import MorePage from "./more/MorePage";
-import { isMore, parentTab, MORE_PAGES } from "./more/pages";
+import { isMore, moreArg, MORE_PAGES } from "./more/pages";
+import { useCareerMenu } from "./careerMenu";
+import BrowserTab, { pushBrowser, useBrowserPage } from "./BrowserTab";
+import CoopHost from "./coop/CoopHost";
+import { GetReadyRail, GuideBar, Help, markSeen } from "./home";
+import { buildMenu, crumbs, endReady, inReady, markReady, menuParent, READY, startReady, WEB_PAGES } from "./nav";
+import { useNav as useAppNav } from "../../store";
 import { pick } from "./weekKit";
 import "./career.css";
 
-/** the clan's rooms, in the evening's order (UX-REVIEW: Week first) */
-export const TABS: Tab[] = ["week", "team", "league", "practice", "scouting", "locker", "clan"];
-/** pages reached from a tab or the top bar, not in the strip */
-const PAGES: Tab[] = ["result", "settings", "overlay", "tryouts", "night", "why", ...(Object.keys(MORE_PAGES) as Tab[])];
+/** the career's menu (careerux): one list in the app's sidebar, Home first (the old Week) */
+export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan", "settings"];
+/** pages reached from the menu's items or from a page (Practice and Scouting: Get ready's steps) */
+const PAGES: Tab[] = ["result", "lineup", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
 
 function saved(key: string, fallback: string) {
   try {
@@ -66,27 +72,92 @@ export default function Career() {
     const s = saved("ls.career.tab", "week") as Tab;
     return [...TABS, ...PAGES].includes(s) ? s : "week";
   });
-  const setTab = (v: Tab) => {
+  // a part of a page ("settings#storage": Career settings, scrolled to its Storage)
+  const [anchor, setAnchor] = useState("");
+  /** Moves to a page (or a part of one): the Browser's window, the guide's ticks, Get ready's
+   *  steps, a history entry (so the app's Back goes back a page in Career), and the top. */
+  const go = (raw: string, o: { back?: boolean } = {}) => {
+    const [v0, a = ""] = raw.split("#");
+    const v = v0 as Tab;
+    // (a page of the 2004 web: it opens in the Browser's window, on top of its history)
+    if (WEB_PAGES.includes(v)) pushBrowser(v, moreArg());
+    if (id) markSeen(id, v);
+    // (a night's steps: Get ready runs until you go elsewhere from the menu)
+    if (READY.includes(v) && !inReady()) startReady();
     keep("ls.career.tab", v);
     setTabState(v);
-    document.querySelector(".career")?.scrollIntoView?.({ block: "start" });
+    setAnchor(a);
+    if (!o.back) {
+      try {
+        const now = history.state as { career?: string } | null;
+        if (now?.career !== raw) history.pushState({ ls: 1, section: "career", server: null, career: raw }, "");
+      } catch {
+        /* history unavailable */
+      }
+    }
+    requestAnimationFrame(() => {
+      const el = a ? document.getElementById(`cs-${a}`) : null;
+      if (el) return el.scrollIntoView({ block: "start" });
+      // (the page opens at its top: every scrolling box above it back to 0)
+      for (let n: HTMLElement | null = document.querySelector(".career"); n; n = n.parentElement) if (n.scrollTop) n.scrollTop = 0;
+      window.scrollTo(0, 0);
+    });
   };
+  const setTab = (v: Tab) => go(v);
   const enter = (to: boolean) => {
     keep("ls.career.inside", to ? "1" : "");
     setInside(to);
+  };
+  /** Your careers, from inside one: its own history entry, so Back returns to the career and a
+   *  dialog or sheet closing on the list (history.back) stays on the list */
+  const leave = () => {
+    try {
+      history.pushState({ ls: 1, section: "career", server: null }, "");
+    } catch {
+      /* history unavailable */
+    }
+    enter(false);
   };
   // a tab asked for from elsewhere ("tab:overlay": Settings › Overlay's What it looks like), with a career open
   const focus = useNav((st) => st.focus);
   useEffect(() => {
     if (!focus?.startsWith("tab:")) return;
     useNav.getState().clearFocus();
-    const want = focus.slice(4) as Tab;
+    const want = (focus.slice(4) === "overlay" ? "settings" : focus.slice(4)) as Tab;
     if (![...TABS, ...PAGES].includes(want)) return;
     setTab(want);
     if (id) enter(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
   const [fundOpen, setFundOpen] = useState(false);
+  // (the page you open the app on is a Career entry too, so Back from the next page returns to it)
+  useEffect(() => {
+    try {
+      if (inside && !(history.state as { career?: string } | null)?.career) history.replaceState({ ...(history.state ?? {}), career: tab }, "");
+    } catch {
+      /* history unavailable */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // the app's Back (the mouse's, a swipe, ⌘[): a page back inside Career, then Your careers
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => {
+      const st = e.state as { ls?: number; section?: string; sheet?: number; career?: string } | null;
+      if (!st || st.ls !== 1 || st.section !== "career" || st.sheet) return;
+      if (st.career) {
+        enter(true);
+        go(st.career, { back: true });
+      } else enter(false);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+  // (the career opened on a page of the web: it's what the Browser's window shows)
+  useEffect(() => {
+    if (WEB_PAGES.includes(tab)) pushBrowser(tab, moreArg());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const loading = useRef(false);
 
   const loadList = useCallback(async () => {
@@ -254,29 +325,55 @@ export default function Career() {
   const c = view.career;
   const waiting = view.waiting;
   const fate = view.consequences;
-  const top = <CareerTop view={view} tab={tab} setTab={setTab} switchCareer={() => enter(false)} openFund={() => setFundOpen(true)} />;
+  const readyStep = READY.includes(tab) ? READY.indexOf(tab) : -1;
+  if (readyStep >= 0) markReady(tab);
+  const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} go={go} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
-  const bare = <CareerTop view={view} tab={tab} setTab={setTab} switchCareer={() => enter(false)} openFund={() => setFundOpen(true)} bare />;
+  const bare = <CareerHead view={view} tab={tab} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
   if (fate?.moved) return <div className="career">{bare}<section className="panel career-moved"><h2>{t("fate.movedTitle")}</h2><p>{t("fate.movedText")}</p></section></div>;
-  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab;
+  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
+  // (a page of the 2004 web, opened from anywhere: it opens in the Browser, which keeps its own history)
+  const browserPage = WEB_PAGES.includes(shown);
   return (
     <div className="career" data-tab={shown}>
+      <CareerMenuSync view={view} tab={shown} anchor={anchor} go={go} switchCareer={leave} openFund={() => setTab("fund")} />
       {top}
+      <GuideBar view={view} tab={shown} openTab={setTab} />
+      {readyStep >= 0 && <GetReadyRail view={view} tab={shown} openTab={setTab} />}
       {shown === "tryouts" && <Tryouts view={view} setView={setView} openTab={setTab} />}
       {shown === "week" && <Week view={view} setView={setView} openTab={setTab} />}
       {shown === "team" && <Team view={view} setView={setView} openTab={setTab} />}
       {shown === "league" && <LeagueTab view={view} setView={setView} openTab={setTab} />}
+      {shown === "lineup" && <LineupStep view={view} setView={setView} openTab={setTab} />}
       {shown === "practice" && <PracticeTab view={view} setView={setView} openTab={setTab} />}
       {shown === "scouting" && <Scouting view={view} setView={setView} openTab={setTab} />}
       {shown === "locker" && <LockerTab view={view} setView={setView} openTab={setTab} />}
       {shown === "clan" && <ClanTab view={view} setView={setView} openTab={setTab} />}
       {shown === "settings" && <SettingsTab view={view} setView={setView} openTab={setTab} />}
-      {shown === "overlay" && <OverlayTab view={view} setView={setView} openTab={setTab} />}
       {shown === "result" && <ResultPage view={view} setView={setView} openTab={setTab} />}
       {shown === "night" && <MatchNightPage view={view} setView={setView} openTab={setTab} />}
       {shown === "why" && <WhyLost view={view} setView={setView} openTab={setTab} />}
-      {isMore(shown) && <MorePage page={shown} view={view} setView={setView} openTab={setTab} />}
+      {shown === "coop" && (
+        <div className="wk-page coop-part-friends">
+          <section className="wk-hdr"><div><h2>{t("menu.friends")}</h2><p className="wk-dim">{t("menu.friendsSub")}</p></div></section>
+          <CoopHost view={view} setView={setView} openTab={setTab} />
+        </div>
+      )}
+      {shown === "coop-rules" && (
+        <div className="wk-page coop-part-rules">
+          <section className="wk-hdr"><div><h2>{t("menu.coopTitle")}</h2><p className="wk-dim">{t("menu.coopSub")}</p></div></section>
+          <CoopHost view={view} setView={setView} openTab={setTab} />
+        </div>
+      )}
+      {shown === "help" && <Help view={view} openTab={setTab} />}
+      {shown === "fund" && view.money && (
+        <div className="wk-page career-fund-page">
+          <Fund view={view} setView={setView} intro={t("menu.fundSub")} />
+        </div>
+      )}
+      {(shown === "browser" || browserPage) && <BrowserTab view={view} setView={setView} openTab={setTab} renderPage={(p, open) => pageFor(p, { view, setView, openTab: open })} />}
+      {isMore(shown) && !browserPage && <MorePage page={shown} view={view} setView={setView} openTab={setTab} />}
       {fundOpen && view.money && (
         <Sheet label={t("header.fund")} onClose={() => setFundOpen(false)} className="sheet career-fund-sheet">
           <Fund view={view} setView={setView} onClose={() => setFundOpen(false)} />
@@ -287,75 +384,94 @@ export default function Career() {
   );
 }
 
-/** The career's top bar (mockup v5): the career switcher, the rooms, the season line, the clan
- *  fund, Overlay and Settings. */
-function CareerTop({ view, tab, setTab, switchCareer, openFund, bare }: { view: View; tab: Tab; setTab: (t: Tab) => void; switchCareer: () => void; openFund: () => void; /** a dead or moved career: only the switcher */ bare?: boolean }) {
+/** A career page by its id, for the Browser's sheet (a link on a web page to something the app does
+ *  elsewhere: a match result, tryouts, the Locker room, the site customizer, a cup) */
+function pageFor(p: Tab, props: TabProps) {
+  switch (p) {
+    case "result":
+      return <ResultPage {...props} />;
+    case "why":
+      return <WhyLost {...props} />;
+    case "locker":
+      return <LockerTab {...props} />;
+    case "tryouts":
+      return <Tryouts view={props.view} setView={props.setView} openTab={props.openTab} />;
+    case "scouting":
+      return <Scouting {...props} />;
+    case "team":
+      return <Team {...props} />;
+    case "lineup":
+      return <LineupStep {...props} />;
+    case "league":
+      return <LeagueTab {...props} />;
+    case "night":
+      return <MatchNightPage {...props} />;
+    case "week":
+      return <Week {...props} />;
+  }
+  return isMore(p) ? <MorePage page={p} {...props} /> : null;
+}
+
+/** Publishes the career's menu to the sidebar (careerMenu.ts), and clears it on the way out. */
+function CareerMenuSync({ view, tab, anchor, go, switchCareer, openFund }: { view: View; tab: Tab; anchor: string; go: (to: string) => void; switchCareer: () => void; openFund: () => void }) {
   const { t } = useT("career");
   const c = view.career;
-  const fate = view.consequences;
-  const tabs = view.tryouts ? (["tryouts", ...TABS] as Tab[]) : TABS;
-  // "2nd of 8 in Open": your place in the league table, when there is one
   const table = view.table ?? [];
   const place = table.findIndex((r) => r.clan === c.clan.id);
-  // (before anyone has played, a place would only be the table's order)
   const started = table.some((r) => r.played > 0);
-  const division = c.league?.division || "open";
-  const ord = (n: number) => t("header.ord", { count: n, ordinal: true, n });
+  const division = t(`ladder.divisions.${c.league?.division || "open"}`);
+  const fund = c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`;
+  const line = `${t(`seasons.${c.season || "spring"}`)} ${c.year} · ${t("menu.week", { week: c.week })}${place >= 0 && started ? ` · ${t("header.ord", { count: place + 1, ordinal: true, n: place + 1 })}` : ` · ${division}`}`;
+  const items = buildMenu(view, t);
+  const parent = menuParent(tab);
+  // (in the Browser, the menu follows the window: a link to the forum lights League forums)
+  const inWindow = useBrowserPage();
+  useEffect(() => {
+    useCareerMenu.getState().set({
+      inside: true,
+      clan: { name: c.clan.name, tag: c.clan.tag, colors: c.clan.colors },
+      line,
+      fund: view.money ? fund : undefined,
+      items,
+      current: parent === "browser" ? (inWindow === "m-thread" ? "m-forum" : inWindow) : anchor ? `${tab}#${anchor}` : tab === "tryouts" ? "tryouts" : tab,
+      parent,
+      // (from the menu: Get ready's steps end there)
+      go: (id) => (endReady(), go(id)),
+      switchCareer,
+      openFund,
+    });
+  });
+  useEffect(() => () => useCareerMenu.getState().set({ inside: false }), []);
+  return null;
+}
+
+/** The career's page header (careerux): where you are, with each step a link, the career's badges,
+ *  and on a phone the career's menu (the same as the sidebar's). */
+function CareerHead({ view, tab, anchor = "", readyStep = -1, go, bare }: { view: View; tab: Tab; anchor?: string; readyStep?: number; go?: (to: string) => void; bare?: boolean }) {
+  const { t } = useT("career");
+  const fate = view.consequences;
+  const inWindow = useBrowserPage();
+  const trail = crumbs(view, tab, buildMenu(view, t), t, inWindow, readyStep, anchor);
   return (
-    <header className="career-top">
-      <button type="button" className="career-switch" onClick={switchCareer} title={t("header.switchCareer")}>
-        <Crest clan={c.clan} size={30} />
-        <span>
-          <b>{c.clan.name}</b>
-          <small>‹ {t("header.switchCareer")}</small>
-        </span>
-      </button>
-      {!bare && <nav className="career-tabs" role="tablist" aria-label={t("tabs.label")} onKeyDown={(e) => {
-        // the tabs pattern: arrows, Home and End move between the tabs
-        const i = tabs.indexOf(parentTab(tab) as Tab);
-        const to = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
-        if (to < 0 || i < 0) return;
-        e.preventDefault();
-        const nav = e.currentTarget;
-        setTab(tabs[to]);
-        requestAnimationFrame(() => nav.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus());
-      }}>
-        {tabs.map((id) => (
-          <button key={id} type="button" role="tab" aria-selected={parentTab(tab) === id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
-            {t(`tabs.${id}`)}
-            {id === "locker" && view.waiting > 0 && <span className="count" title={t("night.waitingAnswers", { count: view.waiting })} aria-label={t("night.waitingAnswers", { count: view.waiting })}>{view.waiting}</span>}
-          </button>
+    <header className="career-head">
+      <button type="button" className="btn career-menu-btn" aria-label={t("menu.open")} onClick={() => useAppNav.getState().setMoreOpen(true)}>☰ {view.career.clan.name}</button>
+      <nav className="career-crumb" aria-label={t("menu.where")}>
+        {trail.map((x, i) => (
+          <span key={i}>
+            {i > 0 && " › "}
+            {x.go && go ? <button type="button" className="link inline" onClick={() => go(x.go!)}>{x.label}</button> : i === trail.length - 1 ? <b aria-current="page">{x.label}</b> : x.label}
+          </span>
         ))}
-      </nav>}
-      {!bare && <div className="career-topstat">
+      </nav>
+      {!bare && (
         <span className="career-season-line">
-          {t("header.when", { season: t(`seasons.${c.season || "spring"}`), year: c.year, week: c.week })}
-          {place >= 0 && (
-            <>
-              {" · "}
-              {started ? <><b>{ord(place + 1)}</b> {t("header.ofIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}</> : t("header.clansIn", { count: table.length, division: t(`ladder.divisions.${division}`) })}
-            </>
-          )}
           {fate && fate.level !== "standard" && <span className={`career-badge fate-${fate.level}`}>{t(`fate.levels.${fate.level}.name`)}<Info text={t(`fate.levels.${fate.level}.text`)} /></span>}
           {view.more?.budget.custom && <span className="career-badge custom" data-custom-badge>{t("morePeople.nc.badge")}</span>}
           {view.clock?.pace === "realtime" && <span className="career-badge fate-clock">{t("clock.paces.realtime.name")}<Info text={t("clock.paces.realtime.text")} /></span>}
           {view.clock?.lost && <span className="career-badge lost">{t("clock.badgeLost")}</span>}
           {fate?.badgeLost && <span className="career-badge lost" title={t("fate.badgeLostInfo", { season: t(`seasons.${fate.badgeLost.season || "spring"}`), year: fate.badgeLost.year })}>{t(fate.badgeLost.fell ? "fate.badgeFell" : "fate.badgeLost")}</span>}
         </span>
-        {view.money ? (
-          <button type="button" className="career-fund-chip" onClick={openFund} title={t("header.fundInfo")}>
-            {t("header.fund")} <b>{c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`}</b> <span className="q" aria-hidden="true">?</span>
-          </button>
-        ) : (
-          <span className="career-fund-chip">
-            {t("header.fund")} <b>{c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`}</b>
-          </span>
-        )}
-        <span className="career-util">
-          <button type="button" aria-pressed={tab === "overlay"} onClick={() => setTab("overlay")}>{t("tabs.overlay")}</button>
-          <button type="button" aria-pressed={parentTab(tab) === "settings"} onClick={() => setTab("settings")}>{t("tabs.settings")}</button>
-        </span>
-      </div>}
+      )}
     </header>
   );
 }

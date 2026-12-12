@@ -10,7 +10,7 @@ import "./rooms.css";
 
 const money = (n: number) => (n < 0 ? `-$${-n}` : `$${n}`);
 
-export default function Fund({ view, setView, onClose }: { view: View; setView: (v: View) => void; onClose?: () => void }) {
+export default function Fund({ view, setView, onClose, intro }: { view: View; setView: (v: View) => void; onClose?: () => void; /** as a page: a line under the title */ intro?: string }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -29,6 +29,7 @@ export default function Fund({ view, setView, onClose }: { view: View; setView: 
   return (
     <section className="rooms-fund career-fund-panel" aria-labelledby="rooms-fund-title">
       <h2 id="rooms-fund-title">{t("rooms.fund.title", { fund: money(c.fund) })}</h2>
+      {intro && <p className="rooms-dim career-fund-intro">{intro}</p>}
       {onClose && <button type="button" className="rooms-x" autoFocus aria-label={t("rooms.fund.close")} onClick={onClose}>✕</button>}
       <p>{t("rooms.fund.intro")} {t("money.note", { chip: m.costs.chipIn })}</p>
 

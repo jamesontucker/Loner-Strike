@@ -24,6 +24,9 @@ const DIVS = ["open", "main", "premier", "invite"];
 /** Rival skill's range, season by season from the start year's spring (2004 unless picked), going
  *  up a league a year (curve.rs level: the setting's shift, more so higher up, and the years since
  *  the start; a little growth over a season) */
+/** Match simulation's levels (season.rs LEVELS) */
+const SIM_LEVELS = ["quick", "light", "balanced", "full"];
+
 export function rivalCurve(setting: string, from = 2004) {
   return Array.from({ length: 8 }, (_, i) => {
     const step = i >> 1;
@@ -126,6 +129,8 @@ function Sec({ n, title, children, sub }: { n: number; title: string; children: 
 export default function NewCareer({ start: begin, importCareer, busy, cancel }: { start: (own?: StartWith, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
   const [level, setLevel] = useState("standard");
+  const [door, setDoor] = useState<"quick" | number>("quick");
+  const [sim, setSim] = useState("balanced");
   // Living world preset and a Custom world (mockup v6 18; a Custom world is never Hardcore)
   const [livingWorld, setLivingWorld] = useState("standard");
   const [customWorld, setCustomWorld] = useState(false);
@@ -178,6 +183,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     ...(customWorld ? { custom_world: true } : {}),
     ...(startYear !== choices.default ? { start_year: startYear } : {}),
     ...(length !== "normal" ? { length } : {}),
+    ...(sim !== "balanced" ? { level: sim } : {}),
   });
   const go = () => {
     if (!ready) return;
@@ -199,18 +205,14 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const startButton = <BusyButton className="btn primary rooms-go rooms-start-btn" busy={busy} label={t("rooms.newc.startCareer")} busyLabel={t("first.starting")} disabled={!ready} onClick={go} />;
   const notReady = !paceOk ? t("rooms.newc.pickNights") : mode === "build" && !canMake ? t("rooms.newc.needName") : "";
 
-  return (
-    <div className="career rooms-new career-first">
-      <header className="rooms-hdr">
-        <div>
-          {cancel && <button type="button" className="rooms-back" onClick={cancel}>‹ {t("rooms.newc.back")}</button>}
-          <h1>{t("rooms.newc.title")}</h1>
-          <p className="rooms-dim">{t("rooms.newc.sub")}</p>
-        </div>
-      </header>
-      <div className="rooms-ncg">
-        <div className="rooms-ncl">
-          <Sec n={1} title={t("rooms.newc.world")}>
+  const secWhen = (n: number) => (
+          <Sec n={n} title={t("rooms.newc.more")}>
+            <div className="rooms-rl">
+              <span className="rooms-lab">{t("rooms.newc.simLevel")}</span>
+              <Seg radio label={t("rooms.newc.simLevel")} value={sim} set={setSim} disabled={busy} options={SIM_LEVELS.map((l) => ({ v: l, name: t(`league.levels.${l}.name`), sub: l === "balanced" ? t("rooms.newc.recommended") : undefined }))} />
+              <p className="rooms-small rooms-dim">{t(`league.levels.${sim}.text`)}</p>
+            </div>
+
             <p className="rooms-small rooms-dim">{t("rooms.newc.worldTextYear", { year: startYear, finale: choices.finale })}</p>
             <div className="rooms-rl rooms-when">
               <span className="rooms-lab">{t("rooms.newc.startYear")}</span>
@@ -241,9 +243,11 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                 <input value={code} maxLength={40} onChange={(e) => setCode(e.target.value.replace(/[^A-Za-z0-9-]/g, ""))} placeholder={t("era.codePlaceholder")} aria-label={t("era.code")} />
               </label>
             </details>
+            <CustomWorld only="custom" world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={(on) => { setCustomWorld(on); if (on && level === "hardcore") setLevel("standard"); }} busy={busy} />
           </Sec>
-
-          <Sec n={2} title={t("rooms.newc.fate")}>
+  );
+  const secFate = (n: number) => (
+          <Sec n={n} title={t("rooms.newc.fate")}>
             <div className="rooms-opts" role="radiogroup" aria-label={t("fate.title")}>
               {["relaxed", "standard", "hardcore"].map((l) => (
                 <button key={l} type="button" role="radio" aria-checked={level === l} className={`rooms-opt ${l}`} disabled={busy || (customWorld && l === "hardcore")} onClick={() => setLevel(l)}>
@@ -255,10 +259,10 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             </div>
             <p className="rooms-small rooms-dim rooms-note">{t("rooms.newc.fateNote")} {level !== "standard" && t(`fate.levels.${level}.text`)}</p>
             {level === "hardcore" && <p className="career-warn rooms-small">{t("fate.hardcoreWarn")}</p>}
-            <CustomWorld world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={(on) => { setCustomWorld(on); if (on && level === "hardcore") setLevel("standard"); }} busy={busy} />
           </Sec>
-
-          <Sec n={3} title={t("rooms.newc.pace")}>
+  );
+  const secPace = (n: number) => (
+          <Sec n={n} title={t("rooms.newc.pace")}>
             <div className="rooms-opts two" role="radiogroup" aria-label={t("clock.title")}>
               {["own", "realtime"].map((p) => (
                 <button key={p} type="button" role="radio" aria-checked={pace === p} className={`rooms-opt ${p === "realtime" ? "rt" : "op"}`} disabled={busy} onClick={() => setPace(p)}>
@@ -297,8 +301,9 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <p className="rooms-small rooms-dim rooms-note">{t("rooms.newc.nightsOwn")}</p>
             )}
           </Sec>
-
-          <Sec n={4} title={t("rooms.newc.rivals")}>
+  );
+  const secRivals = (n: number) => (
+          <Sec n={n} title={t("rooms.newc.rivals")}>
             <Seg radio label={t("rivals.title")} value={rivals} set={setRivals} disabled={busy} options={["gentle", "normal", "steep"].map((r) => ({ v: r, name: t(`rivals.${r}.name`), sub: t(`rooms.newc.rivalsSub.${r}`) }))} />
             <p className="rooms-small rooms-rivals-text">{t("rooms.newc.rivalsText")} {t(`rivals.${rivals}.text`)}</p>
             <RivalChart setting={rivals} from={startYear} />
@@ -306,8 +311,9 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <Trans t={t} k="rooms.newc.rivalsLineFrom" vars={{ lo: curve[0].lo, hi: curve[0].hi, lo2: curve[7].lo, hi2: curve[7].hi, y1: curve[0].year, y2: curve[7].year }} components={{ 0: <b className="rooms-sig" />, 1: <Term k="open" />, 2: <b className="rooms-sig" /> }} />
             </p>
           </Sec>
-
-          <Sec n={5} title={t("rooms.newc.you")}>
+  );
+  const secYou = (n: number) => (
+          <Sec n={n} title={t("rooms.newc.you")}>
             <div className="rooms-rl">
               <span className="rooms-lab">{t("rooms.newc.howPart")}</span>
               <Seg label={t("rooms.newc.howPart")} value={kind} set={setKind} options={(["player", "coach"] as const).map((k) => ({ v: k, name: t(`rooms.newc.kinds.${k}.name`), sub: t(`rooms.newc.kinds.${k}.sub`) }))} />
@@ -333,8 +339,9 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <p className="rooms-small rooms-dim">{caller === "bot" ? (mode === "build" ? t("rooms.newc.callerText.botOwn") : t("rooms.newc.callerText.bot")) : kind === "coach" ? t("rooms.newc.callerText.coach") : t("rooms.newc.callerText.you")}</p>
             </div>
           </Sec>
-
-          <Sec n={6} title={t("rooms.newc.clan")}>
+  );
+  const secClan = (n: number) => (
+          <Sec n={n} title={t("rooms.newc.clan")}>
             <Seg className="rooms-big2" label={t("rooms.newc.clan")} value={mode} set={setMode} options={(["take", "build", "file"] as const).map((k) => ({ v: k, name: t(`rooms.newc.starts.${k}.name`), sub: t(`rooms.newc.starts.${k}.sub`) }))} />
             {mode === "take" && (
               <>
@@ -428,6 +435,68 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               </div>
             )}
           </Sec>
+  );
+  const secLiving = () => <CustomWorld only="preset" world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={setCustomWorld} busy={busy} />;
+
+  // (careerux: two doors. Quick start lists every choice in plain words with Change links; "Set it up
+  // yourself" is 4 short steps with the summary beside them, and Start works from any step.)
+  const STEPS = ["clan", "you", "plays", "more"] as const;
+  const body = door === "quick" ? null : door === 1 ? secClan(1) : door === 2 ? secYou(2) : door === 3 ? (
+    <>
+      {secFate(3)}
+      <section className="rooms-box rooms-ncs">{secLiving()}</section>
+      {secPace(3)}
+      {secRivals(3)}
+    </>
+  ) : secWhen(4);
+  const row = (k: string, value: ReactNode, step: number) => (
+    <li key={k} data-quick={k}>
+      <span className="rooms-lab">{t(`rooms.newc.quick.${k}`)}</span>
+      <span className="nc-q-val">{value}</span>
+      <button type="button" className="link inline" onClick={() => setDoor(step)}>{t("rooms.newc.quick.change")}</button>
+    </li>
+  );
+  const quick = (
+    <section className="rooms-box nc-quick" data-quick-start>
+      <h2>{t("rooms.newc.quick.title")} <em className="rooms-rec-tag">{t("rooms.newc.quick.first")}</em></h2>
+      <ul className="nc-q">
+        {row("clan", <><b>{name}</b> {mode === "take" && sel?.premade && <span className="nc-q-sub">{t("rooms.newc.quick.clanStory")}</span>}</>, 1)}
+        {row("you", <>{youLine} · {callsLine}</>, 2)}
+        {row("results", <><b>{t(`fate.levels.${level}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.fateShort.${level}`)}</span></>, 3)}
+        {row("pace", <><b>{t(`clock.paces.${pace}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.paceShort.${pace}`)}</span></>, 3)}
+        {row("world", <><b>{t(`morePeople.world.presets.${livingWorld}.name`)}</b> <span className="nc-q-sub">{t(`morePeople.world.presets.${livingWorld}.text`)}</span></>, 3)}
+        {row("rivals", <><b>{t(`rivals.${rivals}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.rivalsSub.${rivals}`)}</span></>, 3)}
+        {row("more", <><b>{t("rooms.newc.quick.seasonLine", { year: startYear, length: t(`rooms.newc.lengths.${length}.name`).toLowerCase(), sim: t(`league.levels.${sim}.name`) })}</b> <span className="nc-q-sub">{lengthLine}</span></>, 4)}
+      </ul>
+      <div className="rooms-row">
+        {startButton}
+        <button type="button" className="btn" onClick={() => setDoor(1)}>{t("rooms.newc.quick.yourself")}</button>
+      </div>
+    </section>
+  );
+  return (
+    <div className="career rooms-new career-first">
+      <header className="rooms-hdr">
+        <div>
+          {cancel && <button type="button" className="rooms-back" onClick={cancel}>‹ {t("rooms.newc.back")}</button>}
+          <h1>{t("rooms.newc.title")}</h1>
+          <p className="rooms-dim">{door === "quick" ? t("rooms.newc.quick.lead") : t("rooms.newc.sub")}</p>
+        </div>
+      </header>
+      {door === "quick" ? quick : (
+      <div className="rooms-ncg">
+        <div className="rooms-ncl">
+          <nav className="nc-steps" aria-label={t("rooms.newc.quick.steps")}>
+            <button type="button" className="link inline" onClick={() => setDoor("quick")}>‹ {t("rooms.newc.quick.title")}</button>
+            {STEPS.map((k, i) => (
+              <button key={k} type="button" aria-current={door === i + 1 ? "step" : undefined} onClick={() => setDoor(i + 1)}>{i + 1}. {t(`rooms.newc.quick.step.${k}`)}</button>
+            ))}
+          </nav>
+          {body}
+          <div className="rooms-row nc-nav">
+            {(door as number) > 1 && <button type="button" className="btn" onClick={() => setDoor((door as number) - 1)}>‹ {t("rooms.newc.quick.back")}</button>}
+            {(door as number) < 4 && <button type="button" className="btn" onClick={() => setDoor((door as number) + 1)}>{t("rooms.newc.quick.next")} ›</button>}
+          </div>
         </div>
 
         <aside className="rooms-box rooms-ncr" aria-label={t("rooms.newc.summary")}>
@@ -458,10 +527,11 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
           {startButton}
         </aside>
       </div>
-      <div className="rooms-stick">
+      )}
+      {door !== "quick" && <div className="rooms-stick">
         <span className="rooms-small"><b>{name}</b> · {t("rooms.newc.springYear", { year: startYear })} · {t(`fate.levels.${level}.name`)} · {t(`rooms.careers.badges.${pace === "realtime" ? "realtime" : "own"}`)}</span>
         <BusyButton className="btn primary rooms-go" busy={busy} label={t("rooms.newc.startCareer")} busyLabel={t("first.starting")} disabled={!ready} onClick={go} />
-      </div>
+      </div>}
     </div>
   );
 }

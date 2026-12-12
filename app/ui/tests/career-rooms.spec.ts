@@ -6,12 +6,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerTab, careerMenuItem , careerNav } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
 const shot = (page: Page, name: string) => picture(page, `rooms-${name}`);
-const tab = (page: Page, name: string | RegExp) => page.locator(".career-tabs").getByRole("tab", { name });
+const tab = (page: Page, name: string) => careerNav(page, name);
 const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 /** the same state on a phone (390 x 844), then back */
 /** (inside a career, `mine`: only this screen's part; the shell's top bar is the coordinator's) */
@@ -103,9 +103,9 @@ test("the start page: Continue, the other careers with their More menus, the gra
   await phone(page, "careers");
   // Continue: inside, the week
   await hero.getByRole("button", { name: "Continue" }).click();
-  await expect(tab(page, "Week")).toHaveAttribute("aria-selected", "true");
+  await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
   // and back with Switch career
-  await page.getByRole("button", { name: /Switch career/ }).click();
+  await page.locator(".career-menu-who").click();
   await expect(page.locator(".rooms-hero")).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -139,18 +139,29 @@ test("the first time: the hero, Quick start with the recommended settings", asyn
   const c = career("none");
   const { errors } = await open(page, { section: "career", handle: c.handle });
   const first = page.locator(".rooms-first");
-  await expect(first.getByRole("heading", { name: "Run a 2004 Counter-Strike clan" })).toBeVisible();
-  await expect(page.locator(".rooms-empty")).toContainText("No careers yet");
+  await expect(first.getByRole("heading", { name: "Run a Counter-Strike clan" })).toBeVisible();
+  // (careerux: a first-timer gets no "No careers yet" box)
+  await expect(page.locator(".rooms-empty")).toHaveCount(0);
   await first.getByRole("button", { name: "lo3" }).click();
   await expect(page.getByRole("tooltip")).toContainText("live on three");
   await page.keyboard.press("Escape");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "first");
   await phone(page, "first");
-  await first.getByRole("button", { name: /Quick start/ }).click();
+  // New career opens on Quick start: every choice in plain words, each with Change
+  await first.getByRole("button", { name: "Start your first career" }).click();
+  const quick = page.locator("[data-quick-start]");
+  await expect(quick).toContainText("Basement Heroes");
+  await expect(quick.locator('[data-quick="world"]')).toContainText("Lively");
+  await expect(quick.locator('[data-quick="you"]')).toContainText("Captain, Anchor");
+  await expect(quick.locator('[data-quick="results"]')).toContainText("Standard");
+  await expect(quick.getByRole("button", { name: "Change" })).toHaveCount(7);
+  await shot(page, "quick-start");
+  await phone(page, "quick-start");
+  await quick.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/new", { consequences: "standard", pace: "own", women: 10, rivals: "normal", role: "player", pos: "anchor", caller: "bot" }]);
-  await expect(tab(page, "Week")).toHaveAttribute("aria-selected", "true");
+  await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
   expect(errors).toEqual([]);
 });
 
@@ -159,19 +170,25 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   await open(page, { section: "career", handle: c.handle });
   await page.getByRole("button", { name: "Start your first career" }).click();
   await expect(page.getByRole("heading", { name: "New career", level: 1 })).toBeVisible();
+  // Set it up yourself: 4 steps, the summary beside them; How it plays has Rival skill
+  await page.getByRole("button", { name: "Set it up yourself" }).click();
+  const steps = page.getByRole("navigation", { name: "New career steps" });
   const sum = page.locator(".rooms-ncr");
   await expect(sum).toContainText("Basement Heroes");
   await expect(sum).toContainText("Normal, 50–66 rising");
+  await steps.getByRole("button", { name: "3. How it plays" }).click();
   // Rival skill moves the range
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Steep/ }).click();
   await expect(sum).toContainText("Steep, 52–68 rising");
   await expect(page.locator(".rooms-rc svg")).toHaveAttribute("aria-label", /Invite, 2007/);
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Normal/ }).click();
-  // positions as cards, who calls
+  // positions as cards, who calls (step 2: You)
+  await steps.getByRole("button", { name: "2. You" }).click();
   await page.getByRole("radiogroup", { name: "Starting position" }).getByRole("radio", { name: /^AWPer/ }).click();
   await expect(sum).toContainText("Captain, AWPer");
   await expect(sum).toContainText("A bot teammate");
-  // the clans: the story clan first, then the league's
+  // the clans: the story clan first, then the league's (step 1: Your clan)
+  await steps.getByRole("button", { name: "1. Your clan" }).click();
   const list = page.getByRole("radiogroup", { name: "Take over a clan" });
   await expect(list.getByRole("radio")).toHaveCount(8);
   await list.getByRole("radio", { name: /Night Shift/ }).click();
@@ -191,6 +208,9 @@ test("New career: build your own, Real time's nights, Hardcore", async ({ page }
   const c = career("fresh");
   await open(page, { section: "career", handle: c.handle });
   await page.getByRole("button", { name: "New career" }).click();
+  await page.getByRole("button", { name: "Set it up yourself" }).click();
+  const steps = page.getByRole("navigation", { name: "New career steps" });
+  await steps.getByRole("button", { name: "3. How it plays" }).click();
   await page.getByRole("radiogroup", { name: "Consequences" }).getByRole("radio", { name: /^Hardcore/ }).click();
   await expect(page.getByText("Hardcore can't be turned on later.")).toBeVisible();
   await page.getByRole("radiogroup", { name: "Pace" }).getByRole("radio", { name: /^Real time/ }).click();
@@ -198,6 +218,7 @@ test("New career: build your own, Real time's nights, Hardcore", async ({ page }
   await nights.getByRole("button", { name: "Friday" }).click();
   await page.getByRole("group", { name: "Match time" }).getByRole("button", { name: /9:00/ }).click();
   await expect(page.locator(".rooms-ncr .rooms-bdg.ultimate")).toHaveText("The ultimate run");
+  await steps.getByRole("button", { name: "1. Your clan" }).click();
   await page.getByRole("group", { name: "Your clan" }).getByRole("button", { name: /Build your own/ }).click();
   const sum = page.locator(".rooms-ncr");
   await expect(sum.getByRole("button", { name: "Start career" })).toBeDisabled();
@@ -218,8 +239,9 @@ test("the clan fund: the ledger, what it pays for, keeping Vent", async ({ page 
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
   const c = career("role");
   await open(page, { section: "career", handle: c.handle });
-  await page.locator(".career-fund-chip").click();
-  const fund = page.getByRole("dialog");
+  // (careerux: the fund is a page, opened from the menu's fund line)
+  await page.locator(".career-menu-fund").click();
+  const fund = page.locator(".career");
   await expect(fund.getByRole("heading", { name: "Clan fund: $38" })).toBeVisible();
   const led = fund.locator(".rooms-led");
   await expect(led.locator("tr")).toHaveCount(4);
@@ -233,15 +255,14 @@ test("the clan fund: the ledger, what it pays for, keeping Vent", async ({ page 
   await fund.getByRole("checkbox", { name: /Vent/ }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/money", { what: "vent", on: false }]);
-  await fund.getByRole("button", { name: "Close" }).click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "fund");
 });
 
 test("the Locker room: IRC modes, nick colors, the person with an away message and memories", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
   const c = career("role");
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  await tab(page, /Locker room/).click();
+  await tab(page, "Locker room").click();
   // the waiting mark explains itself
   await expect(page.locator(".career-irc-bang").first()).toHaveAttribute("title", "waiting for your answer");
   // @ for the caller, + for the bench
@@ -274,7 +295,7 @@ test("Settings: this career's recordings, every career's size, its own settings"
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
   const c = career("hardcore-warn");
   await open(page, { section: "career", handle: c.handle });
-  await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
+  await careerTab(page, "Career settings");
   await expect(page.getByRole("heading", { name: "Career settings", level: 1 })).toBeVisible();
   const store = page.locator(".rooms-storage");
   await expect(store.getByRole("radio", { name: /The last 10 matches/ })).toHaveAttribute("aria-checked", "true");
@@ -294,7 +315,5 @@ test("Settings: this career's recordings, every career's size, its own settings"
   await page.getByRole("alertdialog").getByRole("button", { name: "Make it Standard" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
-  // the overlay's settings are app-wide: a link to its page
-  await page.getByRole("button", { name: "Overlay page" }).click();
-  await expect(page.locator(".career-util").getByRole("button", { name: "Overlay" })).toHaveAttribute("aria-pressed", "true");
+  // (careerux: no Overlay page in Career; the overlay's settings are the app's, in Settings › Overlay)
 });

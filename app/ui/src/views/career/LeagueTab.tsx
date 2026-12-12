@@ -14,6 +14,8 @@ import { WORLD } from "./worldmap";
 import { goTo } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
+import { ReputationBox, type Reputation } from "./Week";
+import "./week.css";
 import MoreLinks from "./more/Links";
 import { PastChampions } from "./pastKit";
 import { ShareButton } from "../../share/ShareButton";
@@ -418,7 +420,13 @@ export function League({ view, setView, openTab }: TabProps) {
         </section>
       )}
       <PastChampions view={view} />
-      <section>
+      {/* (careerux: scrim reputation lives with the league now, not on Home) */}
+      {/* (once there's something to say: a scrim played, or a line about how you've treated other clans) */}
+      {(view as View & { reputation?: Reputation }).reputation && (c.nights.some((n) => n.state === "done" && n.kind === "scrim") || ((view as View & { reputation?: Reputation }).reputation?.lines.length ?? 0) > 0) && (
+        <section className="wk-three"><ReputationBox rep={(view as View & { reputation?: Reputation }).reputation} /></section>
+      )}
+      {/* (careerux: no news yet, no box) */}
+      {s.news.some((n) => n.week === latest && n.key !== "news.week") && <section>
         <SectionHead title={t("league.news")} />
         {s.news.length ? (
           <ul className="panel career-news">
@@ -432,7 +440,7 @@ export function League({ view, setView, openTab }: TabProps) {
         ) : (
           <p className="panel muted">{t("league.noNews")}</p>
         )}
-      </section>
+      </section>}
       <p className="lg-dim lg-small lg-settings-link">
         {t("league2.simNow", { level: t(`league.levels.${s.level}.name`) })}{s.paused ? ` ${t("league.pausedNote")}` : ""}{" "}
         <button type="button" className="link inline" onClick={() => openTab("settings")}>{t("league2.toSettings")}</button>

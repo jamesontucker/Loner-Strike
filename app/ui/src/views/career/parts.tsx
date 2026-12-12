@@ -11,11 +11,11 @@ import type { MoreTab } from "./more/pages";
 import { TrailSwitch } from "../TrailSwitch";
 
 
-export type Tab = "tryouts" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | MoreTab;
+export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "m-news" | MoreTab;
 
 export type StartWith = NewClan | { roster: string } | { takeover: string };
 export type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
-export type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number; rivals?: string; seed?: string; role?: string; pos?: string; caller?: string; /** the Living world preset (events.rs) and a Custom world (budget.rs; never Hardcore) */ world?: string; custom_world?: boolean; /** the start year (2003-2007) and season length (length.rs); left out: 2004, normal */ start_year?: number; length?: string };
+export type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number; rivals?: string; seed?: string; role?: string; pos?: string; caller?: string; /** the Living world preset (events.rs) and a Custom world (budget.rs; never Hardcore) */ world?: string; custom_world?: boolean; /** the start year (2003-2007) and season length (length.rs); left out: 2004, normal */ start_year?: number; length?: string; /** the Match simulation level (season.rs; careerux: More options); left out: Balanced */ level?: string };
 export type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
 export const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
 export const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
@@ -373,6 +373,8 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
               <select value={r.pos} aria-label={t("role.pos")} disabled={busy(key)} onChange={(e) => set({ pos: e.target.value })}>
                 {r.positions.map((p) => <option key={p} value={p}>{t(`lineup.pos.${p}`)}</option>)}
               </select>
+              {/* (careerux: each choice says what it does, right where you choose it) */}
+              <small className="career-role-why">{t(`rooms.newc.posText.${r.pos}.text`).replace(/<\/?\d>/g, "")} {r.pos === "anchor" && t("role.easiest")}</small>
             </label>
           )}
           <label>
@@ -381,10 +383,16 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
               <option value="you">{t("role.youCall")}</option>
               {mine.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
+            <small className="career-role-why">{t(r.caller === "you" ? "rooms.newc.callerText.you" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
           </label>
           {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
         </div>
-        {r.kind !== "coach" && <TrailSwitch />}
+        {r.kind !== "coach" && (
+          <div className="career-role-trail">
+            <TrailSwitch />
+            <small className="career-role-why">{t("role.trailWhy")}</small>
+          </div>
+        )}
         {r.caller !== "you" && <p className="muted">{t(gk("role.howToCall", mine.find((p) => p.id === r.caller)?.g), { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
       </div>
     </section>

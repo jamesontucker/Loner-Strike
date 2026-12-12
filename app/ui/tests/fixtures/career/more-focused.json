@@ -2622,6 +2622,10 @@
       "features": [
         {
           "id": "site",
+          "on": true
+        },
+        {
+          "id": "news",
           "on": false
         },
         {

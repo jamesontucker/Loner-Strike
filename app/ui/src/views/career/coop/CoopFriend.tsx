@@ -17,11 +17,18 @@ const enc = encodeURIComponent;
 
 /** The Careers page's section: clans you play in, Join a friend's clan, the co-op Hall of Fame copies */
 export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
+  // (careerux: a link until you want it, unless you already play in a friend's clan)
+  const [want, setWant] = useState(false);
   const { t } = useT("coop");
   const [list, setList] = useState<Joined[] | null>(null);
   const [paste, setPaste] = useState("");
   const [peek, setPeek] = useState<{ clan: string; host: string; game: string } | null>(null);
   const [name, setName] = useState("");
+  // (careerux: your name in their clan comes from Steam (or the name set in your game) when there is one)
+  useEffect(() => {
+    if (!ON_THIS_COMPUTER) return;
+    getJson<{ name?: string | null }>("/api/control/whoami").then((r) => r?.name && setName((n) => n || String(r.name))).catch(() => undefined);
+  }, []);
   const { run, busy } = useActions();
   const toast = useToast();
   const load = useCallback(() => getJson<{ joined: Joined[] }>("/api/coop/joined").then((r) => setList(r?.joined ?? [])).catch(() => setList([])), []);
@@ -52,6 +59,13 @@ export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
       await load();
       if (r.joined) openClan(r.joined.id);
     }, t("join.joining"));
+  if (!want && list !== null && list.length === 0) {
+    return (
+      <p className="coop-join-link">
+        <button type="button" className="link" onClick={() => setWant(true)} data-coop-joined>{t("joinLink")}</button>
+      </p>
+    );
+  }
   return (
     <section className="rooms-box coop-box" data-coop-joined>
       <span className="rooms-kicker">{t("joined.kicker")}</span>
@@ -69,7 +83,7 @@ export function CoopJoined({ openClan }: { openClan: (id: string) => void }) {
       <div className="coop-join">
         <label className="coop-field">{t("join.paste")}<textarea rows={2} value={paste} placeholder="LSC1.…" onChange={(e) => check(e.target.value)} disabled={!ON_THIS_COMPUTER} /></label>
         {peek && <p className="rooms-small" data-coop-peek>{t("join.peek", { clan: peek.clan, host: peek.host, game: t(`games.${peek.game}`) })}</p>}
-        <div className="rooms-row">
+        <div className="rooms-row coop-joinrow">
           <label className="coop-field small">{t("join.name")}<input value={name} maxLength={24} placeholder={t("join.nameHint")} onChange={(e) => setName(e.target.value)} /></label>
           <BusyButton className="btn primary" busy={busy("coop:join")} label={t("join.btn")} busyLabel={t("join.joining")} disabled={!peek || !ON_THIS_COMPUTER} onClick={join} />
         </div>

@@ -187,7 +187,7 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
         let resume = c.night(night).is_some_and(|n| n.so_far.is_some());
         let coach = super::super::role::coach(&c);
         let n = super::super::ready_to_start(&mut c, night, "coop", resume)?;
-        // (the Manager-coach watches from the side; his five play it, people included)
+        // (the Coach watches from the side; his five play it, people included)
         if coach {
             n.extra.insert("watch".into(), json!(true));
         } else {

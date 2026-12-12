@@ -1,0 +1,233 @@
+// Home (careerux): the first-week guide, "Needs you" and Get ready's steps. Home itself is the old
+// Week page (Week.tsx) with the next night up top; these are its new parts.
+import { useState } from "react";
+import { useT } from "../../i18n";
+import { useConfirm } from "../../ui";
+import type { Tab } from "./parts";
+import type { TabProps } from "./tabProps";
+import { oldWaiting, type Night, type View } from "./types";
+import { featureOn } from "./more/Links";
+import { openMore } from "./more/pages";
+import { READY, readySeen } from "./nav";
+
+const SEEN = "ls.career.guide.seen";
+const OFF = "ls.career.guide.off";
+
+function read(key: string): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? "[]") as string[];
+  } catch {
+    return [];
+  }
+}
+/** A page you've opened, for the guide's ticks (Career.tsx calls it on every move) */
+export function markSeen(career: string, tab: string) {
+  try {
+    const all = read(SEEN);
+    const k = `${career}:${tab}`;
+    if (!all.includes(k)) localStorage.setItem(SEEN, JSON.stringify([...all, k].slice(-200)));
+  } catch {
+    /* private window: the guide just doesn't tick */
+  }
+}
+
+/** Get ready's first step: tonight's lineup (careerux: a real step, then Scout them, Plan & practice, Play) */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const readyStart = (_n: Night): Tab => "lineup";
+
+const DONE = "ls.career.guide.done";
+const write = (key: string, v: string[]) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(v.slice(-300)));
+  } catch {
+    /* private window */
+  }
+};
+
+export type GuideStep = { id: string; page: Tab; done: boolean };
+/** The first-week guide (careerux): six steps you do anyway. A step is done when you've done it
+ *  (answered, played) or pressed Next on its page; the ones after the current step are locked.
+ *  It runs until the first match night is played, or until Skip (Career settings › Help brings it
+ *  back). */
+export function useGuide(view: View) {
+  const c = view.career;
+  const [, bump] = useState(0);
+  const off = read(OFF).includes(c.id);
+  const flag = (step: string) => read(DONE).includes(`${c.id}:${step}`);
+  const seen = (tab: string) => read(SEEN).includes(`${c.id}:${tab}`);
+  const played = c.nights.some((n) => n.state === "done");
+  const steps: GuideStep[] = [
+    { id: "team", page: "team", done: flag("team") },
+    { id: "locker", page: "locker", done: flag("locker") || (seen("locker") && !oldWaiting(c)) },
+    { id: "ready", page: "practice", done: flag("ready") || played },
+    { id: "play", page: "night", done: flag("play") || played },
+    { id: "result", page: "result", done: flag("result") || (played && seen("result")) },
+    { id: "match", page: "scouting", done: c.nights.some((n) => n.state === "done" && n.kind === "match") },
+  ];
+  const at = steps.findIndex((x) => !x.done);
+  // (only a career's first week: until its first match night is played)
+  const active = !off && at >= 0 && !steps[5].done;
+  return {
+    steps,
+    at,
+    active,
+    cur: active ? steps[at] : null,
+    /** this step's done (its Next button) */
+    next: () => {
+      if (at >= 0) write(DONE, [...read(DONE), `${c.id}:${steps[at].id}`]);
+      bump((n) => n + 1);
+    },
+    skip: () => {
+      write(OFF, [...read(OFF), c.id]);
+      bump((n) => n + 1);
+    },
+  };
+}
+/** The guide again, from the start (Career settings › Help) */
+export function restartGuide(career: string) {
+  write(OFF, read(OFF).filter((x) => x !== career));
+  write(DONE, read(DONE).filter((x) => !x.startsWith(`${career}:`)));
+  write(SEEN, read(SEEN).filter((x) => !x.startsWith(`${career}:`)));
+}
+
+/** The guide's bar, under the breadcrumb on every Career page while it runs: where you are in it,
+ *  what to do on this page (or where to go), and the steps, the later ones locked. */
+export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTab"> & { tab: Tab }) {
+  const { t } = useT("career");
+  const ask = useConfirm();
+  const g = useGuide(view);
+  if (!g.active || !g.cur) return null;
+  const cur = g.cur;
+  const here = tab === cur.page || (cur.id === "ready" && (tab === "scouting" || tab === "practice"));
+  const home = tab === "week";
+  const skip = async () => {
+    if (await ask(t("guide.skipAsk"), { ok: t("guide.skip") })) g.skip();
+  };
+  return (
+    <section className="hm-guide" aria-label={t("guide.title")} data-guide-step={cur.id}>
+      <div className="hm-guide-now">
+        <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })} · {t(`guide.steps.${cur.id}.title`)}</span>
+        {/* (careerux: a clanmate walks you through it, in the clan's own voice) */}
+        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(`guide.steps.${cur.id}.here`, { name: waiter(view.career) || mate(view) }) : t(`guide.steps.${cur.id}.text`)}</p>
+        <div className="hm-guide-row">
+          {/* (Home: the Next up card carries the step's button, so the page has one) */}
+          {here ? (
+            cur.id !== "play" && cur.id !== "match" && <button type="button" className="btn primary small" onClick={g.next}>{t("guide.next")}</button>
+          ) : (
+            !home && <button type="button" className="btn primary small" onClick={() => openTab(cur.page)}>{t(`guide.steps.${cur.id}.go`)}</button>
+          )}
+          <button type="button" className="link hm-guide-skip" onClick={skip}>{t("guide.skip")}</button>
+        </div>
+      </div>
+      <ol className="hm-guide-steps">
+        {g.steps.map((x, i) => (
+          <li key={x.id} className={x.done ? "done" : i === g.at ? "cur" : "locked"}>
+            <button type="button" disabled={i > g.at} title={i > g.at ? t("guide.after", { n: i }) : undefined} onClick={() => openTab(x.page)}>
+              {i > g.at && <span aria-hidden="true">🔒 </span>}
+              {t(`guide.steps.${x.id}.title`)}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** Career settings › Help: the guide again, and where things are */
+export function Help({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
+  const { t } = useT("career");
+  const [done, setDone] = useState(false);
+  return (
+    <div className="wk-page hm-help">
+      <section className="wk-hdr"><div><h2>{t("menu.help")}</h2><p className="wk-dim">{t("help.sub")}</p></div></section>
+      <section className="wk-box">
+        <h2>{t("guide.title")}</h2>
+        <p className="wk-dim">{t("help.guideText")}</p>
+        <button type="button" className="wk-go" onClick={() => (restartGuide(view.career.id), setDone(true), openTab("week"))}>{t("help.guideAgain")}</button>
+        {done && <p className="wk-sm">{t("help.guideBack")}</p>}
+      </section>
+      <section className="wk-box">
+        <h2>{t("help.whereTitle")}</h2>
+        <ul className="hm-help-list">
+          {["week", "locker", "team", "league", "browser", "clan", "settings"].map((k) => (
+            <li key={k}><b>{t(k === "week" ? "tabs.home" : k === "settings" ? "menu.settings" : `tabs.${k}`)}</b> {t(`help.where.${k}`)}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+/** What waits for you this week, at most a few lines, each with its one button. Nothing: no box. */
+/** the clanmate who walks you through your first week: the bot caller, else the clan's most
+ *  team-minded player */
+export function mate(view: View) {
+  const c = view.career;
+  const mine = c.players.filter((p) => p.clan === c.clan.id && p.id !== "you");
+  const caller = mine.find((p) => p.id === view.role?.caller);
+  const best = [...mine].sort((a, b) => b.stats.teamwork - a.stats.teamwork)[0];
+  return (caller ?? best)?.name ?? "";
+}
+
+/** who waits in the Locker room first ("Answer Ethan007") */
+export function waiter(c: View["career"]) {
+  const e = (c.events ?? []).find((x) => x.answer == null);
+  return c.players.find((p) => p.id === e?.who)?.name ?? e?.who ?? "";
+}
+
+export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | "openTab"> & { /** the Next up card already says it */ skipLocker?: boolean }) {
+  const { t } = useT("career");
+  const c = view.career;
+  const rows: { key: string; text: string; go: string; act: () => void; tag?: string }[] = [];
+  if (view.waiting > 0 && !skipLocker) rows.push({ key: "locker", text: t("night.waitingAnswers", { count: view.waiting }), go: t("night.toLocker"), act: () => openTab("locker") });
+  const cup = view.more?.cups?.cup;
+  if (cup?.state === "offer" && featureOn(view, "cups")) rows.push({ key: "cup", tag: t("home.new"), text: t("home.cupOffer", { name: cup.name, entry: view.more?.cups.entry ?? 5, prize: view.more?.cups.prize ?? 30 }), go: t("home.look"), act: () => openMore(openTab as never, "m-cup") });
+  const tired = (view.more?.rest?.players ?? []).filter((p) => p.word === "tired" || p.word === "worn");
+  if (tired.length && featureOn(view, "burnout")) {
+    const names = tired.map((p) => c.players.find((x) => x.id === p.id)?.name ?? p.id);
+    rows.push({ key: "tired", text: t("home.tired", { count: names.length, names: names.join(", ") }), go: t("home.look"), act: () => openMore(openTab as never, "m-life") });
+  }
+  if (!rows.length) return null;
+  return (
+    <section className="hm-needs wk-box" aria-label={t("home.needs")}>
+      <h2>{t("home.needs")}</h2>
+      <ul>
+        {rows.map((r) => (
+          <li key={r.key}>
+            <span>{r.tag && <em className="hm-tag">{r.tag}</em>}{r.text}</span>
+            <button type="button" className="wk-btn wk-small" onClick={r.act}>{r.go}</button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Get ready's steps, over the five (Team), Scouting, Practice and the match night page: one way
+ *  through the evening, each step skippable, Play now in the same place on every step. A step is
+ *  ticked only once you've opened it. */
+export function GetReadyRail({ view, tab, openTab }: Pick<TabProps, "view" | "openTab"> & { tab: Tab }) {
+  const { t } = useT("career");
+  const next = view.career.nights.find((n) => n.state !== "done");
+  const i = READY.indexOf(tab);
+  if (i < 0 || !next) return null;
+  const seen = readySeen();
+  const play = () => {
+    if (tab !== "night") return openTab("night");
+    // (on the night itself: to its Play it / Watch / Let bots play)
+    document.querySelector(".wk-three-night")?.scrollIntoView({ block: "center" });
+  };
+  return (
+    <nav className="hm-rail" aria-label={t("menu.getReady")}>
+      {READY.map((s, k) => (
+        <button key={s} type="button" aria-current={s === tab ? "step" : undefined} className={s !== tab && seen.includes(s) ? "done" : ""} onClick={() => openTab(s)}>
+          <b>{k + 1}. {t(`home.steps.${s}.name`)}</b>
+          <small>{t(`home.steps.${s}.sub`)}</small>
+        </button>
+      ))}
+      <button type="button" className="hm-rail-play" onClick={play}>{t("home.playNow")}</button>
+    </nav>
+  );
+}
+
+export type { View };

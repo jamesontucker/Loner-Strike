@@ -443,3 +443,22 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 /* (on the first-time hero and the League stage the tile itself is see-through: nothing until drawn) */
 .rooms-first-art .career-portrait[data-state="loading"], .lg-stage .career-portrait[data-state="loading"], .rooms-first-art .career-portrait[data-state="none"], .lg-stage .career-portrait[data-state="none"] { background: none; animation: none; }
 .rooms-first-art .career-portrait[data-state="none"] svg, .lg-stage .career-portrait[data-state="none"] svg { display: none; }
+/* careerux: Your role explains each choice where it's made */
+.career-role-picks label { display: grid; gap: 4px; max-width: 360px; align-content: start; }
+.career-role-why { display: block; font-size: 12px; color: var(--bone-faint); line-height: 1.3; font-weight: 400; }
+.career-role-trail { display: grid; gap: 4px; max-width: 520px; margin-top: 8px; }
+/* careerux: the Fund as a page (Clan › Fund), not a dialog */
+.career-fund-page .rooms-fund h2 { font: 800 34px/1.05 var(--head, "Big Shoulders Stencil Display", Impact, sans-serif); letter-spacing: .02em; margin: 0 0 4px; }
+.career-fund-page .rooms-fund h3 { margin-top: 20px; }
+.career-fund-page .career-fund-intro { margin: 0 0 12px; }
+/* careerux: the Locker room's chat gets the width below 1200px; nicks and the profile go under it */
+@media (max-width: 1200px) {
+  .career-irc { grid-template-columns: 170px minmax(0, 1fr); }
+  .career-irc-main { grid-column: 2; min-width: 0; width: auto; max-width: none; }
+  .career-irc-side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+}
+@media (max-width: 700px) {
+  .career-irc { grid-template-columns: 1fr; }
+  .career-irc-main { grid-column: 1; }
+  .career-irc-chans { flex-wrap: wrap; }
+}

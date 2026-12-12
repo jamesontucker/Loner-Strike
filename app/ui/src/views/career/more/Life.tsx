@@ -43,7 +43,8 @@ export default function Life({ view, setView }: TabProps) {
               </tbody>
             </table>
           ) : (
-            <p className="mp-dim" data-away-none>{on ? t(P("life.nobody")) : t(P("life.off"))}</p>
+            // (careerux: nobody away, no line; the note below says how it works)
+            !on && <p className="mp-dim" data-away-none>{t(P("life.off"))}</p>
           )}
           <p className="mp-note mp-mt8">{t(P("life.note"))}</p>
         </section>

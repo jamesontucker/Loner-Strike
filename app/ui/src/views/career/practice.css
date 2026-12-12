@@ -108,3 +108,7 @@
   .pr-kc small { display: none; }
   .pr-kc b { font-size: 12px; }
 }
+/* careerux: a booked scrim needs one line, not the whole channel; the rules behind How it works */
+.pr-booked { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0; }
+.pr-how > summary { cursor: pointer; color: var(--signal); font-weight: 600; }
+.pr-how p { margin-top: 6px; }

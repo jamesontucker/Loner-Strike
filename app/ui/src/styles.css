@@ -2425,3 +2425,29 @@ html.overlay body { background: var(--bg); }
 .sidebar .hub-pages[data-more="both"] { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
 /* Get maps & more: where from (GameBanana here, Community for what's made with Loner-Strike) */
 .source-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+
+/* careerux: Career's menu inside the sidebar (HubNav CareerMenu) */
+.career-menu { margin: 4px 0 8px 6px; padding: 6px; background: var(--bg); box-shadow: var(--sunken); border-radius: 3px; }
+.career-menu-who { display: flex; align-items: center; gap: 8px; width: 100%; padding: 2px 4px 4px; border: 0; background: transparent; color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
+.career-menu-who:hover .career-menu-name small { color: var(--signal); }
+.career-menu-tag { flex: none; min-width: 30px; height: 30px; display: grid; place-items: center; padding: 0 4px; font-weight: 800; font-size: 13px; border: 2px solid; border-radius: 3px; background: var(--deep, #262b20); color: var(--signal); }
+.career-menu-name { min-width: 0; display: grid; }
+.career-menu-name b { font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.career-menu-name small { font-size: 12px; color: var(--bone-faint); font-weight: 600; }
+.career-menu-line { font-size: 12px; color: var(--bone-faint); padding: 0 6px 6px; margin-bottom: 4px; border-bottom: 1px solid rgba(0, 0, 0, .25); display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; }
+.career-menu-fund { border: 0; background: none; padding: 0; color: var(--bone-faint); font: inherit; cursor: pointer; }
+.career-menu-fund b { color: var(--signal); }
+.career-menu-fund:hover { color: var(--bone); }
+.career-menu-item .count, .career-menu-sub .count { margin-inline-start: auto; background: var(--signal); color: var(--signal-ink); padding: 0 6px; font-weight: 700; font-size: 12px; border-radius: 2px; }
+.career-menu-item[data-open] { color: var(--bone); }
+.career-menu-subs { margin: 1px 0 4px 26px; border-inline-start: 1px solid rgba(201, 207, 193, .2); }
+.career-menu-sub { display: flex; align-items: center; gap: 6px; width: 100%; padding: 3px 10px; border: 0; background: transparent; color: var(--bone-faint); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
+.career-menu-sub:hover { color: var(--bone); }
+.career-menu-sub[aria-current="page"] { color: var(--signal); font-weight: 700; }
+.career-menu-sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0, 0, 0, .3); }
+
+/* careerux review: the career block tighter, and only the career menu scrolls when it's long */
+.career-menu-line { padding-bottom: 4px; }
+@media (min-width: 761px) {
+  .career-menu { max-height: calc(100vh - 430px); min-height: 200px; overflow-y: auto; scrollbar-width: thin; }
+}

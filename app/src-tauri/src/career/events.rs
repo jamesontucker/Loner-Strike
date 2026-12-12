@@ -44,7 +44,7 @@ pub fn freq(c: &Career) -> &'static str {
 
 pub fn on(c: &Career, kind: &str) -> bool {
     let feat = match kind {
-        "drama" => "site",
+        "drama" => "news",
         "accuse" => "claims",
         "transfer" => "transfers",
         k => k,
@@ -134,13 +134,18 @@ pub fn view(c: &Career) -> Value {
 /// Living world (user, v6 review): extras behind one setting. Focused = core only, Standard (the
 /// default) = light extras, Full = everything; each feature can be switched on its own after.
 pub const PRESETS: &[&str] = &["focused", "standard", "full"];
-pub const FEATURES: &[&str] = &["site", "hltv", "cups", "burnout", "claims", "life", "gear", "transfers", "pickup"];
-const STANDARD: &[&str] = &["site", "hltv", "cups", "burnout"];
+/// (careerux: "site" is your clan site and the league forums, on at every level, Focused too: the
+/// Browser always has them; "news" is fragwire.net and the forum's drama threads, from Lively up)
+pub const FEATURES: &[&str] = &["site", "news", "hltv", "cups", "burnout", "claims", "life", "gear", "transfers", "pickup"];
+const STANDARD: &[&str] = &["site", "news", "hltv", "cups", "burnout"];
+/// what Focused keeps: the clan site and the league forums
+const FOCUSED: &[&str] = &["site"];
 
 pub fn preset(c: &Career) -> &'static str {
     match st(c)["world"].as_str() {
         Some("focused") => "focused",
         Some("full") => "full",
+        // ("lively" is Standard's name on screen: the saved id stays "standard")
         _ => "standard",
     }
 }
@@ -150,8 +155,12 @@ pub fn feature(c: &Career, f: &str) -> bool {
     if let Some(v) = st(c)["features"].get(f).and_then(|v| v.as_bool()) {
         return v;
     }
+    // (a save from before news split off the site: its own "site" switch off covered the news too)
+    if f == "news" && st(c)["features"].get("site").and_then(|v| v.as_bool()) == Some(false) {
+        return false;
+    }
     match preset(c) {
-        "focused" => false,
+        "focused" => FOCUSED.contains(&f),
         "full" => true,
         _ => STANDARD.contains(&f),
     }
@@ -159,6 +168,8 @@ pub fn feature(c: &Career, f: &str) -> bool {
 
 /// Sets the preset (clearing per-feature switches) and then any switches given
 pub fn set_world(c: &mut Career, preset: &str, features: &serde_json::Map<String, Value>) -> Result<(), String> {
+    // (the screen calls the middle level Lively; its saved id is still "standard")
+    let preset = if preset == "lively" { "standard" } else { preset };
     if !PRESETS.contains(&preset) {
         return Err(crate::i18n::Msg::new("career.badWorld", "That isn't one of the Living world settings.").en());
     }
@@ -176,6 +187,23 @@ pub fn world_view(c: &Career) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn focused_keeps_the_site_and_lively_is_standard() {
+        let mut c = super::super::new_career("ev2", "cstrike", 1);
+        // (careerux: the Browser's clan site and forums at every level; fragwire.net and drama from Lively up)
+        assert!(feature(&c, "site") && feature(&c, "news") && on(&c, "drama"), "Standard: site, news, drama");
+        set_world(&mut c, "focused", &serde_json::Map::new()).unwrap();
+        assert!(feature(&c, "site") && !feature(&c, "news") && !on(&c, "drama") && !feature(&c, "hltv"), "Focused: the site and forums only");
+        set_world(&mut c, "lively", &serde_json::Map::new()).unwrap();
+        assert_eq!(preset(&c), "standard", "Lively is saved as standard");
+        assert!(feature(&c, "news"));
+        // an older save with the site switched off by hand: no news either
+        let mut off = serde_json::Map::new();
+        off.insert("site".into(), json!(false));
+        set_world(&mut c, "standard", &off).unwrap();
+        assert!(!feature(&c, "site") && !feature(&c, "news") && !on(&c, "drama"));
+    }
 
     #[test]
     fn settings_scale_and_limits() {

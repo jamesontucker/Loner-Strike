@@ -25,7 +25,8 @@
     "sub": "While {{host}} is away you may start the ready check and set the five. {{host}}'s app still has to be on.",
     "in5": "One of the five",
     "other": "Swap with",
-    "swap": "Swap"
+    "swap": "Swap",
+    "hostSub": "An officer can start the ready check and swap the five while you're away. Your app still has to be on."
   },
   "online": "Online",
   "seen": "seen {{when}}",
@@ -78,7 +79,10 @@
     "reachable": "Reachable",
     "notReachable": "not reachable from here (a router may not loop back: ask a friend to try)",
     "none": "Add an address first.",
-    "ports": "Ports: co-op link TCP {{link}}, the night's game UDP {{game}}."
+    "ports": "Ports: co-op link TCP {{link}}, the night's game UDP {{game}}.",
+    "allGood": "Friends can reach you at {{address}}.",
+    "details": "Network details",
+    "help": "They can't reach you yet: how to fix it"
   },
   "set": {
     "title": "Co-op nights",
@@ -171,8 +175,8 @@
   "join": {
     "paste": "Join a friend's clan: paste their invite",
     "peek": "{{clan}}, {{host}}'s career ({{game}}).",
-    "name": "Your name for them",
-    "nameHint": "your Steam name",
+    "name": "Your name in their clan",
+    "nameHint": "from your Steam name",
     "btn": "Join the clan",
     "joining": "Joining…",
     "done": "You're in {{clan}}. Make your player next.",
@@ -309,6 +313,13 @@
     "alt": "The final scoreboard vs {{vs}} on {{map}}",
     "mine": "you {{k}}-{{d}}, {{adr}} damage a round, rating {{rating}}"
   },
+  "setWhy": {
+    "botTag": "On: bots show as BOT. Off (recommended): bots get believable pings, like a real scoreboard.",
+    "balance": "Recommended. More people in the five makes a stronger clan, so new clans in the league come in a bit stronger. Changes only between seasons.",
+    "binding": "Off (recommended): plan votes are advice and you pick. On: the vote decides. Never for money, the roster or kicks.",
+    "spectators": "Lets people who aren't playing watch a co-op night on its server."
+  },
+  "joinLink": "Join a friend's clan ›",
   "talked": {
     "kicker": "What the bots remember from what you said",
     "text": "Promises, plans, asks and arguments from #clan. The bots bring them up in matches. They're yours alone and stay on the host's computer.",

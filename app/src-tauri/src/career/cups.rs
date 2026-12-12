@@ -247,7 +247,7 @@ fn finish(c: &mut Career, v: &Value, place: &str, night: &str) {
     }
     let who = super::story::voice(c, "celery", "lead");
     super::story::say(c, "#clan", &who, &format!("more.irc.cupDone.{place}"), json!({"name": name, "prize": money}), night);
-    if events::feature(c, "site") {
+    if events::feature(c, "news") {
         let winner = c.clan_name(v["winner"].as_str().unwrap_or(""));
         super::site::news(c, "more.news.cup", json!({"name": name, "winner": winner}));
     }

@@ -109,3 +109,9 @@
 /* the overlay's settings: a line with their values, and the link to Settings › Overlay (their home) */
 .ovsetline { display: grid; gap: 4px; margin: 4px 0 10px; }
 .ovsetline p { margin: 0; }
+
+/* careerux: the preview as a sheet (Match night's and Settings › Overlay's "What it looks like"):
+   wide enough for the picture with the panel over it; the phone layout below 640px as before */
+.sheet.overlay-looks-sheet { width: min(1180px, 100%); padding: 16px 20px; }
+.sheet.overlay-looks-sheet .ovgame { margin-inline: 0; }
+@media (max-width: 600px) { .sheet.overlay-looks-sheet { padding: 12px; } }

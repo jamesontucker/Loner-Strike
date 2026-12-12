@@ -12,6 +12,7 @@ import { sectionLabel, sectionOf, TABS } from "./serverSections";
 import { useNav } from "./store";
 import { afterSheetBack, Sheet, useConfirm } from "./ui";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
+import { useCareerMenu } from "./views/career/careerMenu";
 
 export type HubStatus = Partial<Record<HubId, { hint?: string; pill?: ReactNode; dot?: "on" | "warn" }>>;
 
@@ -84,6 +85,7 @@ function Hub({ hub, n, here, open, current, status, servers, pagePill, greyed, o
         {pill}
         {!single && caret(open)}
       </button>
+      {hub.id === "career" && here && <CareerMenu picked={sheet ? () => onGo("career") : undefined} />}
       {open && !single && (
         <ScrollingPages id={id} label={label} current={current}>
           <HubPages hub={hub} current={current} servers={servers} pagePill={pagePill} greyed={greyed} onGo={onGo} sheet={sheet} />
@@ -177,6 +179,69 @@ function HubPages({ hub, current, servers, pagePill, greyed, onGo, sheet }: { hu
         );
       })}
     </>
+  );
+}
+
+/** Inside a career: the clan's pages (careerux), one menu instead of tabs, pills and top-bar
+ *  buttons. The item you're in unfolds its pages, like a hub. */
+function CareerMenu({ picked }: { /** (the phone's More sheet: closes after a pick) */ picked?: () => void }) {
+  const { t } = useT("career");
+  const m = useCareerMenu();
+  if (!m.inside) return null;
+  return (
+    <nav
+      className="career-menu"
+      aria-label={t("menu.label")}
+      onKeyDown={(e) => {
+        // (Up and Down move through the menu's items and pages, like a list)
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        const all = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+        const i = all.indexOf(document.activeElement as HTMLButtonElement);
+        if (i < 0) return;
+        e.preventDefault();
+        all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length]?.focus();
+      }}
+    >
+      <button type="button" className="career-menu-who" onClick={() => (m.switchCareer(), picked?.())} title={t("header.switchCareer")}>
+        <span className="career-menu-tag" style={{ background: m.clan?.colors?.[0], color: m.clan?.colors?.[2], borderColor: m.clan?.colors?.[1] }}>{m.clan?.tag}</span>
+        <span className="career-menu-name">
+          <b>{m.clan?.name}</b>
+          <small>{t("menu.yourCareers")} ›</small>
+        </span>
+      </button>
+      {(m.line || m.fund) && (
+        <div className="career-menu-line">
+          {m.line}
+          {m.fund && (
+            <button type="button" className="career-menu-fund" onClick={m.openFund} title={t("header.fundInfo")}>
+              {t("header.fund")} <b>{m.fund}</b>
+            </button>
+          )}
+        </div>
+      )}
+      {m.items.map((it) => {
+        const on = m.parent === it.id;
+        return (
+          <div key={it.id} className={it.divider ? "career-menu-sep" : undefined}>
+            <button type="button" className="nav-item hub-page career-menu-item" aria-current={m.current === it.id ? "page" : undefined} data-open={on || undefined} onClick={() => (m.go(it.id), picked?.())}>
+              <Icon name={it.icon} size={16} />
+              <span className="hub-page-name">{it.label}</span>
+              {!!it.count && <span className="count">{it.count}</span>}
+            </button>
+            {on && !!it.subs?.length && (
+              <div className="career-menu-subs" role="group" aria-label={it.label}>
+                {it.subs.map((s) => (
+                  <button key={s.id} type="button" className="career-menu-sub" aria-current={m.current === s.id ? "page" : undefined} onClick={() => (m.go(s.id), picked?.())}>
+                    {s.label}
+                    {!!s.count && <span className="count">{s.count}</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
   );
 }
 

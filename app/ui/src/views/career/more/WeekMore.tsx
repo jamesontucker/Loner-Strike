@@ -126,7 +126,8 @@ export function RestPanels({ view }: { view: View }) {
   const { t } = useT("career");
   const c = view.career;
   const rest = view.more?.rest;
-  if (!rest || !featureOn(view, "burnout")) return null;
+  // (careerux: on Home only when someone is tired; fresh bars say nothing)
+  if (!rest || !featureOn(view, "burnout") || !rest.players.some((p) => p.word === "tired" || p.word === "worn")) return null;
   const realtime = view.clock?.pace === "realtime";
   const { days } = weekDays(c, view.clock);
   const nextRest = c.nights.find((x) => x.state !== "done" && kindOf(x) === "rest");
@@ -157,6 +158,8 @@ export function RestPanels({ view }: { view: View }) {
           ))}
         </div>
       </div>
+      <details className="hm-how">
+        <summary>{t("home.howTired")}</summary>
       <div className="lg-g3">
         <div className="wk-box">
           <h2>{t("moreLeague.tired.makesTitle")}</h2>
@@ -184,6 +187,7 @@ export function RestPanels({ view }: { view: View }) {
           <p className="lg-note lg-mt8">{t("moreLeague.tired.chatNote")}</p>
         </div>
       </div>
+      </details>
     </div>
   );
 }

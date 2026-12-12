@@ -1,5 +1,5 @@
 // The app's own page with every request faked, for bots-tabs.spec.ts and play-page.spec.ts.
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 const set = (cvar: string, name: string, values: string, labels: string, value: string) => ({ cvar, name, cat: 1, scope: 1, value, values, labels, visible: 1 });
 const SETTINGS = [
@@ -111,3 +111,36 @@ export async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${process.env.LS_SHOTS}/${name}-${w.width}.png` });
   await page.setViewportSize(w);
 }
+
+/** Career's pages (careerux): the old tab names, reached the way the new navigation does. The menu's
+ *  items (Home, Locker room, Team, League, Browser, Clan, Career settings) are clicked in the app's
+ *  sidebar; a page inside Get ready or under a menu item (Practice, Scouting, Tryouts, Lineup...) is
+ *  opened through the page's own history, the same path Back and Forward take. */
+const CAREER_MENU: Record<string, string> = { week: "Home", "this week": "Home", home: "Home", "locker room": "Locker room", team: "Team", league: "League", browser: "Browser", clan: "Clan", settings: "Career settings", "career settings": "Career settings" };
+const CAREER_PAGE: Record<string, string> = { practice: "practice", scouting: "scouting", tryouts: "tryouts", lineup: "lineup", "match night": "night", result: "result" };
+export async function careerTab(page: Page, name: string) {
+  const k = name.toLowerCase();
+  if (CAREER_MENU[k]) return page.locator(".career-menu .career-menu-item").filter({ hasText: new RegExp(`^\\s*${CAREER_MENU[k]}\\s*\\d*\\s*$`) }).first().click();
+  const id = CAREER_PAGE[k] ?? k;
+  // (once the career is open: its page listens for Back and Forward)
+  await page.locator(".career-menu").waitFor();
+  await page.evaluate((career) => {
+    history.pushState({ ls: 1, section: "career", server: null, career }, "");
+    dispatchEvent(new PopStateEvent("popstate", { state: history.state }));
+  }, id);
+}
+/** the menu item (or the page) that's open now */
+export const careerMenuItem = (page: Page, name: string) => page.locator(".career-menu .career-menu-item").filter({ hasText: new RegExp(`^\\s*${CAREER_MENU[name.toLowerCase()] ?? name}\\s*\\d*\\s*$`) }).first();
+/** the old tab helper's stand-in: a menu item's Locator (click, toContainText, aria-current), or for
+ *  a page inside Get ready or under a menu item, something to click that opens it */
+export const careerNav = (page: Page, name: string): Locator => (CAREER_MENU[name.toLowerCase()] ? careerMenuItem(page, name) : ({ click: () => careerTab(page, name) } as unknown as Locator));
+/** New career (careerux): from Quick start into "Set it up yourself", at one of its 4 steps */
+export async function newCareerStep(page: Page, step: "Your clan" | "You" | "How it plays" | "More options") {
+  const yourself = page.getByRole("button", { name: "Set it up yourself" });
+  if (await yourself.isVisible()) await yourself.click();
+  const n = ["Your clan", "You", "How it plays", "More options"].indexOf(step) + 1;
+  await page.getByRole("navigation", { name: "New career steps" }).getByRole("button", { name: `${n}. ${step}` }).click();
+}
+/** the first-week guide off for these careers (home.tsx: ls.career.guide.off), for specs about
+ *  other things on a week-1 career */
+export const guideOff = (page: Page, ids: string[] = ["c-20430-1", "c-20430-2", "c-20430-3", "c-20430-5", "c-test"]) => page.addInitScript((ids) => localStorage.setItem("ls.career.guide.off", JSON.stringify(ids)), ids);

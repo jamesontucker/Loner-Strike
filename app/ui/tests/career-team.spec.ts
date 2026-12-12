@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerTab, careerNav, newCareerStep } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -16,7 +16,7 @@ const shot = async (page: Page, name: string) => {
   await page.mouse.move(2, 2);
   await picture(page, `career-team-${name}`);
 };
-const tab = (page: Page, name: string) => page.locator(".career-tabs").getByRole("tab", { name });
+const tab = (page: Page, name: string) => careerNav(page, name);
 /** nothing of the Team tab runs past the window's right edge (the shell's top bar is its own) */
 const noSideScroll = async (page: Page) => {
   const wide = await page.evaluate(() => [...document.querySelectorAll(".team-tab *")].filter((e) => !e.closest(".team-dlg") && e.getBoundingClientRect().right > window.innerWidth + 1).slice(0, 6).map((e) => `${e.tagName}.${e.className}`));

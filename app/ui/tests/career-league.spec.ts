@@ -6,11 +6,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerTab, careerNav, newCareerStep } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
-const tab = (page: Page, name: string) => page.locator(".career-tabs").getByRole("tab", { name });
+const tab = (page: Page, name: string) => careerNav(page, name);
 const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 /** a picture at the project's width, then one on a phone (390 x 844) */
 async function shots(page: Page, name: string) {
@@ -96,7 +96,7 @@ test("league tab: the next match on the stage, the season road, the map and the 
   await expect(page.locator(".career-fixture", { hasText: "Round 12 of 30" })).toHaveCount(1);
   // (the league's settings live in Career settings now; the League tab links there)
   await expect(page.getByRole("radiogroup", { name: "Match simulation" })).toHaveCount(0);
-  await expect(page.locator(".lg-settings-link").getByRole("button", { name: "League settings" })).toBeVisible();
+  await expect(page.locator(".lg-settings-link").getByRole("button", { name: "Career settings" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "league2");
   // Get ready: the night's own page, as Get ready is on the Week
@@ -124,6 +124,9 @@ test("practice tab: the scrim night, #find-a-scrim, offers, plans to drill, what
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await tab(page, "Practice").click();
   await expect(page.locator(".pr-hdr")).toContainText(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day is a scrim night\. 1 book an opponent below or pick a sparring team, 2 for a dry run or a sparring team, tick the plans to drill; 3 play it or watch\./);
+  // (careerux: the scrim's booked, so #find-a-scrim and the offers are one line until opened)
+  await expect(page.locator(".pr-booked")).toContainText("Sauna Rush");
+  await page.locator(".pr-booked").getByRole("button").click();
   // #find-a-scrim's log, and a line to post
   const fsc = page.getByRole("region", { name: "#find-a-scrim" });
   await expect(fsc.getByRole("log").locator(".pr-ln")).not.toHaveCount(0);
@@ -153,13 +156,17 @@ test("practice tab: the scrim night, #find-a-scrim, offers, plans to drill, what
   // (Set up and go to the night: the night's page, or the Week when the fake's view has no practice night)
   await expect(page.locator(".wk-nightpage, .wk-matchpage, .wk-week").first()).toBeVisible();
   // a sparring team playing like the rival; and a line posted in #find-a-scrim
+  await expect(page.locator(".career").first()).not.toHaveAttribute("data-tab", "practice");
   await tab(page, "Practice").click();
   await page.getByRole("radio", { name: /^Sparring team/ }).click();
   await page.getByRole("radiogroup", { name: "They play like" }).getByRole("radio", { name: /Like Night Shift/ }).click();
   await page.getByRole("button", { name: "Set up and go to the night" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/practice", { what: "spar", style: "rival", drill: [] }]);
+  await expect(page.locator(".career").first()).not.toHaveAttribute("data-tab", "practice");
   await tab(page, "Practice").click();
+  await page.locator(".pr-hdr").waitFor();
+  if (await page.locator(".pr-booked").isVisible()) await page.locator(".pr-booked").getByRole("button").click();
   await fsc.locator(".pr-talk button").first().click();
   await expect.poll(() => c.posts.length).toBe(3);
   expect(c.posts[2][0]).toBe("/api/career/c-20430-1/say");
@@ -183,9 +190,12 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   const people = page.getByRole("navigation", { name: "People to scout" });
   await expect(people.locator(".sc-pers")).toHaveCount(7);
   await expect(people).toContainText("Ctrl Alt Defeat's five");
-  await expect(people.locator(".sc-pers").first()).toContainText("Entry, aim 80");
-  await expect(people.locator(".sc-pers").first()).toContainText("Seen at tryouts");
-  await expect(people.locator(".sc-pers").nth(1)).toContainText("AWPer, aim 88–96");
+  // (careerux: in Get ready their five come first, then who's looking for a clan)
+  await expect(people.locator(".sc-pers").first()).toContainText("Ctrl Alt Defeat");
+  await expect(people.locator(".sc-pers").filter({ hasText: "Wei99" })).toContainText("Entry, aim 80");
+  await expect(people.locator(".sc-pers").filter({ hasText: "Wei99" })).toContainText("Seen at tryouts");
+  await expect(people.locator(".sc-pers").filter({ hasText: "Toxic" })).toContainText("AWPer, aim 88–96");
+  await people.locator(".sc-pers").filter({ hasText: "Wei99" }).click();
   // Wei99 next to your entry, Leek: exact numbers, the legend above the bars, the deciding gap
   const cmp = page.getByRole("region", { name: "Wei99 next to Leek" });
   await expect(cmp.getByRole("meter", { name: "Wei99: Aim" })).toHaveAttribute("aria-valuetext", "80");
@@ -198,16 +208,17 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "scouting2");
   // Toxic: ranges, next to Nap; scout him again, invite him
-  await people.locator(".sc-pers").nth(1).click();
+  await people.locator(".sc-pers").filter({ hasText: "Toxic" }).click();
   const cmp2 = page.getByRole("region", { name: "Toxic next to Nap" });
   await expect(cmp2.getByRole("meter", { name: "Toxic: Teamwork" })).toHaveAttribute("aria-valuetext", "20–40");
   await expect(cmp2.locator(".sc-strk .sc-rng")).toHaveCount(5);
   await cmp2.getByRole("button", { name: "Invite to a tryout night" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/tryout", { player: "toxic", what: "night" }]);
-  // an opponent: exact, plays for them
+  // an opponent: exact, plays for them (the invite goes on to the week once the app has it)
+  await expect(page.locator(".career").first()).not.toHaveAttribute("data-tab", "scouting");
   await tab(page, "Scouting").click();
-  await people.locator(".sc-pers").nth(2).click();
+  await people.locator(".sc-pers").filter({ hasText: "Ctrl Alt Defeat" }).first().click();
   await expect(page.locator(".sc-cmpw")).toContainText("Plays for Ctrl Alt Defeat. Exact.");
   // the next opponent's habits
   const habits = page.locator(".sc-habits");

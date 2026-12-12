@@ -36,7 +36,7 @@ export function moreCareer(name = "more-full", edit?: (v: any) => void, answer: 
         if (body.do === "world") {
           m.world.preset = body.preset;
           const f = body.features ?? {};
-          const on: Record<string, string[]> = { focused: [], standard: ["site", "hltv", "cups", "burnout"], full: m.world.features.map((x: any) => x.id) };
+          const on: Record<string, string[]> = { focused: ["site"], standard: ["site", "news", "hltv", "cups", "burnout"], full: m.world.features.map((x: any) => x.id) };
           m.world.features = m.world.features.map((x: any) => ({ id: x.id, on: x.id in f ? f[x.id] : on[body.preset].includes(x.id) }));
         } else if (body.do === "events") {
           m.events.freq = body.freq;

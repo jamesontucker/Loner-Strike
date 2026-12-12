@@ -853,11 +853,12 @@ fn host_action(st: &Shared, id: &str, b: &Value) -> Result<Value, String> {
             Ok(json!({"ok": true, "results": results}))
         }
         "invite" => {
+            // (careerux: inviting a friend turns co-op on; there's no separate step first)
+            if !get(&super::load_open(id)?).on {
+                change(id, |c| set_on(c, true))?;
+            }
             let c = super::load_open(id)?;
             let k = get(&c);
-            if !k.on {
-                return Err(crate::i18n::Msg::new("coop.offFirst", "Turn co-op on first.").en());
-            }
             let (iid, text) = link::invite(&c.id, &c.clan.name, &c.game, &k.host)?;
             crate::control::listen(st);
             Ok(json!({"ok": true, "id": iid, "invite": text, "expires_hours": link::INVITE_HOURS}))

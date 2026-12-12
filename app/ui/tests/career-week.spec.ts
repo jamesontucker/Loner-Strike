@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerTab, guideOff } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -55,6 +55,8 @@ const VIEWS = () => Object.fromEntries(["fresh", "playing", "simulating", "stopp
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+  // (the first-week guide has its own spec: career-ux.spec.ts)
+  await guideOff(page);
 });
 
 test("the week: seven days, tonight's scrim with its three ways, rest days, the rhythm", async ({ page }) => {
@@ -80,15 +82,19 @@ test("the week: seven days, tonight's scrim with its three ways, rest days, the 
   await expect(tonight.getByRole("button", { name: "Turn it down" })).toBeVisible();
   await expect(tonight).toContainText("Ethan007 plays for you");
   await expect(days.nth(6).getByRole("button", { name: "Get ready" })).toBeVisible();
-  await expect(page.locator(".wk-rhythm")).toContainText("Scrims on Wed, matches on Sun");
-  await expect(page.locator(".wk-upnext")).toContainText("Up next: Wednesday scrim");
+  // (careerux: Home's one next thing, with one main button; on your own pace no rhythm line)
+  await expect(page.locator(".hm-next")).toContainText("Wednesday");
+  await expect(page.locator(".hm-next")).toContainText("Sauna Rush");
   await expect(page.getByRole("button", { name: "Get ready for Wednesday" })).toBeVisible();
-  // the reputation from the app
+  await expect(page.locator(".wk-rhythm")).toHaveCount(0);
+  expect(await noSideScroll(page)).toBe(true);
+  await shots(page, "fresh");
+  // the reputation from the app: on the League page now
+  await careerTab(page, "League");
   await expect(page.locator(".wk-rep-box")).toContainText("Reliable");
   await expect(page.locator(".wk-rep-box")).toContainText("Turned Night Shift down 2 times");
   await expect(page.getByRole("meter", { name: "Scrim reputation" })).toHaveAttribute("aria-valuenow", "72");
-  expect(await noSideScroll(page)).toBe(true);
-  await shots(page, "fresh");
+  await careerTab(page, "Home");
   await tonight.getByRole("button", { name: "Let bots play" }).click();
   await expect.poll(() => c.posts[0]).toEqual(["/api/career/c-20430-1/skip", { night: "scrim1", resume: false }]);
   expect(errors).toEqual([]);
@@ -149,7 +155,7 @@ test("a lost night opens Why you lost: the coach's notes, every round, the coach
   await expect(page.locator(".wk-fullboard")).toHaveCount(2);
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "why");
-  await page.getByRole("button", { name: "Back to the week" }).click();
+  await page.getByRole("button", { name: "Back home" }).click();
   await expect(page.getByRole("heading", { name: "The week" })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -168,14 +174,14 @@ test("the result: Defeat with the score, player of the match, coach's notes, wha
   await expect(page.locator(".wk-board tbody tr")).toHaveCount(r.teams[0].length + r.teams[1].length);
   // (people wait in the Locker room after this one: that's the first step, the week second)
   await expect(page.locator(".wk-rs-btns .wk-go")).toContainText("Open the Locker room");
-  await expect(page.getByRole("button", { name: "Back to the week" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Back home" })).toBeVisible();
   // the scrim's result too
   await page.getByRole("button", { name: /Scrim: vs Sauna Rush/ }).click();
   await expect(page.locator(".career-hero")).toContainText("Sauna Rush");
   await page.getByRole("button", { name: /Match night: vs Night Shift/ }).click();
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "result");
-  await page.getByRole("button", { name: "Back to the week" }).click();
+  await page.getByRole("button", { name: "Back home" }).click();
   await expect(page.getByRole("heading", { name: "The week" })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -184,9 +190,9 @@ test("match night: the lineup, the steps, the server, your caller, tonight; Play
   const c = career(VIEWS(), "after-scrim");
   const views = VIEWS();
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  // (people wait in the Locker room: the Week's big button says so; League's Get ready still opens the night)
-  await expect(page.getByRole("button", { name: "Answer the Locker room first" })).toBeVisible();
-  await page.locator(".career-tabs").getByRole("tab", { name: "League", exact: true }).click();
+  // (people wait in the Locker room: Home's one button says who; League's Get ready still opens the night)
+  await expect(page.locator(".hm-next .wk-go")).toContainText(/^Answer /);
+  await careerTab(page, "League");
   await page.locator(".lg-stage").getByRole("button", { name: "Get ready" }).click();
   await expect(page.locator(".wk-ritn")).toHaveText("Match night");
   await expect(page.locator(".wk-vsline")).toContainText("League round 1 against Night Shift");
@@ -207,7 +213,11 @@ test("match night: the lineup, the steps, the server, your caller, tonight; Play
 test("match night with nothing waiting: Play it in the game", async ({ page }) => {
   const c = career(VIEWS(), "fresh");
   await open(page, { section: "career", handle: c.handle });
+  // Get ready starts at Lineup; Play now on its step bar goes to the night
   await page.getByRole("button", { name: "Get ready for Wednesday" }).click();
+  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "lineup");
+  await expect(page.locator(".lu-card")).not.toHaveCount(0);
+  await page.locator(".hm-rail").getByRole("button", { name: "Play now" }).click();
   await expect(page.locator(".wk-ritn")).toHaveText("Scrim");
   await page.locator(".wk-golive").getByRole("button", { name: "Play it", exact: true }).click();
   await expect.poll(() => c.posts[0]?.[0]).toBe("/api/career/c-20430-1/play");

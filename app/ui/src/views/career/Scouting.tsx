@@ -12,6 +12,7 @@ import type { TabProps } from "./tabProps";
 import { failed, STATS, type Career as CareerData, type Fail, type Player, type Scout, type View } from "./types";
 import "./league.css";
 import "./scouting.css";
+import { inReady } from "./nav";
 
 type Stat = (typeof STATS)[number];
 /** What each spot needs (the mockup's role needs): a number to reach */
@@ -43,8 +44,10 @@ export default function Scouting({ view, setView, openTab }: TabProps) {
   const foe = next ? c.others.find((o) => o.id === next.vs) : undefined;
   const order = view.next && next && view.next.id === next.id ? view.next.away : [];
   const theirs = foe ? c.players.filter((p) => p.clan === foe.id).sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99)).slice(0, 5) : [];
-  const [sel, setSel] = useState<string>(cands[0]?.id ?? theirs[0]?.id ?? "");
-  const p = c.players.find((x) => x.id === sel) ?? cands[0] ?? theirs[0];
+  // (careerux: in Get ready it's about tonight: their five first, then who's looking for a clan)
+  const ready = inReady();
+  const [sel, setSel] = useState<string>((ready ? theirs[0]?.id ?? cands[0]?.id : cands[0]?.id ?? theirs[0]?.id) ?? "");
+  const p = c.players.find((x) => x.id === sel) ?? (ready ? theirs[0] ?? cands[0] : cands[0] ?? theirs[0]);
   const pick = (x: Player) => (
     <button key={x.id} type="button" className={`sc-pers${p?.id === x.id ? " sel" : ""}`} aria-pressed={p?.id === x.id} onClick={() => setSel(x.id)}>
       <Portrait id={x.id} name={x.name} game={c.game} size={52} />
@@ -65,12 +68,22 @@ export default function Scouting({ view, setView, openTab }: TabProps) {
       </section>
       <div className="sc-grid">
         <nav className="lg-box sc-cands" aria-label={t("scout2.people")}>
-          <h3>{t("scout2.looking")}</h3>
-          {cands.length ? cands.map(pick) : <p className="lg-small lg-dim">{t("scout2.nobody")}</p>}
+          {cands.length > 0 && !ready && (
+            <>
+              <h3>{t("scout2.looking")}</h3>
+              {cands.map(pick)}
+            </>
+          )}
           {theirs.length > 0 && (
             <>
-              <h3 className="sc-h3-gap">{t("scout2.theirFive", { clan: foe!.name })}</h3>
+              <h3 className={ready ? "" : "sc-h3-gap"}>{t("scout2.theirFive", { clan: foe!.name })}</h3>
               {theirs.map(pick)}
+            </>
+          )}
+          {cands.length > 0 && ready && (
+            <>
+              <h3 className="sc-h3-gap">{t("scout2.looking")}</h3>
+              {cands.map(pick)}
             </>
           )}
           {view.tryouts && <p className="lg-small lg-dim sc-foot">{t("scout2.tryoutsOn", { count: view.tryouts.signed, need: view.tryouts.need })}</p>}

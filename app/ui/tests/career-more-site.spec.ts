@@ -2,6 +2,7 @@
 // 03, 04): your clan's website with its working nav and blocks, the FRAGAMP player (your own MP3,
 // autoplay only when asked, never while the game runs, the live lo-fi effect), the customizer and
 // a rival's site. Every request is faked; states a short season doesn't reach are built in `edit`.
+import { careerTab } from "./app-fakes";
 import { expect, test, type Page } from "@playwright/test";
 import { moreCareer, noSideScroll, openMore, phone, shot } from "./more-fakes";
 
@@ -62,7 +63,8 @@ function tone() {
 async function siteWithMusic(page: Page, c: ReturnType<typeof full>) {
   const r = await openMore(page, c, "clan");
   await page.route("**/site-file/**", (route) => route.fulfill({ status: 200, contentType: "audio/wav", body: tone() }));
-  await page.locator('[data-more-link="m-site"]').click();
+  await careerTab(page, "Browser");
+  await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Our clan site" }).click();
   await expect(page.locator('[data-more="ClanSite"]')).toBeVisible();
   return r;
 }
@@ -107,12 +109,14 @@ test("the site's nav: roster cards, matches to the result, demos to Replay, foru
   await shot(page, "site-roster");
   await site.locator('[data-nav="matches"]').click();
   await expect(site.locator("tr[data-night]")).toHaveCount(9);
+  // (careerux: an app page opens as a sheet over the Browser, which stays where it was)
   await site.locator('tr[data-night="w2"] button').click();
-  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "result");
-  // join us: Scouting (no tryouts open); forums: the league forum
-  await openMore(page, c, "m-site");
-  await page.locator('[data-nav="join"]').click();
-  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "scouting");
+  await expect(page.locator(".ls-browser-sheet .career-hero")).toBeVisible();
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-site");
+  await page.locator(".ls-browser-sheet").getByRole("button", { name: /Back to the Browser/ }).click();
+  // join us: Scouting (no tryouts open)
+  await site.locator('[data-nav="join"]').click();
+  await expect(page.locator(".ls-browser-sheet .sc-hdr")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -123,7 +127,7 @@ test("forums opens the league forum, the sponsors page shows the real sponsor an
   await expect(site.locator('[data-sponsor="pixelCorner"]')).toContainText("Pixel Corner LAN Cafe");
   await expect(site.locator('[data-block="fund"]')).toContainText(`$${c.view.career.fund}`);
   await site.locator('[data-nav="forums"]').click();
-  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-forum");
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-forum");
 });
 
 test("clear spam deletes the vandal lines (highest first), with a busy label", async ({ page }) => {
@@ -162,8 +166,8 @@ test("FRAGAMP autoplay: only when the career says so, never while a night is on;
   });
   await siteWithMusic(page, c);
   await expect(page.locator(".ms-amp")).toHaveAttribute("data-state", /playing|blocked/);
-  // leaving the site page: the player goes with it
-  await page.getByRole("button", { name: "Customize the site" }).click();
+  // leaving the site: the player goes with it
+  await careerTab(page, "Home");
   await expect(page.locator(".ms-amp")).toHaveCount(0);
 });
 

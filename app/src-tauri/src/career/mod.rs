@@ -1309,9 +1309,12 @@ struct NewReq {
     /// a Custom world (budget.rs): no limits, marked Custom, out of the Hall of Fame, never Hardcore
     #[serde(default)]
     custom_world: bool,
-    /// the Living world preset to start with (events.rs; empty: Standard)
+    /// the Living world preset to start with (events.rs; empty: Standard, shown as Lively)
     #[serde(default)]
     world: String,
+    /// the Match simulation level to start with (season.rs LEVELS; empty: the season's default)
+    #[serde(default)]
+    level: String,
     /// the year it starts in, spring 2003-2007 (length.rs; empty: 2004)
     start_year: Option<u32>,
     /// "normal" (8 league weeks, 8 clans) or "short" (6 weeks, 6 clans) (length.rs; empty: normal)
@@ -1400,6 +1403,15 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         if !req.world.is_empty() {
             if let Err(e) = events::set_world(&mut c, &req.world, &serde_json::Map::new()) {
                 return err(e);
+            }
+        }
+        // (careerux: New career's More options picks Match simulation too)
+        if !req.level.is_empty() {
+            if !season::LEVELS.contains(&req.level.as_str()) {
+                return err(crate::i18n::Msg::new("career.badLevel", "That isn't a Match simulation level.").en());
+            }
+            if let Some(s) = c.league.as_mut() {
+                s.level = req.level.clone();
             }
         }
         // (a starting roster's players: fitted to the cap, they grow into their numbers)
@@ -1555,7 +1567,7 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             Some("watch") => "watch",
             Some(_) => return Err(crate::i18n::Msg::new("career.badHow", "That isn't a way to play a night.").en()),
         };
-        // (the Manager-coach doesn't play: watch it from the side, or skip it)
+        // (the Coach doesn't play: watch it from the side, or skip it)
         if how == "play" && role::coach(&c) && c.night(&req.night).is_some_and(|n| n.kind != "tryout") {
             return Err(crate::i18n::Msg::new("career.coachWatches", "You're the coach: watch the night or skip it. Your five play it.").en());
         }

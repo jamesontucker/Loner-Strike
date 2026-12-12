@@ -3,23 +3,28 @@
 // can't be Hardcore (NewCareer disables it, the server refuses it too).
 import { useT } from "../../../i18n";
 import "./people.css";
+import { PresetText } from "./World";
 
 const PRESETS = ["focused", "standard", "full"];
 
-export default function CustomWorld({ world, setWorld, custom, setCustom, busy }: { world: string; setWorld: (w: string) => void; custom: boolean; setCustom: (on: boolean) => void; busy?: boolean }) {
+/** New career's Living world picker and the Custom world switch (careerux: `only` splits them, the
+ *  preset in How it plays, Custom world in More options) */
+export default function CustomWorld({ world, setWorld, custom, setCustom, busy, only }: { world: string; setWorld: (w: string) => void; custom: boolean; setCustom: (on: boolean) => void; busy?: boolean; only?: "preset" | "custom" }) {
   const { t } = useT("career");
   return (
     <div className="mp-nc" data-custom-world>
+      {only !== "custom" && <>
       <h3>{t("morePeople.nc.living")}</h3>
       <div className="mp-preset" role="radiogroup" aria-label={t("morePeople.nc.living")}>
         {PRESETS.map((p) => (
           <button key={p} type="button" role="radio" aria-checked={world === p} disabled={busy} onClick={() => setWorld(p)} data-world={p}>
-            <b>{t(`morePeople.world.presets.${p}.name`)}</b>
-            <span>{t(`morePeople.nc.presets.${p}`)}</span>
+            <PresetText p={p} />
           </button>
         ))}
       </div>
       <p className="rooms-small rooms-dim rooms-note">{t("morePeople.nc.livingNote")}</p>
+      </>}
+      {only !== "preset" && <>
       <button type="button" role="switch" className="mp-tog" aria-checked={custom} disabled={busy} onClick={() => setCustom(!custom)} data-custom-toggle>
         <span className="swi" aria-hidden="true" />
         <span>
@@ -39,6 +44,7 @@ export default function CustomWorld({ world, setWorld, custom, setCustom, busy }
           </ul>
         </>
       )}
+      </>}
     </div>
   );
 }
