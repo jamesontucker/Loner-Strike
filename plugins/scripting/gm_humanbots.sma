@@ -18,8 +18,8 @@
 	and AI are left alone (tested: v_angle offsets make CZ bots stop firing).
 
 	gm_botstyle      0 Classic (off), 1 Pub server, 2 Matchmaking, 3 Veterans, 4 Newbie lobby,
-	                 (Locked In and Gods play the pro era playbooks, Matchmaking simpler ones, LAN party
-	                   the simplest, on maps with no Tactics of your own)
+	                 (Locked In and Gods play the pro era playbooks, Matchmaking and LAN party simpler
+	                   ones, on maps with no Tactics of your own)
 	                 5 Locked In, 6 Hackers (a hacking server: every bot cheats, its own kit of
 	                   cheats from who it is, gm_hack_*),
 	                 7 Gods (everything maxed: nearly every bullet near you is a headshot),
@@ -829,8 +829,8 @@ public plugin_cfg()
 
 // (the hook can run before the cvar holds its new value: read it from new_value)
 // Some styles' bots play the era playbooks the app puts beside each map, at the style's level: Locked In and Gods
-// the pro books (maps/<map>.era.lsp), Matchmaking the Main-level ones (era-main: simpler plans, no smokes, looser
-// timing), LAN party the Open-level ones (era-open: defaults and rushes, flashes only); only on maps with no Tactics
+// the pro books (maps/<map>.era.lsp), Matchmaking and LAN party the Main-level ones (era-main: simpler plans, no
+// smokes, looser timing; A/B 2026-12-11: the Open level's T plays made LAN party's Ts worse); only on maps with no Tactics
 // of the person's own (theirs always win: the brain reads maps/<map>.lsp first). Every other style, and a Tour of Duty
 // mission, plays as before
 era_books_follow(v)
@@ -842,10 +842,8 @@ era_books_follow(v)
 	{
 		if (v == STYLE_LOCKED || v == STYLE_GOD)
 			copy(books, charsmax(books), "era")
-		else if (v == STYLE_MM)
+		else if (v == STYLE_MM || v == STYLE_LAN)
 			copy(books, charsmax(books), "era-main")
-		else if (v == STYLE_LAN)
-			copy(books, charsmax(books), "era-open")
 	}
 	set_cvar_string("bot_ls_plans_fallback", books)
 }

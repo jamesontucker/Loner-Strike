@@ -3,10 +3,10 @@
 //! gating Career uses for its divisions (Open, Main: fewer groups, waits and calls, no fakes in Open, less utility, no
 //! meeting-point waits, defaults and rushes weighted up; Premier and up: the whole book).
 //!
-//! Every game gets three versions beside the maps (setup core-configs): maps/<map>.era.lsp (pro), <map>.era-main.lsp
-//! (Main), <map>.era-open.lsp (Open). The brain plays one where bot_ls_plans_fallback names it (gm_humanbots: Locked In
-//! and Gods "era", Matchmaking "era-main", LAN party "era-open") and the map has no maps/<map>.lsp of the person's own:
-//! their Tactics always win.
+//! Every game gets two versions beside the maps (setup core-configs): maps/<map>.era.lsp (pro) and <map>.era-main.lsp
+//! (Main). The brain plays one where bot_ls_plans_fallback names it (gm_humanbots: Locked In and Gods "era",
+//! Matchmaking and LAN party "era-main"; the Open level is Career's) and the map has no maps/<map>.lsp of the
+//! person's own: their Tactics always win.
 
 /// (map, the book)
 pub const BOOKS: &[(&str, &str)] = &[
@@ -38,7 +38,7 @@ pub const MAIN: u8 = 1;
 pub const PRO: u8 = 3;
 
 /// The versions every game gets beside the maps: (suffix for bot_ls_plans_fallback, level)
-pub const LEVELS: &[(&str, u8)] = &[("era", PRO), ("era-main", MAIN), ("era-open", OPEN)];
+pub const LEVELS: &[(&str, u8)] = &[("era", PRO), ("era-main", MAIN)];
 
 /// How much a plan asks of a team: its groups, the waits on a set time, the calls it can switch to, a fake
 pub fn complexity(p: &Plan) -> u32 {

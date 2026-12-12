@@ -563,7 +563,7 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
     }
     // the era playbooks beside the maps (tools/tactics/era.rs): the top bot styles play them where the person has no
     // Tactics of their own; one only rewritten when it changed
-    // (three levels: pro for Locked In and Gods, Main for Matchmaking, Open for LAN party - gm_humanbots picks)
+    // (two levels: pro for Locked In and Gods, Main for Matchmaking and LAN party - gm_humanbots picks)
     for (map, _) in crate::tools::tactics::era::BOOKS {
         for (suffix, level) in crate::tools::tactics::era::LEVELS {
             let Some(text) = crate::tools::tactics::era::level_text(map, *level) else { continue };
