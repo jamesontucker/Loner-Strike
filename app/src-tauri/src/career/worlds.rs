@@ -81,14 +81,15 @@ const WORLD: &[(&str, &str, &str, &str)] = &[
 const HANDLES: &[&str] = &["fr0zt", "byt3r", "sn0wbird", "k4l1", "v1king", "d0ner", "schn1tzel", "k4ffee", "blitzk", "s4mba", "g4to", "farof4", "p1ranha", "tup1", "revont", "s4una", "kaam0s", "lumi5", "p0hj0la", "h4n", "j1nbo", "s3oul", "k1mchi", "b4duk", "v0dka", "medv3d", "bors4", "t0lstoy", "sp4tnik", "kv4s"];
 
 /// The six from the other regions, with their players (level 74-86)
-fn world_clans(c: &mut Career) -> Vec<String> {
+pub(super) fn world_clans(c: &mut Career) -> Vec<String> {
     let mut out = Vec::new();
     for (k, (id, name, tag, region)) in WORLD.iter().enumerate() {
         out.push(id.to_string());
         if c.others.iter().any(|o| o.id == *id) {
             continue;
         }
-        let level = 74 + roll(c, id) % 13;
+        // (74-86, moved by the Rival skill setting: Gentle 67-79, Steep 77-89; no year term, curve.rs)
+        let level = (74 + (roll(c, id) % 13) as i32 + super::curve::worlds_shift(c)) as u32;
         let mut clan = Clan { id: id.to_string(), name: name.to_string(), tag: tag.to_string(), region: region.to_string(), ..Default::default() };
         clan.extra.insert("division".into(), json!("world"));
         clan.extra.insert("style".into(), json!(["awp", "slow", "fakes", "rush", "plain", "slow"][k]));
@@ -416,5 +417,33 @@ mod tests {
         // the rest of the LAN was played without you, to a champion
         assert!(w.series.iter().all(|s| s.winner().is_some()));
         assert!(w.extra.get("champion").is_some());
+    }
+
+    #[test]
+    fn the_world_clans_move_with_the_rival_skill_setting() {
+        let level = |setting: &str, year: u32| {
+            let mut c = finalist();
+            super::super::curve::set(&mut c, setting).unwrap();
+            c.year = year;
+            go(&mut c, &|m| m.into()).unwrap();
+            let all: Vec<&Player> = c.players.iter().filter(|p| p.clan.starts_with("wf")).collect();
+            assert_eq!(all.len(), 30);
+            all.iter().map(|p| p.stats.aim as i32).sum::<i32>() / 30
+        };
+        let (g, n, s) = (level("gentle", 2004), level("normal", 2004), level("steep", 2004));
+        // (the same rolls, moved: -7 and +3, give or take the 94 cap)
+        assert!((n - g - 7).abs() <= 1 && (s - n - 3).abs() <= 1, "{g} {n} {s}");
+        // a save that never set it plays as Normal
+        let mut c = finalist();
+        c.extra.remove("rivals");
+        go(&mut c, &|m| m.into()).unwrap();
+        assert_eq!(c.players.iter().filter(|p| p.clan.starts_with("wf")).map(|p| p.stats.aim as i32).sum::<i32>() / 30, n);
+        // the world clans are made once: changing it later moves nothing made
+        let mut c = finalist();
+        go(&mut c, &|m| m.into()).unwrap();
+        let before: Vec<u8> = c.players.iter().map(|p| p.stats.aim).collect();
+        super::super::curve::set(&mut c, "gentle").unwrap();
+        world_clans(&mut c);
+        assert_eq!(c.players.iter().map(|p| p.stats.aim).collect::<Vec<_>>(), before);
     }
 }

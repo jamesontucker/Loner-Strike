@@ -613,7 +613,7 @@ fn custom_league_night_real() {
     let all: Vec<&cr::save::Player> = fired.iter().collect();
     let data = "addons/amxmodx/data/gamemodes";
     let mut files = vec![
-        (cr::night::PROFILE.to_string(), cr::night::profile_db(&c, &all)),
+        (cr::night::PROFILE.to_string(), cr::night::profile_db(&c, &all, 100)),
         (format!("{data}/{}", cr::night::PEOPLE_FILE), cr::night::people_ini(&c, &all)),
         (format!("{data}/{}", cr::night::MATCH_FILE), cr::night::match_ini(&c, &n, &match_id)),
     ];

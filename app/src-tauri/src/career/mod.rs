@@ -775,7 +775,7 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         }
     }
     let mid = season::fixture_match_id(c, i, f.tries + 1);
-    let Some(mut files) = season::fixture_files(c, i, &mid) else { return false };
+    let Some(mut files) = season::fixture_files(c, i, &mid, night::personality(st.game().as_deref())) else { return false };
     if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
         with_plans(&mut files, plan_files(&g, c, &f.map, &f.a, &f.b));
     }
@@ -1252,7 +1252,7 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
                 // (the same season length; a new career with carry-overs starts in spring 2004)
                 let mut n = new_career_with(&nid, &g, now(), &Start { year: length::DEFAULT_YEAR, short: length::short(&c) });
                 n.extra.insert("women".into(), json!(people::women_share(&c)));
-                n.extra.insert("rivals".into(), json!(curve::setting(&c)));
+                let _ = curve::set(&mut n, curve::setting(&c));
                 era::carry_over(&mut n, &c);
                 past::write(&mut n);
                 for p in n.players.iter_mut().filter(|p| p.extra.get("veteran").is_none()) {
@@ -3246,7 +3246,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
         finish_night(c, &n, o);
         return Ok(());
     }
-    game_for(st, c)?;
+    let g = game_for(st, c)?;
     let n = ready_to_start(c, night, "skip", resume)?.clone();
     let match_id = night::match_id(c, &n);
     let [home, away] = night::lineup(c, &n);
@@ -3254,7 +3254,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     let all: Vec<&Player> = fired.iter().collect();
     let data = "addons/amxmodx/data/gamemodes";
     let mut files = vec![
-        (night::PROFILE.to_string(), night::profile_db(c, &all)),
+        (night::PROFILE.to_string(), night::profile_db(c, &all, night::personality(Some(&*g)))),
         (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini_for(c, Some(&n), &all)),
         (format!("{data}/{}", night::MATCH_FILE), night::match_ini(c, &n, &match_id)),
     ];

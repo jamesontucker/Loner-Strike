@@ -2288,10 +2288,10 @@
   "rivals": {
     "title": "Rival skill",
     "note": "How good the other clans are, as a curve: easier at the bottom, tougher at the top, everyone getting better over the season and the years.",
-    "later": "Moves the curve from now on: the clans you meet next and how fast they improve. What's done stays.",
+    "later": "Moves the curve from now on: the clans you meet next, how fast they improve, and on Gentle, how high the very best play. What's done stays.",
     "gentle": {
       "name": "Gentle",
-      "text": "Softer clans at the bottom, a slower climb in skill, and the top stays in reach."
+      "text": "Softer clans at the bottom, a slower climb in skill, and the very top softened, World Finals included, so the best stay in reach."
     },
     "normal": {
       "name": "Normal",

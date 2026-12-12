@@ -152,8 +152,14 @@ pub fn voice_pins(c: &Career, players: &[&Player]) -> Vec<(String, String)> {
         .collect()
 }
 
-/// BotProfile_Career.db
-pub fn profile_db(c: &Career, players: &[&Player]) -> String {
+/// gm_personality on a Career night's server (the setting for the match mode, as the Game Mode
+/// Menu applies it; 100, the plugin's own default, when it isn't set or there's no game)
+pub fn personality(g: Option<&crate::game::Game>) -> u32 {
+    g.and_then(|g| crate::app_api::effective(g, crate::scrim::MODE, "gm_personality")).and_then(|v| v.trim().parse::<f32>().ok()).map_or(100, |v| v.clamp(0.0, 1000.0) as u32)
+}
+
+/// BotProfile_Career.db (`personality`: gm_personality tonight, for Gentle's soft top: curve.rs)
+pub fn profile_db(c: &Career, players: &[&Player], personality: u32) -> String {
     let mut out: Vec<String> = [
         "// Written by Loner-Strike for a Career night. Changed every night: don't edit.",
         "",
@@ -174,7 +180,10 @@ pub fn profile_db(c: &Career, players: &[&Player]) -> String {
         // (the name as the game shows it, clan tag and all: quoted, as a tag's brackets would
         // otherwise read as separate words)
         out.push(format!("Career \"{}\"", super::clan::game_name(c, p)));
-        out.push(format!("\tSkill = {}", profile_skill(p)));
+        // (Gentle's soft top on the other clans' bots, on their skill in the brain with the
+        // personality gm_people gives them from this aim: curve.rs)
+        let add = super::curve::personality_add(p.stats.aim, personality);
+        out.push(format!("\tSkill = {}", super::curve::soft_top(c, &p.clan, profile_skill(p), add)));
         out.push(format!("\tAggression = {}", p.stats.aggression.min(100)));
         out.push(format!("\tTeamwork = {}", p.stats.teamwork.min(100)));
         out.extend(guns(&p.gun).iter().map(|g| format!("\tWeaponPreference = {g}")));
@@ -303,7 +312,7 @@ pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
             _ => {}
         }
     }
-    crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all).as_bytes()).map_err(fail)?;
+    crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all, personality(g)).as_bytes()).map_err(fail)?;
     // (each player's voice from his card, by the name the game shows: gm_botvoice reads it at map start)
     crate::botvoice::pin_all(&crate::botvoice::dir(dir), &voice_pins(c, &all));
     crate::sys::write_atomic(&data.join(PEOPLE_FILE), people_ini_for(c, Some(n), &all).as_bytes()).map_err(fail)?;
@@ -615,7 +624,7 @@ mod tests {
         assert!(theirs[0].contains(&c.others.iter().find(|o| o.id == n.vs).unwrap().tag) && theirs[0].ends_with("kiuas"), "{theirs:?}");
         assert!(ini.contains(&format!("bots1={}\r\n", theirs.join(","))), "{ini}");
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
-        let db = profile_db(&c, &all);
+        let db = profile_db(&c, &all, 100);
         assert!(db.contains("\r\nTemplate Career\r\nEnd\r\n"), "{db}");
         assert!(db.contains("\r\nCareer \"[bH]Nap\"\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
         assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
@@ -624,6 +633,34 @@ mod tests {
         assert!(people.contains("\r\n[bH]Celery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us aim=62"), "{people}");
         // a style in the traits wins over the position's
         assert!(people.contains("\r\n[bH]Squishy|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
+    }
+
+    #[test]
+    fn gentle_softens_the_other_clans_top_in_the_profiles() {
+        let mut c = career();
+        // a rival at the very top, and yours (Nap plays at 97)
+        let rival = c.players.iter_mut().find(|p| p.clan != "bh").unwrap();
+        rival.stats.aim = 95;
+        rival.stats.reflexes = 95;
+        let (rid, rclan) = (rival.id.clone(), rival.clan.clone());
+        let skill = |c: &Career, id: &str| {
+            let p = c.players.iter().find(|p| p.id == id).unwrap();
+            let db = profile_db(c, &[p], 100);
+            // (the last Skill line is the player's, after Default's)
+            let line = &db[db.rfind("\tSkill = ").unwrap() + 9..];
+            line[..line.find('\r').unwrap()].parse::<u8>().unwrap()
+        };
+        let nap = c.players.iter().find(|p| p.name == "Nap").unwrap().id.clone();
+        let (r_normal, n_normal) = (skill(&c, &rid), skill(&c, &nap));
+        assert!(r_normal >= 95 && n_normal == 97, "{r_normal} {n_normal}");
+        super::super::curve::set(&mut c, "steep").unwrap();
+        assert_eq!(skill(&c, &rid), r_normal, "Steep as it is");
+        super::super::curve::set(&mut c, "gentle").unwrap();
+        let aim = super::super::people::tonight(c.players.iter().find(|p| p.id == rid).unwrap()).stats.aim;
+        let add = super::super::curve::personality_add(aim, 100);
+        assert_eq!(skill(&c, &rid), super::super::curve::soft_top(&c, &rclan, r_normal, add));
+        assert!(super::super::curve::brain_skill(skill(&c, &rid), add) < 95.0, "under the full pro end in the brain");
+        assert_eq!(skill(&c, &nap), 97, "yours as they are");
     }
 
     #[test]

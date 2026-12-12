@@ -410,7 +410,7 @@ pub fn next_real(c: &Career) -> Option<usize> {
 }
 
 /// The files for a real league match between two other clans (nobody of yours: both fives are bots)
-pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String, String)>> {
+pub fn fixture_files(c: &Career, i: usize, match_id: &str, personality: u32) -> Option<Vec<(String, String)>> {
     let s = c.league.as_ref()?;
     let f = s.fixtures.get(i)?;
     let (a, b) = (five(c, &f.a), five(c, &f.b));
@@ -438,7 +438,7 @@ pub fn fixture_files(c: &Career, i: usize, match_id: &str) -> Option<Vec<(String
     let ini = ini.join("\r\n") + "\r\n";
     let data = "addons/amxmodx/data/gamemodes";
     Some(vec![
-        (night::PROFILE.to_string(), night::profile_db(c, &all)),
+        (night::PROFILE.to_string(), night::profile_db(c, &all, personality)),
         (format!("{data}/{}", night::PEOPLE_FILE), night::people_ini(c, &all)),
         (format!("{data}/{}", night::MATCH_FILE), ini),
     ])
@@ -584,7 +584,7 @@ mod tests {
             let i = s.fixtures.len() - 1;
             let id = format!("cal_{a}_{b}");
             let dir = out.join(&id);
-            for (path, text) in fixture_files(&c2, i, &id).unwrap() {
+            for (path, text) in fixture_files(&c2, i, &id, 100).unwrap() {
                 let rel = path.replace("addons/amxmodx/data/gamemodes/", "data/");
                 let f = dir.join(rel);
                 std::fs::create_dir_all(f.parent().unwrap()).unwrap();
@@ -632,7 +632,7 @@ mod tests {
         assert_eq!((s.fixtures[i].score, s.fixtures[i].how.as_str()), (Some([16, 8]), "skip"));
         assert!(!s.queue.contains(&i));
         // the files for it: both fives are bots, nobody watches
-        let files = fixture_files(&c, s.queue.first().copied().unwrap_or(i), "c_bal_f3_1").unwrap();
+        let files = fixture_files(&c, s.queue.first().copied().unwrap_or(i), "c_bal_f3_1", 100).unwrap();
         let ini = &files[2].1;
         assert!(ini.contains("human=-1\r\n") && ini.contains("id=c_bal_f3_1\r\n"), "{ini}");
         assert_eq!(fixture_match_id(&c, 3, 1), "c_bal_f3_1");
@@ -652,7 +652,7 @@ mod tests {
         let f = &mut c.league.as_mut().unwrap().fixtures[i];
         f.so_far = rounds;
         assert_eq!(fixture_resume(f, 30).map(|r| (r.0, r.1, r.2)), Some((5, 2, 7)));
-        let files = fixture_files(&c, i, "m2").unwrap();
+        let files = fixture_files(&c, i, "m2", 100).unwrap();
         let ini = &files.iter().find(|(p, _)| p.ends_with(night::MATCH_FILE)).unwrap().1;
         assert!(ini.contains("resume=5,2,7") && ini.contains("knife=0"), "{ini}");
         // the rest comes in: the log is the rounds before and after
