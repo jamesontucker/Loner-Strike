@@ -75,7 +75,9 @@ test("claim: the verdict card says not proven", async ({ page }) => {
   });
   const renders = sharing(c);
   const { errors } = await openMore(page, c, "m-claim");
-  const card = await share(page, renders);
+  // (careerux: the claim's app page is a sheet over the Browser)
+  await page.getByRole("button", { name: "Answer the claim or file one…" }).click();
+  const card = await share(page, renders, page.locator(".ls-browser-sheet"));
   expect(card.template).toBe("verdict");
   expect(card.data).toMatchObject({ accused: "Nap [bH]", verdict: "notProven" });
   expect(errors).toEqual([]);

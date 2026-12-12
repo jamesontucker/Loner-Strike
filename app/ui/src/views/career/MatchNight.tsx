@@ -224,6 +224,7 @@ function useRounds(n: Night, view: View) {
 }
 
 function MatchLive({ n, view, setView, openTab }: P) {
+  const [looks, setLooks] = useState(false);
   const { t } = useT("career");
   const c = view.career;
   const a = useNightActions(c, n, setView);
@@ -345,6 +346,13 @@ function MatchLive({ n, view, setView, openTab }: P) {
         </div>
         <div className="wk-ctl">
           {n.state === "simulating" && <BusyButton className="wk-btn" busy={a.stopping} label={t("night.stop")} busyLabel={t("night.stopping")} onClick={a.stop} />}
+          {/* (careerux: during a night too, what the overlay looks like over the game) */}
+          <button type="button" className="wk-btn" onClick={() => setLooks(true)}>{t("week2.night.overlay")}</button>
+          {looks && (
+            <Sheet label={t("week2.night.overlay")} onClose={() => setLooks(false)} className="sheet overlay-looks-sheet">
+              <OverlayTab view={view} setView={setView} openTab={openTab} />
+            </Sheet>
+          )}
           <button type="button" className="wk-btn" onClick={() => openTab("week")}>{t("week2.back")}</button>
           <span>{n.playall ? t("week2.rulesScrim", { rounds: n.maxrounds }) : t("week2.match.firstTo", { win: n.maxrounds / 2 + 1 })}</span>
         </div>

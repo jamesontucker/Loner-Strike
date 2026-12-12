@@ -2928,7 +2928,7 @@
     "newc": {
       "back": "Careers",
       "title": "New career",
-      "sub": "Six choices, then you're in. The recommended ones are already picked.",
+      "sub": "Four short steps. The summary on the side shows what you'll get, and Start works from any step.",
       "world": "The world",
       "worldText": "A fresh world: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
       "worldTextYear": "A world from {{year}}: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
@@ -3120,7 +3120,7 @@
       "quick": {
         "title": "Quick start",
         "first": "Best for your first career",
-        "sub": "Everything's picked for you. Change anything you like, or just start.",
+        "sub": "Everything below is picked for you. Change anything, or just start.",
         "clan": "Clan",
         "clanStory": "the story clan: four players, a basement, big plans",
         "you": "You",
@@ -3139,7 +3139,9 @@
           "more": "More options"
         },
         "back": "Back",
-        "next": "Next"
+        "next": "Next",
+        "seasonLine": "Spring {{year}}, {{length}} seasons, Match simulation {{sim}}",
+        "lead": "Start with the recommended picks, or change any of them first."
       }
     },
     "fund": {

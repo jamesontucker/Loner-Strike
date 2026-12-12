@@ -325,7 +325,8 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
   if (path === "/api/career/world") return fixture("world");
   if (path === "/api/career/hall") return fixture("hall");
   if (path === "/api/coop/joined") return { joined: [], hall: [] };
-  if (path.startsWith("/api/career/") && path.endsWith("/coop")) return post ? { ok: true } : coopHost;
+  // (with co-op on the page checks reachability by itself: reachable here)
+  if (path.startsWith("/api/career/") && path.endsWith("/coop")) return post ? ((body as { do?: string })?.do === "check" ? { ok: true, results: [{ address: "203.0.113.40", ok: true }] } : { ok: true }) : coopHost;
   if (path.startsWith("/api/career/")) {
     if (path.includes("/site-file/") || path.includes("/crest")) return { ok: true };
     if (path.startsWith(`/api/career/${careerNew.career.id}`)) {

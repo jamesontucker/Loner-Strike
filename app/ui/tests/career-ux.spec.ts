@@ -5,11 +5,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open } from "./app-fakes";
+import { open, careerTab, careerMenuItem , careerNav, guideOff } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
-const tab = (page: Page, name: string) => page.locator(".career-tabs").getByRole("tab", { name, exact: true });
+const tab = (page: Page, name: string) => careerNav(page, name);
 
 async function snap(page: Page, name: string, phone = true) {
   if (!process.env.LS_SHOTS) return;
@@ -59,33 +59,28 @@ test("ux walk: first time, quick start, every tab, a night", async ({ page }) =>
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await page.waitForTimeout(800);
   await snap(page, "01-first-time");
-  await page.locator(".rooms-quick").click();
+  await quickStart(page);
   await page.waitForTimeout(800);
   await snap(page, "02-after-quick");
-  for (const [n, name] of [["03", "Week"], ["04", "Team"], ["05", "League"], ["06", "Practice"], ["07", "Scouting"], ["08", "Locker room"], ["09", "Clan"]] as const) {
-    const t = tab(page, name);
-    if (!(await t.count())) { console.log("NO TAB", name); continue; }
-    await t.click();
+  // every menu item, and Get ready's steps
+  for (const [n, name] of [["03", "Home"], ["04", "Team"], ["05", "League"], ["06", "Lineup"], ["07", "Scouting"], ["08", "Practice"], ["09", "Locker room"], ["10", "Browser"], ["11", "Clan"], ["12", "Career settings"]] as const) {
+    await careerTab(page, name);
     await page.waitForTimeout(name === "Team" ? 3000 : 600);
     await snap(page, `${n}-${name.replace(" ", "")}`);
   }
-  for (const [n, name] of [["10", "Settings"], ["11", "Overlay"]] as const) {
-    const b = page.locator(".career-page, main").getByRole("button", { name, exact: true }).last();
-    if (await b.count()) { await b.click(); await page.waitForTimeout(600); await snap(page, `${n}-${name}`); await page.keyboard.press("Escape"); }
-  }
-  // a night: Week, Play
-  await tab(page, "Week").click();
+  // a night: Home, Play
+  await careerTab(page, "Home");
   await page.locator(".wk-day.now").getByRole("button", { name: "Play it", exact: true }).click();
   await page.waitForTimeout(800);
-  await snap(page, "12-playing");
+  await snap(page, "13-playing");
   c.set("after-scrim");
   await page.reload();
   await page.waitForTimeout(1200);
-  await snap(page, "13-after-scrim");
+  await snap(page, "14-after-scrim");
   c.set("after-match");
   await page.reload();
   await page.waitForTimeout(1200);
-  await snap(page, "14-after-match");
+  await snap(page, "14b-after-match");
   console.log("ERRORS", JSON.stringify(errors));
 });
 
@@ -94,7 +89,7 @@ test("ux: no game installed, a server error, a slow start", async ({ page }) => 
   await open(page, { section: "career", handle: c.handle, noGame: true });
   await page.waitForTimeout(800);
   await snap(page, "20-no-game", false);
-  await page.locator(".rooms-quick").click();
+  await quickStart(page);
   await page.waitForTimeout(800);
   await snap(page, "21-no-game-week", false);
 });
@@ -109,7 +104,7 @@ test("ux: busy feedback on a slow quick start", async ({ page }) => {
   const c = career("none");
   await open(page, { section: "career", handle: c.handle, slow: { "/api/career/new": 2500 } });
   await page.waitForTimeout(600);
-  await page.locator(".rooms-quick").click();
+  await quickStart(page);
   await page.waitForTimeout(400);
   await snap(page, "23-busy-quick", false);
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
@@ -120,7 +115,7 @@ test("ux: keyboard through the week", async ({ page }) => {
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
   await open(page, { section: "career", handle: c.handle });
   await page.waitForTimeout(800);
-  await page.locator(".career-tabs").getByRole("tab").first().focus();
+  await careerMenuItem(page, "Home").focus();
   const seen: string[] = [];
   for (let i = 0; i < 30; i++) {
     const d = await page.evaluate(() => {
@@ -130,7 +125,7 @@ test("ux: keyboard through the week", async ({ page }) => {
     });
     seen.push(d);
     if (i === 3) await snap(page, "24-focus-tabs", false);
-    await page.keyboard.press(i < 2 ? "ArrowRight" : "Tab");
+    await page.keyboard.press(i < 2 ? "ArrowDown" : "Tab");
   }
   console.log("FOCUS", JSON.stringify(seen));
 });
@@ -140,24 +135,25 @@ test("ux: the tonight card's Locker room button stays inside its day; no place b
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
   await open(page, { section: "career", handle: c.handle });
   const now = page.locator(".wk-day.now");
-  await expect(now.getByRole("button", { name: "Open the Locker room" })).toBeVisible();
+  // (careerux: Home's next card says who's waiting; the day just says it comes after the Locker room)
+  await expect(now).toContainText("After the Locker room.");
   const inside = await now.evaluate((d) => { const r = d.getBoundingClientRect(); return [...d.querySelectorAll("*")].every((e) => e.getBoundingClientRect().right <= r.right + 1); });
   expect(inside).toBe(true);
   await snap(page, "15-after-match-fixed", false);
 });
 
-test("ux: arrow keys move between the tabs; Practice names the Week's scrim day", async ({ page }) => {
+test("ux: arrow keys move through the Career menu; Practice names the Week's scrim day", async ({ page }) => {
   const c = career("fresh");
+  await guideOff(page);
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
   await open(page, { section: "career", handle: c.handle });
-  await expect(page.locator(".career-season-line")).toContainText("8 clans in Open");
-  await page.locator(".career-tabs").getByRole("tab", { name: "Week" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".career-tabs").getByRole("tab", { name: "Team" })).toBeFocused();
-  await expect(page.locator(".career-tabs").getByRole("tab", { name: "Team" })).toHaveAttribute("aria-selected", "true");
-  await page.keyboard.press("End");
-  await expect(page.locator(".career-tabs").getByRole("tab", { name: "Clan" })).toBeFocused();
-  await page.locator(".career-tabs").getByRole("tab", { name: "Practice" }).click();
+  await expect(page.locator(".career-menu-line")).toContainText("Spring 2004 · week 1 · Open");
+  await careerMenuItem(page, "Home").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(careerMenuItem(page, "Locker room")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(careerMenuItem(page, "Locker room")).toHaveAttribute("data-open", "true");
+  await careerTab(page, "Practice");
   await expect(page.locator(".pr-hdr")).toContainText("Wednesday is a scrim night");
 });
 
@@ -175,7 +171,7 @@ test("security: a hostile crest or tag from a file can't put markup in the page"
   await open(page, { section: "career", handle: (p) => (p.startsWith("/api/career") ? (p === "/api/career" ? fixture("rooms-list") : v) : undefined) });
   await expect(page.getByRole("heading", { name: "The week" })).toBeVisible();
   for (const name of ["League", "Clan", "Team"]) {
-    await page.locator(".career-tabs").getByRole("tab", { name, exact: true }).click();
+    await careerTab(page, name);
     await page.waitForTimeout(700);
   }
   expect(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned ?? 0)).toBe(0);
@@ -201,25 +197,55 @@ test("ux: League settings live in Career settings; the League tab links there", 
   await expect(page.getByRole("radiogroup", { name: "Match simulation" })).toHaveCount(0);
   await expect(page.getByRole("radiogroup", { name: "Rival skill" })).toHaveCount(0);
   await snap(page, "26-league-fixed");
-  await page.locator(".lg-settings-link").getByRole("button", { name: "League settings" }).click();
+  await page.locator(".lg-settings-link").getByRole("button", { name: "Career settings" }).click();
   await expect(page.getByRole("radiogroup", { name: "Match simulation" })).toBeVisible();
   await expect(page.getByRole("radiogroup", { name: "Rival skill" })).toHaveCount(1);
   await expect(page.getByRole("button", { name: /Pause the league's matches|Resume the league's matches/ })).toBeVisible();
   await snap(page, "27-settings-league");
 });
 
-test("ux: the three ways read Play it / Watch / Let bots play; the first week says rest nights pass", async ({ page }) => {
+test("ux: the three ways read Play it / Watch / Let bots play; Practice sets up and goes to the night", async ({ page }) => {
   const c = career("fresh");
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+  await guideOff(page);
   await open(page, { section: "career", handle: c.handle });
   const now = page.locator(".wk-day.now");
   await expect(now.getByRole("button", { name: "Play it", exact: true })).toBeVisible();
   await expect(now.getByRole("button", { name: "Let bots play", exact: true })).toBeVisible();
   await expect(now.getByRole("button", { name: "Skip", exact: true })).toHaveCount(0);
-  await expect(page.locator(".wk-restnote")).toHaveText("Rest nights pass when you start the next night.");
-  await page.locator(".career-tabs").getByRole("tab", { name: "Practice", exact: true }).click();
+  await careerTab(page, "Practice");
   await expect(page.getByRole("button", { name: "Set up and go to the night" })).toBeVisible();
   await page.getByRole("button", { name: "Set up and go to the night" }).click();
   await expect(page.locator(".wk-nightpage")).toBeVisible();
   await expect(page.locator(".wk-golive").getByRole("button", { name: "Play it", exact: true })).toBeVisible();
+});
+
+/** New career's Quick start (careerux): the first page's button, then Start career on Quick start */
+async function quickStart(page: Page) {
+  await page.getByRole("button", { name: "Start your first career" }).click();
+  await page.locator("[data-quick-start]").getByRole("button", { name: "Start career" }).click();
+}
+
+test("the first-week guide: a clanmate walks you through, a step bar on every page, Skip asks", async ({ page }) => {
+  const c = career("fresh");
+  await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+  const { errors } = await open(page, { section: "career", handle: c.handle });
+  const bar = page.locator(".hm-guide");
+  // step 1 of 6, in a clanmate's voice (IRC style), and Home's one button is the guide's step
+  await expect(bar).toContainText(/step 1 of 6/i);
+  await expect(bar.locator(".hm-guide-say b")).toHaveText(/^<.+>$/);
+  await expect(page.locator(".hm-next .wk-go")).toHaveText("Open Team");
+  await page.locator(".hm-next .wk-go").click();
+  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "team");
+  // the bar follows you, with Next on the step's own page
+  await expect(bar).toBeVisible();
+  await bar.getByRole("button", { name: /Next/ }).click();
+  await expect(bar).toContainText(/step 2 of 6/i);
+  // the later steps are locked until you get there
+  await expect(bar.getByRole("button", { name: /Read the result/ })).toBeDisabled();
+  // Skip asks first, then the guide is gone (Career settings › Help brings it back)
+  await bar.getByRole("button", { name: "Skip the guide" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: /Skip/ }).click();
+  await expect(bar).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

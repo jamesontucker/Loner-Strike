@@ -108,6 +108,16 @@ export default function Career() {
     keep("ls.career.inside", to ? "1" : "");
     setInside(to);
   };
+  /** Your careers, from inside one: its own history entry, so Back returns to the career and a
+   *  dialog or sheet closing on the list (history.back) stays on the list */
+  const leave = () => {
+    try {
+      history.pushState({ ls: 1, section: "career", server: null }, "");
+    } catch {
+      /* history unavailable */
+    }
+    enter(false);
+  };
   // a tab asked for from elsewhere ("tab:overlay": Settings › Overlay's What it looks like), with a career open
   const focus = useNav((st) => st.focus);
   useEffect(() => {
@@ -327,7 +337,7 @@ export default function Career() {
   const browserPage = WEB_PAGES.includes(shown);
   return (
     <div className="career" data-tab={shown}>
-      <CareerMenuSync view={view} tab={shown} anchor={anchor} go={go} switchCareer={() => enter(false)} openFund={() => setTab("fund")} />
+      <CareerMenuSync view={view} tab={shown} anchor={anchor} go={go} switchCareer={leave} openFund={() => setTab("fund")} />
       {top}
       <GuideBar view={view} tab={shown} openTab={setTab} />
       {readyStep >= 0 && <GetReadyRail view={view} tab={shown} openTab={setTab} />}

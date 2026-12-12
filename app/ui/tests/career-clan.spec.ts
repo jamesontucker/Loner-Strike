@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerMenuItem } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -53,7 +53,7 @@ test("the Clan tab: the wall, the editor, the pictures", async ({ page }) => {
   const { errors } = await open(page, { section: "career", handle: c.handle });
   const tab = page.locator(".clan2");
   await expect(tab).toBeVisible();
-  await expect(page.locator(".career-tabs").getByRole("tab", { name: "Clan" })).toHaveAttribute("aria-selected", "true");
+  await expect(careerMenuItem(page, "Clan")).toHaveAttribute("data-open", "true");
   await expect(tab.getByLabel("Clan name")).toHaveValue("Basement Heroes");
   await expect(tab.getByLabel("Tag", { exact: true })).toHaveValue("bH");
   await expect(tab.getByRole("group", { name: "Symbol", exact: true }).getByRole("button")).toHaveCount(18);

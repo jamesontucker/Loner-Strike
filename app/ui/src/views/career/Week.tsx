@@ -106,8 +106,9 @@ export default function Week({ view, setView, openTab }: TabProps) {
           {c.league && <button type="button" className="wk-go" onClick={() => openTab("league")}>{t("week2.toSeasonEnd")}</button>}
         </div>
       )}
-      {/* (careerux: the rhythm line and the rest-night note are in the week's own "?" now) */}
-      {false && <Rhythm days={days} clock={view.clock} />}
+      {/* (careerux: the rhythm line only for Real time, where it says your match nights; on your own
+          pace the days above already show it) */}
+      {realtime && <Rhythm days={days} clock={view.clock} />}
       <RestPanels view={view} />
       {realtime && tonight?.at && tonight.state === "next" && view.clock && (
         <div className="wk-tonight-clock">

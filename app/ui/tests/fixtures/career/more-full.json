@@ -10245,6 +10245,10 @@
           "on": true
         },
         {
+          "id": "news",
+          "on": true
+        },
+        {
           "id": "hltv",
           "on": true
         },

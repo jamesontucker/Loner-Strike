@@ -406,3 +406,8 @@
 .nc-steps button[aria-current="step"] { color: var(--bone); border-bottom-color: var(--signal); font-weight: 700; }
 .nc-nav { margin-top: 12px; }
 @media (max-width: 600px) { .nc-q li { grid-template-columns: 1fr auto; } .nc-q li .rooms-lab { grid-column: 1 / -1; } }
+.nc-q-sub { color: var(--bone-dim); }
+.nc-quick h2 .rooms-rec-tag { font-size: 11px; }
+.nc-quick .rooms-row { align-items: center; gap: 12px; }
+.nc-quick .rooms-start-btn { width: auto; min-width: 260px; }
+@media (max-width: 600px) { .nc-quick .rooms-start-btn { width: 100%; } }

@@ -4,6 +4,7 @@
 // `edit` in the shape the Rust views send. Every request is faked.
 import { expect, test, type Page } from "@playwright/test";
 import { moreCareer, noSideScroll, openMore, phone, shot } from "./more-fakes";
+import { careerTab } from "./app-fakes";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const W5 = ((2004 - 2000) * 2) * 40 + 5; // events.rs abs_week, spring 2004 week 5
@@ -100,21 +101,25 @@ async function check(page: Page, name: string, errors: string[]) {
 test("forum and news: threads, fragwire, a thread opens, clan names open their sites", async ({ page }) => {
   const c = moreCareer("more-full", forum);
   const { errors } = await openMore(page, c, "m-forum");
-  await expect(page.getByRole("heading", { name: "League forum and news" })).toBeVisible();
+  // (careerux: the forum is a page in the Browser's window)
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-forum");
   await expect(page.locator("[data-thread]")).toHaveCount(2);
   await expect(page.locator(".lg-feed li")).toHaveCount(6);
   await expect(page.locator(".lg-feed li.hot").first()).toContainText("Derby");
-  await expect(page.locator('.lg-feed [data-clan-link="ns"]').first()).toBeVisible();
   await check(page, "forum", errors);
   await page.getByRole("button", { name: "[bH] are cheaters" }).click();
-  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-thread");
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-thread");
   await expect(page.locator("[data-post]")).toHaveCount(3);
   await expect(page.locator('[data-post="3"]')).toContainText("Admin: nothing found against Nap");
   await check(page, "thread", errors);
-  await page.locator(".lg-vb .crumb button").first().click();
-  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-forum");
+  // the window's own Back, then a clan's name opens its site in the same window
+  await page.locator(".ls-browser .ie-tools").getByRole("button", { name: /Back/ }).click();
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-forum");
+  // fragwire.net from the Links bar: the news, where a clan's name opens its site
+  await page.locator(".ls-browser").getByRole("button", { name: "fragwire.net", exact: true }).click();
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-news");
   await page.locator('.lg-feed [data-clan-link="ns"]').first().click();
-  await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-rivalsite");
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-rivalsite");
 });
 
 test("forum: empty states on a fresh career", async ({ page }) => {
@@ -146,14 +151,18 @@ test("rivals: a calm empty state", async ({ page }) => {
 test("claim: the case, the demo answered here, claiming them asks first and says it backfires", async ({ page }) => {
   const c = moreCareer("more-full", claim);
   const { errors } = await openMore(page, c, "m-claim");
-  await expect(page.getByRole("heading", { name: "Cheating claim: Nap" })).toBeVisible();
-  await expect(page.locator('[data-step="answer"]')).toHaveClass(/now/);
-  await expect(page.locator('[data-question="claimDemo"]')).toBeVisible();
-  await expect(page.locator("[data-claim-them] li")).toHaveCount(2);
+  await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-claim");
+  await expect(page.locator(".ls-browser")).toContainText("Nap");
+  // (careerux: the admins' page is in the window; answering and claiming are the app's, in a sheet)
+  await page.getByRole("button", { name: "Answer the claim or file one…" }).click();
+  const sheet = page.locator(".ls-browser-sheet");
+  await expect(sheet.locator('[data-step="answer"]')).toHaveClass(/now/);
+  await expect(sheet.locator('[data-question="claimDemo"]')).toBeVisible();
+  await expect(sheet.locator("[data-claim-them] li")).toHaveCount(2);
   await check(page, "claim", errors);
-  await page.locator('[data-question="claimDemo"] .ec button').first().click();
+  await sheet.locator('[data-question="claimDemo"] .ec button').first().click();
   await expect.poll(() => c.posts.filter(([p]) => p.endsWith("/answer")).map(([, b]) => b)).toEqual([{ event: c.view.career.events.length - 1, choice: 0 }]);
-  await page.locator("[data-claim-them] li").first().getByRole("button", { name: "Claim they cheat" }).click();
+  await sheet.locator("[data-claim-them] li").first().getByRole("button", { name: "Claim they cheat" }).click();
   const dlg = page.getByRole("alertdialog");
   await expect(dlg).toContainText("you lose 6 reputation");
   await dlg.getByRole("button", { name: "Post the claim" }).click();
@@ -174,7 +183,7 @@ test("hltv: the expected crowd and why, crowds so far, and the Week's day card",
   await expect(page.locator("[data-why]")).toHaveCount(5);
   await expect(page.locator(".lg-spark")).toBeVisible();
   await check(page, "hltv", errors);
-  await page.locator(".career-tabs").getByRole("tab", { name: "Week" }).click();
+  await careerTab(page, "Week");
   await expect(page.locator('.wk-days [data-hltv="w5"]')).toContainText("HLTV: about 1,300 expected");
 });
 
@@ -184,7 +193,7 @@ test("cup: the bracket with your round on the Week", async ({ page }) => {
   await expect(page.locator("[data-game]")).toHaveCount(7);
   await expect(page.locator('[data-round="2"] .lg-mt2').first()).toContainText("Your night");
   await check(page, "cup", errors);
-  await page.locator(".career-tabs").getByRole("tab", { name: "Week" }).click();
+  await careerTab(page, "Week");
   await expect(page.locator(`.wk-day.lg-cup:has([aria-label^="Cup semifinal"])`)).toContainText("Sunday Frag Cup");
   await check(page, "cup-week", errors);
 });

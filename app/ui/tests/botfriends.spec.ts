@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MAPS, open, shot as picture } from "./app-fakes";
+import { MAPS, open, shot as picture, careerTab } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (dir: string, name: string) => JSON.parse(readFileSync(join(here, "fixtures", dir, `${name}.json`), "utf8"));
@@ -306,7 +306,7 @@ test("Career: friends come to tryouts as known recruits", async ({ page }) => {
   const f = friends();
   const c = career("own-tryouts");
   await open(page, { section: "career", handle: (p, post, b) => f.handle(p, post, b) ?? c.handle(p, post, b) });
-  await page.locator(".career-tabs").getByRole("tab", { name: "Tryouts" }).click();
+  await careerTab(page, "Tryouts");
   const rec = page.getByRole("region", { name: "Bot friends at tryouts" });
   await expect(rec.locator("li")).toHaveCount(4);
   await shot(page, "career-recruits");
@@ -324,7 +324,7 @@ test("Career: a friend as a ringer for the next night", async ({ page }) => {
   const c = career("fresh");
   await inCareer(page);
   await open(page, { section: "career", handle: (p, post, b) => f.handle(p, post, b) ?? c.handle(p, post, b) });
-  await page.locator(".career-tabs").getByRole("tab", { name: "Team" }).click();
+  await careerTab(page, "Team");
   const ringer = page.getByRole("region", { name: "Ringer" });
   await expect(ringer).toContainText("A bot friend stands in for the next night only");
   await ringer.getByRole("combobox", { name: "Friend", exact: true }).selectOption("f2");

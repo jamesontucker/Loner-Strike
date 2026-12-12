@@ -10,7 +10,7 @@ import { useNav } from "../../store";
 import type { PhoneInfo } from "../../types";
 import { tr, useT } from "../../i18n";
 import { BusyButton, SectionHead, Sheet, Switch, useConfirm, useToast } from "../../ui";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { createContext, lazy, Suspense, useContext, useEffect, useState } from "react";
 import type { View as CareerView } from "../career/types";
 
 const OverlayTab = lazy(() => import("../career/OverlayTab"));
@@ -125,9 +125,12 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
             <button type="button" className="link" onClick={openCareerOverlay}>{t("overlay.looksLink")}</button>
             {looks && (
               <Sheet label={t("overlay.looksLink")} onClose={() => setLooks(false)} className="sheet overlay-looks-sheet">
-                <Suspense fallback={<p className="faint">…</p>}>
-                  <OverlayLooks id={careers.data?.careers?.[0]?.id ?? ""} />
-                </Suspense>
+                {/* (here in Settings, the preview's "Change in Settings › Overlay" just closes it) */}
+                <InSettings.Provider value={() => setLooks(false)}>
+                  <Suspense fallback={<p className="faint">…</p>}>
+                    <OverlayLooks id={careers.data?.careers?.[0]?.id ?? ""} />
+                  </Suspense>
+                </InSettings.Provider>
               </Sheet>
             )}
           </div>
@@ -138,16 +141,20 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
   );
 }
 
-/** Career › Overlay's line: the values, and where they're changed. */
+/** set while the preview is open over Settings › Overlay: how to go back to it (close the sheet) */
+const InSettings = createContext<(() => void) | null>(null);
+
+/** The overlay preview's line: the values, and where they're changed. */
 export function OverlaySettingsLine() {
   const { t } = useT("career");
   const ask = useConfirm();
+  const close = useContext(InSettings);
   const o = useOverlaySettings();
   const v = (on: boolean | undefined) => (on === undefined ? "…" : on ? t("overlay2.on") : t("overlay2.off"));
   return (
     <div className="ovsetline">
       <p className="ovsetvals">{t("overlay2.values", { borderless: v(o.ovs?.borderless), menu: v(o.ovs?.menu), phone: v(o.phone?.enabled) })}</p>
-      <button type="button" className="link" onClick={() => openSettingsAt("overlay", ask, { key: "career", label: tr("nav:section.career") })}>{t("overlay2.change")}</button>
+      <button type="button" className="link" onClick={() => (close ? close() : openSettingsAt("overlay", ask, { key: "career", label: tr("nav:section.career") }))}>{t("overlay2.change")}</button>
     </div>
   );
 }

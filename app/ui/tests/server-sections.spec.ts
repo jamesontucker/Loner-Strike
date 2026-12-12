@@ -247,7 +247,7 @@ test("old page ids open your game's tabs: saved place, the Go menu, Jump to, ⌘
   expect(errors).toEqual([]);
 });
 
-test("Settings › Overlay is the overlay settings' home; Career › Overlay shows them with a link there", async ({ page }) => {
+test("Settings › Overlay is the overlay settings' home; What it looks like shows them with a link there", async ({ page }) => {
   const { errors, posts } = await app(page, "settings");
   const ov = page.locator("#settings-overlay");
   await expect(ov.getByRole("heading", { name: "Overlay" })).toBeVisible();
@@ -267,14 +267,14 @@ test("Settings › Overlay is the overlay settings' home; Career › Overlay sho
   // the "On this page" row
   await page.locator(".settings-jump").getByRole("button", { name: /Overlay/ }).click();
   await expect(page.locator(".settings-lit")).toContainText("Overlay");
-  // What it looks like → Career › Overlay, which shows the values and links back
-  await ov.getByRole("button", { name: "Career › Overlay →" }).click();
+  // What it looks like: the preview opens over Settings (careerux: no Career › Overlay page), shows the
+  // values, and its Change link closes it on Settings › Overlay
+  await ov.getByRole("button", { name: "What it looks like →" }).click();
   const line = page.locator(".ovsetline");
   await expect(line).toContainText("Borderless window on · menu key on · phone page on");
   await expect(page.locator(".ovs .ck")).toHaveCount(0);
   await line.getByRole("button", { name: "Change in Settings › Overlay →" }).click();
   await expect(page.locator(".settings-lit")).toContainText("Overlay");
-  await expect(page.getByRole("button", { name: "Back to Career" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

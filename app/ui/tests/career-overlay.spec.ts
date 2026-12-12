@@ -1,4 +1,5 @@
-// The overlay (mockup v5 18-21): the Career page's Overlay page (OverlayTab.tsx), and the overlay
+// The overlay (mockup v5 18-21): what it looks like over the game (OverlayTab.tsx; careerux: a sheet
+// from the Match night page, "How it looks over the game", not a Career page of its own), and the overlay
 // window itself (/?overlay=1, LiveOverlay.tsx) over a normal game and over a Career night.
 // LS_SHOTS=<folder>: also takes a picture of each state.
 import { expect, test, type Page } from "@playwright/test";
@@ -43,13 +44,14 @@ const ME = { uid: 2, name: "you", team: "CT", bot: 0, alive: 1, hp: 100, armor: 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("ls.career.inside", "1");
-    localStorage.setItem("ls.career.tab", "overlay");
+    localStorage.setItem("ls.career.tab", "night");
   });
 });
 
 test("the Overlay page: a normal game, the window on top, the panel's Game tab and the settings for the whole app", async ({ page }) => {
   const f = fakes("calling");
   const { errors } = await open(page, { section: "career", handle: f.handle });
+  await page.getByRole("button", { name: "How it looks over the game" }).click();
   const pg = page.locator(".ovpage");
   await expect(pg.getByRole("heading", { name: "The overlay", level: 2 })).toBeVisible();
   await expect(pg.getByRole("button", { name: /A normal game/ })).toHaveAttribute("aria-pressed", "true");
@@ -92,6 +94,7 @@ test("the Overlay page: a normal game, the window on top, the panel's Game tab a
 test("the Overlay page: a Career match adds the Career tab, and mode, map and bots are locked", async ({ page }) => {
   const f = fakes("calling");
   await open(page, { section: "career", handle: f.handle });
+  await page.getByRole("button", { name: "How it looks over the game" }).click();
   const pg = page.locator(".ovpage");
   await pg.getByRole("button", { name: /A Career match/ }).click();
   const panel = pg.locator(".ovover .ovp");
@@ -113,6 +116,7 @@ test("the Overlay page: a Career match adds the Career tab, and mode, map and bo
 test("the Overlay page: the in-game menu and the phone, both cases", async ({ page }) => {
   const f = fakes("calling");
   await open(page, { section: "career", handle: f.handle });
+  await page.getByRole("button", { name: "How it looks over the game" }).click();
   const pg = page.locator(".ovpage");
   await pg.getByRole("button", { name: /In-game menu/ }).click();
   const menu = pg.locator(".amx");
@@ -139,6 +143,7 @@ test("the Overlay page on a phone: the panel and the phone below the picture, fu
   await page.setViewportSize({ width: 390, height: 844 });
   const f = fakes("calling");
   await open(page, { section: "career", handle: f.handle });
+  await page.getByRole("button", { name: "How it looks over the game" }).click();
   const pg = page.locator(".ovpage");
   await expect(pg.locator(".ovover .ovp")).toBeHidden();
   const below = pg.locator(".ovpm .ovp");

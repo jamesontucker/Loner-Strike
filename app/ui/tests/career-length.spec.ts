@@ -6,14 +6,14 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, careerTab, careerNav, newCareerStep } from "./app-fakes";
 import { moreCareer, openMore } from "./more-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
 const shot = (page: Page, name: string) => picture(page, `length-${name}`);
 const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-const tab = (page: Page, name: string | RegExp) => page.locator(".career-tabs").getByRole("tab", { name });
+const tab = (page: Page, name: string) => careerNav(page, name);
 
 /** the same state at 440 wide (a phone), then back */
 async function narrow(page: Page, name: string) {
@@ -74,6 +74,8 @@ test("New career: the start year and season length, the estimate as you pick", a
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await page.getByRole("button", { name: "Start your first career" }).click();
   await expect(page.getByRole("heading", { name: "New career", level: 1 })).toBeVisible();
+  // (careerux: the start year and season length are in step 4, More options)
+  await newCareerStep(page, "More options");
   const world = page.locator(".rooms-ncs").first();
   const years = page.getByRole("radiogroup", { name: "Starts in" });
   const length = page.getByRole("radiogroup", { name: "Season length" });
@@ -87,7 +89,9 @@ test("New career: the start year and season length, the estimate as you pick", a
   await expect(world).toContainText("The league already has 4 seasons behind it");
   await expect(sum).toContainText("Spring 2004");
   await expect(sum).toContainText("Normal, 16 seasons · ~70 h");
+  await newCareerStep(page, "How it plays");
   await expect(page.locator(".rooms-rc svg")).toHaveAttribute("aria-label", /Open, 2004 to .* Invite, 2007/);
+  await newCareerStep(page, "More options");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "new-default");
   await narrow(page, "new-default");
@@ -106,12 +110,14 @@ test("New career: the start year and season length, the estimate as you pick", a
   await expect(sum).toContainText("Spring 2006");
   await expect(sum).toContainText("Short, 8 seasons · ~30 h");
   // Rival skill's chart starts in the start year
+  await expect(est).not.toContainText("Real time");
+  await newCareerStep(page, "How it plays");
   await expect(page.locator(".rooms-rc svg")).toHaveAttribute("aria-label", /Open, 2006 to .* Invite, 2009/);
   // Real time: the months on the calendar, with the nights picked (two: about 7; three: about 5)
-  await expect(est).not.toContainText("Real time");
   await page.getByRole("radiogroup", { name: "Pace" }).getByRole("radio", { name: /^Real time/ }).click();
-  await expect(est).toContainText("Real time: about 7 months");
+  await expect(sum).toContainText("Real time: about 7 months");
   await page.getByRole("group", { name: "Match nights" }).getByRole("button", { name: "Friday" }).click();
+  await newCareerStep(page, "More options");
   await expect(est).toContainText("Real time: about 5 months");
   await expect(sum).toContainText("Real time: about 5 months");
   // normal again: 8 seasons of 10 nights, about 35 hours and 6 months on three nights
@@ -134,7 +140,7 @@ test("New career: the defaults send nothing new (an older app reads it the same)
   const c = career("none");
   await open(page, { section: "career", handle: c.handle });
   await page.getByRole("button", { name: "Start your first career" }).click();
-  await page.locator(".rooms-ncr").getByRole("button", { name: "Start career" }).click();
+  await page.locator("[data-quick-start]").getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   const body = c.posts[0][1] as Record<string, unknown>;
   expect("start_year" in body || "length" in body).toBe(false);
@@ -144,7 +150,7 @@ test("Inside a short career: Settings' Length row turns it normal between season
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
   const c = career("short");
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  await page.locator(".career-util").getByRole("button", { name: "Settings" }).click();
+  await careerTab(page, "Career settings");
   const row = page.locator(".rooms-length-row");
   await expect(row).toContainText("Started spring 2006");
   await expect(row).toContainText("Short seasons");

@@ -70,9 +70,7 @@ export default function Careers({ list, current, view, open, create, quick, star
             </ul>
             <div className="rooms-first-go">
               <button type="button" className="btn primary rooms-xl" disabled={!!starting} onClick={create}>{t("rooms.careers.startFirst")}</button>
-              {quick && (
-                <BusyButton className="btn rooms-quick" busy={!!starting} label={<>{t("rooms.careers.quick")}<small>{t("rooms.careers.quickSub")}</small></>} busyLabel={t("first.starting")} onClick={quick} />
-              )}
+              {/* (careerux: New career opens on Quick start, which shows what you get before you start) */}
             </div>
             <p className="rooms-dim rooms-small">
               <Trans t={t} k="rooms.careers.newWords" components={{ 0: <Term k="lo3" />, 1: <Term k="ringer" /> }} />
@@ -84,11 +82,12 @@ export default function Careers({ list, current, view, open, create, quick, star
           </div>
         </section>
         {/* (careerux: a first-timer gets the hero and two small links: import, a friend's clan; no
-            "No careers yet" box and no Hall of Fame before there's a career) */}
+            "No careers yet" box; the Hall of Fame only once there's something in it) */}
         <p className="rooms-dim rooms-small">
           <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onText={importCareer} /> }} />
         </p>
         {joined}
+        {(fallen.length > 0 || (hall?.length ?? 0) > 0 || rounds.length > 0) && graveyard}
       </div>
     );
   }

@@ -421,7 +421,8 @@ export function League({ view, setView, openTab }: TabProps) {
       )}
       <PastChampions view={view} />
       {/* (careerux: scrim reputation lives with the league now, not on Home) */}
-      {(view as View & { reputation?: Reputation }).reputation && c.nights.some((n) => n.state === "done" && n.kind === "scrim") && (
+      {/* (once there's something to say: a scrim played, or a line about how you've treated other clans) */}
+      {(view as View & { reputation?: Reputation }).reputation && (c.nights.some((n) => n.state === "done" && n.kind === "scrim") || ((view as View & { reputation?: Reputation }).reputation?.lines.length ?? 0) > 0) && (
         <section className="wk-three"><ReputationBox rep={(view as View & { reputation?: Reputation }).reputation} /></section>
       )}
       {/* (careerux: no news yet, no box) */}

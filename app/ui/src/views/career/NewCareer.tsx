@@ -212,7 +212,6 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <Seg radio label={t("rooms.newc.simLevel")} value={sim} set={setSim} disabled={busy} options={SIM_LEVELS.map((l) => ({ v: l, name: t(`league.levels.${l}.name`), sub: l === "balanced" ? t("rooms.newc.recommended") : undefined }))} />
               <p className="rooms-small rooms-dim">{t(`league.levels.${sim}.text`)}</p>
             </div>
-            <CustomWorld only="custom" world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={(on) => { setCustomWorld(on); if (on && level === "hardcore") setLevel("standard"); }} busy={busy} />
 
             <p className="rooms-small rooms-dim">{t("rooms.newc.worldTextYear", { year: startYear, finale: choices.finale })}</p>
             <div className="rooms-rl rooms-when">
@@ -244,6 +243,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                 <input value={code} maxLength={40} onChange={(e) => setCode(e.target.value.replace(/[^A-Za-z0-9-]/g, ""))} placeholder={t("era.codePlaceholder")} aria-label={t("era.code")} />
               </label>
             </details>
+            <CustomWorld only="custom" world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={(on) => { setCustomWorld(on); if (on && level === "hardcore") setLevel("standard"); }} busy={busy} />
           </Sec>
   );
   const secFate = (n: number) => (
@@ -458,16 +458,15 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   );
   const quick = (
     <section className="rooms-box nc-quick" data-quick-start>
-      <h2>{t("rooms.newc.quick.title")} <span className="rooms-rec">{t("rooms.newc.quick.first")}</span></h2>
-      <p className="rooms-small rooms-dim">{t("rooms.newc.quick.sub")}</p>
+      <h2>{t("rooms.newc.quick.title")} <em className="rooms-rec-tag">{t("rooms.newc.quick.first")}</em></h2>
       <ul className="nc-q">
-        {row("clan", <><b>{name}</b> <span className="rooms-dim">{mode === "take" && sel?.premade ? t("rooms.newc.quick.clanStory") : ""}</span></>, 1)}
+        {row("clan", <><b>{name}</b> {mode === "take" && sel?.premade && <span className="nc-q-sub">{t("rooms.newc.quick.clanStory")}</span>}</>, 1)}
         {row("you", <>{youLine} · {callsLine}</>, 2)}
-        {row("results", <><b>{t(`fate.levels.${level}.name`)}</b> <span className="rooms-dim">{t(`rooms.newc.fateShort.${level}`)}</span></>, 3)}
-        {row("pace", <><b>{t(`clock.paces.${pace}.name`)}</b> <span className="rooms-dim">{t(`rooms.newc.paceShort.${pace}`)}</span></>, 3)}
-        {row("world", <><b>{t(`morePeople.world.presets.${livingWorld}.name`)}</b> <span className="rooms-dim">{t(`morePeople.world.presets.${livingWorld}.text`)}</span></>, 3)}
-        {row("rivals", <><b>{t(`rivals.${rivals}.name`)}</b> <span className="rooms-dim">{t(`rooms.newc.rivalsSub.${rivals}`)}</span></>, 3)}
-        {row("more", <>{t("rooms.newc.springYear", { year: startYear })} · {t(`rooms.newc.lengths.${length}.name`)} · {t(`league.levels.${sim}.name`)} <span className="rooms-dim">{lengthLine}</span></>, 4)}
+        {row("results", <><b>{t(`fate.levels.${level}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.fateShort.${level}`)}</span></>, 3)}
+        {row("pace", <><b>{t(`clock.paces.${pace}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.paceShort.${pace}`)}</span></>, 3)}
+        {row("world", <><b>{t(`morePeople.world.presets.${livingWorld}.name`)}</b> <span className="nc-q-sub">{t(`morePeople.world.presets.${livingWorld}.text`)}</span></>, 3)}
+        {row("rivals", <><b>{t(`rivals.${rivals}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.rivalsSub.${rivals}`)}</span></>, 3)}
+        {row("more", <><b>{t("rooms.newc.quick.seasonLine", { year: startYear, length: t(`rooms.newc.lengths.${length}.name`).toLowerCase(), sim: t(`league.levels.${sim}.name`) })}</b> <span className="nc-q-sub">{lengthLine}</span></>, 4)}
       </ul>
       <div className="rooms-row">
         {startButton}
@@ -481,7 +480,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
         <div>
           {cancel && <button type="button" className="rooms-back" onClick={cancel}>‹ {t("rooms.newc.back")}</button>}
           <h1>{t("rooms.newc.title")}</h1>
-          <p className="rooms-dim">{t("rooms.newc.sub")}</p>
+          <p className="rooms-dim">{door === "quick" ? t("rooms.newc.quick.lead") : t("rooms.newc.sub")}</p>
         </div>
       </header>
       {door === "quick" ? quick : (
