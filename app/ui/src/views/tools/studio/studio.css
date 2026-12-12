@@ -19,6 +19,9 @@
 .st-canvas { flex: 1; position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #15181b; outline: none; }
 .st-canvas:focus-visible { box-shadow: 0 0 0 2px var(--signal); }
 .st-canvas .react-flow { --xy-background-color: #15181b; --xy-minimap-background-color: #1d2125; --xy-controls-button-background-color: #2a2f35; --xy-controls-button-color: #ddd; --xy-controls-button-border-color: #3a4048; }
+/* React Flow's credit, kept, in the canvas's colors (its own is a light box that read as a glitch on the dark grid) */
+.st-canvas .react-flow__attribution { background: transparent; }
+.st-canvas .react-flow__attribution a { color: #5d646c; }
 .st-minimap { opacity: .9; --xy-minimap-mask-background-color: rgba(0,0,0,.55); --xy-minimap-node-background-color: #4a525c; }
 .st-muted { color: var(--bone-dim, #9aa); font-size: 13px; }
 .st-bad-text { color: var(--st-bad); }
