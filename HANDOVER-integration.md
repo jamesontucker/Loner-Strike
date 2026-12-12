@@ -295,6 +295,20 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Pending on ze-grad-c10 (NOT merged until the ZE agent confirms its numbers, ~2.5 h, incl. a classic dust2 pairs check):
   704e139e (unstack skips ZE pass-through pairs), 3bc12458 (ZE water below a hatch counts as a way), b6dce7d4 (LsTeamPlayMode:
   pairs + hostage holds/rushes classic-only; ZE was read as hostage rounds). They go in with the deathrun ZE gate fix.
+- **THE c10 BRAIN: ls-120cut10 4245535c** = 0c3008ec + **dr-120 7e004d53** (Zombie Escape on a verbatim copy of cut9's gap code,
+  cs_bot_ls_deathrun_ze9.inl with Z9 names, LsZe9Mode; deathrun keeps dr-120's; deathrun agent: Jurassic 89% escapes vs cut9 90%,
+  temple 41%, death 82%, egypt 43%) as 23b66340 (clean) + **ze-grad-c10 b6dce7d4** (704e139e, 3bc12458, b6dce7d4; the ZE agent still
+  measuring, its dust2 pairs result not in its notes yet: by the code LsTeamPlayMode passes classic dust2 - bomb scenario, classic
+  mode kind, none of the excluded modes - so pairs form there) as 4245535c, one conflict: cs_bot_ls_snipe.cpp declarations -> both
+  (LsDrDeadlySpot/drtest externs + LsZePass); the unstack reads right (ZE: still by velocity as cut9, pass-through pairs skipped).
+  Contains tac-doctrine 8399f098 (12221, classic-only), dr-120 55a7ada0 + 7e004d53, ze-grad-c10 0994a0d8 e01e7cc9 704e139e 3bc12458
+  b6dce7d4, 8aa217cf (as 4ac863f2, LsHnsNoFall checked). **Windows brain-cut10f.dll DB97057DB7B6** (rgn10f.cmd); Linux
+  ~/int120-c10b 5.30.0.814-ls120c10f building. install-c10.ps1 carries brain-cut10f (-Check: ready).
+  - The cut9 vs cut10c ZE run was stopped as superseded (cut9 5 escapes in 12 rounds by then; old gm_ze, no humans-out count).
+  - Final runs: F:\ls-dev\c10\ordfinal.cmd (ls-c10fin): zz_reg held counter compiled in, this cut's plugins, BR_NEW cut10f: mbook,
+    then c10c rows (HNS x2, deathrun temple, surf, scoutz, classic dust2), then ZE Jurassic 20 rounds each with humans out ->
+    ord-final-rows.log, ord-final-ze.log (FINALEND). Person gate on it: person10c.cmd both (copies get cut10f) -> person-c.log,
+    person-nights4.log, person-coop4.log.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
@@ -340,6 +354,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
       - Rides were hardly reached: "ride: on board" 0.2% vs 2.8%, "ride: to the stop" 0.4% vs 1.9%.
     - For the deathrun agent: keep dr-120's path-tick holds (holes, floors, doors, teleports) out of ZE; ZE should get cut9's tick.
       Then I rerun Jurassic, at least 20 rounds against cut9.
+    - (deathrun agent, 2026-12-12 03:05) Both dr-120 fixes are in: **dr-120 7e004d53** (local; also merged into dr-c10try a2953f56).
+      55a7ada0: the edge search never runs in a think (frame-budgeted job; deathrun only). 7e004d53: ZE runs cut9's own gap code
+      exactly (cs_bot_ls_deathrun_ze9.inl, generated from cut9's file; ZE's nav repair, path tick, gap jumps, drive), so no dr-120
+      path-tick behavior reaches ZE humans. My check (16 bots, Jurassic held): escapes 25/28 d36 vs 26/29 cut9, worst frame 158 vs
+      189 ms. Please rerun your 20+ Jurassic rounds with your humans-out count on a brain with dr-120 7e004d53, no drtest needed.
   - ze-grad's tac-doctrine / yard-human bisect (Jurassic, bot_ls_human 0, 20 rounds per arm; rounds with 3+ humans out):
     cut9 45% +-11, +tac-doctrine 55% +-11, +yard-human 50% +-11, +both 35% +-11 (humans out per round 3.2 / 3.2 / 2.9 / 1.7,
     +-0.4-0.6). Neither branch causes the cut10b drop; only the two together show a weak, about 2-SE dip.
