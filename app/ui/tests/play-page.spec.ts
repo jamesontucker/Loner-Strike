@@ -52,7 +52,9 @@ test("everything picked is sent, and remembered", async ({ page }) => {
   await expect(rules).toHaveClass(/changed/);
   await page.getByRole("group", { name: "Bots", exact: true }).getByRole("button", { name: "15" }).click();
   await page.getByRole("group", { name: "Bot difficulty" }).getByRole("button", { name: "Expert" }).click();
-  await page.locator(".start-grid select").selectOption("3");
+  await page.getByRole("button", { name: "Bot style Pub server" }).click();
+  await page.getByRole("listbox", { name: "Bot style" }).getByRole("option", { name: /^Veterans/ }).click();
+  await expect(page.getByRole("listbox")).toHaveCount(0);
   await page.reload();
   await expect(play(page)).toHaveText("Play Deathmatch on de_nuke");
   await expect(rules).toHaveText(/Rules: 20 min, friendly fire on/);

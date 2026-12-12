@@ -26,8 +26,8 @@ export const GUNS = ["ak47", "m4a1", "awp", "mp5", "galil", "famas", "deagle"] a
 const unreachable = (): Fail => ({ ok: false, error: tr("botfriends:errors.unreachable") });
 
 /** The list (gm_people's events and the last game applied on the way) */
-export function useBotFriends() {
-  return useQuery({ queryKey: KEY, queryFn: () => getJson<FriendsView>("/api/botfriends"), staleTime: 5000 });
+export function useBotFriends(enabled = true) {
+  return useQuery({ queryKey: KEY, queryFn: () => getJson<FriendsView>("/api/botfriends"), staleTime: 5000, enabled });
 }
 
 /** A change to the list; the answer is the new list, put in the cache */

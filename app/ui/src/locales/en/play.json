@@ -5,7 +5,11 @@
     "note": "Each mode remembers its own settings. Each card says how well bots <nowrap>play it.</nowrap>",
     "getMore": "Get more modes",
     "pick": "Pick a mode",
-    "community": "More modes from Community →"
+    "community": "More modes from Community →",
+    "search": "Search modes",
+    "recent": "Recently played",
+    "all": "All modes",
+    "noMatch": "No modes match “{{q}}”."
   },
   "launch": {
     "opening": "Opening {{game}}…",
@@ -72,6 +76,12 @@
       "expert": "Expert"
     },
     "style": "Bot style",
+    "styleGroup": {
+      "1": "Easy going",
+      "2": "Like a real server",
+      "3": "Good players",
+      "4": "Very hard"
+    },
     "botsSame": "Same as <bots>Bots</bots> · changes apply when you start a game"
   },
   "rules": {
