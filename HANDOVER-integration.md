@@ -264,6 +264,16 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   trail 2399, **picks 21, bookPicks 21** (every pick a plan of the era book: "2-3 split A", "compLexity anti-eco 1-2-2", "Pistol
   long A", "CSS pistol 2-2-1"...). Voices 0 / **1**: the first spoken pack line on a Career night ("[NS]radiator says 'oneb'
   (pack, 0.5 s), heard by 8"); still only a pack phrase that bot chat happened to say - voicefix-120 is what makes Career talk.
+- **tac-doctrine 0e7c247b (bot_ls_doctrine default 12221) NOT merged yet: the scope check failed.** Every doctrine path
+  (LsDoctrineTick's T/CT parts, LsDoctrineNades, EcoNade, PopFlash, CtSave, NoSave, Deadline, ExitKill, the retake ones) goes
+  through LsDoctrineOn(bit) = the cvar bit && TheCSBots() && CSGameRules() && GetScenario() == SCENARIO_DEFUSE_BOMB (plus
+  LsWeaponModeOn() exits in Tick / PopFlash / Nades). That is "a bomb map", not "classic / match": ZE, ZP, HNS, deathrun and
+  surf maps have no bomb, so it's off there, but every other mode on a de_ map gets it - CSDM, Gun Game (bot_deathmatch),
+  War3, SuperHero, paintball (gm_nobomb), the one-gun modes, a scripted ls_mode or a Studio mode on de_dust2. yard-human's
+  LsHumanMode() (cs_bot_ls_human.cpp) is the scope asked for: LsFight, bomb or hostage scenario, LsModeKind classic stock /
+  custom, not solo / LsModeActs / HNS / race / ride / soccer / deathrun / ZP / ZE / free-for-all, no bot_deathmatch,
+  gm_weapons, gm_nobomb, bot_ls_surf or bot_ls_deathrun. Suggested one-line fix for the playbook agent, in LsDoctrineOn:
+  `&& TheCSBots()->GetScenario() == CCSBotManager::SCENARIO_DEFUSE_BOMB && LsHumanMode();` Waiting for the coordinator.
 - Era tactics books (coordinator 12-12):
   - career-playbook 9bbefb207 merged as **cff16e2cf**. Conflicts: catalog/funmaps.json -> core-maps' (cut10's) file whole (only
     the _note differed; career-playbook's b4640e49d entries are core-maps' already); gm_scrim plugin_end -> both (the night's
