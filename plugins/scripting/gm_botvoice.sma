@@ -861,7 +861,7 @@ bool:live_ready()
 	return addr[0] && !g_Paused && get_gametime() >= g_LiveDownUntil
 }
 
-decided(id, const text[], st)
+decided(id, const text[], st, const what[] = "")
 {
 	g_St[st]++
 	if (st == ST_PACK || st == ST_LIVE)
@@ -871,8 +871,8 @@ decided(id, const text[], st)
 	new name[32]
 	get_user_name(id, name, charsmax(name))
 	if (st == ST_PACK || st == ST_LIVE)
-		log_amx("[botvoice] %s (%s, mic %s) says '%s' (%s, %.1f s), heard by %d", name, g_VName[g_Voice[id]], g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]],
-			text, WHY[st], g_Count[id] * g_Step[id], listeners(id))
+		log_amx("[botvoice] %s (%s, mic %s) says '%s' (%s%s%s, %.1f s), heard by %d", name, g_VName[g_Voice[id]], g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]],
+			text, WHY[st], what[0] ? " " : "", what, g_Count[id] * g_Step[id], listeners(id))
 	else
 		log_amx("[botvoice] %s (mic %s) types '%s' (%s)", name, g_Habit[id] < 0 ? "never" : HABIT_NAME[g_Habit[id]], text, WHY[st])
 }
@@ -987,7 +987,7 @@ queue_run()
 			decided(id, text, ST_UNHEARD)
 		}
 		else if (line >= 0 && play_line(id, line))
-			decided(id, g_LName[line], ST_PACK)
+			decided(id, text, ST_PACK, g_LName[line])
 		else if (!live_ready() || !live_ask(id, text, team))
 		{
 			typed_back(id, text, team)
