@@ -80,7 +80,6 @@ book ct pistol name=zEx pistol: ramp stack, retake upper
 book ct gun name=GG rafters AWP watches outside
 book ct gun name=Demo 2-2-1
 book ct gun name=Demo 3-1-1
-book ct gun name=Demo 2-2-1
 plan t when=pistol often=often src=NoA era=2007 conf=well id=nuke-t1 name=NoA pistol upper
 group 1 job=flank name=Hut flash then heaven
 stop -2600 -900 -414
@@ -962,7 +961,7 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417 do=hold on=contact throw=flash,he
 post 525 -250 -641
-plan ct src=NoA era=2007 conf=well id=nuke-ct-122 name=NoA 1-2-2
+plan ct src=NoA era=2007 conf=well id=nuke-ct-122 often=rarely name=NoA 1-2-2
 group 1 name=Podezd
 stop 3200 -500 -352
 stop 1700 -1500 -416
@@ -1006,7 +1005,7 @@ stop 350 250 -417
 stop 150 -300 -416 do=hold until=25 on=contact
 stop 350 250 -417 do=hold on=contact
 post 525 -250 -641
-plan ct src=NoA era=2007 conf=well id=nuke-ct-131 name=NoA 1-3-1
+plan ct src=NoA era=2007 conf=well id=nuke-ct-131 often=often name=NoA 1-3-1
 group 1 name=Podezd
 stop 3200 -500 -352
 stop 1700 -1500 -416
@@ -1201,7 +1200,7 @@ stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416 do=hold on=contact
 post 750 -1600 -416
-plan ct src=WEW era=2008 conf=well id=p4-nuke-wew ref=GF-PFP-42058 name=WEW upper hold
+plan ct src=WEW era=2008 conf=well id=p4-nuke-wew ref=GF-PFP-42058 often=often name=WEW upper hold
 group 1 for=awp gun=awp name=boms: AWP outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
@@ -1594,7 +1593,7 @@ stop 525 -250 -641
 stop 450 -650 -768
 stop 1225 -980 -752
 post 1225 -980 -752
-plan ct src=JMC era=2006 conf=well id=p5-nuke-jmcct ref=GF-33550 name=JMC 1-1-3 ramp stack
+plan ct src=JMC era=2006 conf=well id=p5-nuke-jmcct ref=GF-33550 often=often name=JMC 1-1-3 ramp stack
 if contact at=680,-775,-416 name=Ramp trio flanks through the lobby
 group 1 name=hostile: outside
 stop 3200 -500 -352
@@ -1651,7 +1650,7 @@ stop 1100 -50 -416
 stop 350 250 -417
 stop 150 -300 -416 do=hold on=contact
 post 350 250 -417
-plan ct src=fnatic era=2006 conf=well id=p5-nuke-fnct ref=GF-33376 name=fnatic 3 upper 2 ramp
+plan ct src=fnatic era=2006 conf=well id=p5-nuke-fnct ref=GF-33376 often=rarely name=fnatic 3 upper 2 ramp
 group 1 name=dsn: lone aggressive ramp peeker
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -2348,7 +2347,7 @@ group 1 name=Rafters
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
-plan ct src=GG era=2003 conf=well id=p4-mp-gg-nuke-ct ref=GF-5264 name=GG rafters AWP watches outside
+plan ct src=GG era=2003 conf=well id=p4-mp-gg-nuke-ct ref=GF-5264 often=rarely name=GG rafters AWP watches outside
 group 2 for=anchor name=Oligan Orgy: ramp room
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -2891,7 +2890,7 @@ stop 950 -1900 -416 do=wait until=22
 stop 750 -1600 -416
 stop 600 -1150 -416
 post 750 -1600 -416
-plan ct src=demos-2008 era=all conf=well id=demo-nuke-c1 name=Demo 2-2-1
+plan ct src=demos-2008 era=all conf=well id=demo-nuke-c1 often=rarely name=Demo 2-2-1
 group 1 for=awp name=Heaven: flash and HE to hut
 stop 3200 -500 -352
 stop 1100 -50 -416
@@ -2916,7 +2915,7 @@ group 1 for=anchor name=Outside
 stop 3200 -500 -352
 stop 1700 -1500 -416 do=hold on=contact
 post 1700 -1500 -416
-plan ct src=demos-2008 era=all conf=well id=demo-nuke-c2 name=Demo 3-1-1
+plan ct src=demos-2008 era=all conf=well id=demo-nuke-c2 often=rarely name=Demo 3-1-1
 group 1 for=awp name=Heaven: flash and HE to hut
 stop 3200 -500 -352
 stop 1100 -50 -416
