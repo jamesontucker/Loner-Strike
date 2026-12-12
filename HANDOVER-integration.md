@@ -230,6 +230,13 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   creature-preview-switch, studio-testinplay, sim-report: **14 passed, 3 skipped (sim-report's: no report in hlcopy), 1 failed:
   creatures-qa4:68 "Waves start from Last Stand's own lineup" - no "zombie" column header: the same test fails the same way on
   c9 (pw9b.log) and in c10's first main suite (pwm.log), so it is hlcopy's Last Stand data, not studioprop.**
+- modebooks-120 7d0dadb20 (bd9854de4 + its test: 5 proven mode books as maps/<map>.mode.lsp - hns_floppytown, hns_2k12,
+  jail_rehab, bb_aztec, br_valley; gm_tactics sets bot_ls_plans_fallback "mode" on such a map; gm_battleroyale / gm_botbuild
+  read the file through ls_plans.inc; a person's own maps/<map>.lsp wins) merged as **39dc2f11f**. Not clean against this
+  branch (the era books came in since its trial): setup/core.rs core-configs -> both blocks (era books for PROVEN, then the
+  mode books and the release of one no longer shipped; modebooks::is_book_file matches only .mode.lsp, so era files are never
+  released); setup/mod.rs core hash -> era::BOOKS chained with modebooks::BOOKS; mcp/tests.rs -> both tests. The two share
+  bot_ls_plans_fallback on different maps (era: de_, mode: hns/jail/bb/br). The coordinator may drop one floppytown book.
 - cargo after bases + both era-book merges (gn10c.cmd, target-gn): **1943 passed, the 5 known failed**, MCP coverage / questions /
   night files pass. tsc 0. Plugins 36/37.
 - Person gate b (person10b.cmd): Quick play on Locked In: era files written, **QPBOOK style=5 file=era picks=1 bookPicks=1**
