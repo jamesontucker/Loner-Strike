@@ -605,8 +605,9 @@ const ERA_BOOKS: &[(&str, &str)] = &[
 /// Career did before the research books) until their book passes; a map joins this list when it does.
 /// (map, T book proven, CT book proven); an unproven side plays the style's template playbook. de_nuke and de_train
 /// T books pass (68/59% vs 66/57% plain); train's re-weighted CT book passes (63% vs 72%), nuke's doesn't (77% vs
-/// 69%); de_cbble passes both (68% T, 59% CT vs 66%)
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, true)];
+/// 69%); de_cbble passes both (68% T, 59% CT vs 66%); de_aztec CT (48% vs 73%), not T (50%); de_tuscan T (75% vs 70%),
+/// not CT (78%)
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, true), ("de_aztec", false, true), ("de_tuscan", true, false)];
 
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
 /// (and `era-style`: the maps with no team sources get the era's common shapes, labeled so)
@@ -1006,7 +1007,7 @@ mod tests {
         // one proven side: the research book has that side only (the template fills the other)
         let nuke = era_book("de_nuke", "plain", 2008).unwrap();
         assert!(nuke.plans.iter().all(|p| p.side == "t") && nuke.books.iter().all(|b| b.side == "t"));
-        assert!(era_book("de_aztec", "plain", 2008).is_none());
+        assert!(era_book("de_dust", "plain", 2008).is_none());
         assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
     }
 
