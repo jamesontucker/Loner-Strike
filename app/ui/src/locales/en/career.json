@@ -201,9 +201,9 @@
       "tryIt": "Try it",
       "stopTry": "Stop",
       "remove": "Remove",
-      "autoplay": "Autoplay when the site opens (like 2004)",
+      "autoplay": "Autoplay when the site opens",
       "autoplaySub": "Starts quietly with a short fade-in, stops when you leave the site. Never during a match or while the game runs.",
-      "lofi": "Lo-fi (2004 web radio)",
+      "lofi": "Lo-fi (web radio)",
       "lofiSub": "Plays your MP3 like an old web stream: softer highs and a little crunch. Your file stays as it is.",
       "mono": "Mono",
       "monoSub": "One channel, like a 56k stream. Only with Lo-fi on.",
@@ -225,7 +225,7 @@
         "1": "frag first, ask later",
         "2": "est. on dial-up",
         "3": "no camping (mostly)",
-        "4": "pub stars since 2002",
+        "4": "pub stars since forever",
         "5": "lan or nothing"
       },
       "slogan": "{{motto}} · {{division}} #{{place}}",
@@ -287,10 +287,10 @@
       "line": "{{season}} {{year}}: beat {{l}} {{ws}}-{{ls}}"
     }
   },
-  "subtitle": "Run a CS clan, 2003-2007",
+  "subtitle": "Run a Counter-Strike clan",
   "first": {
     "title": "Career",
-    "text": "You run a clan around 2004. Its nights are real CS: you and four named bots against another clan's five, on a real map. Between nights the clan talks in the Locker room, and people remember what you said and what happened.",
+    "text": "You run a clan. Its nights are real CS: you and four named bots against another clan's five, on a real map. Between nights the clan talks in the Locker room, and people remember what you said and what happened.",
     "clan": "You start with Basement Heroes: four regulars, one on the bench, and you.",
     "nights": "First a scrim against Sauna Rush, then a match night against Night Shift, the league's unbeaten side.",
     "start": "Start a career",
@@ -1915,7 +1915,7 @@
       "semi": "Out in the semifinals. ${{prize}}. {{champion}} won it.",
       "group": "Out in the group stage. The buffet was good. {{champion}} won it."
     },
-    "titleLast": "World Finals: the last big LAN of the era"
+    "titleLast": "World Finals: the last big LAN"
   },
   "talk": {
     "raw": "{{text}}",
@@ -2325,10 +2325,10 @@
       "farewell": "thats it for me guys. new job, real life, all that. was fun. gg"
     },
     "finaleKicker": "Winter {{year}}",
-    "finaleTitle": "The end of an era",
-    "finaleText": "That was the era's last season. The legacy of {{clan}} goes into the Hall of Fame. Then the years can go on, or you can start a new career that carries some of this one with it.",
+    "finaleTitle": "The finale",
+    "finaleText": "That was the last season of the story. The legacy of {{clan}} goes into the Hall of Fame. Then the years can go on, or you can start a new career that carries some of this one with it.",
     "continue": "Keep going",
-    "continueAsk": "Keep going past the era? The legacy is written now; the years go on.",
+    "continueAsk": "Keep going past the finale? The legacy is written now; the years go on.",
     "continued": "The years go on.",
     "new": "New career with carry-overs",
     "newAsk": "Start a new career with carry-overs? This one's legacy is written. The new one starts in the same world, with your best player as a veteran, $40, and rivals who remember you.",
@@ -2337,8 +2337,8 @@
     "legacy": "Legacy",
     "legacyLine": "{{seasons}} seasons, {{won}}-{{lost}} in matches, {{titles}} titles. Best finish: {{best}}.",
     "hall": "Hall of Fame",
-    "hallNote": "Every career that saw the era out, and every Hardcore clan that didn't, on this computer.",
-    "hallLegacy": "saw the era out in {{year}}",
+    "hallNote": "Every career that reached the finale, and every Hardcore clan that didn't, on this computer.",
+    "hallLegacy": "reached the finale in {{year}}",
     "code": "World code (optional)",
     "codeInfo": "Another career's world code: the same generated people and clans. Find a career's code in its Careers menu.",
     "codePlaceholder": "from another career",
@@ -2802,7 +2802,7 @@
     },
     "vent": {
       "word": "Vent",
-      "text": "Vent: Ventrilo, the voice chat clans used in 2004."
+      "text": "Vent: Ventrilo, the voice chat clans used."
     },
     "mr15": {
       "word": "MR15",
@@ -2828,7 +2828,7 @@
   "rooms": {
     "careers": {
       "title": "Career",
-      "sub": "Run a Counter-Strike clan, 2003-2007. Pick up where you left off, or start a new career.",
+      "sub": "Run a Counter-Strike clan. Pick up where you left off, or start a new career.",
       "newCareer": "New career",
       "import": "Import a career file",
       "lastPlayed": "Last played {{when}}",
@@ -2886,7 +2886,7 @@
       "weeksAgo_one": "a week ago",
       "weeksAgo_other": "{{count}} weeks ago",
       "graveTitle": "Hall of Fame and graveyard",
-      "graveNote": "Hardcore clans that died for good, and careers that saw the era out. Their memorial stays here, with the moments from the real recordings.",
+      "graveNote": "Hardcore clans that died for good, and careers that reached the finale. Their memorial stays here, with the moments from the real recordings.",
       "hofTitle": "Hall of Fame, all careers",
       "inMemory": "In memory of",
       "legacyOf": "The legacy of",
@@ -2896,9 +2896,9 @@
       "theFive": "The five",
       "bestMoments": "Best moments",
       "noMoments": "No moments saved.",
-      "sawEra": "Saw the era out",
+      "sawEra": "Reached the finale",
       "firstKicker": "New in Loner-Strike 2.0",
-      "firstTitle": "Run a Counter-Strike clan, 2003-2007",
+      "firstTitle": "Run a Counter-Strike clan",
       "why1b": "Real matches.",
       "why1": "You and four bots against another clan, on a real server, every week. Or watch, or let the bots play it.",
       "why2b": "Between matches.",
@@ -2908,7 +2908,7 @@
       "startFirst": "Start your first career",
       "quick": "Quick start",
       "quickSub": "recommended settings, Basement Heroes",
-      "newWords": "New to 2004 Counter-Strike? Words with a dotted line explain themselves: tap <0>lo3</0> or <1>ringer</1>.",
+      "newWords": "New to the lingo? Words with a dotted line explain themselves: tap <0>lo3</0> or <1>ringer</1>.",
       "noneTitle": "No careers yet",
       "noneText": "Each career is its own world: its own clans, players and rivalries. You can run several side by side. Got a career file from another computer? <0>Import it</0>.",
       "menu": {
@@ -2930,7 +2930,7 @@
       "title": "New career",
       "sub": "Six choices, then you're in. The recommended ones are already picked.",
       "world": "The world",
-      "worldText": "A fresh world from 2004: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
+      "worldText": "A fresh world: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
       "worldTextYear": "A world from {{year}}: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
       "startYear": "Starts in",
       "springYear": "Spring {{year}}",
@@ -2939,7 +2939,7 @@
         "2004": "MR12 until winter",
         "2005": "MR15, new maps",
         "2006": "MR15",
-        "2007": "the era's last year"
+        "2007": "the final year"
       },
       "pastText_one": "The league already has {{count}} season behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
       "pastText_other": "The league already has {{count}} seasons behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
@@ -3059,7 +3059,7 @@
       "callerText": {
         "bot": "The bot calls plans and changes them mid-round, to you too: “you hold mid doors.” You can suggest or overrule; the caller remembers.",
         "you": "Type or say the call (“lets do split A”); your bots run it.",
-        "coach": "You call in freeze time and at timeouts, like a 2004 coach.",
+        "coach": "You call in freeze time and at timeouts, like a real coach.",
         "botOwn": "Your clan has nobody yet: you call until you pick a caller from the players you sign."
       },
       "clan": "Your clan",
@@ -3118,7 +3118,7 @@
     },
     "fund": {
       "title": "Clan fund: {{fund}}",
-      "intro": "The clan's shared money, like a 2004 clan's PayPal jar. Members chip in every week; it pays for the things clans paid for back then.",
+      "intro": "The clan's shared money, like a PayPal jar. Members chip in every week; it pays for the server, Vent and the rest.",
       "thisWeek": "Last match week",
       "noWeek": "No match week yet. Members chip in after each match night.",
       "in": "In",
@@ -3835,7 +3835,7 @@
       },
       "recommended": "Recommended",
       "featureText": {
-        "site": "Your clan's 2004 website, the league forums and fragwire.net, in the Browser.",
+        "site": "Your clan's website, the league forums and fragwire.net, in the Browser.",
         "hltv": "A viewer count on big matches. Crowds build reputation and bring sponsors.",
         "cups": "About every 3 weeks, a one-day cup for prize money. Never required.",
         "burnout": "Too many scrims tire players and they play a bit worse. A rest night fixes it.",
@@ -4394,7 +4394,7 @@
       "scrapSaved": "Saved to your scrapbook from the real final score and stats.",
       "scrapShots_one": "Plus {{count}} F5 screenshot you took.",
       "scrapShots_other": "Plus {{count}} F5 screenshots you took.",
-      "reportText": "The 2005-style stats page the game showed in its MOTD window after the scoreboard."
+      "reportText": "The stats page the game showed in its MOTD window after the scoreboard."
     },
     "looks": {
       "gun_engrave": "Engraved gun",
@@ -4417,7 +4417,7 @@
     },
     "scrap": {
       "title": "Scrapbook",
-      "sub": "The final scoreboard of each night, the way clans took the screenshot for the league admin in 2004.",
+      "sub": "The final scoreboard of each night, the way clans took the screenshot for the league admin.",
       "empty": "Nothing yet. With the scoreboard screenshot on, each night's final scoreboard lands here.",
       "alt": "{{us}} vs {{them}} on {{map}}: the final scoreboard",
       "caption": "{{us}} {{a}} - {{b}} {{them}} · {{map}}",
@@ -4514,7 +4514,7 @@
     "fundSub": "What comes in each match week, what it pays for, and where more money can come from."
   },
   "browser": {
-    "lead": "The 2004 web around your clan: your site, the league forums, fragwire.net and HLTV. Links stay in this window.",
+    "lead": "The web around your clan: your site, the league forums, fragwire.net and HLTV. Links stay in this window.",
     "titleSite": "{{name}} [{{tag}}] :: {{page}}",
     "titleNews": "fragwire.net :: news",
     "titleRival": "{{name}} :: home",
@@ -4534,7 +4534,7 @@
     "claimApp": "Answer the claim or file one…",
     "claimThread": "A cheating claim. The league admins review it within a week.",
     "sendDemo": "Send a demo to the admins",
-    "fwTag": "news · matches · HLTV · since 2002",
+    "fwTag": "news · matches · HLTV",
     "fwAd": "PINGKING HOSTING · 12-slot public servers from $9.95/mo · 100 tick · Dallas, Chicago, Frankfurt",
     "adminTitle": "League admins",
     "adminTag": "cheating claims · demo reviews · rulings"
@@ -4633,7 +4633,7 @@
       "locker": "your clan on IRC, #find-a-scrim and #pickup.",
       "team": "the five, your role, recruiting, transfers, real life, friends in co-op.",
       "league": "the table, the season, rivals and cups.",
-      "browser": "the 2004 web: your site, the league forums, fragwire.net, HLTV.",
+      "browser": "the web around your clan: your site, the league forums, fragwire.net, HLTV.",
       "clan": "your crest, the fund, gear, trophies, the scrapbook.",
       "settings": "how this career plays, Living world, notifications, storage, co-op."
     }

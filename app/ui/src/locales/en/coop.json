@@ -311,7 +311,7 @@
     "mine": "you {{k}}-{{d}}, {{adr}} damage a round, rating {{rating}}"
   },
   "setWhy": {
-    "botTag": "On: bots show as BOT. Off (recommended): bots get believable pings, like a 2004 scoreboard.",
+    "botTag": "On: bots show as BOT. Off (recommended): bots get believable pings, like a real scoreboard.",
     "balance": "Recommended. More people in the five makes a stronger clan, so new clans in the league come in a bit stronger. Changes only between seasons.",
     "binding": "Off (recommended): plan votes are advice and you pick. On: the vote decides. Never for money, the roster or kicks.",
     "spectators": "Lets people who aren't playing watch a co-op night on its server."
