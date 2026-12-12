@@ -50,13 +50,27 @@ def layer(x, y, z):
     return "surface"
 
 
+# the water volumes themselves (axis boxes with a ! texture in the .map next to this script): "in the water" is a bot
+# whose middle is inside one (the dry grid alone counted the sea caves' floor, under the water's level, as water)
+WATER = []
+for blk in re.findall(r"\n\{\n((?:\(.*\n)+)\}", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "br_port.map")).read()):
+    if " !" not in blk:
+        continue
+    pts = [tuple(map(float, m)) for m in re.findall(r"\( ([-\d.]+) ([-\d.]+) ([-\d.]+) \)", blk)]
+    WATER.append(tuple(min(p[i] for p in pts) for i in range(3)) + tuple(max(p[i] for p in pts) for i in range(3)))
+
+
+def in_water(x, y, z):
+    return any(w[0] <= x <= w[3] and w[1] <= y <= w[4] and w[2] <= z <= w[5] - 16 for w in WATER)
+
+
 def where(x, y, z):
     r, c = cell(x, y)
     if SHIP[0] <= x <= SHIP[2] and SHIP[1] <= y <= SHIP[3]:
         return "ship"
     if any(abs(x - cx) < 450 and -2700 <= y <= -1200 and z > 250 for cx in CRANES):
         return "cranes"
-    if not dry[r][c] and z < WATER_Z:
+    if in_water(x, y, z):
         return "water"
     return "elsewhere"
 
@@ -137,7 +151,7 @@ for b, rows in S.items():
     inside = None
     for (t, x, y, z, hp, g) in rows:
         r, c = cell(x, y)
-        wet = hp > 0 and not dry[r][c] and z < WATER_Z - 16
+        wet = hp > 0 and in_water(x, y, z)
         if wet and inside is None:
             inside = (t, x, y)
         elif inside is not None and (not wet or t - prev_t > 1.0):

@@ -341,6 +341,14 @@ def main():
         b = a.to[d]
         return b if b is not None and b.to[OPP[d]] is a else None
 
+    # an area's edge links the same way all along it (its first row's north edge, its sides, its last row's south edge:
+    # a one-row area's south edge isn't held to it, that split cost ~1400 areas): the brain heads for the nearest point
+    # of the edge it shares with the next area, so a ramp beside a quay wall that joined the quay only at its top would
+    # send a bot straight at the wall from anywhere on it (the bench sims: swimmers floating for minutes over the harbor
+    # steps' deep end)
+    def sig(a, d):
+        return bi(a, d) is not None
+
     MAXW = int(__import__("os").environ.get("NAV_MAXW", "32"))     # (the brain builds its map knowledge for navs of up to 6000 areas)
     nodes.sort(key=lambda n: (n.j, n.i, n.z))
     areas = []
@@ -351,7 +359,7 @@ def main():
         row = [n]
         while len(row) < MAXW:
             b = bi(row[-1], EAST)
-            if b is None or b.area is not None or abs(b.nz - n.nz) > 0.02:
+            if b is None or b.area is not None or abs(b.nz - n.nz) > 0.02 or sig(b, NORTH) != sig(n, NORTH):
                 break
             row.append(b)
         w = len(row)
@@ -366,6 +374,9 @@ def main():
             if len(nxt) < w:
                 break
             if any(bi(nxt[k], EAST) is not nxt[k + 1] for k in range(w - 1)):
+                break
+            if sig(nxt[0], WEST) != sig(rows[0][0], WEST) or sig(nxt[-1], EAST) != sig(rows[0][-1], EAST) \
+                    or len(set(sig(a, SOUTH) for a in nxt)) > 1:
                 break
             # flat enough: every sample within 8 of the plane through three corners
             c00, c10, c01 = rows[0][0], rows[0][-1], nxt[0]
