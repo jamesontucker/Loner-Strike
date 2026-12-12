@@ -23,6 +23,9 @@
 // The pack: addons/amxmodx/data/gm_botvoice/
 //   voices.ini            name sex age language id    (one voice a line; sex m/f; id 1-9999)
 //   lines.ini             line = phrase|phrase|...    (as bot chat writes them, lowercase)
+// and configs/gamemodes/botvoice-near.ini (with the plugins, not the pack): more phrases for the pack's lines,
+// the lines bots type most that are close to one (a line that starts with a pack phrase and says at most 3
+// words more uses it too, and filler around a line doesn't count)
 //   <voice>/<line>.lsv    the clips (the game's Opus voice packets, made by lsv-encode)
 //
 // cvars
@@ -59,7 +62,7 @@ native people_get(id, const key[])
 #define PER_FRAME 3       // at most this many packets a frame, when catching up
 #define MAX_VOICES 1024
 #define MAX_LINES 128
-#define MAX_PHRASES 512
+#define MAX_PHRASES 2048
 #define LIVE_MAX 16000    // a live line's answer (base64 of the clip)
 #define TASK_LIVE 7300
 
@@ -74,7 +77,7 @@ new const AGE_HI[] = { 21, 24, 41, 66 }
 new g_Dir[128]
 new g_VName[MAX_VOICES][24], g_VSex[MAX_VOICES], g_VAge[MAX_VOICES], g_VLang[MAX_VOICES], g_VCount
 new g_LName[MAX_LINES][16], g_LCount
-new g_PText[MAX_PHRASES][40], g_PLine[MAX_PHRASES], g_PCount
+new g_PText[MAX_PHRASES][40], g_PLine[MAX_PHRASES], g_PCount, g_PackPhrases
 new g_Voice[33] = { -1, ... }, g_Habit[33]
 new Trie:g_Store, Trie:g_Retired, Trie:g_Index, Trie:g_MicStore, g_Used[MAX_VOICES]
 
@@ -198,6 +201,8 @@ load_pack()
 		}
 		fclose(f)
 	}
+	g_PackPhrases = g_PCount
+	load_near()
 	if (g_Index) TrieDestroy(g_Index)
 	if (g_Store) TrieDestroy(g_Store)
 	if (g_Retired) TrieDestroy(g_Retired)
@@ -267,7 +272,7 @@ load_pack()
 		}
 		fclose(f)
 	}
-	server_print("[botvoice] %d voices, %d lines (%d ways of saying them), %d bots with a voice of their own", g_VCount, g_LCount, g_PCount, kept)
+	server_print("[botvoice] %d voices, %d lines (%d ways of saying them, %d more close ones), %d bots with a voice of their own", g_VCount, g_LCount, g_PackPhrases, g_PCount - g_PackPhrases, kept)
 }
 
 // ---- each bot's mic habit ---------------------------------------------------------------------
@@ -315,6 +320,41 @@ habit_from(talk, age, ego, warmth, role, humor, h)
 Float:habit_weight(h)
 {
 	return h >= 2 ? 1.6 : h == 1 ? 1.0 : h == 0 ? 0.35 : 0.0
+}
+
+// configs/gamemodes/botvoice-near.ini: more phrases for lines the pack has (a line it doesn't have is skipped)
+load_near()
+{
+	new path[192], line[1024], f
+	get_localinfo("amxx_configsdir", path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/botvoice-near.ini")
+	if (!(f = fopen(path, "rt")))
+		return
+	new id[16], rest[1000], one[40], tmp[1000]
+	while (g_PCount < MAX_PHRASES && fgets(f, line, charsmax(line)))
+	{
+		trim(line)
+		if (!line[0] || line[0] == ';' || line[0] == '#')
+			continue
+		strtok2(line, id, charsmax(id), rest, charsmax(rest), '=', TRIM_FULL)
+		new l = -1
+		for (new i; i < g_LCount && l < 0; i++)
+			if (equal(g_LName[i], id))
+				l = i
+		if (l < 0)
+			continue
+		while (rest[0] && g_PCount < MAX_PHRASES)
+		{
+			copy(tmp, charsmax(tmp), rest)
+			strtok2(tmp, one, charsmax(one), rest, charsmax(rest), '|', TRIM_FULL)
+			norm(one)
+			if (!one[0])
+				continue
+			copy(g_PText[g_PCount], charsmax(g_PText[]), one)
+			g_PLine[g_PCount++] = l
+		}
+	}
+	fclose(f)
 }
 
 lang_index(const s[])
@@ -669,7 +709,7 @@ say(id, const text[], bool:team)
 		decided(id, text, ST_UNHEARD)
 		return 0
 	}
-	new line = pack_line(n), bool:live = live_ready()
+	new bool:live = live_ready(), line = pack_line(n, live)
 	new Float:talk = get_pcvar_float(g_pTalk) / 100.0, Float:w = habit_weight(g_Habit[id])
 	if (line < 0 && !live)
 	{
@@ -696,12 +736,97 @@ say(id, const text[], bool:team)
 	return 1
 }
 
-pack_line(const n[])
+// The pack line for what bot chat typed (normalized): word for word (the pack's phrases, then the near ones),
+// else without the filler around it ("lol", "man", "guys"), else a line that starts with a phrase and says
+// at most 3 words more ("nice one man", "sorry crashed"); a one-word start only from words that carry a
+// line by themselves (nice, sorry, wtf...)
+// (exact_only: live lines are ready, and say the line's own words better than a close pack line)
+pack_line(const n[], bool:exact_only = false)
 {
-	for (new p; p < g_PCount; p++)
+	new l = exact_line(n, exact_only)
+	if (l >= 0 || exact_only)
+		return l
+	new t[192]
+	copy(t, charsmax(t), n)
+	strip_filler(t)
+	if (t[0] && !equal(t, n) && (l = exact_line(t)) >= 0)
+		return l
+	return lead_line(t[0] ? t : n)
+}
+
+exact_line(const n[], bool:pack_only = false)
+{
+	for (new p; p < (pack_only ? g_PackPhrases : g_PCount); p++)
 		if (equal(n, g_PText[p]))
 			return g_PLine[p]
 	return -1
+}
+
+new const FILLER_HEAD[][] = { "lol", "haha", "lmao", "xd", "ok", "oh", "ah", "ahh", "man", "dude", "bro", "omg", "well", "so", "uh", "um", "hmm", "guys", "yo" }
+new const FILLER_TAIL[][] = { "lol", "haha", "lmao", "xd", "man", "dude", "bro", "guys", "all", "team", "pls", "plz", "please", "mate", "lads", "boys", "now", "again", "though", "tho", "rn", "p", "d" }
+new const LEAD_ONE[][] = { "nice", "ns", "gg", "ty", "thx", "thanks", "sorry", "sry", "mb", "omg", "wtf", "lol", "haha", "lmao", "ugh", "wait", "omw", "coming", "nt", "cmon", "close", "unlucky", "copy", "roger", "dude", "bro", "noway", "lucky", "help", "backup", "careful", "how", "lit", "hit", "tagged", "eco", "planted" }
+
+bool:one_of(const w[], const list[][], n)
+{
+	for (new i; i < n; i++)
+		if (equal(w, list[i]))
+			return true
+	return false
+}
+
+strip_filler(s[])
+{
+	for (new k; k < 4; k++)
+	{
+		new sp = contain(s, " ")
+		if (sp <= 0)
+			break
+		new w[16]
+		copy(w, min(sp, charsmax(w)), s)
+		if (!one_of(w, FILLER_HEAD, sizeof FILLER_HEAD))
+			break
+		copy(s, 191, s[sp + 1])
+	}
+	for (new k; k < 4; k++)
+	{
+		new len = strlen(s), sp = -1
+		for (new i = len - 1; i > 0 && sp < 0; i--)
+			if (s[i] == ' ')
+				sp = i
+		if (sp <= 0 || !one_of(s[sp + 1], FILLER_TAIL, sizeof FILLER_TAIL))
+			break
+		s[sp] = 0
+	}
+}
+
+words(const s[])
+{
+	if (!s[0])
+		return 0
+	new n = 1
+	for (new i; s[i]; i++)
+		if (s[i] == ' ')
+			n++
+	return n
+}
+
+lead_line(const s[])
+{
+	new best = -1, blen
+	for (new p; p < g_PCount; p++)
+	{
+		new len = strlen(g_PText[p])
+		if (len <= blen || s[len] != ' ' || !equal(s, g_PText[p], len))
+			continue
+		// (at most 3 words after it; a one-word start only from LEAD_ONE)
+		if (words(s[len + 1]) > 3)
+			continue
+		if (contain(g_PText[p], " ") < 0 && !one_of(g_PText[p], LEAD_ONE, sizeof LEAD_ONE))
+			continue
+		best = g_PLine[p]
+		blen = len
+	}
+	return best
 }
 
 bool:live_ready()
