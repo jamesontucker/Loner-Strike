@@ -685,3 +685,43 @@ and overviews/br_port.bmp/.txt.
   test, added here too) plus `radar_marks.py`.
 - **Pending** (the bench was busy with other agents' servers and 4.4 GB free): the .lsv, `bot_nav_analyze`, the 20-bot
   sim; the user's hand edit and play check. Commands in the report / NEEDS-A-PERSON.md.
+
+## 2026-12-12 — br_port bench round (20-bot sims on testbench_ubuntu, fixes, recompiles)
+Setup (my own server, nothing shared): ~/brport on the bench, a server copied from ~/sim/A, port 27396, nice 10,
+`-nomaster +sv_lan 1` on 127.0.0.1; plugins compiled there from this branch (gamemodes, gm_components, gm_battleroyale,
+gm_simrec with its trace off); the brain is integration's c10 build (`int120-c10b`, copied). Scripts: `run.sh` (a sim),
+`wait.sh` (a one-bot load until a console line: bot_nav_analyze, the .lsv), `chain.sh`/`chain2.sh` (the round).
+`maps-src/br_port/simcheck.py` reads gm_simrec's csv and the BR log: drop-in deaths, length, armed, bots per layer,
+stuck spots (20 s+ in 64 u, not under fire) by place (ship, cranes, water).
+- **Note for anyone simming on the bench:** `gamemodes.amxx` leaves the bot brain off (`bot_ls_fight 0`) unless the bot
+  style is set the way the app sets it: a `gm_botstyle "1"` line in data/gamemodes/global.cfg wasn't enough here. My
+  sim1 ran with the brain off (original bots); from sim2 on `run.sh` sends the `bot_ls_*` cvars every minute. The brain
+  only builds the .lsv with `bot_ls_fight 1`.
+- **sim1** (v1 build, brain off, 11 games): drop-in deaths 1 in 11 games (falls); fighting 2.2-9.3 min (mean 4.8);
+  armed at the fight start 11-18 of 20; every game had bots on all three layers (below 4-10, high 9-14). Stuck: bots
+  in the 64 of water between the quay and the ship for up to 2 min, under the swing bridge, by jetty 2 and the boat,
+  south of the breakwater's arm; falls: bots jumped 40-high railings off crane B's deck and three roofs.
+- **Fixes** (0fba4ff96 and before): the ship against the quay; jetties and both canal crossings solid to the sea
+  floor, no boats; ladders all round the breakwater; railings up high and roof parapets 56; a spine between the
+  scaffold flights; the bow square on the quay side (an ambiguous hull leaf in the compile); the zone's stages ~80 s
+  longer.
+- **sim2** (that build, brain on, 12 games): drop-in deaths 1 in 12; fighting 1.5-10.7 min (mean 4.2: most bots armed
+  and 7 dead by 30 s, 13 by 60 s: fights start at once); armed 12-16 of 20; all three layers every game (below 4-9,
+  high 6-12). Still stuck: bots in the water beside the quay ladders (the canal's west wall, the fishing basin's)
+  and at the foot of the deck house's second flight (2-4 min).
+- **Fixes:** nine harbor steps (flights in the water from the floor up to the quay: a walk, where a ladder needs a
+  swimmer at its foot), the canal shallow (floor -144) so steps fit between its crossings, the deck house's stairs
+  steeper (room at their ends).
+- **bot_nav_analyze** (one bot, 24 min) and the **.lsv** (the brain's map knowledge, ~10 min of load: 3218 areas,
+  669 960 pairs in sight) are built in the game for each shipped build.
+- **sim3** (the harbor-steps build, shipped in 2be0b7c5d; brain on, 10 complete games): **drop-in deaths 0** (1 in an
+  unfinished 11th); fighting 2.3-11.4 min, mean 4.3 (+29 s loot-up: **~4.8 min, under the 5-9 target**; 6.5 dead by
+  30 s and 11.4 by 60 s: fights start at once); **armed at the fight start 10-16 of 20**; **all three layers every game**
+  (below 5-10, high 8-13). Stuck 20 s+: water 12 in 10 games (sim2 17 in 12), but two bots spent 9-10 min in the water
+  by the breakwater's arm (it has ladders, no steps) and some float over the deep end of the harbor steps; cranes 11
+  (bots holding the machinery decks, mostly crouched campers); ship 2 (the deck house fix held: no long stops there).
+- **Open (for the next round or the user):** bots in deep water still don't reliably get out (they swim at the
+  surface; the ladders and the steps' foot are under them). Options: ledges 16 over the water along the quays (the
+  engine's water jump lifts a swimmer onto a ledge that close; bots press forward into it), or a shallower harbor
+  (wading, against the brief's "deep water"). Game length: fewer floor guns near the landing spots (14 of 20 armed
+  at the first shot) or a slower zone; mostly the bots' pace.
