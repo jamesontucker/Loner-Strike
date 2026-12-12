@@ -311,7 +311,9 @@
     "smallSlow": "On this computer Small may take a few seconds to hear each line. Base is faster.",
     "recommended": "Recommended for this PC",
     "downloaded": "Downloaded",
-    "notDownloaded": "Downloads when picked"
+    "notDownloaded": "Downloads when picked",
+    "baseShort": "Fast, right for most players",
+    "smallShort": "More accurate, about three times slower"
   },
   "files": {
     "parts_one": "{{count}} part",

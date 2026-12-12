@@ -35,6 +35,8 @@ const TROUBLE: [string, Section, string | undefined, string][] = [
 ];
 // (the text sizes in ui.tsx's SCALES, in order)
 const SCALE_KEYS = ["small", "normal", "large", "larger"];
+/** "On this page" parts found by their section's id (settings-<part>) rather than a ref */
+const BY_ID = ["agents", "app", "backup", "storage", "help"];
 const PREFS = ["appPrefs"];
 const PHONE = ["appPhone"];
 const STORAGE = ["appStorage"];
@@ -105,6 +107,13 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     return () => clearTimeout(t);
   }, [lit]);
   const litClass = (k: string) => (lit === k ? "settings-lit" : undefined);
+  // the parts with no ref of their own (AI agents is its own component): found by their id
+  useEffect(() => {
+    if (!focus || !BY_ID.includes(focus)) return;
+    useNav.getState().clearFocus();
+    document.getElementById(`settings-${focus}`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+    setLit(focus);
+  }, [focus]);
 
   type R = { ok?: boolean; error?: string; cancelled?: boolean };
   const post = <T extends R>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: tr("settings:unreachable") }) as T);
@@ -277,10 +286,16 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     ["updates", t("updates.title")],
     ["overlay", t("overlay.title"), true],
     ["phone", t("phone.title")],
+    ...(ON_THIS_COMPUTER ? [["agents", tr("agents:aiAgents")] as [string, string]] : []),
+    ["app", t("app.title")],
     ["notifications", t("notifications.title")],
     ["game", t("game.title")],
     ["setup", t("setup.title")],
     ["downloads", tr("downloads:page.title"), true],
+    // (the page's later parts were missing here: Backup, Storage and Help were a long scroll away)
+    ["backup", t("backup.title")],
+    ["storage", t("storage.title")],
+    ["help", t("help.title")],
   ];
   return (
     <div className="stack narrow app-settings">
@@ -340,9 +355,9 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         )}
       </section>
 
-      {ON_THIS_COMPUTER && <Suspense fallback={null}><AgentSettings /></Suspense>}
+      {ON_THIS_COMPUTER && <Suspense fallback={null}><AgentSettings lit={lit === "agents"} /></Suspense>}
 
-      <section>
+      <section id="settings-app" className={litClass("app")}>
         <SectionHead title={t("app.title")} />
         <div className="panel settings-list">
           {prefsQ.isError && !prefs && <LoadError text={t("app.loadFailed")} onRetry={() => prefsQ.refetch()} />}
@@ -413,6 +428,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
             </div>
           )}
           {!ON_THIS_COMPUTER && <p className="muted small-note">{t("game.switchOnComputer")}</p>}
+          {!!prefs?.game_folders.length && <p className="muted small-note folders-label">{t("game.folders")}</p>}
           {!!prefs?.game_folders.length && (
             <ul className="folders">
               {prefs.game_folders.map((d) => (
@@ -483,7 +499,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         </section>
       )}
 
-      <section>
+      <section id="settings-backup" className={litClass("backup")}>
         <SectionHead title={t("backup.title")} note={t("backup.note")} />
         {ON_THIS_COMPUTER ? (
           <div className="panel settings-list">
@@ -516,7 +532,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
       {ON_THIS_COMPUTER && <Suspense fallback={null}><BackupsDefaults /></Suspense>}
 
-      <section>
+      <section id="settings-storage" className={litClass("storage")}>
         <SectionHead title={t("storage.title")} />
         <div className="panel settings-list">
           {storageQ.isError && !storage && <LoadError text={t("storage.loadFailed")} onRetry={() => storageQ.refetch()} />}
@@ -539,7 +555,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         </div>
       </section>
 
-      <section>
+      <section id="settings-help" className={litClass("help")}>
         <SectionHead title={t("help.title")} />
         {/* one list, like Storage's: diagnostics, then troubleshooting by symptom (where to fix it,
             and the docs on it) */}

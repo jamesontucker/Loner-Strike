@@ -31,7 +31,8 @@ const KEY = ["mcpAgents"];
 const OUTCOME: Record<Row["outcome"], string> = { done: "agents:done", refused: "agents:notAllowed", failed: "agents:didnTWork" };
 
 /** The AI agents section (computer only: it shows the token). */
-export function AgentSettings() {
+/** `lit`: Settings' "On this page" just went here (its section lights up for a moment). */
+export function AgentSettings({ lit = false }: { lit?: boolean } = {}) {
   const { t } = useT("agents");
   const q = useQuery({
     queryKey: KEY,
@@ -98,7 +99,7 @@ export function AgentSettings() {
   const log = [...(a?.log ?? [])].reverse();
 
   return (
-    <section>
+    <section id="settings-agents" className={lit ? "settings-lit" : undefined}>
       <SectionHead docs="mcp" title={t("aiAgents")} note={t("intro")} />
       <div className="panel settings-list agent-settings">
         {q.isError && !a && <LoadError text={t("loadFailed")} onRetry={() => q.refetch()} />}

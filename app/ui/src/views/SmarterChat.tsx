@@ -74,6 +74,7 @@ export function ModelChoice({ choice, target, download, busy, disabled, machine,
               <span className="sc-choice-title">
                 <b>{tierName(t.tier)}</b> <span className="muted">{size(t.size)}</span>
               </span>
+              <small>{tierNote(t.tier)}</small>
               {t.recommended && <span className="tag ok">{machine ? tr("bots:smartChat.recommendedServer") : tr("bots:smartChat.recommended")}</span>}
               <small className="muted">{t.local ? tr("bots:smartChat.localFile") : t.downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}</small>
             </span>

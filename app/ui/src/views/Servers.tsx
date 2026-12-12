@@ -283,7 +283,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
   return (
     <div className="stack">
       <SectionHead docs="servers" title={tr("servers:servers.servers")} note={tr("servers:servers.optionalDedicatedServersThatRun", { RUNS_WHILE: RUNS_WHILE() })}>
-        {ON_THIS_COMPUTER && <button className="btn" onClick={() => setAddingShared("")} title={tr("servers:servers.pasteAModeratorOrAdmin")}>{tr("servers:servers.joinAsModerator")}</button>}
+        {ON_THIS_COMPUTER && <button className="btn" onClick={() => setAddingShared("")} title={tr("servers:servers.pasteAModeratorOrAdmin")}>{tr("servers:servers.addASharedServer")}</button>}
         {ON_THIS_COMPUTER && <button className="btn primary" onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>}
       </SectionHead>
 
@@ -323,8 +323,11 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
                   {s.imported ? tr("servers:servers.addedFromYourOwnFolder") : ""}
                 </p>
               </div>
-              <StateTag s={s} />
-              {!s.shared && <CrashBadge id={s.id} />}
+              {/* (state and crash count stacked on the right, not spread across the card) */}
+              <div className="server-state">
+                <StateTag s={s} />
+                {!s.shared && <CrashBadge id={s.id} />}
+              </div>
             </div>
             {s.error && <p className="err-text">{serverText(s)}</p>}
             <UpdateNote s={s} busy={busy(`${s.id}:apply-updates`)} onUpdate={() => updateNow(s)} />
@@ -1976,7 +1979,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
         </p>
         {makeErr && <ErrorWithFix error={makeErr} />}
         <div className="row new-server-actions">
-          <BusyButton className="btn primary" busy={sending} disabled={!!why} label={tr("servers:newServer.makeTheServer")} busyLabel={tr("servers:servers.starting")} onClick={create} />
+          <BusyButton className="btn primary" busy={sending} disabled={!!why} label={tr("servers:newServer.makeTheServer")} busyLabel={tr("servers:newServer.makingTheServer")} onClick={create} />
           <button className="btn" type="button" onClick={close}>{tr("servers:newServer.cancel")}</button>
           {why && <span className="muted small-note">{why}</span>}
         </div>

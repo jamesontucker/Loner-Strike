@@ -257,7 +257,7 @@ test("Settings › Overlay is the overlay settings' home; What it looks like sho
   await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay/settings")?.[1]).toEqual({ borderless: true });
   await expect(borderless).toHaveAttribute("aria-checked", "true");
   await expect(ov.getByRole("switch", { name: "Loner-Strike menu key in the game" })).toHaveAttribute("aria-checked", "true");
-  await expect(ov).toContainText("The overlay on your phone, with the QR code: on");
+  await expect(ov).toContainText("Phone access is on");
   // the overlay key: on by default (F9), another key, said plainly; off
   const key = ov.getByRole("switch", { name: "Overlay key" });
   await expect(key).toHaveAttribute("aria-checked", "true");
