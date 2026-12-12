@@ -3610,9 +3610,23 @@ bool:hd_way(s)
 	// (the floor it's jumped from - the map's: looked for with the blocks off. With them on, the look down
 	// from over the opening's height began inside the lid or the inner layer, and inferno's second camp
 	// lost its hard door at prep 12 builds in 16: "no floor at it")
+	// (and where the look finds nothing there - a doorframe's edge over it, a drop off to one side - the
+	// floor the plan found further out and in, level by then: inferno's second camp's door, 12 in 16 again)
 	blocks_off()
 	new bool:fo = hd_floor(-(face + 24.0), out), bool:fi = hd_floor(64.0, in)
 	blocks_on()
+	if (!fo && g_SbWay[i][0][2] != 0.0)
+	{
+		op_point(g_DoorOp[s], door_mid(), -(face + 24.0), out)
+		out[2] = g_SbWay[i][0][2]
+		fo = true
+	}
+	if (!fi && g_SbIn[i][2] != 0.0)
+	{
+		op_point(g_DoorOp[s], door_mid(), 64.0, in)
+		in[2] = g_SbIn[i][2]
+		fi = true
+	}
 	if (!fo || !fi)
 	{
 		dbg("hard door, slot %d: no floor at it (%s)", s, !fo ? "before it" : "behind it")
