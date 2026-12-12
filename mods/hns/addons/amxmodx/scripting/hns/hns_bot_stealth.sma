@@ -26,6 +26,10 @@
  *                                straight at you it looks and the better a player it is (gm_people
  *                                skill), up to this far (crouched: three quarters). Not a wall at 150:
  *                                people do see a shape in a dark corner they're looking into
+ *   hns_bot_stealth_lit    1200  in the light, crouched and keeping still: the same, up to this far and
+ *                                a good deal likelier - a bot saw a crouched hider in any lit corner of
+ *                                the map the moment it was in view, from any distance, and people don't
+ *                                (0: light always gives you away, as before)
  */
 
 #include <amxmodx>
@@ -46,7 +50,7 @@ public NativeFilter(const name[], index, trap) { return trap ? PLUGIN_CONTINUE :
 #define CROUCH_BONUS  20
 #define STILL_SPEED   60.0    // creeping is fine, walking isn't
 
-new g_pOn, g_pDark, g_pNear, g_pLook;
+new g_pOn, g_pDark, g_pNear, g_pLook, g_pLit;
 new bool:g_bSet[ 33 ];            // we set FL_NOTARGET on this player (never touch it otherwise)
 new Float:g_fShownUntil[ 33 ];
 new g_iMaxPlayers;
@@ -59,6 +63,7 @@ public plugin_init( ) {
 	g_pDark = register_cvar( "hns_bot_stealth_dark", "40" );
 	g_pNear = register_cvar( "hns_bot_stealth_near", "150" );
 	g_pLook = register_cvar( "hns_bot_stealth_look", "600" );
+	g_pLit  = register_cvar( "hns_bot_stealth_lit", "1200" );
 	g_iMaxPlayers = get_maxplayers( );
 
 	register_forward( FM_CmdStart, "FwdCmdStart", 0 );
@@ -162,6 +167,7 @@ public TaskThink( ) {
 	new Float:fNow = get_gametime( );
 	new Float:fNear = get_pcvar_float( g_pNear );
 	new Float:fLook = get_pcvar_float( g_pLook );
+	new Float:fLit = get_pcvar_float( g_pLit );
 	new iDark = get_pcvar_num( g_pDark );
 
 	for( new id = 1; id <= g_iMaxPlayers; id++ ) {
@@ -181,6 +187,10 @@ public TaskThink( ) {
 		new iLight = engfunc( EngFunc_GetEntityIllum, id );
 		new bool:bDark = iLight < iDark + ( bCrouched ? CROUCH_BONUS : 0 );
 
+		// (in the light only crouched and still, made out further off and more easily)
+		new bool:bLitHide = !bDark && bCrouched && fLit > 0.0;
+		new Float:fRange = bLitHide ? fLit : fLook * ( bCrouched ? 0.75 : 1.0 );
+
 		// a seeker right on top of you finds you, dark or not
 		new bool:bBumped;
 		new Float:fMe[ 3 ], Float:fThem[ 3 ];
@@ -190,31 +200,37 @@ public TaskThink( ) {
 			new Float:fDist = get_distance_f( fMe, fThem );
 			if( fDist < fNear )
 				bBumped = true;
-			else if( fDist < fLook * ( bCrouched ? 0.75 : 1.0 ) && Notices( iSeekers[ s ], fMe, bCrouched, fDist / ( fLook * ( bCrouched ? 0.75 : 1.0 ) ) ) )
+			else if( fDist < fRange && Notices( iSeekers[ s ], fMe, bCrouched, fDist / fRange, bLitHide ) )
 				bBumped = true;
 		}
 
-		if( bDark && bStill && !bBumped )
+		if( ( bDark || bLitHide ) && bStill && !bBumped )
 			Hide( id );
-		else if( g_bSet[ id ] )
+		else if( g_bSet[ id ] ) {
+			// (hns_bot_debug 1: why a hider the darkness hid is seen now)
+			new pDbg = get_cvar_pointer( "hns_bot_debug" );
+			if( pDbg && get_pcvar_num( pDbg ) )
+				log_message( "HNS_REVEAL hider=%d why=%s light=%d crouched=%d at=%.0f %.0f %.0f", id, bBumped ? "seeker" : ( !bStill ? "moved" : ( bCrouched ? "light" : "standing" ) ), iLight, bCrouched, fMe[ 0 ], fMe[ 1 ], fMe[ 2 ] );
 			Reveal( id );
+		}
 	}
 }
 
 // A seeker looking this way makes out the shape: per tenth of a second, likelier the nearer (fFar: 0 right
 // there, 1 at the limit), the straighter it looks and the better it is
-bool:Notices( seeker, const Float:fAt[ 3 ], bool:bCrouched, Float:fFar ) {
-	return random_float( 0.0, 1.0 ) < TickChance( seeker, fAt, bCrouched, fFar );
+bool:Notices( seeker, const Float:fAt[ 3 ], bool:bCrouched, Float:fFar, bool:bLit = false ) {
+	return random_float( 0.0, 1.0 ) < TickChance( seeker, fAt, bCrouched, fFar, bLit );
 }
 
-Float:TickChance( seeker, const Float:fAt[ 3 ], bool:bCrouched, Float:fFar ) {
+// (in the light: three times as likely as in the dark at the same share of its range)
+Float:TickChance( seeker, const Float:fAt[ 3 ], bool:bCrouched, Float:fFar, bool:bLit = false ) {
 	new Float:fOff = LookOff( seeker, fAt, bCrouched );
 	if( fOff > 35.0 || fFar >= 1.0 )
 		return 0.0;
 	new skill = LibraryExists( "gm_people", LibType_Library ) ? people_get( seeker, "skill" ) : -1;
 	new Float:fSkill = skill < 0 ? 0.5 : float( clamp( skill, 0, 3 ) ) / 3.0;
 	new Float:fNear = 1.0 - fFar;
-	return fNear * fNear * ( 1.0 - fOff / 35.0 ) * ( 0.08 + 0.17 * fSkill );
+	return floatmin( 1.0, fNear * fNear * ( 1.0 - fOff / 35.0 ) * ( 0.08 + 0.17 * fSkill ) * ( bLit ? 3.0 : 1.0 ) );
 }
 
 // hns_stealth_look(seeker, const Float:spot[3], Float:secs): the chance this seeker, looking the way it
@@ -235,10 +251,14 @@ public Float:NativeLook( plugin, params ) {
 	new Float:fDist = get_distance_f( fMe, fAt );
 	if( fDist < get_pcvar_float( g_pNear ) )
 		return 1.0;
-	if( SpotLight( fSpot ) >= get_pcvar_num( g_pDark ) + CROUCH_BONUS )
+	new bool:bLit = SpotLight( fSpot ) >= get_pcvar_num( g_pDark ) + CROUCH_BONUS;
+	new Float:fLit = get_pcvar_float( g_pLit );
+	if( bLit && fLit <= 0.0 )
 		return 1.0;
-	new Float:fLimit = get_pcvar_float( g_pLook ) * 0.75;
-	new Float:p = TickChance( seeker, fAt, true, fDist / fLimit );
+	new Float:fLimit = bLit ? fLit : get_pcvar_float( g_pLook ) * 0.75;
+	if( fDist >= fLimit )
+		return 0.0;
+	new Float:p = TickChance( seeker, fAt, true, fDist / fLimit, bLit );
 	if( p <= 0.0 )
 		return 0.0;
 	return 1.0 - floatpower( 1.0 - p, fSecs / TICK );
