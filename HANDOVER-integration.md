@@ -405,8 +405,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   both clean: PROVEN is now (map, T, CT) - dust2, inferno, cbble both sides; nuke and train T only (Quick play: an unproven side
   plays plain bots, setup writes era::proven_text; Career: the style's template playbook). The person gate's code followed
   (eed78e75a: proven_text, find the map in the list). Tests (gtac2.cmd, target-gn): tools::tactics 13 passed, **career:: 254
-  passed**, setup:: 38 passed + the 2 known pyrandom failures, mcp:: 73 passed, MCP route coverage passes. Nuke / train CT
-  retests may add a commit.
+  passed**, setup:: 38 passed + the 2 known pyrandom failures, mcp:: 73 passed, MCP route coverage passes.
+  Then train's re-weighted CT book passed (nuke CT stays off): qp-books-120 f5bcaf65b (c3b2c8171) + career-playbook 7979186d7
+  (409611de7), clean; PROVEN = dust2, inferno, cbble, train both sides + nuke T. Tests again (gtac3.cmd): tactics 13, career 254,
+  setup 38 + the 2 known, mcp 73, coverage: all pass.
+- **gm_botstyle fallback (d60475e65):** gamemodes.sma apply_ls_cvars read gm_botstyle straight - gm_humanbots' cvar, so with that
+  plugin not loaded it read 0 ("Original") and switched the brain off silently. A missing one now counts as 1 (brain on) and
+  logs once ("gm_botstyle isn't registered (gm_humanbots not loaded?): the bot brain stays on, as style 1"). Plugins 36/37.
+- (HANDOVER-orders.md has 31 uncommitted lines in this checkout that aren't integration's: left as they are, not committed.)
 - **Co-op nights played without plans (found by the person gate's book check, there since the co-op gate began: every co-op
   trail line "noplan")** - fixed in **7659c4259**: coop/nights.rs added plans=1 only to the text files' list, but the night's
   career_match.ini is a staged file (`bin`) written over the text ones on the hidden server, so gm_scrim never pointed the brain
