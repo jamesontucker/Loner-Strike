@@ -125,6 +125,8 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
   await expect(saved.getByText(/\u00b7 In game$/)).toBeVisible({ timeout: 20_000 });
   await saved.locator(".sks-saved-open").click();
   await expect(page.getByLabel("Name")).toHaveValue(NAME);
+  // (opening a skin closes Your skins once its pictures are read: after the name shows, against the real backend a moment later)
+  await expect(page.getByRole("button", { name: /^Your skins/ })).toHaveAttribute("aria-expanded", "false", { timeout: 20_000 });
   await skinsList(page);
   await skinMenu(page, NAME, "Delete");
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
