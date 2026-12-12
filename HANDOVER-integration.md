@@ -442,6 +442,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     switched the server to BR squads at 08:54:57. Both stopped; nothing after 08:54:57 counted. My waiters now only start on the
     previous task's end, never on a time-out. Remainder: ordrest.cmd (ls-c10rest): ZE 11 more rounds on the final brain cut10h (its
     ZE code is cut10f's) -> ord-ze-rest.log, then mbbr + hnsfin -> ord-mbbr.log (RESTEND).
+  - **cut10h, 11 rounds: 6 escapes / 5 zombie wins**, humans out 2, 2, 6, 1, 1, 1 (1 of 11 with 3+); frames max 180 ms, 2 over 100 ms.
+  - **Totals, 20 rounds each: cut9 7 escapes, 1 round with 3+ humans out; c10 (cut10f 9 + cut10h 11) 12 escapes, 3 rounds with 3+
+    out.** The c10 brain doesn't regress ZE on Jurassic (it escapes more), and the stalls are gone (180 ms worst frame vs 4.2 s).
+- **BR squads mode book (step mbbr, cut10h): PASS** - gm_battleroyale picked the br_valley book's squads plan both times ("Spread
+  drops", 8 groups, 4 squads), "LS_PLAN squads fight ... planned=16 on_route=11"; kills 6, stuck 458/3274.
 - **THE FINAL c10 BRAIN: ls-120cut10 7dc42f1f** = 4a7110f4 (crashfix) + **hnsledge-c10 c59b2041** (from ls-modeplans 6dd1b4dd, HNS
   only: the ledge guard refused walls, held roof-ladder descents, disagreed with the path on 40+ drops, read ladder feet as drops;
   HNS agent: stuck 117 -> 51 a run, kills 12, seeker falls 0.17 a round, seekers 45% on 2k12 / 58% floppytown with the books; it
