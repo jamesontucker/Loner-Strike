@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot } from "./app-fakes";
+import { careerTab, newCareerStep, open, shot } from "./app-fakes";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const here = dirname(fileURLToPath(import.meta.url));
@@ -51,6 +51,8 @@ test("New career: a league of your own, edited, goes with the request", async ({
     },
   });
   await page.getByRole("button", { name: "New career" }).click();
+  // (careerux: Custom world and the league pick are in step 4, More options; the clans in step 1)
+  await newCareerStep(page, "More options");
   await expect(page.locator("[data-league-pick]")).toHaveCount(0);
   await page.locator("[data-custom-toggle]").click();
   const pick = page.locator("[data-league-pick]");
@@ -58,10 +60,12 @@ test("New career: a league of your own, edited, goes with the request", async ({
   await pick.getByRole("radio", { name: /A league of your own/ }).click();
   await expect(pick).toContainText("4 tiers, ");
   await expect(pick).toContainText("Your clan starts in Open.");
+  await shot(page, "league-pick");
   // the take-over list is the league's clans, tier names on them
+  await newCareerStep(page, "Your clan");
   await expect(page.locator(".rooms-tlist")).toContainText("Night Shift");
   await expect(page.locator(".rooms-tlist")).toContainText("· Open");
-  await shot(page, "league-pick");
+  await newCareerStep(page, "More options");
   // the editor
   await pick.locator("[data-league-edit]").click();
   const ed = page.locator("[data-league-editor]");
@@ -101,6 +105,7 @@ test("New career: a league of your own, edited, goes with the request", async ({
   await expect(pick).toContainText("Basement LAN League");
   await expect(page.locator("[data-league-badge]")).toHaveText("Basement LAN League");
   // build your own clan into it
+  await newCareerStep(page, "Your clan");
   await page.getByRole("button", { name: /^Build your own/ }).click();
   await expect(page.locator(".rooms-bn-note")).toContainText("Your clan joins Division 2");
   await page.locator(".rooms-bn-name input").fill("Old Crew 2");
@@ -135,6 +140,7 @@ test("New career: taking over a clan of your league, and a bad file refused with
     },
   });
   await page.getByRole("button", { name: "New career" }).click();
+  await newCareerStep(page, "More options");
   await page.locator("[data-custom-toggle]").click();
   await page.locator("[data-league-own]").click();
   // a file with a path for a map: refused, the league stays as it was
@@ -146,6 +152,7 @@ test("New career: taking over a clan of your league, and a bad file refused with
   await expect(page.locator("[data-league-pick]")).toContainText(fixture("league-template").league.name);
   // take over the strongest clan of the top tier
   const top = fixture("league-template").options.filter((o: any) => o.tier === 3).sort((a: any, b: any) => a.rank - b.rank)[0];
+  await newCareerStep(page, "Your clan");
   await page.getByRole("button", { name: /^Take over a clan/ }).click();
   await page.locator(".rooms-tlist").getByRole("radio", { name: new RegExp(top.name) }).click();
   await expect(page.locator(".rooms-tdet h3")).toHaveText(top.name);
@@ -172,7 +179,7 @@ test("League tab: a Custom world's league changed between seasons, and exported"
       return view;
     },
   });
-  await page.locator(".career-tabs").getByRole("tab", { name: "League" }).click();
+  await careerTab(page, "League");
   const box = page.locator("[data-own-league]");
   await expect(box).toContainText("Basement LAN League");
   await expect(box).toContainText("Division 2 · Division 1");

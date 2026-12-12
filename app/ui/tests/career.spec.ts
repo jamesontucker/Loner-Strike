@@ -855,7 +855,7 @@ test("match night: tonight's plan and the trail on the ground, or plainly no tra
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
   const { errors } = await open(page, { section: "career", handle });
   const toNight = async () => {
-    await page.locator(".career-tabs").getByRole("tab", { name: "Practice", exact: true }).click();
+    await careerTab(page, "Practice");
     await page.getByRole("button", { name: "Set up and go to the night" }).click();
     await expect(page.locator(".wk-nightpage")).toBeVisible();
   };
