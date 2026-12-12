@@ -1753,8 +1753,13 @@ public fw_postthink(id)
 	// to their death; several a round on hns_floppytown once they got up on the roofs. On the way to a ladder
 	// down from a roof too - the line to it cut over the roof's edge, and hiders fell 250 a round; the last bit,
 	// onto the ladder itself, is mount_down's)
-	if ((g_Flags[id] & BN_LADDERS) && (pev(id, pev_flags) & FL_ONGROUND) && !g_WpJump[id] && ledge_ahead(id, org, wx, wy))
+	// (and no jump there either: a hop up onto a sloped lip at a platform's edge took seekers on hns_2k12 straight over
+	// it, 550 down - 15 of 23 falls to death in a seekers' plan arm, all at one edge)
+	new bool:guarded
+	if ((g_Flags[id] & BN_LADDERS) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]])
+		&& ledge_ahead(id, org, wx, wy))
 	{
+		guarded = true
 		new Float:wl = floatsqroot(wx * wx + wy * wy)
 		// (along the edge toward the aim, if that's floor; else stop)
 		wx = 0.0
@@ -1773,7 +1778,7 @@ public fw_postthink(id)
 		vel[0] = wx
 		vel[1] = wy
 		new bool:runup = g_RunJump[id] && now >= g_BackUntil[id] && len < 56.0
-		if (now >= g_NextJump[id] && now >= g_BackUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
+		if (!guarded && now >= g_NextJump[id] && now >= g_BackUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
 		{
 			vel[2] = runup ? 345.0 : (g_ForceJump[id] ? 270.0 : g_WpJumpV[id])
 			g_ForceJump[id] = false
