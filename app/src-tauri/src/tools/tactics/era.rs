@@ -19,8 +19,8 @@
 /// (CT 36: no); piranesi T 39 vs 34 (CT 52: no); cpl_mill T 62/CT 49 vs 52 (clan1_mill is the same map); cpl_strike CT 62
 /// vs 61 (T 45: no); forge CT 75 vs 80 (T 66: no); russka T 56 vs 58 (CT 65: no); contra CT 63 vs 61 (T 52: no);
 /// retune round 2026-12-13: mirage T 64, forge T 85, contra T 60, prodigy CT 27 pass; cpl_strike T 50 (vs 61), piranesi CT 50
-/// (vs 34), russka CT 70 (vs 58) stay out; cpl_fire judged on the live clip-fixed nav)
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, true), ("de_prodigy", true, true), ("de_piranesi", true, false), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", false, true), ("de_forge", true, true), ("de_russka", true, false), ("de_contra", true, true)];
+/// (vs 34), russka CT 70 (vs 58) stay out; cpl_fire on the live clip-fixed nav: CT 32 vs 48 plain passes, T 39 does not)
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, true), ("de_prodigy", true, true), ("de_piranesi", true, false), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", false, true), ("de_forge", true, true), ("de_russka", true, false), ("de_contra", true, true), ("de_cpl_fire", false, true)];
 
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
@@ -191,7 +191,7 @@ mod tests {
         let d2 = format::parse(&level_text("de_dust2", PRO).unwrap()).unwrap().0;
         let t_only = sides_only(&d2, true, false);
         assert!(format::problem(&t_only).is_none() && t_only.plans.iter().all(|p| p.side == "t") && t_only.books.iter().all(|b| b.side == "t"));
-        assert!(proven_text("de_cpl_fire", PRO).is_none());
+        assert!(proven_text("de_nomap", PRO).is_none());
         for (map, text) in BOOKS {
             let (t, _) = crate::tools::tactics::format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
             assert!(crate::tools::tactics::format::problem(&t).is_none(), "{map}: {:?}", crate::tools::tactics::format::problem(&t));
