@@ -116,8 +116,10 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
 | `clutch` | you win a round as the last one standing against 2 or more; every bot on your side | good | N-1 for a 1vN |
 | `trade` | you kill the one who killed it less than 5 s ago (3 in 10 times) | good | 1 |
 | `knife` | it knifes you | good (for it) | 2 |
+| `kept` | you promised it a drop in chat ("ill drop u an awp", to it by name or "u" to the bot that was just talking to you) and a gun you dropped reached it that round | good | 2 |
 | `tk` | you teamkill it | bad | 2 |
 | `knifed` | you knife it | bad | 2 |
+| `broke` | you promised it a drop and the round ended with you both alive and nothing dropped (either of you dying first lets it go; not on a Career night, whose Locker room checks its own promises) | bad | 2 |
 | `rude` | you insult or blame it (people_note insult/accuse) | bad | 1 |
 
 - Once a map per kind. The same kind again: one stronger (at most 5), and it fades from then;
@@ -144,6 +146,28 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
   writes `all|<unix>` or `bot|<name>|<unix>`; gm_people forgets everything from before then at map
   start and before writing memories.txt). App routes: `GET /api/botmemory`, `POST
   /api/botmemory/clear {bot?}` (MCP: asks). The "What bots remember" page is step A2.
+
+### What bots remember (2.0.0, memory step A2)
+
+- **The page** (Library › Yours › What bots remember; links from Bots › AI & voice, Settings ›
+  Privacy, the Bot people page's friends and Career settings' Locker room memory; Jump to finds it):
+  per bot, its moments in plain words grouped by kind (clutches, trades, promises, knife kills,
+  teamkills, rude words; good and bad marked, when, when it fades), the nickname, and its numbers
+  (how it feels about you, days together, kills each way, last day together). Forget one moment,
+  "Forget me" for one bot, Clear all; the switch (`gm_memory` of your game: live when it runs,
+  else for its next start); each hosted server's own switch and its own clear (every player's
+  memories there: its bots remember its players by Steam ID).
+- **memories.txt** lines carry a 4th field, the numbers: `bot|nickname|moments|feeling:days:killed_you:you_killed:last_day`
+  (feeling in tenths -50..50, last_day in days since 1970). A bot with a day together and nothing
+  else is listed too.
+- **memory_forget.txt** takes `moment|<bot>|<kind>|<first>|<unix>` as well: that one moment (kept as
+  `#mdel|<bot>|<kind>|<first>` in the vault, so a copy loaded later is dropped too). "Forget me" and
+  Clear all now forget the numbers too: a pair saved before the clear time is read as new
+  (people's, not bots' about each other). `gm_memory_forget` (server command) applies the file at
+  once; the app sends it after writing one, so a running game forgets straight away.
+- **Routes**: `GET /api/botmemory` (adds `on`, `servers`, each bot's `numbers`), `POST /forget
+  {bot, kind, first}` (asks), `POST /clear {bot?, server?}` (asks; with `server`, on that hosted
+  server), `POST /switch {on, server?}` (a change).
 
 ## Voices (2.0)
 

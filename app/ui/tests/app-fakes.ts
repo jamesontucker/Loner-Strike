@@ -92,6 +92,7 @@ export async function open(page: Page, fake: Fake = {}) {
       "/api/tools/community/library": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
       "/api/tools/community/origins": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
       "/api/servers": { servers: [] },
+      "/api/botmemory": { ok: true, game: true, on: true, you: "STEAM_0:1:42", bots: [], servers: [] },
       ...fake.answers,
     };
     return r.fulfill({ json: answer[path] ?? {} });

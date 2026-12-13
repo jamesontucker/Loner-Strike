@@ -363,6 +363,19 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
       return LOCAL;
     case "/api/servers":
       return { servers: SERVERS };
+    // What bots remember (botmemory.rs): two bots and your servers' switches
+    case "/api/botmemory": {
+      const now = Math.floor(Date.now() / 1000);
+      const mo = (kind: string, map: string, days: number, good: boolean, detail = 0) => ({ kind, good, map, first: now - days * 86400, last: now - days * 86400, strength: 2, detail, until: now + (good ? 24 : 5) * 86400, text: "" });
+      return {
+        ok: true, game: true, on: true, you: "STEAM_0:1:42",
+        bots: [
+          { bot: "Nap", nickname: "clutch god", numbers: { feeling: 24, days: 4, killed_you: 3, you_killed: 7, last_seen: now - 86400, text: "" }, moments: [mo("clutch", "de_inferno", 3, true, 3), mo("kept", "de_dust2", 1, true, 1)] },
+          { bot: "Mira", nickname: "", numbers: { feeling: -12, days: 2, killed_you: 5, you_killed: 1, last_seen: now - 2 * 86400, text: "" }, moments: [mo("broke", "de_aztec", 2, false, 1)] },
+        ],
+        servers: SERVERS.filter((x) => !x.shared).map((x) => ({ id: x.id, name: x.name, remote: !!x.host, on: true })),
+      };
+    }
     case "/api/setup/scan":
       return { installs: [{ hl: "/fake/Half-Life", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: true, components: ["core", "foundation", "amxx"], foreign: false }, { id: "czero", name: "Counter-Strike: Condition Zero", installed: true, components: ["core", "foundation", "amxx"], foreign: false }] }], catalog: [], native_mac: false };
     case "/api/maps":

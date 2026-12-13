@@ -149,6 +149,7 @@
   },
   "botfriends": {
     "already": "That one is your friend already.",
+    "badMic": "A mic habit is loves talking, sometimes, rarely, or automatic.",
     "badTeam": "A friend plays with you, against you, or on a random team.",
     "couldntSave": "Couldn't save your bot friends ({{reason}}).",
     "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",
@@ -160,8 +161,10 @@
     "whoToAdd": "Pick a bot from your last game, or make one."
   },
   "botmemory": {
+    "badMoment": "That memory isn't there anymore.",
     "badName": "That isn't a bot's name.",
-    "noGame": "Set up your game first: bots' memories live in it."
+    "noGame": "Set up your game first: bots' memories live in it.",
+    "noServer": "That server isn't there anymore."
   },
   "botsprays": {
     "full": "Bots use up to {{max}} sprays at once. Turn one off first.",

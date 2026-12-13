@@ -251,6 +251,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/botfriends/:id/export"),
     ("GET", "/api/botmemory"),
     ("POST", "/api/botmemory/clear"),
+    ("POST", "/api/botmemory/forget"),
+    ("POST", "/api/botmemory/switch"),
     ("POST", "/api/career/:id/kick-preview"),
     ("POST", "/api/career/:id/lineup"),
     ("POST", "/api/career/:id/clan"),
@@ -852,7 +854,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "habit"]),
     ("/api/career/:id/pace", &["what", "night", "on", "at", "from", "to"]),
     ("/api/botfriends/remove", &["id"]),
-    ("/api/botmemory/clear", &["bot"]),
+    ("/api/botmemory/clear", &["bot", "server"]),
+    ("/api/botmemory/forget", &["bot", "kind", "first"]),
     ("/api/career/:id/talked/forget", &["id", "who"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/open-url", &["url"]),
@@ -1660,13 +1663,21 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/botfriends/remove" {
         return Policy::Ask("remove a bot friend from your list (the history together goes too)".into());
     }
-    // what bots remember about you goes for good (one bot's, or with no bot everything)
+    // what bots remember about you goes for good (one bot's, or with no bot everything; with a
+    // server, there: every player's)
     if route == "/api/botmemory/clear" {
-        return Policy::Ask(if b("bot").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty()) {
-            "clear what this bot remembers about you (moments and nickname, for good)".into()
-        } else {
-            "clear everything every bot remembers about you (moments and nicknames, for good)".into()
+        let one = b("bot").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty());
+        let server = given("server") && b("server").and_then(Value::as_str).is_none_or(|s| !s.trim().is_empty());
+        return Policy::Ask(match (one, server) {
+            (true, false) => "clear what this bot remembers about you (moments, nickname and how it feels about you, for good)".into(),
+            (false, false) => "clear everything every bot remembers about you (moments, nicknames and feelings, for good)".into(),
+            (true, true) => "clear what this bot remembers about the players of a hosted server (for good)".into(),
+            (false, true) => "clear everything the bots on a hosted server remember about its players (for good)".into(),
         });
+    }
+    // one moment a bot remembers about you goes for good
+    if route == "/api/botmemory/forget" {
+        return Policy::Ask("make a bot forget one moment it remembers about you (for good)".into());
     }
     // what the career's bots remember from the Locker room goes for good: one moment, one bot's, or all
     if route == "/api/career/:id/talked/forget" {
@@ -2006,6 +2017,8 @@ pub const CHANGES: &[&str] = &[
     "/api/career/import",
     "/api/career/:id/friends",
     "/api/botfriends/add",
+    // (bots remembering you, on or off: your game's, or a hosted server's; easy to change back)
+    "/api/botmemory/switch",
     "/api/botfriends/update",
     "/api/botfriends/import",
     "/api/career/:id/kick-preview",
@@ -2244,7 +2257,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
     ("/api/botfriends", "bot friends: bots kept as friends, invited to Play games (at most 8 of 32), with who was in your last game; add, invite, team, import or export a .lsplayer (removing asks); each friend's micHabit (how much he talks on the voice chat: loves, sometimes, rarely, never) is in the list, and POST /update {id, mic: loves|sometimes|rarely|auto} sets it"),
-    ("/api/botmemory", "what bots remember about you (memory: moments like a clutch together or a teamkill, and nicknames; bad ones fade faster): GET lists it per bot, faded ones left out; POST /clear {bot?} forgets one bot's memories of you, or everything without bot (asks). The switch is the game setting gm_memory (Bots remember you, on by default)"),
+    ("/api/botmemory", "what bots remember about you in Play (the What bots remember page): per bot its moments (clutch, trade, knife, kept = a drop you promised it and gave, tk, knifed, rude, broke = a promised drop you never gave; bad ones fade faster), the nickname it gave you and its numbers (feeling -50..50, days together, kills each way). GET lists it, faded moments left out, with on (your game's switch) and servers [{id, name, remote, on}]; POST /forget {bot, kind, first} forgets one moment (asks); POST /clear {bot?, server?} forgets one bot's memories of you, or everything without bot; with server, on that hosted server, every player's (asks); POST /switch {on, server?} turns memory on or off for your game or one hosted server (live when it runs, else for its next start). The switch is the game setting gm_memory (Bots remember you, on by default, public servers too)"),
     ("/api/career", "Career mode. GET /api/career lists careers, /world the new-career choices, /hall the Hall of Fame, /:id the whole view (each night's stoplog: every time its game stopped, judged crash | quit | unknown with the reason, whether it counted as leaving toward the Hardcore forfeit (a crash never does; unknown is let go once a night), the round it goes on from, the plain words and the evidence: exit code, the game's last word, dumps, log lines, restarts), /:id/roster and /:id/export the clan and career files, /:id/talked what the bots remember from the Locker room (promises like \"hold B\", plans for a map, asks, arguments, praise, jokes, nicknames: what the game judged and how it went; per person: \"you\" or a co-op friend's player; bad ones fade faster) with POST /:id/talked/forget {id?, who?} one moment, one bot's or everything (asks), /:id/coop the host's co-op panel (GET: friends, invites, the ready check, votes, suggestions and settings; POST {do: on|invite|cancel-invite|remove|reach|open-ports|ready-start|ready-wait|ready-cancel|start-night|start-up|vote-open|vote-close|answer-suggestion|officer|settings|check, ...}: turning co-op on or off, invites (an invite turns co-op on when it is off), removing a friend, where friends reach this computer, starting the night and opening votes ask), /:id/report {night} a night's match report (HTML, the page the game's MOTD window shows); /:id/trail {night} the plan trail tonight (ok with your clan's plans for each side, t and ct; else why there's none: nav, sites, map, brain, tryout, game); /new {kind: own|roster|takeover, name, tag, style, region, colors, roster, clan, women, rivals, seed, consequences, pace, nights, minute, custom_world, world: focused|standard|full (the Living world preset, shown as Focused / Lively / Full; lively is taken as standard), level: quick|light|balanced|full (Match simulation, default balanced; full is shown as Every match), role, pos, caller, start_year: 2003-2007 (default 2004; a later start comes with the league's past, older veterans and that year's MR12/MR15 rules and maps), length: normal|short (normal: 8 clans, 8 league weeks; short: 6 clans, 6 league weeks, weekly money and events scaled so a season adds up the same)} (see /world: its length block has the choices and the estimate's numbers; a career's view has length {startYear, length, weeks, lockWeek, estimate, toNormal} and past {seasons: the league's champions}), /import {text}. A league of your own (a Custom world only; career/custom.rs, the .lsleague file {format: lsleague, version: 1, name, length: normal|short, maps: [de_/cs_ map names, none: the era's], tiers: [{name, clans: [clan keys]}] bottom first (1-4; 2-40 clans each, you make one more), clans: [{key, name, tag, region, colors, logo, style, strength 30-92, players: [.lsplayer fields plus real and key, 0-12; fewer than five are made up to five]}], sparring: a practice partner clan, start: the tier index your own clan starts in}): /league-template?kind=dialtone|small (invented clans to start from, the limits and the takeover choices), /league-check {league: the file's text or object, fill, strength: [clan key, 30-92]} (checks and makes it fair, nothing saved: names filtered, no paths, sizes; refused with why), /new {league, custom_world: true, kind: own|roster|takeover (clan: the league clan's key)}; on a career /:id/league-file GET (its league as a file) and POST {league} (changed between seasons: clans and players matched by key keep their history; your own clan isn't changed there). On a career: /answer {event, choice} (Locker room), /say {chan, to, text, event?} (your line; reply: true says to ask /reply next), /reply {chan, to, text, event?} (their answer: AI Conversation's words, waited for while the model starts, else a written line; how: ai|written|none), /play {night, how: play|watch, resume} and /skip {night, resume} (bots on a hidden server) ask, /stop, /decline {night}, /get-map {night} (download the night's map again when it isn't on this computer: an era map from GameBanana, progress at /api/gb/jobs), /tryout {player, what}, /kick-preview {player}, /kick {player, told} (asks), /lineup {a, b} swaps two of your clan (player ids, or \"you\" for your own position): a starter and a bench player trade places, two starters trade positions; two on the bench are refused, and the same call again undoes it, /role {kind, pos, caller}, /call {how, plan}, /practice {what, style, drill}, /why {night, round}, /level {level}, /money {what, on}, /worlds {what, map}, /league {paused, rivals}, /next-season, /clan {logo, name, tag, tagStyle, logoOnPlayers: the clan's player models}, /crest {clan, png}, /import {as: candidates|rival, text}, /friends {what: recruit|ringer|unring, friend, sitout} (your bot friends as first recruits or a one-night ringer); /feel {set: {feature: off|light|on|null}, mute, quakeLeague} (game feel in matches: features matchinfo, report, highlights, milestones, trophy, ritual, leave, clutch, contracts, hltv, share, lan, quake, salty; the Living world preset sets every row, a switch wins; asking: /feel {do: hof, night, round} a Hall of Fame round, /feel {do: scrapDelete, night}); asking: /map-instead {night} (play the night on the closest stock map when its own can't be had), /pace (Real time), /recordings {keep, cap_mb}, /consequences {level}, /length {length: normal} (short seasons to normal between two seasons, never back), /replay {night}, /finale {what}, /go-on, /transfer, /delete"),
     ("/api/coop/joined", "co-op Career, the friend's side: the clans this person plays in on a friend's Loner-Strike. GET /api/coop/joined lists them, /:id the clan's view from the host's app (or the cache with host offline: the next night and your own player); /:id/card/:night a co-op night's scrapbook card the host's app sent (PNG, the person's own numbers; listed in the view's scrapbook); /accept {invite, name, peek} joins with an invite (peek only reads it; joining asks), /:id/act {do: ready|say|player|vote|suggest|available|offnight|crashed|officer, ...} acts in the clan for the person (asks), /:id/play {restart} joins tonight's co-op night with the game (asks), /:id/leave leaves the clan (asks)"),
     ("/api/career/:id/more", "Career extras, one route: {do, ...} answers the whole view plus did. Plain: rest, restInstead {night}, events {freq, off}, world {preset: focused|standard|lively|full, features: {site (clan site and forums, on at every preset), news (fragwire.net and forum drama), hltv, cups, burnout, claims, life, gear, transfers, pickup: true|false}}, site {custom}, siteMute {on}, cupSkip {cup}, pickupInvite {player}, mic {player, habit: loves|sometimes|rarely|auto} (a player of your clan's mic habit on Career nights: how much he talks on the voice chat around the Talk vs type level; auto works it out from who he is; each player's micHabit and micSet are in the view). Asking: buy {what, who} (from the fund), cupJoin {cup}, poach {player, quiet}, claimThem {clan}, siteDelete {what, index}, siteFile {kind, name, data: base64} (music or a banner picture), siteFileRemove {kind}, skins {made: [{unlock, target, png}]} (earned looks as Skin Studio skins; without made it only deletes the skins of looks that are gone)"),

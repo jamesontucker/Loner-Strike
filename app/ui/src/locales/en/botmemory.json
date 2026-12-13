@@ -1,0 +1,115 @@
+{
+  "title": "What bots remember",
+  "note": "Bots remember moments they shared with you in Play, the nickname they gave you and how they feel about you, and now and then they bring it up. Everything stays on this computer.",
+  "loading": "Loading what bots remember…",
+  "unreachable": "Couldn't reach Loner-Strike. Try again in a moment.",
+  "saving": "Saving…",
+  "clearing": "Clearing…",
+  "noGame": "Set up your game first: bots' memories live in it.",
+  "switch": {
+    "title": "Bots remember you",
+    "note": "On: bots remember clutches, trades, knife kills, teamkills, rude words and promises, and bring them up now and then. Off: nothing new is remembered or brought up, and what's saved stays until you clear it. On by default.",
+    "turnedOn": "Bots remember you again.",
+    "turnedOff": "Bots won't remember anything new or bring anything up."
+  },
+  "botsTitle": "Bots that remember you",
+  "botsNote_one": "{{count}} bot remembers something about you. Bad memories fade faster than good ones.",
+  "botsNote_other": "{{count}} bots remember something about you. Bad memories fade faster than good ones.",
+  "find": "Find a bot",
+  "noMatch": "No bot called \"{{q}}\" remembers you.",
+  "empty": "No bot remembers anything about you yet.",
+  "emptyHow": "Play a few games in Play: bots remember a clutch together, a trade, a knife kill, a teamkill, a rude word, a drop you promised them, and the days you play together.",
+  "nick": "calls you \"{{nick}}\"",
+  "nickInfo": "The nickname this bot uses for you now and then. It goes with the bot's other memories when you forget them.",
+  "noMoments": "No moments to tell, only the time you've played together.",
+  "feeling": {
+    "loves": "{{bot}} really likes you",
+    "likes": "{{bot}} likes you",
+    "neutral": "{{bot}} feels neutral about you",
+    "dislikes": "{{bot}} doesn't like you much",
+    "hates": "{{bot}} can't stand you"
+  },
+  "numbers": {
+    "days_one": "{{count}} day together",
+    "days_other": "{{count}} days together",
+    "noDays": "not a whole day together yet",
+    "killedYou_one": "killed you {{count}} time",
+    "killedYou_other": "killed you {{count}} times",
+    "youKilled_one": "you killed them {{count}} time",
+    "youKilled_other": "you killed them {{count}} times",
+    "lastSeen": "last played together {{date}}"
+  },
+  "group": {
+    "clutch": "Clutches",
+    "trade": "Trades",
+    "promise": "Promises",
+    "knife": "Knife kills",
+    "tk": "Teamkills",
+    "rude": "Rude words"
+  },
+  "moment": {
+    "clutch": "You clutched a 1v{{n}} with {{bot}} on your side on {{map}}",
+    "trade": "You traded {{bot}}'s death on {{map}}",
+    "knife": "{{bot}} knifed you on {{map}}",
+    "knifed": "You knifed {{bot}} on {{map}}",
+    "tk": "You teamkilled {{bot}} on {{map}}",
+    "rude": "You were rude to {{bot}} on {{map}}",
+    "kept": "You promised {{bot}} a drop on {{map}} and gave it",
+    "broke": "You promised {{bot}} a drop on {{map}} and never gave it",
+    "when": "{{date}}",
+    "again": "more than once",
+    "fadesGood_one": "fades in {{count}} day",
+    "fadesGood_other": "fades in {{count}} days",
+    "fadesBad_one": "a bad one: fades in {{count}} day",
+    "fadesBad_other": "a bad one: fades in {{count}} days"
+  },
+  "forget": {
+    "button": "Forget",
+    "title": "This bot forgets this one moment for good.",
+    "busy": "Forgetting…",
+    "ask": "{{bot}} forgets this for good: \"{{what}}\". The bot's other memories stay.",
+    "ok": "Forget it",
+    "done": "{{bot}} forgot it."
+  },
+  "forgetMe": {
+    "button": "Forget me",
+    "busy": "Forgetting…",
+    "note": "{{bot}} forgets everything about you: moments, nickname and how they feel about you.",
+    "ask": "{{bot}} forgets everything about you for good: every moment, the nickname, the days together and how they feel about you.",
+    "ok": "Forget me",
+    "done": "{{bot}} forgot you."
+  },
+  "clearAll": {
+    "title": "Clear all",
+    "note": "Every bot in your game forgets everything about you, for good. Your hosted servers keep their own memories: clear those above.",
+    "button": "Clear all",
+    "ask": "Every bot in your game forgets everything about you, for good: moments, nicknames, days together and feelings.",
+    "ok": "Clear all",
+    "done": "Every bot forgot you."
+  },
+  "servers": {
+    "title": "Your servers",
+    "note": "Bots on a server you host remember its players by their Steam ID, the same way. Each server has its own switch (on by default, public servers too) and its own clear.",
+    "on": "Bots remember players",
+    "off": "Memory off",
+    "switchLabel": "Bots remember players on {{name}}",
+    "changedLive": "Changed on {{name}}.",
+    "changedNext": "Saved: {{name}} starts with it next time.",
+    "clear": "Clear",
+    "clearTitle": "The bots on this server forget everything about every player there.",
+    "clearAsk": "The bots on {{name}} forget everything about every player there, for good.",
+    "clearOk": "Clear",
+    "cleared": "The bots on {{name}} forgot everyone."
+  },
+  "careerNote": "Career keeps its own memories in each career's save.",
+  "careerLink": "Open Career",
+  "link": "What bots remember",
+  "linkNote": "See and clear what bots remember about you, or turn it off.",
+  "friendsLink": "What your friends remember",
+  "privacy": {
+    "title": "Privacy",
+    "memory": "What bots remember",
+    "memoryNote": "Every bot's memories of you, one by one: forget one, have a bot forget you, or clear all. Your servers' own switches are there too. It all stays on this computer.",
+    "open": "See what bots remember"
+  }
+}

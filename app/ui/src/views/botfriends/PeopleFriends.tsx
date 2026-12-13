@@ -2,11 +2,12 @@
 // (a card like Career's custom player, with a kind of person and a few traits).
 import { useState } from "react";
 import { useActions } from "../../api";
-import { useT } from "../../i18n";
+import { tr, useT } from "../../i18n";
 import { BusyButton, Info, useConfirm, useToast } from "../../ui";
 import { BUDGET, exportCard, failed, fileName, GUNS, POSITIONS, saveFile, SKILLS, useBotFriends, useFriendsPost, when, type BotFriend, type Card } from "./api";
 import { TRAIT_WORDS, word } from "../tools/people/words";
 import "./botfriends.css";
+import { MemoryLink } from "../botmemory/MemoryLink";
 
 /** the traits the form offers (gm_people's names and values) */
 const FORM_TRAITS = ["warmth", "temper", "talk", "humor"];
@@ -204,6 +205,7 @@ export function PeopleFriends({ archetypes, catalog }: { archetypes: string[]; c
         <div>
           <h2 style={{ margin: 0 }}>{t("people.title")}</h2>
           <p className="muted" style={{ margin: "4px 0 0" }}>{t("people.note", { count: v.friends.length, max: v.max })}</p>
+          <MemoryLink label={tr("botmemory:friendsLink")} />
         </div>
         <div className="row">
           <FileButton label={t("people.import")} busyLabel={t("people.importing")} busy={busy("botfriends:import")} disabled={full} onText={doImport} />

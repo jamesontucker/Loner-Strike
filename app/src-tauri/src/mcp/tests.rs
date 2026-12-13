@@ -1629,6 +1629,19 @@ fn botmemory_routes_follow_the_policy() {
         other => panic!("clearing everything asks: {other:?}"),
     }
     assert!(matches!(routes::policy("POST", "/api/botmemory/forget-all", &none), routes::Policy::UserOnly(_)));
+    // a hosted server's: says it's there, and which server
+    match routes::policy("POST", "/api/botmemory/clear", &json!({"server": "pub-1"})) {
+        routes::Policy::Ask(w) => assert!(w.contains("hosted server") && w.contains("pub-1"), "{w}"),
+        other => panic!("clearing a server's asks: {other:?}"),
+    }
+    // one moment: asks, naming the bot, the kind and when it first happened
+    match routes::policy("POST", "/api/botmemory/forget", &json!({"bot": "Nap", "kind": "tk", "first": 1700000000})) {
+        routes::Policy::Ask(w) => assert!(w.contains("one moment") && w.contains("Nap") && w.contains("tk") && w.contains("1700000000"), "{w}"),
+        other => panic!("forgetting a moment asks: {other:?}"),
+    }
+    // the switch is a plain change (on or off, your game's or a server's)
+    assert_eq!(routes::policy("POST", "/api/botmemory/switch", &json!({"on": false})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/botmemory/switch", &json!({"on": true, "server": "pub-1"})), routes::Policy::Change);
 }
 
 /// What a career's bots remember from the Locker room (career/lockermem.rs): reading is plain;

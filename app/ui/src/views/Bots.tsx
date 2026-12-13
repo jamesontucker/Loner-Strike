@@ -16,6 +16,7 @@ import { PlayVoice } from "./PlayVoice";
 import { openDownloadsPage } from "./Downloads";
 import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
+import { MemoryLink } from "./botmemory/MemoryLink";
 
 /** The bot settings' sections, in this order, each setting in the order listed. Talking (how
  *  bots talk: spoken voice and radio callouts, then typed chat)
@@ -94,7 +95,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
 /** How bots respond to what you say, spoken or typed. */
 function Respond({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
   const only = { ...data, settings: data.settings.filter((s) => RESPOND.includes(s.cvar)) };
-  return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? SAVED_NOTE : undefined, cvars: RESPOND }]} />;
+  return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? SAVED_NOTE : undefined, cvars: RESPOND, extra: <MemoryLink /> }]} />;
 }
 
 /** Talk vs type for your own game (or its next game), in the Bot voices block */
