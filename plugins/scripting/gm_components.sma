@@ -298,6 +298,9 @@ new g_sync;
 new g_cWaveAnnounce;
 new g_cHud, g_cBeams, g_cBots, g_cFallback, g_cSpawns, g_cSpawnFar, g_cRadar, g_cRoundReset, g_cDebug;
 
+/* (the zone's damage going out now: it reaches people still in the sky too) */
+new bool:g_zoneHurting;
+
 /* forwards */
 new g_fwComponent, g_fwCapture, g_fwContested, g_fwLost, g_fwCapTick, g_fwZoneStage, g_fwZoneTick,
 	g_fwZoneCross, g_fwDamage, g_fwDoor, g_fwDoorLocked, g_fwTrap, g_fwWeaponTaken, g_fwWeaponBack,
@@ -2196,7 +2199,9 @@ stock tick_zone(s, bool:sec)
 			{
 				/* a faint red tint held until the next tick (it stays on while they're outside) */
 				fade_hold(p, 200, 0, 0, 60, 0.5, 0.8);
+				g_zoneHurting = true;
 				hurt(p, g_ent[s], g_pf[s][Z_DMG], DMG_GENERIC);
+				g_zoneHurting = false;
 			}
 		}
 	}
@@ -5732,6 +5737,8 @@ stock w3_gear_save()
 	fclose(f);
 }
 new Float:g_w3FallAt[33];
+/* each faller's landing spot (dry ground under open sky) and the latest it should take to get down */
+new Float:g_w3Land[33][3], Float:g_w3FallMax[33];
 new Float:g_w3DropSpots[33][2];
 new g_w3NDrop;
 /* squads */
@@ -5776,6 +5783,7 @@ stock w3_natives()
 	register_native("ls_dropping", "n_w3_dropping");
 	register_native("ls_drop_spot", "n_w3_drop_spot");
 	register_native("ls_drop_reset", "n_w3_drop_reset");
+	register_native("ls_drop_land", "n_w3_drop_land");
 	register_native("ls_squad_set", "n_w3_squad_set");
 	register_native("ls_squad_get", "n_w3_squad_get");
 	register_native("ls_squad_max", "n_w3_squad_max");
@@ -6760,6 +6768,16 @@ stock w3_tick(bool:sec)
 		w3_match_hud();
 	if (sec)
 		w3_squad_tick();
+	/* a fall that's taking far too long (a game that sends no movement hangs where it started: physics
+	   runs only on a player's own moves, so its water level, too, stays the one from before the drop):
+	   put down now */
+	if (sec)
+		for (new p = 1; p <= MaxClients; p++)
+			if (g_w3Falling[p] && g_alive[p] && now - g_w3FallAt[p] > g_w3FallMax[p])
+			{
+				log_amx("Drop-in: player %d still falling after %.0f s: put down", p, now - g_w3FallAt[p]);
+				w3_put_down(p);
+			}
 	/* the drop phase is over once nobody is falling: the draw distance comes back */
 	if (sec && g_zmaxOld > 0.0 && !w3_anyone_falling())
 		w3_zmax(false);
@@ -8607,6 +8625,10 @@ stock bool:w3_drop_in(id, const Float:spot[3], Float:height)
 	set_pev(id, pev_groundentity, 0);
 	set_user_gravity(id, 0.2);
 	g_w3Falling[id] = true;
+	vcopy(land, g_w3Land[id]);
+	/* the latest a fall should take: half again the time from up there at the drop's gravity, plus a
+	   little (a player whose game sends no movement never falls at all; one in water never touches ground) */
+	g_w3FallMax[id] = floatsqroot(2.0 * floatmax(hit[2] - land[2], 0.0) / w3_drop_gravity()) * 1.5 + 6.0;
 	w3_drop_fog(id, true);
 	w3_drop_cam(id, true);
 	w3_zmax(true);
@@ -8646,6 +8668,13 @@ public fm_w3_postthink(id)
 {
 	if (!g_w3Falling[id] || !is_user_alive(id))
 		return FMRES_IGNORED;
+	/* in water up to the waist: down (it never sets "on the ground"; the fall's glide held a bot that came
+	   down in a lake over its spot, unhurt by anything, for the rest of the game) */
+	if (pev(id, pev_waterlevel) >= 2 && get_gametime() - g_w3FallAt[id] > 0.5)
+	{
+		w3_land(id, true);
+		return FMRES_IGNORED;
+	}
 	/* landed: standing on something, a moment after the drop began, no longer falling */
 	if ((pev(id, pev_flags) & FL_ONGROUND) && get_gametime() - g_w3FallAt[id] > 0.5)
 	{
@@ -8803,7 +8832,8 @@ stock w3_bot_glide(id)
 /* falling in: nothing hurts (not a hit, not the landing) */
 public ham_w3_hurt_pre(victim, inflictor, attacker, Float:dmg, bits)
 {
-	if (1 <= victim <= 32 && g_w3Falling[victim])
+	/* (the zone hurts anyone outside it, in the sky too) */
+	if (1 <= victim <= 32 && g_w3Falling[victim] && !g_zoneHurting)
 		return HAM_SUPERCEDE;
 	/* the squad lobby: nobody gets hurt */
 	if (g_w3Lobby && 1 <= victim <= 32)
@@ -8843,6 +8873,53 @@ public n_w3_drop_spot(plugin, params)
 		return 0;
 	set_array_f(2, out, 3);
 	return 1;
+}
+
+/* puts a faller on the ground now: on what's under them, or (nothing below, or it's water or a ledge
+   too small to stand on) on their landing spot; then the landing as usual (ls_on_landed) */
+stock w3_put_down(id)
+{
+	if (!g_w3Falling[id] || !is_user_alive(id))
+		return;
+	new Float:o[3], Float:b[3], Float:hit[3], Float:frac;
+	pev(id, pev_origin, o);
+	vcopy(o, b);
+	b[2] -= 8192.0;
+	engfunc(EngFunc_TraceHull, o, b, IGNORE_MONSTERS, HULL_HUMAN, id, 0);
+	get_tr2(0, TR_flFraction, frac);
+	get_tr2(0, TR_vecEndPos, hit);
+	new bool:ok = !get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid) && frac < 1.0;
+	if (ok)
+	{
+		/* (no water around the feet, and the ground hit is something to stand on: not too steep) */
+		new Float:n[3], Float:feet[3];
+		get_tr2(0, TR_vecPlaneNormal, n);
+		vcopy(hit, feet);
+		feet[2] -= 30.0;
+		ok = n[2] >= 0.7 && engfunc(EngFunc_PointContents, feet) != CONTENTS_WATER && engfunc(EngFunc_PointContents, hit) != CONTENTS_WATER;
+	}
+	if (!ok)
+	{
+		vcopy(g_w3Land[id], hit);
+		hit[2] += 1.0;
+	}
+	engfunc(EngFunc_SetOrigin, id, hit);
+	set_pev(id, pev_velocity, Float:{0.0, 0.0, 0.0});
+	engfunc(EngFunc_DropToFloor, id);
+	w3_land(id, true);
+}
+
+/* native ls_drop_land(id = 0): anyone still dropping in (0: everyone) is put on the ground now */
+public n_w3_drop_land(plugin, params)
+{
+	new id = get_param(1), n = 0;
+	for (new p = id ? id : 1; p <= (id ? id : MaxClients); p++)
+		if (1 <= p <= 32 && g_w3Falling[p] && is_user_alive(p))
+		{
+			w3_put_down(p);
+			n++;
+		}
+	return n;
 }
 
 /* native ls_drop_reset(): a new game (landing spots taken are forgotten; anyone falling lands) */

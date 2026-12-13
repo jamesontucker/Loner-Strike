@@ -443,6 +443,22 @@ stock start_drop()
 
 stock start_play()
 {
+	/* anyone still in the sky when the loot-up ends is dropped (as BR games do): a person away from the
+	   keyboard, or whose game sends no movement, would hang there unhurt for the whole game (br_port: an
+	   idle person won a 16-player game from the drop-in with 0 kills); put down before the fight, so a bot
+	   still gets its loot goal on landing */
+	new hung[33], nhung = 0;
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_alive(p) && ls_dropping(p))
+			hung[nhung++] = p;
+	if (nhung)
+	{
+		ls_drop_land(0);
+		for (new i = 0; i < nhung; i++)
+			if (is_user_alive(hung[i]) && !is_user_bot(hung[i]))
+				toast(hung[i], 5.0, "BR_AUTO_DROPPED");
+		log_amx("Battle Royale: %d still dropping in when the fight started: put down", nhung);
+	}
 	g_phase = PH_PLAY;
 	g_playAt = get_gametime();
 	g_contactLogged = false;

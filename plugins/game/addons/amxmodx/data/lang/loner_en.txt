@@ -1385,6 +1385,7 @@ LST_WHY_HAVE_3 = you have 3 already
 
 BR_BATTLE_ROYALE_LOOT_UP = Battle Royale: loot up! Fighting starts in %d seconds
 BR_FIGHT_LEFT = Fight! %d left
+BR_AUTO_DROPPED = You hadn't landed when the fight started, so you were dropped
 BR_A_NEW_BOT_JOINS = A new bot joins from the next game.
 BR_NEW_BOTS_JOIN_FROM = %d new bots join from the next game.
 BR_YOU_RE_IN_S = You're in %s's squad: they need you!

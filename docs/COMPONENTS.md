@@ -402,11 +402,15 @@ game's `specmode`/`follow`, unverified on a real client). Natives `ls_match_hud(
 ### Drop-in
 `ls_drop_in(id, spot[3] = {0,0,0}, height = 0.0)`: the player starts as high over the spot as the sky
 allows (up to `height`, else `ls_drop_height`, 3000), falls at 0.2 gravity steering as they like (bots
-come straight down), takes no damage until they land, then `ls_on_landed(id)`. Spot 0 0 0: a spread-out
+come straight down), takes no damage until they land (the zone's damage excepted: it reaches anyone outside
+it, in the sky too), then `ls_on_landed(id)`. Water up to the waist counts as down. A fall that takes far
+too long (half again its time from that height, plus 6 s: a game that sends no movement never falls) is put
+down on what's under it, else on its landing spot. Spot 0 0 0: a spread-out
 landing spot (of a few random `br_drop` markers, or respawn points, the one furthest from others' drops).
 Nobody lands within 96 u of another. `ls_drop_spot(near[3], out[3], layer[] = "")`: the open landing spot
 nearest a point (markers tagged `layer=below|surface|high` first when a layer is given; spots others drop
-on count 1500 u further). `ls_dropping(id)`, `ls_drop_reset()` (a new game).
+on count 1500 u further). `ls_dropping(id)`, `ls_drop_reset()` (a new game), `ls_drop_land(id = 0)` (the drop window is over:
+anyone still falling is put down now).
 
 ### Squads and the squad lobby
 - `ls_squad_max(size)` (1 solo, 2 duos, 4 squads), `ls_squad_set(id, squad)`, `ls_squad_get(id)`,
