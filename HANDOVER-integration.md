@@ -538,7 +538,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - ls_lab and br_port second passes.
 - Voice pack v2 pin.
 - The playbook rebalances (the remaining era maps' book tests: nuke CT, aztec, tuscan, ...).
-- Order AI run20, if it passes.
+- **Order AI big model (run20 passed: gate 0.88, blind 124/0 x3, live4 5/779 none its own, ~290 ms on GPU): ordersbig-120 3e8fd6066,
+  4c8c204dc, c9d98e84b** (off test-120 cfcf35ba4; 3e8fd6066 + 4c8c204dc are already in c10, so c9d98e84b is the new one: BIG filled
+  with loner-orders-big-1-Q4_K_M.gguf, sha256 bac9ed49...3ec8, 1,107,408,736 bytes). **Not uploaded yet** (at release, with the
+  user's OK; small run 6 loner-orders-small-2 isn't on the mirror either). c11 testing: the staged copy
+  F:\ls-orders\loner-orders-big-1-Q4_K_M.gguf, and check the app handles a model that isn't on the mirror yet gracefully (a clear
+  not-available state, no failed download loop, the small model / no model still working).
 
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
