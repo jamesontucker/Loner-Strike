@@ -544,7 +544,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   a BR plugin fix (AFK drop-in win, endless br_valley squads); and the investigation of "bot_nav_analyze never starts with cut10h on
   the bench" - if it's a real c10 brain regression, a c10 hotfix for the user's install may be needed (the coordinator says).
 - Voice pack v2 pin.
-- The playbook rebalances (the remaining era maps' book tests: nuke CT, aztec, tuscan, ...).
+- **Playbooks: all 7 stock maps proven on both sides** under the declared rule (a book passes when it's at most 5 points worse than no
+  plans, 120 rounds): **career-playbook f3692c714** (146 Career + 7 Tactics tests pass), **qp-books-120 1c7837b86** (8 Tactics + the
+  MCP bot-style test pass), **tac-doctrine 8399f098** (already in the c10 brain ls-120cut10 - nothing to add there). Custom-map
+  books (de_dust, mirage, prodigy, piranesi, ...) may follow.
 - **Order AI big model (run20 passed: gate 0.88, blind 124/0 x3, live4 5/779 none its own, ~290 ms on GPU): ordersbig-120 3e8fd6066,
   4c8c204dc, c9d98e84b** (off test-120 cfcf35ba4; 3e8fd6066 + 4c8c204dc are already in c10, so c9d98e84b is the new one: BIG filled
   with loner-orders-big-1-Q4_K_M.gguf, sha256 bac9ed49...3ec8, 1,107,408,736 bytes). **Not uploaded yet** (at release, with the
