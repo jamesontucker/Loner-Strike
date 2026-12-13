@@ -3234,6 +3234,19 @@ stock upgrade_reserve(p)
 	return 0;
 }
 
+/* less than two magazines left in reserve for the main gun */
+stock bool:low_ammo(p)
+{
+	new primary[32];
+	bot_gun_rank(p, primary, charsmax(primary));
+	if (!primary[0])
+		return true;
+	new w = get_weaponid(primary);
+	new clip, bp;
+	get_user_ammo(p, w, clip, bp);
+	return bp < 60;
+}
+
 stock bots_to_shop(secs)
 {
 	new line[96];
@@ -3284,10 +3297,14 @@ stock bots_shop_tick()
 		g_useNext[p] = get_gametime() + 20.0;
 		new bool:rifle = bot_gun_rank(p) <= RIFLE_LAST;
 		new keep = rifle ? 0 : g_botGunCost[0];
-		new CsArmorType:t;
-		if (cs_get_user_armor(p, t) < 60 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "vesthelm") >= keep)
+		/* (the next upgrade's money kept too - armour and ammo every 20 s at the armory, next to ls_lab's
+		   bench, left nobody the bench's price; armour that's nearly gone, and ammo with less than two
+		   magazines in reserve, still come first) */
+		new reserve = upgrade_reserve(p);
+		new CsArmorType:t, armor = cs_get_user_armor(p, t);
+		if (armor < 60 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "vesthelm") >= keep + (armor < 20 ? 0 : reserve))
 			ls_shop_buy(g_shopEnt, p, "vesthelm", false);
-		if (cs_get_user_money(p) - ls_shop_price(g_shopEnt, "ammo") >= keep)
+		if (cs_get_user_money(p) - ls_shop_price(g_shopEnt, "ammo") >= keep + (low_ammo(p) ? 0 : reserve))
 			ls_shop_buy(g_shopEnt, p, "ammo", false);
 		if (random_num(0, 2) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@he3") >= keep + upgrade_reserve(p))
 			ls_shop_buy(g_shopEnt, p, "@he3", false);
