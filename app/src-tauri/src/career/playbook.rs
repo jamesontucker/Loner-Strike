@@ -607,7 +607,11 @@ const ERA_BOOKS: &[(&str, &str)] = &[
 /// T books pass (68/59% vs 66/57% plain); train's re-weighted CT book passes (63% vs 72%), nuke's doesn't (77% vs
 /// 69%); de_cbble passes both (68% T, 59% CT vs 66%); de_aztec CT (48% vs 73%), not T (50%); de_tuscan T (75% vs 70%),
 /// re-tuned CT (71% vs 70%); final nuke CT (69% vs 66-69%) and aztec T (72% vs 73%) pass
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true)];
+/// (2026-12-13, 120 r a side vs plain, T win: dust T 74/CT 52 vs 60; mirage CT 58 vs 58 (T 34: no); prodigy T 42 vs 25
+/// (CT 36: no); piranesi T 39 vs 34 (CT 52: no); cpl_mill T 62/CT 49 vs 52 (clan1_mill is the same map); cpl_strike CT 62
+/// vs 61 (T 45: no); forge CT 75 vs 80 (T 66: no); russka T 56 vs 58 (CT 65: no); contra CT 63 vs 61 (T 52: no);
+/// cpl_fire untested: bots ran out the clock every round, no bomb in play - 0 T wins in every arm)
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", false, true), ("de_prodigy", true, false), ("de_piranesi", true, false), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", false, true), ("de_forge", false, true), ("de_russka", true, false), ("de_contra", false, true)];
 
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
 /// (and `era-style`: the maps with no team sources get the era's common shapes, labeled so)
@@ -1007,7 +1011,7 @@ mod tests {
         // one proven side: the research book has that side only (the template fills the other)
         let nuke = era_book("de_nuke", "plain", 2008).unwrap();
         assert!(nuke.books.iter().any(|b| b.side == "t") && nuke.books.iter().any(|b| b.side == "ct"));
-        assert!(era_book("de_dust", "plain", 2008).is_none());
+        assert!(era_book("de_cpl_fire", "plain", 2008).is_none());
         assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
     }
 
