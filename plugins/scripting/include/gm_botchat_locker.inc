@@ -456,6 +456,8 @@ public task_lk_judge()
 // A gun the person dropped reaching the bot it was promised to
 public fw_lk_box_touch(box, toucher)
 {
+	// (a drop promised in Play, outside Career: gm_botchat.sma promise_*)
+	promise_box_touch(box, toucher)
 	if (!g_LkOn || toucher < 1 || toucher > MaxClients || !is_user_bot(toucher) || !is_user_alive(toucher))
 		return HAM_IGNORED
 	new owner = pev(box, pev_owner)
