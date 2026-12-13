@@ -528,6 +528,15 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     yet" until c10 is in); rollback-c9.ps1 -DryRun still OK. F:\ls-dev\devexe-c10.cmd (inst-c10, same AI/orders env as c9).
 
 ## Queued for c11 (no c11 cut yet; post-c10 items, nothing merged)
+- **Era playbooks (playbook agent, final):** app **qp-books-120 6e3541064** (Quick play: Locked In/Gods pro era books, Matchmaking +
+  LAN party Main-level, beside the maps as maps/<map>.era.lsp / .era-main.lsp, only proven sides; MCP + style notes) and
+  **career-playbook 95e5983d4** (Career: research books by style/year, simpler in Open/Main, pools by year, 1:45 round time,
+  gm_scrim_last, dust2 CT mid hold; only proven sides, the rest on the template playbook). Brain: **tac-doctrine 8399f098**
+  (doctrine default 12221, classic-mode gate, bot_ls_plans_fallback, 5 groups/128 plans/64 lines). Cargo green on both tips
+  (146 career + 7 tactics; 8 tactics + MCP bot-style note). Pass rule: a side's book may not do worse than plain bots by more
+  than 5 points at 120 rounds per arm. Proven both sides: dust2, inferno, cbble, nuke, train, aztec, tuscan, dust, cpl_mill,
+  clan1_mill, mirage, forge, contra, prodigy; T only: piranesi, russka; CT only: cpl_strike, cpl_fire. Details:
+  ~/loner-strike-bench/tactics-research/HANDOVER-playbook.md.
 - **coach-120 (the coach for Play games, off test-120 dfcbeaa6b): 78c78e51e, 49b7dbe42, 0d22b7e9a, 42fe5729b.** Quick play gets a
   Coach switch (off by default, Classic only); a Classic game started from Play is recorded by gm_simrec (+localinfo ls_coach, that start
   only) and becomes a review in Play > Match reviews when the map ends: Career's coach engine in a Play voice (career/coach.rs Voice;
