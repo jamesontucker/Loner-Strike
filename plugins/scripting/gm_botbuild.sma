@@ -96,10 +96,10 @@
 	    mouth, and the way along it from anywhere near. A zombie bot whose way in is one (or who
 	    gets no nearer otherwise) is walked along it, ducked as long as it's low, one behind the
 	    other at the mouth; one that gets nowhere backs out and leaves it a while. As on a pub, some
-	    keep at it: the aggressive and stubborn (gm_people: tilty, rushers) have another go after
-	    backing out (three times stuck in a life and they leave it too) and go back down the same
-	    tunnel nearly every life, others now and then, the calm never; two at a time at most, the
-	    rest hang about a little way off for their turn
+	    keep at it: the aggressive and stubborn (gm_people: tilty, rushers who aren't chill) have
+	    another go after backing out (three times stuck in a life and they leave it too) and go back
+	    down the same tunnel nearly every life, others now and then, the chill never; two at a time
+	    at most, the rest hang about a little way off for their turn
 	  - a builder killed comes back a zombie (Base Builder) and plays as one
 
 	Needs: gm_botnav and a navigation mesh for the map (without one nothing happens), Base
@@ -6864,7 +6864,7 @@ zombie_spawned(id)
 	g_TunBacks[id] = 0
 	if (g_TunHas[id])
 	{
-		static const CHANCE[] = { 0, 30, 90 }
+		static const CHANCE[] = { 0, 20, 90 }
 		if (random_num(1, 100) <= CHANCE[grit(id)])
 		{
 			g_TunGo[id] = TG_GOING
@@ -6874,7 +6874,8 @@ zombie_spawned(id)
 }
 
 // How stubborn a zombie bot is about a way in, by who it is (gm_people): 2 the aggressive and stubborn
-// (tilty, or a rusher), 0 the calm (chill), 1 the rest - and everyone without gm_people
+// (tilty, or a rusher who isn't chill), 0 the calm (chill, whatever their style), 1 the rest - and everyone
+// without gm_people. (About a third come out stubborn on a pub lobby)
 grit(id)
 {
 	if (g_Grit[id] >= 0)
@@ -6883,15 +6884,30 @@ grit(id)
 	if (LibraryExists("gm_people", LibType_Library))
 	{
 		new temper = people_get(id, "temper"), style = people_get(id, "style")
-		if (temper == 2 || style == 0)
-			v = 2
-		else if (temper == 0)
+		if (temper == 0)
 			v = 0
+		else if (temper == 2 || style == 0)
+			v = 2
 	}
 	// (worked out once it's someone - gm_people may not know it the moment it joins)
 	if (LibraryExists("gm_people", LibType_Library) && people_get(id, "temper") >= 0)
 		g_Grit[id] = v
 	return v
+}
+
+// Zombies crawling a low way within reach of this one (ducked, the crawl has them)
+tunnel_in(id, const Float:me[3])
+{
+	new n, Float:p[3]
+	for (new o = 1; o <= MaxClients; o++)
+	{
+		if (o == id || !is_user_alive(o) || !g_COn[o] || !g_CDuck[o] || get_user_team(o) != USER_ZOMBIE)
+			continue
+		pev(o, pev_origin, p)
+		if (get_distance_f(me, p) < 260.0)
+			n++
+	}
+	return n
 }
 
 // Zombies going back down a tunnel, or in it, near that spot (the one asking aside)
@@ -6962,7 +6978,7 @@ bool:tunnel_return(id, const Float:me[3], Float:now)
 		return true
 	}
 	if (g_TunGo[id] != TG_GOING || now >= g_TunNext[id])
-		dbg("%d: back to the tunnel at %.0f %.0f %.0f", id, to[0], to[1], to[2])
+		dbg("%d: back to the tunnel at %.0f %.0f %.0f (grit %d)", id, to[0], to[1], to[2], grit(id))
 	g_TunGo[id] = TG_GOING
 	g_ZUntil[id] = now + random_float(4.0, 6.0)
 	g_ZTarget[id] = -1
@@ -7769,6 +7785,31 @@ crawl_tick(id, Float:now)
 				dbg("%d: leaves the tunnel this life (%d times stuck)", id, g_TunBacks[id])
 			g_TunGo[id] = TG_NONE
 		}
+		return
+	}
+	// (two down a tunnel at a time: one about to go in with two crawling ahead waits a little way off, as people
+	// crowd round the mouth - not a line of every zombie down it. The tunnel test had eight in at once)
+	if (low && lowAt > 0 && lowAt <= 6 && !g_CBack[id] && now >= g_CYield[id] && tunnel_in(id, me) >= 2)
+	{
+		crawl_off(id)
+		g_COff[id] = now + random_float(2.0, 3.5)
+		new Float:to[3], Float:d2 = 1.0, o1 = n, od = -1
+		// (back the way it came)
+		for (new i = 0; i < 12; i++)
+		{
+			new m = field_next(f, o1, od, true)
+			if (m < 0)
+				break
+			o1 = m
+		}
+		to[0] = g_FX[f][o1]; to[1] = g_FY[f][o1]; to[2] = g_FZ[f][o1]
+		d2 = dist2d(me, to)
+		if (g_Brain && d2 > 24.0)
+			server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 64 %.0f 96", id, to[0], to[1], to[2], g_COff[id] - now + 1.0)
+		g_ZUntil[id] = floatmax(g_ZUntil[id], g_COff[id])
+		if (now > g_TunNext[id])
+			dbg("%d: two in the tunnel ahead, waits at %.0f %.0f %.0f", id, to[0], to[1], to[2])
+		g_TunNext[id] = floatmax(g_TunNext[id], now + 4.0)
 		return
 	}
 	if (!low && now > g_CUntil[id])

@@ -3916,6 +3916,26 @@ test_tunnel()
 	hd_home(s, 0)
 	hd_home(s, 1)
 	new k = g_Act[s], o = g_DoorOp[s], al = g_OpAxis[k][o] == 0 ? 0 : 1, use = -1, Float:best = 99999.0
+	// (the inner layer behind the door out of the way: its gap is one zombie wide, too tight to crawl)
+	new Float:dm = door_mid(), moved
+	for (new b = 0; b < g_BN; b++)
+	{
+		if (g_BState[b] != B_PLACED)
+			continue
+		new Float:bc[3]
+		block_center(b, bc)
+		new Float:along = al == 0 ? bc[0] : bc[1], Float:across = ((al == 0 ? bc[1] : bc[0]) - g_OpLine[k][o]) * g_OpIn[k][o]
+		// (lying along the door's line, behind it: not the side walls that meet it)
+		new Float:mn[3], Float:mx[3]
+		pev(g_BEnt[b], pev_mins, mn)
+		pev(g_BEnt[b], pev_maxs, mx)
+		if (across > 24.0 && across < 150.0 && floatabs(along - dm) < 70.0 && mx[al] - mn[al] >= mx[1 - al] - mn[1 - al])
+		{
+			engfunc(EngFunc_SetOrigin, g_BEnt[b], g_BHome[b])
+			g_BState[b] = B_BAD
+			moved++
+		}
+	}
 	for (new b = 0; b < g_BN; b++)
 	{
 		if (g_BState[b] == B_PLACED || pev(g_BEnt[b], pev_iuser3) || g_BSize[b][al] < DOOR_W + 12.0 || g_BSize[b][al] > 220.0 || g_BSize[b][1 - al] > 96.0 || g_BSize[b][2] > 96.0)
@@ -3950,8 +3970,8 @@ test_tunnel()
 	at[2] = floatmax(at[2], g_Center[k][2] + 37.0)
 	set_pev(who, pev_origin, at)
 	set_pev(who, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
-	log_amx("[botbuild] gm_bases_test tunnel: base %d's door at %.0f %.0f lidded at %.0f-%.0f over the floor (block %d), %n put in at %.0f %.0f %.0f",
-		k, c[0], c[1], 46.0, 46.0 + g_BSize[use][2], g_BEnt[use], who, at[0], at[1], at[2] - 37.0)
+	log_amx("[botbuild] gm_bases_test tunnel: base %d's door at %.0f %.0f lidded at %.0f-%.0f over the floor (block %d), %d inner blocks off it, %n put in at %.0f %.0f %.0f",
+		k, c[0], c[1], 46.0, 46.0 + g_BSize[use][2], g_BEnt[use], moved, who, at[0], at[1], at[2] - 37.0)
 }
 
 public cmd_bases_test()
