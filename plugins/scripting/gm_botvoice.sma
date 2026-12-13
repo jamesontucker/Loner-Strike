@@ -739,7 +739,7 @@ say(id, const text[], bool:team)
 		decided(id, text, ST_UNHEARD)
 		return 0
 	}
-	new bool:live = live_ready(), line = pack_line(n, live)
+	new bool:live = live_ready(), line = pack_line(n, live, g_Voice[id])
 	new Float:talk = get_pcvar_float(g_pTalk) / 100.0, Float:w = habit_weight(g_Habit[id])
 	if (line < 0 && !live)
 	{
@@ -771,25 +771,38 @@ say(id, const text[], bool:team)
 // at most 3 words more ("nice one man", "sorry crashed"); a one-word start only from words that carry a
 // line by themselves (nice, sorry, wtf...)
 // (exact_only: live lines are ready, and say the line's own words better than a close pack line)
-pack_line(const n[], bool:exact_only = false)
+// Only lines the voice has a clip of (v: the bot's voice): a voice without a newer pack's take for a line
+// uses the next phrase that fits, a close line of the older pack (botvoice-near.ini), else it's said live
+// or typed.
+pack_line(const n[], bool:exact_only = false, v = -1)
 {
-	new l = exact_line(n, exact_only)
+	new l = exact_line(n, exact_only, v)
 	if (l >= 0 || exact_only)
 		return l
 	new t[192]
 	copy(t, charsmax(t), n)
 	strip_filler(t)
-	if (t[0] && !equal(t, n) && (l = exact_line(t)) >= 0)
+	if (t[0] && !equal(t, n) && (l = exact_line(t, false, v)) >= 0)
 		return l
-	return lead_line(t[0] ? t : n)
+	return lead_line(t[0] ? t : n, v)
 }
 
-exact_line(const n[], bool:pack_only = false)
+exact_line(const n[], bool:pack_only = false, v = -1)
 {
 	for (new p; p < (pack_only ? g_PackPhrases : g_PCount); p++)
-		if (equal(n, g_PText[p]))
+		if (equal(n, g_PText[p]) && has_clip(v, g_PLine[p]))
 			return g_PLine[p]
 	return -1
+}
+
+// the voice has this line's clip (v < 0: any voice)
+bool:has_clip(v, line)
+{
+	if (v < 0)
+		return true
+	new path[192]
+	formatex(path, charsmax(path), "%s/%s/%s.lsv", g_Dir, g_VName[v], g_LName[line])
+	return bool:file_exists(path)
 }
 
 new const FILLER_HEAD[][] = { "lol", "haha", "lmao", "xd", "ok", "oh", "ah", "ahh", "man", "dude", "bro", "omg", "well", "so", "uh", "um", "hmm", "guys", "yo" }
@@ -840,13 +853,13 @@ words(const s[])
 	return n
 }
 
-lead_line(const s[])
+lead_line(const s[], v = -1)
 {
 	new best = -1, blen
 	for (new p; p < g_PCount; p++)
 	{
 		new len = strlen(g_PText[p])
-		if (len <= blen || s[len] != ' ' || !equal(s, g_PText[p], len))
+		if (len <= blen || s[len] != ' ' || !equal(s, g_PText[p], len) || !has_clip(v, g_PLine[p]))
 			continue
 		// (at most 3 words after it; a one-word start only from LEAD_ONE)
 		if (words(s[len + 1]) > 3)

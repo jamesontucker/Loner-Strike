@@ -187,7 +187,7 @@ fn untested() -> bool {
 /// Live lines are wanted here: on, downloaded, and the pack is here
 fn live_wanted() -> bool {
     let s = load_settings();
-    s.bot_voices.unwrap_or(true) && s.bot_voices_live && model_here() && pack::here()
+    s.bot_voices.unwrap_or(true) && s.bot_voices_live && model_here() && pack::usable()
 }
 
 /// A graphics card the model can use (orders.rs's test: Vulkan's loader, or a Mac)
@@ -331,7 +331,7 @@ fn tick(st: &Shared) {
     let hosted = crate::smartchat::hosted(st);
     let on = on();
     // the pack into each game hosted here, if it isn't in yet (install_ahead puts it in before that)
-    if on && pack::here() {
+    if on && pack::usable() {
         for (id, g) in &hosted {
             install(id, g);
         }
@@ -624,12 +624,14 @@ pub fn watch(st: Shared) {
             std::thread::sleep(Duration::from_millis(if loading { 500 } else { 2000 }));
             let busy = with_run(|r| r.run.is_some() || !r.told.is_empty()) || on() && untested();
             let hosting = !crate::smartchat::hosted(&st).is_empty();
-            if on() && hosting && !pack::here() && pack::offered() && pack_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
+            // (a newer pack than the one here comes by itself, not at the next game: a game keeps the older one's
+            // voices meanwhile, and gets the new one before it's hosted)
+            if on() && (hosting || pack::older_here()) && !pack::here() && pack::offered() && pack_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
                 pack_tried = Some(Instant::now());
                 fetch_pack_in_background();
             }
             // (once a minute at most when nothing's hosted: a look at a small file per game)
-            if on() && pack::here() && ahead_at.map_or(true, |t| hosting || t.elapsed() > Duration::from_secs(60)) {
+            if on() && pack::usable() && ahead_at.map_or(true, |t| hosting || t.elapsed() > Duration::from_secs(60)) {
                 ahead_at = Some(Instant::now());
                 install_ahead(&st);
             }
@@ -668,7 +670,7 @@ pub(crate) fn status() -> Value {
         "slow"
     } else if !s.bot_voices_live || !model_here() {
         "off"
-    } else if !pack::here() {
+    } else if !pack::usable() {
         "waiting-pack"
     } else if failed.is_some() && running.is_none() {
         "failed"
@@ -686,9 +688,11 @@ pub(crate) fn status() -> Value {
     json!({
         "on": s.bot_voices.unwrap_or(true),
         "pack": {
-            "here": pack::here(),
+            // (an older pack in use while a newer one comes counts as here: its voices are heard meanwhile)
+            "here": pack::usable(),
+            "updating": pack::older_here(),
             "offered": pack::offered(),
-            "voices": if pack::here() { pack::voices() as u64 } else { pack::PACK.voices as u64 },
+            "voices": if pack::usable() { pack::voices() as u64 } else { pack::PACK.voices as u64 },
             "bytes": pack::PACK.bytes,
             "percent": pct("pack", pack::PACK.bytes),
             "error": errors.get("pack"),
