@@ -1392,7 +1392,9 @@ for (i, j) in HATCHES:
     lad.brushes.append(box(hx0 + 16, hy1 - 4, fl, hx1 - 16, hy1, z + 8, "{CSTRIKE_LE6LAD"))
     ents.append(lad)
     fl_ = Ent("func_ladder")
-    fl_.brushes.append(box(hx0 + 16, hy1 - 12, fl, hx1 - 16, hy1, z + 8, "AAATRIGGER"))
+    # (pass 3: the climbable part 40 deep, not 12: bots going down from the door stepped past a thin one into the
+    # shaft - the cemetery chapel's crypt shaft and the first terrace's hatch, 4 falls of 500-700 in 33 bench games)
+    fl_.brushes.append(box(hx0 + 16, hy1 - 40, fl, hx1 - 16, hy1, z + 8, "AAATRIGGER"))
     ents.append(fl_)
     connector("ladder", "hatch:%d,%d" % (i, j), ((hx0 + hx1) / 2, hy1 - 26, fl), (0, -1), ((hx0 + hx1) / 2, hy1 + 20, z), (0, 1))
     hatch_house(HATCH_KIND[(i, j)], x0, y0, z, hx0, hy0, hx1, hy1)
@@ -1600,10 +1602,11 @@ def walkway(name, x0, y0, x1, y1, z, along):
         D(box(x0 - 8, y0, z, x0, y1, z + 40, RAIL))
         D(box(x1, y0, z, x1 + 8, y1, z + 40, RAIL))
     group(keep)
-def stair_scaffold(x0, y0, z0, z1, flights, step=20, name="scaffold"):
+def stair_scaffold(x0, y0, z0, z1, flights, step=20, name="scaffold", top_rails=()):
     """switchback stairs in an open steel scaffold: two 96-wide columns side by side (x0..x0+192), flights along
     y, a landing at each end; flight 0 rises north in the west column from y0+96, the next south in the east one...
-    returns the top landing's box"""
+    returns the top landing's box. Every landing below the top has a rail round its open sides; the top one on the
+    sides in top_rails ("n"/"s"/"e"/"w": not where you step off it)"""
     rise = (z1 - z0) / flights
     n = int(round(rise / 16))
     L = n * step
@@ -1622,6 +1625,20 @@ def stair_scaffold(x0, y0, z0, z1, flights, step=20, name="scaffold"):
             D(prism([(col[1], y0 + 96, zb + 40), (col[1] + 8, y0 + 96, zb + 40), (col[1] + 8, y0 + 96 + L, za + 40), (col[1], y0 + 96 + L, za + 40)],
                     za, RAIL, RAIL))
         D(box(land[0], land[1], zb - 16, land[2], land[3], zb, RAIL, top="CSTRIKE_FE2GTNG"))
+        # (pass 3) rails round the landing's open sides: the bench sims had bots walk off the landings' open ends
+        # turning the switchback (the crane stairs: 6 falls of ~450 in 23 games); the flights meet the side facing them
+        far = "s" if k % 2 else "n"
+        sides = (far, "w", "e") if k < flights - 1 else top_rails
+        lx0, ly0, lx1, ly1 = land[0], land[1], land[2], land[3]
+        ry0, ry1 = ly0, ly1
+        if far in sides:
+            fy = ly0 if far == "s" else ly1 - 8
+            D(box(lx0, fy, zb, lx1, fy + 8, zb + 40, RAIL))
+            ry0, ry1 = (ly0 + 8, ly1) if far == "s" else (ly0, ly1 - 8)
+        if "w" in sides:
+            D(box(lx0, ry0, zb, lx0 + 8, ry1, zb + 40, RAIL))
+        if "e" in sides:
+            D(box(lx1 - 8, ry0, zb, lx1, ry1, zb + 40, RAIL))
     for (px, py) in ((x0 - 8, y0), (x0 + 184, y0), (x0 - 8, y0 + 184 + L), (x0 + 184, y0 + 184 + L)):
         D(box(px, py, min(ground(px, py), ground(px + 8, py + 8)) - 16, px + 8, py + 8, z1, RAIL))
     D(box(x0 + 92, y0 + 96, z0, x0 + 100, y0 + 96 + L, z1 + 40, RAIL))      # (br_port: the spine between the flights)
@@ -1788,7 +1805,9 @@ for (cn, cxx) in CRANES:
     # the deck's rails: open to the boom (south), the stair's landing (east, its south end) and the ladder (north)
     D(box(MD[0], MD[1], BOOM_Z, MD[0] + 8, MD[3], BOOM_Z + HR, RAIL))
     D(box(MD[0] + 8, MD[1], BOOM_Z, cxx - 56, MD[1] + 8, BOOM_Z + HR, RAIL))
-    D(box(cxx + 56, MD[1], BOOM_Z, MD[2] - 96, MD[1] + 8, BOOM_Z + HR, RAIL))
+    # (pass 3: on to the deck's corner - a 96 gap was left there, a drop to the quay beside the stair's landing; the
+    # bench sims had bots fall through it from the deck)
+    D(box(cxx + 56, MD[1], BOOM_Z, MD[2], MD[1] + 8, BOOM_Z + HR, RAIL))
     D(box(MD[2] - 8, -1584, BOOM_Z, MD[2], MD[3], BOOM_Z + HR, RAIL))
     D(box(MD[0] + 8, MD[3] - 8, BOOM_Z, cxx - 32, MD[3], BOOM_Z + HR, RAIL))
     D(box(cxx + 32, MD[3] - 8, BOOM_Z, MD[2] - 8, MD[3], BOOM_Z + HR, RAIL))
@@ -1805,7 +1824,8 @@ for (cn, cxx) in CRANES:
     WEAP.append((cxx, -1960, BOOM_Z + 8, "pistols", 2))
     # the stair up the east side (a switchback scaffold), a walkway across to the boom
     sx0 = cxx + 232
-    stair_scaffold(sx0, -1688, 0, BOOM_Z, 4, step=20, name="crane %s stairs" % cn)
+    stair_scaffold(sx0, -1688, 0, BOOM_Z, 4, step=20, name="crane %s stairs" % cn, top_rails=("s", "e"))
+    D(box(sx0 - 8, -1688, BOOM_Z, sx0, MD[1], BOOM_Z + 40, RAIL))      # (the top landing's west side south of the deck, over its corner post)
     connector("walkway", "crane %s deck" % cn, (sx0 + 96, -1640, BOOM_Z), (1, 0), (cxx + 120, -1640, BOOM_Z), (-1, 0))
     # the pylon under the backreach, a ladder up its north face onto the boom's end
     P(box(cxx - 32, CRANE_LEGS_Y[1] - 24, 0, cxx + 32, CRANE_LEGS_Y[1] + 24, 416, CRANE))
@@ -3862,6 +3882,25 @@ if os.environ.get("LS_WADTEX"):
         raise SystemExit(1)
 if LBAD2 and not os.environ.get("ALLOW_OVERLAP"):
     raise SystemExit(1)
+
+# (pass 3) railings can't be climbed onto: a clip cap 64 over every rail (a thin steel rail brush, posts aside), the
+# shape of its top, out of a jump's reach (a clip brush's top is a floor too: navgen.py leaves thin tops out of the nav). The bench sims had bots crouch-jump onto railings 40-56 high and fall off them: the water tower's
+# platform rail (7 falls of ~550 in 23 games), the cranes' deck rails and the scaffold spine, the trench rails.
+# Clip stops players only: shots and grenades pass, and nothing changes to look at.
+RAIL_CAPS = 0
+for b in list(world.brushes) + list(detail.brushes):
+    if getattr(b, "noclip", False) or not b.faces or any(f[3] != RAIL for f in b.faces):
+        continue
+    x0_, y0_, z0_, x1_, y1_, z1_ = b.bounds
+    # (rails 40-56 high; not the low pipes and kerbs of the same steel)
+    if min(x1_ - x0_, y1_ - y0_) > 16 or max(x1_ - x0_, y1_ - y0_) < 24 or z1_ - z0_ < 32:
+        continue
+    tops = [v for v, f in zip(b.verts, b.faces) if v and f[4][2] > 0.5]
+    if not tops:
+        continue
+    world.brushes.append(prism([(p_[0], p_[1], p_[2] + 64) for p_ in tops[0]], min(p_[2] for p_ in tops[0]), "CLIP", "CLIP"))
+    RAIL_CAPS += 1
+print("rail caps: %d" % RAIL_CAPS)
 
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, NAME + ".map"), "w") as f:
