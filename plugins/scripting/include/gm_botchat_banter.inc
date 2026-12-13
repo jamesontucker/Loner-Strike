@@ -196,18 +196,168 @@ Float:banter_gap(human, bot)
 	return get_gametime() < g_BanterTill[human] && banter_calm(bot) ? 40.0 : 20.0
 }
 
-// [game] [card] [people] [chat] Name>To: - what was said between these two lately, the line it answers,
+// ---- what a person said in small talk, past the chat ring (AI Conversation v5's [memory]) ----
+// The last BANTER_FACTS lines each person said that are small talk with something in them (3+
+// words, not about the game); the userid says whose they are (a new person in the slot starts
+// empty). banter_prompt shows the newest 3 not in its [chat] as [memory] ... Milo said: "...",
+// as the v5 training rows have them (banter/train/mem5.py)
+#define BANTER_FACTS 8
+#define BANTER_WIN   6      // earlier lines of the conversation in [chat] (v4: 4)
+new g_BtSaid[33][BANTER_FACTS][100], g_BtSaidN[33], g_BtSaidUser[33]
+
+banter_note(id, const text[])
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id))
+		return
+	new low[128]
+	copy(low, charsmax(low), text)
+	normalize(low)
+	if (count_words(low) < 3 || banter_game(low) || banter_gamey(text))
+		return
+	new uid = get_user_userid(id)
+	if (g_BtSaidUser[id] != uid)
+	{
+		g_BtSaidUser[id] = uid
+		g_BtSaidN[id] = 0
+	}
+	if (g_BtSaidN[id] == BANTER_FACTS)
+	{
+		for (new k = 1; k < BANTER_FACTS; k++)
+			copy(g_BtSaid[id][k - 1], charsmax(g_BtSaid[][]), g_BtSaid[id][k])
+		g_BtSaidN[id]--
+	}
+	copy(g_BtSaid[id][g_BtSaidN[id]++], charsmax(g_BtSaid[][]), text)
+}
+
+// The words of a line, lowercase, letters and digits only (24 at most)
+banter_words(const s[], w[][24], most)
+{
+	new n, k
+	for (new i = 0; ; i++)
+	{
+		new c = s[i]
+		if (c >= 'A' && c <= 'Z')
+			c += 32
+		if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
+		{
+			if (n < most && k < 23)
+				w[n][k++] = c
+		}
+		else if (k)
+		{
+			if (n < most)
+				w[n][k] = 0
+			n++
+			k = 0
+		}
+		if (!s[i])
+			break
+	}
+	return min(n, most)
+}
+
+// Whether two lines share a word that means something (3+ letters, not a filler; "dog" and "dogs" are one)
+bool:banter_overlap(const a[], const b[])
+{
+	static const STOP[][] = { "the", "and", "you", "your", "what", "whats", "was", "again", "its", "did", "how", "that", "this", "for",
+		"with", "are", "have", "has", "just", "like", "lol", "about", "they", "them", "she", "her", "his", "him", "who", "why", "when",
+		"where", "can", "not", "but", "all", "now", "get", "got", "said", "say", "tell", "told", "remember", "too", "yeah", "yes", "know" }
+	new wa[24][24], wb[24][24], na = banter_words(a, wa, 24), nb = banter_words(b, wb, 24)
+	for (new i = 0; i < na; i++)
+	{
+		new la = strlen(wa[i])
+		if (la < 3)
+			continue
+		new bool:stop
+		for (new s = 0; s < sizeof STOP && !stop; s++)
+			if (equal(wa[i], STOP[s]))
+				stop = true
+		if (stop)
+			continue
+		for (new j = 0; j < nb; j++)
+		{
+			new lb = strlen(wb[j])
+			if (equal(wa[i], wb[j]) || (lb == la + 1 && wb[j][la] == 's' && equal(wa[i], wb[j], la)) || (la == lb + 1 && wa[i][lb] == 's' && equal(wa[i], wb[j], lb)))
+				return true
+		}
+	}
+	return false
+}
+
+// [memory] you said: "..." / "..." · Milo said: "..." / "...": the bot's own older lines to them (2) and what
+// they said before (3), whatever [chat] doesn't show already. Nothing: no line
+banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const shown[HIST], ns, bool:asked, out[], len)
+{
+	new mine[2], nm, parts
+	for (new k = first - 1; k >= 0 && nm < 2; k--)
+	{
+		new i = idx[k]
+		if (g_HistId[i] == bot && equal(g_HistWho[i], me) && equal(g_HistTo[i], hn) && !banter_gamey(g_HistText[i]))
+			mine[nm++] = i
+	}
+	new line[400]
+	copy(line, charsmax(line), "[memory] ")
+	if (nm)
+	{
+		add(line, charsmax(line), "you said: ")
+		for (new j = nm - 1; j >= 0; j--)
+			add(line, charsmax(line), fmt("%s^"%s^"", j == nm - 1 ? "" : " / ", g_HistText[mine[j]]))
+		parts++
+	}
+	if (human >= 1 && human <= MaxClients && g_BtSaidUser[human] == get_user_userid(human) && g_BtSaidN[human])
+	{
+		new nf, top = g_BtSaidN[human] - 1
+		// (only what they said before the line it answers: an answer can be asked a moment after newer lines came in)
+		if (asked && ns)
+			for (new f = top; f >= 0; f--)
+				if (equal(g_BtSaid[human][f], g_HistText[shown[ns - 1]]))
+				{
+					top = f - 1
+					break
+				}
+		// the ones that share a word with the line it answers first ("whats my dogs name" - "my dog is called biscuit"),
+		// then the newest; 3 at most, said in the order they came
+		new bool:pick[BANTER_FACTS]
+		for (new pass = 0; pass < 2; pass++)
+			for (new f = top; f >= 0 && nf < 3; f--)
+			{
+				if (pick[f])
+					continue
+				new bool:dup
+				for (new s = 0; s < ns && !dup; s++)
+					if (equal(g_HistText[shown[s]], g_BtSaid[human][f]))
+						dup = true
+				if (dup || (pass == 0 && !(asked && ns && banter_overlap(g_HistText[shown[ns - 1]], g_BtSaid[human][f]))))
+					continue
+				pick[f] = true
+				nf++
+			}
+		if (nf)
+		{
+			add(line, charsmax(line), fmt("%s%s said: ", parts ? " ^xC2;^xB7; " : "", hn))
+			new j
+			for (new f = 0; f < BANTER_FACTS; f++)
+				if (pick[f])
+					add(line, charsmax(line), fmt("%s^"%s^"", j++ ? " / " : "", g_BtSaid[human][f]))
+			parts++
+		}
+	}
+	if (parts)
+		add(out, len, fmt("%s^n", line))
+}
+
+// [game] [card] [people] [memory] [chat] Name>To: - what was said between these two lately, the line it answers,
 // and what other bots said to that already
 banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out[], len)
 {
-	new tmp[HIST], nt, post, low[128]
+	new tmp[HIST], nt, post, low[128], first = asked
 	model_static(bot, out, len)
-	add(out, len, "[chat]")
-	for (new k = asked - 1; k >= 0 && nt < 4; k--)
+	for (new k = asked - 1; k >= 0 && nt < BANTER_WIN; k--)
 	{
 		new i = idx[k]
-		if (g_RoundNo - g_HistRound[i] > 1)
+		if (g_RoundNo - g_HistRound[i] > 3)
 			break
+		first = k
 		new bool:theirs = g_HistId[i] == human && equal(g_HistWho[i], hn) && (equal(g_HistTo[i], me) || equal(g_HistTo[i], "all") || equal(g_HistTo[i], "team"))
 		new bool:tothem = g_HistBot[i] && equal(g_HistTo[i], hn)
 		if (!theirs && !tothem)
@@ -219,6 +369,13 @@ banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out
 			continue
 		tmp[nt++] = i
 	}
+	new shown[HIST], ns = nt
+	for (new k = 0; k < nt; k++)
+		shown[k] = tmp[k]
+	if (asked >= 0)
+		shown[ns++] = idx[asked]
+	banter_memory(bot, human, me, hn, idx, asked >= 0 ? first : 0, shown, ns, asked >= 0, out, len)
+	add(out, len, "[chat]")
 	for (new k = nt - 1; k >= 0; k--)
 		banter_line(tmp[k], out, len)
 	if (asked >= 0)

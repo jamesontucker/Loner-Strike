@@ -436,7 +436,7 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 // smarter chat (gm_ai_url): one request per bot
 #define TASK_AI    2000000
 #define AI_TIMEOUT 4.5
-#define HIST       12
+#define HIST       24
 new g_pAiUrl, bool:g_Sockets
 new g_pOrders, g_pOrdersWait, g_pOrdersVeto
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
@@ -458,6 +458,7 @@ new g_pAiWarmGap                            // gm_ai_model_warm_gap
 new g_pAiPostP                              // (fmt 8) gm_ai_model_post_p: cheaper order probabilities
 new g_pAiOrderChat                          // (fmt 8) chat lines on the order path (gm_ai_model_order_chat)
 new g_pAiChatOrders                         // the chat model may pick orders itself (gm_ai_model_orders; off: only the order model and the matcher)
+new g_pAiModelSad                           // sad news / bad days reach the model, a mocking answer gives way to the written line (gm_ai_model_sad; 0: written lines only)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
 // the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
 // had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
@@ -883,6 +884,7 @@ public plugin_init()
 	// (what run 7b needed), up to 4 (run 8 was taught orders inside a busy chat)
 	g_pAiOrderChat = register_cvar("gm_ai_model_order_chat", "4")
 	g_pAiChatOrders = register_cvar("gm_ai_model_orders", "0")
+	g_pAiModelSad = register_cvar("gm_ai_model_sad", "1")
 	g_pAiPostP = register_cvar("gm_ai_model_post_p", "0")
 	g_pAiSlots = register_cvar("gm_ai_model_slots", "2")
 	// seconds from one prompt warm-up to the next; a small Linux box sharing its cores with game
@@ -2365,6 +2367,29 @@ bool:lang_style(l, const section[], n, out[], len)
 	copy(out, len, raw[bar + 1])
 	trim(out)
 	return out[0] != 0
+}
+
+// lang_style for a man or a woman: entries marked "m|" are a man's only, "f|" a woman's only ("*|" anyone's);
+// from the n-th entry on, the first that fits
+bool:lang_style_sex(l, const section[], n, bool:woman, out[], len)
+{
+	out[0] = 0
+	new Array:list = lang_list(l, section)
+	if (list == Invalid_Array || !ArraySize(list))
+		return false
+	new raw[LANG_LINE], size = ArraySize(list)
+	for (new k = 0; k < size; k++)
+	{
+		ArrayGetString(list, ((n & 0x7FFFFFFF) + k) % size, raw, charsmax(raw))
+		new bar = contain(raw, "|")
+		if (bar == 1 && ((raw[0] == 'm' && woman) || (raw[0] == 'f' && !woman)))
+			continue
+		copy(out, len, raw[bar + 1])
+		trim(out)
+		if (out[0])
+			return true
+	}
+	return false
 }
 
 // A key=value style line of a language ([_fmt], [_hobby]): the value, or `def`
@@ -6378,7 +6403,8 @@ persona(bot, &age, city[], clen, job[], jlen)
 		"sysadmin", "retail, kill me", "carpenter", "bartender", "night-shift nurse", "security guard", "new dad" }
 	static const OLD[][] = { "accountant", "truck driver", "teacher", "sysadmin", "plumber", "dad of 2", "nurse", "engineer", "dad of 3, kids asleep",
 		"night-shift nurse" }
-	if (lang > 0 && lang == g_Lang[bot] && lang_style(lang, age < 15 ? "_job_kid" : age < 19 ? "_job_teen" : age < 24 ? "_job_young" : age < 35 ? "_job_mid" : "_job_old", r3, job, jlen))
+	// (a style file's "m|" jobs are a man's - "papa von 2", "батя двоих": a woman gets one of the others)
+	if (lang > 0 && lang == g_Lang[bot] && lang_style_sex(lang, age < 15 ? "_job_kid" : age < 19 ? "_job_teen" : age < 24 ? "_job_young" : age < 35 ? "_job_mid" : "_job_old", r3, bot_is_woman(bot), job, jlen))
 		return
 	if (age < 15)
 		copy(job, jlen, KID[r3 % sizeof KID])
@@ -7674,7 +7700,7 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (fmt 9: a bot joining in, a heckle or a bot-to-bot line keeps to the written lines while two asks
 	// are already out: on 2 CPU threads every extra ask slows the answer the person is waiting for)
 	new bool:extra_ok = !g_SecondModel || !model_on() || model_fmt() < 9 || model_busy() < 2
-	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !solemn_section(section) && !equal(section, "r_irl_sad") && ai_ask(bot, human, text, section, team, extra, thread))
+	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_takes_sad(section, human) && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
@@ -19205,6 +19231,9 @@ hist_add(id, const text[], team, to = 0, bool:voice = false)
 	g_HistVoice[h] = voice
 	g_HistRound[h] = g_RoundNo
 	g_HistId[h] = id
+	// (a person's small talk, kept past the ring for the model's [memory]: gm_botchat_banter.inc)
+	if (!g_HistBot[h])
+		banter_note(id, text)
 	if (g_pAiModelLog && get_pcvar_num(g_pAiModelLog))
 		log_to_file("botchat_ai.log", "CHAT %s%s>%s%s: %s", g_HistDead[h] ? "*DEAD* " : "", g_HistWho[h], g_HistTo[h], voice ? " (voice)" : "", text)
 	g_HistPos = (g_HistPos + 1) % HIST
@@ -20823,6 +20852,9 @@ model_card_line(bot, out[], len)
 	if (!arch[0])
 		copy(arch, charsmax(arch), "average_joe")
 	replace_all(arch, charsmax(arch), "_", " ")
+	// (a woman's "dad gamer" / "dad after work" reads "mom gamer", as the training data's womanize() writes it)
+	if (bot_is_woman(bot))
+		replace_word(arch, charsmax(arch), "dad", "mom")
 	new tr[9][12]
 	static const KEYS[][] = { "warmth", "ego", "temper", "humor", "talk", "age", "skill", "region", "style" }
 	for (new k = 0; k < sizeof KEYS; k++)
@@ -21955,14 +21987,72 @@ bool:era_word(const text[])
 	return g_Regex && g_RxEra > REGEX_NO_MATCH && regex_match_c(text, g_RxEra, ret) > 0
 }
 
+// (v5) the person asked about something from after its time and it doesn't know it ("cs2? never heard of it",
+// "valorant, some wc3 map?"): not a claim. A yes, "i play", "my rank", "add me" is
+bool:era_puzzled(bot, const said[])
+{
+	if (bot < 1 || bot > MaxClients || !era_word(g_AiAsked[bot]))
+		return false
+	new low[160]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const CLAIM[][] = { "i play", "i played", "i have", "i got", "ive got", "i own", "my rank", "my discord", "my twitch", "my iphone", "add me",
+		"love it", "its good", "its better", "ya i", "yeah i", "yes i", "yep", "downloaded", "installed", "playing it", "im on", "im level", "im gold",
+		"im silver", "im global", "i main", "i stream", "i use" }
+	for (new i = 0; i < sizeof CLAIM; i++)
+		if (contain(low, CLAIM[i]) != -1)
+			return false
+	static const HUH[][] = { "?", "never heard", "whats that", "what is that", "what's that", "wat", "who", "huh", "no idea", "idk", "dunno", "made up",
+		"making stuff up", "makin stuff up", "is that", "like the", "some new", "never played", "dont know", "don't know", "no clue", "sounds like",
+		"wtf is", "never seen", "not a thing", "doesnt exist", "no such" }
+	for (new i = 0; i < sizeof HUH; i++)
+		if (contain(low, HUH[i]) != -1)
+			return true
+	return false
+}
+
+// (v5) a sad share answered with a laugh or a dig ("why, they give free money?" to "didnt get into colleges"): the written line.
+// Rough words at the situation stay ("fuck them, their loss")
+bool:sad_mocks(const said[])
+{
+	new low[160]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const M[][] = { "lol", "lmao", "lmfao", "rofl", "haha", "hehe", "hah", "xd", "kek", ":p", ":d", ";)", "jk", "noob", "loser", "deserved",
+		"good riddance", "ur fault", "your fault", "who cares", "dont care", "don't care", "cry", "crying", "boohoo", "ez", "get over it", "so what",
+		"free money", "nobody cares", "sucks to be you", "sucks to be u", "skill issue", "stfu", "shut up" }
+	for (new i = 0; i < sizeof M; i++)
+		if (word_in(low, M[i]) || (M[i][0] == ':' || M[i][0] == ';') && contain(low, M[i]) != -1)
+			return true
+	return false
+}
+
+// Sad news and bad days reach the model (gm_ai_model_sad 1) unless the person sounds really down
+// (self-harm talk keeps to the written [r_distress] lines, always)
+bool:model_takes_sad(const section[], human)
+{
+	if (equal(section, "r_distress"))
+		return false
+	if (!equal(section, "r_irl_grave") && !equal(section, "r_irl_sad"))
+		return !solemn_section(section)
+	return g_pAiModelSad && get_pcvar_num(g_pAiModelSad) != 0 && !distressed(human)
+}
+
 bool:persona_check(bot, const said[], why[], len)
 {
 	if (!g_Regex)
 		return false
-	// something from after its time ("cs2 is better", "add me on discord"): the written line
-	if (era_word(said))
+	// something from after its time ("cs2 is better", "add me on discord"): the written line - unless it was
+	// asked about it and doesn't know it ("cs2? some new mod?")
+	if (era_word(said) && !era_puzzled(bot, said))
 	{
 		copy(why, len, "era")
+		return true
+	}
+	// a sad share answered with a laugh or a dig: the written line
+	if (bot >= 1 && bot <= MaxClients && (equal(g_AiSection[bot], "r_irl_grave") || equal(g_AiSection[bot], "r_irl_sad")) && sad_mocks(said))
+	{
+		copy(why, len, "mock")
 		return true
 	}
 	new age, city[24], job[32], ret
@@ -22104,7 +22194,7 @@ model_done(bot, const said[], const how[])
 	}
 	// (fmt 9) the story's later parts: anything banned, rude-off or in another language in one of them drops them all
 	for (new k = 0; k < g_AiNParts[bot]; k++)
-		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || era_word(g_AiParts[bot][k]) || !reply_lang_ok(want, g_AiParts[bot][k])
+		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || (era_word(g_AiParts[bot][k]) && !era_puzzled(bot, g_AiParts[bot][k])) || !reply_lang_ok(want, g_AiParts[bot][k])
 			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(g_AiParts[bot][k])))
 		{
 			if (line[0])
@@ -22636,6 +22726,30 @@ public cmd_selftest()
 			new bool:b = era_word(E[i]), bool:ok = b == (EE[i] != 0)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s era ^"%s^" -> %s", ok ? "PASS" : "FAIL", E[i], b ? "era" : "ok")
+		}
+		// (v5) asked "do u play cs2?": not knowing it is fine, a claim isn't (slot 1's asked line, put back after)
+		{
+			new keep[128]
+			copy(keep, charsmax(keep), g_AiAsked[1])
+			copy(g_AiAsked[1], charsmax(g_AiAsked[]), "do u play cs2?")
+			static const EP[][] = { "cs2? never heard of it", "cs2, some new mod?", "ya i play cs2 all day", "cs2 is better", "my cs2 rank is gold" }
+			static const EPE[] = { 1, 1, 0, 0, 0 }
+			for (new i = 0; i < sizeof EP; i++)
+			{
+				new bool:b = era_puzzled(1, EP[i]), bool:ok = b == (EPE[i] != 0)
+				ok ? pass++ : fail++
+				server_print("[selftest] %s era asked ^"%s^" -> %s", ok ? "PASS" : "FAIL", EP[i], b ? "puzzled" : "claim")
+			}
+			copy(g_AiAsked[1], charsmax(g_AiAsked[]), keep)
+		}
+		// (v5) a sad share answered with a laugh or a dig gives way to the written line; rough words at the situation don't
+		static const SM[][] = { "why, they give free money?", "lol rip", "haha sucks", "damn. sorry man", "fuck them, their loss", "that blows dude. u good tho?" }
+		static const SME[] = { 1, 1, 1, 0, 0, 0 }
+		for (new i = 0; i < sizeof SM; i++)
+		{
+			new bool:b = sad_mocks(SM[i]), bool:ok = b == (SME[i] != 0)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s sad mock ^"%s^" -> %s", ok ? "PASS" : "FAIL", SM[i], b ? "mock" : "ok")
 		}
 		// with rude off (not harsh) the trash talk is banned
 		static const T[][] = { "kys noob", "kill urself lol", "k y s" }
