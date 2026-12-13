@@ -201,7 +201,7 @@ Float:banter_gap(human, bot)
 // words, not about the game); the userid says whose they are (a new person in the slot starts
 // empty). banter_prompt shows the newest 3 not in its [chat] as [memory] ... Milo said: "...",
 // as the v5 training rows have them (banter/train/mem5.py)
-#define BANTER_FACTS 8
+#define BANTER_FACTS 12
 #define BANTER_WIN   6      // earlier lines of the conversation in [chat] (v4: 4)
 new g_BtSaid[33][BANTER_FACTS][100], g_BtSaidN[33], g_BtSaidUser[33]
 
@@ -256,9 +256,12 @@ banter_words(const s[], w[][24], most)
 	return min(n, most)
 }
 
-// Whether two lines share a word that means something (3+ letters, not a filler; "dog" and "dogs" are one)
-bool:banter_overlap(const a[], const b[])
+// Whether two lines share a word that means something (3+ letters, not a filler, not the bot's name - "frod, my dog..."
+// would match every line said to it; "dog" and "dogs" are one)
+bool:banter_overlap(const a[], const b[], const me[])
 {
+	new nm[24][24]
+	banter_words(me, nm, 1)
 	static const STOP[][] = { "the", "and", "you", "your", "what", "whats", "was", "again", "its", "did", "how", "that", "this", "for",
 		"with", "are", "have", "has", "just", "like", "lol", "about", "they", "them", "she", "her", "his", "him", "who", "why", "when",
 		"where", "can", "not", "but", "all", "now", "get", "got", "said", "say", "tell", "told", "remember", "too", "yeah", "yes", "know" }
@@ -272,7 +275,8 @@ bool:banter_overlap(const a[], const b[])
 		for (new s = 0; s < sizeof STOP && !stop; s++)
 			if (equal(wa[i], STOP[s]))
 				stop = true
-		if (stop)
+		new ln = strlen(nm[0])
+		if (stop || (ln >= 3 && (equal(wa[i], nm[0], min(la, ln)))))
 			continue
 		for (new j = 0; j < nb; j++)
 		{
@@ -327,7 +331,7 @@ banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const 
 				for (new s = 0; s < ns && !dup; s++)
 					if (equal(g_HistText[shown[s]], g_BtSaid[human][f]))
 						dup = true
-				if (dup || (pass == 0 && !(asked && ns && banter_overlap(g_HistText[shown[ns - 1]], g_BtSaid[human][f]))))
+				if (dup || (pass == 0 && !(asked && ns && banter_overlap(g_HistText[shown[ns - 1]], g_BtSaid[human][f], me))))
 					continue
 				pick[f] = true
 				nf++
