@@ -3637,8 +3637,14 @@ nohd_note(k, bool:built)
 		g_NhBuilt[e] = (g_NhBuilt[e] + 1) / 2
 	}
 	if (nohd_avoid(e) != was)
+	{
 		log_amx("[botbuild] base %d at %.0f %.0f %.0f: %s (hard door built %d, failed %d)", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
 			was ? "a hard door goes there after all" : "its hard door doesn't go, the camps build elsewhere from now on", g_NhBuilt[e], g_NhFail[e])
+		// (the camps' places changed: the balance learns anew with full steps - what it learned held a camp
+		// where no hard door goes, inferno's damage at its floor and the tries at their cap)
+		g_AdRounds = 0
+		g_AdRecent = g_AdSeen = 0
+	}
 }
 
 adapt_path(out[], len)
