@@ -534,7 +534,16 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   gm_botnav.sma, basebuilder.sma (bb_bot_team), BBS_* lines in all 44 languages (i18n-check passes). **Look at in c11:**
   mod-files-check's 3 TURBObasebuilder/sqlFile.inl problems (SQLite: "no such column: x" twice, a syntax error near `ipLogin`) -
   the same on test-120, so they came with that merge; the inferno-only follow-up was due too.
-- Death Race.
+- **Crash after bot_nav_analyze (Windows dedicated server, 0xC0000409; old, in cut9 too):** the map knowledge kept pointers to freed nav
+  areas over a nav reload and LsArrival read them from CCSBot::Update. Brain branch **nav-analyze-msg** (off ls-120cut10): d0a14ab8
+  (start + progress messages) + **63433b6f** (LsSightNavGone from DestroyNavigationMap: drop and rebuild the knowledge on nav free).
+  Test builds: Windows F:\ls-dev\brain-navmsg2.dll 860229BED32E, Linux bench ~/int120-navmsg/cs-navmsg-a120bc41942f.so. **Fold both
+  into ls-120cut11** with the other brain branches as they land (Death Race ls-deathrace-dr, the Last Stand bot fixes). App
+  **nav-analyze-app 0fab875da** (off cut10-120): nav learning shows the analysis steps and progress, no flat 45-min cutoff (20 min
+  without progress instead); navs:: 15/15. **c11 gate:** Windows analyze on de_dust2 3/3 without a crash, and a big-map analyze
+  through the app's nav learning (br_port). No hotfix to the installed c10 unless the user hits it (the coordinator tells the user
+  to avoid Analyze until c11).
+- Death Race: brain ls-deathrace-dr (+ its app side when it comes).
 - **ls_lab pass 2: lslab-120 2c8e2f405, a9db3fcfc** (79 stock props from the shared valve/ base + cstrike; precache 270/512; no extra
   downloads).
 - **br_port pass 2: brport-120 096f1fac0** (4 stock models with env_sprite; cycler_sprite tanked the frame rate). On the
