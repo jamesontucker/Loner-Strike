@@ -12,6 +12,7 @@ book t gun name=CSS primary B
 book t gun name=CSS fake B, take A
 book t gun name=Fnatic eco: hunt the mid CT
 book t last name=Fnatic A split 2-3
+book t gun name=CSS secondary A
 book ct mix
 book ct pistol name=Fnatic pistol A crossfire
 book ct won name=Fnatic anti-eco
@@ -46,7 +47,7 @@ stop -2300 1290 0
 post -2300 1290 0
 post -1550 1200 0
 post -2700 1200 0
-plan t when=broke buy=save id=strike-t2 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic eco: hunt the mid CT
+plan t when=broke buy=save id=strike-t2 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike often=rarely name=Fnatic eco: hunt the mid CT
 group 3 for=bomb name=Mid push
 stop 1000 900 0
 stop 275 550 0
@@ -67,12 +68,12 @@ stop -900 -150 -25
 stop -800 -650 0
 stop -700 -1170 0
 post -950 -900 0
-plan t deadline=85 often=often id=strike-t3 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic default 4-1
+plan t deadline=62 often=rarely id=strike-t3 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic default 4-1
 group 2 for=bomb name=dsn, Tentpole: take the pit, wallbang A
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
-stop 450 -650 -96 do=wait until=62
+stop 450 -650 -96 do=wait until=38
 stop 150 -600 -51 throw=flash
 stop -300 -1000 0
 stop -700 -1170 0
@@ -82,7 +83,7 @@ group 2 move=walk name=Archi, f0rest: carpets, silent
 stop 1150 700 0
 stop 1100 0 0
 stop 825 -750 96
-stop 550 -1175 128 do=wait until=62
+stop 550 -1175 128 do=wait until=38
 stop 0 -1075 128 throw=flash
 stop -150 -950 0
 stop -700 -1170 0
@@ -93,17 +94,17 @@ stop 1000 900 0
 stop 275 550 0
 stop -300 550 0
 stop -600 350 -95
-stop -1100 525 0 do=hold until=66
+stop -600 350 -95 do=hold until=42
 stop -900 -150 -25
 stop -800 -650 0
 stop -700 -1170 0
 post -800 -650 0
-plan t deadline=75 limit=2 id=strike-t4 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic A split 2-3
+plan t deadline=55 limit=2 id=strike-t4 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike often=rarely name=Fnatic A split 2-3
 group 2 move=walk name=Carpets, quiet
 stop 1150 700 0
 stop 1100 0 0
 stop 825 -750 96
-stop 550 -1175 128 do=wait until=50
+stop 550 -1175 128 do=wait until=32
 stop 0 -1075 128 throw=flash
 stop -150 -950 0
 stop -700 -1170 0
@@ -112,19 +113,19 @@ group 3 for=bomb name=Fast pit, spam and flash
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
-stop 450 -650 -96 do=wait until=50 throw=flash
+stop 450 -650 -96 do=wait until=32 throw=flash
 stop 150 -600 -51 throw=flash,he
 stop -300 -1000 0
 stop -700 -1170 0
 post -700 -1170 0
 post -300 -1000 0
 post -950 -900 0
-plan t deadline=80 often=often id=strike-t5 src=CSS era=all conf=well ref=CSS-strike name=CSS default
+plan t deadline=60 often=rarely id=strike-t5 src=CSS era=all conf=well ref=CSS-strike name=CSS default
 group 2 name=P1, P2: upper A halls
 stop 1150 700 0
 stop 1100 0 0
 stop 825 -750 96
-stop 550 -1175 128 do=wait until=60
+stop 550 -1175 128 do=wait until=40
 stop 0 -1075 128 throw=flash
 stop -150 -950 0
 stop -700 -1170 0
@@ -133,7 +134,7 @@ group 2 for=bomb name=P3, P5: A ramp, smoke over
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
-stop 450 -650 -96 do=wait until=60 throw=smoke
+stop 450 -650 -96 do=wait until=40 throw=smoke
 stop 150 -600 -51 throw=flash
 stop -300 -1000 0
 stop -700 -1170 0
@@ -144,14 +145,14 @@ stop 1000 900 0
 stop 1100 1350 -96
 stop 500 1550 -96
 stop 300 1800 24
-stop -1000 1550 88 do=hold until=45
+stop -1000 1550 88 do=hold until=30
 stop -950 1450 -104
 stop -900 650 0
 stop -300 550 0
 stop -600 350 -95
 stop -900 -150 -25 do=hold on=contact
 post -800 -650 0
-plan t deadline=75 id=strike-t6 src=CSS era=all conf=well ref=CSS-strike name=CSS secondary A
+plan t deadline=75 id=strike-t6 src=CSS era=all conf=well ref=CSS-strike often=often name=CSS secondary A
 group 3 for=bomb name=A halls
 stop 1150 700 0
 stop 1100 0 0
@@ -198,9 +199,9 @@ stop 1000 900 0
 stop 275 550 0
 stop -300 550 0
 stop -600 350 -95 throw=he
-stop -1100 525 0 do=hold on=contact
+stop -600 350 -95 do=hold on=contact
 post -900 -150 -25
-plan t deadline=80 id=strike-t8 src=CSS era=all conf=well ref=CSS-strike name=CSS primary B
+plan t deadline=80 id=strike-t8 src=CSS era=all conf=well ref=CSS-strike often=rarely name=CSS primary B
 group 4 for=bomb name=Mid to B, smoke connector and short B
 stop 1000 900 0
 stop 275 550 0
@@ -224,7 +225,7 @@ stop -1800 2150 -104
 stop -2000 1675 2 do=hold until=55
 stop -2300 1290 0
 post -2000 1675 2
-plan t deadline=90 limit=1 id=strike-t9 src=CSS era=all conf=well ref=CSS-strike name=CSS fake B, take A
+plan t deadline=90 limit=1 id=strike-t9 src=CSS era=all conf=well ref=CSS-strike often=often name=CSS fake B, take A
 group 1 name=P3: show B halls
 stop 1000 900 0
 stop 1100 1350 -96
