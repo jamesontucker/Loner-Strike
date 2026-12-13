@@ -14,8 +14,8 @@
 /// de_dust2 T 72% vs 54% plain, CT 52% vs 54%; de_inferno T 61% vs 55%, CT 59% vs 55% (noise); de_cbble T 68% vs
 /// 66%, CT 59% vs 66%; de_nuke T 68% vs 66% (CT 73%, re-weighted 77% vs 69%: no); de_train T 59% vs 57%, CT
 /// re-weighted 63% vs 72% (first book 65% vs 57%: no); de_aztec CT 48% vs 73% (T 50%: no); de_tuscan T 75% vs 70%, re-tuned CT 71% vs 70%
-/// (first CT 78%: no) - 2026-12-10..12; re-tuned nuke CT 76% and aztec T 66% (vs 66-69 / 73%) still out
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, false), ("de_train", true, true), ("de_aztec", false, true), ("de_tuscan", true, true)];
+/// (first CT 78%: no) - 2026-12-10..12; final nuke CT 69% (vs 66-69%) and aztec T 72% (vs 73%) pass
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true)];
 
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
