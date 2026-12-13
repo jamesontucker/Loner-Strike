@@ -183,8 +183,9 @@ mod tests {
         assert!(BOOKS.len() >= 18);
         assert!(PROVEN.iter().all(|(m, _, _)| BOOKS.iter().any(|(b, _)| b == m)));
         // a map with one proven side: the file has that side only, and it's a good file
-        let nuke = format::parse(&proven_text("de_nuke", PRO).unwrap()).unwrap().0;
-        assert!(format::problem(&nuke).is_none() && nuke.plans.iter().all(|p| p.side == "t") && nuke.books.iter().all(|b| b.side == "t"));
+        let d2 = format::parse(&level_text("de_dust2", PRO).unwrap()).unwrap().0;
+        let t_only = sides_only(&d2, true, false);
+        assert!(format::problem(&t_only).is_none() && t_only.plans.iter().all(|p| p.side == "t") && t_only.books.iter().all(|b| b.side == "t"));
         assert!(proven_text("de_dust", PRO).is_none());
         for (map, text) in BOOKS {
             let (t, _) = crate::tools::tactics::format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
