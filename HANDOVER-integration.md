@@ -544,6 +544,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   through the app's nav learning (br_port). No hotfix to the installed c10 unless the user hits it (the coordinator tells the user
   to avoid Analyze until c11).
 - Death Race: brain ls-deathrace-dr (+ its app side when it comes).
+- **BR drop fix: brfix-120 97956ea13** (off test-120 dfcbeaa6b): a dropping player landing in water up to the waist counts as landed, a
+  fall that takes too long is put down, zone damage reaches players still dropping, anyone still in the air when loot-up ends is
+  dropped. New native ls_drop_land: **rebuild gm_components and gm_battleroyale together**. New key BR_AUTO_DROPPED (English only).
+  Its agent: 16/16 games ended, 0 AMXX errors, 35/35 mode plugins compile, i18n + US English pass. Should merge clean with brport-120.
 - **ls_lab pass 2: lslab-120 2c8e2f405, a9db3fcfc** (79 stock props from the shared valve/ base + cstrike; precache 270/512; no extra
   downloads).
 - **br_port pass 2: brport-120 096f1fac0** (4 stock models with env_sprite; cycler_sprite tanked the frame rate). On the
