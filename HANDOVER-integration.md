@@ -583,6 +583,37 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   user's OK; small run 6 loner-orders-small-2 isn't on the mirror either). c11 testing: the staged copy
   F:\ls-orders\loner-orders-big-1-Q4_K_M.gguf, and check the app handles a model that isn't on the mirror yet gracefully (a clear
   not-available state, no failed download loop, the small model / no model still working).
+- **memfix-120 (off test-120 dfcbeaa6b, 6 commits, local; worktree ~/loner-strike-memfix; PC build tree S:\ls-agents\memfix
+  kept for you: repo + warm target):** 06d956e7a rcon one packet a command (challenge kept) + plugin-pack install rollback after
+  a kill (journal, recover()); 6c1b7c278 memory plugins (gm_people/gm_botchat: promises kept/broke from drop promises in Play,
+  forget one moment "moment|..." + #mdel, forget me/clear all also forget the numbers, memories.txt numbers field,
+  gm_memory_forget; botchat-memory.ini lines); 47beda90f the **What bots remember** page (Library > Yours, Go menu, Jump to;
+  links from Bots > AI & voice, Settings > Privacy (new part), Bot people friends, Career settings Locker room memory),
+  /api/botmemory forget/clear{server}/switch{server}, MCP policies; 7255e0f97 **Base Builder bases saved in Play reach hosted
+  servers** (savedbases.rs: Play's data/gamemodes/bases mirrored into each server's data/gamemodes/bases_play before each local
+  start / each Linux sync / at creation; gm_botbuild loads bases_play read-only, BBS_PLAY; "Bring my saved bases" on the server's
+  Rules > Base Builder tab, on by default; sqlite accounts never touched); 26f80afcf Linux rcon: lsrcon (service_sh) and
+  ls-control keep the challenge too, a restarted engine's "No challenge for your address." asks again (app side too),
+  **SERVICE_REV unit 14**, GMS_GM_TRAIL + GMS_GM_BOTVOICE_TALK in loner_en.txt (modeSettings.json regenerated); 321554ca1
+  (security review): a refusal is only the engine's whole message (exact match, never resent for output that has the words),
+  lsrcon binds 127.0.0.1 and connects to the game's port.
+  **Gates it passed:** cargo botmemory 5, savedbases 2, rcon 4 (+refusal test), remote, servers 42, saved 5, server 10,
+  pluginpack 20, mcp 73 (every_question_shows_what_its_route_acts_on), mcp_route_coverage; ls-control's own suite (PC);
+  gm_people/gm_botchat/gm_botbuild compile clean (PC amxxpc); tsc; Playwright botmemory/botfriends/bots-tabs/nav-hubs/
+  career-lockermem/small-screens (Mac; server-sections "old ways in" fails on Mac Chromium on dfcbeaa6b too); botchat-lint 0
+  errors/133 warnings; US English, i18n-check, i18n-rust --check, i18n-game-to-app --check pass. Bench (testbench_ubuntu, a
+  hardlinked copy of ~/bbase/srv, hlds_linux -nomaster +sv_lan 1 +ip 127.0.0.1, removed after): lsrcon 2 sends then 1, 150 in a
+  row all answered, restart -> 3 sends and the new challenge kept, stopped -> exit 2 with 1 send, the socket connected.
+  Already in before it (nothing to do): the update-staging free-space check (9f91c939f), creatures.ini tab/null check, graduated
+  tools' Beta wording (b436d2ac4).
+  **Merge conflicts to expect:** the end of gm_botchat.sma (the promise block sits after `#include <gm_botchat_locker>`);
+  mcp/routes.rs (ROUTES, SHOWN, CHANGES, AREAS lists); servers.rs (local_setup/remote_setup srv-settings copy, sync_files after
+  copy_navs, start_as before write_bots_line); store.ts SECTIONS / hubs.ts Library "yours" / main.rs Go menu / AppSettings.tsx
+  parts list and BY_ID; SERVICE_REV (other branches bumping it: take the highest + 1, and the unit asserts in remote.rs);
+  loner_en.txt (BBS_PLAY, GMS_GM_TRAIL, GMS_GM_BOTVOICE_TALK). **After merging, regenerate server.json:**
+  `python3 scripts/i18n-rust.py` (then `--check`), and `python3 scripts/i18n-game-to-app.py --check`.
+  English only for now: botmemory.json, rules.json playBases, BBS_PLAY. Needs a person: NEEDS-A-PERSON.md "What bots remember,
+  saved bases on servers, rcon (memfix-120)".
 
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
