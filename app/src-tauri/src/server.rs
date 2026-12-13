@@ -64,6 +64,8 @@ impl AppState {
             crate::gamesecrets::ready_game(&g.dir);
             // backups: this game's folder may be kept and written (safety.rs)
             crate::safety::use_game(g);
+            // a plugin pack change the app was closed in the middle of: put back (pluginpack.rs)
+            crate::pluginpack::recover_now(g);
         }
         *self.current.write().unwrap() = g;
     }

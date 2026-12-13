@@ -935,7 +935,9 @@ pub fn summary(g: &Game, s: &Stage) -> Result<Value, String> {
 // ---- changing the game ------------------------------------------------------------------
 
 /// Changes to the game's files that are all put back unless `done` is called: on an error, and
-/// on a panic.
+/// on a panic. And if the app is closed or killed part way: each change is noted in the undo
+/// folder's journal before it's made (JOURNAL), and `recover` puts back what a journal it finds
+/// says before the next change to packs (and when the game is opened).
 struct Txn {
     undo: PathBuf,
     /// (the file, its copy as it was; None: it wasn't there)
@@ -948,10 +950,106 @@ fn couldnt(p: &Path, e: std::io::Error) -> String {
     Msg::new("pluginpack.couldntWrite", "Couldn't change {{name}} in the game ({{reason}}). If the game or server is running, stop it and try again.").arg("name", p.file_name().unwrap_or_default().to_string_lossy()).arg("reason", e).en()
 }
 
+/// In an undo folder: what to put back if the change never finished (see Txn)
+const JOURNAL: &str = "journal.txt";
+
+/// A journal's text: `file<TAB>path<TAB>copy` (copy "-": it wasn't there) and `dir<TAB>path`,
+/// in the order they happened
+fn journal_text(old: &[(PathBuf, Option<PathBuf>)], dirs: &[PathBuf]) -> String {
+    let mut t = String::new();
+    for d in dirs {
+        t.push_str(&format!("dir\t{}\n", d.display()));
+    }
+    for (p, c) in old {
+        t.push_str(&format!("file\t{}\t{}\n", p.display(), c.as_ref().map(|c| c.display().to_string()).unwrap_or_else(|| "-".into())));
+    }
+    t
+}
+
+fn read_journal(t: &str) -> (Vec<(PathBuf, Option<PathBuf>)>, Vec<PathBuf>) {
+    let (mut old, mut dirs) = (vec![], vec![]);
+    for l in t.lines() {
+        let f: Vec<&str> = l.split('\t').collect();
+        match f.as_slice() {
+            ["dir", d] if !d.is_empty() => dirs.push(PathBuf::from(d)),
+            ["file", p, c] if !p.is_empty() => old.push((PathBuf::from(p), (*c != "-").then(|| PathBuf::from(c)))),
+            _ => {}
+        }
+    }
+    (old, dirs)
+}
+
+/// Puts back what a change left half done (newest first); true when all of it went back
+fn undo(old: &[(PathBuf, Option<PathBuf>)], dirs: &[PathBuf]) -> bool {
+    let mut whole = true;
+    for (p, copy) in old.iter().rev() {
+        let r = match copy {
+            Some(c) => std::fs::read(c).and_then(|b| crate::sys::write_atomic(p, &b)),
+            None => match std::fs::remove_file(p) {
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e),
+                _ => Ok(()),
+            },
+        };
+        if let Err(e) = r {
+            whole = false;
+            crate::diagnostics::log_error("plugin pack: undo", &format!("{}: {e}", p.display()));
+        }
+    }
+    for d in dirs.iter().rev() {
+        let _ = std::fs::remove_dir(d);
+    }
+    whole
+}
+
+/// A pack install or removal the app was closed (or killed) in the middle of: put back as it was
+/// before it began. How many were put back.
+pub fn recover(g: &Game) -> usize {
+    recover_in(&packs_dir(g))
+}
+
+/// recover, waiting for any pack change going on (opening a game)
+pub fn recover_now(g: &Game) -> usize {
+    let _one = crate::plugins::lock();
+    recover(g)
+}
+
+fn recover_in(dir: &Path) -> usize {
+    let Ok(rd) = std::fs::read_dir(dir) else { return 0 };
+    let mut n = 0;
+    for e in rd.flatten() {
+        let d = e.path();
+        if !e.file_name().to_string_lossy().starts_with("undo-") || !d.is_dir() {
+            continue;
+        }
+        let Ok(t) = std::fs::read_to_string(d.join(JOURNAL)) else {
+            // (nothing was changed yet, or it finished: only the folder's left)
+            let _ = std::fs::remove_dir_all(&d);
+            continue;
+        };
+        let (old, dirs) = read_journal(&t);
+        // (the copies it names are in this folder: one elsewhere is never read)
+        if old.iter().any(|(_, c)| c.as_ref().is_some_and(|c| c.parent() != Some(d.as_path()))) {
+            continue;
+        }
+        if undo(&old, &dirs) {
+            let _ = std::fs::remove_dir_all(&d);
+        }
+        crate::diagnostics::log_error("plugin pack", "a pack change the app was closed in the middle of was put back");
+        n += 1;
+    }
+    n
+}
+
 impl Txn {
     fn new(undo: PathBuf) -> Result<Txn, String> {
         std::fs::create_dir_all(&undo).map_err(|e| e.to_string())?;
         Ok(Txn { undo, old: vec![], dirs: vec![], done: false })
+    }
+
+    /// The journal as it is now, on disk before the change it notes is made
+    fn note(&self) -> Result<(), String> {
+        let p = self.undo.join(JOURNAL);
+        crate::sys::write_atomic(&p, journal_text(&self.old, &self.dirs).as_bytes()).map_err(|e| couldnt(&p, e))
     }
 
     /// Notes a file as it is now, before it's changed.
@@ -964,7 +1062,7 @@ impl Txn {
             None
         };
         self.old.push((p.to_path_buf(), copy));
-        Ok(())
+        self.note()
     }
 
     /// A new file: an error if one is there.
@@ -974,11 +1072,13 @@ impl Txn {
         for d in missing {
             std::fs::create_dir(&d).map_err(|e| couldnt(dest, e))?;
             self.dirs.push(d);
+            self.note()?;
         }
         let mut r = std::fs::File::open(src).map_err(|e| couldnt(dest, e))?;
         let mut w = std::fs::OpenOptions::new().write(true).create_new(true).open(dest).map_err(|e| couldnt(dest, e))?;
         // (ours from here on: removed if the rest fails)
         self.old.push((dest.to_path_buf(), None));
+        self.note()?;
         std::io::copy(&mut r, &mut w).map_err(|e| couldnt(dest, e))?;
         Ok(())
     }
@@ -996,6 +1096,8 @@ impl Txn {
 
     fn done(mut self) {
         self.done = true;
+        // (the journal first: once it's gone the change stands, whatever's left of the folder)
+        let _ = std::fs::remove_file(self.undo.join(JOURNAL));
         let _ = std::fs::remove_dir_all(&self.undo);
     }
 }
@@ -1005,24 +1107,9 @@ impl Drop for Txn {
         if self.done {
             return;
         }
-        let mut whole = true;
-        for (p, copy) in self.old.iter().rev() {
-            let r = match copy {
-                Some(c) => std::fs::read(c).and_then(|b| crate::sys::write_atomic(p, &b)),
-                None => match std::fs::remove_file(p) {
-                    Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e),
-                    _ => Ok(()),
-                },
-            };
-            if let Err(e) = r {
-                whole = false;
-                crate::diagnostics::log_error("plugin pack: undo", &format!("{}: {e}", p.display()));
-            }
-        }
-        for d in self.dirs.iter().rev() {
-            let _ = std::fs::remove_dir(d);
-        }
-        // (a file that couldn't be put back: its copy stays in the app's folder)
+        let whole = undo(&self.old, &self.dirs);
+        // (a file that couldn't be put back: its copy stays in the app's folder, with the
+        // journal, and recover tries again)
         if whole {
             let _ = std::fs::remove_dir_all(&self.undo);
         }
@@ -1090,6 +1177,7 @@ pub fn install(g: &Game, s: &Stage, chosen: &[String]) -> Result<Value, String> 
 
 fn install_with(g: &Game, s: &Stage, chosen: &[String], compile: Compile) -> Result<Value, String> {
     let _one = crate::plugins::lock();
+    recover(g);
     let mut look = Look::new(g, s)?;
     let mut picks: Vec<&Plug> = vec![];
     for c in chosen {
@@ -1205,6 +1293,7 @@ fn write_lists(g: &Game, txn: &mut Txn, packs: &[Pack], names: &[String]) -> Res
 /// Removes a pack. Answers the files that stayed (changed since, or a mode's now).
 pub fn remove(g: &Game, id: &str) -> Result<Vec<String>, String> {
     let _one = crate::plugins::lock();
+    recover(g);
     let mut packs = load_sure(&g.data)?;
     let at = packs.iter().position(|p| p.id == id).ok_or_else(|| Msg::new("pluginpack.gone", "That pack isn't there any more.").en())?;
     let pack = packs.remove(at);
