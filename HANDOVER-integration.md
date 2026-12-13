@@ -528,6 +528,20 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     yet" until c10 is in); rollback-c9.ps1 -DryRun still OK. F:\ls-dev\devexe-c10.cmd (inst-c10, same AI/orders env as c9).
 
 ## Queued for c11 (no c11 cut yet; post-c10 items, nothing merged)
+- **coach-120 (the coach for Play games, off test-120 dfcbeaa6b): 78c78e51e, 49b7dbe42, 0d22b7e9a, 42fe5729b.** Quick play gets a
+  Coach switch (off by default, Classic only); a Classic game started from Play is recorded by gm_simrec (+localinfo ls_coach, that start
+  only) and becomes a review in Play > Match reviews when the map ends: Career's coach engine in a Play voice (career/coach.rs Voice;
+  Career's words unchanged, tested), deaths/trades/grenades/buys per round, swing rounds, tips, Replay links. Recordings: newest 15
+  under 300 MB, reviews 40. **Merge notes:** gm_simrec.sma changed (rebuilds once in games and hidden servers; no traces in the
+  person's own game; new E lines gear/throw/plan/mapend, H 7th field) - replay.rs Hit.nade; recorder_in_game skips the install when
+  already built; career/recordings.rs to_trim/plain_name_of shared; career coach_nav; why.plansPicked/planOurs when no practice record;
+  "elim" as an end reason; Replay source labels "Career night"/"Match review"; WhyLost uses views/career/coachKit.tsx. New section
+  "reviews" (hubs, store, macOS Go menu), routes /api/coach..., MCP coach_reviews/coach_review/coach_set (delete asks), AREAS entry;
+  app_api::api_launch is pub(crate) for the test. **Gate:** cargo coach + MCP coverage pass; full suite 1959/5 failed, all
+  environment-only on the PC (no Python on PATH, CrossOver paths, Windows case) in untouched files; Playwright coach-reviews,
+  career, career-week, play-page, nav-hubs pass; local_coach_real (real Play path, server copy, stand-in) passes. Server CPU with
+  the recorder: no measurable cost on the bench. Screenshots ~/loner-strike-bench/coach-shots. Needs a person: one line in
+  NEEDS-A-PERSON.md.
 - **Base Builder (wrapped): bases-120 97de4d3bb^..d25f53f93, 36 commits** - new since c10's merge of 2ccebe96a: 732439b33 (a base's
   door goes in a walled opening, floor level across it), fd11d3898 (a hard door's way over looks for the floors before and behind it),
   d25f53f93 (that way over falls back on floors the plan found further out and in). Covers gm_botbuild.sma, gm_botbuild_bases.inc,
