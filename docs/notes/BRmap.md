@@ -762,3 +762,133 @@ stuck spots (20 s+ in 64 u, not under fire) by place (ship, cranes, water).
   in the water; the rest died in the water (fights).
 - **Bench harness note:** `bot_nav_analyze` with BR's one bot can be dropped (rounds restart every few seconds); my
   chain re-sends it until the progress line shows.
+
+## 2026-12-12 — br_port pass 2: "is it the same size as br_valley? does it make sense?"
+The user's questions after walking br_port. Before/after shots, the overviews and the contact sheets:
+~/loner-strike-bench/maps-pass2/br_port/ (REPORT.md there has the tables).
+
+**Size: measured, not nominal** (`maps-src/br_port/mapsize.py`, the same numbers for both maps from the compiled .bsp
+and .nav: a column every 64 over the play square for dry ground and water; nav area by layer; Dijkstra run times
+between named places at 250 u/s; loot within 768 of a place; PVS faces at 400 nav spots as a stand-in for r_speeds'
+wpoly before frustum culling). Both maps use the same 7168 square, but v1 was a quarter sea:
+
+| | br_port v1 | br_port pass 2 | br_valley |
+|---|---|---|---|
+| dry ground (M sq u) | 38.5 (79 %) | 43.3 (89 %) | 48.6 |
+| water share of the square | 25 % | 15.7 % | 5.4 % |
+| walkable on dry ground, all layers (M sq u) | 55.1 (86 %) | 62.6 (98 %) | 63.8 |
+| ... below / surface / high | 6.5 / 37.2 / 11.4 | 7.5 / 41.4 / 13.6 | 17.2 / 40.6 / 6.0 |
+| named places | 21 | 28 | 18 |
+| run to the nearest place, mean / worst (s) | 6.5 / 11.7 (signal box unreached) | 5.9 / 11.3 | 5.5 / 9.5 |
+| run between all places, mean / longest (s) | 17.7 / 38.5 | 20.0 / 43.1 | 18.5 / 37.5 |
+| crates / floor guns | 70 / 48 | 89 / 63 | 79 / 41 |
+| random dry spot to the nearest loot, median / p90 | 303 / 631 | 276 / 545 | 334 / 630 |
+| sightlines 1.5-3k / over 3k (sightlines.py) | 13.4 % / 4.4 % | 11.8 % / 3.0 % | 14.2 % / 4.3 % |
+| PVS faces at a nav spot, median / max (world faces) | 12 700 / 14 434 (15 833) | 15 102 / 17 280 (18 812) | 15 846 / 18 006 (20 057) |
+| nav areas | 4746 | 5705 | 8723 |
+
+So: v1 played about four fifths of br_valley's ground, its below layer under 40 % of br_valley's, and its places
+bunched in the south half (the north hillsides were empty grass). Pass 2 takes back sea for made ground (the fuel depot,
+the west mole and the harbor fort), adds places on the empty hillsides (cemetery with a crypt, villa, water tower) and
+two places below (the pump gallery, the crypt): walkable ground is now within 2 % of br_valley's, the places as far
+apart, the water a port's sixth instead of a quarter.
+
+**Logic: what didn't make sense, and what changed** (`build_map.py`, tagged "(pass 2)"):
+- The rail line ended at buffer stops in the town with no link to the port it serves: a freight spur now leaves the
+  south siding, runs down the bank onto the quay road and along the west warehouse to a buffer stop, a flat car being
+  loaded there (rails in the road, as real quays have them).
+- The crane rails ran under the container stacks (containers parked on the track the cranes travel): the rails now
+  stop where the cranes run, and the first container block stands 128 back from the quay's edge (the way onto the
+  mole).
+- Roof ladders went up street fronts (the market square's facades all had a ladder beside the door): fire ladders now
+  go on the back (opposite the front door) or a side without a door, near a corner.
+- The terraces were grass slopes between paved streets, and the first terrace's houses had their front doors 32 from
+  an 80 drop: the first terrace now stands on a stone retaining wall over the high street (a lane along its top with a
+  parapet, the houses pulled back 64 with their doors on the lane, the market steps up the middle, a ramp at each end);
+  the banks up to the second terrace and the church are paved.
+- The church and its bell tower were concrete-panel boxes: stone, with a pitched roof over the nave.
+- The sea caves' only "mouth" was under water (a way in for swimmers only, nobody else): gone; the pump gallery's
+  tunnel joins the caves instead.
+- The breakwater's mole ran down the fishing basin's side with nothing at its root; its arm now runs from the depot's
+  quay, the beacon on its tip.
+- The signal box's ground floor wasn't reached on v1's nav from the other places (mapsize.py: 20 unreached pairs, all
+  to it); on the new nav it is.
+- Kept as they were (good already): the ship and its interior, the container yard, the water exits, the cranes over
+  the ship.
+
+**Props** (the coordinator's ask): stock studio models every CS 1.6 and Condition Zero player has — `models/truck.mdl`,
+`models/forklift.mdl` (valve/), `models/pallet_with_bags.mdl`, `models/palmtree.mdl` — 4 models, 12 placed as
+`env_sprite`, each in an invisible solid NULL box (players and bullets). First as `cycler_sprite`: that entity takes the model's box as solid and every trace tests its hitboxes; 12 of them took a bench server (one bot) from 100 to 4 frames a second (same build without them: 91; v1: 101). Barrels, chairs and most vehicles are
+Condition Zero's own (czero/), not a CS 1.6 player's (doctor.rs `is_stock`), so none are used.
+
+**Squads book:** `maps-src/br_port/br_port.mode.lsp` ("Spread drops", 8 groups as br_valley's book). It ships once
+it's in the integration branch's `tools/tactics/modebooks.rs` (BOOKS, and the test's count 5 -> 6); this branch is
+older than the books.
+
+**Compile** (PC, SDHLT 1.3.1 x64, the compile routes' Final commands, -low -threads 8, below normal): no leak, no
+warnings; clipnodes 74.1 %, AllocBlock 79.7 % (51/64), worldleaves 64.3 %. Two earlier tries: sloped roofs with an edge
+at their own base (a face with no normal) and rail pieces overlapping at the spur's bends (ambiguous leaf in a
+func_illusionary): each now has a real thickness, the rails are triangles 3 short at both ends.
+**navgen --check:** all pass (5705 areas; 0 traps after the fixes it found: tank ladders' feet against the bund, a
+loading-arm post a drop-in could land on, the harbor fort keep's floor strip too narrow beside its stairs, a pocket by
+the villa's well, a ledge flight on the breakwater arm).
+- **Props and the server's frame rate:** the first build placed the props as `cycler_sprite`; a one-bot bench server on
+  it ran at **4 frames a second** (v1: 101). That entity takes its model's box as a solid one and every trace (bots,
+  plugins) tests its hitboxes. As `env_sprite` (not solid, no think; the NULL box is the collision) it runs at 97 (the
+  same build with no props: 91, the bench busy with other agents' servers). Swapped in the compiled .bsp with sdRIPENT
+  (entities only; the brushes are the same), and in `build_map.py`.
+- **ripent and the nav:** a nav stores its .bsp's file size, and the game calls it "from a different version of this
+  map" when the size changes (the bots then ignore it): after an entity-only ripent, patch the nav's header (bytes 8-11)
+  or rerun navgen.
+- **bot_nav_analyze with the c10h brain** (ls120c10h, `int120-c10b` on the bench): in three tries (Battle Royale and
+  Classic, the brain on and off) the analysis never started in 5-10 minutes of re-sent requests, the server otherwise
+  fine; the earlier c10 build started it within a minute of BR's next game. The nav's analysis (hiding spots, approach
+  areas) is standard nav data, so it ran on c10 and the map knowledge (.lsv) on c10h. For the brain's owner.
+- **The last fixes from the sims** (v3, compiled and checked again: no leak, no warnings, clipnodes 74.1 %, AllocBlock
+  79.7 %, worldleaves 64.7 %; nav 5701 areas, `navgen.py --check` all pass): the villa house stands against its garden's
+  north wall, 96 back from the south wall (a 32 slot there wedged two bots for 25-42 s); harbor steps at the canal's
+  mouth (the solo sim's longest swim, 165 s, and three 30-44 s waits at the ship's stern), on the fishing basin's east
+  side (74-82 s swims) and along the harbor fort's east face (a 148 s swimmer in its north-east corner). A flight along
+  the mole's north face was tried too and left a ledge flight unlinked (navgen's check), so it's out.
+
+**Real Battle Royale on the bench** (testbench_ubuntu, my server on 27396, `-nomaster +sv_lan 1` on 127.0.0.1; the c10
+cut's plugins compiled from test-120 dfcbeaa6b with the app's always-on set; the c10h brain (`ls120c10h`); started the
+way a player gets it: the server in Classic and the shipped mappresets.ini switching br_* to Battle Royale on load,
+squads as the Battle Royale Squads mode; 20 bots, 40 min a run; `maps-src/br_port/brsims.py` and `simcheck.py`):
+
+| | v1 solo | pass 2 solo | br_valley solo | v1 squads | pass 2 squads | br_valley squads |
+|---|---|---|---|---|---|---|
+| games complete | 7 | 8 | 5 | 8 | 7 | 1 (the 2nd never ended: 3 left after 31 min) |
+| fighting, mean / median | 278 / 200 s | 229 / 238 s | 399 / 373 s | 207 / 165 s | 251 / 259 s | 358 s |
+| first kill (median) | 4 s | 6 s | 7 s | 8 s | 16 s | 5 s |
+| armed at the fight start | 13.9 | 15.6 | 10.2 | 14.6 | 13.4 | 10.0 |
+| places with bots at the fight start | 21 of 21 | 28 of 28 | 18 of 18 | 21 of 21 | 27 of 28 | 16 of 18 |
+| out by the zone / world (falls, water; squads: bleeding out too) | 4 / 5 | 2 / 11 | 9 / 3 | 0 / 54 | 5 / 43 | 3 / 14 |
+| bot time below / on the ship / on the cranes | 7.9 / 8.0 / 2.3 % | 7.3 / 6.5 / 1.7 % | 6.1 % / - | 7.7 / 8.3 / 3.2 % | 4.7 / 1.7 / 1.8 % | 0.5 % / - |
+| drop-in deaths | 0 | 1 | - | 1 | 1 | - |
+| in the water: times, median, longest | 56, 9 s, 113 s | 139, 7 s, 165 s | - | 119, 3 s, 56 s | 109, 8 s, 82 s | - |
+| stuck 20 s+ not under fire (water / ship / cranes / elsewhere) | 1 / 3 / 2 / 27 | 4 / 5 / 1 / 37 | - | 0 / 3 / 2 / 77 | 3 / 0 / 4 / 82 | - |
+| server frame rate, median (stats every minute) | 95 | 94 | 92 | 92 | 94 | 92 |
+| AMXX run-time errors | 0 | 0 | 0 | 0 | 0 | 0 |
+
+(pass 2 = the v2 build with the squads book in maps/; most "stuck elsewhere" are campers on roofs, tank tops, the
+lighthouse gallery and the quarry hoist; the frame-rate dips to single figures in every run, br_valley's too, are
+game restarts and the bench's other servers.) What it says: bots spread over every place on the map (28 of 28), the
+new places get used (the depot, the mole, the villa and the water tower among the busiest landing spots), squads
+games run about a quarter longer than on v1, solo games about the same (v1's mean rides one 11-minute game; the
+medians: 200 -> 238 s). br_valley still runs longer: its bots arm slower (10 of 20 at the fight start against 14-16;
+br_port has more floor guns, 63 against 41).
+
+**Stand-in person** (`scripts/career-night-tests/standin.py` on the bench, joined as a real LAN player, never moving):
+the 16-player game was won by the stand-in, 0 kills, after 657 s. The recording shows him at (3199, -2815, 3061) from
+the drop-in's start to the end: an idle person stays in the drop-in high over the map's edge, where nobody can reach
+him and the zone never hurts him. That's gm_battleroyale's drop-in, not the map: for its owner.
+- **Ships** (plugins/game/): the v3 `br_port.bsp`, its nav analyzed in the game (c10 brain, 50 min on the busy bench:
+  hiding spots, approach areas, encounter spots), the map knowledge (`br_port.lsv`, c10h: 5701 areas, 1 352 007 pairs
+  in sight, 28 807 wallbang spots), the Radar maker's overview with radar_marks' arrows; the .res is unchanged.
+- **The final build's own sim** (v3 with its analyzed nav and knowledge, solo, 20 bots, 40 min): 10 games complete,
+  fighting mean 184 s / median 180 s (121-241 s), first kill 5 s, 13.3 armed at the fight start, bots at all 28 places
+  at the fight start, out by the zone 7 / world 10, drop-in deaths 2 (falls, games 1 and 10), bot time below 8.9 %;
+  in the water 127 times, median 6 s, longest 110 s (the solo v2 run: 7 s / 165 s); stuck 20 s+: water 5 (the longest,
+  75 s, beside the fishing basin's west steps), ship 1, cranes 2; frame rate median 94; AMXX errors 0. So solo games run
+  as long as v1's within the runs' spread (medians 180-238 s against 200 s); squads ran longer (259 s against 165 s).

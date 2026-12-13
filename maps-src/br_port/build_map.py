@@ -467,8 +467,18 @@ def ci(x):
 #   y -3584  the open sea (fog, a clip wall)
 
 
+# (pass 2) made ground: the fuel depot south of the headland (cells, inclusive), the west mole out of the container
+# yard and along the harbor's south side, the harbor fort at its end
+DEPOT_CELLS = set((i, j) for i in range(24, 29) for j in range(3, 13))
+MOLE_CELLS = set((2, j) for j in range(3, 8)) | set((i, 3) for i in range(3, 7))
+FORT_CELLS = set((i, j) for i in range(7, 10) for j in (2, 3, 4))
+MADE = DEPOT_CELLS | MOLE_CELLS | FORT_CELLS
+
+
 def sea_cell(i, j):
     """the water: the south sea, the east sea south of the headland, the fishing harbor's basin, the old dock canal"""
+    if (i, j) in MADE:
+        return False
     if j <= 7 or (i >= 24 and j <= 12) or (20 <= i <= 23 and 8 <= j <= 9) or (i == 14 and 8 <= j <= 11):
         return True
     return i == N - 1 and j <= 12
@@ -489,7 +499,15 @@ PADS = [
     ("church", -1024, 2560, 256, 3072, 240),            # the church square
     ("fort", -3328, 2304, -2304, 3328, 304),            # the fort ruins on the north-west hill
     ("quarry", 1536, 2560, 3072, 3328, 224),            # the quarry path on the north-east hill
+    # (pass 2) made ground in the sea and new places on the empty hillsides (z None: the hillside's own height there)
+    ("depot", 2304, -3072, 3584, -512, QUAY_Z),         # the fuel depot south of the headland
+    ("mole", -3328, -3072, -3072, -1792, QUAY_Z),       # the west mole, out of the container yard...
+    ("mole_s", -3072, -3072, -2048, -2816, QUAY_Z),     # ...and along the harbor's south side
+    ("seafort", -2048, -3328, -1280, -2560, QUAY_Z),    # the harbor fort at its end
+    ("cemetery", -2048, 2560, -1280, 3072, None),       # the cemetery west of the church square
+    ("villa", 2304, 1280, 3072, 1792, None),            # the villa and its olive garden on the north-east hill
 ]
+PORT_PADS = ("port_w", "port_e", "depot", "mole", "mole_s", "seafort")
 # raised flat with cliff sides, one ramp (x0, y0, x1, y1, z, ramp side): the lighthouse headland
 MESAS = [("headland", 2304, -512, 3584, 768, 256, "w")]
 # stepped streets: cells filled by a flight of steps between two terraces (i0, j0, i1, j1, the way up, low z, high z)
@@ -508,7 +526,11 @@ ROADS = [
     (128, COBBLE, [(-2400, 1250), (-2000, 1150), (-1500, 980)]),
     (160, DIRT, [(1700, 900), (1900, 1400), (2200, 1900), (2400, 2400), (2300, 2700)]),                                 # the cliff road to the quarry path
     (128, DIRT, [(-2200, 1900), (-2500, 2100), (-2700, 2300)]),                                                        # the fort path
+    (96, "OUT_GRAVEL", None),                                                                                           # (pass 2) the freight spur's bed
 ]
+# (pass 2) the freight spur: off the rail yard's south siding, down the bank onto the quay road, along the west warehouse
+SPUR_PTS = [(-2496, -160), (-2240, -230), (-2000, -380), (-1800, -540), (-1600, -640), (-1350, -660), (-1180, -660)]
+ROADS[-1] = (96, "OUT_GRAVEL", SPUR_PTS)
 
 # stair trenches down: (cells x0, y0, x1, y1 in cell units, the way the stairs go DOWN)
 TRENCHES = [
@@ -518,6 +540,7 @@ TRENCHES = [
     ("market", 10, 14, 11, 18, "n"),     # the market square's west side, down northwards to the sewer
     ("hill", 4, 21, 8, 22, "e"),         # the first terrace, down eastwards to the old reservoir
     ("lighthouse", 25, 13, 26, 17, "s"), # the headland, down southwards to the sea caves
+    ("depot", 25, 9, 26, 12, "s"),       # (pass 2) the fuel depot, down southwards to the pump gallery under the tanks
 ]
 # ladder hatches: (i, j): a 96 hole with a ladder, under a small structure
 HATCH_KIND = {(4, 15): "shed",          # the rail yard, into the culvert
@@ -525,7 +548,8 @@ HATCH_KIND = {(4, 15): "shed",          # the rail yard, into the culvert
               (14, 15): "kiosk",        # the market square, into the cistern
               (12, 21): "kiosk",        # the first terrace, into the old reservoir
               (27, 15): "shed",         # the headland, into the sea caves
-              (22, 14): "shed"}         # the slope under the headland, into the smugglers' tunnel
+              (22, 14): "shed",         # the slope under the headland, into the smugglers' tunnel
+              (8, 25): "chapel"}        # (pass 2) the cemetery chapel, into the crypt
 HATCHES = list(HATCH_KIND)
 
 # the level below (floor TUN_Z, ceiling SLAB_TOP): tunnels (name, x0, y0, x1, y1)
@@ -542,7 +566,8 @@ TUNNELS = [
     ("cistern_n", -448, 448, -256, 512),         # the cistern up to the sewer
     ("smuggle_n", 1088, -768, 1280, -64),        # the smugglers' tunnel: the east cellars north,
     ("smuggle_e", 1088, -256, 2624, -64),        # then east under the slope to the sea caves
-    ("cave_mouth", 2944, -512, 3136, -448),      # the sea caves' mouth, under the water (a swimmer comes in here)
+    ("gallery_n", 3136, -1280, 3328, -448),      # (pass 2) the pump gallery north under the headland's cliff to the sea caves
+    ("crypt_way", -1664, 1984, -1536, 2640),     # (pass 2) the crypt's passage south to the old reservoir
 ]
 # the customs vault's escape (as br_valley's vaults): a ladder up its west wall to a crawl 96 over the cistern's floor
 ESC_Z = TUN_Z + 96
@@ -554,7 +579,9 @@ PLACES = [
     ("cistern", -896, -128, 128, 448, "cistern", -384),              # the market's old cistern: columns, a water channel
     ("customs vault", 640, 128, 1024, 384, "vault", TUN_Z),          # under the customs house (tier 5), one grate way in
     ("old reservoir", -1664, 1280, -384, 1984, "cistern", TUN_Z),    # under the first terrace
-    ("sea caves", 2560, -448, 3328, 512, "cave", TUN_Z),             # under the lighthouse, open to the sea under water
+    ("sea caves", 2560, -448, 3328, 512, "cave", TUN_Z),             # under the lighthouse
+    ("pump gallery", 2560, -2048, 3328, -1280, "gallery", TUN_Z),    # (pass 2) under the fuel depot's tanks: pumps, pipes
+    ("crypt", -1920, 2624, -1408, 2944, "crypt", TUN_Z),             # (pass 2) under the cemetery chapel
 ]
 PSTYLE = {   # walls, floor, lamp color, lamp texture, sound
     "cave": (ROCK, MUD, "255 190 120", "~SPOTYELLOW", "ambience/drips.wav"),
@@ -566,10 +593,12 @@ PSTYLE = {   # walls, floor, lamp color, lamp texture, sound
     "vault": (CONC, CONC_F, "255 120 100", "~SPOTRED", "ambience/labdrone2.wav"),
     "grate": (CONC, "CSTRIKE_FE2GTNG", "255 120 100", "~SPOTRED", None),
     "sea": (QWALL, SAND, "150 200 255", "~SPOTBLUE", None),
+    "gallery": (CONC, CONC_F, "235 235 220", "~LIGHT3A", "ambience/labdrone2.wav"),
+    "crypt": ("-0csSandWall", "SandRoad", "255 190 120", "~SPOTYELLOW", "ambience/drips.wav"),
 }
 TUNNEL_STYLE = {"culvert": "culvert", "culvert_n": "culvert", "hill_e": "sewer", "sewer": "sewer", "vault_way": "grate",
                 "cellar_n": "cellar", "cellar_w": "cellar", "cellar_link": "cellar", "cellar_e": "cellar", "cistern_n": "cistern",
-                "smuggle_n": "smuggler", "smuggle_e": "smuggler", "cave_mouth": "cave"}
+                "smuggle_n": "smuggler", "smuggle_e": "smuggler", "gallery_n": "culvert", "crypt_way": "sewer"}
 
 
 def style_at(x, y):
@@ -634,6 +663,11 @@ def fix_rect(x0, y0, x1, y1, z):
             FIX[i][j] = True
 
 
+# (pass 2) a pad on the open hillside sits at the hillside's mean height there
+PADS = [(n_, x0, y0, x1, y1, z if z is not None else
+         int(round(sum(H[i][j] for i in range(ci(x0), ci(x1) + 1) for j in range(ci(y0), ci(y1) + 1)) /
+                   ((ci(x1) - ci(x0) + 1) * (ci(y1) - ci(y0) + 1)) / 8.0)) * 8) for (n_, x0, y0, x1, y1, z) in PADS]
+PAD_Z = {n_: z for (n_, _a, _b, _c, _d, z) in PADS}
 for name, x0, y0, x1, y1, z in PADS:
     fix_rect(x0, y0, x1, y1, z)
 for name, i0, j0, i1, j1, d in TRENCHES:
@@ -646,6 +680,12 @@ for (_n, i0, j0, i1, j1, _d, zl, zh) in STEPS:       # (the steps' cells: their 
 for (i, j) in HATCHES:
     _fixed = [H[i + a][j + b] for a in (0, 1) for b in (0, 1) if FIX[i + a][j + b]]
     fix_rect(cx(i), cx(j), cx(i + 1), cx(j + 1), max(_fixed) if _fixed else round(sum(H[i + a][j + b] for a in (0, 1) for b in (0, 1)) / 32) * 8)
+# (pass 2) the first terrace stands on a retaining wall over the high street: the street (row 19) is level with the lower
+# town (48), the terrace's front row of cells (row 20) a raised flat at 128 with a stone face (as the headland), the
+# market steps the way up in the middle and a ramp at either end (the wall's corner vertices left low)
+TERRACE_CELLS = {(i, 20): 128 for i in range(8, 17)}
+for i in range(8, 18):
+    H[i][20], FIX[i][20] = 48, True
 
 
 def _crest_kick(i, j):
@@ -737,6 +777,9 @@ for name, x0, y0, x1, y1, z, side in MESAS:
         for j in range(ci(y0), ci(y1)):
             KIND[(i, j)] = "mesa:%d" % z
             MESA_Z[(i, j)] = z
+for c, z in TERRACE_CELLS.items():
+    KIND[c] = "mesa:%d" % z
+    MESA_Z[c] = z
 TRENCH_CELLS = {}
 for name, i0, j0, i1, j1, d in TRENCHES:
     for i in range(i0, i1):
@@ -782,6 +825,10 @@ def pad_at(x, y):
 def cell_tex(i, j, slope):
     if min(i, j, N - 1 - i, N - 1 - j) == 0:
         return RING
+    if j == 19 and 8 <= i <= 17:          # (pass 2) the high street under the terrace wall
+        return COBBLE
+    if (j == 22 and 9 <= i <= 16) or (j == 24 and 11 <= i <= 15):     # the paved banks up to the second terrace and the church
+        return PAVE
     if slope > 0.66:
         return ROCK2
     if slope > 0.56:
@@ -789,7 +836,8 @@ def cell_tex(i, j, slope):
     p = pad_at(cx(i) + 1, cx(j) + 1)
     if p:
         return {"port_w": QUAY, "port_e": QUAY, "rail": "OUT_GRAVEL", "lower": COBBLE, "hill1": COBBLE, "hill2": COBBLE,
-                "church": COBBLE, "fort": GRASS2, "quarry": "OUT_GRAVEL"}[p]
+                "church": COBBLE, "fort": GRASS2, "quarry": "OUT_GRAVEL", "depot": QUAY, "mole": QUAY, "mole_s": QUAY,
+                "seafort": PAVE, "cemetery": GRASS2, "villa": "OUT_GRAVEL"}[p]
     return GRASS2 if slope > 0.3 else GRASS
 
 
@@ -820,7 +868,7 @@ group("terrain")
 
 def cell_side(i, j):
     """the texture of a cell's sides: quay walls by the water and on the port, rock elsewhere"""
-    if pad_at(cx(i) + 1, cx(j) + 1) in ("port_w", "port_e") or any((i + a, j + b) in SEA for (a, b) in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+    if pad_at(cx(i) + 1, cx(j) + 1) in PORT_PADS or any((i + a, j + b) in SEA for (a, b) in ((1, 0), (-1, 0), (0, 1), (0, -1))):
         return QWALL
     return ROCK
 
@@ -850,7 +898,10 @@ for i in range(N):
 # the headland's top
 for (i, j), k in list(KIND.items()):
     if k.startswith("mesa:"):
-        flat[(i, j)] = (int(k[5:]), GRASS2, zone_style(cx(i) + 128, cx(j) + 128) == "cave", ROCK)
+        if (i, j) in TERRACE_CELLS:      # (the terrace: paved, a stone retaining wall)
+            flat[(i, j)] = (int(k[5:]), COBBLE, False, "-0csSandWall")
+        else:
+            flat[(i, j)] = (int(k[5:]), GRASS2, zone_style(cx(i) + 128, cx(j) + 128) == "cave", ROCK)
 
 
 def merge_cells(cells):
@@ -1296,7 +1347,8 @@ def hatch_house(kind, x0, y0, z, hx0, hy0, hx1, hy1):
             NC(box(hx0 - 16, yy, z + 240, hx1 + 16, yy + 16, z + 256, "OUT_WD"))
         NC(box((hx0 + hx1) / 2 - 4, hy0 - 16, z + 200, (hx0 + hx1) / 2 + 4, hy1 + 16, z + 248, "CSTRIKE_ME4METL"))   # the wheel
         return
-    tex, roof = {"kiosk": ("OUT_WALL3A", "OUT_ROOF2B"), "pump": (CONC, "OUT_ROOF3B"), "shed": ("CSTRIKE_ME2RSTW", "CSTRIKE_ME4METL")}[kind]
+    tex, roof = {"kiosk": ("OUT_WALL3A", "OUT_ROOF2B"), "pump": (CONC, "OUT_ROOF3B"), "shed": ("CSTRIKE_ME2RSTW", "CSTRIKE_ME4METL"),
+                 "chapel": ("-0csSandWall", "OUT_ROOF2B")}[kind]
     # walls tight round the hole on three sides, the north wall 56 past the hole with a door: you climb out,
     # step north and leave by the door
     ht = 128 if kind != "pump" else 160
@@ -1308,6 +1360,14 @@ def hatch_house(kind, x0, y0, z, hx0, hy0, hx1, hy1):
     W(box(mid - 40, hy1 + 56, z + 112, mid + 40, hy1 + 72, z + ht, tex))
     W(box(hx0 - 16, hy0 - 16, z + ht, hx1 + 16, hy1 + 72, z + ht + 16, tex, top=roof))
     point("light", mid, hy1 + 28, z + ht - 24, _light="255 220 170 70")
+    if kind == "chapel":        # (pass 2) the cemetery chapel: a pitched roof, a little bell gable over the door
+        D(prism([(hx0 - 24, hy0 - 24, z + ht + 24), (hx1 + 24, hy0 - 24, z + ht + 24), (hx1 + 24, (hy0 + hy1 + 72) / 2, z + ht + 96),
+                 (hx0 - 24, (hy0 + hy1 + 72) / 2, z + ht + 96)], z + ht + 16, roof, tex))
+        D(prism([(hx0 - 24, (hy0 + hy1 + 72) / 2, z + ht + 96), (hx1 + 24, (hy0 + hy1 + 72) / 2, z + ht + 96), (hx1 + 24, hy1 + 96, z + ht + 24),
+                 (hx0 - 24, hy1 + 96, z + ht + 24)], z + ht + 16, roof, tex))
+        D(box(mid - 24, hy1 + 56, z + ht, mid + 24, hy1 + 72, z + ht + 128, tex, top="SandTrim"))
+        D(box(mid - 4, hy1 + 60, z + ht + 128, mid + 4, hy1 + 68, z + ht + 176, "SandTrim"))
+        D(box(mid - 16, hy1 + 60, z + ht + 148, mid + 16, hy1 + 68, z + ht + 156, "SandTrim"))
     if kind == "pump":          # a pipe out of the pump house into the ground: it's for something
         D(box(hx1 + 16, (hy0 + hy1) / 2 - 12, z + 24, hx1 + 112, (hy0 + hy1) / 2 + 12, z + 48, "CSTRIKE_ME4METL"))
         D(box(hx1 + 96, (hy0 + hy1) / 2 - 12, z - 32, hx1 + 112, (hy0 + hy1) / 2 + 12, z + 24, "CSTRIKE_ME4METL"))
@@ -1666,7 +1726,7 @@ for (i, j) in sorted(SEA):
         nb = (i + di, j + dj)
         if nb in SEA or KIND.get(nb, "").startswith("mesa") or not (1 <= nb[0] <= N - 2 and 1 <= nb[1] <= N - 2):
             continue
-        if KIND.get(nb) in ("cut", "steps") or pad_at(cx(nb[0]) + 1, cx(nb[1]) + 1) not in ("port_w", "port_e"):
+        if KIND.get(nb) in ("cut", "steps") or pad_at(cx(nb[0]) + 1, cx(nb[1]) + 1) not in PORT_PADS:
             continue
         if face == "s":
             QEDGES.append((cx(i), cx(j + 1), cx(i + 1), cx(j + 1), face))
@@ -1754,7 +1814,7 @@ for (cn, cxx) in CRANES:
     BLOCKED.append((cxx - 240, CRANE_LEGS_Y[0] - 48, sx0 + 216, CRANE_LEGS_Y[1] + 48))
 RAIL_STRIPS = []
 for ly in CRANE_LEGS_Y:          # the crane rails along the apron (flush strips, nothing to trip on; one entity a 768 piece)
-    for (a, b) in ((-3392, -1600), (-1536, -296), (40, 1216)):
+    for (a, b) in ((-2720, -1600), (-1536, -296), (40, 1216)):      # (pass 2: where the cranes run, not under the containers)
         for k in range(int(math.ceil((b - a) / 768.0))):
             p0, p1 = a + k * 768, min(b, a + (k + 1) * 768)
             rail = Ent("func_illusionary")
@@ -1901,31 +1961,26 @@ building(1856, -768, 2176, -576, 0, floors=1, tex="CSTRIKE_ME2RSTW", doors=[("w"
 LOOT.append((2000, -680, 8, 2, "default"))
 WEAP.append((1700, -700, 8, "smgs", 2))
 
-# --- the breakwater: a mole down the basin's east side and an arm west at its end, a beacon on the arm's tip
+# --- the breakwater (pass 2): an arm west from the fuel depot's quay, a beacon on its tip (the old mole down the basin's
+# east side is the depot's quay now)
 group("breakwater")
-MOLE = (2176, -2944, 2304, -1280)
-ARM = (1408, -2944, 2176, -2816)
-D(box(MOLE[0], MOLE[1], SEA_Z, MOLE[2], MOLE[3], 0, CONC, top=PAVE, scale=2))
+ARM = (1408, -2944, 2304, -2816)
 D(box(ARM[0], ARM[1], SEA_Z, ARM[2], ARM[3], 0, CONC, top=PAVE, scale=2))
 # (a parapet on the sea side, gaps where the ladders come up)
-wall(MOLE[2] - 32, MOLE[1], MOLE[2], MOLE[3] - 64, 0, 48, CONC, [(y_, 96, 0, 48) for y_ in (-1800, -2300, -2800)], "y")
-wall(ARM[0] + 128, ARM[1], ARM[2], ARM[1] + 32, 0, 48, CONC, [(x_, 96, 0, 48) for x_ in (1600, 1950)], "x")
+wall(ARM[0] + 128, ARM[1], ARM[2] - 64, ARM[1] + 32, 0, 48, CONC, [(x_, 96, 0, 48) for x_ in (1600, 1950)], "x")
 P(box(ARM[0], ARM[1], 0, ARM[0] + 96, ARM[3], 160, "OUT_WALL6", top=CONC))
 D(frustum([(ARM[0], ARM[1]), (ARM[0] + 96, ARM[1]), (ARM[0] + 96, ARM[3]), (ARM[0], ARM[3])], 160, 288, 0.0, "OUT_WALL6"))      # (a pointed cap)
 lampb = Ent("func_illusionary")
 lampb.brushes.append(box(ARM[0] + 96, ARM[1] + 48, 120, ARM[0] + 104, ARM[1] + 80, 152, "~SPOTRED"))
 ents.append(lampb)
 point("light", ARM[0] + 140, ARM[1] + 64, 136, _light="255 80 60 120")
-connector("walkway", "breakwater", ((MOLE[0] + MOLE[2]) / 2, MOLE[3] + 18, 0), (0, 1), ((MOLE[0] + MOLE[2]) / 2, -2700, 0), (0, -1))
-LATER_LADDERS += [(MOLE[0], y_, "w", "mole ladder w %d" % y_, 0) for y_ in (-1600, -2100, -2600)] + \
-                 [(MOLE[2], y_, "e", "mole ladder e %d" % y_, 0) for y_ in (-1312, -1800, -2300, -2800)] + \
-                 [(x_, ARM[3], "n", "arm ladder n %d" % x_, 0) for x_ in (1650, 2050)] + \
+connector("walkway", "breakwater", (ARM[2] + 18, (ARM[1] + ARM[3]) / 2, 0), (1, 0), (ARM[0] + 200, (ARM[1] + ARM[3]) / 2, 0), (-1, 0))
+LATER_LADDERS += [(x_, ARM[3], "n", "arm ladder n %d" % x_, 0) for x_ in (1650, 2050)] + \
                  [(x_, ARM[1], "s", "arm ladder s %d" % x_, 0) for x_ in (1600, 1950)] + \
                  [(-256, -848, "e", "canal ladder w", 0), (0, -848, "w", "canal ladder e", 0)]
 LOOT.append((ARM[0] + 200, (ARM[1] + ARM[3]) / 2, 8, 2, "default"))
-WEAP.append((MOLE[0] + 64, -2400, 8, "snipers", 2))
-point("ambient_generic", 2240, -2900, 64, message="ambience/rd_waves.wav", health=5, spawnflags=4, pitch=100)
-BLOCKED.append((MOLE[0] - 64, MOLE[1] - 64, MOLE[2] + 64, MOLE[3]))
+WEAP.append((2120, -2880, 8, "snipers", 2))
+point("ambient_generic", 2000, -2900, 64, message="ambience/rd_waves.wav", health=5, spawnflags=4, pitch=100)
 BLOCKED.append((ARM[0] - 64, ARM[1] - 64, ARM[2], ARM[3] + 64))
 
 
@@ -1936,7 +1991,7 @@ def house(x0, y0, x1, y1, z, **kw):
         kw["stairs_east"] = True
     top = building(x0, y0, x1, y1, z, **kw)
     if kw.get("roof_access"):
-        ROOF_PTS.append(((x0 + x1) / 2, (y0 + y1) / 2, top))
+        ROOF_PTS.append(((x0 + x1) / 2, (y0 + y1) / 2, top, tuple(doors_)))
     return top
 
 
@@ -1966,7 +2021,7 @@ WEAP.append((-1380, -900, 328, "rifles", 3))
 # stands higher than the one before it (from the ground or the lower one's top); the tops are a walk you drop off
 group("poi:containers")
 CLEN = 288                 # (24-foot boxes: two to a row between the culvert's trench and the quay's west end)
-CBLOCKS = [(-3456, -1728, 2, [(2, 3), (1, 2)]),
+CBLOCKS = [(-3456, -1664, 2, [(2, 3), (1, 2)]),        # (pass 2: 128 back from the quay's edge, the way onto the west mole)
            (-3456, -1088, 2, [(2, 3), (1, 3)]),
            (-2496, -1120, 2, [(2, 3), (3, 2)])]
 cont_k = 0
@@ -1997,11 +2052,11 @@ for (bx0_, by0_, nrows, rows) in CBLOCKS:
             if c > 0 and hgt > heights[c - 1]:
                 ladder(x + 120, y - 4, x + 168, y, 0, 96 * hgt + 24, "s", top_z=96 * hgt, name="container s %d,%d" % (x, y))
     LOOT.append((bx0_ + CLEN + 100, by0_ + 48, 96 * max(rows[0]) + 8, 3, "default"))
-WEAP.append((-3456 + CLEN + 240, -1728 + 48, 296, "pistols", 2))
+WEAP.append((-3456 + CLEN + 240, -1664 + 48, 296, "pistols", 2))
 WEAP += [(-3000, -1300, 8, "smgs", 2), (-2240, -1000, 8, "pistols", 1)]
 # loose crates on the port's open concrete (tier 1-2: the port is where many land)
 LOOT += [(-3200, -1600, 8, 1, "default"), (-2000, -1500, 8, 2, "default"), (-600, -1450, 8, 1, "default"), (400, -1600, 8, 2, "default"),
-         (1200, -1450, 8, 1, "default"), (2240, -2000, 8, 1, "default"), (-1300, -680, 8, 1, "default"), (900, -640, 8, 2, "default")]
+         (1200, -1450, 8, 1, "default"), (2400, -2000, 8, 1, "default"), (-1300, -560, 8, 1, "default"), (900, -640, 8, 2, "default")]
 point("ambient_generic", -2900, -1500, 64, message="ambience/rd_waves.wav", health=3, spawnflags=4, pitch=100)
 
 # --- the rail yard (z 48): three sidings ending at buffer stops, wagons (box cars with a roof ladder, flat cars with
@@ -2072,10 +2127,15 @@ point("ambient_generic", -448, 192, Z + 64, message="ambience/waterfall1.wav", h
 # --- the hill town: the first terrace (z 192), the second (272), the church square (336) with the bell tower
 group("poi:hill")
 Z = 128
-house(-1664, 1312, -1216, 1760, Z, floors=2, tex="-0csSandWall", doors=[("s", 0), ("e", -64)], roof_access=True)
-house(-1088, 1312, -768, 1696, Z, floors=2, tex="SandCCrete", doors=[("s", 0)], roof_access=True)
-house(-448, 1312, 0, 1760, Z, floors=3, tex="csSandWall2", doors=[("s", 0), ("w", 64)], roof_access=True)
-house(128, 1312, 448, 1696, Z, floors=2, tex="OUT_WALL5A", doors=[("s", 0), ("w", 0)], roof_access=True)
+# (pass 2) the houses stand back from the terrace's edge: a lane along the top of the retaining wall, their doors on it,
+# a parapet at the edge (open at the market steps)
+house(-1664, 1376, -1216, 1760, Z, floors=2, tex="-0csSandWall", doors=[("s", 0), ("e", -64)], roof_access=True)
+house(-1088, 1376, -768, 1760, Z, floors=2, tex="SandCCrete", doors=[("s", 0)], roof_access=True)
+house(-448, 1376, 0, 1760, Z, floors=3, tex="csSandWall2", doors=[("s", 0), ("w", 64)], roof_access=True)
+house(128, 1376, 448, 1760, Z, floors=2, tex="OUT_WALL5A", doors=[("s", 0), ("w", 0)], roof_access=True)
+for (a, b) in ((-1760, -784), (-496, 496)):
+    D(box(a, 1280, Z, b, 1296, Z + 40, "-0csSandWall", top="SandTrim"))
+point("light", -640, 1240, 240, _light="255 214 170 140")
 building(-2688, 1312, -2304, 1504, Z, floors=1, tex="SandCCrete", doors=[("e", 0)])
 LOOT += [(-1440, 1500, Z + 8, 2, "default"), (-920, 1500, Z + 168, 3, "default"), (-224, 1500, Z + 328, 3, "default"),
          (280, 1500, Z + 8, 1, "default"), (-2500, 1400, Z + 8, 1, "default")]
@@ -2090,30 +2150,35 @@ WEAP += [(32, 2176, Z + 8, "pistols", 1)]
 # the church: the nave, the bell tower west of it (a switchback stair inside up to the belfry at 448 over the square,
 # a ladder down its north face: two ways down), the bell
 Z = 240
-building(-640, 2624, 0, 2944, Z, floors=1, fh=176, tex="OUT_WALL6", doors=[("s", 0), ("e", 0)], roof="OUT_ROOF2B")
+CHURCH_TEX = "-0csSandWall"       # (pass 2: the church and its tower in stone; they were concrete panels)
+building(-640, 2624, 0, 2944, Z, floors=1, fh=176, tex=CHURCH_TEX, doors=[("s", 0), ("e", 0)], roof="OUT_ROOF2B")
+# (pass 2) a pitched roof over the nave (a church, not a concrete box), the ridge east-west
+_rz = Z + 176
+D(prism([(-656, 2608, _rz + 8), (16, 2608, _rz + 8), (16, 2784, _rz + 120), (-656, 2784, _rz + 120)], _rz, "OUT_ROOF2B", CHURCH_TEX))
+D(prism([(-656, 2784, _rz + 120), (16, 2784, _rz + 120), (16, 2960, _rz + 8), (-656, 2960, _rz + 8)], _rz, "OUT_ROOF2B", CHURCH_TEX))
 LOOT.append((-320, 2800, Z + 8, 2, "default"))
 group("high:belltower")
 TW = (-960, 2592, -672, 3008)
 BZ = Z + 448
 tw_ = 24
-wall(TW[0], TW[1], TW[2], TW[1] + tw_, Z, BZ, "OUT_WALL6", [(-816, 112, Z, Z + 128)], "x")
-wall(TW[0], TW[3] - tw_, TW[2], TW[3], Z, BZ, "OUT_WALL6", [(-816, 48, Z + 200, Z + 280)], "x")
-wall(TW[0], TW[1] + tw_, TW[0] + tw_, TW[3] - tw_, Z, BZ, "OUT_WALL6", [(2800, 48, Z + 220, Z + 300)], "y")
-wall(TW[2] - tw_, TW[1] + tw_, TW[2], TW[3] - tw_, Z, BZ, "OUT_WALL6", [(2800, 48, Z + 220, Z + 300)], "y")
+wall(TW[0], TW[1], TW[2], TW[1] + tw_, Z, BZ, CHURCH_TEX, [(-816, 112, Z, Z + 128)], "x")
+wall(TW[0], TW[3] - tw_, TW[2], TW[3], Z, BZ, CHURCH_TEX, [(-816, 48, Z + 200, Z + 280)], "x")
+wall(TW[0], TW[1] + tw_, TW[0] + tw_, TW[3] - tw_, Z, BZ, CHURCH_TEX, [(2800, 48, Z + 220, Z + 300)], "y")
+wall(TW[2] - tw_, TW[1] + tw_, TW[2], TW[3] - tw_, Z, BZ, CHURCH_TEX, [(2800, 48, Z + 220, Z + 300)], "y")
 sx0, sy0 = TW[0] + tw_, TW[1] + tw_
 land = stair_scaffold(sx0, sy0, Z, BZ, 4, step=20, name="bell tower stairs")
 Lr = int(round(448 / 4 / 16)) * 20
 plate(TW[0], TW[1], TW[2], TW[3], BZ - 16, BZ, [(sx0 + 96, sy0 + 96, sx0 + 192, sy0 + 96 + Lr + 48), (sx0, sy0, sx0 + 192, sy0 + 96)],
-      "OUT_WALL6", top=COBBLE, put=D)
+      CHURCH_TEX, top=COBBLE, put=D)
 for (px, py) in ((TW[0], TW[1]), (TW[2] - 32, TW[1]), (TW[0], TW[3] - 32), (TW[2] - 32, TW[3] - 32)):
-    D(box(px, py, BZ, px + 32, py + 32, BZ + 144, "OUT_WALL6"))
-D(box(TW[0] - 16, TW[1] - 16, BZ + 144, TW[2] + 16, TW[3] + 16, BZ + 160, "OUT_WALL6", top="OUT_ROOF2B"))
+    D(box(px, py, BZ, px + 32, py + 32, BZ + 144, CHURCH_TEX))
+D(box(TW[0] - 16, TW[1] - 16, BZ + 144, TW[2] + 16, TW[3] + 16, BZ + 160, CHURCH_TEX, top="OUT_ROOF2B"))
 D(frustum([(TW[0] - 16, TW[1] - 16), (TW[2] + 16, TW[1] - 16), (TW[2] + 16, TW[3] + 16), (TW[0] - 16, TW[3] + 16)], BZ + 160, BZ + 420, 0.0, "OUT_ROOF2B"))
 for (a, b, c, d, along) in ((TW[0] + 32, TW[1], TW[2] - 32, TW[1] + 8, "x"), (TW[0], TW[1] + 32, TW[0] + 8, TW[3] - 32, "y"),
                             (TW[2] - 8, TW[1] + 32, TW[2], TW[3] - 32, "y")):
-    D(box(a, b, BZ, c, d, BZ + HR, "OUT_WALL6"))
-D(box(TW[0] + 32, TW[3] - 8, BZ, -840, TW[3], BZ + HR, "OUT_WALL6"))         # (the north parapet, a gap at the ladder)
-D(box(-792, TW[3] - 8, BZ, TW[2] - 32, TW[3], BZ + HR, "OUT_WALL6"))
+    D(box(a, b, BZ, c, d, BZ + HR, CHURCH_TEX))
+D(box(TW[0] + 32, TW[3] - 8, BZ, -840, TW[3], BZ + HR, CHURCH_TEX))         # (the north parapet, a gap at the ladder)
+D(box(-792, TW[3] - 8, BZ, TW[2] - 32, TW[3], BZ + HR, CHURCH_TEX))
 ladder(-840, TW[3], -792, TW[3] + 4, Z, BZ + 24, "n", top_z=BZ, name="bell tower ladder")
 bell = Ent("func_illusionary")
 bell.brushes.append(frustum([(px, py) for (px, py) in regular(-816, 2880, 40, 8, math.pi / 8)], BZ + 64, BZ + 136, 0.45, "CSTRIKE_ME2DRST"))
@@ -2222,6 +2287,269 @@ LOOT += [(2700, 720, Z + 8, 2, "default"), (3200, -300, Z + 8, 1, "default")]
 WEAP += [(2600, -200, Z + 8, "smgs", 2), (2420, 300, Z + 8, "pistols", 1)]
 point("ambient_generic", 3300, -400, 64, message="ambience/rd_waves.wav", health=6, spawnflags=4, pitch=100)
 point("ambient_generic", 2900, 300, 500, message="ambience/wind1.wav", health=3, spawnflags=4, pitch=100)
+
+
+# =====================================================================================================================
+# (pass 2) new ground and places: the fuel depot on made ground south of the headland, the west mole and the harbor
+# fort, the cemetery over its crypt, the villa, the town's water tower; the freight spur from the rail yard down to
+# the quay; props from the stock game (models every CS 1.6 and Condition Zero player has: cstrike/ and valve/) as env_sprite, each
+# with an invisible solid box round it (NULL: blocks players and bullets, drawn as nothing)
+STONE = "-0csSandWall"
+EXTRA_TREES = []     # (x, y, z): cypresses and olives planted with the hillside trees (tree() comes later)
+PROPS_N = 0
+
+
+def prop(model, x, y, gz, yaw, size, lift=0.0):
+    """a stock studio model standing on the ground at gz (its origin `lift` over its feet), turned by yaw (0/90/180/270),
+    and its solid box: size = (dx0, dy0, dx1, dy1, height) in the model's own axes"""
+    global PROPS_N
+    dx0, dy0, dx1, dy1, h = size
+    for _ in range(int(yaw) // 90 % 4):
+        dx0, dy0, dx1, dy1 = -dy1, dx0, -dy0, dx1
+    b = box(x + dx0, y + dy0, gz, x + dx1, y + dy1, gz + h, "NULL")
+    if clashes(b):
+        print("  prop %s at %d,%d: no room (%s)" % (model, x, y, [o.group for o in clashes(b)][:3]))
+        return False
+    D(b)
+    BLOCKED.append((x + dx0 - 24, y + dy0 - 24, x + dx1 + 24, y + dy1 + 24))
+    # (env_sprite: not solid, no think. A cycler_sprite takes the model's box as a solid one that every trace tests against
+    # its hitboxes: 12 of them took a bench server from 100 frames a second to 4)
+    point("env_sprite", x, y, gz + lift, model=model, angles="0 %d 0" % yaw, framerate=0, spawnflags=1, renderamt=255, scale=1)
+    PROPS_N += 1
+    return True
+
+
+TRUCK = ("models/truck.mdl", (-162, -56, 177, 56, 110), 63)
+FORKLIFT = ("models/forklift.mdl", (-44, -30, 143, 30, 113), 0)
+PALLET = ("models/pallet_with_bags.mdl", (-27, -28, 22, 27, 30), 0)
+PALM = ("models/palmtree.mdl", (-12, -12, 12, 12, 176), 256)
+
+
+def rail_ring(cx_, cy_, r, z, n, skip, turn):
+    """railings (HR high) round the top of an n-sided drum, the edges whose middles face the angles in `skip` left open"""
+    pts = regular(cx_, cy_, r, n, turn)
+    for k in range(n):
+        a, b_ = pts[k], pts[(k + 1) % n]
+        mid = math.degrees(math.atan2((a[1] + b_[1]) / 2 - cy_, (a[0] + b_[0]) / 2 - cx_)) % 360
+        if any(min(abs(mid - s_), 360 - abs(mid - s_)) < 10 for s_ in skip):
+            continue
+        ia = (cx_ + (a[0] - cx_) * (r - 8) / r, cy_ + (a[1] - cy_) * (r - 8) / r)
+        ib = (cx_ + (b_[0] - cx_) * (r - 8) / r, cy_ + (b_[1] - cy_) * (r - 8) / r)
+        quad = hull([a, b_, ib, ia])
+        D(prism([(px, py, z + HR) for (px, py) in quad], z, RAIL, RAIL))
+
+
+# --- the fuel depot (z 0): four tanks inside a bund (a spill wall, gaps to walk through), joined in pairs by catwalks
+# at their tops (a ladder up the outer side of each: tier 3-4, a sniper rifle, two high drop spots), the depot office
+# (two floors, a roof), the pump house and the tanker jetty out into the sea; a stair up the headland's cliff; the
+# stair trench down to the pump gallery under the tanks (its tunnel runs on north to the sea caves)
+group("poi:depot")
+TANKS = [(2752, -1840), (3232, -1840), (2752, -2384), (3232, -2384)]
+TANK_R, TANK_H = 192, 416
+BUND = (2400, -2640, 3552, -1584)
+wall(BUND[0], BUND[1], BUND[2], BUND[1] + 16, 0, 48, CONC, [(2992, 128, 0, 48), (2620, 96, 0, 48), (3380, 96, 0, 48)], "x")
+wall(BUND[0], BUND[3] - 16, BUND[2], BUND[3], 0, 48, CONC, [(2992, 128, 0, 48), (3380, 96, 0, 48)], "x")
+wall(BUND[0], BUND[1] + 16, BUND[0] + 16, BUND[3] - 16, 0, 48, CONC, [(-2112, 128, 0, 48)], "y")
+wall(BUND[2] - 16, BUND[1] + 16, BUND[2], BUND[3] - 16, 0, 48, CONC, [(-2112, 128, 0, 48)], "y")
+for (a, b_, c, d) in ((BUND[0], BUND[1], BUND[2], BUND[1] + 16), (BUND[0], BUND[3] - 16, BUND[2], BUND[3]), (BUND[0], BUND[1], BUND[0] + 16, BUND[3]),
+                      (BUND[2] - 16, BUND[1], BUND[2], BUND[3])):
+    BLOCKED.append((a - 32, b_ - 32, c + 32, d + 32))
+_flat = TANK_R * math.cos(math.pi / 12)
+for k, (tx_, ty_) in enumerate(TANKS):
+    W(prism([(px, py, TANK_H) for (px, py) in regular(tx_, ty_, TANK_R, 12, math.pi / 12)], 0, "CSTRIKE_OE6TNKF", "CSTRIKE_OE6TNKS", scale=2))
+    rail_ring(tx_, ty_, TANK_R, TANK_H, 12, (0, 180), math.pi / 12)
+    west = tx_ < 3000
+    ex = tx_ - _flat if west else tx_ + _flat
+    if west:
+        ladder(ex - 4, ty_ - 24, ex, ty_ + 24, 0, TANK_H + 24, "w", top_z=TANK_H, name="tank ladder %d" % k)
+    else:
+        ladder(ex, ty_ - 24, ex + 4, ty_ + 24, 0, TANK_H + 24, "e", top_z=TANK_H, name="tank ladder %d" % k)
+    BLOCKED.append((tx_ - TANK_R - 48, ty_ - TANK_R - 48, tx_ + TANK_R + 48, ty_ + TANK_R + 48))
+for ty_ in (-1840, -2384):          # the catwalk between each pair's tops
+    xa_, xb_ = 2752 + _flat, 3232 - _flat
+    D(box(xa_, ty_ - 32, TANK_H - 16, xb_, ty_ + 32, TANK_H, STEEL, top="CSTRIKE_FE2GTNG"))
+    D(box(xa_, ty_ - 40, TANK_H, xb_, ty_ - 32, TANK_H + HR, RAIL))
+    D(box(xa_, ty_ + 32, TANK_H, xb_, ty_ + 40, TANK_H + HR, RAIL))
+    connector("walkway", "tank catwalk %d" % ty_, (xa_ - 18, ty_, TANK_H), (-1, 0), (xb_ + 18, ty_, TANK_H), (1, 0))
+    NC(box(2992 - 8, ty_ - 8, 96, 2992 + 8, ty_ + 8, TANK_H - 16, STEEL))      # (the pipe up between them)
+LOOT += [(2752, -1800, TANK_H + 8, 3, "default"), (3232, -2344, TANK_H + 8, 4, "default")]
+WEAP += [(3232, -1800, TANK_H + 8, "snipers", 4), (2752, -2344, TANK_H + 8, "rifles", 3), (2992, -2112, 8, "smgs", 2)]
+DROP_HIGH += [(2752, -1880, TANK_H), (3232, -2424, TANK_H)]
+# the depot office (two floors, a roof), a truck at its door, the headland's cliff stair
+house(2880, -1056, 3264, -672, 0, floors=2, fh=160, tex="CSTRIKE_WB6PLN2", doors=[("w", 0), ("s", 0)], roof_access=True, floor_tex=CONC_F)
+LOOT += [(3150, -860, 8, 2, "default"), (3000, -800, 168, 3, "default")]
+WEAP.append((3100, -960, 8, "pistols", 1))
+stairs(2688, -608, 3040, -512, 0, 256, "e", side=STONE, top=COBBLE, name="headland cliff stair", out_top="n")
+D(prism([(2688, -616, 40), (3040, -616, 296), (3040, -608, 296), (2688, -608, 40)], 0, RAIL, RAIL))
+BLOCKED.append((2656, -656, 3072, -512))
+prop(TRUCK[0], 2450, -880, 0, 270, TRUCK[1], TRUCK[2])
+# the pump house, pallets and a forklift by it
+building(2400, -3008, 2720, -2752, 0, floors=1, tex=CONC, doors=[("n", 0), ("e", 0)], roof="CSTRIKE_ME4METL")
+LOOT.append((2600, -2880, 8, 2, "default"))
+prop(FORKLIFT[0], 2820, -2720, 0, 0, FORKLIFT[1], FORKLIFT[2])
+prop(PALLET[0], 2460, -2700, 0, 0, PALLET[1], PALLET[2])
+prop(PALLET[0], 2540, -2700, 0, 90, PALLET[1], PALLET[2])
+# the tanker jetty: solid to the sea floor, the loading arm at its end, the pipes along it
+DEPOT_JETTY = (3392, -3456, 3520, -3072)
+D(box(DEPOT_JETTY[0], DEPOT_JETTY[1], SEA_Z, DEPOT_JETTY[2], DEPOT_JETTY[3], 0, CONC, top=PLANK))
+P(box(3436, -3420, 0, 3468, -3388, 256, CRANE, top=STEEL))
+D(frustum([(3436, -3420), (3468, -3420), (3468, -3388), (3436, -3388)], 256, 288, 0.0, CRANE))       # (a pointed cap: nothing to land on)
+NC(box(3444, -3520, 224, 3460, -3388, 240, CRANE))
+D(box(3500, -3440, 0, 3516, -3072, 16, STEEL))
+connector("walkway", "tanker jetty", (3456, -3054, 0), (0, 1), (3456, -3360, 0), (0, -1))
+LATER_LADDERS.append((3456, DEPOT_JETTY[1], "s", "tanker jetty ladder", 0))
+LOOT.append((3440, -3300, 8, 1, "default"))
+BLOCKED.append((DEPOT_JETTY[0] - 64, DEPOT_JETTY[1] - 64, DEPOT_JETTY[2] + 64, DEPOT_JETTY[3]))
+for (lx_, ly_) in ((2400, -1300), (2400, -2300), (3480, -1100), (3100, -2900)):
+    lamp(lx_, ly_, 0, h=240, color="255 214 170", bright=180)
+    BLOCKED.append((lx_ - 24, ly_ - 24, lx_ + 24, ly_ + 24))
+point("ambient_generic", 2992, -2112, 120, message="ambience/labdrone2.wav", health=2, spawnflags=4, pitch=80)
+
+# --- the west mole (lamps along it; its ladders, ledges and bollards come with the quays) and the harbor fort at its end:
+# curtain walls (176), the gate from the mole on the west, a water gate on the harbor side (north, harbor steps up to
+# it), a wall walk with cannons behind the crenellated south wall (stairs up from the yard), the keep (three floors and
+# a roof: tier 4 and a sniper rifle, a high drop spot, a flag; a ladder down its side)
+group("poi:mole")
+for (lx_, ly_) in ((-3200, -2600), (-3200, -2000), (-2750, -2944), (-2250, -2944)):
+    lamp(lx_, ly_, 0, h=240, color="255 214 170", bright=180)
+    BLOCKED.append((lx_ - 24, ly_ - 24, lx_ + 24, ly_ + 24))
+LOOT.append((-3200, -2300, 8, 1, "default"))
+WEAP.append((-2500, -2944, 8, "pistols", 1))
+group("poi:seafort")
+# (the walls stand 64 in from the water: a berm round the outside where the ledges' steps and the ladders come up)
+FT2 = (-1984, -3264, -1344, -2624)
+FW, FH, WALK = 32, 176, 128
+wall(FT2[0], FT2[1], FT2[0] + FW, FT2[3], 0, FH, STONE, [(-2944, 128, 0, 128)], "y")                      # west: the gate from the mole
+wall(FT2[0] + FW, FT2[3] - FW, FT2[2] - FW, FT2[3], 0, FH, STONE, [(-1856, 160, 0, 128)], "x")            # north: the water gate
+wall(FT2[0] + FW, FT2[1], FT2[2] - FW, FT2[1] + FW, 0, FH, STONE, [(c, 32, WALK + 16, FH) for c in range(-1904, -1407, 96)], "x")
+wall(FT2[2] - FW, FT2[1], FT2[2], FT2[3], 0, FH, STONE, [], "y")
+D(box(FT2[0] + FW, FT2[1] + FW, 0, FT2[2] - FW, FT2[1] + FW + 64, WALK, STONE, top=PAVE))       # the wall walk
+for (a, b_, c, d) in ((FT2[0], FT2[1], FT2[0] + FW, FT2[3]), (FT2[0], FT2[3] - FW, FT2[2], FT2[3]), (FT2[0], FT2[1], FT2[2], FT2[1] + FW + 64 + 176),
+                      (FT2[2] - FW, FT2[1], FT2[2], FT2[3])):
+    BLOCKED.append((a - 32, b_ - 32, c + 32, d + 32))
+stairs(FT2[0] + FW, FT2[1] + FW + 64, FT2[0] + FW + 96, FT2[1] + FW + 240, 0, WALK, "s", side=STONE, top=PAVE, name="fort wall stairs")
+for x_ in (-1808, -1616, -1520):        # the old guns on the walk, through the crenels
+    D(box(x_ - 24, FT2[1] + FW + 16, WALK, x_ + 24, FT2[1] + FW + 64, WALK + 20, WOOD))
+    D(box(x_ - 8, FT2[1] + FW, WALK + 20, x_ + 8, FT2[1] + FW + 56, WALK + 36, "CSTRIKE_ME2DRST"))
+KP = (-1728, -3040, -1376, -2656)
+house(KP[0], KP[1], KP[2], KP[3], 0, floors=3, fh=160, tex=STONE, doors=[("w", 0)], roof_access=True, roof="SandRoad", floor_tex=PLANK)
+NC(box(KP[2] - 32, KP[3] - 32, 480, KP[2] - 16, KP[3] - 16, 672, STEEL))           # the flagstaff
+flag = Ent("func_illusionary")
+flag.brushes.append(box(KP[2] - 16, KP[3] - 28, 608, KP[2] + 64, KP[3] - 20, 664, "RED"))
+ents.append(flag)
+point("light", KP[2] - 24, KP[3] - 48, 690, _light="255 230 200 80")
+point("light", -1936, -2944, 140, _light="255 214 170 120")
+LOOT += [(-1850, -2800, 8, 2, "default"), (-1700, -3200, WALK + 8, 3, "default"), (-1520, -2900, 168, 3, "default"),
+         (-1520, -2760, 328, 2, "default"), (-1460, -2800, 488, 4, "default")]
+WEAP += [(-1800, -2950, 8, "smgs", 2), (-1580, -2760, 488, "snipers", 4), (-1880, -3200, WALK + 8, "rifles", 3)]
+DROP_HIGH.append((-1520, -2740, 480))
+point("ambient_generic", -1700, -3000, 64, message="ambience/rd_waves.wav", health=4, spawnflags=4, pitch=110)
+
+# --- the cemetery west of the church square (walled, gates to the square, the terraces and the fort path), rows of tombs
+# to hide behind, cypresses, the chapel over the crypt (a hatch; the crypt's passage runs south to the old reservoir)
+group("poi:cemetery")
+CZ_ = PAD_Z["cemetery"]
+CM = (-2016, 2592, -1312, 3040)
+wall(CM[0], CM[1], CM[2], CM[1] + 16, CZ_, CZ_ + 80, STONE, [(-1456, 128, CZ_, CZ_ + 80)], "x")
+wall(CM[0], CM[3] - 16, CM[2], CM[3], CZ_, CZ_ + 80, STONE, [], "x")
+wall(CM[0], CM[1] + 16, CM[0] + 16, CM[3] - 16, CZ_, CZ_ + 80, STONE, [(2816, 128, CZ_, CZ_ + 80)], "y")
+wall(CM[2] - 16, CM[1] + 16, CM[2], CM[3] - 16, CZ_, CZ_ + 80, STONE, [(2816, 128, CZ_, CZ_ + 80)], "y")
+for row, ty in enumerate((2656, 2736, 2896, 2976)):
+    for k, tx in enumerate(range(-1968, -1376, 104)):
+        if abs(tx + 1456) < 96 or (-1776 <= tx <= -1560 and ty < 2840):
+            continue
+        tall = (k + row) % 3 == 0
+        P(box(tx, ty, CZ_, tx + 40, ty + (24 if tall else 56), CZ_ + (72 if tall else 32), "SandCCrete", top="SandTrim"))
+EXTRA_TREES += [(-1220, 2700, None), (-1220, 2960, None), (-2120, 2680, None)]        # (cypresses outside its walls)
+LOOT.append((-1880, 2820, CZ_ + 8, 1, "default"))
+WEAP.append((-1400, 2840, CZ_ + 8, "pistols", 1))
+point("light", -1664, 2840, CZ_ + 150, _light="255 205 150 90")
+
+# --- the villa on the north-east hill: a walled olive garden (gates south, west and east), the house (two floors and a
+# roof; against the garden's north wall, 96 back from its south wall: a 32 slot there wedged bots in the sims), palms at the gate
+group("poi:villa")
+VZ = PAD_Z["villa"]
+house(2560, 1408, 2944, 1760, VZ, floors=2, tex="SandCCrete", doors=[("s", 0), ("w", 64)], roof_access=True, floor_tex=PLANK)
+VW = (2336, 1296, 3040, 1776)
+wall(VW[0], VW[1], VW[2], VW[1] + 16, VZ, VZ + 64, STONE, [(2752, 128, VZ, VZ + 64), (2440, 96, VZ, VZ + 64)], "x")
+wall(VW[0], VW[3] - 16, VW[2], VW[3], VZ, VZ + 64, STONE, [], "x")
+wall(VW[0], VW[1] + 16, VW[0] + 16, VW[3] - 16, VZ, VZ + 64, STONE, [(1536, 128, VZ, VZ + 64)], "y")
+wall(VW[2] - 16, VW[1] + 16, VW[2], VW[3] - 16, VZ, VZ + 64, STONE, [(1536, 96, VZ, VZ + 64)], "y")
+EXTRA_TREES += [(2440, 1420, VZ), (2440, 1660, VZ)]          # (olives)
+prop(PALM[0], 2672, 1240, ground(2672, 1240), 0, PALM[1], PALM[2])
+prop(PALM[0], 2832, 1240, ground(2832, 1240), 0, PALM[1], PALM[2])
+LOOT += [(2752, 1500, VZ + 8, 2, "default"), (2700, 1620, VZ + 168, 3, "default"), (2752, 1440, VZ + 328, 3, "default")]
+WEAP += [(2420, 1640, VZ + 8, "smgs", 2), (2840, 1460, VZ + 328, "rifles", 3)]
+DROP_HIGH.append((2752, 1600, VZ + 320))
+point("ambient_generic", 2700, 1500, VZ + 64, message="ambience/sparrow.wav", health=2, spawnflags=4, pitch=110)
+
+# --- the town's water tower on the west hillside: legs, a railed platform round the tank (two ladders up), tier 3 and a
+# sniper rifle up there, a high drop spot
+group("poi:watertower")
+WT = (-3136, 1792)
+WZ = int(round(max(ground(WT[0] + dx, WT[1] + dy) for dx in (-160, 160) for dy in (-160, 160)) / 8.0)) * 8 + 384
+for (lx_, ly_) in ((-112, -112), (96, -112), (-112, 96), (96, 96)):
+    P(box(WT[0] + lx_, WT[1] + ly_, min(ground(WT[0] + lx_ + a_, WT[1] + ly_ + b_) for a_ in (0, 16) for b_ in (0, 16)) - 32, WT[0] + lx_ + 16, WT[1] + ly_ + 16, WZ - 16, STEEL))
+D(box(WT[0] - 144, WT[1] - 144, WZ - 16, WT[0] + 144, WT[1] + 144, WZ, STEEL, top="CSTRIKE_FE2GTNG"))
+D(box(WT[0] - 56, WT[1] - 56, WZ, WT[0] + 56, WT[1] + 56, WZ + 160, "C1A4_SILO2", top="CSTRIKE_ME4METL"))
+D(frustum([(WT[0] - 64, WT[1] - 64), (WT[0] + 64, WT[1] - 64), (WT[0] + 64, WT[1] + 64), (WT[0] - 64, WT[1] + 64)], WZ + 160, WZ + 224, 0.0, "CSTRIKE_ME4METL"))
+for (a, b_, c, d) in ((WT[0] - 144, WT[1] - 144, WT[0] + 144, WT[1] - 136), (WT[0] - 144, WT[1] + 136, WT[0] + 144, WT[1] + 144),
+                      (WT[0] - 144, WT[1] - 136, WT[0] - 136, WT[1] - 32), (WT[0] - 144, WT[1] + 32, WT[0] - 136, WT[1] + 136),
+                      (WT[0] + 136, WT[1] - 136, WT[0] + 144, WT[1] - 32), (WT[0] + 136, WT[1] + 32, WT[0] + 144, WT[1] + 136)):
+    D(box(a, b_, WZ, c, d, WZ + HR, RAIL))
+for (side, ex_) in (("w", WT[0] - 144), ("e", WT[0] + 144)):
+    fx_ = ex_ - 40 if side == "w" else ex_ + 40
+    gl_ = ground(fx_, WT[1])
+    if side == "w":
+        ladder(ex_ - 4, WT[1] - 24, ex_, WT[1] + 24, gl_ - 8, WZ + 24, "w", top_z=WZ, bottom_z=gl_, name="water tower ladder w")
+    else:
+        ladder(ex_, WT[1] - 24, ex_ + 4, WT[1] + 24, gl_ - 8, WZ + 24, "e", top_z=WZ, bottom_z=gl_, name="water tower ladder e")
+BLOCKED.append((WT[0] - 220, WT[1] - 220, WT[0] + 220, WT[1] + 220))
+LOOT.append((WT[0] + 112, WT[1] + 60, WZ + 8, 3, "default"))
+WEAP.append((WT[0] - 60, WT[1] + 112, WZ + 8, "snipers", 3))
+DROP_HIGH.append((WT[0], WT[1] - 112, WZ))
+point("light", WT[0], WT[1] - 120, WZ + 100, _light="255 210 160 70")
+
+# --- the freight spur: from the rail yard's south siding down onto the quay road and along the west warehouse, a
+# buffer stop at its end, a flat car being loaded there (the gravel bed is one of the streets)
+group("rail:spur")
+_sp = smooth(SPUR_PTS, 48)
+_tiles = {}
+for k in range(len(_sp) - 1):
+    (ax, ay), (bx_, by) = _sp[k], _sp[k + 1]
+    L_ = math.hypot(bx_ - ax, by - ay) or 1.0
+    nx_, ny_ = -(by - ay) / L_, (bx_ - ax) / L_
+    tx_, ty_ = (bx_ - ax) / L_, (by - ay) / L_          # (each piece 3 short at both ends: no two pieces overlap at a bend)
+    ax, ay, bx_, by = ax + tx_ * 3, ay + ty_ * 3, bx_ - tx_ * 3, by - ty_ * 3
+    for off in (-36, 28):
+        quad = [(ax + nx_ * off, ay + ny_ * off), (bx_ + nx_ * off, by + ny_ * off), (bx_ + nx_ * (off + 8), by + ny_ * (off + 8)),
+                (ax + nx_ * (off + 8), ay + ny_ * (off + 8))]
+        tile = (int((ax + 4096) // 512), int((ay + 4096) // 512))
+        if tile not in _tiles:
+            _tiles[tile] = Ent("func_illusionary", zhlt_noclip=1)
+            ents.append(_tiles[tile])
+        for tri_ in ([quad[0], quad[1], quad[2]], [quad[0], quad[2], quad[3]]):     # (triangles: a flat top each, on any slope)
+            if area(tri_) < 0:
+                tri_ = tri_[::-1]
+            top = [(px, py, ground(px, py) + 3) for (px, py) in tri_]
+            _tiles[tile].brushes.append(prism(top, min(q[2] for q in top) - 6, STEEL, STEEL))
+_ex, _ey = SPUR_PTS[-1]
+P(box(_ex, _ey - 64, 0, _ex + 32, _ey + 64, 48, STEEL, top=CRANE))
+P(box(-1560, _ey - 56, 0, -1176, _ey + 56, 40, WOOD, top=PLANK))
+crate(-1500, _ey - 40, 40, 80)
+crate(-1320, _ey - 32, 40, 64)
+BLOCKED.append((-1600, _ey - 96, _ex + 64, _ey + 96))
+
+# --- props round the port: a truck on the quay road by the east warehouses, a forklift between the container rows and
+# one in the west warehouse, pallets in the east warehouse, palms on the market square
+group("props")
+prop(TRUCK[0], 1250, -580, 0, 0, TRUCK[1], TRUCK[2])
+prop(FORKLIFT[0], -3200, -1504, 0, 0, FORKLIFT[1], FORKLIFT[2])
+prop(PALLET[0], 300, -1100, 4, 0, PALLET[1], PALLET[2])
+prop(PALLET[0], 372, -1100, 4, 90, PALLET[1], PALLET[2])
+prop(PALM[0], -620, 470, 48, 0, PALM[1], PALM[2])
+prop(PALM[0], -280, 470, 48, 0, PALM[1], PALM[2])
+print("props: %d stock models placed" % PROPS_N)
 
 
 # --- the level below, place by place: each its own look, light, sound, cover; loot tier 3 and SMGs, the best (tier 5,
@@ -2375,8 +2703,26 @@ for x in range(int(x0) + 224, int(x1) - 96, 256):
 lights_in("old reservoir", step=384, bright=150)
 # the sea caves: cut corners, rock pillars, hanging rock, a shelf; blue light from the water at the mouth
 cave("sea caves", 3)
-point("light", 3040, -400, TUN_Z + 80, _light="140 190 255 200")
-point("ambient_generic", 3040, -380, TUN_Z + 64, message="ambience/rd_waves.wav", health=4, spawnflags=4, pitch=90)
+# (pass 2) the pump gallery under the fuel depot's tanks: pump blocks in a row, pipes along the walls
+group("under:pump gallery")
+x0, y0, x1, y1, st, fl = PL["pump gallery"]
+for k, x in enumerate(range(int(x0) + 256, int(x1) - 128, 256)):
+    if clear_below(x, -1700, 80):
+        P(box(x - 48, -1748, fl, x + 48, -1652, fl + 64, "CSTRIKE_ME2RSTW", top=STEEL))
+for y in (y0 + 24, y1 - 40):
+    NC(box(x0 + 16, y, fl + 112, x1 - 16, y + 16, fl + 128, "CSTRIKE_ME4METL"))
+lights_in("pump gallery", step=320, bright=200)
+# the crypt under the cemetery chapel: tomb niches along its walls, two rows of stone piers
+group("under:crypt")
+x0, y0, x1, y1, st, fl = PL["crypt"]
+for x in range(int(x0) + 128, int(x1) - 64, 192):
+    for y in (y0 + 96, y1 - 96):
+        if clear_below(x, y, 40):
+            D(box(x - 20, y - 20, fl, x + 20, y + 20, SLAB_TOP, "-0csSandWall"))
+for x in range(int(x0) + 64, int(x1) - 64, 128):
+    if clear_below(x + 32, y1 - 40, 24):
+        P(box(x, y1 - 48, fl, x + 64, y1 - 16, fl + 40, "SandCCrete", top="SandTrim"))
+lights_in("crypt", step=256, bright=170)
 # the smugglers' tunnel: timber frames along it, a cart
 group("under:smugglers")
 for fx in range(1216, 2560, 384):
@@ -2444,22 +2790,27 @@ LOOT += [(-1500, -1000, TUN_Z + 8, 3, "default"), (-600, -900, TUN_Z + 8, 3, "de
          (-1000, 1700, TUN_Z + 8, 3, "default"),                                              # the old reservoir
          (2900, 200, TUN_Z + 8, 3, "default"),                                                # the sea caves
          (-2656, 400, TUN_Z + 8, 3, "default"),                                               # the culvert
-         (2200, -160, TUN_Z + 8, 3, "default")]                                               # the smugglers' tunnel
+         (2200, -160, TUN_Z + 8, 3, "default"),                                               # the smugglers' tunnel
+         (2944, -1800, TUN_Z + 8, 3, "default"), (-1660, 2800, TUN_Z + 8, 3, "default")]    # (pass 2) the pump gallery, the crypt
 WEAP += [(-1200, -900, TUN_Z + 8, "smgs", 3), (900, -1150, TUN_Z + 8, "smgs", 3), (-300, 0, -384 + 8, "smgs", 3),
          (-1400, 1500, TUN_Z + 8, "smgs", 3), (3100, 0, TUN_Z + 8, "smgs", 3), (-2656, -400, TUN_Z + 8, "smgs", 3),
-         (700, 330, TUN_Z + 8, "rifles", 5), (-600, 608 + 64, TUN_Z + 8, "pistols", 2)]
+         (700, 330, TUN_Z + 8, "rifles", 5), (-600, 608 + 64, TUN_Z + 8, "pistols", 2),
+         (2700, -1500, TUN_Z + 8, "smgs", 3), (-1500, 2700, TUN_Z + 8, "smgs", 3)]
 
 
 # ---------------------------------------------------------------------------------------
 # the quays' ladders out of the water: the listed ones (the ship's pilot ladders, the jetties, the mole), then every
 # ~576 along each quay wall (shifted a little where something stands there)
 group("quay")
-WATER_STEPS = [("quay west", -3520, -1888, -3008, -1792, "e", SEA_Z, "n"),        # (x0, y0, x1, y1, the way up, the floor,
-               ("quay east", 320, -1888, 832, -1792, "e", SEA_Z, "n"),            #  the way off at the top)
+WATER_STEPS = [("quay west", -3072, -2720, -2976, -2240, "n", SEA_Z, "w"),        # (x0, y0, x1, y1, the way up, the floor,
+               ("quay east", 400, -1888, 912, -1792, "e", SEA_Z, "n"),            #  the way off at the top)
+               ("canal mouth", 16, -1888, 368, -1792, "w", SEA_Z, "n"),           # (pass 2: the sims' long swims were at the
+               ("basin e", 2208, -1776, 2304, -1296, "n", SEA_Z, "e"),            #  canal's mouth and in the fishing basin)
+               ("fort e", -1280, -3040, -1184, -2560, "n", SEA_Z, "w"),           # (and by the harbor fort's north-east corner)
                ("fishing basin", 1280, -1776, 1376, -1296, "n", SEA_Z, None),
-               ("mole w", 2080, -2640, 2176, -2160, "n", SEA_Z, "e"),
-               ("mole e", 2304, -2780, 2400, -2300, "n", SEA_Z, "w"),
-               ("fishing quay e", 2304, -1232, 2400, -752, "n", SEA_Z, "w"),
+               ("depot w", 2208, -2720, 2304, -2240, "n", SEA_Z, "e"),
+               ("depot s", 3136, -3552, 3232, -3072, "n", SEA_Z, None),
+               ("mole w", -3424, -2720, -3328, -2240, "n", SEA_Z, "e"),
                ("canal s", -256, -1744, -160, -1520, "n", CANAL_Z, "w"),
                ("canal mid", -256, -1296, -160, -1072, "n", CANAL_Z, "w"),
                ("canal n", -256, -912, -160, -768, "n", CANAL_Z, None)]
@@ -2565,10 +2916,10 @@ for (x0, y0, x1, y1, face) in RUNS:
         ledge_run(x0, x1, y0, face, name="quay %d,%d" % (x0, y0))
     else:
         ledge_run(y0, y1, x0, face, name="quay %d,%d" % (x0, y0))
-ledge_run(MOLE[1], MOLE[3], MOLE[0], "w", name="mole w")
-ledge_run(MOLE[1], MOLE[3] - 64, MOLE[2], "e", step_at=[-1800 + 48, -2300 + 48, -2800 + 48], name="mole e")
-ledge_run(ARM[0], ARM[2], ARM[3], "n", name="arm n")
+ledge_run(ARM[0], ARM[2], ARM[3], "n", step_at=[1650 + 48, 2050 + 48], name="arm n")
 ledge_run(ARM[0] + 96, ARM[2], ARM[1], "s", step_at=[1600 + 48, 1950 + 48], name="arm s")
+ledge_run(DEPOT_JETTY[1], DEPOT_JETTY[3], DEPOT_JETTY[0], "w", name="tanker jetty w")
+ledge_run(DEPOT_JETTY[1], DEPOT_JETTY[3], DEPOT_JETTY[2], "e", name="tanker jetty e")
 ledge_run(SXB, SHIP_X1, SHIP_Y0, "s", top=SHIP_DECK, step_at=[c + 48 for c in PILOTS], name="ship")
 print("ledges: %d pieces, %d flights of steps up from them" % (ledge_n, ledge_steps))
 
@@ -2611,7 +2962,7 @@ for (x0, y0, x1, y1, face) in RUNS:
         bollards += 1
 
 # (more of the high layer on foot: every roof with stairs up gets a ladder down outside, its second way)
-ROOF_POINTS = [(x, y, z) for (x, y, z) in ROOF_PTS]
+ROOF_POINTS = [(p[0], p[1], p[2], p[3] if len(p) > 3 else ()) for p in ROOF_PTS]
 
 roof_ladders, roof_missed = 0, []
 
@@ -2672,7 +3023,16 @@ def cut_parapet(grp, side, ex, c, top, w=64):
         group(keep)
 
 
-def try_roof_ladder(x, y, z):
+def ladder_sides(doors_):
+    """(pass 2) a fire ladder goes up the back (opposite the front door) or a side without a door, the door sides last"""
+    if not doors_:
+        return ("s", "e", "w", "n")
+    back = {"s": "n", "n": "s", "e": "w", "w": "e"}[doors_[0]]
+    rest = [d for d in ("s", "e", "w", "n") if d != back and d not in doors_]
+    return tuple([back] + rest + [d for d in doors_ if d != back])
+
+
+def try_roof_ladder(x, y, z, doors_=()):
     global roof_ladders
     rb = roof_under(x, y, z)
     if rb is None:
@@ -2682,11 +3042,11 @@ def try_roof_ladder(x, y, z):
         return None             # (this roof has one already)
     x0, y0, _, x1, y1, top = rb.bounds
     keep = GROUP
-    for side in ("s", "e", "w", "n"):
+    for side in ladder_sides(doors_):
         f = OUT[side]
         a0, a1 = (x0, x1) if side in "ns" else (y0, y1)
         mid = (a0 + a1) / 2
-        for off in sorted(range(int(a0) + 48 - int(mid), int(a1) - 48 - int(mid) + 1, 32), key=abs):
+        for off in sorted(range(int(a0) + 48 - int(mid), int(a1) - 48 - int(mid) + 1, 32), key=lambda o: -abs(o)):
             c = mid + off
             ex = {"n": y1, "s": y0, "e": x1, "w": x0}[side]
             # the ladder's foot: 64 out from the edge, 64 wide; level ground, no river, trench or structure there
@@ -2720,8 +3080,8 @@ def try_roof_ladder(x, y, z):
     group(keep)
     return "no side with room"
 
-for (x, y, z) in ROOF_POINTS:
-    why = try_roof_ladder(x, y, z)
+for (x, y, z, dr_) in ROOF_POINTS:
+    why = try_roof_ladder(x, y, z, dr_)
     if why:
         roof_missed.append((x, y, z, why))
 print("roof ladders: %d added; not placed at %s" % (roof_ladders, roof_missed))
@@ -2909,6 +3269,8 @@ for f in range(30):
             continue
         r = 40 + 40 * d
         rock(x, y, ground4(x, y, r), r, 40 + 40 * a, f * 31 + k)
+for (x, y, z) in EXTRA_TREES:          # (pass 2) the cemetery's cypresses, the villa's olives
+    tree(x, y, ground(x, y) if z is None else z, 0.05, 0.5)
 for t_ in range(60):
     seed, u = rnd(seed)
     seed, v = rnd(seed)

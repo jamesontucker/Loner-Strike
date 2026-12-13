@@ -4,7 +4,7 @@
 global
 {
 	ZOOM	0.76
-	ORIGIN	0	-128	-400
+	ORIGIN	-96	-128	-400
 	ROTATED	1
 }
 
