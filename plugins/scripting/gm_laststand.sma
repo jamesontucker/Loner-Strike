@@ -3310,13 +3310,13 @@ stock bots_shop_tick()
 			continue;
 		g_gunNext[p] = get_gametime() + 5.0;
 		bot_buy_guns(p);
-		/* HE grenades for the packs (most bots, once the rifle's there): bought where they are - with the
-		   money for the next upgrade kept (c10: $1000 of grenades every break, 15-44 a stand, and the bench
-		   used 0-1 times: nobody ever had a perk's price plus the bench's left) */
+		/* HE grenades for the packs (most bots, once the rifle's there): bought where they are. (Not held back
+		   for the upgrades: with the next upgrade's price kept, bots bought 0-2 packs a stand instead of 15-44,
+		   no more upgrades, and the 12-bot ls_lab stands fell on wave 9) */
 		if (g_shopEnt && !user_has_weapon(p, CSW_HEGRENADE) && bot_gun_rank(p) <= RIFLE_LAST && random_num(0, 99) < 65)
 		{
 			new price = ls_shop_price(g_shopEnt, "@he3");
-			if (price > 0 && cs_get_user_money(p) - price >= 300 + upgrade_reserve(p))
+			if (price > 0 && cs_get_user_money(p) - price >= 300)
 				ls_shop_buy(g_shopEnt, p, "@he3", false);
 		}
 	}
@@ -3340,7 +3340,7 @@ stock bots_shop_tick()
 			ls_shop_buy(g_shopEnt, p, "vesthelm", false);
 		if (cs_get_user_money(p) - ls_shop_price(g_shopEnt, "ammo") >= keep + (low_ammo(p) ? 0 : reserve))
 			ls_shop_buy(g_shopEnt, p, "ammo", false);
-		if (random_num(0, 2) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@he3") >= keep + upgrade_reserve(p))
+		if (random_num(0, 2) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@he3") >= keep)
 			ls_shop_buy(g_shopEnt, p, "@he3", false);
 		if (random_num(0, 3) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@repair") >= keep + upgrade_reserve(p))
 			ls_shop_buy(g_shopEnt, p, "@repair", false);
