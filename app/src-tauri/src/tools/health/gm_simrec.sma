@@ -18,7 +18,18 @@
 	                                           hostage_rescue, hostage_kill, spray, pickup (detail: CSW id)
 
 	In a player's own game the app puts data/gamemodes/simrec_career.ini beside it: there it
-	records only a Career night (localinfo ls_career) and leaves the bots' trace alone.
+	records only a Career night (localinfo ls_career) or a Play game with the coach on
+	(localinfo ls_coach: the file is coach_<map>_<time>.csv), and leaves the bots' trace alone.
+	There it skips the line-of-sight checks too (venemy 0, enemydist and matedist 99999), so
+	a sample costs no traces on the game's frame.
+
+	For the coach (career/coach.rs, playcoach.rs) it also writes, in any game:
+	  E,t,id,loadout,<weapons bits>;<armor>;<helmet>;<kit>;<money>;<he>;<flash>;<smoke>
+	                                           each living player's gear, 5 s after a round starts
+	  E,t,id,throw,<CSW id>                    a grenade thrown (4 HE, 25 flash, 9 smoke)
+	  E,t,0,plan,<T|CT>;<name>                 the plan a side's bots picked (the brain's ls_plan_t/_ct)
+	  E,t,0,mapend,                            the map ended and the file is whole
+	  and an H line's 7th field is 1 for grenade damage.
 
 	It also turns on Loner-Strike's bot trace (bot_ls_trace 1: lstrace.csv in the server's
 	folder), each map and round, so a recording comes with what the bots were doing and why.
@@ -44,18 +55,25 @@ new const GUNS[][] = { "weapon_p228", "weapon_scout", "weapon_xm1014", "weapon_m
 	"weapon_m4a1", "weapon_tmp", "weapon_g3sg1", "weapon_deagle", "weapon_sg552", "weapon_ak47",
 	"weapon_p90", "weapon_knife" }
 
-// a player's own game, for Career nights only (simrec_career.ini)
+// a player's own game, for Career nights and Play games with the coach only (simrec_career.ini)
 new bool:g_CareerOnly
+// a Play game with the coach on (localinfo ls_coach)
+new bool:g_Coach
+// the brain's plan cvars and the plans last written
+new g_PlanCvar[2]
+new g_Plan[2][48]
 
 // In a player's own game: on anything but a Career night it does nothing
 bool:off_here()
 {
-	new dir[128], path[192], night[48]
+	new dir[128], path[192], night[48], coach[48]
 	get_localinfo("amxx_datadir", dir, charsmax(dir))
 	formatex(path, charsmax(path), "%s/gamemodes/simrec_career.ini", dir)
 	g_CareerOnly = file_exists(path) != 0
 	get_localinfo("ls_career", night, charsmax(night))
-	return g_CareerOnly && !night[0]
+	get_localinfo("ls_coach", coach, charsmax(coach))
+	g_Coach = g_CareerOnly && coach[0] && !night[0]
+	return g_CareerOnly && !night[0] && !coach[0]
 }
 
 public plugin_init()
@@ -83,6 +101,8 @@ public plugin_init()
 	register_logevent("ev_triggered", 3, "1=triggered")
 	register_message(SVC_TEMPENTITY, "msg_tempentity")
 	RegisterHamPlayer(Ham_AddPlayerItem, "fw_add_item_post", 1)
+	// (a thrown grenade gets its world model: the coach's utility count)
+	register_forward(FM_SetModel, "fw_setmodel_post", 1)
 
 	new dir[128], map[32], path[192]
 	get_localinfo("amxx_datadir", dir, charsmax(dir))
@@ -90,7 +110,7 @@ public plugin_init()
 	if (!dir_exists(dir))
 		mkdir(dir)
 	get_mapname(map, charsmax(map))
-	formatex(path, charsmax(path), "%s/%s_%d.csv", dir, map, get_systime())
+	formatex(path, charsmax(path), "%s/%s%s_%d.csv", dir, g_Coach ? "coach_" : "", map, get_systime())
 	g_File = fopen(path, "wt")
 	set_task(SAMPLE, "task_sample", 1, _, _, "b")
 	set_task(1.0, "task_flush", 2, _, _, "b")
@@ -100,6 +120,8 @@ public plugin_cfg()
 {
 	if (cvar_exists("bot_ls_trace") && !g_CareerOnly)
 		server_cmd("bot_ls_trace 1")
+	g_PlanCvar[0] = get_cvar_pointer("ls_plan_t")
+	g_PlanCvar[1] = get_cvar_pointer("ls_plan_ct")
 }
 
 public ev_say()
@@ -129,7 +151,11 @@ chat(team)
 public plugin_end()
 {
 	if (g_File)
+	{
+		fprintf(g_File, "E,%.2f,0,mapend,^n", get_gametime())
 		fclose(g_File)
+		g_File = 0
+	}
 }
 
 public task_flush()
@@ -162,7 +188,7 @@ public fw_damage_post(victim, inflictor, attacker, Float:damage, bits)
 {
 	if (!g_File || !(1 <= attacker <= 32))
 		return
-	fprintf(g_File, "H,%.2f,%d,%d,%.0f,%d^n", get_gametime(), attacker, victim, damage, get_pdata_int(victim, 75, 5))
+	fprintf(g_File, "H,%.2f,%d,%d,%.0f,%d,%d^n", get_gametime(), attacker, victim, damage, get_pdata_int(victim, 75, 5), (bits & DMG_GRENADE) ? 1 : 0)
 }
 
 public ev_death()
@@ -191,6 +217,81 @@ public ev_round_start()
 		fprintf(g_File, "R,%.2f,start^n", get_gametime())
 	if (cvar_exists("bot_ls_trace") && !g_CareerOnly)
 		server_cmd("bot_ls_trace 1")
+	// (each side's gear once the buying is mostly done)
+	remove_task(3)
+	set_task(5.0, "task_loadout", 3)
+}
+
+// Each living player's gear: the coach reads each side's buy from it
+public task_loadout()
+{
+	if (!g_File)
+		return
+	new Float:now = get_gametime()
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id))
+			continue
+		new team = get_user_team(id)
+		if (team != 1 && team != 2)
+			continue
+		new weapons[32], num
+		new bits = get_user_weapons(id, weapons, num)
+		new CsArmorType:kind
+		new armor = cs_get_user_armor(id, kind)
+		fprintf(g_File, "E,%.2f,%d,loadout,%d;%d;%d;%d;%d;%d;%d;%d^n", now, id, bits, armor, kind == CS_ARMOR_VESTHELM ? 1 : 0,
+			cs_get_user_defuse(id) ? 1 : 0, cs_get_user_money(id), cs_get_user_bpammo(id, CSW_HEGRENADE),
+			cs_get_user_bpammo(id, CSW_FLASHBANG), cs_get_user_bpammo(id, CSW_SMOKEGRENADE))
+	}
+}
+
+// The plan each side's bots picked, when it changes (polled with the samples: two cvar reads)
+plans_now()
+{
+	for (new s = 0; s < 2; s++)
+	{
+		if (!g_PlanCvar[s])
+			continue
+		new v[48]
+		get_pcvar_string(g_PlanCvar[s], v, charsmax(v))
+		if (!equal(v, g_Plan[s]))
+		{
+			copy(g_Plan[s], charsmax(g_Plan[]), v)
+			if (v[0])
+			{
+				replace_all(v, charsmax(v), ",", " ")
+				fprintf(g_File, "E,%.2f,0,plan,%s;%s^n", get_gametime(), s ? "CT" : "T", v)
+			}
+		}
+	}
+}
+
+// A grenade thrown: the world model a live grenade gets (a dropped one is a weaponbox, not a "grenade")
+public fw_setmodel_post(ent, const model[])
+{
+	if (!g_File || !equal(model, "models/w_", 9) || !pev_valid(ent))
+		return FMRES_IGNORED
+	new csw
+	if (equal(model, "models/w_hegrenade.mdl"))
+		csw = CSW_HEGRENADE
+	else if (equal(model, "models/w_flashbang.mdl"))
+		csw = CSW_FLASHBANG
+	else if (equal(model, "models/w_smokegrenade.mdl"))
+		csw = CSW_SMOKEGRENADE
+	else
+		return FMRES_IGNORED
+	new cls[16]
+	pev(ent, pev_classname, cls, charsmax(cls))
+	if (!equal(cls, "grenade"))
+		return FMRES_IGNORED
+	new owner = pev(ent, pev_owner)
+	if (1 <= owner <= 32)
+	{
+		new d[4]
+		num_to_str(csw, d, charsmax(d))
+		event(owner, "throw", d)
+	}
+	return FMRES_IGNORED
 }
 
 public ev_win_t()
@@ -237,6 +338,7 @@ public task_sample()
 	if (!g_File)
 		return
 	new Float:now = get_gametime()
+	plans_now()
 	for (new id = 1; id <= MaxClients; id++)
 	{
 		if (!is_user_connected(id))
@@ -266,7 +368,8 @@ public task_sample()
 
 		new team = get_user_team(id)
 		new venemy, Float:enemyDist = 99999.0, Float:mateDist = 99999.0
-		for (new j = 1; j <= MaxClients; j++)
+		// (in a player's own game: no line-of-sight traces on its frame)
+		for (new j = 1; j <= MaxClients && !g_CareerOnly; j++)
 		{
 			if (j == id || !is_user_alive(j))
 				continue

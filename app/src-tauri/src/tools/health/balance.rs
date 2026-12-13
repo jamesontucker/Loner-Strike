@@ -398,7 +398,7 @@ mod tests {
         r.players = vec![Player { id: 1, team: 1, bot: true, ..Default::default() }, Player { id: 2, team: 2, bot: true, ..Default::default() }];
         r.rounds = rounds.iter().map(|(s, w)| Round { start: *s, end: Some(s + 50.0), winner: Some(*w) }).collect();
         r.kills = kills.iter().map(|(t, k, v, w)| Kill { t: *t, killer: *k, victim: *v, headshot: false, weapon: w.to_string(), cause: "enemy", team_kill: false, at: None, fall: None }).collect();
-        r.hits = hits.iter().map(|(t, a, v)| Hit { t: *t, attacker: *a, victim: *v, damage: 30.0, hitgroup: 2 }).collect();
+        r.hits = hits.iter().map(|(t, a, v)| Hit { t: *t, attacker: *a, victim: *v, damage: 30.0, hitgroup: 2, nade: false }).collect();
         r
     }
 

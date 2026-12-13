@@ -522,20 +522,26 @@ fn ours(c: &Career, n: &Night) -> Vec<String> {
     v
 }
 
-/// The marker that keeps gm_simrec to Career nights in your own game (it records nothing else)
+/// The marker that keeps gm_simrec to Career nights (and Play games with the coach on:
+/// playcoach.rs) in your own game (it records nothing else)
 const RECORDER_MARK: &str = "simrec_career.ini";
 
 /// gm_simrec in your game for Career nights: built once per version (as the map simulator builds
 /// it in its hidden server), with the marker that keeps it to Career nights. Whether it's there.
-fn recorder_in_game(st: &Shared) -> bool {
-    let (Some(g), Some(install)) = (st.game(), crate::servers::client(st)) else { return false };
+pub(crate) fn recorder_in_game(st: &Shared) -> bool {
+    let Some(g) = st.game() else { return false };
     if g.remote.is_some() || g.dedicated {
         return false;
     }
     let mark = g.data.join(RECORDER_MARK);
-    if crate::sys::write_atomic(&mark, b"; Loner-Strike: gm_simrec in this game records Career nights only (and nothing else)\r\n").is_err() {
+    if crate::sys::write_atomic(&mark, b"; Loner-Strike: gm_simrec in this game records Career nights and Play games with the coach on (and nothing else)\r\n").is_err() {
         return false;
     }
+    // (built already for this version: nothing to compile, so no install needed)
+    if crate::tools::health::recorder_current(&g.dir.join("addons/amxmodx")) {
+        return true;
+    }
+    let Some(install) = crate::servers::client(st) else { return false };
     match crate::tools::health::ensure_recorder(&install, &g.dir.join("addons/amxmodx"), "your game") {
         Ok(()) => true,
         Err(e) => {
@@ -581,18 +587,22 @@ fn round_starts(o: &save::Outcome) -> Vec<f32> {
         .unwrap_or_default()
 }
 
+/// The map's nav with the usual callouts of a well-known map (as the callout editor suggests
+/// them), for the coach's place names (Career's nights, Play's match reviews: playcoach.rs)
+pub(crate) fn coach_nav(g: &crate::game::Game, map: &str) -> Option<crate::goldsrc::nav::Nav> {
+    let mf = crate::tools::mapinfo::locate(g, map)?;
+    let file = crate::tools::health::nav_files(&g.hl, &mf).0?;
+    let bytes = crate::caps::read_file(&file, "nav", crate::goldsrc::nav::MAX_NAV).ok()?;
+    let mut nav = crate::goldsrc::nav::Nav::parse(&bytes).ok()?;
+    let usual = crate::tools::callouts::usual_callouts(map, &nav);
+    let _ = crate::tools::callouts::apply_changes(&mut nav, &usual);
+    Some(nav)
+}
+
 /// The coach's notes for a night: place names from the map's nav (with the usual callouts of a
 /// well-known map, as the callout editor suggests them), and Replay moments when it was recorded
 fn coach_for(st: &Shared, n: &Night, o: &save::Outcome, ours: &[String]) -> Vec<save::Note> {
-    let nav = st.game().and_then(|g| {
-        let mf = crate::tools::mapinfo::locate(&g, &o.map)?;
-        let file = crate::tools::health::nav_files(&g.hl, &mf).0?;
-        let bytes = crate::caps::read_file(&file, "nav", crate::goldsrc::nav::MAX_NAV).ok()?;
-        let mut nav = crate::goldsrc::nav::Nav::parse(&bytes).ok()?;
-        let usual = crate::tools::callouts::usual_callouts(&o.map, &nav);
-        let _ = crate::tools::callouts::apply_changes(&mut nav, &usual);
-        Some(nav)
-    });
+    let nav = st.game().and_then(|g| coach_nav(&g, &o.map));
     let places = |p: [i32; 3]| crate::tools::health::place_at(nav.as_ref(), [p[0] as f32, p[1] as f32, p[2] as f32]);
     let starts = round_starts(o);
     let rec = o.recording.as_deref().filter(|_| starts.len() == o.log.len()).map(|name| (name, starts.as_slice()));

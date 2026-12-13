@@ -112,7 +112,13 @@ pub fn why(o: &Outcome, round: usize, ours: &[String]) -> Vec<(String, Value, St
         let missed = r.rec.get(1).copied().unwrap_or(0);
         let bad = r.rec.get(3).copied().unwrap_or(0);
         let a = json!({"plan": p, "theirs": theirs_plan.cloned().unwrap_or_default(), "missed": missed, "bad": bad});
-        out.push(("why.plans".into(), a, format!("we ran {p} against their {}{}{}", theirs_plan.map(String::as_str).filter(|x| !x.is_empty()).unwrap_or("default"), if missed > 0 { format!(", missed {missed} meetup(s)") } else { String::new() }, if bad > 0 { format!(", {bad} grenade(s) went wrong") } else { String::new() })));
+        // (no practice record that round, as in a Play game: only the plans, never "0 missed")
+        let key = match (r.rec.is_empty(), theirs_plan.is_some_and(|x| !x.is_empty())) {
+            (false, _) => "why.plans",
+            (true, true) => "why.plansPicked",
+            (true, false) => "why.planOurs",
+        };
+        out.push((key.into(), a, format!("we ran {p} against their {}{}{}", theirs_plan.map(String::as_str).filter(|x| !x.is_empty()).unwrap_or("default"), if missed > 0 { format!(", missed {missed} meetup(s)") } else { String::new() }, if bad > 0 { format!(", {bad} grenade(s) went wrong") } else { String::new() })));
     }
     // a clutch
     if !r.clutch.is_empty() {
@@ -120,7 +126,7 @@ pub fn why(o: &Outcome, round: usize, ours: &[String]) -> Vec<(String, Value, St
         out.push((if theirs { "why.clutchTheirs" } else { "why.clutchOurs" }.into(), json!({"who": name(&r.clutch), "vs": r.vs}), format!("{} won a 1v{} clutch", name(&r.clutch), r.vs)));
     }
     // how it ended
-    out.push(("why.ended".into(), json!({"why": r.why, "won": won}), format!("the round ended by {}", if r.why.is_empty() { "elimination" } else { &r.why })));
+    out.push(("why.ended".into(), json!({"why": r.why, "won": won}), format!("the round ended by {}", if r.why.is_empty() || r.why == "elim" { "elimination" } else { &r.why })));
     // where the caller sent you
     if let Some((went, at)) = &r.you {
         if *went == 0 {
