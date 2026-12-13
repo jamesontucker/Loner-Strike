@@ -17,6 +17,7 @@ book ct won name=Era-style: anti-eco nade stack
 book ct gun name=Era-style: default 2-1-2
 book ct gun name=Era-style: 3-1-1 A heavy
 book ct gun name=Era-style: eco stack A
+book ct gun name=Era-style: 3-1-1 A heavy
 plan t when=pistol id=pir-era-pistola src=era-style era=all conf=inferred ref=generic-template name=Era-style: pistol A rush
 group 4 for=bomb name=East stairs
 stop 1900 800 256
@@ -230,7 +231,7 @@ post -225 -650 96
 post 450 -300 52
 post -300 -825 96
 post 0 -500 -64
-plan ct often=often id=pir-era-ct212 src=era-style era=all conf=inferred ref=generic-template name=Era-style: default 2-1-2
+plan ct often=rarely id=pir-era-ct212 src=era-style era=all conf=inferred ref=generic-template name=Era-style: default 2-1-2
 group 2 name=A: east and low door
 stop -2618 39 144
 stop -1600 -100 148
@@ -280,7 +281,7 @@ stop -1400 1700 96
 stop -1728 2400 224
 stop -1100 2000 96 do=hold on=contact throw=flash
 post -1728 2400 224
-plan ct id=pir-era-ct311 src=era-style era=all conf=inferred ref=generic-template name=Era-style: 3-1-1 A heavy
+plan ct id=pir-era-ct311 src=era-style era=all conf=inferred ref=generic-template often=often name=Era-style: 3-1-1 A heavy
 group 3 name=A: east, low door, back
 stop -2618 39 144
 stop -1600 -100 148
@@ -328,7 +329,7 @@ stop -1400 1700 96
 stop -1728 2400 224
 stop -1100 2000 96 do=hold on=contact throw=he
 post -1728 2400 224
-plan ct when=broke buy=save id=pir-era-cteco src=era-style era=all conf=inferred ref=generic-template name=Era-style: eco stack A
+plan ct when=broke buy=save id=pir-era-cteco src=era-style era=all conf=inferred ref=generic-template often=rarely name=Era-style: eco stack A
 group 3 gun=save name=A, HEs
 stop -2618 39 144
 stop -1600 -100 148
