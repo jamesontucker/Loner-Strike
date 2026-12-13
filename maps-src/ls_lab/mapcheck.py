@@ -19,9 +19,10 @@ the areas at their foot and their top (players and bots climb; creatures don't).
   items      weapon spawners, loot crates, supply drops (ground within 80), the armory (lst_shop)
              and every ls_marker are on the walk from the CT spawns (the armory within 96: its
              shopkeeper stands behind a counter you buy across)
-  creatures  from every wave spawner a creature (walking, no ladders) reaches a barricade; with every
-             barricade standing it can't reach a CT spawn or the base (lst_base), so no way in skips
-             the gates; and each barricade is reached by at least one spawner
+  creatures  from every ground wave spawner a creature (walking, no ladders) reaches a barricade; with
+             every barricade standing it can't reach a CT spawn or the base (lst_base), so no way in
+             skips the gates; and each barricade is reached by at least one spawner. Air spawners
+             (air=1, or 96+ over the floor) bring fliers only: they need open air, not a route
   ladders    joined at the foot and at the top
   areas      the nav has at most --max-areas areas (6000: the brain builds its map knowledge only
              for navs up to that)
@@ -333,10 +334,30 @@ def main():
             cx, cy = (a["x0"] + a["x1"]) / 2, (a["y0"] + a["y1"]) / 2
             if base[0] <= cx <= base[3] and base[1] <= cy <= base[4] and base[2] <= a["z"] <= base[5]:
                 base_areas.add(a["id"])
-    sp = [origin(kv) for kv in ents if kv.get("classname") == "ls_wave_spawner"]
+    # an air spawner (air=1, or 96+ over the floor, as gm_components reads it) brings fliers only: they come in
+    # over the base by design, so it isn't a walking route; it needs open air (a standing hull) where it is
+    sp, air = [], []
+    for kv in ents:
+        if kv.get("classname") != "ls_wave_spawner":
+            continue
+        o = origin(kv)
+        t = h.trace((o[0], o[1], o[2] + HALF + 8), (o[0], o[1], o[2] - 2000))
+        over = o[2] - t["end"][2] + HALF if t["frac"] < 1 and not t["startsolid"] else 0
+        (air if kv.get("air", "0") not in ("", "0") or over >= 96 else sp).append((o, over))
+    sp = [o for o, _ in sp]
     reached = set()
     leak = 0
-    print("creatures: %d wave spawners, %d barricades%s" % (len(sp), len(gates), ", base %d areas" % len(base_areas) if base else ""))
+    print("creatures: %d wave spawners (%d ground, %d air), %d barricades%s" % (len(sp) + len(air), len(sp), len(air), len(gates),
+                                                                         ", base %d areas" % len(base_areas) if base else ""))
+    for o, over in air:
+        t = h.trace((o[0], o[1], o[2] + HALF), (o[0], o[1], o[2] + HALF))
+        clear = not t["startsolid"]
+        print("  air spawner %5d %5d z %d: fliers only, %d over the floor, %s" % (o[0], o[1], o[2], over, "open air" if clear else "IN A SOLID"))
+        if not clear:
+            ok = False
+    if not sp:
+        print("  NO GROUND SPAWNER: walkers would come from the air spawners")
+        ok = False
     for o in sp:
         t = h.trace((o[0], o[1], o[2] + HALF + 8), (o[0], o[1], o[2] - 400))
         a = area_at(areas, o[0], o[1], t["end"][2] - HALF, r=96, dz=32)
