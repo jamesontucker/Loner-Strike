@@ -229,3 +229,71 @@ Known v1 items, left as they are (the coordinator's call; also in maps-src/ls_la
 - the ladder-head drop: creatures that came in through G5 / G6 drop into the atrium through the gap in the gallery's
   east railing. Not a gate bypass; a rail or a blocker is an option for the edit;
 - the 24-bot frame time, waiting for a quiet bench.
+
+### 2026-12-12 — ls_lab pass 2: a Half-Life-style research facility (textures, brushwork, stock models)
+The user walked v1: "it's ok, but the lab should use more lab-like textures and structures that are available in
+cstrike, like things from HL". Regenerated with build_map.py (not hand-edited yet; the hand edit comes after this).
+- **What every player has** (Steam depot manifests in the Mac bottle's depotcache): depot 1 is the shared GoldSrc base
+  (valve/: halflife.wad, xeno.wad, liquids.wad and Half-Life's whole valve/models and valve/sprites), installed with
+  depots 2 (hl.exe, the engine) and 3 (platform) for every GoldSrc game; depot 11 is cstrike/ (cstrike.wad, cs_dust.wad,
+  cstrike/models), which CZ also loads (czero/liblist.gam fallback_dir "cstrike"). CZ's czero/ (depot 81) isn't used.
+  Server side, hlds (app 90) has the same valve/models. Nothing new in the .res.
+- **Textures:** halflife.wad's lab families by room (README "Pass 2"). Walls are textured from the corner of the room
+  they face; 160-high panels from the floor (the ground floor's top 16 repeats the panel's bottom strip; a separate
+  160-176 band cost ~300 faces for little); wall u axes are now right-handed for every side (signs and screens read
+  the right way round). v1's ceiling panels were ~LIGHT3A, which is a red strip: fixtures are now LITEPANEL1 (labs,
+  containment, decon, cells), +0~FIFTS_LGHT01/06 troffers (lobby, gallery, offices, cafe, armory), ~LIGHT5A tubes
+  (control, server) and ~LIGHT3F elsewhere, each at its texture's own size.
+- **Brushwork:** octagonal specimen tanks (glass func_wall + liquid func_illusionary + base, cap, feed pipe; 4 burst),
+  the specimen lab's breached test chamber (observation glass, a crystal on a pedestal under the emitter), computer
+  banks, monitors and keyboards on desks and benches, lockers, shower stalls and the decon arch, vending machines and
+  the coffee counter, rack faces + cable trays + the cooling bank, a duct and pipes in the service corridor, sprinkler
+  lines, round boilers with flues, a catwalk over the boiler hall, the out-of-order lift (both floors), hazard frames
+  inside every gate, signs and warnings (no HL names or logos), hanging ceiling tiles with their holes.
+- **Models** (env_sprite; 79 props, 19 files): scientist (dead poses), barnacle, headcrab / floater / leech in tanks,
+  crystal, sat_globe (the atrium's globe, on a cable from the middle beam, turning), filecabinet, forklift, loader,
+  w_isotopebox, can, five gib models as debris, glow01.spr; cstrike's pallet_with_bags. NULL brushes round the big ones
+  from 1 over the floor (players and bullets meet them; the floor face under them stays, which their lighting samples).
+- **Validator** (new): models rest on what they say (floor footprint / ceiling / inside a tank's glass / a cable),
+  aren't buried in walls or props and aren't on spawns; wall decals have a wall behind them; screens and keyboards
+  stand on something; overlaps inside a tank, a hanging tile or a set are allowed.
+- **Barricades moved inward** (all six: the frame at 16..28 into the 32-deep opening, was 4..16): with the frame at
+  the outer end, its centre was 10 u from the yard's nav and 22 from the base's. In the c10 sims bots stood outside
+  G1/G2 for minutes; after the move the parking lot / G2 time at 24 bots went 15 % to 3 % (downs there 20 to 5). G1
+  is only partly better (see below).
+- **Gates:** compiled (SDHLT 1.3.1 Linux in the PC's WSL, -low, 6 threads, nice 15; Normal + Final in one: vis -full,
+  rad -extra): no leak, no warnings; worldfaces 3709 (11.3 %; v1 ~2560), clipnodes 5928 (18.1 %), AllocBlock 14/64,
+  61 brush models; 270 of 512 model precache slots in game (v1 232). navgen 379 areas (v1 329); mapcheck all pass,
+  on the navgen nav and on the analyzed one. bot_nav_analyze 16 s (on the bench, saved the nav with spots); .lsv built
+  in 1.8 s of work (175 KB). Overview re-rendered with headless_overview (same frame: zoom 1.5, origin 0 -32 0,
+  rotated); .res unchanged (stock models only).
+- **Render budget** (our renderer: world faces in the PVS and the view frustum, what the engine draws): worst of 102
+  cameras 795 (v1 508 on the same cameras), median 92 (v1 75); the PVS is as wide as v1's (the props add faces to it,
+  not leaves). Model triangles in view at most 1,882.
+- **Screenshots:** S:\ls-agents\lslab2\render on the PC (render.py: BSP + WAD textures + lightmaps + studio models; no
+  game client needed); before/after sheets in ~/loner-strike-bench/maps-pass2/ls_lab/.
+- **The real game, c10:** the bench server (~/lslab2/srv on testbench_ubuntu, a copy of int120-c10q) with the c10
+  brain (cs.so sha256 95d52a11, = ~/int120-c10b's build of ls-120cut10) and all 35 plugins compiled from cut10-120 as
+  setup does; each run starts in Classic and gamemodes.amxx's map preset reloads ls_lab in Last Stand. Measurement
+  plugin only logs. -nomaster +sv_lan 1 +ip 127.0.0.1, nice 10; 3-4 other agents' servers on the bench throughout.
+  | bots | v1 waves held / end | pass 2 waves held / end | v1 p99 (load) | pass 2 p99 (load) |
+  |---|---|---|---|---|
+  | 8 | 8 (overrun w9), 3 (overrun w4) | 7 (overrun w8), 3 (overrun w4) | 13, 12 ms | 11, 11 ms |
+  | 12 | 8 (nobody w9), 10 held | 10 held, 10 held | 15, 17 ms | 11, 19 ms |
+  | 24 | 10 held | 8 (overrun w9) | 26 ms (2.0) | 61 ms (4.2, four other servers) |
+  | 7 + stand-in | 1 (bots lost w2) | 1 (bots lost w2) | 17 ms | 11 ms |
+  ls_outpost (c10, for scale): 8 bots 10 held, 12 and 24 bots fell on wave 10 (everyone down). 0 AMXX / run time
+  errors in every run, no precache errors. None of the new props is a death or stuck cluster. The stand-in client
+  joins CT, starts the waves (lst_wait_human), stands still and goes down; the bots' 30 s last chance ends the stand
+  on wave 2, the mode's rule for a person who does nothing (same on v1).
+- **Map-side, left for the user:** the truck-yard balcony + ladder is a way out with no gate. Bots that go out (0-34
+  ladder get-ons a run) stand pressed against G1's barricade from the yard side with no hold (156 of 1,003 hold
+  samples; G1's hold spot is inside, at -970 15), apparently pathing back in through the standing barricade. Options:
+  close the west balcony door to bots, a one-way drop, move its supply drops; or brain side (below).
+- **Brain / plugin side (for the coordinator):** bots path toward / wait at a standing barricade (blocks_bots) from
+  outside; gm_laststand's overrun fall-back fires 10-32 times a run and keeps hold time near 1 % and upper-floor shots
+  under 15 %; the upgrade bench is used 0-1 times a run; the brain's stuck-cut and ladder-queue skills are off in Last
+  Stand (mode bit 128), so its stuck counters never log there; a second "down" is logged for a person already down
+  when the stand falls. The lslab-120 gm_laststand arm (one 8-bot run): more upper-floor time (19 % vs ~11 %), same
+  result.
+- Bench harness: ~/lslab2 (run.sh, chain.sh, chain_after.sh, prep.sh, parse.py, measure/gm_lsmeasure2.sma, out/).

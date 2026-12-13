@@ -2,7 +2,40 @@
 
 **Kestrel Annex**: a research lab overrun by its own experiments, at night, built for Last Stand (ls_* maps
 start in Last Stand through mappresets.ini). Our own layout; textures only from cs_dust.wad, cstrike.wad (CS 1.6)
-and halflife.wad, Half-Life's `night` sky, stock ambience sounds. Players download only the map.
+and halflife.wad, Half-Life's `night` sky, stock ambience sounds, stock models. Players download only the map.
+
+**Pass 2 (2026-12-12): a Half-Life-style research facility.** The inside is retextured from halflife.wad (Black Mesa's
+own lab walls, tiles, computer and screen faces, lab light panels, hazard stripes, glass, ducts, lift doors, signs)
+and dressed with brushwork and stock models. Our own place: no HL layouts, and no signs with HL names or logos (no
+Black Mesa, Lambda, sector or people's names; generic ones such as "loading dock", "hazardous materials bay", "test
+firing chamber", "caution blast danger"). Hand-editing in the map editor comes after this pass.
+- **What every player has, checked in Steam's depot manifests:** depot 1 (Steam's shared GoldSrc base, installed
+  with hl.exe's depots 2 and 3 for every GoldSrc game, CS 1.6 and Condition Zero included) holds valve/halflife.wad
+  and valve/models (Half-Life's whole model set); depot 11 holds cstrike/ (cstrike.wad, cs_dust.wad, cstrike/models),
+  which CZ loads too (czero/liblist.gam: fallback_dir "cstrike"). CZ's own czero/ models are not used (CS 1.6 players
+  don't have them). Nothing goes in the .res.
+- **Models** (env_sprite props, not solid; 19 files, 75 props): valve/models scientist (dead poses), barnacle,
+  headcrab / floater / leech (in specimen tanks), crystal (the test chamber's sample), sat_globe (the atrium's turning
+  globe), filecabinet, forklift, loader, w_isotopebox, can, glassgibs / computergibs / ceilinggibs / office_gibs /
+  metalplategibs (debris), sprites/glow01.spr (alarm lamps); cstrike/models pallet_with_bags. The big ones (forklift,
+  loader, pallet, filing-cabinet rows) have a NULL brush round their body, from 1 over the floor (so the floor under
+  them keeps the face their lighting samples), which stops players and bullets.
+- **Per room:** the atrium and lobby: marble-checker floor, striped lobby panels, ceiling-tile troffers, the hanging
+  globe, the out-of-order lift (doors on both floors), crates as cover, hanging ceiling tiles; the specimen lab: white
+  lab panels, tile floor, three specimen tanks (one burst), the breached test chamber behind observation glass, a
+  computer bank with microscope screens; the containment corridor and the cells: white tile, tanks where the vats were,
+  the blast door's hazard frame and warning, a barnacle, a broken vent, red alarm lamps; labs A and B: lab walls and
+  tile, benches with screens and sample cases, computer banks, lockers, a tank each; the server room: rack faces,
+  cable trays, the blue cooling bank; the control room: consoles with screens, radar and map screens over them; decon:
+  white brick, grate floor, glassed showers, the decon arch, sprinkler lines; records, the offices and the archive:
+  carpet, desks with screens and keyboards, filing cabinets, bookshelves; the cafeteria: vending machines, the coffee
+  counter; the cargo bay: diamond plate, crates, a pallet, the loading-dock sign and stripes; maintenance: a pump set,
+  pipes; the boiler hall: round boilers with flues, a catwalk overhead; the hangar: the cargo loader. Every gate has a
+  hazard-striped frame on its inside. Walls are textured from the corner of the room they face, at their own size
+  (the ground floor's 176 is a 160-high panel from the floor up; its bottom rows repeat as a strip under the ceiling).
+- **The validator** also checks models (floor ones on something, ceiling ones under a ceiling, specimens inside a
+  tank's glass, none buried in a wall or prop, none on a spawn), wall decals (a wall behind each) and screens and
+  keyboards (a desk under them).
 
 | File | What |
 |---|---|
@@ -89,19 +122,28 @@ yards and approaches the map is about 4900 x 3700.
 - 32 CT spawns: 14 on the atrium floor, 10 on the gallery, 8 in the control room. 32 T spawns (only when Last Stand
   runs without creatures): 16 in the truck yard, 16 in the cell corridor.
 
-## Known v1 items (left for the hand edit)
+## Known items (left for the hand edit)
 
-From the bench sims (Last Stand, Normal, waves 1-10; docs/notes/MapBuilder.md has the numbers):
-- **8 bots** reach wave 10 in 2 of 3 runs. **12 bots**: none of 3 (8, 8, 3); waves grow with the defenders.
-- **Upper-floor shots** are 9-12 % of the defenders' (the aim was 20 %). Bots seldom stand at their gallery spots:
-  their own fighting takes them off a hold, and 2-3 are usually outside repairing G5 and G6.
+From the bench sims of pass 2 (the shipped c10 brain and plugins, Last Stand started by the map preset, Normal,
+waves 1-10; docs/notes/MapBuilder.md has the numbers):
+- **Waves held, v1 then pass 2:** 8 bots 8, 3 then 7, 3; 12 bots 8, 10 then 10, 10; 24 bots 10 then 8 (that run on a
+  bench at load 4.2 against 2.0). Every loss is a fall-back / overrun or everyone down, as on v1.
+- **The truck-yard balcony is a way out with no gate:** bots go offices, balcony door, down the ladder, and some then
+  wait pressed against G1's barricade from the yard side (they path back in through the closed gate). Pass 2 moved
+  every barricade to the inner end of its opening, which mostly cured the same thing at G2 (parking-lot time 15 % to
+  3 % at 24 bots) and halved the downs outside G1 in most runs, but bots still go out by that ladder. Options for the
+  edit: close the west balcony door to bots, make the balcony a one-way drop, or move its supply drops; or fix it
+  plugin/brain side (no path through a standing barricade).
+- **Upper-floor shots** are under 15 % of the defenders' (the aim was 20 %), hold-spot time about 1 %: gm_laststand's
+  fall-back sends everyone to the middle 10-30 times a run.
 - **The ladder-head gap** in the gallery's east railing: creatures that came up through G5 / G6 (or the stairs) drop
   through it, 192 down, into the atrium. Not a way past a gate; a rail or a blocker in the gap stops it if you want.
-- **24-bot frame time** isn't measured yet (the shared bench was busy; it needs a quiet one).
+  The gap is also the biggest idle spot for bots (a few dozen bot-seconds a run).
 
 ## Hand-edited source
 
-The user hand-edits v1 in the Loner-Strike map editor (Import `ls_lab.map`, then save the editor's own `.lsmap`;
+Not hand-edited yet: pass 2 was regenerated with `build_map.py`. Hand-editing comes after this pass. The user
+hand-edits it in the Loner-Strike map editor (Import `ls_lab.map`, then save the editor's own `.lsmap`;
 also what GameBanana's AI policy needs). **From then on the hand-edited file is the source: do not run
 `build_map.py` over it** (it would wipe the edits). After a hand edit: compile, `navgen.py` + `mapcheck.py`, load the
 map once for the .lsv and `bot_nav_analyze`, redo the overview and .res.

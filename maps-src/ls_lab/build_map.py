@@ -39,37 +39,60 @@ PAD_Z = 64                   # the helipad's deck
 GATE_W, GATE_H = 128, 96
 
 # ---------------------------------------------------------------------------------------
-# looks: wall / floor / ceiling textures and lightmap scale per kind of space
+# looks: wall / floor / ceiling textures and lightmap scale per kind of space.
+# Pass 2 (2026-12-12): a Half-Life-style research facility from halflife.wad (every CS 1.6 and CZ install has it:
+# Steam's shared GoldSrc base depot). Walls are banded by height (absolute z): the ground floor's 176 is a 160-high
+# panel texture from the floor up plus a 16 trim under the ceiling; the upper floor's 160 is one panel exactly. Each
+# face's texture starts at the corner of the room it faces (no half panels at corners, bands at the right height).
+# A wall entry is a texture, or a list of (z top, texture) bands, the last one with None for "everything above".
+def BANDS(low, up=None, high=None):
+    """(z top, texture, z where the texture's top row sits): the ground floor's 176 shows a 160-high panel from the
+    floor up (its bottom rows, a kick plate or grille, repeat as a strip under the ceiling); the slab edge seen from
+    the atrium; the upper floor's 160 exactly; the atrium's shaft over the gallery"""
+    return [(176, low, 160), (192, "C1A1_TRIM2", 192), (352, up or low, 352), (None, high or up or low, None)]
+
+
 STYLES = {
-    "atrium":  ("C1A1_W1", "C2A4_FLR1", "FIFTIES_CEIL01", 2),
-    "gallery": ("C1A1_W1", "C1A1_FLR1", "FIFTIES_CEIL01", 2),
-    "door":    ("LAB1_W8A2", "C1A1_FLR1", "LAB1_W8A2", 1),
-    "gate":    ("LAB1_TRIM1", "C1A1_FLR1", "LAB1_W8A2", 1),
-    "cargo":   ("CRETE4_WALL01", "CRETE4_FLR01", "CRETE3_CEIL01", 1),
-    "lab":     ("FIFTIES_WALL03", "FIFTIES_FLR02", "FIFTIES_CEIL01", 1),
-    "lab2":    ("C2A4_W1H", "C2A4_FLR1", "C1A1_C1", 1),
-    "service": ("CRETE3_WALL01", "CRETE2_FLR01", "CRETE3_CEIL01", 1),
-    "cafe":    ("FIFTIES_WALL12", "FIFTIES_FLR01", "FIFTIES_CEIL01", 1),
-    "lobby":   ("C1A1_W1", "C2A4_FLR1", "C1A1_C1", 1),
-    "office":  ("FIFTIES_WALL03", "LAB1_FLOOR2", "FIFTIES_CEIL01", 1),
-    "contain": ("METAL_WALL04", "LAB1_FLOOR1", "DRKMTLT_CEIL01", 1),
-    "armory":  ("LAB1_W1A", "C1A1_FLR1", "CRETE3_CEIL01", 1),
-    "decon":   ("LAB1_W8A2", "DRKMTLT_FLR01", "C1A1_C1", 1),
+    "atrium":  (BANDS("C1A0_W1D1", "C1A0_W1D4", "C1A1_W1"), "LAB1_FLR4", "FIFTIES_CEIL01", 1),
+    "gallery": (BANDS("C1A0_W1D1", "C1A0_W1D4", "C1A1_W1"), "C1A0_LABFLRB", "FIFTIES_CEIL01", 1),
+    "door":    ("LAB1_PANEL1C", "C1A1_FLR1", "LAB1_PANEL1D", 1),
+    "gate":    ("C2A3_GAR1", "C1A1_FLR1", "LAB1_PANEL1D", 1),
+    "cargo":   (BANDS("C3A1B_W1"), "GENERIC015V2", "BABTECH_CEIL01", 1),
+    "lab":     (BANDS("C1A0_LABW5"), "C1A0_LABFLR", "FIFTIES_CEIL01", 1),
+    "lab2":    (BANDS("LAB5_W1A"), "DRKMTLT_FLR01", "LAB1_W8CEIL1", 1),
+    "service": (BANDS("C2A4E_W1"), "C1A1_FLR2A", "C1A0_C1", 1),
+    "cafe":    (BANDS("C1A0_W1D3"), "FIFTIES_FLR03", "FIFTIES_CEIL01", 1),
+    "lobby":   (BANDS("C1A0_W1D1"), "LAB1_FLR4", "FIFTIES_CEIL01", 1),
+    "office":  (BANDS("C1A0_W1D5"), "LAB1_FLR9", "FIFTIES_CEIL01", 1),
+    "contain": (BANDS("FREEZERC2"), "DRKMTLT_FLR01", "LAB1_W8CEIL1", 1),
+    "armory":  (BANDS("C3A1B_W3"), "C1A1_FLR1", "BABTECH_CEIL02", 1),
+    "decon":   (BANDS("C1A3WALL06"), "LAB1_W8FLR1C", "LAB1_W8CEIL1A", 1),
     "control": ("DRKMTLT_WALL07", "DRKMTLT_FLR01", "DRKMTLT_CEIL01", 1),
-    "server":  ("C3A1_W1", "LAB1_W8FLR1", "DRKMTLT_CEIL01", 1),
-    "maint":   ("CRETE2_WALL01", "CRETE2_FLR01", "CRETE3_CEIL01", 1),
+    "server":  ("DRKMTLT_WALL07A", "C2A4_FLR1", "DRKMTLT_CEIL01B", 1),
+    "maint":   (BANDS("C3A1B_W3"), "GENERIC015V", "BABTECH_CEIL01", 1),
     "yard":    ("OUT_WALL7", "OUT_PAV3", "SKY", 2),
     "park":    ("CRETE3_WALL01", "OUT_PAV3", "SKY", 2),
     "svcyard": ("OUT_WALL7", "CRETE2_FLR02", "SKY", 2),
     "pad":     ("CRETE3_WALL01", "OUT_PAV3", "SKY", 2),
     "garage":  ("CRETE2_WALL02", "CRETE4_FLR01", "CRETE3_CEIL02A", 1),
-    "hangar":  ("OUT_ROOF2", "CRETE4_FLR01", "OUT_ROOF2", 2),
-    "boiler":  ("CRETE4_WALL01", "CRETE4_FLR03", "CRETE3_CEIL02A", 2),
-    "cellblk": ("C3A1_W2", "CRETE2_FLR03", "CRETE3_CEIL01", 1),
-    "cell":    ("LAB1_W6", "CRETE2_FLR03", "CRETE3_CEIL01", 1),
+    "hangar":  ("SILO2_COR", "GENERIC015V", "SILO2_COR", 2),
+    "boiler":  ("C1A4TNNL1", "GENERIC015V", "BABTECH_CEIL03", 2),
+    "cellblk": ("C1A3WALL05", "DRKMTLT_FLR01", "LAB1_W8CEIL1", 1),
+    "cell":    ("FREEZERC2", "DRKMTLT_FLR01", "LAB1_W8CEIL1", 1),
     "outfall": ("C3A1_W2", "OUT_MUD1", "CRETE3_CEIL02A", 1),
     "well":    ("C1A1_W1", "C1A1_W1", "SKY", 1),
 }
+
+
+def wall_band(style, z, room_top):
+    """the wall texture at height z, and the z of its top row (texture alignment)"""
+    w = STYLES[style][0]
+    if isinstance(w, str):
+        return w, room_top
+    for top, t, row0 in w:
+        if top is None or z < top:
+            return t, (min(row0, room_top) if row0 is not None else room_top)
+    return w[-1][1], room_top
 
 
 class Vol:
@@ -202,12 +225,40 @@ V("outfall", -1088, -1920, 0, -832, -1536, 176, "outfall", light=(GREEN + " 70",
 
 
 def tex_axes(n):
+    """Valve 220 axes for a face with outward normal n: floors and ceilings x right / y up; walls with u to the
+    right of someone facing the wall (so signs and screens read the right way round on every side)"""
     ax = max(range(3), key=lambda i: abs(n[i]))
     if ax == 2:
         return (1, 0, 0), (0, -1, 0)
     if ax == 0:
-        return (0, 1, 0), (0, 0, -1)
-    return (1, 0, 0), (0, 0, -1)
+        return (0, 1 if n[0] > 0 else -1, 0), (0, 0, -1)
+    return (-1 if n[1] > 0 else 1, 0, 0), (0, 0, -1)
+
+
+# texture sizes (from the WADs when they're on this computer, else from texsizes.json written by the last run)
+TEXSIZE = {}
+WAD_DIRS = [d for d in os.environ.get("LS_WAD_DIRS", "").split(os.pathsep) if d] + [
+    os.path.expanduser("~/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Loner-Strike Servers/.base/valve"),
+    os.path.expanduser("~/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Loner-Strike Servers/.base/cstrike")]
+WAD_FOUND = []
+for _w in WADS:
+    for _d in WAD_DIRS:
+        _p = os.path.join(_d, _w)
+        if os.path.isfile(_p):
+            _data = open(_p, "rb").read()
+            _, _n, _off = struct.unpack_from("<4sii", _data, 0)
+            for _i in range(_n):
+                _e = _off + _i * 32
+                _fo, _dsz, _sz, _typ = struct.unpack_from("<iiib", _data, _e)
+                _name = _data[_e + 16:_e + 32].split(b"\0")[0].decode("latin-1").upper()
+                if _typ == 0x43:
+                    TEXSIZE.setdefault(_name, struct.unpack_from("<II", _data, _fo + 16))
+            WAD_FOUND.append(_w)
+            break
+TEXSIZE_FILE = os.path.join(HERE, "texsizes.json")
+if len(WAD_FOUND) < len(WADS) and os.path.isfile(TEXSIZE_FILE):
+    import json as _json
+    TEXSIZE.update({k: tuple(v) for k, v in _json.load(open(TEXSIZE_FILE)).items()})
 
 
 # for an outward normal n: two tangents a, b with a x b = n (Quake's plane from 3 points)
@@ -234,16 +285,33 @@ class Brush:
 
     def text(self):
         out = ["{"]
-        for p0, p1, p2, tex, n, scale in self.faces:
+        for f in self.faces:
+            p0, p1, p2, tex, n, scale = f[:6]
+            off = f[6] if len(f) > 6 and f[6] else (0, 0)
+            su, sv = scale if isinstance(scale, tuple) else (scale, scale)
             u, v = tex_axes(n)
+            ou, ov = off
+            w, h = TEXSIZE.get(tex.upper(), (0, 0))
+            if w:
+                ou %= w
+            if h:
+                ov %= h
             pts = " ".join("( %s %s %s )" % tuple(fmt(c) for c in p) for p in (p0, p1, p2))
-            out.append("%s %s [ %d %d %d 0 ] [ %d %d %d 0 ] 0 %s %s" % (pts, tex, *u, *v, fmt(scale), fmt(scale)))
+            out.append("%s %s [ %s %s %s %s ] [ %s %s %s %s ] 0 %s %s" % (pts, tex, *(fmt(c) for c in u), fmt(round(ou, 3)),
+                                                                     *(fmt(c) for c in v), fmt(round(ov, 3)), fmt(round(su, 5)), fmt(round(sv, 5))))
         out.append("}")
         return "\n".join(out)
 
 
+def tex_spec(t, scale=1):
+    """a face's look: "TEX", (tex, scale), (tex, scale, (uoff, voff)); scale may be (su, sv)"""
+    if isinstance(t, tuple):
+        return t[0], (t[1] if len(t) > 1 else scale), (t[2] if len(t) > 2 else None)
+    return t, scale, None
+
+
 def box6(x0, y0, z0, x1, y1, z1, tex, scale=1, kind="prop", group=""):
-    """an axis-aligned box; tex maps each outward normal in FACES to a texture"""
+    """an axis-aligned box; tex maps each outward normal in FACES to a texture (see tex_spec)"""
     assert x1 > x0 and y1 > y0 and z1 > z0, (x0, y0, z0, x1, y1, z1)
     faces = []
     for n in FACES:
@@ -251,9 +319,33 @@ def box6(x0, y0, z0, x1, y1, z1, tex, scale=1, kind="prop", group=""):
         p1 = (x1 if n[0] > 0 else x0, y1 if n[1] > 0 else y0, z1 if n[2] > 0 else z0)
         p0 = tuple(p1[i] + 64 * a[i] for i in range(3))
         p2 = tuple(p1[i] + 64 * b[i] for i in range(3))
-        t = tex[n]
-        faces.append([p0, p1, p2, t[0], n, t[1]] if isinstance(t, tuple) else [p0, p1, p2, t, n, scale])
+        t, s, off = tex_spec(tex[n], scale)
+        faces.append([p0, p1, p2, t, n, s, off])
     return Brush(faces, (x0, y0, z0, x1, y1, z1), kind, group)
+
+
+def face_rect(bb, n):
+    """a box face's extent along its texture axes: (u0, u1, v0, v1) in texture-axis coordinates (P . axis)"""
+    x0, y0, z0, x1, y1, z1 = bb
+    u, v = tex_axes(n)
+    cs = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    us = [dot(c, u) for c in cs]
+    vs = [dot(c, v) for c in cs]
+    return min(us), max(us), min(vs), max(vs)
+
+
+def fit(tex, bb, n, tiles=(1, 1), size=None):
+    """the texture stretched to fill exactly this box face (tiles across u, v): signs, screens, panels"""
+    w, h = size or TEXSIZE.get(tex.upper(), (64, 64))
+    u0, u1, v0, v1 = face_rect(bb, n)
+    su, sv = (u1 - u0) / (w * tiles[0]), (v1 - v0) / (h * tiles[1])
+    return (tex, (su, sv), (-u0 / su, -v0 / sv))
+
+
+def at(tex, bb, n, scale=1):
+    """the texture at its own size, starting at this box face's corner (top left)"""
+    u0, u1, v0, v1 = face_rect(bb, n)
+    return (tex, scale, (-u0 / scale, -v0 / scale))
 
 
 def box(x0, y0, z0, x1, y1, z1, side, top=None, bottom=None, scale=1, hidden=(), kind="prop", group=""):
@@ -431,13 +523,16 @@ def face_tex(i, j, k, n):
         return None
     v = VOLUMES[o]
     wall, floor, ceil, scale = STYLES[v.style]
-    if n == (0, 0, 1):
-        return (floor, scale)
-    if n == (0, 0, -1):
-        return (ceil, scale)
+    room = v.b
+    u_ax, v_ax = tex_axes(n)
+    u0 = min(dot(c, u_ax) for c in ((room[0], room[1], 0), (room[3], room[4], 0)))
+    if n == (0, 0, 1) or n == (0, 0, -1):
+        v0 = min(dot(c, v_ax) for c in ((room[0], room[1], 0), (room[3], room[4], 0)))
+        return (floor if n[2] > 0 else ceil, scale, (round(-u0 / scale, 3), round(-v0 / scale, 3)))
     if v.sky and SIDE_OF[n] in v.sky and zs[k] >= v.sky_z:
         return ("SKY", scale)
-    return (wall, scale)
+    tex, top = wall_band(v.style, zs[k], room[5])
+    return (tex, scale, (round(-u0 / scale, 3), round(top / scale, 3)))
 
 
 solid_cells = [ix for ix in range(len(owner)) if owner[ix] < 0]
@@ -521,7 +616,7 @@ world.brushes.append(box(WX0, WY0, SKY_Z, WX1, WY1, SKY_Z + 16, "SKY", kind="sky
 # ---------------------------------------------------------------------------------------
 # details: stairs, ladders, raised blocks, railings
 STAIRS, LADDERS = [], []
-CONC, STEP_TOP, RAIL, METAL = "CRETE4_WALL01", "C1A1_FLR1", "CSTRIKE_ME4METL", "CSTRIKE_ME4METL"
+CONC, STEP_TOP, RAIL, METAL = "C1A4TNNL1", "C1A1_FLR1", "LAB1_GDPNL5", "METAL_BORD01"
 
 
 def stairs(xa, ya, xb, yb, z0, z1, toward, side=CONC, top=STEP_TOP, name=""):
@@ -558,7 +653,7 @@ def ladder(face, lo, hi, side, z_floor, z_top, name=""):
             return box(da, a0, z0, db, a1, z1, tex, top=top, hidden=hidden)
         return box(a0, da, z0, a1, db, z1, tex, top=top, hidden=hidden)
     back = {"w": (1, 0, 0), "e": (-1, 0, 0), "s": (0, 1, 0), "n": (0, -1, 0)}[side]
-    P(slab(0, 40, lo - 8, hi + 8, z_floor, z_floor + 40, "MltryCrteSd", top="MltryCrteTp", hidden=(back, (0, 0, -1))))
+    P(slab(0, 40, lo - 8, hi + 8, z_floor, z_floor + 40, ("C2A3_GAR3", 0.625), top="GENERIC015V", hidden=(back, (0, 0, -1))))
     D(slab(0, 4, lo, hi, z_floor + 40, z_top, METAL, hidden=(back, (0, 0, -1))))
     brush_ent("func_wall", [slab(5, 7, lo + 4, hi - 4, z_floor + 48, z_top - 2, "{CSTRIKE_LE6LAD")], rendermode=4, renderamt=255)
     lb = slab(8, 24, lo, hi, z_floor + 76, z_top + 24, "AAATRIGGER")
@@ -573,16 +668,334 @@ def ladder(face, lo, hi, side, z_floor, z_top, name=""):
 
 
 def rail(x0, y0, x1, y1, z, h=40, tex=RAIL):
-    D(box(x0, y0, z, x1, y1, z + h, tex, hidden=((0, 0, -1),)))
+    """a railing: solid (40 high, as before); horizontal bars on the sides, a flat metal cap"""
+    bb = (x0, y0, z, x1, y1, z + h)
+    t = {n: at(tex, bb, n) for n in FACES}
+    t[(0, 0, 1)] = "METAL_BORD01"
+    t[(0, 0, -1)] = "NULL"
+    D(box6(*bb, t))
+
+
+# ---------------------------------------------------------------------------------------
+# pass 2 helpers: decoration, convex shapes, wall decals and screens, tanks, models
+deco = Ent("func_detail", zhlt_detaillevel=1, zhlt_noclip=1)   # decoration: drawn, solid to bullets, not to movement
+ents.append(deco)
+
+
+def DC(b):
+    """decoration: signs, screens, pipes and ducts overhead, trim (not in the clip hulls)"""
+    b.group = b.group or GROUP[0]
+    b.noclip = True
+    b.kind = "deco"
+    deco.brushes.append(b)
+    DETAIL.append((b, deco))
+    return b
+
+
+def convex(quads, tex, bounds, kind="prop"):
+    """a convex brush from its faces (each a list of 3+ corner points); tex: one texture spec or a function of the
+    face's outward normal"""
+    c = tuple(sum(p[i] for q in quads for p in q) / sum(len(q) for q in quads) for i in range(3))
+    faces = []
+    for q in quads:
+        p0, p1, p2 = q[0], q[1], q[2]
+        n = cross(sub(p0, p1), sub(p2, p1))
+        if dot(n, sub(p1, c)) < 0:
+            p0, p2 = p2, p0
+            n = (-n[0], -n[1], -n[2])
+        ln = math.sqrt(dot(n, n))
+        n = tuple(round(v / ln, 6) for v in n)
+        n = tuple(int(v) if abs(v) in (0.0, 1.0) else v for v in n)
+        t, s, off = tex_spec(tex(n) if callable(tex) else tex)
+        faces.append([p0, p1, p2, t, n, s, off])
+    b = Brush(faces, bounds, kind)
+    b.is_box = False
+    return b
+
+
+def octagon(r):
+    if r <= 6:          # a thin pipe: a square (four faces, not eight)
+        return [(r, -r), (r, r), (-r, r), (-r, -r)]
+    k = round(r * 0.41421)
+    return [(r, -k), (r, k), (k, r), (-k, r), (-r, k), (-r, -k), (-k, -r), (k, -r)]
+
+
+def prism(cx, cy, cz, r, length, side, cap=None, axis="z", cap2=None, kind="prop"):
+    """an octagonal prism (tanks, pipes, posts) of radius r: axis z from cz up, axis x / y from (cx|cy) along +x / +y
+    with (cx, cy, cz) the start of its centre line"""
+    cap = cap or side
+    cap2 = cap2 or cap
+    ring = octagon(r)
+
+    def P3(a, b, t):
+        if axis == "z":
+            return (cx + a, cy + b, cz + t)
+        if axis == "x":
+            return (cx + t, cy + a, cz + b)
+        return (cx + a, cy + t, cz + b)
+    lo = [P3(a, b, 0) for a, b in ring]
+    hi = [P3(a, b, length) for a, b in ring]
+    m = len(ring)
+    quads = [[lo[i], lo[(i + 1) % m], hi[(i + 1) % m], hi[i]] for i in range(m)] + [hi[:], lo[:]]
+    axv = {"z": (0, 0, 1), "x": (1, 0, 0), "y": (0, 1, 0)}[axis]
+
+    def tex(n):
+        d = dot(n, axv)
+        return cap if d > 0.9 else cap2 if d < -0.9 else side
+    pts = lo + hi
+    bb = tuple(min(p[i] for p in pts) for i in range(3)) + tuple(max(p[i] for p in pts) for i in range(3))
+    return convex(quads, tex, bb, kind)
+
+
+DECALS, SUPPORT = [], []      # wall decals (checked: a wall behind them), things standing on desks (checked: something under)
+
+
+def decal(tex, wall, at_xy, z0, w, h, n, depth=1, tiles=(1, 1), natural=False, solid=False):
+    """a sign / panel / screen flat on a wall: the wall's face at x or y = wall, facing n (the room side), centred at
+    at_xy along the wall, from z0 up, w wide and h high; the texture fills it (or at its own size if natural)"""
+    a0, a1 = at_xy - w / 2, at_xy + w / 2
+    if n[0]:
+        x0, x1 = (wall, wall + depth) if n[0] > 0 else (wall - depth, wall)
+        bb = (x0, a0, z0, x1, a1, z0 + h)
+    else:
+        y0, y1 = (wall, wall + depth) if n[1] > 0 else (wall - depth, wall)
+        bb = (a0, y0, z0, a1, y1, z0 + h)
+    face = at(tex, bb, n) if natural else fit(tex, bb, n, tiles)
+    DECALS.append((bb, n, tex))
+    t = {k: "NULL" for k in FACES}
+    t[n] = face
+    b = box6(*bb, t)
+    return D(b) if solid else DC(b)
+
+
+def screen(tex, x, y, z, n, w=24, h=18, depth=5, base=False):
+    """a monitor standing on a desk at (x, y, z): its screen faces n; a stand under it if base"""
+    if n[0]:
+        bb = (x - depth / 2, y - w / 2, z + (4 if base else 0), x + depth / 2, y + w / 2, z + (4 if base else 0) + h)
+    else:
+        bb = (x - w / 2, y - depth / 2, z + (4 if base else 0), x + w / 2, y + depth / 2, z + (4 if base else 0) + h)
+    t = {k: "FIFTIES_MON1B" if k == (-n[0], -n[1], -n[2]) else "METAL_BORD01" for k in FACES}
+    t[n] = fit(tex, bb, n)
+    t[(0, 0, -1)] = "NULL" if not base else "METAL_BORD01"
+    DC(box6(*bb, t))
+    SUPPORT.append(("screen", x, y, z))
+    if base:
+        DC(box(x - 4, y - 4, z, x + 4, y + 4, z + 4, "METAL_BORD01", hidden=((0, 0, -1),)))
+
+
+def keyboard(x, y, z, n, w=32):
+    """a flat keyboard on a desk in front of a screen facing n"""
+    if n[0]:
+        bb = (x - 6, y - w / 2, z, x + 6, y + w / 2, z + 1)
+    else:
+        bb = (x - w / 2, y - 6, z, x + w / 2, y + 6, z + 1)
+    t = {k: "NULL" for k in FACES}
+    t[(0, 0, 1)] = fit("FIFTIES_KEY", bb, (0, 0, 1))
+    SUPPORT.append(("keyboard", x, y, z))
+    DC(box6(*bb, t))
+
+
+def stripes(x0, y0, x1, y1, z=0, tex="STRIPES1"):
+    """hazard stripes on the floor (a 1-high decal)"""
+    bb = (x0, y0, z, x1, y1, z + 1)
+    t = {k: "NULL" for k in FACES}
+    t[(0, 0, 1)] = (tex, 0.5)
+    DC(box6(*bb, t))
+
+
+def frame(wall, a0, a1, z0, z1, n, jamb="C2A3_GAR1", head="C2A3_GAR2", w=16, depth=2):
+    """a hazard-striped frame round an opening in a wall (the wall's face at x|y = wall, facing n)"""
+    for c in (a0 - w / 2, a1 + w / 2):
+        decal(jamb, wall, c, z0, w, z1 - z0, n, depth)
+    decal(head, wall, (a0 + a1) / 2, z1, a1 - a0 + 2 * w, 16, n, depth)
+
+
+TANKS = []
+LIGHTS = []
+
+
+def shrink(bb, e=0.5):
+    return (bb[0] + e, bb[1] + e, bb[2] + e, bb[3] - e, bb[4] - e, bb[5] - e)
+
+
+def overlap(a, b):
+    return a[0] < b[3] and b[0] < a[3] and a[1] < b[4] and b[1] < a[4] and a[2] < b[5] and b[2] < a[5]
+
+
+def light(x, y, z, col, style=0):
+    keys = {"_light": col}
+    if style:
+        keys["style"] = style
+    LIGHTS.append((x, y, z))
+    return point("light", x, y, z, **keys)
+
+
+
+def tank(cx, cy, z, specimen=None, broken=False, r=30, h=112, liquid="!TOXICGRN", top=None, pipe=True, open_dir=(1, 0)):
+    """a specimen tank: a metal base, a glass cylinder (func_wall, see-through, solid), coloured liquid inside, a cap
+    and a feed pipe up to the ceiling (top); a specimen model floating in it. Broken: the glass is gone but a stub,
+    no liquid, shards on the floor"""
+    prev = GROUP[0]
+    group("tank:%d,%d" % (cx, cy))
+    rb = r + 6
+    D(prism(cx, cy, z, rb, 16, "C2A4_VAT1BRD", cap=fit("TRRM_VATA", (cx - rb, cy - rb, z, cx + rb, cy + rb, z + 16), (0, 0, 1))))
+    if broken:
+        brush_ent("func_wall", [prism(cx, cy, z + 16, r, 20, "GLASSGREEN")], rendermode=2, renderamt=90)
+        D(prism(cx, cy, z + h, rb, 16, "C2A4_VAT1BRD", cap="METAL_BORD01"))
+    else:
+        brush_ent("func_wall", [prism(cx, cy, z + 16, r, h - 16, "GLASSGREEN")], rendermode=2, renderamt=70)
+        brush_ent("func_illusionary", [prism(cx, cy, z + 18, r - 4, h - 34, liquid)], rendermode=2, renderamt=140)
+        D(prism(cx, cy, z + h, rb, 16, "C2A4_VAT1BRD", cap="METAL_BORD01"))
+    if pipe and top and top > z + h + 16:
+        DC(prism(cx, cy, z + h + 16, 6, top - (z + h + 16), "METAL_BORD01"))
+    TANKS.append((cx, cy, z, r, h, broken))
+    if specimen and not broken:
+        mdl, seq, fps, dz = specimen
+        model(mdl, cx, cy, z + dz, yaw=(cx * 7 + cy * 3) % 360, seq=seq, fps=fps, rest="tank")
+    if broken and open_dir:
+        ox, oy = open_dir
+        d = r + 50
+        model("models/glassgibs.mdl", cx + ox * d + oy * 0, cy + oy * d - ox * 22, z + 3, yaw=40 if ox else 130, body=(cx // 32) % 8)
+        model("models/glassgibs.mdl", cx + ox * (d + 30) + oy * 26, cy + oy * (d + 30) + ox * 26, z + 3, yaw=200, body=(cy // 32 + 3) % 8)
+    group(prev)
+
+
+# models: every one is in Steam's shared GoldSrc base (valve/models: halflife's own) or in cstrike/models, which
+# both CS 1.6 and Condition Zero (fallback_dir cstrike) load. Shown as env_sprite (not solid); the big ones get a
+# NULL brush round their body so players and bullets meet something (from 1 over the floor: the floor under it keeps
+# its face, which the model's lighting samples). Bounds per sequence, read from the .mdl files.
+MODEL_BB = {
+    ("models/scientist.mdl", 37): ((-34, -15, -2), (37, 26, 16)),
+    ("models/scientist.mdl", 38): ((-34, -25, -1), (37, 18, 10)),
+    ("models/scientist.mdl", 39): ((-10, -13, -4), (36, 15, 32)),
+    ("models/scientist.mdl", 40): ((-20, -25, -4), (30, 19, 28)),
+    ("models/scientist.mdl", 41): ((-41, -28, -1), (14, 22, 46)),
+    ("models/barnacle.mdl", 2): ((-19, -24, -114), (19, 23, 15)),
+    ("models/headcrab.mdl", 0): ((-11, -10, 0), (15, 9, 15)),
+    ("models/floater.mdl", 0): ((-19, -9, 1), (22, 9, 50)),
+    ("models/leech.mdl", 3): ((-7, -3, -1), (7, 3, 6)),
+    ("models/crystal.mdl", 0): ((-27, -27, 0), (26, 27, 94)),
+    ("models/sat_globe.mdl", 0): ((-73, -72, -45), (63, 72, 65)),
+    ("models/filecabinet.mdl", 0): ((-15, -12, 0), (14, 10, 62)),
+    ("models/forklift.mdl", 0): ((-44, -30, 0), (143, 30, 113)),
+    ("models/loader.mdl", 0): ((-109, -109, 0), (221, 109, 167)),
+    ("models/w_isotopebox.mdl", 0): ((-15, -19, 0), (17, 19, 26)),
+    ("models/can.mdl", 0): ((-6, -4, 0), (7, 3, 7)),
+    ("models/glassgibs.mdl", 0): ((-23, -37, -3), (23, 37, 8)),
+    ("models/computergibs.mdl", 0): ((-25, -28, -1), (27, 19, 10)),
+    ("models/ceilinggibs.mdl", 0): ((-7, -6, 0), (7, 6, 1)),
+    ("models/office_gibs.mdl", 0): ((-20, -27, -1), (19, 18, 3)),
+    ("models/metalplategibs.mdl", 0): ((-14, -18, -4), (16, 17, 12)),
+    ("models/pallet_with_bags.mdl", 0): ((-27, -28, -22), (22, 27, 29)),
+    ("sprites/glow01.spr", 0): ((-4, -4, -4), (4, 4, 4)),
+}
+MODELS = []
+
+
+def model_bounds(mdl, seq, x, y, z, yaw):
+    (a0, b0, c0), (a1, b1, c1) = MODEL_BB[(mdl, seq)]
+    co, si = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    xs_ = [x + a * co - b * si for a in (a0, a1) for b in (b0, b1)]
+    ys_ = [y + a * si + b * co for a in (a0, a1) for b in (b0, b1)]
+    return (min(xs_), min(ys_), z + c0, max(xs_), max(ys_), z + c1)
+
+
+def model(mdl, x, y, z, yaw=0, seq=0, body=0, skin=0, fps=0, rest="floor", collide=False, **keys):
+    """a stock model as a prop (env_sprite). rest: floor (most of its footprint on something), ceiling (hangs from
+    one), tank (floats in a specimen tank's liquid), wall (a glow on a lamp). collide: a NULL brush round its body"""
+    k = dict(model=mdl, angles="0 %d 0" % yaw, rendermode=0, renderamt=255, scale=1, spawnflags=1)
+    if seq:
+        k["sequence"] = seq
+    if body:
+        k["body"] = body
+    if skin:
+        k["skin"] = skin
+    k["framerate"] = fps
+    k.update(keys)
+    e = point("env_sprite", x, y, z, **k)
+    bb = model_bounds(mdl, seq, x, y, z, yaw)
+    own = None
+    if isinstance(collide, tuple):           # a core box in the model's own frame (yaw 0): (x0, y0, x1, y1, height)
+        cx0, cy0, cx1, cy1, ch = collide
+        own = D(box(x + cx0, y + cy0, bb[2] + 1, x + cx1, y + cy1, bb[2] + ch, "NULL"), "collide")
+    elif collide:
+        own = D(box(bb[0] + 3, bb[1] + 3, bb[2] + 1, bb[3] - 3, bb[4] - 3, bb[5] - 4, "NULL"), "collide")
+    MODELS.append(dict(e=e, mdl=mdl, seq=seq, bb=bb, rest=rest, own=own, group=GROUP[0], at=(x, y, z)))
+    return e
+
+
+def glow(x, y, z, colour="255 40 30", amt=150, scale=0.35):
+    """a glow sprite on a lamp (env_sprite, glow mode)"""
+    model("sprites/glow01.spr", x, y, z, rest="wall", rendermode=3, renderamt=amt, rendercolor=colour, scale=scale, fps=10)
+
+
+def hanging_panel(x0, y0, zc, w=48, l=64, drop=40, along="x", tex="FIFTIES_CEIL01"):
+    """a ceiling tile hanging down from one edge (hinged at x0|y0 on the ceiling at zc, its free end drop lower), and
+    the hole it left (a broken-tile patch flush under the ceiling)"""
+    prev = GROUP[0]
+    group("panel:%d,%d" % (x0, y0))
+    run = math.sqrt(max(l * l - drop * drop, 1))
+    if along == "x":
+        hx, fx = x0, x0 + run
+        top = [(hx, y0, zc), (hx, y0 + w, zc), (fx, y0 + w, zc - drop), (fx, y0, zc - drop)]
+        bot = [(p[0], p[1], p[2] - 2) for p in top]
+        bb = (x0, y0, zc - drop - 2, x0 + run, y0 + w, zc)
+        hole = (x0, y0, zc - 1, x0 + l, y0 + w, zc)
+    else:
+        hy, fy = y0, y0 + run
+        top = [(x0, hy, zc), (x0 + w, hy, zc), (x0 + w, fy, zc - drop), (x0, fy, zc - drop)]
+        bot = [(p[0], p[1], p[2] - 2) for p in top]
+        bb = (x0, y0, zc - drop - 2, x0 + w, y0 + run, zc)
+        hole = (x0, y0, zc - 1, x0 + w, y0 + l, zc)
+    quads = [top, bot] + [[top[i], top[(i + 1) % 4], bot[(i + 1) % 4], bot[i]] for i in range(4)]
+    t = {k: "NULL" for k in FACES}
+    t[(0, 0, -1)] = fit("FIFTIES_CEIL01C", hole, (0, 0, -1))
+    DC(box6(*hole, t))
+    DC(convex(quads, lambda n: tex if abs(n[2]) > 0.5 else "METAL_BORD01", bb))
+    group(prev)
 
 
 # --- the atrium: stairs up to the gallery (SW and NE), the defenders' ladder (east), pillars, railing
 stairs(-512, -352, -384, -64, 0, UP, "s", name="atrium SW")
 stairs(384, 96, 512, 384, 0, UP, "n", name="atrium NE")
 group("atrium")
+N_, S_, E_, W_, UPN, DNN = (0, 1, 0), (0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)
+
+
+def pillar(px, py, z0=0, z1=SLAB, w=32):
+    """a lobby pillar: a 160-high panel with a trim band over it (the walls' bands)"""
+    lo = (px, py, z0, px + w, py + w, z0 + 160)
+    D(box6(*lo, {n: (at("C2A4_TRIM2", lo, n) if n[2] == 0 else "NULL") for n in FACES}))
+    if z1 > z0 + 160:
+        hi = (px, py, z0 + 160, px + w, py + w, z1)
+        D(box6(*hi, {n: (at("C1A1_TRIM1", hi, n) if n[2] == 0 else "NULL") for n in FACES}))
+
+
+def crate(x0, y0, x1, y1, h, z=0, tex=None):
+    """a stack of Black-Mesa-style crates: each face a whole crate side (96x64 sides where the face is 3:2, square
+    ones otherwise, as many as fit without stretching)"""
+    bb = (x0, y0, z, x1, y1, z + h)
+    t = {}
+    for n in FACES:
+        u0, u1, v0, v1 = face_rect(bb, n)
+        w, hh = u1 - u0, v1 - v0
+        if tex:
+            t[n] = fit(tex, bb, n)
+        elif abs(w / hh - 1.5) < 0.2:
+            t[n] = fit("XCRATE5A", bb, n)
+        elif abs(hh / w - 1.5) < 0.2:
+            t[n] = fit("XCRATE7B", bb, n)
+        else:
+            t[n] = fit("XCRATE5B", bb, n, tiles=(max(1, round(w / hh)), max(1, round(hh / w))))
+    t[DNN] = "NULL"
+    return P(box6(*bb, t))
+
+
 for px, py in [(-544, -384), (512, -384), (-544, 384), (512, 384), (-544, -16), (-16, -384), (-16, 384)]:
-    D(box(px, py, 0, px + 32, py + 32, SLAB, "LAB1_W8A2", hidden=((0, 0, 1), (0, 0, -1))))
-D(box(512, 0, 0, 544, 64, SLAB, "LAB1_W8A2", hidden=((0, 0, 1), (0, 0, -1))))          # the ladder's pillar
+    pillar(px, py)
+pillar(512, 0, w=32)                       # the ladder's pillar (512..544, 0..32) and its extension north to 64
+D(box6(512, 32, 0, 544, 64, 160, {n: (at("C2A4_TRIM2", (512, 32, 0, 544, 64, 160), n) if n[2] == 0 else "NULL") for n in FACES}))
+D(box6(512, 32, 160, 544, 64, SLAB, {n: (at("C1A1_TRIM1", (512, 32, 160, 544, 64, SLAB), n) if n[2] == 0 else "NULL") for n in FACES}))
 ladder(512, 0, 64, "w", 0, UP, name="atrium")
 group("railing")
 rail(-520, -360, -512, 392, UP)                       # west edge
@@ -597,77 +1010,324 @@ for bx in (-256, 0, 256):
 D(box(-512, 8, SKYL - 16, -256 - 8, 24, SKYL, METAL))
 D(box(256 + 8, 8, SKYL - 16, 512, 24, SKYL, METAL))
 D(box(-512, -352, SKYL, 512, 384, SKYL + 16, "CLIP"), "clip")
-# the seating pit: benches round its floor (cover)
-# the seating ring in the middle of the atrium floor: low benches round open floor. (It was a sunken pit; Last
-# Stand's fall-back spot is lst_base's origin, 0 16 0, so the bots fell back into the lowest spot in the atrium.)
+# the lobby's centrepiece: the orbital-survey globe hangs on a cable from the middle beam, slowly turning (a stock
+# model, not solid: it's over everyone's heads, out of the fliers' spawn spread)
+group("globe")
+DC(box(-1, -121, 366, 1, -119, SKYL - 16, "METAL_BORD01", hidden=((0, 0, 1), (0, 0, -1))))
+model("models/sat_globe.mdl", 0, -120, 300, yaw=30, fps=0.4, rest="hang")
+# the seating ring in the middle of the atrium floor: low benches round open floor (Last Stand's fall-back spot is
+# lst_base's origin, 0 16 0); slatted seats on steel
 group("seating")
 for bx0, by0, bx1, by1 in [(-48, -112, 48, -96), (-48, 128, 48, 144), (-136, -32, -120, 64), (120, -32, 136, 64)]:
-    P(box(bx0, by0, 0, bx1, by1, 24, "FIFTIES_DSK1", top="FIFTIES_DSK1"))
-# reception desk (by the lobby door), planters on the atrium's corners
+    P(box(bx0, by0, 0, bx1, by1, 24, "METAL_BORD01", top="LAB1_FLOOR6", hidden=(DNN,)))
+# reception desk (by the lobby door): screens and a keyboard on it; planters on the atrium's corners
 group("atrium props")
-P(box(256, -224, 0, 384, -192, 44, "FIFTIES_DSK1", top="C1A1_FLR1"))
-P(box(352, -192, 0, 384, -96, 44, "FIFTIES_DSK1", top="C1A1_FLR1"))
+P(box(256, -224, 0, 384, -192, 44, "C2A4_W1A", top="FIFTIES_TBL1", hidden=(DNN,)))
+P(box(352, -192, 0, 384, -96, 44, "C2A4_W1A", top="FIFTIES_TBL1", hidden=(DNN,)))
+screen("LAB1_CMPM5", 300, -212, 44, S_, w=28, h=20)
+screen("+0~LAB_CRT2", 372, -150, 44, W_, w=24, h=18)
+keyboard(300, -202, 44, S_)
 for px, py in [(-448, 96), (416, -336), (-160, 288)]:
-    P(box(px, py, 0, px + 64, py + 64, 40, "CRETE2_WALL01", top="OUT_GRVL2"))
+    P(box(px, py, 0, px + 64, py + 64, 40, "C2A4_W1A", top="OUT_GRVL2", hidden=(DNN,)))
+# equipment cases dragged in as cover
 for px, py in [(-288, -96), (192, 64)]:
-    P(box(px, py, 0, px + 48, py + 48, 48, "MltryCrteSd", top="MltryCrteTp"))
+    crate(px, py, px + 48, py + 48, 48)
+# the lift (out of order): doors on both floors at the same place on the south wall, a call panel, a warning
+group("lift")
+for zf in (0, UP):
+    decal("ELEV1", -544, -280, zf, 112, 126, N_)
+    decal("ELEV1_TRIM", -544, -340, zf, 8, 140, N_)
+    decal("ELEV1_TRIM", -544, -220, zf, 8, 140, N_)
+    decal("LAB1_ELEV", -544, -280, zf + 128, 40, 24, N_)
+    decal("+0ELEV_UP", -544, -204, zf + 44, 12, 24, N_)
+decal("C2A2A_SIGN4", -544, -404, UP + 52, 48, 32, N_)
+# wayfinding and warnings on the arcade walls
+group("atrium signs")
+decal("C1A3_SIGN2", 576, 0, 128, 80, 40, S_)                       # over the armory door: secure storage
+decal("C1A3_SIGN1", -544, 560, 56, 32, 32, N_)                     # in case of fire (south wall, east end)
+decal("C1A3_SIGN1", 576, 680, 56, 32, 32, S_)
+# the overrun: hanging ceiling tiles, pieces on the floor, a body by the cargo door
+group("atrium overrun")
+hanging_panel(-688, 424, SLAB, along="y", drop=36)
+hanging_panel(560, -528, SLAB, along="x", drop=44)
+hanging_panel(-656, -192, UCEIL, along="y", drop=40)
+model("models/ceilinggibs.mdl", -664, 470, 0, yaw=20, body=1)
+model("models/ceilinggibs.mdl", 600, -500, 0, yaw=75, body=2)
+model("models/ceilinggibs.mdl", -632, -150, UP, yaw=140, body=3)
+model("models/scientist.mdl", -640, -300, 0, yaw=200, seq=37, body=2)
 
-# --- the armory: Barney's counter wall to wall (CLIP over it: you buy across it), lockers, the buy zone
+# --- the armory: the counter wall to wall (CLIP over it: you buy across it), lockers, the buy zone
 group("armory")
-P(box(-384, 800, 0, 384, 816, 40, METAL, top="CSTRIKE_FE2SQRS"))
+P(box(-384, 800, 0, 384, 816, 40, METAL, top="CSTRIKE_FE2SQRS", hidden=(DNN,)))
 D(box(-384, 800, 40, 384, 816, SLAB, "CLIP"), "clip")
-P(box(-352, 904, 0, 352, 928, 112, "C1A1_LOCKER", hidden=((0, 1, 0),)))      # a row of lockers (one brush)
-P(box(-368, 640, 0, -320, 688, 48, "MltryCrteSd", top="MltryCrteTp"))
-P(box(288, 640, 0, 368, 688, 40, "LAB1_COMP3", top=METAL))           # the upgrade bench
+lk = (-352, 904, 0, 352, 928, 128)
+P(box6(*lk, {n: (at("C1A1_LOCKER", lk, n) if n == S_ else "METAL_BORD01" if n[2] == 0 else "NULL") for n in FACES}))
+crate(-368, 640, -320, 688, 48)
+ub = (288, 640, 0, 368, 688, 40)
+P(box6(*ub, {n: (fit("LAB1_COMP3", ub, n) if n[2] == 0 else METAL if n[2] > 0 else "NULL") for n in FACES}))   # the upgrade bench
+screen("+0~LAB_CRT5", 328, 676, 40, S_, w=24, h=18)
 for bx in (-80, 64):
     D(box(bx, 572, 0, bx + 16, 576, 112, "+0~LAB1_CAU", hidden=((0, 1, 0),)))
 D(box(-64, 572, 116, 64, 576, 124, "~LIGHT5A", hidden=((0, 1, 0),)))
+decal("C1A3SECDR02", -384, 872, 0, 64, 96, E_)                     # the strongroom door behind the counter
+decal("C1A3VENTDR01", 384, 870, 40, 48, 60, W_)
 brush_ent("func_buyzone", [box(-384, 608, 0, 384, 928, SLAB, "AAATRIGGER", kind="trigger")], team=2)
 point("info_target", 0, 864, 16, targetname="lst_shop")          # behind the counter
+frame(608, -64, 64, 0, 112, N_)                                   # the armory door, inside
 
-# --- the control room (the last stand): consoles on the back wall, a table, the window wall's sills
+# --- the control room (the last stand): consoles on the back wall with screens over them, a table, the window wall
 group("control")
-for cx in (-352, -160, 32, 224):
-    P(box(cx, 880, UP, cx + 128, 928, UP + 40, "~LAB1_COMP3", top=METAL, hidden=((0, 1, 0),)))
-P(box(-64, 784, UP, 64, 832, UP + 36, "FIFTIES_DSK1", top="C1A1_FLR1"))
+for i, cx in enumerate((-352, -160, 32, 224)):
+    lo = (cx, 880, UP, cx + 128, 928, UP + 24)
+    P(box6(*lo, {n: (at("DRKMTLT_WALL07", lo, n) if n[2] == 0 else "NULL") for n in FACES}))
+    hi = (cx, 880, UP + 24, cx + 128, 928, UP + 40)
+    D(box6(*hi, {n: (at("C1A4_PAN2A", hi, n, 0.5) if n == S_ else "DRKMTLT_CEIL01" if n == UPN else "METAL_BORD01" if n[2] == 0 else "NULL")
+                 for n in FACES}), "prop")
+    screen(["+0~LAB_CRT2", "~LAB_CRT3", "+0~LAB_CRT5", "~LAB_CRT4"][i], cx + 40, 912, UP + 40, S_)
+    screen(["~LAB_CRT9A", "+0~LAB_CRT7", "~LAB_CRT9B", "+0~LAB_CRT8"][i], cx + 88, 912, UP + 40, S_)
+    decal(["LAB1_RADSCRN2", "LAB1_MAP1", "LAB1_RADSCRN2", "~LAB_CRT11A"][i], 928, cx + 64, UP + 64, [110, 88, 110, 110][i],
+          88, S_)
+P(box(-64, 784, UP, 64, 832, UP + 36, "METAL_BORD01", top="FIFTIES_TBL1", hidden=(DNN,)))
+screen("LAB1_CMPM6", -20, 808, UP + 36, S_, w=24, h=18)
+model("models/scientist.mdl", 0, 690, UP, yaw=110, seq=38, body=1)
 
-# --- the server room: racks with aisles (cover), its balcony door; the offices' desks
+# --- the server room: racks with aisles (cover), cable trays over them, the cooling bank, its balcony door
 group("server")
-for ry in (352, 512, 672, 832):
-    P(box(800, ry, UP, 1024, ry + 32, UP + 96, "LAB3_W1A", top=METAL))
-group("offices")
-for ox, oy in [(-1056, -160), (-880, -160), (-1056, 96), (-880, 96), (-1056, 640), (-880, 800)]:
-    P(box(ox, oy, UP, ox + 96, oy + 48, UP + 36, "FIFTIES_DSK1", top="FIFTIES_DSK1"))
+for i, ry in enumerate((352, 512, 672, 832)):
+    rk = (800, ry, UP, 1024, ry + 32, UP + 96)
+    face = "LAB1_COMP10D" if i % 2 == 0 else "FIFTIES_CMP4A"
+    P(box6(*rk, {n: (at(face, rk, n, 0.75) if n[1] != 0 else "DRKMTLT_BORD10" if n[0] != 0 else "DRKMTLT_CEIL01" if n[2] > 0 else "NULL")
+                 for n in FACES}))
+    tray = (816, ry + 8, UCEIL - 30, 1008, ry + 24, UCEIL - 24)
+    DC(box6(*tray, {n: ("GENERIC008" if n[2] == 0 else "GENERIC007" if n[2] < 0 else "NULL") for n in FACES}))
+    for tx in (840, 976):
+        DC(box(tx, ry + 15, UCEIL - 24, tx + 2, ry + 17, UCEIL, "METAL_BORD01", hidden=((0, 0, 1), (0, 0, -1))))
+cool = (800, 960, UP, 1056, 992, UP + 112)
+P(box6(*cool, {n: (at("DRKMTLT_WALL08", cool, n) if n == S_ else "DRKMTLT_BORD10" if n[2] == 0 else "DRKMTLT_CEIL01" if n[2] > 0 else "NULL")
+               for n in FACES}))
+decal("LAB1_SKR6", 736, 640, UP + 64, 60, 48, E_)
+frame(1120, 832, 960, UP, UP + GATE_H, W_)                         # G5, inside
+model("models/computergibs.mdl", 760, 600, UP, yaw=10, body=3)
+model("models/computergibs.mdl", 1060, 450, UP, yaw=120, body=7)
 
-# --- labs: lab benches (perk stations stand at them)
+# --- offices (upper W) and the archive: desks with screens, filing cabinets, shelves; a body at a desk
+group("offices")
+DESKS = [(-1056, -160), (-880, -160), (-1056, 96), (-880, 96), (-1056, 640), (-880, 800)]
+for ox, oy in DESKS:
+    P(box(ox, oy, UP, ox + 96, oy + 48, UP + 36, "FIFTIES_DSK1", top="FIFTIES_DSK1", hidden=(DNN,)))
+    screen("+0~LAB_CRT2" if ox < -1000 else "~LAB_CRT6", ox + 30, oy + 36, UP + 36, S_)
+    keyboard(ox + 30, oy + 20, UP + 36, S_, w=28)
+model("models/scientist.mdl", -846, 70, UP, yaw=270, seq=39, body=3)        # slumped against the desk's south side
+for i, fy in enumerate((-200, -168, -136, -104)):
+    model("models/filecabinet.mdl", -752, fy, UP, yaw=180, collide=False)
+D(box(-764, -214, UP + 1, -738, -90, UP + 58, "NULL"), "collide")
+model("models/office_gibs.mdl", -960, 20, UP, yaw=30, body=5)
+model("models/office_gibs.mdl", -1000, 300, UP, yaw=160, body=9)
+hanging_panel(-1080, 150, UCEIL, along="x", drop=38)
+model("models/ceilinggibs.mdl", -1050, 180, UP, yaw=10, body=0)
+group("archive")
+sh = (-1120, 520, UP, -1100, 960, UP + 112)
+P(box6(*sh, {n: (at("PFAB_BKS1A", sh, n) if n == E_ else "FIFTIES_DSK1" if n[2] >= 0 else "NULL") for n in FACES}))
+for i, fx in enumerate((-1060, -1028, -996, -964, -932, -900)):
+    model("models/filecabinet.mdl", fx, 978, UP, yaw=270)
+D(box(-1076, 965, UP + 1, -884, 991, UP + 58, "NULL"), "collide")
+model("models/office_gibs.mdl", -980, 700, UP, yaw=75, body=2)
+
+# --- labs: lab benches (perk stations stand at them) with screens and sample cases; computer banks, lockers, tanks
 group("labs")
 LAB_BENCHES = [(-1056, -704, -944, -656), (-560, -864, -432, -816), (-1056, 736, -944, 784), (840, -416, 1016, -368),
                (-640, -224, -592, -96)]
+
+
+def bench(x0, y0, x1, y1, z, h=44, face="LAB1_COMP3"):
+    bb = (x0, y0, z, x1, y1, z + h)
+    sc = h / TEXSIZE.get(face.upper(), (64, 32))[1]
+    return P(box6(*bb, {n: (at(face, bb, n, sc) if n[2] == 0 else METAL if n[2] > 0 else "NULL") for n in FACES}))
+
+
 for bx0, by0, bx1, by1 in LAB_BENCHES[:4]:
-    P(box(bx0, by0, 0 if bx0 < 700 else UP, bx1, by1, (0 if bx0 < 700 else UP) + 44, "LAB1_COMP3", top=METAL))
-P(box(-688, -224, UP, -640, -96, UP + 44, "LAB1_COMP3", top=METAL))       # gallery west bench
-P(box(-224, -528, UP, -96, -480, UP + 44, "LAB1_COMP3", top=METAL))       # gallery south bench
-P(box(640, 448, 0, 688, 560, 44, "LAB1_COMP3", top=METAL))                 # arcade NE bench
-# containment corridor: vats along the walls; decon (blue) room: shower stalls
+    bench(bx0, by0, bx1, by1, 0 if bx0 < 700 else UP)
+bench(-688, -224, -640, -96, UP)       # gallery west bench
+bench(-224, -528, -96, -480, UP)       # gallery south bench
+bench(640, 448, 688, 560, 0)           # arcade NE bench
+# their dressing (on top: screens, sample cases; a body on the specimen lab's bench and the upper lab's)
+screen("~LAB_CRT10A", -1030, -666, 44, S_)
+model("models/w_isotopebox.mdl", -970, -680, 44, yaw=90)
+screen("~LAB_CRT10B", -520, -826, 44, S_)
+model("models/w_isotopebox.mdl", -460, -840, 44, yaw=0)
+model("models/scientist.mdl", -1000, 760, 44, yaw=0, seq=40, body=1)
+screen("~LAB_CRT10C", 870, -378, UP + 44, S_)
+model("models/scientist.mdl", 960, -392, UP + 44, yaw=180, seq=40, body=0)
+screen("~LAB_CRT10D", -664, -112, UP + 44, W_)
+screen("+0~LAB_CRT5", -132, -490, UP + 44, S_)
+screen("~LAB_CRT9C", 664, 540, 44, W_)
+# lab A: a computer bank on the west wall, a second bench on the south wall, lockers, a tank in the corner
+cb = (-1120, -900, 0, -1088, -740, 96)
+P(box6(*cb, {n: (at("+0~LAB1_CMP2", cb, n, 0.75) if n == E_ else "METAL_BORD01" if n[2] == 0 else "DRKMTLT_CEIL01" if n[2] > 0 else "NULL")
+             for n in FACES}))
+bench(-1056, -992, -880, -952, 0, face="LAB1_COMP8")
+screen("~LAB_CRT10D", -1010, -968, 44, N_)
+keyboard(-1010, -958, 44, N_)
+model("models/w_isotopebox.mdl", -920, -972, 44, yaw=0)
+lka = (-1120, -320, 0, -1056, -288, 128)
+P(box6(*lka, {n: (at("C1A1_LOCKER", lka, n) if n == S_ else "METAL_BORD01" if n[2] == 0 else "NULL") for n in FACES}))
+tank(-772, -956, 0, specimen=("models/headcrab.mdl", 0, 0.3, 46), top=SLAB)
+hanging_panel(-1090, -560, SLAB, along="y", drop=40)
+model("models/ceilinggibs.mdl", -1066, -520, 0, yaw=60, body=2)
+# lab B: a computer bank on the south wall, lockers on the east wall, a tank, a body against the west wall
+cbb = (-400, -992, 0, -208, -960, 96)
+P(box6(*cbb, {n: (at("FIFTIES_CMP4A", cbb, n, 0.75) if n == N_ else "METAL_BORD01" if n[2] == 0 else "DRKMTLT_CEIL01" if n[2] > 0 else "NULL")
+              for n in FACES}))
+lkb = (-192, -720, 0, -160, -592, 128)
+P(box6(*lkb, {n: (at("C1A1_LOCKER", lkb, n) if n == W_ else "METAL_BORD01" if n[2] == 0 else "NULL") for n in FACES}))
+tank(-664, -956, 0, specimen=("models/leech.mdl", 3, 1, 50), top=SLAB)
+model("models/scientist.mdl", -690, -660, 0, yaw=0, seq=39, body=0)
+model("models/computergibs.mdl", -300, -900, 0, yaw=200, body=11)
+
+# --- the specimen lab (NW): tanks along the west wall (one burst), the breached test chamber behind observation glass
+# at the north end (a crystal sample on its pedestal under the emitter), a computer bank, the bench
+group("speclab")
+tank(-1072, 420, 0, specimen=("models/floater.mdl", 0, 0, 22), top=SLAB)
+tank(-1072, 540, 0, broken=True, top=SLAB)
+tank(-1072, 660, 0, specimen=("models/headcrab.mdl", 0, 0.2, 48), top=SLAB)
+# the chamber: glass (see-through, solid) wall to wall but for the breach, steel mullions, its sample and emitter
+group("set:glass")
+for gx0, gx1 in ((-1120, -976), (-880, -736)):
+    brush_ent("func_wall", [box(gx0, 848, 0, gx1, 856, SLAB, "GLASSBLUE1")], rendermode=2, renderamt=80)
+for mx in (-1048, -984, -880, -808):
+    D(box(mx, 846, 0, mx + 8 if mx != -880 else mx + 8, 858, SLAB, "METAL_BORD01"))
+stripes(-976, 832, -880, 872)
+model("models/glassgibs.mdl", -930, 860, 3, yaw=90, body=2)
+group("set:chamber")
+D(prism(-928, 930, 0, 32, 32, "C2A4_VAT1BRD", cap="METAL_BORD01"))
+model("models/crystal.mdl", -928, 930, 32, yaw=20, rest="floor")
+em = (-952, 906, SLAB - 20, -904, 954, SLAB)
+DC(box6(*em, {n: (fit("LAB1_GEAR3", em, n) if n == DNN else "METAL_BORD01" if n[2] == 0 else "NULL") for n in FACES}))
+decal("C3A2SIGN06", 992, -1040, 96, 96, 48, S_)
+model("models/barnacle.mdl", -1060, 940, SLAB - 2, yaw=0, seq=2, fps=1, rest="ceiling")
+light(-928, 930, 150, GREEN + " 90")
+group("speclab")
+sb = (-768, 560, 0, -736, 752, 96)
+P(box6(*sb, {n: (at("LAB1_COMP7", sb, n, 0.75) if n == W_ else "METAL_BORD01" if n[2] == 0 else "DRKMTLT_CEIL01" if n[2] > 0 else "NULL")
+             for n in FACES}))
+screen("~LAB_CRT10C", -752, 600, 96, W_)
+screen("~LAB_CRT10A", -752, 700, 96, W_)
+decal("C3A2SIGN04", -736, 448, 132, 72, 24, W_)                     # over the atrium door, inside
+model("models/scientist.mdl", -860, 815, 0, yaw=10, seq=38, body=3)
+
+# --- the containment corridor (N): specimen tanks where the vats were (one burst), the blast door's warnings, a
+# barnacle on the ceiling, a broken vent
 group("containment")
-for vy in (672, 800):
-    P(box(-704, vy, 0, -640, vy + 64, 128, "C2A4_VAT1", top=METAL, hidden=((-1, 0, 0),)))
+tank(-668, 704, 0, specimen=("models/floater.mdl", 0, 0, 24), top=SLAB)
+tank(-668, 832, 0, broken=True, top=SLAB)
+frame(992, -624, -496, 0, GATE_H, S_)
+decal("C2A2_DR", 992, -446, 24, 56, 56, S_)
+decal("DUCT_BREAK", -416, 912, 112, 64, 48, W_)
+model("models/barnacle.mdl", -470, 800, SLAB - 2, yaw=90, seq=2, fps=1, rest="ceiling")
+for ly in (680, 960):
+    decal("FLATBED_TLITE1", -416, ly, 140, 16, 16, W_)
+    glow(-421, ly, 148)
+model("models/metalplategibs.mdl", -560, 900, 4, yaw=70, body=4)
+
+# --- decontamination (blue): glassed shower stalls on the back wall, the decon arch at the records door, sprinkler
+# lines on the ceiling
 group("decon")
 for dx in (448, 576):
-    P(box(dx, 928, 0, dx + 96, 992, 96, "GLASS_MED", top=METAL, hidden=((0, 1, 0),)))
-# cargo bay: crates, a shelving row; cafeteria tables; lobby benches
-group("cargo")
-for cx, cy, w, h in [(-1088, 128, 96, 64), (-1072, 16, 48, 48), (-848, 160, 64, 64)]:
-    P(box(cx, cy, 0, cx + w, cy + w, h, "MltryCrteSd", top="MltryCrteTp"))
-P(box(-1120, -192, 0, -1088, -96, 128, "CRETE2_WALL02", top=METAL, hidden=((-1, 0, 0),)))
+    set_ = "set:shower%d" % dx
+    group(set_)
+    for sx in (dx, dx + 88):
+        P(box(sx, 928, 0, sx + 8, 992, 112, "FREEZER_PAN2", hidden=(DNN,)))
+    brush_ent("func_wall", [box(dx + 8, 928, 0, dx + 88, 932, 112, "GLASS_MED")], rendermode=2, renderamt=90)
+    DC(box(dx + 44, 984, 96, dx + 52, 992, 104, "METAL_BORD01"))
+    DC(box(dx + 40, 976, 92, dx + 56, 992, 96, "LAB1_GEAR3"))
+group("decon")
+for py0, py1 in ((776, 800), (896, 920)):
+    arch = (672, py0, 0, 704, py1, 128)
+    P(box6(*arch, {n: (at("LAB1_SLOT7", arch, n) if n[2] == 0 else "METAL_BORD01" if n[2] > 0 else "NULL")
+                   for n in FACES}))
+D(box(672, 776, 128, 704, 920, 144, "METAL_BORD01", top="METAL_BORD01"))
+for sy in (700, 850):
+    DC(prism(416, sy, SLAB - 12, 4, 288, "C3A2A_TNK1B", axis="x"))
+decal("C3A2SIGN04", 608, 560, 120, 96, 32, N_)                     # on the decon side of the arcade door: hazardous bay
+
+# --- records (NE ground, an office): filing cabinets, desks with screens, a body
+group("records")
+for fx in range(768, 1100, 32):
+    model("models/filecabinet.mdl", fx, 978, 0, yaw=270)
+D(box(752, 965, 1, 1096, 991, 58, "NULL"), "collide")
+for ox, oy in [(800, 560), (960, 560), (800, 720)]:
+    P(box(ox, oy, 0, ox + 96, oy + 48, 32, "FIFTIES_DSK1", top="FIFTIES_DSK1", hidden=(DNN,)))
+    screen("~LAB_CRT6", ox + 30, oy + 36, 32, S_)
+    keyboard(ox + 30, oy + 20, 32, S_, w=28)
+model("models/scientist.mdl", 1010, 530, 0, yaw=270, seq=39, body=2)
+model("models/office_gibs.mdl", 900, 850, 0, yaw=30, body=3)
+hanging_panel(1000, 820, SLAB, along="x", drop=36)
+
+# --- the service corridor (S): a duct along the ceiling, pipes along the walls, fuse boxes
+group("service")
+dct = (48, -992, SLAB - 24, 96, -720, SLAB)
+DC(box6(*dct, {n: ("DUCT_WALL01" if n[2] == 0 else "DUCT_FLR01" if n[2] < 0 else "NULL") for n in FACES}))
+DC(box6(48, -704, SLAB - 24, 96, -576, SLAB, {n: ("DUCT_WALL01" if n[2] == 0 else "DUCT_FLR01" if n[2] < 0 else "NULL") for n in FACES}))
+for px_, tx_ in ((-120, "C3A2A_TNK1B"), (-104, "C3A2A_TNK2B")):
+    DC(prism(px_, -992, SLAB - 12 - (8 if px_ == -104 else 0), 5, 416, tx_, axis="y"))
+decal("+0FUSEBOX", 128, -800, 48, 32, 64, W_)
+decal("+0FUSEBOX", 128, -860, 48, 32, 64, W_)
+frame(-992, -64, 64, 0, GATE_H, N_)                                # G3, inside
+
+# --- the cafeteria: vending machines, the coffee counter, tables with cans
 group("cafe")
 for tx, ty in [(256, -896), (480, -896), (256, -704), (480, -704), (832, -800), (976, -560)]:
-    P(box(tx, ty, 0, tx + 96, ty + 64, 36, "FIFTIES_DSK1", top="FIFTIES_DSK1"))
-group("lobby")
-P(box(800, 128, 0, 832, 224, 24, "FIFTIES_DSK1"))
-P(box(800, -224, 0, 832, -128, 24, "FIFTIES_DSK1"))
+    P(box(tx, ty, 0, tx + 96, ty + 64, 36, "METAL_BORD01", top="FIFTIES_TBL1", hidden=(DNN,)))
+    model("models/can.mdl", tx + 30 + (tx % 3) * 10, ty + 30, 36, yaw=(tx + ty) % 360)
+for vx, vt in ((576, "GENERIC107"), (640, "GENERIC106")):
+    vb = (vx, -992, 0, vx + 64, -960, 96)
+    P(box6(*vb, {n: (at(vt, vb, n) if n == N_ else "GENERIC105A" if n[0] != 0 else "METAL_BORD01" if n[2] > 0 else "NULL") for n in FACES}))
+ct = (160, -800, 0, 208, -608, 40)
+P(box6(*ct, {n: (at("FIFTIES_DSK5B", ct, n) if n[2] == 0 else "FIFTIES_TBL1" if n[2] > 0 else "NULL") for n in FACES}))
+cm = (160, -720, 40, 176, -680, 88)
+DC(box6(*cm, {n: (fit("GENERIC102", cm, n) if n == E_ else "METAL_BORD01" if n[2] != -1 else "NULL") for n in FACES}))
+model("models/scientist.mdl", 900, -420, 0, yaw=135, seq=37, body=1)
 
-# --- outside, west: the truck-yard balcony (off the offices) and its ladder; containers, trucks
+# --- the cargo bay (W): crates, the shelving, pallets, the loading dock's markings and sign
+group("cargo")
+for cx, cy, w, h in [(-1088, 128, 96, 64), (-1072, 16, 48, 48), (-848, 160, 64, 64)]:
+    crate(cx, cy, cx + w, cy + w, h)
+crate(-1120, -192, -1088, -96, 128, tex="C1A1_CRATE1")      # the shelving (crates to the top)
+model("models/pallet_with_bags.mdl", -1050, -226, 22, yaw=0, collide=True)
+stripes(-1120, -64, -1104, 64)
+frame(-1120, -64, 64, 0, GATE_H, E_)
+decal("C1A3_SIGN6", -1120, 0, 120, 144, 36, E_)
+decal("C2A2_DR", -944, 0, 32, 64, 64, W_)                           # the blast baffle, both sides
+decal("C2A2_DR", -912, 0, 32, 64, 64, E_)
+
+# --- the lobby (E): benches, the glass front's frame, the baffle's warnings
+group("lobby")
+P(box(800, 128, 0, 832, 224, 24, "METAL_BORD01", top="LAB1_FLOOR6", hidden=(DNN,)))
+P(box(800, -224, 0, 832, -128, 24, "METAL_BORD01", top="LAB1_FLOOR6", hidden=(DNN,)))
+frame(1120, -64, 64, 0, GATE_H, W_)
+decal("C2A2_DR", 944, 0, 32, 64, 64, E_)
+decal("C2A2_DR", 912, 0, 32, 64, 64, W_)
+
+# --- the upper lab (E): tanks on the east wall, a computer bank on the south wall
+group("uplab")
+tank(1080, -100, UP, specimen=("models/leech.mdl", 3, 1, 56), top=UCEIL)
+tank(1080, 60, UP, specimen=("models/floater.mdl", 0, 0, 26), top=UCEIL)
+ul = (800, -544, UP, 1056, -512, UP + 96)
+P(box6(*ul, {n: (at("+0~LAB1_CMP2", ul, n, 0.75) if n == N_ else "METAL_BORD01" if n[2] == 0 else "DRKMTLT_CEIL01" if n[2] > 0 else "NULL")
+             for n in FACES}))
+decal("LAB1_RADSCRN2", 736, -300, UP + 48, 100, 80, E_)
+
+# --- maintenance (upper SW, behind G6): a pump set in the corner, pipes up the walls, fuse boxes
+group("maint")
+pm = (-1120, -320, UP, -1024, -256, UP + 96)
+P(box6(*pm, {n: (fit("SILO2_GAD1", pm, n) if n[1] != 0 else at("C1A1_W1", pm, n) if n[0] != 0 else "METAL_BORD01" if n[2] > 0 else "NULL")
+             for n in FACES}))
+for vx, vy in ((-760, -976), (-760, -272)):
+    DC(prism(vx, vy, UP, 6, UCEIL - UP, "C3A2A_TNK2B"))
+decal("+0FUSEBOX", -736, -560, UP + 48, 32, 64, W_)
+frame(-1120, -896, -768, UP, UP + GATE_H, E_)                      # G6, inside
+
+# --- outside, west: the truck-yard balcony (off the offices) and its ladder; containers, trucks, a forklift
 group("tbalcony")
 D(box(-1280, 224, 0, -1152, 384, UP, CONC, top="C1A1_FLR1", hidden=((1, 0, 0), (0, 0, -1))))
 ladder(-1280, 272, 336, "w", 0, UP, name="truck yard")
@@ -678,23 +1338,33 @@ rail(-1280, 336, -1272, 376, UP)
 group("truckyard")
 P(box(-1856, 256, 0, -1664, 352, 112, "OUT_BOXA", top="OUT_BOX2"))          # a container
 P(box(-1440, -608, 0, -1248, -512, 96, "OUT_DMP2A", top="OUT_DMPLID"))      # the truck
-P(box(-1792, -96, 0, -1728, -32, 64, "MltryCrteSd", top="MltryCrteTp"))
+crate(-1792, -96, -1728, -32, 64)
 P(box(-1440, 416, 0, -1392, 464, 48, "OUT_TNK1", top=METAL))
+model("models/forklift.mdl", -1350, -300, 1, yaw=90, collide=True)
 group("hangar")
 P(box(-1792, 864, 0, -1536, 1056, 144, "OUT_DMP3A", top="OUT_DMPLID"))     # a box van
-P(box(-1408, 640, 0, -1344, 704, 64, "MltryCrteSd", top="MltryCrteTp"))
-# the boiler hall: the maintenance platform up to G6 and its stairs, two boilers
+crate(-1408, 640, -1344, 704, 64)
+model("models/loader.mdl", -1700, 700, 1, yaw=0, fps=0.5, collide=(-60, -70, 140, 70, 160))
+# the boiler hall (the machine room): the maintenance platform up to G6 and its stairs, a railing on its open edge,
+# two boilers with flues to the roof, a catwalk along the west wall overhead
 group("boiler")
-D(box(-1408, -928, 0, -1152, -736, UP, CONC, top="C1A1_FLR1", hidden=((1, 0, 0), (0, 1, 0), (0, 0, -1))))
+D(box(-1408, -928, 0, -1152, -736, UP, CONC, top="GENERIC015V", hidden=((1, 0, 0), (0, 1, 0), (0, 0, -1))))
 stairs(-1696, -928, -1408, -800, 0, UP, "e", name="boiler")
 # the boiler casing fills the strip between the stairs and the north wall: it was a dead end under the platform
 # where creatures sent to guard G6 (gm_laststand's idle recall: a spot just outside the gate, on the platform)
 # stopped at the nearest floor they could reach and stood (bench sims, 2026-12-11)
-P(box(-1696, -800, 0, -1408, -736, SKYL, "CRETE4_WALL01", top=METAL, hidden=((0, 1, 0), (0, 0, 1))))
+P(box(-1696, -800, 0, -1408, -736, SKYL, ("C3A2A_TNK1", 1), top=METAL, hidden=((0, 1, 0), (0, 0, 1))))
 group("boiler props")
 for bx, by in [(-1920, -1024), (-1920, -880)]:
-    P(box(bx, by, 0, bx + 96, by + 96, 224, "C3A2A_TNK1", top=METAL, hidden=((-1, 0, 0),)))
-P(box(-1536, -1344, 0, -1408, -1280, 64, "MltryCrteSd", top="MltryCrteTp"))
+    P(prism(bx + 48, by + 48, 0, 44, 224, "C3A2A_TNK1", cap=fit("TRRM_VATB", (bx + 4, by + 4, 0, bx + 92, by + 92, 1), (0, 0, 1))))
+    DC(prism(bx + 48, by + 48, 224, 10, SKYL - 224, "METAL_BORD01"))
+crate(-1536, -1344, -1408, -1280, 64)
+group("catwalk")
+cw = (-1984, -1408, 304, -1936, -736, 312)
+D(box6(*cw, {n: ("GENERIC015V" if n[2] != 0 else "METAL_BORD01") for n in FACES}))
+rail(-1944, -1408, -1936, -736, 312)
+for cy_ in (-1200, -960):
+    DC(box(-1962, cy_, 312, -1958, cy_ + 4, SKYL, "METAL_BORD01", hidden=((0, 0, 1), (0, 0, -1))))
 
 # --- outside, east: parked cars, the helipad (landing, its stairs, the balcony and its ladder)
 group("parking")
@@ -718,13 +1388,22 @@ rail(1272, 424, 1280, 464, UP)
 rail(1272, 528, 1280, 568, UP)
 group("helipad props")
 P(box(1680, 1312, PAD_Z, 1776, 1504, PAD_Z + 112, "OUT_DMP3A", top="OUT_DMPLID"))      # a van on the service road
-P(box(1840, 1600, PAD_Z, 1904, 1664, PAD_Z + 64, "MltryCrteSd", top="MltryCrteTp"))
+crate(1840, 1600, 1904, 1664, 64, z=PAD_Z)
 P(box(1536, 512, PAD_Z, 1792, 768, PAD_Z + 2, "LAB1_HELPAD"))
-P(box(1824, 896, PAD_Z, 1888, 960, PAD_Z + 64, "MltryCrteSd", top="MltryCrteTp"))
-# --- north: the cell block; south: the service yard's dumpster, the outfall's grate
+crate(1824, 896, 1888, 960, 64, z=PAD_Z)
+# --- north: the cell block (a crate, a burst tank, a barnacle in the corridor); south: the service yard's dumpster,
+# the outfall's grate
 group("cells")
-P(box(-768, 1440, 0, -720, 1488, 64, "MltryCrteSd", top="MltryCrteTp"))
-P(box(-176, 1440, 0, -112, 1504, 96, "C2A4_VAT1", top=METAL, hidden=((0, 1, 0),)))
+crate(-768, 1440, -720, 1488, 48)
+tank(-144, 1472, 0, broken=True, r=24, h=96, top=192, open_dir=None)
+model("models/barnacle.mdl", -960, 1408, 190, yaw=45, seq=2, fps=1, rest="ceiling")
+model("models/scientist.mdl", -480, 1150, 0, yaw=60, seq=38, body=0)
+# the breached cells: a body, the burst observation glass, a barnacle, the vent the last one left by
+model("models/scientist.mdl", -1184, 1660, 0, yaw=30, seq=37, body=3)
+model("models/glassgibs.mdl", -928, 1580, 3, yaw=0, body=4)
+model("models/barnacle.mdl", -384, 1700, 158, yaw=200, seq=2, fps=1, rest="ceiling")
+decal("DUCT_BREAK", 1760, -128, 96, 64, 48, S_)
+model("models/metalplategibs.mdl", -120, 1700, 4, yaw=15, body=6)
 group("svcyard")
 P(box(256, -1504, 0, 416, -1408, 72, "OUT_DMP1A", top="OUT_DMPLID"))
 P(box(-928, -1904, 0, -864, -1888, 96, "GRATE_RUST", hidden=((0, -1, 0),)))
@@ -754,11 +1433,14 @@ for gy0, gy1 in [(-224, -96), (96, 224)]:
 
 def barricade(label, ident, axis, out, inward, lo, hi, z0=0):
     """axis 'x': the opening spans y lo..hi and the wall's outer face is at x = out (inward +1/-1 toward
-    inside); axis 'y': it spans x lo..hi, outer face y = out. The frame is recessed 4 into the opening,
-    the boards 3 inside the frame's faces, the rail 1 under the lintel; faces touching jambs, floor,
-    lintel or posts are NULL (no z-fighting)."""
+    inside); axis 'y': it spans x lo..hi, outer face y = out. The frame sits at the INNER end of the 32-deep
+    opening (16..28 in, 4 short of the inside face), so the barricade's centre is nearer the base's floor than
+    the yard's: the bots resolve "the gate" to the nearest nav, and with the frame at the outer end (v1, 4..16
+    in) that was the yard - pass 2's c10 sims had defenders climb out by the balcony ladders and stand outside
+    G1/G2 for minutes. The boards are 3 inside the frame's faces, the rail 1 under the lintel; faces touching
+    jambs, floor, lintel or posts are NULL (no z-fighting)."""
     group("gate:" + ident)
-    f0 = out + 4 * inward
+    f0 = out + 16 * inward
     f1 = f0 + 12 * inward
     fa, fb = min(f0, f1), max(f0, f1)
 
@@ -861,18 +1543,12 @@ for x, y, fz in HOLDS:
 
 # light: a dim cold moon through the broken skylight; each room its own colour (some flicker)
 point("light_environment", 0, 0, SKY_Z - 32, pitch=-60, angles="0 220 0", _light="110 130 190 70", _diffuse_light="40 50 90 25")
-LIGHTS = []
-
-
-def light(x, y, z, col, style=0):
-    keys = {"_light": col}
-    if style:
-        keys["style"] = style
-    LIGHTS.append((x, y, z))
-    return point("light", x, y, z, **keys)
-
-
 group("light fixtures")
+# each room's fixture: lab light panels, office troffers, white tubes in service spaces
+FIXTURE = {"lab": "LITEPANEL1", "lab2": "LITEPANEL1", "contain": "LITEPANEL1", "decon": "LITEPANEL1", "cell": "LITEPANEL1",
+           "cellblk": "~LIGHT3F", "atrium": "+0~FIFTS_LGHT01", "gallery": "+0~FIFTS_LGHT01", "office": "+0~FIFTS_LGHT01",
+           "cafe": "+0~FIFTS_LGHT01", "lobby": "+0~FIFTS_LGHT01", "armory": "+0~FIFTS_LGHT06", "control": "~LIGHT5A",
+           "server": "~LIGHT5A"}
 for v in VOLUMES:
     if not v.light:
         continue
@@ -887,8 +1563,18 @@ for v in VOLUMES:
             if v.name == "gallery" and -528 <= lx <= 528 and -368 <= ly <= 400:
                 continue
             lx, ly = round(lx / 8) * 8, round(ly / 8) * 8
-            # a flush panel: only its face shows (2 thick, the edges NULL: one polygon, not five)
-            D(box(lx - 16, ly - 16, z1 - 2, lx + 16, ly + 16, z1, "NULL", bottom="~LIGHT3A", hidden=((0, 0, 1),)))
+            # a flush fixture at its texture's own size: only its face shows (2 thick, the edges NULL: one polygon)
+            ft = FIXTURE.get(v.style, "~LIGHT3F")
+            fw, fh = TEXSIZE.get(ft.upper(), (64, 16))
+            # (nudged off anything already at the ceiling there: a pillar's top, the counter's CLIP)
+            for dx, dy in ((0, 0), (0, -40), (0, 40), (-40, 0), (40, 0), (-40, -40), (40, 40), (40, -40), (-40, 40)):
+                fb = (lx + dx - fw / 2, ly + dy - fh / 2, z1 - 2, lx + dx + fw / 2, ly + dy + fh / 2, z1)
+                if not any(overlap(shrink(fb), b.bounds) for b, e in DETAIL if b.kind != "trigger"):
+                    lx, ly = lx + dx, ly + dy
+                    break
+            ftex = {n: "NULL" for n in FACES}
+            ftex[(0, 0, -1)] = at(ft, fb, (0, 0, -1))
+            D(box6(*fb, ftex))
             light(lx, ly, z1 - 24, col, style if (a + b) % 2 == 0 else 0)
 # the void: lamps on the shaft walls, the arcade pillars' lamps; outside: lamp posts, floodlights
 for lx, ly in [(-496, 0), (496, -160), (0, -336), (0, 368)]:
@@ -900,7 +1586,7 @@ POSTS = [(-1504, -160), (-1504, 448), (-1600, -1200), (1504, -160), (1856, -704)
 for px, py in POSTS:
     zf = PAD_Z if 384 <= py <= 1024 and px > 1152 else 0
     P(box(px - 8, py - 8, zf, px + 8, py + 8, zf + 224, METAL))
-    D(box(px - 24, py - 24, zf + 224, px + 24, py + 24, zf + 232, METAL, bottom="~LIGHT3A"))
+    D(box(px - 24, py - 24, zf + 224, px + 24, py + 24, zf + 232, METAL, bottom="~LIGHT3F"))
     light(px + 32, py, zf + 208, ("255 190 120 200" if zf == 0 else "220 230 255 240"))
 for lx, ly, lz, col in [(-1184, 1600, 120, GREEN + " 60"), (1792, 1200, PAD_Z + 180, AMBER + " 80"), (1792, 1700, PAD_Z + 160, AMBER + " 60"), (-960, -1700, 140, GREEN + " 60"), (2304, -1000, 160, AMBER + " 60"),
                         (-2304, -700, 160, AMBER + " 60"), (-1700, -1300, 380, AMBER + " 90"), (-1600, 900, 460, COOL + " 100")]:
@@ -1001,7 +1687,7 @@ for cell in ALL_HASH.values():
             if (id(b1), id(b2)) in seen:
                 continue
             seen.add((id(b1), id(b2)))
-            if b1.group == b2.group and (b1.group.startswith(("gate:", "stairs:", "ladder:"))):
+            if b1.group == b2.group and (b1.group.startswith(("gate:", "stairs:", "ladder:", "tank:", "panel:", "set:"))):
                 continue
             if overlap(shrink(b1.bounds), shrink(b2.bounds)):
                 if not (b1.is_box and b2.is_box):
@@ -1126,7 +1812,7 @@ for e in ents:
             err("CREATURE %s at %d %d %d: no ceiling to roost under (%s)" % (k.get("type"), x, y, z, tex))
 # 7. every other point entity in open space (markers, spawners, drops, crates, sounds)
 for e in ents:
-    if id(e) in IN_AIR:
+    if id(e) in IN_AIR or e.keys["classname"] == "env_sprite":
         continue
     if "origin" in e.keys and e.keys["classname"] not in ("light", "light_environment", "info_player_start", "info_player_deathmatch"):
         x, y, z = (float(v) for v in e.keys["origin"].split())
@@ -1135,23 +1821,70 @@ for e in ents:
         if e.keys["classname"] != "ambient_generic" and e.keys.get("targetname") != "lst_shop" and e.keys["classname"] != "ls_damage_zone":
             if not any(solid(x, y, z - d) for d in (1, 4, 8, 12, 16)):
                 err("ENTITY %s at %d %d %d: not on a floor" % (e.keys["classname"], x, y, z))
-# 8. textures: every one in the three WADs (when they're on this computer)
-WAD_DIRS = [d for d in os.environ.get("LS_WAD_DIRS", "").split(os.pathsep) if d] + [
-    os.path.expanduser("~/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Loner-Strike Servers/.base/valve"),
-    os.path.expanduser("~/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Loner-Strike Servers/.base/cstrike")]
-known = set()
-found = []
-for w in WADS:
-    for d in WAD_DIRS:
-        p = os.path.join(d, w)
-        if os.path.isfile(p):
-            data = open(p, "rb").read()
-            _, n, off = struct.unpack_from("<4sii", data, 0)
-            known |= {data[off + i * 32 + 16: off + i * 32 + 32].split(b"\0")[0].decode("latin-1").upper() for i in range(n)}
-            found.append(w)
-            break
+# 8. models (env_sprite props): resting on what their rest says, not buried in walls or props, not on a spawn
+def any_brush_at(x, y, z):
+    return any(b.bounds[0] <= x <= b.bounds[3] and b.bounds[1] <= y <= b.bounds[4] and b.bounds[2] <= z <= b.bounds[5]
+               for b, e in DETAIL if b.kind != "trigger")
+
+
+for m in MODELS:
+    x0, y0, z0, x1, y1, z1 = m["bb"]
+    mx, my, mz = m["at"]
+    name = "%s (%s) at %d %d %d" % (m["mdl"].split("/")[-1], m["group"], mx, my, mz)
+    if m["rest"] == "floor":
+        pts = [(x0 + (x1 - x0) * (a + 0.5) / 4, y0 + (y1 - y0) * (c + 0.5) / 4) for a in range(4) for c in range(4)]
+        held = sum(1 for x, y in pts if solid(x, y, z0 - 2))
+        if held < len(pts) * 0.5:
+            err("MODEL %s floats: %d of %d points under it on something" % (name, held, len(pts)))
+    elif m["rest"] == "ceiling":
+        if not any(solid(mx, my, mz + d) or fill_solid(mx, my, mz + d) for d in range(2, 20, 2)):
+            err("MODEL %s: no ceiling to hang from" % name)
+    elif m["rest"] == "hang":
+        if not any_brush_at(mx, my, z1 + 1):
+            err("MODEL %s: nothing it hangs from" % name)
+    elif m["rest"] == "tank":
+        if not any((mx - tx) ** 2 + (my - ty) ** 2 < (tr - 8) ** 2 and tz + 16 < z0 and z1 < tz + th for tx, ty, tz, tr, th, br in TANKS if not br):
+            err("MODEL %s: not inside a tank" % name)
+    elif m["rest"] == "wall":
+        if not any(solid(mx + dx, my + dy, mz) or fill_solid(mx + dx, my + dy, mz) for dx, dy in ((8, 0), (-8, 0), (0, 8), (0, -8))):
+            err("MODEL %s: no lamp or wall beside it" % name)
+    if m["rest"] in ("tank", "wall"):
+        continue
+    top_cut = 18 if m["rest"] == "ceiling" else 4
+    inner = (x0 + 4, y0 + 4, z0 + 4, x1 - 4, y1 - 4, z1 - top_cut)
+    if inner[0] < inner[3] and inner[1] < inner[4] and inner[2] < inner[5]:
+        if box_hits_fill(inner):
+            err("MODEL %s goes into the walls/floor/ceiling" % name)
+        hit = [b for b in solid_detail if b.kind != "collide" and overlap(inner, b.bounds)]
+        if hit:
+            err("MODEL %s goes into %s (%s)" % (name, hit[0].kind, hit[0].group))
+    for c, o in spawns:
+        if x0 < o[0] + 16 and o[0] - 16 < x1 and y0 < o[1] + 16 and o[1] - 16 < y1 and z0 < o[2] + 36 and o[2] - 36 < z1:
+            err("MODEL %s is on a spawn (%s at %d %d)" % (name, c, o[0], o[1]))
+# 9. decals: a wall right behind every one; screens and keyboards on a desk
+for bb, n, tex in DECALS:
+    x0, y0, z0, x1, y1, z1 = bb
+    pts = []
+    for a in range(3):
+        for c in range(3):
+            fz = z0 + 1 + (z1 - z0 - 2) * c / 2
+            if n[0]:
+                bx = x0 - 1 if n[0] > 0 else x1 + 1
+                pts.append((bx, y0 + 1 + (y1 - y0 - 2) * a / 2, fz))
+            else:
+                by = y0 - 1 if n[1] > 0 else y1 + 1
+                pts.append((x0 + 1 + (x1 - x0 - 2) * a / 2, by, fz))
+    held = sum(1 for p in pts if fill_solid(*p) or detail_solid(*p))
+    if held < len(pts):
+        err("DECAL %s at %s: %d of %d points behind it on a wall" % (tex, [fmt(v) for v in bb], held, len(pts)))
+for what, x, y, z in SUPPORT:
+    if not solid(x, y, z - 1):
+        err("%s at %d %d %d stands on nothing" % (what.upper(), x, y, z))
+# 10. textures: every one in the three WADs (when they're on this computer)
+known = set(TEXSIZE)
+found = WAD_FOUND
 used_tex = {f[3].upper() for e in ents for b in e.brushes for f in b.faces} - {"NULL", "SKY", "CLIP", "AAATRIGGER"}
-if len(found) == 3:
+if len(found) == len(WADS):
     for t in sorted(used_tex - known):
         err("TEXTURE %s is in none of %s" % (t, ", ".join(WADS)))
 else:
@@ -1172,6 +1905,10 @@ with open(os.path.join(HERE, "ls_lab.map"), "w") as f:
     for i, e in enumerate(ents):
         f.write(e.text(i) + "\n")
 print("wrote ls_lab.map")
+if len(found) == len(WADS):
+    import json
+    json.dump({t: TEXSIZE[t] for t in sorted(used_tex) if t in TEXSIZE}, open(TEXSIZE_FILE, "w"), indent=0, sort_keys=True)
+print("models: %d props from %d model files" % (len(MODELS), len({m["mdl"] for m in MODELS})))
 
 
 def preview(path, scale=8):
