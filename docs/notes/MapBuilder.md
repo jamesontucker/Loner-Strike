@@ -298,7 +298,7 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   result.
 - Bench harness: ~/lslab2 (run.sh, chain.sh, chain_after.sh, prep.sh, parse.py, measure/gm_lsmeasure2.sma, out/).
 - **24-bot frame time, clean A/B** (the bench's pairs were contention: one more bench pair gave v1 10 held p99 29 ms at
-  load 1.7, v2 fell w5 p99 79 ms at load 4.4): the same server, brain and plugins on jameson_pc's WSL (idle, load
+  load 1.7, v2 fell w5 p99 79 ms at load 4.4; note: WSL is not a test path - see the Last Stand bot fixes section below): the same server, brain and plugins on jameson_pc's WSL (idle, load
   0.1-0.4), 24 bots alternating:
   | run | waves | frame p50/p95/p99 | server CPU | truck yard + G1 time | parking + G2 time |
   |---|---|---|---|---|---|
@@ -330,7 +330,8 @@ merged in (ls_lab pass 2 and the keep-up; the only conflict, LONER_MAPS, keeps l
 - **Second "down":** the bled-out kill went through the kill command, which refuses a player the game doesn't count as
   joined yet (the stand-in client sends no moves): it stood back up on 1 HP and went down again. Now killed through the
   game when the kill command refuses; gm_laststand doesn't log a player killed while down as down again.
-- **Gate runs** (final builds: brain bb3245e5, app 7e73ea23f; jameson_pc WSL, six servers at once, load < 0.7; c10 rows:
+- **Gate runs** (final builds: brain bb3245e5, app 7e73ea23f; run in jameson_pc's WSL, six servers at once, load < 0.7 -
+  against the rules, see the note at the end of this section; c10 rows:
   the pass-2 runs above, bench). waves held (end) | hold-spot time | upper-floor shots | fall-backs | truck yard + G1
   time | bench | stuck cuts / ladder crowdings / still-30 s lines | frame p50/95/99:
   | run | c10 | lstand |
@@ -356,5 +357,9 @@ merged in (ls_lab pass 2 and the keep-up; the only conflict, LONER_MAPS, keeps l
   a third crossed again and restored) are mostly at the walkway edges along its walls (x +-512, z 112-148), capped at 3
   a spot; the stands there held as well as or better than c10. Truck yard + G1 time is down (c10 0-51 %, avg ~21 %;
   now 5-12 %): what's left is bots going out by the balcony ladder and queueing at it on the way back.
-- Harness: ~/lstand on testbench_ubuntu (run.sh, apply.sh, tab.py, quick.py; out/round1-6, base, round4) and on jameson_pc
-  WSL ls-train ~/lstand (lanes.sh, r7lanes.sh, out/round3-6, abl, r7).
+- Harness: ~/lstand on testbench_ubuntu (run.sh, apply.sh, tab.py, quick.py; out/round1-6, base, round4); the runs made in
+  the PC's WSL are kept as logs only in ~/lstand/out_pc_wsl on the bench.
+- **Not a test path: the PC's WSL.** Game servers don't run in jameson_pc's WSL (ls-train included): WSL is for AI training
+  jobs only. Sims go on testbench_ubuntu, or as native Windows hlds on the PC (F:\ / S:\ls-agents). The 24-bot A/B in the
+  pass-2 section above and most of this section's gate runs were made there anyway; the harness and server copies have
+  been removed from ls-train. Rerun on the bench (or native Windows hlds) before relying on their frame times.
