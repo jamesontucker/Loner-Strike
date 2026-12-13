@@ -544,6 +544,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   through the app's nav learning (br_port). No hotfix to the installed c10 unless the user hits it (the coordinator tells the user
   to avoid Analyze until c11).
 - Death Race: brain ls-deathrace-dr (+ its app side when it comes).
+- **Last Stand fixes.** Brain **ls-lstand 1d5ed797 + bb3245e5** (off ls-120cut10): fold into ls-120cut11 with nav-analyze-msg and
+  ls-deathrace-dr. App **lstand-120** (off test-120): 7cc152a17 (merges lslab-120 a9db3fcfc; its conflict was the shipped-maps list,
+  ls_aim_range and ls_lab both kept), a52c4ffe7, caf855846, d69fc229a, b8f77b6c7, 8764352c1, 7e73ea23f, 9c70dd43a.
+  **Gate carefully: bb3245e5 changes behavior beyond Last Stand** - `ls_mode block <ent> -1` (a standing barricade, a locked door) was
+  read as open and now means shut, so locked gm_components doors block bot paths in **every mode**: check Base Builder, ZE, Studio
+  modes, co-op and anything else with gm_components doors or barricades for bots stranded or not pathing. gm_components also offers
+  the upgrade bench after one perk from round 3 in every mode that uses it. MCP: bot_ls_ladder_queue's description gains the 256 bit
+  (mcp/debug.rs) - run MCP coverage.
 - **BR drop fix: brfix-120 97956ea13** (off test-120 dfcbeaa6b): a dropping player landing in water up to the waist counts as landed, a
   fall that takes too long is put down, zone damage reaches players still dropping, anyone still in the air when loot-up ends is
   dropped. New native ls_drop_land: **rebuild gm_components and gm_battleroyale together**. New key BR_AUTO_DROPPED (English only).
