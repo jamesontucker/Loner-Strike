@@ -15,7 +15,11 @@
 /// 66%, CT 59% vs 66%; de_nuke T 68% vs 66% (CT 73%, re-weighted 77% vs 69%: no); de_train T 59% vs 57%, CT
 /// re-weighted 63% vs 72% (first book 65% vs 57%: no); de_aztec CT 48% vs 73% (T 50%: no); de_tuscan T 75% vs 70%, re-tuned CT 71% vs 70%
 /// (first CT 78%: no) - 2026-12-10..12; final nuke CT 69% (vs 66-69%) and aztec T 72% (vs 73%) pass
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true)];
+/// (2026-12-13, 120 r a side vs plain, T win: dust T 74/CT 52 vs 60; mirage CT 58 vs 58 (T 34: no); prodigy T 42 vs 25
+/// (CT 36: no); piranesi T 39 vs 34 (CT 52: no); cpl_mill T 62/CT 49 vs 52 (clan1_mill is the same map); cpl_strike CT 62
+/// vs 61 (T 45: no); forge CT 75 vs 80 (T 66: no); russka T 56 vs 58 (CT 65: no); contra CT 63 vs 61 (T 52: no);
+/// cpl_fire untested: bots ran out the clock every round, no bomb in play - 0 T wins in every arm)
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", false, true), ("de_prodigy", true, false), ("de_piranesi", true, false), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", false, true), ("de_forge", false, true), ("de_russka", true, false), ("de_contra", false, true)];
 
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
@@ -186,7 +190,7 @@ mod tests {
         let d2 = format::parse(&level_text("de_dust2", PRO).unwrap()).unwrap().0;
         let t_only = sides_only(&d2, true, false);
         assert!(format::problem(&t_only).is_none() && t_only.plans.iter().all(|p| p.side == "t") && t_only.books.iter().all(|b| b.side == "t"));
-        assert!(proven_text("de_dust", PRO).is_none());
+        assert!(proven_text("de_cpl_fire", PRO).is_none());
         for (map, text) in BOOKS {
             let (t, _) = crate::tools::tactics::format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
             assert!(crate::tools::tactics::format::problem(&t).is_none(), "{map}: {:?}", crate::tools::tactics::format::problem(&t));
