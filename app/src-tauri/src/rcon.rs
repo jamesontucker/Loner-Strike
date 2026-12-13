@@ -1,8 +1,9 @@
 //! GoldSrc RCON over UDP: ask for a challenge, then send the command with it. The challenge is
 //! kept and used again (the engine gives an address the same one until it restarts), so a command
 //! is one packet, not two: at about 90 commands a minute the two packets each made the engine
-//! drop some and the game looked offline. A kept challenge the game turns away (it restarted) is
-//! asked for again once and the command sent again.
+//! drop some and the game looked offline. A kept challenge the game turns away (it restarted: the
+//! engine answers "No challenge for your address", or "Bad rcon_password") is asked for again once
+//! and the command sent again.
 
 use std::net::UdpSocket;
 use std::sync::Mutex;
@@ -20,6 +21,13 @@ pub enum RconError {
     /// characters, or beyond Latin-1, which used to be cut to one byte and could turn into
     /// `"` or `;`): never sent.
     Refused,
+}
+
+/// What came back to a command: its text, or the game didn't know the challenge sent (as after a
+/// restart: "No challenge for your address"), which is asked for again or taken as Offline
+enum Answer {
+    Text(String),
+    NoChallenge,
 }
 
 /// Whether a command can go to the game byte for byte: Latin-1, no control characters.
@@ -119,30 +127,33 @@ impl Rcon {
         sock.set_read_timeout(Some(Duration::from_millis(1500))).ok();
         sock.connect(&self.addr).map_err(|_| RconError::Offline)?;
         let mut buf = vec![0u8; 65535];
-        // the kept challenge first. Turned away (the game restarted: it says "Bad rcon_password"
-        // and runs nothing), a new one and the command again; no answer at all, the game's gone
-        // (never sent twice: it may have run it)
+        // the kept challenge first. Turned away (the game restarted: "No challenge for your address"
+        // or "Bad rcon_password", and nothing run), a new one and the command again; no answer at
+        // all, the game's gone (never sent twice: it may have run it)
         let kept = self.challenge.lock().unwrap_or_else(|e| e.into_inner()).clone();
         if let Some(ch) = kept {
             match self.exchange(&sock, &mut buf, &ch, command) {
-                Err(RconError::BadPassword) => *self.challenge.lock().unwrap_or_else(|e| e.into_inner()) = None,
+                Ok(Answer::Text(t)) => return Ok(t),
+                Ok(Answer::NoChallenge) | Err(RconError::BadPassword) => *self.challenge.lock().unwrap_or_else(|e| e.into_inner()) = None,
                 Err(e) => {
                     *self.challenge.lock().unwrap_or_else(|e| e.into_inner()) = None;
                     return Err(e);
                 }
-                ok => return ok,
             }
         }
         let ch = challenge(&sock, &mut buf)?;
-        let r = self.exchange(&sock, &mut buf, &ch, command);
-        if !matches!(r, Err(RconError::Offline)) {
-            *self.challenge.lock().unwrap_or_else(|e| e.into_inner()) = Some(ch);
+        match self.exchange(&sock, &mut buf, &ch, command)? {
+            Answer::Text(t) => {
+                *self.challenge.lock().unwrap_or_else(|e| e.into_inner()) = Some(ch);
+                Ok(t)
+            }
+            // (a challenge refused straight after it was given: as if the game weren't there)
+            Answer::NoChallenge => Err(RconError::Offline),
         }
-        r
     }
 
     /// The command with a challenge, and the game's answer
-    fn exchange(&self, sock: &UdpSocket, buf: &mut [u8], challenge: &str, command: &str) -> Result<String, RconError> {
+    fn exchange(&self, sock: &UdpSocket, buf: &mut [u8], challenge: &str, command: &str) -> Result<Answer, RconError> {
         const MAX_REPLY: usize = 4 << 20; // [Caps]
         const MAX_REPLY_TIME: Duration = Duration::from_secs(20); // [Caps]
         sock.set_read_timeout(Some(Duration::from_millis(1500))).ok();
@@ -175,7 +186,10 @@ impl Rcon {
         if text.contains("Bad rcon_password") {
             return Err(RconError::BadPassword);
         }
-        Ok(text)
+        if text.contains("No challenge for your address") || text.contains("Bad challenge") {
+            return Ok(Answer::NoChallenge);
+        }
+        Ok(Answer::Text(text))
     }
 }
 
@@ -321,6 +335,7 @@ mod tests {
                     game.send_to(format!("\u{ff}\u{ff}\u{ff}\u{ff}challenge rcon {ch}\n").chars().map(|c| c as u8).collect::<Vec<_>>().as_slice(), from).unwrap();
                 } else if let Some(rest) = text.strip_prefix("rcon ") {
                     c2.lock().unwrap().1 += 1;
+                    // (a challenge it didn't give: what ReHLDS says after a restart)
                     let reply = if rest.starts_with(&format!("{ch} ")) {
                         cmds += 1;
                         if cmds == 3 {
@@ -328,7 +343,7 @@ mod tests {
                         }
                         "ok\n"
                     } else {
-                        "Bad rcon_password.\n"
+                        "No challenge for your address.\n"
                     };
                     let mut d = PREFIX.to_vec();
                     d.push(b'l');

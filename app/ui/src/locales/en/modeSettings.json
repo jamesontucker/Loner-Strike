@@ -243,6 +243,24 @@
       "1": "Off"
     }
   },
+  "gm_trail": {
+    "name": "Plan trail",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Talk vs type",
+    "options": {
+      "0": "Always type",
+      "1": "Mostly type",
+      "2": "Some talk",
+      "3": "Like a pub",
+      "4": "Mostly talk",
+      "5": "Always talk"
+    }
+  },
   "gm_churn": {
     "name": "Players come & go",
     "options": {
@@ -393,17 +411,6 @@
       "1": "Only the dead"
     }
   },
-  "gm_botvoice_talk": {
-    "name": "Talk vs type",
-    "options": {
-      "0": "Always type",
-      "1": "Mostly type",
-      "2": "Some talk",
-      "3": "Like a pub",
-      "4": "Mostly talk",
-      "5": "Always talk"
-    }
-  },
   "gm_botchat_stop": {
     "name": "Bots stop to type",
     "options": {
@@ -433,13 +440,6 @@
       "0": "Never",
       "1": "Sometimes",
       "2": "Always"
-    }
-  },
-  "gm_trail": {
-    "name": "Plan trail",
-    "options": {
-      "0": "Off",
-      "1": "On"
     }
   },
   "gm_botlang": {
@@ -1469,8 +1469,8 @@
   "gm_hostage_ai": {
     "name": "Hostage AI",
     "options": {
-      "0": "Classic 1.6",
-      "1": "Condition Zero"
+      "0": "Condition Zero",
+      "1": "Classic 1.6"
     }
   },
   "gg_block_objectives": {
