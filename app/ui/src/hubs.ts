@@ -68,6 +68,7 @@ export const HUBS: HubDef[] = [
     pages: [
       sec("play", "play", { label: () => tr("nav:page.quickPlay") }),
       sec("practice", "csdm"),
+      sec("reviews", "stats"),
       sec("bots", "bots", { live: true }),
       sec("match", "rules", { live: true }),
       sec("fun", "effects", { live: true }),

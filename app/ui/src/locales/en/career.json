@@ -443,6 +443,7 @@
     "title": "Tonight's five",
     "theirs": "Their five",
     "you": "You",
+    "youMid": "you",
     "youNote": "You play. Your numbers come from what you do.",
     "bench": "On the bench",
     "pos": {
@@ -2424,6 +2425,8 @@
     "downEarly": "By 30 seconds we'd lost {{us}} to their {{them}}.",
     "buys": "We were on a {{ours}} buy, they were on a {{theirs}} buy.",
     "plans": "We ran {{plan}} against their {{theirs}}. Meetups missed: {{missed}}. Grenades that went wrong: {{bad}}.",
+    "plansPicked": "We ran {{plan}} against their {{theirs}}.",
+    "planOurs": "We ran {{plan}}.",
     "clutchTheirs": "{{who}} won a 1v{{vs}} for them.",
     "clutchOurs": "{{who}} won a 1v{{vs}} for us.",
     "ended": "It ended: {{why}}.",

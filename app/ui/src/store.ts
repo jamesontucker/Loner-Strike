@@ -10,9 +10,11 @@ export type Section =
   // 2.0: your own game's page (the first row of Host's servers; Moderation, Stats, Admins and Welcome page are in it)
   | "yourgame"
   // 2.0: Play > Practice (views/practice)
-  | "practice";
+  | "practice"
+  // 2.0: Play > Match reviews, the coach for Play games (views/coach)
+  | "reviews";
 
-const SECTIONS: Section[] = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame", "practice"];
+const SECTIONS: Section[] = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame", "practice", "reviews"];
 
 function saved<T>(key: string, fallback: T, ok: (v: string) => boolean = () => true): T {
   try {

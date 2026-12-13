@@ -18,6 +18,7 @@ import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
 import { ContinueCareer } from "./career/ContinueCareer";
 import { FriendsRow, LastGamePanel, UnfriendNote } from "./botfriends/PlayFriends";
+import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 
@@ -438,6 +439,8 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           )}
           {mode && <ModeSettings mode={mode.id} />}
           {targetKey() === "local" && botCount > 0 && <FriendsRow bots={botCount} />}
+          {/* (the coach for Play games: Classic is recorded and reviewed when it's on; playcoach.rs) */}
+          {targetKey() === "local" && <CoachSwitch mode={mode?.id} />}
         </div>
         <BusyButton
           className="btn launch"
@@ -500,6 +503,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
         <section>
           <PlayLinks />
           <SectionHead docs="playing" title={t("live.gameMode")} />
+          <CoachRecordingNote />
           <div className="panel row between now-mode">
             <div className="now-mode-what">
               <span className="mode-icon"><Icon name={st.mode} size={26} /></span>
