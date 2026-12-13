@@ -552,6 +552,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   modes, co-op and anything else with gm_components doors or barricades for bots stranded or not pathing. gm_components also offers
   the upgrade bench after one perk from round 3 in every mode that uses it. MCP: bot_ls_ladder_queue's description gains the 256 bit
   (mcp/debug.rs) - run MCP coverage.
+  **Their gate numbers (and ls_lab pass 2's 24-bot A/B) came from the PC's WSL, against the rules: don't rely on them or their frame
+  times.** lstand-120 **5290edb9e** (the WSL clean-up: MapBuilder no longer treats WSL as a test path) goes in too. **c11 reruns the
+  Last Stand gate on the bench or native Windows hlds:** ls_lab and ls_outpost at 8, 12 and 24 bots, 2 runs each, c10 vs c11, for
+  waves held, hold-spot time, upper-floor shots, fall-backs and frame times.
 - **BR drop fix: brfix-120 97956ea13** (off test-120 dfcbeaa6b): a dropping player landing in water up to the waist counts as landed, a
   fall that takes too long is put down, zone damage reaches players still dropping, anyone still in the air when loot-up ends is
   dropped. New native ls_drop_land: **rebuild gm_components and gm_battleroyale together**. New key BR_AUTO_DROPPED (English only).
@@ -918,6 +922,8 @@ Scripts: the Mac scratchpad copy was cleared on 2026-12-08; the working copies a
 
 ## Rules followed
 Never touch live servers; never print/log passwords, rcon, tokens or keys; don't read ssh config/keys. The app API only on the PC.
+**Never use the PC's WSL** (it's for AI training only): no game servers, sims, builds or test runs there - test servers run on the
+bench or as native Windows hlds; numbers from WSL runs don't count.
 No pushes, no merge to main, no uploads, plain commit messages without Co-Authored-By. Don't edit other agents' worktrees.
 Never bare `git stash`. One heavy job at a time, below normal, F: only, keep C: above 8 GB. If hl.exe runs, touch nothing and wait.
 Condition Zero: leave alone. No recursive deletes in home folders; back up before overwriting. Poll in the foreground (<178 s),
