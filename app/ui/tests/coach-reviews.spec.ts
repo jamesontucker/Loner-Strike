@@ -1,6 +1,8 @@
 // Play > Match reviews and the coach's switch in Quick play (views/coach), with every request
-// faked from a review the Rust side made (tests/fixtures/coach/review.json: a real Classic game
-// on a server copy, career/localrun.rs local_coach_real). LS_SHOTS=<folder>: also pictures at
+// faked from reviews the Rust side made from a real Classic game on a server copy
+// (career/localrun.rs local_coach_real): review.json read from the seat of a bot that played it
+// (7-3, a plant), review-idle.json from the stand-in person's, who stood at spawn
+// (playcoach/tests.rs review_again_from_a_recording). LS_SHOTS=<folder>: also pictures at
 // 1440, 1280x800, 1024x680 and a phone (390).
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -10,10 +12,11 @@ import { MAPS, open } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const REVIEW = JSON.parse(readFileSync(join(here, "fixtures", "coach", "review.json"), "utf8"));
+const IDLE = JSON.parse(readFileSync(join(here, "fixtures", "coach", "review-idle.json"), "utf8"));
 const brief = (r: typeof REVIEW) => ({ id: r.id, at: r.at, map: r.map, mode: r.mode, score: r.outcome.score, rounds: r.outcome.rounds, minutes: r.minutes, bots: r.bots, team: r.team, you: { k: r.outcome.teams[0].find((l: { id: string }) => l.id === "you")?.k ?? 0, d: r.outcome.teams[0].find((l: { id: string }) => l.id === "you")?.d ?? 0 }, replay: !!r.recording, note: r.outcome.coach[0] ?? null });
 const OLDER = { ...brief(REVIEW), id: "m1765500000", at: 1765500000, map: "de_inferno", score: [9, 4], note: null };
 
-function coach(o: { on?: boolean; reviews?: unknown[]; recording?: boolean } = {}) {
+function coach(o: { on?: boolean; reviews?: unknown[]; recording?: boolean; idle?: boolean } = {}) {
   const state = { on: o.on ?? false, keep: 15, cap_mb: 300, modes: ["classic"], recording: o.recording ?? false, disk_mb: 31.4, reviews: o.reviews ?? [brief(REVIEW), OLDER] };
   const posts: [string, unknown][] = [];
   return {
@@ -30,7 +33,7 @@ function coach(o: { on?: boolean; reviews?: unknown[]; recording?: boolean } = {
         const i = Number(why[1]);
         return { ok: true, round: i, won: REVIEW.outcome.log[i].w === 0, reasons: REVIEW.more[i].why, said: null };
       }
-      if (path === `/api/coach/reviews/${REVIEW.id}`) return { ok: true, review: REVIEW };
+      if (path === `/api/coach/reviews/${REVIEW.id}`) return { ok: true, review: o.idle ? IDLE : REVIEW };
       return { ok: false, error: "That match review isn't here (it may have been removed)." };
     },
   };
@@ -110,6 +113,15 @@ test("Match reviews: a review in full, with every round's why", async ({ page })
   await expect(page.locator(".coach-tips li")).toHaveCount(REVIEW.tips.length);
   await expect(page.locator(".wk-rstrip li")).toHaveCount(REVIEW.outcome.rounds);
   await expect(page.locator(".coach-rtab > tbody > tr")).toHaveCount(REVIEW.outcome.rounds);
+  // Play's voice: your team's deaths, "keep doing this" about you, never a bot to build around
+  const page1 = await page.locator(".coach-page").innerText();
+  expect(page1).toContain("Your team died at");
+  expect(page1).toContain("You went 7-3");
+  expect(page1).not.toContain("Build around");
+  // each round's Coach note is its own (or empty), not the map's note again and again
+  const notes = await page.locator(".coach-rtab > tbody > tr > td:nth-child(7)").allInnerTexts();
+  expect(notes.filter((x) => x.includes("Mid Doors") && x.includes("times out of"))).toHaveLength(0);
+  expect(new Set(notes.filter(Boolean)).size).toBe(notes.filter(Boolean).length);
   // (no leftover keys: every line is words)
   expect(await page.locator(".coach-page").innerText()).not.toMatch(/\b(why|tip|swing|coach|review|week2)\.[a-zA-Z]+/);
   await shots(page, "review");
@@ -132,6 +144,19 @@ test("Match reviews: a review in full, with every round's why", async ({ page })
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
   await expect.poll(() => c.posts.map(([p]) => p)).toContain(`/api/coach/reviews/${REVIEW.id}/delete`);
   await expect(page.locator(".coach-card")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test("the stand-in's own review: a player who stood at spawn gets told, not praised", async ({ page }) => {
+  const c = coach({ idle: true });
+  const { errors } = await open(page, { section: "reviews", handle: c.handle });
+  await page.locator(".coach-card").first().click();
+  await expect(page.locator(".coach-tips")).toContainText("You stayed near where you spawned in 4 rounds");
+  await expect(page.locator(".coach-tips")).not.toContainText("Keep playing like that");
+  const text = await page.locator(".coach-page").innerText();
+  expect(text).not.toContain("Build around");
+  expect(text).toContain("Your team was 2 players up and lost the round.");
+  await shots(page, "review-idle");
   expect(errors).toEqual([]);
 });
 

@@ -1,0 +1,1562 @@
+{
+  "id": "m1797156534",
+  "at": 1797156534,
+  "map": "de_dust2",
+  "mode": "classic",
+  "you": "Tester",
+  "team": 1,
+  "bots": 9,
+  "people": 1,
+  "minutes": 10,
+  "recording": "coach-m1797156534_de_dust2_1797156534.csv",
+  "places": true,
+  "outcome": {
+    "score": [
+      0,
+      5
+    ],
+    "rounds": 5,
+    "overtime": false,
+    "map": "de_dust2",
+    "date": "",
+    "teams": [
+      [
+        {
+          "name": "=(e)= Echo",
+          "id": "=(e)= Echo",
+          "bot": 1,
+          "k": 7,
+          "d": 3,
+          "hs": 3,
+          "dmg": 707,
+          "ok": 1,
+          "od": 1,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 1,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 5
+        },
+        {
+          "name": "Jose",
+          "id": "Jose",
+          "bot": 1,
+          "k": 4,
+          "d": 5,
+          "hs": 2,
+          "dmg": 742,
+          "ok": 1,
+          "od": 0,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 1,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 5
+        },
+        {
+          "name": "follow me",
+          "id": "follow me",
+          "bot": 1,
+          "k": 2,
+          "d": 4,
+          "hs": 0,
+          "dmg": 249,
+          "ok": 0,
+          "od": 2,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 2,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 5
+        },
+        {
+          "name": "Tester",
+          "id": "you",
+          "bot": 0,
+          "k": 0,
+          "d": 0,
+          "hs": 0,
+          "dmg": 0,
+          "ok": 0,
+          "od": 0,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 0,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 4
+        },
+        {
+          "name": "n00b",
+          "id": "n00b",
+          "bot": 1,
+          "k": 1,
+          "d": 5,
+          "hs": 0,
+          "dmg": 339,
+          "ok": 0,
+          "od": 0,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 1,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 5
+        }
+      ],
+      [
+        {
+          "name": "Jerky",
+          "id": "Jerky",
+          "bot": 1,
+          "k": 4,
+          "d": 0,
+          "hs": 0,
+          "dmg": 322,
+          "ok": 0,
+          "od": 0,
+          "clutch": 1,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 0,
+          "defuse": 3,
+          "tk": 0,
+          "rounds": 5
+        },
+        {
+          "name": "PaRaDoX",
+          "id": "PaRaDoX",
+          "bot": 1,
+          "k": 5,
+          "d": 3,
+          "hs": 1,
+          "dmg": 606,
+          "ok": 2,
+          "od": 1,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 0,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 5
+        },
+        {
+          "name": "Poker",
+          "id": "Poker",
+          "bot": 1,
+          "k": 4,
+          "d": 4,
+          "hs": 2,
+          "dmg": 708,
+          "ok": 1,
+          "od": 1,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 0,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 5
+        },
+        {
+          "name": "nugget",
+          "id": "nugget",
+          "bot": 1,
+          "k": 2,
+          "d": 2,
+          "hs": 0,
+          "dmg": 492,
+          "ok": 0,
+          "od": 0,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 0,
+          "defuse": 2,
+          "tk": 0,
+          "rounds": 5
+        },
+        {
+          "name": "[TaCo] liam",
+          "id": "[TaCo] liam",
+          "bot": 1,
+          "k": 2,
+          "d": 5,
+          "hs": 1,
+          "dmg": 375,
+          "ok": 0,
+          "od": 0,
+          "clutch": 0,
+          "k3": 0,
+          "k4": 0,
+          "k5": 0,
+          "plant": 0,
+          "defuse": 0,
+          "tk": 0,
+          "rounds": 5
+        }
+      ]
+    ],
+    "log": [
+      {
+        "w": 1,
+        "side": "CT",
+        "why": "defuse",
+        "clutch": "",
+        "vs": 0,
+        "buy": [
+          1,
+          1
+        ],
+        "plans": [],
+        "you": null,
+        "rec": []
+      },
+      {
+        "w": 1,
+        "side": "CT",
+        "why": "defuse",
+        "clutch": "",
+        "vs": 0,
+        "buy": [
+          1,
+          1
+        ],
+        "plans": [],
+        "you": null,
+        "rec": []
+      },
+      {
+        "w": 1,
+        "side": "CT",
+        "why": "defuse",
+        "clutch": "",
+        "vs": 0,
+        "buy": [
+          0,
+          0
+        ],
+        "plans": [],
+        "you": null,
+        "rec": []
+      },
+      {
+        "w": 1,
+        "side": "CT",
+        "why": "defuse",
+        "clutch": "Jerky",
+        "vs": 2,
+        "buy": [
+          2,
+          0
+        ],
+        "plans": [],
+        "you": null,
+        "rec": []
+      },
+      {
+        "w": 1,
+        "side": "CT",
+        "why": "defuse",
+        "clutch": "",
+        "vs": 0,
+        "buy": [
+          0,
+          2
+        ],
+        "plans": [],
+        "you": null,
+        "rec": []
+      }
+    ],
+    "kills": [
+      {
+        "round": 0,
+        "t": 26.2,
+        "by": "PaRaDoX",
+        "of": "=(e)= Echo",
+        "at": [
+          -1563,
+          2537,
+          36
+        ],
+        "fell": [
+          -1754,
+          2039,
+          36
+        ],
+        "hs": false,
+        "gun": "p228"
+      },
+      {
+        "round": 0,
+        "t": 32.1,
+        "by": "n00b",
+        "of": "[TaCo] liam",
+        "at": [
+          -419,
+          1640,
+          -91
+        ],
+        "fell": [
+          -454,
+          1814,
+          -91
+        ],
+        "hs": false,
+        "gun": "glock18"
+      },
+      {
+        "round": 0,
+        "t": 43.1,
+        "by": "Jose",
+        "of": "PaRaDoX",
+        "at": [
+          -1575,
+          1814,
+          36
+        ],
+        "fell": [
+          -1429,
+          2074,
+          36
+        ],
+        "hs": false,
+        "gun": "glock18"
+      },
+      {
+        "round": 0,
+        "t": 45.2,
+        "by": "Jose",
+        "of": "Poker",
+        "at": [
+          -1741,
+          1858,
+          36
+        ],
+        "fell": [
+          -1913,
+          2373,
+          36
+        ],
+        "hs": true,
+        "gun": "glock18"
+      },
+      {
+        "round": 0,
+        "t": 56.2,
+        "by": "nugget",
+        "of": "n00b",
+        "at": [
+          -272,
+          1837,
+          -91
+        ],
+        "fell": [
+          -272,
+          1705,
+          -91
+        ],
+        "hs": false,
+        "gun": "usp"
+      },
+      {
+        "round": 0,
+        "t": 72.6,
+        "by": "Jerky",
+        "of": "Jose",
+        "at": [
+          -952,
+          2311,
+          -29
+        ],
+        "fell": [
+          -419,
+          1931,
+          -91
+        ],
+        "hs": false,
+        "gun": "p228"
+      },
+      {
+        "round": 0,
+        "t": 112.6,
+        "by": "follow me",
+        "of": "nugget",
+        "at": [
+          1243,
+          2352,
+          132
+        ],
+        "fell": [
+          1225,
+          2389,
+          132
+        ],
+        "hs": false,
+        "gun": "knife"
+      },
+      {
+        "round": 1,
+        "t": 26.3,
+        "by": "=(e)= Echo",
+        "of": "Poker",
+        "at": [
+          -1733,
+          497,
+          52
+        ],
+        "fell": [
+          -1511,
+          454,
+          36
+        ],
+        "hs": false,
+        "gun": "glock18"
+      },
+      {
+        "round": 1,
+        "t": 35.8,
+        "by": "[TaCo] liam",
+        "of": "Jose",
+        "at": [
+          -1668,
+          889,
+          68
+        ],
+        "fell": [
+          -1621,
+          870,
+          68
+        ],
+        "hs": true,
+        "gun": "usp"
+      },
+      {
+        "round": 1,
+        "t": 39.8,
+        "by": "=(e)= Echo",
+        "of": "[TaCo] liam",
+        "at": [
+          -1611,
+          643,
+          68
+        ],
+        "fell": [
+          -1664,
+          827,
+          68
+        ],
+        "hs": true,
+        "gun": "glock18"
+      },
+      {
+        "round": 1,
+        "t": 61.9,
+        "by": "nugget",
+        "of": "=(e)= Echo",
+        "at": [
+          -190,
+          2133,
+          -91
+        ],
+        "fell": [
+          -440,
+          1729,
+          -91
+        ],
+        "hs": false,
+        "gun": "usp"
+      },
+      {
+        "round": 1,
+        "t": 62.8,
+        "by": "Jerky",
+        "of": "follow me",
+        "at": [
+          954,
+          2129,
+          18
+        ],
+        "fell": [
+          1775,
+          2280,
+          78
+        ],
+        "hs": false,
+        "gun": "deagle"
+      },
+      {
+        "round": 1,
+        "t": 68.8,
+        "by": "PaRaDoX",
+        "of": "n00b",
+        "at": [
+          1396,
+          2332,
+          25
+        ],
+        "fell": [
+          1313,
+          2349,
+          29
+        ],
+        "hs": false,
+        "gun": "usp"
+      },
+      {
+        "round": 2,
+        "t": 26.3,
+        "by": "Poker",
+        "of": "follow me",
+        "at": [
+          -2022,
+          2034,
+          36
+        ],
+        "fell": [
+          -2002,
+          1662,
+          68
+        ],
+        "hs": true,
+        "gun": "m4a1"
+      },
+      {
+        "round": 2,
+        "t": 38.7,
+        "by": "[TaCo] liam",
+        "of": "n00b",
+        "at": [
+          -3,
+          2252,
+          -109
+        ],
+        "fell": [
+          -495,
+          1773,
+          -91
+        ],
+        "hs": false,
+        "gun": "awp"
+      },
+      {
+        "round": 2,
+        "t": 54.6,
+        "by": "Jose",
+        "of": "Poker",
+        "at": [
+          1198,
+          2287,
+          36
+        ],
+        "fell": [
+          1123,
+          2238,
+          76
+        ],
+        "hs": false,
+        "gun": "sg552"
+      },
+      {
+        "round": 2,
+        "t": 54.9,
+        "by": "PaRaDoX",
+        "of": "Jose",
+        "at": [
+          30,
+          2140,
+          -109
+        ],
+        "fell": [
+          1173,
+          2287,
+          36
+        ],
+        "hs": false,
+        "gun": "scout"
+      },
+      {
+        "round": 2,
+        "t": 71.6,
+        "by": "=(e)= Echo",
+        "of": "[TaCo] liam",
+        "at": [
+          308,
+          1876,
+          132
+        ],
+        "fell": [
+          500,
+          2432,
+          132
+        ],
+        "hs": true,
+        "gun": "ak47"
+      },
+      {
+        "round": 3,
+        "t": 22.4,
+        "by": "Jose",
+        "of": "PaRaDoX",
+        "at": [
+          -381,
+          2309,
+          -91
+        ],
+        "fell": [
+          -585,
+          2048,
+          -109
+        ],
+        "hs": true,
+        "gun": "sg552"
+      },
+      {
+        "round": 3,
+        "t": 45.2,
+        "by": "follow me",
+        "of": "nugget",
+        "at": [
+          -1601,
+          2599,
+          36
+        ],
+        "fell": [
+          -1360,
+          2736,
+          47
+        ],
+        "hs": false,
+        "gun": "ak47"
+      },
+      {
+        "round": 3,
+        "t": 61.1,
+        "by": "Poker",
+        "of": "follow me",
+        "at": [
+          889,
+          2204,
+          2
+        ],
+        "fell": [
+          -1230,
+          2188,
+          18
+        ],
+        "hs": false,
+        "gun": "m4a1"
+      },
+      {
+        "round": 3,
+        "t": 71.1,
+        "by": "Jerky",
+        "of": "Jose",
+        "at": [
+          656,
+          2107,
+          -56
+        ],
+        "fell": [
+          127,
+          2174,
+          -91
+        ],
+        "hs": false,
+        "gun": "aug"
+      },
+      {
+        "round": 3,
+        "t": 86.5,
+        "by": "Poker",
+        "of": "n00b",
+        "at": [
+          -1321,
+          2147,
+          36
+        ],
+        "fell": [
+          -2071,
+          2307,
+          36
+        ],
+        "hs": false,
+        "gun": "m4a1"
+      },
+      {
+        "round": 3,
+        "t": 91.0,
+        "by": "=(e)= Echo",
+        "of": "Poker",
+        "at": [
+          -1948,
+          2879,
+          68
+        ],
+        "fell": [
+          -1509,
+          2187,
+          36
+        ],
+        "hs": true,
+        "gun": "ak47"
+      },
+      {
+        "round": 3,
+        "t": 95.4,
+        "by": "=(e)= Echo",
+        "of": "[TaCo] liam",
+        "at": [
+          -1821,
+          2318,
+          36
+        ],
+        "fell": [
+          -1553,
+          2207,
+          36
+        ],
+        "hs": false,
+        "gun": "ak47"
+      },
+      {
+        "round": 4,
+        "t": 46.0,
+        "by": "PaRaDoX",
+        "of": "follow me",
+        "at": [
+          1647,
+          2284,
+          46
+        ],
+        "fell": [
+          -313,
+          2055,
+          -109
+        ],
+        "hs": false,
+        "gun": "scout"
+      },
+      {
+        "round": 4,
+        "t": 61.9,
+        "by": "PaRaDoX",
+        "of": "n00b",
+        "at": [
+          1647,
+          2284,
+          46
+        ],
+        "fell": [
+          508,
+          2285,
+          132
+        ],
+        "hs": true,
+        "gun": "scout"
+      },
+      {
+        "round": 4,
+        "t": 64.8,
+        "by": "=(e)= Echo",
+        "of": "PaRaDoX",
+        "at": [
+          1247,
+          2560,
+          132
+        ],
+        "fell": [
+          1647,
+          2284,
+          46
+        ],
+        "hs": false,
+        "gun": "ak47"
+      },
+      {
+        "round": 4,
+        "t": 76.9,
+        "by": "=(e)= Echo",
+        "of": "[TaCo] liam",
+        "at": [
+          1361,
+          2666,
+          126
+        ],
+        "fell": [
+          1488,
+          2314,
+          38
+        ],
+        "hs": false,
+        "gun": "ak47"
+      },
+      {
+        "round": 4,
+        "t": 80.3,
+        "by": "Jerky",
+        "of": "Jose",
+        "at": [
+          -686,
+          2297,
+          -91
+        ],
+        "fell": [
+          -419,
+          1919,
+          -91
+        ],
+        "hs": false,
+        "gun": "aug"
+      },
+      {
+        "round": 4,
+        "t": 93.1,
+        "by": "Poker",
+        "of": "=(e)= Echo",
+        "at": [
+          1404,
+          2417,
+          64
+        ],
+        "fell": [
+          1296,
+          2446,
+          71
+        ],
+        "hs": true,
+        "gun": "m4a1"
+      }
+    ],
+    "how": "play",
+    "resumed_at": 0,
+    "coach": [
+      {
+        "kind": "cost",
+        "key": "coach.play.costPlace",
+        "args": {
+          "count": 5,
+          "deaths": 17,
+          "place": "Mid Doors",
+          "them": "CTs"
+        },
+        "rounds": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "replay": [
+          "coach-m1797156534_de_dust2_1797156534.csv",
+          63.260002
+        ]
+      }
+    ],
+    "recording": "coach-m1797156534_de_dust2_1797156534.csv",
+    "calls": [
+      0,
+      0,
+      0
+    ]
+  },
+  "more": [
+    {
+      "start": 10.06,
+      "secs": 110.8,
+      "side": "T",
+      "deaths": [
+        {
+          "t": 26.2,
+          "of": "=(e)= Echo",
+          "by": "PaRaDoX",
+          "gun": "p228",
+          "hs": false,
+          "place": "Bombsite B",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 32.1,
+          "of": "[TaCo] liam",
+          "by": "n00b",
+          "gun": "glock18",
+          "hs": false,
+          "place": "Mid Doors",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 43.1,
+          "of": "PaRaDoX",
+          "by": "Jose",
+          "gun": "glock18",
+          "hs": false,
+          "place": "Bombsite B",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 45.2,
+          "of": "Poker",
+          "by": "Jose",
+          "gun": "glock18",
+          "hs": true,
+          "place": "Bombsite B",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 56.2,
+          "of": "n00b",
+          "by": "nugget",
+          "gun": "usp",
+          "hs": false,
+          "place": "Mid Doors",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 72.6,
+          "of": "Jose",
+          "by": "Jerky",
+          "gun": "p228",
+          "hs": false,
+          "place": "Mid Doors",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 112.6,
+          "of": "nugget",
+          "by": "follow me",
+          "gun": "knife",
+          "hs": false,
+          "place": "Bombsite A",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        }
+      ],
+      "sides": [
+        {
+          "he": 0,
+          "flash": 0,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 650,
+          "money": 90,
+          "buy": 1,
+          "alive": 1,
+          "traded": 0,
+          "plan": ""
+        },
+        {
+          "he": 0,
+          "flash": 1,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 750,
+          "money": 0,
+          "buy": 1,
+          "alive": 2,
+          "traded": 0,
+          "plan": ""
+        }
+      ],
+      "k": 0,
+      "dmg": 0,
+      "died": false,
+      "died_at": "",
+      "moved": 0,
+      "alive_secs": 0.0,
+      "why": [
+        {
+          "args": {
+            "by": "PaRaDoX",
+            "of": "=(e)= Echo",
+            "t": 26.200000762939453,
+            "traded": false
+          },
+          "key": "why.openedLost"
+        },
+        {
+          "args": {
+            "why": "defuse",
+            "won": false
+          },
+          "key": "why.ended"
+        }
+      ]
+    },
+    {
+      "start": 131.86,
+      "secs": 81.3,
+      "side": "T",
+      "deaths": [
+        {
+          "t": 26.3,
+          "of": "Poker",
+          "by": "=(e)= Echo",
+          "gun": "glock18",
+          "hs": false,
+          "place": "T Spawn",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 35.8,
+          "of": "Jose",
+          "by": "[TaCo] liam",
+          "gun": "usp",
+          "hs": true,
+          "place": "Upper Tunnel",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 39.8,
+          "of": "[TaCo] liam",
+          "by": "=(e)= Echo",
+          "gun": "glock18",
+          "hs": true,
+          "place": "Upper Tunnel",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 61.9,
+          "of": "=(e)= Echo",
+          "by": "nugget",
+          "gun": "usp",
+          "hs": false,
+          "place": "Mid Doors",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 62.8,
+          "of": "follow me",
+          "by": "Jerky",
+          "gun": "deagle",
+          "hs": false,
+          "place": "Long",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 68.8,
+          "of": "n00b",
+          "by": "PaRaDoX",
+          "gun": "usp",
+          "hs": false,
+          "place": "Bombsite A",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        }
+      ],
+      "sides": [
+        {
+          "he": 0,
+          "flash": 0,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 890,
+          "money": 1796,
+          "buy": 1,
+          "alive": 1,
+          "traded": 0,
+          "plan": ""
+        },
+        {
+          "he": 0,
+          "flash": 0,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 760,
+          "money": 2612,
+          "buy": 1,
+          "alive": 3,
+          "traded": 0,
+          "plan": ""
+        }
+      ],
+      "k": 0,
+      "dmg": 0,
+      "died": false,
+      "died_at": "",
+      "moved": 0,
+      "alive_secs": 81.2,
+      "why": [
+        {
+          "args": {
+            "by": "=(e)= Echo",
+            "of": "Poker",
+            "t": 26.299999237060547,
+            "traded": false
+          },
+          "key": "why.openedWon"
+        },
+        {
+          "args": {
+            "why": "defuse",
+            "won": false
+          },
+          "key": "why.ended"
+        }
+      ]
+    },
+    {
+      "start": 224.14,
+      "secs": 74.2,
+      "side": "T",
+      "deaths": [
+        {
+          "t": 26.3,
+          "of": "follow me",
+          "by": "Poker",
+          "gun": "m4a1",
+          "hs": true,
+          "place": "Bombsite B",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 38.7,
+          "of": "n00b",
+          "by": "[TaCo] liam",
+          "gun": "awp",
+          "hs": false,
+          "place": "Mid Doors",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 54.6,
+          "of": "Poker",
+          "by": "Jose",
+          "gun": "sg552",
+          "hs": false,
+          "place": "Bombsite A",
+          "ours": false,
+          "traded": true,
+          "odd": ""
+        },
+        {
+          "t": 54.9,
+          "of": "Jose",
+          "by": "PaRaDoX",
+          "gun": "scout",
+          "hs": false,
+          "place": "Bombsite A",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 71.6,
+          "of": "[TaCo] liam",
+          "by": "=(e)= Echo",
+          "gun": "ak47",
+          "hs": true,
+          "place": "Bombsite A",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        }
+      ],
+      "sides": [
+        {
+          "he": 1,
+          "flash": 2,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 3060,
+          "money": 1336,
+          "buy": 0,
+          "alive": 2,
+          "traded": 0,
+          "plan": ""
+        },
+        {
+          "he": 0,
+          "flash": 1,
+          "smoke": 1,
+          "he_dmg": 0,
+          "value": 4850,
+          "money": 1709,
+          "buy": 0,
+          "alive": 3,
+          "traded": 1,
+          "plan": ""
+        }
+      ],
+      "k": 0,
+      "dmg": 0,
+      "died": false,
+      "died_at": "",
+      "moved": 0,
+      "alive_secs": 74.1,
+      "why": [
+        {
+          "args": {
+            "by": "Poker",
+            "of": "follow me",
+            "t": 26.299999237060547,
+            "traded": false
+          },
+          "key": "why.openedLost"
+        },
+        {
+          "args": {
+            "why": "defuse",
+            "won": false
+          },
+          "key": "why.ended"
+        }
+      ]
+    },
+    {
+      "start": 309.32,
+      "secs": 96.7,
+      "side": "T",
+      "deaths": [
+        {
+          "t": 22.4,
+          "of": "PaRaDoX",
+          "by": "Jose",
+          "gun": "sg552",
+          "hs": true,
+          "place": "CT Spawn",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 45.2,
+          "of": "nugget",
+          "by": "follow me",
+          "gun": "ak47",
+          "hs": false,
+          "place": "Bombsite B",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 61.1,
+          "of": "follow me",
+          "by": "Poker",
+          "gun": "m4a1",
+          "hs": false,
+          "place": "Bombsite B",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 71.1,
+          "of": "Jose",
+          "by": "Jerky",
+          "gun": "aug",
+          "hs": false,
+          "place": "CT Spawn",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 86.5,
+          "of": "n00b",
+          "by": "Poker",
+          "gun": "m4a1",
+          "hs": false,
+          "place": "Bombsite B",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 91.0,
+          "of": "Poker",
+          "by": "=(e)= Echo",
+          "gun": "ak47",
+          "hs": true,
+          "place": "Bombsite B",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 95.4,
+          "of": "[TaCo] liam",
+          "by": "=(e)= Echo",
+          "gun": "ak47",
+          "hs": false,
+          "place": "Bombsite B",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        }
+      ],
+      "sides": [
+        {
+          "he": 1,
+          "flash": 1,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 2960,
+          "money": 2304,
+          "buy": 2,
+          "alive": 2,
+          "traded": 0,
+          "plan": ""
+        },
+        {
+          "he": 0,
+          "flash": 0,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 4790,
+          "money": 1974,
+          "buy": 0,
+          "alive": 1,
+          "traded": 0,
+          "plan": ""
+        }
+      ],
+      "k": 0,
+      "dmg": 0,
+      "died": false,
+      "died_at": "",
+      "moved": 0,
+      "alive_secs": 96.6,
+      "why": [
+        {
+          "args": {
+            "by": "Jose",
+            "of": "PaRaDoX",
+            "t": 22.399999618530273,
+            "traded": false
+          },
+          "key": "why.openedWon"
+        },
+        {
+          "args": {
+            "ours": "force",
+            "theirs": "full"
+          },
+          "key": "why.buys"
+        },
+        {
+          "args": {
+            "vs": 2,
+            "who": "Jerky"
+          },
+          "key": "why.clutchTheirs"
+        },
+        {
+          "args": {
+            "why": "defuse",
+            "won": false
+          },
+          "key": "why.ended"
+        }
+      ]
+    },
+    {
+      "start": 417.04,
+      "secs": 104.2,
+      "side": "T",
+      "deaths": [
+        {
+          "t": 46.0,
+          "of": "follow me",
+          "by": "PaRaDoX",
+          "gun": "scout",
+          "hs": false,
+          "place": "CT Spawn",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 61.9,
+          "of": "n00b",
+          "by": "PaRaDoX",
+          "gun": "scout",
+          "hs": true,
+          "place": "Bombsite A",
+          "ours": true,
+          "traded": true,
+          "odd": ""
+        },
+        {
+          "t": 64.8,
+          "of": "PaRaDoX",
+          "by": "=(e)= Echo",
+          "gun": "ak47",
+          "hs": false,
+          "place": "Long",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 76.9,
+          "of": "[TaCo] liam",
+          "by": "=(e)= Echo",
+          "gun": "ak47",
+          "hs": false,
+          "place": "Bombsite A",
+          "ours": false,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 80.3,
+          "of": "Jose",
+          "by": "Jerky",
+          "gun": "aug",
+          "hs": false,
+          "place": "Mid Doors",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        },
+        {
+          "t": 93.1,
+          "of": "=(e)= Echo",
+          "by": "Poker",
+          "gun": "m4a1",
+          "hs": true,
+          "place": "Bombsite A",
+          "ours": true,
+          "traded": false,
+          "odd": ""
+        }
+      ],
+      "sides": [
+        {
+          "he": 1,
+          "flash": 2,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 3100,
+          "money": 3690,
+          "buy": 0,
+          "alive": 1,
+          "traded": 1,
+          "plan": ""
+        },
+        {
+          "he": 0,
+          "flash": 0,
+          "smoke": 0,
+          "he_dmg": 0,
+          "value": 3350,
+          "money": 2845,
+          "buy": 2,
+          "alive": 3,
+          "traded": 0,
+          "plan": ""
+        }
+      ],
+      "k": 0,
+      "dmg": 0,
+      "died": false,
+      "died_at": "",
+      "moved": 0,
+      "alive_secs": 104.1,
+      "why": [
+        {
+          "args": {
+            "by": "PaRaDoX",
+            "of": "follow me",
+            "t": 46.0,
+            "traded": false
+          },
+          "key": "why.openedLost"
+        },
+        {
+          "args": {
+            "ours": "full",
+            "theirs": "force"
+          },
+          "key": "why.buys"
+        },
+        {
+          "args": {
+            "why": "defuse",
+            "won": false
+          },
+          "key": "why.ended"
+        }
+      ]
+    }
+  ],
+  "swings": [
+    {
+      "round": 4,
+      "key": "swing.thrown",
+      "args": {
+        "up": 2
+      },
+      "score": 3.5
+    }
+  ],
+  "tips": [
+    {
+      "key": "tip.idle",
+      "args": {
+        "count": 4
+      },
+      "rounds": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "key": "tip.impact",
+      "args": {
+        "adr": 0,
+        "k": 0
+      },
+      "rounds": []
+    }
+  ]
+}

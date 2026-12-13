@@ -86,8 +86,12 @@ fn a_game_becomes_careers_outcome_with_the_coachs_notes() {
     assert_eq!(o.log[2].buy, [0, 1], "your full buy against their save");
     assert_eq!((o.log[3].clutch.as_str(), o.log[3].vs), ("you", 2));
     assert_eq!(o.log[0].why, "elim");
-    // the same coach as Career: three notes, with Replay moments
+    // the same coach as Career, in Play's voice: your team's notes, and "keep doing this" about you
     assert!(!o.coach.is_empty());
+    assert!(o.coach.iter().all(|n| n.key.starts_with("coach.play.")), "{:?}", o.coach);
+    assert_eq!((o.coach[0].kind.as_str(), o.coach[0].key.as_str()), ("keep", "coach.play.keepClutch"));
+    assert!(!o.coach.iter().any(|n| n.key.contains("keepBest")), "a bot is never the advice");
+    assert!(o.coach.iter().filter(|n| n.kind != "keep").all(|n| n.args.contains_key("them")));
     assert!(o.coach.iter().all(|n| ["keep", "cost", "try"].contains(&n.kind.as_str())));
     assert!(o.coach.iter().filter(|n| n.replay.is_some()).all(|n| n.replay.as_ref().unwrap().0 == "coach-m1_de_dust2_1.csv"));
 }
@@ -192,7 +196,12 @@ fn review_again_from_a_recording() {
     let name = rec_path.file_name().unwrap().to_string_lossy().to_string();
     let nav = crate::career::coach_nav(&g, "de_dust2");
     let places = |q: [i32; 3]| crate::tools::health::place_at(nav.as_ref(), [q[0] as f32, q[1] as f32, q[2] as f32]);
-    let mut r = build(&rec, "de_dust2", &places, Some(&name)).expect("a review");
+    // (LS_COACH_AS: the game from that player's seat, a bot that really played)
+    let who = std::env::var("LS_COACH_AS").ok();
+    let mut r = build_for(&rec, "de_dust2", &places, Some(&name), who.as_deref()).expect("a review");
+    if who.is_some() {
+        r.you = "you".into();
+    }
     let at: u64 = name.trim_end_matches(".csv").rsplit('_').next().unwrap().parse().unwrap();
     r.id = format!("m{at}");
     r.at = at;
@@ -200,5 +209,6 @@ fn review_again_from_a_recording() {
     println!("tips: {:?}\nswings: {:?}", r.tips, r.swings);
     let dir = std::env::var("LS_COACH_FIXTURE").expect("LS_COACH_FIXTURE");
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(Path::new(&dir).join("real.json"), serde_json::to_string_pretty(&r).unwrap()).unwrap();
+    let file = if who.is_some() { "real-active.json" } else { "real.json" };
+    std::fs::write(Path::new(&dir).join(file), serde_json::to_string_pretty(&r).unwrap()).unwrap();
 }

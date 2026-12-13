@@ -3,7 +3,7 @@
   "at": 1797156534,
   "map": "de_dust2",
   "mode": "classic",
-  "you": "Tester",
+  "you": "you",
   "team": 1,
   "bots": 9,
   "people": 1,
@@ -23,7 +23,7 @@
       [
         {
           "name": "=(e)= Echo",
-          "id": "=(e)= Echo",
+          "id": "you",
           "bot": 1,
           "k": 7,
           "d": 3,
@@ -80,7 +80,7 @@
         },
         {
           "name": "Tester",
-          "id": "you",
+          "id": "Tester",
           "bot": 0,
           "k": 0,
           "d": 0,
@@ -292,7 +292,7 @@
         "round": 0,
         "t": 26.2,
         "by": "PaRaDoX",
-        "of": "=(e)= Echo",
+        "of": "you",
         "at": [
           -1563,
           2537,
@@ -417,7 +417,7 @@
       {
         "round": 1,
         "t": 26.3,
-        "by": "=(e)= Echo",
+        "by": "you",
         "of": "Poker",
         "at": [
           -1733,
@@ -453,7 +453,7 @@
       {
         "round": 1,
         "t": 39.8,
-        "by": "=(e)= Echo",
+        "by": "you",
         "of": "[TaCo] liam",
         "at": [
           -1611,
@@ -472,7 +472,7 @@
         "round": 1,
         "t": 61.9,
         "by": "nugget",
-        "of": "=(e)= Echo",
+        "of": "you",
         "at": [
           -190,
           2133,
@@ -597,7 +597,7 @@
       {
         "round": 2,
         "t": 71.6,
-        "by": "=(e)= Echo",
+        "by": "you",
         "of": "[TaCo] liam",
         "at": [
           308,
@@ -705,7 +705,7 @@
       {
         "round": 3,
         "t": 91.0,
-        "by": "=(e)= Echo",
+        "by": "you",
         "of": "Poker",
         "at": [
           -1948,
@@ -723,7 +723,7 @@
       {
         "round": 3,
         "t": 95.4,
-        "by": "=(e)= Echo",
+        "by": "you",
         "of": "[TaCo] liam",
         "at": [
           -1821,
@@ -777,7 +777,7 @@
       {
         "round": 4,
         "t": 64.8,
-        "by": "=(e)= Echo",
+        "by": "you",
         "of": "PaRaDoX",
         "at": [
           1247,
@@ -795,7 +795,7 @@
       {
         "round": 4,
         "t": 76.9,
-        "by": "=(e)= Echo",
+        "by": "you",
         "of": "[TaCo] liam",
         "at": [
           1361,
@@ -832,7 +832,7 @@
         "round": 4,
         "t": 93.1,
         "by": "Poker",
-        "of": "=(e)= Echo",
+        "of": "you",
         "at": [
           1404,
           2417,
@@ -852,23 +852,23 @@
     "coach": [
       {
         "kind": "keep",
-        "key": "coach.keepBest",
+        "key": "coach.play.keepKd",
         "args": {
+          "adr": 141,
           "d": 3,
-          "id": "=(e)= Echo",
-          "k": 7,
-          "name": "=(e)= Echo"
+          "k": 7
         },
         "rounds": [],
         "replay": null
       },
       {
         "kind": "cost",
-        "key": "coach.costPlace",
+        "key": "coach.play.costPlace",
         "args": {
           "count": 5,
           "deaths": 17,
-          "place": "Mid Doors"
+          "place": "Mid Doors",
+          "them": "CTs"
         },
         "rounds": [
           1,
@@ -897,7 +897,7 @@
       "deaths": [
         {
           "t": 26.2,
-          "of": "=(e)= Echo",
+          "of": "you",
           "by": "PaRaDoX",
           "gun": "p228",
           "hs": false,
@@ -1001,15 +1001,15 @@
       ],
       "k": 0,
       "dmg": 0,
-      "died": false,
-      "died_at": "",
-      "moved": 0,
-      "alive_secs": 0.0,
+      "died": true,
+      "died_at": "Bombsite B",
+      "moved": 4070,
+      "alive_secs": 26.1,
       "why": [
         {
           "args": {
             "by": "PaRaDoX",
-            "of": "=(e)= Echo",
+            "of": "you",
             "t": 26.200000762939453,
             "traded": false
           },
@@ -1032,7 +1032,7 @@
         {
           "t": 26.3,
           "of": "Poker",
-          "by": "=(e)= Echo",
+          "by": "you",
           "gun": "glock18",
           "hs": false,
           "place": "T Spawn",
@@ -1054,7 +1054,7 @@
         {
           "t": 39.8,
           "of": "[TaCo] liam",
-          "by": "=(e)= Echo",
+          "by": "you",
           "gun": "glock18",
           "hs": true,
           "place": "Upper Tunnel",
@@ -1064,7 +1064,7 @@
         },
         {
           "t": 61.9,
-          "of": "=(e)= Echo",
+          "of": "you",
           "by": "nugget",
           "gun": "usp",
           "hs": false,
@@ -1122,16 +1122,16 @@
           "plan": ""
         }
       ],
-      "k": 0,
-      "dmg": 0,
-      "died": false,
-      "died_at": "",
-      "moved": 0,
-      "alive_secs": 81.2,
+      "k": 2,
+      "dmg": 198,
+      "died": true,
+      "died_at": "Mid Doors",
+      "moved": 8094,
+      "alive_secs": 61.8,
       "why": [
         {
           "args": {
-            "by": "=(e)= Echo",
+            "by": "you",
             "of": "Poker",
             "t": 26.299999237060547,
             "traded": false
@@ -1199,7 +1199,7 @@
         {
           "t": 71.6,
           "of": "[TaCo] liam",
-          "by": "=(e)= Echo",
+          "by": "you",
           "gun": "ak47",
           "hs": true,
           "place": "Bombsite A",
@@ -1234,11 +1234,11 @@
           "plan": ""
         }
       ],
-      "k": 0,
-      "dmg": 0,
+      "k": 1,
+      "dmg": 100,
       "died": false,
       "died_at": "",
-      "moved": 0,
+      "moved": 13054,
       "alive_secs": 74.1,
       "why": [
         {
@@ -1322,7 +1322,7 @@
         {
           "t": 91.0,
           "of": "Poker",
-          "by": "=(e)= Echo",
+          "by": "you",
           "gun": "ak47",
           "hs": true,
           "place": "Bombsite B",
@@ -1333,7 +1333,7 @@
         {
           "t": 95.4,
           "of": "[TaCo] liam",
-          "by": "=(e)= Echo",
+          "by": "you",
           "gun": "ak47",
           "hs": false,
           "place": "Bombsite B",
@@ -1368,11 +1368,11 @@
           "plan": ""
         }
       ],
-      "k": 0,
-      "dmg": 0,
+      "k": 2,
+      "dmg": 185,
       "died": false,
       "died_at": "",
-      "moved": 0,
+      "moved": 10694,
       "alive_secs": 96.6,
       "why": [
         {
@@ -1437,7 +1437,7 @@
         {
           "t": 64.8,
           "of": "PaRaDoX",
-          "by": "=(e)= Echo",
+          "by": "you",
           "gun": "ak47",
           "hs": false,
           "place": "Long",
@@ -1448,7 +1448,7 @@
         {
           "t": 76.9,
           "of": "[TaCo] liam",
-          "by": "=(e)= Echo",
+          "by": "you",
           "gun": "ak47",
           "hs": false,
           "place": "Bombsite A",
@@ -1469,7 +1469,7 @@
         },
         {
           "t": 93.1,
-          "of": "=(e)= Echo",
+          "of": "you",
           "by": "Poker",
           "gun": "m4a1",
           "hs": true,
@@ -1505,12 +1505,12 @@
           "plan": ""
         }
       ],
-      "k": 0,
-      "dmg": 0,
-      "died": false,
-      "died_at": "",
-      "moved": 0,
-      "alive_secs": 104.1,
+      "k": 2,
+      "dmg": 224,
+      "died": true,
+      "died_at": "Bombsite A",
+      "moved": 6809,
+      "alive_secs": 93.0,
       "why": [
         {
           "args": {
@@ -1550,24 +1550,16 @@
   ],
   "tips": [
     {
-      "key": "tip.idle",
+      "key": "tip.untraded",
       "args": {
-        "count": 4
+        "count": 3,
+        "deaths": 3
       },
       "rounds": [
+        1,
         2,
-        3,
-        4,
         5
       ]
-    },
-    {
-      "key": "tip.impact",
-      "args": {
-        "adr": 0,
-        "k": 0
-      },
-      "rounds": []
     }
   ]
 }

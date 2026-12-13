@@ -10,7 +10,7 @@ import { fmtDate, useT } from "../../i18n";
 import { useNav } from "../../store";
 import { BusyButton, useConfirm, useToast } from "../../ui";
 import { CoachSwitch, failed, useCoach, type Brief, type CoachOverview } from "./CoachSwitch";
-import { CoachNotes, notedRounds, RoundStrip, sortNotes, useWhyWords, WhyAnswer, type Why, type WhyReason } from "../career/coachKit";
+import { CoachNotes, RoundStrip, sortNotes, useWhyWords, WhyAnswer, type Why, type WhyReason } from "../career/coachKit";
 import { Board } from "../career/ResultPage";
 import type { Note, Outcome } from "../career/types";
 import { useReplay } from "../career/weekKit";
@@ -149,7 +149,8 @@ function ReviewPage({ id, back }: { id: string; back: () => void }) {
   const r = rv.outcome;
   const out = r.score[0] > r.score[1] ? "won" : r.score[0] < r.score[1] ? "lost" : "tied";
   const notes = sortNotes(r.coach ?? []);
-  const noted = notedRounds(notes, tc);
+  // (the strip marks the rounds that turned it; each round's own note is in its row)
+  const noted = new Map(rv.swings.map((s) => [s.round, true]));
   const when = fmtDate(rv.at * 1000, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   const name = (pid: string) => (pid === "you" ? tc("lineup.you") : pid);
   // (the person in a note: "You", not their game name)
@@ -214,7 +215,7 @@ function ReviewPage({ id, back }: { id: string; back: () => void }) {
         <div className="wk-rbh">
           <h2>{t("review.rounds")}</h2>
         </div>
-        <RoundStrip log={r.log} noted={noted} onPick={(i) => setShown(i)} />
+        <RoundStrip log={r.log} noted={noted} onPick={(i) => setShown(i)} legend={t("review.legend")} />
         <div className="wk-rtab-wrap">
           <table className="wk-rtab coach-rtab">
             <thead>
@@ -231,7 +232,7 @@ function ReviewPage({ id, back }: { id: string; back: () => void }) {
             </thead>
             <tbody>
               {r.log.map((_, i) => (
-                <ReviewRound key={`${rv.id}${i}`} rv={rv} i={i} note={noted.get(i + 1)} open={shown === i} toggle={() => setShown(shown === i ? null : i)} name={name} watch={rv.recording ? () => watchAt(`r${i}`, rv.more[i]?.start ?? 0) : null} opening={replay.opening(`r${i}`)} />
+                <ReviewRound key={`${rv.id}${i}`} rv={rv} i={i} note={roundNote(rv, i, t, tc, name)} open={shown === i} toggle={() => setShown(shown === i ? null : i)} name={name} watch={rv.recording ? () => watchAt(`r${i}`, rv.more[i]?.start ?? 0) : null} opening={replay.opening(`r${i}`)} />
               ))}
             </tbody>
           </table>
@@ -248,6 +249,28 @@ function ReviewPage({ id, back }: { id: string; back: () => void }) {
 /** The game's weapon names as people say them */
 const GUNS: Record<string, string> = { ak47: "AK-47", m4a1: "M4A1", awp: "AWP", deagle: "Desert Eagle", usp: "USP", glock18: "Glock", p228: "P228", elite: "Dual Berettas", fiveseven: "Five-SeveN", scout: "Scout", sg552: "SG 552", aug: "AUG", famas: "FAMAS", galil: "Galil", mp5navy: "MP5", tmp: "TMP", mac10: "MAC-10", ump45: "UMP45", p90: "P90", m3: "M3", xm1014: "XM1014", m249: "M249", g3sg1: "G3SG1", sg550: "SG 550", grenade: "HE grenade", hegrenade: "HE grenade", knife: "knife" };
 const gunName = (g: string) => GUNS[g.toLowerCase()] ?? g;
+
+/** A round's own note for its row: why it turned the game, a clutch, a gear gap, a first death
+ *  nobody traded, the plans the bots ran; empty when there's nothing to say about that round */
+type Tfn = (k: string, v?: Record<string, string | number | boolean | null | undefined>) => string;
+function roundNote(rv: Review, i: number, t: Tfn, tc: (k: string) => string, name: (id: string) => string): { text: string; kind: string } | undefined {
+  const x = rv.outcome.log[i];
+  const m = rv.more[i];
+  const won = x.w === 0;
+  const s = rv.swings.find((y) => y.round === i + 1);
+  if (s) return { text: t(s.key, swingArgs(s, tc)), kind: won ? "keep" : "cost" };
+  if (!m) return undefined;
+  if (x.clutch) return { text: t("review.noteClutch", { who: name(x.clutch), vs: x.vs }), kind: won ? "keep" : "cost" };
+  const [ours, theirs] = [m.sides[0].value, m.sides[1].value];
+  if (Math.abs(ours - theirs) >= 1500) return { text: t("review.noteGear", { ours, theirs }), kind: "" };
+  const first = m.deaths.find((d) => !d.odd);
+  if (first?.ours && !first.traded) {
+    const a = { of: first.of === "you" ? tc("lineup.youMid") : first.of, place: first.place, traded: t("review.notTraded") };
+    return { text: t(first.place ? "review.noteFirst" : "review.noteFirstNoPlace", a), kind: "" };
+  }
+  if (m.sides[0].plan && m.sides[1].plan) return { text: t("review.notePlan", { ours: m.sides[0].plan, theirs: m.sides[1].plan }), kind: "" };
+  return undefined;
+}
 
 function swingArgs(s: Swing, tc: (k: string) => string) {
   const a = { ...s.args } as Record<string, string>;
@@ -287,12 +310,12 @@ function ReviewRound({ rv, i, note, open, toggle, name, watch, opening }: { rv: 
   };
   return (
     <Fragment>
-      <tr className={note ? (note.kind === "keep" ? "nok" : "nbad") : ""}>
+      <tr className={note?.kind === "keep" ? "nok" : note?.kind === "cost" ? "nbad" : ""}>
         <td className="n">{i + 1}</td>
         <td className={m?.side ?? ""}>{m?.side || "-"}</td>
         <td className="nw"><b className={x.w === 0 ? "wk-ok" : x.w === 1 ? "wk-bad" : ""}>{tc(x.w === 0 ? "week2.why.won" : x.w === 1 ? "week2.why.lost" : "week2.why.draw")}</b> <span className="wk-dim">{us} : {them}</span></td>
         <td>{tc(`week2.why.ended.${x.why || "elim"}`)}{x.clutch ? <span className="wk-dim">. {tc("result.roundClutch", { name: name(x.clutch), vs: x.vs })}</span> : null}</td>
-        <td className="wk-dim">{first ? tc("week2.why.firstDeath", { of: name(first.of), by: name(first.by), t: clock(first.t) }) : "-"}</td>
+        <td className="wk-dim">{first ? tc("week2.why.firstDeath", { of: name(first.of), by: first.by === "you" ? tc("lineup.youMid") : first.by, t: clock(first.t) }) : "-"}</td>
         <td className="nw">{m ? t("review.buyVs", { ours: buy(m.sides[0].buy), theirs: buy(m.sides[1].buy) }) : "-"}</td>
         <td>{note?.text ?? ""}</td>
         <td><button type="button" className="wk-btn wk-small" aria-expanded={open} onClick={toggle}>{open ? t("review.hide") : t("review.ask")}</button></td>

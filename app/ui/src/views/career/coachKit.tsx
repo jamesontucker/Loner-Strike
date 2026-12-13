@@ -47,7 +47,7 @@ export function CoachNotes({ notes, words }: { notes: Note[]; words?: (n: Note) 
 
 /** Every round as a strip: won, lost, a draw; underlined where the coach has a note. `half`: the
  *  round the sides swapped at (none in a Play game) */
-export function RoundStrip({ log, noted, half, onPick }: { log: Round[]; noted: Map<number, unknown>; half?: number; onPick?: (i: number) => void }) {
+export function RoundStrip({ log, noted, half, onPick, legend }: { log: Round[]; noted: Map<number, unknown>; half?: number; onPick?: (i: number) => void; /** what the underline means (Career: the coach has a note) */ legend?: string }) {
   const { t } = useT("career");
   return (
     <>
@@ -63,7 +63,7 @@ export function RoundStrip({ log, noted, half, onPick }: { log: Round[]; noted: 
         })}
       </ol>
       <p className="wk-sm wk-dim wk-legend">
-        <i className="wk-lgd w" /> {t("week2.why.legendWon")} <i className="wk-lgd l" /> {t("week2.why.legendLost")} <span className="wk-u">{t("week2.why.legendUnder")}</span>{t("week2.why.legendNote")}
+        <i className="wk-lgd w" /> {t("week2.why.legendWon")} <i className="wk-lgd l" /> {t("week2.why.legendLost")} <span className="wk-u">{t("week2.why.legendUnder")}</span>{legend ?? t("week2.why.legendNote")}
       </p>
     </>
   );

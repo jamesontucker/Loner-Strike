@@ -454,8 +454,16 @@ fn side_word(team: u8) -> &'static str {
 
 /// A recording of a Classic game into its review (None: no person in it, or too few rounds)
 pub fn build(rec: &Recording, map: &str, places: coach::Places, rec_name: Option<&str>) -> Option<Review> {
-    // the person: the human seen most (a friend who joined is another human)
-    let me = rec.players.iter().filter(|p| !p.bot).max_by_key(|p| (p.count, std::cmp::Reverse(p.id)))?;
+    build_for(rec, map, places, rec_name, None)
+}
+
+/// build, from one player's side: the person (the human seen most: a friend who joined is
+/// another human), or `who` by name (tests read a game from a bot's seat, one that played)
+pub fn build_for(rec: &Recording, map: &str, places: coach::Places, rec_name: Option<&str>, who: Option<&str>) -> Option<Review> {
+    let me = match who {
+        Some(n) => rec.players.iter().find(|p| p.name == n)?,
+        None => rec.players.iter().filter(|p| !p.bot).max_by_key(|p| (p.count, std::cmp::Reverse(p.id)))?,
+    };
     let ids: HashMap<u8, String> = {
         let mut seen: HashMap<String, u32> = HashMap::new();
         rec.players
@@ -776,10 +784,14 @@ pub fn build(rec: &Recording, map: &str, places: coach::Places, rec_name: Option
     let score = [log.iter().filter(|r| r.w == 0).count() as u32, log.iter().filter(|r| r.w == 1).count() as u32];
     let mut o = Outcome { score, rounds: log.len() as u32, map: map.to_string(), teams: [us, them], log, kills, how: "play".into(), recording: rec_name.map(String::from), ..Default::default() };
     let starts: Vec<f32> = more.iter().map(|m| m.start).collect();
-    o.coach = coach::notes(&o, &ours_ids, places, rec_name.map(|n| (n, starts.as_slice())));
+    // (Play's voice: your team, never a bot held up as the one to build around)
+    o.coach = coach::notes_in(&o, &ours_ids, places, rec_name.map(|n| (n, starts.as_slice())), coach::Voice::Play);
     // each round's why, the swings, the tips
     for (i, m) in more.iter_mut().enumerate() {
         m.why = coach::why(&o, i, &ours_ids).into_iter().map(|(k, a, _)| json!({"key": k, "args": a})).collect();
+    }
+    if let Some(n) = keep_you(&o, &more, rec_name) {
+        o.coach.insert(0, n);
     }
     let swings = swings(&o, &more, &advantage);
     let tips = tips(&o, &more, my_throws);
@@ -799,6 +811,43 @@ pub fn build(rec: &Recording, map: &str, places: coach::Places, rec_name: Option
         tips,
         ..Default::default()
     })
+}
+
+/// Keep doing this, about the person (Play): trades they made, opening duels they won, a clutch,
+/// plants, the best numbers on the team. None when nothing they did stands out.
+fn keep_you(o: &Outcome, more: &[RoundMore], rec_name: Option<&str>) -> Option<crate::career::save::Note> {
+    let me = o.teams[0].iter().find(|l| l.id == "you")?;
+    let moment = |round: usize, t: f32| rec_name.zip(more.get(round)).map(|(n, m)| (n.to_string(), (m.start + t - 3.0).max(0.0)));
+    let note = |key: &str, a: Value, rounds: Vec<u32>, replay: Option<(String, f32)>| Some(crate::career::save::Note { kind: "keep".into(), key: key.into(), args: args(a), rounds, replay });
+    // your kills of someone who had just killed a teammate
+    let mut trades: Vec<(usize, f32)> = Vec::new();
+    for (i, m) in more.iter().enumerate() {
+        for d in m.deaths.iter().filter(|d| !d.ours && d.by == "you" && d.odd.is_empty()) {
+            if m.deaths.iter().any(|e| e.ours && e.by == d.of && e.t <= d.t && d.t - e.t <= TRADE_SECS) {
+                trades.push((i, d.t));
+            }
+        }
+    }
+    if trades.len() >= 2 {
+        let mut rounds: Vec<u32> = trades.iter().map(|(i, _)| *i as u32 + 1).collect();
+        rounds.dedup();
+        return note("coach.play.keepTrades", json!({"count": trades.len()}), rounds, moment(trades[0].0, trades[0].1));
+    }
+    if me.ok >= 2 && me.ok > me.od {
+        return note("coach.play.keepOpenings", json!({"won": me.ok, "of": me.ok + me.od}), vec![], None);
+    }
+    if let Some(i) = o.log.iter().position(|r| r.clutch == "you") {
+        return note("coach.play.keepClutch", json!({"vs": o.log[i].vs, "round": i + 1}), vec![i as u32 + 1], moment(i, 0.0));
+    }
+    if me.plant >= 2 {
+        return note("coach.play.keepPlants", json!({"count": me.plant}), vec![], None);
+    }
+    let rounds = o.log.len().max(1) as u32;
+    let best = o.teams[0].iter().all(|l| l.id == "you" || (l.k as i64 * 2 - l.d as i64) <= (me.k as i64 * 2 - me.d as i64));
+    if best && me.k >= 5 && me.k > me.d {
+        return note("coach.play.keepKd", json!({"k": me.k, "d": me.d, "adr": me.dmg / rounds}), vec![], None);
+    }
+    None
 }
 
 /// The rounds that turned the game: an upset of the buys, a man advantage thrown or a comeback,

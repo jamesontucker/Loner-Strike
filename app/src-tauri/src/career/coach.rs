@@ -136,18 +136,54 @@ pub fn why(o: &Outcome, round: usize, ours: &[String]) -> Vec<(String, Value, St
     out
 }
 
+/// Who the coach talks to. Career: the clan's manager or captain, about the clan. Play
+/// (playcoach.rs): one player on a pub team of random bots, so the team is "your team", the
+/// notes take the coach.play.* keys, and "keep doing this" is about the person (playcoach.rs
+/// writes it; a bot is never praised as advice)
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Voice {
+    Career,
+    Play,
+}
+
+/// A note's key in this voice: Play's own words (coach.play.*) where Career's speak to a clan
+fn voiced(v: Voice, key: &str) -> String {
+    match v {
+        Voice::Career => key.to_string(),
+        Voice::Play => key.replacen("coach.", "coach.play.", 1),
+    }
+}
+
+/// The other side's name in Play ("CTs" when your team was on T most rounds)
+fn them_word(o: &Outcome) -> &'static str {
+    let t = o.log.iter().filter(|r| our_side(r) == Some("T")).count();
+    if t * 2 >= o.log.len() { "CTs" } else { "Ts" }
+}
+
 /// The notes for a night. `ours`: your clan's players' ids ("you" among them when you played).
 pub fn notes(o: &Outcome, ours: &[String], places: Places, rec: RoundStarts) -> Vec<Note> {
+    notes_in(o, ours, places, rec, Voice::Career)
+}
+
+/// The notes in a voice: Career's three, or Play's "this cost your team" and "try next time"
+pub fn notes_in(o: &Outcome, ours: &[String], places: Places, rec: RoundStarts, v: Voice) -> Vec<Note> {
     let mine = |id: &str| ours.iter().any(|x| x == id);
     let mut out = Vec::new();
-    if let Some(n) = keep(o, &mine) {
-        out.push(n);
+    if v == Voice::Career {
+        if let Some(n) = keep(o, &mine) {
+            out.push(n);
+        }
     }
-    if let Some(n) = cost(o, &mine, places, rec) {
-        out.push(n);
-    }
-    if let Some(n) = try_next(o, &mine, places, rec) {
-        out.push(n);
+    for n in [cost(o, &mine, places, rec), try_next(o, &mine, places, rec)].into_iter().flatten() {
+        out.push(match v {
+            Voice::Career => n,
+            Voice::Play => {
+                let mut n = n;
+                n.key = voiced(v, &n.key);
+                n.args.insert("them".into(), json!(them_word(o)));
+                n
+            }
+        });
     }
     out
 }
@@ -334,6 +370,21 @@ mod tests {
         let n = notes(&o, &ours, &none, None);
         assert!(n.iter().all(|x| x.replay.is_none()));
         assert!(!n.iter().any(|x| x.key == "coach.costPlace" || x.key == "coach.tryTiming"), "{n:?}");
+    }
+
+    #[test]
+    fn plays_voice_leaves_careers_words_alone() {
+        let ours = vec!["nap".to_string()];
+        let kills: Vec<Kill> = (0..5).map(|r| kill(r, 10.0, "kevin", "nap", 999)).chain([kill(5, 10.0, "nap", "kevin", 999)]).collect();
+        let o = Outcome { kills, teams: [vec![line("nap", 1, 5, 4, 5)], vec![]], ..Default::default() };
+        let none = |_: [i32; 3]| String::new();
+        let career = notes(&o, &ours, &none, None);
+        assert_eq!(career, notes_in(&o, &ours, &none, None, Voice::Career));
+        assert!(career.iter().any(|n| n.kind == "keep") && career.iter().all(|n| !n.key.contains(".play.")));
+        // Play: no keep (playcoach.rs writes the person's own), your team's words, the other side named
+        let play = notes_in(&o, &ours, &none, None, Voice::Play);
+        assert!(play.iter().all(|n| n.kind != "keep" && n.key.starts_with("coach.play.") && n.args.contains_key("them")), "{play:?}");
+        assert_eq!(play.len(), career.len() - 1);
     }
 
     #[test]
