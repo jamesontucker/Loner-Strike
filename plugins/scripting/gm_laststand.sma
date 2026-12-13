@@ -161,6 +161,7 @@ new Float:g_holdsSince;      /* the holds were last handed out then: they're hel
 new Float:g_fallResend;
 new Float:g_fallStart;
 new Float:g_fallSpot[3];
+new Float:g_huntSent[33];
 new g_stepSecs, g_floorSecs;
 new bool:g_preHeld;
 new g_role[33];
@@ -875,10 +876,18 @@ stock weigh_defenders(bool:force = false)
 				new line[40];
 				formatex(line, charsmax(line), "goal_clear %d capture", p);
 				ls_comp_bots_hint(line);
-				formatex(line, charsmax(line), "goal_clear %d defend", p);
-				ls_comp_bots_hint(line);
 				taken[g_holdPick[p]]--;
 				g_holdPick[p] = -1;
+			}
+			/* (they hunt in the base: a loose defend goal over all of it - with fewer fall-backs, hunters
+			   let off their holds ran out through broken gates after creatures and the base fell empty) */
+			if (now >= g_huntSent[p])
+			{
+				g_huntSent[p] = now + 8.0;
+				new Float:mid[3], line[96];
+				base_middle(mid);
+				formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 35 10 %.0f", p, mid[0], mid[1], mid[2] + 1.0, base_reach());
+				ls_comp_bots_hint(line);
 			}
 			continue;
 		}
@@ -938,6 +947,7 @@ stock weigh_defenders(bool:force = false)
 			gateTaken[g_holdGate[best]]++;
 		g_holdPick[p] = best;
 		g_holdScore[p] = bs;
+		g_huntSent[p] = 0.0;
 		new secs = random_num(25, 55);
 		g_holdUntil[p] = now + float(secs);
 		new line[112];
@@ -963,6 +973,24 @@ stock base_middle(Float:out[3])
 		pev(b, pev_origin, out);
 	else
 		out = g_base;
+}
+
+/* how far from the middle the base reaches (lst_base's box: half its narrower side; else its radius) */
+stock Float:base_reach()
+{
+	new b = ls_comp_by_name("lst_base");
+	if (b)
+	{
+		new sz[32];
+		if (ls_comp_get(b, "size", sz, charsmax(sz)))
+		{
+			new a[3][12];
+			parse(sz, a[0], 11, a[1], 11, a[2], 11);
+			return floatmax(floatmin(str_to_float(a[0]), str_to_float(a[1])) * 0.5 - 48.0, 160.0);
+		}
+		return floatmax(ls_comp_getf(b, "radius", 300.0) - 48.0, 160.0);
+	}
+	return floatmax(get_pcvar_float(g_cBaseRadius) - 48.0, 160.0);
 }
 
 /* standing defenders (people and bots) */
@@ -999,8 +1027,14 @@ stock overrun_tick()
 	{
 		if (now >= g_fallUntil)
 		{
-			fall_back_end(inside, "40 s");
-			return;
+			/* (still overrun: they keep holding the middle, 20 s at a time, 100 s at most) */
+			if (inside >= on && now - g_fallStart < 100.0)
+				g_fallUntil = now + 20.0;
+			else
+			{
+				fall_back_end(inside, "time");
+				return;
+			}
 		}
 		if (inside <= max(1, on / 3))
 		{
