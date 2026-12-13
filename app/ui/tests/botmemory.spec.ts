@@ -1,7 +1,8 @@
 // What bots remember (views/botmemory, botmemory.rs) with every request faked (bots.config.ts): each
 // bot's memories in plain words grouped by kind, forgetting one, "forget me", clear all, the switch
 // (yours and each hosted server's, with its own clear), the slow actions' spinners, the ways in
-// (Settings › Privacy, Bots › AI & voice, Jump to).
+// (Settings › Privacy, Bots › AI & voice, Jump to), and a hosted server's "Bring my saved bases"
+// (savedbases.rs) on its Base Builder rules.
 // LS_SHOTS=<folder>: pictures at 1440, 1280 x 800, 1024 x 680 and 390 wide.
 import { expect, test, type Page } from "@playwright/test";
 import { open, shot as picture } from "./app-fakes";
@@ -189,4 +190,62 @@ test("Settings › Privacy: the switch and the way to the page", async ({ page }
   await shots(page, "settings-privacy");
   await box.getByRole("button", { name: "See what bots remember" }).click();
   await expect(page.getByRole("heading", { name: "What bots remember", level: 2 })).toBeVisible();
+});
+
+test("a hosted server's Base Builder rules: Bring my saved bases, Saving… while it goes", async ({ page }) => {
+  resetFake();
+  const posts: Post[] = [];
+  let on = true;
+  await page.route("**/thumb/**", (r) => r.fulfill({ status: 404 }));
+  await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
+    const req = r.request();
+    const url = new URL(req.url());
+    const post = req.method() === "POST";
+    const body = post ? (req.postDataJSON() as Record<string, unknown> | null) : null;
+    const target = (await req.headerValue("x-target")) || null;
+    if (url.pathname === "/api/basebuilder/play-bases") {
+      if (post) {
+        posts.push([url.pathname, body ?? {}]);
+        await new Promise((d) => setTimeout(d, 700));
+        on = !!body?.on;
+        return r.fulfill({ json: { ok: true, on, onServer: on ? 3 : 0 } });
+      }
+      return r.fulfill({ json: { ok: true, on, count: 3, maps: [{ map: "bb_dust", bases: ["Corner", "Tunnel"] }, { map: "bb_castle", bases: ["Keep"] }], onServer: on ? 3 : 0 } });
+    }
+    const a = answer(url.pathname, post, body, target === "local" ? null : target) as Record<string, unknown> | null;
+    // the server plays Base Builder, with its build time on Rules
+    if (url.pathname === "/api/state" && target === "s1" && a && (a as { online?: boolean }).online) {
+      const v = structuredClone(a) as { modes: object[]; state: Record<string, unknown>; settings: object[] };
+      v.modes = [...v.modes, { id: "basebuilder", name: "Base Builder", desc: "Build a base, survive the zombies.", flags: "", own: true }];
+      v.state = { ...v.state, mode: "basebuilder", map: "bb_dust" };
+      v.settings = [...v.settings, { cvar: "bb_build_time", name: "Build time", cat: 2, scope: 2, value: "90", values: "45 90 145", labels: "45s|90s|145s", visible: 1 }];
+      return r.fulfill({ json: v });
+    }
+    return r.fulfill({ json: a ?? {} });
+  });
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("ls-test-init")) return;
+    sessionStorage.setItem("ls-test-init", "1");
+    localStorage.setItem("ls.section", "play");
+    localStorage.setItem("ls-seen-version", "2.0.0");
+    localStorage.setItem("ls.navMoved", "done");
+  });
+  await page.goto("/");
+  await expect(page.locator(".shell")).toBeVisible();
+  const host = page.locator("aside .hub-head", { hasText: "Host" });
+  if (!(await page.locator("aside .side-server").first().isVisible().catch(() => false))) await host.click();
+  await page.locator("aside .side-server", { hasText: "Dust2 only" }).click();
+  await expect(page.locator(".server-title")).toContainText("Dust2 only");
+  await page.getByRole("group", { name: "Dust2 only sections" }).getByRole("button", { name: "Game" }).click();
+  await page.getByRole("tab", { name: "Rules", exact: true }).click();
+  await expect(page.getByRole("tab", { name: "Base Builder" })).toHaveAttribute("aria-selected", "true");
+  const box = page.locator(".play-bases");
+  await expect(box).toContainText("Bring my saved bases");
+  await expect(box).toContainText("The Base Builder bases you saved in Play (/savebase) go to this server too");
+  await expect(box).toContainText("You have 3 saved bases in Play (bb_dust and bb_castle). 3 are on this server now.");
+  await shots(page, "server-bases");
+  await box.getByRole("switch", { name: "Bring my saved bases" }).click();
+  await expect(box).toContainText("Saving…");
+  await expect.poll(() => posts.at(-1)).toEqual(["/api/basebuilder/play-bases", { server: "s1", on: false }]);
+  await expect(box.getByRole("switch", { name: "Bring my saved bases" })).toHaveAttribute("aria-checked", "false");
 });

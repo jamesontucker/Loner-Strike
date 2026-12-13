@@ -2583,3 +2583,5 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 @media (min-width: 761px) {
   .career-menu { max-height: calc(100vh - 430px); min-height: 200px; overflow-y: auto; scrollbar-width: thin; }
 }
+.play-bases { padding-inline: 14px; margin-top: 4px; max-width: 860px; }
+.play-bases-busy { display: flex; align-items: center; gap: 6px; }

@@ -1711,6 +1711,7 @@ BBS_DELETE = Delete
 BBS_KEEP = Keep it
 BBS_SURE = Delete %s?
 BBS_OURS = Comes with Loner-Strike
+BBS_PLAY = The host saved it in Play: change it there
 BBS_EXIT = Exit
 BBS_MORE = More
 BBS_BACK = Back

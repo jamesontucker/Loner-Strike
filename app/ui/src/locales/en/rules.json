@@ -150,5 +150,18 @@
   "starting": "Starting…",
   "startingVote": "Starting a mode vote…",
   "resetThis": "Reset this mode's settings",
-  "resettingThis": "Resetting this mode's settings…"
+  "resettingThis": "Resetting this mode's settings…",
+  "playBases": {
+    "title": "Bring my saved bases",
+    "note": "The Base Builder bases you saved in Play (/savebase) go to this server too, and its bots build them. They stay in step with Play: a base you change or delete there changes here before the server's next start. The bases saved on this server stay as they are.",
+    "have_one": "You have {{count}} saved base in Play ({{maps}}).",
+    "have_other": "You have {{count}} saved bases in Play ({{maps}}).",
+    "none": "You haven't saved a base in Play yet.",
+    "onServer_one": "{{count}} is on this server now.",
+    "onServer_other": "{{count}} are on this server now.",
+    "saving": "Saving…",
+    "turnedOn_one": "Your saved bases come to this server: {{count}} there now.",
+    "turnedOn_other": "Your saved bases come to this server: {{count}} there now.",
+    "turnedOff": "Your saved bases were taken off this server. The server's own stay."
+  }
 }

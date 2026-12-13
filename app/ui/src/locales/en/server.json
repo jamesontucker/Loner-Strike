@@ -1304,6 +1304,10 @@
     "thatModeIsntInstalled": "That mode isn't installed.",
     "thatSettingIsntSaved": "That setting isn't saved."
   },
+  "savedbases": {
+    "couldntWhy": "Couldn't change it ({{reason}}).",
+    "noServer": "That server isn't there anymore."
+  },
   "scrim": {
     "couldntWriteScrimCfg": "Couldn't write scrim.cfg ({{reason}}).",
     "gameIsntRunningDidnt": "The game isn't running, or didn't answer.",

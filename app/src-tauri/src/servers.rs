@@ -1269,6 +1269,17 @@ fn settings_filter(rel: &Path) -> bool {
         && !half_written(&name)
 }
 
+/// A server made as a copy of the player's own game (the "Your game" template)
+fn is_own_game_template(e: &Entry) -> bool {
+    e.setup_with.as_ref().is_none_or(|w| matches!(w.template.as_str(), "" | "local"))
+}
+
+/// The Base Builder bases saved in a game (data/gamemodes/bases/...): a copy of your own game
+/// gets yours as Play's (savedbases.rs), so they're never also made the server's own
+fn is_saved_bases(rel: &Path) -> bool {
+    rel.components().next().is_some_and(|c| c.as_os_str().eq_ignore_ascii_case("bases"))
+}
+
 /// Maps and what custom maps need (textures, models, sounds, sprites, overviews).
 /// Files a restore or a backup is still writing (backup.rs): never synced.
 fn half_written(name: &str) -> bool {
@@ -1379,9 +1390,12 @@ fn local_setup(entry: Entry, base: PathBuf, source: Option<PathBuf>, components:
         let data = entry.dir.join(&g).join("addons/amxmodx/data/gamemodes");
         job.run(&format!("{g}/srv-settings"), || {
             if let Some(src) = &source {
-                copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &settings_filter)?;
+                // (a copy of your own game: the bases you saved in Play come as Play's, below)
+                let mine = is_own_game_template(&entry);
+                copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &|rel: &Path| settings_filter(rel) && !(mine && is_saved_bases(rel)))?;
             }
             let _ = std::fs::create_dir_all(&data);
+            crate::savedbases::carry_quietly(&entry);
             carry_start_mode(&entry, &entry.dir.join(&g));
             write_join(&data, &entry.name, &join_pw, bots_when_empty(&entry), false)?;
             // empty ban lists, so the server doesn't complain it has none
@@ -1902,6 +1916,8 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         _ => return Ok((0, 0)),
     }
     copy_navs(e);
+    // the bases saved in Play, into the copy here: they go up with the rest (savedbases.rs)
+    crate::savedbases::carry_quietly(e);
     let to = format!("{}/{}", crate::remote::server_dir(&e.id), e.game);
     let saved: Option<Manifest> = std::fs::read_to_string(manifest_path(e)).ok().and_then(|t| serde_json::from_str(&t).ok());
     let now = current_files(e);
@@ -2287,9 +2303,12 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
         let data = gdir.join("addons/amxmodx/data/gamemodes");
         job.run(&format!("{g}/srv-settings"), || {
             if let Some(src) = &source {
-                copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &settings_filter)?;
+                // (a copy of your own game: the bases you saved in Play come as Play's, below)
+                let mine = is_own_game_template(&entry);
+                copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &|rel: &Path| settings_filter(rel) && !(mine && is_saved_bases(rel)))?;
             }
             let _ = std::fs::create_dir_all(&data);
+            crate::savedbases::carry_quietly(&entry);
             carry_start_mode(&entry, &entry.dir.join(&g));
             // the password from the form, or the one it has now when this runs again
             let pw = Some(join_password(&entry)).filter(|p| !p.is_empty()).or(entry.setup_with.as_ref().map(|w| w.password.clone())).unwrap_or_default();
@@ -3285,6 +3304,11 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
         }
         fold_claim(&g);
         retire_owner_passwords(&e);
+    }
+    // the Base Builder bases saved in Play, as they are now (savedbases.rs; one on another machine
+    // gets them with its sync)
+    if e.remote.is_none() {
+        crate::savedbases::carry_quietly(&e);
     }
     // whether bots play on an empty server and whether it's listed (friends.cfg runs after every map)
     let bots_changed = write_bots_line(&e).unwrap_or(false);

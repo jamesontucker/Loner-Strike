@@ -406,6 +406,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
         .merge(crate::career::routes())
         .merge(crate::botfriends::routes())
         .merge(crate::botmemory::routes())
+        .merge(crate::savedbases::routes())
         .merge(crate::overlay::routes())
         .merge(crate::careernotify::routes()) // Career's notifications: settings, recent, next nights
         .merge(crate::community::routes())
