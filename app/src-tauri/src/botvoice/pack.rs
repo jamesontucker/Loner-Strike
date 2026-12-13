@@ -24,15 +24,17 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2: pack 1 as it was (made by experiments/bot-voice/cast/pack.py)
-/// plus 28 lines bots type most that it had no line for, in every voice that said them right (6,032 takes
-/// by ls-tts, each checked by Whisper; a voice without one says that line live, by a pack-1 line close to it,
-/// or types it)
+/// The pack this version of the app uses. 2b: pack 1 as it was (made by experiments/bot-voice/cast/pack.py)
+/// plus 28 lines bots type most that it had no line for, in every voice that said them right: 6,367 takes by
+/// ls-tts, each heard right by two independent Whispers (a known mishearing, "Russia" for "rush a", only when
+/// both hear it; pack2.py + pack2b.py). A voice without a take says that line live, by a pack-1 line close
+/// to it, or types it. (2, its first build, had takes only one Whisper checked: superseded, still on the
+/// mirror for the apps that pin it.)
 pub const PACK: PackFile = PackFile {
-    version: "2",
-    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2.zip",
-    sha256: "ec2798971d3d325a8c1b21ced2529e5da65ad0670755b835343261ab1e130f70",
-    bytes: 74_422_585,
+    version: "2b",
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2b.zip",
+    sha256: "db2a2191c8d439ee59da349007d517a39d8c2a5ce2a64701c3fec2e990366627",
+    bytes: 75_619_980,
     voices: 245,
 };
 
@@ -105,18 +107,29 @@ fn in_use_at(root: &Path, ver: &str) -> Option<(String, PathBuf)> {
     if whole(&folder_of(root, ver)) {
         return Some((ver.to_string(), folder_of(root, ver)));
     }
-    let mut older: Vec<(u32, String)> = std::fs::read_dir(root)
+    let mut older: Vec<((u32, String), String)> = std::fs::read_dir(root)
         .into_iter()
         .flatten()
         .flatten()
         .filter_map(|e| {
             let v = e.file_name().to_string_lossy().strip_prefix("pack-")?.to_string();
-            let n: u32 = v.parse().ok()?;
-            (v != ver && whole(&folder_of(root, &v))).then_some((n, v))
+            let r = rank(&v)?;
+            (v != ver && whole(&folder_of(root, &v))).then_some((r, v))
         })
         .collect();
     older.sort();
     older.pop().map(|(_, v)| (v.clone(), folder_of(root, &v)))
+}
+
+/// A pack version's order: its number, then the letters after it ("2" < "2b" < "3"); None for anything else
+/// (an unpacking's leftover, "pack-2.unpacking")
+fn rank(v: &str) -> Option<(u32, String)> {
+    let digits = v.len() - v.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    let (n, rest) = v.split_at(digits);
+    if !rest.chars().all(|c| c.is_ascii_lowercase()) {
+        return None;
+    }
+    Some((n.parse().ok()?, rest.to_string()))
 }
 
 /// The pack's folder: the one in use (or a test build's folder as it is), else where this version's goes
@@ -471,6 +484,59 @@ mod tests {
         for d in [root, game] {
             let _ = std::fs::remove_dir_all(d);
         }
+    }
+
+    #[test]
+    fn an_install_on_pack_2_moves_to_2b() {
+        let (root, game) = (tmp("up2b-root"), tmp("up2b-game"));
+        let (zip2, zip2b) = (root.join("two.zip"), root.join("twob.zip"));
+        pack_zip(&zip2, LINES_2, &[("dad", "nice", "d1"), ("mel", "nice", "m1"), ("dad", "rushb", "d2")]);
+        // (2b: a take the second check threw out is gone, a remade one is new)
+        pack_zip(&zip2b, LINES_2, &[("dad", "nice", "d1"), ("mel", "nice", "m1"), ("mel", "rushb", "m2b")]);
+        unpack(&root, "2", &zip2).unwrap();
+        let (ver, src) = in_use_at(&root, "2b").expect("pack 2 in use until 2b is here");
+        assert_eq!(ver, "2");
+        install_from(&ver, &src, &game).unwrap();
+        let g = in_game(&game);
+        std::fs::write(g.join("assigned.ini"), "mel\tBrownie\n").unwrap();
+        // a 2b download that broke off: 2 stays in use
+        let broken = root.join("broken.zip");
+        std::fs::write(&broken, b"PK\x03\x04 not all of it").unwrap();
+        assert!(unpack(&root, "2b", &broken).is_err());
+        assert_eq!(in_use_at(&root, "2b").unwrap().0, "2");
+        assert!(marked(&game, "2"));
+        // 2b comes: in use, 2 goes, the game gets it once
+        unpack(&root, "2b", &zip2b).unwrap();
+        let (ver, src) = in_use_at(&root, "2b").unwrap();
+        assert_eq!(ver, "2b");
+        assert!(!root.join("pack-2").exists());
+        assert!(install_from(&ver, &src, &game).unwrap());
+        assert!(!install_from(&ver, &src, &game).unwrap());
+        assert_eq!(std::fs::read_to_string(g.join("pack.txt")).unwrap(), "2b");
+        assert_eq!(std::fs::read_to_string(g.join("mel").join("rushb.lsv")).unwrap(), "m2b");
+        assert_eq!(std::fs::read_to_string(g.join("assigned.ini")).unwrap(), "mel\tBrownie\n");
+        for d in [root, game] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn pack_versions_order_with_their_letters() {
+        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("3") && rank("9") < rank("10"));
+        assert_eq!(rank("2.unpacking"), None);
+        assert_eq!(rank("test"), None);
+        assert_eq!(rank("2B"), None);
+        // the newest older pack is the one used while a newer one comes
+        let root = tmp("rank-root");
+        for v in ["1", "2", "2b"] {
+            let f = folder_of(&root, v);
+            std::fs::create_dir_all(&f).unwrap();
+            std::fs::write(f.join("voices.ini"), "dad m 46 English 1\n").unwrap();
+            std::fs::write(f.join("complete"), v).unwrap();
+        }
+        assert_eq!(in_use_at(&root, "3").unwrap().0, "2b");
+        assert_eq!(in_use_at(&root, "2").unwrap().0, "2");
+        let _ = std::fs::remove_dir_all(root);
     }
 
     #[test]
