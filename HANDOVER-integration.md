@@ -595,28 +595,33 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - Coming separately: a Last Stand bot fix (barricade pathing, overrun fall-back over-firing, upgrade bench, stuck skills on in LS);
   a BR plugin fix (AFK drop-in win, endless br_valley squads); and the investigation of "bot_nav_analyze never starts with cut10h on
   the bench" - if it's a real c10 brain regression, a c10 hotfix for the user's install may be needed (the coordinator says).
-- **Voice pack 2 (voice pack 2 agent, 2026-12-13): voicepack2-120 d91ed1a3f** (off test-120 dfcbeaa6b; worktree
-  ~/loner-strike-vpack2, sparse). PACK {version "2", https://dl.lonerstrike.com/voices/gm_botvoice-2.zip, sha256
-  ec2798971d3d325a8c1b21ced2529e5da65ad0670755b835343261ab1e130f70, 74,422,585 bytes, 245 voices}. **Uploaded 2026-12-13
-  with the user's OK** (~/loner-strike-sim/voices-upload/gm_botvoice-2/upload.sh, no overwrite; downloaded back: bytes and
-  sha256 match). Pack 1 stays on the mirror for older apps. Contents: pack 1 unchanged + 28 new lines (rush a/b, planted,
-  eco, full buy, drop me, wp, behind you, ...) in every voice that passed Whisper in 3 tries: 6,032/6,860 takes (88%;
-  22-27 of 28 per voice; weak lines ez 8%, brb 18%, rush a 39%, full buy 52%, eco 61%, mostly Whisper homophones;
-  23 lines 97-100%). The takes were made on the PC GPU 12-12 12:18-13:32 (S:\ls-agents\voicefix\pack2). Scripts in
-  experiments/bot-voice/cast (pack2.ps1/py, pack2zip.py, sample2.py). Sample: ~/Desktop/loner-voices/pack2-sample (19/20
-  heard right by a second Whisper).
+- **Voice pack 2b (voice pack 2 agent, 2026-12-13): voicepack2-120 d91ed1a3f + ae36b44e0** (off test-120 dfcbeaa6b;
+  worktree ~/loner-strike-vpack2, sparse). **Merge the branch tip: it pins 2b** - PACK {version "2b",
+  https://dl.lonerstrike.com/voices/gm_botvoice-2b.zip, sha256 db2a2191c8d439ee59da349007d517a39d8c2a5ce2a64701c3fec2e990366627,
+  75,619,980 bytes, 245 voices}. **Uploaded 2026-12-13 with the user's OK** (~/loner-strike-sim/voices-upload/gm_botvoice-2b/
+  upload.sh, no overwrite; downloaded back: bytes and sha256 match). gm_botvoice-1.zip and -2.zip (d91ed1a3f's pin, 74,422,585 B,
+  ec279897...; superseded, no released app pins it) stay on the mirror. Contents: pack 1 unchanged + 28 new lines (rush a/b,
+  planted, eco, full buy, drop me, wp, behind you, ...). Pack 2 (PC GPU 12-12): one Whisper, 3 tries, 6,032/6,860 (87.9%).
+  2b (PC GPU 12-13 14:45-15:32): every take heard again by a second, independent Whisper (multilingual small); kept only when
+  both hear the line, the known mishearings (Russia / full bye / echo / easy / be right back) only when both hear them; the
+  rest remade, 3 tries: **6,367/6,860 (92.8%)**, 23-28 lines per voice. 222 pack-2 takes failed the second check (172 remade,
+  50 gone). Per line before -> after: rush a 39->100%, full buy 52->97%, eco 61->83%, lag 91->95%, lit 97->99%, brb 18->25%,
+  ez 8->0% (its takes say "as"/"is": a voice without it says "nice one" via botvoice-near.ini), the other 21 lines 98-100%
+  -> 100%. Scripts in experiments/bot-voice/cast (pack2.ps1/py, pack2b.ps1/py, pack2zip.py, sample2.py). Sample:
+  ~/Desktop/loner-voices/pack2-sample (clip 05, heard as "bye-bye", isn't in 2b; its remake is next to it).
   **Merge notes:** botvoice/pack.rs: the pack in use = this version's when whole, else the newest older whole pack
-  (in_use/usable/older_here); an older pack goes only after the newer one is unpacked whole; a failed unpacking cleans up;
-  a game's pack.txt goes before a reinstall. live.rs uses pack::usable() where it used here() (live_wanted, tick,
-  install_ahead, status), fetches a newer pack without waiting for a game, status pack gains "updating" (UI untouched).
-  linux.rs test only (Linux servers already keep pack 1 until pack 2 is whole). gm_botvoice.sma: pack_line/exact_line/
-  lead_line take the bot's voice and skip lines it has no clip of (falls to the near line of pack 1, else live or typed);
-  rebuild gm_botvoice. botvoice-near.ini comment only. Conflicts are possible with voicefix-120's later commits in
-  gm_botvoice.sma (only the pack_line area here). **Tests:** cargo botvoice 25/25 (new an_install_on_pack_1_moves_to_pack_2,
-  a_failed_pack_2_leaves_pack_1_working), the_built_pack_unpacks with LS_PACK_ZIP = the real zip (also checks lines.ini
-  against the plugin's limits), features 5/5, amxxpc clean. **c11 check:** an install on pack 1 picks up pack 2 by itself
-  (Bots > AI & voice shows the pack, the games get pack.txt 2, bots say "rush b" etc.); live lines restart on the new folder.
-  PC: S:\ls-agents\vpack2 (repo copy + 18 GB target) can go after the merge.
+  (in_use/usable/older_here; versions order with their letters, 2 < 2b < 3); an older pack goes only after the newer one
+  is unpacked whole; a failed unpacking cleans up; a game's pack.txt goes before a reinstall. live.rs uses pack::usable()
+  where it used here() (live_wanted, tick, install_ahead, status), fetches a newer pack without waiting for a game, status
+  pack gains "updating" (UI untouched). linux.rs test only (Linux servers already keep the older pack until the new one is
+  whole). gm_botvoice.sma: pack_line/exact_line/lead_line take the bot's voice and skip lines it has no clip of (falls to
+  the near line of pack 1, else live or typed); rebuild gm_botvoice. botvoice-near.ini comment only. Conflicts are possible
+  with voicefix-120's later commits in gm_botvoice.sma (only the pack_line area here). **Tests:** cargo botvoice 27/27
+  (an_install_on_pack_1_moves_to_pack_2, an_install_on_pack_2_moves_to_2b, a_failed_pack_2_leaves_pack_1_working,
+  pack_versions_order_with_their_letters), the_built_pack_unpacks with LS_PACK_ZIP = the real 2b zip (also checks lines.ini
+  against the plugin's limits), features 5/5, amxxpc clean. **c11 check:** an install on pack 1 picks up 2b by itself
+  (Bots > AI & voice shows the pack, the games get pack.txt 2b, bots say "rush b" etc.); live lines restart on the new folder.
+  PC: S:\ls-agents\vpack2 (repo copy + 18 GB target) and S:\ls-agents\voicefix\pack2, pack2b can go after the merge.
 - **Playbooks: all 7 stock maps proven on both sides** under the declared rule (a book passes when it's at most 5 points worse than no
   plans, 120 rounds): **career-playbook f3692c714** (146 Career + 7 Tactics tests pass), **qp-books-120 1c7837b86** (8 Tactics + the
   MCP bot-style test pass), **tac-doctrine 8399f098** (already in the c10 brain ls-120cut10 - nothing to add there). Custom-map
