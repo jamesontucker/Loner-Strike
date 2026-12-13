@@ -88,6 +88,8 @@ new const PK_ID[PK_COUNT][] = { "tough", "hands", "doubletap", "revive", "feet" 
 #define TURRET_PRICE 2500
 #define RIFLE_LAST 2
 new bool:g_bledOut[33];
+new bool:g_knocked[33];        /* in gm_components' downed state now (ls_on_down .. revived, bled out, dead) */
+new Float:g_knockedAt[33];
 new Float:g_upNext[33];
 new bool:g_hasPerkM, bool:g_hasBench;
 new Float:g_shop[3];
@@ -152,7 +154,13 @@ new Float:g_holdScore[33];
 new Float:g_holdUntil[33];
 new Float:g_reweighAt;
 new Float:g_fallUntil;       /* overrun: the bots fall back to the middle together until then */
-new Float:g_fallNext;
+new Float:g_fallNext;        /* (no new fall-back before then: the cooldown after one) */
+new Float:g_overSince;       /* the overrun count reached since then (0: not now) - it must last */
+new Float:g_calmSince;       /* in a fall-back: few enough inside since then (0: not) - it ends after a while of that */
+new Float:g_holdsSince;      /* the holds were last handed out then: they're held a while before a fall-back */
+new Float:g_fallResend;
+new Float:g_fallStart;
+new Float:g_fallSpot[3];
 new g_stepSecs, g_floorSecs;
 new bool:g_preHeld;
 new g_role[33];
@@ -438,6 +446,9 @@ public round_setup()
 	g_fallBacks = 0;
 	g_fallUntil = 0.0;
 	g_fallNext = 0.0;
+	g_overSince = 0.0;
+	g_calmSince = 0.0;
+	g_holdsSince = 0.0;
 	for (new p = 1; p <= MaxClients; p++)
 		g_keep[p] = false;
 	g_botRifles = 0;
@@ -814,6 +825,7 @@ stock assign_defenders()
 		}
 	}
 	g_reweighAt = 0.0;
+	g_holdsSince = get_gametime();
 	weigh_defenders(true);
 }
 
@@ -830,19 +842,12 @@ stock weigh_defenders(bool:force = false)
 	for (new g = 0; g < g_ngates; g++)
 		threat[g] = gate_threat(g);
 	new inside = creatures_inside();
-	if (inside < 3 && now >= g_fallUntil)
-		for (new p = 1; p <= MaxClients; p++)
-			g_keep[p] = false;
-	/* overrun (three or more inside): no one-by-one hunting, everyone falls back to the middle
+	new on = overrun_count();
+	/* overrun (a real one: see overrun_tick): no one-by-one hunting, everyone falls back to the middle
 	   together and holds there, back to back, until it's cleared (but for the few on the map's
 	   raised spots over the base: see fall_back) */
-	if (inside >= 3 || now < g_fallUntil)
-	{
-		if (inside >= 3 && now >= g_fallNext)
-			fall_back(inside);
-		if (now < g_fallUntil)
-			return;
-	}
+	if (now < g_fallUntil)
+		return;
 	new taken[MAX_HOLD], gateTaken[16];
 	for (new p = 1; p <= MaxClients; p++)
 		if (g_holdPick[p] >= 0 && g_holdPick[p] < MAX_HOLD)
@@ -858,8 +863,12 @@ stock weigh_defenders(bool:force = false)
 		/* repairing or reviving: those goals outrank holding; it's weighed again after */
 		if (g_repairing[p])
 			continue;
-		/* a creature inside: about half the holders let go and hunt it, the rest stay up */
-		if (inside > 0 && (g_stepLike[p] < 1.05 || inside >= 3) && !g_keep[p])
+		/* creatures inside: with two or more, about half the holders let go and hunt them, the rest stay
+		   up; with the overrun count inside, all but those on a raised spot that sees down into the base
+		   (they shoot from there: the high ground is what it's for). One inside: the holds deal with it */
+		new pk = g_holdPick[p];
+		new bool:seer = pk >= 0 && pk < g_nhold && g_holdSees[pk];
+		if (((inside >= 2 && g_stepLike[p] < 1.05) || inside >= on) && !g_keep[p] && !seer)
 		{
 			if (g_holdPick[p] >= 0)
 			{
@@ -956,15 +965,113 @@ stock base_middle(Float:out[3])
 		out = g_base;
 }
 
+/* standing defenders (people and bots) */
+stock standing_ct()
+{
+	new n = 0;
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_alive(p) && !is_down(p) && cs_get_user_team(p) == CS_TEAM_CT)
+			n++;
+	return n;
+}
+
+/* how many creatures inside the base make an overrun: 4 at least, more with more defenders standing
+   (the waves grow with the team: three inside was every few seconds on ls_lab, where any breach of
+   the outer gates puts creatures in the arcade under the gallery - in the base box) */
+stock overrun_count()
+{
+	return max(4, standing_ct() / 3 + 2);
+}
+
+/* the overrun fall-back, with hysteresis (each tick, in waves):
+   - it starts once the overrun count has been inside for 4 s, the holds have been held 20 s since they
+     were handed out, and 30 s have passed since the last one ended (twice the count inside: at once,
+     cooldown or not - that's a base being lost);
+   - it lasts while they're inside: it ends once no more than a third of the count has been inside for
+     4 s (40 s at most), and the holders go back to their spots.
+   (c10: 10-32 fall-backs a run from "3 inside" every 20 s, 12 s each; hold time ~1 %) */
+stock overrun_tick()
+{
+	new Float:now = get_gametime();
+	new inside = creatures_inside();
+	new on = overrun_count();
+	if (g_fallUntil > 0.0)
+	{
+		if (now >= g_fallUntil)
+		{
+			fall_back_end(inside, "40 s");
+			return;
+		}
+		if (inside <= max(1, on / 3))
+		{
+			if (g_calmSince <= 0.0)
+				g_calmSince = now;
+			else if (now - g_calmSince >= 4.0)
+			{
+				fall_back_end(inside, "cleared");
+				return;
+			}
+		}
+		else
+			g_calmSince = 0.0;
+		/* (the middle again: the brain's defend goal runs 12 s) */
+		if (now >= g_fallResend)
+		{
+			g_fallResend = now + 10.0;
+			new line[96];
+			for (new p = 1; p <= MaxClients; p++)
+			{
+				if (!is_user_alive(p) || !is_user_bot(p) || cs_get_user_team(p) != CS_TEAM_CT || g_repairing[p] || g_keep[p] || is_down(p))
+					continue;
+				formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 200 12 150", p, g_fallSpot[0], g_fallSpot[1], g_fallSpot[2] + 1.0);
+				ls_comp_bots_hint(line);
+			}
+		}
+		return;
+	}
+	if (inside < on)
+	{
+		g_overSince = 0.0;
+		return;
+	}
+	if (g_overSince <= 0.0)
+		g_overSince = now;
+	new bool:flood = inside >= 2 * on;
+	if (now - g_overSince < (flood ? 2.0 : 4.0))
+		return;
+	if (!flood && (now < g_fallNext || now - g_holdsSince < 20.0))
+		return;
+	g_overSince = 0.0;
+	fall_back(inside);
+}
+
+stock fall_back_end(inside, const why[])
+{
+	new Float:now = get_gametime();
+	g_fallUntil = 0.0;
+	g_calmSince = 0.0;
+	g_fallNext = now + 30.0;
+	for (new p = 1; p <= MaxClients; p++)
+		g_keep[p] = false;
+	/* (every hold handed out afresh: the middle's defend goals go, and so do the posts of those who stayed up) */
+	clear_defenders();
+	log_amx("Last Stand: the fall-back ends (%s, %d inside after %.0f s)", why, inside, now - g_fallStart);
+	/* back to the holds, and held a while before the next one */
+	g_reweighAt = 0.0;
+	g_holdsSince = now;
+	weigh_defenders(true);
+}
+
 /* overrun: every bot back to the middle, away from where the creatures got in, to hold there
    together (a defend goal with a tight radius: they stand near each other and shoot outwards) */
 stock fall_back(inside)
 {
 	new Float:now = get_gametime();
-	/* (not again for 20 s: on a small base three inside is common, and every 8 s had them
-	   running to the middle a dozen times a wave) */
-	g_fallNext = now + 20.0;
-	g_fallUntil = now + 12.0;
+	/* (it lasts while they're inside: overrun_tick ends it once few are left for a while; 40 s at most) */
+	g_fallUntil = now + 40.0;
+	g_fallStart = now;
+	g_calmSince = 0.0;
+	g_fallResend = now + 10.0;
 	new Float:mid[3], Float:sum[3], n = 0, e = -1, Float:o[3];
 	base_middle(mid);
 	while ((e = find_ent_by_class(e, "ls_creature")))
@@ -1026,6 +1133,7 @@ stock fall_back(inside)
 		formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 200 12 150", p, spot[0], spot[1], spot[2] + 1.0);
 		ls_comp_bots_hint(line);
 	}
+	g_fallSpot = spot;
 	g_fallBacks++;
 	log_amx("Last Stand: overrun (%d inside), the bots fall back to the middle together", inside);
 	if (kept)
@@ -1200,6 +1308,13 @@ stock start_wave(n)
 	g_wave = n;
 	g_phase = PH_WAVE;
 	g_overrun = 0;
+	/* (a fall-back doesn't carry over into the next wave) */
+	g_fallUntil = 0.0;
+	g_fallNext = 0.0;
+	g_overSince = 0.0;
+	g_calmSince = 0.0;
+	for (new p = 1; p <= MaxClients; p++)
+		g_keep[p] = false;
 	g_lastChanceEnd = 0.0;
 	g_puThisWave = 0;
 	g_spawned = 0;
@@ -1448,6 +1563,7 @@ public tick()
 	if (g_phase == PH_WAVE)
 	{
 		attack_barricades();
+		overrun_tick();
 		weigh_defenders();
 		count_height();
 		/* creatures that won't spawn here: zombie bots instead */
@@ -1742,7 +1858,7 @@ stock bot_repairs()
 			   decides once per gate, W2): let it go and ask the next nearest */
 			new Float:po[3];
 			pev(p, pev_origin, po);
-			if (get_distance_f(po, c) < 300.0)
+			if (get_distance_f(po, c) < 300.0 && base_side(p, c))
 				g_repairCame[p] = true;
 			else if (!g_repairCame[p] && now - g_repairPickAt[p] > 9.0)
 			{
@@ -1755,8 +1871,8 @@ stock bot_repairs()
 			/* the brain's use goal ends after ~6 s there: send it again while there's work */
 			if (now >= g_repairResend[p])
 				send_repair_goal(p, b, c, mn);
-			/* close to it: a board every 1.5 s */
-			if (near_box(p, mn, mx, 110.0) && now >= g_repairNext[p])
+			/* close to it, from the base's side: a board every 1.5 s (not through it from outside) */
+			if (near_box(p, mn, mx, 110.0) && base_side(p, c) && now >= g_repairNext[p])
 			{
 				g_repairNext[p] = now + 1.5;
 				new cost = floatround(ls_comp_getf(b, "repair_cost", 0.0));
@@ -1780,6 +1896,11 @@ stock bot_repairs()
 					continue;
 				if (g_repairNo[p] == b && now < g_repairNoUntil[p])
 					continue;
+				/* (only from the base's side: a bot outside - one that left by a way with no gate - is the
+				   nearest to a gate's outer face, and stood pressed against the standing barricade there
+				   for minutes, sent to repair it from a side it can't get to) */
+				if (!base_side(p, c))
+					continue;
 				pev(p, pev_origin, o);
 				new Float:d = get_distance_f(o, c);
 				if (d < bd)
@@ -1799,6 +1920,18 @@ stock bot_repairs()
 			have++;
 		}
 	}
+}
+
+/* is this player on the base's side of a gate (its middle c)? */
+stock bool:base_side(p, const Float:c[3])
+{
+	/* (the same side send_repair_goal walks them to: toward the base's middle; not in_base, whose box can
+	   reach past a gate's outer face) */
+	new Float:o[3];
+	pev(p, pev_origin, o);
+	new Float:dx = g_base[0] - c[0], Float:dy = g_base[1] - c[1];
+	new Float:l = floatmax(floatsqroot(dx * dx + dy * dy), 1.0);
+	return ((o[0] - c[0]) * dx + (o[1] - c[1]) * dy) / l > 8.0;
 }
 
 /* walk to the base's side of it and work on it */
@@ -2219,7 +2352,16 @@ public ls_on_barricade_broken(ent, attacker)
 public ham_player_killed(victim, killer, gib)
 {
 	g_hePack[victim] = 0;
-	/* bled out (the downed state ran out): out until the next wave */
+	/* bled out (the downed state ran out): out until the next wave; or killed while down some other way
+	   (a kill command, a fall, the round ending): the same - not a second "down" and a revive for the dead */
+	/* (a down lasts lst_revive seconds at most: an older flag is stale) */
+	new bool:knocked = g_knocked[victim] && get_gametime() - g_knockedAt[victim] <= get_pcvar_float(g_cRevive) + 2.0;
+	g_knocked[victim] = false;
+	if (knocked && !g_bledOut[victim])
+	{
+		clear_down(victim);
+		return HAM_IGNORED;
+	}
 	if (g_bledOut[victim])
 	{
 		g_bledOut[victim] = false;
@@ -2397,6 +2539,7 @@ public ham_player_spawn(id)
 {
 	if (!is_user_alive(id))
 		return HAM_IGNORED;
+	g_knocked[id] = false;
 	/* a big team on a map with fewer spawn points: nobody stays stuck in someone else */
 	if (cs_get_user_team(id) == CS_TEAM_CT)
 		unstack_spawn(id);
@@ -2480,6 +2623,8 @@ public ls_on_down(id, attacker)
 {
 	if (cs_get_user_team(id) != CS_TEAM_CT)
 		return PLUGIN_HANDLED;
+	g_knocked[id] = true;
+	g_knockedAt[id] = get_gametime();
 	new what[32] = "?", Float:o[3];
 	if (attacker > 0 && pev_valid(attacker))
 	{
@@ -2498,10 +2643,12 @@ public ls_on_down(id, attacker)
 public ls_on_bled_out(id)
 {
 	g_bledOut[id] = true;
+	g_knocked[id] = false;
 }
 
 public ls_on_revive(id, by)
 {
+	g_knocked[id] = false;
 	new a[32], b[32];
 	get_user_name(id, a, charsmax(a));
 	if (by == id)
@@ -2604,8 +2751,8 @@ stock bots_upgrades()
 		g_upNext[p] = get_gametime() + 4.0;
 		new money = cs_get_user_money(p);
 		new n = ls_perk_count(p);
-		/* from wave 6, with 2 perks: the gun's Mk II before more perks (stands: no bench ever) */
-		if (!g_hasBench && n >= 2 && g_wave >= 6 && ls_weapon_level(p) == 1)
+		/* from wave 4, with 2 perks: the gun's Mk II before more perks (stands: no bench ever) */
+		if (!g_hasBench && n >= 2 && g_wave >= 3 && ls_weapon_level(p) == 1)
 		{
 			if (money >= MK2_PRICE + 300)
 				ls_bench_use(p, false);
@@ -3071,6 +3218,22 @@ public task_he_next(tid)
 }
 
 /* bots: some go to the armory at a break, stock up, and go back to playing */
+/* the money a bot keeps for its next upgrade between waves: the gun's Mk II once it has two perks (from
+   wave 4: the bench's turn, before more perks - gm_components offers it so), else its next perk; nothing
+   to keep in the last waves (spend it) or with everything bought */
+stock upgrade_reserve(p)
+{
+	new waves = get_pcvar_num(g_cWaves);
+	if (waves > 0 && g_wave >= waves - 1)
+		return 0;
+	new n = ls_perk_count(p), lv = ls_weapon_level(p);
+	if (n >= 2 && lv == 1 && g_wave >= 3)
+		return MK2_PRICE;
+	if (n < PERK_MAX)
+		return ls_perk_price(p);
+	return 0;
+}
+
 stock bots_to_shop(secs)
 {
 	new line[96];
@@ -3100,11 +3263,13 @@ stock bots_shop_tick()
 			continue;
 		g_gunNext[p] = get_gametime() + 5.0;
 		bot_buy_guns(p);
-		/* HE grenades for the packs (most bots, once the rifle's there): bought where they are */
+		/* HE grenades for the packs (most bots, once the rifle's there): bought where they are - with the
+		   money for the next upgrade kept (c10: $1000 of grenades every break, 15-44 a stand, and the bench
+		   used 0-1 times: nobody ever had a perk's price plus the bench's left) */
 		if (g_shopEnt && !user_has_weapon(p, CSW_HEGRENADE) && bot_gun_rank(p) <= RIFLE_LAST && random_num(0, 99) < 65)
 		{
 			new price = ls_shop_price(g_shopEnt, "@he3");
-			if (price > 0 && cs_get_user_money(p) - price >= 300)
+			if (price > 0 && cs_get_user_money(p) - price >= 300 + upgrade_reserve(p))
 				ls_shop_buy(g_shopEnt, p, "@he3", false);
 		}
 	}
@@ -3124,9 +3289,9 @@ stock bots_shop_tick()
 			ls_shop_buy(g_shopEnt, p, "vesthelm", false);
 		if (cs_get_user_money(p) - ls_shop_price(g_shopEnt, "ammo") >= keep)
 			ls_shop_buy(g_shopEnt, p, "ammo", false);
-		if (random_num(0, 2) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@he3") >= keep)
+		if (random_num(0, 2) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@he3") >= keep + upgrade_reserve(p))
 			ls_shop_buy(g_shopEnt, p, "@he3", false);
-		if (random_num(0, 3) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@repair") >= keep)
+		if (random_num(0, 3) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@repair") >= keep + upgrade_reserve(p))
 			ls_shop_buy(g_shopEnt, p, "@repair", false);
 	}
 }

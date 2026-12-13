@@ -33,7 +33,7 @@ pub const BRAIN_CVARS: &[(&str, &str)] = &[
     ("bot_ls_pauses", "Number (1.0). How often bots pause like people do."),
     ("bot_ls_hints", "0/1 (1). Bots use the map's hints file (maps/<map>.lsh: camp, sniper, hold, button, jump, duck, avoid, route). hints_read shows them."),
     ("bot_ls_plans", "0/1/2 (1). Bots play the plans made for the map (maps/<map>.lsp): never, some rounds, every round one fits."),
-    ("bot_ls_ladder_queue", "Bits by mode kind (2). One at a time at a ladder a teammate is on, gun back the way it came: 1 stock Classic maps, 2 custom Classic maps, 4 Fun, 8 Jailbreak, 16 Zombie Plague, 32 Deathrun, 128 other modes (Zombie Escape has its own: bot_ls_ze_ladder_queue)."),
+    ("bot_ls_ladder_queue", "Bits by mode kind (258). One at a time at a ladder a teammate is on, gun back the way it came: 1 stock Classic maps, 2 custom Classic maps, 4 Fun, 8 Jailbreak, 16 Zombie Plague, 32 Deathrun, 128 other modes, 256 Last Stand (Zombie Escape has its own: bot_ls_ze_ladder_queue)."),
     ("bot_ls_ride", "0/1 (0). Bots ride what moves (trains, lifts, track trains) as part of their paths; modes with rides turn it on."),
     ("bot_ls_ride_joy", "0-1 (0). How keen a bot with nothing to do is on a joyride (Fun mode)."),
     ("bot_ls_drive", "0-1 (0). Bots drive func_vehicles: the chance a free bot takes one for a drive; 1 drives whenever it can (tests)."),
