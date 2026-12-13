@@ -149,6 +149,7 @@
   },
   "botfriends": {
     "already": "That one is your friend already.",
+    "badMic": "A mic habit is loves talking, sometimes, rarely, or automatic.",
     "badTeam": "A friend plays with you, against you, or on a random team.",
     "couldntSave": "Couldn't save your bot friends ({{reason}}).",
     "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",
@@ -429,6 +430,11 @@
     "tooMany": "A command can have up to {{max}} words.",
     "twice": "/{{word}} is there twice.",
     "unknownCommand": "There's no chat command like that."
+  },
+  "coach": {
+    "couldntSave": "Couldn't save the coach's settings ({{reason}}).",
+    "noReview": "That match review isn't here (it may have been removed).",
+    "noRound": "That round isn't in the game."
   },
   "community": {
     "aMuteCanLastA": "A mute can last a year at most. Pick \"until removed\" for longer.",

@@ -18,6 +18,7 @@ pub mod debug;
 pub mod editor_tools;
 pub mod hints_tools;
 pub mod practice_tools;
+pub mod coach_tools;
 pub mod tactics_tools;
 pub mod more;
 pub mod prompt;
