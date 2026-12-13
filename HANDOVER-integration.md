@@ -565,6 +565,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - **br_port pass 2: brport-120 096f1fac0** (4 stock models with env_sprite; cycler_sprite tanked the frame rate). On the
   integration branch: add br_port.mode.lsp to tools/tactics/modebooks.rs (the modebooks test's book count 5 -> 6), and run the
   editor's Checks (our_maps_pass) on it in the c11 build tree - its agent couldn't.
+- **br_port pass 3: brport-120 8285e6459** (on 096f1fac0): invisible clip caps 64 over all 224 steel railings, railed crane-stair
+  landings, closed crane-deck corner gap, deeper hatch-shaft ladders. Ships the new br_port .bsp/.nav/.lsv (re-analyzed with c10,
+  map knowledge c10h). No leak, clipnodes 76.6%, navgen --check passes. 30+ HP bot falls 0.6 -> 0.3 per game, 0 drownings
+  before/after. **brfix-120 is now 77ab880fb** (only its commit message reworded from 97956ea13; same code).
 - Coming separately: a Last Stand bot fix (barricade pathing, overrun fall-back over-firing, upgrade bench, stuck skills on in LS);
   a BR plugin fix (AFK drop-in win, endless br_valley squads); and the investigation of "bot_nav_analyze never starts with cut10h on
   the bench" - if it's a real c10 brain regression, a c10 hotfix for the user's install may be needed (the coordinator says).
