@@ -297,3 +297,13 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   when the stand falls. The lslab-120 gm_laststand arm (one 8-bot run): more upper-floor time (19 % vs ~11 %), same
   result.
 - Bench harness: ~/lslab2 (run.sh, chain.sh, chain_after.sh, prep.sh, parse.py, measure/gm_lsmeasure2.sma, out/).
+- **24-bot frame time, clean A/B** (the bench's pairs were contention: one more bench pair gave v1 10 held p99 29 ms at
+  load 1.7, v2 fell w5 p99 79 ms at load 4.4): the same server, brain and plugins on jameson_pc's WSL (idle, load
+  0.1-0.4), 24 bots alternating:
+  | run | waves | frame p50/p95/p99 | server CPU | truck yard + G1 time | parking + G2 time |
+  |---|---|---|---|---|---|
+  | v1 #1 | 10 held | 10/11/11 ms | 11 % | 15.1 % | 0.6 % |
+  | pass 2 #1 | 10 held | 10/11/11 ms | 11 % | 8.2 % | 0.9 % |
+  | v1 #2 | 10 held | 10/11/11 ms | 11 % | 9.5 % | 1.0 % |
+  | pass 2 #2 | 10 held | 10/11/11 ms | 12 % | 6.7 % | 0.1 % |
+  Pass 2 costs no frame time at 24 bots; p99 sits on the tick floor on both. Logs: ~/lslab2/pc_ab on the bench.
