@@ -595,7 +595,28 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - Coming separately: a Last Stand bot fix (barricade pathing, overrun fall-back over-firing, upgrade bench, stuck skills on in LS);
   a BR plugin fix (AFK drop-in win, endless br_valley squads); and the investigation of "bot_nav_analyze never starts with cut10h on
   the bench" - if it's a real c10 brain regression, a c10 hotfix for the user's install may be needed (the coordinator says).
-- Voice pack v2 pin.
+- **Voice pack 2 (voice pack 2 agent, 2026-12-13): voicepack2-120 d91ed1a3f** (off test-120 dfcbeaa6b; worktree
+  ~/loner-strike-vpack2, sparse). PACK {version "2", https://dl.lonerstrike.com/voices/gm_botvoice-2.zip, sha256
+  ec2798971d3d325a8c1b21ced2529e5da65ad0670755b835343261ab1e130f70, 74,422,585 bytes, 245 voices}. **Uploaded 2026-12-13
+  with the user's OK** (~/loner-strike-sim/voices-upload/gm_botvoice-2/upload.sh, no overwrite; downloaded back: bytes and
+  sha256 match). Pack 1 stays on the mirror for older apps. Contents: pack 1 unchanged + 28 new lines (rush a/b, planted,
+  eco, full buy, drop me, wp, behind you, ...) in every voice that passed Whisper in 3 tries: 6,032/6,860 takes (88%;
+  22-27 of 28 per voice; weak lines ez 8%, brb 18%, rush a 39%, full buy 52%, eco 61%, mostly Whisper homophones;
+  23 lines 97-100%). The takes were made on the PC GPU 12-12 12:18-13:32 (S:\ls-agents\voicefix\pack2). Scripts in
+  experiments/bot-voice/cast (pack2.ps1/py, pack2zip.py, sample2.py). Sample: ~/Desktop/loner-voices/pack2-sample (19/20
+  heard right by a second Whisper).
+  **Merge notes:** botvoice/pack.rs: the pack in use = this version's when whole, else the newest older whole pack
+  (in_use/usable/older_here); an older pack goes only after the newer one is unpacked whole; a failed unpacking cleans up;
+  a game's pack.txt goes before a reinstall. live.rs uses pack::usable() where it used here() (live_wanted, tick,
+  install_ahead, status), fetches a newer pack without waiting for a game, status pack gains "updating" (UI untouched).
+  linux.rs test only (Linux servers already keep pack 1 until pack 2 is whole). gm_botvoice.sma: pack_line/exact_line/
+  lead_line take the bot's voice and skip lines it has no clip of (falls to the near line of pack 1, else live or typed);
+  rebuild gm_botvoice. botvoice-near.ini comment only. Conflicts are possible with voicefix-120's later commits in
+  gm_botvoice.sma (only the pack_line area here). **Tests:** cargo botvoice 25/25 (new an_install_on_pack_1_moves_to_pack_2,
+  a_failed_pack_2_leaves_pack_1_working), the_built_pack_unpacks with LS_PACK_ZIP = the real zip (also checks lines.ini
+  against the plugin's limits), features 5/5, amxxpc clean. **c11 check:** an install on pack 1 picks up pack 2 by itself
+  (Bots > AI & voice shows the pack, the games get pack.txt 2, bots say "rush b" etc.); live lines restart on the new folder.
+  PC: S:\ls-agents\vpack2 (repo copy + 18 GB target) can go after the merge.
 - **Playbooks: all 7 stock maps proven on both sides** under the declared rule (a book passes when it's at most 5 points worse than no
   plans, 120 rounds): **career-playbook f3692c714** (146 Career + 7 Tactics tests pass), **qp-books-120 1c7837b86** (8 Tactics + the
   MCP bot-style test pass), **tac-doctrine 8399f098** (already in the c10 brain ls-120cut10 - nothing to add there). Custom-map
