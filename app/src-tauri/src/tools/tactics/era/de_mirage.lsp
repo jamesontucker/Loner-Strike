@@ -11,6 +11,7 @@ book t gun name=Era-style: fake B, take A
 book t gun name=Era-style: spread
 book t gun name=Era-style: eco hunt mid
 book t last name=Era-style: A split 2-3
+book t gun name=Era-style: B through mid, smokes
 book ct mix
 book ct pistol name=Era-style: pistol A crossfire
 book ct won name=Era-style: anti-eco passive
@@ -61,12 +62,12 @@ stop 275 550 0
 stop -300 550 0
 stop -600 350 -95 do=hold until=35
 post -600 350 -95
-plan t deadline=85 often=often id=mirage-plan src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: 4-1 lurker default
+plan t deadline=62 often=rarely id=mirage-plan src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: 4-1 lurker default
 group 2 for=bomb name=Pit pair
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
-stop 450 -650 -96 do=wait until=62
+stop 450 -650 -96 do=wait until=38
 stop 150 -600 -51 throw=flash
 stop -300 -1000 0
 stop -700 -1170 0
@@ -76,7 +77,7 @@ group 2 move=walk name=Carpets pair, silent
 stop 1150 700 0
 stop 1100 0 0
 stop 825 -750 96
-stop 550 -1175 128 do=wait until=62
+stop 550 -1175 128 do=wait until=38
 stop 0 -1050 128 throw=flash
 stop -150 -950 0
 stop -700 -1170 0
@@ -87,17 +88,17 @@ stop 1000 900 0
 stop 275 550 0
 stop -300 550 0
 stop -600 350 -95
-stop -1100 525 0 do=hold until=66
+stop -600 350 -95 do=hold until=42
 stop -900 -150 -25
 stop -800 -650 0
 stop -700 -1170 0
 post -800 -650 0
-plan t deadline=75 limit=2 id=mirage-era-asplit src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: A split 2-3
+plan t deadline=55 limit=2 id=mirage-era-asplit src=era-style era=2010-2012 conf=inferred ref=strike-derived often=rarely name=Era-style: A split 2-3
 group 2 move=walk name=Carpets, quiet
 stop 1150 700 0
 stop 1100 0 0
 stop 825 -750 96
-stop 550 -1175 128 do=wait until=50
+stop 550 -1175 128 do=wait until=32
 stop 0 -1050 128 throw=flash
 stop -150 -950 0
 stop -700 -1170 0
@@ -106,14 +107,14 @@ group 3 for=bomb name=Fast pit
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
-stop 450 -650 -96 do=wait until=50 throw=flash
+stop 450 -650 -96 do=wait until=32 throw=flash
 stop 150 -600 -51 throw=flash,he
 stop -300 -1000 0
 stop -700 -1170 0
 post -700 -1170 0
 post -300 -1000 0
 post -950 -900 0
-plan t deadline=80 id=mirage-era-bmid src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: B through mid, smokes
+plan t deadline=80 id=mirage-era-bmid src=era-style era=2010-2012 conf=inferred ref=strike-derived often=often name=Era-style: B through mid, smokes
 group 4 for=bomb name=Mid to B
 stop 1000 900 0
 stop 275 550 0
@@ -137,19 +138,19 @@ stop -2050 1800 120
 stop -2000 1675 0 do=hold until=55
 stop -2300 1290 0
 post -2000 1675 0
-plan t deadline=90 limit=1 id=mirage-era-fakeb src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: fake B, take A
+plan t deadline=65 limit=1 id=mirage-era-fakeb src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: fake B, take A
 group 1 name=Show B halls
 stop 1000 900 0
 stop 1100 1350 -96
 stop 500 1550 -96
 stop 300 1800 24
-stop -1000 1550 88 do=hold until=45 throw=flash
+stop -1000 1550 88 do=hold until=30 throw=flash
 stop -1550 1800 88 do=hold on=contact
 post -1550 1800 88
 group 2 name=Smoke mid, back to the pit
 stop 1000 900 0
 stop 275 550 0
-stop -300 550 0 do=hold until=40 throw=smoke,smoke
+stop -300 550 0 do=hold until=28 throw=smoke,smoke
 stop 275 550 0
 stop 1100 0 0
 stop 700 -150 -96
@@ -161,20 +162,20 @@ group 2 for=bomb name=Hide in A halls
 stop 1150 700 0
 stop 1100 0 0
 stop 825 -750 96
-stop 550 -1175 128 do=hold until=55
+stop 550 -1175 128 do=hold until=38
 stop 0 -1050 128 throw=flash
 stop -150 -950 0
 stop -700 -1170 0
 post -700 -1170 0
 post -150 -950 0
-plan t id=mirage-era-spread src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: spread
+plan t id=mirage-era-spread src=era-style era=2010-2012 conf=inferred ref=strike-derived often=rarely name=Era-style: spread
 finish name=Era-style: A split 2-3
 finish name=Era-style: B through mid, smokes
 group 2 for=bomb name=Slow A
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
-stop 450 -650 -96 do=hold until=55
+stop 450 -650 -96 do=hold until=35
 stop 150 -600 -51 throw=flash
 stop -300 -1000 0
 stop -700 -1170 0
@@ -183,7 +184,7 @@ group 2 name=B through mid
 stop 1000 900 0
 stop 275 550 0
 stop -300 550 0
-stop -900 650 0 do=hold until=55
+stop -900 650 0 do=hold until=35
 stop -1250 1250 0
 stop -1550 1200 0
 stop -2300 1290 0
@@ -193,9 +194,9 @@ stop 1000 900 0
 stop 275 550 0
 stop -300 550 0
 stop -600 350 -95 throw=he
-stop -1100 525 0 do=hold on=contact
+stop -600 350 -95 do=hold on=contact
 post -900 -150 -25
-plan t when=broke buy=save id=mirage-era-eco src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: eco hunt mid
+plan t when=broke buy=save id=mirage-era-eco src=era-style era=2010-2012 conf=inferred ref=strike-derived often=rarely name=Era-style: eco hunt mid
 group 3 for=bomb name=Mid push
 stop 1000 900 0
 stop 275 550 0
