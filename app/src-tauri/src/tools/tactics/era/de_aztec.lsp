@@ -11,6 +11,7 @@ book t last name=Water hit, door lurker
 book t gun name=Era-style: doors and water split
 book t gun name=Era-style: default, then collapse
 book t gun name=Era-style: fast bridge hit
+book t gun name=Water hit, door lurker
 book ct mix
 book ct pistol name=Standard 2-2-1
 book ct won name=Anti-eco nade stack
@@ -20,7 +21,7 @@ book ct gun name=Bridge hold, doors push
 book ct gun name=Bridge courtyard
 book ct gun name=1 doors 2 water
 book ct gun name=2 doors 1 water
-plan t deadline=72 src=Aztec-RU era=all conf=well id=aztec-t1 name=Water hit, door lurker
+plan t deadline=72 src=Aztec-RU era=all conf=well id=aztec-t1 often=often name=Water hit, door lurker
 if died=2 at=-540,-1510,-224 name=Water switch to bridge site
 group 3 for=bomb name=Water
 stop 2400 -100 -289
@@ -74,7 +75,7 @@ group 3 for=bomb name=Bridge
 stop 2300 200 -288
 stop 250 -350 -96
 stop 97 -117 -224 do=wait until=45
-stop -300 -450 -224 throw=flash
+stop -300 -450 -224 throw=smoke,flash
 stop -1050 -400 -224
 stop -1250 -350 -224
 stop -1843 -216 -224
@@ -150,12 +151,12 @@ stop 2300 200 -288
 stop 993 171 -224
 stop 97 -117 -224 do=hold until=35
 post 97 -117 -224
-plan t deadline=60 id=aztec-era-split src=era-style era=all conf=inferred often=often name=Era-style: doors and water split
+plan t deadline=60 id=aztec-era-split src=era-style era=all conf=inferred often=normal name=Era-style: doors and water split
 group 3 for=bomb name=Double doors
 stop 2300 200 -288
 stop 993 171 -224
 stop 97 -117 -224
-stop 0 -700 -224 do=wait until=30 throw=flash
+stop 0 -700 -224 do=wait until=30 throw=smoke,flash
 stop -540 -1510 -224
 post -540 -1510 -224
 post 0 -700 -224
@@ -207,7 +208,7 @@ post -800 -1400 -224
 plan t often=never id=aztec-era-default-b src=era-style era=all conf=inferred name=Era-style: collapse to the bridge site
 group 2 for=bomb name=Doors over the bridge
 stop 97 -117 -224
-stop -300 -450 -224 do=wait throw=flash
+stop -300 -450 -224 do=wait throw=smoke,flash
 stop -1050 -400 -224
 stop -1250 -350 -224
 stop -1843 -216 -224
@@ -229,12 +230,12 @@ stop 97 -117 -224 do=hold until=60
 stop -300 -450 -224
 stop -1050 -400 -224
 post -1050 -400 -224
-plan t deadline=55 id=aztec-era-fastbridge src=era-style era=all conf=inferred name=Era-style: fast bridge hit
+plan t deadline=55 id=aztec-era-fastbridge src=era-style era=all conf=inferred often=rarely name=Era-style: fast bridge hit
 group 4 for=bomb name=Over the bridge
 stop 2300 200 -288
 stop 993 171 -224
 stop 97 -117 -224
-stop -300 -450 -224 do=wait throw=flash
+stop -300 -450 -224 do=wait throw=smoke,flash
 stop -1050 -400 -224 throw=flash
 stop -1250 -350 -224
 stop -1843 -216 -224
