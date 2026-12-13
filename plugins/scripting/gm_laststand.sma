@@ -1057,7 +1057,7 @@ stock overrun_tick()
 			{
 				if (!is_user_alive(p) || !is_user_bot(p) || cs_get_user_team(p) != CS_TEAM_CT || g_repairing[p] || g_keep[p] || is_down(p))
 					continue;
-				formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 200 12 150", p, g_fallSpot[0], g_fallSpot[1], g_fallSpot[2] + 1.0);
+				formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 70 12 150", p, g_fallSpot[0], g_fallSpot[1], g_fallSpot[2] + 1.0);
 				ls_comp_bots_hint(line);
 			}
 		}
@@ -1101,7 +1101,9 @@ stock fall_back_end(inside, const why[])
 stock fall_back(inside)
 {
 	new Float:now = get_gametime();
-	/* (it lasts while they're inside: overrun_tick ends it once few are left for a while; 40 s at most) */
+	/* (it lasts while they're inside: overrun_tick ends it once few are left for a while; 40 s, longer while
+	   still overrun. The middle's defend goal is priority 70: under a revive (75) - at 200 it shut revives out
+	   for the whole fall-back, which was fine for 12 s and lost stands once they lasted half a minute) */
 	g_fallUntil = now + 40.0;
 	g_fallStart = now;
 	g_calmSince = 0.0;
@@ -1164,7 +1166,7 @@ stock fall_back(inside)
 		formatex(line, charsmax(line), "goal_clear %d capture", p);
 		ls_comp_bots_hint(line);
 		g_holdPick[p] = -1;
-		formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 200 12 150", p, spot[0], spot[1], spot[2] + 1.0);
+		formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 70 12 150", p, spot[0], spot[1], spot[2] + 1.0);
 		ls_comp_bots_hint(line);
 	}
 	g_fallSpot = spot;
