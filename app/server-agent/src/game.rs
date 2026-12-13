@@ -137,9 +137,10 @@ fn keep(port: u16, c: Option<String>) {
 
 /// GoldSrc RCON: the command with the game's challenge (kept; asked for first when there's none)
 /// and the password; the answer may come in several packets, or split ones (as the app's lsrcon
-/// helper reads it). A kept challenge the game turns away (it restarted: "No challenge for your
-/// address" or "Bad rcon_password", nothing run) is asked for again once and the command sent again;
-/// no answer at all to a kept one is the game gone, never a second send.
+/// helper reads it). A kept challenge the game turns away (it restarted) is asked for again once and
+/// the command sent again: only when the whole answer is the engine's refusal (refusal()), never one
+/// that just has its words in it (that command ran). No answer at all to a kept one is the game
+/// gone, never a second send.
 pub fn rcon_udp(port: u16, password: &str, cmd: &str) -> Result<String, RconError> {
     // a password or command that could end the line or its quotes is never sent
     if password.is_empty() || password.contains('"') || password.chars().any(|c| c.is_control()) || cmd.chars().any(|c| c.is_control()) {
@@ -223,13 +224,23 @@ fn exchange(s: &UdpSocket, buf: &mut [u8], challenge: &str, password: &str, cmd:
         singles.push(parts.into_values().flatten().collect());
     }
     let out: String = singles.iter().map(|d| if d.len() > 5 && &d[..4] == P { &d[5..] } else { &d[..] }).flat_map(|d| d.iter().map(|&b| b as char)).collect();
-    if out.contains("Bad rcon_password") {
-        return Err(RconError::BadPassword);
+    match refusal(&out) {
+        Some(true) => Err(RconError::BadPassword),
+        Some(false) => Ok(None),
+        None => Ok(Some(out)),
     }
-    if out.contains("No challenge for your address") || out.contains("Bad challenge") {
-        return Ok(None);
+}
+
+/// The engine turning a command away, only when the whole answer (each line trimmed) is its own
+/// message and nothing else: Some(true) the password, Some(false) the challenge (as after a
+/// restart). An output with those words in it (an echo, a say, a plugin's text) is the command's.
+fn refusal(text: &str) -> Option<bool> {
+    let whole = text.trim().lines().map(str::trim).collect::<Vec<_>>().join("\n");
+    match whole.as_str() {
+        "Bad rcon_password." | "Bad rcon_password.\nNo password set for this server." => Some(true),
+        "No challenge for your address." | "Bad challenge." => Some(false),
+        _ => None,
     }
-    Ok(Some(out))
 }
 
 // ---- what helpers see ------------------------------------------------------------------
@@ -434,7 +445,13 @@ mod tests {
                 } else if let Some(rest) = text.strip_prefix("rcon ") {
                     c2.lock().unwrap().1 += 1;
                     if !quiet {
-                        let reply = if rest.starts_with(&format!("{cur} \"pw\" ")) { "ok\n" } else { "No challenge for your address.\n" };
+                        let reply = if rest.starts_with(&format!("{cur} \"pw\" say_refusals")) {
+                            "No challenge for your address.\nBad rcon_password.\nhello\n"
+                        } else if rest.starts_with(&format!("{cur} \"pw\" ")) {
+                            "ok\n"
+                        } else {
+                            "No challenge for your address.\n"
+                        };
                         game.send_to(&[P, b"l", reply.as_bytes()].concat(), from).unwrap();
                     }
                 }
@@ -447,9 +464,15 @@ mod tests {
         st.lock().unwrap().0 = "222".into();
         assert_eq!(rcon_udp(port, "pw", "status").unwrap(), "ok\n");
         assert_eq!(*counts.lock().unwrap(), (2, 5));
+        // an answer that only has the refusals' words in it ran: given back, never sent again
+        assert!(rcon_udp(port, "pw", "say_refusals").unwrap().contains("hello"));
+        assert_eq!(*counts.lock().unwrap(), (2, 6));
+        assert_eq!(refusal("No challenge for your address.\n"), Some(false));
+        assert_eq!(refusal("Bad rcon_password.\n"), Some(true));
+        assert_eq!(refusal("No challenge for your address.\nhello"), None);
         st.lock().unwrap().1 = true;
         assert!(matches!(rcon_udp(port, "pw", "status"), Err(RconError::Offline)));
-        assert_eq!(*counts.lock().unwrap(), (2, 6));
+        assert_eq!(*counts.lock().unwrap(), (2, 7));
         assert!(kept(port).is_none());
         st.lock().unwrap().2 = true;
         t.join().unwrap();

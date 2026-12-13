@@ -78,7 +78,7 @@ impl Rcon {
         let _guard = self.lock.lock().unwrap();
         if let Some((r, pw_file)) = &self.via {
             return match crate::remote::exec_quick(r, &self.lsrcon(pw_file, command)) {
-                Ok((0, out)) if out.contains("Bad rcon_password") => Err(RconError::BadPassword),
+                Ok((0, out)) if refusal(&out) == Some(Refusal::BadPassword) => Err(RconError::BadPassword),
                 // (the game's NUL padding, as on this computer)
                 Ok((0, out)) => Ok(out.replace('\0', "")),
                 _ => Err(RconError::Offline),
@@ -105,7 +105,7 @@ impl Rcon {
         match crate::remote::exec_quick(r, &cmd) {
             Ok((0, out)) => {
                 let (reply, rest) = out.split_once(mark).unwrap_or((&out, ""));
-                if reply.contains("Bad rcon_password") {
+                if refusal(reply) == Some(Refusal::BadPassword) {
                     return Err(RconError::BadPassword);
                 }
                 // exec's text is Latin-1, one character per byte: back to the bytes
@@ -183,13 +183,29 @@ impl Rcon {
             sock.set_read_timeout(Some(wait)).ok();
         }
         let text = got.text();
-        if text.contains("Bad rcon_password") {
-            return Err(RconError::BadPassword);
+        match refusal(&text) {
+            Some(Refusal::BadPassword) => Err(RconError::BadPassword),
+            Some(Refusal::NoChallenge) => Ok(Answer::NoChallenge),
+            None => Ok(Answer::Text(text)),
         }
-        if text.contains("No challenge for your address") || text.contains("Bad challenge") {
-            return Ok(Answer::NoChallenge);
-        }
-        Ok(Answer::Text(text))
+    }
+}
+
+#[derive(Debug, PartialEq)]
+pub(crate) enum Refusal {
+    BadPassword,
+    NoChallenge,
+}
+
+/// The engine turning a command away: only when the whole answer (each line trimmed) is its own
+/// message and nothing else. A command whose output has those words in it (an echo, a say, a
+/// plugin's text) ran, and is never taken for one (it would be sent again).
+pub(crate) fn refusal(text: &str) -> Option<Refusal> {
+    let whole = text.trim().lines().map(str::trim).collect::<Vec<_>>().join("\n");
+    match whole.as_str() {
+        "Bad rcon_password." | "Bad rcon_password.\nNo password set for this server." => Some(Refusal::BadPassword),
+        "No challenge for your address." | "Bad challenge." => Some(Refusal::NoChallenge),
+        _ => None,
     }
 }
 
@@ -307,6 +323,17 @@ mod tests {
     }
 
     #[test]
+    fn only_the_whole_answer_is_a_refusal() {
+        assert_eq!(refusal("No challenge for your address.\n"), Some(Refusal::NoChallenge));
+        assert_eq!(refusal("  Bad challenge.  \n"), Some(Refusal::NoChallenge));
+        assert_eq!(refusal("Bad rcon_password.\n"), Some(Refusal::BadPassword));
+        assert_eq!(refusal("Bad rcon_password.\nNo password set for this server.\n"), Some(Refusal::BadPassword));
+        for ran in ["No challenge for your address.\nhello\n", "\"No challenge for your address.\"", "say Bad rcon_password.", "Bad challenge. lol", "hostname: x\nBad rcon_password.\n", ""] {
+            assert_eq!(refusal(ran), None, "{ran:?}");
+        }
+    }
+
+    #[test]
     fn reads_the_challenge() {
         assert_eq!(parse_challenge("challenge rcon 1234567890\n").as_deref(), Some("1234567890"));
         assert_eq!(parse_challenge("challenge rcon -42").as_deref(), Some("-42"));
@@ -336,7 +363,9 @@ mod tests {
                 } else if let Some(rest) = text.strip_prefix("rcon ") {
                     c2.lock().unwrap().1 += 1;
                     // (a challenge it didn't give: what ReHLDS says after a restart)
-                    let reply = if rest.starts_with(&format!("{ch} ")) {
+                    let reply = if rest.starts_with(&format!("{ch} ")) && rest.contains("say_refusals") {
+                        "No challenge for your address.\nBad rcon_password.\nBad challenge.\nhello\n"
+                    } else if rest.starts_with(&format!("{ch} ")) {
                         cmds += 1;
                         if cmds == 3 {
                             ch = "222";
@@ -364,6 +393,10 @@ mod tests {
         // the game's challenge changed: turned away once, asked again, sent again
         assert_eq!(r.send("status").unwrap(), "ok\n");
         assert_eq!(*counts.lock().unwrap(), (2, 5));
+        // an answer that only has the refusals' words in it ran: given back, never sent again
+        let said = r.send("say_refusals").unwrap();
+        assert!(said.contains("No challenge for your address.") && said.contains("hello"), "{said}");
+        assert_eq!(*counts.lock().unwrap(), (2, 6));
         let _ = r.send("stop");
         t.join().unwrap();
     }

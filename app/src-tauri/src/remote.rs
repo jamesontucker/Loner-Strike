@@ -1517,9 +1517,12 @@ sudo tee /usr/local/bin/lsrcon >/dev/null <<'LSRCON'
 # lsrcon <port> <password file> <command>: a server command to a game on this machine,
 # for the Loner-Strike app (it sends commands over SSH, so the password stays here).
 # One packet a command: the game's challenge is kept (~/.cache/lonerstrike/rcon-<port>) and used
-# again, as the app does; a kept one the game turns away (it restarted: "No challenge for your
-# address", or "Bad rcon_password"; nothing run) is asked for again once and the command sent again. No answer at all to a kept one: the
-# game's gone (exit 2), and the command is never sent twice.
+# again, as the app does. A kept one the game turns away (it restarted) is asked for again once and
+# the command sent again: only when the whole answer is the engine's refusal ("No challenge for your
+# address.", "Bad challenge." or "Bad rcon_password."), never an answer that just has those words in
+# it (a say or a plugin's text: it ran). No answer at all to a kept one: the game's gone (exit 2),
+# and the command is never sent twice. Only the game's own packets count: the socket is bound to
+# 127.0.0.1 and connected to the game's port, so the system drops anything from elsewhere.
 import os, socket, sys
 port, pw = int(sys.argv[1]), open(sys.argv[2], encoding="latin-1").readline(200).strip()
 if not pw or not all("!" <= c <= "~" for c in pw):
@@ -1529,6 +1532,12 @@ GAME = ("127.0.0.1", port)
 CMD = " ".join(sys.argv[3:]).encode("latin-1")
 KEEP = os.path.join(os.path.expanduser("~"), ".cache", "lonerstrike", "rcon-%d" % port)
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.settimeout(1.5)
+try:
+    s.bind(("127.0.0.1", 0))
+    s.connect(GAME)
+except OSError:
+    sys.exit(2)
 
 def kept():
     try:
@@ -1555,7 +1564,7 @@ def forget():
 
 def challenge():
     s.settimeout(1.5)
-    s.sendto(P + b"challenge rcon\n", GAME)
+    s.send(P + b"challenge rcon\n")
     c = s.recv(65535)[4:].split()[2]
     if not c.lstrip(b"-").isdigit():
         raise IndexError
@@ -1566,7 +1575,7 @@ def challenge():
 # parts; a long answer (cvarlist) mixes whole packets and split ones: kept in the order they came
 def exchange(c):
     s.settimeout(1.5)
-    s.sendto(P + b"rcon " + c + b' "' + pw.encode() + b'" ' + CMD + b"\n", GAME)
+    s.send(P + b"rcon " + c + b' "' + pw.encode() + b'" ' + CMD + b"\n")
     got, open_ = [], {{}}
     while True:
         try:
@@ -1588,8 +1597,15 @@ def exchange(c):
     out = [d if isinstance(d, bytes) else b"".join(p for _, p in sorted(d[1].items())) for d in got]
     return b"".join(d[5:] if d[:4] == P and len(d) > 5 else d for d in out).replace(b"\0", b"")
 
+# the engine's refusals, whole (each line trimmed): the answer is one of these and nothing else
+BAD_PW = (b"Bad rcon_password.", b"Bad rcon_password.\nNo password set for this server.")
+REFUSED = BAD_PW + (b"No challenge for your address.", b"Bad challenge.")
+
+def whole(out):
+    return b"\n".join(l.strip() for l in out.strip().splitlines())
+
 def turned_away(out):
-    return b"Bad rcon_password" in out or b"No challenge for your address" in out or b"Bad challenge" in out
+    return whole(out) in REFUSED
 
 c = kept()
 if c:
@@ -1609,7 +1625,7 @@ except (socket.timeout, OSError, IndexError):
 if out is not None and not turned_away(out):
     keep(c)
 # (its challenge refused straight after it was given: as if it weren't there)
-if out is not None and b"Bad rcon_password" not in out and turned_away(out):
+if out is not None and turned_away(out) and whole(out) not in BAD_PW:
     sys.exit(2)
 sys.stdout.buffer.write(out or b"")
 LSRCON
@@ -2414,26 +2430,33 @@ mod tests {
                         continue;
                     }
                     // (a challenge it didn't give: what ReHLDS says after a restart)
-                    let reply = if rest.starts_with(&format!("{cur} \"secret\" ")) { "ok\n" } else { "No challenge for your address.\n" };
+                    let reply = if rest.starts_with(&format!("{cur} \"secret\" say_refusals")) {
+                        "No challenge for your address.\nBad rcon_password.\nhello\n"
+                    } else if rest.starts_with(&format!("{cur} \"secret\" ")) {
+                        "ok\n"
+                    } else {
+                        "No challenge for your address.\n"
+                    };
                     let mut d = b"\xff\xff\xff\xffl".to_vec();
                     d.extend(reply.bytes());
                     game.send_to(&d, from).unwrap();
                 }
             }
         });
-        let run = || {
+        let run_cmd = |cmd: &str| {
             let o = std::process::Command::new(py)
                 .arg("-IS")
                 .arg(dir.join("lsrcon"))
                 .arg(port.to_string())
                 .arg(dir.join("pw"))
-                .arg("status")
+                .arg(cmd)
                 .env("HOME", &dir)
                 .env("USERPROFILE", &dir)
                 .output()
                 .unwrap();
             (o.status.code(), String::from_utf8_lossy(&o.stdout).to_string())
         };
+        let run = || run_cmd("status");
         // the first: a challenge, then the command; the next two: the command alone
         for _ in 0..3 {
             assert_eq!(run(), (Some(0), "ok\n".to_string()));
@@ -2444,10 +2467,14 @@ mod tests {
         ch.lock().unwrap().0 = "222".into();
         assert_eq!(run(), (Some(0), "ok\n".to_string()));
         assert_eq!(*counts.lock().unwrap(), (2, 5));
+        // an answer that only has the refusals' words in it ran: given back, never sent again
+        let (code, said) = run_cmd("say_refusals");
+        assert!(code == Some(0) && said.contains("No challenge for your address.") && said.contains("hello"), "{said}");
+        assert_eq!(*counts.lock().unwrap(), (2, 6));
         // no answer to the kept one: gone (2), sent once, and the kept challenge goes
         ch.lock().unwrap().1 = true;
         assert_eq!(run().0, Some(2));
-        assert_eq!(*counts.lock().unwrap(), (2, 6));
+        assert_eq!(*counts.lock().unwrap(), (2, 7));
         assert!(!dir.join(".cache").join("lonerstrike").join(format!("rcon-{port}")).exists());
         ch.lock().unwrap().2 = true;
         t.join().unwrap();
