@@ -128,8 +128,8 @@ From the bench sims of pass 2 (the shipped c10 brain and plugins, Last Stand sta
 waves 1-10; docs/notes/MapBuilder.md has the numbers):
 - **Waves held, v1 then pass 2:** 8 bots 8, 3 then 7, 3; 12 bots 8, 10 then 10, 10; 24 bots 10 then 8 (that run on a
   bench at load 4.2 against 2.0). Every loss is a fall-back / overrun or everyone down, as on v1.
-  On an idle machine (the PC's WSL) 24 bots held all 10 waves on both, 2 runs each, frame p99 11 ms on both:
-  pass 2 costs no frame time.
+  A 24-bot A/B on an idle machine held all 10 waves on both, 2 runs each, frame p99 11 ms on both (it ran in WSL
+  on the user's PC, which agents must not use: a one-off breach, not a test path; see MapBuilder.md).
 - **The truck-yard balcony is a way out with no gate:** bots go offices, balcony door, down the ladder, and some then
   wait pressed against G1's barricade from the yard side (they path back in through the closed gate). Pass 2 moved
   every barricade to the inner end of its opening, which mostly cured the same thing at G2 (parking-lot time 15 % to

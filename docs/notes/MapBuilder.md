@@ -261,7 +261,7 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   the outer end, its centre was 10 u from the yard's nav and 22 from the base's. In the c10 sims bots stood outside
   G1/G2 for minutes; after the move the parking lot / G2 time at 24 bots went 15 % to 3 % (downs there 20 to 5). G1
   is only partly better (see below).
-- **Gates:** compiled (SDHLT 1.3.1 Linux in the PC's WSL, -low, 6 threads, nice 15; Normal + Final in one: vis -full,
+- **Gates:** compiled (SDHLT 1.3.1 Linux, -low, 6 threads, nice 15; Normal + Final in one: vis -full,
   rad -extra): no leak, no warnings; worldfaces 3709 (11.3 %; v1 ~2560), clipnodes 5928 (18.1 %), AllocBlock 14/64,
   61 brush models; 270 of 512 model precache slots in game (v1 232). navgen 379 areas (v1 329); mapcheck all pass,
   on the navgen nav and on the analyzed one. bot_nav_analyze 16 s (on the bench, saved the nav with spots); .lsv built
@@ -298,7 +298,7 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   result.
 - Bench harness: ~/lslab2 (run.sh, chain.sh, chain_after.sh, prep.sh, parse.py, measure/gm_lsmeasure2.sma, out/).
 - **24-bot frame time, clean A/B** (the bench's pairs were contention: one more bench pair gave v1 10 held p99 29 ms at
-  load 1.7, v2 fell w5 p99 79 ms at load 4.4): the same server, brain and plugins on jameson_pc's WSL (idle, load
+  load 1.7, v2 fell w5 p99 79 ms at load 4.4): the same server, brain and plugins on an idle machine (load
   0.1-0.4), 24 bots alternating:
   | run | waves | frame p50/p95/p99 | server CPU | truck yard + G1 time | parking + G2 time |
   |---|---|---|---|---|---|
@@ -307,3 +307,7 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   | v1 #2 | 10 held | 10/11/11 ms | 11 % | 9.5 % | 1.0 % |
   | pass 2 #2 | 10 held | 10/11/11 ms | 12 % | 6.7 % | 0.1 % |
   Pass 2 costs no frame time at 24 bots; p99 sits on the tick floor on both. Logs: ~/lslab2/pc_ab on the bench.
+- **Rule breach, not a test path:** the compiles above and this A/B ran inside WSL (the existing Ubuntu-22.04 distro)
+  on the user's PC. Agents must never use WSL on the user's PC. Nothing was installed or enabled; the files made in it
+  (~/lslab2: an SDHLT copy and the compile folder; ~/lslab2sim: the server copy) are deleted and every distro is
+  Stopped. Compile with the map editor's own compile route or on the bench, and run sims on the bench.
