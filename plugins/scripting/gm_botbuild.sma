@@ -472,6 +472,7 @@ reset_bot(id)
 	g_NextPower[id] = 0.0
 	g_Retry[id] = 0
 	g_Placed[id] = 0
+	g_NoWay[id] = 0
 	g_FellBack[id] = false
 	g_Bought[id] = 0
 	g_PlanS[id] = g_PlanA[id] = 0.0
@@ -7807,6 +7808,8 @@ crawl_tick(id, Float:now)
 		if (g_Brain && d2 > 24.0)
 			server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 64 %.0f 96", id, to[0], to[1], to[2], g_COff[id] - now + 1.0)
 		g_ZUntil[id] = floatmax(g_ZUntil[id], g_COff[id])
+		// (waiting isn't getting nowhere: no backing out for it once its turn comes)
+		g_CBestAt[id] = now
 		if (now > g_TunNext[id])
 			dbg("%d: two in the tunnel ahead, waits at %.0f %.0f %.0f", id, to[0], to[1], to[2])
 		g_TunNext[id] = floatmax(g_TunNext[id], now + 4.0)

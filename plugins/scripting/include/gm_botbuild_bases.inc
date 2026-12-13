@@ -219,15 +219,19 @@ sb_shape(ent)
 	return 0
 }
 
+// (the two candidate slots saved bases go in, SBK and SBK + 1 - not MAX_ACT's worth: with more bases at once
+// that ran into HELPK, a person's base)
+#define SB_SLOTS 2
+
 bool:sb_is(k)
 {
-	return k >= SBK && k < SBK + MAX_ACT
+	return k >= SBK && k < SBK + SB_SLOTS
 }
 
 // The saved base in candidate slot k (-1 none)
 sb_of(k)
 {
-	return k >= SBK && k < SBK + MAX_ACT ? g_SbBase[k - SBK] : -1
+	return k >= SBK && k < SBK + SB_SLOTS ? g_SbBase[k - SBK] : -1
 }
 
 // The base a slot's blocks to place and way in are kept under: the saved one, or its own hard door's
