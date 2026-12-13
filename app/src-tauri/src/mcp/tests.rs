@@ -1534,6 +1534,20 @@ async fn settings_tools_follow_the_table() {
     // both routes are plain changes for app_call too
     assert_eq!(routes::policy("POST", "/api/app/saved-settings", &json!({"cvar": "gm_jb_ratio", "value": "4"})), routes::Policy::Change);
     assert_eq!(routes::policy("POST", "/api/cmd", &json!({"cmd": "gm_set", "args": ["gm_jb_ratio", "3"]})), routes::Policy::Change);
+    // Base Builder's bots a base (gm_botbuild_per_base): on the Rules page, Base Builder's only, and set like any other
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "gm_botbuild_per_base"})).await)).unwrap();
+    let s = &v["settings"][0];
+    assert_eq!((s["cvar"].as_str(), s["scope"].as_str(), s["page"].as_str()), (Some("gm_botbuild_per_base"), Some("per mode"), Some("rules")));
+    assert_eq!(s["modes"], json!(["basebuilder"]));
+    assert_eq!(s["choices"][0], json!({"value": "0", "label": "No limit"}));
+    // (the test app has no saved-settings page: what counts is the call it got)
+    let _ = call_tool(&on, "settings_set", json!({"cvar": "gm_botbuild_per_base", "value": "2", "where": "saved", "mode": "basebuilder"})).await;
+    assert!(on.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/app/saved-settings ") && c.contains(r#""cvar":"gm_botbuild_per_base""#) && c.contains(r#""value":"2""#)));
+    assert!(text(&call_tool(&on, "settings_set", json!({"cvar": "gm_botbuild_per_base", "value": "9", "where": "saved"})).await).contains("isn't a choice"));
+    assert_eq!(routes::policy("POST", "/api/app/saved-settings", &json!({"mode": "basebuilder", "cvar": "gm_botbuild_per_base", "value": "2"})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/cmd", &json!({"cmd": "gm_set", "args": ["gm_botbuild_per_base", "2"]})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/app/mode-settings", &json!({"mode": "basebuilder", "cvar": "gm_botbuild_per_base", "value": "2"})), routes::Policy::Change);
+    assert!(matches!(routes::policy("POST", "/api/app/mode-settings", &json!({"mode": "basebuilder", "cvar": "gm_botbuild_per_base", "value": "2; quit"})), routes::Policy::Ask(_) | routes::Policy::UserOnly(_)));
 }
 
 /// The brain's 1.2.0 switches are typed (brain_set takes them) and readable with changes off.

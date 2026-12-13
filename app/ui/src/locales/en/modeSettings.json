@@ -856,6 +856,15 @@
       "3": "All"
     }
   },
+  "gm_botbuild_per_base": {
+    "name": "Bots per base",
+    "options": {
+      "0": "No limit",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
   "sj_score": {
     "name": "Goals to win",
     "options": {

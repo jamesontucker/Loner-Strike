@@ -109,7 +109,7 @@ const DM = ["csdm", "csdm_ffa"];
 const FAMILIES: [string, string[]][] = [
   ["gm_gg_", GG], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]], ["gm_race_", ["race"]], ["gm_jb_", ["jailbreak"]],
   ["wc3_", ["war3"]], ["sh_", ["shero"]], ["hns_", ["hns"]], ["pbmoves_", ["paintball"]], ["kz_", ["kreedz"]],
-  ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["sj_", ["soccerjam"]],
+  ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["gm_botbuild_", ["basebuilder"]], ["sj_", ["soccerjam"]],
 ];
 // (gamemodes.sma's MODE_FAMILIES is the same table: the game hides a row of another mode's
 // family even while that mode's cvar is still registered from an earlier map)
