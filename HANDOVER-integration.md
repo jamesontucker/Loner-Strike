@@ -535,7 +535,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   mod-files-check's 3 TURBObasebuilder/sqlFile.inl problems (SQLite: "no such column: x" twice, a syntax error near `ipLogin`) -
   the same on test-120, so they came with that merge; the inferno-only follow-up was due too.
 - Death Race.
-- ls_lab and br_port second passes.
+- **ls_lab pass 2: lslab-120 2c8e2f405, a9db3fcfc** (79 stock props from the shared valve/ base + cstrike; precache 270/512; no extra
+  downloads).
+- **br_port pass 2: brport-120 096f1fac0** (4 stock models with env_sprite; cycler_sprite tanked the frame rate). On the
+  integration branch: add br_port.mode.lsp to tools/tactics/modebooks.rs (the modebooks test's book count 5 -> 6), and run the
+  editor's Checks (our_maps_pass) on it in the c11 build tree - its agent couldn't.
+- Coming separately: a Last Stand bot fix (barricade pathing, overrun fall-back over-firing, upgrade bench, stuck skills on in LS);
+  a BR plugin fix (AFK drop-in win, endless br_valley squads); and the investigation of "bot_nav_analyze never starts with cut10h on
+  the bench" - if it's a real c10 brain regression, a c10 hotfix for the user's install may be needed (the coordinator says).
 - Voice pack v2 pin.
 - The playbook rebalances (the remaining era maps' book tests: nuke CT, aztec, tuscan, ...).
 - **Order AI big model (run20 passed: gate 0.88, blind 124/0 x3, live4 5/779 none its own, ~290 ms on GPU): ordersbig-120 3e8fd6066,
