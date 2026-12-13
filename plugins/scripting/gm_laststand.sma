@@ -2751,8 +2751,8 @@ stock bots_upgrades()
 		g_upNext[p] = get_gametime() + 4.0;
 		new money = cs_get_user_money(p);
 		new n = ls_perk_count(p);
-		/* from wave 4, with 2 perks: the gun's Mk II before more perks (stands: no bench ever) */
-		if (!g_hasBench && n >= 2 && g_wave >= 3 && ls_weapon_level(p) == 1)
+		/* from wave 4, with a perk: the gun's Mk II before more perks (stands: no bench ever) */
+		if (!g_hasBench && n >= 1 && g_wave >= 3 && ls_weapon_level(p) == 1)
 		{
 			if (money >= MK2_PRICE + 300)
 				ls_bench_use(p, false);
@@ -3218,7 +3218,7 @@ public task_he_next(tid)
 }
 
 /* bots: some go to the armory at a break, stock up, and go back to playing */
-/* the money a bot keeps for its next upgrade between waves: the gun's Mk II once it has two perks (from
+/* the money a bot keeps for its next upgrade between waves: the gun's Mk II once it has a perk (from
    wave 4: the bench's turn, before more perks - gm_components offers it so), else its next perk; nothing
    to keep in the last waves (spend it) or with everything bought */
 stock upgrade_reserve(p)
@@ -3227,7 +3227,7 @@ stock upgrade_reserve(p)
 	if (waves > 0 && g_wave >= waves - 1)
 		return 0;
 	new n = ls_perk_count(p), lv = ls_weapon_level(p);
-	if (n >= 2 && lv == 1 && g_wave >= 3)
+	if (n >= 1 && lv == 1 && g_wave >= 3)
 		return MK2_PRICE;
 	if (n < PERK_MAX)
 		return ls_perk_price(p);
