@@ -663,8 +663,13 @@ const FIRST_ANSWER: Duration = Duration::from_secs(300);
 const QUIET_AT_MOST: Duration = Duration::from_secs(180);
 
 /// Why the hidden server counts as gone (it ran `since` start, last answered `answered` ago),
-/// or None while it's fine.
-pub fn stopped_answering(since: Duration, answered: Option<Duration>) -> Option<&'static str> {
+/// or None while it's fine. While the analysis moves (`analyzing`: a new line within ANALYSIS_QUIET_AT_MOST) its
+/// lines are the sign of life: it holds the engine for minutes between them, so RCON goes unanswered meanwhile
+/// (br_port on a busy PC: 10% steps over 3 minutes apart, and the run was cut off at 30% as "stopped answering").
+pub fn stopped_answering(since: Duration, answered: Option<Duration>, analyzing: bool) -> Option<&'static str> {
+    if analyzing {
+        return None;
+    }
     match answered {
         None if since > FIRST_ANSWER => Some("the hidden server never answered (it may have stopped with an error)."),
         Some(a) if a > QUIET_AT_MOST => Some("the hidden server stopped answering."),
@@ -1032,7 +1037,8 @@ impl Learner for LocalLearner {
                 if rcon.send("status").is_ok() {
                     answered = Some(Instant::now());
                 }
-                if let Some(why) = stopped_answering(started.elapsed(), answered.map(|a| a.elapsed())) {
+                let analyzing = analysis.is_some_and(|(_, moved)| moved.elapsed() <= ANALYSIS_QUIET_AT_MOST);
+                if let Some(why) = stopped_answering(started.elapsed(), answered.map(|a| a.elapsed()), analyzing) {
                     break Err(fail(why.into()));
                 }
             }
@@ -1376,10 +1382,12 @@ mod tests {
         assert!(matches!(read_log("FATAL ERROR (shutting down): Unable to initialize Steam.\n", "de_x"), LogSays::Failed(w) if w.contains("Unable to initialize Steam")));
         // and a server that stops answering (or never does) is gone
         let m = |s| Duration::from_secs(s);
-        assert_eq!(stopped_answering(m(60), None), None, "still starting");
-        assert!(stopped_answering(m(301), None).is_some());
-        assert_eq!(stopped_answering(m(1200), Some(m(30))), None, "a bot walking: it answers");
-        assert!(stopped_answering(m(1200), Some(m(181))).is_some());
+        assert_eq!(stopped_answering(m(60), None, false), None, "still starting");
+        assert!(stopped_answering(m(301), None, false).is_some());
+        assert_eq!(stopped_answering(m(1200), Some(m(30)), false), None, "a bot walking: it answers");
+        assert!(stopped_answering(m(1200), Some(m(181)), false).is_some());
+        // (the analysis holds the engine between its lines: while they keep coming, an unanswered RCON isn't a hang)
+        assert_eq!(stopped_answering(m(2400), Some(m(600)), true), None, "analyzing: its lines show it's alive");
     }
 
     #[test]
