@@ -40,7 +40,8 @@ export function useVoiceAppLang() {
   }, [lang]);
 }
 
-export function VoiceChoice({ choice, onChange, disabled }: { choice?: VoiceChoiceInfo; onChange: () => void; disabled?: boolean }) {
+/** `specs`: what the size needs on this computer (off where the page shows it by the switch) */
+export function VoiceChoice({ choice, onChange, disabled, specs = true }: { choice?: VoiceChoiceInfo; onChange: () => void; disabled?: boolean; specs?: boolean }) {
   const toast = useToast();
   const { run, busy } = useActions();
   const saving = busy("voice:prefs");
@@ -106,7 +107,7 @@ export function VoiceChoice({ choice, onChange, disabled }: { choice?: VoiceChoi
           </p>
         )}
         {!saving && cur?.size === "small" && cur.slow && <p className="sc-status warn">{tv("smallSlow")}</p>}
-        <AiSpecs k={choice.size === "small" ? "speech_small" : "speech_base"} />
+        {specs && <AiSpecs k={choice.size === "small" ? "speech_small" : "speech_base"} />}
       </div>
     </div>
   );

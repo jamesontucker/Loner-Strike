@@ -64,7 +64,7 @@ function NamedForm({ f, archetypes, catalog, problems, onChange }: { f: Fixed; a
               {v != null ? (
                 <>
                   <input type="range" min={0} max={100} value={v} aria-label={tx(`num.${k}`)} onChange={(e) => onChange({ ...f, [k]: Number(e.target.value) })} />
-                  <span className="pp-named-val">{v}{k === "aim" ? ` · ${word(levelOf(v))}` : ""}</span>
+                  <span className="pp-named-val">{v}{k === "aim" ? ` · ${tx(`level.${levelOf(v)}`)}` : ""}</span>
                 </>
               ) : (
                 <span className="muted">{tx("fromWhoTheyAre")}</span>
@@ -94,7 +94,7 @@ function PreviewRow({ b, on, onToggle }: { b: BpBot; on: boolean; onToggle: () =
       </td>
       <td className="muted">{tx("gameLine", { skill: num(g.skill), reaction: num(g.reaction), aggression: num(g.aggression) })}{g.weapons[0] ? ` · ${g.weapons[0]}` : ""}</td>
       <td>
-        {tx("becomes", { level: word(b.level), aim: f.aim ?? 0, reflexes: f.reflexes ?? 0 })}
+        {tx("becomes", { level: tx(`level.${b.level}`), aim: f.aim ?? 0, reflexes: f.reflexes ?? 0 })}
         {f.aggression != null && ` · ${tx("aggr", { n: f.aggression })}`}
         {f.teamwork != null && ` · ${tx("team", { n: f.teamwork })}`}
         {style && ` · ${word(style)}`}
@@ -133,10 +133,10 @@ function Preview({ p, onCancel, onBring, nameCount }: { p: BpPreview; onCancel: 
       <h3>{tx("previewTitle", { file: p.file || "BotProfile.db", n: p.bots.length })}</h3>
       <p className="muted pp-hint">{tx("previewIntro")}</p>
       <div className="row pp-bp-counts">
-        <span className="tag ok">{tx("count.new", { n: p.counts.new })}</span>
-        {p.counts.named > 0 && <span className="tag">{tx("count.named", { n: p.counts.named })}</span>}
-        {p.counts.friend > 0 && <span className="tag dim">{tx("count.friend", { n: p.counts.friend })}</span>}
-        {p.counts.bad > 0 && <span className="tag bad">{tx("count.bad", { n: p.counts.bad })}</span>}
+        <span className="tag ok">{tx("count.new", { count: p.counts.new })}</span>
+        {p.counts.named > 0 && <span className="tag">{tx("count.named", { count: p.counts.named })}</span>}
+        {p.counts.friend > 0 && <span className="tag dim">{tx("count.friend", { count: p.counts.friend })}</span>}
+        {p.counts.bad > 0 && <span className="tag bad">{tx("count.bad", { count: p.counts.bad })}</span>}
       </div>
       <details className="pp-bp-more">
         <summary>{tx("howTheyCarryOver")}</summary>
@@ -305,7 +305,7 @@ export function NamedBots({ people, catalog, names, problems, onChange, onNames 
                     <strong className="pp-name-text">{f.name}</strong>
                     <span className="muted pp-who">
                       {f.arch !== "-" ? archLabel(f.arch) : tx("kindFromNameShort")}
-                      {f.aim != null && ` · ${tx("aimIs", { n: f.aim, level: word(levelOf(f.aim)) })}`}
+                      {f.aim != null && ` · ${tx("aimIs", { n: f.aim, level: tx(`level.${levelOf(f.aim)}`) })}`}
                       {f.aggression != null && ` · ${tx("aggr", { n: f.aggression })}`}
                       {style && ` · ${word(style)}`}
                       {errs.some((p) => p.error) && <span className="pp-dot err" title={errs[0].text} />}

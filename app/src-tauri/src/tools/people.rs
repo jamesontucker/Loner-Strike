@@ -1683,7 +1683,7 @@ mod tests {
         // no [people] in the shipped file, and none added on a save without named bots
         let doc = parse(&text);
         assert!(doc.people.fixed.is_empty());
-        assert!(!doc.write(&doc.people).contains("[people]"));
+        assert!(!doc.write(&doc.people).lines().any(|l| l.trim() == "[people]"));
         let mut p = doc.people.clone();
         p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, other: vec![] });
         p.fixed.push(Fixed { name: "bH|Leek".into(), arch: "just_plays".into(), traits: vec![Pair { key: "humor".into(), value: "dry".into() }, Pair { key: "hobby".into(), value: "wow".into() }], aim: Some(40), ..Default::default() });

@@ -92,24 +92,33 @@
   "specs": {
     "needs": "What it needs:",
     "here": {
-      "rec": "This computer: recommended",
-      "ok": "This computer: works",
-      "slow": "This computer: slow here",
-      "no": "This computer can't run it"
+      "rec": "Runs well on this computer:",
+      "ok": "Works on this computer:",
+      "slow": "Slow on this computer:",
+      "no": "Can't run on this computer:"
     },
     "why": {
-      "measured": "measured here: {{ms}} ms an order",
-      "card": "it runs on the graphics card ({{gpu}})",
-      "cpu": "it runs on the processor ({{cores}} threads)",
-      "few-threads": "this computer has {{cores}} threads, so it's a little slower",
-      "apple": "an Apple chip with 16 GB runs it quickly",
-      "not-measured": "picked once the small one has run here and shown it's quick enough",
-      "fits": "{{cores}} threads and {{ram}} of memory",
-      "full-fits": "it runs Full too, which talks better",
-      "below-min": "{{cores}} threads and {{ram}} of memory is below what it needs",
-      "near-min": "{{cores}} threads and {{ram}}: enough, a little under what's recommended",
-      "any": "nothing to run",
-      "no-avx2": "the processor doesn't have AVX2 (Intel before 2013, AMD before 2015)"
+      "measured": "an order took {{ms}} ms here.",
+      "card": "it runs on the graphics card ({{gpu}}).",
+      "cpu": "it runs on the processor ({{cores}} threads).",
+      "few-threads": "{{cores}} threads, so a little slower.",
+      "apple": "an Apple chip with 16 GB runs it quickly.",
+      "not-measured": "it's picked once the small one has run here and shown it's quick enough.",
+      "fits": "{{cores}} threads and {{ram}} of memory.",
+      "full-fits": "it runs Full too, which talks better.",
+      "below-min": "{{cores}} threads and {{ram}} of memory is below what it needs.",
+      "near-min": "{{cores}} threads and {{ram}}: enough, a little under what's recommended.",
+      "any": "nothing runs, the lines are made ahead.",
+      "no-avx2": "the processor doesn't have AVX2 (Intel before 2013, AMD before 2015).",
+      "live": {
+        "measured": "a line made here came in time.",
+        "apple": "an Apple chip with 16 GB makes a line in about half a second.",
+        "memory": "a Mac needs 16 GB of memory for it.",
+        "card": "{{gpu}} has room for it.",
+        "small-card": "{{gpu}} has too little memory of its own for it; on the processor a line takes about 5 s.",
+        "no-card": "there's no graphics card it can use; on the processor a line takes about 5 s.",
+        "measuredSlow": "a line made here took over 3 s, so bots say the pack's lines and type the rest."
+      }
     },
     "more": "Minimum, recommended and slower computers",
     "min": "Minimum:",

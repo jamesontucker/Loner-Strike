@@ -182,7 +182,9 @@ const reloadFeatures = () => Promise.all([queryClient.invalidateQueries({ queryK
 /** This computer's parts, for people: threads, memory, and its graphics card (with its own memory). */
 export function machineParts(m: Features["machine"]) {
   const ram = m.ram > 0 ? tr("common:units.gb", { n: Math.round(m.ram / 1073741824) }) : "?";
-  const gpu = m.gpu ? (m.gpu.apple || !m.gpu.vram ? m.gpu.name : `${m.gpu.name} (${tr("common:units.gb", { n: Math.round(m.gpu.vram / 1073741824) })})`) : td("page.noCard");
+  // (a chip's own graphics report a little memory of their own: MB, not "0 GB")
+  const vram = (b: number) => (b < 1073741824 ? tr("common:units.mb", { n: Math.round(b / 1048576) }) : tr("common:units.gb", { n: Math.round(b / 1073741824) }));
+  const gpu = m.gpu ? (m.gpu.apple || !m.gpu.vram ? m.gpu.name : `${m.gpu.name} (${vram(m.gpu.vram)})`) : td("page.noCard");
   return { cores: m.cores, ram, gpu };
 }
 

@@ -14,6 +14,7 @@ import { size, type Line } from "./SmarterChat";
 import { DocsLink } from "./DocsLink";
 import { OrderFiles } from "./OrderFiles";
 import { VoiceChoice, type VoiceChoiceInfo } from "./VoiceChoice";
+import { AiSpecs } from "./AiSpecs";
 import { keyFromCode, keyLabel, MOUSE } from "./tools/playercfg/catalog";
 import "./PlayVoice.css";
 
@@ -220,6 +221,7 @@ function Controls({ st }: { st: Status }) {
             {listening && status.tone !== "err" && <span className={`pv-light${st.talking ? " talk" : ""}`} aria-hidden="true" />}
             {status.text}
           </p>
+          {ON_THIS_COMPUTER && <AiSpecs k={st.choice?.size === "small" ? "speech_small" : "speech_base"} bare />}
         </div>
         <Segmented
           label={tx("use")}
@@ -283,7 +285,7 @@ function Controls({ st }: { st: Status }) {
 
       <details className="advanced" open={unfold}>
         <summary>{tx("languageAndModel")}</summary>
-        <VoiceChoice choice={st.choice} onChange={load} disabled={saving} />
+        <VoiceChoice choice={st.choice} onChange={load} disabled={saving} specs={false} />
         <p className="muted small-note">{tr("misc:voice.sharedNote")}</p>
         <OrderFiles at="voice" />
         {on && st.log.length > 0 && (

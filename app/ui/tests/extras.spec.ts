@@ -16,12 +16,13 @@ const noSideScroll = (page: Page) => page.evaluate(() => document.documentElemen
 const GIB = 1024 ** 3;
 
 /** a picture at the project's width, and one on a phone */
-async function shots(page: Page, name: string) {
+async function shots(page: Page, name: string, at?: string) {
   await picture(page, `extras-${name}`);
   const w = page.viewportSize()!;
   if (w.width !== 1440) return;
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(250);
+  if (at) await page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: "start" }), at);
   expect(await noSideScroll(page), `${name} on a phone`).toBe(true);
   await picture(page, `extras-${name}`);
   await page.setViewportSize(w);
@@ -96,7 +97,7 @@ test("Named bots: a shared BotProfile.db's preview says what carries over, what 
   // new ones ticked, the rest not; a bad name can't be ticked
   const row = (name: string) => pv.locator("tbody tr", { hasText: name }).first();
   await expect(row("Cliffe").getByRole("checkbox")).toBeChecked();
-  await expect(row("Cliffe")).toContainText("Pro");
+  await expect(row("Cliffe")).toContainText(/pro:/i);
   await expect(row("Cliffe")).toContainText("aim 85, reflexes 75");
   await expect(row("Yogi")).toContainText(/AWPer/i);
   await pv.getByText("How their numbers carry over, and what doesn't").click();
@@ -105,13 +106,13 @@ test("Named bots: a shared BotProfile.db's preview says what carries over, what 
   await pv.getByText(/What we noticed in the file/).click();
   await expect(pv).toContainText("no spaces around the =");
   await expect(pv).toContainText("Global Offensive");
-  await shots(page, "preview-shared");
+  await shots(page, "preview-shared", ".pp-bp");
   // bring them in: into the editor (Save then)
   await pv.getByRole("button", { name: /^Bring in \d+ bots$/ }).click();
   await expect(page.locator(".pp-named-list .pp-name-row")).toHaveCount(2 + 6);
   await page.locator(".pp-named-list .pp-name-row", { hasText: "Cliffe" }).getByRole("button", { name: "Edit" }).click();
   await expect(page.locator(".pp-named-form")).toBeVisible();
-  await shots(page, "named-edit");
+  await shots(page, "named-edit", ".pp-named-form");
   await page.getByRole("button", { name: "Regulars' names", exact: true }).click();
   await expect(page.locator(".pp-names .pp-name-row", { hasText: "Cliffe" })).toBeVisible();
   await expect(page.locator(".pp-names .pp-name-row", { hasText: "Cliffe" }).locator(".pp-named-tag")).toBeVisible();
@@ -135,7 +136,7 @@ test("Named bots: an existing named bot is only replaced when ticked; a friend's
   await expect(pv.getByRole("button", { name: /^Bring in \d+, replace 1$/ })).toBeVisible();
   // only these names asks first
   await pv.getByRole("radio", { name: /Use only these names/ }).check();
-  await shots(page, "preview-own");
+  await shots(page, "preview-own", ".pp-bp");
   await pv.getByRole("button", { name: /^Bring in \d+, replace 1$/ }).click();
   await expect(page.getByText(/Use only these names for the regulars\?/)).toBeVisible();
   expect(errors).toEqual([]);
@@ -147,7 +148,7 @@ test("Named bots: the stock Condition Zero file (when its preview is on this com
   const errors = await openPeople(page, JSON.parse(readFileSync(file!, "utf8")));
   await page.getByRole("button", { name: "Bring in a BotProfile.db…" }).click();
   await expect(page.locator(".pp-bp tbody tr").first()).toBeVisible();
-  await shots(page, "preview-stock-cz");
+  await shots(page, "preview-stock-cz", ".pp-bp");
   expect(errors).toEqual([]);
 });
 
@@ -185,11 +186,11 @@ test("Career: stats save for a spreadsheet from the League and Team pages", asyn
   await box.locator("button.info, [aria-label*='More about'], .info-btn").first().click().catch(() => undefined);
   await page.waitForTimeout(200);
   await page.evaluate(() => document.querySelector(".career-stats-export")?.scrollIntoView({ block: "center" }));
-  await shots(page, "career-league-stats");
+  await shots(page, "career-league-stats", ".career-stats-export");
   await careerNav(page, "Team").click();
   await expect(page.getByRole("region", { name: "Your stats" })).toBeVisible();
   await page.evaluate(() => document.querySelector(".career-stats-export")?.scrollIntoView({ block: "center" }));
-  await shots(page, "career-team-stats");
+  await shots(page, "career-team-stats", ".career-stats-export");
   expect(errors).toEqual([]);
 });
 
@@ -222,16 +223,16 @@ for (const m of ["pc", "laptop"] as const) {
     await sec.scrollIntoViewIfNeeded();
     const ai = sec.locator(".dl-row", { hasText: "AI Conversation" }).first().locator(".ai-specs");
     await expect(ai).toContainText("What it needs:");
-    if (m === "pc") await expect(ai).toContainText("This computer: recommended: 32 threads and 64 GB of memory.");
-    else await expect(ai).toContainText("This computer: recommended");
+    if (m === "pc") await expect(ai).toContainText("Runs well on this computer: 32 threads and 64 GB of memory.");
+    else await expect(ai).toContainText("Runs well on this computer: 8 threads and 16 GB of memory.");
     const live = sec.locator(".dl-row", { hasText: "Live lines" }).locator(".ai-specs");
-    await expect(live).toContainText(m === "pc" ? "This computer: recommended" : "This computer: slow here");
+    await expect(live).toContainText(m === "pc" ? "Runs well on this computer: a line made here came in time." : /Slow on this computer: Intel\(R\) Iris\(R\) Xe Graphics \(128.MB\) has too little memory/);
     await live.getByText("Minimum, recommended and slower computers").click();
     await expect(live).toContainText("On the processor a line takes about 5 s");
     await expect(live).toContainText("RTX 2080 Ti (Vulkan): 0.5 s a line");
     await sec.locator(".dl-row", { hasText: "AI Conversation" }).first().getByText("Minimum, recommended and slower computers").click();
     await page.evaluate(() => document.querySelector("#settings-downloads")?.scrollIntoView());
-    await shots(page, `downloads-${m}`);
+    await shots(page, `downloads-${m}`, "#settings-downloads");
     expect(errors).toEqual([]);
   });
 }
@@ -245,5 +246,18 @@ test("Bots › AI & voice: each feature says what it needs where it's turned on"
   const talk = page.getByRole("region", { name: "Talk to the bots", exact: true });
   await expect(talk.locator(".ai-specs").first()).toContainText("AVX2");
   await shots(page, "bots-ai");
+  expect(errors).toEqual([]);
+});
+
+test("Setup's chooser: each AI feature says what it needs and what this computer gets", async ({ page }) => {
+  const scan = { installs: [{ hl: "/fake/hl", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: false, components: [], foreign: false }] }], catalog: [], native_mac: false };
+  const { errors } = await open(page, { section: "play", noCore: true, answers: { "/api/setup/scan": scan, "/api/setup/running": { running: false }, "/api/setup/job": { state: "idle", steps: [], progress: 0 }, "/api/features": features("laptop"), "/api/downloads": { items: [], percent: null, all_paused: false, wanted: [] } } });
+  await page.getByRole("button", { name: "Set it up" }).click();
+  await expect(page.getByRole("heading", { name: "Choose what you want" })).toBeVisible();
+  await expect(page.locator(".ch-card .ai-specs").first()).toContainText("What it needs:");
+  await expect(page.locator(".ch-card", { hasText: "AI Conversation" }).locator(".ai-specs")).toContainText("Runs well on this computer");
+  await picture(page, "extras-setup-chooser");
+  await page.locator(".ch-card", { hasText: "Bot voices" }).scrollIntoViewIfNeeded();
+  await picture(page, "extras-setup-chooser-voices");
   expect(errors).toEqual([]);
 });

@@ -476,10 +476,13 @@
     "previewTitle": "{{file}}: {{n}} bots",
     "previewIntro": "Check the bots to bring in. New ones are checked; someone you've already named is only replaced if you check them. A bot friend's name is left alone.",
     "count": {
-      "new": "{{n}} new",
-      "named": "{{n}} already named bots",
-      "friend": "{{n}} with a bot friend's name",
-      "bad": "{{n}} names the game can't use"
+      "new": "{{count}} new",
+      "named_one": "{{count}} already a named bot",
+      "named_other": "{{count}} already named bots",
+      "friend_one": "{{count}} with a bot friend's name",
+      "friend_other": "{{count}} with bot friends' names",
+      "bad_one": "{{count}} name the game can't use",
+      "bad_other": "{{count}} names the game can't use"
     },
     "howTheyCarryOver": "How their numbers carry over, and what doesn't",
     "map": {
@@ -526,6 +529,12 @@
     "cancel": "Cancel",
     "onlyAsk": "Use only these names for the regulars? The {{n}} names there now are taken out (kept in a backup when you save), and the {{m}} bots you brought in become the regulars.",
     "onlyOk": "Use only these",
-    "brought": "{{n}} named bots are in the editor. Look them over, then Save."
+    "brought": "{{n}} named bots are in the editor. Look them over, then Save.",
+    "level": {
+      "newbie": "Newbie",
+      "average": "Average",
+      "good": "Good",
+      "pro": "Pro"
+    }
   }
 }

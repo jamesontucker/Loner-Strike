@@ -1,0 +1,5531 @@
+{
+  "bots": [
+    {
+      "fixed": {
+        "aggression": 53,
+        "aim": 63,
+        "arch": "-",
+        "name": "Ash",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 100,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 53.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 100.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 114,
+      "name": "Ash",
+      "status": "named",
+      "templates": [
+        "Solid",
+        "Heavy"
+      ],
+      "was": {
+        "aggression": null,
+        "aim": 60,
+        "arch": "-",
+        "name": "Ash",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": null,
+        "traits": []
+      },
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 88,
+        "aim": 73,
+        "arch": "-",
+        "name": "Axel",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 78,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 88.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 78.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "xm1014",
+          "m3",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 120,
+      "name": "Axel",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Shotgun"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 53,
+        "aim": 38,
+        "arch": "-",
+        "name": "Bandit",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 42,
+        "traits": []
+      },
+      "game": {
+        "aggression": 53.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 100,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 42.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 126,
+      "name": "Bandit",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 57,
+        "aim": 51,
+        "arch": "-",
+        "name": "Bishop",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 50,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 57.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 105,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 50.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 132,
+      "name": "Bishop",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 69,
+        "aim": 63,
+        "arch": "-",
+        "name": "Blaze",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 76,
+        "traits": []
+      },
+      "game": {
+        "aggression": 69.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 85,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 76.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": true,
+      "level": "average",
+      "line": 138,
+      "name": "Blaze",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 47,
+        "aim": 63,
+        "arch": "-",
+        "name": "Bolt",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 95,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 47.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 85,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 95.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "xm1014",
+          "m3",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 144,
+      "name": "Bolt",
+      "status": "friend",
+      "templates": [
+        "Solid",
+        "Shotgun"
+      ],
+      "was": null,
+      "why": "Your bot friend Bolt has this name, and a friend stays who they are."
+    },
+    {
+      "fixed": {
+        "aggression": 65,
+        "aim": 73,
+        "arch": "-",
+        "name": "Boone",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 72,
+        "traits": []
+      },
+      "game": {
+        "aggression": 65.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 85,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 72.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 150,
+      "name": "Boone",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 61,
+        "aim": 63,
+        "arch": "-",
+        "name": "Brick",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 79,
+        "traits": []
+      },
+      "game": {
+        "aggression": 61.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 105,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 79.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 156,
+      "name": "Brick",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 100,
+        "aim": 82,
+        "arch": "-",
+        "name": "Bronco",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 93,
+        "traits": []
+      },
+      "game": {
+        "aggression": 100.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 100,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 93.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 162,
+      "name": "Bronco",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 89,
+        "aim": 82,
+        "arch": "-",
+        "name": "Buck",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 78,
+        "traits": []
+      },
+      "game": {
+        "aggression": 89.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 85,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 78.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 168,
+      "name": "Buck",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 63,
+        "aim": 63,
+        "arch": "-",
+        "name": "Bullet",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 72,
+        "traits": []
+      },
+      "game": {
+        "aggression": 63.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 85,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 72.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 174,
+      "name": "Bullet",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 75,
+        "aim": 63,
+        "arch": "-",
+        "name": "Cash",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 88,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 75.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 100,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 88.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 180,
+      "name": "Cash",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 51,
+        "aim": 38,
+        "arch": "-",
+        "name": "Chase",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 80,
+        "traits": []
+      },
+      "game": {
+        "aggression": 51.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 110,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 80.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 186,
+      "name": "Chase",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 51,
+        "aim": 51,
+        "arch": "-",
+        "name": "Chief",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 46,
+        "traits": []
+      },
+      "game": {
+        "aggression": 51.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 46.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 192,
+      "name": "Chief",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 52,
+        "aim": 63,
+        "arch": "-",
+        "name": "Cinder",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 88,
+        "traits": []
+      },
+      "game": {
+        "aggression": 52.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 110,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 88.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 198,
+      "name": "Cinder",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 79,
+        "aim": 63,
+        "arch": "-",
+        "name": "Clutch",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 84,
+        "traits": []
+      },
+      "game": {
+        "aggression": 79.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 100,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 84.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 204,
+      "name": "Clutch",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 30,
+        "aim": 51,
+        "arch": "-",
+        "name": "Cobra",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 52,
+        "traits": []
+      },
+      "game": {
+        "aggression": 30.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 95,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 52.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 210,
+      "name": "Cobra",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 34,
+        "aim": 51,
+        "arch": "-",
+        "name": "Colt",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 51,
+        "traits": []
+      },
+      "game": {
+        "aggression": 34.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 51.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 216,
+      "name": "Colt",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 78,
+        "aim": 82,
+        "arch": "-",
+        "name": "Comet",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 96,
+        "traits": []
+      },
+      "game": {
+        "aggression": 78.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 100,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 96.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 222,
+      "name": "Comet",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 70,
+        "aim": 73,
+        "arch": "-",
+        "name": "Cosmo",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 53,
+        "traits": []
+      },
+      "game": {
+        "aggression": 70.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 105,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 53.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 228,
+      "name": "Cosmo",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 37,
+        "aim": 51,
+        "arch": "-",
+        "name": "Crash",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 59,
+        "traits": []
+      },
+      "game": {
+        "aggression": 37.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 59.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 234,
+      "name": "Crash",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 65,
+        "aim": 63,
+        "arch": "-",
+        "name": "Crow",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 84,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 65.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 100,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 84.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 240,
+      "name": "Crow",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 45,
+        "aim": 63,
+        "arch": "-",
+        "name": "Dash",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 82,
+        "traits": []
+      },
+      "game": {
+        "aggression": 45.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 85,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 82.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 246,
+      "name": "Dash",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 66,
+        "aim": 51,
+        "arch": "-",
+        "name": "Delta",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 80,
+        "traits": []
+      },
+      "game": {
+        "aggression": 66.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 80.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 252,
+      "name": "Delta",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 36,
+        "aim": 51,
+        "arch": "-",
+        "name": "Diesel",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 57,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 36.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 90,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 57.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 258,
+      "name": "Diesel",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 44,
+        "aim": 51,
+        "arch": "-",
+        "name": "Dingo",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 61,
+        "traits": []
+      },
+      "game": {
+        "aggression": 44.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 61.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 264,
+      "name": "Dingo",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 61,
+        "aim": 63,
+        "arch": "-",
+        "name": "Dodge",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 70,
+        "traits": []
+      },
+      "game": {
+        "aggression": 61.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 90,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 70.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 270,
+      "name": "Dodge",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 22,
+        "aim": 38,
+        "arch": "-",
+        "name": "Drake",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 47,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 22.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 85,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 47.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 276,
+      "name": "Drake",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 99,
+        "aim": 82,
+        "arch": "-",
+        "name": "Duke",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 98,
+        "traits": []
+      },
+      "game": {
+        "aggression": 99.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 98.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 282,
+      "name": "Duke",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 80,
+        "aim": 82,
+        "arch": "-",
+        "name": "Echo",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 53,
+        "traits": []
+      },
+      "game": {
+        "aggression": 80.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 53.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 288,
+      "name": "Echo",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 79,
+        "aim": 82,
+        "arch": "-",
+        "name": "Ember",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 85,
+        "traits": []
+      },
+      "game": {
+        "aggression": 79.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 100,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 85.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 294,
+      "name": "Ember",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 63,
+        "aim": 63,
+        "arch": "-",
+        "name": "Falcon",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 85,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 63.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 110,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 85.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 300,
+      "name": "Falcon",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 81,
+        "aim": 73,
+        "arch": "-",
+        "name": "Fang",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 54,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 81.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 105,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 54.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "xm1014",
+          "m3",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 306,
+      "name": "Fang",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Shotgun"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 56,
+        "aim": 73,
+        "arch": "-",
+        "name": "Finch",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 79,
+        "traits": []
+      },
+      "game": {
+        "aggression": 56.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 95,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 79.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 312,
+      "name": "Finch",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 64,
+        "aim": 73,
+        "arch": "-",
+        "name": "Flint",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 85,
+        "traits": []
+      },
+      "game": {
+        "aggression": 64.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 95,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 85.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 318,
+      "name": "Flint",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 100,
+        "aim": 82,
+        "arch": "-",
+        "name": "Fox",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 86,
+        "traits": []
+      },
+      "game": {
+        "aggression": 100.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 100,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 86.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 324,
+      "name": "Fox",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 43,
+        "aim": 63,
+        "arch": "-",
+        "name": "Frost",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 87,
+        "traits": []
+      },
+      "game": {
+        "aggression": 43.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 87.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 330,
+      "name": "Frost",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 77,
+        "aim": 63,
+        "arch": "-",
+        "name": "Fury",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 78,
+        "traits": []
+      },
+      "game": {
+        "aggression": 77.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 90,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 78.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 336,
+      "name": "Fury",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 95,
+        "aim": 82,
+        "arch": "-",
+        "name": "Ghost",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 66,
+        "traits": []
+      },
+      "game": {
+        "aggression": 95.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 110,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 66.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 342,
+      "name": "Ghost",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 54,
+        "aim": 38,
+        "arch": "-",
+        "name": "Gizmo",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 68,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 54.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 110,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 68.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 348,
+      "name": "Gizmo",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 67,
+        "aim": 63,
+        "arch": "-",
+        "name": "Goose",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 62,
+        "traits": []
+      },
+      "game": {
+        "aggression": 67.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 62.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 354,
+      "name": "Goose",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 58,
+        "aim": 51,
+        "arch": "-",
+        "name": "Grim",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 65,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 58.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 65.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 360,
+      "name": "Grim",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 45,
+        "aim": 63,
+        "arch": "-",
+        "name": "Gunner",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 60,
+        "traits": []
+      },
+      "game": {
+        "aggression": 45.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 105,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 60.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 366,
+      "name": "Gunner",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 45,
+        "aim": 51,
+        "arch": "-",
+        "name": "Hawk",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 96,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 45.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 96.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 372,
+      "name": "Hawk",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 25,
+        "aim": 38,
+        "arch": "-",
+        "name": "Havoc",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 95,
+        "traits": []
+      },
+      "game": {
+        "aggression": 25.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 110,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 95.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 378,
+      "name": "Havoc",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 40,
+        "aim": 51,
+        "arch": "-",
+        "name": "Hex",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 69,
+        "traits": []
+      },
+      "game": {
+        "aggression": 40.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 69.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 384,
+      "name": "Hex",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 41,
+        "aim": 38,
+        "arch": "-",
+        "name": "Hornet",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 78,
+        "traits": []
+      },
+      "game": {
+        "aggression": 41.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 95,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 78.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 390,
+      "name": "Hornet",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 44,
+        "aim": 51,
+        "arch": "-",
+        "name": "Hunter",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 76,
+        "traits": []
+      },
+      "game": {
+        "aggression": 44.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 76.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 396,
+      "name": "Hunter",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 57,
+        "aim": 38,
+        "arch": "-",
+        "name": "Iron",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 81,
+        "traits": []
+      },
+      "game": {
+        "aggression": 57.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 90,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 81.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 402,
+      "name": "Iron",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 83,
+        "aim": 73,
+        "arch": "-",
+        "name": "Jinx",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 56,
+        "traits": []
+      },
+      "game": {
+        "aggression": 83.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 110,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 56.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 408,
+      "name": "Jinx",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 60,
+        "aim": 38,
+        "arch": "-",
+        "name": "Jolt",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 53,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 60.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 100,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 53.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 414,
+      "name": "Jolt",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 55,
+        "aim": 51,
+        "arch": "-",
+        "name": "Kilo",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 52,
+        "traits": []
+      },
+      "game": {
+        "aggression": 55.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 110,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 52.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 420,
+      "name": "Kilo",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 47,
+        "aim": 63,
+        "arch": "-",
+        "name": "Knox",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 72,
+        "traits": []
+      },
+      "game": {
+        "aggression": 47.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 110,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 72.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 426,
+      "name": "Knox",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 98,
+        "aim": 82,
+        "arch": "-",
+        "name": "Lance",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 51,
+        "traits": []
+      },
+      "game": {
+        "aggression": 98.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 110,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 51.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 432,
+      "name": "Lance",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 100,
+        "aim": 82,
+        "arch": "-",
+        "name": "Lobo",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 66,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 100.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 110,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 66.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 438,
+      "name": "Lobo",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 56,
+        "aim": 51,
+        "arch": "-",
+        "name": "Lynx",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 81,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 56.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 81.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "xm1014",
+          "m3",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 444,
+      "name": "Lynx",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Shotgun"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 75,
+        "aim": 63,
+        "arch": "-",
+        "name": "Mako",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 63,
+        "traits": []
+      },
+      "game": {
+        "aggression": 75.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 63.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 450,
+      "name": "Mako",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 94,
+        "aim": 73,
+        "arch": "-",
+        "name": "Mamba",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 99,
+        "traits": []
+      },
+      "game": {
+        "aggression": 94.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 99.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 456,
+      "name": "Mamba",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 45,
+        "aim": 51,
+        "arch": "-",
+        "name": "Maverick",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 79,
+        "traits": []
+      },
+      "game": {
+        "aggression": 45.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 79.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 462,
+      "name": "Maverick",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 79,
+        "aim": 63,
+        "arch": "-",
+        "name": "Moose",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 98,
+        "traits": []
+      },
+      "game": {
+        "aggression": 79.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 105,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 98.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 468,
+      "name": "Moose",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 44,
+        "aim": 63,
+        "arch": "-",
+        "name": "Nitro",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 73,
+        "traits": []
+      },
+      "game": {
+        "aggression": 44.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 73.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 474,
+      "name": "Nitro",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 22,
+        "aim": 38,
+        "arch": "-",
+        "name": "Nova",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 81,
+        "traits": []
+      },
+      "game": {
+        "aggression": 22.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 105,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 81.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 480,
+      "name": "Nova",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 36,
+        "aim": 51,
+        "arch": "-",
+        "name": "Onyx",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 73,
+        "traits": []
+      },
+      "game": {
+        "aggression": 36.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 110,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 73.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 486,
+      "name": "Onyx",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 39,
+        "aim": 38,
+        "arch": "-",
+        "name": "Orbit",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 66,
+        "traits": []
+      },
+      "game": {
+        "aggression": 39.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 100,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 66.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 492,
+      "name": "Orbit",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 43,
+        "aim": 51,
+        "arch": "-",
+        "name": "Ozzy",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 89,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 43.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 89.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 498,
+      "name": "Ozzy",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 65,
+        "aim": 51,
+        "arch": "-",
+        "name": "Patch",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 88,
+        "traits": []
+      },
+      "game": {
+        "aggression": 65.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 88.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 504,
+      "name": "Patch",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 59,
+        "aim": 51,
+        "arch": "-",
+        "name": "Pike",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 100,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 59.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 100.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 510,
+      "name": "Pike",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 38,
+        "aim": 51,
+        "arch": "-",
+        "name": "Pixel",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 43,
+        "traits": []
+      },
+      "game": {
+        "aggression": 38.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 105,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 43.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 516,
+      "name": "Pixel",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 56,
+        "aim": 38,
+        "arch": "-",
+        "name": "Puma",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 76,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 56.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 90,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 76.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "xm1014",
+          "m3",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 522,
+      "name": "Puma",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Shotgun"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 44,
+        "aim": 63,
+        "arch": "-",
+        "name": "Quill",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 90,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 44.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 110,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 90.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 528,
+      "name": "Quill",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 49,
+        "aim": 51,
+        "arch": "-",
+        "name": "Radar",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 97,
+        "traits": []
+      },
+      "game": {
+        "aggression": 49.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 97.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 534,
+      "name": "Radar",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 92,
+        "aim": 73,
+        "arch": "-",
+        "name": "Rafter",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 64,
+        "traits": []
+      },
+      "game": {
+        "aggression": 92.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 64.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 540,
+      "name": "Rafter",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 56,
+        "aim": 51,
+        "arch": "-",
+        "name": "Raven",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 72,
+        "traits": []
+      },
+      "game": {
+        "aggression": 56.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 72.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 546,
+      "name": "Raven",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 57,
+        "aim": 38,
+        "arch": "-",
+        "name": "Razor",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 59,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 57.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 110,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 59.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 552,
+      "name": "Razor",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 48,
+        "aim": 63,
+        "arch": "-",
+        "name": "Rebel",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 97,
+        "traits": []
+      },
+      "game": {
+        "aggression": 48.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 100,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 97.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 558,
+      "name": "Rebel",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 66,
+        "aim": 73,
+        "arch": "-",
+        "name": "Rex",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 82,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 66.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 82.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 564,
+      "name": "Rex",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 65,
+        "aim": 63,
+        "arch": "-",
+        "name": "Rhino",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 64,
+        "traits": []
+      },
+      "game": {
+        "aggression": 65.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 64.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 570,
+      "name": "Rhino",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 67,
+        "aim": 51,
+        "arch": "-",
+        "name": "Ridge",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 95,
+        "traits": []
+      },
+      "game": {
+        "aggression": 67.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 90,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 95.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 576,
+      "name": "Ridge",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 48,
+        "aim": 51,
+        "arch": "-",
+        "name": "Rocket",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 70,
+        "traits": []
+      },
+      "game": {
+        "aggression": 48.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 105,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 70.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 582,
+      "name": "Rocket",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 44,
+        "aim": 63,
+        "arch": "-",
+        "name": "Rogue",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 43,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 44.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 43.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 588,
+      "name": "Rogue",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 77,
+        "aim": 73,
+        "arch": "-",
+        "name": "Ronin",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 100,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 77.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 100.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "xm1014",
+          "m3",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 594,
+      "name": "Ronin",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Shotgun"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 42,
+        "aim": 63,
+        "arch": "-",
+        "name": "Rook",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 88,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 42.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 105,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 88.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 600,
+      "name": "Rook",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 58,
+        "aim": 73,
+        "arch": "-",
+        "name": "Rusty",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 56,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 58.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 95,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 56.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 606,
+      "name": "Rusty",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 48,
+        "aim": 63,
+        "arch": "-",
+        "name": "Sabre",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 88,
+        "traits": []
+      },
+      "game": {
+        "aggression": 48.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 90,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 88.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 612,
+      "name": "Sabre",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 68,
+        "aim": 63,
+        "arch": "-",
+        "name": "Scout",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 97,
+        "traits": []
+      },
+      "game": {
+        "aggression": 68.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 90,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 97.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 618,
+      "name": "Scout",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 80,
+        "aim": 73,
+        "arch": "-",
+        "name": "Shade",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 85,
+        "traits": []
+      },
+      "game": {
+        "aggression": 80.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 100,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 85.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 624,
+      "name": "Shade",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 66,
+        "aim": 63,
+        "arch": "-",
+        "name": "Shark",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 41,
+        "traits": []
+      },
+      "game": {
+        "aggression": 66.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 90,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 41.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 630,
+      "name": "Shark",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 100,
+        "aim": 82,
+        "arch": "-",
+        "name": "Skid",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 77,
+        "traits": []
+      },
+      "game": {
+        "aggression": 100.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 95,
+        "reaction": 0.20000000298023224,
+        "skill": 95.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 77.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 636,
+      "name": "Skid",
+      "status": "new",
+      "templates": [
+        "Ace",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 66,
+        "aim": 73,
+        "arch": "-",
+        "name": "Slate",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 42,
+        "traits": []
+      },
+      "game": {
+        "aggression": 66.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 100,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 42.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 642,
+      "name": "Slate",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 53,
+        "aim": 38,
+        "arch": "-",
+        "name": "Smoke",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 55,
+        "traits": []
+      },
+      "game": {
+        "aggression": 53.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 110,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 55.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 648,
+      "name": "Smoke",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 58,
+        "aim": 38,
+        "arch": "-",
+        "name": "Snipe",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 40,
+        "traits": []
+      },
+      "game": {
+        "aggression": 58.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 105,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 40.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 654,
+      "name": "Snipe",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 95,
+        "aim": 73,
+        "arch": "-",
+        "name": "Spike",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 79,
+        "traits": []
+      },
+      "game": {
+        "aggression": 95.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 95,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 79.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 660,
+      "name": "Spike",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 70,
+        "aim": 73,
+        "arch": "-",
+        "name": "Spud",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 56,
+        "traits": []
+      },
+      "game": {
+        "aggression": 70.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 90,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 56.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 666,
+      "name": "Spud",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 58,
+        "aim": 51,
+        "arch": "-",
+        "name": "Static",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 99,
+        "traits": []
+      },
+      "game": {
+        "aggression": 58.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 85,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 99.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 672,
+      "name": "Static",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 41,
+        "aim": 51,
+        "arch": "-",
+        "name": "Storm",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 95,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 41.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 90,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 95.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 678,
+      "name": "Storm",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 52,
+        "aim": 63,
+        "arch": "-",
+        "name": "Stray",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 55,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 52.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 100,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 55.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m249",
+          "xm1014",
+          "m3",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 684,
+      "name": "Stray",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Heavy"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 41,
+        "aim": 38,
+        "arch": "-",
+        "name": "Tank",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 50,
+        "traits": []
+      },
+      "game": {
+        "aggression": 41.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 100,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 50.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 690,
+      "name": "Tank",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 59,
+        "aim": 51,
+        "arch": "-",
+        "name": "Thorn",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 98,
+        "traits": []
+      },
+      "game": {
+        "aggression": 59.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 95,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 98.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 696,
+      "name": "Thorn",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 73,
+        "aim": 63,
+        "arch": "-",
+        "name": "Torch",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 71,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 73.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 71.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "xm1014",
+          "m3",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 702,
+      "name": "Torch",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Shotgun"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 21,
+        "aim": 38,
+        "arch": "-",
+        "name": "Tracer",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 67,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 21.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 100,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 67.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 708,
+      "name": "Tracer",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 92,
+        "aim": 73,
+        "arch": "-",
+        "name": "Trigger",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 56,
+        "traits": []
+      },
+      "game": {
+        "aggression": 92.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 100,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 56.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 714,
+      "name": "Trigger",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 40,
+        "aim": 38,
+        "arch": "-",
+        "name": "Tusk",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 59,
+        "traits": []
+      },
+      "game": {
+        "aggression": 40.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 105,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 59.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 720,
+      "name": "Tusk",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 56,
+        "aim": 73,
+        "arch": "-",
+        "name": "Viper",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 44,
+        "traits": []
+      },
+      "game": {
+        "aggression": 56.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 110,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 44.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 726,
+      "name": "Viper",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 21,
+        "aim": 38,
+        "arch": "-",
+        "name": "Volt",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": 95,
+        "traits": []
+      },
+      "game": {
+        "aggression": 21.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 1,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 110,
+        "reaction": 0.5,
+        "skill": 25.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 95.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 732,
+      "name": "Volt",
+      "status": "new",
+      "templates": [
+        "Rookie",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 70,
+        "aim": 51,
+        "arch": "-",
+        "name": "Wolf",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 54,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 70.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 105,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 54.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout",
+          "sg550",
+          "g3sg1",
+          "famas",
+          "galil"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 738,
+      "name": "Wolf",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 71,
+        "aim": 73,
+        "arch": "-",
+        "name": "Wren",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 58,
+        "traits": []
+      },
+      "game": {
+        "aggression": 71.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 85,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 58.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "p90",
+          "mp5",
+          "tmp",
+          "mac10",
+          "ump45"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 744,
+      "name": "Wren",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Spray"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 56,
+        "aim": 63,
+        "arch": "-",
+        "name": "Yeti",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 40,
+        "traits": []
+      },
+      "game": {
+        "aggression": 56.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 90,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 40.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 750,
+      "name": "Yeti",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 70,
+        "aim": 63,
+        "arch": "-",
+        "name": "Zed",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": 71,
+        "traits": []
+      },
+      "game": {
+        "aggression": 70.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "NORMAL",
+          "HARD"
+        ],
+        "pitch": 95,
+        "reaction": 0.30000001192092896,
+        "skill": 65.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 71.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "aug",
+          "sg552",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 756,
+      "name": "Zed",
+      "status": "new",
+      "templates": [
+        "Solid",
+        "Scoped"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 61,
+        "aim": 73,
+        "arch": "-",
+        "name": "Ziggy",
+        "other": [],
+        "reflexes": 63,
+        "teamwork": 86,
+        "traits": []
+      },
+      "game": {
+        "aggression": 61.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 3,
+        "difficulty": [
+          "HARD",
+          "EXPERT"
+        ],
+        "pitch": 85,
+        "reaction": 0.25,
+        "skill": 80.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 86.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47",
+          "famas",
+          "galil",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 762,
+      "name": "Ziggy",
+      "status": "new",
+      "templates": [
+        "Skilled",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 66,
+        "aim": 51,
+        "arch": "-",
+        "name": "Zulu",
+        "other": [],
+        "reflexes": 25,
+        "teamwork": 99,
+        "traits": []
+      },
+      "game": {
+        "aggression": 66.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 2,
+        "difficulty": [
+          "EASY",
+          "NORMAL"
+        ],
+        "pitch": 105,
+        "reaction": 0.4000000059604645,
+        "skill": 45.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 99.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "ak47",
+          "m4a1",
+          "galil",
+          "famas",
+          "mp5"
+        ]
+      },
+      "inNames": false,
+      "level": "average",
+      "line": 768,
+      "name": "Zulu",
+      "status": "new",
+      "templates": [
+        "Casual",
+        "RifleT"
+      ],
+      "was": null,
+      "why": null
+    }
+  ],
+  "counts": {
+    "bad": 0,
+    "friend": 1,
+    "named": 1,
+    "new": 108
+  },
+  "default": "Skill 50 · Aggression 50 · ReactionTime 0.3 · AttackDelay 0 · Teamwork 75 · no guns · NORMAL",
+  "file": "BotProfile.db",
+  "named": 2,
+  "names": 3,
+  "notes": [],
+  "room": 438,
+  "templates": [
+    {
+      "name": "Rifle",
+      "sets": "m4a1, ak47, famas, galil, mp5"
+    },
+    {
+      "name": "RifleT",
+      "sets": "ak47, m4a1, galil, famas, mp5"
+    },
+    {
+      "name": "Scoped",
+      "sets": "aug, sg552, famas, galil, mp5"
+    },
+    {
+      "name": "Sniper",
+      "sets": "awp, scout, sg550, g3sg1, famas, galil"
+    },
+    {
+      "name": "Heavy",
+      "sets": "m249, xm1014, m3, famas, galil"
+    },
+    {
+      "name": "Shotgun",
+      "sets": "xm1014, m3, famas, galil, mp5"
+    },
+    {
+      "name": "Spray",
+      "sets": "p90, mp5, tmp, mac10, ump45"
+    },
+    {
+      "name": "Ace",
+      "sets": "Skill 95 · Aggression 90 · ReactionTime 0.2 · EXPERT"
+    },
+    {
+      "name": "Skilled",
+      "sets": "Skill 80 · Aggression 75 · ReactionTime 0.25 · HARD+EXPERT"
+    },
+    {
+      "name": "Solid",
+      "sets": "Skill 65 · Aggression 60 · ReactionTime 0.3 · NORMAL+HARD"
+    },
+    {
+      "name": "Casual",
+      "sets": "Skill 45 · Aggression 50 · ReactionTime 0.4 · EASY+NORMAL"
+    },
+    {
+      "name": "Rookie",
+      "sets": "Skill 25 · Aggression 40 · ReactionTime 0.5 · EASY"
+    }
+  ],
+  "text": "",
+  "unused": [
+    {
+      "field": "Difficulty",
+      "why": "Which bot_difficulty a bot joins at. Loner-Strike picks bots by the bot style (Pub, Veterans, Newbie...), so it isn't used: their Skill already says how good they are."
+    },
+    {
+      "field": "Cost",
+      "why": "How much a bot likes to spend. Buying follows the bot style and the round's money."
+    },
+    {
+      "field": "AttackDelay",
+      "why": "A pause before a bot's first shot. How quickly a named bot shoots comes from its reflexes (from ReactionTime)."
+    },
+    {
+      "field": "WeaponPreference",
+      "why": "Only the first gun carries over, as a play style: a sniper rifle makes an AWPer, a shotgun, the M249 or the shield an odd-gun fan, the knife a knifer. Which other guns they buy follows the bot style's profile."
+    },
+    {
+      "field": "VoicePitch",
+      "why": "Every Loner-Strike bot has its own voice, picked from who it is, so the pitch isn't used."
+    },
+    {
+      "field": "Skin",
+      "why": "Player models come from Skins & models, not the bot profile."
+    },
+    {
+      "field": "Team",
+      "why": "Bots join whichever side needs a player."
+    },
+    {
+      "field": "VoiceBank",
+      "why": "Condition Zero's radio voices; Loner-Strike's bots talk in their own voices."
+    },
+    {
+      "field": "Templates",
+      "why": "Building blocks the file's bots share (skill tiers, gun lists). Each bot gets its templates' values already folded in, so templates don't become kinds of people: kinds are about how someone talks and behaves, which a bot profile doesn't describe. That part is worked out from the name, as for any regular."
+    }
+  ]
+}

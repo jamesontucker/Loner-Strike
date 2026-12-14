@@ -4,7 +4,7 @@
 // this computer and the measurements come from GET /api/features `specs`.
 
 import { tr } from "../i18n";
-import { useFeatures, FitTag, machineParts, type Features } from "./Downloads";
+import { useFeatures, machineParts, type Features } from "./Downloads";
 
 export type SpecKey = "orders_small" | "orders_big" | "ai_light" | "ai_full" | "voices_pack" | "voices_live" | "speech_base" | "speech_small";
 type Need = { threads: number; ramGb: number; vramGb: number; gpu: "no" | "optional" | "needed"; estimated: boolean };
@@ -15,10 +15,10 @@ const ts = (k: string, v?: Record<string, string | number>) => tr(`downloads:spe
 
 function whyText(item: SpecItem, f: Features, specs: Specs): string {
   const why = item.here?.why ?? "";
-  // (live lines: the reasons the Downloads page already words)
-  if (item.key === "voices_live") return tr(`downloads:fitWhy.${why}`);
   const m = machineParts(f.machine);
-  return ts(`why.${why}`, { ms: specs.ordersMs ?? 0, gpu: m.gpu, cores: m.cores, ram: m.ram });
+  // (live lines' reasons are about the graphics card: features.rs live_fit)
+  const live = why === "measured" && item.here?.verdict !== "rec" ? "measuredSlow" : why;
+  return ts(item.key === "voices_live" ? `why.live.${live}` : `why.${why}`, { ms: specs.ordersMs ?? 0, gpu: m.gpu, cores: m.cores, ram: m.ram });
 }
 
 /** One feature's needs: a line, this computer's verdict, and the folded details. `bare`: no box
@@ -36,7 +36,7 @@ export function AiSpecs({ k, bare }: { k: SpecKey; bare?: boolean }) {
       </p>
       {item?.here && f && specs && (
         <p className="ai-specs-here">
-          <FitTag fit={item.here.verdict === "no" ? "slow" : item.here.verdict} /> <span>{ts(`here.${item.here.verdict}`)}: {whyText(item, f, specs)}.</span>
+          <b className={`ai-specs-verdict ${item.here.verdict}`}>{ts(`here.${item.here.verdict}`)}</b> {whyText(item, f, specs)}
         </p>
       )}
       <details className="ai-specs-more">

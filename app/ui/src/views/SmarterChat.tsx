@@ -90,7 +90,8 @@ export function ModelChoice({ choice, target, download, busy, disabled, machine,
       )}
       {dl && waiting && <Progress percent={dl.percent} text={tr("bots:smartChat.switchesAfter", { name: tierName(waiting.tier), pct: dl.percent, size: size(waiting.size) })} />}
       {!busy && cur?.tier === "full" && cur.slow && <p className="sc-status warn">{machine ? tr("bots:smartChat.fullSlowServer") : tr("bots:smartChat.fullSlow")}</p>}
-      {!machine && <AiSpecs k={selected === "full" ? "ai_full" : "ai_light"} />}
+      {/* (a server hosted here: what the pick needs on this computer; your own game shows it by its switch) */}
+      {!machine && target !== "play" && <AiSpecs k={selected === "full" ? "ai_full" : "ai_light"} />}
     </div>
   );
 }
@@ -324,6 +325,7 @@ export function SmarterChat() {
               <p className="muted">
                 {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).local ? tr("bots:smartChat.localFile") : (tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
               </p>
+              <AiSpecs k={(tier?.tier ?? m.tier) === "full" ? "ai_full" : "ai_light"} bare />
             </div>
             <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
               {tr("bots:smartChat.tryIt")}
