@@ -627,6 +627,36 @@ pub fn read_log(text: &str, map: &str) -> LogSays {
     LogSays::Nothing
 }
 
+/// The nav analysis that follows the walk, from the brain's console lines (cs_bot_learn.cpp): its step (1 hiding
+/// spots, 2 encounter spots) and percent, the last one said; None before it starts. The analysis can run longer than
+/// the walk on a big map (5700 areas: 9 minutes to its first 10%, 45+ in all on a slow computer).
+pub fn analysis_progress(text: &str) -> Option<(u8, u32)> {
+    const STEPS: [(&str, u8); 2] = [("Analyzing approach areas and hiding spots: ", 1), ("Analyzing encounter and sniper spots: ", 2)];
+    let mut last = None;
+    for l in text.lines() {
+        // (the brain's line as it starts, since 2.0: "Analyzing the nav: N areas, in 2 steps ...")
+        if l.contains("Analyzing the nav: ") {
+            last = Some((1, 0));
+            continue;
+        }
+        for (said, step) in STEPS {
+            let Some(i) = l.find(said) else { continue };
+            // "570 of 5701 areas"
+            let mut w = l[i + said.len()..].split_whitespace();
+            if let (Some(Ok(a)), Some("of"), Some(Ok(n))) = (w.next().map(str::parse::<u64>), w.next(), w.next().map(str::parse::<u64>)) {
+                if n > 0 {
+                    last = Some((step, ((a.min(n) * 100 + n / 2) / n) as u32));
+                }
+            }
+        }
+    }
+    last
+}
+
+/// Once the analysis has started, the run goes on while it moves: given up only after this long with no new line
+/// (its lines come every 10% of a step: ~5 minutes apart on the biggest maps on a busy computer)
+const ANALYSIS_QUIET_AT_MOST: Duration = Duration::from_secs(20 * 60);
+
 /// Parity A (QA4-F F8): how long the hidden server may go without answering RCON: before its
 /// first answer (starting, loading the map), and after one (a bot walking keeps it answering).
 const FIRST_ANSWER: Duration = Duration::from_secs(300);
@@ -927,6 +957,8 @@ impl Learner for LocalLearner {
         let mut asked = Instant::now();
         let mut text = String::new();
         let mut last: Option<(u64, SystemTime)> = None;
+        // the analysis's progress and when it last moved
+        let mut analysis: Option<((u8, u32), Instant)> = None;
         let result = loop {
             for _ in 0..10 {
                 if stop.load(Ordering::SeqCst) {
@@ -970,6 +1002,7 @@ impl Learner for LocalLearner {
                 }
                 started = Instant::now();
                 answered = None;
+                analysis = None;
                 continue;
             }
             if let LogSays::Failed(why) = &says {
@@ -978,8 +1011,20 @@ impl Learner for LocalLearner {
             if closed {
                 break Err(fail(crate::tools::health::closed_why(&text, "the hidden server closed while loading it.")));
             }
-            if started.elapsed() > LEARN_LIMIT {
-                break Err(fail("it took longer than 45 minutes.".into()));
+            if let Some(p) = analysis_progress(crate::tools::health::after_restart(&text)) {
+                if analysis.map(|(was, _)| was) != Some(p) {
+                    analysis = Some((p, Instant::now()));
+                }
+            }
+            // (the walk has its limit; an analysis that keeps moving is never cut off - it only shows how far it is)
+            match analysis {
+                Some((_, moved)) if moved.elapsed() > ANALYSIS_QUIET_AT_MOST => {
+                    break Err(fail("the nav analysis stopped moving (no progress in 20 minutes).".into()));
+                }
+                None if started.elapsed() > LEARN_LIMIT => {
+                    break Err(fail("it took longer than 45 minutes.".into()));
+                }
+                _ => {}
             }
             // still there? (a server that hit an error can sit with it, its process alive)
             if asked.elapsed() >= Duration::from_secs(20) {
@@ -992,7 +1037,11 @@ impl Learner for LocalLearner {
                 }
             }
             let mins = started.elapsed().as_secs() / 60;
-            job.detail(&if mins == 0 { "A bot is walking the map".to_string() } else { format!("A bot is walking the map ({mins} min so far)") });
+            job.detail(&match analysis {
+                Some(((step, pct), _)) => format!("Analyzing the nav: step {step} of 2, {pct}% ({mins} min so far)"),
+                None if mins == 0 => "A bot is walking the map".to_string(),
+                None => format!("A bot is walking the map ({mins} min so far)"),
+            });
         };
         // asked to quit, then ended if it hasn't
         let _ = rcon.send("quit");
@@ -1331,6 +1380,17 @@ mod tests {
         assert!(stopped_answering(m(301), None).is_some());
         assert_eq!(stopped_answering(m(1200), Some(m(30))), None, "a bot walking: it answers");
         assert!(stopped_answering(m(1200), Some(m(181))).is_some());
+    }
+
+    #[test]
+    fn analysis_progress_reads_the_brains_lines() {
+        assert_eq!(analysis_progress("Protocol version 48\nA bot walks\n"), None, "not started");
+        assert_eq!(analysis_progress("Analyzing the nav: 5701 areas, in 2 steps. This can take several minutes on big maps; progress shows every 10%.\n"), Some((1, 0)));
+        let c10 = "  Analyzing approach areas and hiding spots: 570 of 5701 areas\nL 12/12/2026 - 15:19:54: [gm_x.amxx] x\n  Analyzing approach areas and hiding spots: 1140 of 5701 areas\n";
+        assert_eq!(analysis_progress(c10), Some((1, 20)), "the c10 brain's lines (no start line), the last one");
+        let both = format!("{c10}  Analyzing encounter and sniper spots: 2850 of 5701 areas\n");
+        assert_eq!(analysis_progress(&both), Some((2, 50)));
+        assert_eq!(analysis_progress("  Analyzing approach areas and hiding spots: x of 0 areas\n"), None, "garbled");
     }
 
     #[test]
