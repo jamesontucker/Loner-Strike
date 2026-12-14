@@ -557,6 +557,24 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   gm_botnav.sma, basebuilder.sma (bb_bot_team), BBS_* lines in all 44 languages (i18n-check passes). **Look at in c11:**
   mod-files-check's 3 TURBObasebuilder/sqlFile.inl problems (SQLite: "no such column: x" twice, a syntax error near `ipLogin`) -
   the same on test-120, so they came with that merge; the inferno-only follow-up was due too.
+  **+ final pass (2026-12-13), bases-120 d25f53f93..08ffaa2be, 6 commits** (take the whole range 97de4d3bb^..08ffaa2be):
+  89da154ab (fetches: out by the door from inside a base, fetch_seen picks a seen-from spot, an instant no-way isn't the
+  block's fault, fetch spots 48 a tick; bases whose hard door never goes left out, kept in <map>.bots "nohd" lines;
+  gm_botbuild_per_base; stubborn zombies), e500eda0f (Rules > Base Builder "Bots per base" + MCP), efcef456a (adapt
+  relearns when a base is left out), 32e60ed59 (stubborn tuning, at most two crawling a tunnel), fb7389e9c (review:
+  sb_is/sb_of two slots, SB_SLOTS - MAX_ACT is 6 now), 08ffaa2be (HANDOVER-bases.md).
+  Files: gm_botbuild.sma, include/gm_botbuild_bases.inc, configs/gamemodes/basebuilder.cfg, gamemodes.sma (SETTINGS row
+  gm_botbuild_per_base CAT_MATCH/SC_MODE "No limit|2|3|4"; MODE_FAMILIES gm_botbuild_ -> basebuilder), loner_en.txt,
+  app Settings.tsx FAMILIES, locales/en/modeSettings.json (regenerated) + rules.json, mcp/routes.rs (/api/app/mode-settings:
+  a game-table setting set to one of its choices is Change, not "unknown console command"), mcp/tests.rs.
+  **New cvar** gm_botbuild_per_base 0 (default = gm_botbuild_split as before). **New strings, English only - translate:**
+  GMS_GM_BOTBUILD_PER_BASE, GMS_GM_BOTBUILD_PER_BASE_V, rules.json gm_botbuild_per_base (then i18n-game-to-app.py).
+  **Merge notes:** gamemodes.sma SETTINGS/MODE_FAMILIES and Settings.tsx FAMILIES must stay in step (help-pages-check);
+  routes.rs mode-settings hunk sits before the console_line fallback; run mcp:: + mcp_route_coverage (passed on the PC).
+  Gate (PC Windows hlds, brain cut10b, 16 bots): rounds 49-96 castle 33% (overshoot; 60% in the next 48, 47% +-5 over
+  96), aztec 56%, street 50%, inferno 58% (was 75%), all +-7; inferno out-of-reach fetches 19.7 -> 4.0 a round, blocks put
+  in 22 -> 36. Knife kills inside before any breach run 0.3-0.8 a round (castle/aztec highest) - old mode, recheck on c11's
+  brain. Details and the stand-in findings: ~/loner-strike-bases/HANDOVER-bases.md "FINAL STATE (2026-12-13)".
 - **Crash after bot_nav_analyze (Windows dedicated server, 0xC0000409; old, in cut9 too):** the map knowledge kept pointers to freed nav
   areas over a nav reload and LsArrival read them from CCSBot::Update. Brain branch **nav-analyze-msg** (off ls-120cut10): d0a14ab8
   (start + progress messages) + **63433b6f** (LsSightNavGone from DestroyNavigationMap: drop and rebuild the knowledge on nav free).
