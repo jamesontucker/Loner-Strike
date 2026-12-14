@@ -1394,6 +1394,34 @@ pub fn routes() -> Router<Shared> {
 mod tests {
     use super::*;
 
+    /// The Radar maker without the app, for our own maps (maps-src/*/README.md): the overview the
+    /// Tools page installs with its default options, written to a folder.
+    /// `LS_OVERVIEW_BSP=<map.bsp>` (its .nav beside it), `LS_OVERVIEW_WADS=<dir>[;<dir>...]`,
+    /// `LS_OVERVIEW_OUT=<folder>`, then `cargo test headless_overview -- --ignored`.
+    #[test]
+    #[ignore]
+    fn headless_overview() {
+        let Ok(bsp_path) = std::env::var("LS_OVERVIEW_BSP") else { return };
+        let bsp_path = PathBuf::from(bsp_path);
+        let out = PathBuf::from(std::env::var("LS_OVERVIEW_OUT").expect("LS_OVERVIEW_OUT"));
+        let dirs: Vec<PathBuf> = std::env::var("LS_OVERVIEW_WADS").unwrap_or_default().split(';').filter(|s| !s.is_empty()).map(PathBuf::from).collect();
+        let name = bsp_path.file_stem().unwrap().to_string_lossy().to_string();
+        let bsp = Bsp::open(&bsp_path, true).ok().expect("the .bsp");
+        let ents = entities::parse(&bsp.entities);
+        let wads = wad::WadSet::open(&Finder::default(), &dirs, &entities::wad_list(&ents));
+        assert!(wads.missing().is_empty(), "WADs not found: {:?}", wads.missing());
+        let nav_bytes = std::fs::read(bsp_path.with_extension("nav")).ok();
+        let nav = nav_bytes.as_deref().and_then(|b| nav::Nav::parse(b).ok());
+        let scene = Scene::build(bsp, &wads, nav.as_ref());
+        let o = Options::default();
+        let fr = scene.frame(&o);
+        let rgb = render(&scene, &fr, &o);
+        std::fs::create_dir_all(&out).unwrap();
+        std::fs::write(out.join(format!("{name}.bmp")), bmp8(WIDTH, HEIGHT, &rgb)).unwrap();
+        std::fs::write(out.join(format!("{name}.txt")), write_txt(&name, &fr, &format!("overviews/{name}.bmp"))).unwrap();
+        println!("{name}: zoom {} origin {:?} rotated {} nav {}", fr.zoom, fr.origin, fr.rotated, nav.is_some());
+    }
+
     #[test]
     fn overview_file_round_trips_and_reads_stock_files() {
         let f = Frame { zoom: 1.5, origin: [-223.0, 1097.0, -192.0], rotated: false, height: -192.0 };
