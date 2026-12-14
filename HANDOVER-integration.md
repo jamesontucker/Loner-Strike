@@ -699,7 +699,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   on the real 2c zip, features 5/5. An install on 2b keeps it until 2c is whole, then the games get 2c once.
   **Mirror (keep only the latest, user 2026-12-13):** 2b stays while c11 pins it; once c12 ships with 2c, delete
   voices/gm_botvoice-2b.zip (s3api delete-object). The PC's installed app runs 2b (see the c11 entry); the c12 install moves it to 2c.
-- **linuxsafe-120 c4818adf5 + d6f3c9828 + 4c7de2393** (off test-120 dfcbeaa6b, 3 commits, local branch (its Mac worktree removed for disk space); PC tree
+- **linuxsafe-120 c4818adf5 + d6f3c9828 + 22927197d** (off test-120 dfcbeaa6b, 3 commits, local branch (its Mac worktree removed for disk space); PC tree
   S:\ls-agents\linuxsafe: repo + warm target, kept): Linux hosting safety C1 + C2, user-approved 2026-12-13.
   **C1** remote update put back = the app sends the last good version again (replaces sec-120's keep.tar put-back: nothing kept
   on the machine): owed record here (.update-send-back.json), mark there (.ls-update-pending, unit's ExecCondition/ExecStartPre
@@ -749,7 +749,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   LSCASE.CFG and BB_AZTEC found in the wrong case, 11 bots, rounds played, no denied/missing lines; running-sandbox probe
   current/old/stopped right. Fable: 3 more passes (owner-link abuse, RCON in argv, /run, probe fail-open, reinstall races,
   timezone, resolver), all fixed; automated review items (root listing, fail-open probe, missing lsm file) fixed.
-  **4c7de2393 (last two closed + automated review):** lsjail never grants reads from links in a fenced folder (owners_links gone).
+  **22927197d (last two closed + automated review; was 4c7de2393 before the owner-only fix was folded in):** lsjail never grants reads from links in a fenced folder (owners_links gone).
   Per-server setting **extra_folders** (Entry; settings UI "Other folders its game may read"; MCP field shown + asks; not from the
   phone) -> `--ro-owner '<path>'` in the game/HLTV units (remote::game_jail); checked at save on the machine (FOLDER_CHECK_PY:
   real path never /, home, any server's real folder, SteamCMD/Steam, a runtime folder, or a last-part link) and by lsjail at start
@@ -757,7 +757,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   made them"); new servers skip it. /opt out of the system read list. Security check: HLTV/voice/control `svc_old` (vs unit file
   and lsjail's mtime; lsjail replaced only when changed), fix `restart-side`; voice/control refused by their fence (failed or
   auto-restart, this invocation, fixed token link/home/other only) -> health items with what to do, fix `control` (reinstall).
-  api_security_fix now takes State. **Merge notes:** Entry gains extra_folders, extra_folders_checked, suggested_folders (every Entry
+  api_security_fix now takes State. extra_folders and dismiss_suggested: the owner at the computer only (owner_here_only after
+  phone_change in api_change; never the phone or a co-host; MCP from the owner's app asks for both; test
+  only_the_owner_here_changes_what_a_game_may_read; servers 44, mcp 74). **Merge notes:** Entry gains extra_folders, extra_folders_checked, suggested_folders (every Entry
   literal elsewhere needs them, e.g. backup.rs); Change gains extra_folders, dismiss_suggested; new i18n keys
   (servers.extraFolder*, serverDetails.otherFolders/foundLinked/...). No unit rev change (empty list = unit 16's text).
   **Gates (4c7de2393):** full suite 1956 passed + the 5 known + safety::hooks_keep_into_the_app_store (flaky, passes alone); tsc 0;
