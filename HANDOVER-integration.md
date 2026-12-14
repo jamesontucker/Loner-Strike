@@ -791,6 +791,42 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   tools.editor.pickAModel / noCollisionBox / collisionBrushes_*; cvd.ts color words. **Needs a person:** NEEDS-A-PERSON.md
   "App polish (polish-120)". Screenshots: ~/loner-strike-bench/polish-shots/ (small/, cvd/ with "-as-seen" simulations,
   leftout/, c10/).
+- **graduate2-120 (beta graduation round 2, 2026-12-13): d229d3833** (off test-120 dfcbeaa6b, 4 commits, local; sparse
+  worktree ~/loner-strike-grad2; PC tree S:\ls-agents\graduate2: repo (LF checkout: autocrlf false, else the studio snapshot
+  tests fail on CRLF) + warm target, game copy hl\, appdata\, servers\grad2 (a LAN test server, -nomaster +sv_lan 1 +ip
+  127.0.0.1), all mine, can go after the merge). The user's rule "no beta anywhere".
+  43081f5dc labels: the Tools `beta` flag, its card/page tag, CSS and the "beta" key in all 45 tools.json gone (plus its
+  i18n-context lines); MCP bot_ls_surf_land "Experimental" -> what it is and why it's off; site docs/llms-full, CHANGELOG
+  draft ("finished" line; Linux/Deck's own line split off for its agent), Listings, COMMUNITY/CREATURES docs.
+  0c7b3ba19 **Game Mode Studio at 2000 nodes**: pins/wire types/wire ends/My mode labels went through every node and wire
+  per edit (pinsOf's orphan scan was O(wires) per node); now indexed per list (pins.ts nodeById/wiresAt, graphOps findNode,
+  Canvas realEnds). WebKit, 2000 nodes: key typed 207/271 -> 33/35 ms (p50/p95), select 181 -> 65, place 217 -> 50, delete
+  232 -> 48, undo 192 -> 51, open 2.5 -> 1.7 s, paste 2000 nodes 1.55 -> 0.79 s; drag/pan 17 ms frames (studio-cap-perf).
+  Backend (debug test binary over the tunnel) at 2000: validate 1.4 s, generate 1.7 s, full compile check 6.4 s. Also: only the
+  newest quick check's answer is shown; after Delete the canvas keeps the keys (Undo/Paste/Select all were dead until a click).
+  New specs studio-cap-edit (prints CAP-EDIT, CAP_EDIT_ASSERT=1) and studio-keys-after-delete.
+  8581b1318 **Weapon/Class Studio audit** (first weapon + class made in the app's page against serve_updates_dev, saved,
+  added to Deathmatch, sent to the LAN server; bots fired the weapon, all 11 bots played the class): numbers come back as typed
+  (f32 noise: common/f32.ts, also Creature Studio); weapons.ini keeps 4 decimals (weapons::fmt_num; the AK's 0.0955 was saved
+  0.095); send sheets list display names; Send my weapons states the online limits (shots a ping late, /weapons not the buy
+  menu); the damage chart's compared gun gets a dashed key; Who can pick it no longer says "(once you save)" with no mode.
+  d229d3833 classes-studio spec follows the display name. **Merge notes:** weapons.json gains send.online (English only for now);
+  conflicts possible in pins.ts / graphOps.ts / Canvas.tsx (studio work) and SendWeapons/SendClasses (prop `shown`).
+  **Tests:** PC cargo weapon+class+creature+studio+mcp:: 454/0, mcp_route_coverage ok; tsc 0; studio unit 61/61; Playwright
+  (large) weapons/classes/tactics specs 52/52 after the spec fix, studio specs 57 + 4 known (cap-perf is WebKit-only, passes
+  there; studio-v3:70 expects "Alt+click" but Mac shows the option symbol); creature-send needs a game copy with qa_crawler
+  (not run). US English and i18n checks pass. Screenshots: ~/loner-strike-bench/graduate-shots/ (w* weapons, c* classes,
+  t* tactics, x* creatures). **Left for the other agents (still say beta/experimental):** ZE: plugins/configs/gamemodes/
+  modes.ini:37, plugins/scripting/include/ls_modenames.inc:71, GM_MODE_NAME_ZE in all 45 plugins/game/.../lang/loner_*.txt,
+  "ze" in all 45 app/ui/src/locales/*/gameText.json, site/llms-full.txt:70 "(bots can't finish most maps yet)". AI
+  Conversation: CREDITS.md:173 "experimental", docs/i18n-context/bots.md:24 (a smartChat.experimental key that no longer
+  exists). Linux/Deck: CHANGELOG.md:116 (draft) + 145/153 (1.1 history), site/docs.html:359 + 377, site/llms-full.txt:76,
+  scripts/polar-release.py:3. Career overlay on Mac: nothing found (graduate-120 removed it). Translator glossaries
+  (docs/i18n-glossary/*.md "Beta" rows) can go once ZE drops its tag. Kept on purpose as history: CHANGELOG 1.1 line 191 and
+  1.0 sections, docs/notes/ReleaseNotes-1.0.0.md, dated dev logs (docs/TOOLS-NOTES, TOOLS-CREW, TOOLS-PLAN, TOOLS-EDITOR,
+  notes/QA4-CORE, P4, P5, Site, EditorCoverage, StudioUXReview); CS lore in bot chat/career ("source beta", "beta 5").
+  A stash entry "grad2-tmp-cap" (875f0e7e0) is mine and already applied; the safety hook blocked dropping it.
+
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
   app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
