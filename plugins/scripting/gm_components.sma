@@ -3221,13 +3221,18 @@ stock wave_start(n)
 	g_wave = n > 0 ? n : g_wave + 1;
 	g_waveOn = true;
 	g_ntrack = 0;
+	new bool:ground = false;
+	for (new s = 0; s < g_nslots && !ground; s++)
+		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s] && !ki(s, "air", 0))
+			ground = true;
 	for (new s = 0; s < g_nslots; s++)
 	{
 		if (!g_ent[s] || g_kind[s] != K_WAVE || !g_on[s])
 			continue;
 		new Float:waves = g_pf[s][WV_WAVES];
 		new Float:f = waves > 1.0 ? floatmin(float(g_wave - 1) / (waves - 1.0), 1.0) : 1.0;
-		g_aux[s] = floatround(g_pf[s][WV_MIN] + (g_pf[s][WV_MAX] - g_pf[s][WV_MIN]) * f);
+		/* (an air=1 spawner is for fliers: none of the walkers from it, while there are ground ones) */
+		g_aux[s] = (ground && ki(s, "air", 0)) ? 0 : floatround(g_pf[s][WV_MIN] + (g_pf[s][WV_MAX] - g_pf[s][WV_MIN]) * f);
 		g_pf[s][WV_NEXT] = g_now + random_float(0.0, 1.0);
 	}
 	wt_plan(); /* W1 */
@@ -14044,16 +14049,31 @@ stock wt_plan()
 		total = floatround(float(total) * 0.7);
 	total = max(total, 1);
 	set_pcvar_num(g_cWaveAlive, wt_alive_cap());
-	new nsp = 0;
+	/* (a spawner a map marks air=1 - ls_lab's two over the atrium's skylight - is for fliers: the walkers' share goes to
+	   the ground ones. Shared out over all of them, a quarter of every ls_lab wave dropped from the skylight into the
+	   middle of the base, the stand often overrun on wave 2-4 with the defenders still at the gates) */
+	new nsp = 0, ground = 0;
 	for (new s = 0; s < g_nslots; s++)
 		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s])
+		{
 			nsp++;
+			if (!ki(s, "air", 0))
+				ground++;
+		}
+	new bool:skipAir = ground > 0 && ground < nsp;
+	if (skipAir)
+		nsp = ground;
 	g_wtPlanned = 0;
 	new i = 0;
 	for (new s = 0; s < g_nslots; s++)
 	{
 		if (!g_ent[s] || g_kind[s] != K_WAVE || !g_on[s])
 			continue;
+		if (skipAir && ki(s, "air", 0))
+		{
+			g_aux[s] = 0;
+			continue;
+		}
 		new each = total / max(nsp, 1) + (i < total % max(nsp, 1) ? 1 : 0);
 		if (!g_wtBossDone && i == 0)
 			each++;
