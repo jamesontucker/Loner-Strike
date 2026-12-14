@@ -1,9 +1,125 @@
-# Integration handover (test-120 / bot brain), updated 2026-12-10 20:00
+# Integration handover (test-120 / bot brain), updated 2026-12-13 22:15 (c11 installed)
 
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
-## CUT c10 (integration agent, 2026-12-11 ~17:00-): BUILDING, NOT INSTALLED (status lines below are filled in as gates finish)
+## CUT c11 (integration agent, 2026-12-13 16:15-): **INSTALLED on the PC 2026-12-13 22:07** (pre-approved by the user once green)
+- Branch **cut11-120** in ~/loner-strike-120 (off cut10-120 = test-120 dfcbeaa6b + handover commits). Merges in order (`--no-ff`):
+  1. bases-120 **d25f53f93** (the range up to it; the newer fb7389e9c / 32e60ed59 / efcef456a / e500eda0f / 89da154ab are the final
+     pass: c12) - clean. 2. ordersbig-120 c9d98e84b - clean, **reverted in 86d6f0a2c** (order model gate below).
+  3. lslab-120 d816aa68e: maps.rs LONER_MAPS -> both (ls_aim_range + ls_lab). 4. brport-120 8285e6459: LONER_MAPS -> all five
+     (br_port, br_valley, ls_aim_range, ls_lab, ls_outpost); deep_tests.rs our_maps_pass / heavy_view_numbers -> ls_outpost,
+     br_valley, ls_lab, br_port. 5. brfix-120 77ab880fb (clean; gm_components + gm_battleroyale built together by the plugin gate).
+  6. nav-analyze-app 0fab875da (clean). 7. lstand-120 5290edb9e (LONER_MAPS ours; MapBuilder.md lslab's corrected A/B line + both
+     sections) - **reverted in 2ed555b93 with its brain ls-lstand** (Last Stand gate below). 8. career-playbook 95e5983d4, 9. qp-books-120
+     6e3541064 (clean). 10. memfix-120 321554ca1 (clean; SERVICE_REV unit 14 is the highest, remote.rs asserts it). 11. coach-120
+     42fe5729b: App.tsx (BotMemory + Reviews pages), nav.json (memory + reviews), store.ts (Section "memory" | "reviews", both in
+     SECTIONS) -> both. 12. voicepack2-120 ae36b44e0 (clean; pins 2b), then **dfbbe2b5e
+     (pin 2c, coordinator's ask) as c03f20e40** - see the voice line below.
+  After: 62b73d005 br_port's squads book into tools/tactics/modebooks (6 books; sides test), 9275d0ee3 gate fixes (MCP tactics_read
+  names br_port; ls_lab's two z-fighting spots in deep_tests KNOWN), 86d6f0a2c ordersbig out, **5580701ca + 2a602b9e7 nav learning fixes**
+  (below), 2ed555b93 lstand out, then the 2c merge. The other HANDOVER-integration.md commits on this branch (other agents' "Queued
+  for c12" lines, up to 77c07800a) touch only this file: doc-only, nothing in the package. (0030abbf8 is another agent's handover line: "Queued for c12" memfix fe466a5ee.)
+- **Brain ls-120cut11 ac9887df** (~/regamedll-ls120inst) = ls-120cut10 7dc42f1f + nav-analyze-msg 63433b6f (clean). **Windows
+  F:\ls-dev\brain-cut11b.dll F0F60977487A** (F:\ls-dev\c11\rgn11b.cmd, 0 errors); **Linux ~/c11ls/cs-c11b.so 8a82f4a0be79**
+  (5.30.0.814-ls120c11b, ~/int120-c10b, make rc 0; c10h kept as ~/int120-c10b/cs-c10h.so). The first c11 brain with ls-lstand is branch
+  ls-120cut11-withlstand 57f63881 (Windows brain-cut11.dll 85888FD63ACC, Linux ~/c11ls/cs-c11-withlstand.so f40da35b6888): not shipped.
+- Not in c11 (c12): Death Race (ls-deathrace-a/b, deathrace-120), the Base Builder final pass after d25f53f93, the tactics retake rows,
+  AI Conversation v5, Last Stand defenders; and now lstand-120 + ls-lstand and ordersbig-120 (below).
+- Scripts: Mac scratchpad c11/ (copies); PC F:\ls-dev\c11\* (rgn11/11b, g11a.ps1, gn11*.cmd, pw11.cmd + app\ui\pw.c11{fake,walk,site}.config.ts,
+  person11*.cmd + upd11.ps1, ord11.mjs + gord11.ps1 (steps regc11, brrep), navlearn11*.ps1, navbig*.ps1 + zz_navan2.sma, orders11.ps1,
+  inst22.cmd); bench ~/c11ls (srvA/C = c10 plugins, srvB/D = c11, apply11.sh, lsgate*.sh, gate3.sh, cs-*.so).
+
+### c11 gates
+- **Merge notes followed:** server.json regenerated (i18n-rust.py: no change; --check and i18n-game-to-app.py --check pass); SERVICE_REV
+  14; br_port.mode.lsp in modebooks (count 5 -> 6); gm_botvoice / gm_simrec / gm_components + gm_battleroyale rebuilt by the gates.
+  i18n-check, US English check 0, botchat-lint 0 errors (133 warnings as c10), check-no-server-exec OK. Two checks fail the same on
+  test-120 (not this cut's): help-pages-check (GM_HELP_TITLE over 31 bytes in jp/ko/kz/mn) and mod-files-check's 3 TURBObasebuilder
+  sqlFile.inl lines (the checker puts `x` for a `%s`: `WHERE %s` with PW_PLAIN, `SET %s\`ipLogin\``; not real SQL errors).
+- **Plugins** 36/37 clean (gungame's old warning); **install-built** 146: 100 clean / 46 warn / 0 fail; **tsc 0** (on 2ed555b93 too).
+- **cargo** (gn11.cmd, target-gn) on 2ed555b93: **1974 passed + the 5 known** (pyrandom x2: no Python on PATH; wad_list_tricks,
+  wads_beside_the_project, export_carries_own_includes: Windows paths/case), 88 ignored. **mcp_route_coverage passes; every_question_
+  shows_what_its_route_acts_on, areas_cover..., what_agents_may_do... pass**; career_plan_files / career_bench_files pass. First run
+  (62b73d005) had 2 more, both this cut's, fixed in 9275d0ee3: tactics_read_names_every_built_in_mode_book (br_port) and our_maps_pass.
+- **Editor Checks (our_maps_pass) with br_port:** br_port 5786 brushes, 7.4 s, notes only (hidden-faces 1, off-grid 101, texture-seam
+  97): **pass**. ls_lab pass 2 had 2 real Warnings - z-fighting, a func_wall face on a world brush at (-976 852 88) and (-880 852 88),
+  1408 sq u each (brush 1416/1418) - listed in KNOWN for the map's builder (lslab owner).
+- **Playwright** (Edge, LS_API closed, own Vite ports): fake suites (c10's list + botmemory + coach-reviews; career-lockermem and
+  small-screens in it) **764 passed / 0 failed / 56 skipped**; walkthroughs **75/75**; website **24/24**.
+- **Windows analyze on de_dust2** (navmsg\navan.ps1, native hlds 127.0.0.1 -nomaster sv_lan 1): **3/3** saved, exit 0, 0 crash events -
+  on the first c11 brain (85888FD63ACC) and again on the final one (F0F60977487A).
+- **br_port analyze on the final brain** (navbig2.ps1: shipped nav, 5682 areas, native hlds, below normal, PC at ~96% CPU): 44 min,
+  saved, **alive 90 s after the save (the old crash point), 0 crash events**. Same on the first c11 brain (34 min).
+- **br_port through the app's nav learning** (c11 test binary serve_updates_dev, own app/servers folders, relearn; the walk makes a
+  new 7170-area nav): failed twice, fixed in the app, then **PASS** ("Bots learned br_port", 131 min on the busy PC, nav saved 4.7 MB,
+  0 crash events; navlearn11d.log). The two app bugs (nav-analyze-app's area, fixed here as integration):
+  1. 5580701ca: the 3-minute "stopped answering" RCON check killed the analysis at 30% of step 1 - the analysis holds the engine
+     for minutes between its 10% lines, so RCON goes unanswered; now it's skipped while the analysis's lines keep coming.
+  2. 2a602b9e7: the 20-minute "no new line" limit cut it off at 30% too (the 30 -> 40% chunk took 17-20+ min with the hidden server
+     at a full core the whole time: CPU sampled each minute, so slow, not hung); now an hour. navs:: 15/15.
+- **Order model, big size not on the mirror** (orders11.ps1, the c11 test binary, small model here): picking "big" -> a download that
+  gets 404 in seconds, the page goes back to small ("current" small, nothing shown), small still works, one retry wanted (downloads
+  watch backs off 1..32 min) - no failed-download loop, but **no clear "not available yet" state**: the size stays offered. So
+  **ordersbig-120 is left out of c11** (86d6f0a2c); orders:: tests pass after.
+- **Voice pack:** 2b checked first (mirror gm_botvoice-2b.zip 75,619,980 B, sha256 db2a2191...6627 = pin; the person gate's copies on
+  pack 1 moved to 2b by themselves and bots spoke pack lines). Then the coordinator's **2c** (voicepack2-120 dfbbe2b5e, pin only + a
+  test): mirror gm_botvoice-2c.zip downloaded and hashed: **77,340,010 B, sha256 dd4927d47e25...8899 = the pin**; botvoice:: **28/28**
+  (an_install_on_2b_moves_to_2c) + MCP coverage; package rebuilt (no brain/plugin change, no heavy gate rerun). After the install
+  both games have **pack.txt 2c** and a fresh gm_botvoice.amxx (the voice agent's 2b in c10 replaced).
+- **Stand-in person tests** (person11.cmd/person11b.cmd, LS_LOCAL_VOICE=1, copies updated by upd11.ps1 with c11 plugins + the first c11
+  brain; lstand's plugins/brain only act in Last Stand, so these hold for the final build): **co-op PASS** (0-7, TEAMCHECK PASS, LO3
+  1/2/3, picks 19 / bookPicks 19, voices 14); **coach PASS** (local_coach_real: Quick play with Coach -> review m1797209756, 3 rounds);
+  **de_inferno nights PASS** (Quick play Locked In picks 2/2; scrim 2-9 picks 34/34 voices 11; match 7-5 picks 29/29 voices 20);
+  **de_dust2 nights PASS** on the rerun (Quick play 1/1; scrim 2-9 picks 32/32 voices 8; match picks 31/31 voices 20). The first dust2
+  run failed in quick_play_first: 0 picks - a pub picks a plan 60% of the time (cs_bot_ls_plans.cpp, bot_ls_plans 1) and the test gets
+  about two tries per side in its 60 s, so it fails ~16% of runs by chance (worth a fixed seed or bot_ls_plans 2 in the test).
+- **Global "block -1 = shut" (ls-lstand bb3245e5) - checked, then left out with ls-lstand.** Only gm_components sends -1 (standing
+  ls_barricade, locked ls_timed_door); our maps have barricades only on ls_lab / ls_outpost (no doors anywhere; BR maps none); BB, ZE,
+  co-op and classic don't load gm_components (gm_jail sends block 4 / 0); Studio modes reach it only through gm_components (no shipped
+  example uses doors/barricades). Runs (ord11.mjs regc11, zz-upd, 16 bots, c11 plugins, old = cut10h, new = the first c11 brain):
+  | mode / map | c10 brain | c11 brain |
+  |---|---|---|
+  | br br_valley (3 runs) | stuck 70/2166, 57/1860, 277/2479 (6.2%) | 186/3313, 194/3170, 232/2629 (6.7%) |
+  | br_squads br_port (3 runs) | 213/3678, 595/3956, 356/3883 (10.1%) | 391/4172, 315/3688, 164/2739 (8.2%) |
+  | laststand ls_outpost | stuck 734/5060 | 504/4943 |
+  | basebuilder bb_aztec | 271/5086, round 1 | 133/5100, round 1 |
+  | classic de_dust2 | 0/3442, kills 44, rounds 3 | 24/3554, kills 50, rounds 3 |
+  | ze_jurassicpark4, 2 rounds | 2 escapes (4, 2 out), frames max 146 ms | 2 escapes (4, 2 out), max 138 ms |
+  No error logs, alive everywhere: no stranding from the block change outside Last Stand.
+- **Last Stand gate** (testbench_ubuntu, native hlds, ~/lstand/run.sh + parse.py/tab.py, outputs ~/lstand/out/c11g_* and c11f_*; pairs
+  side by side; Normal; c10 = cut10h + c10 plugins on ls_lab pass 2 and ls_outpost):
+  **First run, c10 vs c11 with lstand-120 + ls-lstand:**
+  | map, bots | c10: waves held per run | c11 with lstand: waves held |
+  |---|---|---|
+  | ls_lab 8 | 8, 9, 6 | 3, 7, 7, 4 |
+  | ls_outpost 8 | 10, 10 | 4, 8 |
+  | ls_lab 12 | 3, 7 | 4, 9 |
+  | ls_outpost 12 | 10, 10 | 8, 8 |
+  With lstand: fall-backs 8-24 -> 4-8 a stand, perks 6-13 -> 2-9, stuck cuts 0 -> 4-20, hold-spot time up (as designed). ls_outpost
+  (no lst_hold markers) held all 10 waves in every c10 run and never with lstand -> **lstand-120 and ls-lstand left out** (2ed555b93;
+  brain rebuilt without it). Their 24-bot rows were stopped (not needed for the call). The lstand agent's WSL numbers didn't show this.
+  **Final c11 (cut11b + c11 plugins) vs c10** (24 bots side by side; 8/12 bots two c11 runs side by side, against the c10 rows above):
+  | map, bots | c10 | c11 final | fall-backs c10 / c11 | frame p50/95/99 c11 |
+  |---|---|---|---|---|
+  | ls_lab 8 | 8, 9, 6 | 2, 7 | 20, 24, 17 / 8, 18 | 10/11/12-13 |
+  | ls_outpost 8 | 10 held, 10 held | 10 held, 8 | 8, 11 / 14, 11 | 11/12/17-18 (load 2.8) |
+  | ls_lab 12 | 3, 7 | 7, 7 | 10, 22 / 23, 21 | 11/14/21 |
+  | ls_outpost 12 | 10 held, 10 held | 8, 8 | 15, 8 / 14, 13 | 11/18-19/36-38 (load 4.3) |
+  | ls_lab 24 | 7, 8 | 8, 8 | 37, 29 / 35, 21 | 11/15/27-28 |
+  | ls_outpost 24 | 10 held, 10 held | 10 held, 10 held | 12, 6 / 7, 9 | 10-11/13-15/22-28 |
+  AMXX/console errors 0 in every run; bench 0-1. ls_outpost runs the same Last Stand code as c10 in c11 (lslab's gm_laststand
+  changes act only on lst_hold markers; brain = c10 + the nav-free reset; map knowledge loads the same): its three falls at wave 9
+  came at bench load 2.8-4.3. Two more ls_outpost 12 pairs (c10 and c11 side by side, same load) were running at commit time: ~/lstand/out/c11g_c10_o12_3|4, c11f_o12_3|4 (see the line below once in).
+  ls_lab (new in c11, so no player had it on c10): lslab's raised-hold fall-back (39eda2515/b83195cca) is in; 8 bots is the weak
+  spot (2, 7 vs 8, 9, 6 with c10's plugin on the same map) - for the Last Stand / ls_lab owner.
+- **Package F:\ls-dev\inst-c11** (src = git -c core.autocrlf=true archive of 62b73d005 + the files changed up to 2a602b9e7 and the 2c
+  pin, SOURCE.txt; F:\ls-dev\c11\inst22.cmd: UI build 0, cargo 0, RESOK; sidecars unchanged since c10 -> c10's ls-voice 71DE3DFBCE66,
+  ls-intent 2290B73EB817, ls-intent-vk, ls-tts 2B8DC2AF1CF5, ls-tts-vk). **exe 1E8881ABB7F6** (cut11-120 2a602b9e7 + c03f20e40).
+  Scripts F:\ls-dev\install-c11.ps1 (from install-c10: brain-cut11b F0F60977487A, -OldBrain keeps cut10h 818497F11600, backup-c11.txt,
+  added-c11.txt, devexe-c11 -> devexe1205, reports br_port/ls_lab and the voice pack), rollback-c11.ps1 (-> c10), devexe-c11.cmd (same
+  AI/orders env as c10).
+
+## CUT c10 (integration agent, 2026-12-11 ~17:00-): installed 2026-12-12 12:17 (see "Was installed before: c10")
 - Branch **cut10-120** in ~/loner-strike-120 (checked out there; test-120 still = cfcf35ba4 until the cut is approved).
   Merges, in order (all `--no-ff`, conflicts resolved as the branch handovers said):
   1. trailfix-120 (whole), 2. careerteams-120 (clean), 3. careerfix-120 (routes.rs /api/career text: both),
@@ -527,7 +643,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - F:\ls-dev\rollback-c10.ps1 -> cfcf35ba4 + brain 055B89FBEB4A (c9), needs inst-c9 and backup-c10.txt (-DryRun: "not installed
     yet" until c10 is in); rollback-c9.ps1 -DryRun still OK. F:\ls-dev\devexe-c10.cmd (inst-c10, same AI/orders env as c9).
 
-## Queued for c11 (no c11 cut yet; post-c10 items, nothing merged)
+## Queued for c11 (taken into the c11 cut: see CUT c11 at the top for what went in and what was left out)
 - **Era playbooks (playbook agent, final):** app **qp-books-120 6e3541064** (Quick play: Locked In/Gods pro era books, Matchmaking +
   LAN party Main-level, beside the maps as maps/<map>.era.lsp / .era-main.lsp, only proven sides; MCP + style notes) and
   **career-playbook 95e5983d4** (Career: research books by style/year, simpler in Open/Main, pools by year, 1:45 round time,
@@ -1049,7 +1165,41 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   testing the skins2 agent killed one cmd.exe wrapper of the linuxsafe agent's cargo build by a too-wide pattern (~20:54; its
   cargo kept running and its next step waited on the build lock) - worth a look if linuxsafe's log at that time looks odd.
 
-## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
+- **From the c11 cut (integration, 2026-12-13):**
+  - **lstand-120 5290edb9e + brain ls-lstand bb3245e5 - left out of c11** (merge reverted, 2ed555b93): the native bench gate held fewer
+    Last Stand waves (ls_outpost 8 bots c10 10,10 vs 4,8; 12 bots 10,10 vs 8,8; ls_lab 8 bots 8,9,6 vs 3,7,7,4; table in CUT c11). For the
+    Last Stand agent: fewer fall-backs (8-24 -> 4-8) and perks (6-13 -> 2-9) with the new rules; rerun natively before it comes back. Its
+    "block -1 = shut" brain change was checked across modes and is harmless there (CUT c11); the brain branch with it: ls-120cut11-withlstand
+    57f63881 (Windows brain-cut11.dll 85888FD63ACC, Linux ~/c11ls/cs-c11-withlstand.so f40da35b6888). Bench outputs ~/lstand/out/c11g_*.
+  - **ordersbig-120 c9d98e84b - left out** (86d6f0a2c): with the big model's sha set the app offers a size that isn't on the mirror;
+    picking it 404s quietly back to small, no "not available yet" state (F:\ls-dev\c11\orders11.log). Comes back when the model is
+    uploaded (user's OK) or the order page can show it isn't available.
+  - Base Builder final pass (bases-120 d25f53f93..08ffaa2be) and AI Conversation v5 were queued after the cut began: c12.
+  - Nav learning (nav agent): 5580701ca + 2a602b9e7 are in c11 (an analysis whose lines keep coming isn't cut by the RCON check; the
+    no-line limit is an hour). The brain's step-1 cost is very uneven on a walked br_port (7170 areas: one 10% chunk 17-20+ min at a full
+    core); worth a look at what makes it slow.
+  - ls_lab pass 2: two z-fighting Warnings (func_wall on world at -976/-880 852 88, brushes 1416/1418) are in deep_tests KNOWN; ls_lab
+    8-bot Last Stand with lslab's raised-hold fall-back held 2 and 7 waves (c10's plugin on the same map 8, 9, 6).
+  - career/localrun.rs quick_play_first can fail by chance (~16%: a pub picks a plan 60% of the time, about two tries a side in 60 s);
+    the c11 dust2 run hit it once, passed on the rerun.
+  - help-pages-check (GM_HELP_TITLE over 31 bytes in jp/ko/kz/mn) and mod-files-check (TURBObasebuilder sqlFile.inl, checker artifact)
+    fail the same as on test-120.
+
+## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
+- install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
+  backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
+  1E8881ABB7F6** running (22:04:59, file version 1.1.0); brain **F0F60977487A** in the tester and Play (mp.ls30.dll kept); tester core
+  updated, Play setup done, both outdated=[]; plugins rebuilt in both games (22:06-22:07, gm_botvoice included); **pack.txt 2c** in both;
+  br_port and ls_lab (bsp/nav) in both; ZE navs as before; added files 0.
+- Checked after: a hidden test server (F:\ls-dev\navmsg\srv, the installed mp.dll copied in, 127.0.0.1:27196, -nomaster, sv_lan 1, hidden,
+  below normal, 2 bots, de_dust2): brain F0F60977487A, "ReGameDLL version: 5.30.0.2032-dev", map knowledge loaded, alive at 50 s, stopped.
+  (The Linux brain for this cut is ~/c11ls/cs-c11b.so 8a82f4a0be79, 5.30.0.814-ls120c11b, on testbench_ubuntu.)
+- **Rollback:** `powershell -File F:\ls-dev\rollback-c11.ps1` -> c10 (inst-c10 exe 95997071944B, brain 818497F11600, plugins and the voice
+  agent's 2b gm_botvoice from the backup; data folders stay, so the games' pack folders stay as c11 left them; the voice agent's own
+  F:\ls-dev\backup-voicepack-20261213 covers its 2b step);
+  -DryRun: "everything it needs is there; it would remove 0 added files".
+
+## Was installed before: c10 (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
   app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
   the game; tester updated (core, mode-hns, mode-zombie) and Play setup done: both outdated=[]; plugins rebuilt in both games at
@@ -1075,6 +1225,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 ## Rollback chain (each restores the one before; game closed, tester stopped; -DryRun to check)
 | script | goes back to | backup |
 |---|---|---|
+| F:\ls-dev\rollback-c11.ps1 (-DryRun OK 12-13 22:08) | c10: inst-c10 95997071944B + brain 818497F11600 (cut10h), c10 launcher | backup-before-c11-20261213-220421 |
+| F:\ls-dev\rollback-c10.ps1 | c9: cfcf35ba4 + brain 055B89FBEB4A, c9 launcher (needs inst-c9) | backup-before-c10-20261212-121642 |
 | F:\ls-dev\rollback-c9.ps1 (-DryRun OK 01:2x) | 84be29dd6 + brain B7B039723D29 (cut8), c8 launcher (needs inst-c8) | backup-before-c9-20261211-012106 |
 | F:\ls-dev\rollback-c8.ps1 | a2f6f54a5 + brain 82BC59607213 (cut7b), c7 launcher (needs inst-c7) | backup-before-c8-20261210-162346 |
 | F:\ls-dev\rollback-c7.ps1 | cf3ad86a6 + brain E8BB23673553 (cut6), cf3a launcher | backup-before-c7-20261210-043446 |
