@@ -28,9 +28,9 @@ book ct gun name=compLexity mid push (mill)
 book ct gun name=compLexity standard 2-1-2 (mill)
 book ct gun name=Community: B banana AWP, link held
 book ct gun name=Era-style: eco stack A
-book ct gun name=Demo 4-0-1
-book ct gun name=Demo 4-0-1
 book ct gun name=Demo 3-0-2
+book ct gun name=compLexity standard 2-1-2 (mill)
+book ct gun name=Demo 4-0-1
 plan t when=pistol src=CSS id=tusc-t1 era=2005-2012 conf=inferred ref=mill-reuse name=CSS pistol A at 0:40 (mill)
 group 2 for=bomb name=Kitty pair
 stop 300 2300 192
@@ -371,20 +371,20 @@ stop -850 1700 66
 stop -900 750 80
 stop -850 250 143 do=hold until=55 on=contact
 post -850 250 143
-plan ct often=often src=CSS id=tusc-ct1 era=2005-2012 conf=inferred ref=mill-reuse name=CSS default (mill)
+plan ct often=rarely src=CSS id=tusc-ct1 era=2005-2012 conf=inferred ref=mill-reuse name=CSS default (mill)
 group 2 name=A ramp M4s
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact throw=flash
+stop 820 -430 192 do=hold on=contact throw=flash
 post 576 -420 192
 group 1 for=rotator need=1 name=A-side mid
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold on=contact
+stop -120 -540 192 do=hold on=contact
 post 150 -450 192
 group 1 name=B-side mid: the link
 stop -113 -1689 240
@@ -401,14 +401,14 @@ stop -1300 -1050 241
 stop -1784 -492 240
 stop -1800 -150 239 do=hold on=contact
 post -1784 -492 240
-plan ct src=CSS id=tusc-ct2 era=2005-2012 conf=inferred ref=mill-reuse name=CSS setup C: sewer man (mill)
+plan ct src=CSS id=tusc-ct2 era=2005-2012 conf=inferred ref=mill-reuse often=rarely name=CSS setup C: sewer man (mill)
 group 2 name=A ramp
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact throw=flash
+stop 820 -430 192 do=hold on=contact throw=flash
 post 576 -420 192
 group 1 name=Sewers
 stop -113 -1689 240
@@ -422,7 +422,7 @@ group 1 for=rotator need=1 name=Mid
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold on=contact
+stop -120 -540 192 do=hold on=contact
 group 1 for=anchor gun=awp name=B AWP
 stop -113 -1689 240
 stop 0 -1150 216
@@ -444,7 +444,7 @@ group 1 for=rotator need=1 name=Mid
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold on=contact throw=he
+stop -120 -540 192 do=hold on=contact throw=he
 post 576 -420 192
 group 2 name=Aggressive B link
 stop -113 -1689 240
@@ -473,14 +473,14 @@ group 1 for=rotator need=1 name=Mid
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold on=contact throw=he
+stop -120 -540 192 do=hold on=contact throw=he
 group 1 for=awp name=AWP on the kitty exit
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact
+stop 820 -430 192 do=hold on=contact
 post 576 -420 192
 group 1 name=Push the sewers
 stop -113 -1689 240
@@ -506,7 +506,7 @@ stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact
+stop 820 -430 192 do=hold on=contact
 post 576 -420 192
 group 3 name=Press mid
 stop -113 -1689 240
@@ -514,7 +514,7 @@ stop 0 -1150 216
 stop -100 -600 192
 stop 100 -200 192 throw=flash
 stop 100 300 136 do=hold until=30 on=contact
-stop 100 -200 192 do=hold on=contact
+stop -120 -540 192 do=hold on=contact
 post 150 -450 192
 plan ct often=often src=compLexity id=tusc-ct6 era=2005-2012 conf=inferred ref=mill-reuse name=compLexity standard 2-1-2 (mill)
 group 2 for=anchor name=B: site and banana
@@ -529,7 +529,7 @@ group 1 for=rotator need=1 name=Mid
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold on=contact
+stop -120 -540 192 do=hold on=contact
 post 150 -450 192
 group 2 for=awp name=A: kitty exit, box by mid
 stop -113 -1689 240
@@ -537,7 +537,7 @@ stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact throw=flash
+stop 820 -430 192 do=hold on=contact throw=flash
 post 576 -420 192
 plan ct src=community era=2005-2012 conf=common id=tusc-community ref=M:625 name=Community: B banana AWP, link held
 group 1 for=awp gun=awp need=1 name=B AWP on the banana
@@ -559,7 +559,7 @@ group 1 name=Mid
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold on=contact
+stop -120 -540 192 do=hold on=contact
 post 150 -450 192
 group 2 name=A
 stop -113 -1689 240
@@ -567,7 +567,7 @@ stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact throw=flash
+stop 820 -430 192 do=hold on=contact throw=flash
 post 576 -420 192
 plan ct when=broke buy=save src=era-style era=all conf=inferred id=tusc-era-cteco often=rarely name=Era-style: eco stack A
 group 3 gun=save name=A, HEs
@@ -576,13 +576,13 @@ stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact throw=he
+stop 820 -430 192 do=hold on=contact throw=he
 post 576 -420 192
 group 1 gun=save name=Mid
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold on=contact
+stop -120 -540 192 do=hold on=contact
 group 1 gun=save name=B
 stop -113 -1689 240
 stop 0 -1150 216
@@ -729,7 +729,7 @@ stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact throw=flash
+stop 820 -430 192 do=hold on=contact throw=flash
 post 1050 -250 192
 group 1 name=A site
 stop -113 -1689 240
@@ -742,7 +742,7 @@ group 1 name=Mid top: smoke the slope
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold throw=smoke
+stop -120 -540 192 do=hold throw=smoke
 post 100 -200 192
 group 1 for=rotator name=Junction
 stop -113 -1689 240
@@ -763,7 +763,7 @@ stop 0 -1150 216
 stop -100 -600 192
 stop 300 -650 192
 stop 576 -420 192
-stop 1050 -250 192 do=hold on=contact throw=flash
+stop 820 -430 192 do=hold on=contact throw=flash
 post 1050 -250 192
 group 1 name=A site
 stop -113 -1689 240
@@ -776,7 +776,7 @@ group 1 name=Mid top: smoke the slope
 stop -113 -1689 240
 stop 0 -1150 216
 stop -100 -600 192
-stop 100 -200 192 do=hold throw=smoke
+stop -120 -540 192 do=hold throw=smoke
 post 100 -200 192
 group 1 for=anchor name=B site
 stop -113 -1689 240

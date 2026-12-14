@@ -13,6 +13,7 @@ book t gun name=CSS B rush, one to the plank
 book t gun name=CSS upper A rush
 book t gun name=Era-style: eco flash rush B
 book t last name=Era-style: fake B, take A
+book t gun name=Era-style: default, A at 0:45
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
 book ct won name=Era-style: anti-eco nade stack
@@ -20,7 +21,7 @@ book ct gun name=CSS upper A, lower A, mid, 2 B
 book ct gun name=CONTRA-C: A low and high, B AWP choke
 book ct gun name=Era-style: 3-1-1 A heavy
 book ct gun name=Era-style: eco stack B
-plan t often=often id=contra-plan src=CSS era=2005-2007 conf=well ref=CSS-contra name=CSS 2-1-2 spread, bomb left mid
+plan t often=rarely id=contra-plan src=CSS era=2005-2007 conf=well ref=CSS-contra name=CSS 2-1-2 spread, bomb left mid
 finish name=Era-style: default, A at 0:45
 finish name=Era-style: B split west and south
 group 2 name=B
@@ -131,7 +132,7 @@ stop -250 -600 -230
 stop -250 -250 -220 do=hold until=35
 stop -150 250 -214
 post -150 250 -214
-plan t deadline=80 id=contra-era-default src=era-style era=2005-2007 conf=inferred name=Era-style: default, A at 0:45
+plan t deadline=80 id=contra-era-default src=era-style era=2005-2007 conf=inferred often=often name=Era-style: default, A at 0:45
 group 2 for=bomb name=Diagonal
 stop -700 -1900 -400
 stop 100 -1500 -244
@@ -175,7 +176,7 @@ stop -1850 -300 -292
 stop -1300 -550 -364
 stop -1450 350 -292 do=hold until=60
 post -1450 350 -292
-plan t deadline=85 limit=1 id=contra-era-fakeb src=era-style era=2005-2007 conf=inferred name=Era-style: fake B, take A
+plan t deadline=85 limit=1 id=contra-era-fakeb src=era-style era=2005-2007 conf=inferred often=rarely name=Era-style: fake B, take A
 group 2 name=B fake
 stop -1300 -1900 -400
 stop -1850 -1500 -292
@@ -196,7 +197,7 @@ stop 1536 768 -256
 post 1536 768 -256
 post 1200 250 -244
 post 1225 600 -449
-plan t deadline=75 id=contra-era-bsplit src=era-style era=2005-2007 conf=inferred name=Era-style: B split west and south
+plan t deadline=75 id=contra-era-bsplit src=era-style era=2005-2007 conf=inferred often=often name=Era-style: B split west and south
 group 3 for=bomb name=West tunnel route
 stop -1300 -1900 -400
 stop -1850 -1500 -292
@@ -245,7 +246,7 @@ stop 500 600 -496
 stop 1225 600 -449 do=wait until=55 throw=flash
 stop 1536 768 -256
 post 1225 600 -449
-plan t when=broke buy=save id=contra-era-eco src=era-style era=2005-2007 conf=inferred name=Era-style: eco flash rush B
+plan t when=broke buy=save id=contra-era-eco src=era-style era=2005-2007 conf=inferred often=rarely name=Era-style: eco flash rush B
 group 5 name=B
 stop -1300 -1900 -400
 stop -1850 -1500 -292

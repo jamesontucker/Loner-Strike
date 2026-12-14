@@ -20,6 +20,7 @@ book ct gun name=CSS A setup
 book ct gun name=CSS B setup: two mid
 book ct gun name=CSS C setup: mid on the B side
 book ct gun name=Era-style: eco stack A
+book ct gun name=CSS A setup
 plan t when=pistol id=p4-russka-t-pistol src=CSS era=2005-2006 conf=well ref=CSS-russka name=CSS pistol 4-1 B
 group 4 for=bomb name=B ramp
 stop 1550 1450 -384
@@ -354,10 +355,10 @@ stop -100 -1300 -384
 stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
-stop 1000 -1150 -386 do=hold on=contact throw=flash
+stop 1200 -1250 -378 do=hold on=contact throw=flash
 post 1144 -1600 -360
 post 1325 -1600 -256
-plan ct id=p4-russka-ct-b src=CSS era=2005-2006 conf=well ref=CSS-russka name=CSS B setup: two mid
+plan ct id=p4-russka-ct-b src=CSS era=2005-2006 conf=well ref=CSS-russka often=rarely name=CSS B setup: two mid
 group 1 for=anchor need=1 name=A: valley
 stop -750 -1300 -384
 stop -1075 -1300 -224
@@ -377,10 +378,10 @@ stop -100 -1300 -384
 stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
-stop 1000 -1150 -386 do=hold on=contact throw=flash
+stop 1200 -1250 -378 do=hold on=contact throw=flash
 post 1144 -1600 -360
 post 1325 -1600 -256
-plan ct id=p4-russka-ct-c src=CSS era=2005-2006 conf=well ref=CSS-russka name=CSS C setup: mid on the B side
+plan ct id=p4-russka-ct-c src=CSS era=2005-2006 conf=well ref=CSS-russka often=rarely name=CSS C setup: mid on the B side
 group 2 name=A: valley
 stop -750 -1300 -384
 stop -1075 -1300 -224
@@ -393,7 +394,7 @@ stop -100 -1300 -384
 stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
-stop 1000 -1150 -386 do=hold on=contact throw=flash
+stop 1200 -1250 -378 do=hold on=contact throw=flash
 post 1144 -1600 -360
 post 1325 -1600 -256
 group 1 for=rotator need=1 name=Mid, B side: fast
@@ -423,7 +424,7 @@ stop -100 -1300 -384
 stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
-stop 1000 -1150 -386 do=hold on=contact throw=flash
+stop 1200 -1250 -378 do=hold on=contact throw=flash
 post 1144 -1600 -360
 plan ct id=russka-era-ctantieco src=era-style era=2005-2006 conf=inferred name=Era-style: anti-eco nade stack
 group 2 name=A, HEs
@@ -443,9 +444,9 @@ stop -100 -1300 -384
 stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
-stop 1000 -1150 -386 do=hold on=contact throw=he
+stop 1200 -1250 -378 do=hold on=contact throw=he
 post 1144 -1600 -360
-plan ct when=broke buy=save id=russka-era-cteco src=era-style era=2005-2006 conf=inferred name=Era-style: eco stack A
+plan ct when=broke buy=save id=russka-era-cteco src=era-style era=2005-2006 conf=inferred often=rarely name=Era-style: eco stack A
 group 3 gun=save name=A, HEs
 stop -750 -1300 -384
 stop -1075 -1300 -224

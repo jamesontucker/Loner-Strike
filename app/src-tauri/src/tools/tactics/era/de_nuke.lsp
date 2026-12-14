@@ -80,6 +80,8 @@ book ct pistol name=zEx pistol: ramp stack, retake upper
 book ct gun name=GG rafters AWP watches outside
 book ct gun name=Demo 2-2-1
 book ct gun name=Demo 3-1-1
+book ct gun name=JMC 1-1-3 ramp stack
+book ct gun name=Era-style: site centres
 plan t when=pistol often=often src=NoA era=2007 conf=well id=nuke-t1 name=NoA pistol upper
 group 1 job=flank name=Hut flash then heaven
 stop -2600 -900 -414
@@ -876,7 +878,7 @@ plan ct when=pistol often=often src=NoA era=2007 conf=well id=nuke-ct-pistol nam
 group 3 name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 name=Heaven
 stop 3200 -500 -352
@@ -886,7 +888,7 @@ group 1 name=Outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 plan ct when=pistol src=CSS era=all conf=well id=nuke-ct-csspistol name=CSS pistol
 group 2 name=A corners
@@ -907,12 +909,12 @@ post 850 -850 -416
 group 1 name=Ramp room
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 name=Outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 plan ct when=broke buy=save src=NoA era=2007 conf=well id=nuke-ct-eco often=rarely name=NoA eco 3 upper 2 radio
 group 3 name=Upper
@@ -929,7 +931,7 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417
 stop 150 -300 -416 do=hold until=30 on=contact
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 plan ct when=broke buy=save src=NoA era=2007 conf=well id=nuke-ct-ramp often=rarely name=NoA ramp stack
 group 4 name=Ramp boxes
@@ -959,13 +961,13 @@ post 850 -850 -416
 group 2 name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=flash,he
+stop 850 80 -416 do=hold on=contact throw=flash,he
 post 525 -250 -641
 plan ct src=NoA era=2007 conf=well id=nuke-ct-122 often=rarely name=NoA 1-2-2
 group 1 name=Podezd
 stop 3200 -500 -352
 stop 1700 -1500 -416
-stop 1100 -1650 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Heaven
 stop 3200 -500 -352
@@ -981,18 +983,21 @@ post 380 -1350 -416
 group 2 name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
-plan ct src=NoA era=2007 conf=well id=nuke-ct-212 name=NoA 2-1-2
+plan ct src=NoA era=2007 conf=well id=nuke-ct-212 often=rarely name=NoA 2-1-2
 group 1 name=Red box
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Outside cover
 stop 3200 -500 -352
-stop 1700 -1500 -416 do=hold on=contact
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact
 post 1700 -1500 -416
 group 1 for=anchor name=Heaven
 stop 3200 -500 -352
@@ -1003,13 +1008,13 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417
 stop 150 -300 -416 do=hold until=25 on=contact
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 plan ct src=NoA era=2007 conf=well id=nuke-ct-131 often=often name=NoA 1-3-1
 group 1 name=Podezd
 stop 3200 -500 -352
 stop 1700 -1500 -416
-stop 1100 -1650 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Upper by hut
 stop 3200 -500 -352
@@ -1040,7 +1045,7 @@ plan ct src=CSS era=all conf=well id=nuke-ct-cssgun name=CSS 2-2-1 floater
 group 2 name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 for=anchor name=Upper
 stop 3200 -500 -352
@@ -1053,7 +1058,7 @@ post 850 -850 -416
 group 1 name=Outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Floater
 stop 3200 -500 -352
@@ -1064,7 +1069,7 @@ stop 600 -1150 -416
 stop 850 -850 -416 do=hold until=50
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 plan ct when=pistol src=Pentagram era=2006 conf=well id=p4-nuke-pgsct1 name=Pentagram pistol 3-1-1
 group 3 name=Upper crossfire
@@ -1080,7 +1085,7 @@ post 680 -775 -416
 group 1 name=NEO: ramp exit
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=flash,he
+stop 850 80 -416 do=hold on=contact throw=flash,he
 post 525 -250 -641
 group 1 name=TaZ: heaven
 stop 3200 -500 -352
@@ -1116,11 +1121,11 @@ stop 750 -1600 -416
 stop 600 -1150 -416
 stop 680 -775 -416 do=hold on=contact
 post 680 -775 -416
-plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct3 name=Pentagram default 3-1-1
+plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct3 often=rarely name=Pentagram default 3-1-1
 group 1 name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 name=Heaven
 stop 3200 -500 -352
@@ -1137,9 +1142,12 @@ post 600 -1150 -416
 post 850 -850 -416
 group 1 name=Passive outside
 stop 3200 -500 -352
-stop 1700 -1500 -416 do=hold on=contact
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
-plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct4 often=rarely name=Pentagram partly aggressive
+plan ct src=Pentagram era=2006 conf=well id=p4-nuke-pgsct4 often=normal name=Pentagram partly aggressive
 group 1 name=TaZ: rails into the hut
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold until=25 on=contact
@@ -1160,29 +1168,32 @@ group 1 gun=awp name=LUq: AWP outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
 group 1 name=Outside
 stop 3200 -500 -352
-stop 1700 -1500 -416 do=hold on=contact
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Passive ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 plan ct src=GotFrag-CAL era=2004-2005 conf=well id=p4-nuke-calct ref=GF-6118 name=CAL 1-5 positions
 group 1 name=#1: ramp room
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 350 250 -417
 group 1 name=#2: ramp, flexible
 stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417
 stop 150 -300 -416 do=hold until=30 on=contact
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 1100 -50 -416
 group 1 name=#3: rafters
 stop 3200 -500 -352
@@ -1198,13 +1209,13 @@ post 380 -1350 -416
 group 1 for=awp gun=awp name=#5: AWP outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
-stop 1100 -1650 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
-plan ct src=WEW era=2008 conf=well id=p4-nuke-wew ref=GF-PFP-42058 often=often name=WEW upper hold
+plan ct src=WEW era=2008 conf=well id=p4-nuke-wew ref=GF-PFP-42058 often=normal name=WEW upper hold
 group 1 for=awp gun=awp name=boms: AWP outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
-stop 1100 -1650 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
 group 1 name=loh: rafters
 stop 3200 -500 -352
@@ -1221,7 +1232,7 @@ post 850 -850 -416
 group 1 name=org: ramp, first rotator
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=he
+stop 850 80 -416 do=hold on=contact throw=he
 post 1060 -950 -88
 group 1 name=PaTyoJoN: ramp, radio
 stop 3200 -500 -352
@@ -1229,7 +1240,7 @@ stop 1100 -50 -416
 stop 350 250 -417
 stop 150 -300 -416 do=hold on=contact throw=flash
 post 150 -300 -416
-plan ct often=rarely src=AGaming era=2008 conf=well id=p4-nuke-again ref=GF-PFP-42811 name=AGaming four-man lobby push
+plan ct often=normal src=AGaming era=2008 conf=well id=p4-nuke-again ref=GF-PFP-42811 name=AGaming four-man lobby push
 group 1 name=starix: rafters
 stop 3200 -500 -352
 stop 1060 -950 -88 do=hold on=contact throw=flash,smoke
@@ -1594,12 +1605,12 @@ stop 450 -650 -768
 stop 1225 -980 -752
 post 1225 -980 -752
 plan ct src=JMC era=2006 conf=well id=p5-nuke-jmcct ref=GF-33550 often=often name=JMC 1-1-3 ramp stack
-if contact at=680,-775,-416 name=Ramp trio flanks through the lobby
+if contact at=600,-1150,-416 name=Ramp trio flanks through the lobby
 group 1 name=hostile: outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 for=anchor name=Des1re: rafters
 stop 3200 -500 -352
@@ -1608,11 +1619,11 @@ post 1060 -950 -88
 group 3 name=exodus hanes Ph33r: ramp-room boxes
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 plan ct often=never src=JMC era=2006 conf=well id=p5-nuke-flank ref=GF-33550 name=Ramp trio flanks through the lobby
 group 1 name=Outside holds
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
 group 1 name=Rafters
 stop 1060 -950 -88 do=hold on=contact throw=flash
@@ -1629,7 +1640,8 @@ plan ct src=SK era=2005 conf=common id=p5-nuke-tbagg ref=GF-37928 name=Webster a
 if contact at=240,-950,-408 name=Ramp trio flanks through the lobby
 group 1 for=anchor name=#1 floor: smoke hut corner, hut boxes
 stop 3200 -500 -352
-stop 1060 -950 -88 throw=smoke
+stop 750 -1600 -416
+stop 600 -1150 -416 throw=smoke
 stop 850 -850 -416
 stop 680 -775 -416 do=hold on=contact throw=flash,flash
 post 600 -1150 -416
@@ -1660,11 +1672,12 @@ post 350 250 -417
 group 1 for=rotator name=f0rest: deagle, rotator
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=flash
+stop 850 80 -416 do=hold on=contact throw=flash
 post 380 -1350 -416
 group 2 name=Tentpole cArn: floor, nades primed
 stop 3200 -500 -352
-stop 1060 -950 -88 throw=smoke
+stop 750 -1600 -416
+stop 600 -1150 -416 throw=smoke
 stop 850 -850 -416
 stop 680 -775 -416 do=hold on=contact throw=flash
 post 600 -1150 -416
@@ -1684,7 +1697,7 @@ group 1 name=Outside bait, spam squeaky
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Heaven
 stop 3200 -500 -352
@@ -1693,7 +1706,7 @@ post 1060 -950 -88
 group 2 for=anchor name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 plan ct when=broke buy=save src=Bootman era=2005 conf=common id=p6-nuke-ecomid ref=GF-29671 often=rarely name=Eco middle squeeze
 group 3 gun=save name=Best spawns: ramp room to lobby, HEs
@@ -1966,7 +1979,8 @@ stop 680 -775 -416 do=hold on=contact
 post 600 -1150 -416
 group 1 name=exodus: flash the hut, drop
 stop 3200 -500 -352
-stop 1060 -950 -88 throw=flash
+stop 750 -1600 -416
+stop 600 -1150 -416 throw=flash
 stop 850 -850 -416
 stop 680 -775 -416 do=hold on=contact
 post 850 -850 -416
@@ -1977,7 +1991,7 @@ post 1060 -950 -88
 group 1 for=anchor need=1 name=hostile: alone on ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=flash
+stop 850 80 -416 do=hold on=contact throw=flash
 post 525 -250 -641
 plan ct when=broke buy=save src=Rival era=2004 conf=well id=p5-nuke-rivaleco ref=GF-5861 name=Rival eco deagle rush
 group 3 gun=save name=Via squeaky
@@ -1992,7 +2006,8 @@ stop -250 -950 -416 do=hold on=contact
 post -250 -950 -416
 group 1 gun=save name=Via the hut
 stop 3200 -500 -352
-stop 1060 -950 -88
+stop 750 -1600 -416
+stop 600 -1150 -416
 stop 850 -850 -416
 stop 680 -775 -416
 stop 240 -950 -408
@@ -2005,11 +2020,11 @@ stop 350 250 -417
 stop 150 -300 -416
 stop -120 -600 -416 do=hold on=contact
 post 150 -300 -416
-plan ct src=Rival era=2004 conf=well id=p5-nuke-rivalct ref=GF-5861 name=Rival 2 ramp 2 upper outside colt
+plan ct src=Rival era=2004 conf=well id=p5-nuke-rivalct ref=GF-5861 often=often name=Rival 2 ramp 2 upper outside colt
 group 2 for=anchor name=masternook hanes: ramp, flash the box
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=flash
+stop 850 80 -416 do=hold on=contact throw=flash
 post 525 -250 -641
 group 1 name=exodus: rafters, spot the shed
 stop 3200 -500 -352
@@ -2017,16 +2032,15 @@ stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
 group 1 name=medias: rafters, flash, drop to boxes
 stop 3200 -500 -352
-stop 1060 -950 -88 throw=flash
-stop 850 -850 -416
-stop 600 -1150 -416 do=hold on=contact
+stop 750 -1600 -416
+stop 600 -1150 -416 do=hold on=contact throw=flash
 post 600 -1150 -416
 group 1 name=ph33r: outside colt
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
 stop 750 -1600 -416 throw=flash
-stop 950 -1900 -416 do=hold on=contact throw=he
+stop 720 -1450 -416 do=hold on=contact throw=he
 post 1100 -1650 -416
 plan ct src=3D era=2005 conf=well id=p5-nuke-3dct ref=GF-29834 name=3D ramp anchor, floating outside
 group 2 for=anchor name=Volcano Rambo: ramp
@@ -2034,13 +2048,13 @@ stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417
 stop 150 -300 -416 do=hold until=20 on=contact throw=flash
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 name=shaG: outside floater
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=Dominator: inside, spam through squeaky
 stop 3200 -500 -352
@@ -2057,11 +2071,12 @@ plan ct src=mousesports era=2005 conf=well id=p5-nuke-mouzct ref=GF-30655 name=m
 group 1 for=anchor need=1 name=Roman: solo ramp, flanks fast
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 name=Gore: top of the hut
 stop 3200 -500 -352
-stop 1060 -950 -88
+stop 750 -1600 -416
+stop 600 -1150 -416
 stop 850 -850 -416
 stop 680 -775 -416
 stop 240 -950 -408 do=hold on=contact
@@ -2082,12 +2097,12 @@ group 2 name=Outside stack
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 2 for=anchor name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 name=Rafters on the hut
 stop 3200 -500 -352
@@ -2103,11 +2118,12 @@ post 350 250 -417
 group 1 for=anchor name=Habibi: left wall, wall spam
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 2 name=Jout Loh: climb, flash the hut first
 stop 3200 -500 -352
-stop 1060 -950 -88 throw=flash
+stop 750 -1600 -416
+stop 600 -1150 -416 throw=flash
 stop 850 -850 -416
 stop 680 -775 -416 do=hold on=contact
 post 850 -850 -416
@@ -2116,19 +2132,19 @@ stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
 stop 750 -1600 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 plan ct often=rarely src=fnatic era=2006 conf=well id=p5-nuke-fnct-mix ref=GF-33376 name=fnatic mix 3 outside 2 ramp
 group 2 name=Tentpole Archi: red box
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 1 name=cArn: catwalk
 stop 3200 -500 -352
 stop 1700 -1500 -416
-stop 1100 -1650 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
 group 1 name=f0rest: lower, waits at the vents
 stop 3200 -500 -352
@@ -2141,7 +2157,7 @@ post 450 -650 -768
 group 1 for=anchor name=dsn: ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 plan ct when=pistol src=fnatic era=2006 conf=well id=p5-nuke-fnct-p ref=GF-33376 name=fnatic pistol concede upper
 group 1 name=Archi: spots from the rafters
@@ -2151,37 +2167,38 @@ post 1060 -950 -88
 group 2 for=anchor name=dsn f0rest: ramp boxes
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 2 name=Tentpole cArn: outside crossfire
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 plan ct src=JMC era=2006 conf=well id=p5-nuke-jmcae ref=GF-33550 name=JMC anti-eco 1-2-2
 group 1 name=Out
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact throw=he
+stop 720 -1450 -416 do=hold on=contact throw=he
 post 1100 -1650 -416
 group 2 name=Upper
 stop 3200 -500 -352
-stop 1060 -950 -88
+stop 750 -1600 -416
+stop 600 -1150 -416
 stop 850 -850 -416
 stop 680 -775 -416 do=hold on=contact throw=he
 post 850 -850 -416
 group 2 for=anchor name=Ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=he
+stop 850 80 -416 do=hold on=contact throw=he
 post 525 -250 -641
 plan ct when=pistol src=GotFrag-Webster era=2007 conf=common id=p6-nuke-tbpistol ref=GF-37928 name=Webster pistol flexible
 group 2 for=anchor name=Ramp: one over, one under
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=he
+stop 850 80 -416 do=hold on=contact throw=he
 post 525 -250 -641
 group 2 name=Top of the ladder: squeaky, hut door
 stop 3200 -500 -352
@@ -2189,12 +2206,16 @@ stop 1060 -950 -88 do=hold on=contact
 post 1060 -950 -88
 group 1 name=Outside from the spawn boxes
 stop 3200 -500 -352
-stop 1700 -1500 -416 do=hold on=contact
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
 plan ct when=broke buy=save src=UK era=2007 conf=common id=p6-nuke-ukflash ref=GF-37928 often=rarely name=Eco UK lobby flash
 group 1 gun=save name=#1: two flashes into the lobby
 stop 3200 -500 -352
-stop 1060 -950 -88
+stop 750 -1600 -416
+stop 600 -1150 -416
 stop 850 -850 -416
 stop 680 -775 -416 throw=flash,flash
 stop 240 -950 -408
@@ -2327,13 +2348,13 @@ plan ct src=GX era=2003 conf=well id=p4-mp-gx-nuke-ct ref=GF-5263 name=GX ramp h
 group 1 for=anchor need=1 name=Method: ramp room
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 for=awp gun=awp name=Kye: AWP outside
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold on=contact
+stop 720 -1450 -416 do=hold on=contact
 post 1100 -1650 -416
 group 2 name=Upper
 stop 3200 -500 -352
@@ -2351,7 +2372,7 @@ plan ct src=GG era=2003 conf=well id=p4-mp-gg-nuke-ct ref=GF-5264 often=rarely n
 group 2 for=anchor name=Oligan Orgy: ramp room
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 for=awp gun=awp name=Sniper: AWP above the ladder
 stop 3200 -500 -352
@@ -2374,15 +2395,13 @@ post 1060 -950 -88
 group 1 name=Harriman: ramp room
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=he
+stop 850 80 -416 do=hold on=contact throw=he
 post 525 -250 -641
 group 1 for=rotator name=Migotti: outside, joins upper
 stop 3200 -500 -352
 stop 1700 -1500 -416
 stop 1100 -1650 -416
-stop 950 -1900 -416 do=hold until=35 on=contact
-stop 1100 -1650 -416
-stop 750 -1600 -416
+stop 720 -1450 -416 do=hold until=35 on=contact
 stop 600 -1150 -416 do=hold on=contact
 post 600 -1150 -416
 group 2 name=Upper and ramp support
@@ -2398,11 +2417,14 @@ if contact at=680,-775,-416 name=zEx: retake upper
 group 4 name=Stack ramp
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 name=Outside spot
 stop 3200 -500 -352
-stop 1700 -1500 -416 do=hold on=contact
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact
 post 750 -1600 -416
 plan ct often=never src=zEx era=2003 conf=well id=p4-mp-zex-nuke-rt ref=GF-5269 name=zEx: retake upper
 group 3 job=flank name=Ramp up through radio and the lobby
@@ -2417,7 +2439,8 @@ group 2 name=Up the ladder
 stop 350 250 -417
 stop 1100 -50 -416
 stop 3200 -500 -352
-stop 1060 -950 -88 do=wait throw=flash
+stop 750 -1600 -416
+stop 600 -1150 -416 do=wait throw=flash
 stop 850 -850 -416
 stop 680 -775 -416
 post 850 -850 -416
@@ -2429,7 +2452,7 @@ stop 350 250 -417
 stop 150 -300 -416 throw=flash,he
 stop -120 -600 -416 do=hold until=30 on=contact
 stop 150 -300 -416
-stop 350 250 -417 do=hold on=contact
+stop 850 80 -416 do=hold on=contact
 post 525 -250 -641
 group 1 for=anchor need=1 name=Vesslan: above the ladder
 stop 3200 -500 -352
@@ -2684,7 +2707,8 @@ post 1225 -980 -752
 plan ct often=rarely src=compLexity era=2006 conf=well id=col06-nuke-ctstaging name=compLexity staging rush
 group 2 name=Upper: drop to the floor, flashes
 stop 3200 -500 -352
-stop 1060 -950 -88 throw=flash
+stop 750 -1600 -416
+stop 600 -1150 -416 throw=flash
 stop 850 -850 -416
 stop 680 -775 -416
 stop 240 -950 -408 do=hold on=contact throw=flash,flash
@@ -2717,7 +2741,8 @@ stop 380 -1350 -416 do=hold on=contact
 post 380 -1350 -416
 group 1 name=Justin: on the hut, outside
 stop 3200 -500 -352
-stop 1060 -950 -88
+stop 750 -1600 -416
+stop 600 -1150 -416
 stop 850 -850 -416
 stop 680 -775 -416
 stop 240 -950 -408 do=hold on=contact
@@ -2733,8 +2758,8 @@ post 680 -775 -416
 plan ct often=never src=compLexity era=2006 conf=well id=col06-nuke-ctpistol-rt name=compLexity: lower, flank the ramp
 group 2 job=flank name=Matt Justin: flank through ramp
 stop 680 -775 -416
-stop 850 -850 -416
-stop 1060 -950 -88
+stop 600 -1150 -416
+stop 750 -1600 -416
 stop 3200 -500 -352
 stop 1100 -50 -416
 stop 350 250 -417
@@ -2893,7 +2918,6 @@ post 750 -1600 -416
 plan ct src=demos-2008 era=all conf=well id=demo-nuke-c1 often=rarely name=Demo 2-2-1
 group 1 for=awp name=Heaven: flash and HE to hut
 stop 3200 -500 -352
-stop 1100 -50 -416
 stop 1060 -950 -88 do=hold throw=flash,he
 post 1060 -950 -88
 group 1 name=A boxes from garage
@@ -2909,21 +2933,24 @@ post 1100 -50 -416
 group 1 name=Ramp top
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=he
+stop 850 80 -416 do=hold on=contact throw=he
 post 350 250 -417
 group 1 for=anchor name=Outside
 stop 3200 -500 -352
-stop 1700 -1500 -416 do=hold on=contact
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact
 post 1700 -1500 -416
 plan ct src=demos-2008 era=all conf=well id=demo-nuke-c2 often=rarely name=Demo 3-1-1
 group 1 for=awp name=Heaven: flash and HE to hut
 stop 3200 -500 -352
-stop 1100 -50 -416
 stop 1060 -950 -88 do=hold throw=flash,he
 post 1060 -950 -88
 group 1 name=A site
 stop 3200 -500 -352
-stop 1100 -50 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
 stop 680 -775 -416 do=hold on=contact throw=flash
 post 680 -775 -416
 group 1 name=A boxes from garage
@@ -2935,9 +2962,42 @@ post 600 -1150 -416
 group 1 name=Ramp top: flash radio
 stop 3200 -500 -352
 stop 1100 -50 -416
-stop 350 250 -417 do=hold on=contact throw=flash
+stop 850 80 -416 do=hold on=contact throw=flash
 post 350 250 -417
 group 1 for=anchor name=Outside
 stop 3200 -500 -352
-stop 1700 -1500 -416 do=hold on=contact
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact
 post 1700 -1500 -416
+plan ct often=often src=era-style era=all conf=inferred id=nuke-era-ct-centres name=Era-style: site centres
+group 2 for=anchor name=A site centre
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 600 -1150 -416
+stop 680 -775 -416 do=hold on=contact
+post 680 -775 -416
+post 600 -1150 -416
+group 1 name=Main and vents
+stop 3200 -500 -352
+stop 1700 -1500 -416
+stop 1100 -1650 -416
+stop 750 -1600 -416
+stop 720 -1450 -416 do=hold on=contact throw=flash
+post 600 -1150 -416
+group 1 for=rotator name=Ramp room
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 850 80 -416 do=hold on=contact
+post 525 -250 -641
+group 1 name=Lower B centre
+stop 3200 -500 -352
+stop 1100 -50 -416
+stop 850 80 -416
+stop 638 200 -561
+stop 525 -250 -641
+stop 650 -900 -768 do=hold on=contact
+post 650 -900 -768

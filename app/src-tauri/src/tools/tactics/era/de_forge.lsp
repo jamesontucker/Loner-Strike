@@ -12,6 +12,7 @@ book t gun name=Era-style: B rush through the back
 book t gun name=Era-style: spread
 book t gun name=Era-style: eco rush the back
 book t last name=Era-style: fake A, take B back
+book t gun name=Era-style: B rush through the back
 book ct mix
 book ct pistol name=Era-style: pistol 2-1-2
 book ct won name=Era-style: anti-eco nade stack
@@ -58,7 +59,7 @@ stop 300 -50 64
 stop -300 -200 64
 stop -425 -650 75 do=hold until=35
 post -425 -650 75
-plan t deadline=80 often=often id=forge-era-defa src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: early mid, then A
+plan t deadline=80 often=normal id=forge-era-defa src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: early mid, then A
 group 2 name=Mid contest
 stop 1650 -200 64
 stop 1450 1100 64
@@ -89,7 +90,7 @@ stop 300 -50 64
 stop -300 -200 64
 stop -425 -650 75 do=hold until=60
 post -425 -650 75
-plan t deadline=75 id=forge-era-ahalls src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: strong A halls
+plan t deadline=75 id=forge-era-ahalls src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble often=often name=Era-style: strong A halls
 group 4 for=bomb name=A halls
 stop 1650 -200 64
 stop 1450 1100 64
@@ -113,7 +114,7 @@ stop 300 1050 -192
 stop -300 1050 -65 do=hold until=55
 stop -800 1050 62
 post -800 1050 62
-plan t deadline=80 limit=1 id=forge-era-fakeab src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: fake A, take B back
+plan t deadline=80 limit=1 id=forge-era-fakeab src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble often=rarely name=Era-style: fake A, take B back
 group 2 name=Mid fake A
 stop 1650 -200 64
 stop 1450 1100 64
@@ -155,7 +156,7 @@ stop -600 -1750 -144 do=wait until=55
 stop -650 -1480 -64 throw=flash
 stop -1008 -1384 -64
 post -650 -1480 -64
-plan t id=forge-era-brush src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: B rush through the back
+plan t id=forge-era-brush src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble often=often name=Era-style: B rush through the back
 group 4 for=bomb name=Back entrance
 stop 1800 -500 64
 stop 850 -1100 73
@@ -202,7 +203,7 @@ stop -50 -1750 -124
 stop -150 -1750 -144
 stop -600 -1750 -144 do=hold until=50
 post -600 -1750 -144
-plan t when=broke buy=save id=forge-era-eco src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: eco rush the back
+plan t when=broke buy=save id=forge-era-eco src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble often=rarely name=Era-style: eco rush the back
 group 5 name=Back entrance
 stop 1800 -500 64
 stop 850 -1100 73
