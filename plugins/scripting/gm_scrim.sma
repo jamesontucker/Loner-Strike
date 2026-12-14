@@ -2242,6 +2242,50 @@ bool:lsc_load()
 	return true
 }
 
+// A name from career_match.ini, made safe for the console in place (F7-01): it goes into
+// server_cmd("bot_add_t ^"%s^""), where a quote would end the name and a ";" or a line break
+// start a command of the file's choosing. The app never writes them; a file from elsewhere might.
+// Returns the new length.
+lsc_plain_name(name[])
+{
+	new n = 0
+	for (new i = 0; name[i]; i++)
+	{
+		new c = name[i]
+		if (c == '"' || c == ';' || (c >= 0 && c < 32) || c == 127)
+			continue
+		name[n++] = c
+	}
+	name[n] = 0
+	trim(name)
+	return strlen(name)
+}
+
+// Whether a name may go into a console command as it is (the last check before server_cmd)
+bool:lsc_cmd_safe(const name[])
+{
+	if (!name[0])
+		return false
+	for (new i = 0; name[i]; i++)
+	{
+		new c = name[i]
+		if (c == '"' || c == ';' || (c >= 0 && c < 32) || c == 127)
+			return false
+	}
+	return true
+}
+
+// bot_add_<side> "<name>", only for a name that can't leave its quotes
+lsc_bot_add(CsTeams:side, const name[])
+{
+	if (!lsc_cmd_safe(name))
+	{
+		log_amx("[Match] Career night %s: a player's name isn't safe for the console, not added", g_LscId)
+		return
+	}
+	server_cmd("bot_add_%s ^"%s^"", side == CS_TEAM_CT ? "ct" : "t", name)
+}
+
 // "Name,Name,..." into clan t's players
 lsc_names(const list[], t)
 {
@@ -2252,7 +2296,7 @@ lsc_names(const list[], t)
 		if (c == ',' || !c)
 		{
 			name[n] = 0
-			trim(name)
+			lsc_plain_name(name)
 			if (name[0] && g_LscBotN[t] < LSC_BOTS)
 				copy(g_LscBots[t][g_LscBotN[t]++], charsmax(g_LscBots[][]), name)
 			n = 0
@@ -2580,7 +2624,7 @@ public task_lsc_add()
 		new CsTeams:side = lsc_side_of(c)
 		for (new i = 0; i < g_LscBotN[c]; i++)
 			if (!lsc_find(g_LscBots[c][i]))
-				server_cmd("bot_add_%s ^"%s^"", side == CS_TEAM_CT ? "ct" : "t", g_LscBots[c][i])
+				lsc_bot_add(side, g_LscBots[c][i])
 	}
 }
 
@@ -2846,7 +2890,7 @@ lsc_people_load(const humans[], const debugp[])
 		strtok(one, auth, charsmax(auth), one, charsmax(one), '|')
 		strtok(one, name, charsmax(name), pos, charsmax(pos), '|')
 		trim(auth)
-		trim(name)
+		lsc_plain_name(name)
 		trim(pos)
 		if (!name[0])
 			continue
@@ -2864,7 +2908,7 @@ lsc_people_load(const humans[], const debugp[])
 		if (!one[0])
 			continue
 		strtok(one, name, charsmax(name), pos, charsmax(pos), '/')
-		trim(name)
+		lsc_plain_name(name)
 		trim(pos)
 		if (!name[0])
 			continue
@@ -3265,8 +3309,7 @@ lsc_standin_in(slot)
 {
 	if (slot <= 0 || slot >= g_LscPN || !lsc_droppable(slot))
 		return
-	new CsTeams:side = lsc_clan_side()
-	server_cmd("bot_add_%s ^"%s^"", side == CS_TEAM_T ? "t" : "ct", g_LscPName[slot])
+	lsc_bot_add(lsc_clan_side(), g_LscPName[slot])
 	g_LscPState[slot] = PS_STANDIN
 	server_print("[Match] Co-op Career night: a stand-in plays for %s", g_LscPName[slot])
 	msg(0, "SC_COOP_STANDIN", g_LscPName[slot])
@@ -3276,7 +3319,7 @@ lsc_standin_in(slot)
 lsc_standin_out(slot)
 {
 	new p = lsc_find(g_LscPName[slot])
-	if (p && is_user_bot(p))
+	if (p && is_user_bot(p) && lsc_cmd_safe(g_LscPName[slot]))
 		server_cmd("bot_kick ^"%s^"", g_LscPName[slot])
 }
 

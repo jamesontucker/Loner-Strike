@@ -419,6 +419,7 @@
     "transferUsed": "That transfer file was already used on this computer.",
     "tripShort": "The trip costs ${{cost}} and the fund has ${{fund}}.",
     "typeSomething": "Type something first.",
+    "unsafeCareerFile": "That career file has something in it Loner-Strike never writes ({{what}}), so it wasn't imported. Ask for a new copy of it, straight from the app.",
     "vacationAhead": "A vacation is announced at least two days ahead.",
     "vacationLonger": "That's more than the {{max}} days of vacation a season ({{left}} left).",
     "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",

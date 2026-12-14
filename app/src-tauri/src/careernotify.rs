@@ -470,8 +470,10 @@ async fn api_set(State(_st): State<Shared>, headers: HeaderMap, Json(req): Json<
     (StatusCode::OK, Json(v))
 }
 
-async fn api_permission(headers: HeaderMap) -> (StatusCode, Json<Value>) {
-    if !crate::panel_api::from_panel(&headers) {
+/// The system's own permission question (macOS shows it on the computer's screen): the app
+/// window only, never the phone (F7-02)
+async fn api_permission(headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>) -> (StatusCode, Json<Value>) {
+    if !crate::panel_api::from_panel(&headers) || on.is_none() {
         return forbidden();
     }
     let state = tokio::task::spawn_blocking(crate::notifyperm::request).await.unwrap_or("unknown");
@@ -496,9 +498,10 @@ async fn api_test(State(st): State<Shared>, headers: HeaderMap) -> (StatusCode, 
 }
 
 /// The system's notification settings, opened for the person (the permission hint's button;
-/// never for agents: mcp/routes.rs LEFT_OUT)
-async fn api_system_settings(headers: HeaderMap) -> (StatusCode, Json<Value>) {
-    if !crate::panel_api::from_panel(&headers) {
+/// never for agents: mcp/routes.rs LEFT_OUT). It opens on the computer's screen, so only the app
+/// window asks for it, like every other dialog: a signed-in phone can't (F7-02).
+async fn api_system_settings(headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>) -> (StatusCode, Json<Value>) {
+    if !crate::panel_api::from_panel(&headers) || on.is_none() {
         return forbidden();
     }
     #[cfg(target_os = "macos")]

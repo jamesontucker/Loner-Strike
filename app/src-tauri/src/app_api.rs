@@ -232,7 +232,8 @@ pub fn start_phone(st: &Shared) {
     tauri::async_runtime::spawn(async move {
         listener.set_nonblocking(true).ok();
         if let Ok(l) = tokio::net::TcpListener::from_std(listener) {
-            let _ = axum::serve(l, server::router(state, server::Listener::Lan))
+            // (with each connection's address: wrong codes are counted per device, server.rs guard_lan)
+            let _ = axum::serve(l, server::router(state, server::Listener::Lan).into_make_service_with_connect_info::<std::net::SocketAddr>())
                 .with_graceful_shutdown(async {
                     let _ = rx.await;
                 })

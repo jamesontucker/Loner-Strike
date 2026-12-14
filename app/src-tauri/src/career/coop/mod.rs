@@ -266,7 +266,8 @@ pub fn ini_lines(c: &Career, n: &Night) -> Vec<String> {
         return vec![];
     }
     let k = get(c);
-    let clean = |s: &str| s.chars().filter(|ch| !matches!(ch, '|' | ';' | '"' | '\r' | '\n') && !ch.is_control()).collect::<String>();
+    // (no "=" either: nothing in the line reads as a key of its own, F7-01)
+    let clean = |s: &str| crate::datafile::field(s, "|;\"=");
     let host = crate::steam::own_steamid(None).map(|s| link::clean_steam(&s)).unwrap_or_default();
     vec![
         format!("host={host}"),

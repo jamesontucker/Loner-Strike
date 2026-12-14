@@ -148,6 +148,85 @@ pub fn owner(on: &Option<axum::Extension<OnComputer>>, phone: &Option<axum::Exte
     on.is_some() || phone.is_some()
 }
 
+/// How long a phone stays signed in without using the page (renewed on every request it makes)
+const PHONE_COOKIE_DAYS: u64 = 30;
+/// Different wrong codes an address may try in PHONE_TRIES_WINDOW before it has to wait
+const PHONE_TRIES_MAX: usize = 10;
+const PHONE_TRIES_WINDOW: u64 = 600;
+/// Addresses whose wrong codes are remembered at once
+const PHONE_TRIES_KEEP: usize = 4096;
+/// The first wait (doubling with each one after, up to PHONE_WAIT_MAX); forgotten after a quiet hour
+const PHONE_WAIT_FIRST: u64 = 60;
+const PHONE_WAIT_MAX: u64 = 3600;
+
+/// Wrong codes from one address: the different ones it tried lately (hashed), when it may try
+/// again, and how many waits it had in a row
+#[derive(Default)]
+struct PhoneTries {
+    wrong: Vec<(u64, u64)>,
+    /// its last wrong code (the oldest go first when the table is full)
+    last: u64,
+    wait_until: u64,
+    waits: u32,
+    last_wait: u64,
+}
+
+type PhoneTable = std::collections::HashMap<std::net::IpAddr, PhoneTries>;
+static PHONE_TRIES: Mutex<Option<PhoneTable>> = Mutex::new(None);
+
+fn now_secs() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+/// Seconds an address has to wait before its next code is even looked at (0: none)
+fn phone_wait(ip: std::net::IpAddr, now: u64) -> u64 {
+    let g = PHONE_TRIES.lock().unwrap_or_else(|e| e.into_inner());
+    g.as_ref().map_or(0, |m| phone_wait_in(m, ip, now))
+}
+
+fn phone_wait_in(m: &PhoneTable, ip: std::net::IpAddr, now: u64) -> u64 {
+    m.get(&ip).map_or(0, |t| t.wait_until.saturating_sub(now))
+}
+
+/// A wrong code from an address. Only different codes count: a phone left with an old cookie
+/// (after "Sign out all phones") sends the same one again and again and is never shut out of
+/// scanning the new code. Too many different ones and the address waits, longer each time.
+fn phone_wrong(ip: std::net::IpAddr, given: &[&str], now: u64) {
+    let mut g = PHONE_TRIES.lock().unwrap_or_else(|e| e.into_inner());
+    phone_wrong_in(g.get_or_insert_with(PhoneTable::new), ip, given, now);
+}
+
+fn phone_wrong_in(m: &mut PhoneTable, ip: std::net::IpAddr, given: &[&str], now: u64) {
+    use std::hash::{Hash, Hasher};
+    m.retain(|_, t| now < t.wait_until || t.wrong.iter().any(|(_, at)| now < at + PHONE_TRIES_WINDOW) || now < t.last_wait + PHONE_WAIT_MAX);
+    // (full: make room by the address that tried last longest ago, never one that's waiting while
+    // another isn't, and never by forgetting everyone: filling the table resets nobody's wait)
+    while !m.contains_key(&ip) && m.len() >= PHONE_TRIES_KEEP {
+        let Some(old) = m.iter().min_by_key(|(_, t)| (now < t.wait_until, t.wait_until, t.last)).map(|(k, _)| *k) else { break };
+        m.remove(&old);
+    }
+    let t = m.entry(ip).or_default();
+    t.last = now;
+    t.wrong.retain(|(_, at)| now < at + PHONE_TRIES_WINDOW);
+    if t.waits > 0 && now >= t.last_wait + PHONE_WAIT_MAX {
+        t.waits = 0;
+    }
+    for code in given {
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        code.hash(&mut h);
+        let h = h.finish();
+        if !t.wrong.iter().any(|(x, _)| *x == h) {
+            t.wrong.push((h, now));
+        }
+    }
+    if t.wrong.len() >= PHONE_TRIES_MAX {
+        t.wait_until = now + (PHONE_WAIT_FIRST << t.waits.min(6)).min(PHONE_WAIT_MAX);
+        t.waits += 1;
+        t.last_wait = now;
+        t.wrong.clear();
+    }
+}
+
 /// The phone listener (LAN): always needs the token, whatever the request says
 /// about itself, and only answers to the phone address.
 async fn guard_lan(State(st): State<Shared>, mut req: Request, next: Next) -> Response {
@@ -160,14 +239,44 @@ async fn guard_lan(State(st): State<Shared>, mut req: Request, next: Next) -> Re
     if token.len() < 16 {
         return (StatusCode::FORBIDDEN, "forbidden").into_response();
     }
-    let cookie_ok = req
-        .headers()
-        .get(header::COOKIE)
-        .and_then(|c| c.to_str().ok())
-        .map(|c| c.split(';').any(|p| p.trim() == format!("ls_token={}", st.token.read().unwrap())))
-        .unwrap_or(false);
-    let query_ok = req.uri().query().map(|q| q.split('&').any(|p| p == format!("t={}", st.token.read().unwrap()))).unwrap_or(false);
-    if !cookie_ok && !query_ok {
+    // (the listener is served with each connection's address; without one, all share one count)
+    let ip = req.extensions().get::<axum::extract::ConnectInfo<std::net::SocketAddr>>().map_or(std::net::IpAddr::from([0, 0, 0, 0]), |c| c.0.ip());
+    let now = now_secs();
+    let wait = phone_wait(ip, now);
+    if wait > 0 {
+        // (not even looked at while it waits: guessing gets nothing)
+        let mins = wait.div_ceil(60);
+        return (StatusCode::TOO_MANY_REQUESTS, [(header::RETRY_AFTER, wait.to_string())], format!("Too many wrong codes from this device. Wait {mins} minute{} and scan the QR code in Loner-Strike's Settings again.", if mins == 1 { "" } else { "s" })).into_response();
+    }
+    // One code a request: the address's (?t=, from the QR code), else the cookie's. A phone that
+    // scans a new code still has the old cookie, so the address wins and the cookie isn't looked
+    // at. Two different codes in one place is a guesser's request: refused and each one counted,
+    // never compared (each compare would be a free guess).
+    let distinct = |vals: Vec<&str>| {
+        let mut v: Vec<String> = vals.into_iter().map(String::from).collect();
+        v.sort();
+        v.dedup();
+        v
+    };
+    let cookies = distinct(req.headers().get_all(header::COOKIE).iter().filter_map(|c| c.to_str().ok()).flat_map(|c| c.split(';')).filter_map(|p| p.trim().strip_prefix("ls_token=")).collect());
+    let queries = distinct(req.uri().query().map(|q| q.split('&').filter_map(|p| p.strip_prefix("t=")).collect()).unwrap_or_default());
+    let candidate = match (queries.as_slice(), cookies.as_slice()) {
+        ([q], _) => Some(q.as_str()),
+        ([], [c]) => Some(c.as_str()),
+        ([], []) => None,
+        _ => {
+            let all: Vec<&str> = queries.iter().chain(cookies.iter()).map(String::as_str).collect();
+            // (each different code counts as a wrong try: a long list is a wait at once)
+            phone_wrong(ip, &all, now);
+            return (StatusCode::FORBIDDEN, "One code at a time. Scan the QR code in Loner-Strike's Settings to connect.").into_response();
+        }
+    };
+    // (compared in constant time, as the window's key and the MCP token are)
+    let ok = candidate.is_some_and(|v| same_secret(v, &token));
+    if !ok {
+        if let Some(v) = candidate.filter(|v| !v.is_empty()) {
+            phone_wrong(ip, &[v], now);
+        }
         // a phone opening the page: a readable page instead of one bare line
         let page = req.method() == axum::http::Method::GET && matches!(req.uri().path(), "/" | "/index.html");
         if page {
@@ -178,10 +287,12 @@ async fn guard_lan(State(st): State<Shared>, mut req: Request, next: Next) -> Re
     // signed in: the owner's phone (handlers that allow it check owner())
     req.extensions_mut().insert(OnPhone);
     let mut res = next.run(req).await;
-    if query_ok {
-        // (HttpOnly: the page's own scripts never need it, so nothing on the page can read it)
-        let c = format!("ls_token={}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000", st.token.read().unwrap());
-        res.headers_mut().insert(header::SET_COOKIE, c.parse().unwrap());
+    // (HttpOnly: the page's own scripts never need it, so nothing on the page can read it. It lasts
+    // PHONE_COOKIE_DAYS from the phone's last request: a phone in use stays signed in, a lost one
+    // that's never used again is signed out on its own.)
+    let c = format!("ls_token={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={}", PHONE_COOKIE_DAYS * 86400);
+    if let Ok(v) = c.parse() {
+        res.headers_mut().insert(header::SET_COOKIE, v);
     }
     res
 }
@@ -628,6 +739,146 @@ mod tests {
         assert!(cookie.contains("HttpOnly") && cookie.contains("SameSite=Strict"), "{cookie}");
         // the app window: the computer, never the phone
         assert_eq!(status_and_text(local(), get("127.0.0.1:8027", "/probe")).await.1, "computer=true phone=false owner=true");
+    }
+
+    fn from_ip(mut req: Request, ip: [u8; 4]) -> Request {
+        req.extensions_mut().insert(axum::extract::ConnectInfo(std::net::SocketAddr::from((ip, 50000))));
+        req
+    }
+
+    /// F7-05: wrong codes are limited per device (different ones only: a phone with an old cookie
+    /// isn't shut out of scanning the new code), a waiting device's codes aren't even looked at,
+    /// and the cookie lasts 30 days from the phone's last request
+    #[tokio::test]
+    async fn the_phones_code_is_limited_and_renewed() {
+        let st = state();
+        let lan = || Router::new().route("/probe", axum::routing::get(probe)).layer(middleware::from_fn_with_state(st.clone(), guard_lan));
+        let a = [203, 0, 113, 7];
+        for i in 0..PHONE_TRIES_MAX {
+            let (s, _) = status_and_text(lan(), from_ip(get(LAN, &format!("/probe?t=wrongtoken{i:09}")), a)).await;
+            assert_eq!(s, StatusCode::FORBIDDEN, "try {i}");
+        }
+        // waiting now: even the right code is turned away, and says how long
+        let res = tower::ServiceExt::oneshot(lan(), from_ip(get(LAN, &format!("/probe?t={TOKEN}")), a)).await.unwrap();
+        assert_eq!(res.status(), StatusCode::TOO_MANY_REQUESTS);
+        let after: u64 = res.headers().get(header::RETRY_AFTER).unwrap().to_str().unwrap().parse().unwrap();
+        assert!((59..=60).contains(&after), "{after}");
+        // (another device isn't held up)
+        let b = [203, 0, 113, 8];
+        assert_eq!(status_and_text(lan(), from_ip(get(LAN, &format!("/probe?t={TOKEN}")), b)).await.0, StatusCode::OK);
+        // an old cookie sent again and again counts once: the new code still works
+        let c = [203, 0, 113, 9];
+        for _ in 0..3 * PHONE_TRIES_MAX {
+            let mut req = from_ip(get(LAN, "/probe"), c);
+            req.headers_mut().insert(header::COOKIE, "ls_token=oldtoken0123456789xx".parse().unwrap());
+            assert_eq!(status_and_text(lan(), req).await.0, StatusCode::FORBIDDEN);
+        }
+        let mut req = from_ip(get(LAN, &format!("/probe?t={TOKEN}")), c);
+        req.headers_mut().insert(header::COOKIE, "ls_token=oldtoken0123456789xx".parse().unwrap());
+        assert_eq!(status_and_text(lan(), req).await.0, StatusCode::OK);
+        // no code at all isn't a guess
+        let d = [203, 0, 113, 10];
+        for _ in 0..3 * PHONE_TRIES_MAX {
+            assert_eq!(status_and_text(lan(), from_ip(get(LAN, "/probe"), d)).await.0, StatusCode::FORBIDDEN);
+        }
+        assert_eq!(status_and_text(lan(), from_ip(get(LAN, &format!("/probe?t={TOKEN}")), d)).await.0, StatusCode::OK);
+        // the cookie: 30 days, set again on a request signed in by the cookie alone
+        let mut req = from_ip(get(LAN, "/probe"), d);
+        req.headers_mut().insert(header::COOKIE, format!("other=1; ls_token={TOKEN}").parse().unwrap());
+        let res = tower::ServiceExt::oneshot(lan(), req).await.unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+        let cookie = res.headers().get(header::SET_COOKIE).unwrap().to_str().unwrap().to_string();
+        assert!(cookie.contains("Max-Age=2592000") && cookie.contains("HttpOnly") && cookie.contains("SameSite=Strict"), "{cookie}");
+        // a code that's the right one but longer or shorter is wrong
+        for t in [format!("{TOKEN}x"), TOKEN[..TOKEN.len() - 1].to_string()] {
+            assert_eq!(status_and_text(lan(), from_ip(get(LAN, &format!("/probe?t={t}")), d)).await.0, StatusCode::FORBIDDEN, "{t}");
+        }
+    }
+
+    /// The waits grow with each round of wrong codes and are forgotten after a quiet hour
+    #[test]
+    fn phone_waits_grow_then_are_forgotten() {
+        let ip: std::net::IpAddr = [198, 51, 100, 77].into();
+        let m = std::cell::RefCell::new(PhoneTable::new());
+        let phone_wait = |ip: std::net::IpAddr, at: u64| phone_wait_in(&m.borrow(), ip, at);
+        let round = |at: u64, tag: &str| {
+            let codes: Vec<String> = (0..PHONE_TRIES_MAX).map(|i| format!("{tag}{i}")).collect();
+            for c in &codes {
+                phone_wrong_in(&mut m.borrow_mut(), ip, &[c.as_str()], at);
+            }
+        };
+        let t0 = 1_000_000;
+        round(t0, "a");
+        assert_eq!(phone_wait(ip, t0), 60);
+        round(t0 + 60, "b");
+        assert_eq!(phone_wait(ip, t0 + 60), 120);
+        round(t0 + 180, "c");
+        assert_eq!(phone_wait(ip, t0 + 180), 240);
+        // (at most an hour)
+        for k in 0..6 {
+            round(t0 + 1000 + k * 100, &format!("d{k}"));
+        }
+        assert_eq!(phone_wait(ip, t0 + 1500), PHONE_WAIT_MAX);
+        // a quiet hour after the last wait: back to the first one
+        let later = t0 + 200_000;
+        round(later, "e");
+        assert_eq!(phone_wait(ip, later), 60);
+    }
+
+    /// Review: one code a request. Several different ones are refused without a compare (the right
+    /// one among them too) and each counts as a wrong try; the address's code wins over an old cookie
+    #[tokio::test]
+    async fn one_phone_code_a_request() {
+        let st = state();
+        let lan = || Router::new().route("/probe", axum::routing::get(probe)).layer(middleware::from_fn_with_state(st.clone(), guard_lan));
+        let a = [203, 0, 113, 20];
+        let (s, _) = status_and_text(lan(), from_ip(get(LAN, &format!("/probe?t=guess0123456789abcd&t={TOKEN}")), a)).await;
+        assert_eq!(s, StatusCode::FORBIDDEN, "the right code among others isn't let in");
+        let mut req = from_ip(get(LAN, "/probe"), a);
+        req.headers_mut().insert(header::COOKIE, format!("ls_token=guess0123456789abcd; ls_token={TOKEN}").parse().unwrap());
+        assert_eq!(status_and_text(lan(), req).await.0, StatusCode::FORBIDDEN, "two cookies");
+        // (the same code twice is one code)
+        assert_eq!(status_and_text(lan(), from_ip(get(LAN, &format!("/probe?t={TOKEN}&t={TOKEN}")), a)).await.0, StatusCode::OK);
+        // a list of guesses in one request: each counted, so the device waits at once
+        let b = [203, 0, 113, 21];
+        let many: Vec<String> = (0..PHONE_TRIES_MAX).map(|i| format!("t=guess{i:014}")).collect();
+        assert_eq!(status_and_text(lan(), from_ip(get(LAN, &format!("/probe?{}", many.join("&"))), b)).await.0, StatusCode::FORBIDDEN);
+        assert_eq!(status_and_text(lan(), from_ip(get(LAN, &format!("/probe?t={TOKEN}")), b)).await.0, StatusCode::TOO_MANY_REQUESTS);
+        // the QR's code with an old cookie: the code
+        let mut req = from_ip(get(LAN, &format!("/probe?t={TOKEN}")), [203, 0, 113, 22]);
+        req.headers_mut().insert(header::COOKIE, "ls_token=oldtoken0123456789xx; ls_token=older0123456789xxxx".parse().unwrap());
+        assert_eq!(status_and_text(lan(), req).await.0, StatusCode::OK);
+    }
+
+    /// Review: a full table makes room by the quiet addresses, oldest first; a waiting one stays
+    /// waiting however many addresses come after it
+    #[test]
+    fn a_full_table_never_forgets_a_waiting_device() {
+        let mut m = PhoneTable::new();
+        let now = 5_000_000;
+        let waiting: std::net::IpAddr = [10, 9, 9, 9].into();
+        let codes: Vec<String> = (0..PHONE_TRIES_MAX).map(|i| format!("w{i}")).collect();
+        phone_wrong_in(&mut m, waiting, &codes.iter().map(String::as_str).collect::<Vec<_>>(), now);
+        assert_eq!(phone_wait_in(&m, waiting, now), PHONE_WAIT_FIRST);
+        let first: std::net::IpAddr = [10, 0, 0, 1].into();
+        phone_wrong_in(&mut m, first, &["x"], now + 1);
+        for i in 0..(PHONE_TRIES_KEEP as u32 + 500) {
+            let ip = std::net::IpAddr::from((0x0b00_0000u32 + i).to_be_bytes());
+            phone_wrong_in(&mut m, ip, &["x"], now + 2);
+        }
+        assert!(m.len() <= PHONE_TRIES_KEEP, "{}", m.len());
+        assert_eq!(phone_wait_in(&m, waiting, now + 2), PHONE_WAIT_FIRST - 2, "still waiting");
+        assert!(!m.contains_key(&first), "the oldest quiet one made room first");
+    }
+
+    /// F7-02: what opens on the computer's screen is the app window's to ask for, never the phone's
+    #[tokio::test]
+    async fn the_phone_cant_open_things_on_the_computers_screen() {
+        let st = state();
+        for uri in ["/api/app/notifications/system-settings", "/api/app/notifications/permission"] {
+            let (s, t) = status_and_text(router(st.clone(), Listener::Lan), phone_post(uri, "{}")).await;
+            assert_eq!(s, StatusCode::FORBIDDEN, "{uri}: {t}");
+        }
     }
 
     fn phone_post(uri: &str, body: &str) -> Request {

@@ -37,6 +37,7 @@ mod fastdl; // W2: fast downloads from Loner-Strike's mirror (dl.lonerstrike.com
 mod game;
 mod gamelimits; // what the app does in a Linux server's folder, with the game's own limits
 mod gamesecrets; // secret files in game folders, under names the engine never serves
+mod datafile; // F7: one sanitizer for every value written into the plugins' data files
 mod gamebin; // the game's binaries by system: .dll (Windows game, CrossOver too) or .so (native Linux game)
 mod gamebanana;
 mod hltv;
