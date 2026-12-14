@@ -1236,6 +1236,44 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - help-pages-check (GM_HELP_TITLE over 31 bytes in jp/ko/kz/mn) and mod-files-check (TURBObasebuilder sqlFile.inl, checker artifact)
     fail the same as on test-120.
 
+- **deckgrad-120 00f91bb9e** (Linux + Steam Deck out of beta, D8; 6 commits on cut11-120 cbd3dd212, local; worktree
+  ~/loner-strike-deckgrad; PC tree S:\ls-agents\deckgrad: repo (LF) + warm target, can go after the merge). The Fable audit's
+  "Steam Deck NOT ready" items: no gamescope handling, tools Desktop-only story, 1280x800 unconfirmed, no Deck controls, Make it
+  mine on Linux. Done:
+  1. **deck.rs** (new): GET/POST **/api/app/deck** {deck (DMI board Valve Jupiter/Galileo, or SteamDeck=1), game_mode
+     (XDG_CURRENT_DESKTOP gamescope or GAMESCOPE_WAYLAND_DISPLAY), keyboard}; POST /api/app/deck/keyboard (local_routes: runs
+     `steam -ifrunning steam://open/keyboard`). Settings.deck_keyboard_off (app_api.rs, end of the struct). MCP: ROUTES +
+     CHANGES + AREAS "/api/app/deck", /keyboard in LEFT_OUT (the page's own); test deck_routes_follow_the_policy (mcp/tests.rs,
+     placed before areas_cover_..., away from polish's append).
+  2. **App page** (views/deck/Deck.tsx + deck.css, new namespace locales/en/deck.json): <DeckKeyboard/> in App (this computer
+     only): a finger tap on a text box opens Steam's keyboard (in Game Mode a trackpad click too), the box scrolls above it;
+     Play > **Steam Deck controls** card (Deck/Game Mode only, folded): L4 F3, R4 F4, L5 K, R5 B, D-pad 1-4, left-trackpad
+     Radial Menu 5-0 + Y, View Tab, chat = Y then Steam+X; Settings > App switch "Open Steam's keyboard when you tap a text box"
+     (Deck only). Career overlay tab: a Steam Deck row (Game Mode: menu and phone). Setup on short screens (min-width 761,
+     max-height 640: the Deck's desktop at 125%) keeps "Set it up" in view (styles.css before the 760px block).
+  3. **Wording:** CHANGELOG draft (Out of beta line + a Deck line), docs.html new **#steam-deck** section (setup, the layout
+     table, chat, the app in Game Mode as a non-Steam game with the Web Browser template, Desktop Mode), 1.1 heading's
+     "(beta)" dropped, What's new 1.2 line, llms-full.txt x3, index.html FAQ x2, polar-release.py:3, mirror-release.yml comment.
+     CHANGELOG 1.1 history lines kept.
+  **Gates:** PC slot cargo (LF clone): deck:: 2/2, mcp:: 74 (+2 ignored), mcp_route_coverage ok, **full suite 1978 passed,
+  only the 5 known**. tsc 0; i18n-rust --check (server.json regenerated: deck.couldntOpenTheKeyboard), i18n-check,
+  us-english-check pass. Playwright (fake app): **deck.spec.ts 12/12** (bots.config; not a Deck / Deck 1280x800 + 720 /
+  tap vs click / Game Mode click / switch off), small-screens 72/72, onboarding 16/16 at 1280x720 and 1024x576.
+  **Real WebKitGTK 2.50.4 on testbench_ubuntu** (gir WebKit2 4.0, offscreen 1280x800, page from the Mac by tunnel): Play
+  and Settings on a Deck fit, Ctrl+K shown; **Make it mine 5/5** against the real Rust Studio backend (serve_tools_dev from
+  this build on the PC, graduate2's game copy read-only, own app dir): "is yours now" each time, address on the copy's id,
+  never "That graph isn't there any more" (copies deleted after).
+  **NOT done (no Linux build exists for 2.0):** the clean first run of the real app on Linux (install, game detection, Play,
+  local server, AI features' Linux paths). Linux app builds come from CI (push) or testbench_arch (off; only Ubuntu was up,
+  3.9 GB free, no Rust). Do it on Arch when it's up, or from a CI build of c12, before calling D8 closed.
+  **Merge notes:** vs polish-120 this branch adds no conflicts of its own (merge-tree: only polish's existing styles.css,
+  AppSettings.tsx, WhyLost.tsx, bots.config.ts ones). In AppSettings, `{ON_THIS_COMPUTER && <DeckSetting />}` stays the last
+  line of the App section's panel (polish moves Text size out to Accessibility); bots.config.ts testMatch keeps "deck.spec.ts".
+  **Translation (English only for now):** deck.json (all), career.json overlay deck/deckOk/deckText, server.json
+  deck.couldntOpenTheKeyboard. **Needs a person:** NEEDS-A-PERSON.md "Steam Deck out of beta" (real Deck: keyboard, Game
+  Mode app + Play from it, the controller table, Valve's own layout / show_osk, overlay). Screenshots:
+  ~/loner-strike-bench/deck-shots/ (play-deck-*, settings-deck-keyboard, first-run-*-1024x576, wk-* = real WebKitGTK).
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
