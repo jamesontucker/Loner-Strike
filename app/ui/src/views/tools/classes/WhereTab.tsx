@@ -74,7 +74,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
         ) : (
           <>
             <p className={`cl-line${works.length ? " on" : ""}`} role="status">
-              {line} {pending && <em className="cl-soon">{tx("where.onceSaved")}</em>}
+              {line} {pending && works.length > 0 && <em className="cl-soon">{tx("where.onceSaved")}</em>}
             </p>
             <AddToModes on={works.length > 0} busy={busy || !modes.length} className="btn cl-add" onClick={onAdd} />
           </>

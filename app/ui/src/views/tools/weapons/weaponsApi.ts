@@ -4,6 +4,7 @@
 
 import { get, post } from "../common/api";
 import type { ModesDone } from "../common/SendModes";
+import { f32Fields } from "../common/f32";
 
 /** One custom weapon, as the game would use it. Keys are weapons.ini's (docs/WEAPONS.md §2). */
 export type Weapon = {
@@ -123,7 +124,8 @@ export const weaponNames = (signal?: AbortSignal) => get<{ weapons: { name: stri
 /** The fields a Weapon has (what's saved), from a row that also has picked/summary/from. */
 export const plain = (r: WeaponRow | Weapon): Weapon => {
   const { picked: _p, summary: _s, from: _f, logic: _l, ...w } = r as WeaponRow & { logic?: unknown };
-  return w;
+  // (the numbers as typed, not as the app's 32-bit floats arrive: common/f32.ts)
+  return f32Fields(w);
 };
 
 /** The pattern's points as the plugin reads them: "yaw pitch, yaw pitch" (12 at most). */

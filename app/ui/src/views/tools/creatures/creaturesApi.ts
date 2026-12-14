@@ -3,6 +3,7 @@
 // with who has them; and "apply to game" on the player's running map.
 
 import { get, post } from "../common/api";
+import { f32Fields } from "../common/f32";
 
 export type Vec3 = [number, number, number];
 
@@ -119,9 +120,12 @@ export type WavesStatus = { file: string; exists: boolean; sets: WaveSet[]; defa
 
 type Done<S> = { ok?: boolean; changed?: boolean; message?: string; status?: S };
 
-export const creatureStatus = (signal?: AbortSignal) => get<Status>("/api/tools/creatures", signal);
+// (the numbers as typed, not as the app's 32-bit floats arrive: common/f32.ts; a delay of 0.4 read
+// 0.4000000059604645 in its box)
+const clean = (s: Status): Status => ({ ...s, types: s.types.map((t) => f32Fields(t)), ...(Array.isArray(s.templates) ? { templates: s.templates.map((t) => f32Fields(t)) } : {}) });
+export const creatureStatus = (signal?: AbortSignal) => get<Status>("/api/tools/creatures", signal).then(clean);
 export const checkTypes = (types: Creature[], look?: string) => post<Checked>("/api/tools/creatures/check", { types, look });
-export const saveTypes = (types: Creature[]) => post<Done<Status>>("/api/tools/creatures/save", { types });
+export const saveTypes = (types: Creature[]) => post<Done<Status>>("/api/tools/creatures/save", { types }).then((r) => (r.status ? { ...r, status: clean(r.status) } : r));
 export const listModels = (signal?: AbortSignal) => get<{ models: ModelItem[] }>("/api/tools/creatures/models", signal);
 export const lookModel = (models: string, anims: string[], ranged: boolean, signal?: AbortSignal) =>
   get<ModelLook>(`/api/tools/creatures/model?models=${encodeURIComponent(models)}&anims=${encodeURIComponent(anims.join(","))}&ranged=${ranged}`, signal);

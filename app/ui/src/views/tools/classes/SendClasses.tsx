@@ -11,7 +11,8 @@ import { classServers, sendClasses, type SendResult } from "./classesApi";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
-export function SendClasses({ own, start, onClose }: { own: string[]; start?: string; onClose: () => void }) {
+/** shown: the name players see for one of yours (the list goes by the names in files) */
+export function SendClasses({ own, start, onClose, shown = (n) => n }: { own: string[]; start?: string; onClose: () => void; shown?: (name: string) => string }) {
   const toast = useToast();
   const ask = useConfirm();
   const qc = useQueryClient();
@@ -72,7 +73,7 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
               <legend>{tx("classes")}</legend>
               {own.map((n) => (
                 <label key={n} className="tl-check">
-                  <input type="checkbox" checked={names.includes(n)} onChange={() => setNames(toggle(names, n))} /> {n}
+                  <input type="checkbox" checked={names.includes(n)} onChange={() => setNames(toggle(names, n))} /> <span title={n}>{shown(n)}</span>
                 </label>
               ))}
             </fieldset>
@@ -90,7 +91,7 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
-                {r.error ? serverText(r) : [(r.sent ?? []).length ? tx("send.resultSent", { list: (r.sent ?? []).join(", ") }) : tx("send.resultNothing"), r.skipped?.length ? tx("send.resultTheirs", { list: r.skipped.join(", ") }) : "", r.kept?.length ? tx("send.resultKept", { list: r.kept.join(", ") }) : "", r.weapons?.length ? tx("send.resultWeapons", { list: r.weapons.join(", ") }) : "", ...modesDone(r)].filter(Boolean).join("; ")}
+                {r.error ? serverText(r) : [(r.sent ?? []).length ? tx("send.resultSent", { list: (r.sent ?? []).map(shown).join(", ") }) : tx("send.resultNothing"), r.skipped?.length ? tx("send.resultTheirs", { list: r.skipped.join(", ") }) : "", r.kept?.length ? tx("send.resultKept", { list: r.kept.join(", ") }) : "", r.weapons?.length ? tx("send.resultWeapons", { list: r.weapons.join(", ") }) : "", ...modesDone(r)].filter(Boolean).join("; ")}
               </li>
             ))}
           </ul>
@@ -105,7 +106,7 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
               <ul>
                 {s.classes.map((t) => (
                   <li key={t.name} className="row">
-                    <span className="cs-send-name">{t.name}</span>
+                    <span className="cs-send-name" title={t.name}>{shown(t.name)}</span>
                     <span className={`cs-tag cs-send-${t.state}`}>{tx(`send.state.${t.state}`)}</span>
                     {(t.state === "changed" || t.state === "missing") && (
                       <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label={t.state === "changed" ? tx("send.update") : tx("send.add")} busyLabel={tx("send.updating")} onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [], () => planFor("classes", s.id, t.name))} />
