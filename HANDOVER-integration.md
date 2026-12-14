@@ -699,7 +699,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   on the real 2c zip, features 5/5. An install on 2b keeps it until 2c is whole, then the games get 2c once.
   **Mirror (keep only the latest, user 2026-12-13):** 2b stays while c11 pins it; once c12 ships with 2c, delete
   voices/gm_botvoice-2b.zip (s3api delete-object). The PC's installed app runs 2b (see the c11 entry); the c12 install moves it to 2c.
-- **linuxsafe-120 c4818adf5 + d6f3c9828** (off test-120 dfcbeaa6b, 2 commits, local branch (its Mac worktree removed for disk space); PC tree
+- **linuxsafe-120 c4818adf5 + d6f3c9828 + 4c7de2393** (off test-120 dfcbeaa6b, 3 commits, local branch (its Mac worktree removed for disk space); PC tree
   S:\ls-agents\linuxsafe: repo + warm target, kept): Linux hosting safety C1 + C2, user-approved 2026-12-13.
   **C1** remote update put back = the app sends the last good version again (replaces sec-120's keep.tar put-back: nothing kept
   on the machine): owed record here (.update-send-back.json), mark there (.ls-update-pending, unit's ExecCondition/ExecStartPre
@@ -749,8 +749,24 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   LSCASE.CFG and BB_AZTEC found in the wrong case, 11 bots, rounds played, no denied/missing lines; running-sandbox probe
   current/old/stopped right. Fable: 3 more passes (owner-link abuse, RCON in argv, /run, probe fail-open, reinstall races,
   timezone, resolver), all fixed; automated review items (root listing, fail-open probe, missing lsm file) fixed.
-  **Still open:** the running-sandbox check covers the game only (not HLTV/voice/control); side services' lsjail errors aren't
-  surfaced in health; Landlock 6 scopes untested on a 6.12+ kernel; a kernel without Landlock runs unfenced (reported).
+  **4c7de2393 (last two closed + automated review):** lsjail never grants reads from links in a fenced folder (owners_links gone).
+  Per-server setting **extra_folders** (Entry; settings UI "Other folders its game may read"; MCP field shown + asks; not from the
+  phone) -> `--ro-owner '<path>'` in the game/HLTV units (remote::game_jail); checked at save on the machine (FOLDER_CHECK_PY:
+  real path never /, home, any server's real folder, SteamCMD/Steam, a runtime folder, or a last-part link) and by lsjail at start
+  on the opened fd. Old links only become **suggested_folders** (one look at a sync; account-owned, other disk; "the game may have
+  made them"); new servers skip it. /opt out of the system read list. Security check: HLTV/voice/control `svc_old` (vs unit file
+  and lsjail's mtime; lsjail replaced only when changed), fix `restart-side`; voice/control refused by their fence (failed or
+  auto-restart, this invocation, fixed token link/home/other only) -> health items with what to do, fix `control` (reinstall).
+  api_security_fix now takes State. **Merge notes:** Entry gains extra_folders, extra_folders_checked, suggested_folders (every Entry
+  literal elsewhere needs them, e.g. backup.rs); Change gains extra_folders, dismiss_suggested; new i18n keys
+  (servers.extraFolder*, serverDetails.otherFolders/foundLinked/...). No unit rev change (empty list = unit 16's text).
+  **Gates (4c7de2393):** full suite 1956 passed + the 5 known + safety::hooks_keep_into_the_app_store (flaky, passes alone); tsc 0;
+  bench: send-back proof, sandbox_proof, owner_folders_on_a_real_machine (planted link not offered, unreadable after restart; owner
+  folder readable; folder leading into another server refused at save and at start), side checks (old HLTV and fence-refused
+  shared control reported). Fable: 3 passes on this diff (migration auto-grant, /dev/shm retarget, other-server real paths,
+  game text in health, wrong verdicts), all fixed.
+  **Still open:** Landlock 6 scopes untested on a 6.12+ kernel; a kernel without Landlock runs unfenced (reported); the
+  hlmodels/take_log/gamesecrets moves stay on the all-servers write fence (low).
 - **memfix-120 fe466a5ee** (on 321554ca1, the tip c11 takes; worktree ~/loner-strike-memfix; PC tree S:\ls-agents\memfix):
   **Bot memory moves to Play > Bots > Memory** (the user's call: hundreds of bots in Play, nobody looks in Library). A tab beside
   AI & voice on your own game's Bots page: the switch first (+ one line that servers set theirs in each server), then a compact
