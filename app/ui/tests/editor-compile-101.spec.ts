@@ -132,7 +132,7 @@ test("playtest on a map bots don't know: teaching shows its time, Skip teaching 
   await expect(live.getByRole("button", { name: "Skip teaching, play now" })).toBeVisible();
   await expect(box).toContainText("Skip starts the game now. Bots will wander until they learn the map.");
   // the time ticks
-  await expect(teach.locator(".compile-step-time")).toHaveText(/^[1-9]\d* s$/, { timeout: 4000 });
+  await expect(teach.locator(".compile-step-time")).toHaveText(/^[1-9]\d* sec$/, { timeout: 4000 });
   await shot(page, "03-teaching", ".compile-steps-box");
   await live.getByRole("button", { name: "Skip teaching, play now" }).click();
   await expect.poll(() => calls.some((c) => c.name === "learn-stop")).toBe(true);
@@ -230,7 +230,7 @@ test("the map's last compile and playtest: errors shown, and the full logs open"
   };
   const { calls } = await setUp(page, { last });
   const box = page.getByTestId("compile-last");
-  await expect(box).toContainText("Last compile of qa_room: didn't finish 5 min ago, took 1 min 14 s, 2 problems, 1 warning.");
+  await expect(box).toContainText("Last compile of qa_room: didn't finish 5 min ago. Took 1 min 14 sec. 2 problems. 1 warning.");
   await expect(box).toContainText("The map leaks: there's a gap to the outside");
   await expect(box).toContainText("Brush 12 is inside out");
   await expect(box).toContainText("The map leaks, so it can't be finished.");
