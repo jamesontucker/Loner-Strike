@@ -818,6 +818,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **Retake tactics (tac-retake, brain)**: the entry just above c12's header (line ~806, 'Era retakes and saves') landed in the c11 list after the c11 cut; it goes into **c12**. Branch off ls-120cut10, rebases/merges onto ls-120cut11 (nav-analyze fix only). Doctrine default 12221 -> 192445.
 - **Voice pack 2c (voice pack 2 agent, 2026-12-13): voicepack2-120 dfbbe2b5e** (one commit on ae36b44e0, which c11 merged as
   fdd64f03d; worktree ~/loner-strike-vpack2). PACK {version "2c", https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip, sha256
   dd4927d47e254a502d6b919360b5acbdd04a64f5617ce177c338d4d0911c8899, 77,340,010 bytes, 245 voices}. **Uploaded and checked**
