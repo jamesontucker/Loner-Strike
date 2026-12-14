@@ -466,10 +466,10 @@ public round_setup()
 	if (g_creatures)
 		ls_comp_bots_hint("enemyclass ls_creature 1");
 	/* the wave hunters' styles by difficulty (the brain's ls_creature_style_mix, "pushers lurkers flankers" percent):
-	   a few on Easy, more each step up - flankers most of all, the ones that open a second gate */
+	   a few on Easy, more each step up - flankers most of all, the ones that open a second gate. (The C20 gate at 18/10/6 on Normal: 15-20 % more downs a wave; Normal is 12/6/4) */
 	if (g_creatures)
 	{
-		static const STYLE_MIX[4][] = { "10 6 2", "18 10 6", "24 14 14", "30 18 22" };
+		static const STYLE_MIX[4][] = { "6 4 0", "12 6 4", "20 12 10", "28 16 20" };
 		/* (lst_style_mix: a host's own mix instead, "pushers lurkers flankers"; "0 0 0" none) */
 		new mix[32];
 		get_pcvar_string(g_cStyleMix, mix, charsmax(mix));
