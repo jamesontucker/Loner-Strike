@@ -964,7 +964,7 @@ mod tests {
     fn the_pack() {
         let e = server("a", 27015);
         let on = remote_sh(&e, &PACK_ONLY);
-        assert!(on.contains(PACK.url) && on.contains(PACK.sha256) && on.contains("pack-1"), "{on}");
+        assert!(on.contains(PACK.url) && on.contains(PACK.sha256) && on.contains(&format!("pack-{}", PACK.version)), "{on}");
         assert!(on.contains("loner-strike/servers/a/cstrike/addons/amxmodx/data/gm_botvoice"));
         // the game's own files stay: each bot's voice, and the live clips
         assert!(on.contains("--exclude=./assigned.ini") && on.contains("case \"$n\" in live|preview) continue"));
