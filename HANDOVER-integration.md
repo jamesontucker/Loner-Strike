@@ -622,6 +622,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   against the plugin's limits), features 5/5, amxxpc clean. **c11 check:** an install on pack 1 picks up 2b by itself
   (Bots > AI & voice shows the pack, the games get pack.txt 2b, bots say "rush b" etc.); live lines restart on the new folder.
   PC: S:\ls-agents\vpack2 (repo copy + 18 GB target) and S:\ls-agents\voicefix\pack2, pack2b can go after the merge.
+  **The PC's installed c10 already runs 2b + this branch's gm_botvoice.amxx** (user, 2026-12-13): pack 2b's new clips and
+  lines.ini went into the app's store (kept as pack-1 with its "complete" mark: c10 never fetches pack 1, now off the mirror)
+  and into the tester server and the Steam cstrike (pack.txt stays "1"); gm_botvoice.amxx = c10's source + the voice-aware
+  pick. Backup + rollback: F:\ls-dev\backup-voicepack-20261213\rollback.ps1. The c11 install sees the store as an older
+  whole pack (in use until 2c/2b is fetched, then tidied) and puts the new pack and plugin in as usual.
 - **Playbooks: all 7 stock maps proven on both sides** under the declared rule (a book passes when it's at most 5 points worse than no
   plans, 120 rounds): **career-playbook f3692c714** (146 Career + 7 Tactics tests pass), **qp-books-120 1c7837b86** (8 Tactics + the
   MCP bot-style test pass), **tac-doctrine 8399f098** (already in the c10 brain ls-120cut10 - nothing to add there). Custom-map
