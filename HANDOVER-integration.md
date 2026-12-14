@@ -714,7 +714,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   on the real 2c zip, features 5/5. An install on 2b keeps it until 2c is whole, then the games get 2c once.
   **Mirror (keep only the latest, user 2026-12-13):** 2b stays while c11 pins it; once c12 ships with 2c, delete
   voices/gm_botvoice-2b.zip (s3api delete-object). The PC's installed app runs 2b (see the c11 entry); the c12 install moves it to 2c.
-- **linuxsafe-120 c4818adf5** (off test-120 dfcbeaa6b, 1 commit, local branch (its Mac worktree removed for disk space); PC tree
+- **linuxsafe-120 c4818adf5 + d6f3c9828** (off test-120 dfcbeaa6b, 2 commits, local branch (its Mac worktree removed for disk space); PC tree
   S:\ls-agents\linuxsafe: repo + warm target, kept): Linux hosting safety C1 + C2, user-approved 2026-12-13.
   **C1** remote update put back = the app sends the last good version again (replaces sec-120's keep.tar put-back: nothing kept
   on the machine): owed record here (.update-send-back.json), mark there (.ls-update-pending, unit's ExecCondition/ExecStartPre
@@ -728,7 +728,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   /proc/<pid>/root of a same-user program outside the sandbox (the watchdog, the app's SSH commands); refused with the fence,
   also at Landlock ABI 1 (Ubuntu 22.04's 5.15). lsrcon reads only a plain password file in its own server's folder. The security
   check gains "The game fenced in by the machine's kernel" (landlock in /sys/kernel/security/lsm).
-  **SERVICE_REV unit 15.** **Merge after memfix-120 (unit 14, in c11): keep 15**, and the unit asserts in remote.rs tests say 15.
+  **SERVICE_REV unit 16** (shared control unit 6, voice unit 6). **Merge after memfix-120 (unit 14, in c11): keep 16**, and the unit asserts in remote.rs tests say 16.
   Conflicts to expect with memfix: lsrcon in remote.rs service_sh (memfix rewrote it for the challenge: keep memfix's protocol and
   put this branch's password-file opening in front: realpath under servers/<own id>/, O_NOFOLLOW|O_NONBLOCK, S_ISREG, /proc/self/fd
   check); servers.rs sync_loop (service refresh now asks for a restart of a running server); `remote::exec_script` and
@@ -749,6 +749,26 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   sandbox; ls-voice's password file and the roles unit's lslink path; Landlock ABI 6 scoping (signals, abstract sockets); servers can
   still read each other's folders (writes are fenced); hlmodels/take_log/gamesecrets moves still on the all-servers fence; a kernel
   without Landlock runs unfenced (told in the security check). Needs a person: NEEDS-A-PERSON.md "Linux hosting safety (linuxsafe-120)".
+  **d6f3c9828 (follow-ups closed, coordinator 2026-12-13):** lsjail --reads (Landlock read+list): a server's programs read/list only
+  their own folder, SteamCMD's/Steam's client (ro), ~/loner-strike/bin, the system's (no / listing; resolver folder only under
+  /run or /usr); owners' links to their own folder on another disk readable (never another server's/home/above, opened where
+  checked); Landlock 6 scopes with fallback; `lsjail --abi`. RCON commands on lsrcon's stdin (never argv: /proc). Journal
+  inaccessible. ls-voice + ls-control serve/roles fenced (FENCE_PROBE_SH: asks the kernel via lsjail --abi and systemd,
+  **fails closed**: unreadable answer = @@FAIL before the unit is written; only no-Landlock / systemd-without-the-names leave
+  them unfenced, with SystemCallErrorNumber=ENOSYS, reported). Security check: running game's sandbox (start time vs unit
+  file, UTC, NeedDaemonReload) + side services' fence. Actions put-back / reinstall (MCP asks naming the server; UI on the
+  server page + list line; reason kept in the owed record; REINSTALLING guard; forgive only with this copy settled; "update"
+  goes through reinstall when owed). **More merge notes:** rcon.rs lsrcon() now `lsrcon <port> <pwfile> -` with
+  remote::exec_quick_input (memfix's lsrcon must read the command from stdin when its argument is "-"); control/agent.rs and
+  voice.rs units changed (their own revs bumped); new i18n keys (servers.reinstallLinuxOnly, servers.json sendBack.*).
+  **Gates (d6f3c9828):** full suite 1954 passed, the 5 known + safety::hooks_keep_into_the_app_store (passes alone; not
+  touched here); tsc 0; MCP 74 + route coverage; bench: send-back proof and sandbox_proof on unit 16; server A refused reading
+  or listing B's lsrcon.cfg/panel_rcon.ini/server.cfg and the servers folder, via links and /proc; hlds under the final fence:
+  LSCASE.CFG and BB_AZTEC found in the wrong case, 11 bots, rounds played, no denied/missing lines; running-sandbox probe
+  current/old/stopped right. Fable: 3 more passes (owner-link abuse, RCON in argv, /run, probe fail-open, reinstall races,
+  timezone, resolver), all fixed; automated review items (root listing, fail-open probe, missing lsm file) fixed.
+  **Still open:** the running-sandbox check covers the game only (not HLTV/voice/control); side services' lsjail errors aren't
+  surfaced in health; Landlock 6 scopes untested on a 6.12+ kernel; a kernel without Landlock runs unfenced (reported).
 - **memfix-120 fe466a5ee** (on 321554ca1, the tip c11 takes; worktree ~/loner-strike-memfix; PC tree S:\ls-agents\memfix):
   **Bot memory moves to Play > Bots > Memory** (the user's call: hundreds of bots in Play, nobody looks in Library). A tab beside
   AI & voice on your own game's Bots page: the switch first (+ one line that servers set theirs in each server), then a compact
