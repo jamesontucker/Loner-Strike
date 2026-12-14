@@ -96,6 +96,8 @@ html[data-cvd] :is(.career-round.them, .cv-r.lost, .wk-rstrip .l, .sim-round.w1,
   background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, .34) 0 2px, transparent 2px 5px);
 }
 html[data-cvd] .career-round-legend .career-round.them { background-size: 6px 6px; }
+/* (the Week's round strip and its legend: their own, more specific rules) */
+html[data-cvd] :is(.wk-page .wk-rstrip .career-round.l, .wk-lgd.l) { background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, .34) 0 2px, transparent 2px 5px); }
 /* status dots: running = a filled circle, trouble = a triangle, stopped = a ring (as before) */
 html[data-cvd] .side-dot.warn { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 10px; height: 9px; }
 html[data-cvd] .live.off-line::before { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
