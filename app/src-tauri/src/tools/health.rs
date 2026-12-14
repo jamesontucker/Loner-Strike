@@ -1355,13 +1355,20 @@ fn hash_hex(s: &str) -> String {
     sha2::Sha256::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// gm_simrec.amxx is there, built from this version of its source
+pub(crate) fn recorder_current(am: &Path) -> bool {
+    let out = am.join("plugins").join("gm_simrec.amxx");
+    let stamp = am.join("plugins").join("gm_simrec.amxx.src");
+    out.is_file() && std::fs::read_to_string(&stamp).map(|s| s.trim() == hash_hex(SIMREC_SMA)).unwrap_or(false)
+}
+
 /// Builds gm_simrec.amxx in the hidden server (once per version of its source); Career puts it
 /// in the player's own game the same way (career/mod.rs)
 pub(crate) fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> Result<(), String> {
     let out = am.join("plugins").join("gm_simrec.amxx");
     let stamp = am.join("plugins").join("gm_simrec.amxx.src");
     let hash = hash_hex(SIMREC_SMA);
-    if out.is_file() && std::fs::read_to_string(&stamp).map(|s| s.trim() == hash).unwrap_or(false) {
+    if recorder_current(am) {
         return Ok(());
     }
     let exe = am.join("scripting").join(crate::gamebin::AMXXPC);

@@ -537,3 +537,91 @@ async fn local_coop_real() {
     *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
     println!("LOCAL COOP PASS {}", json!({"night": n.id, "score": n.result.as_ref().map(|o| o.score), "lines": lines}));
 }
+
+/// The coach for Play (playcoach.rs) the real way: the coach turned on, a Classic Quick play start
+/// through the Play page's own route (app_api::api_launch, which adds the recorder and +localinfo
+/// ls_coach), the stand-in person on T among 9 bots, a 10 minute time limit; when the map ends the
+/// app makes the review (collect), which is printed and kept as the page's fixture
+/// (LS_COACH_FIXTURE/real.json). `cargo test local_coach_real -- --ignored --nocapture`
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_coach_real() {
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    let out = out_dir("coach");
+    // (nothing of an earlier run: the game's coach files and the reviews)
+    let simrec = g.dir.join("addons/amxmodx/data/simrec");
+    for e in std::fs::read_dir(&simrec).into_iter().flatten().flatten() {
+        if e.file_name().to_string_lossy().starts_with("coach_") {
+            let _ = std::fs::remove_file(e.path());
+        }
+    }
+    let _ = std::fs::remove_dir_all(crate::sys::app_dir().join("coach"));
+    crate::playcoach::save_settings(&crate::playcoach::Settings { on: true, ..Default::default() }).unwrap();
+    // (the server copy isn't a Steam install: the recorder is built here first, as Play builds it in a game)
+    let install = crate::steam::Install { hl: hl.clone(), kind: if cfg!(windows) { "windows".into() } else { "linux".into() }, bottle: None, games: vec!["cstrike".into()], dedicated: false };
+    crate::tools::health::ensure_recorder(&install, &g.dir.join("addons/amxmodx"), "the server copy").expect("the recorder builds");
+    install_launcher(out.clone());
+    *PSCRIPT.lock().unwrap() = "1:jointeam 1;1.3:joinclass 5".into();
+    let mut headers = HeaderMap::new();
+    headers.insert("x-panel", "1".parse().unwrap());
+    let settings = [("mp_timelimit".to_string(), "10".to_string())].into_iter().collect();
+    let req = crate::app_api::LaunchReq { map: Some(map.clone()), mode: Some("classic".into()), bots: Some(9), settings, ..Default::default() };
+    let (_, Json(v)) = crate::app_api::api_launch(State(st.clone()), headers, Some(axum::Extension(crate::server::OnComputer)), Json(req)).await;
+    assert!(v.get("ok").is_some(), "Quick play start: {v}");
+    let ini = std::fs::read_to_string(g.dir.join("addons/amxmodx/configs/plugins-gamemode.ini")).unwrap_or_default();
+    assert!(ini.contains("gm_simrec.amxx"), "the recorder is listed for this start");
+    // the map ends at the time limit; the review is made then (the game still open, on the next map)
+    let start = Instant::now();
+    let mut made: Vec<String> = vec![];
+    while start.elapsed() < Duration::from_secs(16 * 60) && server_alive() {
+        tokio::time::sleep(Duration::from_secs(15)).await;
+        let st2 = st.clone();
+        let (m, live) = blocking(move || crate::playcoach::collect(&st2)).await;
+        if !m.is_empty() {
+            made = m;
+            break;
+        }
+        if start.elapsed().as_secs() % 120 < 15 {
+            println!("{:?}: recording {live}", start.elapsed());
+        }
+    }
+    stop_all();
+    keep_logs(&g.dir, &out);
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    assert!(!made.is_empty(), "a review after the map ended (waited {:?})", start.elapsed());
+    let path = crate::sys::app_dir().join("coach/reviews").join(format!("{}.json", made[0]));
+    let text = std::fs::read_to_string(&path).unwrap();
+    let r: Value = serde_json::from_str(&text).unwrap();
+    let o = &r["outcome"];
+    println!("COACH REVIEW {} map {} score {} rounds {} you {} team {} bots {} minutes {}", r["id"], r["map"], o["score"], o["rounds"], r["you"], r["team"], r["bots"], r["minutes"]);
+    println!("notes: {}", o["coach"]);
+    println!("swings: {}", r["swings"]);
+    println!("tips: {}", r["tips"]);
+    println!("round 1: {}", r["more"][0]);
+    let rec = r["recording"].as_str().unwrap_or("");
+    let size = std::fs::metadata(crate::localdata::dir("tools/recordings").join(rec)).map(|m| m.len()).unwrap_or(0);
+    println!("recording {rec}: {size} bytes");
+    // AMX run time errors (the recorder's new lines)
+    let mut amx = String::new();
+    for e in std::fs::read_dir(&out).into_iter().flatten().flatten() {
+        let n = e.file_name().to_string_lossy().to_string();
+        if n.starts_with("amx_") && n.ends_with(".log") {
+            amx.push_str(&String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()));
+        }
+    }
+    let errors: Vec<&str> = amx.lines().filter(|l| l.contains("Run time error") || l.contains("gm_simrec")).take(8).collect();
+    println!("amx lines: {errors:?}");
+    std::fs::copy(&path, out.join("review.json")).unwrap();
+    if let Ok(dir) = std::env::var("LS_COACH_FIXTURE") {
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(Path::new(&dir).join("real.json"), &text).unwrap();
+    }
+    assert_eq!(r["you"], PERSON);
+    assert!(o["rounds"].as_u64().unwrap_or(0) >= crate::playcoach::MIN_ROUNDS as u64);
+    assert!(size > 0, "the recording is kept for Replay");
+    assert!(!amx.contains("Run time error"), "no AMX run time errors");
+    println!("LOCAL COACH PASS");
+}

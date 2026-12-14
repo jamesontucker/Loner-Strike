@@ -54,6 +54,8 @@ const Career = lazyPage(() => import("./views/career/Career"));
 // 2.0.0: Play > Practice (drills, the lineup library, your sessions)
 const Practice = lazyPage(() => import("./views/practice/Practice"));
 const BotMemory = lazyPage(() => import("./views/botmemory/BotMemory"));
+// 2.0.0: Play > Match reviews (the coach after a Quick play game)
+const Reviews = lazyPage(() => import("./views/coach/Reviews"));
 // the overlay window's panel (views/overlay)
 const LiveOverlay = lazyPage(() => import("./views/overlay/LiveOverlay"));
 
@@ -632,6 +634,7 @@ function Shell() {
               {section === "career" && <Career />}
               {section === "practice" && <Practice />}
               {section === "memory" && <BotMemory />}
+              {section === "reviews" && <Reviews />}
               {section === "maps" && <Maps current={online?.state.map} live={!!online} maps={allMaps} loading={mapsQ.isLoading} reload={refreshMaps} refresh={refresh} getMore={() => go("more")} />}
               {section === "bots" && (online || !lost) && <Bots data={online} refresh={refresh} />}
               {section === "match" && !online && !lost && <SavedSettingsPage cat={2} />}

@@ -977,11 +977,26 @@ pub(crate) fn save_bots(dir: &std::path::Path, bots: u32) -> std::io::Result<()>
     set_cfg_values(&data.join("global.cfg"), &[("bot_quota".into(), bots.min(31).to_string())])
 }
 
-async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<LaunchReq>) -> (StatusCode, Json<Value>) {
+pub(crate) async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<LaunchReq>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    (StatusCode::OK, Json(launch(&st, on.is_some(), req, StartExtra::default()).await))
+    // the coach (playcoach.rs): a Classic game is recorded for its review when it's on
+    let extra = {
+        let st2 = st.clone();
+        let mode = req.mode.clone().filter(|m| !m.is_empty());
+        let has_map = !req.menu;
+        tokio::task::spawn_blocking(move || {
+            let mode = mode.or_else(|| st2.game().map(|g| current_mode(&g))).unwrap_or_default();
+            crate::playcoach::for_start(&st2, &mode, has_map)
+        })
+        .await
+        .ok()
+        .flatten()
+        .map(|(args, plugins)| StartExtra { profile: None, args, plugins })
+        .unwrap_or_default()
+    };
+    (StatusCode::OK, Json(launch(&st, on.is_some(), req, extra).await))
 }
 
 /// Starts the game as Play asks (and a Career night, with `extra`): {"ok": true} or {"error"}

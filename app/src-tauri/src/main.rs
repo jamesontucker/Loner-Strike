@@ -82,6 +82,7 @@ mod sharing;
 mod share; // share cards: pictures of matches, plays, Career moments and creations to post
 mod smartchat;
 mod practice; // 2.0.0: Play > Practice (drills, lineups, sessions, Career off-nights)
+mod playcoach; // 2.0.0: Play > Match reviews (the coach after a Quick play game)
 mod saved;
 mod safety;
 mod sounds;
@@ -550,7 +551,7 @@ fn mac_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
         view = view.item(&MenuItemBuilder::with_id(format!("hub:{id}"), *label).accelerator(format!("CmdOrCtrl+{}", n + 1)).build(app)?);
     }
     let pages: [&[(&str, &str)]; 3] = [
-        &[("play", "Quick play"), ("practice", "Practice"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Effects"), ("addons", "Add-ons"), ("extras", "Rotation & extras"), ("players", "Players"), ("friends", "Play with friends"), ("browser", "Find servers")],
+        &[("play", "Quick play"), ("practice", "Practice"), ("reviews", "Match reviews"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Effects"), ("addons", "Add-ons"), ("extras", "Rotation & extras"), ("players", "Players"), ("friends", "Play with friends"), ("browser", "Find servers")],
         &[("servers", "Servers"), ("yourgame", "Your game"), ("moderation", "Moderation"), ("stats", "Stats"), ("admins", "Admins"), ("welcome", "Welcome page")],
         &[("maps", "Maps"), ("mods", "Mods"), ("skins", "Skins & models"), ("sounds", "Sounds"), ("more", "Get maps & more"), ("memory", "What bots remember")],
     ];

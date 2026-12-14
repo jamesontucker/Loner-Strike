@@ -427,6 +427,13 @@ pub fn source_of(stem: &str, reports: &std::path::Path) -> String {
         let name = rest.split('_').next().unwrap_or("");
         return if name.is_empty() { "A demo's path".into() } else { format!("Demo {name}") };
     }
+    // (a Play game the coach recorded: playcoach.rs; a Career night: career/mod.rs)
+    if stem.starts_with("coach-") {
+        return "Match review".into();
+    }
+    if stem.starts_with("career-") {
+        return "Career night".into();
+    }
     format!("File {stem}.csv")
 }
 
@@ -626,6 +633,8 @@ mod tests {
         assert_eq!(source_of("health-../x_de_dust2_1", &dir), "File health-../x_de_dust2_1.csv");
         assert_eq!(source_of("demo-TopFrag-DUST2only_de_dust2_1", &dir), "Demo TopFrag-DUST2only");
         assert_eq!(source_of("de_dust2_1794524249", &dir), "File de_dust2_1794524249.csv");
+        assert_eq!(source_of("coach-m1794524249_de_dust2_1794524249", &dir), "Match review");
+        assert_eq!(source_of("career-c1_w1_1_de_dust2_1796", &dir), "Career night");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -443,6 +443,7 @@
     "title": "Tonight's five",
     "theirs": "Their five",
     "you": "You",
+    "youMid": "you",
     "youNote": "You play. Your numbers come from what you do.",
     "bench": "On the bench",
     "pos": {
@@ -1070,7 +1071,18 @@
     "costPlace": "{{count}} of your {{deaths}} deaths came at {{place}}. They know you're there.",
     "costOpenings": "You lost {{lost}} of {{of}} opening duels, {{count}} of them {{name}}'s. You played most rounds a man down.",
     "tryTiming": "On their T side, their first kill came at {{place}} between {{from}} and {{to}}, in {{count}} of {{of}} rounds. Be there with two before then.",
-    "tryForce": "You forced {{count}} times and lost every one. Save, and buy together the round after."
+    "tryForce": "You forced {{count}} times and lost every one. Save, and buy together the round after.",
+    "play": {
+      "costPlace": "Your team died at {{place}} {{count}} times out of {{deaths}}. The {{them}} know you go there.",
+      "costOpenings": "Your team lost {{lost}} of {{of}} opening duels, {{count}} of them {{name}}'s, and played most rounds a player down.",
+      "tryTiming": "When the {{them}} were T, their first kill came at {{place}} between {{from}} and {{to}}, in {{count}} of {{of}} rounds. Be there with a teammate before then.",
+      "tryForce": "Your team forced {{count}} times and lost every one. When your team saves, save with them and buy together the round after.",
+      "keepTrades": "You traded a teammate's death {{count}} times. That's what wins pub rounds: keep staying close enough to do it.",
+      "keepOpenings": "You won {{won}} of the {{of}} opening duels you took. Keep taking them with a teammate close behind.",
+      "keepClutch": "You won a 1v{{vs}} in round {{round}}. You kept your head when the team was gone.",
+      "keepPlants": "You planted the bomb {{count}} times. Keep picking it up when nobody else does.",
+      "keepKd": "You went {{k}}-{{d}} with {{adr}} damage a round, the best on your team."
+    }
   },
   "quickLocked": "Career night: the map, bots and rounds are the night's. Manage it in Career.",
   "league": {
@@ -2424,6 +2436,8 @@
     "downEarly": "By 30 seconds we'd lost {{us}} to their {{them}}.",
     "buys": "We were on a {{ours}} buy, they were on a {{theirs}} buy.",
     "plans": "We ran {{plan}} against their {{theirs}}. Meetups missed: {{missed}}. Grenades that went wrong: {{bad}}.",
+    "plansPicked": "We ran {{plan}} against their {{theirs}}.",
+    "planOurs": "We ran {{plan}}.",
     "clutchTheirs": "{{who}} won a 1v{{vs}} for them.",
     "clutchOurs": "{{who}} won a 1v{{vs}} for us.",
     "ended": "It ended: {{why}}.",

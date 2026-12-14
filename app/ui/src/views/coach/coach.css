@@ -1,0 +1,71 @@
+/* Play > Match reviews (Reviews.tsx): Career's coach look (week.css wk-*, career.css), plus what
+   Play's reviews add: the list, the rounds that turned it, tips, a round opened in full. */
+.coach-page { gap: 14px; }
+.coach-page .wk-hdr { margin-bottom: 0; }
+.coach-page .wk-rbr { margin-top: 0; }
+.coach-page .wk-boards { margin-top: 0; }
+.coach-actions { justify-content: flex-end; }
+
+.coach-settings { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 24px; align-items: start; }
+.coach-settings .field { display: grid; gap: 6px; }
+.coach-keep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.coach-keep select { width: 100%; }
+.coach-keep-line { grid-column: 1 / -1; }
+.coach-rec { display: flex; align-items: center; gap: 8px; }
+.coach-empty { display: grid; gap: 10px; justify-items: start; }
+.coach-empty p { max-width: 60ch; }
+
+/* the list */
+.coach-list { display: grid; gap: 8px; }
+.coach-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; text-align: left; border: 0; border-left: 4px solid #4b5542; color: var(--bone); cursor: pointer; font: inherit; }
+.coach-card:hover { background: var(--panel-2); }
+.coach-card.won { border-left-color: var(--ok); }
+.coach-card.lost { border-left-color: var(--wk-red, #e0785a); }
+.coach-card-score { display: grid; gap: 2px; }
+.coach-card-score b { font: 800 30px/1 var(--wk-head); letter-spacing: .02em; }
+.coach-card-main { display: grid; gap: 3px; min-width: 0; }
+.coach-card-main > b { font-size: 17px; }
+.coach-card-note { color: var(--bone-dim); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* the rounds that turned it, and tips */
+.coach-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.coach-two h2 { margin-bottom: 10px; }
+.coach-swings ol, .coach-tips ul { display: grid; gap: 10px; }
+.coach-swing { display: grid; gap: 6px; justify-items: start; padding-left: 10px; border-left: 3px solid var(--ok); }
+.coach-swing.lost { border-left-color: var(--wk-bad); }
+.coach-swing p { font-size: 16px; line-height: 1.3; }
+.coach-swing-round { font: 800 20px/1 var(--wk-head); letter-spacing: .02em; color: var(--bone); background: none; border: 0; padding: 0; cursor: pointer; }
+.coach-swing-round:hover { color: var(--signal); }
+.coach-tips li { display: grid; gap: 3px; padding-left: 10px; border-left: 3px solid var(--signal); }
+.coach-tips li p:first-child { font-size: 16px; line-height: 1.3; }
+.coach-noreplay { margin-top: -6px !important; }
+
+/* the round strip's numbers as buttons (Play's reviews open that round) */
+.wk-strip-btn { all: unset; display: block; width: 100%; cursor: pointer; }
+.wk-strip-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+
+/* a round opened in full */
+.coach-round { display: grid; gap: 12px; }
+.coach-round h3 { font-size: 14px; color: var(--bone-dim); font-weight: 600; margin: 6px 0 4px !important; text-transform: uppercase; letter-spacing: .04em; }
+.coach-round-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px 22px; }
+.coach-round-grid > div { display: grid; gap: 3px; align-content: start; justify-items: start; }
+.coach-deaths { display: grid; gap: 3px; font-size: 14px; }
+.wk-page .wk-why-answer ul.coach-deaths { list-style: none !important; padding-left: 0 !important; margin: 0 !important; }
+.coach-deaths li { padding-left: 8px; border-left: 3px solid transparent; }
+.coach-deaths li.ours { border-left-color: var(--wk-bad); }
+.coach-deaths li.theirs { border-left-color: var(--ok); }
+.coach-trade.no { color: var(--wk-bad); }
+.coach-trade.yes { color: var(--bone-dim); }
+.coach-yours { margin-top: 6px !important; font-weight: 600; }
+.coach-rtab td.nw { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .coach-two, .coach-settings, .coach-round-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .coach-card { grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
+  .coach-card-score b { font-size: 24px; }
+  .coach-keep { grid-template-columns: minmax(0, 1fr); }
+  /* (the phone table keeps round, side, score, the coach and Why?) */
+  .coach-rtab th:nth-child(6), .coach-rtab td:nth-child(6) { display: none; }
+}

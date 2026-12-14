@@ -8,7 +8,7 @@
 //!
 //! Recording rows:
 //!   S,t,id,team,x,y,z,vx,vy,vz,yaw,pitch,duck,ground,weapon,clip,keys,hp,venemy,enemydist,matedist
-//!   F,t,id,weapon,speed,duck,ground   H,t,attacker,victim,damage,hitgroup
+//!   F,t,id,weapon,speed,duck,ground   H,t,attacker,victim,damage,hitgroup[,grenade]
 //!   K,t,killer,victim,headshot,weapon R,t,start|end   P,id,name,bot
 //!   C,t,id,team,text                  E,t,id,event,detail
 
@@ -155,6 +155,9 @@ pub struct Hit {
     pub victim: u8,
     pub damage: f32,
     pub hitgroup: u8,
+    /// a grenade's damage (the 7th field; older recordings: never)
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub nade: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -373,7 +376,7 @@ pub fn parse_recording(r: impl BufRead) -> Result<Recording, String> {
                 }
                 "F" if f.len() >= 6 => rec.shots.push(Shot { t: num(f[1])?, id: id_of(f[2])?, weapon: small(f[3])?, speed: num(f[4])?, duck: f[5].trim() == "1" }),
                 "H" if f.len() >= 6 => {
-                    rec.hits.push(Hit { t: num(f[1])?, attacker: id_of(f[2])?, victim: id_of(f[3])?, damage: num(f[4])?, hitgroup: small(f[5])? })
+                    rec.hits.push(Hit { t: num(f[1])?, attacker: id_of(f[2])?, victim: id_of(f[3])?, damage: num(f[4])?, hitgroup: small(f[5])?, nade: f.get(6).is_some_and(|x| x.trim() == "1") })
                 }
                 "K" if f.len() >= 6 => kills_raw.push((num(f[1])?, id_of(f[2])?, id_of(f[3])?, f[4].trim() == "1", f[5].trim().to_string())),
                 "R" if f.len() >= 3 => marks.push((num(f[1])?, f[2].trim() == "start", f.get(3).and_then(|w| w.trim().parse::<u8>().ok()).filter(|w| (1..=2).contains(w)))),

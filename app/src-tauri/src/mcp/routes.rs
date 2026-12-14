@@ -516,6 +516,13 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/practice/jumpthrow"),
     ("GET", "/api/practice/placed"),
     ("POST", "/api/practice/placed/clear"),
+    // 2.0: Play > Match reviews (playcoach.rs)
+    ("GET", "/api/coach"),
+    ("POST", "/api/coach/settings"),
+    ("GET", "/api/coach/reviews"),
+    ("GET", "/api/coach/reviews/:id"),
+    ("GET", "/api/coach/reviews/:id/why/:round"),
+    ("POST", "/api/coach/reviews/:id/delete"),
     ("GET", "/api/tools/tactics/:name"),
     ("GET", "/api/tools/tactics/:name/marks"),
     ("GET", "/api/tools/tactics/:name/results"),
@@ -966,6 +973,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/practice/jumpthrow", &["key"]),
     ("/api/practice/lineups/:map/delete", &["id"]),
     ("/api/practice/drills/:id/delete", &[]),
+    ("/api/coach/reviews/:id/delete", &[]),
     ("/api/tools/overview/:name/install", &["format", "res", "style", "roofs", "cut", "orient", "outline", "marks", "background"]),
     ("/api/tools/playercfg/remove", &["game"]),
     ("/api/tools/playercfg/restore", &["game"]),
@@ -1807,6 +1815,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     // Play > Practice: starting a drill starts (or switches) the game; an off-night changes a
     // Career; a jump throw key goes into the game's own config; deleting a drill or a lineup can't
     // be undone
+    // a match review and its recording go for good (the question names the game)
+    if route == "/api/coach/reviews/:id/delete" {
+        return Policy::Ask(crate::playcoach::delete_question(parts.get(4).copied().unwrap_or("")));
+    }
     if route == "/api/practice/start" {
         return Policy::Ask("start the game in a practice drill (or switch the running game to it)".into());
     }
@@ -1981,6 +1993,7 @@ pub const CHANGES: &[&str] = &[
     "/api/practice/routes/:map",
     "/api/practice/do",
     "/api/practice/placed/clear",
+    "/api/coach/settings",
     // (a standalone export: a new zip in the app's own exports folder, from what's saved)
     "/api/tools/export/standalone",
     // 2.0 onboarding: "turn features on when they finish", and pausing or resuming the downloads going now
@@ -2304,6 +2317,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/fastdl", "fast downloads from Loner-Strike's own mirror: a server's files players may need, prepared and checked (the mirror's owner only)"),
     ("/api/tools/hints", "map hints for the bot brain (maps/<map>.lsh): read, save, import waypoint files (SyPB, YaPB, E-Bot, PODBot)"),
     ("/api/tools/tactics", "Tactics: plans people make for the bots on a map (maps/<map>.lsp). GET :map (plans, playbooks, saved throws, limits, templates), :map/marks (bomb sites and spawns), :map/results (how each plan did in games), :map/shared (plans that came with the map). POST :map/save {plans, books, delete_throws, rename_throws} and :map/shared/add (both ask)"),
+    ("/api/coach", "Play > Match reviews, the coach for Play games: on/off (off by default; when on, a Classic Quick play game in the person's own game is recorded for its review), how many recordings are kept and the disk cap, the list of reviews, one review (round by round: who died where and how, trades, grenades, each side's buy, the coach's notes, the biggest swing rounds, tips for the person), the coach's answer to why a round was won or lost, deleting a review"),
     ("/api/practice", "Play > Practice: drills (grenades, aim, targets, deathmatch, prefire, retakes, executes, your own, and ones from Community: id cm-<key>, author and community {key, url} on each; deleting one removes it like Community's uninstall; an id naming any other Community creation is refused), the grenade lineup library, prefire routes, starting a drill, actions in a running drill, session results with the mistakes list, Career off-nights"),
     ("/api/tools/balance", "the mode balance tester: bots play a mode several times at each skill; reports say which side wins too often"),
     ("/api/tools/demos/clip", "demo to clip: a stretch of a demo as an MP4 or GIF small enough for Discord"),

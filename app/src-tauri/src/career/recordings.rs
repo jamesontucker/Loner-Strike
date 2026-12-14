@@ -26,10 +26,16 @@ pub fn set(c: &mut Career, keep: u32, cap_mb: u64) {
 /// letters, digits, dots, dashes and underscores, never a path (a save from elsewhere could say
 /// anything there)
 pub fn plain_name(name: &str) -> bool {
+    plain_name_of(name, "career-")
+}
+
+/// A recording's plain name with its owner's prefix (career- for Career, coach- for Play's match
+/// reviews, playcoach.rs)
+pub fn plain_name_of(name: &str, prefix: &str) -> bool {
     let p = std::path::Path::new(name);
     let mut parts = p.components();
     let one = matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(_)), None));
-    one && name.starts_with("career-")
+    one && name.starts_with(prefix)
         && name.to_ascii_lowercase().ends_with(".csv")
         && name.len() <= 200
         && !name.contains("..")
@@ -39,7 +45,12 @@ pub fn plain_name(name: &str) -> bool {
 /// The recording's file, only when it's a plain name and really in the recordings folder (no link
 /// pointing out of it)
 pub fn file_in(dir: &std::path::Path, name: &str) -> Option<std::path::PathBuf> {
-    if !plain_name(name) {
+    file_in_of(dir, name, "career-")
+}
+
+/// file_in for a prefix of its own (plain_name_of)
+pub fn file_in_of(dir: &std::path::Path, name: &str, prefix: &str) -> Option<std::path::PathBuf> {
+    if !plain_name_of(name, prefix) {
         return None;
     }
     let joined = dir.join(name);
@@ -68,21 +79,20 @@ pub fn kept(c: &Career, dir: &std::path::Path) -> Vec<(String, String, u64)> {
         .collect()
 }
 
-/// Trims to the settings: beyond the last N (big nights aside), then the oldest until under the
-/// cap (big nights aside). Returns the files removed.
-pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
-    let (keep, cap) = settings(c);
-    let all = kept(c, dir);
+/// Which recordings go, from (id, size in bytes, always kept) oldest first: the ordinary ones
+/// beyond the last `keep`, then the oldest ordinary ones until the total is under `cap_mb`.
+/// Career's nights and Play's match reviews (playcoach.rs) both keep theirs this way.
+pub fn to_trim(all: &[(String, u64, bool)], keep: u32, cap_mb: u64) -> Vec<String> {
     let mut gone: Vec<String> = Vec::new();
-    let ordinary: Vec<&(String, String, u64)> = all.iter().filter(|(id, _, _)| !big(id)).collect();
+    let ordinary: Vec<&(String, u64, bool)> = all.iter().filter(|(_, _, big)| !big).collect();
     if ordinary.len() > keep as usize {
         for (id, _, _) in &ordinary[..ordinary.len() - keep as usize] {
             gone.push(id.clone());
         }
     }
-    let mut total: u64 = all.iter().filter(|(id, _, _)| !gone.contains(id)).map(|x| x.2).sum();
-    for (id, _, size) in &ordinary {
-        if total <= cap * 1024 * 1024 {
+    let mut total: u64 = all.iter().filter(|(id, _, _)| !gone.contains(id)).map(|x| x.1).sum();
+    for (id, size, _) in &ordinary {
+        if total <= cap_mb * 1024 * 1024 {
             break;
         }
         if !gone.contains(id) {
@@ -90,6 +100,15 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
             total = total.saturating_sub(*size);
         }
     }
+    gone
+}
+
+/// Trims to the settings: beyond the last N (big nights aside), then the oldest until under the
+/// cap (big nights aside). Returns the files removed.
+pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
+    let (keep, cap) = settings(c);
+    let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, big(&id))).collect();
+    let gone = to_trim(&all, keep, cap);
     let mut files = Vec::new();
     for id in gone {
         let Some(n) = c.night_mut(&id) else { continue };

@@ -1,0 +1,9 @@
+/* The coach's switch (CoachSwitch.tsx), in Quick play's form and on Match reviews */
+.coach-switch-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.coach-switch .same-as { display: block; margin-top: 4px; }
+.coach-live { display: flex; align-items: center; gap: 8px; }
+.coach-dot { width: 9px; height: 9px; border-radius: 50%; background: #e0785a; flex: none; animation: coach-blink 1.6s ease-in-out infinite; }
+@keyframes coach-blink { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .coach-dot { animation: none; } }
+.coach-switch-row .seg { flex: 1 1 auto; }
+.coach-switch .seg button { flex: 1 1 0; }

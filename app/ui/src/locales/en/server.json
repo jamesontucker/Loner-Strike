@@ -433,6 +433,11 @@
     "twice": "/{{word}} is there twice.",
     "unknownCommand": "There's no chat command like that."
   },
+  "coach": {
+    "couldntSave": "Couldn't save the coach's settings ({{reason}}).",
+    "noReview": "That match review isn't here (it may have been removed).",
+    "noRound": "That round isn't in the game."
+  },
   "community": {
     "aMuteCanLastA": "A mute can last a year at most. Pick \"until removed\" for longer.",
     "couldntDeleteTheStatsFile": "Couldn't delete the stats file ({{reason}}).",

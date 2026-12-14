@@ -2,17 +2,16 @@
 // the coach's three notes with their rounds, then every round: side, score, how it ended, the
 // first death, the coach's note, and the coach's answer to "why?" for any round.
 import { Fragment, useEffect, useState } from "react";
-import { ON_THIS_COMPUTER, postJson, useActions } from "../../api";
+import { postJson, useActions } from "../../api";
 import { fmtDate, useT } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
+import { CoachNotes, notedRounds, RoundStrip, sortNotes, WhyAnswer, type Why } from "./coachKit";
 import { gk } from "./parts";
 import { Board } from "./ResultPage";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Night, type Outcome } from "./types";
-import { clanName, outcomeOf, picked, roundName, useReplay } from "./weekKit";
+import { clanName, outcomeOf, picked, roundName } from "./weekKit";
 import "./week.css";
-
-type Why = { round: number; won: boolean; reasons: { key: string; args: Record<string, unknown> }[]; said: string | null };
 
 export default function WhyLost({ view, openTab }: TabProps) {
   const { t } = useT("career");
@@ -21,14 +20,12 @@ export default function WhyLost({ view, openTab }: TabProps) {
   const [id] = useState(() => picked("why"));
   const n = done.find((d) => d.id === id) ?? [...done].reverse().find((d) => outcomeOf(d.result!) === "lost") ?? done[done.length - 1];
   const [filter, setFilter] = useState<"all" | "cost" | "calls">("all");
-  const replay = useReplay();
   if (!n || !n.result) return <p className="panel muted">{t("result.none")}</p>;
   const r = n.result;
   const vs = clanName(c, n.vs);
   const out = outcomeOf(r);
-  const notes = [...(r.coach ?? [])].sort((a, b) => ["cost", "try", "keep"].indexOf(a.kind) - ["cost", "try", "keep"].indexOf(b.kind));
-  const noted = new Map<number, { text: string; kind: string }>();
-  for (const x of notes) for (const rn of x.rounds) if (!noted.has(rn)) noted.set(rn, { text: t(x.key, x.args as Record<string, string>), kind: x.kind });
+  const notes = sortNotes(r.coach ?? []);
+  const noted = notedRounds(notes, t);
   const name = (id: string) => (id === "you" ? t("lineup.you") : c.players.find((p) => p.id === id)?.name ?? id);
   const ourSide = (i: number) => {
     const x = r.log[i];
@@ -43,7 +40,6 @@ export default function WhyLost({ view, openTab }: TabProps) {
   const day = n.at ? fmtDate(n.at * 1000, { weekday: "long" }) : "";
   const sub = [day, roundName(c, n) || t(`night.${n.kind}`), r.map].filter(Boolean).join(", ");
   const half = n.maxrounds / 2;
-  const pinKind = (k: string) => (k === "cost" ? "bad" : k === "keep" ? "ok" : "tip");
   return (
     <div className="wk-page wk-why">
       <section className="wk-hdr">
@@ -56,19 +52,7 @@ export default function WhyLost({ view, openTab }: TabProps) {
         </div>
       </section>
       {notes.length > 0 ? (
-        <section className="wk-whyn">
-          {notes.map((x, i) => (
-            <div key={i} className={`wk-box wk-wn ${pinKind(x.kind)}`}>
-              <h3>{t(`week2.why.kind.${x.kind}`)}</h3>
-              <p>{t(x.key, x.args as Record<string, string>)}</p>
-              {x.replay && ON_THIS_COMPUTER ? (
-                <BusyButton className="wk-btn wk-small" busy={replay.opening(`w${i}`)} label={x.rounds.length ? t("week2.why.watchRounds", { count: x.rounds.length, rounds: x.rounds.join(", ") }) : t("result.watchReplay")} busyLabel={t("result.opening")} onClick={() => replay.open(`w${i}`, x.replay![0], x.replay![1])} />
-              ) : (
-                x.rounds.length > 0 && <p className="wk-sm wk-dim">{t("result.coachRounds", { rounds: x.rounds.join(", ") })}</p>
-              )}
-            </div>
-          ))}
-        </section>
+        <CoachNotes notes={notes} />
       ) : (
         <p className="panel muted">{t("result.coachNone")}</p>
       )}
@@ -81,17 +65,7 @@ export default function WhyLost({ view, openTab }: TabProps) {
             {judged > 0 && <button type="button" aria-pressed={filter === "calls"} onClick={() => setFilter("calls")}>{t("week2.why.calls")}</button>}
           </div>
         </div>
-        <ol className="wk-rstrip career-rounds" style={{ gridTemplateColumns: `repeat(${r.log.length}, minmax(0, 1fr))` }}>
-          {r.log.map((x, i) => {
-            const label = t(x.w === 0 ? "week2.why.stripWon" : x.w === 1 ? "week2.why.stripLost" : "week2.why.stripDraw", { n: i + 1 }) + (noted.has(i + 1) ? t("week2.why.stripNote") : "");
-            return (
-              <li key={i} className={`career-round ${x.w === 0 ? "w us" : x.w === 1 ? "l them" : "d draw"}${noted.has(i + 1) ? " c" : ""}${i === half ? " second-half" : ""}`} title={label} aria-label={label}>{i + 1}</li>
-            );
-          })}
-        </ol>
-        <p className="wk-sm wk-dim wk-legend">
-          <i className="wk-lgd w" /> {t("week2.why.legendWon")} <i className="wk-lgd l" /> {t("week2.why.legendLost")} <span className="wk-u">{t("week2.why.legendUnder")}</span>{t("week2.why.legendNote")}
-        </p>
+        <RoundStrip log={r.log} noted={noted} half={half} />
         <div className="wk-rtab-wrap">
           <table className="wk-rtab">
             <thead>
@@ -144,13 +118,6 @@ function RoundRow({ c, n, r, i, side, first, note, name, clock }: { c: CareerDat
       if (failed(v)) return toast(v.error, true);
       setAns(v as Why);
     }, t("why.asking"));
-  const words = (w: { key: string; args: Record<string, unknown> }) => {
-    const a = { ...w.args } as Record<string, string | number | boolean>;
-    if (w.key === "why.ended") a.why = t(`result.why.${String(w.args.why ?? "")}`);
-    if (typeof a.by === "string" && a.by === "you") a.by = t("lineup.you");
-    if (typeof a.of === "string" && a.of === "you") a.of = t("lineup.you");
-    return t(w.key, a as Record<string, string | number>);
-  };
   return (
     <Fragment>
       <tr className={note ? (note.kind === "keep" ? "nok" : "nbad") : ""}>
@@ -166,11 +133,7 @@ function RoundRow({ c, n, r, i, side, first, note, name, clock }: { c: CareerDat
         <tr className="wk-why-answer">
           <td />
           <td colSpan={6}>
-            <div className="career-why-answer" aria-live="polite">
-              <b>{t(ans.won ? "why.titleWon" : "why.titleLost", { n: ans.round + 1 })}</b>
-              {ans.said && <span className="career-why-said"> &ldquo;{ans.said}&rdquo;</span>}
-              <ul>{ans.reasons.map((w, k) => <li key={k}>{words(w)}</li>)}</ul>
-            </div>
+            <WhyAnswer ans={ans} />
           </td>
         </tr>
       )}
