@@ -1460,7 +1460,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Maps:** Death Race ships with three: deathrace_simple, deathrace_toronto, deathrace_seaside (the user, 2026-12-14). calle,
   badday and jailbreak_b2 are out. The app side still lists the old eight maps in deathrace-120
   (plugins/configs/gamemodes/maps/deathrace.txt and catalog/parts/mode-deathrace.json, with no toronto or seaside); the app owner has to change the
-  map list and ship seaside (GameBanana 459237, CC BY-NC-ND - redistribution needs the author's OK) and its nav (learned by the map scout,
+  map list and ship seaside (GameBanana 459237, CC BY-NC-ND; the user 2026-12-14: ship it unchanged and credit its author like the other bundled maps, no permission ask) and its nav (learned by the map scout,
   bench ~/drace-scout/keep/navs) before the cut.
   **Per map on the final brain (bench, 10 bots, 9-min rounds, AMXX errors 0 everywhere):**
 
