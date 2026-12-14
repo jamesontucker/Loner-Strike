@@ -227,7 +227,7 @@ new g_SeedAt, g_SeedStep
 new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt, Float:g_TripR[512], Float:g_TripH[512]   // (the blocks within SUPPLY_WALK of each place; each block's area)
 #define SUPPLY_WALK 700.0
 new Float:g_OutUntil[33]                                  // (step_aside: sent out of a block's place, till then)
-new g_AdRounds, g_AdSig, g_AdRecent, g_AdSeen, Float:g_AdRate = 0.5, Float:g_AdGain = 1.0, g_AdSide                                  // (adapt's memory: rounds this map has had, its files' signature)
+new g_AdRounds, g_AdSig, g_AdRecent, g_AdSeen, Float:g_AdRate = 0.5, Float:g_AdGain = 1.0, g_AdSide, Float:g_AdExt = 0.5                                  // (adapt's memory: rounds this map has had, its files' signature)
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
@@ -3511,11 +3511,28 @@ adapt(bool:won)
 		g_AdSeen++
 	g_AdRate += 0.125 * ((won ? 1.0 : 0.0) - g_AdRate)
 	new side = g_AdRate > 0.62 ? 1 : g_AdRate < 0.38 ? -1 : 0
+	// (on its way back toward even - the rate 0.06 off its furthest on this side - the gain comes down already,
+	// not only once it's crossed: the smoothed rate lags some eight rounds, and castle's damage, its gain at
+	// the top the whole way, went on climbing to 1.8-2.0 where 1.2-1.3 was even, then the builders won 64%)
 	if (side && side == g_AdSide)
-		g_AdGain = floatmin(1.0, g_AdGain * 1.25)
+	{
+		if ((side < 0 && g_AdRate > g_AdExt + 0.06) || (side > 0 && g_AdRate < g_AdExt - 0.06))
+		{
+			g_AdGain = floatmax(0.25, g_AdGain * 0.7)
+			g_AdExt = g_AdRate
+		}
+		else
+			g_AdGain = floatmin(1.0, g_AdGain * 1.15)
+		g_AdExt = side < 0 ? floatmin(g_AdExt, g_AdRate) : floatmax(g_AdExt, g_AdRate)
+	}
 	else if (side && g_AdSide && side != g_AdSide)
+	{
 		g_AdGain = floatmax(0.25, g_AdGain * 0.5)
-	else if (!side)
+		g_AdExt = g_AdRate
+	}
+	else if (side)
+		g_AdExt = g_AdRate
+	else
 		g_AdGain = floatmax(0.25, g_AdGain * 0.95)
 	if (side)
 		g_AdSide = side
@@ -3652,6 +3669,7 @@ nohd_note(k, bool:built)
 		g_AdRate = 0.5
 		g_AdGain = 1.0
 		g_AdSide = 0
+		g_AdExt = 0.5
 	}
 }
 
@@ -3748,6 +3766,7 @@ adapt_load()
 	g_AdRate = rate
 	g_AdGain = gain
 	g_AdSide = side
+	g_AdExt = rate
 	new pDmg = get_cvar_pointer("bb_bot_damage")
 	if (pDmg)
 		set_pcvar_float(pDmg, floatclamp(dmg, 0.6, 6.0))
