@@ -51,7 +51,7 @@ enum { PH_IDLE = 0, PH_PREPARE, PH_WAVE, PH_BREAK, PH_OVER };
    falls back to an older type on a server that doesn't have it yet. docs/notes/W1.md has the
    round table. */
 /* the round table (what each round brings) is gm_components' (ls_wave_table) */
-new g_cWaves, g_cDiff, g_cPrepare, g_cBreak, g_cRevive, g_cDrops, g_cCreatures, g_cDefenders, g_cWaveMoney, g_cWaitHuman, g_cOverrun, g_cLastChance, g_cLives, g_cBaseRadius, g_cBuyAnywhere, g_cShopScale;
+new g_cWaves, g_cDiff, g_cPrepare, g_cBreak, g_cRevive, g_cDrops, g_cCreatures, g_cDefenders, g_cWaveMoney, g_cWaitHuman, g_cOverrun, g_cLastChance, g_cLives, g_cBaseRadius, g_cBuyAnywhere, g_cShopScale, g_cStyleMix;
 
 new Float:g_gunNext[33];
 new g_botGunsBought;
@@ -213,6 +213,7 @@ public plugin_init()
 
 	g_cWaves = register_cvar("lst_waves", "0");
 	g_cDiff = register_cvar("lst_difficulty", "1");
+	g_cStyleMix = register_cvar("lst_style_mix", "");
 	g_cPrepare = register_cvar("lst_prepare", "45");
 	g_cBreak = register_cvar("lst_break", "20");
 	g_cRevive = register_cvar("lst_revive", "30");
@@ -469,7 +470,12 @@ public round_setup()
 	if (g_creatures)
 	{
 		static const STYLE_MIX[4][] = { "10 6 2", "18 10 6", "24 14 14", "30 18 22" };
-		server_cmd("ls_creature_style_mix ^"%s^"", STYLE_MIX[clamp(get_pcvar_num(g_cDiff), 0, 3)]);
+		/* (lst_style_mix: a host's own mix instead, "pushers lurkers flankers"; "0 0 0" none) */
+		new mix[32];
+		get_pcvar_string(g_cStyleMix, mix, charsmax(mix));
+		if (!mix[0] || contain(mix, "^"") >= 0 || contain(mix, ";") >= 0)
+			copy(mix, charsmax(mix), STYLE_MIX[clamp(get_pcvar_num(g_cDiff), 0, 3)]);
+		server_cmd("ls_creature_style_mix ^"%s^"", mix);
 	}
 	clear_defenders();
 	for (new p = 1; p <= MaxClients; p++)
