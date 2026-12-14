@@ -12655,17 +12655,6 @@ stock down_tick()
 			set_pev(d, pev_flags, pev(d, pev_flags) & ~FL_NOTARGET);
 			render(d, kRenderFxNone, 0, 0, 0, kRenderNormal, 255);
 			user_kill(d, 1);
-			/* (user_kill is the game's kill command, which refuses a player the game doesn't count as fully
-			   joined yet - the Career stand-in person: left standing on 1 HP out of the downed state, it went
-			   down a second time) */
-			if (is_user_alive(d))
-			{
-				new Float:frags;
-				pev(d, pev_frags, frags);
-				set_pev(d, pev_health, 0.0);
-				ExecuteHamB(Ham_Killed, d, d, 0);
-				set_pev(d, pev_frags, frags);
-			}
 			continue;
 		}
 		/* the revive goals again every 3 s, where they lie now (they crawl): the brain's goal runs
@@ -12959,11 +12948,10 @@ stock up_offers(p)
 	   than 2 isn't offered turrets or the box (balance stands: the box and turrets took the
 	   money, 6-8 perks for 6 bots by round 10); the box once a round each */
 	new bool:perksFirst = g_nperks[p] < 2 && perks_sold();
-	/* then the gun: from the break before round 4, with a perk and a level-1 gun, no more perks until a bench
-	   upgrade (stands: bots bought perks 3 and 4 and never the bench; with 2 perks from round 6
-	   the bench came 0-1 times a stand on ls_lab - most bots never had a second perk) */
+	/* then the gun: from round 6, with 2 perks and a level-1 gun, no more perks until a bench
+	   upgrade (stands: bots bought perks 3 and 4 and never the bench) */
 	new w = gun_of(p);
-	new bool:benchFirst = g_nperks[p] >= 1 && g_wave >= 3 && w && wpn_level(w) == 1 && count_comps(K_BENCH) > 0;
+	new bool:benchFirst = g_nperks[p] >= 2 && g_wave >= 6 && w && wpn_level(w) == 1 && count_comps(K_BENCH) > 0;
 	if (!perksFirst && g_turPrice > 0 && g_turBots && turret_count(p) < g_turPer)
 	{
 		/* where: a gate (barricade), a different one per bot */
