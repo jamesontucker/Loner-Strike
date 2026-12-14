@@ -1446,6 +1446,25 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Needs a person:** NEEDS-A-PERSON.md "Bot hearing: walking and crouching behind a wall". Results: PC
   S:\ls-agents\hearing\res (ht9_* final hearing, ht7_* before/after, hab_*_ship3/ctl3 final A/B); scripts in the Mac scratchpad
   hear/ (ls_heartest.sma, tools/heard.py, htsum.py, navpts.py, abrun.py) and S:\ls-agents\hearing.
+- **Death Race brain for c12 (track B, 2026-12-14): branch ls-deathrace-c12, 1d95815e** (~/regamedll-drace-c12), from ls-120cut11 ac9887df.
+  It merges track A's ls-deathrace-a 14d9e2da (a183, merge ea732a14) and track B's ls-deathrace-b f92a642f (b167, merge 1d95815e).
+  Every change is gated to Death Race; cut11's deathrun-only rules are kept and gated off in Death Race. Track B's opt-in test bits
+  moved to bot_ls_drtest3 (all off by default). Details: ~/loner-strike-sim/HANDOVER-deathrace.md, "scope change and c12 merge".
+  **Builds:** Windows F:\ls-dev\brain-drace-c12a.dll **b6787d0fbbf7** (+pdb; F:\ls-dev\c12dr\rgc12a.cmd, own clone F:\ls-dev\c12dr\rg,
+  0 errors); Linux bench ~/drace-b/cs-c12a.so **1ad594139e5c** (0 undefined symbols).
+  **Maps:** Death Race ships with three: deathrace_simple, deathrace_toronto, deathrace_seaside (the user, 2026-12-14). calle,
+  badday and jailbreak_b2 are out. The app side still lists the old eight maps in deathrace-120
+  (plugins/configs/gamemodes/maps/deathrace.txt and catalog/parts/mode-deathrace.json, with no toronto or seaside); the app owner has to change the
+  map list and the shipped maps/navs to the three before the cut.
+  **Regression on cs-c12a.so (bench, 10-12 bots):**
+  - simple: 6/6 rounds finished, stuck 0.8-1.0 a round, 0 crate deaths.
+  - toronto: 4/4 finished, stuck 1.3-4.3, crate deaths 0.3-0.7 (A-only merge 1.0-1.3 / 1.0-1.3).
+  - deathrun_death: 77% (33/43) vs cut11 cs-c11b.so 84% (27/32).
+  - crash_egypt: 41% (24/58) vs cut11 29% (19/65; the known "a hole ahead" stall).
+  - dust2 fixed-roster A/B, 4x10 min: 33 rounds / 183 kills / CT-T 4-22 vs cs-dr 33 / 193 / 5-21.
+  - AMXX errors 0 everywhere.
+  **Pending:** track A fast-forwards ls-deathrace-c12 to its ls-deathrace-c12a (a184-a195: seaside, toronto, hurts tested exactly)
+  once its own regression passes. Take whatever tip it names, and rebuild both brains from that tip.
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
